@@ -27,6 +27,11 @@
       "kuerzel": "VT3",
       "ordner": "inhalte/mathe-profi/vtest-3",
       "block": 4
+    },
+    "5": {
+      "kuerzel": "VT5",
+      "ordner": "inhalte/mathe-profi/vtest-5",
+      "block": 6
     }
   },
   "einheiten": [
@@ -418,6 +423,22 @@
         "negativ"
       ],
       "begruendung": "Ergänzung Runde 3: die drei Lernziele ohne frühere Verstehens-Aufgaben (schreibweise, quadrat, zehner, sach sind in Runde 1a versorgt).",
+      "ergaenzung": true
+    },
+    {
+      "runde": "5",
+      "schluessel": "stochastik.kombinatorik",
+      "id": 53,
+      "verstehen": [
+        "systematisch",
+        "zaehlprinzip",
+        "reihenfolgen",
+        "baumdiagramm",
+        "bedingungen",
+        "grenzen",
+        "verstehen"
+      ],
+      "begruendung": "Runde 5 (Klasse 5): die sieben Etappen ohne frühere Verstehens-Aufgaben (keine Etappe in vtest-1a/1b/2/3 versorgt).",
       "ergaenzung": true
     }
   ],

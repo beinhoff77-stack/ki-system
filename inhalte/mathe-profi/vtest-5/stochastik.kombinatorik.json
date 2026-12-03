@@ -1,0 +1,2141 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-5",
+ "kuerzel": "VT5",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "stochastik.kombinatorik",
+ "klasse": 5,
+ "themen": [
+  "stochastik.kombinatorik"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT5-001",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "systematisch",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für zwei Wahlen, indem sie die erste Wahl festhalten und alle zweiten durchgehen. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "systematisch",
+    "t": "systematisch",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Mira hat 4 Hosen und 5 T-Shirts. Sie verschenkt entweder eine Hose oder ein T-Shirt. Sie will möglichst viele Outfits behalten (ein Outfit ist eine Hose mit einem T-Shirt). Wie viele Outfits behält sie dann?"
+    },
+    "w": "Vorher gibt es 4 · 5 = 20 Outfits. Eine Hose gehört zu 5 Outfits, ein T-Shirt zu 4 Outfits. Verschenkt Mira ein T-Shirt, bleiben 4 · 4 = 16 Outfits. Verschenkt sie eine Hose, bleiben 3 · 5 = 15 Outfits. Das T-Shirt zu verschenken ist die bessere Wahl.",
+    "o": {
+     "wert": 16
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "4 · (5 − 1)",
+   "fehlbilder": [
+    {
+     "antwort": 19,
+     "rechnung": "4 · 5 − 1",
+     "beschreibung": "nur ein Outfit abgezogen, obwohl mit dem T-Shirt gleich 4 Outfits wegfallen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "(4 − 1) · 5",
+     "beschreibung": "die Hose verschenkt: dann fallen 5 Outfits weg, das ist die schlechtere Wahl",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "(4 − 1) · (5 − 1)",
+     "beschreibung": "eine Hose und ein T-Shirt verschenkt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|ein Teil abgeben: Hose oder T-Shirt, wo geht weniger verloren"
+  },
+  {
+   "kennung": "VT5-002",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "systematisch",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für zwei Wahlen, indem sie die erste Wahl festhalten und alle zweiten durchgehen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "systematisch",
+    "t": "systematisch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Zahlen aus den Ziffern 1, 2, 3 haben zwei Stellen. Eine Ziffer darf doppelt vorkommen, zum Beispiel 22. Ein Kind schreibt alle Zahlen auf.\nZeile 1: Mit 1 vorn: 11, 12, 13.\nZeile 2: Mit 2 vorn: 21, 22, 23.\nZeile 3: Mit 3 vorn: 31, 32.\nZeile 4: Das sind 8 Zahlen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Zahlen sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Zahlen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Auch 33 gehört dazu, denn eine Ziffer darf doppelt vorkommen. Mit 3 vorn gibt es wieder 3 Zahlen: 31, 32, 33. Zusammen 3 + 3 + 3 = 9 Zahlen.",
+    "o": {
+     "werte": [
+      3,
+      9
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3",
+    "3 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "3 + 3 + 2",
+     "beschreibung": "die Anzahl 8 aus Zeile 4 übernommen, ohne 33 zu ergänzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "3 + 3",
+     "beschreibung": "nur die Zahlen mit 1 und mit 2 vorn gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: bei der letzten ersten Wahl fehlt ein Fall"
+  },
+  {
+   "kennung": "VT5-003",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "systematisch",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für zwei Wahlen, indem sie die erste Wahl festhalten und alle zweiten durchgehen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "systematisch",
+    "t": "systematisch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ben hat weniger Hosen als T-Shirts. Zusammen sind es 7 Stück. Er kann 12 verschiedene Outfits anziehen (ein Outfit ist eine Hose mit einem T-Shirt). Wie viele Hosen und wie viele T-Shirts hat er?",
+     "schablone": "Hosen: □, T-Shirts: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Suche Paare mit dem Ergebnis 12 beim Malnehmen: 1 · 12, 2 · 6, 3 · 4. Nur bei 3 und 4 ist die Summe 7. Weil Ben weniger Hosen hat, sind es 3 Hosen und 4 T-Shirts. Probe: 3 · 4 = 12 und 3 + 4 = 7.",
+    "o": {
+     "werte": [
+      3,
+      4
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3",
+    "4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Hosen und T-Shirts vertauscht, obwohl Ben weniger Hosen als T-Shirts hat",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Hosen und T-Shirts vertauscht, obwohl Ben mehr T-Shirts als Hosen hat",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "2 Hosen und 6 T-Shirts genommen: 2 · 6 = 12 passt, aber 2 + 6 = 8 und nicht 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "6 T-Shirts zu 2 Hosen genommen: die Summe 8 passt nicht zu den 7 Stück",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus Produkt und Summe die beiden Anzahlen finden"
+  },
+  {
+   "kennung": "VT5-004",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "systematisch",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für zwei Wahlen, indem sie die erste Wahl festhalten und alle zweiten durchgehen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "systematisch",
+    "t": "systematisch",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Es gibt 2 Hosen: blau (B) und schwarz (S). Es gibt 3 T-Shirts: rot (r), weiß (w) und grün (g). „Br“ heißt: blaue Hose mit rotem T-Shirt. Welche Liste enthält jedes Outfit genau einmal?"
+    },
+    "w": "Halte erst die blaue Hose fest: Br, Bw, Bg. Dann die schwarze: Sr, Sw, Sg. Das sind 3 + 3 = 6 Outfits, jedes genau einmal. Die anderen Listen haben ein Outfit doppelt oder lassen eines aus.",
+    "a": [
+     "Br, Bw, Bg, Sr, Sw, Sg",
+     "Br, Bw, Bg, Sr, Sw, Br",
+     "Br, Bw, Sr, Sw, Bg",
+     "Br, Bw, Bg, Sr, Sg"
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Br, Bw, Bg, Sr, Sw, Br",
+     "beschreibung": "sechs Einträge gezählt, aber Br steht doppelt und Sg fehlt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Br, Bw, Sr, Sw, Bg",
+     "beschreibung": "ohne festen Plan aufgeschrieben: Sg fehlt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Br, Bw, Bg, Sr, Sg",
+     "beschreibung": "bei den schwarzen Hosen ein T-Shirt vergessen: Sw fehlt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "pruefen|Liste auf Vollständigkeit und Doppelte prüfen"
+  },
+  {
+   "kennung": "VT5-005",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "systematisch",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für zwei Wahlen, indem sie die erste Wahl festhalten und alle zweiten durchgehen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "systematisch",
+    "t": "systematisch",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein roter und ein blauer Würfel werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
+     "schablone": "Rot 6: □ Paare, Summe 8: □ Paare",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Rot 6: Blau kann 1 bis 6 zeigen, das sind 6 Paare. Summe 8: Halte rot fest. Rot 2 braucht blau 6, rot 3 braucht blau 5, rot 4 braucht blau 4, rot 5 braucht blau 3, rot 6 braucht blau 2. Rot 1 geht nicht, denn blau 7 gibt es nicht. Das sind 5 Paare.",
+    "o": {
+     "werte": [
+      6,
+      5
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "6",
+    "6 − 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur das Paar (rot 6 | blau 6) gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 36,
+     "rechnung": "6 · 6",
+     "beschreibung": "alle Paare mit beiden Würfeln gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "2 · 2",
+     "beschreibung": "(4 | 4) vergessen und nur Paare mit verschiedenen Zahlen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "die Zahl der Paare mit rot 6 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Würfelpaare: eine Wahl festhalten, die andere folgt"
+  },
+  {
+   "kennung": "VT5-006",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "zaehlprinzip",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zaehlprinzip",
+    "t": "zaehlprinzip",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein altes Zahlenschloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?"
+    },
+    "w": "Alt: 10 · 10 · 10 = 1 000 Codes. Neu: 6 · 6 · 6 · 6 = 36 · 36 = 1 296 Codes. Das neue Schloss hat mehr Codes, obwohl jedes Rädchen weniger Ziffern hat: Das vierte Rädchen vergrößert die Zahl stark.",
+    "a": [
+     "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
+     "Das neue, denn 6 · 6 · 6 · 6 = 1 296 ist mehr als 10 · 10 · 10 = 1 000.",
+     "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
+     "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
+     "beschreibung": "Ziffernzahl mal Rädchenzahl gerechnet statt die Ziffernzahl für jedes Rädchen malzunehmen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
+     "beschreibung": "nur ein einzelnes Rädchen verglichen und das vierte Rädchen nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen.",
+     "beschreibung": "geglaubt, das Zählprinzip gehe nur bei gleich vielen Rädchen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|weniger Ziffern, aber ein Rädchen mehr"
+  },
+  {
+   "kennung": "VT5-007",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "zaehlprinzip",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zaehlprinzip",
+    "t": "zaehlprinzip",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Pizza bekommt einen Teig (2 Sorten), einen Käse (4 Sorten) und einen Belag (3 Sorten). Ein Kind zählt die Pizzen.\nZeile 1: Teig: 2 Möglichkeiten.\nZeile 2: Dazu der Käse: 2 · 4 = 8.\nZeile 3: Dazu der Belag: 8 + 3 = 11.\nZeile 4: Es gibt 11 verschiedene Pizzen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Pizzen sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Pizzen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Zu jeder der 8 Möglichkeiten passen alle 3 Beläge, also 8 · 3 = 24. Alle Schritte werden malgenommen: 2 · 4 · 3 = 24 Pizzen.",
+    "o": {
+     "werte": [
+      3,
+      24
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3",
+    "2 · 4 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "2 · 4 + 3",
+     "beschreibung": "die Anzahl 11 aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "2 + 4 + 3",
+     "beschreibung": "alle Anzahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: im letzten Schritt plus statt mal"
+  },
+  {
+   "kennung": "VT5-008",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "zaehlprinzip",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "zaehlprinzip",
+    "t": "zaehlprinzip",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Menü besteht aus Suppe, Hauptgericht und Nachtisch. Es gibt 2 Suppen und 3 Nachtische. Insgesamt gibt es 24 verschiedene Menüs. Wie viele Hauptgerichte gibt es?"
+    },
+    "w": "Die Anzahlen der drei Schritte ergeben malgenommen 24: 2 · □ · 3 = 24. Es ist 2 · 3 = 6. Aus 6 · □ = 24 folgt □ = 24 : 6 = 4. Probe: 2 · 4 · 3 = 24.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "24 : (2 · 3)",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "24 : 2",
+     "beschreibung": "nur durch die Zahl der Suppen geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "24 : 3",
+     "beschreibung": "nur durch die Zahl der Nachtische geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 19,
+     "rechnung": "24 − 2 − 3",
+     "beschreibung": "die Anzahlen abgezogen statt durch ihr Produkt zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|fehlende Anzahl aus dem Gesamtergebnis"
+  },
+  {
+   "kennung": "VT5-009",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "zaehlprinzip",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "zaehlprinzip",
+    "t": "zaehlprinzip",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Von genau einer dieser drei Gruppen kommt ein Gericht dazu. Bei welcher Gruppe gibt es danach die meisten Menüs?"
+    },
+    "w": "Ein neues Gericht kann mit allen Gerichten der anderen beiden Gruppen kombiniert werden. Neue Nachspeise: 3 · 4 = 12 neue Menüs. Neue Hauptspeise: 3 · 2 = 6 neue Menüs. Neue Vorspeise: 4 · 2 = 8 neue Menüs. Mit der Nachspeise gibt es 24 + 12 = 36 Menüs.",
+    "a": [
+     "Bei den Nachspeisen, denn dann sind es 3 · 4 · 3 = 36 Menüs.",
+     "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
+     "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
+     "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
+     "beschreibung": "gemeint, die größte Gruppe bringt am meisten; die Zahl der Gerichte in den anderen Gruppen nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
+     "beschreibung": "die Reihenfolge der Gänge für die Menge der Menüs gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu.",
+     "beschreibung": "geglaubt, ein Gericht mehr bringt überall gleich viele neue Menüs",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|ein Gericht dazu: kleine Gruppe, aber die meisten neuen Menüs"
+  },
+  {
+   "kennung": "VT5-010",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "zaehlprinzip",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zaehlprinzip",
+    "t": "zaehlprinzip",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Von A nach B führen 3 Wege, von B nach C führen 2 Wege und von C nach D führen 4 Wege. Wie viele Wege von A nach D gibt es? Und wie viele sind es, wenn einer der 3 Wege von A nach B gesperrt ist?",
+     "schablone": "Alle Wege: □, mit einem gesperrten Weg: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Alle Wege: 3 · 2 · 4 = 24. Ist ein Weg von A nach B gesperrt, bleiben dort 2 Wege. Dann gilt 2 · 2 · 4 = 16. Der gesperrte Weg hätte zu 2 · 4 = 8 Wegen geführt: 24 − 8 = 16.",
+    "o": {
+     "werte": [
+      24,
+      16
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3 · 2 · 4",
+    "2 · 2 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 9,
+     "rechnung": "3 + 2 + 4",
+     "beschreibung": "die Anzahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 23,
+     "rechnung": "24 − 1",
+     "beschreibung": "nur einen Weg abgezogen, obwohl hinter jedem Weg von A nach B noch 2 · 4 = 8 Wege folgen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "24 : 3",
+     "beschreibung": "nur die Wege gezählt, die über den gesperrten Weg gehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Wege durch drei Abschnitte, einer wird gesperrt"
+  },
+  {
+   "kennung": "VT5-011",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "reihenfolgen",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Reihenfolgen ohne Wiederholung (Plätze, Ämter) mit sinkender Auswahl. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "reihenfolgen",
+    "t": "reihenfolgen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Bei einem Lauf werden Platz 1 und Platz 2 vergeben, kein Kind bekommt beide. Mit den Kindern der Gruppe gibt es dafür 20 mögliche Reihenfolgen. Dann kommt ein Kind dazu. Wie viele Reihenfolgen für Platz 1 und Platz 2 gibt es jetzt?"
+    },
+    "w": "Erst die Kinderzahl finden. Bei 4 Kindern gibt es 4 · 3 = 12 Reihenfolgen, bei 5 Kindern 5 · 4 = 20. Es waren 5 Kinder. Mit 6 Kindern gibt es 6 · 5 = 30 Reihenfolgen.",
+    "o": {
+     "wert": 30
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "6 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 21,
+     "rechnung": "20 + 1",
+     "beschreibung": "ein Kind mehr als eine Möglichkeit mehr gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 24,
+     "rechnung": "20 : 5 · 6",
+     "beschreibung": "die Zahl der Möglichkeiten im Verhältnis der Kinderzahlen 5 zu 6 vergrößert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 40,
+     "rechnung": "20 · 2",
+     "beschreibung": "die Möglichkeiten verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus der Zahl der Reihenfolgen auf die Kinderzahl schließen und dann weiterrechnen"
+  },
+  {
+   "kennung": "VT5-012",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "reihenfolgen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Reihenfolgen ohne Wiederholung (Plätze, Ämter) mit sinkender Auswahl. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "reihenfolgen",
+    "t": "reihenfolgen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Aus 6 Kindern werden die Plätze 1, 2 und 3 vergeben, jedes Kind bekommt höchstens einen Platz. Ein Kind zählt die Möglichkeiten.\nZeile 1: Für Platz 1 kommen alle 6 Kinder infrage.\nZeile 2: Für Platz 2 bleiben 5 Kinder.\nZeile 3: Für Platz 3 bleiben wieder 5 Kinder.\nZeile 4: 6 · 5 · 5 = 150 Möglichkeiten.\nIn welcher Zeile steckt der erste Fehler, und wie viele Möglichkeiten sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Möglichkeiten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Zwei Kinder haben schon einen Platz, für Platz 3 bleiben 4 Kinder. Dann gilt 6 · 5 · 4 = 120 Möglichkeiten.",
+    "o": {
+     "werte": [
+      3,
+      120
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3",
+    "6 · 5 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 150,
+     "rechnung": "6 · 5 · 5",
+     "beschreibung": "die Anzahl aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 216,
+     "rechnung": "6 · 6 · 6",
+     "beschreibung": "für jeden Platz alle 6 Kinder gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: die Auswahl wird beim dritten Platz nicht kleiner"
+  },
+  {
+   "kennung": "VT5-013",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "reihenfolgen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Reihenfolgen ohne Wiederholung (Plätze, Ämter) mit sinkender Auswahl. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "reihenfolgen",
+    "t": "reihenfolgen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "4 Kinder setzen sich auf 4 Stühle in einer Reihe. Mia rechnet 4 · 4 · 4 · 4 = 256 Möglichkeiten. Ben rechnet 4 · 3 · 2 · 1 = 24 Möglichkeiten. Wer hat recht?"
+    },
+    "w": "Stuhl 1: 4 Kinder zur Wahl. Stuhl 2: 3 Kinder, denn eins sitzt schon. Stuhl 3: 2 Kinder. Stuhl 4: 1 Kind. Das sind 4 · 3 · 2 · 1 = 24 Möglichkeiten. Mias 4 · 4 · 4 · 4 würde zählen, dass ein Kind auf mehreren Stühlen sitzt.",
+    "a": [
+     "Mia, denn jeder der 4 Stühle kann mit jedem der 4 Kinder besetzt werden.",
+     "Ben, denn ein Kind sitzt nur auf einem Stuhl: Für jeden weiteren Stuhl bleibt ein Kind weniger.",
+     "Beide, denn man darf auf zwei Arten rechnen und bekommt dasselbe.",
+     "Keiner, denn bei Stühlen in einer Reihe kommt es nicht auf die Reihenfolge an."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Mia, denn jeder der 4 Stühle kann mit jedem der 4 Kinder besetzt werden.",
+     "beschreibung": "nicht bedacht, dass dasselbe Kind nicht auf zwei Stühlen sitzen kann",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide, denn man darf auf zwei Arten rechnen und bekommt dasselbe.",
+     "beschreibung": "geglaubt, beide Rechnungen führen zum selben Ergebnis, obwohl 256 und 24 verschieden sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn bei Stühlen in einer Reihe kommt es nicht auf die Reihenfolge an.",
+     "beschreibung": "übersehen, dass es für die Möglichkeiten sehr wohl darauf ankommt, welches Kind wo sitzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum die Auswahl bei jedem Stuhl kleiner wird"
+  },
+  {
+   "kennung": "VT5-014",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "reihenfolgen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Reihenfolgen ohne Wiederholung (Plätze, Ämter) mit sinkender Auswahl. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "reihenfolgen",
+    "t": "reihenfolgen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Wenn sich 5 Kinder in eine Reihe stellen, gibt es 5 · 4 · 3 = 60 Möglichkeiten.“ Was stimmt?"
+    },
+    "w": "Platz 1: 5 Kinder zur Wahl, Platz 2: 4, Platz 3: 3, Platz 4: 2, Platz 5: 1. Es sind 5 · 4 · 3 · 2 · 1 = 120 Möglichkeiten. Mias Rechnung hört nach drei Plätzen auf; zwei Kinder haben dann noch keinen Platz.",
+    "a": [
+     "Richtig, denn die ersten drei Plätze entscheiden schon alles.",
+     "Falsch: Es sind 5 · 5 · 5 · 5 · 5 = 3 125, denn jedes Kind kann auf jedem Platz stehen.",
+     "Falsch: Es sind 5 + 4 + 3 + 2 + 1 = 15, denn die Kinder werden nacheinander gezählt.",
+     "Falsch: Es sind 5 · 4 · 3 · 2 · 1 = 120, denn alle 5 Kinder bekommen einen Platz."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn die ersten drei Plätze entscheiden schon alles.",
+     "beschreibung": "geglaubt, nach drei Plätzen sei die Reihe festgelegt, obwohl noch zwei Kinder einen Platz brauchen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch: Es sind 5 · 5 · 5 · 5 · 5 = 3 125, denn jedes Kind kann auf jedem Platz stehen.",
+     "beschreibung": "bei jedem Platz wieder alle 5 Kinder zugelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch: Es sind 5 + 4 + 3 + 2 + 1 = 15, denn die Kinder werden nacheinander gezählt.",
+     "beschreibung": "die Anzahlen addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "pruefen|eine Rechnung hört zu früh auf"
+  },
+  {
+   "kennung": "VT5-015",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "reihenfolgen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Reihenfolgen ohne Wiederholung (Plätze, Ämter) mit sinkender Auswahl. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "reihenfolgen",
+    "t": "reihenfolgen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart gewählt wird, wieder ein anderes Kind?",
+     "schablone": "Sprecher und Stellvertreter: □, mit Kassenwart: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Sprecher: 7 Kinder, Stellvertreter: 6 Kinder. Das sind 7 · 6 = 42 Möglichkeiten. Kassenwart: 5 Kinder bleiben. Das sind 7 · 6 · 5 = 210 Möglichkeiten.",
+    "o": {
+     "werte": [
+      42,
+      210
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "7 · 6",
+    "7 · 6 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 49,
+     "rechnung": "7 · 7",
+     "beschreibung": "für beide Ämter alle 7 Kinder gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "rechnung": "7 + 6",
+     "beschreibung": "die Anzahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 343,
+     "rechnung": "7 · 7 · 7",
+     "beschreibung": "für alle drei Ämter alle 7 Kinder gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 126,
+     "rechnung": "42 · 3",
+     "beschreibung": "die 42 mit der Zahl der Ämter malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Ämter in einer Klasse, ein Amt mehr"
+  },
+  {
+   "kennung": "VT5-016",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "baumdiagramm",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Pfade in Baumdiagrammen (Münzwürfe, Ziehen) und die Pfade, die zur Frage passen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "baumdiagramm",
+    "t": "baumdiagramm",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Münze wird 4-mal geworfen. Jeder Pfad im Baumdiagramm ist eine Folge aus K (Kopf) und Z (Zahl). Wie viele Pfade haben genau einmal K, und wie viele haben genau zweimal K?",
+     "schablone": "Genau einmal K: □ Pfade, genau zweimal K: □ Pfade",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Genau einmal K: Das K steht an Stelle 1, 2, 3 oder 4. Die Pfade sind KZZZ, ZKZZ, ZZKZ, ZZZK: 4 Pfade. Genau zweimal K: KKZZ, KZKZ, KZZK, ZKKZ, ZKZK, ZZKK: 6 Pfade. Gehe beim Aufschreiben systematisch vor, dann fehlt kein Pfad.",
+    "o": {
+     "werte": [
+      4,
+      6
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "4",
+    "4 · 3 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Pfad KZZZ gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2 · 1",
+     "beschreibung": "nur K am Anfang und am Ende gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Zahl für einmal K übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "4 · 3",
+     "beschreibung": "jedes Paar von Plätzen doppelt gezählt: erst K–K und dann dasselbe Paar andersherum",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "modell|Pfade mit genau k Mal K zählen"
+  },
+  {
+   "kennung": "VT5-017",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "baumdiagramm",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Pfade in Baumdiagrammen (Münzwürfe, Ziehen) und die Pfade, die zur Frage passen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "baumdiagramm",
+    "t": "baumdiagramm",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst nacheinander zwei Karten. Die erste Karte bleibt draußen. Ein Kind zeichnet das Baumdiagramm.\nZeile 1: Erste Stufe: 3 Äste.\nZeile 2: Zweite Stufe: an jedem Ast wieder 3 Äste.\nZeile 3: Pfade: 3 · 3 = 9.\nZeile 4: Es gibt 9 mögliche Ziehungen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ziehungen sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Ziehungen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 2 ist falsch: Die erste Karte bleibt draußen, also hängen an jedem Ast nur 2 Äste. Es gibt 3 · 2 = 6 Pfade, also 6 mögliche Ziehungen: 12, 13, 21, 23, 31, 32.",
+    "o": {
+     "werte": [
+      2,
+      6
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "2",
+    "3 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort zum ersten Mal gerechnet wird; die Äste der zweiten Stufe stimmen aber schon in Zeile 2 nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "3 · 3",
+     "beschreibung": "mit den Ästen aus Zeile 2 weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "3 + 2",
+     "beschreibung": "die Äste addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: gezogene Karte steht auf der zweiten Stufe noch zur Wahl"
+  },
+  {
+   "kennung": "VT5-018",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "baumdiagramm",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Pfade in Baumdiagrammen (Münzwürfe, Ziehen) und die Pfade, die zur Frage passen. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "baumdiagramm",
+    "t": "baumdiagramm",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Münze wird 3-mal geworfen. Es gibt 8 Pfade. Wie viele Pfade enden mit Z? Wie viele Pfade beginnen mit K und enden mit K?",
+     "schablone": "Enden mit Z: □ Pfade, K am Anfang und K am Ende: □ Pfade",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Enden mit Z: Die ersten beiden Würfe haben je 2 Möglichkeiten, der dritte nur noch Z: 2 · 2 · 1 = 4 Pfade (KKZ, KZZ, ZKZ, ZZZ). K am Anfang und K am Ende: Nur der zweite Wurf ist frei: 1 · 2 · 1 = 2 Pfade (KKK, KZK).",
+    "o": {
+     "werte": [
+      4,
+      2
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "2 · 2 · 1",
+    "1 · 2 · 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "2 · 2 · 2",
+     "beschreibung": "alle Pfade gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Pfad ZZZ gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "2 · 2 · 1",
+     "beschreibung": "die Zahl der Pfade mit Z am Ende übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Pfad KKK gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "teilbaum|Pfade mit festem Anfang oder Ende zählen"
+  },
+  {
+   "kennung": "VT5-019",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "baumdiagramm",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Pfade in Baumdiagrammen (Münzwürfe, Ziehen) und die Pfade, die zur Frage passen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "baumdiagramm",
+    "t": "baumdiagramm",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Baumdiagramm für 3 Würfe hat 3 Stufen mit je 2 Ästen. Lena zählt alle Äste: 2 + 4 + 8 = 14. Sie sagt: „Es gibt 14 Möglichkeiten.“ Warum stimmt das nicht?"
+    },
+    "w": "Eine Möglichkeit ist ein ganzer Weg vom Start bis zum Ende, also ein Pfad. Jeder Pfad endet an einem Ast der letzten Stufe. Dort gibt es 2 · 2 · 2 = 8 Äste, also 8 Pfade.",
+    "a": [
+     "Weil die Äste der ersten Stufe nicht zählen: Es sind 4 + 8 = 12.",
+     "Weil jeder Ast doppelt gezählt ist: Es sind 14 : 2 = 7.",
+     "Weil nur ganze Pfade zählen, und das sind die 8 Äste der letzten Stufe.",
+     "Weil die Zahl der Stufen mal 2 gilt: Es sind 3 · 2 = 6."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil die Äste der ersten Stufe nicht zählen: Es sind 4 + 8 = 12.",
+     "beschreibung": "geglaubt, nur die Äste der ersten Stufe fallen weg",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weil jeder Ast doppelt gezählt ist: Es sind 14 : 2 = 7.",
+     "beschreibung": "geglaubt, jeder Ast sei doppelt gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Weil die Zahl der Stufen mal 2 gilt: Es sind 3 · 2 = 6.",
+     "beschreibung": "die Zahl der Stufen mit der Zahl der Äste je Stufe malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum alle Äste zählen falsch ist"
+  },
+  {
+   "kennung": "VT5-020",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "baumdiagramm",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Pfade in Baumdiagrammen (Münzwürfe, Ziehen) und die Pfade, die zur Frage passen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "baumdiagramm",
+    "t": "baumdiagramm",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Baumdiagramm hat 3 Stufen. Auf der ersten Stufe gibt es 2 Äste, auf der zweiten 3 Äste und auf der dritten wieder 2 Äste. Welche Geschichte passt dazu?"
+    },
+    "w": "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: ein Rad mit 3 Feldern. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.",
+    "a": [
+     "Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen.",
+     "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.",
+     "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.",
+     "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.",
+     "beschreibung": "bei jeder Stufe 2 Äste angenommen: alle drei Würfe mit der Münze",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.",
+     "beschreibung": "die Reihenfolge der Stufen vertauscht: Das wären 3, 3 und 2 Äste",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen.",
+     "beschreibung": "die Stufen falsch zugeordnet: Das wären 2, 3 und 3 Äste",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|Baum und Geschichte einander zuordnen"
+  },
+  {
+   "kennung": "VT5-021",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "bedingungen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Zahlen und Codes, für die eine Bedingung gilt, und fangen bei der strengsten Bedingung an. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "bedingungen",
+    "t": "bedingungen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen. Wie viele dieser Zahlen sind ungerade? Eine Zahl ist ungerade, wenn ihre letzte Ziffer 1, 3 oder 5 ist."
+    },
+    "w": "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 1, 3 oder 5, das sind 3 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere Stelle 3 Ziffern. Das sind 3 · 4 · 3 = 36 Zahlen.",
+    "o": {
+     "wert": 36
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "3 · 4 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "rechnung": "5 · 4 · 3",
+     "beschreibung": "von vorn gezählt und für die letzte Stelle 3 Ziffern angesetzt, obwohl eine davon schon vorn oder in der Mitte stehen kann",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 75,
+     "rechnung": "5 · 5 · 3",
+     "beschreibung": "doppelte Ziffern zugelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 125,
+     "rechnung": "5 · 5 · 5",
+     "beschreibung": "die Bedingung nicht beachtet und doppelte Ziffern zugelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bedingung|Bedingung an der letzten Stelle zuerst, dann der Rest ohne Wiederholung"
+  },
+  {
+   "kennung": "VT5-022",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "bedingungen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Zahlen und Codes, für die eine Bedingung gilt, und fangen bei der strengsten Bedingung an. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "bedingungen",
+    "t": "bedingungen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine vierstellige Zahl ist eine Zahl von 1 000 bis 9 999. Ein Kind zählt, wie viele es gibt.\nZeile 1: Die Zahl hat vier Stellen: Tausender, Hunderter, Zehner, Einer.\nZeile 2: Der Tausender darf jede Ziffer von 0 bis 9 haben: 10 Möglichkeiten.\nZeile 3: Hunderter, Zehner und Einer haben je 10 Möglichkeiten.\nZeile 4: 10 · 10 · 10 · 10 = 10 000 vierstellige Zahlen.\nIn welcher Zeile steckt der erste Fehler, und wie viele vierstellige Zahlen gibt es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Zahlen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 2 ist falsch: Der Tausender darf nicht 0 sein, sonst wäre die Zahl nicht vierstellig. Es bleiben 9 Möglichkeiten (1 bis 9). Dann gilt 9 · 10 · 10 · 10 = 9 000 vierstellige Zahlen.",
+    "o": {
+     "werte": [
+      2,
+      9000
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "2",
+    "9 · 10 · 10 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10000,
+     "rechnung": "10 · 10 · 10 · 10",
+     "beschreibung": "die Anzahl aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9999,
+     "rechnung": "10 000 − 1",
+     "beschreibung": "nur die Zahl 0000 abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: die Bedingung an der ersten Stelle fehlt"
+  },
+  {
+   "kennung": "VT5-023",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "bedingungen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": "verfahren_waehlen",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Zahlen und Codes, für die eine Bedingung gilt, und fangen bei der strengsten Bedingung an. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "bedingungen",
+    "t": "bedingungen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige gerade Zahlen mit lauter verschiedenen Ziffern gebildet. Mara fängt bei der ersten Stelle an und rechnet 5 · 4 · 2 = 40. Ben fängt bei der letzten Stelle an und rechnet 2 · 4 · 3 = 24. Wer rechnet richtig?"
+    },
+    "w": "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 2 oder 4, das sind 2 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere 3. Das sind 2 · 4 · 3 = 24 Zahlen. Maras Rechnung zählt Zahlen mit, bei denen vorn schon die gerade Ziffer steht, die hinten gebraucht wird.",
+    "a": [
+     "Mara, denn für die letzte Stelle bleiben immer 2 gerade Ziffern übrig, egal was vorn steht.",
+     "Ben, denn die letzte Ziffer ist 2 oder 4; danach bleiben vorn 4 und in der Mitte 3 Ziffern.",
+     "Beide, denn es ist egal, bei welcher Stelle man anfängt.",
+     "Keiner, denn es sind 5 · 4 · 3 = 60 Zahlen, die Bedingung ändert nichts."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Mara, denn für die letzte Stelle bleiben immer 2 gerade Ziffern übrig, egal was vorn steht.",
+     "beschreibung": "übersehen, dass eine gerade Ziffer vorn oder in der Mitte schon verbraucht sein kann",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide, denn es ist egal, bei welcher Stelle man anfängt.",
+     "beschreibung": "geglaubt, die Reihenfolge der Schritte ändere das Ergebnis nicht, obwohl 40 und 24 verschieden sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn es sind 5 · 4 · 3 = 60 Zahlen, die Bedingung ändert nichts.",
+     "beschreibung": "die Bedingung „gerade“ nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "verfahren|bei welcher Stelle man anfängt"
+  },
+  {
+   "kennung": "VT5-024",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "bedingungen",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Zahlen und Codes, für die eine Bedingung gilt, und fangen bei der strengsten Bedingung an. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "bedingungen",
+    "t": "bedingungen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zahlenschloss hat 3 Rädchen mit den Ziffern 0 bis 9. Beim neuen Schloss darf das erste Rädchen nicht auf 0 stehen. Wie viele Codes hat das neue Schloss weniger als das alte?"
+    },
+    "w": "Altes Schloss: 10 · 10 · 10 = 1 000 Codes. Neues Schloss: 9 · 10 · 10 = 900 Codes. Der Unterschied ist 1 000 − 900 = 100 Codes. Das sind die Codes mit 0 vorn: 000 bis 099.",
+    "o": {
+     "wert": 100
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "10 · 10 · 10 − 9 · 10 · 10",
+   "fehlbilder": [
+    {
+     "antwort": 900,
+     "rechnung": "9 · 10 · 10",
+     "beschreibung": "die Zahl der Codes des neuen Schlosses statt des Unterschieds genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "1 · 1 · 10",
+     "beschreibung": "nur die Codes 000 bis 009 gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Code 000 gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|eine Bedingung am ersten Rädchen"
+  },
+  {
+   "kennung": "VT5-025",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "bedingungen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen zählen Zahlen und Codes, für die eine Bedingung gilt, und fangen bei der strengsten Bedingung an. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "bedingungen",
+    "t": "bedingungen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Fahrradcode hat 3 Ziffern aus 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes haben eine gerade erste Ziffer (hier dürfen Ziffern doppelt vorkommen)?",
+     "schablone": "Lauter verschiedene Ziffern: □ Codes, gerade erste Ziffer: □ Codes",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Gerade erste Ziffer: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.",
+    "o": {
+     "werte": [
+      120,
+      108
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "6 · 5 · 4",
+    "3 · 6 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 216,
+     "rechnung": "6 · 6 · 6",
+     "beschreibung": "doppelte Ziffern zugelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 180,
+     "rechnung": "6 · 5 · 6",
+     "beschreibung": "nur die ersten beiden Ziffern verschieden gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 216,
+     "rechnung": "6 · 6 · 6",
+     "beschreibung": "die Bedingung „gerade“ nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "3 · 6",
+     "beschreibung": "die dritte Ziffer vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|zwei Bedingungen für denselben Code"
+  },
+  {
+   "kennung": "VT5-026",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen entscheiden, ob die Reihenfolge egal ist (dann durch 2 teilen) oder nicht. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Bei einem Turnier spielt jede Mannschaft genau einmal gegen jede andere Mannschaft. Es gibt insgesamt 21 Spiele. Wie viele Mannschaften nehmen teil?"
+    },
+    "w": "Probiere die Zahl der Mannschaften. 5 Mannschaften: 5 · 4 : 2 = 10 Spiele. 6 Mannschaften: 6 · 5 : 2 = 15 Spiele. 7 Mannschaften: 7 · 6 : 2 = 21 Spiele. Es sind 7 Mannschaften.",
+    "o": {
+     "wert": 7
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "7",
+   "fehlbilder": [
+    {
+     "antwort": 42,
+     "rechnung": "21 · 2",
+     "beschreibung": "die Spiele verdoppelt, weil jedes Spiel doppelt gezählt wird, und das als Zahl der Mannschaften genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 22,
+     "rechnung": "21 + 1",
+     "beschreibung": "gedacht, die Mannschaften spielen der Reihe nach: Dann gäbe es ein Spiel weniger als Mannschaften",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus der Zahl der Spiele auf die Zahl der Mannschaften schließen"
+  },
+  {
+   "kennung": "VT5-027",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen entscheiden, ob die Reihenfolge egal ist (dann durch 2 teilen) oder nicht. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "6 Mannschaften spielen. Jede spielt genau einmal gegen jede andere. Ein Kind zählt die Spiele.\nZeile 1: Jede Mannschaft spielt gegen 5 andere.\nZeile 2: Das sind 6 · 5 = 30.\nZeile 3: Jedes Spiel ist doppelt gezählt, zum Beispiel A gegen B und B gegen A.\nZeile 4: Also teilt man 30 durch 3.\nIn welcher Zeile steckt der erste Fehler, und wie viele Spiele sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Spiele",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 4 ist falsch: Jedes Spiel ist genau doppelt gezählt, also teilt man durch 2 und nicht durch 3. Es sind 30 : 2 = 15 Spiele.",
+    "o": {
+     "werte": [
+      4,
+      15
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "4",
+    "6 · 5 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, weil dort 30 steht; das ist aber nur der Zwischenstand",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das Wort „doppelt“ steht; die Zeile stimmt aber",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "30 : 3",
+     "beschreibung": "wie im Fehler durch 3 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 30,
+     "rechnung": "6 · 5",
+     "beschreibung": "gar nicht geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: durch 3 statt durch 2 geteilt"
+  },
+  {
+   "kennung": "VT5-028",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "pool": "korrektur",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen entscheiden, ob die Reihenfolge egal ist (dann durch 2 teilen) oder nicht. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Aus 4 Kindern werden zwei ausgewählt. Fall 1: Beide wischen gemeinsam die Tafel (beide machen dasselbe). Fall 2: Eines wird Sprecher, das andere Stellvertreter. Wie viele Möglichkeiten gibt es in Fall 1, wie viele in Fall 2?",
+     "schablone": "Fall 1: □ Möglichkeiten, Fall 2: □ Möglichkeiten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Fall 1: Die Reihenfolge ist egal, denn Anna und Ben wischen dasselbe wie Ben und Anna. 4 · 3 = 12 zählt jedes Paar doppelt, also 12 : 2 = 6. Fall 2: Sprecher Anna mit Stellvertreter Ben ist etwas anderes als Sprecher Ben mit Stellvertreter Anna. Dort gilt 4 · 3 = 12.",
+    "o": {
+     "werte": [
+      6,
+      12
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "4 · 3 : 2",
+    "4 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 12,
+     "rechnung": "4 · 3",
+     "beschreibung": "nicht durch 2 geteilt, obwohl bei Fall 1 die Reihenfolge egal ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "4 · 3 : 2",
+     "beschreibung": "durch 2 geteilt, obwohl bei Fall 2 die Reihenfolge wichtig ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "4 + 4",
+     "beschreibung": "die Anzahlen addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|dieselben vier Kinder: Reihenfolge egal oder wichtig"
+  },
+  {
+   "kennung": "VT5-029",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen entscheiden, ob die Reihenfolge egal ist (dann durch 2 teilen) oder nicht. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B schenkt jedes Kind jedem anderen ein Bild. Welche Aussage stimmt?"
+    },
+    "w": "Händeschütteln: A–B und B–A ist derselbe Handschlag. Es sind 4 · 3 : 2 = 6 Handschläge. Bilderschenken: Wenn A dem B ein Bild gibt, ist das etwas anderes, als wenn B dem A eins gibt. Es sind 4 · 3 = 12 Bilder.",
+    "a": [
+     "Beides 12, denn jedes der 4 Kinder hat 3 Partner, also 4 · 3 = 12 für beides.",
+     "Beides 6, denn bei Paaren teilt man durch 2, ob Hände oder Bilder.",
+     "Handschläge 12, Bilder 6, denn ein Handschlag braucht zwei Hände, ein Bild nicht.",
+     "Handschläge 6, Bilder 12, denn A–B und B–A ist ein Handschlag, aber zwei Bilder."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beides 12, denn jedes der 4 Kinder hat 3 Partner, also 4 · 3 = 12 für beides.",
+     "beschreibung": "nicht durch 2 geteilt, obwohl A–B und B–A beim Händeschütteln derselbe Handschlag ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Beides 6, denn bei Paaren teilt man durch 2, ob Hände oder Bilder.",
+     "beschreibung": "auch beim Bilderschenken durch 2 geteilt, obwohl A gibt B ein Bild und B gibt A ein Bild zwei Geschenke sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Handschläge 12, Bilder 6, denn ein Handschlag braucht zwei Hände, ein Bild nicht.",
+     "beschreibung": "die beiden Fälle vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|Händeschütteln und Bilderschenken"
+  },
+  {
+   "kennung": "VT5-030",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen entscheiden, ob die Reihenfolge egal ist (dann durch 2 teilen) oder nicht. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Zuerst stoßen 6 Gäste mit ihren Gläsern an, jeder mit jedem anderen genau einmal. Später sind nur noch 4 Gäste da und stoßen ebenso an. Wie viele Anstöße gibt es dann weniger als zuerst?"
+    },
+    "w": "Zuerst: 6 · 5 : 2 = 15 Anstöße. Später: 4 · 3 : 2 = 6 Anstöße. Der Unterschied ist 15 − 6 = 9 Anstöße.",
+    "o": {
+     "wert": 9
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "6 · 5 : 2 − 4 · 3 : 2",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "rechnung": "6 · 5 − 4 · 3",
+     "beschreibung": "beide Male nicht durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "4 · 3 : 2",
+     "beschreibung": "nur die Zahl der Anstöße der 4 Gäste angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2,
+     "rechnung": "6 − 4",
+     "beschreibung": "nur die Zahl der Gäste verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Anstoßen mit weniger Gästen"
+  },
+  {
+   "kennung": "VT5-031",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen prüfen Zählaussagen: Wiederholung erlaubt, Reihenfolge wichtig, Auflisten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche dieser Aussagen über das Zählen stimmt?"
+    },
+    "w": "Handschläge: 5 · 4 = 20 zählt jeden doppelt, also 20 : 2 = 10. Sprecher und Stellvertreter: Die Reihenfolge zählt, also 5 · 4 = 20. Zweistellige Zahlen mit doppelten Ziffern: 3 · 3 = 9. Reihe aus 5 Kindern: 5 · 4 · 3 · 2 · 1 = 120.",
+    "a": [
+     "Aus 5 Kindern werden ein Sprecher und ein Stellvertreter gewählt: Das sind 10 Möglichkeiten.",
+     "Aus den Ziffern 1, 2, 3 gibt es 6 zweistellige Zahlen, auch wenn eine Ziffer doppelt vorkommen darf.",
+     "5 Kinder geben sich alle einmal die Hand: Das sind 10 Handschläge.",
+     "5 Kinder können sich auf 25 Arten in eine Reihe stellen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Aus 5 Kindern werden ein Sprecher und ein Stellvertreter gewählt: Das sind 10 Möglichkeiten.",
+     "beschreibung": "bei Sprecher und Stellvertreter durch 2 geteilt, obwohl dort die Reihenfolge zählt: richtig wären 20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Aus den Ziffern 1, 2, 3 gibt es 6 zweistellige Zahlen, auch wenn eine Ziffer doppelt vorkommen darf.",
+     "beschreibung": "mit Wiederholung 3 · 2 gerechnet: richtig wären 3 · 3 = 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "5 Kinder können sich auf 25 Arten in eine Reihe stellen.",
+     "beschreibung": "5 · 5 gerechnet: Ein Kind kann nicht zwei Plätze haben, richtig wären 120",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "pruefen|vier Zählaussagen mit Wiederholung und Reihenfolge prüfen"
+  },
+  {
+   "kennung": "VT5-032",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen prüfen Zählaussagen: Wiederholung erlaubt, Reihenfolge wichtig, Auflisten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Aus den Ziffern 1, 2, 3, 4 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen. Ein Kind zählt sie.\nZeile 1: Erste Stelle: 4 Möglichkeiten.\nZeile 2: Zweite Stelle: auch 4 Möglichkeiten.\nZeile 3: Dritte Stelle: 2 Möglichkeiten.\nZeile 4: 4 · 4 · 2 = 32 Zahlen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Zahlen sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Zahlen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 2 ist falsch: Eine Ziffer ist schon vergeben, für die zweite Stelle bleiben 3 Ziffern. Dann bleiben für die dritte Stelle 2 Ziffern. Es sind 4 · 3 · 2 = 24 Zahlen.",
+    "o": {
+     "werte": [
+      2,
+      24
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "2",
+    "4 · 3 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 32,
+     "rechnung": "4 · 4 · 2",
+     "beschreibung": "die Anzahl aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 64,
+     "rechnung": "4 · 4 · 4",
+     "beschreibung": "für jede Stelle alle 4 Ziffern gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: die Auswahl wird schon an der zweiten Stelle kleiner"
+  },
+  {
+   "kennung": "VT5-033",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen prüfen Zählaussagen: Wiederholung erlaubt, Reihenfolge wichtig, Auflisten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Tom sagt: „Aus 3 Kindern gibt es gleich viele Möglichkeiten, ein Paar zu wählen, wie Platz 1 und Platz 2 zu vergeben.“ Beim Paar ist die Reihenfolge egal, bei den Plätzen nicht. Stimmt Toms Satz?"
+    },
+    "w": "Paare aus 3 Kindern A, B, C: AB, AC, BC. Das sind 3 Paare. Platz 1 und Platz 2: AB, BA, AC, CA, BC, CB. Das sind 6 Möglichkeiten. Die Zahlen sind verschieden, Toms Satz stimmt nicht.",
+    "a": [
+     "Ja, denn Paare und Plätze sind dasselbe, nur anders genannt.",
+     "Nein, denn Paare gibt es 6, aber für Platz 1 und Platz 2 gibt es nur 3 Möglichkeiten.",
+     "Ja, denn in beiden Fällen sind es 3 · 2 = 6 Möglichkeiten.",
+     "Nein, denn Paare gibt es 3, aber für Platz 1 und Platz 2 gibt es 6 Möglichkeiten."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja, denn Paare und Plätze sind dasselbe, nur anders genannt.",
+     "beschreibung": "den Unterschied zwischen „Reihenfolge egal“ und „Reihenfolge wichtig“ nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nein, denn Paare gibt es 6, aber für Platz 1 und Platz 2 gibt es nur 3 Möglichkeiten.",
+     "beschreibung": "die beiden Fälle vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ja, denn in beiden Fällen sind es 3 · 2 = 6 Möglichkeiten.",
+     "beschreibung": "bei den Paaren nicht durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Paare und Plätze mit 3 Kindern auflisten"
+  },
+  {
+   "kennung": "VT5-034",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen prüfen Zählaussagen: Wiederholung erlaubt, Reihenfolge wichtig, Auflisten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ben sagt: „Aus den Ziffern 1, 2, 3, 4 gibt es 16 zweistellige Zahlen ohne doppelte Ziffer.“ Wie viele sind es richtig? Und wie viele sind es, wenn eine Ziffer doppelt vorkommen darf?",
+     "schablone": "Ohne doppelte Ziffer: □ Zahlen, mit doppelten Ziffern: □ Zahlen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Ohne doppelte Ziffer: 4 Ziffern für die erste Stelle, 3 für die zweite: 4 · 3 = 12. Mit doppelten Ziffern: 4 für die erste und 4 für die zweite Stelle: 4 · 4 = 16. Bens 16 gehört zum zweiten Fall.",
+    "o": {
+     "werte": [
+      12,
+      16
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "4 · 3",
+    "4 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 16,
+     "rechnung": "4 · 4",
+     "beschreibung": "mit doppelten Ziffern gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "4 + 4",
+     "beschreibung": "die Anzahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "4 · 3",
+     "beschreibung": "ohne doppelte Ziffer gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "4 + 4",
+     "beschreibung": "die Anzahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "berichtigen|eine Zahl gehört zum anderen Fall"
+  },
+  {
+   "kennung": "VT5-035",
+   "thema": "stochastik.kombinatorik",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
+   "abgrenzung": "Die Übungen prüfen Zählaussagen: Wiederholung erlaubt, Reihenfolge wichtig, Auflisten. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Zählaufgabe passt zur Rechnung 4 · 3 · 2?"
+    },
+    "w": "Platz 1: 4 Kinder zur Wahl, Platz 2: 3 Kinder, Platz 3: 2 Kinder. Das ist 4 · 3 · 2 = 24. Die Münze gibt 2 · 2 · 2 · 2 = 16, das Schloss 10 · 10 · 10 = 1 000 und das Händeschütteln 4 · 3 : 2 = 6.",
+    "a": [
+     "Eine Münze wird 4-mal geworfen und alles aufgeschrieben.",
+     "Ein Zahlenschloss hat 3 Rädchen, jedes mit 0 bis 9.",
+     "Aus 4 Kindern werden die Plätze 1, 2 und 3 vergeben.",
+     "4 Kinder geben sich alle einmal die Hand, keines doppelt."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Eine Münze wird 4-mal geworfen und alles aufgeschrieben.",
+     "beschreibung": "an vier Schritte mit je 2 Möglichkeiten gedacht: das wäre 2 · 2 · 2 · 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Ein Zahlenschloss hat 3 Rädchen, jedes mit 0 bis 9.",
+     "beschreibung": "an drei Schritte gedacht: das wäre 10 · 10 · 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "4 Kinder geben sich alle einmal die Hand, keines doppelt.",
+     "beschreibung": "an 4 Kinder gedacht: das wäre 4 · 3 : 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|Rechnung und Geschichte einander zuordnen"
+  }
+ ]
+}

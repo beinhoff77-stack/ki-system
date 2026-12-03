@@ -1,0 +1,108 @@
+{
+ "VT5-001": {
+  "text": "Beide Verschenk-Fälle gerechnet (16 und 15), die schlechtere Wahl ist Fehlbild; „behalten“ meint die verbleibenden Outfits. Test: zwei Fälle vergleichen, nicht nur 4 · 5."
+ },
+ "VT5-002": {
+  "text": "Fehlerzeile 3 (33 fehlt); Zeilen 1, 2 stimmen, Zeile 4 folgt aus Zeile 3. „Zeile“ und „Zahlen mit doppelter Ziffer“ im Text erklärt."
+ },
+ "VT5-003": {
+  "text": "Nur 3 und 4 haben Produkt 12 und Summe 7 (durch Aufzählen aller Paare geprüft); „weniger Hosen“ schließt die Vertauschung aus. Einsetzen/Probieren ist möglich."
+ },
+ "VT5-004": {
+  "text": "Genau eine Liste ist vollständig und doppelfrei (rechnerisch geprüft); Kürzel B/S und r/w/g im Text erklärt. Zwei Listen haben 6 Einträge, damit „sechs Stück“ nicht genügt."
+ },
+ "VT5-005": {
+  "text": "Je Zahl zwei Zählwege (festhalten rot / festhalten blau) führen auf dasselbe; Paar im Text erklärt. Lösung 6 und 5 durch Aufzählen aller 36 Paare geprüft."
+ },
+ "VT5-006": {
+  "text": "Nur die erste Option zeigt das neue Schloss mit richtiger Rechnung; Option D („nicht sagen“) ist falsch, denn man kann beide Anzahlen ausrechnen und vergleichen; die Karte verlangt nirgends gleich viele Rädchen oder Schritte."
+ },
+ "VT5-007": {
+  "text": "Fehlerzeile 3; Zeile 2 (2 · 4 = 8) ist richtig. Alle Anzahlen malnehmen steht in der Lernkarte."
+ },
+ "VT5-008": {
+  "text": "Eindeutig: 2 · h · 3 = 24 hat nur h = 4. Umkehr durch Probieren möglich; ohne Hilfswort „Faktor“."
+ },
+ "VT5-009": {
+  "text": "Drei Änderungen gerechnet: 32, 30, 36; nur Nachspeisen führt auf 36. Optionen sind Begründungen ohne wahre Teilurteile (die Gerichtszahlen der Gruppen stehen im Text)."
+ },
+ "VT5-010": {
+  "text": "Zwei Lücken, beide durch Aufzählen der Wege geprüft (24 und 16); „gesperrt“ im Text mit „einer der 3 Wege“ eindeutig."
+ },
+ "VT5-011": {
+  "text": "Kinderzahl 5 ist die einzige natürliche Zahl mit n · (n − 1) = 20; Ergebnis 30 durch Aufzählen geprüft. „kein Kind bekommt beide“ steht im Text. Test: Umkehrung plus Weiterrechnen."
+ },
+ "VT5-012": {
+  "text": "Fehlerzeile 3; Zeile 2 (5 Kinder) ist richtig. Jedes Kind höchstens ein Platz steht im Text."
+ },
+ "VT5-013": {
+  "text": "Nur Bens Begründung ist richtig; Mias 256 zählt, dass ein Kind auf mehreren Stühlen sitzt. Option C („beide“) ist falsch, weil 256 ≠ 24."
+ },
+ "VT5-014": {
+  "text": "Behauptung 5 · 4 · 3 = 60 ist falsch (120); die falschen Optionen haben je eigene falsche Zahlen (60 als Richtig, 3 125, 15)."
+ },
+ "VT5-015": {
+  "text": "Zwei Lücken (42 und 210) mit verschiedenen Fehlbildern je Lücke; „zwei verschiedene Kinder“ steht im Text."
+ },
+ "VT5-016": {
+  "text": "Aufzählen aller 16 Folgen: 4 mit einmal K, 6 mit zweimal K. Baumdiagramm/Pfad stehen in der Lernkarte der Etappe. Test: systematisches Zählen mit Bedingung, nicht nur Malnehmen."
+ },
+ "VT5-017": {
+  "text": "Fehlerzeile 2; Zeile 3 (2 Äste) ist für die richtige Zählweise nicht nötig, die Zahl der Ziehungen 6 durch Aufzählen geprüft. „Die erste Karte bleibt draußen“ erklärt das Ziehen ohne Zurücklegen."
+ },
+ "VT5-018": {
+  "text": "Aufzählen aller 8 Folgen: 4 enden mit Z, 2 haben K an beiden Enden."
+ },
+ "VT5-019": {
+  "text": "Drei falsche Erklärungen mit je eigener falscher Zahl (12, 7, 6); keine ist für sich wahr. Richtig: 8 Pfade."
+ },
+ "VT5-020": {
+  "text": "Brücke Geschichte und Baum; die falschen Optionen haben die Aststufen (2,2,2), (3,3,2), (2,3,3). Keine Grafik nötig, die Stufen stehen im Text."
+ },
+ "VT5-021": {
+  "text": "Alle 60 Zahlen aufgezählt, 36 sind ungerade. Bedingung „ungerade“ im Text erklärt. Test: Bedingung an der letzten Stelle, Fehlbild 60 ist die verführerische Zahl."
+ },
+ "VT5-022": {
+  "text": "Fehlerzeile 2; 9 000 durch Aufzählen aller Zahlen von 0 bis 9 999 geprüft. „vierstellige Zahl“ im Text erklärt."
+ },
+ "VT5-023": {
+  "text": "Aufzählen: 24 gerade Zahlen. Die Verfahren-Wahl hat genau eine richtige Begründung; Option B behauptet etwas, das bei gerader erster Ziffer nicht stimmt."
+ },
+ "VT5-024": {
+  "text": "Unterschied 100 durch Aufzählen aller Codes mit 0 vorn geprüft; Fehlbilder sind 900, 10, 1."
+ },
+ "VT5-025": {
+  "text": "Zwei Bedingungen getrennt (120 und 108), beide durch Aufzählen geprüft. Beim zweiten Fall steht „hier dürfen Ziffern doppelt vorkommen“."
+ },
+ "VT5-026": {
+  "text": "Genau eine Mannschaftszahl hat 21 Spiele (7). Umkehr durch Probieren möglich, das Probieren steht im Lösungsweg."
+ },
+ "VT5-027": {
+  "text": "Fehlerzeile 4; Zeile 3 stimmt, Zeile 2 ist ein Zwischenstand. Zeile 4 teilt durch 3 statt durch 2."
+ },
+ "VT5-028": {
+  "text": "Beide Fälle mit denselben 4 Kindern; 6 und 12 durch Aufzählen geprüft. „beide machen dasselbe“ erklärt, warum die Reihenfolge egal ist."
+ },
+ "VT5-029": {
+  "text": "Nur die erste Option stimmt in beiden Zahlen (6 und 12); die anderen haben je mindestens eine falsche Zahl."
+ },
+ "VT5-030": {
+  "text": "15 − 6 = 9; die Gästezahlen allein (2) und die Anstöße der 4 Gäste (6) sind Fehlbilder. „Später … ebenso an“ erklärt die zweite Gruppe."
+ },
+ "VT5-031": {
+  "text": "Genau eine der vier Aussagen stimmt (Handschläge); die Aussage über Sprecher und Stellvertreter hat dieselbe Zahl 10 und ist deshalb die Falle. Alle vier gerechnet."
+ },
+ "VT5-032": {
+  "text": "Fehlerzeile 2; Zeile 3 (2 Möglichkeiten) ist nach richtiger Zeile 2 ebenfalls richtig."
+ },
+ "VT5-033": {
+  "text": "Aufgezählt: 3 Paare, 6 Plätze. Alle falschen Optionen sind falsch (Ja-Optionen widersprechen dem Aufzählen, Option C vertauscht)."
+ },
+ "VT5-034": {
+  "text": "Zwei Lücken (12 und 16), die Behauptung 16 gehört zum Fall mit doppelten Ziffern. Beide durch Aufzählen geprüft."
+ },
+ "VT5-035": {
+  "text": "Nur Aufgabe A passt zu 4 · 3 · 2; B ist 16, C 1 000, D 6 (alle gerechnet)."
+ },
+ "_schluss": "Offene Zweifel (Autor-Blick): VT5-001 und VT5-009 gleichen sich in der Frageform („welche Änderung/Wahl ist besser“), sind aber in verschiedenen Etappen und rechnen verschieden. VT5-017 und VT5-031 benutzen Wörter („ziehen ohne Zurücklegen“, „Zählaussage“) nur in Alltagssprache. Die Blindlesung (Punkt 20) steht aus, Pakete in `bau/blind/`."
+}

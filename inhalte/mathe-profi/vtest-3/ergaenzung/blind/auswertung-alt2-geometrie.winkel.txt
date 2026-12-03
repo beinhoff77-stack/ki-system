@@ -1,0 +1,18 @@
+VT3-099: ok  Soll 75.0 Ist 75.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-100: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-101: ok  Soll [2.0, 80.0] Ist [2.0, 80.0] | unbekannte Wörter ['S (Name des Schnittpunkts, in den Karten nicht erklärt)', 'α, γ, δ (Winkelnamen; in den Karten ist nur β erklärt)'] | zweite Lesart Wer „gegenüber“ mit „neben“ verwechselt, hält Zeile 2 für richtig und findet dann im Text keinen Fehler mehr. | einmal gelesen
+VT3-103: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-104: ok  Soll 110.0 Ist 110.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-106: ok  Soll 45.0 Ist 45.0 | unbekannte Wörter ['Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)'] | zweite Lesart Wer den Stundenzeiger auf der 4 stehen lässt, käme auf 60°; der Text sagt aber, er wandert weiter. | einmal gelesen
+VT3-109: ok  Soll D Ist D | unbekannte Wörter ['Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-110: ok  Soll C Ist C | unbekannte Wörter ['teilbar (Fachwort, in den Karten nicht erklärt)', 'Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-113: ok  Soll 45.0 Ist 45.0 | unbekannte Wörter ['Teilwinkel (in den Karten nur umschrieben: „Die Teile einer geteilten Ecke“)'] | zweite Lesart - | einmal gelesen
+VT3-115: ok  Soll 18.0 Ist 18.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-117: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-118: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-119: ok  Soll 55.0 Ist 55.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-120: ok  Soll 20.0 Ist 20.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-121: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-122: ok  Soll D Ist D | unbekannte Wörter ['spitzer Winkel (nur im Aufgabentext erklärt: kleiner als 90°)'] | zweite Lesart - | einmal gelesen
+VT3-123: ok  Soll 1.0 Ist 1.0 | unbekannte Wörter [] | zweite Lesart Wenn man 180° zu den stumpfen Winkeln zählt, wären es 2 (110° und 180°). | einmal gelesen
+17 Aufgaben, 7 mit Befund

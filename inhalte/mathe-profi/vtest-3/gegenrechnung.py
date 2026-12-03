@@ -306,6 +306,34 @@ X[121] = opt("liegt zwischen 90° und 180°, ist also stumpf")
 X[123] = sum(1 for w in (35, 90, 110, 180, 250) if 90 < w < 180)
 
 
+# ---- Runde nach Blindlauf alt2 (geänderte Aufgaben, unabhängig neu gerechnet)
+X[29] = F(10, 80) * 200
+X[44] = F(2) * 2
+X[55] = 5 * 10 - 4 * 9
+X[57] = (4 * 10 + 20) - 4 * 13
+assert (4 * 10 + 20) / 5 == 12 and 4 * 13 == 52
+X[64] = opt("12 oder weniger verschiedene Werte")
+X[65] = opt("W hat 5 oder weniger verschiedene Werte")
+X[69] = [x for x in range(-10, 11) if x in (1, 4)]
+X[71] = next(a for a in range(-50, 50) if 3 * a - 5 == (3 * 4 - 5) + 6)
+X[75] = [next(x for x in range(-100, 100) if 2 * x - 10 == w) for w in (4, -6)]
+_p = {0: 9, 1: 6, 2: 4, 3: 3, 4: 4, 5: 6, 6: 9}
+X[78] = sum(1 for x in _p if _p[x] < _p[1])
+_q = {-2: 4, -1: 1, 0: 0, 1: 1, 2: 4}
+X[80] = sum(1 for x in _q if _q[x] > _q[0])
+X[85] = opt("f(x) = 3x, denn")
+assert [n for n, fk in (("f", lambda x: 3 * x), ("g", lambda x: x + 4), ("h", lambda x: 2 * x + 2), ("k", lambda x: 4 * x - 2)) if fk(2) == 6 and fk(3) == 9] == ["f"]
+X[92] = (5 + 2 * 8) - (11 + 1 * 8)
+X[98] = opt("f(t) = 120 − 15t, leer nach 8 Stunden")
+X[1] = 2 * 3 * F(1, 2)
+X[2] = F(6 * 4 * 8, 2 ** 3)
+X[3] = 4 * 5 * 2
+X[6] = 3 * 4 * 5 * 8
+X[15] = 8 * 5 * 4 - 48
+X[19] = opt("Die Grundfläche von A ist doppelt so groß")
+X[20] = [F(84, 12), F(84, 12) / 2 * 12]
+
+
 def gleich(a, b):
     if isinstance(b, list): return isinstance(a, list) and len(a) == len(b) and all(gleich(x, y) for x, y in zip(a, b))
     return F(str(a)) == F(b)

@@ -1,0 +1,29 @@
+VT3-001: ok  Soll 140.0 Ist 140.0 | unbekannte Wörter ['Prozent (%) (nicht in den Lernkarten erklärt)'] | zweite Lesart „um 20 % verkleinert“ als „auf 20 % verkleinert“ gelesen: 1,5 · 0,2 · 2 = 0,6, also Änderung um −40 %. Das ist eine andere Antwort. | einmal gelesen
+VT3-002: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['Verhältnis (verhalten sich wie; nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-003: ok  Soll 200.0 Ist 200.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-004: ok  Soll [3.0, 120.0] Ist [3.0, 120.0] | unbekannte Wörter ['Grundfläche (in diesem Abschnitt nicht erklärt; ich verstehe es als Boden)'] | zweite Lesart Fehler in Zeile 4 (Zahl der Würfel), wenn man Zeile 3 für richtig hält; das wäre [4, 120]. Zeile 3 ist aber der erste Fehler, weil dort addiert wird statt malgenommen. | einmal gelesen
+VT3-005: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Ergebnis in cm³ statt dm³ verlangt: dann wäre C (200 · 30 · 50 = 300 000 cm³) richtig. Die Frage verlangt aber dm³. | einmal gelesen
+VT3-006: ok  Soll 8.0 Ist 8.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-007: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Die Summe der Kanten (48 cm) als Volumen gelesen: dann wäre A richtig. Das ist aber nicht die Frage. | einmal gelesen
+VT3-008: ok  Soll 3375.0 Ist 3375.0 | unbekannte Wörter [] | zweite Lesart 1,5 m als Volumen (1,5 m³) gelesen: dann 1 500 Liter. Das ist ein Lesefehler, keine zweite Bedeutung. | einmal gelesen
+VT3-009: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Mia meint einen Fehler um den Faktor 100 (Antwort D). Das stimmt nicht: der Fehler ist Faktor 10 (100 l statt 1 000 l). | einmal gelesen
+VT3-010: ok  Soll [2.0, 60.0] Ist [2.0, 60.0] | unbekannte Wörter [] | zweite Lesart Zeile 3 (Division durch 100) als ersten Fehler gelesen: dann [3, 60]. Zeile 2 ist aber schon der erste Fehler, denn 1 Liter ist 1 000 cm³. | einmal gelesen
+VT3-011: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-012: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-013: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart 0,25 m³ als 0,0025 m³ gelesen: dann wäre A ebenfalls 2,5 l und keine Antwort passt. Das wäre ein Lesefehler. | einmal gelesen
+VT3-014: ok  Soll 200.0 Ist 200.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-015: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-016: ok  Soll [3.0, 11.0] Ist [3.0, 11.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-017: ok  Soll D Ist D | unbekannte Wörter ['Klammer (Rechnen mit Klammern; nicht in den Lernkarten erklärt)'] | zweite Lesart A ohne Klammern gelesen: 1 200 : 20 · 5 ergibt von links gerechnet 300, nicht 12. Keine andere Antwort kommt auf 12. | einmal gelesen
+VT3-018: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Größere Grundfläche heißt höher (Antwort A). Das ist der Denkfehler: bei gleichem Volumen wird die Höhe kleiner, wenn die Grundfläche größer ist. | einmal gelesen
+VT3-019: ok  Soll A Ist A | unbekannte Wörter ['Teiler, teilt (Teilbarkeit; nicht in den Lernkarten erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-020: ok  Soll [20.0, 9.0] Ist [20.0, 9.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-021: ok  Soll 8.0 Ist 8.0 | unbekannte Wörter ['Würfel mit 2 cm Kante (die Lernkarte erklärt nur Würfel mit 1 cm, 1 dm oder 1 m)'] | zweite Lesart „In der Länge liegen 3 Würfel“ als 3 cm lang gelesen: dann 192 : (3 · 2) = 32 cm. Das ist falsch, weil ein Würfel 2 cm Kante hat. | einmal gelesen
+VT3-022: ok  Soll 12.0 Ist 12.0 | unbekannte Wörter ['höchstens (Vergleichswort, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-023: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-024: ok  Soll [2.0, 30.0] Ist [2.0, 30.0] | unbekannte Wörter [] | zweite Lesart Zeile 2 als richtig gelesen: dann ist der erste Fehler Zeile 3 (Liter), Antwort [3, 30]. Zeile 2 ist aber schon falsch, weil m und cm gemischt werden. | einmal gelesen
+VT3-025: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-026: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-027: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart „Wann“ als „wie viele Stunden nach den ersten 2 Stunden“ gelesen: dann 4 Stunden (Antwort A). Der Aufgabentext fragt aber nach dem Zeitpunkt ab Start. | einmal gelesen
+VT3-028: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+28 Aufgaben, 16 mit Befund

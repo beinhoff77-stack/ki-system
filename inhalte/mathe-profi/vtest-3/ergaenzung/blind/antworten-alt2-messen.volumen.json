@@ -1,0 +1,198 @@
+{
+  "VT3-001": {
+    "antwort": 140,
+    "unbekannte_woerter": ["Prozent (%) (nicht in den Lernkarten erklärt)"],
+    "zweite_lesart": "„um 20 % verkleinert“ als „auf 20 % verkleinert“ gelesen: 1,5 · 0,2 · 2 = 0,6, also Änderung um −40 %. Das ist eine andere Antwort.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Prozentrechnung und das Verknüpfen von drei Änderungen stehen nicht in den Lernkarten. Ich habe die Faktoren multipliziert: 1,5 · 0,8 · 2 = 2,4, also +140 %."
+  },
+  "VT3-002": {
+    "antwort": 2,
+    "unbekannte_woerter": ["Verhältnis (verhalten sich wie; nicht erklärt)"],
+    "zweite_lesart": "keine, die eine andere Antwort ergäbe.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Kanten als k, 2k, 3k zu schreiben und 6k³ = 48 zu lösen steht nicht in den Lernkarten (keine Gleichungen, keine Wurzeln). Ich habe probiert: k = 1 ergibt 6, k = 2 ergibt 48, also ist die kürzeste Kante 2 cm."
+  },
+  "VT3-003": {
+    "antwort": 200,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dreisatz steht nicht in den Lernkarten. Ich habe 3 cm : 120 Blätter = 0,025 cm je Blatt gerechnet und 5 cm : 0,025 cm = 200 Blätter. Die Schichten-Regel der Lernkarte passt nur im Sinn von Schichten."
+  },
+  "VT3-004": {
+    "antwort": [3, 120],
+    "unbekannte_woerter": ["Grundfläche (in diesem Abschnitt nicht erklärt; ich verstehe es als Boden)"],
+    "zweite_lesart": "Fehler in Zeile 4 (Zahl der Würfel), wenn man Zeile 3 für richtig hält; das wäre [4, 120]. Zeile 3 ist aber der erste Fehler, weil dort addiert wird statt malgenommen.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 3 addiert 24 und 5. Die Lernkarte „Würfel je Schicht mal Schichten“ und die Quaderformel zeigen das Malnehmen: 24 · 5 = 120."
+  },
+  "VT3-005": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Ergebnis in cm³ statt dm³ verlangt: dann wäre C (200 · 30 · 50 = 300 000 cm³) richtig. Die Frage verlangt aber dm³.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 2 m = 20 dm, 30 cm = 3 dm, 50 cm = 5 dm; die Lernkarte nennt nur das Umrechnen und 40 cm = 4 dm. Dass 1 m = 10 dm gilt, steht nicht ausdrücklich dort; ich habe 20 · 3 · 5 = 300 dm³ gerechnet."
+  },
+  "VT3-006": {
+    "antwort": 8,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine, die eine andere Antwort ergäbe. Ein Würfel mit 2 cm Kante (Volumen 8, ein Quader) wäre rechnerisch möglich, passt aber nicht, weil der Quader 4 cm lang ist.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Ein Körper muss lückenlos aus Quadern gebaut werden; das steht nicht in den Lernkarten (dort nur Einheitswürfel und die Quaderformel). Ich habe 4 cm Kante geprüft: 64 cm³ : 8 cm³ = 8 Quader, und eine 4 cm × 4 cm Fläche lässt sich mit acht 1 × 2 Feldern füllen. Eine Zeichnung wäre hilfreich und fehlt."
+  },
+  "VT3-007": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Die Summe der Kanten (48 cm) als Volumen gelesen: dann wäre A richtig. Das ist aber nicht die Frage.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Würfel 4 · 4 · 4 = 64 cm³, Quader 3 · 4 · 5 = 60 cm³ (Quaderformel). Die Kantensumme 48 steht im Aufgabentext."
+  },
+  "VT3-008": {
+    "antwort": 3375,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "1,5 m als Volumen (1,5 m³) gelesen: dann 1 500 Liter. Das ist ein Lesefehler, keine zweite Bedeutung.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 1,5 m = 15 dm (die Lernkarte nennt 1 m³ = 1 000 l, aber nicht 1 m = 10 dm). Ein Würfel mit 10 cm Kante fasst 1 l, also 15 · 15 · 15 = 3 375 dm³ = 3 375 l, also 3 375 Behälter."
+  },
+  "VT3-009": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Mia meint einen Fehler um den Faktor 100 (Antwort D). Das stimmt nicht: der Fehler ist Faktor 10 (100 l statt 1 000 l).",
+    "lesen": "einmal",
+    "unsicher": "leicht: 1 l = 1 dm³ = 1 000 cm³ und 1 m³ = 1 000 l (Lernkarten). Mia hat nur die Kante umgerechnet und das Volumen nicht."
+  },
+  "VT3-010": {
+    "antwort": [2, 60],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Zeile 3 (Division durch 100) als ersten Fehler gelesen: dann [3, 60]. Zeile 2 ist aber schon der erste Fehler, denn 1 Liter ist 1 000 cm³.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Liter-Karte sagt 1 l = 1 dm³ = 1 000 cm³, nicht 100 cm³ (der typische Fehler steht dort). 60 000 : 1 000 = 60 l."
+  },
+  "VT3-011": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: 15 · 15 · 10 = 2 250 cm³ = 2,25 l. Die anderen Gefäße: 2 000 cm³ (B, C) und 1 dm · 2 dm · 1 dm = 2 dm³ = 2 l (D)."
+  },
+  "VT3-012": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine, die eine andere Antwort ergäbe. A wäre nur mit der längeren Kante als Grund richtig, und das trägt nicht.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 40 · 20 · 10 = 8 000 cm³ = 8 l und 20 · 20 · 20 = 8 000 cm³ = 8 l (Quaderformel, 1 l = 1 000 cm³)."
+  },
+  "VT3-013": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "0,25 m³ als 0,0025 m³ gelesen: dann wäre A ebenfalls 2,5 l und keine Antwort passt. Das wäre ein Lesefehler.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 1 m³ = 1 000 l steht in der Liter-Karte; 0,25 m³ = 0,25 · 1 000 = 250 l. Die Dezimal-Umrechnung ist nicht ausdrücklich erklärt. B, C und D sind 2,5 l."
+  },
+  "VT3-014": {
+    "antwort": 200,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: 1,5 · 1,2 · 1 = 1,8 m³ (Quaderformel mit Dezimalzahlen, nicht ausdrücklich geübt); 1,8 m³ = 1 800 l (1 m³ = 1 000 l); 1 800 : 9 = 200 min."
+  },
+  "VT3-015": {
+    "antwort": 3,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: Breite b, Höhe 3b, also 10 · b · 3b = 270, 30b² = 270, b² = 9. Quadrieren und Wurzel stehen nicht in den Lernkarten. Durch Probieren: b = 3 ergibt 10 · 3 · 9 = 270."
+  },
+  "VT3-016": {
+    "antwort": [3, 11],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine, die eine andere Zeile ergäbe; Zeile 4 ist nur die Folge von Zeile 3.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Rückwärts-Karte: Höhe = Volumen : Grundfläche, also 308 : 28 = 11. Lena hat malgenommen statt geteilt."
+  },
+  "VT3-017": {
+    "antwort": "D",
+    "unbekannte_woerter": ["Klammer (Rechnen mit Klammern; nicht in den Lernkarten erklärt)"],
+    "zweite_lesart": "A ohne Klammern gelesen: 1 200 : 20 · 5 ergibt von links gerechnet 300, nicht 12. Keine andere Antwort kommt auf 12.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Höhe = Volumen : Grundfläche, Grundfläche 20 · 5 = 100 cm², 1 200 : 100 = 12 cm. Dass die Klammer zuerst gerechnet wird, steht nicht in den Lernkarten."
+  },
+  "VT3-018": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Größere Grundfläche heißt höher (Antwort A). Das ist der Denkfehler: bei gleichem Volumen wird die Höhe kleiner, wenn die Grundfläche größer ist.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Rückwärts-Regel: 120 : 24 = 5 cm und 120 : 40 = 3 cm. Quader A ist also höher."
+  },
+  "VT3-019": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Teiler, teilt (Teilbarkeit; nicht in den Lernkarten erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Teilbarkeit steht nicht in den Lernkarten. Ich habe geprüft: 36 : 5 = 7,2, also kann 5 keine Kante sein. 4, 6 und 9 gehen (36 = 4 · 3 · 3 = 6 · 3 · 2 = 9 · 2 · 2)."
+  },
+  "VT3-020": {
+    "antwort": [20, 9],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: Zwei Unbekannte (Grundfläche, Höhe) mit zwei Gleichungen; das steht nicht in den Lernkarten. Ich habe 240 − 180 = 60 = 3 · Grundfläche gerechnet, also Grundfläche 20 cm² und Höhe 180 : 20 = 9 cm. Probe: 20 · 12 = 240."
+  },
+  "VT3-021": {
+    "antwort": 8,
+    "unbekannte_woerter": ["Würfel mit 2 cm Kante (die Lernkarte erklärt nur Würfel mit 1 cm, 1 dm oder 1 m)"],
+    "zweite_lesart": "„In der Länge liegen 3 Würfel“ als 3 cm lang gelesen: dann 192 : (3 · 2) = 32 cm. Das ist falsch, weil ein Würfel 2 cm Kante hat.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Länge 3 · 2 cm = 6 cm, Breite 2 · 2 cm = 4 cm; Höhe = 192 : (6 · 4) = 8 cm. Probe: 6 · 4 · 8 = 192. Die Umrechnung von Würfelanzahl in cm ist eigene Überlegung."
+  },
+  "VT3-022": {
+    "antwort": 12,
+    "unbekannte_woerter": ["höchstens (Vergleichswort, nicht erklärt)"],
+    "zweite_lesart": "keine, die eine andere Antwort ergäbe.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Frage verlangt ganze Päckchen im Karton; das ist nicht in den Lernkarten. Ich habe abgerundet: 50 : 15 → 3, 40 : 15 → 2, 30 : 15 → 2; 3 · 2 · 2 = 12. Eine Zeichnung zum Stapeln wäre nützlich und fehlt."
+  },
+  "VT3-023": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die neue Schicht ist Länge · Breite · 2 cm. Das ist nur aus der Schichten-Regel der Lernkarte abgeleitet, nicht ausdrücklich erklärt."
+  },
+  "VT3-024": {
+    "antwort": [2, 30],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Zeile 2 als richtig gelesen: dann ist der erste Fehler Zeile 3 (Liter), Antwort [3, 30]. Zeile 2 ist aber schon falsch, weil m und cm gemischt werden.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 250 cm = 2,5 m (die Lernkarten nennen den Faktor 100 nur bei Flächen); 4 · 3 · 2,5 = 30 m³. Die Regel „alle Kanten in dieselbe Einheit umrechnen“ steht in den Lernkarten."
+  },
+  "VT3-025": {
+    "antwort": 5,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Gleiche Höhe h, Unterschied der Volumen (18 − 12) · h = 30, also h = 5 cm. Die Lernkarten kennen nur V = a · b · c und die Rückwärts-Regel mit einer Unbekannten."
+  },
+  "VT3-026": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: 10 · 4 · 6 = 240 und 10 · 6 · 4 = 240 (Quaderformel; die Reihenfolge der Faktoren ist egal)."
+  },
+  "VT3-027": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "„Wann“ als „wie viele Stunden nach den ersten 2 Stunden“ gelesen: dann 4 Stunden (Antwort A). Der Aufgabentext fragt aber nach dem Zeitpunkt ab Start.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Aussage „bei gleichem Zufluss ist die Zeit proportional zur Höhe“ steht nicht in den Lernkarten. Ich habe geschlossen: 30 cm nach 2 h, also 15 cm je Stunde, und 90 cm nach 6 h. Die gleiche Breite sorgt für gleiche Grundfläche."
+  },
+  "VT3-028": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: 2 · (1/2) = 1, die Grundfläche bleibt gleich, und die Höhe bleibt gleich, also bleibt das Volumen gleich."
+  }
+}

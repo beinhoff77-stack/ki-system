@@ -1,0 +1,156 @@
+{
+  "VT3-064": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "W als alle möglichen Monatszahlen 1 bis 12 gelesen (nicht nur die tatsächlich vorkommenden): dann wäre B richtig, genau 12 Werte.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Lernkarten erklären W als die Werte, die herauskommen, nicht ob Monate ohne Kind zählen. Die Wörter 'höchstens' und 'mindestens' stehen nicht in den Lernkarten."
+  },
+  "VT3-065": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Aus der Regel 'jede Eingabe genau eine Ausgabe' folgt, dass höchstens 5 Werte entstehen. Das Wort 'höchstens' steht nicht in den Lernkarten."
+  },
+  "VT3-067": {
+    "antwort": [3, 3],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "'verschiedene Werte' nur als Anzahl der Einträge in der Liste gelesen: dann wäre Zeile 3 richtig, der erste Fehler stünde in Zeile 4, und W hätte 5 Einträge.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zeile 3 zählt die Einträge der Liste statt der verschiedenen Werte. Die Lernkarte sagt nur 'W = alle Zahlen, die herauskommen', das 'verschieden' muss ich selbst auf die Werte 0, -3, -4 anwenden."
+  },
+  "VT3-069": {
+    "antwort": [-2, 4],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Vorzeichen falsch gelesen: x = 2 und x = 4 verboten (dann wäre die 2 statt der -2 verboten).",
+    "lesen": "einmal",
+    "unsicher": "leicht: Das Wort Bruchstrich bzw. Nenner ist nicht erklärt, die Lernkarte sagt nur 'unten eine 0'. Das Umdrehen des Vorzeichens bei x + 2 wird in den Lernkarten nur über das Beispiel 1/(x - 2) gezeigt."
+  },
+  "VT3-071": {
+    "antwort": 6,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "'8 Euro weniger als' mit vertauschter Richtung gelesen: t(x) = 23 + 8 = 31 ergibt x = 14.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Richtung von 'weniger als' muss man sich klarmachen. Die Lernkarten zeigen nur Gleichungen mit einem gegebenen Ergebnis, nicht solche Sätze."
+  },
+  "VT3-072": {
+    "antwort": 5,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "'um wie viel' als Verhältnis gelesen (a : b = 3,5). Gemeint ist aber der Unterschied a - b = 5.",
+    "lesen": "einmal",
+    "unsicher": "leicht: a und b löse ich einzeln mit f(x) = Ergebnis nach x auf (Lernkarte 'Zu einem y-Wert das x finden')."
+  },
+  "VT3-073": {
+    "antwort": [3, 10],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zeile 3 setzt voraus, dass sich die Stelle verdoppelt, wenn der Funktionswert sich verdoppelt. Der Term hat aber +6. Die Lernkarten lösen so etwas nur über eine Gleichung: 3x + 6 = 36, also x = 10."
+  },
+  "VT3-074": {
+    "antwort": "C",
+    "unbekannte_woerter": ["V (Funktionsname in V(t)): in den Lernkarten kommen nur f und t vor"],
+    "zweite_lesart": "A als 'Antwort ist V(30)' gelesen: das wäre der Inhalt nach 30 Minuten (68 Liter), nicht die gesuchte Minutenzahl.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Gleichung nach der Variablen aufzulösen steht in den Lernkarten ('Zu einem y-Wert das x finden')."
+  },
+  "VT3-075": {
+    "antwort": [-3, 4],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Negative Lösungen (a = -3) und das Teilen durch negative Zahlen sind in den Lernkarten nicht erklärt. Negative Zahlen kommen dort nur bei Klammern und bei Schulden vor."
+  },
+  "VT3-076": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Die Einschränkung auf D ignoriert: 'Ja, x = 3,5' (Antwort A).",
+    "lesen": "einmal",
+    "unsicher": "leicht: 3,5 liegt nicht in D = {0; 1; 2; 3}. Die Lernkarte sagt: Definitionsmenge ist alles, was man einsetzen darf."
+  },
+  "VT3-078": {
+    "antwort": [1, 3],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: f(2) = 3 wird am Punkt (2 | 3) abgelesen. Gesucht ist f(x) = 5, das sind die Punkte (1 | 5) und (3 | 5)."
+  },
+  "VT3-079": {
+    "antwort": 7,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Jede Zeile der Tabelle als eine x-Einheit gelesen (also x = 0 eine Zeile vor x = 1): dann ergäbe sich 9 statt 7. Die x-Schritte in der Tabelle sind aber 2.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Lernkarten behandeln keine Tabelle mit x-Schritten von 2. Ich habe selbst gerechnet: y fällt um 4, wenn x um 2 steigt, also um 2 pro Einheit. Von x = 1 nach x = 0 steigt y um 2: 5 + 2 = 7."
+  },
+  "VT3-080": {
+    "antwort": 11,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Lernkarten zeigen, wie man einen Term zu einer Wertetabelle prüft, aber nicht, wie man aus drei Punkten den Term findet. Ich habe die gleichmäßige Änderung genutzt: von x = 0 bis x = 2 steigt y um 4, also 2 pro x. Dann 7 + 2 · 2 = 11."
+  },
+  "VT3-081": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "'um wie viel größer' als Verhältnis gelesen (21 : 17). Gemeint ist die Differenz 21 - 17 = 4.",
+    "lesen": "einmal",
+    "unsicher": "leicht: f(10) = 21 und g(10) = 17 ergeben sich aus der gleichmäßigen Änderung pro Schritt."
+  },
+  "VT3-082": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Bei einer geraden Linie ändert sich y bei gleichen x-Schritten immer gleich. Die Lernkarte sagt dazu 'Pro Kilometer kommen immer 2 € dazu'. Hier wächst y um 2, 6, 18."
+  },
+  "VT3-083": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Der Schnitt mit der y-Achse ist f(0) = -4. Der Schnitt mit der x-Achse ist die Nullstelle 2x - 4 = 0, also x = 2 (Lernkarte 'Nullstellen berechnen')."
+  },
+  "VT3-084": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "'größer' als Abstand von 0 (Betrag |f(x)|) gelesen: die Beträge 1, 2, 5 wachsen. Dann hätte Jonas eine Lesart, die nicht ausgeschlossen ist.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Lernkarten zeigen das Berechnen von Funktionswerten. Dass ein Minus vor dem x fallende Werte bringt, steht dort nicht eigens."
+  },
+  "VT3-085": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Ich habe jeden Punkt eingesetzt (Lernkarte 'Liegt der Punkt auf dem Graphen?'). D(-1 | 3) passt nicht, weil 5 - 2 · (-1) = 7."
+  },
+  "VT3-088": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die erste Zahl des Punktes ist x, die zweite y (Lernkarte 'Liegt der Punkt auf dem Graphen?')."
+  },
+  "VT3-092": {
+    "antwort": 40,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Die Jahreskarte nicht mitgerechnet: 40 · (4 - 1,50) = 100 Euro Ersparnis. Das ist falsch, weil die 60 Euro fehlen.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Mit Karte 60 + 40 · 1,50 = 120 Euro, ohne Karte 40 · 4 = 160 Euro. Das folgt der Lernkarte zur Grundgebühr."
+  },
+  "VT3-097": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Gleichbleibende Zunahme bei gleichen Schritten; die Lernkarten nennen dafür das Beispiel 2 € pro GB."
+  },
+  "VT3-098": {
+    "antwort": "D",
+    "unbekannte_woerter": ["I (Funktionsname in I(t)): in den Lernkarten kommen nur f und t vor"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Der Term 120 - 15t ist die Vorschrift. Leer ist das Fass bei 120 - 15t = 0, also t = 8."
+  }
+}

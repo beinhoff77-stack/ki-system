@@ -55,6 +55,7 @@ def main():
     nur = None
     alt = len(sys.argv) > 1 and sys.argv[1] in ("--alt", "--alt2")
     alt2 = len(sys.argv) > 1 and sys.argv[1] == "--alt2"   # --alt2 <Kennungsliste|alle>: nur geänderte alte Aufgaben -> paket-alt2-<thema>.md
+    ALTN = sys.argv[3] if alt2 and len(sys.argv) > 3 else "2"   # Name des Pakets: paket-alt<ALTN>-<thema>.md
     sub = None if (not alt2 or sys.argv[2] == "alle") else {int(z) for z in sys.argv[2].split(",")}
     if len(sys.argv) > 1 and sys.argv[1] == "--nur":
         nur = {int(z) for z in sys.argv[2].split(",")}
@@ -83,7 +84,7 @@ def main():
                     teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})")
                 if a["y"] == "zahl":
                     teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / ((f"paket-alt2-{s}.md" if alt2 else f"paket-alt-{s}.md") if alt else f"paket{NAME if nur else ''}-{s}.md")).write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / ((f"paket-alt{ALTN}-{s}.md" if alt2 else f"paket-alt-{s}.md") if alt else f"paket{NAME if nur else ''}-{s}.md")).write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", s, len(xs))
 
 

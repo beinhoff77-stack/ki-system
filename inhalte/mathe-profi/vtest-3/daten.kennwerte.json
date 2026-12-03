@@ -27,7 +27,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Fünf Zahlen werden jeweils verdreifacht und danach um 4 verkleinert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?"
+     "text": "Jede von fünf Zahlen wird erst mit 3 multipliziert und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?"
     },
     "w": "Der Mittelwert folgt denselben Rechenschritten wie jede einzelne Zahl. Rückwärts: Zuerst die Verkleinerung um 4 rückgängig machen, 26 + 4 = 30, dann das Verdreifachen: 30 : 3 = 10. Probe mit fünf Zahlen 10: neue Zahlen 3 · 10 − 4 = 26.",
     "o": {
@@ -301,40 +301,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Kind legt jede Woche gleich viel mehr in die Spardose als in der Woche davor. In Woche 1 sind es 4 €, in Woche 9 sind es 20 €. Wie viel Euro legt es im Mittel pro Woche in die Spardose (Woche 1 bis Woche 9)?"
+     "text": "Vier Kinder haben im Mittel 9 € gespart. Ein fünftes Kind kommt dazu, jetzt haben alle fünf im Mittel 10 € gespart. Wie viel Euro hat das fünfte Kind gespart?"
     },
-    "w": "Bei gleichmäßigem Wachstum liegt der Mittelwert in der Mitte zwischen dem ersten und dem letzten Wert: (4 + 20) : 2 = 12. Probe: Die Beträge sind 4, 6, 8, 10, 12, 14, 16, 18, 20, ihre Summe ist 108 und 108 : 9 = 12.",
+    "w": "Vorher: 4 · 9 = 36 € zusammen. Jetzt: 5 · 10 = 50 € zusammen. Das fünfte Kind hat 50 − 36 = 14 € gespart.",
     "o": {
-     "wert": 12,
+     "wert": 14,
      "einheit": "€"
     }
    },
    "regel": "id.daten.kennzahl",
-   "loesung_rechnung": "(4 + 20) : 2",
+   "loesung_rechnung": "5 · 10 − 4 · 9",
    "fehlbilder": [
     {
-     "antwort": 24,
-     "rechnung": "4 + 20",
-     "beschreibung": "Anfangs- und Endbetrag addiert und nicht durch 2 geteilt",
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "den neuen Mittelwert als Betrag des fünften Kindes angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 16,
-     "rechnung": "20 − 4",
-     "beschreibung": "den Unterschied von Anfang und Ende als Mittelwert genommen",
+     "antwort": 1,
+     "rechnung": "10 − 9",
+     "beschreibung": "den Unterschied der Mittelwerte angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 2,
-     "rechnung": "(20 − 4) : 8",
-     "beschreibung": "den Zuwachs pro Woche als Mittelwert angegeben",
+     "antwort": 19,
+     "rechnung": "9 + 10",
+     "beschreibung": "die beiden Mittelwerte addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zusammenhang|gleichmäßiger Zuwachs, Mittelwert ist die Mitte von Anfang und Ende"
+   "idee": "umkehr|Mittelwert nach einem weiteren Kind, Betrag des neuen Kindes"
   },
   {
    "kennung": "VT3-056",
@@ -361,7 +361,7 @@
      "Er bleibt bei 10 kg, denn es kommt nur ein einzelner Wert dazu.",
      "Er beträgt 35 kg, denn man bildet den Mittelwert aus 10 kg und 60 kg: (10 + 60) : 2.",
      "Er sinkt unter 10 kg, denn nun sind mehr Werte vorhanden und der Durchschnitt wird dadurch kleiner.",
-     "Er beträgt etwa 18 kg, denn (50 + 60) : 6 ist etwa 18,3 und das liegt über fünf Hunden."
+     "Er beträgt etwa 18 kg, denn (50 + 60) : 6 ist etwa 18,3 und das ist mehr als der bisherige Mittelwert von 10 kg."
     ],
     "o": {
      "index": 3
@@ -411,40 +411,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einer Klasse mit 24 Kindern haben die Mädchen im Mittel 14 Punkte erreicht, die Jungen im Mittel 8 Punkte. Die ganze Klasse hat im Mittel 10 Punkte. Wie viele Mädchen sind in der Klasse?"
+     "text": "Fünf Kinder schreiben einen Test. Das beste Kind hat 20 Punkte. Ohne das beste Kind ist der Mittelwert der übrigen vier 10 Punkte, ohne das schlechteste Kind ist der Mittelwert der übrigen vier 13 Punkte. Wie viele Punkte hat das schlechteste Kind?"
     },
-    "w": "Alle 24 Kinder zusammen haben 24 · 10 = 240 Punkte. Wären alle Kinder Jungen, wären es 24 · 8 = 192 Punkte. Jedes Mädchen bringt 14 − 8 = 6 Punkte mehr. Die fehlenden 240 − 192 = 48 Punkte ergeben 48 : 6 = 8 Mädchen. Probe: 8 · 14 + 16 · 8 = 112 + 128 = 240.",
+    "w": "Alle fünf zusammen: 4 · 10 + 20 = 60 Punkte. Die vier besten zusammen: 4 · 13 = 52 Punkte. Das schlechteste Kind hat 60 − 52 = 8 Punkte.",
     "o": {
-     "wert": 8
+     "wert": 8,
+     "einheit": "Punkte"
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.kennzahl",
-   "loesung_rechnung": "(24 · 10 − 24 · 8) : (14 − 8)",
+   "loesung_rechnung": "(4 · 10 + 20) − 4 · 13",
    "fehlbilder": [
     {
+     "antwort": 3,
+     "rechnung": "13 − 10",
+     "beschreibung": "den Unterschied der beiden Mittelwerte angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
      "antwort": 12,
-     "rechnung": "24 : 2",
-     "beschreibung": "angenommen, Mädchen und Jungen seien gleich viele",
+     "rechnung": "(4 · 10 + 20) : 5",
+     "beschreibung": "den Mittelwert aller fünf Kinder angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 16,
-     "rechnung": "24 − 8",
-     "beschreibung": "die Zahl der Jungen statt der Mädchen angegeben",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 6,
-     "rechnung": "14 − 8",
-     "beschreibung": "den Unterschied der beiden Mittelwerte als Anzahl genommen",
+     "antwort": 52,
+     "rechnung": "4 · 13",
+     "beschreibung": "die Summe der vier besten Kinder angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Zahl der Mädchen aus den Mittelwerten von Gruppe und Klasse"
+   "idee": "umkehr|Punkte des schlechtesten Kindes aus zwei Mittelwerten"
   },
   {
    "kennung": "VT3-058",
@@ -564,7 +565,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Der Mittelwert von vier Zahlen ist 10. Welche Aussage über diese vier Zahlen stimmt auf jeden Fall?"
+     "text": "Der Mittelwert von vier Zahlen ist 10. Welche Aussage über diese vier Zahlen stimmt auf jeden Fall? („Mindestens eine“ heißt: eine oder mehrere. „Höchstens zwei“ heißt: zwei oder weniger.)"
     },
     "w": "Wären alle vier Zahlen kleiner als 10, so wäre ihre Summe kleiner als 40 und der Mittelwert kleiner als 10. Also ist mindestens eine Zahl mindestens 10. Gegenbeispiele widerlegen die anderen Aussagen: 10, 10, 10, 10 / 5, 15, 5, 15 / 9, 9, 9, 13.",
     "a": [
@@ -622,7 +623,7 @@
     "y": "luecken",
     "f": {
      "text": "Mia berechnet den Mittelwert der Zahlen 98, 101, 103, 99 und 104 über den Abstand jeder Zahl von 100 (Zahl minus 100, also −2, +1, +3, −1, +4 mit Vorzeichen). Wie groß ist die Summe dieser fünf Abstände, und wie groß ist der Mittelwert der fünf Zahlen?",
-     "schablone": "Summe der Abweichungen: □, Mittelwert: □",
+     "schablone": "Summe der Abstände: □, Mittelwert: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "Die Abstände von 100 sind −2, +1, +3, −1 und +4. Ihre Summe ist 5, die mittlere Abweichung 5 : 5 = 1. Der Mittelwert ist 100 + 1 = 101.",
@@ -643,7 +644,7 @@
      "luecke": 1,
      "antwort": 505,
      "rechnung": "98 + 101 + 103 + 99 + 104",
-     "beschreibung": "die Zahlen selbst addiert statt ihrer Abweichungen",
+     "beschreibung": "die Zahlen selbst addiert statt ihrer Abstände",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -736,7 +737,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Fünf Zahlen haben den Mittelwert 12. Man streicht die größte dieser Zahlen. Welche Aussage über den Mittelwert der übrigen vier Zahlen stimmt auf jeden Fall?"
+     "text": "Fünf Zahlen haben den Mittelwert 12. Man streicht die größte dieser Zahlen. Welche Aussage über den Mittelwert der übrigen vier Zahlen stimmt auf jeden Fall? („Höchstens 12“ heißt: 12 oder weniger. „Mindestens 1 unter 12“ heißt: 1 oder mehr unter 12.)"
     },
     "w": "Die größte Zahl ist mindestens so groß wie der Mittelwert 12. Streicht man sie, ist der Rest im Mittel höchstens 12. Sind alle Zahlen gleich 12, bleibt der Mittelwert 12; bei 10, 11, 12, 13, 14 sinkt er auf 11,5.",
     "a": [

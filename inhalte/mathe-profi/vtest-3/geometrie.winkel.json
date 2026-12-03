@@ -255,26 +255,26 @@
     },
     "w": "Ein Winkel und sein Gegenüber ergänzen denselben Nachbarwinkel zu 180°, also sind sie gleich groß. Bilden die Geraden einen rechten Winkel, so ist kein Winkel kleiner als 90° und Nachbarwinkel sind gleich groß.",
     "a": [
-     "Gegenüberliegende Winkel sind gleich groß, denn beide ergänzen den Nachbarwinkel zu 180°.",
      "Gegenüberliegende Winkel ergeben zusammen 180°, denn sie liegen auf zwei Geraden.",
      "Mindestens einer der Winkel ist kleiner als 90°, denn die vier Winkel ergeben zusammen 360°.",
+     "Gegenüberliegende Winkel sind gleich groß, denn beide ergänzen den Nachbarwinkel zu 180°.",
      "Je zwei benachbarte Winkel sind verschieden groß, denn sie liegen auf verschiedenen Seiten."
     ],
     "o": {
-     "index": 0
+     "index": 2
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Gegenüberliegende Winkel ergeben zusammen 180°, denn sie liegen auf zwei Geraden.",
      "beschreibung": "Scheitelwinkel mit Nachbarwinkeln verwechselt: Bei α = 65° wäre γ = 65°, nicht 115°",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Mindestens einer der Winkel ist kleiner als 90°, denn die vier Winkel ergeben zusammen 360°.",
      "beschreibung": "den Sonderfall 90° übersehen: Dann sind alle vier Winkel rechte Winkel",
      "fehlbild": null,
@@ -367,11 +367,11 @@
     "a": [
      "α = 72°, β = 108°, γ = 108°, δ = 72°",
      "α = 72°, β = 72°, γ = 108°, δ = 108°",
-     "α = 72°, β = 108°, γ = 72°, δ = 108°",
-     "α = 72°, β = 108°, γ = 72°, δ = 98°"
+     "α = 72°, β = 108°, γ = 72°, δ = 98°",
+     "α = 72°, β = 108°, γ = 72°, δ = 108°"
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "id.geometrie.winkel",
@@ -391,7 +391,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "α = 72°, β = 108°, γ = 72°, δ = 98°",
      "beschreibung": "die vier Winkel ergeben nur 350°, δ müsste wie β 108° sein",
      "fehlbild": null,
@@ -586,11 +586,11 @@
     "a": [
      "Der kleinere Winkel ist 15°, denn der Minutenzeiger hat sich um 15 Minuten gedreht.",
      "Der kleinere Winkel ist 0°, denn beide Zeiger zeigen genau auf die 3.",
-     "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3.",
-     "Der kleinere Winkel ist 7,5°, denn der Stundenzeiger ist schon weitergewandert."
+     "Der kleinere Winkel ist 7,5°, denn der Stundenzeiger ist schon weitergewandert.",
+     "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3."
     ],
     "o": {
-     "index": 3
+     "index": 2
     }
    },
    "regel": "id.geometrie.winkel",
@@ -610,7 +610,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3.",
      "beschreibung": "übersehen, dass sich der Minutenzeiger weiterbewegt hat",
      "fehlbild": null,
@@ -643,11 +643,11 @@
     "a": [
      "Er ist bei jeder vollen Stunde stumpf, also größer als 90°, denn die Zeiger stehen weit auseinander.",
      "Zu jeder vollen Stunde gibt es eine andere volle Stunde mit demselben Winkel, denn 5:00 Uhr und 7:00 Uhr haben beide 150°.",
-     "Er ist durch 30 teilbar, denn der Minutenzeiger steht auf der 12 und der Stundenzeiger auf einer Zahl.",
-     "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt."
+     "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt.",
+     "Er ist durch 30 teilbar, denn der Minutenzeiger steht auf der 12 und der Stundenzeiger auf einer Zahl."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "id.geometrie.winkel",
@@ -667,7 +667,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt.",
      "beschreibung": "6:00 Uhr ist ein Gegenbeispiel: Dort beträgt der kleinere Winkel genau 180°",
      "fehlbild": null,
@@ -698,26 +698,26 @@
     },
     "w": "1:05 Uhr: Minutenzeiger bei 5 · 6° = 30°, Stundenzeiger bei 30° + 5 · 0,5° = 32,5°, Winkel 2,5°. Die anderen: 90°, 180°, 82,5°.",
     "a": [
-     "1:05 Uhr",
      "3:00 Uhr",
      "6:00 Uhr",
+     "1:05 Uhr",
      "12:15 Uhr"
     ],
     "o": {
-     "index": 0
+     "index": 2
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "3:00 Uhr",
      "beschreibung": "um 3:00 Uhr sind es 90°, nicht weniger als bei 1:05 Uhr",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "6:00 Uhr",
      "beschreibung": "um 6:00 Uhr sind es 180°, der größte mögliche Winkel",
      "fehlbild": null,
@@ -855,19 +855,19 @@
     },
     "w": "Der kleine Teil ist 1 Stück, der große 3 Stücke: zusammen 4 Stücke (Zeile 2). Ein Stück ist 22,5°, der kleine Teil 22,5° und der große 67,5°. Zeile 4 zeigt zwar den Widerspruch, entsteht aber erst durch den Fehler in Zeile 2.",
     "a": [
-     "In Zeile 1, denn der große Teil besteht nur aus zwei Stücken und nicht aus dreien.",
      "In Zeile 2, denn 1 + 3 ergibt 4 Stücke zusammen, ein Stück ist 90° : 4 und damit 22,5°.",
+     "In Zeile 1, denn der große Teil besteht nur aus zwei Stücken und nicht aus dreien.",
      "In Zeile 3, denn man muss 90° durch die 3 Stücke und dann noch einmal durch 3 teilen.",
      "In Zeile 4, denn der große Teil kann nicht so groß wie der ganze rechte Winkel sein."
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "In Zeile 1, denn der große Teil besteht nur aus zwei Stücken und nicht aus dreien.",
      "beschreibung": "den großen Teil mit nur zwei statt drei Stücken angenommen",
      "fehlbild": null,
@@ -964,19 +964,19 @@
     },
     "w": "Ein rechter Winkel hat 90°, ein Drittel davon sind 30°. Ein gestreckter Winkel hat 180°, ein Viertel davon sind 45°. Also ist β größer als α, obwohl ein Drittel mehr ist als ein Viertel.",
     "a": [
-     "β ist größer als α, denn 180° : 4 ergibt 45°, mehr als 90° : 3 mit 30°.",
      "α ist größer als β, denn ein Drittel ist größer als ein Viertel.",
+     "β ist größer als α, denn 180° : 4 ergibt 45°, mehr als 90° : 3 mit 30°.",
      "α und β sind gleich groß, denn 90° : 3 und 180° : 4 ergeben beide 45°.",
      "Man kann α und β nicht vergleichen, denn sie gehören zu verschiedenen Winkelarten."
     ],
     "o": {
-     "index": 0
+     "index": 1
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "α ist größer als β, denn ein Drittel ist größer als ein Viertel.",
      "beschreibung": "die Brüche verglichen, aber nicht beachtet, dass sie sich auf verschieden große Winkel beziehen",
      "fehlbild": null,
@@ -1021,19 +1021,19 @@
     },
     "w": "Die drei Winkel liegen nebeneinander und füllen den gestreckten Winkel aus: α + 90° + β = 180°, also α + β = 90°. Die einzelnen Winkel können verschieden sein, zum Beispiel 30° und 60°.",
     "a": [
-     "α und β sind gleich groß, denn sie liegen links und rechts vom rechten Winkel.",
      "α und β ergeben zusammen 90°, denn alle drei Winkel ergeben zusammen 180°.",
+     "α und β sind gleich groß, denn sie liegen links und rechts vom rechten Winkel.",
      "α und β ergeben zusammen 180°, denn sie liegen an derselben Geraden.",
      "α ist größer als β, denn α wird zuerst genannt."
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "α und β sind gleich groß, denn sie liegen links und rechts vom rechten Winkel.",
      "beschreibung": "α und β für gleich groß gehalten: Bei α = 30° ist β = 60°",
      "fehlbild": null,
@@ -1078,19 +1078,19 @@
     },
     "w": "Wären alle drei Teilwinkel größer als 30°, so wäre ihre Summe größer als 90°. Das geht nicht bei einem rechten Winkel. Also ist mindestens ein Teilwinkel höchstens 30° groß. Die anderen Aussagen scheitern an Gegenbeispielen.",
     "a": [
-     "Mindestens ein Teilwinkel ist höchstens 30° groß.",
      "Jeder Teilwinkel ist mindestens 20° groß.",
+     "Mindestens ein Teilwinkel ist höchstens 30° groß.",
      "Mindestens ein Teilwinkel ist größer als 30°.",
      "Keine zwei der Teilwinkel sind gleich groß."
     ],
     "o": {
-     "index": 0
+     "index": 1
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Jeder Teilwinkel ist mindestens 20° groß.",
      "beschreibung": "an gleichmäßige Teile gedacht; 10°, 10° und 70° ist ein Gegenbeispiel",
      "fehlbild": null,
@@ -1242,19 +1242,19 @@
     },
     "w": "Ein stumpfer Winkel liegt zwischen 90° und 180°, ein überstumpfer ist größer als 180°. Der Winkel 135° ist also stumpf.",
     "a": [
-     "Mia hat recht, denn jeder Winkel über 90° ist überstumpf, also auch 135°.",
      "Mia hat nicht recht, denn 135° liegt zwischen 90° und 180°, ist also stumpf.",
+     "Mia hat recht, denn jeder Winkel über 90° ist überstumpf, also auch 135°.",
      "Mia hat nicht recht, denn 135° ist größer als 90° und damit ein gestreckter Winkel.",
      "Mia hat nicht recht, denn überstumpf heißt kleiner als 90° und 135° ist größer."
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Mia hat recht, denn jeder Winkel über 90° ist überstumpf, also auch 135°.",
      "beschreibung": "die Winkelarten nur an 90° getrennt: Überstumpf beginnt erst bei 180°",
      "fehlbild": null,
@@ -1300,12 +1300,12 @@
     "w": "Der stumpfe Winkel ist schon größer als 90°, und der spitze kommt noch dazu. Also ist der Gesamtwinkel immer größer als 90°. Je nach Größe kann er stumpf (100° + 20°), gestreckt (100° + 80°) oder überstumpf (170° + 80°) sein.",
     "a": [
      "Er ist ein gestreckter Winkel, denn ein spitzer und ein stumpfer Winkel ergänzen sich.",
+     "Er ist größer als 90°, denn schon der stumpfe Winkel allein ist größer als 90° und der spitze kommt noch dazu.",
      "Er ist ein stumpfer Winkel, denn der stumpfe Winkel bestimmt die Art des Gesamtwinkels.",
-     "Er ist kleiner als 180°, denn der spitze Winkel ist kleiner als der stumpfe Winkel.",
-     "Er ist größer als 90°, denn schon der stumpfe Winkel allein ist größer als 90° und der spitze kommt noch dazu."
+     "Er ist kleiner als 180°, denn der spitze Winkel ist kleiner als der stumpfe Winkel."
     ],
     "o": {
-     "index": 3
+     "index": 1
     }
    },
    "regel": "id.geometrie.winkel",
@@ -1318,14 +1318,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Er ist ein stumpfer Winkel, denn der stumpfe Winkel bestimmt die Art des Gesamtwinkels.",
      "beschreibung": "übersehen, dass die Summe auch 180° oder mehr sein kann (z. B. 100° + 80° = 180°)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Er ist kleiner als 180°, denn der spitze Winkel ist kleiner als der stumpfe Winkel.",
      "beschreibung": "übersehen, dass die Summe auch über 180° liegen kann (z. B. 170° + 80° = 250°)",
      "fehlbild": null,

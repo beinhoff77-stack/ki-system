@@ -27,40 +27,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Würfel wird 100-mal geworfen. Am Ende soll die relative Häufigkeit der Sechs genau 25 % betragen. Bisher sind 10 Sechsen gefallen. Wie viele Sechsen müssen noch fallen?"
+     "text": "Bei 80 Würfen fiel die Sechs 10-mal. Wie viele Sechsen wären es bei 200 Würfen, wenn die relative Häufigkeit der Sechs gleich bliebe?"
     },
-    "w": "Bei 100 Würfen sind 25 % genau 25 Sechsen. Davon sind schon 10 gefallen, also müssen noch 25 − 10 = 15 Sechsen fallen.",
+    "w": "Die relative Häufigkeit ist 10 : 80 = 0,125 = 12,5 %. Bei 200 Würfen sind 12,5 % davon 0,125 · 200 = 25 Sechsen.",
     "o": {
-     "wert": 15
+     "wert": 25
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.anteil",
-   "loesung_rechnung": "0,25 · 100 − 10",
+   "loesung_rechnung": "10 : 80 · 200",
    "fehlbilder": [
     {
-     "antwort": 25,
-     "rechnung": "0,25 · 100",
-     "beschreibung": "die Sechsen insgesamt angegeben, die schon gefallenen 10 nicht abgezogen",
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "die Sechsen unverändert übernommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 35,
-     "rechnung": "25 + 10",
-     "beschreibung": "die schon gefallenen Sechsen zu 25 addiert statt abgezogen",
+     "antwort": 120,
+     "rechnung": "200 − 80",
+     "beschreibung": "den Unterschied der Würfe als Sechsen angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 2.5,
-     "rechnung": "25 : 10",
-     "beschreibung": "25 durch die schon gefallenen 10 geteilt",
+     "antwort": 20,
+     "rechnung": "200 : 10",
+     "beschreibung": "die Zahl der Würfe durch die Sechsen geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|nötige weitere Treffer für Zielhäufigkeit"
+   "idee": "parameter|gleiche relative Häufigkeit bei mehr Würfen"
   },
   {
    "kennung": "VT3-030",
@@ -251,7 +251,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "In der Klasse 6a wählen 8 von 25 Kindern Fußball, in der 6b 9 von 30 Kindern. Jonas sagt: „In der 6b ist Fußball beliebter, denn dort wählen mehr Kinder Fußball.“ Stimmt das?"
+     "text": "In der Klasse 6a wählen 8 von 25 Kindern Fußball, in der 6b 9 von 30 Kindern. Jonas sagt: „In der 6b wählen mehr Kinder Fußball, also ist Fußball dort bei einem größeren Teil der Klasse beliebt.“ Stimmt das?"
     },
     "w": "Wegen der verschiedenen Klassengrößen vergleicht man Anteile: 8 : 25 = 0,32 = 32 % und 9 : 30 = 0,30 = 30 %. In der 6a ist Fußball beliebter.",
     "a": [
@@ -312,7 +312,7 @@
     },
     "w": "Bei 120 Würfen fallen k Sechsen mit k von 0 bis 120. Die relative Häufigkeit k : 120 liegt also im Bereich von 0 % bis 100 %. Dass sie genau 1/6 beträgt (20 Sechsen), ist möglich, aber nicht sicher; auch 0 Sechsen sind möglich.",
     "a": [
-     "Sie beträgt genau 1/6, denn die Sechs hat die Wahrscheinlichkeit 1/6.",
+     "Sie beträgt genau 1/6, denn bei einem Würfel fällt die Sechs in einem von sechs Fällen.",
      "Sie liegt im Bereich von 0 % bis 100 %, denn es können nicht mehr Sechsen fallen, als Würfe gemacht werden.",
      "Sie ist größer als 0, denn die Sechs steht auf dem Würfel.",
      "Sie ist kleiner als die relative Häufigkeit der Eins, denn die Sechs ist die größte Zahl auf dem Würfel und fällt deshalb seltener."
@@ -325,8 +325,8 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie beträgt genau 1/6, denn die Sechs hat die Wahrscheinlichkeit 1/6.",
-     "beschreibung": "relative Häufigkeit und Wahrscheinlichkeit gleichgesetzt: Bei 120 Würfen sind 20 Sechsen möglich, aber nicht sicher",
+     "antwort": "Sie beträgt genau 1/6, denn bei einem Würfel fällt die Sechs in einem von sechs Fällen.",
+     "beschreibung": "die relative Häufigkeit mit dem Anteil 1/6 gleichgesetzt, der nur im Durchschnitt zu erwarten ist: Bei 120 Würfen sind 20 Sechsen möglich, aber nicht sicher",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -584,7 +584,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "In einem Säulendiagramm, dessen Achse bei 0 beginnt, ist die Säule „Rad“ 6 cm und die Säule „Bus“ 3 cm hoch. Welche Aussage stimmt?"
+     "text": "In einem Säulendiagramm mit einem einzigen Maßstab, dessen Achse bei 0 beginnt, ist die Säule „Rad“ 6 cm und die Säule „Bus“ 3 cm hoch. Welche Aussage stimmt?"
     },
     "w": "Bei Achsenbeginn 0 gilt: doppelt so hohe Säule, doppelt so viele Kinder. 6 : 3 = 2. Der Maßstab ändert daran nichts.",
     "a": [
@@ -866,39 +866,39 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Auf der Achse eines Säulendiagramms stehen von unten nach oben im gleichen Abstand die Zahlen 0, 10, 20, 40, 80 und 160. Eine Säule reicht bis zur 80, eine andere bis zur 20. Wie viel Mal so groß ist der Wert der ersten Säule wie der Wert der zweiten?"
+     "text": "Ein Diagramm zeigt statt Säulen Geldsäcke. Der Sack für 2 Millionen Euro ist doppelt so hoch und doppelt so breit gezeichnet wie der Sack für 1 Million Euro. Wie viel Mal so groß ist die gezeichnete Fläche des größeren Sacks?"
     },
-    "w": "Die Zahlen auf der Achse wachsen nicht gleichmäßig, obwohl die Striche gleiche Abstände haben. Der Wert der ersten Säule ist 80, der der zweiten 20: 80 : 20 = 4. Die Säulen sind aber nur 4 und 2 Striche hoch, sie täuschen also nur das Doppelte vor.",
+    "w": "Höhe und Breite werden beide verdoppelt, die Fläche wird also 2 · 2 = 4-mal so groß. Gezeigt wird aber nur das Doppelte an Geld. Bilder statt Säulen täuschen den Eindruck.",
     "o": {
      "wert": 4
     }
    },
    "regel": "id.daten.kennzahl",
-   "loesung_rechnung": "80 : 20",
+   "loesung_rechnung": "2 · 2",
    "fehlbilder": [
     {
      "antwort": 2,
-     "rechnung": "4 : 2",
-     "beschreibung": "die Nummern der Striche (vierter und zweiter) statt der Zahlen verglichen",
+     "rechnung": "2",
+     "beschreibung": "nur die Höhe beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 60,
-     "rechnung": "80 − 20",
-     "beschreibung": "den Unterschied der Werte statt ihr Verhältnis angegeben",
+     "antwort": 3,
+     "rechnung": "2 + 1",
+     "beschreibung": "die Zahlen addiert statt die beiden Faktoren zu multiplizieren",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 8,
-     "rechnung": "160 : 20",
-     "beschreibung": "die oberste Zahl der Achse statt der 80 genommen",
+     "rechnung": "2 · 2 · 2",
+     "beschreibung": "wie bei einem Volumen mit drei Faktoren gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "pruefen|Strich auf der Achse gegen Zahl an der Achse"
+   "idee": "pruefen|Bilder statt Säulen: Fläche wächst quadratisch"
   },
   {
    "kennung": "VT3-045",
@@ -918,7 +918,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Zwei Vereine werben mit ihren neuen Mitgliedern. Verein A: „Wir haben 50 % mehr Mitglieder!“ (von 4 auf 6 Mitglieder). Verein B: „Wir haben 10 % mehr Mitglieder.“ (von 200 auf 220 Mitglieder). Welche Aussage stimmt?"
+     "text": "Zwei Vereine werben mit ihren neuen Mitgliedern. Verein A: „Wir haben 50 % mehr Mitglieder!“ (von 4 auf 6 Mitglieder). Verein B: „Wir haben 10 % mehr Mitglieder.“ (von 200 auf 220 Mitglieder). Welcher Verein hat, in Personen gezählt, mehr neue Mitglieder dazubekommen? Welche Aussage stimmt?"
     },
     "w": "A: 6 − 4 = 2 neue Mitglieder, B: 220 − 200 = 20 neue Mitglieder. Ein großer Prozentsatz von einem kleinen Ausgangswert kann eine kleine Anzahl sein; die Prozentzahlen gehören zu verschieden großen Ausgangswerten.",
     "a": [
@@ -975,7 +975,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Der Anteil ist um 10 gestiegen, denn 30 − 20 = 10.\nZeile 2: Der Anteil ist also um 10 % gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent ist der Anteil wirklich gestiegen?",
+     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Der Anteil ist um 10 gestiegen, denn 30 − 20 = 10.\nZeile 2: Der Anteil ist also um 10 % seines alten Werts gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent seines alten Werts ist der Anteil wirklich gestiegen?",
      "schablone": "Fehler in Zeile □, wirklich um □ %",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1030,7 +1030,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viel Prozent sind die Verkäufe im ganzen Jahr gestiegen?"
+     "text": "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viel Prozent ihres Anfangswerts (40 Stück) sind die Verkäufe im ganzen Jahr gestiegen?"
     },
     "w": "Im ganzen Jahr: 26 : 40 = 0,65 = 65 % Anstieg. Im Ausschnitt: 6 : 60 = 10 %. Der Ausschnitt lässt den Anstieg viel kleiner wirken, als er im ganzen Jahr war.",
     "o": {

@@ -1,0 +1,121 @@
+{
+  "VT3-099": {
+    "antwort": 75,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Die beiden Nachbarwinkel ergeben 180°, einer ist 30° größer. Eine Gleichung steht nicht in den Lernkarten, deshalb habe ich gerechnet: (180 − 30) : 2 = 75, der größere ist 105."
+  },
+  "VT3-100": {
+    "antwort": 2,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Gegenüberliegende Winkel sind gleich groß, also 100°, 100°; die Nachbarn sind 180 − 100 = 80°, 80°. Zwei sind kleiner als 90°."
+  },
+  "VT3-101": {
+    "antwort": [2, 80],
+    "unbekannte_woerter": ["S (Name des Schnittpunkts, in den Karten nicht erklärt)", "α, γ, δ (Winkelnamen; in den Karten ist nur β erklärt)"],
+    "zweite_lesart": "Wer „gegenüber“ mit „neben“ verwechselt, hält Zeile 2 für richtig und findet dann im Text keinen Fehler mehr.",
+    "lesen": "einmal",
+    "unsicher": "mittel – Zeile 2 sagt, γ liegt gegenüber von β. Ich habe nachgeschaut: γ ist ein Nachbarwinkel von β, also 180 − 100 = 80. Ich musste genau auf die Lage der Winkel achten."
+  },
+  "VT3-103": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Gegenüberliegende Winkel ergänzen denselben Nachbarwinkel zu 180°, deshalb sind sie gleich groß. Bei B, C und D habe ich ein Gegenbeispiel gefunden."
+  },
+  "VT3-104": {
+    "antwort": 110,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Gegenüberliegende Winkel sind gleich groß, also α = γ = 70°. Der Nachbarwinkel β ist 180 − 70 = 110°. Ich musste erst den Schritt über die Gleichheit finden."
+  },
+  "VT3-106": {
+    "antwort": 45,
+    "unbekannte_woerter": ["Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)"],
+    "zweite_lesart": "Wer den Stundenzeiger auf der 4 stehen lässt, käme auf 60°; der Text sagt aber, er wandert weiter.",
+    "lesen": "einmal",
+    "unsicher": "mittel – Um 4:30 steht der Minutenzeiger auf der 6 (180°). Der Stundenzeiger ist bei 4 (120°) und wandert um 15° weiter (30 Minuten, 1° in 2 Minuten), also 135°. 180 − 135 = 45."
+  },
+  "VT3-109": {
+    "antwort": "D",
+    "unbekannte_woerter": ["Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Der Minutenzeiger steht um 3:15 auf der 3 (90°). Der Stundenzeiger wandert in 15 Minuten 7,5° weiter, also ist der Winkel 7,5°."
+  },
+  "VT3-110": {
+    "antwort": "C",
+    "unbekannte_woerter": ["teilbar (Fachwort, in den Karten nicht erklärt)", "Stundenzeiger (in der Regel nur erwähnt, nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Bei den vollen Stunden ist der Winkel 30°, 60° … 180°, bei 12:00 sogar 0°. Bei B bin ich bei 12:00 und 6:00 hängen geblieben: 0° und 180° kommen nur einmal vor. C stimmt immer, weil jeder Winkel ein Vielfaches von 30° ist."
+  },
+  "VT3-113": {
+    "antwort": 45,
+    "unbekannte_woerter": ["Teilwinkel (in den Karten nur umschrieben: „Die Teile einer geteilten Ecke“)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Die Teile sind x, 2x und 3x, zusammen 6x = 90°. Also x = 15°, der dritte Teil ist 45°. Das Rechnen mit Teilen steht nicht ausdrücklich in den Karten."
+  },
+  "VT3-115": {
+    "antwort": 18,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Um einen Punkt ergeben die Winkel 360°. 360 : 20 = 18 Stücke."
+  },
+  "VT3-117": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Die drei Winkel ergeben 180°, der rechte ist 90°, also ist α + β = 90°. Bei C habe ich gesehen, dass sie nicht die ganze Gerade füllen."
+  },
+  "VT3-118": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer – Die drei Teile ergeben 90°, also ist der kleinste höchstens 30° (der Durchschnitt). Das steht nicht in den Karten; ich habe B, C und D mit Beispielen widerlegt."
+  },
+  "VT3-119": {
+    "antwort": 55,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Der rechte Winkel ist 90°. Mit dem kleineren Teil x ist der größere x + 20, zusammen 2x + 20 = 90, also x = 35 und der größere 55°. Eine Gleichung steht nicht in den Karten."
+  },
+  "VT3-120": {
+    "antwort": 20,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer – Der Nachbar ist 180 − α, nach dem Verdreifachen 180 − 3α. Der Unterschied ist 2α = 40. Das steht nicht in den Karten; ich habe 20° ausprobiert: Nachbar 160°, verdreifacht 60°, Nachbar 120°, Unterschied 40°."
+  },
+  "VT3-121": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – stumpf ist zwischen 90° und 180°, überstumpf erst ab 180°. Mia verwechselt beides."
+  },
+  "VT3-122": {
+    "antwort": "D",
+    "unbekannte_woerter": ["spitzer Winkel (nur im Aufgabentext erklärt: kleiner als 90°)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Der stumpfe Winkel ist schon größer als 90°, der spitze kommt dazu. Bei A, B und C habe ich Gegenbeispiele gefunden, zum Beispiel 80° + 170° = 250°."
+  },
+  "VT3-123": {
+    "antwort": 1,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn man 180° zu den stumpfen Winkeln zählt, wären es 2 (110° und 180°).",
+    "lesen": "einmal",
+    "unsicher": "leicht – Stumpf ist zwischen 90° und 180°, also nur 110°. Die Grenze 180° ist als gestreckter Winkel erklärt, deshalb zähle ich sie nicht mit."
+  }
+}

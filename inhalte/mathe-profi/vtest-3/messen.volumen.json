@@ -27,41 +27,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Bei einem Quader wird die Länge um 50 % vergrößert, die Breite um 20 % verkleinert und die Höhe verdoppelt. Um wie viel Prozent ändert sich das Volumen?"
+     "text": "Bei einem Quader wird die Länge verdoppelt, die Breite verdreifacht und die Höhe halbiert. Das Volumen wird dadurch wie viel Mal so groß?"
     },
-    "w": "Die Faktoren wirken zusammen: 1,5 · 0,8 · 2 = 2,4. Das neue Volumen ist 240 % des alten, also um 140 % größer. Die Prozentzahlen der drei Änderungen darf man nicht addieren (50 − 20 + 100 = 130).",
+    "w": "Jede Kante ändert das Volumen mit ihrem Faktor: 2 · 3 · 0,5 = 3. Das Volumen wird 3-mal so groß.",
     "o": {
-     "wert": 140,
-     "einheit": "%"
+     "wert": 3
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "1,5 · 0,8 · 2 · 100 − 100",
+   "loesung_rechnung": "2 · 3 · 0,5",
    "fehlbilder": [
     {
-     "antwort": 130,
-     "rechnung": "50 − 20 + 100",
-     "beschreibung": "die Prozentzahlen der drei Änderungen addiert statt die Faktoren zu multiplizieren",
+     "antwort": 5.5,
+     "rechnung": "2 + 3 + 0,5",
+     "beschreibung": "die Faktoren addiert statt multipliziert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 240,
-     "rechnung": "1,5 · 0,8 · 2 · 100",
-     "beschreibung": "den neuen Wert in Prozent des alten angegeben, nicht die Änderung",
+     "antwort": 6,
+     "rechnung": "2 · 3",
+     "beschreibung": "die Halbierung der Höhe vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 100,
-     "rechnung": "100",
-     "beschreibung": "nur die Verdopplung der Höhe als Änderung des Volumens gerechnet",
+     "antwort": 12,
+     "rechnung": "2 · 3 · 2",
+     "beschreibung": "die Höhe verdoppelt statt halbiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|Kantenänderungen in Prozent, Faktoren statt Prozentzahlen"
+   "idee": "was_waere_wenn|Kanten verdoppelt, verdreifacht, halbiert: Faktor für das Volumen"
   },
   {
    "kennung": "VT3-002",
@@ -81,40 +80,39 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Die drei Kanten eines Quaders verhalten sich wie 1 : 2 : 3. Das Volumen des Quaders ist 48 cm³. Wie lang ist die kürzeste Kante in cm?"
+     "text": "Wie viele Würfel mit 2 cm Kante passen genau in einen Quader, der 6 cm lang, 4 cm breit und 8 cm hoch ist?"
     },
-    "w": "Die Kanten sind x, 2x und 3x. Das Volumen ist x · 2x · 3x = 6 · x · x · x = 48, also x · x · x = 8. Wegen 2 · 2 · 2 = 8 ist x = 2. Die Kanten sind 2 cm, 4 cm und 6 cm; Probe: 2 · 4 · 6 = 48.",
+    "w": "Der Quader hat 6 · 4 · 8 = 192 cm³. Ein Würfel mit 2 cm Kante hat 2 · 2 · 2 = 8 cm³. Es passen 192 : 8 = 24 Würfel. Probe: 3 · 2 · 4 = 24.",
     "o": {
-     "wert": 2,
-     "einheit": "cm"
+     "wert": 24
     }
    },
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "(48 : 6) : 4",
+   "loesung_rechnung": "6 · 4 · 8 : 8",
    "fehlbilder": [
     {
-     "antwort": 8,
-     "rechnung": "48 : 6",
-     "beschreibung": "durch 6 geteilt und das Ergebnis x · x · x = 8 als Kante angegeben",
+     "antwort": 192,
+     "rechnung": "6 · 4 · 8",
+     "beschreibung": "das Volumen in cm³ als Zahl der Würfel angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 4,
-     "rechnung": "48 : 12",
-     "beschreibung": "durch die Summe 1 + 2 + 3 + 6 der Verhältniszahlen geteilt",
+     "antwort": 96,
+     "rechnung": "6 · 4 · 8 : 2",
+     "beschreibung": "durch die Kante 2 cm statt durch das Würfelvolumen 8 cm³ geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 16,
-     "rechnung": "48 : 3",
-     "beschreibung": "nur durch die längste Verhältniszahl geteilt",
+     "antwort": 18,
+     "rechnung": "6 + 4 + 8",
+     "beschreibung": "die Kanten addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zusammenhang|drei Kanten im Verhältnis 1 : 2 : 3, kürzeste Kante aus dem Volumen"
+   "idee": "zusammenhang|Würfel mit 2 cm Kante in einem Quader"
   },
   {
    "kennung": "VT3-003",
@@ -134,39 +132,39 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Papierstapel ist 21 cm lang, 30 cm breit und 3 cm hoch und besteht aus 120 gleichen Blättern. Wie viele Blätter gehören zu einem Stapel mit derselben Länge und Breite, der 5 cm hoch ist?"
+     "text": "Ein Quader ist 4 cm lang, 5 cm breit und 6 cm hoch. Er wird 2 cm höher. Wie viele Würfel mit 1 cm Kante passen danach mehr hinein?"
     },
-    "w": "Bei gleicher Länge und Breite ist das Volumen des Stapels proportional zu seiner Höhe. 3 cm Höhe sind 120 Blätter, also 1 cm Höhe 40 Blätter. 5 cm Höhe sind 5 · 40 = 200 Blätter.",
+    "w": "Die neue Schicht ist 4 cm lang, 5 cm breit und 2 cm hoch: 4 · 5 · 2 = 40 cm³. Es passen 40 Würfel mehr hinein.",
     "o": {
-     "wert": 200
+     "wert": 40
     }
    },
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "120 : 3 · 5",
+   "loesung_rechnung": "4 · 5 · 2",
    "fehlbilder": [
     {
-     "antwort": 360,
-     "rechnung": "120 · 3",
-     "beschreibung": "die Zahl der Blätter mit der Höhe malgenommen",
+     "antwort": 160,
+     "rechnung": "4 · 5 · 8",
+     "beschreibung": "das neue Volumen statt des Unterschieds angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 72,
-     "rechnung": "120 · 3 : 5",
-     "beschreibung": "die Höhen vertauscht: je höher der Stapel, desto weniger Blätter",
+     "antwort": 8,
+     "rechnung": "4 · 2",
+     "beschreibung": "nur mit einer Kante und der Höhenzunahme gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 125,
-     "rechnung": "120 + 5",
-     "beschreibung": "die neue Höhe zur Blätterzahl addiert",
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Höhenzunahme als Zahl der Würfel angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Papierstapel: Höhe und Blattzahl proportional"
+   "idee": "transfer|Quader wird höher: zusätzliche Einheitswürfel"
   },
   {
    "kennung": "VT3-004",
@@ -241,7 +239,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Quader ist 2 m lang, 30 cm breit und 50 cm hoch. Welche Rechnung liefert sein Volumen in dm³?"
+     "text": "Ein Quader ist 2 m lang, 30 cm breit und 50 cm hoch (1 m = 10 dm, 1 dm = 10 cm). Welche Rechnung liefert sein Volumen in dm³?"
     },
     "w": "Alle Kanten müssen in derselben Einheit stehen: 2 m = 20 dm, 30 cm = 3 dm, 50 cm = 5 dm. Das Volumen ist 20 · 3 · 5 = 300 dm³.",
     "a": [
@@ -298,39 +296,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Aus lauter gleichen Quadern mit den Kanten 1 cm, 2 cm und 4 cm soll ein möglichst kleiner Würfel gebaut werden. Wie viele Quader braucht man dafür?"
+     "text": "Ein Quader besteht aus lauter gleichen Würfeln, die jeweils 8 cm³ Volumen haben. Er hat 3 Schichten, in jeder Schicht liegen 4 Reihen mit je 5 Würfeln. Wie groß ist das Volumen des Quaders in cm³?"
     },
-    "w": "Die Kante des Würfels muss ein Vielfaches von 4 cm sein, denn jeder Quader ist 4 cm lang. Der kleinste Würfel hat 4 cm Kantenlänge und das Volumen 4 · 4 · 4 = 64 cm³. Ein Quader hat 1 · 2 · 4 = 8 cm³. Man braucht 64 : 8 = 8 Quader (in jeder Schicht 2, vier Schichten).",
+    "w": "Je Schicht 4 · 5 = 20 Würfel, bei 3 Schichten 60 Würfel. Jeder Würfel hat 8 cm³: 60 · 8 = 480 cm³.",
     "o": {
-     "wert": 8
+     "wert": 480,
+     "einheit": "cm³"
     }
    },
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "4 · 4 · 4 : (1 · 2 · 4)",
+   "loesung_rechnung": "3 · 4 · 5 · 8",
    "fehlbilder": [
     {
-     "antwort": 64,
-     "rechnung": "4 · 4 · 4",
-     "beschreibung": "das Volumen des Würfels als Zahl der Quader angegeben",
+     "antwort": 60,
+     "rechnung": "3 · 4 · 5",
+     "beschreibung": "die Zahl der Würfel als Volumen angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 4,
-     "rechnung": "4",
-     "beschreibung": "die Kantenlänge des Würfels als Zahl der Quader genommen",
+     "antwort": 12,
+     "rechnung": "3 + 4 + 5",
+     "beschreibung": "die Zahlen addiert statt multipliziert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 2,
-     "rechnung": "4 : 2",
-     "beschreibung": "nur die längste Kante durch die mittlere geteilt",
+     "antwort": 96,
+     "rechnung": "(3 + 4 + 5) · 8",
+     "beschreibung": "die Zahlen addiert und mit 8 malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|kleinster Würfel aus gleichen Quadern"
+   "idee": "transfer|Würfel mit 8 cm³ in Schichten und Reihen"
   },
   {
    "kennung": "VT3-007",
@@ -796,34 +795,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Quader ist 10 cm lang und hat das Volumen 270 cm³. Seine Höhe ist dreimal so groß wie seine Breite. Wie breit ist der Quader?"
+     "text": "Ein Aquarium hat innen eine Grundfläche von 8 dm mal 5 dm und enthält 48 Liter Wasser. Wie viele Liter müssen noch hinein, damit das Wasser 4 dm hoch steht?"
     },
-    "w": "Grundfläche · Länge: Breite · Höhe = 270 : 10 = 27 cm². Die Höhe ist 3 · Breite, also 3 · Breite · Breite = 27, Breite · Breite = 9. Die Breite ist 3 cm.",
+    "w": "Bei 4 dm Höhe passen 8 · 5 · 4 = 160 dm³ = 160 Liter hinein. Schon drin sind 48 Liter. Es fehlen 160 − 48 = 112 Liter.",
     "o": {
-     "wert": 3,
-     "einheit": "cm"
+     "wert": 112,
+     "einheit": "l"
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "270 : 10 : 9",
+   "loesung_rechnung": "8 · 5 · 4 − 48",
    "fehlbilder": [
     {
-     "antwort": 9,
-     "rechnung": "270 : 10 : 3",
-     "beschreibung": "Breite · Breite = 9 gefunden, aber die Wurzel vergessen",
+     "antwort": 160,
+     "rechnung": "8 · 5 · 4",
+     "beschreibung": "das schon vorhandene Wasser nicht abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 27,
-     "rechnung": "270 : 10",
-     "beschreibung": "nur durch die Länge geteilt: 27 ist Breite mal Höhe",
+     "antwort": 208,
+     "rechnung": "8 · 5 · 4 + 48",
+     "beschreibung": "das vorhandene Wasser addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2.8,
+     "rechnung": "4 − 48 : 40",
+     "beschreibung": "die fehlende Höhe in dm statt der fehlenden Liter angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Höhe aus Volumen und Verhältnis zur Länge"
+   "idee": "umkehr|Wasser nachfüllen bis 4 dm Höhe"
   },
   {
    "kennung": "VT3-016",
@@ -1012,14 +1018,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Quader hat das Volumen 36 cm³ und Kantenlängen, die alle ganze Zahlen in cm sind. Welche Länge kann keine seiner Kanten sein?"
+     "text": "Die Quader A und B sind gleich hoch. Das Volumen von A ist doppelt so groß wie das Volumen von B. Welche Aussage über die Grundflächen stimmt?"
     },
-    "w": "Jede Kante eines solchen Quaders muss das Volumen 36 teilen, denn die beiden anderen Kanten sind ganze Zahlen. 36 ist nicht durch 5 teilbar, also kann keine Kante 5 cm lang sein. Für 4, 6 und 9 gibt es die Quader 4 · 3 · 3, 6 · 2 · 3 und 9 · 2 · 2.",
+    "w": "Rückwärts gilt: Grundfläche = Volumen : Höhe. Bei gleicher Höhe hat der Quader mit dem doppelten Volumen auch die doppelte Grundfläche. Beispiel: B hat 20 cm³, A hat 40 cm³, beide 5 cm hoch: 4 cm² gegen 8 cm².",
     "a": [
-     "5 cm, denn 36 : 5 = 7,2 ist keine ganze Zahl und 5 teilt das Volumen nicht",
-     "4 cm, denn 36 : 4 = 9 ist eine ganze Zahl und 4 teilt das Volumen",
-     "6 cm, denn 36 : 6 = 6 ist eine ganze Zahl und 6 teilt das Volumen",
-     "9 cm, denn 36 : 9 = 4 ist eine ganze Zahl und 9 teilt das Volumen"
+     "Die Grundfläche von A ist doppelt so groß, denn Grundfläche = Volumen : Höhe und die Höhe ist gleich.",
+     "Die Grundflächen sind gleich groß, denn die Höhe ist bei beiden Quadern gleich und nur die Höhe zählt.",
+     "Die Grundfläche von A ist halb so groß, denn A hat das größere Volumen und braucht weniger Platz am Boden.",
+     "Das lässt sich nicht sagen, denn man kennt weder die Länge noch die Breite der beiden Quader."
     ],
     "o": {
      "index": 0
@@ -1029,27 +1035,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "4 cm, denn 36 : 4 = 9 ist eine ganze Zahl und 4 teilt das Volumen",
-     "beschreibung": "den Quader 4 · 3 · 3 nicht nachgerechnet: Er hat das Volumen 36 cm³, die Länge 4 cm ist möglich",
+     "antwort": "Die Grundflächen sind gleich groß, denn die Höhe ist bei beiden Quadern gleich und nur die Höhe zählt.",
+     "beschreibung": "übersehen, dass bei gleicher Höhe das Volumen von der Grundfläche abhängt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "6 cm, denn 36 : 6 = 6 ist eine ganze Zahl und 6 teilt das Volumen",
-     "beschreibung": "den Quader 6 · 2 · 3 nicht nachgerechnet: Er hat das Volumen 36 cm³, die Länge 6 cm ist möglich",
+     "antwort": "Die Grundfläche von A ist halb so groß, denn A hat das größere Volumen und braucht weniger Platz am Boden.",
+     "beschreibung": "größeres Volumen mit kleinerer Grundfläche verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "9 cm, denn 36 : 9 = 4 ist eine ganze Zahl und 9 teilt das Volumen",
-     "beschreibung": "den Quader 9 · 2 · 2 nicht nachgerechnet: Er hat das Volumen 36 cm³, die Länge 9 cm ist möglich",
+     "antwort": "Das lässt sich nicht sagen, denn man kennt weder die Länge noch die Breite der beiden Quader.",
+     "beschreibung": "nicht erkannt, dass man nur Volumen und Höhe braucht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenbeispiel|welche Kantenlänge ist bei 36 cm³ unmöglich"
+   "idee": "was_waere_wenn|gleiche Höhe, doppeltes Volumen: Grundfläche"
   },
   {
    "kennung": "VT3-020",
@@ -1069,42 +1075,50 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Quader hat das Volumen 180 cm³. Bei gleicher Grundfläche und einer um 3 cm größeren Höhe hätte er das Volumen 240 cm³. Wie groß ist die Grundfläche, und wie hoch ist der Quader?",
-     "schablone": "Grundfläche □ cm², Höhe □ cm",
+     "text": "Ein Quader hat die Grundfläche 12 cm² und das Volumen 84 cm³. Wie hoch ist er, und welches Volumen hätte er bei halb so großer Höhe und gleicher Grundfläche?",
+     "schablone": "Höhe □ cm, Volumen □ cm³",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die zusätzlichen 3 cm Höhe machen 240 − 180 = 60 cm³ aus. Also ist die Grundfläche 60 : 3 = 20 cm². Die Höhe des ersten Quaders ist 180 : 20 = 9 cm. Probe: 20 · 12 = 240.",
+    "w": "Höhe = Volumen : Grundfläche = 84 : 12 = 7 cm. Bei halber Höhe 3,5 cm ist das Volumen 12 · 3,5 = 42 cm³, also halb so groß.",
     "o": {
      "werte": [
-      20,
-      9
+      7,
+      42
      ]
     }
    },
    "regel": "id.flaeche_raum.aus_dem_quader",
    "loesung_rechnung": [
-    "(240 − 180) : 3",
-    "180 : 20"
+    "84 : 12",
+    "84 : 12 : 2 · 12"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 60,
-     "rechnung": "240 − 180",
-     "beschreibung": "den Unterschied der Volumina als Grundfläche genommen",
+     "antwort": 72,
+     "rechnung": "84 − 12",
+     "beschreibung": "das Volumen minus die Grundfläche gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 1,
-     "antwort": 80,
-     "rechnung": "240 : 3",
-     "beschreibung": "das größere Volumen durch den Höhenzuwachs geteilt",
+     "luecke": 2,
+     "antwort": 84,
+     "rechnung": "84",
+     "beschreibung": "das Volumen nicht verändert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 168,
+     "rechnung": "84 · 2",
+     "beschreibung": "das Volumen verdoppelt statt halbiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|größere Höhe bei gleicher Grundfläche"
+   "idee": "was_waere_wenn|halbe Höhe bei gleicher Grundfläche"
   },
   {
    "kennung": "VT3-021",
@@ -1124,7 +1138,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Quader ist aus Würfeln mit je 2 cm Kantenlänge gebaut. In der Länge liegen 3 Würfel, in der Breite 2 Würfel. Der Quader hat das Volumen 192 cm³. Wie hoch ist der Quader in cm?"
+     "text": "Ein Quader ist aus Würfeln mit je 2 cm Kantenlänge gebaut. Die Länge besteht aus 3 Würfeln, die Breite aus 2 Würfeln. Der Quader hat das Volumen 192 cm³. Wie hoch ist der Quader in cm?"
     },
     "w": "Ein Würfel hat 2 · 2 · 2 = 8 cm³. Es sind 192 : 8 = 24 Würfel. In einer Schicht liegen 3 · 2 = 6 Würfel, also gibt es 24 : 6 = 4 Schichten. Jede Schicht ist 2 cm hoch: 4 · 2 = 8 cm. Kontrolle: Der Quader ist 6 cm lang, 4 cm breit, 8 cm hoch: 6 · 4 · 8 = 192.",
     "o": {
@@ -1177,7 +1191,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einen Karton, der innen 50 cm lang, 40 cm breit und 30 cm hoch ist, werden würfelförmige Päckchen mit 15 cm Kantenlänge gestapelt. Die Päckchen stehen gerade (Kanten parallel zu den Kartonkanten). Wie viele Päckchen passen höchstens hinein?"
+     "text": "In einen Karton, der innen 50 cm lang, 40 cm breit und 30 cm hoch ist, werden würfelförmige Päckchen mit 15 cm Kantenlänge gestapelt. Die Päckchen stehen gerade (Kanten parallel zu den Kartonkanten). Wie viele Päckchen passen hinein? Es zählen nur ganze Päckchen."
     },
     "w": "Es zählt, wie viele Päckchen in jeder Richtung passen: 50 : 15 = 3 Rest 5, 40 : 15 = 2 Rest 10, 30 : 15 = 2. Das sind 3 · 2 · 2 = 12 Päckchen. Aus dem Volumenverhältnis (etwa 17,8) darf man nicht schließen, weil an den Rändern Platz verloren geht.",
     "o": {
@@ -1287,7 +1301,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Lena berechnet die Luft in einem Zimmer.\nZeile 1: Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch.\nZeile 2: Das Volumen ist 4 · 3 · 250 = 3 000 m³.\nZeile 3: Das sind 3 000 000 Liter Luft.\nZeile 4: Das ist sehr viel für ein Zimmer. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig?",
+     "text": "Lena berechnet die Luft in einem Zimmer.\nZeile 1: Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch.\nZeile 2: Das Volumen ist 4 · 3 · 250 = 3 000 m³.\nZeile 3: Das sind 3 000 000 Liter Luft.\nZeile 4: Das ist sehr viel für ein Zimmer. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig? (1 m = 100 cm)",
      "schablone": "Fehler in Zeile □, richtig: □ m³",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1452,7 +1466,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein quaderförmiges Becken, das überall gleich breit ist, wird mit gleichmäßigem Zufluss gefüllt. Nach 2 Stunden steht das Wasser 30 cm hoch. Wann steht es 90 cm hoch?"
+     "text": "Ein quaderförmiges Becken, das überall gleich breit ist, wird mit gleichmäßigem Zufluss gefüllt, das Wasser steigt in jeder Stunde gleich viel. Nach 2 Stunden steht das Wasser 30 cm hoch. Wann steht es 90 cm hoch?"
     },
     "w": "Bei gleichmäßigem Zufluss und gleicher Grundfläche steigt das Wasser gleichmäßig: 30 cm in 2 Stunden, also 15 cm je Stunde. 90 cm sind 3 mal 30 cm, das dauert 3 mal 2 Stunden, also 6 Stunden. Länge und Breite werden dafür nicht gebraucht.",
     "a": [

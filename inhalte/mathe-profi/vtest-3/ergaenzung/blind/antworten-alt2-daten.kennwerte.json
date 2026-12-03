@@ -1,0 +1,100 @@
+{
+  "VT3-050": {
+    "antwort": 10,
+    "unbekannte_woerter": ["verdreifacht (Rechenwort, in den Lernkarten nicht erklärt; ich lese „mal 3“)", "verkleinert (Rechenwort; ich lese „minus 4“)"],
+    "zweite_lesart": "Erst um 4 verkleinern, dann verdreifachen: 3 · (x − 4) = 3x − 12. Dann wäre der alte Mittelwert (26 + 12) : 3 = 12,67 (38/3). Der Text sagt aber ausdrücklich erst verdreifacht, dann verkleinert.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Aufgabe verlangt, vom Mittelwert der veränderten Zahlen auf den Mittelwert der alten zurückzuschließen. Die Merke-Zeile nennt Summe = Mittelwert · Anzahl, aber nicht, wie sich der Mittelwert ändert, wenn jede Zahl vervielfacht und dann verkleinert wird. Ich habe 3 · alter Mittelwert − 4 = 26 gerechnet, also 10."
+  },
+  "VT3-051": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "„ein Kind der Klasse“ als „ein Kind, das etwas gespart hat“ gelesen (nur die 16 Kinder): dann 10 € und Antwort A.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 16 · 10 = 160 € insgesamt; 160 : 20 = 8 €. Die Summe-Regel steht in der Merke-Zeile und auf der Karte."
+  },
+  "VT3-052": {
+    "antwort": [3, 3],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Fehler in Zeile 4 (Mias Schlusssatz), wenn man Zeile 3 für richtig hält; dann wäre die Antwort [4, 3]. Das ist aber nur ein Folgefehler, weil Zeile 3 schon falsch ist.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Summe 12 stimmt und es sind vier Noten. Der Fehler ist 12 : 3 statt 12 : 4, denn der Mittelwert ist Summe durch Anzahl (Karte)."
+  },
+  "VT3-053": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Mittelwert der beiden Gruppen ohne Gewichtung gelesen: (8 + 11) : 2 = 9,5, das wäre Antwort A. Das ist aber nicht der Mittelwert aller 30 Personen.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Gewichtung nach Personenzahl steht nicht in den Lernkarten. Ich habe 10 · 8 = 80 und 20 · 11 = 220 gerechnet, zusammen 300 : 30 = 10. Die 10 liegt näher an 11. Das „denn“ in D (doppelt so viele Personen) ist nur eine Teilbegründung; die Aussage selbst stimmt."
+  },
+  "VT3-054": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Summe 24 : 4 = 6. Mit einer zusätzlichen 6 ist es 30 : 5 = 6. Bei den anderen Antworten ändert sich der Mittelwert (A 7, B 5,75, D 6,17)."
+  },
+  "VT3-055": {
+    "antwort": 12,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "„gleich viel mehr“ als gleichbleibenden Faktor gelesen (jede Woche das gleiche Vielfache): Faktor r mit 4 · r^8 = 20, r ≈ 1,223; dann ergibt sich ein Mittel von etwa 10,20 €. Das passt aber nicht zum Wortlaut „gleich viel mehr“.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Aufgabe verlangt eine gleichmäßig steigende Zahlenfolge (4, 6, 8, … 20, Schrittweite 2) und das Aufsummieren der neun Werte. Die Lernkarten kennen nur Summe = Mittelwert · Anzahl und erklären keine Folgen. Ich habe 4 + 8 · 2 = 20 geprüft, Summe 108, 108 : 9 = 12."
+  },
+  "VT3-056": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "„liegt über fünf Hunden“ als „über der Summe der fünf Hunde“ gelesen: 18 kg ist nicht größer als 50 kg, dann wäre D falsch und keine Antwort stimmte. Ich lese es als „über dem Gewicht jedes der fünf Hunde“ (also über 12 kg).",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Der letzte Teil von D war unklar; die Deutung habe ich erst beim zweiten Lesen gefunden. Die Rechnung 110 : 6 ≈ 18,3 ist klar, und die Summe der fünf Hunde (50 kg) habe ich aus 5 · 10 kg. Die Lernkarten sagen nicht, wie man einen Mittelwert mit einzelnen Werten vergleicht."
+  },
+  "VT3-057": {
+    "antwort": 8,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine, die zu einer anderen Zahl führt. Ein Mittel ohne Gewichtung, (14 + 8) : 2 = 11, passt nicht zu 10, also ist diese Lesart unbrauchbar.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Aufgabe braucht zwei Unbekannte (Mädchen und Jungen) und ein Gleichungssystem; das steht nicht in den Lernkarten. Ich habe mit Summe = Mittelwert · Anzahl gerechnet: Gesamtsumme 240, 14m + 8 (24 − m) = 240, also 6m = 48, m = 8. Probe: 8 · 14 + 16 · 8 = 240."
+  },
+  "VT3-058": {
+    "antwort": 10,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Lernkarte gibt Summe = Mittelwert · Anzahl = 60. Die vier bekannten Zahlen ergeben 7, 14, 18, 11, zusammen 50; 60 − 50 = 10. Das Denken mit Abweichungen (Summe der Abweichungen ist 0) steht nicht in den Lernkarten; ich habe die Zahlen einzeln gerechnet."
+  },
+  "VT3-059": {
+    "antwort": [2, 40],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Zeile 2 für richtig halten („um 2 Sekunden sinken“ gilt für den fünften Lauf): dann wäre der erste Fehler erst Zeile 4, Antwort [4, 48]. Zeile 2 ist aber schon falsch, weil 50 − 2 nicht die Zeit des fünften Laufs ergibt.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Regel Summe = Mittelwert · Anzahl steht auf der Rückwärts-Karte. Dass man die Zielsumme 48 · 5 = 240 rechnet und die Summe der vier Läufe (200) abzieht, ist dort nur als Schritt eines Beispiels gezeigt. Ich habe 240 − 200 = 40 gerechnet."
+  },
+  "VT3-060": {
+    "antwort": "C",
+    "unbekannte_woerter": ["mindestens (Vergleichswort, nicht erklärt; ich verstehe „nicht weniger als“)", "höchstens (Vergleichswort, nicht erklärt)"],
+    "zweite_lesart": "keine, die eine andere Antwort ergäbe.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Aufgabe verlangt eine Aussage, die immer gilt; das Prüfen mit Gegenbeispielen steht nicht in den Lernkarten. Ich habe für A (10, 10, 10, 10), B (8, 8, 12, 12) und D (1, 1, 1, 37) je ein Beispiel mit Summe 40 gefunden. Bei C müssten alle Zahlen unter 10 sein, dann wäre die Summe unter 40."
+  },
+  "VT3-061": {
+    "antwort": [5, 101],
+    "unbekannte_woerter": ["Abweichung (Fachwort; im Feldnamen genannt, nicht erklärt)", "Vorzeichen (Fachwort; die Klammer in der Aufgabe zeigt es an Beispielen)"],
+    "zweite_lesart": "„Mittelwert“ als Mittelwert der Abstände gelesen: 5 : 5 = 1, dann wäre die Antwort [5, 1]. Oder die Abstände ohne Vorzeichen addiert: 2 + 1 + 3 + 1 + 4 = 11, dann [11, 101].",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Abstände mit Vorzeichen addieren und 100 + (Summe) : 5 rechnen steht so nicht in den Lernkarten. Kontrolle: 98 + 101 + 103 + 99 + 104 = 505, 505 : 5 = 101."
+  },
+  "VT3-062": {
+    "antwort": 22,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "„vergrößert um 18“ als „auf 18 vergrößert“ gelesen: dann bräuchte man die alten Zahlen und die Aufgabe wäre nicht lösbar. Das ist unplausibel.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Summe 6 · 20 = 120 (Merke-Regel), Änderung +18 − 6 = +12, neue Summe 132, 132 : 6 = 22."
+  },
+  "VT3-063": {
+    "antwort": "D",
+    "unbekannte_woerter": ["höchstens (Vergleichswort, nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Aussage gilt für alle Fälle; Gegenbeispiele: 12, 12, 12, 12, 12 (A falsch, der Rest bleibt 12) und 10, 10, 10, 10, 20 (B und C falsch, der Rest hat Mittel 10). Der Grund in D stimmt: die größte Zahl ist mindestens so groß wie der Mittelwert."
+  }
+}

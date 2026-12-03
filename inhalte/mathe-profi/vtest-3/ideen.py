@@ -1,12 +1,12 @@
 """Denkfigur (idee) je Aufgabe: Kategorie|Kurzbeschreibung. Wird von bauen.py als Feld idee in die JSON-Dateien geschrieben.
 Die Kategorie beschreibt, was beim Lösen wirklich gedacht werden muss (nicht das Aufgabenformat)."""
 I = """
-001 was_waere_wenn|Kantenänderungen in Prozent, Faktoren statt Prozentzahlen
-002 zusammenhang|drei Kanten im Verhältnis 1 : 2 : 3, kürzeste Kante aus dem Volumen
-003 transfer|Papierstapel: Höhe und Blattzahl proportional
+001 was_waere_wenn|Kanten verdoppelt, verdreifacht, halbiert: Faktor für das Volumen
+002 zusammenhang|Würfel mit 2 cm Kante in einem Quader
+003 transfer|Quader wird höher: zusätzliche Einheitswürfel
 004 fehler|Fehler-Detektiv: Summe statt Produkt
 005 rechnung_waehlen|gemischte Einheiten, Rechnung in dm³ auswählen
-006 transfer|kleinster Würfel aus gleichen Quadern
+006 transfer|Würfel mit 8 cm³ in Schichten und Reihen
 007 groessenvergleich|Würfel und Quader, gleiche Kantensumme oder Volumen
 008 bruecke|Würfelbehälter, Liter und Anzahl über Kantenverhältnis
 009 begruenden|Würfel mit 1 m Kante, Liter
@@ -15,12 +15,12 @@ I = """
 012 groessenvergleich|zwei Behälter, Fassungsvermögen vergleichen
 013 darstellung|welche Angabe ist nicht dasselbe Volumen
 014 transfer|Wanne, Zufluss und Zeit
-015 umkehr|Höhe aus Volumen und Verhältnis zur Länge
+015 umkehr|Wasser nachfüllen bis 4 dm Höhe
 016 fehler|Fehler-Detektiv: Höhe aus Volumen
 017 rechnung_waehlen|welche Rechnung liefert die Höhe
 018 groessenvergleich|gleiches Volumen, Grundflächen vergleichen ohne Rechnen
-019 gegenbeispiel|welche Kantenlänge ist bei 36 cm³ unmöglich
-020 was_waere_wenn|größere Höhe bei gleicher Grundfläche
+019 was_waere_wenn|gleiche Höhe, doppeltes Volumen: Grundfläche
+020 was_waere_wenn|halbe Höhe bei gleicher Grundfläche
 021 transfer|Quader aus Würfeln, Kantenlänge gesucht
 022 transfer|Päckchen im Karton, Randverlust beim Stapeln
 023 begruenden|Höhe plus 2 cm, Volumenzuwachs unabhängig von der Höhe
@@ -29,7 +29,7 @@ I = """
 026 groessenvergleich|zwei Quader ohne Ausrechnen vergleichen
 027 zusammenhang|Wasserhöhe im Becken wächst mit der Zeit gleichmäßig
 028 was_waere_wenn|Länge verdoppelt, Breite halbiert
-029 umkehr|nötige weitere Treffer für Zielhäufigkeit
+029 parameter|gleiche relative Häufigkeit bei mehr Würfen
 030 darstellung|Anteil als Bruch, Dezimalzahl, Prozent
 031 fehler|Fehler-Detektiv: relative Häufigkeit beim Würfeln
 032 pruefen|ist 30 % bei 8 Würfen überhaupt möglich
@@ -44,7 +44,7 @@ I = """
 041 groessenvergleich|zwei Diagramme mit verschiedenem Maßstab
 042 mengen_deuten|Teilstück einer gestapelten Säule in Kinder umrechnen
 043 darstellung|abgeschnittene Achse, Höhen in Besucher übersetzen, wahre Änderung in Prozent
-044 pruefen|Strich auf der Achse gegen Zahl an der Achse
+044 pruefen|Bilder statt Säulen: Fläche wächst quadratisch
 045 begruenden|Prozente mit verschiedener Basis
 046 fehler|Fehler-Detektiv: Prozentpunkte und Prozent
 047 groessenvergleich|Ausschnitt des Jahres täuscht: Anstieg im ganzen Jahr in Prozent
@@ -55,9 +55,9 @@ I = """
 052 fehler|Fehler-Detektiv: Notenmittel
 053 zusammenhang|Gesamtmittelwert liegt näher bei der größeren Gruppe
 054 begruenden|welche Änderung lässt den Mittelwert gleich
-055 zusammenhang|gleichmäßiger Zuwachs, Mittelwert ist die Mitte von Anfang und Ende
+055 umkehr|Mittelwert nach einem weiteren Kind, Betrag des neuen Kindes
 056 groessenvergleich|Ausreißer und Mittelwert ohne genaues Rechnen
-057 umkehr|Zahl der Mädchen aus den Mittelwerten von Gruppe und Klasse
+057 umkehr|Punkte des schlechtesten Kindes aus zwei Mittelwerten
 058 zusammenhang|Abstände über und unter dem Mittelwert gleichen sich aus
 059 fehler|Fehler-Detektiv: Zielmittelwert beim fünften Lauf
 060 begruenden|Aussage über vier Zahlen mit Mittelwert 10
@@ -71,28 +71,28 @@ I = """
 068 gegenbeispiel|welche Zuordnung ist keine Funktion
 069 mengen_deuten|Definitionslücken zweier Nenner
 070 mengen_deuten|Schnitt von D und W
-071 umkehr|Fahrt, die 8 Euro weniger kostet als eine Fahrt über 10 Kilometer
+071 umkehr|Funktionswert 6 größer als bei x = 4, gesuchte Stelle
 072 zusammenhang|Unterschied zweier Stellen über die Steigung
 073 fehler|Fehler-Detektiv: doppelter Funktionswert heißt nicht doppelte Stelle
 074 rechnung_waehlen|Ansatz für das Füllen eines Beckens
-075 umkehr|zwei Stellen zu gegebenen Werten bei 4 − 3x
+075 umkehr|zwei Stellen zu gegebenen Werten bei 2x − 10
 076 begruenden|Gleichung hat eine Lösung, die nicht zur Definitionsmenge gehört
 077 transfer|Parkplatz mit Höchstpreis
-078 umkehr|Stellen mit f(x) um 2 größer als f(2), aus Punkten des Graphen
+078 groessenvergleich|Stellen mit f(x) kleiner als f(1), aus Punkten gelesen
 079 darstellung|Wertetabelle in Term übersetzen
-080 zusammenhang|y-Wert auf gerader Linie aus drei Punkten
+080 zusammenhang|Stellen mit f(x) größer als f(0), aus Punkten gelesen
 081 groessenvergleich|Unterschied zweier Wertetabellen bleibt gleich
 082 gegenbeispiel|Wertetabelle: liegen die Punkte auf einer geraden Linie
 083 pruefen|Schnittpunkte mit den Achsen
 084 begruenden|Funktionswerte von −3x + 1 werden kleiner
-085 pruefen|wie viele von fünf Punkten liegen auf dem Graphen
+085 pruefen|welche Funktion enthält beide Punkte
 086 begruenden|Punktprobe mit Begründung
 087 fehler|Fehler-Detektiv: Punktprobe
 088 pruefen|Beziehung zwischen a und b eines Punktes auf dem Graphen
 089 bruecke|gemeinsamer Punkt zweier Graphen
 090 immer_nie|Ursprung auf dem Graphen
 091 darstellung|Punkt auf dem Graphen im Sachzusammenhang deuten
-092 transfer|Jahreskarte: Ersparnis bei 40 Besuchen
+092 transfer|zwei Handytarife bei 8 GB vergleichen
 093 was_waere_wenn|doppelte Strecke, doppelter Preis?
 094 fehler|Fehler-Detektiv: Handytarif
 095 pruefen|Streichholzmuster, Behauptung prüfen

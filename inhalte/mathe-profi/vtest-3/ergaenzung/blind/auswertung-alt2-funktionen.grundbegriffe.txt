@@ -1,0 +1,23 @@
+VT3-064: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart W als alle möglichen Monatszahlen 1 bis 12 gelesen (nicht nur die tatsächlich vorkommenden): dann wäre B richtig, genau 12 Werte. | einmal gelesen
+VT3-065: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-067: ok  Soll [3.0, 3.0] Ist [3.0, 3.0] | unbekannte Wörter [] | zweite Lesart 'verschiedene Werte' nur als Anzahl der Einträge in der Liste gelesen: dann wäre Zeile 3 richtig, der erste Fehler stünde in Zeile 4, und W hätte 5 Einträge. | einmal gelesen
+VT3-069: ok  Soll [-2.0, 4.0] Ist [-2.0, 4.0] | unbekannte Wörter [] | zweite Lesart Vorzeichen falsch gelesen: x = 2 und x = 4 verboten (dann wäre die 2 statt der -2 verboten). | einmal gelesen
+VT3-071: ok  Soll 6.0 Ist 6.0 | unbekannte Wörter [] | zweite Lesart '8 Euro weniger als' mit vertauschter Richtung gelesen: t(x) = 23 + 8 = 31 ergibt x = 14. | einmal gelesen
+VT3-072: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart 'um wie viel' als Verhältnis gelesen (a : b = 3,5). Gemeint ist aber der Unterschied a - b = 5. | einmal gelesen
+VT3-073: ok  Soll [3.0, 10.0] Ist [3.0, 10.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-074: ok  Soll C Ist C | unbekannte Wörter ['V (Funktionsname in V(t)): in den Lernkarten kommen nur f und t vor'] | zweite Lesart A als 'Antwort ist V(30)' gelesen: das wäre der Inhalt nach 30 Minuten (68 Liter), nicht die gesuchte Minutenzahl. | einmal gelesen
+VT3-075: ok  Soll [-3.0, 4.0] Ist [-3.0, 4.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-076: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Die Einschränkung auf D ignoriert: 'Ja, x = 3,5' (Antwort A). | einmal gelesen
+VT3-078: ok  Soll [1.0, 3.0] Ist [1.0, 3.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-079: ok  Soll 7.0 Ist 7.0 | unbekannte Wörter [] | zweite Lesart Jede Zeile der Tabelle als eine x-Einheit gelesen (also x = 0 eine Zeile vor x = 1): dann ergäbe sich 9 statt 7. Die x-Schritte in der Tabelle sind aber 2. | einmal gelesen
+VT3-080: ok  Soll 11.0 Ist 11.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-081: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart 'um wie viel größer' als Verhältnis gelesen (21 : 17). Gemeint ist die Differenz 21 - 17 = 4. | einmal gelesen
+VT3-082: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-083: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-084: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart 'größer' als Abstand von 0 (Betrag |f(x)|) gelesen: die Beträge 1, 2, 5 wachsen. Dann hätte Jonas eine Lesart, die nicht ausgeschlossen ist. | einmal gelesen
+VT3-085: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-088: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-092: ok  Soll 40.0 Ist 40.0 | unbekannte Wörter [] | zweite Lesart Die Jahreskarte nicht mitgerechnet: 40 · (4 - 1,50) = 100 Euro Ersparnis. Das ist falsch, weil die 60 Euro fehlen. | einmal gelesen
+VT3-097: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-098: ok  Soll D Ist D | unbekannte Wörter ['I (Funktionsname in I(t)): in den Lernkarten kommen nur f und t vor'] | zweite Lesart - | einmal gelesen
+22 Aufgaben, 12 mit Befund

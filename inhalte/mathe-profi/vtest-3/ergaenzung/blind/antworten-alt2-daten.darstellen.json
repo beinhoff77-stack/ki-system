@@ -1,0 +1,128 @@
+{
+  "VT3-029": {
+    "antwort": 15,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – 25 % von 100 Würfen sind 25 Sechsen; 25 − 10 = 15."
+  },
+  "VT3-032": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – 30 % von 8 sind 2,4; eine Anzahl Sechsen kann nur 2 oder 3 sein, also 25 % oder 37,5 %. Die Karten zeigen nur Anzahl : Gesamtzahl, das Rechnen mit 30 % musste ich selbst machen."
+  },
+  "VT3-033": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn „beliebter“ als Anzahl gemeint ist, wäre A richtig (9 ist mehr als 8).",
+    "lesen": "einmal",
+    "unsicher": "mittel – Beliebt heißt hier der Anteil an der Klasse: 8 : 25 = 32 %, 9 : 30 = 30 %. Die Karten vergleichen Anteile, nicht Anzahlen; das musste ich selbst übertragen."
+  },
+  "VT3-034": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Wahrscheinlichkeit (in den Karten nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Bei 120 Würfen kann die Sechs 0-mal bis 120-mal fallen. Damit liegt der Anteil zwischen 0 % und 100 %. A, C und D habe ich verworfen."
+  },
+  "VT3-036": {
+    "antwort": 15,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – 18 Kinder sind jetzt 9 cm, also steht 1 cm für 2 Kinder. 30 Kinder sind 15 cm."
+  },
+  "VT3-037": {
+    "antwort": [3, 21],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – In Zeile 3 habe ich Zentimeter gegen Kinder verrechnet: 5,5 − 2 = 3,5 ist cm. Mit 1 cm = 6 Kindern sind es 3,5 · 6 = 21 Kinder (Rad 33, Bus 12, Unterschied 21)."
+  },
+  "VT3-038": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – 90 Kinder bei höchstens 12 cm: A ergibt 18 cm, also zu hoch. B (4,5 cm), C (9 cm) und D (0,9 cm) passen. Am höchsten und passend ist C."
+  },
+  "VT3-039": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn man meint, die Säulen könnten in verschiedenen Maßstäben gezeichnet sein, wäre C richtig. In einem Diagramm gilt aber ein Maßstab.",
+    "lesen": "einmal",
+    "unsicher": "mittel – Beide Säulen stehen in einem Diagramm, Achse bei 0, also gleicher Maßstab. 6 cm ist doppelt so hoch wie 3 cm, also doppelt so viele Kinder. Die Karte sagt nur „Höhe = Anzahl : Maßstab“."
+  },
+  "VT3-040": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – 18 : 6 = 3, 12 : 6 = 2, 6 : 6 = 1, 24 : 6 = 4."
+  },
+  "VT3-041": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn man nur die Höhen vergleicht, käme D heraus. Die Karte sagt aber: Anzahl = Höhe mal Maßstab.",
+    "lesen": "einmal",
+    "unsicher": "leicht – Anna: 6 · 5 = 30 Kinder. Ben: 4 · 8 = 32 Kinder. Ben hat mehr."
+  },
+  "VT3-042": {
+    "antwort": "A",
+    "unbekannte_woerter": ["gestapelte Säule (nicht in den Karten; im Aufgabentext beschrieben)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Die ganze Säule ist 9 cm, die Mädchen 5 cm, also der obere Teil 4 cm. 4 · 3 = 12 Jungen. Die Säule mit Mädchen und Jungen kommt in den Karten nicht vor."
+  },
+  "VT3-043": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn man die Säulenhöhe ab 0 misst (4 cm = 400, 6 cm = 600), ergäbe sich 50 %.",
+    "lesen": "einmal",
+    "unsicher": "schwer – Die Achse beginnt bei 4 600. 4 cm sind 400 Besucher mehr, also Mai 5 000; 6 cm sind Juni 5 200. Der Unterschied ist 200 von 5 000 = 4 %. Den Rechenweg mit der abgeschnittenen Achse musste ich selbst aufbauen."
+  },
+  "VT3-044": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn man die gleichen Abstände auf der Achse zählt (Stelle 4 zu Stelle 2), ergäbe sich 2.",
+    "lesen": "einmal",
+    "unsicher": "schwer – Die Achsenzahlen sind ungleich verteilt, obwohl die Abstände gleich sind. Ich habe die Zahl an der Säule abgelesen: 80 und 20, also 80 : 20 = 4. Wie man bei so einer Achse liest, steht nicht in den Karten."
+  },
+  "VT3-045": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn „mehr gewonnen“ als Prozent gemeint ist, wäre A richtig.",
+    "lesen": "einmal",
+    "unsicher": "mittel – Verein A: 6 − 4 = 2 neue Mitglieder. Verein B: 10 % von 200 = 20 neue. Prozentzunahme vom alten Wert steht nicht in den Karten."
+  },
+  "VT3-046": {
+    "antwort": [2, 50],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn „um 10 %“ als Prozentpunkte gelesen wird, ist Zeile 2 richtig und ich sehe keinen Fehler mehr.",
+    "lesen": "einmal",
+    "unsicher": "schwer – Zeile 1 stimmt rechnerisch (30 − 20 = 10 Prozentpunkte). Zeile 2 ist der Fehler: Vom alten Wert 20 % aus gerechnet ist der Anstieg 10 : 20 = 50 %. Das steht nicht in den Karten."
+  },
+  "VT3-047": {
+    "antwort": 65,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – Im ganzen Jahr: 66 − 40 = 26, und 26 : 40 = 0,65 = 65 %. Die drei Monate (10 %) sind nur eine Ablenkung. Prozent vom Anfangswert steht nicht in den Karten."
+  },
+  "VT3-048": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht – Gleich hohe Säulen bei Achse ab 0 zeigen gleich viel; nur die Höhe zählt."
+  },
+  "VT3-049": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel – 40 auf 60 sind in beiden Diagrammen 20 Stück. In A sind das 2 cm, in B 0,4 cm, weil der Maßstab anders ist. Deshalb ist C falsch, A stimmt."
+  }
+}

@@ -1,0 +1,90 @@
+# Blindlösung daten.kennwerte (Klasse 6)
+
+Hinweis: Die Bilder der Lernkarten (Zahlengeraden, Skizzen) sind in dieser Textfassung nicht abgedruckt; der Schritt-Text dazu steht da.
+Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
+Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
+1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
+2. jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (oder „keins“),
+3. jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (oder „keine“),
+4. ob du die Aufgabe beim ersten Lesen verstanden hast („einmal“) oder zweimal lesen musstest („zweimal“),
+5. wenn du dir bei der Antwort unsicher bist: warum.
+Format von "antwort" (bitte genau so): Auswahl = ein Buchstabe als Text, z. B. "C"; Zahl = eine Zahl; Lücken/Felder = eine Liste von Zahlen in der Reihenfolge der Felder, z. B. [2, -18] (keine Wörterbücher, kein Text).
+Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "lesen": "einmal" oder "zweimal", "unsicher": "..."}, ...}
+
+
+## Lernkarten bis „mittelwert“
+Ziel des Themas: Das arithmetische Mittel bestimmen und deuten – auch aus Häufigkeitstabellen und rückwärts. Median, Modalwert und Spannweite folgen in Klasse 7.
+Merke: Mittelwert = Summe : Anzahl. | Häufigkeitstabelle: Wert · Häufigkeit addieren, durch Gesamtzahl teilen. | Summe = Mittelwert · Anzahl.
+### Lernkarte „Arithmetisches Mittel berechnen“
+Einstieg: Vier Kinder haben 7, 9, 4 und 8 Punkte. Die hohen Stapel geben ab, bis alle gleich hoch sind. Diese Höhe heißt Mittelwert.
+Regel: Mittelwert ist Summe durch Anzahl. So viel hätte jeder bei gerechter Verteilung.
+Wörter: Mittelwert: Summe aller Werte geteilt durch ihre Anzahl; Summe: alle Werte zusammengezählt
+Schritt 1: Die Summe ist 7 + 9 + 4 + 8 = 28 Punkte.
+Schritt 2: Verteile auf 4 Kinder: 28 : 4 = 7. [Bild: Zahlengerade bzw. Skizze, hier nur als Text wiedergegeben]
+Schritt 3: B gibt 2 ab, D gibt 1 ab. So hat C auch 7.
+Typischer Fehler: Durch 2 statt durch 4 zu teilen ergibt 14 Punkte. Das ist mehr, als irgendein Kind hat.
+
+## Aufgabe VT3-050
+Jede von fünf Zahlen wird erst mit 3 multipliziert und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?
+Antwort: eine Zahl
+
+## Aufgabe VT3-055
+Vier Kinder haben im Mittel 9 € gespart. Ein fünftes Kind kommt dazu, jetzt haben alle fünf im Mittel 10 € gespart. Wie viel Euro hat das fünfte Kind gespart?
+Antwort: eine Zahl (Einheit €)
+
+## Aufgabe VT3-056
+Fünf Hunde wiegen 8 kg, 9 kg, 10 kg, 11 kg und 12 kg, im Mittel also 10 kg. Ein sechster Hund mit 60 kg kommt dazu. Welche Aussage über den neuen Mittelwert stimmt?
+A) Er bleibt bei 10 kg, denn es kommt nur ein einzelner Wert dazu.
+B) Er beträgt 35 kg, denn man bildet den Mittelwert aus 10 kg und 60 kg: (10 + 60) : 2.
+C) Er sinkt unter 10 kg, denn nun sind mehr Werte vorhanden und der Durchschnitt wird dadurch kleiner.
+D) Er beträgt etwa 18 kg, denn (50 + 60) : 6 ist etwa 18,3 und das ist mehr als der bisherige Mittelwert von 10 kg.
+
+## Lernkarten bis „mittel_rueckwaerts“
+Ziel des Themas: Das arithmetische Mittel bestimmen und deuten – auch aus Häufigkeitstabellen und rückwärts. Median, Modalwert und Spannweite folgen in Klasse 7.
+Merke: Mittelwert = Summe : Anzahl. | Häufigkeitstabelle: Wert · Häufigkeit addieren, durch Gesamtzahl teilen. | Summe = Mittelwert · Anzahl.
+### Lernkarte „Arithmetisches Mittel berechnen“
+Einstieg: Vier Kinder haben 7, 9, 4 und 8 Punkte. Die hohen Stapel geben ab, bis alle gleich hoch sind. Diese Höhe heißt Mittelwert.
+Regel: Mittelwert ist Summe durch Anzahl. So viel hätte jeder bei gerechter Verteilung.
+Wörter: Mittelwert: Summe aller Werte geteilt durch ihre Anzahl; Summe: alle Werte zusammengezählt
+Schritt 1: Die Summe ist 7 + 9 + 4 + 8 = 28 Punkte.
+Schritt 2: Verteile auf 4 Kinder: 28 : 4 = 7. [Bild: Zahlengerade bzw. Skizze, hier nur als Text wiedergegeben]
+Schritt 3: B gibt 2 ab, D gibt 1 ab. So hat C auch 7.
+Typischer Fehler: Durch 2 statt durch 4 zu teilen ergibt 14 Punkte. Das ist mehr, als irgendein Kind hat.
+### Lernkarte „Mittelwert aus einer Häufigkeitstabelle“
+Einstieg: Der Notenspiegel zeigt: zweimal die 1, fünfmal die 2, dreimal die 3. Wie lautet die Durchschnittsnote?
+Regel: Nimm jeden Wert mal seine Anzahl und addiere. Teile durch die Gesamtzahl der Werte.
+Wörter: Notenspiegel: eine Tabelle: wie oft kam jede Note vor; Durchschnittsnote: der Mittelwert aller Noten
+Schritt 1: Jede Note zählt so oft, wie sie vorkommt: Note mal Anzahl. [Tabelle: Anzahl / 2 / 5 / 3 / 10; Note · Anzahl / 2 / 10 / 9 / 21]
+Schritt 2: Summe aller Noten: 2 + 10 + 9 = 21. Es sind 10 Noten.
+Schritt 3: Die Durchschnittsnote ist 21 : 10 = 2,1.
+Typischer Fehler: (1 + 2 + 3) : 3 = 2 ist falsch. Dann zählt die 1 so viel wie die 2, obwohl die 2 fünfmal kam.
+### Lernkarte „Rückwärts rechnen mit dem Mittelwert“
+Einstieg: Du hast in drei Tests im Mittel 8 Punkte. Zwei Ergebnisse kennst du: 7 und 10. Das dritte rechnest du rückwärts aus.
+Regel: Rückwärts gilt: Summe = Mittelwert · Anzahl. Zieh davon die bekannten Werte ab.
+Wörter: rückwärts: aus dem Mittelwert die Summe zurückrechnen: Summe = Mittelwert · Anzahl
+Schritt 1: Summe aller drei Tests: 8 · 3 = 24 Punkte.
+Schritt 2: Bekannt sind 7 + 10 = 17 Punkte.
+Schritt 3: Test 3 hatte 24 − 17 = 7 Punkte. [Bild: Zahlengerade bzw. Skizze, hier nur als Text wiedergegeben]
+Typischer Fehler: Den fehlenden Test mit 8 anzunehmen ist falsch. Dann wäre der Mittelwert (7 + 10 + 8) : 3, also etwa 8,3.
+
+## Aufgabe VT3-057
+Fünf Kinder schreiben einen Test. Das beste Kind hat 20 Punkte. Ohne das beste Kind ist der Mittelwert der übrigen vier 10 Punkte, ohne das schlechteste Kind ist der Mittelwert der übrigen vier 13 Punkte. Wie viele Punkte hat das schlechteste Kind?
+Antwort: eine Zahl (Einheit Punkte)
+
+## Aufgabe VT3-060
+Der Mittelwert von vier Zahlen ist 10. Welche Aussage über diese vier Zahlen stimmt auf jeden Fall? („Mindestens eine“ heißt: eine oder mehrere. „Höchstens zwei“ heißt: zwei oder weniger.)
+A) Mindestens eine der Zahlen ist größer als 10, denn der Mittelwert liegt in der Mitte der Zahlen.
+B) Mindestens eine der Zahlen ist genau 10, denn der Mittelwert muss unter den Zahlen vorkommen.
+C) Mindestens eine der Zahlen ist mindestens 10, denn sonst läge der Mittelwert unter 10.
+D) Höchstens zwei der Zahlen sind kleiner als 10, denn die Hälfte muss darüber liegen.
+
+## Aufgabe VT3-061
+Mia berechnet den Mittelwert der Zahlen 98, 101, 103, 99 und 104 über den Abstand jeder Zahl von 100 (Zahl minus 100, also −2, +1, +3, −1, +4 mit Vorzeichen). Wie groß ist die Summe dieser fünf Abstände, und wie groß ist der Mittelwert der fünf Zahlen?
+Felder zum Ausfüllen: Summe der Abstände: □, Mittelwert: □  (Hinweis: Je Feld eine ganze Zahl.)
+
+## Aufgabe VT3-063
+Fünf Zahlen haben den Mittelwert 12. Man streicht die größte dieser Zahlen. Welche Aussage über den Mittelwert der übrigen vier Zahlen stimmt auf jeden Fall? („Höchstens 12“ heißt: 12 oder weniger. „Mindestens 1 unter 12“ heißt: 1 oder mehr unter 12.)
+A) Er liegt mindestens 1 unter 12, denn die größte Zahl fehlt jetzt und die übrigen Zahlen sind kleiner.
+B) Er bleibt 12, denn der Mittelwert hängt nicht davon ab, welche Zahl man streicht.
+C) Er steigt über 12, denn bei weniger Zahlen zählt jede einzelne Zahl stärker.
+D) Er ist höchstens 12, denn die größte Zahl ist mindestens so groß wie der Mittelwert.

@@ -1,0 +1,19 @@
+VT3-029: ok  Soll 15.0 Ist 15.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-032: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-033: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wenn „beliebter“ als Anzahl gemeint ist, wäre A richtig (9 ist mehr als 8). | einmal gelesen
+VT3-034: ok  Soll B Ist B | unbekannte Wörter ['Wahrscheinlichkeit (in den Karten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-036: ok  Soll 15.0 Ist 15.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-037: ok  Soll [3.0, 21.0] Ist [3.0, 21.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-038: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-039: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Wenn man meint, die Säulen könnten in verschiedenen Maßstäben gezeichnet sein, wäre C richtig. In einem Diagramm gilt aber ein Maßstab. | einmal gelesen
+VT3-040: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-041: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wenn man nur die Höhen vergleicht, käme D heraus. Die Karte sagt aber: Anzahl = Höhe mal Maßstab. | einmal gelesen
+VT3-042: ok  Soll A Ist A | unbekannte Wörter ['gestapelte Säule (nicht in den Karten; im Aufgabentext beschrieben)'] | zweite Lesart - | einmal gelesen
+VT3-043: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Wenn man die Säulenhöhe ab 0 misst (4 cm = 400, 6 cm = 600), ergäbe sich 50 %. | einmal gelesen
+VT3-044: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Wenn man die gleichen Abstände auf der Achse zählt (Stelle 4 zu Stelle 2), ergäbe sich 2. | einmal gelesen
+VT3-045: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Wenn „mehr gewonnen“ als Prozent gemeint ist, wäre A richtig. | einmal gelesen
+VT3-046: ok  Soll [2.0, 50.0] Ist [2.0, 50.0] | unbekannte Wörter [] | zweite Lesart Wenn „um 10 %“ als Prozentpunkte gelesen wird, ist Zeile 2 richtig und ich sehe keinen Fehler mehr. | einmal gelesen
+VT3-047: ok  Soll 65.0 Ist 65.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-048: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-049: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+18 Aufgaben, 9 mit Befund

@@ -27,35 +27,35 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Bei 50 Würfen eines Würfels fiel die Sechs 10-mal. Es wird 50-mal weitergewürfelt. Wie oft muss in diesen weiteren 50 Würfen eine Sechs fallen, damit die relative Häufigkeit der Sechs bei allen 100 Würfen genau 25 % beträgt?"
+     "text": "Ein Würfel wird 100-mal geworfen. Am Ende soll die relative Häufigkeit der Sechs genau 25 % betragen. Bisher sind 10 Sechsen gefallen. Wie viele Sechsen müssen noch fallen?"
     },
-    "w": "Bei 100 Würfen sind 25 % genau 25 Sechsen. Davon sind schon 10 gefallen, also müssen in den weiteren 50 Würfen noch 25 − 10 = 15 Sechsen fallen. Die relative Häufigkeit bezieht sich immer auf alle Würfe zusammen.",
+    "w": "Bei 100 Würfen sind 25 % genau 25 Sechsen. Davon sind schon 10 gefallen, also müssen noch 25 − 10 = 15 Sechsen fallen.",
     "o": {
      "wert": 15
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.anteil",
-   "loesung_rechnung": "0,25 · (50 + 50) − 10",
+   "loesung_rechnung": "0,25 · 100 − 10",
    "fehlbilder": [
     {
-     "antwort": 12.5,
-     "rechnung": "0,25 · 50",
-     "beschreibung": "25 % nur von den weiteren 50 Würfen berechnet",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
      "antwort": 25,
-     "rechnung": "0,25 · (50 + 50)",
+     "rechnung": "0,25 · 100",
      "beschreibung": "die Sechsen insgesamt angegeben, die schon gefallenen 10 nicht abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 5,
-     "rechnung": "25 − 20",
-     "beschreibung": "die Prozentpunkte (25 − 20) als Zahl der Würfe angegeben",
+     "antwort": 35,
+     "rechnung": "25 + 10",
+     "beschreibung": "die schon gefallenen Sechsen zu 25 addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2.5,
+     "rechnung": "25 : 10",
+     "beschreibung": "25 durch die schon gefallenen 10 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -200,7 +200,7 @@
     "a": [
      "Nein, denn 30 % von 8 sind 2,4 und die Zahl der Sechsen muss eine ganze Zahl sein.",
      "Ja, denn 30 % von 8 sind 2,4 Würfe und man rundet auf 2 Sechsen.",
-     "Ja, denn die relative Häufigkeit kann bei jeder Versuchsreihe jeden Wert zwischen 0 % und 100 % haben.",
+     "Ja, denn die relative Häufigkeit kann bei jeder Zahl von Würfen jeden Wert zwischen 0 % und 100 % haben.",
      "Nein, denn bei 8 Würfen ist die relative Häufigkeit der Sechs höchstens 25 %."
     ],
     "o": {
@@ -218,7 +218,7 @@
     },
     {
      "index": 2,
-     "antwort": "Ja, denn die relative Häufigkeit kann bei jeder Versuchsreihe jeden Wert zwischen 0 % und 100 % haben.",
+     "antwort": "Ja, denn die relative Häufigkeit kann bei jeder Zahl von Würfen jeden Wert zwischen 0 % und 100 % haben.",
      "beschreibung": "übersehen, dass bei 8 Würfen nur Vielfache von 12,5 % möglich sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -251,14 +251,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "In der Klasse 6a wählen 8 von 25 Kindern Fußball als Lieblingssport, in der Klasse 6b 9 von 30 Kindern. Jonas sagt: „In der 6b ist Fußball beliebter, denn dort wählen mehr Kinder Fußball.“ Welche Antwort stimmt?"
+     "text": "In der Klasse 6a wählen 8 von 25 Kindern Fußball, in der 6b 9 von 30 Kindern. Jonas sagt: „In der 6b ist Fußball beliebter, denn dort wählen mehr Kinder Fußball.“ Stimmt das?"
     },
     "w": "Wegen der verschiedenen Klassengrößen vergleicht man Anteile: 8 : 25 = 0,32 = 32 % und 9 : 30 = 0,30 = 30 %. In der 6a ist Fußball beliebter.",
     "a": [
-     "Jonas hat recht, denn in der 6b wählen mit 9 mehr Kinder Fußball als mit 8 in der 6a.",
-     "Die Klassen lassen sich nicht vergleichen, denn sie haben verschieden viele Kinder und die Anzahlen sind nicht gleich.",
-     "Jonas hat nicht recht, denn 8 : 25 ergibt 32 % und 9 : 30 ergibt 30 %.",
-     "Jonas hat nicht recht, denn 8 von 25 und 9 von 30 sind derselbe Anteil, nämlich 30 %."
+     "Ja, denn in der 6b wählen mit 9 mehr Kinder Fußball als mit 8 in der 6a.",
+     "Nein, denn 8 von 25 und 9 von 30 sind derselbe Anteil, nämlich 30 %.",
+     "Nein, denn 8 : 25 ergibt 32 % und 9 : 30 ergibt 30 %.",
+     "Das lässt sich nicht sagen, denn die beiden Klassen haben verschieden viele Kinder."
     ],
     "o": {
      "index": 2
@@ -268,22 +268,22 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Jonas hat recht, denn in der 6b wählen mit 9 mehr Kinder Fußball als mit 8 in der 6a.",
+     "antwort": "Ja, denn in der 6b wählen mit 9 mehr Kinder Fußball als mit 8 in der 6a.",
      "beschreibung": "nur die Anzahlen verglichen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Die Klassen lassen sich nicht vergleichen, denn sie haben verschieden viele Kinder und die Anzahlen sind nicht gleich.",
-     "beschreibung": "übersehen, dass man Anteile vergleichen kann",
+     "antwort": "Nein, denn 8 von 25 und 9 von 30 sind derselbe Anteil, nämlich 30 %.",
+     "beschreibung": "8 von 25 und 9 von 30 für denselben Anteil gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Jonas hat nicht recht, denn 8 von 25 und 9 von 30 sind derselbe Anteil, nämlich 30 %.",
-     "beschreibung": "8 von 25 und 9 von 30 für denselben Anteil gehalten",
+     "antwort": "Das lässt sich nicht sagen, denn die beiden Klassen haben verschieden viele Kinder.",
+     "beschreibung": "übersehen, dass man Anteile vergleichen kann",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -310,12 +310,12 @@
     "f": {
      "text": "Ein Würfel wird 120-mal geworfen. Welche Aussage über die relative Häufigkeit der Sechs stimmt auf jeden Fall?"
     },
-    "w": "Bei 120 Würfen ist die Zahl der Sechsen eine ganze Zahl k von 0 bis 120, die relative Häufigkeit ist k/120. Das gilt immer. Dass es genau 20 Sechsen sind, ist nur der Erwartungswert, nicht sicher; auch 0 Sechsen sind möglich.",
+    "w": "Bei 120 Würfen fallen k Sechsen mit k von 0 bis 120. Die relative Häufigkeit k : 120 liegt also im Bereich von 0 % bis 100 %. Dass sie genau 1/6 beträgt (20 Sechsen), ist möglich, aber nicht sicher; auch 0 Sechsen sind möglich.",
     "a": [
      "Sie beträgt genau 1/6, denn die Sechs hat die Wahrscheinlichkeit 1/6.",
-     "Sie ist ein Vielfaches von 1/120, denn jede Sechs erhöht die Trefferzahl um genau 1.",
+     "Sie liegt im Bereich von 0 % bis 100 %, denn es können nicht mehr Sechsen fallen, als Würfe gemacht werden.",
      "Sie ist größer als 0, denn die Sechs steht auf dem Würfel.",
-     "Sie ist kleiner als die relative Häufigkeit der Eins, denn die Sechs ist die größte Zahl."
+     "Sie ist kleiner als die relative Häufigkeit der Eins, denn die Sechs ist die größte Zahl auf dem Würfel und fällt deshalb seltener."
     ],
     "o": {
      "index": 1
@@ -339,13 +339,13 @@
     },
     {
      "index": 3,
-     "antwort": "Sie ist kleiner als die relative Häufigkeit der Eins, denn die Sechs ist die größte Zahl.",
+     "antwort": "Sie ist kleiner als die relative Häufigkeit der Eins, denn die Sechs ist die größte Zahl auf dem Würfel und fällt deshalb seltener.",
      "beschreibung": "die Augenzahl mit der Häufigkeit verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "immer_nie|Aussage über jede Versuchsreihe (Vielfaches von 1/120)"
+   "idee": "immer_nie|Aussage über jede Versuchsreihe: Wert liegt von 0 % bis 100 %"
   },
   {
    "kennung": "VT3-035",
@@ -418,41 +418,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Säulendiagramm (Hochachse beginnt bei 0) wird mit einem anderen Maßstab neu gezeichnet. Zwei Säulen unterscheiden sich vorher um 2 cm, nachher um 5 cm; nachher ist die kleinere 10 cm hoch. Wie hoch war sie vorher (in cm)?"
+     "text": "In einem Säulendiagramm (Achse beginnt bei 0) ist die Säule für 18 Kinder 6 cm hoch. Das Diagramm wird mit einem anderen Maßstab neu gezeichnet, nun ist diese Säule 9 cm hoch. Wie hoch wird dann die Säule für 30 Kinder (in cm)?"
     },
-    "w": "Beim Neuzeichnen werden alle Höhen mit demselben Faktor gestreckt. Der Unterschied wächst von 2 cm auf 5 cm, der Faktor ist also 5 : 2 = 2,5. Die kleinere Säule war vorher 10 : 2,5 = 4 cm hoch.",
+    "w": "Im neuen Diagramm ist die Säule für 18 Kinder 9 cm hoch, also steht 1 cm für 18 : 9 = 2 Kinder. Die Säule für 30 Kinder ist 30 : 2 = 15 cm hoch.",
     "o": {
-     "wert": 4,
+     "wert": 15,
      "einheit": "cm"
     }
    },
    "ersetzt_test": true,
    "regel": "rr.verhaeltnis",
-   "loesung_rechnung": "10 : 5 · 2",
+   "loesung_rechnung": "30 : (18 : 9)",
    "fehlbilder": [
     {
-     "antwort": 25,
-     "rechnung": "10 · 5 : 2",
-     "beschreibung": "den Faktor in die falsche Richtung angewendet",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 7,
-     "rechnung": "10 − (5 − 2)",
-     "beschreibung": "den Unterschied der Höhen abgezogen statt den Maßstab als Faktor zu nehmen",
+     "antwort": 10,
+     "rechnung": "30 : (18 : 6)",
+     "beschreibung": "mit dem alten Maßstab gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 5,
-     "rechnung": "10 : 2",
-     "beschreibung": "nur durch den alten Höhenunterschied geteilt",
+     "rechnung": "30 : 6",
+     "beschreibung": "durch die alte Säulenhöhe statt durch die Kinderzahl je cm geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 21,
+     "rechnung": "9 + (30 − 18)",
+     "beschreibung": "den Unterschied der Kinderzahlen als cm zur neuen Höhe addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|anderer Maßstab: alte Höhe aus den Höhenunterschieden"
+   "idee": "was_waere_wenn|anderer Maßstab: neue Höhe einer Säule"
   },
   {
    "kennung": "VT3-037",
@@ -472,7 +472,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zeile 1: In einem Säulendiagramm (Hochachse beginnt bei 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch.\nZeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus.\nZeile 4: Das sind nicht viele Kinder mehr. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
+     "text": "Zeile 1: In einem Säulendiagramm (Achse beginnt bei 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch.\nZeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus.\nZeile 4: Das sind nicht viele Kinder mehr. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
      "schablone": "Fehler in Zeile □, richtig: □ Kinder",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -527,7 +527,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Säulendiagramm (Hochachse beginnt bei 0) soll höchstens 12 cm hoch werden, die höchste Säule soll aber möglichst hoch sein. Der größte Wert ist 90 Kinder. Welcher Maßstab ist von diesen Möglichkeiten am besten geeignet?"
+     "text": "Ein Säulendiagramm (Achse beginnt bei 0) soll höchstens 12 cm hoch werden, die höchste Säule soll aber möglichst hoch sein. Der größte Wert ist 90 Kinder. Welcher Maßstab ist von diesen Möglichkeiten am besten geeignet?"
     },
     "w": "Die höchste Säule ist 90 Kinder hoch. Bei 1 cm für 10 Kinder ist sie 9 cm hoch, bei 1 cm für 5 Kinder 18 cm (zu hoch), bei 20 Kindern nur 4,5 cm und bei 100 Kindern 0,9 cm. 9 cm ist die größte Höhe unter 12 cm.",
     "a": [
@@ -584,7 +584,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "In einem Säulendiagramm, dessen Hochachse bei 0 beginnt, ist die Säule „Rad“ 6 cm und die Säule „Bus“ 3 cm hoch. Welche Aussage stimmt?"
+     "text": "In einem Säulendiagramm, dessen Achse bei 0 beginnt, ist die Säule „Rad“ 6 cm und die Säule „Bus“ 3 cm hoch. Welche Aussage stimmt?"
     },
     "w": "Bei Achsenbeginn 0 gilt: doppelt so hohe Säule, doppelt so viele Kinder. 6 : 3 = 2. Der Maßstab ändert daran nichts.",
     "a": [
@@ -641,7 +641,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Eine Umfrage ergibt: Rad 18 Kinder, Bus 12, zu Fuß 6, Auto 24. Das Säulendiagramm (Hochachse beginnt bei 0) soll so gezeichnet werden, dass 1 cm für 6 Kinder steht. Welche Säulenhöhen in der Reihenfolge Rad, Bus, zu Fuß, Auto sind richtig?"
+     "text": "Eine Umfrage ergibt: Rad 18 Kinder, Bus 12, zu Fuß 6, Auto 24. Das Säulendiagramm (Achse beginnt bei 0) soll so gezeichnet werden, dass 1 cm für 6 Kinder steht. Welche Säulenhöhen in der Reihenfolge Rad, Bus, zu Fuß, Auto sind richtig?"
     },
     "w": "Höhe = Anzahl : 6. Rad 18 : 6 = 3 cm, Bus 12 : 6 = 2 cm, zu Fuß 6 : 6 = 1 cm, Auto 24 : 6 = 4 cm.",
     "a": [
@@ -698,7 +698,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Anna und Ben zeichnen Säulendiagramme (Hochachsen beginnen bei 0). In Annas Diagramm ist eine Säule 6 cm hoch, und 1 cm steht für 5 Kinder. In Bens Diagramm ist eine Säule 4 cm hoch, und 1 cm steht für 8 Kinder. Welche der beiden Säulen steht für mehr Kinder?"
+     "text": "Anna und Ben zeichnen Säulendiagramme (Achsen beginnen bei 0). In Annas Diagramm ist eine Säule 6 cm hoch, und 1 cm steht für 5 Kinder. In Bens Diagramm ist eine Säule 4 cm hoch, und 1 cm steht für 8 Kinder. Welche der beiden Säulen steht für mehr Kinder?"
     },
     "w": "Annas Säule: 6 · 5 = 30 Kinder. Bens Säule: 4 · 8 = 32 Kinder. Bens niedrigere Säule steht für mehr Kinder, weil sein Maßstab größer ist.",
     "a": [
@@ -755,7 +755,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine gestapelte Säule (Hochachse beginnt bei 0) zeigt die Klasse 6a: unten die Mädchen, oben die Jungen. Die Säule ist 9 cm hoch, der Teil der Mädchen 5 cm; 1 cm steht für 3 Kinder. Wie viele Jungen gehören zur Klasse?"
+     "text": "Eine Säule (Achse beginnt bei 0) zeigt die Klasse 6a: unten die Mädchen, oben die Jungen. Die Säule ist 9 cm hoch, der Teil der Mädchen 5 cm; 1 cm steht für 3 Kinder. Wie viele Jungen gehören zur Klasse?"
     },
     "w": "Der obere Teil der Säule steht für die Jungen. Er ist 9 − 5 = 4 cm hoch. Mit 1 cm für 3 Kinder sind das 4 · 3 = 12 Jungen. Die ganze Klasse hat 27 Kinder, davon 15 Mädchen.",
     "a": [
@@ -812,34 +812,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Säulendiagramm zeigt die Besucher eines Museums: Die Hochachse beginnt bei 4 700, 1 cm steht für 100 Besucher. Die Säule für Mai ist 1 cm hoch, die für Juni 3,4 cm. Um wie viel Prozent sind es im Juni wirklich mehr als im Mai?"
+     "text": "Ein Säulendiagramm zeigt die Besucher eines Museums. Die Achse beginnt bei 4 600, 1 cm steht für 100 Besucher. Die Säule für Mai ist 4 cm hoch, die für Juni 6 cm. Um wie viel Prozent sind es im Juni wirklich mehr als im Mai?"
     },
-    "w": "Die Säulen zeigen nur den Teil über 4 700. Im Mai kamen 4 700 + 1 · 100 = 4 800 Besucher, im Juni 4 700 + 3,4 · 100 = 5 040. Der Unterschied ist 240 Besucher, das sind 240 : 4 800 = 5 % mehr. Die Säulen täuschen eine Steigerung um 240 % vor.",
+    "w": "Die Achse beginnt nicht bei 0. Im Mai kamen 4 600 + 4 · 100 = 5 000 Besucher, im Juni 4 600 + 6 · 100 = 5 200. Der Unterschied ist 200 Besucher, das sind 200 : 5 000 = 4 % mehr. Die Säulen sehen aus, als hätte sich die Zahl um die Hälfte erhöht.",
     "o": {
-     "wert": 5,
+     "wert": 4,
      "einheit": "%"
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.kennzahl",
-   "loesung_rechnung": "(3,4 · 100 − 1 · 100) : (4700 + 1 · 100) · 100",
+   "loesung_rechnung": "(6 − 4) · 100 : (4600 + 4 · 100) · 100",
    "fehlbilder": [
     {
-     "antwort": 240,
-     "rechnung": "(3,4 : 1 − 1) · 100",
+     "antwort": 50,
+     "rechnung": "(6 − 4) : 4 · 100",
      "beschreibung": "die Säulenhöhen verglichen und den Achsenbeginn ignoriert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 4.8,
-     "rechnung": "(3,4 · 100 − 1 · 100) : 5000 · 100",
-     "beschreibung": "durch 5 000 statt durch die Besucherzahl im Mai (4 800) geteilt",
+     "antwort": 2,
+     "rechnung": "6 − 4",
+     "beschreibung": "den Höhenunterschied von 2 cm als Prozentzahl angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 200,
+     "rechnung": "(6 − 4) · 100",
+     "beschreibung": "die Zunahme von 200 Besuchern als Prozentzahl angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|abgeschnittene Achse, Höhen in Besucher übersetzen, wahre Änderung"
+   "idee": "darstellung|abgeschnittene Achse, Höhen in Besucher übersetzen, wahre Änderung in Prozent"
   },
   {
    "kennung": "VT3-044",
@@ -859,9 +866,9 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Auf einer Hochachse stehen die Marken 0, 10, 20, 40, 80 und 160 im gleichen Abstand. Die erste Säule reicht bis zur vierten Marke über der 0, die zweite bis zur zweiten. Wie viel Mal so groß ist der Wert der ersten Säule wie der der zweiten?"
+     "text": "Auf der Achse eines Säulendiagramms stehen von unten nach oben im gleichen Abstand die Zahlen 0, 10, 20, 40, 80 und 160. Eine Säule reicht bis zur 80, eine andere bis zur 20. Wie viel Mal so groß ist der Wert der ersten Säule wie der Wert der zweiten?"
     },
-    "w": "Die vierte Marke über der 0 trägt den Wert 80, die zweite den Wert 20. Der Wert der ersten Säule ist 80 : 20 = 4-mal so groß. Die Säulen sind gleich hoch gezeichnet wie 4 und 2 Abstände, sie täuschen also nur das Doppelte vor.",
+    "w": "Die Zahlen auf der Achse wachsen nicht gleichmäßig, obwohl die Striche gleiche Abstände haben. Der Wert der ersten Säule ist 80, der der zweiten 20: 80 : 20 = 4. Die Säulen sind aber nur 4 und 2 Striche hoch, sie täuschen also nur das Doppelte vor.",
     "o": {
      "wert": 4
     }
@@ -872,19 +879,26 @@
     {
      "antwort": 2,
      "rechnung": "4 : 2",
-     "beschreibung": "die Nummern der Marken (vierte und zweite) statt ihrer Werte verglichen",
+     "beschreibung": "die Nummern der Striche (vierter und zweiter) statt der Zahlen verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 60,
+     "rechnung": "80 − 20",
+     "beschreibung": "den Unterschied der Werte statt ihr Verhältnis angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 8,
-     "rechnung": "80 : 10",
-     "beschreibung": "die erste Marke über der 0 (Wert 10) als Wert der zweiten Säule genommen",
+     "rechnung": "160 : 20",
+     "beschreibung": "die oberste Zahl der Achse statt der 80 genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "pruefen|Nummer der Marke gegen Wert der Marke"
+   "idee": "pruefen|Strich auf der Achse gegen Zahl an der Achse"
   },
   {
    "kennung": "VT3-045",
@@ -904,7 +918,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Zwei Vereine werben mit ihrem Zuwachs. Verein A: „Wir haben 50 % mehr Mitglieder!“ (von 4 auf 6 Mitglieder). Verein B: „Wir haben 10 % mehr Mitglieder.“ (von 200 auf 220 Mitglieder). Welche Aussage stimmt?"
+     "text": "Zwei Vereine werben mit ihren neuen Mitgliedern. Verein A: „Wir haben 50 % mehr Mitglieder!“ (von 4 auf 6 Mitglieder). Verein B: „Wir haben 10 % mehr Mitglieder.“ (von 200 auf 220 Mitglieder). Welche Aussage stimmt?"
     },
     "w": "A: 6 − 4 = 2 neue Mitglieder, B: 220 − 200 = 20 neue Mitglieder. Ein großer Prozentsatz von einem kleinen Ausgangswert kann eine kleine Anzahl sein; die Prozentzahlen gehören zu verschieden großen Ausgangswerten.",
     "a": [
@@ -961,11 +975,11 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Das sind 10 Prozentpunkte mehr.\nZeile 2: Der Anteil ist also um 10 % gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Eine Zunahme von 10 Prozentpunkten ist immer eine Zunahme um 10 %. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent ist der Anteil wirklich gestiegen?",
+     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Der Anteil ist um 10 gestiegen, denn 30 − 20 = 10.\nZeile 2: Der Anteil ist also um 10 % gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent ist der Anteil wirklich gestiegen?",
      "schablone": "Fehler in Zeile □, wirklich um □ %",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Zeile 2 ist falsch: 10 Prozentpunkte sind eine Zunahme von 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.",
+    "w": "Zeile 2 ist falsch: Der Anteil steigt um 10 von 20, das ist 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.",
     "o": {
      "werte": [
       2,
@@ -983,7 +997,7 @@
      "luecke": 2,
      "antwort": 10,
      "rechnung": "30 − 20",
-     "beschreibung": "Prozentpunkte mit Prozent verwechselt",
+     "beschreibung": "den Unterschied 10 als Prozentzahl angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -991,7 +1005,7 @@
      "luecke": 2,
      "antwort": 150,
      "rechnung": "30 : 20 · 100",
-     "beschreibung": "den neuen Anteil als Anteil des alten (150 %) statt als Zuwachs angegeben",
+     "beschreibung": "den neuen Anteil als Anteil des alten (150 %) statt als Zunahme angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1016,16 +1030,16 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viele Prozentpunkte ist der Anstieg im ganzen Jahr größer als im Ausschnitt?"
+     "text": "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viel Prozent sind die Verkäufe im ganzen Jahr gestiegen?"
     },
-    "w": "Im Ausschnitt: 6 : 60 = 10 % Anstieg. Im ganzen Jahr: 26 : 40 = 65 % Anstieg. Der Unterschied beträgt 65 − 10 = 55 Prozentpunkte. Der Ausschnitt lässt den Anstieg viel kleiner wirken, als er im ganzen Jahr war.",
+    "w": "Im ganzen Jahr: 26 : 40 = 0,65 = 65 % Anstieg. Im Ausschnitt: 6 : 60 = 10 %. Der Ausschnitt lässt den Anstieg viel kleiner wirken, als er im ganzen Jahr war.",
     "o": {
-     "wert": 55,
-     "einheit": "Prozentpunkte"
+     "wert": 65,
+     "einheit": "%"
     }
    },
    "regel": "id.daten.kennzahl",
-   "loesung_rechnung": "26 : 40 · 100 − 6 : 60 · 100",
+   "loesung_rechnung": "26 : 40 · 100",
    "fehlbilder": [
     {
      "antwort": 10,
@@ -1035,21 +1049,21 @@
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 65,
-     "rechnung": "26 : 40 · 100",
-     "beschreibung": "nur den Anstieg im ganzen Jahr angegeben",
+     "antwort": 26,
+     "rechnung": "66 − 40",
+     "beschreibung": "den Anstieg von 26 Stück als Prozentzahl angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 75,
-     "rechnung": "26 : 40 · 100 + 6 : 60 · 100",
-     "beschreibung": "die beiden Prozentsätze addiert statt ihren Unterschied genommen",
+     "antwort": 6,
+     "rechnung": "66 − 60",
+     "beschreibung": "den Anstieg von 6 Stück im Ausschnitt als Prozentzahl angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "groessenvergleich|Ausschnitt des Jahres täuscht: Anstieg im Ausschnitt gegen ganzes Jahr"
+   "idee": "groessenvergleich|Ausschnitt des Jahres täuscht: Anstieg im ganzen Jahr in Prozent"
   },
   {
    "kennung": "VT3-048",
@@ -1069,7 +1083,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Zwei Säulen in einem Säulendiagramm sind gleich hoch, die rechte ist aber doppelt so breit gezeichnet wie die linke. Die Hochachse beginnt bei 0. Was bedeutet das?"
+     "text": "Zwei Säulen in einem Säulendiagramm sind gleich hoch, die rechte ist aber doppelt so breit gezeichnet wie die linke. Die Achse beginnt bei 0. Was bedeutet das?"
     },
     "w": "Bei einem Säulendiagramm zählt nur die Höhe. Gleiche Höhe heißt gleicher Wert. Eine breitere Säule wirkt nur größer, ohne mehr zu bedeuten.",
     "a": [
@@ -1126,14 +1140,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Zwei Diagramme zeigen denselben Verkauf von 40 auf 60 Stück. Im Diagramm A reicht die Hochachse von 0 bis 100 über 10 cm, im Diagramm B von 0 bis 100 über 2 cm. Welche Aussage ist richtig?"
+     "text": "Zwei Säulendiagramme zeigen denselben Verkauf von 40 auf 60 Stück. In A steht 1 cm für 10 Stück, in B steht 1 cm für 50 Stück. Welche Aussage ist richtig?"
     },
     "w": "Der Verkauf steigt von 40 auf 60, das sind 20 mehr, also 20 : 40 = 50 %. In A sind die Säulen 4 cm und 6 cm hoch, in B 0,8 cm und 1,2 cm. Der Maßstab ändert den Eindruck, nicht die Daten.",
     "a": [
-     "Beide zeigen dieselben Werte, denn in A wirkt der Anstieg nur steiler.",
-     "In B ist der Anstieg stärker, denn die Säulen sind dort deutlich kleiner gezeichnet und eng beisammen.",
-     "In A ist der Verkauf stärker gestiegen, denn der Anstieg beträgt 2 cm gegenüber 0,4 cm in B.",
-     "Mindestens eines der beiden Diagramme ist falsch, denn sie widersprechen sich."
+     "In A sieht der Anstieg größer aus, die Zahlen sind aber dieselben, denn nur der Maßstab ist anders.",
+     "In B ist der Anstieg stärker, denn dort steht 1 cm für mehr Stück.",
+     "In A ist der Verkauf stärker gestiegen, denn der Anstieg ist dort 2 cm hoch und in B nur 0,4 cm.",
+     "Eines der beiden Diagramme ist falsch, denn die Säulen sind verschieden hoch."
     ],
     "o": {
      "index": 0
@@ -1143,27 +1157,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "In B ist der Anstieg stärker, denn die Säulen sind dort deutlich kleiner gezeichnet und eng beisammen.",
-     "beschreibung": "kleine Zeichnung mit großem Anstieg verwechselt",
+     "antwort": "In B ist der Anstieg stärker, denn dort steht 1 cm für mehr Stück.",
+     "beschreibung": "den größeren Maßstab als stärkeren Anstieg gedeutet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "In A ist der Verkauf stärker gestiegen, denn der Anstieg beträgt 2 cm gegenüber 0,4 cm in B.",
+     "antwort": "In A ist der Verkauf stärker gestiegen, denn der Anstieg ist dort 2 cm hoch und in B nur 0,4 cm.",
      "beschreibung": "den Unterschied der Zeichnungen als Unterschied der Verkäufe gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Mindestens eines der beiden Diagramme ist falsch, denn sie widersprechen sich.",
+     "antwort": "Eines der beiden Diagramme ist falsch, denn die Säulen sind verschieden hoch.",
      "beschreibung": "nicht erkannt, dass nur der Maßstab verschieden ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zwei_wege|dieselben Daten, zwei Diagramme"
+   "idee": "zwei_wege|dieselben Daten, zwei Maßstäbe"
   }
  ]
 }

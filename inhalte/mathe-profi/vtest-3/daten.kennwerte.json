@@ -509,7 +509,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden.\nZeile 3: Probe: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
+     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden.\nZeile 3: Kontrolle: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
      "schablone": "Fehler in Zeile □, richtig: □ Sekunden",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -621,11 +621,11 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Mia berechnet den Mittelwert der Zahlen 98, 101, 103, 99 und 104 über die Abweichungen von 100. Wie groß ist die Summe der fünf Abweichungen (mit Vorzeichen), und wie groß ist der Mittelwert der fünf Zahlen?",
+     "text": "Mia berechnet den Mittelwert der Zahlen 98, 101, 103, 99 und 104 über den Abstand jeder Zahl von 100 (Zahl minus 100, also −2, +1, +3, −1, +4 mit Vorzeichen). Wie groß ist die Summe dieser fünf Abstände, und wie groß ist der Mittelwert der fünf Zahlen?",
      "schablone": "Summe der Abweichungen: □, Mittelwert: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die Abweichungen von 100 sind −2, +1, +3, −1 und +4. Ihre Summe ist 5, die mittlere Abweichung 5 : 5 = 1. Der Mittelwert ist 100 + 1 = 101.",
+    "w": "Die Abstände von 100 sind −2, +1, +3, −1 und +4. Ihre Summe ist 5, die mittlere Abweichung 5 : 5 = 1. Der Mittelwert ist 100 + 1 = 101.",
     "o": {
      "werte": [
       5,

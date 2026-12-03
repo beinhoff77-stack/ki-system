@@ -629,7 +629,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Behälter A ist quaderförmig (40 cm lang, 20 cm breit, 10 cm hoch), Behälter B ist ein Würfel mit 20 cm Kantenlänge. Welche Aussage über ihr Fassungsvermögen stimmt?"
+     "text": "Behälter A ist quaderförmig (40 cm lang, 20 cm breit, 10 cm hoch), Behälter B ist ein Würfel mit 20 cm Kantenlänge. Welche Aussage über ihren Inhalt in Litern stimmt?"
     },
     "w": "A: 40 · 20 · 10 = 8 000 cm³. B: 20 · 20 · 20 = 8 000 cm³. Beide fassen 8 000 cm³ = 8 Liter, obwohl die Formen verschieden sind.",
     "a": [
@@ -1012,7 +1012,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Quader hat das Volumen 36 cm³ und lauter ganzzahlige Kantenlängen in cm. Welche Länge kann keine seiner Kanten sein?"
+     "text": "Ein Quader hat das Volumen 36 cm³ und Kantenlängen, die alle ganze Zahlen in cm sind. Welche Länge kann keine seiner Kanten sein?"
     },
     "w": "Jede Kante eines solchen Quaders muss das Volumen 36 teilen, denn die beiden anderen Kanten sind ganze Zahlen. 36 ist nicht durch 5 teilbar, also kann keine Kante 5 cm lang sein. Für 4, 6 und 9 gibt es die Quader 4 · 3 · 3, 6 · 2 · 3 und 9 · 2 · 2.",
     "a": [

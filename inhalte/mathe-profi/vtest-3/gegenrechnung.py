@@ -266,6 +266,46 @@ x_klein = next(k for k in range(1, 210) if k + (k + 30) == 210)
 X[126] = [x_klein, x_klein + 30]
 
 
+# ---- Runde nach Blindlauf alt (geänderte Aufgaben, unabhängig neu gerechnet)
+X[29] = F(25 * 100, 100) - 10
+X[33] = opt("8 : 25 ergibt 32 %")
+X[34] = opt("Bereich von 0 % bis 100 %")
+X[36] = F(30) / (F(18) / 9)
+X[43] = F((4600 + 6 * 100) - (4600 + 4 * 100), 4600 + 4 * 100) * 100
+X[47] = F(66 - 40, 40) * 100
+X[49] = opt("In A sieht der Anstieg größer aus")
+X[64] = opt("höchstens 12 verschiedene Werte")
+X[65] = opt("W hat höchstens 5 verschiedene Werte")
+X[69] = [x for x in range(-10, 11) if x in (4, -2)]
+X[71] = next(x for x in range(-50, 50) if 3 + 2 * x == (3 + 2 * 10) - 8)
+X[75] = [next(x for x in range(-100, 100) if 4 - 3 * x == w) for w in (13, -8)]
+X[76] = opt("Nein, denn 2x + 1 = 8")
+assert all(2 * x + 1 != 8 for x in (0, 1, 2, 3))
+_pts = {0: 8, 1: 5, 2: 3, 3: 5, 4: 8}
+X[78] = [x for x in sorted(_pts) if _pts[x] == _pts[2] + 2]
+X[80] = F(3) + F(15 - 3, 6) * 4
+X[81] = F(1 + 2 * 10) - F(-3 + 2 * 10)
+X[82] = opt("nicht auf einer geraden Linie")
+X[84] = opt("Jonas hat nicht recht, denn f(0) = 1")
+X[85] = sum(1 for (x, y) in [(3, -1), (-2, 9), (0, 5), (-1, 3), (4, -3)] if 5 - 2 * x == y)
+X[88] = opt("Es gilt b = 2a + 1")
+X[92] = 40 * 4 - (60 + F(3, 2) * 40)
+X[98] = opt("I(t) = 120 − 15t, leer nach 8 Stunden")
+X[99] = F(180 - 30, 2)
+X[100] = sum(1 for w in (100, 80, 100, 80) if w < 90)
+X[104] = 180 - F(140, 2)
+X[106] = winkel_uhr(4, 30)
+assert winkel_uhr(3, 15) == F(15, 2)
+X[109] = opt("Der kleinere Winkel ist 7,5°")
+assert all(winkel_uhr(h, 0) % 30 == 0 for h in range(1, 13))
+X[110] = opt("durch 30 teilbar")
+X[113] = F(3 * 90, 6)
+X[115] = F(360, 20)
+X[119] = F(90 + 20, 2)
+X[121] = opt("liegt zwischen 90° und 180°, ist also stumpf")
+X[123] = sum(1 for w in (35, 90, 110, 180, 250) if 90 < w < 180)
+
+
 def gleich(a, b):
     if isinstance(b, list): return isinstance(a, list) and len(a) == len(b) and all(gleich(x, y) for x, y in zip(a, b))
     return F(str(a)) == F(b)

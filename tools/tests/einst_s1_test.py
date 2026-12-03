@@ -9,7 +9,8 @@ Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Dat
   Gleichzeitigkeit (zwei Aufrufe mit alter Revision, echt parallel), falscher Typ/Ganzzahl/Schritt/Bereich/null, fremder Schlüssel, gesperrt, nicht
   freigegebene Stufe, alles oder nichts, Abhängigkeit am Zielzustand (Block), weicher Hinweis, Bestätigung bei hohem Risiko; Änderung von außen über den
   Trigger (Gegenprüfung 1409: zwei Außenwerte mit Lesen dazwischen, Rückkehr zum Ausgangswert, Verlauf, mehrere Regeln, neuer Schlüssel); Sperre (EINST_BESETZT);
-  Zweitlauf mit tatsächlichen Metadaten, RLS und Rechten; fremder Trigger -> Abbruch.
+  Zweitlauf mit tatsächlichen Metadaten, RLS, Rechten, SECURITY DEFINER, search_path, Eigentümer; fremder Trigger -> Abbruch; Herkunft nur über den
+  Schreibauftrag (fremder Schreiber mit gefälschter/ungültiger Kennung -> aussen, kein Abbruch, Tabelle für ihn gesperrt); Konflikt beim Wiederanlegen -> EINST_BESETZT.
 Aufruf: python3 -I tools/tests/einst_s1_test.py   (endet mit OK)
 """
 import json
@@ -150,7 +151,15 @@ def teil2(probe, einsp):
                        ("grant execute on function schule.einst_setzen(bigint, text, jsonb) to public;", 'Rechte-Verstöße'),
                        ("alter table schule.regel disable trigger regel_einst_revision;", 'Trigger regel_einst_revision vorhanden, aber anders gebaut oder abgeschaltet')):
             assert f in fehlerzeile(pg.sql(sql + '\n' + einsp, 'ERROR:')), sql
-        print('Zweitlauf bestanden: Metadaten (Grenze, Freigabe), RLS, Tabellen- und Funktionsrechte, Trigger abgeschaltet -> Abbruch')
+        pg.sql("create role regelschreiber nologin;")
+        for sql, f in (("alter function schule.einst_setzen(bigint, text, jsonb) security definer;", 'Abweichungen bei SECURITY DEFINER'),
+                       ("alter function api.schule_einstellungen_lesen(text, jsonb) security invoker;", 'Abweichungen bei SECURITY DEFINER'),
+                       ("alter function schule.einst_regel_geaendert() reset search_path;", 'Abweichungen bei SECURITY DEFINER, search_path'),
+                       ("alter function schule.einst_lesen() owner to regelschreiber;", 'Eigentümer'),
+                       ("alter table schule.regel_schreibauftrag owner to regelschreiber;", 'Eigentümer')):
+            assert f in fehlerzeile(pg.sql(sql + '\n' + einsp, 'ERROR:')), sql
+        print('Zweitlauf bestanden: Metadaten (Grenze, Freigabe), RLS, Tabellen- und Funktionsrechte, Trigger abgeschaltet, SECURITY DEFINER, search_path, '
+              'Eigentümer -> Abbruch')
         # Berechtigung
         for schl in ('lern:t1', 'lern:t4', 'app-leiten'):
             assert api(pg, 'schule_einstellungen_lesen', schl, {})['ok'], schl
@@ -268,6 +277,27 @@ def teil2(probe, einsp):
         assert text(pg, "select count(*) from schule.regel_protokoll where art = 'seite' and anfrage_id is null;") == '0'
         print('Änderung von außen bestanden: zwei Außenwerte mit Lesen dazwischen -> abgelehnt; Rückkehr zum Ausgangswert -> Revision steigt weiter; '
               'gleicher Wert -> keine Revision; Verlauf mit Datenbank-Nutzer; mehrere Regeln je Transaktion; neuer Schlüssel nur Protokoll; umbenennen abgelehnt')
+        # Herkunft (Gegenprüfung 1413): gewöhnlicher Regelschreiber (eigene Rolle, Schreibrecht nur auf schule.regel) setzt die alte Kennung bzw. eine
+        # ungültige -> Änderung geht durch, als „aussen“ gebucht, kein Abbruch; die Zuordnungstabelle kann er weder lesen noch beschreiben
+        pg.sql("grant usage on schema schule to regelschreiber; grant select, insert, update on schule.regel to regelschreiber;")
+        echt = json.dumps({'anfrage_id': 'gefaelscht-01', 'gruppe_nr': 1, 'wer_tn': -1, 'wer': 'eltern:Elternteil', 'bestaetigt': True, 'schluessel': ['sterne_bonus_richtig']})
+        for kennung, w in ((echt, 35), ('kaputt{', 40), ('', 45)):
+            pg.sql(f"set session authorization regelschreiber; set schule.einst_anfrage = {E.sq(kennung)}; "
+                   f"update schule.regel set wert = '{w}' where schluessel = 'sterne_bonus_richtig'; reset session authorization;")
+            z = text(pg, "select art || '|' || wer || '|' || coalesce(anfrage_id, '-') || '|' || (neu->>'w') from schule.regel_protokoll "
+                         "where schluessel = 'sterne_bonus_richtig' order by id desc limit 1;")
+            assert z == f'aussen|aussen:regelschreiber|-|{w}', (kennung, z)
+        for sql in ("insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, alt, neu, wer, bestaetigt) "
+                    "values (txid_current(), 'gefaelscht-02', 1, 'sterne_bonus_richtig', '{\"w\": 45}', '{\"w\": 50}', 'eltern:Elternteil', true);",
+                    "select count(*) from schule.regel_schreibauftrag;", "select schule.einst_setzen(-1, 'eltern:Elternteil', '{}'::jsonb);",
+                    "update schule.regel_katalog set revision = 0;", "insert into schule.regel_protokoll (wer, schluessel, art, im_katalog, db_nutzer) values ('x', 'y', 'seite', true, 'x');"):
+            assert 'permission denied' in fehlerzeile(pg.sql("set session authorization regelschreiber; " + sql, 'ERROR:')), sql
+        assert text(pg, "select count(*) from schule.regel_protokoll where art = 'seite' and anfrage_id like 'gefaelscht%';") == '0'
+        # Seite: Schreibaufträge verbraucht, Akteur aus dem Auftrag
+        assert text(pg, "select count(*) from schule.regel_schreibauftrag where verbraucht_am is null;") == '0'
+        assert text(pg, "select count(*) from schule.regel_schreibauftrag;") == text(pg, "select count(*) from schule.regel_protokoll where art = 'seite';")
+        print('Herkunft bestanden: fremder Schreiber mit alter, ungültiger oder leerer Kennung -> „aussen“, kein Abbruch; Zuordnungstabelle, Katalog, Protokoll '
+              'und einst_setzen für ihn gesperrt; jeder Seiten-Eintrag hat genau einen verbrauchten Schreibauftrag')
         # Sperre: ein Paket hält die Zeile (offene Transaktion) -> Seite wartet höchstens 3 s, dann EINST_BESETZT, nichts geändert
         erg = {}
 
@@ -284,7 +314,7 @@ def teil2(probe, einsp):
         print(f'Sperre bestanden: Paket hält die Zeile -> EINST_BESETZT nach {dauer:.1f} s, nichts geändert')
         # Protokoll und Verlauf: Kennung und Rolle, keine Zugangsschlüssel
         v = api(pg, 'schule_einstellungen_lesen', 'app-leiten', {})['verlauf']
-        assert len(v) <= E.VERLAUF_MAX and {x['wer'] for x in v} == {'eltern:Elternteil', 'aussen:postgres'}
+        assert len(v) <= E.VERLAUF_MAX and {x['wer'] for x in v} == {'eltern:Elternteil', 'aussen:postgres', 'aussen:regelschreiber'}
         assert text(pg, "select count(*) from schule.regel_protokoll p where p::text ~ '(lern:|app-leiten|t1)';") == '0'
         assert text(pg, "select string_agg(distinct coalesce(wer_tn::text, '-'), ',' order by coalesce(wer_tn::text, '-')) from schule.regel_protokoll;") == '-,-1'   # außen: keine Kennung
         # Rechte: keine direkten Client-Rechte, api nur für council_mcp
@@ -292,6 +322,21 @@ def teil2(probe, einsp):
                         "'schule.einst_setzen(bigint, text, jsonb)', 'execute')::text || has_function_privilege('council_mcp', 'api.schule_einstellungen_setzen(text, jsonb)', 'execute')::text;") \
             == 'falsefalsetrue'
         print('Protokoll/Rechte bestanden: Kennung und Rolle, keine Zugangsschlüssel; Tabellen ohne Client-Rechte, nur api für council_mcp')
+        # Konflikt erst beim INSERT: Zeile extern gelöscht; ein Paket legt sie gleichzeitig wieder an (hier nachgestellt: der Eintrag scheitert mit unique_violation,
+        # wie bei einem gleichzeitig angelegten gleichen Schlüssel) -> EINST_BESETZT, nichts geändert (nur im Nachbau, am Ende des Tests)
+        pg.sql("delete from schule.regel where schluessel = 'sterne_ort_geschafft';")
+        rv = regeln(pg)['sterne_ort_geschafft']
+        assert rv['wert_vorhanden'] is False
+        pg.sql("create function schule.test_konflikt() returns trigger language plpgsql as $$ begin "
+               "raise exception 'doppelter Schlüssel (nachgestellt)' using errcode = '23505'; end $$; "
+               "create trigger test_konflikt before insert on schule.regel for each row when (new.schluessel = 'sterne_ort_geschafft') execute function schule.test_konflikt();")
+        vorher = text(pg, "select (select count(*) from schule.regel_anfrage) || '/' || (select count(*) from schule.regel_schreibauftrag) || '/' || (select count(*) from schule.regel_protokoll);")
+        out = api(pg, 'schule_einstellungen_setzen', 'lern:t1', {'aenderungen': [{'schluessel': 'sterne_ort_geschafft', 'wert': 100, 'revision': rv['revision']}],
+                                                                'anfrage_id': 'konflikt-0001'}, 'ERROR:')
+        assert 'EINST_BESETZT' in fehlerzeile(out), fehlerzeile(out)
+        assert text(pg, "select (select count(*) from schule.regel_anfrage) || '/' || (select count(*) from schule.regel_schreibauftrag) || '/' || (select count(*) from schule.regel_protokoll);") == vorher
+        assert regeln(pg)['sterne_ort_geschafft']['wert_vorhanden'] is False
+        print('Konflikt beim Wiederanlegen bestanden: EINST_BESETZT, keine Anfrage, kein Schreibauftrag, kein Protokoll, Zeile weiter fehlend')
     finally:
         pg.ende()
 

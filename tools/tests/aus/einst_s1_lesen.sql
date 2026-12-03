@@ -7,7 +7,9 @@ select jsonb_build_object(
   'regel_schluessel', (select jsonb_agg(pg_get_constraintdef(x.oid)) from pg_constraint x where x.conrelid = to_regclass('schule.regel')),
   'regel_trigger', (select coalesce(jsonb_agg(t.tgname), '[]') from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal),
   'regel_trigger_fremd', (select count(*) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal and t.tgname <> 'regel_einst_revision'),
-  'einst_trigger', (select jsonb_build_object('aktiv', t.tgenabled = 'O', 'typ', t.tgtype) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and t.tgname = 'regel_einst_revision'),
+  'schreibauftraege_offen', case when to_regclass('schule.regel_schreibauftrag') is not null
+                              then (xpath('/row/n/text()', query_to_xml('select count(*) n from schule.regel_schreibauftrag where verbraucht_am is null', false, true, '')))[1]::text end,
+  'einst_trigger', (select jsonb_build_object('aktiv', t.tgenabled = 'O', 'typ', t.tgtype, 'bedingung', t.tgqual is not null, 'spalten', t.tgattr::text) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and t.tgname = 'regel_einst_revision'),
   'regel_zeilen', (select count(*) from schule.regel),
   'rechte_funktionen', (select jsonb_object_agg(f.f, jsonb_build_object('md5', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)), 'erwartet', f.m,
                                                     'gleich', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)) = f.m))

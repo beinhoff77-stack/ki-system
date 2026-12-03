@@ -338,7 +338,7 @@ X[8] = F(60 * 50 * 40, 2) / 250
 X[15] = F(8 * 5 * 3 + 80, 8 * 5)
 X[29] = F(9 + 6, F(9) / F(3, 10)) * 100
 X[64] = len([x for x in range(-20, 21) if x * x in (1, 4, 9)])
-X[71] = 2 * (F(21 - 3, 2) + 4) + 3
+X[71] = [next(x for x in range(0, 100) if 2 * x + 3 == 21), next(2 * (2 * x) + 3 for x in range(0, 100) if 2 * x + 3 == 21)]
 X[85] = (11 - 2 * 3) - (7 - (-2) ** 2)
 X[89] = next(x for x in range(1, 50) if 6 + 2 * x == 4 * x) * 4
 X[92] = next(x for x in range(0, 100) if 11 + x < 5 + 2 * x)

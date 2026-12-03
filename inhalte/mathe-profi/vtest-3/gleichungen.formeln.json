@@ -367,29 +367,22 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat dieselbe Grundseite und eine doppelt so große Höhe. Wie groß ist seine Fläche?"
+     "text": "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat eine halb so lange Grundseite und eine doppelt so große Fläche. Wie hoch ist das zweite Dreieck?"
     },
-    "w": "Erst nach h umstellen: h = 2 · A : g = 2 · 24 : 8 = 6 cm. Das zweite Dreieck hat die Höhe 12 cm. Einsetzen: A = 8 · 12 : 2 = 48 cm². Probe: Doppelte Höhe heißt doppelte Fläche, 2 · 24 = 48.",
+    "w": "Das zweite Dreieck hat die Grundseite 8 : 2 = 4 cm und die Fläche 2 · 24 = 48 cm². Nach h umstellen: h = 2 · A : g = 2 · 48 : 4 = 24 cm. Probe: 4 · 24 : 2 = 48 cm². Gegenprobe über das erste Dreieck: Es hat h = 6 cm, und die Höhe des zweiten ist das Vierfache davon.",
     "o": {
-     "wert": 48,
-     "einheit": "cm²"
+     "wert": 24,
+     "einheit": "cm"
     }
    },
    "ersetzt_test": true,
    "regel": "rr.gegenrechnung",
-   "loesung_rechnung": "8 · (2 · 24 : 8 · 2) : 2",
+   "loesung_rechnung": "2 · (2 · 24) : (8 : 2)",
    "fehlbilder": [
     {
      "antwort": 12,
-     "rechnung": "2 · 24 : 8 · 2",
-     "beschreibung": "die doppelte Höhe als Fläche angegeben",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 96,
-     "rechnung": "8 · (2 · 24 : 8 · 2)",
-     "beschreibung": "das „: 2“ der Formel vergessen",
+     "rechnung": "2 · (2 · 24) : 8",
+     "beschreibung": "mit der Grundseite 8 cm des ersten Dreiecks gerechnet statt mit der halben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -399,9 +392,16 @@
      "beschreibung": "nur die Höhe des ersten Dreiecks berechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 96,
+     "rechnung": "(2 · 24) · (8 : 2) : 2",
+     "beschreibung": "falsch umgestellt: h = A · g : 2 statt h = 2 · A : g",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|Höhe aus der Fläche bestimmen, dann doppelte Höhe einsetzen"
+   "idee": "was_waere_wenn|Grundseite halbiert und Fläche verdoppelt: Formel nach h umstellen, Höhe neu bestimmen"
   },
   {
    "kennung": "VT3-133",

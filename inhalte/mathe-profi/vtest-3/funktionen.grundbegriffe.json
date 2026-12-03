@@ -426,43 +426,69 @@
     "t": "stelle",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Ein Taxi kostet t(x) = 2x + 3 Euro bei x Kilometern. Anna zahlt 21 €. Ben fährt 4 km weiter als Anna. Wie viel Euro zahlt Ben?"
+     "text": "Ein Taxi kostet t(x) = 2x + 3 Euro bei x Kilometern. Anna zahlt 21 €. Ben fährt doppelt so weit wie Anna. Wie viele Kilometer ist Anna gefahren, und wie viel Euro zahlt Ben?",
+     "schablone": "Anna: □ km, Ben zahlt □ €",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Erst Annas Strecke: 2x + 3 = 21, also 2x = 18 und x = 9 km. Ben fährt 9 + 4 = 13 km. Dann t(13) = 2 · 13 + 3 = 29 €. Kürzer: 4 km mehr kosten 4 · 2 = 8 € mehr, also 21 + 8 = 29 €.",
+    "w": "Erst Annas Strecke: 2x + 3 = 21, also 2x = 18 und x = 9 km. Ben fährt doppelt so weit: 2 · 9 = 18 km. Dann t(18) = 2 · 18 + 3 = 39 €. Der Preis ist nicht doppelt so hoch (42 €), weil der Grundbetrag 3 € nur einmal gezahlt wird.",
     "o": {
-     "wert": 29,
-     "einheit": "€"
+     "werte": [
+      9,
+      39
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.zuordnung",
-   "loesung_rechnung": "21 + 2 · 4",
+   "loesung_rechnung": [
+    "(21 − 3) : 2",
+    "2 · (2 · 9) + 3"
+   ],
    "fehlbilder": [
     {
-     "antwort": 25,
-     "rechnung": "21 + 4",
-     "beschreibung": "die 4 km direkt zum Preis addiert",
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "21 − 3",
+     "beschreibung": "nur den Grundbetrag abgezogen und nicht durch 2 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 53,
-     "rechnung": "2 · (21 + 4) + 3",
-     "beschreibung": "den Preis 21 als Stelle eingesetzt",
+     "luecke": 1,
+     "antwort": 12,
+     "rechnung": "(21 + 3) : 2",
+     "beschreibung": "den Grundbetrag addiert statt abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 9,
-     "rechnung": "(21 − 3) : 2",
-     "beschreibung": "nur Annas Strecke berechnet",
+     "luecke": 2,
+     "antwort": 42,
+     "rechnung": "21 · 2",
+     "beschreibung": "den Preis verdoppelt statt die Strecke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "2 · (2 · 9)",
+     "beschreibung": "den Grundbetrag 3 € bei Ben vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 87,
+     "rechnung": "2 · (21 · 2) + 3",
+     "beschreibung": "den Preis 21 verdoppelt und als Stelle eingesetzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "verknuepfen|Preis gegeben, Stelle suchen, neue Strecke, neuer Preis"
+   "idee": "verknuepfen|Preis gegeben, Stelle suchen (Annas Strecke), doppelte Strecke, neuer Preis (Bens)"
   },
   {
    "kennung": "VT3-072",
@@ -926,7 +952,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Der Graph einer Funktion f ist eine Gerade, die erst ab x = 1 gezeichnet ist. Welchen Funktionswert hat f an der Stelle x = 0?",
+     "text": "Der Graph einer Funktion f ist eine Gerade, die erst ab x = 1 gezeichnet ist; links davon geht sie gleichmäßig (linear) weiter. Welchen Funktionswert hat f an der Stelle x = 0?",
      "grafik": {
       "typ": "koordinaten",
       "x": [
@@ -1061,7 +1087,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Die Graphen von f und g sind Geraden, die nur für x von 0 bis 3 gezeichnet sind. Wie groß ist der Unterschied f(10) − g(10)?",
+     "text": "Die Graphen von f und g sind Geraden, die nur für x von 0 bis 3 gezeichnet sind; rechts davon gehen sie gleichmäßig (linear) weiter. Wie groß ist der Unterschied f(10) − g(10)?",
      "grafik": {
       "typ": "koordinaten",
       "x": [

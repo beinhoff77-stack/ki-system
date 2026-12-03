@@ -198,7 +198,7 @@ X[176] = len([x for x in range(-100, 101) if x * x == 25])
 # ======================= (weitere Themen: unten anfügen) =======================
 
 X[127] = 17 - F(26 - 17, 8 - 5) * 5
-X[132] = F(8) * (2 * F(24) / 8 * 2) / 2
+X[132] = next(F(h) for h in range(1, 400) if F(8, 2) * h / 2 == 2 * 24)
 X[142] = [sorted([-4, 0, -9, 3, -1])[2], len([z for z in (-4, 0, -9, 3, -1) if z < 0])]
 X[147] = opt("Es ist kleiner als 8 000")
 X[152] = (-3 - 7) + 4

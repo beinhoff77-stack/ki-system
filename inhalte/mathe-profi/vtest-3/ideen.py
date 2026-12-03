@@ -71,7 +71,7 @@ I = """
 068 gegenbeispiel|welche Zuordnung ist keine Funktion
 069 mengen_deuten|Definitionslücken zweier Nenner
 070 mengen_deuten|Schnitt von D und W
-071 verknuepfen|Preis gegeben, Stelle suchen, neue Strecke, neuer Preis
+071 verknuepfen|Preis gegeben, Stelle suchen (Annas Strecke), doppelte Strecke, neuer Preis (Bens)
 072 zusammenhang|Unterschied zweier Stellen über die Steigung
 073 fehler|Fehler-Detektiv: doppelter Funktionswert heißt nicht doppelte Stelle
 074 rechnung_waehlen|Ansatz für das Füllen eines Beckens

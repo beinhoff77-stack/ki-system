@@ -54,13 +54,13 @@ B.zahl("zwei_schritte", "sicherung", 3, "parameter", None,
 
 # ---------------- einsetzen ----------------
 B.zahl("einsetzen", "test", 3, "parameter", None,
-       "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat dieselbe Grundseite und eine doppelt so große Höhe. Wie groß ist seine Fläche?",
-       48, "8 · (2 · 24 : 8 · 2) : 2",
-       [(12, "2 · 24 : 8 · 2", "die doppelte Höhe als Fläche angegeben"),
-        (96, "8 · (2 · 24 : 8 · 2)", "das „: 2“ der Formel vergessen"),
-        (6, "2 · 24 : 8", "nur die Höhe des ersten Dreiecks berechnet")],
-       "Erst nach h umstellen: h = 2 · A : g = 2 · 24 : 8 = 6 cm. Das zweite Dreieck hat die Höhe 12 cm. Einsetzen: A = 8 · 12 : 2 = 48 cm². Probe: Doppelte Höhe heißt doppelte Fläche, 2 · 24 = 48.",
-       einheit="cm²")["idee"] = "was_waere_wenn|Höhe aus der Fläche bestimmen, dann doppelte Höhe einsetzen"
+       "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat eine halb so lange Grundseite und eine doppelt so große Fläche. Wie hoch ist das zweite Dreieck?",
+       24, "2 · (2 · 24) : (8 : 2)",
+       [(12, "2 · (2 · 24) : 8", "mit der Grundseite 8 cm des ersten Dreiecks gerechnet statt mit der halben"),
+        (6, "2 · 24 : 8", "nur die Höhe des ersten Dreiecks berechnet"),
+        (96, "(2 · 24) · (8 : 2) : 2", "falsch umgestellt: h = A · g : 2 statt h = 2 · A : g")],
+       "Das zweite Dreieck hat die Grundseite 8 : 2 = 4 cm und die Fläche 2 · 24 = 48 cm². Nach h umstellen: h = 2 · A : g = 2 · 48 : 4 = 24 cm. Probe: 4 · 24 : 2 = 48 cm². Gegenprobe über das erste Dreieck: Es hat h = 6 cm, und die Höhe des zweiten ist das Vierfache davon.",
+       einheit="cm")["idee"] = "was_waere_wenn|Grundseite halbiert und Fläche verdoppelt: Formel nach h umstellen, Höhe neu bestimmen"
 B.luecken("einsetzen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Für ein Rechteck gilt A = a · b (Maße in cm und cm²). Ein Kind berechnet b für A = 48 und a = 6.\n" +
           "Zeile 1: Umgestellt gilt b = A − a.\nZeile 2: Einsetzen: b = 48 − 6.\nZeile 3: Also ist b = 42 cm.\n" + ZF + "wie lang ist b richtig?",

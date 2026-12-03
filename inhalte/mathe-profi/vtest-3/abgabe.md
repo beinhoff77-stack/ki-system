@@ -4,9 +4,9 @@ Stand 03.12.2026 (nach Werkstatt-Urteil 1368), Zweig `schreiber-vtest-3`. Nichts
 
 ## 1. Umfang und Etappen
 
-In allen acht Themen ist Lernziel = Teilfähigkeit (`t` in `inhalte/themen/<thema>.json`), die Abbildung ist also die Identität. Die Aufgaben-Auswahl der App läuft je Lernziel (`variante_gruppe`, siehe `ergaenzung/etappen-abgleich.md`).
+Berichtigung (Urteil 1374): Lernziel = Teilfähigkeit gilt nicht überall. Die Aufgaben-Auswahl der App läuft je Lernziel (`variante_gruppe`, siehe `ergaenzung/etappen-abgleich.md`); das Feld Teilfähigkeit `t` (`inhalte/themen/<thema>.json`) teilen sich in zahlen.ganz und zahlen.potenzen_basis mehrere Lernziele. Von den 28 Paaren (Lernziel, Teilfähigkeit) mit Aufgaben dieser Runde (18 der alten Runde, 10 der Ergänzung) sind bei fünf Paaren (ganz deuten, ordnen, sach; potenzen berechnen, vertauschen) die Teilfähigkeiten schon über ein Geschwister-Lernziel versorgt; deren 25 Aufgaben sind Vorrat. Zahlen: 61 Aufgaben Vorrat (36 alte Runde + 25 Ergänzung), 115 im Spiel = 23 Lernziele mal 5 (1 Test, 2 Korrektur, 2 Sicherung); 61 + 115 = 176.
 
-| Thema | Aufgaben (Kennungen) | Lernziele mit Aufgaben (Etappe = Teilfähigkeit) | Etappen des Themas |
+| Thema | Aufgaben (Kennungen) | Lernziele mit Aufgaben (Etappe) | Etappen des Themas |
 |---|---|---|---|
 | messen.volumen | 28 (VT3-001..028) | quader, liter, rueckwaerts, verstehen | 7 |
 | daten.darstellen | 21 (029..049) | relative_haeufigkeit, saeulendiagramm, irrefuehrend | 6 |
@@ -35,6 +35,7 @@ Je Lernziel der Ergänzung (VT3-127..176): 1 Test (Stufe 3), 2 Korrektur, 2 Sich
 | alt 2 | darstellen 18, grundbegriffe 22, winkel 17, kennwerte 14, volumen 28 | 99 | 99 | 1 (kennwerte VT3-056) |
 | alt 3 (Antworten und Auswertung in `ergaenzung/blind/*alt3*`) | darstellen 8, grundbegriffe 15, kennwerte 7, volumen 12 | 42 | 42 | 0 |
 | alt 4 (Paket liegt vor, Lauf steht aus) | siehe Abschnitt 8 | 58 | – | – |
+| alt 5 (Nachbesserung nach Urteil 1374, Pakete `ergaenzung/blind/paket-alt5-*.md`, Lauf steht aus) | VT3-071, 079, 081 (funktionen.grundbegriffe), VT3-132 (gleichungen.formeln) | 4 | – | – |
 
 Alt 3: alle 42 Antworten wie Soll, keine Aufgabe zweimal gelesen. Die zweiten Lesarten und die "unsicher"-Vermerke betreffen Lernkarten-Stoff, der gedacht und nicht abgeschrieben werden muss (Verstehens-Aufgaben). Daraus umgesetzt: unbekannte Wörter ersetzt (VT3-050 "multipliziert" durch "malgenommen", VT3-039 "Verhältnis" in Option und Fehlbild, VT3-065 "Funktionswert" durch "Ausgabe"); VT3-046 und VT3-047 (Prozentänderung nicht auf den Karten) siehe Abschnitt 8.
 
@@ -62,7 +63,7 @@ VT3-101 ("gegenüber" statt "neben"), 106 (Stundenzeiger bleibt stehen), 123 (18
 
 ## 8. Urteil 1368, Punkt für Punkt: erledigt wie
 
-**Bestätigt (keine Arbeit):** md5, Werkzeuge grün, Lernziel gleich Teilfähigkeit, die 25 Vorrats-Aufgaben bleiben Vorrat.
+**Bestätigt (keine Arbeit):** md5, Werkzeuge grün, die 25 Vorrats-Aufgaben bleiben Vorrat. ("Lernziel gleich Teilfähigkeit" ist berichtigt: Abschnitt 1, Urteil 1374.)
 
 **daten.kennwerte (Urteil JA):** keine inhaltliche Änderung außer den Fehlerzeilen (siehe unten), einem Wort (VT3-050) und Denkhilfen in der Lösung der Rückwärts-Korrektur-Aufgaben VT3-058, 059, 060.
 
@@ -78,7 +79,7 @@ VT3-101 ("gegenüber" statt "neben"), 106 (Stundenzeiger bleibt stehen), 123 (18
 
 **funktionen.grundbegriffe:**
 - VT3-064 neu: Wertemenge von x² gegeben, mögliche Stellen zählen (die Obergrenze 12 wird nicht mehr verraten).
-- VT3-071 neu: Taxi, Preis gegeben, Stelle suchen, neue Strecke, neuer Preis (nicht mehr dieselbe Umkehrung wie VT3-072).
+- VT3-071 neu: Taxi, Preis gegeben, Stelle suchen, neue Strecke, neuer Preis (nicht mehr dieselbe Umkehrung wie VT3-072). Nach Urteil 1374 nochmals geändert: siehe unten.
 - VT3-078: echter Graph in `f.grafik` (Koordinatensystem), Stellen am Graphen zählen. VT3-079 und VT3-081 ebenfalls mit Graph in `f.grafik` (Gerade ab x = 1; zwei Geraden), damit sie Graph-Lesen prüfen und nicht Tabellen fortsetzen.
 - VT3-085 neu: Parameter aus zwei Punkten bestimmen, Werte bei x = 0 vergleichen (nicht mehr die wiederholte Punktprobe). VT3-089 neu mit mehr Übertrag: gleicher Preis zweier Tarife, gemeinsamer Punkt.
 - VT3-092 neu: zwei Tarife, ab wie vielen GB der zweite billiger ist; die Menge wählt das Kind selbst.
@@ -87,7 +88,13 @@ VT3-101 ("gegenüber" statt "neben"), 106 (Stundenzeiger bleibt stehen), 123 (18
 - VT3-106 neu (Test): Drehwinkel des Stundenzeigers gegeben, Uhrzeit erschließen, Winkel zwischen den Zeigern. VT3-111 nun nur volle Stunden, ein Vergleich. VT3-113 neu (Test): drei Teile mit Unterschieden 10°, nicht mehr mit gleichen Stücken lösbar. VT3-118 beginnt mit "Was wäre, wenn alle drei Teilwinkel größer als 30° wären?".
 - VT3-125 spricht von gezeichneten Schenkelstücken; die Schenkel selbst sind Strahlen.
 
-**gleichungen.formeln:** VT3-127 neu (aus zwei Fahrten Preis je km und Grundgebühr bestimmen; kein Abrunden mehr), VT3-132 neu (Dreieck: Höhe aus der Fläche, dann doppelte Höhe einsetzen; schwerer als 134 und 136, die als Korrektur und Sicherung bleiben). VT3-131 bleibt Sicherung.
+**gleichungen.formeln:** VT3-127 neu (aus zwei Fahrten Preis je km und Grundgebühr bestimmen; kein Abrunden mehr), VT3-132 neu (Dreieck: Höhe aus der Fläche, dann doppelte Höhe einsetzen, nach Urteil 1374 weiter geändert; schwerer als 134 und 136, die als Korrektur und Sicherung bleiben). VT3-131 bleibt Sicherung.
+
+**Nachbesserung nach Urteil 1374 (Pakete `ergaenzung/blind/paket-alt5-funktionen.grundbegriffe.md`, `paket-alt5-gleichungen.formeln.md`, noch ungelesen):**
+- VT3-071 (Test stelle): war mit "Grundbetrag plus 4 mal 2" lösbar, ohne eine Stelle zu bestimmen. Jetzt zwei Felder: "Ben fährt doppelt so weit wie Anna"; gefragt sind Annas Strecke (9 km, aus 2x + 3 = 21) und Bens Preis (39 €, aus t(18)). Den Preis zu verdoppeln (42) oder die Rechnung ohne Stelle gibt falsche Werte.
+- VT3-079 und VT3-081 (graph_lesen): im Text steht jetzt, dass die Gerade außerhalb des gezeichneten Stücks gleichmäßig (linear) weitergeht.
+- VT3-132 (Test einsetzen): Verdoppeln genügte (2 · 24 = 48). Jetzt halb so lange Grundseite und doppelt so große Fläche, gefragt die Höhe des zweiten Dreiecks (24 cm): nach h umstellen ist nötig, mit der Grundseite 4 cm und der Fläche 48 cm².
+- Änderungen in `e_grundbegriffe.py`, `ergaenzung/e_formeln.py`, Erwartungswerte in `gegenrechnung.py` und `ergaenzung/gegenrechnung.py`, Idee in `ideen.py`. Alle übrigen Themendateien unverändert (md5 wie vorher).
 
 **zahlen.ganz:** VT3-147 neu (Test): aus der Richtung des Rundens auf eine Grenze schließen; der Überschlag wird gebraucht, Nachrechnen ist nicht der Weg. VT3-149: "?" statt "□" im Text. VT3-152 neu (Test): zwei Umkehraufgaben nacheinander. Vorrat: VT3-142 (sortieren und die mittlere Zahl bestimmen), VT3-157 (Anstieg über die Null, schwerer als 161).
 
@@ -104,9 +111,9 @@ VT3-101 ("gegenüber" statt "neben"), 106 (Stundenzeiger bleibt stehen), 123 (18
 
     dbaa5d0844c46805c4a5a9343aa71f09  geometrie.winkel.json
     8df98065c5ece2cad16e09d2dbfa1d09  daten.darstellen.json
-    f90c779b23a444154647679fd423c529  funktionen.grundbegriffe.json
+    cc08c66336be26d5bebffc49c0b62a8e  funktionen.grundbegriffe.json
     a63c7baa201fb88127ce5c53874c3e0b  daten.kennwerte.json
     38835757fcc2611c265a38c4d9b04cfb  messen.volumen.json
-    58db6de0961a0bc7756dbb1a2d8d8d6b  gleichungen.formeln.json
+    4e794840a871c1f7187a3cb388830866  gleichungen.formeln.json
     64e5d57e819edbb23117404323a3d620  zahlen.ganz.json
     003c180900e77bf5e150d348840a24d2  zahlen.potenzen_basis.json

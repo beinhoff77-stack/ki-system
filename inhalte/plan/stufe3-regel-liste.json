@@ -1,0 +1,3458 @@
+[
+ {
+  "schluessel": "T:geometrie.grundbegriffe#23",
+  "thema": "geometrie.grundbegriffe",
+  "lernziel": "koordinaten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "47450f8ee6fa2ab006db75f26b752495",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundbegriff oder Koordinatenregel prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.winkel#11",
+  "thema": "geometrie.winkel",
+  "lernziel": "ergaenzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "236fcd33463907108f997b5df140c74b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Winkelsumme oder Winkelart anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.einfach#22",
+  "thema": "gleichungen.einfach",
+  "lernziel": "waage",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e3df7777120f880bcc21688471d11cc9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehroperation beim Gleichungslösen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#107",
+  "thema": "groessen.einheiten",
+  "lernziel": "masse",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "43e6d0d352d0e2914efbac424ca3e60a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#145",
+  "thema": "groessen.einheiten",
+  "lernziel": "zeit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b11450d1a55bd3fd1d447bc7b182910a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#178",
+  "thema": "groessen.einheiten",
+  "lernziel": "kommaschreibweise",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "713011a4420365597687f709d87fc9d6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#189",
+  "thema": "groessen.einheiten",
+  "lernziel": "kommaschreibweise",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5250ac98363f420cf8070cf06199cf7f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#21",
+  "thema": "groessen.einheiten",
+  "lernziel": "schaetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "79e82288fcf5748c7d2fa9980ed7e0de",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#65",
+  "thema": "groessen.einheiten",
+  "lernziel": "laenge",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "055401e3500fa3c06b738eeb636933f8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#113",
+  "thema": "groessen.proportional",
+  "lernziel": "einheit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e0944fcecbfa352d9be046d923860067",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#119",
+  "thema": "groessen.proportional",
+  "lernziel": "einheit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8738b1ef198adea66accf0fd06d7c594",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#130",
+  "thema": "groessen.proportional",
+  "lernziel": "einheit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "91be8f31e02a93d1daa9cad4128493be",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#21",
+  "thema": "groessen.proportional",
+  "lernziel": "erkennen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "07bdd059667ec28e48ae494c8fe39c48",
+  "grund": "Gesucht ist nur das richtige Ergebnis (einfacher Dreisatz-/Proportionalitätsschritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:groessen.proportional#320",
+  "thema": "groessen.proportional",
+  "lernziel": "graph",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "80054d1e13eea93b2ac83d4c1547ed27",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#102",
+  "thema": "messen.flaechen",
+  "lernziel": "einheiten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "830be69246471b405df510fc00a0410a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#142",
+  "thema": "messen.flaechen",
+  "lernziel": "kommaschreibweise",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a8d03c195dd518f7392a8aa3f14961b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#228",
+  "thema": "messen.flaechen",
+  "lernziel": "sachaufgaben",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d0cf6f785bdde0e016e579e95241ace1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#63",
+  "thema": "messen.flaechen",
+  "lernziel": "rechteck",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "aab5391ea54e773a38884fee6d207136",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.kombinatorik#239",
+  "thema": "stochastik.kombinatorik",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1e850cb15c192a6d5ef99480c79f098e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zählregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.kombinatorik#65",
+  "thema": "stochastik.kombinatorik",
+  "lernziel": "zaehlprinzip",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ac97ab541f9a3fa38c854cb9bcd0cdd5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zählregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#149",
+  "thema": "zahlen.ganz",
+  "lernziel": "betrag",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fd18e431e63067fe6759c959bdd1eeea",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#180",
+  "thema": "zahlen.ganz",
+  "lernziel": "addieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a339c5b7e3918429978f19222d02e269",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#192",
+  "thema": "zahlen.ganz",
+  "lernziel": "addieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0cc34a77940c0903c9d967c442035309",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#222",
+  "thema": "zahlen.ganz",
+  "lernziel": "subtrahieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b63974d00dfdb8487eb070a524b8afbc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#235",
+  "thema": "zahlen.ganz",
+  "lernziel": "subtrahieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "78b5cac5e5f1788f297a89f7561bb7b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#394",
+  "thema": "zahlen.ganz",
+  "lernziel": "umkehraufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "48d89327a65504d4ee84e4f75cdb5e34",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#66",
+  "thema": "zahlen.ganz",
+  "lernziel": "zahlengerade",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "02c6c506c1b56a6075021b637205ebd8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.natuerlich#21",
+  "thema": "zahlen.natuerlich",
+  "lernziel": "stellenwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2fc8656b67039fb090115c1ba5f0dfcc",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Stellenwert-, Runden- oder Abzählregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:zahlen.natuerlich#96",
+  "thema": "zahlen.natuerlich",
+  "lernziel": "ziffern_zu_zahlwort",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e1509b7f1353b12a9b3eba6992b2d252",
+  "grund": "Einzelner Rechen- oder Regelfehler: Stellenwert-, Runden- oder Abzählregel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#102",
+  "thema": "zahlen.potenzen_basis",
+  "lernziel": "quadrat",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6285ac01cb4ab63e4ed0f7a95db4eb73",
+  "grund": "Einzelne Aussage wird geprüft: Potenzbegriff (Basis mal Basis), ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#218",
+  "thema": "zahlen.potenzen_basis",
+  "lernziel": "negativ",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0a4d3e00d532a8addf12ffc94bbe59a0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#43",
+  "thema": "zahlen.potenzen_basis",
+  "lernziel": "berechnen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6b32f02718b302490c6dbba0239cba32",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#49",
+  "thema": "zahlen.potenzen_basis",
+  "lernziel": "berechnen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6bc219257648e750065adc67360d1e9a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#22",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "punkt_strich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3b3e150924e9ab60a8e1c678a1ccf3da",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#259",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "mal_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e2e04b3b734ad19aef7c9748153b54bd",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#299",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "geteilt_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8653d67cf19df2f2b546689def7d96cc",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#3",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "punkt_strich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fb93f827128f67af9c1e176c42fc46bc",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#458",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "umkehraufgabe_mal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "970eb871c5fd3b81b450760bba794a97",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#9",
+  "thema": "zahlen.rechengesetze",
+  "lernziel": "punkt_strich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4d6a65becaffc92d6776c5c1eef1e9e8",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#167",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "primzahl",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ff2077187f17ab625318f61f1710c7a2",
+  "grund": "Einzelne Aussage wird geprüft: Teilbarkeits- oder Primzahlfakt prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#178",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "primzahl",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "10ae9b811bdb89d0881a55f28cbcc5b5",
+  "grund": "Einzelne Aussage wird geprüft: Teilbarkeits- oder Primzahlfakt prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#20",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "teiler",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "17a999b178ede4460da276a04bf2a7d4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#202",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "primfaktoren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0ece822d90d682475cfa8aa7a9cd1c9d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#210",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "primfaktoren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2c189a657858ba89bde01f431fc5a13c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#54",
+  "thema": "zahlen.teilbarkeit",
+  "lernziel": "vielfache",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "09d0f8225a59bd90cbe0655a3f0010a8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#270",
+  "thema": "bruch.brueche",
+  "lernziel": "erweitern",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "41214ba4ce7636f2122fcbaa59ae6fd3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#286",
+  "thema": "bruch.brueche",
+  "lernziel": "kuerzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cad1f5f47e4311be247489a79c7daf9f",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#344",
+  "thema": "bruch.brueche",
+  "lernziel": "gemischte_zahlen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "eeb0732138b2b9950e3a4de658937a3d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#356",
+  "thema": "bruch.brueche",
+  "lernziel": "gemischte_zahlen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "90f7859641d429d234f4ae7aae119dd9",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#417",
+  "thema": "bruch.brueche",
+  "lernziel": "ggt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "01ed426068c3dda6c1bf85e77d76cf3b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#427",
+  "thema": "bruch.brueche",
+  "lernziel": "ggt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "75f3574c82206bb330df1747e4681620",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#499",
+  "thema": "bruch.brueche",
+  "lernziel": "verhaeltnis_kuerzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ce7919ed520bd0a15b7fd725718beed5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#201",
+  "thema": "bruch.dezimal",
+  "lernziel": "stellenwerte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d417106ce24bafc2a355d7653c7cc73a",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#229",
+  "thema": "bruch.dezimal",
+  "lernziel": "runden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "25f922b8c8f6a9e522fb7b7bdca25b12",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#249",
+  "thema": "bruch.dezimal",
+  "lernziel": "bruch_zu_dezimal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fe3847445a1a22f0d775f5d54d84b378",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#267",
+  "thema": "bruch.dezimal",
+  "lernziel": "dezimal_zu_bruch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4539871b85e15261f691d92c216e67c9",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#289",
+  "thema": "bruch.dezimal",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c5e91df208ec4762037c942c52685c22",
+  "grund": "Einzelner Rechen- oder Regelfehler: Dezimal- oder Rundungsregel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#326",
+  "thema": "bruch.dezimal",
+  "lernziel": "merkwerte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a272cf14018fd7483017e2414ad8cab1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#174",
+  "thema": "bruch.prozent",
+  "lernziel": "prozent_bedeutung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cc758baca130df239a69684c7bfdb240",
+  "grund": "Einzelner Rechen- oder Regelfehler: Prozentbegriff oder Umrechnung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent#189",
+  "thema": "bruch.prozent",
+  "lernziel": "prozentwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a0a9006ba073cf0653437811c4d51279",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#202",
+  "thema": "bruch.prozent",
+  "lernziel": "prozentsatz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4a237bf419dece4b024068f83c724b35",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#216",
+  "thema": "bruch.prozent",
+  "lernziel": "grundwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4b52a7f5c8624c09754c3e5aa0310243",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#292",
+  "thema": "bruch.rechnen",
+  "lernziel": "dezimal_plus_minus",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "be2ec82c27b1c25f8a954fe1f14d16c1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#332",
+  "thema": "bruch.rechnen",
+  "lernziel": "dezimal_mal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c601ee89b964c707f0921d6970159ec7",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#351",
+  "thema": "bruch.rechnen",
+  "lernziel": "dezimal_geteilt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "86322135c1cf2dde8c9afc7e7ef208da",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#361",
+  "thema": "bruch.rechnen",
+  "lernziel": "rechenvorteile",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7d5509faaa1abef057917202a64d9a88",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#379",
+  "thema": "bruch.rechnen",
+  "lernziel": "gemischt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "84ca794f9e3f8603cce4c9696f6cb11d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#393",
+  "thema": "bruch.rechnen",
+  "lernziel": "fehler_finden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "54d1ce08fe099332728f466b5d8475b3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#416",
+  "thema": "bruch.rechnen",
+  "lernziel": "brueche_mal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d29c233374fe6db3d5c560d7d78ee243",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#425",
+  "thema": "bruch.rechnen",
+  "lernziel": "brueche_geteilt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a578a7dab5f3a46ce6b520c8ea16964d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#449",
+  "thema": "bruch.rechnen",
+  "lernziel": "potenzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "31d4ace36156891d803be9083e11bf48",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#461",
+  "thema": "bruch.rechnen",
+  "lernziel": "potenzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b37277d61b730962f9063b5dfdaf3fd4",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#174",
+  "thema": "daten.darstellen",
+  "lernziel": "absolute_haeufigkeit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5384bc357f3b41c80b14a803d77c0d54",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#185",
+  "thema": "daten.darstellen",
+  "lernziel": "relative_haeufigkeit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5463c8f05ca3d5191b555416ed870101",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#212",
+  "thema": "daten.darstellen",
+  "lernziel": "saeulendiagramm",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8378ff557444e83ea1d1d41103a16807",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#220",
+  "thema": "daten.darstellen",
+  "lernziel": "kreisdiagramm",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "778090e11d8b94080af593ecc17a0b46",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.kennwerte#117",
+  "thema": "daten.kennwerte",
+  "lernziel": "mittel_rueckwaerts",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1a9c99cff05d07933ebb43b92f39eeef",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Mittelwert oder Kennwert nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.kennwerte#90",
+  "thema": "daten.kennwerte",
+  "lernziel": "mittelwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0933655f40fb0ebed8f6e47b8d25efc2",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Mittelwert oder Kennwert nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#156",
+  "thema": "finanzen.zinsen",
+  "lernziel": "zinssatz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3b0d331c88f016d0b36895d951b5d424",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#262",
+  "thema": "finanzen.zinsen",
+  "lernziel": "zeitanteil",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "904808d2735b9a677443a2481f8f67d1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#58",
+  "thema": "finanzen.zinsen",
+  "lernziel": "rollen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f9587b4d41c45161abf961f7c707fbf0",
+  "grund": "Einzelne Aussage wird geprüft: Zinsformel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#76",
+  "thema": "finanzen.zinsen",
+  "lernziel": "jahreszinsen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "74a35d3de5ed459d1449da7216f76658",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#90",
+  "thema": "finanzen.zinsen",
+  "lernziel": "jahreszinsen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9e33f451d576efe95bb47ac2fe8eabac",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Zinsformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#110",
+  "thema": "mengen.grundbegriffe",
+  "lernziel": "vereinigung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2f1e0fe6957e6521d6741c03dbcfede1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#160",
+  "thema": "mengen.grundbegriffe",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d87421f7fdbf67373aec8f02cf6dfa51",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#165",
+  "thema": "mengen.grundbegriffe",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9eb74816fcad1d96e0af977594fece6e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#35",
+  "thema": "mengen.grundbegriffe",
+  "lernziel": "elemente",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3698a2cf328b2d2e63d137039cdab97a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#71",
+  "thema": "mengen.grundbegriffe",
+  "lernziel": "schnitt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "de5ce30c08bcd3bd4681d9f8b6d242b9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#17",
+  "thema": "messen.flaechen_vielecke",
+  "lernziel": "parallelogramm",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5d26f39aa7ff316ee4fd0f81ecbf03d0",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#225",
+  "thema": "messen.flaechen_vielecke",
+  "lernziel": "drachen_raute",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5c36ebf035ad3013008b55ca91be8b34",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#45",
+  "thema": "messen.flaechen_vielecke",
+  "lernziel": "dreieck",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "465e582d7291bcbd2927d41fc52cfe55",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#89",
+  "thema": "messen.flaechen_vielecke",
+  "lernziel": "trapez",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f6543562db6fbdbb8ee0aaba7cf89fef",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.volumen#209",
+  "thema": "messen.volumen",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f6b9f305ff695b8749bb650a0b072207",
+  "grund": "Einzelner Rechen- oder Regelfehler: Volumen- oder Einheitenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.volumen#79",
+  "thema": "messen.volumen",
+  "lernziel": "einheiten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d8d5a9823306fa1543c2c0ace7905887",
+  "grund": "Einzelner Rechen- oder Regelfehler: Volumen- oder Einheitenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#103",
+  "thema": "terme.potenzgesetze",
+  "lernziel": "potenz_begriff",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e3ec77ee44607cbc0c590b81f8c43f71",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#51",
+  "thema": "terme.potenzgesetze",
+  "lernziel": "negativer_exponent",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c5dc0d1bd06bb83d007856858beb721d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#67",
+  "thema": "terme.potenzgesetze",
+  "lernziel": "fehler_finden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "46e49f644a1c4ca4b4fbe207e42a97c1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#71",
+  "thema": "terme.potenzgesetze",
+  "lernziel": "fehler_finden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e397cdb25326a2b3fb9206843e1da365",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#80",
+  "thema": "terme.potenzgesetze",
+  "lernziel": "fehler_finden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d4025109d910ba706572de9a831c7319",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#200",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "zehnerpotenz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ee606eb8010f3a8e7c8841e3adf955cf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#213",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "gross_wissenschaftlich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0d6620633432beba619499d864ff7a3f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#223",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "vorsilben_gross",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "851ec4be8ae4a07b769f0cfbe4383e76",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#245",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "klein_wissenschaftlich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b1e1bd9ed8b45656d8313d8feefb3b55",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#263",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "vergleichen_pruefen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f3996e964fa6f1ba0883c408baa421c4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#265",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "vergleichen_pruefen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "591f002b552e581ed88d812e4c5755c1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#267",
+  "thema": "zahlen.potenzen_zehner",
+  "lernziel": "vergleichen_pruefen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e1cb0b12017c3be4acea8d39a7951044",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#118",
+  "thema": "abbildungen.determinanten2",
+  "lernziel": "dreieck",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "81b39c998124338c07bdc1d9e8f4a235",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#35",
+  "thema": "abbildungen.determinanten2",
+  "lernziel": "det_berechnen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1e2b254569569ec0b4c45d38061d7dac",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#8",
+  "thema": "abbildungen.determinanten2",
+  "lernziel": "det_berechnen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3b33e9228c031517dc1597661c06758f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#181",
+  "thema": "abbildungen.kongruenz",
+  "lernziel": "verschiebung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2cd20dcd7cbd96022a6bdf6c953ba20c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#24",
+  "thema": "abbildungen.kongruenz",
+  "lernziel": "achsenspiegelung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "26f50035e3709dd074d27bd66083ffb2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#362",
+  "thema": "abbildungen.kongruenz",
+  "lernziel": "vektor_koordinaten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "dfd8aecf78ae8a200c94a72359ed0045",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#415",
+  "thema": "abbildungen.kongruenz",
+  "lernziel": "verketten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "848fb4545474744d39a0d85e20662e52",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#445",
+  "thema": "abbildungen.kongruenz",
+  "lernziel": "mittelpunkt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7adb839bc95561141a22a77251fa4ca8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#152",
+  "thema": "abbildungen.vektoren",
+  "lernziel": "addition",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "dcd1a179ce8b2522e4fccc8eabc4cb30",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#18",
+  "thema": "abbildungen.vektoren",
+  "lernziel": "vektor_bestimmen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7a5d19f617cb992b06d719a0338e1630",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#70",
+  "thema": "abbildungen.vektoren",
+  "lernziel": "bildpunkt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "049918d242b8e167fcb1965fd3004e77",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#179",
+  "thema": "bruch.prozent_grundwert",
+  "lernziel": "faktor",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d9d127de26a0e8455c5ef130767d9bca",
+  "grund": "Einzelne Aussage wird geprüft: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#193",
+  "thema": "bruch.prozent_grundwert",
+  "lernziel": "vermehrt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1d3769a26aa61c26ae4f9b34d02a6fc1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#199",
+  "thema": "bruch.prozent_grundwert",
+  "lernziel": "vermindert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "969a05b395e1dcced0ac27548fdcb51e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.boxplot#18",
+  "thema": "daten.boxplot",
+  "lernziel": "median",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f2976cace3a5ec9d2857a3e5be6b24f1",
+  "grund": "Einzelne Aussage wird geprüft: Kennwert oder Boxplot-Begriff prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:daten.boxplot#28",
+  "thema": "daten.boxplot",
+  "lernziel": "median",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ae8178e4503fd41dd9fe8678824cf39c",
+  "grund": "Einzelne Aussage wird geprüft: Kennwert oder Boxplot-Begriff prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:daten.boxplot#79",
+  "thema": "daten.boxplot",
+  "lernziel": "kennwerte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "60f544fa31384d36c4a64e8359c06588",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Kennwert oder Boxplot-Begriff prüfen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:geometrie.konstruktion#226",
+  "thema": "geometrie.konstruktion",
+  "lernziel": "vierecke_konstruieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b200e3291b5b8f094bc08671a5d15a4c",
+  "grund": "Einzelne Aussage wird geprüft: Begriff oder Eigenschaft einer Figur prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.konstruktion#95",
+  "thema": "geometrie.konstruktion",
+  "lernziel": "vierecke",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1c2914d0d3c7c7f3b339ee470b6f84f1",
+  "grund": "Einzelne Aussage wird geprüft: Begriff oder Eigenschaft einer Figur prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#142",
+  "thema": "geometrie.kreis",
+  "lernziel": "tangente",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5037a9bc031e3ffb778626531024096b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#179",
+  "thema": "geometrie.kreis",
+  "lernziel": "lage",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "95a71bf57e8985f7f28032da418d0547",
+  "grund": "Einzelne Aussage wird geprüft: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#211",
+  "thema": "geometrie.kreis",
+  "lernziel": "umkreis_inkreis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "51ee2ba5ed3183b22ecf9f720b1d4aab",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#11",
+  "thema": "geometrie.winkelsaetze",
+  "lernziel": "scheitel_neben",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7437819a7fcdc3e0d4f599fcbc325b5f",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#120",
+  "thema": "geometrie.winkelsaetze",
+  "lernziel": "innenwinkelsumme",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "05b7633c69a444879e1a3d5b3a9e1d24",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#129",
+  "thema": "geometrie.winkelsaetze",
+  "lernziel": "innenwinkelsumme",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "88d11550fbd9ce4e68972b5bedf69016",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#60",
+  "thema": "geometrie.winkelsaetze",
+  "lernziel": "stufen_wechsel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ecf0f2e660d73737a9aa3c02ff85bf33",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#185",
+  "thema": "gleichungen.linear",
+  "lernziel": "beide_seiten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "372bc46f6288d975684e4be2097d494d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#239",
+  "thema": "gleichungen.linear",
+  "lernziel": "waage",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ea0971628a65b870b3529a5550390c1d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#65",
+  "thema": "gleichungen.linear",
+  "lernziel": "klammern",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7ebce2601db15002a91c5a90e38b75bf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.verhaeltnisse#32",
+  "thema": "groessen.verhaeltnisse",
+  "lernziel": "kuerzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ce7919ed520bd0a15b7fd725718beed5",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Verhältnis-/Dreisatzschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#12",
+  "thema": "terme.aufstellen",
+  "lernziel": "struktur",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e4d2c1292944be9e9a0687a020a184c2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#127",
+  "thema": "terme.aufstellen",
+  "lernziel": "deuten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "47cfc5e59bc61737237710a71eb90e68",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#162",
+  "thema": "terme.aufstellen",
+  "lernziel": "termwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "509edca683a6130238f9611c14670207",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#114",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "geteilt_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4871114032b89b779b2230595d9e1866",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#124",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "geteilt_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f2b4405e38f54ff16da575ba1a0bca0b",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#136",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "geteilt_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f8d97c0b0354dcd3a245abe6cfa0d540",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#17",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "mal_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ceda3f52ce9648b1070a76ad88713b1c",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#174",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "anwenden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b7721e963c18893a43337049bf1c3506",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#200",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "potenz_von_potenz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "710b2445f41850f19b799c7156bf0e27",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#208",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "potenz_von_potenz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6b1113d6a05153a079cc1d2172ee0b8a",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#24",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "mal_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a91586d2bd8c3d20b233369b98628b2f",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#43",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "mal_gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "16f3d77a25231cb859bb801cc56f37df",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#67",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "gleicher_exponent",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fe98b68476ef4226780f5c18d1384bab",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#73",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "gleicher_exponent",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8006c7c3efc023fa4ec0418a9cb120f3",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#88",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "lernziel": "gleicher_exponent",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4207e389b3d5a25c48bdb22339fbf200",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#104",
+  "thema": "terme.umformen",
+  "lernziel": "ausmultiplizieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c737d09750a52f4fe9a442f0e46bab04",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#130",
+  "thema": "terme.umformen",
+  "lernziel": "ausmultiplizieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "03c5c0d7d988b6bb96638ddb8f865db1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#252",
+  "thema": "terme.umformen",
+  "lernziel": "binomisch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "728bb943a7bd0fba53502fa906ab5bfb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#27",
+  "thema": "terme.umformen",
+  "lernziel": "zusammenfassen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "020889d0fbb9afbeb6f9c02766956289",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#6",
+  "thema": "terme.umformen",
+  "lernziel": "zusammenfassen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "891311f5e18b84146ef9942ea90a130f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#60",
+  "thema": "terme.umformen",
+  "lernziel": "produkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7e34fd25c8986f8a18760ae9116afd4c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#96",
+  "thema": "terme.umformen",
+  "lernziel": "minusklammer",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "682ce8bc3da95544654b2321ad9d71ca",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "B:BB3-19",
+  "thema": "gleichungen.bruch",
+  "lernziel": "graphisch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3760d9deac7638295fb38a85524e20db",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "B:BB4-13",
+  "thema": "zahlen.intervalle",
+  "lernziel": "schreiben",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8984d10e92c11011e4ca607223fb7652",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "R:F1-12",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "punkt_graph",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "94e38a788f07ccf8cab8e38d947fe365",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "R:F2-15",
+  "thema": "funktionen.linear",
+  "lernziel": "zwei_punkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3ea90cfeced69b7625c6fef46019d2e3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#124",
+  "thema": "funktionen.gebrochen",
+  "lernziel": "achsenpunkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d3eb48378f0ea356235258f0499f7e75",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#230",
+  "thema": "funktionen.gebrochen",
+  "lernziel": "asymptoten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9d28e89fe979e6e82adc4730b8c9fe44",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#94",
+  "thema": "funktionen.gebrochen",
+  "lernziel": "achsenpunkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0e76b80160bd89613407401c3f8ab0e1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#159",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "stelle",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "880b32aa0365550af72bfc76b280c6dc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#204",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "wertetabelle",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "46c1875557bbe38ad086ec0f0be054fb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#250",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "graph_lesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5a67a4f97ccc3b625cf41cc27dd542e0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#338",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "punkt_graph",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "aa3132091118851979c2c277f1589d47",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#353",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "sachzusammenhang",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5198c3e8f05500cf9b2223c219844896",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#56",
+  "thema": "funktionen.grundbegriffe",
+  "lernziel": "mengen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bdb8df95c462ef37d1dcef6adab51944",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#164",
+  "thema": "funktionen.linear",
+  "lernziel": "aufstellen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c915ca1255024d08d1418f3758abe10c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#209",
+  "thema": "funktionen.linear",
+  "lernziel": "schnittpunkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "34e2bd12ee6a9bbb021df44705e5a6c7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#255",
+  "thema": "funktionen.linear",
+  "lernziel": "lage",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d3654775e87378e656617c2b56a0341b",
+  "grund": "Einzelne Aussage wird geprüft: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.linear#276",
+  "thema": "funktionen.linear",
+  "lernziel": "deuten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "15c116da7ccfb1067840f14b112a4b41",
+  "grund": "Einzelne Aussage wird geprüft: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.linear#320",
+  "thema": "funktionen.linear",
+  "lernziel": "graph_ablesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4a31dd240bcad6c405f01ec664df1566",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#35",
+  "thema": "funktionen.linear",
+  "lernziel": "ablesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cd102160c450032c526843c1607a8679",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#362",
+  "thema": "funktionen.linear",
+  "lernziel": "einsetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c2a4cc0ca9c41faa6b0530a2153fa438",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#48",
+  "thema": "funktionen.linear",
+  "lernziel": "zwei_punkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "96a96bda8efd0a37cc49def0229804c6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#53",
+  "thema": "funktionen.linear",
+  "lernziel": "zwei_punkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "02519b4896ab4a2ab23e7ddd4894c894",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#76",
+  "thema": "funktionen.linear",
+  "lernziel": "zwei_punkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "20bcb74c79f1e0cd0ab10e6be2dce22a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.scharen#219",
+  "thema": "funktionen.scharen",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bffb062b8b8517e684cf950a2498b85c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.scharen#35",
+  "thema": "funktionen.scharen",
+  "lernziel": "einsetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c2a4cc0ca9c41faa6b0530a2153fa438",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#183",
+  "thema": "gleichungen.bruch",
+  "lernziel": "hauptnenner",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "44e2dd41fb48d43d0aba480eaf1a72ee",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#252",
+  "thema": "gleichungen.bruch",
+  "lernziel": "verhaeltnis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "86f075936e5403dc05b66a7720c80357",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#57",
+  "thema": "gleichungen.bruch",
+  "lernziel": "ein_bruch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "786595f770cf48d34cf7d3952e1abb0b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#94",
+  "thema": "gleichungen.bruch",
+  "lernziel": "ein_bruch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6425083b1cb600488c38f16f23001a7c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#153",
+  "thema": "gleichungen.formeln",
+  "lernziel": "einsetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0a711ae84107ac11e4ab70f163cd7538",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#183",
+  "thema": "gleichungen.formeln",
+  "lernziel": "geometrie",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c3eaf83d07a6606ef5f258416929cf02",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#65",
+  "thema": "gleichungen.formeln",
+  "lernziel": "zwei_schritte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4b72bb5cf31c12368eef9d7244b027ef",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#164",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "gleichsetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5066a47dbfaad487a92eae0b774e6288",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#183",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "addition",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9b19a74625d0b60574b338e7bcf7a272",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#329",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "75470f7323d5c5cd3b1c505c14824fe1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#351",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "418426c57c47209410cbe841d126ae64",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#37",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "pruefen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "36945d23a83bb6ecb5809522ba774c33",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#88",
+  "thema": "gleichungen.lgs2",
+  "lernziel": "einsetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c5cfd5519b4d63fe3a045db6ccd0ff0e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#178",
+  "thema": "gleichungen.ungleichungen",
+  "lernziel": "intervall",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e48c41d2295c26988b6e11779b76496d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#215",
+  "thema": "gleichungen.ungleichungen",
+  "lernziel": "pruefen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9ec74aeab5fef11b9a3439eea60e5916",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#37",
+  "thema": "gleichungen.ungleichungen",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b6ffcea7df9177013b971cb06d370983",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#56",
+  "thema": "gleichungen.ungleichungen",
+  "lernziel": "umdrehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3784fa7f36be39aeaa023e55e0b5b05b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#72",
+  "thema": "groessen.indirekt",
+  "lernziel": "vervielfachen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d82397c9a07754482b88b4c4396d7a3b",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#81",
+  "thema": "groessen.indirekt",
+  "lernziel": "produkt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a91ff0fb843058fcf2afd5f8595b6bce",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#91",
+  "thema": "groessen.indirekt",
+  "lernziel": "produkt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "81f656277351d9e1e8191da5b4529d0c",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.koerper_darstellung#213",
+  "thema": "messen.koerper_darstellung",
+  "lernziel": "ansichten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "46418f00a37e094abb1c4ed0c35c735c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.koerper_darstellung#96",
+  "thema": "messen.koerper_darstellung",
+  "lernziel": "zylinder",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fe8da17d0394ff87eb8cfb90401b08ff",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#111",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "exakt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c16ccb1dbe01de7977e146bc417b777d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#117",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "31292eb9b5e1178283f0af003f43f4f2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#126",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bf1b5c97057056649899e714f63a8152",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#192",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "sektor",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bdb2e94e89f75c3daf4ae70a0775b41a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#66",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "flaeche",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8418c75a8683772665e5b93e6248592a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#81",
+  "thema": "messen.kreisberechnung",
+  "lernziel": "exakt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0d22f3a53554ac2e63c02f2b9b3318c8",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Kreisformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#128",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "zylinder_volumen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "377a707ef4412552ffc428f771bddafd",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#139",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "zylinder_volumen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cd06a17aa6410a18c49af60ec9feb9de",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#16",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "prisma_volumen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cf108970db06b2bedbaca2f1d58fafdb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#178",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "zylinder_oberflaeche",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5a7fddfc9011405557718cc1e107ca15",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#233",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a86fe059b5a3c8d409732e409d3a97ed",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#243",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7d857511bd98531feb392ff6b5103dab",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#99",
+  "thema": "messen.prisma_zylinder",
+  "lernziel": "prisma_umstellen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2259bb431a74a2c46fa88aae6dc64102",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#137",
+  "thema": "terme.bruchterme",
+  "lernziel": "kuerzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d2460e761eb50253bd54e5428179e039",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#178",
+  "thema": "terme.bruchterme",
+  "lernziel": "erweitern",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "34d6fab61ee9bd371222c8fe2385f8b5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#290",
+  "thema": "terme.bruchterme",
+  "lernziel": "fehler_finden",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "51af0575fcf525d24cb6008ade8d7cf2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#52",
+  "thema": "terme.bruchterme",
+  "lernziel": "termwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c5283a79b4e24c26dbb245ccd4712b90",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#119",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "terme_vereinfachen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "85a37d2b7b990797d0b51157da7eca75",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#147",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "fehler_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6297d37242d8b0db41bdd7506075bcda",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#152",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "fehler_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8c0875a8c799404b47c275ecb5a3fd18",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#159",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "fehler_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2d61edb5af1c7b3e3871d4920d0b8592",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#16",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "warum_gilt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "df921047960bdf4bab0a07f3aa111c55",
+  "grund": "Einzelne Aussage wird geprüft: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#49",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "gleiche_basis_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4a78827aca27fc6571c9a669d4f94447",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#57",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "gleiche_basis_ganz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d1da8d6723370503caf29a4c248474de",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#8",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "warum_gilt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b3bee3d979d330381d615c7f91d6463d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#89",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "exponent_und_potenz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e2d10151d04a306be8e063f84b4b01b3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#96",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "lernziel": "exponent_und_potenz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d99abda27afa15687b116b1a4902ed6b",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#112",
+  "thema": "terme.quadratische_extreme",
+  "lernziel": "extremwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "72590b7e34f37f8df79e896e85473b13",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#151",
+  "thema": "terme.quadratische_extreme",
+  "lernziel": "mit_faktor",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e89307f2ee73e1c2ee1a62656be65388",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#19",
+  "thema": "terme.quadratische_extreme",
+  "lernziel": "ergaenzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0a79569cafe919b7a3a2e8d293dbbcba",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#5",
+  "thema": "terme.quadratische_extreme",
+  "lernziel": "ergaenzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d9db95bb6fbf7248be0698876fb0db85",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#73",
+  "thema": "terme.quadratische_extreme",
+  "lernziel": "scheitelform",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5ecd80aa0801d3723a74421ada084085",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#127",
+  "thema": "zahlen.intervalle",
+  "lernziel": "enthalten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cf9534fd78f50315ee9f1753ab7a8e03",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#174",
+  "thema": "zahlen.intervalle",
+  "lernziel": "beurteilen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5e52c44c753dfa214b5a1e737c174d4d",
+  "grund": "Einzelne Aussage wird geprüft: Intervallschreibweise oder Zugehörigkeit prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#37",
+  "thema": "zahlen.intervalle",
+  "lernziel": "lesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "840292ba726dc6e8792dbdfe60de9696",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.aehnlichkeit#77",
+  "thema": "abbildungen.aehnlichkeit",
+  "lernziel": "schwerpunkt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "be43e076ff6aeb001d55c29d1c8c38e0",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.folgen#32",
+  "thema": "funktionen.folgen",
+  "lernziel": "explizit",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bd11180bb9fe85fd03e796c0d405e6d3",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#160",
+  "thema": "funktionen.potenz",
+  "lernziel": "parameter",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "27080d22995023ad5bb192080b9a35f9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#199",
+  "thema": "funktionen.potenz",
+  "lernziel": "negativ",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cc3e5b6447c66154c372525e98b856b2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#32",
+  "thema": "funktionen.potenz",
+  "lernziel": "werte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "672acd65dce9c0d97da0853b4683fb98",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#357",
+  "thema": "funktionen.potenz",
+  "lernziel": "spiegeln",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bf94495820c5b0f2ec40350ccd11fd8b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#137",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "nullstellen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e08fbd5e994cd61c82a8772439cea923",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#193",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "punkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b4200ba3ba5c3a3b27f77c9d2525c758",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#236",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "bestimmen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "dafbc189169b870c6ec205d7059ec7b1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#292",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "schnittpunkte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f3ce126923ae2305fc34899aa93568f9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#34",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "scheitel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1d4c8cd3128433a65a9c21d528888e10",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#73",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "parameter",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8f6151ac2d46bf25cae574e6c236b646",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#93",
+  "thema": "funktionen.quadratisch",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9f896ecd473e62829b18f5a739d40ffa",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#160",
+  "thema": "funktionen.transformation",
+  "lernziel": "kombiniert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8a2a54075188ae23b6c8821dfd80bee7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Verschiebung/Spiegelung ablesen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#168",
+  "thema": "funktionen.transformation",
+  "lernziel": "kombiniert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "37e31910fb20a5288d11ace1b8c7ad04",
+  "grund": "Einzelner Rechen- oder Regelfehler: Verschiebung/Spiegelung ablesen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#22",
+  "thema": "funktionen.transformation",
+  "lernziel": "nach_oben",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d2f2f6513d14d05506a3df7e229a7942",
+  "grund": "Einzelne Aussage wird geprüft: Verschiebung/Spiegelung ablesen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#56",
+  "thema": "funktionen.transformation",
+  "lernziel": "nach_rechts",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "acd3122198820196f0282c08804473e9",
+  "grund": "Einzelne Aussage wird geprüft: Verschiebung/Spiegelung ablesen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#168",
+  "thema": "gleichungen.lgs3",
+  "lernziel": "loesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8e8bda226d63a545a9fdb44244ac9d58",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#212",
+  "thema": "gleichungen.lgs3",
+  "lernziel": "parabel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9a2267d87455ab1b3666c26ec73141f5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#256",
+  "thema": "gleichungen.lgs3",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "64d3cecf926f074e9f21fb697559bcfa",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#76",
+  "thema": "gleichungen.lgs3",
+  "lernziel": "stufenform",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "787d902498f17013692b392448ebd26b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#157",
+  "thema": "gleichungen.potenz",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "109a1689ae38ae64719c1ad4f34ebb81",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#245",
+  "thema": "gleichungen.potenz",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "92657aa962fc72726083b8055d7695bd",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#5",
+  "thema": "gleichungen.potenz",
+  "lernziel": "gerade",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1d7f1d2a37795acfe2a1167ec553e914",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#77",
+  "thema": "gleichungen.potenz",
+  "lernziel": "ungerade",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d7e600b00988dc1d774204ae3aa96e41",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#12",
+  "thema": "gleichungen.quadratisch",
+  "lernziel": "reinquadratisch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2a05e8d001af0239f2efa3e700290dc9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#160",
+  "thema": "gleichungen.quadratisch",
+  "lernziel": "ergaenzung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "077517fe4047082e51985f7be57f3138",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#203",
+  "thema": "gleichungen.quadratisch",
+  "lernziel": "loesungsformel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bf394a1d8f75dcef4c654f9942dd31df",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#34",
+  "thema": "gleichungen.quadratisch",
+  "lernziel": "reinquadratisch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8e83d07889d2406444106495f9e58a9b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#5",
+  "thema": "gleichungen.quadratisch",
+  "lernziel": "reinquadratisch",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "961025e61e7f3c228b476efe08713547",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#117",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1600dfbbe70f9fe51e3aeeaafbe95c69",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#143",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "gerundet",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c3312cb9c26ca049bc602f8acc9caf0c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#192",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "klammer",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6db2fb29b20f6bc6cca549caae6a4b45",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#31",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "schaetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "29c4c34e705dd1ced44c776ef541350f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#46",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "grundform",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9172eafcb00edb1534f01455a9a19551",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#7",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "schaetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3bd0789f3f0cf8f522b141487c21e401",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#72",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "grundform",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c5388d0a1e7e14c64d3d8206406f1d0d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#89",
+  "thema": "gleichungen.reinquadratisch",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0d302c0e6f94882d0b287d6024ad3d1b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.trig#199",
+  "thema": "gleichungen.trig",
+  "lernziel": "umformen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bba173ede3c05883159109dac6864f37",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#183",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "zwei_seiten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0eea37350e69dc402d22db6a8e212e9d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#223",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "sachaufgabe",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1cd11cca068e472bd078ebaa4accc0a3",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#34",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "definitionsmenge",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3a40371f5f58451a59acccecc7034f17",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#46",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "quadrieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "79b680db3dda181cee2e009be80bc834",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#57",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "quadrieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2acf674a9b242b893fac7fdf9a0404b5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#86",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "isolieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b3f645e01b700ca042dc62d6c968721e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#96",
+  "thema": "gleichungen.wurzel",
+  "lernziel": "isolieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a77a3abe9f09719df6d827ff106ee7d8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#103",
+  "thema": "stochastik.bedingt",
+  "lernziel": "baum",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2e477f3e55963100d7b341c130fe8c79",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#31",
+  "thema": "stochastik.bedingt",
+  "lernziel": "tafel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "813c5362ee5c1648450c7460fee83393",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#68",
+  "thema": "stochastik.bedingt",
+  "lernziel": "formel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9df33169c67bb311caeda603a00cb60d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#204",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f9129e2204b0344c6a7af08ee962a581",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#212",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "4fd90aaa5d131936fe81ab81e3f03779",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#267",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "elemente",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "3698a2cf328b2d2e63d137039cdab97a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#303",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "schnitt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "de5ce30c08bcd3bd4681d9f8b6d242b9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#35",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "verknuepfen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "90bfce18591f2af25e9912ee74b190e9",
+  "grund": "Einzelne Aussage wird geprüft: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#362",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "mengen_verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d87421f7fdbf67373aec8f02cf6dfa51",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#367",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "mengen_verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9eb74816fcad1d96e0af977594fece6e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#76",
+  "thema": "stochastik.verknuepft",
+  "lernziel": "additionssatz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "67af1614f8a7259f73cfb0d414a5f298",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#113",
+  "thema": "trigo.allgemein",
+  "lernziel": "sinussatz_seite",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "740bfede85a91dadae4357953cb80ac5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#138",
+  "thema": "trigo.allgemein",
+  "lernziel": "sinussatz_seite",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f16c5f5b24ae886d5452673c407a84fc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#223",
+  "thema": "trigo.allgemein",
+  "lernziel": "kosinussatz_seite",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d7481aa61e8c2e24d6b1232a263f96b2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#268",
+  "thema": "trigo.allgemein",
+  "lernziel": "kosinussatz_winkel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cfd03474888094c4ad46f922697635b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#330",
+  "thema": "trigo.allgemein",
+  "lernziel": "anwendung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "df00f96d1b37883d981f99cb442fcbe2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#36",
+  "thema": "trigo.allgemein",
+  "lernziel": "einheitskreis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1511c894673e6bf44e67f2fa451f33f5",
+  "grund": "Einzelne Aussage wird geprüft: Sinus-/Kosinussatz einsetzen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#56",
+  "thema": "trigo.allgemein",
+  "lernziel": "additionstheoreme",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "45f78ad4cdb9836bd472f3defc4efc66",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#97",
+  "thema": "trigo.allgemein",
+  "lernziel": "flaeche",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e242988634a8b7ad2dd4bc30dd1097f4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#124",
+  "thema": "trigo.pythagoras",
+  "lernziel": "umkehrung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f3592949d26935037a2a963f5486cac0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#169",
+  "thema": "trigo.pythagoras",
+  "lernziel": "koordinaten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6ed73241f7b0797249ebb8b5d5618e9e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#211",
+  "thema": "trigo.pythagoras",
+  "lernziel": "raum",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5e821fb50eb10ff87ec9ec5a767595f7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#249",
+  "thema": "trigo.pythagoras",
+  "lernziel": "anwendung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "64f9021451ece6368a8c9973bba760b6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#38",
+  "thema": "trigo.pythagoras",
+  "lernziel": "hypotenuse",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "ca49c9955a5a3c1c1bf4811659c8577d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#47",
+  "thema": "trigo.pythagoras",
+  "lernziel": "kathete",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "12b1f038e3caf9ae6e61a5b71da112c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#51",
+  "thema": "trigo.pythagoras",
+  "lernziel": "kathete",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fb8c27977c3ac47c34cba9695d606a6d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#80",
+  "thema": "trigo.pythagoras",
+  "lernziel": "kathete",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f6b21ff4331309ce947d4634c65d8fa5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#123",
+  "thema": "trigo.rechtwinklig",
+  "lernziel": "seite",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9832485830325c9073e430d3ce9ee4c1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#168",
+  "thema": "trigo.rechtwinklig",
+  "lernziel": "winkel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "64f7c4a77b60efb8d686179352ae85fe",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#250",
+  "thema": "trigo.rechtwinklig",
+  "lernziel": "anwendung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5d83e9e9ffb5409c25fcb4e77710d7db",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#36",
+  "thema": "trigo.rechtwinklig",
+  "lernziel": "seiten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "eabe0b1f4bbf6cb625a0fb084dd4006a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#78",
+  "thema": "trigo.rechtwinklig",
+  "lernziel": "verhaeltnisse",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b1da58aa7ae61f18fc253267b82f71ed",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#123",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "umwandeln",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "82cdc8a3df732898ee43269701249390",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#162",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "zusammenfassen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8d6ca1273b169efd652a18de1d210224",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#211",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "gleichung_exp",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e07fb654e4fd8a00d783a65103c288b8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#221",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "565f9a6ab33036defd51e3605fca3133",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#225",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b13dcbd0e5b12e04c5d4ea0af0494c49",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#37",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "nte_wurzel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "48ea86bfe6cbb2e656122828861060c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#79",
+  "thema": "zahlen.rationale_exponenten",
+  "lernziel": "potenz_wert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6bbbfd12d14efa9991fd09d14fce3802",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#124",
+  "thema": "zahlen.reell",
+  "lernziel": "wurzel_mal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cd6c342226dbfa0643a668b8c3b9d004",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#166",
+  "thema": "zahlen.reell",
+  "lernziel": "teilweise",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1184945fb7157a97d17710bdb431b687",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#205",
+  "thema": "zahlen.reell",
+  "lernziel": "zusammenfassen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a6a669ddc708fb0479eef95216a9f450",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#127",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "kubikwurzel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "0a823e74ae3ebbc10b801827457cdf42",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#174",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "abschaetzen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "cb9b15a57f401a6107a851c9a0724dd6",
+  "grund": "Einzelne Aussage wird geprüft: Wurzelbegriff anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#184",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "wurzel_deuten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "184cbd4cf9dc1fcaeeef35a8f158d2a5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#190",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "wurzel_deuten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e8bae1b2b1eb576d2e1ed6e1ac82888a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#215",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "wurzel_deuten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "39291700fdd55ccc7a976c9e2f053e81",
+  "grund": "Einzelne Aussage wird geprüft: Wurzelbegriff anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#258",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "wurzel_sache",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "df3caf50ea10c78ef40acc93d52da002",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#37",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "quadratwurzel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "082070b4ca54160c99799c135ea60ae5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#81",
+  "thema": "zahlen.wurzeln_basis",
+  "lernziel": "wurzel_dezimal",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "75c5288ccfde64e957f98593416b3ef5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#202",
+  "thema": "abbildungen.matrizen",
+  "lernziel": "skalarprodukt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e0d550a201546107c0a9391e74f2c35d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#216",
+  "thema": "abbildungen.matrizen",
+  "lernziel": "skalarprodukt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2b59a1a1c4087dc78c0445b963b4b044",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#76",
+  "thema": "abbildungen.matrizen",
+  "lernziel": "abbildungsmatrix",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a14f148888ce8a81d9bf5289f38ef6a4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.normalverteilung#138",
+  "thema": "daten.normalverteilung",
+  "lernziel": "zwert",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "d2e16c900feb6c6280ba0457630286c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#33",
+  "thema": "daten.standardabweichung",
+  "lernziel": "abweichung",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5298c8ea87113f86a2d8f479a5252b70",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#46",
+  "thema": "daten.standardabweichung",
+  "lernziel": "varianz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "683205b91dc828c7656d3e1c40a373f7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#55",
+  "thema": "daten.standardabweichung",
+  "lernziel": "varianz",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "76fbc68b96bac2697b45f226973158ec",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.zweidimensional#106",
+  "thema": "daten.zweidimensional",
+  "lernziel": "gerade",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2e44b38da848963d29dcb2462d7bba2e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Streudiagramm-Begriff oder Ablesen prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.zweidimensional#31",
+  "thema": "daten.zweidimensional",
+  "lernziel": "ablesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b10c150cf1fb82b9452ead17cf6c12d0",
+  "grund": "Einzelne Aussage wird geprüft: Streudiagramm-Begriff oder Ablesen prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.betrag#31",
+  "thema": "funktionen.betrag",
+  "lernziel": "betrag",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1dccadc26d8aef07a038b355e93d5f6a",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.exponential_log#191",
+  "thema": "funktionen.exponential_log",
+  "lernziel": "graph",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b3af47b3c2a03c875ca4498986bba55c",
+  "grund": "Einzelne Aussage wird geprüft: Exponential- oder Logarithmusregel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.exponential_log#25",
+  "thema": "funktionen.exponential_log",
+  "lernziel": "werte",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "1af9a5f3511781ea336eefa5eb89a083",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponential- oder Logarithmusregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#28",
+  "thema": "funktionen.ganzrational",
+  "lernziel": "grad",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8c74d5e3b853cf8318de845bbf179a1b",
+  "grund": "Einzelne Aussage wird geprüft: Grad, Nullstelle oder Ansatz prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#282",
+  "thema": "funktionen.ganzrational",
+  "lernziel": "term_bestimmen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "770f2fd479a25dc7811e11e0f55001c8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grad, Nullstelle oder Ansatz prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#67",
+  "thema": "funktionen.ganzrational",
+  "lernziel": "ausmultiplizieren",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "de80fde94fa66988f60166693a06c8ea",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grad, Nullstelle oder Ansatz prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#149",
+  "thema": "funktionen.reihen",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "453781c69609e4c0a565b30350311d80",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#156",
+  "thema": "funktionen.reihen",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5b592a763fc30f1c6363f9cf4d76bcbf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#176",
+  "thema": "funktionen.reihen",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8f39b4fa479e63ef22ac81baa5f9c23d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#31",
+  "thema": "funktionen.reihen",
+  "lernziel": "summenzeichen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7d6f179e6641d6dec15028f933de5a96",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#67",
+  "thema": "funktionen.reihen",
+  "lernziel": "arith",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "a1f8b61ec598d82c95c7a758b7908810",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.trig#103",
+  "thema": "funktionen.trig",
+  "lernziel": "periode",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "9b7d19048d179b5c51c951f471254ea9",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.trig#113",
+  "thema": "funktionen.trig",
+  "lernziel": "periode",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "533d63963e3a36e11c5079668e24f6aa",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.trig#30",
+  "thema": "funktionen.trig",
+  "lernziel": "bogenmass",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "796b03e1b2e3361832d69bebfc43dcd7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.trig#312",
+  "thema": "funktionen.trig",
+  "lernziel": "eigenschaften",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "eec4f72e424ce83dd436e00786aa47a9",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.umkehr#170",
+  "thema": "funktionen.umkehr",
+  "lernziel": "exp_log",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "90081799815b0bc43d6bf80e49ccf64e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.umkehr#207",
+  "thema": "funktionen.umkehr",
+  "lernziel": "spiegeln",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "bf94495820c5b0f2ec40350ccd11fd8b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#111",
+  "thema": "gleichungen.exponential",
+  "lernziel": "mit_log_loesen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "88771dacf4b0056edf9071dc885adfc4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#153",
+  "thema": "gleichungen.exponential",
+  "lernziel": "potenzregel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "df718345fa6013d744f00fe0b4a4964d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#242",
+  "thema": "gleichungen.exponential",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "b1d5c4d1d1de1ad8901661c8b8e549c8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#244",
+  "thema": "gleichungen.exponential",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "29d72c7c5f762ffe3d27e49ba0cfda0e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#25",
+  "thema": "gleichungen.exponential",
+  "lernziel": "logarithmus",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "44cf2c1e377d6506e10c4a51e0e3624a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#68",
+  "thema": "gleichungen.exponential",
+  "lernziel": "gleiche_basis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "55f0a28b00ecd6f301df5fc6d7003dc4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.polynom#194",
+  "thema": "gleichungen.polynom",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "c59b6377bc094b76bd57be638040d966",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#109",
+  "thema": "raum.pyramide_kegel_kugel",
+  "lernziel": "kegel_volumen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "fa22a9c49daa30efc08d1b919336ba6f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#193",
+  "thema": "raum.pyramide_kegel_kugel",
+  "lernziel": "kugel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5be46a0baecb27837b2620e8f780c5b0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#23",
+  "thema": "raum.pyramide_kegel_kugel",
+  "lernziel": "pyr_volumen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e8167280ccaba8e0674b6b9cbdfcd8fb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#271",
+  "thema": "raum.pyramide_kegel_kugel",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "88f50ebdb78d2bec80bd9d910c06ae54",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#100",
+  "thema": "raum.schraegbilder",
+  "lernziel": "koordinaten",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "7a707e61f814178dcebcdc088c40097e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#178",
+  "thema": "raum.schraegbilder",
+  "lernziel": "axialschnitt",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "70d59b53457a3ed72b3dc913427d88b0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#204",
+  "thema": "raum.schraegbilder",
+  "lernziel": "wahre_groesse",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "61de41c3232e985c5681b6d7224e5ce6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#248",
+  "thema": "raum.schraegbilder",
+  "lernziel": "raumwinkel",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "5f3bea157fb299dccf239dd9835ee40d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:sonder.optimierung#32",
+  "thema": "sonder.optimierung",
+  "lernziel": "bereich",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "6e30b940806c3187f1ed55c15d1d5ec7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Ecke oder Bedingung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:sonder.optimierung#55",
+  "thema": "sonder.optimierung",
+  "lernziel": "aufstellen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "13f5768dee96f94431444cfda5c8e9e1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Ecke oder Bedingung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#153",
+  "thema": "stochastik.mehrstufig",
+  "lernziel": "gegenereignis",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "e0044976f4b5b556370358f9c017579d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#26",
+  "thema": "stochastik.mehrstufig",
+  "lernziel": "pfad_mult",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "89191a2fef4adf5fedf70bf35e62318b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#314",
+  "thema": "stochastik.mehrstufig",
+  "lernziel": "verstehen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "8aa07b6285ab4557c71aaa95013f0887",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.simulation#99",
+  "thema": "stochastik.simulation",
+  "lernziel": "zufallsziffern",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "2f1744b3469e3f1f4d66426ea06d2fee",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zufallsziffern oder Trefferzahl auszählen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.schranken#67",
+  "thema": "zahlen.schranken",
+  "lernziel": "messen",
+  "pool": "uebung",
+  "typ": "fehler",
+  "frage_register_hash": "f9e18b5315ca7222832dab2de8e6537d",
+  "grund": "Einzelne Aussage wird geprüft: Rundungsschranke berechnen, ein Schritt; keine Gedankenkette nötig."
+ }
+]

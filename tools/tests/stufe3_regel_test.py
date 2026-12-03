@@ -31,7 +31,10 @@ def teil1():
     assert p.returncode == 0, p.stderr
     quelle = json.loads(E.QUELLE.read_text(encoding='utf-8'))
     liste = E.liste_lesen()
-    assert len(liste) == len(quelle) == 384 and [x['schluessel'] for x in liste] == [x['schluessel'] for x in quelle]
+    assert len(quelle) == 384 and len(liste) == 380 and len(E.AUSGENOMMEN) == 4
+    assert [x['schluessel'] for x in liste] == [x['schluessel'] for x in quelle if x['schluessel'] not in E.AUSGENOMMEN]
+    t = (AUS / 'stufe3_regel_einspielen.sql').read_text(encoding='utf-8')
+    assert E.KB_LIVE_MD5 in t and all(k not in t for k in E.AUSGENOMMEN)
     assert E.liste_bauen() == liste, 'Liste nicht auf dem Stand von Quelle und Register'
     for name in ('stufe3_regel_einspielen.sql', 'stufe3_regel_probe.sql', 'stufe3_regel_zuruecksetzen.sql', 'stufe3_regel_zuruecksetzen_probe.sql'):
         t = (AUS / name).read_text(encoding='utf-8')
@@ -42,7 +45,7 @@ def teil1():
         code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert code.strip().startswith('with') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|truncate|perform)\b', code), name
     assert E.MIGRATION.read_text(encoding='utf-8') == (AUS / 'stufe3_regel_einspielen.sql').read_text(encoding='utf-8')
-    print('Teil 1 bestanden: Dateien auf dem Stand, 384 Einträge mit Lernziel und nachgerechnetem Hash, Pakete ohne DROP/DELETE/Trigger, Lese-Dateien nur SELECT')
+    print('Teil 1 bestanden: Dateien auf dem Stand, 380 Einträge (4 ausgenommen) mit Lernziel und nachgerechnetem Hash, Pakete ohne DROP/DELETE/Trigger, Lese-Dateien nur SELECT')
 
 
 def text(pg, sql):
@@ -59,7 +62,8 @@ create function schule.thema_einheit(p bigint) returns bigint language sql stabl
 insert into schule.lernender (id, ist_test, zeitzone) values (1, false, 'Europe/Berlin'), (3, true, 'Europe/Berlin') on conflict (id) do update set ist_test = excluded.ist_test;
 update schule.lernender set ist_test = (id = 3);
 insert into schule.thema (id, schluessel) values (901, 't.eins'), (902, 't.zwei');
-insert into schule.einheit (id, thema_id, status) values (901, 901, 'freigegeben'), (902, 902, 'freigegeben');
+insert into schule.thema (id, schluessel) values (903, 't.drei');
+insert into schule.einheit (id, thema_id, status) values (901, 901, 'freigegeben'), (902, 902, 'freigegeben'), (903, 903, 'entwurf');
 -- Etappe 901/A: a1, a4 zu leicht (Liste), a2 echte schwere; a3 Stufe 2. Etappe 901/B: b1 zu leicht, sonst keine schwere (Schutzregel).
 -- Etappe 902/A: c1 hat denselben Text wie a1 (gleicher Hash, gleiches Lernziel) – nur über die Einheit des Themas eindeutig.
 insert into schule.aufgabe (id, einheit_id, variante_gruppe, antworttyp, frage, antworten, loesung, stufe, typ, pool) values
@@ -69,7 +73,10 @@ insert into schule.aufgabe (id, einheit_id, variante_gruppe, antworttyp, frage, 
   (9004, 901, 'A', 'zahl', '{"text": "a4 leicht"}', null, '{"wert": 2}', 3, 'fehler', 'uebung'),
   (9011, 901, 'B', 'auswahl', '{"text": "b1 leicht"}', '["x", "y"]', '{"index": 1}', 3, 'fehler', 'uebung'),
   (9012, 901, 'B', 'zahl', '{"text": "b2 mittel"}', null, '{"wert": 3}', 2, 'direkt', 'uebung'),
-  (9021, 902, 'A', 'auswahl', '{"text": "a1 leicht"}', '["x", "y"]', '{"index": 0}', 3, 'fehler', 'uebung');
+  (9021, 902, 'A', 'auswahl', '{"text": "a1 leicht"}', '["x", "y"]', '{"index": 0}', 3, 'fehler', 'uebung'),
+  -- Einheit 903 noch nicht freigegeben: d1 zu leicht (Liste), d2 echte schwere
+  (9031, 903, 'D', 'zahl', '{"text": "d1 leicht"}', null, '{"wert": 4}', 3, 'fehler', 'uebung'),
+  (9032, 903, 'D', 'zahl', '{"text": "d2 schwer"}', null, '{"wert": 5}', 3, 'fehler', 'uebung');
 """
 
 
@@ -81,11 +88,12 @@ def liste_aus(pg, ids, thema='t.eins'):
     return out
 
 
-def variante(liste):
+def variante(liste, kb_md5=None):
     with tempfile.TemporaryDirectory() as d:
         lp = Path(d) / 'liste.json'
         lp.write_text(json.dumps(liste, ensure_ascii=False), encoding='utf-8')
-        p = subprocess.run([sys.executable, '-I', 'tools/tests/stufe3_regel_einspielen.py', '--variante', str(lp), d + '/aus'], capture_output=True, text=True,
+        p = subprocess.run([sys.executable, '-I', 'tools/tests/stufe3_regel_einspielen.py', '--variante', str(lp), d + '/aus'] + ([kb_md5] if kb_md5 else []),
+                           capture_output=True, text=True,
                            cwd=str(WURZEL))
         assert p.returncode == 0, p.stderr
         return {f.name: f.read_text(encoding='utf-8') for f in (Path(d) / 'aus').iterdir()}
@@ -107,18 +115,20 @@ def teil2():
         pg.sql("select schule.karte_buchen(1, 9001, true, 0::smallint, now()); select schule.karte_buchen(3, 9001, true, 0::smallint, now());"
                "update schule.karte_stand set sitzt = true, sitzt_am = now() where lernender_id = 3;")
         assert karte(pg, 1, 901, 'A') == 'true|false' and karte(pg, 3, 901, 'A') == 'true|true'
+        kb = text(pg, "select md5(prosrc) from pg_proc where oid = 'schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'::regprocedure;")
         # Zuordnung: Fehlerfälle
-        fehl = liste_aus(pg, [9001, 9004, 9011])
+        fehl = liste_aus(pg, [9001, 9004, 9011]) + liste_aus(pg, [9031], thema='t.drei')
+        pg.sql(variante(fehl)['stufe3_regel_einspielen.sql'], 'karte_buchen hat nicht den geprüften Stand')   # Live-md5 gebunden, Nachbau anders
         doppelt = fehl + [dict(fehl[0], schluessel='T:test#doppelt')]
-        pg.sql(variante(doppelt)['stufe3_regel_einspielen.sql'], 'verschieden')
+        pg.sql(variante(doppelt, kb)['stufe3_regel_einspielen.sql'], 'verschieden')
         unbekannt = fehl + [dict(fehl[0], schluessel='T:test#fehlt', frage_register_hash='0' * 32)]
-        pg.sql(variante(unbekannt)['stufe3_regel_einspielen.sql'], 'T:test#fehlt (0/0)')
+        pg.sql(variante(unbekannt, kb)['stufe3_regel_einspielen.sql'], 'T:test#fehlt (0/0)')
         mehrdeutig = liste_aus(pg, [9001], thema='t.gibt_es_nicht')                           # gleicher Text in 901 und 902, Thema unbekannt
-        pg.sql(variante(mehrdeutig)['stufe3_regel_einspielen.sql'], 'T:test#9001 (2/0)')
+        pg.sql(variante(mehrdeutig, kb)['stufe3_regel_einspielen.sql'], 'T:test#9001 (2/0)')
         print('Abbrüche bestanden: doppelte Zuordnung, fehlender Eintrag, nicht eindeutig (gleicher Text in zwei Einheiten ohne passendes Thema)')
-        v = variante(fehl)
+        v = variante(fehl, kb)
         zu = j(pg, v['stufe3_regel_zuordnung_lesen.sql'])
-        assert zu['eintraege'] == 3 and zu['eindeutig'] == 3 and zu['eindeutig_erst_mit_einheit'] == 1 and zu['aufgabe_doppelt'] == 0, zu
+        assert zu['eintraege'] == 4 and zu['eindeutig'] == 4 and zu['zugeordnet']['einheit_nicht_freigegeben'] == 1 and zu['eindeutig_erst_mit_einheit'] == 1 and zu['aufgabe_doppelt'] == 0, zu
         assert zu['karte_buchen']['stelle_alt'] == 1 and zu['karte_buchen']['stelle_neu'] == 0 and not zu['eingespielt']['tabelle'], zu
         et = j(pg, v['stufe3_regel_etappen_lesen.sql'])
         assert et['verbleibend_0_schutzregel'] == 1 and et['schutzregel'] == [{'einheit_id': 901, 'lernziel': 'B', 'schwer': 1, 'zu_leicht': 1}], et
@@ -129,12 +139,14 @@ def teil2():
         # Probe, Einspielen, Zweitlauf
         out = pg.sql(v['stufe3_regel_probe.sql'], 'STUFE3-REGEL PROBELAUF')
         kern = out[out.index('STUFE3-REGEL PROBELAUF'):].split('\n')[0]
-        assert 'PROBELAUF bestanden' in kern and len(kern) < 600, kern
+        assert 'PROBELAUF bestanden' in kern and len(kern) < 600 and '1 in nicht freigegebener Einheit (eingetragen' in kern, kern
         assert not j(pg, v['stufe3_regel_zuordnung_lesen.sql'])['eingespielt']['tabelle']
         out = pg.sql(v['stufe3_regel_einspielen.sql'])
-        assert 'STUFE3-REGEL eingespielt' in out and 'davon zählen 2 nicht mehr als schwer, 1 weiter' in out, out[-600:]
+        assert 'STUFE3-REGEL eingespielt' in out and 'davon zählen 3 nicht mehr als schwer, 1 weiter' in out, out[-600:]
+        assert text(pg, "select count(*) from schule.aufgabe_nicht_schwer where aufgabe_id = 9031;") == '1'   # auch in nicht freigegebener Einheit eingetragen
         out = pg.sql(v['stufe3_regel_einspielen.sql'])
         assert 'schon eingespielt, nichts geändert' in out
+        pg.sql(variante(fehl, 'f' * 32)['stufe3_regel_einspielen.sql'], 'neuer Stand passt nicht zum geprüften')   # Zweitlauf nur auf genau dem Stand
         assert 'PROBELAUF bestanden – schon eingespielt' in pg.sql(v['stufe3_regel_probe.sql'], 'STUFE3-REGEL PROBELAUF')
         zu = j(pg, v['stufe3_regel_zuordnung_lesen.sql'])
         assert zu['karte_buchen']['stelle_alt'] == 0 and zu['karte_buchen']['stelle_neu'] == 1 and zu['eingespielt']['regel'] == 1, zu
@@ -166,7 +178,7 @@ def teil2():
         print('Variante (b) bestanden: nur nicht gelandete Karten mit schwer_ok allein aus zu leichten Aufgaben, festgehalten, Zweitlauf nichts')
         # ausgelieferte Dateien gegen den Nachbau: Zuordnung scheitert sauber (die echten Aufgaben fehlen im Nachbau)
         zu = j(pg, (AUS / 'stufe3_regel_zuordnung_lesen.sql').read_text(encoding='utf-8'))
-        assert zu['eintraege'] == 384 and zu['eindeutig'] == 0, zu
+        assert zu['eintraege'] == 380 and zu['eindeutig'] == 0, zu
     finally:
         pg.ende()
 

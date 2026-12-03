@@ -1,6 +1,6 @@
 """STUFE3-REGEL – zu leichte Stufe-3-Aufgaben zählen nicht mehr als „schwere Aufgabe“ für die Landung einer Etappe (Entscheidung des Nutzers 3.12.).
 
-Grundlage: inhalte/plan/stufe3-nicht-schwer.json (384 Aufgaben, die beide Leser der Zweitdurchsicht als zu leicht werten; Zweig helfer-stufe3-zweit).
+Grundlage: inhalte/plan/stufe3-nicht-schwer.json (384 Aufgaben, davon 4 ausgenommen – live nicht eindeutig, siehe AUSGENOMMEN; die beide Leser der Zweitdurchsicht als zu leicht werten; Zweig helfer-stufe3-zweit).
 Die Liste nennt keine Datenbank-IDs, sondern Register-Schlüssel, Thema, Teilfähigkeit und den Erkennungs-Hash md5(frage::text ␟ antworten::text) – denselben,
 mit dem einheit_abgleichen/aufgaben_einfuegen Aufgaben wiederfinden. Der Erzeuger ergänzt je Eintrag das Lernziel aus dem Register
 (tools/aufgaben_register.py) und schreibt inhalte/plan/stufe3-regel-liste.json.
@@ -35,6 +35,14 @@ ANKER = f"if a.stufe = 3 and (a.typ is null or a.typ in {SCHWER_TYPEN}) then k.s
 NEU = (f"if a.stufe = 3 and (a.typ is null or a.typ in {SCHWER_TYPEN}) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; "
        "-- STUFE3-REGEL")
 KB = 'schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'
+KB_LIVE_MD5 = '28265ece5fe8745fd0d985a1a4312488'   # karte_buchen live (Lese-Abfrage an der echten Datenbank, 03.12.; = NB-S2-Stand)
+# Live nicht eindeutig zuzuordnen (je zwei wortgleiche Aufgaben, keine in der Einheit des Themas; Lese-Abfrage 03.12.): bleiben vorerst „schwer“
+AUSGENOMMEN = {
+    'T:mengen.grundbegriffe#35': 'zwei wortgleiche Aufgaben, keine in der Einheit des Themas',
+    'T:mengen.grundbegriffe#71': 'zwei wortgleiche Aufgaben, keine in der Einheit des Themas',
+    'T:funktionen.scharen#35': 'zwei wortgleiche Aufgaben, keine in der Einheit des Themas',
+    'T:funktionen.umkehr#207': 'zwei wortgleiche Aufgaben, keine in der Einheit des Themas',
+}
 REGEL = ('stufe3_nicht_schwer_an', 1, 'STUFE3-REGEL: 1 = Aufgaben aus schule.aufgabe_nicht_schwer zählen nicht als schwere Aufgabe für die Landung (Schutzregel: '
          'hat eine Etappe keine verbleibende schwere Aufgabe, zählt dort jede); 0 = wie bisher')
 
@@ -54,6 +62,8 @@ def liste_bauen():
     reg = {z['schluessel']: z for z in R.lade(mit_aufgabe=True)}
     out = []
     for e in json.loads(QUELLE.read_text(encoding='utf-8')):
+        if e['schluessel'] in AUSGENOMMEN:
+            continue
         z = reg[e['schluessel']]
         assert R.frage_hash(z['_a']) == e['frage_register_hash'], e['schluessel']
         assert z['stufe'] == 3 and z['lernziel'], e['schluessel']
@@ -118,7 +128,7 @@ def stand(liste):
     return {'liste': md5(json.dumps(liste, ensure_ascii=False, sort_keys=True)), 'funktion': md5(t), 'n': len(liste)}
 
 
-def paket(probe, liste=None):
+def paket(probe, liste=None, kb_md5=KB_LIVE_MD5):
     liste = liste or liste_lesen()
     st = stand(liste)
     f, kopf, body, kommentar = FUNKTION
@@ -150,6 +160,11 @@ begin
                  when {zahl('d_kb_alt', ANKER)} = 1 and position('STUFE3-REGEL' in d_kb_alt) = 0 then 'alt'
                  else 'sonst' end;
   if z[1] = 'sonst' then fehler := fehler || format('karte_buchen: Stelle „%s“ nicht genau einmal (md5 %s)', left({sq(ANKER)}, 60), md5(d_kb_alt)); end if;
+  -- harte Bindung an den geprüften Stand: vorher genau {kb_md5}; nachher (Zweitlauf) muss das Zurückersetzen der einen Stelle genau diesen Stand ergeben
+  if z[1] = 'alt' and md5(d_kb_alt) <> {sq(kb_md5)} then
+    fehler := fehler || format('karte_buchen hat nicht den geprüften Stand (md5 %s, erwartet {kb_md5})', md5(d_kb_alt)); end if;
+  if z[1] = 'neu' and md5(replace(d_kb_alt, {sq(NEU)}, {sq(ANKER)})) <> {sq(kb_md5)} then
+    fehler := fehler || format('karte_buchen: neuer Stand passt nicht zum geprüften (md5 %s)', md5(d_kb_alt)); end if;
   z := z || case when to_regclass('schule.aufgabe_nicht_schwer') is null then 'alt'
                  when (select string_agg(c.column_name || ':' || c.data_type || ':' || c.is_nullable, ',' order by c.ordinal_position) from information_schema.columns c
                         where c.table_schema = 'schule' and c.table_name = 'aufgabe_nicht_schwer') = {sq(TABELLE[1])} then 'neu' else 'sonst' end;
@@ -197,8 +212,11 @@ $s3x$;
   -- gelistete Aufgaben in Etappen mit verbleibender schwerer Aufgabe zählen nicht mehr, Schutzregel-Etappen weiter
   select count(*) filter (where not schule.aufgabe_schwer_zaehlt(a)), count(*) filter (where schule.aufgabe_schwer_zaehlt(a))
     into n, n_neu from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id where {SCHWER_A};
-  v_kurz := format('%s; karte_buchen md5 %s -> %s; %s Aufgaben gelistet, davon zählen %s nicht mehr als schwer, %s weiter (Schutzregel oder kein schwerer Typ/Übung)',
-                   v_kurz, md5(d_kb_alt), md5(d_kb_neu), (select count(*) from schule.aufgabe_nicht_schwer), n, n_neu);
+  v_kurz := format('%s; karte_buchen md5 %s -> %s; %s Aufgaben gelistet, davon zählen %s nicht mehr als schwer, %s weiter (Schutzregel oder kein schwerer Typ/Übung); '
+                   '%s in nicht freigegebener Einheit (eingetragen, wirken ab Freigabe)',
+                   v_kurz, md5(d_kb_alt), md5(d_kb_neu), (select count(*) from schule.aufgabe_nicht_schwer), n, n_neu,
+                   (select count(*) from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id join schule.einheit e on e.id = a.einheit_id
+                     where e.status not in ('geprueft', 'freigegeben')));
 """
     if probe:
         s += f"""
@@ -374,9 +392,9 @@ begin
         else "  raise notice 'STUFE3-REGEL ZURÜCKSETZEN %', v_kurz;\n") + 'end $s3z$;\n'
 
 
-def dateien(liste=None):
-    e = paket(False, liste)
-    return {MIGRATION: e, AUS / 'stufe3_regel_einspielen.sql': e, AUS / 'stufe3_regel_probe.sql': paket(True, liste),
+def dateien(liste=None, kb_md5=KB_LIVE_MD5):
+    e = paket(False, liste, kb_md5)
+    return {MIGRATION: e, AUS / 'stufe3_regel_einspielen.sql': e, AUS / 'stufe3_regel_probe.sql': paket(True, liste, kb_md5),
             AUS / 'stufe3_regel_zuordnung_lesen.sql': lesen_zuordnung(liste), AUS / 'stufe3_regel_etappen_lesen.sql': lesen_etappen(liste),
             AUS / 'stufe3_regel_karten_lesen.sql': lesen_karten(liste), AUS / 'stufe3_regel_zuruecksetzen.sql': zuruecksetzen(False),
             AUS / 'stufe3_regel_zuruecksetzen_probe.sql': zuruecksetzen(True)}
@@ -387,9 +405,10 @@ def main():
         i = sys.argv.index('--variante')
         liste = json.loads(Path(sys.argv[i + 1]).read_text(encoding='utf-8'))
         ziel = Path(sys.argv[i + 2]).resolve()
+        kb_md5 = sys.argv[i + 3] if len(sys.argv) > i + 3 else KB_LIVE_MD5
         assert ziel != AUS.resolve()
         ziel.mkdir(parents=True, exist_ok=True)
-        for pfad, inhalt in dateien(liste).items():
+        for pfad, inhalt in dateien(liste, kb_md5).items():
             if pfad != MIGRATION:
                 (ziel / pfad.name).write_text(inhalt, encoding='utf-8')
         return 0

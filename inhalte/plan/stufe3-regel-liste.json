@@ -774,24 +774,6 @@
   "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
  },
  {
-  "schluessel": "T:mengen.grundbegriffe#35",
-  "thema": "mengen.grundbegriffe",
-  "lernziel": "elemente",
-  "pool": "uebung",
-  "typ": "fehler",
-  "frage_register_hash": "3698a2cf328b2d2e63d137039cdab97a",
-  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
- },
- {
-  "schluessel": "T:mengen.grundbegriffe#71",
-  "thema": "mengen.grundbegriffe",
-  "lernziel": "schnitt",
-  "pool": "uebung",
-  "typ": "fehler",
-  "frage_register_hash": "de5ce30c08bcd3bd4681d9f8b6d242b9",
-  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
- },
- {
   "schluessel": "T:messen.flaechen_vielecke#17",
   "thema": "messen.flaechen_vielecke",
   "lernziel": "parallelogramm",
@@ -1635,15 +1617,6 @@
   "pool": "uebung",
   "typ": "fehler",
   "frage_register_hash": "bffb062b8b8517e684cf950a2498b85c",
-  "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
- },
- {
-  "schluessel": "T:funktionen.scharen#35",
-  "thema": "funktionen.scharen",
-  "lernziel": "einsetzen",
-  "pool": "uebung",
-  "typ": "fehler",
-  "frage_register_hash": "c2a4cc0ca9c41faa6b0530a2153fa438",
   "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
  },
  {
@@ -3246,15 +3219,6 @@
   "pool": "uebung",
   "typ": "fehler",
   "frage_register_hash": "90081799815b0bc43d6bf80e49ccf64e",
-  "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
- },
- {
-  "schluessel": "T:funktionen.umkehr#207",
-  "thema": "funktionen.umkehr",
-  "lernziel": "spiegeln",
-  "pool": "uebung",
-  "typ": "fehler",
-  "frage_register_hash": "bf94495820c5b0f2ec40350ccd11fd8b",
   "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
  },
  {

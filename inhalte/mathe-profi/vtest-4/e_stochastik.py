@@ -9,30 +9,30 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- begriffe ----------------
 B.zahl("begriffe", "test", 3, "transfer", None,
-       "Ein Würfel wird zweimal geworfen. Die Reihenfolge zählt: „erst 1, dann 2“ ist ein anderes Ergebnis als „erst 2, dann 1“. Das Ereignis E heißt „Die Augensumme ist 7“. Wie viele Ergebnisse gehören zu E?",
-       6, "6",
-       [(3, "6 : 2", "nur die Paare gezählt, in denen die erste Zahl kleiner ist"), (1, "1", "nur ein Ergebnis angegeben, etwa (3 | 4)"), (7, "7", "die Augensumme 7 als Zahl der Ergebnisse genommen")],
-       "Die Ergebnisse mit Summe 7 sind (1 | 6), (2 | 5), (3 | 4), (4 | 3), (5 | 2), (6 | 1). Jedes Paar zählt in beiden Reihenfolgen. Das sind 6 Ergebnisse.")["idee"] = "zaehlen|Ergebnisse eines Ereignisses bei zwei Würfen, Reihenfolge zählt"
+       "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“. Wie viele Ergebnisse gehören zu E?",
+       15, "5 + 4 + 3 + 2 + 1",
+       [(30, "36 − 6", "alle Paare mit verschiedenen Zahlen gezählt, nicht nur die mit Rot größer"), (21, "15 + 6", "die Paare mit gleichen Zahlen mitgezählt"), (6, "6", "nur die Paare mit Rot = 6 gezählt")],
+       "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.")["idee"] = "zaehlen|Paare mit Rot größer als Blau"
 B.luecken("begriffe", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind beschreibt zweimal Münzwurf (W = Wappen, Z = Zahl).\nZeile 1: Mögliche Ausgänge: WW, WZ, ZZ.\nZeile 2: Das sind 3 Ergebnisse.\nZeile 3: E heißt „genau einmal Zahl“, also E = {WZ}.\nZeile 4: E hat 1 Ergebnis.\n" + ZF + "wie viele Ergebnisse hat E richtig?",
-          "Fehler in Zeile □, richtig: □ Ergebnisse", [1, 2], ["1", "2"],
-          [(1, 3, "3", "Zeile 3 gewählt, weil dort E nur mit einem Ergebnis steht; der Fehler steckt in Zeile 1"), (2, 1, "1", "das Ergebnis ZW vergessen"), (2, 3, "3", "alle Ausgänge ohne WW gezählt")],
-          "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. „Genau einmal Zahl“ sind WZ und ZW, also 2 Ergebnisse.")["idee"] = "fehler|Fehler-Detektiv: Reihenfolge WZ und ZW"
+          "Ein Kind schreibt alle Ergebnisse von zwei Münzwürfen auf (W = Wappen, Z = Zahl).\nZeile 1: Ω = {WW, WZ, ZZ}.\nZeile 2: E heißt „Zahl kommt vor“.\nZeile 3: E = {WZ, ZZ}.\n" + ZF + "wie viele Ergebnisse hat Ω richtig?",
+          "Fehler in Zeile □, richtig: □ Ergebnisse", [1, 4], ["1", "2 · 2"],
+          [(1, 3, "3", "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird"), (2, 3, "3", "die drei aufgeschriebenen Ergebnisse als richtig gezählt"), (2, 2, "2", "nur die Wurfzahl als Zahl der Ergebnisse genommen")],
+          "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. Dann ist E = {WZ, ZW, ZZ}.")["idee"] = "fehler|Fehler-Detektiv: Reihenfolge WZ und ZW"
 B.auswahl("begriffe", "korrektur", 2, "begruenden", None,
-          "Ein Würfel wird einmal geworfen. Was ist der Unterschied zwischen den Ereignissen „mindestens 5“ und „mehr als 5“?",
-          ["„Mindestens 5“ ist {5; 6}, „mehr als 5“ ist {6}.", "„Mindestens 5“ und „mehr als 5“ sind beide {5; 6}.", "„Mindestens 5“ ist {6}, „mehr als 5“ ist {5; 6}.", "„Mindestens 5“ ist {1; 2; 3; 4; 5}, „mehr als 5“ ist {6}."], 0,
-          {1: "mindestens und mehr als als gleichbedeutend genommen", 2: "die beiden Ereignisse vertauscht", 3: "„mindestens 5“ als „höchstens 5“ gelesen"},
-          "„Mindestens 5“ heißt 5 oder mehr: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zum ersten Ereignis.")["idee"] = "begruenden|mindestens gegen mehr als"
+          "Ein Würfel wird einmal geworfen. Die Ereignisse sind E₁ = „5 oder mehr“ und E₂ = „mehr als 5“. Was gilt?",
+          ["E₁ = {5; 6} und E₂ = {6}", "E₁ = {5; 6} und E₂ = {5; 6}", "E₁ = {6} und E₂ = {5; 6}", "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}"], 0,
+          {1: "„5 oder mehr“ und „mehr als 5“ als gleichbedeutend genommen", 2: "die beiden Ereignisse vertauscht", 3: "„5 oder mehr“ als „5 oder weniger“ gelesen"},
+          "„5 oder mehr“ heißt 5 oder größer: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zu E₁.")["idee"] = "begruenden|5 oder mehr gegen mehr als 5"
 B.auswahl("begriffe", "sicherung", 2, "umkehr", None,
           "Bei einem Würfelwurf ist ein Ereignis E = {2; 4; 6}. Welche Beschreibung passt zu E?",
-          ["Die Augenzahl ist gerade.", "Die Augenzahl ist größer als 1.", "Die Augenzahl ist kleiner als 7.", "Die Augenzahl ist durch 3 teilbar."], 0,
+          ["Die Augenzahl ist gerade.", "Die Augenzahl ist größer als 1.", "Die Augenzahl ist kleiner als 7.", "Die Augenzahl steht in der 3er-Reihe (3, 6, 9, …)."], 0,
           {1: "{2; 3; 4; 5; 6} statt {2; 4; 6}", 2: "{1; 2; 3; 4; 5; 6} statt {2; 4; 6}", 3: "{3; 6} statt {2; 4; 6}"},
           "2, 4 und 6 sind genau die geraden Zahlen von 1 bis 6. „Größer als 1“ enthält auch 3 und 5, „kleiner als 7“ enthält alle Zahlen, „durch 3 teilbar“ sind nur 3 und 6.")["idee"] = "umkehr|vom Ereignis zur Beschreibung in Worten"
 B.zahl("begriffe", "sicherung", 3, "transfer", "anwenden",
-       "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. Das Ereignis E heißt „mindestens eine Sechs“. Wie viele Ergebnisse gehören zu E?",
-       11, "36 − 5 · 5",
-       [(12, "6 + 6", "die Ergebnisse mit Sechs beim ersten und beim zweiten Wurf addiert, (6 | 6) doppelt gezählt"), (10, "5 + 5", "(6 | 6) vergessen und nur die Paare mit genau einer Sechs gezählt")],
-       "Ohne Sechs gibt es 5 · 5 = 25 Ergebnisse. Alle Ergebnisse: 6 · 6 = 36. Mit mindestens einer Sechs: 36 − 25 = 11. Die Paare: (6 | 1) bis (6 | 6) sind 6, dazu (1 | 6) bis (5 | 6) sind 5, zusammen 11.")["idee"] = "doppelzaehlung|Ergebnisse mit mindestens einer Sechs"
+       "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Im ersten Wurf, im zweiten Wurf oder in beiden fällt eine Sechs.“ Wie viele Ergebnisse gehören zu E?",
+       11, "6 + 5",
+       [(12, "6 + 6", "(6 | 6) doppelt gezählt"), (10, "5 + 5", "(6 | 6) vergessen und nur die Paare mit genau einer Sechs gezählt")],
+       "Erster Wurf Sechs: (6 | 1) bis (6 | 6), das sind 6 Ergebnisse. Zweiter Wurf Sechs und erster nicht: (1 | 6) bis (5 | 6), das sind 5 Ergebnisse. Zusammen 11.")["idee"] = "doppelzaehlung|Ergebnisse mit einer Sechs, (6 | 6) nur einmal"
 
 # ---------------- rel_haeufigkeit ----------------
 B.zahl("rel_haeufigkeit", "test", 3, "transfer", None,
@@ -53,7 +53,7 @@ B.auswahl("rel_haeufigkeit", "korrektur", 2, "begruenden", None,
           {1: "absolute Häufigkeiten verglichen", 2: "Unterschiede statt Anteile verglichen", 3: "die Klassengröße als Anteil gelesen"},
           "Der Anteil ist die relative Häufigkeit. A: 6 : 20 = 0,3. B: 8 : 40 = 0,2. 0,3 ist größer, also hat Klasse A den größeren Anteil.")["idee"] = "groessenvergleich|relativ statt absolut vergleichen"
 B.zahl("rel_haeufigkeit", "sicherung", 2, "parameter", None,
-       "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit die relative Häufigkeit gleich bleibt?",
+       "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit der Anteil der Sechsen (relative Häufigkeit) gleich bleibt?",
        48, "12 : 50 · 200",
        [(162, "12 + 150", "die 150 zusätzlichen Würfe als zusätzliche Sechsen genommen"), (62, "12 + 50", "50 dazugezählt statt mit 4 zu multiplizieren")],
        "Relative Häufigkeit: 12 : 50 = 0,24. Bei 200 Würfen: 0,24 · 200 = 48. Probe: 48 : 200 = 0,24.")["idee"] = "was_waere_wenn|mehr Würfe, gleiche relative Häufigkeit"
@@ -66,10 +66,10 @@ B.auswahl("rel_haeufigkeit", "sicherung", 3, "begruenden", None,
 
 # ---------------- darstellen ----------------
 B.zahl("darstellen", "test", 3, "darstellung", None,
-       "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 21 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben weder Fahrrad noch Roller?",
-       3, "30 − (18 + 21 − 12)",
-       [(9, "30 − 21", "nur die Kinder ohne Roller gezählt"), (-9, "30 − 18 − 21", "die Kinder mit beidem doppelt abgezogen")],
-       "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 21 − 12 = 9, beides 12. Zusammen 6 + 9 + 12 = 27 Kinder haben mindestens eines. Weder noch: 30 − 27 = 3.")["idee"] = "darstellung|Vierfeldertafel selbst aufstellen"
+       "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad. 12 von diesen 18 haben auch einen Roller. Von den Kindern ohne Fahrrad haben 5 einen Roller. Wie viele Kinder haben weder Fahrrad noch Roller?",
+       7, "30 − 18 − 5",
+       [(12, "30 − 18", "alle Kinder ohne Fahrrad gezählt, auch die mit Roller"), (13, "30 − 12 − 5", "die Kinder mit Fahrrad und Roller statt aller mit Fahrrad abgezogen")],
+       "Vierfeldertafel: Fahrrad 18 (davon Roller 12, kein Roller 6). Kein Fahrrad: 30 − 18 = 12 Kinder. Davon haben 5 einen Roller, also 12 − 5 = 7 weder Fahrrad noch Roller.")["idee"] = "darstellung|Vierfeldertafel selbst aufstellen"
 B.luecken("darstellen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Jeder Weg teilt sich beim zweiten Wurf in zwei, also 2 · 2 = 4.\nZeile 3: Beim dritten Wurf kommen wieder 2 Wege dazu: 4 + 2 = 6.\nZeile 4: Es gibt 6 Ergebnisse.\n" + ZF + "wie viele Ergebnisse sind es richtig?",
           "Fehler in Zeile □, richtig: □ Ergebnisse", [3, 8], ["3", "4 · 2"],
@@ -81,10 +81,10 @@ B.auswahl("darstellen", "korrektur", 2, "darstellung", None,
           {1: "ZW als gleiches Ergebnis wie WZ gesehen", 2: "„mindestens einmal Zahl“ gelesen", 3: "„zweimal Zahl“ gelesen"},
           "Genau einmal Zahl heißt: einmal Z und einmal W. Das sind die Wege WZ und ZW. ZZ hat zweimal Zahl, WW keinmal.")["idee"] = "zusammenhang|Wege eines Baumdiagramms auswählen"
 B.zahl("darstellen", "sicherung", 2, "transfer", None,
-       "In einer Gruppe von 40 Kindern sind 25 Mädchen. 18 Kinder spielen Fußball, davon sind 10 Jungen. Wie viele Mädchen spielen nicht Fußball?",
-       17, "25 − (18 − 10)",
-       [(7, "25 − 18", "alle Fußballer von den Mädchen abgezogen"), (8, "18 − 10", "die Mädchen angegeben, die Fußball spielen")],
-       "Vierfeldertafel: Fußball insgesamt 18, davon Jungen 10, also Mädchen 18 − 10 = 8. Mädchen insgesamt 25. Mädchen ohne Fußball: 25 − 8 = 17.")["idee"] = "transfer|Vierfeldertafel mit Randsummen"
+       "In einer Gruppe von 40 Kindern sind 25 Mädchen. 18 Kinder spielen Fußball, 8 davon sind Mädchen. Wie viele Jungen spielen nicht Fußball?",
+       5, "(40 − 25) − (18 − 8)",
+       [(22, "40 − 18", "alle Kinder gezählt, die nicht Fußball spielen"), (7, "25 − 18", "Mädchen und Fußballer vermischt")],
+       "Jungen: 40 − 25 = 15. Jungen mit Fußball: 18 − 8 = 10. Jungen ohne Fußball: 15 − 10 = 5. Die Vierfeldertafel zeigt es: Mädchen 25 | Jungen 15, Fußball 18 | kein Fußball 22.")["idee"] = "transfer|Vierfeldertafel mit Randsummen"
 B.zahl("darstellen", "sicherung", 3, "transfer", "anwenden",
        "Zuerst wird eine Münze geworfen, danach ein Würfel. Das Baumdiagramm hat 12 Wege. Wie viele Wege gehören zu „Zahl und eine gerade Augenzahl“?",
        3, "1 · 3",

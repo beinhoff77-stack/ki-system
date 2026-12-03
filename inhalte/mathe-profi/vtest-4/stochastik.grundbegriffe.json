@@ -27,40 +27,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Würfel wird zweimal geworfen. Die Reihenfolge zählt: „erst 1, dann 2“ ist ein anderes Ergebnis als „erst 2, dann 1“. Das Ereignis E heißt „Die Augensumme ist 7“. Wie viele Ergebnisse gehören zu E?"
+     "text": "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“. Wie viele Ergebnisse gehören zu E?"
     },
-    "w": "Die Ergebnisse mit Summe 7 sind (1 | 6), (2 | 5), (3 | 4), (4 | 3), (5 | 2), (6 | 1). Jedes Paar zählt in beiden Reihenfolgen. Das sind 6 Ergebnisse.",
+    "w": "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.",
     "o": {
-     "wert": 6
+     "wert": 15
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.anteil",
-   "loesung_rechnung": "6",
+   "loesung_rechnung": "5 + 4 + 3 + 2 + 1",
    "fehlbilder": [
     {
-     "antwort": 3,
-     "rechnung": "6 : 2",
-     "beschreibung": "nur die Paare gezählt, in denen die erste Zahl kleiner ist",
+     "antwort": 30,
+     "rechnung": "36 − 6",
+     "beschreibung": "alle Paare mit verschiedenen Zahlen gezählt, nicht nur die mit Rot größer",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 1,
-     "rechnung": "1",
-     "beschreibung": "nur ein Ergebnis angegeben, etwa (3 | 4)",
+     "antwort": 21,
+     "rechnung": "15 + 6",
+     "beschreibung": "die Paare mit gleichen Zahlen mitgezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 7,
-     "rechnung": "7",
-     "beschreibung": "die Augensumme 7 als Zahl der Ergebnisse genommen",
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "nur die Paare mit Rot = 6 gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zaehlen|Ergebnisse eines Ereignisses bei zwei Würfen, Reihenfolge zählt"
+   "idee": "zaehlen|Paare mit Rot größer als Blau"
   },
   {
    "kennung": "VT4-067",
@@ -80,37 +80,29 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind beschreibt zweimal Münzwurf (W = Wappen, Z = Zahl).\nZeile 1: Mögliche Ausgänge: WW, WZ, ZZ.\nZeile 2: Das sind 3 Ergebnisse.\nZeile 3: E heißt „genau einmal Zahl“, also E = {WZ}.\nZeile 4: E hat 1 Ergebnis.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat E richtig?",
+     "text": "Ein Kind schreibt alle Ergebnisse von zwei Münzwürfen auf (W = Wappen, Z = Zahl).\nZeile 1: Ω = {WW, WZ, ZZ}.\nZeile 2: E heißt „Zahl kommt vor“.\nZeile 3: E = {WZ, ZZ}.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. „Genau einmal Zahl“ sind WZ und ZW, also 2 Ergebnisse.",
+    "w": "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. Dann ist E = {WZ, ZW, ZZ}.",
     "o": {
      "werte": [
       1,
-      2
+      4
      ]
     }
    },
    "regel": "id.daten.anteil",
    "loesung_rechnung": [
     "1",
-    "2"
+    "2 · 2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "Zeile 3 gewählt, weil dort E nur mit einem Ergebnis steht; der Fehler steckt in Zeile 1",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 1,
-     "rechnung": "1",
-     "beschreibung": "das Ergebnis ZW vergessen",
+     "beschreibung": "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -118,7 +110,15 @@
      "luecke": 2,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "alle Ausgänge ohne WW gezählt",
+     "beschreibung": "die drei aufgeschriebenen Ergebnisse als richtig gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "nur die Wurfzahl als Zahl der Ergebnisse genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -143,14 +143,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Würfel wird einmal geworfen. Was ist der Unterschied zwischen den Ereignissen „mindestens 5“ und „mehr als 5“?"
+     "text": "Ein Würfel wird einmal geworfen. Die Ereignisse sind E₁ = „5 oder mehr“ und E₂ = „mehr als 5“. Was gilt?"
     },
-    "w": "„Mindestens 5“ heißt 5 oder mehr: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zum ersten Ereignis.",
+    "w": "„5 oder mehr“ heißt 5 oder größer: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zu E₁.",
     "a": [
-     "„Mindestens 5“ und „mehr als 5“ sind beide {5; 6}.",
-     "„Mindestens 5“ ist {6}, „mehr als 5“ ist {5; 6}.",
-     "„Mindestens 5“ ist {1; 2; 3; 4; 5}, „mehr als 5“ ist {6}.",
-     "„Mindestens 5“ ist {5; 6}, „mehr als 5“ ist {6}."
+     "E₁ = {5; 6} und E₂ = {5; 6}",
+     "E₁ = {6} und E₂ = {5; 6}",
+     "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}",
+     "E₁ = {5; 6} und E₂ = {6}"
     ],
     "o": {
      "index": 3
@@ -160,27 +160,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "„Mindestens 5“ und „mehr als 5“ sind beide {5; 6}.",
-     "beschreibung": "mindestens und mehr als als gleichbedeutend genommen",
+     "antwort": "E₁ = {5; 6} und E₂ = {5; 6}",
+     "beschreibung": "„5 oder mehr“ und „mehr als 5“ als gleichbedeutend genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "„Mindestens 5“ ist {6}, „mehr als 5“ ist {5; 6}.",
+     "antwort": "E₁ = {6} und E₂ = {5; 6}",
      "beschreibung": "die beiden Ereignisse vertauscht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "„Mindestens 5“ ist {1; 2; 3; 4; 5}, „mehr als 5“ ist {6}.",
-     "beschreibung": "„mindestens 5“ als „höchstens 5“ gelesen",
+     "antwort": "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}",
+     "beschreibung": "„5 oder mehr“ als „5 oder weniger“ gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|mindestens gegen mehr als"
+   "idee": "begruenden|5 oder mehr gegen mehr als 5"
   },
   {
    "kennung": "VT4-069",
@@ -207,7 +207,7 @@
      "Die Augenzahl ist gerade.",
      "Die Augenzahl ist größer als 1.",
      "Die Augenzahl ist kleiner als 7.",
-     "Die Augenzahl ist durch 3 teilbar."
+     "Die Augenzahl steht in der 3er-Reihe (3, 6, 9, …)."
     ],
     "o": {
      "index": 0
@@ -231,7 +231,7 @@
     },
     {
      "index": 3,
-     "antwort": "Die Augenzahl ist durch 3 teilbar.",
+     "antwort": "Die Augenzahl steht in der 3er-Reihe (3, 6, 9, …).",
      "beschreibung": "{3; 6} statt {2; 4; 6}",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -257,20 +257,20 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. Das Ereignis E heißt „mindestens eine Sechs“. Wie viele Ergebnisse gehören zu E?"
+     "text": "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Im ersten Wurf, im zweiten Wurf oder in beiden fällt eine Sechs.“ Wie viele Ergebnisse gehören zu E?"
     },
-    "w": "Ohne Sechs gibt es 5 · 5 = 25 Ergebnisse. Alle Ergebnisse: 6 · 6 = 36. Mit mindestens einer Sechs: 36 − 25 = 11. Die Paare: (6 | 1) bis (6 | 6) sind 6, dazu (1 | 6) bis (5 | 6) sind 5, zusammen 11.",
+    "w": "Erster Wurf Sechs: (6 | 1) bis (6 | 6), das sind 6 Ergebnisse. Zweiter Wurf Sechs und erster nicht: (1 | 6) bis (5 | 6), das sind 5 Ergebnisse. Zusammen 11.",
     "o": {
      "wert": 11
     }
    },
    "regel": "id.daten.anteil",
-   "loesung_rechnung": "36 − 5 · 5",
+   "loesung_rechnung": "6 + 5",
    "fehlbilder": [
     {
      "antwort": 12,
      "rechnung": "6 + 6",
-     "beschreibung": "die Ergebnisse mit Sechs beim ersten und beim zweiten Wurf addiert, (6 | 6) doppelt gezählt",
+     "beschreibung": "(6 | 6) doppelt gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -282,7 +282,7 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "doppelzaehlung|Ergebnisse mit mindestens einer Sechs"
+   "idee": "doppelzaehlung|Ergebnisse mit einer Sechs, (6 | 6) nur einmal"
   },
   {
    "kennung": "VT4-071",
@@ -468,7 +468,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit die relative Häufigkeit gleich bleibt?"
+     "text": "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit der Anteil der Sechsen (relative Häufigkeit) gleich bleibt?"
     },
     "w": "Relative Häufigkeit: 12 : 50 = 0,24. Bei 200 Würfen: 0,24 · 200 = 48. Probe: 48 : 200 = 0,24.",
     "o": {
@@ -570,28 +570,28 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 21 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben weder Fahrrad noch Roller?"
+     "text": "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad. 12 von diesen 18 haben auch einen Roller. Von den Kindern ohne Fahrrad haben 5 einen Roller. Wie viele Kinder haben weder Fahrrad noch Roller?"
     },
-    "w": "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 21 − 12 = 9, beides 12. Zusammen 6 + 9 + 12 = 27 Kinder haben mindestens eines. Weder noch: 30 − 27 = 3.",
+    "w": "Vierfeldertafel: Fahrrad 18 (davon Roller 12, kein Roller 6). Kein Fahrrad: 30 − 18 = 12 Kinder. Davon haben 5 einen Roller, also 12 − 5 = 7 weder Fahrrad noch Roller.",
     "o": {
-     "wert": 3
+     "wert": 7
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "30 − (18 + 21 − 12)",
+   "loesung_rechnung": "30 − 18 − 5",
    "fehlbilder": [
     {
-     "antwort": 9,
-     "rechnung": "30 − 21",
-     "beschreibung": "nur die Kinder ohne Roller gezählt",
+     "antwort": 12,
+     "rechnung": "30 − 18",
+     "beschreibung": "alle Kinder ohne Fahrrad gezählt, auch die mit Roller",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": -9,
-     "rechnung": "30 − 18 − 21",
-     "beschreibung": "die Kinder mit beidem doppelt abgezogen",
+     "antwort": 13,
+     "rechnung": "30 − 12 − 5",
+     "beschreibung": "die Kinder mit Fahrrad und Roller statt aller mit Fahrrad abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -736,27 +736,27 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "In einer Gruppe von 40 Kindern sind 25 Mädchen. 18 Kinder spielen Fußball, davon sind 10 Jungen. Wie viele Mädchen spielen nicht Fußball?"
+     "text": "In einer Gruppe von 40 Kindern sind 25 Mädchen. 18 Kinder spielen Fußball, 8 davon sind Mädchen. Wie viele Jungen spielen nicht Fußball?"
     },
-    "w": "Vierfeldertafel: Fußball insgesamt 18, davon Jungen 10, also Mädchen 18 − 10 = 8. Mädchen insgesamt 25. Mädchen ohne Fußball: 25 − 8 = 17.",
+    "w": "Jungen: 40 − 25 = 15. Jungen mit Fußball: 18 − 8 = 10. Jungen ohne Fußball: 15 − 10 = 5. Die Vierfeldertafel zeigt es: Mädchen 25 | Jungen 15, Fußball 18 | kein Fußball 22.",
     "o": {
-     "wert": 17
+     "wert": 5
     }
    },
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "25 − (18 − 10)",
+   "loesung_rechnung": "(40 − 25) − (18 − 8)",
    "fehlbilder": [
     {
-     "antwort": 7,
-     "rechnung": "25 − 18",
-     "beschreibung": "alle Fußballer von den Mädchen abgezogen",
+     "antwort": 22,
+     "rechnung": "40 − 18",
+     "beschreibung": "alle Kinder gezählt, die nicht Fußball spielen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "18 − 10",
-     "beschreibung": "die Mädchen angegeben, die Fußball spielen",
+     "antwort": 7,
+     "rechnung": "25 − 18",
+     "beschreibung": "Mädchen und Fußballer vermischt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }

@@ -40,8 +40,18 @@ def karte(e, nr):
     return "\n".join(out)
 
 
+def beschreibe(g):
+    """Text-Fassung einer beiliegenden Grafik (der Blindleser sieht kein Bild)."""
+    t = f"[Bild: Koordinatensystem, x von {g['x'][0]} bis {g['x'][1]}, y von {g['y'][0]} bis {g['y'][1]}."
+    for gr in g.get("graphen", []): t += f" Gezeichnet ist eine Gerade; sie geht durch " + ", ".join(f"({p['x']} | {p['y']})" for p in g.get("punkte", [])) + "."
+    if g.get("strecken"): t += " Gestrichelt: das Steigungsdreieck (" + "; ".join(f"von ({a} | {b}) nach ({c} | {d})" for a, b, c, d, _ in g["strecken"]) + ")."
+    return t + " Im echten Bild ist das eine Zeichnung.]"
+
+
 def main():
-    nur = set(sys.argv[1:])
+    args = sys.argv[1:]
+    nurk = set(args[args.index("--nur") + 1].split(",")) if "--nur" in args else None
+    nur = {a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--nur")}
     (HIER / "blind").mkdir(exist_ok=True)
     for p in sorted(HIER.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -53,9 +63,10 @@ def main():
                  "Merke: " + " | ".join(klar(m) for m in th["inhalt"]["merke"])]
         for nr, lz in enumerate([e["lernziel"] for e in th["inhalt"]["etappen"]], 1):
             teile.append(karte(et[lz], nr))
-            for x in [x for x in d["aufgaben"] if x["lernkarte"] == lz]:
+            for x in [x for x in d["aufgaben"] if x["lernkarte"] == lz and (nurk is None or x["kennung"] in nurk)]:
                 a = x["aufgabe"]; f = a["f"]
                 teile.append(f"\n## Aufgabe {x['kennung']}\n{f['text']}")
+                if f.get("grafik"): teile.append(beschreibe(f["grafik"]))
                 if a["y"] == "auswahl":
                     teile.append("\n".join(f"{'ABCD'[i]}) {o}" for i, o in enumerate(a["a"])))
                     teile.append("Antwortformat: ein Buchstabe A–D")
@@ -65,7 +76,7 @@ def main():
                     teile.append(f"Antwortformat: JSON-Liste mit genau {n} Zahlen, in der Reihenfolge der Felder □")
                 else:
                     teile.append("Antwortformat: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / f"paket{'2' if nurk else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", s, len(d["aufgaben"]))
 
 

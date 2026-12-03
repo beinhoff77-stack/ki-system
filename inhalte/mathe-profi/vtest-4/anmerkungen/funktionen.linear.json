@@ -1,14 +1,60 @@
 {
- "VT4-006": {"text": "Dreimal zurück gehen; Steigung 3/2 als Bruch laut Karte (Nenner nach rechts). Zweifel: Gitterpunkt erklärt die Karte, „zurück“ erklärt der Text."},
- "VT4-010": {"text": "Gitterpunkt steht in der Karte. Zählaufgabe, Stufe 3; Zweifel: für Klasse 8 eher anspruchsvoll."},
- "VT4-011": {"text": "Test: Steigung aus zwei Punkten, dann Punkt C; löst sich auch durch Einsetzen der Geradengleichung."},
- "VT4-014": {"text": "Die Steigung m = 2 im Text ist richtig (6 : 3); sie verrät nicht die Antwort 3."},
- "VT4-021": {"text": "Test: drei Schritte (m aus zwei Punkten, gleich steil, t aus B). „genauso steil“ erklärt den Gedanken, ohne das Wort parallel (steht erst in einer späteren Karte)."},
- "VT4-029": {"text": "Dreiecksfläche aus Klasse 5/6 vorausgesetzt; Text nennt Einheit. Zweifel: Textlänge drei Sätze, grenzwertig."},
- "VT4-031": {"text": "„senkrecht“ und Produkt −1 stehen in der Merk-Zeile des Themas und in Karte „Parallel oder senkrecht?“, die erst nach „aufstellen“ kommt: für den Etappenstand lage passt das; Test, Stufe 3."},
- "VT4-035": {"text": "Zähl-Aufgabe über sechs Paare; Stufe 3. Zweifel: Rechenaufwand (sechs Produkte)."},
- "VT4-041": {"text": "Zweifel: Ungleichung mit negativem Faktor (4 − 2k < 0). Die Karte zeigt nur k − 2 < 0; Einsetzen von k = 3 und k = 1 reicht zur Lösung. Test, Stufe 3."},
- "VT4-045": {"text": "Parameter im Faktor plus senkrecht; verbindet zwei Karten."},
- "VT4-051": {"text": "Test: gleichsetzen und deuten. Funktionsschreibweise A(x), B(x) steht im Text; K(x) aus der Karte entspricht h(x)."},
- "_schluss": "Fehlbilder: jedes beschreibt rechnerisch den Weg zur Fehlzahl (Werkzeug prüft die Rechnung). Zweifel: keine Aufgabe nutzt eine Grafik; Graphen sind durch Punkte oder Gleichungen beschrieben. Punkt 17: keine Aufgabe als Schema gekennzeichnet; VT4-018 und VT4-044 sind die schema-nächsten (Erkennen an der Gleichung, eine Umformung)."
+ "VT4-006": {
+  "text": "Dreimal zurück gehen; Steigung 3/2 als Bruch laut Karte (Nenner nach rechts). Zweifel: Gitterpunkt erklärt die Karte, „zurück“ erklärt der Text."
+ },
+ "VT4-010": {
+  "text": "Nach Blindlauf neu: nur Stufen (Steigungsdreieck), keine Teilbarkeit nötig."
+ },
+ "VT4-011": {
+  "text": "Text: „alle auf derselben Geraden“ ergänzt."
+ },
+ "VT4-014": {
+  "text": "Die Steigung m = 2 im Text ist richtig (6 : 3); sie verrät nicht die Antwort 3."
+ },
+ "VT4-021": {
+  "text": "Test: drei Schritte (m aus zwei Punkten, gleich steil, t aus B). „genauso steil“ erklärt den Gedanken, ohne das Wort parallel (steht erst in einer späteren Karte)."
+ },
+ "VT4-029": {
+  "text": "Nach Blindlauf neu: ohne Dreiecksformel, Schnittpunkt auf der x-Achse."
+ },
+ "VT4-031": {
+  "text": "„senkrecht“ und Produkt −1 stehen in der Merk-Zeile des Themas und in Karte „Parallel oder senkrecht?“, die erst nach „aufstellen“ kommt: für den Etappenstand lage passt das; Test, Stufe 3."
+ },
+ "VT4-035": {
+  "text": "Auf drei Geraden und drei Paare gekürzt."
+ },
+ "VT4-041": {
+  "text": "Nach Blindlauf neu: kein Umformen mit negativem Faktor, waagrecht und fallend aus k − 4."
+ },
+ "VT4-045": {
+  "text": "Parameter im Faktor plus senkrecht; verbindet zwei Karten."
+ },
+ "VT4-051": {
+  "text": "Test: gleichsetzen und deuten. Funktionsschreibweise A(x), B(x) steht im Text; K(x) aus der Karte entspricht h(x)."
+ },
+ "_schluss": "Fehlbilder: jedes beschreibt rechnerisch den Weg zur Fehlzahl (Werkzeug prüft die Rechnung). Zweifel: keine Aufgabe nutzt eine Grafik; Graphen sind durch Punkte oder Gleichungen beschrieben. Punkt 17: keine Aufgabe als Schema gekennzeichnet; VT4-018 und VT4-044 sind die schema-nächsten (Erkennen an der Gleichung, eine Umformung).",
+ "VT4-001": {
+  "text": "Nach Blindlauf neu (Test war „leicht“): doppelte Steigung mit Vorzeichen und y-Wert von g bei x = 2 als t."
+ },
+ "VT4-009": {
+  "text": "Nach Blindlauf neu: Gleichung aus beiliegendem Bild (f.grafik wie bei den Übungen); der Blindleser bekam das Bild als Textbeschreibung."
+ },
+ "VT4-013": {
+  "text": "Nach Blindlauf neu: keine negative Division mehr, zwei Punktepaare einer Geraden."
+ },
+ "VT4-016": {
+  "text": "Nach Blindlauf neu: eine Idee (Zuwachs von x gegen Zuwachs von y)."
+ },
+ "VT4-024": {
+  "text": "Option ohne „=“ (Bauskript-Prüfung)."
+ },
+ "VT4-028": {
+  "text": "Nach Blindlauf neu: Schnittpunkt durch Einsetzen prüfen (keine falsche Gleichung deuten)."
+ },
+ "VT4-037": {
+  "text": "Nach Blindlauf neu: minus mal minus beim Einsetzen, kürzer."
+ },
+ "VT4-048": {
+  "text": "Option ohne „=“ (Bauskript-Prüfung)."
+ }
 }

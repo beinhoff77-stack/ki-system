@@ -1,0 +1,447 @@
+{
+  "VT4-001": {
+    "antwort": [
+      -3,
+      9
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-002": {
+    "antwort": [
+      2,
+      -2
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'die Zahl vor dem x' nur als Betrag 2, gibt es in Zeile 2 keinen Fehler und man findet keinen Fehler.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Das Minus vor der 2 muss man selbst mitnehmen; Lernkarte 1 nennt es, aber der Fehler steckt genau darin."
+  },
+  "VT4-003": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-004": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-005": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-006": {
+    "antwort": [
+      -2,
+      -7
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man die Stufe als 3 nach links und 2 nach unten (gekippt), kommt (-5 | -4) heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dreimal zurück heißt 3 · 2 nach links und 3 · 3 nach unten; Lernkarte 2 zeigt nur eine Stufe."
+  },
+  "VT4-007": {
+    "antwort": [
+      2,
+      3,
+      3
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer Zeile 3 für den ersten Fehler hält, weil dort der falsche Punkt steht, gibt Zeile 3 an.",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-008": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-009": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 2/3 als 3/2, passt B: zweimal 2 nach rechts und 3 nach oben landet bei (4|7), was zur Steigung 3/2 gehört.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Die Optionen sind lange Sätze mit Schritten; man muss prüfen, welche Schritte zu 2/3 gehören."
+  },
+  "VT4-010": {
+    "antwort": 4,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Zählt man nur die ganzen x-Werte von 0 bis 12, kommen 13 heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss prüfen, für welche x der y-Wert ganz wird; Teilbarkeit kommt in den Lernkarten nicht vor."
+  },
+  "VT4-011": {
+    "antwort": 14,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss erkennen, dass alle drei Punkte auf einer Geraden liegen; die Lernkarten zeigen die Steigung nur für zwei Punkte."
+  },
+  "VT4-012": {
+    "antwort": [
+      2,
+      -2
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man Zeile 3 als ersten Fehler, wäre die Angabe [3, -2].",
+    "lesen": "einmal",
+    "unsicher": "mittel: Vorzeichen beim Abziehen (1 − 7 = −6) muss man beachten; Lernkarte 3 hat nur positive Höhen."
+  },
+  "VT4-013": {
+    "antwort": "B",
+    "unbekannte_woerter": [
+      "Division zweier negativer Zahlen (Minus : Minus), in den Lernkarten nicht erklärt"
+    ],
+    "zweite_lesart": "Wer das negative Ergebnis für falsch hält, weil ein Minus im Quotienten steht, wählt D.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Die Division von zwei negativen Zahlen kommt in den Lernkarten nicht vor; Bens Rechnung muss man prüfen."
+  },
+  "VT4-014": {
+    "antwort": 3,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-015": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 'steiler' mit 'höher' verwechselt, wählt B (42 größer als 30).",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-016": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer glaubt, bei einer Ursprungsgeraden wachse y um genauso viel wie x, wählt B.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Bens Aussage muss man mit k = 2,5 nachrechnen (x = 7 gibt y = 17,5); Lernkarte 4 zeigt nur das Verdoppeln."
+  },
+  "VT4-017": {
+    "antwort": [
+      4,
+      32
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Hält man 36 für einen Schreibfehler, ist Zeile 3 der erste Fehler: [3, 32].",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'Fast gleich' ist nicht genau gleich; Lernkarte 4 sagt nicht ausdrücklich, dass k genau gleich sein muss."
+  },
+  "VT4-018": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-019": {
+    "antwort": 5,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer die Zunahme von y (von 6 auf 30, also 24) statt des Verhältnisses nennt, kommt auf 24.",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-020": {
+    "antwort": 29,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer Leas Aussage glaubt (das Doppelte), rechnet 38.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der Einband ist ein fester Betrag; man muss 9 + 0,50 · 40 rechnen, wie bei der Grundgebühr in Lernkarte 1."
+  },
+  "VT4-021": {
+    "antwort": -5,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Rechenschritte hintereinander (m aus A und C, dann t aus B)."
+  },
+  "VT4-022": {
+    "antwort": [
+      3,
+      10
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Eine negative Zahl als Summand (4 = −6 + t) ist in den Lernkarten nicht vorgerechnet."
+  },
+  "VT4-023": {
+    "antwort": 3,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-024": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 'legt genau fest' mit 'macht die Gerade steil' verwechselt, wählt C.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss wissen, dass für eine feste Gleichung m und t nötig sind; Lernkarte 5 sagt das nur bei der Rechnung."
+  },
+  "VT4-025": {
+    "antwort": 10,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'am Anfang' als Stand nach 2 Minuten, kommt 50 heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'Gleichmäßig' heißt konstante Steigung; die Lernkarten nennen diese Annahme nicht ausdrücklich."
+  },
+  "VT4-026": {
+    "antwort": 22,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'bei x = 4' als y = 4, kommt c = 6 und die Nullstelle x = 12 heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: c muss erst aus dem Schnittpunkt bei x = 4 berechnet werden; Lernkarte 6 zeigt nur den Schnitt zweier gegebener Geraden."
+  },
+  "VT4-027": {
+    "antwort": [
+      2,
+      4
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Beim Umstellen mit −2 muss man das Vorzeichen auf der anderen Seite wechseln."
+  },
+  "VT4-028": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 'Gleichung ohne x' als x = 0 deutet, wählt A.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Aufgabe verlangt, dass eine falsche Gleichung (1 = −3) als 'keine Schnittpunkte' gedeutet wird; Lernkarte 6 zeigt diesen Fall nicht."
+  },
+  "VT4-029": {
+    "antwort": 9,
+    "unbekannte_woerter": [
+      "Flächeninhalt eines Dreiecks (Formel nicht in den Lernkarten)"
+    ],
+    "zweite_lesart": "Wer die Fläche ohne Halbieren rechnet (3 · 6), kommt auf 18.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Flächenformel des Dreiecks ist in den Lernkarten nicht vorgegeben."
+  },
+  "VT4-030": {
+    "antwort": 6,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Gleichsetzen mit Sachbezug; Lernkarte 6 hat dasselbe Muster (Einholen)."
+  },
+  "VT4-031": {
+    "antwort": 4,
+    "unbekannte_woerter": [
+      "Kehrwert"
+    ],
+    "zweite_lesart": "Wer 1/2 statt des negativen Kehrwerts −1/2 nimmt, kommt auf t = −2.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der negative Kehrwert wird nur im Fehlerhinweis der Lernkarte 7 genannt, nicht erklärt."
+  },
+  "VT4-032": {
+    "antwort": [
+      3,
+      -1
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-033": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-034": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-035": {
+    "antwort": 2,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Verwechselt man parallel mit senkrecht und zählt auch a und c mit, kommt 3 heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Sechs Paare systematisch prüfen; Lernkarte 7 zeigt die Prüfung nur für ein Paar."
+  },
+  "VT4-036": {
+    "antwort": [
+      3,
+      17
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Schritte: erst k aus dem Punkt, dann x = 5 einsetzen."
+  },
+  "VT4-037": {
+    "antwort": [
+      2,
+      9
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Ohne Klammer (2 + 1·x − 3) kommt y = x − 1 und bei x = 4 der Wert 3 heraus; dann wäre Zeile 2 der Fehler: [2, 3].",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Klammern beim Einsetzen (k + 1 wird 3); Lernkarte 9 zeigt nur den Faktor (k − 2)."
+  },
+  "VT4-038": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-039": {
+    "antwort": 32,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Schritte: erst k aus dem Preis von 4 km, dann 10 km."
+  },
+  "VT4-040": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss ein Gegenbeispiel finden, bei dem y bei x = 1 nicht größer als 2 ist."
+  },
+  "VT4-041": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ungleichung 4 − 2k < 0 nach k lösen; Lernkarte 9 zeigt nur k − 2 < 0."
+  },
+  "VT4-042": {
+    "antwort": [
+      2,
+      4
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Steigung ist der ganze Faktor (2k − 8), nicht k; Lernkarte 9 nennt das, das Kind muss es anwenden."
+  },
+  "VT4-043": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-044": {
+    "antwort": 6,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Faktor 3 mal Erhöhung 2 ergibt 6; die Steigung ist 3k − 2."
+  },
+  "VT4-045": {
+    "antwort": -2,
+    "unbekannte_woerter": [
+      "Kehrwert"
+    ],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Senkrecht zu 0,25 verlangt die Steigung −4 (negativer Kehrwert), der Kehrwert ist nicht erklärt."
+  },
+  "VT4-046": {
+    "antwort": [
+      2,
+      1
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Z(2|5) aus Lernkarte 10 ableiten, dann m aus Q."
+  },
+  "VT4-047": {
+    "antwort": [
+      3,
+      -4,
+      -1
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Vorzeichen beim Auflösen von x + 4 = 0; Lernkarte 10 nennt den Fehler mit dem Vorzeichen."
+  },
+  "VT4-048": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 'Unendlich viele' wählt, weil alle Geraden durch denselben Punkt gehen, wählt D.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss sehen, dass Q nicht auf Z liegt; Lernkarte 10 zeigt nur, dass Z gemeinsam ist."
+  },
+  "VT4-049": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-050": {
+    "antwort": [
+      2,
+      1
+    ],
+    "unbekannte_woerter": [
+      "Kehrwert"
+    ],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Alle Geraden des Büschels gehen durch Z (Lernkarte 10); der negative Kehrwert ist nicht erklärt."
+  },
+  "VT4-051": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 40 € und 10 Minuten vertauscht, wählt A.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Schnittpunkt im Sachkontext deuten (Lernkarte 11)."
+  },
+  "VT4-052": {
+    "antwort": [
+      2,
+      60
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-053": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-054": {
+    "antwort": 5,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Grundgebühr bleibt; nur m ändert sich, dann 100 Minuten rechnen."
+  },
+  "VT4-055": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Differenz 3 − 1 = 2 muss man erkennen; Lernkarte 11 erklärt m als Änderung pro Einheit."
+  }
+}

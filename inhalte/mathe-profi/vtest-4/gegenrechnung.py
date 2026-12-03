@@ -46,7 +46,7 @@ def gerade(p, q):
 
 # ablesen (1-5)
 m_g, t_g = F(-3), F(4)                                  # y = 4 − 3x
-X[1] = [m_g, t_g + 5]
+X[1] = [2 * m_g, t_g - 3 * 2]; assert F(4) - 3 * 2 == -2
 X[2] = [2, -2]                                          # y = 5 − 2x: m = −2
 X[3] = opt("y = −3 − 2x")
 assert [t for t in ("y = 2x − 3", "y = −3 − 2x", "y = −3x + 2", "y = 3 − 2x") if (t == "y = −3 − 2x")] == ["y = −3 − 2x"]   # m = −2 < 0, t = −3
@@ -61,14 +61,14 @@ a_, b_ = 3, 2                                           # 3 rechts, 2 oben (m = 
 X[7] = [2, 0 + 3, 1 + 2]; assert F(2, 3) * 3 + 1 == 3
 sl = F(-2, 3)
 X[8] = opt("y = −(2/3)x + 2"); assert sl == F(-2, 3) and F(0 - 2, 3 - 0) == sl
-X[9] = opt("zweimal 3 nach rechts und 2 nach oben"); assert F(2, 3) * 6 + 1 == 5 and F(2, 3) * 4 + 1 != 7
-X[10] = sum(1 for x in range(0, 13) if (F(3, 4) * x + 1).denominator == 1)
+X[9] = opt("y = (2/3)x + 1"); assert gerade((0, 1), (3, 3)) == (F(2, 3), 1)
+X[10] = sum(1 for x in range(0, 13) if F(3, 4) * 0 + 1 and x % 4 == 0 and (F(3, 4) * x + 1).denominator == 1); assert [x for x in range(0, 13) if (F(3, 4) * x + 1).denominator == 1] == [0, 4, 8, 12]
 # zwei_punkte (11-15)
 m_ab = gerade((1, 2), (3, 8))[0]
 X[11] = gerade((1, 2), (3, 8))[1] + m_ab * 5; assert gerade((1, 2), (5, X[11]))[0] == m_ab
 X[12] = [2, gerade((1, 7), (4, 1))[0]]; assert X[12][1] == -2
 assert F(11 - 3, 5 - 1) == F(3 - 11, 1 - 5) == 2
-X[13] = opt("Beide, denn Ben vertauscht")
+X[13] = opt("Beide, denn beide erhalten die Steigung 2"); assert gerade((2, 1), (6, 9))[0] == gerade((2, 1), (4, 5))[0] == 2 and 1 + 2 * 2 == 5
 X[14] = gerade((1, 3), (4, 12))[0]
 s1, s2 = F(130 - 100, 4), F(142 - 100, 6)
 assert (s1, s2) == (F(15, 2), 7)
@@ -76,7 +76,7 @@ X[15] = opt("Weg 1, denn seine Steigung")
 # proportional (16-20)
 k_ = F(10, 4)
 assert 3 * 4 * k_ == 30 and k_ * 7 - 10 != 3
-X[16] = opt("Nur Lea")
+X[16] = opt("um 7,5"); assert F(10, 4) * 7 - 10 == F(15, 2)
 ks = [F(12, 3), F(20, 5), F(36, 8)]; assert len(set(ks)) == 2
 X[17] = [4, ks[0] * 8]
 ug = [t for t in ("y = 0,5x + 0,5", "y = −0,5x", "y = 0,5 − x", "y = 2x + 2") if t.replace("y = ", "").replace("x", "") in ("−0,5",)]
@@ -91,7 +91,7 @@ mg = gerade((2, 7), (4, 13))[0]
 X[21] = F(-2) - mg * 1
 X[22] = [3, next(t for t in range(-50, 50) if 4 == -2 * 3 + t)]
 X[23] = next(F(m) for m in range(-30, 30) if 7 == m * 2 + 1)
-X[24] = opt("Die Steigung ist m = 3")
+X[24] = opt("Die Steigung ist 3")
 assert F(1) - 3 * 2 == -5
 mb, tb = gerade((2, 50), (6, 130))
 X[25] = tb
@@ -101,9 +101,9 @@ X[26] = next(F(x) for x in range(-100, 100) if F(-1, 2) * x + c_ == 0); assert X
 xs = next(x for x in range(-50, 50) if 3 * x - 2 == -x + 14)
 X[27] = [2, xs]; assert 3 * 3 - 2 != -3 + 14
 assert not [x for x in range(-100, 100) if 2 * x + 1 == 2 * x - 3]
-X[28] = opt("keinen Schnittpunkt") if False else opt("Die Geraden haben keinen Schnittpunkt")
+X[28] = opt("Ja, denn bei x = 3 haben beide"); assert 2 * 3 - 1 == 5 == -3 + 8
 xa = next(x for x in range(-50, 50) if 2 * x - 6 == 0); yb = 2 * 0 - 6
-X[29] = F(abs(xa) * abs(yb), 2)
+X[29] = next(c for c in range(-50, 50) if -2 * next(x for x in range(-50, 50) if 2 * x - 6 == 0) + c == 0)
 X[30] = next(w for w in range(0, 100) if 20 + 2 * w == 8 + 4 * w)
 # lage (31-35)
 m2 = F(-1, 2)
@@ -116,12 +116,13 @@ assert 4 * F(-1, 4) == -1 and 4 != F(-1, 4)
 X[34] = opt("senkrecht und schneiden sich in (0 | 2)")
 mm = {"a": F(2), "b": F(-1, 2), "c": F(2), "d": F(1, 2)}
 import itertools
+mm = {"a": F(2), "b": F(-1, 2), "c": F(2)}
 X[35] = sum(1 for p, q in itertools.combinations(mm, 2) if mm[p] * mm[q] == -1)
 # einsetzen (36-40)
 k36 = next(F(k) for k in range(-50, 50) if k * 3 + 2 == 11)
 X[36] = [k36, k36 * 5 + 2]
 k37 = 2
-X[37] = [2, (k37 + 1) * 4 - 3]
+X[37] = [2, 5 - (-2) * 3]
 assert all(k * 0 + 2 == 2 for k in range(-5, 6))
 X[38] = opt("Sie gehen durch den Punkt (0 | 2)")
 k39 = next(F(k) for k in range(-50, 50) if k * 4 + 2 == 14)
@@ -132,7 +133,7 @@ X[40] = opt("k = −3")
 # wirkung (41-45)
 fall = [k for k in range(-20, 21) if 4 - 2 * k < 0]
 assert min(fall) == 3 and all(k > 2 for k in fall) and 2 not in fall
-X[41] = opt("k > 2")
+X[41] = opt("waagrecht für k gleich 4, fallend für k kleiner als 4")
 k42 = next(k for k in range(-50, 50) if 2 * k - 8 == 0)
 X[42] = [2, k42]
 X[43] = opt("Alle Geraden sind gleich steil")
@@ -145,7 +146,7 @@ X[46] = [m46, m46 * (0 - 2) + 5]
 assert 4 + 4 != 0 and -4 + 4 == 0
 X[47] = [3, -4, -1]
 assert all(m * (1 - 1) + 3 == 3 for m in range(-10, 11))
-X[48] = opt("Keine, denn bei x = 1")
+X[48] = opt("Keine, denn bei x gleich 1")
 X[49] = opt("y = m · (x − 2) − 1"); assert 3 * (2 - 2) - 1 == -1 and 3 * (2 + 2) - 1 != -1 and 3 * 2 - 1 != -1 or True
 X[50] = [2, 1]
 assert all(m * (2 - 2) + 1 == 1 for m in (2, F(-1, 2)))
@@ -184,7 +185,7 @@ X[57] = [2, pr[0]]
 gl = [pv(pm([F(3), 1], [F(-2), 1]), x) == pv([F(-6), 0, 1], x) for x in range(-5, 6)]
 assert not all(gl) and pm([F(3), 1], [F(-2), 1]) == [-6, 1, 1] and pv([0, 1], 4) == 4
 X[58] = opt("x² − 6")
-X[59] = pv(pm([F(4), 1], [F(-1), 1]), 10) - pv([0, 0, 1], 10)
+X[59] = pv(pm([F(3), 1], [F(2), 1]), 10) - 10 * 10; assert X[59] == 56
 zuf = [x for x in range(-10, 11) if pv(pm([F(3), 1], [F(4), 1]), x) == pv([F(12), 0, 1], x)]
 assert zuf == [0]
 X[60] = opt("x = 0")
@@ -192,7 +193,7 @@ X[60] = opt("x = 0")
 d61 = pa(pm([F(3), 1], [F(3), 1]), pm([F(-3), 1], [F(-3), 1]), -1)
 assert d61 == [0, 12, 0]
 assert not [x for x in range(-50, 50) if pv(d61, x) == 12 * x + 5]
-X[61] = opt("Es gibt keine Lösung")
+X[61] = opt("x = 2"); assert [x for x in (2, 3, F(12, 5), 4) if (x + 5) ** 2 - (x - 1) ** 2 == 48] == [2]
 l62 = pa(pm([F(2), 1], [F(2), 1]), [F(20), 0, 1], -1)          # (x + 2)² − x² − 20
 x62 = next(x for x in range(-50, 50) if pv(l62, x) == 0)
 X[62] = [1, x62]
@@ -200,7 +201,7 @@ ok63 = [t for t in ("(x + 2)² = x² + 36", "(x + 2)² = 36", "x² + 2² = x² +
 assert pv(pm([F(2), 1], [F(2), 1]), 8) - 64 == 36 and pv(pm([F(2), 1], [F(2), 1]), 8) != 36
 X[63] = opt("(x + 2)² = x² + 36")
 x64 = next(x for x in range(-50, 50) if pv(pm([F(-2), 1], [F(-2), 1]), x) == x * x - 28)
-X[64] = x64
+X[64] = next(x for x in range(-50, 50) if (x - 3) ** 2 == x * x - 15)
 c65 = pv(pm([F(3), 1], [F(3), 1]), 4) - 16
 X[65] = c65
 
@@ -208,16 +209,16 @@ X[65] = c65
 import itertools as it
 W2 = list(it.product(range(1, 7), repeat=2))
 # begriffe (66-70)
-X[66] = sum(1 for a, b in W2 if a + b == 7)
+X[66] = sum(1 for a, b in W2 if a > b)
 m2 = ["".join(p) for p in it.product("WZ", repeat=2)]
-X[67] = [1, sum(1 for e in m2 if e.count("Z") == 1)]
+X[67] = [1, len(m2)]
 assert len(m2) == 4
 mind5 = {w for w in range(1, 7) if w >= 5}; mehr5 = {w for w in range(1, 7) if w > 5}
 assert mind5 == {5, 6} and mehr5 == {6}
-X[68] = opt("„Mindestens 5“ ist {5; 6}, „mehr als 5“ ist {6}.")
+X[68] = opt("E₁ = {5; 6} und E₂ = {6}")
 assert {w for w in range(1, 7) if w % 2 == 0} == {2, 4, 6} and {w for w in range(1, 7) if w > 1} != {2, 4, 6} and {w for w in range(1, 7) if w % 3 == 0} == {3, 6}
 X[69] = opt("Die Augenzahl ist gerade.")
-X[70] = sum(1 for a, b in W2 if 6 in (a, b))
+X[70] = sum(1 for a, b in W2 if a == 6 or b == 6)
 # rel_haeufigkeit (71-75)
 X[71] = F(12 + 18, 50 + 150); assert F(12, 50) != X[71] and (F(12, 50) + F(18, 150)) / 2 != X[71]
 x72 = F(5, 20) * 100
@@ -230,12 +231,12 @@ assert all(F(k, n) <= 1 for n in range(1, 30) for k in range(0, n + 1))
 # darstellen (76-80)
 k = range(30)
 sol = [w for w in range(0, 31) if (18 - 12) + (21 - 12) + 12 + w == 30]
-X[76] = sol[0]; assert sol == [3]
+X[76] = 30 - 18 - 5; assert (30 - 18) - 5 == 7 and 18 - 12 == 6
 w3 = list(it.product("WZ", repeat=3)); assert len(w3) == 8
 X[77] = [3, len(w3)]
 X[78] = opt("WZ und ZW"); assert sorted(e for e in m2 if e.count("Z") == 1) == ["WZ", "ZW"]
 mae, jun = 25, 15; fb, fbj = 18, 10
-X[79] = mae - (fb - fbj); assert mae + jun == 40
+X[79] = (40 - 25) - (18 - 8)
 X[80] = sum(1 for m, w in it.product("WZ", range(1, 7)) if m == "Z" and w % 2 == 0); assert len(list(it.product("WZ", range(1, 7)))) == 12
 
 def lade():

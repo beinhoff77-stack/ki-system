@@ -191,3 +191,79 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
 5. **`tempo_art` `woche`/`lerntag`:** Als Prognose-Art wirken sie nicht mehr; sie bleiben wählbar und bestimmen nur die zuerst gezeigte gemessene Prognose in `prognosen`.
    - Vorschlag: im Formular ausblenden und später zusammen mit `tempo_lerntage`, `tempo_wochen` und `mindest_lerntage` entfallen lassen (eigener Schritt, ohne DROP vorerst nur ignorieren).
 6. **Zieldatum vorbei:** immer `hinterher` mit Prognose-Datum und Grund `zieldatum_vorbei` (so gebaut). Früher gab es kein Datum (`keine_lerntage_mehr`).
+
+## ZD-S3b: Grundtempo aus dem offenen Bestand beim Setzen des Ziels (Berichtigung, Stand 03.12.)
+**Befund (Werkstatt, korrigiert):**
+- Die belegten Werte 142/166 sind **beides Abendwerte** des 02.12.
+- Die Ziele wurden am 02.12. um 00:24 Ortszeit gesetzt (`ziel.am`), vor jedem Lernen des Tages.
+- **Entscheidung des Nutzers:** Basis ist der offene Bestand zum Zeitpunkt des Setzens, für **beide** Kinder.
+
+**Lese-Abfrage** `tools/tests/aus/zd_s3b_startstand_lesen.sql` (nur SELECT, rechnet ohne Annahmen der Werkstatt)
+- **Ausgabe je Ziel:**
+  - `offen_jetzt` (Kontrolle: = Feld `ziel.offene_etappen`);
+  - `seit_setzen_gelandet`: jede seit `ziel.am` gelandete Etappe des Kindes mit `zaehlt` und `warum` (`zaehlt`, `flug_seither_per_flugtest_gutgeschrieben`, `flug_schon_vorher_gutgeschrieben`, `flug_nicht_pflicht_im_ziel`);
+  - `gutschrift_seit_setzen` (Flüge, die seither per Flugtest erstmals gutgeschrieben wurden, mit Etappenzahl und damals sitzenden Etappen);
+  - **`offen_beim_setzen`** und das Grundtempo ungerundet;
+  - zum Vergleich `offen_alte_lesart` (Gutschrift als schon vorher vorhanden angenommen).
+- **Regel:** dieselbe „offen“-Regel wie `ziel_rechnen_aus`. Je Pflicht-Flug gilt „gelandet beim Setzen“:
+  - **seither per Flugtest gutgeschrieben** (`testsitzung.flug_geschafft`, letzte Antwort der Sitzung nach `ziel.am`): nur die damals sitzenden Etappen;
+  - **schon vorher gutgeschrieben** (Stufe „wiederholung“): alle Etappen; Landungen darin zählen nicht;
+  - **sonst:** gelandet jetzt − eigene Landungen (auch „kann schon“) seit `ziel.am`.
+- **Wie ein bestandener Flugtest „offen“ verändert:**
+  - Wird ein Flug durch den Flugtest erstmals fertig (Stufe „wiederholung“), zählt er ab da mit **allen** Etappen als gelandet (SJ-S3), auch mit den noch nicht gelandeten Pflicht- und Kür-Etappen.
+  - „offen“ sinkt also beim Flugtest auf einmal um alle bis dahin offenen Etappen des Flugs, zusätzlich zu den vorher geübten Landungen.
+  - Die Rückrechnung nimmt diese Gutschrift ganz zurück: Damals zählten nur die damals sitzenden Etappen.
+  - Darum ist bei Kind 2 (Einheit 93: Landungen am 01. und 02.12., Flugtest danach) mehr als die vier Landungen des 02.12. zurückzurechnen.
+  - Die Abfrage weist die Gutschrift getrennt aus.
+- **Nicht rückrechenbar:**
+  - seither wieder geöffnete Etappen (`karte_stand` kennt je Etappe nur die letzte Landung);
+  - seither geänderte Inhalte;
+  - Stufenwechsel ganzer Flüge über „kann schon“ (Route).
+  - Flugtest-Sitzungen von vor dem AB-S-Nachtrag (`flug_geschafft` leer) gelten als vorher. Sie liegen alle vor dem 20.11., also vor dem Setzen.
+
+**Ergebnis an der echten Datenbank (03.12.)**
+
+| | offen jetzt | offen beim Setzen | Grundtempo | Rückrechnung |
+|---|---|---|---|---|
+| Ziel 1 / Kind 1 | 142 | **147** | 2,312360 | 5 zählende Landungen in Einheit 41; 1 Landung in Einheit 1 zählt nicht (Flug schon vorher gutgeschrieben); Einheit 44 wurde seither gutgeschrieben, damals saßen aber schon alle 14 Etappen, also ohne Wirkung |
+| Ziel 2 / Kind 2 | 165 | **171** | 2,689888 | 5 Landungen in Einheit 93 und 1 in Einheit 21 (`ein_schritt`) |
+
+- Bei Kind 2 sind es 6 statt 5, weil die Landung in Einheit 21 nach dem Abendwert 166 kam: 171 = 166 + 5, und 165 = 171 − 6.
+
+**Warum bei Kind 2 fünf Etappen in Einheit 93 zurückgerechnet werden, obwohl eine davon Kür ist**
+- In einem noch nicht gutgeschriebenen Pflicht-Flug zählen für „offen“ **alle** Etappen des Flugs, Pflicht und Kür. So rechnet SJ-S3 den Hauptring: `etappen` = alle Lernziele des Flugs, `gelandet` = gelandete Etappen.
+  - Die Pflichtliste der Schulart wirkt nur auf die getrennten Felder `etappen_pflicht`/`gelandet_pflicht`, nicht auf „offen“ des Ziels.
+- Einheit 93 hat 8 Etappen. Beim Setzen saßen 3, offen waren also 5, darunter `drachen_raute` (Kür).
+- Danach landete Kind 2 genau diese 5 (4 Pflicht und 1 Kür) und bestand den Flugtest. Die Gutschrift zählt den Flug mit allen 8 Etappen.
+- Die Rückrechnung setzt den Flug auf die 3 damals sitzenden zurück; das ergibt 5 Etappen mehr offen.
+- Eine Kür-Landung senkt „offen“ also genauso wie eine Pflicht-Landung, solange der Flug nicht gutgeschrieben ist.
+
+**Berichtigungspaket** `zd_s3b_einspielen.sql` mit Probe `zd_s3b_probe.sql` (eingetragen: 147 und 171)
+- Die Weiche liest den **gespeicherten** Abendwert (142 bzw. 166), nicht den aktuellen Bestand. Bei Kind 2 (gespeichert 166, offen jetzt 165) scheitert sie deshalb nicht.
+- Der Test prüft genau diesen Fall: gespeicherter Wert ungleich aktueller Bestand.
+- Varianten (Platzhalter, andere Werte, andere Fingerabdrücke) erzeugt der Test über `--variante S1 S2 MD5_1 MD5_2 VERZEICHNIS` nur in ein temporäres Verzeichnis.
+- Zwei Konstanten `c_startwert_ziel_1/_2` stehen oben (im Erzeuger `STARTWERT_ZIEL_1/_2`), jetzt **147** und **171**. Mit Platzhalter `BITTE_EINTRAGEN` brechen Paket und Probe sofort ab (Testvariante).
+- Das Paket rechnet den Bestand beim Setzen selbst nach und bricht ab, wenn es nicht dieselben Werte erhält.
+- **Bindung wie ZD-S3:** Ziel/Kind 1/1 und 2/2, Fingerabdrücke der Bedingungen, Start 02.12., Zieldatum 28.02.2027, 5 Lerntage je Woche, `grund_tag` 02.12.
+- **Weiche je Ziel:**
+  - Abendwert (142 bzw. 166, Tempo ·7/445) → auf den Startwert setzen (Tempo Startwert·7/445);
+  - schon der Startwert → nichts;
+  - sonst Abbruch.
+- Danach werden beide Ziele gepflegt. Die Probe zeigt je Kind Grundtempo (ungerundet und wie in der App) und Prognose alt → neu.
+
+**Regel für neue Ziele – bestätigt**
+- `schule_ziel_setzen` bestimmt das Grundtempo im selben Vorgang wie das Setzen, aus dem Stand **in diesem Augenblick**: `grund_offen` = offen jetzt, `grund_lerntage` ab heute.
+- Das ist genau „Bestand beim Setzen“. Der Fehler entstand **nur** beim Nachtragen der zwei bestehenden Ziele mit den Abendwerten in ZD-S3 (Paket statt Setzen).
+- Kleine Unschärfe, unabhängig davon: `seit_start` (Anzeige „seit Start: N gelandet“) zählt ab 0 Uhr des Starttags, nicht ab `ziel.am`. Bei einem Ziel, das mitten am Tag gesetzt wird, enthält sie Landungen vor dem Setzen. Vorschlag: ab `ziel.am` zählen (eigener kleiner Schritt).
+- **`neu_zaehlen`:** Basis = Stand jetzt, Starttag = heute. Gleich richtig wie ein neues Ziel („von jetzt an“).
+- **Zieldatum, Bedingungen oder Lerntage je Woche ändern (ohne `neu_zaehlen`):**
+  - Basis = Stand jetzt, Starttag bleibt; das ist in sich stimmig.
+  - Der bisherige Vorsprung oder Rückstand geht dabei verloren: Die Prognose zeigt danach wieder genau das Zieldatum.
+  - Offene Frage: Soll eine Änderung den Vorsprung behalten? Das bräuchte eine Rückrechnung wie hier, mit denselben Grenzen.
+
+**Befund für den Nutzer: Landungen in schon gutgeschriebenen Flügen senken „offen“ nicht**
+- **Regel (SJ-S3):** Ein Flug in Stufe „komplett“ oder „wiederholung“ zählt mit **allen** Etappen als gelandet.
+  - Landungen darin (Nachholen, Wiederholen) ändern „offen“ nicht; der Flug war schon voll angerechnet.
+  - Umgekehrt senkt das Bestehen des Flugtests „offen“ auf einmal um alle übrigen Etappen des Flugs, auch Kür.
+- **Erklärbar so:** „Diesen Flug hast du mit dem Flugtest geschafft – er zählt für dein Ziel ganz. Was du jetzt darin übst, festigt ihn, bringt das Zieldatum aber nicht weiter.“
+- **Folge:** Das gemessene Tempo seit dem Start (`seit_start.landungen`, `tempo_seit_start`) zählt solche Landungen mit, die Prognose nicht. Vorschlag: zählende Landungen getrennt ausweisen (eigener Schritt).

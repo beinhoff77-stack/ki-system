@@ -49,6 +49,16 @@ def bildtext(b):
     if b.get("kreise"): t.append("Kreis mit Mittelpunkt und Radius")
     if b.get("flaeche") and not b.get("linien"): t.append("Fläche mit den Ecken " + ", ".join(x.lstrip("_") for x in b["flaeche"]))
     if b.get("punkte") and b.get("typ") == "koordinaten": t.append("Punkte: " + ", ".join(f"({q['x']}|{q['y']})" for q in b["punkte"]))
+    if b.get("typ") == "koordinaten":
+        if b.get("x") and b.get("y"):
+            t.append(f"Koordinatensystem: x-Achse {b.get('name_x', '')} von {b['x'][0]} bis {b['x'][1]}, y-Achse {b.get('name_y', '')} von {b['y'][0]} bis {b['y'][1]}"
+                     + (f", Striche alle {b['schritt_x']} (x) und alle {b['schritt_y']} (y)" if b.get("schritt_x") else ""))
+        for s in b.get("strecken") or []:
+            t.append(f"Strecke von ({s[0]}|{s[1]}) nach ({s[2]}|{s[3]})" + (" (gestrichelt)" if len(s) > 4 else ""))
+        for g in b.get("graphen") or []:
+            if g.get("art") == "linear" and g.get("bereich"):
+                a, e = g["bereich"]
+                t.append(f"Gerade{(' ' + g['name']) if g.get('name') else ''} von ({a}|{g['m'] * a + g['t']:g}) nach ({e}|{g['m'] * e + g['t']:g})")
     return " [" + " | ".join(t) + "]" if t else " [Bild ohne Text]"
 
 
@@ -74,10 +84,12 @@ def main():
     for p in sorted(DATEN.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         xs = [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x]
-        if not xs or (nur and xs[0]["thema"] not in nur): continue
+        if not xs or (nur and p.stem not in nur and xs[0]["thema"] not in nur): continue
         s = xs[0]["thema"]
         basis = re.sub(r"_teil\d+$", "", s)
-        lzplan = PLAN[s]["lz"]
+        lzplan = list(PLAN[s]["lz"])
+        et = [e["lernziel"] for e in json.loads((WURZEL / f"inhalte/themen/{basis}.json").read_text(encoding="utf-8"))["inhalt"]["etappen"]]
+        lzplan += [l for l in et if l not in lzplan and any(x["lernkarte"] == l for x in xs)]   # Lernziele, die der Plan (noch) nicht nennt
         teile = [f"# Blindlösung {s} (Klasse {d['klasse']})\n", KOPF]
         gesehen = []
         for lz in lzplan:
@@ -95,8 +107,8 @@ def main():
                     teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})\nAntwort: Liste der Zahlen in der Reihenfolge der Felder")
                 if a["y"] == "zahl":
                     teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']}, die Einheit nicht mitschreiben)" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
-        print("Paket", s, len(xs))
+        (HIER / "blind" / f"paket-{p.stem}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        print("Paket", p.stem, len(xs))
 
 
 if __name__ == "__main__":

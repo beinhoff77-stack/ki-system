@@ -151,6 +151,10 @@ def kontext(runde=None, auswahl_datei=None, ordner=None, plan_datei=None, themen
     rinfo = aw['runden'][runde]
     ordner = Path(ordner or WURZEL / rinfo['ordner'])
     plan = lesen(plan_datei or WURZEL / 'inhalte/plan/rollend-einheiten.json')['einheiten']
+    for e in aw['einheiten']:     # Ergänzung: Lernziele, die rollend-einheiten.json (noch) nicht nennt, per „lz_zusatz“ in auswahl.json
+        if e.get('lz_zusatz') and e['schluessel'] in plan:
+            plan[e['schluessel']] = {**plan[e['schluessel']], 'lz': plan[e['schluessel']]['lz'] + [x for x in e['lz_zusatz'] if x not in plan[e['schluessel']]['lz']],
+                                     'tf': plan[e['schluessel']]['tf'] + [x for x in e.get('tf_zusatz', e['lz_zusatz']) if x not in plan[e['schluessel']]['tf']]}
     themen_dir = Path(themen_dir or WURZEL / 'inhalte/themen')
     tl = {t['thema_schluessel']: t for t in lesen(themenliste or WURZEL / 'inhalte/themenliste.json')}
     kenn = {k['kennung'] for k in lesen(WURZEL / 'inhalte/mathe-profi/regeln-uebersicht/kennungen.json')['kennungen']}

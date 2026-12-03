@@ -13,7 +13,9 @@ sys.path.insert(0, str(HIER))
 import kern_erg as K  # noqa: E402
 
 # (Thema, Modul, Klasse, erste Nummer)
-THEMEN = [("stochastik.kombinatorik", "e_kombinatorik", 5, 1), ("groessen.proportional_teil2", "e_proportional", 5, 36), ("messen.koerper_darstellung", "e_koerper", 5, 51)]
+# (Ausgabedatei = Thema, Modul, Klasse, erste Nummer); Bau.datei weicht ab, wenn dieselbe Einheit ein zweites Mal gebaut wird
+THEMEN = [("stochastik.kombinatorik", "e_kombinatorik", 5, 1), ("groessen.proportional_teil2", "e_proportional", 5, 36), ("messen.koerper_darstellung", "e_koerper", 5, 51),
+          ("groessen.proportional", "e_prop67", 5, 81), ("groessen.proportional_teil2_b", "e_prop304b", 5, 101), ("messen.koerper_berechnung", "e_berechnung", 5, 111)]
 SPERRE = {"4dd68e2ab3a3", "68168224c472", "6a61eb7383e8", "8535e86c8118", "857776461700", "96ae70b8d33e", "97bbc80c5a10", "a26ac014d8b9", "ac818c81a10c", "f7f376a1fcd0"}
 KOPF = {"stand": "2026-12-03", "runde": "vtest-5", "kuerzel": "VT5", "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt."}
 
@@ -23,10 +25,11 @@ for thema, mod, kl, start in THEMEN:
     if not p.exists(): continue
     spec = importlib.util.spec_from_file_location(mod, p)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.B.datei = thema
     baus.append((m.B, start)); klasse[thema] = kl
 out = K.zusammen(baus)
 for thema, liste in out.items():
-    d = {**KOPF, "titel": thema, "klasse": klasse[thema], "themen": [thema], "aufgaben": liste}
+    d = {**KOPF, "titel": thema, "klasse": klasse[thema], "themen": [liste[0]["thema"]], "aufgaben": liste}
     (HIER.parent / f"{thema}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(thema, len(liste), liste[0]["kennung"], "-", liste[-1]["kennung"])
 

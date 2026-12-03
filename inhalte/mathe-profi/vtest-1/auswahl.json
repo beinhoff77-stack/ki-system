@@ -448,10 +448,20 @@
       "verstehen": [
         "erkennen",
         "vervielfachen",
-        "pruefen"
+        "pruefen",
+        "faktor",
+        "graph"
       ],
-      "begruendung": "Runde 5 (Klasse 5): die drei Etappen der Einheit proportional_teil2 (erkennen, vervielfachen, pruefen), keine früher versorgt.",
-      "ergaenzung": true
+      "begruendung": "Runde 5 (Klasse 5, Gymnasium): Einheit 304, Etappen begriff (erkennen, pruefen), tabelle (vervielfachen), faktor, graph; keine früher versorgt.",
+      "ergaenzung": true,
+      "lz_zusatz": [
+        "faktor",
+        "graph"
+      ],
+      "tf_zusatz": [
+        "faktor",
+        "graph"
+      ]
     },
     {
       "runde": "5",
@@ -466,6 +476,39 @@
         "beurteilen"
       ],
       "begruendung": "Runde 5 (Klasse 5): alle sechs Etappen, keine früher versorgt.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "5",
+      "schluessel": "groessen.proportional",
+      "id": 67,
+      "verstehen": [
+        "dreisatz",
+        "sach",
+        "aenderung",
+        "verhaeltnis"
+      ],
+      "lz_zusatz": [
+        "verhaeltnis"
+      ],
+      "begruendung": "Runde 5 (Klasse 5, Gymnasium): Einheit 67, Etappen dreisatz, anwenden (sach), aenderung, verhaeltnis; je Etappe ein Lernziel (einheit und geschickt bleiben ohne eigene Verstehens-Aufgaben), keine früher versorgt.",
+      "ergaenzung": true,
+      "tf_zusatz": [
+        "verhaeltnis"
+      ]
+    },
+    {
+      "runde": "5",
+      "schluessel": "messen.koerper_berechnung",
+      "id": 52,
+      "verstehen": [
+        "quader",
+        "oberflaeche",
+        "sachaufgaben",
+        "zusammengesetzt",
+        "verstehen"
+      ],
+      "begruendung": "Runde 5 (Klasse 5, Gymnasium): alle fünf Etappen der Einheit 52, keine früher versorgt.",
       "ergaenzung": true
     }
   ],

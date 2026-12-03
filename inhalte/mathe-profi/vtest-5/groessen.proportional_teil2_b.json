@@ -1,0 +1,826 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-5",
+ "kuerzel": "VT5",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "groessen.proportional_teil2_b",
+ "klasse": 5,
+ "themen": [
+  "groessen.proportional_teil2"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT5-101",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "faktor",
+   "pool": "test",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen mit dem Proportionalitätsfaktor (Preis : Menge) und verbinden ihn mit dem Graphen, der im Ursprung beginnt. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "faktor",
+    "t": "faktor",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. Der Faktor ist 4. Im Koordinatensystem sind drei Graphen gezeichnet. Welcher Graph gehört zu dieser Zuordnung?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       6
+      ],
+      "y": [
+       0,
+       24
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Menge in kg",
+      "name_y": "Preis in €",
+      "graphen": [
+       {
+        "art": "linear",
+        "m": 4,
+        "t": 0,
+        "bereich": [
+         0,
+         5
+        ],
+        "name": "A"
+       },
+       {
+        "art": "linear",
+        "m": 4,
+        "t": 2,
+        "bereich": [
+         0,
+         5
+        ],
+        "name": "B"
+       },
+       {
+        "art": "linear",
+        "m": 3,
+        "t": 0,
+        "bereich": [
+         0,
+         5
+        ],
+        "name": "C"
+       }
+      ]
+     }
+    },
+    "w": "Bei einer proportionalen Zuordnung gehört zu 0 kg der Preis 0 €: Der Graph beginnt im Ursprung. Mit dem Faktor 4 gehört zu 5 kg der Preis 4 · 5 € = 20 €. Das passt nur zu Graph A. Graph B beginnt bei 2 €. Graph C beginnt im Ursprung, hat bei 5 kg aber nur 15 €.",
+    "a": [
+     "Graph A, denn er beginnt im Ursprung, und bei 5 kg steht dort 20 €.",
+     "Graph B, denn er steigt auch um 4 € je kg, also ist der Faktor 4.",
+     "Graph C, denn er beginnt im Ursprung und ist die flachste Gerade.",
+     "Keiner, denn bei einer proportionalen Zuordnung müssen alle Graphen gleich steil sein."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "ersetzt_test": true,
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Graph B, denn er steigt auch um 4 € je kg, also ist der Faktor 4.",
+     "beschreibung": "nur auf die Steigung geachtet: Der Graph beginnt aber bei 2 €, nicht im Ursprung",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Graph C, denn er beginnt im Ursprung und ist die flachste Gerade.",
+     "beschreibung": "nur auf den Ursprung geachtet und die Werte nicht geprüft: Bei 5 kg steht dort 15 €, der Faktor ist 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn bei einer proportionalen Zuordnung müssen alle Graphen gleich steil sein.",
+     "beschreibung": "geglaubt, es gebe nur eine Möglichkeit für alle proportionalen Zuordnungen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|Faktor und Ursprung im Graphen wiederfinden"
+  },
+  {
+   "kennung": "VT5-102",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "faktor",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen mit dem Proportionalitätsfaktor (Preis : Menge) und verbinden ihn mit dem Graphen, der im Ursprung beginnt. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "faktor",
+    "t": "faktor",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "3 kg Äpfel kosten 12 €. Ein Kind soll den Preis für 7 kg mit dem Faktor berechnen.\nZeile 1: Der Faktor ist Preis : Menge = 12 : 3 = 4.\nZeile 2: Es gilt Preis = 4 · Menge.\nZeile 3: Für 7 kg rechnet man 4 + 7 = 11.\nZeile 4: 7 kg kosten 11 €.\nIn welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 7 kg richtig?",
+     "schablone": "Fehler in Zeile □, 7 kg kosten □ €",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Der Preis ist der Faktor mal die Menge, nicht plus. 4 · 7 = 28. 7 kg kosten 28 €. Probe: 28 : 7 = 4, das ist wieder der Faktor.",
+    "o": {
+     "werte": [
+      3,
+      28
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "3",
+    "4 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber Preis = 4 · Menge stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "4 + 7",
+     "beschreibung": "Faktor und Menge addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 21,
+     "rechnung": "3 · 7",
+     "beschreibung": "die Menge 3 aus der Aufgabe als Faktor genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Faktor und Menge addiert statt malgenommen"
+  },
+  {
+   "kennung": "VT5-103",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "faktor",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen mit dem Proportionalitätsfaktor (Preis : Menge) und verbinden ihn mit dem Graphen, der im Ursprung beginnt. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "faktor",
+    "t": "faktor",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Taxi kostet 4 € Grundpreis und dazu 2 € je km. Der Graph zeigt den Preis. Ina sagt: „Der Graph ist eine Gerade, also ist die Zuordnung proportional.“ Was stimmt?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       7
+      ],
+      "y": [
+       0,
+       20
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Strecke in km",
+      "name_y": "Preis in €",
+      "graphen": [
+       {
+        "art": "linear",
+        "m": 2,
+        "t": 4,
+        "bereich": [
+         0,
+         6
+        ]
+       }
+      ]
+     }
+    },
+    "w": "Bei einer proportionalen Zuordnung gehört zu 0 km der Preis 0 €. Der Graph des Taxis beginnt aber bei 4 €, nicht im Ursprung. Auch Preis : km ist nicht immer gleich: 6 € : 1 km, aber 8 € : 2 km = 4 €. Darum ist die Zuordnung nicht proportional, obwohl der Graph eine Gerade ist.",
+    "a": [
+     "Richtig, denn jede Gerade zeigt, dass der Faktor immer derselbe ist.",
+     "Falsch, denn der Graph müsste krumm sein, damit der Preis immer stärker steigt.",
+     "Richtig, denn der Graph steigt, und mehr Kilometer kosten mehr Geld.",
+     "Falsch, denn bei einer proportionalen Zuordnung beginnt die Gerade im Ursprung."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn jede Gerade zeigt, dass der Faktor immer derselbe ist.",
+     "beschreibung": "jede Gerade für proportional gehalten; hier beginnt die Gerade aber bei 4 €",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn der Graph müsste krumm sein, damit der Preis immer stärker steigt.",
+     "beschreibung": "geglaubt, ein proportionaler Graph müsse krumm sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Richtig, denn der Graph steigt, und mehr Kilometer kosten mehr Geld.",
+     "beschreibung": "nur auf „mehr km, mehr Preis“ geachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|eine Gerade allein genügt nicht, sie muss im Ursprung beginnen"
+  },
+  {
+   "kennung": "VT5-104",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen mit dem Proportionalitätsfaktor (Preis : Menge) und verbinden ihn mit dem Graphen, der im Ursprung beginnt. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "faktor",
+    "t": "faktor",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. Welchen Faktor hat sie? Und wie viel Euro kosten 10 kg?",
+     "schablone": "Faktor: □ € je kg, 10 kg kosten □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Menge in kg",
+       "2",
+       "4",
+       "6",
+       "10"
+      ],
+      "zeilen": [
+       [
+        "Preis in €",
+        "?",
+        "20",
+        "30",
+        "?"
+       ]
+      ]
+     }
+    },
+    "w": "Preis : Menge = 20 € : 4 = 5 €. Der Faktor ist 5 € je kg. Für 10 kg: 5 € · 10 = 50 €. Probe: Bei 6 kg stimmt es auch: 5 · 6 = 30 €.",
+    "o": {
+     "werte": [
+      5,
+      50
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "20 : 4",
+    "20 : 4 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Preis von 4 kg als Faktor genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Menge von 4 kg als Faktor genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 200,
+     "rechnung": "20 · 10",
+     "beschreibung": "den Preis von 4 kg mit 10 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "20 · 2",
+     "beschreibung": "den Preis von 4 kg nur verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Faktor aus einer Tabelle bestimmen und anwenden"
+  },
+  {
+   "kennung": "VT5-105",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen mit dem Proportionalitätsfaktor (Preis : Menge) und verbinden ihn mit dem Graphen, der im Ursprung beginnt. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "faktor",
+    "t": "faktor",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Beim Obsthändler ist der Preis proportional zur Menge: 4 kg kosten 24 €. Morgen ist der Faktor 1 € größer. Wie viel Euro mehr kosten dann 5 kg als heute?"
+    },
+    "w": "Heute ist der Faktor 24 € : 4 = 6 € je kg, morgen 7 € je kg. 5 kg kosten heute 30 €, morgen 35 €. Der Unterschied ist 5 €.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "loesung_rechnung": "(24 : 4 + 1) · 5 − 24 : 4 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 35,
+     "rechnung": "(24 : 4 + 1) · 5",
+     "beschreibung": "den neuen Preis genannt, nicht den Unterschied",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Unterschied des Faktors genannt, nicht mit 5 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 30,
+     "rechnung": "24 : 4 · 5",
+     "beschreibung": "den heutigen Preis für 5 kg genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|der Faktor wird um 1 € größer: Wirkung auf 5 kg"
+  },
+  {
+   "kennung": "VT5-106",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "graph",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "graph",
+    "t": "graph",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Gefäß wird mit gleichmäßig laufendem Wasser gefüllt. Der Graph zeigt, wie hoch das Wasser nach einer gewissen Zeit steht. Wie sieht das Gefäß aus?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       10
+      ],
+      "y": [
+       0,
+       20
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Zeit in min",
+      "name_y": "Höhe in cm",
+      "strecken": [
+       [
+        0,
+        0,
+        3,
+        12
+       ],
+       [
+        3,
+        12,
+        9,
+        18
+       ]
+      ]
+     }
+    },
+    "w": "In den ersten 3 Minuten steigt das Wasser um 12 cm, das sind 4 cm pro Minute. Danach steigt es in 6 Minuten um 6 cm, das ist nur noch 1 cm pro Minute. Der Zulauf ist gleichmäßig. Schnelles Steigen heißt: Das Gefäß ist dort schmal. Langsames Steigen heißt: Es ist dort breiter.",
+    "a": [
+     "Unten breit und oben schmal, denn wo das Wasser schnell steigt, ist das Gefäß weit.",
+     "Unten schmal und oben breit, denn erst steigt das Wasser schnell, dann langsam.",
+     "Das Wasser steigt oben gar nicht mehr, denn der Graph wird nach 3 Minuten flacher.",
+     "Überall gleich breit, denn der Graph besteht aus Strecken ohne Lücke."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "ersetzt_test": true,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Unten breit und oben schmal, denn wo das Wasser schnell steigt, ist das Gefäß weit.",
+     "beschreibung": "steil mit breit verwechselt: Wo das Wasser schnell steigt, ist das Gefäß schmal",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das Wasser steigt oben gar nicht mehr, denn der Graph wird nach 3 Minuten flacher.",
+     "beschreibung": "flacher mit waagrecht verwechselt: Der Graph steigt nach 3 Minuten weiter, nur langsamer",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Überall gleich breit, denn der Graph besteht aus Strecken ohne Lücke.",
+     "beschreibung": "auf die Lücken im Graphen geachtet statt auf die Steigung",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|aus der Steigung des Graphen die Form des Gefäßes erschließen"
+  },
+  {
+   "kennung": "VT5-107",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "graph",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "graph",
+    "t": "graph",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Der Graph zeigt, wie hoch das Wasser in einer Wanne steht. Ein Kind liest ab, wie hoch das Wasser nach 5 Minuten steht.\nZeile 1: Gehe bei 5 auf der x-Achse senkrecht nach oben bis zum Graphen.\nZeile 2: Von dort geht man waagrecht zur y-Achse.\nZeile 3: Dort liest man 5 cm ab.\nZeile 4: Nach 5 Minuten steht das Wasser 5 cm hoch.\nIn welcher Zeile steckt der erste Fehler, und wie hoch steht das Wasser richtig?",
+     "schablone": "Fehler in Zeile □, das Wasser steht □ cm hoch",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       7
+      ],
+      "y": [
+       0,
+       28
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Zeit in min",
+      "name_y": "Höhe in cm",
+      "strecken": [
+       [
+        0,
+        0,
+        6,
+        24
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Die 5 steht auf der x-Achse, das ist die Zeit. Auf der y-Achse liest man bei dem Punkt 20 ab. Nach 5 Minuten steht das Wasser 20 cm hoch.",
+    "o": {
+     "werte": [
+      3,
+      20
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "3",
+    "24 : 6 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber der Weg zur y-Achse ist richtig beschrieben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die 5 von der x-Achse als Höhe genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "24",
+     "beschreibung": "den Endpunkt des Graphen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: statt der Höhe die Zeit abgelesen"
+  },
+  {
+   "kennung": "VT5-108",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "graph",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "graph",
+    "t": "graph",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Tank wird gleichmäßig gefüllt. Der Graph zeigt, wie viele Liter nach einer gewissen Zeit im Tank sind. Nach wie vielen Minuten sind 20 Liter im Tank?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       7
+      ],
+      "y": [
+       0,
+       35
+      ],
+      "schritt_x": 1,
+      "schritt_y": 5,
+      "name_x": "Zeit in min",
+      "name_y": "Liter",
+      "strecken": [
+       [
+        0,
+        0,
+        6,
+        30
+       ]
+      ]
+     }
+    },
+    "w": "Der Graph geht von (0 | 0) nach (6 | 30). Gehe bei 20 auf der y-Achse waagrecht zum Graphen und dann senkrecht nach unten zur x-Achse. Dort steht 4. Probe: 5 Liter je Minute, 4 · 5 = 20 Liter.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "loesung_rechnung": "20 : 30 · 6",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Wert der y-Achse als Zeit gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 100,
+     "rechnung": "20 · 5",
+     "beschreibung": "die Liter mit den Litern je Minute malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "den Endpunkt des Graphen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Wert der y-Achse auf die Zeit schließen"
+  },
+  {
+   "kennung": "VT5-109",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "graph",
+    "t": "graph",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Gefäß wird gefüllt. Der Graph zeigt die Höhe des Wassers. Was bedeutet das waagrechte Stück von 4 bis 8 Minuten?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       11
+      ],
+      "y": [
+       0,
+       20
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Zeit in min",
+      "name_y": "Höhe in cm",
+      "strecken": [
+       [
+        0,
+        0,
+        4,
+        12
+       ],
+       [
+        4,
+        12,
+        8,
+        12
+       ],
+       [
+        8,
+        12,
+        10,
+        18
+       ]
+      ]
+     }
+    },
+    "w": "Im waagrechten Stück bleibt die Höhe bei 12 cm, obwohl die Zeit von 4 bis 8 Minuten läuft. Es kommt kein Wasser dazu: Der Hahn ist zu. Danach steigt der Graph wieder.",
+    "a": [
+     "Das Wasser steigt am schnellsten, denn der Graph liegt dort hoch.",
+     "Das Gefäß ist leer, denn der Graph läuft dort nicht nach oben.",
+     "Der Hahn ist zu, denn die Höhe bleibt gleich, die Zeit läuft.",
+     "Das Gefäß ist dort sehr breit, denn der Graph ist flach geworden."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das Wasser steigt am schnellsten, denn der Graph liegt dort hoch.",
+     "beschreibung": "hoch liegen mit schnell steigen verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Das Gefäß ist leer, denn der Graph läuft dort nicht nach oben.",
+     "beschreibung": "waagrecht mit „nichts im Gefäß“ verwechselt; die Höhe ist 12 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das Gefäß ist dort sehr breit, denn der Graph ist flach geworden.",
+     "beschreibung": "flach mit waagrecht verwechselt: Bei einem breiten Gefäß steigt das Wasser langsam, es bleibt aber nicht gleich",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|waagrechtes Stück im Füllgraphen deuten"
+  },
+  {
+   "kennung": "VT5-110",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "graph",
+    "t": "graph",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Tabelle zeigt, wie hoch das Wasser nach einer gewissen Zeit steht. Ein Kind zeichnet daraus Punkte (Zeit | Höhe). Wie heißt der Punkt für 4 Minuten? Und wie hoch steht das Wasser nach 7 Minuten, wenn es gleichmäßig weitersteigt?",
+     "schablone": "Punkt für 4 Minuten: (□ | □), nach 7 Minuten: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeit in min",
+       "2",
+       "4",
+       "6"
+      ],
+      "zeilen": [
+       [
+        "Höhe in cm",
+        "10",
+        "20",
+        "30"
+       ]
+      ]
+     }
+    },
+    "w": "Der Punkt für 4 Minuten ist (4 | 20): erst die Zeit, dann die Höhe. Das Wasser steigt 10 : 2 = 5 cm je Minute. Nach 7 Minuten: 5 · 7 = 35 cm.",
+    "o": {
+     "werte": [
+      4,
+      20,
+      35
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "4",
+    "20",
+    "10 : 2 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "Zeit und Höhe vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeit und Höhe vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 30,
+     "rechnung": "30",
+     "beschreibung": "den letzten Wert der Tabelle genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 32,
+     "rechnung": "30 + 2",
+     "beschreibung": "2 Minuten zum Wert bei 6 Minuten addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Tabelle als Punkt schreiben und weiterführen"
+  }
+ ]
+}

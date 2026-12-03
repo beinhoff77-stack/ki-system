@@ -1,0 +1,33 @@
+{
+ "VT5-101": {
+  "text": "Graph A ist die einzige Gerade im Ursprung mit Faktor 4 (bei 5 kg: 20 €). B: Steigung 4, aber Start bei 2 €. C: Ursprung, Faktor 3."
+ },
+ "VT5-102": {
+  "text": "Fehlerzeile 3 (plus statt mal); Zeile 2 stimmt."
+ },
+ "VT5-103": {
+  "text": "Taxi mit Grundpreis: Gerade beginnt bei 4 €. Nur A trifft; die Karte nennt das Taxi als Gegenbeispiel (andere Zahlen)."
+ },
+ "VT5-104": {
+  "text": "Faktor 5 aus der Spalte mit 4 kg (20 €); 10 kg kosten 50 €. Spalte 6 kg stimmt zur Probe."
+ },
+ "VT5-105": {
+  "text": "Faktor 6 wird 7: 5 · 1 = 5. Eine Rechnung, ohne weitere Voraussetzung."
+ },
+ "VT5-106": {
+  "text": "Steil dann flach heißt unten schmal, oben breit (Karte, letzter Schritt). Text: „gleichmäßig laufendes Wasser“."
+ },
+ "VT5-107": {
+  "text": "Fehlerzeile 3 (x statt y abgelesen); Graph (0|0) bis (6|24), bei 5 Minuten 20 cm."
+ },
+ "VT5-108": {
+  "text": "Rückwärts am Graphen (0|0) bis (6|30): 4 Minuten. Fehlbilder 20, 100, 6."
+ },
+ "VT5-109": {
+  "text": "Waagrecht heißt: Hahn zu (Karte). Die anderen Deutungen sind echte Verwechslungen."
+ },
+ "VT5-110": {
+  "text": "Tabelle als Punkt (4|20), dann 5 cm je Minute: 35 cm. Fehlbilder vertauschen Zeit und Höhe."
+ },
+ "_schluss": "Offene Zweifel (Autor-Blick): Dateiname groessen.proportional_teil2_b.json statt groessen.proportional_teil2.json, weil die Datei mit VT5-036 bis 050 schon in der Blindlesung war; vtest_pruefen meldet dazu zehn Hinweise (nur Dateiname). Die Lernziele faktor und graph stehen nicht in rollend-einheiten.json (lz_zusatz/tf_zusatz in auswahl.json). Beim Graphen setzt die Aufgabe VT5-106 voraus, dass das Kind die Form eines Gefäßes aus der Steigung liest; das steht im letzten Schritt der Karte. Blindlesung steht aus."
+}

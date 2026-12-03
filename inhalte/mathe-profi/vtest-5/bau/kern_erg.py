@@ -38,7 +38,8 @@ def zusammen(baus, kuerzel="VT5", start=1):
             e["aufgabe"]["t"] = _tf(b.thema, e["lernkarte"])
             n += 1
             e["kennung"] = f"{kuerzel}-{n:03d}"
-        seed = int(hashlib.sha256(b.thema.encode()).hexdigest()[:6], 16)
-        kern.plaetze({b.thema: feste}, seed=seed)
-        out[b.thema] = feste
+        name = getattr(b, "datei", None) or b.thema          # Ausgabedatei (bei mehreren Bauten derselben Einheit abweichend)
+        seed = int(hashlib.sha256(name.encode()).hexdigest()[:6], 16)
+        kern.plaetze({name: feste}, seed=seed)
+        out[name] = feste
     return out

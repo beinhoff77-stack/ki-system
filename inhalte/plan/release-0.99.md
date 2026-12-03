@@ -112,6 +112,8 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
   - **`GET /hilfe`:** Nur eine erfolgreiche, gültige Liste (HTTP 2xx, `ok`, `aktionen` als Liste) wird gemerkt. Sonst gilt sie als unbekannt – nicht als „alter Server ohne Schritt 2“: Das Cockpit zeigt „Ob Besprechungen möglich sind, ist gerade nicht abrufbar“ mit „Erneut versuchen“, die Besprechungsseite „Stand gerade nicht abrufbar“ mit „Erneut versuchen“; der nächste Aufruf fragt neu. Test „1374-2“.
   - Nacharbeit: Netzfehler beim Schreiben (keine Serverantwort oder 5xx ohne JSON) → „Ausgang ungewiss … ob gespeichert wurde, ist unklar“ mit „Noch einmal versuchen“ (dieselbe `anfrage_id`) und „Erneut laden“, nicht „Nicht gespeichert“ (Beobachten, Aufnehmen, Besprochen). Nachprüfung zeigt „· n mit Tipp nicht gewertet“, wenn `mit_tipp_ausgelassen` > 0 (Fassung 8). Test „1374-3“.
 
+- **Gegenprüfung 1378:** Die Hilfeliste wird nur gemerkt, wenn `ok` genau `true` ist, die Liste nicht leer ist und jeder Eintrag einen nichtleeren Aktionsnamen hat; sonst gilt sie als unbekannt (nicht gemerkt, „Erneut versuchen“, nächster Aufruf fragt neu). Eine gültige Liste ohne Schritt-2-Aktion gilt weiter als alter Server. Ungewisser Ausgang beim Aufnehmen bietet jetzt auch „Erneut laden“ (wie Beobachten und Besprochen). Tests „1378-1“, „1378-2“; der Testnachbau liefert ohne Vorgabe eine nichtleere Liste wie ein echter Server.
+
 | Datei | md5 |
 |---|---|
 | lernen.js | 5ae02f7e0b33be0d69ee2c90566d7ecc |

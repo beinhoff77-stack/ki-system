@@ -54,12 +54,23 @@ function lernMerkeAuf(s, aktion, daten, p, art) {
   const e = { p, t: Date.now(), kind, art, stand: lernStand, token: lernSpeicherToken, gen0: lernGen(kind) }; // App-11: Schreibgeneration beim Start der Lesung
   lernSpeicher.set(s, e);
   // 1175: Art beim Eingang lesen (sie kann sich während des Laufs ändern: lauf → vorab, vorab → lauf)
-  p.then((w) => { if (lernSpeicher.get(s) !== e) return; e.wert = w; e.fertig = Date.now(); if (e.art === 'lauf') lernSpeicher.delete(s); }, () => { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); });
+  // Gegenprüfung 1374: eine unvollständige Antwort (HTTP 200 ohne die nötigen Felder) wird nie gemerkt – der nächste Abruf liest frisch
+  p.then((w) => { if (lernSpeicher.get(s) !== e) return; if (!lernGueltig(aktion, w)) { lernSpeicher.delete(s); return; } e.wert = w; e.fertig = Date.now(); if (e.art === 'lauf') lernSpeicher.delete(s); }, () => { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); });
   return e;
 }
+// Mindestform je gemerkter Leseaktion (Gegenprüfung 1374); unbekannte Aktionen gelten als gültig
+const LERN_GUELTIG = {
+  schule_lernstand: (w) => Array.isArray(w?.lerntage),
+  schule_uebersicht: (w) => Array.isArray(w?.lernende),
+  schule_cockpit_lesen: (w) => !!w && typeof w === 'object' && Array.isArray(w.fluege) && w.fluege.every((f) => f && Array.isArray(f.etappen)),
+};
+// „Erneut versuchen“ bei unbekanntem Stand: gemerkte Antworten des Kindes verwerfen und frisch lesen (Gegenprüfung 1374), dann neu zeichnen
+const lernNochmal = (kindId) => { if (kindId !== undefined && kindId !== null) lernVergessen(kindId); render(); };
+const lernGueltig = (aktion, w) => (LERN_GUELTIG[aktion] ? LERN_GUELTIG[aktion](w) : true);
 function lernAuffrischen(s, aktion, daten, alt) {
   if (alt.frisch) return; alt.frisch = true;
   lernCallNetz(aktion, daten).then((w) => {
+    if (!lernGueltig(aktion, w)) { alt.frisch = false; return; } // 1374: unvollständige Auffrischung verwerfen
     if (lernSpeicher.get(s) !== alt) return; // inzwischen vergessen (Änderung) – nichts überschreiben
     const anders = JSON.stringify(w) !== JSON.stringify(alt.wert);
     const e = lernMerkeAuf(s, aktion, daten, Promise.resolve(w)); e.wert = w;
@@ -1522,7 +1533,7 @@ const lernTageSeit = (datum) => { if (!datum) return null; const h = new Date();
 const lernKarteWackelt = (k) => !k.sitzt && (!!k.wieder_offen || (k.falsch >= 3 && k.falsch > k.richtig));
 // Lage eines Kindes aus schule_lernstand (Lerntage, Woche, Etappen) und schule_uebersicht (Rückreise)
 function lernKindLage(u, k, ls) {
-  const tage = [...(ls?.lerntage || [])].sort().reverse(); const zuletzt = tage[0] || null; const seit = lernTageSeit(zuletzt);
+  const tage = [...(Array.isArray(ls?.lerntage) ? ls.lerntage : [])].sort().reverse(); /* 1374: Typ vor der Iteration prüfen */ const zuletzt = tage[0] || null; const seit = lernTageSeit(zuletzt);
   const woche = tage.filter((d) => lernTageSeit(d) < 7).length;
   const karten = (ls?.einheiten || []).flatMap((e) => (e.karten || []).map((x) => ({ ...x, einheit_id: e.einheit_id, ort: lernFlugName(k.id, { einheit_id: e.einheit_id, lernziel: x.lernziel }, e.ort), thema: e.titel })));
   const wackelt = karten.filter(lernKarteWackelt);
@@ -1530,7 +1541,7 @@ function lernKindLage(u, k, ls) {
   const rueck = (k.route || []).filter((r) => r.art === 'rueckreise' && !['fertig', 'entfernt'].includes(r.status)).map((r) => ortName.get(r.block_id) || 'ein Ort');
   // I-10: eingetragene Reisetage/Pausen zählen nicht für „Lernt“ (rot/gelb) und „kein Lerntag seit …“
   const pausen = ls?.pausen || []; const p = lernPauseLage(pausen, zuletzt);
-  return { zuletzt, seit, seitEff: p.seitEff, pause: p.heute, woche, karten, wackelt, offen: wackelt.filter((x) => !x.besprochen_am), rueck, w: ls?.woche || {}, ls, pausen, lsFehlt: !Array.isArray(ls?.lerntage) }; // lsFehlt = Lernstand nicht abrufbar oder ohne Felder (HTTP 200 leer): unbekannt, nicht „kein Lerntag“
+  return { zuletzt, seit, seitEff: p.seitEff, pause: p.heute, woche, karten, wackelt, offen: wackelt.filter((x) => !x.besprochen_am), rueck, w: ls?.woche || {}, ls, pausen, lsFehlt: !Array.isArray(ls?.lerntage), kindId: k.id }; // lsFehlt = Lernstand nicht abrufbar oder ohne Felder (HTTP 200 leer): unbekannt, nicht „kein Lerntag“
 }
 // I-10: Tage als JJJJ-MM-TT im Ortskalender; Pause heute und „Tage seit dem letzten Lerntag ohne eingetragene Pausen“
 const lernIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1596,15 +1607,16 @@ function lernZuTun(kinder, lagen, neu = [], wuensche = [], meldung = null) {
 // Fünf Zeilen: Diese Woche · Aufgaben · Gerade dran · Was wackelt · Schuljahr (Entwurf lehrer-start/entwurf1, umsetzung1.md Abschnitt 2 und 3).
 const LERN_WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 function lernLsWoche(l) {
-  if (l.lsFehlt) return el('span', { class: 'lst-leise lst-unbekannt' }, 'Stand gerade nicht abrufbar'); // 0.99.4b: unbekannt statt „kein Lerntag“
+  if (l.lsFehlt) return [el('span', { class: 'lst-leise lst-unbekannt' }, 'Stand gerade nicht abrufbar'), // 0.99.4b: unbekannt statt „kein Lerntag“
+    el('button', { type: 'button', class: 'lst-klein lst-ww-nochmal lst-ls-nochmal', 'aria-label': 'Diese Woche: erneut versuchen', onclick: () => lernNochmal(l.kindId) }, 'Erneut versuchen')]; // 1374: auch hier wiederholbar
   const heute = new Date(); heute.setHours(12, 0, 0, 0);
-  const gelernt = new Set((l.ls?.lerntage || []).map((x) => String(x).slice(0, 10)));
+  const gelernt = new Set((Array.isArray(l.ls?.lerntage) ? l.ls.lerntage : []).map((x) => String(x).slice(0, 10)));
   const inPause = (tag) => (l.pausen || []).some((p) => String(p.von).slice(0, 10) <= tag && tag <= String(p.bis).slice(0, 10));
   const tage = [6, 5, 4, 3, 2, 1, 0].map((n) => { const d = new Date(heute.getTime() - n * 864e5); const iso = lernIso(d);
     return { n, iso, wt: LERN_WT[d.getDay()], datum: `${d.getDate()}.${d.getMonth() + 1}.`, art: gelernt.has(iso) ? 'voll' : inPause(iso) ? 'pause' : 'leer' }; });
   const wort = { voll: 'Lerntag', pause: 'Reisetag oder Pause', leer: 'kein Lerntag' };
   const alt = 'Letzte 7 Tage: ' + tage.map((t) => `${t.n === 0 ? 'heute, ' : ''}${t.wt} ${t.datum} ${t.n === 0 && t.art === 'leer' ? 'noch kein Lerntag' : wort[t.art]}`).join('; ');
-  const vorwoche = (l.ls?.lerntage || []).filter((x) => { const s = lernTageSeit(x); return s >= 7 && s < 14; }).length;
+  const vorwoche = (Array.isArray(l.ls?.lerntage) ? l.ls.lerntage : []).filter((x) => { const s = lernTageSeit(x); return s >= 7 && s < 14; }).length;
   const zuletzt = l.seit === null ? null : l.seit === 0 ? 'heute' : l.seit === 1 ? 'gestern' : `vor ${l.seit} Tagen`;
   return [el('span', { class: 'lst-punkte', role: 'img', 'aria-label': alt }, ...tage.map((t) => el('i', { class: 'lst-p-' + t.art + (t.n === 0 ? ' lst-p-heute' : '') }))),
     el('span', { class: 'lst-wert' }, l.pause ? [lernLerntText(l), ' · '] : null,
@@ -1631,7 +1643,7 @@ function lernLsDran(u, k, l) {
 }
 function lernLsWackelt(k, l) {
   if (l.ww?.unbekannt) return [el('span', { class: 'lst-ww lst-ww-unbekannt', role: 'status' }, 'Stand gerade nicht abrufbar'), // 0.99.4b: kein Häkchen bei unbekanntem Stand
-    el('button', { type: 'button', class: 'lst-klein lst-ww-nochmal', 'aria-label': `Was wackelt bei ${k.name}: erneut versuchen`, onclick: () => render() }, 'Erneut versuchen')];
+    el('button', { type: 'button', class: 'lst-klein lst-ww-nochmal', 'aria-label': `Was wackelt bei ${k.name}: erneut versuchen`, onclick: () => lernNochmal(k.id) }, 'Erneut versuchen')];
   const n = l.ww ? l.ww.n : l.offen.length;
   const text = !n ? (l.ww?.cockpit ? 'nichts zu besprechen ✓' : l.ww ? 'keine Fehler offen ✓' : 'keine Etappe wackelt ✓') : l.ww?.cockpit ? `${n} zu besprechen` : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
   return [el('a', { class: 'lst-ww ' + (n ? 'lst-ww-offen' : 'lst-ww-ok'), href: `#/kind/${k.id}-wackelt`, 'aria-label': `Was wackelt bei ${k.name}: ${text.replace(' ✓', '')}`,
@@ -1842,7 +1854,7 @@ function lernUeberblickKarten(k, { u, ls, wk, p, mx, l = null, geschafft = [] })
     sicht.forEach((f, i) => { if (i >= 1 && naechste.length < 3) naechste.push({ nr: i + 1, titel: f.ts.length > 1 ? `${f.ts[0].titel} und ${f.ts.length - 1} weitere` : f.ts[0].titel }); });
   }
   const zb = wk ? (wk.eintraege || []).filter((e) => e.status === 'zu_besprechen') : null;
-  const w = ls?.woche || {}; const tage = (ls?.lerntage || []).filter((x) => lernTageSeit(x) < 7).length;
+  const w = ls?.woche || {}; const tage = (Array.isArray(ls?.lerntage) ? ls.lerntage : []).filter((x) => lernTageSeit(x) < 7).length;
   const kl = Number(k.klasse) || null; const ringKl = kl ? [kl - 1, kl, kl + 1].filter((x) => LERN_MX_KL.includes(x)) : [];
   const knopf = (text, fn, cls = 'secondary') => el('button', { type: 'button', class: cls + ' lw-ue-knopf', onclick: fn }, text);
   return el('div', { class: 'lw-ue' },
@@ -1859,7 +1871,7 @@ function lernUeberblickKarten(k, { u, ls, wk, p, mx, l = null, geschafft = [] })
     // S2: „Diese Woche“ mit „zuletzt …“ und der Färbung aus „Lernt es?“; „Zuletzt geschafft“ klein daneben
     // 0.99.5 (offen aus 0.99.4b): Lernstand nicht abrufbar → unbekannt (wie Startseite), nicht „kein Lerntag“ und keine Nullen
     l?.lsFehlt ? el('section', { class: 'lw-ue-karte lw-ue-woche lw-ue-unbekannt' }, el('h3', { class: 'lw-ue-h' }, 'DIESE WOCHE'),
-      el('p', { class: 'lst-ww-unbekannt', role: 'status' }, 'Stand gerade nicht abrufbar'), knopf('Erneut versuchen', () => render())) :
+      el('p', { class: 'lst-ww-unbekannt', role: 'status' }, 'Stand gerade nicht abrufbar'), knopf('Erneut versuchen', () => lernNochmal(k.id))) :
     el('section', { class: 'lw-ue-karte lw-ue-woche' + (l ? ' amp-' + lernLerntAmpel(l) : '') }, el('h3', { class: 'lw-ue-h' }, 'DIESE WOCHE'),
       el('div', { class: 'lw-ue-werte' }, el('span', {}, el('b', {}, String(tage)), el('small', {}, tage === 1 ? 'Lerntag' : 'Lerntage')),
         el('span', {}, el('b', {}, String(w.aufgaben || 0)), el('small', {}, 'Bordkarten')),
@@ -7631,9 +7643,14 @@ async function lernCockpitHolen(kindId, { frisch = false, vorab = false } = {}) 
   }
 }
 let lernHilfeP = null; // GET /hilfe: Namen der Aktionen, die der Server kennt (einmal je Sitzung); Fehler → leere Menge (nichts Zusätzliches zeigen)
-function lernHilfeAktionen() {
-  if (!lernHilfeP) lernHilfeP = lernFetchFrist(mitRegion(lernApi() + '/hilfe'), {}, lernNetzFrist()).then((x) => x.lesen()).then((j) => new Set((Array.isArray(j?.aktionen) ? j.aktionen : []).map((a) => a?.aktion).filter(Boolean)))
-    .catch(() => { lernHilfeP = null; return new Set(); });
+// Gegenprüfung 1374: nur eine erfolgreiche, gültige Liste (HTTP 2xx, ok, aktionen als Liste) wird gemerkt. Sonst null = unbekannt (nicht „alter Server“):
+// die Seite zeigt den Ausfall mit „Erneut versuchen“, und der nächste Aufruf fragt neu.
+function lernHilfeAktionen({ frisch = false } = {}) {
+  if (frisch) lernHilfeP = null;
+  if (!lernHilfeP) lernHilfeP = lernFetchFrist(mitRegion(lernApi() + '/hilfe'), {}, lernNetzFrist()).then(async (x) => {
+    const j = await x.lesen(); if (!x.r.ok || !j || j.ok === false || !Array.isArray(j.aktionen)) throw new Error('Hilfe nicht abrufbar (' + x.r.status + ')');
+    return new Set(j.aktionen.map((a) => a?.aktion).filter(Boolean)); })
+    .catch(() => { lernHilfeP = null; return null; });
   return lernHilfeP;
 }
 const lernAnfrageId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
@@ -7641,7 +7658,7 @@ const lernCkDauer = (ms) => { const s = Math.max(0, Math.round(Number(ms) / 1000
 const LERN_CK_AMPEL = { gruen: ['g', '●', 'üblich'], gelb: ['y', '▲', 'länger als üblich'], rot: ['r', '▲▲', 'viel länger als üblich'] };
 const lernCkTag = (x) => lernWwDatum({ tag: x?.tag || (x?.am ? lernOrtTag(x.am) : '') });
 const nEt = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
-async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
+async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbekannt = false } = {}) {
   const u = await lernCall('schule_uebersicht').catch(() => null); if (!live()) return;
   const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
   $('#title').textContent = 'Was wackelt? · ' + name;
@@ -7697,7 +7714,9 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
       if (x.art !== 'ok') meldung(`${a.text} Die Liste konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); // ohne Rückgängig auf veralteter Liste
     } catch (err) {
       S.schreibt.delete(k); zeichne();
-      meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => beobachten(f, e, { zurueck, beobachtenId, anfrageId, titel })]]);
+      const nochmal = ['Noch einmal versuchen', () => beobachten(f, e, { zurueck, beobachtenId, anfrageId, titel })]; // dieselbe anfrage_id: nichts doppelt
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${titel}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [nochmal, ['Erneut laden', () => laden()]]);
+      else meldung(`Nicht gespeichert: ${err.message}`, [nochmal]);
     }
   };
   // 0.99.5: Aufnehmen in die offene Besprechung (gibt es keine, legt der Server eine an) – Etappe für Etappe, dann zur Besprechungsseite.
@@ -7715,7 +7734,8 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     } catch (err) {
       S.nimmt = false; if (!da()) return;
       if (ok) { lernVergessen(kindId); await laden(); } else zeichne();
-      meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächste Etappe aufgenommen wurde, ist unklar.`, [['Noch einmal versuchen', aufnehmen]]);
+      else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
     }
   };
   const bTag = (x) => (x ? lernWwDatum({ am: x }) : '');
@@ -7855,6 +7875,8 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     const von = S.d.fenster?.von ? ` (seit ${lernWwDatum({ tag: S.d.fenster.von })})` : '';
     lernErsetze(wurzel,
       el('p', { class: 'wc-leg0' }, `Letzte ${lt()} Lerntage${von}. Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.`),
+      hilfeUnbekannt ? el('div', { class: 'wc-veraltet wc-hilfe-unbekannt', role: 'status' }, el('span', {}, 'Ob Besprechungen möglich sind, ist gerade nicht abrufbar – Auswahl und „Besprechung starten“ fehlen deshalb.'),
+        el('button', { type: 'button', 'data-fk': 'hilfe', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen')) : null,
       S.lesefehler ? el('div', { class: 'wc-veraltet', role: 'alert' }, el('span', {}, ...S.offen2.map((o) => el('b', {}, o.text + ' ')), `Die Liste konnte nicht neu geladen werden (${S.lesefehler}) – sie zeigt noch den alten Stand.`),
         el('button', { type: 'button', 'data-fk': 'neu', disabled: S.laedt, onclick: neuLaden }, S.laedt ? 'Lädt …' : 'Erneut laden')) : null,
       bereich('zb', 'Zu besprechen', 'Etappen, in denen jetzt Fehler anstehen.', obenL, obenIds, fl.length ? 'Nichts zu besprechen. Etappen mit Fehlern stehen unter Beobachtung.' : 'Nichts zu besprechen.'),
@@ -7877,10 +7899,13 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
 const LERN_CK_S2 = 'schule_cockpit_besprechung_etappe';
 const lernBsTag = (iso) => (iso ? lernWwDatum({ am: iso }) : '');
 // Fassung 7: jede Stufe zählt; richtig_noetig (2) richtige = bestanden, falsch_grenze (2) falsche = nicht bestanden (→ wieder_da) – „Nachprüfung r von 2 richtig · f falsch“
+// Gegenprüfung 1374: Netzfehler beim Schreiben (keine Serverantwort, oder 5xx ohne JSON) → Ausgang ungewiss statt „Nicht gespeichert“
+const lernUngewiss = (err) => !err?.status || (err.status >= 500 && err.json === false);
 const lernNpText = (n, { status = true } = {}) => { if (!n || typeof n !== 'object') return '';
+  const tipp = lernCkN(n.mit_tipp_ausgelassen, 0); // Fassung 8: mit Tipp beantwortete Karten zählen nicht
   const r = lernCkN(n.richtig), g = lernCkN(n.gezaehlt), noetig = lernCkN(n.richtig_noetig, 2);
   const f = n.falsch !== undefined && n.falsch !== null ? lernCkN(n.falsch) : g !== null && r !== null ? Math.max(0, g - r) : null; // Fassung 6 ohne „falsch“: gezählt − richtig
-  return `Nachprüfung ${lernCkNText(r)} von ${lernCkNText(noetig)} richtig · ${lernCkNText(f)} falsch${n.ueberfaellig ? ' · überfällig' : ''}${n.zu_wenige_aufgaben ? ' · zu wenige Aufgaben' : ''}`
+  return `Nachprüfung ${lernCkNText(r)} von ${lernCkNText(noetig)} richtig · ${lernCkNText(f)} falsch${n.ueberfaellig ? ' · überfällig' : ''}${n.zu_wenige_aufgaben ? ' · zu wenige Aufgaben' : ''}${tipp ? ` · ${tipp} mit Tipp nicht gewertet` : ''}`
     + (status ? (n.status === 'bestanden' ? ' · bestanden' : n.status === 'nicht_bestanden' ? ' · nicht bestanden' : '') : ''); };
 async function lernBesprechungSeite(kindId, bid, live) {
   const [u, hilfe] = await Promise.all([lernCall('schule_uebersicht').catch(() => null), lernHilfeAktionen()]); if (!live()) return;
@@ -7888,6 +7913,8 @@ async function lernBesprechungSeite(kindId, bid, live) {
   const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
   $('#title').textContent = 'Besprechung · ' + name;
   const zumCockpit = () => route('kind', `${kindId}-wackelt`);
+  if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
+    el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
   const S = { d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map() };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
@@ -7929,7 +7956,8 @@ async function lernBesprechungSeite(kindId, bid, live) {
       else meldung(r?.abgelegt ? 'Alle Etappen besprochen – die Besprechung ist abgelegt.' : `„${t}“ besprochen – jetzt unter Beobachtung mit Nachprüfung.`);
     } catch (err) {
       S.schreibt.delete(ek(e)); zeichne();
-      meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })]]); // dieselbe anfrage_id
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${e.titel || lernZielName(e.lernziel)}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
+      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })]]); // dieselbe anfrage_id
     }
   };
   // ---------- Einblendung: Erklärung der Etappe und Regel (Bausteine der App: lernErklaerung, Regel-Universum) ----------
@@ -8030,7 +8058,7 @@ async function viewWackelt(arg) {
   if (!lernCockpitAlt(kindId)) {
     const [ck, hilfe] = await Promise.all([lernCockpitHolen(kindId), lernHilfeAktionen(), lernReiseKarteAlt.has(kindId) ? null : lernReiseKarte(kindId).catch(() => null)]);
     if (!live()) return;
-    if (ck.art === 'ok') { await lernCockpitSeite(kindId, ck, live, { schritt2: hilfe.has(LERN_CK_S2) }); return; }
+    if (ck.art === 'ok') { await lernCockpitSeite(kindId, ck, live, { schritt2: !!hilfe?.has(LERN_CK_S2), hilfeUnbekannt: hilfe === null }); return; }
     if (ck.art === 'fehler') { const knopf = el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(kindId); render(); } }, 'Erneut versuchen');
       lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Was wackelt konnte nicht geladen werden. '), String(ck.fehler?.message || '')), knopf)); return; }
   }
@@ -8105,7 +8133,7 @@ async function viewWackelt(arg) {
     }));
   };
   zeichne();
-  const w = d.woche || {}; const tageWoche = (d.lerntage || []).filter((x) => lernTageSeit(x) < 7).length;
+  const w = d.woche || {}; const tageWoche = (Array.isArray(d.lerntage) ? d.lerntage : []).filter((x) => lernTageSeit(x) < 7).length;
   const proEinheit = (d.einheiten || []).map((e) => el('section', { class: 'card' },
     el('div', { class: 'lern-einheit-kopf' }, el('h3', {}, `${lernFlugName(kindId, { einheit_id: e.einheit_id }, e.ort || '') ? lernFlugName(kindId, { einheit_id: e.einheit_id }, e.ort || '') + ': ' : ''}${e.titel}`), el('a', { class: 'small', href: `#/inhalte/${e.einheit_id}` }, 'Inhalte ansehen')),
     el('p', { class: 'small muted' }, `${(e.karten || []).filter((k) => k.sitzt).length} von ${(e.karten || []).length} Etappen sitzen` + (e.zuletzt ? ` · zuletzt ${lernTag(e.zuletzt)}` : '')),

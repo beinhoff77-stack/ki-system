@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Einstellungen für Eltern und Lehrer – Entwurf 3</title>
+<!-- Entwurf 3: eine Datei, keine externen Ressourcen, Speichern nur gespielt. Werte und Texte stammen aus inhalte/plan/einstellungen-katalog.json (hier eingebettet). Keine Namen echter Personen. -->
+<style>
+:root { color-scheme: light; --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --bg: #f4f6f8; --surface: #fff; --surface-muted: #edf1f5; --text: #172437; --muted: #526174; --border: #dce3ea; --accent: #087f72; --accent-text: #056157; --accent-soft: #e1f2ee; --ok: #25663a; --ok-bg: #e7f4eb; --warn: #805300; --warn-bg: #fff3d4; --info: #275d98; --info-bg: #e8f1fc; --err: #a72e37; --err-bg: #fbe9eb; --radius: 16px; --ctl: 10px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-ui); font-size: 16px; line-height: 1.5; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; overflow-wrap: anywhere; overflow-x: hidden; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+header.top h1 { flex: 1; min-width: 0; margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
+header.top .ver { flex: none; font-size: .78rem; color: var(--muted); }
+.zur { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 24px; line-height: 1; cursor: pointer; }
+main { width: 100%; max-width: 880px; margin: 0 auto; padding: 12px 16px 48px; display: grid; gap: 12px; min-width: 0; }
+main > * { min-width: 0; }
+.banner { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--info-bg); color: var(--info); font-size: .875rem; }
+.intro { margin: 0; color: var(--muted); font-size: .9375rem; }
+.tools { display: grid; gap: 8px; }
+.suche { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #aab6c3; border-radius: var(--ctl); background: var(--surface); font-size: 1rem; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #aab6c3; border-radius: 999px; background: var(--surface); font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.chip .zahl { font-weight: 800; }
+.status { margin: 0; min-height: 22px; font-size: .875rem; color: var(--muted); }
+.gruppe { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.gk { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; background: none; text-align: left; cursor: pointer; }
+.gk .pf { flex: none; width: 14px; color: var(--muted); font-size: 12px; transition: transform .12s; }
+.gk[aria-expanded="true"] .pf { transform: rotate(90deg); }
+.gk .tt { flex: 1; min-width: 0; display: grid; }
+.gk .tt b { font-size: 1.0625rem; }
+.gk .tt span { font-size: .8125rem; color: var(--muted); }
+.gk .marken { flex: none; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 45%; }
+.marke { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.marke.info { background: var(--info-bg); color: var(--info); }
+.marke.warn { background: var(--warn-bg); color: var(--warn); }
+.marke.err { background: var(--err-bg); color: var(--err); }
+.marke.ok { background: var(--ok-bg); color: var(--ok); }
+.marke.grau { background: var(--surface-muted); color: var(--muted); }
+.gb { border-top: 1px solid var(--border); padding: 0 14px 6px; }
+.ug { margin: 14px 0 0; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.reg { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--border); }
+.gb > .reg:first-child, .gb > .ug + .reg { border-top: 0; }
+.reg .kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.reg h3 { margin: 0; font-size: 1rem; letter-spacing: -.01em; }
+.reg .erkl { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.reg .bed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.reg .rmeta { display: grid; gap: 4px; font-size: .8125rem; color: var(--muted); }
+.reg .rmeta p { margin: 0; }
+.reg .rmeta .std { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.reg .rmeta .warn { color: var(--warn); font-weight: 600; }
+.reg .rmeta .fehler { color: var(--err); font-weight: 700; }
+.reg .rmeta .dep { color: var(--info); }
+.reg.dirty { background: var(--info-bg); margin: 0 -14px; padding: 14px; border-left: 4px solid var(--info); }
+.reg.ok { background: var(--ok-bg); margin: 0 -14px; padding: 14px; border-left: 4px solid var(--ok); }
+.reg.ungewiss { background: var(--warn-bg); margin: 0 -14px; padding: 14px; border-left: 4px solid var(--warn); }
+.reg.abgelehnt { background: var(--err-bg); margin: 0 -14px; padding: 14px; border-left: 4px solid var(--err); }
+.reg.vorb { opacity: 1; }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--accent-text); font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.st { display: inline-flex; align-items: stretch; border: 1px solid #aab6c3; border-radius: 12px; background: var(--surface); overflow: hidden; }
+.st button { width: 48px; min-height: 48px; border: 0; background: var(--surface-muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0; }
+.st button:disabled { color: #5c6878; cursor: not-allowed; background: #f3f5f8; }
+.st input { width: 72px; min-height: 48px; border: 0; text-align: center; font-size: 1.0625rem; font-weight: 700; background: var(--surface); padding: 0; -moz-appearance: textfield; appearance: textfield; }
+.st input::-webkit-outer-spin-button, .st input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.st.breit input { width: 96px; }
+.einh { font-size: .9375rem; color: var(--muted); }
+.sw { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; min-width: 96px; padding: 0 14px 0 8px; border: 1px solid #aab6c3; border-radius: 999px; background: var(--surface); font-weight: 700; cursor: pointer; }
+.sw .k { position: relative; flex: none; width: 40px; height: 24px; border-radius: 999px; background: #6b7788; }
+.sw .k::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .12s; }
+.sw[aria-checked="true"] .k { background: #0b7a4b; }
+.sw[aria-checked="true"] .k::after { left: 19px; }
+.seg { display: inline-flex; border: 1px solid #aab6c3; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.seg button { min-height: 48px; min-width: 64px; padding: 0 14px; border: 0; border-left: 1px solid #aab6c3; background: var(--surface); font-weight: 700; cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-checked="true"] { background: var(--text); color: #fff; }
+.dt { min-height: 48px; padding: 0 10px; border: 1px solid #aab6c3; border-radius: 12px; background: var(--surface); font-size: 1rem; }
+.opt { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 10px; border: 1px solid #aab6c3; border-radius: 12px; background: var(--surface); font-weight: 600; cursor: pointer; }
+.opt .kasten { flex: none; width: 22px; height: 22px; border: 2px solid #6b7788; border-radius: 6px; display: inline-grid; place-items: center; font-size: 15px; line-height: 1; color: transparent; }
+.opt[aria-checked="true"] { border-color: var(--text); }
+.opt[aria-checked="true"] .kasten { background: var(--text); border-color: var(--text); color: #fff; }
+.liste { display: grid; gap: 8px; }
+.liste .zl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.liste .zl > span:first-child { min-width: 108px; font-size: .875rem; }
+.aktion { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--accent-text); background: var(--surface); color: var(--accent-text); font-weight: 800; cursor: pointer; }
+.btn.prim { background: var(--accent-text); color: #fff; }
+.btn.gefahr { background: var(--err); border-color: var(--err); color: #fff; }
+.btn:disabled { border-color: #aab6c3; background: var(--surface-muted); color: #5c6878; cursor: not-allowed; }
+.btn.grau { border-color: #aab6c3; color: var(--text); }
+.leer { padding: 18px 14px; border: 1px dashed #aab6c3; border-radius: var(--radius); background: var(--surface); text-align: center; color: var(--muted); }
+.fuss { margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); font-size: .9375rem; }
+.fuss b { font-weight: 800; }
+.verlauf { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.verlauf h2 { margin: 0 0 4px; font-size: 1.0625rem; }
+.verlauf .sub { margin: 0 0 8px; font-size: .8125rem; color: var(--muted); }
+.verlauf ol { list-style: none; margin: 0; padding: 0; }
+.verlauf li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--border); font-size: .875rem; }
+.verlauf li .wann { color: var(--muted); font-size: .8125rem; }
+.verlauf li .was { font-weight: 700; }
+.verlauf li .wert { font-variant-numeric: tabular-nums; }
+.demo { border: 1px dashed #aab6c3; border-radius: var(--radius); padding: 12px 14px; background: var(--surface); font-size: .875rem; }
+.demo h2 { margin: 0 0 6px; font-size: .9375rem; }
+.demo .radios { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #aab6c3; border-radius: 12px; cursor: pointer; font-weight: 600; background: var(--surface); }
+.demo input[type=radio] { width: 22px; height: 22px; margin: 0; accent-color: #056157; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40; max-width: calc(100% - 24px); padding: 12px 18px; border-radius: 12px; background: #172437; color: #fff; font-weight: 600; box-shadow: 0 6px 20px rgba(23,36,55,.25); }
+.hg { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(23,36,55,.5); }
+.dlg { width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; background: var(--surface); border-radius: 18px 18px 0 0; padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { .hg { align-items: center; } .dlg { border-radius: 18px; } }
+.dlg h2 { margin: 0 0 6px; font-size: 1.125rem; }
+.dlg p { margin: 8px 0; font-size: .9375rem; }
+.dlg .vw { padding: 10px 12px; border-radius: 12px; background: var(--surface-muted); font-weight: 700; }
+.dlg .risiko { padding: 10px 12px; border-radius: 12px; background: var(--err-bg); color: var(--err); font-weight: 600; }
+.dlg .aktion { margin-top: 12px; justify-content: flex-end; }
+@media (max-width: 460px) { .dlg .aktion .btn { flex: 1 1 100%; } }
+@media (min-width: 720px) {
+  .reg:not(.dirty):not(.ok):not(.ungewiss):not(.abgelehnt) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
+  .reg:not(.dirty):not(.ok):not(.ungewiss):not(.abgelehnt) .kopf, .reg:not(.dirty):not(.ok):not(.ungewiss):not(.abgelehnt) .erkl, .reg:not(.dirty):not(.ok):not(.ungewiss):not(.abgelehnt) .rmeta { grid-column: 1; }
+  .reg:not(.dirty):not(.ok):not(.ungewiss):not(.abgelehnt) .bed { grid-column: 2; grid-row: 1 / span 3; justify-content: flex-end; }
+  main { padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <button type="button" class="zur" id="zur" aria-label="Zurück zur Startseite des Elternbereichs">‹</button>
+  <h1>Einstellungen</h1>
+  <span class="ver">Entwurf 3</span>
+</header>
+<main id="main">
+  <p class="banner">Entwurf: Das Speichern ist nur gespielt, es wird nichts an einen Server geschickt.</p>
+  <p class="intro">Diese Werte gelten für <b>alle Kinder gemeinsam</b>. Jeder Wert wird <b>einzeln</b> gespeichert; eine Änderung wirkt erst nach „Speichern“.</p>
+  <div class="tools" role="search">
+    <label for="q" class="sr">Einstellung suchen</label>
+    <input type="search" id="q" class="suche" placeholder="Einstellung suchen, z. B. Fehler, Sterne, Advent" autocomplete="off">
+    <div class="filter" role="group" aria-label="Filter">
+      <button type="button" class="chip" id="f-g" aria-pressed="false">Nur geänderte <span class="zahl" id="n-g">0</span></button>
+      <button type="button" class="chip" id="f-o" aria-pressed="false">Nicht gespeichert <span class="zahl" id="n-o">0</span></button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </div>
+  <div id="gruppen" style="display:grid;gap:12px"></div>
+  <p class="fuss" id="innere"><b id="n-innen"></b> innere Regeln – nicht einstellbar</p>
+  <p class="fuss">Werte für das <b>Zieldatum</b> (Lerntage je Woche, Tempo, Mindest-Lerntage) stellen Sie je Ziel ein, nicht hier.</p>
+  <section class="verlauf" aria-labelledby="vh">
+    <h2 id="vh">Verlauf der Änderungen</h2>
+    <p class="sub">Neueste zuerst. Die ersten Einträge sind Beispiele aus der Geschichte der Regeln; die Uhrzeiten sind erfunden.</p>
+    <ol id="verlauf"></ol>
+  </section>
+  <section class="demo" aria-labelledby="dh">
+    <h2 id="dh">Nur im Entwurf: Was passiert beim Speichern?</h2>
+    <div class="radios" role="radiogroup" aria-label="Verhalten beim Speichern">
+      <label><input type="radio" name="sim" value="ok" checked> Klappt</label>
+      <label><input type="radio" name="sim" value="ungewiss"> Antwort bleibt aus (Ausgang ungewiss)</label>
+      <label><input type="radio" name="sim" value="abgelehnt"> Server lehnt ab</label>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="hg" id="hg" hidden><div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d"></div></div>
+<script type="application/json" id="katalog">{"gruppen":{"besprechen":"Besprechen","ueben":"Üben und Landung","wiederholung":"Wiederholung","tests":"Tests","sterne":"Sterne","advent":"Advent"},"regeln":[{"schluessel":"cockpit_fehler","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Zu besprechen ab … Fehlern","erklaerung":"Ab so vielen Fehlern in den letzten Lerntagen steht eine Etappe im Cockpit unter „Zu besprechen“. Höher: nur deutliche Fälle stehen oben; niedriger: schon wenige Fehler fallen auf. Fehler im Flugtest zählen doppelt.","typ":"zahl","min":1,"max":10,"schritt":1,"einheit":"Fehler","standard":2,"heutiger_wert":2,"wirkung_ab":"sofort","wirkung_hinweis":"Das Cockpit rechnet bei jedem Öffnen neu.","risiko":"niedrig","risiko_grund":"ändert nur, was der Lehrer oben sieht","bereich_geschaetzt":false},{"schluessel":"cockpit_lerntage","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Zeitraum des Cockpits: letzte … Lerntage","erklaerung":"So viele Lerntage zurück werden Fehler im Cockpit gezählt. Länger: auch ältere Fehler bleiben sichtbar (auch bei längst Gelandetem); kürzer: nur Frisches zählt.","typ":"zahl","min":3,"max":60,"schritt":1,"einheit":"Lerntage","standard":10,"heutiger_wert":20,"wirkung_ab":"sofort","wirkung_hinweis":"Das Cockpit rechnet bei jedem Öffnen neu.","risiko":"niedrig","risiko_grund":"ändert nur die Anzeige im Cockpit","bereich_geschaetzt":false},{"schluessel":"cockpit_nachpruefung_anzahl","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Nachprüfung: so viele Aufgaben insgesamt","erklaerung":"Nach „Besprochen“ prüft die App mit so vielen Aufgaben nach (höchstens eine je Lerntag), ob die Etappe sitzt. Mehr: gründlicher, aber länger offen; weniger: schnelleres Urteil.","typ":"zahl","min":1,"max":10,"schritt":1,"einheit":"Aufgaben","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"Das Ergebnis einer Nachprüfung wird beim Abruf gerechnet; laufende Nachprüfungen können dadurch kippen.","risiko":"mittel","risiko_grund":"kann laufende Nachprüfungen von „offen“ zu „bestanden“ oder „nicht bestanden“ drehen","bereich_geschaetzt":false},{"schluessel":"cockpit_nachpruefung_richtig","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Nachprüfung bestanden bei … richtigen Antworten","erklaerung":"So viele richtige Antworten braucht die Nachprüfung zum Bestehen. Höher: strenger; niedriger: schneller bestanden. Ist es nicht mehr erreichbar, kommt die Etappe wieder nach oben.","typ":"zahl","min":1,"max":10,"schritt":1,"einheit":"richtige","standard":2,"heutiger_wert":2,"wirkung_ab":"sofort","wirkung_hinweis":"Das Ergebnis wird beim Abruf gerechnet; laufende Nachprüfungen können kippen.","risiko":"mittel","risiko_grund":"entscheidet, wann eine besprochene Etappe als erledigt gilt oder wiederkommt","bereich_geschaetzt":false},{"schluessel":"cockpit_nachpruefung_lerntage","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Frist der Nachprüfung in Lerntagen","erklaerung":"Nach so vielen Lerntagen ab dem Besprechungstag gilt die Nachprüfung als „überfällig“ (sie bleibt trotzdem offen). Länger: mehr Zeit; kürzer: früher ein Hinweis an den Lehrer.","typ":"zahl","min":3,"max":60,"schritt":1,"einheit":"Lerntage","standard":10,"heutiger_wert":10,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"ändert nur die Kennzeichnung „überfällig“","bereich_geschaetzt":false},{"schluessel":"cockpit_nachpruefung_je_lerntag","gruppe":"besprechen","untergruppe":null,"einstellbar":"ja","titel":"Nachprüfungskarten je Lerntag: höchstens …","erklaerung":"So viele Etappen werden an einem Lerntag höchstens nachgeprüft. Mehr: Nachprüfungen sind schneller durch, verdrängen aber neue Aufgaben; weniger: ruhiger für das Kind.","typ":"zahl","min":1,"max":10,"schritt":1,"einheit":"Etappen","standard":3,"heutiger_wert":3,"wirkung_ab":"nächster Lerntag","wirkung_hinweis":"Das Tagesbudget wird aus dem Ausgabe-Protokoll des laufenden Tages gezählt; heute schon Ausgegebenes bleibt.","risiko":"mittel","risiko_grund":"mehr Nachprüfungskarten verdrängen am selben Tag neue Aufgaben","bereich_geschaetzt":false},{"schluessel":"anwenden_pflicht","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Sachaufgabe zum Landen verlangen","erklaerung":"An: Eine Lernkarte gilt erst als gelandet, wenn das Kind mindestens eine Sachaufgabe gelöst hat (nur dort, wo es solche Übungen gibt). Aus: wie bisher.","typ":"schalter","min":0,"max":1,"schritt":1,"einheit":"","standard":0,"heutiger_wert":0,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Gilt nur für Karten, die noch nicht gelandet sind; Geschafftes wird nicht zurückgenommen.","risiko":"hoch","risiko_grund":"Kinder können Karten ohne passende Sachaufgabe nicht mehr landen; Vorrat an Sachaufgaben muss reichen","bereich_geschaetzt":false},{"schluessel":"form_jede","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Aufgabe in neuer Form: jede … Aufgabe","erklaerung":"Innerhalb einer Lernkarte kommt jede so-vielte Aufgabe in einer neuen Form (wenn eine ungelöste da ist). Kleiner: mehr Abwechslung; größer: seltener. 0 schaltet den Takt aus.","typ":"zahl","min":0,"max":10,"schritt":1,"einheit":". Aufgabe","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"Gilt ab der nächsten Bordkarte.","risiko":"niedrig","risiko_grund":"ändert nur die Reihenfolge der Aufgabenformen","bereich_geschaetzt":true},{"schluessel":"landung_sauber_fehler_max","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Saubere Landung: höchstens … Fehler","erklaerung":"Mit so vielen endgültigen Fehlern gilt eine Landung noch als „sauber“ (nicht „Sturmflug“). Höher: mehr Landungen zählen als sauber; niedriger: strenger. Hängt am Erlass von Wiederholungen.","typ":"zahl","min":0,"max":4,"schritt":1,"einheit":"Fehler","standard":2,"heutiger_wert":2,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Die Landungsart wird bei der Landung gespeichert; frühere Landungen ändern sich nicht.","risiko":"mittel","risiko_grund":"steuert Abzeichen und – über „sauber gelandet“ – den Erlass von Wiederholungen","bereich_geschaetzt":true},{"schluessel":"landung_sauber_mehr_max","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Saubere Landung: höchstens … Bordkarten mehr als nötig","erklaerung":"So viele Bordkarten über dem Ziel darf das Kind brauchen und trotzdem „sauber“ landen. Höher: großzügiger; niedriger: strenger.","typ":"zahl","min":0,"max":10,"schritt":1,"einheit":"Bordkarten","standard":4,"heutiger_wert":4,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"wie „Höchstens … Fehler“: beeinflusst Abzeichen und Erlass","bereich_geschaetzt":true},{"schluessel":"landung_sauber_stufe_gesenkt_max","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Saubere Landung: Stufe höchstens … mal gesenkt","erklaerung":"So oft darf die Schwierigkeitsstufe während der Übung sinken (nach je zwei Fehlern in Folge), ohne dass die Landung ihre Auszeichnung „sauber“ verliert. 0: gar nicht.","typ":"zahl","min":0,"max":2,"schritt":1,"einheit":"mal","standard":0,"heutiger_wert":0,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"wie die anderen Regeln der sauberen Landung","bereich_geschaetzt":false},{"schluessel":"landung_sauber_lerntage_max","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Saubere Landung: höchstens … Lerntage","erklaerung":"Optionale Zeitgrenze: Länger als so viele Lerntage bis zur Landung zählt nicht mehr als „sauber“. Heute keine Grenze („null“).","typ":"zahl_oder_aus","min":1,"max":30,"schritt":1,"einheit":"Lerntage","standard":null,"heutiger_wert":null,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"eine Grenze macht langsame, aber saubere Landungen zu „Sturmflug“","bereich_geschaetzt":true},{"schluessel":"landung_wenig_fehler_max","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Landungs-Bonus „wenige Fehler“: bis … Fehler","erklaerung":"Bis zu so vielen Fehlern gibt die Landung den mittleren Sternebonus („wenig Fehler“); darüber den kleinen. Höher: mehr Kinder erhalten den mittleren Bonus.","typ":"zahl","min":1,"max":5,"schritt":1,"einheit":"Fehler","standard":2,"heutiger_wert":2,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"verschiebt nur, welcher Sternebonus gilt","bereich_geschaetzt":true},{"schluessel":"verstehen_landung_an","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Landung erst mit Verstehens-Aufgabe","erklaerung":"An: Eine bisher nie gelandete Etappe landet erst, wenn das Kind eine Verstehens-Aufgabe richtig gelöst hat. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher.","typ":"schalter3","min":0,"max":2,"schritt":1,"einheit":"","standard":0,"heutiger_wert":0,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Betrifft nur Etappen, die noch nicht gelandet sind.","risiko":"hoch","risiko_grund":"die App zeigt dieses Verhalten noch nicht an (im Repo „vtest-s2“ offen); ohne App-Teil kann ein Kind scheinbar „hängen“","bereich_geschaetzt":false},{"schluessel":"stufe3_nicht_schwer_an","gruppe":"ueben","untergruppe":null,"einstellbar":"ja","titel":"Zu leichte Stufe-3-Aufgaben zählen nicht als „schwer“","erklaerung":"An: 384 Aufgaben, die die Durchsicht als zu leicht gewertet hat, zählen nicht mehr als „die schwere Aufgabe“ für die Landung (Schutzregel: hat eine Etappe keine andere schwere Aufgabe, zählt jede). Aus: wie bisher.","typ":"schalter","min":0,"max":1,"schritt":1,"einheit":"","standard":1,"heutiger_wert":null,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Wirkt beim Buchen künftiger Antworten; schon gesetzte „schwer erfüllt“-Vermerke bleiben bis zum Wiederöffnen der Karte.","risiko":"mittel","risiko_grund":"Landungen werden später möglich als bisher bei Aufgaben der Liste","status":"in_vorbereitung","bereich_geschaetzt":false},{"schluessel":"leitplanke","gruppe":"ueben","untergruppe":null,"einstellbar":"nein-technisch","titel":"(unbekannt) Leitplanke","erklaerung":"Wert mit dem Aufbau {\"modus\":\"pflicht\",…}. Weder in den Migrationen noch im App-Code oder in den Plänen gefunden; die Bedeutung ist nicht belegt.","typ":"objekt","min":null,"max":null,"schritt":null,"einheit":"","standard":{"modus":"pflicht","…":"Rest im Auftrag abgeschnitten"},"heutiger_wert":{"modus":"pflicht","…":"Rest im Auftrag abgeschnitten"},"wirkung_ab":"unklar","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"Bedeutung unbekannt","bereich_geschaetzt":false},{"schluessel":"wdh_runde_max","gruppe":"wiederholung","untergruppe":"Tägliche Runde","einstellbar":"ja","titel":"Tägliche Runde: höchstens … Aufgaben","erklaerung":"Obergrenze der Wiederholungsaufgaben, die das Kind an einem Tag bekommt (ab Klasse 7). Höher: Wiederholungsstau baut sich schneller ab, die Lernzeit wird länger.","typ":"zahl","min":4,"max":30,"schritt":1,"einheit":"Aufgaben","standard":12,"heutiger_wert":12,"wirkung_ab":"nächster Lerntag","wirkung_hinweis":"Die Größe wird beim Anlegen der Tagesrunde festgelegt; die heutige Runde bleibt wie begonnen.","risiko":"mittel","risiko_grund":"verlängert oder verkürzt die tägliche Lernzeit spürbar","bereich_geschaetzt":false},{"schluessel":"wdh_runde_max_bis_kl6","gruppe":"wiederholung","untergruppe":"Tägliche Runde","einstellbar":"ja","titel":"Tägliche Runde bis Klasse 6: höchstens … Aufgaben","erklaerung":"Wie oben, aber für Kinder bis Klasse 6. Niedriger: kürzere Runden für die Jüngeren.","typ":"zahl","min":3,"max":30,"schritt":1,"einheit":"Aufgaben","standard":10,"heutiger_wert":10,"wirkung_ab":"nächster Lerntag","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"verlängert oder verkürzt die tägliche Lernzeit","bereich_geschaetzt":false},{"schluessel":"wdh_runde_min","gruppe":"wiederholung","untergruppe":"Tägliche Runde","einstellbar":"ja","titel":"Alles Fällige, wenn nur … Aufgaben fällig sind","erklaerung":"Sind höchstens so viele Wiederholungen fällig, kommen alle dran. Bei „Teiler 1“ (heute) hat der Wert keine Wirkung, weil ohnehin alle Fälligen bis zur Obergrenze kommen.","typ":"zahl","min":0,"max":12,"schritt":1,"einheit":"Aufgaben","standard":6,"heutiger_wert":6,"wirkung_ab":"nächster Lerntag","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"heute ohne Wirkung (Teiler = 1)","bereich_geschaetzt":false},{"schluessel":"wdh_runde_teiler","gruppe":"wiederholung","untergruppe":"Tägliche Runde","einstellbar":"ja","titel":"Tagesrunde = Fälliges geteilt durch …","erklaerung":"1: alle fälligen Wiederholungen bis zur Obergrenze. 2 bis 5: nur die Hälfte bis ein Fünftel pro Tag (mindestens „Alles Fällige bis …“). Höher: kürzere Runden, der Stau bleibt länger.","typ":"zahl","min":1,"max":5,"schritt":1,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"nächster Lerntag","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"5 war der frühere Wert; 1 baut Stau am schnellsten ab, verlängert aber die Runden","bereich_geschaetzt":false},{"schluessel":"wdh_gesetzt_je_lerntag","gruppe":"wiederholung","untergruppe":"Tägliche Runde","einstellbar":"ja","titel":"Neu „gesetzte“ Etappen je Lerntag: höchstens …","erklaerung":"Etappen, die ohne eigene Übung als „kann das Kind schon“ gesetzt wurden, kommen höchstens so viele je Lerntag erstmals in die Wiederholung. Höher: schneller durch, aber mehr Wiederholungen am Tag.","typ":"zahl","min":1,"max":8,"schritt":1,"einheit":"Etappen","standard":3,"heutiger_wert":3,"wirkung_ab":"unklar","wirkung_hinweis":"Wird in schule.wdh_staffel_tag gelesen; wann diese Funktion neu verteilt, ist nicht geprüft.","risiko":"mittel","risiko_grund":"verteilt Wiederholungslast neu","bereich_geschaetzt":true},{"schluessel":"wdh_nur_selbst","gruppe":"wiederholung","untergruppe":"Wiederholungsstufen","einstellbar":"ja","titel":"Wiederholung zählt nur, wenn selbst richtig","erklaerung":"An: Eine Wiederholung ist nur bestanden, wenn sie im ersten Versuch ohne Tipp richtig war. Aus: auch mit Hilfe oder im zweiten Versuch.","typ":"schalter","min":0,"max":1,"schritt":1,"einheit":"","standard":true,"heutiger_wert":true,"wirkung_ab":"sofort","wirkung_hinweis":"Gilt für neue Antworten.","risiko":"mittel","risiko_grund":"lockert oder verschärft, wann Wiederholungsstufen und Sterne vergeben werden","bereich_geschaetzt":false},{"schluessel":"wdh_test_arten","gruppe":"wiederholung","untergruppe":"Wiederholungsstufen","einstellbar":"ja","titel":"Richtige Testaufgaben zählen als Wiederholung für …","erklaerung":"Eine richtige Testaufgabe (erster Versuch, ohne Tipp) bringt eine gelandete Etappe eine Wiederholungsstufe voran. Hier wählen, welche Tests das tun: Flugtest und Nachtragstest, Korrektur, Nachtest. Nichts gewählt: aus.","typ":"liste_auswahl","min":null,"max":null,"schritt":null,"einheit":"","standard":["blocktest"],"heutiger_wert":["blocktest"],"wirkung_ab":"sofort","wirkung_hinweis":"Gilt für neue Testantworten.","risiko":"mittel","risiko_grund":"mehr Testarten = mehr übersprungene Wiederholungen","optionen":[{"wert":"blocktest","text":"Flugtest und Nachtragstest"},{"wert":"korrektur","text":"Korrektur"},{"wert":"nachtest","text":"Nachtest"}],"bereich_geschaetzt":false},{"schluessel":"misch_jede","gruppe":"wiederholung","untergruppe":"Mischkarten","einstellbar":"ja","titel":"Mischkarte: beim Üben jede … Bordkarte","erklaerung":"Beim Üben ist jede so-vielte Bordkarte eine Mischkarte aus einer schon gelandeten Etappe (Klasse 7 und höher). Kleiner: mehr Mischkarten; größer: seltener.","typ":"zahl","min":2,"max":10,"schritt":1,"einheit":". Bordkarte","standard":4,"heutiger_wert":4,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"verändert nur den Mix der Übungskarten","bereich_geschaetzt":false},{"schluessel":"misch_jede_bis_kl6","gruppe":"wiederholung","untergruppe":"Mischkarten","einstellbar":"ja","titel":"Mischkarte bis Klasse 6: jede … Bordkarte","erklaerung":"Wie oben, aber für Kinder bis Klasse 6 (dort seltener, damit das Neue Vorrang hat).","typ":"zahl","min":2,"max":10,"schritt":1,"einheit":". Bordkarte","standard":6,"heutiger_wert":6,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"verändert nur den Mix der Übungskarten","bereich_geschaetzt":false},{"schluessel":"misch_ab_gelandet","gruppe":"wiederholung","untergruppe":"Mischkarten","einstellbar":"ja","titel":"Mischkarten erst ab … gelandeten Etappen im Flug","erklaerung":"Mischkarten erscheinen erst, wenn im aktuellen Flug so viele Etappen gelandet sind. 0: gleich von Anfang an. Höher: Mischkarten beginnen später.","typ":"zahl","min":0,"max":10,"schritt":1,"einheit":"Etappen","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"verändert nur, wann Mischkarten anfangen","bereich_geschaetzt":false},{"schluessel":"fehlerkarten_an","gruppe":"wiederholung","untergruppe":"Fehlerkarten","einstellbar":"ja","titel":"Fehler-Bordkarten bevorzugt wiederholen","erklaerung":"An: Aufgaben, die das Kind falsch hatte, kommen in der Wiederholung und als Mischkarte bevorzugt wieder – bis es sie selbst richtig löst. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher.","typ":"schalter3","min":0,"max":2,"schritt":1,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"verändert die Auswahl der Wiederholungs- und Mischkarten für alle Kinder","bereich_geschaetzt":false},{"schluessel":"fehlerkarten_max","gruppe":"wiederholung","untergruppe":"Fehlerkarten","einstellbar":"ja","titel":"Fehlerkarte: höchstens … Mal hintereinander bevorzugt","erklaerung":"So oft kommt eine Fehlerkarte bevorzugt zurück, solange das Kind sie nicht selbst löst; danach läuft die normale Auswahl. 0: nie bevorzugt. Höher: hartnäckigeres Nachfassen, aber auch Frust.","typ":"zahl","min":0,"max":6,"schritt":1,"einheit":"Mal","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"zu hohe Werte lassen dieselbe schwere Aufgabe immer wiederkehren","bereich_geschaetzt":true},{"schluessel":"wdh_sperre_lerntage","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Sperre für frisch beantwortete Aufgaben","erklaerung":"Eine Aufgabe, die in den letzten Lerntagen beantwortet wurde, kommt nicht wieder (heute 3 Lerntage).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"würde Wiederholung entwerten","bereich_geschaetzt":false},{"schluessel":"misch_jede_stau","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Stau-Takt: Mischkarte jede n-te Bordkarte","erklaerung":"Bei Wiederholungsstau kommt häufiger eine Mischkarte (heute jede 3.).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Stau-Abbau","bereich_geschaetzt":false},{"schluessel":"misch_stau_ab","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Stau-Takt: ab wie viel Überhang Stau gilt","erklaerung":"Ab welchem Überhang an fälligen Wiederholungen der Stau-Takt greift (heute 0).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":0,"heutiger_wert":0,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Stau-Abbau","bereich_geschaetzt":false},{"schluessel":"misch_ab_stau","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Stau-Takt: Mischkarten schon ab … gelandeten Etappen","erklaerung":"Bei Stau beginnen Mischkarten früher (heute 0).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":0,"heutiger_wert":0,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Stau-Abbau","bereich_geschaetzt":false},{"schluessel":"wdh_erlass_direkt","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Erlass nach direkter Landung","erklaerung":"Wie viele Wiederholungen nach direkter Landung und bestandener erster Wiederholung entfallen (heute 2).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":2,"heutiger_wert":2,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"Gelerntes würde zu früh nicht mehr wiederholt","bereich_geschaetzt":false},{"schluessel":"wdh_erlass_sauber","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Erlass nach sauberer Landung","erklaerung":"Wie viele Wiederholungen nach sauberer Landung entfallen (heute 1).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"Gelerntes würde zu früh nicht mehr wiederholt","bereich_geschaetzt":false},{"schluessel":"wdh_erlass_sterne","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Erlass: Sterne für erlassene Wiederholungen","erklaerung":"Ob für erlassene Wiederholungen die Wiederholungs-Sterne gutgeschrieben werden (heute an).","typ":"schalter","min":null,"max":null,"schritt":null,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Sternegerechtigkeit","bereich_geschaetzt":false},{"schluessel":"wdh_spruenge_max","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Erlass: Obergrenze übersprungener Wiederholungen","erklaerung":"Wie viele Wiederholungen je Landung insgesamt übersprungen werden dürfen (heute 2).","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":2,"heutiger_wert":2,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"Gelerntes würde zu früh nicht mehr wiederholt","bereich_geschaetzt":false},{"schluessel":"fehlerkarten_pause_lerntage","gruppe":"wiederholung","untergruppe":"Innere Regeln","einstellbar":"nein-innere-Regel","titel":"Fehlerkarten: Pause nach dem Fehler","erklaerung":"Lerntage Pause, bevor eine Fehlerkarte wiederkehrt (heute 2). Die Sperre für frisch beantwortete Aufgaben gilt zusätzlich.","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":2,"heutiger_wert":2,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Abruf aus dem Gedächtnis","bereich_geschaetzt":false},{"schluessel":"nachtest_abstaende_lerntage","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Nachtest: Abstand in Lerntagen","erklaerung":"Nach wie vielen Lerntagen ein Nachtest fällig wird: erster, zweiter, dritter Nachtest (danach gilt der letzte Abstand). Heute steht dort ein Wert (9999), der Nachtests praktisch abschaltet; üblich waren 10, 25 und 60.","typ":"zahlenliste","min":1,"max":365,"schritt":1,"einheit":"Lerntage","standard":[9999],"heutiger_wert":[9999],"wirkung_ab":"sofort","wirkung_hinweis":"Fälligkeit wird bei jedem Abruf neu gerechnet; schon abgeschlossene Flüge können sofort Nachtests fällig haben.","risiko":"hoch","risiko_grund":"von „praktisch aus“ auf 10/25/60 gestellt macht sehr viele Nachtests auf einmal fällig; der Aufgabenvorrat muss reichen","aus_wert":9999,"bereich_geschaetzt":true},{"schluessel":"nachtest_wiederholung_lerntage","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Nachtest wiederholen nach … Lerntagen","erklaerung":"War ein Nachtest nicht bestanden, kommt die nächste Runde nach so vielen Lerntagen (ab der Korrektur). Kürzer: schnelleres Nachhaken; länger: mehr Zeit zum Üben.","typ":"zahl","min":1,"max":14,"schritt":1,"einheit":"Lerntage","standard":3,"heutiger_wert":3,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"verschiebt Fälligkeiten bereits nicht bestandener Nachtests","bereich_geschaetzt":true},{"schluessel":"nachtest_min_aufgaben","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Nachtest: mindestens … Aufgaben je Flug","erklaerung":"Gesamtzahl der Nachtest-Aufgaben eines Flugs; sie wird auf die Pflicht-Etappen verteilt (aufgerundet, mindestens 1 je Etappe). Mehr: gründlicher, braucht mehr Aufgabenvorrat.","typ":"zahl","min":3,"max":10,"schritt":1,"einheit":"Aufgaben","standard":5,"heutiger_wert":5,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Die Anzahl wird beim Start einer Testsitzung festgelegt.","risiko":"mittel","risiko_grund":"mehr Aufgaben verbrauchen den Vorrat schneller („Vorrat erschöpft“)","bereich_geschaetzt":true},{"schluessel":"schwelle_gesichert","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Test bestanden ab … % richtig","erklaerung":"Ab diesem Anteil richtiger Antworten gilt eine Etappe nach dem Test als gesichert. Höher: strenger. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.)","typ":"anteil","min":0.5,"max":1.0,"schritt":0.05,"einheit":"%","standard":0.8,"heutiger_wert":0.8,"wirkung_ab":"unklar","wirkung_hinweis":"Die Auswertung steht nicht im Repo (Live-Datenbank).","risiko":"hoch","risiko_grund":"Schlüssel im Repo nicht gefunden, Auswirkung nicht belegt; entscheidet, ob Etappen gesichert gelten","bereich_geschaetzt":false},{"schluessel":"schwelle_rueckreise","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Rückreise, wenn Test unter … % richtig","erklaerung":"Liegt das Testergebnis unter diesem Anteil, muss das Kind zurück in die Übung („Rückreise“). Höher: öfter zurück. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.)","typ":"anteil","min":0.1,"max":0.95,"schritt":0.05,"einheit":"%","standard":0.6,"heutiger_wert":0.6,"wirkung_ab":"unklar","wirkung_hinweis":"Die Auswertung steht nicht im Repo (Live-Datenbank).","risiko":"hoch","risiko_grund":"Schlüssel im Repo nicht gefunden; schickt Kinder zurück in die Übung","bereich_geschaetzt":false},{"schluessel":"verstehen_test_an","gruppe":"tests","untergruppe":null,"einstellbar":"ja","titel":"Tests mit Verstehens-Aufgaben","erklaerung":"An: In Verstehens-Etappen zieht der Test die Verstehens-Aufgabe, und die Korrektur kommt in gleicher Art. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher.","typ":"schalter3","min":0,"max":2,"schritt":1,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Gilt für Testsitzungen, die ab jetzt gestartet werden.","risiko":"mittel","risiko_grund":"ändert, welche Aufgaben im Flugtest kommen","bereich_geschaetzt":false},{"schluessel":"regel_version","gruppe":"tests","untergruppe":null,"einstellbar":"nein-technisch","titel":"Regel-Version der Testsitzung","erklaerung":"Versionsnummer, die jede neue Testsitzung zur Nachvollziehbarkeit mitschreibt.","typ":"zahl","min":null,"max":null,"schritt":null,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Protokoll","bereich_geschaetzt":false},{"schluessel":"nachtest_folgerunden","gruppe":"tests","untergruppe":null,"einstellbar":"nein-technisch","titel":"Nachtest: Abstand der Folgerunden","erklaerung":"Textwert „letzter_abstand“; im Code gilt für weitere Runden schon fest der letzte Abstand der Liste.","typ":"text","min":null,"max":null,"schritt":null,"einheit":"","standard":"letzter_abstand","heutiger_wert":"letzter_abstand","wirkung_ab":"unklar","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"kein bekannter Effekt","bereich_geschaetzt":false},{"schluessel":"sterne_uebung_richtig","gruppe":"sterne","untergruppe":"Üben und Wiederholen","einstellbar":"ja","titel":"Übung richtig (erster Versuch, ohne Tipp)","erklaerung":"Sterne für eine selbst richtig gelöste Übungsaufgabe. Höher: das Kind sammelt schneller.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":10,"heutiger_wert":10,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_uebung_mit_hilfe","gruppe":"sterne","untergruppe":"Üben und Wiederholen","einstellbar":"ja","titel":"Übung richtig mit Tipp oder im 2. Versuch","erklaerung":"Sterne, wenn die Übung erst im zweiten Versuch oder mit Tipp richtig war.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":5,"heutiger_wert":5,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_wdh_richtig","gruppe":"sterne","untergruppe":"Üben und Wiederholen","einstellbar":"ja","titel":"Wiederholung bestanden","erklaerung":"Sterne je bestandener Wiederholung.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":10,"heutiger_wert":10,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_test_richtig","gruppe":"sterne","untergruppe":"Tests und Knobeln","einstellbar":"ja","titel":"Testaufgabe richtig","erklaerung":"Sterne je richtiger Testaufgabe.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":20,"heutiger_wert":20,"wirkung_ab":"unklar","wirkung_hinweis":"Bereits gebuchte Sterne bleiben. Die Stelle, die den Wert liest, steht nicht im Repo.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_bonus_richtig","gruppe":"sterne","untergruppe":"Tests und Knobeln","einstellbar":"ja","titel":"Knobel-Aufgabe richtig","erklaerung":"Sterne für eine Knobel-Bordkarte, die im ersten Versuch richtig war (je Aufgabe einmal).","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":30,"heutiger_wert":30,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_landung_ohne_fehler","gruppe":"sterne","untergruppe":"Landung einer Etappe","einstellbar":"ja","titel":"Landung ohne Fehler","erklaerung":"Landungs-Bonus ohne Fehler.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":80,"heutiger_wert":80,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_landung_wenig_fehler","gruppe":"sterne","untergruppe":"Landung einer Etappe","einstellbar":"ja","titel":"Landung mit wenigen Fehlern","erklaerung":"Landungs-Bonus mit 1 bis „wenig Fehler“-Grenze Fehlern.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":40,"heutiger_wert":40,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_landung_sonst","gruppe":"sterne","untergruppe":"Landung einer Etappe","einstellbar":"ja","titel":"Landung sonst","erklaerung":"Landungs-Bonus bei mehr Fehlern.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":10,"heutiger_wert":10,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_etappe_abgelegt","gruppe":"sterne","untergruppe":"Ablegen und Abschließen","einstellbar":"ja","titel":"Etappe abgelegt","erklaerung":"Sterne, wenn eine Etappe nach den Wiederholungen abgelegt wird.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":30,"heutiger_wert":30,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_flug_abgelegt","gruppe":"sterne","untergruppe":"Ablegen und Abschließen","einstellbar":"ja","titel":"Flug abgelegt","erklaerung":"Sterne, wenn alle Etappen eines Flugs abgelegt sind.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":100,"heutiger_wert":100,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_ort_geschafft","gruppe":"sterne","untergruppe":"Ablegen und Abschließen","einstellbar":"ja","titel":"Ort geschafft","erklaerung":"Sterne, wenn der letzte Flug eines Orts geschafft ist (einmal je Ort).","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":100,"heutiger_wert":100,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_expedition_geschafft","gruppe":"sterne","untergruppe":"Expedition","einstellbar":"ja","titel":"Expedition geschafft","erklaerung":"Sterne, wenn alle Teile einer Expedition erledigt sind.","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":150,"heutiger_wert":150,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"sterne_expedition_fehlerfrei","gruppe":"sterne","untergruppe":"Expedition","einstellbar":"ja","titel":"Expedition fehlerfrei","erklaerung":"Sterne, wenn jeder Teil im ersten Versuch ohne Tipp richtig war (statt „geschafft“).","typ":"zahl","min":0,"max":500,"schritt":5,"einheit":"Sterne","standard":200,"heutiger_wert":200,"wirkung_ab":"nur neue Fälle","wirkung_hinweis":"Bereits gebuchte Sterne bleiben.","risiko":"niedrig","risiko_grund":"ändert nur künftig vergebene Sterne","bereich_geschaetzt":false},{"schluessel":"advent_aktiv","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Adventskalender","erklaerung":"Aus: der Kalender ist nicht aktiv und bucht nichts. An: alle Kinder sehen ihn. „Nur Testkind“ zum Ausprobieren.","typ":"schalter3","min":0,"max":2,"schritt":1,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"sofort","wirkung_hinweis":"Der Kalender liest die Einstellung bei jedem Aufruf.","risiko":"mittel","risiko_grund":"Abschalten verbirgt den Kalender; geöffnete Türchen und Gutscheine gehen dabei nicht verloren, sind aber nicht sichtbar","bereich_geschaetzt":false},{"schluessel":"advent_start","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Erstes Türchen ab","erklaerung":"Ab diesem Tag (Ortszeit des Kindes) ist Türchen 1 fällig, Türchen n ab Start + n − 1. Später: alles verschiebt sich.","typ":"datum","min":"2026-11-01","max":"2026-12-31","schritt":1,"einheit":"Tag","standard":"2026-12-01","heutiger_wert":"2026-12-01","wirkung_ab":"sofort","wirkung_hinweis":"Verschiebt die Fälligkeit aller Türchen; was mit schon geöffneten Türchen passiert, ist nicht geprüft.","risiko":"mittel","risiko_grund":"verschiebt die Fälligkeit aller Türchen","bereich_geschaetzt":true},{"schluessel":"advent_nachholen_bis","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Türchen nachholen bis (einschließlich)","erklaerung":"Bis zu diesem Tag gehen Türchen auf oder können nachgeholt werden; danach verfallen geschlossene. Früher: das Kind hat weniger Zeit zum Nachholen.","typ":"datum","min":"2026-12-24","max":"2027-02-28","schritt":1,"einheit":"Tag","standard":"2027-01-06","heutiger_wert":"2027-01-06","wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"hoch","risiko_grund":"Ein früheres Datum lässt geschlossene Türchen verfallen – das ist nicht umkehrbar","bereich_geschaetzt":true},{"schluessel":"advent_sichtbar_bis","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Kalender sichtbar bis (einschließlich)","erklaerung":"Bis zu diesem Tag ist der Kalender zu sehen; danach nur noch „Meine Gutscheine“, solange einer offen ist.","typ":"datum","min":"2026-12-24","max":"2027-03-31","schritt":1,"einheit":"Tag","standard":"2027-01-06","heutiger_wert":"2027-01-06","wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"ändert nur, wie lange der Kalender zu sehen ist","bereich_geschaetzt":true},{"schluessel":"advent_max_pro_tag","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Türchen je Kind und Tag: höchstens …","erklaerung":"So viele Türchen kann ein Kind an einem Tag öffnen (je Türchen eine eigene Etappe). Höher: Nachholen geht schneller, mehr Lernlast an einem Tag.","typ":"zahl","min":1,"max":5,"schritt":1,"einheit":"Türchen","standard":2,"heutiger_wert":2,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"niedrig","risiko_grund":"begrenzt nur die Tageslast","bereich_geschaetzt":false},{"schluessel":"advent_tausch","gruppe":"advent","untergruppe":null,"einstellbar":"ja","titel":"Tauschkarte","erklaerung":"An: Ein Kind kann Gutscheine mit dem Geschwister tauschen, ohne dessen Zustimmung. Aus: kein Tausch.","typ":"schalter","min":0,"max":1,"schritt":1,"einheit":"","standard":1,"heutiger_wert":1,"wirkung_ab":"sofort","wirkung_hinweis":"","risiko":"mittel","risiko_grund":"Tausch ohne Zustimmung des Geschwisters; schon getauschte Gutscheine bleiben getauscht","bereich_geschaetzt":false}]}</script>
+<script>
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const K = JSON.parse($('#katalog').textContent);
+const GRUPPEN = K.gruppen;
+const ALLE = K.regeln;
+const REG = ALLE.filter((r) => r.einstellbar === 'ja');
+const BY = Object.fromEntries(ALLE.map((r) => [r.schluessel, r]));
+const N_INNEN = ALLE.filter((r) => r.einstellbar !== 'ja').length;
+const P = new URLSearchParams(location.search);
+const HEUTE = '3.12.2026';
+const norm = (v, r) => (r.typ === 'schalter' ? (v === true ? 1 : v === false ? 0 : v) : v);
+const kopie = (v) => JSON.parse(JSON.stringify(v === undefined ? null : v));
+const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const ISO = (d) => d.toISOString().slice(0, 10);
+const addTage = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return ISO(d); };
+const fmtD = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}.${+m}.${y}`; };
+const runde = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+
+/* ---- Zustand ---- */
+const S = { saved: {}, draft: {}, st: {}, msg: {}, zuletzt: {}, offen: new Set(['besprechen']), q: '', nurG: false, nurO: false, sim: 'ok', verlauf: [], dlg: null, zaehler: 0, vorher: {} };
+REG.forEach((r) => { const v = r.heutiger_wert === null || r.heutiger_wert === undefined ? (r.typ === 'zahl_oder_aus' ? null : r.standard) : norm(r.heutiger_wert, r); S.saved[r.schluessel] = kopie(v); S.draft[r.schluessel] = kopie(v); S.st[r.schluessel] = 'sauber'; });
+// Beispiel-Verlauf (aus der Geschichte der Regeln im Repo; Uhrzeiten erfunden)
+S.verlauf = [
+  { t: '3.12.2026', uhr: '19:40', k: 'cockpit_lerntage', alt: 10, neu: 20, ab: 'sofort' },
+  { t: '23.11.2026', uhr: '04:20', k: 'wdh_runde_teiler', alt: 5, neu: 1, ab: 'nächster Lerntag' },
+  { t: '23.11.2026', uhr: '09:05', k: 'sterne_expedition_geschafft', alt: 50, neu: 150, ab: 'nur neue Fälle' }
+];
+S.verlauf.forEach((v) => { if (!S.zuletzt[v.k]) S.zuletzt[v.k] = v; });
+
+/* ---- Formatierung ---- */
+const S3 = ['aus', 'an', 'nur Testkind'];
+function fmt(r, v) {
+  switch (r.typ) {
+    case 'zahl': return `${v}${r.einheit ? (r.einheit.startsWith('.') ? r.einheit : ' ' + r.einheit) : ''}`;
+    case 'zahl_oder_aus': return v === null ? 'keine Grenze' : `${v} ${r.einheit}`;
+    case 'anteil': return `${Math.round(v * 100)} %`;
+    case 'schalter': return v ? 'an' : 'aus';
+    case 'schalter3': return S3[v];
+    case 'datum': return fmtD(v);
+    case 'zahlenliste': return v[0] >= r.aus_wert ? 'Nachtests aus' : v.join(' / ') + ' Lerntage';
+    case 'liste_auswahl': return v.length ? v.map((x) => r.optionen.find((o) => o.wert === x).text).join(', ') : 'nichts gewählt (aus)';
+  }
+  return String(v);
+}
+const geaendert = (r) => !gleich(S.saved[r.schluessel], r.standard === undefined ? null : norm(r.standard, r)) || !!S.zuletzt[r.schluessel];
+const abwStd = (r, v) => !gleich(v, norm(r.standard, r));
+const dirty = (r) => !gleich(S.draft[r.schluessel], S.saved[r.schluessel]);
+
+/* ---- Grenzen und Abhängigkeiten (gegen den GESPEICHERTEN Stand der anderen Regeln) ---- */
+const DEP = {
+  wdh_runde_max: { lo: ['wdh_runde_max_bis_kl6', 0] },
+  wdh_runde_max_bis_kl6: { hi: ['wdh_runde_max', 0], lo: ['wdh_runde_min', 0] },
+  wdh_runde_min: { hi: ['wdh_runde_max_bis_kl6', 0] },
+  cockpit_nachpruefung_anzahl: { lo: ['cockpit_nachpruefung_richtig', 0] },
+  cockpit_nachpruefung_richtig: { hi: ['cockpit_nachpruefung_anzahl', 0] },
+  schwelle_gesichert: { lo: ['schwelle_rueckreise', 0.05] },
+  schwelle_rueckreise: { hi: ['schwelle_gesichert', -0.05] },
+  advent_start: { hi: ['advent_nachholen_bis', 0] },
+  advent_nachholen_bis: { lo: ['advent_start', 0], hi: ['advent_sichtbar_bis', 0], max60: 'advent_start' },
+  advent_sichtbar_bis: { lo: ['advent_nachholen_bis', 0] }
+};
+function grenzen(r) {
+  let lo = r.min, hi = r.max, grund = [];
+  const d = DEP[r.schluessel];
+  const add = (iso, n) => (r.typ === 'datum' ? addTage(iso, n) : runde(iso + n));
+  if (d && d.lo) { const w = add(S.saved[d.lo[0]], d.lo[1]); if (w > lo) { lo = w; grund.push(`mindestens ${fmt(BY[d.lo[0]], w)} (wegen „${BY[d.lo[0]].titel}“)`); } }
+  if (d && d.hi) { const w = add(S.saved[d.hi[0]], d.hi[1]); if (w < hi) { hi = w; grund.push(`höchstens ${fmt(BY[d.hi[0]], w)} (wegen „${BY[d.hi[0]].titel}“)`); } }
+  if (d && d.max60) { const w = addTage(S.saved[d.max60], 60); if (w < hi) { hi = w; grund.push(`höchstens ${fmtD(w)} (60 Tage nach dem Start)`); } }
+  return { lo, hi, grund };
+}
+function pruefe(r) {
+  const v = S.draft[r.schluessel], g = grenzen(r);
+  switch (r.typ) {
+    case 'zahl': case 'anteil':
+      if (typeof v !== 'number' || Number.isNaN(v)) return 'Bitte eine Zahl eingeben.';
+      if (v < g.lo || v > g.hi) return `Erlaubt ${fmt(r, g.lo)} bis ${fmt(r, g.hi)}.`;
+      return '';
+    case 'zahl_oder_aus':
+      if (v === null) return '';
+      if (typeof v !== 'number' || v < g.lo || v > g.hi) return `Erlaubt ${g.lo} bis ${g.hi} ${r.einheit}.`;
+      return '';
+    case 'datum':
+      if (!v) return 'Bitte ein Datum wählen.';
+      if (v < g.lo || v > g.hi) return `Erlaubt ${fmtD(g.lo)} bis ${fmtD(g.hi)}.`;
+      return '';
+    case 'zahlenliste':
+      if (v[0] >= r.aus_wert) return '';
+      for (let i = 0; i < v.length; i++) { if (typeof v[i] !== 'number' || v[i] < r.min || v[i] > r.max) return `Jeder Abstand: ${r.min} bis ${r.max} Lerntage.`; if (i && v[i] < v[i - 1]) return 'Jeder Abstand muss mindestens so groß sein wie der vorige.'; }
+      return '';
+  }
+  return '';
+}
+function weich(r) {
+  const v = S.draft[r.schluessel], w = (k) => S.draft[k];
+  const T = { sterne_uebung_mit_hilfe: () => v > w('sterne_uebung_richtig') && 'Mit Tipp bringt mehr Sterne als ohne – ist das gewollt?',
+    sterne_uebung_richtig: () => w('sterne_uebung_mit_hilfe') > v && 'Mit Tipp bringt mehr Sterne als ohne – ist das gewollt?',
+    sterne_landung_ohne_fehler: () => v < w('sterne_landung_wenig_fehler') && 'Ohne Fehler bringt weniger als mit wenigen Fehlern – ist das gewollt?',
+    sterne_landung_wenig_fehler: () => (v > w('sterne_landung_ohne_fehler') && 'Wenige Fehler bringen mehr als keine – ist das gewollt?') || (v < w('sterne_landung_sonst') && 'Wenige Fehler bringen weniger als viele – ist das gewollt?'),
+    sterne_landung_sonst: () => v > w('sterne_landung_wenig_fehler') && 'Viele Fehler bringen mehr als wenige – ist das gewollt?',
+    sterne_expedition_geschafft: () => v > w('sterne_expedition_fehlerfrei') && 'Fehlerfrei bringt weniger als „geschafft“ – ist das gewollt?',
+    sterne_expedition_fehlerfrei: () => v < w('sterne_expedition_geschafft') && 'Fehlerfrei bringt weniger als „geschafft“ – ist das gewollt?' };
+  return T[r.schluessel] ? T[r.schluessel]() || '' : '';
+}
+
+/* ---- Bedienelemente ---- */
+function ctlZahl(r, v, g, id) {
+  const sch = r.schritt, kl = r.typ === 'anteil';
+  const anz = kl ? Math.round(v * 100) : v, lo = kl ? Math.round(g.lo * 100) : g.lo, hi = kl ? Math.round(g.hi * 100) : g.hi, st = kl ? Math.round(sch * 100) : sch;
+  const einh = kl ? '%' : r.einheit;
+  const punkt = einh.startsWith('.');
+  return `<span class="st${r.max >= 100 || kl ? ' breit' : ''}" role="group" aria-label="${esc(r.titel)}"><button type="button" data-a="minus" data-k="${r.schluessel}" aria-label="${esc(r.titel)}: weniger" ${(typeof v !== 'number' || v <= g.lo + 1e-9) ? 'disabled' : ''}>−</button><input type="number" inputmode="numeric" data-a="eingabe" data-k="${r.schluessel}" id="${id}" value="${Number.isNaN(anz) ? '' : anz}" min="${lo}" max="${hi}" step="${st}" aria-label="${esc(r.titel)}"><button type="button" data-a="plus" data-k="${r.schluessel}" aria-label="${esc(r.titel)}: mehr" ${(typeof v !== 'number' || v >= g.hi - 1e-9) ? 'disabled' : ''}>+</button></span>${einh ? `<span class="einh">${esc(einh)}</span>` : ''}`;
+}
+function control(r) {
+  const k = r.schluessel, v = S.draft[k], g = grenzen(r), sperre = S.st[k] === 'speichert' ? 'disabled' : '', id = 'c-' + k;
+  switch (r.typ) {
+    case 'zahl': case 'anteil': return ctlZahl(r, v, g, id);
+    case 'schalter': return `<button type="button" class="sw" role="switch" aria-checked="${!!v}" aria-label="${esc(r.titel)}" data-a="sw" data-k="${k}" ${sperre}><span class="k" aria-hidden="true"></span>${v ? 'an' : 'aus'}</button>`;
+    case 'schalter3': return `<span class="seg" role="radiogroup" aria-label="${esc(r.titel)}">${S3.map((t, i) => `<button type="button" role="radio" aria-checked="${v === i}" data-a="s3" data-k="${k}" data-v="${i}" ${sperre}>${t}</button>`).join('')}</span>`;
+    case 'datum': return `<input class="dt" type="date" id="${id}" data-a="datum" data-k="${k}" value="${v}" min="${g.lo}" max="${g.hi}" aria-label="${esc(r.titel)}" ${sperre}>`;
+    case 'zahl_oder_aus': return `<span class="liste"><button type="button" class="sw" role="switch" aria-checked="${v !== null}" aria-label="Zeitgrenze für ${esc(r.titel)}" data-a="grenze" data-k="${k}" ${sperre}><span class="k" aria-hidden="true"></span>${v !== null ? 'Grenze an' : 'keine Grenze'}</button>${v !== null ? `<span class="zl">${ctlZahl(r, v, g, id)}</span>` : ''}</span>`;
+    case 'liste_auswahl': return `<span class="liste">${r.optionen.map((o) => `<button type="button" class="opt" role="checkbox" aria-checked="${v.includes(o.wert)}" data-a="opt" data-k="${k}" data-v="${o.wert}" ${sperre}><span class="kasten" aria-hidden="true">✓</span>${esc(o.text)}</button>`).join('')}</span>`;
+    case 'zahlenliste': {
+      const aus = v[0] >= r.aus_wert;
+      let h = `<span class="liste"><button type="button" class="sw" role="switch" aria-checked="${!aus}" aria-label="${esc(r.titel)}: Nachtests an oder aus" data-a="nt" data-k="${k}" ${sperre}><span class="k" aria-hidden="true"></span>${aus ? 'Nachtests aus' : 'Nachtests an'}</button>`;
+      if (!aus) v.forEach((x, i) => { const lo = i ? v[i - 1] : r.min, hi = i < v.length - 1 ? v[i + 1] : r.max; h += `<span class="zl"><span>${i + 1}. Nachtest nach</span><span class="st breit" role="group" aria-label="${i + 1}. Nachtest nach"><button type="button" data-a="lminus" data-k="${k}" data-i="${i}" aria-label="${i + 1}. Nachtest: weniger" ${x <= lo ? 'disabled' : ''}>−</button><input type="number" inputmode="numeric" data-a="leingabe" data-k="${k}" data-i="${i}" value="${x}" min="${lo}" max="${hi}" step="1" aria-label="${i + 1}. Nachtest nach Lerntagen"><button type="button" data-a="lplus" data-k="${k}" data-i="${i}" aria-label="${i + 1}. Nachtest: mehr" ${x >= hi ? 'disabled' : ''}>+</button></span><span class="einh">Lerntage</span></span>`; });
+      return h + '</span>';
+    }
+  }
+  return '';
+}
+function rmeta(r) {
+  const k = r.schluessel, v = S.draft[k], sv = S.saved[k], z = S.zuletzt[k], st = S.st[k], g = grenzen(r);
+  let h = '', fe = pruefe(r);
+  if (r.status === 'in_vorbereitung') return `<p class="warn">Noch nicht eingespielt: Der Schalter wird erst mit dem nächsten Server-Paket angelegt. Standard laut Plan: ${fmt(r, norm(r.standard, r))}.</p>`;
+  const abw = abwStd(r, v);
+  h += `<p class="std"><span>Standard: <b>${esc(fmt(r, norm(r.standard, r)))}</b></span>${abw ? `<button type="button" class="link" data-a="std" data-k="${k}" aria-label="${esc(r.titel)} auf Standard zurücksetzen">Zurücksetzen</button>` : '<span>· steht auf Standard</span>'}</p>`;
+  if (z) h += `<p>Geändert am ${esc(z.t)}${z.uhr ? ', ' + z.uhr + ' Uhr' : ''} (von ${esc(fmt(r, z.alt))}).</p>`;
+  if (r.typ === 'zahl' || r.typ === 'anteil') h += `<p>Erlaubt: ${esc(fmt(r, r.min))} bis ${esc(fmt(r, r.max))}${r.bereich_geschaetzt ? ' (Vorschlag, noch nicht bestätigt)' : ''}.</p>`;
+  else if (r.bereich_geschaetzt) h += '<p>Bereich ist ein Vorschlag, noch nicht bestätigt.</p>';
+  if (g.grund.length) h += `<p class="dep">Derzeit ${esc(g.grund.join(' und '))}. Soll der Wert weiter, ändern Sie zuerst die andere Einstellung.</p>`;
+  h += `<p>Wirkt ab: ${esc(r.wirkung_ab)}${r.wirkung_hinweis ? '. ' + esc(r.wirkung_hinweis) : ''}</p>`;
+  if (r.risiko !== 'niedrig') h += `<p class="${r.risiko === 'hoch' ? 'warn' : ''}">Risiko ${r.risiko}: ${esc(r.risiko_grund)}${r.risiko === 'hoch' ? '. Vor dem Speichern kommt eine Rückfrage.' : '.'}</p>`;
+  const w = weich(r); if (w) h += `<p class="warn">Hinweis: ${esc(w)}</p>`;
+  if (fe && dirty(r)) h += `<p class="fehler" role="alert">${esc(fe)}</p>`;
+  if (st === 'ok') h += `<p class="ok-t" style="color:var(--ok);font-weight:700">✓ Gespeichert um ${esc(S.msg[k] || '')} Uhr. Der Server hat den Wert bestätigt.</p>`;
+  return h;
+}
+function aktionen(r) {
+  const k = r.schluessel, st = S.st[k], fe = pruefe(r);
+  if (r.status === 'in_vorbereitung') return '';
+  if (st === 'speichert') return `<div class="aktion"><button type="button" class="btn prim" disabled>Speichert …</button><span class="einh" role="status">Bitte warten, Antwort vom Server steht aus.</span></div>`;
+  if (st === 'ungewiss') return `<div class="aktion" role="group" aria-label="Ausgang ungewiss"><p style="margin:0;flex:1 1 100%;color:var(--warn);font-weight:700">Ausgang ungewiss: Keine Antwort vom Server. Der neue Wert ist vielleicht schon gespeichert.</p><button type="button" class="btn prim" data-a="pruefen" data-k="${k}">Stand prüfen</button><button type="button" class="btn" data-a="nochmal" data-k="${k}">Nochmal senden</button><button type="button" class="btn grau" data-a="verwerfen" data-k="${k}">Verwerfen</button></div><p class="einh" style="margin:0">„Nochmal senden“ trägt dieselbe Anfrage-Nummer und kann nichts doppelt ändern (Annahme: wie beim Cockpit).</p>`;
+  if (st === 'abgelehnt') return `<div class="aktion"><p style="margin:0;flex:1 1 100%;color:var(--err);font-weight:700">Nicht gespeichert: ${esc(S.msg[k] || 'Der Server hat den Wert abgelehnt.')}</p><button type="button" class="btn grau" data-a="verwerfen" data-k="${k}">Auf gespeicherten Wert zurück</button></div>`;
+  if (dirty(r)) return `<div class="aktion"><button type="button" class="btn prim" data-a="speichern" data-k="${k}" ${fe ? 'disabled' : ''}>Speichern</button><button type="button" class="btn grau" data-a="verwerfen" data-k="${k}">Verwerfen</button><span class="marke info">nicht gespeichert</span></div>`;
+  return '';
+}
+function rowHTML(r) {
+  const k = r.schluessel, st = S.st[k];
+  const klasse = r.status === 'in_vorbereitung' ? 'vorb' : st === 'ok' ? 'ok' : st === 'ungewiss' ? 'ungewiss' : st === 'abgelehnt' ? 'abgelehnt' : dirty(r) ? 'dirty' : '';
+  const marken = (r.risiko === 'hoch' ? '<span class="marke err">Risiko hoch</span>' : r.risiko === 'mittel' ? '<span class="marke warn">Risiko mittel</span>' : '') + (r.status === 'in_vorbereitung' ? '<span class="marke grau">in Vorbereitung</span>' : '');
+  const bed = r.status === 'in_vorbereitung' ? `<div class="bed"><button type="button" class="sw" role="switch" aria-checked="false" aria-disabled="true" disabled aria-label="${esc(r.titel)} (noch nicht verfügbar)"><span class="k" aria-hidden="true"></span>noch nicht da</button></div>` : `<div class="bed" id="b-${k}">${control(r)}</div>`;
+  return `<article class="reg ${klasse}" id="r-${k}" data-k="${k}"><div class="kopf"><h3>${esc(r.titel)}</h3>${marken}</div><p class="erkl">${esc(r.erklaerung)}</p>${bed}<div class="rmeta" id="m-${k}">${rmeta(r)}</div><div id="a-${k}">${aktionen(r)}</div></article>`;
+}
+
+/* ---- Sichtbarkeit ---- */
+const suchtext = (r) => (r.titel + ' ' + r.erklaerung + ' ' + (r.untergruppe || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function passt(r) {
+  if (S.nurG && !geaendert(r)) return false;
+  if (S.nurO && !(dirty(r) || ['ungewiss', 'abgelehnt', 'speichert'].includes(S.st[r.schluessel]))) return false;
+  if (S.q) { const q = S.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); return q.split(/\s+/).filter(Boolean).every((w) => suchtext(r).includes(w)); }
+  return true;
+}
+const filterAktiv = () => S.q || S.nurG || S.nurO;
+function gruppeHTML(gid) {
+  const alle = REG.filter((r) => r.gruppe === gid), sicht = alle.filter(passt);
+  if (!sicht.length) return '';
+  const offen = filterAktiv() || S.offen.has(gid);
+  const nG = alle.filter(geaendert).length, nO = alle.filter((r) => dirty(r) || ['ungewiss', 'abgelehnt', 'speichert'].includes(S.st[r.schluessel])).length;
+  let body = '';
+  if (offen) {
+    let ug = null;
+    sicht.forEach((r) => { if (r.untergruppe && r.untergruppe !== ug) { ug = r.untergruppe; body += `<p class="ug">${esc(ug)}</p>`; } body += rowHTML(r); });
+  }
+  return `<section class="gruppe" id="g-${gid}"><h2 style="margin:0"><button type="button" class="gk" data-a="gruppe" data-g="${gid}" aria-expanded="${offen}" aria-controls="gb-${gid}"><span class="pf" aria-hidden="true">▶</span><span class="tt"><b>${esc(GRUPPEN[gid])}</b><span>${filterAktiv() ? sicht.length + ' von ' + alle.length : alle.length} Einstellungen</span></span><span class="marken">${nG ? `<span class="marke info">${nG} geändert</span>` : ''}${nO ? `<span class="marke warn">${nO} nicht gespeichert</span>` : ''}</span></button></h2><div class="gb" id="gb-${gid}" ${offen ? '' : 'hidden'}>${body}</div></section>`;
+}
+function zeichne(fokus) {
+  const el = $('#gruppen');
+  const html = Object.keys(GRUPPEN).map(gruppeHTML).join('');
+  el.innerHTML = html || `<div class="leer"><p style="margin:0 0 8px">Keine Einstellung gefunden.</p><button type="button" class="btn" data-a="alleswieder">Filter zurücksetzen</button></div>`;
+  kopfzeile();
+  verlaufZeichnen();
+  if (fokus) { const e = $(fokus); if (e) e.focus(); }
+}
+function kopfzeile() {
+  const nG = REG.filter(geaendert).length, nO = REG.filter((r) => dirty(r) || ['ungewiss', 'abgelehnt', 'speichert'].includes(S.st[r.schluessel])).length;
+  $('#n-g').textContent = nG; $('#n-o').textContent = nO;
+  $('#f-g').setAttribute('aria-pressed', S.nurG); $('#f-o').setAttribute('aria-pressed', S.nurO);
+  const sicht = REG.filter(passt).length;
+  $('#status').textContent = `${filterAktiv() ? sicht + ' von ' + REG.length : REG.length} Einstellungen${nG ? ' · ' + nG + ' geändert' : ''}${nO ? ' · ' + nO + ' nicht gespeichert' : ''}`;
+  $('#n-innen').textContent = N_INNEN;
+}
+function zeileNeu(k, fokus) {
+  const r = BY[k], alt = $('#r-' + k); if (!alt) { zeichne(); return; }
+  const t = document.createElement('div'); t.innerHTML = rowHTML(r); alt.replaceWith(t.firstElementChild);
+  const g = $('#g-' + r.gruppe); if (g) { const sicht = REG.filter((x) => x.gruppe === r.gruppe).filter(passt); }
+  kopfzeileKurz(r.gruppe); if (fokus) { const e = $(fokus); if (e) e.focus(); }
+}
+function kopfzeileKurz(gid) { const neu = document.createElement('div'); neu.innerHTML = gruppeHTML(gid); const alt = $('#g-' + gid); if (!alt || !neu.firstElementChild) { kopfzeile(); return; } const m = $('.marken', neu.firstElementChild); $('.marken', alt).innerHTML = m.innerHTML; kopfzeile(); }
+function verlaufZeichnen() {
+  $('#verlauf').innerHTML = S.verlauf.map((v) => { const r = BY[v.k]; return `<li><span class="wann">${esc(v.t)}, ${esc(v.uhr)} Uhr · wirkt ab: ${esc(v.ab)}</span><span class="was">${esc(r.titel)}</span><span class="wert">${esc(fmt(r, v.alt))} → ${esc(fmt(r, v.neu))}</span></li>`; }).join('') || '<li>Noch keine Änderungen.</li>';
+}
+
+/* ---- Ändern ---- */
+function setze(k, v, fokus) {
+  const r = BY[k]; S.draft[k] = v; if (['ok', 'abgelehnt'].includes(S.st[k])) { S.st[k] = 'sauber'; } zeileNeu(k, fokus);
+}
+function schritt(k, richtung) {
+  const r = BY[k], g = grenzen(r), v = S.draft[k];
+  let n = runde(v + richtung * r.schritt); n = Math.min(Math.max(n, g.lo), g.hi); return n;
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3600); }
+const uhr = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+function speichern(k) {
+  const r = BY[k]; if (pruefe(r)) return;
+  if (r.risiko === 'hoch') { dialog(k); return; }
+  senden(k);
+}
+function senden(k) {
+  const r = BY[k]; S.st[k] = 'speichert'; S.zaehler++; zeileNeu(k);
+  $('#status').textContent = `Speichert „${r.titel}“ …`;
+  setTimeout(() => {
+    if (S.sim === 'ok') uebernehmen(k);
+    else if (S.sim === 'ungewiss') { S.st[k] = 'ungewiss'; zeileNeu(k, `#r-${k} [data-a="pruefen"]`); $('#status').textContent = `„${r.titel}“: Ausgang ungewiss.`; }
+    else { S.st[k] = 'abgelehnt'; S.msg[k] = `Der Server hat „${fmt(r, S.draft[k])}“ abgelehnt (Prüfung auf dem Server: Bereich oder Abhängigkeit).`; zeileNeu(k, `#r-${k} [data-a="verwerfen"]`); $('#status').textContent = `„${r.titel}“ wurde nicht gespeichert.`; }
+  }, 700);
+}
+function uebernehmen(k) {
+  const r = BY[k], alt = S.saved[k], neu = kopie(S.draft[k]);
+  const eintrag = { t: HEUTE, uhr: uhr(), k, alt: kopie(alt), neu, ab: r.wirkung_ab };
+  S.verlauf.unshift(eintrag); S.zuletzt[k] = eintrag; S.saved[k] = neu; S.st[k] = 'ok'; S.msg[k] = eintrag.uhr;
+  REG.forEach((x) => { if (x.schluessel !== k && DEP[x.schluessel] && Object.values(DEP[x.schluessel]).some((d) => Array.isArray(d) && d[0] === k)) zeileNeu(x.schluessel); });
+  zeileNeu(k, `#r-${k} [data-a="speichern"], #r-${k} input, #r-${k} button`); verlaufZeichnen();
+  toast(`Gespeichert: ${r.titel} – ${fmt(r, neu)}`);
+  $('#status').textContent = `Gespeichert: ${r.titel}.`;
+}
+function dialog(k) {
+  const r = BY[k]; S.dlg = { k, zurueck: document.activeElement };
+  $('#dlg').innerHTML = `<h2 id="dlg-t">Wirklich speichern?</h2><p id="dlg-d"><b>${esc(r.titel)}</b></p><p class="vw">${esc(fmt(r, S.saved[k]))} → ${esc(fmt(r, S.draft[k]))}</p><p class="risiko">Risiko hoch: ${esc(r.risiko_grund)}.</p><p>Wirkt ab: ${esc(r.wirkung_ab)}${r.wirkung_hinweis ? '. ' + esc(r.wirkung_hinweis) : ''}. Die Änderung gilt für alle Kinder.</p><div class="aktion"><button type="button" class="btn grau" data-a="dlg-nein">Abbrechen</button><button type="button" class="btn gefahr" data-a="dlg-ja">Ja, speichern</button></div>`;
+  $('#hg').hidden = false; $('[data-a="dlg-nein"]').focus();
+}
+function dialogZu(zurueck = true) { $('#hg').hidden = true; const d = S.dlg; S.dlg = null; if (zurueck && d && d.zurueck && document.body.contains(d.zurueck)) d.zurueck.focus(); }
+
+/* ---- Ereignisse ---- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, k = b.dataset.k, r = k && BY[k];
+  const fok = (sel) => sel.split(',').map((x) => `#r-${k} ${x.trim()}`).join(', ');
+  switch (a) {
+    case 'gruppe': { const g = b.dataset.g; if (S.offen.has(g)) S.offen.delete(g); else S.offen.add(g); zeichne(`#g-${g} .gk`); break; }
+    case 'minus': setze(k, schritt(k, -1), fok('[data-a="minus"]:not(:disabled), [data-a="plus"]')); break;
+    case 'plus': setze(k, schritt(k, 1), fok('[data-a="plus"]:not(:disabled), [data-a="minus"]')); break;
+    case 'sw': setze(k, S.draft[k] ? 0 : 1, fok('[data-a="sw"]')); break;
+    case 's3': setze(k, +b.dataset.v, fok(`[data-a="s3"][data-v="${b.dataset.v}"]`)); break;
+    case 'grenze': setze(k, S.draft[k] === null ? (r.heutiger_wert === null ? 4 : r.heutiger_wert) : null, fok('[data-a="grenze"]')); break;
+    case 'opt': { const v = S.draft[k].slice(), i = v.indexOf(b.dataset.v); if (i < 0) v.push(b.dataset.v); else v.splice(i, 1); v.sort((x, y) => r.optionen.findIndex((o) => o.wert === x) - r.optionen.findIndex((o) => o.wert === y)); setze(k, v, fok(`[data-v="${b.dataset.v}"]`)); break; }
+    case 'nt': setze(k, S.draft[k][0] >= r.aus_wert ? [10, 25, 60] : [r.aus_wert], fok('[data-a="nt"]')); break;
+    case 'lminus': case 'lplus': { const i = +b.dataset.i, v = S.draft[k].slice(), lo = i ? v[i - 1] : r.min, hi = i < v.length - 1 ? v[i + 1] : r.max; v[i] = Math.min(Math.max(v[i] + (a === 'lplus' ? 1 : -1), lo), hi); setze(k, v, fok(`[data-a="${a}"][data-i="${i}"]:not(:disabled), [data-a="${a === 'lplus' ? 'lminus' : 'lplus'}"][data-i="${i}"]`)); break; }
+    case 'std': { const s = kopie(norm(r.standard, r)); setze(k, s, fok('[data-a="std"], .st input, .sw, .seg button[aria-checked="true"], .dt')); break; }
+    case 'verwerfen': S.st[k] = 'sauber'; S.draft[k] = kopie(S.saved[k]); zeileNeu(k); $('#status').textContent = `Änderung an „${r.titel}“ verworfen.`; break;
+    case 'speichern': speichern(k); break;
+    case 'nochmal': senden(k); break;
+    case 'pruefen': {
+      b.disabled = true; $('#status').textContent = 'Prüft den Stand auf dem Server …';
+      setTimeout(() => { S.zaehler++; if (S.zaehler % 2) { uebernehmen(k); toast('Stand geprüft: Der Server hat den neuen Wert.'); } else { S.st[k] = 'sauber'; zeileNeu(k); toast('Stand geprüft: Der Server hat noch den alten Wert. Bitte nochmal speichern.'); } }, 600); break;
+    }
+    case 'dlg-nein': dialogZu(); break;
+    case 'dlg-ja': { const k2 = S.dlg.k; dialogZu(false); senden(k2); break; }
+    case 'alleswieder': S.q = ''; S.nurG = false; S.nurO = false; $('#q').value = ''; zeichne('#q'); break;
+  }
+});
+document.addEventListener('input', (e) => {
+  const t = e.target, a = t.dataset && t.dataset.a; if (!a) return;
+  const k = t.dataset.k, r = BY[k];
+  if (a === 'eingabe') { const n = t.value === '' ? NaN : +t.value; S.draft[k] = r.typ === 'anteil' ? runde(n / 100) : n; if (S.st[k] === 'ok') S.st[k] = 'sauber'; leichtNeu(k); }
+  else if (a === 'leingabe') { const v = S.draft[k].slice(); v[+t.dataset.i] = t.value === '' ? NaN : +t.value; S.draft[k] = v; if (S.st[k] === 'ok') S.st[k] = 'sauber'; leichtNeu(k); }
+  else if (a === 'datum') { S.draft[k] = t.value; if (S.st[k] === 'ok') S.st[k] = 'sauber'; leichtNeu(k); }
+});
+function leichtNeu(k) { // nur Hinweise und Knöpfe, damit beim Tippen der Cursor bleibt
+  const r = BY[k], art = $('#r-' + k); if (!art) return;
+  $('#m-' + k).innerHTML = rmeta(r); $('#a-' + k).innerHTML = aktionen(r);
+  art.className = 'reg ' + (dirty(r) ? 'dirty' : ''); kopfzeileKurz(r.gruppe);
+  if (r.typ === 'zahl' || r.typ === 'anteil' || r.typ === 'zahl_oder_aus') { const g = grenzen(r), v = S.draft[k]; const mi = $('[data-a="minus"]', art), pl = $('[data-a="plus"]', art); if (mi) mi.disabled = !(typeof v === 'number') || v <= g.lo + 1e-9; if (pl) pl.disabled = !(typeof v === 'number') || v >= g.hi - 1e-9; }
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && S.dlg) { dialogZu(); return; }
+  if (e.key === 'Tab' && S.dlg) { const f = [...$('#dlg').querySelectorAll('button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+$('#q').addEventListener('input', (e) => { S.q = e.target.value.trim(); zeichne(); });
+$('#f-g').addEventListener('click', () => { S.nurG = !S.nurG; zeichne('#f-g'); });
+$('#f-o').addEventListener('click', () => { S.nurO = !S.nurO; zeichne('#f-o'); });
+document.querySelectorAll('input[name=sim]').forEach((i) => i.addEventListener('change', () => { S.sim = i.value; }));
+$('#zur').addEventListener('click', () => toast('Im Entwurf nur ein Hinweis: führt zur Startseite des Elternbereichs.'));
+
+/* ---- Start und Vorführ-Zustände per Adresse ---- */
+function start() {
+  if (P.get('auf') === '1') Object.keys(GRUPPEN).forEach((g) => S.offen.add(g));
+  if (P.get('g')) { S.offen = new Set(P.get('g').split(',')); }
+  if (P.get('q')) { S.q = P.get('q'); $('#q').value = S.q; }
+  if (P.get('geaendert') === '1') S.nurG = true;
+  if (P.get('sim')) { S.sim = P.get('sim'); const rd = document.querySelector(`input[name=sim][value=${S.sim}]`); if (rd) rd.checked = true; }
+  const d = P.get('demo');
+  if (d === 'offen') { S.offen.add('besprechen'); S.draft.cockpit_fehler = 3; S.draft.cockpit_nachpruefung_richtig = 3; S.draft.cockpit_nachpruefung_anzahl = 2; S.draft.cockpit_lerntage = 10; }
+  if (d === 'fehler') { S.offen.add('wiederholung'); S.draft.wdh_runde_max = 6; }
+  if (d === 'ungewiss') { S.offen.add('besprechen'); S.draft.cockpit_fehler = 3; S.st.cockpit_fehler = 'ungewiss'; S.zaehler = 1; }
+  if (d === 'abgelehnt') { S.offen.add('besprechen'); S.draft.cockpit_fehler = 3; S.st.cockpit_fehler = 'abgelehnt'; S.msg.cockpit_fehler = 'Der Server hat „3 Fehler“ abgelehnt (Prüfung auf dem Server: Bereich oder Abhängigkeit).'; }
+  if (d === 'gespeichert') { S.offen.add('besprechen'); S.draft.cockpit_fehler = 3; uebernehmen('cockpit_fehler'); }
+  if (d === 'rueckfrage') { S.offen.add('advent'); S.draft.advent_nachholen_bis = '2026-12-24'; zeichne(); dialog('advent_nachholen_bis'); return; }
+  if (d === 'tests') { S.offen.add('tests'); S.draft.nachtest_abstaende_lerntage = [10, 25, 60]; }
+  zeichne();
+}
+start();
+</script>
+</body>
+</html>

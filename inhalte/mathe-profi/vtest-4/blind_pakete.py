@@ -1,0 +1,73 @@
+"""Erzeugt die Blindlösungs-Pakete (Punkt 20): blind/paket-<thema>.md mit den Lernkarten (je Lernziel zuerst die Karte, danach die Aufgaben dazu) und den Aufgaben
+(Text, Optionen/Schablone) – OHNE Lösung, Lösungsweg, Fehlbilder, Pool, Stufe, Typ. Aufruf: python3 -I blind_pakete.py [thema]
+Antwortformat je Aufgabe steht im Paket; Auswertung: python3 -I blind_auswerten.py blind/antworten-<thema>.json"""
+import json
+import re
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+WURZEL = HIER.parents[2]
+PLAN = json.loads((WURZEL / "inhalte/plan/rollend-einheiten.json").read_text(encoding="utf-8"))["einheiten"]
+KOPF = """Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht. Du hast keine anderen Hilfen.
+Die Lernkarten stehen in der Reihenfolge, in der das Kind sie lernt. Zu jeder Aufgabe darfst du nur die Karten benutzen, die VOR ihr im Paket stehen (Bilder der Karten sind hier nicht abgedruckt, ihr Schritt-Text steht da).
+Für JEDE Aufgabe gib an:
+1. antwort (Format siehe „Antwortformat“ unter der Aufgabe),
+2. unbekannte_woerter: jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (leere Liste, wenn keins),
+3. zweite_lesart: jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (leerer Text, wenn keine),
+4. lesen: „einmal“, wenn du die Aufgabe beim ersten Lesen verstanden hast, „zweimal“, wenn du sie zweimal lesen musstest,
+5. unsicher: warum du dir bei der Antwort unsicher bist (leerer Text, wenn sicher).
+Ausgabe: genau EIN JSON-Objekt, Schlüssel = Kennung, z. B.
+{"VT4-001": {"antwort": "B", "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": ""},
+ "VT4-002": {"antwort": 7.5, ...}, "VT4-003": {"antwort": [3, -4], ...}}
+Antwortformate: Auswahl = ein Buchstabe A, B, C oder D. Zahl = eine Zahl (Dezimalkomma oder -punkt, nur die Zahl, ohne Einheit). Lücken = JSON-Liste mit je einer Zahl pro Feld □, in der Reihenfolge von links nach rechts und von oben nach unten (auch Negatives, z. B. [2, -4]).
+"""
+
+
+def klar(t):
+    return re.sub(r"[⟦⟧]", "", str(t))
+
+
+def karte(e, nr):
+    out = [f"\n### Lernkarte {nr}: „{klar(e['titel'])}“", f"Einstieg: {klar(e['einstieg'])}", f"Regel: {klar(e['regel'])}",
+           "Wörter: " + "; ".join(f"{w}: {klar(x)}" for w, x in e.get("woerter", []))]
+    for i, s in enumerate(e["schritte"], 1):
+        b = s.get("bild"); z = ""
+        if b and b.get("zeilen"): z = " [Tabelle: " + "; ".join(" / ".join(r) for r in ([b["kopf"]] if b.get("kopf") else []) + b["zeilen"]) + "]"
+        elif b: z = " [Bild, hier nur als Text wiedergegeben]"
+        out.append(f"Schritt {i}: {klar(s['text'])}{z}")
+    if e.get("fehler"): out.append(f"Typischer Fehler: {klar(e['fehler'])}")
+    return "\n".join(out)
+
+
+def main():
+    nur = set(sys.argv[1:])
+    (HIER / "blind").mkdir(exist_ok=True)
+    for p in sorted(HIER.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(d, dict) or "aufgaben" not in d or (nur and d["titel"] not in nur): continue
+        s = d["titel"]; basis = re.sub(r"_teil\d+$", "", s)
+        th = json.loads((WURZEL / f"inhalte/themen/{basis}.json").read_text(encoding="utf-8"))
+        et = {e["lernziel"]: e for e in th["inhalt"]["etappen"]}
+        teile = [f"# Blindlösung {s} (Klasse {d['klasse']})\n", KOPF, f"Ziel des Themas: {klar(th['inhalt']['ziel'])}",
+                 "Merke: " + " | ".join(klar(m) for m in th["inhalt"]["merke"])]
+        for nr, lz in enumerate(PLAN[s]["lz"], 1):
+            teile.append(karte(et[lz], nr))
+            for x in [x for x in d["aufgaben"] if x["lernkarte"] == lz]:
+                a = x["aufgabe"]; f = a["f"]
+                teile.append(f"\n## Aufgabe {x['kennung']}\n{f['text']}")
+                if a["y"] == "auswahl":
+                    teile.append("\n".join(f"{'ABCD'[i]}) {o}" for i, o in enumerate(a["a"])))
+                    teile.append("Antwortformat: ein Buchstabe A–D")
+                elif a["y"] == "luecken":
+                    n = f["schablone"].count("□")
+                    teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})")
+                    teile.append(f"Antwortformat: JSON-Liste mit genau {n} Zahlen, in der Reihenfolge der Felder □")
+                else:
+                    teile.append("Antwortformat: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
+        (HIER / "blind" / f"paket-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        print("Paket", s, len(d["aufgaben"]))
+
+
+if __name__ == "__main__":
+    main()

@@ -27,6 +27,11 @@
       "kuerzel": "VT3",
       "ordner": "inhalte/mathe-profi/vtest-3",
       "block": 4
+    },
+    "4": {
+      "kuerzel": "VT4",
+      "ordner": "inhalte/mathe-profi/vtest-4",
+      "block": 5
     }
   },
   "einheiten": [
@@ -418,6 +423,26 @@
         "negativ"
       ],
       "begruendung": "Ergänzung Runde 3: die drei Lernziele ohne frühere Verstehens-Aufgaben (schreibweise, quadrat, zehner, sach sind in Runde 1a versorgt).",
+      "ergaenzung": true
+    },
+    {
+      "runde": "4",
+      "schluessel": "funktionen.linear",
+      "id": 17,
+      "verstehen": [
+        "ablesen",
+        "graph_ablesen",
+        "zwei_punkte",
+        "proportional",
+        "aufstellen",
+        "schnittpunkte",
+        "lage",
+        "einsetzen",
+        "wirkung",
+        "bueschel",
+        "deuten"
+      ],
+      "begruendung": "Ergänzung Runde 4 (Klasse 8): alle elf Lernziele, keine frühere Runde hat Verstehens-Aufgaben dazu.",
       "ergaenzung": true
     }
   ],

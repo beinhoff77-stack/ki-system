@@ -1,0 +1,3116 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-4",
+ "kuerzel": "VT4",
+ "hinweis": "Verstehen in Tests, Runde 4 (Klasse 8, Themen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "funktionen.linear",
+ "klasse": 8,
+ "themen": [
+  "funktionen.linear"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT4-001",
+   "thema": "funktionen.linear",
+   "lernkarte": "ablesen",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen lesen m und t aus einer Gleichung ab. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "ablesen",
+    "t": "ablesen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Gerade g hat die Gleichung y = 4 − 3x. Die Gerade h ist genauso steil wie g und trifft die y-Achse 5 Einheiten höher als g. Wie lautet die Gleichung von h?",
+     "schablone": "y = □x + □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zuerst x nach vorn: g ist y = −3x + 4, also m = −3 und t = 4. h hat dieselbe Steigung −3. Ihr Achsenabschnitt ist 4 + 5 = 9. Also h: y = −3x + 9.",
+    "o": {
+     "werte": [
+      -3,
+      9
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "−3",
+    "4 + 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Steigung ohne Vorzeichen gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die erste Zahl 4 als Steigung gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "nur die Verschiebung 5 als Achsenabschnitt genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "den Achsenabschnitt von g nicht um 5 erhöht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|gleiche Steigung, t um 5 größer; Vorzeichen bei y = 4 − 3x"
+  },
+  {
+   "kennung": "VT4-002",
+   "thema": "funktionen.linear",
+   "lernkarte": "ablesen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen lesen m und t aus einer Gleichung ab. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "ablesen",
+    "t": "ablesen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind liest bei y = 5 − 2x die Steigung ab.\nZeile 1: Die Gleichung ist y = 5 − 2x.\nZeile 2: Die Zahl vor dem x ist 2, also m = 2.\nZeile 3: Die Zahl ohne x ist 5, also t = 5.\nZeile 4: Die Gerade trifft die y-Achse bei 5.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
+     "schablone": "Fehler in Zeile □, richtig: m = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 1 stimmt. In Zeile 2 fehlt das Vorzeichen: y = 5 − 2x ist y = −2x + 5, die Zahl vor dem x ist −2. Also m = −2. t = 5 in Zeile 3 stimmt.",
+    "o": {
+     "werte": [
+      2,
+      -2
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "−2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort der Wert t steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "das Minus vor dem x übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die erste Zahl der Gleichung als Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Minus vor dem x übersehen"
+  },
+  {
+   "kennung": "VT4-003",
+   "thema": "funktionen.linear",
+   "lernkarte": "ablesen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen lesen m und t aus einer Gleichung ab. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "ablesen",
+    "t": "ablesen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Gerade fällt (sie geht von links nach rechts nach unten) und trifft die y-Achse bei −3. Welche Gleichung kann zu ihr gehören?"
+    },
+    "w": "y = −3 − 2x ist y = −2x − 3: m = −2 (fällt), t = −3. y = 2x − 3 steigt. y = −3x + 2 hat t = 2. y = 3 − 2x hat t = 3.",
+    "a": [
+     "y = 2x − 3",
+     "y = −3x + 2",
+     "y = 3 − 2x",
+     "y = −3 − 2x"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "y = 2x − 3",
+     "beschreibung": "nur t = −3 beachtet, die Steigung 2 steigt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "y = −3x + 2",
+     "beschreibung": "m und t vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = 3 − 2x",
+     "beschreibung": "die Zahl 3 als t gelesen, das Minus mitgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|von Eigenschaften zur Gleichung, unsortierte Form"
+  },
+  {
+   "kennung": "VT4-004",
+   "thema": "funktionen.linear",
+   "lernkarte": "ablesen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen lesen m und t aus einer Gleichung ab. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ablesen",
+    "t": "ablesen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Aussage über g: y = 2x + 3 und h: y = 2x − 1 stimmt?"
+    },
+    "w": "Beide haben m = 2, sind also gleich steil. Bei x = 0 ist g bei 3 und h bei −1; der Unterschied ist 4. Auch bei x = 5 gilt: g 13, h 9, wieder 4 Unterschied.",
+    "a": [
+     "g und h sind gleich steil; h liegt um 4 tiefer als g.",
+     "h ist flacher als g; bei h steht ein Minus vor der 1.",
+     "g und h treffen die y-Achse im selben Punkt (0 | 3).",
+     "h ist steiler als g; bei h ist die Zahl −1 kleiner."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "h ist flacher als g; bei h steht ein Minus vor der 1.",
+     "beschreibung": "das Minus bei t als Zeichen für eine flachere Steigung gedeutet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "g und h treffen die y-Achse im selben Punkt (0 | 3).",
+     "beschreibung": "die gleiche Steigung 2 mit gleichem t verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "h ist steiler als g; bei h ist die Zahl −1 kleiner.",
+     "beschreibung": "t und m vermischt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|gleiches m, verschiedenes t: Abstand der Geraden"
+  },
+  {
+   "kennung": "VT4-005",
+   "thema": "funktionen.linear",
+   "lernkarte": "ablesen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen lesen m und t aus einer Gleichung ab. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ablesen",
+    "t": "ablesen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Lea sagt: „Bei jeder Geraden y = m · x + t ist t größer als m.“ Welche Gerade zeigt, dass das nicht stimmt?"
+    },
+    "w": "Gegenbeispiel: y = 4x + 1 hat m = 4 und t = 1, t ist kleiner als m. Bei y = 6 − 4x ist m = −4, t = 6; bei y = 3 − x ist m = −1, t = 3; bei y = 2x + 9 ist m = 2, t = 9. Dort ist t jeweils größer.",
+    "a": [
+     "y = 6 − 4x",
+     "y = 3 − x",
+     "y = 2x + 9",
+     "y = 4x + 1"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "y = 6 − 4x",
+     "beschreibung": "m = −4 und t = 6 gelesen: t ist größer als m, kein Gegenbeispiel",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "y = 3 − x",
+     "beschreibung": "m = −1 und t = 3: t ist größer als m",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = 2x + 9",
+     "beschreibung": "m = 2 und t = 9: t ist größer als m",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Behauptung t > m widerlegen"
+  },
+  {
+   "kennung": "VT4-006",
+   "thema": "funktionen.linear",
+   "lernkarte": "graph_ablesen",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen zeichnen und lesen Geraden mit dem Steigungsdreieck. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "graph_ablesen",
+    "t": "graph_ablesen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Gerade hat die Steigung 3/2 und geht durch den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
+     "schablone": "(□ | □)",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Steigung 3/2 heißt: 2 nach rechts, 3 nach oben. Zurück also 2 nach links, 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).",
+    "o": {
+     "werte": [
+      -2,
+      -7
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "4 − 3 · 2",
+    "2 − 3 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -5,
+     "rechnung": "4 − 3 · 3",
+     "beschreibung": "das Steigungsdreieck gekippt: 3 nach links statt 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "4 − 2",
+     "beschreibung": "nur ein Steigungsdreieck zurückgegangen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -4,
+     "rechnung": "2 − 3 · 2",
+     "beschreibung": "das Steigungsdreieck gekippt: 2 nach unten statt 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -1,
+     "rechnung": "2 − 3",
+     "beschreibung": "nur ein Steigungsdreieck zurückgegangen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|dreimal rückwärts mit dem Steigungsdreieck"
+  },
+  {
+   "kennung": "VT4-007",
+   "thema": "funktionen.linear",
+   "lernkarte": "graph_ablesen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen zeichnen und lesen Geraden mit dem Steigungsdreieck. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "graph_ablesen",
+    "t": "graph_ablesen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind zeichnet y = (2/3)x + 1.\nZeile 1: Der Start ist t = 1, also (0 | 1).\nZeile 2: Die Steigung 2/3 heißt: 2 nach rechts und 3 nach oben.\nZeile 3: Das ergibt den Punkt (2 | 4).\nZeile 4: Die Gerade geht durch (0 | 1) und (2 | 4).\nIn welcher Zeile steckt der erste Fehler, und wie heißt der zweite Punkt richtig?",
+     "schablone": "Fehler in Zeile □, richtig: (□ | □)",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Bei 2/3 geht man 3 nach rechts und 2 nach oben, nicht umgekehrt. Vom Start (0 | 1) kommt man zu (0 + 3 | 1 + 2) = (3 | 3).",
+    "o": {
+     "werte": [
+      2,
+      3,
+      3
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "0 + 3",
+    "1 + 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort der falsche Punkt steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "0 + 2",
+     "beschreibung": "das Steigungsdreieck gekippt gelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 4,
+     "rechnung": "1 + 3",
+     "beschreibung": "das gekippte Dreieck 3 nach oben beibehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Steigungsdreieck gekippt"
+  },
+  {
+   "kennung": "VT4-008",
+   "thema": "funktionen.linear",
+   "lernkarte": "graph_ablesen",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen zeichnen und lesen Geraden mit dem Steigungsdreieck. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "graph_ablesen",
+    "t": "graph_ablesen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Man zeichnet eine Gerade so: Start bei (0 | 2), dann immer 3 nach rechts und 2 nach unten. Welche Gleichung hat die Gerade?"
+    },
+    "w": "m = nach oben : nach rechts = −2 : 3 = −2/3, t = 2. Also y = −(2/3)x + 2.",
+    "a": [
+     "y = −(2/3)x + 2",
+     "y = −(3/2)x + 2",
+     "y = (2/3)x + 2",
+     "y = −(2/3)x − 2"
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "y = −(3/2)x + 2",
+     "beschreibung": "das Steigungsdreieck gekippt (3 : 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = (2/3)x + 2",
+     "beschreibung": "nach unten übersehen: Steigung positiv",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "y = −(2/3)x − 2",
+     "beschreibung": "den Start (0 | 2) mit dem falschen Vorzeichen als t gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Zeichenvorschrift in Gleichung übersetzen"
+  },
+  {
+   "kennung": "VT4-009",
+   "thema": "funktionen.linear",
+   "lernkarte": "graph_ablesen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen zeichnen und lesen Geraden mit dem Steigungsdreieck. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "graph_ablesen",
+    "t": "graph_ablesen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lea sagt: „Der Punkt (6 | 5) liegt auf der Geraden y = (2/3)x + 1.“ Wie kann man das mit Steigungsdreiecken zeigen?"
+    },
+    "w": "Ein Steigungsdreieck ist 3 nach rechts, 2 nach oben. Zweimal: von (0 | 1) zu (3 | 3) und dann zu (6 | 5). Der Punkt liegt also auf der Geraden.",
+    "a": [
+     "Von (0 | 1) einmal 6 nach rechts und 5 nach oben gehen.",
+     "Von (0 | 1) zweimal 2 nach rechts und 3 nach oben gehen: man landet bei (4 | 7).",
+     "Von (0 | 1) zweimal 3 nach rechts und 2 nach oben gehen: man landet bei (6 | 5).",
+     "Von (0 | 1) sechsmal 1 nach rechts und 2 nach oben gehen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Von (0 | 1) einmal 6 nach rechts und 5 nach oben gehen.",
+     "beschreibung": "die Koordinaten des Ziels als Schritt gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Von (0 | 1) zweimal 2 nach rechts und 3 nach oben gehen: man landet bei (4 | 7).",
+     "beschreibung": "das Steigungsdreieck gekippt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Von (0 | 1) sechsmal 1 nach rechts und 2 nach oben gehen.",
+     "beschreibung": "die Steigung als 2 je 1 nach rechts gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Punktprobe über Steigungsdreiecke"
+  },
+  {
+   "kennung": "VT4-010",
+   "thema": "funktionen.linear",
+   "lernkarte": "graph_ablesen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen zeichnen und lesen Geraden mit dem Steigungsdreieck. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "graph_ablesen",
+    "t": "graph_ablesen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Auf der Geraden y = (3/4)x + 1 liegen Punkte, bei denen x und y ganze Zahlen sind (Gitterpunkte). Wie viele solche Punkte gibt es für x = 0, 1, 2, …, 12?"
+    },
+    "w": "y ist nur ganz, wenn x ein Vielfaches von 4 ist (ein Steigungsdreieck ist 4 nach rechts). Das sind x = 0, 4, 8, 12, also 4 Punkte.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "12 : 4 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 13,
+     "rechnung": "12 + 1",
+     "beschreibung": "jede ganze Zahl x gezählt, ohne zu prüfen, ob y ganz ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "12 : 4",
+     "beschreibung": "den Startpunkt (0 | 1) nicht mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Gitterpunkte auf der Geraden zählen"
+  },
+  {
+   "kennung": "VT4-011",
+   "thema": "funktionen.linear",
+   "lernkarte": "zwei_punkte",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen die Steigung aus zwei Punkten. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "zwei_punkte",
+    "t": "zwei_punkte",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Punkte A(1 | 2), B(3 | 8) und C(5 | c) liegen auf einer Geraden. Wie groß ist c?"
+    },
+    "w": "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. Von B nach C geht es 5 − 3 = 2 nach rechts, also 2 · 3 = 6 nach oben. c = 8 + 6 = 14.",
+    "o": {
+     "wert": 14
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "8 + (8 − 2) : (3 − 1) · (5 − 3)",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "8 + 3",
+     "beschreibung": "nur die Steigung 3 zu 8 addiert, nicht für 2 nach rechts",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "8 + 2",
+     "beschreibung": "die 2 nach rechts als Anstieg nach oben genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|fehlende Koordinate bei gleicher Steigung"
+  },
+  {
+   "kennung": "VT4-012",
+   "thema": "funktionen.linear",
+   "lernkarte": "zwei_punkte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen die Steigung aus zwei Punkten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zwei_punkte",
+    "t": "zwei_punkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet die Steigung durch P(1 | 7) und Q(4 | 1).\nZeile 1: Nach rechts: 4 − 1 = 3.\nZeile 2: Nach oben: 7 − 1 = 6.\nZeile 3: Steigung: m = 6 : 3 = 2.\nZeile 4: Die Gerade steigt.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
+     "schablone": "Fehler in Zeile □, richtig: m = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Nach rechts geht es von x = 1 nach x = 4, also +3. Der y-Wert fällt von 7 auf 1, also 1 − 7 = −6 nach oben. m = −6 : 3 = −2. Die Gerade fällt.",
+    "o": {
+     "werte": [
+      2,
+      -2
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "2",
+    "(1 − 7) : (4 − 1)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das falsche m steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "6 : 3",
+     "beschreibung": "die Unterschiede in verschiedener Reihenfolge gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "7 − 1",
+     "beschreibung": "den Höhenunterschied als Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Unterschiede in verschiedener Reihenfolge"
+  },
+  {
+   "kennung": "VT4-013",
+   "thema": "funktionen.linear",
+   "lernkarte": "zwei_punkte",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": "zwei_wege",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen die Steigung aus zwei Punkten. Diese Aufgabe: zwei Wege vergleichen.",
+   "aufgabe": {
+    "l": "zwei_punkte",
+    "t": "zwei_punkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Für A(1 | 3) und B(5 | 11) rechnet Tim (11 − 3) : (5 − 1) und Ben (3 − 11) : (1 − 5). Wer hat recht?"
+    },
+    "w": "Tim: 8 : 4 = 2. Ben: (−8) : (−4) = 2. Minus durch Minus ergibt Plus. Beide Wege führen zu m = 2.",
+    "a": [
+     "Nur Tim, denn man muss mit dem Punkt mit dem größeren x beginnen.",
+     "Beide, denn Ben vertauscht in Zähler und Nenner gleichzeitig; beide erhalten 2.",
+     "Nur Ben, denn man muss mit dem Punkt mit dem kleineren x beginnen.",
+     "Keiner, denn bei Ben kommt ein negativer Wert heraus."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nur Tim, denn man muss mit dem Punkt mit dem größeren x beginnen.",
+     "beschreibung": "eine erfundene Regel zur Reihenfolge geglaubt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nur Ben, denn man muss mit dem Punkt mit dem kleineren x beginnen.",
+     "beschreibung": "eine erfundene Regel zur Reihenfolge geglaubt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn bei Ben kommt ein negativer Wert heraus.",
+     "beschreibung": "−8 : −4 als negativ angesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(3 − 11) : (1 − 5)"
+    }
+   ],
+   "idee": "begruenden|Reihenfolge der Punkte ändert m nicht"
+  },
+  {
+   "kennung": "VT4-014",
+   "thema": "funktionen.linear",
+   "lernkarte": "zwei_punkte",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen die Steigung aus zwei Punkten. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "zwei_punkte",
+    "t": "zwei_punkte",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Durch A(1 | 3) und B(4 | 9) geht eine Gerade mit m = 2. Jetzt wird B auf B′(4 | 12) verschoben. Wie groß ist die Steigung durch A und B′?"
+    },
+    "w": "Nach rechts: 4 − 1 = 3. Nach oben: 12 − 3 = 9. m = 9 : 3 = 3.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "(12 − 3) : (4 − 1)",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "(9 − 3) : (4 − 1)",
+     "beschreibung": "die alte Steigung behalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "12 − 3",
+     "beschreibung": "den Höhenunterschied als Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|ein Punkt wird verschoben"
+  },
+  {
+   "kennung": "VT4-015",
+   "thema": "funktionen.linear",
+   "lernkarte": "zwei_punkte",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen die Steigung aus zwei Punkten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "zwei_punkte",
+    "t": "zwei_punkte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Weg 1 steigt von (0 | 100) nach (4 | 130). Weg 2 steigt von (0 | 100) nach (6 | 142). Welcher Weg ist steiler?"
+    },
+    "w": "Weg 1: 30 : 4 = 7,5. Weg 2: 42 : 6 = 7. 7,5 ist größer als 7, also ist Weg 1 steiler.",
+    "a": [
+     "Weg 2, denn er ist länger (6 statt 4 nach rechts).",
+     "Weg 2, denn er steigt höher (42 statt 30).",
+     "Beide gleich, denn beide beginnen bei (0 | 100).",
+     "Weg 1, denn seine Steigung ist 7,5 und die von Weg 2 ist 7."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weg 2, denn er ist länger (6 statt 4 nach rechts).",
+     "beschreibung": "nur den Weg nach rechts verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weg 2, denn er steigt höher (42 statt 30).",
+     "beschreibung": "nur den Höhenunterschied verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide gleich, denn beide beginnen bei (0 | 100).",
+     "beschreibung": "gleichen Start mit gleicher Steigung verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "groessenvergleich|zwei Steigungen vergleichen"
+  },
+  {
+   "kennung": "VT4-016",
+   "thema": "funktionen.linear",
+   "lernkarte": "proportional",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen erkennen Ursprungsgeraden und rechnen mit k. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "proportional",
+    "t": "proportional",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Gerade y = k · x geht durch P(4 | 10). Lea sagt: „Wird x verdreifacht, wird auch y verdreifacht.“ Ben sagt: „Wird x um 3 größer, wird y auch um 3 größer.“ Wer hat recht?"
+    },
+    "w": "k = 10 : 4 = 2,5. Bei x = 12 ist y = 2,5 · 12 = 30, das Dreifache von 10: Lea stimmt. Bei x = 7 ist y = 17,5, das sind 7,5 mehr, nicht 3 mehr: Ben stimmt nicht.",
+    "a": [
+     "Nur Lea, denn x = 12 gibt y = 30, das Dreifache von 10; bei Ben wächst y auf 17,5.",
+     "Beide, denn bei einer Ursprungsgeraden wächst y um genauso viel wie x wächst.",
+     "Nur Ben, denn aus x = 4 wird x = 7 und y wächst dabei um 3 mit.",
+     "Keiner, denn k = 2,5 ist keine ganze Zahl."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Beide, denn bei einer Ursprungsgeraden wächst y um genauso viel wie x wächst.",
+     "beschreibung": "gleichen Zuwachs und gleiche Vielfache verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nur Ben, denn aus x = 4 wird x = 7 und y wächst dabei um 3 mit.",
+     "beschreibung": "das Verhältnis 1 : 1 angenommen, obwohl k = 2,5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn k = 2,5 ist keine ganze Zahl.",
+     "beschreibung": "gemeint, k müsse ganz sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Vielfaches gegen gleicher Zuwachs bei y = k · x"
+  },
+  {
+   "kennung": "VT4-017",
+   "thema": "funktionen.linear",
+   "lernkarte": "proportional",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen erkennen Ursprungsgeraden und rechnen mit k. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "proportional",
+    "t": "proportional",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind.\nZeile 1: 3 Stück kosten 12 €: k = 12 : 3 = 4.\nZeile 2: 5 Stück kosten 20 €: k = 20 : 5 = 4.\nZeile 3: 8 Stück kosten 36 €: k = 36 : 8 = 4,5.\nZeile 4: Die drei k sind fast gleich, also ist es proportional.\nIn welcher Zeile steckt der erste Fehler, und wie viel € müssten 8 Stück bei Proportionalität kosten?",
+     "schablone": "Fehler in Zeile □, 8 Stück müssten □ € kosten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Proportional heißt: k ist überall gleich. 4,5 ist nicht 4, also ist es nicht proportional. Mit k = 4 würden 8 Stück 4 · 8 = 32 € kosten, nicht 36 €.",
+    "o": {
+     "werte": [
+      4,
+      32
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "4",
+    "4 · 8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort der Wert 4,5 steht; der Fehler ist der Schluss in Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "36",
+     "beschreibung": "den echten Preis als Preis bei Proportionalität genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "5 · 8",
+     "beschreibung": "mit 5 statt mit k = 4 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: fast gleich ist nicht gleich"
+  },
+  {
+   "kennung": "VT4-018",
+   "thema": "funktionen.linear",
+   "lernkarte": "proportional",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen erkennen Ursprungsgeraden und rechnen mit k. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "proportional",
+    "t": "proportional",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche dieser Geraden geht durch den Ursprung?"
+    },
+    "w": "Eine Gerade geht durch den Ursprung, wenn kein Zahlglied dabei steht: y = k · x. Das passt nur zu y = −0,5x (k = −0,5). Bei den anderen steht ein Zahlglied, die Gerade trifft die y-Achse nicht bei 0.",
+    "a": [
+     "y = 0,5x + 0,5",
+     "y = 0,5 − x",
+     "y = 2x + 2",
+     "y = −0,5x"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "y = 0,5x + 0,5",
+     "beschreibung": "t = 0,5 nicht als Verschiebung gesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "y = 0,5 − x",
+     "beschreibung": "das Fehlen von x-Vorfaktor und t = 0,5 übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = 2x + 2",
+     "beschreibung": "t = 2 nicht als Verschiebung gesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Ursprungsgerade an der Gleichung erkennen, k negativ"
+  },
+  {
+   "kennung": "VT4-019",
+   "thema": "funktionen.linear",
+   "lernkarte": "proportional",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen erkennen Ursprungsgeraden und rechnen mit k. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "proportional",
+    "t": "proportional",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Die Gerade y = k · x geht durch P(2 | 6). Man ändert x von 2 auf 10. Auf das Wievielfache wird y?"
+    },
+    "w": "x wird 5-mal so groß (10 : 2 = 5). Bei y = k · x wird y dann auch 5-mal so groß: von 6 auf 30.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "10 : 2",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "10 − 2",
+     "beschreibung": "den Zuwachs von x als Vielfaches von y genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "6 : 2",
+     "beschreibung": "k angegeben statt das Vielfache",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|x wird 5-mal so groß"
+  },
+  {
+   "kennung": "VT4-020",
+   "thema": "funktionen.linear",
+   "lernkarte": "proportional",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen erkennen Ursprungsgeraden und rechnen mit k. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "proportional",
+    "t": "proportional",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Fotobuch kostet 9 € für den Einband und 0,50 € je Seite. Mit 20 Seiten kostet es 19 €. Lea sagt: „Mit 40 Seiten kostet es das Doppelte.“ Wie viel € kostet es mit 40 Seiten wirklich?"
+    },
+    "w": "Der Einband kostet immer 9 €. Dazu kommen 40 · 0,50 € = 20 €. Zusammen 29 €. Das ist nicht das Doppelte von 19 €, denn der Einband wird nicht doppelt bezahlt.",
+    "o": {
+     "wert": 29
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "9 + 0,5 · 40",
+   "fehlbilder": [
+    {
+     "antwort": 38,
+     "rechnung": "19 · 2",
+     "beschreibung": "Proportionalität angenommen: doppelte Seitenzahl, doppelter Preis",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 20,
+     "rechnung": "40 · 0,5",
+     "beschreibung": "den Einband vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Zuordnung mit Grundbetrag ist nicht proportional"
+  },
+  {
+   "kennung": "VT4-021",
+   "thema": "funktionen.linear",
+   "lernkarte": "aufstellen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen stellen eine Geradengleichung aus Steigung und Punkt oder zwei Punkten auf. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "aufstellen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Gerade g geht durch A(2 | 7) und C(4 | 13). Die Gerade h ist genauso steil wie g und geht durch B(1 | −2). Wo trifft h die y-Achse? Gib den y-Wert an."
+    },
+    "w": "Steigung von g: (13 − 7) : (4 − 2) = 3. h hat auch m = 3. B einsetzen: −2 = 3 · 1 + t, also t = −5.",
+    "o": {
+     "wert": -5
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.waage",
+   "loesung_rechnung": "−2 − (13 − 7) : (4 − 2) · 1",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "7 − 3 · 2",
+     "beschreibung": "den y-Achsenabschnitt von g genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -2,
+     "rechnung": "−2",
+     "beschreibung": "den y-Wert von B als y-Achsenabschnitt genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "(13 − 7) : (4 − 2)",
+     "beschreibung": "nur die Steigung angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Steigung aus zwei Punkten, dann t mit einem dritten Punkt"
+  },
+  {
+   "kennung": "VT4-022",
+   "thema": "funktionen.linear",
+   "lernkarte": "aufstellen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen stellen eine Geradengleichung aus Steigung und Punkt oder zwei Punkten auf. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "aufstellen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht die Gerade mit m = −2 durch P(3 | 4).\nZeile 1: Einsetzen von x = 3 und y = 4 in y = m · x + t.\nZeile 2: 4 = −2 · 3 + t, also 4 = −6 + t.\nZeile 3: Nach t auflösen: t = 4 − 6 = −2.\nZeile 4: Die Gerade ist y = −2x − 2.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist t richtig?",
+     "schablone": "Fehler in Zeile □, richtig: t = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Aus 4 = −6 + t folgt durch Addieren von 6 auf beiden Seiten t = 4 + 6 = 10. Probe: −2 · 3 + 10 = 4.",
+    "o": {
+     "werte": [
+      3,
+      10
+     ]
+    }
+   },
+   "regel": "rr.waage",
+   "loesung_rechnung": [
+    "3",
+    "4 + 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -2,
+     "rechnung": "4 − 6",
+     "beschreibung": "die −6 abgezogen statt zu 4 addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -10,
+     "rechnung": "−4 − 6",
+     "beschreibung": "beide Vorzeichen falsch gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Vorzeichen beim Auflösen nach t"
+  },
+  {
+   "kennung": "VT4-023",
+   "thema": "funktionen.linear",
+   "lernkarte": "aufstellen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen stellen eine Geradengleichung aus Steigung und Punkt oder zwei Punkten auf. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "aufstellen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Gerade y = m · x + t hat t = 1 und geht durch P(2 | 7). Wie groß ist m?"
+    },
+    "w": "Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "rr.waage",
+   "loesung_rechnung": "(7 − 1) : 2",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "7 − 1",
+     "beschreibung": "nach dem Abziehen nicht durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "7 + 1",
+     "beschreibung": "t addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|m gesucht statt t"
+  },
+  {
+   "kennung": "VT4-024",
+   "thema": "funktionen.linear",
+   "lernkarte": "aufstellen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen stellen eine Geradengleichung aus Steigung und Punkt oder zwei Punkten auf. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "aufstellen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Gerade y = m · x + t geht durch P(2 | 1). Welche weitere Angabe legt die Gleichung genau fest?"
+    },
+    "w": "Mit m = 3 und P(2 | 1) folgt t = −5, also nur eine Gerade. Die anderen Angaben passen zu vielen Geraden durch P.",
+    "a": [
+     "Der Wert t ist positiv.",
+     "Die Steigung ist m = 3.",
+     "Die Gerade steigt von links nach rechts.",
+     "Die Gerade schneidet die x-Achse."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.waage",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Der Wert t ist positiv.",
+     "beschreibung": "gemeint, ein Vorzeichen genüge",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Gerade steigt von links nach rechts.",
+     "beschreibung": "gemeint, die Richtung genüge",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Gerade schneidet die x-Achse.",
+     "beschreibung": "gemeint, ein Schnitt mit der Achse genüge",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|welche Angabe legt die Gerade fest"
+  },
+  {
+   "kennung": "VT4-025",
+   "thema": "funktionen.linear",
+   "lernkarte": "aufstellen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen stellen eine Geradengleichung aus Steigung und Punkt oder zwei Punkten auf. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "aufstellen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Becken wird gleichmäßig gefüllt. Nach 2 Minuten sind 50 Liter drin, nach 6 Minuten 130 Liter. Wie viele Liter waren schon am Anfang drin?"
+    },
+    "w": "In 4 Minuten kommen 80 Liter dazu: 20 Liter je Minute. In den ersten 2 Minuten kamen 40 Liter dazu. Anfangs waren 50 − 40 = 10 Liter drin.",
+    "o": {
+     "wert": 10
+    }
+   },
+   "regel": "rr.waage",
+   "loesung_rechnung": "50 − (130 − 50) : (6 − 2) · 2",
+   "fehlbilder": [
+    {
+     "antwort": 50,
+     "rechnung": "50",
+     "beschreibung": "die Menge nach 2 Minuten als Anfangsmenge genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 20,
+     "rechnung": "(130 − 50) : (6 − 2)",
+     "beschreibung": "die Füllmenge je Minute als Anfangsmenge genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|aus zwei Messwerten den Anfangswert bestimmen"
+  },
+  {
+   "kennung": "VT4-026",
+   "thema": "funktionen.linear",
+   "lernkarte": "schnittpunkte",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen Schnittpunkte durch Gleichsetzen. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "schnittpunkte",
+    "t": "schnittpunkte",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Geraden g: y = 2x + 1 und h: y = −0,5x + c schneiden sich bei x = 4. An welcher Stelle x schneidet h die x-Achse?"
+    },
+    "w": "Bei x = 4 hat g den y-Wert 2 · 4 + 1 = 9. Auch h muss dort 9 haben: −0,5 · 4 + c = 9, also c = 11. h ist y = −0,5x + 11. Auf der x-Achse ist y = 0: 0,5x = 11, also x = 22.",
+    "o": {
+     "wert": 22
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.algebra.gleichung_loesen",
+   "loesung_rechnung": "(2 · 4 + 1 + 0,5 · 4) : 0,5",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "2 · 4 + 1 + 0,5 · 4",
+     "beschreibung": "nur c berechnet und nicht die Stelle auf der x-Achse",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "2 · 4 + 1",
+     "beschreibung": "den y-Wert des Schnittpunkts als Stelle genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5.5,
+     "rechnung": "11 · 0,5",
+     "beschreibung": "mit 0,5 malgenommen statt durch 0,5 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|aus dem Schnittpunkt c bestimmen, dann Achsenschnitt"
+  },
+  {
+   "kennung": "VT4-027",
+   "thema": "funktionen.linear",
+   "lernkarte": "schnittpunkte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen Schnittpunkte durch Gleichsetzen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "schnittpunkte",
+    "t": "schnittpunkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet den Schnittpunkt von g: y = 3x − 2 und h: y = −x + 14.\nZeile 1: Gleichsetzen: 3x − 2 = −x + 14.\nZeile 2: Das x auf eine Seite: 4x = 14 − 2 = 12.\nZeile 3: Also x = 3.\nZeile 4: In g: y = 3 · 3 − 2 = 7, also S(3 | 7).\nIn welcher Zeile steckt der erste Fehler, und wie groß ist x richtig?",
+     "schablone": "Fehler in Zeile □, richtig: x = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Aus 3x − 2 = −x + 14 folgt durch Addieren von x und 2: 4x = 14 + 2 = 16, also x = 4. y = 3 · 4 − 2 = 10, S(4 | 10).",
+    "o": {
+     "werte": [
+      2,
+      4
+     ]
+    }
+   },
+   "regel": "id.algebra.gleichung_loesen",
+   "loesung_rechnung": [
+    "2",
+    "(14 + 2) : 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das falsche x steht; der Fehler steckt in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "(14 − 2) : 4",
+     "beschreibung": "die −2 beim Verschieben auf die andere Seite nicht mit Vorzeichenwechsel genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "14 − 2",
+     "beschreibung": "vergessen, durch 4 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Vorzeichen beim Verschieben"
+  },
+  {
+   "kennung": "VT4-028",
+   "thema": "funktionen.linear",
+   "lernkarte": "schnittpunkte",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen Schnittpunkte durch Gleichsetzen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "schnittpunkte",
+    "t": "schnittpunkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Beim Gleichsetzen von y = 2x + 1 und y = 2x − 3 entsteht 2x + 1 = 2x − 3. Das führt auf 1 = −3. Was bedeutet das?"
+    },
+    "w": "1 = −3 stimmt für kein x. Es gibt also kein x, bei dem beide y-Werte gleich sind: kein Schnittpunkt. Beide Geraden haben m = 2 und laufen mit Abstand 4 nebeneinander.",
+    "a": [
+     "Die Geraden schneiden sich bei x = 0.",
+     "Die beiden Geraden sind dieselbe Gerade.",
+     "Die Geraden haben keinen Schnittpunkt.",
+     "Die Geraden schneiden sich bei x = −4."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.algebra.gleichung_loesen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Geraden schneiden sich bei x = 0.",
+     "beschreibung": "gemeint, 0 sei die Lösung, weil beide Seiten x enthalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Die beiden Geraden sind dieselbe Gerade.",
+     "beschreibung": "den Widerspruch 1 = −3 als wahre Aussage gedeutet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Geraden schneiden sich bei x = −4.",
+     "beschreibung": "aus 1 = −3 ein x ausgerechnet, indem 1 und 3 zusammengerechnet wurden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|widersprüchliches Gleichsetzen deuten"
+  },
+  {
+   "kennung": "VT4-029",
+   "thema": "funktionen.linear",
+   "lernkarte": "schnittpunkte",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen Schnittpunkte durch Gleichsetzen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "schnittpunkte",
+    "t": "schnittpunkte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Gerade y = 2x − 6 trifft die x-Achse im Punkt A und die y-Achse im Punkt B. Mit dem Ursprung O(0 | 0) bilden A und B ein Dreieck. Wie groß ist seine Fläche (eine Einheit = 1 cm, Ergebnis in cm²)?"
+    },
+    "w": "x-Achse: 0 = 2x − 6, also x = 3, A(3 | 0). y-Achse: x = 0, also y = −6, B(0 | −6). Das Dreieck hat die Seiten 3 und 6 am rechten Winkel bei O. Fläche = 3 · 6 : 2 = 9.",
+    "o": {
+     "wert": 9
+    }
+   },
+   "regel": "id.algebra.gleichung_loesen",
+   "loesung_rechnung": "3 · 6 : 2",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "rechnung": "3 · 6",
+     "beschreibung": "die Hälfte vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "6 : 2",
+     "beschreibung": "nur die Stelle auf der x-Achse angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "verknuepfen|Achsenschnittpunkte und Dreiecksfläche"
+  },
+  {
+   "kennung": "VT4-030",
+   "thema": "funktionen.linear",
+   "lernkarte": "schnittpunkte",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen berechnen Schnittpunkte durch Gleichsetzen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "schnittpunkte",
+    "t": "schnittpunkte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Mia hat 20 € gespart und legt jede Woche 2 € dazu. Jan hat 8 € und legt jede Woche 4 € dazu. Nach wie vielen Wochen haben beide gleich viel?"
+    },
+    "w": "Nach x Wochen hat Mia 20 + 2x und Jan 8 + 4x. Gleichsetzen: 20 + 2x = 8 + 4x, also 12 = 2x und x = 6. Probe: Beide haben dann 32 €.",
+    "o": {
+     "wert": 6
+    }
+   },
+   "regel": "id.algebra.gleichung_loesen",
+   "loesung_rechnung": "(20 − 8) : (4 − 2)",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "20 − 8",
+     "beschreibung": "nur den Unterschied der Startbeträge genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "(20 − 8) : 4",
+     "beschreibung": "nur durch Jans Betrag je Woche geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Einholen als Gleichsetzen"
+  },
+  {
+   "kennung": "VT4-031",
+   "thema": "funktionen.linear",
+   "lernkarte": "lage",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen entscheiden mit den Steigungen, ob Geraden parallel oder senkrecht sind. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "lage",
+    "t": "lage",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Gerade g hat die Gleichung y = 2x + 3. Die Gerade h steht senkrecht auf g und geht durch P(6 | 1). Wo trifft h die y-Achse? Gib den y-Wert an."
+    },
+    "w": "Senkrecht: m₁ · m₂ = −1, also 2 · m₂ = −1 und m₂ = −0,5. P einsetzen: 1 = −0,5 · 6 + t, also t = 1 + 3 = 4.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "1 + 0,5 · 6",
+   "fehlbilder": [
+    {
+     "antwort": -11,
+     "rechnung": "1 − 2 · 6",
+     "beschreibung": "die Steigung 2 von g übernommen (parallel statt senkrecht)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -2,
+     "rechnung": "1 − 0,5 · 6",
+     "beschreibung": "den Kehrwert 0,5 ohne Minus genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 13,
+     "rechnung": "1 + 2 · 6",
+     "beschreibung": "nur das Vorzeichen gewechselt: m = −2 statt −0,5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|senkrechte Gerade durch einen Punkt"
+  },
+  {
+   "kennung": "VT4-032",
+   "thema": "funktionen.linear",
+   "lernkarte": "lage",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen entscheiden mit den Steigungen, ob Geraden parallel oder senkrecht sind. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "lage",
+    "t": "lage",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft, ob g: y = 5x − 1 und h: y = −0,2x + 2 senkrecht sind.\nZeile 1: m₁ = 5 und m₂ = −0,2.\nZeile 2: Die Steigungen sind verschieden, also nicht parallel.\nZeile 3: Die Summe ist 5 + (−0,2) = 4,8, nicht −1.\nZeile 4: Also sind g und h nicht senkrecht.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m₁ · m₂?",
+     "schablone": "Fehler in Zeile □, m₁ · m₂ = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Für senkrechte Geraden zählt das Produkt, nicht die Summe: 5 · (−0,2) = −1. Also sind g und h senkrecht.",
+    "o": {
+     "werte": [
+      3,
+      -1
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "3",
+    "5 · (−0,2)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort der falsche Schluss steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Wert m₁ als Produkt genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "5 − 1",
+     "beschreibung": "5 und −1 verrechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Summe statt Produkt der Steigungen"
+  },
+  {
+   "kennung": "VT4-033",
+   "thema": "funktionen.linear",
+   "lernkarte": "lage",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen entscheiden mit den Steigungen, ob Geraden parallel oder senkrecht sind. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "lage",
+    "t": "lage",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Gerade g geht durch (0 | 1) und (2 | 5). Welche Gerade ist parallel zu g?"
+    },
+    "w": "Steigung von g: (5 − 1) : (2 − 0) = 2. Parallel heißt gleiche Steigung 2. Das ist y = 2x − 3.",
+    "a": [
+     "y = 2x − 3",
+     "y = 4x + 1",
+     "y = −2x + 5",
+     "y = 0,5x + 1"
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "y = 4x + 1",
+     "beschreibung": "den Höhenunterschied 4 als Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = −2x + 5",
+     "beschreibung": "das Vorzeichen der Steigung gewechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "y = 0,5x + 1",
+     "beschreibung": "den Kehrwert der Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Steigung aus zwei Punkten, dann parallel"
+  },
+  {
+   "kennung": "VT4-034",
+   "thema": "funktionen.linear",
+   "lernkarte": "lage",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen entscheiden mit den Steigungen, ob Geraden parallel oder senkrecht sind. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "lage",
+    "t": "lage",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Geraden g: y = 4x + 2 und h: y = −0,25x + 2 haben den gleichen y-Achsenabschnitt. Welche Aussage stimmt?"
+    },
+    "w": "m₁ · m₂ = 4 · (−0,25) = −1: senkrecht. Beide gehen durch (0 | 2), dort schneiden sie sich.",
+    "a": [
+     "Sie sind parallel.",
+     "Sie sind weder parallel noch senkrecht, schneiden sich aber in (0 | 2).",
+     "Sie sind dieselbe Gerade.",
+     "Sie sind senkrecht und schneiden sich in (0 | 2)."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie sind parallel.",
+     "beschreibung": "gleiches t mit gleicher Steigung verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Sie sind weder parallel noch senkrecht, schneiden sich aber in (0 | 2).",
+     "beschreibung": "das Produkt 4 · (−0,25) = −1 nicht gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Sie sind dieselbe Gerade.",
+     "beschreibung": "gleiches t als dieselbe Gerade gedeutet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "pruefen|gleiches t, senkrechte Steigungen"
+  },
+  {
+   "kennung": "VT4-035",
+   "thema": "funktionen.linear",
+   "lernkarte": "lage",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen entscheiden mit den Steigungen, ob Geraden parallel oder senkrecht sind. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "lage",
+    "t": "lage",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Vier Geraden: a: y = 2x + 1, b: y = −0,5x + 3, c: y = 2x − 4, d: y = 0,5x. Wie viele der sechs Paare (a und b, a und c, …) stehen senkrecht aufeinander?"
+    },
+    "w": "Senkrecht heißt m₁ · m₂ = −1. a und b: 2 · (−0,5) = −1. b und c: −0,5 · 2 = −1. Alle anderen Paare ergeben nicht −1 (a und c sind parallel, d ist mit keiner senkrecht). Es sind 2 Paare.",
+    "o": {
+     "wert": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "1 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "2 + 1",
+     "beschreibung": "das parallele Paar a und c mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur das Paar a und b gefunden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "mengen_zaehlen|Paare mit Produkt −1 zählen"
+  },
+  {
+   "kennung": "VT4-036",
+   "thema": "funktionen.linear",
+   "lernkarte": "einsetzen",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen setzen einen Parameterwert in eine Geradenschar ein. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "In der Schar y = k · x + 2 (k ist ein Parameter) geht eine Gerade durch P(3 | 11). Welchen Wert hat k, und welchen y-Wert hat diese Gerade bei x = 5?",
+     "schablone": "k = □, y = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "P einsetzen: 11 = k · 3 + 2, also 9 = 3k und k = 3. Die Gerade ist y = 3x + 2. Bei x = 5: y = 3 · 5 + 2 = 17.",
+    "o": {
+     "werte": [
+      3,
+      17
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "(11 − 2) : 3",
+    "3 · 5 + 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 9,
+     "rechnung": "11 − 2",
+     "beschreibung": "nach dem Abziehen nicht durch 3 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "rechnung": "11 + 2",
+     "beschreibung": "die 2 addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "3 · 5",
+     "beschreibung": "das Zahlglied 2 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 55,
+     "rechnung": "11 · 5",
+     "beschreibung": "den y-Wert von P mit 5 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|k aus einem Punkt, dann weiter einsetzen"
+  },
+  {
+   "kennung": "VT4-037",
+   "thema": "funktionen.linear",
+   "lernkarte": "einsetzen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen setzen einen Parameterwert in eine Geradenschar ein. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind setzt k = 2 in die Schar y = (k + 1) · x − 3 ein.\nZeile 1: Aus (k + 1) wird (2 + 1).\nZeile 2: y = 2 + 1 · x − 3.\nZeile 3: Also y = x − 1.\nZeile 4: Bei x = 4 ist y = 4 − 1 = 3.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist y bei x = 4 richtig?",
+     "schablone": "Fehler in Zeile □, richtig: y = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "In Zeile 2 ist die Klammer verloren gegangen: x wird mit (2 + 1) = 3 malgenommen. Richtig ist y = 3x − 3. Bei x = 4: 3 · 4 − 3 = 9.",
+    "o": {
+     "werte": [
+      2,
+      9
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "(2 + 1) · 4 − 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort die falsche Gleichung steht; die Klammer fehlt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "4 − 1",
+     "beschreibung": "die Klammer weggelassen und mit dem falschen Term weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "(2 + 1) · 4",
+     "beschreibung": "das Zahlglied −3 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Klammer beim Einsetzen vergessen"
+  },
+  {
+   "kennung": "VT4-038",
+   "thema": "funktionen.linear",
+   "lernkarte": "einsetzen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen setzen einen Parameterwert in eine Geradenschar ein. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Für k = 0, 1 und 2 entstehen aus y = k · x + 2 die Geraden y = 2, y = x + 2 und y = 2x + 2. Was haben alle Geraden dieser Schar gemeinsam?"
+    },
+    "w": "Bei x = 0 ist y immer 2, denn k · 0 = 0. Die Steigungen sind 0, 1 und 2 und die Geraden schneiden die x-Achse bei verschiedenen Stellen (oder gar nicht). Gemeinsam ist der Punkt (0 | 2).",
+    "a": [
+     "Sie haben dieselbe Steigung.",
+     "Sie gehen durch den Punkt (0 | 2).",
+     "Sie gehen durch den Ursprung.",
+     "Sie schneiden die x-Achse an derselben Stelle."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie haben dieselbe Steigung.",
+     "beschreibung": "gemeint, das Zahlglied lege die Steigung fest",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Sie gehen durch den Ursprung.",
+     "beschreibung": "t = 2 als Ursprung gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Sie schneiden die x-Achse an derselben Stelle.",
+     "beschreibung": "x-Achse und y-Achse verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|was bei einer Schar gleich bleibt"
+  },
+  {
+   "kennung": "VT4-039",
+   "thema": "funktionen.linear",
+   "lernkarte": "einsetzen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen setzen einen Parameterwert in eine Geradenschar ein. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Taxitarif lautet y = k · x + 2 (x in km, y in €; k ist der Preis je km). Eine Fahrt von 4 km kostet 14 €. Wie viel € kostet eine Fahrt von 10 km?"
+    },
+    "w": "k bestimmen: 14 = k · 4 + 2, also k = 3. Der Tarif ist y = 3x + 2. Bei x = 10: 3 · 10 + 2 = 32.",
+    "o": {
+     "wert": 32
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "(14 − 2) : 4 · 10 + 2",
+   "fehlbilder": [
+    {
+     "antwort": 35,
+     "rechnung": "14 : 4 · 10",
+     "beschreibung": "die Grundgebühr nicht beachtet, nur 14 : 4 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 140,
+     "rechnung": "14 · 10",
+     "beschreibung": "mit der Streckenzahl 10 einfach malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|k aus einer Fahrt, Grundgebühr beachten"
+  },
+  {
+   "kennung": "VT4-040",
+   "thema": "funktionen.linear",
+   "lernkarte": "einsetzen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen setzen einen Parameterwert in eine Geradenschar ein. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lea behauptet: „Bei jeder Geraden der Schar y = k · x + 2 ist der y-Wert bei x = 1 größer als 2.“ Für welches k stimmt das nicht?"
+    },
+    "w": "Bei x = 1 ist y = k + 2. Für k = −3 ist y = −1, das ist nicht größer als 2. Bei k = 4, 1 und 0,5 ergibt sich 6, 3 und 2,5.",
+    "a": [
+     "k = 4",
+     "k = 1",
+     "k = −3",
+     "k = 0,5"
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "k = 4",
+     "beschreibung": "k = 4 gibt y = 6, das ist größer als 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "k = 1",
+     "beschreibung": "k = 1 gibt y = 3, das ist größer als 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "k = 0,5",
+     "beschreibung": "k = 0,5 gibt y = 2,5, das ist größer als 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Behauptung über die Schar widerlegen"
+  },
+  {
+   "kennung": "VT4-041",
+   "thema": "funktionen.linear",
+   "lernkarte": "wirkung",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, was ein Parameter an der Geraden ändert. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "wirkung",
+    "t": "wirkung",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Gerade fällt, wenn sie von links nach rechts nach unten geht. Für welche k fällt die Gerade y = (4 − 2k) · x + 5?"
+    },
+    "w": "Fallend heißt: Der Faktor vor x ist kleiner als 0. 4 − 2k < 0 gilt, wenn 2k größer als 4 ist, also k > 2. Probe: k = 3 gibt −2x + 5, das fällt; k = 1 gibt 2x + 5, das steigt.",
+    "a": [
+     "k < 2",
+     "k > 2",
+     "k > −2",
+     "k < −2"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "k < 2",
+     "beschreibung": "4 − 2k > 0 gelöst statt 4 − 2k < 0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "k > −2",
+     "beschreibung": "durch −2 geteilt, ohne das Zeichen zu wechseln, und 4 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "k < −2",
+     "beschreibung": "4 − 2k < 0 zu −2k < −4 und dann k < −2 umgeformt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|fallende Gerade, Ungleichung mit negativem Faktor"
+  },
+  {
+   "kennung": "VT4-042",
+   "thema": "funktionen.linear",
+   "lernkarte": "wirkung",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, was ein Parameter an der Geraden ändert. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "wirkung",
+    "t": "wirkung",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist.\nZeile 1: Waagrecht heißt: Die Steigung ist 0.\nZeile 2: Die Steigung ist k, also k = 0.\nZeile 3: Die gesuchte Gerade ist y = (2 · 0 − 8) · x + 1.\nZeile 4: Das ist die waagrechte Gerade.\nIn welcher Zeile steckt der erste Fehler, und für welches k ist die Gerade richtig waagrecht?",
+     "schablone": "Fehler in Zeile □, richtig: k = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die Steigung ist der ganze Faktor vor x: 2k − 8. Er soll 0 sein: 2k = 8, also k = 4. Dann ist y = 0 · x + 1 = 1, waagrecht.",
+    "o": {
+     "werte": [
+      2,
+      4
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "8 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort die falsche Gerade entsteht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "k selbst als Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "nur 2k = 8 gelöst, ohne durch 2 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: k statt des ganzen Faktors als Steigung"
+  },
+  {
+   "kennung": "VT4-043",
+   "thema": "funktionen.linear",
+   "lernkarte": "wirkung",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, was ein Parameter an der Geraden ändert. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "wirkung",
+    "t": "wirkung",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "In der Schar y = 2x + k ändert sich k. Welche Aussage stimmt?"
+    },
+    "w": "Die Steigung 2 bleibt für jedes k gleich, die Geraden sind parallel. k ist das Zahlglied und verschiebt die Gerade: k = 0 gibt y = 2x, k = 3 gibt y = 2x + 3.",
+    "a": [
+     "Alle Geraden gehen durch den Ursprung; k dreht sie.",
+     "Alle Geraden gehen durch (0 | 2); k dreht sie.",
+     "Alle Geraden sind gleich steil; k verschiebt sie.",
+     "Alle Geraden schneiden die x-Achse an derselben Stelle."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Alle Geraden gehen durch den Ursprung; k dreht sie.",
+     "beschreibung": "k als Faktor vor x gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Alle Geraden gehen durch (0 | 2); k dreht sie.",
+     "beschreibung": "die Zahl 2 als Zahlglied gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Alle Geraden schneiden die x-Achse an derselben Stelle.",
+     "beschreibung": "Verschiebung mit gleicher Nullstelle verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Parameter im Zahlglied verschiebt"
+  },
+  {
+   "kennung": "VT4-044",
+   "thema": "funktionen.linear",
+   "lernkarte": "wirkung",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, was ein Parameter an der Geraden ändert. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "wirkung",
+    "t": "wirkung",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "In der Schar y = (3k − 2) · x + 1 wird k um 2 größer. Um wie viel wird die Steigung größer?"
+    },
+    "w": "Die Steigung ist 3k − 2. Wird k um 2 größer, wird 3k um 3 · 2 = 6 größer. Die Steigung wächst um 6. Probe: k = 1 gibt 1, k = 3 gibt 7; 7 − 1 = 6.",
+    "o": {
+     "wert": 6
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "3 · 2",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Änderung von k als Änderung der Steigung genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "3 · 2 − 2",
+     "beschreibung": "von der Änderung noch die 2 abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|k ändert sich, wie ändert sich die Steigung"
+  },
+  {
+   "kennung": "VT4-045",
+   "thema": "funktionen.linear",
+   "lernkarte": "wirkung",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, was ein Parameter an der Geraden ändert. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "wirkung",
+    "t": "wirkung",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für welchen Wert von k steht die Gerade y = (k − 2) · x + 1 senkrecht auf der Geraden y = 0,25x − 5?"
+    },
+    "w": "Senkrecht heißt: Produkt der Steigungen −1. (k − 2) · 0,25 = −1, also k − 2 = −4 und k = −2. Probe: Steigung −4, und −4 · 0,25 = −1.",
+    "o": {
+     "wert": -2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "−1 : 0,25 + 2",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "1 : 0,25 + 2",
+     "beschreibung": "den Kehrwert ohne Minus genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1.75,
+     "rechnung": "−0,25 + 2",
+     "beschreibung": "nur das Vorzeichen gewechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -4,
+     "rechnung": "−1 : 0,25",
+     "beschreibung": "k − 2 mit k verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Parameter im Faktor, senkrechte Lage"
+  },
+  {
+   "kennung": "VT4-046",
+   "thema": "funktionen.linear",
+   "lernkarte": "bueschel",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen suchen den gemeinsamen Punkt eines Geradenbüschels. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "bueschel",
+    "t": "bueschel",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Alle Geraden y = m · (x − 2) + 5 gehen durch einen gemeinsamen Punkt. Eine davon geht auch durch Q(6 | 13). Wie groß ist m bei ihr, und welchen y-Wert hat sie bei x = 0?",
+     "schablone": "m = □, y = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Q einsetzen: 13 = m · (6 − 2) + 5, also 8 = 4m und m = 2. Die Gerade ist y = 2 · (x − 2) + 5. Bei x = 0: y = 2 · (−2) + 5 = 1.",
+    "o": {
+     "werte": [
+      2,
+      1
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "(13 − 5) : (6 − 2)",
+    "2 · (0 − 2) + 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "(13 − 5) : (6 + 2)",
+     "beschreibung": "die Klammer mit + gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "13 − 5",
+     "beschreibung": "nicht durch 6 − 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Wert 5 des gemeinsamen Punkts als y-Wert bei x = 0 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "2 · (0 + 2) + 5",
+     "beschreibung": "die Klammer mit + gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|m aus Q, dann y bei x = 0"
+  },
+  {
+   "kennung": "VT4-047",
+   "thema": "funktionen.linear",
+   "lernkarte": "bueschel",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen suchen den gemeinsamen Punkt eines Geradenbüschels. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "bueschel",
+    "t": "bueschel",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht den gemeinsamen Punkt Z des Büschels y = m · (x + 4) − 1.\nZeile 1: Der Parameter m soll keinen Einfluss haben.\nZeile 2: Das klappt, wenn die Klammer (x + 4) den Wert 0 hat.\nZeile 3: Also ist x = 4.\nZeile 4: Dann ist y = −1, also Z(4 | −1).\nIn welcher Zeile steckt der erste Fehler, und wie heißt Z richtig?",
+     "schablone": "Fehler in Zeile □, richtig: Z(□ | □)",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "x + 4 = 0 heißt x = −4. Dort ist die Klammer 0, y = −1. Also Z(−4 | −1).",
+    "o": {
+     "werte": [
+      3,
+      -4,
+      -1
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "3",
+    "−4",
+    "−1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort der falsche Punkt steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "das Vorzeichen der Klammer nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "y-Wert mit dem falschen Vorzeichen übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Vorzeichen der Klammer"
+  },
+  {
+   "kennung": "VT4-048",
+   "thema": "funktionen.linear",
+   "lernkarte": "bueschel",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen suchen den gemeinsamen Punkt eines Geradenbüschels. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "bueschel",
+    "t": "bueschel",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Alle Geraden y = m · (x − 1) + 3 gehen durch Z(1 | 3). Wie viele dieser Geraden gehen durch Q(1 | 5)?"
+    },
+    "w": "Bei x = 1 ist die Klammer 0, also y = 3 für jedes m. Q hat bei x = 1 den y-Wert 5, das passt zu keinem m. Es gibt keine solche Gerade.",
+    "a": [
+     "Genau eine, denn für ein passendes m geht eine Gerade durch jeden Punkt.",
+     "Keine, denn bei x = 1 ist y für jedes m gleich 3.",
+     "Genau zwei, denn Q liegt über Z, eine Gerade steigt und eine fällt.",
+     "Unendlich viele, denn alle Geraden gehen durch denselben Punkt."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Genau eine, denn für ein passendes m geht eine Gerade durch jeden Punkt.",
+     "beschreibung": "gemeint, ein passendes m gebe es immer",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Genau zwei, denn Q liegt über Z, eine Gerade steigt und eine fällt.",
+     "beschreibung": "mit zwei Richtungen argumentiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Unendlich viele, denn alle Geraden gehen durch denselben Punkt.",
+     "beschreibung": "gemeint, alle gingen auch durch Q",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|ein Punkt, den keine Gerade des Büschels trifft"
+  },
+  {
+   "kennung": "VT4-049",
+   "thema": "funktionen.linear",
+   "lernkarte": "bueschel",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen suchen den gemeinsamen Punkt eines Geradenbüschels. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "bueschel",
+    "t": "bueschel",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Gleichung beschreibt alle Geraden mit der Steigung m, die durch Z(2 | −1) gehen?"
+    },
+    "w": "Bei x = 2 muss die Klammer 0 werden, also (x − 2). Dann ist y = −1. Das ergibt y = m · (x − 2) − 1.",
+    "a": [
+     "y = m · (x + 2) − 1",
+     "y = m · (x − 2) + 1",
+     "y = m · x − 1",
+     "y = m · (x − 2) − 1"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "y = m · (x + 2) − 1",
+     "beschreibung": "die Klammer mit dem falschen Vorzeichen geschrieben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "y = m · (x − 2) + 1",
+     "beschreibung": "das Vorzeichen des y-Werts von Z gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "y = m · x − 1",
+     "beschreibung": "den Punkt (0 | −1) statt Z benutzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Büschel aus dem gemeinsamen Punkt aufstellen"
+  },
+  {
+   "kennung": "VT4-050",
+   "thema": "funktionen.linear",
+   "lernkarte": "bueschel",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen suchen den gemeinsamen Punkt eines Geradenbüschels. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "bueschel",
+    "t": "bueschel",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Zwei Geraden des Büschels y = m · (x − 2) + 1 stehen senkrecht aufeinander. Eine hat m = 2. In welchem Punkt schneiden sich die beiden Geraden?",
+     "schablone": "(□ | □)",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Alle Geraden des Büschels gehen durch den gemeinsamen Punkt Z. Der Wert von m ist egal: Jede zwei Geraden des Büschels schneiden sich in Z(2 | 1).",
+    "o": {
+     "werte": [
+      2,
+      1
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "den Schnitt mit der y-Achse gemeint",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -3,
+     "rechnung": "2 · (0 − 2) + 1",
+     "beschreibung": "den y-Wert der Geraden bei x = 0 angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "2 · (4 − 2) + 1",
+     "beschreibung": "irgendeinen Punkt der Geraden m = 2 genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|zwei Geraden eines Büschels schneiden sich im gemeinsamen Punkt"
+  },
+  {
+   "kennung": "VT4-051",
+   "thema": "funktionen.linear",
+   "lernkarte": "deuten",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen sagen, was m und t in einer Sachsituation bedeuten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Handytarife: Tarif A kostet A(x) = 0,10x + 6 und Tarif B kostet B(x) = 0,20x + 2 (x in Minuten, Kosten in €). Die beiden Geraden schneiden sich in einem Punkt S. Was bedeutet S?"
+    },
+    "w": "Gleichsetzen: 0,10x + 6 = 0,20x + 2, also 4 = 0,10x und x = 40. Kosten: 0,10 · 40 + 6 = 10. S(40 | 10) heißt: Bei 40 Minuten kosten beide 10 €.",
+    "a": [
+     "Bei 10 Minuten kosten beide Tarife gleich viel, nämlich 40 €.",
+     "Bei 40 Minuten kostet Tarif A 10 € mehr als Tarif B.",
+     "Bei 40 Minuten kosten beide Tarife gleich viel, nämlich 10 €.",
+     "Bei 4 Minuten kosten beide Tarife gleich viel, nämlich 6,40 €."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.wachstum",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Bei 10 Minuten kosten beide Tarife gleich viel, nämlich 40 €.",
+     "beschreibung": "x und y des Schnittpunkts vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Bei 40 Minuten kostet Tarif A 10 € mehr als Tarif B.",
+     "beschreibung": "den Schnittpunkt als Unterschied der Preise gedeutet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Bei 4 Minuten kosten beide Tarife gleich viel, nämlich 6,40 €.",
+     "beschreibung": "falsch gerechnet: 0,1x = 4 zu x = 4 verkürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Schnittpunkt zweier Tarife deuten"
+  },
+  {
+   "kennung": "VT4-052",
+   "thema": "funktionen.linear",
+   "lernkarte": "deuten",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen sagen, was m und t in einer Sachsituation bedeuten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Funktion V(x) = 80 − 4x gibt an, wie viele Liter nach x Minuten in einem Tank sind.\nZeile 1: t = 80: Am Anfang sind 80 Liter im Tank.\nZeile 2: m = 4: In jeder Minute kommen 4 Liter dazu.\nZeile 3: Nach 5 Minuten sind 80 + 4 · 5 = 100 Liter im Tank.\nZeile 4: Der Tank wird also voller.\nIn welcher Zeile steckt der erste Fehler, und wie viele Liter sind nach 5 Minuten richtig im Tank?",
+     "schablone": "Fehler in Zeile □, richtig: □ Liter",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 1 stimmt. In Zeile 2 steht m = −4, nicht 4: Es fließen 4 Liter je Minute ab. Nach 5 Minuten: 80 − 4 · 5 = 60 Liter.",
+    "o": {
+     "werte": [
+      2,
+      60
+     ]
+    }
+   },
+   "regel": "id.funktionen.wachstum",
+   "loesung_rechnung": [
+    "2",
+    "80 − 4 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort die falsche Zahl 100 steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "80 + 4 · 5",
+     "beschreibung": "das Minus vor 4x übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "4 · 5",
+     "beschreibung": "nur die Änderung 4 · 5 ohne den Anfangswert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Vorzeichen von m deuten"
+  },
+  {
+   "kennung": "VT4-053",
+   "thema": "funktionen.linear",
+   "lernkarte": "deuten",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen sagen, was m und t in einer Sachsituation bedeuten. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Geschichte passt zu W(x) = 40 − 5x (x in Minuten, W in Litern)?"
+    },
+    "w": "t = 40: Anfangs 40 Liter. m = −5: Jede Minute 5 Liter weniger. Nach 5 Minuten sind es 40 − 25 = 15 Liter, nicht 0.",
+    "a": [
+     "Ein Becken hat 40 Liter und verliert jede Minute 5 Liter.",
+     "Ein Becken hat 5 Liter und bekommt jede Minute 40 Liter dazu.",
+     "Ein Becken hat 40 Liter und bekommt jede Minute 5 Liter dazu.",
+     "Ein Becken hat 40 Liter und ist nach 5 Minuten leer."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.funktionen.wachstum",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Ein Becken hat 5 Liter und bekommt jede Minute 40 Liter dazu.",
+     "beschreibung": "t und m vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ein Becken hat 40 Liter und bekommt jede Minute 5 Liter dazu.",
+     "beschreibung": "das Minus vor 5x übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ein Becken hat 40 Liter und ist nach 5 Minuten leer.",
+     "beschreibung": "40 : 5 falsch gedeutet: nach 5 Minuten wären es 15 Liter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Gleichung in eine Geschichte übersetzen"
+  },
+  {
+   "kennung": "VT4-054",
+   "thema": "funktionen.linear",
+   "lernkarte": "deuten",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen sagen, was m und t in einer Sachsituation bedeuten. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Handytarif kostet K(x) = 8 + 0,15x (x in Minuten, K in €). Der Anbieter erhöht den Preis je Minute von 0,15 € auf 0,20 €; die Grundgebühr bleibt. Um wie viel € steigt die Rechnung bei 100 Minuten?"
+    },
+    "w": "Alt: 8 + 0,15 · 100 = 23 €. Neu: 8 + 0,20 · 100 = 28 €. Unterschied 5 €.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "id.funktionen.wachstum",
+   "loesung_rechnung": "0,20 · 100 − 0,15 · 100",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "rechnung": "0,20 · 100",
+     "beschreibung": "nur den neuen Minutenpreis gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "0,15 · 100",
+     "beschreibung": "den alten Minutenpreis genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Preis je Minute ändert sich"
+  },
+  {
+   "kennung": "VT4-055",
+   "thema": "funktionen.linear",
+   "lernkarte": "deuten",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen",
+   "abgrenzung": "Die Übungen sagen, was m und t in einer Sachsituation bedeuten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Pflanze A ist nach x Wochen 6 + 3x cm hoch, Pflanze B 18 + x cm. Welche Aussage stimmt?"
+    },
+    "w": "A: t = 6, m = 3. B: t = 18, m = 1. A startet tiefer (6 gegen 18), wächst aber 3 − 1 = 2 cm je Woche mehr.",
+    "a": [
+     "Pflanze B wächst jede Woche mehr als Pflanze A, sie startet höher.",
+     "Pflanze A wächst jede Woche 2 cm mehr als Pflanze B.",
+     "Pflanze A ist von Beginn an höher als Pflanze B.",
+     "Beide Pflanzen wachsen gleich schnell, nur A startet tiefer."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.funktionen.wachstum",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Pflanze B wächst jede Woche mehr als Pflanze A, sie startet höher.",
+     "beschreibung": "Startwert und Wachstum je Woche verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Pflanze A ist von Beginn an höher als Pflanze B.",
+     "beschreibung": "t = 6 und t = 18 vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Beide Pflanzen wachsen gleich schnell, nur A startet tiefer.",
+     "beschreibung": "die Steigungen 3 und 1 nicht verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "groessenvergleich|Startwerte und Wachstum vergleichen"
+  }
+ ]
+}

@@ -157,9 +157,10 @@ def kontext(runde=None, auswahl_datei=None, ordner=None, plan_datei=None, themen
     rbl = lesen(WURZEL / 'inhalte/plan/regelbezug-lernkarten.json')['themen']
     bestand = defaultdict(list)     # (schluessel, lz) -> [(Quelle, Aufgabe)] (alle Vorräte aus inhalte/themen, Übungen aus den Runden)
     alt_test = {}                   # (schluessel, lz) -> alte Test-Aufgabe (inhalte/themen)
+    haupt = {e['schluessel'] for e in aw['einheiten'] if not e.get('ergaenzung')}
     for e in aw['einheiten']:
-        if e.get('ergaenzung'): continue    # Ergänzungsrunde (z. B. 3b): dieselbe Einheit steht schon als Haupteintrag in der Liste
-        s = e['schluessel']
+        if e.get('ergaenzung') and e['schluessel'] in haupt: continue    # Ergänzungsrunde (z. B. 3b): dieselbe Einheit steht schon als Haupteintrag in der Liste
+        s = e['schluessel']      # Ergänzungs-Einheit ohne Haupteintrag (Runde 4): Bestand und alte Test-Aufgaben werden trotzdem geladen (V15, V16)
         tf = themen_dir / f'{basis(s)}.json'
         if not tf.exists(): continue
         for i, a in enumerate(lesen(tf)['aufgaben']):

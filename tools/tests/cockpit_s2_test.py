@@ -144,8 +144,22 @@ def teil2(probe, einsp):
         assert 'COCKPIT-S2 PROBELAUF NICHT vollständig' in o3 and 'keine geeignete Etappe des Testkinds' in o3 and 'ABBRUCH' not in o3, o3
         # Diagnose-Abfrage (nur SELECT, braucht nur S1): Entscheidungsgrößen der Probe-Lage
         dg = j(pg, (AUS / 'cockpit_s2_diagnose_lesen.sql').read_text(encoding='utf-8'))
-        assert dg['kind_id'] == 3 and dg['etappen_mit_karte_moeglich'] >= 1 and dg['probe_neu_waehlt'] and 'aufgaben' in dg['probe_alt'], dg
-        fa.append('Probe ohne geeignete Etappe: NICHT vollständig (Kartenprüfung übersprungen), kein Abbruch; Diagnose-Abfrage liefert die Größen')
+        assert dg['kind_id'] == 3 and dg['etappen_mit_karte_moeglich'] >= 1 and dg['probe_waehlt'] and all('gruende' in x for x in dg['etappen']), dg
+        # wie live: offene Mischkarten des Testkinds (aktuell und veraltet) in allen Etappen -> Diagnose nennt den Grund; die Probe stellt ihre Lage selbst her
+        mk3 = j(pg, "select schule.mischkarten(3, 10, 8);")
+        assert mk3, 'Testkind bekommt Mischkarten'
+        pg.sql("update schule.misch_ausgabe set ausgegeben_am = now() - interval '2 days' where lernender_id = 3 and eingeloest_am is null and verfallen_am is null "
+               "and id = (select min(id) from schule.misch_ausgabe where lernender_id = 3 and eingeloest_am is null and verfallen_am is null);")
+        dg = j(pg, (AUS / 'cockpit_s2_diagnose_lesen.sql').read_text(encoding='utf-8'))
+        gr = {g for x in dg['etappen'] for g in x['gruende']}
+        assert {'offene_mischkarte_aktuell', 'offene_mischkarte_veraltet'} <= gr and dg['offene_mischkarten']['aktuell'] >= 1, dg
+        ma0 = text(pg, "select md5(string_agg(m::text, '|' order by m.id)) from schule.misch_ausgabe m where lernender_id = 3;")
+        o4 = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'COCKPIT-S2 PROBELAUF bestanden' in o4 and 'offene Mischkarten in der Probe abgeschlossen' in o4, o4
+        assert text(pg, "select md5(string_agg(m::text, '|' order by m.id)) from schule.misch_ausgabe m where lernender_id = 3;") == ma0
+        pg.sql("update schule.misch_ausgabe set verfallen_am = now() where lernender_id = 3 and verfallen_am is null and eingeloest_am is null;")
+        fa.append('Probe ohne geeignete Etappe: NICHT vollständig; mit offenen Mischkarten des Testkinds: Probe schließt sie in der Untertransaktion ab, '
+                  'Karte geprüft, Ausgaben danach unverändert; Diagnose nennt die Gründe je Etappe')
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
         assert out2[out2.index('COCKPIT-S2 PROBELAUF'):].split(';')[0] == out[out.index('COCKPIT-S2 PROBELAUF'):].split(';')[0]
         fa.append('Probelauf auch in einer umschließenden Untertransaktion')
@@ -216,7 +230,16 @@ def teil2(probe, einsp):
         assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 0, 'offene Ausgaben zählen mit'
         pg.sql("update schule.misch_ausgabe set verfallen_am = now() where lernender_id = 1 and eingeloest_am is null;")
         assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 1
+        # veraltete offene Ausgabe (älter als 24 h) und Ausgabe aus einem anderen Flug blockieren nicht (Nachtrag 03.12.)
+        pg.sql("update schule.misch_ausgabe set verfallen_am = null, ausgegeben_am = now() - interval '2 days' where lernender_id = 1 and eingeloest_am is null "
+               "and id in (select max(id) from schule.misch_ausgabe where lernender_id = 1 group by aufgabe_id);")
+        assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 1, 'veraltete Ausgabe blockiert nicht'
+        pg.sql("update schule.misch_ausgabe set ausgegeben_am = now(), einheit_id = 11 where lernender_id = 1 and eingeloest_am is null and verfallen_am is null;")
+        assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 1, 'Ausgabe eines anderen Flugs blockiert nicht'
+        assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 11);")) == 0, 'im selben Flug blockiert sie'
+        pg.sql("update schule.misch_ausgabe set verfallen_am = now() where lernender_id = 1 and eingeloest_am is null and verfallen_am is null;")
         pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_nachpruefung_je_lerntag';")
+        fa.append('Offene Mischkarte blockiert nur, solange sie gültig ist (dieser Flug, jünger als 24 h)')
         fa.append('Nachprüfungskarten vor der fälligen Wiederholung (rang 1, 2), je Etappe eine, ohne Neue Aufgabe; Tageshöchstzahl mit offenen Ausgaben')
 
         # Antwort heute in A (Mischkarte, richtig): gezählt 1 -> Zustand nachpruefung; heute keine weitere Karte für A; Zurücknehmen geht nicht mehr

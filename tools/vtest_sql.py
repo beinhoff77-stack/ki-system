@@ -72,7 +72,7 @@ WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125, ohne=[]),
 REGEL_OHNE_KATALOG = {'1': set(), '2': set(), '3': set()}
 # Einheiten ohne max_r in inhalte/plan/rollend-einheiten.json (nie mit Übungs-Runden beliefert): Test-Platz ab 0 + 80000 + 1000·Block. Belegt ist der Platz
 # dann nur, wenn live eine Aufgabe der Einheit reihenfolge ≥ 80000 hat – das Paket prüft „Platz belegt“ und bricht sonst ab.
-OHNE_MAX_R = {'gleichungen.formeln'}
+OHNE_MAX_R = {'gleichungen.formeln', 'funktionen.gebrochen'}      # funktionen.gebrochen (Einheit 15, Paket 8): Bestands-Berichtigungen liegen dort auf 90001 bis 90011, die Plätze des Pakets ab 92001
 KATALOG_KENNUNGEN = WURZEL / 'inhalte/mathe-profi/regeln-uebersicht/kennungen.json'
 # Schema-Aufgabe je Lernziel, wo die JSON-Dateien das Feld `schema` (noch) nicht tragen – aus den Berichten der Schreiber (letzter Stand).
 # Trägt eine Datei das Feld, gilt es; ein Widerspruch zu dieser Liste ist ein Fehler.
@@ -110,7 +110,7 @@ def daten(k, nur=None):
     fehler, _, je, ein = P.runde_pruefen(k)
     if fehler:
         raise SystemExit('ABBRUCH (Prüfung wie tools/vtest_pruefen.py):\n  ' + '\n  '.join(fehler[:60]) + (f'\n  … ({len(fehler)} Fehler)' if len(fehler) > 60 else ''))
-    if not 1 <= k['block'] <= 9: raise SystemExit('block 1..9 (Platzschema)')
+    if not 1 <= k['block'] <= 12: raise SystemExit('block 1..12 (Platzschema)')
     if nur is not None and set(nur) - set(ein): raise SystemExit(f'Einheiten {sorted(set(nur) - set(ein))} nicht in Runde {k["runde"]}')
     gruppen = []
     for s in sorted(ein, key=lambda s: k['plan'][s]['id']):
@@ -670,6 +670,34 @@ PAKETE = {'6': dict(
 -- NICHT im Paket: Aufgaben mit „vorrat“: true (funktionen.grundbegriffe: 10 Zusatzaufgaben VT3-065, 070, 074, 077, 080, 084, 088, 091, 095, 098, je eine Korrektur- und eine Sicherungs-Aufgabe der fünf Lernziele; groessen.proportional_teil2: VT5-036 bis 040, das ganze Lernziel erkennen).
 -- VT5-036 trägt pool test und ersetzt_test, ist aber Vorrat und wird nicht eingespielt: für die Etappe „begriff“ der Einheit 304 ist VT5-046 (Lernziel pruefen) die Test-Aufgabe.
 """,
+    regel_ohne_katalog=set()),
+# Paket 8 (Urteile 1392/1394): fünf Themen aus vtest-8 (Brüche, Dezimalzahlen) und vtest-9 (LGS, Kreisberechnung, gebrochen-rationale Funktionen). Voraussetzung: Pakete 6 und 7 eingespielt (nicht verlangt).
+# block: auswahl.json trägt für die Runden 8 und 9 je „Block 10“ (Stand der Schreiber-Zweige, unverändert übernommen). Block 10 (Test-Platz max_r + 90000 + Nr.) liegt in den Einheiten 9, 10, 15, 22 und 29
+# auf den Plätzen der Bestands-Berichtigungen (BB3, BB5, BB8a, BBT1, BB7: 90001 bis 90863) – z. B. Einheit 9: 861 + 90000 + 1 = 90862 = BB8-007. Darum eigene Blöcke 11 (Runde 8) und 12 (Runde 9).
+# alt_live: In Einheit 29 weichen drei aktive Alt-Tests (umfang, flaeche, zusammengesetzt) von inhalte/themen ab: sie stammen aus den Berichtigungs-Paketen BBT1 (BBT1-03, BBT1-04) und BB7 (BB7-14);
+# ihr Inhalt wird aus den Paket-Dateien gelesen und ersetzt für den Fingerabdruck der „alten Test-Aufgabe“ die historische Fassung.
+'8': dict(
+    kz='VTP8', dateiname='vtest8', paket6_datei='vtest6_einspielen.sql',
+    runden={'8': ['bruch.brueche', 'bruch.dezimal'], '9': ['gleichungen.lgs2', 'messen.kreisberechnung', 'funktionen.gebrochen']},
+    quellen={'8': 'e6ecb4e3', '9': 'f4cc87fb'},
+    block={'8': 11, '9': 12},
+    plan_id={'funktionen.gebrochen': 15},      # Einheit 15 (Auftrag 1394; BB5-01 und BB8-033 liegen dort, Lernziel achsenpunkte); in auswahl.json/rollend-einheiten.json steht keine id
+    alt_live={('messen.kreisberechnung', 'umfang'): ('bbt1/testaufgaben1_einspielen.sql', 'BBT1-03'),
+              ('messen.kreisberechnung', 'flaeche'): ('bbt1/testaufgaben1_einspielen.sql', 'BBT1-04'),
+              ('messen.kreisberechnung', 'zusammengesetzt'): ('bb7/bestand_berichtigung7_einspielen.sql', 'BB7-14')},
+    md5={'vtest-9/gleichungen.lgs2': 'cf371900d53aee6d2d3b5227f4c8cdd4', 'vtest-9/messen.kreisberechnung': '389f332cf236eafe7d5ced42101e868e',
+         'vtest-9/funktionen.gebrochen': '91b5aee80daec21b7be3e2aaf339f2fe', 'vtest-8/bruch.brueche': '3a64054127a6fe9c09805712ddf336a2',
+         'vtest-8/bruch.dezimal': 'd052d09a41f3f0b46d02b4b870db5b5a'},
+    soll=dict(lernziele=42, aufgaben=210),
+    kopf="""-- PAKET 8 (Urteile 1392/1394): fünf Themen – bruch.brueche (Einheit 9, 14 Lernziele), bruch.dezimal (10, 8), gleichungen.lgs2 (22, 9), messen.kreisberechnung (29, 6), funktionen.gebrochen (15, 5).
+-- Pakete 6 und 7 dürfen als eingespielt vorausgesetzt werden, werden aber nicht verlangt (andere Einheiten, andere Kennungen VT8-001 bis 110, VT9-001 bis 100).
+-- PLÄTZE (reihenfolge): eigene Blöcke 11 (Brüche, Dezimalzahlen) und 12 (LGS, Kreis, gebrochen-rationale Funktionen): Test max_r + 80000 + 1000·Block + Nr. (Einheit 15 ohne max_r: ab 0), Korrektur/Sicherung
+-- −100000 + 1000·Block + laufende Nr. Block 10 (Vorgabe der Schreiber-Zweige) läge auf den Plätzen der Bestands-Berichtigungen (90001 bis 90863). Ist ein Platz oder eine Kennung trotzdem belegt, bricht das Paket hart ab.
+-- ALTE TEST-AUFGABEN IN EINHEIT 29: Die live aktiven Test-Aufgaben der Lernziele umfang, flaeche und zusammengesetzt (Plätze 90630, 90637, 90660) weichen von inhalte/themen ab; sie stammen aus den Paketen
+-- BBT1 (BBT1-03, BBT1-04) und BB7 (BB7-14). Das Paket erkennt als „alte Test-Aufgabe“ genau diese Fassungen (Frage, Antworten, Lösung, Teilfähigkeit); steht live etwas anderes da, bricht es ab
+-- („alte Test-Aufgabe … gefunden, erwartet genau 1“). In diesen drei Lernzielen ersetzt der neue Verstehens-Test eine bereits anspruchsvolle Aufgabe (Stufe 3 bzw. 2, Typ transfer, verknuepfen bzw. ohne).
+-- NICHT GEBUNDEN: karte_buchen, einheit_lesen_intern (STUFE3-REGEL), api.schule_lernstand, schule.reise_karte (KIND-S1) – das Paket liest und ändert sie nicht.
+""",
     regel_ohne_katalog=set())}
 
 
@@ -703,6 +731,11 @@ def paket_kontext(nr, runde, argv):
             ok.setdefault(x['thema'], []).append(x['lernkarte'])
     ein = [dict(e, verstehen=[l for l in e['verstehen'] if l in ok[e['schluessel']]]) for e in src['einheiten'] if str(e.get('runde')) == runde and e['schluessel'] in ok]
     if {e['schluessel'] for e in ein} != set(ok): raise SystemExit(f'Runde {runde}: Einheiten ohne Eintrag in auswahl.json: {sorted(set(ok) - {e["schluessel"] for e in ein})}')
+    for e in ein:      # Einheit ohne id in auswahl.json (funktionen.gebrochen, Runde 9: plan_zusatz.id null): die id des Pakets (nur im Speicher; die Datei bleibt unverändert)
+        pid = PAKETE[nr].get('plan_id', {}).get(e['schluessel'])
+        if pid is not None and e.get('id') is None:
+            e['id'] = pid
+            if e.get('plan_zusatz') and e['plan_zusatz'].get('id') is None: e['plan_zusatz'] = {**e['plan_zusatz'], 'id': pid}
     aw = {**src, 'einheiten': ein}
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / 'auswahl.json'
@@ -710,6 +743,35 @@ def paket_kontext(nr, runde, argv):
         k = P.kontext(**{**opt, 'runde': runde, 'auswahl_datei': f, 'ordner': ordner, 'nur_dateien': set(dateien)})
     if runde in PAKETE[nr].get('block', {}): k['block'] = PAKETE[nr]['block'][runde]      # eigener Platz-Block des Pakets (Paket 7)
     return k
+
+
+def alt_live(datei, kennung):
+    """Alte Test-Aufgabe, wie sie LIVE aktiv ist: Inhalt der neuen (berichtigten) Aufgabe aus einem früheren Berichtigungs-Paket (tools/tests/aus/<datei>, Zeile <kennung>).
+    Rückgabe: frage, antworten, loesung, teilfaehigkeit, Platz, Stufe – so, wie schule.aufgaben_einfuegen sie aus der Zeile des Pakets (Feld f, a, o, t, r, s) schreibt."""
+    t = (AUS / datei).read_text(encoding='utf-8')
+    zeilen = []
+    for x in t.split('\n'):
+        if not x.startswith(f"    ('{kennung}', "): continue
+        for b in re.findall(r'\$bbj\$(.*?)\$bbj\$', x, re.S):
+            try: d = json.loads(b)
+            except ValueError: continue
+            if isinstance(d, dict) and {'l', 'p', 'f', 'o', 'r'} <= set(d): zeilen.append(d)
+    if len(zeilen) != 1 or zeilen[0]['p'] != 'test': raise SystemExit(f'{datei}: {kennung}: {len(zeilen)} Test-Zeilen gefunden (erwartet genau 1)')
+    zeile = zeilen[0]
+    return dict(f=zeile['f'], a=zeile.get('a'), o=zeile['o'], t=zeile['t'], r=zeile['r'], s=zeile.get('s'), g=zeile.get('g'), l=zeile['l'], y=zeile.get('y'), row=zeile)
+
+
+def alt_live_setzen(pk, gruppen):
+    """Paket 8: die live aktiven Alt-Tests (aus Berichtigungs-Paketen) ersetzen die historische Fassung aus inhalte/themen als „alte Test-Aufgabe“ der Gruppe."""
+    for (s, l), (datei, kennung) in pk.get('alt_live', {}).items():
+        g = [x for x in gruppen if x['s'] == s and x['l'] == l]
+        if len(g) != 1: raise SystemExit(f'alt_live {s}/{l}: {len(g)} Gruppen gefunden')
+        g = g[0]
+        a = alt_live(datei, kennung)
+        if a['l'] != l: raise SystemExit(f'alt_live {s}/{l}: {kennung} gehört zum Lernziel {a["l"]}')
+        if (g['af'], g['aa'], g['ao']) == (a['f'], a['a'], a['o']): raise SystemExit(f'alt_live {s}/{l}: unterscheidet sich nicht von der historischen Test-Aufgabe (Eintrag überflüssig)')
+        g['hist'] = dict(af=g['af'], aa=g['aa'], ao=g['ao'], alt_t=g['alt_t'])
+        g.update(af=a['f'], aa=a['a'], ao=a['o'], alt_t=a['t'], alt_platz=a['r'], alt_quelle=f'{datei} {kennung}')
 
 
 def paket_daten(nr, argv):
@@ -723,6 +785,7 @@ def paket_daten(nr, argv):
     for g in gruppen:
         c = Counter(it['pool'] for it in g['items'])
         if (c['test'], c['korrektur'], c['sicherung']) != (1, 2, 2): raise SystemExit(f'{g["gk"]}: {dict(c)} (verlangt je Lernziel 1 Test, 2 Korrektur, 2 Sicherung)')
+    alt_live_setzen(pk, gruppen)
     kn = [it['k'] for g in gruppen for it in g['items']]
     if len(set(kn)) != len(kn): raise SystemExit(f'Paket {nr}: doppelte Kennungen')
     soll = pk['soll']

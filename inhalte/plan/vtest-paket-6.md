@@ -59,3 +59,9 @@ Einheiten-ids und Lernziele laut `rollend-einheiten.json`; alte Test-Aufgabe je 
 
 ## Nachtrag (Urteil 1379): Einheit 28, Etappe „netz“
 In Einheit 28 (messen.koerper_darstellung), Etappe „netz“ ist die historische Test-Aufgabe gesperrt. Die App zieht dort eine andere, unmarkierte freigegebene Aufgabe als Test. Nach dem Einspielen von Paket 6 wählt der Verstehens-Modus den neuen Test.
+
+### Ergänzung (Urteil 1384): die Aufgaben-ids im Fall Einheit 28 / netz (live gelesen)
+- **16541**: die historische Test-Aufgabe der Etappe „netz“, gesperrt (`freigegeben = false`). Paket 6 erkennt sie trotzdem als „alte Test-Aufgabe“ (die Erkennung verlangt nicht „freigegeben“), `aufgabe_vtest.ersetzt_test` von VT5-056 zeigt auf sie.
+- **52512**: die andere, unmarkierte (nicht in `aufgabe_vtest`) freigegebene Test-Aufgabe derselben Etappe. Sie zieht im bisherigen Modus (Schalter `verstehen_test_an` 0) und für alle Kinder ohne Verstehens-Modus.
+- **VT5-056**: im Verstehens-Modus (Schalter 1, bei 2 für das Testkind) der Test der Etappe; produktiv als Aufgabe **55585** eingespielt.
+- Die beiden Auswahlmodi sind als Nachbaufall in `tools/tests/vtest8_test.py` festgehalten (`netz_fall`, `netz_pruefen`): historische Test-Aufgabe gesperrt, unmarkierter Test dazu, dann Paket 6. Schalter 0: Flugtest enthält den unmarkierten Test, weder die gesperrte noch VT5-056; Schalter 1: VT5-056, weder die gesperrte noch den unmarkierten. Im Nachbau haben die Aufgaben andere ids; die live-ids stehen nur hier.

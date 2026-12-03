@@ -44,6 +44,14 @@ def teil1():
     print('Teil 1 bestanden: Dateien auf dem Stand, Paket ohne DROP/DELETE/Trigger, Lese-Datei nur SELECT, Anker in den Repo-Fassungen genau einmal')
 
 
+def variante(ls, rk):
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = subprocess.run([sys.executable, '-I', 'tools/tests/kind_s1_einspielen.py', '--variante', ls, rk, d], capture_output=True, text=True, cwd=str(WURZEL))
+        assert p.returncode == 0, p.stderr
+        return {n: (Path(d) / n).read_text(encoding='utf-8') for n in ('kind_s1_einspielen.sql', 'kind_s1_probe.sql')}
+
+
 def text(pg, sql):
     return pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + sql).strip()
 
@@ -123,15 +131,21 @@ def teil2():
         le = j(pg, (AUS / 'kind_s1_lesen.sql').read_text(encoding='utf-8'))
         assert le[E.LS]['anker'] == 1 and le[E.LS]['neu'] == 0 and le[E.RK]['anker'] == 1 and le[E.RK]['neu'] == 0, le
         print('Lese-Datei bestanden:', {k: le[k] for k in (E.LS, E.RK)})
-        out = pg.sql((AUS / 'kind_s1_probe.sql').read_text(encoding='utf-8'), 'KIND-S1 PROBELAUF')
+        # ausgelieferte Dateien sind an den Live-md5 gebunden: gegen den Nachbau Abbruch, nichts geändert
+        for n in ('kind_s1_einspielen.sql', 'kind_s1_probe.sql'):
+            pg.sql((AUS / n).read_text(encoding='utf-8'), 'hat nicht den geprüften Stand')
+        v = variante(le[E.LS]['md5'], le[E.RK]['md5'])          # Variante mit dem md5 des Nachbaus
+        out = pg.sql(v['kind_s1_probe.sql'], 'KIND-S1 PROBELAUF')
         kern = out[out.index('KIND-S1 PROBELAUF'):].split('\n')[0]
-        assert 'PROBELAUF bestanden' in kern and len(kern) < 600, kern
+        assert 'PROBELAUF bestanden' in kern and len(kern) < 600 and f"{le[E.LS]['md5']} -> " in kern, kern
         assert 'tage' not in j(pg, "select api.schule_lernstand('leiter', '{\"lernender_id\": 1}');"), 'Probe zurückgerollt'
         print('Probe:', kern)
-        out = pg.sql((AUS / 'kind_s1_einspielen.sql').read_text(encoding='utf-8'))
+        out = pg.sql(v['kind_s1_einspielen.sql'])
         assert 'KIND-S1 eingespielt' in out, out[-500:]
-        assert 'schon eingespielt, nichts geändert' in pg.sql((AUS / 'kind_s1_einspielen.sql').read_text(encoding='utf-8'))
-        assert 'PROBELAUF bestanden – schon eingespielt' in pg.sql((AUS / 'kind_s1_probe.sql').read_text(encoding='utf-8'), 'KIND-S1 PROBELAUF')
+        assert 'schon eingespielt, nichts geändert' in pg.sql(v['kind_s1_einspielen.sql'])
+        o2 = pg.sql(v['kind_s1_probe.sql'], 'KIND-S1 PROBELAUF')
+        assert 'PROBELAUF bestanden' in o2 and '– schon eingespielt, nichts geändert;' in o2, o2[-500:]
+        pg.sql(variante('f' * 32, le[E.RK]['md5'])['kind_s1_einspielen.sql'], 'neuer Stand passt nicht zum geprüften')   # Zweitlauf nur auf genau diesem Stand
         le = j(pg, (AUS / 'kind_s1_lesen.sql').read_text(encoding='utf-8'))
         assert le[E.LS]['neu'] == 1 and le[E.RK]['neu'] == 1 and 'jit=off' in le[E.LS]['jit'] and 'jit=off' in le[E.RK]['jit'], le
         # bestehende Felder unverändert

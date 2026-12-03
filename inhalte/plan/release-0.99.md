@@ -124,3 +124,24 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 | lernen/schule.js | 300a2a6abdf8d1a848b7a0887c3d688b |
 | app.js | 5d2ed7de8cd026de99cfdef8555ee4d8 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
+
+## Release 0.99.6 (Cache v200, nicht live) – Rücknahme = 0.99.5 (Cache v199)
+- **Kind-Seite des Lehrers, Reiter „Überblick“** nach dem bestätigten Entwurf 4 (`inhalte/design/kindseite/entwurf4`, Zweig helfer-design-ww5); ersetzt die bisherigen Überblick-Karten (`viewKindUeberblick` → `lernKindseite`).
+  - **Entwicklung:** „Letzte 7 Tage“ = gleitende 7 Ortstage einschließlich heute (Lerntage aus `lernstand.lerntage`, Etappen aus `sitzt_am` je Etappe, Flüge aus dem Flugtest-Stempel der Reisekarte; Bordkarten und % richtig aus `lernstand.woche`). Ziel als ein Wert mit Lage, „zuletzt …“. Stand je Klasse × Schulart als kleine Tabelle (Hauptschulart zuerst und hervorgehoben; zu: Klassen unter der eigenen zusammengefasst als Minimum, eigene, nächste). „Details“: Kl. 5–10 einzeln, Vorwoche (Lerntage, Etappen, Flüge), Abstand zum Ziel, Einstufung, eingeplanter Zusatz.
+  - **Drei Abschnitte, jeder Flug in genau einem:** „Gerade dran“ (Stufe dran; mehrere möglich; „Test offen“ bei offenem Flugtest; Kopf klappt alle auf), „Als nächstes“ (Stufe kommt, im Plan, noch keine Etappe angefangen; Reihenfolge = Plan-Platz; „Fahrplan ändern“), „Fertig“ (komplett/wiederholung; nach Flug | nach Tag, Wahl je Gerät gemerkt; letzte 7 Tage, „Ältere anzeigen“ für Tag 8–14 bzw. ältere Flüge; „Kann schon, ohne Datum“). Überall Land hinter dem Flug, Stadt hinter der Etappe, Datum klein dahinter; Zeichen ✓ ↺ ▶ ○ ★ mit Legende.
+  - **Rest als schlanke Zeilen:** „Zu besprechen · n“ (Zahl und Titel aus dem Cockpit, Sprung nach „Was wackelt“; 0 = „Nichts zu besprechen“; Server ohne Cockpit: Sprung ohne Zahl), „Fahrplan ändern“, „Ziel pflegen“ (öffnet die Ziel-Karte in der Seite; Adresse `#/kind/<id>-ueberblick-ziel` öffnet sie direkt), „Verwaltung“ (Einstellen-Blatt), Notiz (neueste aus `schule_plan_lesen`) mit „Bearbeiten“.
+  - Unbekannter Stand nie als Nullen: Lernstand, Reisekarte, Matrix oder Cockpit nicht abrufbar bzw. unvollständig → an ihrer Stelle „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (liest frisch, `lernNochmal`). Expeditionen stehen weiter darunter.
+  - Tests: „0.99.6 Kind-Seite …“ (drei Tests: Entwicklung/Abschnitte/Fertig nach Tag bei 390/820/1280 mit Tippflächen, Querrollen, Kontrast; Zustände leer, mehrere dran, Flugtest offen, nichts fertig, „kann schon“, Ziel fehlt, Server ohne Ziel; Stand unbekannt). Alte Überblick-Tests auf die neue Seite umgestellt (LW-3, LZ-App, KJ, WK F3, App-24/1322: Ziel-Karte über `-ziel`).
+  - **Fehlende Serverdaten** (nicht geraten, siehe Bericht): Bordkarten/% richtig der Vorwoche; `woche` ist 7×24 h nach Serveruhr statt 7 Ortstage; frühere Landedaten einer Etappe (nur letztes `sitzt_am`, daher „Fertig nach Tag“ nur mit der letzten Landung); „wieder gelandet“ (↺ steht für „wieder offen“); `test_offen` nur aus der Matrix; Datum für „kann schon“.
+- Versionen 0.99.6 überall, Cache v200.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | d2d21cec74501abc01bcc95cf5da8dde |
+| style.css | 98b59744c716c8efc76a483781640d03 |
+| sw.js | f23affa1c624e65c7b290e727f21a487 |
+| index.html | 30ba947264e1f4acd61dcd094a2dbdf0 |
+| lernen/index.html | af64947bb4a5f371789ea93ae8014c7a |
+| lernen/schule.js | bdfe6321146ddeff32c50a7dadacabdc |
+| app.js | 9719d3e816f126f3f1de4161f0b25171 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

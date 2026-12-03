@@ -139,7 +139,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Bei 250 Würfen eines Würfels fiel die Sechs 40-mal. Zeile 1: Die Sechs fiel 40-mal bei 250 Würfen. Zeile 2: Die relative Häufigkeit ist 250 : 40 = 6,25. Zeile 3: Das sind 625 %. Zeile 4: Die Sechs fiel also in 625 % der Würfe. In welcher Zeile steckt der erste Fehler, und wie viel Prozent ist die relative Häufigkeit richtig?",
+     "text": "Bei 250 Würfen eines Würfels fiel die Sechs 40-mal.\nZeile 1: Die Sechs fiel 40-mal bei 250 Würfen.\nZeile 2: Die relative Häufigkeit ist 250 : 40 = 6,25.\nZeile 3: Das sind 625 %.\nZeile 4: Die Sechs fiel also in 625 % der Würfe. In welcher Zeile steckt der erste Fehler, und wie viel Prozent ist die relative Häufigkeit richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ %",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -418,7 +418,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einem Säulendiagramm (Hochachse beginnt bei 0) unterscheiden sich zwei Säulen um 2 cm in der Höhe. Das Diagramm wird mit einem anderen Maßstab neu gezeichnet. Dort unterscheiden sich dieselben Säulen um 5 cm, und die kleinere der beiden Säulen ist 10 cm hoch. Wie hoch war die kleinere Säule im alten Diagramm (in cm)?"
+     "text": "Ein Säulendiagramm (Hochachse beginnt bei 0) wird mit einem anderen Maßstab neu gezeichnet. Zwei Säulen unterscheiden sich vorher um 2 cm, nachher um 5 cm; nachher ist die kleinere 10 cm hoch. Wie hoch war sie vorher (in cm)?"
     },
     "w": "Beim Neuzeichnen werden alle Höhen mit demselben Faktor gestreckt. Der Unterschied wächst von 2 cm auf 5 cm, der Faktor ist also 5 : 2 = 2,5. Die kleinere Säule war vorher 10 : 2,5 = 4 cm hoch.",
     "o": {
@@ -472,7 +472,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zeile 1: In einem Säulendiagramm (Hochachse beginnt bei 0) steht 1 cm für 6 Kinder. Zeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch. Zeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus. Zeile 4: Das sind nicht viele Kinder mehr. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
+     "text": "Zeile 1: In einem Säulendiagramm (Hochachse beginnt bei 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch.\nZeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus.\nZeile 4: Das sind nicht viele Kinder mehr. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
      "schablone": "Fehler in Zeile □, richtig: □ Kinder",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -755,7 +755,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Säulendiagramm (Hochachse beginnt bei 0) zeigt die Klasse 6a als eine gestapelte Säule: unten die Mädchen, darüber die Jungen. Die ganze Säule ist 9 cm hoch, der untere Teil mit den Mädchen ist 5 cm hoch. 1 cm steht für 3 Kinder. Wie viele Jungen gehören zur Klasse?"
+     "text": "Eine gestapelte Säule (Hochachse beginnt bei 0) zeigt die Klasse 6a: unten die Mädchen, oben die Jungen. Die Säule ist 9 cm hoch, der Teil der Mädchen 5 cm; 1 cm steht für 3 Kinder. Wie viele Jungen gehören zur Klasse?"
     },
     "w": "Der obere Teil der Säule steht für die Jungen. Er ist 9 − 5 = 4 cm hoch. Mit 1 cm für 3 Kinder sind das 4 · 3 = 12 Jungen. Die ganze Klasse hat 27 Kinder, davon 15 Mädchen.",
     "a": [
@@ -812,7 +812,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Säulendiagramm zeigt die Besucherzahlen eines Museums. Die Hochachse beginnt bei 4 700, und 1 cm steht für 100 Besucher. Die Säule für Mai ist 1 cm hoch, die Säule für Juni ist 3,4 cm hoch. Um wie viel Prozent ist die Besucherzahl im Juni wirklich höher als im Mai?"
+     "text": "Ein Säulendiagramm zeigt die Besucher eines Museums: Die Hochachse beginnt bei 4 700, 1 cm steht für 100 Besucher. Die Säule für Mai ist 1 cm hoch, die für Juni 3,4 cm. Um wie viel Prozent sind es im Juni wirklich mehr als im Mai?"
     },
     "w": "Die Säulen zeigen nur den Teil über 4 700. Im Mai kamen 4 700 + 1 · 100 = 4 800 Besucher, im Juni 4 700 + 3,4 · 100 = 5 040. Der Unterschied ist 240 Besucher, das sind 240 : 4 800 = 5 % mehr. Die Säulen täuschen eine Steigerung um 240 % vor.",
     "o": {
@@ -859,7 +859,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Auf der Hochachse eines Diagramms stehen die Marken 0, 10, 20, 40, 80 und 160, alle im gleichen Abstand voneinander. Die erste Säule reicht bis zur vierten Marke über der 0, die zweite Säule bis zur zweiten Marke über der 0. Wie viel Mal so groß ist der Wert der ersten Säule wie der Wert der zweiten?"
+     "text": "Auf einer Hochachse stehen die Marken 0, 10, 20, 40, 80 und 160 im gleichen Abstand. Die erste Säule reicht bis zur vierten Marke über der 0, die zweite bis zur zweiten. Wie viel Mal so groß ist der Wert der ersten Säule wie der der zweiten?"
     },
     "w": "Die vierte Marke über der 0 trägt den Wert 80, die zweite den Wert 20. Der Wert der ersten Säule ist 80 : 20 = 4-mal so groß. Die Säulen sind gleich hoch gezeichnet wie 4 und 2 Abstände, sie täuschen also nur das Doppelte vor.",
     "o": {
@@ -961,7 +961,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %. Zeile 1: Das sind 10 Prozentpunkte mehr. Zeile 2: Der Anteil ist also um 10 % gestiegen. Zeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“ Zeile 4: Eine Zunahme von 10 Prozentpunkten ist immer eine Zunahme um 10 %. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent ist der Anteil wirklich gestiegen?",
+     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Das sind 10 Prozentpunkte mehr.\nZeile 2: Der Anteil ist also um 10 % gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Eine Zunahme von 10 Prozentpunkten ist immer eine Zunahme um 10 %. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent ist der Anteil wirklich gestiegen?",
      "schablone": "Fehler in Zeile □, wirklich um □ %",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1016,7 +1016,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Zeitung zeigt nur die letzten drei Monate des Jahres: Die Verkäufe steigen dort von 60 auf 66 Stück. Im ganzen Jahr sind sie aber von 40 auf 66 Stück gestiegen. Um wie viele Prozentpunkte ist der Anstieg im ganzen Jahr größer als der Anstieg im gezeigten Ausschnitt?"
+     "text": "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viele Prozentpunkte ist der Anstieg im ganzen Jahr größer als im Ausschnitt?"
     },
     "w": "Im Ausschnitt: 6 : 60 = 10 % Anstieg. Im ganzen Jahr: 26 : 40 = 65 % Anstieg. Der Unterschied beträgt 65 − 10 = 55 Prozentpunkte. Der Ausschnitt lässt den Anstieg viel kleiner wirken, als er im ganzen Jahr war.",
     "o": {

@@ -1,0 +1,30 @@
+{
+  "VT3-127": {
+    "antwort": 11,
+    "unbekannte_woerter": ["höchstens", "ganze"],
+    "zweite_lesart": "Liest man „höchstens 53 €“ als „genau 53 €“, kommt 11,75 km heraus, also keine ganze Zahl. Rundet man auf 12 km auf, kostet das 54 € und ist zu viel. Richtig ist abrunden auf 11 km.",
+    "lesen": "einmal",
+    "unsicher": "Ich habe 53 − 6 = 47 und 47 : 4 = 11,75 gerechnet. Bei 11 km bezahlt man 6 + 44 = 50 €, bei 12 km 54 €. Das Wort „ganze“ steht in den Lernkarten dieser Datei nicht, ich habe es aus dem Aufgabentext verstanden."
+  },
+  "VT3-132": {
+    "antwort": 24,
+    "unbekannte_woerter": ["Radfahrerin", "Minuten"],
+    "zweite_lesart": "keine. Die Einheit km/h verlangt aber, dass man 30 Minuten in 0,5 Stunden umrechnet. Rechnet man mit 30 statt 0,5, kommt 0,4 heraus, das ist falsch.",
+    "lesen": "einmal",
+    "unsicher": "Die Umrechnung 30 min = 0,5 h steht nicht in den Lernkarten, ich habe sie aus dem Wissen 1 Stunde = 60 Minuten genommen. Mit 12 : 0,5 = 24 bin ich mir dann sicher."
+  },
+  "VT3-133": {
+    "antwort": [1, 8],
+    "unbekannte_woerter": ["cm²"],
+    "zweite_lesart": "Man könnte Zeile 2 als ersten Fehler ansehen, weil dort die falsche Zahl eingesetzt wird. Zeile 2 folgt aber richtig aus der falschen Umstellung in Zeile 1, deshalb steckt der erste Fehler in Zeile 1. Richtig ist b = A : a = 48 : 6 = 8 cm.",
+    "lesen": "einmal",
+    "unsicher": "Bei Zeile 1 bin ich sicher, denn die Umstellung von A = a · b ist b = A : a, nicht A − a. Ob die Antwort als Liste [Zeile, Länge] gemeint ist, ergibt sich aus den Feldern im Aufgabentext."
+  },
+  "VT3-135": {
+    "antwort": "A",
+    "unbekannte_woerter": ["tauschen"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "Sicher. Mit v = s : t ergibt Malnehmen mit t die Formel s = v · t, das ist A. Die anderen Optionen passen nicht zur Umkehrrechnung von Teilen."
+  }
+}

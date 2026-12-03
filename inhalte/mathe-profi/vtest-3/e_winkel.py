@@ -7,7 +7,7 @@ B = Bau("geometrie.winkel", "M5 2", {
     "verstehen": "Die Übungen prüfen Aussagen über Winkelarten und Winkelsummen mit festen Zahlen.",
 })
 ZF = "In welcher Zeile steckt der erste Fehler, und "
-KR = "Zwei Geraden schneiden sich in einem Punkt S. Die vier Winkel α, β, γ, δ liegen der Reihe nach um S herum, α liegt gegenüber von γ. "
+KR = "Zwei Geraden schneiden sich in S; die Winkel α, β, γ, δ liegen der Reihe nach um S, und α liegt gegenüber von γ. "
 
 # ---------------- kreuzung ----------------
 B.auswahl("kreuzung", "test", 3, "begruenden", None,
@@ -29,7 +29,7 @@ B.zahl("kreuzung", "korrektur", 2, "transfer", "anwenden",
         (2, "6 : 3", "angenommen, nur ein Winkel pro Gerade sei spitz")],
        "Gegenüberliegende Winkel sind gleich groß, die sechs Winkel sind also drei Paare α, β, γ mit α + β + γ = 180°. Ist α = 100°, so gilt β + γ = 80°, beide sind kleiner als 90° und damit spitz. Spitz sind also 4 Winkel, stumpf sind 2.")
 B.luecken("kreuzung", "korrektur", 2, "fehler", "fehler_detektiv",
-          KR + "Es ist β = 100°. Zeile 1: Der Winkel δ liegt gegenüber von β, also ist δ = 100°. Zeile 2: Der Winkel γ liegt ebenfalls gegenüber von β, also ist γ = 100°. Zeile 3: Alle vier Winkel ergeben zusammen 360°, also ist α = 360° − 100° − 100° − 100° = 60°. Zeile 4: Probe: 60° + 100° + 100° + 100° = 360°. " + ZF + "wie groß ist γ richtig?",
+          KR + "Es ist β = 100°.\nZeile 1: Der Winkel δ liegt gegenüber von β, also ist δ = 100°.\nZeile 2: Der Winkel γ liegt ebenfalls gegenüber von β, also ist γ = 100°.\nZeile 3: Alle vier Winkel ergeben zusammen 360°, also ist α = 360° − 100° − 100° − 100° = 60°.\nZeile 4: Probe: 60° + 100° + 100° + 100° = 360°. " + ZF + "wie groß ist γ richtig?",
           "Fehler in Zeile □, richtig: γ = □°", [2, 80], ["2", "180 − 100"],
           [(2, 100, "100", "γ gleich β gesetzt, obwohl γ nicht gegenüber von β liegt"),
            (2, 260, "360 − 100", "γ als Rest zum Vollwinkel berechnet")],
@@ -73,7 +73,7 @@ B.auswahl("kreuzung", "sicherung", 2, "darstellung", None,
 
 # ---------------- uhr ----------------
 B.zahl("uhr", "test", 3, "transfer", "anwenden",
-       "Eine Uhr geht jede Stunde genau 10 Minuten vor. Um 12:00 Uhr wird sie richtig gestellt. Wie groß ist der kleinere Winkel zwischen ihren Zeigern, wenn die richtige Zeit 15:00 Uhr ist? (Die Uhr hat ein 12-Stunden-Zifferblatt, der Stundenzeiger wandert gleichmäßig weiter.)",
+       "Eine Uhr geht jede Stunde 10 Minuten vor. Um 12:00 Uhr wird sie richtig gestellt. Wie groß ist der kleinere Winkel zwischen ihren Zeigern, wenn die richtige Zeit 15:00 Uhr ist? (Der Stundenzeiger wandert gleichmäßig.)",
        75, "180 − 105",
        [(90, "30 · 6 − 3 · 30", "den Stundenzeiger auf der 3 stehen lassen, obwohl er bei 3:30 Uhr schon weitergewandert ist"),
         (30, "3 · 10", "den Gangunterschied von 30 Minuten als Winkel angegeben"),
@@ -87,7 +87,7 @@ B.zahl("uhr", "korrektur", 2, "transfer", "anwenden",
         (2160, "180 · 12", "den Stundenzeiger zwölfmal so schnell gerechnet")],
        "Während der Minutenzeiger einmal ganz herumläuft (360°), rückt der Stundenzeiger nur um ein Zwölftel, also 30°. Er dreht sich immer zwölfmal langsamer. Für 180° beim Minutenzeiger sind es 180° : 12 = 15° (30 Minuten mit je 0,5°).", einheit="°")
 B.luecken("uhr", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Hannah berechnet den kleineren Winkel zwischen den Zeigern um 8:00 Uhr. Zeile 1: Der Minutenzeiger zeigt auf die 12. Zeile 2: Der Stundenzeiger zeigt auf die 8, das sind 8 · 30° = 240° von der 12 aus. Zeile 3: Der kleinere Winkel zwischen den Zeigern ist also 240°. Zeile 4: Also bilden die Zeiger um 8:00 Uhr einen Winkel von 240°. " + ZF + "wie groß ist der kleinere Winkel richtig?",
+          "Hannah berechnet den kleineren Winkel zwischen den Zeigern um 8:00 Uhr.\nZeile 1: Der Minutenzeiger zeigt auf die 12.\nZeile 2: Der Stundenzeiger zeigt auf die 8, das sind 8 · 30° = 240° von der 12 aus.\nZeile 3: Der kleinere Winkel zwischen den Zeigern ist also 240°.\nZeile 4: Also bilden die Zeiger um 8:00 Uhr einen Winkel von 240°. " + ZF + "wie groß ist der kleinere Winkel richtig?",
           "Fehler in Zeile □, richtig: □°", [3, 120], ["3", "360 − 240"],
           [(2, 240, "8 · 30", "den überstumpfen Winkel als kleineren Winkel angegeben"),
            (2, 60, "(8 − 6) · 30", "den Abstand des Stundenzeigers von der 6 statt von der 12 genommen")],
@@ -131,14 +131,14 @@ B.zahl("uhr", "sicherung", 3, "umkehr", "umkehren",
 
 # ---------------- figuren ----------------
 B.luecken("figuren", "test", 3, "fehler", "fehler_detektiv",
-          "Mia teilt einen rechten Winkel durch drei Strahlen in vier Teile. Die beiden äußeren Teile sind gleich groß, die beiden mittleren Teile sind ebenfalls gleich groß und je doppelt so groß wie ein äußerer Teil. Zeile 1: Ein äußerer Teil sei x, ein mittlerer Teil ist dann 2x. Zeile 2: Zusammen gilt x + 2x + 2x = 90°. Zeile 3: Also ist 5x = 90° und x = 18°. Zeile 4: Ein mittlerer Teil ist 2 · 18° = 36° groß. " + ZF + "wie groß ist ein mittlerer Teil richtig?",
+          "Ein rechter Winkel wird durch drei Strahlen in vier Teile geteilt: zwei gleich große äußere Teile und zwei mittlere Teile, jeder doppelt so groß wie ein äußerer.\nZeile 1: Ein äußerer Teil sei x, ein mittlerer Teil ist dann 2x.\nZeile 2: Zusammen gilt x + 2x + 2x = 90°.\nZeile 3: Also ist 5x = 90° und x = 18°.\nZeile 4: Ein mittlerer Teil ist 2 · 18° = 36° groß. " + ZF + "wie groß ist ein mittlerer Teil richtig?",
           "Fehler in Zeile □, richtig: □°", [2, 30], ["2", "(2 · 90) : 6"],
           [(2, 36, "(2 · 90) : 5", "nur drei der vier Teile in die Gleichung geschrieben"),
            (2, 15, "90 : 6", "den äußeren statt den mittleren Teil angegeben"),
            (2, 18, "90 : 5", "den äußeren Teil nach dem falschen Ansatz angegeben")],
           "Zeile 2 ist falsch: Es gibt vier Teile, also x + 2x + 2x + x = 6x = 90°. Daraus folgt x = 15° und ein mittlerer Teil ist 2 · 15° = 30° groß. Probe: 15° + 30° + 30° + 15° = 90°.")
 B.auswahl("figuren", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein rechter Winkel wird von einem Strahl in zwei Teile geteilt, ein Teil ist dreimal so groß wie der andere. Tom rechnet. Zeile 1: Der kleine Teil ist ein Stück, der große Teil sind drei gleich große Stücke. Zeile 2: Zusammen sind es 3 Stücke. Zeile 3: Ein Stück ist 90° : 3 = 30°. Zeile 4: Der große Teil ist 3 · 30° = 90°. Wo steckt der erste Fehler?",
+          "Ein rechter Winkel wird von einem Strahl in zwei Teile geteilt, ein Teil ist dreimal so groß wie der andere. Tom rechnet.\nZeile 1: Der kleine Teil ist ein Stück, der große Teil sind drei gleich große Stücke.\nZeile 2: Zusammen sind es 3 Stücke.\nZeile 3: Ein Stück ist 90° : 3 = 30°.\nZeile 4: Der große Teil ist 3 · 30° = 90°.\nWo steckt der erste Fehler?",
           ["In Zeile 1, denn der große Teil besteht nur aus zwei Stücken und nicht aus dreien.",
            "In Zeile 2, denn 1 + 3 ergibt 4 Stücke zusammen, ein Stück ist 90° : 4 und damit 22,5°.",
            "In Zeile 3, denn man muss 90° durch die 3 Stücke und dann noch einmal durch 3 teilen.",
@@ -167,7 +167,7 @@ B.auswahl("figuren", "korrektur", 2, "begruenden", None,
            3: "übersehen, dass man beide Winkel in Grad ausdrücken und vergleichen kann"},
           "Ein rechter Winkel hat 90°, ein Drittel davon sind 30°. Ein gestreckter Winkel hat 180°, ein Viertel davon sind 45°. Also ist β größer als α, obwohl ein Drittel mehr ist als ein Viertel.")
 B.auswahl("figuren", "sicherung", 3, "begruenden", None,
-          "Ein Quadrat liegt so auf einer Geraden g, dass nur seine Ecke A auf g liegt. Die Seite [AB] bildet mit g auf der einen Seite den Winkel α, die Seite [AD] bildet mit g auf der anderen Seite den Winkel β. Beide Winkel liegen außerhalb des Quadrats. Welche Aussage stimmt immer?",
+          "Von einem Quadrat liegt nur die Ecke A auf der Geraden g. Die Seite [AB] bildet mit g den Winkel α, die Seite [AD] auf der anderen Seite den Winkel β (beide außerhalb des Quadrats). Welche Aussage stimmt immer?",
           ["α und β ergeben zusammen 90°, denn α, der Eckwinkel des Quadrats und β füllen den gestreckten Winkel an A.",
            "α und β sind gleich groß, denn das Quadrat hat gleich lange Seiten.",
            "α und β ergeben zusammen 180°, denn beide Winkel liegen an derselben Geraden.",
@@ -189,7 +189,7 @@ B.auswahl("figuren", "sicherung", 3, "begruenden", None,
            3: "30°, 30° und 30° ist ein Gegenbeispiel: alle drei sind gleich groß"},
           "Wären alle drei Teilwinkel größer als 30°, so wäre ihre Summe größer als 90°. Das geht nicht bei einem rechten Winkel. Also ist mindestens ein Teilwinkel höchstens 30° groß. Die anderen Aussagen scheitern an Gegenbeispielen.")
 B.luecken("figuren", "sicherung", 3, "transfer", "anwenden",
-          "Zwei gleich große Quadrate haben die Ecke A gemeinsam und beide liegen auf derselben Seite der Geraden durch [AB]. Das zweite Quadrat ist um A gegenüber dem ersten um 25° gedreht, sodass sich beide überlappen. Wie groß ist der Winkel an A, den beide Quadrate gemeinsam haben, und wie groß ist der Winkel an A, den beide zusammen überdecken?",
+          "Zwei gleich große Quadrate haben die Ecke A gemeinsam und liegen auf derselben Seite der Geraden durch [AB]. Das zweite ist um A um 25° gegen das erste gedreht, beide überlappen sich. Wie groß ist an A der gemeinsame Winkel, wie groß der Winkel, den beide zusammen überdecken?",
           "gemeinsamer Winkel: □°, überdeckter Winkel: □°", [65, 115], ["90 − 25", "90 + 25"],
           [(1, 25, "25", "den Drehwinkel als gemeinsamen Winkel angegeben"),
            (1, 115, "90 + 25", "gemeinsamen und überdeckten Winkel vertauscht"),
@@ -228,7 +228,7 @@ B.auswahl("verstehen", "korrektur", 2, "begruenden", None,
            3: "übersehen, dass die Summe auch über 180° liegen kann (z. B. 170° + 80° = 250°)"},
           "Der stumpfe Winkel ist schon größer als 90°, und der spitze kommt noch dazu. Also ist der Gesamtwinkel immer größer als 90°. Je nach Größe kann er stumpf (100° + 20°), gestreckt (100° + 80°) oder überstumpf (170° + 80°) sein.")
 B.luecken("verstehen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Mia ordnet fünf Winkel nach ihrer Art: 35°, 90°, 110°, 180° und 250°. Zeile 1: Spitz ist nur der Winkel 35°. Zeile 2: Stumpf sind alle Winkel größer als 90° und höchstens 180°, also 110° und 180°. Zeile 3: Überstumpf ist der Winkel 250°. Zeile 4: Ein rechter Winkel ist 90°. " + ZF + "wie viele stumpfe Winkel gibt es richtig?",
+          "Mia ordnet fünf Winkel nach ihrer Art: 35°, 90°, 110°, 180° und 250°.\nZeile 1: Spitz ist nur der Winkel 35°.\nZeile 2: Stumpf sind alle Winkel größer als 90° und höchstens 180°, also 110° und 180°.\nZeile 3: Überstumpf ist der Winkel 250°.\nZeile 4: Ein rechter Winkel ist 90°. " + ZF + "wie viele stumpfe Winkel gibt es richtig?",
           "Fehler in Zeile □, richtig: □ stumpfe Winkel", [2, 1], ["2", "5 − 4"],
           [(2, 2, "2", "den gestreckten Winkel 180° zu den stumpfen Winkeln gezählt"),
            (2, 3, "3", "auch den rechten Winkel 90° mitgezählt")],

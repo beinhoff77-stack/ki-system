@@ -60,7 +60,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Exponent gesucht, bis der Wert eine Grenze überschreitet"
+   "idee": "umkehr|Exponent gesucht, bis der Wert eine Grenze überschreitet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-163",
@@ -123,7 +125,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: Zwischenergebnis mit sich selbst malgenommen"
+   "idee": "fehler|Fehler-Detektiv: Zwischenergebnis mit sich selbst malgenommen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-164",
@@ -183,7 +187,9 @@
      "rechnung": "128 + 8"
     }
    ],
-   "idee": "was_waere_wenn|Exponent um 1 größer, Wert wird mit der Basis malgenommen"
+   "idee": "was_waere_wenn|Exponent um 1 größer, Wert wird mit der Basis malgenommen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-165",
@@ -235,7 +241,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Zahl der Einstellungen eines Schlosses als Potenz"
+   "idee": "transfer|Zahl der Einstellungen eines Schlosses als Potenz",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-166",
@@ -280,7 +288,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "rueckwaerts|Basis aus Exponent und Wert suchen"
+   "idee": "rueckwaerts|Basis aus Exponent und Wert suchen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-167",
@@ -333,7 +343,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "sonderfall|ein Wert, bei dem Basis und Exponent gleich wirken"
+   "idee": "sonderfall|ein Wert, bei dem Basis und Exponent gleich wirken",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-168",
@@ -396,7 +408,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: „dieselben Zahlen“ als „gleicher Wert“ gelesen"
+   "idee": "fehler|Fehler-Detektiv: „dieselben Zahlen“ als „gleicher Wert“ gelesen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-169",
@@ -454,7 +468,9 @@
      "rechnung": "3 · 3 · 3 · 3 · 3"
     }
    ],
-   "idee": "darstellung|Malkette als Potenz schreiben"
+   "idee": "darstellung|Malkette als Potenz schreiben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-170",
@@ -514,7 +530,9 @@
      "rechnung": "2 + 5"
     }
    ],
-   "idee": "darstellung|Wachstumsgeschichte als Potenz schreiben"
+   "idee": "darstellung|Wachstumsgeschichte als Potenz schreiben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-171",
@@ -571,7 +589,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|Basis und Exponent vertauscht, Werte vergleichen"
+   "idee": "vergleich|Basis und Exponent vertauscht, Werte vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-172",

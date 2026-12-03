@@ -53,13 +53,14 @@ NAME = "2"
 def main():
     global NAME
     nur = None
+    alt = len(sys.argv) > 1 and sys.argv[1] == "--alt"
     if len(sys.argv) > 1 and sys.argv[1] == "--nur":
         nur = {int(z) for z in sys.argv[2].split(",")}
         if len(sys.argv) > 3: NAME = sys.argv[3]
     (HIER / "blind").mkdir(exist_ok=True)
     for p in sorted(DATEN.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
-        xs = [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x and int(x["kennung"].split("-")[1]) >= 127 and (nur is None or int(x["kennung"].split("-")[1]) in nur)]
+        xs = [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x and int(x["kennung"].split("-")[1]) >= 127 and (nur is None or int(x["kennung"].split("-")[1]) in nur)] if not alt else [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x and int(x["kennung"].split("-")[1]) < 127]
         if not xs: continue
         s = xs[0]["thema"]
         basis = re.sub(r"_teil\d+$", "", s)
@@ -80,7 +81,7 @@ def main():
                     teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})")
                 if a["y"] == "zahl":
                     teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket{NAME if nur else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / (f"paket-alt-{s}.md" if alt else f"paket{NAME if nur else ''}-{s}.md")).write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", s, len(xs))
 
 

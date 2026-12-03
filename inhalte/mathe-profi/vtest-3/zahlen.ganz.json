@@ -71,7 +71,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist"
+   "idee": "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-138",
@@ -126,7 +128,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: „unter null“ ohne Minus geschrieben"
+   "idee": "fehler|Fehler-Detektiv: „unter null“ ohne Minus geschrieben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-139",
@@ -183,7 +187,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "kontext|Kontostand: Minus bedeutet hier Schulden"
+   "idee": "kontext|Kontostand: Minus bedeutet hier Schulden",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-140",
@@ -240,7 +246,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|Schulden zweier Konten vergleichen"
+   "idee": "vergleich|Schulden zweier Konten vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-141",
@@ -297,7 +305,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Höhenangaben auf einer Karte lesen"
+   "idee": "darstellung|Höhenangaben auf einer Karte lesen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-142",
@@ -367,7 +377,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen"
+   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-143",
@@ -430,7 +442,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: negative Zahlen nach der Ziffer statt nach der Lage geordnet"
+   "idee": "fehler|Fehler-Detektiv: negative Zahlen nach der Ziffer statt nach der Lage geordnet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-144",
@@ -475,7 +489,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "schwelle|Zahlen links von −2 auswählen"
+   "idee": "schwelle|Zahlen links von −2 auswählen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-145",
@@ -532,7 +548,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenbeispiel|Gegenbeispiel zu „ohne Minus größer“"
+   "idee": "gegenbeispiel|Gegenbeispiel zu „ohne Minus größer“",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-146",
@@ -589,7 +607,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|kleinste Zahl im Golf-Ergebnis"
+   "idee": "transfer|kleinste Zahl im Golf-Ergebnis",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-147",
@@ -1206,7 +1226,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "kette|zwei Temperaturabfälle hintereinander"
+   "idee": "kette|zwei Temperaturabfälle hintereinander",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-158",
@@ -1269,7 +1291,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: Einzahlung auf Schulden falsch verrechnet"
+   "idee": "fehler|Fehler-Detektiv: Einzahlung auf Schulden falsch verrechnet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-159",
@@ -1322,7 +1346,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "anwenden|Tauchgang mit zwei Änderungen"
+   "idee": "anwenden|Tauchgang mit zwei Änderungen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-160",
@@ -1382,7 +1408,9 @@
      "rechnung": "(0 − 8) + 13"
     }
    ],
-   "idee": "darstellung|Geschichte zu einer Rechnung wählen"
+   "idee": "darstellung|Geschichte zu einer Rechnung wählen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   },
   {
    "kennung": "VT3-161",
@@ -1455,7 +1483,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|zwei Kontostände nach Einzahlungen vergleichen"
+   "idee": "vergleich|zwei Kontostände nach Einzahlungen vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   }
  ]
 }

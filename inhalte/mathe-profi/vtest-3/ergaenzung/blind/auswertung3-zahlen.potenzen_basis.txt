@@ -1,0 +1,7 @@
+VT3-167: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Variable a', 'a-mal'] | zweite Lesart Liest man „2 hoch a“ als 2 · a, gäbe es keine passende Zahl aus der Liste. Gemeint ist aber 2 wird a-mal mit sich selbst malgenommen. Außerdem könnte „eine Zahl“ den Wert 16 meinen (4² = 16) statt des a. | einmal gelesen
+VT3-169: ok  Soll B Ist B | unbekannte Wörter ['Faktoren'] | zweite Lesart - | einmal gelesen
+VT3-170: ok  Soll C Ist C | unbekannte Wörter ['Lagen', 'verdoppelt'] | zweite Lesart - | einmal gelesen
+VT3-171: ok  Soll B Ist B | unbekannte Wörter ['Basen', 'vergleichen'] | zweite Lesart Liest man 2⁷ als 2 · 7 = 14, wäre 7² = 49 größer und A würde stimmen. | einmal gelesen
+VT3-175: ok  Soll 16.0 Ist 16.0 | unbekannte Wörter [] | zweite Lesart Ohne Klammer gelesen wäre −4² = −16. Die Klammer gehört aber zur Basis, das steht auf der Lernkarte. | einmal gelesen
+VT3-176: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['ganze Zahlen', 'erfüllen'] | zweite Lesart Liest man „Zahlen“ als nur positive Zahlen, wäre die Antwort 1 (nur x = 5). | einmal gelesen
+6 Aufgaben, 6 mit Befund

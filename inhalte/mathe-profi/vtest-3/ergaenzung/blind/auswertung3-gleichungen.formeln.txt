@@ -1,0 +1,5 @@
+VT3-127: ok  Soll 11.0 Ist 11.0 | unbekannte Wörter ['höchstens', 'ganze'] | zweite Lesart Liest man „höchstens 53 €“ als „genau 53 €“, kommt 11,75 km heraus, also keine ganze Zahl. Rundet man auf 12 km auf, kostet das 54 € und ist zu viel. Richtig ist abrunden auf 11 km. | einmal gelesen
+VT3-132: ok  Soll 24.0 Ist 24.0 | unbekannte Wörter ['Radfahrerin', 'Minuten'] | zweite Lesart - | einmal gelesen
+VT3-133: ok  Soll [1.0, 8.0] Ist [1.0, 8.0] | unbekannte Wörter ['cm²'] | zweite Lesart Man könnte Zeile 2 als ersten Fehler ansehen, weil dort die falsche Zahl eingesetzt wird. Zeile 2 folgt aber richtig aus der falschen Umstellung in Zeile 1, deshalb steckt der erste Fehler in Zeile 1. Richtig ist b = A : a = 48 : 6 = 8 cm. | einmal gelesen
+VT3-135: ok  Soll A Ist A | unbekannte Wörter ['tauschen'] | zweite Lesart - | einmal gelesen
+4 Aufgaben, 4 mit Befund

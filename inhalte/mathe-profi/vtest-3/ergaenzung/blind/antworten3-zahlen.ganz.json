@@ -1,0 +1,30 @@
+{
+  "VT3-140": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Kontostände", "Konto"],
+    "zweite_lesart": "Liest man „mehr“ als „größere Zahl“, wäre −3 € die Antwort (B oder D). Gemeint sind aber die Schulden, und −8 € bedeutet 8 € Schulden.",
+    "lesen": "einmal",
+    "unsicher": "Ich bin mir bei A sicher, weil die Lernkarte sagt: 5 € Schulden sind −5 €. Das Wort „Konto“ kenne ich aus dem Alltag, nicht aus den Lernkarten."
+  },
+  "VT3-142": {
+    "antwort": [-9, -4, -1, 0, 3],
+    "unbekannte_woerter": ["geordnet"],
+    "zweite_lesart": "Ordnet man nicht nach dem Zahlenwert, sondern nach dem Betrag (Abstand zur 0), kommt 0, −1, 3, −4, −9 heraus.",
+    "lesen": "einmal",
+    "unsicher": "Ich habe nach dem Zahlenwert geordnet, weil die Lernkarte sagt: weiter links heißt kleiner. Die Betragsreihenfolge ist nur eine mögliche andere Lesart."
+  },
+  "VT3-155": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Lösung"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "Ich habe −4 in alle vier Gleichungen eingesetzt. Nur bei B ergibt die linke Seite die Zahl auf der rechten: −4 + 6 = 2. Bei A ist es −10, bei C 2 statt −2, bei D −10 statt −2."
+  },
+  "VT3-157": {
+    "antwort": -9,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Liest man „bis zum Morgen noch einmal um 4 Grad“ so, dass die 4 Grad schon in den 11 Grad enthalten sind, käme −5 °C heraus.",
+    "lesen": "einmal",
+    "unsicher": "Ich habe 6 − 11 = −5 und dann −5 − 4 = −9 gerechnet. Die Rechnung ist sicher, nur die Lesart von „noch einmal“ ist eine zweite Möglichkeit."
+  }
+}

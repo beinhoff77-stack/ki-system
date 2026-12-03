@@ -186,7 +186,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Tom berechnet das Volumen eines Quaders, der 8 cm lang, 3 cm breit und 5 cm hoch ist. Zeile 1: Die Grundfläche ist 8 · 3 = 24 cm². Zeile 2: Die Höhe ist 5 cm. Zeile 3: Das Volumen ist 24 + 5 = 29 cm³. Zeile 4: Es passen also 29 Würfel mit 1 cm Kante hinein. In welcher Zeile steckt der erste Fehler, und wie groß ist das Volumen richtig?",
+     "text": "Tom berechnet das Volumen eines Quaders, der 8 cm lang, 3 cm breit und 5 cm hoch ist.\nZeile 1: Die Grundfläche ist 8 · 3 = 24 cm².\nZeile 2: Die Höhe ist 5 cm.\nZeile 3: Das Volumen ist 24 + 5 = 29 cm³.\nZeile 4: Es passen also 29 Würfel mit 1 cm Kante hinein. In welcher Zeile steckt der erste Fehler, und wie groß ist das Volumen richtig?",
      "schablone": "Fehler in Zeile □, Volumen richtig: □ cm³",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -517,7 +517,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Jana will wissen, wie viele Liter hineinpassen. Zeile 1: Das Volumen ist 60 000 cm³, denn 50 · 30 · 40 = 60 000. Zeile 2: Ein Liter sind 100 cm³. Zeile 3: Es passen 60 000 : 100 = 600 Liter hinein. Zeile 4: Das Aquarium fasst also 600 l. In welcher Zeile steckt der erste Fehler, und wie viele Liter passen wirklich hinein?",
+     "text": "Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Jana will wissen, wie viele Liter hineinpassen.\nZeile 1: Das Volumen ist 60 000 cm³, denn 50 · 30 · 40 = 60 000.\nZeile 2: Ein Liter sind 100 cm³.\nZeile 3: Es passen 60 000 : 100 = 600 Liter hinein.\nZeile 4: Das Aquarium fasst also 600 l. In welcher Zeile steckt der erste Fehler, und wie viele Liter passen wirklich hinein?",
      "schablone": "Fehler in Zeile □, richtig: □ l",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -843,7 +843,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Quader hat das Volumen 308 cm³, ist 7 cm lang und 4 cm breit. Lena will die Höhe berechnen. Zeile 1: Gesucht ist h mit 7 · 4 · h = 308. Zeile 2: Das heißt 28 · h = 308. Zeile 3: h = 308 · 28 = 8 624. Zeile 4: Die Höhe beträgt 8 624 cm. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Quader richtig (in cm)?",
+     "text": "Ein Quader hat das Volumen 308 cm³, ist 7 cm lang und 4 cm breit. Lena will die Höhe berechnen.\nZeile 1: Gesucht ist h mit 7 · 4 · h = 308.\nZeile 2: Das heißt 28 · h = 308.\nZeile 3: h = 308 · 28 = 8 624.\nZeile 4: Die Höhe beträgt 8 624 cm. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Quader richtig (in cm)?",
      "schablone": "Fehler in Zeile □, Höhe richtig: □ cm",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1287,7 +1287,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Lena berechnet die Luft in einem Zimmer. Zeile 1: Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch. Zeile 2: Das Volumen ist 4 · 3 · 250 = 3 000 m³. Zeile 3: Das sind 3 000 000 Liter Luft. Zeile 4: Das ist sehr viel für ein Zimmer. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig?",
+     "text": "Lena berechnet die Luft in einem Zimmer.\nZeile 1: Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch.\nZeile 2: Das Volumen ist 4 · 3 · 250 = 3 000 m³.\nZeile 3: Das sind 3 000 000 Liter Luft.\nZeile 4: Das ist sehr viel für ein Zimmer. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ m³",
      "hinweis": "Je Feld eine ganze Zahl."
     },

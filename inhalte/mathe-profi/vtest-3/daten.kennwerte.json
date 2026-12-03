@@ -130,7 +130,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Mia hat die Noten 2, 3, 2 und 5. Zeile 1: Die Summe der Noten ist 2 + 3 + 2 + 5 = 12. Zeile 2: Es sind vier Noten. Zeile 3: Der Mittelwert ist 12 : 3 = 4. Zeile 4: Mias Durchschnitt ist also 4. In welcher Zeile steckt der erste Fehler, und wie groß ist der Mittelwert richtig?",
+     "text": "Mia hat die Noten 2, 3, 2 und 5.\nZeile 1: Die Summe der Noten ist 2 + 3 + 2 + 5 = 12.\nZeile 2: Es sind vier Noten.\nZeile 3: Der Mittelwert ist 12 : 3 = 4.\nZeile 4: Mias Durchschnitt ist also 4. In welcher Zeile steckt der erste Fehler, und wie groß ist der Mittelwert richtig?",
      "schablone": "Fehler in Zeile □, Mittelwert richtig: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -509,7 +509,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken. Zeile 1: Der Mittelwert soll um 2 Sekunden sinken. Zeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden. Zeile 3: Probe: Das passt zum Ziel 48. Zeile 4: Sie braucht im fünften Lauf 48 Sekunden. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
+     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden.\nZeile 3: Probe: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
      "schablone": "Fehler in Zeile □, richtig: □ Sekunden",
      "hinweis": "Je Feld eine ganze Zahl."
     },

@@ -1,0 +1,44 @@
+{
+  "VT3-167": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Variable a", "a-mal"],
+    "zweite_lesart": "Liest man „2 hoch a“ als 2 · a, gäbe es keine passende Zahl aus der Liste. Gemeint ist aber 2 wird a-mal mit sich selbst malgenommen. Außerdem könnte „eine Zahl“ den Wert 16 meinen (4² = 16) statt des a.",
+    "lesen": "einmal",
+    "unsicher": "Ich habe verglichen: 3² = 9 mit 2³ = 8 (nein), 4² = 16 mit 2⁴ = 16 (ja), 5² = 25 mit 2⁵ = 32 (nein), 6² = 36 mit 2⁶ = 64 (nein). Ob das gesuchte a = 4 oder der Wert 16 gemeint ist, ist unklar; die Frage nach „welche der Zahlen“ spricht für 4."
+  },
+  "VT3-169": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Faktoren"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "Sicher. Die Basis ist 5 und es stehen 3 Faktoren da, also 5³. Die Schreibweise 3⁵ ist deshalb falsch."
+  },
+  "VT3-170": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Lagen", "verdoppelt"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "Jede Faltung verdoppelt die Lagen, also wird fünfmal mit 2 malgenommen: 2⁵ = 32. Das Wort „Lagen“ wird nicht erklärt, der Zusammenhang ist aber klar."
+  },
+  "VT3-171": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Basen", "vergleichen"],
+    "zweite_lesart": "Liest man 2⁷ als 2 · 7 = 14, wäre 7² = 49 größer und A würde stimmen.",
+    "lesen": "einmal",
+    "unsicher": "Ich habe 2⁷ schrittweise ausgerechnet (2, 4, 8, 16, 32, 64, 128) wie auf der Lernkarte „Potenzen ausrechnen“. Das Rechnen war nötig, das Lesen der Aufgabe nicht."
+  },
+  "VT3-175": {
+    "antwort": 16,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Ohne Klammer gelesen wäre −4² = −16. Die Klammer gehört aber zur Basis, das steht auf der Lernkarte.",
+    "lesen": "einmal",
+    "unsicher": "Sicher. (−4) · (−4) = 16, denn minus mal minus ergibt plus."
+  },
+  "VT3-176": {
+    "antwort": 2,
+    "unbekannte_woerter": ["ganze Zahlen", "erfüllen"],
+    "zweite_lesart": "Liest man „Zahlen“ als nur positive Zahlen, wäre die Antwort 1 (nur x = 5).",
+    "lesen": "einmal",
+    "unsicher": "Ich habe x = 5 und x = −5 gefunden, weil beide mal sich selbst 25 ergeben. Ob negative Zahlen zu den ganzen Zahlen gehören, steht in den Lernkarten dieser Datei nicht."
+  }
+}

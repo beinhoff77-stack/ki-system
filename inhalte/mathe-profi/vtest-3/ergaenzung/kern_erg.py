@@ -21,6 +21,11 @@ def _tf(thema, lz):
     return ts.pop()
 
 
+# Lernziele, deren Etappe (Teilfähigkeit t) laut Datenbank schon durch ein Geschwister-Lernziel versorgt ist: Vorrat, nicht ins Einspielpaket (Koordinator, 03.12.2026)
+VORRAT = {("zahlen.ganz", "deuten"): "zahlengerade", ("zahlen.ganz", "ordnen"): "betrag", ("zahlen.ganz", "sach"): "ketten",
+          ("zahlen.potenzen_basis", "berechnen"): "quadrat", ("zahlen.potenzen_basis", "vertauschen"): "schreibweise"}
+
+
 def zusammen(baus, kuerzel="VT3", start=START, seed=20261203):
     n = start - 1
     out = {}
@@ -34,6 +39,10 @@ def zusammen(baus, kuerzel="VT3", start=START, seed=20261203):
             feste += xs
         for e in feste:
             e["aufgabe"]["t"] = _tf(b.thema, e["lernkarte"])
+            g = VORRAT.get((b.thema, e["lernkarte"]))
+            if g:
+                e["vorrat"] = True
+                e["vorrat_grund"] = f"Etappe (Teilfähigkeit {e['aufgabe']['t']}) ist schon durch das Lernziel {g} versorgt; nicht ins Einspielpaket"
             n += 1
             e["kennung"] = f"{kuerzel}-{n:03d}"
         out.setdefault(b.thema, []).extend(feste)

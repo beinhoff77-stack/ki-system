@@ -6,5 +6,8 @@ Kennungen: funktionen.linear VT4-001..055; terme.umformen_teil2 ab VT4-056; stoc
 Werkzeug-Änderung: `tools/vtest_pruefen.py` lädt den Bestand auch für Ergänzungs-Einheiten ohne Haupteintrag (V15/V16 greifen sonst nicht).
 
 ## Nach dem Blindlauf (Überarbeitung)
-Blindlauf: 80 von 80 Antworten wie Soll. 29 Aufgaben geändert (Pakete `blind/paket2-<thema>.md`): funktionen.linear 13, terme.umformen_teil2 5, stochastik.grundbegriffe 8 (Ersatz oder Textänderung); alle übrigen sind unverändert und gelten als blind geprüft.
-Grafik: `f.grafik` (typ koordinaten, wie bei den Übungen) ist im Format erlaubt; VT4-009 nutzt sie. Der Blindleser sieht nur die Text-Beschreibung (`beschreibe()` in blind_pakete.py).
+Blindlauf: 80 von 80 Antworten wie Soll. 26 Aufgaben geändert (Pakete `blind/paket2-<thema>.md`): funktionen.linear 13, terme.umformen_teil2 5, stochastik.grundbegriffe 8 (Ersatz oder Textänderung); alle übrigen sind unverändert und gelten als blind geprüft.
+Grafik: `f.grafik` (typ koordinaten, wie bei den Übungen) ist im Format erlaubt; VT4-009 nutzt sie. Der Blindleser sieht nur die Text-Beschreibung (`beschreibe()` in blind_pakete.py; sie nennt die Gitterpunkte der Geraden, die im Bild liegen).
+
+## Runde 3 (nach dem zweiten Blindlauf)
+Zweiter Blindlauf: 26 von 26 wie Soll. 13 Aufgaben geändert (Paket `blind/paket3-<thema>.md`): VT4-006, 008, 011, 016, 024, 029, 041 (funktionen.linear), VT4-066, 067, 068, 070, 074, 076 (stochastik.grundbegriffe); VT4-009 steht nur wegen der neuen Bildbeschreibung im Paket. Grafik jetzt in VT4-006, 008, 009. Übersicht für die Gegenprüfung: `abgabe.md`.

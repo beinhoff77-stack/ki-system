@@ -11,17 +11,17 @@ j = erfüllt, – = trifft nicht zu, n = siehe Anmerkung. Punkte: 1 Erklärung/W
 | VT4-003 | ablesen / korrektur / 2 / umkehr / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-004 | ablesen / sicherung / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-005 | ablesen / sicherung / 3 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-006 | graph_ablesen / test / 3 / umkehr / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Dreimal zurück gehen; Steigung 3/2 als Bruch laut Karte (Nenner nach rechts). Zweifel: Gitterpunkt erklärt die Karte, „zurück“ erklärt der Text. |
+| VT4-006 | graph_ablesen / test / 3 / umkehr / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3: Bild beigelegt (f.grafik); die Steigung wird am Graphen gelesen, der Zielpunkt liegt außerhalb des Bildausschnitts. Fehlbild gekippt bleibt. |
 | VT4-007 | graph_ablesen / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
-| VT4-008 | graph_ablesen / korrektur / 2 / darstellung / bruecke | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-009 | graph_ablesen / sicherung / 2 / darstellung / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: Gleichung aus beiliegendem Bild (f.grafik wie bei den Übungen); der Blindleser bekam das Bild als Textbeschreibung. |
+| VT4-008 | graph_ablesen / korrektur / 2 / darstellung / bruecke | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Runde 3: Gleichung einer fallenden Geraden aus dem beiliegenden Bild gelesen (statt Zeichenvorschrift im Text); ohne Steigungsdreieck im Bild. |
+| VT4-009 | graph_ablesen / sicherung / 2 / darstellung / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Gleichung aus beiliegendem Bild (f.grafik); das Bild wurde in Runde 3 nicht verändert, nur die Textbeschreibung für den Blindleser (Gitterpunkte der Geraden). |
 | VT4-010 | graph_ablesen / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: nur Stufen (Steigungsdreieck), keine Teilbarkeit nötig. |
-| VT4-011 | zwei_punkte / test / 3 / rueckwaerts / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Text: „alle auf derselben Geraden“ ergänzt. |
+| VT4-011 | zwei_punkte / test / 3 / rueckwaerts / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3 neu: zwei fehlende Koordinaten (rechts und links von A), c − d. Beide Wege führen zu 18. |
 | VT4-012 | zwei_punkte / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-013 | zwei_punkte / korrektur / 2 / begruenden / zwei_wege | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: keine negative Division mehr, zwei Punktepaare einer Geraden. |
 | VT4-014 | zwei_punkte / sicherung / 2 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Die Steigung m = 2 im Text ist richtig (6 : 3); sie verrät nicht die Antwort 3. |
 | VT4-015 | zwei_punkte / sicherung / 3 / transfer / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-016 | proportional / test / 3 / parameter / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: eine Idee (Zuwachs von x gegen Zuwachs von y). |
+| VT4-016 | proportional / test / 3 / parameter / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Runde 3 neu: zwei Ursprungsgeraden (g durch P, h doppelt so steil), „um wie viel ist der y-Wert von h größer als der von g bei x = 3“ – kein Neuwert und kein Zuwachs von x mehr zu verwechseln. |
 | VT4-017 | proportional / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-018 | proportional / korrektur / 2 / darstellung / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-019 | proportional / sicherung / 2 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
@@ -29,12 +29,12 @@ j = erfüllt, – = trifft nicht zu, n = siehe Anmerkung. Punkte: 1 Erklärung/W
 | VT4-021 | aufstellen / test / 3 / transfer / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Test: drei Schritte (m aus zwei Punkten, gleich steil, t aus B). „genauso steil“ erklärt den Gedanken, ohne das Wort parallel (steht erst in einer späteren Karte). |
 | VT4-022 | aufstellen / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-023 | aufstellen / korrektur / 2 / umkehr / umkehren | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
-| VT4-024 | aufstellen / sicherung / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Option ohne „=“ (Bauskript-Prüfung). |
+| VT4-024 | aufstellen / sicherung / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Runde 3: „Welche Angabe reicht aus, um m und t auszurechnen“ statt „genau festlegt“; Option D „schneidet irgendwo die x-Achse“ nennt keinen Punkt. |
 | VT4-025 | aufstellen / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-026 | schnittpunkte / test / 3 / rueckwaerts / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-027 | schnittpunkte / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-028 | schnittpunkte / korrektur / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: Schnittpunkt durch Einsetzen prüfen (keine falsche Gleichung deuten). |
-| VT4-029 | schnittpunkte / sicherung / 3 / rueckwaerts / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: ohne Dreiecksformel, Schnittpunkt auf der x-Achse. |
+| VT4-029 | schnittpunkte / sicherung / 3 / rueckwaerts / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3: Zusatz „(nicht auf der y-Achse)“ im Text. |
 | VT4-030 | schnittpunkte / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-031 | lage / test / 3 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | „senkrecht“ und Produkt −1 stehen in der Merk-Zeile des Themas und in Karte „Parallel oder senkrecht?“, die erst nach „aufstellen“ kommt: für den Etappenstand lage passt das; Test, Stufe 3. |
 | VT4-032 | lage / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
@@ -46,7 +46,7 @@ j = erfüllt, – = trifft nicht zu, n = siehe Anmerkung. Punkte: 1 Erklärung/W
 | VT4-038 | einsetzen / korrektur / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-039 | einsetzen / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-040 | einsetzen / sicherung / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-041 | wirkung / test / 3 / parameter / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: kein Umformen mit negativem Faktor, waagrecht und fallend aus k − 4. |
+| VT4-041 | wirkung / test / 3 / parameter / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Runde 3 neu (Test): Punkt einsetzen gibt k (5k = 20), dann Steigung k − 4 = 0 deuten; Fehlbilder 2k nur als k, 5k = 20 nicht geteilt, k − 4 = 0 zu k = −4. |
 | VT4-042 | wirkung / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-043 | wirkung / korrektur / 2 / darstellung / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-044 | wirkung / sicherung / 2 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |

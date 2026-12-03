@@ -47,22 +47,27 @@ B.auswahl("ablesen", "sicherung", 3, "begruenden", None,
           "Gegenbeispiel: y = 4x + 1 hat m = 4 und t = 1, t ist kleiner als m. Bei y = 6 − 4x ist m = −4, t = 6; bei y = 3 − x ist m = −1, t = 3; bei y = 2x + 9 ist m = 2, t = 9. Dort ist t jeweils größer.")["idee"] = "gegenbeispiel|Behauptung t > m widerlegen"
 
 # ---------------- graph_ablesen ----------------
-B.luecken("graph_ablesen", "test", 3, "umkehr", None,
-          "Eine Gerade hat die Steigung 3/2 und geht durch den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
+e6 = B.luecken("graph_ablesen", "test", 3, "umkehr", None,
+          "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
           "(□ | □)", [-2, -7], ["4 − 3 · 2", "2 − 3 · 3"],
           [(1, -5, "4 − 3 · 3", "das Steigungsdreieck gekippt: 3 nach links statt 2"), (1, 2, "4 − 2", "nur ein Steigungsdreieck zurückgegangen"),
            (2, -4, "2 − 3 · 2", "das Steigungsdreieck gekippt: 2 nach unten statt 3"), (2, -1, "2 − 3", "nur ein Steigungsdreieck zurückgegangen")],
-          "Steigung 3/2 heißt: 2 nach rechts, 3 nach oben. Zurück also 2 nach links, 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).")["idee"] = "umkehr|dreimal rückwärts mit dem Steigungsdreieck"
+          "Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).")
+e6["idee"] = "umkehr|Steigung am Graphen lesen, dreimal rückwärts mit dem Steigungsdreieck"
+e6["aufgabe"]["f"]["grafik"] = {"typ": "koordinaten", "x": [-1, 8], "y": [-3, 6], "graphen": [{"art": "linear", "m": 3 / 2, "t": -4}], "punkte": [{"x": 4, "y": 2}]}
 B.luecken("graph_ablesen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind zeichnet y = (2/3)x + 1.\nZeile 1: Der Start ist t = 1, also (0 | 1).\nZeile 2: Die Steigung 2/3 heißt: 2 nach rechts und 3 nach oben.\nZeile 3: Das ergibt den Punkt (2 | 4).\nZeile 4: Die Gerade geht durch (0 | 1) und (2 | 4).\n" + ZF + "wie heißt der zweite Punkt richtig?",
           "Fehler in Zeile □, richtig: (□ | □)", [2, 3, 3], ["2", "0 + 3", "1 + 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort der falsche Punkt steht"), (2, 2, "0 + 2", "das Steigungsdreieck gekippt gelassen"), (3, 4, "1 + 3", "das gekippte Dreieck 3 nach oben beibehalten")],
           "Bei 2/3 geht man 3 nach rechts und 2 nach oben, nicht umgekehrt. Vom Start (0 | 1) kommt man zu (0 + 3 | 1 + 2) = (3 | 3).")["idee"] = "fehler|Fehler-Detektiv: Steigungsdreieck gekippt"
-B.auswahl("graph_ablesen", "korrektur", 2, "darstellung", "bruecke",
-          "Man zeichnet eine Gerade so: Start bei (0 | 2), dann immer 3 nach rechts und 2 nach unten. Welche Gleichung hat die Gerade?",
+e8 = B.auswahl("graph_ablesen", "korrektur", 2, "darstellung", "bruecke",
+          "Das Bild zeigt eine Gerade mit zwei markierten Gitterpunkten. Welche Gleichung hat die Gerade?",
           ["y = −(2/3)x + 2", "y = −(3/2)x + 2", "y = (2/3)x + 2", "y = −(2/3)x − 2"], 0,
-          {1: "das Steigungsdreieck gekippt (3 : 2)", 2: "nach unten übersehen: Steigung positiv", 3: "den Start (0 | 2) mit dem falschen Vorzeichen als t gelesen"},
-          "m = nach oben : nach rechts = −2 : 3 = −2/3, t = 2. Also y = −(2/3)x + 2.")["idee"] = "darstellung|Zeichenvorschrift in Gleichung übersetzen"
+          {1: "das Steigungsdreieck gekippt (3 : 2)", 2: "die fallende Gerade als steigend gelesen: Steigung positiv", 3: "den y-Achsenabschnitt 2 mit falschem Vorzeichen gelesen"},
+          "Die Gerade geht durch (0 | 2), also t = 2. Von (0 | 2) kommt man mit 3 nach rechts und 2 nach unten zu (3 | 0): m = −2 : 3 = −2/3. Also y = −(2/3)x + 2.")
+e8["idee"] = "darstellung|Gleichung einer fallenden Geraden aus dem Graphen lesen"
+e8["aufgabe"]["f"]["grafik"] = {"typ": "koordinaten", "x": [-2, 6], "y": [-2, 4], "graphen": [{"art": "linear", "m": -2 / 3, "t": 2}],
+                                 "punkte": [{"x": 0, "y": 2}, {"x": 3, "y": 0}]}
 e = B.auswahl("graph_ablesen", "sicherung", 2, "darstellung", None,
           "Das Bild zeigt eine Gerade mit ihrem Steigungsdreieck. Welche Gleichung gehört zur Geraden?",
           ["y = (2/3)x + 1", "y = (3/2)x + 1", "y = (2/3)x − 1", "y = 3x + 1"], 0,
@@ -79,10 +84,10 @@ B.zahl("graph_ablesen", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- zwei_punkte ----------------
 B.zahl("zwei_punkte", "test", 3, "rueckwaerts", None,
-       "Die Punkte A(1 | 2), B(3 | 8) und C(5 | c) liegen alle auf derselben Geraden. Wie groß ist c?",
-       14, "8 + (8 − 2) : (3 − 1) · (5 − 3)",
-       [(11, "8 + 3", "nur die Steigung 3 zu 8 addiert, nicht für 2 nach rechts"), (10, "8 + 2", "die 2 nach rechts als Anstieg nach oben genommen")],
-       "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. Von B nach C geht es 5 − 3 = 2 nach rechts, also 2 · 3 = 6 nach oben. c = 8 + 6 = 14.")["idee"] = "rueckwaerts|fehlende Koordinate bei gleicher Steigung"
+       "Die Punkte A(1 | 2), B(3 | 8), C(5 | c) und D(−1 | d) liegen alle auf derselben Geraden. Wie groß ist c − d?",
+       18, "(8 − 2) : (3 − 1) · (5 − (−1))",
+       [(10, "14 + (−4)", "c und d addiert statt voneinander abgezogen"), (6, "14 − 8", "für D links von A wie für C rechts davon gerechnet: d = 8")],
+       "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.")["idee"] = "rueckwaerts|zwei fehlende Koordinaten, einmal rechts und einmal links von A"
 B.luecken("zwei_punkte", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind berechnet die Steigung durch P(1 | 7) und Q(4 | 1).\nZeile 1: Nach rechts: 4 − 1 = 3.\nZeile 2: Nach oben: 7 − 1 = 6.\nZeile 3: Steigung: m = 6 : 3 = 2.\nZeile 4: Die Gerade steigt.\n" + ZF + "wie groß ist m richtig?",
           "Fehler in Zeile □, richtig: m = □", [2, -2], ["2", "(1 − 7) : (4 − 1)"],
@@ -109,10 +114,10 @@ B.auswahl("zwei_punkte", "sicherung", 3, "transfer", None,
 
 # ---------------- proportional ----------------
 B.auswahl("proportional", "test", 3, "parameter", None,
-          "Die Gerade y = k · x geht durch P(4 | 10). Um wie viel wird y größer, wenn x von 4 auf 7 wächst?",
-          ["um 3", "um 7,5", "um 17,5", "um 10"], 1,
-          {0: "den Zuwachs von x als Zuwachs von y genommen", 2: "den neuen y-Wert statt den Zuwachs angegeben", 3: "den alten y-Wert als Zuwachs genommen"},
-          "k = 10 : 4 = 2,5. Bei x = 7 ist y = 2,5 · 7 = 17,5. Das ist 17,5 − 10 = 7,5 mehr als vorher. Probe: x wächst um 3, y um 3 · 2,5 = 7,5.")["idee"] = "parameter|Zuwachs von x gegen Zuwachs von y bei y = k · x"
+          "Die Gerade g geht durch den Ursprung und durch P(4 | 10). Die Gerade h geht auch durch den Ursprung und ist doppelt so steil wie g. Um wie viel ist der y-Wert von h bei x = 3 größer als der y-Wert von g bei x = 3?",
+          ["um 15", "um 7,5", "um 2,5", "um 22,5"], 1,
+          {0: "nur den y-Wert von h angegeben statt den Unterschied", 2: "nur den Unterschied der Steigungen 5 − 2,5 genommen", 3: "die y-Werte von g und h addiert statt abgezogen"},
+          "g: k = 10 : 4 = 2,5, also y = 2,5 · x. h hat k = 5. Bei x = 3: g ist 7,5 und h ist 15. Der Unterschied ist 15 − 7,5 = 7,5. Kürzer: Die Steigungen unterscheiden sich um 2,5, bei x = 3 also um 3 · 2,5 = 7,5.")["idee"] = "parameter|zwei Ursprungsgeraden: Unterschied der y-Werte an einer Stelle"
 B.luecken("proportional", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind.\nZeile 1: 3 Stück kosten 12 €: k = 12 : 3 = 4.\nZeile 2: 5 Stück kosten 20 €: k = 20 : 5 = 4.\nZeile 3: 8 Stück kosten 36 €: k = 36 : 8 = 4,5.\nZeile 4: Die drei k sind fast gleich, also ist es proportional.\n" + ZF + "wie viel € müssten 8 Stück bei Proportionalität kosten?",
           "Fehler in Zeile □, 8 Stück müssten □ € kosten", [4, 32], ["4", "4 · 8"],
@@ -153,10 +158,10 @@ B.zahl("aufstellen", "korrektur", 2, "umkehr", "umkehren",
        [(6, "7 − 1", "nach dem Abziehen nicht durch 2 geteilt"), (8, "7 + 1", "t addiert statt abgezogen")],
        "Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.")["idee"] = "umkehr|m gesucht statt t"
 B.auswahl("aufstellen", "sicherung", 2, "begruenden", None,
-          "Eine Gerade y = m · x + t geht durch P(2 | 1). Welche weitere Angabe legt die Gleichung genau fest?",
-          ["Die Steigung ist 3.", "Der Wert t ist positiv.", "Die Gerade steigt von links nach rechts.", "Die Gerade schneidet die x-Achse."], 0,
+          "Von einer Geraden y = m · x + t weiß man, dass sie durch P(2 | 1) geht. Eine weitere Angabe soll helfen, m und t auszurechnen. Welche Angabe reicht dafür aus?",
+          ["Die Steigung ist 3.", "Der Wert t ist positiv.", "Die Gerade steigt von links nach rechts.", "Die Gerade schneidet irgendwo die x-Achse."], 0,
           {1: "gemeint, ein Vorzeichen genüge", 2: "gemeint, die Richtung genüge", 3: "gemeint, ein Schnitt mit der Achse genüge"},
-          "Mit m = 3 und P(2 | 1) folgt t = −5, also nur eine Gerade. Die anderen Angaben passen zu vielen Geraden durch P.")["idee"] = "begruenden|welche Angabe legt die Gerade fest"
+          "Mit m = 3 und P(2 | 1) folgt t = −5, also nur eine Gerade. Die anderen Angaben passen zu vielen Geraden durch P. Auch „schneidet irgendwo die x-Achse“ sagt nicht, wo; fast jede Gerade tut das.")["idee"] = "begruenden|welche Angabe reicht, um die Gerade auszurechnen"
 B.zahl("aufstellen", "sicherung", 3, "transfer", "anwenden",
        "Ein Becken wird gleichmäßig gefüllt. Nach 2 Minuten sind 50 Liter drin, nach 6 Minuten 130 Liter. Wie viele Liter waren schon am Anfang drin?",
        10, "50 − (130 − 50) : (6 − 2) · 2",
@@ -183,7 +188,7 @@ B.auswahl("schnittpunkte", "korrektur", 2, "begruenden", None,
           {1: "gemeint, ein Schnittpunkt brauche gleiche Steigungen", 2: "bei h falsch eingesetzt", 3: "die Koordinaten addiert und mit dem Zahlglied von h verglichen"},
           "g bei x = 3: 2 · 3 − 1 = 5. h bei x = 3: −3 + 8 = 5. Beide Geraden haben dort y = 5, also liegt S(3 | 5) auf beiden: Es ist der Schnittpunkt.")["idee"] = "pruefen|Schnittpunkt durch Einsetzen in beide Geraden"
 B.zahl("schnittpunkte", "sicherung", 3, "rueckwaerts", None,
-       "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse. Wie groß ist c?",
+       "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse (nicht auf der y-Achse). Wie groß ist c?",
        6, "2 · 3",
        [(-6, "−6", "den y-Achsenabschnitt von g als c genommen"), (3, "3", "die Stelle auf der x-Achse als c genommen"), (0, "0", "den y-Wert auf der x-Achse als c genommen")],
        "Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.")["idee"] = "rueckwaerts|Schnittpunkt auf der x-Achse bestimmt c"
@@ -253,10 +258,10 @@ B.auswahl("einsetzen", "sicherung", 2, "begruenden", None,
 
 # ---------------- wirkung ----------------
 B.auswahl("wirkung", "test", 3, "parameter", None,
-          "Eine Gerade fällt, wenn sie von links nach rechts nach unten geht. Für welche k ist die Gerade y = (k − 4) · x + 5 waagrecht, und für welche fällt sie?",
-          ["waagrecht für k gleich 4, fallend für k kleiner als 4", "waagrecht für k gleich 0, fallend für k kleiner als 0", "waagrecht für k gleich 4, fallend für k größer als 4", "waagrecht für k gleich −4, fallend für k kleiner als −4"], 0,
-          {1: "die Steigung als k selbst gelesen", 2: "waagrecht richtig, aber fallend und steigend vertauscht", 3: "k − 4 = 0 zu k = −4 gelöst"},
-          "Der Faktor vor x ist k − 4. Waagrecht heißt Steigung 0: k − 4 = 0, also k = 4. Fallend heißt Steigung kleiner als 0: k − 4 < 0, also k < 4. Probe: k = 3 gibt −x + 5, das fällt.")["idee"] = "parameter|waagrecht und fallend aus dem Faktor vor x"
+          "Die Gerade der Schar y = (k − 4) · x + 2k geht durch den Punkt P(3 | 8). Welche Angabe stimmt für diese Gerade?",
+          ["k = 4, die Gerade ist waagrecht", "k = 5, die Gerade ist steigend", "k = 20, die Gerade ist steigend", "k = −4, die Gerade ist fallend"], 0,
+          {1: "2k nur als k gerechnet: (k − 4) · 3 + k = 8 gibt k = 5", 2: "5k = 20 nicht durch 5 geteilt", 3: "die Steigung k − 4 = 0 zu k = −4 gelöst"},
+          "P einsetzen: (k − 4) · 3 + 2k = 8, also 3k − 12 + 2k = 8 und 5k = 20, also k = 4. Die Steigung ist der ganze Faktor k − 4 = 0, die Gerade ist waagrecht: y = 0 · x + 8. Probe: bei x = 3 ist y = 8.")["idee"] = "parameter|Punkt einsetzen gibt k, dann die Steigung k − 4 deuten"
 B.luecken("wirkung", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist.\nZeile 1: Waagrecht heißt: Die Steigung ist 0.\nZeile 2: Die Steigung ist k, also k = 0.\nZeile 3: Die gesuchte Gerade ist y = (2 · 0 − 8) · x + 1.\nZeile 4: Das ist die waagrechte Gerade.\n" + ZF + "für welches k ist die Gerade richtig waagrecht?",
           "Fehler in Zeile □, richtig: k = □", [2, 4], ["2", "8 : 2"],

@@ -333,11 +333,35 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Gerade hat die Steigung 3/2 und geht durch den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
+     "text": "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
      "schablone": "(□ | □)",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -3,
+       6
+      ],
+      "graphen": [
+       {
+        "art": "linear",
+        "m": 1.5,
+        "t": -4
+       }
+      ],
+      "punkte": [
+       {
+        "x": 4,
+        "y": 2
+       }
+      ]
+     }
     },
-    "w": "Steigung 3/2 heißt: 2 nach rechts, 3 nach oben. Zurück also 2 nach links, 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).",
+    "w": "Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).",
     "o": {
      "werte": [
       -2,
@@ -385,7 +409,7 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|dreimal rückwärts mit dem Steigungsdreieck"
+   "idee": "umkehr|Steigung am Graphen lesen, dreimal rückwärts mit dem Steigungsdreieck"
   },
   {
    "kennung": "VT4-007",
@@ -470,9 +494,37 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Man zeichnet eine Gerade so: Start bei (0 | 2), dann immer 3 nach rechts und 2 nach unten. Welche Gleichung hat die Gerade?"
+     "text": "Das Bild zeigt eine Gerade mit zwei markierten Gitterpunkten. Welche Gleichung hat die Gerade?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -2,
+       4
+      ],
+      "graphen": [
+       {
+        "art": "linear",
+        "m": -0.6666666666666666,
+        "t": 2
+       }
+      ],
+      "punkte": [
+       {
+        "x": 0,
+        "y": 2
+       },
+       {
+        "x": 3,
+        "y": 0
+       }
+      ]
+     }
     },
-    "w": "m = nach oben : nach rechts = −2 : 3 = −2/3, t = 2. Also y = −(2/3)x + 2.",
+    "w": "Die Gerade geht durch (0 | 2), also t = 2. Von (0 | 2) kommt man mit 3 nach rechts und 2 nach unten zu (3 | 0): m = −2 : 3 = −2/3. Also y = −(2/3)x + 2.",
     "a": [
      "y = −(2/3)x + 2",
      "y = −(3/2)x + 2",
@@ -495,19 +547,19 @@
     {
      "index": 2,
      "antwort": "y = (2/3)x + 2",
-     "beschreibung": "nach unten übersehen: Steigung positiv",
+     "beschreibung": "die fallende Gerade als steigend gelesen: Steigung positiv",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
      "antwort": "y = −(2/3)x − 2",
-     "beschreibung": "den Start (0 | 2) mit dem falschen Vorzeichen als t gelesen",
+     "beschreibung": "den y-Achsenabschnitt 2 mit falschem Vorzeichen gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Zeichenvorschrift in Gleichung übersetzen"
+   "idee": "darstellung|Gleichung einer fallenden Geraden aus dem Graphen lesen"
   },
   {
    "kennung": "VT4-009",
@@ -680,33 +732,33 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Die Punkte A(1 | 2), B(3 | 8) und C(5 | c) liegen alle auf derselben Geraden. Wie groß ist c?"
+     "text": "Die Punkte A(1 | 2), B(3 | 8), C(5 | c) und D(−1 | d) liegen alle auf derselben Geraden. Wie groß ist c − d?"
     },
-    "w": "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. Von B nach C geht es 5 − 3 = 2 nach rechts, also 2 · 3 = 6 nach oben. c = 8 + 6 = 14.",
+    "w": "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.",
     "o": {
-     "wert": 14
+     "wert": 18
     }
    },
    "ersetzt_test": true,
    "regel": "rr.verhaeltnis",
-   "loesung_rechnung": "8 + (8 − 2) : (3 − 1) · (5 − 3)",
+   "loesung_rechnung": "(8 − 2) : (3 − 1) · (5 − (−1))",
    "fehlbilder": [
     {
-     "antwort": 11,
-     "rechnung": "8 + 3",
-     "beschreibung": "nur die Steigung 3 zu 8 addiert, nicht für 2 nach rechts",
+     "antwort": 10,
+     "rechnung": "14 + (−4)",
+     "beschreibung": "c und d addiert statt voneinander abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 10,
-     "rechnung": "8 + 2",
-     "beschreibung": "die 2 nach rechts als Anstieg nach oben genommen",
+     "antwort": 6,
+     "rechnung": "14 − 8",
+     "beschreibung": "für D links von A wie für C rechts davon gerechnet: d = 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "rueckwaerts|fehlende Koordinate bei gleicher Steigung"
+   "idee": "rueckwaerts|zwei fehlende Koordinaten, einmal rechts und einmal links von A"
   },
   {
    "kennung": "VT4-012",
@@ -948,14 +1000,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Die Gerade y = k · x geht durch P(4 | 10). Um wie viel wird y größer, wenn x von 4 auf 7 wächst?"
+     "text": "Die Gerade g geht durch den Ursprung und durch P(4 | 10). Die Gerade h geht auch durch den Ursprung und ist doppelt so steil wie g. Um wie viel ist der y-Wert von h bei x = 3 größer als der y-Wert von g bei x = 3?"
     },
-    "w": "k = 10 : 4 = 2,5. Bei x = 7 ist y = 2,5 · 7 = 17,5. Das ist 17,5 − 10 = 7,5 mehr als vorher. Probe: x wächst um 3, y um 3 · 2,5 = 7,5.",
+    "w": "g: k = 10 : 4 = 2,5, also y = 2,5 · x. h hat k = 5. Bei x = 3: g ist 7,5 und h ist 15. Der Unterschied ist 15 − 7,5 = 7,5. Kürzer: Die Steigungen unterscheiden sich um 2,5, bei x = 3 also um 3 · 2,5 = 7,5.",
     "a": [
      "um 7,5",
-     "um 3",
-     "um 17,5",
-     "um 10"
+     "um 15",
+     "um 2,5",
+     "um 22,5"
     ],
     "o": {
      "index": 0
@@ -966,27 +1018,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "um 3",
-     "beschreibung": "den Zuwachs von x als Zuwachs von y genommen",
+     "antwort": "um 15",
+     "beschreibung": "nur den y-Wert von h angegeben statt den Unterschied",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "um 17,5",
-     "beschreibung": "den neuen y-Wert statt den Zuwachs angegeben",
+     "antwort": "um 2,5",
+     "beschreibung": "nur den Unterschied der Steigungen 5 − 2,5 genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "um 10",
-     "beschreibung": "den alten y-Wert als Zuwachs genommen",
+     "antwort": "um 22,5",
+     "beschreibung": "die y-Werte von g und h addiert statt abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "parameter|Zuwachs von x gegen Zuwachs von y bei y = k · x"
+   "idee": "parameter|zwei Ursprungsgeraden: Unterschied der y-Werte an einer Stelle"
   },
   {
    "kennung": "VT4-017",
@@ -1377,14 +1429,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine Gerade y = m · x + t geht durch P(2 | 1). Welche weitere Angabe legt die Gleichung genau fest?"
+     "text": "Von einer Geraden y = m · x + t weiß man, dass sie durch P(2 | 1) geht. Eine weitere Angabe soll helfen, m und t auszurechnen. Welche Angabe reicht dafür aus?"
     },
-    "w": "Mit m = 3 und P(2 | 1) folgt t = −5, also nur eine Gerade. Die anderen Angaben passen zu vielen Geraden durch P.",
+    "w": "Mit m = 3 und P(2 | 1) folgt t = −5, also nur eine Gerade. Die anderen Angaben passen zu vielen Geraden durch P. Auch „schneidet irgendwo die x-Achse“ sagt nicht, wo; fast jede Gerade tut das.",
     "a": [
      "Der Wert t ist positiv.",
      "Die Steigung ist 3.",
      "Die Gerade steigt von links nach rechts.",
-     "Die Gerade schneidet die x-Achse."
+     "Die Gerade schneidet irgendwo die x-Achse."
     ],
     "o": {
      "index": 1
@@ -1408,13 +1460,13 @@
     },
     {
      "index": 3,
-     "antwort": "Die Gerade schneidet die x-Achse.",
+     "antwort": "Die Gerade schneidet irgendwo die x-Achse.",
      "beschreibung": "gemeint, ein Schnitt mit der Achse genüge",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|welche Angabe legt die Gerade fest"
+   "idee": "begruenden|welche Angabe reicht, um die Gerade auszurechnen"
   },
   {
    "kennung": "VT4-025",
@@ -1652,7 +1704,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse. Wie groß ist c?"
+     "text": "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse (nicht auf der y-Achse). Wie groß ist c?"
     },
     "w": "Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.",
     "o": {
@@ -2318,14 +2370,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Eine Gerade fällt, wenn sie von links nach rechts nach unten geht. Für welche k ist die Gerade y = (k − 4) · x + 5 waagrecht, und für welche fällt sie?"
+     "text": "Die Gerade der Schar y = (k − 4) · x + 2k geht durch den Punkt P(3 | 8). Welche Angabe stimmt für diese Gerade?"
     },
-    "w": "Der Faktor vor x ist k − 4. Waagrecht heißt Steigung 0: k − 4 = 0, also k = 4. Fallend heißt Steigung kleiner als 0: k − 4 < 0, also k < 4. Probe: k = 3 gibt −x + 5, das fällt.",
+    "w": "P einsetzen: (k − 4) · 3 + 2k = 8, also 3k − 12 + 2k = 8 und 5k = 20, also k = 4. Die Steigung ist der ganze Faktor k − 4 = 0, die Gerade ist waagrecht: y = 0 · x + 8. Probe: bei x = 3 ist y = 8.",
     "a": [
-     "waagrecht für k gleich 0, fallend für k kleiner als 0",
-     "waagrecht für k gleich 4, fallend für k kleiner als 4",
-     "waagrecht für k gleich 4, fallend für k größer als 4",
-     "waagrecht für k gleich −4, fallend für k kleiner als −4"
+     "k = 5, die Gerade ist steigend",
+     "k = 4, die Gerade ist waagrecht",
+     "k = 20, die Gerade ist steigend",
+     "k = −4, die Gerade ist fallend"
     ],
     "o": {
      "index": 1
@@ -2336,27 +2388,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "waagrecht für k gleich 0, fallend für k kleiner als 0",
-     "beschreibung": "die Steigung als k selbst gelesen",
+     "antwort": "k = 5, die Gerade ist steigend",
+     "beschreibung": "2k nur als k gerechnet: (k − 4) · 3 + k = 8 gibt k = 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "waagrecht für k gleich 4, fallend für k größer als 4",
-     "beschreibung": "waagrecht richtig, aber fallend und steigend vertauscht",
+     "antwort": "k = 20, die Gerade ist steigend",
+     "beschreibung": "5k = 20 nicht durch 5 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "waagrecht für k gleich −4, fallend für k kleiner als −4",
-     "beschreibung": "k − 4 = 0 zu k = −4 gelöst",
+     "antwort": "k = −4, die Gerade ist fallend",
+     "beschreibung": "die Steigung k − 4 = 0 zu k = −4 gelöst",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "parameter|waagrecht und fallend aus dem Faktor vor x"
+   "idee": "parameter|Punkt einsetzen gibt k, dann die Steigung k − 4 deuten"
   },
   {
    "kennung": "VT4-042",

@@ -6,17 +6,17 @@ j = erfüllt, – = trifft nicht zu, n = siehe Anmerkung. Punkte: 1 Erklärung/W
 
 | Kennung | Lernziel / Pool / Stufe / Typ / Form | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | Anmerkung |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| VT4-066 | begriffe / test / 3 / transfer / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu (Test war „leicht“, Wort „Augensumme“): Paare mit Rot größer als Blau. |
-| VT4-067 | begriffe / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: drei Zeilen, ohne „mindestens“. |
-| VT4-068 | begriffe / korrektur / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | „mindestens“ ersetzt durch „5 oder mehr“. |
+| VT4-066 | begriffe / test / 3 / transfer / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3: Zusatz „bei gleichen Zahlen gehört das Paar nicht zu E“. |
+| VT4-067 | begriffe / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3 neu: Glücksrad und Münze, Paare entstehen durch mal; ohne Baum und ohne den Fehler der Karte 1 (WZ und ZW). |
+| VT4-068 | begriffe / korrektur / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | Runde 3: E₁ und E₂ im Text benannt („Das Ereignis E₁ heißt …“). |
 | VT4-069 | begriffe / sicherung / 2 / umkehr / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) | „teilbar“ ersetzt durch „3er-Reihe“. |
-| VT4-070 | begriffe / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Ohne „mindestens“ und ohne Gegenereignis formuliert. |
+| VT4-070 | begriffe / sicherung / 3 / transfer / anwenden | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3: „Mindestens einer der beiden Würfe zeigt eine Sechs“ und der Hinweis, dass (6 | 6) dazugehört. |
 | VT4-071 | rel_haeufigkeit / test / 3 / transfer / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Test: gemeinsame relative Häufigkeit; Mittelwert der Anteile ist die Falle. |
 | VT4-072 | rel_haeufigkeit / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-073 | rel_haeufigkeit / korrektur / 2 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-074 | rel_haeufigkeit / sicherung / 2 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Text: Anteil der Sechsen gleich. |
+| VT4-074 | rel_haeufigkeit / sicherung / 2 / parameter / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3: zweite Reihe mit 200 Würfen, dort ist die relative Häufigkeit gleich; gefragt sind die Sechsen der zweiten Reihe. |
 | VT4-075 | rel_haeufigkeit / sicherung / 3 / begruenden / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
-| VT4-076 | darstellen / test / 3 / darstellung / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: ein Satz weniger, direkte Tafel. |
+| VT4-076 | darstellen / test / 3 / darstellung / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Runde 3 neu (Test): „genau eines von beiden“ mit Vierfeldertafel (18, 17, beides 12, Klasse 30); Fehlbilder mindestens eines und weder noch. |
 | VT4-077 | darstellen / korrektur / 2 / fehler / fehler_detektiv | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) |  |
 | VT4-078 | darstellen / korrektur / 2 / darstellung / – | j | j | j | – | j | j | j | j | j | j (4 Optionen, 1 richtige) | j | j | j | j | j | j | j (nein) |  |
 | VT4-079 | darstellen / sicherung / 2 / transfer / – | j | j | j | – | j | j | j | j | j | – | j | j | j | j | j | j | j (nein) | Nach Blindlauf neu: eine Frage (Jungen ohne Fußball). |

@@ -9,17 +9,18 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- begriffe ----------------
 B.zahl("begriffe", "test", 3, "transfer", None,
-       "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“. Wie viele Ergebnisse gehören zu E?",
+       "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“; bei gleichen Zahlen gehört das Paar nicht zu E. Wie viele Ergebnisse gehören zu E?",
        15, "5 + 4 + 3 + 2 + 1",
        [(30, "36 − 6", "alle Paare mit verschiedenen Zahlen gezählt, nicht nur die mit Rot größer"), (21, "15 + 6", "die Paare mit gleichen Zahlen mitgezählt"), (6, "6", "nur die Paare mit Rot = 6 gezählt")],
        "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.")["idee"] = "zaehlen|Paare mit Rot größer als Blau"
 B.luecken("begriffe", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind schreibt alle Ergebnisse von zwei Münzwürfen auf (W = Wappen, Z = Zahl).\nZeile 1: Ω = {WW, WZ, ZZ}.\nZeile 2: E heißt „Zahl kommt vor“.\nZeile 3: E = {WZ, ZZ}.\n" + ZF + "wie viele Ergebnisse hat Ω richtig?",
-          "Fehler in Zeile □, richtig: □ Ergebnisse", [1, 4], ["1", "2 · 2"],
-          [(1, 3, "3", "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird"), (2, 3, "3", "die drei aufgeschriebenen Ergebnisse als richtig gezählt"), (2, 2, "2", "nur die Wurfzahl als Zahl der Ergebnisse genommen")],
-          "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. Dann ist E = {WZ, ZW, ZZ}.")["idee"] = "fehler|Fehler-Detektiv: Reihenfolge WZ und ZW"
+          "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z).\nZeile 1: Das Rad hat 3 Ergebnisse, die Münze hat 2.\nZeile 2: Der Ergebnisraum Ω hat zusammen 3 + 2 = 5 Ergebnisse.\nZeile 3: E heißt „Zahl und ein Feld größer als 1“, also E = {(2 | Z), (3 | Z)}.\nZeile 4: E hat 2 Ergebnisse.\n" + ZF + "wie viele Ergebnisse hat Ω richtig?",
+          "Fehler in Zeile □, richtig: □ Ergebnisse", [2, 6], ["2", "3 · 2"],
+          [(1, 3, "3", "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird; der Fehler steckt schon in Zeile 2"), (2, 5, "3 + 2", "addiert statt jedes Ergebnis des Rads mit jedem der Münze zu paaren"),
+           (2, 3, "3", "nur die Ergebnisse des Rads gezählt")],
+          "Jedes der 3 Felder kann mit W oder mit Z zusammen vorkommen: (1 | W), (1 | Z), (2 | W), (2 | Z), (3 | W), (3 | Z). Das sind 3 · 2 = 6 Ergebnisse, nicht 3 + 2. Zeile 1 stimmt; Zeile 3 und 4 stimmen auch.")["idee"] = "fehler|Fehler-Detektiv: Paare entstehen durch mal, nicht durch plus"
 B.auswahl("begriffe", "korrektur", 2, "begruenden", None,
-          "Ein Würfel wird einmal geworfen. Die Ereignisse sind E₁ = „5 oder mehr“ und E₂ = „mehr als 5“. Was gilt?",
+          "Ein Würfel wird einmal geworfen. Das Ereignis E₁ heißt „5 oder mehr“ und das Ereignis E₂ heißt „mehr als 5“. Was gilt?",
           ["E₁ = {5; 6} und E₂ = {6}", "E₁ = {5; 6} und E₂ = {5; 6}", "E₁ = {6} und E₂ = {5; 6}", "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}"], 0,
           {1: "„5 oder mehr“ und „mehr als 5“ als gleichbedeutend genommen", 2: "die beiden Ereignisse vertauscht", 3: "„5 oder mehr“ als „5 oder weniger“ gelesen"},
           "„5 oder mehr“ heißt 5 oder größer: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zu E₁.")["idee"] = "begruenden|5 oder mehr gegen mehr als 5"
@@ -29,7 +30,7 @@ B.auswahl("begriffe", "sicherung", 2, "umkehr", None,
           {1: "{2; 3; 4; 5; 6} statt {2; 4; 6}", 2: "{1; 2; 3; 4; 5; 6} statt {2; 4; 6}", 3: "{3; 6} statt {2; 4; 6}"},
           "2, 4 und 6 sind genau die geraden Zahlen von 1 bis 6. „Größer als 1“ enthält auch 3 und 5, „kleiner als 7“ enthält alle Zahlen, „durch 3 teilbar“ sind nur 3 und 6.")["idee"] = "umkehr|vom Ereignis zur Beschreibung in Worten"
 B.zahl("begriffe", "sicherung", 3, "transfer", "anwenden",
-       "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Im ersten Wurf, im zweiten Wurf oder in beiden fällt eine Sechs.“ Wie viele Ergebnisse gehören zu E?",
+       "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Mindestens einer der beiden Würfe zeigt eine Sechs.“ Auch das Ergebnis (6 | 6) gehört zu E. Wie viele Ergebnisse gehören zu E?",
        11, "6 + 5",
        [(12, "6 + 6", "(6 | 6) doppelt gezählt"), (10, "5 + 5", "(6 | 6) vergessen und nur die Paare mit genau einer Sechs gezählt")],
        "Erster Wurf Sechs: (6 | 1) bis (6 | 6), das sind 6 Ergebnisse. Zweiter Wurf Sechs und erster nicht: (1 | 6) bis (5 | 6), das sind 5 Ergebnisse. Zusammen 11.")["idee"] = "doppelzaehlung|Ergebnisse mit einer Sechs, (6 | 6) nur einmal"
@@ -53,9 +54,9 @@ B.auswahl("rel_haeufigkeit", "korrektur", 2, "begruenden", None,
           {1: "absolute Häufigkeiten verglichen", 2: "Unterschiede statt Anteile verglichen", 3: "die Klassengröße als Anteil gelesen"},
           "Der Anteil ist die relative Häufigkeit. A: 6 : 20 = 0,3. B: 8 : 40 = 0,2. 0,3 ist größer, also hat Klasse A den größeren Anteil.")["idee"] = "groessenvergleich|relativ statt absolut vergleichen"
 B.zahl("rel_haeufigkeit", "sicherung", 2, "parameter", None,
-       "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit der Anteil der Sechsen (relative Häufigkeit) gleich bleibt?",
+       "Bei 50 Würfen kam 12-mal eine Sechs. Eine zweite Reihe hat 200 Würfe, und dort ist die relative Häufigkeit der Sechs genauso groß wie in der ersten Reihe. Wie viele Sechsen kamen in der zweiten Reihe?",
        48, "12 : 50 · 200",
-       [(162, "12 + 150", "die 150 zusätzlichen Würfe als zusätzliche Sechsen genommen"), (62, "12 + 50", "50 dazugezählt statt mit 4 zu multiplizieren")],
+       [(162, "12 + 150", "den Unterschied der Wurfzahlen zu den 12 Sechsen addiert"), (12, "12", "die Zahl der Sechsen aus der ersten Reihe übernommen")],
        "Relative Häufigkeit: 12 : 50 = 0,24. Bei 200 Würfen: 0,24 · 200 = 48. Probe: 48 : 200 = 0,24.")["idee"] = "was_waere_wenn|mehr Würfe, gleiche relative Häufigkeit"
 B.auswahl("rel_haeufigkeit", "sicherung", 3, "begruenden", None,
           "Lea sagt: „Eine relative Häufigkeit kann nicht größer als 1 sein.“ Warum stimmt das?",
@@ -66,10 +67,10 @@ B.auswahl("rel_haeufigkeit", "sicherung", 3, "begruenden", None,
 
 # ---------------- darstellen ----------------
 B.zahl("darstellen", "test", 3, "darstellung", None,
-       "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad. 12 von diesen 18 haben auch einen Roller. Von den Kindern ohne Fahrrad haben 5 einen Roller. Wie viele Kinder haben weder Fahrrad noch Roller?",
-       7, "30 − 18 − 5",
-       [(12, "30 − 18", "alle Kinder ohne Fahrrad gezählt, auch die mit Roller"), (13, "30 − 12 − 5", "die Kinder mit Fahrrad und Roller statt aller mit Fahrrad abgezogen")],
-       "Vierfeldertafel: Fahrrad 18 (davon Roller 12, kein Roller 6). Kein Fahrrad: 30 − 18 = 12 Kinder. Davon haben 5 einen Roller, also 12 − 5 = 7 weder Fahrrad noch Roller.")["idee"] = "darstellung|Vierfeldertafel selbst aufstellen"
+       "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 17 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben genau eines der beiden, also entweder nur ein Fahrrad oder nur einen Roller?",
+       11, "(18 − 12) + (17 − 12)",
+       [(23, "18 + 17 − 12", "alle gezählt, die mindestens eines haben, auch die mit beidem"), (7, "30 − (18 + 17 − 12)", "die Kinder ohne beides gezählt")],
+       "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 17 − 12 = 5. Genau eines von beiden: 6 + 5 = 11. Probe: 11 Kinder mit genau einem, 12 mit beidem und 7 mit keinem ergeben 30.")["idee"] = "darstellung|Vierfeldertafel selbst aufstellen, genau eines von beiden"
 B.luecken("darstellen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Jeder Weg teilt sich beim zweiten Wurf in zwei, also 2 · 2 = 4.\nZeile 3: Beim dritten Wurf kommen wieder 2 Wege dazu: 4 + 2 = 6.\nZeile 4: Es gibt 6 Ergebnisse.\n" + ZF + "wie viele Ergebnisse sind es richtig?",
           "Fehler in Zeile □, richtig: □ Ergebnisse", [3, 8], ["3", "4 · 2"],

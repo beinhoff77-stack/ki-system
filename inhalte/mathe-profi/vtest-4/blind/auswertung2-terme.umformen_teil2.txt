@@ -1,0 +1,11 @@
+VT4-058: KEINE ANTWORT
+VT4-060: KEINE ANTWORT
+VT4-062: KEINE ANTWORT
+VT4-063: KEINE ANTWORT
+VT4-065: KEINE ANTWORT
+VT4-056: ok  Soll [3.0, 4.0] Ist [3.0, 4.0] | unbekannte Wörter ['ganze Zahl (in den Karten nicht erklärt)'] | zweite Lesart Ohne die Angabe a kleiner b wäre [4, 3] ebenso richtig; die Angabe schließt das aus. | einmal gelesen
+VT4-057: ok  Soll [2.0, -10.0] Ist [2.0, -10.0] | unbekannte Wörter [] | zweite Lesart Wer den ersten Fehler erst in der Zusammenfassung sieht, nennt Zeile 3 (Antwort [3, -10]). | einmal gelesen
+VT4-059: ok  Soll 56.0 Ist 56.0 | unbekannte Wörter [] | zweite Lesart Wer die Karte mit „3 m länger und 2 m schmaler“ überträgt, rechnet 13 · 8 = 104, also 4 m² mehr (Antwort 4). | einmal gelesen
+VT4-061: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-064: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Division durch eine negative Zahl (−24 : (−6) = 4): in den Karten nicht erklärt'] | zweite Lesart Wer (x − 3)² als x² − 9 liest (der Fehler aus Karte 9), bekommt −9 = −15 und findet keine Lösung. | einmal gelesen
+5 Aufgaben, 9 mit Befund

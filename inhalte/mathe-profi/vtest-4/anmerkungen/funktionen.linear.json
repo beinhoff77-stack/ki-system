@@ -1,12 +1,12 @@
 {
  "VT4-006": {
-  "text": "Dreimal zurück gehen; Steigung 3/2 als Bruch laut Karte (Nenner nach rechts). Zweifel: Gitterpunkt erklärt die Karte, „zurück“ erklärt der Text."
+  "text": "Runde 3: Bild beigelegt (f.grafik); die Steigung wird am Graphen gelesen, der Zielpunkt liegt außerhalb des Bildausschnitts. Fehlbild gekippt bleibt."
  },
  "VT4-010": {
   "text": "Nach Blindlauf neu: nur Stufen (Steigungsdreieck), keine Teilbarkeit nötig."
  },
  "VT4-011": {
-  "text": "Text: „alle auf derselben Geraden“ ergänzt."
+  "text": "Runde 3 neu: zwei fehlende Koordinaten (rechts und links von A), c − d. Beide Wege führen zu 18."
  },
  "VT4-014": {
   "text": "Die Steigung m = 2 im Text ist richtig (6 : 3); sie verrät nicht die Antwort 3."
@@ -15,7 +15,7 @@
   "text": "Test: drei Schritte (m aus zwei Punkten, gleich steil, t aus B). „genauso steil“ erklärt den Gedanken, ohne das Wort parallel (steht erst in einer späteren Karte)."
  },
  "VT4-029": {
-  "text": "Nach Blindlauf neu: ohne Dreiecksformel, Schnittpunkt auf der x-Achse."
+  "text": "Runde 3: Zusatz „(nicht auf der y-Achse)“ im Text."
  },
  "VT4-031": {
   "text": "„senkrecht“ und Produkt −1 stehen in der Merk-Zeile des Themas und in Karte „Parallel oder senkrecht?“, die erst nach „aufstellen“ kommt: für den Etappenstand lage passt das; Test, Stufe 3."
@@ -24,7 +24,7 @@
   "text": "Auf drei Geraden und drei Paare gekürzt."
  },
  "VT4-041": {
-  "text": "Nach Blindlauf neu: kein Umformen mit negativem Faktor, waagrecht und fallend aus k − 4."
+  "text": "Runde 3 neu (Test): Punkt einsetzen gibt k (5k = 20), dann Steigung k − 4 = 0 deuten; Fehlbilder 2k nur als k, 5k = 20 nicht geteilt, k − 4 = 0 zu k = −4."
  },
  "VT4-045": {
   "text": "Parameter im Faktor plus senkrecht; verbindet zwei Karten."
@@ -37,16 +37,16 @@
   "text": "Nach Blindlauf neu (Test war „leicht“): doppelte Steigung mit Vorzeichen und y-Wert von g bei x = 2 als t."
  },
  "VT4-009": {
-  "text": "Nach Blindlauf neu: Gleichung aus beiliegendem Bild (f.grafik wie bei den Übungen); der Blindleser bekam das Bild als Textbeschreibung."
+  "text": "Gleichung aus beiliegendem Bild (f.grafik); das Bild wurde in Runde 3 nicht verändert, nur die Textbeschreibung für den Blindleser (Gitterpunkte der Geraden)."
  },
  "VT4-013": {
   "text": "Nach Blindlauf neu: keine negative Division mehr, zwei Punktepaare einer Geraden."
  },
  "VT4-016": {
-  "text": "Nach Blindlauf neu: eine Idee (Zuwachs von x gegen Zuwachs von y)."
+  "text": "Runde 3 neu: zwei Ursprungsgeraden (g durch P, h doppelt so steil), „um wie viel ist der y-Wert von h größer als der von g bei x = 3“ – kein Neuwert und kein Zuwachs von x mehr zu verwechseln."
  },
  "VT4-024": {
-  "text": "Option ohne „=“ (Bauskript-Prüfung)."
+  "text": "Runde 3: „Welche Angabe reicht aus, um m und t auszurechnen“ statt „genau festlegt“; Option D „schneidet irgendwo die x-Achse“ nennt keinen Punkt."
  },
  "VT4-028": {
   "text": "Nach Blindlauf neu: Schnittpunkt durch Einsetzen prüfen (keine falsche Gleichung deuten)."
@@ -56,5 +56,8 @@
  },
  "VT4-048": {
   "text": "Option ohne „=“ (Bauskript-Prüfung)."
+ },
+ "VT4-008": {
+  "text": "Runde 3: Gleichung einer fallenden Geraden aus dem beiliegenden Bild gelesen (statt Zeichenvorschrift im Text); ohne Steigungsdreieck im Bild."
  }
 }

@@ -1,0 +1,16 @@
+VT4-071: KEINE ANTWORT
+VT4-072: KEINE ANTWORT
+VT4-073: KEINE ANTWORT
+VT4-075: KEINE ANTWORT
+VT4-077: KEINE ANTWORT
+VT4-078: KEINE ANTWORT
+VT4-080: KEINE ANTWORT
+VT4-066: ok  Soll 15.0 Ist 15.0 | unbekannte Wörter [] | zweite Lesart Wer „größere Zahl“ als „größer oder gleich“ liest, kommt auf 21. | einmal gelesen
+VT4-067: ok  Soll [1.0, 4.0] Ist [1.0, 4.0] | unbekannte Wörter ['Baum / Baumdiagramm (Karte 1 nennt den Baum, erklärt wird er erst in Karte 7)'] | zweite Lesart Wer nur Zeile 3 als falsch sieht (E fehlt ZW), nennt Zeile 3: Antwort [3, 4]. | einmal gelesen
+VT4-068: ok  Soll D Ist D | unbekannte Wörter ['E₁ und E₂ (Nummern an E, in den Karten nicht erklärt)'] | zweite Lesart Vertauscht man E₁ und E₂, kommt Option B heraus. | einmal gelesen
+VT4-069: ok  Soll A Ist A | unbekannte Wörter ['gerade Zahl (Begriff, in den Karten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT4-070: ok  Soll 11.0 Ist 11.0 | unbekannte Wörter [] | zweite Lesart Wer „oder“ als „genau einer der beiden Würfe“ liest, zählt 10 Ergebnisse. | einmal gelesen
+VT4-074: ok  Soll 48.0 Ist 48.0 | unbekannte Wörter [] | zweite Lesart Wer die Anzahl der Sechsen gleich lässt (12), statt den Anteil gleich zu lassen, kommt auf 12. | einmal gelesen
+VT4-076: ok  Soll 7.0 Ist 7.0 | unbekannte Wörter [] | zweite Lesart Liest man die 12 als Zahl der Kinder ohne Fahrrad mit Roller, rechnet man 30 − 12 − 5 = 13 (passt aber nicht zum Text). | einmal gelesen
+VT4-079: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+8 Aufgaben, 14 mit Befund

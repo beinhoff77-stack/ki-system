@@ -43,7 +43,12 @@ def karte(e, nr):
 def beschreibe(g):
     """Text-Fassung einer beiliegenden Grafik (der Blindleser sieht kein Bild)."""
     t = f"[Bild: Koordinatensystem, x von {g['x'][0]} bis {g['x'][1]}, y von {g['y'][0]} bis {g['y'][1]}."
-    for gr in g.get("graphen", []): t += f" Gezeichnet ist eine Gerade; sie geht durch " + ", ".join(f"({p['x']} | {p['y']})" for p in g.get("punkte", [])) + "."
+    for gr in g.get("graphen", []):
+        from fractions import Fraction as Fr
+        m, c = Fr(gr["m"]).limit_denominator(100), Fr(gr["t"]).limit_denominator(100)
+        gp = [(x, m * x + c) for x in range(g["x"][0], g["x"][1] + 1) if (m * x + c).denominator == 1 and g["y"][0] <= m * x + c <= g["y"][1]]
+        t += " Gezeichnet ist eine Gerade. Gitterpunkte der Geraden, die im Bild liegen: " + ", ".join(f"({x} | {int(y)})" for x, y in gp) + "."
+        if g.get("punkte"): t += " Markiert sind: " + ", ".join(f"({p['x']} | {p['y']})" for p in g["punkte"]) + "."
     if g.get("strecken"): t += " Gestrichelt: das Steigungsdreieck (" + "; ".join(f"von ({a} | {b}) nach ({c} | {d})" for a, b, c, d, _ in g["strecken"]) + ")."
     return t + " Im echten Bild ist das eine Zeichnung.]"
 
@@ -51,7 +56,8 @@ def beschreibe(g):
 def main():
     args = sys.argv[1:]
     nurk = set(args[args.index("--nur") + 1].split(",")) if "--nur" in args else None
-    nur = {a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--nur")}
+    NAME = args[args.index("--name") + 1] if "--name" in args else "2"
+    nur = {a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--nur", "--name"))}
     (HIER / "blind").mkdir(exist_ok=True)
     for p in sorted(HIER.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -76,7 +82,7 @@ def main():
                     teile.append(f"Antwortformat: JSON-Liste mit genau {n} Zahlen, in der Reihenfolge der Felder □")
                 else:
                     teile.append("Antwortformat: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket{'2' if nurk else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / f"paket{NAME if nurk else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", s, len(d["aufgaben"]))
 
 

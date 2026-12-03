@@ -27,7 +27,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“. Wie viele Ergebnisse gehören zu E?"
+     "text": "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“; bei gleichen Zahlen gehört das Paar nicht zu E. Wie viele Ergebnisse gehören zu E?"
     },
     "w": "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.",
     "o": {
@@ -80,29 +80,37 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind schreibt alle Ergebnisse von zwei Münzwürfen auf (W = Wappen, Z = Zahl).\nZeile 1: Ω = {WW, WZ, ZZ}.\nZeile 2: E heißt „Zahl kommt vor“.\nZeile 3: E = {WZ, ZZ}.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
+     "text": "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z).\nZeile 1: Das Rad hat 3 Ergebnisse, die Münze hat 2.\nZeile 2: Der Ergebnisraum Ω hat zusammen 3 + 2 = 5 Ergebnisse.\nZeile 3: E heißt „Zahl und ein Feld größer als 1“, also E = {(2 | Z), (3 | Z)}.\nZeile 4: E hat 2 Ergebnisse.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "In Zeile 1 fehlt ZW: WZ und ZW sind verschiedene Ergebnisse. Ω = {WW, WZ, ZW, ZZ} hat 4 Ergebnisse. Dann ist E = {WZ, ZW, ZZ}.",
+    "w": "Jedes der 3 Felder kann mit W oder mit Z zusammen vorkommen: (1 | W), (1 | Z), (2 | W), (2 | Z), (3 | W), (3 | Z). Das sind 3 · 2 = 6 Ergebnisse, nicht 3 + 2. Zeile 1 stimmt; Zeile 3 und 4 stimmen auch.",
     "o": {
      "werte": [
-      1,
-      4
+      2,
+      6
      ]
     }
    },
    "regel": "id.daten.anteil",
    "loesung_rechnung": [
-    "1",
-    "2 · 2"
+    "2",
+    "3 · 2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird",
+     "beschreibung": "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "3 + 2",
+     "beschreibung": "addiert statt jedes Ergebnis des Rads mit jedem der Münze zu paaren",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -110,20 +118,12 @@
      "luecke": 2,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "die drei aufgeschriebenen Ergebnisse als richtig gezählt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 2,
-     "rechnung": "2",
-     "beschreibung": "nur die Wurfzahl als Zahl der Ergebnisse genommen",
+     "beschreibung": "nur die Ergebnisse des Rads gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: Reihenfolge WZ und ZW"
+   "idee": "fehler|Fehler-Detektiv: Paare entstehen durch mal, nicht durch plus"
   },
   {
    "kennung": "VT4-068",
@@ -143,7 +143,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Würfel wird einmal geworfen. Die Ereignisse sind E₁ = „5 oder mehr“ und E₂ = „mehr als 5“. Was gilt?"
+     "text": "Ein Würfel wird einmal geworfen. Das Ereignis E₁ heißt „5 oder mehr“ und das Ereignis E₂ heißt „mehr als 5“. Was gilt?"
     },
     "w": "„5 oder mehr“ heißt 5 oder größer: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zu E₁.",
     "a": [
@@ -257,7 +257,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Im ersten Wurf, im zweiten Wurf oder in beiden fällt eine Sechs.“ Wie viele Ergebnisse gehören zu E?"
+     "text": "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Mindestens einer der beiden Würfe zeigt eine Sechs.“ Auch das Ergebnis (6 | 6) gehört zu E. Wie viele Ergebnisse gehören zu E?"
     },
     "w": "Erster Wurf Sechs: (6 | 1) bis (6 | 6), das sind 6 Ergebnisse. Zweiter Wurf Sechs und erster nicht: (1 | 6) bis (5 | 6), das sind 5 Ergebnisse. Zusammen 11.",
     "o": {
@@ -468,7 +468,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Bei 50 Würfen kam 12-mal eine Sechs. Wie viele Sechsen müssten bei 200 Würfen kommen, damit der Anteil der Sechsen (relative Häufigkeit) gleich bleibt?"
+     "text": "Bei 50 Würfen kam 12-mal eine Sechs. Eine zweite Reihe hat 200 Würfe, und dort ist die relative Häufigkeit der Sechs genauso groß wie in der ersten Reihe. Wie viele Sechsen kamen in der zweiten Reihe?"
     },
     "w": "Relative Häufigkeit: 12 : 50 = 0,24. Bei 200 Würfen: 0,24 · 200 = 48. Probe: 48 : 200 = 0,24.",
     "o": {
@@ -481,14 +481,14 @@
     {
      "antwort": 162,
      "rechnung": "12 + 150",
-     "beschreibung": "die 150 zusätzlichen Würfe als zusätzliche Sechsen genommen",
+     "beschreibung": "den Unterschied der Wurfzahlen zu den 12 Sechsen addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 62,
-     "rechnung": "12 + 50",
-     "beschreibung": "50 dazugezählt statt mit 4 zu multiplizieren",
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "die Zahl der Sechsen aus der ersten Reihe übernommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -570,33 +570,33 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad. 12 von diesen 18 haben auch einen Roller. Von den Kindern ohne Fahrrad haben 5 einen Roller. Wie viele Kinder haben weder Fahrrad noch Roller?"
+     "text": "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 17 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben genau eines der beiden, also entweder nur ein Fahrrad oder nur einen Roller?"
     },
-    "w": "Vierfeldertafel: Fahrrad 18 (davon Roller 12, kein Roller 6). Kein Fahrrad: 30 − 18 = 12 Kinder. Davon haben 5 einen Roller, also 12 − 5 = 7 weder Fahrrad noch Roller.",
+    "w": "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 17 − 12 = 5. Genau eines von beiden: 6 + 5 = 11. Probe: 11 Kinder mit genau einem, 12 mit beidem und 7 mit keinem ergeben 30.",
     "o": {
-     "wert": 7
+     "wert": 11
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "30 − 18 − 5",
+   "loesung_rechnung": "(18 − 12) + (17 − 12)",
    "fehlbilder": [
     {
-     "antwort": 12,
-     "rechnung": "30 − 18",
-     "beschreibung": "alle Kinder ohne Fahrrad gezählt, auch die mit Roller",
+     "antwort": 23,
+     "rechnung": "18 + 17 − 12",
+     "beschreibung": "alle gezählt, die mindestens eines haben, auch die mit beidem",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 13,
-     "rechnung": "30 − 12 − 5",
-     "beschreibung": "die Kinder mit Fahrrad und Roller statt aller mit Fahrrad abgezogen",
+     "antwort": 7,
+     "rechnung": "30 − (18 + 17 − 12)",
+     "beschreibung": "die Kinder ohne beides gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Vierfeldertafel selbst aufstellen"
+   "idee": "darstellung|Vierfeldertafel selbst aufstellen, genau eines von beiden"
   },
   {
    "kennung": "VT4-077",

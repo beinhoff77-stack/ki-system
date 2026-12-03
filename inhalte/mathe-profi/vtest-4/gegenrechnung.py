@@ -65,7 +65,9 @@ X[9] = opt("y = (2/3)x + 1"); assert gerade((0, 1), (3, 3)) == (F(2, 3), 1)
 X[10] = sum(1 for x in range(0, 13) if F(3, 4) * 0 + 1 and x % 4 == 0 and (F(3, 4) * x + 1).denominator == 1); assert [x for x in range(0, 13) if (F(3, 4) * x + 1).denominator == 1] == [0, 4, 8, 12]
 # zwei_punkte (11-15)
 m_ab = gerade((1, 2), (3, 8))[0]
-X[11] = gerade((1, 2), (3, 8))[1] + m_ab * 5; assert gerade((1, 2), (5, X[11]))[0] == m_ab
+c11 = gerade((1, 2), (3, 8))[1] + m_ab * 5; d11 = gerade((1, 2), (3, 8))[1] + m_ab * (-1)
+assert (c11, d11) == (14, -4) and gerade((1, 2), (5, c11))[0] == m_ab == gerade((-1, d11), (1, 2))[0]
+X[11] = c11 - d11
 X[12] = [2, gerade((1, 7), (4, 1))[0]]; assert X[12][1] == -2
 assert F(11 - 3, 5 - 1) == F(3 - 11, 1 - 5) == 2
 X[13] = opt("Beide, denn beide erhalten die Steigung 2"); assert gerade((2, 1), (6, 9))[0] == gerade((2, 1), (4, 5))[0] == 2 and 1 + 2 * 2 == 5
@@ -76,7 +78,7 @@ X[15] = opt("Weg 1, denn seine Steigung")
 # proportional (16-20)
 k_ = F(10, 4)
 assert 3 * 4 * k_ == 30 and k_ * 7 - 10 != 3
-X[16] = opt("um 7,5"); assert F(10, 4) * 7 - 10 == F(15, 2)
+X[16] = opt("um 7,5"); assert F(10, 4) * 2 * 3 == 15 and F(10, 4) * 3 == F(15, 2) and 15 - F(15, 2) == F(15, 2)
 ks = [F(12, 3), F(20, 5), F(36, 8)]; assert len(set(ks)) == 2
 X[17] = [4, ks[0] * 8]
 ug = [t for t in ("y = 0,5x + 0,5", "y = −0,5x", "y = 0,5 − x", "y = 2x + 2") if t.replace("y = ", "").replace("x", "") in ("−0,5",)]
@@ -133,7 +135,8 @@ X[40] = opt("k = −3")
 # wirkung (41-45)
 fall = [k for k in range(-20, 21) if 4 - 2 * k < 0]
 assert min(fall) == 3 and all(k > 2 for k in fall) and 2 not in fall
-X[41] = opt("waagrecht für k gleich 4, fallend für k kleiner als 4")
+k41 = [k for k in range(-30, 31) if (k - 4) * 3 + 2 * k == 8]; assert k41 == [4] and 4 - 4 == 0 and (5 - 4) * 3 + 5 == 8 and (20 - 4) * 3 + 40 != 8
+X[41] = opt("k = 4, die Gerade ist waagrecht")
 k42 = next(k for k in range(-50, 50) if 2 * k - 8 == 0)
 X[42] = [2, k42]
 X[43] = opt("Alle Geraden sind gleich steil")
@@ -211,8 +214,8 @@ W2 = list(it.product(range(1, 7), repeat=2))
 # begriffe (66-70)
 X[66] = sum(1 for a, b in W2 if a > b)
 m2 = ["".join(p) for p in it.product("WZ", repeat=2)]
-X[67] = [1, len(m2)]
-assert len(m2) == 4
+X[67] = [2, len(list(it.product(range(1, 4), "WZ")))]
+assert len(m2) == 4 and X[67][1] == 6 and 3 + 2 != 6
 mind5 = {w for w in range(1, 7) if w >= 5}; mehr5 = {w for w in range(1, 7) if w > 5}
 assert mind5 == {5, 6} and mehr5 == {6}
 X[68] = opt("E₁ = {5; 6} und E₂ = {6}")
@@ -231,7 +234,7 @@ assert all(F(k, n) <= 1 for n in range(1, 30) for k in range(0, n + 1))
 # darstellen (76-80)
 k = range(30)
 sol = [w for w in range(0, 31) if (18 - 12) + (21 - 12) + 12 + w == 30]
-X[76] = 30 - 18 - 5; assert (30 - 18) - 5 == 7 and 18 - 12 == 6
+X[76] = (18 - 12) + (17 - 12); assert 30 - (18 + 17 - 12) == 7 and X[76] + 12 + 7 == 30
 w3 = list(it.product("WZ", repeat=3)); assert len(w3) == 8
 X[77] = [3, len(w3)]
 X[78] = opt("WZ und ZW"); assert sorted(e for e in m2 if e.count("Z") == 1) == ["WZ", "ZW"]

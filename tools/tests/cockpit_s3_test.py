@@ -4,7 +4,8 @@ Teil 1: Dateien auf dem Stand; eine do-Anweisung ohne DROP/DELETE/Trigger/Tabell
   KIND-S1 und STUFE3-REGEL fassen cockpit_lesen nicht an; Edge reicht das Ergebnis unverändert durch.
 Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Datenbank): Nachbau von COCKPIT-S2 (tools/tests/cockpit_s2_test.nachbau)
   + COCKPIT-S2 eingespielt + Spalten/Funktionen aus AB-S, LA-5 (karte_wdh_in echt), KIND-S1 (kind_s1_flug_gesetzt echt), thema_stufe als steuerbarer Stummel.
-  Abbruch bei anderem cockpit_lesen; Probe bestanden und zurückgerollt; Einspielen, Zweitlauf; je Etappe: eigene Landung (Art, Bordkarten), gesetzt,
+  Abbruch bei anderem cockpit_lesen; Flugtest mit einer abgeschickten und einer ausgelassenen Aufgabe (leere Zeile zählt nicht bei antworten_gesamt,
+  „bearbeitet“ unverändert); wieder offene Etappe ohne Landedatum; Probe bestanden und zurückgerollt; Einspielen, Zweitlauf; je Etappe: eigene Landung (Art, Bordkarten), gesetzt,
   unbekannt, nie gelandet, fällig (faellig_am-Pfad und Lerntage-Pfad), antworten_gesamt = Bearbeitungen ohne Fenster (auch alte Antworten, Test, ohne
   2. Anlauf und Knobel); beobachtete Etappe ohne Antworten im Fenster hat die Felder; je Flug: bei_etappe (etappe_nr), flugtest_offen, fertig (Stempel / gesetzt),
   Flug nicht Einheit seines Themas -> null; bisherige Felder unverändert.
@@ -52,6 +53,7 @@ def teil1():
     for m in sorted((WURZEL / 'supabase/migrations').glob('*.sql')):
         if m.name > '20261222_cockpit_s2.sql' and m.name != E.MIGRATION.name:
             assert 'cockpit_lesen' not in m.read_text(encoding='utf-8'), m.name
+    assert E.LEER_NEW in (WURZEL / 'supabase/migrations/20261222_cockpit_s2.sql').read_text(encoding='utf-8') and E.LEER_V in einsp, 'Leer-Erkennung der Nachprüfung'
     edge = (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
     assert "return c.json({ ok: true, ergebnis: r })" in edge and "schule_cockpit_lesen: ['lernender_id']," in edge
     print('Teil 1 bestanden: Dateien auf dem Stand, eine do-Anweisung ohne DROP/DELETE/Tabelle/Trigger, Lese-Datei nur SELECT, '
@@ -95,6 +97,11 @@ def teil2(probe, einsp):
         pg.sql(v(1, 101, False, tage=2) + v(1, 101, False, tage=3) + v(1, 102, True, tage=30) + v(1, 103, True, tage=31)
                + v(1, 102, True, tage=30, minuten=-1, anlauf=2)
                + v(1, 111, False, tage=3) + v(1, 201, False, tage=2) + v(1, 301, False, tage=2) + v(3, 301, False, tage=2))
+        pg.sql("""-- Flugtest mit einer abgeschickten (103, Etappe A) und einer ausgelassenen Aufgabe (113, Etappe B: vom Server angelegte leere Zeile)
+insert into schule.testsitzung (id, lernender_id, einheit_id, art, status, aufgaben) values (900, 1, 10, 'blocktest', 'abgeschlossen', '{103,113}');
+insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, testsitzung_id, am, client_id, antwort) values
+  (1, 103, true, 0, null, false, 900, now() - interval '1 day', 'c3-test-abgeschickt', '{"wert": "1"}'),
+  (1, 113, false, 0, null, false, 900, now() - interval '1 day', 'srv:leer:900:113', null);""")
         # Karten Kind 1: A eigene Landung (sauber, 9 Bordkarten), fällig über faellig_am; B „Kann er“ gesetzt; C sitzt ohne gespeicherte Landung,
         # Wiederholung in Lerntagen (noch 2 offen); X nie gelandet
         pg.sql("""
@@ -109,7 +116,10 @@ insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt
   (1, 10, 'C', true, now() - interval '9 days', 2, now() + interval '1 day', now() - interval '1 day', 3)
 on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, wdh_stufe = 2, faellig_am = excluded.faellig_am,
   wdh_ab = excluded.wdh_ab, wdh_lerntage = 3, landung_art = null, landung = null, gesetzt_am = null;
+-- X wieder offen: früher eigene Landung (direkt), sitzt jetzt nicht -> kein altes Landedatum als aktuelle Landung
 delete from schule.karte_stand where lernender_id = 1 and einheit_id = 11;
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, landung_art, landung) values
+  (1, 11, 'X', false, now() - interval '15 days', 0, null, 'direkt', jsonb_build_object('am', now() - interval '15 days', 'bordkarten', 4));
 -- Flüge: Thema 1 (Einheit 10) dran, 2 von 3 gelandet; Thema 2 (11) komplett mit Stempel; Thema 3 (12) Wiederholung, nur gesetzt; Testkind: Thema 3 Flugtest offen
 insert into schule.ts_stub values (1, 1, '{"stufe": "dran", "etappen": 3, "gelandet": 2, "test_offen": false}'),
   (1, 2, '{"stufe": "komplett", "etappen": 2, "gelandet": 2, "test_offen": false}'),
@@ -155,26 +165,28 @@ insert into schule.flug_erstabschluss (lernender_id, einheit_id, am) values (1, 
         tag = lambda n: text(pg, f"select schule.lern_datum(1, now() - interval '{n} days')::text;")   # noqa: E731
         assert a['gelandet_am'] == tag(20) and a['landung_art'] == 'sauber' and a['bordkarten'] == 9 and a['wdh_stufe'] == 1, a
         assert a['wdh_faellig'] is True and a['wdh_in_lerntagen'] == 0 and a['faellig_am'] == tag(1), a
-        # A: 101 ×2, 102 (alt), 103 (Test, alt) = 4; der 2. Anlauf zählt nicht; im Fenster nur 2
-        assert a['antworten_gesamt'] == 4 and a['bearbeitet'] == 2, a
-        assert b['landung_art'] == 'gesetzt' and b['bordkarten'] is None and b['wdh_faellig'] is False and b['antworten_gesamt'] == 1, b
+        # A: 101 ×2, 102 (alt), 103 (Test, alt), 103 (Flugtest, abgeschickt) = 5; der 2. Anlauf zählt nicht; im Fenster 3
+        assert a['antworten_gesamt'] == 5 and a['bearbeitet'] == 3, a
+        # B: 111 = 1; die ausgelassene Testaufgabe 113 zählt NICHT bei antworten_gesamt, „bearbeitet“ (im Fenster) bleibt wie bisher (mit ihr 2)
+        assert b['landung_art'] == 'gesetzt' and b['bordkarten'] is None and b['wdh_faellig'] is False and b['antworten_gesamt'] == 1 and b['bearbeitet'] == 2, b
         assert c['landung_art'] == 'unbekannt' and c['gelandet_am'] == tag(9) and c['wdh_stufe'] == 2 and c['wdh_in_lerntagen'] == 2 and c['wdh_faellig'] is False, c
         assert c['antworten_gesamt'] == 0 and c['zustand'] == 'beobachtet' and 'bearbeitet' in c, c
         assert x['gelandet_am'] is None and x['landung_art'] is None and x['wdh_stufe'] is None and x['faellig_am'] is None and x['wdh_faellig'] is False, x
-        assert x['antworten_gesamt'] == 1 and p['landung_art'] == 'gesetzt', (x, p)
+        assert x['antworten_gesamt'] == 1 and x['bordkarten'] is None and x['wdh_in_lerntagen'] is None and p['landung_art'] == 'gesetzt', (x, p)
         assert set(E.NEUE_FELDER) <= set(x), x
-        nb = {(r['einheit_id'], r['lernziel']): r['n'] for r in j(pg, "select jsonb_agg(q)::text from (select einheit_id, lernziel, count(*) n from "
-                                                                      "schule.cockpit_bearbeitungen(1, date '1900-01-01') group by 1, 2) q;")}
+        nb = {(r['einheit_id'], r['lernziel']): r['n'] for r in j(pg, "select jsonb_agg(q)::text from (select b.einheit_id, b.lernziel, count(*) n from "
+                                                                      "schule.cockpit_bearbeitungen(1, date '1900-01-01') b join schule.versuch v on v.id = b.versuch_id "
+                                                                      f"where not ({E.LEER_V}) group by 1, 2) q;")}
         assert all(e['antworten_gesamt'] == nb.get(k, 0) for k, e in f.items()), (nb, {k: e['antworten_gesamt'] for k, e in f.items()})
         st = {fl['einheit_id']: fl['stand'] for fl in c1['fluege']}
-        assert st[10] == {'art': 'bei_etappe', 'etappe_nr': 3, 'etappen_gesamt': 3, 'gelandet': 2, 'stufe': 'dran', 'fertig_am': None, 'fertig_quelle': None}, st[10]
-        assert st[11]['art'] == 'fertig' and st[11]['fertig_am'] == tag(5) and st[11]['fertig_quelle'] == 'flugtest' and st[11]['etappe_nr'] is None, st[11]
+        assert st[10] == {'art': 'bei_etappe', 'etappen_gesamt': 3, 'gelandet': 2, 'stufe': 'dran', 'fertig_am': None, 'fertig_quelle': None}, st[10]
+        assert st[11]['art'] == 'fertig' and st[11]['fertig_am'] == tag(5) and st[11]['fertig_quelle'] == 'flugtest' and 'etappe_nr' not in st[11], st[11]
         assert st[12]['art'] == 'fertig' and st[12]['fertig_am'] == tag(10) and st[12]['fertig_quelle'] == 'gesetzt', st[12]
         c3 = j(pg, "select schule.cockpit_lesen(3)::text;")
-        assert c3['fluege'][0]['stand']['art'] == 'flugtest_offen' and c3['fluege'][0]['stand']['etappe_nr'] is None, c3['fluege'][0]['stand']
+        assert c3['fluege'][0]['stand']['art'] == 'flugtest_offen' and c3['fluege'][0]['stand']['gelandet'] == 3, c3['fluege'][0]['stand']
         assert text(pg, "select coalesce(schule.cockpit_s3_flug(1, 11, 1)::text, 'null');") == 'null', 'Flug nicht Einheit seines Themas'
         assert heute and c1['stand'] == 2
-        print('Felder bestanden: Landung eigene/gesetzt/unbekannt/nie, Bordkarten, fällig (Kalender- und Lerntage-Pfad), antworten_gesamt = Bearbeitungen '
+        print('Felder bestanden: Landung eigene/gesetzt/unbekannt/nie/wieder offen (kein altes Datum), leere Testzeile zählt nicht, Bordkarten, fällig (Kalender- und Lerntage-Pfad), antworten_gesamt = Bearbeitungen '
               'ohne Fenster, beobachtete Etappe, Flug bei_etappe/flugtest_offen/fertig (Stempel, gesetzt), null ohne passende Einheit')
         # bisherige Felder unverändert
         for vor, l in ((vor1, 1), (vor3, 3)):

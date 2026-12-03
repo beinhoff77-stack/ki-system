@@ -10289,7 +10289,7 @@ function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = fa
     st.fix.set('kuerzen', { bereich: 'unten', zustand: 'nachpruefung', verlauf: vl(np(2)) });
     st.fix.set('binomisch', { bereich: 'unten', zustand: 'nachpruefung_ueberfaellig', verlauf: vl(np(1, { ueberfaellig: true, lerntage_seit: 12 })) });
     st.fix.set('lesen', { bereich: 'unten', zustand: 'nachpruefung_nicht_bestanden', verlauf: vl(np(2, { richtig: 1, status: 'nicht_bestanden' })) });
-    st.fix.set('strahl', { bereich: 'oben', zustand: 'wieder_da', verlauf: vl(np(1)) });
+    st.fix.set('strahl', { bereich: 'oben', zustand: 'wieder_da', verlauf: vl(np(2, { richtig: 0, falsch: 2, status: 'nicht_bestanden' })) }); // Fassung 7: 2 falsch
     st.fix.set('runden', { bereich: 'unten', zustand: 'ganz_neu_vom_server' }); }
   const bOffen = () => st.besp.find((b) => !b.abgelegt_am) || null;
   const bLetzte = () => st.besp.reduce((a, b) => (b.id > (a?.id ?? -1) ? b : a), null);
@@ -10591,12 +10591,12 @@ test('COCKPIT-S2: Zustände nach der Besprechung vom Server – ✓ besprochen m
   for (const [b, h] of [[390, 844], [820, 1180], [1280, 900]]) {
     const { page } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2vor: true });
     const wd = page.locator('.wc-bereich.zb .wc-e', { hasText: 'Zahlenstrahl' }); await wd.locator('.wc-wieder').waitFor();
-    assert.match((await wd.locator('.wc-tx').innerText()).replace(/\s+/g, ' '), /↺ wieder da neuer Fehler nach der Besprechung am 24\.11\./);
+    assert.match((await wd.locator('.wc-tx').innerText()).replace(/\s+/g, ' '), /↺ wieder da Nachprüfung nicht bestanden \(2 falsch\) · besprochen am 24\.11\./);
     await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); await page.locator('#wc-ub-2 .wc-agk').click();
     const w = async (titel) => (await page.locator('.wc-bereich.ub .wc-e', { hasText: titel }).locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim();
-    assert.equal(await w('Kürzen'), '✓ besprochen am 24.11. · Nachprüfung 2 von 3');
-    assert.equal(await w('Binomische Formeln'), '✓ besprochen am 24.11. · Nachprüfung 1 von 3 · überfällig');
-    assert.equal(await w('Große Zahlen lesen'), 'Nachprüfung nicht bestanden · besprochen am 24.11. · 1 von 2 richtig');
+    assert.equal(await w('Kürzen'), '✓ besprochen am 24.11. · Nachprüfung 2 von 3 (2 richtig)');
+    assert.equal(await w('Binomische Formeln'), '✓ besprochen am 24.11. · Nachprüfung 1 von 3 (1 richtig) · überfällig');
+    assert.equal(await w('Große Zahlen lesen'), 'Nachprüfung nicht bestanden · besprochen am 24.11. · 1 von 2 richtig', 'Zustand aus Fassung 6 (alter Server) neutral');
     assert.equal(await w('Runden'), 'ganz neu vom server 1 Fehler in 10 Lerntagen');
     assert.match(await page.locator('.wc-frueh > button').innerText(), /Frühere Besprechungen · 1/);
     const m = await ckMasse(page); assert.equal(m.quer, false, `${b}`); assert.deepEqual(m.klein, [], `${b}`);
@@ -10631,7 +10631,17 @@ test('COCKPIT-S2: Netzfehler – Aufnehmen und „Besprochen“ mit „Noch einm
   // dieselbe Anfrage noch einmal (Server): wiederholt, nichts doppelt
   const r = await page.evaluate((x) => lernCallNetz('schule_cockpit_besprochen', { lernender_id: 1, anfrage_id: x.anfrage_id, besprechung_id: x.besprechung_id, einheit_id: x.einheit_id, lernziel: x.lernziel }), b[1]);
   assert.equal(r.wiederholt, true); assert.equal(r.geaendert, false);
-  srv.st.np.add(b[1].lernziel); // das Kind hat inzwischen geantwortet → Zurücknehmen geht nicht mehr
+  // Lesen nach dem Speichern 503 (wie Urteil 1365): „Gespeichert …“ und „nicht aktuell – Erneut laden“ getrennt, kein zweites Schreiben
+  await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.bs-block').waitFor();
+  let lesenKaputt = true; await ck503(page, (a) => lesenKaputt && a === 'schule_cockpit_besprechung_lesen');
+  const nB = ckS2Calls(srv, 'schule_cockpit_besprochen').length; await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).click();
+  const ban = page.locator('.bs-veraltet'); await ban.waitFor(); assert.match(await ban.innerText(), /Gespeichert: „Stellenwert“ ist besprochen\. Die Seite konnte nicht neu geladen werden/);
+  assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 0, 'nicht doppelt schreiben'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, nB + 1);
+  await page.screenshot({ path: `${CK2_FOTOS}/besprechung-lesen-503-820.png` });
+  lesenKaputt = false; await ban.getByRole('button', { name: 'Erneut laden' }).click(); await ban.waitFor({ state: 'detached' }); await page.locator('.bs-erledigt').waitFor();
+  assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, nB + 1, 'Erneut laden liest nur');
+  const b2 = ckS2Calls(srv, 'schule_cockpit_besprochen').filter((c) => !c.zurueck).at(-1);
+  srv.st.np.add(b2.lernziel); // das Kind hat inzwischen geantwortet → Zurücknehmen geht nicht mehr
   await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.wc-toast', { hasText: 'Nachprüfung läuft schon' }).waitFor();
   assert.equal(await page.locator('.bs-erledigt').count(), 1);
 });

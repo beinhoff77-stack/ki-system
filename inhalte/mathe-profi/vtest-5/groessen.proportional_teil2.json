@@ -1,0 +1,1076 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-5",
+ "kuerzel": "VT5",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "groessen.proportional_teil2",
+ "klasse": 5,
+ "themen": [
+  "groessen.proportional_teil2"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT5-036",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen, ob eine Zuordnung proportional ist: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche dieser Zuordnungen ist proportional?"
+    },
+    "w": "Proportional heißt: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Pizzen: Jede Pizza braucht 250 g, 2 Pizzen 500 g, 5 Pizzen 1 250 g. Das passt überall. Karten: 2 Karten 9 €, 4 Karten 18 €, aber 5 Karten 20 € und nicht 22,50 €. Wasser: Zu 0 min gehören 5 l, nicht 0 l. Quadrat: Die doppelte Seitenlänge 2 cm hat die Fläche 4 cm² und nicht 2 cm².",
+    "a": [
+     "Pizzen → Mehl: 0 Pizzen 0 g, 2 Pizzen 500 g, 3 Pizzen 750 g, 5 Pizzen 1 250 g.",
+     "Karten → Preis: 0 Karten 0 €, 2 Karten 9 €, 4 Karten 18 €, 5 Karten 20 €.",
+     "Zeit → Wasser: 0 min 5 l, 1 min 8 l, 2 min 11 l, 4 min 17 l.",
+     "Seitenlänge eines Quadrats → Fläche: 0 cm 0 cm², 1 cm 1 cm², 2 cm 4 cm², 3 cm 9 cm²."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Karten → Preis: 0 Karten 0 €, 2 Karten 9 €, 4 Karten 18 €, 5 Karten 20 €.",
+     "beschreibung": "nur die ersten Paare geprüft: 2 Karten 9 € und 4 Karten 18 € passen, aber 5 Karten kosten 20 € und nicht 22,50 €",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Zeit → Wasser: 0 min 5 l, 1 min 8 l, 2 min 11 l, 4 min 17 l.",
+     "beschreibung": "gleichmäßiges Dazukommen mit proportional verwechselt: Zu 0 min gehören schon 5 l",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Seitenlänge eines Quadrats → Fläche: 0 cm 0 cm², 1 cm 1 cm², 2 cm 4 cm², 3 cm 9 cm².",
+     "beschreibung": "geglaubt, die Fläche wachse mit der Seite gleich schnell: Bei doppelter Seitenlänge ist die Fläche vierfach",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT5-037",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen, ob eine Zuordnung proportional ist: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Wer einsteigt, zahlt gleich 3 €, auch wenn er gar nicht fährt. Jede Stunde Fahrt kostet dann 2 € dazu. In welcher Zeile steckt der erste Fehler, und wie viel Euro zahlt man, wenn man einsteigt und 0 Stunden fährt?",
+     "schablone": "Fehler in Zeile □, einsteigen und 0 Stunden fahren kostet □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "1 Stunde kostet 3 € + 2 € = 5 €."
+       ],
+       [
+        "2",
+        "2 Stunden kosten 3 € + 4 € = 7 €."
+       ],
+       [
+        "3",
+        "7 € sind nicht 2 · 5 €, also nicht proportional."
+       ],
+       [
+        "4",
+        "Bei 0 Stunden bezahlt man nichts, also 0 €."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 4 ist falsch: Schon das Einsteigen kostet 3 €, auch wenn man gar nicht fährt. Zu 0 Stunden gehört hier nicht 0 €, sondern 3 €. Deshalb ist die Zuordnung nicht proportional.",
+    "o": {
+     "werte": [
+      4,
+      3
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "4",
+    "3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort „nicht proportional“ steht; die Zeile stimmt aber",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die falsche Angabe aus Zeile 4 wiederholt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Preis für eine Stunde ohne das Einsteigen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Einsteigen kostet schon 3 €, 0 Stunden sind nicht 0 €",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT5-038",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen, ob eine Zuordnung proportional ist: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lena sagt: „1 Stunde kostet 3 €, 2 Stunden kosten 5 € und 3 Stunden 7 €. Es kommen immer 2 € dazu, also ist die Zuordnung Stunden → Preis proportional.“ Was stimmt?"
+    },
+    "w": "Proportional heißt: doppelte Menge, doppelter Wert. 1 Stunde kostet 3 €, das Doppelte wären 6 €. 2 Stunden kosten aber 5 €. Auch wenn immer 2 € dazukommen, ist die Zuordnung nicht proportional.",
+    "a": [
+     "Richtig, denn der Preis steigt bei jeder Stunde um denselben Betrag.",
+     "Falsch, denn 2 Stunden kosten nicht das Doppelte von 1 Stunde: 5 € statt 6 €.",
+     "Falsch, denn der Preis müsste von Stunde zu Stunde immer stärker steigen.",
+     "Richtig, denn bei mehr Stunden ist der Preis höher."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn der Preis steigt bei jeder Stunde um denselben Betrag.",
+     "beschreibung": "gleichmäßiges Dazukommen mit proportional verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn der Preis müsste von Stunde zu Stunde immer stärker steigen.",
+     "beschreibung": "eine Regel erfunden, nach der der Preis immer stärker steigen müsste",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn bei mehr Stunden ist der Preis höher.",
+     "beschreibung": "nur auf „mehr Stunden, mehr Preis“ geachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|gleicher Zuwachs ist nicht dasselbe wie doppelt, doppelt",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT5-039",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen, ob eine Zuordnung proportional ist: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. In der Tabelle fehlen zwei Preise. Welcher Preis gehört zu 0 kg, und welcher zu 2 kg?",
+     "schablone": "Preis bei 0 kg: □ €, Preis bei 2 kg: □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Menge in kg",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "zeilen": [
+       [
+        "Preis in €",
+        "?",
+        "4",
+        "?",
+        "12"
+       ]
+      ]
+     }
+    },
+    "w": "Zu 0 kg gehört der Preis 0 €. 1 kg kostet 4 €, 2 kg sind das Doppelte: 4 € · 2 = 8 €. Probe: 3 kg kosten 12 €, das ist dreimal 4 €.",
+    "o": {
+     "werte": [
+      0,
+      8
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "0",
+    "4 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "den Preis von 1 kg für 0 kg genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "4 + 1",
+     "beschreibung": "plus 1 statt doppelt gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "12 : 2",
+     "beschreibung": "die Hälfte des Preises von 3 kg genommen statt von 4 € das Doppelte",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Tabelle einer proportionalen Zuordnung ergänzen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT5-040",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen, ob eine Zuordnung proportional ist: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Läufer läuft gleichmäßig, immer gleich schnell. In 2 Minuten läuft er 400 m. Wie viele Meter läuft er in 0 Minuten und in 3 Minuten? Und wie viele Minuten braucht er für 1 200 m?",
+     "schablone": "0 Minuten: □ m, 3 Minuten: □ m, 1 200 m: □ Minuten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "In 0 Minuten läuft er 0 m. In 1 Minute läuft er die Hälfte von 400 m, also 200 m. In 3 Minuten sind es 200 m · 3 = 600 m. 1 200 m sind dreimal 400 m. Er braucht dreimal 2 Minuten, also 6 Minuten.",
+    "o": {
+     "werte": [
+      0,
+      600,
+      6
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "0",
+    "400 : 2 · 3",
+    "1 200 : 400 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 400,
+     "rechnung": "400",
+     "beschreibung": "die Strecke von 2 Minuten für 0 Minuten genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1200,
+     "rechnung": "400 · 3",
+     "beschreibung": "die Strecke von 2 Minuten mit 3 Minuten malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "1 200 : 400",
+     "beschreibung": "nur den Faktor 3 genannt, nicht mit 2 Minuten malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Läufer mit gleichbleibendem Tempo: null, halbieren, vervielfachen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT5-041",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "vervielfachen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen bei proportionalen Zuordnungen mit Malnehmen und Teilen auf beiden Seiten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "vervielfachen",
+    "t": "tabelle",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. 6 kg kosten 9 €, und 10 kg kosten 15 €. Wie viel kosten 16 kg, und wie viele kg bekommt man für 30 €?",
+     "schablone": "16 kg kosten □ €, für 30 € bekommt man □ kg",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Bei einer proportionalen Zuordnung darf man Mengen und Preise addieren und vervielfachen. 16 kg sind 6 kg + 10 kg: 9 € + 15 € = 24 €. 30 € sind 2 · 15 €, also sind es 2 · 10 kg = 20 kg. Probe: 1 kg kostet 1,50 €, 20 kg kosten 30 €.",
+    "o": {
+     "werte": [
+      24,
+      20
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "9 + 15",
+    "30 : 15 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 144,
+     "rechnung": "9 · 16",
+     "beschreibung": "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 25,
+     "rechnung": "9 + 16",
+     "beschreibung": "den Preis von 6 kg und die Menge 16 addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "10 + 15",
+     "beschreibung": "bei 30 € die Einheiten vermischt: 10 kg plus 15 (€)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "30 : 15",
+     "beschreibung": "nur den Faktor 2 genannt, nicht mit 10 kg malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 45,
+     "rechnung": "30 · 3 : 2",
+     "beschreibung": "30 € mit dem Preis von 1 kg malgenommen statt durch ihn geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|aus zwei Wertepaaren neue ableiten: Preis für 16 kg und Menge für 30 € selbst bestimmen"
+  },
+  {
+   "kennung": "VT5-042",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "vervielfachen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen bei proportionalen Zuordnungen mit Malnehmen und Teilen auf beiden Seiten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "vervielfachen",
+    "t": "tabelle",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften. In welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 12 Hefte richtig?",
+     "schablone": "Fehler in Zeile □, 12 Hefte kosten □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3 auf 12 Hefte: 12 − 3 = 9. Also mal 9."
+       ],
+       [
+        "2",
+        "Der Preis wird auch mit 9 malgenommen."
+       ],
+       [
+        "3",
+        "6 € · 9 = 54 €."
+       ],
+       [
+        "4",
+        "12 Hefte kosten 54 €."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 1 ist falsch: Um zu sehen, wievielmal so viele Hefte es sind, teilt man: 12 : 3 = 4. Die Menge wird mit 4 malgenommen, also auch der Preis: 6 € · 4 = 24 €.",
+    "o": {
+     "werte": [
+      1,
+      24
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "1",
+    "6 · 12 : 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das große Ergebnis entsteht; die Rechnung stimmt aber mit dem Faktor 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 54,
+     "rechnung": "6 · 9",
+     "beschreibung": "mit dem falschen Faktor 9 weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "6 + 9",
+     "beschreibung": "die 9 als Zuwachs zum Preis addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: der Faktor wird mit minus statt mit geteilt bestimmt"
+  },
+  {
+   "kennung": "VT5-043",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "vervielfachen",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen bei proportionalen Zuordnungen mit Malnehmen und Teilen auf beiden Seiten. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "vervielfachen",
+    "t": "tabelle",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Beim Kiosk kosten 4 Stifte 10 €. Der Preis ist proportional zur Zahl der Stifte. Wie viele Stifte bekommt man für 50 €?"
+    },
+    "w": "Denkhilfe: Rückwärts heißt: Aus dem Preis auf die Menge schließen. Aus Mal wird Geteilt, aus Geteilt wird Mal. 50 € sind das Fünffache von 10 €: 50 : 10 = 5. Auf beiden Seiten dasselbe: Die Zahl der Stifte wird auch mit 5 malgenommen. 4 Stifte · 5 = 20 Stifte.",
+    "o": {
+     "wert": 20
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "50 : 10 · 4",
+   "fehlbilder": [
+    {
+     "antwort": 44,
+     "rechnung": "4 + 50 − 10",
+     "beschreibung": "40 € mehr, also 40 Stifte mehr",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "50 : 10",
+     "beschreibung": "nur den Faktor 5 genannt, nicht mit 4 Stiften malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 200,
+     "rechnung": "50 · 4",
+     "beschreibung": "den Preis mit der Zahl der Stifte malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|von der Zahl der Euro auf die Zahl der Stifte schließen"
+  },
+  {
+   "kennung": "VT5-044",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "vervielfachen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen bei proportionalen Zuordnungen mit Malnehmen und Teilen auf beiden Seiten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "vervielfachen",
+    "t": "tabelle",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Zuordnung Menge → Preis ist proportional. 5 Brötchen kosten 2 €. Ben rechnet: „10 Brötchen sind 5 mehr, also kosten sie 5 € mehr: 7 €.“ Warum stimmt das nicht?"
+    },
+    "w": "10 Brötchen sind das Doppelte von 5 Brötchen. Auf beiden Seiten dasselbe: Der Preis wird auch verdoppelt, 2 € · 2 = 4 €. Ben hat die 5 zusätzlichen Brötchen mit 5 € bezahlt, sie kosten aber nur 2 €.",
+    "a": [
+     "Weil die 5 weiteren Brötchen auch nur 2 € kosten: Der Preis verdoppelt sich auf 4 €.",
+     "Weil die Menge verdoppelt wird, muss man 2 € mit 5 malnehmen: Es sind 10 €.",
+     "Weil der Preis bei größerer Menge sinkt: 10 Brötchen kosten weniger als 2 €.",
+     "Weil Brötchen und Euro verschiedene Dinge sind, kann man hier den Preis nicht ausrechnen, auch nicht mit Malnehmen."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Weil die Menge verdoppelt wird, muss man 2 € mit 5 malnehmen: Es sind 10 €.",
+     "beschreibung": "die Zahl der Brötchen statt des Faktors 2 zum Malnehmen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil der Preis bei größerer Menge sinkt: 10 Brötchen kosten weniger als 2 €.",
+     "beschreibung": "geglaubt, dass mehr Brötchen weniger kosten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Weil Brötchen und Euro verschiedene Dinge sind, kann man hier den Preis nicht ausrechnen, auch nicht mit Malnehmen.",
+     "beschreibung": "geglaubt, man dürfe Brötchen und Euro nicht in Beziehung setzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum bei Brötchen nicht plus gerechnet wird"
+  },
+  {
+   "kennung": "VT5-045",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "vervielfachen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen rechnen bei proportionalen Zuordnungen mit Malnehmen und Teilen auf beiden Seiten. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "vervielfachen",
+    "t": "tabelle",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Zug fährt gleichmäßig. In 20 Minuten fährt er 30 km. Wie viele km fährt er in 1 Stunde? Wie viele Minuten braucht er für 15 km?",
+     "schablone": "In 1 Stunde: □ km, für 15 km: □ Minuten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "1 Stunde sind 60 Minuten, also dreimal 20 Minuten. Der Zug fährt dreimal 30 km, das sind 90 km. 15 km sind die Hälfte von 30 km. Er braucht auch die Hälfte der Zeit: 20 Minuten : 2 = 10 Minuten.",
+    "o": {
+     "werte": [
+      90,
+      10
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "30 · 3",
+    "20 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 50,
+     "rechnung": "30 + 20",
+     "beschreibung": "30 km und 20 Minuten addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 60,
+     "rechnung": "20 · 3",
+     "beschreibung": "die Minuten der 3 Stücke gerechnet statt der km",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "30 : 2",
+     "beschreibung": "die Hälfte der 30 km genommen, nicht die Hälfte der 20 Minuten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 35,
+     "rechnung": "20 + 15",
+     "beschreibung": "Minuten und km addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Zug mit gleichbleibendem Tempo: vervielfachen und halbieren"
+  },
+  {
+   "kennung": "VT5-046",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "pruefen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen Tabellen mit Preis : Menge und erkennen Rabatt. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "begriff",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "In der Tabelle fehlt der Preis für 6 kg. Kann man ihn so wählen, dass die Zuordnung proportional ist?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Menge in kg",
+       "2",
+       "6",
+       "8",
+       "12"
+      ],
+      "zeilen": [
+       [
+        "Preis in €",
+        "6",
+        "?",
+        "24",
+        "36"
+       ]
+      ]
+     }
+    },
+    "w": "Prüfe Preis : Menge in den Spalten mit bekannten Preisen: 6 € : 2 = 3 €, 24 € : 8 = 3 €, 36 € : 12 = 3 €. Überall kommt 3 € je kg heraus. Dann gehört zu 6 kg der Preis 6 · 3 € = 18 €. Die Mitte der Preise (15 €) passt nicht, denn 6 kg liegt nicht in der Mitte von 2 kg und 8 kg.",
+    "a": [
+     "Ja, mit 15 €, denn 15 € liegt genau in der Mitte zwischen 6 € und 24 €.",
+     "Nein, denn 6 € und 24 € sind verschieden, also ist die Zuordnung nicht proportional.",
+     "Ja, mit 18 €, denn bei 2, 8 und 12 kg kommen immer 3 € je kg heraus.",
+     "Das kann man nicht sagen, denn in der Tabelle fehlt ja der Preis für 6 kg."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja, mit 15 €, denn 15 € liegt genau in der Mitte zwischen 6 € und 24 €.",
+     "beschreibung": "den Mittelwert der Preise genommen, obwohl 6 kg nicht in der Mitte von 2 kg und 8 kg liegen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nein, denn 6 € und 24 € sind verschieden, also ist die Zuordnung nicht proportional.",
+     "beschreibung": "nur die Preise verglichen und nicht Preis : Menge geprüft",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das kann man nicht sagen, denn in der Tabelle fehlt ja der Preis für 6 kg.",
+     "beschreibung": "geglaubt, mit einer fehlenden Zahl lasse sich nichts prüfen, obwohl die anderen Spalten schon einen Faktor zeigen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|erst prüfen, ob die Zuordnung proportional sein kann, dann den fehlenden Preis bestimmen"
+  },
+  {
+   "kennung": "VT5-047",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "pruefen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen Tabellen mit Preis : Menge und erkennen Rabatt. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft, ob Preis : Menge immer gleich ist: 2 kg kosten 6 €, 5 kg kosten 20 €, 8 kg kosten 24 €. Die Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
+     "schablone": "Fehler in Zeile □, 5 kg müssten □ € kosten",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "6 € : 2 = 3 €."
+       ],
+       [
+        "2",
+        "20 € : 5 = 4 €."
+       ],
+       [
+        "3",
+        "24 € : 8 = 3 €."
+       ],
+       [
+        "4",
+        "Zweimal 3 €, also ist es proportional."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 4 ist falsch: Zwei gleiche Ergebnisse genügen nicht. Bei 5 kg kommt 4 € heraus, nicht 3 €. Die Zuordnung ist nicht proportional. Mit 3 € für 1 kg müssten 5 kg 5 · 3 € = 15 € kosten.",
+    "o": {
+     "werte": [
+      4,
+      15
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "4",
+    "5 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, weil dort 4 € statt 3 € steht; die Rechnung 20 : 5 = 4 stimmt aber",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Preis von 5 kg genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die Menge 5 kg als Preis genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: zwei gleiche Spalten reichen nicht"
+  },
+  {
+   "kennung": "VT5-048",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "pruefen",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen Tabellen mit Preis : Menge und erkennen Rabatt. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Die Tabelle zeigt die Preise eines Händlers. Bei 8 kg gibt es Rabatt. Ohne Rabatt würde 1 kg so viel kosten wie bei 2 kg und 5 kg. Wie viel Euro spart man bei 8 kg?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Menge in kg",
+       "2",
+       "5",
+       "8"
+      ],
+      "zeilen": [
+       [
+        "Preis in €",
+        "6",
+        "15",
+        "20"
+       ]
+      ]
+     }
+    },
+    "w": "Ohne Rabatt kostet 1 kg: 6 € : 2 = 3 €. Für 8 kg wären es 8 · 3 € = 24 €. Mit Rabatt sind es 20 €. Man spart 24 € − 20 € = 4 €.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": "8 · 6 : 2 − 20",
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "rechnung": "8 · 6 : 2",
+     "beschreibung": "den Preis ohne Rabatt als Ersparnis genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Preis mit Rabatt als Ersparnis genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Preis ohne Rabatt berechnen und mit dem Rabattpreis vergleichen"
+  },
+  {
+   "kennung": "VT5-049",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "pruefen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen Tabellen mit Preis : Menge und erkennen Rabatt. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Händler A verlangt: 5 kg 10 €, 10 kg 20 €, 15 kg 30 €. Händler B verlangt: 5 kg 10 €, 10 kg 19 €, 15 kg 27 €. Bei wem gibt es einen Rabatt?"
+    },
+    "w": "Händler A: 10 € : 5 = 2 €, 20 € : 10 = 2 €, 30 € : 15 = 2 €. Überall 2 € für 1 kg, also kein Rabatt. Händler B: 10 € : 5 = 2 €, aber 19 € : 10 = 1,90 € und 27 € : 15 = 1,80 €. Bei B wird 1 kg billiger, das ist Rabatt.",
+    "a": [
+     "Nur bei A, denn dort kostet 1 kg ab 10 kg weniger.",
+     "Bei beiden, denn bei beiden ist 1 kg ab 10 kg billiger als bei 5 kg.",
+     "Bei keinem, denn bei beiden kostet 1 kg bei 5 kg gleich viel, und nur das zählt.",
+     "Nur bei B, denn 19 € : 10 und 27 € : 15 sind weniger als 2 €."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nur bei A, denn dort kostet 1 kg ab 10 kg weniger.",
+     "beschreibung": "die beiden Händler vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Bei beiden, denn bei beiden ist 1 kg ab 10 kg billiger als bei 5 kg.",
+     "beschreibung": "für A nicht gerechnet: dort kostet 1 kg überall 2 €",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Bei keinem, denn bei beiden kostet 1 kg bei 5 kg gleich viel, und nur das zählt.",
+     "beschreibung": "nur die erste Spalte verglichen und die anderen nicht geprüft",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|zwei Händler mit Preis : Menge prüfen"
+  },
+  {
+   "kennung": "VT5-050",
+   "thema": "groessen.proportional_teil2",
+   "lernkarte": "pruefen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
+   "abgrenzung": "Die Übungen prüfen Tabellen mit Preis : Menge und erkennen Rabatt. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "In einer proportionalen Tabelle gehört zur Menge 6 der Preis 18 €. Welcher Preis gehört zur Menge 4? Zu welcher Menge gehört der Preis 30 €?",
+     "schablone": "Menge 4: □ €, Preis 30 €: Menge □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Preis : Menge in der gegebenen Spalte: 18 € : 6 = 3 €. Für 4 kg: 4 · 3 € = 12 €. Für 30 €: 30 : 3 = 10. Es ist die Menge 10. Probe: 10 · 3 € = 30 €.",
+    "o": {
+     "werte": [
+      12,
+      10
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "18 : 6 · 4",
+    "30 : 18 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 16,
+     "rechnung": "18 − 2",
+     "beschreibung": "2 weniger Menge, also 2 € weniger",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 22,
+     "rechnung": "18 + 4",
+     "beschreibung": "die Menge 4 zum Preis addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "6 + 30 − 18",
+     "beschreibung": "12 € mehr, also 12 weniger Menge dazu: 6 + 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "30 − 18",
+     "beschreibung": "den Unterschied der Preise als Menge genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Preis für 1 kg bestimmen und in beide Richtungen nutzen"
+  }
+ ]
+}

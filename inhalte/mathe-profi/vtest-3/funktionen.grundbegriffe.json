@@ -14,58 +14,46 @@
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "mengen",
    "pool": "test",
-   "typ": "begruenden",
-   "form": null,
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen berechnen eine Wertemenge oder eine Definitionsmenge nach Schema. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen berechnen eine Wertemenge oder eine Definitionsmenge nach Schema. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "mengen",
     "t": "mengen",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Eine Funktion ordnet jedem der 28 Kinder einer Klasse seinen Geburtsmonat zu (als Zahl von 1 bis 12). Welche Aussage über die Wertemenge W stimmt?"
+     "text": "Die Funktion f(x) = x² hat die Wertemenge W = {1; 4; 9}. In der Definitionsmenge D stehen nur ganze Zahlen. Wie viele Zahlen kann D höchstens enthalten?"
     },
-    "w": "D besteht aus den 28 Kindern, W aus den Monatszahlen, die wirklich vorkommen. Das sind höchstens die zwölf Zahlen 1 bis 12, bei einer kleinen Klasse können einige fehlen. Verschiedene Kinder dürfen denselben Wert haben.",
-    "a": [
-     "W hat genau 28 Elemente, denn jedes der Kinder hat einen Funktionswert.",
-     "W hat genau 12 Elemente, denn jede der Zahlen 1 bis 12 kommt als Monat vor.",
-     "W hat höchstens 12 Elemente, denn es gibt nur zwölf mögliche Monatszahlen.",
-     "W hat mindestens 12 Elemente, denn das Jahr hat zwölf Monate."
-    ],
+    "w": "Man sucht zu jedem Wert die Stellen: x² = 1 gilt für 1 und −1, x² = 4 für 2 und −2, x² = 9 für 3 und −3. Das sind 3 · 2 = 6 Stellen. Die Stelle 0 gehört nicht dazu, weil f(0) = 0 nicht in W liegt. Probe: f(−3) = (−3)² = 9.",
     "o": {
-     "index": 2
+     "wert": 6
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "2 · 3",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "W hat genau 28 Elemente, denn jedes der Kinder hat einen Funktionswert.",
-     "beschreibung": "Wertemenge mit der Zahl der Kinder (Definitionsmenge) verwechselt",
+     "antwort": 3,
+     "rechnung": "6 : 2",
+     "beschreibung": "nur die positiven Stellen gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "W hat genau 12 Elemente, denn jede der Zahlen 1 bis 12 kommt als Monat vor.",
-     "beschreibung": "angenommen, dass jeder mögliche Wert auch angenommen wird",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 3,
-     "antwort": "W hat mindestens 12 Elemente, denn das Jahr hat zwölf Monate.",
-     "beschreibung": "mögliche Werte mit tatsächlich vorkommenden Werten verwechselt",
+     "antwort": 7,
+     "rechnung": "2 · 3 + 1",
+     "beschreibung": "die Stelle 0 mitgezählt, obwohl f(0) = 0 nicht in W liegt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|Geburtsmonat als Funktion, Wertemenge"
+   "idee": "umkehr|Wertemenge von x² gegeben, mögliche Stellen suchen und zählen"
   },
   {
    "kennung": "VT3-065",
@@ -87,41 +75,43 @@
     "f": {
      "text": "Eine Funktion f hat die Definitionsmenge D = {1; 2; 3; 4; 5}. Welche Aussage über ihre Wertemenge W stimmt auf jeden Fall?"
     },
-    "w": "Jede der 5 Zahlen aus D liefert genau einen Funktionswert. Es entstehen also höchstens 5 verschiedene Werte, bei gleichen Funktionswerten weniger. Bei f(x) = x gibt es 5 Werte, bei f(x) = 7 nur einen. Deshalb sind genau 5, mindestens 6 und höchstens 3 Elemente nicht sicher.",
+    "w": "Jede der 5 Zahlen aus D liefert genau einen Funktionswert. Es entstehen also höchstens 5 verschiedene Werte, bei gleichen Funktionswerten weniger. Bei f(x) = x gibt es 5 Werte, bei f(x) = 7 nur einen. Deshalb sind genau 5, mindestens 6 und höchstens 3 verschiedene Werte nicht sicher.",
     "a": [
-     "W hat höchstens 5 Elemente, denn jede Zahl aus D liefert genau einen Funktionswert.",
-     "W hat genau 5 Elemente, denn jede Zahl aus D liefert einen eigenen Funktionswert.",
-     "W hat mindestens 6 Elemente, denn zu jeder Zahl aus D kommt noch ein weiterer Funktionswert dazu.",
-     "W hat höchstens 3 Elemente, denn bei fünf Zahlen wiederholen sich die Funktionswerte immer."
+     "W hat genau 5 verschiedene Werte, denn jede Zahl aus D liefert eine eigene Ausgabe.",
+     "W hat 6 oder mehr verschiedene Werte, denn zu jeder Zahl aus D kommt noch eine weitere Ausgabe dazu.",
+     "W hat 5 oder weniger verschiedene Werte, denn jede Zahl aus D liefert genau eine Ausgabe.",
+     "W hat 3 oder weniger verschiedene Werte, denn bei fünf Zahlen wiederholen sich die Ausgaben immer."
     ],
     "o": {
-     "index": 0
+     "index": 2
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "W hat genau 5 Elemente, denn jede Zahl aus D liefert einen eigenen Funktionswert.",
-     "beschreibung": "geglaubt, verschiedene Stellen müssten verschiedene Funktionswerte haben: Bei f(x) = 7 für alle x hat W nur 1 Element",
+     "index": 0,
+     "antwort": "W hat genau 5 verschiedene Werte, denn jede Zahl aus D liefert eine eigene Ausgabe.",
+     "beschreibung": "geglaubt, verschiedene Stellen müssten verschiedene Funktionswerte haben: Bei f(x) = 7 für alle x hat W nur 1 Wert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "W hat mindestens 6 Elemente, denn zu jeder Zahl aus D kommt noch ein weiterer Funktionswert dazu.",
+     "index": 1,
+     "antwort": "W hat 6 oder mehr verschiedene Werte, denn zu jeder Zahl aus D kommt noch eine weitere Ausgabe dazu.",
      "beschreibung": "angenommen, eine Stelle könne mehrere Funktionswerte liefern, doch jede Stelle liefert genau einen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "W hat höchstens 3 Elemente, denn bei fünf Zahlen wiederholen sich die Funktionswerte immer.",
-     "beschreibung": "ein Beispiel übersehen: Bei f(x) = x hat W alle 5 Elemente",
+     "antwort": "W hat 3 oder weniger verschiedene Werte, denn bei fünf Zahlen wiederholen sich die Ausgaben immer.",
+     "beschreibung": "ein Beispiel übersehen: Bei f(x) = x hat W alle 5 verschiedene Werte",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (höchstens so viele Werte, nahe an 064/066); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "immer_nie|höchstens so viele Funktionswerte wie Elemente der Definitionsmenge"
   },
   {
@@ -146,19 +136,19 @@
     },
     "w": "Man prüft jede Stelle: f(−1) = 1 und f(2) = 4, also hat D = {−1; 2} die Wertemenge {1; 4}. Bei D = {1; 4} ist W = {1; 16}, bei D = {1; 2; 3} ist W = {1; 4; 9}, bei D = {2; 3} ist W = {4; 9}.",
     "a": [
-     "D = {1; 4}",
      "D = {−1; 2}",
+     "D = {1; 4}",
      "D = {1; 2; 3}",
      "D = {2; 3}"
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "D = {1; 4}",
      "beschreibung": "Definitions- und Wertemenge gleichgesetzt: f(4) = 16, nicht 4",
      "fehlbild": null,
@@ -199,11 +189,36 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Tom bestimmt die Wertemenge von f(x) = x² − 4 mit D = {−2; −1; 0; 1; 2}. Zeile 1: Er berechnet f(−2) = 0, f(−1) = −3, f(0) = −4, f(1) = −3 und f(2) = 0. Zeile 2: Er schreibt die Funktionswerte der Reihe nach auf: 0; −3; −4; −3; 0. Zeile 3: Also hat W fünf Elemente. Zeile 4: Er sagt: W hat genauso viele Elemente wie D. In welcher Zeile steckt der erste Fehler, und wie viele Elemente hat W richtig?",
-     "schablone": "Fehler in Zeile □, W hat richtig □ Elemente",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Tom bestimmt die Wertemenge von f(x) = x² − 4 mit D = {−2; −1; 0; 1; 2}. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viele verschiedene Werte hat W richtig?",
+     "schablone": "Fehler in Zeile □, W hat richtig □ verschiedene Werte",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "f(−2) = 0, f(−1) = −3, f(0) = −4, f(1) = −3, f(2) = 0."
+       ],
+       [
+        "2",
+        "Die Werte der Reihe nach: 0; −3; −4; −3; 0."
+       ],
+       [
+        "3",
+        "Die fünf Werte sind alle verschieden, W hat fünf Zahlen."
+       ],
+       [
+        "4",
+        "W hat genauso viele Werte wie D."
+       ]
+      ]
+     }
     },
-    "w": "Zeile 3 ist falsch: Zwei der aufgeschriebenen Werte kommen doppelt vor (−3 und 0). In der Wertemenge zählt jeder Wert nur einmal. W = {−4; −3; 0} hat 3 Elemente, weniger als D.",
+    "w": "Zeile 3 ist falsch: Zwei der aufgeschriebenen Werte kommen doppelt vor (−3 und 0). In der Wertemenge zählt jeder Wert nur einmal. W = {−4; −3; 0} hat 3 verschiedene Werte, weniger als D.",
     "o": {
      "werte": [
       3,
@@ -256,15 +271,15 @@
     "f": {
      "text": "Welche der folgenden Zuordnungen, die von den Kindern einer Klasse ausgehen, ist KEINE Funktion?"
     },
-    "w": "Bei einer Funktion gehört zu jedem Element von D genau ein Funktionswert. Kinder können mehrere oder keine Geschwister haben, dann ist die Zuordnung nicht eindeutig. Verschiedene Kinder dürfen aber denselben Wert haben (gleicher Geburtstag, gleiche Buchstabenzahl).",
+    "w": "Bei einer Funktion gehört zu jedem Zahl aus D genau ein Funktionswert. Kinder können mehrere oder keine Geschwister haben, dann ist die Zuordnung nicht eindeutig. Verschiedene Kinder dürfen aber denselben Wert haben (gleicher Geburtstag, gleiche Buchstabenzahl).",
     "a": [
      "Jedem Kind wird sein Geburtstag (Tag und Monat) zugeordnet.",
+     "Jedem Kind wird eines seiner Geschwister zugeordnet.",
      "Jedem Kind wird die Nummer seines Sitzplatzes zugeordnet.",
-     "Jedem Kind wird die Zahl der Buchstaben seines Vornamens zugeordnet.",
-     "Jedem Kind wird eines seiner Geschwister zugeordnet."
+     "Jedem Kind wird die Zahl der Buchstaben seines Vornamens zugeordnet."
     ],
     "o": {
-     "index": 3
+     "index": 1
     }
    },
    "regel": "id.funktionen.zuordnung",
@@ -277,14 +292,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Jedem Kind wird die Nummer seines Sitzplatzes zugeordnet.",
      "beschreibung": "übersehen, dass jedes Kind genau einen Sitzplatz hat und die Zuordnung eindeutig ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Jedem Kind wird die Zahl der Buchstaben seines Vornamens zugeordnet.",
      "beschreibung": "geglaubt, dass gleiche Buchstabenzahlen bei verschiedenen Kindern gegen die Eindeutigkeit verstoßen",
      "fehlbild": null,
@@ -311,42 +326,42 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Gegeben ist f(x) = 4/(2x − 6) + 1/x mit möglichst großer Definitionsmenge D ⊂ ℚ. Für welche zwei Zahlen ist f nicht definiert? Gib die kleinere zuerst an.",
-     "schablone": "Nicht definiert für x = □ und x = □",
+     "text": "Gegeben ist f(x) = 6/(x − 4) + 1/(x − 1). Für welche zwei Zahlen darf man x nicht einsetzen? Gib die kleinere zuerst an.",
+     "schablone": "□ und □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Nenner 2x − 6 ist 0 für x = 3, der Nenner x ist 0 für x = 0. Beide Zahlen gehören nicht zu D, also D = ℚ \\ {0; 3}.",
+    "w": "Unten darf keine 0 stehen. Aus x − 4 = 0 folgt x = 4, aus x − 1 = 0 folgt x = 1. Diese beiden Zahlen darf man nicht einsetzen.",
     "o": {
      "werte": [
-      0,
-      3
+      1,
+      4
      ]
     }
    },
    "regel": "id.funktionen.zuordnung",
    "loesung_rechnung": [
-    "0",
-    "6 : 2"
+    "1",
+    "4"
    ],
    "fehlbilder": [
     {
-     "luecke": 2,
-     "antwort": 6,
-     "rechnung": "6",
-     "beschreibung": "aus 2x − 6 = 0 nur die rechte Seite 6 gelesen, nicht durch 2 geteilt",
+     "luecke": 1,
+     "antwort": -1,
+     "rechnung": "0 − 1",
+     "beschreibung": "das Vorzeichen gedreht: −1 statt 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": -3,
-     "rechnung": "−6 : 2",
-     "beschreibung": "das Vorzeichen vertauscht: 2x = −6",
+     "antwort": -4,
+     "rechnung": "0 − 4",
+     "beschreibung": "das Vorzeichen gedreht: −4 statt 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "mengen_deuten|Definitionslücken eines Terms"
+   "idee": "mengen_deuten|Definitionslücken zweier Nenner"
   },
   {
    "kennung": "VT3-070",
@@ -379,7 +394,7 @@
     {
      "antwort": 5,
      "rechnung": "5",
-     "beschreibung": "die Zahl der Elemente von D genannt",
+     "beschreibung": "die Zahl der Zahlen in D genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -391,6 +406,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Schnitt von D und W, nahe an 069); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "mengen_deuten|Schnitt von D und W"
   },
   {
@@ -398,53 +415,80 @@
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "stelle",
    "pool": "test",
-   "typ": "umkehr",
-   "form": "umkehren",
+   "typ": "verknuepfen",
+   "form": "bruecke",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen lösen f(x) = c für lineare Terme oder Sachsituationen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "abgrenzung": "Die Übungen lösen f(x) = c für lineare Terme oder Sachsituationen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
    "aufgabe": {
     "l": "stelle",
     "t": "stelle",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Für f(x) = x² − 6x gilt f(4) = −8. Es gibt noch eine zweite Stelle, an der f den Wert −8 hat. Wie heißt sie?"
+     "text": "Ein Taxi kostet t(x) = 2x + 3 Euro bei x Kilometern. Anna zahlt 21 €. Ben fährt doppelt so weit wie Anna. Wie viele Kilometer ist Anna gefahren, und wie viel Euro zahlt Ben?",
+     "schablone": "Anna: □ km, Ben zahlt □ €",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Wegen x² − 6x = x · (x − 6) liegen die Stellen symmetrisch zur Mitte der Zahlen 0 und 6, also zu 3. Die Summe der beiden Stellen ist 6, die zweite Stelle ist 6 − 4 = 2. Probe: 2² − 6 · 2 = 4 − 12 = −8.",
+    "w": "Erst Annas Strecke: 2x + 3 = 21, also 2x = 18 und x = 9 km. Ben fährt doppelt so weit: 2 · 9 = 18 km. Dann t(18) = 2 · 18 + 3 = 39 €. Der Preis ist nicht doppelt so hoch (42 €), weil der Grundbetrag 3 € nur einmal gezahlt wird.",
     "o": {
-     "wert": 2
+     "werte": [
+      9,
+      39
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.zuordnung",
-   "loesung_rechnung": "6 − 4",
+   "loesung_rechnung": [
+    "(21 − 3) : 2",
+    "2 · (2 · 9) + 3"
+   ],
    "fehlbilder": [
     {
-     "antwort": -4,
-     "rechnung": "−4",
-     "beschreibung": "die Gegenzahl der bekannten Stelle genommen",
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "21 − 3",
+     "beschreibung": "nur den Grundbetrag abgezogen und nicht durch 2 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 10,
-     "rechnung": "6 + 4",
-     "beschreibung": "die Zahl 6 und die bekannte Stelle addiert",
+     "luecke": 1,
+     "antwort": 12,
+     "rechnung": "(21 + 3) : 2",
+     "beschreibung": "den Grundbetrag addiert statt abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "2 · 4",
-     "beschreibung": "die bekannte Stelle verdoppelt",
+     "luecke": 2,
+     "antwort": 42,
+     "rechnung": "21 · 2",
+     "beschreibung": "den Preis verdoppelt statt die Strecke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "2 · (2 · 9)",
+     "beschreibung": "den Grundbetrag 3 € bei Ben vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 87,
+     "rechnung": "2 · (21 · 2) + 3",
+     "beschreibung": "den Preis 21 verdoppelt und als Stelle eingesetzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|zweite Stelle zu einem Funktionswert"
+   "idee": "verknuepfen|Preis gegeben, Stelle suchen (Annas Strecke), doppelte Strecke, neuer Preis (Bens)"
   },
   {
    "kennung": "VT3-072",
@@ -464,7 +508,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Für f(x) = 2x − 6 (D = ℚ) gilt f(a) = 8 und f(b) = −2. Um wie viel ist a größer als b? Du kannst a und b dafür einzeln bestimmen, es geht aber auch kürzer."
+     "text": "Für f(x) = 2x − 6 gilt f(a) = 8 und f(b) = −2. Wie groß ist der Unterschied a − b? Du kannst a und b dafür einzeln bestimmen, es geht aber auch kürzer."
     },
     "w": "Wird x um 1 größer, so wird f(x) um 2 größer. Zwischen den Funktionswerten −2 und 8 liegen 10. Dafür braucht man 10 : 2 = 5 Schritte in x. Kontrolle: a = 7, b = 2.",
     "o": {
@@ -516,9 +560,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Jan kennt für f(x) = 3x + 6 den Wert f(4) = 18 und sucht die Stelle x mit f(x) = 36. Zeile 1: Es ist f(4) = 3 · 4 + 6 = 18. Zeile 2: Der gesuchte Funktionswert 36 ist doppelt so groß wie 18. Zeile 3: Also ist auch die gesuchte Stelle doppelt so groß wie 4, das ist x = 8. Zeile 4: Die Stelle zu f(x) = 36 ist x = 8. In welcher Zeile steckt der erste Fehler, und wie lautet die Stelle richtig?",
+     "text": "Jan kennt für f(x) = 3x + 6 den Wert f(4) = 18 und sucht x mit f(x) = 36. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lautet die Stelle richtig?",
      "schablone": "Fehler in Zeile □, richtig: x = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "f(4) = 3 · 4 + 6 = 18."
+       ],
+       [
+        "2",
+        "Es ist 36 = 2 · 18."
+       ],
+       [
+        "3",
+        "Doppelter Wert, also doppelte Stelle: x = 2 · 4 = 8."
+       ],
+       [
+        "4",
+        "Die Stelle zu f(x) = 36 ist x = 8."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Bei f(x) = 3x + 6 ist der Funktionswert nicht proportional zur Stelle, denn die 6 kommt immer dazu. Man muss rechnen: 3x + 6 = 36, also 3x = 30 und x = 10. Probe: 3 · 10 + 6 = 36.",
     "o": {
@@ -571,24 +640,24 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Wasserbecken enthält anfangs 8 Liter und wird gleichmäßig gefüllt, 2 Liter in jeder Minute: V(t) = 8 + 2 · t (t in Minuten). Nach wie vielen Minuten sind 30 Liter darin? Welcher Ansatz führt zur Lösung?"
+     "text": "Ein Wasserbecken enthält anfangs 8 Liter und wird gleichmäßig gefüllt, 2 Liter in jeder Minute: f(t) = 8 + 2 · t (t in Minuten). Nach wie vielen Minuten sind 30 Liter darin? Welcher Weg führt zur Lösung?"
     },
-    "w": "Gesucht ist die Stelle t mit V(t) = 30, also 8 + 2t = 30. Dann 2t = 22 und t = 11 Minuten.",
+    "w": "Gesucht ist die Stelle t mit f(t) = 30, also 8 + 2t = 30. Dann 2t = 22 und t = 11 Minuten. Denkhilfe: Ist der Funktionswert gegeben und die Stelle gesucht, setzt man den Wert nicht ein, sondern löst die Gleichung rückwärts. Probe: f(11) = 8 + 22 = 30.",
     "a": [
-     "Man berechnet V(30) = 8 + 2 · 30 und liest das Ergebnis ab.",
+     "Man berechnet f(30) = 8 + 2 · 30 und liest das Ergebnis ab.",
      "Man rechnet 30 : 2 und addiert dann noch die 8 dazu.",
-     "Man löst die Gleichung 8 + 2 · t = 30 nach t.",
-     "Man löst die Gleichung 8 + 2 + t = 30."
+     "Man löst die Gleichung 8 + 2 + t = 30.",
+     "Man löst die Gleichung 8 + 2 · t = 30 nach t."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Man berechnet V(30) = 8 + 2 · 30 und liest das Ergebnis ab.",
+     "antwort": "Man berechnet f(30) = 8 + 2 · 30 und liest das Ergebnis ab.",
      "beschreibung": "Funktionswert und gesuchte Stelle vertauscht: 30 ist hier der Funktionswert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -601,13 +670,15 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Man löst die Gleichung 8 + 2 + t = 30.",
      "beschreibung": "t nur addiert statt mit 2 malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Ansatz wählen, nahe an 072/075); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "rechnung_waehlen|Ansatz für das Füllen eines Beckens"
   },
   {
@@ -628,50 +699,50 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Für f(x) = 20 : (x − 1) mit D = ℚ \\ {1} gilt f(a) = 4 und f(b) = −5. Bestimme a und b.",
+     "text": "Für f(x) = 2x − 10 gilt f(a) = 4 und f(b) = −6. Bestimme a und b.",
      "schablone": "a = □, b = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Aus 20 : (a − 1) = 4 folgt a − 1 = 20 : 4 = 5, also a = 6. Aus 20 : (b − 1) = −5 folgt b − 1 = −4, also b = −3. Probe: 20 : (−3 − 1) = −5.",
+    "w": "Aus 2a − 10 = 4 folgt 2a = 14, also a = 7. Aus 2b − 10 = −6 folgt 2b = 4, also b = 2. Kontrolle: 2 · 7 − 10 = 4 und 2 · 2 − 10 = −6.",
     "o": {
      "werte": [
-      6,
-      -3
+      7,
+      2
      ]
     }
    },
    "regel": "id.funktionen.zuordnung",
    "loesung_rechnung": [
-    "20 : 4 + 1",
-    "20 : (−5) + 1"
+    "(4 + 10) : 2",
+    "(−6 + 10) : 2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 5,
-     "rechnung": "20 : 4",
-     "beschreibung": "den Nenner x − 1 gleich a gesetzt und die 1 vergessen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
-     "antwort": 81,
-     "rechnung": "20 · 4 + 1",
-     "beschreibung": "20 mit 4 malgenommen statt durch 4 geteilt und danach die 1 addiert",
+     "antwort": -3,
+     "rechnung": "(4 − 10) : 2",
+     "beschreibung": "die 10 abgezogen statt addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": -4,
-     "rechnung": "20 : (−5)",
-     "beschreibung": "den Nenner b − 1 gleich b gesetzt und die 1 vergessen",
+     "antwort": -8,
+     "rechnung": "(−6 − 10) : 2",
+     "beschreibung": "die 10 abgezogen statt addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "4 + 10",
+     "beschreibung": "nur 10 addiert und nicht durch 2 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Stellen zu gegebenen Werten bei 20 : (x − 1)"
+   "idee": "umkehr|zwei Stellen zu gegebenen Werten bei 2x − 10"
   },
   {
    "kennung": "VT3-076",
@@ -691,44 +762,44 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Für f(x) = −2x² mit D = ℚ soll die Gleichung f(x) = 8 gelöst werden. Welche Aussage stimmt?"
+     "text": "Für f(x) = 2x + 1 darf man nur die Zahlen 0, 1, 2 und 3 einsetzen (D = {0; 1; 2; 3}). Gibt es ein x mit f(x) = 8? Welche Antwort stimmt?"
     },
-    "w": "x² ist nie negativ, also ist −2x² höchstens 0. Der Wert 8 kommt nicht vor. Für x = ±2 ergibt sich −8.",
+    "w": "Aus 2x + 1 = 8 folgt 2x = 7, also x = 3,5. Diese Zahl gehört nicht zu D, man darf sie nicht einsetzen. Mit den erlaubten Zahlen kommt 1, 3, 5 oder 7 heraus, nie 8.",
     "a": [
-     "x = 2 ist die Lösung, denn 2² = 4 und 2 · 4 = 8.",
-     "Es gibt zwei Lösungen, x = −2 und x = 2, denn −2 und 2 haben dasselbe Quadrat.",
-     "x = −4 ist die Lösung, denn 8 : (−2) = −4.",
-     "Es gibt keine Lösung, denn −2x² ist nie positiv."
+     "Ja, x = 3,5, denn 2 · 3,5 + 1 = 8.",
+     "Ja, x = 4, denn 2 · 4 + 1 = 9 und das liegt nahe genug bei 8, sodass 4 als Lösung gilt.",
+     "Nein, denn 2x + 1 = 8 ergibt x = 3,5 und die Zahl 3,5 darf man nicht einsetzen.",
+     "Ja, x = 8, denn man setzt das Ergebnis 8 für x ein."
     ],
     "o": {
-     "index": 3
+     "index": 2
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "x = 2 ist die Lösung, denn 2² = 4 und 2 · 4 = 8.",
-     "beschreibung": "das Minuszeichen vor 2x² übersehen: f(2) = −8",
+     "antwort": "Ja, x = 3,5, denn 2 · 3,5 + 1 = 8.",
+     "beschreibung": "übersehen, dass 3,5 nicht zur Definitionsmenge gehört",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Es gibt zwei Lösungen, x = −2 und x = 2, denn −2 und 2 haben dasselbe Quadrat.",
-     "beschreibung": "wie bei x² = 4 zwei Lösungen angenommen, das Vorzeichen aber nicht beachtet",
+     "antwort": "Ja, x = 4, denn 2 · 4 + 1 = 9 und das liegt nahe genug bei 8, sodass 4 als Lösung gilt.",
+     "beschreibung": "einen Näherungswert als Lösung gelten lassen: 9 ist nicht 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "x = −4 ist die Lösung, denn 8 : (−2) = −4.",
-     "beschreibung": "nur durch −2 geteilt: x² = −4 wäre das Ergebnis, nicht x = −4",
+     "index": 3,
+     "antwort": "Ja, x = 8, denn man setzt das Ergebnis 8 für x ein.",
+     "beschreibung": "das Ergebnis für x eingesetzt: f(8) = 17",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|Gleichung ohne Lösung"
+   "idee": "begruenden|Gleichung hat eine Lösung, die nicht zur Definitionsmenge gehört"
   },
   {
    "kennung": "VT3-077",
@@ -774,6 +845,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Parkplatz mit Höchstpreis, nahe an 074); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "transfer|Parkplatz mit Höchstpreis"
   },
   {
@@ -781,58 +854,85 @@
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "graph_lesen",
    "pool": "test",
-   "typ": "begruenden",
-   "form": null,
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "graph_lesen",
     "t": "graph_lesen",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Die Gerade g geht durch den Punkt P(2 | 5). Welche zusätzliche Angabe reicht NICHT aus, um den Funktionsterm von g eindeutig festzulegen?"
+     "text": "Der Graph einer Funktion f ist gezeichnet. Für wie viele der sieben Stellen x = 0, 1, 2, 3, 4, 5, 6 ist f(x) kleiner als f(1)?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       6
+      ],
+      "y": [
+       0,
+       10
+      ],
+      "schritt_x": 1,
+      "schritt_y": 1,
+      "name_x": "x",
+      "name_y": "y",
+      "label": "Graph einer Funktion f",
+      "graphen": [
+       {
+        "art": "poly",
+        "k": [
+         9,
+         -6,
+         1
+        ],
+        "bereich": [
+         0,
+         6
+        ],
+        "name": "f",
+        "name_x": 5.4
+       }
+      ]
+     }
     },
-    "w": "Zwei Punkte mit verschiedener x-Koordinate legen eine Gerade fest, ebenso ein Punkt und die Steigung. P(2 | 5) und Q(2 | 9) liegen senkrecht übereinander; die Gerade durch beide ist senkrecht und der Graph keiner Funktion, der Term wird nicht festgelegt.",
-    "a": [
-     "g geht auch durch den Ursprung, denn mit P und O(0 | 0) kennt man zwei Punkte der Geraden.",
-     "g geht auch durch Q(2 | 9), denn P und Q haben dieselbe x-Koordinate und liegen übereinander.",
-     "g hat die Steigung −3, denn zu einem Punkt und der Steigung gibt es genau eine Gerade.",
-     "g schneidet die y-Achse bei 1, denn mit P und dem Achsenabschnitt kennt man zwei Punkte der Geraden."
-    ],
+    "w": "Am Graphen liest man f(1) = 4 ab. Kleiner als 4 ist der Graph bei x = 2 (Wert 1), x = 3 (Wert 0) und x = 4 (Wert 1). Das sind 3 Stellen. Bei x = 0 und x = 6 liegt der Graph bei 9, bei x = 1 und x = 5 genau bei 4.",
     "o": {
-     "index": 1
+     "wert": 3
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "7 − 4",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "g geht auch durch den Ursprung, denn mit P und O(0 | 0) kennt man zwei Punkte der Geraden.",
-     "beschreibung": "übersehen, dass zwei Punkte eine Gerade festlegen: f(x) = 2,5x",
+     "antwort": 5,
+     "rechnung": "7 − 2",
+     "beschreibung": "auch die Stellen mit gleichem Wert wie bei x = 1 mitgezählt (x = 1 und x = 5)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "g hat die Steigung −3, denn zu einem Punkt und der Steigung gibt es genau eine Gerade.",
-     "beschreibung": "übersehen, dass Punkt und Steigung eine Gerade festlegen: f(x) = −3x + 11",
+     "antwort": 4,
+     "rechnung": "7 − 3",
+     "beschreibung": "die Stelle x = 1 selbst mitgezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "g schneidet die y-Achse bei 1, denn mit P und dem Achsenabschnitt kennt man zwei Punkte der Geraden.",
-     "beschreibung": "übersehen, dass zwei Punkte eine Gerade festlegen: f(x) = 2x + 1",
+     "antwort": 1,
+     "rechnung": "7 − 6",
+     "beschreibung": "nur den kleinsten Wert gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zusammenhang|welche Angabe legt eine Gerade nicht fest"
+   "idee": "groessenvergleich|am gezeichneten Graphen Stellen mit f(x) kleiner als f(1) zählen"
   },
   {
    "kennung": "VT3-079",
@@ -852,9 +952,38 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine lineare Funktion hat die Wertetabelle: x = 1, 3, 5, 7 und y = 5, 1, −3, −7. Welchen Funktionswert hat sie an der Stelle x = 0?"
+     "text": "Der Graph einer Funktion f ist eine Gerade, die erst ab x = 1 gezeichnet ist; links davon geht sie gleichmäßig (linear) weiter. Welchen Funktionswert hat f an der Stelle x = 0?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       8
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "schritt_x": 1,
+      "schritt_y": 2,
+      "name_x": "x",
+      "name_y": "y",
+      "label": "Gerade ab x = 1",
+      "graphen": [
+       {
+        "art": "linear",
+        "m": -2,
+        "t": 7,
+        "bereich": [
+         1,
+         7
+        ],
+        "name": "f",
+        "name_x": 6
+       }
+      ]
+     }
     },
-    "w": "Pro 2 Schritte nach rechts sinkt y um 4, also pro Schritt um 2. Von x = 1 geht man einen Schritt nach links, dabei steigt y um 2: 5 + 2 = 7. Es gilt y = −2x + 7, und f(0) = 7.",
+    "w": "Am Graphen liest man (1 | 5) und (3 | 1) ab. Pro 2 Schritte nach rechts sinkt y um 4, also pro Schritt um 2. Von x = 1 geht man einen Schritt nach links, dabei steigt y um 2: 5 + 2 = 7. Es gilt y = −2x + 7, und f(0) = 7.",
     "o": {
      "wert": 7
     }
@@ -865,7 +994,7 @@
     {
      "antwort": 5,
      "rechnung": "5",
-     "beschreibung": "den ersten Tabellenwert als Wert an der Stelle 0 genommen",
+     "beschreibung": "den ersten gezeichneten Wert als Wert an der Stelle 0 genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -879,124 +1008,158 @@
     {
      "antwort": 3,
      "rechnung": "5 − 2",
-     "beschreibung": "in die falsche Richtung weitergerechnet: y fällt, also steigt y nach links",
+     "beschreibung": "in die falsche Richtung weitergerechnet: y fällt nach rechts, also steigt y nach links",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Wertetabelle in Term übersetzen"
+   "idee": "darstellung|am Graphen der Geraden nach links weiterlesen"
   },
   {
    "kennung": "VT3-080",
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "graph_lesen",
    "pool": "korrektur",
-   "typ": "fehler",
-   "form": "fehler_detektiv",
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "graph_lesen",
     "t": "graph_lesen",
     "p": "korrektur",
     "s": 2,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Zeile 1: Die Gerade geht durch P(0 | 4) und Q(2 | 0). Zeile 2: Die Steigung ist m = (0 − 4) : (2 − 0) = −2. Zeile 3: Der Achsenabschnitt t ist 2. Zeile 4: Also gilt f(x) = −2x + 2. In welcher Zeile steckt der erste Fehler, und wie groß ist der Achsenabschnitt richtig?",
-     "schablone": "Fehler in Zeile □, richtig: t = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Auf dem Graphen von f liegen die Punkte (−2 | 4), (−1 | 1), (0 | 0), (1 | 1) und (2 | 4). Für wie viele der Stellen −2, −1, 0, 1 und 2 ist f(x) größer als f(0)?"
     },
-    "w": "Zeile 3 ist falsch: Der Achsenabschnitt ist der y-Wert bei x = 0, also 4 (Punkt P). f(x) = −2x + 4; Probe: f(2) = 0.",
+    "w": "f(0) = 0. Bei allen anderen vier Stellen ist der y-Wert größer als 0: 4, 1, 1 und 4. Das sind 4 Stellen.",
     "o": {
-     "werte": [
-      3,
-      4
-     ]
+     "wert": 4
     }
    },
    "regel": "id.funktionen.zuordnung",
-   "loesung_rechnung": [
-    "3",
-    "4"
-   ],
+   "loesung_rechnung": "5 − 1",
    "fehlbilder": [
     {
-     "luecke": 2,
-     "antwort": 2,
-     "rechnung": "2 − 0",
-     "beschreibung": "die x-Koordinate von Q als Achsenabschnitt genommen",
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "auch die Stelle 0 selbst mitgezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": -2,
-     "rechnung": "(0 − 4) : (2 − 0)",
-     "beschreibung": "die Steigung als Achsenabschnitt eingetragen",
+     "antwort": 2,
+     "rechnung": "5 − 3",
+     "beschreibung": "nur die Stellen mit dem größten y-Wert gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "5 − 4",
+     "beschreibung": "nur die Stelle 0 gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: Achsenabschnitt"
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Punkte statt Graph, nahe an 078); bleibt Vorrat, nicht im Einspielpaket",
+   "idee": "zusammenhang|Stellen mit f(x) größer als f(0), aus Punkten gelesen"
   },
   {
    "kennung": "VT3-081",
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "graph_lesen",
    "pool": "korrektur",
-   "typ": "begruenden",
+   "typ": "darstellung",
    "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen lesen Werte an einem gezeichneten Graphen ab. Diese Aufgabe: Darstellung wechseln.",
    "aufgabe": {
     "l": "graph_lesen",
     "t": "graph_lesen",
     "p": "korrektur",
     "s": 2,
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Gegeben sind f(x) = 2x + 1 und g(x) = 2x − 3 (D = ℚ). Welche Aussage über die beiden Graphen stimmt?"
+     "text": "Die Graphen von f und g sind Geraden, die nur für x von 0 bis 3 gezeichnet sind; rechts davon gehen sie gleichmäßig (linear) weiter. Wie groß ist der Unterschied f(10) − g(10)?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       0,
+       4
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "schritt_x": 1,
+      "schritt_y": 1,
+      "name_x": "x",
+      "name_y": "y",
+      "label": "Zwei Geraden f und g",
+      "graphen": [
+       {
+        "art": "linear",
+        "m": 2,
+        "t": 1,
+        "bereich": [
+         0,
+         3
+        ],
+        "name": "f",
+        "name_x": 2.6
+       },
+       {
+        "art": "linear",
+        "m": 2,
+        "t": -3,
+        "bereich": [
+         0,
+         3
+        ],
+        "name": "g",
+        "name_x": 2.6
+       }
+      ]
+     }
     },
-    "w": "Gleiche Steigung heißt parallel. Weil die Achsenabschnitte 1 und −3 verschieden sind, liegen die Geraden nicht aufeinander. Bei jedem x ist f(x) um 4 größer als g(x).",
-    "a": [
-     "Die Graphen sind parallel und verschieden, denn sie haben die Steigung 2, aber die Achsenabschnitte 1 und −3.",
-     "Die Graphen schneiden sich in genau einem Punkt, denn beide Terme enthalten 2x.",
-     "Die Graphen fallen zusammen, denn beide haben die Steigung 2 und gehen durch dieselben Punkte.",
-     "Die Graphen schneiden sich auf der y-Achse, denn beide Terme enthalten die Zahl 2."
-    ],
+    "w": "Am Graphen liest man f(0) = 1, f(1) = 3 und g(0) = −3, g(1) = −1 ab. Beide steigen je Schritt in x um 2, die Geraden laufen parallel. Also ist f(10) = 1 + 2 · 10 = 21 und g(10) = −3 + 2 · 10 = 17. Der Unterschied ist 21 − 17 = 4, genauso groß wie bei x = 0.",
     "o": {
-     "index": 0
+     "wert": 4
     }
    },
    "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "(1 + 2 · 10) − (−3 + 2 · 10)",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Die Graphen schneiden sich in genau einem Punkt, denn beide Terme enthalten 2x.",
-     "beschreibung": "gleiche Steigung mit Schnittpunkt verwechselt",
+     "antwort": -4,
+     "rechnung": "(−3 + 2 · 10) − (1 + 2 · 10)",
+     "beschreibung": "g(10) minus f(10) gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "Die Graphen fallen zusammen, denn beide haben die Steigung 2 und gehen durch dieselben Punkte.",
-     "beschreibung": "gleiche Steigung mit gleicher Gerade verwechselt",
+     "antwort": 2,
+     "rechnung": "1 − (−1)",
+     "beschreibung": "f(0) mit g(1) verglichen, also verschiedene Stellen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Die Graphen schneiden sich auf der y-Achse, denn beide Terme enthalten die Zahl 2.",
-     "beschreibung": "die Zahl 2 als gemeinsamen Achsenabschnitt gelesen",
+     "antwort": 21,
+     "rechnung": "1 + 2 · 10",
+     "beschreibung": "nur f(10) angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|parallele Geraden"
+   "idee": "groessenvergleich|zwei gezeichnete Geraden, Unterschied bleibt gleich"
   },
   {
    "kennung": "VT3-082",
@@ -1018,42 +1181,42 @@
     "f": {
      "text": "Eine Funktion hat die Wertetabelle x = 0, 1, 2, 3 und y = 1, 3, 9, 27. Welche Aussage stimmt?"
     },
-    "w": "Bei einer Geraden wächst y bei gleichen Schritten in x immer um gleich viel. Hier sind die Zuwächse 2, 6 und 18, also ist der Graph keine Gerade.",
+    "w": "Auf einer geraden Linie wächst y bei gleichen Schritten in x immer um gleich viel. Hier sind die Änderungen 2, 6 und 18, also liegen die Punkte nicht auf einer geraden Linie.",
     "a": [
-     "Der Graph ist eine Gerade, denn y wird mit wachsendem x immer größer.",
-     "Der Graph ist keine Gerade, denn y wächst bei gleichen x-Schritten um 2, um 6, um 18.",
-     "Der Graph ist die Gerade y = 2x + 1, denn die Punkte (0 | 1) und (1 | 3) liegen darauf.",
-     "Der Graph ist eine Gerade, denn alle y-Werte sind positiv."
+     "Die Punkte liegen auf einer geraden Linie, denn y wird mit wachsendem x immer größer.",
+     "Die Punkte liegen auf der Linie y = 2x + 1, denn die Punkte (0 | 1) und (1 | 3) liegen darauf.",
+     "Die Punkte liegen auf einer geraden Linie, denn alle y-Werte sind positiv.",
+     "Die Punkte liegen nicht auf einer geraden Linie, denn y wächst bei gleichen x-Schritten um 2, um 6, um 18."
     ],
     "o": {
-     "index": 1
+     "index": 3
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Der Graph ist eine Gerade, denn y wird mit wachsendem x immer größer.",
-     "beschreibung": "Wachsen mit konstanter Steigung verwechselt: Auch ein steigender Graph muss keine Gerade sein",
+     "antwort": "Die Punkte liegen auf einer geraden Linie, denn y wird mit wachsendem x immer größer.",
+     "beschreibung": "Größerwerden mit gleichmäßigem Größerwerden verwechselt: Auch Punkte mit wachsendem y müssen nicht auf einer geraden Linie liegen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "Der Graph ist die Gerade y = 2x + 1, denn die Punkte (0 | 1) und (1 | 3) liegen darauf.",
+     "index": 1,
+     "antwort": "Die Punkte liegen auf der Linie y = 2x + 1, denn die Punkte (0 | 1) und (1 | 3) liegen darauf.",
      "beschreibung": "nur zwei Punkte geprüft: Für x = 2 gibt y = 2x + 1 den Wert 5, in der Tabelle steht 9",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Der Graph ist eine Gerade, denn alle y-Werte sind positiv.",
-     "beschreibung": "das Vorzeichen der y-Werte hat nichts mit einer Geraden zu tun: Positive Werte sagen nichts über gleichmäßiges Wachsen",
+     "index": 2,
+     "antwort": "Die Punkte liegen auf einer geraden Linie, denn alle y-Werte sind positiv.",
+     "beschreibung": "positive y-Werte sagen nichts über gleichmäßiges Wachsen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenbeispiel|Wertetabelle: ist der Graph eine Gerade"
+   "idee": "gegenbeispiel|Wertetabelle: liegen die Punkte auf einer geraden Linie"
   },
   {
    "kennung": "VT3-083",
@@ -1073,39 +1236,39 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Welche Aussage über die Schnittpunkte des Graphen von f(x) = 2x − 4 mit den Koordinatenachsen stimmt?"
+     "text": "Wo trifft der Graph von f(x) = 2x − 4 die y-Achse und wo die x-Achse?"
     },
-    "w": "Der Schnittpunkt mit der y-Achse hat x = 0: f(0) = −4. Der Schnittpunkt mit der x-Achse hat y = 0: 2x − 4 = 0, also x = 2. Die Steigung 2 ist weder ein Achsenschnitt noch ein Achsenabschnitt.",
+    "w": "Die y-Achse wird bei x = 0 getroffen: f(0) = −4. Die x-Achse wird bei y = 0 getroffen: 2x − 4 = 0, also x = 2. Die 2 vor dem x ist weder ein y-Wert noch eine Stelle auf der x-Achse.",
     "a": [
-     "Der Graph schneidet die y-Achse bei −4 und die x-Achse bei 2, denn f(0) = −4 und 2x − 4 = 0 ergibt x = 2.",
-     "Der Graph schneidet die y-Achse bei 2 und die x-Achse bei −4, denn die Zahlen des Terms gehören in dieser Reihenfolge zu den Achsen.",
-     "Der Graph schneidet beide Achsen bei −4, denn der Achsenabschnitt gilt für die x-Achse genauso.",
-     "Der Graph schneidet die y-Achse bei 4 und die x-Achse bei 2, denn beim Ablesen ändert man das Vorzeichen."
+     "Der Graph trifft die y-Achse bei 2 und die x-Achse bei −4, denn die Zahlen des Terms gehören in dieser Reihenfolge zu den Achsen.",
+     "Der Graph trifft die y-Achse bei −4 und die x-Achse bei 2, denn f(0) = −4 und 2x − 4 = 0 ergibt x = 2.",
+     "Der Graph trifft beide Achsen bei −4, denn die Zahl −4 gilt für die x-Achse genauso.",
+     "Der Graph trifft die y-Achse bei 4 und die x-Achse bei 2, denn beim Ablesen ändert man das Vorzeichen."
     ],
     "o": {
-     "index": 0
+     "index": 1
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Der Graph schneidet die y-Achse bei 2 und die x-Achse bei −4, denn die Zahlen des Terms gehören in dieser Reihenfolge zu den Achsen.",
-     "beschreibung": "die Zahlen 2 und −4 den Achsen vertauscht: die 2 ist die Steigung, nicht der y-Wert",
+     "index": 0,
+     "antwort": "Der Graph trifft die y-Achse bei 2 und die x-Achse bei −4, denn die Zahlen des Terms gehören in dieser Reihenfolge zu den Achsen.",
+     "beschreibung": "die Zahlen 2 und −4 den Achsen vertauscht: Die y-Achse wird bei x = 0 getroffen, also bei f(0) = −4",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Der Graph schneidet beide Achsen bei −4, denn der Achsenabschnitt gilt für die x-Achse genauso.",
-     "beschreibung": "geglaubt, der Achsenabschnitt gelte für beide Achsen",
+     "antwort": "Der Graph trifft beide Achsen bei −4, denn die Zahl −4 gilt für die x-Achse genauso.",
+     "beschreibung": "geglaubt, die Zahl −4 gelte für beide Achsen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Der Graph schneidet die y-Achse bei 4 und die x-Achse bei 2, denn beim Ablesen ändert man das Vorzeichen.",
-     "beschreibung": "bei der y-Achse das Vorzeichen des Achsenabschnitts geändert",
+     "antwort": "Der Graph trifft die y-Achse bei 4 und die x-Achse bei 2, denn beim Ablesen ändert man das Vorzeichen.",
+     "beschreibung": "bei der y-Achse das Vorzeichen geändert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1130,56 +1293,58 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Jonas sagt: „Der Graph von f(x) = −3x + 1 verläuft von links unten nach rechts oben, weil die 3 groß ist.“ Welche Aussage stimmt?"
+     "text": "Jonas sagt: „Bei f(x) = −3x + 1 steigt der Funktionswert, wenn x größer wird, denn 3 ist eine große Zahl.“ Welche Antwort stimmt?"
     },
-    "w": "Die Steigung −3 ist negativ: Wenn x um 1 wächst, sinkt y um 3. Der Graph fällt also, und weil 3 größer als 1 ist, steil. Die +1 ist der Achsenabschnitt.",
+    "w": "Man setzt Zahlen ein: f(0) = 1, f(1) = −3 + 1 = −2, f(2) = −6 + 1 = −5. Die Funktionswerte werden kleiner, der Graph fällt von links nach rechts. Das liegt an der −3: Das Minuszeichen kehrt die Richtung um.",
     "a": [
-     "Jonas hat recht, denn je größer die Zahl vor x ist, desto steiler steigt der Graph.",
-     "Jonas hat recht, denn die +1 am Ende verschiebt den Graphen nach oben, also steigt er.",
-     "Jonas hat nicht recht, denn die Steigung −3 ist negativ: Der Graph fällt von links nach rechts.",
-     "Jonas hat nicht recht, denn der Graph fällt nur flach, weil −3 kleiner als 0 ist."
+     "Jonas hat nicht recht, denn f(0) = 1, f(1) = −2 und f(2) = −5: Die Funktionswerte werden kleiner.",
+     "Jonas hat recht, denn je größer die Zahl vor x ist, desto größer werden die Funktionswerte.",
+     "Jonas hat recht, denn die +1 am Ende macht jeden Funktionswert größer.",
+     "Jonas hat nicht recht, denn die Funktionswerte bleiben gleich, weil −3 kleiner als 0 ist."
     ],
     "o": {
-     "index": 2
+     "index": 0
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Jonas hat recht, denn je größer die Zahl vor x ist, desto steiler steigt der Graph.",
-     "beschreibung": "das Vorzeichen der Steigung übersehen",
+     "index": 1,
+     "antwort": "Jonas hat recht, denn je größer die Zahl vor x ist, desto größer werden die Funktionswerte.",
+     "beschreibung": "die Zahl vor x ohne ihr Vorzeichen betrachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "Jonas hat recht, denn die +1 am Ende verschiebt den Graphen nach oben, also steigt er.",
-     "beschreibung": "den Achsenabschnitt +1 als Steigung gelesen",
+     "index": 2,
+     "antwort": "Jonas hat recht, denn die +1 am Ende macht jeden Funktionswert größer.",
+     "beschreibung": "die +1 am Ende für die Richtung der Änderung gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Jonas hat nicht recht, denn der Graph fällt nur flach, weil −3 kleiner als 0 ist.",
-     "beschreibung": "Betrag und Vorzeichen verwechselt: Das Minus bestimmt die Richtung, die 3 die Steilheit",
+     "antwort": "Jonas hat nicht recht, denn die Funktionswerte bleiben gleich, weil −3 kleiner als 0 ist.",
+     "beschreibung": "aus dem negativen Vorzeichen geschlossen, dass sich nichts ändert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|Vorzeichen der Steigung"
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Steigung als Vorzeichen, nahe an 083); bleibt Vorrat, nicht im Einspielpaket",
+   "idee": "begruenden|Funktionswerte von −3x + 1 werden kleiner"
   },
   {
    "kennung": "VT3-085",
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "punkt_graph",
    "pool": "test",
-   "typ": "parameter",
-   "form": null,
+   "typ": "verknuepfen",
+   "form": "bruecke",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen setzen einen Punkt in einen Term ein oder lesen einen Punkt ab. Diese Aufgabe: Was-wäre-wenn.",
+   "abgrenzung": "Die Übungen setzen einen Punkt in einen Term ein oder lesen einen Punkt ab. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
    "aufgabe": {
     "l": "punkt_graph",
     "t": "punkt_graph",
@@ -1187,32 +1352,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Der Graph von f(x) = b · x² − 5 geht durch den Punkt P(2 | 7). Welchen Funktionswert hat f an der Stelle −3?"
+     "text": "Der Punkt P(3 | 11) liegt auf dem Graphen von f(x) = 2x + b, der Punkt Q(−2 | 7) auf dem Graphen von g(x) = x² + c. Um wie viel ist f(0) größer als g(0)?"
     },
-    "w": "Weil P auf dem Graphen liegt, gilt f(2) = 7: b · 4 − 5 = 7, also b = 3. Dann ist f(−3) = 3 · (−3)² − 5 = 3 · 9 − 5 = 22.",
+    "w": "Weil P auf f liegt, gilt 11 = 2 · 3 + b, also b = 5 und f(0) = 5. Weil Q auf g liegt, gilt 7 = (−2)² + c = 4 + c, also c = 3 und g(0) = 3. Der Unterschied ist 5 − 3 = 2.",
     "o": {
-     "wert": 22
+     "wert": 2
     }
    },
    "ersetzt_test": true,
-   "loesung_rechnung": "(7 + 5) : 4 · 9 − 5",
+   "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "(11 − 2 · 3) − (7 − (−2) · (−2))",
    "fehlbilder": [
     {
-     "antwort": 49,
-     "rechnung": "(7 + 5) : 2 · 9 − 5",
-     "beschreibung": "b nur durch 2 statt durch 2² = 4 bestimmt (b = 6)",
+     "antwort": 4,
+     "rechnung": "11 − 7",
+     "beschreibung": "die y-Koordinaten der Punkte verglichen statt f(0) und g(0)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 103,
-     "rechnung": "(7 + 5) · 9 − 5",
-     "beschreibung": "b = 7 + 5 = 12 gesetzt, nicht durch 4 geteilt",
+     "antwort": 5,
+     "rechnung": "11 − 3 − 3",
+     "beschreibung": "b ohne den Faktor 2 bestimmt: 11 − 3 = 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -6,
+     "rechnung": "(11 − 2 · 3) − (7 + (−2) · (−2))",
+     "beschreibung": "(−2)² als −4 gerechnet: c = 7 + 4 = 11",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Parameter b aus einem Punkt, Wert an anderer Stelle"
+   "idee": "bruecke|Parameter aus zwei Punkten bestimmen, Werte bei x = 0 vergleichen"
   },
   {
    "kennung": "VT3-086",
@@ -1237,14 +1410,15 @@
     "w": "Man setzt die x-Koordinate ein: f(4) = 3 − 8 = −5. Das ist die y-Koordinate von P. Also liegt P auf dem Graphen.",
     "a": [
      "Nein, denn für x = −5 ergibt sich f(−5) = 3 + 10 = 13 und nicht 4.",
+     "Ja, denn setzt man 4 ein, ergibt sich 3 − 8 und damit −5, das passt zu P.",
      "Nein, denn 3 − 2 · 1 = 1 ergibt eine Zahl, die nicht −5 ist.",
-     "Ja, denn die Koordinaten 4 und −5 sind verschieden, das gilt immer.",
-     "Ja, denn setzt man 4 ein, ergibt sich 3 − 8 und damit −5, das passt zu P."
+     "Ja, denn die Koordinaten 4 und −5 sind verschieden, das gilt immer."
     ],
     "o": {
-     "index": 3
+     "index": 1
     }
    },
+   "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
@@ -1254,14 +1428,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Nein, denn 3 − 2 · 1 = 1 ergibt eine Zahl, die nicht −5 ist.",
      "beschreibung": "falsch eingesetzt: nicht 4 in den Term gesetzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Ja, denn die Koordinaten 4 und −5 sind verschieden, das gilt immer.",
      "beschreibung": "keine Probe gemacht, sondern nur die Zahlen verglichen",
      "fehlbild": null,
@@ -1288,9 +1462,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Lena prüft, ob P(3 | 5) auf dem Graphen von f(x) = x² − 1 liegt. Zeile 1: Sie setzt x = 3 ein. Zeile 2: Gesucht ist f(3) = 3² − 1. Zeile 3: Sie rechnet 3² = 6, also f(3) = 6 − 1 = 5. Zeile 4: Wegen 5 = 5 liegt P auf dem Graphen. In welcher Zeile steckt der erste Fehler, und wie groß ist f(3) richtig?",
+     "text": "Lena prüft, ob P(3 | 5) auf dem Graphen von f(x) = x² − 1 liegt. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist f(3) richtig?",
      "schablone": "Fehler in Zeile □, richtig: f(3) = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Sie setzt x = 3 ein."
+       ],
+       [
+        "2",
+        "Gesucht ist f(3) = 3² − 1."
+       ],
+       [
+        "3",
+        "Sie rechnet 3² = 6, also f(3) = 6 − 1 = 5."
+       ],
+       [
+        "4",
+        "Wegen 5 = 5 liegt P auf dem Graphen."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: 3² = 3 · 3 = 9, also f(3) = 9 − 1 = 8. Das ist nicht die y-Koordinate 5 von P, deshalb liegt P nicht auf dem Graphen.",
     "o": {
@@ -1300,6 +1499,7 @@
      ]
     }
    },
+   "regel": "id.funktionen.zuordnung",
    "loesung_rechnung": [
     "3",
     "3² − 1"
@@ -1342,55 +1542,58 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Der Punkt P(a | b) liegt auf dem Graphen von f(x) = 2x + 1 (D = ℚ). Welche Aussage stimmt für jeden solchen Punkt?"
+     "text": "Auf dem Graphen von f(x) = 2x + 1 liegt ein Punkt P(a | b). Welche Aussage über a und b stimmt für jeden solchen Punkt?"
     },
-    "w": "Es gilt b = 2a + 1. Ist a ganz, so ist 2a + 1 ganz. Umgekehrt gilt das nicht (b = 2 gibt a = 0,5), und für a = −0,25 ist b = 0,5 positiv. Für a = 1 ist b = 3, also größer als a.",
+    "w": "Bei P(a | b) ist a die Stelle und b der Funktionswert. Also gilt b = f(a) = 2a + 1. Zum Beispiel liegt (3 | 7) auf dem Graphen: 2 · 3 + 1 = 7.",
     "a": [
-     "Ist die Zahl b ganz, so ist auch die Zahl a ganz.",
-     "Ist die Zahl a ganz, so ist auch die Zahl b ganz.",
-     "Ist die Zahl a negativ, so ist auch die Zahl b negativ.",
-     "Ist die Zahl a positiv, so ist die Zahl b kleiner als a."
+     "Es gilt b = 2a + 1, denn man setzt a in den Term ein und erhält b.",
+     "Es gilt a = 2b + 1, denn die erste Zahl ist der Funktionswert.",
+     "Es gilt b = a + 1, denn die 2 gehört nicht zum Punkt.",
+     "Es gilt a = 2b, denn die 1 gehört nicht zum Punkt."
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
+   "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Ist die Zahl b ganz, so ist auch die Zahl a ganz.",
-     "beschreibung": "umgekehrt geschlossen: b = 2 gehört zu a = 0,5, das ist nicht ganz",
+     "index": 1,
+     "antwort": "Es gilt a = 2b + 1, denn die erste Zahl ist der Funktionswert.",
+     "beschreibung": "x und y vertauscht: Die erste Zahl ist x, nicht der Funktionswert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Ist die Zahl a negativ, so ist auch die Zahl b negativ.",
-     "beschreibung": "übersehen, dass b = 2a + 1 für a = −0,25 positiv ist (b = 0,5)",
+     "antwort": "Es gilt b = a + 1, denn die 2 gehört nicht zum Punkt.",
+     "beschreibung": "den Faktor 2 weggelassen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Ist die Zahl a positiv, so ist die Zahl b kleiner als a.",
-     "beschreibung": "b = 2a + 1 ist für positive a größer als a, nicht kleiner",
+     "antwort": "Es gilt a = 2b, denn die 1 gehört nicht zum Punkt.",
+     "beschreibung": "x und y vertauscht und die 1 weggelassen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "pruefen|Punkt P(a | b) auf dem Graphen, was gilt immer"
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Beziehung zwischen a und b, nahe an 086); bleibt Vorrat, nicht im Einspielpaket",
+   "idee": "pruefen|Beziehung zwischen a und b eines Punktes auf dem Graphen"
   },
   {
    "kennung": "VT3-089",
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "punkt_graph",
    "pool": "sicherung",
-   "typ": "verknuepfen",
-   "form": "bruecke",
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 1",
-   "abgrenzung": "Die Übungen setzen einen Punkt in einen Term ein oder lesen einen Punkt ab. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "abgrenzung": "Die Übungen setzen einen Punkt in einen Term ein oder lesen einen Punkt ab. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "punkt_graph",
     "t": "punkt_graph",
@@ -1398,38 +1601,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Der Punkt S(4 | c) liegt auf dem Graphen von f(x) = 3x − 2 und auch auf dem Graphen von g(x) = 2x + a. Wie groß ist a?"
+     "text": "Tarif A kostet K(x) = 6 + 2x Euro, Tarif B kostet L(x) = 4x Euro bei x GB. Ein Punkt S liegt auf beiden Graphen. Wie viel Euro kosten beide Tarife dort?"
     },
-    "w": "Weil S auf f liegt, ist c = f(4) = 3 · 4 − 2 = 10. Weil S auch auf g liegt, gilt 10 = 2 · 4 + a, also a = 2. Probe: g(4) = 8 + 2 = 10.",
+    "w": "Im gemeinsamen Punkt gilt K(x) = L(x), also 6 + 2x = 4x. Dann 6 = 2x und x = 3 GB. Der Preis ist L(3) = 4 · 3 = 12 € und K(3) = 6 + 2 · 3 = 12 €. Probe: beide Werte stimmen überein.",
     "o": {
-     "wert": 2
+     "wert": 12,
+     "einheit": "€"
     }
    },
-   "loesung_rechnung": "(3 · 4 − 2) − 2 · 4",
+   "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "4 · ((6 − 0) : (4 − 2))",
    "fehlbilder": [
     {
-     "antwort": 10,
-     "rechnung": "3 · 4 − 2",
-     "beschreibung": "nur den Funktionswert c berechnet, aber nicht a bestimmt",
+     "antwort": 3,
+     "rechnung": "(6 − 0) : (4 − 2)",
+     "beschreibung": "nur die Stelle x angegeben, nicht den Preis",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "die Grundgebühr von Tarif A als gemeinsamen Preis genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 18,
-     "rechnung": "(3 · 4 − 2) + 2 · 4",
-     "beschreibung": "den Summanden 2 · 4 addiert statt abgezogen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": -2,
-     "rechnung": "2 · 4 − (3 · 4 − 2)",
-     "beschreibung": "in der falschen Reihenfolge subtrahiert",
+     "rechnung": "6 + 2 · 6",
+     "beschreibung": "bei der falschen Stelle x = 6 gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "bruecke|gemeinsamer Punkt zweier Graphen"
+   "idee": "transfer|gemeinsamer Punkt zweier Tarifgraphen, gleicher Preis"
   },
   {
    "kennung": "VT3-090",
@@ -1462,6 +1667,7 @@
      "index": 2
     }
    },
+   "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
@@ -1510,14 +1716,15 @@
     "w": "Der Punkt P(7 | 47) liegt auf dem Graphen, wenn K(7) = 47 gilt: 12 + 5 · 7 = 47. Die erste Koordinate sind also die Tage, die zweite der Preis in Euro.",
     "a": [
      "Wer die Leiter 47 Tage ausleiht, zahlt 7 Euro, denn die Reihenfolge der Koordinaten ist beliebig.",
-     "Wer die Leiter 7 Tage ausleiht, zahlt 47 Euro, denn die erste Koordinate sind die Tage, die zweite der Preis.",
      "Die Leiter kostet 7 Euro Grundgebühr und 47 Euro je Tag, denn die Zahlen von P stehen im Term.",
-     "Nach 7 Tagen sind 47 Euro Grundgebühr bezahlt, denn P zeigt den Preis ohne die Tagesgebühr."
+     "Nach 7 Tagen sind 47 Euro Grundgebühr bezahlt, denn P zeigt den Preis ohne die Tagesgebühr.",
+     "Wer die Leiter 7 Tage ausleiht, zahlt 47 Euro, denn die erste Koordinate sind die Tage, die zweite der Preis."
     ],
     "o": {
-     "index": 1
+     "index": 3
     }
    },
+   "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
@@ -1527,20 +1734,22 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Die Leiter kostet 7 Euro Grundgebühr und 47 Euro je Tag, denn die Zahlen von P stehen im Term.",
      "beschreibung": "die Koordinaten von P mit den Zahlen des Terms (12 und 5) verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Nach 7 Tagen sind 47 Euro Grundgebühr bezahlt, denn P zeigt den Preis ohne die Tagesgebühr.",
      "beschreibung": "den Punkt so gedeutet, als zeige er nur die Grundgebühr: K(7) = 12 + 5 · 7 = 47 enthält aber auch die Tagesgebühr",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Punkt im Sachzusammenhang deuten, nahe an 089); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "darstellung|Punkt auf dem Graphen im Sachzusammenhang deuten"
   },
   {
@@ -1561,41 +1770,34 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Eine Jahreskarte im Schwimmbad kostet 60 €, danach kostet jeder Besuch 1,50 €. Ohne Karte kostet jeder Besuch 4 €. Ab wie vielen Besuchen im Jahr ist man mit der Jahreskarte echt günstiger?"
+     "text": "Tarif A kostet 5 € Grundgebühr und 2 € je GB. Tarif B kostet 11 € Grundgebühr und 1 € je GB. Ab wie vielen GB (ganze Zahl) ist Tarif B billiger als Tarif A?"
     },
-    "w": "Mit Karte: 60 + 1,5x, ohne Karte: 4x. Gleich bei 60 = 2,5x, also x = 24 (je 96 €). Bei 25 Besuchen: 97,50 € gegen 100 €. Ab 25 Besuchen ist die Karte günstiger.",
+    "w": "Tarif B hat 6 € mehr Grundgebühr, spart aber je GB 1 €. Nach 6 GB ist der Unterschied aufgebraucht: A kostet 5 + 2 · 6 = 17 €, B kostet 11 + 6 = 17 €. Erst bei 7 GB ist B billiger: A 19 €, B 18 €.",
     "o": {
-     "wert": 25,
-     "einheit": "Besuche"
+     "wert": 7,
+     "einheit": "GB"
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.zuordnung",
-   "loesung_rechnung": "60 : (4 − 1,5) + 1",
+   "loesung_rechnung": "(11 − 5) : (2 − 1) + 1",
    "fehlbilder": [
     {
-     "antwort": 24,
-     "rechnung": "60 : (4 − 1,5)",
-     "beschreibung": "den Gleichstand der Kosten als Antwort angegeben (beide 96 €)",
+     "antwort": 6,
+     "rechnung": "(11 − 5) : (2 − 1)",
+     "beschreibung": "die Menge angegeben, bei der beide Tarife gleich viel kosten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 15,
-     "rechnung": "60 : 4",
-     "beschreibung": "nur die Jahreskarte durch den Einzelpreis geteilt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 40,
-     "rechnung": "60 : 1,5",
-     "beschreibung": "die Jahreskarte durch den Preis mit Karte geteilt",
+     "antwort": 3,
+     "rechnung": "(11 − 5) : 2",
+     "beschreibung": "nur durch den Preis je GB von Tarif A geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Jahreskarte: ab wann günstiger"
+   "idee": "zusammenhang|zwei Tarife, ab welcher Menge ist der andere billiger"
   },
   {
    "kennung": "VT3-093",
@@ -1620,12 +1822,12 @@
     "w": "K(4) = 3 + 8 = 11 €, K(8) = 3 + 16 = 19 €. Das ist weniger als 22 €, dem Doppelten. Die Grundgebühr von 3 € wird nur einmal bezahlt, deshalb sind Strecke und Preis nicht proportional.",
     "a": [
      "Die Fahrt über 8 km kostet doppelt so viel, denn 8 km sind doppelt so viele Kilometer wie 4 km.",
-     "Die Fahrt über 8 km kostet genau 4 € mehr, denn die zusätzlichen 4 km kosten je 1 €.",
      "Die Fahrt über 8 km kostet weniger als das Doppelte, denn die Grundgebühr zahlt man nur einmal.",
+     "Die Fahrt über 8 km kostet genau 4 € mehr, denn die zusätzlichen 4 km kosten je 1 €.",
      "Die Fahrt über 8 km kostet mehr als das Doppelte, denn die Grundgebühr fällt zweimal an."
     ],
     "o": {
-     "index": 2
+     "index": 1
     }
    },
    "regel": "id.funktionen.zuordnung",
@@ -1638,7 +1840,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Die Fahrt über 8 km kostet genau 4 € mehr, denn die zusätzlichen 4 km kosten je 1 €.",
      "beschreibung": "den Preis je Kilometer falsch gelesen: Er beträgt 2 €, nicht 1 €",
      "fehlbild": null,
@@ -1672,9 +1874,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zeile 1: Ein Handytarif kostet 8 € Grundgebühr und 0,10 € je SMS. Zeile 2: Die Kosten für x SMS sind K(x) = 8 · x + 0,10. Zeile 3: Für 50 SMS gilt K(50) = 8 · 50 + 0,10 = 400,10 €. Zeile 4: Das ist ein teurer Tarif. In welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 50 SMS richtig?",
+     "text": "Ein Handytarif kostet 8 € Grundgebühr und 0,10 € je SMS. Tom stellt einen Term auf. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 50 SMS richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ €",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "x ist die Zahl der SMS."
+       ],
+       [
+        "2",
+        "K(x) = 8 · x + 0,10."
+       ],
+       [
+        "3",
+        "K(50) = 8 · 50 + 0,10 = 400,10 €."
+       ],
+       [
+        "4",
+        "Das ist ein teurer Tarif."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Die Grundgebühr gilt einmal, die 0,10 € je SMS. K(x) = 8 + 0,10 · x. K(50) = 8 + 5 = 13 €.",
     "o": {
@@ -1732,12 +1959,12 @@
     "w": "Das erste Quadrat braucht 4 Hölzer, jedes weitere 3: für n Quadrate 4 + 3 · (n − 1) = 3n + 1. Probe: n = 2 gibt 7, n = 1 gibt 4.",
     "a": [
      "Mia hat recht, denn jedes Quadrat hat vier Hölzer, also braucht man 4n Hölzer.",
-     "Mia hat nicht recht, denn für 2 Quadrate braucht man 7 Hölzer und 4n ergäbe 8; richtig ist 3n + 1.",
      "Mia hat nicht recht, denn für 2 Quadrate braucht man 6 Hölzer; richtig wäre der Term 3n.",
+     "Mia hat nicht recht, denn für 2 Quadrate braucht man 7 Hölzer und 4n ergäbe 8; richtig ist 3n + 1.",
      "Mia hat nicht recht, denn der richtige Term lautet 4 + 3n, weil das erste Quadrat vier Hölzer hat."
     ],
     "o": {
-     "index": 1
+     "index": 2
     }
    },
    "regel": "id.funktionen.zuordnung",
@@ -1750,7 +1977,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Mia hat nicht recht, denn für 2 Quadrate braucht man 6 Hölzer; richtig wäre der Term 3n.",
      "beschreibung": "das erste Quadrat mit nur drei Hölzern gezählt",
      "fehlbild": null,
@@ -1764,6 +1991,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Streichholzmuster, Randthema); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "pruefen|Streichholzmuster, Behauptung prüfen"
   },
   {
@@ -1789,12 +2018,12 @@
     "w": "In einer Minute fährt der Zug den 60. Teil der Strecke einer Stunde: 90 : 60 = 1,5 km. Also gilt s(t) = 1,5t, wenn t in Minuten gemessen wird. Nach 60 Minuten: 1,5 · 60 = 90 km.",
     "a": [
      "s(t) = 90t, denn die Geschwindigkeit ändert sich nicht, wenn man die Zeiteinheit wechselt.",
+     "s(t) = 1,5t, denn in einer Minute legt der Zug 90 : 60 ergibt 1,5 km zurück.",
      "s(t) = 5 400t, denn eine Stunde hat 60 Minuten und 90 · 60 = 5 400.",
-     "s(t) = 60t, denn eine Stunde hat 60 Minuten und die Zahl der Minuten gehört in den Term.",
-     "s(t) = 1,5t, denn in einer Minute legt der Zug 90 : 60 ergibt 1,5 km zurück."
+     "s(t) = 60t, denn eine Stunde hat 60 Minuten und die Zahl der Minuten gehört in den Term."
     ],
     "o": {
-     "index": 3
+     "index": 1
     }
    },
    "regel": "id.funktionen.zuordnung",
@@ -1807,14 +2036,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "s(t) = 5 400t, denn eine Stunde hat 60 Minuten und 90 · 60 = 5 400.",
      "beschreibung": "mit 60 malgenommen statt durch 60 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "s(t) = 60t, denn eine Stunde hat 60 Minuten und die Zahl der Minuten gehört in den Term.",
      "beschreibung": "die Geschwindigkeit 90 durch die Zahl 60 ersetzt",
      "fehlbild": null,
@@ -1841,30 +2070,30 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Welcher der folgenden Zusammenhänge lässt sich durch eine lineare Funktion beschreiben?"
+     "text": "Bei welchem der folgenden Zusammenhänge ändert sich die zweite Größe bei gleich großen Schritten der ersten immer um gleich viel?"
     },
-    "w": "Bei einer linearen Funktion ändert sich der Funktionswert bei gleichen Schritten in x immer um dasselbe. Das gilt für den Apfelpreis (je Kilogramm 2 Euro mehr). Die Quadratfläche wächst 3, 5, 7 …, der Ball steigt und fällt, und Kinder wachsen unterschiedlich schnell.",
+    "w": "Dann ändert sich der Funktionswert bei gleichen Schritten in x immer um dasselbe. Das gilt für den Apfelpreis (je Kilogramm 2 Euro mehr). Die Quadratfläche wächst 3, 5, 7 …, der Ball steigt und fällt, und Kinder wachsen unterschiedlich schnell.",
     "a": [
-     "Der Preis von Äpfeln in Abhängigkeit von der Menge bei 2 Euro je Kilogramm, denn jedes weitere Kilogramm kostet gleich viel.",
      "Die Fläche eines Quadrats in Abhängigkeit von seiner Seitenlänge, denn mit der Seite wächst auch die Fläche.",
      "Die Höhe eines hochgeworfenen Balls in Abhängigkeit von der Zeit, denn die Zeit läuft gleichmäßig weiter.",
+     "Der Preis von Äpfeln in Abhängigkeit von der Menge bei 2 Euro je Kilogramm, denn jedes weitere Kilogramm kostet gleich viel.",
      "Die Körpergröße eines Kindes in Abhängigkeit vom Alter, denn Kinder wachsen jedes Jahr."
     ],
     "o": {
-     "index": 0
+     "index": 2
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Die Fläche eines Quadrats in Abhängigkeit von seiner Seitenlänge, denn mit der Seite wächst auch die Fläche.",
      "beschreibung": "Wachsen mit gleichmäßigem Wachsen verwechselt: Bei Seite 1, 2, 3 ist die Fläche 1, 4, 9",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Die Höhe eines hochgeworfenen Balls in Abhängigkeit von der Zeit, denn die Zeit läuft gleichmäßig weiter.",
      "beschreibung": "die gleichmäßig laufende Zeit mit einer gleichmäßigen Änderung der Höhe verwechselt: Der Ball steigt und fällt",
      "fehlbild": null,
@@ -1898,43 +2127,45 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein Fass enthält am Anfang 120 Liter Wasser. Es läuft gleichmäßig aus, und zwar 15 Liter pro Stunde. Welcher Term gibt den Inhalt I(t) nach t Stunden an, und für welche Zeiten ist er sinnvoll?"
+     "text": "Ein Fass enthält am Anfang 120 Liter Wasser. Es läuft gleichmäßig aus, und zwar 15 Liter pro Stunde. Welcher Term gibt den Inhalt f(t) nach t Stunden an, und wann ist das Fass leer?"
     },
-    "w": "Anfangswert 120, Abnahme 15 pro Stunde: I(t) = 120 − 15t. Das Fass ist leer, wenn 120 − 15t = 0, also nach t = 8 Stunden. Danach gäbe es negative Inhalte, also nur 0 ≤ t ≤ 8.",
+    "w": "Anfangswert 120, Abnahme 15 pro Stunde: f(t) = 120 − 15t. Das Fass ist leer, wenn 120 − 15t = 0, also nach t = 8 Stunden. Das Fass ist also nach 8 Stunden leer.",
     "a": [
-     "I(t) = 120 − 15t, sinnvoll für 0 ≤ t ≤ 15",
-     "I(t) = 15 − 120t, sinnvoll für 0 ≤ t ≤ 8",
-     "I(t) = 120 − 15t, sinnvoll für 0 ≤ t ≤ 8",
-     "I(t) = 120 + 15t, sinnvoll für 0 ≤ t ≤ 8"
+     "f(t) = 120 − 15t, leer nach 15 Stunden",
+     "f(t) = 120 − 15t, leer nach 8 Stunden",
+     "f(t) = 15 − 120t, leer nach 8 Stunden",
+     "f(t) = 120 + 15t, leer nach 8 Stunden"
     ],
     "o": {
-     "index": 2
+     "index": 1
     }
    },
    "regel": "id.funktionen.zuordnung",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "I(t) = 120 − 15t, sinnvoll für 0 ≤ t ≤ 15",
+     "antwort": "f(t) = 120 − 15t, leer nach 15 Stunden",
      "beschreibung": "den Term richtig, aber die Grenze falsch: nach 15 Stunden wäre der Inhalt negativ",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "I(t) = 15 − 120t, sinnvoll für 0 ≤ t ≤ 8",
+     "index": 2,
+     "antwort": "f(t) = 15 − 120t, leer nach 8 Stunden",
      "beschreibung": "Anfangswert und Änderung vertauscht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "I(t) = 120 + 15t, sinnvoll für 0 ≤ t ≤ 8",
+     "antwort": "f(t) = 120 + 15t, leer nach 8 Stunden",
      "beschreibung": "die Abnahme als Zunahme gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Fass, nahe an 094/096); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "darstellung|Fass: Term und sinnvoller Bereich"
   }
  ]

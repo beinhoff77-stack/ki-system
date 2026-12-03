@@ -62,6 +62,7 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 | daten/regelbezug.json | 80b488aec6949de6ee4f81167dfe7c91 |
 
 ## Release 0.99.4 (Cache v198, nicht live) – Rücknahme = 0.99.3 (Cache v197)
+**Wird nicht einzeln herausgegeben** (Gegenprüfung 1372): Inhalt von 0.99.4 und 0.99.4b geht in Release 0.99.5 auf; die md5 unten gelten nur für den Zwischenstand.
 - **COCKPIT-S1, Lehrer-Seite Schritt 1** (Vorlage Entwurf 5j, `inhalte/design/wackelt/entwurf5` im Zweig helfer-design-ww5; Schnittstelle `inhalte/plan/cockpit-schnittstelle.md`): Der Reiter „Was wackelt“ der Eltern/Lehrer zeigt das Cockpit, sobald der Server `schule_cockpit_lesen` kennt; die alten Aktionen (`schule_wackelt_analyse`, `_lesen`, `_setzen`) ruft die Seite dann nicht mehr auf. Unbekannte Aktion oder Antwort ohne `fluege` → bisherige Ansicht als Rückfall.
   - Zwei gleich gebaute, aufklappbare Bereiche „Zu besprechen“ (warm, offen) und „Unter Beobachtung“ (kühl, zu); je Flug eine einklappbare Überschrift (Flug · Land, „x von n Etappen“, „f von b falsch · %“, Stufenzeile); Etappenzeile (Titel · Stadt, Warum-Zeile, „f / b“ und %, drei Stufenkästchen; am Handy in zweiter Zeile); aufgeklappt „Du kannst …“, Fehlerzeilen (Stufe, Aufgabe, eingegeben statt richtig, Datum, Zeit mit Ampel nur bei „üblich“, sonst ohne Farbe, unterbrochen ohne Zeit, „selbst berichtigt“, „Test“, Lösungsweg aufklappbar). Fußzeile „n weitere Fehler in m Etappen (Stufe …) · unter Beobachtung ›“ mit Sprung (Bereich und Flug öffnen, kurz hinterlegt), „n Etappen ohne Fehler“ als Text. Unten: „○ beobachtet seit …“, „einzelne Fehler · n in 10 Lerntagen“, „selbst berichtigt“.
   - Beobachten (oben) mit je Klick neuer `anfrage_id`, Rückgängig = Zurückholen mit `beobachten_id`; unten „Nicht mehr beobachten“ für beobachtete Etappen; nach Netzfehler „Noch einmal versuchen“ mit derselben `anfrage_id`.
@@ -90,7 +91,8 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 | app.js | b3b886f859efc47d5f2ab0ba38b898c0 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
 
-## Release 0.99.5 (Cache v199, nicht live) – Rücknahme = 0.99.4 (Cache v198, einschließlich Nachbesserung 0.99.4b)
+## Release 0.99.5 (Cache v199, nicht live) – Rücknahme = 0.99.3 (Cache v197)
+Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4b (Abschnitte oben) sowie die folgenden Punkte.
 - **COCKPIT-S2, Besprechung im Lehrerbereich** (Vorlage Entwurf 5j `besprechung.html`/`index.html`, Zweig helfer-design-ww5; Schnittstelle `inhalte/plan/cockpit-schnittstelle.md` Fassung 7; Edge 0.10.3). Schritt 2 erscheint nur, wenn `GET /hilfe` `schule_cockpit_besprechung_etappe` nennt; sonst alles wie 0.99.4 (Edge 0.10.2, auch mit der alten Vorab-Aktion `schule_cockpit_besprechung`).
   - Cockpit: Etappen ankreuzen oder „Besprechen“ → „Besprechung starten · n gewählt“ bzw. bei offener Besprechung „Zur Besprechung hinzufügen · n gewählt“: je Etappe `schule_cockpit_besprechung_etappe` (eigene `anfrage_id`, bei „Noch einmal versuchen“ dieselbe; Doppelklick = einmal), dann die Besprechungsseite. „Besprechung fortsetzen (k von n)“ in der Leiste; Etappen in der offenen Besprechung „in Besprechung“ ohne Kästchen (Knopf „Zur Besprechung“). Zustände vom Server: „✓ besprochen am … · Nachprüfung r von 2 richtig · f falsch“ (Fassung 7: `richtig_noetig`, `falsch`; ohne `falsch` gezählt − richtig), „· überfällig“, „· zu wenige Aufgaben“, oben „↺ wieder da – Nachprüfung nicht bestanden (2 falsch)“; `nachpruefung_nicht_bestanden` (Fassung 6) und unbekannte Zustände neutral. „Frühere Besprechungen · n“ aufklappbar mit „Ansehen“.
   - Besprechungsseite `#/kind/<id>-wackelt-besprechung[-<id>]`: je Etappe Fehler-Aufgaben ohne Antwort des Kindes, „Lösung und Lösungsweg zeigen“, „Neue Aufgabe zum Ausprobieren“ (mit „schon einmal gesehen am …“), Erklärung der Etappe und Regel im Regel-Universum in der Seite (ab 1000 px Spalte rechts, darunter Blatt von unten; Escape schließt), „Besprochen“ (`schule_cockpit_besprochen`), „Wieder öffnen“ nur bis zum Verlassen der Seite und nur, solange der Server es erlaubt; „Alle besprochen.“; frühere Besprechungen nur zum Lesen. Lesefehler nach dem Speichern getrennt angezeigt („Gespeichert … – Erneut laden“, wie Urteil 1365).
@@ -99,10 +101,15 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - **Kind-Überblick:** Ist der Lernstand nicht abrufbar, zeigt „Diese Woche“ „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (ohne Neuladen) statt „kein Lerntag“ und Nullen (offener Punkt aus 0.99.4b).
 - Testnachbau: Fehler des nachgebauten Servers kommen als 400 mit „fehler“ an.
 - Versionen 0.99.5 überall, Cache v199.
+- **Gegenprüfung 1372 (Freigabehindernisse):**
+  - **Netzfrist:** Lesende Abrufe enden nach 15 s als Fehler („Zeitüberschreitung – der Server antwortet gerade nicht“; auch `GET /hilfe`). Startseite und Kind-Überblick zeigen dann „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ statt endlos „Lade …“. Schreibende Aktionen bleiben ohne Frist (ihr Ausgang wäre sonst ungewiss). Lernstand mit HTTP 200, aber ohne `lerntage`, gilt ebenfalls als unbekannt (nie „kein Lerntag in 4 Wochen“/Nullen). Test „1372-1“.
+  - **Sperre bis zum gelungenen Lesen:** Jede gespeicherte Beobachtung bzw. Rücknahme bleibt gesperrt (keine Knöpfe, „gespeichert – Liste nicht aktuell“), bis ein Lesen gelingt – auch mehrere nacheinander; der Hinweis nennt jeden Ausgang. Der tatsächliche Schreibausgang wird angezeigt (z. B. „Nicht zurückgeholt: … – inzwischen gibt es einen neueren Vermerk.“). Eine Leseantwort ohne `fluege` zählt als gescheitertes Lesen („Antwort unvollständig“, Hinweis und „Erneut laden“ bleiben; kein Wechsel zur alten Ansicht). Ebenso auf der Besprechungsseite. Test „1372-2“.
+  - **Einheit 93 (herleiten):** Beim Figurwechsel (andere Punktnamen) übernimmt das neue Schrittbild keine Markierungen des alten (`lernSchrittBild`); `lernFigur` lässt Markierungen mit fehlenden Punkten aus statt abzubrechen. Test „1372-3“.
+  - Nacharbeit: Langer x-Achsentitel in Koordinatenbildern wird bei schmaler Breite rechtsbündig über der Achse eingerückt (Test „1372-4“).
 
 | Datei | md5 |
 |---|---|
-| lernen.js | fc2c855ad724ca6bbc6f0efd77b18227 |
+| lernen.js | 69c233c2fe6fbfadc861cda8b62ccd0b |
 | style.css | 86ff155d75ab783c4e087475db5fe209 |
 | sw.js | 75c7adfdabe5bed542158dcc6fa5846f |
 | index.html | f5139c17b1219ca25d2e5a4774d15efc |

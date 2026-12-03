@@ -7648,8 +7648,10 @@ let lernHilfeP = null; // GET /hilfe: Namen der Aktionen, die der Server kennt (
 function lernHilfeAktionen({ frisch = false } = {}) {
   if (frisch) lernHilfeP = null;
   if (!lernHilfeP) lernHilfeP = lernFetchFrist(mitRegion(lernApi() + '/hilfe'), {}, lernNetzFrist()).then(async (x) => {
-    const j = await x.lesen(); if (!x.r.ok || !j || j.ok === false || !Array.isArray(j.aktionen)) throw new Error('Hilfe nicht abrufbar (' + x.r.status + ')');
-    return new Set(j.aktionen.map((a) => a?.aktion).filter(Boolean)); })
+    // Gegenprüfung 1378: ok muss genau true sein, die Liste nichtleer und JEDER Eintrag mit nichtleerem Aktionsnamen – sonst unbekannt (nicht merken)
+    const j = await x.lesen(); const name = (a) => (a && typeof a.aktion === 'string' ? a.aktion.trim() : '');
+    if (!x.r.ok || !j || j.ok !== true || !Array.isArray(j.aktionen) || !j.aktionen.length || !j.aktionen.every((a) => name(a))) throw new Error('Hilfe nicht abrufbar (' + x.r.status + ')');
+    return new Set(j.aktionen.map(name)); })
     .catch(() => { lernHilfeP = null; return null; });
   return lernHilfeP;
 }
@@ -7734,7 +7736,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     } catch (err) {
       S.nimmt = false; if (!da()) return;
       if (ok) { lernVergessen(kindId); await laden(); } else zeichne();
-      if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächste Etappe aufgenommen wurde, ist unklar.`, [['Noch einmal versuchen', aufnehmen]]);
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächste Etappe aufgenommen wurde, ist unklar.`, [['Noch einmal versuchen', aufnehmen], ['Erneut laden', () => laden()]]); // 1378: wie bei Beobachten/Besprochen
       else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
     }
   };

@@ -102,7 +102,7 @@ async function setup(t, opt = {}) {
     const pfad = new URL(route.request().url()).pathname;
     // 0.99.4: GET /hilfe – Aktionen, die der Server kennt (opt.hilfe; sonst leer → keine Schritt-2-Knöpfe)
     if (route.request().method() === 'GET' && pfad.endsWith('/hilfe')) { (calls.hilfe = calls.hilfe || []).push(1);
-      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, version: 'test', aktionen: (opt.hilfe || []).map((x) => ({ aktion: x, parameter: [] })) }) }); return; }
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, version: 'test', aktionen: (opt.hilfe || ['schule_ich', 'schule_cockpit_lesen', 'schule_cockpit_beobachten']).map((x) => ({ aktion: x, parameter: [] })) }) }); return; }
     if (pfad.endsWith('/anmelden')) {
       calls.push({ anmelden: b.code });
       const ok = b.code === 'ABCD-EFGH-JKLM';
@@ -10897,6 +10897,37 @@ test('1374-3: Netzfehler beim Schreiben → „Ausgang ungewiss“ (nicht „Nic
     await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-2 .wc-agk').click();
     assert.equal((await page.locator('.wc-bereich.ub .wc-e', { hasText: 'Kürzen' }).locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim(), '✓ besprochen am 24.11. · Nachprüfung 1 von 2 richtig · 0 falsch · 1 mit Tipp nicht gewertet');
     await page.close(); }
+});
+// ---------- 0.99.5: Gegenprüfung 1378 ----------
+test('1378-1: Hilfeliste nur gültig merken – {"ok":true,"aktionen":[{}]}, ok:"true", leere Liste = unbekannt mit Wiederholung; danach gültige S2-Liste: Besprechungsseite → Cockpit → Besprechungsseite mit zweitem Abruf; gültige Liste ohne S2 = alter Server', async (t) => {
+  for (const kaputt of [{ ok: true, aktionen: [{}] }, { ok: 'true', aktionen: CK_S2.map((a) => ({ aktion: a })) }, { ok: true, aktionen: [] }, { ok: true, aktionen: [{ aktion: 'schule_cockpit_lesen' }, { aktion: '' }] }]) {
+    const srv = ckServer(); const { page } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 820, height: 1180 });
+    let n = 0; await page.route('**/functions/v1/lernen-api/hilfe*', async (route) => { n++; if (n === 1) { await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(kaputt) }); return; } await route.fallback(); });
+    await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText(/Stand gerade nicht abrufbar: Der Server hat nicht gesagt/).waitFor();
+    assert.equal(await page.getByText('Besprechungen kennt der Server noch nicht.').count(), 0, `${JSON.stringify(kaputt)}: nicht als alter Server gemerkt`);
+    assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1, 'Wiederholung angeboten');
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc input[type=checkbox]').first().waitFor(); assert.equal(n, 2, 'zweiter Hilfeabruf');
+    await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.locator('.bs-leer, .bs-block').first().waitFor(); assert.equal(n, 2, 'gültige Liste gemerkt');
+    await page.close(); }
+  { const { page } = await setup(t, { anpassen: ckServer(), hilfe: ['schule_cockpit_lesen', 'schule_cockpit_beobachten'] }); // gültige Liste ohne Schritt 2 = alter Server
+    await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText('Besprechungen kennt der Server noch nicht.').waitFor(); await page.close(); }
+});
+test('1378-2: Ausgang ungewiss bei allen drei Schreibwegen (Beobachten, Aufnehmen, Besprochen) – je „Noch einmal versuchen“ und „Erneut laden“; die Wiederholung schickt die wirklich abgegangene anfrage_id', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 820, 1180, { hilfe: CK_S2 }); const weg = {};
+  const abbrechen = new Set(['schule_cockpit_beobachten', 'schule_cockpit_besprechung_etappe', 'schule_cockpit_besprochen']);
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (abbrechen.has(b.aktion)) { abbrechen.delete(b.aktion); weg[b.aktion] = b.daten.anfrage_id; await route.abort('connectionreset'); return; } await route.fallback(); });
+  const pruefe = async (aktion, wiederholt) => { const t1 = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await t1.waitFor(); assert.doesNotMatch(await t1.innerText(), /Nicht gespeichert/);
+    assert.equal(await t1.getByRole('button', { name: 'Noch einmal versuchen' }).count(), 1, `${aktion}: Noch einmal versuchen`); assert.equal(await t1.getByRole('button', { name: 'Erneut laden' }).count(), 1, `${aktion}: Erneut laden`);
+    assert.ok(weg[aktion]?.length >= 8, `${aktion}: abgegangene anfrage_id`); await t1.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await wiederholt();
+    const an = srv.st.calls.filter((c) => c.aktion === aktion); assert.equal(an.at(-1).anfrage_id, weg[aktion], `${aktion}: dieselbe anfrage_id wie die abgebrochene`); };
+  const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); await z1.getByRole('button', { name: /^Beobachten/ }).click();
+  await pruefe('schule_cockpit_beobachten', () => page.locator('.wc-toast', { hasText: 'steht jetzt unter Beobachtung' }).waitFor());
+  await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-2 .wc-agk').click(); await ckWaehle(page, 'Kürzen'); await page.locator('.wc-leiste button').click();
+  await page.screenshot({ path: `${CK2_FOTOS}/1378-aufnehmen-ungewiss-820.png` });
+  await pruefe('schule_cockpit_besprechung_etappe', () => page.locator('.bs-block').first().waitFor());
+  await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click();
+  await pruefe('schule_cockpit_besprochen', () => page.locator('.bs-erledigt').waitFor());
 });
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();

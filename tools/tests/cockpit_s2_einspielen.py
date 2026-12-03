@@ -659,11 +659,25 @@ begin
         s += r"""
   -- ---------- nur Probelauf: Besprechung am Testkind (eigene Untertransaktion): aufnehmen, Wiederholung, besprochen, Nachprüfungskarte vorn, zurücknehmen ----------
   select l.id into v_l from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1;
-  select k.einheit_id, k.lernziel into v_e, v_lz from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
-   where v_l is not null and k.lernender_id = v_l and k.sitzt and e.status in ('geprueft', 'freigegeben')
-     and exists (select 1 from schule.aufgabe a where a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3))
-   order by k.einheit_id, k.lernziel limit 1;
-  if v_e is null then v_nicht := v_nicht || 'Besprechung (kein Testkind mit gelandeter Etappe)'::text;
+  -- Lage selbst suchen (live nicht garantiert): gelandete Etappe des Testkinds, heute noch nicht dran, ohne offene Mischkarte, mit mindestens einer
+  -- möglichen Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe) – dieselben Größen wie cockpit_np_karten
+  select q.einheit_id, q.lernziel into v_e, v_lz
+    from (select k.einheit_id, k.lernziel from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
+           where v_l is not null and k.lernender_id = v_l and k.sitzt and e.status in ('geprueft', 'freigegeben')
+             and not schule.etappe_heute_beantwortet(v_l, k.einheit_id, k.lernziel)
+             and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id where m.lernender_id = v_l and m.eingeloest_am is null
+                               and m.verfallen_am is null and a2.einheit_id = k.einheit_id and a2.variante_gruppe = k.lernziel)
+             and exists (select 1 from schule.aufgabe a where a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel and a.pool = 'uebung' and a.freigegeben
+                           and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3))
+           order by k.einheit_id, k.lernziel offset 0) q
+    cross join lateral (select coalesce(array_agg(f.aufgabe_id), '{}') fa, coalesce(max(f.stufe), 2)::smallint st
+                          from schule.cockpit_fehler_aufgaben(v_l, q.einheit_id, q.lernziel, null, null) f) f
+   where exists (select 1 from schule.aufgabe a where a.einheit_id = q.einheit_id and a.variante_gruppe = q.lernziel and a.pool = 'uebung' and a.freigegeben
+                   and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(f.fa))
+                   and a.id is distinct from (select n.aufgabe_id from schule.cockpit_neue_aufgabe(v_l, q.einheit_id, q.lernziel, f.st, f.fa) n))
+   limit 1;
+  if v_l is null then v_nicht := v_nicht || 'Besprechung (kein aktives Testkind)'::text;
+  elsif v_e is null then v_nicht := v_nicht || 'Besprechung (keine geeignete Etappe des Testkinds – Kartenprüfung übersprungen)'::text;
   else
     begin
       v_fp := """ + FINGER + r""";
@@ -682,8 +696,9 @@ begin
                       where (f->>'einheit_id')::bigint = v_e and e->>'lernziel' = v_lz and e->>'zustand' = 'besprochen' and e->>'bereich' = 'unten') then
         raise exception 'CK_FALSCH|besprochen: %', left(v_c::text, 200); end if;
       v_x := schule.cockpit_np_karten(v_l, v_e);
-      if not schule.etappe_heute_beantwortet(v_l, v_e, v_lz) and (jsonb_array_length(v_x) <> 1 or (v_x->0->>'nachpruefung')::boolean is not true) then
-        raise exception 'CK_FALSCH|Nachprüfungskarte: %', left(v_x::text, 200); end if;
+      -- die Lage ist so gesucht, dass es genau eine Karte geben MUSS: keine Karte ist hier ein echter Fehler in cockpit_np_karten
+      if jsonb_array_length(v_x) <> 1 or (v_x->0->>'nachpruefung')::boolean is not true or (v_x->0->>'einheit_id')::bigint <> v_e then
+        raise exception 'CK_FALSCH|Nachprüfungskarte für %/%: %', v_e, v_lz, left(v_x::text, 160); end if;
       v_x := schule.cockpit_besprochen_setzen(v_l, v_b, v_e, v_lz, true, 'probe');
       if not (v_x->>'geaendert')::boolean or (select abgelegt_am from schule.cockpit_besprechung where id = v_b) is not null then raise exception 'CK_FALSCH|Zurücknehmen'; end if;
       if """ + FINGER + r""" is distinct from v_fp then raise exception 'CK_FALSCH|Besprechung hat andere Daten verändert'; end if;
@@ -714,9 +729,57 @@ order by 1, 2;
 """
 
 
+DIAGNOSE = """-- COCKPIT-S2: Diagnose der Probe-Lage „Nachprüfungskarte“ – REINE SELECT-Abfrage (ein JSON), schreibt nichts, keine temporären Objekte.
+-- Erzeugt von tools/tests/cockpit_s2_einspielen.py. Braucht nur COCKPIT-S1 (live): die Größen von schule.cockpit_np_karten sind hier ausgeschrieben,
+-- weil die S2-Funktionen live noch fehlen. Testkind = erstes aktives Kind mit ist_test (nur ID).
+-- probe_alt: die Etappe, die die Probe bis Stand ea3d995a wählte (erste gelandete Etappe mit einer Übungsaufgabe Stufe 2/3);
+-- je Etappe: Status, heute dran, offene Mischkarte, Fehlerstufe, Fehler-Aufgaben (seit Beginn, wie beim ersten „Besprochen“), Neue Aufgabe, Aufgaben mit
+-- freigegeben / zählt / Stufe / Fehler / Neu / Kandidat; dazu wie viele Etappen eine Karte zuließen und welche die Probe jetzt wählt.
+with kind as (select l.id from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1),
+  et as (select k.einheit_id e, k.lernziel lz, e.status, (k.einheit_id, k.lernziel) = (select x.einheit_id, x.lernziel from schule.karte_stand x join schule.einheit y on y.id = x.einheit_id
+                   where x.lernender_id = kind.id and x.sitzt and y.status in ('geprueft', 'freigegeben')
+                     and exists (select 1 from schule.aufgabe a where a.einheit_id = x.einheit_id and a.variante_gruppe = x.lernziel and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3))
+                   order by x.einheit_id, x.lernziel limit 1) probe_alt
+           from kind join schule.karte_stand k on k.lernender_id = kind.id and k.sitzt join schule.einheit e on e.id = k.einheit_id),
+  b as (select b.einheit_id, b.lernziel, b.aufgabe_id, max(b.stufe) stufe from kind cross join lateral schule.cockpit_bearbeitungen(kind.id, date '2000-01-01') b
+         where b.falsch or b.selbst_berichtigt group by 1, 2, 3),
+  e2 as (select et.*, (select coalesce(array_agg(b.aufgabe_id order by b.aufgabe_id), '{}') from b where b.einheit_id = et.e and b.lernziel = et.lz) fa,
+                (select coalesce(max(b.stufe), 2) from b where b.einheit_id = et.e and b.lernziel = et.lz) st,
+                schule.etappe_heute_beantwortet((select id from kind), et.e, et.lz) heute_dran,
+                (select count(*) from schule.misch_ausgabe m join schule.aufgabe a on a.id = m.aufgabe_id, kind
+                  where m.lernender_id = kind.id and m.eingeloest_am is null and m.verfallen_am is null and a.einheit_id = et.e and a.variante_gruppe = et.lz) offene_misch
+           from et),
+  e3 as (select e2.*, (select a.id from schule.aufgabe a, kind
+                        where a.einheit_id = e2.e and a.variante_gruppe = e2.lz and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a)
+                          and least(greatest(coalesce(a.stufe, 2), 1), 3) >= e2.st and not (a.id = any(e2.fa))
+                        order by (select max(v.am) from schule.versuch v where v.lernender_id = kind.id and v.aufgabe_id = a.id) nulls first, a.stufe, a.id limit 1) neu
+           from e2),
+  e4 as (select e3.*, (select count(*) from schule.aufgabe a where a.einheit_id = e3.e and a.variante_gruppe = e3.lz and a.pool = 'uebung' and a.freigegeben
+                          and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(e3.fa)) and a.id is distinct from e3.neu) kandidaten
+           from e3)
+select jsonb_build_object(
+  'kind_id', (select id from kind),
+  'regel_je_lerntag', schule.wd_regel('cockpit_nachpruefung_je_lerntag', 3),
+  'etappen_gelandet', (select count(*) from e4),
+  'etappen_geprueft_freigegeben', (select count(*) from e4 where e4.status in ('geprueft', 'freigegeben')),
+  'etappen_mit_karte_moeglich', (select count(*) from e4 where e4.status in ('geprueft', 'freigegeben') and not e4.heute_dran and e4.offene_misch = 0 and e4.kandidaten > 0),
+  'probe_neu_waehlt', (select jsonb_build_object('einheit_id', e4.e, 'lernziel', e4.lz) from e4
+                        where e4.status in ('geprueft', 'freigegeben') and not e4.heute_dran and e4.offene_misch = 0 and e4.kandidaten > 0 order by e4.e, e4.lz limit 1),
+  'probe_alt', (select jsonb_build_object('einheit_id', e4.e, 'lernziel', e4.lz, 'status', e4.status, 'heute_dran', e4.heute_dran, 'offene_mischkarten', e4.offene_misch,
+                  'fehlerstufe', e4.st, 'fehler_aufgaben', to_jsonb(e4.fa), 'neue_aufgabe', e4.neu, 'kandidaten', e4.kandidaten,
+                  'aufgaben', (select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'pool', a.pool, 'stufe', a.stufe, 'freigegeben', a.freigegeben, 'zaehlt', schule.aufgabe_zaehlt(a),
+                                 'fehler', a.id = any(e4.fa), 'neu', a.id is not distinct from e4.neu,
+                                 'kandidat', a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(e4.fa)) and a.id is distinct from e4.neu)
+                                 order by a.stufe, a.id), '[]'::jsonb)
+                               from schule.aufgabe a where a.einheit_id = e4.e and a.variante_gruppe = e4.lz))
+                from e4 where e4.probe_alt))::text diagnose;
+"""
+
+
 def dateien():
     e = paket(False)
-    return {MIGRATION: e, AUS / 'cockpit_s2_einspielen.sql': e, AUS / 'cockpit_s2_probe.sql': paket(True), AUS / 'cockpit_s2_md5_lesen.sql': MD5_LESEN}
+    return {MIGRATION: e, AUS / 'cockpit_s2_einspielen.sql': e, AUS / 'cockpit_s2_probe.sql': paket(True), AUS / 'cockpit_s2_md5_lesen.sql': MD5_LESEN,
+            AUS / 'cockpit_s2_diagnose_lesen.sql': DIAGNOSE}
 
 
 def main():

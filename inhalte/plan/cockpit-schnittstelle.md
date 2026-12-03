@@ -241,6 +241,12 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 - **Etappe nicht gelandet** (Fehler in der Lernphase): Es gibt keine Nachprüfungskarte. Gezählt werden trotzdem die normalen Bordkarten der Etappe, also die Erstantworten.
 - **Ohne besprochene Etappe läuft `mischkarten` Schritt für Schritt wie bisher.** Paket und Probe vergleichen je aktivem Kind die Ausgabe vorher und nachher bei gleichem Zufallsstart, in Untertransaktionen; bei Abweichung bricht das Paket ab. Der Test tut das in 12 zufälligen Lagen.
 
+**Probe und Diagnose (Nachtrag 03.12., nach Live-Probe „CK_FALSCH|Nachprüfungskarte: []“)**
+- Die Probe sucht sich die Lage selbst: eine gelandete Etappe des Testkinds, heute noch nicht dran, ohne offene Mischkarte, mit mindestens einer möglichen Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe). Das sind dieselben Größen wie in `cockpit_np_karten`.
+- Gibt es keine solche Etappe, meldet die Probe „NICHT vollständig (… keine geeignete Etappe des Testkinds – Kartenprüfung übersprungen)“ statt abzubrechen.
+- Gibt es eine, muss genau eine Karte dieser Etappe kommen; sonst ist es ein echter Fehler (`CK_FALSCH`).
+- `tools/tests/aus/cockpit_s2_diagnose_lesen.sql` (ein SELECT, ein JSON, braucht nur S1) legt die Entscheidungsgrößen offen: die frühere Probe-Etappe mit allen Aufgaben (freigegeben, zählt, Stufe, Fehler, Neu, Kandidat), wie viele Etappen eine Karte zuließen und welche die Probe jetzt wählt.
+
 ## Was ersetzt wird, was bleibt (Nutzerentscheidung: neu beginnen)
 - **Bleibt unverändert** in der Datenbank: `schule_wackelt_analyse`, `schule_fehler_abhaken` mit `schule.fehler_erledigt` (WW-S2/S3) sowie `schule_wackelt_lesen`, `schule_wackelt_setzen` mit `schule.wackelt_status` (LW-S).
 - Die neue Seite nutzt nur die Cockpit-Aktionen.

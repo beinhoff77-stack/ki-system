@@ -255,6 +255,73 @@ X[73] = ex(g73[0])
 X[74] = rund(PI * (4 ** 2 - 3 ** 2), 0)
 X[75] = F(10 ** 2 - 5 ** 2, 5 ** 2)
 
+# ======================= funktionen.gebrochen =======================
+def hyp(a, b, c, x):
+    return F(a) / (F(x) + b) + c
+
+
+# definitionsmenge (76-80)
+b76 = [b for b in range(-20, 21) if 3 + b == 0]; assert b76 == [-3]
+X[76] = [b76[0], hyp(8, b76[0], 2, 1)]
+assert 1 - 1 == 0
+X[77] = [3, [x for x in range(-10, 11) if x - 1 == 0][0]]
+nen = {"f(x) = 3/(x − 5) + 7": 5, "f(x) = 3/(x + 5) + 7": -5, "f(x) = 5/(x − 3) + 7": 3, "f(x) = 3/x − 5": 0}
+g78 = [k for k, v in nen.items() if v == 5]; assert g78 == ["f(x) = 3/(x − 5) + 7"]
+X[78] = ex(g78[0])
+X[79] = [v for v in range(1, 100) if v - 10 == 0][0]
+assert [hyp(6, -2, 1, x) for x in (0, 1, 3, 4)] == [-2, -5, 7, 4]
+X[80] = opt("Dort bleibt das Feld leer")
+# asymptoten (81-85)
+b81, c81 = 1, 4
+a81 = [a for a in range(-20, 21) if hyp(a, b81, c81, 1) == 6]; assert a81 == [4]
+X[81] = [b81, c81, a81[0]]
+X[82] = [3, 0]
+as83 = {"f(x) = 2/(x − 3) + 1": (3, 1), "f(x) = 2/(x + 3) + 1": (-3, 1), "f(x) = 2/(x − 3) − 1": (3, -1), "f(x) = 2/(x − 1) + 3": (1, 3)}
+g83 = [k for k, v in as83.items() if v == (3, 1)]; assert g83 == ["f(x) = 2/(x − 3) + 1"]
+X[83] = ex(g83[0])
+X[84] = 5 - (-2)
+X[85] = next(n for n in range(1, 1000) if F(48, n) + 3 < 4)
+# achsenpunkte (86-90)
+a86 = [a for a in range(-20, 21) if hyp(a, 1, -3, 0) == 3]; assert a86 == [6]
+n86 = [x for x in range(-20, 21) if x != -1 and hyp(6, 1, -3, x) == 0]; assert n86 == [1]
+X[86] = [a86[0], n86[0]]
+n87 = [x for x in range(-20, 21) if x != 5 and hyp(10, -5, 2, x) == 0]; assert n87 == [0]
+X[87] = [2, n87[0]]
+assert hyp(8, 1, -2, 0) == 6 and hyp(8, 1, -2, 3) == 0
+X[88] = opt("A ist der Schnittpunkt mit der y-Achse, B ist die Nullstelle.")
+c89 = [c for c in range(-20, 21) if hyp(4, 2, c, 2) == 0]; assert c89 == [-1]
+X[89] = c89[0]
+assert not [x for x in range(-200, 200) if x != 1 and hyp(5, -1, 0, x) == 0]
+X[90] = opt("Weil ein Bruch nur 0 ist, wenn der Zähler 0 ist.")
+# parameter (91-95)
+b91 = [b for b in range(-9, 10) if -b == -2]; c91 = 3
+assert b91 == [2]
+X[91] = [b91[0], c91, 1 - 2, 1 + 3]
+X[92] = [2, -4]
+as93 = {"f(x) = 1/(x − 2) + 1": (2, 1), "f(x) = 1/(x + 2) + 1": (-2, 1), "f(x) = 1/(x − 2) − 1": (2, -1), "f(x) = 1/(x − 1) + 2": (1, 2)}
+g93 = [k for k, v in as93.items() if v == (2, 1)]; assert g93 == ["f(x) = 1/(x − 2) + 1"]
+X[93] = ex(g93[0])
+assert 2 * 5 == 10
+X[94] = 2 - 3
+as95 = {"f(x) = 1/(x − 3) + 2": (-3, 2), "f(x) = 1/(x + 3) + 2": (3, 2), "f(x) = 1/(x − 3) − 2": (-3, -2), "f(x) = 1/(x − 4) + 3": (-4, 3)}
+g95 = [k for k, v in as95.items() if 4 + v[0] == 1 and 1 + v[1] == 3]
+assert g95 == ["f(x) = 1/(x − 3) + 2"]
+X[95] = ex(g95[0])
+# beurteilen (96-100)
+a96 = hyp(6, -2, 3, 0) == 0
+b96 = not [x for x in range(-300, 300) if x != 2 and hyp(6, -2, 3, x) == 3]
+c96 = False  # x = 2 ist nicht in D
+assert a96 and b96
+X[96] = [1, 0, 0]
+assert not [x for x in range(-300, 300) if x != -1 and hyp(2, 1, -3, x) == -3]
+X[97] = [3, 0]
+X[98] = opt("Das ist falsch, denn x = 2 liegt außerhalb von D")
+X[99] = next(x for x in range(2, 1000) if hyp(5, -1, 2, x) < F(5, 2))
+fs = {"f(x) = 5/(x − 2) + 4": (5, -2, 4), "f(x) = 5/(x − 2) − 4": (5, -2, -4), "f(x) = 4/(x − 2) + 3": (4, -2, 3), "f(x) = 4/(x − 3) + 5": (4, -3, 5)}
+nie = [k for k, (a, b, c) in fs.items() if not [x for x in (F(n, 8) for n in range(-2400, 2400)) if x + b != 0 and hyp(a, b, c, x) == 4]]
+assert nie == ["f(x) = 5/(x − 2) + 4"]
+X[100] = ex(nie[0])
+
 
 def lade():
     for p in sorted(DATEN.glob("*.json")):

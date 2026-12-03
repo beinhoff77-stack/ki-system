@@ -107,9 +107,14 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
   - **Einheit 93 (herleiten):** Beim Figurwechsel (andere Punktnamen) übernimmt das neue Schrittbild keine Markierungen des alten (`lernSchrittBild`); `lernFigur` lässt Markierungen mit fehlenden Punkten aus statt abzubrechen. Test „1372-3“.
   - Nacharbeit: Langer x-Achsentitel in Koordinatenbildern wird bei schmaler Breite rechtsbündig über der Achse eingerückt (Test „1372-4“).
 
+- **Gegenprüfung 1374 (Freigabehindernisse):**
+  - **Unvollständige Antworten werden nie gemerkt:** `schule_lernstand` ohne `lerntage`, `schule_uebersicht` ohne `lernende`, `schule_cockpit_lesen` ohne `fluege` (HTTP 200) landen nicht im Speicher (auch nicht über die Hintergrund-Auffrischung). „Erneut versuchen“ (Kind-Überblick, Startseite „Diese Woche“ – neu – und „Was wackelt“) verwirft die gemerkten Antworten des Kindes und liest frisch. `lerntage` wird vor jeder Iteration auf Typ geprüft. Test „1374-1“.
+  - **`GET /hilfe`:** Nur eine erfolgreiche, gültige Liste (HTTP 2xx, `ok`, `aktionen` als Liste) wird gemerkt. Sonst gilt sie als unbekannt – nicht als „alter Server ohne Schritt 2“: Das Cockpit zeigt „Ob Besprechungen möglich sind, ist gerade nicht abrufbar“ mit „Erneut versuchen“, die Besprechungsseite „Stand gerade nicht abrufbar“ mit „Erneut versuchen“; der nächste Aufruf fragt neu. Test „1374-2“.
+  - Nacharbeit: Netzfehler beim Schreiben (keine Serverantwort oder 5xx ohne JSON) → „Ausgang ungewiss … ob gespeichert wurde, ist unklar“ mit „Noch einmal versuchen“ (dieselbe `anfrage_id`) und „Erneut laden“, nicht „Nicht gespeichert“ (Beobachten, Aufnehmen, Besprochen). Nachprüfung zeigt „· n mit Tipp nicht gewertet“, wenn `mit_tipp_ausgelassen` > 0 (Fassung 8). Test „1374-3“.
+
 | Datei | md5 |
 |---|---|
-| lernen.js | 69c233c2fe6fbfadc861cda8b62ccd0b |
+| lernen.js | 5ae02f7e0b33be0d69ee2c90566d7ecc |
 | style.css | 86ff155d75ab783c4e087475db5fe209 |
 | sw.js | 75c7adfdabe5bed542158dcc6fa5846f |
 | index.html | f5139c17b1219ca25d2e5a4774d15efc |

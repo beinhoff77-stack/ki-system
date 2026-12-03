@@ -10709,12 +10709,12 @@ test('1365-1b: Zahlen mit falschem Typ → unbekannt statt 0 (Startseite: „Sta
     assert.match((await page.locator('.wc-bereich.zb .wc-agk').first().innerText()).replace(/\s+/g, ' '), /0 von \? falsch|\? von \? falsch/);
     assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').count(), 0, 'Reiter ohne Zahl statt 0');
     await page.close(); }
-  { let n = 0; const srv = ckServer({ aendern: (r, d) => (d.lernender_id === 1 && n++ === 0 ? { ok: true, stand: 1, lernender_id: 1 } : r) }); // erste Antwort für Kind 1 ohne fluege
+  { let kaputt1 = true; const srv = ckServer({ aendern: (r, d) => (d.lernender_id === 1 && kaputt1 ? { ok: true, stand: 1, lernender_id: 1 } : r) }); // Antworten für Kind 1 ohne fluege (werden nie gemerkt, 1374)
     const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww, .wk-karte, .ls-wackelt').first().waitFor(); assert.equal(await page.locator('.wc').count(), 0, 'Kind 1: Rückfall');
     await page.goto(origin + '/#/kind/2-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 2: Cockpit (kein globaler Rückfall)
-    await page.goto(origin + '/#/kind/1-ueberblick'); await page.waitForTimeout(200); await page.evaluate(() => lernVergessen(1));
-    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 1, nächster Abruf: wieder Cockpit
+    kaputt1 = false; await page.goto(origin + '/#/kind/1-ueberblick'); await page.waitForTimeout(200);
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 1, nächster Abruf: wieder Cockpit (nichts gemerkt, kein lernVergessen nötig)
     await page.close(); }
 });
 test('1365-2: Beobachten gespeichert, danach Lesen 503 → „Gespeichert …“ und „Liste nicht aktuell – Erneut laden“ getrennt (kein Rückgängig, kein zweites Schreiben); Erneut laden liest nur; dasselbe bei „Nicht mehr beobachten“', async (t) => {
@@ -10850,6 +10850,53 @@ test('1372-4: Graph-Aufgabe bei 390 px – langer x-Achsentitel bleibt im Bild (
     const lang = mk('Zeit in Stunden'), kurz = mk('x'); const rechts = (s, n) => { const tx = [...s.querySelectorAll('text')].find((x) => x.textContent === n); const a = tx.getBoundingClientRect(), b = s.getBoundingClientRect(); return [a.right <= b.right + 0.5, a.left >= b.left - 0.5]; };
     return { lang: rechts(lang, 'Zeit in Stunden'), kurz: rechts(kurz, 'x') }; });
   assert.deepEqual(r.lang, [true, true], 'langer Titel im Bild'); assert.deepEqual(r.kurz, [true, true]);
+});
+// ---------- 0.99.5: Freigabehindernisse aus Gegenprüfung 1374 ----------
+test('1374-1: Lernstand HTTP 200 unvollständig wird nie gemerkt – „Erneut versuchen“ liest frisch und repariert (Kind-Überblick und Startseite); lerntage mit falschem Typ = unbekannt, kein Abbruch', async (t) => {
+  let leer = { ok: true };
+  { const { page, calls } = await setup(t, { anpassen: (a, e) => (a === 'schule_lernstand' && leer ? leer : e) }); await page.setViewportSize({ width: 820, height: 1180 });
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor(); assert.match(await k.innerText(), /Stand gerade nicht abrufbar/);
+    const n0 = calls.filter((c) => c.aktion === 'schule_lernstand' && c.daten?.lernender_id === 1).length;
+    leer = null; await page.evaluate(() => { window.__ohneNeuladen = 1; });
+    await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor();
+    assert.ok(calls.filter((c) => c.aktion === 'schule_lernstand' && c.daten?.lernender_id === 1).length > n0, 'frisch gelesen'); assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1);
+    // Startseite: unvollständig → unbekannt mit Wiederholung, dann repariert
+    leer = { ok: true, lerntage: '2026-12-01' }; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/lernen');
+    const w = page.locator('.lst-z-woche dd').first(); await w.waitFor(); assert.match(await w.innerText(), /Stand gerade nicht abrufbar/);
+    await page.screenshot({ path: `${CK2_FOTOS}/1374-startseite-lernstand-unvollstaendig-1280.png` });
+    leer = null; await w.getByRole('button', { name: 'Erneut versuchen' }).click();
+    await page.waitForFunction(() => /Lerntag/.test(document.querySelector('.lst-z-woche dd')?.textContent || '') && !document.querySelector('.lst-z-woche .lst-unbekannt'));
+    await page.close(); }
+});
+test('1374-2: GET /hilfe mit 503 wird nicht als leere Liste gemerkt – Cockpit zeigt den Ausfall mit „Erneut versuchen“ (nicht „alter Server“), Besprechungsseite ebenso; nach Erholung kommen Auswahl und Besprechung', async (t) => {
+  const srv = ckServer(); const { page, calls } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 820, height: 1180 });
+  let kaputt = true; let n = 0;
+  await page.route('**/functions/v1/lernen-api/hilfe*', async (route) => { n++; if (kaputt) { await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst gerade nicht erreichbar' }) }); return; } await route.fallback(); });
+  await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); const hin = page.locator('.wc-hilfe-unbekannt'); await hin.waitFor();
+  assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0); assert.match(await hin.innerText(), /gerade nicht abrufbar/);
+  await page.screenshot({ path: `${CK2_FOTOS}/1374-hilfe-503-cockpit-820.png` });
+  await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText(/Stand gerade nicht abrufbar: Der Server hat nicht gesagt/).waitFor();
+  assert.equal(await page.getByText('Besprechungen kennt der Server noch nicht.').count(), 0, 'nicht als alter Server gedeutet');
+  kaputt = false; const n0 = n;
+  await page.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.bs-leer, .bs-block').first().waitFor(); assert.ok(n > n0, 'neu gefragt');
+  await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc input[type=checkbox]').first().waitFor(); assert.equal(await page.locator('.wc-hilfe-unbekannt').count(), 0);
+  // Cockpit: „Erneut versuchen“ im Hinweis fragt neu
+  kaputt = true; await page.evaluate(() => { lernHilfeP = null; }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.goto(origin + '/#/kind/1-wackelt'); await hin.waitFor();
+  kaputt = false; await hin.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.wc input[type=checkbox]').first().waitFor();
+});
+test('1374-3: Netzfehler beim Schreiben → „Ausgang ungewiss“ (nicht „Nicht gespeichert“); „Noch einmal versuchen“ schickt dieselbe anfrage_id; Nachprüfung zeigt „· n mit Tipp nicht gewertet“', async (t) => {
+  { const { page, srv } = await ckOeffnen(t, 820, 1180); let abbrechen = 1;
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (b.aktion === 'schule_cockpit_beobachten' && abbrechen-- > 0) { await route.abort('connectionreset'); return; } await route.fallback(); });
+    const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); await z1.getByRole('button', { name: /^Beobachten/ }).click();
+    const t1 = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await t1.waitFor(); assert.doesNotMatch(await t1.innerText(), /Nicht gespeichert/);
+    assert.equal(await t1.getByRole('button', { name: 'Erneut laden' }).count(), 1);
+    await page.screenshot({ path: `${CK2_FOTOS}/1374-ausgang-ungewiss-820.png` });
+    await t1.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.wc-toast', { hasText: 'steht jetzt unter Beobachtung' }).waitFor();
+    const b = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten'); assert.equal(b.length, 1, 'erster Versuch kam nie an'); await page.close(); }
+  { const { page } = await ckOeffnen(t, 820, 1180, { hilfe: CK_S2, s2vor: true, aendern: (r) => { for (const f of r.fluege) for (const e of f.etappen) if (e.lernziel === 'kuerzen') e.verlauf.nachpruefung.mit_tipp_ausgelassen = 1; return r; } });
+    await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-2 .wc-agk').click();
+    assert.equal((await page.locator('.wc-bereich.ub .wc-e', { hasText: 'Kürzen' }).locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim(), '✓ besprochen am 24.11. · Nachprüfung 1 von 2 richtig · 0 falsch · 1 mit Tipp nicht gewertet');
+    await page.close(); }
 });
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();

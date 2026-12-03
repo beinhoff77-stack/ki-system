@@ -164,6 +164,20 @@ def _tf(thema, lz):
     return ts.pop()
 
 
+def _zeilen_gliedern(e):
+    """Fehler-Detektiv: Die Zeilen „Zeile n: …“ kommen aus dem Fragetext in eine Tabelle (f.grafik, typ tabelle, wie im Bestand,
+    z. B. inhalte/mathe-profi/aufgaben-auftrag1.json). Der Fragetext behält Einleitung und Frage."""
+    import re
+    f = e["aufgabe"]["f"]
+    if e.get("form") != "fehler_detektiv": return
+    teile = f["text"].split("\n")
+    zl = [re.match(r"Zeile (\d+): (.*)$", t) for t in teile]
+    if sum(1 for m in zl if m) < 3: return
+    rest = [t for t, m in zip(teile, zl) if not m]
+    f["text"] = " ".join(rest)
+    f["grafik"] = {"typ": "tabelle", "kopf": ["Zeile", "Das Kind schreibt"], "zeilen": [[m.group(1), m.group(2)] for m in zl if m]}
+
+
 def zusammen(b, start, kuerzel="VT4", seed=20261203):
     """Eine Einheit: Kennungen ab `start` fortlaufend (je Lernziel Test, Korrektur, Sicherung), Plätze der richtigen Option je Einheit getrennt
     (damit spätere Einheiten die früheren nicht verändern)."""
@@ -178,6 +192,8 @@ def zusammen(b, start, kuerzel="VT4", seed=20261203):
         e["aufgabe"]["t"] = _tf(b.thema, e["lernkarte"])
         n += 1
         e["kennung"] = f"{kuerzel}-{n:03d}"
+    for e in feste:
+        _zeilen_gliedern(e)
     out = {b.thema: feste}
     plaetze(out, seed=seed)
     return feste

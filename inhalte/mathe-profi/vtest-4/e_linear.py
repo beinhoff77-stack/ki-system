@@ -48,15 +48,15 @@ B.auswahl("ablesen", "sicherung", 3, "begruenden", None,
 
 # ---------------- graph_ablesen ----------------
 e6 = B.luecken("graph_ablesen", "test", 3, "umkehr", None,
-          "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
+          "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, jedes Mal bis zum nächsten Gitterpunkt der Geraden, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
           "(□ | □)", [-2, -7], ["4 − 3 · 2", "2 − 3 · 3"],
           [(1, -5, "4 − 3 · 3", "das Steigungsdreieck gekippt: 3 nach links statt 2"), (1, 2, "4 − 2", "nur ein Steigungsdreieck zurückgegangen"),
            (2, -4, "2 − 3 · 2", "das Steigungsdreieck gekippt: 2 nach unten statt 3"), (2, -1, "2 − 3", "nur ein Steigungsdreieck zurückgegangen")],
-          "Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).")
+          "Denkhilfe: Erst die Stufe im Bild suchen (von Gitterpunkt zu Gitterpunkt der Geraden), dann dieselbe Stufe rückwärts gehen. Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).")
 e6["idee"] = "umkehr|Steigung am Graphen lesen, dreimal rückwärts mit dem Steigungsdreieck"
 e6["aufgabe"]["f"]["grafik"] = {"typ": "koordinaten", "x": [-1, 8], "y": [-3, 6], "graphen": [{"art": "linear", "m": 3 / 2, "t": -4}], "punkte": [{"x": 4, "y": 2}]}
 B.luecken("graph_ablesen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind zeichnet y = (2/3)x + 1.\nZeile 1: Der Start ist t = 1, also (0 | 1).\nZeile 2: Die Steigung 2/3 heißt: 2 nach rechts und 3 nach oben.\nZeile 3: Das ergibt den Punkt (2 | 4).\nZeile 4: Die Gerade geht durch (0 | 1) und (2 | 4).\n" + ZF + "wie heißt der zweite Punkt richtig?",
+          "Ein Kind zeichnet y = (2/3)x + 1.\nZeile 1: Der Start ist t = 1, also (0 | 1).\nZeile 2: Steigung 2/3: 2 nach rechts, 3 nach oben.\nZeile 3: Das ergibt den Punkt (2 | 4).\nZeile 4: Die Gerade geht durch (0 | 1) und (2 | 4).\n" + ZF + "wie heißt der zweite Punkt richtig?",
           "Fehler in Zeile □, richtig: (□ | □)", [2, 3, 3], ["2", "0 + 3", "1 + 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort der falsche Punkt steht"), (2, 2, "0 + 2", "das Steigungsdreieck gekippt gelassen"), (3, 4, "1 + 3", "das gekippte Dreieck 3 nach oben beibehalten")],
           "Bei 2/3 geht man 3 nach rechts und 2 nach oben, nicht umgekehrt. Vom Start (0 | 1) kommt man zu (0 + 3 | 1 + 2) = (3 | 3).")["idee"] = "fehler|Fehler-Detektiv: Steigungsdreieck gekippt"
@@ -87,7 +87,7 @@ B.zahl("zwei_punkte", "test", 3, "rueckwaerts", None,
        "Die Punkte A(1 | 2), B(3 | 8), C(5 | c) und D(−1 | d) liegen alle auf derselben Geraden. Wie groß ist c − d?",
        18, "(8 − 2) : (3 − 1) · (5 − (−1))",
        [(10, "14 + (−4)", "c und d addiert statt voneinander abgezogen"), (6, "14 − 8", "für D links von A wie für C rechts davon gerechnet: d = 8")],
-       "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.")["idee"] = "rueckwaerts|zwei fehlende Koordinaten, einmal rechts und einmal links von A"
+       "Denkhilfe: Gleiche Steigung heißt: Für jeden Schritt nach rechts geht es gleich viel nach oben, links von A entsprechend nach unten. Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.")["idee"] = "rueckwaerts|zwei fehlende Koordinaten, einmal rechts und einmal links von A"
 B.luecken("zwei_punkte", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind berechnet die Steigung durch P(1 | 7) und Q(4 | 1).\nZeile 1: Nach rechts: 4 − 1 = 3.\nZeile 2: Nach oben: 7 − 1 = 6.\nZeile 3: Steigung: m = 6 : 3 = 2.\nZeile 4: Die Gerade steigt.\n" + ZF + "wie groß ist m richtig?",
           "Fehler in Zeile □, richtig: m = □", [2, -2], ["2", "(1 − 7) : (4 − 1)"],
@@ -119,7 +119,7 @@ B.auswahl("proportional", "test", 3, "parameter", None,
           {0: "nur den y-Wert von h angegeben statt den Unterschied", 2: "nur den Unterschied der Steigungen 5 − 2,5 genommen", 3: "die y-Werte von g und h addiert statt abgezogen"},
           "g: k = 10 : 4 = 2,5, also y = 2,5 · x. h hat k = 5. Bei x = 3: g ist 7,5 und h ist 15. Der Unterschied ist 15 − 7,5 = 7,5. Kürzer: Die Steigungen unterscheiden sich um 2,5, bei x = 3 also um 3 · 2,5 = 7,5.")["idee"] = "parameter|zwei Ursprungsgeraden: Unterschied der y-Werte an einer Stelle"
 B.luecken("proportional", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind.\nZeile 1: 3 Stück kosten 12 €: k = 12 : 3 = 4.\nZeile 2: 5 Stück kosten 20 €: k = 20 : 5 = 4.\nZeile 3: 8 Stück kosten 36 €: k = 36 : 8 = 4,5.\nZeile 4: Die drei k sind fast gleich, also ist es proportional.\n" + ZF + "wie viel € müssten 8 Stück bei Proportionalität kosten?",
+          "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind.\nZeile 1: 3 Stück kosten 12 €: k = 12 : 3 = 4.\nZeile 2: 5 Stück kosten 20 €: k = 20 : 5 = 4.\nZeile 3: 8 Stück kosten 36 €: k = 36 : 8 = 4,5.\nZeile 4: Die k sind fast gleich, also proportional.\n" + ZF + "wie viel € müssten 8 Stück bei Proportionalität kosten?",
           "Fehler in Zeile □, 8 Stück müssten □ € kosten", [4, 32], ["4", "4 · 8"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort der Wert 4,5 steht; der Fehler ist der Schluss in Zeile 4"), (2, 36, "36", "den echten Preis als Preis bei Proportionalität genommen"),
            (2, 40, "5 · 8", "mit 5 statt mit k = 4 gerechnet")],
@@ -147,7 +147,7 @@ B.zahl("aufstellen", "test", 3, "transfer", None,
        [(1, "7 − 3 · 2", "den y-Achsenabschnitt von g genommen"), (-2, "−2", "den y-Wert von B als y-Achsenabschnitt genommen"), (3, "(13 − 7) : (4 − 2)", "nur die Steigung angegeben")],
        "Steigung von g: (13 − 7) : (4 − 2) = 3. h hat auch m = 3. B einsetzen: −2 = 3 · 1 + t, also t = −5.")["idee"] = "zusammenhang|Steigung aus zwei Punkten, dann t mit einem dritten Punkt"
 B.luecken("aufstellen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind sucht die Gerade mit m = −2 durch P(3 | 4).\nZeile 1: Einsetzen von x = 3 und y = 4 in y = m · x + t.\nZeile 2: 4 = −2 · 3 + t, also 4 = −6 + t.\nZeile 3: Nach t auflösen: t = 4 − 6 = −2.\nZeile 4: Die Gerade ist y = −2x − 2.\n" + ZF + "wie groß ist t richtig?",
+          "Ein Kind sucht die Gerade mit m = −2 durch P(3 | 4).\nZeile 1: Einsetzen in y = m · x + t.\nZeile 2: 4 = −2 · 3 + t, also 4 = −6 + t.\nZeile 3: Nach t auflösen: t = 4 − 6 = −2.\nZeile 4: Die Gerade ist y = −2x − 2.\n" + ZF + "wie groß ist t richtig?",
           "Fehler in Zeile □, richtig: t = □", [3, 10], ["3", "4 + 6"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 3"), (2, -2, "4 − 6", "die −6 abgezogen statt zu 4 addiert"),
            (2, -10, "−4 − 6", "beide Vorzeichen falsch gesetzt")],
@@ -156,7 +156,7 @@ B.zahl("aufstellen", "korrektur", 2, "umkehr", "umkehren",
        "Eine Gerade y = m · x + t hat t = 1 und geht durch P(2 | 7). Wie groß ist m?",
        3, "(7 − 1) : 2",
        [(6, "7 − 1", "nach dem Abziehen nicht durch 2 geteilt"), (8, "7 + 1", "t addiert statt abgezogen")],
-       "Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.")["idee"] = "umkehr|m gesucht statt t"
+       "Denkhilfe: Setze den Punkt ein und stelle die Gleichung nach m um. Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.")["idee"] = "umkehr|m gesucht statt t"
 B.auswahl("aufstellen", "sicherung", 2, "begruenden", None,
           "Von einer Geraden y = m · x + t weiß man, dass sie durch P(2 | 1) geht. Eine weitere Angabe soll helfen, m und t auszurechnen. Welche Angabe reicht dafür aus?",
           ["Die Steigung ist 3.", "Der Wert t ist positiv.", "Die Gerade steigt von links nach rechts.", "Die Gerade schneidet irgendwo die x-Achse."], 0,
@@ -174,7 +174,7 @@ B.zahl("schnittpunkte", "test", 3, "rueckwaerts", None,
        22, "(2 · 4 + 1 + 0,5 · 4) : 0,5",
        [(11, "2 · 4 + 1 + 0,5 · 4", "nur c berechnet und nicht die Stelle auf der x-Achse"), (9, "2 · 4 + 1", "den y-Wert des Schnittpunkts als Stelle genommen"),
         (5.5, "11 · 0,5", "mit 0,5 malgenommen statt durch 0,5 geteilt")],
-       "Bei x = 4 hat g den y-Wert 2 · 4 + 1 = 9. Auch h muss dort 9 haben: −0,5 · 4 + c = 9, also c = 11. h ist y = −0,5x + 11. Auf der x-Achse ist y = 0: 0,5x = 11, also x = 22.")["idee"] = "rueckwaerts|aus dem Schnittpunkt c bestimmen, dann Achsenschnitt"
+       "Denkhilfe: Der Schnittpunkt liegt auf beiden Geraden, sein y-Wert gilt also für g und für h. Bei x = 4 hat g den y-Wert 2 · 4 + 1 = 9. Auch h muss dort 9 haben: −0,5 · 4 + c = 9, also c = 11. h ist y = −0,5x + 11. Auf der x-Achse ist y = 0: 0,5x = 11, also x = 22.")["idee"] = "rueckwaerts|aus dem Schnittpunkt c bestimmen, dann Achsenschnitt"
 B.luecken("schnittpunkte", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind berechnet den Schnittpunkt von g: y = 3x − 2 und h: y = −x + 14.\nZeile 1: Gleichsetzen: 3x − 2 = −x + 14.\nZeile 2: Das x auf eine Seite: 4x = 14 − 2 = 12.\nZeile 3: Also x = 3.\nZeile 4: In g: y = 3 · 3 − 2 = 7, also S(3 | 7).\n" + ZF + "wie groß ist x richtig?",
           "Fehler in Zeile □, richtig: x = □", [2, 4], ["2", "(14 + 2) : 4"],
@@ -191,7 +191,7 @@ B.zahl("schnittpunkte", "sicherung", 3, "rueckwaerts", None,
        "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse (nicht auf der y-Achse). Wie groß ist c?",
        6, "2 · 3",
        [(-6, "−6", "den y-Achsenabschnitt von g als c genommen"), (3, "3", "die Stelle auf der x-Achse als c genommen"), (0, "0", "den y-Wert auf der x-Achse als c genommen")],
-       "Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.")["idee"] = "rueckwaerts|Schnittpunkt auf der x-Achse bestimmt c"
+       "Denkhilfe: Erst den Punkt von g auf der x-Achse suchen, dann c so wählen, dass h durch diesen Punkt geht. Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.")["idee"] = "rueckwaerts|Schnittpunkt auf der x-Achse bestimmt c"
 B.zahl("schnittpunkte", "sicherung", 3, "transfer", "anwenden",
        "Mia hat 20 € gespart und legt jede Woche 2 € dazu. Jan hat 8 € und legt jede Woche 4 € dazu. Nach wie vielen Wochen haben beide gleich viel?",
        6, "(20 − 8) : (4 − 2)",
@@ -206,7 +206,7 @@ B.zahl("lage", "test", 3, "parameter", None,
         (13, "1 + 2 · 6", "nur das Vorzeichen gewechselt: m = −2 statt −0,5")],
        "Senkrecht: m₁ · m₂ = −1, also 2 · m₂ = −1 und m₂ = −0,5. P einsetzen: 1 = −0,5 · 6 + t, also t = 1 + 3 = 4.")["idee"] = "parameter|senkrechte Gerade durch einen Punkt"
 B.luecken("lage", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind prüft, ob g: y = 5x − 1 und h: y = −0,2x + 2 senkrecht sind.\nZeile 1: m₁ = 5 und m₂ = −0,2.\nZeile 2: Die Steigungen sind verschieden, also nicht parallel.\nZeile 3: Die Summe ist 5 + (−0,2) = 4,8, nicht −1.\nZeile 4: Also sind g und h nicht senkrecht.\n" + ZF + "wie groß ist m₁ · m₂?",
+          "Ein Kind prüft, ob g: y = 5x − 1 und h: y = −0,2x + 2 senkrecht sind.\nZeile 1: m₁ = 5 und m₂ = −0,2.\nZeile 2: Verschieden, also nicht parallel.\nZeile 3: Die Summe ist 5 + (−0,2) = 4,8, nicht −1.\nZeile 4: Also sind g und h nicht senkrecht.\n" + ZF + "wie groß ist m₁ · m₂?",
           "Fehler in Zeile □, m₁ · m₂ = □", [3, -1], ["3", "5 · (−0,2)"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort der falsche Schluss steht; der Fehler steckt schon in Zeile 3"), (2, 5, "5", "den Wert m₁ als Produkt genommen"),
            (2, 4, "5 − 1", "5 und −1 verrechnet")],
@@ -229,11 +229,11 @@ B.zahl("lage", "sicherung", 3, "transfer", None,
 
 # ---------------- einsetzen ----------------
 B.luecken("einsetzen", "test", 3, "umkehr", None,
-          "In der Schar y = k · x + 2 (k ist ein Parameter) geht eine Gerade durch P(3 | 11). Welchen Wert hat k, und welchen y-Wert hat diese Gerade bei x = 5?",
-          "k = □, y = □", [3, 17], ["(11 − 2) : 3", "3 · 5 + 2"],
-          [(1, 9, "11 − 2", "nach dem Abziehen nicht durch 3 geteilt"), (1, 13, "11 + 2", "die 2 addiert statt abgezogen"),
-           (2, 15, "3 · 5", "das Zahlglied 2 vergessen"), (2, 55, "11 · 5", "den y-Wert von P mit 5 malgenommen")],
-          "P einsetzen: 11 = k · 3 + 2, also 9 = 3k und k = 3. Die Gerade ist y = 3x + 2. Bei x = 5: y = 3 · 5 + 2 = 17.")["idee"] = "umkehr|k aus einem Punkt, dann weiter einsetzen"
+          "In der Schar y = (k + 1) · x + k geht eine Gerade durch P(2 | 11). Welchen Wert hat k, und welchen y-Wert hat diese Gerade bei x = 5?",
+          "k = □, y = □", [3, 23], ["(11 − 2) : 3", "(3 + 1) · 5 + 3"],
+          [(1, 9, "11 − 2", "nach dem Abziehen der 2 nicht durch 3 geteilt"), (1, 13, "11 + 2", "die 2 addiert statt abgezogen"),
+           (2, 20, "(3 + 1) · 5", "das Zahlglied k vergessen"), (2, 18, "3 · 5 + 3", "(k + 1) als k gelesen")],
+          "Denkhilfe: k steht zweimal in der Gleichung. Erst P einsetzen und die k zusammenfassen, dann k ausrechnen. P einsetzen: 11 = (k + 1) · 2 + k, also 11 = 3k + 2 und k = 3. Die Gerade ist y = 4x + 3. Bei x = 5: y = 4 · 5 + 3 = 23.")["idee"] = "umkehr|k aus einem Punkt (k kommt zweimal vor), dann weiter einsetzen"
 B.luecken("einsetzen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind setzt k = −2 in die Schar y = 5 − k · x ein.\nZeile 1: Aus 5 − k · x wird 5 − (−2) · x.\nZeile 2: Also y = 5 − 2x.\nZeile 3: Bei x = 3 ist y = 5 − 2 · 3 = −1.\nZeile 4: Der Punkt (3 | −1) liegt auf der Geraden.\n" + ZF + "wie groß ist y bei x = 3 richtig?",
           "Fehler in Zeile □, richtig: y = □", [2, 11], ["2", "5 + 2 · 3"],
@@ -263,7 +263,7 @@ B.auswahl("wirkung", "test", 3, "parameter", None,
           {1: "2k nur als k gerechnet: (k − 4) · 3 + k = 8 gibt k = 5", 2: "5k = 20 nicht durch 5 geteilt", 3: "die Steigung k − 4 = 0 zu k = −4 gelöst"},
           "P einsetzen: (k − 4) · 3 + 2k = 8, also 3k − 12 + 2k = 8 und 5k = 20, also k = 4. Die Steigung ist der ganze Faktor k − 4 = 0, die Gerade ist waagrecht: y = 0 · x + 8. Probe: bei x = 3 ist y = 8.")["idee"] = "parameter|Punkt einsetzen gibt k, dann die Steigung k − 4 deuten"
 B.luecken("wirkung", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist.\nZeile 1: Waagrecht heißt: Die Steigung ist 0.\nZeile 2: Die Steigung ist k, also k = 0.\nZeile 3: Die gesuchte Gerade ist y = (2 · 0 − 8) · x + 1.\nZeile 4: Das ist die waagrechte Gerade.\n" + ZF + "für welches k ist die Gerade richtig waagrecht?",
+          "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist.\nZeile 1: Waagrecht heißt: Die Steigung ist 0.\nZeile 2: Die Steigung ist k, also k = 0.\nZeile 3: Gerade: y = (2 · 0 − 8) · x + 1.\nZeile 4: Das ist die waagrechte Gerade.\n" + ZF + "für welches k ist die Gerade richtig waagrecht?",
           "Fehler in Zeile □, richtig: k = □", [2, 4], ["2", "8 : 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort die falsche Gerade entsteht"), (2, 0, "0", "k selbst als Steigung genommen"), (2, 8, "8", "nur 2k = 8 gelöst, ohne durch 2 zu teilen")],
           "Die Steigung ist der ganze Faktor vor x: 2k − 8. Er soll 0 sein: 2k = 8, also k = 4. Dann ist y = 0 · x + 1 = 1, waagrecht.")["idee"] = "fehler|Fehler-Detektiv: k statt des ganzen Faktors als Steigung"
@@ -285,13 +285,13 @@ B.zahl("wirkung", "sicherung", 3, "transfer", None,
 
 # ---------------- bueschel ----------------
 B.luecken("bueschel", "test", 3, "umkehr", None,
-          "Alle Geraden y = m · (x − 2) + 5 gehen durch einen gemeinsamen Punkt. Eine davon geht auch durch Q(6 | 13). Wie groß ist m bei ihr, und welchen y-Wert hat sie bei x = 0?",
-          "m = □, y = □", [2, 1], ["(13 − 5) : (6 − 2)", "2 · (0 − 2) + 5"],
-          [(1, 1, "(13 − 5) : (6 + 2)", "die Klammer mit + gerechnet"), (1, 8, "13 − 5", "nicht durch 6 − 2 geteilt"),
-           (2, 5, "5", "den Wert 5 des gemeinsamen Punkts als y-Wert bei x = 0 genommen"), (2, 9, "2 · (0 + 2) + 5", "die Klammer mit + gerechnet")],
-          "Q einsetzen: 13 = m · (6 − 2) + 5, also 8 = 4m und m = 2. Die Gerade ist y = 2 · (x − 2) + 5. Bei x = 0: y = 2 · (−2) + 5 = 1.")["idee"] = "umkehr|m aus Q, dann y bei x = 0"
+          "Die Geraden g: y = 2x + 1 und h: y = −x + 7 gehören zu einem Büschel, dessen Geraden alle durch denselben Punkt Z gehen. Eine dritte Gerade des Büschels hat die Steigung 4. Wo liegt Z, und welchen y-Wert hat die dritte Gerade bei x = 0?",
+          "Z(□ | □), y = □", [2, 5, -3], ["(7 − 1) : (2 + 1)", "2 · 2 + 1", "5 − 4 · 2"],
+          [(1, 6, "7 − 1", "beim Gleichsetzen nicht durch 3 geteilt"), (2, 7, "2 · 3 + 1", "mit x = 3 gerechnet"),
+           (3, 13, "5 + 4 · 2", "von Z aus nach rechts statt nach links zu x = 0 gegangen"), (3, 5, "5", "den y-Wert von Z als y-Wert bei x = 0 genommen")],
+          "Denkhilfe: Alle Geraden des Büschels gehen durch Z. Z liegt also auf g und auf h. Gleichsetzen: 2x + 1 = −x + 7, also 3x = 6 und x = 2. y = 2 · 2 + 1 = 5, also Z(2 | 5). Die dritte Gerade geht durch Z mit m = 4: y = 4 · (x − 2) + 5. Bei x = 0: y = −8 + 5 = −3.")["idee"] = "umkehr|gemeinsamen Punkt aus zwei Geraden bestimmen, dritte Gerade durch Z"
 B.luecken("bueschel", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind sucht den gemeinsamen Punkt Z des Büschels y = m · (x + 4) − 1.\nZeile 1: Der Parameter m soll keinen Einfluss haben.\nZeile 2: Das klappt, wenn die Klammer (x + 4) den Wert 0 hat.\nZeile 3: Also ist x = 4.\nZeile 4: Dann ist y = −1, also Z(4 | −1).\n" + ZF + "wie heißt Z richtig?",
+          "Ein Kind sucht den gemeinsamen Punkt Z des Büschels y = m · (x + 4) − 1.\nZeile 1: m soll keinen Einfluss haben.\nZeile 2: Dazu muss (x + 4) gleich 0 sein.\nZeile 3: Also ist x = 4.\nZeile 4: Dann ist y = −1, also Z(4 | −1).\n" + ZF + "wie heißt Z richtig?",
           "Fehler in Zeile □, richtig: Z(□ | □)", [3, -4, -1], ["3", "−4", "−1"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort der falsche Punkt steht"), (2, 4, "4", "das Vorzeichen der Klammer nicht gedreht"), (3, 1, "1", "y-Wert mit dem falschen Vorzeichen übernommen")],
           "x + 4 = 0 heißt x = −4. Dort ist die Klammer 0, y = −1. Also Z(−4 | −1).")["idee"] = "fehler|Fehler-Detektiv: Vorzeichen der Klammer"
@@ -320,7 +320,7 @@ B.auswahl("deuten", "test", 3, "transfer", None,
           {1: "x und y des Schnittpunkts vertauscht", 2: "den Schnittpunkt als Unterschied der Preise gedeutet", 3: "falsch gerechnet: 0,1x = 4 zu x = 4 verkürzt"},
           "Gleichsetzen: 0,10x + 6 = 0,20x + 2, also 4 = 0,10x und x = 40. Kosten: 0,10 · 40 + 6 = 10. S(40 | 10) heißt: Bei 40 Minuten kosten beide 10 €.")["idee"] = "zusammenhang|Schnittpunkt zweier Tarife deuten"
 B.luecken("deuten", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Die Funktion V(x) = 80 − 4x gibt an, wie viele Liter nach x Minuten in einem Tank sind.\nZeile 1: t = 80: Am Anfang sind 80 Liter im Tank.\nZeile 2: m = 4: In jeder Minute kommen 4 Liter dazu.\nZeile 3: Nach 5 Minuten sind 80 + 4 · 5 = 100 Liter im Tank.\nZeile 4: Der Tank wird also voller.\n" + ZF + "wie viele Liter sind nach 5 Minuten richtig im Tank?",
+          "Die Funktion V(x) = 80 − 4x gibt die Liter im Tank nach x Minuten an.\nZeile 1: t = 80: Am Anfang sind 80 Liter im Tank.\nZeile 2: m = 4: In jeder Minute kommen 4 Liter dazu.\nZeile 3: Nach 5 Minuten: 80 + 4 · 5 = 100.\nZeile 4: Der Tank wird also voller.\n" + ZF + "wie viele Liter sind es nach 5 Minuten richtig?",
           "Fehler in Zeile □, richtig: □ Liter", [2, 60], ["2", "80 − 4 · 5"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort die falsche Zahl 100 steht"), (2, 100, "80 + 4 · 5", "das Minus vor 4x übersehen"), (2, 20, "4 · 5", "nur die Änderung 4 · 5 ohne den Anfangswert")],
           "Zeile 1 stimmt. In Zeile 2 steht m = −4, nicht 4: Es fließen 4 Liter je Minute ab. Nach 5 Minuten: 80 − 4 · 5 = 60 Liter.")["idee"] = "fehler|Fehler-Detektiv: Vorzeichen von m deuten"

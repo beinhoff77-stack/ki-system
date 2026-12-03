@@ -121,8 +121,8 @@ import itertools
 mm = {"a": F(2), "b": F(-1, 2), "c": F(2)}
 X[35] = sum(1 for p, q in itertools.combinations(mm, 2) if mm[p] * mm[q] == -1)
 # einsetzen (36-40)
-k36 = next(F(k) for k in range(-50, 50) if k * 3 + 2 == 11)
-X[36] = [k36, k36 * 5 + 2]
+k36 = next(F(k) for k in range(-50, 50) if (k + 1) * 2 + k == 11)
+X[36] = [k36, (k36 + 1) * 5 + k36]
 k37 = 2
 X[37] = [2, 5 - (-2) * 3]
 assert all(k * 0 + 2 == 2 for k in range(-5, 6))
@@ -144,8 +144,9 @@ X[44] = (3 * (1 + 2) - 2) - (3 * 1 - 2)
 k45 = next(F(k, 4) for k in range(-400, 400) if (F(k, 4) - 2) * F(1, 4) == -1)
 X[45] = k45; assert k45 == -2
 # bueschel (46-50)
-m46 = next(F(m) for m in range(-30, 30) if m * (6 - 2) + 5 == 13)
-X[46] = [m46, m46 * (0 - 2) + 5]
+zx = next(F(x) for x in range(-30, 30) if 2 * x + 1 == -x + 7); zy = 2 * zx + 1      # Z = Schnittpunkt von g und h
+assert (zx, zy) == (2, 5) and 4 * (0 - zx) + zy == -3
+X[46] = [zx, zy, 4 * (0 - zx) + zy]
 assert 4 + 4 != 0 and -4 + 4 == 0
 X[47] = [3, -4, -1]
 assert all(m * (1 - 1) + 3 == 3 for m in range(-10, 11))
@@ -234,7 +235,7 @@ assert all(F(k, n) <= 1 for n in range(1, 30) for k in range(0, n + 1))
 # darstellen (76-80)
 k = range(30)
 sol = [w for w in range(0, 31) if (18 - 12) + (21 - 12) + 12 + w == 30]
-X[76] = (18 - 12) + (17 - 12); assert 30 - (18 + 17 - 12) == 7 and X[76] + 12 + 7 == 30
+both76 = 17 + 15 - (30 - 6); X[76] = 15 - both76; assert both76 == 8 and X[76] == 7 == (30 - 6) - 17
 w3 = list(it.product("WZ", repeat=3)); assert len(w3) == 8
 X[77] = [3, len(w3)]
 X[78] = opt("WZ und ZW"); assert sorted(e for e in m2 if e.count("Z") == 1) == ["WZ", "ZW"]

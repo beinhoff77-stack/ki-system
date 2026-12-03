@@ -1,6 +1,6 @@
 {
  "VT4-056": {
-  "text": "„natürliche Zahlen“ ersetzt durch „Zahlen aus 1, 2, 3, …“. Rückwärts-Aufgabe bleibt (Probieren möglich)."
+  "text": "Runde 4: Denkhilfe „Welche Faktorpaare hat 12?“ im Lösungsweg."
  },
  "VT4-058": {
   "text": "Zwei Wege: Ausmultiplizieren oder Einsetzen von x = 4. Optionen sind gleichwertig gebaut."
@@ -9,16 +9,19 @@
   "text": "Zufälliges Zutreffen bei x = 0; Lösungsweg begrenzt auf die Beispielwerte."
  },
  "VT4-061": {
-  "text": "Nach Blindlauf neu: zwei Quadrate, Auswahl der Lösung (kein „keine Lösung“ mehr)."
+  "text": "Runde 4: Denkhilfe im Lösungsweg (Rückwärtsaufgabe)."
  },
  "VT4-064": {
   "text": "Nach Blindlauf neu: kurz, ein Quadrat mit Minus."
  },
  "_schluss": "Ausklammern und Binomisch sind laut vtest-2 schon versorgt (7 Aufgaben je Lernziel) und werden hier nicht doppelt geschrieben. Punkt 17: keine Schema-Aufgabe gekennzeichnet; VT4-065 ist die schema-nächste (Einsetzen in eine Formel).",
  "VT4-057": {
-  "text": "„Zahlglied“ ersetzt durch „Zahl ohne x“."
+  "text": "„Zahlglied“ ersetzt durch „Zahl ohne x“. Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
  },
  "VT4-059": {
   "text": "Nach Blindlauf neu: eine Idee, beide Seiten länger."
+ },
+ "VT4-062": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
  }
 }

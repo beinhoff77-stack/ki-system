@@ -14,7 +14,7 @@ B.zahl("begriffe", "test", 3, "transfer", None,
        [(30, "36 − 6", "alle Paare mit verschiedenen Zahlen gezählt, nicht nur die mit Rot größer"), (21, "15 + 6", "die Paare mit gleichen Zahlen mitgezählt"), (6, "6", "nur die Paare mit Rot = 6 gezählt")],
        "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.")["idee"] = "zaehlen|Paare mit Rot größer als Blau"
 B.luecken("begriffe", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z).\nZeile 1: Das Rad hat 3 Ergebnisse, die Münze hat 2.\nZeile 2: Der Ergebnisraum Ω hat zusammen 3 + 2 = 5 Ergebnisse.\nZeile 3: E heißt „Zahl und ein Feld größer als 1“, also E = {(2 | Z), (3 | Z)}.\nZeile 4: E hat 2 Ergebnisse.\n" + ZF + "wie viele Ergebnisse hat Ω richtig?",
+          "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z).\nZeile 1: Das Rad hat 3 Ergebnisse, die Münze hat 2.\nZeile 2: Ω hat zusammen 3 + 2 = 5 Ergebnisse.\nZeile 3: E = „Zahl, Feld über 1“ = {(2 | Z), (3 | Z)}.\nZeile 4: E hat 2 Ergebnisse.\n" + ZF + "wie viele Ergebnisse hat Ω richtig?",
           "Fehler in Zeile □, richtig: □ Ergebnisse", [2, 6], ["2", "3 · 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird; der Fehler steckt schon in Zeile 2"), (2, 5, "3 + 2", "addiert statt jedes Ergebnis des Rads mit jedem der Münze zu paaren"),
            (2, 3, "3", "nur die Ergebnisse des Rads gezählt")],
@@ -37,13 +37,13 @@ B.zahl("begriffe", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- rel_haeufigkeit ----------------
 B.zahl("rel_haeufigkeit", "test", 3, "transfer", None,
-       "Lena würfelt 50-mal und bekommt 12 Sechsen. Danach würfelt sie noch 150-mal und bekommt 18 Sechsen. Wie groß ist die relative Häufigkeit der Sechs bei allen Würfen zusammen?",
+       "Lena würfelt 50-mal und bekommt 12 Sechsen. Danach würfelt sie noch 150-mal und bekommt 18 Sechsen. Wie groß ist die relative Häufigkeit der Sechs bei allen Würfen zusammen? Gib sie als Dezimalzahl an.",
        0.15, "(12 + 18) : (50 + 150)",
        [(0.18, "(12 : 50 + 18 : 150) : 2", "die beiden relativen Häufigkeiten 0,24 und 0,12 gemittelt, obwohl die Versuchszahlen verschieden sind"),
         (0.3, "(12 + 18) : 100", "durch 100 statt durch alle 200 Würfe geteilt")],
        "Alle Sechsen: 12 + 18 = 30. Alle Würfe: 50 + 150 = 200. Relative Häufigkeit = 30 : 200 = 0,15.")["idee"] = "zusammenhang|zwei Versuchsreihen zusammenfassen"
 B.luecken("rel_haeufigkeit", "korrektur", 2, "fehler", "fehler_detektiv",
-          "In einer Klasse mit 20 Kindern fahren 5 mit dem Rad zur Schule.\nZeile 1: 5 ist die absolute Häufigkeit.\nZeile 2: Die relative Häufigkeit ist 20 : 5 = 4.\nZeile 3: Das ist mehr als 1, also fahren alle mit dem Rad.\nZeile 4: Die relative Häufigkeit ist 400 %.\n" + ZF + "wie viel Prozent sind es richtig?",
+          "In einer Klasse mit 20 Kindern fahren 5 mit dem Rad zur Schule.\nZeile 1: 5 ist die absolute Häufigkeit.\nZeile 2: Die relative Häufigkeit ist 20 : 5 = 4.\nZeile 3: 4 ist mehr als 1, also fahren alle.\nZeile 4: Die relative Häufigkeit ist 400 %.\n" + ZF + "wie viel Prozent sind es richtig?",
           "Fehler in Zeile □, richtig: □ %", [2, 25], ["2", "5 : 20 · 100"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort der Schluss „alle“ steht; der Fehler steckt schon in Zeile 2"), (2, 400, "20 : 5 · 100", "durch die falsche Zahl geteilt"), (2, 5, "5", "die absolute Häufigkeit als Prozentzahl genommen")],
           "Die relative Häufigkeit ist absolute Häufigkeit : Anzahl der Versuche, also 5 : 20 = 0,25 = 25 %. In Zeile 2 sind die Zahlen vertauscht.")["idee"] = "fehler|Fehler-Detektiv: Teiler und Teilbares vertauscht"
@@ -67,12 +67,12 @@ B.auswahl("rel_haeufigkeit", "sicherung", 3, "begruenden", None,
 
 # ---------------- darstellen ----------------
 B.zahl("darstellen", "test", 3, "darstellung", None,
-       "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 17 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben genau eines der beiden, also entweder nur ein Fahrrad oder nur einen Roller?",
-       11, "(18 − 12) + (17 − 12)",
-       [(23, "18 + 17 − 12", "alle gezählt, die mindestens eines haben, auch die mit beidem"), (7, "30 − (18 + 17 − 12)", "die Kinder ohne beides gezählt")],
-       "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 17 − 12 = 5. Genau eines von beiden: 6 + 5 = 11. Probe: 11 Kinder mit genau einem, 12 mit beidem und 7 mit keinem ergeben 30.")["idee"] = "darstellung|Vierfeldertafel selbst aufstellen, genau eines von beiden"
+       "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben einen Roller, aber kein Fahrrad?",
+       7, "(30 − 6) − 17",
+       [(13, "30 − 17", "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller"), (8, "17 + 15 − (30 − 6)", "die Kinder mit beidem berechnet und nicht weitergerechnet")],
+       "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben, die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Davon haben 17 ein Fahrrad, die übrigen 24 − 17 = 7 haben nur einen Roller. Probe: beides 17 + 15 − 24 = 8, nur Roller 15 − 8 = 7.")["idee"] = "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“ ergänzen"
 B.luecken("darstellen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Jeder Weg teilt sich beim zweiten Wurf in zwei, also 2 · 2 = 4.\nZeile 3: Beim dritten Wurf kommen wieder 2 Wege dazu: 4 + 2 = 6.\nZeile 4: Es gibt 6 Ergebnisse.\n" + ZF + "wie viele Ergebnisse sind es richtig?",
+          "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Zweiter Wurf: 2 · 2 = 4 Wege.\nZeile 3: Dritter Wurf: 4 + 2 = 6 Wege.\nZeile 4: Es gibt 6 Ergebnisse.\n" + ZF + "wie viele Ergebnisse sind es richtig?",
           "Fehler in Zeile □, richtig: □ Ergebnisse", [3, 8], ["3", "4 · 2"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt in Zeile 3"), (2, 6, "4 + 2", "beim dritten Wurf addiert statt jeden Weg zu teilen"), (2, 12, "4 · 3", "mit 3 statt mit 2 malgenommen")],
           "In Zeile 3 teilt sich jeder der 4 Wege wieder in 2: 4 · 2 = 8. Die 8 Ergebnisse: WWW, WWZ, WZW, WZZ, ZWW, ZWZ, ZZW, ZZZ.")["idee"] = "fehler|Fehler-Detektiv: Wege teilen sich, nicht addieren"

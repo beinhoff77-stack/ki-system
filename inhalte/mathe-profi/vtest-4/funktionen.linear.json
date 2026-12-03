@@ -99,9 +99,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind liest bei y = 5 − 2x die Steigung ab.\nZeile 1: Die Gleichung ist y = 5 − 2x.\nZeile 2: Die Zahl vor dem x ist 2, also m = 2.\nZeile 3: Die Zahl ohne x ist 5, also t = 5.\nZeile 4: Die Gerade trifft die y-Achse bei 5.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
+     "text": "Ein Kind liest bei y = 5 − 2x die Steigung ab. In welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
      "schablone": "Fehler in Zeile □, richtig: m = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Gleichung ist y = 5 − 2x."
+       ],
+       [
+        "2",
+        "Die Zahl vor dem x ist 2, also m = 2."
+       ],
+       [
+        "3",
+        "Die Zahl ohne x ist 5, also t = 5."
+       ],
+       [
+        "4",
+        "Die Gerade trifft die y-Achse bei 5."
+       ]
+      ]
+     }
     },
     "w": "Zeile 1 stimmt. In Zeile 2 fehlt das Vorzeichen: y = 5 − 2x ist y = −2x + 5, die Zahl vor dem x ist −2. Also m = −2. t = 5 in Zeile 3 stimmt.",
     "o": {
@@ -333,7 +358,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
+     "text": "Das Bild zeigt eine Gerade und auf ihr den Gitterpunkt A(4 | 2). Man geht von A aus dreimal ein Steigungsdreieck zurück, jedes Mal bis zum nächsten Gitterpunkt der Geraden, also nach links und nach unten. Welchen Gitterpunkt erreicht man?",
      "schablone": "(□ | □)",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -361,7 +386,7 @@
       ]
      }
     },
-    "w": "Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).",
+    "w": "Denkhilfe: Erst die Stufe im Bild suchen (von Gitterpunkt zu Gitterpunkt der Geraden), dann dieselbe Stufe rückwärts gehen. Aus dem Bild: Von A(4 | 2) kommt man mit 2 nach rechts und 3 nach oben wieder auf die Gerade, also m = 3/2. Zurück sind es 2 nach links und 3 nach unten. Dreimal: x = 4 − 3 · 2 = −2, y = 2 − 3 · 3 = −7. Der Punkt ist (−2 | −7).",
     "o": {
      "werte": [
       -2,
@@ -429,9 +454,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind zeichnet y = (2/3)x + 1.\nZeile 1: Der Start ist t = 1, also (0 | 1).\nZeile 2: Die Steigung 2/3 heißt: 2 nach rechts und 3 nach oben.\nZeile 3: Das ergibt den Punkt (2 | 4).\nZeile 4: Die Gerade geht durch (0 | 1) und (2 | 4).\nIn welcher Zeile steckt der erste Fehler, und wie heißt der zweite Punkt richtig?",
+     "text": "Ein Kind zeichnet y = (2/3)x + 1. In welcher Zeile steckt der erste Fehler, und wie heißt der zweite Punkt richtig?",
      "schablone": "Fehler in Zeile □, richtig: (□ | □)",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Start ist t = 1, also (0 | 1)."
+       ],
+       [
+        "2",
+        "Steigung 2/3: 2 nach rechts, 3 nach oben."
+       ],
+       [
+        "3",
+        "Das ergibt den Punkt (2 | 4)."
+       ],
+       [
+        "4",
+        "Die Gerade geht durch (0 | 1) und (2 | 4)."
+       ]
+      ]
+     }
     },
     "w": "Bei 2/3 geht man 3 nach rechts und 2 nach oben, nicht umgekehrt. Vom Start (0 | 1) kommt man zu (0 + 3 | 1 + 2) = (3 | 3).",
     "o": {
@@ -734,7 +784,7 @@
     "f": {
      "text": "Die Punkte A(1 | 2), B(3 | 8), C(5 | c) und D(−1 | d) liegen alle auf derselben Geraden. Wie groß ist c − d?"
     },
-    "w": "Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.",
+    "w": "Denkhilfe: Gleiche Steigung heißt: Für jeden Schritt nach rechts geht es gleich viel nach oben, links von A entsprechend nach unten. Von A nach B: 2 nach rechts, 6 nach oben, also m = 3. C liegt 4 rechts von A: c = 2 + 4 · 3 = 14. D liegt 2 links von A: d = 2 − 2 · 3 = −4. Dann ist c − d = 14 − (−4) = 18. Kürzer: Von D nach C sind es 6 nach rechts, also 6 · 3 = 18 nach oben.",
     "o": {
      "wert": 18
     }
@@ -778,9 +828,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind berechnet die Steigung durch P(1 | 7) und Q(4 | 1).\nZeile 1: Nach rechts: 4 − 1 = 3.\nZeile 2: Nach oben: 7 − 1 = 6.\nZeile 3: Steigung: m = 6 : 3 = 2.\nZeile 4: Die Gerade steigt.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
+     "text": "Ein Kind berechnet die Steigung durch P(1 | 7) und Q(4 | 1). In welcher Zeile steckt der erste Fehler, und wie groß ist m richtig?",
      "schablone": "Fehler in Zeile □, richtig: m = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Nach rechts: 4 − 1 = 3."
+       ],
+       [
+        "2",
+        "Nach oben: 7 − 1 = 6."
+       ],
+       [
+        "3",
+        "Steigung: m = 6 : 3 = 2."
+       ],
+       [
+        "4",
+        "Die Gerade steigt."
+       ]
+      ]
+     }
     },
     "w": "Nach rechts geht es von x = 1 nach x = 4, also +3. Der y-Wert fällt von 7 auf 1, also 1 − 7 = −6 nach oben. m = −6 : 3 = −2. Die Gerade fällt.",
     "o": {
@@ -1058,9 +1133,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind.\nZeile 1: 3 Stück kosten 12 €: k = 12 : 3 = 4.\nZeile 2: 5 Stück kosten 20 €: k = 20 : 5 = 4.\nZeile 3: 8 Stück kosten 36 €: k = 36 : 8 = 4,5.\nZeile 4: Die drei k sind fast gleich, also ist es proportional.\nIn welcher Zeile steckt der erste Fehler, und wie viel € müssten 8 Stück bei Proportionalität kosten?",
+     "text": "Ein Kind prüft, ob Stückzahl und Preis direkt proportional sind. In welcher Zeile steckt der erste Fehler, und wie viel € müssten 8 Stück bei Proportionalität kosten?",
      "schablone": "Fehler in Zeile □, 8 Stück müssten □ € kosten",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3 Stück kosten 12 €: k = 12 : 3 = 4."
+       ],
+       [
+        "2",
+        "5 Stück kosten 20 €: k = 20 : 5 = 4."
+       ],
+       [
+        "3",
+        "8 Stück kosten 36 €: k = 36 : 8 = 4,5."
+       ],
+       [
+        "4",
+        "Die k sind fast gleich, also proportional."
+       ]
+      ]
+     }
     },
     "w": "Proportional heißt: k ist überall gleich. 4,5 ist nicht 4, also ist es nicht proportional. Mit k = 4 würden 8 Stück 4 · 8 = 32 € kosten, nicht 36 €.",
     "o": {
@@ -1321,9 +1421,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind sucht die Gerade mit m = −2 durch P(3 | 4).\nZeile 1: Einsetzen von x = 3 und y = 4 in y = m · x + t.\nZeile 2: 4 = −2 · 3 + t, also 4 = −6 + t.\nZeile 3: Nach t auflösen: t = 4 − 6 = −2.\nZeile 4: Die Gerade ist y = −2x − 2.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist t richtig?",
+     "text": "Ein Kind sucht die Gerade mit m = −2 durch P(3 | 4). In welcher Zeile steckt der erste Fehler, und wie groß ist t richtig?",
      "schablone": "Fehler in Zeile □, richtig: t = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Einsetzen in y = m · x + t."
+       ],
+       [
+        "2",
+        "4 = −2 · 3 + t, also 4 = −6 + t."
+       ],
+       [
+        "3",
+        "Nach t auflösen: t = 4 − 6 = −2."
+       ],
+       [
+        "4",
+        "Die Gerade ist y = −2x − 2."
+       ]
+      ]
+     }
     },
     "w": "Aus 4 = −6 + t folgt durch Addieren von 6 auf beiden Seiten t = 4 + 6 = 10. Probe: −2 · 3 + 10 = 4.",
     "o": {
@@ -1386,7 +1511,7 @@
     "f": {
      "text": "Eine Gerade y = m · x + t hat t = 1 und geht durch P(2 | 7). Wie groß ist m?"
     },
-    "w": "Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.",
+    "w": "Denkhilfe: Setze den Punkt ein und stelle die Gleichung nach m um. Einsetzen: 7 = m · 2 + 1. 1 abziehen: 6 = 2m. Durch 2 teilen: m = 3.",
     "o": {
      "wert": 3
     }
@@ -1533,7 +1658,7 @@
     "f": {
      "text": "Die Geraden g: y = 2x + 1 und h: y = −0,5x + c schneiden sich bei x = 4. An welcher Stelle x schneidet h die x-Achse?"
     },
-    "w": "Bei x = 4 hat g den y-Wert 2 · 4 + 1 = 9. Auch h muss dort 9 haben: −0,5 · 4 + c = 9, also c = 11. h ist y = −0,5x + 11. Auf der x-Achse ist y = 0: 0,5x = 11, also x = 22.",
+    "w": "Denkhilfe: Der Schnittpunkt liegt auf beiden Geraden, sein y-Wert gilt also für g und für h. Bei x = 4 hat g den y-Wert 2 · 4 + 1 = 9. Auch h muss dort 9 haben: −0,5 · 4 + c = 9, also c = 11. h ist y = −0,5x + 11. Auf der x-Achse ist y = 0: 0,5x = 11, also x = 22.",
     "o": {
      "wert": 22
     }
@@ -1584,9 +1709,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind berechnet den Schnittpunkt von g: y = 3x − 2 und h: y = −x + 14.\nZeile 1: Gleichsetzen: 3x − 2 = −x + 14.\nZeile 2: Das x auf eine Seite: 4x = 14 − 2 = 12.\nZeile 3: Also x = 3.\nZeile 4: In g: y = 3 · 3 − 2 = 7, also S(3 | 7).\nIn welcher Zeile steckt der erste Fehler, und wie groß ist x richtig?",
+     "text": "Ein Kind berechnet den Schnittpunkt von g: y = 3x − 2 und h: y = −x + 14. In welcher Zeile steckt der erste Fehler, und wie groß ist x richtig?",
      "schablone": "Fehler in Zeile □, richtig: x = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Gleichsetzen: 3x − 2 = −x + 14."
+       ],
+       [
+        "2",
+        "Das x auf eine Seite: 4x = 14 − 2 = 12."
+       ],
+       [
+        "3",
+        "Also x = 3."
+       ],
+       [
+        "4",
+        "In g: y = 3 · 3 − 2 = 7, also S(3 | 7)."
+       ]
+      ]
+     }
     },
     "w": "Aus 3x − 2 = −x + 14 folgt durch Addieren von x und 2: 4x = 14 + 2 = 16, also x = 4. y = 3 · 4 − 2 = 10, S(4 | 10).",
     "o": {
@@ -1706,7 +1856,7 @@
     "f": {
      "text": "Die Geraden g: y = 2x − 6 und h: y = −2x + c schneiden sich auf der x-Achse (nicht auf der y-Achse). Wie groß ist c?"
     },
-    "w": "Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.",
+    "w": "Denkhilfe: Erst den Punkt von g auf der x-Achse suchen, dann c so wählen, dass h durch diesen Punkt geht. Auf der x-Achse ist y = 0. g: 0 = 2x − 6, also x = 3. Der Schnittpunkt ist (3 | 0). Auch h muss dort 0 sein: 0 = −2 · 3 + c, also c = 6.",
     "o": {
      "wert": 6
     }
@@ -1854,9 +2004,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft, ob g: y = 5x − 1 und h: y = −0,2x + 2 senkrecht sind.\nZeile 1: m₁ = 5 und m₂ = −0,2.\nZeile 2: Die Steigungen sind verschieden, also nicht parallel.\nZeile 3: Die Summe ist 5 + (−0,2) = 4,8, nicht −1.\nZeile 4: Also sind g und h nicht senkrecht.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist m₁ · m₂?",
+     "text": "Ein Kind prüft, ob g: y = 5x − 1 und h: y = −0,2x + 2 senkrecht sind. In welcher Zeile steckt der erste Fehler, und wie groß ist m₁ · m₂?",
      "schablone": "Fehler in Zeile □, m₁ · m₂ = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "m₁ = 5 und m₂ = −0,2."
+       ],
+       [
+        "2",
+        "Verschieden, also nicht parallel."
+       ],
+       [
+        "3",
+        "Die Summe ist 5 + (−0,2) = 4,8, nicht −1."
+       ],
+       [
+        "4",
+        "Also sind g und h nicht senkrecht."
+       ]
+      ]
+     }
     },
     "w": "Für senkrechte Geraden zählt das Produkt, nicht die Summe: 5 · (−0,2) = −1. Also sind g und h senkrecht.",
     "o": {
@@ -2076,15 +2251,15 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "In der Schar y = k · x + 2 (k ist ein Parameter) geht eine Gerade durch P(3 | 11). Welchen Wert hat k, und welchen y-Wert hat diese Gerade bei x = 5?",
+     "text": "In der Schar y = (k + 1) · x + k geht eine Gerade durch P(2 | 11). Welchen Wert hat k, und welchen y-Wert hat diese Gerade bei x = 5?",
      "schablone": "k = □, y = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "P einsetzen: 11 = k · 3 + 2, also 9 = 3k und k = 3. Die Gerade ist y = 3x + 2. Bei x = 5: y = 3 · 5 + 2 = 17.",
+    "w": "Denkhilfe: k steht zweimal in der Gleichung. Erst P einsetzen und die k zusammenfassen, dann k ausrechnen. P einsetzen: 11 = (k + 1) · 2 + k, also 11 = 3k + 2 und k = 3. Die Gerade ist y = 4x + 3. Bei x = 5: y = 4 · 5 + 3 = 23.",
     "o": {
      "werte": [
       3,
-      17
+      23
      ]
     }
    },
@@ -2092,14 +2267,14 @@
    "regel": "id.funktionen.gleichung_form",
    "loesung_rechnung": [
     "(11 − 2) : 3",
-    "3 · 5 + 2"
+    "(3 + 1) · 5 + 3"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 9,
      "rechnung": "11 − 2",
-     "beschreibung": "nach dem Abziehen nicht durch 3 geteilt",
+     "beschreibung": "nach dem Abziehen der 2 nicht durch 3 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -2113,22 +2288,22 @@
     },
     {
      "luecke": 2,
-     "antwort": 15,
-     "rechnung": "3 · 5",
-     "beschreibung": "das Zahlglied 2 vergessen",
+     "antwort": 20,
+     "rechnung": "(3 + 1) · 5",
+     "beschreibung": "das Zahlglied k vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 55,
-     "rechnung": "11 · 5",
-     "beschreibung": "den y-Wert von P mit 5 malgenommen",
+     "antwort": 18,
+     "rechnung": "3 · 5 + 3",
+     "beschreibung": "(k + 1) als k gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|k aus einem Punkt, dann weiter einsetzen"
+   "idee": "umkehr|k aus einem Punkt (k kommt zweimal vor), dann weiter einsetzen"
   },
   {
    "kennung": "VT4-037",
@@ -2148,9 +2323,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind setzt k = −2 in die Schar y = 5 − k · x ein.\nZeile 1: Aus 5 − k · x wird 5 − (−2) · x.\nZeile 2: Also y = 5 − 2x.\nZeile 3: Bei x = 3 ist y = 5 − 2 · 3 = −1.\nZeile 4: Der Punkt (3 | −1) liegt auf der Geraden.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist y bei x = 3 richtig?",
+     "text": "Ein Kind setzt k = −2 in die Schar y = 5 − k · x ein. In welcher Zeile steckt der erste Fehler, und wie groß ist y bei x = 3 richtig?",
      "schablone": "Fehler in Zeile □, richtig: y = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Aus 5 − k · x wird 5 − (−2) · x."
+       ],
+       [
+        "2",
+        "Also y = 5 − 2x."
+       ],
+       [
+        "3",
+        "Bei x = 3 ist y = 5 − 2 · 3 = −1."
+       ],
+       [
+        "4",
+        "Der Punkt (3 | −1) liegt auf der Geraden."
+       ]
+      ]
+     }
     },
     "w": "5 − (−2) · x ist 5 + 2x, denn minus mal minus ergibt plus. Bei x = 3: y = 5 + 2 · 3 = 11. Zeile 1 stimmt.",
     "o": {
@@ -2428,9 +2628,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist.\nZeile 1: Waagrecht heißt: Die Steigung ist 0.\nZeile 2: Die Steigung ist k, also k = 0.\nZeile 3: Die gesuchte Gerade ist y = (2 · 0 − 8) · x + 1.\nZeile 4: Das ist die waagrechte Gerade.\nIn welcher Zeile steckt der erste Fehler, und für welches k ist die Gerade richtig waagrecht?",
+     "text": "Ein Kind sucht k, damit die Gerade y = (2k − 8) · x + 1 waagrecht ist. In welcher Zeile steckt der erste Fehler, und für welches k ist die Gerade richtig waagrecht?",
      "schablone": "Fehler in Zeile □, richtig: k = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Waagrecht heißt: Die Steigung ist 0."
+       ],
+       [
+        "2",
+        "Die Steigung ist k, also k = 0."
+       ],
+       [
+        "3",
+        "Gerade: y = (2 · 0 − 8) · x + 1."
+       ],
+       [
+        "4",
+        "Das ist die waagrechte Gerade."
+       ]
+      ]
+     }
     },
     "w": "Die Steigung ist der ganze Faktor vor x: 2k − 8. Er soll 0 sein: 2k = 8, also k = 4. Dann ist y = 0 · x + 1 = 1, waagrecht.",
     "o": {
@@ -2645,59 +2870,61 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Alle Geraden y = m · (x − 2) + 5 gehen durch einen gemeinsamen Punkt. Eine davon geht auch durch Q(6 | 13). Wie groß ist m bei ihr, und welchen y-Wert hat sie bei x = 0?",
-     "schablone": "m = □, y = □",
+     "text": "Die Geraden g: y = 2x + 1 und h: y = −x + 7 gehören zu einem Büschel, dessen Geraden alle durch denselben Punkt Z gehen. Eine dritte Gerade des Büschels hat die Steigung 4. Wo liegt Z, und welchen y-Wert hat die dritte Gerade bei x = 0?",
+     "schablone": "Z(□ | □), y = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Q einsetzen: 13 = m · (6 − 2) + 5, also 8 = 4m und m = 2. Die Gerade ist y = 2 · (x − 2) + 5. Bei x = 0: y = 2 · (−2) + 5 = 1.",
+    "w": "Denkhilfe: Alle Geraden des Büschels gehen durch Z. Z liegt also auf g und auf h. Gleichsetzen: 2x + 1 = −x + 7, also 3x = 6 und x = 2. y = 2 · 2 + 1 = 5, also Z(2 | 5). Die dritte Gerade geht durch Z mit m = 4: y = 4 · (x − 2) + 5. Bei x = 0: y = −8 + 5 = −3.",
     "o": {
      "werte": [
       2,
-      1
+      5,
+      -3
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.gleichung_form",
    "loesung_rechnung": [
-    "(13 − 5) : (6 − 2)",
-    "2 · (0 − 2) + 5"
+    "(7 − 1) : (2 + 1)",
+    "2 · 2 + 1",
+    "5 − 4 · 2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 1,
-     "rechnung": "(13 − 5) : (6 + 2)",
-     "beschreibung": "die Klammer mit + gerechnet",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
-     "antwort": 8,
-     "rechnung": "13 − 5",
-     "beschreibung": "nicht durch 6 − 2 geteilt",
+     "antwort": 6,
+     "rechnung": "7 − 1",
+     "beschreibung": "beim Gleichsetzen nicht durch 3 geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
+     "antwort": 7,
+     "rechnung": "2 · 3 + 1",
+     "beschreibung": "mit x = 3 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 13,
+     "rechnung": "5 + 4 · 2",
+     "beschreibung": "von Z aus nach rechts statt nach links zu x = 0 gegangen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
      "antwort": 5,
      "rechnung": "5",
-     "beschreibung": "den Wert 5 des gemeinsamen Punkts als y-Wert bei x = 0 genommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 9,
-     "rechnung": "2 · (0 + 2) + 5",
-     "beschreibung": "die Klammer mit + gerechnet",
+     "beschreibung": "den y-Wert von Z als y-Wert bei x = 0 genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|m aus Q, dann y bei x = 0"
+   "idee": "umkehr|gemeinsamen Punkt aus zwei Geraden bestimmen, dritte Gerade durch Z"
   },
   {
    "kennung": "VT4-047",
@@ -2717,9 +2944,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind sucht den gemeinsamen Punkt Z des Büschels y = m · (x + 4) − 1.\nZeile 1: Der Parameter m soll keinen Einfluss haben.\nZeile 2: Das klappt, wenn die Klammer (x + 4) den Wert 0 hat.\nZeile 3: Also ist x = 4.\nZeile 4: Dann ist y = −1, also Z(4 | −1).\nIn welcher Zeile steckt der erste Fehler, und wie heißt Z richtig?",
+     "text": "Ein Kind sucht den gemeinsamen Punkt Z des Büschels y = m · (x + 4) − 1. In welcher Zeile steckt der erste Fehler, und wie heißt Z richtig?",
      "schablone": "Fehler in Zeile □, richtig: Z(□ | □)",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "m soll keinen Einfluss haben."
+       ],
+       [
+        "2",
+        "Dazu muss (x + 4) gleich 0 sein."
+       ],
+       [
+        "3",
+        "Also ist x = 4."
+       ],
+       [
+        "4",
+        "Dann ist y = −1, also Z(4 | −1)."
+       ]
+      ]
+     }
     },
     "w": "x + 4 = 0 heißt x = −4. Dort ist die Klammer 0, y = −1. Also Z(−4 | −1).",
     "o": {
@@ -3017,9 +3269,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Funktion V(x) = 80 − 4x gibt an, wie viele Liter nach x Minuten in einem Tank sind.\nZeile 1: t = 80: Am Anfang sind 80 Liter im Tank.\nZeile 2: m = 4: In jeder Minute kommen 4 Liter dazu.\nZeile 3: Nach 5 Minuten sind 80 + 4 · 5 = 100 Liter im Tank.\nZeile 4: Der Tank wird also voller.\nIn welcher Zeile steckt der erste Fehler, und wie viele Liter sind nach 5 Minuten richtig im Tank?",
+     "text": "Die Funktion V(x) = 80 − 4x gibt die Liter im Tank nach x Minuten an. In welcher Zeile steckt der erste Fehler, und wie viele Liter sind es nach 5 Minuten richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Liter",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "t = 80: Am Anfang sind 80 Liter im Tank."
+       ],
+       [
+        "2",
+        "m = 4: In jeder Minute kommen 4 Liter dazu."
+       ],
+       [
+        "3",
+        "Nach 5 Minuten: 80 + 4 · 5 = 100."
+       ],
+       [
+        "4",
+        "Der Tank wird also voller."
+       ]
+      ]
+     }
     },
     "w": "Zeile 1 stimmt. In Zeile 2 steht m = −4, nicht 4: Es fließen 4 Liter je Minute ab. Nach 5 Minuten: 80 − 4 · 5 = 60 Liter.",
     "o": {

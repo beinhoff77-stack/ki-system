@@ -1,14 +1,14 @@
 # Abgabe vtest-4 (VT4) zur Gegenprüfung
 
-Zweig `schreiber-vtest-4-k8`, nichts eingespielt, vtest-3 und App-Code unverändert. Stand: Runde 3 (nach dem zweiten Blindlauf). Aufruf der Werkzeuge siehe `README.md`; alle vier grün (bauen, gegenrechnung 80 Aufgaben 0 Abweichungen, `tools/vtest_pruefen.py --runde 4`, `pruefen-aufgabentexte.py vtest-4` 0 auffällig).
+Zweig `schreiber-vtest-4-k8`, nichts eingespielt, vtest-3 und App-Code unverändert. Stand: Runde 4 (nach Werkstatt-Urteil 1368). Aufruf der Werkzeuge siehe `README.md`; alle vier grün (bauen, gegenrechnung 80 Aufgaben 0 Abweichungen, `tools/vtest_pruefen.py --runde 4`, `pruefen-aufgabentexte.py vtest-4` 0 auffällig).
 
 ## Je Thema
 
 | Thema | Aufgaben | Kennungen | md5 der Datei | Lehrplan |
 |---|---|---|---|---|
-| funktionen.linear | 55 (11 Etappen) | VT4-001 bis 055 | 838c24eeed78d1c661500aab462902ad | M8 2 |
-| terme.umformen_teil2 | 10 (2 Etappen) | VT4-056 bis 065 | 65e750d5f246032d913df6f29f7f1a32 | M7 1 |
-| stochastik.grundbegriffe | 15 (3 Etappen) | VT4-066 bis 080 | 9c9fe47deed952bc91e466b7965778da | M8 5 |
+| funktionen.linear | 55 (11 Etappen) | VT4-001 bis 055 | cf29f28964c619c6bb91136856c09ec6 | M8 2 |
+| terme.umformen_teil2 | 10 (2 Etappen) | VT4-056 bis 065 | 39a0ca8f3097df9eadfaefb96a9cabba | M7 1 |
+| stochastik.grundbegriffe | 15 (3 Etappen) | VT4-066 bis 080 | 7469afe93157b2f44a172ac8071fbdb7 | M8 5 |
 
 Je Etappe 1 Test (Stufe 3), 2 Korrektur, 2 Sicherung (eine Stufe 2, eine Stufe 3). Die Datei steht unter `inhalte/mathe-profi/vtest-4/<thema>.json`.
 
@@ -43,7 +43,8 @@ Der Blindleser bekommt die Lernkarten in Lernreihenfolge und je Aufgabe nur Text
 |---|---|---|---|---|---|---|
 | 1 (alle 80) | 80 | 80 | 10 (4 linear, 3 umformen, 3 stochastik) | 11 | 34 | 28 / 48 / 4 (Angabe des Lesers) |
 | 2 (26 geänderte) | 26 | 26 | 0 | 8 | 16 | 9 / 16 / 1 |
-| 3 (13 geänderte plus VT4-009 wegen neuer Bildbeschreibung) | steht aus | steht aus | steht aus | steht aus | steht aus | steht aus |
+| 3 (13 geänderte plus VT4-009 wegen neuer Bildbeschreibung) | 14 | 14 | 0 | 7 | 9 | 6 / 7 / 1 |
+| 4 (27 geänderte, Paket 4) | steht aus | steht aus | steht aus | steht aus | steht aus | steht aus |
 
 Lauf 2: Wörter wie Vorzeichen, ganze Zahl, gerade Zahl und das Rechnen mit negativen Zahlen gelten nach Rückmeldung der Koordination für Klasse 8 als Vorwissen (kein Handlungsbedarf).
 
@@ -78,27 +79,27 @@ Schwierigkeit = Einschätzung des Blindlesers im Feld „unsicher“ (L1 = Lauf 
 | Test | Leser Test (L1 / L2) | Leser übrige vier (jeweils neueste Einstufung) | Schritte Test / übrige | Urteil |
 |---|---|---|---|---|
 | VT4-001 ablesen | leicht / mittel | 002 mittel; 003, 004, 005 leicht | 3 / 2, 2, 2, 2 | klar (mehr Schritte, 002 gleich eingestuft) |
-| VT4-006 graph_ablesen | mittel / neu | 007 leicht; 008 neu; 009 leicht; 010 mittel | 3 / 2, 2, 2, 2 | neu (Bild; Zielpunkt außerhalb des Ausschnitts) |
-| VT4-011 zwei_punkte | mittel / leicht | 012 mittel; 013, 014, 015 leicht | 3 / 2, 2, 2, 2 | neu (war leichter eingestuft als 012) |
+| VT4-006 graph_ablesen | mittel / mittel (Lauf 3) | 007 leicht; 008 leicht (Lauf 3); 009 leicht; 010 mittel | 3 / 2, 2, 2, 2 | gleichauf mit 010 in der Einstufung, mehr Schritte |
+| VT4-011 zwei_punkte | mittel / leicht; Lauf 3 mittel | 012 mittel; 013, 014, 015 leicht | 3 / 2, 2, 2, 2 | klar nach Schritten |
 | VT4-016 proportional | mittel / mittel | 017 mittel; 018, 019 leicht; 020 mittel | 3 / 3, 2, 2, 2 | neu, aber gleichauf mit 017 in den Schritten |
 | VT4-021 aufstellen | mittel / – | 022 mittel; 023 leicht; 024 mittel; 025 mittel | 3 / 2, 2, 2, 2 | klar nur nach Schritten (vier gleich eingestuft) |
 | VT4-026 schnittpunkte | mittel / – | 027 mittel; 028 leicht; 029 mittel; 030 mittel | 3 / 2, 1, 2, 2 | klar nur nach Schritten |
 | VT4-031 lage | mittel / – | 032, 033, 034 leicht; 035 mittel | 3 / 2, 1, 1, 3 | gleichauf mit 035 |
-| VT4-036 einsetzen | mittel / – | 037 schwer (Vorzeichenregel, gilt als Vorwissen); 038 leicht; 039 mittel; 040 mittel | 2 / 2, 1, 2, 2 | gleichauf (Gegenprüfung entscheidet über Umschreiben) |
-| VT4-041 wirkung | mittel / leicht | 042 mittel; 043 leicht; 044 mittel; 045 mittel | neu 4 / 2, 1, 2, 3 | neu (war leichter eingestuft; die jetzige Fassung ist noch nicht gelesen) |
-| VT4-046 bueschel | mittel / – | 047 mittel; 048 mittel; 049 leicht; 050 mittel | 2 / 2, 1, 1, 2 | gleichauf |
+| VT4-036 einsetzen | mittel / – | 037 schwer (Vorzeichenregel, gilt als Vorwissen); 038 leicht; 039 mittel; 040 mittel | neu 3 / 2, 1, 2, 2 | neu in Runde 4 (k steht zweimal; anderer Rechenweg als 039) |
+| VT4-041 wirkung | mittel / leicht; Lauf 3 schwer | 042 mittel; 043 leicht; 044 mittel; 045 mittel | 4 / 2, 1, 2, 3 | klar |
+| VT4-046 bueschel | mittel / – | 047 mittel; 048 mittel; 049 leicht; 050 mittel | neu 3 / 2, 1, 1, 2 | neu in Runde 4 (ohne Kenntnis des Büschelpunkts nicht lösbar) |
 | VT4-051 deuten | mittel / – | 052, 053 leicht; 054 mittel; 055 mittel | 3 / 2, 1, 3, 2 | gleichauf mit 054 |
 | VT4-056 summe_mal_summe | schwer / mittel | 057 mittel; 058 leicht; 059 mittel; 060 mittel | 3 / 2, 1, 3, 2 | gleichauf mit 059 |
 | VT4-061 gleichungen_binomisch | schwer / mittel | 062 mittel; 063 mittel; 064 mittel; 065 mittel | 4 / 3, 2, 3, 3 | klar nach Schritten (alle mittel) |
 | VT4-066 begriffe | leicht / mittel (Text in Runde 3 geschlossen) | 067 neu; 068, 069 leicht; 070 mittel | 3 / 2, 1, 1, 2 | klar (mehr Schritte); 070 gleich eingestuft |
 | VT4-071 rel_haeufigkeit | mittel / – | 072, 073 leicht; 074 leicht (L2); 075 leicht | 3 / 2, 1, 2, 1 | klar |
-| VT4-076 darstellen | mittel / mittel | 077 mittel; 078 leicht; 079 mittel; 080 leicht | neu 3 / 2, 1, 3, 2 | neu, aber gleichauf mit 079 in den Schritten |
+| VT4-076 darstellen | mittel / mittel; Lauf 3 leicht (Fassung „genau eines“) | 077 mittel; 078 leicht; 079 mittel; 080 leicht | neu 3 / 2, 1, 3, 2 | neu in Runde 4 (Tafel mit gegebenem Feld „weder noch“, Frage „Roller, aber kein Fahrrad“) |
 
 Bei VT4-041, 016 und 076 liegt die neue Fassung erst im Paket 3; die Einstufung des Blindlesers dazu steht aus. Die Spalte „Leser übrige vier“ ist aus `blind/antworten-*.json` und `blind/antworten2-*.json` gelesen.
 
 ## Offene Zweifel
 
-1. Tests gleichauf (siehe Tabelle): 016, 031, 036, 046, 051, 056, 076. Der Leser unterscheidet nur leicht, mittel und schwer; bei gleicher Einstufung und gleicher Schrittzahl habe ich nicht getauscht.
+1. 036, 046 und 076 sind in Runde 4 neu geschrieben; 016, 031, 051 und 056 bleiben unverändert (Einzelheiten zu 1368 siehe Werkstatt).
 2. VT4-066 (Test) liegt in den Schritten (3) nur knapp über 070 (2); beide sind im Lauf 2 „mittel“.
 3. VT4-002: Der Leser erwog „Betrag 2, also kein Fehler“. Das widerspricht der Frage nach dem Fehler; unverändert.
 4. VT4-006, 007, 012, 048, 051, 071: Zweite Lesarten sind dort die beabsichtigten Fehlbilder (gekippte Stufe, Zeile 3 als erster Fehler, „unendlich viele“, vertauschte Koordinaten, Mittelwert der Anteile) und bleiben.
@@ -107,3 +108,19 @@ Bei VT4-041, 016 und 076 liegt die neue Fassung erst im Paket 3; die Einstufung 
 7. VT4-022 und 025: unverändert („gleichmäßig“ steht in 025 im Text).
 8. Die Bilder in VT4-006, 008 und 009 sind nur über die Textbeschreibung blind geprüft; ein Blick auf die gezeichneten Bilder in der App steht aus.
 9. Die Bestandsprüfung `tools/vtest_pruefen.py` (V13, V15) lief grün; Hinweis: `vtest-1/auswahl.json` trägt die Runde „4“ und drei Ergänzungs-Einträge (nicht eingespielt).
+
+## Runde 4: Werkstatt-Urteil 1368, je Punkt erledigt wie
+
+Die Einzelheiten des Urteils stehen in der Werkstatt unter 1368 und sind hier nicht wiedergegeben; unten steht je Thema, was geändert wurde.
+
+- **terme.umformen_teil2:** 056 und 061 bleiben. Zusätzlich Denkhilfe im Lösungsweg („Welche Faktorpaare hat 12? Nur bei einem Paar ist die Summe 7.“ bei 056; „Erst beide Quadrate ausmultiplizieren; die x²-Glieder heben sich auf.“ bei 061).
+- **VT4-006:** Text ergänzt: „jedes Mal bis zum nächsten Gitterpunkt der Geraden“. Damit ist (4 | 6) nicht mehr als Stufe lesbar. Denkhilfe im Lösungsweg.
+- **VT4-036:** neu. Schar y = (k + 1) · x + k durch P(2 | 11); k steht zweimal in der Gleichung und muss zusammengefasst werden (k = 3), dann y bei x = 5 (23). In 039 steht k nur im Faktor.
+- **VT4-046:** neu. g: y = 2x + 1 und h: y = −x + 7 gehören zu einem Büschel; gesucht sind der gemeinsame Punkt Z (2 | 5) und der y-Wert bei x = 0 einer dritten Geraden mit m = 4 (−3). Die Aufgabe setzt voraus, dass alle Geraden des Büschels durch Z gehen.
+- **VT4-076:** neu. 30 Kinder, 17 Fahrrad, 15 Roller, 6 weder noch; gefragt: Roller, aber kein Fahrrad (7). Das Feld „weder noch“ ist gegeben, die anderen folgen aus den Summen (drei Schritte, rückwärts), 079 braucht nur Differenzen.
+- **VT4-071:** „Gib sie als Dezimalzahl an.“ im Text (die Bewertung nimmt 0,15, aber nicht 15 % oder 3/20).
+- **VT4-066:** keine Änderung.
+- **Denkhilfen bei Rückwärts- und Umkehraufgaben (im Lösungsweg `w`):** VT4-006, 011, 023, 026, 029, 036, 046, 056, 061.
+- **Gliederung der Fehlerzeilen-Aufgaben** (VT4-002, 007, 012, 017, 022, 027, 032, 037, 042, 047, 052, 057, 062, 067, 072, 077): Die Zeilen stehen jetzt in einer Tabelle in `f.grafik` (`typ: "tabelle"`, `kopf: ["Zeile", "Das Kind schreibt"]`, `zeilen: [["1", "…"], …]`), genau wie der Bestand es schon tut (zum Beispiel `inhalte/mathe-profi/aufgaben-auftrag1.json`, dort mit erster Spalte „Zeile 1“). `lernen.js` zeichnet diese Tabelle heute (`lernAufgabe` ruft für `f.grafik` mit Typ ungleich Zahlenstrahl `lernBild` auf, und dort `lernTafelRoll(lernTabelle(b))`). Der Fragetext besteht nur noch aus Einleitung und Frage (höchstens etwa 130 Zeichen bis auf 067 und die Aufgaben mit langer Frage), die Zeilen sind auf höchstens etwa 55 Zeichen gekürzt. Damit hängt die Freigabe nicht von App 0.99.5 ab. `kern.py` (`_zeilen_gliedern`) erzeugt die Tabelle beim Bauen aus den „Zeile n:“-Zeilen der Quelltexte. `tools/vtest_pruefen.py` liest für V8 die Zeilen jetzt auch aus einer Tabelle in `f.grafik` (neue Funktion `zeilen_text`); für die Blindleser gibt `blind_pakete.py` die Tabelle als „Zeile n: …“ aus.
+- **Abschlussprotokolle der Blindläufe:** `blind/antworten3-*.json` und `blind/auswertung3-*.txt` sind eingecheckt (14 von 14 wie Soll).
+- **Blindpaket 4:** `blind/paket4-<thema>.md`, 27 geänderte Aufgaben (18 funktionen.linear, 4 terme.umformen_teil2, 5 stochastik.grundbegriffe).

@@ -6,17 +6,17 @@
   "text": "Runde 3: „Mindestens einer der beiden Würfe zeigt eine Sechs“ und der Hinweis, dass (6 | 6) dazugehört."
  },
  "VT4-071": {
-  "text": "Test: gemeinsame relative Häufigkeit; Mittelwert der Anteile ist die Falle."
+  "text": "Runde 4: „Gib sie als Dezimalzahl an“ (die Bewertung nimmt 0,15, aber nicht 15 % oder 3/20)."
  },
  "VT4-076": {
-  "text": "Runde 3 neu (Test): „genau eines von beiden“ mit Vierfeldertafel (18, 17, beides 12, Klasse 30); Fehlbilder mindestens eines und weder noch."
+  "text": "Runde 4 neu (Test): Fahrrad 17, Roller 15, weder noch 6, gefragt „Roller, aber kein Fahrrad“ (Tafel mit gegebenem Feld „weder noch“, drei Schritte); schwerer als VT4-079."
  },
  "VT4-080": {
   "text": "„Baumdiagramm“ steht in der Karte darstellen; Wege Z2, Z4, Z6 erklärt der Lösungsweg."
  },
  "_schluss": "Laplace-Karten (laplace, laplace_pruefen, gegenereignis, grosse_zahlen) gehören zur Einheit stochastik.grundbegriffe_teil2 und sind hier nicht bearbeitet (nur die drei Etappen des Auftrags). Punkt 17: keine Schema-Aufgabe gekennzeichnet; VT4-072 (relative Häufigkeit aus zwei Zahlen) kommt dem Schema am nächsten.",
  "VT4-067": {
-  "text": "Runde 3 neu: Glücksrad und Münze, Paare entstehen durch mal; ohne Baum und ohne den Fehler der Karte 1 (WZ und ZW)."
+  "text": "Runde 3 neu: Glücksrad und Münze, Paare entstehen durch mal; ohne Baum und ohne den Fehler der Karte 1 (WZ und ZW). Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
  },
  "VT4-068": {
   "text": "Runde 3: E₁ und E₂ im Text benannt („Das Ereignis E₁ heißt …“)."
@@ -29,5 +29,11 @@
  },
  "VT4-079": {
   "text": "Nach Blindlauf neu: eine Frage (Jungen ohne Fußball)."
+ },
+ "VT4-072": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-077": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
  }
 }

@@ -11,3 +11,6 @@ Grafik: `f.grafik` (typ koordinaten, wie bei den Übungen) ist im Format erlaubt
 
 ## Runde 3 (nach dem zweiten Blindlauf)
 Zweiter Blindlauf: 26 von 26 wie Soll. 13 Aufgaben geändert (Paket `blind/paket3-<thema>.md`): VT4-006, 008, 011, 016, 024, 029, 041 (funktionen.linear), VT4-066, 067, 068, 070, 074, 076 (stochastik.grundbegriffe); VT4-009 steht nur wegen der neuen Bildbeschreibung im Paket. Grafik jetzt in VT4-006, 008, 009. Übersicht für die Gegenprüfung: `abgabe.md`.
+
+## Runde 4 (nach Werkstatt-Urteil 1368)
+27 Aufgaben geändert (Paket `blind/paket4-<thema>.md`): Fehlerzeilen als Tabelle in `f.grafik`, neue Tests VT4-036, 046, 076, Text und Denkhilfen bei 006, 011, 023, 026, 029, 056, 061, 071. Einzelheiten in `abgabe.md`.

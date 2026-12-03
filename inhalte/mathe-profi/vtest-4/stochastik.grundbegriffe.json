@@ -80,9 +80,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z).\nZeile 1: Das Rad hat 3 Ergebnisse, die Münze hat 2.\nZeile 2: Der Ergebnisraum Ω hat zusammen 3 + 2 = 5 Ergebnisse.\nZeile 3: E heißt „Zahl und ein Feld größer als 1“, also E = {(2 | Z), (3 | Z)}.\nZeile 4: E hat 2 Ergebnisse.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
+     "text": "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z). In welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Das Rad hat 3 Ergebnisse, die Münze hat 2."
+       ],
+       [
+        "2",
+        "Ω hat zusammen 3 + 2 = 5 Ergebnisse."
+       ],
+       [
+        "3",
+        "E = „Zahl, Feld über 1“ = {(2 | Z), (3 | Z)}."
+       ],
+       [
+        "4",
+        "E hat 2 Ergebnisse."
+       ]
+      ]
+     }
     },
     "w": "Jedes der 3 Felder kann mit W oder mit Z zusammen vorkommen: (1 | W), (1 | Z), (2 | W), (2 | Z), (3 | W), (3 | Z). Das sind 3 · 2 = 6 Ergebnisse, nicht 3 + 2. Zeile 1 stimmt; Zeile 3 und 4 stimmen auch.",
     "o": {
@@ -302,7 +327,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Lena würfelt 50-mal und bekommt 12 Sechsen. Danach würfelt sie noch 150-mal und bekommt 18 Sechsen. Wie groß ist die relative Häufigkeit der Sechs bei allen Würfen zusammen?"
+     "text": "Lena würfelt 50-mal und bekommt 12 Sechsen. Danach würfelt sie noch 150-mal und bekommt 18 Sechsen. Wie groß ist die relative Häufigkeit der Sechs bei allen Würfen zusammen? Gib sie als Dezimalzahl an."
     },
     "w": "Alle Sechsen: 12 + 18 = 30. Alle Würfe: 50 + 150 = 200. Relative Häufigkeit = 30 : 200 = 0,15.",
     "o": {
@@ -348,9 +373,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "In einer Klasse mit 20 Kindern fahren 5 mit dem Rad zur Schule.\nZeile 1: 5 ist die absolute Häufigkeit.\nZeile 2: Die relative Häufigkeit ist 20 : 5 = 4.\nZeile 3: Das ist mehr als 1, also fahren alle mit dem Rad.\nZeile 4: Die relative Häufigkeit ist 400 %.\nIn welcher Zeile steckt der erste Fehler, und wie viel Prozent sind es richtig?",
+     "text": "In einer Klasse mit 20 Kindern fahren 5 mit dem Rad zur Schule. In welcher Zeile steckt der erste Fehler, und wie viel Prozent sind es richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ %",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "5 ist die absolute Häufigkeit."
+       ],
+       [
+        "2",
+        "Die relative Häufigkeit ist 20 : 5 = 4."
+       ],
+       [
+        "3",
+        "4 ist mehr als 1, also fahren alle."
+       ],
+       [
+        "4",
+        "Die relative Häufigkeit ist 400 %."
+       ]
+      ]
+     }
     },
     "w": "Die relative Häufigkeit ist absolute Häufigkeit : Anzahl der Versuche, also 5 : 20 = 0,25 = 25 %. In Zeile 2 sind die Zahlen vertauscht.",
     "o": {
@@ -570,33 +620,33 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In einer Klasse mit 30 Kindern haben 18 ein Fahrrad und 17 einen Roller. 12 Kinder haben beides. Wie viele Kinder haben genau eines der beiden, also entweder nur ein Fahrrad oder nur einen Roller?"
+     "text": "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben einen Roller, aber kein Fahrrad?"
     },
-    "w": "Vierfeldertafel: nur Fahrrad 18 − 12 = 6, nur Roller 17 − 12 = 5. Genau eines von beiden: 6 + 5 = 11. Probe: 11 Kinder mit genau einem, 12 mit beidem und 7 mit keinem ergeben 30.",
+    "w": "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben, die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Davon haben 17 ein Fahrrad, die übrigen 24 − 17 = 7 haben nur einen Roller. Probe: beides 17 + 15 − 24 = 8, nur Roller 15 − 8 = 7.",
     "o": {
-     "wert": 11
+     "wert": 7
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "(18 − 12) + (17 − 12)",
+   "loesung_rechnung": "(30 − 6) − 17",
    "fehlbilder": [
     {
-     "antwort": 23,
-     "rechnung": "18 + 17 − 12",
-     "beschreibung": "alle gezählt, die mindestens eines haben, auch die mit beidem",
+     "antwort": 13,
+     "rechnung": "30 − 17",
+     "beschreibung": "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 7,
-     "rechnung": "30 − (18 + 17 − 12)",
-     "beschreibung": "die Kinder ohne beides gezählt",
+     "antwort": 8,
+     "rechnung": "17 + 15 − (30 − 6)",
+     "beschreibung": "die Kinder mit beidem berechnet und nicht weitergerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Vierfeldertafel selbst aufstellen, genau eines von beiden"
+   "idee": "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“ ergänzen"
   },
   {
    "kennung": "VT4-077",
@@ -616,9 +666,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Jeder Weg teilt sich beim zweiten Wurf in zwei, also 2 · 2 = 4.\nZeile 3: Beim dritten Wurf kommen wieder 2 Wege dazu: 4 + 2 = 6.\nZeile 4: Es gibt 6 Ergebnisse.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse sind es richtig?",
+     "text": "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe. In welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse sind es richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Beim ersten Wurf gibt es 2 Wege."
+       ],
+       [
+        "2",
+        "Zweiter Wurf: 2 · 2 = 4 Wege."
+       ],
+       [
+        "3",
+        "Dritter Wurf: 4 + 2 = 6 Wege."
+       ],
+       [
+        "4",
+        "Es gibt 6 Ergebnisse."
+       ]
+      ]
+     }
     },
     "w": "In Zeile 3 teilt sich jeder der 4 Wege wieder in 2: 4 · 2 = 8. Die 8 Ergebnisse: WWW, WWZ, WZW, WZZ, ZWW, ZWZ, ZZW, ZZZ.",
     "o": {

@@ -12,7 +12,7 @@ B.luecken("summe_mal_summe", "test", 3, "umkehr", None,
           "a = □, b = □", [3, 4], ["7 − 4", "12 : 3"],
           [(1, 2, "12 : 6", "nur das Zahlglied beachtet: 2 · 6 = 12, aber 2 + 6 ist nicht 7"), (2, 6, "12 : 2", "nur das Zahlglied beachtet: 2 · 6 = 12"),
            (1, 1, "12 : 12", "a = 1 und b = 12: das Produkt stimmt, die Summe 13 nicht")],
-          "Ausmultipliziert: (x + a)(x + b) = x² + ax + bx + ab = x² + (a + b)x + ab. Also a + b = 7 und a · b = 12. Die Zahlen sind 3 und 4: 3 + 4 = 7 und 3 · 4 = 12.")["idee"] = "umkehr|Faktoren aus dem ausmultiplizierten Term finden"
+          "Denkhilfe: Welche Faktorpaare hat 12? Nur bei einem Paar ist die Summe 7. Ausmultipliziert: (x + a)(x + b) = x² + ax + bx + ab = x² + (a + b)x + ab. Also a + b = 7 und a · b = 12. Die Zahlen sind 3 und 4: 3 + 4 = 7 und 3 · 4 = 12.")["idee"] = "umkehr|Faktoren aus dem ausmultiplizierten Term finden"
 B.luecken("summe_mal_summe", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind multipliziert (x + 5)(x − 2) aus.\nZeile 1: x · x = x² und x · (−2) = −2x.\nZeile 2: 5 · x = 5x und 5 · (−2) = 10.\nZeile 3: x² − 2x + 5x + 10.\nZeile 4: Zusammengefasst: x² + 3x + 10.\n" + ZF + "wie heißt die Zahl ohne x richtig?",
           "Fehler in Zeile □, richtig: Zahl ohne x □", [2, -10], ["2", "5 · (−2)"],
@@ -40,7 +40,7 @@ B.auswahl("gleichungen_binomisch", "test", 3, "rueckwaerts", None,
           "Für welche Zahl x gilt (x + 5)² − (x − 1)² = 48?",
           ["x = 2", "x = 3", "x = 12/5", "x = 4"], 0,
           {1: "(x − 1)² als x² + 2x + 1 gerechnet", 2: "bei (x − 1)² das Mittelglied vergessen", 3: "nur 12x = 48 gelöst und die Zahlen 24 vergessen"},
-          "(x + 5)² = x² + 10x + 25 und (x − 1)² = x² − 2x + 1. Die Differenz ist 12x + 24. Aus 12x + 24 = 48 folgt x = 2. Probe: 49 − 1 = 48.")["idee"] = "rueckwaerts|zwei Quadrate, x² fällt weg"
+          "Denkhilfe: Erst beide Quadrate ausmultiplizieren; die x²-Glieder heben sich auf. (x + 5)² = x² + 10x + 25 und (x − 1)² = x² − 2x + 1. Die Differenz ist 12x + 24. Aus 12x + 24 = 48 folgt x = 2. Probe: 49 − 1 = 48.")["idee"] = "rueckwaerts|zwei Quadrate, x² fällt weg"
 B.luecken("gleichungen_binomisch", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind löst (x + 2)² = x² + 20.\nZeile 1: Links ausmultiplizieren: (x + 2)² = x² + 4.\nZeile 2: Also x² + 4 = x² + 20.\nZeile 3: x² abziehen: 4 = 20.\nZeile 4: Das stimmt nicht, also gibt es keine Lösung.\n" + ZF + "wie groß ist x richtig?",
           "Fehler in Zeile □, richtig: x = □", [1, 4], ["1", "(20 − 4) : 4"],

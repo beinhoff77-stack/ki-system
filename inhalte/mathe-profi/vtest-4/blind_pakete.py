@@ -42,6 +42,8 @@ def karte(e, nr):
 
 def beschreibe(g):
     """Text-Fassung einer beiliegenden Grafik (der Blindleser sieht kein Bild)."""
+    if g.get("typ") == "tabelle":
+        return "[Tabelle unter dem Text, " + " | ".join(g.get("kopf") or []) + "]\n" + "\n".join(f"Zeile {r[0]}: " + " ".join(r[1:]) for r in g["zeilen"])
     t = f"[Bild: Koordinatensystem, x von {g['x'][0]} bis {g['x'][1]}, y von {g['y'][0]} bis {g['y'][1]}."
     for gr in g.get("graphen", []):
         from fractions import Fraction as Fr

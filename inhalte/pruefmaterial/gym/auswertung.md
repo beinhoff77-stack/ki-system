@@ -3,13 +3,15 @@
 Stand 2026-11-22, 3. Runde (Kl. 8 um Kl.-8-Stoff erweitert). Grundlage: `katalog.json`, Zahlen per `_bau.py` gezählt. Kennzeichnung: **[G]** gesichert (aus der Quelle), **[A]** Annahme/eigene Einschätzung, **[O]** offen.
 
 Jede Arbeit hat jetzt das Feld `kategorie`:
+> Nachtrag 03.12.2026: Die zehn Arbeiten der Mittel- und Hauptschule wurden auf Wunsch des Nutzers aus Katalog und Nachbau entfernt. Die Anteile und Verteilungen für Klasse 5 in dieser Auswertung (unter anderem Kategorie B und die Niveau-Anteile) stammen noch vom Stand davor und sind nicht neu gerechnet.
+
 **A** Gymnasium Bayern · **B** Bayern amtlich, aber Realschule/Mittelschule · **C** Bundesland unbekannt/anders oder Verlag.
 
 ## 0 Bestand und Lücken
 
 | | Ziel | gefunden | A Gym Bayern | B Bayern RS/MS amtlich | C sonst |
 |---|---|---|---|---|---|
-| Kl. 5 | 50 | **53 Arbeiten, 829 Aufgaben** | 1 | 28 | 24 |
+| Kl. 5 | 50 | **43 Arbeiten, 587 Aufgaben** | 1 | 18 | 24 |
 | Kl. 8 | 50 | **73 Arbeiten, 854 Aufgaben** | 57 | 12 | 4 |
 
 - [G] **Ziel 50 formal erreicht, aber mit Einschränkung.** Kl. 5 kommt nur mit **schulartfremden** amtlichen Tests auf 50: 18 Realschul-Jahrgangsstufentests 6 (2005–2025) und 10 Mittel-/Hauptschul-Jahrgangsstufenarbeiten 6. Sie prüfen den Kl.-5-Stoff ihrer Schulart zu Beginn Kl. 6 (21 bzw. 24 P, 45 min, ohne Taschenrechner, fast nur 1-P-Aufgaben).

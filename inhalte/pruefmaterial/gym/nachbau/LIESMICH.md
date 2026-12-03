@@ -3,7 +3,7 @@
 Stand 2026-11-22. Für jede Arbeit aus `../katalog.json` gibt es hier eine **nachgebaute Schulaufgabe** `<arbeit_id>.md` mit Lösungsblatt, dazu `nachbau.json` (maschinenlesbar).
 
 - Klasse 8: 73 Arbeiten, 854 Aufgaben (3. Runde: + 10 bayerische Schulaufgaben/Exen, + 12 Realschul-Grundwissentests Jgst. 9)
-- Klasse 5: 53 Arbeiten, 829 Aufgaben
+- Klasse 5: 43 Arbeiten, 587 Aufgaben
 
 ## Wie nachgebaut wurde
 

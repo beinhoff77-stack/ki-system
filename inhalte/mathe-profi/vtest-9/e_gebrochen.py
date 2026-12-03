@@ -80,7 +80,7 @@ B.zahl("asymptoten", "sicherung", 2, "transfer", None,
        [(3, "5 − 2", "bei g das Vorzeichen nicht gedreht: Asymptote x = 2"), (6, "2 − (−4)", "die waagrechten Asymptoten verglichen")],
        "Bei f ist die senkrechte Asymptote x = 5, bei g ist sie x = −2. Der Abstand ist 5 − (−2) = 7.")["idee"] = "vergleich|Abstand zweier Asymptoten"
 B.zahl("asymptoten", "sicherung", 3, "transfer", "anwenden",
-       "Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Ab wie vielen Kindern liegt der Preis je Kind unter 4 €?",
+       "Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Wie viele Kinder müssen mindestens mitkommen, damit jedes Kind weniger als 4 € zahlt?",
        49, "48 + 1",
        [(48, "48", "bei 48 Kindern ist der Preis genau 4 €, nicht darunter"), (12, "48 : 4", "den Zähler durch 4 geteilt"), (16, "48 : 3", "den Zähler durch 3 geteilt")],
        "Die Asymptote y = 3 wird nie erreicht. Unter 4 € heißt 48/x + 3 < 4, also 48/x < 1 und x > 48. Bei x = 48 sind es genau 4 €, ab 49 Kindern darunter: 48/49 + 3 ist etwa 3,98 €.")["idee"] = "transfer|Preis je Kind nähert sich der Asymptote"
@@ -112,10 +112,10 @@ B.zahl("achsenpunkte", "sicherung", 2, "umkehr", None,
        "Bei x = 2 muss f(2) = 0 sein: 4/(2 + 2) + c = 0, also 1 + c = 0 und c = −1.")["idee"] = "umkehr|c aus einer bekannten Nullstelle"
 B.auswahl("achsenpunkte", "sicherung", 3, "begruenden", None,
           "Warum hat f(x) = 5/(x − 1) keine Nullstelle?",
-          ["Weil ein Bruch nur 0 ist, wenn der Zähler 0 ist.", "Weil x = 1 verboten ist und dort die Nullstelle läge.",
-           "Weil der Graph die y-Achse bei −5 schneidet.", "Weil 5 : (x − 1) = 0 nur für x = 5 gelöst werden könnte."], 0,
-          {1: "die verbotene Stelle mit der Nullstelle verwechselt", 2: "y-Achsenpunkt mit Nullstelle verwechselt (und f(0) = −5 stimmt nur als Wert)", 3: "den Zähler als Lösung genommen"},
-          "Ein Bruch ist nur 0, wenn der Zähler 0 ist. Hier ist der Zähler 5. Also gibt es kein x mit f(x) = 0. Ist c = 0, gibt es keine Nullstelle.")["idee"] = "begruenden|ein Bruch mit Zähler 5 wird nie 0"
+          ["Weil c null ist: Die x-Achse ist dann die waagrechte Asymptote, und der Graph kommt ihr nur beliebig nahe.", "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
+           "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.", "Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe."], 0,
+          {1: "die verbotene Stelle mit der Nullstelle verwechselt", 2: "y-Achsenpunkt mit Nullstelle verwechselt (f(0) = −5 ist nur ein Wert)", 3: "die Zahl 5 als Lösung genommen, ohne die Probe zu machen"},
+          "Bei f(x) = 5/(x − 1) steht hinter dem Bruch nichts: c = 0. Dann ist die x-Achse (y = 0) die waagrechte Asymptote, und eine Asymptote erreicht der Graph nicht. Darum gibt es keine Nullstelle. Probe: f(5) = 5/4 und nicht 0.")["idee"] = "begruenden|c = 0: die x-Achse ist Asymptote"
 
 # ---------------- parameter ----------------
 B.luecken("parameter", "test", 3, "parameter", None,
@@ -165,7 +165,7 @@ B.auswahl("beurteilen", "korrektur", 2, "begruenden", None,
           {1: "Nenner 0 mit Wert 0 verwechselt", 2: "f(2) mit f(1) = −1 verwechselt", 3: "gemeint, der Graph berühre die Asymptote"},
           "Bei x = 2 wäre der Nenner 0, also ist 2 nicht in D. Außerdem ist 1/(x − 2) nie 0, weil der Zähler 1 ist. Der Graph berührt die Asymptote x = 2 nicht.")["idee"] = "begruenden|Nenner null heißt nicht Wert null"
 B.zahl("beurteilen", "sicherung", 2, "transfer", None,
-       "Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Ab welcher ganzen Zahl x ist f(x) kleiner als 2,5? (Es gilt x > 1.)",
+       "Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Wie lautet die kleinste ganze Zahl x > 1, für die f(x) kleiner als 2,5 ist? (Genau 2,5 zählt nicht.)",
        12, "5 : 0,5 + 2",
        [(11, "5 : 0,5 + 1", "bei x = 11 ist f genau 2,5, nicht kleiner"), (10, "5 : 0,5", "den Nenner x − 1 mit x verwechselt")],
        "f(x) < 2,5 heißt 5/(x − 1) < 0,5, also x − 1 > 10 und x > 11. Bei x = 11 ist f genau 2,5, bei x = 12 ist f = 5/11 + 2, etwa 2,45. Die kleinste ganze Zahl ist 12.")["idee"] = "zusammenhang|Annäherung an die Asymptote"

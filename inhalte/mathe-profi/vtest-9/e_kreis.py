@@ -80,10 +80,10 @@ B.luecken("exakt", "test", 3, "rueckwaerts", None,
            (2, 14, "7 · 2", "mal 2 gerechnet statt mal sich selbst"), (2, 196, "14 · 14", "den Umfang quadriert")],
           "Umfang u = 2 · π · r = 14π, also 2r = 14 und r = 7 cm. Fläche A = π · r² = π · 7² = 49π cm².")["idee"] = "rueckwaerts|vom Umfang zum Radius zur Fläche"
 B.luecken("exakt", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm exakt.\nZeile 1: Der Durchmesser ist 12 cm.\nZeile 2: Dann ist A = π · 12² = 144π cm².\nZeile 3: Der Umfang ist u = π · 12 = 12π cm.\nZeile 4: Mit π ≈ 3,14 ist A etwa 452,2 cm².\n" + ZF + "wie groß ist A richtig?",
-          "Fehler in Zeile □, richtig: A = □π cm²", [2, 36], ["2", "6 · 6"],
-          [(1, 3, "3", "Zeile 3 gewählt, obwohl dort der Umfang richtig berechnet wird"), (2, 144, "12 · 12", "den Durchmesser statt den Radius quadriert"), (2, 72, "6 · 12", "Radius und Durchmesser vermischt")],
-          "In die Fläche gehört der Radius: r = 6 cm. A = π · 6² = 36π cm². Der Umfang in Zeile 3 stimmt (π mal Durchmesser).")["idee"] = "fehler|Fehler-Detektiv: Durchmesser statt Radius in der Fläche"
+          "Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm. Das Ergebnis soll mit π angegeben werden, ohne zu runden.\nZeile 1: Der Durchmesser ist 12 cm.\nZeile 2: Der Radius ist die Hälfte davon: r = 6 cm.\nZeile 3: Dann ist A = π · 12² = 144π cm².\nZeile 4: Die Fläche ist also 144π cm².\n" + ZF + "wie groß ist A richtig?",
+          "Fehler in Zeile □, richtig: A = □π cm²", [3, 36], ["3", "6 · 6"],
+          [(1, 4, "4", "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 3"), (2, 144, "12 · 12", "den Durchmesser statt den Radius quadriert"), (2, 72, "6 · 12", "Radius und Durchmesser vermischt")],
+          "In die Fläche gehört der Radius, nicht der Durchmesser: A = π · r² = π · 6² = 36π cm². Zeile 1 und 2 stimmen, in Zeile 3 steht 12² statt 6².")["idee"] = "fehler|Fehler-Detektiv: Durchmesser statt Radius in der Fläche"
 B.auswahl("exakt", "korrektur", 2, "darstellung", None,
           "Ein Kreis hat den Radius 6 cm. Welche Angabe ist sein Umfang, exakt angegeben?",
           ["12π cm", "37,7 cm", "6π cm", "36π cm"], 0,
@@ -101,20 +101,21 @@ B.zahl("exakt", "sicherung", 3, "umkehr", None,
        "Eine Runde ist der Umfang: u = 2 · π · 4 = 8π m. Es sind 120π : 8π = 15 Runden.")["idee"] = "umkehr|vom Weg zur Zahl der Runden"
 
 # ---------------- verstehen ----------------
-B.zahl("verstehen", "test", 3, "parameter", None,
-       "Der Umfang eines Kreises wird um 50 % größer. Um wie viel Prozent wächst sein Flächeninhalt?",
-       125, "(1,5 · 1,5 − 1) · 100",
-       [(50, "50", "den Zuwachs des Umfangs übernommen"), (225, "1,5 · 1,5 · 100", "den neuen Anteil statt den Zuwachs angegeben"), (75, "1,5 · 50", "den Faktor 1,5 mit dem Zuwachs 50 malgenommen")],
-       "Umfang 1,5-fach heißt: Der Radius ist 1,5-fach. Die Fläche wächst mit r², also auf das 1,5 · 1,5 = 2,25-Fache. Das sind 225 % der alten Fläche, der Zuwachs ist 125 %.", einheit="%")["idee"] = "parameter|Umfang um die Hälfte größer: Fläche in Prozent"
+B.luecken("verstehen", "test", 3, "parameter", None,
+          "Der Umfang eines Kreises wird um 50 % größer. Die alte Kreisfläche war 400 cm². Wie groß ist die neue Fläche, und um wie viel Prozent ist sie gewachsen?",
+          "neue Fläche: □ cm², Zuwachs: □ %", [900, 125], ["400 · 1,5 · 1,5", "(900 − 400) : 400 · 100"],
+          [(1, 600, "400 · 1,5", "nur mit dem Faktor 1,5 gerechnet, nicht mit 1,5 · 1,5"), (1, 200, "400 · 0,5", "nur den Zuwachs des Umfangs auf die Fläche übertragen"),
+           (2, 50, "50", "den Zuwachs des Umfangs übernommen"), (2, 225, "900 : 400 · 100", "den neuen Anteil statt den Zuwachs angegeben")],
+          "Umfang 1,5-fach heißt: Der Radius ist 1,5-fach. Die Fläche wächst mit r², also auf das 1,5 · 1,5 = 2,25-Fache: 400 · 2,25 = 900 cm². Der Zuwachs ist 900 − 400 = 500 cm², das sind 500 : 400 = 125 %.")["idee"] = "parameter|Umfang um die Hälfte größer: Fläche in Prozent"
 B.luecken("verstehen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind vergleicht zwei Kreise. Beim zweiten Kreis ist der Radius dreimal so groß.\nZeile 1: Der Radius wird dreimal so groß.\nZeile 2: Der Umfang wird dreimal so groß.\nZeile 3: Die Fläche wird auch dreimal so groß.\nZeile 4: Man braucht also dreimal so viel Farbe zum Ausmalen.\n" + ZF + "das Wievielfache wird die Fläche?",
           "Fehler in Zeile □, die Fläche wird das □-fache", [3, 9], ["3", "3 · 3"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Folgerung steht; der Fehler steckt schon in Zeile 3"), (2, 6, "3 + 3", "addiert statt malgenommen"), (2, 27, "3 · 3 · 3", "mit r³ statt mit r² gerechnet")],
           "Der Umfang wächst mit r (dreifach). Die Fläche wächst mit r²: (3r)² = 9r², also das 9-Fache. Man braucht neunmal so viel Farbe.")["idee"] = "fehler|Fehler-Detektiv: Fläche wächst mit r²"
 B.auswahl("verstehen", "korrektur", 2, "begruenden", "zwei_wege",
-          "Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm. Drei kleine kosten so viel wie eine große. Was ist günstiger?",
-          ["Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².", "Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
-           "Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.", "Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr."], 0,
+          "Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm, beide sind gleich dick. Drei kleine kosten so viel wie eine große. Womit bekommt man für das Geld mehr Pizza?",
+          ["Mit der großen, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².", "Mit den drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
+           "Es ist gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.", "Mit den drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr."], 0,
           {1: "die Durchmesser statt die Flächen verglichen", 2: "doppelter Durchmesser mit doppelter Fläche verwechselt", 3: "die Fläche der kleinen Pizza falsch berechnet (r = 10 gibt 100π)"},
           "Groß: r = 20 cm, A = π · 20² = 400π cm². Klein: r = 10 cm, A = π · 10² = 100π cm², drei Stück 300π cm². 400π ist mehr, also ist die große günstiger.")["idee"] = "zwei_wege|Pizzavergleich über die Fläche"
 B.zahl("verstehen", "sicherung", 2, "transfer", None,
@@ -182,7 +183,7 @@ B.zahl("zusammengesetzt", "sicherung", 2, "transfer", None,
        [(3, "3,14 · 1 · 1", "den Weg als Kreis mit Radius 1 m gerechnet", 0), (50, "3,14 · 4 · 4", "den ganzen Kreis mit Weg angegeben", 0), (28, "3,14 · 3 · 3", "nur die Teichfläche angegeben", 0)],
        "Außen: Radius 3 + 1 = 4 m. Weg = großer Kreis minus Teich: 3,14 · 4² − 3,14 · 3² = 50,24 − 28,26 = 21,98 m², gerundet 22 m².", einheit="m²", runden=0)["idee"] = "transfer|Weg um einen Teich"
 B.zahl("zusammengesetzt", "sicherung", 3, "begruenden", None,
-       "Eine Zielscheibe hat in der Mitte einen Kreis mit Radius 5 cm. Darum liegt ein Ring bis zum Radius 10 cm. Wie viel Mal so groß wie der mittlere Kreis ist dieser Ring?",
+       "Eine Zielscheibe besteht aus einem inneren Kreis mit Radius 5 cm und einem Ring darum, der außen den Radius 10 cm hat. Wie viel Mal so groß wie die Fläche des inneren Kreises ist die Fläche des Rings allein?",
        3, "(10 · 10 − 5 · 5) : (5 · 5)",
        [(1, "1", "weil der Ring auch 5 cm breit ist"), (2, "10 : 5", "die Radien verglichen"), (4, "10 · 10 : (5 · 5)", "den ganzen äußeren Kreis statt den Ring verglichen")],
        "Mittlerer Kreis: π · 5² = 25π cm². Großer Kreis: π · 10² = 100π cm². Ring: 100π − 25π = 75π cm². 75π : 25π = 3. Der Ring ist 3-mal so groß wie der mittlere Kreis, obwohl er nur 5 cm breit ist.")["idee"] = "gegenbeispiel|gleich breit heißt nicht gleich groß"

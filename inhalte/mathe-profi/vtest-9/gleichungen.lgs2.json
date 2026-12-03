@@ -187,14 +187,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Was stimmt?"
+     "text": "Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Hat Mia recht?"
     },
-    "w": "Mia: 1,50 € + 1,50 € = 3 €, das passt zur ersten Angabe. Zur zweiten: 2 · 1,50 € + 1,50 € = 4,50 €, nicht 5 €. Ein Preispaar muss beide Angaben erfüllen, also hat Mia unrecht. Richtig sind Eis 2 € und Wasser 1 €.",
+    "w": "Mia: 1,50 € + 1,50 € = 3 €, das passt zur ersten Angabe. Zur zweiten: 2 · 1,50 € + 1,50 € = 4,50 €, nicht 5 €. Ein Zahlenpaar muss beide Angaben erfüllen, also hat Mia unrecht. Richtig sind Eis 2 € und Wasser 1 €.",
     "a": [
-     "Richtig: 1 Eis und 1 Wasser kosten dann zusammen 3 €.",
-     "Falsch: 1 Eis und 1 Wasser kosten dann zusammen 3,50 €.",
-     "Richtig: Ein Preispaar, das zu einer Angabe passt, ist die Lösung.",
-     "Falsch: 2 Eis und 1 Wasser kosten dann 4,50 € statt 5 €."
+     "Ja, denn 1,50 € und 1,50 € geben die 3 € aus der ersten Angabe.",
+     "Nein, denn bei ihren Preisen kosten 1 Eis und 1 Wasser 3,50 € statt 3 €.",
+     "Ja, denn es genügt, wenn die Preise zu einer der beiden Angaben passen.",
+     "Nein, denn bei ihren Preisen kosten 2 Eis und 1 Wasser 4,50 € statt 5 €."
     ],
     "o": {
      "index": 3
@@ -204,27 +204,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Richtig: 1 Eis und 1 Wasser kosten dann zusammen 3 €.",
+     "antwort": "Ja, denn 1,50 € und 1,50 € geben die 3 € aus der ersten Angabe.",
      "beschreibung": "nur die erste Angabe geprüft",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Falsch: 1 Eis und 1 Wasser kosten dann zusammen 3,50 €.",
+     "antwort": "Nein, denn bei ihren Preisen kosten 1 Eis und 1 Wasser 3,50 € statt 3 €.",
      "beschreibung": "1,50 € + 1,50 € falsch gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Richtig: Ein Preispaar, das zu einer Angabe passt, ist die Lösung.",
+     "antwort": "Ja, denn es genügt, wenn die Preise zu einer der beiden Angaben passen.",
      "beschreibung": "gemeint, eine passende Angabe genüge",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|ein Preispaar muss beide Angaben erfüllen"
+   "idee": "begruenden|ein Zahlenpaar muss beide Angaben erfüllen"
   },
   {
    "kennung": "VT9-004",
@@ -388,8 +388,8 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab. Welchen y-Wert hat II bei x = 0?",
-     "schablone": "L = {(□ | □)}; II bei x = 0: y = □",
+     "text": "Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab und gib die Gleichung von II in der Form y = m · x + t an.",
+     "schablone": "L = {(□ | □)}; II: y = □ · x + □",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "koordinaten",
@@ -417,11 +417,12 @@
       ]
      }
     },
-    "w": "Die Geraden schneiden sich im Punkt (3 | 3), also L = {(3 | 3)}. Die Gerade II steigt von links unten nach rechts oben und trifft die y-Achse bei −3. Probe in I: 3 + 3 = 6.",
+    "w": "Die Geraden schneiden sich im Punkt (3 | 3), also L = {(3 | 3)}. Die Gerade II trifft die y-Achse bei −3 (t = −3). Von dort geht sie 1 nach rechts und 2 nach oben: m = 2. Also II: y = 2x − 3. Probe in I: 3 + 3 = 6.",
     "o": {
      "werte": [
       3,
       3,
+      2,
       -3
      ]
     }
@@ -431,6 +432,7 @@
    "loesung_rechnung": [
     "3",
     "3",
+    "(3 + 3) : 3",
     "−3"
    ],
    "fehlbilder": [
@@ -452,14 +454,30 @@
     },
     {
      "luecke": 3,
-     "antwort": 3,
-     "rechnung": "3",
-     "beschreibung": "den y-Wert des Schnittpunkts statt den von II bei x = 0 genommen",
+     "antwort": -2,
+     "rechnung": "−2",
+     "beschreibung": "die Gerade II als fallend gelesen, obwohl sie steigt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 3,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "einen Schritt nach rechts und einen nach oben gezählt: Steigung 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den y-Wert des Schnittpunkts statt den Achsenabschnitt von II genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
      "antwort": 6,
      "rechnung": "6",
      "beschreibung": "den y-Wert von I bei x = 0 gelesen",
@@ -2820,13 +2838,13 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3?"
+     "text": "Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3, also wenn beide Preise je km um gleich viel steigen?"
     },
     "w": "Für k = 3 steht links 0 · x = 5, das ist für jedes x falsch. Beide Preise steigen um 3 € je km, aber A hat 5 € Grundgebühr, B keine. Der Unterschied bleibt immer 5 €: Die Geraden sind parallel.",
     "a": [
      "Die Taxis sind bei 5 km gleich teuer, denn dann ist x = 5 : (k − 3).",
-     "Die Taxis sind bei allen Strecken gleich teuer, denn beide steigen gleich schnell.",
-     "Die Taxis haben bei allen Strecken verschiedene Preise, denn B ist 5 € billiger als A.",
+     "Die Taxis sind bei jeder Strecke gleich teuer, denn beide Preise wachsen um gleich viel je km.",
+     "Die Taxis haben bei jeder Strecke verschiedene Preise, denn B ist immer genau 5 € billiger als A.",
      "Die Taxis sind bei 0 km gleich teuer, denn dann ist die Grundgebühr gleich."
     ],
     "o": {
@@ -2844,7 +2862,7 @@
     },
     {
      "index": 1,
-     "antwort": "Die Taxis sind bei allen Strecken gleich teuer, denn beide steigen gleich schnell.",
+     "antwort": "Die Taxis sind bei jeder Strecke gleich teuer, denn beide Preise wachsen um gleich viel je km.",
      "beschreibung": "gleich schnell steigen mit gleich teuer verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -3094,9 +3112,9 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat den Umfang 34 cm. Die Länge ist 5 cm größer als die Breite. Wie lang ist das Rechteck?"
+     "text": "Ein Rechteck hat den Umfang 34 cm, das ist die Summe aller vier Seiten. Die längere Seite ist 5 cm länger als die kürzere. Wie lang ist die längere Seite?"
     },
-    "w": "Mit l = Länge und b = Breite: I: l = b + 5, II: 2l + 2b = 34. Einsetzen: 2(b + 5) + 2b = 34, also 4b + 10 = 34 und b = 6. Dann l = 11. Probe: Umfang 2 · 11 + 2 · 6 = 34.",
+    "w": "Mit l = Länge und b = Breite: I: l = b + 5, II: 2l + 2b = 34. Einsetzen: 2(b + 5) + 2b = 34, also 4b + 10 = 34 und b = 6. Dann l = 11, das ist die längere Seite. Probe: Umfang 2 · 11 + 2 · 6 = 34.",
     "o": {
      "wert": 11,
      "einheit": "cm"
@@ -3108,7 +3126,7 @@
     {
      "antwort": 6,
      "rechnung": "(34 : 2 − 5) : 2",
-     "beschreibung": "die Breite statt der Länge angegeben",
+     "beschreibung": "die kürzere statt der längeren Seite angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },

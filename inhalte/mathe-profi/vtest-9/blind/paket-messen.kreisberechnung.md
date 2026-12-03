@@ -113,12 +113,12 @@ Felder zum Ausfüllen: r = □ cm, A = □ · π cm²  (Hinweis: Je Feld eine ga
 Antwortformat: JSON-Liste mit genau 2 Zahlen, in der Reihenfolge der Felder □
 
 ## Aufgabe VT9-057
-Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm exakt. In welcher Zeile steckt der erste Fehler, und wie groß ist A richtig?
+Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm. Das Ergebnis soll mit π angegeben werden, ohne zu runden. In welcher Zeile steckt der erste Fehler, und wie groß ist A richtig?
 [Tabelle unter dem Text, Zeile | Das Kind schreibt]
 Zeile 1: Der Durchmesser ist 12 cm.
-Zeile 2: Dann ist A = π · 12² = 144π cm².
-Zeile 3: Der Umfang ist u = π · 12 = 12π cm.
-Zeile 4: Mit π ≈ 3,14 ist A etwa 452,2 cm².
+Zeile 2: Der Radius ist die Hälfte davon: r = 6 cm.
+Zeile 3: Dann ist A = π · 12² = 144π cm².
+Zeile 4: Die Fläche ist also 144π cm².
 Felder zum Ausfüllen: Fehler in Zeile □, richtig: A = □π cm²  (Hinweis: Je Feld eine ganze Zahl.)
 Antwortformat: JSON-Liste mit genau 2 Zahlen, in der Reihenfolge der Felder □
 
@@ -149,8 +149,9 @@ Schritt 4: 225π ist mehr: Die große Pizza ist größer.
 Typischer Fehler: Doppelter Radius heißt nicht doppelte Fläche, sondern vierfache: π · (2r)² = 4 · π · r².
 
 ## Aufgabe VT9-061
-Der Umfang eines Kreises wird um 50 % größer. Um wie viel Prozent wächst sein Flächeninhalt?
-Antwortformat: eine Zahl (Einheit %)
+Der Umfang eines Kreises wird um 50 % größer. Die alte Kreisfläche war 400 cm². Wie groß ist die neue Fläche, und um wie viel Prozent ist sie gewachsen?
+Felder zum Ausfüllen: neue Fläche: □ cm², Zuwachs: □ %  (Hinweis: Je Feld eine ganze Zahl.)
+Antwortformat: JSON-Liste mit genau 2 Zahlen, in der Reihenfolge der Felder □
 
 ## Aufgabe VT9-062
 Ein Kind vergleicht zwei Kreise. Beim zweiten Kreis ist der Radius dreimal so groß. In welcher Zeile steckt der erste Fehler, und das Wievielfache wird die Fläche?
@@ -163,11 +164,11 @@ Felder zum Ausfüllen: Fehler in Zeile □, die Fläche wird das □-fache  (Hin
 Antwortformat: JSON-Liste mit genau 2 Zahlen, in der Reihenfolge der Felder □
 
 ## Aufgabe VT9-063
-Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm. Drei kleine kosten so viel wie eine große. Was ist günstiger?
-A) Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².
-B) Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.
-C) Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.
-D) Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr.
+Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm, beide sind gleich dick. Drei kleine kosten so viel wie eine große. Womit bekommt man für das Geld mehr Pizza?
+A) Mit der großen, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².
+B) Mit den drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.
+C) Es ist gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.
+D) Mit den drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr.
 Antwortformat: ein Buchstabe A–D
 
 ## Aufgabe VT9-064
@@ -258,5 +259,5 @@ Ein runder Teich hat den Radius 3 m und ist von einem 1 m breiten Weg umgeben. W
 Antwortformat: eine Zahl (Einheit m²)
 
 ## Aufgabe VT9-075
-Eine Zielscheibe hat in der Mitte einen Kreis mit Radius 5 cm. Darum liegt ein Ring bis zum Radius 10 cm. Wie viel Mal so groß wie der mittlere Kreis ist dieser Ring?
+Eine Zielscheibe besteht aus einem inneren Kreis mit Radius 5 cm und einem Ring darum, der außen den Radius 10 cm hat. Wie viel Mal so groß wie die Fläche des inneren Kreises ist die Fläche des Rings allein?
 Antwortformat: eine Zahl

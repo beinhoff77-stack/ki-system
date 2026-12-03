@@ -4,7 +4,7 @@ Block 10 in auswahl.json; Aufgaben im selben Aufbau wie vtest-4. Je Etappe ein L
 
 ## gleichungen.lgs2 (9 Lernziele, 45 Aufgaben)
 
-md5 gleichungen.lgs2.json: `4b43429f870a99dbafe4888873dd5f3b`
+md5 gleichungen.lgs2.json: `662fbb108f43fbf2cd8e82fc46dfb8b8`
 
 | Etappe (Lernziel) | Kennungen | Rolle (Test / Korrektur / Sicherung) |
 |---|---|---|
@@ -20,7 +20,7 @@ md5 gleichungen.lgs2.json: `4b43429f870a99dbafe4888873dd5f3b`
 
 ## messen.kreisberechnung (6 Lernziele, 30 Aufgaben)
 
-md5 messen.kreisberechnung.json: `c3e9e253cb59928c23c5c091ba1f116a`
+md5 messen.kreisberechnung.json: `389f332cf236eafe7d5ced42101e868e`
 
 | Etappe (Lernziel) | Kennungen | Rolle (Test / Korrektur / Sicherung) |
 |---|---|---|
@@ -33,7 +33,7 @@ md5 messen.kreisberechnung.json: `c3e9e253cb59928c23c5c091ba1f116a`
 
 ## funktionen.gebrochen (5 Lernziele, 25 Aufgaben)
 
-md5 funktionen.gebrochen.json: `46529f047d75abd51f458c49496023a7`
+md5 funktionen.gebrochen.json: `3dd5142d5925041bafb944384e8802b9`
 
 | Etappe (Lernziel) | Kennungen | Rolle (Test / Korrektur / Sicherung) |
 |---|---|---|
@@ -54,3 +54,27 @@ md5 funktionen.gebrochen.json: `46529f047d75abd51f458c49496023a7`
 - Die Blindpakete (blind/) sind noch nicht von fremden Lösern bearbeitet; Bilder sind dort als Text beschrieben.
 - Rechnen mit π ≈ 3,14 steht in jeder Kreis-Aufgabe im Text; ob die Lernkarten das zuvor genauso einführen, sollte ein Mensch stichprobenartig prüfen.
 - Die Aufgaben der Etappe beurteilen (VT9-096 bis 100) setzen voraus, dass die Lernkarten „Wert wird nie angenommen“ als Folge der Asymptote erklären; die Karte dazu ist nicht Wort für Wort gegengelesen.
+
+## Nachbesserung nach Blindlauf 1 (99 von 100 richtig: lgs2 45/45, Kreis 29/30, gebrochen 25/25)
+
+Neue Blindpakete nur mit den geänderten Aufgaben: blind/paket-gleichungen.lgs2-2.md, blind/paket-messen.kreisberechnung-2.md, blind/paket-funktionen.gebrochen-2.md.
+
+| Aufgabe | Änderung |
+|---|---|
+| VT9-003 | Frage ist jetzt „Hat Mia recht?“, alle vier Optionen urteilen über Mias Rat; nur eine ist richtig. „Preispaar“ durch „Zahlenpaar“ ersetzt. |
+| VT9-006 (Test) | Zusätzlich zur Lösung ist die Gleichung von II (Steigung und y-Achsenabschnitt) aus dem Bild abzulesen: 4 Felder statt 3, nicht mehr durch einen Wert zu erraten. Lösung [3, 3, 2, −3]. |
+| VT9-040 | „gleich schnell“ ersetzt durch „um gleich viel je km“; Optionen so gefasst, dass nur „verschiedene Preise, B immer genau 5 € billiger“ stimmt. |
+| VT9-044 | Umfang als Summe aller vier Seiten erklärt; gefragt ist ausdrücklich die längere Seite (kürzere + 5 cm). |
+| VT9-057 | Neu aufgebaut: Alle Zeilen betreffen dieselbe Rechnung (exakt mit π). Zeile 1 und 2 stimmen, Zeile 3 quadriert den Durchmesser. Soll [3, 36]; gefragt ist nur der Fehler und A richtig. Der Hinweis auf „exakt“ steht als Vorgabe im Text, keine Zeile bricht ihn. |
+| VT9-061 (Test) | Jetzt zwei Felder (neue Fläche aus 400 cm², Zuwachs in %); Prozentrechnung aus Klasse 7 als Vorwissen. Lösung [900, 125]. |
+| VT9-063 | Frage „Womit bekommt man mehr Pizza?“, beide gleich dick; Optionen beginnen mit der gewählten Pizza, nur A trifft zu. |
+| VT9-075 | „innerer Kreis“ und „Ring allein“ ausdrücklich getrennt benannt. |
+| VT9-085 | „mindestens … damit jeder weniger als 4 € zahlt“ statt „ab wie vielen“. Soll 49 (bei 48 genau 4 €). |
+| VT9-099 | „kleinste ganze Zahl x > 1 mit f(x) kleiner als 2,5; genau 2,5 zählt nicht.“ Soll 12. |
+| VT9-090 | Die Lernkarte „Schnittpunkte mit den Achsen“ nennt nur „ist c = 0, gibt es keine Nullstelle“. Die richtige Option stützt sich jetzt darauf (c null, x-Achse ist Asymptote, die der Graph nicht erreicht; Asymptote steht in der Karte davor). Der Satz „Zähler 0“ kommt nicht mehr vor. |
+
+Nicht geändert, weil der Text bereits eindeutig ist: VT9-096 bis 100. Die Lernkarte „Aussagen über Hyperbeln prüfen“ trägt den Gedanken („nie genau 0“, der Graph erreicht keine Asymptote).
+
+Bilder (VT9-006, 008, 034, 083, 088, 093): Der Leser sah nur Textfassungen. In der App steht in jeder dieser Aufgaben ein echtes Bild im Format `grafik` (typ koordinaten) wie in den Lernkarten; Geraden und Hyperbeln gehen durch ganzzahlige Gitterpunkte, markierte Punkte liegen auf dem Graphen. Das ist nicht mit einem zweiten Leser an echten Bildern geprüft.
+
+Durchsicht der 20 Test-Aufgaben: geändert wurden VT9-006 und VT9-061 (siehe oben). Unverändert, weil mindestens zwei Größen oder zwei Rechenschritte und nicht durch Einsetzen lösbar: 001, 011, 016, 021, 031, 036, 041, 046, 051, 056, 066, 071, 076, 081, 086, 091. VT9-026 (Verfahren wählen, Zuordnung A/B/C, 6 mögliche Reihenfolgen) und VT9-096 (drei Aussagen, 8 Kombinationen) bleiben die schwächsten Tests, weil man sie in Teilen raten könnte; ich habe sie nicht umgebaut. Ein Rollentausch war nicht nötig.

@@ -750,7 +750,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm exakt. In welcher Zeile steckt der erste Fehler, und wie groß ist A richtig?",
+     "text": "Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm. Das Ergebnis soll mit π angegeben werden, ohne zu runden. In welcher Zeile steckt der erste Fehler, und wie groß ist A richtig?",
      "schablone": "Fehler in Zeile □, richtig: A = □π cm²",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -766,38 +766,38 @@
        ],
        [
         "2",
-        "Dann ist A = π · 12² = 144π cm²."
+        "Der Radius ist die Hälfte davon: r = 6 cm."
        ],
        [
         "3",
-        "Der Umfang ist u = π · 12 = 12π cm."
+        "Dann ist A = π · 12² = 144π cm²."
        ],
        [
         "4",
-        "Mit π ≈ 3,14 ist A etwa 452,2 cm²."
+        "Die Fläche ist also 144π cm²."
        ]
       ]
      }
     },
-    "w": "In die Fläche gehört der Radius: r = 6 cm. A = π · 6² = 36π cm². Der Umfang in Zeile 3 stimmt (π mal Durchmesser).",
+    "w": "In die Fläche gehört der Radius, nicht der Durchmesser: A = π · r² = π · 6² = 36π cm². Zeile 1 und 2 stimmen, in Zeile 3 steht 12² statt 6².",
     "o": {
      "werte": [
-      2,
+      3,
       36
      ]
     }
    },
    "regel": "id.flaeche_raum.aus_dem_rechteck",
    "loesung_rechnung": [
-    "2",
+    "3",
     "6 · 6"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 3,
-     "rechnung": "3",
-     "beschreibung": "Zeile 3 gewählt, obwohl dort der Umfang richtig berechnet wird",
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -997,21 +997,45 @@
     "t": "verstehen",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Der Umfang eines Kreises wird um 50 % größer. Um wie viel Prozent wächst sein Flächeninhalt?"
+     "text": "Der Umfang eines Kreises wird um 50 % größer. Die alte Kreisfläche war 400 cm². Wie groß ist die neue Fläche, und um wie viel Prozent ist sie gewachsen?",
+     "schablone": "neue Fläche: □ cm², Zuwachs: □ %",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Umfang 1,5-fach heißt: Der Radius ist 1,5-fach. Die Fläche wächst mit r², also auf das 1,5 · 1,5 = 2,25-Fache. Das sind 225 % der alten Fläche, der Zuwachs ist 125 %.",
+    "w": "Umfang 1,5-fach heißt: Der Radius ist 1,5-fach. Die Fläche wächst mit r², also auf das 1,5 · 1,5 = 2,25-Fache: 400 · 2,25 = 900 cm². Der Zuwachs ist 900 − 400 = 500 cm², das sind 500 : 400 = 125 %.",
     "o": {
-     "wert": 125,
-     "einheit": "%"
+     "werte": [
+      900,
+      125
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_rechteck",
-   "loesung_rechnung": "(1,5 · 1,5 − 1) · 100",
+   "loesung_rechnung": [
+    "400 · 1,5 · 1,5",
+    "(900 − 400) : 400 · 100"
+   ],
    "fehlbilder": [
     {
+     "luecke": 1,
+     "antwort": 600,
+     "rechnung": "400 · 1,5",
+     "beschreibung": "nur mit dem Faktor 1,5 gerechnet, nicht mit 1,5 · 1,5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 200,
+     "rechnung": "400 · 0,5",
+     "beschreibung": "nur den Zuwachs des Umfangs auf die Fläche übertragen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
      "antwort": 50,
      "rechnung": "50",
      "beschreibung": "den Zuwachs des Umfangs übernommen",
@@ -1019,16 +1043,10 @@
      "regel_des_fehlbilds": null
     },
     {
+     "luecke": 2,
      "antwort": 225,
-     "rechnung": "1,5 · 1,5 · 100",
+     "rechnung": "900 : 400 · 100",
      "beschreibung": "den neuen Anteil statt den Zuwachs angegeben",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 75,
-     "rechnung": "1,5 · 50",
-     "beschreibung": "den Faktor 1,5 mit dem Zuwachs 50 malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1141,14 +1159,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm. Drei kleine kosten so viel wie eine große. Was ist günstiger?"
+     "text": "Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm, beide sind gleich dick. Drei kleine kosten so viel wie eine große. Womit bekommt man für das Geld mehr Pizza?"
     },
     "w": "Groß: r = 20 cm, A = π · 20² = 400π cm². Klein: r = 10 cm, A = π · 10² = 100π cm², drei Stück 300π cm². 400π ist mehr, also ist die große günstiger.",
     "a": [
-     "Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².",
-     "Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
-     "Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
-     "Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr."
+     "Mit der großen, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².",
+     "Mit den drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
+     "Es ist gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
+     "Mit den drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr."
     ],
     "o": {
      "index": 0
@@ -1158,21 +1176,21 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
+     "antwort": "Mit den drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
      "beschreibung": "die Durchmesser statt die Flächen verglichen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
+     "antwort": "Es ist gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
      "beschreibung": "doppelter Durchmesser mit doppelter Fläche verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr.",
+     "antwort": "Mit den drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr.",
      "beschreibung": "die Fläche der kleinen Pizza falsch berechnet (r = 10 gibt 100π)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1945,7 +1963,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Eine Zielscheibe hat in der Mitte einen Kreis mit Radius 5 cm. Darum liegt ein Ring bis zum Radius 10 cm. Wie viel Mal so groß wie der mittlere Kreis ist dieser Ring?"
+     "text": "Eine Zielscheibe besteht aus einem inneren Kreis mit Radius 5 cm und einem Ring darum, der außen den Radius 10 cm hat. Wie viel Mal so groß wie die Fläche des inneren Kreises ist die Fläche des Rings allein?"
     },
     "w": "Mittlerer Kreis: π · 5² = 25π cm². Großer Kreis: π · 10² = 100π cm². Ring: 100π − 25π = 75π cm². 75π : 25π = 3. Der Ring ist 3-mal so groß wie der mittlere Kreis, obwohl er nur 5 cm breit ist.",
     "o": {

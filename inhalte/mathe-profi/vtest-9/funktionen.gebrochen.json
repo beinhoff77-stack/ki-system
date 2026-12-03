@@ -664,7 +664,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Ab wie vielen Kindern liegt der Preis je Kind unter 4 €?"
+     "text": "Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Wie viele Kinder müssen mindestens mitkommen, damit jedes Kind weniger als 4 € zahlt?"
     },
     "w": "Die Asymptote y = 3 wird nie erreicht. Unter 4 € heißt 48/x + 3 < 4, also 48/x < 1 und x > 48. Bei x = 48 sind es genau 4 €, ab 49 Kindern darunter: 48/49 + 3 ist etwa 3,98 €.",
     "o": {
@@ -1011,12 +1011,12 @@
     "f": {
      "text": "Warum hat f(x) = 5/(x − 1) keine Nullstelle?"
     },
-    "w": "Ein Bruch ist nur 0, wenn der Zähler 0 ist. Hier ist der Zähler 5. Also gibt es kein x mit f(x) = 0. Ist c = 0, gibt es keine Nullstelle.",
+    "w": "Bei f(x) = 5/(x − 1) steht hinter dem Bruch nichts: c = 0. Dann ist die x-Achse (y = 0) die waagrechte Asymptote, und eine Asymptote erreicht der Graph nicht. Darum gibt es keine Nullstelle. Probe: f(5) = 5/4 und nicht 0.",
     "a": [
-     "Weil x = 1 verboten ist und dort die Nullstelle läge.",
-     "Weil der Graph die y-Achse bei −5 schneidet.",
-     "Weil ein Bruch nur 0 ist, wenn der Zähler 0 ist.",
-     "Weil 5 : (x − 1) = 0 nur für x = 5 gelöst werden könnte."
+     "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
+     "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.",
+     "Weil c null ist: Die x-Achse ist dann die waagrechte Asymptote, und der Graph kommt ihr nur beliebig nahe.",
+     "Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe."
     ],
     "o": {
      "index": 2
@@ -1026,27 +1026,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Weil x = 1 verboten ist und dort die Nullstelle läge.",
+     "antwort": "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
      "beschreibung": "die verbotene Stelle mit der Nullstelle verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Weil der Graph die y-Achse bei −5 schneidet.",
-     "beschreibung": "y-Achsenpunkt mit Nullstelle verwechselt (und f(0) = −5 stimmt nur als Wert)",
+     "antwort": "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.",
+     "beschreibung": "y-Achsenpunkt mit Nullstelle verwechselt (f(0) = −5 ist nur ein Wert)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Weil 5 : (x − 1) = 0 nur für x = 5 gelöst werden könnte.",
-     "beschreibung": "den Zähler als Lösung genommen",
+     "antwort": "Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe.",
+     "beschreibung": "die Zahl 5 als Lösung genommen, ohne die Probe zu machen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|ein Bruch mit Zähler 5 wird nie 0"
+   "idee": "begruenden|c = 0: die x-Achse ist Asymptote"
   },
   {
    "kennung": "VT9-091",
@@ -1632,7 +1632,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Ab welcher ganzen Zahl x ist f(x) kleiner als 2,5? (Es gilt x > 1.)"
+     "text": "Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Wie lautet die kleinste ganze Zahl x > 1, für die f(x) kleiner als 2,5 ist? (Genau 2,5 zählt nicht.)"
     },
     "w": "f(x) < 2,5 heißt 5/(x − 1) < 0,5, also x − 1 > 10 und x > 11. Bei x = 11 ist f genau 2,5, bei x = 12 ist f = 5/11 + 2, etwa 2,45. Die kleinste ganze Zahl ist 12.",
     "o": {

@@ -43,11 +43,11 @@ Felder zum Ausfüllen: Fehler in Zeile □, nötig sind □ Gleichungen  (Hinwei
 Antwortformat: JSON-Liste mit genau 2 Zahlen, in der Reihenfolge der Felder □
 
 ## Aufgabe VT9-003
-Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Was stimmt?
-A) Richtig: 1 Eis und 1 Wasser kosten dann zusammen 3 €.
-B) Falsch: 1 Eis und 1 Wasser kosten dann zusammen 3,50 €.
-C) Richtig: Ein Preispaar, das zu einer Angabe passt, ist die Lösung.
-D) Falsch: 2 Eis und 1 Wasser kosten dann 4,50 € statt 5 €.
+Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Hat Mia recht?
+A) Ja, denn 1,50 € und 1,50 € geben die 3 € aus der ersten Angabe.
+B) Nein, denn bei ihren Preisen kosten 1 Eis und 1 Wasser 3,50 € statt 3 €.
+C) Ja, denn es genügt, wenn die Preise zu einer der beiden Angaben passen.
+D) Nein, denn bei ihren Preisen kosten 2 Eis und 1 Wasser 4,50 € statt 5 €.
 Antwortformat: ein Buchstabe A–D
 
 ## Aufgabe VT9-004
@@ -82,10 +82,10 @@ Schritt 3: Sie schneiden sich in S(2 | 3). Also L = {(2 | 3)}. [Bild, hier nur a
 Typischer Fehler: Liegt S zwischen den Kästchen, ist abgelesen nur geschätzt. Setze das Paar zur Kontrolle in beide Gleichungen ein.
 
 ## Aufgabe VT9-006
-Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab. Welchen y-Wert hat II bei x = 0?
+Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab und gib die Gleichung von II in der Form y = m · x + t an.
 [Bild: Koordinatensystem, x von -1 bis 6, y von -5 bis 7. Gezeichnet ist eine Gerade „I“. Gitterpunkte der Geraden, die im Bild liegen: (-1 | 7), (0 | 6), (1 | 5), (2 | 4), (3 | 3), (4 | 2), (5 | 1), (6 | 0). Gezeichnet ist eine Gerade „II“. Gitterpunkte der Geraden, die im Bild liegen: (-1 | -5), (0 | -3), (1 | -1), (2 | 1), (3 | 3), (4 | 5), (5 | 7). Im echten Bild ist das eine Zeichnung.]
-Felder zum Ausfüllen: L = {(□ | □)}; II bei x = 0: y = □  (Hinweis: Je Feld eine ganze Zahl.)
-Antwortformat: JSON-Liste mit genau 3 Zahlen, in der Reihenfolge der Felder □
+Felder zum Ausfüllen: L = {(□ | □)}; II: y = □ · x + □  (Hinweis: Je Feld eine ganze Zahl.)
+Antwortformat: JSON-Liste mit genau 4 Zahlen, in der Reihenfolge der Felder □
 
 ## Aufgabe VT9-007
 Ein Kind löst I: 2x + y = 8, II: y = x − 1 grafisch. In welcher Zeile steckt der erste Fehler, und wie lautet I richtig umgestellt?
@@ -400,10 +400,10 @@ Die Geraden y = 2x + 1 und y = k · x − 3 schneiden sich bei x = 4. Wie groß 
 Antwortformat: eine Zahl
 
 ## Aufgabe VT9-040
-Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3?
+Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3, also wenn beide Preise je km um gleich viel steigen?
 A) Die Taxis sind bei 5 km gleich teuer, denn dann ist x = 5 : (k − 3).
-B) Die Taxis sind bei allen Strecken gleich teuer, denn beide steigen gleich schnell.
-C) Die Taxis haben bei allen Strecken verschiedene Preise, denn B ist 5 € billiger als A.
+B) Die Taxis sind bei jeder Strecke gleich teuer, denn beide Preise wachsen um gleich viel je km.
+C) Die Taxis haben bei jeder Strecke verschiedene Preise, denn B ist immer genau 5 € billiger als A.
 D) Die Taxis sind bei 0 km gleich teuer, denn dann ist die Grundgebühr gleich.
 Antwortformat: ein Buchstabe A–D
 
@@ -441,7 +441,7 @@ D) 5 Personen zahlen zusammen 12 €; ein Kind zahlt 2 €, ein Erwachsener 1 �
 Antwortformat: ein Buchstabe A–D
 
 ## Aufgabe VT9-044
-Ein Rechteck hat den Umfang 34 cm. Die Länge ist 5 cm größer als die Breite. Wie lang ist das Rechteck?
+Ein Rechteck hat den Umfang 34 cm, das ist die Summe aller vier Seiten. Die längere Seite ist 5 cm länger als die kürzere. Wie lang ist die längere Seite?
 Antwortformat: eine Zahl (Einheit cm)
 
 ## Aufgabe VT9-045

@@ -64,7 +64,7 @@ assert len(ab) == 1; X[1] = list(ab[0])
 p2 = (2, 4); assert p2[0] + p2[1] == 6 and 3 * p2[0] - p2[1] != 1       # I stimmt, II nicht
 X[2] = [3, 2]
 assert 1.5 + 1.5 == 3 and 2 * F(3, 2) + F(3, 2) != 5 and solve(1, 1, 3, 2, 1, 5) == (2, 1)
-X[3] = opt("Falsch: 2 Eis und 1 Wasser kosten dann 4,50")
+X[3] = opt("Nein, denn bei ihren Preisen kosten 2 Eis und 1 Wasser 4,50")
 tp = [(2, 6), (3, 5), (4, 4), (5, 3)]
 lo = [p for p in tp if p[0] + p[1] == 8 and 2 * p[0] - p[1] == 1]; assert lo == [(3, 5)]
 X[4] = ex("(3 | 5)")
@@ -74,7 +74,8 @@ X[5] = ex("(5 | 1)")
 # grafisch (6-10)
 s6 = solve(1, 1, 6, -2, 1, -3)                         # I: x + y = 6, II: y = 2x − 3
 assert s6 == (3, 3)
-X[6] = [s6[0], s6[1], 2 * 0 - 3]
+t6 = 2 * 0 - 3; m6 = F(2 * 3 - 3 - t6, 3); assert m6 == 2 and 2 * 3 + t6 == 3
+X[6] = [s6[0], s6[1], m6, t6]
 kid = solve(-2, 1, 8, -1, 1, -1)                       # Kind: y = 8 + 2x -> −2x + y = 8
 assert kid == (-9, -10)
 X[7] = [1, -2, 8]; assert all(8 - 2 * x == (8 - 2 * x) for x in range(5)) and solve(2, 1, 8, -1, 1, -1) == (3, 2)
@@ -187,7 +188,8 @@ assert [k for k in range(-5, 12) if k - 2 == 0] == [2] and all(0 * x != 12 for x
 k39 = [F(k, 4) for k in range(-400, 400) if 2 * 4 + 1 == F(k, 4) * 4 - 3]; assert k39 == [3]
 X[39] = k39[0]
 assert anzahl(3, 5, 3, 0) == 0
-X[40] = opt("Die Taxis haben bei allen Strecken verschiedene Preise")
+assert all((3 * x + 5) - 3 * x == 5 for x in range(0, 50))
+X[40] = opt("Die Taxis haben bei jeder Strecke verschiedene Preise")
 # sachaufgabe (41-45)
 s41 = solve(1, 1, 24, 5, 3, 100); assert s41 == (14, 10)
 X[41] = [s41[0], s41[1] * 3]
@@ -224,17 +226,17 @@ X[55] = PI * 60 * 60; assert F(12, 10) * 100 / 2 == 60
 # exakt (56-60)
 r56 = F(14, 2)
 X[56] = [r56, r56 * r56]
-X[57] = [2, (12 // 2) ** 2]
+X[57] = [3, (12 // 2) ** 2]
 cu = 2 * 6
 X[58] = ex("12π cm"); assert cu == 12 and {"12π cm": 12, "6π cm": 6}["12π cm"] == cu
 X[59] = 7 ** 2 - 4 ** 2
 u60 = 2 * 4; X[60] = next(n for n in range(1, 200) if n * u60 == 120)
 # verstehen (61-65)
-f61 = F(3, 2); X[61] = (f61 ** 2 - 1) * 100
+f61 = F(3, 2) ** 2; X[61] = [400 * f61, (f61 - 1) * 100]
 X[62] = [3, 3 ** 2]
 a_gross, a_klein = 20 ** 2, 10 ** 2
 assert a_gross > 3 * a_klein and a_gross == 400 and 3 * a_klein == 300
-X[63] = opt("Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm²")
+X[63] = opt("Mit der großen, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm²")
 X[64] = F(120, 40) ** 2
 X[65] = [2 * 10 - 2 * 5, 10 ** 2 - 5 ** 2]
 # sektor (66-70)
@@ -292,7 +294,7 @@ X[88] = opt("A ist der Schnittpunkt mit der y-Achse, B ist die Nullstelle.")
 c89 = [c for c in range(-20, 21) if hyp(4, 2, c, 2) == 0]; assert c89 == [-1]
 X[89] = c89[0]
 assert not [x for x in range(-200, 200) if x != 1 and hyp(5, -1, 0, x) == 0]
-X[90] = opt("Weil ein Bruch nur 0 ist, wenn der Zähler 0 ist.")
+X[90] = opt("Weil c null ist: Die x-Achse ist dann die waagrechte Asymptote")
 # parameter (91-95)
 b91 = [b for b in range(-9, 10) if -b == -2]; c91 = 3
 assert b91 == [2]

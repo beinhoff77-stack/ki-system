@@ -101,7 +101,7 @@ Gegeben sind f(x) = 6/(x − 5) + 2 und g(x) = 6/(x + 2) − 4. Wie weit liegen 
 Antwortformat: eine Zahl
 
 ## Aufgabe VT9-085
-Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Ab wie vielen Kindern liegt der Preis je Kind unter 4 €?
+Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Wie viele Kinder müssen mindestens mitkommen, damit jedes Kind weniger als 4 € zahlt?
 Antwortformat: eine Zahl
 
 ### Lernkarte 3: „Schnittpunkte mit den Achsen“
@@ -144,10 +144,10 @@ Antwortformat: eine Zahl
 
 ## Aufgabe VT9-090
 Warum hat f(x) = 5/(x − 1) keine Nullstelle?
-A) Weil x = 1 verboten ist und dort die Nullstelle läge.
-B) Weil der Graph die y-Achse bei −5 schneidet.
-C) Weil ein Bruch nur 0 ist, wenn der Zähler 0 ist.
-D) Weil 5 : (x − 1) = 0 nur für x = 5 gelöst werden könnte.
+A) Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.
+B) Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.
+C) Weil c null ist: Die x-Achse ist dann die waagrechte Asymptote, und der Graph kommt ihr nur beliebig nahe.
+D) Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe.
 Antwortformat: ein Buchstabe A–D
 
 ### Lernkarte 4: „Verschieben: Einfluss von b und c“
@@ -230,7 +230,7 @@ D) Das ist richtig, denn der Graph berührt dort die Asymptote.
 Antwortformat: ein Buchstabe A–D
 
 ## Aufgabe VT9-099
-Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Ab welcher ganzen Zahl x ist f(x) kleiner als 2,5? (Es gilt x > 1.)
+Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Wie lautet die kleinste ganze Zahl x > 1, für die f(x) kleiner als 2,5 ist? (Genau 2,5 zählt nicht.)
 Antwortformat: eine Zahl
 
 ## Aufgabe VT9-100

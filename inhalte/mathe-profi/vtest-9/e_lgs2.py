@@ -40,11 +40,11 @@ B.luecken("pruefen", "korrektur", 2, "fehler", "fehler_detektiv",
            (2, 1, "1", "gemeint, eine stimmende Gleichung reiche")],
           "Zeile 1 und 2 sind richtig geprüft: I stimmt, II nicht (3 · 2 − 4 = 2). Der Fehler steckt in Zeile 3: Ein Paar ist nur dann eine Lösung des Systems, wenn es beide Gleichungen erfüllt. Hier erfüllt es nur eine, also ist (2 | 4) keine Lösung.")["idee"] = "fehler|Fehler-Detektiv: eine stimmende Gleichung genügt nicht"
 B.auswahl("pruefen", "korrektur", 2, "begruenden", None,
-          "Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Was stimmt?",
-          ["Falsch: 2 Eis und 1 Wasser kosten dann 4,50 € statt 5 €.", "Richtig: 1 Eis und 1 Wasser kosten dann zusammen 3 €.",
-           "Falsch: 1 Eis und 1 Wasser kosten dann zusammen 3,50 €.", "Richtig: Ein Preispaar, das zu einer Angabe passt, ist die Lösung."], 0,
+          "Ein Kiosk: 1 Eis und 1 Wasser kosten 3 €, 2 Eis und 1 Wasser kosten 5 €. Mia rät, dass ein Eis und ein Wasser je 1,50 € kosten. Hat Mia recht?",
+          ["Nein, denn bei ihren Preisen kosten 2 Eis und 1 Wasser 4,50 € statt 5 €.", "Ja, denn 1,50 € und 1,50 € geben die 3 € aus der ersten Angabe.",
+           "Nein, denn bei ihren Preisen kosten 1 Eis und 1 Wasser 3,50 € statt 3 €.", "Ja, denn es genügt, wenn die Preise zu einer der beiden Angaben passen."], 0,
           {1: "nur die erste Angabe geprüft", 2: "1,50 € + 1,50 € falsch gerechnet", 3: "gemeint, eine passende Angabe genüge"},
-          "Mia: 1,50 € + 1,50 € = 3 €, das passt zur ersten Angabe. Zur zweiten: 2 · 1,50 € + 1,50 € = 4,50 €, nicht 5 €. Ein Preispaar muss beide Angaben erfüllen, also hat Mia unrecht. Richtig sind Eis 2 € und Wasser 1 €.")["idee"] = "begruenden|ein Preispaar muss beide Angaben erfüllen"
+          "Mia: 1,50 € + 1,50 € = 3 €, das passt zur ersten Angabe. Zur zweiten: 2 · 1,50 € + 1,50 € = 4,50 €, nicht 5 €. Ein Zahlenpaar muss beide Angaben erfüllen, also hat Mia unrecht. Richtig sind Eis 2 € und Wasser 1 €.")["idee"] = "begruenden|ein Zahlenpaar muss beide Angaben erfüllen"
 e = B.auswahl("pruefen", "sicherung", 2, "darstellung", "bruecke",
               "Für das System I: x + y = 8, II: 2x − y = 1 hat jemand vier Paare eingesetzt und nur die linken Seiten ausgerechnet. Welches Paar ist die Lösung?",
               ["(2 | 6)", "(3 | 5)", "(4 | 4)", "(5 | 3)"], 1,
@@ -60,11 +60,11 @@ B.auswahl("pruefen", "sicherung", 3, "begruenden", None,
 
 # ---------------- grafisch ----------------
 e = B.luecken("grafisch", "test", 3, "darstellung", None,
-              "Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab. Welchen y-Wert hat II bei x = 0?",
-              "L = {(□ | □)}; II bei x = 0: y = □", [3, 3, -3], ["3", "3", "−3"],
-              [(1, 6, "6", "den Punkt (6 | 0) von I auf der x-Achse als x-Wert gelesen"), (2, 6, "6", "den y-Wert von I bei x = 0 gelesen"), (3, 3, "3", "den y-Wert des Schnittpunkts statt den von II bei x = 0 genommen"),
-               (3, 6, "6", "den y-Wert von I bei x = 0 gelesen")],
-              "Die Geraden schneiden sich im Punkt (3 | 3), also L = {(3 | 3)}. Die Gerade II steigt von links unten nach rechts oben und trifft die y-Achse bei −3. Probe in I: 3 + 3 = 6.")
+              "Das Bild zeigt die Geraden zu I: x + y = 6 und zu II. Lies die Lösung des Systems ab und gib die Gleichung von II in der Form y = m · x + t an.",
+              "L = {(□ | □)}; II: y = □ · x + □", [3, 3, 2, -3], ["3", "3", "(3 + 3) : 3", "−3"],
+              [(1, 6, "6", "den Punkt (6 | 0) von I auf der x-Achse als x-Wert gelesen"), (2, 6, "6", "den y-Wert von I bei x = 0 gelesen"), (3, -2, "−2", "die Gerade II als fallend gelesen, obwohl sie steigt"), (3, 1, "1", "einen Schritt nach rechts und einen nach oben gezählt: Steigung 1"),
+               (4, 3, "3", "den y-Wert des Schnittpunkts statt den Achsenabschnitt von II genommen"), (4, 6, "6", "den y-Wert von I bei x = 0 gelesen")],
+              "Die Geraden schneiden sich im Punkt (3 | 3), also L = {(3 | 3)}. Die Gerade II trifft die y-Achse bei −3 (t = −3). Von dort geht sie 1 nach rechts und 2 nach oben: m = 2. Also II: y = 2x − 3. Probe in I: 3 + 3 = 6.")
 koord(e, [-1, 6], [-5, 7], graphen=[{"art": "linear", "m": -1, "t": 6, "name": "I"}, {"art": "linear", "m": 2, "t": -3, "name": "II"}])
 e["idee"] = "ablesen|Lösung und einen weiteren Wert am Bild lesen"
 B.luecken("grafisch", "korrektur", 2, "fehler", "fehler_detektiv",
@@ -273,9 +273,9 @@ B.zahl("loesung_parameter", "sicherung", 2, "umkehr", None,
        [(1.5, "(2 · 4 + 1 − 3) : 4", "die −3 mit falschem Vorzeichen auf die andere Seite gebracht"), (2.25, "(2 · 4 + 1) : 4", "die −3 vergessen"), (12, "2 · 4 + 1 + 3", "nicht durch 4 geteilt")],
        "Bei x = 4 hat die erste Gerade y = 2 · 4 + 1 = 9. Auch die zweite muss dort 9 haben: 4k − 3 = 9, also 4k = 12 und k = 3.")["idee"] = "umkehr|k aus dem bekannten Schnittpunkt"
 B.auswahl("loesung_parameter", "sicherung", 3, "begruenden", None,
-          "Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3?",
-          ["Die Taxis haben bei allen Strecken verschiedene Preise, denn B ist 5 € billiger als A.", "Die Taxis sind bei 5 km gleich teuer, denn dann ist x = 5 : (k − 3).",
-           "Die Taxis sind bei allen Strecken gleich teuer, denn beide steigen gleich schnell.", "Die Taxis sind bei 0 km gleich teuer, denn dann ist die Grundgebühr gleich."], 0,
+          "Taxi A kostet y = 3x + 5, Taxi B kostet y = k · x (x in km, y in €). Beim Gleichsetzen entsteht (k − 3) · x = 5. Was bedeutet das für k = 3, also wenn beide Preise je km um gleich viel steigen?",
+          ["Die Taxis haben bei jeder Strecke verschiedene Preise, denn B ist immer genau 5 € billiger als A.", "Die Taxis sind bei 5 km gleich teuer, denn dann ist x = 5 : (k − 3).",
+           "Die Taxis sind bei jeder Strecke gleich teuer, denn beide Preise wachsen um gleich viel je km.", "Die Taxis sind bei 0 km gleich teuer, denn dann ist die Grundgebühr gleich."], 0,
           {1: "durch k − 3 = 0 geteilt, das ist verboten", 2: "gleich schnell steigen mit gleich teuer verwechselt", 3: "die Grundgebühr von A (5 €) übersehen"},
           "Für k = 3 steht links 0 · x = 5, das ist für jedes x falsch. Beide Preise steigen um 3 € je km, aber A hat 5 € Grundgebühr, B keine. Der Unterschied bleibt immer 5 €: Die Geraden sind parallel.")["idee"] = "begruenden|parallele Geraden in der Sache deuten"
 
@@ -298,10 +298,10 @@ B.auswahl("sachaufgabe", "korrektur", 2, "umkehr", "umkehren",
           {1: "die Preise vertauscht", 2: "die Zahl der Personen mit dem Gesamtpreis vertauscht", 3: "einen falschen Preis für Erwachsene genommen"},
           "I zählt die Personen: x + y = 5. II zählt das Geld: Kinder zahlen 2 € je Kind (2x), Erwachsene 3 € je Erwachsenen (3y), zusammen 12 €. Das ist die erste Geschichte.")["idee"] = "umkehr|Gleichungen in eine Geschichte übersetzen"
 B.zahl("sachaufgabe", "sicherung", 2, "transfer", None,
-       "Ein Rechteck hat den Umfang 34 cm. Die Länge ist 5 cm größer als die Breite. Wie lang ist das Rechteck?",
+       "Ein Rechteck hat den Umfang 34 cm, das ist die Summe aller vier Seiten. Die längere Seite ist 5 cm länger als die kürzere. Wie lang ist die längere Seite?",
        11, "(34 : 2 + 5) : 2",
-       [(6, "(34 : 2 − 5) : 2", "die Breite statt der Länge angegeben"), (12, "34 : 2 − 5", "nicht durch 2 geteilt"), (17, "34 : 2", "nur den halben Umfang angegeben")],
-       "Mit l = Länge und b = Breite: I: l = b + 5, II: 2l + 2b = 34. Einsetzen: 2(b + 5) + 2b = 34, also 4b + 10 = 34 und b = 6. Dann l = 11. Probe: Umfang 2 · 11 + 2 · 6 = 34.", einheit="cm")["idee"] = "transfer|Rechteck mit Umfang"
+       [(6, "(34 : 2 − 5) : 2", "die kürzere statt der längeren Seite angegeben"), (12, "34 : 2 − 5", "nicht durch 2 geteilt"), (17, "34 : 2", "nur den halben Umfang angegeben")],
+       "Mit l = Länge und b = Breite: I: l = b + 5, II: 2l + 2b = 34. Einsetzen: 2(b + 5) + 2b = 34, also 4b + 10 = 34 und b = 6. Dann l = 11, das ist die längere Seite. Probe: Umfang 2 · 11 + 2 · 6 = 34.", einheit="cm")["idee"] = "transfer|Rechteck mit Umfang"
 B.auswahl("sachaufgabe", "sicherung", 3, "begruenden", None,
           "Auf einem Hof zählt Mia 10 Tiere, nur Hühner (2 Beine) und Kaninchen (4 Beine). Zusammen sind es 27 Beine. Was stimmt?",
           ["Das ist unmöglich, denn Hühner und Kaninchen haben zusammen eine gerade Zahl von Beinen.", "Es sind 7 Hühner und 3 Kaninchen, denn 7 · 2 + 3 · 4 sind 27 Beine.",

@@ -1,0 +1,902 @@
+{
+ "ab_i_texte": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ab_s_abschluss": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ab_s_flug_abschluss_einmal": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ab_s_flug_geschafft_robust": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "abgleich_ohne_expeditionen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "advent_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "aufgaben-auftrag1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "aufgaben-auftrag2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "aufgaben-auftrag3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bd_s1_bedingung_rechner": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bd_s2_bedingung_ausgabe": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "berichtigung-einkleidung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-4": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-5": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-6": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand-berichtigung-8": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung4": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung5": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung6": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung8a": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "bestand_berichtigung8b": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "cockpit_s1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "cockpit_s2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "dauer": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "diagnose-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "erklaerung_ee1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ex_f_expedition_familie": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ex_s_expedition": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fachwoerter": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fb_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "form_takt": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fp_s2_nacharbeit_924": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fp_s3_nacharbeit_929": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fp_s4_sperrfolge": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fp_s_faire_punkte": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ft_s_form_takt": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "fta": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "heft7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "i2_lernregeln": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "i3_lernregeln_nachpruefung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "i4_misch_ausgabe_wieder": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "i5_stufe_nachtragstest": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "i_pause": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "kl7l": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "la_3_besprochen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "la_4_kann_schon_fluege": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lb3_kann_wiederholen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lb3_nachbesserung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lb4_lehrplan_daten": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lb_lehrplan_felder": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lehrplan-kinder": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lehrplan_nacharbeit_907": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lehrplan_zuordnung_voraussetzungen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lk_s_thema_je_klasse": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lm_s_lehrplan_matrix": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "luecken58": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lw_s_wackelt_status": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "lz_s_ladezeit": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nacharbeit_907": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nb_s2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nb_s_nachbessern": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nb_s_nachbessern_drei_in_folge": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nf_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "nt_s_nachtest_menge": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "papier-test-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "potenz_1_themen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "potenz_2_lehrplan_texte": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rb_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rb_s_regelbezug": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rd_s_reise": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "regeln-uebersicht": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rk_d_karte_felder": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-10": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-11": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-12": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-13": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-14": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-15": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-4": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-5": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-6": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-8": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-9": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-formeln": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend-heft7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend10": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend11": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend12": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend13": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend14": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend15": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend4": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend4_rest": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend5": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend6": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend8": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend9": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend_formeln": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "rollend_heft7": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "schritt1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "sj_s3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "sj_s_schuljahr": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "tempo_s1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "tempo_s1@migration": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "testaufgaben-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "testaufgaben1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "tl_s_teilung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest-1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest-1a": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest-1b": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest-2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest-3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_s2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_w1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_w1_ueberschlag": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_w2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "vtest_w3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_d2_klassen_zuordnung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_d2_teil2_lineare_gleichungen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_d2_teil3_block_thema": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_d2_thema_winkelsaetze": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_d_stufen_stand": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_e2_plan_fluege_abwaehlbar": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_e3_auftraege_bezug": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_e_ort_fertig_bei_abwahl": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_einheit_abgleichen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_einheit_importieren": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_f_stufen_typ_bonus": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_jahrgang_plan_inhalte": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_klassen_rs_ib_fest": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_lehrplan_gliederung": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_lehrplan_uebersicht": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_lern_zugaenge_plan": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_lernkarten_meisterschaft": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_lernstand": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_luecken_themen_quito": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_r1_wiederholung_stufe_zurueck": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_r2_fehlermuster_zweiter_versuch": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_r3_wiederholung_lerntage": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w150_sitzt_regel_6_mit_schwer": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_a_gesperrt_pruefen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_h8_misch_fehler_offen_lassen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_h_muss": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_h_sollte": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_t1_punkteregel": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_t3_mischkarten": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w176_t4_expeditionen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "w177_nachtragstest": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd5_staffel_drosseln": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd6": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd_4b_stau_strecken": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd_s3_frische_aufgaben": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd_s4_nacharbeit_921": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "wd_s_wiederholungen": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ww_s": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ww_s3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ww_s3_wackelt": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "ww_s_wackelt": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "zd_s1": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "zd_s2": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "zd_s3": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "zd_s3b": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ },
+ "zp_s_zusatz_plan": {
+  "eingespielt": null,
+  "aenderung": null,
+  "am": null
+ }
+}

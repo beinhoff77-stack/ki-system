@@ -228,6 +228,8 @@ async function setup(t, opt = {}) {
       if (opt.anpassen && e) e = opt.anpassen(b.aktion, e, d) || e; // Schritt D: Antwort nach einer Migration nachbilden
       else if (opt.anpassen?.neueAktionen) e = opt.anpassen(b.aktion, null, d) || e; // Aktionen, die der Standard-Mock nicht kennt (LM-S)
     } catch (err) { await route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: err.message }) }); return; }
+    // 0.99.4b: alter Server ohne Cockpit antwortet wie der echte mit „Unbekannte Aktion“ (der Rückfall gilt dann je Kind; eine unvollständige Antwort nur je Abruf)
+    if (e === undefined && b.aktion === 'schule_cockpit_lesen') { await route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Unbekannte Aktion: schule_cockpit_lesen' }) }); return; }
     // Abflugtafel abgeschaltet: die Tafel erscheint nur noch ohne Kartendaten – page._ohneKarte (true oder Funktion) lässt den Server keine Karte liefern
     if (b.aktion === 'schule_reise_karte' && (page._ohneKarte === true || (typeof page._ohneKarte === 'function' && page._ohneKarte(d)))) e = null;
     if (opt.verzoegerung) await new Promise((r) => setTimeout(r, opt.verzoegerung)); // WK F5: Serverzeit nachstellen
@@ -1898,7 +1900,7 @@ test('LA-2/LS: Startseite „Was ist los?“ – Zu tun rot → gelb → blau mi
   const b = page.locator('.lst-kind', { hasText: 'Kind B' });
   assert.equal(await b.locator('.lst-z-woche .lst-wert').innerText(), 'kein Lerntag in 4 Wochen · Vorwoche 0');
   assert.match(await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-woche .lst-wert').innerText(), /^2 Lerntage · zuletzt heute · Vorwoche 0$/);
-  assert.match(await b.locator('.lst-z-wackelt dd').innerText(), /^nichts offen ✓\s*· Rückreise Pisa$/);
+  assert.match(await b.locator('.lst-z-wackelt dd').innerText(), /^keine Etappe wackelt ✓\s*· Rückreise Pisa$/);
   assert.equal(await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-wackelt a').textContent(), '1 Etappe wackelt›');
   // Weg fällt: Tabelle mit GYM/RS/IB, Ampel-Zellen, Versal-Etiketten
   assert.equal(await page.locator('table, .amp-rot, .amp-gelb, .amp-gruen, #main .lst .eyebrow').count(), 0);
@@ -5778,13 +5780,15 @@ for (const [id, typ, mehr] of [[701, 'direkt'], [702, 'erkennen'], [703, 'direkt
 Object.assign(AUFG, FT);
 // Server nach FT-S: einheit_lesen mit den Form-Takt-Bordkarten der Etappe „stellenwert“; Antworten halten die Etappe offen (sie soll hier nicht landen)
 // ohneKarte: Antwort ohne `karte` (so nach der ersten nicht zählenden Bordkarte); daneben: `bearbeitungen` neben statt in `karte`
-const ftServer = ({ felder = {}, ids, extra = {}, bearbeitungen = null, ohneKarte = false, daneben = false } = {}) => { let n = 0; return (aktion, e) => {
+// mitzaehlen (0.99.4b): der Nachbau merkt sich abgeschlossene Bordkarten (endgültige Antwort, ohne Mischkarte) und liefert beim nächsten Lesen bearbeitungen + diese Zahl
+const ftServer = ({ felder = {}, ids, extra = {}, bearbeitungen = null, ohneKarte = false, daneben = false, mitzaehlen = false } = {}) => { let n = 0, fertig = 0; return (aktion, e, d = {}) => {
+  if (mitzaehlen && aktion === 'schule_uebung_pruefen' && e && !e.nochmal && e.format_ok !== false && !e.misch) fertig++;
   if (aktion === 'schule_uebung_pruefen' && e.karte) { n++;
     const b = bearbeitungen !== null ? { bearbeitungen: bearbeitungen + n } : {};
     if (ohneKarte) { const { karte: _k, ...rest } = e; return { ...rest, ...(daneben ? b : {}) }; }
     return { ...e, karte: { ...e.karte, sitzt: false, neu_sitzt: false, fertig: false, eigene_loesungen: 0, folge: 0, folge_ziel: 3, typen_anzahl: 0, typen_noetig: 1, ...(daneben ? {} : b) }, ...(daneben ? b : {}) }; }
   if (aktion !== 'schule_einheit_lesen') return null;
-  const x = neueRegel({ stellenwert: felder })(aktion, e);
+  const x = neueRegel({ stellenwert: mitzaehlen ? { ...felder, bearbeitungen: (felder.bearbeitungen || 0) + fertig } : felder })(aktion, e);
   x.uebungen = [...x.uebungen.filter((a) => a.lernziel !== 'stellenwert'), ...ids.map((id) => zeig(AUFG[id]))]; Object.assign(x, extra); return x; }; };
 const ftGezeigt = (calls) => calls.filter((c) => c.aktion === 'schule_uebung_pruefen').map((c) => c.daten.aufgabe_id);
 async function ftBeantworte(page, nr, richtig) {
@@ -7491,7 +7495,7 @@ test('LS: Zu tun – jede Zeilenart mit Ziel rechts, „n Fehler offen – am me
   const a = page.locator('.lst-kind', { hasText: 'Kind A' });
   assert.equal(await a.locator('.lst-z-wackelt a').textContent(), '7 Fehler offen›');
   assert.equal(await a.locator('.lst-z-wackelt a').getAttribute('aria-label'), 'Was wackelt bei Kind A: 7 Fehler offen');
-  assert.equal(await page.locator('.lst-kind', { hasText: 'Kind B' }).locator('.lst-z-wackelt a').textContent(), 'nichts offen ✓');
+  assert.equal(await page.locator('.lst-kind', { hasText: 'Kind B' }).locator('.lst-z-wackelt a').textContent(), 'keine Fehler offen ✓');
   // Abrufe: jede Aktion genau einmal, je echtem Kind einmal Lernstand und Analyse (Testkind nicht), kein schule_wackelt_lesen
   await page.waitForTimeout(300);
   const n = lsZaehle(calls);
@@ -10272,7 +10276,7 @@ test('ZD-S3 (b55c8b4e): kein Grundtempo je nicht_bestimmbar_weil (Lerntage / nic
 const CK_FOTOS = '/home/claude/arbeit/0994-fotos';
 const ckAufg = (id, text, wert, weg = true) => ({ id, antworttyp: 'zahl', frage: { text }, loesung: { wert }, ...(weg ? { loesungsweg: `So geht es bei ${text}` } : {}) });
 const ckSt = (a, b, c) => ({ 1: { falsch: a[0], bearbeitet: a[1] }, 2: { falsch: b[0], bearbeitet: b[1] }, 3: { falsch: c[0], bearbeitet: c[1] } });
-function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = false, s2vor = false, s2Themen = false } = {}) {
+function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = false, s2vor = false, s2Themen = false, aendern = null } = {}) {
   const rk = rkServer(); const italien = rk.daten.kontinente.flatMap((k) => k.fluege).find((f) => Number(f.thema_id) === 15); const c0 = italien.staedte[0];
   const st = { beob: new Map(), anfragen: new Map(), calls: [], nextId: 7, fehlerEinmal };
   st.beob.set('runden', { id: 5, am: '2026-12-02T09:00:00Z', tag: '2026-12-02', von: 'eltern:App' });
@@ -10356,7 +10360,7 @@ function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = fa
           neue_aufgabe: neu }; }) } };
   };
   const f = (aktion, e, d) => {
-    if (aktion === 'schule_cockpit_lesen') { st.calls.push({ aktion, ...d }); return lesen(); }
+    if (aktion === 'schule_cockpit_lesen') { st.calls.push({ aktion, ...d }); return aendern ? aendern(lesen(), d, st) : lesen(); }
     if (aktion === 'schule_cockpit_beobachten') { st.calls.push({ aktion, ...d });
       if (!(typeof d.anfrage_id === 'string' && d.anfrage_id.length >= 8 && d.anfrage_id.length <= 100)) throw new Error('anfrage_id: 8–100 Zeichen');
       const schl = JSON.stringify([d.einheit_id, d.lernziel, !!d.zurueck, d.beobachten_id ?? null]);
@@ -10663,14 +10667,117 @@ test('COCKPIT-S1: Eltern-Startseite zeigt dieselbe Zahl wie das Cockpit (zahlen.
     assert.ok(calls.some((c) => c.aktion === 'schule_cockpit_lesen'), 'Cockpit gefragt'); assert.ok(calls.some((c) => c.aktion === 'schule_wackelt_analyse'), 'Rückfall: alte Zählung');
     assert.doesNotMatch((await page.locator('.lst-ww').allInnerTexts()).join(' '), /zu besprechen/); await page.close(); }
 });
+// ---------- 0.99.4b: Nachbesserung nach Urteil 1365 (Gegenprüfung App 0.99.4) ----------
+const ck503 = (page, kaputt) => page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+  if (kaputt(b.aktion, b.daten || {})) { await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst gerade nicht erreichbar' }) }); return; }
+  await route.fallback(); });
+test('1365-1: Startseite – Cockpit, alte Zählung und Lernstand gleichzeitig 503 → „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (kein Häkchen); Wiederholung ohne Neuladen; nur alte Zählung → „n Fehler offen“ (erkennbar andere Zählung)', async (t) => {
+  require('node:fs').mkdirSync(CK_FOTOS, { recursive: true });
+  const srv = ckServer(), ww0 = wwServer().anpassen; const beide = (a, e, d) => (a === 'schule_wackelt_analyse' ? ww0(a, e, d) : srv(a, e, d)); beide.neueAktionen = true; // Server mit Cockpit und alter Zählung
+  const { page } = await setup(t, { anpassen: beide }); await page.setViewportSize({ width: 1280, height: 900 });
+  let kaputt = new Set(['schule_cockpit_lesen', 'schule_wackelt_analyse', 'schule_lernstand']); await ck503(page, (a) => kaputt.has(a));
+  await page.goto(origin + '/#/lernen'); await page.locator('.lern-zutun').waitFor(); await page.locator('.lst-ww-unbekannt').first().waitFor();
+  const ww = async () => (await page.locator('.lst-z-wackelt dd').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim());
+  const w1 = await ww(); assert.equal(w1.length, 2); for (const x of w1) { assert.match(x, /^Stand gerade nicht abrufbar Erneut versuchen$/, x); assert.doesNotMatch(x, /✓|nichts/); }
+  assert.match(await page.locator('.lern-zutun').innerText(), /Was wackelt – Stand gerade nicht abrufbar/);
+  assert.doesNotMatch(await page.locator('.lern-zutun').innerText(), /kein Lerntag/, 'Lernstand unbekannt ist kein „kein Lerntag“');
+  assert.match(await page.locator('.lst-z-woche dd').first().innerText(), /Stand gerade nicht abrufbar/);
+  assert.equal(await page.locator('.lst-ww-ok').count(), 0, 'kein Häkchen');
+  await page.screenshot({ path: `${CK_FOTOS}/1365-startseite-unbekannt-1280.png` });
+  await page.evaluate(() => { window.__ohneNeuladen = 1; });
+  kaputt = new Set(['schule_cockpit_lesen']); // jetzt geht nur die alte Zählung
+  await page.locator('.lst-ww-nochmal').first().click(); await page.waitForFunction(() => /Fehler offen/.test(document.querySelector('.lst-z-wackelt')?.textContent || '') && !document.querySelector('.lst-ww-unbekannt'));
+  assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1, 'ohne Neuladen der Seite');
+  const w2 = await ww(); for (const x of w2) { assert.match(x, /Fehler offen/, x); assert.doesNotMatch(x, /zu besprechen/); }
+  assert.match(await page.locator('.lst-ww').first().getAttribute('title'), /bisherige Zählung/);
+  kaputt = new Set(); await page.evaluate(() => render()); await page.waitForFunction(() => /zu besprechen/.test(document.querySelector('.lst-z-wackelt')?.textContent || ''));
+  assert.ok((await ww()).every((x) => /^2 zu besprechen/.test(x)));
+});
+test('1365-1b: Zahlen mit falschem Typ → unbekannt statt 0 (Startseite: „Stand gerade nicht abrufbar“; Cockpit: „?“); unvollständige Antwort für ein Kind → Rückfall nur für dieses Kind und nur für diesen Abruf', async (t) => {
+  { const srv = ckServer({ aendern: (r) => { r.zahlen.oben = 'zwei'; const e = r.fluege[0].etappen[0]; e.falsch = 'drei'; e.gewicht = 'vier'; e.bearbeitet = { x: 1 }; e.stufen[2].falsch = '2a'; r.fluege[0].falsch = null; r.fluege[0].bearbeitet = 'viele'; return r; } });
+    const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst-ww-unbekannt').first().waitFor(); assert.equal(await page.locator('.lst-ww-ok').count(), 0);
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor();
+    const z1 = page.locator('.wc-bereich.zb .wc-e').first();
+    assert.match((await z1.locator('.wc-zahl').innerText()).replace(/\s+/g, ' '), /^\? \/ \? ?unbekannt$/);
+    assert.match(await z1.locator('.wc-warum').innerText(), /\? Fehler in 10 Lerntagen/);
+    assert.deepEqual(await z1.locator('.wc-sb .wc-b').allInnerTexts(), ['1/6', '?/8', '–']);
+    assert.match((await page.locator('.wc-bereich.zb .wc-agk').first().innerText()).replace(/\s+/g, ' '), /0 von \? falsch|\? von \? falsch/);
+    assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').count(), 0, 'Reiter ohne Zahl statt 0');
+    await page.close(); }
+  { let n = 0; const srv = ckServer({ aendern: (r, d) => (d.lernender_id === 1 && n++ === 0 ? { ok: true, stand: 1, lernender_id: 1 } : r) }); // erste Antwort für Kind 1 ohne fluege
+    const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww, .wk-karte, .ls-wackelt').first().waitFor(); assert.equal(await page.locator('.wc').count(), 0, 'Kind 1: Rückfall');
+    await page.goto(origin + '/#/kind/2-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 2: Cockpit (kein globaler Rückfall)
+    await page.goto(origin + '/#/kind/1-ueberblick'); await page.waitForTimeout(200); await page.evaluate(() => lernVergessen(1));
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 1, nächster Abruf: wieder Cockpit
+    await page.close(); }
+});
+test('1365-2: Beobachten gespeichert, danach Lesen 503 → „Gespeichert …“ und „Liste nicht aktuell – Erneut laden“ getrennt (kein Rückgängig, kein zweites Schreiben); Erneut laden liest nur; dasselbe bei „Nicht mehr beobachten“', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 820, 1180);
+  let lesenKaputt = false; await ck503(page, (a) => lesenKaputt && a === 'schule_cockpit_lesen');
+  const beob = () => srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten');
+  const zb = page.locator('.wc-bereich.zb'); const z1 = zb.locator('.wc-e').first(); await z1.locator('.wc-t').click();
+  lesenKaputt = true; await z1.getByRole('button', { name: /^Beobachten/ }).click();
+  const banner = page.locator('.wc-veraltet'); await banner.waitFor(); await page.locator('.wc-toast', { hasText: 'Die Liste konnte nicht neu geladen werden' }).waitFor();
+  assert.match(await page.locator('.wc-toast').innerText(), /^Gespeichert: „Stellenwert“ steht unter Beobachtung\. Die Liste konnte nicht neu geladen werden\.\s*Erneut laden$/);
+  assert.equal(await page.locator('.wc-toast').getByRole('button', { name: 'Rückgängig' }).count(), 0, 'kein Rückgängig auf veralteter Liste');
+  assert.match((await banner.innerText()).replace(/\s+/g, ' '), /Gespeichert: „Stellenwert“ steht unter Beobachtung\. Die Liste konnte nicht neu geladen werden \(Dienst gerade nicht erreichbar\) – sie zeigt noch den alten Stand\. Erneut laden/);
+  assert.equal(await z1.locator('.wc-gesp').innerText(), 'gespeichert – Liste nicht aktuell'); assert.equal(await z1.getByRole('button', { name: /^Beobachten/ }).count(), 0, 'nicht doppelt schreiben');
+  assert.equal(beob().length, 1); assert.deepEqual((await ckMasse(page)).klein, []);
+  await page.waitForTimeout(6500); assert.ok(await banner.isVisible(), 'Hinweis bleibt stehen (nicht nur Meldung)');
+  await page.screenshot({ path: `${CK_FOTOS}/1365-beobachten-lesen-503-820.png` });
+  const n0 = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen').length;
+  await banner.getByRole('button', { name: 'Erneut laden' }).click(); await page.locator('.wc-toast', { hasText: 'Stand konnte nicht neu geladen werden' }).waitFor(); // noch 503: Hinweis bleibt
+  assert.ok(await banner.isVisible()); assert.match(await banner.innerText(), /Gespeichert: „Stellenwert“/); assert.equal(beob().length, 1);
+  lesenKaputt = false; await banner.getByRole('button', { name: 'Erneut laden' }).click(); await banner.waitFor({ state: 'detached' });
+  await page.locator('.wc-toast', { hasText: '„Stellenwert“ steht jetzt unter Beobachtung.' }).getByRole('button', { name: 'Rückgängig' }).waitFor();
+  assert.equal(beob().length, 1, 'Erneut laden schreibt nicht'); assert.ok(srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen').length > n0, 'nur gelesen');
+  assert.equal(await zb.locator('.wc-e').count(), 1); assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').innerText(), '1');
+  // Nicht mehr beobachten
+  await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); const r = page.locator('#wc-ub-1 .wc-e', { hasText: 'Runden' }); await r.locator('.wc-t').click();
+  lesenKaputt = true; await r.getByRole('button', { name: /Nicht mehr beobachten/ }).click(); await banner.waitFor();
+  assert.match(await banner.innerText(), /Gespeichert: „Runden“ wird nicht mehr beobachtet\./); assert.equal(await page.locator('.wc-toast').getByRole('button', { name: 'Rückgängig' }).count(), 0);
+  assert.equal(await r.getByRole('button', { name: /Nicht mehr beobachten/ }).count(), 0); assert.equal(beob().length, 2);
+  lesenKaputt = false; await banner.getByRole('button', { name: 'Erneut laden' }).click(); await banner.waitFor({ state: 'detached' });
+  await page.locator('.wc-toast', { hasText: '„Runden“ wird nicht mehr beobachtet.' }).waitFor(); assert.equal(beob().length, 2);
+  assert.match(await page.locator('#wc-ub-1 .wc-e', { hasText: 'Runden' }).locator('.wc-warum').innerText(), /einzelne Fehler/);
+});
+test('1365-3: Aufgabenmaterial aus frage.grafik in der Fehlerzeile (Rechenkette und Tabelle als Tabelle, Zeichnung, Zahlenstrahl) wie beim Üben; Fokus bleibt nach „Lösungsweg zeigen“ an derselben Fehlerzeile', async (t) => {
+  const GR = { 901: { typ: 'tabelle', kopf: ['', 'Start', '1. Schritt', '2. Schritt', '3. Schritt', 'Ende'], zeilen: [['Rechenkette', 'x', '+ 8', '× 5', '− 4', '56']] },
+    902: { typ: 'tabelle', kopf: ['x', 'y'], zeilen: [['1', '3'], ['2', '6'], ['3', '?']] },
+    903: { typ: 'figur', punkte: { A: [0, 0], B: [4, 0], C: [4, 3] }, flaeche: ['A', 'B', 'C'], linien: [['A', 'B', 'c = 4 cm'], ['B', 'C', 'a = 3 cm'], ['A', 'C', 'b = ?']] },
+    904: { start: 0, ende: 100, abschnitte: 10, pfeil: 3, beschriftet: 'anfang_ende' } };
+  for (const [b, h] of [[390, 844], [1280, 900]]) {
+    const { page } = await ckOeffnen(t, b, h, { aendern: (r) => { for (const x of r.fluege[0].etappen[0].fehler) if (GR[x.versuch_id]) x.aufgabe.frage.grafik = GR[x.versuch_id]; return r; } });
+    const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); const fl = z1.locator('.wc-f'); await fl.first().waitFor();
+    const g0 = fl.nth(0).locator('.wc-grafik'); await g0.locator('table').waitFor();
+    assert.match((await g0.innerText()).replace(/\s+/g, ' '), /Rechenkette x \+ 8 × 5 − 4 56/);
+    assert.match((await fl.nth(1).locator('.wc-grafik').innerText()).replace(/\s+/g, ' '), /x y 1 3 2 6 3 \?/);
+    assert.equal(await fl.nth(2).locator('.wc-grafik svg.lern-zeichnung').count(), 1, 'Zeichnung'); assert.match(await fl.nth(2).locator('.wc-grafik svg').getAttribute('aria-label'), /\S/);
+    assert.equal(await fl.nth(3).locator('.wc-grafik svg').count(), 1, 'Zahlenstrahl');
+    // gleiche Darstellung wie beim Üben
+    const gleich = await page.evaluate((g) => { const a = lernFrageGrafik({ antworttyp: 'zahl', frage: { grafik: g } }).outerHTML; const u = lernAufgabe({ id: 1, antworttyp: 'zahl', frage: { text: 't', grafik: g } }, null).node.querySelector('.lern-tabelle, table')?.closest('.lr-tafel-roll, div')?.outerHTML; return !!u && a.includes('<table') && u.includes('<table'); }, GR[901]);
+    assert.ok(gleich, 'Übungsansicht zeigt dieselbe Tabelle');
+    const m = await ckMasse(page); assert.equal(m.quer, false, `${b}: kein Querrollen`); assert.deepEqual(m.klein, []);
+    await page.screenshot({ path: `${CK_FOTOS}/1365-fehlerzeile-grafik-${b}.png`, fullPage: true });
+    // Fokus: Tastatur auf „Lösungsweg zeigen“ der Fehlerzeile 3 (die erste hat auch einen) → Fokus bleibt an Zeile 3
+    const knopf = fl.nth(2).getByRole('button', { name: 'Lösungsweg zeigen' }); await knopf.focus(); await page.keyboard.press('Enter');
+    await fl.nth(2).locator('.wc-weg').waitFor();
+    const fok = await page.evaluate(() => [document.activeElement?.textContent, document.activeElement?.closest('.wc-f')?.dataset.versuch]); assert.deepEqual(fok, ['Lösungsweg verbergen', '903']);
+    await page.keyboard.press('Enter'); await page.waitForFunction(() => !document.querySelector('[data-versuch="903"] .wc-weg'));
+    assert.deepEqual(await page.evaluate(() => [document.activeElement?.textContent, document.activeElement?.closest('.wc-f')?.dataset.versuch]), ['Lösungsweg zeigen', '903']);
+    await page.close(); }
+});
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();
-  { const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704], felder: { bearbeitungen: 3 }, bearbeitungen: 3 }) });
+  { const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704], felder: { bearbeitungen: 3 }, bearbeitungen: 3, mitzaehlen: true }) });
     await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 4 · ROM/).waitFor();
     await tippe(page, ['5']); await page.getByText('Noch nicht – du hast einen zweiten Versuch.').waitFor(); assert.match(await kopf(page), /^BORDKARTE 4 · ROM/, 'zweiter Anlauf: gleiche Nummer');
     await tippe(page, ['5']); await page.locator('.lr-rueck-falsch').waitFor(); assert.match(await kopf(page), /^BORDKARTE 4 · ROM/);
     await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click(); await page.getByText(/BORDKARTE 5 · ROM/).waitFor();
-    await page.reload(); await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); // Neuladen: Stand des Servers (Nachbau liefert beim Lesen weiter 3)
+    assert.equal(calls.filter((c) => c.aktion === 'schule_uebung_pruefen').length, 2, 'eine Bordkarte in zwei Anläufen');
+    await page.reload(); await page.getByText(/BORDKARTE 5 · ROM/).waitFor(); // 0.99.4b: Neuladen – der Nachbau zählt die abgeschlossene Bordkarte mit (bearbeitungen 4 → Nummer 5)
     await page.goto(origin + '/#/lerneinheit/1-1-ueben-2'); await page.getByText(/BORDKARTE 1 · /).waitFor(); // andere Etappe ohne Bearbeitungen
     await page.close(); }
   { const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702], felder: { sitzt: true, fertig: true, faellig: true, eigene_loesungen: 3, folge: 3, typen_anzahl: 1, bearbeitungen: 7 } }) });

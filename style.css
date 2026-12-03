@@ -6562,6 +6562,17 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .wc-selbst { margin-left: 0; }
 @media (min-width: 760px) { .wc.wc-ohne-wahl .wc-spalten, .wc.wc-ohne-wahl .wc-z { grid-template-columns: 14px minmax(0, 1fr) 100px 212px; } .wc-panel { padding-left: 26px; } .wc-f { margin-left: 0; } }
 
+/* 0.99.4b (Urteil 1365): unbekannter Stand auf der Startseite, Liste nicht aktuell im Cockpit, Aufgabenmaterial in der Fehlerzeile */
+.lst-ww-unbekannt { color: var(--warn); font-weight: 600; }
+.lst-ww-unbekannt:hover { text-decoration: none; }
+.lst-ww-nochmal { margin-left: 8px; min-height: 44px; }
+.wc-veraltet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 12px; background: var(--warn-bg); color: var(--text); font-size: 14px; line-height: 1.4; }
+.wc-veraltet span { flex: 1 1 260px; }
+.wc-veraltet button { min-height: 44px; padding: 0 14px; font-weight: 600; }
+.wc-gesp { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 650; color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 0 6px; line-height: 18px; }
+.wc-grafik { margin: 6px 0 4px 30px; max-width: 100%; overflow-x: auto; }
+.wc-grafik .lr-bild { margin: 0; }
+
 /* 0.99.5: Cockpit Schritt 2 (Entwurf 5j: index.html – Kennzeichen, „Besprechung fortsetzen“, „Frühere Besprechungen“) */
 .wc-wieder { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 650; color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; vertical-align: 1px; }
 .wc-br { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 4px 12px 4px 14px; min-height: 60px; }

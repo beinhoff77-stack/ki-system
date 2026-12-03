@@ -72,10 +72,17 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - **Bordkarten-Nummer** (Entscheidung des Nutzers): Die Nummer zählt je Etappe weiter, auch nach Pause oder Neuladen: Nummer = `bearbeitungen` der Etappe (Server, Form-Takt: Übungsversuche ohne Test und ohne Mischkarte, zweiter Anlauf nicht extra) + in dieser Sitzung abgeschlossene Bordkarten der Etappe + 1. Mischkarten: „BORDKARTE · AUS DEINER REISE“ ohne Nummer, zählen nicht mit; zweiter Anlauf behält die Nummer; altes Design „AUFGABE n“ ebenso. Ohne `bearbeitungen` (alter Server) ab 1 je Sitzung.
 - Versionen 0.99.4 überall, Cache v198.
 
+### Nachbesserung 0.99.4b (Gegenprüfung, Werkstatt-Urteil 1365 „Nein“) – Version bleibt 0.99.4 / v198, noch nicht live
+- **1. Keine falsche Entwarnung auf der Eltern-Startseite:** Scheitern Cockpit und alte Zählung (oder ist die Zahl unlesbar), steht in der Kachel „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (zeichnet die Startseite neu, ohne die Seite neu zu laden) und in „Zu tun“ „Kind: Was wackelt – Stand gerade nicht abrufbar“ – nie ein Häkchen. Scheitert das Cockpit und nur die alte Zählung antwortet, bleibt deren Beschriftung („n Fehler offen“, bei 0 „keine Fehler offen ✓“, Hinweis „bisherige Zählung“). Die Lernstand-Quelle („n Etappen wackeln“, bei 0 „keine Etappe wackelt ✓“) gilt nur noch, wenn der Server beide neuen Zählungen nicht kennt und der Lernstand da ist. Ist der Lernstand nicht abrufbar, steht bei „Diese Woche“ und „Bordkarten“ „Stand gerade nicht abrufbar“, und „Zu tun“ meldet kein „kein Lerntag“. Test „1365-1“.
+- **2. Beobachten/Zurückholen und Lesefehler getrennt:** Gelingt das Schreiben, aber das anschließende Lesen nicht, meldet die Seite „Gespeichert: … Die Liste konnte nicht neu geladen werden.“ und lässt einen Hinweis „… sie zeigt noch den alten Stand – Erneut laden“ stehen, bis ein Lesen gelingt; die betroffene Etappe trägt „gespeichert – Liste nicht aktuell“ und hat keine Knöpfe (nichts doppelt schreiben); kein „Rückgängig“ auf der veralteten Liste. „Erneut laden“ liest nur. Nach erfolgreichem Lesen kommt die übliche Meldung (mit „Rückgängig“). Ebenso bei „Nicht mehr beobachten“. Test „1365-2“.
+- **3. Aufgabenmaterial in der Fehlerzeile:** `frage.grafik` erscheint unter der Aufgabe mit derselben Darstellung wie beim Üben (`lernFrageGrafik` = Regel aus `lernAufgabe`: Zahlenstrahl, sonst `lernBild` mit allen Arten der Übungsansicht – Tabelle/Rechenkette, Koordinaten, Figur, Säulen, Kreis, Boxplot, Baum, Thermometer, Bruchstreifen, Stellentafel); unbekannte Art: Hinweis statt Weglassen. Test „1365-3“ (Rechenkette, Tabelle, Figur, Zahlenstrahl; 390 und 1280 ohne Querrollen).
+- Nacharbeit: Fokus nach „Lösungsweg zeigen/verbergen“ bleibt am selben Versuch (Knöpfe tragen einen Schlüssel aus Versuch und Aktion; Test 1365-3). Rückfall auf die alte Ansicht je Kind („Unbekannte Aktion“) bzw. nur für den einen Abruf (Antwort ohne `fluege`), nicht mehr global (Test 1365-1b; Vorladen geht über `lernCockpitHolen`). Zahlen mit falschem Typ erscheinen als „?“/„unbekannt“, Reiter ohne Zahl, Startseite „Stand gerade nicht abrufbar“ (Test 1365-1b). Nummerntest: der Nachbau zählt abgeschlossene Bordkarten mit, nach Neuladen BORDKARTE 5 (Test „0.99.4: Bordkarten-Nummer …“). Der Test-Nachbau antwortet ohne Cockpit wie der echte alte Server mit „Unbekannte Aktion“.
+- md5 unten: Stand nach der Nachbesserung (geändert: lernen.js, style.css; übrige Dateien wie 0.99.4).
+
 | Datei | md5 |
 |---|---|
-| lernen.js | ec6dbcfdb6a97fdf26e9e6c43d7c6fa5 |
-| style.css | f78ef7b24ded200e2afa07d6ac6369ca |
+| lernen.js | 49df13186583c89bdc3dcfb1b274cdb8 |
+| style.css | a307b58466d7b26cd4ba8fb8c0b39903 |
 | sw.js | 2609c21bdb8290f7acf89052f820d8a1 |
 | index.html | 373dce7b2e941890bc1d0028a5f0319a |
 | lernen/index.html | 9c5caaf3f0f7e3a46c8131e143ddcc8b |

@@ -1420,13 +1420,13 @@ async function viewLernen() {
   const stand0 = lernStand, tok0 = lernSpeicherToken; // 1199: Stand beim Abruf (nicht beim Hinterlegen)
   const [lsAlle, wwAlle] = await Promise.all([Promise.all(echte.map((k) => lernCall('schule_lernstand', { lernender_id: k.id }).catch(() => null))),
     // 0.99.4: Zahl aus dem Cockpit (zahlen.oben, dieselbe wie am Reiter); nur ohne brauchbare Cockpit-Antwort wie bisher schule_wackelt_analyse
-    Promise.all(echte.map((k) => (lernCockpitBekannt === false ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(k.id))
-      .then((x) => (x.art === 'ok' ? { art: 'cockpit', r: x.r } : lernWwHolen(k.id, { tage: wwTage })))))]);
+    Promise.all(echte.map((k) => (lernCockpitAlt(k.id) ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(k.id))
+      .then((x) => (x.art === 'ok' ? { art: 'cockpit', r: x.r } : lernWwHolen(k.id, { tage: wwTage }).then((w) => ({ ...w, cockpitFehler: x.art === 'fehler' }))))))]);
   if (!live()) return;
   echte.forEach((k, i) => { if (wwAlle[i].art === 'ok') lernVorabSetzen('schule_wackelt_analyse', { lernender_id: k.id, tage: wwTage }, wwAlle[i].r, { stand: stand0, token: tok0 }); });
   // 0.99.4: Cockpit-Antwort für „Was wackelt“ desselben Kindes einmal hinterlegen – der Tipp auf die Zahl lädt sie nicht noch einmal
   echte.forEach((k, i) => { if (wwAlle[i].art === 'cockpit') lernVorabSetzen('schule_cockpit_lesen', { lernender_id: k.id }, wwAlle[i].r, { stand: stand0, token: tok0 }); });
-  const lagen = new Map(echte.map((k, i) => [k.id, { ...lernKindLage(u, k, lsAlle[i]), ww: lernLsFehler(wwAlle[i]) }]));
+  const lagen = new Map(echte.map((k, i) => [k.id, { ...lernKindLage(u, k, lsAlle[i]), ww: lernLsFehler(wwAlle[i], lsAlle[i]) }]));
   const neueAntworten = (rm?.rueckmeldungen || []).filter((r) => r.antwort && r.status !== 'offen' && (!r.am || lernTageSeit(r.beantwortet_am || r.am) <= 7));
   const nachschlagen = lernLsLinks('Nachschlagen', 'lern-nachschlagen lst-nach', [['#/lehrplan', 'Lehrplan', 'Themen Klasse 5–10, Fahrplan'],
     ['#/regeln', 'Regeln', 'Regel-Universum, Blätter für Eltern'], ['#/expeditionen', 'Expeditionen', 'in mehreren Schritten lösen'], // RU-App: Regeln (lernen-regeln.js)
@@ -1461,13 +1461,17 @@ function lernLsLinks(titel, klasse, eintraege, kopfLink = null) {
 }
 // LS: offene Fehler je Kind. Neue Zählung („Was wackelt“, schule_wackelt_analyse mit stand ≥ 3) – sonst null (dann die bisherige Quelle: wackelnde Etappen aus schule_lernstand).
 // „am meisten bei …“: das Thema mit den meisten offenen Fehlern aus derselben Antwort (auswertung.themen, nach offen sortiert) – kein Zusatzabruf.
-function lernLsFehler(ww) {
-  if (ww?.art === 'cockpit') { const r = ww.r; const n = Number(r.zahlen?.oben ?? r.fluege.reduce((a, f) => a + f.etappen.filter((e) => e.bereich === 'oben').length, 0)) || 0;
-    return { n, tage: Number(r.fenster?.lerntage) || null, lerntage: true, cockpit: true }; }
-  if (ww?.art !== 'ok') return null;
-  const r = ww.r; const n = Number(r.offen_zahl) || 0;
+// 0.99.4b (Urteil 1365): Ein unbekannter Stand (Abruf gescheitert, Zahl unlesbar) ist { unbekannt: true } – nie „nichts offen ✓“.
+// Cockpit gescheitert und alte Zählung auch → unbekannt; nur die alte Zählung da → { alt: true } (eigene Beschriftung „n Fehler offen“).
+// Bisherige Quelle (wackelnde Etappen aus schule_lernstand) nur, wenn der Server beide neuen Zählungen nicht kennt – und der Lernstand da ist.
+function lernLsFehler(ww, ls = true) {
+  if (ww?.art === 'cockpit') { const r = ww.r; const n = lernCockpitOben(r);
+    return n === null ? { unbekannt: true, cockpit: true } : { n, tage: Number(r.fenster?.lerntage) || null, lerntage: true, cockpit: true }; }
+  if (ww?.art === 'fehler' || (ww?.cockpitFehler && ww?.art !== 'ok')) return { unbekannt: true };
+  if (ww?.art !== 'ok') return ls ? null : { unbekannt: true };
+  const r = ww.r; const n = lernCkN(r.offen_zahl, null); if (n === null) return { unbekannt: true };
   const top = n ? (r.auswertung?.themen || []).filter((t) => Number(t.offen) > 0).sort((a, b) => Number(b.offen) - Number(a.offen))[0] : null;
-  return { n, tage: r.tage, meist: top ? lernWwThName(top) : null };
+  return { n, tage: r.tage, meist: top ? lernWwThName(top) : null, alt: true };
 }
 
 // ---------- Bau-Auftrag LA (18.11.): Lehrer-Aufbau ----------
@@ -1514,7 +1518,7 @@ function lernKindLage(u, k, ls) {
   const rueck = (k.route || []).filter((r) => r.art === 'rueckreise' && !['fertig', 'entfernt'].includes(r.status)).map((r) => ortName.get(r.block_id) || 'ein Ort');
   // I-10: eingetragene Reisetage/Pausen zählen nicht für „Lernt“ (rot/gelb) und „kein Lerntag seit …“
   const pausen = ls?.pausen || []; const p = lernPauseLage(pausen, zuletzt);
-  return { zuletzt, seit, seitEff: p.seitEff, pause: p.heute, woche, karten, wackelt, offen: wackelt.filter((x) => !x.besprochen_am), rueck, w: ls?.woche || {}, ls, pausen };
+  return { zuletzt, seit, seitEff: p.seitEff, pause: p.heute, woche, karten, wackelt, offen: wackelt.filter((x) => !x.besprochen_am), rueck, w: ls?.woche || {}, ls, pausen, lsFehlt: !ls }; // 0.99.4b: lsFehlt = Lernstand nicht abrufbar (unbekannt, nicht „kein Lerntag“)
 }
 // I-10: Tage als JJJJ-MM-TT im Ortskalender; Pause heute und „Tage seit dem letzten Lerntag ohne eingetragene Pausen“
 const lernIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1550,10 +1554,11 @@ const LERN_LS_ZEILEN = 4;
 function lernZuTun(kinder, lagen, neu = [], wuensche = [], meldung = null) {
   const eintraege = []; // [Farbe, Text, Adresse, Ziel, Knöpfe]
   for (const k of kinder) { const l = lagen.get(k.id);
-    if (lernLerntAmpel(l) === 'rot') eintraege.push(['rot', `${k.name}: ${l.seit === null ? 'kein Lerntag in den letzten 4 Wochen' : `seit ${l.seit} Tagen kein Lerntag`}${l.seit !== null && lernSeitOhnePause(l) !== l.seit ? ` (ohne Pausentage: ${lernSeitOhnePause(l)})` : ''}`, `#/kind/${k.id}-ueberblick`, 'Überblick']);
+    if (!l.lsFehlt && lernLerntAmpel(l) === 'rot') eintraege.push(['rot', `${k.name}: ${l.seit === null ? 'kein Lerntag in den letzten 4 Wochen' : `seit ${l.seit} Tagen kein Lerntag`}${l.seit !== null && lernSeitOhnePause(l) !== l.seit ? ` (ohne Pausentage: ${lernSeitOhnePause(l)})` : ''}`, `#/kind/${k.id}-ueberblick`, 'Überblick']);
     for (const o of l.rueck) eintraege.push(['rot', [`${k.name}: `, lernErklaert(`Rückreise ${o}`, 'rueckreise')], `#/kind/${k.id}-lehrplan`, 'Lehrplan']); }
   for (const k of kinder) { const l = lagen.get(k.id);
-    if (l.ww?.cockpit) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} ${l.ww.n === 1 ? 'Etappe' : 'Etappen'} zu besprechen`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
+    if (l.ww?.unbekannt) eintraege.push(['gelb', `${k.name}: Was wackelt – Stand gerade nicht abrufbar`, `#/kind/${k.id}-wackelt`, 'Was wackelt']);
+    else if (l.ww?.cockpit) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} ${l.ww.n === 1 ? 'Etappe' : 'Etappen'} zu besprechen`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
     else if (l.ww) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} Fehler offen${l.ww.n >= 2 && l.ww.meist ? ` – am meisten bei ${l.ww.meist}` : ''}`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
     else for (const x of l.offen) eintraege.push(['gelb', `${k.name}: „${x.titel}“ wackelt (${x.falsch} falsch)`, `#/kind/${k.id}-wackelt-${x.einheit_id}.${x.lernziel}`, 'Was wackelt']); }
   for (const w of wuensche) eintraege.push(['blau', w.text, null, null, w.knoepfe]); // I-2: Belohnung einlösen
@@ -1579,6 +1584,7 @@ function lernZuTun(kinder, lagen, neu = [], wuensche = [], meldung = null) {
 // Fünf Zeilen: Diese Woche · Aufgaben · Gerade dran · Was wackelt · Schuljahr (Entwurf lehrer-start/entwurf1, umsetzung1.md Abschnitt 2 und 3).
 const LERN_WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 function lernLsWoche(l) {
+  if (l.lsFehlt) return el('span', { class: 'lst-leise lst-unbekannt' }, 'Stand gerade nicht abrufbar'); // 0.99.4b: unbekannt statt „kein Lerntag“
   const heute = new Date(); heute.setHours(12, 0, 0, 0);
   const gelernt = new Set((l.ls?.lerntage || []).map((x) => String(x).slice(0, 10)));
   const inPause = (tag) => (l.pausen || []).some((p) => String(p.von).slice(0, 10) <= tag && tag <= String(p.bis).slice(0, 10));
@@ -1593,6 +1599,7 @@ function lernLsWoche(l) {
       l.seit === null ? 'kein Lerntag in 4 Wochen' : [el('b', {}, String(l.woche)), ` ${l.woche === 1 ? 'Lerntag' : 'Lerntage'} · zuletzt ${zuletzt}`], ` · Vorwoche ${vorwoche}`)];
 }
 function lernLsAufgaben(l) {
+  if (l.lsFehlt) return el('span', { class: 'lst-leise lst-unbekannt' }, 'Stand gerade nicht abrufbar');
   const w = l.w || {}; const a = Number(w.aufgaben) || 0;
   if (!a) return el('span', { class: 'lst-leise' }, 'keine Bordkarten in den letzten 7 Tagen');
   const pz = lernPz(Number(w.richtig) || 0, a); const tipp = Number(w.mit_tipp) || 0;
@@ -1611,10 +1618,12 @@ function lernLsDran(u, k, l) {
   return [el('span', { class: 'lst-dran', title: text }, text), nr ? el('span', { class: 'lst-leise lst-nr' }, nr) : null];
 }
 function lernLsWackelt(k, l) {
+  if (l.ww?.unbekannt) return [el('span', { class: 'lst-ww lst-ww-unbekannt', role: 'status' }, 'Stand gerade nicht abrufbar'), // 0.99.4b: kein Häkchen bei unbekanntem Stand
+    el('button', { type: 'button', class: 'lst-klein lst-ww-nochmal', 'aria-label': `Was wackelt bei ${k.name}: erneut versuchen`, onclick: () => render() }, 'Erneut versuchen')];
   const n = l.ww ? l.ww.n : l.offen.length;
-  const text = !n ? (l.ww?.cockpit ? 'nichts zu besprechen ✓' : 'nichts offen ✓') : l.ww?.cockpit ? `${n} zu besprechen` : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
+  const text = !n ? (l.ww?.cockpit ? 'nichts zu besprechen ✓' : l.ww ? 'keine Fehler offen ✓' : 'keine Etappe wackelt ✓') : l.ww?.cockpit ? `${n} zu besprechen` : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
   return [el('a', { class: 'lst-ww ' + (n ? 'lst-ww-offen' : 'lst-ww-ok'), href: `#/kind/${k.id}-wackelt`, 'aria-label': `Was wackelt bei ${k.name}: ${text.replace(' ✓', '')}`,
-    title: l.ww?.tage ? `in den letzten ${l.ww.tage} ${l.ww.lerntage ? 'Lerntagen' : 'Tagen'}` : l.ww ? 'insgesamt' : null }, text, n ? el('span', { 'aria-hidden': 'true' }, '›') : null),
+    title: l.ww?.tage ? `in den letzten ${l.ww.tage} ${l.ww.lerntage ? 'Lerntagen' : 'Tagen'}${l.ww.alt ? ' (bisherige Zählung: Fehler, nicht Etappen)' : ''}` : l.ww ? 'insgesamt' : 'bisherige Zählung: wackelnde Etappen' }, text, n ? el('span', { 'aria-hidden': 'true' }, '›') : null),
     l.rueck.length ? el('span', { class: 'lst-rueck', title: LERN_WORT.rueckreise }, `· Rückreise ${l.rueck.join(', ')}`) : null]; // Erklärung steht schon in „Zu tun“
 }
 // Schuljahr: Prozent der eigenen Schulart (wie „Stand“ auf der Seite des Kindes: schuljahr_stand des Servers, sonst gelandete Flüge der Stufe), „andere Schularten“ aufklappbar
@@ -1735,7 +1744,7 @@ const lernLaden = () => { if (!main.classList.contains('lw-wechsel') || !main.ch
 // LZ-App: alle Anfragen eines Reiters gleichzeitig starten (die Ansicht holt sie dann aus dem Speicher)
 function lernReiterVorladen(id, reiter) {
   lernVorladen('schule_uebersicht'); lernVorladen('schule_lernstand', { lernender_id: id });
-  if (lernCockpitBekannt === false) lernVorladen('schule_wackelt_lesen', { lernender_id: id }); else lernVorladen('schule_cockpit_lesen', { lernender_id: id }); // 0.99.4: Cockpit statt alter Aktion
+  if (lernCockpitAlt(id)) lernVorladen('schule_wackelt_lesen', { lernender_id: id }); else lernCockpitHolen(id, { vorab: true }); // 0.99.4b: über lernCockpitHolen, damit „Server kennt die Aktion nicht“ für dieses Kind gleich gemerkt ist // 0.99.4: Cockpit statt alter Aktion
   if (reiter !== 'wackelt') { lernVorladen('schule_plan_lesen', { lernender_id: id }); lernVorladen('schule_lehrplan_matrix'); lernVorladen('schule_lehrplan_uebersicht');
     // TEMPO: Fehlt das Kind in der Matrix (Testkind), lädt die Ansicht die Matrix mit Testkind nach – dann gleich mitstarten, wenn das schon bekannt ist
     const gem = (a, d0) => lernSpeicher.get(lernSpeicherSchl(a, d0))?.wert;
@@ -1762,9 +1771,9 @@ async function viewKind(arg) {
     const kopf = lernKindKopf(k, reiter, { kinder: u.lernende, zb: lernWackeltZahl?.kind === id ? lernWackeltZahl.n : null });
     lernKopfEinsetzen(kopf); lernWechselStart(); main.classList.toggle('lw-wechsel', main.children.length > 0 && !main.querySelector(':scope > .spinner')); }
   // 0.99.4: Zahl „Zu besprechen“ aus dem Cockpit (zahlen.oben); nur wenn der Server es nicht kennt, wie bisher aus schule_wackelt_lesen
-  if (reiter !== 'wackelt') (lernCockpitBekannt === false ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(id)).then((x) => {
+  if (reiter !== 'wackelt') (lernCockpitAlt(id) ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(id)).then((x) => {
     if (!live()) return;
-    if (x.art === 'ok') { lernWackeltZahl = { kind: id, n: Number(x.r.zahlen?.oben ?? x.r.fluege.reduce((a, f) => a + f.etappen.filter((e) => e.bereich === 'oben').length, 0)) || 0 }; lernZbSetzen(lernWackeltZahl.n); return; }
+    if (x.art === 'ok') { const n = lernCockpitOben(x.r); lernWackeltZahl = n === null ? null : { kind: id, n }; lernZbSetzen(n); return; }
     if (x.art === 'alt') lernWackeltLesen(id).then((w) => { if (live() && w) { lernWackeltZahl = { kind: id, n: Number(w.zu_besprechen) || 0 }; lernZbSetzen(lernWackeltZahl.n); } }); });
   try {
     if (reiter === 'ueberblick') await viewKindUeberblick(id, u);
@@ -4026,6 +4035,12 @@ function lernStellentafel(b) {
   return el('table', { class: 'lr-stellentafel', 'aria-label': 'Stellenwerttafel' },
     el('tr', {}, ...(b.stellen || []).map((s) => el('th', {}, s))),
     el('tr', {}, ...(b.ziffern || []).map((z, i) => el('td', { class: (i === b.markiert ? 'on' : '') + (b._neu?.ziffern?.has(i) ? ' neu' : '') }, z))));
+}
+// 0.99.4b: Aufgabenmaterial einer Frage wie in der Übungsansicht (lernAufgabe): Zahlenstrahl ohne typ bzw. typ zahlenstrahl, sonst lernBild
+function lernFrageGrafik(a, { gewaehlt } = {}) {
+  const g = a?.frage?.grafik; if (!g || typeof g !== 'object') return null;
+  if (g.typ && g.typ !== 'zahlenstrahl') return lernBild(g) || el('p', { class: 'small muted' }, 'Zu dieser Aufgabe gehört eine Zeichnung, die hier nicht dargestellt werden kann.');
+  return el('div', { class: 'lr-bild' }, lernZahlenstrahl(a.antworttyp === 'markierung' ? { ...g, _richtig: a.loesung?.index, _gewaehlt: gewaehlt } : g, false));
 }
 function lernBild(b) {
   if (!b) return null;
@@ -7564,15 +7579,24 @@ function lernWackeltListe(kindId, wk, alleKarten, antwortZeile) {
 // Auswahl und „Besprechung starten“ (Schritt 2) erscheinen nur, wenn der Server die Besprechungs-Aktion kennt (GET /hilfe) – sonst gar nicht.
 // 0.99.5 (COCKPIT-S2): angekreuzte Etappen kommen je mit schule_cockpit_besprechung_etappe in DIE eine offene Besprechung (eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe);
 // neue Zustände (in_besprechung, besprochen, nachpruefung, nachpruefung_ueberfaellig, nachpruefung_nicht_bestanden, wieder_da) kommen vom Server, unbekannte werden neutral gezeigt.
-let lernCockpitBekannt = null; // null = unbekannt, true = Server kennt schule_cockpit_lesen, false = nein (alte Ansicht)
+// 0.99.4b (Urteil 1365): Rückfall je Kind und je Abruf, nicht mehr global. Gemerkt wird nur „Server kennt die Aktion nicht“ (je Kind);
+// eine einzelne unvollständige Antwort gilt nur für diesen Abruf.
+const lernCockpitAltKind = new Set();
+const lernCockpitAlt = (kindId) => lernCockpitAltKind.has(Number(kindId));
+// Zahl aus einer Server-Antwort: fehlt sie, gilt `fehlt`; ist sie da, aber keine nichtnegative ganze Zahl, ist sie unbekannt (null) – nie stillschweigend 0
+const lernCkN = (v, fehlt = 0) => { if (v === undefined || v === null) return fehlt; const n = typeof v === 'number' ? v : typeof v === 'string' && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
+  return Number.isInteger(n) && n >= 0 ? n : null; };
+const lernCkNText = (n) => (n === null ? '?' : String(n));
+// Zahl „oben“ des Cockpits: zahlen.oben, sonst gezählt; null = unbekannt
+const lernCockpitOben = (r) => (r?.zahlen?.oben !== undefined && r?.zahlen?.oben !== null ? lernCkN(r.zahlen.oben, null) : r.fluege.reduce((a, f) => a + f.etappen.filter((e) => e.bereich === 'oben').length, 0));
 const lernCockpitFormOk = (r) => !!r && typeof r === 'object' && Array.isArray(r.fluege) && r.fluege.every((f) => f && Array.isArray(f.etappen));
-async function lernCockpitHolen(kindId, { frisch = false } = {}) {
+async function lernCockpitHolen(kindId, { frisch = false, vorab = false } = {}) {
   try {
-    const r = await lernCall('schule_cockpit_lesen', { lernender_id: kindId }, frisch ? { frischMs: 1 } : {});
-    if (!lernCockpitFormOk(r)) { lernCockpitBekannt = false; return { art: 'alt' }; } // alter Server ohne Aktion bzw. unvollständige Antwort: bisherige Ansicht
-    lernCockpitBekannt = true; return { art: 'ok', r };
+    const r = await lernCall('schule_cockpit_lesen', { lernender_id: kindId }, frisch ? { frischMs: 1 } : vorab ? { vorab: true } : {});
+    if (!lernCockpitFormOk(r)) return { art: 'alt' }; // unvollständige Antwort: bisherige Ansicht – nur für diesen Abruf
+    lernCockpitAltKind.delete(Number(kindId)); return { art: 'ok', r };
   } catch (err) {
-    if (/Unbekannte Aktion|unknown action/i.test(err.message || '')) { lernCockpitBekannt = false; return { art: 'alt' }; }
+    if (/Unbekannte Aktion|unknown action/i.test(err.message || '')) { lernCockpitAltKind.add(Number(kindId)); return { art: 'alt' }; }
     return { art: 'fehler', fehler: err };
   }
 }
@@ -7591,7 +7615,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
   const u = await lernCall('schule_uebersicht').catch(() => null); if (!live()) return;
   const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
   $('#title').textContent = 'Was wackelt? · ' + name;
-  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null };
+  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, veraltet: null, laedt: false };
   const wurzel = el('div', { class: 'wc' + (schritt2 ? '' : ' wc-ohne-wahl'), 'aria-busy': 'false' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const leiste = schritt2 ? el('div', { class: 'wc-leiste' }) : null;
@@ -7604,31 +7628,40 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
   const oben = (f) => (f.etappen || []).filter((e) => e.bereich === 'oben');
   const unten = (f) => (f.etappen || []).filter((e) => e.bereich !== 'oben');
   const lt = () => Number(S.d.fenster?.lerntage) || Number(S.d.regeln?.lerntage) || 10;
-  const zahlSetzen = () => { const n = Number(S.d.zahlen?.oben ?? fluege().reduce((a, f) => a + oben(f).length, 0)) || 0; lernWackeltZahl = { kind: kindId, n }; lernZbSetzen(n); };
+  const zahlSetzen = () => { const n = lernCockpitOben(S.d); lernWackeltZahl = n === null ? null : { kind: kindId, n }; lernZbSetzen(n); };
   // Anfangszustand: oben alle Flüge offen (ab sieben Etappen nur der erste), unten alles zu
   { const fo = fluege().filter((f) => oben(f).length); const nOben = fo.reduce((a, f) => a + oben(f).length, 0); (nOben >= 7 ? fo.slice(0, 1) : fo).forEach((f) => S.fo.add('zb:' + f.einheit_id)); }
   const land = (f) => lernRkFlugVon(kindId, f.thema_id)?.land || null;
   const stadt = (f, e) => (lernRkFlugVon(kindId, f.thema_id)?.staedte || []).find((c) => c.lernziel === e.lernziel)?.name || null;
-  const laden = async () => {
-    const nr = ++S.nr; wurzel.setAttribute('aria-busy', 'true');
+  // 0.99.4b (Urteil 1365): Lesen getrennt vom Schreiben. Scheitert das Lesen, bleibt ein Hinweis „Liste nicht aktuell – Erneut laden“ stehen (S.veraltet),
+  // bis ein Lesen gelingt; „Erneut laden“ liest nur (schreibt nichts noch einmal). nachher(x) läuft nach dem Lesen (z. B. Erfolgsmeldung des Schreibens).
+  const laden = async ({ still = false, nachher = null } = {}) => {
+    const nr = ++S.nr; wurzel.setAttribute('aria-busy', 'true'); S.laedt = true; if (S.veraltet) zeichne();
     const x = await lernCockpitHolen(kindId, { frisch: true });
     if (nr !== S.nr || !da()) return x;
-    wurzel.setAttribute('aria-busy', 'false');
-    if (x.art === 'ok') { S.d = x.r; zahlSetzen(); zeichne(); } else if (x.art === 'alt') render();
-    else meldung(`Stand konnte nicht neu geladen werden: ${x.fehler?.message || 'Fehler'}`, [['Erneut laden', laden]]);
+    wurzel.setAttribute('aria-busy', 'false'); S.laedt = false;
+    if (x.art === 'ok') { S.d = x.r; S.veraltet = null; zahlSetzen(); zeichne(); nachher?.(x); }
+    else if (x.art === 'alt') render();
+    else { S.veraltet = { text: S.veraltet?.text || '', k: S.veraltet?.k, fehler: x.fehler?.message || 'Fehler', nachher }; zeichne();
+      if (!still) meldung(`Stand konnte nicht neu geladen werden: ${x.fehler?.message || 'Fehler'}`, [['Erneut laden', () => laden({ nachher })]]); }
     return x;
   };
+  const neuLaden = () => laden({ nachher: S.veraltet?.nachher || null });
   // Beobachten / Zurückholen: je Klick eine neue anfrage_id; „Noch einmal“ nach einem Fehler schickt DIESELBE (der Server ändert dann nichts doppelt)
   const beobachten = async (f, e, { zurueck = false, beobachtenId = null, anfrageId = lernAnfrageId(), titel = e.titel || lernZielName(e.lernziel) } = {}) => {
     const k = ek(f, e); if (S.schreibt.has(k)) return; S.schreibt.add(k); zeichne();
     try {
       const r = await lernCall('schule_cockpit_beobachten', { lernender_id: kindId, einheit_id: f.einheit_id, lernziel: e.lernziel, anfrage_id: anfrageId, ...(zurueck ? { zurueck: true, beobachten_id: beobachtenId } : {}) });
       S.schreibt.delete(k); S.offen.delete(k);
-      await laden(); if (!da()) return;
-      if (!zurueck) meldung(`„${titel}“ steht jetzt unter Beobachtung.`, r?.beobachten_id ? [['Rückgängig', () => beobachten(f, e, { zurueck: true, beobachtenId: r.beobachten_id, titel })]] : []);
-      else if (r?.geaendert === false && r?.grund === 'neuerer Vermerk') meldung(`„${titel}“: nicht zurückgeholt – inzwischen gibt es einen neueren Vermerk.`);
-      else if (r?.geaendert === false) meldung(`„${titel}“ wird nicht mehr beobachtet.`);
-      else meldung(`„${titel}“ wird nicht mehr beobachtet.`);
+      // Erfolgsmeldung erst, wenn die Liste neu gelesen ist; scheitert das Lesen: gespeichert und „Liste nicht aktuell“ getrennt, ohne Rückgängig
+      const erfolg = () => { if (!zurueck) meldung(`„${titel}“ steht jetzt unter Beobachtung.`, r?.beobachten_id ? [['Rückgängig', () => beobachten(f, e, { zurueck: true, beobachtenId: r.beobachten_id, titel })]] : []);
+        else if (r?.geaendert === false && r?.grund === 'neuerer Vermerk') meldung(`„${titel}“: nicht zurückgeholt – inzwischen gibt es einen neueren Vermerk.`);
+        else meldung(`„${titel}“ wird nicht mehr beobachtet.`); };
+      const gesp = zurueck ? `Gespeichert: „${titel}“ wird nicht mehr beobachtet.` : `Gespeichert: „${titel}“ steht unter Beobachtung.`;
+      S.veraltet = null;
+      const x = await laden({ still: true, nachher: erfolg }); if (!da()) return;
+      if (x.art === 'fehler') { S.veraltet = { ...S.veraltet, text: gesp, k }; zeichne();
+        meldung(`${gesp} Die Liste konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); }
     } catch (err) {
       S.schreibt.delete(k); zeichne();
       meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => beobachten(f, e, { zurueck, beobachtenId, anfrageId, titel })]]);
@@ -7655,11 +7688,15 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
   const bTag = (x) => (x ? lernWwDatum({ am: x }) : '');
   const npText = (n) => (n && typeof n === 'object' ? ` · Nachprüfung ${Number(n.gezaehlt) || 0} von ${Number(n.soll) || 3}` : '');
   // ---------- Zeilen ----------
-  const stufenKaesten = (st) => el('div', { class: 'wc-sb', 'aria-label': 'Je Stufe falsch von bearbeitet: ' + [1, 2, 3].map((s) => { const x = st?.[s] || {}; return Number(x.bearbeitet) ? `Stufe ${s}: ${Number(x.falsch) || 0} von ${x.bearbeitet}` : `Stufe ${s}: keine Aufgaben`; }).join(', ') },
-    ...[1, 2, 3].map((s) => { const x = st?.[s] || {}; const b = Number(x.bearbeitet) || 0, fa = Number(x.falsch) || 0;
-      return el('span', { class: 'wc-b' + (b && fa ? ' s' + s : ''), 'aria-hidden': 'true' }, b ? `${fa}/${b}` : '–'); }));
-  const stufenZeile = (st) => el('span', { class: 'wc-fs', 'aria-label': 'Je Stufe falsch von bearbeitet' }, ...[1, 2, 3].flatMap((s, i) => { const x = st?.[s] || {}; const b = Number(x.bearbeitet) || 0;
-    return [i ? el('span', { 'aria-hidden': 'true' }, '·') : null, el('span', { class: 'wc-fst' }, el('span', { class: 'wc-s s' + s }, String(s)), b ? `${Number(x.falsch) || 0}/${b}` : '–')]; }).filter(Boolean));
+  // 0.99.4b: unlesbare Zahlen als „?“ (unbekannt), nicht als 0
+  const stZ = (st, s) => { const x = st?.[s] || {}; return { b: lernCkN(x.bearbeitet), fa: lernCkN(x.falsch) }; };
+  const stText = ({ b, fa }) => (b === null || fa === null ? `${lernCkNText(fa)}/${lernCkNText(b)}` : b ? `${fa}/${b}` : '–');
+  const stufenKaesten = (st) => el('div', { class: 'wc-sb', 'aria-label': 'Je Stufe falsch von bearbeitet: ' + [1, 2, 3].map((s) => { const z = stZ(st, s); return z.b === null || z.fa === null ? `Stufe ${s}: unbekannt` : z.b ? `Stufe ${s}: ${z.fa} von ${z.b}` : `Stufe ${s}: keine Aufgaben`; }).join(', ') },
+    ...[1, 2, 3].map((s) => { const z = stZ(st, s);
+      return el('span', { class: 'wc-b' + (z.b && z.fa ? ' s' + s : ''), 'aria-hidden': 'true' }, stText(z)); }));
+  const stufenZeile = (st) => el('span', { class: 'wc-fs', 'aria-label': 'Je Stufe falsch von bearbeitet' }, ...[1, 2, 3].flatMap((s, i) => { const z = stZ(st, s);
+    return [i ? el('span', { 'aria-hidden': 'true' }, '·') : null, el('span', { class: 'wc-fst' }, el('span', { class: 'wc-s s' + s }, String(s)), stText(z))]; }).filter(Boolean));
+  const quote = (fa, b) => (fa === null || b === null ? 'unbekannt' : b ? `${Math.round((fa / b) * 100)} %` : '–');
   const warum = (f, e0) => {
     const e = e0.zustand === 'in_besprechung' && e0.besprechung?.zustand_vorher ? { ...e0, zustand: e0.besprechung.zustand_vorher } : e0; // in der Besprechung: Grund wie vorher
     const v = e.verlauf || {}; const np = v.nachpruefung || e.nachpruefung || null;
@@ -7672,12 +7709,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     if (!bekannt.includes(e.zustand)) return [el('span', { class: 'wc-z2 e' }, String(e.zustand).replace(/_/g, ' ')), Number(e.falsch) ? ` ${Number(e.falsch)} Fehler in ${lt()} Lerntagen` : '']; // unbekannt: neutral
     if (e.bereich !== 'oben') {
       if (e.zustand === 'beobachtet') return [el('span', { class: 'wc-z2 o' }, el('span', { 'aria-hidden': 'true' }, '○'), ' beobachtet'), e.beobachtet?.am ? ` seit ${lernCkTag(e.beobachtet)}` : ''];
-      if (e.zustand === 'nur_selbst_berichtigt') { const n = Number(e.selbst_berichtigt) || 0; return [el('span', { class: 'wc-z2 e' }, 'selbst berichtigt'), ` ${n} Fehler selbst berichtigt`]; }
-      const n = Number(e.falsch) || 0; return [el('span', { class: 'wc-z2 e' }, 'einzelne Fehler'), ` ${n} in ${lt()} Lerntagen`];
+      if (e.zustand === 'nur_selbst_berichtigt') { const n = lernCkN(e.selbst_berichtigt); return [el('span', { class: 'wc-z2 e' }, 'selbst berichtigt'), ` ${lernCkNText(n)} Fehler selbst berichtigt`]; }
+      const n = lernCkN(e.falsch); return [el('span', { class: 'wc-z2 e' }, 'einzelne Fehler'), ` ${lernCkNText(n)} in ${lt()} Lerntagen`];
     }
     const g = e.gruende || []; const t = [];
     if (e.zustand === 'neu_nach_beobachten') t.push(`neuer Fehler seit dem Beobachten${e.beobachtet?.am ? ` (seit ${lernCkTag(e.beobachtet)})` : ''}`);
-    if (g.includes('fehler')) { const gw = Number(e.gewicht ?? e.falsch) || 0; t.push(`${gw} ${gw === 1 ? 'Fehler' : 'Fehler'} in ${lt()} Lerntagen${gw !== Number(e.falsch) ? ' (Flugtest zählt doppelt)' : ''}`); }
+    if (g.includes('fehler')) { const gw = lernCkN(e.gewicht ?? e.falsch), fa = lernCkN(e.falsch); t.push(`${lernCkNText(gw)} Fehler in ${lt()} Lerntagen${gw !== null && fa !== null && gw !== fa ? ' (Flugtest zählt doppelt)' : ''}`); }
     if (g.includes('gleiche_aufgabe')) t.push('dieselbe Aufgabe an zwei Tagen falsch');
     return [t.join(' · ')];
   };
@@ -7688,20 +7725,23 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     const zeit = hatDauer && am && x.ueblich_ms ? el('span', { class: 'wc-zeit ' + am[0], title: `${lernCkDauer(x.dauer_ms)} gebraucht, üblich ${lernCkDauer(x.ueblich_ms)}`, 'aria-label': `Zeit ${lernCkDauer(x.dauer_ms)}, ${am[2]} (üblich ${lernCkDauer(x.ueblich_ms)})` }, el('small', { 'aria-hidden': 'true' }, am[1]), lernCkDauer(x.dauer_ms))
       : hatDauer ? el('span', { class: 'wc-zeit wc-zeit-ohne', 'aria-label': `Zeit ${lernCkDauer(x.dauer_ms)}` }, lernCkDauer(x.dauer_ms)) : null;
     const weg = x.aufgabe?.loesungsweg;
+    // 0.99.4b (Urteil 1365): Aufgabenmaterial aus frage.grafik (Tabelle, Rechenkette, Zeichnung …) mit derselben Darstellung wie beim Üben
+    const gr = a.frage.grafik ? lernFrageGrafik(a, { gewaehlt: x.antwort?.index }) : null;
     return el('li', { class: 'wc-f' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
       el('div', { class: 'wc-f-in' },
         el('div', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
           el('span', { class: 'wc-aufg' }, lernMathe(String(a.frage.text || 'Bordkarte').replace(/\s+/g, ' ').trim())), zeit),
+        gr ? el('div', { class: 'wc-grafik' }, gr) : null,
         el('div', { class: 'wc-l2' }, el('span', { class: 'wc-ant' }, lernMathe(lernAntwortText(a, x.antwort) || '–'), el('span', { class: 'muted' }, ' statt '), el('b', {}, lernMathe(lernLoesungText(a) || '–'))),
           x.selbst_berichtigt ? el('span', { class: 'wc-z2 b wc-selbst' }, el('span', { 'aria-hidden': 'true' }, '✓'), ' selbst berichtigt') : null,
           x.test ? el('span', { class: 'wc-z2 e' }, 'Test') : null,
           el('span', {}, lernCkTag(x)),
           hatDauer && am && x.ueblich_ms ? el('span', { class: 'wc-ueb' }, `üblich ${lernCkDauer(x.ueblich_ms)}`) : null,
-          weg ? el('button', { type: 'button', class: 'wc-lw', 'aria-expanded': String(lw), onclick: () => { if (lw) S.lw.delete(id); else S.lw.add(id); zeichne(); } }, lw ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen') : null),
+          weg ? el('button', { type: 'button', class: 'wc-lw', 'data-fk': 'lw:' + id, 'aria-expanded': String(lw), onclick: () => { if (lw) S.lw.delete(id); else S.lw.add(id); zeichne(); } }, lw ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen') : null),
         lw && weg ? el('div', { class: 'wc-weg' }, lernMathe(weg)) : null));
   };
   const etappeZeile = (f, e, art) => {
-    const k = ek(f, e); const auf = S.offen.has(k); const fa = Number(e.falsch) || 0, b = Number(e.bearbeitet) || 0; const titel = e.titel || lernZielName(e.lernziel); const sd = stadt(f, e);
+    const k = ek(f, e); const auf = S.offen.has(k); const fa = lernCkN(e.falsch), b = lernCkN(e.bearbeitet); const titel = e.titel || lernZielName(e.lernziel); const sd = stadt(f, e);
     const schreibt = S.schreibt.has(k);
     const umschalten = () => { if (auf) S.offen.delete(k); else S.offen.add(k); zeichne(); };
     const fehler = e.fehler || [];
@@ -7709,19 +7749,20 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     const inB = e.zustand === 'in_besprechung';
     const ck = schritt2 && !inB ? el('label', { class: 'wc-ck' }, el('input', { type: 'checkbox', checked: S.sel.has(k), 'aria-label': `Etappe für die Besprechung wählen: ${titel}`, onchange: (ev) => { if (ev.target.checked) S.sel.add(k); else S.sel.delete(k); zeichne(); } })) : el('span', { class: 'wc-ck wc-ck-leer', 'aria-hidden': 'true' });
     const knoepfe = [
-      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung', el('small', {}, 'liegt schon in der offenen Besprechung')) : null,
-      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim', onclick: () => { S.sel.add(k); S.offen.delete(k); zeichne(); } }, 'Besprechen', el('small', {}, 'für die Besprechung wählen')) : null,
-      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten', el('small', {}, 'erst bei neuem Fehler wieder zeigen')) : null,
-      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', disabled: schreibt, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten', el('small', {}, 'gilt wieder die übliche Regel')) : null].filter(Boolean);
+      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung', el('small', {}, 'liegt schon in der offenen Besprechung')) : null,
+      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'b:' + k, onclick: () => { S.sel.add(k); S.offen.delete(k); zeichne(); } }, 'Besprechen', el('small', {}, 'für die Besprechung wählen')) : null,
+      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten', el('small', {}, 'erst bei neuem Fehler wieder zeigen')) : null,
+      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten', el('small', {}, 'gilt wieder die übliche Regel')) : null].filter(Boolean).filter(() => S.veraltet?.k !== k); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
     return el('li', { class: 'wc-e', 'data-e': k },
       el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
         ck,
-        el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'aria-expanded': String(auf), onclick: umschalten },
+        el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
           el('span', { class: 'wc-tx' }, titel, sd ? el('small', { class: 'wc-ort' }, ' · ' + sd) : null, el('i', { 'aria-hidden': 'true' }, '▸'),
             inB ? el('span', { class: 'wc-inb' }, 'in Besprechung') : null,
             e.zustand === 'wieder_da' ? el('span', { class: 'wc-wieder' }, el('span', { 'aria-hidden': 'true' }, '↺'), ' wieder da') : null,
+            S.veraltet?.k === k ? el('span', { class: 'wc-gesp' }, 'gespeichert – Liste nicht aktuell') : null,
             el('span', { class: 'wc-warum' }, ...warum(f, e))))),
-        el('div', { class: 'wc-zahl' }, el('b', {}, `${fa} / ${b}`), el('span', {}, b ? `${Math.round((fa / b) * 100)} %` : '–')),
+        el('div', { class: 'wc-zahl' }, el('b', {}, `${lernCkNText(fa)} / ${lernCkNText(b)}`), el('span', {}, quote(fa, b))),
         stufenKaesten(e.stufen)),
       auf ? el('div', { class: 'wc-panel' },
         el('div', { class: 'wc-ph' }, el('span', {}, e.kann ? lernMathe(e.kann) : ''), hatAmpel ? el('span', { class: 'wc-leg', 'aria-label': 'Zeit im Vergleich zu üblich' }, 'Zeit: ', el('b', { class: 'wc-leg-g' }, '● üblich'), ' · ', el('b', { class: 'wc-leg-y' }, '▲ länger'), ' · ', el('b', { class: 'wc-leg-r' }, '▲▲ viel länger')) : null),
@@ -7731,12 +7772,13 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
   // Fußzeile oben je Flug: was vom Flug nicht oben steht (Fehler je Stufe), mit Sprung nach „Unter Beobachtung“; „n Etappen ohne Fehler“ als Text
   const rest = (f) => {
     const o = oben(f), un = unten(f);
-    const w = [1, 2, 3].map((s) => Math.max(0, (Number(f.stufen?.[s]?.falsch) || 0) - o.reduce((a, e) => a + (Number(e.stufen?.[s]?.falsch) || 0), 0)));
-    const n = w.reduce((a, b) => a + b, 0); const nu = un.length; const ohne = Number(f.etappen_ohne_fehler) || 0;
+    const zs = [1, 2, 3].map((s) => [lernCkN(f.stufen?.[s]?.falsch), ...o.map((e) => lernCkN(e.stufen?.[s]?.falsch))]);
+    const w = zs.some((z) => z.includes(null)) ? [0, 0, 0] : zs.map(([g, ...es]) => Math.max(0, g - es.reduce((a, b) => a + b, 0))); // unbekannt: keine Zahl nennen
+    const n = w.reduce((a, b) => a + b, 0); const nu = un.length; const ohne = lernCkN(f.etappen_ohne_fehler) || 0;
     if (!nu && !ohne) return null;
     const teile = w.map((x, i) => (x ? `Stufe ${i + 1}: ${x}` : '')).filter(Boolean).join(' · ');
     return el('div', { class: 'wc-rest' },
-      nu ? el('button', { type: 'button', class: 'wc-rl', onclick: () => springen(f) }, n ? `${n} weitere ${n === 1 ? 'Fehler' : 'Fehler'} in ${nEt(nu)}${teile ? ` (${teile})` : ''} · ` : `${nEt(nu)} · `, el('u', {}, 'unter Beobachtung ›')) : null,
+      nu ? el('button', { type: 'button', class: 'wc-rl', 'data-fk': 'r:' + f.einheit_id, onclick: () => springen(f) }, n ? `${n} weitere ${n === 1 ? 'Fehler' : 'Fehler'} in ${nEt(nu)}${teile ? ` (${teile})` : ''} · ` : `${nEt(nu)} · `, el('u', {}, 'unter Beobachtung ›')) : null,
       ohne ? el('span', { class: 'wc-ro' }, `${nEt(ohne)} ohne Fehler`) : null);
   };
   const springen = (f) => { S.ub = true; S.fo.add('ub:' + f.einheit_id); S.hl = f.einheit_id; zeichne();
@@ -7744,19 +7786,19 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     z?.querySelector('.wc-agk')?.focus({ preventScroll: true });
     setTimeout(() => { S.hl = null; wurzel.querySelectorAll('.wc-ag.hl').forEach((x) => x.classList.remove('hl')); }, 2600); };
   const flugGruppe = (art, f, es, obenIds) => {
-    const key = art + ':' + f.einheit_id; const auf = S.fo.has(key); const fa = Number(f.falsch) || 0, b = Number(f.bearbeitet) || 0; const ld = land(f);
-    const zahl = art === 'zb' ? `${es.length} von ${nEt(Number(f.etappen_gesamt) || es.length)}` : `${nEt(es.length)}${obenIds.has(f.einheit_id) ? ' · auch oben' : ''}`;
+    const key = art + ':' + f.einheit_id; const auf = S.fo.has(key); const fa = lernCkN(f.falsch), b = lernCkN(f.bearbeitet); const ld = land(f);
+    const zahl = art === 'zb' ? `${es.length} von ${nEt(lernCkN(f.etappen_gesamt) || es.length)}` : `${nEt(es.length)}${obenIds.has(f.einheit_id) ? ' · auch oben' : ''}`;
     return el('div', { class: 'wc-ag' + (art === 'ub' && S.hl === f.einheit_id ? ' hl' : ''), id: `wc-${art}-${f.einheit_id}` },
-      el('button', { type: 'button', class: 'wc-agk', 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
+      el('button', { type: 'button', class: 'wc-agk', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
         el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), f.titel || 'Flug', ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'wc-aga' }, zahl),
-        el('span', { class: 'wc-fz' }, el('b', {}, `${fa} von ${b} falsch${b ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(f.stufen)),
+        el('span', { class: 'wc-fz' }, el('b', {}, `${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(f.stufen)),
       auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', {}), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3'))),
         el('ul', { class: 'wc-el' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {
     const offen = S[art]; const n = liste.reduce((a, [, es]) => a + es.length, 0);
     return el('section', { class: 'wc-bereich ' + art, id: art === 'zb' ? 'wc-zubesprechen' : 'wc-beobachtung', 'aria-label': titel },
-      el('button', { type: 'button', class: 'wc-ak', 'aria-expanded': String(offen), onclick: () => { S[art] = !offen; zeichne(); } },
+      el('button', { type: 'button', class: 'wc-ak', 'data-fk': 'ak:' + art, 'aria-expanded': String(offen), onclick: () => { S[art] = !offen; zeichne(); } },
         el('span', { class: 'wc-fn' }, el('i', { 'aria-hidden': 'true' }, '▸'), titel), el('span', { class: 'wc-anz' }, nEt(n)), el('small', {}, hinweis)),
       offen ? (liste.length ? liste.map(([f, es]) => flugGruppe(art, f, es, obenIds)) : el('p', { class: 'wc-leer' }, leer)) : null);
   };
@@ -7765,7 +7807,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     const auf = () => { S.fr = !S.fr; if (S.fr && !S.frL) { S.frL = 'laedt'; lernCall('schule_cockpit_besprechung_lesen', { lernender_id: kindId }).then((r) => { S.frL = Array.isArray(r?.fruehere) ? r.fruehere : []; }, (err) => { S.frL = { fehler: err }; }).then(() => { if (da()) zeichne(); }); } zeichne(); };
     const l = Array.isArray(S.frL) ? S.frL : null;
     return el('section', { class: 'wc-frueh', 'aria-label': 'Frühere Besprechungen' },
-      el('button', { type: 'button', 'aria-expanded': String(S.fr), onclick: auf }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${n}`),
+      el('button', { type: 'button', 'data-fk': 'fr', 'aria-expanded': String(S.fr), onclick: auf }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${n}`),
       S.fr ? (l ? el('div', { class: 'wc-fl2' }, ...l.map((b) => { const m = Number(b.etappen) || 0;
         return el('div', { class: 'wc-br' }, el('div', {}, el('b', {}, `${bTag(b.angelegt_am)} · ${nEt(m)}`), el('span', {}, `${Number(b.besprochen) || 0} von ${m} besprochen${b.abgelegt_am ? ` · abgelegt am ${bTag(b.abgelegt_am)}` : ''}`)),
           el('a', { href: `#/kind/${kindId}-wackelt-besprechung-${b.id}`, 'aria-label': `Besprechung vom ${bTag(b.angelegt_am)} ansehen` }, 'Ansehen')); }))
@@ -7775,10 +7817,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     if (!da() && wurzel.isConnected) return;
     const fl = fluege(); const obenL = fl.filter((f) => oben(f).length).map((f) => [f, oben(f)]); const obenIds = new Set(obenL.map(([f]) => f.einheit_id));
     const untenL = fl.filter((f) => unten(f).length).map((f) => [f, unten(f)]); untenL.sort((a, b) => (obenIds.has(b[0].einheit_id) ? 1 : 0) - (obenIds.has(a[0].einheit_id) ? 1 : 0));
-    const fok = document.activeElement && wurzel.contains(document.activeElement) ? document.activeElement : null; const fokText = fok?.textContent, fokKl = fok?.className;
+    const fok = document.activeElement && wurzel.contains(document.activeElement) ? document.activeElement : null; const fokText = fok?.textContent, fokKl = fok?.className, fokK = fok?.dataset?.fk;
     const von = S.d.fenster?.von ? ` (seit ${lernWwDatum({ tag: S.d.fenster.von })})` : '';
     lernErsetze(wurzel,
       el('p', { class: 'wc-leg0' }, `Letzte ${lt()} Lerntage${von}. Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.`),
+      S.veraltet ? el('div', { class: 'wc-veraltet', role: 'alert' }, el('span', {}, S.veraltet.text ? el('b', {}, S.veraltet.text + ' ') : null, `Die Liste konnte nicht neu geladen werden (${S.veraltet.fehler}) – sie zeigt noch den alten Stand.`),
+        el('button', { type: 'button', 'data-fk': 'neu', disabled: S.laedt, onclick: neuLaden }, S.laedt ? 'Lädt …' : 'Erneut laden')) : null,
       bereich('zb', 'Zu besprechen', 'Etappen, in denen jetzt Fehler anstehen.', obenL, obenIds, fl.length ? 'Nichts zu besprechen. Etappen mit Fehlern stehen unter Beobachtung.' : 'Nichts zu besprechen.'),
       bereich('ub', 'Unter Beobachtung', 'Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie zurück nach oben.', untenL, obenIds, 'Keine Etappe unter Beobachtung.'),
       !fl.length ? el('p', { class: 'wc-leer wc-leer-alles' }, `In den letzten ${lt()} Lerntagen keine Fehler.`) : null, schritt2 ? frueher() : null, toast);
@@ -7787,7 +7831,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
         bo ? el('a', { class: 'wc-fort' + (n ? ' zweit' : ''), href: `#/kind/${kindId}-wackelt-besprechung` }, `Besprechung fortsetzen (${Number(bo.besprochen) || 0} von ${nb})`) : null,
         bo && !n ? null : el('button', { type: 'button', disabled: !n || S.nimmt, 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
           S.nimmt ? 'Speichere …' : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
-    if (fok && !fok.isConnected) [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText)?.focus({ preventScroll: true });
+    if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }
   zahlSetzen(); zeichne();
   lernErsetze(main, el('section', { class: 'wc-seite', 'aria-label': 'Was wackelt' }, wurzel), leiste);
@@ -7931,7 +7975,7 @@ async function viewWackelt(arg) {
   // 0.99.5: Besprechungsseite (#/kind/<id>-wackelt-besprechung[-<besprechung_id>]); nur Eltern/Lehrer
   if (aufRoh === 'besprechung') { setChrome('Besprechung', { back: true, showTabs: false }); await lernBesprechungSeite(kindId, /^\d{1,18}$/.test(bidRoh || '') ? Number(bidRoh) : null, live); return; }
   // 0.99.4: Cockpit (COCKPIT-S1), sobald der Server schule_cockpit_lesen kennt; alte Aktionen dann nicht mehr aufrufen. Sonst wie bisher (Rückfall unten).
-  if (lernCockpitBekannt !== false) {
+  if (!lernCockpitAlt(kindId)) {
     const [ck, hilfe] = await Promise.all([lernCockpitHolen(kindId), lernHilfeAktionen(), lernReiseKarteAlt.has(kindId) ? null : lernReiseKarte(kindId).catch(() => null)]);
     if (!live()) return;
     if (ck.art === 'ok') { await lernCockpitSeite(kindId, ck, live, { schritt2: hilfe.has(LERN_CK_S2) }); return; }

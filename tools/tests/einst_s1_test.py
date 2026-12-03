@@ -7,7 +7,9 @@ Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Dat
   Abbruch bei anderem Stand einer Rechte-Funktion; Probe bestanden und zurückgerollt; Einspielen, Zweitlauf; Berechtigung (Eltern/Lehrer für alle Kinder ja;
   an ein Kind gebundener Lehrer, Kind, Council ohne „leiten“ nein; ohne Anmeldung nein); setzen: A→B→A mit Revision, Wiederholung, andere Nutzlast,
   Gleichzeitigkeit (zwei Aufrufe mit alter Revision, echt parallel), falscher Typ/Ganzzahl/Schritt/Bereich/null, fremder Schlüssel, gesperrt, nicht
-  freigegebene Stufe, alles oder nichts, Abhängigkeit am Zielzustand (Block), weicher Hinweis, Bestätigung bei hohem Risiko, Änderung von außen.
+  freigegebene Stufe, alles oder nichts, Abhängigkeit am Zielzustand (Block), weicher Hinweis, Bestätigung bei hohem Risiko; Änderung von außen über den
+  Trigger (Gegenprüfung 1409: zwei Außenwerte mit Lesen dazwischen, Rückkehr zum Ausgangswert, Verlauf, mehrere Regeln, neuer Schlüssel); Sperre (EINST_BESETZT);
+  Zweitlauf mit tatsächlichen Metadaten, RLS und Rechten; fremder Trigger -> Abbruch.
 Aufruf: python3 -I tools/tests/einst_s1_test.py   (endet mit OK)
 """
 import json
@@ -44,13 +46,14 @@ def teil1():
     for t in (einsp, probe):
         code = ohne_kommentar(t)
         assert code.strip().startswith('do $e1s$') and code.strip().endswith('end $e1s$;')
-        assert not re.search(r'(?i)\b(drop|delete|truncate)\b|create trigger', code)
+        assert not re.search(r'(?i)\bdrop\s+\w+|\btruncate\s+(table\s+)?\w+\.|\bdelete\s+from\b', code)
+        assert re.findall(r'create trigger \w+', code) == ['create trigger regel_einst_revision'], 'genau ein Trigger (Gegenprüfung 1409)'
         assert not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', code)
     le = ohne_kommentar((AUS / 'einst_s1_lesen.sql').read_text(encoding='utf-8'))
     assert le.strip().startswith('select') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|truncate|perform)\b', le)
     edge = (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
     assert "schule_einstellungen_lesen: []," in edge and "schule_einstellungen_setzen: ['aenderungen', 'anfrage_id', 'bestaetigt?']," in edge
-    print('Teil 1 bestanden: Dateien auf dem Stand, Katalog 64 aus dem JSON, schreibbar genau die 15 Stufe-1-Werte, eine do-Anweisung ohne DROP/DELETE/Trigger, '
+    print('Teil 1 bestanden: Dateien auf dem Stand, Katalog 64 aus dem JSON, schreibbar genau die 15 Stufe-1-Werte, eine do-Anweisung ohne DROP/DELETE, genau ein Trigger, '
           'Lese-Datei nur SELECT, Edge kennt beide Aktionen')
     return probe, einsp
 
@@ -125,16 +128,29 @@ def teil2(probe, einsp):
         assert 'schule.ist_leiter(text) nicht im geprüften Stand' in fehlerzeile(out), fehlerzeile(out)
         out = pg.sql("update schule.regel set wert = '61' where schluessel = 'cockpit_lerntage';\n" + einsp, 'ERROR:')
         assert 'heutige Werte passen nicht zum Katalog: cockpit_lerntage: EINST_BEREICH' in fehlerzeile(out), fehlerzeile(out)
-        print('Abbrüche bestanden: Rechte-Funktion anders, heutiger Wert außerhalb des Katalogs')
+        out = pg.sql("create function schule.fremd_t() returns trigger language plpgsql as $$ begin return null; end $$; "
+                     "create trigger fremd after update on schule.regel for each row execute function schule.fremd_t();\n" + einsp, 'ERROR:')
+        assert 'schule.regel hat fremde Trigger: fremd' in fehlerzeile(out), fehlerzeile(out)
+        print('Abbrüche bestanden: Rechte-Funktion anders, heutiger Wert außerhalb des Katalogs, fremder Trigger auf schule.regel')
         # Probe
         o = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'EINST-S1 PROBELAUF bestanden – eingespielt; Katalog 64 (schreibbar 15); nicht in schule.regel: 1; berechtigt-Logins: 2; A>B>A 15/15' in o and len(o) < 700, o
+        assert 'EINST-S1 PROBELAUF bestanden – eingespielt; Katalog 64 (schreibbar 15); nicht in schule.regel: 1; berechtigt-Logins: 2; Trigger an; A>B>A 15/15' in o \
+            and '(aussen 3)' in o and len(o) < 700, o
         assert not j(pg, (AUS / 'einst_s1_lesen.sql').read_text(encoding='utf-8'))['einst_s1']['katalog'], 'Probe zurückgerollt'
         print('Probe bestanden und zurückgerollt:', o[o.index('EINST-S1'):][:220])
         # Einspielen, Zweitlauf
         assert 'EINST-S1 eingespielt; Katalog 64 (schreibbar 15)' in pg.paket(einsp)
         assert 'EINST-S1 schon eingespielt, nichts geändert' in pg.paket(einsp)
         assert 'PROBELAUF bestanden – schon eingespielt' in fehlerzeile(pg.paket(probe, 'ERROR:'))
+        # Zweitlauf prüft die TATSÄCHLICHEN Metadaten, RLS und Rechte (je eine Transaktion, alles zurück)
+        for sql, f in (("update schule.regel_katalog set max = '70' where schluessel = 'cockpit_lerntage';", 'Metadaten weichen vom Katalog ab'),
+                       ("update schule.regel_katalog set schreibbar = true where schluessel = 'misch_jede';", 'Metadaten weichen vom Katalog ab'),
+                       ("grant select on schule.regel_protokoll to council_mcp;", 'Rechte-Verstöße'),
+                       ("alter table schule.regel_anfrage disable row level security;", 'Rechte-Verstöße'),
+                       ("grant execute on function schule.einst_setzen(bigint, text, jsonb) to public;", 'Rechte-Verstöße'),
+                       ("alter table schule.regel disable trigger regel_einst_revision;", 'Trigger regel_einst_revision vorhanden, aber anders gebaut oder abgeschaltet')):
+            assert f in fehlerzeile(pg.sql(sql + '\n' + einsp, 'ERROR:')), sql
+        print('Zweitlauf bestanden: Metadaten (Grenze, Freigabe), RLS, Tabellen- und Funktionsrechte, Trigger abgeschaltet -> Abbruch')
         # Berechtigung
         for schl in ('lern:t1', 'lern:t4', 'app-leiten'):
             assert api(pg, 'schule_einstellungen_lesen', schl, {})['ok'], schl
@@ -217,21 +233,60 @@ def teil2(probe, einsp):
         assert x['ok'] and text(pg, "select bestaetigt::text from schule.regel_protokoll where schluessel = 'anwenden_pflicht';") == 'true'
         pg.sql("update schule.regel_katalog set schreibbar = false where schluessel in ('wdh_runde_min', 'wdh_runde_max_bis_kl6', 'wdh_runde_max', 'anwenden_pflicht');")
         print('Abhängigkeit (Zielzustand, Block gemeinsam), weicher Hinweis, Bestätigung bei hohem Risiko bestanden')
-        # Änderung von außen (z. B. ein Paket): Revision steigt, alte Revision abgelehnt, Protokoll „aussen“
-        rev = regeln(pg)['cockpit_fehler']['revision']
-        pg.sql("update schule.regel set wert = '5' where schluessel = 'cockpit_fehler';")
-        assert regeln(pg)['cockpit_fehler']['revision'] == rev + 1
-        assert code(setzen(pg, [('cockpit_fehler', 2, rev)], 'aussen-0001')) == ['EINST_STAND_VERALTET']
-        x = setzen(pg, [('cockpit_fehler', 2, rev + 1)], 'aussen-0002')
-        assert x['ok'] and x['aenderungen'][0]['revision_vorher'] == rev + 1 and x['aenderungen'][0]['revision'] == rev + 2
-        assert text(pg, "select string_agg(art || ':' || revision_vorher || '>' || revision_nachher, ',' order by id) from schule.regel_protokoll where anfrage_id = 'aussen-0002';") \
-            == f'aussen:{rev}>{rev + 1},seite:{rev + 1}>{rev + 2}'
-        print('Änderung von außen bestanden: Revision +1, alte Revision abgelehnt, im Protokoll als „aussen“')
+        # Änderung von außen (Gegenprüfung 1409): zwei verschiedene Außenwerte mit Lesen dazwischen -> Auftrag auf Basis des ersten abgelehnt
+        rev = regeln(pg)['cockpit_lerntage']['revision']
+        pg.sql("update schule.regel set wert = '25' where schluessel = 'cockpit_lerntage';")          # Paket 1
+        gelesen = regeln(pg)['cockpit_lerntage']
+        assert gelesen['wert'] == 25 and gelesen['revision'] == rev + 1
+        pg.sql("update schule.regel set wert = '30' where schluessel = 'cockpit_lerntage';")          # Paket 2
+        x = setzen(pg, [('cockpit_lerntage', 40, gelesen['revision'])], 'aussen-0001')
+        assert code(x) == ['EINST_STAND_VERALTET'] and x['fehler'][0]['aktuell'] == {'wert': 30, 'wert_vorhanden': True, 'revision': rev + 2}, x
+        # Rückkehr von außen auf den Ausgangswert: Revision sinkt nie
+        pg.sql("update schule.regel set wert = '20' where schluessel = 'cockpit_lerntage';")
+        assert regeln(pg)['cockpit_lerntage']['revision'] == rev + 3
+        assert code(setzen(pg, [('cockpit_lerntage', 40, rev)], 'aussen-0002')) == ['EINST_STAND_VERALTET']   # gleicher Wert wie bei rev, trotzdem veraltet
+        # gleicher Wert von außen: keine Revision
+        pg.sql("update schule.regel set wert = '20' where schluessel = 'cockpit_lerntage';")
+        assert regeln(pg)['cockpit_lerntage']['revision'] == rev + 3
+        x = setzen(pg, [('cockpit_lerntage', 40, rev + 3)], 'aussen-0003')
+        assert x['ok'] and x['aenderungen'][0]['revision'] == rev + 4
+        # im Verlauf: alle drei Außenwerte, mit Datenbank-Nutzer statt Seiten-Akteur
+        v = [e for e in api(pg, 'schule_einstellungen_lesen', 'lern:t1', {})['verlauf'] if e['schluessel'] == 'cockpit_lerntage']
+        assert [(e['art'], e['neu'], e['revision']) for e in v[:4]] == [('seite', 40, rev + 4), ('aussen', 20, rev + 3), ('aussen', 30, rev + 2), ('aussen', 25, rev + 1)], v[:4]
+        assert v[1]['wer'] == 'aussen:postgres' and v[1]['anfrage_id'] is None and v[0]['wer'] == 'eltern:Elternteil' and v[0]['anfrage_id'] == 'aussen-0003'
+        # Paket mit mehreren Regeln in einer Transaktion: je Zeile eine Revision und eine Protokollzeile
+        rv = {s: regeln(pg)[s]['revision'] for s in ('sterne_flug_abgelegt', 'sterne_ort_geschafft')}
+        pg.sql("update schule.regel set wert = to_jsonb((wert #>> '{}')::int + 5) where schluessel in ('sterne_flug_abgelegt', 'sterne_ort_geschafft');")
+        assert all(regeln(pg)[s]['revision'] == rv[s] + 1 for s in rv)
+        # Schlüssel außerhalb des Katalogs: kein Fehler, nur Protokoll (nicht im Verlauf der Seite); umbenennen: abgelehnt
+        pg.sql("insert into schule.regel values ('neue_regel_test', '1', 'Test'); update schule.regel set wert = '2' where schluessel = 'neue_regel_test';")
+        assert text(pg, "select string_agg(coalesce(revision_nachher::text, '-') || ':' || im_katalog::text, ',' order by id) from schule.regel_protokoll where schluessel = 'neue_regel_test';") \
+            == '-:false,-:false'
+        assert all(e['schluessel'] != 'neue_regel_test' for e in api(pg, 'schule_einstellungen_lesen', 'lern:t1', {})['verlauf'])
+        assert 'nicht umbenennen' in fehlerzeile(pg.sql("update schule.regel set schluessel = 'x_test' where schluessel = 'neue_regel_test';", 'ERROR:'))
+        # Kennung der Seite gilt nur für die Schlüssel der Anfrage und nur bis zu ihrem Ende
+        assert text(pg, "select count(*) from schule.regel_protokoll where art = 'seite' and anfrage_id is null;") == '0'
+        print('Änderung von außen bestanden: zwei Außenwerte mit Lesen dazwischen -> abgelehnt; Rückkehr zum Ausgangswert -> Revision steigt weiter; '
+              'gleicher Wert -> keine Revision; Verlauf mit Datenbank-Nutzer; mehrere Regeln je Transaktion; neuer Schlüssel nur Protokoll; umbenennen abgelehnt')
+        # Sperre: ein Paket hält die Zeile (offene Transaktion) -> Seite wartet höchstens 3 s, dann EINST_BESETZT, nichts geändert
+        erg = {}
+
+        def halten():
+            erg['paket'] = pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_fehler'; select pg_sleep(5);")
+        th = threading.Thread(target=halten); th.start(); time.sleep(0.8)
+        t0 = time.time()
+        out = api(pg, 'schule_einstellungen_setzen', 'lern:t1', {'aenderungen': [{'schluessel': 'cockpit_fehler', 'wert': 4, 'revision': regeln(pg)['cockpit_fehler']['revision']}],
+                                                                'anfrage_id': 'besetzt-0001'}, 'ERROR:')
+        dauer = time.time() - t0
+        th.join()
+        assert 'EINST_BESETZT' in fehlerzeile(out) and 2.5 < dauer < 4.8, (fehlerzeile(out), dauer)
+        assert text(pg, "select count(*) from schule.regel_anfrage where anfrage_id = 'besetzt-0001';") == '0'
+        print(f'Sperre bestanden: Paket hält die Zeile -> EINST_BESETZT nach {dauer:.1f} s, nichts geändert')
         # Protokoll und Verlauf: Kennung und Rolle, keine Zugangsschlüssel
         v = api(pg, 'schule_einstellungen_lesen', 'app-leiten', {})['verlauf']
-        assert v[0]['schluessel'] == 'cockpit_fehler' and len(v) <= E.VERLAUF_MAX and {x['wer'] for x in v} == {'eltern:Elternteil'} and v[1]['art'] == 'aussen'
+        assert len(v) <= E.VERLAUF_MAX and {x['wer'] for x in v} == {'eltern:Elternteil', 'aussen:postgres'}
         assert text(pg, "select count(*) from schule.regel_protokoll p where p::text ~ '(lern:|app-leiten|t1)';") == '0'
-        assert text(pg, "select string_agg(distinct wer_tn::text, ',') from schule.regel_protokoll;") == '-1'   # Lern-Login 1 = Kennung -1
+        assert text(pg, "select string_agg(distinct coalesce(wer_tn::text, '-'), ',' order by coalesce(wer_tn::text, '-')) from schule.regel_protokoll;") == '-,-1'   # außen: keine Kennung
         # Rechte: keine direkten Client-Rechte, api nur für council_mcp
         assert text(pg, "select has_table_privilege('council_mcp', 'schule.regel_protokoll', 'select')::text || has_function_privilege('council_mcp', "
                         "'schule.einst_setzen(bigint, text, jsonb)', 'execute')::text || has_function_privilege('council_mcp', 'api.schule_einstellungen_setzen(text, jsonb)', 'execute')::text;") \

@@ -74,7 +74,7 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 22dc3ac70865c3b17acda3f427e5352d |
+| lernen.js | ec6dbcfdb6a97fdf26e9e6c43d7c6fa5 |
 | style.css | f78ef7b24ded200e2afa07d6ac6369ca |
 | sw.js | 2609c21bdb8290f7acf89052f820d8a1 |
 | index.html | 373dce7b2e941890bc1d0028a5f0319a |

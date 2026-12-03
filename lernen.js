@@ -1800,7 +1800,7 @@ async function viewKind(arg) {
     if (x.art === 'ok') { const n = lernCockpitOben(x.r); lernWackeltZahl = n === null ? null : { kind: id, n }; lernZbSetzen(n); return; }
     if (x.art === 'alt') lernWackeltLesen(id).then((w) => { if (live() && w) { lernWackeltZahl = { kind: id, n: Number(w.zu_besprechen) || 0 }; lernZbSetzen(lernWackeltZahl.n); } }); });
   try {
-    if (reiter === 'ueberblick') await viewKindUeberblick(id, u);
+    if (reiter === 'ueberblick') await viewKindUeberblick(id, rest); // 0.99.6: #/kind/<id>-ueberblick-ziel öffnet die Ziel-Karte
     else if (reiter === 'wackelt') await viewWackelt([id, ...rest].join('-'));
     else await viewKindLehrplan(id, rest);
   } finally { if (live()) lernWechselFertig(); }
@@ -1852,9 +1852,9 @@ function lernKsFluege(k, rk, ls, M) {
     return { id: Number(f.thema_id), titel: f.titel || 'Flug', land: f.land || '', stufe: f.stufe, gesetzt: f.gesetzt, im_plan: !!f.im_plan, platz: f.plan_platz ?? null, zusatz: !!f.zusatz,
       n, g, es, testOffen, angefangen, stempel: f.stempel_am ? lernKsTag(f.stempel_am) : null, fertigAm }; });
 }
-function lernKindseite(k, { u, ls, rk, M, ck, p, wk }) {
+function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const S = lernKindseite.zustand.get(k.id) || { sec: { dran: false, naech: false, fertig: false, dev: false, kann: false }, auf: new Set(), tag: new Set(), tagFl: new Set(), alt: false, ziel: false };
-  lernKindseite.zustand.set(k.id, S);
+  lernKindseite.zustand.set(k.id, S); if (zielOffen) S.ziel = true;
   const wurzel = el('div', { class: 'ks', 'aria-label': 'Überblick' });
   const lsOk = Array.isArray(ls?.lerntage); const rkOk = !!rk && Array.isArray(rk.kontinente);
   const FL = rkOk ? lernKsFluege(k, rk, ls, M) : [];
@@ -2008,14 +2008,16 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk }) {
   let zielKarte = null;
   function teile() {
     const legende = S.auf.size || (lernKsModus === 'tag' && S.sec.fertig) ? el('p', { class: 'kleg' }, '✓ gelandet · ↺ wieder offen · ▶ angefangen · ○ offen · ★ Flugtest bestanden') : null;
-    if (S.ziel && !zielKarte) zielKarte = lernZdLehrerKarte(k);
-    return [entwicklung(), el('div', { class: 'kk' }, dranSek(), naechSek(), fertigSek()), legende, rest(), S.ziel && zielKarte ? zielKarte : null];
+    // Ziel-Karte (Pflege, Maske) entsteht immer – sie hält den Stand des Ziels frisch –, sichtbar erst über „Ziel pflegen“/„Ziel setzen“
+    if ('ziel' in k && !zielKarte) { const zk = lernZdLehrerKarte(k); zielKarte = zk ? el('div', { class: 'ks-ziel-karte' }, zk) : null; }
+    if (zielKarte) zielKarte.hidden = !S.ziel;
+    return [entwicklung(), el('div', { class: 'kk' }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
   }
   lernErsetze(wurzel, ...teile());
   return wurzel;
 }
 lernKindseite.zustand = new Map(); // je Kind: was aufgeklappt ist (bleibt beim Neuzeichnen)
-async function viewKindUeberblick(id) {
+async function viewKindUeberblick(id, rest = []) {
   setChrome('Überblick', { back: true, showTabs: false });
   const live = viewGuard();
   lernLaden();
@@ -2029,7 +2031,7 @@ async function viewKindUeberblick(id) {
   $('#title').textContent = k.name;
   const wk = ck.art === 'alt' ? await lernWackeltLesen(id) : null; if (!live()) return; // Server ohne Cockpit: Zahl wie bisher
   const M = mx && (mx.themen || []).length ? lernMxDaten(mx) : null;
-  lernErsetze(main, lernKindseite(k, { u, ls, rk, M, ck, p, wk }), lernExpeditionenKind(u, k)); // LW-3b: Expeditionen stehen im Überblick
+  lernErsetze(main, lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen: Array.isArray(rest) && rest[0] === 'ziel' }), lernExpeditionenKind(u, k)); // LW-3b: Expeditionen stehen im Überblick
 }
 // LW-3 (1a): Überblick-Karten mit Sprüngen – Gerade dran (→ Lehrplan mit dem Thema), Als Nächstes (→ Fahrplan), Zu besprechen (→ Was wackelt),
 // Diese Woche, Stand um die Klasse des Kindes (Ringe wie im Reiter „Lehrplan“). Die bisherigen vier Fragen stehen darunter.

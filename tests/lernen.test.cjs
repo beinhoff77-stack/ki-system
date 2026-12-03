@@ -1602,7 +1602,7 @@ test('W176 T3: Mischkarte beim Üben – neutral gekennzeichnet, ohne Erklärung
     x.misch_jede = 1; x.misch_ab = 1; return x; };
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: misch });
   await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
-  await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('Aus deiner Reise – erkennst du, was gefragt ist?').waitFor();
   assert.equal(await page.getByRole('button', { name: 'Erklärung ansehen' }).count(), 0);
   assert.doesNotMatch(await page.locator('.lr-bordkarte').innerText(), /Große Zahlen lesen|New York/, 'Etappe erst nach der Lösung');
@@ -1615,8 +1615,8 @@ test('W176 T3: Mischkarte beim Üben – neutral gekennzeichnet, ohne Erklärung
   assert.equal(c.daten.aktuell_einheit, 1); assert.equal(c.daten.aktuell_lernziel, 'stellenwert'); // H10: der Server prüft, dass es nicht die aktuelle Etappe ist
   assert.equal(await page.locator('.lr-checkliste').innerText(), vorher, 'aktuelle Etappe unverändert');
   // Knobel-Bordkarten kommen nie als Mischkarte: die nächste Bordkarte ist eine normale aus Rom
-  await page.getByRole('button', { name: /Neue Bordkarte/ }).click();
-  await page.getByText(/BORDKARTE 2 · ROM/).waitFor();
+  await page.getByRole('button', { name: /Neue Bordkarte/ }).click(); // 0.99.4: Mischkarte zählt nicht mit
+  await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
 });
 
 // ---------- Wunsch 18.11.: „Lernen starten“ an der Kinderkarte ----------
@@ -1842,11 +1842,11 @@ test('H13: nach einer falschen Mischkarte geht es normal weiter – dieselbe Mis
     x.misch_jede = 1; x.misch_ab = 1; return x; };
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: misch });
   await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
-  await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneuntausend…', { exact: true }).click(); await page.getByRole('button', { name: 'Prüfen' }).click(); // nur 2 Antworten: kein 2. Versuch
   await page.getByText('Das war: Große Zahlen lesen – New York').waitFor();
   await page.getByRole('button', { name: /Neue Bordkarte/ }).click();
-  await page.getByText(/BORDKARTE 2 · ROM/).waitFor();
+  await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
   assert.equal(calls.filter((c) => c.aktion === 'schule_uebung_pruefen' && c.daten.aufgabe_id === 14).length, 1, 'Mischkarte genau einmal');
 });
 
@@ -3321,7 +3321,7 @@ test('WD-3: Mischkarte aus einer fälligen Etappe zählt als bestandene Wiederho
       misch: { etappe: 'Große Zahlen lesen', stadt: 'New York', ok: true }, wiederholung: { bestanden: true, sterne: 5, stufe_neu: 'wiederholung', naechste_in: 14 } } }) });
   });
   await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
-  await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click();
   await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('↻ Zählt als Wiederholung dieser Etappe').waitFor();
@@ -3532,7 +3532,7 @@ test('0.86.2: drei Etappen nacheinander – keine Mischkarte doppelt; leere List
     await page.locator('.lr-bordkarte').first().waitFor(); return { misch: await page.getByText(/AUS DEINER REISE/).count() > 0, text: await page.locator('.lr-bordkarte').first().innerText() }; };
   const gezeigt = [];
   for (let i = 0; i < 3; i++) {
-    const f = await frage(); assert.ok(f.misch, `Etappe ${i + 1}: Mischkarte`); gezeigt.push(f.text.replace(/BORDKARTE \d+ · /, ''));
+    const f = await frage(); assert.ok(f.misch, `Etappe ${i + 1}: Mischkarte`); gezeigt.push(f.text.replace(/BORDKARTE (\d+ )?· /, ''));
     await page.getByRole('button', { name: 'Nächste Etappe' }).last().click().catch(() => page.getByRole('button', { name: 'Vorige Etappe' }).last().click());
   }
   assert.equal(new Set(gezeigt).size, 3, 'keine Mischkarte doppelt: ' + gezeigt.map((x) => x.slice(0, 40)).join(' | '));
@@ -3556,19 +3556,19 @@ test('0.86.2: Sterne nur vom Server; misch.gueltig false ohne Lob als Wiederholu
   });
   // ungültige Ausgabe: kein „Das war …“, keine Wiederholung, Sterne laut Server 0
   antwort = { misch: { gueltig: false }, sterne: 0 };
-  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.locator('.lr-rueck-ok').waitFor();
   assert.doesNotMatch(await page.locator('main').innerText(), /Das war:|Zählt als Wiederholung|\+10|STERNE/i);
   // richtig mit Hilfe: freundlich, keine Wiederholungs-Sterne
   antwort = { misch: { etappe: 'Große Zahlen lesen', stadt: 'New York', ok: false }, wiederholung: { bestanden: false, sterne: 0 }, sterne: 0 };
-  await page.goto(origin + '/#/reise/1'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.goto(origin + '/#/reise/1'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('Richtig – morgen noch einmal ohne Hilfe.').waitFor();
   assert.doesNotMatch(await page.locator('.lr-rueck-ok').innerText(), /Sterne/i);
   // gültig und bestanden: Sterne genau wie gebucht
   antwort = { misch: { etappe: 'Große Zahlen lesen', stadt: 'New York', ok: true }, wiederholung: { bestanden: true, sterne: 10 }, sterne: 10 };
-  await page.goto(origin + '/#/reise/1'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.goto(origin + '/#/reise/1'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('↻ Zählt als Wiederholung dieser Etappe').waitFor();
   assert.match(await page.locator('.lr-rueck-ok b').first().innerText(), /\+10 STERNE/i, 'nicht 20');
@@ -5786,7 +5786,7 @@ const ftServer = ({ felder = {}, ids, extra = {}, bearbeitungen = null, ohneKart
   x.uebungen = [...x.uebungen.filter((a) => a.lernziel !== 'stellenwert'), ...ids.map((id) => zeig(AUFG[id]))]; Object.assign(x, extra); return x; }; };
 const ftGezeigt = (calls) => calls.filter((c) => c.aktion === 'schule_uebung_pruefen').map((c) => c.daten.aufgabe_id);
 async function ftBeantworte(page, nr, richtig) {
-  await page.getByText(new RegExp(`BORDKARTE ${nr} · ROM`)).waitFor();
+  await page.getByText(new RegExp(`BORDKARTE ${nr + (page._ftVersatz || 0)} · ROM`)).waitFor();
   if (richtig) { await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor(); }
   else { await tippe(page, ['5']); await page.getByText('Noch nicht – du hast einen zweiten Versuch.').waitFor(); await tippe(page, ['5']); await page.locator('.lr-rueck-falsch').waitFor(); }
   await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click();
@@ -5802,12 +5802,12 @@ test('Form-Takt: mit form_jede 3 kommt auf Platz 3 und 6 eine Bordkarte mit form
 
 test('Form-Takt: bearbeitungen vom Server verschieben den Platz (2 → erste Bordkarte mit form); Stand aus der Antwort wird nicht doppelt gezählt', async (t) => {
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 3 }, felder: { bearbeitungen: 2 }, bearbeitungen: 2 }) });
-  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); page._ftVersatz = 2; // 0.99.4: Nummer = bearbeitungen + 1
   for (let i = 1; i <= 4; i++) await ftBeantworte(page, i, true);
   assert.deepEqual(ftGezeigt(calls).map((id) => !!FT[id].form), [true, false, false, true], String(ftGezeigt(calls)));
   // form_jede 2, bearbeitungen 1: Plätze 2, 3, 4, 5 – würde die App den Stand aus der Antwort und den eigenen Zähler addieren, wären es 2, 4, 6, 8
   const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 2 }, felder: { bearbeitungen: 1 }, bearbeitungen: 1 }) });
-  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); s2.page._ftVersatz = 1;
   for (let i = 1; i <= 4; i++) await ftBeantworte(s2.page, i, true);
   assert.deepEqual(ftGezeigt(s2.calls).map((id) => !!FT[id].form), [true, false, true, false], String(ftGezeigt(s2.calls)));
 });
@@ -5838,7 +5838,7 @@ test('Form-Takt: nach zwei Fehlern in Folge ein Lückenweg mit „Zum Aufwärmen
 test('Form-Takt: nur noch die Sachaufgabe fehlt – Hinweis in der Checkliste, nächste Bordkarte ist eine zählende Sachaufgabe', async (t) => {
   const felder = { eigene_loesungen: 2, folge: 2, folge_ziel: 2, typen_anzahl: 1, typen_noetig: 1, anwenden_noetig: true, anwenden_ok: false, bearbeitungen: 5 };
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 762, 761], felder }) });
-  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 6 · ROM/).waitFor(); // 0.99.4: 5 Bearbeitungen → Bordkarte 6
   assert.match(await page.locator('.lr-checkliste').innerText(), /○ Eine Sachaufgabe fehlt noch/);
   await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor();
   assert.equal(ftGezeigt(calls)[0], 761, 'zählende Sachaufgabe, nicht die mit zaehlt = nein');
@@ -5868,7 +5868,7 @@ test('Form-Takt Nachtrag: Antwort ohne karte verbraucht den Platz trotzdem; bear
   // bearbeitungen außerhalb von karte (mit und ohne karte): Stand vom Server gilt; doppelt gezählt wären es die Plätze 2, 4, 6, 8
   for (const ohneKarte of [true, false]) {
     const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 2 }, felder: { bearbeitungen: 1 }, bearbeitungen: 1, daneben: true, ohneKarte }) });
-    await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); s2.page._ftVersatz = 1;
     for (let i = 1; i <= 4; i++) await ftBeantworte(s2.page, i, true);
     assert.deepEqual(ftGezeigt(s2.calls).map((id) => !!FT[id].form), [true, false, true, false], `ohneKarte ${ohneKarte}: ${ftGezeigt(s2.calls)}`);
   }
@@ -5878,7 +5878,7 @@ test('Form-Takt Nachtrag: kein Takt in der Wiederholung; nach dem Wiederöffnen 
   // fällige (gelandete) Etappe, Platz 3 wäre ein Form-Platz: in der Wiederholung bleibt die bisherige Reihenfolge (keine Auswahl nach Takt)
   const wdh = { sitzt: true, fertig: true, faellig: true, eigene_loesungen: 2, folge: 2, typen_anzahl: 1, bearbeitungen: 2 };
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 721, 702, 703, 704, 722], extra: { form_jede: 3 }, felder: wdh }) });
-  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('Gelandet – heute wiederholen').waitFor();
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('Gelandet – heute wiederholen').waitFor(); page._ftVersatz = 2; // 0.99.4: gelandete Etappe – Nummer läuft mit der Gesamtzahl weiter
   // die Antwort öffnet die Etappe wieder (ftServer: sitzt/fertig false) – Bordkarte 1 war Platz 3 (Wiederholung, ohne Takt), Bordkarte 2 ist Platz 4, Bordkarte 3 Platz 5, 4 = Platz 6
   for (let i = 1; i <= 4; i++) await ftBeantworte(page, i, true);
   const g = ftGezeigt(calls);
@@ -5886,7 +5886,7 @@ test('Form-Takt Nachtrag: kein Takt in der Wiederholung; nach dem Wiederöffnen 
   assert.deepEqual(g.slice(1).map((id) => !!FT[id].form), [false, false, true], `nach dem Wiederöffnen weiter am Gesamtplatz: ${g}`);
   // vom Server wieder geöffnet geliefert (wieder_offen, bearbeitungen 5): die erste Bordkarte ist Platz 6, nicht Platz 1
   const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 721, 722], extra: { form_jede: 3 }, felder: { wieder_offen: true, eigene_loesungen: 0, bearbeitungen: 5 } }) });
-  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); s2.page._ftVersatz = 5;
   await ftBeantworte(s2.page, 1, true);
   assert.equal(!!FT[ftGezeigt(s2.calls)[0]].form, true);
 });
@@ -5897,12 +5897,12 @@ test('Form-Takt Nachtrag: Mischkarte belegt keinen Takt-Platz und wird nicht nac
     x.mischkarten = [{ ...zeig(AUFG[14]), stufe: 2, einheit_id: 2, quelle: 'aelter', stadt: 'New York', etappe: 'Große Zahlen lesen' }]; x.misch_jede = 1; x.misch_ab = 1; return x; };
   const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: misch });
   await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
-  await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor();
   await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click();
   await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('Das war: Große Zahlen lesen – New York').waitFor();
   await page.getByRole('button', { name: /Neue Bordkarte/ }).click();
-  await ftBeantworte(page, 2, true);
+  page._ftVersatz = 2; await ftBeantworte(page, 1, true); // 0.99.4: Mischkarte ohne Nummer, zählt nicht → Bordkarte 3
   const g = ftGezeigt(calls);
   assert.equal(g[0], 14, 'zuerst die Mischkarte');
   assert.equal(!!FT[g[1]].form, true, 'Platz 3 (bearbeitungen 2 + 1) ist nach der Mischkarte noch frei: Form-Bordkarte');
@@ -9925,8 +9925,8 @@ test('WD-6: Takt aus der Server-Liste (Stau: misch_jede 1, misch_ab 0 bei nur 1 
     const misch = (aktion, e) => { if (aktion !== 'schule_einheit_lesen') return null; const x = neueRegel({ strahl: { sitzt: true } })(aktion, e);
       x.mischkarten = karten(neu); x.misch_jede = 4; x.misch_ab = 3; return x; };
     const { page } = await setup(t, { gestaltung: 'nacht', anpassen: misch }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
-    await page.getByText(/BORDKARTE 1/).waitFor(); await page.waitForTimeout(200); const kopf = await page.locator('.lr-bordkarte').innerText();
-    if (neu) { assert.match(kopf, /BORDKARTE 1 · AUS DEINER REISE/, 'Stau-Takt: gleich die erste Bordkarte ist eine Mischkarte'); assert.match(kopf, /Wie liest man 11/, 'rang 1 (Quelle „aelter“) vor „flug“'); }
+    await page.getByText(/BORDKARTE/).first().waitFor(); await page.waitForTimeout(200); const kopf = await page.locator('.lr-bordkarte').innerText();
+    if (neu) { assert.match(kopf, /BORDKARTE · AUS DEINER REISE/, 'Stau-Takt: gleich die erste Bordkarte ist eine Mischkarte'); assert.match(kopf, /Wie liest man 11/, 'rang 1 (Quelle „aelter“) vor „flug“'); }
     else assert.doesNotMatch(kopf, /AUS DEINER REISE/, 'heutiger Server: Flug-Felder (ab 3 gelandeten) – keine Mischkarte');
     await page.close(); }
 });
@@ -10429,4 +10429,42 @@ test('COCKPIT-S1: Schritt 2 vorgebaut – Kästchen und „Besprechung starten�
   await page.screenshot({ path: `${CK_FOTOS}/cockpit-schritt2-vorgebaut-820.png` });
   await start.click(); await page.locator('.wc-toast', { hasText: '1 Etappe in der Besprechung.' }).waitFor();
   const c = srv.st.calls.find((x) => x.aktion === 'schule_cockpit_besprechung'); assert.ok(c.anfrage_id.length >= 8); assert.equal(c.etappen.length, 1); assert.equal(c.etappen[0].einheit_id, 1);
+});
+test('COCKPIT-S1: Eltern-Startseite zeigt dieselbe Zahl wie das Cockpit (zahlen.oben) – Zu tun und Kachel; kein doppelter Abruf beim Weg zu „Was wackelt“; alter Server: bisherige Zählung (schule_wackelt_analyse)', async (t) => {
+  { const srv = ckServer(); const { page, calls } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lern-zutun').waitFor(); await page.locator('.lst-ww').first().waitFor();
+    const kids = [...new Set(srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen').map((c) => c.lernender_id))];
+    assert.ok(kids.length >= 1); for (const k of kids) assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen' && c.lernender_id === k).length, 1, `Kind ${k}: ein Abruf`);
+    assert.equal(calls.filter((c) => c.aktion === 'schule_wackelt_analyse').length, 0, 'keine alte Zählung');
+    const kachel = await page.locator('.lst-ww').allInnerTexts(); assert.ok(kachel.length >= 1 && kachel.every((x) => /^2 zu besprechen/.test(x.trim())), JSON.stringify(kachel));
+    assert.match(await page.locator('.lst-ww').first().getAttribute('title'), /in den letzten 10 Lerntagen/);
+    assert.match(await page.locator('.lern-zutun').innerText(), /: 2 Etappen zu besprechen/);
+    await page.screenshot({ path: `${CK_FOTOS}/startseite-zahl-cockpit-1280.png` });
+    const n0 = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen' && c.lernender_id === 1).length;
+    await page.locator('.lst-ww').first().click(); await page.locator('.wc-bereich.zb').waitFor(); await page.waitForTimeout(300);
+    assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_lesen' && c.lernender_id === 1).length, n0, 'Cockpit nicht noch einmal geholt');
+    assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').innerText(), '2', 'Reiter = Startseite'); await page.close(); }
+  { const { page, calls } = await setup(t); await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(origin + '/#/lernen'); await page.locator('.lst-ww').first().waitFor(); await page.waitForTimeout(300);
+    assert.ok(calls.some((c) => c.aktion === 'schule_cockpit_lesen'), 'Cockpit gefragt'); assert.ok(calls.some((c) => c.aktion === 'schule_wackelt_analyse'), 'Rückfall: alte Zählung');
+    assert.doesNotMatch((await page.locator('.lst-ww').allInnerTexts()).join(' '), /zu besprechen/); await page.close(); }
+});
+test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
+  const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();
+  { const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704], felder: { bearbeitungen: 3 }, bearbeitungen: 3 }) });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 4 · ROM/).waitFor();
+    await tippe(page, ['5']); await page.getByText('Noch nicht – du hast einen zweiten Versuch.').waitFor(); assert.match(await kopf(page), /^BORDKARTE 4 · ROM/, 'zweiter Anlauf: gleiche Nummer');
+    await tippe(page, ['5']); await page.locator('.lr-rueck-falsch').waitFor(); assert.match(await kopf(page), /^BORDKARTE 4 · ROM/);
+    await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click(); await page.getByText(/BORDKARTE 5 · ROM/).waitFor();
+    await page.reload(); await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); // Neuladen: Stand des Servers (Nachbau liefert beim Lesen weiter 3)
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-2'); await page.getByText(/BORDKARTE 1 · /).waitFor(); // andere Etappe ohne Bearbeitungen
+    await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702], felder: { sitzt: true, fertig: true, faellig: true, eigene_loesungen: 3, folge: 3, typen_anzahl: 1, bearbeitungen: 7 } }) });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('Gelandet – heute wiederholen').waitFor(); await page.getByText(/BORDKARTE 8 · ROM/).waitFor(); await page.close(); }
+  { const misch = (aktion, e) => { const x = ftServer({ ids: [701, 702, 703], felder: { bearbeitungen: 3 } })(aktion, e); if (aktion !== 'schule_einheit_lesen') return x;
+      x.etappen_stand.strahl.sitzt = true; x.mischkarten = [{ ...zeig(AUFG[14]), stufe: 2, einheit_id: 2, quelle: 'aelter', stadt: 'New York', etappe: 'Große Zahlen lesen' }]; x.misch_jede = 1; x.misch_ab = 1; return x; };
+    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: misch }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    await page.getByText('BORDKARTE · AUS DEINER REISE').waitFor(); assert.doesNotMatch(await kopf(page), /\d/, 'Mischkarte ohne Nummer');
+    await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Prüfen' }).click(); await page.getByText('Das war: Große Zahlen lesen – New York').waitFor();
+    await page.getByRole('button', { name: /Neue Bordkarte/ }).click(); await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); await page.close(); }
+  { const { page } = await setup(t, { anpassen: ftServer({ ids: [701, 702], felder: { bearbeitungen: 3 } }) }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/AUFGABE 4/).waitFor(); await page.close(); }
 });

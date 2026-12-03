@@ -68,6 +68,8 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
   - Schritt 2 vorgebaut: Kästchen, „Besprechen“ und „Besprechung starten · n gewählt“ nur, wenn `GET /hilfe` `schule_cockpit_besprechung` nennt.
   - Zahl „Zu besprechen“ am Reiter aus `zahlen.oben` des Cockpits (Vorladen ebenfalls über das Cockpit).
 - **Regelbezug** (Schreiber, df31a1d9): fünf neue Etappen einer Regel zugeordnet; `daten/regelbezug.json` neu gebaut (665 mit, 18 bewusst ohne Regel); Test App-20 erwartet 18 (die Prüfung von „mit“ war in 0.99.3 durch einen Kommentar ausgeschaltet – wieder aktiv).
+- **Eltern-Startseite** (Entscheidung des Nutzers): „Zu tun“ und Kinder-Kachel zeigen dieselbe Zahl wie das Cockpit (`zahlen.oben`, „n Etappen zu besprechen“ bzw. „n zu besprechen“); die Antwort wird für „Was wackelt“ desselben Kindes hinterlegt (kein zweiter Abruf). Ohne brauchbare Cockpit-Antwort wie bisher `schule_wackelt_analyse`.
+- **Bordkarten-Nummer** (Entscheidung des Nutzers): Die Nummer zählt je Etappe weiter, auch nach Pause oder Neuladen: Nummer = `bearbeitungen` der Etappe (Server, Form-Takt: Übungsversuche ohne Test und ohne Mischkarte, zweiter Anlauf nicht extra) + in dieser Sitzung abgeschlossene Bordkarten der Etappe + 1. Mischkarten: „BORDKARTE · AUS DEINER REISE“ ohne Nummer, zählen nicht mit; zweiter Anlauf behält die Nummer; altes Design „AUFGABE n“ ebenso. Ohne `bearbeitungen` (alter Server) ab 1 je Sitzung.
 - Versionen 0.99.4 überall, Cache v198.
 
 | Datei | md5 |

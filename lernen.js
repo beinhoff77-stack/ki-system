@@ -1419,9 +1419,13 @@ async function viewLernen() {
   const wwTage = lernWwZeit;
   const stand0 = lernStand, tok0 = lernSpeicherToken; // 1199: Stand beim Abruf (nicht beim Hinterlegen)
   const [lsAlle, wwAlle] = await Promise.all([Promise.all(echte.map((k) => lernCall('schule_lernstand', { lernender_id: k.id }).catch(() => null))),
-    Promise.all(echte.map((k) => lernWwHolen(k.id, { tage: wwTage })))]);
+    // 0.99.4: Zahl aus dem Cockpit (zahlen.oben, dieselbe wie am Reiter); nur ohne brauchbare Cockpit-Antwort wie bisher schule_wackelt_analyse
+    Promise.all(echte.map((k) => (lernCockpitBekannt === false ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(k.id))
+      .then((x) => (x.art === 'ok' ? { art: 'cockpit', r: x.r } : lernWwHolen(k.id, { tage: wwTage })))))]);
   if (!live()) return;
   echte.forEach((k, i) => { if (wwAlle[i].art === 'ok') lernVorabSetzen('schule_wackelt_analyse', { lernender_id: k.id, tage: wwTage }, wwAlle[i].r, { stand: stand0, token: tok0 }); });
+  // 0.99.4: Cockpit-Antwort für „Was wackelt“ desselben Kindes einmal hinterlegen – der Tipp auf die Zahl lädt sie nicht noch einmal
+  echte.forEach((k, i) => { if (wwAlle[i].art === 'cockpit') lernVorabSetzen('schule_cockpit_lesen', { lernender_id: k.id }, wwAlle[i].r, { stand: stand0, token: tok0 }); });
   const lagen = new Map(echte.map((k, i) => [k.id, { ...lernKindLage(u, k, lsAlle[i]), ww: lernLsFehler(wwAlle[i]) }]));
   const neueAntworten = (rm?.rueckmeldungen || []).filter((r) => r.antwort && r.status !== 'offen' && (!r.am || lernTageSeit(r.beantwortet_am || r.am) <= 7));
   const nachschlagen = lernLsLinks('Nachschlagen', 'lern-nachschlagen lst-nach', [['#/lehrplan', 'Lehrplan', 'Themen Klasse 5–10, Fahrplan'],
@@ -1458,6 +1462,8 @@ function lernLsLinks(titel, klasse, eintraege, kopfLink = null) {
 // LS: offene Fehler je Kind. Neue Zählung („Was wackelt“, schule_wackelt_analyse mit stand ≥ 3) – sonst null (dann die bisherige Quelle: wackelnde Etappen aus schule_lernstand).
 // „am meisten bei …“: das Thema mit den meisten offenen Fehlern aus derselben Antwort (auswertung.themen, nach offen sortiert) – kein Zusatzabruf.
 function lernLsFehler(ww) {
+  if (ww?.art === 'cockpit') { const r = ww.r; const n = Number(r.zahlen?.oben ?? r.fluege.reduce((a, f) => a + f.etappen.filter((e) => e.bereich === 'oben').length, 0)) || 0;
+    return { n, tage: Number(r.fenster?.lerntage) || null, lerntage: true, cockpit: true }; }
   if (ww?.art !== 'ok') return null;
   const r = ww.r; const n = Number(r.offen_zahl) || 0;
   const top = n ? (r.auswertung?.themen || []).filter((t) => Number(t.offen) > 0).sort((a, b) => Number(b.offen) - Number(a.offen))[0] : null;
@@ -1547,7 +1553,8 @@ function lernZuTun(kinder, lagen, neu = [], wuensche = [], meldung = null) {
     if (lernLerntAmpel(l) === 'rot') eintraege.push(['rot', `${k.name}: ${l.seit === null ? 'kein Lerntag in den letzten 4 Wochen' : `seit ${l.seit} Tagen kein Lerntag`}${l.seit !== null && lernSeitOhnePause(l) !== l.seit ? ` (ohne Pausentage: ${lernSeitOhnePause(l)})` : ''}`, `#/kind/${k.id}-ueberblick`, 'Überblick']);
     for (const o of l.rueck) eintraege.push(['rot', [`${k.name}: `, lernErklaert(`Rückreise ${o}`, 'rueckreise')], `#/kind/${k.id}-lehrplan`, 'Lehrplan']); }
   for (const k of kinder) { const l = lagen.get(k.id);
-    if (l.ww) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} Fehler offen${l.ww.n >= 2 && l.ww.meist ? ` – am meisten bei ${l.ww.meist}` : ''}`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
+    if (l.ww?.cockpit) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} ${l.ww.n === 1 ? 'Etappe' : 'Etappen'} zu besprechen`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
+    else if (l.ww) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} Fehler offen${l.ww.n >= 2 && l.ww.meist ? ` – am meisten bei ${l.ww.meist}` : ''}`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
     else for (const x of l.offen) eintraege.push(['gelb', `${k.name}: „${x.titel}“ wackelt (${x.falsch} falsch)`, `#/kind/${k.id}-wackelt-${x.einheit_id}.${x.lernziel}`, 'Was wackelt']); }
   for (const w of wuensche) eintraege.push(['blau', w.text, null, null, w.knoepfe]); // I-2: Belohnung einlösen
   if (neu.length) eintraege.push(['blau', neu.length === 1 ? `Neue Antwort auf euren Auftrag: ${neu[0].flug || neu[0].ort || 'Allgemein'}` : `${neu.length} neue Antworten auf eure Aufträge`, '#/lernauftraege', 'Aufträge']);
@@ -1605,9 +1612,9 @@ function lernLsDran(u, k, l) {
 }
 function lernLsWackelt(k, l) {
   const n = l.ww ? l.ww.n : l.offen.length;
-  const text = !n ? 'nichts offen ✓' : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
+  const text = !n ? (l.ww?.cockpit ? 'nichts zu besprechen ✓' : 'nichts offen ✓') : l.ww?.cockpit ? `${n} zu besprechen` : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
   return [el('a', { class: 'lst-ww ' + (n ? 'lst-ww-offen' : 'lst-ww-ok'), href: `#/kind/${k.id}-wackelt`, 'aria-label': `Was wackelt bei ${k.name}: ${text.replace(' ✓', '')}`,
-    title: l.ww?.tage ? `in den letzten ${l.ww.tage} Tagen` : l.ww ? 'insgesamt' : null }, text, n ? el('span', { 'aria-hidden': 'true' }, '›') : null),
+    title: l.ww?.tage ? `in den letzten ${l.ww.tage} ${l.ww.lerntage ? 'Lerntagen' : 'Tagen'}` : l.ww ? 'insgesamt' : null }, text, n ? el('span', { 'aria-hidden': 'true' }, '›') : null),
     l.rueck.length ? el('span', { class: 'lst-rueck', title: LERN_WORT.rueckreise }, `· Rückreise ${l.rueck.join(', ')}`) : null]; // Erklärung steht schon in „Zu tun“
 }
 // Schuljahr: Prozent der eigenen Schulart (wie „Stand“ auf der Seite des Kindes: schuljahr_stand des Servers, sonst gelandete Flüge der Stufe), „andere Schularten“ aufklappbar
@@ -5100,7 +5107,10 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       const misch = fest !== true ? mischDran() : null;
       const a = misch || warte[0]; if (!misch) { letzte = a || null; if (a?.typ) gesehenTyp.add(a.typ); nachFehler = false; }
       if (!a) { lernErsetze(flaeche, el('p', { class: 'lr-leise' }, 'Für diese Auswahl gibt es keine Bordkarten.')); return; }
-      nr++;
+      nr++; // Takt der Mischkarten (zählt jede gezeigte Karte)
+      // 0.99.4: sichtbare Nummer zählt je Etappe weiter, auch nach Pause/Neuladen: bisherige Bearbeitungen der Etappe (Server: bearbeitungen – Übungsversuche ohne Test,
+      // ohne Mischkarte, zweiter Anlauf nicht extra) + in dieser Sitzung abgeschlossene + 1. Mischkarten haben keine Nummer und zählen nicht. Ohne bearbeitungen (alter Server): ab 1 je Sitzung.
+      const kartenNr = a.misch ? null : Number(e.bearbeitungen || 0) + (e.taktSitzung || 0) + 1;
       const auf = lernAufgabe(a, null, { tasten: neu, stellen: neu && kind.klasse && kind.klasse <= 6 }); let hilfe = 0; const dock = el('div', { class: 'lr-dock' }); let cid = lernCid(); const uhr = lernUhr();
       // V2: zweiter Versuch vor der Lösung (nicht bei Ja/Nein-Auswahl – dort wäre der zweite Versuch die Lösung)
       let anlauf = 1; const zweiteChance = !(a.antworttyp === 'auswahl' && (a.antworten || []).length <= 2);
@@ -5299,7 +5309,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
         lernErsetze(dock, auf.tasten ? lernTastenfeld(auf.tasten, pruefen) : pruefen);
         lernErsetze(flaeche, erkl, erklBox,
           el('section', { class: 'lr-karte-box lr-aufgabe lr-bordkarte' },
-            el('div', { class: 'lr-bord-kopf' }, el('span', {}, a.misch ? `BORDKARTE ${nr} · AUS DEINER REISE` : `BORDKARTE ${nr} · ${String(ctx.stadtVon?.(e) || ctx.ort.stadt || 'Thema').toUpperCase()}`, aufwaermen), lernStufeZeichen(a)),
+            el('div', { class: 'lr-bord-kopf' }, el('span', {}, a.misch ? 'BORDKARTE · AUS DEINER REISE' : `BORDKARTE ${kartenNr} · ${String(ctx.stadtVon?.(e) || ctx.ort.stadt || 'Thema').toUpperCase()}`, aufwaermen), lernStufeZeichen(a)),
             a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null,
             auf.node, el('div', { class: 'lr-perforation', 'aria-hidden': 'true' }),
             tipp ? el('div', { class: 'lr-knopfzeile' }, tipp) : null),
@@ -5308,7 +5318,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       } else lernErsetze(flaeche,
         erkl, erklBox,
         el('section', { class: 'lr-karte-box lr-aufgabe' },
-          el('p', { class: 'lr-ueber' }, `AUFGABE ${nr} `, lernStufeZeichen(a), aufwaermen), a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null, auf.node,
+          el('p', { class: 'lr-ueber' }, a.misch ? 'AUFGABE · AUS DEINER REISE ' : `AUFGABE ${kartenNr} `, lernStufeZeichen(a), aufwaermen), a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null, auf.node,
           pruefen, tipp ? el('div', { class: 'lr-knopfzeile' }, tipp) : null),
         hilfeBox, meldung,
         ctx.leitung ? lernAendern({ einheit_id: ctx.einheit, lernziel: e.lernziel, aufgabe_id: a.id, lernender_id: ctx.kind }, { bezug: 'bordkarte', wo: `Bordkarte „${String(a.frage?.text || '').slice(0, 60)}“` }) : null);

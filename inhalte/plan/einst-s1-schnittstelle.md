@@ -1,13 +1,14 @@
 # EINST-S1 – Server der Einstellungsseite des Lehrers, Stufe 1
 
-Stand 04.12.2026 (Gegenprüfungen 1403 und 1409). Gebaut, **nicht eingespielt**. Edge 0.10.4 ist vorbereitet, aber **nicht ausgeliefert**; nach dem Einspielen ist ein Deploy von `lernen-api` nötig.
+Stand 04.12.2026 (Gegenprüfungen 1403, 1409 und 1413). Gebaut, **nicht eingespielt**. Edge 0.10.4 ist vorbereitet, aber **nicht ausgeliefert**; nach dem Einspielen ist ein Deploy von `lernen-api` nötig.
 
 ## Was gebaut ist
 - **Zwei Aufrufe**, Form wie `schule_cockpit_besprochen`: Edge-Aktion → `api.schule_einstellungen_*(text schluessel, jsonb daten)` (security definer) → interne Funktion `schule.einst_*`.
-- **Drei Tabellen**, RLS an, keine Rechte für anon, authenticated und council_mcp:
+- **Vier Tabellen**, RLS an, keine Rechte für anon, authenticated und council_mcp:
   - `schule.regel_katalog`: Katalog und Revision je Regel;
   - `schule.regel_protokoll`: jede Wertänderung in `schule.regel`, von der Seite oder von außen;
-  - `schule.regel_anfrage`: erfolgreiche Anfragen, für Wiederholungen.
+  - `schule.regel_anfrage`: erfolgreiche Anfragen, für Wiederholungen;
+  - `schule.regel_schreibauftrag` (1413): je geändertem Schlüssel ein Schreibauftrag der Seite. Nur `schule.einst_setzen` schreibt ihn; der Trigger ordnet darüber die Seite zu.
 - **Ein Trigger** `regel_einst_revision` auf `schule.regel` (Funktion `schule.einst_regel_geaendert`, siehe Entscheidungen). Er ist der einzige Weg zu Revision und Historie.
 - **Unverändert:** Spalten und Werte von `schule.regel`, `schule.wd_regel` und alle Leser. Keine bestehende Funktion wird umgebaut.
 - **Schreibbar ist nur Stufe 1** – genau 15 Werte:
@@ -27,17 +28,20 @@ Stand 04.12.2026 (Gegenprüfungen 1403 und 1409). Gebaut, **nicht eingespielt**.
     - Die Revision im Katalog steigt um 1; sie sinkt nie.
     - Eine Protokollzeile entsteht.
     - Ein gleicher Wert ändert nichts.
-  - **Wer:** `schule.einst_setzen` setzt für die Dauer seiner Schreibschritte die transaktionslokale Kennung `schule.einst_anfrage` (nur mit den Schlüsseln dieser Anfrage) und löscht sie danach.
-    - Mit dieser Kennung: `art: seite` mit Kennung, Rolle und Anfrage.
-    - Sonst: `art: aussen` mit `wer = 'aussen:' || Datenbank-Nutzer`, ohne Seiten-Akteur und ohne Anfrage.
-    - Die Kennung kann nur setzen, wer ohnehin direkt in die Datenbank schreibt.
+  - **Wer (verbindlich, Gegenprüfung 1413):** Die Sitzungseinstellung der ersten Fassung entfällt ganz; nichts wird mehr aus einer Einstellung gelesen oder geparst.
+    - `schule.einst_setzen` legt vor dem Schreiben je Schlüssel einen Schreibauftrag in `schule.regel_schreibauftrag` an: `txid_current()`, Anfrage, Gruppe, Akteur, Bestätigung, erwarteter alter und neuer Wert.
+    - Der Trigger (security definer) sucht einen unverbrauchten Auftrag **dieser Transaktion, dieses Schlüssels und genau dieser Änderung (alt → neu)** und verbraucht ihn. Akteur, Anfrage und Bestätigung entnimmt er ausschließlich dieser Zeile → `art: seite`.
+    - Passt nichts: `art: aussen` mit `wer = 'aussen:' || session_user`, ohne Seiten-Akteur und ohne Anfrage.
+    - Die Tabelle hat keine Rechte für irgendwen außer dem Eigentümer. Ein gewöhnlicher Regelschreiber (eigene Rolle mit Schreibrecht nur auf `schule.regel`) kann sie weder lesen noch beschreiben, `einst_setzen` nicht aufrufen und den Katalog nicht ändern. Was er an Kennungen setzt (alte Kennung, ungültige, leere), bleibt wirkungslos: Seine Änderung geht durch und wird als `aussen` gebucht, ohne Abbruch (getestet).
+    - `einst_setzen` prüft am Ende, dass alle seine Aufträge verbraucht sind; sonst bricht es ab.
+    - **Außerhalb der Zusage:** ein Datenbank-Administrator (Eigentümer oder Superuser). Er kann jede Tabelle beschreiben, also auch Schreibaufträge anlegen.
   - **Leser** bremst der Trigger nicht; er feuert nur beim Schreiben.
   - **Rekursion** gibt es nicht: Er schreibt nur Katalog und Protokoll, nie `schule.regel`.
   - **Schlüssel außerhalb des Katalogs:** nur eine Protokollzeile (`im_katalog = false`, ohne Revision), kein Fehler. Ein Paket, das eine neue Regel anlegt, scheitert so nicht an der Einstellungsseite, und die Historie bleibt vollständig. Im Verlauf der Seite erscheinen sie nicht.
   - **Mehrere Regeln in einer Transaktion:** je Zeile eine Revision und eine Protokollzeile.
   - **Löschen** einer Zeile: protokolliert (`neu = null`), Revision +1.
   - **Umbenennen** von `schluessel`: abgelehnt, weil Revision und Historie daran hängen.
-  - **Vorbedingung:** `schule.regel` hat keine anderen Trigger (live gelesen: keine). Erst- und Zweitlauf prüfen, dass der Trigger da, aktiv und richtig gebaut ist.
+  - **Vorbedingung:** `schule.regel` hat keine anderen Trigger (live gelesen: keine). Erst- und Zweitlauf prüfen, dass der Trigger da, aktiv und richtig gebaut ist: AFTER INSERT/UPDATE/DELETE je Zeile, ohne Bedingung, ohne Spaltenbeschränkung, richtige Funktion. Außerdem prüfen sie, was der prosrc-Hash nicht erfasst (1413): SECURITY DEFINER genau bei Trigger- und api-Funktionen, fester `search_path = ''` bei allen, und denselben Eigentümer wie `schule.regel` bei Funktionen und Tabellen.
 - **Stufen-Freigabe** über die Katalogspalte `schreibbar` (Stufe 1: genau die 15).
   - Eine spätere Stufe schaltet ein eigenes Paket frei, mit den Prüfungen, die sie braucht (Stufe 3: Kriterien je Besprechung, Advent-Saisonregeln).
   - `freigegeben_stufen` in der Antwort wird daraus berechnet.
@@ -54,8 +58,10 @@ Stand 04.12.2026 (Gegenprüfungen 1403 und 1409). Gebaut, **nicht eingespielt**.
   1. eine Transaktionssperre für alle Einstellungs-Aufrufe;
   2. die betroffenen Zeilen von `schule.regel` (`for update`, nach Schlüssel sortiert);
   3. dann ihre Katalogzeilen. Das ist dieselbe Reihenfolge, die der Trigger nimmt (erst die Regelzeile, dann ihre Katalogzeile).
-  - **Pakete** schreiben ohne diese Sperre. Ändert ein Paket gleichzeitig dieselben Regeln, muss die Seite warten, höchstens 3 s (`lock_timeout` in `einst_setzen`). Ändert es mehrere in anderer Reihenfolge, kann es zur Verklemmung kommen; die Datenbank bricht dann einen der beiden ab.
-  - Für die Seite heißt das in beiden Fällen: Ausnahme `EINST_BESETZT`, nichts geändert, gleiche `anfrage_id` noch einmal senden. Es gibt keinen Hänger.
+  - **Pakete** schreiben ohne diese Sperre. Ändert ein Paket gleichzeitig dieselben Regeln, muss die Seite warten. Ändert es mehrere in anderer Reihenfolge, kann es zur Verklemmung kommen; die Datenbank bricht dann einen der beiden ab.
+  - **`EINST_BESETZT` gilt für den ganzen Schreibweg** (1413): Der Fehlerhandler umfasst Sperren, Schreibauftrag, Ändern, Einfügen und Antwort. Abgefangen werden Sperrwartezeit überschritten, Verklemmung, Schlüsselkonflikt (z. B. extern gelöschte Regelzeile, die gleichzeitig wieder angelegt wird – der Konflikt zeigt sich erst beim INSERT) und Serialisierungsfehler.
+  - Dann gilt: Ausnahme `EINST_BESETZT`, nichts geändert (keine Anfrage, kein Auftrag, kein Protokoll), gleiche `anfrage_id` noch einmal senden. Es gibt keinen Hänger.
+  - **Die 3 s gelten je Sperrwartezeit** (`lock_timeout`), nicht für den ganzen Aufruf. Ein Aufruf mit mehreren Wartestellen kann insgesamt länger dauern.
   - **Empfehlung für Pakete:** Regeln in Schlüssel-Reihenfolge ändern.
 - **Weiche Hinweise** (Anreizreihenfolge der Sterne, `misch_jede_bis_kl6 >= misch_jede`) prüft der Server nicht hart. Er gibt sie nur als `hinweise` zurück.
 
@@ -130,7 +136,7 @@ Stand 04.12.2026 (Gegenprüfungen 1403 und 1409). Gebaut, **nicht eingespielt**.
 
 **Als Ausnahme** (Edge-Antwort `{"ok": false, "fehler": "…"}`):
 - `EINST_NICHT_BERECHTIGT: …` und `Nicht angemeldet`.
-- `EINST_BESETZT: …` (neu, 1409): Regeln werden gerade anderweitig geändert (höchstens 3 s gewartet oder Verklemmung). Nichts geändert; dieselbe Anfrage noch einmal senden.
+- `EINST_BESETZT: …` (neu, 1409; ab 1413 für den ganzen Schreibweg): Regeln werden gerade anderweitig geändert – Sperre länger als 3 s, Verklemmung oder Konflikt beim Wiederanlegen. Nichts geändert; dieselbe Anfrage noch einmal senden.
 - `EINST_EINGABE: …`: `anfrage_id` falsch, `aenderungen` leer oder über 64 Einträge, Eintrag ohne `wert` oder `revision` bzw. mit fremden Feldern, Schlüssel doppelt, `bestaetigt` kein Boolean.
 
 ## Protokoll (`schule.regel_protokoll`)
@@ -151,11 +157,32 @@ Der Trigger schreibt je Wertänderung eine Zeile. Inhalt:
 - **`verlauf`** enthält Außenänderungen. Bei `art: aussen` ist `wer` z. B. `aussen:postgres`, `anfrage_id` und `gruppe_nr` sind `null`. Neu ist `neu_vorhanden` (`false` = Zeile gelöscht).
 - **Neue Ausnahme `EINST_BESETZT`.** Die Seite soll „gleich noch einmal“ anbieten, mit derselben `anfrage_id`.
 - Die übrigen Fehlercodes und Felder sind unverändert.
+- **1413:** keine Änderung für die App. Die Zuordnung „seite“ ist nur fester geworden; `EINST_BESETZT` deckt mehr Fälle ab, mit demselben Code.
 
-## Rücknahme
+## Rücknahme der Seite
+Die Seite ist fehlerhaft, der Trigger nicht.
 1. Zuerst den **Edge-Einstieg** zurücknehmen: Edge 0.10.3 ohne die zwei Aktionen ausliefern. Danach kann niemand mehr über die Seite schreiben.
-2. **Verlauf erhalten:** Tabellen, Trigger und Protokoll bleiben stehen (kein DROP, kein DELETE). Der Trigger protokolliert weiter, auch Paket-Änderungen.
+2. **Trigger, Verlauf, Revisionen und Werte bleiben.** Tabellen, Trigger und Protokoll bleiben stehen (kein DROP, kein DELETE). Der Trigger protokolliert weiter, auch Paket-Änderungen.
 3. **Werte per Gegenbuchung:** jeden geänderten Wert auf seinen alten Wert zurücksetzen – über die Seite, solange sie da ist, sonst per Paket. Beides wird protokolliert, die Revision steigt weiter.
+
+## Reparatur des Triggers (Notfall)
+Der Fehler liegt im Trigger selbst, z. B. wenn er Regeländerungen abbricht. Dann genügt die Edge-Rücknahme **nicht**: Jedes Paket, das `schule.regel` schreibt, ist betroffen.
+1. Edge-Einstieg zurück (wie oben). Sonst könnte die Seite während der Reparatur auf veraltete Revisionen hin schreiben.
+2. Trigger **abschalten, nicht löschen:** `alter table schule.regel disable trigger regel_einst_revision;`. Danach schreiben Pakete wieder ungehindert, aber ohne Revision und ohne Verlauf.
+3. Das EINST-S1-Paket lehnt diesen Zustand ab. Beim nächsten Lauf (auch Zweitlauf oder Probe) bricht es mit „Trigger regel_einst_revision … abgeschaltet“ ab.
+4. **Verlangt ist dann ein Reparatur-Paket.** Es muss:
+   - die berichtigte Triggerfunktion einspielen (neuer prosrc-md5 im Erzeuger);
+   - den Trigger wieder einschalten;
+   - für jeden Katalog-Schlüssel, dessen Wert vom letzten Protokollstand abweicht, eine `aussen`-Zeile nachtragen;
+   - die Revision **aller** Katalog-Schlüssel um 1 erhöhen, damit keine vorher gelesene Revision mehr passt. Änderungen aus der abgeschalteten Zeit stehen sonst nicht im Verlauf.
+5. Erst danach die Edge wieder ausliefern.
+
+## Hinweise für Paketbauer
+- **TRUNCATE ist für Regelpakete ausgeschlossen.** Es feuert keine Zeilen-Trigger und läge außerhalb des zeilenweisen Verlaufs.
+- **Löschen und Wiederanlegen** von Regelzeilen wird protokolliert (Revision je Schritt +1). Umbenennen eines Schlüssels lehnt der Trigger ab.
+- **Reihenfolge:** Regeln in Schlüssel-Reihenfolge ändern; das vermeidet Verklemmungen mit der Seite.
+- **xmin-Zählung:** Jede Regeländerung schreibt zusätzlich in `schule.regel_katalog` und `schule.regel_protokoll` (bei Seitenänderungen auch in `regel_schreibauftrag` und `regel_anfrage`). Pakete, die schemaweit Zeilen über `xmin` zählen („hat sich in `schule` etwas geändert?“), müssen getrennt von Regeländerungen laufen.
+- **Eingeschränkter Paketprüfer:** Ein Prüfer mit eigener Rolle, der alle Schultabellen liest, braucht Leserecht auf die vier neuen Tabellen. Sie haben ab Werk keine Rechte außer für den Eigentümer.
 
 ## Hinweis zu einzelnen Werten
 - **`sterne_test_richtig`:** Der Wert gilt beim **Abschluss** eines Tests, also auch für Tests, die beim Ändern schon laufen.
@@ -176,7 +203,7 @@ Der Trigger schreibt je Wertänderung eine Zeile. Inhalt:
   - lesen ohne Zugang;
   - Außenänderungen an `cockpit_lerntage`: zwei Außenwerte mit Lesen dazwischen → Auftrag abgelehnt; Rückkehr zum Ausgangswert → Revision steigt weiter; alles im Verlauf als `aussen`;
   - am Ende sind die Werte gleich und die Revisionen gestiegen (+2 je Schlüssel, `cockpit_lerntage` +5).
-- `einst_s1_lesen.sql` (nur SELECT).
+- `einst_s1_lesen.sql` (nur SELECT); zeigt auch die Zahl offener (unverbrauchter) Schreibaufträge (muss 0 sein) und Bedingung/Spalten des Triggers.
 - **Gebunden** (prosrc-md5 laut Repo, live noch zu bestätigen): `schule.ist_lern`, `lern_ich`, `wer_tn`, `ist_leiter`, `sieht`, `ww_von`.
 
 ## An der echten Datenbank zu klären (Lese-Datei `einst_s1_lesen.sql`)

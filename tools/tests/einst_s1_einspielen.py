@@ -151,6 +151,17 @@ TABELLEN = [
      'EINST-S1: Historie JEDER Wertänderung in schule.regel (Trigger; Seite oder außen); nichts wird gelöscht',
      'id:bigint:NO,am:timestamp with time zone:NO,wer_tn:bigint:YES,wer:text:NO,anfrage_id:text:YES,gruppe_nr:bigint:YES,schluessel:text:NO,art:text:NO,alt:jsonb:YES,'
      'neu:jsonb:YES,revision_vorher:integer:YES,revision_nachher:integer:YES,wirkt_ab:text:YES,bestaetigt:boolean:NO,im_katalog:boolean:NO,db_nutzer:text:NO'),
+    ('schule.regel_schreibauftrag', """create table schule.regel_schreibauftrag (
+  id bigint generated always as identity primary key,
+  txid bigint not null,                      -- txid_current() der schreibenden Transaktion
+  anfrage_id text not null, gruppe_nr bigint not null,
+  schluessel text not null, alt jsonb, neu jsonb,   -- erwartete Änderung {"w": wert} (null = keine Zeile)
+  wer_tn bigint, wer text not null, bestaetigt boolean not null default false,
+  angelegt_am timestamptz not null default now(), verbraucht_am timestamptz)""",
+     ['create index regel_schreibauftrag_offen on schule.regel_schreibauftrag (txid, schluessel) where verbraucht_am is null'],
+     'EINST-S1 (1413): Schreibaufträge der Einstellungsseite – NUR schule.einst_setzen schreibt; der Trigger auf schule.regel ordnet darüber die Seite zu',
+     'id:bigint:NO,txid:bigint:NO,anfrage_id:text:NO,gruppe_nr:bigint:NO,schluessel:text:NO,alt:jsonb:YES,neu:jsonb:YES,wer_tn:bigint:YES,wer:text:NO,'
+     'bestaetigt:boolean:NO,angelegt_am:timestamp with time zone:NO,verbraucht_am:timestamp with time zone:YES'),
     ('schule.regel_anfrage', """create table schule.regel_anfrage (
   nr bigint generated always as identity primary key,
   anfrage_id text not null unique,
@@ -218,11 +229,13 @@ end """, 'EINST-S1: Typ- und Bereichsprüfung eines Werts nach dem Katalog (null
 TRIGGER_F = ('schule.einst_regel_geaendert()', "create or replace function schule.einst_regel_geaendert()\n returns trigger language plpgsql security definer set search_path to ''\n", """
 -- EINST-S1 (Gegenprüfung 1409): EINZIGER Weg zu Revision und Historie. AFTER INSERT/UPDATE/DELETE je Zeile auf schule.regel – jede tatsächliche
 -- Wertänderung, gleich von wem (Seite, Paket, Hand), erhöht die Revision im Katalog um 1 und schreibt eine Protokollzeile. Die Revision sinkt nie.
--- Wer: setzt schule.einst_setzen die transaktionslokale Kennung schule.einst_anfrage für genau diesen Schlüssel, ist es die Seite (art seite, Akteur
--- der Seite); sonst art aussen mit dem Datenbank-Nutzer (session_user) – kein Seiten-Akteur. Schlüssel außerhalb des Katalogs: nur Protokoll (ohne
+-- Wer (Gegenprüfung 1413): „seite“ NUR, wenn in schule.regel_schreibauftrag – die NUR schule.einst_setzen beschreibt (keine Rechte für andere) – eine
+-- unverbrauchte Zeile genau dieser Transaktion (txid_current), dieses Schlüssels und genau dieser Änderung (alt -> neu) liegt; Akteur, Anfrage und Bestätigung
+-- kommen ausschließlich aus dieser Zeile, die dabei verbraucht wird. Sonst „aussen“ mit dem Datenbank-Nutzer (session_user). Keine Sitzungseinstellung,
+-- nichts wird geparst: eine gewöhnliche Regeländerung kann hier nicht an fremden Angaben scheitern. Schlüssel außerhalb des Katalogs: nur Protokoll (ohne
 -- Revision), nie ein Fehler – ein Paket, das eine neue Regel anlegt, scheitert nicht an der Einstellungsseite. Schreibt nur Katalog und Protokoll,
 -- nie schule.regel: keine Rekursion. Leser von schule.regel bremst er nicht (feuert nur beim Schreiben).
-declare v_s text := coalesce(new.schluessel, old.schluessel); v_alt jsonb; v_neu jsonb; v_rev int; v_a jsonb; v_seite boolean;
+declare v_s text := coalesce(new.schluessel, old.schluessel); v_alt jsonb; v_neu jsonb; v_rev int; v_a schule.regel_schreibauftrag; v_seite boolean;
 begin
   if tg_op = 'UPDATE' and old.schluessel is distinct from new.schluessel then
     raise exception 'EINST-S1: schule.regel.schluessel nicht umbenennen (Revision und Historie hängen daran) – neue Zeile anlegen' using errcode = 'P0001'; end if;
@@ -230,14 +243,17 @@ begin
   v_neu := case when tg_op in ('INSERT', 'UPDATE') then jsonb_build_object('w', new.wert) end;
   if v_alt is not distinct from v_neu then return null; end if;   -- gleicher Wert: keine Änderung
   update schule.regel_katalog k set revision = k.revision + 1, geaendert_am = now() where k.schluessel = v_s returning k.revision into v_rev;
-  v_a := nullif(current_setting('schule.einst_anfrage', true), '')::jsonb;
-  v_seite := v_a is not null and v_a->'schluessel' ? v_s;
+  select * into v_a from schule.regel_schreibauftrag a
+   where a.txid = txid_current() and a.schluessel = v_s and a.verbraucht_am is null and a.alt is not distinct from v_alt and a.neu is not distinct from v_neu
+   order by a.id limit 1 for update;
+  v_seite := v_a.id is not null;
+  if v_seite then update schule.regel_schreibauftrag set verbraucht_am = clock_timestamp() where id = v_a.id; end if;
   insert into schule.regel_protokoll (wer_tn, wer, anfrage_id, gruppe_nr, schluessel, art, alt, neu, revision_vorher, revision_nachher, wirkt_ab, bestaetigt,
                                       im_katalog, db_nutzer)
-  values (case when v_seite then (v_a->>'wer_tn')::bigint end, case when v_seite then v_a->>'wer' else 'aussen:' || session_user end,
-          case when v_seite then v_a->>'anfrage_id' end, case when v_seite then (v_a->>'gruppe_nr')::bigint end, v_s, case when v_seite then 'seite' else 'aussen' end,
+  values (case when v_seite then v_a.wer_tn end, case when v_seite then v_a.wer else 'aussen:' || session_user end,
+          case when v_seite then v_a.anfrage_id end, case when v_seite then v_a.gruppe_nr end, v_s, case when v_seite then 'seite' else 'aussen' end,
           v_alt, v_neu, v_rev - 1, v_rev, (select k.wirkung_ab from schule.regel_katalog k where k.schluessel = v_s),
-          v_seite and coalesce((v_a->>'bestaetigt')::boolean, false) and (select k.risiko from schule.regel_katalog k where k.schluessel = v_s) = 'hoch',
+          v_seite and v_a.bestaetigt and (select k.risiko from schule.regel_katalog k where k.schluessel = v_s) = 'hoch',
           v_rev is not null, session_user);
   return null;
 end """, 'EINST-S1: Trigger auf schule.regel – jede Wertänderung erhöht die Revision im Katalog und kommt ins Protokoll (Seite oder außen)')
@@ -274,7 +290,9 @@ SETZEN = ('schule.einst_setzen(bigint, text, jsonb)', kopf(('schule.einst_setzen
 -- EINST-S1: Werte setzen – eine Liste {schluessel, wert, revision} in EINEM Aufruf, alles oder nichts. Berechtigung prüft die api-Funktion.
 -- Ablauf: Eingabe -> gemeinsame Sperre (Transaktionssperre, dann Zeilen von schule.regel und schule.regel_katalog in fester Reihenfolge; höchstens 3 s
 -- warten, sonst EINST_BESETZT) -> gleiche anfrage_id? -> je Schlüssel Katalog, Freigabe, Typ/Bereich, Revision, Bestätigung -> harte Abhängigkeiten am ganzen
--- Zielzustand -> ändern. Revision und Protokoll schreibt der Trigger auf schule.regel (Kennung schule.einst_anfrage = Seite, nur für diese Schlüssel).
+-- Zielzustand -> je Schlüssel Schreibauftrag (txid, Anfrage, Akteur, alt -> neu) in schule.regel_schreibauftrag, dann ändern. Revision und Protokoll schreibt
+-- der Trigger auf schule.regel; er ordnet die Änderung nur über den Schreibauftrag der Seite zu. EINST_BESETZT gilt für den GANZEN Schreibweg (Sperren,
+-- Wiederanlegen einer extern gelöschten Zeile, Verklemmung): je Sperrwartezeit höchstens 3 s, dann nichts geändert.
 declare v_ae jsonb := p_daten->'aenderungen'; v_anfrage text := p_daten->>'anfrage_id'; v_best boolean; v_md5 text; v_a schule.regel_anfrage; v_nr bigint;
   v_fehler jsonb := '[]'::jsonb; v_hinw jsonb := '[]'::jsonb; v_erg jsonb := '[]'::jsonb; x record; b record; k schule.regel_katalog; v_ziel jsonb := '{}'::jsonb;
   v_stand jsonb; v_code text; v_l jsonb; v_r jsonb; v_ok boolean; v_ant jsonb; v_keys text[]; n int := 0; v_rev int;
@@ -299,15 +317,13 @@ begin
                                               order by e->>'schluessel') from jsonb_array_elements(v_ae) e))::text);
   -- gemeinsame Sperre: alle Einstellungs-Aufrufe nacheinander; dazu die betroffenen Zeilen in fester Reihenfolge (schule.regel, dann Katalog – dieselbe
   -- Reihenfolge wie der Trigger). Ein Paket, das gleichzeitig dieselben Regeln in anderer Reihenfolge ändert, lässt höchstens 3 s warten (lock_timeout);
-  -- eine Verklemmung bricht die Datenbank ab. Beides: klare Meldung EINST_BESETZT statt Hänger, nichts geändert.
+  -- eine Verklemmung bricht die Datenbank ab; ein gleichzeitiges Wiederanlegen einer extern gelöschten Zeile scheitert erst beim INSERT. Alles: klare
+  -- Meldung EINST_BESETZT statt Hänger, nichts geändert (der Handler umfasst den ganzen Weg bis zur Antwort).
   perform set_config('lock_timeout', '3s', true);
   begin
     perform pg_advisory_xact_lock(hashtext('schule.regel_einstellungen'));
     perform 1 from schule.regel r where r.schluessel = any(v_keys) order by r.schluessel for update;
     perform 1 from schule.regel_katalog c where c.schluessel = any(v_keys) order by c.schluessel for update;
-  exception when lock_not_available or deadlock_detected then
-    raise exception 'EINST_BESETZT: Die Regeln werden gerade anderweitig geändert – bitte gleich noch einmal senden (gleiche anfrage_id)' using errcode = 'P0001';
-  end;
   select * into v_a from schule.regel_anfrage q where q.anfrage_id = v_anfrage;
   if v_a.nr is not null then
     if v_a.daten_md5 <> v_md5 then
@@ -368,8 +384,6 @@ begin
   end if;
   -- ändern: nur schule.regel; Revision und Protokoll schreibt der Trigger (als Seite, nur für die Schlüssel dieser Anfrage)
   insert into schule.regel_anfrage (anfrage_id, daten_md5, antwort) values (v_anfrage, v_md5, '{}'::jsonb) returning nr into v_nr;
-  perform set_config('schule.einst_anfrage', jsonb_build_object('anfrage_id', v_anfrage, 'gruppe_nr', v_nr, 'wer_tn', p_wer_tn, 'wer', p_wer, 'bestaetigt', v_best,
-                                                                'schluessel', to_jsonb(v_keys))::text, true);
   for x in select e->>'schluessel' s, e->'wert' w from jsonb_array_elements(v_ae) e order by e->>'schluessel' loop
     select * into k from schule.regel_katalog c where c.schluessel = x.s;
     select case when r.schluessel is not null then jsonb_build_object('w', r.wert) end into v_stand from schule.regel r where r.schluessel = x.s;
@@ -378,6 +392,9 @@ begin
                                            'wirkung_ab', k.wirkung_ab);
       continue;
     end if;
+    -- Schreibauftrag: nur diese Funktion schreibt ihn; der Trigger erkennt daran (Transaktion, Schlüssel, alt -> neu) die Seite
+    insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, alt, neu, wer_tn, wer, bestaetigt)
+    values (txid_current(), v_anfrage, v_nr, x.s, v_stand, jsonb_build_object('w', x.w), p_wer_tn, p_wer, v_best);
     if v_stand is null then
       insert into schule.regel (schluessel, wert, hinweis) values (x.s, x.w, 'EINST-S1: ' || coalesce(k.info->>'titel', x.s));
     else
@@ -389,10 +406,14 @@ begin
     v_erg := v_erg || jsonb_build_object('schluessel', x.s, 'alt', v_stand->'w', 'alt_vorhanden', v_stand is not null, 'neu', x.w, 'revision_vorher', k.revision,
                                          'revision', v_rev, 'wirkung_ab', k.wirkung_ab);
   end loop;
-  perform set_config('schule.einst_anfrage', '', true);   -- spätere Änderungen in derselben Transaktion zählen nicht mehr als Seite
+  if exists (select 1 from schule.regel_schreibauftrag a where a.txid = txid_current() and a.anfrage_id = v_anfrage and a.verbraucht_am is null) then
+    raise exception 'EINST-S1: Schreibauftrag nicht verbraucht (Trigger fehlt oder Wert abweichend)'; end if;
   v_ant := jsonb_build_object('ok', true, 'geaendert', n > 0, 'anfrage_id', v_anfrage, 'gruppe_nr', v_nr, 'am', now(), 'aenderungen', v_erg, 'hinweise', v_hinw);
   update schule.regel_anfrage set antwort = v_ant where nr = v_nr;
   return v_ant;
+  exception when lock_not_available or deadlock_detected or unique_violation or serialization_failure then
+    raise exception 'EINST_BESETZT: Die Regeln werden gerade anderweitig geändert – bitte gleich noch einmal senden (gleiche anfrage_id)' using errcode = 'P0001';
+  end;
 end """, 'EINST-S1: Werte der Einstellungsseite setzen (Liste, alles oder nichts, Revision, anfrage_id); Revision und Protokoll über den Trigger auf schule.regel')
 
 API_PRUEF = """
@@ -463,11 +484,25 @@ def rechte_pruefung():
       + (select count(*) from unnest(array[{api}]) f, pg_roles ro where ro.rolname = 'council_mcp' and not has_function_privilege(ro.oid, to_regprocedure(f), 'EXECUTE')))"""
 
 
+def attribute_pruefung():
+    """SQL-Ausdruck (Gegenprüfung 1413): Zahl der Abweichungen bei Eigenschaften, die der prosrc-Hash nicht erfasst – je Funktion SECURITY DEFINER wie
+    vorgesehen, fester search_path = '' und Eigentümer = Eigentümer von schule.regel; je Tabelle derselbe Eigentümer."""
+    teile = []
+    for f, kopf_, _, _ in FUNKTIONEN:
+        sd = 'true' if 'security definer' in kopf_ else 'false'
+        teile.append(f"""(select count(*) from pg_proc p where p.oid = to_regprocedure({sq(f)}) and (p.prosecdef is distinct from {sd}
+                     or not coalesce(p.proconfig @> array['search_path=""'], false) or p.proowner <> (select c.relowner from pg_class c where c.oid = 'schule.regel'::regclass)))""")
+    for tb, *_ in TABELLEN:
+        teile.append(f"(select count(*) from pg_class c where c.oid = to_regclass({sq(tb)}) and c.relowner <> (select c2.relowner from pg_class c2 where c2.oid = 'schule.regel'::regclass))")
+    return '(' + '\n      + '.join(teile) + ')'
+
+
 def trigger_zustand():
     """SQL: 'alt' (kein eigener Trigger), 'neu' (genau unser Trigger: AFTER INSERT/UPDATE/DELETE, je Zeile, aktiv, richtige Funktion), sonst 'sonst'."""
     return f"""case when not exists (select 1 from pg_trigger t where t.tgrelid = 'schule.regel'::regclass and t.tgname = {sq(TRIGGER)}) then 'alt'
                  when exists (select 1 from pg_trigger t where t.tgrelid = 'schule.regel'::regclass and t.tgname = {sq(TRIGGER)} and not t.tgisinternal
-                               and t.tgfoid = to_regprocedure({sq(TRIGGER_F[0])}) and t.tgenabled = 'O' and t.tgtype = 29) then 'neu' else 'sonst' end"""
+                               and t.tgfoid = to_regprocedure({sq(TRIGGER_F[0])}) and t.tgenabled = 'O' and t.tgtype = 29
+                               and t.tgqual is null and t.tgattr::text = '') then 'neu' else 'sonst' end"""
 
 
 def paket(probe):
@@ -568,6 +603,8 @@ begin
     raise exception 'EINST-S1 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;
   n := {rechte_pruefung()};
   if n > 0 then raise exception 'EINST-S1 ABBRUCH – nichts geändert: % Rechte-Verstöße (RLS, Tabellen- oder Funktionsrechte)', n; end if;
+  n := {attribute_pruefung()};
+  if n > 0 then raise exception 'EINST-S1 ABBRUCH – nichts geändert: % Abweichungen bei SECURITY DEFINER, search_path oder Eigentümer', n; end if;
   -- jeder schreibbare Schlüssel steht in schule.regel und hat einen Wert, den der Katalog erlaubt
   for r in select k.schluessel, schule.einst_wert_fehler(k, x.wert) f, x.schluessel is null fehlt from schule.regel_katalog k left join schule.regel x on x.schluessel = k.schluessel
             where k.schreibbar loop
@@ -647,6 +684,7 @@ PROBE = """
   if (select jsonb_object_agg(x.schluessel, x.wert) from schule.regel x) is distinct from v_vor then v_nicht := v_nicht || text 'Werte nicht wie vorher'; end if;
   if exists (select 1 from schule.regel_katalog k where k.schreibbar and k.revision <> (v_kv->>k.schluessel)::int + case when k.schluessel = 'cockpit_lerntage' then 5 else 2 end) then
     v_nicht := v_nicht || text 'Revisionen'; end if;
+  if exists (select 1 from schule.regel_schreibauftrag a where a.verbraucht_am is null) then v_nicht := v_nicht || text 'Schreibauftrag offen'; end if;
   v_kurz := v_kurz || format('; A>B>A %s/%s, Protokoll %s Zeilen (aussen %s)', v_ok, (select count(*) from schule.regel_katalog k where k.schreibbar),
                              (select count(*) from schule.regel_protokoll), (select count(*) from schule.regel_protokoll p where p.art = 'aussen'));
 """
@@ -664,7 +702,9 @@ select jsonb_build_object(
   'regel_schluessel', (select jsonb_agg(pg_get_constraintdef(x.oid)) from pg_constraint x where x.conrelid = to_regclass('schule.regel')),
   'regel_trigger', (select coalesce(jsonb_agg(t.tgname), '[]') from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal),
   'regel_trigger_fremd', (select count(*) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal and t.tgname <> {sq(TRIGGER)}),
-  'einst_trigger', (select jsonb_build_object('aktiv', t.tgenabled = 'O', 'typ', t.tgtype) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and t.tgname = {sq(TRIGGER)}),
+  'schreibauftraege_offen', case when to_regclass('schule.regel_schreibauftrag') is not null
+                              then (xpath('/row/n/text()', query_to_xml('select count(*) n from schule.regel_schreibauftrag where verbraucht_am is null', false, true, '')))[1]::text end,
+  'einst_trigger', (select jsonb_build_object('aktiv', t.tgenabled = 'O', 'typ', t.tgtype, 'bedingung', t.tgqual is not null, 'spalten', t.tgattr::text) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and t.tgname = {sq(TRIGGER)}),
   'regel_zeilen', (select count(*) from schule.regel),
   'rechte_funktionen', (select jsonb_object_agg(f.f, jsonb_build_object('md5', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)), 'erwartet', f.m,
                                                     'gleich', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)) = f.m))

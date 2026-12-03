@@ -59,7 +59,7 @@ assert 60 not in teiler(12) and ggt(12, 30) == 6
 X[23] = opt("Er hat ein Vielfaches gesucht")
 zw = [n for n in range(41, 60) if ggt(36, n) == 12]
 assert len(zw) == 1
-X[21] = [zw[0], (36 + zw[0]) // 12]
+X[21] = [zw[0], 36 // 12, zw[0] // 12]
 assert len([n for n in range(41, 60) if ggt(36, n) == 12]) == 1
 s = ggt(45, 75)
 X[25] = 45 // s + 75 // s
@@ -76,7 +76,7 @@ X[29] = [a, *kuerz(60, 90)]
 X[30] = sum(1 for z, n in [(18, 24), (20, 30), (21, 28), (24, 40)] if Fr(z, n) == Fr(3, 4))
 
 # verhaeltnis_kuerzen
-X[31] = list(kuerz(60, 200 - 60))
+X[31] = [*kuerz(60, 200 - 60), 90 // kuerz(60, 200 - 60)[0] * kuerz(60, 200 - 60)[1]]
 X[32] = [2, *kuerz(3000, 600)]
 assert (15 / 5, 20 / 5) == (3, 4)
 X[33] = opt("Auf 3 Äpfel kommen 4 Birnen")
@@ -95,7 +95,7 @@ X[39] = [[x for x in range(1, 100) if Fr(x, 27) == Fr(4, 9)][0], [n for n in ran
 X[40] = [k for k in range(1, 100) if Fr(k, 8) == Fr(3, 2)][0]
 
 # gemischte_zahlen
-X[41] = [3 * 7 + 2, 4 * 7 - (3 * 7 + 2)]
+X[41] = [3 * 7 + 2, 4 * 7 - (3 * 7 + 2), 6 * 7 - 3]
 X[42] = [2, 5 * 3 + 2]
 assert divmod(14, 5) == (2, 4)
 X[43] = opt("Der Rest gehört in den Zähler")
@@ -106,7 +106,9 @@ X[45] = [b for b in range(1, 100) if Fr(b, 3) == Fr(5, 1) + Fr(1, 3)][0]
 # kgv
 k = kgv(12, 20)
 assert kgv(12, 15) == 60 and 60 // 12 == 5 and 60 // 15 == 4
-X[46] = [kgv(12, 15), kgv(12, 15) // 4]
+bz = [b for b in range(13, 20) if kgv(12, b) == 60]
+assert bz == [15]
+X[46] = [bz[0], 60 // 12, 60 // bz[0]]
 X[47] = [3, kgv(9, 6)]
 assert kgv(5, 10) == 10
 X[48] = opt("Falsch, denn 10 steht schon")

@@ -229,7 +229,7 @@ I(B.zahl("merkwerte", "sicherung", 3, "umkehr", "umkehren",
   "umkehr|Ganzes aus Prozent")
 tab(I(B.luecken("merkwerte", "sicherung", 2, "darstellung", "bruecke",
     "Die Tabelle zeigt drei Brüche. Wie viel Prozent sind es? Nutze die Merkwerte 3/4 und 1/5.",
-    "Prozent: □, □, □", [75, 40, 60], ["75", "2 · 20", "3 · 20"],
+    "Prozent: 3/4 = □ %, 2/5 = □ %, 3/5 = □ %", [75, 40, 60], ["75", "2 · 20", "3 · 20"],
     [(1, 34, "34", "3/4 als 34 % gelesen"), (2, 20, "20", "nur das Fünftel als Prozent genannt"), (3, 30, "3 · 10", "mit 10 statt 20 gerechnet")],
     "3/4 = 0,75 = 75 %. 1/5 = 20 %, also 2/5 = 2 · 20 % = 40 % und 3/5 = 3 · 20 % = 60 %."),
   "darstellung|Merkwerte weiterdenken"), ["Bruch", "3/4", "2/5", "3/5"], [["Prozent", "?", "?", "?"]])
@@ -271,8 +271,8 @@ I(B.zahl("periodisch", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- verstehen (VT8-106 bis 110) ----------------
 tab(I(B.luecken("verstehen", "test", 3, "begruenden", "bruecke",
-    "Eine Aussage lautet: „Eine Zahl mit mehr Nachkommastellen ist immer größer als eine mit weniger.“ Die Tabelle zeigt vier Paare. Bei genau zwei Paaren ist die Zahl mit mehr Stellen kleiner (Gegenbeispiele). Welche Paare sind das?",
-    "Gegenbeispiele sind die Paare □ und □", [1, 2], ["1", "2"],
+    "Eine Aussage lautet: „Eine Zahl mit mehr Nachkommastellen ist immer größer als eine mit weniger.“ Die Tabelle zeigt vier Paare. Bei genau zwei Paaren ist die Zahl mit mehr Stellen kleiner (Gegenbeispiele). Welche Paare sind das? Gib zuerst die kleinere Paarnummer ein.",
+    "Gegenbeispiele sind die Paare □ und □ (kleinere Nummer zuerst)", [1, 2], ["1", "2"],
     [(1, 3, "3", "2,061 für kleiner als 2,06 gehalten"), (1, 4, "4", "7,31 für kleiner als 7,3 gehalten"), (2, 3, "3", "2,061 für kleiner als 2,06 gehalten"), (2, 4, "4", "7,31 für kleiner als 7,3 gehalten")],
     "Mit Endnullen: 0,375 < 0,800 (Paar 1), 4,15 < 4,20 (Paar 2). Aber 2,061 > 2,060 und 7,31 > 7,30: dort passt die Aussage."),
   "bruecke|Gegenbeispiele in einer Tabelle finden"),

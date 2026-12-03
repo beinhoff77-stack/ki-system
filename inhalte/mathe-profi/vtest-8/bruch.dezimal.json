@@ -1953,7 +1953,7 @@
     "y": "luecken",
     "f": {
      "text": "Die Tabelle zeigt drei Brüche. Wie viel Prozent sind es? Nutze die Merkwerte 3/4 und 1/5.",
-     "schablone": "Prozent: □, □, □",
+     "schablone": "Prozent: 3/4 = □ %, 2/5 = □ %, 3/5 = □ %",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",
@@ -2357,8 +2357,8 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Aussage lautet: „Eine Zahl mit mehr Nachkommastellen ist immer größer als eine mit weniger.“ Die Tabelle zeigt vier Paare. Bei genau zwei Paaren ist die Zahl mit mehr Stellen kleiner (Gegenbeispiele). Welche Paare sind das?",
-     "schablone": "Gegenbeispiele sind die Paare □ und □",
+     "text": "Eine Aussage lautet: „Eine Zahl mit mehr Nachkommastellen ist immer größer als eine mit weniger.“ Die Tabelle zeigt vier Paare. Bei genau zwei Paaren ist die Zahl mit mehr Stellen kleiner (Gegenbeispiele). Welche Paare sind das? Gib zuerst die kleinere Paarnummer ein.",
+     "schablone": "Gegenbeispiele sind die Paare □ und □ (kleinere Nummer zuerst)",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",

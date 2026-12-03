@@ -1406,15 +1406,16 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "In einer Packung sind 36 Kekse, in einer zweiten Packung sind mehr als 40 und weniger als 60 Kekse. Aus allen Keksen sollen möglichst viele gleiche Tüten entstehen, ohne dass Kekse übrig bleiben. Es sind genau 12 Tüten. Wie viele Kekse sind in der zweiten Packung? Wie viele Kekse kommen in eine Tüte?",
-     "schablone": "Zweite Packung: □ Kekse, eine Tüte: □ Kekse",
+     "text": "In einer Dose liegen 36 Schokokekse, in einer zweiten mehr als 40 und weniger als 60 Butterkekse. Daraus entstehen möglichst viele gleiche Tüten mit je gleich vielen Keksen jeder Sorte, ohne Rest. Es sind genau 12 Tüten. Wie viele Butterkekse sind es? Wie viele Kekse jeder Sorte kommen in eine Tüte?",
+     "schablone": "Butterkekse: □, je Tüte Schokokekse: □, je Tüte Butterkekse: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Möglichst viele gleiche Tüten ohne Rest: Die Zahl der Tüten ist der ggT beider Packungen, also 12. Die zweite Zahl ist ein Vielfaches von 12 über 40 und unter 60: 48. Alle Kekse: 36 + 48 = 84, auf 12 Tüten sind es 84 : 12 = 7 Kekse je Tüte.",
+    "w": "Möglichst viele gleiche Tüten ohne Rest: Die Zahl der Tüten ist der ggT beider Zahlen, also 12. Die Butterkekse sind ein Vielfaches von 12 über 40 und unter 60: 48. Je Tüte: 36 : 12 = 3 Schokokekse und 48 : 12 = 4 Butterkekse.",
     "o": {
      "werte": [
       48,
-      7
+      3,
+      4
      ]
     }
    },
@@ -1422,14 +1423,15 @@
    "regel": "id.zahlen.bausteine",
    "loesung_rechnung": [
     "12 · 4",
-    "(36 + 48) : 12"
+    "36 : 12",
+    "48 : 12"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 12,
      "rechnung": "12",
-     "beschreibung": "die Zahl der Tüten als Packung genannt",
+     "beschreibung": "die Zahl der Tüten als Zahl der Butterkekse genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1443,17 +1445,25 @@
     },
     {
      "luecke": 2,
-     "antwort": 3,
-     "rechnung": "36 : 12",
-     "beschreibung": "nur die Kekse der ersten Packung je Tüte genannt",
+     "antwort": 4,
+     "rechnung": "48 : 12",
+     "beschreibung": "die Butterkekse je Tüte bei den Schokokekse eingetragen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 4,
-     "rechnung": "48 : 12",
-     "beschreibung": "nur die Kekse der zweiten Packung je Tüte genannt",
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "36 : 12",
+     "beschreibung": "die Schokokekse je Tüte bei den Butterkeksen eingetragen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 7,
+     "rechnung": "(36 + 48) : 12",
+     "beschreibung": "beide Sorten in einer Tüte zusammengezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -2109,15 +2119,16 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Seil ist 2 m lang. Es wird in zwei Stücke geschnitten, das erste Stück ist 60 cm lang. Wie verhalten sich die Längen erstes Stück : zweites Stück? Kürze so weit wie möglich.",
-     "schablone": "erstes : zweites = □ : □",
+     "text": "Ein Seil ist 2 m lang. Es wird in zwei Stücke geschnitten, das erste Stück ist 60 cm lang. Wie verhalten sich die Längen erstes Stück : zweites Stück? Kürze so weit wie möglich. Ein zweites Seil wird im selben Verhältnis geschnitten, sein erstes Stück ist 90 cm lang. Wie lang ist sein zweites Stück?",
+     "schablone": "erstes : zweites = □ : □, zweites Stück beim zweiten Seil: □ cm",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Das zweite Stück: 200 cm - 60 cm = 140 cm. Beide Längen in cm: 60 : 140. Durch 20 gekürzt: 3 : 7.",
+    "w": "Das zweite Stück: 200 cm - 60 cm = 140 cm. Beide Längen in cm: 60 : 140. Durch 20 gekürzt: 3 : 7. Zweites Seil: Von 3 nach 90 gilt mal 30, also 7 · 30 = 210 cm.",
     "o": {
      "werte": [
       3,
-      7
+      7,
+      210
      ]
     }
    },
@@ -2125,7 +2136,8 @@
    "regel": "rr.kuerzen",
    "loesung_rechnung": [
     "60 : 20",
-    "(200 - 60) : 20"
+    "(200 - 60) : 20",
+    "90 : 3 · 7"
    ],
    "fehlbilder": [
     {
@@ -2149,6 +2161,22 @@
      "antwort": 20,
      "rechnung": "200 : 10",
      "beschreibung": "die ganze Seillänge als zweites Stück genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 94,
+     "rechnung": "90 + 4",
+     "beschreibung": "den Unterschied 4 addiert statt mit dem Faktor gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 270,
+     "rechnung": "90 · 3",
+     "beschreibung": "mit dem ersten Verhältnisglied malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -2658,8 +2686,8 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Es gilt 4 : 9 = □ : 27 und ebenfalls 4 : 9 = 20 : □. Ergänze beide fehlenden Zahlen.",
-     "schablone": "Fehlende Zahlen: □ und □",
+     "text": "Es gilt 4 : 9 = □ : 27 und ebenfalls 4 : 9 = 20 : □. Ergänze die fehlende Zahl im ersten und dann die im zweiten Verhältnis.",
+     "schablone": "Erstes Verhältnis: □, zweites Verhältnis: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "Von 9 nach 27 gilt mal 3, also 4 · 3 = 12. Von 4 nach 20 gilt mal 5, also 9 · 5 = 45.",
@@ -2773,15 +2801,16 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Die gemischte Zahl 3 2/7 soll als Bruch mit dem Nenner 7 geschrieben werden. Dann soll man bestimmen, wie viele Siebtel noch bis zur 4 fehlen.",
-     "schablone": "3 2/7 = □/7, bis zur 4 fehlen □ Siebtel",
+     "text": "Die gemischte Zahl 3 2/7 soll als Bruch mit dem Nenner 7 geschrieben werden. Dann soll man bestimmen, wie viele Siebtel noch bis zur 4 fehlen. Ein zweiter Bruch mit dem Nenner 7 liegt genau 3 Siebtel unter der 6. Welchen Zähler hat er?",
+     "schablone": "3 2/7 = □/7, bis zur 4 fehlen □ Siebtel, zweiter Bruch: □/7",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "3 Ganze sind 3 · 7 = 21 Siebtel, dazu 2: 23 Siebtel. Die 4 sind 4 · 7 = 28 Siebtel. 28 - 23 = 5 Siebtel fehlen.",
+    "w": "3 Ganze sind 3 · 7 = 21 Siebtel, dazu 2: 23 Siebtel. Die 4 sind 4 · 7 = 28 Siebtel. 28 - 23 = 5 Siebtel fehlen. Die 6 sind 42 Siebtel, 3 Siebtel darunter sind 39 Siebtel.",
     "o": {
      "werte": [
       23,
-      5
+      5,
+      39
      ]
     }
    },
@@ -2789,7 +2818,8 @@
    "regel": "id.zahlen.schreibweisen",
    "loesung_rechnung": [
     "3 · 7 + 2",
-    "4 · 7 - 23"
+    "4 · 7 - 23",
+    "6 · 7 - 3"
    ],
    "fehlbilder": [
     {
@@ -2813,6 +2843,22 @@
      "antwort": 2,
      "rechnung": "2",
      "beschreibung": "nur den Zähler des Rests genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 45,
+     "rechnung": "6 · 7 + 3",
+     "beschreibung": "nach oben statt nach unten gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "nur die 3 Siebtel genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -2982,8 +3028,8 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Der unechte Bruch 47/9 liegt zwischen zwei ganzen Zahlen. Welche sind das, und wie lautet der Bruchteil der gemischten Zahl?",
-     "schablone": "Zwischen □ und □, gemischte Zahl: □ □/9",
+     "text": "Der unechte Bruch 47/9 liegt zwischen zwei benachbarten ganzen Zahlen (die zweite ist um 1 größer als die erste). Welche sind das, zuerst die kleinere? Wie lautet die gemischte Zahl?",
+     "schablone": "Benachbarte ganze Zahlen: □ und □, gemischte Zahl: □ □/9",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "47 : 9 = 5 Rest 2. Es sind 5 Ganze und 2 Neuntel: 5 2/9. Sie liegt zwischen 5 und 6.",
@@ -3101,59 +3147,69 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Zwei Läufer starten gleichzeitig an derselben Stelle. Läufer A braucht für eine Runde 12 Minuten. Zum ersten Mal wieder gleichzeitig am Start sind sie, wenn A 5 Runden und B 4 Runden gelaufen ist. Nach wie vielen Minuten ist das? Wie viele Minuten braucht Läufer B für eine Runde?",
-     "schablone": "Nach □ Minuten, eine Runde von B: □ Minuten",
+     "text": "Zwei Läufer starten gleichzeitig am Start. Läufer A braucht für eine Runde 12 Minuten, Läufer B eine ganze Zahl von Minuten, mehr als 12 und weniger als 20. Zum ersten Mal wieder gleichzeitig am Start sind sie nach genau 60 Minuten. Wie viele Minuten braucht B für eine Runde? Wie viele Runden sind dann A und B gelaufen?",
+     "schablone": "B braucht □ Minuten je Runde, A läuft □ Runden, B läuft □ Runden",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "A läuft 5 · 12 = 60 Minuten. In 60 Minuten läuft B 4 Runden, also braucht er für eine Runde 60 : 4 = 15 Minuten. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60).",
+    "w": "Nach 60 Minuten ist B ganzzahlig oft gelaufen, also ist seine Rundenzeit ein Teiler von 60 zwischen 12 und 20: 15 Minuten. A läuft 60 : 12 = 5 Runden, B läuft 60 : 15 = 4 Runden. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60).",
     "o": {
      "werte": [
-      60,
-      15
+      15,
+      5,
+      4
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.bausteine",
    "loesung_rechnung": [
-    "12 · 5",
-    "60 : 4"
+    "60 : 4",
+    "60 : 12",
+    "60 : 15"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 48,
-     "rechnung": "12 · 4",
-     "beschreibung": "mit den 4 Runden von B gerechnet",
+     "antwort": 20,
+     "rechnung": "60 : 3",
+     "beschreibung": "ein Teiler von 60 gewählt, der nicht im Bereich liegt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 17,
-     "rechnung": "12 + 5",
-     "beschreibung": "Minuten und Runden addiert",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
      "antwort": 12,
      "rechnung": "60 : 5",
-     "beschreibung": "durch die Runden von A geteilt",
+     "beschreibung": "die Rundenzeit von A genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 20,
-     "rechnung": "60 : 3",
-     "beschreibung": "mit einer falschen Rundenzahl gerechnet",
+     "antwort": 4,
+     "rechnung": "60 : 15",
+     "beschreibung": "die Rundenzahlen von A und B vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 5,
+     "rechnung": "60 : 12",
+     "beschreibung": "die Rundenzahlen von A und B vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 48,
+     "rechnung": "60 - 12",
+     "beschreibung": "Minuten statt Runden genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Rundenzeit aus den Runden"
+   "idee": "umkehr|Rundenzeit aus dem gemeinsamen Start"
   },
   {
    "kennung": "VT8-047",
@@ -3422,7 +3478,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Drei Kinder essen vom gleichen Kuchen: Tim 5/6, Eva 7/9 und Paul 11/12 eines Stücks Blech. Auf welchen Hauptnenner kann man alle drei bringen? Welchen Zähler hat der größte der drei Brüche dann?",
+     "text": "Drei gleich große Kuchen: Von Tims Kuchen ist 5/6 gegessen, von Evas 7/9 und von Pauls 11/12. Auf welchen Hauptnenner kann man alle drei bringen? Welchen Zähler hat der größte der drei Brüche dann?",
      "schablone": "Hauptnenner: □, Zähler des größten Bruchs: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -3790,7 +3846,7 @@
      "luecke": 2,
      "antwort": 10,
      "rechnung": "7 + 3",
-     "beschreibung": "mit dem Strich 7 von P gerechnet",
+     "beschreibung": "mit den 7 Schritten von P gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -3798,7 +3854,7 @@
      "luecke": 2,
      "antwort": 16,
      "rechnung": "13 + 3",
-     "beschreibung": "mit dem Strich 13 von P gerechnet",
+     "beschreibung": "mit den 13 Schritten von P gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -3823,7 +3879,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt beim 7. Strich. In welcher Zeile steckt der erste Fehler, und welcher Bruch ist der Punkt richtig (Nenner 5)?",
+     "text": "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt 7 Schritte rechts von der 0 (jeder Schritt ist ein Stück). In welcher Zeile steckt der erste Fehler, und welcher Bruch ist der Punkt richtig (Nenner 5)?",
      "schablone": "Fehler in Zeile □, der Punkt ist □/□",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -3848,7 +3904,7 @@
       ]
      }
     },
-    "w": "Der Strahl geht bis 2, also ist ein Stück 2/10 = 1/5. 7 Stücke sind 7/5. Das ist größer als 1, passend zum Strich 7 von 10.",
+    "w": "Der Strahl geht bis 2, also ist ein Stück 2/10 = 1/5. 7 Stücke sind 7/5. Das ist größer als 1, passend zu 7 von 10 Schritten.",
     "o": {
      "werte": [
       1,
@@ -3915,7 +3971,7 @@
     "a": [
      "Richtig, denn ein Bruch ist immer kleiner als 1.",
      "Falsch, denn 7/4 liegt genau bei der 2, denn 7 ist fast 8.",
-     "Richtig, denn man zählt 7 Striche von der 2 nach links.",
+     "Richtig, denn man zählt 7 Schritte von der 2 nach links.",
      "Falsch, denn 4 Viertel sind schon 1, und 7/4 liegt weiter rechts."
     ],
     "o": {
@@ -3940,7 +3996,7 @@
     },
     {
      "index": 2,
-     "antwort": "Richtig, denn man zählt 7 Striche von der 2 nach links.",
+     "antwort": "Richtig, denn man zählt 7 Schritte von der 2 nach links.",
      "beschreibung": "von der falschen Seite gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -3990,7 +4046,7 @@
      "luecke": 1,
      "antwort": 14,
      "rechnung": "14",
-     "beschreibung": "den Strich als Ganze genommen",
+     "beschreibung": "die Schritte als Ganze genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },

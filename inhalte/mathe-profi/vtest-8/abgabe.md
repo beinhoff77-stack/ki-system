@@ -38,13 +38,13 @@ Branch `schreiber-vtest-8-brueche` (Basis `origin/lernen-app`). Nichts eingespie
 
 ## md5 (Stand dieser Abgabe)
 
-- bruch.brueche.json `1c6fdc2c4e7d3bb81c6f3efb36452b3a`
-- bruch.dezimal.json `d8327deb3975b204a14defabc3b5316e`
+- bruch.brueche.json `b64c3c6d220463cdbc86c70c6d71b414`
+- bruch.dezimal.json `d052d09a41f3f0b46d02b4b870db5b5a`
 
 ## Werkzeuge
 
 - bauen.py: feste Prüfungen ok (110 Aufgaben). gegenrechnung.py: 110 Aufgaben, 0 Abweichungen. `tools/vtest_pruefen.py --runde 1a/1b/2/3/4/5/8`: ohne Fehler (Runde 8: 5 Hinweise, siehe unten). `pruefen-aufgabentexte.py vtest-8`: 0 auffällig.
-- Blindpakete: `bau/blind/paket-bruch.brueche.md`, `bau/blind/paket-bruch.dezimal.md` (Lauf 1, gelesen); `bau/blind/paket-bruch.brueche-2.md`, `bau/blind/paket-bruch.dezimal-2.md` (nur die 24 geänderten Aufgaben, gelesen: 23 von 24 wie Soll); `bau/blind/paket-bruch.brueche-3.md` (11 Aufgaben) und `bau/blind/paket-bruch.dezimal-3.md` (2 Aufgaben): nur die in Runde 3 geänderten Aufgaben, noch nicht gelesen.
+- Blindpakete: `bau/blind/paket-bruch.brueche.md`, `bau/blind/paket-bruch.dezimal.md` (Lauf 1, gelesen); `bau/blind/paket-bruch.brueche-2.md`, `bau/blind/paket-bruch.dezimal-2.md` (nur die 24 geänderten Aufgaben, gelesen: 23 von 24 wie Soll); `bau/blind/paket-bruch.brueche-3.md` (11 Aufgaben) und `bau/blind/paket-bruch.dezimal-3.md` (2 Aufgaben): nur die in Runde 3 geänderten Aufgaben, noch nicht gelesen; `bau/blind/paket-bruch.brueche-4.md` und `bau/blind/paket-bruch.dezimal-4.md`: nur die in Runde 4 geänderten Aufgaben, noch nicht gelesen.
 - Änderung gemeinsamer Dateien: nur `inhalte/mathe-profi/vtest-1/auswahl.json` (Runde 8, Einheiten 9 und 10 als Ergänzungsrunde). `tools/vtest_pruefen.py` unverändert. `bau/gegenrechnung.py` (diese Runde) beachtet das Feld `runden` mit eigener Rundung.
 
 ## Blindlauf 1 (zwei Leser) und Nachbesserung
@@ -75,6 +75,18 @@ Ergebnis: 23 von 24 wie Soll. Geändert wurden 13 Aufgaben (alle anderen unverä
 - 006: Bezug eindeutig (Anteil von den Jungen, nicht von der ganzen Klasse).
 - 084: Grenzfall ausdrücklich (8,35 gehört dazu, 8,45 nicht).
 - 016, 026, 036: je ein zweites Rückschlussfeld ergänzt (016: neuer Nenner 63 mit Faktor und Zähler; 026: zweiter Bruch mit Zähler 35; 036: zweite Mischung mit 20 Eimern Blau).
+
+## Urteil 1392 (Stand 4f27a677) und Nachbesserung (Runde 4)
+
+Geändert wurden 13 Aufgaben:
+- 021: zwei Sorten (Schokokekse, Butterkekse), je Tüte von jeder Sorte gleich viele; Felder: Butterkekse 48, je Tüte 3 und 4.
+- 046: Rundenzahlen nicht mehr vorgegeben; B braucht mehr als 12 und weniger als 20 Minuten, gemeinsamer Start nach 60 Minuten; gesucht B-Rundenzeit 15 und Rundenzahlen 5 und 4.
+- 057, 056, 058, 059: "Strich" durch "Schritte rechts von 0" ersetzt.
+- 051: drei gleich große Kuchen statt eines gemeinsamen.
+- 031: zweites Seil im selben Verhältnis (drittes Feld 210 cm). 041: zweiter Bruch 3 Siebtel unter der 6 (drittes Feld 39).
+- 044: fragt ausdrücklich nach benachbarten ganzen Zahlen, kleinere zuerst.
+- 106: "kleinere Paarnummer zuerst" in Text und Schablone. Mit demselben Maßstab geprüft und geändert: 039 (erstes/zweites Verhältnis benannt) und 100 (je Bruch benannt). Alle anderen Lückenaufgaben haben benannte oder natürlich geordnete Felder.
+- Zahlenstrahl-Bild: Die App kennt `f.grafik` mit typ `zahlenstrahl` (ganzzahliger Anfang/Ende, Abschnitte, Punkte). Die Aufgaben 056 bis 060 bleiben bei Text, weil die Teilungen in Sechstel/Fünftel mit Brüchen als Punktwerten und die Antwort sonst ablesbar wäre; das ist hiermit festgehalten.
 
 ## Offene Zweifel
 

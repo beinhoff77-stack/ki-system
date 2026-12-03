@@ -95,13 +95,16 @@ GESETZT = ('schule.kind_s1_flug_gesetzt(bigint, bigint)',
 
 NEU = [TAGE, LANDUNGEN, GESETZT]
 STELLEN = [(LS, LS_ANKER, LS_NEU), (RK, RK_ANKER, RK_NEU)]
+# Live-Stand vor dem Einspielen (Lese-Datei kind_s1_lesen.sql an der echten Datenbank, 03.12.)
+LIVE_MD5 = {LS: 'e1576bedfd35ac4b9b9a18dae1f4fa06', RK: '83b4bcd8ca47f71095f7c83e60dacbcd'}
 
 
 def stand():
     return {f: md5(t) for f, _, t, _ in NEU}
 
 
-def paket(probe):
+def paket(probe, live=None):
+    live = live or LIVE_MD5
     st = stand()
     titel = 'Probelauf – rollt am Ende ALLES zurück' if probe else 'Einspielen'
     s = f"""-- KIND-S1 – lesende Zusatzfelder für die Kind-Seite des Lehrers ({titel}).
@@ -136,6 +139,11 @@ begin
   z := z || case when {zahl('d', n)} = 1 and position('KIND-S1' in replace(d, {sq(n)}, '')) = 0 then 'neu'
                  when {zahl('d', a)} = 1 and position('KIND-S1' in d) = 0 then 'alt' else 'sonst' end;
   if z[cardinality(z)] = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', {sq(f)}, md5(d)); end if;
+  -- harte Bindung: vorher genau {live[f]}; Zweitlauf: Zurückersetzen der einen Stelle ergibt genau diesen Stand
+  if z[cardinality(z)] = 'alt' and md5(d) <> {sq(live[f])} then
+    fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet {live[f]})', {sq(f)}, md5(d)); end if;
+  if z[cardinality(z)] = 'neu' and md5(replace(d, {sq(n)}, {sq(a)})) <> {sq(live[f])} then
+    fehler := fehler || format('%s: neuer Stand passt nicht zum geprüften (md5 %s)', {sq(f)}, md5(d)); end if;
 """
     s += """  n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
@@ -164,6 +172,7 @@ $ks1x$;
     for f, a, n in STELLEN:
         s += f"""  d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(f)}));
   if {zahl('d', n)} <> 1 then raise exception 'KIND-S1 ABBRUCH – nichts geändert: %% nicht umgestellt', {sq(f)}; end if;
+  v_md5 := jsonb_set(v_md5, array[{sq(f)}], to_jsonb((v_md5->>{sq(f)}) || ' -> ' || md5(d)));
 """.replace('%%', '%')
     s += ''.join(f"""  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) is distinct from {sq(st[f])} then
     raise exception 'KIND-S1 ABBRUCH – nichts geändert: {f} nicht im Stand'; end if;
@@ -182,7 +191,7 @@ $ks1x$;
     if jsonb_array_length(v_t) <> 14 or (v_t->13->>'datum')::date <> schule.heute_tag(r.id) then
       raise exception 'KIND-S1 ABBRUCH – nichts geändert: tage für Kind % unstimmig', r.id; end if;
     n_k := n_k + 1;
-    v_kurz := v_kurz || format('; Kind %s: Lerntage %s, Bordkarten 14 T %s (heute %s), gelandet %s, Flugtests %s, Landungen %s, test_offen %s, kann schon %s', r.id,
+    v_kurz := v_kurz || format('; K%s: LT %s, BK %s (h %s), gel %s, FT %s, Land %s, to %s, ks %s', r.id,
       (select count(*) from jsonb_array_elements(v_t) x where (x->>'lerntag')::boolean), (select sum((x->>'bordkarten')::int) from jsonb_array_elements(v_t) x),
       v_t->13->>'bordkarten', (select sum((x->>'etappen_gelandet')::int) from jsonb_array_elements(v_t) x),
       (select sum((x->>'fluege_bestanden')::int) from jsonb_array_elements(v_t) x),
@@ -192,9 +201,10 @@ $ks1x$;
   end loop;
 """
     if probe:
-        s += ("  raise exception '%', left(format('KIND-S1 PROBELAUF bestanden – %s – md5 vorher %s – ALLES zurückgerollt (nichts eingespielt)', v_kurz, v_md5), 590);\n")
+        s += ("  raise exception '%', left(format('KIND-S1 PROBELAUF bestanden – md5 %s – %s (LT Lerntage, BK Bordkarten, h heute, gel eigene Landungen, "
+              "FT Flugtests – je 14 Ortstage; Land gespeicherte Landungen, to test_offen, ks Kann-er-Datum) – ALLES zurückgerollt', v_md5, v_kurz), 590);\n")
     else:
-        s += "  raise notice 'KIND-S1 % (md5 vorher %)', v_kurz, v_md5;\n"
+        s += "  raise notice 'KIND-S1 % (md5 vorher -> nachher %)', v_kurz, v_md5;\n"
     return s + 'end $ks1$;\n'
 
 
@@ -221,12 +231,21 @@ select jsonb_build_object(
 """
 
 
-def dateien():
-    e = paket(False)
-    return {MIGRATION: e, AUS / 'kind_s1_einspielen.sql': e, AUS / 'kind_s1_probe.sql': paket(True), AUS / 'kind_s1_lesen.sql': lesen()}
+def dateien(live=None):
+    e = paket(False, live)
+    return {MIGRATION: e, AUS / 'kind_s1_einspielen.sql': e, AUS / 'kind_s1_probe.sql': paket(True, live), AUS / 'kind_s1_lesen.sql': lesen()}
 
 
 def main():
+    if '--variante' in sys.argv:   # nur für Tests: Paket und Probe mit anderem Ausgangs-md5 (lernstand, reise_karte) in ein temporäres Verzeichnis
+        i = sys.argv.index('--variante')
+        ziel = Path(sys.argv[i + 3]).resolve()
+        assert ziel != AUS.resolve()
+        ziel.mkdir(parents=True, exist_ok=True)
+        for pfad, inhalt in dateien({LS: sys.argv[i + 1], RK: sys.argv[i + 2]}).items():
+            if pfad != MIGRATION:
+                (ziel / pfad.name).write_text(inhalt, encoding='utf-8')
+        return 0
     pruefen = '--pruefen' in sys.argv
     falsch = 0
     for pfad, inhalt in dateien().items():

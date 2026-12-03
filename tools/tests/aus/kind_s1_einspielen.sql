@@ -32,6 +32,12 @@ begin
     ''woche'', (select jsonb_build_object(''aufgaben'', count(*), ''richtig'', count(*) filter (where v.richtig), ''mit_tipp'', count(*) filter (where v.hilfe > 0))', '')) = 0 then 'neu'
                  when ((length(d) - length(replace(d, '''woche'', (select jsonb_build_object(''aufgaben'', count(*), ''richtig'', count(*) filter (where v.richtig), ''mit_tipp'', count(*) filter (where v.hilfe > 0))', ''))) / 152) = 1 and position('KIND-S1' in d) = 0 then 'alt' else 'sonst' end;
   if z[cardinality(z)] = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', 'api.schule_lernstand(text, jsonb)', md5(d)); end if;
+  -- harte Bindung: vorher genau e1576bedfd35ac4b9b9a18dae1f4fa06; Zweitlauf: Zurückersetzen der einen Stelle ergibt genau diesen Stand
+  if z[cardinality(z)] = 'alt' and md5(d) <> 'e1576bedfd35ac4b9b9a18dae1f4fa06' then
+    fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet e1576bedfd35ac4b9b9a18dae1f4fa06)', 'api.schule_lernstand(text, jsonb)', md5(d)); end if;
+  if z[cardinality(z)] = 'neu' and md5(replace(d, '''tage'', schule.kind_s1_tage(v_l, null), ''landungen'', schule.kind_s1_landungen(v_l), /* KIND-S1 */
+    ''woche'', (select jsonb_build_object(''aufgaben'', count(*), ''richtig'', count(*) filter (where v.richtig), ''mit_tipp'', count(*) filter (where v.hilfe > 0))', '''woche'', (select jsonb_build_object(''aufgaben'', count(*), ''richtig'', count(*) filter (where v.richtig), ''mit_tipp'', count(*) filter (where v.hilfe > 0))')) <> 'e1576bedfd35ac4b9b9a18dae1f4fa06' then
+    fehler := fehler || format('%s: neuer Stand passt nicht zum geprüften (md5 %s)', 'api.schule_lernstand(text, jsonb)', md5(d)); end if;
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.reise_karte(bigint)'));
   v_md5 := v_md5 || jsonb_build_object('schule.reise_karte(bigint)', md5(d));
   z := z || case when ((length(d) - length(replace(d, '''stempel'', v_stempel is not null, ''stempel_am'', v_stempel, ''golden'', v_golden, ''test_offen'', coalesce((v_stufe->>''test_offen'')::boolean, false), /* KIND-S1 */
@@ -39,6 +45,12 @@ begin
         ''kann_schon_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''kann_schon_am'', ''wdh_gesetzt_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''wdh_gesetzt_am'',', '')) = 0 then 'neu'
                  when ((length(d) - length(replace(d, '''stempel'', v_stempel is not null, ''stempel_am'', v_stempel, ''golden'', v_golden,', ''))) / 78) = 1 and position('KIND-S1' in d) = 0 then 'alt' else 'sonst' end;
   if z[cardinality(z)] = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', 'schule.reise_karte(bigint)', md5(d)); end if;
+  -- harte Bindung: vorher genau 83b4bcd8ca47f71095f7c83e60dacbcd; Zweitlauf: Zurückersetzen der einen Stelle ergibt genau diesen Stand
+  if z[cardinality(z)] = 'alt' and md5(d) <> '83b4bcd8ca47f71095f7c83e60dacbcd' then
+    fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet 83b4bcd8ca47f71095f7c83e60dacbcd)', 'schule.reise_karte(bigint)', md5(d)); end if;
+  if z[cardinality(z)] = 'neu' and md5(replace(d, '''stempel'', v_stempel is not null, ''stempel_am'', v_stempel, ''golden'', v_golden, ''test_offen'', coalesce((v_stufe->>''test_offen'')::boolean, false), /* KIND-S1 */
+        ''kann_schon_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''kann_schon_am'', ''wdh_gesetzt_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''wdh_gesetzt_am'',', '''stempel'', v_stempel is not null, ''stempel_am'', v_stempel, ''golden'', v_golden,')) <> '83b4bcd8ca47f71095f7c83e60dacbcd' then
+    fehler := fehler || format('%s: neuer Stand passt nicht zum geprüften (md5 %s)', 'schule.reise_karte(bigint)', md5(d)); end if;
   n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
   if cardinality(fehler) > 0 then raise exception 'KIND-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
@@ -123,9 +135,11 @@ $ks1x$;
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('api.schule_lernstand(text, jsonb)'));
   if ((length(d) - length(replace(d, '''tage'', schule.kind_s1_tage(v_l, null), ''landungen'', schule.kind_s1_landungen(v_l), /* KIND-S1 */
     ''woche'', (select jsonb_build_object(''aufgaben'', count(*), ''richtig'', count(*) filter (where v.richtig), ''mit_tipp'', count(*) filter (where v.hilfe > 0))', ''))) / 254) <> 1 then raise exception 'KIND-S1 ABBRUCH – nichts geändert: % nicht umgestellt', 'api.schule_lernstand(text, jsonb)'; end if;
+  v_md5 := jsonb_set(v_md5, array['api.schule_lernstand(text, jsonb)'], to_jsonb((v_md5->>'api.schule_lernstand(text, jsonb)') || ' -> ' || md5(d)));
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.reise_karte(bigint)'));
   if ((length(d) - length(replace(d, '''stempel'', v_stempel is not null, ''stempel_am'', v_stempel, ''golden'', v_golden, ''test_offen'', coalesce((v_stufe->>''test_offen'')::boolean, false), /* KIND-S1 */
         ''kann_schon_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''kann_schon_am'', ''wdh_gesetzt_am'', schule.kind_s1_flug_gesetzt(p_l, v_e)->''wdh_gesetzt_am'',', ''))) / 314) <> 1 then raise exception 'KIND-S1 ABBRUCH – nichts geändert: % nicht umgestellt', 'schule.reise_karte(bigint)'; end if;
+  v_md5 := jsonb_set(v_md5, array['schule.reise_karte(bigint)'], to_jsonb((v_md5->>'schule.reise_karte(bigint)') || ' -> ' || md5(d)));
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.kind_s1_tage(bigint, date)')) is distinct from '4da392afcddd2303a530fbc947d4429e' then
     raise exception 'KIND-S1 ABBRUCH – nichts geändert: schule.kind_s1_tage(bigint, date) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.kind_s1_landungen(bigint)')) is distinct from 'b4dacac231e06e94cd408b5b9b6261b0' then
@@ -146,7 +160,7 @@ $ks1x$;
     if jsonb_array_length(v_t) <> 14 or (v_t->13->>'datum')::date <> schule.heute_tag(r.id) then
       raise exception 'KIND-S1 ABBRUCH – nichts geändert: tage für Kind % unstimmig', r.id; end if;
     n_k := n_k + 1;
-    v_kurz := v_kurz || format('; Kind %s: Lerntage %s, Bordkarten 14 T %s (heute %s), gelandet %s, Flugtests %s, Landungen %s, test_offen %s, kann schon %s', r.id,
+    v_kurz := v_kurz || format('; K%s: LT %s, BK %s (h %s), gel %s, FT %s, Land %s, to %s, ks %s', r.id,
       (select count(*) from jsonb_array_elements(v_t) x where (x->>'lerntag')::boolean), (select sum((x->>'bordkarten')::int) from jsonb_array_elements(v_t) x),
       v_t->13->>'bordkarten', (select sum((x->>'etappen_gelandet')::int) from jsonb_array_elements(v_t) x),
       (select sum((x->>'fluege_bestanden')::int) from jsonb_array_elements(v_t) x),
@@ -154,5 +168,5 @@ $ks1x$;
       (select count(*) from jsonb_array_elements(v_nach->'kontinente') k, jsonb_array_elements(k->'fluege') f where (f->>'test_offen')::boolean),
       (select count(*) from jsonb_array_elements(v_nach->'kontinente') k, jsonb_array_elements(k->'fluege') f where f->>'kann_schon_am' is not null));
   end loop;
-  raise notice 'KIND-S1 % (md5 vorher %)', v_kurz, v_md5;
+  raise notice 'KIND-S1 % (md5 vorher -> nachher %)', v_kurz, v_md5;
 end $ks1$;

@@ -6,7 +6,7 @@ Teil 1 (immer): Pakete auf dem Stand, Wellen 1 bis 3 auf dem Stand UND byte-glei
   (md5, wenn die Commits im Repo liegen: auch gegen `git show <commit>:<pfad>`); Abgrenzung (Einheiten, 53 Lernziele, 265 Aufgaben, keine Vorrat-Kennung, keine ausgeschlossene Datei,
   je Lernziel 1/2/2, je Etappe ein Lernziel); Vorrat-Auswertung im Werkzeug (mit Gegenprobe); Paket-Text (nur INSERT, kein DROP/DELETE/UPDATE auf Tabellen, keine Sperre).
 Teil 2 (nur mit lokalem Postgres; NACHBAU wie vtest_w3_test.py, NICHT die echte Datenbank), je Kollation C und ICU de-DE (zwei Fälle): Bestand der 13 Einheiten + Wellen 1 und 2;
-  ohne VTEST-S Abbruch; Zwischenstand = Abbruch, nichts geblieben; fremde Zeilen, die NICHT als Versorgung zählen (Schema, gesperrt, andere Einheit) überspringen nichts;
+  ohne VTEST-S Abbruch, mit VTEST-S aber ohne FT-A (test_starten_intern 4c31…) Abbruch, Nachbau dann auf FT-A-Stand (Funktionstext der Migration 20261218); Zwischenstand = Abbruch, nichts geblieben; fremde Zeilen, die NICHT als Versorgung zählen (Schema, gesperrt, andere Einheit) überspringen nichts;
   Fall „mit“: zwei fremde Verstehens-Aufgaben in zwei Etappen -> genau diese zwei Lernziele werden übersprungen (Probe rollt zurück; Einspielen; Zweitlauf „fertig“, nichts geändert);
   Fall „ohne“: alle 53 Lernziele werden eingespielt; Bestand byteidentisch; Flugtest je Einheit: Schalter 0 = nur Bestand, Schalter 1 = je eingespieltem Lernziel die ersetzende Aufgabe.
 Aufruf: python3 -I tools/tests/vtest6_test.py   (endet mit OK; RB_PG_PORT=… wählt einen anderen Port, wenn ein fremder Testlauf 55433 belegt)
@@ -32,6 +32,7 @@ import regelbezug_sql_test as T  # noqa: E402
 import bestand_berichtigung1_test as BT  # noqa: E402
 import vtest_w1_test as W1  # noqa: E402
 import vtest_w2_test as W2  # noqa: E402
+import fta_einspielen as FA  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
 NAME = 'vtest6'
@@ -156,6 +157,20 @@ def teil1_vorrat():
     assert not fehler, fehler
 
 
+def fta_nachbau(pg):
+    """Nachbau-Stand NACH FT-A (Paket tools/tests/aus/fta_einspielen.sql, live eingespielt): test_starten_intern mit dem Text der Migration 20261218 (md5 4c31…, gleiche Eigenschaften
+    wie vorher); test_bereit als Platzhalter ohne offene Etappen (das Tor selbst prüft tools/tests/fta_test.py; hier geht es um die Auswahl der Verstehens-Aufgaben dahinter)."""
+    eig = ("select concat_ws('|', l.lanname, p.provolatile, p.prosecdef, pg_get_function_result(p.oid), pg_get_function_arguments(p.oid), coalesce(p.proconfig::text, ''), coalesce(p.proacl::text, '')) "
+           "from pg_proc p join pg_language l on l.oid = p.prolang where p.oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)')")
+    vor = wert(pg, eig)
+    s = (WURZEL / 'supabase/migrations/20261218_fta_flugtest_alle_etappen.sql').read_text(encoding='utf-8')
+    i = s.index('create or replace function schule.test_starten_intern(')
+    stmt = s[i:s.index('$ftx$', i)]
+    pg.sql("create or replace function schule.test_bereit(p_l bigint, p_e bigint) returns jsonb language sql as $$ select jsonb_build_object('offene_etappen', '[]'::jsonb, 'test_art', 'blocktest') $$;\n" + stmt + ';')
+    assert wert(pg, "select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)')") == W.TS_FTA_MD5 == FA.stand()[FA.TS][1]
+    assert wert(pg, eig) == vor, 'Eigenschaften der Funktion haben sich geändert'
+
+
 def bestand6(pg):
     """Bestand der 13 Einheiten aus inhalte/themen (alle Pools, nur Lernziele der Einheit), wie live über aufgaben_einfuegen; dazu Wellen 1 und 2 (eingespielt)."""
     k = P.kontext(runde='3')
@@ -206,10 +221,17 @@ def teil2(gruppen, texte, n_fb, n_rg, icu, fall):
         BT.aufbauen(pg, [])
         bestand6(pg)
         probe, einsp = texte[f'{NAME}_probe.sql'], texte[f'{NAME}_einspielen.sql']
-        assert 'erst VTEST-S einspielen' in err(pg.paket(einsp, erwartet_fehler='erst VTEST-S einspielen'))
+        assert 'erst VTEST-S einspielen' in err(pg.paket(einsp, erwartet_fehler='erst VTEST-S einspielen'))      # Tabelle aufgabe_vtest fehlt
         pg.sql(VSE.kern_sql())
-        for n in ('vtest_w1_einspielen.sql', 'vtest_w2_einspielen.sql'):
+        # Stand VTEST-S ohne FT-A: das Paket verlangt FT-A (test_starten_intern 4c31…) und bricht ab, nichts geschrieben
+        vor = summe(pg)
+        assert 'erst VTEST-S und FT-A einspielen' in err(pg.paket(einsp, erwartet_fehler='erst VTEST-S und FT-A einspielen')) and summe(pg) == vor
+        assert 'erst VTEST-S und FT-A einspielen' in err(pg.paket(probe, erwartet_fehler='erst VTEST-S und FT-A einspielen'))
+        for n in ('vtest_w1_einspielen.sql', 'vtest_w2_einspielen.sql'):      # diese Pakete verlangen noch den Stand VTEST-S (fd87…): vor FT-A einspielen, wie live geschehen
             pg.paket((AUS / n).read_text(encoding='utf-8'))
+        assert 'schon fertig 25' in pg.paket((AUS / 'vtest_w1_einspielen.sql').read_text(encoding='utf-8'))
+        assert 'schon fertig 27' in pg.paket((AUS / 'vtest_w2_einspielen.sql').read_text(encoding='utf-8'))
+        fta_nachbau(pg)
         best = wert(pg, "select md5(string_agg(x::text, '|' order by id)) from schule.aufgabe x where not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = x.id)")
         flug0 = {e: flug(pg, e, 0) for e in EINHEITEN.values()}
         # Alle-oder-keins: eine Aufgabe einer (nicht übersprungenen) Gruppe schon da -> Abbruch, nichts geblieben
@@ -268,9 +290,6 @@ def teil2(gruppen, texte, n_fb, n_rg, icu, fall):
         out = pg.paket(einsp)
         assert f'VTP6 BERICHT: Lernziele {L} (neu 0, schon fertig {n}, übersprungen {len(skip)}) | Aufgaben neu 0' in out, out[-1200:]
         assert summe(pg) == nach
-        assert 'schon fertig 25' in pg.paket((AUS / 'vtest_w1_einspielen.sql').read_text(encoding='utf-8'))
-        assert 'schon fertig 27' in pg.paket((AUS / 'vtest_w2_einspielen.sql').read_text(encoding='utf-8'))
-        assert summe(pg) == nach
         for e in EINHEITEN.values():
             assert flug(pg, e, 0) == flug0[e], e
             f1 = flug(pg, e, 1)
@@ -279,7 +298,7 @@ def teil2(gruppen, texte, n_fb, n_rg, icu, fall):
             ersetzt = {int(x) for x in wert(pg, f"select coalesce(string_agg(k.ersetzt_test::text, ','), '') {q}").split(',') if x}
             assert neu and ersetzt <= set(flug0[e]) and set(f1) == (set(flug0[e]) - ersetzt) | neu and len(f1) == len(flug0[e]), (e, f1, flug0[e])
         print(f'[{name}/{fall}] ohne VTEST-S Abbruch; Zwischenstand bricht ab; nicht zählende Fremdzeilen überspringen nichts; {len(skip)} übersprungen, {n} Lernziele eingespielt ({5 * n} Aufgaben); '
-              'Zweitlauf fertig, nichts geändert; Wellen 1/2 weiter fertig; Bestand byteidentisch; Flugtest je Modus')
+              'Zweitlauf fertig, nichts geändert; Wellen 1/2 vorher fertig; Stand FT-A im Nachbau; Bestand byteidentisch; Flugtest je Modus')
     finally:
         pg.ende()
 

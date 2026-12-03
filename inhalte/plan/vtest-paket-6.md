@@ -48,6 +48,9 @@ Zweige/Commits: vtest-3 `f8e99447`, vtest-4 `10a0b168`, vtest-5 `814ae9de`. Zus�
 | vtest-5/messen.koerper_darstellung.json | 1ba455ef21a0bd451d52cfaf2478ec44 |
 | vtest-5/messen.koerper_berechnung.json | 4a5fb7a7f97b541ae8dc41deff65e27f |
 
+## Voraussetzung FT-A (Stand live)
+`schule.test_starten_intern(bigint, jsonb)` hat live nicht mehr den VTEST-S-Text (md5 fd87f054…), sondern den von FT-A (`tools/tests/aus/fta_einspielen.sql`, Migration `20261218_fta_flugtest_alle_etappen.sql`, prosrc-md5 4c310a915ec15a6149dfecb1813ab3f3). Das Paket verlangt deshalb diesen Stand; die vier anderen Funktionen (etappen_stand, karte_landet, nachtest_auswahl, nachtest_stand) weiter im Stand VTEST-S. FT-A fügt nur das Tor `test_bereit` vor der Auswahl ein (Zeilenvergleich: nur Einfügungen); die Auswahl der Verstehens-Aufgaben über `aufgabe_vtest.ersetzt_test` ist unverändert. Welle 1 bis 3 bleiben unverändert (sie verlangen noch fd87…, eingespielte Pakete).
+
 ## Rücknahme
 Nichts löschen: die neuen Aufgaben sperren (`freigegeben = false`), gefunden über die Kennungen `VT3-…`, `VT4-…`, `VT5-…` in `schule.aufgabe_vtest`. Im bisherigen Modus (Schalter `verstehen_test_an` 0) sind sie ohnehin unsichtbar.
 

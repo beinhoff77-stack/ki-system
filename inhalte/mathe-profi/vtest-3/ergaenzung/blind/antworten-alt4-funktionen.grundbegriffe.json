@@ -1,0 +1,93 @@
+{
+  "VT3-064": {
+    "antwort": 6,
+    "unbekannte_woerter": ["x² (Quadrat): auf den Karten dieses Abschnitts nicht erklärt", "ganze Zahlen: nicht erklärt, nur im Aufgabentext genannt"],
+    "zweite_lesart": "Wer „ganze Zahlen“ nur als positive Zahlen liest, käme auf 3 (D = {1; 2; 3}) statt 6.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich muss erkennen, dass zu jedem Ergebnis zwei Eingaben gehören (2 und −2 ergeben 4). Die Karten zeigen nur die Definitionsmenge als Menge der erlaubten Eingaben, nicht das Rückwärtsfinden zu einem Ergebnis; Quadrat und Minus-Klammern stehen erst auf einer späteren Karte."
+  },
+  "VT3-065": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer Aussage A so liest, dass alle Ausgaben verschieden sein müssen, käme auf A. Die Lernkarte sagt aber, dass dieselbe Ausgabe zweimal vorkommen darf (zwei Tasten für Cola).",
+    "lesen": "einmal",
+    "unsicher": "leicht: Mit fünf Eingaben gibt es höchstens fünf verschiedene Ausgaben. Dass es nicht genau fünf sein müssen, sagt die Karte ebenfalls (zwei Tasten für Cola)."
+  },
+  "VT3-067": {
+    "antwort": [3, 3],
+    "unbekannte_woerter": ["x² (Quadrat): auf den Karten dieses Abschnitts nicht erklärt"],
+    "zweite_lesart": "Wenn „verschiedene Werte“ als Anzahl der Eingaben gelesen wird, käme 5 heraus. Gemeint ist aber die Wertemenge W, also die verschiedenen Ausgaben 0; −3; −4.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich muss erkennen, dass 0 und −3 je zweimal vorkommen; W zählt jeden Wert nur einmal. Die Karte zeigt das nur indirekt: Mengen wie W = {1; 3; 7} führen jeden Wert einmal auf."
+  },
+  "VT3-071": {
+    "antwort": 29,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer „Ben fährt 4 km“ ohne „weiter als Anna“ liest, käme auf t(4) = 11 €. Der Text meint aber 4 km mehr als Anna, also 13 km.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Schritte: Aus 21 = 2x + 3 folgt Annas Strecke x = 9 km, dann Ben mit 13 km und t(13) = 29 €. Die Karte „Zu einem y-Wert das x finden“ zeigt den Rückweg für eine Strecke, nicht die Frage nach 4 km mehr."
+  },
+  "VT3-073": {
+    "antwort": [3, 10],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte „Zu einem y-Wert das x finden“ zeigt das Lösen einer Gleichung, nicht das Verdoppeln von Wert und Stelle. Dass Verdoppeln bei +6 nicht geht, steht nicht auf den Karten. Ich habe 3x + 6 = 36 gelöst (x = 10) und mit f(10) = 36 geprüft."
+  },
+  "VT3-078": {
+    "antwort": 3,
+    "unbekannte_woerter": ["Gitterlinien (nur im Aufgabentext erklärt)"],
+    "zweite_lesart": "Wer f(5) = 4 mitzählt (kleiner oder gleich), käme auf 4. Der Text sagt aber „kleiner als f(1)“.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich habe die sieben Punkte aus dem Aufgabentext abgelesen. Die Karte „Werte am Graphen ablesen“ zeigt das mit Bild; hier fehlt das Bild, die Werte stehen nur als Paare im Text."
+  },
+  "VT3-079": {
+    "antwort": 7,
+    "unbekannte_woerter": ["Gerade (als Graph einer Funktion, nicht erklärt)", "Koordinatensystem (nur im Aufgabentext genannt)"],
+    "zweite_lesart": "Wenn die Funktion nur ab x = 1 definiert ist, gibt es bei x = 0 keinen Wert und die Frage hätte keine Antwort. Der Text sagt aber, dass der Graph eine Gerade ist, die nur zum Teil gezeichnet ist.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Punkte zeigen: je 1 Schritt in x sinkt y um 2 (5, 3, 1, −1 …). Rückwärts bei x = 0 ist y = 5 + 2 = 7. Die Karten zeigen nur das Ablesen innerhalb des Graphen, nicht das Fortsetzen über den gezeichneten Teil hinaus."
+  },
+  "VT3-081": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Gerade (als Graph einer Funktion, nicht erklärt)"],
+    "zweite_lesart": "Liest man „Unterschied“ als g(10) − f(10), käme −4 heraus. Gemeint ist der Abstand f(10) − g(10), also 4.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Man muss beide Geraden über x = 3 hinaus fortsetzen (f: 2x + 1, g: 2x − 3). Die Karten zeigen dafür keinen Weg; ich habe den gleichbleibenden Schritt von 2 je x genutzt."
+  },
+  "VT3-085": {
+    "antwort": 2,
+    "unbekannte_woerter": ["b und c (unbekannte Zahlen im Term; nur in der Aufgabe benutzt, nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: Erst b und c aus den Punkten bestimmen (2 · 3 + b = 11 gibt b = 5; (−2)² + c = 7 gibt c = 3), dann bei x = 0 einsetzen: f(0) − g(0) = 5 − 3. Die Karte „Liegt der Punkt auf dem Graphen?“ setzt nur bekannte Terme ein."
+  },
+  "VT3-087": {
+    "antwort": [3, 8],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Ich rechne 3² = 9, also 9 − 1 = 8. Die Karte „Funktionswerte berechnen“ zeigt Quadrate mit (−2)² = 4 als Beispiel."
+  },
+  "VT3-089": {
+    "antwort": 12,
+    "unbekannte_woerter": ["GB (Abkürzung, nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich muss den Punkt finden, an dem beide Terme gleich sind: 6 + 2x = 4x, also x = 3, Kosten 4 · 3 = 12 €. Die Karten zeigen das Einsetzen in einen Term, nicht das Gleichsetzen zweier Terme."
+  },
+  "VT3-092": {
+    "antwort": 7,
+    "unbekannte_woerter": ["GB (Abkürzung, nicht erklärt)"],
+    "zweite_lesart": "Wer „billiger“ als „billiger oder gleich teuer“ liest, käme auf 6 GB; bei 6 GB kosten beide Tarife 17 €.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich habe die Preise verglichen: bei 6 GB 17 € gegen 17 €, bei 7 GB 19 € gegen 18 €. Die Karten zeigen Tabelle und Term, aber nicht den Vergleich zweier Terme."
+  },
+  "VT3-094": {
+    "antwort": [2, 13],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte „Zusammenhänge aus dem Alltag beschreiben“ sagt: erst die feste Größe (8 €), dann die Änderung pro Einheit (0,10 € · x). Also K(x) = 8 + 0,10 · x, für 50 SMS 8 + 5 = 13 €."
+  }
+}

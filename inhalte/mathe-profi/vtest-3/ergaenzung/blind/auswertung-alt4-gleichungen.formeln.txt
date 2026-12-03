@@ -1,0 +1,6 @@
+VT3-127: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['zwei Gleichungen gleichzeitig lösen (nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-128: ok  Soll [2.0, 7.0] Ist [2.0, 7.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-129: ok  Soll [12.0, 9.0] Ist [12.0, 9.0] | unbekannte Wörter ['natürliche Zahl (nur im Aufgabentext erklärt)'] | zweite Lesart Liest man bei Rätsel B „verdopple danach“ nur auf die Zahl bezogen (2x + 6), käme für B ebenfalls 12 heraus statt 9. | einmal gelesen
+VT3-132: ok  Soll 48.0 Ist 48.0 | unbekannte Wörter ['Grundseite (nicht erklärt)', 'Höhe im Dreieck (nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-133: ok  Soll [1.0, 8.0] Ist [1.0, 8.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+5 Aufgaben, 3 mit Befund

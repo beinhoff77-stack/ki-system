@@ -1,0 +1,14 @@
+VT3-064: ok  Soll 6.0 Ist 6.0 | unbekannte Wörter ['x² (Quadrat): auf den Karten dieses Abschnitts nicht erklärt', 'ganze Zahlen: nicht erklärt, nur im Aufgabentext genannt'] | zweite Lesart Wer „ganze Zahlen“ nur als positive Zahlen liest, käme auf 3 (D = {1; 2; 3}) statt 6. | einmal gelesen
+VT3-065: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wer Aussage A so liest, dass alle Ausgaben verschieden sein müssen, käme auf A. Die Lernkarte sagt aber, dass dieselbe Ausgabe zweimal vorkommen darf (zwei Tasten für Cola). | einmal gelesen
+VT3-067: ok  Soll [3.0, 3.0] Ist [3.0, 3.0] | unbekannte Wörter ['x² (Quadrat): auf den Karten dieses Abschnitts nicht erklärt'] | zweite Lesart Wenn „verschiedene Werte“ als Anzahl der Eingaben gelesen wird, käme 5 heraus. Gemeint ist aber die Wertemenge W, also die verschiedenen Ausgaben 0; −3; −4. | einmal gelesen
+VT3-071: ok  Soll 29.0 Ist 29.0 | unbekannte Wörter [] | zweite Lesart Wer „Ben fährt 4 km“ ohne „weiter als Anna“ liest, käme auf t(4) = 11 €. Der Text meint aber 4 km mehr als Anna, also 13 km. | einmal gelesen
+VT3-073: ok  Soll [3.0, 10.0] Ist [3.0, 10.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-078: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter ['Gitterlinien (nur im Aufgabentext erklärt)'] | zweite Lesart Wer f(5) = 4 mitzählt (kleiner oder gleich), käme auf 4. Der Text sagt aber „kleiner als f(1)“. | einmal gelesen
+VT3-079: ok  Soll 7.0 Ist 7.0 | unbekannte Wörter ['Gerade (als Graph einer Funktion, nicht erklärt)', 'Koordinatensystem (nur im Aufgabentext genannt)'] | zweite Lesart Wenn die Funktion nur ab x = 1 definiert ist, gibt es bei x = 0 keinen Wert und die Frage hätte keine Antwort. Der Text sagt aber, dass der Graph eine Gerade ist, die nur zum Teil gezeichnet ist. | einmal gelesen
+VT3-081: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Gerade (als Graph einer Funktion, nicht erklärt)'] | zweite Lesart Liest man „Unterschied“ als g(10) − f(10), käme −4 heraus. Gemeint ist der Abstand f(10) − g(10), also 4. | einmal gelesen
+VT3-085: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['b und c (unbekannte Zahlen im Term; nur in der Aufgabe benutzt, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-087: ok  Soll [3.0, 8.0] Ist [3.0, 8.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-089: ok  Soll 12.0 Ist 12.0 | unbekannte Wörter ['GB (Abkürzung, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-092: ok  Soll 7.0 Ist 7.0 | unbekannte Wörter ['GB (Abkürzung, nicht erklärt)'] | zweite Lesart Wer „billiger“ als „billiger oder gleich teuer“ liest, käme auf 6 GB; bei 6 GB kosten beide Tarife 17 €. | einmal gelesen
+VT3-094: ok  Soll [2.0, 13.0] Ist [2.0, 13.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+13 Aufgaben, 10 mit Befund

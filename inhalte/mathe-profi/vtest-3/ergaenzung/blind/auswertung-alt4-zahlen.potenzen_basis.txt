@@ -1,0 +1,6 @@
+VT3-163: ok  Soll [3.0, 216.0] Ist [3.0, 216.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-167: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Produkt (Ergebnis einer Malrechnung; nicht erklärt)', 'Faktoren (die Zahlen, die malgenommen werden; nicht erklärt)', 'a (Platzhalter für eine Zahl; nicht erklärt)'] | zweite Lesart Liest man 2 hoch a als 2 · a, gilt a² = 2a für keine der Zahlen 3 bis 6 (nur a = 2 wäre es, die fehlt). Dann gäbe es keine Antwort. Das ist die Verwechslung von Basis und Exponent, vor der die Karte warnt. | einmal gelesen
+VT3-168: ok  Soll [4.0, 17.0] Ist [4.0, 17.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-172: ok  Soll 1.0 Ist 1.0 | unbekannte Wörter ['natürliche Zahl (nicht erklärt)', 'n (Platzhalter für eine Zahl; nicht erklärt)', 'Exponenten mit n wie n+1 und 2n (die Karten kennen nur feste Exponenten)'] | zweite Lesart Wer (−1)²ⁿ als (−1)² · n liest, kommt auf n statt 1 und hat dann keine feste Zahl als Antwort. | ZWEIMAL GELESEN (kürzen)
+VT3-173: ok  Soll [2.0, -25.0] Ist [2.0, -25.0] | unbekannte Wörter [] | zweite Lesart Liest man −5² als (−5)², ist Zeile 2 richtig und es gäbe keinen Fehler in Zeile 2. Das wäre eine andere Antwort. | einmal gelesen
+5 Aufgaben, 3 mit Befund

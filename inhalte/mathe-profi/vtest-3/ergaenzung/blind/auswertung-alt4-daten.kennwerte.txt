@@ -1,0 +1,4 @@
+VT3-050: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-052: ok  Soll [3.0, 3.0] Ist [3.0, 3.0] | unbekannte Wörter ['Durchschnitt (auf dieser Lernkarte nur Mittelwert erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-059: ok  Soll [2.0, 40.0] Ist [2.0, 40.0] | unbekannte Wörter ['höchstens (mathematisch: nicht mehr als; in keiner Lernkarte erklärt)'] | zweite Lesart - | einmal gelesen
+3 Aufgaben, 2 mit Befund

@@ -1,0 +1,37 @@
+{
+  "VT3-163": {
+    "antwort": [3, 216],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 3 rechnet 36 · 36 statt 36 · 6. Richtig: 6³ = 216."
+  },
+  "VT3-167": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Produkt (Ergebnis einer Malrechnung; nicht erklärt)", "Faktoren (die Zahlen, die malgenommen werden; nicht erklärt)", "a (Platzhalter für eine Zahl; nicht erklärt)"],
+    "zweite_lesart": "Liest man 2 hoch a als 2 · a, gilt a² = 2a für keine der Zahlen 3 bis 6 (nur a = 2 wäre es, die fehlt). Dann gäbe es keine Antwort. Das ist die Verwechslung von Basis und Exponent, vor der die Karte warnt.",
+    "lesen": "einmal",
+    "unsicher": "mittel: a steht im Exponenten, die Karten zeigen nur feste Exponenten. Ich habe alle vier Zahlen geprüft: 3² = 9 gegen 2³ = 8 (nein); 4² = 16 gegen 2⁴ = 16 (ja); 5² = 25 gegen 2⁵ = 32 (nein); 6² = 36 gegen 2⁶ = 64 (nein)."
+  },
+  "VT3-168": {
+    "antwort": [4, 17],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 4 sagt gleich, weil dieselben Zahlen vorkommen. Das widerspricht der Karte zu Basis und Exponent. Richtig: 81 − 64 = 17."
+  },
+  "VT3-172": {
+    "antwort": 1,
+    "unbekannte_woerter": ["natürliche Zahl (nicht erklärt)", "n (Platzhalter für eine Zahl; nicht erklärt)", "Exponenten mit n wie n+1 und 2n (die Karten kennen nur feste Exponenten)"],
+    "zweite_lesart": "Wer (−1)²ⁿ als (−1)² · n liest, kommt auf n statt 1 und hat dann keine feste Zahl als Antwort.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Ich musste zweimal lesen, um zu sehen, ob die kleine Hochzahl 2n der Exponent ist. Variable Exponenten sind in den Karten nicht erklärt. Ich habe (−1)^(n+1) = (−1)^n · (−1) = 1, (−1)^(n+2) = −1 und (−1)^(2n) = 1 bestimmt; die Summe 1 + (−1) + 1 = 1. Die Karte kennt die Regel gerade positiv, ungerade negativ nur für feste Zahlen."
+  },
+  "VT3-173": {
+    "antwort": [2, -25],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man −5² als (−5)², ist Zeile 2 richtig und es gäbe keinen Fehler in Zeile 2. Das wäre eine andere Antwort.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte zeigt −3² = −9, weil das Minus ohne Klammer nicht zur Basis gehört. Also −5² = −(5 · 5) = −25."
+  }
+}

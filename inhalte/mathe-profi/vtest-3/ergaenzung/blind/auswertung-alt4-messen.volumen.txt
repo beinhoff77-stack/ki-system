@@ -1,0 +1,9 @@
+VT3-001: ok  Soll 30.0 Ist 30.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-004: ok  Soll [3.0, 120.0] Ist [3.0, 120.0] | unbekannte Wörter ['Grundfläche (erst auf einer späteren Lernkarte erklärt)', 'cm² (Flächeneinheit; nur als dm² in einer Rechnung gezeigt)'] | zweite Lesart - | einmal gelesen
+VT3-008: ok  Soll 240.0 Ist 240.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-010: ok  Soll [2.0, 60.0] Ist [2.0, 60.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-015: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-016: ok  Soll [3.0, 11.0] Ist [3.0, 11.0] | unbekannte Wörter ['h (Buchstabe für die gesuchte Höhe; nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-024: ok  Soll [2.0, 30.0] Ist [2.0, 30.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-027: ok  Soll B Ist B | unbekannte Wörter ['Zufluss (das Hineinfließen von Wasser; nicht erklärt)'] | zweite Lesart - | einmal gelesen
+8 Aufgaben, 3 mit Befund

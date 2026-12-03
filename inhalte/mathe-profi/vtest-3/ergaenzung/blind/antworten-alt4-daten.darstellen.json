@@ -1,0 +1,37 @@
+{
+  "VT3-029": {
+    "antwort": 50,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Klassengröße (30) muss erst aus „9 Kinder sind 30 %“ berechnet werden (9 : 0,3). Diesen Schritt zeigen die Lernkarten nicht; dort steht nur Anteil = Anzahl : Gesamtzahl."
+  },
+  "VT3-031": {
+    "antwort": [2, 16],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Lernkarte rechnet Anzahl : Gesamtzahl; in Zeile 2 wurde die Rechnung umgedreht (250 : 40). Dass 0,16 = 16 % ist, folgt aus dem Beispiel 0,22 = 22 %."
+  },
+  "VT3-037": {
+    "antwort": [3, 21],
+    "unbekannte_woerter": ["Achse (im Diagramm): die Karten sagen nur, dass die Achse bei 0 beginnt, nicht was eine Achse ist"],
+    "zweite_lesart": "Zeile 1 als ersten Fehler gelesen, weil 1 cm = 6 Kinder nicht zum Beispiel der Lernkarte passt (dort 1 cm = 4 Kinder). Das Beispiel ist aber nur ein Beispiel, der Maßstab darf frei gewählt werden. Wer Zeile 1 als Fehler liest, schreibt als Zeile 1.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Aufgabe nennt keinen Maßstab, deshalb kann ich nur prüfen, ob die Zeilen zusammenpassen. Dass man cm nicht einfach als Kinder subtrahieren darf, steht nicht ausdrücklich auf den Karten; die Karte sagt nur Höhe = Anzahl : Maßstab. Richtig mit 1 cm = 6 Kinder: Rad 5,5 · 6 = 33, Bus 2 · 6 = 12, Unterschied 21."
+  },
+  "VT3-039": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Höhenunterschied (in den Antworten A und D; nur im Aufgabentext benutzt, nicht erklärt)"],
+    "zweite_lesart": "Antwort C ist auch richtig: Ohne bekannten Maßstab lässt sich nicht sagen, wie viele Kinder mehr es sind. Dann wäre die Antwort C. Die Frage „Welche Aussage stimmt?“ lässt aber auch B zu, denn das Verhältnis der Höhen gilt unabhängig vom Maßstab.",
+    "lesen": "einmal",
+    "unsicher": "mittel: B und C wirken beide richtig. B stimmt, weil bei einem Maßstab Höhe = Anzahl : Maßstab gilt, also doppelte Höhe = doppelte Anzahl. Die Karte sagt nur die Formel Höhe = Anzahl : Maßstab; dass daraus das Verhältnis folgt, muss ich selbst schließen."
+  },
+  "VT3-046": {
+    "antwort": [2, 50],
+    "unbekannte_woerter": ["Prozentpunkte (nur im Aufgabentext erklärt, nicht auf den Lernkarten)"],
+    "zweite_lesart": "Wer Zeile 2 nur als Umschreibung von Zeile 1 liest, hält Zeile 3 („Nur 10 % mehr Fußballer“) für den ersten Fehler; dann wäre die Antwort Zeile 3. Dort steht aber die irreführende Folgerung aus dem Rechenfehler in Zeile 2.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Frage verlangt die Änderung in Prozent des alten Werts: (30 − 20) : 20 = 0,5 = 50 %. Die Lernkarten kennen nur Anteil = Anzahl : Gesamtzahl, nicht die Änderung gegenüber einem alten Wert."
+  }
+}

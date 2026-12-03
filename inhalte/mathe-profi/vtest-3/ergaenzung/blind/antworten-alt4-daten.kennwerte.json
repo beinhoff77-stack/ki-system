@@ -1,0 +1,23 @@
+{
+  "VT3-050": {
+    "antwort": 10,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte zeigt nur Mittelwert = Summe : Anzahl. Wie sich der Mittelwert ändert, wenn jede Zahl erst mal 3 und dann minus 4 gerechnet wird, steht in den Lernkarten nicht. Ich habe über die Summe gerechnet: neue Summe 26 · 5 = 130; mit alter Summe S gilt 3S − 20 = 130, also S = 50 und der alte Mittelwert 50 : 5 = 10."
+  },
+  "VT3-052": {
+    "antwort": [3, 3],
+    "unbekannte_woerter": ["Durchschnitt (auf dieser Lernkarte nur Mittelwert erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte sagt Mittelwert = Summe : Anzahl. Es sind 4 Noten; Zeile 3 teilt aber durch 3. Richtig ist 12 : 4 = 3."
+  },
+  "VT3-059": {
+    "antwort": [2, 40],
+    "unbekannte_woerter": ["höchstens (mathematisch: nicht mehr als; in keiner Lernkarte erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der Weg über Summe = Mittelwert · Anzahl steht auf der Rückwärts-Karte. Hier kommen aber fünf Läufe und eine Obergrenze dazu. Richtig: Summe aller fünf 5 · 48 = 240, minus 200 aus den vier Läufen, also höchstens 40 Sekunden. Zeile 2 rechnet 50 − 2 und ist deshalb der erste Fehler."
+  }
+}

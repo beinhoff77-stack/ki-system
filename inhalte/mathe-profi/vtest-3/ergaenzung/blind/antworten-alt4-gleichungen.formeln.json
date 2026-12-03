@@ -1,0 +1,37 @@
+{
+  "VT3-127": {
+    "antwort": 2,
+    "unbekannte_woerter": ["zwei Gleichungen gleichzeitig lösen (nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich habe die beiden Angaben als zwei Gleichungen gelesen (17 = G + 5p und 26 = G + 8p), dann 26 − 17 = 9 = 3p, also p = 3 und G = 2. Die Karten zeigen nur das Umstellen einer einzigen Formel, nicht das Verbinden zweier Angaben."
+  },
+  "VT3-128": {
+    "antwort": [2, 7],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 2 teilt (U − a) : 2 statt (U − 2a) : 2; das Mal 2 vor a wurde vergessen. Probe mit Zahlen: 2 · 8 + 2 · 7 = 30."
+  },
+  "VT3-129": {
+    "antwort": [12, 9],
+    "unbekannte_woerter": ["natürliche Zahl (nur im Aufgabentext erklärt)"],
+    "zweite_lesart": "Liest man bei Rätsel B „verdopple danach“ nur auf die Zahl bezogen (2x + 6), käme für B ebenfalls 12 heraus statt 9.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Bei B muss ich die Reihenfolge in eine Gleichung übersetzen: 2 · (x + 6) = 30. Rückwärts: 30 : 2 = 15, 15 − 6 = 9. Die Karte „Formeln in zwei Schritten umstellen“ zeigt das Rückwärtsrechnen, aber keine Klammern."
+  },
+  "VT3-132": {
+    "antwort": 48,
+    "unbekannte_woerter": ["Grundseite (nicht erklärt)", "Höhe im Dreieck (nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Aus 24 = 8 · h : 2 folgt h = 6; doppelte Höhe 12, Fläche 8 · 12 : 2 = 48. Die Formel steht in der Aufgabe, aber Grundseite und Höhe sind auf den Karten nicht erklärt."
+  },
+  "VT3-133": {
+    "antwort": [1, 8],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 1 nimmt Minus statt Teilen (b = A − a statt b = A : a). Die Karte „Ist die Umstellung richtig?“ zeigt genau so einen Fehler; Probe: 6 · 8 = 48."
+  }
+}

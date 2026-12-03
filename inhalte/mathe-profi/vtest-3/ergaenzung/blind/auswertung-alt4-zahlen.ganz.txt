@@ -1,0 +1,12 @@
+VT3-137: ok  Soll [-3.0, 2.0] Ist [-3.0, 2.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-138: ok  Soll [2.0, -18.0] Ist [2.0, -18.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-142: ok  Soll [-1.0, 3.0] Ist [-1.0, 3.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-143: ok  Soll [3.0, -9.0] Ist [3.0, -9.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-147: ok  Soll A Ist A | unbekannte Wörter ['runden / aufgerundet (Fachwort, auf den Karten nicht erklärt)'] | zweite Lesart Liest man „ohne schriftlich zu rechnen“ so, dass man nur weiß, der Überschlag ist ungefähr, käme D heraus. Die Richtung des Rundens sagt aber, dass das genaue Ergebnis kleiner ist. | einmal gelesen
+VT3-148: ok  Soll [3.0, 825.0] Ist [3.0, 825.0] | unbekannte Wörter [] | zweite Lesart Wer nur nach der richtigen Ziffer der Hunderter fragt, schreibt 8 statt 825. | einmal gelesen
+VT3-149: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Ziffer (Fachwort, auf den Karten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT3-152: ok  Soll -6.0 Ist -6.0 | unbekannte Wörter ['ganze Zahlen (nicht erklärt, nur im Aufgabentext genannt)'] | zweite Lesart - | einmal gelesen
+VT3-153: ok  Soll [3.0, 4.0] Ist [3.0, 4.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-157: ok  Soll 12.0 Ist 12.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-158: ok  Soll [2.0, -7.0] Ist [2.0, -7.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+11 Aufgaben, 4 mit Befund

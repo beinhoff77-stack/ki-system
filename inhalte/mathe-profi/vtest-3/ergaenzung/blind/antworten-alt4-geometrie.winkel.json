@@ -1,0 +1,58 @@
+{
+  "VT3-101": {
+    "antwort": [2, 80],
+    "unbekannte_woerter": ["S (Name des Schnittpunkts; nicht erklärt)", "α, γ, δ (griechische Buchstaben als Winkelnamen; nur β ist erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Schritte. Nachbarwinkel zu β ist α = 180 − 100 = 80. Weil α gegenüber von γ liegt, ist γ = 80. Zeile 2 nennt den Gegenüberwinkel von β, der aber δ ist. Die Karten zeigen den Schritt mit Nachbarwinkel und Gegenwinkel, aber nicht genau diese Kombination."
+  },
+  "VT3-106": {
+    "antwort": 105,
+    "unbekannte_woerter": ["kleinere (gemeint ist der kleinere der beiden Winkel zwischen den Zeigern; nicht erklärt)"],
+    "zweite_lesart": "keine: Dreht sich der Stundenzeiger im oder gegen den Uhrzeigersinn, ergibt sich 105 Grad.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 75 Grad sind 75 : 30 = 2,5 Stundenabstände, also 2:30 Uhr. Der Minutenzeiger steht dann auf 30 Minuten, also 180 Grad. 180 − 75 = 105. Die Karten geben die Abstände an, aber nicht den Rückschluss von 75 Grad auf die Uhrzeit."
+  },
+  "VT3-108": {
+    "antwort": [3, 120],
+    "unbekannte_woerter": ["kleineren Winkel (der kleinere der beiden Winkel; die Karte zeigt nur das Beispiel 4:00 mit 120 Grad)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zeile 2 stimmt: 8 · 30 = 240 Grad. Der kleinere Winkel ist 360 − 240 = 120 Grad, also ist Zeile 3 der erste Fehler. Die Karten sagen aber nicht, wie man den kleineren Winkel bildet, wenn der Winkel über 180 Grad liegt."
+  },
+  "VT3-111": {
+    "antwort": "D",
+    "unbekannte_woerter": ["kleinere (Winkel zwischen den Zeigern; nicht erklärt)"],
+    "zweite_lesart": "Wer das Wort kleinere überliest und den größeren Winkel nimmt, käme bei 10:00 auf 300 Grad und damit auf C. Der Text sagt aber kleinere.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die kleineren Winkel sind 2:00 → 60, 4:00 → 120, 10:00 → 60 (aus 300), 5:00 → 150. Das Maximum ist 150 bei D. Der Begriff kleinerer Winkel bei mehr als 180 Grad ist in den Karten nicht erklärt."
+  },
+  "VT3-113": {
+    "antwort": 40,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte sagt, die Teile einer geteilten Ecke ergeben zusammen 90 Grad. Die Teile sind x, x + 10 und x + 20; dann 3x + 30 = 90, also x = 20 und der dritte Teil 40 Grad. Eine Gleichung kommt in den Karten nicht vor; ich habe 20, 30, 40 als Probe gegen 90 gerechnet."
+  },
+  "VT3-114": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Strahl (Halbgerade; nicht erklärt)"],
+    "zweite_lesart": "keine mögliche Lesart mit anderer Antwort. Nur wer den Rechenschritt in Zeile 3 als ersten Fehler ansieht, käme auf C; C ist aber falsch, weil die Stückzahl in Zeile 2 schon falsch ist.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 2 zählt 1 + 3 als 3 Stücke; das sind 4 Stücke. Option A nennt dafür 22,5 Grad. Die Dezimalzahl 22,5 kommt in den Lernkarten nicht vor, nur in der Antwortoption."
+  },
+  "VT3-118": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Teilwinkel (nicht erklärt)", "mindestens (nicht erklärt)", "höchstens (nicht erklärt)", "Aussage (Begriff erst auf der Karte Winkelaussagen prüfen, die in dieser Stufe noch fehlt)"],
+    "zweite_lesart": "Liest man solche Teilung nur als Teilungen, bei denen alle drei Teile größer als 30 Grad sind, gibt es keine, weil drei Teile über 30 Grad mehr als 90 Grad ergeben. Dann wären alle Aussagen leer wahr und die Frage hätte keine eindeutige Antwort.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Vorbedingung alle drei größer als 30 Grad ist unmöglich, weil die Teile zusammen 90 Grad ergeben. Ich habe deshalb die Aussagen an Beispielen geprüft: 30, 30, 30 (B falsch); 1, 1, 88 (A falsch); 40, 40, 10 (D falsch); bei jeder Teilung ist mindestens ein Teil höchstens 30 Grad (C wahr). Gegenbeispiele sind in den Karten dieser Stufe nicht erklärt."
+  },
+  "VT3-125": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Öffnung (eines Winkels; nicht erklärt)", "gezeichnete Schenkelstücke (Schenkel nur am Rand erwähnt; die Länge der Schenkel ist nicht erklärt)"],
+    "zweite_lesart": "Wer größer auf die Länge der gezeichneten Schenkel bezieht, käme auf B (α größer) oder D (nicht vergleichbar). Das wären andere Antworten.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Dass die Größe eines Winkels nur von der Öffnung abhängt und nicht von der Länge der Schenkel, steht in keiner Lernkarte. Nur Antwort A sagt das. Die Zahlen 60 Grad gegen 40 Grad zeigen allein nur, dass β größer ist."
+  }
+}

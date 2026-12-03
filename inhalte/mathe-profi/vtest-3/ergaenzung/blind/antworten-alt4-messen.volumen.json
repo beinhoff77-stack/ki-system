@@ -1,0 +1,58 @@
+{
+  "VT3-001": {
+    "antwort": 30,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine (wer die 9 dm ohne Umrechnung als 9 cm nimmt, kommt auf 2 700 cm³ und eine andere Kante; das ist ein Rechenfehler, keine Lesart des Textes)",
+    "lesen": "einmal",
+    "unsicher": "schwer: Erst 9 dm = 90 cm umrechnen, dann 90 · 30 · 10 = 27 000 cm³. Die Kante des Würfels ist die Zahl, deren Würfel 27 000 ergibt (30 · 30 · 30). Die Karten zeigen nur die Rückwärts-Formel Höhe = Volumen : Grundfläche, nicht das Ziehen einer Würfelkante aus dem Volumen."
+  },
+  "VT3-004": {
+    "antwort": [3, 120],
+    "unbekannte_woerter": ["Grundfläche (erst auf einer späteren Lernkarte erklärt)", "cm² (Flächeneinheit; nur als dm² in einer Rechnung gezeigt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte sagt Volumen = Schichten mal Grundfläche. Zeile 3 rechnet 24 + 5 statt 24 · 5, also ist sie der erste Fehler. Richtig: 24 · 5 = 120 cm³."
+  },
+  "VT3-008": {
+    "antwort": 240,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Vier Schritte hintereinander. Das Becken hat 60 · 50 · 40 = 120 000 cm³, also 120 l. Halb voll sind das 60 l = 60 000 ml. Dann 60 000 : 250 = 240 Gläser. Jeder Schritt steht in den Karten, aber die Kette aus vier Schritten ist neu."
+  },
+  "VT3-010": {
+    "antwort": [2, 60],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte sagt 1 l = 1 dm³ = 1 000 cm³. Zeile 2 nimmt 100 cm³ an. Richtig: 60 000 : 1 000 = 60 l."
+  },
+  "VT3-015": {
+    "antwort": 5,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Grundfläche 8 · 5 = 40 dm². Bei 3 dm Höhe sind es 120 dm³ = 120 l. Dazu 80 l, also 200 dm³. Dann 200 : 40 = 5 dm. Die einzelnen Schritte stehen in den Karten (Liter, Füllhöhe), das Hineingießen davor ist aber neu."
+  },
+  "VT3-016": {
+    "antwort": [3, 11],
+    "unbekannte_woerter": ["h (Buchstabe für die gesuchte Höhe; nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte sagt Höhe = Volumen : Grundfläche; 308 : 28 = 11. Zeile 3 multipliziert statt zu teilen, also ist sie der erste Fehler."
+  },
+  "VT3-024": {
+    "antwort": [2, 30],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zeile 2 rechnet 4 · 3 · 250 mit gemischten Einheiten. Richtig: 250 cm = 2,5 m, 4 · 3 · 2,5 = 30 m³. Die Umrechnung 1 m = 100 cm steht in der Aufgabe, nicht in den Karten. Die Karte verlangt nur, alle Kanten in dieselbe Einheit umzurechnen."
+  },
+  "VT3-027": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Zufluss (das Hineinfließen von Wasser; nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: 30 cm in 2 Stunden sind 15 cm pro Stunde; 90 cm brauchen also 6 Stunden. Die Karten sagen nichts über gleichmäßiges Steigen; sie kennen nur die Füllhöhe aus Volumen und Grundfläche."
+  }
+}

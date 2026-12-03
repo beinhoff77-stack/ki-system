@@ -1,0 +1,79 @@
+{
+  "VT3-137": {
+    "antwort": [-3, 2],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte „Was bedeutet eine negative Zahl?“ sagt, dass unter null ein Minus vor der Zahl steht. Dass hier die Richtung das Vorzeichen bestimmt, sagt die Aufgabe selbst."
+  },
+  "VT3-138": {
+    "antwort": [2, -18],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte „Was bedeutet eine negative Zahl?“ sagt: Unter null schreibt man ein Minus vor die Zahl. 18 Grad unter null sind −18 °C."
+  },
+  "VT3-142": {
+    "antwort": [-1, 3],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Ich habe die Zahlen von klein nach groß geordnet: −9, −4, −1, 0, 3. Die Karte „Welche Zahl ist kleiner?“ sagt: weiter links ist kleiner."
+  },
+  "VT3-143": {
+    "antwort": [3, -9],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Mehr Minus heißt kleiner; die Karte sagt das ausdrücklich. Zeile 3 vergleicht nur die Zahlen ohne Minus (2 < 9)."
+  },
+  "VT3-147": {
+    "antwort": "A",
+    "unbekannte_woerter": ["runden / aufgerundet (Fachwort, auf den Karten nicht erklärt)"],
+    "zweite_lesart": "Liest man „ohne schriftlich zu rechnen“ so, dass man nur weiß, der Überschlag ist ungefähr, käme D heraus. Die Richtung des Rundens sagt aber, dass das genaue Ergebnis kleiner ist.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Beide Zahlen wurden nach oben gerundet (4 873 zu 5 000, 2 968 zu 3 000). Die echte Summe ist deshalb kleiner als 8 000. Die Karte sagt nur, dass der Überschlag grob ist, nicht in welche Richtung gerundet wurde."
+  },
+  "VT3-148": {
+    "antwort": [3, 825],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer nur nach der richtigen Ziffer der Hunderter fragt, schreibt 8 statt 825.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 3 vergisst den Übertrag 1 aus Zeile 2; richtig ist 4 + 3 + 1 = 8. Ergebnis 825. Die Karte „Schriftlich addieren und subtrahieren“ sagt: den Übertrag mitnehmen."
+  },
+  "VT3-149": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Ziffer (Fachwort, auf den Karten nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich habe rückwärts gerechnet: 602 − 354 = 248, also 2?8 = 248 und die gesuchte Ziffer 4. Die Karte „Schriftlich addieren und subtrahieren“ rechnet nur vorwärts; die Umkehraufgabe steht erst auf einer späteren Karte."
+  },
+  "VT3-152": {
+    "antwort": -6,
+    "unbekannte_woerter": ["ganze Zahlen (nicht erklärt, nur im Aufgabentext genannt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zwei Gleichungen nacheinander: x + 7 = −3 gibt x = −10 (rückwärts 7 Schritte links von −3), dann y − 4 = −10 gibt y = −6. Die Karte „Gleichungen mit Umkehraufgaben lösen“ zeigt nur eine Gleichung."
+  },
+  "VT3-153": {
+    "antwort": [3, 4],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 3 rechnet −2 + 6 falsch als −8; richtig ist 4 (6 Schritte nach rechts von −2). Die Karte „Ganze Zahlen addieren“ zeigt Schritte nach rechts. Probe: 4 − 6 = −2."
+  },
+  "VT3-157": {
+    "antwort": 12,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ich habe die Zwischenstände als Rechenkette gelesen: 6 − 11 − 4 = −9, dann von −9 bis 3 sind 12 Grad. Die Karte „Negative Zahlen im Alltag rechnen“ zeigt Startwert plus Änderungen; die Subtraktion von −9 steht auf der Karte „Ganze Zahlen subtrahieren“."
+  },
+  "VT3-158": {
+    "antwort": [2, -7],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zeile 2 schreibt −12 + 20 = −8. Richtig ist 8 (20 Schritte nach rechts von −12). Die Karte „Negative Zahlen im Alltag rechnen“ sagt: Einzahlen ist plus. Dann 8 − 15 = −7."
+  }
+}

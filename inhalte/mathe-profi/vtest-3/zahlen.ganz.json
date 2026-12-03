@@ -27,11 +27,11 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Roboter geht auf einer geraden Linie.\nErste Festlegung: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Festlegung: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Festlegung, welche bei der zweiten?",
-     "schablone": "Erste Festlegung: □, zweite Festlegung: □",
+     "text": "Ein Roboter geht auf einer geraden Linie.\nErste Regel: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Regel: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
+     "schablone": "Erste Regel: □, zweite Regel: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Bei der ersten Festlegung zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Festlegung zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird festgelegt; zur Gegenrichtung gehört dann das Minus.",
+    "w": "Bei der ersten Regel zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Regel zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird vereinbart; zur Gegenrichtung gehört dann das Minus.",
     "o": {
      "werte": [
       -3,
@@ -58,7 +58,7 @@
      "luecke": 2,
      "antwort": -2,
      "rechnung": "0 − 2",
-     "beschreibung": "die erste Festlegung auch für den zweiten Weg benutzt: nach hinten wäre dort −2",
+     "beschreibung": "die erste Regel auch für den zweiten Weg benutzt: nach hinten wäre dort −2",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -91,11 +91,11 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit.\nZeile 1: Auf dem Konto sind 25 € Guthaben: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\nIn welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
+     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit.\nZeile 1: Auf dem Konto liegen 25 € Geld: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\nIn welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
      "schablone": "Fehler in Zeile □, richtig: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Zeile 2 ist falsch: „unter null“ schreibt man mit Minus, richtig ist −18 °C. Die anderen Zeilen stimmen: Guthaben 25 €, 12 m unter dem Meeresspiegel −12 m, 800 m darüber 800 m.",
+    "w": "Zeile 2 ist falsch: „unter null“ schreibt man mit Minus, richtig ist −18 °C. Die anderen Zeilen stimmen: Geld 25 €, 12 m unter dem Meeresspiegel −12 m, 800 m darüber 800 m.",
     "o": {
      "werte": [
       2,
@@ -146,13 +146,13 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Auf einem Kontoauszug werden Schulden mit Minus geschrieben. Eva hat den Kontostand −35 €, Jan hat den Kontostand 35 €. Welche Aussage stimmt?"
+     "text": "Der Kontostand sagt, wie viel Geld auf dem Konto ist; Schulden schreibt man mit Minus. Eva hat den Kontostand −35 €, Jan hat 35 €. Welche Aussage stimmt?"
     },
     "w": "Das Minus steht hier für Schulden. Eva schuldet 35 €. Jan hat 35 € Guthaben, denn bei ihm steht kein Minus.",
     "a": [
-     "Eva hat 35 € Schulden und Jan 35 € Guthaben, denn das Minus steht für Schulden.",
+     "Eva hat 35 € Schulden und Jan 35 € Geld, denn das Minus steht für Schulden.",
      "Beide haben gleich viel, denn 35 € sind 35 €, mit oder ohne Minus.",
-     "Eva hat 35 € Guthaben und Jan 35 € Schulden, denn das Minus steht für Guthaben auf dem Konto.",
+     "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
      "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug."
     ],
     "o": {
@@ -170,7 +170,7 @@
     },
     {
      "index": 2,
-     "antwort": "Eva hat 35 € Guthaben und Jan 35 € Schulden, denn das Minus steht für Guthaben auf dem Konto.",
+     "antwort": "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
      "beschreibung": "das Minus als Guthaben gelesen, obwohl die Aufgabe es für Schulden festlegt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -208,7 +208,7 @@
     "w": "Beim Taucher wird nichts weggenommen: Das Minus sagt nur, dass er unter der 0 (der Wasseroberfläche) ist. Bei ausgegebenem Geld, einem leichteren Rucksack und abgezogenen Punkten wird dagegen etwas weggenommen.",
     "a": [
      "−2 €, denn ich habe 2 € für ein Eis ausgegeben.",
-     "−2 kg, denn der Rucksack hat beim Auspacken 2 kg abgenommen.",
+     "−2 kg, denn aus dem Rucksack wurden 2 kg herausgenommen.",
      "−2 m, denn ein Taucher ist 2 m unter der Wasseroberfläche.",
      "−2 Punkte, denn mir wurden im Spiel 2 Punkte abgezogen."
     ],
@@ -227,7 +227,7 @@
     },
     {
      "index": 1,
-     "antwort": "−2 kg, denn der Rucksack hat beim Auspacken 2 kg abgenommen.",
+     "antwort": "−2 kg, denn aus dem Rucksack wurden 2 kg herausgenommen.",
      "beschreibung": "ein Rucksack, der leichter wird, hat etwas verloren: das Beispiel passt zu Lenas Satz",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -260,7 +260,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Auf einer Höhenkarte steht 0 m für den Meeresspiegel. Ort A hat die Angabe 120 m, Ort B hat −5 m. Welche Aussage stimmt?"
+     "text": "Bei Höhenangaben steht 0 m für den Meeresspiegel. Ort A hat die Angabe 120 m, Ort B hat −5 m. Welche Aussage stimmt?"
     },
     "w": "0 m ist der Meeresspiegel. 120 m ist 120 m darüber. −5 m ist 5 m darunter, denn unter null schreibt man ein Minus.",
     "a": [
@@ -317,7 +317,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Drei verschiedene ganze Zahlen a, b und c sind alle größer als −4 und kleiner als 0. Außerdem ist a kleiner als b, und c ist kleiner als a. Wie heißen a, b und c?",
+     "text": "Drei verschiedene ganze Zahlen (… −2, −1, 0, 1, …) a, b und c liegen zwischen −4 und 0; −4 und 0 gehören nicht dazu. Es gilt: a ist kleiner als b, und c ist kleiner als a. Wie heißen a, b und c?",
      "schablone": "a = □, b = □, c = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -880,7 +880,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In der Gleichung x + a = −2 steht a für eine ganze Zahl. Die Gleichung hat die Lösung x = 5. Welche Zahl ist a?"
+     "text": "In der Gleichung x + a = −2 steht a für eine ganze Zahl (… −2, −1, 0, 1, …). Die Gleichung hat die Lösung x = 5. Welche Zahl ist a?"
     },
     "w": "Setzt man x = 5 ein, gilt 5 + a = −2. Die Umkehraufgabe von „5 +“ ist „− 5“: a = −2 − 5 = −7. Probe: 5 + (−7) = −2.",
     "o": {
@@ -996,7 +996,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Jan hebt 40 € von seinem Konto ab. Danach zeigt das Konto −15 € (15 € Schulden). Wie viel € waren vorher auf dem Konto?"
+     "text": "Jan hebt 40 € von seinem Konto ab. Danach zeigt das Konto −15 € (15 € Schulden). Wie viel € waren vor dem Abheben auf dem Konto?"
     },
     "w": "Die Gleichung ist x − 40 = −15. Die Umkehraufgabe zu − 40 ist + 40: x = −15 + 40 = 25. Probe: 25 − 40 = −15.",
     "o": {
@@ -1049,7 +1049,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Welche dieser Gleichungen hat die Lösung x = −3?"
+     "text": "Welche dieser Gleichungen hat die Lösung x = −3? Setze −3 für x ein."
     },
     "w": "Probe mit x = −3: (−3) − (−4) = −3 + 4 = 1, das passt zur ersten Gleichung. Bei den anderen ergibt die Probe nicht die rechte Seite: (−3) + (−4) = −7, (−3) − (−4) = 1 statt −7 und (−3) + 4 = 1 statt 7.",
     "a": [
@@ -1109,14 +1109,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Lena löst die Gleichung x − 5 = −9. Sie schreibt: x = −9 − 5 = −14. Welche Aussage stimmt?"
+     "text": "Lena löst x − 5 = −9 so: x = −9 − 5 = −14. Welche Aussage stimmt?"
     },
     "w": "Die Umkehraufgabe zu − 5 ist + 5: x = −9 + 5 = −4. Probe: (−4) − 5 = −9, das stimmt. Lenas Wert −14 ergibt (−14) − 5 = −19.",
     "a": [
-     "Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = −4.",
-     "Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.",
-     "Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = 4.",
-     "Das ist falsch, denn die Lösung darf nicht negativ sein; richtig ist x = 14."
+     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = −4.",
+     "Ja, denn die Probe (−14) − 5 ergibt −9.",
+     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
+     "Nein, denn die Lösung darf nicht negativ sein; richtig ist x = 14."
     ],
     "o": {
      "index": 0
@@ -1126,7 +1126,7 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.",
+     "antwort": "Ja, denn die Probe (−14) − 5 ergibt −9.",
      "beschreibung": "die Probe falsch gerechnet: (−14) − 5 ist −19 und nicht −9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1134,7 +1134,7 @@
     },
     {
      "index": 2,
-     "antwort": "Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = 4.",
+     "antwort": "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
      "beschreibung": "die Probe richtig erkannt, aber −9 + 5 ohne Beachtung des Minus als 4 gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1142,7 +1142,7 @@
     },
     {
      "index": 3,
-     "antwort": "Das ist falsch, denn die Lösung darf nicht negativ sein; richtig ist x = 14.",
+     "antwort": "Nein, denn die Lösung darf nicht negativ sein; richtig ist x = 14.",
      "beschreibung": "behauptet, eine Lösung dürfe nicht negativ sein",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1168,7 +1168,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer, bis abends 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?"
+     "text": "Morgens zeigt das Thermometer −3 °C. Mittags ist es 8 Grad wärmer als morgens. Abends ist es 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?"
     },
     "w": "Mittags: −3 + 8 = 5 °C. Abends: 5 − 9 = −4 °C. Die höchste Temperatur ist 5 °C, die tiefste −4 °C. Der Unterschied ist 5 − (−4) = 5 + 4 = 9 Grad.",
     "o": {

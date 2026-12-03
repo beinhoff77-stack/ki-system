@@ -42,7 +42,7 @@ def opt(t):
 # zwei_schritte
 for K_, G_, p_ in [(20, 4, 2), (50, 8, 3), (31, 5, 2)]:           # Bens Umstellung gleichwertig zu (K − G) : p, die falsche K : p − G nicht
     assert F(K_) / p_ - F(G_) / p_ == F(K_ - G_) / p_ and F(K_) / p_ - G_ != F(K_ - G_) / p_
-X[127] = opt("Ben hat recht")
+X[127] = opt("Beide haben recht")
 # Fehler-Detektiv Umfang: U = 2a + 2b, a = 8, U = 30
 b_ = next(b for b in range(1, 40) if 2 * 8 + 2 * b == 30)
 assert (30 - 8) / 2 == 11 and 2 * 8 + 2 * 11 != 30
@@ -77,7 +77,7 @@ def einh(g, cm): return (g, cm)
 rho = einh(1, -3); V = einh(0, 3)
 assert (rho[0] + V[0], rho[1] + V[1]) == (1, 0)                     # ρ · V: nur g
 assert (rho[0] - V[0], rho[1] - V[1]) == (1, -6)                    # ρ : V: g/cm⁶
-X[135] = opt("Nur wenn man ρ mit V malnimmt")
+X[135] = opt("Es stimmt nicht, denn aus km · km/h wird km²/h")
 # Beet: u = 2 (l + b), l = 6, u = 26
 b2 = next(b for b in range(1, 100) if 2 * (6 + b) == 26)
 X[136] = [b2, 6 * b2]
@@ -141,8 +141,8 @@ anna, tim = -30 + 20, -45 + 40
 X[161] = [anna, tim, tim - anna]
 
 # ======================= zahlen.potenzen_basis =======================
-X[162] = next(n for n in range(1, 40) if 2 ** n > 1000)
-assert 2 ** 9 < 1000
+X[162] = next(n for n in range(1, 40) if 2 ** n > 200)
+assert 2 ** 7 < 200
 X[163] = [3, 6 ** 3]
 assert 36 * 36 != 6 ** 3
 assert 2 ** 8 == 2 * 2 ** 7 == 256 and 128 + 1 != 256
@@ -155,7 +155,7 @@ assert paare_ab == [(2, 4)]
 X[167] = list(paare_ab[0])
 X[168] = [4, 3 ** 4 - 4 ** 3]
 assert 3 ** 4 != 4 ** 3
-X[169] = opt("In Variante A hören es mehr Personen, denn 3⁴ = 81")
+X[169] = opt("In Fall A hören es mehr Personen, denn 3⁴ = 81")
 paare = {"5 und 1": (5, 1), "4 und 3": (4, 3), "2 und 1": (2, 1), "7 und 1": (7, 1)}
 neg = [t for t, (p, q) in paare.items() if not (p ** q > q ** p)]
 assert neg == ["4 und 3"] and 3 ** 2 > 2 ** 3
@@ -167,7 +167,7 @@ assert (-5) ** 2 == 25 and -(5 ** 2) == -25
 X[173] = [2, -(5 ** 2)]
 assert (-3) ** 4 > 0 > (-3) ** 5
 X[174] = opt("(−3)⁴ ist positiv, (−3)⁵ ist negativ")
-X[175] = (-2) ** 6 - (-(2 ** 6))
+X[175] = (-3) ** 4 - (-(3 ** 4))
 assert not [x for x in range(-200, 200) if x ** 2 == -9]
 X[176] = opt("Es gibt keine solche Zahl")
 

@@ -27,14 +27,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Für Taxifahrten gilt K = G + p · s: K sind die Gesamtkosten in €, G die Grundgebühr in €, p der Preis für 1 km in € und s die Strecke in km. Ben stellt die Formel nach s um und schreibt s = K : p − G : p. Welche Aussage stimmt?"
+     "text": "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr in €, p Preis für 1 km in €, s Strecke in km). Ben stellt nach s um und schreibt s = K : p − G : p. Lea schreibt s = (K − G) : p. Welche Aussage stimmt?"
     },
-    "w": "Richtig ist s = (K − G) : p. Teilt man K − G durch p, teilt man beide Teile: (K − G) : p = K : p − G : p. Probe mit K = 20, G = 4, p = 2: (20 − 4) : 2 = 8 und 20 : 2 − 4 : 2 = 10 − 2 = 8. Falsch wäre s = K : p − G; das ergäbe 20 : 2 − 4 = 6.",
+    "w": "Beide Formeln sind gleichwertig. (K − G) : p heißt, K und G einzeln durch p zu teilen: K : p − G : p. Probe mit K = 20, G = 4, p = 2: (20 − 4) : 2 = 8 und 20 : 2 − 4 : 2 = 10 − 2 = 8. Falsch wäre s = K : p − G; das ergäbe 20 : 2 − 4 = 6.",
     "a": [
-     "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden, nur K.",
-     "Ben hat sich geirrt, denn beim Umstellen darf die Größe p nur einmal in der Formel vorkommen.",
-     "Ben hat sich geirrt, denn mit K = 20, G = 4 und p = 2 ergibt seine Formel 6 km, die richtige Umstellung aber 8 km.",
-     "Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und abzuziehen."
+     "Nur Lea hat recht, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.",
+     "Nur Ben hat recht, denn bei Lea wird G gar nicht durch p geteilt.",
+     "Keiner hat recht, denn mit K = 20, G = 4 und p = 2 kommt bei Ben 6 und bei Lea 8 heraus.",
+     "Beide haben recht, denn (K − G) : p teilt K und G beide durch p."
     ],
     "o": {
      "index": 3
@@ -45,29 +45,28 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden, nur K.",
+     "antwort": "Nur Lea hat recht, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.",
      "beschreibung": "das bekannte Fehlbild s = K : p − G wiedererkannt, aber nicht gesehen, dass bei Ben auch G durch p geteilt wird",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Ben hat sich geirrt, denn beim Umstellen darf die Größe p nur einmal in der Formel vorkommen.",
-     "beschreibung": "eine erfundene Regel, nach der p nur einmal vorkommen darf",
+     "antwort": "Nur Ben hat recht, denn bei Lea wird G gar nicht durch p geteilt.",
+     "beschreibung": "nicht gesehen, dass die Klammer (K − G) beide Größen durch p teilt",
      "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "rechnung": "20 : 2 − 4 : 2"
+     "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Ben hat sich geirrt, denn mit K = 20, G = 4 und p = 2 ergibt seine Formel 6 km, die richtige Umstellung aber 8 km.",
-     "beschreibung": "die Probe falsch gerechnet: 20 : 2 − 4 = 6 (G nicht durch p geteilt), bei Ben ist es 20 : 2 − 4 : 2 = 8",
+     "antwort": "Keiner hat recht, denn mit K = 20, G = 4 und p = 2 kommt bei Ben 6 und bei Lea 8 heraus.",
+     "beschreibung": "Bens Formel falsch ausgerechnet: nur K durch p geteilt, G nicht",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "rechnung": "20 : 2 − 4"
     }
    ],
-   "idee": "aequivalenz|Bens Umstellung K : p − G : p ist gleichwertig zu (K − G) : p"
+   "idee": "aequivalenz|Bens Umstellung K : p − G : p ist gleichwertig zu Leas (K − G) : p"
   },
   {
    "kennung": "VT3-128",
@@ -150,7 +149,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zwei Zahlenrätsel mit natürlichen Zahlen.\nRätsel A: Verdopple eine Zahl und addiere dann 6. Das Ergebnis ist 30.\nRätsel B: Addiere zu einer Zahl zuerst 6 und verdopple dann. Das Ergebnis ist 30.\nWie heißt die gesuchte Zahl bei A, wie bei B?",
+     "text": "Zwei Zahlenrätsel, gesucht ist jeweils eine natürliche Zahl (0, 1, 2, 3, …).\nRätsel A: Verdopple die Zahl, addiere danach 6. Ergebnis: 30.\nRätsel B: Addiere zur Zahl zuerst 6, verdopple danach. Ergebnis: 30.\nWie heißt die gesuchte Zahl bei A, wie bei B?",
      "schablone": "Rätsel A: □, Rätsel B: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -279,9 +278,9 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Fotoladen berechnet K = G + 0,2 · n (K Kosten in €, G Grundgebühr in €, n Zahl der Abzüge zu je 0,20 €). Normal ist G = 3 €, mit Gutschein G = 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?"
+     "text": "Ein Fotoladen rechnet K = G + 0,2 · n (K Kosten in €, G Grundgebühr in €, n Zahl der Bilder zu je 0,20 €). Normal ist G = 3 €, mit Gutschein G = 1 €. Wie viele Bilder mehr bekommt man mit Gutschein für 12 €?"
     },
-    "w": "Ohne Gutschein: K = 3 + 0,2 · n, also 12 = 3 + 0,2 · n und n = (12 − 3) : 0,2 = 45. Mit Gutschein: n = (12 − 1) : 0,2 = 55. Es sind 55 − 45 = 10 Abzüge mehr. Die gesparten 2 € sind 2 : 0,2 = 10 Abzüge.",
+    "w": "Ohne Gutschein: K = 3 + 0,2 · n, also 12 = 3 + 0,2 · n und n = (12 − 3) : 0,2 = 45. Mit Gutschein: n = (12 − 1) : 0,2 = 55. Es sind 55 − 45 = 10 Bilder mehr. Die gesparten 2 € sind 2 : 0,2 = 10 Bilder.",
     "o": {
      "wert": 10
     }
@@ -292,26 +291,26 @@
     {
      "antwort": 2,
      "rechnung": "3 − 1",
-     "beschreibung": "den Unterschied der Grundgebühren in € als Zahl der Abzüge genommen, ohne durch 0,2 zu teilen",
+     "beschreibung": "den Unterschied der Grundgebühren in € als Zahl der Bilder genommen, ohne durch 0,2 zu teilen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 55,
      "rechnung": "(12 − 1) : 0,2",
-     "beschreibung": "nur die Abzüge mit Gutschein berechnet und nicht den Unterschied zu den Abzügen ohne Gutschein",
+     "beschreibung": "nur die Bilder mit Gutschein berechnet und nicht den Unterschied zu den Bildern ohne Gutschein",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 45,
      "rechnung": "(12 − 3) : 0,2",
-     "beschreibung": "nur die Abzüge ohne Gutschein berechnet",
+     "beschreibung": "nur die Bilder ohne Gutschein berechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|Gebühr sinkt, Zahl der Abzüge ändert sich um Ersparnis durch Preis"
+   "idee": "was_waere_wenn|Gebühr sinkt, Zahl der Bilder ändert sich um Ersparnis durch Preis"
   },
   {
    "kennung": "VT3-132",
@@ -331,7 +330,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Lieferwagen fährt 60 km hin mit 30 km/h und denselben Weg zurück mit 20 km/h. Wie groß ist seine Durchschnittsgeschwindigkeit für Hin- und Rückweg zusammen (ganze Strecke geteilt durch ganze Zeit)?"
+     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Lieferwagen fährt 60 km hin mit 30 km/h und zurück mit 20 km/h. Wie groß ist die Durchschnittsgeschwindigkeit der ganzen Fahrt (ganze Strecke : ganze Zeit)?"
     },
     "w": "Die Zeiten folgen aus t = s : v: Hin 60 : 30 = 2 h, zurück 60 : 20 = 3 h. Ganze Strecke 60 + 60 = 120 km, ganze Zeit 2 + 3 = 5 h. Damit v = 120 : 5 = 24 km/h. Der Mittelwert 25 km/h stimmt nicht, denn der Lieferwagen ist bei 20 km/h länger unterwegs.",
     "o": {
@@ -385,7 +384,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Wanderin geht 3 000 m weit mit der Geschwindigkeit 6 km/h. Ein Kind berechnet die Gehzeit t.\nZeile 1: Gegeben: s = 3 000 m, v = 6 km/h. Gesucht: t.\nZeile 2: Umgestellt gilt t = s : v.\nZeile 3: Einsetzen: t = 3 000 : 6 = 500.\nZeile 4: Es sind also 500 Stunden.\nIn welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?",
+     "text": "Eine Wanderin geht 3 000 m weit mit der Geschwindigkeit 6 km/h. Ein Kind berechnet die Gehzeit t. Zeile 1 schreibt nur die Angaben ab.\nZeile 1: Gegeben: s = 3 000 m, v = 6 km/h. Gesucht: t.\nZeile 2: Umgestellt gilt t = s : v.\nZeile 3: Einsetzen: t = 3 000 : 6 = 500.\nZeile 4: Es sind also 500 Stunden.\nIn welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Minuten",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -501,14 +500,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Für die Dichte eines Körpers gilt ρ = m : V: ρ ist die Dichte in g/cm³, m die Masse in g und V das Volumen in cm³. Ein Kind will die Masse m berechnen und schreibt m = ρ : V. Woran erkennt man schon an den Einheiten, dass das nicht stimmen kann?"
+     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Einheiten rechnet man mit wie Zahlen: km : km/h = h. Ein Kind will die Zeit t berechnen und schreibt t = s · v. Woran erkennt man an den Einheiten, dass das nicht stimmt?"
     },
-    "w": "Die Dichte hat die Einheit g/cm³. Teilt man sie noch durch cm³, entsteht g/cm⁶, keine Masse. Malnehmen mit V in cm³ ergibt g/cm³ · cm³ = g. Richtig ist m = ρ · V. Beispiel: ρ = 2 g/cm³ und V = 5 cm³ geben m = 10 g.",
+    "w": "Einheiten rechnet man mit: km · km/h = km · km : h = km²/h. Eine Zeit hat die Einheit h, also stimmt t = s · v nicht. Richtig ist t = s : v, denn km : km/h = h. Beispiel: 60 km : 30 km/h = 2 h.",
     "a": [
-     "Die Einheit g kommt in ρ : V nicht vor, deshalb kann nur eine Zahl ohne Einheit herauskommen.",
-     "Eine Masse ergibt sich nur aus Größen mit gleicher Einheit, und ρ und V haben verschiedene Einheiten.",
-     "Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.",
-     "Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig."
+     "Es stimmt nicht, denn die Einheit h kommt in s · v gar nicht vor.",
+     "Es stimmt nicht, denn aus km · km/h wird km/h, und das ist keine Zeit.",
+     "Man erkennt es nicht, denn aus Geteilt wird beim Umstellen immer Mal.",
+     "Es stimmt nicht, denn aus km · km/h wird km²/h, und das ist keine Einheit einer Zeit."
     ],
     "o": {
      "index": 3
@@ -518,22 +517,22 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Einheit g kommt in ρ : V nicht vor, deshalb kann nur eine Zahl ohne Einheit herauskommen.",
-     "beschreibung": "übersehen, dass g in der Einheit g/cm³ der Dichte steckt",
+     "antwort": "Es stimmt nicht, denn die Einheit h kommt in s · v gar nicht vor.",
+     "beschreibung": "übersehen, dass h in km/h im Nenner steht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Eine Masse ergibt sich nur aus Größen mit gleicher Einheit, und ρ und V haben verschiedene Einheiten.",
-     "beschreibung": "eine erfundene Regel, nach der man nur Größen mit gleicher Einheit verbinden darf",
+     "antwort": "Es stimmt nicht, denn aus km · km/h wird km/h, und das ist keine Zeit.",
+     "beschreibung": "ein km als weggekürzt angesehen, obwohl beim Malnehmen nichts wegfällt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.",
-     "beschreibung": "die Einheit der gesuchten Größe mit der Einheit aus der Ausgangsformel verwechselt",
+     "antwort": "Man erkennt es nicht, denn aus Geteilt wird beim Umstellen immer Mal.",
+     "beschreibung": "geglaubt, beim Umstellen werde jedes Geteilt zu Mal, ohne die Einheit zu prüfen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }

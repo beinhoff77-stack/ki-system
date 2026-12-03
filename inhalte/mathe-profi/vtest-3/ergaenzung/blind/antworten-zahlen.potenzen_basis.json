@@ -1,0 +1,17 @@
+{
+  "VT3-162": {"antwort": 10, "unbekannte_woerter": [], "zweite_lesart": "keine (auch bei 'mindestens 1 000' ist n = 10)", "lesen": "einmal", "unsicher": "Die Karten zeigen nur bis 2⁵. 2⁹ = 512 und 2¹⁰ = 1024 habe ich im Kopf gerechnet, das steht nicht in den Karten."},
+  "VT3-163": {"antwort": [3, 216], "unbekannte_woerter": ["Schablone"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "keine. 36 · 6 = 216."},
+  "VT3-164": {"antwort": "B", "unbekannte_woerter": [], "zweite_lesart": "C ergibt sich nur, wenn man den Exponenten als Faktor nimmt (128 · 8 = 1 024). Das ist die Falle.", "lesen": "einmal", "unsicher": "keine. Die Karte zeigt: einmal mehr mit 2 malnehmen."},
+  "VT3-165": {"antwort": 625, "unbekannte_woerter": ["Zahlenschloss"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "Ich weiß nicht sicher, ob die Ziffern 0 bis 4 oder 1 bis 5 sind. Die Anzahl ändert sich aber nicht: 5 · 5 · 5 · 5 = 625."},
+  "VT3-166": {"antwort": 3, "unbekannte_woerter": [], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "Die Karten zeigen diese Aufgabe nicht. Ich habe 1⁴ = 1, 2⁴ = 16 und 3⁴ = 81 im Kopf geprüft."},
+  "VT3-167": {"antwort": [2, 4], "unbekannte_woerter": ["Schablone"], "zweite_lesart": "Das Beispiel (2 und 3) könnte man für die Lösung halten. 2³ = 8 und 3² = 9 sind aber nicht gleich.", "lesen": "zweimal", "unsicher": "Ich habe alle Paare aus 1 bis 5 geprüft. Nur 2⁴ = 16 und 4² = 16 passen."},
+  "VT3-168": {"antwort": [4, 17], "unbekannte_woerter": ["Schablone"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "keine. 81 − 64 = 17."},
+  "VT3-169": {"antwort": "C", "unbekannte_woerter": ["Variante"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "keine"},
+  "VT3-170": {"antwort": "B", "unbekannte_woerter": [], "zweite_lesart": "Haben beide Potenzen denselben Exponenten, stimmt Lenas Satz immer, und dann wäre keine Option falsch.", "lesen": "zweimal", "unsicher": "Ich musste prüfen, welche Zahl die Basis ist. Bei 4 und 3 gilt 4³ = 64 gegen 3⁴ = 81."},
+  "VT3-171": {"antwort": "C", "unbekannte_woerter": ["Pilzkultur"], "zweite_lesart": "Ist 'zu Beginn' schon Tag 1, wären es nur 3 Verdreifachungen (3³). Diese Potenz steht aber nicht in den Optionen.", "lesen": "zweimal", "unsicher": "Ich habe angenommen, dass nach 4 Tagen 4 Verdreifachungen passiert sind."},
+  "VT3-172": {"antwort": -1, "unbekannte_woerter": [], "zweite_lesart": "Ohne die Klammern zu beachten (also −1⁹⁹ − 1¹⁰⁰ − 1¹⁰¹) käme −3 heraus.", "lesen": "einmal", "unsicher": "keine. Ungerader Exponent gibt −1, gerader gibt +1: −1 + 1 − 1 = −1."},
+  "VT3-173": {"antwort": [2, -25], "unbekannte_woerter": ["Schablone"], "zweite_lesart": "Übersieht man die Klammer, wirkt Zeile 2 richtig. Genau das ist der Fehler.", "lesen": "einmal", "unsicher": "keine. −5² = −(5 · 5) = −25."},
+  "VT3-174": {"antwort": "B", "unbekannte_woerter": [], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "keine"},
+  "VT3-175": {"antwort": 128, "unbekannte_woerter": [], "zweite_lesart": "Übersieht man die Klammer, ist (−2)⁶ = −2⁶ und der Unterschied 0.", "lesen": "zweimal", "unsicher": "(−2)⁶ = 64 und −2⁶ = −64. Ich habe das Muster der Karte zu −3² übertragen."},
+  "VT3-176": {"antwort": "C", "unbekannte_woerter": ["ganze Zahl (nicht erklärt)"], "zweite_lesart": "Lässt man die Klammer um −3 weg (Option A), scheint −9 herauszukommen. Das ist der Irrtum.", "lesen": "zweimal", "unsicher": "Dass ein Quadrat nie negativ ist, steht nicht als Regel in den Karten. Ich habe es aus 'gerader Exponent positiv' abgeleitet."}
+}

@@ -1,0 +1,16 @@
+VT3-162: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-163: ok  Soll [3.0, 216.0] Ist [3.0, 216.0] | unbekannte Wörter ['Schablone'] | zweite Lesart - | einmal gelesen
+VT3-164: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart C ergibt sich nur, wenn man den Exponenten als Faktor nimmt (128 · 8 = 1 024). Das ist die Falle. | einmal gelesen
+VT3-165: ok  Soll 625.0 Ist 625.0 | unbekannte Wörter ['Zahlenschloss'] | zweite Lesart - | einmal gelesen
+VT3-166: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-167: ok  Soll [2.0, 4.0] Ist [2.0, 4.0] | unbekannte Wörter ['Schablone'] | zweite Lesart Das Beispiel (2 und 3) könnte man für die Lösung halten. 2³ = 8 und 3² = 9 sind aber nicht gleich. | ZWEIMAL GELESEN (kürzen)
+VT3-168: ok  Soll [4.0, 17.0] Ist [4.0, 17.0] | unbekannte Wörter ['Schablone'] | zweite Lesart - | einmal gelesen
+VT3-169: ok  Soll C Ist C | unbekannte Wörter ['Variante'] | zweite Lesart - | einmal gelesen
+VT3-170: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Haben beide Potenzen denselben Exponenten, stimmt Lenas Satz immer, und dann wäre keine Option falsch. | ZWEIMAL GELESEN (kürzen)
+VT3-171: ok  Soll C Ist C | unbekannte Wörter ['Pilzkultur'] | zweite Lesart Ist 'zu Beginn' schon Tag 1, wären es nur 3 Verdreifachungen (3³). Diese Potenz steht aber nicht in den Optionen. | ZWEIMAL GELESEN (kürzen)
+VT3-172: ok  Soll -1.0 Ist -1.0 | unbekannte Wörter [] | zweite Lesart Ohne die Klammern zu beachten (also −1⁹⁹ − 1¹⁰⁰ − 1¹⁰¹) käme −3 heraus. | einmal gelesen
+VT3-173: ok  Soll [2.0, -25.0] Ist [2.0, -25.0] | unbekannte Wörter ['Schablone'] | zweite Lesart Übersieht man die Klammer, wirkt Zeile 2 richtig. Genau das ist der Fehler. | einmal gelesen
+VT3-174: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-175: ok  Soll 128.0 Ist 128.0 | unbekannte Wörter [] | zweite Lesart Übersieht man die Klammer, ist (−2)⁶ = −2⁶ und der Unterschied 0. | ZWEIMAL GELESEN (kürzen)
+VT3-176: ok  Soll C Ist C | unbekannte Wörter ['ganze Zahl (nicht erklärt)'] | zweite Lesart Lässt man die Klammer um −3 weg (Option A), scheint −9 herauszukommen. Das ist der Irrtum. | ZWEIMAL GELESEN (kürzen)
+15 Aufgaben, 12 mit Befund

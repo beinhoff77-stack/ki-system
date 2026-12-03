@@ -1,0 +1,11 @@
+VT3-127: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Liest man 'K : p − G : p' als 'K : p − G' (das zweite Teilen fehlt), kommt 6 km heraus, also Option C. | ZWEIMAL GELESEN (kürzen)
+VT3-128: ok  Soll [2.0, 7.0] Ist [2.0, 7.0] | unbekannte Wörter ['Schablone'] | zweite Lesart - | einmal gelesen
+VT3-129: ok  Soll [12.0, 9.0] Ist [12.0, 9.0] | unbekannte Wörter ['natürliche Zahlen', 'Schablone'] | zweite Lesart Wird das 'dann' in Rätsel B überlesen, hätte B die Gleichung 2 · x + 6 = 30 und damit die Lösung 12. | einmal gelesen
+VT3-130: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-131: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter ['Abzug (Foto-Abzug, nicht erklärt)'] | zweite Lesart Wird nach der Gesamtzahl statt nach dem Unterschied gefragt, wären es 55 Abzüge mit Gutschein. | ZWEIMAL GELESEN (kürzen)
+VT3-132: ok  Soll 24.0 Ist 24.0 | unbekannte Wörter [] | zweite Lesart Als einfacher Mittelwert gelesen: (30 + 20) : 2 = 25 km/h. Die Aufgabe verlangt aber Strecke geteilt durch Zeit, das ist 24. | ZWEIMAL GELESEN (kürzen)
+VT3-133: ok  Soll [3.0, 30.0] Ist [3.0, 30.0] | unbekannte Wörter ['Schablone'] | zweite Lesart Zeile 1 kann man als Fehler sehen, weil m und km/h gemischt sind. Dann wäre die Antwort Zeile 1. | einmal gelesen
+VT3-134: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-135: ok  Soll D Ist D | unbekannte Wörter ['Dichte', 'ρ (rho)'] | zweite Lesart C wirkt auf den ersten Blick plausibel, wenn man 'Einheit bleibt' so versteht, dass m die Einheit g/cm³ behält. ρ : V hat aber die Einheit g/cm⁶. | ZWEIMAL GELESEN (kürzen)
+VT3-136: ok  Soll [7.0, 42.0] Ist [7.0, 42.0] | unbekannte Wörter ['Schablone'] | zweite Lesart Wird 'lang' als Breite gelesen, ist die Breite 6 m und die Länge 7 m. Die Fläche bleibt 42 m². | einmal gelesen
+10 Aufgaben, 8 mit Befund

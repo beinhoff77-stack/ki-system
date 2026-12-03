@@ -27,35 +27,35 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Eine Potenz 2ⁿ hat die Basis 2 und den Exponenten n. n ist eine der Zahlen 1, 2, 3, … . Welches ist das kleinste n, für das der Wert von 2ⁿ größer als 1 000 ist?"
+     "text": "Eine Potenz 2ⁿ hat die Basis 2 und den Exponenten n. n ist eine der Zahlen 1, 2, 3, … . Welches ist das kleinste n, für das der Wert von 2ⁿ größer als 200 ist?"
     },
-    "w": "Man verdoppelt Schritt für Schritt: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1 024. Das ist 2¹ bis 2¹⁰. 2⁹ = 512 ist noch kleiner als 1 000, 2¹⁰ = 1 024 ist größer. Also darf n höchstens bis 10 hinunter: n = 10.",
+    "w": "Man verdoppelt Schritt für Schritt: 2, 4, 8, 16, 32, 64, 128, 256. Das ist 2¹ bis 2⁸. 2⁷ = 128 ist noch kleiner als 200, 2⁸ = 256 ist größer. Also ist n = 8.",
     "o": {
-     "wert": 10
+     "wert": 8
     }
    },
    "ersetzt_test": true,
    "regel": "rr.potenz",
-   "loesung_rechnung": "9 + 1",
+   "loesung_rechnung": "7 + 1",
    "fehlbilder": [
     {
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "2⁷ = 128 gehalten für „groß genug“; es ist noch kleiner als 200",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 100,
+     "rechnung": "200 : 2",
+     "beschreibung": "200 durch die Basis 2 geteilt statt die Potenzen auszurechnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
      "antwort": 9,
-     "rechnung": "9",
-     "beschreibung": "2⁹ = 512 gehalten für „groß genug“; es ist noch kleiner als 1 000",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 500,
-     "rechnung": "1 000 : 2",
-     "beschreibung": "1 000 durch die Basis 2 geteilt statt die Potenzen auszurechnen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 11,
-     "rechnung": "10 + 1",
-     "beschreibung": "eine Stufe zu weit gezählt, obwohl 2¹⁰ = 1 024 schon größer als 1 000 ist",
+     "rechnung": "8 + 1",
+     "beschreibung": "eine Stufe zu weit gezählt, obwohl 2⁸ = 256 schon größer als 200 ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -203,7 +203,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Zahlenschloss hat 4 Räder. Auf jedem Rad kann man unabhängig von den anderen eine von 5 Ziffern einstellen. Wie viele verschiedene Einstellungen gibt es?"
+     "text": "Ein Zahlenschloss hat 4 Räder mit je 5 Ziffern. Jedes Rad wird unabhängig von den anderen auf eine Ziffer gestellt. Wie viele verschiedene Einstellungen gibt es?"
     },
     "w": "Das erste Rad hat 5 Möglichkeiten. Zu jeder gehören 5 Möglichkeiten für das zweite Rad, also 5 · 5 = 25. Mit dem dritten Rad 25 · 5 = 125, mit dem vierten 125 · 5 = 625. Das ist 5⁴ = 625.",
     "o": {
@@ -255,7 +255,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Potenz hat den Exponenten 4 und den Wert 81. Ihre Basis ist eine der Zahlen 1, 2, 3, … . Wie heißt die Basis?"
+     "text": "Eine Potenz hat den Exponenten 4 und den Wert 81. Ihre Basis ist eine der Zahlen 1, 2, 3, … . Probiere nacheinander 1, 2, 3 aus. Wie heißt die Basis?"
     },
     "w": "Gesucht ist die Zahl, die viermal malgenommen 81 ergibt: 3 · 3 = 9, 9 · 3 = 27, 27 · 3 = 81. Das sind vier Faktoren 3, also 3⁴ = 81. Die Basis ist 3.",
     "o": {
@@ -300,7 +300,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Zwei verschiedene Zahlen a und b aus 1, 2, 3, 4, 5 sollen so gewählt werden: a ist kleiner als b, und „a hoch b“ und „b hoch a“ haben denselben Wert (Beispiel a = 2, b = 3: 2³ und 3²). Wie heißen a und b?",
+     "text": "Zwei verschiedene Zahlen a und b aus 1, 2, 3, 4, 5 haben a < b. „a hoch b“ (Basis a, Exponent b) und „b hoch a“ (Basis b, Exponent a) haben denselben Wert. Wie heißen a und b?",
      "schablone": "a = □, b = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -427,13 +427,13 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine Nachricht wird in Stufen weitergegeben.\nVariante A: 4 Stufen, jeder gibt sie an 3 neue Personen weiter. Auf der letzten Stufe hören sie 3⁴ Personen.\nVariante B: 3 Stufen, jeder gibt sie an 4 neue Personen weiter. Auf der letzten Stufe hören sie 4³ Personen.\nWelche Aussage stimmt?"
+     "text": "Eine Nachricht wird in Stufen weitergegeben.\nFall A: 4 Stufen, jeder gibt sie an 3 neue Personen weiter. Auf der letzten Stufe hören sie 3⁴ Personen.\nFall B: 3 Stufen, jeder gibt sie an 4 neue Personen weiter. Auf der letzten Stufe hören sie 4³ Personen.\nWelche Aussage stimmt?"
     },
-    "w": "3⁴ = 3 · 3 · 3 · 3 = 81 und 4³ = 4 · 4 · 4 = 64. In Variante A hören es 81 Personen, in Variante B 64. Zum Vergleichen rechnet man beide Potenzen aus.",
+    "w": "3⁴ = 3 · 3 · 3 · 3 = 81 und 4³ = 4 · 4 · 4 = 64. In Fall A hören es 81 Personen, in Variante B 64. Zum Vergleichen rechnet man beide Potenzen aus.",
     "a": [
-     "In beiden Varianten hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
-     "In Variante B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
-     "In Variante A hören es mehr Personen, denn 3⁴ = 81 ist größer als 4³ = 64.",
+     "In beiden Fällen hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
+     "In Fall B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
+     "In Fall A hören es mehr Personen, denn 3⁴ = 81 ist größer als 4³ = 64.",
      "Man kann das nicht vergleichen, denn die Stufen und die Personenzahlen sind verschieden."
     ],
     "o": {
@@ -444,14 +444,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "In beiden Varianten hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
+     "antwort": "In beiden Fällen hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
      "beschreibung": "dieselben Zahlen für denselben Wert gehalten: 81 und 64 sind verschieden",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "In Variante B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
+     "antwort": "In Fall B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
      "beschreibung": "nur die Basen verglichen, ohne die Werte auszurechnen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -484,7 +484,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Lena sagt: „Nimmt man zwei Zahlen und bildet damit zwei Potenzen, so ist die Potenz mit der größeren Basis die größere.“ Beispiel mit den Zahlen 3 und 2: 3² = 9 ist größer als 2³ = 8. Für welches Zahlenpaar stimmt Lenas Satz nicht?"
+     "text": "Lena sagt: „Bildet man aus zwei Zahlen zwei Potenzen, indem man die Zahlen als Basis und Exponent vertauscht, so ist die Potenz mit der größeren Basis die größere.“ Beispiel 3 und 2: 3² = 9 ist größer als 2³ = 8. Für welches Zahlenpaar stimmt der Satz nicht?"
     },
     "w": "Bei 4 und 3 sind die Potenzen 4³ = 64 und 3⁴ = 81. Die Potenz mit der größeren Basis 4 ist kleiner. Bei den anderen Paaren ist die Potenz mit der größeren Basis wirklich größer: 5 > 1, 2 > 1, 7 > 1.",
     "a": [
@@ -541,7 +541,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine Pilzkultur verdreifacht sich jeden Tag. Zu Beginn ist es 1 Einheit. Welche Potenz gibt die Menge nach 4 Tagen an?"
+     "text": "Ein Moosfleck wird jeden Tag 3-mal so groß. Heute (Tag 0) sind es 1 Einheit. Welche Potenz gibt die Menge nach 4 Tagen an?"
     },
     "w": "Jeden Tag wird mit 3 malgenommen, 4-mal: 3 · 3 · 3 · 3 = 3⁴ = 81. Die Basis 3 ist der Faktor, der Exponent 4 zählt die Tage.",
     "a": [
@@ -774,27 +774,27 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Um wie viel ist (−2)⁶ größer als −2⁶?"
+     "text": "Beachte: −3⁴ heißt −(3⁴). Um wie viel ist (−3)⁴ größer als −3⁴?"
     },
-    "w": "(−2)⁶ = 64, denn die Basis ist −2 und der Exponent 6 ist gerade. −2⁶ = −(2 · 2 · 2 · 2 · 2 · 2) = −64, denn das Minus gehört nicht zur Basis. Unterschied: 64 − (−64) = 128.",
+    "w": "(−3)⁴ = 81, denn die Basis ist −3 und der Exponent 4 ist gerade. −3⁴ = −(3 · 3 · 3 · 3) = −81, denn das Minus gehört nicht zur Basis. Unterschied: 81 − (−81) = 162.",
     "o": {
-     "wert": 128
+     "wert": 162
     }
    },
    "regel": "rr.vorzeichen",
-   "loesung_rechnung": "64 − (0 − 64)",
+   "loesung_rechnung": "81 − (0 − 81)",
    "fehlbilder": [
     {
      "antwort": 0,
-     "rechnung": "64 − 64",
-     "beschreibung": "beide Terme für 64 gehalten",
+     "rechnung": "81 − 81",
+     "beschreibung": "beide Terme für 81 gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 64,
-     "rechnung": "64 − 0",
-     "beschreibung": "−2⁶ nicht als −64, sondern als 0 gelesen",
+     "antwort": 81,
+     "rechnung": "81 − 0",
+     "beschreibung": "−3⁴ nicht als −81, sondern als 0 gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -819,7 +819,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Gibt es eine ganze Zahl x mit x² = −9? Welche Aussage stimmt?"
+     "text": "Gibt es eine ganze Zahl x (… −2, −1, 0, 1, …) mit x² = −9? Dabei ist x² = x · x. Welche Aussage stimmt?"
     },
     "w": "Eine ganze Zahl hoch 2 ist 0 oder positiv: Für x = 3 ist 3² = 9, für x = −3 ist (−3)² = (−3) · (−3) = 9. Auch bei x = 0 ist 0² = 0. Eine Lösung von x² = −9 gibt es nicht.",
     "a": [

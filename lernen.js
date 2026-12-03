@@ -1862,22 +1862,34 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const lsOk = Array.isArray(ls?.lerntage); const rkOk = !!rk && Array.isArray(rk.kontinente);
   const kartenOk = lsOk && Array.isArray(ls.einheiten); // Landedaten je Etappe (sonst: unbekannt, nie „keine Landung“)
   // KIND-S1: schule_lernstand.tage (je Ortstag) – nur nutzen, wenn der Server es liefert und es lesbar ist
-  const TAGE = Array.isArray(ls?.tage) && ls.tage.length && ls.tage.every((x) => x && typeof x.datum === 'string') ? new Map(ls.tage.map((x) => [String(x.datum).slice(0, 10), x])) : null;
+  // Gegenprüfung 1400: Altserver-Rückfall NUR, wenn das Feld tage ganz fehlt. Ist es geliefert (auch leer oder lückenhaft), gilt je Tag und je Kennzahl
+  // bekannt oder unbekannt – ein fehlender oder unlesbarer Tag ist nie „kein Lerntag“ und nie 0.
+  const tageDa = Array.isArray(ls?.tage);
+  const tagOk = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d) && !Number.isNaN(new Date(d.slice(0, 10) + 'T12:00:00').getTime());
+  const TAGE = tageDa ? new Map(ls.tage.filter((x) => x && typeof x === 'object' && tagOk(x.datum)).map((x) => [x.datum.slice(0, 10), x])) : null;
+  // Anker = Ortstag des Kindes: der jüngste gelieferte Tag (KIND-S1: tage endet mit schule.heute_tag; ein eigenes Feld „heute“ gibt es nicht); sonst das Gerät
+  const anker = TAGE && TAGE.size ? [...TAGE.keys()].sort().pop() : lernKsTagVor(0);
+  const ankerT = new Date(anker + 'T12:00:00');
+  const tagVor = (n) => { const d = new Date(ankerT); d.setDate(d.getDate() - n); return lernIso(d); };
+  const seit = (tag) => { if (!tag) return null; const d = new Date(String(tag).slice(0, 10) + 'T12:00:00'); return Number.isNaN(d.getTime()) ? null : Math.round((ankerT - d) / 864e5); };
+  // drei Zustände je Tag: true (Lerntag), false (kein Lerntag), null (unbekannt)
+  const ltStatus = (tag) => { if (TAGE) { const x = TAGE.get(tag); return x?.lerntag === true ? true : x?.lerntag === false ? false : null; } return lsOk ? ls.lerntage.some((t) => String(t).slice(0, 10) === tag) : null; };
+  const tagZahl = (tag, feld) => (TAGE ? (TAGE.has(tag) ? lernCkN(TAGE.get(tag)[feld], null) : null) : undefined); // undefined = Server ohne tage
   // Flugereignisse (bestandener Flugtest = Stempel) – unabhängig vom heutigen Abschnitt; Wochenzeile, Vorwoche und Tagesansicht zählen damit
   const flugTestAm = (tag) => FL.filter((f) => f.stempel === tag);
-  const flugTests = (von, bis) => FL.filter((f) => f.stempel && lernTageSeit(f.stempel) >= von && lernTageSeit(f.stempel) < bis).length;
+  const flugTests = (von, bis) => FL.filter((f) => f.stempel && seit(f.stempel) >= von && seit(f.stempel) < bis).length;
   const FL = rkOk ? lernKsFluege(k, rk, ls, M) : [];
   const dran = FL.filter((f) => f.stufe === 'dran').sort((a, b) => (a.platz ?? 1e9) - (b.platz ?? 1e9));
   const naech = FL.filter((f) => f.stufe === 'kommt' && f.im_plan && !f.angefangen).sort((a, b) => (a.platz ?? 1e9) - (b.platz ?? 1e9));
   const fertigAlle = FL.filter((f) => f.stufe === 'komplett' || f.stufe === 'wiederholung');
   const kann = fertigAlle.filter((f) => !f.fertigAm); // „kann schon“ (gesetzt) ohne Landedatum und ohne Flugtest
   const fertig = fertigAlle.filter((f) => f.fertigAm).sort((a, b) => String(b.fertigAm).localeCompare(String(a.fertigAm)));
-  const inSicht = (tag) => tag && lernTageSeit(tag) < LERN_KS_SICHT;
-  const tageSumme = (von, bis, feld) => { if (!TAGE) return undefined; let sum = 0; for (let i = von; i < bis; i++) { const x = TAGE.get(lernKsTagVor(i)); if (!x) return null; const v = feld === 'lerntag' ? (x.lerntag === true ? 1 : x.lerntag === false ? 0 : null) : lernCkN(x[feld], null); if (v === null) return null; sum += v; } return sum; };
+  const inSicht = (tag) => tag && seit(tag) < LERN_KS_SICHT;
+  const tageSumme = (von, bis, feld) => { if (!TAGE) return undefined; /* geliefert, aber Tag fehlt oder Wert unlesbar → null (unbekannt) */ let sum = 0; for (let i = von; i < bis; i++) { const x = TAGE.get(tagVor(i)); if (!x) return null; const v = feld === 'lerntag' ? (x.lerntag === true ? 1 : x.lerntag === false ? 0 : null) : lernCkN(x[feld], null); if (v === null) return null; sum += v; } return sum; };
   const neu = () => { const fok = document.activeElement?.dataset?.fk; lernErsetze(wurzel, ...teile()); if (fok) wurzel.querySelector(`[data-fk="${CSS.escape(fok)}"]`)?.focus({ preventScroll: true }); };
-  const nochmal = el('button', { type: 'button', class: 'secondary ks-nochmal', onclick: () => lernNochmal(k.id) }, 'Erneut versuchen');
-  const unbekannt = (was) => el('p', { class: 'ks-unbekannt', role: 'status' }, el('span', {}, `${was}: Stand gerade nicht abrufbar`), nochmal.cloneNode(true));
-  wurzel.addEventListener('click', (ev) => { if (ev.target.closest('.ks-nochmal')) lernNochmal(k.id); });
+  // Gegenprüfung 1400: je Stelle ein eigener Knopf mit eigenem Klickhandler (cloneNode übernimmt keine Listener)
+  const nochmalKnopf = () => el('button', { type: 'button', class: 'secondary ks-nochmal', onclick: () => lernNochmal(k.id) }, 'Erneut versuchen');
+  const unbekannt = (was) => el('p', { class: 'ks-unbekannt', role: 'status' }, el('span', {}, `${was}: Stand gerade nicht abrufbar`), nochmalKnopf());
   const kz = (fk, offen, titel, rechts, fn, cls = '') => el('button', { type: 'button', class: 'kz ' + cls, 'data-fk': fk, 'aria-expanded': offen === null ? null : String(offen), onclick: () => { fn(); neu(); } },
     offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
   const nm = (f) => [f.titel, f.land ? el('em', {}, '· ' + f.land) : null];
@@ -1898,8 +1910,8 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     let woche;
     if (!lsOk) woche = [unbekannt('Letzte 7 Tage')];
     else {
-      const lt = ls.lerntage.map(String); const zaehlLt = (von, bis) => lt.filter((t) => { const x = lernTageSeit(t.slice(0, 10)); return x >= von && x < bis; }).length;
-      const etKarten = (von, bis) => (kartenOk && rkOk ? FL.reduce((sm, f) => sm + f.es.filter((x) => x.art === 'g' && x.am && lernTageSeit(x.am) >= von && lernTageSeit(x.am) < bis).length, 0) : null);
+      const lt = ls.lerntage.map(String); const zaehlLt = (von, bis) => lt.filter((t) => { const x = seit(t.slice(0, 10)); return x >= von && x < bis; }).length;
+      const etKarten = (von, bis) => (kartenOk && rkOk ? FL.reduce((sm, f) => sm + f.es.filter((x) => x.art === 'g' && x.am && seit(x.am) >= von && seit(x.am) < bis).length, 0) : null);
       // mit KIND-S1 (tage) zählt der Server je Ortstag; ohne: Lerntage aus lerntage, Etappen aus der letzten gespeicherten Landung, Flüge aus den Stempeln
       const wert = (von, bis, feld, ersatz) => { const t = tageSumme(von, bis, feld); return t === undefined ? ersatz() : t; };
       const W = (von, bis) => ({ lt: wert(von, bis, 'lerntag', () => zaehlLt(von, bis)), et: wert(von, bis, 'etappen_gelandet', () => etKarten(von, bis)),
@@ -1907,13 +1919,14 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
         bk: TAGE ? tageSumme(von, bis, 'bordkarten') : von === 0 ? lernCkN((ls.woche && typeof ls.woche === 'object' ? ls.woche : {}).aufgaben, null) : undefined,
         ri: TAGE ? tageSumme(von, bis, 'richtig') : von === 0 ? lernCkN((ls.woche && typeof ls.woche === 'object' ? ls.woche : {}).richtig, null) : undefined });
       const w0 = W(0, LERN_KS_SICHT), w1 = W(LERN_KS_SICHT, 2 * LERN_KS_SICHT);
-      const l = lernKindLage(u, k, ls); const zul = l.seit === null ? 'kein Lerntag in 4 Wochen' : l.seit === 0 ? 'zuletzt heute' : l.seit === 1 ? 'zuletzt gestern' : `zuletzt am ${lernTag(l.zuletzt)}`;
+      const l = lernKindLage(u, k, ls); const lSeit = l.zuletzt ? seit(l.zuletzt) : null; // am Ortstag des Kindes gemessen
+      const zul = lSeit === null ? 'kein Lerntag in 4 Wochen' : lSeit <= 0 ? 'zuletzt heute' : lSeit === 1 ? 'zuletzt gestern' : `zuletzt am ${lernTag(l.zuletzt)}`;
       const u0 = (b, t) => el('span', { class: 'u' }, el('b', {}, b), ' ' + t);
       const zahl = (v, eins, mehr) => (v === null || v === undefined ? el('span', { class: 'u' }, `${mehr} unbekannt`) : u0(String(v), v === 1 ? eins : mehr));
       const pzRichtig = (w) => (w.bk === null || w.bk === undefined || w.ri === null || w.ri === undefined ? (w.bk ? el('span', { class: 'u' }, '% richtig unbekannt') : el('span', { class: 'u' }, '– richtig')) : w.bk ? u0(`${lernPz(w.ri, w.bk)} %`, 'richtig') : el('span', { class: 'u' }, '– richtig'));
       const txt = (v, eins, mehr) => (v === null || v === undefined ? `${mehr} unbekannt` : `${v} ${v === 1 ? eins : mehr}`);
       woche = [el('p', { class: 'ks-w7' }, zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.bk, 'Bordkarte', 'Bordkarten'), ' · ', pzRichtig(w0), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')),
-        el('p', { class: 'ks-ziel' }, ziel, ziel ? ' · ' : null, el('span', { class: 'u z' + (l.seit === null || l.seit > 2 ? ' alt' : '') }, zul)),
+        el('p', { class: 'ks-ziel' }, ziel, ziel ? ' · ' : null, el('span', { class: 'u z' + (lSeit === null || lSeit > 2 ? ' alt' : '') }, zul)),
         a ? el('p', { class: 'ex' }, `Vorwoche: ${txt(w1.lt, 'Lerntag', 'Lerntage')} · ${w1.bk === undefined ? 'ohne Bordkarten (liefert der Server nicht)' : `${txt(w1.bk, 'Bordkarte', 'Bordkarten')} · ${w1.bk && w1.ri !== null ? `${lernPz(w1.ri, w1.bk)} % richtig` : w1.bk ? '% richtig unbekannt' : '– richtig'}`} · ${txt(w1.et, 'Etappe', 'Etappen')} · ${txt(w1.fl, 'Flug', 'Flüge')}`,
           TAGE ? null : [el('br'), 'Etappen nach der letzten gespeicherten Landung je Etappe; Lerntage, Bordkarten und % richtig ohne Tageswerte des Servers.'],
           z && typeof z === 'object' && z.zieldatum ? [el('br'), `Ziel: ${[lernZdAbstand(z), lernZdZahl(z.noetig_je_lerntag) ? `nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag` : null].filter(Boolean).join(' · ') || (LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose)[1]}`] : null,
@@ -1963,17 +1976,26 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       a || !naech.length ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern')) : null);
   }
   function tagListe(von, bis) { // Tage von … bis (Tage zurück), jüngster zuerst; Tage ohne Landung zusammengefasst
-    const lt = new Set(TAGE ? [...TAGE.values()].filter((x) => x.lerntag === true).map((x) => String(x.datum).slice(0, 10)) : ls.lerntage.map((x) => String(x).slice(0, 10))); const out = []; let leer = [];
-    const leerAus = () => { if (!leer.length) return; const a = leer[0], b = leer[leer.length - 1]; const istLt = lt.has(a);
-      out.push(el('p', { class: 'kleer' }, `${leer.length > 1 ? `${lernKsLang(b)} – ${lernKsLang(a)}` : lernKsLang(a)} · ${istLt ? 'Lerntag, keine Landung' : 'kein Lerntag'}`)); leer = []; };
+    const out = []; let leer = [];
+    // Text eines Tages ohne Landung: Lerntag / kein Lerntag / unbekannt (nie aus „fehlt“ ein „kein Lerntag“)
+    const leerText = (tag) => { const lt = ltStatus(tag); const et = tagZahl(tag, 'etappen_gelandet');
+      return lt === null ? 'Lerntag unbekannt' : lt === false ? 'kein Lerntag' : et === null ? 'Lerntag, Landungen unbekannt' : 'Lerntag, keine Landung'; };
+    const leerAus = () => { if (!leer.length) return; const a = leer[0], b = leer[leer.length - 1];
+      out.push(el('p', { class: 'kleer' + (leerText(a).includes('unbekannt') ? ' ks-unb' : '') }, `${leer.length > 1 ? `${lernKsLang(b)} – ${lernKsLang(a)}` : lernKsLang(a)} · ${leerText(a)}`)); leer = []; };
     for (let n = von; n < bis; n++) {
-      const tag = lernKsTagVor(n);
+      const tag = tagVor(n);
       const ft = new Set(flugTestAm(tag).map((f) => f.id));
       const fl = FL.map((f) => ({ f, e: f.es.filter((x) => x.art === 'g' && x.am === tag), t: ft.has(f.id) })).filter((x) => x.e.length || x.t);
-      if (!fl.length) { if (leer.length && lt.has(leer[0]) !== lt.has(tag)) leerAus(); leer.push(tag); continue; }
-      leerAus();
-      const ne = fl.reduce((s, x) => s + x.e.length, 0), nt = fl.filter((x) => x.t).length, a = S.tag.has(tag);
-      out.push(el('div', { class: 'kd' }, kz('t' + tag, a, [el('b', {}, lernKsLang(tag)), n === 0 ? el('em', {}, 'heute') : n === 1 ? el('em', {}, 'gestern') : null], [ne ? nEt2(ne) : '', ne && nt ? ' · ' : '', nt ? `${nt} ★` : ''], () => { if (a) S.tag.delete(tag); else S.tag.add(tag); }),
+      // Tageszähler des Servers (KIND-S1) gegen die Einzelheiten (Stempel, letzte gespeicherte Landung)
+      const zEt = tagZahl(tag, 'etappen_gelandet'), zFl = tagZahl(tag, 'fluege_bestanden');
+      const ne0 = fl.reduce((s, x) => s + x.e.length, 0), nt0 = fl.filter((x) => x.t).length;
+      const ne = typeof zEt === 'number' ? Math.max(zEt, ne0) : ne0, nt = typeof zFl === 'number' ? Math.max(zFl, nt0) : nt0;
+      const fehlt = ne > ne0 || nt > nt0;
+      if (!fl.length && !fehlt) { if (leer.length && leerText(leer[0]) !== leerText(tag)) leerAus(); leer.push(tag); continue; }
+      leerAus(); const a = S.tag.has(tag);
+      const rechts = [ne ? nEt2(ne) : '', ne && nt ? ' · ' : '', nt ? `${nt} ★` : '', fehlt ? el('span', { class: 'ks-fehlt', title: 'Der Server zählt mehr Ereignisse, als Einzelheiten (Stempel, letzte gespeicherte Landung) vorliegen.' }, ' · Einzelheiten fehlen') : null];
+      if (!fl.length) { out.push(el('div', { class: 'kd' }, kz('t' + tag, null, [el('b', {}, lernKsLang(tag)), n === 0 ? el('em', {}, 'heute') : n === 1 ? el('em', {}, 'gestern') : null], rechts, () => {}))); continue; }
+      out.push(el('div', { class: 'kd' }, kz('t' + tag, a, [el('b', {}, lernKsLang(tag)), n === 0 ? el('em', {}, 'heute') : n === 1 ? el('em', {}, 'gestern') : null], rechts, () => { if (a) S.tag.delete(tag); else S.tag.add(tag); }),
         a ? fl.map((x) => { const key = tag + ':' + x.f.id, o = S.tagFl.has(key);
           return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }),
             o ? el('ul', { class: 'ke' }, ...x.e.map((e) => el('li', {}, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
@@ -1985,7 +2007,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     if (!rkOk) return null;
     const tagMode = lernKsModus === 'tag'; const a = S.sec.fertig;
     const sicht = fertig.filter((f) => inSicht(f.fertigAm)), alt = fertig.filter((f) => !inSicht(f.fertigAm));
-    const tageMit = (von, bis) => { let n = 0; for (let i = von; i < bis; i++) { const t = lernKsTagVor(i); if (flugTestAm(t).length || FL.some((f) => f.es.some((x) => x.art === 'g' && x.am === t))) n++; } return n; };
+    const tageMit = (von, bis) => { let n = 0; for (let i = von; i < bis; i++) { const t = tagVor(i); if (flugTestAm(t).length || FL.some((f) => f.es.some((x) => x.art === 'g' && x.am === t)) || tagZahl(t, 'etappen_gelandet') > 0 || tagZahl(t, 'fluege_bestanden') > 0) n++; } return n; };
     const tagUnbekannt = tagMode && !kartenOk; // ohne Lerntage/Landedaten: nie „kein Lerntag“ oder „keine Landung“
     const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }),
       o ? etappenListe(f, { flugtest: !!f.stempel }) : null); };
@@ -2017,7 +2039,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     const n = ck?.art === 'ok' ? lernCockpitOben(ck.r) : ck?.art === 'alt' && wk ? lernCkN(wk.zu_besprechen, null) : null;
     const ziel = `#/kind/${k.id}-wackelt`;
     if (n === null && ck?.art === 'alt') zb = el('a', { class: 'zbz leer', href: ziel }, el('span', { class: 't' }, 'Zu „Was wackelt“'), el('span', { class: 'go', 'aria-hidden': 'true' }, '›')); // Server ohne Zählung
-    else if (n === null) zb = el('div', { class: 'zbz leer' }, el('span', { class: 't' }, 'Zu besprechen'), el('span', { class: 'u' }, 'Stand gerade nicht abrufbar'), nochmal.cloneNode(true));
+    else if (n === null) zb = el('div', { class: 'zbz leer' }, el('span', { class: 't' }, 'Zu besprechen'), el('span', { class: 'u' }, 'Stand gerade nicht abrufbar'), nochmalKnopf());
     else if (n) zb = el('a', { class: 'zbz', href: ziel }, el('span', { class: 't' }, `Zu besprechen · ${n}`), el('span', { class: 'u' }, oben ? oben.slice(0, 3).join(', ') + (oben.length > 3 ? ' …' : '') : ''), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'), el('span', { class: 'lw-vh' }, ' – zu Was wackelt'));
     else zb = el('a', { class: 'zbz leer', href: ziel }, el('span', { class: 't' }, 'Nichts zu besprechen'), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
     const nz = (p?.notizen || []).slice().sort((a, b) => String(b.am || '').localeCompare(String(a.am || '')))[0] || null;

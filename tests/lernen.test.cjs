@@ -11068,6 +11068,56 @@ test('KIND-S1 vorbereitet: lernstand.tage (je Ortstag) → Wochenzeile und Vorwo
   { const { page } = await ksOeffnen(t, 820, 1180, { tage: () => [{ datum: ksVor(0), lerntag: true, bordkarten: 'x' }] }); // unlesbar/unvollständig → unbekannt, nie Nullen
     assert.match(await ksText(page.locator('.ks-w7')), /Bordkarten unbekannt/); await page.close(); }
 });
+// ---------- 0.99.6: Gegenprüfung 1400 (KIND-S1-Tagesdaten unvollständig, Anker Ortstag, Knöpfe ohne cloneNode) ----------
+const ksLang = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`; };
+// 14 Tage bis zum Tag „ende“ (Tage zurück, negativ = Zukunft); jeder zweite ein Lerntag
+const ksTage = ({ ende = 0, ohne = [], aendern = null } = {}) => () => Array.from({ length: 14 }, (_, i) => ende + 13 - i).filter((n) => !ohne.includes(n))
+  .map((n) => { const x = { datum: ksVor(n), lerntag: n % 2 === 0, bordkarten: n % 2 === 0 ? 10 : 0, richtig: n % 2 === 0 ? 8 : 0, mit_tipp: 0, etappen_gelandet: 0, fluege_bestanden: 0 }; return aendern ? aendern(x, n) : x; });
+const ksNachTag = async (page) => { const f = page.locator('.kab.fertig'); await f.getByRole('button', { name: 'nach Tag' }).click(); await f.locator('.kah').click(); return f; };
+const ksZurueck = (page) => page.locator('.kab.fertig').getByRole('button', { name: 'nach Flug' }).click();
+test('1400-a/b: KIND-S1-Tage lückenhaft, unlesbar oder leer → je Tag und Kennzahl unbekannt (nie „kein Lerntag“, nie 0); Rückfall auf die alte Quelle nur, wenn das Feld fehlt', async (t) => {
+  { // Lücke: Tag 3 fehlt (lerntage nennt ihn als Lerntag)
+    const { page } = await ksOeffnen(t, 820, 1180, { tage: ksTage({ ohne: [5] }) });
+    assert.match(await ksText(page.locator('.ks-w7')), /^Lerntage unbekannt · Bordkarten unbekannt · % richtig unbekannt|^Lerntage unbekannt · Bordkarten unbekannt · – richtig/);
+    const f = await ksNachTag(page); assert.match(await ksText(f), new RegExp(`${ksLang(5).replace(/\./g, '\\.')} · Lerntag unbekannt`)); assert.doesNotMatch(await ksText(f), new RegExp(`${ksLang(5).replace(/\./g, '\\.')} · kein Lerntag`));
+    await page.screenshot({ path: `${KS_FOTOS}/08-tage-luecke-820.png`, fullPage: true }); await ksZurueck(page); await page.close(); }
+  { // unlesbares „lerntag“ an Tag 5, unlesbare Bordkarten an Tag 2
+    const { page } = await ksOeffnen(t, 820, 1180, { tage: ksTage({ aendern: (x, n) => (n === 5 ? { ...x, lerntag: 'ja' } : n === 2 ? { ...x, bordkarten: null } : x) }) });
+    assert.match(await ksText(page.locator('.ks-w7')), /^Lerntage unbekannt · Bordkarten unbekannt/);
+    const f = await ksNachTag(page); assert.match(await ksText(f), new RegExp(`${ksLang(5).replace(/\./g, '\\.')} · Lerntag unbekannt`)); await ksZurueck(page); await page.close(); }
+  { // leere Liste und kaputtes Datum: nicht auf die alte Quelle zurückfallen
+    for (const tage of [() => [], () => [{ datum: 'gestern', lerntag: true }]]) {
+      const { page } = await ksOeffnen(t, 820, 1180, { tage });
+      assert.match(await ksText(page.locator('.ks-w7')), /^Lerntage unbekannt · Bordkarten unbekannt · – richtig · Etappen unbekannt · Flüge unbekannt$/);
+      const f = await ksNachTag(page); assert.doesNotMatch(await ksText(f), /kein Lerntag|keine Landung/); await ksZurueck(page); await page.close(); } }
+  { // ohne Feld tage: alte Quelle wie bisher
+    const { page } = await ksOeffnen(t, 820, 1180, {}); assert.match(await ksText(page.locator('.ks-w7')), /^3 Lerntage · 40 Bordkarten/); await page.close(); }
+});
+test('1400-c: Anker = Ortstag des Kindes aus den Serverdaten (Gerät noch am Vortag, Server schon am nächsten Tag wie Adelaide gegen UTC)', async (t) => {
+  const { page } = await ksOeffnen(t, 820, 1180, { tage: ksTage({ ende: -1, aendern: (x, n) => (n === -1 ? { ...x, lerntag: true, bordkarten: 7, richtig: 7 } : x) }) });
+  // 7 Tage = Tag -1 bis 5: Lerntage -1, 0, 2, 4 → 4; Bordkarten 7 + 10 + 10 + 10
+  assert.match(await ksText(page.locator('.ks-w7')), /^4 Lerntage · 37 Bordkarten · 84 % richtig/);
+  const f = await ksNachTag(page); assert.match(await ksText(f.locator('.kd, .kleer').first()), new RegExp(`^${ksLang(-1).replace(/\./g, '\\.')}`), 'jüngster Tag = Ortstag des Kindes');
+  await ksZurueck(page);
+});
+test('1400-1: Tageszähler ohne Einzelheiten → Zähler und „Einzelheiten fehlen“ getrennt (auch an einem Tag ganz ohne Einzelheiten)', async (t) => {
+  const { page } = await ksOeffnen(t, 820, 1180, { tage: ksTage({ aendern: (x, n) => (n === 0 ? { ...x, etappen_gelandet: 5 } : n === 6 ? { ...x, lerntag: true, etappen_gelandet: 2 } : x) }) });
+  const f = await ksNachTag(page);
+  assert.match(await ksText(f.locator('.kd', { hasText: ksLang(0) })), /5 Etappen · Einzelheiten fehlen$/);
+  assert.match(await ksText(f.locator('.kd', { hasText: ksLang(6) })), /2 Etappen · Einzelheiten fehlen$/);
+  await page.screenshot({ path: `${KS_FOTOS}/09-einzelheiten-fehlen-820.png`, fullPage: true }); await ksZurueck(page);
+});
+test('1400-2: „Erneut versuchen“ ist an jeder Stelle ein eigener, wirklich klickbarer Knopf (Letzte 7 Tage, Zu besprechen, Tage) – jeder Klick liest frisch', async (t) => {
+  let kaputt = true; const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, kaputt: (a) => kaputt && ['schule_lernstand', 'schule_cockpit_lesen'].includes(a) });
+  const gesendet = []; page.on('request', (r) => { try { const b = JSON.parse(r.postData() || '{}'); if (b.aktion) gesendet.push(b.aktion); } catch { /* kein JSON */ } }); // auch die mit 503 beantworteten
+  const calls = { filter: (fn) => gesendet.map((aktion) => ({ aktion })).filter(fn) };
+  const knoepfe = page.locator('.ks .ks-nochmal'); assert.ok((await knoepfe.count()) >= 2);
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll('.ks .ks-nochmal')].every((b, i, a) => a.indexOf(b) === i)), true);
+  for (const wo of ['.kr .zbz .ks-nochmal', '.kdev .ks-nochmal']) {
+    const n0 = calls.filter((c) => c.aktion === 'schule_lernstand').length; await page.locator(wo).click();
+    await page.waitForFunction((n) => true, n0); await page.waitForTimeout(500); assert.ok(calls.filter((c) => c.aktion === 'schule_lernstand').length > n0, `${wo}: Klick liest frisch`); }
+  kaputt = false; await page.locator('.kdev .ks-nochmal').click(); await page.locator('.ks-w7').waitFor(); await page.locator('.kr a.zbz').waitFor();
+});
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();
   { const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704], felder: { bearbeitungen: 3 }, bearbeitungen: 3, mitzaehlen: true }) });

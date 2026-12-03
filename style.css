@@ -6758,3 +6758,5 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .ks .klink { padding: 0 4px; }
 .ks .kfuss button { min-width: 44px; }
 .ks .lr-zd-lehrer { margin: 0; }
+.ks .ks-fehlt { color: var(--warn); font-weight: 600; }
+.ks .kleer.ks-unb { color: var(--warn); background: var(--warn-bg); }

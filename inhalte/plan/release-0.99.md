@@ -143,10 +143,16 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
   - Beschriftungen: Vorwoche „ohne Bordkarten (liefert der Server nicht)“; „Datum = letzte gespeicherte Landung“ (Legende, Details, Tagesansicht); ↺ = wieder offen; „Kann schon (gesetzt), ohne Datum“; fehlt `test_offen`, steht die Näherung „alle gelandet · Test?“ bzw. „Flugtest vermutlich offen“.
   - **KIND-S1 vorbereitet** (abwärtsverträglich, `inhalte/plan/kind-s1-schnittstelle.md`): liefert der Server `schule_lernstand.tage` (je Ortstag lerntag, bordkarten, richtig, etappen_gelandet, fluege_bestanden), kommen „Letzte 7 Tage“ und Vorwoche einschließlich Bordkarten und % richtig daraus (unlesbare oder fehlende Tage = unbekannt); `schule_reise_karte` je Flug `test_offen` (vor der Matrix) und `kann_schon_am` („kann schon seit …“). Ohne die Felder wie bisher. Test „KIND-S1 vorbereitet …“.
 
+- **Nachbesserung nach Gegenprüfung 1400** (Version bleibt 0.99.6 / v200):
+  - KIND-S1-Tagesdaten: Rückfall auf die alte Quelle nur, wenn das Feld `tage` ganz fehlt. Ist es geliefert (auch leer, lückenhaft, mit kaputtem Datum oder unlesbarem Wert), gilt je Tag und Kennzahl bekannt/unbekannt: drei Zustände Lerntag / kein Lerntag / „Lerntag unbekannt“; Summen mit unbekanntem Tag = „unbekannt“, nie 0. Test „1400-a/b“.
+  - Die 14 Tage hängen am Ortstag des Kindes: Anker ist der jüngste gelieferte Tag aus `tage` (die Schnittstelle hat kein eigenes Feld „heute“; `tage` endet laut Schnittstelle mit `schule.heute_tag`). Ohne `tage` wie bisher das Gerätedatum. Test „1400-c“ (Server einen Tag weiter als das Gerät).
+  - Tageszähler ohne Einzelheiten (mehr Landungen/Flugtests gezählt, als Stempel und letzte gespeicherte Landungen zeigen): Zähler und „Einzelheiten fehlen“ getrennt, auch an Tagen ganz ohne Einzelheiten. Test „1400-1“.
+  - „Erneut versuchen“: je Stelle ein eigener Knopf mit eigenem Klickhandler statt `cloneNode` (der keine Listener übernimmt); einzige weitere `cloneNode`-Stelle ist das Anmelde-Template in app.js (ohne Handler). Test „1400-2“ klickt die Knöpfe wirklich.
+
 | Datei | md5 |
 |---|---|
-| lernen.js | 8a00bf53868a7d845430c8ca65fbe467 |
-| style.css | 98b59744c716c8efc76a483781640d03 |
+| lernen.js | 867d3eebd543805979f7136648b05374 |
+| style.css | c374e12520213a1737b3f4936c2afa00 |
 | sw.js | f23affa1c624e65c7b290e727f21a487 |
 | index.html | 30ba947264e1f4acd61dcd094a2dbdf0 |
 | lernen/index.html | af64947bb4a5f371789ea93ae8014c7a |

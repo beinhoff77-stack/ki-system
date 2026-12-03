@@ -241,11 +241,27 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 - **Etappe nicht gelandet** (Fehler in der Lernphase): Es gibt keine Nachprüfungskarte. Gezählt werden trotzdem die normalen Bordkarten der Etappe, also die Erstantworten.
 - **Ohne besprochene Etappe läuft `mischkarten` Schritt für Schritt wie bisher.** Paket und Probe vergleichen je aktivem Kind die Ausgabe vorher und nachher bei gleichem Zufallsstart, in Untertransaktionen; bei Abweichung bricht das Paket ab. Der Test tut das in 12 zufälligen Lagen.
 
-**Probe und Diagnose (Nachtrag 03.12., nach Live-Probe „CK_FALSCH|Nachprüfungskarte: []“)**
-- Die Probe sucht sich die Lage selbst: eine gelandete Etappe des Testkinds, heute noch nicht dran, ohne offene Mischkarte, mit mindestens einer möglichen Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe). Das sind dieselben Größen wie in `cockpit_np_karten`.
-- Gibt es keine solche Etappe, meldet die Probe „NICHT vollständig (… keine geeignete Etappe des Testkinds – Kartenprüfung übersprungen)“ statt abzubrechen.
-- Gibt es eine, muss genau eine Karte dieser Etappe kommen; sonst ist es ein echter Fehler (`CK_FALSCH`).
-- `tools/tests/aus/cockpit_s2_diagnose_lesen.sql` (ein SELECT, ein JSON, braucht nur S1) legt die Entscheidungsgrößen offen: die frühere Probe-Etappe mit allen Aufgaben (freigegeben, zählt, Stufe, Fehler, Neu, Kandidat), wie viele Etappen eine Karte zuließen und welche die Probe jetzt wählt.
+**Offene Mischkarte und Nachprüfungskarte (Nachtrag 03.12., nach Live-Diagnose: Testkind 6 von 6 Etappen blockiert)**
+- **Regel:** Hat eine Etappe eine offene Mischkarte, kommt für sie heute keine Nachprüfungskarte. Grund: höchstens eine Karte je Etappe und Lerntag, wie bei allen Mischkarten.
+  - Die offene Karte wird ohnehin wieder ausgegeben, bis sie eingelöst wird oder verfällt.
+  - Beantwortet das Kind sie, zählt die Antwort selbst als Nachprüfung, sofern es keine Fehler-Aufgabe der Besprechung und nicht die Neue Aufgabe ist.
+- **Zu streng war (bis Probe 2b25775e):** `cockpit_np_karten` zählte jede Ausgabe mit `verfallen_am is null` als offen, auch alte und solche aus einem anderen Flug.
+  - `mischkarten` markiert sie erst beim nächsten Abruf als verfallen, nämlich bei anderem Flug oder älter als 24 Stunden.
+  - Im normalen Ablauf läuft dieser Schritt vor der Kartenauswahl. Bei einem Kind (oder Testkind), das länger keine Mischkarten abgerufen hat, blockieren solche Reste aber jeden Einzelaufruf. So sah die Diagnose 0 von 6.
+  - Die Tageshöchstzahl war bei der Diagnose nicht der Grund: Sie zählt nur offene Karten in Etappen mit offener Nachprüfung, und live gab es keine.
+- **Gebaut (Variante, gekennzeichnet „Nachtrag 03.12.“):** Als offen gilt nur eine **gültige** Ausgabe nach der Verfallsregel von `mischkarten`: dieser Flug (`misch_ausgabe.einheit_id` = aktueller Flug) und jünger als 24 Stunden. Dasselbe gilt für die Tageshöchstzahl.
+  - Damit löst sich der Zustand **immer von selbst**: spätestens nach 24 Stunden, beim Flugwechsel oder wenn die Karte beantwortet ist.
+  - Nach einer Besprechung kann eine Nachprüfungskarte also höchstens einen Tag lang durch eine schon ausgegebene Karte derselben Etappe verzögert werden.
+  - Ein Dauerzustand ist nicht möglich.
+- **Probe:** Sie sucht eine gelandete Etappe des Testkinds (Testkind über `ist_test`, nicht fest verdrahtet), die heute nicht dran war und eine mögliche Nachprüfungskarte hat.
+  - Offene Mischkarten des Testkinds in dieser Etappe schließt sie in ihrer Untertransaktion ab (`verfallen_am`) und meldet deren Zahl.
+  - Danach muss genau eine Nachprüfungskarte dieser Etappe kommen; sonst `CK_FALSCH`.
+  - Endkontrolle: Die Mischkarten-Ausgaben des Testkinds sind nach dem Zurückrollen unverändert.
+  - Nur wenn keine Etappe die Bedingungen erfüllt, meldet sie „NICHT vollständig (… Kartenprüfung übersprungen)“.
+- **Diagnose** `tools/tests/aus/cockpit_s2_diagnose_lesen.sql` (ein SELECT, ein JSON, braucht nur S1):
+  - je gelandeter Etappe die Gründe: `nicht_geprueft`, `heute_dran`, `offene_mischkarte_aktuell`, `offene_mischkarte_veraltet`, `keine_uebung_stufe_2_3`, `nicht_zaehlend`, `keine_kandidaten`, `tageshoechstzahl` (obere Schätzung);
+  - Kandidaten und Aufgaben nur als Anzahl;
+  - Gesamtzahlen vorher und nachher sowie die Etappe, die die Probe wählt.
 
 ## Was ersetzt wird, was bleibt (Nutzerentscheidung: neu beginnen)
 - **Bleibt unverändert** in der Datenbank: `schule_wackelt_analyse`, `schule_fehler_abhaken` mit `schule.fehler_erledigt` (WW-S2/S3) sowie `schule_wackelt_lesen`, `schule_wackelt_setzen` mit `schule.wackelt_status` (LW-S).

@@ -4,7 +4,7 @@
 -- Neu: Tabellen schule.cockpit_besprechung, schule.cockpit_besprechung_etappe, schule.cockpit_anfrage; Funktionen (md5 prosrc):
 --   schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])  dc3098be926520b40890187471ce2ee2
 --   schule.cockpit_besprochen_stand(bigint)  0f71a11c532d715db3cc90cf53569150
---   schule.cockpit_np_karten(bigint, bigint)  532e6145536008077c375aebcef3168e
+--   schule.cockpit_np_karten(bigint, bigint)  84a0e7d1efbe990682d1a1d715338c58
 --   schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])  dd514b45626339d3216b6fa54c270904
 --   schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)  e0c1e14a2d6e557dfd7db8d28cb71230
 --   schule.cockpit_besprechung_ablegen(bigint)  c00e996aff65349f68bc1e4549ac4a6d
@@ -25,7 +25,7 @@ do $ck2$
 declare
   n_0 constant text := 'dc3098be926520b40890187471ce2ee2';
   n_1 constant text := '0f71a11c532d715db3cc90cf53569150';
-  n_2 constant text := '532e6145536008077c375aebcef3168e';
+  n_2 constant text := '84a0e7d1efbe990682d1a1d715338c58';
   n_3 constant text := 'dd514b45626339d3216b6fa54c270904';
   n_4 constant text := 'e0c1e14a2d6e557dfd7db8d28cb71230';
   n_5 constant text := 'c00e996aff65349f68bc1e4549ac4a6d';
@@ -39,7 +39,7 @@ declare
   g_alt_1 constant text := '15854001fb57605fa0355f3cc7df1283'; g_neu_1 constant text := '160f81c10f683feb8bc3ab136952f24f';
   m_mw constant text := '1691aea3d4286dd6391d048e03249777';
   fehler text[] := '{}'; z text[] := '{}'; d text; r record; n_alt int; n_neu int; v_kurz text := ''; v_c jsonb; n_k int := 0; v_zahlen text := '';
-  v_fp text; v_x jsonb; v_l bigint; v_e bigint; v_lz text; v_b bigint; v_ok int := 0; v_nicht text[] := '{}'; n_regel int := 0; n_mk int := 0; n_mk_gleich int := 0;
+  v_fp text; v_ma text; n_ma int := 0; v_x jsonb; v_l bigint; v_e bigint; v_lz text; v_b bigint; v_ok int := 0; v_nicht text[] := '{}'; n_regel int := 0; n_mk int := 0; n_mk_gleich int := 0;
   v_mk_vorher jsonb := '{}'::jsonb; v_mk_nachher jsonb := '{}'::jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -268,10 +268,13 @@ as $function$
   -- Mischkarte hat; insgesamt höchstens cockpit_nachpruefung_je_lerntag je Lerntag (heute gezählte Nachprüfungsantworten und offene Nachprüfungskarten eingerechnet).
   -- Aufgabe: Übung, freigegeben, zählend, als Mischkarte zulässig (Stufe 2/3), nicht Fehler-Aufgabe/Neue Aufgabe/schon gezählt; Reihenfolge der Auswahl:
   -- Stufe >= Fehlerstufe zuerst (keine Zählregel), dann ungesehene, dann niedrigere Stufe. Format wie mischkarten_waehlen.
+  -- Offene Mischkarte = noch gültige Ausgabe nach der Verfallsregel von mischkarten (dieser Flug, jünger als 24 Stunden); ältere oder aus einem anderen
+  -- Flug zählen nicht (Nachtrag 03.12.: sonst blockierten nie abgeholte, noch nicht als verfallen markierte Ausgaben die Karte auf Dauer).
   with o as (select s.* from schule.cockpit_besprochen_stand(p_l) s where s.np->>'status' = 'offen'),
   heute as (select coalesce(sum((o.np->>'heute')::int), 0)
                    + (select count(*) from schule.misch_ausgabe m join schule.aufgabe a on a.id = m.aufgabe_id
                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null
+                         and m.einheit_id is not distinct from p_einheit and m.ausgegeben_am >= now() - interval '24 hours'
                          and exists (select 1 from o o2 where o2.einheit_id = a.einheit_id and o2.lernziel = a.variante_gruppe)) n from o),
   k as (
     select o.besprochen_am, o.einheit_id, o.lernziel, a.id aufgabe_id,
@@ -290,7 +293,8 @@ as $function$
      where e.status in ('geprueft', 'freigegeben')
        and not schule.etappe_heute_beantwortet(p_l, o.einheit_id, o.lernziel)
        and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id
-                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null and a2.einheit_id = o.einheit_id and a2.variante_gruppe = o.lernziel))
+                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null and a2.einheit_id = o.einheit_id and a2.variante_gruppe = o.lernziel
+                          and m.einheit_id is not distinct from p_einheit and m.ausgegeben_am >= now() - interval '24 hours'))
   select coalesce(jsonb_agg(q.j order by q.besprochen_am, q.einheit_id, q.lernziel), '[]'::jsonb)
     from (select k.* from k order by k.besprochen_am, k.einheit_id, k.lernziel
            limit greatest(schule.wd_regel('cockpit_nachpruefung_je_lerntag', 3) - (select heute.n from heute), 0)) q;

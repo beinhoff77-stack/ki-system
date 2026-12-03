@@ -126,10 +126,13 @@ NP_KARTEN = ('schule.cockpit_np_karten(bigint, bigint)',
   -- Mischkarte hat; insgesamt höchstens cockpit_nachpruefung_je_lerntag je Lerntag (heute gezählte Nachprüfungsantworten und offene Nachprüfungskarten eingerechnet).
   -- Aufgabe: Übung, freigegeben, zählend, als Mischkarte zulässig (Stufe 2/3), nicht Fehler-Aufgabe/Neue Aufgabe/schon gezählt; Reihenfolge der Auswahl:
   -- Stufe >= Fehlerstufe zuerst (keine Zählregel), dann ungesehene, dann niedrigere Stufe. Format wie mischkarten_waehlen.
+  -- Offene Mischkarte = noch gültige Ausgabe nach der Verfallsregel von mischkarten (dieser Flug, jünger als 24 Stunden); ältere oder aus einem anderen
+  -- Flug zählen nicht (Nachtrag 03.12.: sonst blockierten nie abgeholte, noch nicht als verfallen markierte Ausgaben die Karte auf Dauer).
   with o as (select s.* from schule.cockpit_besprochen_stand(p_l) s where s.np->>'status' = 'offen'),
   heute as (select coalesce(sum((o.np->>'heute')::int), 0)
                    + (select count(*) from schule.misch_ausgabe m join schule.aufgabe a on a.id = m.aufgabe_id
                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null
+                         and m.einheit_id is not distinct from p_einheit and m.ausgegeben_am >= now() - interval '24 hours'
                          and exists (select 1 from o o2 where o2.einheit_id = a.einheit_id and o2.lernziel = a.variante_gruppe)) n from o),
   k as (
     select o.besprochen_am, o.einheit_id, o.lernziel, a.id aufgabe_id,
@@ -148,7 +151,8 @@ NP_KARTEN = ('schule.cockpit_np_karten(bigint, bigint)',
      where e.status in ('geprueft', 'freigegeben')
        and not schule.etappe_heute_beantwortet(p_l, o.einheit_id, o.lernziel)
        and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id
-                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null and a2.einheit_id = o.einheit_id and a2.variante_gruppe = o.lernziel))
+                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null and a2.einheit_id = o.einheit_id and a2.variante_gruppe = o.lernziel
+                          and m.einheit_id is not distinct from p_einheit and m.ausgegeben_am >= now() - interval '24 hours'))
   select coalesce(jsonb_agg(q.j order by q.besprochen_am, q.einheit_id, q.lernziel), '[]'::jsonb)
     from (select k.* from k order by k.besprochen_am, k.einheit_id, k.lernziel
            limit greatest(schule.wd_regel('cockpit_nachpruefung_je_lerntag', 3) - (select heute.n from heute), 0)) q;
@@ -593,7 +597,7 @@ declare
 {dekl}
   m_mw constant text := '{st['mw']}';
   fehler text[] := '{{}}'; z text[] := '{{}}'; d text; r record; n_alt int; n_neu int; v_kurz text := ''; v_c jsonb; n_k int := 0; v_zahlen text := '';
-  v_fp text; v_x jsonb; v_l bigint; v_e bigint; v_lz text; v_b bigint; v_ok int := 0; v_nicht text[] := '{{}}'; n_regel int := 0; n_mk int := 0; n_mk_gleich int := 0;
+  v_fp text; v_ma text; n_ma int := 0; v_x jsonb; v_l bigint; v_e bigint; v_lz text; v_b bigint; v_ok int := 0; v_nicht text[] := '{{}}'; n_regel int := 0; n_mk int := 0; n_mk_gleich int := 0;
   v_mk_vorher jsonb := '{{}}'::jsonb; v_mk_nachher jsonb := '{{}}'::jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -659,14 +663,13 @@ begin
         s += r"""
   -- ---------- nur Probelauf: Besprechung am Testkind (eigene Untertransaktion): aufnehmen, Wiederholung, besprochen, Nachprüfungskarte vorn, zurücknehmen ----------
   select l.id into v_l from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1;
-  -- Lage selbst suchen (live nicht garantiert): gelandete Etappe des Testkinds, heute noch nicht dran, ohne offene Mischkarte, mit mindestens einer
-  -- möglichen Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe) – dieselben Größen wie cockpit_np_karten
+  -- Lage selbst suchen und herstellen (live nicht garantiert): gelandete Etappe des Testkinds, heute noch nicht dran, mit mindestens einer möglichen
+  -- Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe) – dieselben Größen wie cockpit_np_karten.
+  -- Offene Mischkarten des Testkinds in dieser Etappe schließt die Probe in ihrer Untertransaktion ab (verfallen); nur beim Testkind, alles zurückgerollt.
   select q.einheit_id, q.lernziel into v_e, v_lz
     from (select k.einheit_id, k.lernziel from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
            where v_l is not null and k.lernender_id = v_l and k.sitzt and e.status in ('geprueft', 'freigegeben')
              and not schule.etappe_heute_beantwortet(v_l, k.einheit_id, k.lernziel)
-             and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id where m.lernender_id = v_l and m.eingeloest_am is null
-                               and m.verfallen_am is null and a2.einheit_id = k.einheit_id and a2.variante_gruppe = k.lernziel)
              and exists (select 1 from schule.aufgabe a where a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel and a.pool = 'uebung' and a.freigegeben
                            and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3))
            order by k.einheit_id, k.lernziel offset 0) q
@@ -679,7 +682,14 @@ begin
   if v_l is null then v_nicht := v_nicht || 'Besprechung (kein aktives Testkind)'::text;
   elsif v_e is null then v_nicht := v_nicht || 'Besprechung (keine geeignete Etappe des Testkinds – Kartenprüfung übersprungen)'::text;
   else
+    v_ma := (select md5(coalesce(string_agg(m::text, '|' order by m.id), '')) from schule.misch_ausgabe m where m.lernender_id = v_l);
     begin
+      if not coalesce((select l.ist_test from schule.lernender l where l.id = v_l), false) then raise exception 'CK_FALSCH|kein Testkind'; end if;
+      -- Lage herstellen: offene Mischkarten des Testkinds in der gewählten Etappe abschließen (nur in dieser Untertransaktion)
+      update schule.misch_ausgabe m set verfallen_am = now()
+       where m.lernender_id = v_l and m.eingeloest_am is null and m.verfallen_am is null
+         and m.aufgabe_id in (select a.id from schule.aufgabe a where a.einheit_id = v_e and a.variante_gruppe = v_lz);
+      get diagnostics n_ma = row_count;
       v_fp := """ + FINGER + r""";
       v_x := schule.cockpit_besprechung_etappe_setzen(v_l, v_e, v_lz, false, 'probe');
       v_b := (v_x->>'besprechung_id')::bigint;
@@ -698,7 +708,7 @@ begin
       v_x := schule.cockpit_np_karten(v_l, v_e);
       -- die Lage ist so gesucht, dass es genau eine Karte geben MUSS: keine Karte ist hier ein echter Fehler in cockpit_np_karten
       if jsonb_array_length(v_x) <> 1 or (v_x->0->>'nachpruefung')::boolean is not true or (v_x->0->>'einheit_id')::bigint <> v_e then
-        raise exception 'CK_FALSCH|Nachprüfungskarte für %/%: %', v_e, v_lz, left(v_x::text, 160); end if;
+        raise exception 'CK_FALSCH|Nachprüfungskarte für %/% (% offene Mischkarten abgeschlossen): %', v_e, v_lz, n_ma, left(v_x::text, 140); end if;
       v_x := schule.cockpit_besprochen_setzen(v_l, v_b, v_e, v_lz, true, 'probe');
       if not (v_x->>'geaendert')::boolean or (select abgelegt_am from schule.cockpit_besprechung where id = v_b) is not null then raise exception 'CK_FALSCH|Zurücknehmen'; end if;
       if """ + FINGER + r""" is distinct from v_fp then raise exception 'CK_FALSCH|Besprechung hat andere Daten verändert'; end if;
@@ -708,11 +718,15 @@ begin
       elsif sqlerrm like 'CK_FALSCH|%' then raise exception 'COCKPIT-S2 PROBELAUF ABBRUCH: %', sqlerrm;
       else v_nicht := v_nicht || ('Besprechung: ' || left(sqlerrm, 80)); end if;
     end;
+    -- Endkontrolle: die Mischkarten-Ausgaben des Testkinds sind nach dem Zurückrollen der Untertransaktion unverändert
+    if (select md5(coalesce(string_agg(m::text, '|' order by m.id), '')) from schule.misch_ausgabe m where m.lernender_id = v_l) is distinct from v_ma then
+      raise exception 'COCKPIT-S2 PROBELAUF ABBRUCH: Mischkarten des Testkinds nach dem Zurückrollen verändert'; end if;
   end if;
   if n_mk = 0 then v_nicht := v_nicht || 'mischkarten-Vergleich (kein Kind mit Übungsantwort)'::text; end if;
-  raise exception '%', left(format('COCKPIT-S2 PROBELAUF %s – %s; mischkarten ohne Besprechung gleich %s/%s; %s Kinder gelesen (Kind:oben/unten)%s; Besprechung %s – ALLES zurückgerollt (nichts eingespielt)',
+  raise exception '%', left(format('COCKPIT-S2 PROBELAUF %s – %s; mischkarten ohne Besprechung gleich %s/%s; %s Kinder gelesen (Kind:oben/unten)%s; Besprechung %s%s – ALLES zurückgerollt (nichts eingespielt)',
     case when cardinality(v_nicht) = 0 and v_ok = 1 then 'bestanden' else 'NICHT vollständig (nicht geprüft: ' || array_to_string(v_nicht, ', ') || ')' end,
-    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_mk_gleich, n_mk, n_k, v_zahlen, case when v_ok = 1 then 'ok' else 'offen' end), 590);
+    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_mk_gleich, n_mk, n_k, v_zahlen, case when v_ok = 1 then 'ok' else 'offen' end,
+    case when v_ok = 1 then format(' (Testkind %s, Etappe %s/%s, %s offene Mischkarten in der Probe abgeschlossen)', v_l, v_e, v_lz, n_ma) else '' end), 590);
 """
     else:
         s += "  raise notice 'COCKPIT-S2 % – Regeln neu angelegt: %; mischkarten ohne Besprechung gleich %/%; % Kinder gelesen (Kind:oben/unten)%', v_kurz, n_regel, n_mk_gleich, n_mk, n_k, v_zahlen;\n"
@@ -729,25 +743,27 @@ order by 1, 2;
 """
 
 
-DIAGNOSE = """-- COCKPIT-S2: Diagnose der Probe-Lage „Nachprüfungskarte“ – REINE SELECT-Abfrage (ein JSON), schreibt nichts, keine temporären Objekte.
--- Erzeugt von tools/tests/cockpit_s2_einspielen.py. Braucht nur COCKPIT-S1 (live): die Größen von schule.cockpit_np_karten sind hier ausgeschrieben,
--- weil die S2-Funktionen live noch fehlen. Testkind = erstes aktives Kind mit ist_test (nur ID).
--- probe_alt: die Etappe, die die Probe bis Stand ea3d995a wählte (erste gelandete Etappe mit einer Übungsaufgabe Stufe 2/3);
--- je Etappe: Status, heute dran, offene Mischkarte, Fehlerstufe, Fehler-Aufgaben (seit Beginn, wie beim ersten „Besprochen“), Neue Aufgabe, Aufgaben mit
--- freigegeben / zählt / Stufe / Fehler / Neu / Kandidat; dazu wie viele Etappen eine Karte zuließen und welche die Probe jetzt wählt.
+DIAGNOSE = """-- COCKPIT-S2: Diagnose „Nachprüfungskarte möglich?“ für das Testkind – REINE SELECT-Abfrage (ein JSON), schreibt nichts, keine temporären Objekte.
+-- Erzeugt von tools/tests/cockpit_s2_einspielen.py. Braucht nur COCKPIT-S1 (live): die Größen von schule.cockpit_np_karten sind hier ausgeschrieben.
+-- Testkind = erstes aktives Kind mit ist_test (nur ID). Je gelandeter Etappe die Gründe, warum keine Karte möglich wäre:
+--   nicht_geprueft (Einheit nicht geprüft/freigegeben), heute_dran, offene_mischkarte_aktuell (jünger als 24 h – blockiert auch nach dem Nachtrag),
+--   offene_mischkarte_veraltet (älter als 24 h, noch nicht als verfallen markiert – blockierte bis Stand 2b25775e, jetzt nicht mehr),
+--   keine_uebung_stufe_2_3, nicht_zaehlend, keine_kandidaten (alle übrigen sind Fehler-Aufgaben oder die Neue Aufgabe);
+--   tageshoechstzahl: aktuelle offene Mischkarten aller Etappen >= Regel (obere Schätzung; gezählt werden nur Etappen mit offener Nachprüfung).
 with kind as (select l.id from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1),
-  et as (select k.einheit_id e, k.lernziel lz, e.status, (k.einheit_id, k.lernziel) = (select x.einheit_id, x.lernziel from schule.karte_stand x join schule.einheit y on y.id = x.einheit_id
-                   where x.lernender_id = kind.id and x.sitzt and y.status in ('geprueft', 'freigegeben')
-                     and exists (select 1 from schule.aufgabe a where a.einheit_id = x.einheit_id and a.variante_gruppe = x.lernziel and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3))
-                   order by x.einheit_id, x.lernziel limit 1) probe_alt
-           from kind join schule.karte_stand k on k.lernender_id = kind.id and k.sitzt join schule.einheit e on e.id = k.einheit_id),
+  et as (select k.einheit_id e, k.lernziel lz, e.status from kind join schule.karte_stand k on k.lernender_id = kind.id and k.sitzt join schule.einheit e on e.id = k.einheit_id),
   b as (select b.einheit_id, b.lernziel, b.aufgabe_id, max(b.stufe) stufe from kind cross join lateral schule.cockpit_bearbeitungen(kind.id, date '2000-01-01') b
          where b.falsch or b.selbst_berichtigt group by 1, 2, 3),
+  ma as (select a.einheit_id e, a.variante_gruppe lz, m.ausgegeben_am >= now() - interval '24 hours' aktuell from kind
+           join schule.misch_ausgabe m on m.lernender_id = kind.id and m.eingeloest_am is null and m.verfallen_am is null join schule.aufgabe a on a.id = m.aufgabe_id),
   e2 as (select et.*, (select coalesce(array_agg(b.aufgabe_id order by b.aufgabe_id), '{}') from b where b.einheit_id = et.e and b.lernziel = et.lz) fa,
                 (select coalesce(max(b.stufe), 2) from b where b.einheit_id = et.e and b.lernziel = et.lz) st,
                 schule.etappe_heute_beantwortet((select id from kind), et.e, et.lz) heute_dran,
-                (select count(*) from schule.misch_ausgabe m join schule.aufgabe a on a.id = m.aufgabe_id, kind
-                  where m.lernender_id = kind.id and m.eingeloest_am is null and m.verfallen_am is null and a.einheit_id = et.e and a.variante_gruppe = et.lz) offene_misch
+                (select count(*) from ma where ma.e = et.e and ma.lz = et.lz and ma.aktuell) misch_aktuell,
+                (select count(*) from ma where ma.e = et.e and ma.lz = et.lz and not ma.aktuell) misch_veraltet,
+                (select count(*) from schule.aufgabe a where a.einheit_id = et.e and a.variante_gruppe = et.lz and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3)) n_uebung,
+                (select count(*) from schule.aufgabe a where a.einheit_id = et.e and a.variante_gruppe = et.lz and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3)
+                    and schule.aufgabe_zaehlt(a)) n_zaehlend
            from et),
   e3 as (select e2.*, (select a.id from schule.aufgabe a, kind
                         where a.einheit_id = e2.e and a.variante_gruppe = e2.lz and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a)
@@ -756,23 +772,32 @@ with kind as (select l.id from schule.lernender l where l.ist_test and l.aktiv o
            from e2),
   e4 as (select e3.*, (select count(*) from schule.aufgabe a where a.einheit_id = e3.e and a.variante_gruppe = e3.lz and a.pool = 'uebung' and a.freigegeben
                           and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(e3.fa)) and a.id is distinct from e3.neu) kandidaten
-           from e3)
+           from e3),
+  e5 as (select e4.*, array_remove(array[
+                  case when e4.status not in ('geprueft', 'freigegeben') then 'nicht_geprueft' end,
+                  case when e4.heute_dran then 'heute_dran' end,
+                  case when e4.misch_aktuell > 0 then 'offene_mischkarte_aktuell' end,
+                  case when e4.misch_veraltet > 0 then 'offene_mischkarte_veraltet' end,
+                  case when e4.n_uebung = 0 then 'keine_uebung_stufe_2_3' end,
+                  case when e4.n_uebung > 0 and e4.n_zaehlend = 0 then 'nicht_zaehlend' end,
+                  case when e4.n_zaehlend > 0 and e4.kandidaten = 0 then 'keine_kandidaten' end,
+                  case when (select count(*) from ma where ma.aktuell) >= schule.wd_regel('cockpit_nachpruefung_je_lerntag', 3) then 'tageshoechstzahl' end], null) gruende
+           from e4)
 select jsonb_build_object(
   'kind_id', (select id from kind),
   'regel_je_lerntag', schule.wd_regel('cockpit_nachpruefung_je_lerntag', 3),
-  'etappen_gelandet', (select count(*) from e4),
-  'etappen_geprueft_freigegeben', (select count(*) from e4 where e4.status in ('geprueft', 'freigegeben')),
-  'etappen_mit_karte_moeglich', (select count(*) from e4 where e4.status in ('geprueft', 'freigegeben') and not e4.heute_dran and e4.offene_misch = 0 and e4.kandidaten > 0),
-  'probe_neu_waehlt', (select jsonb_build_object('einheit_id', e4.e, 'lernziel', e4.lz) from e4
-                        where e4.status in ('geprueft', 'freigegeben') and not e4.heute_dran and e4.offene_misch = 0 and e4.kandidaten > 0 order by e4.e, e4.lz limit 1),
-  'probe_alt', (select jsonb_build_object('einheit_id', e4.e, 'lernziel', e4.lz, 'status', e4.status, 'heute_dran', e4.heute_dran, 'offene_mischkarten', e4.offene_misch,
-                  'fehlerstufe', e4.st, 'fehler_aufgaben', to_jsonb(e4.fa), 'neue_aufgabe', e4.neu, 'kandidaten', e4.kandidaten,
-                  'aufgaben', (select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'pool', a.pool, 'stufe', a.stufe, 'freigegeben', a.freigegeben, 'zaehlt', schule.aufgabe_zaehlt(a),
-                                 'fehler', a.id = any(e4.fa), 'neu', a.id is not distinct from e4.neu,
-                                 'kandidat', a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(e4.fa)) and a.id is distinct from e4.neu)
-                                 order by a.stufe, a.id), '[]'::jsonb)
-                               from schule.aufgabe a where a.einheit_id = e4.e and a.variante_gruppe = e4.lz))
-                from e4 where e4.probe_alt))::text diagnose;
+  'offene_mischkarten', jsonb_build_object('aktuell', (select count(*) from ma where ma.aktuell), 'veraltet', (select count(*) from ma where not ma.aktuell),
+                                           'aelteste', (select min(m.ausgegeben_am) from kind join schule.misch_ausgabe m on m.lernender_id = kind.id and m.eingeloest_am is null and m.verfallen_am is null)),
+  'etappen_gelandet', (select count(*) from e5),
+  -- nach dem Nachtrag (veraltete offene Mischkarten blockieren nicht mehr) bzw. vorher
+  'etappen_mit_karte_moeglich', (select count(*) from e5 where cardinality(array_remove(e5.gruende, 'offene_mischkarte_veraltet')) = 0),
+  'etappen_mit_karte_moeglich_vorher', (select count(*) from e5 where cardinality(e5.gruende) = 0),
+  -- die neue Probe schließt offene Mischkarten der gewählten Etappe in ihrer Untertransaktion ab: sie braucht nur Status, nicht heute dran, Kandidaten
+  'probe_waehlt', (select jsonb_build_object('einheit_id', e5.e, 'lernziel', e5.lz) from e5
+                    where e5.status in ('geprueft', 'freigegeben') and not e5.heute_dran and e5.kandidaten > 0 order by e5.e, e5.lz limit 1),
+  'etappen', (select coalesce(jsonb_agg(jsonb_build_object('einheit_id', e5.e, 'lernziel', e5.lz, 'gruende', to_jsonb(e5.gruende), 'kandidaten', e5.kandidaten,
+                 'aufgaben_uebung_2_3', e5.n_uebung, 'fehler_aufgaben', cardinality(e5.fa), 'neue_aufgabe', e5.neu, 'offene_mischkarten', e5.misch_aktuell + e5.misch_veraltet)
+                 order by e5.e, e5.lz), '[]'::jsonb) from e5))::text diagnose;
 """
 
 

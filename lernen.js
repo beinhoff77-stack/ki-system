@@ -1813,22 +1813,223 @@ async function viewKind(arg) {
   // das andere Kind (bzw. die anderen) vorab laden – ohne Testkind
   setTimeout(() => { if (live()) (u.lernende || []).filter((c) => c.id !== id && !c.ist_test).forEach((c) => lernReiterVorladen(c.id, reiter)); }, 300);
 }
+// ---------- 0.99.6: Kind-Seite des Lehrers, Reiter Überblick (Entwurf 4, inhalte/design/kindseite/entwurf4 im Zweig helfer-design-ww5) ----------
+// Oben „Entwicklung“ (letzte 7 Tage als Ortstage des Kindes, Ziel, Stand je Klasse × Schulart, „Details“ mit Vorwoche); darunter drei Abschnitte, jeder Flug in genau
+// einem: „Gerade dran“ (stufe dran, auch Flugtest offen), „Als nächstes“ (stufe kommt, im Plan, noch keine Etappe angefangen), „Fertig“ (komplett/wiederholung;
+// nach Flug | nach Tag; letzte 7 Tage, Älteres aufklappbar; „Kann schon, ohne Datum“); Rest als schlanke Zeilen (Zu besprechen, Fahrplan ändern, Ziel pflegen,
+// Verwaltung, Notiz). Quellen: schule_reise_karte (Flüge, Land, Städte, Stufe, Stempel = Flugtest-Datum, Plan-Platz), schule_lernstand (Lerntage, woche,
+// sitzt_am je Etappe), schule_lehrplan_matrix (Stand je Klasse × Schulart, test_offen), schule_cockpit_lesen (Zahl „Zu besprechen“), schule_plan_lesen (Notiz),
+// Übersicht (Ziel). Unbekannter Stand erscheint nie als Nullen, sondern als „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (liest frisch).
+const LERN_KS_SICHT = 7; // Tage (Ortstage des Kindes), heute eingeschlossen
+let lernKsModus = (() => { try { return localStorage.getItem('lern_ks_fertig') === 'tag' ? 'tag' : 'flug'; } catch { return 'flug'; } })();
+const lernKsTag = (iso) => (iso ? lernOrtTag(iso) : null); // Kalendertag in Ortszeit (reine Tage bleiben)
+const lernKsSeit = (iso) => { const t = lernKsTag(iso); return t ? lernTageSeit(t) : null; };
+const lernKsKurz = (tag) => { const d = new Date(tag + 'T12:00:00'); return Number.isNaN(d.getTime()) ? '' : `${d.getDate()}.${d.getMonth() + 1}.`; };
+const lernKsLang = (tag) => { const d = new Date(tag + 'T12:00:00'); return Number.isNaN(d.getTime()) ? '' : `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`; };
+const lernKsTagVor = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return lernIso(d); };
+const nEt2 = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
+const nFl = (n) => `${n} ${n === 1 ? 'Flug' : 'Flüge'}`;
+// Zeichen statt Wort-Marken (Entwurf 4): ✓ gelandet · ↺ wieder offen · ▶ angefangen · ○ offen · ★ Flugtest bestanden
+const LERN_KS_ZK = { g: ['✓', 'gelandet'], w: ['↺', 'wieder offen'], a: ['▶', 'angefangen'], o: ['○', 'offen'] };
+const lernKsZk = (art) => el('span', { class: 'zk ' + art, title: LERN_KS_ZK[art][1], 'aria-label': LERN_KS_ZK[art][1] }, LERN_KS_ZK[art][0]);
+const lernKsStern = () => el('span', { class: 'zk ft', title: 'Flugtest bestanden', 'aria-label': 'Flugtest bestanden' }, '★');
+// Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
+function lernKsFluege(k, rk, ls, M) {
+  const einheitVon = new Map([...lernEinheitThema].map(([e, t]) => [Number(t), Number(e)]));
+  const karten = new Map((Array.isArray(ls?.einheiten) ? ls.einheiten : []).map((e) => [Number(e.einheit_id), new Map((Array.isArray(e.karten) ? e.karten : []).map((x) => [x.lernziel, x]))]));
+  const mxSt = (tid) => { const x = M?.by?.get(Number(tid)); return x ? lernMxStufe(x, k) : null; };
+  const alle = (rk?.kontinente || []).flatMap((ko) => (ko.fluege || []).map((f) => ({ ...f, kontinent: ko.reise || ko.themengebiet || '' })));
+  return alle.map((f) => {
+    const kk = karten.get(einheitVon.get(Number(f.thema_id)));
+    const es = (f.staedte || []).filter((c) => c.pflicht !== false || ['gelandet', 'sicher', 'wieder_offen', 'begonnen'].includes(c.stand)).map((c) => {
+      const kx = kk?.get(c.lernziel); const am = kx?.sitzt && kx.sitzt_am ? lernKsTag(kx.sitzt_am) : null;
+      const art = c.stand === 'gelandet' || c.stand === 'sicher' ? 'g' : c.stand === 'wieder_offen' ? 'w' : c.stand === 'begonnen' ? 'a' : 'o';
+      return { titel: c.titel || lernZielName(c.lernziel), stadt: c.name || '', lernziel: c.lernziel, art, am }; });
+    const n = Number(f.etappen) || es.length; const g = Number(f.gelandet) || es.filter((x) => x.art === 'g').length;
+    const s = mxSt(f.thema_id); const testOffen = f.stufe === 'dran' && (s && 'test_offen' in s ? !!s.test_offen : n > 0 && g >= n); // ohne Angabe der Matrix: alle Etappen gelandet, Flug noch dran
+    const angefangen = g > 0 || es.some((x) => x.art !== 'o');
+    const fertigAm = f.stempel_am ? lernKsTag(f.stempel_am) : es.map((x) => x.am).filter(Boolean).sort().pop() || null;
+    return { id: Number(f.thema_id), titel: f.titel || 'Flug', land: f.land || '', stufe: f.stufe, gesetzt: f.gesetzt, im_plan: !!f.im_plan, platz: f.plan_platz ?? null, zusatz: !!f.zusatz,
+      n, g, es, testOffen, angefangen, stempel: f.stempel_am ? lernKsTag(f.stempel_am) : null, fertigAm }; });
+}
+function lernKindseite(k, { u, ls, rk, M, ck, p, wk }) {
+  const S = lernKindseite.zustand.get(k.id) || { sec: { dran: false, naech: false, fertig: false, dev: false, kann: false }, auf: new Set(), tag: new Set(), tagFl: new Set(), alt: false, ziel: false };
+  lernKindseite.zustand.set(k.id, S);
+  const wurzel = el('div', { class: 'ks', 'aria-label': 'Überblick' });
+  const lsOk = Array.isArray(ls?.lerntage); const rkOk = !!rk && Array.isArray(rk.kontinente);
+  const FL = rkOk ? lernKsFluege(k, rk, ls, M) : [];
+  const dran = FL.filter((f) => f.stufe === 'dran').sort((a, b) => (a.platz ?? 1e9) - (b.platz ?? 1e9));
+  const naech = FL.filter((f) => f.stufe === 'kommt' && f.im_plan && !f.angefangen).sort((a, b) => (a.platz ?? 1e9) - (b.platz ?? 1e9));
+  const fertigAlle = FL.filter((f) => f.stufe === 'komplett' || f.stufe === 'wiederholung');
+  const kann = fertigAlle.filter((f) => !f.fertigAm); // „kann schon“ (gesetzt) ohne Landedatum und ohne Flugtest
+  const fertig = fertigAlle.filter((f) => f.fertigAm).sort((a, b) => String(b.fertigAm).localeCompare(String(a.fertigAm)));
+  const inSicht = (tag) => tag && lernTageSeit(tag) < LERN_KS_SICHT;
+  const neu = () => { const fok = document.activeElement?.dataset?.fk; lernErsetze(wurzel, ...teile()); if (fok) wurzel.querySelector(`[data-fk="${CSS.escape(fok)}"]`)?.focus({ preventScroll: true }); };
+  const nochmal = el('button', { type: 'button', class: 'secondary ks-nochmal', onclick: () => lernNochmal(k.id) }, 'Erneut versuchen');
+  const unbekannt = (was) => el('p', { class: 'ks-unbekannt', role: 'status' }, el('span', {}, `${was}: Stand gerade nicht abrufbar`), nochmal.cloneNode(true));
+  wurzel.addEventListener('click', (ev) => { if (ev.target.closest('.ks-nochmal')) lernNochmal(k.id); });
+  const kz = (fk, offen, titel, rechts, fn, cls = '') => el('button', { type: 'button', class: 'kz ' + cls, 'data-fk': fk, 'aria-expanded': offen === null ? null : String(offen), onclick: () => { fn(); neu(); } },
+    offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
+  const nm = (f) => [f.titel, f.land ? el('em', {}, '· ' + f.land) : null];
+  const etappenListe = (f, { datum = true, flugtest = false } = {}) => el('ul', { class: 'ke' },
+    ...f.es.map((x) => el('li', {}, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
+      datum ? el('span', { class: 'r' }, lernKsZk(x.art), x.am && x.art === 'g' ? lernKsKurz(x.am) : '') : null)),
+    flugtest ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, 'offen'))) : null);
+  const kopf = (sec, titel, zahl, cls = '') => el('button', { type: 'button', class: 'kah ' + cls, 'data-fk': 'h:' + sec, 'aria-expanded': String(!!S.sec[sec]), onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } },
+    el('i', { 'aria-hidden': 'true' }, '▸'), titel, el('span', { class: 'zahl' }, '· ' + zahl));
+  const lehrplan = (thema) => { if (thema) lernPlanZiel = { kind: k.id, thema }; route('kind', `${k.id}-lehrplan`); };
+  const fahrplan = () => { lernLwStart = { kind: k.id, fahrplan: true }; lehrplan(null); };
+  // ---------- Entwicklung ----------
+  function entwicklung() {
+    const a = S.sec.dev; const z = 'ziel' in k ? lernZdAktuell(k.id, k.ziel && typeof k.ziel === 'object' ? k.ziel : null) : undefined;
+    const lage = z ? LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose : null;
+    const ziel = z === undefined ? null : !z ? [el('b', {}, 'Kein Ziel gesetzt'), ' ', el('button', { type: 'button', class: 'klink', 'data-fk': 'ziel-setzen', onclick: () => { S.ziel = true; neu(); wurzel.querySelector('.lr-zd-lehrer')?.scrollIntoView({ block: 'nearest' }); } }, 'Ziel setzen')]
+      : [el('b', {}, `Ziel ${lernZdKurz(z.zieldatum)}`), ' · ', el('span', { class: 'lg ' + lage[2] }, lage[0])];
+    let woche;
+    if (!lsOk) woche = [unbekannt('Letzte 7 Tage')];
+    else {
+      const lt = ls.lerntage.map(String); const zaehl = (von, bis) => lt.filter((t) => { const s = lernTageSeit(t.slice(0, 10)); return s >= von && s < bis; }).length;
+      const et = (von, bis) => FL.reduce((s, f) => s + f.es.filter((x) => x.art === 'g' && x.am && lernTageSeit(x.am) >= von && lernTageSeit(x.am) < bis).length, 0);
+      const fl = (von, bis) => fertig.filter((f) => f.stempel && lernTageSeit(f.stempel) >= von && lernTageSeit(f.stempel) < bis).length;
+      const w = ls.woche && typeof ls.woche === 'object' ? ls.woche : null; const auf = lernCkN(w?.aufgaben, null), ri = lernCkN(w?.richtig, null);
+      const l = lernKindLage(u, k, ls); const zul = l.seit === null ? 'kein Lerntag in 4 Wochen' : l.seit === 0 ? 'zuletzt heute' : l.seit === 1 ? 'zuletzt gestern' : `zuletzt am ${lernTag(l.zuletzt)}`;
+      const u0 = (b, t) => el('span', { class: 'u' }, el('b', {}, b), ' ' + t);
+      woche = [el('p', { class: 'ks-w7' }, u0(String(zaehl(0, 7)), zaehl(0, 7) === 1 ? 'Lerntag' : 'Lerntage'), ' · ', auf === null ? el('span', { class: 'u' }, 'Bordkarten unbekannt') : u0(String(auf), 'Bordkarten'), ' · ',
+          auf ? u0(`${lernPz(ri || 0, auf)} %`, 'richtig') : el('span', { class: 'u' }, '– richtig'), ' · ', rkOk ? u0(String(et(0, 7)), 'Etappen') : el('span', { class: 'u' }, 'Etappen unbekannt'), ' · ', rkOk ? u0(String(fl(0, 7)), fl(0, 7) === 1 ? 'Flug' : 'Flüge') : el('span', { class: 'u' }, 'Flüge unbekannt')),
+        el('p', { class: 'ks-ziel' }, ziel, ziel ? ' · ' : null, el('span', { class: 'u z' + (l.seit === null || l.seit > 2 ? ' alt' : '') }, zul)),
+        a ? el('p', { class: 'ex' }, `Vorwoche: ${zaehl(7, 14)} ${zaehl(7, 14) === 1 ? 'Lerntag' : 'Lerntage'}${rkOk ? ` · ${nEt2(et(7, 14))} · ${nFl(fl(7, 14))}` : ''} (Bordkarten der Vorwoche liefert der Server nicht)`,
+          z && typeof z === 'object' && z.zieldatum ? [el('br'), `Ziel: ${[lernZdAbstand(z), lernZdZahl(z.noetig_je_lerntag) ? `nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag` : null].filter(Boolean).join(' · ') || (LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose)[1]}`] : null,
+          [el('br'), 'Einstufung: ', lernStandZellen(u, k).map((x) => `${x.y.kurz} ${x.lang || x.text}`).join(' · ')],
+          ...(k.zusatz_plan || []).filter((x) => !x.geschafft).map((x) => [el('br'), `+ Zusatz eingeplant: ${M?.by?.get(Number(x.thema_id))?.titel || 'Thema ' + x.thema_id} (${Number(x.gelandet) || 0} von ${Number(x.etappen) || 0} Etappen) – zählt nicht mit`])) : null];
+    }
+    // Stand je Klasse × Schulart (Hauptschulart zuerst und hervorgehoben); zu: Klassen unter der eigenen zusammengefasst (Minimum), eigene, nächste
+    let tab = null;
+    if (M) {
+      const sa0 = LERN_MX_SA[k.schulart] ? k.schulart : 'gym_by'; const sas = [sa0, ...Object.keys(LERN_MX_SA).filter((x) => x !== sa0)];
+      const kl = Number(k.klasse) || 5; const st = (x) => lernMxStufe(x, k);
+      const pz = (sa, kk) => { const r = (sa === sa0 ? lernLwRingAusStand(k.schuljahr_stand, sa, kk) : null) || lernLwRing(M.themen, st, sa, kk, lernKindGruppe(sa, k)); return r.alle ? r.pz : null; };
+      const unter = LERN_MX_KL.filter((x) => x < kl); const zeilen = a ? LERN_MX_KL.map((x) => [x]) : [unter.length ? unter : null, [kl], LERN_MX_KL.includes(kl + 1) ? [kl + 1] : null].filter(Boolean);
+      const zelle = (v, haupt) => el('td', { class: haupt ? 'm' : 'v' }, el('span', { class: 'mb', 'aria-hidden': 'true' }, el('i', { style: `width:${v ?? 0}%` })), v === null ? '–' : `${v} %`);
+      tab = el('table', { class: 'kdt' }, el('caption', { class: 'lw-vh' }, 'Stand: Anteil der gelandeten Pflicht-Etappen je Klasse und Schulart'),
+        el('thead', {}, el('tr', {}, el('th', { scope: 'col' }), ...sas.map((sa, i) => el('th', { scope: 'col', class: i === 0 ? 'h' : '' }, LERN_MX_SA[sa][0])))),
+        el('tbody', {}, ...zeilen.map((ks) => { const name = ks.length > 1 ? `Kl. ${ks[0]}–${ks[ks.length - 1]}` : `Kl. ${ks[0]}`;
+          return el('tr', { class: ks.length === 1 && ks[0] === kl ? 'k' : '' }, el('th', { scope: 'row' }, name),
+            ...sas.map((sa, i) => { const vs = ks.map((x) => pz(sa, x)).filter((v) => v !== null); return zelle(vs.length ? Math.min(...vs) : null, i === 0); })); })));
+    } else tab = el('p', { class: 'ks-unbekannt small' }, 'Stand je Klasse: gerade nicht abrufbar');
+    return el('section', { class: 'kdev', 'aria-label': 'Entwicklung' },
+      el('div', { class: 'kdw' }, el('div', { class: 'kdh' }, el('span', {}, 'Letzte 7 Tage'), lsOk ? el('button', { type: 'button', 'data-fk': 'dev', 'aria-expanded': String(!!a), onclick: () => { S.sec.dev = !S.sec.dev; neu(); } }, a ? 'weniger' : 'Details') : null), ...woche),
+      tab);
+  }
+  // ---------- Gerade dran · Als nächstes · Fertig ----------
+  function dranSek() {
+    if (!rkOk) return el('section', { class: 'kab dran', 'aria-label': 'Gerade dran' }, el('div', { class: 'kah dr' }, 'Gerade dran'), unbekannt('Flüge'));
+    // Kopf „Gerade dran“ klappt alle Flüge des Abschnitts auf bzw. zu (Entwurf 4); die Flugzeilen stehen immer da
+    const kopfD = el('button', { type: 'button', class: 'kah dr', 'data-fk': 'h:dran', 'aria-expanded': String(!!S.sec.dran), onclick: () => { S.sec.dran = !S.sec.dran; dran.forEach((f) => (S.sec.dran ? S.auf.add('d' + f.id) : S.auf.delete('d' + f.id))); neu(); } },
+      el('i', { 'aria-hidden': 'true' }, '▸'), 'Gerade dran', el('span', { class: 'zahl' }, '· ' + dran.length));
+    const offen = true;
+    return el('section', { class: 'kab dran', 'aria-label': 'Gerade dran' }, kopfD,
+      !dran.length ? el('p', { class: 'kleer' }, 'Gerade ist kein Flug angefangen.') : null,
+      offen ? el('ul', { class: 'ks-l' }, ...dran.map((f) => { const a = S.auf.has('d' + f.id);
+        const rechts = f.testOffen ? [`${f.g}/${f.n}`, el('span', { class: 'kfo' }, 'Test offen')] : [`${f.g}/${f.n}`, el('span', { class: 'kb', role: 'img', 'aria-label': `${f.g} von ${f.n} Etappen gelandet` }, el('i', { style: `width:${lernPz(Math.min(f.g, f.n), f.n)}%` }))];
+        return el('li', {}, kz('d' + f.id, a, nm(f), rechts, () => { if (a) S.auf.delete('d' + f.id); else S.auf.add('d' + f.id); }), a ? etappenListe(f, { flugtest: f.testOffen }) : null); })) : null,
+      dran.some((f) => S.auf.has('d' + f.id)) ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', onclick: () => lehrplan(dran[0].id) }, 'Im Lehrplan öffnen')) : null);
+  }
+  function naechSek() {
+    if (!rkOk) return null; const a = S.sec.naech;
+    return el('section', { class: 'kab naech', 'aria-label': 'Als nächstes' }, kopf('naech', 'Als nächstes', naech.length),
+      !naech.length ? el('p', { class: 'kleer' }, 'Nichts weiter im Fahrplan.') : !a ? kz('naech-eins', null, naech.slice(0, 4).map((f) => f.titel).join(' · ') + (naech.length > 4 ? ' …' : ''), null, () => { S.sec.naech = true; }, 'eins')
+        : el('ul', { class: 'ks-l' }, ...naech.map((f, i) => { const o = S.auf.has('n' + f.id);
+          return el('li', {}, kz('n' + f.id, o, [el('span', { class: 'lw-nr nr' }, String(i + 1)), ...nm(f)], nEt2(f.n), () => { if (o) S.auf.delete('n' + f.id); else S.auf.add('n' + f.id); }),
+            o ? etappenListe(f, { datum: false }) : null); })),
+      a || !naech.length ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern')) : null);
+  }
+  function tagListe(von, bis) { // Tage von … bis (Tage zurück), jüngster zuerst; Tage ohne Landung zusammengefasst
+    const lt = new Set(lsOk ? ls.lerntage.map((x) => String(x).slice(0, 10)) : []); const out = []; let leer = [];
+    const leerAus = () => { if (!leer.length) return; const a = leer[0], b = leer[leer.length - 1]; const istLt = lt.has(a);
+      out.push(el('p', { class: 'kleer' }, `${leer.length > 1 ? `${lernKsLang(b)} – ${lernKsLang(a)}` : lernKsLang(a)} · ${istLt ? 'Lerntag, keine Landung' : 'kein Lerntag'}`)); leer = []; };
+    for (let n = von; n < bis; n++) {
+      const tag = lernKsTagVor(n);
+      const fl = FL.map((f) => ({ f, e: f.es.filter((x) => x.art === 'g' && x.am === tag), t: f.stempel === tag })).filter((x) => x.e.length || x.t);
+      if (!fl.length) { if (leer.length && lt.has(leer[0]) !== lt.has(tag)) leerAus(); leer.push(tag); continue; }
+      leerAus();
+      const ne = fl.reduce((s, x) => s + x.e.length, 0), nt = fl.filter((x) => x.t).length, a = S.tag.has(tag);
+      out.push(el('div', { class: 'kd' }, kz('t' + tag, a, [el('b', {}, lernKsLang(tag)), n === 0 ? el('em', {}, 'heute') : n === 1 ? el('em', {}, 'gestern') : null], [ne ? nEt2(ne) : '', ne && nt ? ' · ' : '', nt ? `${nt} ★` : ''], () => { if (a) S.tag.delete(tag); else S.tag.add(tag); }),
+        a ? fl.map((x) => { const key = tag + ':' + x.f.id, o = S.tagFl.has(key);
+          return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }),
+            o ? el('ul', { class: 'ke' }, ...x.e.map((e) => el('li', {}, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
+              x.t ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern())) : null) : null); }) : null));
+    }
+    leerAus(); return out;
+  }
+  function fertigSek() {
+    if (!rkOk) return null;
+    const tagMode = lernKsModus === 'tag'; const a = S.sec.fertig;
+    const sicht = fertig.filter((f) => inSicht(f.fertigAm)), alt = fertig.filter((f) => !inSicht(f.fertigAm));
+    const tageMit = (von, bis) => { let n = 0; for (let i = von; i < bis; i++) { const t = lernKsTagVor(i); if (FL.some((f) => f.stempel === t || f.es.some((x) => x.art === 'g' && x.am === t))) n++; } return n; };
+    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }),
+      o ? etappenListe(f, { flugtest: !!f.stempel }) : null); };
+    const zahl = tagMode ? `${tageMit(0, LERN_KS_SICHT)} ${tageMit(0, LERN_KS_SICHT) === 1 ? 'Lerntag' : 'Lerntage'} mit Landung` : `${sicht.length} in 7 Tagen`;
+    let body;
+    if (!fertig.length && !kann.length) body = [el('p', { class: 'kleer' }, 'Noch kein Flug fertig.')];
+    else if (!a) {
+      const erster = tagMode ? tagListe(0, 1) : sicht.length ? [el('ul', { class: 'ks-l' }, zeile(sicht[0]))] : [];
+      const weitere = tagMode ? Math.max(0, tageMit(0, LERN_KS_SICHT) - tageMit(0, 1)) : Math.max(0, sicht.length - 1);
+      body = [...erster, !tagMode && !sicht.length ? el('p', { class: 'kleer' }, 'In den letzten 7 Tagen kein Flug fertig.') : null,
+        kz('m-fertig', false, `${weitere ? `${weitere} weitere${tagMode ? (weitere === 1 ? ' Tag' : ' Tage') : ''}` : 'alles anzeigen'}`, null, () => { S.sec.fertig = true; }, 'mehr')];
+    } else {
+      const liste = tagMode ? [...tagListe(0, LERN_KS_SICHT), ...(S.alt ? tagListe(LERN_KS_SICHT, 2 * LERN_KS_SICHT) : [])]
+        : [el('ul', { class: 'ks-l' }, ...sicht.map(zeile), ...(S.alt ? alt.map(zeile) : []))];
+      const ka = S.sec.kann; const nAlt = tagMode ? tageMit(LERN_KS_SICHT, 2 * LERN_KS_SICHT) : alt.length;
+      body = [...liste, !tagMode && !sicht.length && !S.alt ? el('p', { class: 'kleer' }, 'In den letzten 7 Tagen kein Flug fertig.') : null,
+        kann.length ? kz('kann', ka, `Kann schon, ohne Datum · ${nFl(kann.length)}`, null, () => { S.sec.kann = !S.sec.kann; }, 'mehr kann') : null,
+        kann.length && ka ? el('ul', { class: 'ke' }, ...kann.map((f) => el('li', {}, el('span', { class: 'n' }, f.titel, f.land ? el('em', {}, '· ' + f.land) : null)))) : null,
+        nAlt || S.alt ? el('div', { class: 'kfuss' }, el('button', { type: 'button', 'data-fk': 'alt', onclick: () => { S.alt = !S.alt; neu(); } }, S.alt ? 'Ältere ausblenden' : `Ältere anzeigen · ${nAlt} ${tagMode ? (nAlt === 1 ? 'Lerntag' : 'Lerntage') : nAlt === 1 ? 'Flug' : 'Flüge'}`)) : null];
+    }
+    const um = (m, t) => el('button', { type: 'button', 'data-fk': 'um:' + m, 'aria-pressed': String(lernKsModus === m), onclick: () => { lernKsModus = m; try { localStorage.setItem('lern_ks_fertig', m); } catch { /* ohne Speicher */ } neu(); } }, t);
+    return el('section', { class: 'kab fertig', 'aria-label': 'Fertig' }, el('div', { class: 'kfh' }, kopf('fertig', 'Fertig', zahl), el('span', { class: 'kum', role: 'group', 'aria-label': 'Ansicht' }, um('flug', 'nach Flug'), um('tag', 'nach Tag'))), ...body);
+  }
+  // ---------- Rest ----------
+  function rest() {
+    let zb;
+    const oben = ck?.art === 'ok' ? (ck.r.fluege || []).flatMap((f) => (f.etappen || []).filter((e) => e.bereich === 'oben').map((e) => e.titel || lernZielName(e.lernziel))) : null;
+    const n = ck?.art === 'ok' ? lernCockpitOben(ck.r) : ck?.art === 'alt' && wk ? lernCkN(wk.zu_besprechen, null) : null;
+    const ziel = `#/kind/${k.id}-wackelt`;
+    if (n === null && ck?.art === 'alt') zb = el('a', { class: 'zbz leer', href: ziel }, el('span', { class: 't' }, 'Zu „Was wackelt“'), el('span', { class: 'go', 'aria-hidden': 'true' }, '›')); // Server ohne Zählung
+    else if (n === null) zb = el('div', { class: 'zbz leer' }, el('span', { class: 't' }, 'Zu besprechen'), el('span', { class: 'u' }, 'Stand gerade nicht abrufbar'), nochmal.cloneNode(true));
+    else if (n) zb = el('a', { class: 'zbz', href: ziel }, el('span', { class: 't' }, `Zu besprechen · ${n}`), el('span', { class: 'u' }, oben ? oben.slice(0, 3).join(', ') + (oben.length > 3 ? ' …' : '') : ''), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'), el('span', { class: 'lw-vh' }, ' – zu Was wackelt'));
+    else zb = el('a', { class: 'zbz leer', href: ziel }, el('span', { class: 't' }, 'Nichts zu besprechen'), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
+    const nz = (p?.notizen || []).slice().sort((a, b) => String(b.am || '').localeCompare(String(a.am || '')))[0] || null;
+    return el('section', { class: 'kr', 'aria-label': 'Weiteres' }, zb,
+      el('div', { class: 'drei' }, el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern'),
+        'ziel' in k ? el('button', { type: 'button', 'data-fk': 'ziel', 'aria-expanded': String(!!S.ziel), onclick: () => { S.ziel = !S.ziel; neu(); if (S.ziel) wurzel.querySelector('.lr-zd-lehrer')?.scrollIntoView({ block: 'nearest' }); } }, 'Ziel pflegen') : null,
+        el('button', { type: 'button', onclick: () => lernEinstellenBlatt(k.id) }, 'Verwaltung')),
+      el('div', { class: 'nz' }, el('b', {}, 'NOTIZ'), el('span', { class: 'tx' }, nz ? nz.text : p ? 'Keine Notiz.' : 'Notiz gerade nicht abrufbar.'), el('button', { type: 'button', onclick: () => lernEinstellenBlatt(k.id) }, 'Bearbeiten')));
+  }
+  let zielKarte = null;
+  function teile() {
+    const legende = S.auf.size || (lernKsModus === 'tag' && S.sec.fertig) ? el('p', { class: 'kleg' }, '✓ gelandet · ↺ wieder offen · ▶ angefangen · ○ offen · ★ Flugtest bestanden') : null;
+    if (S.ziel && !zielKarte) zielKarte = lernZdLehrerKarte(k);
+    return [entwicklung(), el('div', { class: 'kk' }, dranSek(), naechSek(), fertigSek()), legende, rest(), S.ziel && zielKarte ? zielKarte : null];
+  }
+  lernErsetze(wurzel, ...teile());
+  return wurzel;
+}
+lernKindseite.zustand = new Map(); // je Kind: was aufgeklappt ist (bleibt beim Neuzeichnen)
 async function viewKindUeberblick(id) {
   setChrome('Überblick', { back: true, showTabs: false });
   const live = viewGuard();
   lernLaden();
-  const [u, ls, wk, p, mx] = await Promise.all([lernCall('schule_uebersicht'), lernCall('schule_lernstand', { lernender_id: id }).catch(() => null), lernWackeltLesen(id),
-    lernCall('schule_plan_lesen', { lernender_id: id }).catch(() => null), lernMxLaden().then((d) => (d.matrix && !(d.kinder || []).some((c) => c.id === id) ? lernMxLaden(true) : d)).catch(() => null)]);
+  // 0.99.6: Kind-Seite nach Entwurf 4 – alle Quellen gleichzeitig; jede darf fehlen (dann „Stand gerade nicht abrufbar“ an ihrer Stelle)
+  const [u, ls, p, mx, rk, ck] = await Promise.all([lernCall('schule_uebersicht'), lernCall('schule_lernstand', { lernender_id: id }).catch(() => null),
+    lernCall('schule_plan_lesen', { lernender_id: id }).catch(() => null), lernMxLaden().then((d) => (d.matrix && !(d.kinder || []).some((c) => c.id === id) ? lernMxLaden(true) : d)).catch(() => null),
+    lernReiseKarte(id).catch(() => null), lernCockpitAlt(id) ? Promise.resolve({ art: 'alt' }) : lernCockpitHolen(id)]);
   if (!live()) return;
+  lernEinheitThemenMerken(u);
   const k = (u.lernende || []).find((x) => x.id === id); if (!k) { route('lernen'); return; }
   $('#title').textContent = k.name;
-  // LZ-App S2: keine doppelten Karten mehr („Lernt es?“, „Wo hakt es?“, „Wo steht es?“, „Was kommt?“ sind in den neuen Karten aufgegangen)
-  const l = lernKindLage(u, k, ls);
-  const geschafft = lernGeschaffteFluege(u, k, ls).slice(0, 3);
-  const karten = lernUeberblickKarten(k, { u, ls, wk, p, mx, l, geschafft }); const zk = lernZdLehrerKarte(k); if (zk) karten.append(zk); // App-24: Karte „ZIEL“ am Ende (ohne Feld ziel: nichts)
-  lernErsetze(main,
-    karten,
-    lernExpeditionenKind(u, k)); // LW-3b: Expeditionen stehen im Überblick (nicht mehr unter der Matrix)
+  const wk = ck.art === 'alt' ? await lernWackeltLesen(id) : null; if (!live()) return; // Server ohne Cockpit: Zahl wie bisher
+  const M = mx && (mx.themen || []).length ? lernMxDaten(mx) : null;
+  lernErsetze(main, lernKindseite(k, { u, ls, rk, M, ck, p, wk }), lernExpeditionenKind(u, k)); // LW-3b: Expeditionen stehen im Überblick
 }
 // LW-3 (1a): Überblick-Karten mit Sprüngen – Gerade dran (→ Lehrplan mit dem Thema), Als Nächstes (→ Fahrplan), Zu besprechen (→ Was wackelt),
 // Diese Woche, Stand um die Klasse des Kindes (Ringe wie im Reiter „Lehrplan“). Die bisherigen vier Fragen stehen darunter.

@@ -1,0 +1,11 @@
+{
+  "VT5-111": {"antwort": [8, 96], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-116": {"antwort": [150, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel: Kante 5 nur durch Ausprobieren gefunden; Wurzeln stehen nicht in den Lernkarten."},
+  "VT5-120": {"antwort": 5, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht: Kante 5 durch Ausprobieren (6 · 5 · 5 = 150)."},
+  "VT5-121": {"antwort": [69, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer Tür und Fenster nicht abzieht, rechnet 74 m² gestrichen; die Eimerzahl bleibt dann 5.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-125": {"antwort": 10, "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer die 400 cm² des Bodens nicht abzieht, rechnet 1 200 : 4 = 300 cm² je Wand und kommt auf 15 cm Höhe.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-126": {"antwort": 4, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel: beide Körper nur als Text beschrieben; ich habe die Berührflächen im Kopf gezählt."},
+  "VT5-129": {"antwort": [18, 26], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-131": {"antwort": "C", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer nur eine Kante ansieht und ‚alles dreimal' denkt, wählt A.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-134": {"antwort": [54, 4], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer das Verhältnis umdreht (kleiner durch großer), kommt auf 0,25 statt 4.", "lesen": "einmal", "unsicher": "leicht"}
+}

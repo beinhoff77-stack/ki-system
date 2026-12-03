@@ -1,0 +1,5 @@
+VT5-101: ok  Soll [4.0, 30.0] Ist [4.0, 30.0] | unbekannte Wörter [] | zweite Lesart Wer ‚2 € größerer Faktor' als 2 € mehr für 5 kg versteht, rechnet bei B 22 € statt 30 €. | einmal gelesen
+VT5-106: ok  Soll B Ist B | unbekannte Wörter ['Linienstück (nicht erklärt; ich verstehe: Strecke zwischen zwei Punkten)'] | zweite Lesart Wer die Regel umdreht (schnelles Steigen heißt weites Gefäß), wählt A. | einmal gelesen
+VT5-108: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Linienstück (nicht erklärt)'] | zweite Lesart Wer die Achsen vertauscht und die 20 auf der Zeit-Achse sucht, liest eine andere Stelle ab. | einmal gelesen
+FEHLT in den Antworten: VT5-036, VT5-037, VT5-038, VT5-039, VT5-040, VT5-041, VT5-042, VT5-043, VT5-044, VT5-045, VT5-046, VT5-047, VT5-048, VT5-049, VT5-050, VT5-102, VT5-103, VT5-104, VT5-105, VT5-107, VT5-109, VT5-110
+3 Aufgaben, 3 mit Befund, 22 ohne Antwort

@@ -1,0 +1,11 @@
+VT4-056: ok  Soll [3.0, 4.0] Ist [3.0, 4.0] | unbekannte Wörter ['natürliche Zahlen (Fachwort, nicht in den Lernkarten erklärt)'] | zweite Lesart Wären a und b auch negativ erlaubt, gäbe es a = −4 und b = −3 als weitere Lösung. | einmal gelesen
+VT4-057: ok  Soll [2.0, -10.0] Ist [2.0, -10.0] | unbekannte Wörter ['Zahlglied'] | zweite Lesart - | einmal gelesen
+VT4-058: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-059: ok  Soll 26.0 Ist 26.0 | unbekannte Wörter [] | zweite Lesart Ändert man nur eine Seite (x + 4) · x, kommt 40 heraus. | ZWEIMAL GELESEN (kürzen)
+VT4-060: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-061: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wer das Minus vor (x − 3)² übersieht, bleibt bei 2x² + 18 = 12x + 5 und hat eine andere Lösungsmenge. | ZWEIMAL GELESEN (kürzen)
+VT4-062: ok  Soll [1.0, 4.0] Ist [1.0, 4.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-063: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-064: ok  Soll 8.0 Ist 8.0 | unbekannte Wörter [] | zweite Lesart Ändert man nur eine Seite (x − 2) · x, gilt 2x = 28 und x = 14. | ZWEIMAL GELESEN (kürzen)
+VT4-065: ok  Soll 33.0 Ist 33.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+10 Aufgaben, 5 mit Befund

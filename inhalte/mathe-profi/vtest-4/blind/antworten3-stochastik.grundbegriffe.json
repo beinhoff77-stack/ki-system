@@ -1,0 +1,8 @@
+{
+ "VT4-066": {"antwort": 15, "unbekannte_woerter": ["Paar-Schreibweise (rot | blau) und (3 | 5) (nicht erklärt)"], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+ "VT4-067": {"antwort": [2, 6], "unbekannte_woerter": ["Paar-Schreibweise (2 | Z) (nicht erklärt)"], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Dass Ω aus 3 · 2 = 6 Paaren besteht und nicht aus 3 + 2, steht nur im Typischen Fehler von Lernkarte 1; die fehlerhafte Zeile muss ich selbst finden."},
+ "VT4-068": {"antwort": "D", "unbekannte_woerter": ["Indexzahlen E₁ und E₂ (nicht erklärt)"], "zweite_lesart": "„mehr als 5“ wie „5 oder mehr“ gelesen: E₂ = {5; 6}, dann kommt Antwort A heraus.", "lesen": "einmal", "unsicher": "leicht"},
+ "VT4-070": {"antwort": 11, "unbekannte_woerter": ["mindestens (in Lernkarte 5 und 7 gebraucht, hier nicht erklärt)", "Paar-Schreibweise (6 | 6)"], "zweite_lesart": "„genau eine Sechs“ gelesen: dann sind es 10 Ergebnisse.", "lesen": "einmal", "unsicher": "mittel: Die 11 Paare muss ich direkt auszählen (Sechs vorne: 6 Paare, Sechs hinten: 6 Paare, die Doppelsechs nur einmal); die Gegenereignis-Rechnung kommt erst in Lernkarte 5."},
+ "VT4-074": {"antwort": 48, "unbekannte_woerter": [], "zweite_lesart": "„genauso groß“ als gleiche absolute Anzahl (12) gelesen: dann kommt 12 heraus.", "lesen": "einmal", "unsicher": "leicht"},
+ "VT4-076": {"antwort": 11, "unbekannte_woerter": [], "zweite_lesart": "„genau eines der beiden“ als „mindestens eines“ gelesen: dann kommt 23 heraus.", "lesen": "einmal", "unsicher": "leicht"}
+}

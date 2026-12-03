@@ -1,0 +1,124 @@
+{
+  "VT4-066": {
+    "antwort": 6,
+    "unbekannte_woerter": [
+      "Augensumme (Fachwort, nicht erklärt)"
+    ],
+    "zweite_lesart": "Ohne Reihenfolge gäbe es nur 3 Paare, das widerspricht der Aufgabe.",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-067": {
+    "antwort": [
+      1,
+      2
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man Zeile 1 als richtig, ist Zeile 2 der erste Fehler: [2, 2].",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Zeile 1 fehlt ZW, aber Lernkarte 1 nennt den Fehler mit den drei Ergebnissen (Zeile 2)."
+  },
+  "VT4-068": {
+    "antwort": "D",
+    "unbekannte_woerter": [
+      "mindestens (in den Lernkarten nicht erklärt)"
+    ],
+    "zweite_lesart": "Liest man 'mindestens' wie 'mehr als', wären beide gleich und man wählt A.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 'mindestens' ist in den Lernkarten nicht erklärt."
+  },
+  "VT4-069": {
+    "antwort": "A",
+    "unbekannte_woerter": [
+      "teilbar (in den Lernkarten nicht erklärt)"
+    ],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-070": {
+    "antwort": 11,
+    "unbekannte_woerter": [
+      "mindestens (in den Lernkarten nicht erklärt)"
+    ],
+    "zweite_lesart": "Liest man 'mindestens' als 'genau', kommen 10 Ergebnisse heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man zählt alle Paare mit einer Sechs; das Gegenereignis (Lernkarte 5) kommt erst später."
+  },
+  "VT4-071": {
+    "antwort": 0.15,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Mittelt man die beiden Anteile 0,24 und 0,12, kommt 0,18 heraus; das wäre falsch.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Gesamtanteil aus zwei Serien ist nicht der Mittelwert der Anteile."
+  },
+  "VT4-072": {
+    "antwort": [
+      2,
+      25
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-073": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer nur die Zahl der Haustiere vergleicht, wählt A.",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-074": {
+    "antwort": 48,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer 'gleich bleibt' als 'gleich viele Sechsen' liest, kommt auf 12.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Anteil 12 von 50 auf 200 Würfe übertragen."
+  },
+  "VT4-075": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-076": {
+    "antwort": 3,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Zwei Merkmale (Fahrrad, Roller) mit Überschneidung; Lernkarte 7 zeigt nur ein Merkmal mit Helm."
+  },
+  "VT4-077": {
+    "antwort": [
+      3,
+      8
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Baum-Wege für drei Würfe; Lernkarte 7 zeigt nur zwei Würfe."
+  },
+  "VT4-078": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-079": {
+    "antwort": 17,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Zieht man alle 18 Fußballspieler ab (25 − 18), kommt 7 heraus.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Von den 18 Fußballspielern sind 10 Jungen, also 8 Mädchen; dafür braucht man die Vierfeldertafel aus Lernkarte 7."
+  },
+  "VT4-080": {
+    "antwort": 3,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  }
+}

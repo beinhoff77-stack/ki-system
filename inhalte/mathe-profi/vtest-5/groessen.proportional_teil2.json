@@ -85,9 +85,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Schon das Einsteigen kostet 3 €, jede Stunde kostet dann 2 € dazu.\nZeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht das Doppelte von 5 €, also ist die Zuordnung nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\nIn welcher Zeile steckt der erste Fehler, und wie viele Euro kosten 0 Stunden richtig?",
+     "text": "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Schon das Einsteigen kostet 3 €, jede Stunde kostet dann 2 € dazu. In welcher Zeile steckt der erste Fehler, und wie viele Euro kosten 0 Stunden richtig?",
      "schablone": "Fehler in Zeile □, 0 Stunden kosten □ €",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "1 Stunde kostet 3 € + 2 € = 5 €."
+       ],
+       [
+        "2",
+        "2 Stunden kosten 3 € + 4 € = 7 €."
+       ],
+       [
+        "3",
+        "7 € sind nicht 2 · 5 €, also nicht proportional."
+       ],
+       [
+        "4",
+        "Bei 0 Stunden bezahlt man nichts, also 0 €."
+       ]
+      ]
+     }
     },
     "w": "Zeile 4 ist falsch: Schon das Einsteigen kostet 3 €, auch wenn man gar nicht fährt. Zu 0 Stunden gehört hier nicht 0 €, sondern 3 €. Deshalb ist die Zuordnung nicht proportional.",
     "o": {
@@ -424,9 +449,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften.\nZeile 1: Von 3 auf 12 Hefte: 12 − 3 = 9. Die Menge wird mit 9 malgenommen.\nZeile 2: Der Preis wird auch mit 9 malgenommen.\nZeile 3: 6 € · 9 = 54 €.\nZeile 4: 12 Hefte kosten 54 €.\nIn welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 12 Hefte richtig?",
+     "text": "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften. In welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 12 Hefte richtig?",
      "schablone": "Fehler in Zeile □, 12 Hefte kosten □ €",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3 auf 12 Hefte: 12 − 3 = 9. Also mal 9."
+       ],
+       [
+        "2",
+        "Der Preis wird auch mit 9 malgenommen."
+       ],
+       [
+        "3",
+        "6 € · 9 = 54 €."
+       ],
+       [
+        "4",
+        "12 Hefte kosten 54 €."
+       ]
+      ]
+     }
     },
     "w": "Zeile 1 ist falsch: Um zu sehen, wievielmal so viele Hefte es sind, teilt man: 12 : 3 = 4. Die Menge wird mit 4 malgenommen, also auch der Preis: 6 € · 4 = 24 €.",
     "o": {
@@ -489,7 +539,7 @@
     "f": {
      "text": "Beim Kiosk kosten 4 Stifte 10 €. Der Preis ist proportional zur Zahl der Stifte. Wie viele Stifte bekommt man für 50 €?"
     },
-    "w": "50 € sind das Fünffache von 10 €: 50 : 10 = 5. Auf beiden Seiten dasselbe: Die Zahl der Stifte wird auch mit 5 malgenommen. 4 Stifte · 5 = 20 Stifte.",
+    "w": "Denkhilfe: Rückwärts heißt: Aus dem Preis auf die Menge schließen. Aus Mal wird Geteilt, aus Geteilt wird Mal. 50 € sind das Fünffache von 10 €: 50 : 10 = 5. Auf beiden Seiten dasselbe: Die Zahl der Stifte wird auch mit 5 malgenommen. 4 Stifte · 5 = 20 Stifte.",
     "o": {
      "wert": 20
     }
@@ -742,28 +792,36 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft die Tabelle mit Preis : Menge.\nZeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
+     "text": "Ein Kind prüft, ob Preis : Menge immer gleich ist: 2 kg kosten 6 €, 5 kg kosten 20 €, 8 kg kosten 24 €. Die Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
      "schablone": "Fehler in Zeile □, 5 kg müssten □ € kosten",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",
       "kopf": [
-       "Menge in kg",
-       "2",
-       "5",
-       "8"
+       "Zeile",
+       "Das Kind schreibt"
       ],
       "zeilen": [
        [
-        "Preis in €",
-        "6",
-        "20",
-        "24"
+        "1",
+        "6 € : 2 = 3 €."
+       ],
+       [
+        "2",
+        "20 € : 5 = 4 €."
+       ],
+       [
+        "3",
+        "24 € : 8 = 3 €."
+       ],
+       [
+        "4",
+        "Zweimal 3 €, also ist es proportional."
        ]
       ]
      }
     },
-    "w": "Zeile 4 ist falsch: Zwei Spalten genügen nicht. In der Spalte mit 5 kg kommt 4 € heraus, nicht 3 €. Die Tabelle ist nicht proportional. Mit 3 € für 1 kg müssten 5 kg 5 · 3 € = 15 € kosten.",
+    "w": "Zeile 4 ist falsch: Zwei gleiche Ergebnisse genügen nicht. Bei 5 kg kommt 4 € heraus, nicht 3 €. Die Zuordnung ist nicht proportional. Mit 3 € für 1 kg müssten 5 kg 5 · 3 € = 15 € kosten.",
     "o": {
      "werte": [
       4,
@@ -789,7 +847,7 @@
      "luecke": 2,
      "antwort": 20,
      "rechnung": "20",
-     "beschreibung": "den Preis aus der Tabelle genommen",
+     "beschreibung": "den Preis von 5 kg genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },

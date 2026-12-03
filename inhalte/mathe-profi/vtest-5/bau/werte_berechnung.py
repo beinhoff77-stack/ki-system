@@ -34,9 +34,8 @@ X[114] = [4 * 3, kanten(6, 3, 2)]
 assert X[114][1] == 44
 X[115] = opt("Ja, denn ein Würfel hat 6 Flächen")
 # oberflaeche
-ka = [a for a in range(1, 50) if O(a, a, a) == O(3, 3, 11)]
-assert O(3, 3, 11) == 150 and ka == [5]
-X[116] = [O(3, 3, 11), ka[0]]
+assert O(3, 3, 11) == 150 and O(6, 6, 6) == 216
+X[116] = [O(3, 3, 11), O(6, 6, 6) - O(3, 3, 11)]
 assert O(6, 4, 3) == 108 and 6 * 6 * 4 == 144
 X[117] = [3, O(6, 4, 3)]
 assert O(5, 3, 2) == 62 and 2 * 5 * 3 + 2 * 5 * 2 + 2 * 3 * 2 == 62 and 5 * 3 * 2 != 62 and 5 * 3 + 5 * 2 + 3 * 2 != 62 and 6 * 5 * 5 != 62
@@ -46,10 +45,10 @@ X[119] = [2 * 8 * 3, O(8, 5, 3)]
 assert [a for a in range(1, 50) if O(a, a, a) == 150] == [5]
 X[120] = [a for a in range(1, 50) if O(a, a, a) == 150][0]
 # sachaufgaben
-zimmer = 2 * 5 * 3 + 2 * 4 * 3 + 5 * 4 - (2 + 3)
-assert zimmer == 69
-eimer = next(n for n in range(1, 100) if 15 * n >= zimmer)
-assert eimer == 5 and 15 * 4 < zimmer and 2 * 5 * 3 + 2 * 4 * 3 + 5 * 4 + 5 * 4 - 5 == 89
+zimmer = 2 * 6 * 3 + 2 * 4 * 3 + 6 * 4 - (2 + 3)
+assert zimmer == 79
+eimer = next(n for n in range(1, 100) if 20 * n >= zimmer)
+assert eimer == 4 and 20 * 3 < zimmer and 2 * 6 * 3 + 2 * 4 * 3 + 6 * 4 + 6 * 4 - 5 == 103 and next(n for n in range(1, 100) if 20 * n >= 103) == 6
 X[121] = [zimmer, eimer]
 offen = 50 * 30 + 2 * 50 * 20 + 2 * 30 * 20
 assert offen == 4700 and O(50, 30, 20) == 6200 and O(50, 30, 20) - 50 * 30 == offen
@@ -64,10 +63,10 @@ X[125] = 10
 # zusammengesetzt
 reihe = klebe([(i, 0, 0) for i in range(4)])
 block = klebe([(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)])
-reihe = klebe([(i, 0, 0) for i in range(6)])
-block = klebe([(i, j, 0) for i in range(3) for j in range(2)])
-assert (reihe, block) == (26, 22)
-X[126] = reihe - block
+wuerfel = klebe([(i, j, k) for i in range(2) for j in range(2) for k in range(2)])
+flach = klebe([(i, j, 0) for i in range(4) for j in range(2)])
+assert (wuerfel, flach) == (24, 28)
+X[126] = flach - wuerfel
 a3 = O(3, 3, 3)
 assert klebe([(i, j, k) for i in range(6) for j in range(3) for k in range(3)]) == O(6, 3, 3) and a3 == 54
 assert 2 * a3 - 2 * 9 == O(6, 3, 3) == 90

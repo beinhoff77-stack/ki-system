@@ -34,8 +34,9 @@ raten = {(6, 8): Fr(150 - 100, 8 - 6), (8, 14): Fr(270 - 150, 14 - 8), (14, 16):
 assert max(raten, key=raten.get) == (6, 8) and raten[(6, 8)] == 25 and raten[(8, 14)] == 20 and raten[(14, 16)] == 15
 roh = {6: 100, 8: 150, 14: 270, 16: 300}
 r1, r2, r3 = Fr(roh[8] - roh[6], 8 - 6), Fr(roh[16] - roh[14], 16 - 14), Fr(roh[14] - roh[8], 14 - 8)
-assert (r1, r2, r3) == (25, 15, 20) and roh[8] + r3 * (12 - 8) == 230
-X[91] = [r1, r2, roh[8] + r3 * (12 - 8)]
+uhr = [h for h in range(8, 15) if roh[8] + r3 * (h - 8) == 210]
+assert (r1, r2, r3) == (25, 15, 20) and uhr == [11]
+X[91] = [r1, r2, uhr[0]]
 assert Fr(80 - 50, 11 - 8) == 10
 X[92] = [3, Fr(80 - 50, 11 - 8)]
 assert [h for h in range(0, 200) if h - 6 * 5 == 60] == [90]

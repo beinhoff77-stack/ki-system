@@ -99,9 +99,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Prisma hat ein Fünfeck (5 Ecken) als Grundfläche. Ein Kind zählt die Kanten.\nZeile 1: Vorn hat es 5 Kanten.\nZeile 2: Hinten hat es auch 5 Kanten.\nZeile 3: Dazwischen sind es 5 + 5 = 10 Kanten.\nZeile 4: Zusammen sind es 5 + 5 + 10 = 20 Kanten.\nIn welcher Zeile steckt der erste Fehler, und wie viele Kanten sind es richtig?",
+     "text": "Ein Prisma hat ein Fünfeck (5 Ecken) als Grundfläche. Ein Kind zählt die Kanten. In welcher Zeile steckt der erste Fehler, und wie viele Kanten sind es richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Kanten",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Vorn hat es 5 Kanten."
+       ],
+       [
+        "2",
+        "Hinten hat es auch 5 Kanten."
+       ],
+       [
+        "3",
+        "Dazwischen sind es 5 + 5 = 10 Kanten."
+       ],
+       [
+        "4",
+        "Zusammen sind es 5 + 5 + 10 = 20 Kanten."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Von jeder der 5 Ecken vorn läuft genau eine Kante nach hinten, das sind 5 Kanten. Zusammen sind es 5 + 5 + 5 = 15 Kanten.",
     "o": {
@@ -237,7 +262,7 @@
     "f": {
      "text": "Ein Prisma hat an den Seiten 5 Rechtecke (Boden und Deckel nicht mitgezählt). Wie viele Ecken hat das Prisma?"
     },
-    "w": "Es gibt so viele Rechtecke an den Seiten, wie die Grundfläche Ecken hat. Also ist n = 5. Das Prisma hat 2 · 5 = 10 Ecken.",
+    "w": "Denkhilfe: Aus dem Ergebnis auf die Zahl der Ecken in der Grundfläche zurückschließen. Es gibt so viele Rechtecke an den Seiten, wie die Grundfläche Ecken hat. Also ist n = 5. Das Prisma hat 2 · 5 = 10 Ecken.",
     "o": {
      "wert": 10
     }
@@ -343,7 +368,7 @@
      "schablone": "Streifen: □ cm lang, Oberfläche: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Streifen ist so lang wie der Umfang der Grundfläche: 3 + 4 + 5 = 12 cm. Er ist 10 cm hoch: 12 · 10 = 120 cm². Ein Dreieck hat 3 · 4 : 2 = 6 cm², beide zusammen 12 cm². Oberfläche: 120 + 12 = 132 cm².",
+    "w": "Denkhilfe: Der Streifen im Netz hat die Länge des Umfangs der Grundfläche. Der Streifen ist so lang wie der Umfang der Grundfläche: 3 + 4 + 5 = 12 cm. Er ist 10 cm hoch: 12 · 10 = 120 cm². Ein Dreieck hat 3 · 4 : 2 = 6 cm², beide zusammen 12 cm². Oberfläche: 120 + 12 = 132 cm².",
     "o": {
      "werte": [
       12,
@@ -419,9 +444,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Schachtel ist 4 cm lang, 2 cm breit und 5 cm hoch. Ein Kind berechnet die Oberfläche.\nZeile 1: Boden und Deckel: je 4 · 2 = 8 cm², zusammen 16 cm².\nZeile 2: Der Streifen ist so lang wie der Umfang des Bodens: 4 + 2 = 6 cm.\nZeile 3: Streifen: 6 · 5 = 30 cm².\nZeile 4: Oberfläche: 16 + 30 = 46 cm².\nIn welcher Zeile steckt der erste Fehler, und wie groß ist die Oberfläche richtig?",
+     "text": "Eine Schachtel ist 4 cm lang, 2 cm breit und 5 cm hoch. Ein Kind berechnet die Oberfläche. In welcher Zeile steckt der erste Fehler, und wie groß ist die Oberfläche richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ cm²",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Boden und Deckel: je 4 · 2 = 8 cm², zusammen 16 cm²."
+       ],
+       [
+        "2",
+        "Der Streifen ist so lang wie der Umfang: 4 + 2 = 6 cm."
+       ],
+       [
+        "3",
+        "Streifen: 6 · 5 = 30 cm²."
+       ],
+       [
+        "4",
+        "Oberfläche: 16 + 30 = 46 cm²."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Der Streifen reicht einmal um den Boden herum, also 4 + 2 + 4 + 2 = 12 cm. Streifen: 12 · 5 = 60 cm². Oberfläche: 16 + 60 = 76 cm².",
     "o": {
@@ -667,7 +717,7 @@
      "schablone": "Umfang von B: □ cm, Unterschied zu A: □ cm",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Mantel von A ist u · h = 15 · 8 = 120 cm². Dose B hat denselben Mantel, aber nur die Höhe 6 cm: u · 6 = 120, also ist u = 120 : 6 = 20 cm. Der Unterschied ist 20 − 15 = 5 cm.",
+    "w": "Denkhilfe: Gleicher Mantel heißt: Umfang mal Höhe bleibt gleich. Ist die Höhe kleiner, muss der Umfang größer sein. Der Mantel von A ist u · h = 15 · 8 = 120 cm². Dose B hat denselben Mantel, aber nur die Höhe 6 cm: u · 6 = 120, also ist u = 120 : 6 = 20 cm. Der Unterschied ist 20 − 15 = 5 cm.",
     "o": {
      "werte": [
       20,
@@ -735,9 +785,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Dose hat den Umfang u = 12 cm und ist 7 cm hoch. Ein Kind berechnet die Fläche des Mantels.\nZeile 1: Der Mantel ist ein Rechteck.\nZeile 2: Es ist 12 cm lang und 7 cm hoch.\nZeile 3: Die Fläche ist 12 + 7 = 19 cm².\nZeile 4: Der Mantel hat 19 cm².\nIn welcher Zeile steckt der erste Fehler, und wie viele cm² hat der Mantel richtig?",
+     "text": "Eine Dose hat den Umfang u = 12 cm und ist 7 cm hoch. Ein Kind berechnet die Fläche des Mantels. In welcher Zeile steckt der erste Fehler, und wie viele cm² hat der Mantel richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ cm²",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Mantel ist ein Rechteck."
+       ],
+       [
+        "2",
+        "Es ist 12 cm lang und 7 cm hoch."
+       ],
+       [
+        "3",
+        "Die Fläche ist 12 + 7 = 19 cm²."
+       ],
+       [
+        "4",
+        "Der Mantel hat 19 cm²."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Die Fläche eines Rechtecks ist Länge mal Höhe, nicht plus. Der Mantel hat 12 · 7 = 84 cm².",
     "o": {
@@ -983,7 +1058,7 @@
      "schablone": "Wirkliche Tiefe: □ cm, Oberfläche: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Der Quader ist 6 cm breit, 4 cm hoch und 6 cm tief. Oberfläche: 2 · (6 · 4 + 6 · 6 + 4 · 6) = 2 · 84 = 168 cm².",
+    "w": "Denkhilfe: Im Schrägbild ist die Kante nach hinten nur halb so lang gezeichnet. Die wirkliche Länge ist also das Doppelte. Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Der Quader ist 6 cm breit, 4 cm hoch und 6 cm tief. Oberfläche: 2 · (6 · 4 + 6 · 6 + 4 · 6) = 2 · 84 = 168 cm².",
     "o": {
      "werte": [
       6,
@@ -1051,9 +1126,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Quader ist 8 cm breit, 3 cm hoch und 6 cm tief. Ein Kind zeichnet das Schrägbild.\nZeile 1: Die Vorderfläche wird 8 cm breit und 3 cm hoch gezeichnet.\nZeile 2: Nach hinten zeichnet es unter 45° die halbe Länge der Breite: 4 cm.\nZeile 3: Die Kanten, die man nicht sieht, werden gestrichelt.\nZeile 4: Die Höhe bleibt überall 3 cm.\nIn welcher Zeile steckt der erste Fehler, und wie lang wird die Kante nach hinten richtig gezeichnet?",
+     "text": "Ein Quader ist 8 cm breit, 3 cm hoch und 6 cm tief. Ein Kind zeichnet das Schrägbild. In welcher Zeile steckt der erste Fehler, und wie lang wird die Kante nach hinten richtig gezeichnet?",
      "schablone": "Fehler in Zeile □, richtig: □ cm",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Vorderfläche wird 8 cm breit und 3 cm hoch."
+       ],
+       [
+        "2",
+        "Nach hinten: halbe Breite unter 45°, also 4 cm."
+       ],
+       [
+        "3",
+        "Die Kanten, die man nicht sieht, werden gestrichelt."
+       ],
+       [
+        "4",
+        "Die Höhe bleibt überall 3 cm."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Nach hinten wird die halbe Länge der Tiefe gezeichnet, nicht der Breite. Die Tiefe ist 6 cm, gezeichnet werden 6 : 2 = 3 cm.",
     "o": {
@@ -1349,9 +1449,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Dose steht auf ihrem Boden. Sie ist 8 cm breit und 12 cm hoch. Ein Kind beschreibt die Ansichten.\nZeile 1: Von vorn: ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 2: Von der Seite: auch ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 3: Von oben: wieder ein Rechteck, 8 cm breit und 12 cm lang.\nZeile 4: Man sieht also von oben die Höhe der Dose.\nIn welcher Zeile steckt der erste Fehler, und wie breit ist die Figur von oben richtig?",
+     "text": "Eine Dose steht auf ihrem Boden. Sie ist 8 cm breit und 12 cm hoch. Ein Kind beschreibt die Ansichten. In welcher Zeile steckt der erste Fehler, und wie breit ist die Figur von oben richtig?",
      "schablone": "Fehler in Zeile □, von oben ein Kreis, □ cm breit",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Von vorn: ein Rechteck, 8 cm breit und 12 cm hoch."
+       ],
+       [
+        "2",
+        "Von der Seite: Rechteck, 8 cm breit und 12 cm hoch."
+       ],
+       [
+        "3",
+        "Von oben: Rechteck, 8 cm breit und 12 cm lang."
+       ],
+       [
+        "4",
+        "Man sieht also von oben die Höhe der Dose."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Von oben siehst du nur den Deckel, und der ist ein Kreis. Der Kreis ist so breit wie die Dose: 8 cm. Die Höhe sieht man von oben nicht.",
     "o": {
@@ -1637,9 +1762,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft, welche der vier Körper Prismen sind: Quader, Würfel, Pyramide, Kugel.\nZeile 1: Der Quader hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten: ein Prisma.\nZeile 2: Der Würfel auch: ein Prisma.\nZeile 3: Die Pyramide hat eine Grundfläche: ein Prisma.\nZeile 4: Die Kugel hat keine Grundfläche: kein Prisma.\nIn welcher Zeile steckt der erste Fehler, und wie viele der vier Körper sind richtig Prismen?",
+     "text": "Ein Kind prüft, welche der vier Körper Prismen sind: Quader, Würfel, Pyramide, Kugel. In welcher Zeile steckt der erste Fehler, und wie viele der vier Körper sind richtig Prismen?",
      "schablone": "Fehler in Zeile □, richtig: □ Prismen",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Quader: zwei parallele Grundflächen, Rechtecke: Prisma."
+       ],
+       [
+        "2",
+        "Der Würfel auch: ein Prisma."
+       ],
+       [
+        "3",
+        "Die Pyramide hat eine Grundfläche: ein Prisma."
+       ],
+       [
+        "4",
+        "Die Kugel hat keine Grundfläche: kein Prisma."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Die Pyramide hat nur eine Grundfläche. Ihr fehlt die zweite, parallele Grundfläche. Prismen sind nur der Quader und der Würfel, also 2.",
     "o": {

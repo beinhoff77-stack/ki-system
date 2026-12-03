@@ -55,7 +55,7 @@ def bildtext(b):
             t.append(f"Koordinatensystem: x-Achse {b.get('name_x', '')} von {b['x'][0]} bis {b['x'][1]}, y-Achse {b.get('name_y', '')} von {b['y'][0]} bis {b['y'][1]}"
                      + (f", Striche alle {b['schritt_x']} (x) und alle {b['schritt_y']} (y)" if b.get("schritt_x") else ""))
         for s in b.get("strecken") or []:
-            t.append(f"Linienstück von ({s[0]}|{s[1]}) nach ({s[2]}|{s[3]})" + (" (gestrichelt)" if len(s) > 4 else ""))
+            t.append(f"Linie von ({s[0]}|{s[1]}) nach ({s[2]}|{s[3]})" + (" (gestrichelt)" if len(s) > 4 else ""))
         for g in b.get("graphen") or []:
             if g.get("art") == "linear" and g.get("bereich"):
                 a, e = g["bereich"]

@@ -1,0 +1,85 @@
+{
+  "VT4-056": {
+    "antwort": [
+      3,
+      4
+    ],
+    "unbekannte_woerter": [
+      "natürliche Zahlen (Fachwort, nicht in den Lernkarten erklärt)"
+    ],
+    "zweite_lesart": "Wären a und b auch negativ erlaubt, gäbe es a = −4 und b = −3 als weitere Lösung.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Von einem ausmultiplizierten Ergebnis rückwärts auf die Klammern schließen; die Lernkarten zeigen nur das Ausmultiplizieren."
+  },
+  "VT4-057": {
+    "antwort": [
+      2,
+      -10
+    ],
+    "unbekannte_woerter": [
+      "Zahlglied"
+    ],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Plus mal minus (5 · (−2)) aus Lernkarte 2 anwenden; das Wort Zahlglied ist nicht erklärt."
+  },
+  "VT4-058": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT4-059": {
+    "antwort": 26,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Ändert man nur eine Seite (x + 4) · x, kommt 40 heraus.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Zwei verschiedene Seitenänderungen und dann Differenz; Lernkarte 5 zeigt nur ein Produkt."
+  },
+  "VT4-060": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Man muss 7x = 0 erkennen; Lernkarte 7 zeigt nur Gegenbeispiele."
+  },
+  "VT4-061": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wer das Minus vor (x − 3)² übersieht, bleibt bei 2x² + 18 = 12x + 5 und hat eine andere Lösungsmenge.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Minus vor einer Klammer mit Quadrat (Lernkarten 3 und 9 nur mit Plus bzw. ohne Minus-Quadrat) und Anzahl der Lösungen."
+  },
+  "VT4-062": {
+    "antwort": [
+      1,
+      4
+    ],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Das Mittelglied 4x beim Ausmultiplizieren (Lernkarte 8)."
+  },
+  "VT4-063": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: Gleichung aus der Flächenänderung aufstellen; Lernkarte 9 zeigt nur fertige Gleichungen."
+  },
+  "VT4-064": {
+    "antwort": 8,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Ändert man nur eine Seite (x − 2) · x, gilt 2x = 28 und x = 14.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Minus-Mittelglied (−4x) und Vorzeichen bei −28 beim Auflösen."
+  },
+  "VT4-065": {
+    "antwort": 33,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "",
+    "lesen": "einmal",
+    "unsicher": "mittel: c aus einer gegebenen Lösung durch Einsetzen; Lernkarte 9 hat c vorgegeben."
+  }
+}

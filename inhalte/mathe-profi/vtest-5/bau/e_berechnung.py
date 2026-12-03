@@ -24,7 +24,7 @@ B.luecken("quader", "test", 3, "rueckwaerts", None,
            (1, 68, "80 − 6 − 6", "die Länge aller Kanten genommen und nur 6 + 6 abgezogen"),
            (2, 64, "8 · 8", "8 Kanten gezählt, ein Würfel hat 12 Kanten"),
            (2, 48, "6 · 8", "die 6 Flächen als Kanten gezählt")],
-          "Beim Quader kommt jede der drei Kantenlängen viermal vor: 4 · (6 + 6 + Höhe) = 80. Also ist 6 + 6 + Höhe = 80 : 4 = 20. Die Höhe ist 20 − 12 = 8 cm. Der Würfel hat 12 Kanten zu je 8 cm: 12 · 8 = 96 cm.")["idee"] = "rueckwaerts|aus der Länge aller Kanten die Höhe finden, dann den Würfel mit dieser Kante"
+          "Denkhilfe: Rückwärts heißt, von der Summe auf die gesuchte Kante zu schließen. Beim Quader kommt jede der drei Kantenlängen viermal vor: 4 · (6 + 6 + Höhe) = 80. Also ist 6 + 6 + Höhe = 80 : 4 = 20. Die Höhe ist 20 − 12 = 8 cm. Der Würfel hat 12 Kanten zu je 8 cm: 12 · 8 = 96 cm.")["idee"] = "rueckwaerts|aus der Länge aller Kanten die Höhe finden, dann den Würfel mit dieser Kante"
 B.luecken("quader", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind soll ausrechnen, wie lang alle Kanten eines Würfels mit der Kantenlänge 5 cm zusammen sind.\n" +
           "Zeile 1: Ein Würfel hat 8 Kanten.\nZeile 2: Alle Kanten sind gleich lang, nämlich 5 cm.\nZeile 3: 8 · 5 cm = 40 cm.\nZeile 4: Alle Kanten zusammen sind 40 cm lang.\n" + ZF + "wie lang sind alle Kanten richtig?",
@@ -62,13 +62,13 @@ B.auswahl("quader", "sicherung", 3, "begruenden", None,
 
 # ---------------- oberflaeche (VT5-116 bis 120) ----------------
 B.luecken("oberflaeche", "test", 3, "transfer", None,
-          "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Wie groß ist seine Oberfläche? Ein Würfel hat genau dieselbe Oberfläche. Wie lang ist eine Kante des Würfels?",
-          "Oberfläche des Quaders: □ cm², Kante des Würfels: □ cm", [150, 5], ["2 · (3 · 3 + 3 · 11 + 3 · 11)", "150 : 6 : 5"],
+          "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Ein Würfel hat die Kantenlänge 6 cm. Wie groß ist die Oberfläche des Quaders? Um wie viele cm² ist die Oberfläche des Würfels größer?",
+          "Oberfläche des Quaders: □ cm², Unterschied: □ cm²", [150, 66], ["2 · (3 · 3 + 3 · 11 + 3 · 11)", "6 · 6 · 6 − 150"],
           [(1, 141, "3 · 3 + 4 · 3 · 11", "den Deckel vergessen"),
            (1, 99, "3 · 3 · 11", "Länge mal Breite mal Höhe gerechnet"),
-           (2, 25, "150 : 6", "die Fläche eines Quadrats als Kante genommen"),
-           (2, 3, "3", "die Kante des Bodens genommen")],
-          "Boden und Deckel: 2 · 3 · 3 = 18 cm². Die vier Seiten sind je 3 · 11 = 33 cm², zusammen 4 · 33 = 132 cm². Oberfläche: 18 + 132 = 150 cm². Beim Würfel sind 6 Quadrate gleich groß: 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang.")["idee"] = "vergleich|Oberfläche eines Quaders berechnen und mit einem Würfel gleich machen"
+           (2, 216, "6 · 6 · 6", "die Oberfläche des Würfels genannt, nicht den Unterschied"),
+           (2, 366, "216 + 150", "die beiden Oberflächen addiert statt den Unterschied gebildet")],
+          "Boden und Deckel: 2 · 3 · 3 = 18 cm². Die vier Seiten sind je 3 · 11 = 33 cm², zusammen 4 · 33 = 132 cm². Oberfläche des Quaders: 18 + 132 = 150 cm². Würfel: 6 Quadrate zu 6 · 6 = 36 cm², zusammen 216 cm². Unterschied: 216 − 150 = 66 cm².")["idee"] = "vergleich|Oberfläche eines Quaders berechnen und mit der eines Würfels vergleichen"
 B.luecken("oberflaeche", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Quader ist 6 cm lang, 4 cm breit und 3 cm hoch. Ein Kind berechnet die Oberfläche.\n" +
           "Zeile 1: Ein Quader hat 6 Flächen.\nZeile 2: Beim Würfel rechnet man O = 6 · a · a.\nZeile 3: Hier gilt das auch: O = 6 · 6 · 4 = 144 cm².\nZeile 4: Die Oberfläche ist 144 cm².\n" + ZF + "wie groß ist die Oberfläche richtig?",
@@ -102,20 +102,20 @@ B.zahl("oberflaeche", "sicherung", 3, "rueckwaerts", "umkehren",
        [(25, "150 : 6", "nur durch 6 geteilt und die Fläche eines Quadrats genannt"),
         (75, "150 : 2", "halbiert statt durch 6 geteilt"),
         (144, "150 − 6", "6 abgezogen")],
-       "Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang. Probe: 6 · 5 · 5 = 150.")["idee"] = "umkehr|von der Oberfläche auf die Kante schließen"
+       "Denkhilfe: Beim Rückwärtsrechnen fragt man: Welche Zahl gibt dieses Ergebnis? Man darf Kantenlängen ausprobieren. Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang. Probe: 6 · 5 · 5 = 150.")["idee"] = "umkehr|von der Oberfläche auf die Kante schließen"
 
 # ---------------- sachaufgaben (VT5-121 bis 125) ----------------
 B.luecken("sachaufgaben", "test", 3, "transfer", None,
-          "Ein Zimmer ist 5 m lang, 4 m breit und 3 m hoch. Die vier Wände und die Decke werden gestrichen, der Boden nicht. Eine Tür von 2 m² und ein Fenster von 3 m² werden nicht gestrichen. Wie viele m² werden gestrichen? Ein Eimer Farbe reicht für 15 m². Wie viele Eimer muss man mindestens kaufen?",
-          "gestrichen: □ m², Eimer: □", [69, 5], ["2 · 5 · 3 + 2 · 4 · 3 + 5 · 4 − 2 − 3", "4 + 1"],
-          [(1, 74, "2 · 5 · 3 + 2 · 4 · 3 + 5 · 4", "Tür und Fenster nicht abgezogen"),
-           (1, 89, "2 · 5 · 3 + 2 · 4 · 3 + 2 · 5 · 4 − 2 − 3", "Decke und Boden gestrichen, der Boden gehört nicht dazu"),
-           (2, 4, "4", "69 : 15 abgerundet, dann bleibt ein Rest ungestrichen"),
-           (2, 6, "6", "mit 89 m² gerechnet, 89 : 15 aufgerundet")],
-          "Wände: 2 · 5 · 3 = 30 m² und 2 · 4 · 3 = 24 m². Decke: 5 · 4 = 20 m². Zusammen 74 m². Tür und Fenster fallen weg: 2 m² + 3 m² = 5 m². 74 − 5 = 69 m². 4 Eimer reichen für 60 m², das genügt nicht. 5 Eimer reichen für 75 m². Man braucht mindestens 5 Eimer.")["idee"] = "transfer|Zimmer: Wände und Decke, Tür und Fenster abziehen, dann Farbe einkaufen"
+          "Ein Kinderzimmer ist 6 m lang, 4 m breit und 3 m hoch. Angestrichen werden die vier Wände und die Decke, der Boden bleibt frei. Eine Tür (2 m²) und ein Fenster (3 m²) bekommen keine Farbe. Wie viele m² werden angestrichen? Ein Eimer Farbe reicht für 20 m². Wie viele Eimer muss man mindestens kaufen?",
+          "angestrichen: □ m², Eimer: □", [79, 4], ["2 · 6 · 3 + 2 · 4 · 3 + 6 · 4 − 2 − 3", "3 + 1"],
+          [(1, 84, "2 · 6 · 3 + 2 · 4 · 3 + 6 · 4", "Tür und Fenster nicht abgezogen"),
+           (1, 103, "2 · 6 · 3 + 2 · 4 · 3 + 2 · 6 · 4 − 2 − 3", "Decke und Boden gestrichen, der Boden gehört nicht dazu"),
+           (2, 3, "3", "79 : 20 abgerundet, dann bleibt ein Rest ungestrichen"),
+           (2, 6, "6", "mit 103 m² gerechnet, 103 : 20 aufgerundet")],
+          "Wände: 2 · 6 · 3 = 36 m² und 2 · 4 · 3 = 24 m². Decke: 6 · 4 = 24 m². Zusammen 84 m². Tür und Fenster fallen weg: 2 m² + 3 m² = 5 m². 84 − 5 = 79 m². 3 Eimer reichen für 60 m², das genügt nicht. 4 Eimer reichen für 80 m². Man braucht mindestens 4 Eimer.")["idee"] = "transfer|Zimmer: Wände und Decke, Tür und Fenster abziehen, dann Farbe einkaufen"
 B.luecken("sachaufgaben", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine Holzkiste ist oben offen, sie hat keinen Deckel. Sie ist 50 cm lang, 30 cm breit und 20 cm hoch. Ein Kind berechnet das Holz.\n" +
-          "Zeile 1: Boden: 50 · 30 = 1 500 cm².\nZeile 2: Vorne und hinten: 2 · 50 · 20 = 2 000 cm².\nZeile 3: Links und rechts: 2 · 30 · 20 = 1 200 cm².\nZeile 4: Der Deckel gehört auch dazu: 1 500 cm². Zusammen sind es 6 200 cm².\n" + ZF + "wie viel cm² Holz braucht man richtig?",
+          "Zeile 1: Boden: 50 · 30 = 1 500 cm².\nZeile 2: Vorne und hinten: 2 · 50 · 20 = 2 000 cm².\nZeile 3: Links und rechts: 2 · 30 · 20 = 1 200 cm².\nZeile 4: Mit Deckel (1 500 cm²) sind es 6 200 cm².\n" + ZF + "wie viel cm² Holz braucht man richtig?",
           "Fehler in Zeile □, Holz □ cm²", [4, 4700], ["4", "50 · 30 + 2 · 50 · 20 + 2 · 30 · 20"],
           [(1, 3, "3", "Zeile 3 gewählt, aber 2 · 30 · 20 = 1 200 stimmt"),
            (2, 6200, "4 700 + 1 500", "mit Deckel gerechnet, obwohl er fehlt"),
@@ -146,16 +146,16 @@ B.zahl("sachaufgaben", "sicherung", 3, "rueckwaerts", "umkehren",
        [(15, "1 200 : (4 · 20)", "den Boden nicht abgezogen"),
         (20, "(1 200 − 20 · 20) : (2 · 20)", "nur zwei Wände gerechnet"),
         (40, "(1 200 − 20 · 20) : 20", "nur eine Wand gerechnet")],
-       "Der Boden hat 20 · 20 = 400 cm². Für die vier Wände bleiben 1 200 − 400 = 800 cm². Jede Wand ist 20 cm breit, zusammen sind es 4 · 20 = 80 cm Breite. Die Höhe ist 800 : 80 = 10 cm.")["idee"] = "umkehr|von der Holzfläche auf die Höhe der offenen Kiste schließen"
+       "Denkhilfe: Erst das abziehen, was schon bekannt ist (den Boden). Dann bleibt der Rest für die gesuchte Größe. Der Boden hat 20 · 20 = 400 cm². Für die vier Wände bleiben 1 200 − 400 = 800 cm². Jede Wand ist 20 cm breit, zusammen sind es 4 · 20 = 80 cm Breite. Die Höhe ist 800 : 80 = 10 cm.")["idee"] = "umkehr|von der Holzfläche auf die Höhe der offenen Kiste schließen"
 
 # ---------------- zusammengesetzt (VT5-126 bis 130) ----------------
 B.zahl("zusammengesetzt", "test", 3, "transfer", None,
-       "Aus sechs gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist eine Reihe aus 6 Würfeln. Körper B liegt flach auf dem Tisch und ist ein Rechteck aus 2 mal 3 Würfeln. Um wie viele cm² ist die Oberfläche von B kleiner als die von A?",
-       4, "(6 · 6 − 5 · 2) − (6 · 6 − 7 · 2)",
-       [(2, "(6 · 6 − 5 · 2) − (6 · 6 − 6 · 2)", "beim Rechteck nur 6 Klebestellen gezählt"),
-        (14, "6 · 6 − (6 · 6 − 7 · 2)", "die sechs einzelnen Würfel (36) mit dem Rechteck verglichen"),
-        (0, "(6 · 6 − 5 · 2) − (6 · 6 − 5 · 2)", "beim Rechteck nur 5 Klebestellen wie bei der Reihe gezählt")],
-       "Sechs einzelne Würfel haben 6 · 6 = 36 Quadrate. Reihe: 5 Klebestellen, je 2 Quadrate fallen weg: 36 − 10 = 26 cm². Rechteck 2 mal 3: In jeder der 2 Reihen sind es 2 Klebestellen, das sind 4. Dazu kommen 3 Klebestellen zwischen den beiden Reihen. Das sind 7 Klebestellen: 36 − 14 = 22 cm². Unterschied: 26 − 22 = 4 cm².")["idee"] = "vergleich|Reihe und Rechteck aus sechs Würfeln vergleichen"
+       "Aus acht gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist ein großer Würfel aus 2 mal 2 mal 2 Würfeln. Körper B liegt flach auf dem Tisch und ist ein Rechteck aus 2 mal 4 Würfeln. Um wie viele cm² ist die Oberfläche von B größer als die von A?",
+       4, "(8 · 6 − 10 · 2) − (8 · 6 − 12 · 2)",
+       [(0, "(8 · 6 − 10 · 2) − (8 · 6 − 10 · 2)", "für beide Körper 10 Klebestellen gezählt"),
+        (8, "(8 · 6 − 8 · 2) − (8 · 6 − 12 · 2)", "beim Rechteck nur 8 Klebestellen gezählt"),
+        (24, "8 · 6 − (8 · 6 − 12 · 2)", "die acht einzelnen Würfel (48) mit dem großen Würfel verglichen")],
+       "Acht einzelne Würfel haben 8 · 6 = 48 Quadrate. Großer Würfel: Jeder der 8 Würfel berührt 3 Nachbarn, das sind 8 · 3 : 2 = 12 Klebestellen. 48 − 12 · 2 = 24 cm². Rechteck 2 mal 4: In jeder der 2 Reihen sind es 3 Klebestellen, das sind 6. Dazu kommen 4 Klebestellen zwischen den Reihen. Das sind 10 Klebestellen: 48 − 20 = 28 cm². B ist um 28 − 24 = 4 cm² größer.")["idee"] = "vergleich|Würfel und flaches Rechteck aus acht Würfeln vergleichen"
 B.luecken("zusammengesetzt", "korrektur", 2, "fehler", "fehler_detektiv",
           "Zwei Würfel mit der Kantenlänge 3 cm werden mit einer Fläche zusammengeklebt. Ein Kind berechnet die Oberfläche.\n" +
           "Zeile 1: Ein Würfel hat O = 6 · 3 · 3 = 54 cm².\nZeile 2: Zwei Würfel haben 2 · 54 = 108 cm².\nZeile 3: Die Berührfläche ist 3 · 3 = 9 cm².\nZeile 4: Die Oberfläche ist 108 − 9 = 99 cm².\n" + ZF + "wie groß ist die Oberfläche richtig?",
@@ -206,7 +206,7 @@ B.auswahl("verstehen", "test", 3, "begruenden", None,
           "Prüfe mit einem Zahlenbeispiel. Kante 1 cm: alle Kanten 12 · 1 = 12 cm, O = 6 · 1 · 1 = 6 cm². Kante 3 cm: alle Kanten 12 · 3 = 36 cm, O = 6 · 3 · 3 = 54 cm². 36 : 12 = 3, aber 54 : 6 = 9. Die Kanten werden dreimal so lang, die Oberfläche wird neunmal so groß.")["idee"] = "zahlenbeispiel|Aussage über die Kante mit einem Beispiel prüfen"
 B.luecken("verstehen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Würfel A hat die Kantenlänge 3 cm, Würfel B die Kantenlänge 6 cm. Ein Kind berechnet die Oberfläche von Würfel B.\n" +
-          "Zeile 1: Würfel A: O = 6 · 3 · 3 = 54 cm².\nZeile 2: Die Kante von B ist doppelt so lang, also ist auch die Oberfläche doppelt so groß.\nZeile 3: Würfel B: O = 2 · 54 = 108 cm².\nZeile 4: Würfel B hat die Oberfläche 108 cm².\n" + ZF + "wie groß ist die Oberfläche von Würfel B richtig?",
+          "Zeile 1: Würfel A: O = 6 · 3 · 3 = 54 cm².\nZeile 2: B hat doppelte Kante, also doppelte Oberfläche.\nZeile 3: Würfel B: O = 2 · 54 = 108 cm².\nZeile 4: Würfel B hat die Oberfläche 108 cm².\n" + ZF + "wie groß ist die Oberfläche von Würfel B richtig?",
           "Fehler in Zeile □, Oberfläche von B □ cm²", [2, 216], ["2", "6 · 6 · 6"],
           [(1, 3, "3", "Zeile 3 gewählt, aber sie folgt aus Zeile 2"),
            (2, 108, "2 · 54", "die Oberfläche nur verdoppelt"),

@@ -1,0 +1,16 @@
+VT4-066: ok  Soll 6.0 Ist 6.0 | unbekannte Wörter ['Augensumme (Fachwort, nicht erklärt)'] | zweite Lesart Ohne Reihenfolge gäbe es nur 3 Paare, das widerspricht der Aufgabe. | einmal gelesen
+VT4-067: ok  Soll [1.0, 2.0] Ist [1.0, 2.0] | unbekannte Wörter [] | zweite Lesart Liest man Zeile 1 als richtig, ist Zeile 2 der erste Fehler: [2, 2]. | ZWEIMAL GELESEN (kürzen)
+VT4-068: ok  Soll D Ist D | unbekannte Wörter ['mindestens (in den Lernkarten nicht erklärt)'] | zweite Lesart Liest man 'mindestens' wie 'mehr als', wären beide gleich und man wählt A. | einmal gelesen
+VT4-069: ok  Soll A Ist A | unbekannte Wörter ['teilbar (in den Lernkarten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT4-070: ok  Soll 11.0 Ist 11.0 | unbekannte Wörter ['mindestens (in den Lernkarten nicht erklärt)'] | zweite Lesart Liest man 'mindestens' als 'genau', kommen 10 Ergebnisse heraus. | einmal gelesen
+VT4-071: ok  Soll 0.15 Ist 0.15 | unbekannte Wörter [] | zweite Lesart Mittelt man die beiden Anteile 0,24 und 0,12, kommt 0,18 heraus; das wäre falsch. | einmal gelesen
+VT4-072: ok  Soll [2.0, 25.0] Ist [2.0, 25.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-073: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Wer nur die Zahl der Haustiere vergleicht, wählt A. | einmal gelesen
+VT4-074: ok  Soll 48.0 Ist 48.0 | unbekannte Wörter [] | zweite Lesart Wer 'gleich bleibt' als 'gleich viele Sechsen' liest, kommt auf 12. | einmal gelesen
+VT4-075: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-076: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart - | ZWEIMAL GELESEN (kürzen)
+VT4-077: ok  Soll [3.0, 8.0] Ist [3.0, 8.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-078: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-079: ok  Soll 17.0 Ist 17.0 | unbekannte Wörter [] | zweite Lesart Zieht man alle 18 Fußballspieler ab (25 − 18), kommt 7 heraus. | ZWEIMAL GELESEN (kürzen)
+VT4-080: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+15 Aufgaben, 10 mit Befund

@@ -50,7 +50,7 @@ B.zahl("dreisatz", "korrektur", 2, "rueckwaerts", "umkehren",
        [(11, "3 + 20 − 12", "8 € mehr, also 8 kg mehr dazu"),
         (60, "3 · 20", "die Menge mit dem Preis malgenommen"),
         (4, "12 : 3", "nur den Preis für 1 kg genannt")],
-       "Für 1 kg zahlt man 12 € : 3 = 4 €. Für 20 € bekommt man 20 € : 4 € = 5 kg. Probe: 5 kg kosten 5 · 4 € = 20 €.")["idee"] = "umkehr|von der Zahl der Euro auf die Zahl der kg schließen"
+       "Denkhilfe: Rückwärts heißt: Aus dem Preis auf die Menge schließen, also durch den Preis für 1 kg teilen. Für 1 kg zahlt man 12 € : 3 = 4 €. Für 20 € bekommt man 20 € : 4 € = 5 kg. Probe: 5 kg kosten 5 · 4 € = 20 €.")["idee"] = "umkehr|von der Zahl der Euro auf die Zahl der kg schließen"
 tab(B.luecken("dreisatz", "sicherung", 2, "darstellung", None,
               "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 Cent. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
               "1 Brötchen: □ Cent, 7 Brötchen: □ Cent", [40, 280], ["200 : 5", "200 : 5 · 7"],
@@ -81,7 +81,7 @@ B.auswahl("sach", "test", 3, "begruenden", "verfahren_waehlen",
           "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.")["idee"] = "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
 B.luecken("sach", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Maler streicht 3 Stühle in 6 Stunden. Er arbeitet immer gleich schnell. Ein Kind rechnet, wie lange er für 9 Stühle braucht.\n" +
-          "Zeile 1: Doppelt so viele Stühle brauchen doppelt so viel Zeit. Das ist proportional.\nZeile 2: Für 1 Stuhl braucht er 6 : 3 = 2 Stunden.\nZeile 3: 9 Stühle brauchen 2 Stunden · 3 = 6 Stunden.\nZeile 4: Der Maler braucht für 9 Stühle 6 Stunden.\n" + ZF + "wie viele Stunden braucht er richtig?",
+          "Zeile 1: Mehr Stühle, entsprechend mehr Zeit: proportional.\nZeile 2: Für 1 Stuhl braucht er 6 : 3 = 2 Stunden.\nZeile 3: 9 Stühle brauchen 2 Stunden · 3 = 6 Stunden.\nZeile 4: Der Maler braucht für 9 Stühle 6 Stunden.\n" + ZF + "wie viele Stunden braucht er richtig?",
           "Fehler in Zeile □, 9 Stühle brauchen □ Stunden", [3, 18], ["3", "2 · 9"],
           [(1, 2, "2", "Zeile 2 gewählt, aber 6 : 3 = 2 stimmt"),
            (2, 6, "2 · 3", "mit den 3 Stühlen aus der Aufgabe malgenommen statt mit 9"),
@@ -116,15 +116,15 @@ B.luecken("sach", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- aenderung (VT5-091 bis 095) ----------------
 tab(B.luecken("aenderung", "test", 3, "transfer", None,
-              "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. Wie groß ist die Änderungsrate von 6 bis 8 Uhr und von 14 bis 16 Uhr? Von 8 bis 14 Uhr kommt das Wasser gleichmäßig dazu. Wie viel Wasser ist um 12 Uhr im Becken?",
-              "6 bis 8 Uhr: □ Liter pro Stunde, 14 bis 16 Uhr: □ Liter pro Stunde, um 12 Uhr: □ Liter", [25, 15, 230],
-              ["(150 − 100) : (8 − 6)", "(300 − 270) : (16 − 14)", "150 + (270 − 150) : (14 − 8) · (12 − 8)"],
+              "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. Wie groß ist die Änderungsrate von 6 bis 8 Uhr und von 14 bis 16 Uhr? Von 8 bis 14 Uhr kommt das Wasser gleichmäßig dazu. Um wie viel Uhr sind 210 Liter im Becken?",
+              "6 bis 8 Uhr: □ Liter pro Stunde, 14 bis 16 Uhr: □ Liter pro Stunde, 210 Liter um □ Uhr", [25, 15, 11],
+              ["(150 − 100) : (8 − 6)", "(300 − 270) : (16 − 14)", "8 + (210 − 150) : ((270 − 150) : (14 − 8))"],
               [(1, 50, "150 − 100", "die Änderung nicht durch die Zeitspanne geteilt"),
                (2, 30, "300 − 270", "die Änderung nicht durch die Zeitspanne geteilt"),
-               (3, 190, "150 + 20 · 2", "von 8 bis 12 Uhr nur 2 Stunden gerechnet"),
-               (3, 170, "150 + 20", "nur eine Stunde nach 8 Uhr gerechnet"),
-               (3, 120, "20 · 6", "nur die Änderung von 8 bis 14 Uhr genannt")],
-              "6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. 8 bis 14 Uhr: 120 Liter : 6 Stunden = 20 Liter pro Stunde. Von 8 bis 12 Uhr sind es 4 Stunden: 150 + 4 · 20 = 230 Liter."), "vergleich|zwei Raten aus der Tabelle und ein Zwischenwert bei gleichmäßigem Zulauf",
+               (3, 3, "(210 − 150) : 20", "nur die Dauer von 3 Stunden genannt, nicht die Uhrzeit"),
+               (3, 12, "8 + (210 − 150) : 15", "mit der Rate 15 von 14 bis 16 Uhr gerechnet"),
+               (3, 8, "8", "die Uhrzeit des Startwerts genannt")],
+              "6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. Denkhilfe: Von 8 bis 14 Uhr steigt das Wasser um 120 Liter in 6 Stunden, das sind 20 Liter pro Stunde. Um 8 Uhr sind es 150 Liter, bis 210 Liter fehlen 60 Liter. 60 : 20 = 3 Stunden nach 8 Uhr, also um 11 Uhr."), "vergleich|zwei Raten aus der Tabelle und die Uhrzeit für einen Wasserstand bei gleichmäßigem Zulauf",
     ["Uhrzeit", "6 Uhr", "8 Uhr", "14 Uhr", "16 Uhr"], [["Wasser in Litern", "100", "150", "270", "300"]])
 B.luecken("aenderung", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Wassertank hat um 8 Uhr 50 Liter und um 11 Uhr 80 Liter. Ein Kind berechnet die Änderungsrate.\n" +
@@ -140,7 +140,7 @@ B.zahl("aenderung", "korrektur", 2, "rueckwaerts", "umkehren",
        [(30, "60 − 6 · 5", "beim Zurückrechnen wieder abgezogen statt dazugezählt"),
         (66, "60 + 6", "nur eine Stunde zurückgerechnet"),
         (5, "14 − 9", "nur die Zeitspanne genannt")],
-       "Von 9 bis 14 Uhr vergehen 5 Stunden. In dieser Zeit sinkt das Wasser um 6 cm · 5 = 30 cm. Um 9 Uhr stand es also 30 cm höher als um 14 Uhr: 60 cm + 30 cm = 90 cm.")["idee"] = "umkehr|vom Endstand mit negativer Rate zum Anfangsstand zurückrechnen"
+       "Denkhilfe: Das Wasser sinkt. Rückwärts in der Zeit ist es also höher gewesen: Man zählt dazu, nicht ab. Von 9 bis 14 Uhr vergehen 5 Stunden. In dieser Zeit sinkt das Wasser um 6 cm · 5 = 30 cm. Um 9 Uhr stand es also 30 cm höher als um 14 Uhr: 60 cm + 30 cm = 90 cm.")["idee"] = "umkehr|vom Endstand mit negativer Rate zum Anfangsstand zurückrechnen"
 B.auswahl("aenderung", "sicherung", 2, "begruenden", None,
           "Lara sagt: „Von 10 Uhr bis 12 Uhr sank die Temperatur von 18 °C auf 14 °C. Die Änderungsrate ist 4 : 2 = 2 °C pro Stunde, es wird also jede Stunde wärmer.“ Was stimmt?",
           ["Falsch, denn es wird kälter: Die Änderungsrate ist −2 °C pro Stunde.",
@@ -208,4 +208,4 @@ B.luecken("verhaeltnis", "sicherung", 3, "rueckwaerts", "umkehren",
            (1, 456, "450 + 6", "6 Becher zu den 450 g addiert"),
            (2, 84375, "1 125 · 75", "mit dem Faktor malgenommen, obwohl x hinten steht"),
            (2, 1050, "1 125 − 75", "den Faktor abgezogen")],
-          "Der Faktor ist 450 : 6 = 75 g je Becher. Dann gilt 1 125 : x = 75. x steht hinten, also teilt man: x = 1 125 : 75 = 15 Becher. Probe: 15 · 75 = 1 125.")["idee"] = "rueckwaerts|x steht hinten: durch den Faktor teilen"
+          "Denkhilfe: Der Faktor ist bekannt. Steht x hinten, teilt man durch den Faktor. Der Faktor ist 450 : 6 = 75 g je Becher. Dann gilt 1 125 : x = 75. x steht hinten, also teilt man: x = 1 125 : 75 = 15 Becher. Probe: 15 · 75 = 1 125.")["idee"] = "rueckwaerts|x steht hinten: durch den Faktor teilen"

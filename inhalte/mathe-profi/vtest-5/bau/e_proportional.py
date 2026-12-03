@@ -28,7 +28,7 @@ B.auswahl("erkennen", "test", 3, "begruenden", None,
           "Proportional heißt: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Pizzen: Jede Pizza braucht 250 g, 2 Pizzen 500 g, 5 Pizzen 1 250 g. Das passt überall. Karten: 2 Karten 9 €, 4 Karten 18 €, aber 5 Karten 20 € und nicht 22,50 €. Wasser: Zu 0 min gehören 5 l, nicht 0 l. Quadrat: Die doppelte Seitenlänge 2 cm hat die Fläche 4 cm² und nicht 2 cm².")["idee"] = "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall"
 B.luecken("erkennen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Schon das Einsteigen kostet 3 €, jede Stunde kostet dann 2 € dazu.\n" +
-          "Zeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht das Doppelte von 5 €, also ist die Zuordnung nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\n" + ZF + "wie viele Euro kosten 0 Stunden richtig?",
+          "Zeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht 2 · 5 €, also nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\n" + ZF + "wie viele Euro kosten 0 Stunden richtig?",
           "Fehler in Zeile □, 0 Stunden kosten □ €", [4, 3], ["4", "3"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort „nicht proportional“ steht; die Zeile stimmt aber"),
            (2, 0, "0", "die falsche Angabe aus Zeile 4 wiederholt"),
@@ -72,7 +72,7 @@ B.luecken("vervielfachen", "test", 3, "transfer", None,
           "Halbiere erst: 2 kg kosten 3 €. 6 kg sind dreimal 2 kg: 3 € · 3 = 9 €. Für 15 € bekommt man fünfmal so viel wie für 3 €, also fünfmal 2 kg: 2 kg · 5 = 10 kg.")["idee"] = "halbieren|erst halbieren, dann vervielfachen, auch rückwärts"
 B.luecken("vervielfachen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften.\n" +
-          "Zeile 1: Von 3 auf 12 Hefte: 12 − 3 = 9. Die Menge wird mit 9 malgenommen.\nZeile 2: Der Preis wird auch mit 9 malgenommen.\nZeile 3: 6 € · 9 = 54 €.\nZeile 4: 12 Hefte kosten 54 €.\n" + ZF + "wie viel Euro kosten 12 Hefte richtig?",
+          "Zeile 1: 3 auf 12 Hefte: 12 − 3 = 9. Also mal 9.\nZeile 2: Der Preis wird auch mit 9 malgenommen.\nZeile 3: 6 € · 9 = 54 €.\nZeile 4: 12 Hefte kosten 54 €.\n" + ZF + "wie viel Euro kosten 12 Hefte richtig?",
           "Fehler in Zeile □, 12 Hefte kosten □ €", [1, 24], ["1", "6 · 12 : 3"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort das große Ergebnis entsteht; die Rechnung stimmt aber mit dem Faktor 9"),
            (2, 54, "6 · 9", "mit dem falschen Faktor 9 weitergerechnet"),
@@ -84,7 +84,7 @@ B.zahl("vervielfachen", "korrektur", 2, "rueckwaerts", "umkehren",
        [(44, "4 + 50 − 10", "40 € mehr, also 40 Stifte mehr"),
         (5, "50 : 10", "nur den Faktor 5 genannt, nicht mit 4 Stiften malgenommen"),
         (200, "50 · 4", "den Preis mit der Zahl der Stifte malgenommen")],
-       "50 € sind das Fünffache von 10 €: 50 : 10 = 5. Auf beiden Seiten dasselbe: Die Zahl der Stifte wird auch mit 5 malgenommen. 4 Stifte · 5 = 20 Stifte.")["idee"] = "umkehr|von der Zahl der Euro auf die Zahl der Stifte schließen"
+       "Denkhilfe: Rückwärts heißt: Aus dem Preis auf die Menge schließen. Aus Mal wird Geteilt, aus Geteilt wird Mal. 50 € sind das Fünffache von 10 €: 50 : 10 = 5. Auf beiden Seiten dasselbe: Die Zahl der Stifte wird auch mit 5 malgenommen. 4 Stifte · 5 = 20 Stifte.")["idee"] = "umkehr|von der Zahl der Euro auf die Zahl der Stifte schließen"
 B.auswahl("vervielfachen", "sicherung", 2, "begruenden", None,
           "Die Zuordnung Menge → Preis ist proportional. 5 Brötchen kosten 2 €. Ben rechnet: „10 Brötchen sind 5 mehr, also kosten sie 5 € mehr: 7 €.“ Warum stimmt das nicht?",
           ["Weil die 5 weiteren Brötchen auch nur 2 € kosten: Der Preis verdoppelt sich auf 4 €.",
@@ -118,15 +118,14 @@ tab(B.auswahl("pruefen", "test", 3, "begruenden", None,
                3: "geglaubt, mit einer fehlenden Zahl lasse sich nichts prüfen, obwohl die beiden anderen Spalten schon verschieden sind"},
               "Rechne Preis : Menge für die beiden Spalten mit bekannten Preisen. Erste Spalte: 12 € : 3 = 4 €. Dritte Spalte: 30 € : 9 ist nicht 4 €, sondern weniger. Die beiden Zahlen sind verschieden. Dann ist die Zuordnung nicht proportional, egal was für 6 kg in der Mitte steht."), "pruefen|schon zwei bekannte Spalten zeigen, dass keine Zahl in der Mitte hilft",
     ["Menge in kg", "3", "6", "9"], [["Preis in €", "12", "?", "30"]])
-tab(B.luecken("pruefen", "korrektur", 2, "fehler", "fehler_detektiv",
-              "Ein Kind prüft die Tabelle mit Preis : Menge.\n" +
-              "Zeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
+B.luecken("pruefen", "korrektur", 2, "fehler", "fehler_detektiv",
+              "Ein Kind prüft, ob Preis : Menge immer gleich ist: 2 kg kosten 6 €, 5 kg kosten 20 €, 8 kg kosten 24 €.\n" +
+              "Zeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal 3 €, also ist es proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
               "Fehler in Zeile □, 5 kg müssten □ € kosten", [4, 15], ["4", "5 · 3"],
               [(1, 2, "2", "Zeile 2 gewählt, weil dort 4 € statt 3 € steht; die Rechnung 20 : 5 = 4 stimmt aber"),
-               (2, 20, "20", "den Preis aus der Tabelle genommen"),
+               (2, 20, "20", "den Preis von 5 kg genommen"),
                (2, 5, "5", "die Menge 5 kg als Preis genommen")],
-              "Zeile 4 ist falsch: Zwei Spalten genügen nicht. In der Spalte mit 5 kg kommt 4 € heraus, nicht 3 €. Die Tabelle ist nicht proportional. Mit 3 € für 1 kg müssten 5 kg 5 · 3 € = 15 € kosten."), "fehler|Fehler-Detektiv: zwei gleiche Spalten reichen nicht",
-    ["Menge in kg", "2", "5", "8"], [["Preis in €", "6", "20", "24"]])
+              "Zeile 4 ist falsch: Zwei gleiche Ergebnisse genügen nicht. Bei 5 kg kommt 4 € heraus, nicht 3 €. Die Zuordnung ist nicht proportional. Mit 3 € für 1 kg müssten 5 kg 5 · 3 € = 15 € kosten.")["idee"] = "fehler|Fehler-Detektiv: zwei gleiche Spalten reichen nicht"
 tab(B.zahl("pruefen", "korrektur", 2, "parameter", None,
            "Die Tabelle zeigt die Preise eines Händlers. Bei 8 kg gibt es Rabatt. Ohne Rabatt würde 1 kg so viel kosten wie bei 2 kg und 5 kg. Wie viel Euro spart man bei 8 kg?",
            4, "8 · 6 : 2 − 20",

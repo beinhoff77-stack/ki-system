@@ -15,7 +15,7 @@
   "text": "Würfel ist Quader: Karte nennt Würfel als Quader mit lauter gleich langen Kanten."
  },
  "VT5-116": {
-  "text": "Quader 3 mal 3 mal 11: Oberfläche 2 · 9 + 4 · 33 = 150 cm²; Würfel mit 150 cm²: 6 · 25, Kante 5 cm. Test zweistufig. Nach Blindlauf 2 überarbeitet."
+  "text": "Test jetzt Quader (3 mal 3 mal 11) 150 cm² und Unterschied zu Würfel Kante 6 (66). Nicht mehr dieselbe Rechnung wie 120."
  },
  "VT5-117": {
   "text": "Fehlerzeile 3 (Würfel-Formel beim Quader); Zeile 2 stimmt für den Würfel."
@@ -30,7 +30,7 @@
   "text": "Text: „Probiere Kantenlängen aus“ (Rückwärtsrechnen vorbereitet). Nach Blindlauf 2 überarbeitet."
  },
  "VT5-121": {
-  "text": "Test jetzt zwei Fragen: gestrichene Fläche 69 und Zahl der Eimer (15 m² je Eimer, aufrunden): 5. Nach Blindlauf 2 überarbeitet."
+  "text": "Test: Kinderzimmer 6 · 4 · 3 m, 79 m² angestrichen (84 − 5), Eimer zu 20 m²: 4. Wortlaut und Zahlen geändert (V15 Ähnlichkeit zu rollend-14)."
  },
  "VT5-122": {
   "text": "Fehlerzeile 4 (Deckel mitgezählt); Zeile 3 stimmt: 2 · 30 · 20 = 1 200."
@@ -45,7 +45,7 @@
   "text": "Text: vier Wände ausdrücklich; Hinweis „Rechne zuerst die Fläche des Bodens aus“. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-126": {
-  "text": "Test jetzt sechs Würfel: Reihe 26, Rechteck 2 mal 3 mit 7 Klebestellen 22, Unterschied 4. Nach Blindlauf 2 überarbeitet."
+  "text": "Test jetzt acht Würfel: großer Würfel 2·2·2 (24) gegen flaches Rechteck 2 mal 4 (28), B ist um 4 größer. Nicht mehr dieselbe Rechnung wie 129 (Reihe)."
  },
  "VT5-127": {
   "text": "Fehlerzeile 4 (Berührfläche nur einmal); Zeile 3: 3 · 3 = 9."

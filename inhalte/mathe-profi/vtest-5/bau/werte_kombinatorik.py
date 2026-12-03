@@ -72,7 +72,9 @@ X[23] = opt("fängt bei der letzten Stelle an")
 X[24] = len(list(it.product(range(10), repeat=3))) - len([c for c in it.product(range(10), repeat=3) if c[0] != 0])
 X[25] = [len(list(it.permutations(range(1, 7), 3))), len([c for c in it.product(range(1, 7), repeat=3) if c[0] % 2 == 0])]
 # grenzen
-X[26] = next(n for n in range(2, 60) if comb(n, 2) == 21)
+mitglieder = next(n for n in range(2, 60) if comb(n, 2) == 28)
+assert mitglieder == 8
+X[26] = [mitglieder, comb(mitglieder + 2, 2) - comb(mitglieder, 2)]
 assert 6 * 5 // 2 == 15 and len(list(it.combinations(range(6), 2))) == 15
 X[27] = [4, comb(6, 2)]
 X[28] = [comb(4, 2), perm(4, 2)]

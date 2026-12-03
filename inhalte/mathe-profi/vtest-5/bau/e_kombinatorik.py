@@ -34,7 +34,7 @@ B.luecken("systematisch", "korrektur", 2, "rueckwaerts", "umkehren",
            (2, 3, "3", "Hosen und T-Shirts vertauscht, obwohl Ben mehr T-Shirts als Hosen hat"),
            (1, 2, "2", "2 Hosen und 6 T-Shirts genommen: 2 · 6 = 12 passt, aber 2 + 6 = 8 und nicht 7"),
            (2, 6, "6", "6 T-Shirts zu 2 Hosen genommen: die Summe 8 passt nicht zu den 7 Stück")],
-          "Suche Paare mit dem Ergebnis 12 beim Malnehmen: 1 · 12, 2 · 6, 3 · 4. Nur bei 3 und 4 ist die Summe 7. Weil Ben weniger Hosen hat, sind es 3 Hosen und 4 T-Shirts. Probe: 3 · 4 = 12 und 3 + 4 = 7.")["idee"] = "umkehr|aus Produkt und Summe die beiden Anzahlen finden"
+          "Denkhilfe: Gesucht sind zwei Zahlen. Zuerst die Paare für das Produkt suchen, dann die Summe prüfen. Suche Paare mit dem Ergebnis 12 beim Malnehmen: 1 · 12, 2 · 6, 3 · 4. Nur bei 3 und 4 ist die Summe 7. Weil Ben weniger Hosen hat, sind es 3 Hosen und 4 T-Shirts. Probe: 3 · 4 = 12 und 3 + 4 = 7.")["idee"] = "umkehr|aus Produkt und Summe die beiden Anzahlen finden"
 B.auswahl("systematisch", "sicherung", 2, "begruenden", None,
           "Es gibt 2 Hosen: blau (B) und schwarz (S). Es gibt 3 T-Shirts: rot (r), weiß (w) und grün (g). „Br“ heißt: blaue Hose mit rotem T-Shirt. Welche Liste enthält jedes Outfit genau einmal?",
           ["Br, Bw, Bg, Sr, Sw, Sg",
@@ -81,7 +81,7 @@ B.zahl("zaehlprinzip", "korrektur", 2, "rueckwaerts", "umkehren",
        [(12, "24 : 2", "nur durch die Zahl der Suppen geteilt"),
         (8, "24 : 3", "nur durch die Zahl der Nachtische geteilt"),
         (19, "24 − 2 − 3", "die Anzahlen abgezogen statt durch ihr Produkt zu teilen")],
-       "Die Anzahlen der drei Schritte ergeben malgenommen 24: 2 · □ · 3 = 24. Es ist 2 · 3 = 6. Aus 6 · □ = 24 folgt □ = 24 : 6 = 4. Probe: 2 · 4 · 3 = 24.")["idee"] = "umkehr|fehlende Anzahl aus dem Gesamtergebnis"
+       "Denkhilfe: Eine Zahl fehlt, das Ergebnis ist bekannt: Aus Mal wird beim Zurückrechnen Geteilt. Die Anzahlen der drei Schritte ergeben malgenommen 24: 2 · □ · 3 = 24. Es ist 2 · 3 = 6. Aus 6 · □ = 24 folgt □ = 24 : 6 = 4. Probe: 2 · 4 · 3 = 24.")["idee"] = "umkehr|fehlende Anzahl aus dem Gesamtergebnis"
 B.auswahl("zaehlprinzip", "sicherung", 2, "parameter", None,
           "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Zu genau einer dieser drei Gruppen kommt ein neues Gericht dazu. Zu welcher Gruppe soll es kommen, damit es danach insgesamt die meisten Menüs gibt?",
           ["Bei den Nachspeisen, denn dann sind es 3 · 4 · 3 = 36 Menüs.",
@@ -108,7 +108,7 @@ B.zahl("reihenfolgen", "test", 3, "umkehr", None,
        [(21, "20 + 1", "ein Kind mehr als eine Möglichkeit mehr gerechnet"),
         (24, "20 : 5 · 6", "die Zahl der Möglichkeiten im Verhältnis der Kinderzahlen 5 zu 6 vergrößert"),
         (40, "20 · 2", "die Möglichkeiten verdoppelt")],
-       "Erst die Kinderzahl finden. Bei 4 Kindern gibt es 4 · 3 = 12 Reihenfolgen, bei 5 Kindern 5 · 4 = 20. Es waren 5 Kinder. Mit 6 Kindern gibt es 6 · 5 = 30 Reihenfolgen.")["idee"] = "umkehr|aus der Zahl der Reihenfolgen auf die Kinderzahl schließen und dann weiterrechnen"
+       "Denkhilfe: Probiere nacheinander die Zahl der Kinder aus, bis das Ergebnis passt. Erst die Kinderzahl finden. Bei 4 Kindern gibt es 4 · 3 = 12 Reihenfolgen, bei 5 Kindern 5 · 4 = 20. Es waren 5 Kinder. Mit 6 Kindern gibt es 6 · 5 = 30 Reihenfolgen.")["idee"] = "umkehr|aus der Zahl der Reihenfolgen auf die Kinderzahl schließen und dann weiterrechnen"
 B.luecken("reihenfolgen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Aus 6 Kindern werden die Plätze 1, 2 und 3 vergeben, jedes Kind bekommt höchstens einen Platz. Ein Kind zählt die Möglichkeiten.\n" +
           "Zeile 1: Für Platz 1 kommen alle 6 Kinder infrage.\nZeile 2: Für Platz 2 bleiben 5 Kinder.\nZeile 3: Für Platz 3 bleiben wieder 5 Kinder.\nZeile 4: 6 · 5 · 5 = 150 Möglichkeiten.\n" + ZF + "wie viele Möglichkeiten sind es richtig?",
@@ -207,7 +207,7 @@ B.zahl("bedingungen", "test", 3, "transfer", None,
        "Gerade Zahlen enden auf 0, 2 oder 4. Zähle die Fälle getrennt, weil die 0 vorn nicht stehen darf. Endet die Zahl auf 0: Vorn gibt es 4 Ziffern (1 bis 4), in der Mitte 3. Das sind 4 · 3 = 12 Zahlen. Endet sie auf 2: Vorn bleiben 3 Ziffern (1, 3, 4), in der Mitte 3 Ziffern (die 0 ist erlaubt). Das sind 3 · 3 = 9 Zahlen. Endet sie auf 4: ebenfalls 9 Zahlen. Zusammen 12 + 9 + 9 = 30.")["idee"] = "bedingung|zwei Bedingungen: gerade Zahl und keine 0 vorn"
 B.luecken("bedingungen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine vierstellige Zahl ist eine Zahl von 1 000 bis 9 999. Ein Kind zählt, wie viele es gibt.\n" +
-          "Zeile 1: Die Zahl hat vier Stellen: Tausender, Hunderter, Zehner, Einer.\nZeile 2: Der Tausender darf jede Ziffer von 0 bis 9 haben: 10 Möglichkeiten.\nZeile 3: Hunderter, Zehner und Einer haben je 10 Möglichkeiten.\nZeile 4: 10 · 10 · 10 · 10 = 10 000 vierstellige Zahlen.\n" + ZF + "wie viele vierstellige Zahlen gibt es richtig?",
+          "Zeile 1: Die Zahl hat vier Stellen: Tausender bis Einer.\nZeile 2: Der Tausender: jede Ziffer 0 bis 9, 10 Möglichkeiten.\nZeile 3: Hunderter, Zehner und Einer haben je 10 Möglichkeiten.\nZeile 4: 10 · 10 · 10 · 10 = 10 000 vierstellige Zahlen.\n" + ZF + "wie viele vierstellige Zahlen gibt es richtig?",
           "Fehler in Zeile □, richtig: □ Zahlen", [2, 9000], ["2", "9 · 10 · 10 · 10"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Anzahl steht; der Fehler entsteht aber schon in Zeile 2"),
            (2, 10000, "10 · 10 · 10 · 10", "die Anzahl aus Zeile 4 übernommen"),
@@ -241,15 +241,17 @@ B.luecken("bedingungen", "sicherung", 3, "transfer", "anwenden",
           "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Beginn mit 2, 4 oder 6: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.")["idee"] = "transfer|zwei Bedingungen für denselben Code"
 
 # ---------------- grenzen ----------------
-B.zahl("grenzen", "test", 3, "umkehr", None,
-       "Bei einem Turnier spielt jede Mannschaft genau einmal gegen jede andere Mannschaft. Es gibt insgesamt 21 Spiele. Wie viele Mannschaften nehmen teil?",
-       7, "7",
-       [(42, "21 · 2", "die Spiele verdoppelt, weil jedes Spiel doppelt gezählt wird, und das als Zahl der Mannschaften genommen"),
-        (22, "21 + 1", "gedacht, die Mannschaften spielen der Reihe nach: Dann gäbe es ein Spiel weniger als Mannschaften")],
-       "Probiere die Zahl der Mannschaften. 5 Mannschaften: 5 · 4 : 2 = 10 Spiele. 6 Mannschaften: 6 · 5 : 2 = 15 Spiele. 7 Mannschaften: 7 · 6 : 2 = 21 Spiele. Es sind 7 Mannschaften.")["idee"] = "umkehr|aus der Zahl der Spiele auf die Zahl der Mannschaften schließen"
+B.luecken("grenzen", "test", 3, "umkehr", None,
+          "In einem Schachklub spielt jedes Mitglied genau eine Partie gegen jedes andere Mitglied. Insgesamt werden 28 Partien gespielt. Wie viele Mitglieder hat der Klub? Wie viele Partien kämen dazu, wenn zwei Mitglieder mehr mitspielen würden?",
+          "Mitglieder: □, zusätzliche Partien: □", [8, 17], ["8", "10 · 9 : 2 − 28"],
+          [(1, 56, "28 · 2", "die Partien verdoppelt, weil jede Partie doppelt gezählt wird, und das als Zahl der Mitglieder genommen"),
+           (1, 29, "28 + 1", "gedacht, die Mitglieder spielen der Reihe nach: Dann gäbe es eine Partie weniger als Mitglieder"),
+           (2, 45, "10 · 9 : 2", "die Partien für 10 Mitglieder genannt, nicht den Zuwachs"),
+           (2, 2, "2", "die zwei neuen Mitglieder als zwei zusätzliche Partien gezählt")],
+          "Denkhilfe: Probiere nacheinander Zahlen aus, bis die Zahl der Partien passt. 6 Mitglieder: 6 · 5 : 2 = 15 Partien. 7 Mitglieder: 7 · 6 : 2 = 21 Partien. 8 Mitglieder: 8 · 7 : 2 = 28 Partien. Es sind 8 Mitglieder. Mit 10 Mitgliedern sind es 10 · 9 : 2 = 45 Partien. Das sind 45 − 28 = 17 Partien mehr.")["idee"] = "umkehr|aus der Zahl der Partien auf die Zahl der Mitglieder schließen, dann zwei dazu"
 B.luecken("grenzen", "korrektur", 2, "fehler", "fehler_detektiv",
           "6 Mannschaften spielen. Jede spielt genau einmal gegen jede andere. Ein Kind zählt die Spiele.\n" +
-          "Zeile 1: Jede Mannschaft spielt gegen 5 andere.\nZeile 2: Das sind 6 · 5 = 30.\nZeile 3: Jedes Spiel ist doppelt gezählt, zum Beispiel A gegen B und B gegen A.\nZeile 4: Also teilt man 30 durch 3.\n" + ZF + "wie viele Spiele sind es richtig?",
+          "Zeile 1: Jede Mannschaft spielt gegen 5 andere.\nZeile 2: Das sind 6 · 5 = 30.\nZeile 3: Jedes Spiel ist doppelt gezählt (A–B und B–A).\nZeile 4: Also teilt man 30 durch 3.\n" + ZF + "wie viele Spiele sind es richtig?",
           "Fehler in Zeile □, richtig: □ Spiele", [4, 15], ["4", "6 · 5 : 2"],
           [(1, 2, "2", "Zeile 2 gewählt, weil dort 30 steht; das ist aber nur der Zwischenstand"),
            (1, 3, "3", "Zeile 3 gewählt, weil dort das Wort „doppelt“ steht; die Zeile stimmt aber"),

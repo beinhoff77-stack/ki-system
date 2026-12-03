@@ -44,6 +44,19 @@ def _setze(e, ziel):
     e["fehlbilder"].sort(key=lambda f: f["index"])
 
 
+def _zeilen_gliedern(e):
+    """Fehler-Detektiv: Die Zeilen „Zeile n: …“ kommen aus dem Fragetext in eine Tabelle (f.grafik, typ tabelle; Werkstatt-Urteil 1368).
+    Der Fragetext behält Einleitung und Frage. Übernommen aus vtest-4/kern.py."""
+    f = e["aufgabe"]["f"]
+    if e.get("form") != "fehler_detektiv": return
+    teile = f["text"].split("\n")
+    zl = [re.match(r"Zeile (\d+): (.*)$", t) for t in teile]
+    if sum(1 for m in zl if m) < 3: return
+    assert not f.get("grafik"), e.get("kennung")
+    f["text"] = " ".join(t for t, m in zip(teile, zl) if not m)
+    f["grafik"] = {"typ": "tabelle", "kopf": ["Zeile", "Das Kind schreibt"], "zeilen": [[m.group(1), m.group(2)] for m in zl if m]}
+
+
 def zusammen(baus, kuerzel="VT5", start=1):
     """Je Thema fortlaufende Kennungen (Start = nächste freie Nummer) und Platzfolge je Thema. baus: Liste von (Bau, Startnummer)."""
     out = {}
@@ -59,6 +72,7 @@ def zusammen(baus, kuerzel="VT5", start=1):
             e["aufgabe"]["t"] = _tf(b.thema, e["lernkarte"])
             n += 1
             e["kennung"] = f"{kuerzel}-{n:03d}"
+            _zeilen_gliedern(e)
         name = getattr(b, "datei", None) or b.thema          # Ausgabedatei (bei mehreren Bauten derselben Einheit abweichend)
         seed = int(hashlib.sha256(name.encode()).hexdigest()[:6], 16)
         fest = _fest()

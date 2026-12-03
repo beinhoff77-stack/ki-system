@@ -1,0 +1,56 @@
+VT4-002: KEINE ANTWORT
+VT4-003: KEINE ANTWORT
+VT4-004: KEINE ANTWORT
+VT4-005: KEINE ANTWORT
+VT4-006: KEINE ANTWORT
+VT4-007: KEINE ANTWORT
+VT4-008: KEINE ANTWORT
+VT4-012: KEINE ANTWORT
+VT4-014: KEINE ANTWORT
+VT4-015: KEINE ANTWORT
+VT4-017: KEINE ANTWORT
+VT4-018: KEINE ANTWORT
+VT4-019: KEINE ANTWORT
+VT4-020: KEINE ANTWORT
+VT4-021: KEINE ANTWORT
+VT4-022: KEINE ANTWORT
+VT4-023: KEINE ANTWORT
+VT4-025: KEINE ANTWORT
+VT4-026: KEINE ANTWORT
+VT4-027: KEINE ANTWORT
+VT4-030: KEINE ANTWORT
+VT4-031: KEINE ANTWORT
+VT4-032: KEINE ANTWORT
+VT4-033: KEINE ANTWORT
+VT4-034: KEINE ANTWORT
+VT4-036: KEINE ANTWORT
+VT4-038: KEINE ANTWORT
+VT4-039: KEINE ANTWORT
+VT4-040: KEINE ANTWORT
+VT4-042: KEINE ANTWORT
+VT4-043: KEINE ANTWORT
+VT4-044: KEINE ANTWORT
+VT4-045: KEINE ANTWORT
+VT4-046: KEINE ANTWORT
+VT4-047: KEINE ANTWORT
+VT4-049: KEINE ANTWORT
+VT4-050: KEINE ANTWORT
+VT4-051: KEINE ANTWORT
+VT4-052: KEINE ANTWORT
+VT4-053: KEINE ANTWORT
+VT4-054: KEINE ANTWORT
+VT4-055: KEINE ANTWORT
+VT4-001: ok  Soll [-6.0, -2.0] Ist [-6.0, -2.0] | unbekannte Wörter ['Vorzeichen (nur als „das Vorzeichen mitnehmen“ genannt, nicht erklärt)', 'y-Wert (Begriff nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT4-009: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart A (y = (3/2)x + 1) entsteht, wenn man das Steigungsdreieck kippt: 3 nach rechts, 2 nach oben. | einmal gelesen
+VT4-010: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Stufe mit 3 nach rechts und 4 nach oben (die gekippte Stufe): Gitterpunkte bei x = 0, 3, 6, 9, 12, das wären 5. | einmal gelesen
+VT4-011: ok  Soll 14.0 Ist 14.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-013: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-016: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Gefragt nach dem neuen Wert von y bei x = 7: 2,5 · 7 = 17,5 (Option C). | einmal gelesen
+VT4-024: ok  Soll B Ist B | unbekannte Wörter ['„genau festlegt“ (Fachwort der Aufgabe, in den Karten nicht erklärt)'] | zweite Lesart Wer Option D als ausreichend liest (zweiter Punkt auf der x-Achse), wählt D; dessen x-Wert ist aber unbekannt, deshalb legt D nichts fest. | einmal gelesen
+VT4-028: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-029: ok  Soll 6.0 Ist 6.0 | unbekannte Wörter [] | zweite Lesart Wer „auf der x-Achse“ als „auf der y-Achse“ liest: x = 0 ergibt bei g den Wert −6, dann c = −6. | einmal gelesen
+VT4-035: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-037: ok  Soll [2.0, 11.0] Ist [2.0, 11.0] | unbekannte Wörter ['Vorzeichenregel „minus mal minus gibt plus“ (5 − (−2) · x): in den Karten dieses Pakets nicht erklärt'] | zweite Lesart - | einmal gelesen
+VT4-041: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Liest man k als Steigung selbst statt k − 4 (Option A), kommt k = 0 heraus. | einmal gelesen
+VT4-048: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+13 Aufgaben, 50 mit Befund

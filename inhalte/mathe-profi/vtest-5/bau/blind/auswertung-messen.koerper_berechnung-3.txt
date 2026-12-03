@@ -1,0 +1,11 @@
+VT5-111: ok  Soll [8.0, 96.0] Ist [8.0, 96.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-116: ok  Soll [150.0, 5.0] Ist [150.0, 5.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-120: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-121: ok  Soll [69.0, 5.0] Ist [69.0, 5.0] | unbekannte Wörter [] | zweite Lesart Wer Tür und Fenster nicht abzieht, rechnet 74 m² gestrichen; die Eimerzahl bleibt dann 5. | einmal gelesen
+VT5-125: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart Wer die 400 cm² des Bodens nicht abzieht, rechnet 1 200 : 4 = 300 cm² je Wand und kommt auf 15 cm Höhe. | einmal gelesen
+VT5-126: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-129: ok  Soll [18.0, 26.0] Ist [18.0, 26.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-131: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wer nur eine Kante ansieht und ‚alles dreimal' denkt, wählt A. | einmal gelesen
+VT5-134: ok  Soll [54.0, 4.0] Ist [54.0, 4.0] | unbekannte Wörter [] | zweite Lesart Wer das Verhältnis umdreht (kleiner durch großer), kommt auf 0,25 statt 4. | einmal gelesen
+FEHLT in den Antworten: VT5-112, VT5-113, VT5-114, VT5-115, VT5-117, VT5-118, VT5-119, VT5-122, VT5-123, VT5-124, VT5-127, VT5-128, VT5-130, VT5-132, VT5-133, VT5-135
+9 Aufgaben, 4 mit Befund, 16 ohne Antwort

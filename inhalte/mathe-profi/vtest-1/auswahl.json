@@ -32,6 +32,11 @@
       "kuerzel": "VT5",
       "ordner": "inhalte/mathe-profi/vtest-5",
       "block": 6
+    },
+    "4": {
+      "kuerzel": "VT4",
+      "ordner": "inhalte/mathe-profi/vtest-4",
+      "block": 5
     }
   },
   "einheiten": [
@@ -509,6 +514,49 @@
         "verstehen"
       ],
       "begruendung": "Runde 5 (Klasse 5, Gymnasium): alle fünf Etappen der Einheit 52, keine früher versorgt.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "4",
+      "schluessel": "funktionen.linear",
+      "id": 17,
+      "verstehen": [
+        "ablesen",
+        "graph_ablesen",
+        "zwei_punkte",
+        "proportional",
+        "aufstellen",
+        "schnittpunkte",
+        "lage",
+        "einsetzen",
+        "wirkung",
+        "bueschel",
+        "deuten"
+      ],
+      "begruendung": "Ergänzung Runde 4 (Klasse 8): alle elf Lernziele, keine frühere Runde hat Verstehens-Aufgaben dazu.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "4",
+      "schluessel": "terme.umformen_teil2",
+      "id": 305,
+      "verstehen": [
+        "summe_mal_summe",
+        "gleichungen_binomisch"
+      ],
+      "begruendung": "Ergänzung Runde 4: summe_mal_summe und gleichungen_binomisch haben keine Verstehens-Aufgaben; ausklammern und binomisch sind in Runde 2 (vtest-2) versorgt.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "4",
+      "schluessel": "stochastik.grundbegriffe",
+      "id": 31,
+      "verstehen": [
+        "begriffe",
+        "rel_haeufigkeit",
+        "darstellen"
+      ],
+      "begruendung": "Ergänzung Runde 4 (Klasse 8): alle drei Lernziele der Einheit, keine frühere Runde hat Verstehens-Aufgaben dazu.",
       "ergaenzung": true
     }
   ],

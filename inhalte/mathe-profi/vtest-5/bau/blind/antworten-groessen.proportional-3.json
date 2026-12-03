@@ -1,0 +1,8 @@
+{
+  "VT5-081": {"antwort": "D", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer B wählt (das Ergebnis hängt nur vom Preis ab), sieht den Grund allein im Preis; das ist eine andere Begründung und führt zu einer anderen Antwort.", "lesen": "einmal", "unsicher": "mittel: Begründungsfrage; B und D klingen beide nach einem Grund."},
+  "VT5-084": {"antwort": [40, 280], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-086": {"antwort": "B", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer bei C nur den Rechenweg 9 : 2 · 6 als Dreisatz sieht, kommt auf 27 €; C ist aber nicht proportional, weil der Grundpreis von 5 € dazukommt.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-091": {"antwort": [25, 15, 230], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer den Zufluss von 6 bis 8 Uhr (25 Liter pro Stunde) auch zwischen 8 und 14 Uhr nimmt, kommt um 12 Uhr auf 250 statt 230 Liter.", "lesen": "einmal", "unsicher": "mittel: der Zufluss zwischen 8 und 14 Uhr steht nur als Satz, kein Graph."},
+  "VT5-093": {"antwort": 90, "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer das Sinken übersieht und 60 − 30 rechnet, kommt auf 30 cm.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-095": {"antwort": [3, 15], "unbekannte_woerter": ["Graph (in diesem Paket nicht erklärt)", "Koordinatensystem, x-Achse, y-Achse (nicht erklärt)", "Schreibweise (8|6) (nicht erklärt)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel: der Graph ist nur als Punkte beschrieben, nicht gezeichnet."}
+}

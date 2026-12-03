@@ -1,0 +1,8 @@
+VT5-081: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Wer B wählt (das Ergebnis hängt nur vom Preis ab), sieht den Grund allein im Preis; das ist eine andere Begründung und führt zu einer anderen Antwort. | einmal gelesen
+VT5-084: ok  Soll [40.0, 280.0] Ist [40.0, 280.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-086: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Wer bei C nur den Rechenweg 9 : 2 · 6 als Dreisatz sieht, kommt auf 27 €; C ist aber nicht proportional, weil der Grundpreis von 5 € dazukommt. | einmal gelesen
+VT5-091: ok  Soll [25.0, 15.0, 230.0] Ist [25.0, 15.0, 230.0] | unbekannte Wörter [] | zweite Lesart Wer den Zufluss von 6 bis 8 Uhr (25 Liter pro Stunde) auch zwischen 8 und 14 Uhr nimmt, kommt um 12 Uhr auf 250 statt 230 Liter. | einmal gelesen
+VT5-093: ok  Soll 90.0 Ist 90.0 | unbekannte Wörter [] | zweite Lesart Wer das Sinken übersieht und 60 − 30 rechnet, kommt auf 30 cm. | einmal gelesen
+VT5-095: ok  Soll [3.0, 15.0] Ist [3.0, 15.0] | unbekannte Wörter ['Graph (in diesem Paket nicht erklärt)', 'Koordinatensystem, x-Achse, y-Achse (nicht erklärt)', 'Schreibweise (8|6) (nicht erklärt)'] | zweite Lesart - | einmal gelesen
+FEHLT in den Antworten: VT5-082, VT5-083, VT5-085, VT5-087, VT5-088, VT5-089, VT5-090, VT5-092, VT5-094, VT5-096, VT5-097, VT5-098, VT5-099, VT5-100
+6 Aufgaben, 5 mit Befund, 14 ohne Antwort

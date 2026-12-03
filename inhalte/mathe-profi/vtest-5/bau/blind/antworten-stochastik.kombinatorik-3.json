@@ -1,0 +1,7 @@
+{
+  "VT5-005": {"antwort": [6, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer Rot und Blau nicht auseinanderhält, zählt (2|5) und (5|2) als ein Paar; dann wären es bei Summe 8 nur 3 statt 5. Der Text sagt aber ausdrücklich, dass (rot 5|blau 2) ein anderes Paar ist.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-015": {"antwort": [42, 210], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-017": {"antwort": [2, 6], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer den ersten Fehler als die Zeile mit dem falschen Ergebnis 9 liest, schreibt 3 statt 2. Richtig bleibt 6.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-025": {"antwort": [120, 108], "unbekannte_woerter": ["Ziffer (nicht erklärt; ich verstehe: eine der Zahlen 1 bis 6)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-029": {"antwort": "D", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wer nur ein Bild pro Paar zählt (A und B malen je eins füreinander als ein Paar), kommt bei den Bildern auf 6 und wählt B. Der Text sagt aber ausdrücklich, dass B ein zweites Bild für A malt.", "lesen": "einmal", "unsicher": "leicht"}
+}

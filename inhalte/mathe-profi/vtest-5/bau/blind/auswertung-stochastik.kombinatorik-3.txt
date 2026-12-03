@@ -1,0 +1,7 @@
+VT5-005: ok  Soll [6.0, 5.0] Ist [6.0, 5.0] | unbekannte Wörter [] | zweite Lesart Wer Rot und Blau nicht auseinanderhält, zählt (2|5) und (5|2) als ein Paar; dann wären es bei Summe 8 nur 3 statt 5. Der Text sagt aber ausdrücklich, dass (rot 5|blau 2) ein anderes Paar ist. | einmal gelesen
+VT5-015: ok  Soll [42.0, 210.0] Ist [42.0, 210.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-017: ok  Soll [2.0, 6.0] Ist [2.0, 6.0] | unbekannte Wörter [] | zweite Lesart Wer den ersten Fehler als die Zeile mit dem falschen Ergebnis 9 liest, schreibt 3 statt 2. Richtig bleibt 6. | einmal gelesen
+VT5-025: ok  Soll [120.0, 108.0] Ist [120.0, 108.0] | unbekannte Wörter ['Ziffer (nicht erklärt; ich verstehe: eine der Zahlen 1 bis 6)'] | zweite Lesart - | einmal gelesen
+VT5-029: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Wer nur ein Bild pro Paar zählt (A und B malen je eins füreinander als ein Paar), kommt bei den Bildern auf 6 und wählt B. Der Text sagt aber ausdrücklich, dass B ein zweites Bild für A malt. | einmal gelesen
+FEHLT in den Antworten: VT5-001, VT5-002, VT5-003, VT5-004, VT5-006, VT5-007, VT5-008, VT5-009, VT5-010, VT5-011, VT5-012, VT5-013, VT5-014, VT5-016, VT5-018, VT5-019, VT5-020, VT5-021, VT5-022, VT5-023, VT5-024, VT5-026, VT5-027, VT5-028, VT5-030, VT5-031, VT5-032, VT5-033, VT5-034, VT5-035
+5 Aufgaben, 4 mit Befund, 30 ohne Antwort

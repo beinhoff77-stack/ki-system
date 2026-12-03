@@ -1,0 +1,105 @@
+{
+ "VT4-006": {
+  "text": "Runde 4: „jedes Mal bis zum nächsten Gitterpunkt der Geraden“ ergänzt (sonst auch (4 | 6) als Stufe lesbar); Denkhilfe im Lösungsweg."
+ },
+ "VT4-010": {
+  "text": "Nach Blindlauf neu: nur Stufen (Steigungsdreieck), keine Teilbarkeit nötig."
+ },
+ "VT4-011": {
+  "text": "Runde 4: Denkhilfe im Lösungsweg (Rückwärtsaufgabe)."
+ },
+ "VT4-014": {
+  "text": "Die Steigung m = 2 im Text ist richtig (6 : 3); sie verrät nicht die Antwort 3."
+ },
+ "VT4-021": {
+  "text": "Test: drei Schritte (m aus zwei Punkten, gleich steil, t aus B). „genauso steil“ erklärt den Gedanken, ohne das Wort parallel (steht erst in einer späteren Karte)."
+ },
+ "VT4-029": {
+  "text": "Runde 4: Denkhilfe im Lösungsweg (Rückwärtsaufgabe)."
+ },
+ "VT4-031": {
+  "text": "„senkrecht“ und Produkt −1 stehen in der Merk-Zeile des Themas und in Karte „Parallel oder senkrecht?“, die erst nach „aufstellen“ kommt: für den Etappenstand lage passt das; Test, Stufe 3."
+ },
+ "VT4-035": {
+  "text": "Auf drei Geraden und drei Paare gekürzt."
+ },
+ "VT4-041": {
+  "text": "Runde 3 neu (Test): Punkt einsetzen gibt k (5k = 20), dann Steigung k − 4 = 0 deuten; Fehlbilder 2k nur als k, 5k = 20 nicht geteilt, k − 4 = 0 zu k = −4."
+ },
+ "VT4-045": {
+  "text": "Parameter im Faktor plus senkrecht; verbindet zwei Karten."
+ },
+ "VT4-051": {
+  "text": "Test: gleichsetzen und deuten. Funktionsschreibweise A(x), B(x) steht im Text; K(x) aus der Karte entspricht h(x)."
+ },
+ "_schluss": "Fehlbilder: jedes beschreibt rechnerisch den Weg zur Fehlzahl (Werkzeug prüft die Rechnung). Zweifel: keine Aufgabe nutzt eine Grafik; Graphen sind durch Punkte oder Gleichungen beschrieben. Punkt 17: keine Aufgabe als Schema gekennzeichnet; VT4-018 und VT4-044 sind die schema-nächsten (Erkennen an der Gleichung, eine Umformung).",
+ "VT4-001": {
+  "text": "Nach Blindlauf neu (Test war „leicht“): doppelte Steigung mit Vorzeichen und y-Wert von g bei x = 2 als t."
+ },
+ "VT4-009": {
+  "text": "Gleichung aus beiliegendem Bild (f.grafik); das Bild wurde in Runde 3 nicht verändert, nur die Textbeschreibung für den Blindleser (Gitterpunkte der Geraden)."
+ },
+ "VT4-013": {
+  "text": "Nach Blindlauf neu: keine negative Division mehr, zwei Punktepaare einer Geraden."
+ },
+ "VT4-016": {
+  "text": "Runde 3 neu: zwei Ursprungsgeraden (g durch P, h doppelt so steil), „um wie viel ist der y-Wert von h größer als der von g bei x = 3“ – kein Neuwert und kein Zuwachs von x mehr zu verwechseln."
+ },
+ "VT4-024": {
+  "text": "Runde 3: „Welche Angabe reicht aus, um m und t auszurechnen“ statt „genau festlegt“; Option D „schneidet irgendwo die x-Achse“ nennt keinen Punkt."
+ },
+ "VT4-028": {
+  "text": "Nach Blindlauf neu: Schnittpunkt durch Einsetzen prüfen (keine falsche Gleichung deuten)."
+ },
+ "VT4-037": {
+  "text": "Nach Blindlauf neu: minus mal minus beim Einsetzen, kürzer. Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-048": {
+  "text": "Option ohne „=“ (Bauskript-Prüfung)."
+ },
+ "VT4-008": {
+  "text": "Runde 3: Gleichung einer fallenden Geraden aus dem beiliegenden Bild gelesen (statt Zeichenvorschrift im Text); ohne Steigungsdreieck im Bild."
+ },
+ "VT4-023": {
+  "text": "Runde 4: Denkhilfe im Lösungsweg (Umkehraufgabe)."
+ },
+ "VT4-026": {
+  "text": "Runde 4: Denkhilfe im Lösungsweg (Rückwärtsaufgabe)."
+ },
+ "VT4-036": {
+  "text": "Runde 4 neu (Test): Schar y = (k + 1) · x + k, k steht zweimal; anderer Rechenweg als VT4-039 (dort steht k nur im Faktor)."
+ },
+ "VT4-046": {
+  "text": "Runde 4 neu (Test): gemeinsamer Punkt Z aus zwei Geraden des Büschels (Gleichsetzen), dann dritte Gerade durch Z; ohne Kenntnis des Büschelpunkts nicht lösbar."
+ },
+ "VT4-002": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-007": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-012": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-017": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-022": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-027": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-032": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-042": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-047": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ },
+ "VT4-052": {
+  "text": "Runde 4: Fehlerzeilen als Tabelle in f.grafik (Kopf „Zeile“, wie im Bestand), Fragetext gekürzt."
+ }
+}

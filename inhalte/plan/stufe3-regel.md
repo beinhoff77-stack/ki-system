@@ -24,7 +24,8 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-
 - **Folge:** Der md5 von `karte_buchen` ändert sich. Ein künftiges Paket, das den md5 von `karte_buchen` als Vorbedingung bindet, braucht den neuen Wert. Paket und Probe melden „md5 alt -> neu“.
 - **Schalter:** `schule.regel` `stufe3_nicht_schwer_an`; 1 = Regel wirkt, 0 = wie bisher. **Standard 0** (STUFE3-REGEL-C, Urteil 1391): Das Hauptpaket legt die Regel mit 0 an, eingeschaltet wird nur mit dem getrennten Einschalt-Paket (siehe 5). Fehlt die Zeile, gilt 0.
 - **Neu (STUFE3-REGEL-C):** Funktion `schule.stufe3_uebungen_markieren(jsonb)` und Feld `schwer_zaehlt` je Übung in `schule_einheit_lesen` (siehe 5). Dafür wird `schule.einheit_lesen_intern` an **genau einer Stelle** der Rückgabe geändert: `'uebungen', v_ueb,` -> `'uebungen', schule.stufe3_uebungen_markieren(v_ueb),`.
-  - Bindung: Stelle genau einmal, sonst Abbruch. Den Live-md5 von `einheit_lesen_intern` kennt das Repo noch nicht. Die Lese-Datei `stufe3_regel_einheit_lesen.sql` liefert ihn; danach `EL_LIVE_MD5` im Erzeuger setzen und neu erzeugen, dann gilt eine harte Bindung wie bei `karte_buchen` (im Test geprüft).
+  - **Harte Bindung** wie bei `karte_buchen`: Stelle genau einmal und Live-md5 vor dem Einspielen = `842c0310caf98465077cae45738db520` (Lese-Datei `stufe3_regel_einheit_lesen.sql`, 3.12.: Stelle alt 1, neu 0). Im Zweitlauf und im Einschalt-Paket muss das Zurückersetzen der einen Stelle genau diesen Stand ergeben.
+  - **Rechte (live 3.12.):** `api.schule_einheit_lesen(text, jsonb)` ist `security definer`, Eigentümer postgres, und ruft `einheit_lesen_intern` (nicht secdef, Eigentümer postgres). Die ganze Kette läuft also im Recht von postgres; `revoke from public` auf `stufe3_uebungen_markieren` und `aufgabe_schwer_zaehlt` stört nicht. Die Rolle `council_mcp` hat im Repo nur Rechte auf `api.*`-Funktionen, nie auf `schule.*` direkt – sie braucht die Hilfsfunktionen nicht.
   - **Folge:** Der md5 von `einheit_lesen_intern` ändert sich; das Paket meldet „el alt -> neu“. Die alten Pakete W150-F und AB-S, die diese Stelle als Anker benutzen, würden bei einem erneuten Lauf mit „nicht gefunden“ abbrechen (nichts geändert). Sie sind eingespielt und werden nicht wiederholt.
   - `etappen_stand`, `karte_landet`, `test_starten_intern` und `aufgabe_anzeige` bleiben unverändert.
 
@@ -102,7 +103,6 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-
 - Wie viele Etappen unter die Schutzregel fallen und wie viele Karten Variante (b) beträfe.
 - Ob die Probe beim Testkind eine passende Etappe findet.
 - STUFE3-REGEL-C:
-  - Live-md5 von `einheit_lesen_intern` und ob `'uebungen', v_ueb,` dort genau einmal steht (`stufe3_regel_einheit_lesen.sql`; danach `EL_LIVE_MD5` setzen).
-  - Ob `einheit_lesen_intern`/`api.schule_einheit_lesen` im Recht des Eigentümers laufen. Die Hilfsfunktionen haben `revoke from public` wie `aufgabe_schwer_zaehlt`; die Probe läuft als Eigentümer und sieht das nicht. Die Lese-Datei zeigt `secdef`/Eigentümer.
+  - Geklärt 3.12.: md5 von `einheit_lesen_intern` (`842c0310…`, Stelle genau einmal, jetzt hart gebunden) und Rechte (Kette läuft als postgres, siehe 2).
   - Ob `einheit_lesen_intern` für das Testkind eine passende Einheit liefert (sonst meldet die Probe „NICHT vollständig“).
   - Laufzeit von `schule_einheit_lesen` mit dem Feld bei großen Einheiten (je Übung ein Nachschlagen; die Hilfsfunktion ist `stable`).

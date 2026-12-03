@@ -37,6 +37,8 @@ def teil1():
     assert [x['schluessel'] for x in liste] == [x['schluessel'] for x in quelle if x['schluessel'] not in E.AUSGENOMMEN]
     t = (AUS / 'stufe3_regel_einspielen.sql').read_text(encoding='utf-8')
     assert E.KB_LIVE_MD5 in t and all(k not in t for k in E.AUSGENOMMEN)
+    assert E.EL_LIVE_MD5 == '842c0310caf98465077cae45738db520' and E.EL_LIVE_MD5 in t, 'einheit_lesen_intern hart gebunden'
+    assert E.EL_LIVE_MD5 in (AUS / 'stufe3_regel_einschalten.sql').read_text(encoding='utf-8') and E.KB_LIVE_MD5 in (AUS / 'stufe3_regel_einschalten.sql').read_text(encoding='utf-8')
     assert E.liste_bauen() == liste, 'Liste nicht auf dem Stand von Quelle und Register'
     assert E.REGEL[1] == 0 and "wd_regel('stufe3_nicht_schwer_an', 0)" in E.FUNKTION[2], 'Schalter-Standard 0'
     for name in ('stufe3_regel_einspielen.sql', 'stufe3_regel_probe.sql', 'stufe3_regel_zuruecksetzen.sql', 'stufe3_regel_zuruecksetzen_probe.sql',
@@ -247,6 +249,8 @@ def teil2():
         # ausgelieferte Dateien gegen den Nachbau: Zuordnung scheitert sauber (die echten Aufgaben fehlen im Nachbau)
         zu = j(pg, (AUS / 'stufe3_regel_zuordnung_lesen.sql').read_text(encoding='utf-8'))
         assert zu['eintraege'] == 380 and zu['eindeutig'] == 0, zu
+        # ausgeliefertes Einschalt-Paket gegen den Nachbau: Bindung an die Live-Stände greift (Nachbau-md5 anders)
+        pg.sql((AUS / 'stufe3_regel_einschalten.sql').read_text(encoding='utf-8'), 'nicht im')
     finally:
         pg.ende()
 

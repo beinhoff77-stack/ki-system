@@ -56,7 +56,7 @@ REGEL = ('stufe3_nicht_schwer_an', 0, 'STUFE3-REGEL: 1 = Aufgaben aus schule.auf
 EL = 'schule.einheit_lesen_intern(bigint, bigint)'
 EL_ANKER = "'uebungen', v_ueb,"
 EL_NEU = "'uebungen', schule.stufe3_uebungen_markieren(v_ueb),"
-EL_LIVE_MD5 = None   # noch nicht live gelesen: tools/tests/aus/stufe3_regel_einheit_lesen.sql liefert ihn; dann hier eintragen -> harte Bindung wie bei karte_buchen
+EL_LIVE_MD5 = '842c0310caf98465077cae45738db520'   # einheit_lesen_intern live (Lese-Datei stufe3_regel_einheit_lesen.sql, 03.12.; Stelle genau einmal) -> harte Bindung
 
 
 def md5(s):

@@ -20,6 +20,8 @@ select jsonb_build_object(
        'eigene_mit_bordkarten', (select count(*) from schule.karte_stand k where k.lernender_id = l.id and k.sitzt and k.gesetzt_am is null and k.landung_art is not null
                     and (k.landung->>'am')::timestamptz = k.sitzt_am and coalesce(k.landung->>'bordkarten', '') ~ '^[0-9]+$'),
        'faellig', (select count(*) from schule.karte_stand k where k.lernender_id = l.id and schule.karte_faellig(k)),
+       'leere_testzeilen', (select count(*) from schule.versuch v where v.lernender_id = l.id and (coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null))),
+       'testzeilen', (select count(*) from schule.versuch v where v.lernender_id = l.id and v.testsitzung_id is not null),
        'wdh_lerntage_null', (select count(*) from schule.karte_stand k where k.lernender_id = l.id and k.sitzt and (k.wdh_lerntage is null or k.wdh_ab is null)),
        'fluege_ohne_eigene_einheit', (select count(distinct k.einheit_id) from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
                     where k.lernender_id = l.id and schule.thema_einheit(e.thema_id) is distinct from e.id),

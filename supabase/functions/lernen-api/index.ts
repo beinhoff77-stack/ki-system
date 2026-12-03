@@ -1,6 +1,10 @@
 // lernen-api (Werkstatt #150, Claude): Schnittstelle der App für „Lernen Schule“.
 // Gleiche Anmeldung wie app-api (Sitzungs-Token -> app.sitzung), ruft nur die api.schule_*-Funktionen als council_mcp auf.
 // Die Datenbank prüft Zugriff (schule.zugriff) und Sichtbarkeit (Entwürfe nur fürs Testkind) bei jeder Aktion.
+// v0.10.4 (vorbereitet, NICHT ausgeliefert; erst nach EINST-S1 = 20261226_einst_s1.sql in der Datenbank; setzt auf 0.10.3 auf):
+//         Einstellungsseite des Lehrers, Stufe 1 – schule_einstellungen_lesen {}, schule_einstellungen_setzen {aenderungen: [{schluessel, wert, revision}],
+//         anfrage_id, bestaetigt?} (nur berechtigte Eltern/Lehrer für alle Kinder; prüft die Datenbank). Schnittstelle: inhalte/plan/einst-s1-schnittstelle.md.
+//         Sonst unverändert gegenüber 0.10.3.
 // v0.10.3 (vorbereitet, NICHT ausgeliefert; erst nach COCKPIT-S2 = 20261222_cockpit_s2.sql in der Datenbank; setzt auf die ausgelieferte 0.10.2 auf):
 //         Lehrer-Cockpit Schritt 2 – schule_cockpit_besprechung_lesen {lernender_id, besprechung_id?}, schule_cockpit_besprechung_etappe {lernender_id,
 //         anfrage_id, einheit_id, lernziel, entfernen?}, schule_cockpit_besprochen {lernender_id, anfrage_id, besprechung_id, einheit_id, lernziel, zurueck?}
@@ -39,7 +43,7 @@ import { Hono } from 'npm:hono@^4.9.7'
 import postgres from 'npm:postgres@3.4.5'
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { prepare: false, max: 3, idle_timeout: 20 })
-const VERSION = '0.10.3'
+const VERSION = '0.10.4'
 
 const AKTIONEN: Record<string, string[]> = {
   schule_uebersicht: [],
@@ -104,13 +108,17 @@ const AKTIONEN: Record<string, string[]> = {
   schule_ziel_vorschau: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?', 'neu_zaehlen?', 'pausen?'],
   schule_ziel_abloesen: ['lernender_id'],
   schule_ziel_lesen: ['lernender_id'],
-  schule_ziel_pflegen: ['lernender_id'], // Fassung 3: Kind für sich selbst oder Eltern/Lehrer – einziger schreibender Zeitpunkt für „erreicht“
+  schule_ziel_pflegen: ['lernender_id'],
+  // EINST-S1 (0.10.4): Einstellungsseite des Lehrers – Werte gelten für alle Kinder; Rechte, Typ, Bereich, Revision prüft die Datenbank
+  schule_einstellungen_lesen: [],
+  schule_einstellungen_setzen: ['aenderungen', 'anfrage_id', 'bestaetigt?'], // Fassung 3: Kind für sich selbst oder Eltern/Lehrer – einziger schreibender Zeitpunkt für „erreicht“
 }
 
 // Zusatz für GET /hilfe bei Aktionen mit mehreren Aufrufformen (die Parameterliste allein kann „entweder – oder“ nicht ausdrücken)
 const HINWEISE: Record<string, string> = {
   schule_ziel_setzen: 'Ohne ziel_id: neues Ziel (zieldatum und bedingungen [{schulart, klasse, prozent}] Pflicht; das bisherige wird abgelöst). Mit ziel_id: aktives Ziel ändern (nur angegebene Felder); neu_zaehlen: true setzt den Starttag auf heute (das Tempo zählt erst ab dann) – Standard beim Ändern: nein; ein neues Ziel beginnt immer heute.',
   schule_ziel_vorschau: 'Wie schule_ziel_setzen (auch neu_zaehlen), dazu pausen [{von, bis}] nur für die Vorschau; schreibt nichts. tempo_bisher nur als Information.',
+  schule_einstellungen_setzen: 'aenderungen: [{schluessel, wert, revision}] – mehrere abhängige Werte in EINEM Aufruf, alles oder nichts. anfrage_id 8–100 Zeichen (gleiche Nummer + gleicher Inhalt = ursprüngliche Antwort). bestaetigt: true bei Risiko hoch.',
   schule_fehler_abhaken: 'Markieren: lernender_id, versuch_ids. Zurückholen: lernender_id, zurueck = true, markierung_ids (ohne versuch_ids).',
   schule_advent_belegung_setzen: 'Ein Kind: lernender_id. Beide zugleich: lernender_ids [..]. tueren: [{nr, art, variante?, titel?, text?, sterne?, motiv?}]. nur_geschlossene = true überspringt offene Türchen.',
   schule_advent_gutschein_eltern: 'aktion: einloesen | zurueckholen (Gutschein, Tauschkarte) oder erledigt | noch_nicht (Krampus).',

@@ -1,0 +1,247 @@
+"""Test für EINST-S1: tools/tests/einst_s1_einspielen.py, Migration 20261226_einst_s1.sql, Pakete und Lese-Datei unter tools/tests/aus/.
+
+Teil 1: Dateien auf dem Stand; Katalog = JSON (64 Schlüssel), schreibbar genau die 15 Stufe-1-Werte; eine do-Anweisung ohne DROP/DELETE/Trigger; Lese-Datei nur
+  SELECT; Edge kennt die zwei Aktionen.
+Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Datenbank): schule.regel mit den heutigen Werten, Lern-Zugänge und Council-Stummel,
+  die Rechte-Funktionen WÖRTLICH aus den Migrationen (damit die md5-Bindung greift).
+  Abbruch bei anderem Stand einer Rechte-Funktion; Probe bestanden und zurückgerollt; Einspielen, Zweitlauf; Berechtigung (Eltern/Lehrer für alle Kinder ja;
+  an ein Kind gebundener Lehrer, Kind, Council ohne „leiten“ nein; ohne Anmeldung nein); setzen: A→B→A mit Revision, Wiederholung, andere Nutzlast,
+  Gleichzeitigkeit (zwei Aufrufe mit alter Revision, echt parallel), falscher Typ/Ganzzahl/Schritt/Bereich/null, fremder Schlüssel, gesperrt, nicht
+  freigegebene Stufe, alles oder nichts, Abhängigkeit am Zielzustand (Block), weicher Hinweis, Bestätigung bei hohem Risiko, Änderung von außen.
+Aufruf: python3 -I tools/tests/einst_s1_test.py   (endet mit OK)
+"""
+import json
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import einst_s1_einspielen as E  # noqa: E402
+import cockpit_s1_test as C1T  # noqa: E402
+import regelbezug_sql_test as T  # noqa: E402
+
+AUS = WURZEL / 'tools/tests/aus'
+text, j, fehlerzeile, funktion = C1T.text, C1T.j, C1T.fehlerzeile, C1T.funktion
+
+
+def ohne_kommentar(t):
+    return '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
+
+
+def teil1():
+    p = subprocess.run([sys.executable, '-I', 'tools/tests/einst_s1_einspielen.py', '--pruefen'], capture_output=True, text=True, cwd=str(WURZEL))
+    assert p.returncode == 0, p.stderr
+    einsp = (AUS / 'einst_s1_einspielen.sql').read_text(encoding='utf-8')
+    probe = (AUS / 'einst_s1_probe.sql').read_text(encoding='utf-8')
+    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'PROBELAUF' not in einsp
+    k, z = E.zeilen()
+    assert len(z) == len(k['regeln']) == 64 and sorted(x['schluessel'] for x in z if x['schreibbar']) == sorted(E.STUFE1) and len(E.STUFE1) == 15
+    assert all(x['typ'] == 'zahl' for x in z if x['schreibbar'])
+    for t in (einsp, probe):
+        code = ohne_kommentar(t)
+        assert code.strip().startswith('do $e1s$') and code.strip().endswith('end $e1s$;')
+        assert not re.search(r'(?i)\b(drop|delete|truncate)\b|create trigger', code)
+        assert not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', code)
+    le = ohne_kommentar((AUS / 'einst_s1_lesen.sql').read_text(encoding='utf-8'))
+    assert le.strip().startswith('select') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|truncate|perform)\b', le)
+    edge = (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
+    assert "schule_einstellungen_lesen: []," in edge and "schule_einstellungen_setzen: ['aenderungen', 'anfrage_id', 'bestaetigt?']," in edge
+    print('Teil 1 bestanden: Dateien auf dem Stand, Katalog 64 aus dem JSON, schreibbar genau die 15 Stufe-1-Werte, eine do-Anweisung ohne DROP/DELETE/Trigger, '
+          'Lese-Datei nur SELECT, Edge kennt beide Aktionen')
+    return probe, einsp
+
+
+W150 = 'supabase/migrations/20261114_w150_lern_zugaenge_plan.sql'
+
+
+def nachbau_sql():
+    s = (WURZEL / W150).read_text(encoding='utf-8')
+    ddl = s[s.index('create table if not exists schule.lern_login'):s.index('create table if not exists schule.lern_fehlversuch')]
+    fn = '\n'.join(funktion(Path(v[0]).name if '/' in v[0] else v[0], v[1]) for v in E.VORAUS.values())
+    werte = ',\n'.join(f"  ({E.sq(r['schluessel'])}, {E.jq(r['heutiger_wert'])}, 'Nachbau')" for r in E.katalog()['regeln'] if r['schluessel'] != 'leitplanke')
+    return f"""
+create schema schule; create schema council; create schema api;
+create role council_mcp nologin;
+create table schule.lernender (id bigint primary key, ist_test boolean not null default false, aktiv boolean not null default true);
+insert into schule.lernender values (1, false, true), (2, false, true), (3, true, true), (4, false, false);
+create table schule.zugang (lernender_id bigint, nutzer_ref text);
+create table schule.regel (schluessel text primary key, wert jsonb not null, hinweis text);
+insert into schule.regel (schluessel, wert, hinweis) values
+{werte};
+create table council.zugaenge (id bigint primary key, schluessel_hash text, aktiv boolean, rechte text[]);
+insert into council.zugaenge values (10, 'app-leiten', true, '{{teilnehmen,leiten}}'), (11, 'app-nur-teilnehmen', true, '{{teilnehmen}}');
+create function council.zugang(p text, p_recht text) returns bigint language plpgsql stable set search_path to '' as $$
+declare v bigint;
+begin select z.id into v from council.zugaenge z where z.schluessel_hash = p and z.aktiv and p_recht = any(z.rechte);
+  if v is null then raise exception 'Nicht angemeldet' using errcode = 'P0001'; end if; return v; end $$;
+{ddl}
+insert into schule.lern_login (name, rolle, lernender_id, code_hash) values ('Elternteil', 'eltern', null, 'c1'), ('Lehrkraft fuer ein Kind', 'lehrer', 1, 'c2'),
+  ('Kind 1', 'kind', 1, 'c3'), ('Lehrkraft', 'lehrer', null, 'c4');
+insert into schule.lern_sitzung (token_hash, login_id, laeuft_ab) select 't' || id, id, now() + interval '1 day' from schule.lern_login;
+{fn}
+"""
+
+
+def api(pg, f, schl, daten, fehler=None):
+    sql = f"select api.{f}({E.sq(schl)}, {E.sq(json.dumps(daten, ensure_ascii=False))}::jsonb)::text;"
+    return pg.sql(sql, fehler) if fehler else j(pg, sql)
+
+
+def setzen(pg, aend, anfrage, schl='lern:t1', bestaetigt=None):
+    d = {'aenderungen': [{'schluessel': s, 'wert': w, 'revision': r} for s, w, r in aend], 'anfrage_id': anfrage}
+    if bestaetigt is not None:
+        d['bestaetigt'] = bestaetigt
+    return api(pg, 'schule_einstellungen_setzen', schl, d)
+
+
+def regeln(pg, schl='lern:t1'):
+    return {r['schluessel']: r for r in api(pg, 'schule_einstellungen_lesen', schl, {})['regeln']}
+
+
+def wert(pg, s):
+    return json.loads(text(pg, f"select wert::text from schule.regel where schluessel = '{s}';"))
+
+
+def code(a):
+    return [f['code'] for f in a.get('fehler', [])]
+
+
+def teil2(probe, einsp):
+    if not T.pg_bin():
+        print('Teil 2 übersprungen: kein lokales PostgreSQL'); return
+    pg = T.PG(T.pg_bin())
+    try:
+        pg.sql(nachbau_sql())
+        le = j(pg, (AUS / 'einst_s1_lesen.sql').read_text(encoding='utf-8'))
+        assert all(v['gleich'] for v in le['rechte_funktionen'].values()), le['rechte_funktionen']
+        assert le['stufe1_fehlt'] == [] and le['lern_logins'] == {'eltern:alle': 1, 'lehrer:ein_kind': 1, 'kind:ein_kind': 1, 'lehrer:alle': 1}, le
+        assert le['katalog_fehlt_in_regel'] == ['leitplanke'] and le['council_leiten'] == 1 and not le['einst_s1']['katalog'], le
+        # Abbruch: Rechte-Funktion nicht im gebundenen Stand (eine Transaktion: alles zurück)
+        out = pg.sql("create or replace function schule.ist_leiter(p_schluessel text) returns boolean language sql as $$ select true $$;\n" + einsp, 'ERROR:')
+        assert 'schule.ist_leiter(text) nicht im geprüften Stand' in fehlerzeile(out), fehlerzeile(out)
+        out = pg.sql("update schule.regel set wert = '61' where schluessel = 'cockpit_lerntage';\n" + einsp, 'ERROR:')
+        assert 'heutige Werte passen nicht zum Katalog: cockpit_lerntage: EINST_BEREICH' in fehlerzeile(out), fehlerzeile(out)
+        print('Abbrüche bestanden: Rechte-Funktion anders, heutiger Wert außerhalb des Katalogs')
+        # Probe
+        o = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'EINST-S1 PROBELAUF bestanden – eingespielt; Katalog 64 (schreibbar 15); nicht in schule.regel: 1; berechtigt-Logins: 2; A>B>A 15/15' in o and len(o) < 700, o
+        assert not j(pg, (AUS / 'einst_s1_lesen.sql').read_text(encoding='utf-8'))['einst_s1']['katalog'], 'Probe zurückgerollt'
+        print('Probe bestanden und zurückgerollt:', o[o.index('EINST-S1'):][:220])
+        # Einspielen, Zweitlauf
+        assert 'EINST-S1 eingespielt; Katalog 64 (schreibbar 15)' in pg.paket(einsp)
+        assert 'EINST-S1 schon eingespielt, nichts geändert' in pg.paket(einsp)
+        assert 'PROBELAUF bestanden – schon eingespielt' in fehlerzeile(pg.paket(probe, 'ERROR:'))
+        # Berechtigung
+        for schl in ('lern:t1', 'lern:t4', 'app-leiten'):
+            assert api(pg, 'schule_einstellungen_lesen', schl, {})['ok'], schl
+        for schl, f in (('lern:t2', 'EINST_NICHT_BERECHTIGT'), ('lern:t3', 'EINST_NICHT_BERECHTIGT'), ('app-nur-teilnehmen', 'EINST_NICHT_BERECHTIGT'),
+                        ('lern:falsch', 'Nicht angemeldet'), ('gibt-es-nicht', 'Nicht angemeldet')):
+            assert f in fehlerzeile(api(pg, 'schule_einstellungen_lesen', schl, {}, 'ERROR:')), schl
+            assert f in fehlerzeile(api(pg, 'schule_einstellungen_setzen', schl, {'aenderungen': [{'schluessel': 'cockpit_fehler', 'wert': 3, 'revision': 0}],
+                                                                                  'anfrage_id': 'a-berechtigt-' + schl}, 'ERROR:')), schl
+        assert text(pg, "select count(*) from schule.regel_protokoll;") == '0' and wert(pg, 'cockpit_fehler') == 2
+        print('Berechtigung bestanden: Eltern/Lehrer für alle Kinder und Council „leiten“ ja; an ein Kind gebundener Lehrer, Kind, Council ohne „leiten“, '
+              'ohne Anmeldung nein (lesen und setzen)')
+        # Lesen
+        le = api(pg, 'schule_einstellungen_lesen', 'lern:t1', {})
+        assert le['freigegeben_stufen'] == [1] and len(le['regeln']) == 48 and le['weitere'] == {'spaeter': 4, 'nein-innere-Regel': 9, 'nein-technisch': 3}, le['weitere']
+        r = {x['schluessel']: x for x in le['regeln']}
+        assert r['cockpit_lerntage']['wert'] == 20 and r['cockpit_lerntage']['revision'] == 0 and r['cockpit_lerntage']['schreibbar'] and r['cockpit_lerntage']['titel']
+        assert not r['misch_jede']['schreibbar'] and r['stufe3_nicht_schwer_an']['einstellbar'] == 'nein-gesperrt' and le['verlauf'] == []
+        # A -> B -> A
+        a = setzen(pg, [('cockpit_lerntage', 30, 0)], 'anfrage-0001')
+        assert a['ok'] and a['geaendert'] and a['aenderungen'] == [{'schluessel': 'cockpit_lerntage', 'alt': 20, 'alt_vorhanden': True, 'neu': 30,
+                                                                      'revision_vorher': 0, 'revision': 1, 'wirkung_ab': 'sofort'}], a
+        w = setzen(pg, [('cockpit_lerntage', 30, 0)], 'anfrage-0001')            # Wiederholung: gleiche Antwort, nichts geändert
+        assert w['wiederholt'] and not w['geaendert'] and {k: v for k, v in w.items() if k not in ('wiederholt', 'geaendert')} == {k: v for k, v in a.items() if k != 'geaendert'}
+        assert code(setzen(pg, [('cockpit_lerntage', 25, 0)], 'anfrage-0001')) == ['EINST_ANFRAGE_ANDERS']
+        assert code(setzen(pg, [('cockpit_lerntage', 30, 0)], 'anfrage-0001', schl='lern:t4')) == ['EINST_ANFRAGE_ANDERS'], 'andere Kennung, gleiche Nummer'
+        b = setzen(pg, [('cockpit_lerntage', 20, 1)], 'anfrage-0002')
+        assert b['ok'] and b['aenderungen'][0]['revision'] == 2 and wert(pg, 'cockpit_lerntage') == 20
+        x = setzen(pg, [('cockpit_lerntage', 20, 0)], 'anfrage-0003')            # gleicher Wert wie Revision 0, aber Revision veraltet (A->B->A)
+        assert code(x) == ['EINST_STAND_VERALTET'] and x['fehler'][0]['aktuell'] == {'wert': 20, 'wert_vorhanden': True, 'revision': 2}, x
+        u = setzen(pg, [('cockpit_lerntage', 20, 2)], 'anfrage-0004')            # gleicher Wert: keine neue Revision
+        assert u['ok'] and not u['geaendert'] and u['aenderungen'][0]['unveraendert'] and regeln(pg)['cockpit_lerntage']['revision'] == 2
+        assert text(pg, "select count(*) from schule.regel_protokoll where schluessel = 'cockpit_lerntage';") == '2'
+        print('A→B→A bestanden: Revision 0→1→2, Wiederholung liefert die ursprüngliche Antwort, andere Nutzlast/andere Kennung abgelehnt, alte Revision abgelehnt')
+        # Gleichzeitigkeit: zwei Aufrufe mit derselben (alten) Revision, echt parallel – der erste hält die Sperre 2 s
+        erg = {}
+
+        def lauf(name, sql):
+            erg[name] = pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + sql).strip().split('\n')[-1]
+        eins = ("select (api.schule_einstellungen_setzen('lern:t1', '{\"aenderungen\": [{\"schluessel\": \"cockpit_fehler\", \"wert\": 3, \"revision\": 0}], "
+                "\"anfrage_id\": \"parallel-0001\"}'::jsonb))::text; select pg_sleep(2);")
+        zwei = ("select (api.schule_einstellungen_setzen('lern:t4', '{\"aenderungen\": [{\"schluessel\": \"cockpit_fehler\", \"wert\": 4, \"revision\": 0}], "
+                "\"anfrage_id\": \"parallel-0002\"}'::jsonb))::text;")
+        t1 = threading.Thread(target=lauf, args=('eins', eins)); t1.start(); time.sleep(0.7)
+        t0 = time.time(); t2 = threading.Thread(target=lauf, args=('zwei', zwei)); t2.start(); t1.join(); t2.join()
+        assert time.time() - t0 > 1.0, 'der zweite Aufruf hat auf die Sperre gewartet'
+        e1 = json.loads(pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + "select antwort::text from schule.regel_anfrage where anfrage_id = 'parallel-0001';").strip())
+        e2 = json.loads(erg['zwei'])
+        assert e1['ok'] and code(e2) == ['EINST_STAND_VERALTET'] and e2['fehler'][0]['aktuell']['wert'] == 3 and wert(pg, 'cockpit_fehler') == 3, (e1, e2)
+        print('Gleichzeitigkeit bestanden: zweiter Aufruf mit alter Revision wartet auf die Sperre und wird mit „Stand veraltet“ (aktueller Wert 3) abgelehnt')
+        # Ablehnungen (alles oder nichts)
+        for s, w, c in (('cockpit_fehler', '3', 'EINST_TYP'), ('cockpit_fehler', True, 'EINST_TYP'), ('cockpit_fehler', 2.5, 'EINST_GANZZAHL'),
+                        ('cockpit_fehler', None, 'EINST_NULL_NICHT_ERLAUBT'), ('sterne_wdh_richtig', 12, 'EINST_SCHRITT'), ('cockpit_lerntage', 2, 'EINST_BEREICH'),
+                        ('sterne_ort_geschafft', 255, 'EINST_BEREICH'), ('gibt_es_nicht', 1, 'EINST_UNBEKANNT'), ('stufe3_nicht_schwer_an', 1, 'EINST_GESPERRT'),
+                        ('misch_jede', 5, 'EINST_STUFE_NICHT_FREIGEGEBEN'), ('wdh_sperre_lerntage', 2, 'EINST_GESPERRT'), ('nachtest_abstaende_lerntage', [1, 2], 'EINST_GESPERRT')):
+            x = setzen(pg, [(s, w, regeln(pg).get(s, {}).get('revision', 0))], 'ablehnung-' + s + '-' + c)
+            assert code(x) == [c] and not x['geaendert'], (s, w, x)
+        x = setzen(pg, [('sterne_wdh_richtig', 15, 0), ('cockpit_lerntage', 99, 2)], 'alles-oder-nichts')
+        assert code(x) == ['EINST_BEREICH'] and wert(pg, 'sterne_wdh_richtig') == 10, x
+        for d, f in (({'aenderungen': [], 'anfrage_id': 'leer-00001'}, 'EINST_EINGABE'), ({'aenderungen': [{'schluessel': 'cockpit_fehler', 'wert': 3}], 'anfrage_id': 'x-000001'}, 'EINST_EINGABE'),
+                     ({'aenderungen': [{'schluessel': 'cockpit_fehler', 'wert': 3, 'revision': 1}], 'anfrage_id': 'kurz'}, 'EINST_EINGABE'),
+                     ({'aenderungen': [{'schluessel': 'cockpit_fehler', 'wert': 3, 'revision': 1}] * 2, 'anfrage_id': 'doppelt-01'}, 'mehrfach')):
+            assert f in fehlerzeile(api(pg, 'schule_einstellungen_setzen', 'lern:t1', d, 'ERROR:')), d
+        print('Ablehnungen bestanden: Typ (Text, Boolean), Ganzzahl, null, Schritt, Bereich, unbekannt, gesperrt/innere/später, nicht freigegebene Stufe, '
+              'alles oder nichts, Eingabefehler')
+        # weicher Hinweis (keine Ablehnung)
+        h = setzen(pg, [('sterne_uebung_mit_hilfe', 20, 0)], 'weich-00001')
+        assert h['ok'] and h['hinweise'] == [{'bedingung': 'sterne_uebung_mit_hilfe <= sterne_uebung_richtig',
+                                              'text': 'Mit Hilfe sollte nicht mehr bringen als selbst gelöst.'}], h
+        # Abhängigkeit am Zielzustand und Bestätigung: nur im Nachbau Stufe 2 kurz freigeben (das Paket schaltet nur Stufe 1 frei)
+        pg.sql("update schule.regel_katalog set schreibbar = true where schluessel in ('wdh_runde_min', 'wdh_runde_max_bis_kl6', 'wdh_runde_max', 'anwenden_pflicht');")
+        x = setzen(pg, [('wdh_runde_min', 11, 0)], 'block-00001')
+        assert code(x) == ['EINST_BEREICH'], x          # min höchstens 10
+        x = setzen(pg, [('wdh_runde_max_bis_kl6', 13, 0)], 'block-00002')
+        assert code(x) == ['EINST_ABHAENGIGKEIT'] and x['fehler'][0]['bedingung'] == 'wdh_runde_max_bis_kl6 <= wdh_runde_max', x
+        x = setzen(pg, [('wdh_runde_max_bis_kl6', 13, 0), ('wdh_runde_max', 14, 0)], 'block-00003')   # gemeinsam: Zielzustand gültig
+        assert x['ok'] and wert(pg, 'wdh_runde_max') == 14, x
+        x = setzen(pg, [('anwenden_pflicht', 1, 0)], 'hoch-00001')
+        assert code(x) == ['EINST_BESTAETIGUNG_FEHLT'], x
+        x = setzen(pg, [('anwenden_pflicht', 1, 0)], 'hoch-00002', bestaetigt=True)
+        assert x['ok'] and text(pg, "select bestaetigt::text from schule.regel_protokoll where schluessel = 'anwenden_pflicht';") == 'true'
+        pg.sql("update schule.regel_katalog set schreibbar = false where schluessel in ('wdh_runde_min', 'wdh_runde_max_bis_kl6', 'wdh_runde_max', 'anwenden_pflicht');")
+        print('Abhängigkeit (Zielzustand, Block gemeinsam), weicher Hinweis, Bestätigung bei hohem Risiko bestanden')
+        # Änderung von außen (z. B. ein Paket): Revision steigt, alte Revision abgelehnt, Protokoll „aussen“
+        rev = regeln(pg)['cockpit_fehler']['revision']
+        pg.sql("update schule.regel set wert = '5' where schluessel = 'cockpit_fehler';")
+        assert regeln(pg)['cockpit_fehler']['revision'] == rev + 1
+        assert code(setzen(pg, [('cockpit_fehler', 2, rev)], 'aussen-0001')) == ['EINST_STAND_VERALTET']
+        x = setzen(pg, [('cockpit_fehler', 2, rev + 1)], 'aussen-0002')
+        assert x['ok'] and x['aenderungen'][0]['revision_vorher'] == rev + 1 and x['aenderungen'][0]['revision'] == rev + 2
+        assert text(pg, "select string_agg(art || ':' || revision_vorher || '>' || revision_nachher, ',' order by id) from schule.regel_protokoll where anfrage_id = 'aussen-0002';") \
+            == f'aussen:{rev}>{rev + 1},seite:{rev + 1}>{rev + 2}'
+        print('Änderung von außen bestanden: Revision +1, alte Revision abgelehnt, im Protokoll als „aussen“')
+        # Protokoll und Verlauf: Kennung und Rolle, keine Zugangsschlüssel
+        v = api(pg, 'schule_einstellungen_lesen', 'app-leiten', {})['verlauf']
+        assert v[0]['schluessel'] == 'cockpit_fehler' and len(v) <= E.VERLAUF_MAX and {x['wer'] for x in v} == {'eltern:Elternteil'} and v[1]['art'] == 'aussen'
+        assert text(pg, "select count(*) from schule.regel_protokoll p where p::text ~ '(lern:|app-leiten|t1)';") == '0'
+        assert text(pg, "select string_agg(distinct wer_tn::text, ',') from schule.regel_protokoll;") == '-1'   # Lern-Login 1 = Kennung -1
+        # Rechte: keine direkten Client-Rechte, api nur für council_mcp
+        assert text(pg, "select has_table_privilege('council_mcp', 'schule.regel_protokoll', 'select')::text || has_function_privilege('council_mcp', "
+                        "'schule.einst_setzen(bigint, text, jsonb)', 'execute')::text || has_function_privilege('council_mcp', 'api.schule_einstellungen_setzen(text, jsonb)', 'execute')::text;") \
+            == 'falsefalsetrue'
+        print('Protokoll/Rechte bestanden: Kennung und Rolle, keine Zugangsschlüssel; Tabellen ohne Client-Rechte, nur api für council_mcp')
+    finally:
+        pg.ende()
+
+
+if __name__ == '__main__':
+    pr, ei = teil1()
+    teil2(pr, ei)
+    print('OK')

@@ -135,9 +135,17 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
   - **Fehlende Serverdaten** (nicht geraten, siehe Bericht): Bordkarten/% richtig der Vorwoche; `woche` ist 7×24 h nach Serveruhr statt 7 Ortstage; frühere Landedaten einer Etappe (nur letztes `sitzt_am`, daher „Fertig nach Tag“ nur mit der letzten Landung); „wieder gelandet“ (↺ steht für „wieder offen“); `test_offen` nur aus der Matrix; Datum für „kann schon“.
 - Versionen 0.99.6 überall, Cache v200.
 
+- **Nachbesserung nach Gegenprüfung 1391** (Version bleibt 0.99.6 / v200):
+  - Flugereignisse (Stempel = bestandener Flugtest) werden unabhängig vom heutigen Abschnitt gezählt – Wochenzeile, Vorwoche und Tagesansicht mit derselben Funktion (ein wieder „dran“ stehender Flug mit Flugtest im Zeitraum zählt mit). Test „1391-1“.
+  - Stand je Klasse × Schulart nur aus dem Schuljahrstand des Servers (`schuljahr_stand.schularten`), für jede Schulart; fehlt ein Wert „–“, ganz ohne Schuljahrstand „Stand je Klasse: gerade nicht abrufbar“ – keine Rechnung aus der Matrix. Test „1391-2“.
+  - Tagesansicht ohne Lerntage bzw. Landedaten: „Tage: Stand gerade nicht abrufbar“ statt „kein Lerntag“/„keine Landung“; Etappen ohne Kartendaten „unbekannt“; fehlt `richtig` bei vorhandener Bordkartenzahl: „% richtig unbekannt“. Test „1391-3“.
+  - „Im Lehrplan öffnen“ steht je geöffnetem Flug und öffnet diesen Flug. Test „1391-4“.
+  - Beschriftungen: Vorwoche „ohne Bordkarten (liefert der Server nicht)“; „Datum = letzte gespeicherte Landung“ (Legende, Details, Tagesansicht); ↺ = wieder offen; „Kann schon (gesetzt), ohne Datum“; fehlt `test_offen`, steht die Näherung „alle gelandet · Test?“ bzw. „Flugtest vermutlich offen“.
+  - **KIND-S1 vorbereitet** (abwärtsverträglich, `inhalte/plan/kind-s1-schnittstelle.md`): liefert der Server `schule_lernstand.tage` (je Ortstag lerntag, bordkarten, richtig, etappen_gelandet, fluege_bestanden), kommen „Letzte 7 Tage“ und Vorwoche einschließlich Bordkarten und % richtig daraus (unlesbare oder fehlende Tage = unbekannt); `schule_reise_karte` je Flug `test_offen` (vor der Matrix) und `kann_schon_am` („kann schon seit …“). Ohne die Felder wie bisher. Test „KIND-S1 vorbereitet …“.
+
 | Datei | md5 |
 |---|---|
-| lernen.js | d2d21cec74501abc01bcc95cf5da8dde |
+| lernen.js | 8a00bf53868a7d845430c8ca65fbe467 |
 | style.css | 98b59744c716c8efc76a483781640d03 |
 | sw.js | f23affa1c624e65c7b290e727f21a487 |
 | index.html | 30ba947264e1f4acd61dcd094a2dbdf0 |

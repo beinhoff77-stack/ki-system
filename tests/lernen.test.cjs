@@ -5382,7 +5382,7 @@ test('KJ Lehrer: Ring ohne Zusatz-Teil der Gruppe (gleiche Auswahl wie schuljahr
   // Überblick: gleicher Ring, Zahlen je Klasse, Zusatz-Zeile mit ⓘ
   // 0.99.6: Kind-Seite – Stand je Klasse × Schulart als Tabelle (Klasse des Kindes hervorgehoben), Zusatz-Zeile unter „Details“
   await page.goto(origin + '/#/kind/1-ueberblick'); const ue = page.locator('.kdev'); await ue.waitFor();
-  assert.match(await ue.locator('.kdt tr.k').innerText(), /Kl\. 8\s+\d+ %/); assert.equal(f1 <= g1, true);
+  assert.match(await ue.innerText(), /Stand je Klasse: gerade nicht abrufbar/, '1391: ohne Schuljahrstand des Servers nicht selbst rechnen'); assert.equal(f1 <= g1, true);
   await ue.getByRole('button', { name: 'Details' }).click(); assert.match(await ue.locator('.ex').innerText(), /\+ Zusatz eingeplant: .+ \(2 von 5 Etappen\) – zählt nicht mit/);
   // mit schuljahr_stand: Ring und Zahlen genau von dort
   const basisSj = mitZusatz(); const mitSj = (aktion, e, d) => { const r = basisSj(aktion, e, d); if (aktion === 'schule_uebersicht' && r) (r.lernende || []).forEach((c) => { if (c.id === 1) c.schuljahr_stand = KJ_SJ(8); }); return r; }; mitSj.neueAktionen = true;
@@ -10922,16 +10922,20 @@ const KS_FOTOS = '/home/claude/arbeit/0996-fotos';
 const ksVor = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ksKurz = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return `${d.getDate()}.${d.getMonth() + 1}.`; };
 // Lage: stand (Reisekarte je flug_id), etappenTage (Tage zurück je gelandeter Etappe von Italien), stempel (flug_id → Tage zurück), ziel (undefined = Server ohne Ziel), lernstand (Funktion), ck (Cockpit-Server)
-function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false } = {}) {
+// Schuljahrstand des Servers je Schulart (schuljahr_stand.schularten); werte: { sa: { klasse: prozent } }
+const ksSj = (werte = { gym_by: { 5: 100, 6: 100, 7: 90, 8: 41, 9: 6, 10: 0 }, rs_by: { 5: 100, 6: 100, 7: 100, 8: 77, 9: 12, 10: 0 }, ib_myp: { 6: 100, 7: 96, 8: 30, 9: 3, 10: 0 } }) => ({ schularten: Object.fromEntries(Object.entries(werte).map(([sa, kl]) =>
+  [sa, { klassen: Object.entries(kl).map(([k, pz]) => ({ klasse: Number(k), prozent: pz, etappen: { gesamt: 100, gelandet: pz }, fluege: { gesamt: 10, fertig: Math.round(pz / 10) }, haupt: sa === 'gym_by' && Number(k) === 8 })) }])) });
+function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false, sj = ksSj(), klasse = 8, tage = null, rkFeld = null } = {}) {
   const ck = ckOpt ? ckServer(ckOpt) : null;
   const rk = rkServer({ stand, basis: (a, e, d) => {
-    if (a === 'schule_uebersicht' && e) { const x = structuredClone(e); x.einheiten = x.einheiten.map((y) => (y.id === 1 ? { ...y, thema_id: 15 } : y)); if (ziel !== undefined) x.lernende = x.lernende.map((c) => (c.id === 1 ? { ...c, ziel } : c)); return x; }
-    if (a === 'schule_lernstand' && e) { if (lernstand) return lernstand(e); const x = structuredClone(e); x.lerntage = lerntage.map(ksVor); x.woche = { aufgaben: 40, richtig: 30, mit_tipp: 2 };
+    if (a === 'schule_uebersicht' && e) { const x = structuredClone(e); x.einheiten = x.einheiten.map((y) => (y.id === 1 ? { ...y, thema_id: 15 } : y)); x.lernende = x.lernende.map((c) => (c.id === 1 ? { ...c, klasse, ...(sj ? { schuljahr_stand: sj } : {}) } : c)); if (ziel !== undefined) x.lernende = x.lernende.map((c) => (c.id === 1 ? { ...c, ziel } : c)); return x; }
+    if (a === 'schule_lernstand' && e) { if (lernstand) return lernstand(e); const x = structuredClone(e); x.lerntage = lerntage.map(ksVor); x.woche = { aufgaben: 40, richtig: 30, mit_tipp: 2 }; if (tage) x.tage = tage();
       x.einheiten = [{ einheit_id: 1, titel: 'Natürliche Zahlen', karten: it.staedte.map((c, i) => ({ lernziel: c.lernziel, titel: c.titel, sitzt: i < etappenTage.length, sitzt_am: i < etappenTage.length ? `${ksVor(etappenTage[i])}T10:00:00Z` : null, richtig: 1, falsch: 0 })) }]; return x; }
     return ck ? (ck(a, e, d) ?? e) : e; } });
   const it = rk.daten.kontinente.flatMap((k) => k.fluege).find((f) => Number(f.thema_id) === 15);
   if (alleLeer) for (const k of rk.daten.kontinente) for (const f of k.fluege) Object.assign(f, { stufe: 'nicht_im_plan', im_plan: false, plan_platz: null, stempel: false, stempel_am: null, gelandet: 0, staedte: f.staedte.map((c) => ({ ...c, stand: 'offen' })) });
   for (const k of rk.daten.kontinente) for (const f of k.fluege) if (stempel[f.flug] !== undefined) f.stempel_am = stempel[f.flug] === null ? null : ksVor(stempel[f.flug]);
+  if (rkFeld) for (const k of rk.daten.kontinente) for (const f of k.fluege) rkFeld(f);
   const f = (a, e, d) => { if (rkKaputt && a === 'schule_reise_karte') throw new Error('Dienst gerade nicht erreichbar'); return rk.anpassen(a, e, d); }; f.neueAktionen = true;
   return { anpassen: f, daten: rk.daten, it };
 }
@@ -10965,7 +10969,7 @@ test('0.99.6 Kind-Seite: Entwicklung (letzte 7 Tage aus Ortstagen, Ziel, Stand j
       const loc = page.locator(sel).first(); if (!(await loc.count()) || !(await loc.isVisible())) continue; const k = await kontrastVon(loc); assert.ok(k.kontrast >= 4.5, `${b} ${sel}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
     await page.screenshot({ path: `${KS_FOTOS}/01-zugeklappt-${b}.png`, fullPage: true });
     // aufklappen: Details (Vorwoche), Dran-Flug mit Etappen (Stadt, Zeichen, Datum), Als nächstes, Fertig
-    await dev.getByRole('button', { name: 'Details' }).click(); assert.match(await ksText(dev.locator('.ex')), /Vorwoche: 1 Lerntag · 0 Etappen · 1 Flug/);
+    await dev.getByRole('button', { name: 'Details' }).click(); assert.match(await ksText(dev.locator('.ex')), /Vorwoche: 1 Lerntag · ohne Bordkarten \(liefert der Server nicht\) · 0 Etappen · 1 Flug/); assert.match(await ksText(dev.locator('.ex')), /letzten gespeicherten Landung/);
     assert.ok((await dev.locator('.kdt tbody tr').count()) === 6, 'Details: Kl. 5 bis 10 einzeln');
     await dran.locator('.kah').click(); const li = dran.locator('.ke li'); await li.first().waitFor();
     assert.match(await ksText(li.first()), new RegExp(`· \\S.* ✓ ${ksKurz(0).replace(/\./g, '\\.')}$`), 'Etappe · Stadt, Zeichen, Datum klein');
@@ -10996,10 +11000,10 @@ test('0.99.6 Kind-Seite: Zustände – leer, mehrere Flüge dran, Flugtest offen
   { // mehrere Flüge dran, einer mit offenem Flugtest; nichts fertig; „kann schon“ ohne Datum
     const { page } = await ksOeffnen(t, 390, 844, { stand: { 16: { stufe: 'dran', im_plan: true, plan_platz: 2, alle: 'gelandet' }, '29-1': { stufe: 'komplett', gesetzt: 'komplett', alle: 'offen' } }, stempel: { 16: null, '29-1': null } });
     const dran = page.locator('.kab.dran'); assert.match(await ksText(dran.locator('.kah')), /Gerade dran · 2/i);
-    assert.match(await ksText(dran.locator('.kz').nth(1)), /Test offen$/);
-    await dran.locator('.kah').click(); await dran.locator('.ke').nth(1).waitFor(); assert.match(await ksText(dran.locator('.ke').nth(1)), /Flugtest offen$/);
+    assert.match(await ksText(dran.locator('.kz').nth(1)), /alle gelandet · Test\?$/, 'ohne test_offen: Näherung gekennzeichnet');
+    await dran.locator('.kah').click(); await dran.locator('.ke').nth(1).waitFor(); assert.match(await ksText(dran.locator('.ke').nth(1)), /Flugtest vermutlich offen$/);
     const fertig = page.locator('.kab.fertig'); assert.match(await ksText(fertig), /Fertig · 0 in 7 Tagen/i);
-    await fertig.locator('.kah').click(); await fertig.getByRole('button', { name: /Kann schon, ohne Datum · 1 Flug/ }).click(); assert.match(await ksText(fertig.locator('.ke')), /·/);
+    await fertig.locator('.kah').click(); await fertig.getByRole('button', { name: /Kann schon \(gesetzt\), ohne Datum · 1 Flug/ }).click(); assert.match(await ksText(fertig.locator('.ke')), /·/);
     assert.deepEqual((await ksMasse(page)).klein, []); assert.equal((await ksMasse(page)).quer, false);
     await page.screenshot({ path: `${KS_FOTOS}/05-zwei-dran-flugtest-offen-390.png`, fullPage: true }); await page.close(); }
   { // Server ohne Ziel (Feld fehlt): keine Ziel-Angabe, kein „Ziel pflegen“
@@ -11016,6 +11020,53 @@ test('0.99.6 Kind-Seite: Stand unbekannt – Lernstand 503 bzw. HTTP 200 ohne le
   { const { page } = await ksOeffnen(t, 390, 844, { lernstand: () => ({ ok: true, kind: { id: 1 } }) }); assert.match(await ksText(page.locator('.kdev')), /Stand gerade nicht abrufbar/); await page.close(); }
   { const { page } = await ksOeffnen(t, 390, 844, { rkKaputt: true }); assert.match(await ksText(page.locator('.kab.dran')), /Flüge: Stand gerade nicht abrufbar/); assert.equal(await page.locator('.kab.fertig').count(), 0);
     assert.match(await ksText(page.locator('.ks-w7')), /Etappen unbekannt · Flüge unbekannt/); await page.close(); }
+});
+// ---------- 0.99.6: Gegenprüfung 1391 und KIND-S1 (vorbereitet) ----------
+test('1391-1: Flugereignisse unabhängig vom Abschnitt – zwei Flugtests im Zeitraum, einer der Flüge wieder „Gerade dran“ → Wochenzeile 2 Flüge, Vorwoche und Tagesansicht zählen gleich', async (t) => {
+  const { page } = await ksOeffnen(t, 820, 1180, { stand: { 16: { stempel: true, stufe: 'dran', im_plan: true, plan_platz: 2, staedte: { 1: 'wieder_offen' }, alle: 'gelandet' }, '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' }, 18: { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } },
+    stempel: { 16: 2, '29-1': 4, 18: 9 } });
+  assert.match(await ksText(page.locator('.ks-w7')), /· 2 Flüge$/, 'beide Flugtests der 7 Tage, auch der wieder dran stehende Flug');
+  assert.match(await ksText(page.locator('.kab.dran .kah')), /Gerade dran · 2/i);
+  await page.locator('.kdev').getByRole('button', { name: 'Details' }).click(); assert.match(await ksText(page.locator('.kdev .ex')), /· 1 Flug/);
+  const fertig = page.locator('.kab.fertig'); await fertig.getByRole('button', { name: 'nach Tag' }).click(); await fertig.locator('.kah').click();
+  const vor2 = fertig.locator('.kd', { hasText: ksKurz(2) }); assert.match(await ksText(vor2), /1 ★/, 'Tagesansicht: Flugtest des wieder dran stehenden Flugs');
+  await fertig.getByRole('button', { name: 'nach Flug' }).click();
+});
+test('1391-2: Stand je Klasse × Schulart nur aus dem Schuljahrstand des Servers – für JEDE Schulart; fehlt ein Wert: „–“; ganz ohne Schuljahrstand kein selbst gerechneter Stand', async (t) => {
+  { const { page } = await ksOeffnen(t, 1280, 900, { sj: ksSj({ gym_by: { 7: 90, 8: 41, 9: 6 }, rs_by: { 7: 100, 8: 77, 9: 12 }, ib_myp: { 8: 30 } }) });
+    const tr = page.locator('.kdt tr.k'); assert.deepEqual((await tr.locator('td').allInnerTexts()).map((x) => x.trim()), ['41 %', '77 %', '30 %'], 'Vergleichsschularten vom Server');
+    assert.deepEqual((await page.locator('.kdt tr', { hasText: 'Kl. 9' }).locator('td').allInnerTexts()).map((x) => x.trim()), ['6 %', '12 %', '–'], 'fehlender Wert: –');
+    await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { sj: null }); assert.match(await ksText(page.locator('.kdev')), /Stand je Klasse: gerade nicht abrufbar/); assert.equal(await page.locator('.kdt').count(), 0); await page.close(); }
+});
+test('1391-3: Tagesansicht ohne Landedaten bzw. ohne Lerntage → „Tage: Stand gerade nicht abrufbar“ (nie „kein Lerntag“/„keine Landung“); richtig fehlt bei Bordkarten → % richtig unbekannt', async (t) => {
+  { const { page } = await ksOeffnen(t, 820, 1180, { lernstand: (e) => ({ ...structuredClone(e), lerntage: [ksVor(0)], woche: { aufgaben: 40 }, einheiten: undefined }) });
+    assert.match(await ksText(page.locator('.ks-w7')), /^1 Lerntag · 40 Bordkarten · % richtig unbekannt · Etappen unbekannt · /);
+    const fertig = page.locator('.kab.fertig'); await fertig.getByRole('button', { name: 'nach Tag' }).click();
+    assert.match(await ksText(fertig), /Tage: Stand gerade nicht abrufbar/); assert.doesNotMatch(await ksText(fertig), /kein Lerntag|keine Landung/);
+    await fertig.getByRole('button', { name: 'nach Flug' }).click(); await page.close(); }
+  { const { page } = await ksOeffnen(t, 820, 1180, { lernstand: () => ({ ok: true, kind: { id: 1 } }) }); const fertig = page.locator('.kab.fertig'); await fertig.getByRole('button', { name: 'nach Tag' }).click();
+    assert.doesNotMatch(await ksText(fertig), /kein Lerntag|keine Landung/); assert.match(await ksText(fertig), /Stand gerade nicht abrufbar/); await fertig.getByRole('button', { name: 'nach Flug' }).click(); await page.close(); }
+});
+test('1391-4: „Im Lehrplan öffnen“ gehört zum geöffneten Flug (nicht immer dem ersten unter „Gerade dran“)', async (t) => {
+  const { page } = await ksOeffnen(t, 1280, 900, { stand: { 16: { stufe: 'dran', im_plan: true, plan_platz: 2, staedte: { 1: 'gelandet' } } } });
+  const dran = page.locator('.kab.dran'); await dran.locator('.kz').nth(1).click(); assert.equal(await dran.getByRole('button', { name: /im Lehrplan öffnen/i }).count(), 1);
+  const name = await dran.getByRole('button', { name: /im Lehrplan öffnen/i }).getAttribute('aria-label'); assert.doesNotMatch(name, /Natürliche Zahlen/);
+  await dran.getByRole('button', { name: /im Lehrplan öffnen/i }).click(); await page.waitForURL(/#\/kind\/1-lehrplan$/); await page.locator('.lw-drawer.lw-auf h2').waitFor();
+  assert.equal(await page.locator('.lw-drawer.lw-auf h2').innerText(), name.replace(/ im Lehrplan öffnen$/, ''));
+});
+test('KIND-S1 vorbereitet: lernstand.tage (je Ortstag) → Wochenzeile und Vorwoche mit Bordkarten und % richtig; reise_karte test_offen und kann_schon_am; ohne Felder wie bisher', async (t) => {
+  const tage = () => Array.from({ length: 14 }, (_, i) => { const n = 13 - i; return { datum: ksVor(n), lerntag: n % 2 === 0, bordkarten: n % 2 === 0 ? 10 : 0, richtig: n % 2 === 0 ? 8 : 0, mit_tipp: 0, etappen_gelandet: n === 0 ? 2 : n === 8 ? 3 : 0, fluege_bestanden: n === 2 || n === 10 ? 1 : 0 }; });
+  { const { page } = await ksOeffnen(t, 820, 1180, { tage, stand: { 16: { stufe: 'dran', im_plan: true, plan_platz: 2, alle: 'gelandet' }, '29-1': { stufe: 'komplett', gesetzt: 'komplett', alle: 'gelandet' } }, stempel: { 16: null, '29-1': null },
+      rkFeld: (f) => { if (f.flug === '16') f.test_offen = true; if (f.flug === '29-1') f.kann_schon_am = ksVor(3); } });
+    assert.match(await ksText(page.locator('.ks-w7')), /^4 Lerntage · 40 Bordkarten · 80 % richtig · 2 Etappen · 1 Flug$/, 'Zahlen aus tage');
+    await page.locator('.kdev').getByRole('button', { name: 'Details' }).click();
+    assert.match(await ksText(page.locator('.kdev .ex')), /^Vorwoche: 3 Lerntage · 30 Bordkarten · 80 % richtig · 3 Etappen · 1 Flug/); assert.doesNotMatch(await ksText(page.locator('.kdev .ex')), /ohne Bordkarten/);
+    assert.match(await ksText(page.locator('.kab.dran .kz').nth(1)), /Test offen$/, 'test_offen aus der Reisekarte');
+    const fertig = page.locator('.kab.fertig'); assert.match(await ksText(fertig), /kann schon seit/);
+    await page.screenshot({ path: `${KS_FOTOS}/07-kind-s1-felder-820.png`, fullPage: true }); await page.close(); }
+  { const { page } = await ksOeffnen(t, 820, 1180, { tage: () => [{ datum: ksVor(0), lerntag: true, bordkarten: 'x' }] }); // unlesbar/unvollständig → unbekannt, nie Nullen
+    assert.match(await ksText(page.locator('.ks-w7')), /Bordkarten unbekannt/); await page.close(); }
 });
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();

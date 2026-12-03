@@ -1,6 +1,6 @@
 # Lehrer-Cockpit „Was wackelt“ (Nachbesprechung) – Server-Schnittstelle
 
-Stand 03.12.2026, Fassung 8: Nacharbeit nach Gegenprüfung 1372 (Kennzeichnung und Tagesbudget der Nachprüfungskarten, Erstwert, Tests erst nach Abschluss, Tipp ausgelassen, eine Aufgabenmenge, Sperre je Kind, JIT aus). Fassung 7: Schritt 2 gebaut (COCKPIT-S2); Nachprüfung ohne die Fehler-Aufgaben der Besprechung, jede Stufe zählt, 2 von 3 richtig = bestanden, „wieder da“ erst bei 2 falschen (Entscheidungen 3.12.). Davor Entscheidungen des Nutzers und Gegenprüfungen 1357, 1359, 1361. Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
+Stand 03.12.2026, Fassung 9: Nacharbeit nach Gegenprüfung 1374 (leere Testzeilen ausgelassen, Ereigniszeit, keine Sperre im Antwortweg, Erstwert nur beim echten INSERT, md5-Abfrage). Fassung 8: Nacharbeit nach Gegenprüfung 1372 (Kennzeichnung und Tagesbudget der Nachprüfungskarten, Erstwert, Tests erst nach Abschluss, Tipp ausgelassen, eine Aufgabenmenge, Sperre je Kind, JIT aus). Fassung 7: Schritt 2 gebaut (COCKPIT-S2); Nachprüfung ohne die Fehler-Aufgaben der Besprechung, jede Stufe zählt, 2 von 3 richtig = bestanden, „wieder da“ erst bei 2 falschen (Entscheidungen 3.12.). Davor Entscheidungen des Nutzers und Gegenprüfungen 1357, 1359, 1361. Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
 
 **Schritt 1 ist gebaut** (nicht eingespielt):
 - Migration `supabase/migrations/20261220_cockpit_s1.sql` (= `tools/tests/aus/cockpit_s1_einspielen.sql`), Probe `cockpit_s1_probe.sql`, md5-Abfrage `cockpit_s1_md5_lesen.sql`
@@ -98,13 +98,18 @@ schule.cockpit_besprechung_etappe (id, besprechung_id, lernender_id, einheit_id,
 schule.cockpit_anfrage            (lernender_id, anfrage_id, aktion, daten_md5, antwort, am)   pk (lernender_id, anfrage_id)   -- Idempotenz
 schule.cockpit_np_ausgabe         (id, lernender_id, einheit_id, lernziel, aufgabe_id, misch_ausgabe_id, tag, am)   -- Fassung 8: ausgegebene Nachprüfungskarten
 schule.cockpit_np_erstwert        (versuch_id pk, lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, testsitzung_id, erfasst_am) -- Fassung 8: Erstwert
-Trigger cockpit_versuch_vorher    BEFORE INSERT ON schule.versuch FOR EACH ROW -> schule.cockpit_versuch_vorher()   -- Fassung 8: Sperre je Kind, Erstwert
+                                  -- Fassung 9: am = Ereigniszeit (clock_timestamp beim Eintragen), zeile_am = versuch.am, leer = Server-Zeile unbeantworteter Testaufgabe
+Trigger cockpit_versuch_erstwert  AFTER INSERT ON schule.versuch FOR EACH ROW -> schule.cockpit_versuch_erstwert()   -- Fassung 9: Erstwert, keine Sperre
 ```
 - Das **Ergebnis** der Nachprüfung wird weiter bei jedem Lesen gerechnet (`schule.cockpit_nachpruefung`), aber aus festen Werten:
   - aus dem **Erstwert** jeder Antwort (`cockpit_np_erstwert`, beim Eintragen festgehalten);
   - Testantworten erst nach Abschluss der Sitzung (siehe Nachprüfung).
   - Eine `versuch_id` zählt nie doppelt; spätere Änderungen einer Antwortzeile ändern die Wertung nicht.
-- **Trigger** (der einzige, Gegenprüfung 1372): `cockpit_versuch_vorher` vor dem Eintragen einer Antwort, nur bei Kindern mit Etappen im Cockpit. Er sperrt die Zeile des Kindes in `schule.lernender` (`for no key update`) und legt den Erstwert ab. An der Antwort selbst ändert er nichts. Er läuft als `security definer`.
+- **Trigger** (der einzige, Fassung 9 nach Gegenprüfung 1374): `cockpit_versuch_erstwert` **nach** dem Eintragen einer Antwort, nur bei Kindern mit Etappen im Cockpit.
+  - Er legt den Erstwert mit der Ereigniszeit ab.
+  - Er feuert nur beim echten INSERT: Ein UPSERT, der eine vorhandene Zeile ändert, löst ihn nicht aus, es entsteht also kein Erstwert ohne Versuch.
+  - Er **nimmt keine Sperre** und ändert nichts an der Antwort. Er läuft als `security definer`.
+  - Der Trigger `cockpit_versuch_vorher` aus Fassung 8 entfällt; ist er vorhanden, bricht das Paket ab.
 - Ohne Fremdschlüssel auf bestehende Tabellen; RLS an. Es wird nichts gelöscht: Entfernen, Zurücknehmen und Ablegen setzen nur Zeitpunkte.
 - **Vier neue Regeln** in `schule.regel`: `cockpit_nachpruefung_anzahl` 3 (1–10, höchstens so viele gezählte Antworten), `cockpit_nachpruefung_richtig` 2 (1–10, so viele richtige = bestanden; wird auf `anzahl` begrenzt), `cockpit_nachpruefung_lerntage` 10 (3–60), `cockpit_nachpruefung_je_lerntag` 3 (1–10).
 
@@ -213,6 +218,8 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 **Nachprüfung** (`nachpruefung` = `{soll, richtig_noetig, falsch_grenze, gezaehlt, richtig, falsch, status offen|bestanden|nicht_bestanden, entschieden_am, fehlerstufe, ueberfaellig, frist_lerntage, lerntage_seit, heute, mit_tipp_ausgelassen, aufgaben_verfuegbar, zu_wenige_aufgaben, antworten[{versuch_id, aufgabe_id, tag, richtig, test}]}`)
 - **Eine Aufgabenmenge** (Fassung 8): `schule.cockpit_np_aufgabe(aufgabe, ohne)` umfasst Aufgaben, die freigegeben und zählend sind (`zaehlt` nicht „nein“), aus Übung, Test, Korrektur oder Sicherung, keine Knobelaufgabe, nicht in `ohne` (Fehler-Aufgaben, Neue Aufgabe). Wertung, `aufgaben_verfuegbar` und Kartenauswahl verwenden dieselbe Menge; die Auswahl verlangt zusätzlich Übung und Stufe 2/3.
 - **Erstwert** (Fassung 8): gewertet wird der Wert beim Eintragen der Antwort (richtig, Tipp, Anlauf, Zeit), nicht der heutige Stand der Zeile.
+- **Leere Testzeilen** (Fassung 9): Server-Zeilen für unbeantwortete Testaufgaben (`client_id` „srv:leer…“ oder Testantwort ohne `antwort`) werden ausgelassen – weder gezählt noch falsch noch „heute“.
+- **Ereigniszeit** (Fassung 9): Reihenfolge, Zählung „nach Besprochen“ und Rücknahmeprüfung verwenden die Ereigniszeit des Erstwerts. Das ist `clock_timestamp()` beim Eintragen, nicht `versuch.am` (= Beginn der Transaktion). Eine Antwort, deren Transaktion vor „Besprochen“ begann, die aber erst danach eingetragen wurde, zählt.
 - **Testantworten** (Fassung 8): Sie zählen erst, wenn die Testsitzung abgeschlossen ist. Zeitpunkt, Reihenfolge und Lerntag ist dann der Abschluss der Sitzung. Laufende Tests zählen nicht. Weil Antworten in der Reihenfolge gezählt werden, in der sie endgültig werden, kann ein Ergebnis nachträglich nicht kippen.
 - **Mit Tipp** (Fassung 8, entschieden): Eine Antwort mit Tipp wird ausgelassen; sie zählt weder richtig noch falsch und belegt weder Lerntag noch Aufgabe. `mit_tipp_ausgelassen` nennt die Zahl.
 - **Nur andere Aufgaben** (Entscheidung des Nutzers 2.12.): Gezählt und als Nachprüfungskarte gewählt werden nur Aufgaben der Etappe, die **weder Fehler-Aufgabe dieser Besprechung noch die Neue Aufgabe** sind.
@@ -291,17 +298,44 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 - Er schreibt nur `schule.cockpit_beobachten` und legt zwei neue Regeln an (nur wenn sie fehlen).
 - Probe und Selbstprüfung vergleichen den Fingerabdruck aller schule-Daten (außer der neuen Tabelle) vor und nach Lesen und Beobachten.
 - Schritt 2 ändert `schule.cockpit_lesen` und `schule.mischkarten`; `mischkarten_waehlen`, `misch_takt` und der Check-in bleiben unverändert.
-  - Fassung 8: Dazu kommt der Trigger vor dem Eintragen einer Antwort, nur für Kinder mit Etappen im Cockpit. Er ändert nichts an der Antwort und wartet höchstens, solange eine Cockpit-Aktion desselben Kindes läuft.
+  - Fassung 9: Dazu kommt der Trigger `cockpit_versuch_erstwert` nach dem Eintragen einer Antwort, nur für Kinder mit Etappen im Cockpit. Er ändert nichts an der Antwort und nimmt keine Sperre. Wartezeiten siehe „Gleichzeitigkeit und Laufzeit“.
   - `mischkarten` weicht nur ab, wenn es besprochene Etappen gibt (Nachprüfungskarten vorn).
   - Sonst ist die Ausgabe gleich, und Paket und Probe beweisen das je Kind.
   - Schritt 2 schreibt nur in seine fünf neuen Tabellen; die Nachprüfungskarten gehen wie alle Mischkarten in `misch_ausgabe`.
 
-## Gleichzeitigkeit und Laufzeit (Fassung 8, Gegenprüfung 1372)
-- **Sperre je Kind in fester Reihenfolge:** Antwort (Trigger) und Cockpit-Aktionen sperren zuerst die Zeile des Kindes in `schule.lernender` (`for no key update`); die Aktionen erst danach ihre Advisory-Sperre.
-  - „Besprochen“ und „Zurücknehmen“ nehmen ihren Zeitpunkt nach der Sperre (`clock_timestamp`).
-  - Ist eine Antwort schon eingetragen, aber noch nicht festgeschrieben, wartet „Zurücknehmen“ auf sie, sieht sie und wird abgewiesen („Nachprüfung läuft schon“).
-  - Kommt die Antwort nach der Aktion, wartet sie und liegt danach.
-  - Das Ergebnis ist in beiden Reihenfolgen eindeutig.
+## Gleichzeitigkeit und Laufzeit (Fassung 9, Gegenprüfungen 1372 und 1374)
+- **Keine Sperre im Antwortweg.** Die Fassung 8 ließ den Trigger die Zeile des Kindes sperren. Weil einige Antwortwege vorher schon Karte bzw. Ausgabe sperren (siehe Liste), konnten sich Karte→Kind und Kind→Karte gegenseitig blockieren (1374/3, im Nachbau als „deadlock detected“ nachgestellt).
+  - Statt die Sperrfolge in allen Antwortwegen umzubauen, nimmt S2 im Antwortweg **gar keine** Sperre mehr. Die Antwortwege bleiben unverändert.
+- **Ordnung Antwort ↔ „Besprochen“/„Zurücknehmen“:**
+  - Die beiden Aktionen nehmen nach ihrer Advisory-Sperre je Kind die Tabellensperre `SHARE` auf `schule.versuch` (`lock_timeout` 3 s) und erst danach ihre Zeit.
+  - `SHARE` wartet, bis alle laufenden Antwort-Transaktionen fertig sind, und hält neue Einträge bis zum Ende der Aktion an.
+  - Jede Antwort bekommt ihre Ereigniszeit, während sie `ROW EXCLUSIVE` hält. Sie liegt damit eindeutig vor oder nach der Aktion.
+  - Eine vorher eingetragene Antwort sieht „Zurücknehmen“ und weist ab; eine später eingetragene zählt.
+- **Verklemmung ausgeschlossen:** Die Cockpit-Aktionen halten nur ihre Advisory-Sperre, `SHARE` auf `versuch` und Zeilen in den Cockpit-Tabellen. Kein Antwortweg wartet auf eines davon, darum kann kein Kreis entstehen.
+- **Wartezeit:**
+  - Eine Cockpit-Aktion wartet höchstens 3 s auf laufende Antworten; danach bricht sie ab („bitte erneut versuchen“).
+  - Solange sie wartet oder läuft, warten neue Antwort-Einträge **aller** Kinder mit: höchstens 3 s plus die Dauer der Aktion (Millisekunden).
+  - Im Normalfall dauern Antwort-Transaktionen Millisekunden. Die Aussage „wartet höchstens, solange eine Cockpit-Aktion desselben Kindes läuft“ aus Fassung 8 ist damit ersetzt.
+  - Die Probe hält `SHARE` nur in ihrer Untertransaktion (Millisekunden).
+- **Mischkarten:** Budgetprüfung und Ausgabe-Log der Nachprüfungskarten laufen nur mit der Reservierungs-Sperre je Kind (`pg_try_advisory_xact_lock(hashtext('schule.cockpit_np_ausgabe'), kind)`).
+  - Läuft gleichzeitig ein zweiter Abruf desselben Kindes, gibt dieser keine Nachprüfungskarte aus: kein Warten, kein Überschreiten des Budgets.
+  - Bewusst nicht dieselbe Sperre wie die Cockpit-Aktionen: Ein Abruf, der auf eine Aktion wartet, die selbst auf Antworten wartet, wäre ein neuer Wartepfad.
+
+**Wege, die in `schule.versuch` schreiben oder Karte/Mischausgabe sperren, mit Sperrfolge.** Grundlage: Repo-Migrationen und die Beschreibung der Gegenprüfung 1374. Live nicht gegengelesen, weil einige Funktionen live per Textersetzung entstanden.
+
+| Weg | Sperrfolge | durch S2 neu |
+|---|---|---|
+| `schule.uebung_pruefen_wd` (Übung/Mischantwort, FP-S3) | `karte_stand`-Zeile (for update) → `misch_ausgabe`-Zeile (for update) → INSERT `versuch` (ROW EXCLUSIVE) → Trigger | nur der AFTER-Trigger (Erstwert, keine Sperre) |
+| `schule.uebung_pruefen_intern` (Übung, 2. Versuch) | INSERT `versuch` → Trigger (`versuch_karte` → `karte_buchen`: `karte_stand` for update) | wie oben |
+| `test_antwort_intern` (Testantwort, UPSERT) | Testsitzung (`schule_test` advisory bzw. Zeile) → INSERT … ON CONFLICT DO UPDATE `versuch` → `versuch_test_wdh` (`karte_stand` for update) | Erstwert nur beim echten INSERT |
+| Testabschluss (leere Zeilen `srv:leer`) | Testsitzung → INSERT `versuch` je unbeantworteter Aufgabe → Trigger | Erstwert mit `leer` = ja, wird ausgelassen |
+| Trigger auf `versuch` | BEFORE: `versuch_dauer`, `versuch_fehlbild`; AFTER: `cockpit_versuch_erstwert`, `versuch_karte` (→ `offene_entscheiden`: `versuch` for update skip locked; `versuch_buchen` → `karte_stand`), `versuch_test_wdh` (`karte_stand` for update) | `cockpit_versuch_erstwert` |
+| `schule.mischkarten` (Flug lesen) | Advisory `cockpit_np_ausgabe` (nur versucht, nur mit besprochenen Etappen) → UPDATE/INSERT `misch_ausgabe` → INSERT `cockpit_np_ausgabe` | Reservierungs-Sperre, Log |
+| Wiederholungsrunde (`wdh_runde_sperre`, WD-S4/WD-5) | Advisory `schule.wdh_runde` → alle `karte_stand` des Kindes (sortiert, for update) | – |
+| `test_starten_intern` | Advisory `schule_test` → Testsitzung | – |
+| Cockpit „Besprochen“/„Zurücknehmen“ | Advisory `schule.cockpit_besprechung` → `SHARE` auf `versuch` → Cockpit-Tabellen | ja (keine Zeilensperre an `lernender`, `karte_stand` oder `misch_ausgabe`) |
+| Cockpit „Etappe aufnehmen/entfernen“ | Advisory `schule.cockpit_besprechung` → Cockpit-Tabellen | – |
+
 - **Laufzeit:** Im Nachbau kostete erzwungenes JIT (jede Abfrage kompiliert) 12–32 s für Cockpit, Karten und Mischkarten, ohne JIT Millisekunden. Das ist die wahrscheinliche Ursache der einmal gemessenen 47,7 s.
   - Alle Einstiegsfunktionen haben jetzt `set jit to 'off'` (gilt auch für die darin gerufenen Funktionen).
   - Mit erzwungenem JIT jetzt etwa 70 / 10 / 20 ms.

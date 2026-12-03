@@ -1,0 +1,1844 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-5",
+ "kuerzel": "VT5",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "messen.koerper_darstellung",
+ "klasse": 5,
+ "themen": [
+  "messen.koerper_darstellung"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT5-051",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "prisma",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen zählen Ecken, Kanten und Flächen von Prismen mit n-Eck als Grundfläche. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "prisma",
+    "t": "prisma",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Prisma hat doppelt so viele Kanten wie Flächen. Wie viele Ecken hat seine Grundfläche? Und wie viele Ecken hat das ganze Prisma?",
+     "schablone": "Ecken der Grundfläche: □, Ecken des Prismas: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Probiere die Zahl n der Ecken der Grundfläche. n = 3: 9 Kanten und 5 Flächen, nicht doppelt. n = 4: 12 Kanten und 6 Flächen, genau doppelt. n = 5: 15 Kanten und 7 Flächen, nicht doppelt. Die Grundfläche hat 4 Ecken, das ganze Prisma 2 · 4 = 8 Ecken.",
+    "o": {
+     "werte": [
+      4,
+      8
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "4",
+    "2 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "die Ecken des Prismas als Ecken der Grundfläche genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "nur das Dreieck probiert: 9 Kanten sind nicht das Doppelte von 5 Flächen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Ecken der Grundfläche übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "3 · 4",
+     "beschreibung": "die Zahl der Kanten statt der Ecken genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "beziehung|aus einer Beziehung zwischen Kanten und Flächen auf n schließen"
+  },
+  {
+   "kennung": "VT5-052",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "prisma",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen zählen Ecken, Kanten und Flächen von Prismen mit n-Eck als Grundfläche. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "prisma",
+    "t": "prisma",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Prisma hat ein Fünfeck (5 Ecken) als Grundfläche. Ein Kind zählt die Kanten.\nZeile 1: Vorn hat es 5 Kanten.\nZeile 2: Hinten hat es auch 5 Kanten.\nZeile 3: Dazwischen sind es 5 + 5 = 10 Kanten.\nZeile 4: Zusammen sind es 5 + 5 + 10 = 20 Kanten.\nIn welcher Zeile steckt der erste Fehler, und wie viele Kanten sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Kanten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Von jeder der 5 Ecken vorn läuft genau eine Kante nach hinten, das sind 5 Kanten. Zusammen sind es 5 + 5 + 5 = 15 Kanten.",
+    "o": {
+     "werte": [
+      3,
+      15
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "3",
+    "5 + 5 + 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Gesamtzahl steht; der Fehler entsteht schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "5 + 5 + 10",
+     "beschreibung": "die Zahl aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "5 + 5",
+     "beschreibung": "nur die Kanten vorn und hinten gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: die Kanten dazwischen doppelt gezählt"
+  },
+  {
+   "kennung": "VT5-053",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "prisma",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen zählen Ecken, Kanten und Flächen von Prismen mit n-Eck als Grundfläche. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "prisma",
+    "t": "prisma",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Prisma A hat ein Sechseck (6 Ecken) als Grundfläche, Prisma B hat ein Viereck (4 Ecken). Wie viele Ecken, Kanten und Flächen hat A mehr als B?",
+     "schablone": "Ecken: □ mehr, Kanten: □ mehr, Flächen: □ mehr",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Prisma A: 12 Ecken, 18 Kanten, 8 Flächen. Prisma B: 8 Ecken, 12 Kanten, 6 Flächen. A hat 4 Ecken, 6 Kanten und 2 Flächen mehr. Jede Ecke mehr an der Grundfläche bringt 2 Ecken, 3 Kanten und 1 Fläche mehr.",
+    "o": {
+     "werte": [
+      4,
+      6,
+      2
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "2 · 6 − 2 · 4",
+    "3 · 6 − 3 · 4",
+    "(6 + 2) − (4 + 2)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "6 − 4",
+     "beschreibung": "nur die Ecken der beiden Grundflächen verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "6 − 4",
+     "beschreibung": "nur die Ecken der beiden Grundflächen verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 4,
+     "rechnung": "2 · 2",
+     "beschreibung": "den Unterschied der Ecken des Prismas als Unterschied der Flächen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "3 · 2",
+     "beschreibung": "den Unterschied der Kanten als Unterschied der Flächen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|zwei Prismen mit verschiedener Grundfläche"
+  },
+  {
+   "kennung": "VT5-054",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "prisma",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen zählen Ecken, Kanten und Flächen von Prismen mit n-Eck als Grundfläche. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "prisma",
+    "t": "prisma",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Prisma hat an den Seiten 5 Rechtecke (Boden und Deckel nicht mitgezählt). Wie viele Ecken hat das Prisma?"
+    },
+    "w": "Es gibt so viele Rechtecke an den Seiten, wie die Grundfläche Ecken hat. Also ist n = 5. Das Prisma hat 2 · 5 = 10 Ecken.",
+    "o": {
+     "wert": 10
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "2 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "5 + 2",
+     "beschreibung": "alle Flächen gezählt statt der Ecken",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "3 · 5",
+     "beschreibung": "die Kanten statt der Ecken genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die Zahl der Rechtecke als Zahl der Ecken genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|von den Seitenflächen auf die Ecken schließen"
+  },
+  {
+   "kennung": "VT5-055",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "prisma",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen zählen Ecken, Kanten und Flächen von Prismen mit n-Eck als Grundfläche. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "prisma",
+    "t": "prisma",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Prisma hat weniger als 20 Kanten. Wie viele Ecken kann es höchstens haben?"
+    },
+    "w": "Das Prisma hat 3n Kanten. Es muss 3n < 20 gelten. n = 6 gibt 18 Kanten, n = 7 gibt schon 21 Kanten. Also ist n höchstens 6, und das Prisma hat höchstens 2 · 6 = 12 Ecken.",
+    "o": {
+     "wert": 12
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "2 · 6",
+   "fehlbilder": [
+    {
+     "antwort": 19,
+     "rechnung": "20 − 1",
+     "beschreibung": "die Kanten statt der Ecken genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 14,
+     "rechnung": "2 · 7",
+     "beschreibung": "n = 7 genommen: Dann hat das Prisma schon 21 Kanten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "die Ecken der Grundfläche statt der des ganzen Prismas genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "grenze|größte Eckenzahl bei begrenzter Kantenzahl"
+  },
+  {
+   "kennung": "VT5-056",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen Netzmaße und Oberflächen von Schachteln und Würfeln. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Schachtel hat einen rechteckigen Boden, der 8 cm lang ist, und ist 6 cm hoch. Im Netz ist der Streifen für die vier Seiten 28 cm lang. Wie breit ist der Boden? Wie groß ist die Oberfläche der Schachtel?",
+     "schablone": "Breite: □ cm, Oberfläche: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Streifen ist so lang wie der Umfang des Bodens: 28 cm. Länge plus Breite sind die Hälfte, also 14 cm. Die Breite ist 14 − 8 = 6 cm. Boden und Deckel: 2 · 8 · 6 = 96 cm². Streifen: 28 · 6 = 168 cm². Oberfläche: 96 + 168 = 264 cm².",
+    "o": {
+     "werte": [
+      6,
+      264
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "28 : 2 − 8",
+    "2 · 8 · 6 + 28 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "28 : 2",
+     "beschreibung": "nur durch 2 geteilt: das ist Länge plus Breite",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "28 − 8",
+     "beschreibung": "die Länge vom Streifen abgezogen, ohne zu halbieren",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 168,
+     "rechnung": "28 · 6",
+     "beschreibung": "nur den Streifen gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 216,
+     "rechnung": "8 · 6 + 28 · 6",
+     "beschreibung": "nur einen Boden gezählt, den Deckel vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus der Streifenlänge die Breite des Bodens finden"
+  },
+  {
+   "kennung": "VT5-057",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen Netzmaße und Oberflächen von Schachteln und Würfeln. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Schachtel ist 4 cm lang, 2 cm breit und 5 cm hoch. Ein Kind berechnet die Oberfläche.\nZeile 1: Boden und Deckel: je 4 · 2 = 8 cm², zusammen 16 cm².\nZeile 2: Der Streifen ist so lang wie der Umfang des Bodens: 4 + 2 = 6 cm.\nZeile 3: Streifen: 6 · 5 = 30 cm².\nZeile 4: Oberfläche: 16 + 30 = 46 cm².\nIn welcher Zeile steckt der erste Fehler, und wie groß ist die Oberfläche richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 2 ist falsch: Der Streifen reicht einmal um den Boden herum, also 4 + 2 + 4 + 2 = 12 cm. Streifen: 12 · 5 = 60 cm². Oberfläche: 16 + 60 = 76 cm².",
+    "o": {
+     "werte": [
+      2,
+      76
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "2",
+    "16 + 12 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort mit der falschen Streifenlänge gerechnet wird; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 46,
+     "rechnung": "16 + 6 · 5",
+     "beschreibung": "mit der falschen Streifenlänge weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "4 · 2 · 5",
+     "beschreibung": "das Volumen statt der Oberfläche gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Umfang als Länge plus Breite gerechnet"
+  },
+  {
+   "kennung": "VT5-058",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen Netzmaße und Oberflächen von Schachteln und Würfeln. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Der Boden einer Schachtel ist 5 cm lang und 3 cm breit. Lena sagt: „Der Streifen im Netz ist 5 + 3 = 8 cm lang.“ Warum stimmt das nicht?"
+    },
+    "w": "Der Streifen bildet die vier Seiten der Schachtel. Er reicht einmal um den Boden herum: 5 cm + 3 cm + 5 cm + 3 cm = 16 cm. Das ist der Umfang des Bodens.",
+    "a": [
+     "Weil der Streifen genauso lang sein muss wie die Fläche des Bodens, also 15 cm.",
+     "Weil man zu 5 + 3 noch die Höhe der Schachtel addieren muss.",
+     "Weil der Streifen nur 3 cm lang ist, so breit wie der Boden.",
+     "Weil der Streifen einmal um den Boden herumreicht: 5 + 3 + 5 + 3 = 16 cm."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil der Streifen genauso lang sein muss wie die Fläche des Bodens, also 15 cm.",
+     "beschreibung": "Fläche und Länge verwechselt: 5 · 3 = 15 ist die Fläche des Bodens",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weil man zu 5 + 3 noch die Höhe der Schachtel addieren muss.",
+     "beschreibung": "die Höhe der Schachtel zur Länge des Streifens gerechnet; die Höhe ist die Breite des Streifens",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil der Streifen nur 3 cm lang ist, so breit wie der Boden.",
+     "beschreibung": "nur eine Seite des Bodens als Streifenlänge genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum der Streifen den Umfang als Länge hat"
+  },
+  {
+   "kennung": "VT5-059",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen Netzmaße und Oberflächen von Schachteln und Würfeln. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Schachtel ohne Deckel ist 6 cm lang, 4 cm breit und 3 cm hoch. Wie viel cm² Pappe braucht man für Boden und vier Seiten?"
+    },
+    "w": "Der Boden hat 6 · 4 = 24 cm². Der Streifen für die vier Seiten ist 6 + 4 + 6 + 4 = 20 cm lang und 3 cm hoch: 20 · 3 = 60 cm². Zusammen 24 + 60 = 84 cm². Einen Deckel gibt es nicht.",
+    "o": {
+     "wert": 84,
+     "einheit": "cm²"
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "6 · 4 + (6 + 4 + 6 + 4) · 3",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "rechnung": "2 · 6 · 4 + 20 · 3",
+     "beschreibung": "auch einen Deckel mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 60,
+     "rechnung": "20 · 3",
+     "beschreibung": "nur die vier Seiten gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 72,
+     "rechnung": "6 · 4 · 3",
+     "beschreibung": "das Volumen statt der Fläche gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "modell|Schachtel ohne Deckel"
+  },
+  {
+   "kennung": "VT5-060",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen Netzmaße und Oberflächen von Schachteln und Würfeln. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Würfel hat 3 cm Kantenlänge. Wie groß ist seine Oberfläche? Wie groß ist die Oberfläche, wenn jede Kante doppelt so lang ist?",
+     "schablone": "Kante 3 cm: □ cm², Kante 6 cm: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Ein Würfel hat 6 gleiche Quadrate. Kante 3 cm: Ein Quadrat hat 3 · 3 = 9 cm², zusammen 6 · 9 = 54 cm². Kante 6 cm: Ein Quadrat hat 6 · 6 = 36 cm², zusammen 6 · 36 = 216 cm². Die Oberfläche ist 4-mal so groß, nicht doppelt so groß.",
+    "o": {
+     "werte": [
+      54,
+      216
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "6 · 3 · 3",
+    "6 · 6 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 27,
+     "rechnung": "3 · 3 · 3",
+     "beschreibung": "das Volumen statt der Oberfläche gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "6 · 3",
+     "beschreibung": "sechsmal die Kantenlänge gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 108,
+     "rechnung": "54 · 2",
+     "beschreibung": "die Oberfläche nur verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 72,
+     "rechnung": "6 · 12",
+     "beschreibung": "sechsmal 12 gerechnet: eine Fläche mit 12 cm² statt 36 cm²",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Kante verdoppelt: Oberfläche vervierfacht"
+  },
+  {
+   "kennung": "VT5-061",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "zylinder",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen den Mantel eines Zylinders aus Umfang und Höhe. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "zylinder",
+    "t": "zylinder",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Mantel eines Zylinders hat 240 cm². Der Kreis hat den Umfang u = 12 cm. Wie hoch ist der Zylinder? Wie groß ist der Mantel, wenn der Zylinder 5 cm höher wäre?",
+     "schablone": "Höhe: □ cm, Mantel bei 5 cm mehr Höhe: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Mantel ist u · h. Aus 240 = 12 · h folgt h = 240 : 12 = 20 cm. Mit 5 cm mehr ist der Zylinder 25 cm hoch. Mantel: 12 · 25 = 300 cm². Es sind 300 − 240 = 60 cm² mehr, das ist der neue Streifen 12 · 5.",
+    "o": {
+     "werte": [
+      20,
+      300
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "240 : 12",
+    "12 · (240 : 12 + 5)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 252,
+     "rechnung": "240 + 12",
+     "beschreibung": "Mantel und Umfang addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2880,
+     "rechnung": "240 · 12",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 245,
+     "rechnung": "240 + 5",
+     "beschreibung": "nur 5 cm² zum Mantel dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 60,
+     "rechnung": "12 · 5",
+     "beschreibung": "nur den neuen Streifen von 5 cm Höhe gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus Mantel und Umfang die Höhe finden, dann weiterrechnen"
+  },
+  {
+   "kennung": "VT5-062",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "zylinder",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen den Mantel eines Zylinders aus Umfang und Höhe. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zylinder",
+    "t": "zylinder",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Dose hat den Umfang u = 12 cm und ist 7 cm hoch. Ein Kind berechnet die Fläche des Mantels.\nZeile 1: Der Mantel ist ein Rechteck.\nZeile 2: Es ist 12 cm lang und 7 cm hoch.\nZeile 3: Die Fläche ist 12 + 7 = 19 cm².\nZeile 4: Der Mantel hat 19 cm².\nIn welcher Zeile steckt der erste Fehler, und wie viele cm² hat der Mantel richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Die Fläche eines Rechtecks ist Länge mal Höhe, nicht plus. Der Mantel hat 12 · 7 = 84 cm².",
+    "o": {
+     "werte": [
+      3,
+      84
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "3",
+    "12 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler entsteht schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 19,
+     "rechnung": "12 + 7",
+     "beschreibung": "die Zahl aus Zeile 3 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 38,
+     "rechnung": "2 · (12 + 7)",
+     "beschreibung": "den Umfang des Rechtecks statt seiner Fläche gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: plus statt mal bei der Fläche"
+  },
+  {
+   "kennung": "VT5-063",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "zylinder",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen den Mantel eines Zylinders aus Umfang und Höhe. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zylinder",
+    "t": "zylinder",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Dose ist 6 cm breit (Durchmesser). Ben schneidet ein Etikett, das 6 cm lang ist, und will es einmal um die Dose kleben. Warum reicht es nicht?"
+    },
+    "w": "Das Etikett ist der Mantel. Es muss einmal um die Dose herumreichen, also so lang sein wie der Umfang. Der Umfang ist etwa dreimal so lang wie die Breite von 6 cm, also etwa 18 cm. Mit 6 cm reicht das Etikett nur etwa ein Drittel herum.",
+    "a": [
+     "Weil das Etikett einmal herumgehen muss: Der Umfang ist etwa dreimal so lang wie 6 cm.",
+     "Weil das Etikett nicht nur um die Dose herum, sondern auch auf Deckel und Boden kleben muss.",
+     "Weil das Etikett genauso hoch sein muss wie die Dose breit ist.",
+     "Weil der Umfang halb so lang ist wie die Breite der Dose."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Weil das Etikett nicht nur um die Dose herum, sondern auch auf Deckel und Boden kleben muss.",
+     "beschreibung": "gemeint, das Etikett bedecke auch Deckel und Boden; der Mantel ist aber nur die Seite",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil das Etikett genauso hoch sein muss wie die Dose breit ist.",
+     "beschreibung": "die Höhe der Dose mit ihrer Breite verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Weil der Umfang halb so lang ist wie die Breite der Dose.",
+     "beschreibung": "geglaubt, der Umfang sei kürzer als die Breite",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum die Breite der Dose als Etikettlänge nicht reicht"
+  },
+  {
+   "kennung": "VT5-064",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "zylinder",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen den Mantel eines Zylinders aus Umfang und Höhe. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "zylinder",
+    "t": "zylinder",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Dose A hat den Umfang u = 10 cm und ist 7 cm hoch. Dose B hat denselben Umfang, ist aber doppelt so hoch. Wie viele cm² mehr Mantel hat Dose B als Dose A?"
+    },
+    "w": "Mantel A: 10 · 7 = 70 cm². Dose B ist 14 cm hoch, ihr Mantel ist 10 · 14 = 140 cm². Der Unterschied ist 140 − 70 = 70 cm². Dose B hat doppelt so viel Mantel wie A.",
+    "o": {
+     "wert": 70,
+     "einheit": "cm²"
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "10 · 14 − 10 · 7",
+   "fehlbilder": [
+    {
+     "antwort": 140,
+     "rechnung": "10 · 14",
+     "beschreibung": "den Mantel von B statt des Unterschieds genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "14 − 7",
+     "beschreibung": "nur den Unterschied der Höhen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 77,
+     "rechnung": "70 + 7",
+     "beschreibung": "zum Mantel von A nur die Höhe 7 cm addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|doppelte Höhe, gleicher Umfang"
+  },
+  {
+   "kennung": "VT5-065",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "zylinder",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen berechnen den Mantel eines Zylinders aus Umfang und Höhe. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zylinder",
+    "t": "zylinder",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Blatt, 30 cm lang und 20 cm breit, wird ohne Überlappung zu einer Röhre gerollt: dem Mantel eines Zylinders. Bei Rolle A ist die lange Seite der Umfang u. Bei Rolle B ist die kurze Seite der Umfang u. Wie hoch ist Rolle A? Wie groß ist der Mantel von Rolle B?",
+     "schablone": "Höhe von A: □ cm, Mantel von B: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Rolle A: Die lange Seite 30 cm ist der Umfang, die andere Seite 20 cm ist die Höhe. Rolle B: Die kurze Seite 20 cm ist der Umfang, die Höhe ist 30 cm. Der Mantel ist das ganze Blatt: 20 · 30 = 600 cm². Bei beiden Rollen ist der Mantel gleich groß.",
+    "o": {
+     "werte": [
+      20,
+      600
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "20",
+    "20 · 30"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 30,
+     "rechnung": "30",
+     "beschreibung": "die lange Seite als Höhe genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 50,
+     "rechnung": "30 + 20",
+     "beschreibung": "die Seiten addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 400,
+     "rechnung": "20 · 20",
+     "beschreibung": "mit dem Umfang 20 cm und der Höhe 20 cm gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "2 · (30 + 20)",
+     "beschreibung": "den Umfang des Blatts statt seiner Fläche gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|dasselbe Blatt auf zwei Arten gerollt"
+  },
+  {
+   "kennung": "VT5-066",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "schraegbild",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen rechnen zwischen wirklichen Längen und gezeichneten Längen im Schrägbild (nach hinten halb so lang, 45°). Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "schraegbild",
+    "t": "schraegbild",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Im Schrägbild eines Quaders ist die Kante nach hinten 3 cm lang gezeichnet. Wie tief ist der Quader wirklich? Der Quader wird 4 cm tiefer gemacht. Wie lang wird die Kante nach hinten dann gezeichnet?",
+     "schablone": "Wirkliche Tiefe: □ cm, neue gezeichnete Kante: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Mit 4 cm mehr ist die Tiefe 10 cm. Gezeichnet wird die Hälfte: 10 : 2 = 5 cm.",
+    "o": {
+     "werte": [
+      6,
+      5
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "3 · 2",
+    "(3 · 2 + 4) : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die gezeichnete Länge als wirkliche Tiefe genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "rechnung": "3 + 4",
+     "beschreibung": "die 4 cm schon bei der wirklichen Tiefe addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "rechnung": "3 + 4",
+     "beschreibung": "die 4 cm zur gezeichneten Kante dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "6 + 4",
+     "beschreibung": "die neue wirkliche Tiefe gezeichnet, ohne zu halbieren",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|von der gezeichneten auf die wirkliche Länge und wieder zurück"
+  },
+  {
+   "kennung": "VT5-067",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "schraegbild",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen rechnen zwischen wirklichen Längen und gezeichneten Längen im Schrägbild (nach hinten halb so lang, 45°). Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "schraegbild",
+    "t": "schraegbild",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Quader ist 8 cm breit, 3 cm hoch und 6 cm tief. Ein Kind zeichnet das Schrägbild.\nZeile 1: Die Vorderfläche wird 8 cm breit und 3 cm hoch gezeichnet.\nZeile 2: Nach hinten zeichnet es unter 45° die halbe Länge der Breite: 4 cm.\nZeile 3: Die Kanten, die man nicht sieht, werden gestrichelt.\nZeile 4: Die Höhe bleibt überall 3 cm.\nIn welcher Zeile steckt der erste Fehler, und wie lang wird die Kante nach hinten richtig gezeichnet?",
+     "schablone": "Fehler in Zeile □, richtig: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 2 ist falsch: Nach hinten wird die halbe Länge der Tiefe gezeichnet, nicht der Breite. Die Tiefe ist 6 cm, gezeichnet werden 6 : 2 = 3 cm.",
+    "o": {
+     "werte": [
+      2,
+      3
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "2",
+    "6 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das Wort „gestrichelt“ steht; die Zeile stimmt aber",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "8 : 2",
+     "beschreibung": "die Hälfte der Breite genommen statt die Hälfte der Tiefe",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "die Tiefe in wahrer Größe gezeichnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Breite statt Tiefe halbiert"
+  },
+  {
+   "kennung": "VT5-068",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "schraegbild",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen rechnen zwischen wirklichen Längen und gezeichneten Längen im Schrägbild (nach hinten halb so lang, 45°). Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "schraegbild",
+    "t": "schraegbild",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Kanten eines Quaders werden im Schrägbild halb so lang gezeichnet?"
+    },
+    "w": "Die Vorderfläche wird in wahrer Größe gezeichnet. Nur die Kanten, die nach hinten gehen, werden schräg gezeichnet und halb so lang. Breite und Höhe bleiben voll lang.",
+    "a": [
+     "Alle Kanten, denn der Quader soll im Heft kleiner und nicht so groß wirken.",
+     "Nur die Kanten, die man nicht sieht, denn die sind weiter weg.",
+     "Nur die Kanten nach hinten, denn nur sie werden schräg unter 45° gezeichnet.",
+     "Nur die Kanten nach oben, denn die sind meist am längsten."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Alle Kanten, denn der Quader soll im Heft kleiner und nicht so groß wirken.",
+     "beschreibung": "geglaubt, alle Kanten würden verkürzt; die Vorderfläche bleibt aber in wahrer Größe",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nur die Kanten, die man nicht sieht, denn die sind weiter weg.",
+     "beschreibung": "verdeckte Kanten mit Kanten nach hinten gleichgesetzt: auch verdeckte Kanten vorn bleiben voll lang",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nur die Kanten nach oben, denn die sind meist am längsten.",
+     "beschreibung": "die Kanten nach oben mit den Kanten nach hinten verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|welche Kanten verkürzt werden"
+  },
+  {
+   "kennung": "VT5-069",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "schraegbild",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen rechnen zwischen wirklichen Längen und gezeichneten Längen im Schrägbild (nach hinten halb so lang, 45°). Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "schraegbild",
+    "t": "schraegbild",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Würfel hat 4 cm Kantenlänge. Wie lang wird im Schrägbild eine Kante nach hinten gezeichnet, wie lang eine Kante nach oben?",
+     "schablone": "Nach hinten: □ cm, nach oben: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Nach hinten wird die Hälfte gezeichnet: 4 : 2 = 2 cm. Nach oben liegt die Kante in der Vorderfläche und bleibt in wahrer Größe: 4 cm.",
+    "o": {
+     "werte": [
+      2,
+      4
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "4 : 2",
+    "4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Kante nach hinten nicht halbiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "4 · 2",
+     "beschreibung": "die Kante nach hinten verdoppelt statt halbiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "4 : 2",
+     "beschreibung": "auch die Kante nach oben halbiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Würfel im Schrägbild"
+  },
+  {
+   "kennung": "VT5-070",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "schraegbild",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen rechnen zwischen wirklichen Längen und gezeichneten Längen im Schrägbild (nach hinten halb so lang, 45°). Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "schraegbild",
+    "t": "schraegbild",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lena zeichnet das Schrägbild eines Quaders (6 cm breit, 4 cm hoch, 8 cm tief). Die Kante nach hinten zeichnet sie unter 45° und 8 cm lang. Was ist falsch?"
+    },
+    "w": "Nach hinten wird unter 45° die halbe Länge gezeichnet. Die Tiefe ist 8 cm, also werden 4 cm gezeichnet. Breite 6 cm und Höhe 4 cm bleiben in wahrer Größe.",
+    "a": [
+     "Die Kante nach hinten müsste 16 cm lang sein, denn sie wird doppelt so lang gezeichnet.",
+     "Die Höhe müsste auf 2 cm gekürzt werden, denn auch die Höhe wird halbiert.",
+     "Nichts, denn alle Kanten werden in wahrer Größe gezeichnet.",
+     "Die Kante nach hinten müsste 4 cm lang sein, denn sie wird halb so lang gezeichnet."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Kante nach hinten müsste 16 cm lang sein, denn sie wird doppelt so lang gezeichnet.",
+     "beschreibung": "halbieren mit verdoppeln verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Die Höhe müsste auf 2 cm gekürzt werden, denn auch die Höhe wird halbiert.",
+     "beschreibung": "auch die Höhe verkürzt, obwohl sie in der Vorderfläche liegt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nichts, denn alle Kanten werden in wahrer Größe gezeichnet.",
+     "beschreibung": "geglaubt, alle Kanten würden in wahrer Größe gezeichnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "pruefen|eine fertige Zeichnung beurteilen"
+  },
+  {
+   "kennung": "VT5-071",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "ansichten",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen ordnen Körpern ihre Ansichten von vorn, von der Seite und von oben zu. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "ansichten",
+    "t": "ansichten",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Dose liegt auf der Seite, der Deckel zeigt nach rechts. Welche Ansichten hat sie?"
+    },
+    "w": "Von vorn siehst du die lange Seite der liegenden Dose: ein Rechteck. Von oben siehst du ebenfalls die lange Seite: ein Rechteck. Der Deckel zeigt nach rechts. Von rechts siehst du ihn: einen Kreis.",
+    "a": [
+     "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Kreis.",
+     "Von vorn: Rechteck. Von rechts: Kreis. Von oben: Rechteck.",
+     "Von vorn: Kreis. Von rechts: Rechteck. Von oben: Rechteck.",
+     "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Rechteck."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Kreis.",
+     "beschreibung": "die Ansichten einer stehenden Dose genommen, obwohl sie liegt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Von vorn: Kreis. Von rechts: Rechteck. Von oben: Rechteck.",
+     "beschreibung": "gedacht, der Deckel schaue von vorn; er zeigt aber nach rechts",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Rechteck.",
+     "beschreibung": "alle drei Ansichten als Rechteck gedacht, den Deckel von rechts nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "drehen|eine liegende Dose statt einer stehenden"
+  },
+  {
+   "kennung": "VT5-072",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "ansichten",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen ordnen Körpern ihre Ansichten von vorn, von der Seite und von oben zu. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "ansichten",
+    "t": "ansichten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Dose steht auf ihrem Boden. Sie ist 8 cm breit und 12 cm hoch. Ein Kind beschreibt die Ansichten.\nZeile 1: Von vorn: ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 2: Von der Seite: auch ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 3: Von oben: wieder ein Rechteck, 8 cm breit und 12 cm lang.\nZeile 4: Man sieht also von oben die Höhe der Dose.\nIn welcher Zeile steckt der erste Fehler, und wie breit ist die Figur von oben richtig?",
+     "schablone": "Fehler in Zeile □, von oben ein Kreis, □ cm breit",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Von oben siehst du nur den Deckel, und der ist ein Kreis. Der Kreis ist so breit wie die Dose: 8 cm. Die Höhe sieht man von oben nicht.",
+    "o": {
+     "werte": [
+      3,
+      8
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "3",
+    "8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort „Höhe“ von oben steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "die Höhe der Dose als Breite des Kreises genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "8 : 2",
+     "beschreibung": "den Radius statt der Breite genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Draufsicht der stehenden Dose als Rechteck"
+  },
+  {
+   "kennung": "VT5-073",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "ansichten",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen ordnen Körpern ihre Ansichten von vorn, von der Seite und von oben zu. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ansichten",
+    "t": "ansichten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Die Draufsicht einer stehenden Dose ist ein Rechteck, weil man die Höhe der Dose sieht.“ Was stimmt?"
+    },
+    "w": "Von oben schaust du auf den Deckel der stehenden Dose. Der Deckel ist ein Kreis. Die Höhe der Dose siehst du nur von vorn oder von der Seite.",
+    "a": [
+     "Falsch, denn von oben sieht man nur den Deckel, und der ist ein Kreis.",
+     "Richtig, denn die Höhe der Dose sieht man auch von oben.",
+     "Falsch, denn von oben sieht man gar nichts von der Dose.",
+     "Richtig, denn Draufsicht und Vorderansicht sehen bei jedem Körper gleich aus."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn die Höhe der Dose sieht man auch von oben.",
+     "beschreibung": "geglaubt, man sehe von oben auch die Seite der Dose",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn von oben sieht man gar nichts von der Dose.",
+     "beschreibung": "geglaubt, von oben sei nichts zu sehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn Draufsicht und Vorderansicht sehen bei jedem Körper gleich aus.",
+     "beschreibung": "Draufsicht und Vorderansicht gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|die Höhe sieht man von oben nicht"
+  },
+  {
+   "kennung": "VT5-074",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "ansichten",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen ordnen Körpern ihre Ansichten von vorn, von der Seite und von oben zu. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ansichten",
+    "t": "ansichten",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welcher Körper hat von vorn, von der Seite und von oben jeweils ein Quadrat als Ansicht?"
+    },
+    "w": "Beim Würfel sind alle sechs Flächen Quadrate, also sieht er aus jeder Richtung wie ein Quadrat aus. Der Quader ist von vorn ein Rechteck, der Zylinder von oben ein Kreis, die Kugel von überall ein Kreis.",
+    "a": [
+     "ein Quader, der 2 cm breit, 2 cm tief und 5 cm hoch ist, auf seinem Boden stehend",
+     "ein Würfel",
+     "ein Zylinder, der auf seinem Boden steht",
+     "eine Kugel"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "ein Quader, der 2 cm breit, 2 cm tief und 5 cm hoch ist, auf seinem Boden stehend",
+     "beschreibung": "nur die Draufsicht beachtet: Von vorn und von der Seite ist der Quader ein Rechteck",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "ein Zylinder, der auf seinem Boden steht",
+     "beschreibung": "den Zylinder mit dem Quader verwechselt: Von oben ist er ein Kreis",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "eine Kugel",
+     "beschreibung": "den Kreis als Quadrat angesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zuordnen|welcher Körper hat dreimal dieselbe Ansicht"
+  },
+  {
+   "kennung": "VT5-075",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "ansichten",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen ordnen Körpern ihre Ansichten von vorn, von der Seite und von oben zu. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "ansichten",
+    "t": "ansichten",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Quader steht auf dem Tisch. Die Vorderansicht ist ein Rechteck, 6 cm breit und 3 cm hoch. Die Ansicht von der Seite ist ein Rechteck, 4 cm breit und 3 cm hoch. Wie viele cm² hat die Draufsicht?"
+    },
+    "w": "Von oben sieht man Breite und Tiefe. Die Breite 6 cm steht in der Vorderansicht, die Tiefe 4 cm in der Ansicht von der Seite. Die Draufsicht ist ein Rechteck 6 cm · 4 cm = 24 cm².",
+    "o": {
+     "wert": 24,
+     "einheit": "cm²"
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "6 · 4",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "rechnung": "6 · 3",
+     "beschreibung": "die Fläche der Vorderansicht genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "4 · 3",
+     "beschreibung": "die Fläche der Seitenansicht genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "6 + 4",
+     "beschreibung": "Breite und Tiefe addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|aus zwei Ansichten die dritte bestimmen"
+  },
+  {
+   "kennung": "VT5-076",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "beurteilen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Prismen mit den Merkmalen und mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Jeder Körper mit einem Quadrat als Grundfläche ist ein Prisma.“ Ben sagt: „Eine Pyramide mit quadratischem Boden zeigt, dass das nicht stimmt.“ Wer hat recht?"
+    },
+    "w": "Ein Prisma braucht zwei gleiche, parallele Grundflächen. Die Pyramide mit quadratischem Boden hat nur eine Grundfläche, oben ist eine Spitze. Sie ist also ein Gegenbeispiel zu Mias Satz. Ben hat recht.",
+    "a": [
+     "Ben, denn die Pyramide hat ein Quadrat als Grundfläche, aber keine zweite Grundfläche.",
+     "Mia, denn jedes Quadrat gehört zu einem Prisma, das man darüber bauen kann.",
+     "Ben, denn eine Pyramide hat gar keine Seitenflächen, sondern nur den Boden.",
+     "Mia, denn die Pyramide hat zwei Grundflächen: den quadratischen Boden und die Spitze oben."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Mia, denn jedes Quadrat gehört zu einem Prisma, das man darüber bauen kann.",
+     "beschreibung": "geglaubt, ein Quadrat als Grundfläche genüge für ein Prisma",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ben, denn eine Pyramide hat gar keine Seitenflächen, sondern nur den Boden.",
+     "beschreibung": "eine falsche Eigenschaft der Pyramide genannt: Sie hat Seitenflächen, aber keine Rechtecke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Mia, denn die Pyramide hat zwei Grundflächen: den quadratischen Boden und die Spitze oben.",
+     "beschreibung": "die Spitze als zweite Grundfläche angesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Pyramide widerlegt „Quadrat als Grundfläche genügt“"
+  },
+  {
+   "kennung": "VT5-077",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Prismen mit den Merkmalen und mit Gegenbeispielen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft, welche der vier Körper Prismen sind: Quader, Würfel, Pyramide, Kugel.\nZeile 1: Der Quader hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten: ein Prisma.\nZeile 2: Der Würfel auch: ein Prisma.\nZeile 3: Die Pyramide hat eine Grundfläche: ein Prisma.\nZeile 4: Die Kugel hat keine Grundfläche: kein Prisma.\nIn welcher Zeile steckt der erste Fehler, und wie viele der vier Körper sind richtig Prismen?",
+     "schablone": "Fehler in Zeile □, richtig: □ Prismen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Zeile 3 ist falsch: Die Pyramide hat nur eine Grundfläche. Ihr fehlt die zweite, parallele Grundfläche. Prismen sind nur der Quader und der Würfel, also 2.",
+    "o": {
+     "werte": [
+      3,
+      2
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "3",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort „kein Prisma“ steht; die Zeile stimmt aber",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Pyramide mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur den Quader gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: eine Grundfläche genügt nicht"
+  },
+  {
+   "kennung": "VT5-078",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Prismen mit den Merkmalen und mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein neuer Bleistift ohne Spitze hat zwei gleiche, parallele Sechsecke als Grundflächen. Seine Seiten sind Rechtecke. Ist er ein Prisma?"
+    },
+    "w": "Prüfe die Merkmale. Zwei gleiche, parallele Grundflächen: zwei Sechsecke, erfüllt. Die Seiten sind Rechtecke: erfüllt. Kein Merkmal fehlt, also ist der Bleistift ein Prisma. Die Zahl der Ecken der Grundfläche darf beliebig sein.",
+    "a": [
+     "Nein, denn ein Prisma hat immer nur vier Seitenflächen, und der Bleistift hat sechs.",
+     "Nein, denn die Grundfläche eines Prismas ist immer ein Dreieck, nicht ein Sechseck.",
+     "Ja, denn er hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten.",
+     "Ja, denn er ist lang und gerade."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nein, denn ein Prisma hat immer nur vier Seitenflächen, und der Bleistift hat sechs.",
+     "beschreibung": "geglaubt, ein Prisma habe immer vier Seitenflächen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nein, denn die Grundfläche eines Prismas ist immer ein Dreieck, nicht ein Sechseck.",
+     "beschreibung": "geglaubt, die Grundfläche eines Prismas sei immer ein Dreieck",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ja, denn er ist lang und gerade.",
+     "beschreibung": "die Merkmale eines Prismas nicht geprüft",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Merkmale an einem Bleistift prüfen"
+  },
+  {
+   "kennung": "VT5-079",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Prismen mit den Merkmalen und mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Jeder Körper mit 8 Ecken ist ein Würfel.“ Welcher Körper zeigt, dass das nicht stimmt?"
+    },
+    "w": "Ein Gegenbeispiel hat 8 Ecken und ist kein Würfel. Der Quader mit 2 cm, 3 cm und 5 cm hat 8 Ecken, aber verschieden lange Kanten. Der Würfel bestätigt Mias Satz nur, die Kugel hat keine Ecken, der Kegel nur eine Spitze.",
+    "a": [
+     "Ein Würfel mit 4 cm Kantenlänge, der auf dem Tisch steht.",
+     "Eine Kugel mit 4 cm Durchmesser, die ruhig auf dem Tisch liegt.",
+     "Ein Kegel mit 4 cm Höhe, der auf der Spitze steht.",
+     "Ein Quader, der 2 cm breit, 3 cm tief und 5 cm hoch ist."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ein Würfel mit 4 cm Kantenlänge, der auf dem Tisch steht.",
+     "beschreibung": "einen Würfel genommen: Er hat 8 Ecken und ist ein Würfel, widerlegt Mias Satz also nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Eine Kugel mit 4 cm Durchmesser, die ruhig auf dem Tisch liegt.",
+     "beschreibung": "die Kugel genommen: Sie hat gar keine Ecken",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ein Kegel mit 4 cm Höhe, der auf der Spitze steht.",
+     "beschreibung": "den Kegel genommen: Er hat nur eine Spitze",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|ein Quader widerlegt „8 Ecken heißt Würfel“"
+  },
+  {
+   "kennung": "VT5-080",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder (Körper darstellen: Prismen, Netze, Zylinder, Schrägbilder, Ansichten)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Prismen mit den Merkmalen und mit Gegenbeispielen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Sechs Körper: ein Würfel, ein Kegel, eine dreieckige Schokopackung, eine Pyramide, ein Quader und eine Kugel. Wie viele davon sind Prismen?"
+    },
+    "w": "Prismen haben zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten. Der Würfel, die dreieckige Schokopackung und der Quader erfüllen das. Kegel, Pyramide und Kugel sind keine Prismen. Es sind 3 Prismen.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": "3",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Würfel nicht als Prisma gezählt, obwohl er zwei gleiche, parallele Quadrate als Grundflächen hat",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "3 + 1",
+     "beschreibung": "die Pyramide mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "alle sechs Körper gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zaehlen|Körper nach den Merkmalen sortieren"
+  }
+ ]
+}

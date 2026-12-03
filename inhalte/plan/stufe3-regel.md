@@ -1,6 +1,6 @@
 # STUFE3-REGEL – zu leichte Stufe-3-Aufgaben zählen nicht als „schwere Aufgabe“ für die Landung
 
-Stand 03.12.2026, gebaut, **nicht eingespielt**. Entscheidung des Nutzers vom 3.12. Grundlage ist die Zweitdurchsicht (`inhalte/plan/stufe3-zweitdurchsicht.md`, Liste `inhalte/plan/stufe3-nicht-schwer.json`): 384 Aufgaben, die beide Leser als zu leicht werten (alle Übung, Typ `fehler`).
+Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-Abfragen vom 3.12. (siehe unten). Entscheidung des Nutzers vom 3.12. Grundlage ist die Zweitdurchsicht (`inhalte/plan/stufe3-zweitdurchsicht.md`, Liste `inhalte/plan/stufe3-nicht-schwer.json`): 384 Aufgaben, die beide Leser als zu leicht werten (alle Übung, Typ `fehler`).
 
 ## 1. Wo heute entschieden wird, dass die schwere Aufgabe erfüllt ist (Repo-Migrationen)
 - **Gesetzt** wird `karte_stand.schwer_ok` an genau einer Stelle, in `schule.karte_buchen`. Die Stelle wird nur bei einer eigenen Lösung (richtig ohne Tipp) und nur bei einer Aufgabe erreicht, die in der Etappe zum ersten Mal als Nachweis zählt (`gezaehlt`):
@@ -20,6 +20,7 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**. Entscheidung des Nutzers vom 3.
 - Neue Funktion `schule.aufgabe_schwer_zaehlt(aufgabe)`. Ergebnis wahr, außer wenn alle drei gelten: der Schalter ist an, die Aufgabe steht in der Tabelle und ihre Etappe hat noch eine andere echte schwere Aufgabe (Schutzregel, siehe 4).
 - `schule.karte_buchen` wird an **genau der Stelle, an der `schwer_ok` gesetzt wird**, um `and schule.aufgabe_schwer_zaehlt(a)` ergänzt (Markierung `-- STUFE3-REGEL`). Das Paket ersetzt nur diese eine Stelle im live vorhandenen Text: genau einmal vorhanden, sonst Abbruch.
 - **Unverändert:** `karte_landet`, `etappen_stand`, `karte_schwer_noetig` und alle übrigen Funktionen. Die vtest-Pakete, die den Text von `karte_landet`/`etappen_stand` verlangen, sind damit nicht betroffen.
+- **Harte Bindung:** Live-md5 von `karte_buchen` vor dem Einspielen = `28265ece5fe8745fd0d985a1a4312488` (Lese-Abfrage 3.12.). Im Zweitlauf muss das Zurückersetzen der einen Stelle genau diesen Stand ergeben, sonst bricht das Paket ab.
 - **Folge:** Der md5 von `karte_buchen` ändert sich. Ein künftiges Paket, das den md5 von `karte_buchen` als Vorbedingung bindet, braucht den neuen Wert. Paket und Probe melden „md5 alt -> neu“.
 - **Schalter:** `schule.regel` `stufe3_nicht_schwer_an` = 1 (Standard); 0 = wie bisher.
 
@@ -28,7 +29,8 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**. Entscheidung des Nutzers vom 3.
 - **Nicht gelandete Karten mit `schwer_ok` allein aus zu leichten Aufgaben** (erkannt über `karte_stand.gezaehlt`, Schutzregel-Etappen ausgenommen):
   - **(a) bleibt** – das Hauptpaket ändert keine Karte. Die Karte kann ohne echte schwere Aufgabe landen; das betrifft höchstens die Karten, die die Lese-Datei zählt.
   - **(b) zurücksetzen** – eigenes Paket `stufe3_regel_zuruecksetzen.sql` mit Probe, nur nach Entscheidung. Es setzt `schwer_ok = false` nur bei nicht gelandeten Karten und hält jede in `schule.stufe3_regel_zurueck` fest (Rücknahme möglich).
-  - **Empfehlung:** (b), wenn die Zahl klein ist. Dann gilt die Regel auch für Karten, die noch auf dem Weg sind; das Kind braucht nur eine weitere echte schwere Aufgabe. Nachteil: Ein schon angezeigtes „schwer erfüllt“ verschwindet. Bei vielen betroffenen Karten (a).
+  - **Live 3.12.:** 0 nicht gelandete Karten betroffen (gelandet: 3, alle Kind-ID 2 – bleiben). Variante (b) ist **nicht nötig, Stand 3.12.**; es bleibt bei (a). Das Zurücksetz-Paket bleibt im Repo, falls sich das ändert.
+  - **Empfehlung (vor dem Live-Ergebnis):** (b), wenn die Zahl klein ist. Dann gilt die Regel auch für Karten, die noch auf dem Weg sind; das Kind braucht nur eine weitere echte schwere Aufgabe. Nachteil: Ein schon angezeigtes „schwer erfüllt“ verschwindet. Bei vielen betroffenen Karten (a).
   - **Grenze:** `gezaehlt` gibt es seit H3. `schwer_ok` aus der Zeit davor ist nicht zuzuordnen und bleibt in beiden Varianten.
 - Lese-Datei `stufe3_regel_karten_lesen.sql`: Zahl gelandet / nicht gelandet je Kind (nur IDs) und die nicht gelandeten Karten.
 
@@ -46,6 +48,18 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**. Entscheidung des Nutzers vom 3.
   - 7 Hashes stehen in der Liste je zweimal (wortgleiche Aufgaben in zwei Themen); die Einheit trennt sie.
   - Harte Prüfung im Paket: genau eine Aufgabe je Eintrag, keine doppelt, alle 384, sonst Abbruch mit den betroffenen Schlüsseln.
 - **Vorab zählen:** `stufe3_regel_zuordnung_lesen.sql` (ein SELECT, ein JSON). Es liefert eindeutig / erst über die Einheit / nicht eindeutig mit Liste, Eigenschaften der zugeordneten Aufgaben und den Stand von `karte_buchen` (md5, Stelle alt/neu je Anzahl).
+
+## Live-Ergebnisse der Lese-Abfragen (3.12., vor dem Einspielen)
+- **Zuordnung:** 384 Einträge, davon 380 eindeutig (368 über Hash und Lernziel, 12 erst über die Einheit), keine Aufgabe doppelt.
+  - Alle 380 zugeordneten Aufgaben: zählend, Übung, schwerer Typ, freigegeben.
+  - 25 davon liegen in einer noch nicht freigegebenen Einheit. Das Paket trägt sie trotzdem ein: Sie wirken, sobald die Einheit freigegeben ist. Probe und Einspielen melden ihre Zahl.
+- **Ausgenommen (4):** `T:mengen.grundbegriffe#35`, `T:mengen.grundbegriffe#71`, `T:funktionen.scharen#35`, `T:funktionen.umkehr#207`.
+  - Grund: Je zwei wortgleiche Aufgaben mit gleichem Lernziel, keine davon in der Einheit des Themas, also nicht eindeutig zuzuordnen.
+  - Sie stehen nicht in der Paket-Liste (`AUSGENOMMEN` im Erzeuger) und zählen **vorerst weiter als schwer**. Die harte Prüfung verlangt jetzt 380.
+- **Etappen:** 626 mit schwerer Aufgabe, 289 davon mit zu leichter.
+  - Schutzregel: 0 Etappen.
+  - Unter 4 verbleibend: 2 (Einheit 30, `raumwinkel` und `wahre_groesse`, je 4 schwere, 1 zu leicht).
+- **Karten:** 93 mit `schwer_ok`; nur aus zu leichten Aufgaben: gelandet 3 (Kind-ID 2, bleiben), nicht gelandet 0.
 
 ## Dateien
 `tools/tests/stufe3_regel_einspielen.py` (Erzeuger), `tools/tests/stufe3_regel_test.py` (Test), `supabase/migrations/20261223_stufe3_regel.sql` = `tools/tests/aus/stufe3_regel_einspielen.sql`, `stufe3_regel_probe.sql`, drei Lese-Dateien, `stufe3_regel_zuruecksetzen(_probe).sql`.

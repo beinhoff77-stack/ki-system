@@ -121,7 +121,7 @@ class PG:
         self.bin, self.dir = bindir, tempfile.mkdtemp(prefix='rbpg-')
         self.root = os.geteuid() == 0
         if self.root: shutil.chown(self.dir, 'nobody')
-        self.port = '55433'
+        self.port = os.environ.get('RB_PG_PORT', '55433')   # eigener Port, wenn parallel ein anderer Testlauf läuft
         icu = os.environ.get('RB_PG_ICU')      # z. B. RB_PG_ICU=de-DE: Datenbank mit ICU-Kollation (nicht C) -> Tests kollationsunabhängig prüfen
         loc = f'--locale=C.UTF-8 --locale-provider=icu --icu-locale={icu}' if icu else '--locale=C.UTF-8'
         self.als(f'{bindir}/initdb -D {self.dir}/d -U postgres -E UTF8 {loc} -A trust > {self.dir}/init.log 2>&1')

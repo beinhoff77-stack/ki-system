@@ -1,6 +1,6 @@
 {
  "VT5-001": {
-  "text": "Beide Verschenk-Fälle gerechnet (16 und 15), die schlechtere Wahl ist Fehlbild; „behalten“ meint die verbleibenden Outfits. Test: zwei Fälle vergleichen, nicht nur 4 · 5. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
+  "text": "Gekürzt: drei Sätze vor der Frage; Unterschied bester gegen schlechtester Fall bleibt 6 − 4 = 2. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-002": {
   "text": "Fehlerzeile 3 (33 fehlt); Zeilen 1, 2 stimmen, Zeile 4 folgt aus Zeile 3. „Zeile“ und „Zahlen mit doppelter Ziffer“ im Text erklärt."
@@ -12,10 +12,10 @@
   "text": "Genau eine Liste ist vollständig und doppelfrei (rechnerisch geprüft); Kürzel B/S und r/w/g im Text erklärt. Zwei Listen haben 6 Einträge, damit „sechs Stück“ nicht genügt."
  },
  "VT5-005": {
-  "text": "Zweite Lesart geschlossen: (rot 5 | blau 2) ist ein anderes Paar als (rot 2 | blau 5); Summe 8: 5 Paare, rot 6: 6 Paare. Nach Blindlauf 2 überarbeitet."
+  "text": "Gekürzt (kein Erklärsatz zur Summe); rot 6: 6 Paare, Summe 8: 5 Paare. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-006": {
-  "text": "Nur die erste Option zeigt das neue Schloss mit richtiger Rechnung; Option D („nicht sagen“) ist falsch, denn man kann beide Anzahlen ausrechnen und vergleichen; die Karte verlangt nirgends gleich viele Rädchen oder Schritte. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
+  "text": "Rollen getauscht: Das Restaurant-Menü (neues Gericht, wohin?) ist jetzt der Test, die Optimierung ist anspruchsvoller als der Vergleich zweier Produkte. Neue Nachspeise 3 · 4 = 12 zusätzliche Menüs, also 36. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-007": {
   "text": "Fehlerzeile 3; Zeile 2 (2 · 4 = 8) ist richtig. Alle Anzahlen malnehmen steht in der Lernkarte."
@@ -24,7 +24,7 @@
   "text": "Eindeutig: 2 · h · 3 = 24 hat nur h = 4. Umkehr durch Probieren möglich; ohne Hilfswort „Faktor“."
  },
  "VT5-009": {
-  "text": "Drei Änderungen gerechnet: 32, 30, 36; nur Nachspeisen führt auf 36. Optionen sind Begründungen ohne wahre Teilurteile (die Gerichtszahlen der Gruppen stehen im Text). Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
+  "text": "Rollen getauscht: Das Zahlenschloss (altes gegen neues, 1 000 gegen 1 296) ist jetzt Sicherung; Text gekürzt auf drei Sätze vor der Frage. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-010": {
   "text": "Zwei Lücken, beide durch Aufzählen der Wege geprüft (24 und 16); „gesperrt“ im Text mit „einer der 3 Wege“ eindeutig."
@@ -48,7 +48,7 @@
   "text": "Aufzählen aller 16 Folgen: 4 mit einmal K, 6 mit zweimal K. Baumdiagramm/Pfad stehen in der Lernkarte der Etappe. Test: systematisches Zählen mit Bedingung, nicht nur Malnehmen. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-017": {
-  "text": "Reihenfolge im Text gesagt, „Ziehungen“ durch „Möglichkeiten“ ersetzt; 3 · 2 = 6. Nach Blindlauf 2 überarbeitet."
+  "text": "Gekürzt: Karten und Reihenfolge in zwei Sätzen; Zeilen in der Tabelle. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-018": {
   "text": "Aufzählen aller 8 Folgen: 4 enden mit Z, 2 haben K an beiden Enden."
@@ -57,7 +57,7 @@
   "text": "Drei falsche Erklärungen mit je eigener falscher Zahl (12, 7, 6); keine ist für sich wahr. Richtig: 8 Pfade."
  },
  "VT5-020": {
-  "text": "Brücke Geschichte und Baum; die falschen Optionen haben die Aststufen (2,2,2), (3,3,2), (2,3,3). Keine Grafik nötig, die Stufen stehen im Text. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
+  "text": "Äste je Knoten statt Gesamtzahl je Stufe: 2 Äste an der Wurzel, an jedem 3, an jedem wieder 2: 2 · 3 · 2 = 12. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-021": {
   "text": "Alle 60 Zahlen aufgezählt, 36 sind ungerade. Bedingung „ungerade“ im Text erklärt. Test: Bedingung an der letzten Stelle, Fehlbild 60 ist die verführerische Zahl. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
@@ -90,7 +90,7 @@
   "text": "15 − 6 = 9; die Gästezahlen allein (2) und die Anstöße der 4 Gäste (6) sind Fehlbilder. „Später … ebenso an“ erklärt die zweite Gruppe."
  },
  "VT5-031": {
-  "text": "Genau eine der vier Aussagen stimmt (Handschläge); die Aussage über Sprecher und Stellvertreter hat dieselbe Zahl 10 und ist deshalb die Falle. Alle vier gerechnet."
+  "text": "Geschärft: Zahlen ohne doppelte Ziffer aus 1, 2, 3, 4: 12 Zahlen, davon 6 gerade; jede Option verbindet Anzahl und Begründung (Reihenfolge, letzte Ziffer zuerst). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-032": {
   "text": "Fehlerzeile 2; Zeile 3 (2 Möglichkeiten) ist nach richtiger Zeile 2 ebenfalls richtig."

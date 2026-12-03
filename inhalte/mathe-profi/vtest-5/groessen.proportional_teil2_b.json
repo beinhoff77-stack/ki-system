@@ -27,7 +27,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Der Graph zeigt den Preis bei Laden A. Der Preis ist proportional zur Menge. Laden B hat einen um 2 € größeren Faktor als Laden A. Wie groß ist der Faktor von Laden A? Wie viel Euro kosten 5 kg bei Laden B?",
+     "text": "Der Graph zeigt den Preis bei Laden A. Der Preis ist proportional zur Menge. Laden B hat einen Faktor, der um 2 € je kg größer ist als bei Laden A. Wie groß ist der Faktor von Laden A? Wie viel Euro kosten 5 kg bei Laden B?",
      "schablone": "Faktor von A: □ € je kg, 5 kg bei B: □ €",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -397,7 +397,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Beim Obsthändler ist der Preis proportional zur Menge: 4 kg kosten 24 €. Morgen ist der Faktor 1 € größer. Wie viel Euro mehr kosten dann 5 kg als heute?"
+     "text": "Beim Obsthändler ist der Preis proportional zur Menge: 4 kg kosten 24 €. Morgen ist der Faktor (€ je kg) um 1 € größer. Wie viel Euro mehr kosten dann 5 kg als heute?"
     },
     "w": "Heute ist der Faktor 24 € : 4 = 6 € je kg, morgen 7 € je kg. 5 kg kosten heute 30 €, morgen 35 €. Der Unterschied ist 5 €.",
     "o": {
@@ -448,7 +448,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein Gefäß wird mit gleichmäßig laufendem Wasser gefüllt. Der Graph zeigt, wie hoch das Wasser nach einer gewissen Zeit steht. Wie sieht das Gefäß aus?",
+     "text": "Ein Radfahrer fährt los. Der Graph zeigt, wie weit er nach einer gewissen Zeit gekommen ist. Wie ist er gefahren?",
      "grafik": {
       "typ": "koordinaten",
       "x": [
@@ -457,34 +457,34 @@
       ],
       "y": [
        0,
-       20
+       2000
       ],
       "schritt_x": 1,
-      "schritt_y": 4,
+      "schritt_y": 400,
       "name_x": "Zeit in min",
-      "name_y": "Höhe in cm",
+      "name_y": "Weg in m",
       "strecken": [
        [
         0,
         0,
         3,
-        12
+        1200
        ],
        [
         3,
-        12,
+        1200,
         9,
-        18
+        1800
        ]
       ]
      }
     },
-    "w": "In den ersten 3 Minuten steigt das Wasser um 12 cm, das sind 4 cm pro Minute. Danach steigt es in 6 Minuten um 6 cm, das ist nur noch 1 cm pro Minute. Der Zulauf ist gleichmäßig. Schnelles Steigen heißt: Das Gefäß ist dort schmal. Langsames Steigen heißt: Es ist dort breiter.",
+    "w": "In den ersten 3 Minuten fährt er 1 200 m, das sind 400 m je Minute. Danach fährt er in 6 Minuten noch 600 m, das ist nur noch 100 m je Minute. Der Graph steigt immer noch, er ist nur flacher. Steiler Graph heißt schnell, flacher Graph heißt langsamer.",
     "a": [
-     "Unten breit und oben schmal, denn wo das Wasser schnell steigt, ist das Gefäß weit.",
-     "Unten schmal und oben breit, denn erst steigt das Wasser schnell, dann langsam.",
-     "Das Wasser steigt oben gar nicht mehr, denn der Graph wird nach 3 Minuten flacher.",
-     "Überall gleich breit, denn der Graph hat keine Lücke."
+     "Erst langsam, dann schnell, denn der Graph liegt am Anfang weiter unten.",
+     "Erst schnell, dann langsamer, denn der Graph steigt zuerst steiler und danach flacher.",
+     "Nach 3 Minuten bleibt er stehen, denn der Graph wird dort flacher.",
+     "Die ganze Zeit gleich schnell, denn der Graph hat keine Lücke."
     ],
     "o": {
      "index": 1
@@ -494,114 +494,106 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Unten breit und oben schmal, denn wo das Wasser schnell steigt, ist das Gefäß weit.",
-     "beschreibung": "steil mit breit verwechselt: Wo das Wasser schnell steigt, ist das Gefäß schmal",
+     "antwort": "Erst langsam, dann schnell, denn der Graph liegt am Anfang weiter unten.",
+     "beschreibung": "steil mit langsam verwechselt: Wo der Graph steil ist, kommt er schnell voran",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Das Wasser steigt oben gar nicht mehr, denn der Graph wird nach 3 Minuten flacher.",
+     "antwort": "Nach 3 Minuten bleibt er stehen, denn der Graph wird dort flacher.",
      "beschreibung": "flacher mit waagrecht verwechselt: Der Graph steigt nach 3 Minuten weiter, nur langsamer",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Überall gleich breit, denn der Graph hat keine Lücke.",
+     "antwort": "Die ganze Zeit gleich schnell, denn der Graph hat keine Lücke.",
      "beschreibung": "auf die Lücken im Graphen geachtet statt auf die Steigung",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "bruecke|aus der Steigung des Graphen die Form des Gefäßes erschließen"
+   "idee": "bruecke|aus der Steigung des Graphen die Fahrt erschließen"
   },
   {
    "kennung": "VT5-107",
    "thema": "groessen.proportional_teil2",
    "lernkarte": "graph",
    "pool": "korrektur",
-   "typ": "fehler",
-   "form": "fehler_detektiv",
+   "typ": "begruenden",
+   "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M5 4 Größen und ihre Einheiten (proportionale Zuordnungen, Dreisatz)",
-   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "abgrenzung": "Die Übungen lesen Werte aus Graphen und Tabellen ab und deuten steile, flache und waagrechte Stücke. Diese Aufgabe: Begründung wählen.",
    "aufgabe": {
     "l": "graph",
     "t": "graph",
     "p": "korrektur",
     "s": 2,
-    "y": "luecken",
+    "y": "auswahl",
     "f": {
-     "text": "Der Graph zeigt, wie hoch das Wasser in einer Wanne steht. Er ist eine gerade Linie. Sie geht von (0 | 0) nach (6 | 24). Zeit in Minuten steht auf der x-Achse, Höhe in cm auf der y-Achse. Ein Kind liest ab, wie hoch das Wasser nach 5 Minuten steht. In welcher Zeile steckt der erste Fehler, und wie hoch steht das Wasser richtig?",
-     "schablone": "Fehler in Zeile □, das Wasser steht □ cm hoch",
-     "hinweis": "Je Feld eine ganze Zahl.",
+     "text": "Der Graph zeigt, wie hoch das Wasser in einer Wanne steht. Ben liest ab: „Nach 5 Minuten steht das Wasser 5 cm hoch.“ Was hat Ben falsch gemacht?",
      "grafik": {
-      "typ": "tabelle",
-      "kopf": [
-       "Zeile",
-       "Das Kind schreibt"
+      "typ": "koordinaten",
+      "x": [
+       0,
+       7
       ],
-      "zeilen": [
+      "y": [
+       0,
+       28
+      ],
+      "schritt_x": 1,
+      "schritt_y": 4,
+      "name_x": "Zeit in min",
+      "name_y": "Höhe in cm",
+      "strecken": [
        [
-        "1",
-        "Gehe bei 5 auf der x-Achse nach oben bis zum Graphen."
-       ],
-       [
-        "2",
-        "Von dort geht man waagrecht zur y-Achse."
-       ],
-       [
-        "3",
-        "Dort liest man 5 cm ab."
-       ],
-       [
-        "4",
-        "Nach 5 Minuten steht das Wasser 5 cm hoch."
+        0,
+        0,
+        6,
+        24
        ]
       ]
      }
     },
-    "w": "Zeile 3 ist falsch: Die 5 steht auf der x-Achse, das ist die Zeit. Auf der y-Achse liest man bei dem Punkt 20 ab. In 6 Minuten steigt das Wasser um 24 cm, das sind 4 cm je Minute. Nach 5 Minuten steht das Wasser 4 · 5 = 20 cm hoch.",
+    "w": "Die Zahl 5 steht auf der Zeit-Achse. Gehe bei 5 senkrecht nach oben bis zum Graphen und dann waagrecht zur Höhen-Achse. Dort liest man 20 cm ab. Ben hat die Zeit als Höhe genommen.",
+    "a": [
+     "Er hat die Zeit als Höhe genommen, denn die Höhe ist 20 cm.",
+     "Er hat zu früh abgelesen, denn nach 5 Minuten ist der Graph schon am Ende bei 24 cm.",
+     "Er hat nichts falsch gemacht, denn bei 5 auf der Achse steht eben 5.",
+     "Er hat die Steigung abgelesen, denn die Höhe wächst 4 cm je Minute, also steht es bei 4 cm."
+    ],
     "o": {
-     "werte": [
-      3,
-      20
-     ]
+     "index": 0
     }
    },
-   "loesung_rechnung": [
-    "3",
-    "24 : 6 · 5"
-   ],
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 2,
-     "rechnung": "2",
-     "beschreibung": "Zeile 2 gewählt, aber der Weg zur y-Achse ist richtig beschrieben",
+     "index": 1,
+     "antwort": "Er hat zu früh abgelesen, denn nach 5 Minuten ist der Graph schon am Ende bei 24 cm.",
+     "beschreibung": "den Endpunkt des Graphen für die Höhe nach 5 Minuten gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 5,
-     "rechnung": "5",
-     "beschreibung": "die 5 von der x-Achse als Höhe genommen",
+     "index": 2,
+     "antwort": "Er hat nichts falsch gemacht, denn bei 5 auf der Achse steht eben 5.",
+     "beschreibung": "Zeit und Höhe gleichgesetzt, weil dieselbe Zahl auf der Achse steht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 24,
-     "rechnung": "24",
-     "beschreibung": "den Endpunkt des Graphen genommen",
+     "index": 3,
+     "antwort": "Er hat die Steigung abgelesen, denn die Höhe wächst 4 cm je Minute, also steht es bei 4 cm.",
+     "beschreibung": "die Steigung (4 cm je Minute) mit der Höhe verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: statt der Höhe die Zeit abgelesen"
+   "idee": "gegenmeinung|Ablesefehler im Graphen erkennen: Zeit und Höhe verwechselt"
   },
   {
    "kennung": "VT5-108",
@@ -695,7 +687,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Gefäß wird gefüllt. Der Graph zeigt die Höhe des Wassers. Was bedeutet das waagrechte Stück von 4 bis 8 Minuten?",
+     "text": "Ein Gefäß wird gefüllt, es hat keinen Abfluss. Der Graph zeigt die Höhe des Wassers. Was bedeutet das waagrechte Stück von 4 bis 8 Minuten?",
      "grafik": {
       "typ": "koordinaten",
       "x": [

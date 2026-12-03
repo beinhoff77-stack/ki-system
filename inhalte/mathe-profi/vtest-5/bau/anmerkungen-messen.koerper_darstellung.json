@@ -15,7 +15,7 @@
   "text": "3n < 20 gibt n ≤ 6 (n = 7 ergibt 21 Kanten); 12 Ecken. „höchstens“ und „weniger als“ im Text eindeutig."
  },
  "VT5-056": {
-  "text": "„Streifen“ = die Seitenflächen nebeneinander im Netz; Oberfläche ausdrücklich ganz; 12 und 132. Nach Blindlauf 2 überarbeitet."
+  "text": "„Gerades Prisma“ genannt; das rechtwinklige Dreieck als halbes Rechteck erschlossen; 12 und 132. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-057": {
   "text": "Fehlerzeile 2 (Umfang 12, nicht 6); Zeile 1 stimmt, Zeilen 3 und 4 folgen. Andere Schachtel als in der Lernkarte (4, 2, 5 statt 5, 3, 4)."
@@ -45,7 +45,7 @@
   "text": "Rolle A/B: welche Seite Umfang, welche Höhe, steht im Text. Keine Zeichnung nötig. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-066": {
-  "text": "3 cm sind auf dem Papier gezeichnet; wirklich 6 cm; Oberfläche 168. Nach Blindlauf 2 überarbeitet."
+  "text": "Geschärft: zwei Quader, gezeichnete Tiefen 3 cm und 2 cm, wirklich 6 cm und 4 cm; Oberflächen 168 und 128, Unterschied 40 (nicht mit der Halbierungsregel allein lösbar). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-067": {
   "text": "Fehlerzeile 2 (halbe Tiefe, nicht halbe Breite); Zeile 3 und 4 stimmen. Schrägbild und gestrichelt stehen in der Lernkarte."
@@ -60,7 +60,7 @@
   "text": "Nur A ist die richtige Berichtigung; B verdoppelt, C kürzt die Höhe, D behauptet, nichts sei falsch."
  },
  "VT5-071": {
-  "text": "Pyramide durch Kugel ersetzt (kein Fachwort mehr nötig); liegender Zylinder. Nach Blindlauf 2 überarbeitet."
+  "text": "Ansichten verknüpft: von vorn 6 mal 4, von oben 6 mal 3, von rechts 3 mal 4; Begründung in jeder Option. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-072": {
   "text": "Fehlerzeile 3; die Dose steht auf ihrem Boden (Text). Draufsicht ist ein Kreis, 8 cm breit; Radius 4 als Fehlbild."
@@ -75,7 +75,7 @@
   "text": "Breite 6, Tiefe 4 aus den beiden Ansichten; 6 · 4 = 24. Beide Ansichten haben dieselbe Höhe 3 cm (Text). Stufe 3 wegen des Lesens der Maße aus zwei Ansichten."
  },
  "VT5-076": {
-  "text": "Pyramide durch Kugel ersetzt; Würfel ausdrücklich als besonderer Quader genannt; Gegenbeispiel liegender Zylinder. Nach Blindlauf 2 überarbeitet."
+  "text": "Ansichten verknüpft: Mia schließt von vorn und rechts auf oben; Gegenbeispiel stehender Zylinder (Kreis von oben). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-077": {
   "text": "Fehlerzeile 3; Zeile 4 stimmt. Prismen sind Quader und Würfel, also 2."
@@ -87,7 +87,7 @@
   "text": "Genau ein Körper widerlegt: der Quader mit 8 Ecken. Der Würfel hat 8 Ecken, bestätigt aber Mias Satz. Kugel hat keine Ecken, Kegel nur eine Spitze."
  },
  "VT5-080": {
-  "text": "Drei Prismen (Würfel, dreieckige Schokopackung, Quader); die Pyramide ist keines, weil nur eine Grundfläche. Fehlbilder 2, 4, 6."
+  "text": "„dreieckige Schokopackung“ ersetzt durch „Körper mit zwei gleichen parallelen Dreiecksflächen und Rechtecken an den Seiten“; drei Prismen. Dateikopf Klasse 8. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "_schluss": "Offene Zweifel (Autor-Blick): Die Etappen schraegbild und ansichten kommen ohne beiliegende Zeichnung aus; alle Maße stehen im Text. Prüfen, ob die Blindleser die Lage der Dose in VT5-071 ohne Skizze eindeutig lesen. Das Thema ist im Lehrplan (M8 7) Klasse 8; die Lernkarten sind aber auf Klasse 5 geschrieben, die Aufgaben folgen ihnen. VT5-072 und VT5-077 benutzen dieselbe Bauart (Fehler-Detektiv mit Zahl und Zeile), jeweils in anderen Etappen. Blindlesung (Punkt 20) steht aus, Paket in `bau/blind/`."
 }

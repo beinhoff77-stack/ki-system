@@ -53,9 +53,11 @@ X[64] = 10 * (2 * 7) - 10 * 7
 X[65] = [30 // 30 * 20, 20 * 30]
 assert 30 * 20 == 20 * 30 and X[65] == [20, 600]
 # schraegbild (q = 1/2)
-tief = next(t for t in range(1, 60) if t / 2 == 3)
-assert (tief + 4) % 2 == 0 and tief == 6
-X[66] = [tief, sum(flaechen(6, tief, 4))]
+tA = next(t for t in range(1, 60) if t / 2 == 3)
+tB = next(t for t in range(1, 60) if t / 2 == 2)
+assert (tA, tB) == (6, 4)
+X[66] = [tA, tB, sum(flaechen(6, tA, 4)) - sum(flaechen(6, tB, 4))]
+assert X[66][2] == 40
 X[67] = [2, 6 // 2]
 X[68] = opt("Nur die Kanten nach hinten, denn")
 X[69] = [4 // 2, 4]
@@ -67,8 +69,10 @@ liegend = [ansicht_zyl("x", d) for d in ("y", "x", "z")]       # von vorn (y), v
 steht = [ansicht_zyl("z", d) for d in ("y", "x", "z")]
 assert liegend == ["Rechteck", "Kreis", "Rechteck"] and steht == ["Rechteck", "Rechteck", "Kreis"]
 koerper = {"Zylinder liegend": liegend, "Zylinder stehend": steht, "Quader": ["Rechteck"] * 3, "Kugel": ["Kreis"] * 3}
-assert [k for k, v in koerper.items() if v == ["Rechteck", "Kreis", "Rechteck"]] == ["Zylinder liegend"]
-X[71] = opt("auf der Seite liegt")
+# Quader mit Breite 6, Tiefe 3, Höhe 4: von vorn (Breite, Höhe), von oben (Breite, Tiefe), von rechts (Tiefe, Höhe)
+b_, t_, h_ = 6, 3, 4
+assert (b_, h_) == (6, 4) and (b_, t_) == (6, 3) and sorted((t_, h_)) == [3, 4]
+X[71] = opt("Rechteck, 3 cm breit und 4 cm hoch")
 X[72] = [3, 8]
 assert ansicht_zyl("z", "z") == "Kreis"
 X[73] = opt("Falsch, denn von oben sieht man nur den Deckel")
@@ -77,14 +81,15 @@ assert quadrate(3, 3, 3) and not quadrate(2, 2, 5)
 X[74] = opt("ein Würfel")
 X[75] = 6 * 4
 # beurteilen
-gegen = {"Zylinder liegend": (liegend[0] == "Rechteck" and liegend[2] == "Rechteck", False), "Würfel": (True, True), "Kugel": (False, False), "Quader": (True, True)}
-assert [k for k, (voraus, quader) in gegen.items() if voraus and not quader] == ["Zylinder liegend"]
-X[76] = opt("Ein liegender Zylinder")
+ansichten_k = {"Zylinder stehend": steht, "Zylinder liegend": liegend, "Würfel": ["Rechteck"] * 3, "Kugel": ["Kreis"] * 3}
+# Mias Satz: vorn und rechts Rechteck, dann auch oben Rechteck. Gegenbeispiel: Voraussetzung erfüllt, Folgerung nicht
+assert [k for k, v in ansichten_k.items() if v[0] == "Rechteck" and v[1] == "Rechteck" and v[2] != "Rechteck"] == ["Zylinder stehend"]
+X[76] = opt("Ein stehender Zylinder")
 prismen = {"Quader": True, "Würfel": True, "Pyramide": False, "Kugel": False}
 X[77] = [3, sum(prismen.values())]
 X[78] = opt("Ja, denn er hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten.")
 ecken8 = {"Quader": 8, "Würfel mit 4 cm": 8, "Kugel": 0, "Kegel": 1}
 assert [k for k, v in ecken8.items() if v == 8 and k != "Würfel mit 4 cm"] == ["Quader"]
 X[79] = opt("Ein Quader, der 2 cm breit")
-sechs = {"Würfel": True, "Kegel": False, "dreieckige Schokopackung": True, "Pyramide": False, "Quader": True, "Kugel": False}
+sechs = {"Würfel": True, "Kegel": False, "Körper mit zwei Dreiecksflächen": True, "Pyramide": False, "Quader": True, "Kugel": False}
 X[80] = sum(sechs.values())

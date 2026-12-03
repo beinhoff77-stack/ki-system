@@ -1,6 +1,6 @@
 {
  "VT5-081": {
-  "text": "Lösung bleibt D (Position unverändert): Beide tun links und rechts dasselbe. Die Option, die Leser B wählte (jede Rechnung gibt dasselbe), ist durch eine klar falsche („hängt nur vom Preis ab“) ersetzt, die richtige nennt die Proportionalität. „ct“ ausgeschrieben. Nach Blindlauf 2 überarbeitet."
+  "text": "Preis je Brötchen als gleich festgelegt; die zwei Wege stehen in einer Tabelle (Schritt, Ina, Tom), Fließtext gekürzt. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-082": {
   "text": "Fehlerzeile 3 (mal 2 statt mal 3); Zeilen 1, 2 stimmen. Zeile 4 folgt aus Zeile 3."
@@ -15,7 +15,7 @@
   "text": "Drucker 90 Seiten in 6 Minuten: 15 und 150. Gleichmäßig im Text."
  },
  "VT5-086": {
-  "text": "Test jetzt schwerer: Passung prüfen und das Ergebnis dazu beurteilen (400 km). Ei 24, Taxi 17 statt 27, Ben nicht verdoppelt. „Grundpreis“ steht nur noch als „5 € Grundpreis“ mit Zahlen und im Taxi-Beispiel. Nach Blindlauf 2 überarbeitet."
+  "text": "Rollen getauscht: Das Auto (Liter und km in beide Richtungen) ist jetzt der Test, mehr Eigenleistung als die Wahl zwischen vorgerechneten Aufgaben. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-087": {
   "text": "Fehlerzeile 3 (3 statt 9 beim Malnehmen); Zeile 2: 6 : 3 = 2."
@@ -24,10 +24,10 @@
   "text": "Mehrbedarf 300 g, nicht die Gesamtmenge 900 g. Frage nennt „mehr als im Rezept“ ausdrücklich."
  },
  "VT5-089": {
-  "text": "Nur die Rechnung mit Faktor 3 passt; die drei anderen sind Plus-, Faktor- und Einheitsfehler."
+  "text": "Rollen getauscht: Die Auswahl „Welche passt zum Dreisatz“ (mit Ergebnissen) ist jetzt Sicherung (Stufe 3). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-090": {
-  "text": "Auto 6 Liter auf 100 km: 15 Liter auf 250 km, 150 km mit 9 Litern; zwei Richtungen."
+  "text": "Unverändert im Inhalt (Hefte, 12 : 4); nur durch den Rollentausch eine andere Kennung. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-091": {
   "text": "Test jetzt: zwei Raten (25, 15) und die Uhrzeit für 210 Liter bei gleichmäßigem Zulauf (11 Uhr, Rückwärtsdenken mit Denkhilfe im Lösungsweg). Nicht mehr dieselbe Rechnung wie 095. Lauf 3: wie Soll (Vorgängerfassung)."
@@ -45,7 +45,7 @@
   "text": "Text erklärt die Achsen (nach rechts Uhrzeit, nach oben °C) und dass der Graph eine gerade Linie ist; Bild mit f.grafik bleibt. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-096": {
-  "text": "A und B mit denselben Zahlen: x vorn gibt 21, x hinten gibt 7. Karte nennt beide Fälle."
+  "text": "Geschärft: Gleichung mit Geschichte (Orangen und Becher, Anna und Ben), x einmal als Orangen, einmal als Becher. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-097": {
   "text": "Fehlerzeile 3 (mal statt geteilt, x steht hinten); Zeile 2 stimmt."

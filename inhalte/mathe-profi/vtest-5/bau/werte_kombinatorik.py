@@ -24,7 +24,7 @@ assert X[5] == [6, 5]
 # zaehlprinzip
 sl_alt = len(list(it.product(range(10), repeat=3))); sl_neu = len(list(it.product(range(6), repeat=4)))
 assert (sl_alt, sl_neu) == (1000, 1296)
-X[6] = opt("Das neue, denn")
+X[6] = opt("Bei den Nachspeisen")
 assert sl_neu > sl_alt and 10 * 3 > 6 * 4
 X[7] = [3, len(list(it.product(range(2), range(4), range(3))))]
 hg = next(h for h in range(1, 50) if 2 * h * 3 == 24)
@@ -32,7 +32,7 @@ X[8] = hg
 g = {"Vorspeisen": (4, 4, 2), "Hauptspeisen": (3, 5, 2), "Nachspeisen": (3, 4, 3)}
 bestes = max(g, key=lambda k: g[k][0] * g[k][1] * g[k][2])
 assert bestes == "Nachspeisen" and g[bestes][0] * g[bestes][1] * g[bestes][2] == 36 and sorted(a * b * c for a, b, c in g.values()) == [30, 32, 36]
-X[9] = opt("Bei den Nachspeisen")
+X[9] = opt("Das neue, denn")
 wege_alle = 3 * 2 * 4
 assert wege_alle == len(list(it.product(range(3), range(2), range(4)))) and len(list(it.product(range(2), range(2), range(4)))) == 16
 X[10] = [24, 16]
@@ -82,10 +82,10 @@ assert comb(4, 2) == 6 and perm(4, 2) == 12
 X[29] = opt("Handschläge 6, Bilder 12")
 X[30] = comb(6, 2) - comb(4, 2)
 # verstehen
-aussagen = {"5 Kinder geben sich alle einmal die Hand": comb(5, 2) == 10, "Aus 5 Kindern werden ein Sprecher": perm(5, 2) == 10,
-            "Aus den Ziffern 1, 2, 3 gibt es 6": len(list(it.product("123", repeat=2))) == 6, "5 Kinder können sich auf 25 Arten": len(list(it.permutations(range(5)))) == 25}
-assert [k for k, v in aussagen.items() if v] == ["5 Kinder geben sich alle einmal die Hand"]
-X[31] = opt("5 Kinder geben sich alle einmal die Hand")
+zahlen = [a * 10 + b for a, b in it.permutations([1, 2, 3, 4], 2)]
+assert len(zahlen) == 12 and len([z for z in zahlen if z % 2 == 0]) == 6 and len([z for z in it.product([1, 2, 3, 4], repeat=2)]) == 16
+assert len([a * 10 + b for a, b in it.product([1, 2, 3, 4], repeat=2) if b % 2 == 0]) == 8
+X[31] = opt("davon sind 6 gerade")
 d3 = list(it.permutations("1234", 3))
 X[32] = [2, len(d3)]
 assert 4 * 4 * 2 == 32 and 4 ** 3 == 64

@@ -3,7 +3,7 @@
   "text": "Auswahl umformuliert, eine Idee je Option (0 Pizzen 0 g). Nach Blindlauf 1 überarbeitet."
  },
  "VT5-037": {
-  "text": "Fehlerzeile 4 (Einsteigen kostet schon 3 €); Zeilen 1–3 stimmen. Das Beispiel gleicht dem Taxi der Lernkarte und widerspricht ihr nicht."
+  "text": "Geklärt: Wer einsteigt, zahlt gleich 3 €, auch bei 0 Stunden Fahrt; Frage nennt Einsteigen und 0 Stunden. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-038": {
   "text": "Nur A stimmt; B behauptet gleichmäßiges Dazukommen reiche, D nur „mehr, mehr“, C erfindet eine Regel. Zahlen 5 € und 6 € geprüft."
@@ -15,7 +15,7 @@
   "text": "„gleichmäßig, immer gleich schnell“ legt das Modell fest. Drei Lücken: 0, 3 Minuten (halbieren, dann mal 3), 1 200 m (dreimal 400 m). Test-nah, aber Stufe 3 nur wegen der drei Schritte."
  },
  "VT5-041": {
-  "text": "Test: halbieren, dann vervielfachen, in beide Richtungen; Plus-Fehler (8, 13) sind Fehlbilder. Aussage „proportional“ steht im Text."
+  "text": "Test jetzt Transferentscheidung: aus zwei Wertepaaren (6 kg 9 €, 10 kg 15 €) 16 kg durch Addieren und 30 € durch Verdoppeln; 24 € und 20 kg. Nicht mehr wie 045. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-042": {
   "text": "Fehlerzeile 1 (12 − 3 statt 12 : 3); Zeilen 2–4 sind mit dem falschen Faktor in sich stimmig. Fehlbild 54 ist die Fortsetzung des Fehlers."
@@ -30,7 +30,7 @@
   "text": "Zug fährt gleichmäßig (steht im Text); 1 Stunde = 60 Minuten ist Alltagswissen. Lücke 1 durch Verdreifachen, Lücke 2 durch Halbieren. Fehlbilder addieren Minuten und km."
  },
  "VT5-046": {
-  "text": "Tabelle liegt bei. Die erste und die dritte Spalte haben 4 und 3,33 für Preis : Menge; für keine Zahl in der Mitte wird die Tabelle proportional (alle Zahlen 0 bis 199 geprüft). Preis : Menge steht in der Lernkarte der Etappe."
+  "text": "Geschärft: Tabelle 2, 6, 8, 12 kg mit 6, ?, 24, 36 €; Faktor 3 in den drei bekannten Spalten, also 18 €. Die Mitte der Preise (15 €) ist ein Fehlbild. 046 bleibt Test der Etappe begriff (pruefen), 036 bis 040 bleiben als Vorrat. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-047": {
   "text": "Fehlerzeilen als Tabelle (Urteil 1368). Die frühere Wertetabelle steht jetzt im Einleitungssatz, weil f.grafik nur eine Tabelle trägt."

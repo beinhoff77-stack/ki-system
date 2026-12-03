@@ -8,7 +8,7 @@ Branch `schreiber-vtest-5-k5` (Basis `origin/schreiber-vtest-3`). Nichts eingesp
 |---|---|---|---|---|
 | stochastik.kombinatorik.json | VT5-001..035 | 53 | 5 / 5 | 35 (7/14/14) |
 | groessen.proportional_teil2.json | VT5-036..050 | 304 | 5 / 6 (Realschule-Einheit, Gymnasium über dieselbe Themendatei groessen.proportional) | 15 (3/6/6) |
-| messen.koerper_darstellung.json | VT5-051..080 | 28 | **8** / 5 (Tests deshalb anspruchsvoller, Sprache einfach) | 30 (6/12/12) |
+| messen.koerper_darstellung.json | VT5-051..080 | 28 | **8** (Dateikopf `klasse` 8) / 5 (Tests deshalb anspruchsvoller, Sprache einfach) | 30 (6/12/12) |
 | groessen.proportional.json | VT5-081..100 | 67 | 5 / 6 | 20 (4/8/8) |
 | groessen.proportional_teil2_b.json | VT5-101..110 | 304 | 5 / 6 | 10 (2/4/4) |
 | messen.koerper_berechnung.json | VT5-111..135 | 52 | 5 / 6 | 25 (5/10/10) |
@@ -41,6 +41,13 @@ Branch `schreiber-vtest-5-k5` (Basis `origin/schreiber-vtest-3`). Nichts eingesp
    - V15 (Ähnlichkeit): 026 und 121 mussten im Wortlaut geändert werden (Zimmer jetzt 6·4·3 m, Eimer zu 20 m², 79 m² und 4 Eimer).
    - Zweig vtest-4 (e3d8efec) in diesen Zweig gemergt; Konflikte in `vtest-1/auswahl.json` (Runden 4 und 5 beide behalten) und `tools/vtest_pruefen.py` (`zeilen_text` von vtest-4, `lz_zusatz` von vtest-5 beide drin). Runden 1a, 1b, 2, 3, 4, 5 grün.
 
+6. Lauf 4 (33 geänderte Aufgaben, Blindleser des Koordinators): alle 33 wie Soll. Danach Gegenprüfung (Nachricht 1372) mit Nachbesserung, Pakete `bau/blind/paket-*-5.md` (33 Aufgaben mit geänderter Sicht), Lauf 5 steht aus:
+   - Rollen getauscht (der Test ist jetzt die anspruchsvollere Aufgabe; Kennungen folgen der Pool-Reihenfolge): 006/009 (kombinatorik, Menü-Optimierung ist Test), 086/089 (Auto ist Test, "welche passt zum Dreisatz" ist Sicherung), 116/119 (Rückschluss von der Oberfläche 150 ist Test), 131/134/135 (Lena-Gegenbeispiel ist Test).
+   - Geschärft: 031 (zweistellige Zahlen ohne doppelte Ziffer: Anzahl und gerade), 041 (Transfer: 16 kg aus 6 kg und 10 kg, 30 € verdoppeln), 046 (Tabelle 2, 6, 8, 12 mit Fehlbild "Mitte der Preise"), 066 (zwei Quader, zwei Tiefen, zwei Oberflächen), 071 und 076 (Ansichten verknüpft, Begründung in jeder Option), 096 (Gleichung mit Geschichte), 081 (Preis je Stück gleich, zwei Wege als Tabelle).
+   - Gekürzt: 001, 005, 006/009, 017, 131. 020: Äste je Knoten. 037: "einsteigen und 0 Stunden fahren" geklärt. 056: "gerades Prisma", Dreieck als halbes Rechteck. 080: Dreiecksprisma ohne "Schokopackung". 115: Begründung über Rechtecke und rechte Winkel. 126: dieselben acht Würfel werden umgebaut. 101/105: Faktor in € je kg. 106: Radfahrer statt Gefäß (weg vom Kartenbeispiel). 109: "Gefäß hat keinen Abfluss".
+   - 107: Graph wird wirklich gezeigt (`f.grafik`). Weil `f.grafik` nur ein Bild trägt, gibt es keine Fehlerzeilen-Tabelle mehr; Ben liest "5 cm" ab (Zeit als Höhe), Auswahl-Aufgabe mit Typ begruenden.
+   - koerper_darstellung: Dateikopf `klasse` = 8 (bauen.py).
+
 Auswertungen: `bau/blind/antworten-*.json` und `auswertung-*.txt`. Die Optionsplätze der unveränderten Aufgaben sind in `bau/plaetze-blindlauf-1.json` eingefroren (Antworten der Leser gelten weiter).
 
 ## Werkzeuge (letzter Lauf)
@@ -57,9 +64,9 @@ bauen.py (feste Prüfungen) ok, gegenrechnung.py 135 Aufgaben 0 Abweichungen, `t
 
 ## md5 (Stand dieser Abgabe)
 
-- groessen.proportional.json `e01d423564bdaa0ba8a2a1764d186ed0`
-- groessen.proportional_teil2.json `fe52751a3815ba3d0dc6cc24e472fdfd`
-- groessen.proportional_teil2_b.json `f4f1e3a9697c3943df92c3d0a42e40ac`
-- messen.koerper_berechnung.json `162e6ed9ce213852e4d3deb7dcece3bf`
-- messen.koerper_darstellung.json `7eab51766b7755213f22f2bb66006481`
-- stochastik.kombinatorik.json `57ad4899968f1e5aaf15056495677ce3`
+- groessen.proportional.json `9662307c0febfb691702619e648937e7`
+- groessen.proportional_teil2.json `d8cbfab8c1890735f7564db28d1935d8`
+- groessen.proportional_teil2_b.json `b20af8baecc5b300288751158cfff723`
+- messen.koerper_berechnung.json `4a5fb7a7f97b541ae8dc41deff65e27f`
+- messen.koerper_darstellung.json `1ba455ef21a0bd451d52cfaf2478ec44`
+- stochastik.kombinatorik.json `264917a185e3bb3d8e6272dc4ba39271`

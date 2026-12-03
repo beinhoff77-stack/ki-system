@@ -12,10 +12,10 @@
   "text": "Tabelle Kantenlängen: 4 Kanten mit 3 cm 12 cm, alle 44 cm. Entspricht dem Schritt der Karte mit anderen Zahlen."
  },
  "VT5-115": {
-  "text": "Würfel ist Quader: Karte nennt Würfel als Quader mit lauter gleich langen Kanten."
+  "text": "Begründung über Rechtecke und rechte Winkel (Quadrat als Rechteck); Zählen von Flächen, Kanten und Ecken genügt nicht (schiefer Körper). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-116": {
-  "text": "Test jetzt Quader (3 mal 3 mal 11) 150 cm² und Unterschied zu Würfel Kante 6 (66). Nicht mehr dieselbe Rechnung wie 120."
+  "text": "Rollen getauscht: Rückschluss von der Oberfläche 150 auf die Würfelkante 5 und Oberfläche des Quaders 5·5·2 = 90 ist jetzt der Test. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-117": {
   "text": "Fehlerzeile 3 (Würfel-Formel beim Quader); Zeile 2 stimmt für den Würfel."
@@ -24,10 +24,10 @@
   "text": "Nur die Rechnung mit drei Flächenpaaren, je zweimal; Option B ist der Rauminhalt, C hat jede Fläche nur einmal."
  },
  "VT5-119": {
-  "text": "Tabelle der Flächenpaare, 8·5·3: 48 und 158. Wie in der Karte, andere Zahlen."
+  "text": "Rollen getauscht: Quader 3·3·11 gegen Würfel Kante 6 (150 und 66) ist jetzt Sicherung (Stufe 3). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-120": {
-  "text": "Text: „Probiere Kantenlängen aus“ (Rückwärtsrechnen vorbereitet). Nach Blindlauf 2 überarbeitet."
+  "text": "Unverändert im Inhalt (Tabelle der Flächenpaare); nur andere Kennung durch Rollentausch. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-121": {
   "text": "Test: Kinderzimmer 6 · 4 · 3 m, 79 m² angestrichen (84 − 5), Eimer zu 20 m²: 4. Wortlaut und Zahlen geändert (V15 Ähnlichkeit zu rollend-14)."
@@ -45,7 +45,7 @@
   "text": "Text: vier Wände ausdrücklich; Hinweis „Rechne zuerst die Fläche des Bodens aus“. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-126": {
-  "text": "Test jetzt acht Würfel: großer Würfel 2·2·2 (24) gegen flaches Rechteck 2 mal 4 (28), B ist um 4 größer. Nicht mehr dieselbe Rechnung wie 129 (Reihe)."
+  "text": "Text: dieselben acht Würfel werden umgebaut; flacher Quader aus 2 mal 4 Würfeln. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-127": {
   "text": "Fehlerzeile 4 (Berührfläche nur einmal); Zeile 3: 3 · 3 = 9."
@@ -60,7 +60,7 @@
   "text": "Je eine Fläche von jedem Würfel fällt weg; die drei anderen sind erfundene Regeln."
  },
  "VT5-131": {
-  "text": "Test jetzt Länge aller Kanten und Oberfläche bei dreifacher Kante: 3-mal und 9-mal. Nach Blindlauf 2 überarbeitet."
+  "text": "Rollen getauscht: Lena prüft die Behauptung am Gegenbeispiel (40, 56, 66) und ist jetzt der Test; Text gekürzt. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-132": {
   "text": "Fehlerzeile 2 (doppelte Kante, nur verdoppelt); Zeile 3 folgt daraus."
@@ -69,10 +69,10 @@
   "text": "2 · 3 · 4 = 24 ist hier die falsche Formel, richtig 52. Option C (nur die Einheit) ist eine echte Verwechslung."
  },
  "VT5-134": {
-  "text": "Frage 2 klar: Oberfläche des großen Würfels ist wievielmal so groß wie die des kleinen (4). Nach Blindlauf 2 überarbeitet."
+  "text": "Rollen getauscht: Die dreifache Kante (Länge 3-mal, Oberfläche 9-mal) ist jetzt Sicherung (Stufe 3). Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "VT5-135": {
-  "text": "Gegenbeispiel: gleiche Kantenlänge 40 cm, aber Oberfläche 56 und 66. Heftige Stufe 3 wegen drei Rechnungen."
+  "text": "Unverändert im Inhalt (Kante halbiert, 54 und 4); nur andere Kennung. Nachbesserung nach Gegenprüfung (Nachricht 1372)."
  },
  "_schluss": "Offene Zweifel (Autor-Blick): VT5-126 (Würfel zu Reihe und Quadrat) hat keine Zeichnung, das 2-mal-2-Quadrat ist nur beschrieben; die Blindlesung muss zeigen, ob 4 Klebestellen ohne Bild erkannt werden. Das Thema steht am Gymnasium in Klasse 5, die Tests sind darauf zugeschnitten. Volumen kommt nicht vor (Klasse 6). Blindlesung steht aus."
 }

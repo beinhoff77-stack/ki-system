@@ -16,12 +16,13 @@ alt, neu = Fr(24, 4), Fr(24, 4) + 1
 assert neu * 5 - alt * 5 == 5
 X[105] = neu * 5 - alt * 5
 # graph
-st1 = [(0, 0, 3, 12), (3, 12, 9, 18)]
-assert [Fr(b[3] - b[1], b[2] - b[0]) for b in st1] == [4, 1]      # erst steil (schmal), dann flach (breit)
-X[106] = opt("Unten schmal")
+st1 = [(0, 0, 3, 1200), (3, 1200, 9, 1800)]
+assert [Fr(b[3] - b[1], b[2] - b[0]) for b in st1] == [400, 100]      # erst steil (schnell), dann flacher (langsamer), nie waagrecht
+X[106] = opt("Erst schnell, dann langsamer")
 y5 = Fr(24, 6) * 5
 assert y5 == 20
-X[107] = [3, y5]
+X[107] = opt("Er hat die Zeit als Höhe")
+assert Fr(24, 6) == 4 and y5 != 5 and 24 != y5
 assert [t for t in range(0, 7) if Fr(30, 6) * t == 20] == [4]
 X[108] = 4
 assert [st for st in [(0, 0, 4, 12), (4, 12, 8, 12), (8, 12, 10, 18)] if st[1] == st[3]] == [(4, 12, 8, 12)]

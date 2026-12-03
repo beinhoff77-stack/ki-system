@@ -50,18 +50,18 @@ tab(B.luecken("quader", "sicherung", 2, "darstellung", None,
     ["Länge einer Kante", "6 cm", "3 cm", "2 cm"], [["Zahl solcher Kanten", "4", "4", "4"], ["zusammen", "24 cm", "?", "?"]])
 B.auswahl("quader", "sicherung", 3, "begruenden", None,
           "Mia sagt: „Ein Würfel ist auch ein Quader.“ Stimmt das?",
-          ["Ja, denn ein Würfel hat 6 Flächen, 12 Kanten und 8 Ecken wie jeder Quader.",
-           "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader nur Rechtecke.",
-           "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten.",
-           "Ja, denn jeder Körper mit genau 6 Flächen ist ein Quader."],
+          ["Ja, denn alle sechs Flächen sind Rechtecke (auch Quadrate) und stoßen im rechten Winkel zusammen.",
+           "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader dagegen nur Rechtecke.",
+           "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten und 6 Ecken.",
+           "Ja, denn jeder Körper mit 6 Flächen, 12 Kanten und 8 Ecken ist ein Quader, mehr braucht man nicht."],
           0,
           {1: "nicht beachtet, dass ein Quadrat auch ein Rechteck ist und ein Quader auch Quadrate haben darf",
            2: "Kanten und Ecken verwechselt: Auch ein Quader hat 12 Kanten und 8 Ecken",
-           3: "geglaubt, es zähle nur die Zahl der Flächen"},
-          "Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken, je 4 Kanten sind gleich lang. Das trifft auch auf den Würfel zu. Der Würfel ist ein Quader, bei dem alle Kanten gleich lang sind.")["idee"] = "begruenden|ist der Würfel ein Quader"
+           3: "nur Zahlen gezählt: Ein schiefer Körper kann auch 6 Flächen, 12 Kanten und 8 Ecken haben, ohne dass die Flächen Rechtecke sind"},
+          "Ein Quader hat 6 Flächen, die alle Rechtecke sind und im rechten Winkel zusammenstoßen. Beim Würfel sind alle 6 Flächen Quadrate, und ein Quadrat ist ein Rechteck mit gleich langen Seiten. Die Winkel sind rechte Winkel. Also ist der Würfel ein Quader. Nur die Zahlen der Flächen, Kanten und Ecken genügen nicht: Ein schiefer Körper kann dieselben Zahlen haben.")["idee"] = "begruenden|ist der Würfel ein Quader: Rechtecke und rechte Winkel"
 
 # ---------------- oberflaeche (VT5-116 bis 120) ----------------
-B.luecken("oberflaeche", "test", 3, "transfer", None,
+B.luecken("oberflaeche", "sicherung", 3, "transfer", None,
           "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Ein Würfel hat die Kantenlänge 6 cm. Wie groß ist die Oberfläche des Quaders? Um wie viele cm² ist die Oberfläche des Würfels größer?",
           "Oberfläche des Quaders: □ cm², Unterschied: □ cm²", [150, 66], ["2 · (3 · 3 + 3 · 11 + 3 · 11)", "6 · 6 · 6 − 150"],
           [(1, 141, "3 · 3 + 4 · 3 · 11", "den Deckel vergessen"),
@@ -96,13 +96,14 @@ tab(B.luecken("oberflaeche", "sicherung", 2, "darstellung", None,
                (2, 128, "80 + 48", "die Flächen links und rechts vergessen")],
               "Vorne und hinten: 2 · 8 · 3 = 48 cm². Links und rechts: 2 · 5 · 3 = 30 cm². Oben und unten sind 80 cm². Zusammen: 80 + 48 + 30 = 158 cm²."), "darstellung|Tabelle der drei Flächenpaare ergänzen",
     ["Flächenpaar", "Anzahl", "Rechnung", "cm²"], [["oben und unten", "2", "8 · 5", "80"], ["vorne und hinten", "2", "8 · 3", "?"], ["links und rechts", "2", "5 · 3", "?"]])
-B.zahl("oberflaeche", "sicherung", 3, "rueckwaerts", "umkehren",
-       "Ein Würfel hat einen Oberflächeninhalt von 150 cm². Probiere Kantenlängen aus. Wie lang ist eine Kante in cm?",
-       5, "150 : (6 · 5)",
-       [(25, "150 : 6", "nur durch 6 geteilt und die Fläche eines Quadrats genannt"),
-        (75, "150 : 2", "halbiert statt durch 6 geteilt"),
-        (144, "150 − 6", "6 abgezogen")],
-       "Denkhilfe: Beim Rückwärtsrechnen fragt man: Welche Zahl gibt dieses Ergebnis? Man darf Kantenlängen ausprobieren. Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang. Probe: 6 · 5 · 5 = 150.")["idee"] = "umkehr|von der Oberfläche auf die Kante schließen"
+B.zahl("oberflaeche", "test", 3, "rueckwaerts", "umkehren",
+       "Ein Würfel hat eine Oberfläche von 150 cm². Ein Quader hat als Boden ein Quadrat, das genauso groß ist wie eine Fläche des Würfels. Der Quader ist 2 cm hoch. Wie groß ist die Oberfläche des Quaders?",
+       90, "2 · (5 · 5 + 5 · 2 + 5 · 2)",
+       [(50, "2 · 5 · 5", "nur Boden und Deckel gerechnet"),
+        (70, "2 · 5 · 5 + 2 · 5 · 2", "nur zwei der vier Seitenflächen gezählt"),
+        (150, "6 · 5 · 5", "die Oberfläche des Würfels genannt"),
+        (25, "150 : 6", "die Fläche eines Quadrats genannt")],
+       "Denkhilfe: Erst rückwärts auf die Würfelkante schließen, dann mit dem Quader weiterrechnen. Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm. Der Quader ist 5 cm lang, 5 cm breit und 2 cm hoch. Boden und Deckel: 2 · 5 · 5 = 50 cm². Die vier Seiten: 4 · 5 · 2 = 40 cm². Oberfläche: 50 + 40 = 90 cm².")["idee"] = "umkehr|von der Oberfläche auf die Würfelkante schließen, dann einen Quader berechnen"
 
 # ---------------- sachaufgaben (VT5-121 bis 125) ----------------
 B.luecken("sachaufgaben", "test", 3, "transfer", None,
@@ -150,7 +151,7 @@ B.zahl("sachaufgaben", "sicherung", 3, "rueckwaerts", "umkehren",
 
 # ---------------- zusammengesetzt (VT5-126 bis 130) ----------------
 B.zahl("zusammengesetzt", "test", 3, "transfer", None,
-       "Aus acht gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist ein großer Würfel aus 2 mal 2 mal 2 Würfeln. Körper B liegt flach auf dem Tisch und ist ein Rechteck aus 2 mal 4 Würfeln. Um wie viele cm² ist die Oberfläche von B größer als die von A?",
+       "Acht gleiche Würfel mit der Kantenlänge 1 cm werden zuerst zu einem großen Würfel (2 mal 2 mal 2) geklebt. Dieselben acht Würfel werden dann umgebaut zu einem flachen Quader aus 2 mal 4 Würfeln, der auf dem Tisch liegt. Um wie viele cm² ist die Oberfläche des flachen Quaders größer als die des großen Würfels?",
        4, "(8 · 6 − 10 · 2) − (8 · 6 − 12 · 2)",
        [(0, "(8 · 6 − 10 · 2) − (8 · 6 − 10 · 2)", "für beide Körper 10 Klebestellen gezählt"),
         (8, "(8 · 6 − 8 · 2) − (8 · 6 − 12 · 2)", "beim Rechteck nur 8 Klebestellen gezählt"),
@@ -193,7 +194,7 @@ B.auswahl("zusammengesetzt", "sicherung", 3, "begruenden", None,
           "Jeder der beiden Würfel hat an der Klebestelle eine Fläche, die nun innen liegt. Beide Flächen sind gleich groß und gehören nicht mehr zur Oberfläche. Darum zieht man die Berührfläche zweimal ab.")["idee"] = "begruenden|warum die Berührfläche zweimal abgezogen wird"
 
 # ---------------- verstehen (VT5-131 bis 135) ----------------
-B.auswahl("verstehen", "test", 3, "begruenden", None,
+B.auswahl("verstehen", "sicherung", 3, "begruenden", None,
           "Mia macht bei einem Würfel jede Kante dreimal so lang. Was passiert mit der Länge aller Kanten zusammen und mit der Oberfläche?",
           ["Die Länge aller Kanten wird dreimal so groß, die Oberfläche neunmal so groß, denn Kanten sind Längen und Flächen sind Länge mal Breite.",
            "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
@@ -231,8 +232,8 @@ B.luecken("verstehen", "sicherung", 2, "parameter", None,
            (2, 2, "6 : 3", "nur die Kanten verglichen"),
            (2, 8, "2 · 2 · 2", "achtmal gerechnet, mit dem Rauminhalt verwechselt")],
           "Großer Würfel: O = 6 · 6 · 6 = 216 cm². Kleiner Würfel mit Kante 3 cm: O = 6 · 3 · 3 = 54 cm². 216 : 54 = 4. Die Oberfläche des großen Würfels ist viermal so groß.")["idee"] = "parameter|Kante halbieren: die Oberfläche wird viertel so groß"
-B.luecken("verstehen", "sicherung", 3, "transfer", "anwenden",
-          "Lena sagt: „Wenn bei zwei Quadern alle Kanten zusammen gleich lang sind, haben sie auch dieselbe Oberfläche.“ Prüfe das mit zwei Quadern. Quader A ist 6 cm lang, 2 cm breit und 2 cm hoch. Quader B ist 4 cm lang, 3 cm breit und 3 cm hoch. Wie lang sind alle Kanten von A zusammen? Wie groß ist die Oberfläche von A? Und die von B?",
+B.luecken("verstehen", "test", 3, "transfer", "anwenden",
+          "Lena sagt: „Sind bei zwei Quadern alle Kanten zusammen gleich lang, haben sie dieselbe Oberfläche.“ Quader A ist 6 cm lang, 2 cm breit, 2 cm hoch. Quader B ist 4 cm lang, 3 cm breit, 3 cm hoch. Wie lang sind alle Kanten von A zusammen? Wie groß ist die Oberfläche von A? Und die von B?",
           "Kanten von A: □ cm, O von A: □ cm², O von B: □ cm²", [40, 56, 66], ["4 · (6 + 2 + 2)", "2 · (6 · 2 + 6 · 2 + 2 · 2)", "2 · (4 · 3 + 4 · 3 + 3 · 3)"],
           [(1, 10, "6 + 2 + 2", "nur eine Kante jeder Sorte addiert"),
            (2, 24, "6 · 2 · 2", "alle Kanten miteinander malgenommen"),

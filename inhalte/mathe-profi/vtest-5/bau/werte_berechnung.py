@@ -32,18 +32,20 @@ assert kanten(5, 5, 5) - kanten(4, 4, 4) == 12
 X[113] = kanten(5, 5, 5) - kanten(4, 4, 4)
 X[114] = [4 * 3, kanten(6, 3, 2)]
 assert X[114][1] == 44
-X[115] = opt("Ja, denn ein Würfel hat 6 Flächen")
+X[115] = opt("Ja, denn alle sechs Flächen sind Rechtecke")
 # oberflaeche
 assert O(3, 3, 11) == 150 and O(6, 6, 6) == 216
-X[116] = [O(3, 3, 11), O(6, 6, 6) - O(3, 3, 11)]
+X[119] = [O(3, 3, 11), O(6, 6, 6) - O(3, 3, 11)]
 assert O(6, 4, 3) == 108 and 6 * 6 * 4 == 144
 X[117] = [3, O(6, 4, 3)]
 assert O(5, 3, 2) == 62 and 2 * 5 * 3 + 2 * 5 * 2 + 2 * 3 * 2 == 62 and 5 * 3 * 2 != 62 and 5 * 3 + 5 * 2 + 3 * 2 != 62 and 6 * 5 * 5 != 62
 X[118] = opt("2 · 5 · 3 + 2 · 5 · 2")
 assert O(8, 5, 3) == 158 and 2 * 8 * 3 == 48
-X[119] = [2 * 8 * 3, O(8, 5, 3)]
+X[120] = [2 * 8 * 3, O(8, 5, 3)]
 assert [a for a in range(1, 50) if O(a, a, a) == 150] == [5]
-X[120] = [a for a in range(1, 50) if O(a, a, a) == 150][0]
+ka = [a for a in range(1, 50) if O(a, a, a) == 150][0]
+assert O(ka, ka, 2) == 90 and 2 * 25 + 4 * 10 == 90
+X[116] = O(ka, ka, 2)
 # sachaufgaben
 zimmer = 2 * 6 * 3 + 2 * 4 * 3 + 6 * 4 - (2 + 3)
 assert zimmer == 79
@@ -79,12 +81,12 @@ X[130] = opt("je eine Fläche von jedem")
 # verstehen
 assert O(1, 1, 1) == 6 and O(3, 3, 3) == 54 and Fr(54, 6) == 9 and O(3, 3, 3) != 3 * O(1, 1, 1)
 assert kanten(3, 3, 3) == 3 * kanten(1, 1, 1) and O(3, 3, 3) == 9 * O(1, 1, 1)
-X[131] = opt("Die Länge aller Kanten wird dreimal so groß")
+X[134] = opt("Die Länge aller Kanten wird dreimal so groß")
 assert O(6, 6, 6) == 216 and Fr(O(6, 6, 6), O(3, 3, 3)) == 4
 X[132] = [2, O(6, 6, 6)]
 assert O(2, 3, 4) == 52 and 2 * 3 * 4 == 24
 X[133] = opt("Es sind 52 cm²")
 assert O(3, 3, 3) == 54 and Fr(O(6, 6, 6), O(3, 3, 3)) == 4
-X[134] = [O(3, 3, 3), Fr(O(6, 6, 6), O(3, 3, 3))]
+X[135] = [O(3, 3, 3), Fr(O(6, 6, 6), O(3, 3, 3))]
 assert kanten(6, 2, 2) == kanten(4, 3, 3) == 40 and O(6, 2, 2) == 56 and O(4, 3, 3) == 66
-X[135] = [kanten(6, 2, 2), O(6, 2, 2), O(4, 3, 3)]
+X[131] = [kanten(6, 2, 2), O(6, 2, 2), O(4, 3, 3)]

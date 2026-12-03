@@ -22,20 +22,20 @@ def graf(e, idee, g):
 
 
 # ---------------- dreisatz (VT5-081 bis 085) ----------------
-B.auswahl("dreisatz", "test", 3, "begruenden", "zwei_wege",
-          "6 Brötchen kosten 300 Cent. Ina und Tom rechnen aus, was 15 Brötchen kosten.\n" +
-          "Ina: 300 : 6 = 50 Cent für 1 Brötchen. 50 · 15 = 750 Cent.\n" +
-          "Tom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 Cent. 15 sind 5 · 3, also 150 · 5 = 750 Cent.\n" +
-          "Beide kommen auf 750 Cent. Warum ist das kein Zufall?",
-          ["Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn bei proportionalen Größen bleibt das dann immer richtig.",
-           "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
-           "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
-           "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer."],
-          0,
-          {1: "Toms Weg falsch gelesen: Er geht über 3 Brötchen, nicht über 1 Brötchen",
-           2: "geglaubt, nur der Preis zähle; die Zahl der Brötchen wird aber auch geteilt und mit demselben Faktor malgenommen",
-           3: "kleinere Zahlen für richtiger gehalten; Ina hat aber auch richtig gerechnet"},
-          "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht.")["idee"] = "zwei_wege|zwei Wege zum selben Ergebnis erklären"
+tab(B.auswahl("dreisatz", "test", 3, "begruenden", "zwei_wege",
+              "Jedes Brötchen kostet gleich viel: 6 Brötchen kosten 300 Cent. Ina und Tom rechnen auf verschiedenen Wegen den Preis von 15 Brötchen aus und kommen beide auf 750 Cent. Warum ist das kein Zufall?",
+              ["Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn bei proportionalen Größen bleibt das dann immer richtig.",
+               "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
+               "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
+               "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer."],
+              0,
+              {1: "Toms Weg falsch gelesen: Er geht über 3 Brötchen, nicht über 1 Brötchen",
+               2: "geglaubt, nur der Preis zähle; die Zahl der Brötchen wird aber auch geteilt und mit demselben Faktor malgenommen",
+               3: "kleinere Zahlen für richtiger gehalten; Ina hat aber auch richtig gerechnet"},
+              "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht."),
+    "zwei_wege|zwei Wege zum selben Ergebnis erklären",
+    ["Schritt", "Ina", "Tom"],
+    [["1", "300 : 6 = 50 Cent für 1 Brötchen", "300 : 2 = 150 Cent für 3 Brötchen"], ["2", "50 · 15 = 750 Cent", "150 · 5 = 750 Cent"]])
 B.luecken("dreisatz", "korrektur", 2, "fehler", "fehler_detektiv",
           "6 Eintrittskarten kosten 24 €. Ein Kind rechnet den Preis für 9 Karten über 3 Karten.\n" +
           "Zeile 1: 3 Karten sind die Hälfte, also 24 € : 2 = 12 €.\nZeile 2: 9 Karten sind dreimal 3 Karten.\nZeile 3: Also kosten 9 Karten 12 € · 2 = 24 €.\nZeile 4: 9 Karten kosten 24 €.\n" + ZF + "wie viel Euro kosten 9 Karten richtig?",
@@ -68,7 +68,7 @@ B.luecken("dreisatz", "sicherung", 3, "transfer", "anwenden",
           "In 1 Minute druckt er 90 : 6 = 15 Seiten. In 10 Minuten druckt er 15 · 10 = 150 Seiten. Probe: In 6 Minuten sind es 6 · 15 = 90 Seiten.")["idee"] = "transfer|Drucker mit gleichbleibendem Tempo: auf 1 Minute und dann auf 10 Minuten"
 
 # ---------------- sach (VT5-086 bis 090) ----------------
-B.auswahl("sach", "test", 3, "begruenden", "verfahren_waehlen",
+B.auswahl("sach", "sicherung", 3, "begruenden", "verfahren_waehlen",
           "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?",
           ["Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
            "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
@@ -105,7 +105,7 @@ B.auswahl("sach", "sicherung", 2, "transfer", None,
            2: "plus gerechnet: 8 Hefte mehr, also 8 € mehr",
            3: "nur auf 1 Heft geschlossen und dann nicht weitergerechnet"},
           "12 Hefte sind dreimal so viele wie 4 Hefte: 12 : 4 = 3. Auf beiden Seiten dasselbe: Auch der Preis wird mit 3 malgenommen. 18 € · 3 = 54 €.")["idee"] = "rechenweg|die passende Rechnung für 12 Hefte wählen"
-B.luecken("sach", "sicherung", 3, "transfer", "anwenden",
+B.luecken("sach", "test", 3, "transfer", "anwenden",
           "Ein Auto verbraucht 6 Liter Benzin auf 100 km. Es fährt immer gleich. Wie viele Liter braucht es auf 250 km? Und wie weit kommt es mit 9 Litern?",
           "Auf 250 km: □ Liter, mit 9 Litern: □ km", [15, 150], ["6 : 100 · 250", "9 : 6 · 100"],
           [(1, 1500, "6 · 250", "die Liter mit den km malgenommen"),
@@ -165,16 +165,16 @@ graf(B.luecken("aenderung", "sicherung", 3, "darstellung", None,
 
 # ---------------- verhaeltnis (VT5-096 bis 100) ----------------
 B.auswahl("verhaeltnis", "test", 3, "begruenden", "verfahren_waehlen",
-          "Aufgabe A: 12 : 4 = x : 7. Aufgabe B: 12 : 4 = 21 : x. In beiden steht x für die gesuchte Zahl. Was stimmt?",
-          ["In A ist x = 21 und in B ist x = 7, denn in A wird mit dem Faktor 3 malgenommen und in B durch 3 geteilt.",
-           "In beiden ist x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
-           "In beiden ist x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
-           "In A ist x = 7 und in B ist x = 21, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen."],
+          "4 Becher Saft brauchen 12 Orangen. Anna fragt nach den Orangen für 7 Becher: 12 : 4 = x : 7. Ben fragt nach den Bechern für 21 Orangen: 12 : 4 = 21 : x. Was stimmt?",
+          ["Bei Anna ist x = 21 Orangen, bei Ben ist x = 7 Becher, denn bei Anna wird mit 3 malgenommen, bei Ben durch 3 geteilt.",
+           "Beide haben x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
+           "Beide haben x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
+           "Bei Anna ist x = 7 Orangen, bei Ben ist x = 21 Becher, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen."],
           0,
           {1: "immer mit dem Faktor malgenommen, auch wenn x hinten steht",
            2: "immer durch den Faktor geteilt, auch wenn x vorn steht",
            3: "mal und geteilt vertauscht: x vorn heißt malnehmen, x hinten heißt teilen"},
-          "Der Faktor ist 12 : 4 = 3. In A steht x vorn: x : 7 = 3, also x = 3 · 7 = 21. In B steht x hinten: 21 : x = 3, also x = 21 : 3 = 7. Probe: 21 : 7 = 3 und 21 : 7 = 3.")["idee"] = "gleichung_lesen|dieselben Zahlen, x an zwei verschiedenen Plätzen"
+          "Der Faktor ist 12 : 4 = 3. Bei Anna steht x vorn: x : 7 = 3, also x = 3 · 7 = 21 Orangen. Bei Ben steht x hinten: 21 : x = 3, also x = 21 : 3 = 7 Becher. Probe: 21 : 7 = 3.")["idee"] = "gleichung_lesen|dieselbe Gleichung, x an zwei verschiedenen Plätzen, im Zusammenhang mit einer Geschichte"
 B.luecken("verhaeltnis", "korrektur", 2, "fehler", "fehler_detektiv",
           "Für 2 Brote braucht man 8 Eier. Wie viele Brote kann man mit 20 Eiern backen? Die Gleichung ist 8 : 2 = 20 : x. Dabei steht x für die gesuchte Zahl.\n" +
           "Zeile 1: Der Faktor ist 8 : 2 = 4.\nZeile 2: Also gilt 20 : x = 4.\nZeile 3: x steht hinten, also rechnet man mal: x = 20 · 4 = 80.\nZeile 4: Man kann 80 Brote backen.\n" + ZF + "wie viele Brote sind es richtig?",

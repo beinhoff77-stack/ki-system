@@ -25,8 +25,10 @@ X[40] = [0 * v, 3 * v, Fr(1200) / v]
 assert X[40] == [0, 600, 6]
 # vervielfachen
 p1 = Fr(6, 4)
-X[41] = [6 * p1, Fr(15) / p1]
-assert X[41] == [9, 10]
+pk = {6: 9, 10: 15}
+f_ = Fr(15, 10)
+assert Fr(9, 6) == f_ and f_ * 16 == pk[6] + pk[10] == 24 and Fr(30) / f_ == 20 and 9 * 16 != 24
+X[41] = opt("24 € und 20 kg, denn")
 p2 = Fr(6, 3)
 X[42] = [1, 12 * p2]
 assert 12 / 3 == 4 and 6 * 4 == 24
@@ -37,8 +39,10 @@ zug = Fr(30, 20)
 X[45] = [60 * zug, Fr(15) / zug]
 assert X[45] == [90, 10]
 # pruefen
-assert Fr(12, 3) != Fr(30, 9) and not any(prop([(3, 12), (6, w), (9, 30)]) for w in range(0, 200))
-X[46] = opt("Nein, denn 12 € : 3 und 30 € : 9")
+tab46 = [(2, 6), (8, 24), (12, 36)]
+ws = [w for w in range(0, 200) if prop(tab46[:1] + [(6, w)] + tab46[1:])]
+assert ws == [18] and (6 + 24) // 2 == 15 != 18 and Fr(6, 2) != Fr(24 - 6, 1)
+X[46] = opt("Ja, mit 18 €")
 assert [Fr(a, b) for a, b in [(6, 2), (20, 5), (24, 8)]] == [3, 4, 3] and not prop([(2, 6), (5, 20), (8, 24)])
 X[47] = [4, 5 * Fr(6, 2)]
 assert prop([(2, 6), (5, 15)])

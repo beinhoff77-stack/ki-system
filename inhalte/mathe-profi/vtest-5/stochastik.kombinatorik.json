@@ -27,7 +27,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Mira hat 3 Hosen und 4 T-Shirts. Ein Outfit ist eine Hose mit einem T-Shirt. Mira verschenkt genau zwei Teile: zwei Hosen, zwei T-Shirts oder eine Hose und ein T-Shirt. Sie kann frei wählen. Um wie viele Outfits unterscheidet sich das größtmögliche Ergebnis vom kleinstmöglichen Ergebnis der übrig bleibenden Outfits?"
+     "text": "Mira hat 3 Hosen und 4 T-Shirts. Sie verschenkt zwei Teile, frei gewählt: zwei Hosen, zwei T-Shirts oder eine Hose und ein T-Shirt. Um wie viele Outfits (Hose mit T-Shirt) unterscheiden sich die beste und die schlechteste Wahl?"
     },
     "w": "Vorher gibt es 3 · 4 = 12 Outfits. Zwei Hosen weg: 1 · 4 = 4 Outfits. Zwei T-Shirts weg: 3 · 2 = 6 Outfits. Eine Hose und ein T-Shirt weg: 2 · 3 = 6 Outfits. Das größte Ergebnis ist 6, das kleinste 4. Der Unterschied ist 6 − 4 = 2.",
     "o": {
@@ -296,7 +296,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein roter und ein blauer Würfel (jeder zeigt 1 bis 6) werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). (rot 5 | blau 2) ist ein anderes Paar. Die Summe zählt beide Zahlen zusammen, hier 2 + 5 = 7. Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
+     "text": "Ein roter und ein blauer Würfel werden geworfen. (rot 2 | blau 5) und (rot 5 | blau 2) sind zwei verschiedene Paare. Wie viele Paare haben rot 6, und wie viele haben die Summe 8?",
      "schablone": "Rot 6: □ Paare, Summe 8: □ Paare",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -354,12 +354,12 @@
    "thema": "stochastik.kombinatorik",
    "lernkarte": "zaehlprinzip",
    "pool": "test",
-   "typ": "begruenden",
+   "typ": "parameter",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
-   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Was-wäre-wenn.",
    "aufgabe": {
     "l": "zaehlprinzip",
     "t": "zaehlprinzip",
@@ -367,14 +367,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Bei einem Zahlenschloss stellt man auf jedem Rädchen eine Ziffer ein. Der Code ist die Reihe dieser Ziffern. Ein altes Schloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?"
+     "text": "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Zu genau einer dieser drei Gruppen kommt ein neues Gericht dazu. Zu welcher Gruppe soll es kommen, damit es danach insgesamt die meisten Menüs gibt?"
     },
-    "w": "Alt: 10 · 10 · 10 = 1 000 Codes. Neu: 6 · 6 · 6 · 6 = 36 · 36 = 1 296 Codes. Das neue Schloss hat mehr Codes, obwohl jedes Rädchen weniger Ziffern hat: Das vierte Rädchen vergrößert die Zahl stark.",
+    "w": "Ein neues Gericht kann mit allen Gerichten der anderen beiden Gruppen kombiniert werden. Neue Nachspeise: 3 · 4 = 12 neue Menüs. Neue Hauptspeise: 3 · 2 = 6 neue Menüs. Neue Vorspeise: 4 · 2 = 8 neue Menüs. Mit der Nachspeise gibt es 24 + 12 = 36 Menüs.",
     "a": [
-     "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
-     "Das neue, denn 6 · 6 · 6 · 6 = 1 296 ist mehr als 10 · 10 · 10 = 1 000.",
-     "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
-     "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen."
+     "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
+     "Bei den Nachspeisen, denn dann sind es 3 · 4 · 3 = 36 Menüs.",
+     "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
+     "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu."
     ],
     "o": {
      "index": 1
@@ -385,27 +385,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
-     "beschreibung": "Ziffernzahl mal Rädchenzahl gerechnet statt die Ziffernzahl für jedes Rädchen malzunehmen",
+     "antwort": "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
+     "beschreibung": "gemeint, die größte Gruppe bringt am meisten; die Zahl der Gerichte in den anderen Gruppen nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
-     "beschreibung": "nur ein einzelnes Rädchen verglichen und das vierte Rädchen nicht beachtet",
+     "antwort": "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
+     "beschreibung": "die Reihenfolge der Gänge für die Menge der Menüs gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen.",
-     "beschreibung": "geglaubt, das Zählprinzip gehe nur bei gleich vielen Rädchen",
+     "antwort": "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu.",
+     "beschreibung": "geglaubt, ein Gericht mehr bringt überall gleich viele neue Menüs",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|weniger Ziffern, aber ein Rädchen mehr"
+   "idee": "was_waere_wenn|ein Gericht dazu: kleine Gruppe, aber die meisten neuen Menüs"
   },
   {
    "kennung": "VT5-007",
@@ -552,12 +552,12 @@
    "thema": "stochastik.kombinatorik",
    "lernkarte": "zaehlprinzip",
    "pool": "sicherung",
-   "typ": "parameter",
+   "typ": "begruenden",
    "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division (Zählen von Möglichkeiten)",
-   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Was-wäre-wenn.",
+   "abgrenzung": "Die Übungen zählen Möglichkeiten für mehrere Wahlen nacheinander durch Malnehmen der Anzahlen. Diese Aufgabe: Begründung wählen.",
    "aufgabe": {
     "l": "zaehlprinzip",
     "t": "zaehlprinzip",
@@ -565,14 +565,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Zu genau einer dieser drei Gruppen kommt ein neues Gericht dazu. Zu welcher Gruppe soll es kommen, damit es danach insgesamt die meisten Menüs gibt?"
+     "text": "Bei einem Zahlenschloss ist der Code die Reihe der Ziffern auf den Rädchen. Das alte Schloss hat 3 Rädchen mit den Ziffern 0 bis 9. Das neue hat 4 Rädchen mit den Ziffern 0 bis 5. Welches hat mehr Codes?"
     },
-    "w": "Ein neues Gericht kann mit allen Gerichten der anderen beiden Gruppen kombiniert werden. Neue Nachspeise: 3 · 4 = 12 neue Menüs. Neue Hauptspeise: 3 · 2 = 6 neue Menüs. Neue Vorspeise: 4 · 2 = 8 neue Menüs. Mit der Nachspeise gibt es 24 + 12 = 36 Menüs.",
+    "w": "Alt: 10 · 10 · 10 = 1 000 Codes. Neu: 6 · 6 · 6 · 6 = 36 · 36 = 1 296 Codes. Das neue Schloss hat mehr Codes, obwohl jedes Rädchen weniger Ziffern hat: Das vierte Rädchen vergrößert die Zahl stark.",
     "a": [
-     "Bei den Nachspeisen, denn dann sind es 3 · 4 · 3 = 36 Menüs.",
-     "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
-     "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
-     "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu."
+     "Das neue, denn 6 · 6 · 6 · 6 = 1 296 ist mehr als 10 · 10 · 10 = 1 000.",
+     "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
+     "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
+     "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen."
     ],
     "o": {
      "index": 0
@@ -582,27 +582,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
-     "beschreibung": "gemeint, die größte Gruppe bringt am meisten; die Zahl der Gerichte in den anderen Gruppen nicht beachtet",
+     "antwort": "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
+     "beschreibung": "Ziffernzahl mal Rädchenzahl gerechnet statt die Ziffernzahl für jedes Rädchen malzunehmen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
-     "beschreibung": "die Reihenfolge der Gänge für die Menge der Menüs gehalten",
+     "antwort": "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
+     "beschreibung": "nur ein einzelnes Rädchen verglichen und das vierte Rädchen nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Bei allen gleich, denn es kommt jedes Mal ein Gericht dazu.",
-     "beschreibung": "geglaubt, ein Gericht mehr bringt überall gleich viele neue Menüs",
+     "antwort": "Das lässt sich nicht sagen, denn die Schlösser haben verschieden viele Rädchen.",
+     "beschreibung": "geglaubt, das Zählprinzip gehe nur bei gleich vielen Rädchen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|ein Gericht dazu: kleine Gruppe, aber die meisten neuen Menüs"
+   "idee": "vergleich|weniger Ziffern, aber ein Rädchen mehr"
   },
   {
    "kennung": "VT5-010",
@@ -1083,7 +1083,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst zwei Karten nacheinander. Die erste Karte legst du nicht zurück. Erst 1, dann 2 ist etwas anderes als erst 2, dann 1. Ein Kind zählt die Möglichkeiten. In welcher Zeile steckt der erste Fehler, und wie viele Möglichkeiten sind es richtig?",
+     "text": "Du ziehst nacheinander zwei von drei Karten (1, 2, 3) und legst die erste nicht zurück. Erst 1, dann 2 ist etwas anderes als erst 2, dann 1. Ein Kind zählt. In welcher Zeile steckt der erste Fehler, und wie viele Möglichkeiten sind es richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Möglichkeiten",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -1307,9 +1307,9 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Baumdiagramm hat 3 Stufen. Auf der ersten Stufe gibt es 2 Äste, auf der zweiten 3 Äste und auf der dritten wieder 2 Äste. Welche Geschichte passt dazu?"
+     "text": "Von der Wurzel eines Baumdiagramms gehen 2 Äste ab. An jedem dieser Äste wachsen 3 neue Äste. An jedem dieser Äste wachsen wieder 2 neue Äste. Welche Geschichte passt dazu?"
     },
-    "w": "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: eine Kugel aus 3 Kugeln. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.",
+    "w": "Von der Wurzel gehen 2 Äste ab: eine Münze. An jedem Ast wachsen 3 neue Äste: eine Kugel aus 3 Kugeln. An jedem dieser Äste wachsen wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.",
     "a": [
      "Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen.",
      "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.",
@@ -2025,14 +2025,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Welche dieser Aussagen über das Zählen stimmt?"
+     "text": "Aus den Ziffern 1, 2, 3, 4 werden zweistellige Zahlen gebildet. Keine Ziffer darf doppelt vorkommen. Welche Aussage stimmt?"
     },
-    "w": "Handschläge: 5 · 4 = 20 zählt jeden doppelt, also 20 : 2 = 10. Sprecher und Stellvertreter: Die Reihenfolge zählt, also 5 · 4 = 20. Zweistellige Zahlen mit doppelten Ziffern: 3 · 3 = 9. Reihe aus 5 Kindern: 5 · 4 · 3 · 2 · 1 = 120.",
+    "w": "Die Reihenfolge zählt: 12 und 21 sind verschiedene Zahlen. Erste Stelle 4 Möglichkeiten, zweite Stelle 3: 4 · 3 = 12 Zahlen. Gerade sind Zahlen mit der letzten Ziffer 2 oder 4. Dann hat die erste Ziffer noch 3 Möglichkeiten: 2 · 3 = 6 gerade Zahlen.",
     "a": [
-     "Aus 5 Kindern werden ein Sprecher und ein Stellvertreter gewählt: Das sind 10 Möglichkeiten.",
-     "Aus den Ziffern 1, 2, 3 gibt es 6 zweistellige Zahlen, auch wenn eine Ziffer doppelt vorkommen darf.",
-     "5 Kinder geben sich alle einmal die Hand: Das sind 10 Handschläge.",
-     "5 Kinder können sich auf 25 Arten in eine Reihe stellen."
+     "Es gibt 12 Zahlen, davon sind 8 gerade, denn für die letzte Ziffer 2 oder 4 hat die erste Ziffer je 4 Möglichkeiten.",
+     "Es gibt 16 Zahlen, davon sind 8 gerade, denn jede der beiden Stellen hat 4 Möglichkeiten und die Hälfte ist gerade.",
+     "Es gibt 12 Zahlen, davon sind 6 gerade, denn für die letzte Ziffer 2 oder 4 bleiben je 3 Möglichkeiten für die erste.",
+     "Es gibt 6 Zahlen, davon sind 3 gerade, denn 12 und 21 sind dieselbe Zahl und man teilt durch 2."
     ],
     "o": {
      "index": 2
@@ -2043,27 +2043,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Aus 5 Kindern werden ein Sprecher und ein Stellvertreter gewählt: Das sind 10 Möglichkeiten.",
-     "beschreibung": "bei Sprecher und Stellvertreter durch 2 geteilt, obwohl dort die Reihenfolge zählt: richtig wären 20",
+     "antwort": "Es gibt 12 Zahlen, davon sind 8 gerade, denn für die letzte Ziffer 2 oder 4 hat die erste Ziffer je 4 Möglichkeiten.",
+     "beschreibung": "bei der ersten Ziffer vergessen, dass die letzte Ziffer schon vergeben ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Aus den Ziffern 1, 2, 3 gibt es 6 zweistellige Zahlen, auch wenn eine Ziffer doppelt vorkommen darf.",
-     "beschreibung": "mit Wiederholung 3 · 2 gerechnet: richtig wären 3 · 3 = 9",
+     "antwort": "Es gibt 16 Zahlen, davon sind 8 gerade, denn jede der beiden Stellen hat 4 Möglichkeiten und die Hälfte ist gerade.",
+     "beschreibung": "doppelte Ziffern zugelassen: 4 · 4 = 16",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "5 Kinder können sich auf 25 Arten in eine Reihe stellen.",
-     "beschreibung": "5 · 5 gerechnet: Ein Kind kann nicht zwei Plätze haben, richtig wären 120",
+     "antwort": "Es gibt 6 Zahlen, davon sind 3 gerade, denn 12 und 21 sind dieselbe Zahl und man teilt durch 2.",
+     "beschreibung": "wie beim Händeschütteln durch 2 geteilt, obwohl 12 und 21 verschiedene Zahlen sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "pruefen|vier Zählaussagen mit Wiederholung und Reihenfolge prüfen"
+   "idee": "pruefen|vier Aussagen über Zahlen ohne doppelte Ziffer prüfen"
   },
   {
    "kennung": "VT5-032",

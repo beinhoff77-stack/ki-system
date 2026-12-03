@@ -27,9 +27,9 @@ B.auswahl("erkennen", "test", 3, "begruenden", None,
            3: "geglaubt, die Fläche wachse mit der Seite gleich schnell: Bei doppelter Seitenlänge ist die Fläche vierfach"},
           "Proportional heißt: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Pizzen: Jede Pizza braucht 250 g, 2 Pizzen 500 g, 5 Pizzen 1 250 g. Das passt überall. Karten: 2 Karten 9 €, 4 Karten 18 €, aber 5 Karten 20 € und nicht 22,50 €. Wasser: Zu 0 min gehören 5 l, nicht 0 l. Quadrat: Die doppelte Seitenlänge 2 cm hat die Fläche 4 cm² und nicht 2 cm².")["idee"] = "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall"
 B.luecken("erkennen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Schon das Einsteigen kostet 3 €, jede Stunde kostet dann 2 € dazu.\n" +
-          "Zeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht 2 · 5 €, also nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\n" + ZF + "wie viele Euro kosten 0 Stunden richtig?",
-          "Fehler in Zeile □, 0 Stunden kosten □ €", [4, 3], ["4", "3"],
+          "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Wer einsteigt, zahlt gleich 3 €, auch wenn er gar nicht fährt. Jede Stunde Fahrt kostet dann 2 € dazu.\n" +
+          "Zeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht 2 · 5 €, also nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\n" + ZF + "wie viel Euro zahlt man, wenn man einsteigt und 0 Stunden fährt?",
+          "Fehler in Zeile □, einsteigen und 0 Stunden fahren kostet □ €", [4, 3], ["4", "3"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort „nicht proportional“ steht; die Zeile stimmt aber"),
            (2, 0, "0", "die falsche Angabe aus Zeile 4 wiederholt"),
            (2, 2, "2", "den Preis für eine Stunde ohne das Einsteigen genommen")],
@@ -62,14 +62,17 @@ B.luecken("erkennen", "sicherung", 3, "transfer", "anwenden",
           "In 0 Minuten läuft er 0 m. In 1 Minute läuft er die Hälfte von 400 m, also 200 m. In 3 Minuten sind es 200 m · 3 = 600 m. 1 200 m sind dreimal 400 m. Er braucht dreimal 2 Minuten, also 6 Minuten.")["idee"] = "transfer|Läufer mit gleichbleibendem Tempo: null, halbieren, vervielfachen"
 
 # ---------------- vervielfachen ----------------
-B.luecken("vervielfachen", "test", 3, "transfer", None,
-          "Die Zuordnung Menge → Preis ist proportional. 4 kg kosten 6 €. Wie viel Euro kosten 6 kg? Und wie viele kg bekommt man für 15 €?",
-          "6 kg kosten □ €, für 15 € bekommt man □ kg", [9, 10], ["6 : 2 · 3", "15 : 3 · 2"],
-          [(1, 8, "6 + 2", "2 kg mehr, also 2 € mehr (plus statt mal)"),
-           (1, 12, "6 · 2", "den Preis verdoppelt statt zuerst zu halbieren"),
-           (2, 13, "4 + 15 − 6", "9 € mehr, also 9 kg mehr"),
-           (2, 8, "4 · 2", "die Menge verdoppelt, obwohl der Preis 15 € mehr als das Doppelte von 6 € ist")],
-          "Halbiere erst: 2 kg kosten 3 €. 6 kg sind dreimal 2 kg: 3 € · 3 = 9 €. Für 15 € bekommt man fünfmal so viel wie für 3 €, also fünfmal 2 kg: 2 kg · 5 = 10 kg.")["idee"] = "halbieren|erst halbieren, dann vervielfachen, auch rückwärts"
+B.auswahl("vervielfachen", "test", 3, "transfer", None,
+          "Die Zuordnung Menge → Preis ist proportional. 6 kg kosten 9 €, und 10 kg kosten 15 €. Wie viel kosten 16 kg, und wie viele kg bekommt man für 30 €?",
+          ["24 € und 20 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 2 · 15 €.",
+           "24 € und 25 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 15 € plus 15 kg.",
+           "144 € und 20 kg, denn 16 kg kosten 9 € · 16, und 30 € sind 2 · 15 €.",
+           "Das lässt sich nicht sagen, denn 16 kg und 30 € stehen nicht in der Aufgabe."],
+          0,
+          {1: "bei 30 € die Einheiten vermischt: 15 € plus 15 kg",
+           2: "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor 1,5",
+           3: "geglaubt, man dürfe nur Werte nehmen, die in der Aufgabe stehen"},
+          "Bei einer proportionalen Zuordnung darf man Mengen und Preise addieren und vervielfachen. 16 kg sind 6 kg + 10 kg: 9 € + 15 € = 24 €. 30 € sind 2 · 15 €, also sind es 2 · 10 kg = 20 kg. Probe: 1 kg kostet 1,50 €, 20 kg kosten 30 €.")["idee"] = "transfer|aus zwei Wertepaaren neue ableiten: Mengen addieren, Preis verdoppeln"
 B.luecken("vervielfachen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften.\n" +
           "Zeile 1: 3 auf 12 Hefte: 12 − 3 = 9. Also mal 9.\nZeile 2: Der Preis wird auch mit 9 malgenommen.\nZeile 3: 6 € · 9 = 54 €.\nZeile 4: 12 Hefte kosten 54 €.\n" + ZF + "wie viel Euro kosten 12 Hefte richtig?",
@@ -108,16 +111,16 @@ B.luecken("vervielfachen", "sicherung", 3, "transfer", "anwenden",
 # ---------------- pruefen ----------------
 tab(B.auswahl("pruefen", "test", 3, "begruenden", None,
               "In der Tabelle fehlt der Preis für 6 kg. Kann man ihn so wählen, dass die Zuordnung proportional ist?",
-              ["Nein, denn 12 € : 3 und 30 € : 9 sind verschieden, egal was in der Mitte steht.",
-               "Ja, mit 24 €, denn 6 kg sind das Doppelte von 3 kg, also 12 € · 2 = 24 €.",
-               "Ja, mit 21 €, denn 21 € liegt genau in der Mitte zwischen 12 € und 30 €.",
+              ["Ja, mit 18 €, denn bei 2, 8 und 12 kg kommen immer 3 € je kg heraus.",
+               "Ja, mit 15 €, denn 15 € liegt genau in der Mitte zwischen 6 € und 24 €.",
+               "Nein, denn 6 € und 24 € sind verschieden, also ist die Zuordnung nicht proportional.",
                "Das kann man nicht sagen, denn in der Tabelle fehlt ja der Preis für 6 kg."],
               0,
-              {1: "nur die ersten beiden Spalten betrachtet und die dritte Spalte nicht geprüft",
-               2: "den Mittelwert von 12 und 30 genommen statt Preis : Menge zu prüfen",
-               3: "geglaubt, mit einer fehlenden Zahl lasse sich nichts prüfen, obwohl die beiden anderen Spalten schon verschieden sind"},
-              "Rechne Preis : Menge für die beiden Spalten mit bekannten Preisen. Erste Spalte: 12 € : 3 = 4 €. Dritte Spalte: 30 € : 9 ist nicht 4 €, sondern weniger. Die beiden Zahlen sind verschieden. Dann ist die Zuordnung nicht proportional, egal was für 6 kg in der Mitte steht."), "pruefen|schon zwei bekannte Spalten zeigen, dass keine Zahl in der Mitte hilft",
-    ["Menge in kg", "3", "6", "9"], [["Preis in €", "12", "?", "30"]])
+              {1: "den Mittelwert der Preise genommen, obwohl 6 kg nicht in der Mitte von 2 kg und 8 kg liegen",
+               2: "nur die Preise verglichen und nicht Preis : Menge geprüft",
+               3: "geglaubt, mit einer fehlenden Zahl lasse sich nichts prüfen, obwohl die anderen Spalten schon einen Faktor zeigen"},
+              "Prüfe Preis : Menge in den Spalten mit bekannten Preisen: 6 € : 2 = 3 €, 24 € : 8 = 3 €, 36 € : 12 = 3 €. Überall kommt 3 € je kg heraus. Dann gehört zu 6 kg der Preis 6 · 3 € = 18 €. Die Mitte der Preise (15 €) passt nicht, denn 6 kg liegt nicht in der Mitte von 2 kg und 8 kg."), "begruenden|erst prüfen, ob die Zuordnung proportional sein kann, dann den fehlenden Preis bestimmen",
+    ["Menge in kg", "2", "6", "8", "12"], [["Preis in €", "6", "?", "24", "36"]])
 B.luecken("pruefen", "korrektur", 2, "fehler", "fehler_detektiv",
               "Ein Kind prüft, ob Preis : Menge immer gleich ist: 2 kg kosten 6 €, 5 kg kosten 20 €, 8 kg kosten 24 €.\n" +
               "Zeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal 3 €, also ist es proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",

@@ -27,7 +27,27 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "6 Brötchen kosten 300 Cent. Ina und Tom rechnen aus, was 15 Brötchen kosten.\nIna: 300 : 6 = 50 Cent für 1 Brötchen. 50 · 15 = 750 Cent.\nTom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 Cent. 15 sind 5 · 3, also 150 · 5 = 750 Cent.\nBeide kommen auf 750 Cent. Warum ist das kein Zufall?"
+     "text": "Jedes Brötchen kostet gleich viel: 6 Brötchen kosten 300 Cent. Ina und Tom rechnen auf verschiedenen Wegen den Preis von 15 Brötchen aus und kommen beide auf 750 Cent. Warum ist das kein Zufall?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Schritt",
+       "Ina",
+       "Tom"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "300 : 6 = 50 Cent für 1 Brötchen",
+        "300 : 2 = 150 Cent für 3 Brötchen"
+       ],
+       [
+        "2",
+        "50 · 15 = 750 Cent",
+        "150 · 5 = 750 Cent"
+       ]
+      ]
+     }
     },
     "w": "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht.",
     "a": [
@@ -363,58 +383,72 @@
    "thema": "groessen.proportional",
    "lernkarte": "sach",
    "pool": "test",
-   "typ": "begruenden",
-   "form": "verfahren_waehlen",
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
-   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Verfahren wählen.",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "sach",
     "t": "anwenden",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?"
+     "text": "Ein Auto verbraucht 6 Liter Benzin auf 100 km. Es fährt immer gleich. Wie viele Liter braucht es auf 250 km? Und wie weit kommt es mit 9 Litern?",
+     "schablone": "Auf 250 km: □ Liter, mit 9 Litern: □ km",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.",
-    "a": [
-     "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
-     "Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
-     "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
-     "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm."
-    ],
+    "w": "Auf 50 km braucht das Auto die Hälfte von 6 Litern: 3 Liter. 250 km sind fünfmal 50 km: 3 Liter · 5 = 15 Liter. Mit 9 Litern kommt es 9 : 6 = 1,5-mal so weit wie mit 6 Litern: 100 km · 1,5 = 150 km.",
     "o": {
-     "index": 1
+     "werte": [
+      15,
+      150
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "6 : 100 · 250",
+    "9 : 6 · 100"
+   ],
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
-     "beschreibung": "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
+     "luecke": 1,
+     "antwort": 1500,
+     "rechnung": "6 · 250",
+     "beschreibung": "die Liter mit den km malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
-     "beschreibung": "nicht beachtet, dass schon der Grundpreis bezahlt wird: zu 0 km gehört nicht 0 €",
+     "luecke": 1,
+     "antwort": 256,
+     "rechnung": "6 + 250",
+     "beschreibung": "Liter und km addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm.",
-     "beschreibung": "doppelt so alt mit doppelt so groß verwechselt",
+     "luecke": 2,
+     "antwort": 109,
+     "rechnung": "100 + 9",
+     "beschreibung": "9 Liter zu den 100 km addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 900,
+     "rechnung": "9 · 100",
+     "beschreibung": "die 9 Liter mit 100 malgenommen, ohne durch 6 zu teilen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
+   "idee": "transfer|Autoverbrauch gleichmäßig: in beide Richtungen schließen"
   },
   {
    "kennung": "VT5-087",
@@ -561,6 +595,63 @@
    "thema": "groessen.proportional",
    "lernkarte": "sach",
    "pool": "sicherung",
+   "typ": "begruenden",
+   "form": "verfahren_waehlen",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?"
+    },
+    "w": "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.",
+    "a": [
+     "Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
+     "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+     "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+     "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+     "beschreibung": "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+     "beschreibung": "nicht beachtet, dass schon der Grundpreis bezahlt wird: zu 0 km gehört nicht 0 €",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm.",
+     "beschreibung": "doppelt so alt mit doppelt so groß verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
+  },
+  {
+   "kennung": "VT5-090",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "sicherung",
    "typ": "transfer",
    "form": null,
    "stufe": 2,
@@ -578,33 +669,33 @@
     },
     "w": "12 Hefte sind dreimal so viele wie 4 Hefte: 12 : 4 = 3. Auf beiden Seiten dasselbe: Auch der Preis wird mit 3 malgenommen. 18 € · 3 = 54 €.",
     "a": [
-     "18 € · 3, denn 12 Hefte sind dreimal so viele wie 4 Hefte.",
      "18 € · 8, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
      "18 € + 8 €, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
-     "18 € : 4, denn man muss den Preis durch die Zahl der Hefte teilen."
+     "18 € : 4, denn man muss den Preis durch die Zahl der Hefte teilen.",
+     "18 € · 3, denn 12 Hefte sind dreimal so viele wie 4 Hefte."
     ],
     "o": {
-     "index": 0
+     "index": 3
     }
    },
    "regel": "id.verhaeltnisse.wert_fuer_eins",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "18 € · 8, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
      "beschreibung": "die 8 zusätzlichen Hefte als Faktor zum Malnehmen benutzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "18 € + 8 €, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
      "beschreibung": "plus gerechnet: 8 Hefte mehr, also 8 € mehr",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "18 € : 4, denn man muss den Preis durch die Zahl der Hefte teilen.",
      "beschreibung": "nur auf 1 Heft geschlossen und dann nicht weitergerechnet",
      "fehlbild": null,
@@ -612,77 +703,6 @@
     }
    ],
    "idee": "rechenweg|die passende Rechnung für 12 Hefte wählen"
-  },
-  {
-   "kennung": "VT5-090",
-   "thema": "groessen.proportional",
-   "lernkarte": "sach",
-   "pool": "sicherung",
-   "typ": "transfer",
-   "form": "anwenden",
-   "stufe": 3,
-   "zaehlt": "ja",
-   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
-   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Transfer auf eine neue Situation.",
-   "aufgabe": {
-    "l": "sach",
-    "t": "anwenden",
-    "p": "sicherung",
-    "s": 3,
-    "y": "luecken",
-    "f": {
-     "text": "Ein Auto verbraucht 6 Liter Benzin auf 100 km. Es fährt immer gleich. Wie viele Liter braucht es auf 250 km? Und wie weit kommt es mit 9 Litern?",
-     "schablone": "Auf 250 km: □ Liter, mit 9 Litern: □ km",
-     "hinweis": "Je Feld eine ganze Zahl."
-    },
-    "w": "Auf 50 km braucht das Auto die Hälfte von 6 Litern: 3 Liter. 250 km sind fünfmal 50 km: 3 Liter · 5 = 15 Liter. Mit 9 Litern kommt es 9 : 6 = 1,5-mal so weit wie mit 6 Litern: 100 km · 1,5 = 150 km.",
-    "o": {
-     "werte": [
-      15,
-      150
-     ]
-    }
-   },
-   "regel": "id.verhaeltnisse.wert_fuer_eins",
-   "loesung_rechnung": [
-    "6 : 100 · 250",
-    "9 : 6 · 100"
-   ],
-   "fehlbilder": [
-    {
-     "luecke": 1,
-     "antwort": 1500,
-     "rechnung": "6 · 250",
-     "beschreibung": "die Liter mit den km malgenommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
-     "antwort": 256,
-     "rechnung": "6 + 250",
-     "beschreibung": "Liter und km addiert",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 109,
-     "rechnung": "100 + 9",
-     "beschreibung": "9 Liter zu den 100 km addiert",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 900,
-     "rechnung": "9 · 100",
-     "beschreibung": "die 9 Liter mit 100 malgenommen, ohne durch 6 zu teilen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    }
-   ],
-   "idee": "transfer|Autoverbrauch gleichmäßig: in beide Richtungen schließen"
   },
   {
    "kennung": "VT5-091",
@@ -1107,14 +1127,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Aufgabe A: 12 : 4 = x : 7. Aufgabe B: 12 : 4 = 21 : x. In beiden steht x für die gesuchte Zahl. Was stimmt?"
+     "text": "4 Becher Saft brauchen 12 Orangen. Anna fragt nach den Orangen für 7 Becher: 12 : 4 = x : 7. Ben fragt nach den Bechern für 21 Orangen: 12 : 4 = 21 : x. Was stimmt?"
     },
-    "w": "Der Faktor ist 12 : 4 = 3. In A steht x vorn: x : 7 = 3, also x = 3 · 7 = 21. In B steht x hinten: 21 : x = 3, also x = 21 : 3 = 7. Probe: 21 : 7 = 3 und 21 : 7 = 3.",
+    "w": "Der Faktor ist 12 : 4 = 3. Bei Anna steht x vorn: x : 7 = 3, also x = 3 · 7 = 21 Orangen. Bei Ben steht x hinten: 21 : x = 3, also x = 21 : 3 = 7 Becher. Probe: 21 : 7 = 3.",
     "a": [
-     "In beiden ist x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
-     "In beiden ist x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
-     "In A ist x = 21 und in B ist x = 7, denn in A wird mit dem Faktor 3 malgenommen und in B durch 3 geteilt.",
-     "In A ist x = 7 und in B ist x = 21, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen."
+     "Beide haben x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
+     "Beide haben x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
+     "Bei Anna ist x = 21 Orangen, bei Ben ist x = 7 Becher, denn bei Anna wird mit 3 malgenommen, bei Ben durch 3 geteilt.",
+     "Bei Anna ist x = 7 Orangen, bei Ben ist x = 21 Becher, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen."
     ],
     "o": {
      "index": 2
@@ -1124,27 +1144,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "In beiden ist x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
+     "antwort": "Beide haben x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
      "beschreibung": "immer mit dem Faktor malgenommen, auch wenn x hinten steht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "In beiden ist x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
+     "antwort": "Beide haben x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
      "beschreibung": "immer durch den Faktor geteilt, auch wenn x vorn steht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "In A ist x = 7 und in B ist x = 21, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen.",
+     "antwort": "Bei Anna ist x = 7 Orangen, bei Ben ist x = 21 Becher, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen.",
      "beschreibung": "mal und geteilt vertauscht: x vorn heißt malnehmen, x hinten heißt teilen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gleichung_lesen|dieselben Zahlen, x an zwei verschiedenen Plätzen"
+   "idee": "gleichung_lesen|dieselbe Gleichung, x an zwei verschiedenen Plätzen, im Zusammenhang mit einer Geschichte"
   },
   {
    "kennung": "VT5-097",

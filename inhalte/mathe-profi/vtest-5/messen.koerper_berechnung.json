@@ -327,12 +327,12 @@
     "f": {
      "text": "Mia sagt: „Ein Würfel ist auch ein Quader.“ Stimmt das?"
     },
-    "w": "Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken, je 4 Kanten sind gleich lang. Das trifft auch auf den Würfel zu. Der Würfel ist ein Quader, bei dem alle Kanten gleich lang sind.",
+    "w": "Ein Quader hat 6 Flächen, die alle Rechtecke sind und im rechten Winkel zusammenstoßen. Beim Würfel sind alle 6 Flächen Quadrate, und ein Quadrat ist ein Rechteck mit gleich langen Seiten. Die Winkel sind rechte Winkel. Also ist der Würfel ein Quader. Nur die Zahlen der Flächen, Kanten und Ecken genügen nicht: Ein schiefer Körper kann dieselben Zahlen haben.",
     "a": [
-     "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader nur Rechtecke.",
-     "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten.",
-     "Ja, denn ein Würfel hat 6 Flächen, 12 Kanten und 8 Ecken wie jeder Quader.",
-     "Ja, denn jeder Körper mit genau 6 Flächen ist ein Quader."
+     "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader dagegen nur Rechtecke.",
+     "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten und 6 Ecken.",
+     "Ja, denn alle sechs Flächen sind Rechtecke (auch Quadrate) und stoßen im rechten Winkel zusammen.",
+     "Ja, denn jeder Körper mit 6 Flächen, 12 Kanten und 8 Ecken ist ein Quader, mehr braucht man nicht."
     ],
     "o": {
      "index": 2
@@ -342,99 +342,87 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader nur Rechtecke.",
+     "antwort": "Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader dagegen nur Rechtecke.",
      "beschreibung": "nicht beachtet, dass ein Quadrat auch ein Rechteck ist und ein Quader auch Quadrate haben darf",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten.",
+     "antwort": "Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten und 6 Ecken.",
      "beschreibung": "Kanten und Ecken verwechselt: Auch ein Quader hat 12 Kanten und 8 Ecken",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Ja, denn jeder Körper mit genau 6 Flächen ist ein Quader.",
-     "beschreibung": "geglaubt, es zähle nur die Zahl der Flächen",
+     "antwort": "Ja, denn jeder Körper mit 6 Flächen, 12 Kanten und 8 Ecken ist ein Quader, mehr braucht man nicht.",
+     "beschreibung": "nur Zahlen gezählt: Ein schiefer Körper kann auch 6 Flächen, 12 Kanten und 8 Ecken haben, ohne dass die Flächen Rechtecke sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|ist der Würfel ein Quader"
+   "idee": "begruenden|ist der Würfel ein Quader: Rechtecke und rechte Winkel"
   },
   {
    "kennung": "VT5-116",
    "thema": "messen.koerper_berechnung",
    "lernkarte": "oberflaeche",
    "pool": "test",
-   "typ": "transfer",
-   "form": null,
+   "typ": "rueckwaerts",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
-   "abgrenzung": "Die Übungen berechnen den Oberflächeninhalt von Quader und Würfel aus den drei Flächenpaaren. Diese Aufgabe: Transfer.",
+   "abgrenzung": "Die Übungen berechnen den Oberflächeninhalt von Quader und Würfel aus den drei Flächenpaaren. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "oberflaeche",
     "t": "oberflaeche",
     "p": "test",
     "s": 3,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Ein Würfel hat die Kantenlänge 6 cm. Wie groß ist die Oberfläche des Quaders? Um wie viele cm² ist die Oberfläche des Würfels größer?",
-     "schablone": "Oberfläche des Quaders: □ cm², Unterschied: □ cm²",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Ein Würfel hat eine Oberfläche von 150 cm². Ein Quader hat als Boden ein Quadrat, das genauso groß ist wie eine Fläche des Würfels. Der Quader ist 2 cm hoch. Wie groß ist die Oberfläche des Quaders?"
     },
-    "w": "Boden und Deckel: 2 · 3 · 3 = 18 cm². Die vier Seiten sind je 3 · 11 = 33 cm², zusammen 4 · 33 = 132 cm². Oberfläche des Quaders: 18 + 132 = 150 cm². Würfel: 6 Quadrate zu 6 · 6 = 36 cm², zusammen 216 cm². Unterschied: 216 − 150 = 66 cm².",
+    "w": "Denkhilfe: Erst rückwärts auf die Würfelkante schließen, dann mit dem Quader weiterrechnen. Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm. Der Quader ist 5 cm lang, 5 cm breit und 2 cm hoch. Boden und Deckel: 2 · 5 · 5 = 50 cm². Die vier Seiten: 4 · 5 · 2 = 40 cm². Oberfläche: 50 + 40 = 90 cm².",
     "o": {
-     "werte": [
-      150,
-      66
-     ]
+     "wert": 90
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": [
-    "2 · (3 · 3 + 3 · 11 + 3 · 11)",
-    "6 · 6 · 6 − 150"
-   ],
+   "loesung_rechnung": "2 · (5 · 5 + 5 · 2 + 5 · 2)",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 141,
-     "rechnung": "3 · 3 + 4 · 3 · 11",
-     "beschreibung": "den Deckel vergessen",
+     "antwort": 50,
+     "rechnung": "2 · 5 · 5",
+     "beschreibung": "nur Boden und Deckel gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 1,
-     "antwort": 99,
-     "rechnung": "3 · 3 · 11",
-     "beschreibung": "Länge mal Breite mal Höhe gerechnet",
+     "antwort": 70,
+     "rechnung": "2 · 5 · 5 + 2 · 5 · 2",
+     "beschreibung": "nur zwei der vier Seitenflächen gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 216,
-     "rechnung": "6 · 6 · 6",
-     "beschreibung": "die Oberfläche des Würfels genannt, nicht den Unterschied",
+     "antwort": 150,
+     "rechnung": "6 · 5 · 5",
+     "beschreibung": "die Oberfläche des Würfels genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 366,
-     "rechnung": "216 + 150",
-     "beschreibung": "die beiden Oberflächen addiert statt den Unterschied gebildet",
+     "antwort": 25,
+     "rechnung": "150 : 6",
+     "beschreibung": "die Fläche eines Quadrats genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|Oberfläche eines Quaders berechnen und mit der eines Würfels vergleichen"
+   "idee": "umkehr|von der Oberfläche auf die Würfelkante schließen, dann einen Quader berechnen"
   },
   {
    "kennung": "VT5-117",
@@ -586,6 +574,77 @@
    "thema": "messen.koerper_berechnung",
    "lernkarte": "oberflaeche",
    "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
+   "abgrenzung": "Die Übungen berechnen den Oberflächeninhalt von Quader und Würfel aus den drei Flächenpaaren. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "oberflaeche",
+    "t": "oberflaeche",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Ein Würfel hat die Kantenlänge 6 cm. Wie groß ist die Oberfläche des Quaders? Um wie viele cm² ist die Oberfläche des Würfels größer?",
+     "schablone": "Oberfläche des Quaders: □ cm², Unterschied: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Boden und Deckel: 2 · 3 · 3 = 18 cm². Die vier Seiten sind je 3 · 11 = 33 cm², zusammen 4 · 33 = 132 cm². Oberfläche des Quaders: 18 + 132 = 150 cm². Würfel: 6 Quadrate zu 6 · 6 = 36 cm², zusammen 216 cm². Unterschied: 216 − 150 = 66 cm².",
+    "o": {
+     "werte": [
+      150,
+      66
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "2 · (3 · 3 + 3 · 11 + 3 · 11)",
+    "6 · 6 · 6 − 150"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 141,
+     "rechnung": "3 · 3 + 4 · 3 · 11",
+     "beschreibung": "den Deckel vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 99,
+     "rechnung": "3 · 3 · 11",
+     "beschreibung": "Länge mal Breite mal Höhe gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 216,
+     "rechnung": "6 · 6 · 6",
+     "beschreibung": "die Oberfläche des Würfels genannt, nicht den Unterschied",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 366,
+     "rechnung": "216 + 150",
+     "beschreibung": "die beiden Oberflächen addiert statt den Unterschied gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|Oberfläche eines Quaders berechnen und mit der eines Würfels vergleichen"
+  },
+  {
+   "kennung": "VT5-120",
+   "thema": "messen.koerper_berechnung",
+   "lernkarte": "oberflaeche",
+   "pool": "sicherung",
    "typ": "darstellung",
    "form": null,
    "stufe": 2,
@@ -672,58 +731,6 @@
     }
    ],
    "idee": "darstellung|Tabelle der drei Flächenpaare ergänzen"
-  },
-  {
-   "kennung": "VT5-120",
-   "thema": "messen.koerper_berechnung",
-   "lernkarte": "oberflaeche",
-   "pool": "sicherung",
-   "typ": "rueckwaerts",
-   "form": "umkehren",
-   "stufe": 3,
-   "zaehlt": "ja",
-   "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
-   "abgrenzung": "Die Übungen berechnen den Oberflächeninhalt von Quader und Würfel aus den drei Flächenpaaren. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
-   "aufgabe": {
-    "l": "oberflaeche",
-    "t": "oberflaeche",
-    "p": "sicherung",
-    "s": 3,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Würfel hat einen Oberflächeninhalt von 150 cm². Probiere Kantenlängen aus. Wie lang ist eine Kante in cm?"
-    },
-    "w": "Denkhilfe: Beim Rückwärtsrechnen fragt man: Welche Zahl gibt dieses Ergebnis? Man darf Kantenlängen ausprobieren. Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang. Probe: 6 · 5 · 5 = 150.",
-    "o": {
-     "wert": 5
-    }
-   },
-   "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": "150 : (6 · 5)",
-   "fehlbilder": [
-    {
-     "antwort": 25,
-     "rechnung": "150 : 6",
-     "beschreibung": "nur durch 6 geteilt und die Fläche eines Quadrats genannt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 75,
-     "rechnung": "150 : 2",
-     "beschreibung": "halbiert statt durch 6 geteilt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 144,
-     "rechnung": "150 − 6",
-     "beschreibung": "6 abgezogen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    }
-   ],
-   "idee": "umkehr|von der Oberfläche auf die Kante schließen"
   },
   {
    "kennung": "VT5-121",
@@ -1105,7 +1112,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Aus acht gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist ein großer Würfel aus 2 mal 2 mal 2 Würfeln. Körper B liegt flach auf dem Tisch und ist ein Rechteck aus 2 mal 4 Würfeln. Um wie viele cm² ist die Oberfläche von B größer als die von A?"
+     "text": "Acht gleiche Würfel mit der Kantenlänge 1 cm werden zuerst zu einem großen Würfel (2 mal 2 mal 2) geklebt. Dieselben acht Würfel werden dann umgebaut zu einem flachen Quader aus 2 mal 4 Würfeln, der auf dem Tisch liegt. Um wie viele cm² ist die Oberfläche des flachen Quaders größer als die des großen Würfels?"
     },
     "w": "Acht einzelne Würfel haben 8 · 6 = 48 Quadrate. Großer Würfel: Jeder der 8 Würfel berührt 3 Nachbarn, das sind 8 · 3 : 2 = 12 Klebestellen. 48 − 12 · 2 = 24 cm². Rechteck 2 mal 4: In jeder der 2 Reihen sind es 3 Klebestellen, das sind 6. Dazu kommen 4 Klebestellen zwischen den Reihen. Das sind 10 Klebestellen: 48 − 20 = 28 cm². B ist um 28 − 24 = 4 cm² größer.",
     "o": {
@@ -1432,58 +1439,74 @@
    "thema": "messen.koerper_berechnung",
    "lernkarte": "verstehen",
    "pool": "test",
-   "typ": "begruenden",
-   "form": null,
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
-   "abgrenzung": "Die Übungen prüfen Aussagen über Quader mit einem Zahlenbeispiel und achten auf die Einheit. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Quader mit einem Zahlenbeispiel und achten auf die Einheit. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "verstehen",
     "t": "verstehen",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Mia macht bei einem Würfel jede Kante dreimal so lang. Was passiert mit der Länge aller Kanten zusammen und mit der Oberfläche?"
+     "text": "Lena sagt: „Sind bei zwei Quadern alle Kanten zusammen gleich lang, haben sie dieselbe Oberfläche.“ Quader A ist 6 cm lang, 2 cm breit, 2 cm hoch. Quader B ist 4 cm lang, 3 cm breit, 3 cm hoch. Wie lang sind alle Kanten von A zusammen? Wie groß ist die Oberfläche von A? Und die von B?",
+     "schablone": "Kanten von A: □ cm, O von A: □ cm², O von B: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Prüfe mit einem Zahlenbeispiel. Kante 1 cm: alle Kanten 12 · 1 = 12 cm, O = 6 · 1 · 1 = 6 cm². Kante 3 cm: alle Kanten 12 · 3 = 36 cm, O = 6 · 3 · 3 = 54 cm². 36 : 12 = 3, aber 54 : 6 = 9. Die Kanten werden dreimal so lang, die Oberfläche wird neunmal so groß.",
-    "a": [
-     "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
-     "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
-     "Die Länge aller Kanten wird dreimal so groß, die Oberfläche neunmal so groß, denn Kanten sind Längen und Flächen sind Länge mal Breite.",
-     "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal."
-    ],
+    "w": "Kanten von B: 4 · (4 + 3 + 3) = 40 cm, also gleich viel wie bei A. Oberfläche A: 2 · (12 + 12 + 4) = 56 cm². Oberfläche B: 2 · (12 + 12 + 9) = 66 cm². 56 ist nicht 66. Lenas Satz ist falsch, die zwei Quader sind ein Gegenbeispiel.",
     "o": {
-     "index": 2
+     "werte": [
+      40,
+      56,
+      66
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
+   "loesung_rechnung": [
+    "4 · (6 + 2 + 2)",
+    "2 · (6 · 2 + 6 · 2 + 2 · 2)",
+    "2 · (4 · 3 + 4 · 3 + 3 · 3)"
+   ],
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
-     "beschreibung": "Länge und Fläche über einen Kamm geschoren: Die Oberfläche besteht aus Längen mal Längen",
+     "luecke": 1,
+     "antwort": 10,
+     "rechnung": "6 + 2 + 2",
+     "beschreibung": "nur eine Kante jeder Sorte addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
-     "beschreibung": "auch die Länge aller Kanten mit sich selbst malgenommen",
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "6 · 2 · 2",
+     "beschreibung": "alle Kanten miteinander malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal.",
-     "beschreibung": "die beiden Faktoren vertauscht",
+     "luecke": 2,
+     "antwort": 28,
+     "rechnung": "6 · 2 + 6 · 2 + 2 · 2",
+     "beschreibung": "jede der drei Flächen nur einmal gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 36,
+     "rechnung": "4 · 3 · 3",
+     "beschreibung": "alle Kanten miteinander malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zahlenbeispiel|Aussage über die Kante mit einem Beispiel prüfen"
+   "idee": "gegenbeispiel|zwei Quader mit gleicher Kantenlänge, aber verschiedener Oberfläche"
   },
   {
    "kennung": "VT5-132",
@@ -1635,6 +1658,63 @@
    "thema": "messen.koerper_berechnung",
    "lernkarte": "verstehen",
    "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Quader mit einem Zahlenbeispiel und achten auf die Einheit. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia macht bei einem Würfel jede Kante dreimal so lang. Was passiert mit der Länge aller Kanten zusammen und mit der Oberfläche?"
+    },
+    "w": "Prüfe mit einem Zahlenbeispiel. Kante 1 cm: alle Kanten 12 · 1 = 12 cm, O = 6 · 1 · 1 = 6 cm². Kante 3 cm: alle Kanten 12 · 3 = 36 cm, O = 6 · 3 · 3 = 54 cm². 36 : 12 = 3, aber 54 : 6 = 9. Die Kanten werden dreimal so lang, die Oberfläche wird neunmal so groß.",
+    "a": [
+     "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
+     "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
+     "Die Länge aller Kanten wird dreimal so groß, die Oberfläche neunmal so groß, denn Kanten sind Längen und Flächen sind Länge mal Breite.",
+     "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.flaeche_raum.haut",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
+     "beschreibung": "Länge und Fläche über einen Kamm geschoren: Die Oberfläche besteht aus Längen mal Längen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
+     "beschreibung": "auch die Länge aller Kanten mit sich selbst malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal.",
+     "beschreibung": "die beiden Faktoren vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zahlenbeispiel|Aussage über die Kante mit einem Beispiel prüfen"
+  },
+  {
+   "kennung": "VT5-135",
+   "thema": "messen.koerper_berechnung",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
    "typ": "parameter",
    "form": null,
    "stufe": 2,
@@ -1700,79 +1780,6 @@
     }
    ],
    "idee": "parameter|Kante halbieren: die Oberfläche wird viertel so groß"
-  },
-  {
-   "kennung": "VT5-135",
-   "thema": "messen.koerper_berechnung",
-   "lernkarte": "verstehen",
-   "pool": "sicherung",
-   "typ": "transfer",
-   "form": "anwenden",
-   "stufe": 3,
-   "zaehlt": "ja",
-   "lehrplan": "M5 4 Größen und ihre Einheiten (Oberflächen von Quadern und zusammengesetzten Körpern)",
-   "abgrenzung": "Die Übungen prüfen Aussagen über Quader mit einem Zahlenbeispiel und achten auf die Einheit. Diese Aufgabe: Transfer auf eine neue Situation.",
-   "aufgabe": {
-    "l": "verstehen",
-    "t": "verstehen",
-    "p": "sicherung",
-    "s": 3,
-    "y": "luecken",
-    "f": {
-     "text": "Lena sagt: „Wenn bei zwei Quadern alle Kanten zusammen gleich lang sind, haben sie auch dieselbe Oberfläche.“ Prüfe das mit zwei Quadern. Quader A ist 6 cm lang, 2 cm breit und 2 cm hoch. Quader B ist 4 cm lang, 3 cm breit und 3 cm hoch. Wie lang sind alle Kanten von A zusammen? Wie groß ist die Oberfläche von A? Und die von B?",
-     "schablone": "Kanten von A: □ cm, O von A: □ cm², O von B: □ cm²",
-     "hinweis": "Je Feld eine ganze Zahl."
-    },
-    "w": "Kanten von B: 4 · (4 + 3 + 3) = 40 cm, also gleich viel wie bei A. Oberfläche A: 2 · (12 + 12 + 4) = 56 cm². Oberfläche B: 2 · (12 + 12 + 9) = 66 cm². 56 ist nicht 66. Lenas Satz ist falsch, die zwei Quader sind ein Gegenbeispiel.",
-    "o": {
-     "werte": [
-      40,
-      56,
-      66
-     ]
-    }
-   },
-   "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": [
-    "4 · (6 + 2 + 2)",
-    "2 · (6 · 2 + 6 · 2 + 2 · 2)",
-    "2 · (4 · 3 + 4 · 3 + 3 · 3)"
-   ],
-   "fehlbilder": [
-    {
-     "luecke": 1,
-     "antwort": 10,
-     "rechnung": "6 + 2 + 2",
-     "beschreibung": "nur eine Kante jeder Sorte addiert",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 24,
-     "rechnung": "6 · 2 · 2",
-     "beschreibung": "alle Kanten miteinander malgenommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 28,
-     "rechnung": "6 · 2 + 6 · 2 + 2 · 2",
-     "beschreibung": "jede der drei Flächen nur einmal gezählt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 3,
-     "antwort": 36,
-     "rechnung": "4 · 3 · 3",
-     "beschreibung": "alle Kanten miteinander malgenommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    }
-   ],
-   "idee": "gegenbeispiel|zwei Quader mit gleicher Kantenlänge, aber verschiedener Oberfläche"
   }
  ]
 }

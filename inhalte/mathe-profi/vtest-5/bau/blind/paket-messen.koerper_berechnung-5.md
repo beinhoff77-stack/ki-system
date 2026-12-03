@@ -1,0 +1,178 @@
+# Blindlösung messen.koerper_berechnung (Klasse 5)
+
+Hinweis: Die Bilder der Lernkarten sind hier als Text wiedergegeben (Tabellen, Äste, Linien); Zeichnungen ohne Text fehlen.
+Du bist ein Kind der 5. Klasse und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
+Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
+1. deine Antwort. FORMAT: Auswahl: ein Buchstabe "A" bis "D". Zahl: eine JSON-Zahl mit Dezimalpunkt (zum Beispiel 4 oder 2.5), ohne Einheit. Felder (□): eine JSON-Liste von Zahlen in der Reihenfolge der Felder, zum Beispiel [3, 9],
+2. "unbekannte_woerter": jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (Liste; wenn keins: ["keins"]),
+3. "zweite_lesart": jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (Text; wenn keine: "keine"),
+4. "lesen": "einmal", wenn du die Aufgabe beim ersten Lesen verstanden hast, sonst "zweimal",
+5. "unsicher": wenn du dir bei der Antwort unsicher bist: warum (sonst "").
+Gib das Ergebnis als JSON-Objekt aus, ein Eintrag je Aufgabe: {"VT5-001": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "lesen": "einmal", "unsicher": ""}, ...}
+
+
+## Lernkarten bis „quader“
+Ziel des Themas: Quader und Würfel beschreiben und ihren Oberflächeninhalt berechnen – auch bei zusammengesetzten Körpern und im Alltag. Das Volumen kommt in Klasse 6.
+Merke: Quader: 6 Flächen, 12 Kanten, 8 Ecken. Kantenlänge gesamt: 4 · (a + b + c). | Oberfläche Quader: O = 2ab + 2ac + 2bc. Würfel: O = 6a². | Zusammengesetzt: Berührflächen fallen weg (je zweimal).
+### Lernkarte „Quader und Würfel beschreiben“
+Einstieg: Ein Schuhkarton, ein Ziegelstein, eine Milchpackung: Sie haben sechs rechteckige Seiten. Ein Spielwürfel ist ein besonders regelmäßiger Fall. Diese Form heißt Quader.
+Regel: Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Je 4 Kanten sind gleich lang.
+Wörter: Kante: die Linie, an der zwei Flächen zusammenstoßen; Ecke: der Punkt, an dem drei Kanten zusammenstoßen; Würfel: ein Quader mit lauter gleich langen Kanten
+Schritt 1: Ein Quader hat 12 Kanten, 8 Ecken und 6 Flächen.
+Schritt 2: Je 4 Kanten sind gleich lang: hier 5 cm, 3 cm und 2 cm.
+Schritt 3: Jede Länge viermal: 20 cm, 12 cm und 8 cm.
+Schritt 4: Zusammen sind alle Kanten 40 cm lang.
+Typischer Fehler: 5 + 3 + 2 = 10 cm ist falsch. Jede Kantenlänge kommt viermal vor: 4 · 10 cm = 40 cm.
+
+## Aufgabe VT5-115
+Mia sagt: „Ein Würfel ist auch ein Quader.“ Stimmt das?
+A) Nein, denn ein Würfel hat nur Quadrate als Flächen, ein Quader dagegen nur Rechtecke.
+B) Nein, denn ein Würfel hat 12 Kanten, ein Quader dagegen nur 8 Kanten und 6 Ecken.
+C) Ja, denn alle sechs Flächen sind Rechtecke (auch Quadrate) und stoßen im rechten Winkel zusammen.
+D) Ja, denn jeder Körper mit 6 Flächen, 12 Kanten und 8 Ecken ist ein Quader, mehr braucht man nicht.
+Antwort: ein Buchstabe
+
+## Lernkarten bis „oberflaeche“
+Ziel des Themas: Quader und Würfel beschreiben und ihren Oberflächeninhalt berechnen – auch bei zusammengesetzten Körpern und im Alltag. Das Volumen kommt in Klasse 6.
+Merke: Quader: 6 Flächen, 12 Kanten, 8 Ecken. Kantenlänge gesamt: 4 · (a + b + c). | Oberfläche Quader: O = 2ab + 2ac + 2bc. Würfel: O = 6a². | Zusammengesetzt: Berührflächen fallen weg (je zweimal).
+### Lernkarte „Quader und Würfel beschreiben“
+Einstieg: Ein Schuhkarton, ein Ziegelstein, eine Milchpackung: Sie haben sechs rechteckige Seiten. Ein Spielwürfel ist ein besonders regelmäßiger Fall. Diese Form heißt Quader.
+Regel: Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Je 4 Kanten sind gleich lang.
+Wörter: Kante: die Linie, an der zwei Flächen zusammenstoßen; Ecke: der Punkt, an dem drei Kanten zusammenstoßen; Würfel: ein Quader mit lauter gleich langen Kanten
+Schritt 1: Ein Quader hat 12 Kanten, 8 Ecken und 6 Flächen.
+Schritt 2: Je 4 Kanten sind gleich lang: hier 5 cm, 3 cm und 2 cm.
+Schritt 3: Jede Länge viermal: 20 cm, 12 cm und 8 cm.
+Schritt 4: Zusammen sind alle Kanten 40 cm lang.
+Typischer Fehler: 5 + 3 + 2 = 10 cm ist falsch. Jede Kantenlänge kommt viermal vor: 4 · 10 cm = 40 cm.
+### Lernkarte „Oberflächeninhalt des Quaders“
+Einstieg: Du willst einen Schuhkarton ganz mit Geschenkpapier bekleben. Oben, unten, vorne, hinten, links und rechts: Alle sechs Flächen zusammen ergeben den Oberflächeninhalt.
+Regel: Addiere alle 6 Flächen, je zwei sind gleich groß. Beim Würfel: O = 6 · a · a.
+Wörter: Oberflächeninhalt: alle 6 Flächen zusammengezählt; abgekürzt O; Flächenpaar: zwei gegenüberliegende, gleich große Flächen
+Schritt 1: Oben und unten: 2 · 5 cm · 3 cm = 30 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / ?; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 2: Vorne und hinten: 2 · 5 cm · 2 cm = 20 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 3: Links und rechts: 2 · 3 cm · 2 cm = 12 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²]
+Schritt 4: Jedes Flächenpaar addiert: 30 + 20 + 12 = 62 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²; alle 6 /  /  / 62 cm²]
+Typischer Fehler: Nur die drei sichtbaren Flächen addieren ergibt 31 cm². Auch der Boden will beklebt werden: Es ist doppelt so viel.
+
+## Aufgabe VT5-116
+Ein Würfel hat eine Oberfläche von 150 cm². Ein Quader hat als Boden ein Quadrat, das genauso groß ist wie eine Fläche des Würfels. Der Quader ist 2 cm hoch. Wie groß ist die Oberfläche des Quaders?
+Antwort: eine Zahl
+
+## Aufgabe VT5-119
+Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Ein Würfel hat die Kantenlänge 6 cm. Wie groß ist die Oberfläche des Quaders? Um wie viele cm² ist die Oberfläche des Würfels größer?
+Felder zum Ausfüllen: Oberfläche des Quaders: □ cm², Unterschied: □ cm²  (Hinweis: Je Feld eine ganze Zahl.)
+Antwort: Liste der Zahlen in der Reihenfolge der Felder
+
+## Aufgabe VT5-120
+Ein Quader ist 8 cm lang, 5 cm breit und 3 cm hoch. Die Tabelle zeigt die Flächenpaare. Wie groß sind die Flächen vorne und hinten zusammen? Und wie groß ist die ganze Oberfläche?
+[Tabelle: Flächenpaar / Anzahl / Rechnung / cm²; oben und unten / 2 / 8 · 5 / 80; vorne und hinten / 2 / 8 · 3 / ?; links und rechts / 2 / 5 · 3 / ?]
+Felder zum Ausfüllen: vorne und hinten: □ cm², ganze Oberfläche: □ cm²  (Hinweis: Je Feld eine ganze Zahl.)
+Antwort: Liste der Zahlen in der Reihenfolge der Felder
+
+## Lernkarten bis „zusammengesetzt“
+Ziel des Themas: Quader und Würfel beschreiben und ihren Oberflächeninhalt berechnen – auch bei zusammengesetzten Körpern und im Alltag. Das Volumen kommt in Klasse 6.
+Merke: Quader: 6 Flächen, 12 Kanten, 8 Ecken. Kantenlänge gesamt: 4 · (a + b + c). | Oberfläche Quader: O = 2ab + 2ac + 2bc. Würfel: O = 6a². | Zusammengesetzt: Berührflächen fallen weg (je zweimal).
+### Lernkarte „Quader und Würfel beschreiben“
+Einstieg: Ein Schuhkarton, ein Ziegelstein, eine Milchpackung: Sie haben sechs rechteckige Seiten. Ein Spielwürfel ist ein besonders regelmäßiger Fall. Diese Form heißt Quader.
+Regel: Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Je 4 Kanten sind gleich lang.
+Wörter: Kante: die Linie, an der zwei Flächen zusammenstoßen; Ecke: der Punkt, an dem drei Kanten zusammenstoßen; Würfel: ein Quader mit lauter gleich langen Kanten
+Schritt 1: Ein Quader hat 12 Kanten, 8 Ecken und 6 Flächen.
+Schritt 2: Je 4 Kanten sind gleich lang: hier 5 cm, 3 cm und 2 cm.
+Schritt 3: Jede Länge viermal: 20 cm, 12 cm und 8 cm.
+Schritt 4: Zusammen sind alle Kanten 40 cm lang.
+Typischer Fehler: 5 + 3 + 2 = 10 cm ist falsch. Jede Kantenlänge kommt viermal vor: 4 · 10 cm = 40 cm.
+### Lernkarte „Oberflächeninhalt des Quaders“
+Einstieg: Du willst einen Schuhkarton ganz mit Geschenkpapier bekleben. Oben, unten, vorne, hinten, links und rechts: Alle sechs Flächen zusammen ergeben den Oberflächeninhalt.
+Regel: Addiere alle 6 Flächen, je zwei sind gleich groß. Beim Würfel: O = 6 · a · a.
+Wörter: Oberflächeninhalt: alle 6 Flächen zusammengezählt; abgekürzt O; Flächenpaar: zwei gegenüberliegende, gleich große Flächen
+Schritt 1: Oben und unten: 2 · 5 cm · 3 cm = 30 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / ?; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 2: Vorne und hinten: 2 · 5 cm · 2 cm = 20 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 3: Links und rechts: 2 · 3 cm · 2 cm = 12 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²]
+Schritt 4: Jedes Flächenpaar addiert: 30 + 20 + 12 = 62 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²; alle 6 /  /  / 62 cm²]
+Typischer Fehler: Nur die drei sichtbaren Flächen addieren ergibt 31 cm². Auch der Boden will beklebt werden: Es ist doppelt so viel.
+### Lernkarte „Oberflächen im Alltag“
+Einstieg: Ein Aquarium ist oben offen, es hat keinen Deckel. Wer das Glas ausrechnet, darf den Deckel nicht mitzählen. Überlege zuerst, welche Flächen wirklich da sind.
+Regel: Zähle nur die Flächen, die wirklich da sind. Aquarium ohne Deckel, Zimmer ohne Boden, Fenster abziehen.
+Wörter: Aquarium: ein Glasbehälter für Fische; keinen Deckel: die obere Fläche fehlt
+Schritt 1: Das Aquarium ist 60 cm lang, 30 cm breit und 40 cm hoch.
+Schritt 2: Boden: 60 · 30 = 1 800 cm². [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / ?; links, rechts / 2 · 30 · 40 / ?; Deckel / fehlt / 0; Glas / zusammen / ?]
+Schritt 3: Wände: 4 800 cm² vorne und hinten, 2 400 cm² links und rechts. [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / 4 800; links, rechts / 2 · 30 · 40 / 2 400; Deckel / fehlt / 0; Glas / zusammen / ?]
+Schritt 4: Glas zusammen: 1 800 + 4 800 + 2 400 = 9 000 cm². [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / 4 800; links, rechts / 2 · 30 · 40 / 2 400; Deckel / fehlt / 0; Glas / zusammen / 9 000]
+Typischer Fehler: Die volle Oberfläche nehmen, obwohl der Deckel fehlt, ist falsch. Zähle nur das Glas, das es wirklich gibt.
+### Lernkarte „Zusammengesetzte Körper“
+Einstieg: Du klebst drei Spielwürfel zu einer Reihe zusammen und malst sie an. Die Klebeflächen kannst du nicht anmalen, sie liegen innen. Sie heißen Berührflächen.
+Regel: Einzeloberflächen addieren, dann jede Berührfläche zweimal abziehen.
+Wörter: Berührfläche: eine Fläche, an der zwei Körper aneinanderstoßen; sie liegt innen
+Schritt 1: Jeder Würfel hat 6 Quadrate zu 1 cm²: zusammen 18.
+Schritt 2: An 2 Klebestellen liegen je 2 Quadrate aufeinander: 4 fallen weg.
+Schritt 3: 18 − 4 = 14. Die Oberfläche ist 14 cm².
+Typischer Fehler: 3 · 6 cm² = 18 cm² ist falsch. Die Berührflächen liegen innen und gehören nicht zur Oberfläche.
+
+## Aufgabe VT5-126
+Acht gleiche Würfel mit der Kantenlänge 1 cm werden zuerst zu einem großen Würfel (2 mal 2 mal 2) geklebt. Dieselben acht Würfel werden dann umgebaut zu einem flachen Quader aus 2 mal 4 Würfeln, der auf dem Tisch liegt. Um wie viele cm² ist die Oberfläche des flachen Quaders größer als die des großen Würfels?
+Antwort: eine Zahl
+
+## Lernkarten bis „verstehen“
+Ziel des Themas: Quader und Würfel beschreiben und ihren Oberflächeninhalt berechnen – auch bei zusammengesetzten Körpern und im Alltag. Das Volumen kommt in Klasse 6.
+Merke: Quader: 6 Flächen, 12 Kanten, 8 Ecken. Kantenlänge gesamt: 4 · (a + b + c). | Oberfläche Quader: O = 2ab + 2ac + 2bc. Würfel: O = 6a². | Zusammengesetzt: Berührflächen fallen weg (je zweimal).
+### Lernkarte „Quader und Würfel beschreiben“
+Einstieg: Ein Schuhkarton, ein Ziegelstein, eine Milchpackung: Sie haben sechs rechteckige Seiten. Ein Spielwürfel ist ein besonders regelmäßiger Fall. Diese Form heißt Quader.
+Regel: Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Je 4 Kanten sind gleich lang.
+Wörter: Kante: die Linie, an der zwei Flächen zusammenstoßen; Ecke: der Punkt, an dem drei Kanten zusammenstoßen; Würfel: ein Quader mit lauter gleich langen Kanten
+Schritt 1: Ein Quader hat 12 Kanten, 8 Ecken und 6 Flächen.
+Schritt 2: Je 4 Kanten sind gleich lang: hier 5 cm, 3 cm und 2 cm.
+Schritt 3: Jede Länge viermal: 20 cm, 12 cm und 8 cm.
+Schritt 4: Zusammen sind alle Kanten 40 cm lang.
+Typischer Fehler: 5 + 3 + 2 = 10 cm ist falsch. Jede Kantenlänge kommt viermal vor: 4 · 10 cm = 40 cm.
+### Lernkarte „Oberflächeninhalt des Quaders“
+Einstieg: Du willst einen Schuhkarton ganz mit Geschenkpapier bekleben. Oben, unten, vorne, hinten, links und rechts: Alle sechs Flächen zusammen ergeben den Oberflächeninhalt.
+Regel: Addiere alle 6 Flächen, je zwei sind gleich groß. Beim Würfel: O = 6 · a · a.
+Wörter: Oberflächeninhalt: alle 6 Flächen zusammengezählt; abgekürzt O; Flächenpaar: zwei gegenüberliegende, gleich große Flächen
+Schritt 1: Oben und unten: 2 · 5 cm · 3 cm = 30 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / ?; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 2: Vorne und hinten: 2 · 5 cm · 2 cm = 20 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / ?]
+Schritt 3: Links und rechts: 2 · 3 cm · 2 cm = 12 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²]
+Schritt 4: Jedes Flächenpaar addiert: 30 + 20 + 12 = 62 cm². [Tabelle: oben und unten / 2 / 5 cm · 3 cm / 30 cm²; vorne und hinten / 2 / 5 cm · 2 cm / 20 cm²; links und rechts / 2 / 3 cm · 2 cm / 12 cm²; alle 6 /  /  / 62 cm²]
+Typischer Fehler: Nur die drei sichtbaren Flächen addieren ergibt 31 cm². Auch der Boden will beklebt werden: Es ist doppelt so viel.
+### Lernkarte „Oberflächen im Alltag“
+Einstieg: Ein Aquarium ist oben offen, es hat keinen Deckel. Wer das Glas ausrechnet, darf den Deckel nicht mitzählen. Überlege zuerst, welche Flächen wirklich da sind.
+Regel: Zähle nur die Flächen, die wirklich da sind. Aquarium ohne Deckel, Zimmer ohne Boden, Fenster abziehen.
+Wörter: Aquarium: ein Glasbehälter für Fische; keinen Deckel: die obere Fläche fehlt
+Schritt 1: Das Aquarium ist 60 cm lang, 30 cm breit und 40 cm hoch.
+Schritt 2: Boden: 60 · 30 = 1 800 cm². [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / ?; links, rechts / 2 · 30 · 40 / ?; Deckel / fehlt / 0; Glas / zusammen / ?]
+Schritt 3: Wände: 4 800 cm² vorne und hinten, 2 400 cm² links und rechts. [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / 4 800; links, rechts / 2 · 30 · 40 / 2 400; Deckel / fehlt / 0; Glas / zusammen / ?]
+Schritt 4: Glas zusammen: 1 800 + 4 800 + 2 400 = 9 000 cm². [Tabelle: Boden / 60 · 30 / 1 800; vorne, hinten / 2 · 60 · 40 / 4 800; links, rechts / 2 · 30 · 40 / 2 400; Deckel / fehlt / 0; Glas / zusammen / 9 000]
+Typischer Fehler: Die volle Oberfläche nehmen, obwohl der Deckel fehlt, ist falsch. Zähle nur das Glas, das es wirklich gibt.
+### Lernkarte „Zusammengesetzte Körper“
+Einstieg: Du klebst drei Spielwürfel zu einer Reihe zusammen und malst sie an. Die Klebeflächen kannst du nicht anmalen, sie liegen innen. Sie heißen Berührflächen.
+Regel: Einzeloberflächen addieren, dann jede Berührfläche zweimal abziehen.
+Wörter: Berührfläche: eine Fläche, an der zwei Körper aneinanderstoßen; sie liegt innen
+Schritt 1: Jeder Würfel hat 6 Quadrate zu 1 cm²: zusammen 18.
+Schritt 2: An 2 Klebestellen liegen je 2 Quadrate aufeinander: 4 fallen weg.
+Schritt 3: 18 − 4 = 14. Die Oberfläche ist 14 cm².
+Typischer Fehler: 3 · 6 cm² = 18 cm² ist falsch. Die Berührflächen liegen innen und gehören nicht zur Oberfläche.
+### Lernkarte „Quader-Aussagen prüfen“
+Einstieg: Zwei Geschenkkartons sind Würfel, der große hat doppelt so lange Kanten. Braucht er doppelt so viel Papier? Das prüfst du mit einem Zahlenbeispiel.
+Regel: Prüfe Aussagen mit einem Zahlenbeispiel. Achte darauf, ob cm, cm² oder cm³ gefragt ist.
+Wörter: Zahlenbeispiel: eine Rechnung mit ausgedachten, bequemen Zahlen
+Schritt 1: Kante 1 cm: O = 6 · 1 · 1 = 6 cm².
+Schritt 2: Kante 2 cm: O = 6 · 2 · 2 = 24 cm². [Bild ohne Text]
+Schritt 3: 24 ist viermal 6. Doppelt so viel Papier stimmt also nicht.
+Typischer Fehler: Kanten, Oberfläche und Volumen wachsen verschieden. Bei doppelter Kante: Oberfläche vierfach, Volumen achtfach.
+
+## Aufgabe VT5-131
+Lena sagt: „Sind bei zwei Quadern alle Kanten zusammen gleich lang, haben sie dieselbe Oberfläche.“ Quader A ist 6 cm lang, 2 cm breit, 2 cm hoch. Quader B ist 4 cm lang, 3 cm breit, 3 cm hoch. Wie lang sind alle Kanten von A zusammen? Wie groß ist die Oberfläche von A? Und die von B?
+Felder zum Ausfüllen: Kanten von A: □ cm, O von A: □ cm², O von B: □ cm²  (Hinweis: Je Feld eine ganze Zahl.)
+Antwort: Liste der Zahlen in der Reihenfolge der Felder
+
+## Aufgabe VT5-134
+Mia macht bei einem Würfel jede Kante dreimal so lang. Was passiert mit der Länge aller Kanten zusammen und mit der Oberfläche?
+A) Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.
+B) Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.
+C) Die Länge aller Kanten wird dreimal so groß, die Oberfläche neunmal so groß, denn Kanten sind Längen und Flächen sind Länge mal Breite.
+D) Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal.
+Antwort: ein Buchstabe
+
+## Aufgabe VT5-135
+Ein Würfel hat die Kantenlänge 6 cm. Dann wird die Kante halbiert. Wie groß ist die Oberfläche des kleinen Würfels? Die Oberfläche des großen Würfels ist wievielmal so groß wie die des kleinen?
+Felder zum Ausfüllen: kleiner Würfel: □ cm², großer Würfel ist □-mal so groß wie der kleine  (Hinweis: Je Feld eine ganze Zahl.)
+Antwort: Liste der Zahlen in der Reihenfolge der Felder

@@ -1,25 +1,31 @@
 -- STUFE3-REGEL – zu leichte Stufe-3-Aufgaben zählen nicht als „schwere Aufgabe“ für die Landung (Probelauf – rollt am Ende ALLES zurück).
 -- Erzeugt von tools/tests/stufe3_regel_einspielen.py – nicht von Hand ändern. Test: tools/tests/stufe3_regel_test.py. Plan: inhalte/plan/stufe3-regel.md.
+-- Reihenfolge (Urteil 1391): 1. DIESES Paket mit Schalter stufe3_nicht_schwer_an = 0 (Regel noch nicht aktiv, nur Feld schwer_zaehlt sichtbar);
+--   2. App, die schwer_zaehlt beachtet; 3. erst dann stufe3_regel_einschalten.sql (Schalter 1).
 -- Neu: Tabelle schule.aufgabe_nicht_schwer (380 Aufgaben aus inhalte/plan/stufe3-regel-liste.json, Zuordnung über Erkennungs-Hash + Lernziel, sonst
---      zusätzlich die Einheit des Themas; genau eine Aufgabe je Eintrag), Funktion schule.aufgabe_schwer_zaehlt(schule.aufgabe) (md5 db1f7cf57f4170a7e05142299d80f3b6), Regel stufe3_nicht_schwer_an = 1.
--- Geändert: schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone) an GENAU EINER Stelle (dort, wo schwer_ok gesetzt wird):
+--      zusätzlich die Einheit des Themas; genau eine Aufgabe je Eintrag), Funktionen schule.aufgabe_schwer_zaehlt(schule.aufgabe) (md5 c8c707366e80947727af5009f51aea27) und
+--      schule.stufe3_uebungen_markieren(jsonb) (md5 078031833c786be696294455eaf76959), Regel stufe3_nicht_schwer_an = 0 (eine schon vorhandene Regel mit anderem Wert -> Abbruch).
+-- Geändert: schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone) an GENAU EINER Stelle (dort, wo schwer_ok gesetzt wird; harte Bindung an md5 28265ece5fe8745fd0d985a1a4312488):
 --   alt: if a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) then k.schwer_ok := true; end if;
 --   neu: if a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL
---   karte_landet, etappen_stand und alle übrigen Funktionen bleiben unverändert. Aufgaben werden nicht geändert. Bestehende Karten bleiben, wie sie sind.
--- Weiche: Tabelle, Funktion, Stelle alle alt -> anlegen/ändern; alle neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
+-- Geändert: schule.einheit_lesen_intern(bigint, bigint) an GENAU EINER Stelle (Rückgabe, Feld uebungen; Bindung NUR über die Stelle (genau einmal), md5 noch nicht live gelesen: tools/tests/aus/stufe3_regel_einheit_lesen.sql, dann EL_LIVE_MD5 setzen):
+--   alt: 'uebungen', v_ueb,
+--   neu: 'uebungen', schule.stufe3_uebungen_markieren(v_ueb),
+--   karte_landet, etappen_stand, test_starten_intern und alle übrigen Funktionen bleiben unverändert. Aufgaben und Karten bleiben, wie sie sind.
+-- Weiche: Tabelle, zwei Funktionen, zwei Stellen alle alt -> anlegen/ändern; alle neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
 -- Kein DROP, kein DELETE, kein Trigger.
 do $s3r$
 declare
-  fehler text[] := '{}'; z text[] := '{}'; d text; d_kb_alt text; d_kb_neu text; n int; n_alt int; n_neu int; v_kurz text; r record; v_l bigint; v_a bigint;
-  v_b bigint; v_ok boolean; v_nicht text := '';
+  fehler text[] := '{}'; z text[] := '{}'; d text; d_kb_alt text; d_kb_neu text; d_el_alt text; d_el_neu text; n int; n_alt int; n_neu int; v_kurz text;
+  r record; v_l bigint; v_a bigint; v_b bigint; v_j jsonb; v_nicht text := '';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  foreach d in array array['schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)', 'schule.aufgabe_zaehlt(schule.aufgabe)', 'schule.wd_regel(text, integer)', 'schule.thema_einheit(bigint)'] loop
+  foreach d in array array['schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)', 'schule.einheit_lesen_intern(bigint, bigint)', 'schule.aufgabe_zaehlt(schule.aufgabe)', 'schule.wd_regel(text, integer)', 'schule.thema_einheit(bigint)'] loop
     if to_regprocedure(d) is null then fehler := fehler || format('Voraussetzung fehlt: %s', d); end if;
   end loop;
   if to_regclass('schule.regel') is null then fehler := fehler || text 'Voraussetzung fehlt: schule.regel'; end if;
   if cardinality(fehler) > 0 then raise exception 'STUFE3-REGEL ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  -- Zustand
+  -- Zustand 1: karte_buchen
   d_kb_alt := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'));
   z := z || case when ((length(d_kb_alt) - length(replace(d_kb_alt, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL', ''))) / 224) = 1 and position('if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;' in d_kb_alt) = 0 then 'neu'
                  when ((length(d_kb_alt) - length(replace(d_kb_alt, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;', ''))) / 172) = 1 and position('STUFE3-REGEL' in d_kb_alt) = 0 then 'alt'
@@ -30,15 +36,29 @@ begin
     fehler := fehler || format('karte_buchen hat nicht den geprüften Stand (md5 %s, erwartet 28265ece5fe8745fd0d985a1a4312488)', md5(d_kb_alt)); end if;
   if z[1] = 'neu' and md5(replace(d_kb_alt, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL', 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;')) <> '28265ece5fe8745fd0d985a1a4312488' then
     fehler := fehler || format('karte_buchen: neuer Stand passt nicht zum geprüften (md5 %s)', md5(d_kb_alt)); end if;
+  -- Zustand 2: Tabelle
   z := z || case when to_regclass('schule.aufgabe_nicht_schwer') is null then 'alt'
                  when (select string_agg(c.column_name || ':' || c.data_type || ':' || c.is_nullable, ',' order by c.ordinal_position) from information_schema.columns c
                         where c.table_schema = 'schule' and c.table_name = 'aufgabe_nicht_schwer') = 'aufgabe_id:bigint:NO,schluessel:text:NO,grund:text:YES,quelle:text:NO,am:timestamp with time zone:NO' then 'neu' else 'sonst' end;
   if z[2] = 'sonst' then fehler := fehler || text 'schule.aufgabe_nicht_schwer vorhanden, aber anders gebaut'; end if;
+  -- Zustand 3 und 4: Funktionen
   z := z || case when to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)') is null then 'alt'
-                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)')) = 'db1f7cf57f4170a7e05142299d80f3b6' then 'neu' else 'sonst' end;
+                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)')) = 'c8c707366e80947727af5009f51aea27' then 'neu' else 'sonst' end;
   if z[3] = 'sonst' then fehler := fehler || text 'schule.aufgabe_schwer_zaehlt(schule.aufgabe) vorhanden, aber nicht im geprüften Stand'; end if;
+  z := z || case when to_regprocedure('schule.stufe3_uebungen_markieren(jsonb)') is null then 'alt'
+                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.stufe3_uebungen_markieren(jsonb)')) = '078031833c786be696294455eaf76959' then 'neu' else 'sonst' end;
+  if z[4] = 'sonst' then fehler := fehler || text 'schule.stufe3_uebungen_markieren(jsonb) vorhanden, aber nicht im geprüften Stand'; end if;
+  -- Zustand 5: einheit_lesen_intern (Feld uebungen)
+  d_el_alt := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.einheit_lesen_intern(bigint, bigint)'));
+  z := z || case when ((length(d_el_alt) - length(replace(d_el_alt, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', ''))) / 52) = 1 and position('''uebungen'', v_ueb,' in d_el_alt) = 0 then 'neu'
+                 when ((length(d_el_alt) - length(replace(d_el_alt, '''uebungen'', v_ueb,', ''))) / 18) = 1 and position('stufe3_uebungen_markieren' in d_el_alt) = 0 then 'alt'
+                 else 'sonst' end;
+  if z[5] = 'sonst' then fehler := fehler || format('einheit_lesen_intern: Stelle „%s“ nicht genau einmal (md5 %s)', '''uebungen'', v_ueb,', md5(d_el_alt)); end if;
   n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
+  -- Schalter: beim ersten Einspielen darf keine Regel mit anderem Wert als 0 vorhanden sein (sonst wirkte die Regel vor der App)
+  if n_alt > 0 and exists (select 1 from schule.regel rg where rg.schluessel = 'stufe3_nicht_schwer_an' and rg.wert is distinct from '0'::jsonb) then
+    fehler := fehler || format('Regel stufe3_nicht_schwer_an schon vorhanden mit Wert %s (erwartet 0)', (select rg.wert from schule.regel rg where rg.schluessel = 'stufe3_nicht_schwer_an')); end if;
   -- Zuordnung: genau eine Aufgabe je Eintrag, keine doppelt
   for r in with liste(nr, schluessel, thema, lz, h, grund) as (values
     (1, 'T:geometrie.grundbegriffe#23', 'geometrie.grundbegriffe', 'koordinaten', '47450f8ee6fa2ab006db75f26b752495', 'Einzelner Rechen- oder Regelfehler: Grundbegriff oder Koordinatenregel prüfen; Nachrechnen dieses einen Schritts genügt.'),
@@ -438,10 +458,10 @@ begin
       fehler := fehler || format('Zuordnung: %s von %s ohne genau eine Aufgabe, %s verschieden: %s', r.fehlt, r.alle, r.verschieden, left(coalesce(r.liste_fehlt, '–'), 300)); end if;
   end loop;
   if cardinality(fehler) > 0 then raise exception 'STUFE3-REGEL ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  insert into schule.regel (schluessel, wert, hinweis) values ('stufe3_nicht_schwer_an', '1'::jsonb, 'STUFE3-REGEL: 1 = Aufgaben aus schule.aufgabe_nicht_schwer zählen nicht als schwere Aufgabe für die Landung (Schutzregel: hat eine Etappe keine verbleibende schwere Aufgabe, zählt dort jede); 0 = wie bisher') on conflict (schluessel) do nothing;
   if n_alt = 0 then
     v_kurz := 'schon eingespielt, nichts geändert';
   else
+    insert into schule.regel (schluessel, wert, hinweis) values ('stufe3_nicht_schwer_an', '0'::jsonb, 'STUFE3-REGEL: 1 = Aufgaben aus schule.aufgabe_nicht_schwer zählen nicht als schwere Aufgabe für die Landung (Schutzregel: hat eine Etappe keine verbleibende schwere Aufgabe, zählt dort jede); 0 = wie bisher. Auf 1 nur mit stufe3_regel_einschalten.sql, wenn die App das Feld schwer_zaehlt beachtet') on conflict (schluessel) do nothing;
     execute $s3x$create table schule.aufgabe_nicht_schwer (
   aufgabe_id bigint primary key references schule.aufgabe(id),
   schluessel text not null,          -- Register-Schlüssel (T:/R:/B:) der Zweitdurchsicht
@@ -459,7 +479,7 @@ as $function$
   -- STUFE3-REGEL: zählt die (schon als Stufe 3 mit schwerem Typ erkannte) Aufgabe als „schwere Aufgabe“ für die Landung?
   -- Nein nur, wenn der Schalter an ist, die Aufgabe in schule.aufgabe_nicht_schwer steht UND ihre Etappe noch eine andere echte schwere Aufgabe hat
   -- (Übung, freigegeben, zählend, Stufe 3 mit schwerem Typ, nicht gelistet). Schutzregel: ohne verbleibende schwere Aufgabe zählt jede.
-  select schule.wd_regel('stufe3_nicht_schwer_an', 1) <> 1
+  select schule.wd_regel('stufe3_nicht_schwer_an', 0) <> 1
       or not exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = a.id)
       or not exists (select 1 from schule.aufgabe b
                       where b.einheit_id = a.einheit_id and b.variante_gruppe = a.variante_gruppe and b.pool = 'uebung' and b.freigegeben
@@ -469,6 +489,21 @@ $function$
 $s3x$;
     execute $s3x$revoke all on function schule.aufgabe_schwer_zaehlt(schule.aufgabe) from public$s3x$;
     execute $s3x$comment on function schule.aufgabe_schwer_zaehlt(schule.aufgabe) is 'STUFE3-REGEL: zählt eine Stufe-3-Aufgabe als schwere Aufgabe für die Landung (Liste zu leichter Aufgaben, Schalter, Schutzregel) – nur lesen'$s3x$;
+    execute $s3x$create or replace function schule.stufe3_uebungen_markieren(p_uebungen jsonb)
+ returns jsonb language sql stable set search_path to ''
+as $function$
+  -- STUFE3-REGEL-C: ergänzt je Übung (Objekt mit id) das Feld schwer_zaehlt = setzt eine richtige Lösung dieser Aufgabe die schwere Aufgabe der Etappe
+  -- (Stufe 3 mit schwerem Typ wie in karte_buchen, zählender Rechenbeleg, schule.aufgabe_schwer_zaehlt: Liste, Schalter, Schutzregel). Sonst unverändert.
+  select case when jsonb_typeof(p_uebungen) = 'array' then coalesce((
+    select jsonb_agg(case when jsonb_typeof(x.e) = 'object' then x.e || jsonb_build_object('schwer_zaehlt', coalesce(
+             (select a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) and schule.aufgabe_zaehlt(a) and schule.aufgabe_schwer_zaehlt(a)
+                from schule.aufgabe a where a.id = case when x.e->>'id' ~ '^[0-9]+$' then (x.e->>'id')::bigint end), false))
+                     else x.e end order by x.n)
+      from jsonb_array_elements(p_uebungen) with ordinality x(e, n)), '[]'::jsonb) else p_uebungen end;
+$function$
+$s3x$;
+    execute $s3x$revoke all on function schule.stufe3_uebungen_markieren(jsonb) from public$s3x$;
+    execute $s3x$comment on function schule.stufe3_uebungen_markieren(jsonb) is 'STUFE3-REGEL-C: Feld schwer_zaehlt je Übung in schule_einheit_lesen (uebungen) – nur lesen'$s3x$;
     with liste(nr, schluessel, thema, lz, h, grund) as (values
     (1, 'T:geometrie.grundbegriffe#23', 'geometrie.grundbegriffe', 'koordinaten', '47450f8ee6fa2ab006db75f26b752495', 'Einzelner Rechen- oder Regelfehler: Grundbegriff oder Koordinatenregel prüfen; Nachrechnen dieses einen Schritts genügt.'),
     (2, 'T:geometrie.winkel#11', 'geometrie.winkel', 'ergaenzen', '236fcd33463907108f997b5df140c74b', 'Einzelner Rechen- oder Regelfehler: Winkelsumme oder Winkelart anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt.'),
@@ -863,52 +898,85 @@ $s3x$;
     insert into schule.aufgabe_nicht_schwer (aufgabe_id, schluessel, grund, quelle) select zu.aufgabe_id, zu.schluessel, zu.grund, 'stufe3-zweitdurchsicht 03.12.2026 (beide Leser: zu leicht)' from zu;
     d := pg_get_functiondef(to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'));
     execute replace(d, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;', 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL');
+    d := pg_get_functiondef(to_regprocedure('schule.einheit_lesen_intern(bigint, bigint)'));
+    execute replace(d, '''uebungen'', v_ueb,', '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),');
     v_kurz := 'eingespielt';
   end if;
   -- Selbstprüfung
   d_kb_neu := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'));
+  d_el_neu := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('schule.einheit_lesen_intern(bigint, bigint)'));
   if (select count(*) from schule.aufgabe_nicht_schwer) <> 380 or position('if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL' in d_kb_neu) = 0 or position('if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;' in d_kb_neu) > 0
-     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)')) is distinct from 'db1f7cf57f4170a7e05142299d80f3b6'
+     or ((length(d_el_neu) - length(replace(d_el_neu, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', ''))) / 52) <> 1 or position('''uebungen'', v_ueb,' in d_el_neu) > 0
+     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)')) is distinct from 'c8c707366e80947727af5009f51aea27'
+     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.stufe3_uebungen_markieren(jsonb)')) is distinct from '078031833c786be696294455eaf76959'
+     or not exists (select 1 from schule.regel rg where rg.schluessel = 'stufe3_nicht_schwer_an')
      or exists (select 1 from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where a.stufe <> 3) then
     raise exception 'STUFE3-REGEL ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;
-  -- gelistete Aufgaben in Etappen mit verbleibender schwerer Aufgabe zählen nicht mehr, Schutzregel-Etappen weiter
-  select count(*) filter (where not schule.aufgabe_schwer_zaehlt(a)), count(*) filter (where schule.aufgabe_schwer_zaehlt(a))
+  -- bei Schalter 1: gelistete Aufgaben in Etappen mit verbleibender schwerer Aufgabe zählen nicht mehr, Schutzregel-Etappen weiter
+  select count(*) filter (where exists (select 1 from schule.aufgabe b where b.einheit_id = a.einheit_id and b.variante_gruppe = a.variante_gruppe and b.pool = 'uebung' and b.freigegeben
+                        and schule.aufgabe_zaehlt(b) and b.stufe = 3 and (b.typ is null or b.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung'))
+                        and not exists (select 1 from schule.aufgabe_nicht_schwer m where m.aufgabe_id = b.id))), count(*) filter (where not exists (select 1 from schule.aufgabe b where b.einheit_id = a.einheit_id and b.variante_gruppe = a.variante_gruppe and b.pool = 'uebung' and b.freigegeben
+                        and schule.aufgabe_zaehlt(b) and b.stufe = 3 and (b.typ is null or b.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung'))
+                        and not exists (select 1 from schule.aufgabe_nicht_schwer m where m.aufgabe_id = b.id)))
     into n, n_neu from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id where a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung'));
-  v_kurz := format('%s; karte_buchen md5 %s -> %s; %s Aufgaben gelistet, davon zählen %s nicht mehr als schwer, %s weiter (Schutzregel oder kein schwerer Typ/Übung); '
-                   '%s in nicht freigegebener Einheit (eingetragen, wirken ab Freigabe)',
-                   v_kurz, md5(d_kb_alt), md5(d_kb_neu), (select count(*) from schule.aufgabe_nicht_schwer), n, n_neu,
+  v_kurz := format('%s; Schalter %s; kb %s -> %s; el %s -> %s; %s gelistet, bei Schalter 1 zählen %s nicht mehr als schwer, %s weiter (Schutzregel); '
+                   '%s in nicht freigegebener Einheit',
+                   v_kurz, schule.wd_regel('stufe3_nicht_schwer_an', 0), left(md5(d_kb_alt), 8), left(md5(d_kb_neu), 8), md5(d_el_alt), left(md5(d_el_neu), 8),
+                   (select count(*) from schule.aufgabe_nicht_schwer), n, n_neu,
                    (select count(*) from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id join schule.einheit e on e.id = a.einheit_id
                      where e.status not in ('geprueft', 'freigegeben')));
 
-  -- nur Probelauf: karte_buchen beim Testkind (Untertransaktion): gelistete Aufgabe setzt schwer_ok nicht, eine verbleibende schwere Aufgabe schon
+  -- nur Probelauf: Testkind, gelistete Aufgabe v_a einer freigegebenen Etappe mit verbleibender echter schwerer Aufgabe v_b (Untertransaktion, Schalter hin und her)
   select l.id into v_l from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1;
   select x.aufgabe_id, (select b.id from schule.aufgabe b where b.einheit_id = a.einheit_id and b.variante_gruppe = a.variante_gruppe and b.pool = 'uebung'
                           and b.freigegeben and schule.aufgabe_zaehlt(b) and b.stufe = 3 and (b.typ is null or b.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung'))
                           and not exists (select 1 from schule.aufgabe_nicht_schwer m where m.aufgabe_id = b.id) order by b.id limit 1)
     into v_a, v_b
     from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id join schule.einheit e on e.id = a.einheit_id
-   where v_l is not null and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a) and a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) and not schule.aufgabe_schwer_zaehlt(a)
+   where v_l is not null and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a) and a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) and exists (select 1 from schule.aufgabe b where b.einheit_id = a.einheit_id and b.variante_gruppe = a.variante_gruppe and b.pool = 'uebung' and b.freigegeben
+                        and schule.aufgabe_zaehlt(b) and b.stufe = 3 and (b.typ is null or b.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung'))
+                        and not exists (select 1 from schule.aufgabe_nicht_schwer m where m.aufgabe_id = b.id))
      and e.status in ('geprueft', 'freigegeben')
    order by x.aufgabe_id limit 1;
-  if v_a is null then v_nicht := 'karte_buchen (kein Testkind oder keine passende Aufgabe)';
+  if v_a is null then v_nicht := 'Wirkung (kein Testkind oder keine passende Aufgabe)';
   else
     begin
       insert into schule.karte_stand (lernender_id, einheit_id, lernziel) select v_l, a.einheit_id, a.variante_gruppe from schule.aufgabe a where a.id = v_a
         on conflict (lernender_id, einheit_id, lernziel) do nothing;
+      -- Schalter 0: Feld da, gelistete Aufgabe zählt noch (true), karte_buchen wie bisher
+      update schule.regel set wert = '0'::jsonb where schluessel = 'stufe3_nicht_schwer_an';
+      v_j := schule.einheit_lesen_intern(v_l, (select a.einheit_id from schule.aufgabe a where a.id = v_a));
+      if jsonb_typeof(v_j->'uebungen') is distinct from 'array' then raise exception 'S3_NICHT|einheit_lesen_intern ohne uebungen (%)', left(v_j::text, 60); end if;
+      if exists (select 1 from jsonb_array_elements(v_j->'uebungen') u where jsonb_typeof(u->'schwer_zaehlt') is distinct from 'boolean') then
+        raise exception 'S3_FALSCH|uebungen ohne Feld schwer_zaehlt'; end if;
+      if (select u->'schwer_zaehlt' from jsonb_array_elements(v_j->'uebungen') u where u->>'id' = v_a::text limit 1) is distinct from 'true'::jsonb then raise exception 'S3_FALSCH|Schalter 0: schwer_zaehlt der gelisteten Aufgabe nicht true'; end if;
+      update schule.karte_stand k set sitzt = false, schwer_ok = false, gezaehlt = '{}'::jsonb from schule.aufgabe a
+       where a.id = v_a and k.lernender_id = v_l and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe;
+      perform schule.karte_buchen(v_l, v_a, true, 0::smallint, clock_timestamp());
+      if not coalesce((select k.schwer_ok from schule.karte_stand k join schule.aufgabe a on a.id = v_a where k.lernender_id = v_l and k.einheit_id = a.einheit_id
+                 and k.lernziel = a.variante_gruppe), false) then raise exception 'S3_NICHT|Schalter 0: karte_buchen setzte schwer_ok nicht (Karte im Probe-Fall nicht offen?)'; end if;
+      -- Schalter 1: gelistete false, verbleibende true; karte_buchen folgt dem Feld
+      update schule.regel set wert = '1'::jsonb where schluessel = 'stufe3_nicht_schwer_an';
+      v_j := schule.einheit_lesen_intern(v_l, (select a.einheit_id from schule.aufgabe a where a.id = v_a));
+      if jsonb_typeof(v_j->'uebungen') is distinct from 'array' then raise exception 'S3_NICHT|einheit_lesen_intern ohne uebungen (%)', left(v_j::text, 60); end if;
+      if exists (select 1 from jsonb_array_elements(v_j->'uebungen') u where jsonb_typeof(u->'schwer_zaehlt') is distinct from 'boolean') then
+        raise exception 'S3_FALSCH|uebungen ohne Feld schwer_zaehlt'; end if;
+      if (select u->'schwer_zaehlt' from jsonb_array_elements(v_j->'uebungen') u where u->>'id' = v_a::text limit 1) is distinct from 'false'::jsonb or (select u->'schwer_zaehlt' from jsonb_array_elements(v_j->'uebungen') u where u->>'id' = v_b::text limit 1) is distinct from 'true'::jsonb then
+        raise exception 'S3_FALSCH|Schalter 1: schwer_zaehlt gelistet %, verbleibend %', (select u->'schwer_zaehlt' from jsonb_array_elements(v_j->'uebungen') u where u->>'id' = v_a::text limit 1), (select u->'schwer_zaehlt' from jsonb_array_elements(v_j->'uebungen') u where u->>'id' = v_b::text limit 1); end if;
       update schule.karte_stand k set sitzt = false, schwer_ok = false, gezaehlt = '{}'::jsonb from schule.aufgabe a
        where a.id = v_a and k.lernender_id = v_l and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe;
       perform schule.karte_buchen(v_l, v_a, true, 0::smallint, clock_timestamp());
       if (select k.schwer_ok from schule.karte_stand k join schule.aufgabe a on a.id = v_a where k.lernender_id = v_l and k.einheit_id = a.einheit_id
-            and k.lernziel = a.variante_gruppe) then raise exception 'S3_FALSCH|gelistete Aufgabe % hat schwer_ok gesetzt', v_a; end if;
+                 and k.lernziel = a.variante_gruppe) then raise exception 'S3_FALSCH|Schalter 1: gelistete Aufgabe % hat schwer_ok gesetzt', v_a; end if;
       perform schule.karte_buchen(v_l, v_b, true, 0::smallint, clock_timestamp());
-      v_ok := (select k.schwer_ok from schule.karte_stand k join schule.aufgabe a on a.id = v_a where k.lernender_id = v_l and k.einheit_id = a.einheit_id
-                 and k.lernziel = a.variante_gruppe);
-      raise exception 'S3_OK|%', case when v_ok then 'ja' else 'nein' end;
+      raise exception 'S3_OK|%', case when (select k.schwer_ok from schule.karte_stand k join schule.aufgabe a on a.id = v_a where k.lernender_id = v_l and k.einheit_id = a.einheit_id
+                 and k.lernziel = a.variante_gruppe) then 'ja' else 'nein' end;
     exception when others then
       if sqlerrm like 'S3_FALSCH|%' then raise exception 'STUFE3-REGEL PROBELAUF ABBRUCH: %', sqlerrm;
       elsif sqlerrm = 'S3_OK|ja' then null;
-      elsif sqlerrm = 'S3_OK|nein' then v_nicht := 'karte_buchen setzte schwer_ok auch mit der verbleibenden schweren Aufgabe nicht (Karte im Probe-Fall nicht offen?)';
-      else v_nicht := 'karte_buchen: ' || left(sqlerrm, 100); end if;
+      elsif sqlerrm = 'S3_OK|nein' then v_nicht := 'Schalter 1: verbleibende schwere Aufgabe setzte schwer_ok nicht (Karte nicht offen?)';
+      elsif sqlerrm like 'S3_NICHT|%' then v_nicht := substr(sqlerrm, 10, 100);
+      else v_nicht := 'Wirkung: ' || left(sqlerrm, 100); end if;
     end;
   end if;
   raise exception '%', left(format('STUFE3-REGEL PROBELAUF %s – %s – ALLES zurückgerollt (nichts eingespielt)',

@@ -10764,11 +10764,11 @@ test('1365-3: Aufgabenmaterial aus frage.grafik in der Fehlerzeile (Rechenkette 
 test('0.99.5: Kind-Überblick – Lernstand nicht abrufbar → „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ statt „kein Lerntag“ und Nullen; Wiederholung ohne Neuladen', async (t) => {
   const { page } = await setup(t); await page.setViewportSize({ width: 820, height: 1180 });
   let kaputt = true; await ck503(page, (a) => kaputt && a === 'schule_lernstand');
-  await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor();
-  assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag|Lerntage/); assert.equal(await page.locator('.lw-ue-woche.amp-rot').count(), 0);
+  await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.kdev'); await k.waitFor();
+  assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag|Lerntage/); assert.equal(await page.locator('.kdev .z.alt').count(), 0);
   await page.screenshot({ path: `${CK2_FOTOS}/kind-ueberblick-lernstand-503-820.png` });
   await page.evaluate(() => { window.__ohneNeuladen = 1; }); kaputt = false;
-  await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor();
+  await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.kdev .ks-w7').waitFor();
   assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1);
 });
 // ---------- 0.99.5: Freigabehindernisse aus Gegenprüfung 1372 ----------
@@ -10786,12 +10786,12 @@ test('1372-1: Netzfrist – hängende Abrufe (Lernstand, Cockpit, alte Zählung)
     await page.close(); }
   { const { page } = await setup(t); await page.setViewportSize({ width: 820, height: 1180 }); await page.addInitScript(() => { window.lernNetzFristMs = 1200; });
     let h = true; await hang(page, (a) => h && a === 'schule_lernstand');
-    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor({ timeout: 7000 });
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.kdev'); await k.waitFor({ timeout: 7000 });
     assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag/);
-    h = false; await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor(); await page.close(); }
+    h = false; await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.kdev .ks-w7').waitFor(); await page.close(); }
   for (const leer of [{ ok: true }, { ok: true, kind: { id: 1 } }]) { // HTTP 200, aber ohne Felder
     const { page } = await setup(t, { anpassen: (a, e) => (a === 'schule_lernstand' ? leer : e) }); await page.setViewportSize({ width: 820, height: 1180 });
-    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor();
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.kdev'); await k.waitFor();
     assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag/);
     await page.goto(origin + '/#/lernen'); await page.locator('.lst-z-woche dd').first().waitFor(); assert.match(await page.locator('.lst-z-woche dd').first().innerText(), /Stand gerade nicht abrufbar/);
     await page.close(); }
@@ -10843,10 +10843,10 @@ test('1372-4: Graph-Aufgabe bei 390 px – langer x-Achsentitel bleibt im Bild (
 test('1374-1: Lernstand HTTP 200 unvollständig wird nie gemerkt – „Erneut versuchen“ liest frisch und repariert (Kind-Überblick und Startseite); lerntage mit falschem Typ = unbekannt, kein Abbruch', async (t) => {
   let leer = { ok: true };
   { const { page, calls } = await setup(t, { anpassen: (a, e) => (a === 'schule_lernstand' && leer ? leer : e) }); await page.setViewportSize({ width: 820, height: 1180 });
-    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor(); assert.match(await k.innerText(), /Stand gerade nicht abrufbar/);
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.kdev'); await k.waitFor(); assert.match(await k.innerText(), /Stand gerade nicht abrufbar/);
     const n0 = calls.filter((c) => c.aktion === 'schule_lernstand' && c.daten?.lernender_id === 1).length;
     leer = null; await page.evaluate(() => { window.__ohneNeuladen = 1; });
-    await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor();
+    await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.kdev .ks-w7').waitFor();
     assert.ok(calls.filter((c) => c.aktion === 'schule_lernstand' && c.daten?.lernender_id === 1).length > n0, 'frisch gelesen'); assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1);
     // Startseite: unvollständig → unbekannt mit Wiederholung, dann repariert
     leer = { ok: true, lerntage: '2026-12-01' }; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/lernen');

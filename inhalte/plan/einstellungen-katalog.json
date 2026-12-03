@@ -452,7 +452,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Zu leichte Stufe-3-Aufgaben zählen nicht als „schwer“",
-   "erklaerung": "An: 384 Aufgaben, die die Durchsicht als zu leicht gewertet hat, zählen nicht mehr als „die schwere Aufgabe“ für die Landung (Schutzregel: hat eine Etappe keine andere schwere Aufgabe, zählt jede). Aus: wie bisher.",
+   "erklaerung": "An: 380 Aufgaben, die die Durchsicht als zu leicht gewertet hat, zählen nicht mehr als „die schwere Aufgabe“ für die Landung (Schutzregel: hat eine Etappe keine andere schwere Aufgabe, zählt jede). Aus: wie bisher.",
    "typ": "schalter",
    "min": 0,
    "max": 1,

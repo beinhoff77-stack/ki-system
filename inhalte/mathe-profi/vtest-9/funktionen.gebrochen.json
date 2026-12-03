@@ -244,9 +244,9 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Fahrt von 60 km dauert t = 60/(v − 10) Stunden, wenn v das Tempo in km/h ist. Bei welchem Tempo ergibt die Formel keinen Sinn, weil der Nenner 0 wird?"
+     "text": "Vom Tempo v (in km/h) werden 10 km/h abgezogen. Mit dem verminderten Tempo v − 10 dauert eine Fahrt von 60 km t = 60/(v − 10) Stunden. Für welches v wird der Nenner 0, sodass die Formel keinen Sinn ergibt?"
     },
-    "w": "Verboten ist das Tempo, bei dem der Nenner v − 10 gleich 0 ist: v − 10 = 0, also v = 10 km/h. Hier dreht sich das Vorzeichen nicht, weil v − 10 = 0 ist.",
+    "w": "Verboten ist das v, bei dem der Nenner v − 10 gleich 0 ist: v − 10 = 0, also v = 10 km/h. Hier dreht sich das Vorzeichen nicht, weil v − 10 = 0 ist.",
     "o": {
      "wert": 10,
      "einheit": "km/h"
@@ -1009,9 +1009,9 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Warum hat f(x) = 5/(x − 1) keine Nullstelle?"
+     "text": "Warum hat die Hyperbel f(x) = 5/(x − 1) keine Nullstelle?"
     },
-    "w": "Bei f(x) = 5/(x − 1) steht hinter dem Bruch nichts: c = 0. Dann ist die x-Achse (y = 0) die waagrechte Asymptote, und eine Asymptote erreicht der Graph nicht. Darum gibt es keine Nullstelle. Probe: f(5) = 5/4 und nicht 0.",
+    "w": "Bei der Hyperbel f(x) = 5/(x − 1) steht hinter dem Bruch nichts: c = 0. Dann ist die x-Achse (y = 0) die waagrechte Asymptote, und die erreicht der Graph dieser Hyperbel nicht. Darum gibt es keine Nullstelle. Probe: f(5) = 5/4 und nicht 0.",
     "a": [
      "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
      "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.",
@@ -1408,12 +1408,12 @@
    "thema": "funktionen.gebrochen",
    "lernkarte": "beurteilen",
    "pool": "test",
-   "typ": "begruenden",
+   "typ": "rueckwaerts",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
-   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: rückwärts denken.",
    "aufgabe": {
     "l": "beurteilen",
     "t": "beurteilen",
@@ -1421,53 +1421,77 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Gegeben ist f(x) = 6/(x − 2) + 3. Gib für jede Aussage 1 (wahr) oder 0 (falsch) an. (a) f hat die Nullstelle x = 0. (b) f nimmt den Wert 3 an. (c) Der Graph hat bei x = 2 einen Punkt.",
-     "schablone": "(a) □  (b) □  (c) □",
+     "text": "Die Hyperbel f(x) = a/(x − 2) + 3 hat die Nullstelle x = 0. Bestimme a. Gib dann den y-Wert an, den der Graph nie annimmt, und die Zahl x, die nicht zu D gehört.",
+     "schablone": "a = □; nie angenommener y-Wert: □; nicht erlaubtes x: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "(a) f(0) = 6/(0 − 2) + 3 = −3 + 3 = 0: wahr. (b) 6/(x − 2) = 0 gibt es nie: Der Wert 3 wird nie angenommen, falsch. (c) x = 2 ist nicht in D, dort gibt es keinen Punkt: falsch.",
+    "w": "Nullstelle x = 0: f(0) = a/(0 − 2) + 3 = 0, also −a/2 = −3 und a = 6. Es ist f(x) = 6/(x − 2) + 3. Der Wert 3 ist die waagrechte Asymptote und wird von dieser Hyperbel nie angenommen, denn 6/(x − 2) wird nie 0. Nicht zu D gehört x = 2.",
     "o": {
      "werte": [
-      1,
-      0,
-      0
+      6,
+      3,
+      2
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.funktionen.gleichung_form",
    "loesung_rechnung": [
-    "1",
-    "0",
-    "0"
+    "6",
+    "3",
+    "2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 0,
-     "rechnung": "0",
-     "beschreibung": "f(0) = 6/(−2) + 3 = 0 nicht nachgerechnet",
+     "antwort": -6,
+     "rechnung": "3 · (−2)",
+     "beschreibung": "bei a/(−2) = −3 das Vorzeichen übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Zahl c als a genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 1,
-     "rechnung": "1",
-     "beschreibung": "gemeint, der Graph erreiche die waagrechte Asymptote y = 3",
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "den Wert 0 der Nullstelle mit dem nie angenommenen Wert verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -3,
+     "rechnung": "−3",
+     "beschreibung": "das Vorzeichen von c gedreht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 3,
-     "antwort": 1,
-     "rechnung": "1",
-     "beschreibung": "gemeint, der Graph erreiche die senkrechte Asymptote x = 2",
+     "antwort": -2,
+     "rechnung": "−2",
+     "beschreibung": "das Vorzeichen nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die Nullstelle als verbotene Zahl genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "begruenden|drei Aussagen über eine Hyperbel prüfen"
+   "idee": "rueckwaerts|Parameter aus der Nullstelle, dann unmöglicher Wert"
   },
   {
    "kennung": "VT9-097",
@@ -1516,7 +1540,7 @@
       ]
      }
     },
-    "w": "Ein Bruch mit Zähler 2 wird nie 0. Bei x = −1 ist der Nenner 0, dort ist f nicht definiert. Der Wert −3 ist die waagrechte Asymptote und wird nie angenommen: 0-mal.",
+    "w": "Bei dieser Hyperbel wird 2/(x + 1) nie 0. Bei x = −1 ist der Nenner 0, dort ist f nicht definiert. Der Wert −3 ist die waagrechte Asymptote und wird nie angenommen: 0-mal.",
     "o": {
      "werte": [
       3,
@@ -1577,7 +1601,7 @@
     "f": {
      "text": "Mia sagt: „Die Funktion f(x) = 1/(x − 2) wird bei x = 2 gleich 0.“ Was stimmt?"
     },
-    "w": "Bei x = 2 wäre der Nenner 0, also ist 2 nicht in D. Außerdem ist 1/(x − 2) nie 0, weil der Zähler 1 ist. Der Graph berührt die Asymptote x = 2 nicht.",
+    "w": "Bei x = 2 wäre der Nenner 0, also ist 2 nicht in D. Außerdem ist 1/(x − 2) bei dieser Hyperbel nie 0, weil der Zähler 1 ist. Der Graph berührt die Asymptote x = 2 nicht.",
     "a": [
      "Das ist richtig, denn der Nenner wird 0 und damit auch der Bruch.",
      "Das ist falsch, denn x = 2 liegt außerhalb von D, und 1 ist ungleich 0.",
@@ -1679,7 +1703,7 @@
     "f": {
      "text": "Welche der Funktionen nimmt den Wert 4 nie an?"
     },
-    "w": "Den Wert 4 nie anzunehmen heißt: 4 ist die waagrechte Asymptote y = c. Das ist nur bei f(x) = 5/(x − 2) + 4 der Fall. Bei den anderen gibt es ein x mit f(x) = 4.",
+    "w": "Bei einer Hyperbel dieser Form heißt „den Wert 4 nie annehmen“: 4 ist die waagrechte Asymptote y = c. Das ist nur bei f(x) = 5/(x − 2) + 4 der Fall. Bei den anderen gibt es ein x mit f(x) = 4.",
     "a": [
      "f(x) = 5/(x − 2) − 4",
      "f(x) = 4/(x − 2) + 3",

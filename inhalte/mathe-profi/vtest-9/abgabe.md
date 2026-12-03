@@ -4,7 +4,7 @@ Block 10 in auswahl.json; Aufgaben im selben Aufbau wie vtest-4. Je Etappe ein L
 
 ## gleichungen.lgs2 (9 Lernziele, 45 Aufgaben)
 
-md5 gleichungen.lgs2.json: `662fbb108f43fbf2cd8e82fc46dfb8b8`
+md5 gleichungen.lgs2.json: `cf371900d53aee6d2d3b5227f4c8cdd4`
 
 | Etappe (Lernziel) | Kennungen | Rolle (Test / Korrektur / Sicherung) |
 |---|---|---|
@@ -33,7 +33,7 @@ md5 messen.kreisberechnung.json: `389f332cf236eafe7d5ced42101e868e`
 
 ## funktionen.gebrochen (5 Lernziele, 25 Aufgaben)
 
-md5 funktionen.gebrochen.json: `3dd5142d5925041bafb944384e8802b9`
+md5 funktionen.gebrochen.json: `91b5aee80daec21b7be3e2aaf339f2fe`
 
 | Etappe (Lernziel) | Kennungen | Rolle (Test / Korrektur / Sicherung) |
 |---|---|---|
@@ -78,3 +78,23 @@ Nicht geändert, weil der Text bereits eindeutig ist: VT9-096 bis 100. Die Lernk
 Bilder (VT9-006, 008, 034, 083, 088, 093): Der Leser sah nur Textfassungen. In der App steht in jeder dieser Aufgaben ein echtes Bild im Format `grafik` (typ koordinaten) wie in den Lernkarten; Geraden und Hyperbeln gehen durch ganzzahlige Gitterpunkte, markierte Punkte liegen auf dem Graphen. Das ist nicht mit einem zweiten Leser an echten Bildern geprüft.
 
 Durchsicht der 20 Test-Aufgaben: geändert wurden VT9-006 und VT9-061 (siehe oben). Unverändert, weil mindestens zwei Größen oder zwei Rechenschritte und nicht durch Einsetzen lösbar: 001, 011, 016, 021, 031, 036, 041, 046, 051, 056, 066, 071, 076, 081, 086, 091. VT9-026 (Verfahren wählen, Zuordnung A/B/C, 6 mögliche Reihenfolgen) und VT9-096 (drei Aussagen, 8 Kombinationen) bleiben die schwächsten Tests, weil man sie in Teilen raten könnte; ich habe sie nicht umgebaut. Ein Rollentausch war nicht nötig.
+
+## Nachbesserung nach Urteil 1392 (Stand d3531647)
+
+Blindpakete nur mit den geänderten Aufgaben: blind/paket-gleichungen.lgs2-3.md (VT9-006, 021, 026, 034) und blind/paket-funktionen.gebrochen-3.md (VT9-079, 090, 096).
+
+| Aufgabe | Änderung |
+|---|---|
+| VT9-021 | Zweites Feld heißt jetzt „rechte Seite der neuen Gleichung II (vor dem Addieren)“; Soll 8 unverändert, 26 ist damit ausgeschlossen. |
+| VT9-026 (Test) | Zusätzlich zur Zuordnung ist System C mit dem gewählten Verfahren zu lösen (Feld „x in C“). C ist jetzt y = 5 − 2x, 4x + 3y = 17, also x = −1. Soll [1, 3, 2, −1]. C ergibt sich nicht mehr durch Ausschluss. |
+| VT9-006 | Name der Geraden II im Bild mit `name_x` an eine Stelle im sichtbaren Bereich gesetzt (der Name lag vorher außerhalb und wurde nicht gezeichnet). |
+| VT9-034 | Namen A bis D mit `name_x` verteilt, C steht jetzt links oben statt an der x-Achse. |
+| VT9-079 | Fahrt präzisiert: vom Tempo v werden 10 km/h abgezogen, mit v − 10 dauert die Fahrt 60/(v − 10) Stunden; gefragt ist v. Soll 10. |
+| VT9-096 (Test) | Aus drei Ja/Nein-Urteilen umgebaut zu einem Rückschluss: Hyperbel a/(x − 2) + 3 mit Nullstelle x = 0; gesucht a, der nie angenommene y-Wert und das nicht erlaubte x. Soll [6, 3, 2]. |
+| VT9-090, 097, 098, 100 | Aussagen über „nie 0“ und „Asymptote nicht erreicht“ auf die Hyperbel dieser Form beschränkt (Text bzw. Begründung). |
+
+kreisberechnung unverändert: messen.kreisberechnung.json hat weiter md5 389f332cf236eafe7d5ced42101e868e (nach dem Bau von lgs2 und gebrochen nachgemessen; e_kreis.py nicht angefasst).
+
+Offene Nacharbeit Kreis (bewusst nicht jetzt, damit das Ja zur Datei gilt): VT9-063 „größere Pizzafläche“ formulieren, getrennt zu committen.
+
+Hinweis für den späteren Paketbau (vom Prüfer gemeldet): Drei aktuelle Alt-Tests der Einheit 29 weichen von der historischen Themendatei ab (Lernziele umfang, flaeche, zusammengesetzt). Beim Paketbau die live aktiven Test-Aufgaben und ihre tatsächlichen Fingerabdrücke verwenden.

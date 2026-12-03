@@ -120,7 +120,7 @@ fs = [f for f in range(-6, 7) if f != 0 and -2 * f + 4 == 0]; assert fs == [2]
 f21 = fs[0]
 x21 = solve(3, 4, 18, 5 * f21, -4, 4 * f21)         # I und II·f lösen -> x
 assert x21 == (2, 3)
-X[21] = [f21, 4 * f21, x21[0]]
+X[21] = [f21, 4 * f21, x21[0]]   # rechte Seite der neuen II: 4 · 2 = 8
 s22 = solve(1, 2, 11, 3, -2, 1); assert s22 == (3, 4) and (11 - 1) / 4 != s22[0]
 X[22] = [3, s22[0]]
 def opt23(m, links_y, rhs):
@@ -148,8 +148,9 @@ def verf(i, ii):
     return None
 A = ((0, 1, 0, True), (0, 1, 0, True))
 Bs = ((2, 1, 7, False), (3, -1, 8, False))
-C = ((0, 1, 0, True), (4, 3, 9, False))
-X[26] = [verf(*A), verf(*Bs), verf(*C)]; assert X[26] == [1, 3, 2]
+C = ((0, 1, 0, True), (4, 3, 17, False))
+xc = [x for x in range(-20, 21) if 4 * x + 3 * (5 - 2 * x) == 17]; assert xc == [-1]
+X[26] = [verf(*A), verf(*Bs), verf(*C), xc[0]]; assert X[26] == [1, 3, 2, -1]
 X[27] = [2, verf((0, 1, 0, True), (3, 2, 12, False))]; assert X[27][1] == 2
 X[28] = opt("Addieren, denn y und −y sind Gegenzahlen")
 assert verf((2, 1, 10, False), (2, -1, 2, False)) == 3 and solve(2, 1, 10, 2, -1, 2) == (3, 4)
@@ -310,11 +311,10 @@ g95 = [k for k, v in as95.items() if 4 + v[0] == 1 and 1 + v[1] == 3]
 assert g95 == ["f(x) = 1/(x − 3) + 2"]
 X[95] = ex(g95[0])
 # beurteilen (96-100)
-a96 = hyp(6, -2, 3, 0) == 0
-b96 = not [x for x in range(-300, 300) if x != 2 and hyp(6, -2, 3, x) == 3]
+a96 = [a for a in range(-30, 31) if hyp(a, -2, 3, 0) == 0]; assert a96 == [6]
+b96 = not [x for x in range(-300, 300) if x != 2 and hyp(6, -2, 3, x) == 3]; assert b96
 c96 = False  # x = 2 ist nicht in D
-assert a96 and b96
-X[96] = [1, 0, 0]
+X[96] = [a96[0], 3, 2]  # 3: Asymptote, nie angenommen (b96); 2: Lücke
 assert not [x for x in range(-300, 300) if x != -1 and hyp(2, 1, -3, x) == -3]
 X[97] = [3, 0]
 X[98] = opt("Das ist falsch, denn x = 2 liegt außerhalb von D")

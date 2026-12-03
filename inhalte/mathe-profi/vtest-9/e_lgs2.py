@@ -65,7 +65,7 @@ e = B.luecken("grafisch", "test", 3, "darstellung", None,
               [(1, 6, "6", "den Punkt (6 | 0) von I auf der x-Achse als x-Wert gelesen"), (2, 6, "6", "den y-Wert von I bei x = 0 gelesen"), (3, -2, "−2", "die Gerade II als fallend gelesen, obwohl sie steigt"), (3, 1, "1", "einen Schritt nach rechts und einen nach oben gezählt: Steigung 1"),
                (4, 3, "3", "den y-Wert des Schnittpunkts statt den Achsenabschnitt von II genommen"), (4, 6, "6", "den y-Wert von I bei x = 0 gelesen")],
               "Die Geraden schneiden sich im Punkt (3 | 3), also L = {(3 | 3)}. Die Gerade II trifft die y-Achse bei −3 (t = −3). Von dort geht sie 1 nach rechts und 2 nach oben: m = 2. Also II: y = 2x − 3. Probe in I: 3 + 3 = 6.")
-koord(e, [-1, 6], [-5, 7], graphen=[{"art": "linear", "m": -1, "t": 6, "name": "I"}, {"art": "linear", "m": 2, "t": -3, "name": "II"}])
+koord(e, [-1, 6], [-5, 7], graphen=[{"art": "linear", "m": -1, "t": 6, "name": "I"}, {"art": "linear", "m": 2, "t": -3, "name": "II", "name_x": 4.5}])
 e["idee"] = "ablesen|Lösung und einen weiteren Wert am Bild lesen"
 B.luecken("grafisch", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind löst I: 2x + y = 8, II: y = x − 1 grafisch.\nZeile 1: I nach y umgestellt: y = 8 + 2x.\nZeile 2: II steht schon da: y = x − 1.\nZeile 3: Die Geraden schneiden sich bei (−9 | −10).\nZeile 4: Also ist L = {(−9 | −10)}.\n" + ZF + "wie lautet I richtig umgestellt?",
@@ -155,8 +155,8 @@ B.zahl("gleichsetzen", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- addition ----------------
 B.luecken("addition", "test", 3, "rueckwaerts", None,
-          "Gegeben: I: 3x + 4y = 18, II: 5x − 2y = 4. Man multipliziert II mit einer Zahl, damit vor y Gegenzahlen stehen, und addiert dann. Mit welcher Zahl wird II multipliziert, welche Zahl steht dann rechts, und wie groß ist x?",
-          "II mal □; rechts □; x = □", [2, 8, 2], ["4 : 2", "4 · 2", "(18 + 8) : (3 + 10)"],
+          "Gegeben: I: 3x + 4y = 18, II: 5x − 2y = 4. Man multipliziert II mit einer Zahl, damit vor y Gegenzahlen stehen, und addiert dann. Mit welcher Zahl wird II multipliziert, welche Zahl steht danach auf der rechten Seite der neuen Gleichung II (vor dem Addieren), und wie groß ist x?",
+          "II mal □; rechte Seite der neuen II: □; x = □", [2, 8, 2], ["4 : 2", "4 · 2", "(18 + 8) : (3 + 10)"],
           [(1, -2, "−4 : 2", "das Vorzeichen falsch gewählt: dann stehen 4y und 4y da"), (1, 4, "4", "mit der Zahl vor y in I multipliziert: dann stehen 4y und −8y da"),
            (2, 4, "4", "die rechte Seite nicht mitmultipliziert"), (3, 13, "26 : 2", "durch die Zahl vor II statt durch 13 geteilt")],
           "In I steht +4y, in II −2y. Mit 2 malgenommen wird aus −2y die −4y: II mal 2 ergibt 10x − 4y = 8. Beim Addieren: 13x = 26, also x = 2. Probe: y = 3, und in II: 10 − 6 = 4.")["idee"] = "rueckwaerts|Faktor, rechte Seite und x beim Addieren"
@@ -183,12 +183,13 @@ B.auswahl("addition", "sicherung", 3, "begruenden", None,
 
 # ---------------- verfahren ----------------
 e = B.luecken("verfahren", "test", 3, "transfer", None,
-              "Für jedes System soll das geschickteste Verfahren gewählt werden: 1 = Gleichsetzen, 2 = Einsetzen, 3 = Addieren. Welche Zahl gehört zu A, B und C?",
-              "A: □, B: □, C: □", [1, 3, 2], ["1", "3", "2"],
+              "Für jedes System soll das geschickteste Verfahren gewählt werden: 1 = Gleichsetzen, 2 = Einsetzen, 3 = Addieren. Welche Zahl gehört zu A, B und C? Löse dann System C mit diesem Verfahren: Wie groß ist x?",
+              "A: □, B: □, C: □; x in C: □", [1, 3, 2, -1], ["1", "3", "2", "(17 − 3 · 5) : (4 − 6)"],
               [(1, 2, "2", "Einsetzen gewählt, obwohl beide y schon allein stehen: Gleichsetzen ist kürzer"), (2, 2, "2", "Einsetzen gewählt: dafür müsste man erst eine Gleichung nach y umstellen"),
-               (2, 1, "1", "Gleichsetzen gewählt, obwohl keine Gleichung nach y aufgelöst ist"), (3, 3, "3", "Addieren gewählt, obwohl keine Gegenzahlen da sind")],
-              "A: In beiden Gleichungen steht y allein, also gleichsetzen (1). B: Vor y stehen y und −y, das sind Gegenzahlen, also addieren (3). C: Nur in I steht y allein, also einsetzen (2).")
-tab(e, ["System", "I", "II"], [["A", "y = 4x − 1", "y = −x + 9"], ["B", "2x + y = 7", "3x − y = 8"], ["C", "y = 5 − 2x", "4x + 3y = 9"]])
+               (2, 1, "1", "Gleichsetzen gewählt, obwohl keine Gleichung nach y aufgelöst ist"), (3, 3, "3", "Addieren gewählt, obwohl keine Gegenzahlen da sind"),
+               (4, 1, "2 : 2", "beim Zusammenfassen 4x − 6x als 2x gerechnet statt −2x"), (4, -6, "(17 − 5) : (4 − 6)", "die 3 nicht mit der 5 multipliziert")],
+              "A: In beiden Gleichungen steht y allein, also gleichsetzen (1). B: Vor y stehen y und −y, das sind Gegenzahlen, also addieren (3). C: Nur in I steht y allein, also einsetzen (2): 4x + 3 · (5 − 2x) = 17, also 4x + 15 − 6x = 17, −2x = 2 und x = −1.")
+tab(e, ["System", "I", "II"], [["A", "y = 4x − 1", "y = −x + 9"], ["B", "2x + y = 7", "3x − y = 8"], ["C", "y = 5 − 2x", "4x + 3y = 17"]])
 e["idee"] = "zuordnen|Verfahren nach der Form der Gleichungen"
 B.luecken("verfahren", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind wählt ein Verfahren für I: y = 2x − 3, II: 3x + 2y = 12.\nZeile 1: In I steht y allein, in II steht auch y.\nZeile 2: Beide Gleichungen enthalten y, also setze ich gleich.\nZeile 3: Ich schreibe 2x − 3 = 3x + 2y.\nZeile 4: Dann habe ich noch eine Gleichung mit x und y.\n" + ZF + "welches Verfahren ist geschickt (1 = Gleichsetzen, 2 = Einsetzen, 3 = Addieren)?",
@@ -238,8 +239,8 @@ e = B.zahl("loesbarkeit", "sicherung", 2, "transfer", None,
            2, "1 + 1",
            [(4, "6 − 2", "die Paare gezählt, die sich schneiden"), (1, "1", "nur ein Paar paralleler Geraden gefunden"), (6, "6", "alle Paare gezählt")],
            "Ohne Lösung heißt: parallel. A und B sind gleich steil (fallen nicht), C und D ebenfalls. Das sind 2 Paare. Die übrigen 4 Paare schneiden sich.")
-koord(e, [-4, 5], [-5, 6], graphen=[{"art": "linear", "m": 1, "t": 1, "name": "A"}, {"art": "linear", "m": 1, "t": -2, "name": "B"},
-                                    {"art": "linear", "m": -1, "t": 3, "name": "C"}, {"art": "linear", "m": -1, "t": -1, "name": "D"}])
+koord(e, [-4, 5], [-5, 6], graphen=[{"art": "linear", "m": 1, "t": 1, "name": "A", "name_x": 3.5}, {"art": "linear", "m": 1, "t": -2, "name": "B", "name_x": 3.9},
+                                    {"art": "linear", "m": -1, "t": 3, "name": "C", "name_x": -2.5}, {"art": "linear", "m": -1, "t": -1, "name": "D", "name_x": -3}])
 e["idee"] = "zaehlen|parallele Geraden im Bild"
 B.auswahl("loesbarkeit", "sicherung", 3, "begruenden", None,
           "Jonas sagt: „Wenn beide Geraden gleich steil sind, hat das System keine Lösung.“ Welches System zeigt, dass das nicht stimmt?",

@@ -1,11 +1,13 @@
 -- EINST-S1: Gegenprüfen an der echten Datenbank – REINE SELECT-Abfrage, ändert nichts. Ein JSON. Erzeugt von tools/tests/einst_s1_einspielen.py.
--- Inhalt: Spalten, Schlüssel und Trigger von schule.regel; md5 der Rechte-Funktionen (erwartet = Repo-Stand); Zugänge je Rolle (nur Zahlen, keine Namen/Schlüssel);
+-- Inhalt: Spalten, Schlüssel und Trigger von schule.regel (Vorbedingung des Pakets: keine fremden Trigger); md5 der Rechte-Funktionen (erwartet = Repo-Stand); Zugänge je Rolle (nur Zahlen, keine Namen/Schlüssel);
 -- Werte der 15 Stufe-1-Schlüssel; Katalog-Schlüssel, die in schule.regel fehlen; vorhandene Objekte von EINST-S1.
 select jsonb_build_object(
   'regel_spalten', (select jsonb_agg(c.column_name || ':' || c.data_type || ':' || c.is_nullable || ':' || coalesce(c.column_default, '-') order by c.ordinal_position)
                       from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'regel'),
   'regel_schluessel', (select jsonb_agg(pg_get_constraintdef(x.oid)) from pg_constraint x where x.conrelid = to_regclass('schule.regel')),
   'regel_trigger', (select coalesce(jsonb_agg(t.tgname), '[]') from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal),
+  'regel_trigger_fremd', (select count(*) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and not t.tgisinternal and t.tgname <> 'regel_einst_revision'),
+  'einst_trigger', (select jsonb_build_object('aktiv', t.tgenabled = 'O', 'typ', t.tgtype) from pg_trigger t where t.tgrelid = to_regclass('schule.regel') and t.tgname = 'regel_einst_revision'),
   'regel_zeilen', (select count(*) from schule.regel),
   'rechte_funktionen', (select jsonb_object_agg(f.f, jsonb_build_object('md5', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)), 'erwartet', f.m,
                                                     'gleich', (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(f.f)) = f.m))

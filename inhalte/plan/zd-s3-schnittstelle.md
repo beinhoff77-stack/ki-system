@@ -238,18 +238,51 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
 - Die Rückrechnung setzt den Flug auf die 3 damals sitzenden zurück; das ergibt 5 Etappen mehr offen.
 - Eine Kür-Landung senkt „offen“ also genauso wie eine Pflicht-Landung, solange der Flug nicht gutgeschrieben ist.
 
-**Berichtigungspaket** `zd_s3b_einspielen.sql` mit Probe `zd_s3b_probe.sql` (eingetragen: 147 und 171)
-- Die Weiche liest den **gespeicherten** Abendwert (142 bzw. 166), nicht den aktuellen Bestand. Bei Kind 2 (gespeichert 166, offen jetzt 165) scheitert sie deshalb nicht.
-- Der Test prüft genau diesen Fall: gespeicherter Wert ungleich aktueller Bestand.
-- Varianten (Platzhalter, andere Werte, andere Fingerabdrücke) erzeugt der Test über `--variante S1 S2 MD5_1 MD5_2 VERZEICHNIS` nur in ein temporäres Verzeichnis.
-- Zwei Konstanten `c_startwert_ziel_1/_2` stehen oben (im Erzeuger `STARTWERT_ZIEL_1/_2`), jetzt **147** und **171**. Mit Platzhalter `BITTE_EINTRAGEN` brechen Paket und Probe sofort ab (Testvariante).
-- Das Paket rechnet den Bestand beim Setzen selbst nach und bricht ab, wenn es nicht dieselben Werte erhält.
-- **Bindung wie ZD-S3:** Ziel/Kind 1/1 und 2/2, Fingerabdrücke der Bedingungen, Start 02.12., Zieldatum 28.02.2027, 5 Lerntage je Woche, `grund_tag` 02.12.
-- **Weiche je Ziel:**
-  - Abendwert (142 bzw. 166, Tempo ·7/445) → auf den Startwert setzen (Tempo Startwert·7/445);
-  - schon der Startwert → nichts;
-  - sonst Abbruch.
-- Danach werden beide Ziele gepflegt. Die Probe zeigt je Kind Grundtempo (ungerundet und wie in der App) und Prognose alt → neu.
+**Berichtigungspaket** `zd_s3b_einspielen.sql` mit Probe `zd_s3b_probe.sql` (Umbau nach Gegenprüfung 1365 und dem Abbruch nach LUECKEN58)
+- **Anlass:**
+  - Die Live-Probe nach LUECKEN58 brach ab: „nachgerechneter Bestand beim Setzen 152 statt eingetragen 147 / 175 statt 171“. Die Nachrechnung nahm den **heutigen** Etappen-Katalog; die 5 neuen Etappen (44 zahlenfolge, 67 verhaeltnis, 304 graph und faktor, 93 herleiten) gab es beim Setzen noch nicht.
+  - Werkstatt-Urteil 1365: NEIN zum Einspielen, weil Sperren fehlten (gleichzeitiges Setzen) und der Cache-Vergleich nicht NULL-sicher war.
+- **Startwerte belegt (1365):** 147 und 171 sind vom Prüfer live bestätigt.
+  - Ziel 1: Einheit 41 damals 1 von 7 gelandet, Einheit 44 14 von 14.
+  - Ziel 2: Einheit 93 damals 3 von 8 gelandet, erster erfolgreicher Flugtest nach dem Setzen.
+  - Gesetzt 2026-12-01 13:54 UTC (02.12. 00:24 Ortszeit).
+  - Grundtempo 147 ÷ 63,57 = 2,312360 und 171 ÷ 63,57 = 2,689888. Die Belege stehen im Kopf von Paket und Erzeuger.
+- **Kein belastbarer Zeitpunkt je Etappe:** Etappen stehen in `einheit.inhalt->'etappen'`, ohne Anlage- oder Freigabezeitpunkt. Aufgaben und Lernkarten haben keinen verlässlichen Erstnachweis: Lernkarten gibt es erst nach dem ersten Lernen. Die Nachrechnung ist deshalb **kein Abbruchgrund mehr, nur Plausibilität**:
+  - **heute nachgerechnet** mit Differenz zum Startwert (live erwartet +5/+4);
+  - **„damals“ = Katalog beim Setzen**: heute ohne die ausdrücklich benannten, nach `ziel.am` hinzugekommenen Etappen. Die Liste `NEU_NACH_SETZEN` steht im Erzeuger und im Dateikopf; sie stammt aus der LUECKEN58-Migration 20261218. Erwartet sind 147/171.
+  - Je Ziel werden die neuen Etappen in den Flügen seiner Bedingungen aufgelistet.
+- **Harte Bindungen**, alle nach der Sperre geprüft:
+  - genau zwei Ziele; Ziel/Kind 1/1 und 2/2;
+  - Fingerabdrücke der Bedingungen;
+  - `ziel.am` auf die Minute (UTC, `GESETZT_AM`; aus der Werkstatt-Nachricht für beide 13:54 – mit der Lese-Abfrage, Feld `gesetzt_am_minute_utc`, gegenlesen);
+  - Start 02.12., Zieldatum 28.02.2027, 5 Lerntage je Woche;
+  - `grund_tag` 02.12., `grund_lerntage` 63,57, 89 Tage ohne Pause, keine aktive Pause;
+  - nur unter `read committed`.
+- **Sperren VOR der ersten Prüfung:** `schule.lernender` 1, dann 2 (`for update`) – dieselbe Sperre wie `api.schule_ziel_setzen` und `ziel_pflegen`.
+  - Ein gleichzeitiges Setzen wartet auf das Paket.
+  - Hält ein Setzen die Sperre, wartet das Paket höchstens 3 s (`lock_timeout`) und bricht ab.
+  - Wird das Ziel während des Wartens geändert, liest das Paket danach den neuen Stand und bricht an der Bindung ab. Es schreibt nie eine für ein altes Datum berechnete Basis.
+  - Das UPDATE wiederholt die Bindungen in seiner Bedingung und muss genau so viele Zeilen ändern wie erwartet.
+- **Weiche je Ziel:** Abendwert 142/166 (Tempo ·7/445) → Startwert; schon Startwert → nichts; sonst Abbruch.
+- **Cache NULL-sicher** (`is distinct from`): Geprüft werden Ziel-ID, `offen_am_start`, Tempo (6 Stellen), `lerntage` und `gespeichert`.
+  - Beim Ändern wird immer gepflegt.
+  - Im Zweitlauf wird nur bei fehlendem oder widersprüchlichem Cache gezielt gepflegt („Cache gepflegt (Kind-ID …)“), danach erneut geprüft; sonst Abbruch.
+- **Endkontrolle:**
+  - genau zwei Ziele mit den Startwerten;
+  - `ziel_abruf` liefert dieselbe Ziel-ID und `offen_am_start` und nicht `wird_berechnet`.
+- **Meldung der Probe** (unter 600 Zeichen): je Kind Grundtempo und Prognose alt → neu, dann die Nachrechnung (heute, Differenz, damals, neue Etappen).
+- **Test** (`zd_s3b_test.py`, Nachbau):
+  - eine Etappe je Ziel nach `ziel.am` hinzugefügt: heute +1, damals = Startwert; offen jetzt enthält die neue Etappe, das Grundtempo nicht;
+  - Paket bestanden; Prognose nachgerechnet;
+  - zweite Sitzung hält die Sperre → Abbruch nach 3 s; zweite Sitzung ändert das Zieldatum während des Wartens → Abbruch, alte Basis nie geschrieben;
+  - fehlender oder widersprüchlicher Cache im Zweitlauf → gepflegt;
+  - Abbrüche: Platzhalter, Fingerabdruck, `ziel.am`, `repeatable read`, aktive Pause, drittes Ziel.
+- Varianten erzeugt der Test über `--variante '<JSON>' VERZEICHNIS`, nur in ein temporäres Verzeichnis.
+
+**Neue Etappen nach dem Setzen (Nutzerentscheidung)**
+- Das Grundtempo bleibt beim Stand des Setzens (147/171). Später hinzugekommene Etappen erhöhen nur „offen jetzt“ und schieben das Datum nach hinten.
+- `ziel_rechnen_aus` tut genau das: Das Grundtempo kommt aus `ziel.grund_*`, „offen“ aus dem heutigen Katalog (im Test geprüft).
+- Live etwa: +5 Etappen bei 2,31 je Lerntag ≈ 2,2 Lerntage ≈ 3 Kalendertage später.
 
 **Regel für neue Ziele – bestätigt**
 - `schule_ziel_setzen` bestimmt das Grundtempo im selben Vorgang wie das Setzen, aus dem Stand **in diesem Augenblick**: `grund_offen` = offen jetzt, `grund_lerntage` ab heute.

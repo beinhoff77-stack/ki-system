@@ -191,7 +191,8 @@ def teil2(probe, einsp):
         # Nachprüfungskarten: Vorrang vor fällig (X ist fällig), je Etappe eine, nicht die Neue Aufgabe, Stufe >= Fehlerstufe
         mk = j(pg, "select schule.mischkarten(1, 10, 8);")
         np = [x for x in mk if x.get('nachpruefung')]
-        assert [x['rang'] for x in np] == [1, 2] and {x['einheit_id'] for x in np} == {10} and all(x['id'] != neue_a for x in np), mk
+        assert [x['rang'] for x in np] == [1, 2] and {x['einheit_id'] for x in np} == {10} and all(x['id'] not in (neue_a, 101, 102, 111) for x in np), mk   # keine Fehler-Aufgabe, nicht die Neue
+        assert j(pg, "select to_jsonb(fehler_aufgaben) from schule.cockpit_besprechung_etappe where lernender_id = 1 and lernziel = 'A';") == [101, 102]
         assert mk[2].get('faellig') is True and not mk[2].get('nachpruefung'), mk   # danach die fälligen Wiederholungen
         assert text(pg, "select count(*) from schule.misch_ausgabe where lernender_id = 1 and eingeloest_am is null and verfallen_am is null and aufgabe_id in ("
                         + ', '.join(str(x['id']) for x in np) + ");") == '2'
@@ -221,11 +222,18 @@ def teil2(probe, einsp):
         # Nachprüfung über Tage: A besprochen vor 5 Tagen; Antworten vor 4 und 3 Tagen richtig, dazu die richtige Übungsantwort vor 2 Tagen (zählt als
         # Wiederholungsfrage mit) = 3/3 bestanden -> A verschwindet; die Antwort von heute ist die vierte und zählt nicht mehr
         pg.sql("update schule.cockpit_besprechung_etappe set besprochen_am = now() - interval '5 days' where lernender_id = 1 and lernziel = 'A';")
-        pg.sql(v(1, 105, True, tage=4, anlauf=1) + v(1, 106, True, tage=4, minuten=-5, anlauf=1) + v(1, 107, True, tage=3, anlauf=1))
-        np_a = j(pg, "select np from schule.cockpit_besprochen_stand(1) where lernziel = 'A';")
-        assert np_a['status'] == 'bestanden' and np_a['gezaehlt'] == 3 and len({x['tag'] for x in np_a['antworten']}) == 3, np_a
+        andere = [x for x in (104, 105, 106, 107) if x not in (neue_a, np_a)]   # andere Aufgaben der Etappe: nicht Fehler-Aufgabe, nicht Neue, nicht die schon gezählte
+        pg.sql(v(1, andere[0], True, tage=4, anlauf=1) + v(1, andere[1], True, tage=4, minuten=-5, anlauf=1)   # zweite am selben Lerntag zählt nicht
+               + v(1, 102, True, tage=3, anlauf=1)                                                            # Fehler-Aufgabe der Besprechung: zählt nicht
+               + v(1, neue_a, True, tage=3, minuten=-5, anlauf=1))                                             # Neue Aufgabe: zählt nicht
+        st = j(pg, "select np from schule.cockpit_besprochen_stand(1) where lernziel = 'A';")
+        assert st['status'] == 'offen' and st['gezaehlt'] == 2 and not st['zu_wenige_aufgaben'], st      # 101 (vor 2 Tagen), 102, Neue zählen nicht
+        pg.sql(v(1, andere[1], True, tage=1, anlauf=1))                                                      # dieselbe Aufgabe an einem anderen Tag: zählt (erstmals gezählt)
+        st = j(pg, "select np from schule.cockpit_besprochen_stand(1) where lernziel = 'A';")
+        assert st['status'] == 'bestanden' and st['gezaehlt'] == 3 and len({x['tag'] for x in st['antworten']}) == 3 and len({x['aufgabe_id'] for x in st['antworten']}) == 3, st
+        assert not {x['aufgabe_id'] for x in st['antworten']} & {101, 102, neue_a}, st
         assert (10, 'A') not in etappen(j(pg, "select schule.cockpit_lesen(1);"))
-        fa.append('Nachprüfung: je Lerntag die erste Erstantwort, 3/3 richtig -> bestanden, Etappe verschwindet (Verlauf bleibt gespeichert)')
+        fa.append('Nachprüfung: nur andere Aufgaben (nicht Fehler-Aufgaben der Besprechung, nicht die Neue), je Lerntag eine, je Aufgabe einmal; 3/3 -> bestanden, verschwindet')
 
         # B: 1. Anlauf falsch, 2. Anlauf richtig (selbst berichtigt) -> nicht bestanden, kein neuer Fehler (unten)
         pg.sql("update schule.cockpit_besprechung_etappe set besprochen_am = now() - interval '3 days' where lernender_id = 1 and lernziel = 'B';")
@@ -239,6 +247,12 @@ def teil2(probe, einsp):
         assert e[(10, 'B')]['zustand'] == 'wieder_da' and e[(10, 'B')]['bereich'] == 'oben' and e[(10, 'B')]['verlauf']['besprochen_anzahl'] == 1, e[(10, 'B')]
         fa.append('Selbst berichtigt in der Nachprüfung -> nicht bestanden (unten); neuer Fehler -> wieder da (oben) mit Verlauf')
 
+        # zu wenige andere Aufgaben (Regel 5 > verfügbare): bleibt offen, zu_wenige_aufgaben, nie stillschweigend bestanden
+        pg.sql("update schule.regel set wert = '9' where schluessel = 'cockpit_nachpruefung_anzahl';")
+        st = j(pg, "select np from schule.cockpit_besprochen_stand(1) where lernziel = 'A';")
+        assert st['status'] == 'offen' and st['zu_wenige_aufgaben'] and st['aufgaben_verfuegbar'] < 9, st
+        pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_nachpruefung_anzahl';")
+        fa.append('zu wenige andere Aufgaben: Nachprüfung bleibt offen mit zu_wenige_aufgaben (vorsichtige Variante)')
         # C: neue Besprechung, besprochen vor 8 Tagen (nach dem Fehler vor 9 Tagen), keine Antwort -> überfällig (bleibt offen, Karte kommt weiter)
         r = api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'C', 'anfrage_id': 'seite-0010'})
         assert r['besprechung_id'] != bid

@@ -213,11 +213,17 @@ def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None, 
             else "  raise notice '%', v_kurz || ' | eingespielt | Einzelheiten: ' || v_bericht::text;\n")
     trg_soll = ', '.join(f"'{t}'" for t in TRIGGER_SOLL)
     vs = vtest_s_md5()
+    if etappe: vs[TS_SIG] = TS_FTA_MD5      # Paket 6: test_starten_intern steht live seit FT-A (Funktion ersetzt VTEST-S-Text); die vier anderen Funktionen bleiben im Stand VTEST-S
     vs_pruef = '\n     or '.join(f"md5((select prosrc from pg_proc where oid = to_regprocedure({q(f)}))) is distinct from '{m}'" for f, m in sorted(vs.items()))
     herkunft = titel or (k['ordner'].relative_to(WURZEL).as_posix() if k['ordner'].is_relative_to(WURZEL) else k['ordner'].name)
     neu_ids = "(select n.neu_id from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu')"
     if etappe:
-        kopf_etappe = """-- ETAPPEN-REGEL: je Etappe (Einheit + Teilfähigkeit) höchstens ein Lernziel mit Verstehens-Aufgaben. Hat die Etappe schon freigegebene gekennzeichnete Verstehens-Aufgaben
+        msg_vs = 'erst VTEST-S und FT-A einspielen (Tabelle schule.aufgabe_vtest und nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im Stand VTEST-S, test_starten_intern exakt im Stand FT-A)'
+        kopf_etappe = """-- VORAUSSETZUNG FT-A: Die Funktion test_starten_intern(bigint, jsonb) hat live NICHT mehr den Text von VTEST-S (md5 fd87f054…), sondern den von FT-A (Paket
+-- tools/tests/aus/fta_einspielen.sql, Migration 20261218_fta_flugtest_alle_etappen.sql: Flugtest erst, wenn alle Etappen geschafft sind; prosrc-md5 4c310a915ec15a6149dfecb1813ab3f3).
+-- FT-A fügt nur das Tor „test_bereit“ vor der bestehenden Auswahl ein (Zeilenvergleich fd87… -> 4c31…: nur Einfügungen); die Auswahl der Verstehens-Aufgaben über
+-- aufgabe_vtest.ersetzt_test, von der dieses Paket abhängt, ist unverändert. Die anderen vier Funktionen werden weiter im Stand VTEST-S verlangt.
+-- ETAPPEN-REGEL: je Etappe (Einheit + Teilfähigkeit) höchstens ein Lernziel mit Verstehens-Aufgaben. Hat die Etappe schon freigegebene gekennzeichnete Verstehens-Aufgaben
 -- (schule.aufgabe_vtest, kein Schema) und ist von diesem Paket dort noch nichts da, wird das Lernziel ÜBERSPRUNGEN: kein Abbruch, nichts geschrieben, am Ende gemeldet
 -- (Kurzbericht „übersprungen: …“, Einzelheiten „uebersprungene_paare“). Zahlen (Aufgaben, Fehlbilder, Regeln) gelten dann nur für die nicht übersprungenen Lernziele; die Kopfzahlen oben
 -- sind der volle Umfang. Ergebnis je Thema: Einzelheiten „je_thema“ (Lernziele, neu, fertig, übersprungen, geschriebene Aufgaben). Bestehende freigegebene Aufgaben ändert das Paket nie.
@@ -263,6 +269,7 @@ def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None, 
 """
     else:
         g_kopf = ('x(gk, e, l, af, aa, ao, n_soll)', '')
+        msg_vs = 'erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest und test_starten_intern, nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im neuen Stand)'
         kopf_etappe = decl_etappe = etappe_pruefung = alt_t = zaehl_vor = n_skip_zeile = je_thema = bericht_zusatz = kurz_ende = kurz_ende_arg = ''
         zaehl_i, zaehl_fb, zaehl_rg, zaehl_sch = n_i, n_fb, n_rg, n_sch
         zaehl_msg = f"format('Zählprüfung: Aufgaben %s (Soll {n_i}), Antwortproben %s/%s (Soll {n_i}/{n_fb}); Regeln, Fehlbilder oder Kennzeichen weichen ab',\n      (select count(*) from vt_n where neu_id is not null), n_soll_ok, n_fb_ok)"
@@ -301,7 +308,7 @@ begin
   if to_regclass('schule.aufgabe_vtest') is null then raise exception '{kz} ABBRUCH: erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest fehlt)'; end if;
   if {VS.TABELLE_SIG_SQL} is distinct from {q(VS.TABELLE_SIG)}
      or {vs_pruef} then
-    raise exception '{kz} ABBRUCH: erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest und test_starten_intern, nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im neuen Stand)'; end if;
+    raise exception '{kz} ABBRUCH: {msg_vs}'; end if;
   if exists (select 1 from pg_constraint c where c.conrelid = 'schule.aufgabe'::regclass and c.contype = 'c' and pg_get_constraintdef(c.oid) ~ 'reihenfolge') then
     raise exception '{kz} ABBRUCH: eine Prüfbedingung auf schule.aufgabe.reihenfolge (z. B. > 0) – die negativen Plätze der Korrektur-/Sicherungs-Aufgaben sind dann nicht möglich (plan.md)'; end if;
   create temp table vt_g on commit drop as
@@ -627,6 +634,8 @@ def katalog(quelle=None):
 # Quelldateien unverändert aus den Zweigen schreiber-vtest-3 (f8e99447), schreiber-vtest-4-k8 (10a0b168), schreiber-vtest-5-k5 (814ae9de); md5 wird beim Bau geprüft.
 # NICHT im Paket (inhaltlich nicht freigegeben): funktionen.grundbegriffe, gleichungen.formeln (vtest-3), stochastik.grundbegriffe (vtest-4), groessen.proportional_teil2 (vtest-5, Datei ohne _b).
 # Aufgaben mit "vorrat": true werden nicht eingespielt (tools/vtest_pruefen.py liest sie nicht mehr als Paket-Aufgaben; ein Lernziel nur aus Vorrat entfällt).
+TS_SIG = 'schule.test_starten_intern(bigint, jsonb)'
+TS_FTA_MD5 = '4c310a915ec15a6149dfecb1813ab3f3'   # FT-A (tools/tests/aus/fta_einspielen.sql) – live gelesen; der Test vergleicht mit tools/tests/fta_einspielen.py
 PAKETE = {'6': dict(
     kz='VTP6', dateiname='vtest6',
     runden={'3': ['messen.volumen', 'daten.darstellen', 'daten.kennwerte', 'geometrie.winkel', 'zahlen.ganz', 'zahlen.potenzen_basis'],

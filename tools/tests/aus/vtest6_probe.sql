@@ -4,6 +4,10 @@
 -- KEINE Sperre, kein Statuswechsel, keine Änderung an Bestandsaufgaben oder Einheiten: nur INSERT in aufgabe, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest.
 -- Im bisherigen Modus (Schalter verstehen_test_an 0, bei 2 alle Nicht-Testkinder) bleiben die neuen Aufgaben unsichtbar; nur im Verstehens-Modus ersetzt die neue
 -- Test-Aufgabe die alte (aufgabe_vtest.ersetzt_test). Keine Lernpause nötig (laufende Testsitzungen haben ihre Aufgaben fest in testsitzung.aufgaben).
+-- VORAUSSETZUNG FT-A: Die Funktion test_starten_intern(bigint, jsonb) hat live NICHT mehr den Text von VTEST-S (md5 fd87f054…), sondern den von FT-A (Paket
+-- tools/tests/aus/fta_einspielen.sql, Migration 20261218_fta_flugtest_alle_etappen.sql: Flugtest erst, wenn alle Etappen geschafft sind; prosrc-md5 4c310a915ec15a6149dfecb1813ab3f3).
+-- FT-A fügt nur das Tor „test_bereit“ vor der bestehenden Auswahl ein (Zeilenvergleich fd87… -> 4c31…: nur Einfügungen); die Auswahl der Verstehens-Aufgaben über
+-- aufgabe_vtest.ersetzt_test, von der dieses Paket abhängt, ist unverändert. Die anderen vier Funktionen werden weiter im Stand VTEST-S verlangt.
 -- ETAPPEN-REGEL: je Etappe (Einheit + Teilfähigkeit) höchstens ein Lernziel mit Verstehens-Aufgaben. Hat die Etappe schon freigegebene gekennzeichnete Verstehens-Aufgaben
 -- (schule.aufgabe_vtest, kein Schema) und ist von diesem Paket dort noch nichts da, wird das Lernziel ÜBERSPRUNGEN: kein Abbruch, nichts geschrieben, am Ende gemeldet
 -- (Kurzbericht „übersprungen: …“, Einzelheiten „uebersprungene_paare“). Zahlen (Aufgaben, Fehlbilder, Regeln) gelten dann nur für die nicht übersprungenen Lernziele; die Kopfzahlen oben
@@ -42,8 +46,8 @@ begin
      or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.karte_landet(schule.karte_stand)'))) is distinct from 'ec70b75fe167055b90990ad413d16bbd'
      or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_auswahl(bigint, bigint, text, integer)'))) is distinct from 'fe77413f22a7575844100f0ff0b38d29'
      or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_stand(bigint, bigint)'))) is distinct from 'a0c9666e3ce1bb5bc8426a38c3192155'
-     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)'))) is distinct from 'fd87f0545441a31dd83d309d8dc73867' then
-    raise exception 'VTP6 ABBRUCH: erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest und test_starten_intern, nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im neuen Stand)'; end if;
+     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)'))) is distinct from '4c310a915ec15a6149dfecb1813ab3f3' then
+    raise exception 'VTP6 ABBRUCH: erst VTEST-S und FT-A einspielen (Tabelle schule.aufgabe_vtest und nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im Stand VTEST-S, test_starten_intern exakt im Stand FT-A)'; end if;
   if exists (select 1 from pg_constraint c where c.conrelid = 'schule.aufgabe'::regclass and c.contype = 'c' and pg_get_constraintdef(c.oid) ~ 'reihenfolge') then
     raise exception 'VTP6 ABBRUCH: eine Prüfbedingung auf schule.aufgabe.reihenfolge (z. B. > 0) – die negativen Plätze der Korrektur-/Sicherungs-Aufgaben sind dann nicht möglich (plan.md)'; end if;
   create temp table vt_g on commit drop as

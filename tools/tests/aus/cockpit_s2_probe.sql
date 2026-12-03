@@ -811,11 +811,25 @@ $ckx$;
 
   -- ---------- nur Probelauf: Besprechung am Testkind (eigene Untertransaktion): aufnehmen, Wiederholung, besprochen, Nachprüfungskarte vorn, zurücknehmen ----------
   select l.id into v_l from schule.lernender l where l.ist_test and l.aktiv order by l.id limit 1;
-  select k.einheit_id, k.lernziel into v_e, v_lz from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
-   where v_l is not null and k.lernender_id = v_l and k.sitzt and e.status in ('geprueft', 'freigegeben')
-     and exists (select 1 from schule.aufgabe a where a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel and a.pool = 'uebung' and a.freigegeben and a.stufe in (2, 3))
-   order by k.einheit_id, k.lernziel limit 1;
-  if v_e is null then v_nicht := v_nicht || 'Besprechung (kein Testkind mit gelandeter Etappe)'::text;
+  -- Lage selbst suchen (live nicht garantiert): gelandete Etappe des Testkinds, heute noch nicht dran, ohne offene Mischkarte, mit mindestens einer
+  -- möglichen Nachprüfungskarte (Übung, freigegeben, zählend, Stufe 2/3, keine Fehler-Aufgabe, nicht die Neue Aufgabe) – dieselben Größen wie cockpit_np_karten
+  select q.einheit_id, q.lernziel into v_e, v_lz
+    from (select k.einheit_id, k.lernziel from schule.karte_stand k join schule.einheit e on e.id = k.einheit_id
+           where v_l is not null and k.lernender_id = v_l and k.sitzt and e.status in ('geprueft', 'freigegeben')
+             and not schule.etappe_heute_beantwortet(v_l, k.einheit_id, k.lernziel)
+             and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id where m.lernender_id = v_l and m.eingeloest_am is null
+                               and m.verfallen_am is null and a2.einheit_id = k.einheit_id and a2.variante_gruppe = k.lernziel)
+             and exists (select 1 from schule.aufgabe a where a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel and a.pool = 'uebung' and a.freigegeben
+                           and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3))
+           order by k.einheit_id, k.lernziel offset 0) q
+    cross join lateral (select coalesce(array_agg(f.aufgabe_id), '{}') fa, coalesce(max(f.stufe), 2)::smallint st
+                          from schule.cockpit_fehler_aufgaben(v_l, q.einheit_id, q.lernziel, null, null) f) f
+   where exists (select 1 from schule.aufgabe a where a.einheit_id = q.einheit_id and a.variante_gruppe = q.lernziel and a.pool = 'uebung' and a.freigegeben
+                   and schule.aufgabe_zaehlt(a) and a.stufe in (2, 3) and not (a.id = any(f.fa))
+                   and a.id is distinct from (select n.aufgabe_id from schule.cockpit_neue_aufgabe(v_l, q.einheit_id, q.lernziel, f.st, f.fa) n))
+   limit 1;
+  if v_l is null then v_nicht := v_nicht || 'Besprechung (kein aktives Testkind)'::text;
+  elsif v_e is null then v_nicht := v_nicht || 'Besprechung (keine geeignete Etappe des Testkinds – Kartenprüfung übersprungen)'::text;
   else
     begin
       v_fp := (select md5(string_agg(t.relname || ':' || t.n, '|' order by t.relname)) from (
@@ -836,8 +850,9 @@ $ckx$;
                       where (f->>'einheit_id')::bigint = v_e and e->>'lernziel' = v_lz and e->>'zustand' = 'besprochen' and e->>'bereich' = 'unten') then
         raise exception 'CK_FALSCH|besprochen: %', left(v_c::text, 200); end if;
       v_x := schule.cockpit_np_karten(v_l, v_e);
-      if not schule.etappe_heute_beantwortet(v_l, v_e, v_lz) and (jsonb_array_length(v_x) <> 1 or (v_x->0->>'nachpruefung')::boolean is not true) then
-        raise exception 'CK_FALSCH|Nachprüfungskarte: %', left(v_x::text, 200); end if;
+      -- die Lage ist so gesucht, dass es genau eine Karte geben MUSS: keine Karte ist hier ein echter Fehler in cockpit_np_karten
+      if jsonb_array_length(v_x) <> 1 or (v_x->0->>'nachpruefung')::boolean is not true or (v_x->0->>'einheit_id')::bigint <> v_e then
+        raise exception 'CK_FALSCH|Nachprüfungskarte für %/%: %', v_e, v_lz, left(v_x::text, 160); end if;
       v_x := schule.cockpit_besprochen_setzen(v_l, v_b, v_e, v_lz, true, 'probe');
       if not (v_x->>'geaendert')::boolean or (select abgelegt_am from schule.cockpit_besprechung where id = v_b) is not null then raise exception 'CK_FALSCH|Zurücknehmen'; end if;
       if (select md5(string_agg(t.relname || ':' || t.n, '|' order by t.relname)) from (

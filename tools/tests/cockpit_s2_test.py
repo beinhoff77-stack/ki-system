@@ -36,6 +36,9 @@ def teil1():
     probe = (AUS / 'cockpit_s2_probe.sql').read_text(encoding='utf-8')
     einsp = (AUS / 'cockpit_s2_einspielen.sql').read_text(encoding='utf-8')
     assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'COCKPIT-S2 PROBELAUF %s' in probe and 'PROBELAUF' not in einsp
+    dg = (AUS / 'cockpit_s2_diagnose_lesen.sql').read_text(encoding='utf-8')
+    dcode = '\n'.join(z for z in dg.split('\n') if not z.lstrip().startswith('--'))
+    assert dcode.strip().startswith('with') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|truncate|perform|temp|temporary)\b', dcode)
     for t in (einsp, probe):
         code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert not re.search(r'(?i)\b(drop|delete)\b', code)
@@ -136,6 +139,13 @@ def teil2(probe, einsp):
         assert 'COCKPIT-S2 PROBELAUF bestanden – angewandt' in out, out
         assert len(out[out.index('COCKPIT-S2 PROBELAUF'):]) < 600
         fa.append('mischkarten ohne Besprechung: 12 zufällige Lagen × 2 Kinder, Ausgabe vorher = nachher; Probelauf bestanden, < 600 Zeichen')
+        # Probe ohne geeignete Etappe (Testkind ohne gelandete Etappe): meldet „NICHT vollständig … Kartenprüfung übersprungen“, kein Abbruch
+        o3 = fehlerzeile(pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 3;\n" + probe, 'ERROR:'))
+        assert 'COCKPIT-S2 PROBELAUF NICHT vollständig' in o3 and 'keine geeignete Etappe des Testkinds' in o3 and 'ABBRUCH' not in o3, o3
+        # Diagnose-Abfrage (nur SELECT, braucht nur S1): Entscheidungsgrößen der Probe-Lage
+        dg = j(pg, (AUS / 'cockpit_s2_diagnose_lesen.sql').read_text(encoding='utf-8'))
+        assert dg['kind_id'] == 3 and dg['etappen_mit_karte_moeglich'] >= 1 and dg['probe_neu_waehlt'] and 'aufgaben' in dg['probe_alt'], dg
+        fa.append('Probe ohne geeignete Etappe: NICHT vollständig (Kartenprüfung übersprungen), kein Abbruch; Diagnose-Abfrage liefert die Größen')
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
         assert out2[out2.index('COCKPIT-S2 PROBELAUF'):].split(';')[0] == out[out.index('COCKPIT-S2 PROBELAUF'):].split(';')[0]
         fa.append('Probelauf auch in einer umschließenden Untertransaktion')

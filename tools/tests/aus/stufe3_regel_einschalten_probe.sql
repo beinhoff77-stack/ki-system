@@ -1,7 +1,7 @@
 -- STUFE3-REGEL EINSCHALTEN – Schalter stufe3_nicht_schwer_an 0 -> 1 (Probelauf – rollt am Ende ALLES zurück).
 -- Erzeugt von tools/tests/stufe3_regel_einspielen.py. NUR NACH: STUFE3-REGEL eingespielt (Schalter 0) UND App mit schwer_zaehlt live (Urteil 1391).
 -- Voraussetzung hart geprüft: Tabelle mit 380 Einträgen, schule.aufgabe_schwer_zaehlt(schule.aufgabe) md5 c8c707366e80947727af5009f51aea27, schule.stufe3_uebungen_markieren(jsonb) md5 078031833c786be696294455eaf76959,
---   karte_buchen und einheit_lesen_intern im STUFE3-REGEL-Stand (Zurückersetzen ergibt den gebundenen Stand; einheit_lesen_intern nur über die Stelle).
+--   karte_buchen und einheit_lesen_intern im STUFE3-REGEL-Stand (Zurückersetzen ergibt den gebundenen Stand).
 -- Weiche: Wert 0 -> 1; Wert 1 -> nichts; sonst Abbruch. Ändert NUR die eine Zeile in schule.regel. Rücknahme: Wert wieder 0 (gleiche Zeile).
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
 do $s3e$
@@ -18,7 +18,7 @@ begin
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.stufe3_uebungen_markieren(jsonb)')) <> '078031833c786be696294455eaf76959' then fehler := fehler || text 'schule.stufe3_uebungen_markieren(jsonb) nicht im geprüften Stand'; end if;
   if ((length(d_kb) - length(replace(d_kb, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL', ''))) / 224) <> 1 or md5(replace(d_kb, 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL', 'if a.stufe = 3 and (a.typ is null or a.typ in (''rueckwaerts'', ''verknuepfen'', ''begruenden'', ''fehler'', ''transfer'', ''parameter'', ''pruefung'')) then k.schwer_ok := true; end if;')) <> '28265ece5fe8745fd0d985a1a4312488' then
     fehler := fehler || format('karte_buchen nicht im STUFE3-REGEL-Stand (md5 %s)', md5(d_kb)); end if;
-  if ((length(d_el) - length(replace(d_el, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', ''))) / 52) <> 1 or position('''uebungen'', v_ueb,' in d_el) > 0 then
+  if ((length(d_el) - length(replace(d_el, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', ''))) / 52) <> 1 or position('''uebungen'', v_ueb,' in d_el) > 0 or md5(replace(d_el, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', '''uebungen'', v_ueb,')) <> '842c0310caf98465077cae45738db520' then
     fehler := fehler || format('einheit_lesen_intern liefert schwer_zaehlt nicht (md5 %s)', md5(d_el)); end if;
   v_w := (select r.wert from schule.regel r where r.schluessel = 'stufe3_nicht_schwer_an');
   if v_w is null or v_w not in ('0'::jsonb, '1'::jsonb) then fehler := fehler || format('Regel stufe3_nicht_schwer_an fehlt oder unerwarteter Wert %s', v_w); end if;

@@ -8,7 +8,7 @@
 -- Geändert: schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone) an GENAU EINER Stelle (dort, wo schwer_ok gesetzt wird; harte Bindung an md5 28265ece5fe8745fd0d985a1a4312488):
 --   alt: if a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) then k.schwer_ok := true; end if;
 --   neu: if a.stufe = 3 and (a.typ is null or a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')) and schule.aufgabe_schwer_zaehlt(a) then k.schwer_ok := true; end if; -- STUFE3-REGEL
--- Geändert: schule.einheit_lesen_intern(bigint, bigint) an GENAU EINER Stelle (Rückgabe, Feld uebungen; Bindung NUR über die Stelle (genau einmal), md5 noch nicht live gelesen: tools/tests/aus/stufe3_regel_einheit_lesen.sql, dann EL_LIVE_MD5 setzen):
+-- Geändert: schule.einheit_lesen_intern(bigint, bigint) an GENAU EINER Stelle (Rückgabe, Feld uebungen; harte Bindung: vorher genau md5 842c0310caf98465077cae45738db520, Zweitlauf: Zurückersetzen ergibt genau diesen):
 --   alt: 'uebungen', v_ueb,
 --   neu: 'uebungen', schule.stufe3_uebungen_markieren(v_ueb),
 --   karte_landet, etappen_stand, test_starten_intern und alle übrigen Funktionen bleiben unverändert. Aufgaben und Karten bleiben, wie sie sind.
@@ -54,6 +54,10 @@ begin
                  when ((length(d_el_alt) - length(replace(d_el_alt, '''uebungen'', v_ueb,', ''))) / 18) = 1 and position('stufe3_uebungen_markieren' in d_el_alt) = 0 then 'alt'
                  else 'sonst' end;
   if z[5] = 'sonst' then fehler := fehler || format('einheit_lesen_intern: Stelle „%s“ nicht genau einmal (md5 %s)', '''uebungen'', v_ueb,', md5(d_el_alt)); end if;
+  if z[5] = 'alt' and md5(d_el_alt) <> '842c0310caf98465077cae45738db520' then
+    fehler := fehler || format('einheit_lesen_intern hat nicht den geprüften Stand (md5 %s, erwartet 842c0310caf98465077cae45738db520)', md5(d_el_alt)); end if;
+  if z[5] = 'neu' and md5(replace(d_el_alt, '''uebungen'', schule.stufe3_uebungen_markieren(v_ueb),', '''uebungen'', v_ueb,')) <> '842c0310caf98465077cae45738db520' then
+    fehler := fehler || format('einheit_lesen_intern: neuer Stand passt nicht zum geprüften (md5 %s)', md5(d_el_alt)); end if;
   n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
   -- Schalter: beim ersten Einspielen darf keine Regel mit anderem Wert als 0 vorhanden sein (sonst wirkte die Regel vor der App)

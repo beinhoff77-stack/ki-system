@@ -235,7 +235,7 @@ assert all(F(k, n) <= 1 for n in range(1, 30) for k in range(0, n + 1))
 # darstellen (76-80)
 k = range(30)
 sol = [w for w in range(0, 31) if (18 - 12) + (21 - 12) + 12 + w == 30]
-both76 = 17 + 15 - (30 - 6); X[76] = 15 - both76; assert both76 == 8 and X[76] == 7 == (30 - 6) - 17
+_t76 = [(b, r - b) for b in range(0, 18) for r in [15] if (17 - b) + b + (r - b) + 6 == 30]; X[76] = [_t76[0][0], _t76[0][1]]; assert X[76] == [8, 7] and len(_t76) == 1
 w3 = list(it.product("WZ", repeat=3)); assert len(w3) == 8
 X[77] = [3, len(w3)]
 X[78] = opt("WZ und ZW"); assert sorted(e for e in m2 if e.count("Z") == 1) == ["WZ", "ZW"]

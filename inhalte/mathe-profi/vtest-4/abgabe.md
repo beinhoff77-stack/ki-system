@@ -8,7 +8,7 @@ Zweig `schreiber-vtest-4-k8`, nichts eingespielt, vtest-3 und App-Code unveränd
 |---|---|---|---|---|
 | funktionen.linear | 55 (11 Etappen) | VT4-001 bis 055 | cf29f28964c619c6bb91136856c09ec6 | M8 2 |
 | terme.umformen_teil2 | 10 (2 Etappen) | VT4-056 bis 065 | 39a0ca8f3097df9eadfaefb96a9cabba | M7 1 |
-| stochastik.grundbegriffe | 15 (3 Etappen) | VT4-066 bis 080 | 7469afe93157b2f44a172ac8071fbdb7 | M8 5 |
+| stochastik.grundbegriffe | 15 (3 Etappen) | VT4-066 bis 080 | 320648fa84cabe6a2a6d4da3a0e3a769 | M8 5 |
 
 Je Etappe 1 Test (Stufe 3), 2 Korrektur, 2 Sicherung (eine Stufe 2, eine Stufe 3). Die Datei steht unter `inhalte/mathe-profi/vtest-4/<thema>.json`.
 
@@ -124,3 +124,9 @@ Die Einzelheiten des Urteils stehen in der Werkstatt unter 1368 und sind hier ni
 - **Gliederung der Fehlerzeilen-Aufgaben** (VT4-002, 007, 012, 017, 022, 027, 032, 037, 042, 047, 052, 057, 062, 067, 072, 077): Die Zeilen stehen jetzt in einer Tabelle in `f.grafik` (`typ: "tabelle"`, `kopf: ["Zeile", "Das Kind schreibt"]`, `zeilen: [["1", "…"], …]`), genau wie der Bestand es schon tut (zum Beispiel `inhalte/mathe-profi/aufgaben-auftrag1.json`, dort mit erster Spalte „Zeile 1“). `lernen.js` zeichnet diese Tabelle heute (`lernAufgabe` ruft für `f.grafik` mit Typ ungleich Zahlenstrahl `lernBild` auf, und dort `lernTafelRoll(lernTabelle(b))`). Der Fragetext besteht nur noch aus Einleitung und Frage (höchstens etwa 130 Zeichen bis auf 067 und die Aufgaben mit langer Frage), die Zeilen sind auf höchstens etwa 55 Zeichen gekürzt. Damit hängt die Freigabe nicht von App 0.99.5 ab. `kern.py` (`_zeilen_gliedern`) erzeugt die Tabelle beim Bauen aus den „Zeile n:“-Zeilen der Quelltexte. `tools/vtest_pruefen.py` liest für V8 die Zeilen jetzt auch aus einer Tabelle in `f.grafik` (neue Funktion `zeilen_text`); für die Blindleser gibt `blind_pakete.py` die Tabelle als „Zeile n: …“ aus.
 - **Abschlussprotokolle der Blindläufe:** `blind/antworten3-*.json` und `blind/auswertung3-*.txt` sind eingecheckt (14 von 14 wie Soll).
 - **Blindpaket 4:** `blind/paket4-<thema>.md`, 27 geänderte Aufgaben (18 funktionen.linear, 4 terme.umformen_teil2, 5 stochastik.grundbegriffe).
+
+## Runde 4, Nachbesserung nach Urteil 1374 (nur VT4-076)
+
+- **VT4-076 (Test darstellen):** Mit den alten Zahlen genügte 30 − 17 − 6 = 7; weder die zweite Angabe (15 Roller) noch die Überschneidung wurden gebraucht. Jetzt zwei Felder, "Beides: □ Kinder, nur Roller: □ Kinder", Antwort [8, 7]. Nachgerechnet: beides 17 + 15 − (30 − 6) = 8, nur Roller 15 − 8 = 7; Probe 9 (nur Fahrrad) + 8 + 7 + 6 = 30. Die Zahlen blieben unverändert. Fehlbilder je Feld mit Rechnung (24, 32, 2 bei "beides"; 13, 15, 9 bei "nur Roller").
+- Änderung in `e_stochastik.py`, Erwartungswert in `gegenrechnung.py` (Brute-Force über die Zahl der Kinder mit beidem, genau eine Lösung). Alle anderen Themendateien unverändert (md5 wie vorher).
+- Blindpaket 5: `blind/paket5-stochastik.grundbegriffe.md` (nur VT4-076), noch ungelesen. Offen: ob der Weg über die Vierfeldertafel ohne Hinweis gefunden wird (Karte "darstellen").

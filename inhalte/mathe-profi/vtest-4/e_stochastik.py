@@ -66,11 +66,16 @@ B.auswahl("rel_haeufigkeit", "sicherung", 3, "begruenden", None,
           "Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche. Eine Sache kann nicht öfter vorkommen als es Versuche gibt. Der Zähler ist also höchstens so groß wie der Nenner, der Anteil höchstens 1.")["idee"] = "begruenden|warum die relative Häufigkeit höchstens 1 ist"
 
 # ---------------- darstellen ----------------
-B.zahl("darstellen", "test", 3, "darstellung", None,
-       "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben einen Roller, aber kein Fahrrad?",
-       7, "(30 − 6) − 17",
-       [(13, "30 − 17", "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller"), (8, "17 + 15 − (30 − 6)", "die Kinder mit beidem berechnet und nicht weitergerechnet")],
-       "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben, die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Davon haben 17 ein Fahrrad, die übrigen 24 − 17 = 7 haben nur einen Roller. Probe: beides 17 + 15 − 24 = 8, nur Roller 15 − 8 = 7.")["idee"] = "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“ ergänzen"
+B.luecken("darstellen", "test", 3, "darstellung", None,
+          "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben beides, und wie viele haben einen Roller, aber kein Fahrrad?",
+          "Beides: □ Kinder, nur Roller: □ Kinder", [8, 7], ["17 + 15 − (30 − 6)", "15 − 8"],
+          [(1, 24, "30 − 6", "die Kinder mit mindestens einem von beiden als „beides“ genommen"),
+           (1, 32, "17 + 15", "beide Zahlen addiert, ohne die Überschneidung abzuziehen"),
+           (1, 2, "17 + 15 − 30", "die 6 Kinder „weder noch“ nicht beachtet: mit allen 30 Kindern gerechnet"),
+           (2, 13, "30 − 17", "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller"),
+           (2, 15, "15", "alle Roller-Kinder genommen, auch die mit Fahrrad"),
+           (2, 9, "17 − 8", "die Kinder mit nur einem Fahrrad gezählt statt nur mit Roller")],
+          "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben (6), die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Wären Fahrrad und Roller getrennt, wären es 17 + 15 = 32. Die 8 zu viel zählen doppelt: Beides haben 8 Kinder. Nur Roller: 15 − 8 = 7. Probe: nur Fahrrad 17 − 8 = 9, und 9 + 8 + 7 + 6 = 30.")["idee"] = "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“: Überschneidung und „nur Roller“ bestimmen"
 B.luecken("darstellen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe.\nZeile 1: Beim ersten Wurf gibt es 2 Wege.\nZeile 2: Zweiter Wurf: 2 · 2 = 4 Wege.\nZeile 3: Dritter Wurf: 4 + 2 = 6 Wege.\nZeile 4: Es gibt 6 Ergebnisse.\n" + ZF + "wie viele Ergebnisse sind es richtig?",
           "Fehler in Zeile □, richtig: □ Ergebnisse", [3, 8], ["3", "4 · 2"],

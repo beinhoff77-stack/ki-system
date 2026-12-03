@@ -618,20 +618,53 @@
     "t": "darstellen",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben einen Roller, aber kein Fahrrad?"
+     "text": "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben beides, und wie viele haben einen Roller, aber kein Fahrrad?",
+     "schablone": "Beides: □ Kinder, nur Roller: □ Kinder",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben, die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Davon haben 17 ein Fahrrad, die übrigen 24 − 17 = 7 haben nur einen Roller. Probe: beides 17 + 15 − 24 = 8, nur Roller 15 − 8 = 7.",
+    "w": "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben (6), die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Wären Fahrrad und Roller getrennt, wären es 17 + 15 = 32. Die 8 zu viel zählen doppelt: Beides haben 8 Kinder. Nur Roller: 15 − 8 = 7. Probe: nur Fahrrad 17 − 8 = 9, und 9 + 8 + 7 + 6 = 30.",
     "o": {
-     "wert": 7
+     "werte": [
+      8,
+      7
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "(30 − 6) − 17",
+   "loesung_rechnung": [
+    "17 + 15 − (30 − 6)",
+    "15 − 8"
+   ],
    "fehlbilder": [
     {
+     "luecke": 1,
+     "antwort": 24,
+     "rechnung": "30 − 6",
+     "beschreibung": "die Kinder mit mindestens einem von beiden als „beides“ genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 32,
+     "rechnung": "17 + 15",
+     "beschreibung": "beide Zahlen addiert, ohne die Überschneidung abzuziehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "17 + 15 − 30",
+     "beschreibung": "die 6 Kinder „weder noch“ nicht beachtet: mit allen 30 Kindern gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
      "antwort": 13,
      "rechnung": "30 − 17",
      "beschreibung": "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller",
@@ -639,14 +672,23 @@
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "17 + 15 − (30 − 6)",
-     "beschreibung": "die Kinder mit beidem berechnet und nicht weitergerechnet",
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "alle Roller-Kinder genommen, auch die mit Fahrrad",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "17 − 8",
+     "beschreibung": "die Kinder mit nur einem Fahrrad gezählt statt nur mit Roller",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“ ergänzen"
+   "idee": "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“: Überschneidung und „nur Roller“ bestimmen"
   },
   {
    "kennung": "VT4-077",

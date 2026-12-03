@@ -65,7 +65,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall"
+   "idee": "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
   },
   {
    "kennung": "VT5-037",
@@ -153,7 +155,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "fehler|Fehler-Detektiv: Einsteigen kostet schon 3 €, 0 Stunden sind nicht 0 €"
+   "idee": "fehler|Fehler-Detektiv: Einsteigen kostet schon 3 €, 0 Stunden sind nicht 0 €",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
   },
   {
    "kennung": "VT5-038",
@@ -210,7 +214,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenmeinung|gleicher Zuwachs ist nicht dasselbe wie doppelt, doppelt"
+   "idee": "gegenmeinung|gleicher Zuwachs ist nicht dasselbe wie doppelt, doppelt",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
   },
   {
    "kennung": "VT5-039",
@@ -292,7 +298,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Tabelle einer proportionalen Zuordnung ergänzen"
+   "idee": "darstellung|Tabelle einer proportionalen Zuordnung ergänzen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
   },
   {
    "kennung": "VT5-040",
@@ -357,7 +365,9 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Läufer mit gleichbleibendem Tempo: null, halbieren, vervielfachen"
+   "idee": "transfer|Läufer mit gleichbleibendem Tempo: null, halbieren, vervielfachen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"
   },
   {
    "kennung": "VT5-041",
@@ -375,47 +385,69 @@
     "t": "tabelle",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Die Zuordnung Menge → Preis ist proportional. 6 kg kosten 9 €, und 10 kg kosten 15 €. Wie viel kosten 16 kg, und wie viele kg bekommt man für 30 €?"
+     "text": "Die Zuordnung Menge → Preis ist proportional. 6 kg kosten 9 €, und 10 kg kosten 15 €. Wie viel kosten 16 kg, und wie viele kg bekommt man für 30 €?",
+     "schablone": "16 kg kosten □ €, für 30 € bekommt man □ kg",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "Bei einer proportionalen Zuordnung darf man Mengen und Preise addieren und vervielfachen. 16 kg sind 6 kg + 10 kg: 9 € + 15 € = 24 €. 30 € sind 2 · 15 €, also sind es 2 · 10 kg = 20 kg. Probe: 1 kg kostet 1,50 €, 20 kg kosten 30 €.",
-    "a": [
-     "24 € und 20 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 2 · 15 €.",
-     "24 € und 25 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 15 € plus 15 kg.",
-     "144 € und 20 kg, denn 16 kg kosten 9 € · 16, und 30 € sind 2 · 15 €.",
-     "Das lässt sich nicht sagen, denn 16 kg und 30 € stehen nicht in der Aufgabe."
-    ],
     "o": {
-     "index": 0
+     "werte": [
+      24,
+      20
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "9 + 15",
+    "30 : 15 · 10"
+   ],
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "24 € und 25 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 15 € plus 15 kg.",
-     "beschreibung": "bei 30 € die Einheiten vermischt: 15 € plus 15 kg",
+     "luecke": 1,
+     "antwort": 144,
+     "rechnung": "9 · 16",
+     "beschreibung": "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "144 € und 20 kg, denn 16 kg kosten 9 € · 16, und 30 € sind 2 · 15 €.",
-     "beschreibung": "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor 1,5",
+     "luecke": 1,
+     "antwort": 25,
+     "rechnung": "9 + 16",
+     "beschreibung": "den Preis von 6 kg und die Menge 16 addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Das lässt sich nicht sagen, denn 16 kg und 30 € stehen nicht in der Aufgabe.",
-     "beschreibung": "geglaubt, man dürfe nur Werte nehmen, die in der Aufgabe stehen",
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "10 + 15",
+     "beschreibung": "bei 30 € die Einheiten vermischt: 10 kg plus 15 (€)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "30 : 15",
+     "beschreibung": "nur den Faktor 2 genannt, nicht mit 10 kg malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 45,
+     "rechnung": "30 · 3 : 2",
+     "beschreibung": "30 € mit dem Preis von 1 kg malgenommen statt durch ihn geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|aus zwei Wertepaaren neue ableiten: Mengen addieren, Preis verdoppeln"
+   "idee": "transfer|aus zwei Wertepaaren neue ableiten: Preis für 16 kg und Menge für 30 € selbst bestimmen"
   },
   {
    "kennung": "VT5-042",

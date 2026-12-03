@@ -62,17 +62,15 @@ B.luecken("erkennen", "sicherung", 3, "transfer", "anwenden",
           "In 0 Minuten läuft er 0 m. In 1 Minute läuft er die Hälfte von 400 m, also 200 m. In 3 Minuten sind es 200 m · 3 = 600 m. 1 200 m sind dreimal 400 m. Er braucht dreimal 2 Minuten, also 6 Minuten.")["idee"] = "transfer|Läufer mit gleichbleibendem Tempo: null, halbieren, vervielfachen"
 
 # ---------------- vervielfachen ----------------
-B.auswahl("vervielfachen", "test", 3, "transfer", None,
+B.luecken("vervielfachen", "test", 3, "transfer", None,
           "Die Zuordnung Menge → Preis ist proportional. 6 kg kosten 9 €, und 10 kg kosten 15 €. Wie viel kosten 16 kg, und wie viele kg bekommt man für 30 €?",
-          ["24 € und 20 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 2 · 15 €.",
-           "24 € und 25 kg, denn 16 kg sind 6 kg plus 10 kg, und 30 € sind 15 € plus 15 kg.",
-           "144 € und 20 kg, denn 16 kg kosten 9 € · 16, und 30 € sind 2 · 15 €.",
-           "Das lässt sich nicht sagen, denn 16 kg und 30 € stehen nicht in der Aufgabe."],
-          0,
-          {1: "bei 30 € die Einheiten vermischt: 15 € plus 15 kg",
-           2: "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor 1,5",
-           3: "geglaubt, man dürfe nur Werte nehmen, die in der Aufgabe stehen"},
-          "Bei einer proportionalen Zuordnung darf man Mengen und Preise addieren und vervielfachen. 16 kg sind 6 kg + 10 kg: 9 € + 15 € = 24 €. 30 € sind 2 · 15 €, also sind es 2 · 10 kg = 20 kg. Probe: 1 kg kostet 1,50 €, 20 kg kosten 30 €.")["idee"] = "transfer|aus zwei Wertepaaren neue ableiten: Mengen addieren, Preis verdoppeln"
+          "16 kg kosten □ €, für 30 € bekommt man □ kg", [24, 20], ["9 + 15", "30 : 15 · 10"],
+          [(1, 144, "9 · 16", "den Preis von 6 kg mit der Menge 16 malgenommen statt mit dem Faktor"),
+           (1, 25, "9 + 16", "den Preis von 6 kg und die Menge 16 addiert"),
+           (2, 25, "10 + 15", "bei 30 € die Einheiten vermischt: 10 kg plus 15 (€)"),
+           (2, 2, "30 : 15", "nur den Faktor 2 genannt, nicht mit 10 kg malgenommen"),
+           (2, 45, "30 · 3 : 2", "30 € mit dem Preis von 1 kg malgenommen statt durch ihn geteilt")],
+          "Bei einer proportionalen Zuordnung darf man Mengen und Preise addieren und vervielfachen. 16 kg sind 6 kg + 10 kg: 9 € + 15 € = 24 €. 30 € sind 2 · 15 €, also sind es 2 · 10 kg = 20 kg. Probe: 1 kg kostet 1,50 €, 20 kg kosten 30 €.")["idee"] = "transfer|aus zwei Wertepaaren neue ableiten: Preis für 16 kg und Menge für 30 € selbst bestimmen"
 B.luecken("vervielfachen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Die Zuordnung Menge → Preis ist proportional. 3 Hefte kosten 6 €. Ein Kind berechnet den Preis von 12 Heften.\n" +
           "Zeile 1: 3 auf 12 Hefte: 12 − 3 = 9. Also mal 9.\nZeile 2: Der Preis wird auch mit 9 malgenommen.\nZeile 3: 6 € · 9 = 54 €.\nZeile 4: 12 Hefte kosten 54 €.\n" + ZF + "wie viel Euro kosten 12 Hefte richtig?",
@@ -155,3 +153,9 @@ B.luecken("pruefen", "sicherung", 3, "transfer", "anwenden",
            (2, 18, "6 + 30 − 18", "12 € mehr, also 12 weniger Menge dazu: 6 + 12"),
            (2, 12, "30 − 18", "den Unterschied der Preise als Menge genommen")],
           "Preis : Menge in der gegebenen Spalte: 18 € : 6 = 3 €. Für 4 kg: 4 · 3 € = 12 €. Für 30 €: 30 : 3 = 10. Es ist die Menge 10. Probe: 10 · 3 € = 30 €.")["idee"] = "transfer|Preis für 1 kg bestimmen und in beide Richtungen nutzen"
+
+# Etappe „begriff“ (erkennen und pruefen gehören beide zur Teilfähigkeit begriff): Test ist VT5-046 (pruefen); die fünf Aufgaben der Lernkarte erkennen sind Vorrat.
+for _e in B.liste:
+    if _e["lernkarte"] == "erkennen":
+        _e["vorrat"] = True
+        _e["vorrat_grund"] = "Etappe begriff: Test ist VT5-046 (pruefen, mit fehlendem Wert und Fallen); die Aufgaben der Lernkarte erkennen (VT5-036 bis 040) bleiben Vorrat und kommen nicht ins Einspielpaket"

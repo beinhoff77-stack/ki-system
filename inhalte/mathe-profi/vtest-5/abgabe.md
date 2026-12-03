@@ -41,12 +41,17 @@ Branch `schreiber-vtest-5-k5` (Basis `origin/schreiber-vtest-3`). Nichts eingesp
    - V15 (Ähnlichkeit): 026 und 121 mussten im Wortlaut geändert werden (Zimmer jetzt 6·4·3 m, Eimer zu 20 m², 79 m² und 4 Eimer).
    - Zweig vtest-4 (e3d8efec) in diesen Zweig gemergt; Konflikte in `vtest-1/auswahl.json` (Runden 4 und 5 beide behalten) und `tools/vtest_pruefen.py` (`zeilen_text` von vtest-4, `lz_zusatz` von vtest-5 beide drin). Runden 1a, 1b, 2, 3, 4, 5 grün.
 
-6. Lauf 4 (33 geänderte Aufgaben, Blindleser des Koordinators): alle 33 wie Soll. Danach Gegenprüfung (Nachricht 1372) mit Nachbesserung, Pakete `bau/blind/paket-*-5.md` (33 Aufgaben mit geänderter Sicht), Lauf 5 steht aus:
+6. Lauf 4 (33 geänderte Aufgaben, Blindleser des Koordinators): alle 33 wie Soll. Danach Gegenprüfung (Nachricht 1372) mit Nachbesserung, Pakete `bau/blind/paket-*-5.md` (33 Aufgaben mit geänderter Sicht), Lauf 5 siehe Punkt 7:
    - Rollen getauscht (der Test ist jetzt die anspruchsvollere Aufgabe; Kennungen folgen der Pool-Reihenfolge): 006/009 (kombinatorik, Menü-Optimierung ist Test), 086/089 (Auto ist Test, "welche passt zum Dreisatz" ist Sicherung), 116/119 (Rückschluss von der Oberfläche 150 ist Test), 131/134/135 (Lena-Gegenbeispiel ist Test).
    - Geschärft: 031 (zweistellige Zahlen ohne doppelte Ziffer: Anzahl und gerade), 041 (Transfer: 16 kg aus 6 kg und 10 kg, 30 € verdoppeln), 046 (Tabelle 2, 6, 8, 12 mit Fehlbild "Mitte der Preise"), 066 (zwei Quader, zwei Tiefen, zwei Oberflächen), 071 und 076 (Ansichten verknüpft, Begründung in jeder Option), 096 (Gleichung mit Geschichte), 081 (Preis je Stück gleich, zwei Wege als Tabelle).
    - Gekürzt: 001, 005, 006/009, 017, 131. 020: Äste je Knoten. 037: "einsteigen und 0 Stunden fahren" geklärt. 056: "gerades Prisma", Dreieck als halbes Rechteck. 080: Dreiecksprisma ohne "Schokopackung". 115: Begründung über Rechtecke und rechte Winkel. 126: dieselben acht Würfel werden umgebaut. 101/105: Faktor in € je kg. 106: Radfahrer statt Gefäß (weg vom Kartenbeispiel). 109: "Gefäß hat keinen Abfluss".
    - 107: Graph wird wirklich gezeigt (`f.grafik`). Weil `f.grafik` nur ein Bild trägt, gibt es keine Fehlerzeilen-Tabelle mehr; Ben liest "5 cm" ab (Zeit als Höhe), Auswahl-Aufgabe mit Typ begruenden.
    - koerper_darstellung: Dateikopf `klasse` = 8 (bauen.py).
+
+7. Lauf 5 (33 geänderte Aufgaben nach der Gegenprüfung, Pakete `-5`): alle 33 wie Soll (33 von 33), neunmal "zweimal gelesen". Danach Nachbesserung aus der Prüfung 1374 (nur groessen.proportional_teil2, Paket `bau/blind/paket-groessen.proportional_teil2-6.md`, noch nicht gelesen):
+   - VT5-041 (Test der Etappe tabelle) bot beide Rechenwege samt Ergebnis zur Wahl; jetzt zwei Felder ("16 kg kosten □ €, für 30 € bekommt man □ kg"), beide Werte (24 und 20) bestimmt das Kind selbst, keine fertigen Wege. Fehlbilder je Feld mit Rechnung.
+   - Etappe begriff (Lernziele erkennen und pruefen, beide Teilfähigkeit begriff): Test ist VT5-046. VT5-036 bis 040 (Lernkarte erkennen) tragen jetzt `vorrat: true` und `vorrat_grund` (wie in vtest-3) und bleiben Vorrat. Der Pool-Eintrag "test" von VT5-036 bleibt in der Datei stehen, weil die festen Prüfungen je Lernkarte 1 + 2 + 2 verlangen; als Test gespielt wird nur 046.
+   - Alle übrigen Themendateien unverändert (md5 wie vorher).
 
 Auswertungen: `bau/blind/antworten-*.json` und `auswertung-*.txt`. Die Optionsplätze der unveränderten Aufgaben sind in `bau/plaetze-blindlauf-1.json` eingefroren (Antworten der Leser gelten weiter).
 
@@ -55,6 +60,8 @@ Auswertungen: `bau/blind/antworten-*.json` und `auswertung-*.txt`. Die Optionspl
 bauen.py (feste Prüfungen) ok, gegenrechnung.py 135 Aufgaben 0 Abweichungen, `tools/vtest_pruefen.py --runde 1a/1b/2/3/4/5` ohne Fehler (Runde 5: nur die 10 Namenshinweise), `pruefen-aufgabentexte.py vtest-5` 0 auffällig. Eigene Tabellen Punkte 1-17: `pruefung-<thema>.md`.
 
 ## Offene Zweifel
+
+- VT5-041 (zwei Felder) ist ungelesen; ob der Weg über 16 = 6 + 10 und 30 = 2 · 15 den Lesern ohne Hinweis einfällt, zeigt erst ein Lauf.
 
 - Die acht neuen Tests (086, 091, 101, 111, 116, 121, 126, 131) sind noch ungelesen; Schwierigkeit und Lösbarkeit zeigt erst Lauf 3. 126 (Rechteck aus 2 mal 3 Würfeln, 7 Klebestellen) ist nur im Text beschrieben, ohne Zeichnung.
 - Fachwörter nur in den Lernkarten (Quotient 096, Graph/Achsen in 095 teilweise, cm³ 131/133, Rabatt 048): kommen aus den fremden Lernkarten, nicht aus den Aufgaben; in 095 wird jetzt im Text erklärt. Bei 096 steht "Quotient" nur in der Karte.
@@ -65,7 +72,7 @@ bauen.py (feste Prüfungen) ok, gegenrechnung.py 135 Aufgaben 0 Abweichungen, `t
 ## md5 (Stand dieser Abgabe)
 
 - groessen.proportional.json `9662307c0febfb691702619e648937e7`
-- groessen.proportional_teil2.json `d8cbfab8c1890735f7564db28d1935d8`
+- groessen.proportional_teil2.json `451cc23452c716ab7f32de58a4da719b`
 - groessen.proportional_teil2_b.json `b20af8baecc5b300288751158cfff723`
 - messen.koerper_berechnung.json `4a5fb7a7f97b541ae8dc41deff65e27f`
 - messen.koerper_darstellung.json `1ba455ef21a0bd451d52cfaf2478ec44`

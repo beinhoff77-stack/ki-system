@@ -37,6 +37,11 @@
       "kuerzel": "VT4",
       "ordner": "inhalte/mathe-profi/vtest-4",
       "block": 5
+    },
+    "8": {
+      "kuerzel": "VT8",
+      "ordner": "inhalte/mathe-profi/vtest-8",
+      "block": 10
     }
   },
   "einheiten": [
@@ -557,6 +562,46 @@
         "darstellen"
       ],
       "begruendung": "Ergänzung Runde 4 (Klasse 8): alle drei Lernziele der Einheit, keine frühere Runde hat Verstehens-Aufgaben dazu.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "8",
+      "schluessel": "bruch.brueche",
+      "id": 9,
+      "verstehen": [
+        "bruchteil_von",
+        "anteil_bestimmen",
+        "ganzes_bestimmen",
+        "erweitern",
+        "ggt",
+        "kuerzen",
+        "verhaeltnis_kuerzen",
+        "gleichwertig",
+        "gemischte_zahlen",
+        "kgv",
+        "vergleichen",
+        "zahlenstrahl",
+        "zahlbereiche",
+        "verstehen"
+      ],
+      "begruendung": "Runde 8 (Klasse 6, Gymnasium): alle 14 Etappen der Einheit 9, keine früher versorgt.",
+      "ergaenzung": true
+    },
+    {
+      "runde": "8",
+      "schluessel": "bruch.dezimal",
+      "id": 10,
+      "verstehen": [
+        "stellenwerte",
+        "vergleichen_ordnen",
+        "runden",
+        "bruch_zu_dezimal",
+        "dezimal_zu_bruch",
+        "merkwerte",
+        "periodisch",
+        "verstehen"
+      ],
+      "begruendung": "Runde 8 (Klasse 6, Gymnasium): alle 8 Etappen der Einheit 10, keine früher versorgt.",
       "ergaenzung": true
     }
   ],

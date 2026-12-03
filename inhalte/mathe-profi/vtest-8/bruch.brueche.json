@@ -1,0 +1,4669 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-8",
+ "kuerzel": "VT8",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 8 (Klasse 6, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "bruch.brueche",
+ "klasse": 6,
+ "themen": [
+  "bruch.brueche"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT8-001",
+   "thema": "bruch.brueche",
+   "lernkarte": "bruchteil_von",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "bruchteil_von",
+    "t": "bruchteil_von",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Päckchen hat 60 Sammelkarten. Mia bekommt 1/4 aller Karten, Jan bekommt 1/3 aller Karten. Den Rest bekommt Lea. Wie viele Karten bekommt Mia, und wie viele bleiben für Lea?",
+     "schablone": "Mia: □ Karten, Lea: □ Karten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Mia: 60 : 4 = 15 Karten. Jan: 60 : 3 = 20 Karten. Zusammen 15 + 20 = 35 Karten. Für Lea bleiben 60 - 35 = 25 Karten.",
+    "o": {
+     "werte": [
+      15,
+      25
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "60 : 4",
+    "60 - 60 : 4 - 60 : 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "60 : 3",
+     "beschreibung": "Jans Bruchteil 1/3 statt Mias 1/4 berechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 45,
+     "rechnung": "60 - 60 : 4",
+     "beschreibung": "nur Mias Karten abgezogen, Jans vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "60 - 60 : 3",
+     "beschreibung": "nur Jans Karten abgezogen, Mias vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|zwei Bruchteile und der Rest"
+  },
+  {
+   "kennung": "VT8-002",
+   "thema": "bruch.brueche",
+   "lernkarte": "bruchteil_von",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "bruchteil_von",
+    "t": "bruchteil_von",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind soll 3/4 von 36 m berechnen. In welcher Zeile steckt der erste Fehler, und wie viele Meter sind 3/4 von 36 m richtig?",
+     "schablone": "Fehler in Zeile □, richtig sind □ m",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Zähler ist 3, also rechne ich 36 : 3 = 12."
+       ],
+       [
+        "2",
+        "Der Nenner ist 4, also rechne ich 12 · 4 = 48."
+       ],
+       [
+        "3",
+        "3/4 von 36 m sind 48 m."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 1 ist falsch: Durch den Nenner 4 wird geteilt, nicht durch den Zähler. 36 : 4 = 9, dann 3 · 9 = 27. Die Probe zeigt es: 48 m wären mehr als die ganzen 36 m.",
+    "o": {
+     "werte": [
+      1,
+      27
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "1",
+    "36 : 4 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber dort ist nur die Folge des ersten Fehlers",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 48,
+     "rechnung": "36 : 3 · 4",
+     "beschreibung": "Zähler und Nenner vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "36 : 3",
+     "beschreibung": "nur durch den Zähler geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Zähler und Nenner vertauscht"
+  },
+  {
+   "kennung": "VT8-003",
+   "thema": "bruch.brueche",
+   "lernkarte": "bruchteil_von",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "bruchteil_von",
+    "t": "bruchteil_von",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Tom rechnet 5/6 von 48 Kindern und erhält 58 Kinder. Woran siehst du sofort, dass das nicht stimmen kann?"
+    },
+    "w": "Ein Bruchteil kleiner als 1 ist weniger als das Ganze. 5/6 von 48 sind weniger als 48 Kinder. 48 : 6 = 8, 5 · 8 = 40 Kinder.",
+    "a": [
+     "Es kann nicht stimmen, denn 58 steht nicht in der Sechserreihe.",
+     "Es kann nicht stimmen, denn 5/6 von einer Zahl ist immer genau 5.",
+     "Es kann nicht stimmen, denn bei 48 Kindern muss man durch 5 teilen.",
+     "Es kann nicht stimmen, denn 58 ist mehr als das Ganze von 48."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Es kann nicht stimmen, denn 58 steht nicht in der Sechserreihe.",
+     "beschreibung": "nur die Sechserreihe beachtet; das Ergebnis muss dort nicht stehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Es kann nicht stimmen, denn 5/6 von einer Zahl ist immer genau 5.",
+     "beschreibung": "den Zähler 5 selbst für das Ergebnis gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Es kann nicht stimmen, denn bei 48 Kindern muss man durch 5 teilen.",
+     "beschreibung": "durch den Zähler statt durch den Nenner geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Plausibilität: Bruchteil kleiner als das Ganze"
+  },
+  {
+   "kennung": "VT8-004",
+   "thema": "bruch.brueche",
+   "lernkarte": "bruchteil_von",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "bruchteil_von",
+    "t": "bruchteil_von",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind hat 56 kg Mehl gewogen. Es nimmt einen Bruchteil mit dem Nenner 8 und erhält 35 kg. Wie heißt der Zähler?"
+    },
+    "w": "Ein Achtel von 56 kg ist 56 : 8 = 7 kg. 35 kg sind 35 : 7 = 5 solche Teile. Der Zähler ist 5. Probe: 5 · 7 = 35 kg.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "35 : (56 : 8)",
+   "fehlbilder": [
+    {
+     "antwort": 35,
+     "rechnung": "35",
+     "beschreibung": "die gewogene Menge als Zähler genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "56 : 8",
+     "beschreibung": "nur den Wert eines Teils genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "den Nenner als Zähler genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Zähler aus dem Ergebnis bestimmen"
+  },
+  {
+   "kennung": "VT8-005",
+   "thema": "bruch.brueche",
+   "lernkarte": "bruchteil_von",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "bruchteil_von",
+    "t": "bruchteil_von",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Verein hat 60 Mitglieder, 2/5 davon sind unter 12 Jahre alt. Nächstes Jahr hat der Verein 15 Mitglieder mehr, und 2/5 bleiben unter 12. Wie viele Kinder unter 12 sind es dann mehr als heute?"
+    },
+    "w": "Heute: 60 : 5 · 2 = 24 Kinder. Nächstes Jahr: 75 : 5 · 2 = 30 Kinder. Unterschied 30 - 24 = 6.",
+    "o": {
+     "wert": 6
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "(60 + 15) : 5 · 2 - 60 : 5 · 2",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "(60 + 15) : 5 · 2",
+     "beschreibung": "die neue Zahl genannt, nicht den Unterschied",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 24,
+     "rechnung": "60 : 5 · 2",
+     "beschreibung": "die heutige Zahl genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "die neuen Mitglieder als Unterschied genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|Ganzes wächst, Bruchteil bleibt"
+  },
+  {
+   "kennung": "VT8-006",
+   "thema": "bruch.brueche",
+   "lernkarte": "anteil_bestimmen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen schreiben einen Teil vom Ganzen als Bruch und kürzen ihn. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "anteil_bestimmen",
+    "t": "anteil_bestimmen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil der Jungen spielt Fußball? Kürze beide Brüche, so weit es geht.",
+     "schablone": "Jungen: □/□ der Klasse, Fußballer: □/□ der Jungen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Jungen: 28 - 12 = 16. Anteil der Klasse: 16/28 = 4/7 (durch 4 gekürzt). Fußballer unter den Jungen: 4 von 16 = 4/16 = 1/4, denn das Ganze sind hier die 16 Jungen.",
+    "o": {
+     "werte": [
+      4,
+      7,
+      1,
+      4
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "(28 - 12) : 4",
+    "28 : 4",
+    "4 : 4",
+    "(28 - 12) : 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "12 : 4",
+     "beschreibung": "den Anteil der Mädchen (12/28) gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "12 : 4",
+     "beschreibung": "Nenner der Mädchen-Anteils genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "4 : 2",
+     "beschreibung": "nur durch 2 gekürzt (4/16 = 2/8)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 7,
+     "rechnung": "28 : 4",
+     "beschreibung": "4 Fußballer auf 28 Kinder bezogen (4/28 = 1/7)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|das Ganze wechselt: Klasse, dann Jungen"
+  },
+  {
+   "kennung": "VT8-007",
+   "thema": "bruch.brueche",
+   "lernkarte": "anteil_bestimmen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen schreiben einen Teil vom Ganzen als Bruch und kürzen ihn. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "anteil_bestimmen",
+    "t": "anteil_bestimmen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Von 20 Kindern fahren 15 mit dem Bus. Ein Kind soll den Anteil der Kinder bestimmen, die NICHT mit dem Bus fahren. In welcher Zeile steckt der erste Fehler, und welcher Anteil ist richtig? Kürze ihn, so weit es geht.",
+     "schablone": "Fehler in Zeile □, richtiger Anteil □/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Es fahren 20 - 15 = 5 Kinder nicht mit dem Bus."
+       ],
+       [
+        "2",
+        "Der Anteil ist Ganzes durch Teil, also 20/5."
+       ],
+       [
+        "3",
+        "20/5 = 4/1."
+       ],
+       [
+        "4",
+        "Der Anteil ist 4."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Der Teil kommt in den Zähler, das Ganze in den Nenner. 5/20 durch 5 gekürzt ist 1/4. Ein Anteil kann nicht 4 sein, denn er ist weniger als das Ganze.",
+    "o": {
+     "werte": [
+      2,
+      1,
+      4
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "2",
+    "5 : 5",
+    "20 : 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie rechnet nur korrekt weiter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Teil ohne Kürzen genommen (5/20)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 5,
+     "rechnung": "20 : 4",
+     "beschreibung": "den Nenner nach dem Kürzen falsch gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Zähler und Nenner vertauscht"
+  },
+  {
+   "kennung": "VT8-008",
+   "thema": "bruch.brueche",
+   "lernkarte": "anteil_bestimmen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen schreiben einen Teil vom Ganzen als Bruch und kürzen ihn. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "anteil_bestimmen",
+    "t": "anteil_bestimmen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "In der 6a fahren 10 von 25 Kindern mit dem Rad, in der 6b 12 von 30 Kindern. Ina sagt: „In der 6b ist der Anteil größer, weil 12 mehr ist als 10.“ Was stimmt?"
+    },
+    "w": "10/25 = 2/5 (durch 5 gekürzt) und 12/30 = 2/5 (durch 6 gekürzt). Die Anteile sind gleich groß, obwohl die 6b mehr Radfahrer hat.",
+    "a": [
+     "Falsch, denn beide Anteile ergeben gekürzt 2/5.",
+     "Richtig, denn 12 Radfahrer sind mehr als 10 Radfahrer.",
+     "Falsch, denn die 6a hat weniger Kinder und deshalb den größeren Anteil.",
+     "Richtig, denn der größere Zähler entscheidet immer über den Anteil."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn 12 Radfahrer sind mehr als 10 Radfahrer.",
+     "beschreibung": "nur die Zahl der Radfahrer verglichen, nicht ihr Anteil am Ganzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn die 6a hat weniger Kinder und deshalb den größeren Anteil.",
+     "beschreibung": "weniger Kinder mit größerem Anteil gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn der größere Zähler entscheidet immer über den Anteil.",
+     "beschreibung": "geglaubt, der Zähler allein entscheidet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|gleicher Anteil bei verschiedenen Zahlen"
+  },
+  {
+   "kennung": "VT8-009",
+   "thema": "bruch.brueche",
+   "lernkarte": "anteil_bestimmen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen schreiben einen Teil vom Ganzen als Bruch und kürzen ihn. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "anteil_bestimmen",
+    "t": "anteil_bestimmen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Von 56 Murmeln in einer Dose sind rote Murmeln. Der Anteil der roten Murmeln ist 3/8. Wie viele rote Murmeln sind es?"
+    },
+    "w": "Ein Achtel von 56 ist 7. Drei Achtel sind 3 · 7 = 21 Murmeln. Probe: 21 von 56 gekürzt durch 7 ergibt 3/8.",
+    "o": {
+     "wert": 21
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "56 : 8 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 168,
+     "rechnung": "56 · 3",
+     "beschreibung": "das Ganze mit dem Zähler malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "56 : 8",
+     "beschreibung": "nur ein Achtel berechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Anteil zurück zum Teil"
+  },
+  {
+   "kennung": "VT8-010",
+   "thema": "bruch.brueche",
+   "lernkarte": "anteil_bestimmen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen schreiben einen Teil vom Ganzen als Bruch und kürzen ihn. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "anteil_bestimmen",
+    "t": "anteil_bestimmen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Tabelle zeigt, wie viele Früchte im Obstkorb liegen. Welcher Anteil sind Birnen? Welcher Anteil sind Äpfel und Bananen zusammen? Kürze beide Brüche, so weit es geht.",
+     "schablone": "Birnen: □/□, Äpfel und Bananen: □/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Obst",
+       "Äpfel",
+       "Birnen",
+       "Bananen",
+       "Orangen"
+      ],
+      "zeilen": [
+       [
+        "Anzahl",
+        "6",
+        "9",
+        "4",
+        "11"
+       ]
+      ]
+     }
+    },
+    "w": "Alle Früchte: 6 + 9 + 4 + 11 = 30. Birnen: 9/30 = 3/10. Äpfel und Bananen: 6 + 4 = 10, also 10/30 = 1/3.",
+    "o": {
+     "werte": [
+      3,
+      10,
+      1,
+      3
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "9 : 3",
+    "30 : 3",
+    "(6 + 4) : 10",
+    "30 : 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 9,
+     "rechnung": "9",
+     "beschreibung": "den Anteil nicht gekürzt (9/30)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 30,
+     "rechnung": "30",
+     "beschreibung": "den Anteil nicht gekürzt (9/30)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 10,
+     "rechnung": "6 + 4",
+     "beschreibung": "die Früchte nicht durch das Ganze bezogen (10/30 nicht gekürzt)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 20,
+     "rechnung": "30 - 10",
+     "beschreibung": "die anderen Früchte als Nenner genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Anteile aus einer Tabelle"
+  },
+  {
+   "kennung": "VT8-011",
+   "thema": "bruch.brueche",
+   "lernkarte": "ganzes_bestimmen",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen rechnen vom bekannten Teil rückwärts auf das Ganze: durch den Zähler, mal den Nenner. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "ganzes_bestimmen",
+    "t": "ganzes_bestimmen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Tank ist zu 3/5 gefüllt. Darin sind 54 Liter. Wie viele Liter passen in den ganzen Tank, und wie viele Liter fehlen noch bis zum vollen Tank?",
+     "schablone": "Der Tank fasst □ Liter, es fehlen □ Liter",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Drei Fünftel sind 54 Liter, ein Fünftel ist 54 : 3 = 18 Liter. Der ganze Tank hat 5 Fünftel: 5 · 18 = 90 Liter. Es fehlen 2 Fünftel: 2 · 18 = 36 Liter, oder 90 - 54 = 36.",
+    "o": {
+     "werte": [
+      90,
+      36
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "54 : 3 · 5",
+    "54 : 3 · 5 - 54"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 108,
+     "rechnung": "54 : 3 · 6",
+     "beschreibung": "mit dem falschen Nenner 6 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "54 : 3",
+     "beschreibung": "nur den Wert eines Fünftels als Ganzes genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 54,
+     "rechnung": "54",
+     "beschreibung": "die vorhandenen 54 Liter als fehlend genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "54 : 3",
+     "beschreibung": "nur den Wert eines Fünftels genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Ganzes und Rest"
+  },
+  {
+   "kennung": "VT8-012",
+   "thema": "bruch.brueche",
+   "lernkarte": "ganzes_bestimmen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen rechnen vom bekannten Teil rückwärts auf das Ganze: durch den Zähler, mal den Nenner. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "ganzes_bestimmen",
+    "t": "ganzes_bestimmen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "2/5 einer Strecke sind 18 m. Ein Kind will die ganze Strecke berechnen. In welcher Zeile steckt der erste Fehler, und wie lang ist die ganze Strecke richtig?",
+     "schablone": "Fehler in Zeile □, die Strecke ist □ m lang",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Zwei Fünftel sind 18 m."
+       ],
+       [
+        "2",
+        "Ein Fünftel ist 18 · 2 = 36 m."
+       ],
+       [
+        "3",
+        "Die ganze Strecke hat 5 Fünftel: 36 · 5 = 180 m."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Für ein Fünftel teilt man durch den Zähler: 18 : 2 = 9 m. Die ganze Strecke: 9 · 5 = 45 m. Probe: 2/5 von 45 sind 18.",
+    "o": {
+     "werte": [
+      2,
+      45
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "2",
+    "18 : 2 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie rechnet mit dem Fehler weiter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 180,
+     "rechnung": "36 · 5",
+     "beschreibung": "mit dem Fehler weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 90,
+     "rechnung": "18 · 5",
+     "beschreibung": "den Teil einfach mit dem Nenner malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|mal statt geteilt beim Zähler"
+  },
+  {
+   "kennung": "VT8-013",
+   "thema": "bruch.brueche",
+   "lernkarte": "ganzes_bestimmen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen rechnen vom bekannten Teil rückwärts auf das Ganze: durch den Zähler, mal den Nenner. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ganzes_bestimmen",
+    "t": "ganzes_bestimmen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "„3/4 einer Wanderung sind 12 km.“ Ben rechnet für die ganze Wanderung 12 · 3 : 4 = 9 km. Warum kann das nicht stimmen?"
+    },
+    "w": "12 km sind erst 3/4. Das Ganze muss größer sein. Rückwärts: 12 : 3 = 4 km für ein Viertel, 4 · 4 = 16 km für das Ganze.",
+    "a": [
+     "Die ganze Wanderung ist 12 km, denn die Angabe zeigt schon alles.",
+     "Die ganze Wanderung ist 9 km, denn man muss immer mit dem Zähler malnehmen.",
+     "Die ganze Wanderung ist weniger als 12 km, denn Brüche machen Zahlen kleiner.",
+     "Die ganze Wanderung ist mehr als 12 km, denn 12 km sind nur 3/4 davon."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die ganze Wanderung ist 12 km, denn die Angabe zeigt schon alles.",
+     "beschreibung": "Teil und Ganzes gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Die ganze Wanderung ist 9 km, denn man muss immer mit dem Zähler malnehmen.",
+     "beschreibung": "den Fehler für richtig gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die ganze Wanderung ist weniger als 12 km, denn Brüche machen Zahlen kleiner.",
+     "beschreibung": "gedacht, Brüche machen immer kleiner, auch rückwärts",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Ergebnis muss größer als der Teil sein"
+  },
+  {
+   "kennung": "VT8-014",
+   "thema": "bruch.brueche",
+   "lernkarte": "ganzes_bestimmen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen rechnen vom bekannten Teil rückwärts auf das Ganze: durch den Zähler, mal den Nenner. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "ganzes_bestimmen",
+    "t": "ganzes_bestimmen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "3/10 des Preises einer Jacke sind 27 €. Wie viel Euro kosten 7/10 des Preises?"
+    },
+    "w": "Ein Zehntel kostet 27 : 3 = 9 €. Sieben Zehntel kosten 7 · 9 = 63 €.",
+    "o": {
+     "wert": 63
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "27 : 3 · 7",
+   "fehlbilder": [
+    {
+     "antwort": 90,
+     "rechnung": "27 : 3 · 10",
+     "beschreibung": "den ganzen Preis genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 81,
+     "rechnung": "27 · 3",
+     "beschreibung": "den Teil mit dem Zähler malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "27 : 3",
+     "beschreibung": "nur den Preis von 1/10 genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|anderen Bruchteil über das Ganze finden"
+  },
+  {
+   "kennung": "VT8-015",
+   "thema": "bruch.brueche",
+   "lernkarte": "ganzes_bestimmen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "verfahren_waehlen",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen rechnen vom bekannten Teil rückwärts auf das Ganze: durch den Zähler, mal den Nenner. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "ganzes_bestimmen",
+    "t": "ganzes_bestimmen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Im Schwimmbecken sind 5/8 der Plätze am Rand belegt, das sind 35 Plätze. Wie viele Plätze hat das Becken insgesamt?"
+    },
+    "w": "Fünf Achtel sind 35 Plätze. Ein Achtel sind 35 : 5 = 7 Plätze. Alle 8 Achtel: 8 · 7 = 56 Plätze.",
+    "o": {
+     "wert": 56
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "35 : 5 · 8",
+   "fehlbilder": [
+    {
+     "antwort": 280,
+     "rechnung": "35 · 8",
+     "beschreibung": "den Teil nur mit dem Nenner malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 43,
+     "rechnung": "35 + 8",
+     "beschreibung": "Nenner addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "35 : 5",
+     "beschreibung": "nur den Wert eines Achtels genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|passendes Verfahren: Ganzes statt Bruchteil"
+  },
+  {
+   "kennung": "VT8-016",
+   "thema": "bruch.brueche",
+   "lernkarte": "erweitern",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen erweitern Brüche mit derselben Zahl in Zähler und Nenner. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Bruch wurde mit 6 erweitert. Danach heißt er 30/42. Wie hieß der Bruch vorher, und wie heißt er, wenn man den ursprünglichen Bruch mit 4 erweitert?",
+     "schablone": "Vorher: □/□, mit 4 erweitert: □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Rückwärts: 30 : 6 = 5 und 42 : 6 = 7, vorher 5/7. Mit 4 erweitert: 5 · 4 = 20 und 7 · 4 = 28, also 20/28.",
+    "o": {
+     "werte": [
+      5,
+      7,
+      20,
+      28
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "30 : 6",
+    "42 : 6",
+    "30 : 6 · 4",
+    "42 : 6 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 24,
+     "rechnung": "30 - 6",
+     "beschreibung": "6 vom Zähler abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "42 - 6",
+     "beschreibung": "6 vom Nenner abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 120,
+     "rechnung": "30 · 4",
+     "beschreibung": "den erweiterten Bruch noch einmal mit 4 erweitert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 168,
+     "rechnung": "42 · 4",
+     "beschreibung": "den erweiterten Bruch noch einmal mit 4 erweitert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Erweitern rückgängig machen"
+  },
+  {
+   "kennung": "VT8-017",
+   "thema": "bruch.brueche",
+   "lernkarte": "erweitern",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen erweitern Brüche mit derselben Zahl in Zähler und Nenner. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind erweitert 3/8 mit 4. In welcher Zeile steckt der erste Fehler, und wie heißt der richtige Zähler?",
+     "schablone": "Fehler in Zeile □, der richtige Zähler ist □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Ich erweitere 3/8 mit 4."
+       ],
+       [
+        "2",
+        "Der Nenner: 8 · 4 = 32."
+       ],
+       [
+        "3",
+        "Der Zähler: 3 + 4 = 7."
+       ],
+       [
+        "4",
+        "Also ist 3/8 = 7/32."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Zähler und Nenner werden mit derselben Zahl malgenommen. 3 · 4 = 12, also 3/8 = 12/32.",
+    "o": {
+     "werte": [
+      3,
+      12
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "3",
+    "3 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie übernimmt nur den Fehler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "rechnung": "3 + 4",
+     "beschreibung": "zum Zähler addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 32,
+     "rechnung": "8 · 4",
+     "beschreibung": "den neuen Nenner als Zähler genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|addiert statt malgenommen"
+  },
+  {
+   "kennung": "VT8-018",
+   "thema": "bruch.brueche",
+   "lernkarte": "erweitern",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen erweitern Brüche mit derselben Zahl in Zähler und Nenner. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Vier Kinder erweitern 2/5 so, dass der Nenner 20 wird. Wer hat richtig erweitert?"
+    },
+    "w": "Von 5 nach 20 gilt mal 4. Auch der Zähler wird mit 4 malgenommen: 2 · 4 = 8. Also 2/5 = 8/20.",
+    "a": [
+     "Ben: 17/20, denn 5 + 15 = 20 und 2 + 15 = 17.",
+     "Ina: 8/20, denn 5 · 4 = 20 und 2 · 4 = 8.",
+     "Paul: 2/20, denn nur der Nenner muss sich ändern.",
+     "Lara: 10/20, denn 20 : 2 = 10."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ben: 17/20, denn 5 + 15 = 20 und 2 + 15 = 17.",
+     "beschreibung": "zu Zähler und Nenner dieselbe Zahl addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Paul: 2/20, denn nur der Nenner muss sich ändern.",
+     "beschreibung": "nur den Nenner verändert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Lara: 10/20, denn 20 : 2 = 10.",
+     "beschreibung": "den neuen Nenner durch den Zähler geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|vier Wege zum Nenner 20"
+  },
+  {
+   "kennung": "VT8-019",
+   "thema": "bruch.brueche",
+   "lernkarte": "erweitern",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen erweitern Brüche mit derselben Zahl in Zähler und Nenner. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zaun besteht aus 7 gleich breiten Latten, 3 davon sind gestrichen. Jede Latte wird später in 5 schmale Latten gesägt. Wie viele schmale Latten sind danach gestrichen?"
+    },
+    "w": "Jede Latte wird fünfmal so viele: 3 · 5 = 15 schmale Latten sind gestrichen. Es ist 3/7 = 15/35.",
+    "o": {
+     "wert": 15
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": "3 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "3 + 5",
+     "beschreibung": "5 addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 35,
+     "rechnung": "7 · 5",
+     "beschreibung": "alle schmalen Latten statt der gestrichenen genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 21,
+     "rechnung": "7 · 3",
+     "beschreibung": "mit der Zahl der gestrichenen Latten malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Latten werden zersägt"
+  },
+  {
+   "kennung": "VT8-020",
+   "thema": "bruch.brueche",
+   "lernkarte": "erweitern",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen erweitern Brüche mit derselben Zahl in Zähler und Nenner. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Alle Brüche in der Tabelle sind gleich 2/3. Die Zähler und Nenner stehen in zwei Zeilen. Ergänze die drei fehlenden Zahlen.",
+     "schablone": "Fehlende Zahlen: □, □, □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "",
+       "Bruch 1",
+       "Bruch 2",
+       "Bruch 3",
+       "Bruch 4"
+      ],
+      "zeilen": [
+       [
+        "Zähler",
+        "2",
+        "6",
+        "?",
+        "14"
+       ],
+       [
+        "Nenner",
+        "3",
+        "?",
+        "18",
+        "?"
+       ]
+      ]
+     }
+    },
+    "w": "6/? = 2/3: 6 : 2 = 3, also Nenner 9. ?/18 = 2/3: 18 : 3 = 6, also Zähler 12. 14/? = 2/3: 14 : 2 = 7, also Nenner 21.",
+    "o": {
+     "werte": [
+      9,
+      12,
+      21
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "3 · 3",
+    "18 : 3 · 2",
+    "14 : 2 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "den Zähler vom Bruch daneben übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "18",
+     "beschreibung": "den Nenner statt des Zählers genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 14,
+     "rechnung": "14",
+     "beschreibung": "den Zähler statt des Nenners genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|fehlende Zahlen in gleichwertigen Brüchen"
+  },
+  {
+   "kennung": "VT8-021",
+   "thema": "bruch.brueche",
+   "lernkarte": "ggt",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "ggt",
+    "t": "ggt",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Aus 48 roten und 72 grünen Fliesen sollen möglichst viele gleiche Streifen gelegt werden. Jeder Streifen hat gleich viele rote und gleich viele grüne Fliesen, und es bleibt keine Fliese übrig. Wie viele Streifen sind es, und wie viele Fliesen jeder Farbe liegen in einem Streifen?",
+     "schablone": "Streifen: □, rote je Streifen: □, grüne je Streifen: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Teiler von 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Teiler von 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Der größte gemeinsame Teiler ist 24. 24 Streifen, je 48 : 24 = 2 rote und 72 : 24 = 3 grüne Fliesen.",
+    "o": {
+     "werte": [
+      24,
+      2,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": [
+    "24",
+    "48 : 24",
+    "72 : 24"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 48,
+     "rechnung": "48",
+     "beschreibung": "die größte Zahl aus nur einer Liste genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "48 : 12",
+     "beschreibung": "mit 12 Streifen gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "72 : 12",
+     "beschreibung": "mit 12 Streifen gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Streifen aus zwei Farben"
+  },
+  {
+   "kennung": "VT8-022",
+   "thema": "bruch.brueche",
+   "lernkarte": "ggt",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "ggt",
+    "t": "ggt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht ggT(24, 40). In welcher Zeile steckt der erste Fehler, und wie groß ist der ggT richtig?",
+     "schablone": "Fehler in Zeile □, ggT(24, 40) = □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Teiler von 24: 1, 2, 3, 4, 6, 12, 24."
+       ],
+       [
+        "2",
+        "Teiler von 40: 1, 2, 4, 5, 8, 10, 20, 40."
+       ],
+       [
+        "3",
+        "In beiden Listen stehen 1, 2 und 4."
+       ],
+       [
+        "4",
+        "Also ist ggT(24, 40) = 4."
+       ]
+      ]
+     }
+    },
+    "w": "In Zeile 1 fehlt der Teiler 8 (24 = 3 · 8). Beide Listen enthalten 1, 2, 4 und 8. Der größte ist 8: ggT(24, 40) = 8.",
+    "o": {
+     "werte": [
+      1,
+      8
+     ]
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": [
+    "1",
+    "8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie folgt nur aus der unvollständigen Liste",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "mit der unvollständigen Liste weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "24",
+     "beschreibung": "die größte Zahl aus nur einer Liste genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Teilerliste unvollständig"
+  },
+  {
+   "kennung": "VT8-023",
+   "thema": "bruch.brueche",
+   "lernkarte": "ggt",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ggt",
+    "t": "ggt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ben sagt: „ggT(12, 30) = 60, denn 60 ist durch 12 und durch 30 teilbar.“ Was ist falsch?"
+    },
+    "w": "60 ist ein Vielfaches von 12 und 30, kein Teiler. Der ggT teilt beide Zahlen: Teiler von 12 sind 1, 2, 3, 4, 6, 12; von 30: 1, 2, 3, 5, 6, 10, 15, 30. ggT(12, 30) = 6.",
+    "a": [
+     "Er hat zu wenig gerechnet, denn der ggT ist immer das Produkt 12 · 30.",
+     "Der ggT ist immer die kleinere der beiden Zahlen, denn er darf nicht größer sein, also 12.",
+     "Er hat ein Vielfaches gesucht, denn gesucht ist ein Teiler von 12 und 30.",
+     "Nichts, denn der ggT ist die größte Zahl, die zu beiden Zahlen passt."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Er hat zu wenig gerechnet, denn der ggT ist immer das Produkt 12 · 30.",
+     "beschreibung": "ggT mit dem Produkt verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Der ggT ist immer die kleinere der beiden Zahlen, denn er darf nicht größer sein, also 12.",
+     "beschreibung": "geglaubt, der ggT sei die kleinere Zahl",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nichts, denn der ggT ist die größte Zahl, die zu beiden Zahlen passt.",
+     "beschreibung": "die Zahl 60 für richtig gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Teiler und Vielfaches verwechselt"
+  },
+  {
+   "kennung": "VT8-024",
+   "thema": "bruch.brueche",
+   "lernkarte": "ggt",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "ggt",
+    "t": "ggt",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Der ggT von 36 und einer zweiten Zahl ist 12. Die zweite Zahl liegt zwischen 40 und 60. Wie heißt sie?"
+    },
+    "w": "Die zweite Zahl muss durch 12 teilbar sein: 36, 48, 60. Zwischen 40 und 60 liegt nur 48. Probe: Teiler von 36 und 48 haben den größten gemeinsamen Teiler 12.",
+    "o": {
+     "wert": 48
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": "12 · 4",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "rechnung": "12 · 5",
+     "beschreibung": "ein Vielfaches von 12 gewählt, das aber nicht zwischen 40 und 60 liegt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 42,
+     "rechnung": "36 + 6",
+     "beschreibung": "keinen gemeinsamen Teiler 12 beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "den ggT selbst als Zahl genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|zweite Zahl aus dem ggT"
+  },
+  {
+   "kennung": "VT8-025",
+   "thema": "bruch.brueche",
+   "lernkarte": "ggt",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "ggt",
+    "t": "ggt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Zwei Bänder, 45 cm und 75 cm lang, sollen in lauter gleich lange Stücke geschnitten werden. Die Stücke sollen so lang wie möglich sein, und nichts bleibt übrig. Wie lang ist ein Stück, und wie viele Stücke gibt es insgesamt?",
+     "schablone": "Ein Stück: □ cm, Stücke insgesamt: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Teiler von 45: 1, 3, 5, 9, 15, 45. Teiler von 75: 1, 3, 5, 15, 25, 75. ggT = 15. Aus 45 cm werden 3 Stücke, aus 75 cm werden 5 Stücke: 8 Stücke.",
+    "o": {
+     "werte": [
+      15,
+      8
+     ]
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": [
+    "15",
+    "45 : 15 + 75 : 15"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "120 : 5",
+     "beschreibung": "mit Stücken von 5 cm gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "nur zwei Bänder gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Bänder in Stücke schneiden"
+  },
+  {
+   "kennung": "VT8-026",
+   "thema": "bruch.brueche",
+   "lernkarte": "kuerzen",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Brüche vollständig. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Bruch mit dem Nenner 96 wird vollständig gekürzt und ergibt 5/8. Mit welcher Zahl wurde gekürzt? Wie heißt der Zähler des ungekürzten Bruchs?",
+     "schablone": "Gekürzt mit □, Zähler vorher: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Nenner wurde von 96 auf 8 gekürzt: 96 : 8 = 12. Also wurde mit 12 gekürzt, und der Zähler war 5 · 12 = 60. Probe: 60 : 12 = 5 und 96 : 12 = 8.",
+    "o": {
+     "werte": [
+      12,
+      60
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "96 : 8",
+    "5 · 12"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "den gekürzten Nenner als Kürzungszahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "5 · 8",
+     "beschreibung": "mit dem falschen Faktor 8 erweitert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 13,
+     "rechnung": "5 + 8",
+     "beschreibung": "den Zähler und den Nenner addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Kürzen rückgängig machen"
+  },
+  {
+   "kennung": "VT8-027",
+   "thema": "bruch.brueche",
+   "lernkarte": "kuerzen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Brüche vollständig. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind kürzt 48/72 vollständig. In welcher Zeile steckt der erste Fehler, und wie heißt der vollständig gekürzte Bruch?",
+     "schablone": "Fehler in Zeile □, vollständig gekürzt: □/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "48 und 72 sind beide durch 4 teilbar."
+       ],
+       [
+        "2",
+        "48 : 4 = 12 und 72 : 4 = 18."
+       ],
+       [
+        "3",
+        "Also ist 48/72 = 12/18 vollständig gekürzt."
+       ]
+      ]
+     }
+    },
+    "w": "12 und 18 sind noch durch 6 teilbar: 12/18 = 2/3. Direkt mit dem ggT 24: 48 : 24 = 2 und 72 : 24 = 3.",
+    "o": {
+     "werte": [
+      3,
+      2,
+      3
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "3",
+    "48 : 24",
+    "72 : 24"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber dort stimmt die Rechnung",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "den Bruch nach dem ersten Kürzen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 18,
+     "rechnung": "72 : 4",
+     "beschreibung": "den Nenner nach dem ersten Kürzen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|nicht vollständig gekürzt"
+  },
+  {
+   "kennung": "VT8-028",
+   "thema": "bruch.brueche",
+   "lernkarte": "kuerzen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Brüche vollständig. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind kürzt 12/20 so: 12 : 4 = 3 und 20 : 5 = 4, also 12/20 = 3/4. Was stimmt?"
+    },
+    "w": "Beim Kürzen teilt man Zähler und Nenner durch dieselbe Zahl. 12 : 4 = 3 und 20 : 4 = 5, also 3/5. Aus 3/4 und 12/20 sieht man den Unterschied: 12/20 ist kleiner als 3/4.",
+    "a": [
+     "Falsch, denn man muss durch dieselbe Zahl teilen: richtig ist 3/5.",
+     "Richtig, denn der Bruch ist jetzt einfacher geworden.",
+     "Falsch, denn man muss immer durch 2 kürzen: richtig ist 6/10.",
+     "Richtig, denn beide Zahlen wurden durch eine Zahl geteilt."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn der Bruch ist jetzt einfacher geworden.",
+     "beschreibung": "„einfacher“ mit „gleicher Wert“ verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn man muss immer durch 2 kürzen: richtig ist 6/10.",
+     "beschreibung": "gedacht, es muss immer durch 2 gekürzt werden und nur einmal",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn beide Zahlen wurden durch eine Zahl geteilt.",
+     "beschreibung": "nicht gemerkt, dass zwei verschiedene Zahlen benutzt wurden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|zwei verschiedene Teiler"
+  },
+  {
+   "kennung": "VT8-029",
+   "thema": "bruch.brueche",
+   "lernkarte": "kuerzen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "zwei_wege",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Brüche vollständig. Diese Aufgabe: zwei Wege vergleichen.",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ina kürzt 60/90 in drei Schritten nacheinander (mit 2, dann 3, dann 5). Ben kürzt sofort mit dem ggT. Wie groß ist der ggT von 60 und 90, und welcher vollständig gekürzte Bruch kommt heraus?",
+     "schablone": "ggT: □, Bruch: □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die drei Kürzungsschritte zusammen sind 2 · 3 · 5 = 30. Das ist der ggT. 60 : 30 = 2 und 90 : 30 = 3, also 2/3.",
+    "o": {
+     "werte": [
+      30,
+      2,
+      3
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "2 · 3 · 5",
+    "60 : 30",
+    "90 : 30"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "60 : 10",
+     "beschreibung": "nur mit 10 gekürzt (6/9)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 9,
+     "rechnung": "90 : 10",
+     "beschreibung": "nur mit 10 gekürzt (6/9)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zwei_wege|in Schritten oder mit dem ggT kürzen"
+  },
+  {
+   "kennung": "VT8-030",
+   "thema": "bruch.brueche",
+   "lernkarte": "kuerzen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Brüche vollständig. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Die Tabelle zeigt, wie viele Kinder jeder Klasse mit dem Rad kommen. Bei wie vielen der vier Klassen ist der vollständig gekürzte Anteil 3/4?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Klasse",
+       "6a",
+       "6b",
+       "6c",
+       "6d"
+      ],
+      "zeilen": [
+       [
+        "Rad",
+        "18",
+        "20",
+        "21",
+        "24"
+       ],
+       [
+        "Kinder",
+        "24",
+        "30",
+        "28",
+        "40"
+       ]
+      ]
+     }
+    },
+    "w": "6a: 18/24 = 3/4. 6b: 20/30 = 2/3. 6c: 21/28 = 3/4. 6d: 24/40 = 3/5. Zwei Klassen haben 3/4.",
+    "o": {
+     "wert": 2
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": "2",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur die erste passende Klasse gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "unvollständig gekürzte Anteile als passend gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Anteile aus einer Tabelle gekürzt vergleichen"
+  },
+  {
+   "kennung": "VT8-031",
+   "thema": "bruch.brueche",
+   "lernkarte": "verhaeltnis_kuerzen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Verhältnisse und stellen vorher gleiche Einheiten her. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "verhaeltnis_kuerzen",
+    "t": "verhaeltnis_kuerzen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Seil ist 2 m lang. Es wird in zwei Stücke geschnitten, das erste Stück ist 60 cm lang. Wie verhalten sich die Längen erstes Stück : zweites Stück? Kürze so weit wie möglich.",
+     "schablone": "erstes : zweites = □ : □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Das zweite Stück: 200 cm - 60 cm = 140 cm. Beide Längen in cm: 60 : 140. Durch 20 gekürzt: 3 : 7.",
+    "o": {
+     "werte": [
+      3,
+      7
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "60 : 20",
+    "(200 - 60) : 20"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "60 : 10",
+     "beschreibung": "nur mit 10 gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 14,
+     "rechnung": "(200 - 60) : 10",
+     "beschreibung": "nur mit 10 gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "200 : 10",
+     "beschreibung": "die ganze Seillänge als zweites Stück genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|zweites Stück aus Gesamtlänge"
+  },
+  {
+   "kennung": "VT8-032",
+   "thema": "bruch.brueche",
+   "lernkarte": "verhaeltnis_kuerzen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Verhältnisse und stellen vorher gleiche Einheiten her. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verhaeltnis_kuerzen",
+    "t": "verhaeltnis_kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind soll 3 kg : 600 g kürzen. In welcher Zeile steckt der erste Fehler, und wie lautet das gekürzte Verhältnis richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ : □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Es soll 3 kg : 600 g gekürzt werden."
+       ],
+       [
+        "2",
+        "Ich teile beide Zahlen durch 3 und erhalte 1 : 200."
+       ],
+       [
+        "3",
+        "Das Verhältnis ist 1 : 200."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Erst gleiche Einheiten herstellen. 3 kg = 3 000 g. 3 000 : 600, durch 600 gekürzt: 5 : 1.",
+    "o": {
+     "werte": [
+      2,
+      5,
+      1
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "2",
+    "3000 : 600",
+    "600 : 600"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie wiederholt nur den Fehler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "3 : 3",
+     "beschreibung": "die Einheiten nicht angeglichen (1 : 200)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 200,
+     "rechnung": "600 : 3",
+     "beschreibung": "die Einheiten nicht angeglichen (1 : 200)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Einheiten nicht angeglichen"
+  },
+  {
+   "kennung": "VT8-033",
+   "thema": "bruch.brueche",
+   "lernkarte": "verhaeltnis_kuerzen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Verhältnisse und stellen vorher gleiche Einheiten her. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verhaeltnis_kuerzen",
+    "t": "verhaeltnis_kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "In einem Korb liegen 15 Äpfel und 20 Birnen. Welche Aussage über das Verhältnis Äpfel : Birnen stimmt?"
+    },
+    "w": "15 : 20, beide Zahlen durch 5 geteilt: 3 : 4. Zuerst steht die Zahl der Äpfel.",
+    "a": [
+     "Auf 15 Äpfel kommen 5 Birnen, denn 20 - 15 = 5.",
+     "Auf 1 Apfel kommt 1 Birne, denn beide Früchte sind Obst.",
+     "Auf 4 Äpfel kommen 3 Birnen, denn die größere Zahl steht immer zuerst.",
+     "Auf 3 Äpfel kommen 4 Birnen, denn beide Zahlen wurden durch 5 geteilt."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Auf 15 Äpfel kommen 5 Birnen, denn 20 - 15 = 5.",
+     "beschreibung": "die Differenz statt des Verhältnisses genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Auf 1 Apfel kommt 1 Birne, denn beide Früchte sind Obst.",
+     "beschreibung": "gleich viele Früchte angenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Auf 4 Äpfel kommen 3 Birnen, denn die größere Zahl steht immer zuerst.",
+     "beschreibung": "die Reihenfolge Äpfel : Birnen vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Verhältnis aus zwei Anzahlen"
+  },
+  {
+   "kennung": "VT8-034",
+   "thema": "bruch.brueche",
+   "lernkarte": "verhaeltnis_kuerzen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Verhältnisse und stellen vorher gleiche Einheiten her. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "verhaeltnis_kuerzen",
+    "t": "verhaeltnis_kuerzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Verhältnis wurde auf 2 : 3 gekürzt. Die erste Zahl war vorher 14. Wie groß war die zweite Zahl?"
+    },
+    "w": "Von 2 auf 14 wurde mit 7 gekürzt: 14 : 2 = 7. Die zweite Zahl war 3 · 7 = 21. Probe: 14 : 21 durch 7 ist 2 : 3.",
+    "o": {
+     "wert": 21
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": "14 : 2 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "rechnung": "14 + 2",
+     "beschreibung": "zur ersten Zahl die Differenz addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 17,
+     "rechnung": "14 + 3",
+     "beschreibung": "3 addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 42,
+     "rechnung": "14 · 3",
+     "beschreibung": "die erste Zahl mit 3 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|ursprüngliche Zahl aus dem gekürzten Verhältnis"
+  },
+  {
+   "kennung": "VT8-035",
+   "thema": "bruch.brueche",
+   "lernkarte": "verhaeltnis_kuerzen",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen kürzen Verhältnisse und stellen vorher gleiche Einheiten her. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "verhaeltnis_kuerzen",
+    "t": "verhaeltnis_kuerzen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "In einer Dose liegen 12 blaue und 18 rote Murmeln. Dann kommen 6 rote Murmeln dazu. Wie lautet das Verhältnis blau : rot vorher, und wie nachher? Kürze beide Verhältnisse, so weit es geht.",
+     "schablone": "Vorher: □ : □, nachher: □ : □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Vorher: 12 : 18, durch 6 gekürzt: 2 : 3. Nachher: 12 : 24, durch 12 gekürzt: 1 : 2.",
+    "o": {
+     "werte": [
+      2,
+      3,
+      1,
+      2
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "12 : 6",
+    "18 : 6",
+    "12 : 12",
+    "24 : 12"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "das Verhältnis nicht gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "12 : 6",
+     "beschreibung": "nach dem Zuwachs unverändert gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 3,
+     "rechnung": "18 : 6",
+     "beschreibung": "die 6 neuen Murmeln nicht dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|Zuwachs verändert das Verhältnis"
+  },
+  {
+   "kennung": "VT8-036",
+   "thema": "bruch.brueche",
+   "lernkarte": "gleichwertig",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen gleichwertige Verhältnisse durch Malnehmen beider Zahlen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "gleichwertig",
+    "t": "gleichwertig",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Beim Farbenmischen gilt Blau : Gelb = 4 : 7. Es werden 28 Eimer Gelb verwendet. Wie viele Eimer Blau gehören dazu, und wie viele Eimer Farbe sind es zusammen?",
+     "schablone": "Blau: □ Eimer, zusammen: □ Eimer",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Von 7 nach 28 gilt mal 4. Blau: 4 · 4 = 16 Eimer. Zusammen 16 + 28 = 44 Eimer.",
+    "o": {
+     "werte": [
+      16,
+      44
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "28 : 7 · 4",
+    "28 : 7 · 4 + 28"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 25,
+     "rechnung": "28 - 3",
+     "beschreibung": "den Unterschied 7 - 4 vom Gelb abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 28,
+     "rechnung": "28",
+     "beschreibung": "nur das Gelb gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 39,
+     "rechnung": "28 + 11",
+     "beschreibung": "11 addiert statt mit dem Faktor gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Mischung hochrechnen"
+  },
+  {
+   "kennung": "VT8-037",
+   "thema": "bruch.brueche",
+   "lernkarte": "gleichwertig",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen gleichwertige Verhältnisse durch Malnehmen beider Zahlen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "gleichwertig",
+    "t": "gleichwertig",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind soll 3 : 4 = □ : 20 ergänzen. In welcher Zeile steckt der erste Fehler, und wie heißt die fehlende Zahl richtig?",
+     "schablone": "Fehler in Zeile □, die fehlende Zahl ist □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Von 4 nach 20 geht es um 16 mehr."
+       ],
+       [
+        "2",
+        "Dann rechne ich 3 + 16 = 19."
+       ],
+       [
+        "3",
+        "Also ist 3 : 4 = 19 : 20."
+       ]
+      ]
+     }
+    },
+    "w": "Von 4 nach 20 gilt mal 5 (4 · 5 = 20), nicht plus 16. Also 3 · 5 = 15 und 3 : 4 = 15 : 20.",
+    "o": {
+     "werte": [
+      2,
+      15
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "2",
+    "3 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "Zeile 1 gewählt, aber 20 - 4 = 16 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 19,
+     "rechnung": "3 + 16",
+     "beschreibung": "addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "3 · 4",
+     "beschreibung": "mit dem falschen Faktor 4 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|addiert statt malgenommen"
+  },
+  {
+   "kennung": "VT8-038",
+   "thema": "bruch.brueche",
+   "lernkarte": "gleichwertig",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen gleichwertige Verhältnisse durch Malnehmen beider Zahlen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "gleichwertig",
+    "t": "gleichwertig",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mischung A: 2 Becher Sirup auf 3 Becher Wasser. Mischung B: 6 Becher Sirup auf 8 Becher Wasser. Wie schmecken die Saftmischungen?"
+    },
+    "w": "A mit 3 erweitert: 2 : 3 = 6 : 9. B hat 6 Sirup auf nur 8 Wasser, also mehr Sirup im Verhältnis. Die Mischungen sind nicht gleichwertig.",
+    "a": [
+     "Beide schmecken gleich, denn bei beiden ist das Wasser nur etwas mehr als der Sirup.",
+     "B schmeckt stärker nach Sirup, denn A entspricht 6 : 9, und B hat weniger Wasser.",
+     "A schmeckt stärker nach Sirup, denn A hat die kleineren Zahlen.",
+     "Beide schmecken gleich, denn von A nach B kommen zu beiden Zahlen 4 und 5 dazu."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide schmecken gleich, denn bei beiden ist das Wasser nur etwas mehr als der Sirup.",
+     "beschreibung": "nur grob geschätzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "A schmeckt stärker nach Sirup, denn A hat die kleineren Zahlen.",
+     "beschreibung": "kleinere Zahlen mit stärkerer Mischung verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Beide schmecken gleich, denn von A nach B kommen zu beiden Zahlen 4 und 5 dazu.",
+     "beschreibung": "zu den Zahlen addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|zwei Mischungen vergleichen"
+  },
+  {
+   "kennung": "VT8-039",
+   "thema": "bruch.brueche",
+   "lernkarte": "gleichwertig",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen gleichwertige Verhältnisse durch Malnehmen beider Zahlen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "gleichwertig",
+    "t": "gleichwertig",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Es gilt 4 : 9 = □ : 27 und ebenfalls 4 : 9 = 20 : □. Ergänze beide fehlenden Zahlen.",
+     "schablone": "Fehlende Zahlen: □ und □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Von 9 nach 27 gilt mal 3, also 4 · 3 = 12. Von 4 nach 20 gilt mal 5, also 9 · 5 = 45.",
+    "o": {
+     "werte": [
+      12,
+      45
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "4 · 3",
+    "9 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 22,
+     "rechnung": "4 + 18",
+     "beschreibung": "18 addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "9 + 16",
+     "beschreibung": "16 addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "9 · 4",
+     "beschreibung": "mit dem Zähler 4 statt dem Faktor 5 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|zwei Lücken"
+  },
+  {
+   "kennung": "VT8-040",
+   "thema": "bruch.brueche",
+   "lernkarte": "gleichwertig",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen gleichwertige Verhältnisse durch Malnehmen beider Zahlen. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "gleichwertig",
+    "t": "gleichwertig",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für 3 Kinder braucht man 2 Pizzen. Beim Schulfest sollen genauso viele Pizzen je Kind verteilt werden. Wie viele Kinder werden mit 8 Pizzen satt?"
+    },
+    "w": "Von 2 Pizzen nach 8 Pizzen gilt mal 4. Kinder: 3 · 4 = 12. Also 3 : 2 = 12 : 8.",
+    "o": {
+     "wert": 12
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": "8 : 2 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "8 + 3",
+     "beschreibung": "zu den Kindern addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 16,
+     "rechnung": "8 · 2",
+     "beschreibung": "Pizzen mit 2 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "8 : 2",
+     "beschreibung": "nur den Faktor genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|mehr Pizzen, mehr Kinder"
+  },
+  {
+   "kennung": "VT8-041",
+   "thema": "bruch.brueche",
+   "lernkarte": "gemischte_zahlen",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen wandeln gemischte Zahlen und unechte Brüche ineinander um. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "gemischte_zahlen",
+    "t": "gemischte_zahlen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die gemischte Zahl 3 2/7 soll als Bruch mit dem Nenner 7 geschrieben werden. Dann soll man bestimmen, wie viele Siebtel noch bis zur 4 fehlen.",
+     "schablone": "3 2/7 = □/7, bis zur 4 fehlen □ Siebtel",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "3 Ganze sind 3 · 7 = 21 Siebtel, dazu 2: 23 Siebtel. Die 4 sind 4 · 7 = 28 Siebtel. 28 - 23 = 5 Siebtel fehlen.",
+    "o": {
+     "werte": [
+      23,
+      5
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "3 · 7 + 2",
+    "4 · 7 - 23"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 21,
+     "rechnung": "3 · 7",
+     "beschreibung": "den Zähler 2 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "3 · 2 + 8",
+     "beschreibung": "Ganze mal Zähler statt Ganze mal Nenner",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "nur den Zähler des Rests genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Abstand bis zur nächsten ganzen Zahl"
+  },
+  {
+   "kennung": "VT8-042",
+   "thema": "bruch.brueche",
+   "lernkarte": "gemischte_zahlen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen wandeln gemischte Zahlen und unechte Brüche ineinander um. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "gemischte_zahlen",
+    "t": "gemischte_zahlen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind wandelt 5 2/3 in einen unechten Bruch um. In welcher Zeile steckt der erste Fehler, und wie heißt der Zähler des unechten Bruchs richtig?",
+     "schablone": "Fehler in Zeile □, der richtige Zähler ist □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Jede ganze Zahl hat 3 Drittel."
+       ],
+       [
+        "2",
+        "5 Ganze sind 5 + 3 = 8 Drittel."
+       ],
+       [
+        "3",
+        "Dazu kommen 2 Drittel: 8 + 2 = 10."
+       ],
+       [
+        "4",
+        "Also ist 5 2/3 = 10/3."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: 5 Ganze sind 5 · 3 = 15 Drittel, nicht 5 + 3. Dazu 2 Drittel: 17 Drittel. Also 5 2/3 = 17/3.",
+    "o": {
+     "werte": [
+      2,
+      17
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "2",
+    "5 · 3 + 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie rechnet nur mit dem Fehler weiter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "5 + 3 + 2",
+     "beschreibung": "Ganze und Nenner addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 13,
+     "rechnung": "5 · 2 + 3",
+     "beschreibung": "Ganze mal Zähler statt Ganze mal Nenner",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Ganze plus Nenner statt mal"
+  },
+  {
+   "kennung": "VT8-043",
+   "thema": "bruch.brueche",
+   "lernkarte": "gemischte_zahlen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen wandeln gemischte Zahlen und unechte Brüche ineinander um. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "gemischte_zahlen",
+    "t": "gemischte_zahlen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia wandelt 14/5 um: 14 : 5 = 2 Rest 4. Sie schreibt 2 5/4. Was ist falsch?"
+    },
+    "w": "14 : 5 = 2 Rest 4: 2 ganze Fünfer-Gruppen, 4 Fünftel bleiben. 2 4/5. Probe: 2 · 5 + 4 = 14.",
+    "a": [
+     "Der Rest muss mit den Ganzen malgenommen werden, denn 2 · 4 = 8: richtig ist 8/5.",
+     "Nichts, denn der Rest steht immer unter dem Bruchstrich.",
+     "Der Rest gehört in den Zähler, denn der Nenner 5 bleibt: richtig ist 2 4/5.",
+     "Die Ganzen müssen 3 sein, denn man rundet immer auf."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Der Rest muss mit den Ganzen malgenommen werden, denn 2 · 4 = 8: richtig ist 8/5.",
+     "beschreibung": "Ganze mal Rest gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nichts, denn der Rest steht immer unter dem Bruchstrich.",
+     "beschreibung": "Rest und Nenner vertauscht, trotzdem für richtig gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Ganzen müssen 3 sein, denn man rundet immer auf.",
+     "beschreibung": "aufgerundet statt mit Rest geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Rest an der falschen Stelle"
+  },
+  {
+   "kennung": "VT8-044",
+   "thema": "bruch.brueche",
+   "lernkarte": "gemischte_zahlen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen wandeln gemischte Zahlen und unechte Brüche ineinander um. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "gemischte_zahlen",
+    "t": "gemischte_zahlen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Der unechte Bruch 47/9 liegt zwischen zwei ganzen Zahlen. Welche sind das, und wie lautet der Bruchteil der gemischten Zahl?",
+     "schablone": "Zwischen □ und □, gemischte Zahl: □ □/9",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "47 : 9 = 5 Rest 2. Es sind 5 Ganze und 2 Neuntel: 5 2/9. Sie liegt zwischen 5 und 6.",
+    "o": {
+     "werte": [
+      5,
+      6,
+      5,
+      2
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "5",
+    "5 + 1",
+    "5",
+    "47 - 5 · 9"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "36 : 9",
+     "beschreibung": "den Rest falsch bestimmt, 4 Ganze",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "5 + 1",
+     "beschreibung": "nach oben gerundet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 47,
+     "rechnung": "47",
+     "beschreibung": "den Zähler als Rest genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|zwischen welchen ganzen Zahlen"
+  },
+  {
+   "kennung": "VT8-045",
+   "thema": "bruch.brueche",
+   "lernkarte": "gemischte_zahlen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen wandeln gemischte Zahlen und unechte Brüche ineinander um. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "gemischte_zahlen",
+    "t": "gemischte_zahlen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind hat 5 1/3 Liter Saft. Es füllt Becher, in die je 1/3 Liter passt. Wie viele Becher kann es füllen?"
+    },
+    "w": "Jeder Liter hat 3 Drittel: 5 Liter sind 15 Drittel. Dazu 1 Drittel: 16 Drittel, also 16 Becher.",
+    "o": {
+     "wert": 16
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "5 · 3 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "rechnung": "5 · 3",
+     "beschreibung": "den Rest 1/3 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "5 + 1",
+     "beschreibung": "Ganze und Zähler addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "5 + 3",
+     "beschreibung": "Ganze und Nenner addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|wie oft passt 1/3 hinein"
+  },
+  {
+   "kennung": "VT8-046",
+   "thema": "bruch.brueche",
+   "lernkarte": "kgv",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "kgv",
+    "t": "kgv",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Rad A hat 12 Zähne, Rad B hat 20 Zähne. Beide greifen ineinander. Eine Markierung an beiden Rädern steht am Start gegenüber. Nach wie vielen Zähnen stehen die Markierungen zum ersten Mal wieder gegenüber? Wie viele Umdrehungen haben dann Rad A und Rad B gemacht?",
+     "schablone": "Nach □ Zähnen, Rad A: □ Umdrehungen, Rad B: □ Umdrehungen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Vielfache von 20: 20, 40, 60. Vielfache von 12: 12, 24, 36, 48, 60. Das kgV ist 60. Rad A: 60 : 12 = 5 Umdrehungen, Rad B: 60 : 20 = 3 Umdrehungen.",
+    "o": {
+     "werte": [
+      60,
+      5,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": [
+    "60",
+    "60 : 12",
+    "60 : 20"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 240,
+     "rechnung": "12 · 20",
+     "beschreibung": "das Produkt statt des kleinsten Vielfachen genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "60 : 20",
+     "beschreibung": "die Umdrehungen vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 5,
+     "rechnung": "60 : 12",
+     "beschreibung": "die Umdrehungen vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Zahnräder"
+  },
+  {
+   "kennung": "VT8-047",
+   "thema": "bruch.brueche",
+   "lernkarte": "kgv",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "kgv",
+    "t": "kgv",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht kgV(9, 6). In welcher Zeile steckt der erste Fehler, und wie groß ist das kgV richtig?",
+     "schablone": "Fehler in Zeile □, kgV(9, 6) = □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Vielfache von 9: 9, 18, 27, 36."
+       ],
+       [
+        "2",
+        "Vielfache von 6: 6, 12, 18, 24, 30, 36."
+       ],
+       [
+        "3",
+        "In beiden Reihen steht 36 als erste gemeinsame Zahl."
+       ],
+       [
+        "4",
+        "Also ist kgV(9, 6) = 36."
+       ]
+      ]
+     }
+    },
+    "w": "In beiden Reihen steht schon 18. Das ist das erste gemeinsame Vielfache: kgV(9, 6) = 18, nicht 36.",
+    "o": {
+     "werte": [
+      3,
+      18
+     ]
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": [
+    "3",
+    "18"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie wiederholt nur den Fehler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "36",
+     "beschreibung": "die zweite gemeinsame Zahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 54,
+     "rechnung": "9 · 6",
+     "beschreibung": "das Produkt genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|erste gemeinsame Zahl übersehen"
+  },
+  {
+   "kennung": "VT8-048",
+   "thema": "bruch.brueche",
+   "lernkarte": "kgv",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "kgv",
+    "t": "kgv",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Tom sagt: „Das kgV von 5 und 10 ist 50, denn 5 · 10 = 50.“ Was stimmt?"
+    },
+    "w": "Fünferreihe: 5, 10, 15. Zehnerreihe: 10, 20. Das erste gemeinsame Vielfache ist 10. 50 ist zwar auch gemeinsames Vielfaches, aber nicht das kleinste.",
+    "a": [
+     "Richtig, denn das kgV ist immer das Produkt beider Zahlen.",
+     "Falsch, denn 10 steht schon in der Fünferreihe und ist das kgV.",
+     "Falsch, denn das kgV muss kleiner als beide Zahlen sein, also kleiner als 5.",
+     "Richtig, denn 50 steht in der Fünfer- und in der Zehnerreihe."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn das kgV ist immer das Produkt beider Zahlen.",
+     "beschreibung": "kgV immer als Produkt gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn das kgV muss kleiner als beide Zahlen sein, also kleiner als 5.",
+     "beschreibung": "Vielfache mit Teilern verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn 50 steht in der Fünfer- und in der Zehnerreihe.",
+     "beschreibung": "ein gemeinsames Vielfaches mit dem kleinsten verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Produkt ist nicht immer das kgV"
+  },
+  {
+   "kennung": "VT8-049",
+   "thema": "bruch.brueche",
+   "lernkarte": "kgv",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "kgv",
+    "t": "kgv",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Das kgV von 8 und einer zweiten Zahl ist 40. Die zweite Zahl ist kleiner als 8. Wie heißt sie?"
+    },
+    "w": "Die Zahl muss 40 teilen und darf nicht größer als 8 sein: 1, 2, 4, 5. Nur bei 5 ist das kgV mit 8 genau 40 (Vielfache von 8: 8, 16, 24, 32, 40). Bei 4 wäre es 8.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": "40 : 8",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "rechnung": "40",
+     "beschreibung": "das kgV als zweite Zahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "40 : 4",
+     "beschreibung": "eine Zahl größer als 8 genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "8 : 2",
+     "beschreibung": "einen Teiler von 8 genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|zweite Zahl aus dem kgV"
+  },
+  {
+   "kennung": "VT8-050",
+   "thema": "bruch.brueche",
+   "lernkarte": "kgv",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "kgv",
+    "t": "kgv",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "An einer Kette mit 84 Perlen ist jede 4. Perle rot und jede 6. Perle blau. Perlen, die beides sein sollen, bekommen einen goldenen Punkt. Wie viele Perlen haben einen goldenen Punkt?"
+    },
+    "w": "Rot und blau zugleich: Vielfache von 4 und 6, das kgV ist 12. Jede 12. Perle hat einen Punkt: 84 : 12 = 7 Perlen.",
+    "o": {
+     "wert": 7
+    }
+   },
+   "regel": "id.zahlen.bausteine",
+   "loesung_rechnung": "84 : 12",
+   "fehlbilder": [
+    {
+     "antwort": 21,
+     "rechnung": "84 : 4",
+     "beschreibung": "nur die roten Perlen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 14,
+     "rechnung": "84 : 6",
+     "beschreibung": "nur die blauen Perlen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 35,
+     "rechnung": "21 + 14",
+     "beschreibung": "rote und blaue Perlen zusammengezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Perlenmuster"
+  },
+  {
+   "kennung": "VT8-051",
+   "thema": "bruch.brueche",
+   "lernkarte": "vergleichen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen vergleichen Brüche über den Hauptnenner. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "vergleichen",
+    "t": "vergleichen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Drei Kinder essen vom gleichen Kuchen: Tim 5/6, Eva 7/9 und Paul 11/12 eines Stücks Blech. Auf welchen Hauptnenner kann man alle drei bringen? Welchen Zähler hat der größte der drei Brüche dann?",
+     "schablone": "Hauptnenner: □, Zähler des größten Bruchs: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Vielfache von 12: 12, 24, 36. 36 steht auch in der Sechser- und Neunerreihe. 5/6 = 30/36, 7/9 = 28/36, 11/12 = 33/36. Der größte Bruch hat den Zähler 33.",
+    "o": {
+     "werte": [
+      36,
+      33
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "36",
+    "11 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 72,
+     "rechnung": "6 · 12",
+     "beschreibung": "das Produkt statt des Hauptnenners genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "18",
+     "beschreibung": "nur den Hauptnenner von 6 und 9 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "11",
+     "beschreibung": "den Zähler vor dem Erweitern genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|drei Brüche, ein Hauptnenner"
+  },
+  {
+   "kennung": "VT8-052",
+   "thema": "bruch.brueche",
+   "lernkarte": "vergleichen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen vergleichen Brüche über den Hauptnenner. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "vergleichen",
+    "t": "vergleichen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind vergleicht 3/4 und 4/5. In welcher Zeile steckt der erste Fehler, und welcher der beiden Brüche hat den Nenner, der zum größeren Bruch gehört?",
+     "schablone": "Fehler in Zeile □, der größere Bruch hat den Nenner □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Hauptnenner von 4 und 5 ist 20."
+       ],
+       [
+        "2",
+        "3/4 = 15/20 und 4/5 = 16/20."
+       ],
+       [
+        "3",
+        "15 ist kleiner als 16."
+       ],
+       [
+        "4",
+        "Also ist 3/4 größer als 4/5."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 4 ist falsch: Weil 15 < 16, ist 3/4 kleiner als 4/5. Der größere Bruch ist 4/5, Nenner 5.",
+    "o": {
+     "werte": [
+      4,
+      5
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "4",
+    "5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber 15 < 16 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "den Nenner des kleineren Bruchs genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Hauptnenner genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|falscher Schluss aus dem Zählervergleich"
+  },
+  {
+   "kennung": "VT8-053",
+   "thema": "bruch.brueche",
+   "lernkarte": "vergleichen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen vergleichen Brüche über den Hauptnenner. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "vergleichen",
+    "t": "vergleichen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Paul sagt: „5/8 ist größer als 3/4, weil 5 + 8 = 13 größer ist als 3 + 4 = 7.“ Was stimmt?"
+    },
+    "w": "Hauptnenner 8: 3/4 = 6/8. 5/8 < 6/8, also ist 5/8 kleiner als 3/4.",
+    "a": [
+     "Richtig, denn die Zahlen von 5/8 sind zusammen größer.",
+     "Richtig, denn Achtel sind größere Stücke als Viertel.",
+     "Falsch, denn 3/4 = 6/8, und 6 Achtel sind mehr als 5 Achtel.",
+     "Falsch, denn 5 ist kleiner als 6, also ist der Bruch immer kleiner."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn die Zahlen von 5/8 sind zusammen größer.",
+     "beschreibung": "Zähler und Nenner zusammengezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Richtig, denn Achtel sind größere Stücke als Viertel.",
+     "beschreibung": "Stücke mit größerem Nenner für größer gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Falsch, denn 5 ist kleiner als 6, also ist der Bruch immer kleiner.",
+     "beschreibung": "Zähler verschiedener Nenner direkt verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Summe von Zähler und Nenner ist kein Maß"
+  },
+  {
+   "kennung": "VT8-054",
+   "thema": "bruch.brueche",
+   "lernkarte": "vergleichen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "zwei_wege",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen vergleichen Brüche über den Hauptnenner. Diese Aufgabe: zwei Wege vergleichen.",
+   "aufgabe": {
+    "l": "vergleichen",
+    "t": "vergleichen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Mia sucht den Hauptnenner von 11/18 und 7/24 mit der Primfaktorzerlegung. Wie heißt der Hauptnenner? Welchen Zähler hat der größere der beiden Brüche, wenn beide diesen Nenner haben?",
+     "schablone": "Hauptnenner: □, größerer Zähler: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "18 = 2 · 3 · 3 und 24 = 2 · 2 · 2 · 3. Jeder Faktor so oft wie nötig: 2 · 2 · 2 · 3 · 3 = 72. 11/18 = 44/72, 7/24 = 21/72. Der größere Bruch hat den Zähler 44.",
+    "o": {
+     "werte": [
+      72,
+      44
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "2 · 2 · 2 · 3 · 3",
+    "11 · 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 432,
+     "rechnung": "18 · 24",
+     "beschreibung": "das Produkt der Nenner genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 36,
+     "rechnung": "2 · 2 · 3 · 3",
+     "beschreibung": "den Faktor 2 zu selten genommen (kleinstes Vielfaches von 18 nur)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 21,
+     "rechnung": "7 · 3",
+     "beschreibung": "den kleineren Zähler genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zwei_wege|Hauptnenner über Primfaktoren"
+  },
+  {
+   "kennung": "VT8-055",
+   "thema": "bruch.brueche",
+   "lernkarte": "vergleichen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen vergleichen Brüche über den Hauptnenner. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "vergleichen",
+    "t": "vergleichen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Von zwei gleich großen Kuchen ist beim Apfelkuchen noch 5/6, beim Schokokuchen noch 7/9 übrig. Was stimmt?"
+    },
+    "w": "Hauptnenner 18: 5/6 = 15/18, 7/9 = 14/18. 15 > 14, also ist vom Apfelkuchen mehr übrig.",
+    "a": [
+     "Vom Apfelkuchen ist mehr übrig, denn 5/6 = 15/18 und 7/9 = 14/18.",
+     "Vom Schokokuchen ist mehr übrig, denn Neuntel sind kleinere Stücke als Sechstel.",
+     "Beide gleich viel, denn bei beiden fehlt ein einziges Stück.",
+     "Vom Schokokuchen ist mehr übrig, denn der Zähler 7 ist größer als 5."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Vom Schokokuchen ist mehr übrig, denn Neuntel sind kleinere Stücke als Sechstel.",
+     "beschreibung": "die Stückgröße mit der Menge gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide gleich viel, denn bei beiden fehlt ein einziges Stück.",
+     "beschreibung": "die Stückzahl des Fehlenden nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Vom Schokokuchen ist mehr übrig, denn der Zähler 7 ist größer als 5.",
+     "beschreibung": "Zähler verschiedener Nenner direkt verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Kuchenreste"
+  },
+  {
+   "kennung": "VT8-056",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlenstrahl",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zahlenstrahl",
+    "t": "zahlenstrahl",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt beim 14. Strich rechts von der 0. Schreibe P als gemischte Zahl, den Bruchteil vollständig gekürzt.",
+     "schablone": "P = □ □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "14 Sechstel sind 2 Ganze (12 Sechstel) und 2 Sechstel. 2/6 gekürzt durch 2 ist 1/3. P = 2 1/3.",
+    "o": {
+     "werte": [
+      2,
+      1,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "(14 - 2) : 6",
+    "2 : 2",
+    "6 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "14",
+     "beschreibung": "den Strich als Ganze genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Strich zählen, umwandeln und kürzen"
+  },
+  {
+   "kennung": "VT8-057",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlenstrahl",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zahlenstrahl",
+    "t": "zahlenstrahl",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt beim 7. Strich. In welcher Zeile steckt der erste Fehler, und welcher Bruch ist der Punkt richtig (Nenner 5)?",
+     "schablone": "Fehler in Zeile □, der Punkt ist □/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Ein Stück ist 1/10."
+       ],
+       [
+        "2",
+        "7 Stücke sind 7/10."
+       ],
+       [
+        "3",
+        "Der Punkt ist 7/10."
+       ]
+      ]
+     }
+    },
+    "w": "Der Strahl geht bis 2, also ist ein Stück 2/10 = 1/5. 7 Stücke sind 7/5. Das ist größer als 1, passend zum Strich 7 von 10.",
+    "o": {
+     "werte": [
+      1,
+      7,
+      5
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "1",
+    "7",
+    "5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber sie zählt nur auf dem falschen Stück weiter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "den Nenner nicht angepasst",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 10,
+     "rechnung": "2 · 5",
+     "beschreibung": "den Nenner nicht gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Strahlende bei 2 übersehen"
+  },
+  {
+   "kennung": "VT8-058",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlenstrahl",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zahlenstrahl",
+    "t": "zahlenstrahl",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ina sagt: „7/4 liegt beim 7. Strich, wenn der Zahlenstrahl von 0 bis 1 in 4 Stücke geteilt ist.“ Was stimmt?"
+    },
+    "w": "Vom 0 an 4 Stücke gehen heißt bei 1 sein. Für 7/4 muss man den Strahl nach rechts verlängern: noch 3 Viertel über die 1 hinaus.",
+    "a": [
+     "Richtig, denn der Zähler 7 sagt, wie viele Stücke man geht.",
+     "Falsch, denn der Strahl hat nur 4 Striche und mehr gibt es nicht.",
+     "Richtig, denn man geht immer bis zum Nenner.",
+     "Falsch, denn 4 Viertel sind schon 1, und 7/4 liegt weiter rechts."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn der Zähler 7 sagt, wie viele Stücke man geht.",
+     "beschreibung": "übersehen, dass der Strahl nur bis 1 geht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn der Strahl hat nur 4 Striche und mehr gibt es nicht.",
+     "beschreibung": "nur die Striche bis 1 gesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Richtig, denn man geht immer bis zum Nenner.",
+     "beschreibung": "Zähler und Nenner verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Brüche über 1"
+  },
+  {
+   "kennung": "VT8-059",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlenstrahl",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "zahlenstrahl",
+    "t": "zahlenstrahl",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zahlenstrahl von 0 bis 2 ist in 16 gleiche Stücke geteilt. Der Punkt Q liegt bei 7/4. Der wievielte Strich rechts von 0 ist das?"
+    },
+    "w": "Eine Einheit hat 8 Stücke (16 : 2), ein Stück ist 1/8. 7/4 = 14/8, also 14 Stücke. Der 14. Strich liegt noch vor dem Ende bei 16.",
+    "o": {
+     "wert": 14
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": "7 · 2",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "den Zähler als Strich genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 28,
+     "rechnung": "7 · 4",
+     "beschreibung": "Zähler mal Nenner gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 16,
+     "rechnung": "16",
+     "beschreibung": "das Ende des Strahls genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Strich zu einem Bruch finden"
+  },
+  {
+   "kennung": "VT8-060",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlenstrahl",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zahlenstrahl",
+    "t": "zahlenstrahl",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km. Das wievielte Schild ist das? Wie viele Fünftelkilometer sind es von der Hütte bis zum Ziel bei 3 km?",
+     "schablone": "Hütte beim □. Schild, bis zum Ziel □ Fünftelkilometer",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Ein Schild je Fünftelkilometer: 8/5 km ist das 8. Schild. Das Ziel 3 km = 15/5 km. Von 8/5 bis 15/5 sind es 7 Fünftelkilometer.",
+    "o": {
+     "werte": [
+      8,
+      7
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "8",
+    "15 - 8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Nenner als Nummer des Schilds genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "alle Fünftelkilometer des Weges genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Kilometer des Weges genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Schilder am Weg"
+  },
+  {
+   "kennung": "VT8-061",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlbereiche",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen ordnen positive und negative Brüche und deuten Brüche als Quotient. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zahlbereiche",
+    "t": "zahlbereiche",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Vier Thermometer zeigen -3/4 °C, -1/2 °C, -5/8 °C und 1/4 °C. Welche Temperatur ist am kältesten? Wie viele der vier Temperaturen sind kälter als -1/2 °C?",
+     "schablone": "Am kältesten: -□/□ °C, kälter als -1/2 °C: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Alle mit Nenner 8: -3/4 = -6/8, -1/2 = -4/8, -5/8, 1/4 = 2/8. Weiter links ist kälter: -6/8 ist am kältesten, also -3/4. Kälter als -4/8 sind -6/8 und -5/8: zwei Temperaturen.",
+    "o": {
+     "werte": [
+      3,
+      4,
+      2
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "3",
+    "4",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "die kleinste Zahl im Zähler als kältesten Wert genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Nenner des Bruchs -1/2 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur -3/4 gezählt, -5/8 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "-1/2 und 1/4 mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|negative Brüche ordnen"
+  },
+  {
+   "kennung": "VT8-062",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlbereiche",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen ordnen positive und negative Brüche und deuten Brüche als Quotient. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zahlbereiche",
+    "t": "zahlbereiche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind ordnet -2/3 und -3/4. In welcher Zeile steckt der erste Fehler, und welcher Bruch ist kleiner? Gib ihn ohne Minus an.",
+     "schablone": "Fehler in Zeile □, kleiner ist -□/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "2/3 = 8/12 und 3/4 = 9/12."
+       ],
+       [
+        "2",
+        "8 ist kleiner als 9, also ist 2/3 kleiner als 3/4."
+       ],
+       [
+        "3",
+        "Also gilt auch -2/3 < -3/4."
+       ],
+       [
+        "4",
+        "Am Zahlenstrahl liegt -2/3 links von -3/4."
+       ]
+      ]
+     }
+    },
+    "w": "Bei negativen Zahlen ist die mit dem größeren Betrag weiter links, also kleiner. -3/4 = -9/12 liegt links von -2/3 = -8/12. Zeile 3 ist falsch.",
+    "o": {
+     "werte": [
+      3,
+      3,
+      4
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "3",
+    "3",
+    "4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber sie rechnet bei den positiven Brüchen richtig",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Zähler des größeren Bruchs -2/3 genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Nenner des größeren Bruchs genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Ordnung bei negativen Brüchen umgekehrt"
+  },
+  {
+   "kennung": "VT8-063",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlbereiche",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen ordnen positive und negative Brüche und deuten Brüche als Quotient. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zahlbereiche",
+    "t": "zahlbereiche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lena sagt: „5/8 bedeutet 8 : 5, denn der Bruchstrich heißt geteilt, und die größere Zahl steht vorne.“ Was ist falsch?"
+    },
+    "w": "Jeder Bruch ist ein Quotient: a/b = a : b. 5/8 ist 5 : 8, also 5 Pizzen für 8 Kinder.",
+    "a": [
+     "Der Bruchstrich bedeutet 5 : 8, denn der Zähler wird geteilt: 5 Pizzen auf 8 Kinder.",
+     "Nichts ist falsch, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
+     "Der Bruchstrich bedeutet 5 - 8, denn Brüche sind Differenzen.",
+     "Der Bruchstrich bedeutet 5 · 8, denn man nimmt beide Zahlen mal."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Nichts ist falsch, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
+     "beschreibung": "die Reihenfolge nach der Größe der Zahlen gewählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Der Bruchstrich bedeutet 5 - 8, denn Brüche sind Differenzen.",
+     "beschreibung": "den Bruchstrich als Minus gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Der Bruchstrich bedeutet 5 · 8, denn man nimmt beide Zahlen mal.",
+     "beschreibung": "den Bruchstrich als Malzeichen gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Bruch als Quotient richtig lesen"
+  },
+  {
+   "kennung": "VT8-064",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlbereiche",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen ordnen positive und negative Brüche und deuten Brüche als Quotient. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "zahlbereiche",
+    "t": "zahlbereiche",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Der Bruch -□/8 liegt zwischen -1/2 und -1/4. Welche Zahl gehört in das Kästchen?"
+    },
+    "w": "-1/2 = -4/8 und -1/4 = -2/8. Dazwischen liegt -3/8 (weiter links ist kleiner: -4/8 < -3/8 < -2/8).",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": "3",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "-1/2 als -4/8 selbst als Antwort genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "-1/4 als -2/8 selbst als Antwort genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Strahl nach der falschen Seite geordnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Zähler zwischen zwei negativen Brüchen"
+  },
+  {
+   "kennung": "VT8-065",
+   "thema": "bruch.brueche",
+   "lernkarte": "zahlbereiche",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen ordnen positive und negative Brüche und deuten Brüche als Quotient. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "zahlbereiche",
+    "t": "zahlbereiche",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "4 Kinder teilen 3 Tafeln Schokolade gerecht. Welcher Bruch einer Tafel ist das für ein Kind? Wie viele Tafeln bekommen 8 Kinder zusammen, wenn jedes Kind so viel wie dieses bekommt?",
+     "schablone": "Ein Kind: □/□ Tafel, 8 Kinder: □ Tafeln",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Bruch ist 3 : 4 = 3/4. Für 8 Kinder: 3/4 von 8 sind 8 : 4 · 3 = 6 Tafeln.",
+    "o": {
+     "werte": [
+      3,
+      4,
+      6
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "3",
+    "4",
+    "8 : 4 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zähler und Nenner vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zähler und Nenner vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "die Zahl der Kinder genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 24,
+     "rechnung": "8 · 3",
+     "beschreibung": "ohne durch 4 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Teilen gerecht"
+  },
+  {
+   "kennung": "VT8-066",
+   "thema": "bruch.brueche",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Brüche mit Gegenbeispielen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Aussage lautet: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel ist ein Bruch mit dem Nenner 12 zwischen 1/3 und 1/2. Es gibt genau eines. Wie heißt sein Zähler? Und wie viele Brüche mit dem Nenner 24 liegen zwischen 1/3 und 1/2?",
+     "schablone": "Zähler des Gegenbeispiels: □, Brüche mit Nenner 24: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "1/3 = 4/12 und 1/2 = 6/12. Dazwischen liegt 5/12, das ist das Gegenbeispiel. Mit Nenner 24: 1/3 = 8/24 und 1/2 = 12/24, dazwischen 9/24, 10/24 und 11/24: drei Brüche.",
+    "o": {
+     "werte": [
+      5,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "5",
+    "3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "1/3 = 4/12 selbst als Gegenbeispiel genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "1/2 = 6/12 selbst als Gegenbeispiel genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "12 - 8 + 1",
+     "beschreibung": "die Grenzen 8/24 und 12/24 mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "12 - 8",
+     "beschreibung": "nur eine Grenze ausgeschlossen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|Gegenbeispiel durch gemeinsamen Nenner"
+  },
+  {
+   "kennung": "VT8-067",
+   "thema": "bruch.brueche",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Brüche mit Gegenbeispielen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft die Aussage „Erweitern macht einen Bruch größer“. In welcher Zeile steckt der erste Fehler, und wie viele Viertel sind 1/2?",
+     "schablone": "Fehler in Zeile □, 1/2 = □/4",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Ich teste 1/2 und erweitere mit 2: 2/4."
+       ],
+       [
+        "2",
+        "Ich vergleiche 2/4 mit 1/2."
+       ],
+       [
+        "3",
+        "2 ist größer als 1, also ist 2/4 größer als 1/2."
+       ],
+       [
+        "4",
+        "Die Aussage stimmt."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Zähler mit verschiedenen Nennern darf man nicht vergleichen. 1/2 = 2/4, beide sind gleich. Erweitern ändert den Wert nicht, die Aussage ist falsch.",
+    "o": {
+     "werte": [
+      3,
+      2
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "3",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie folgt nur aus dem Fehler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "den Zähler vor dem Erweitern genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "den Nenner als Zähler genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Zähler allein verglichen"
+  },
+  {
+   "kennung": "VT8-068",
+   "thema": "bruch.brueche",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Brüche mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ben prüft die Aussage „Ein Bruch mit größerem Nenner ist kleiner.“ an 1/2, 1/3 und 1/4. Er sagt: „Alle drei Beispiele passen, also stimmt sie immer.“ Was ist falsch?"
+    },
+    "w": "Ein einziges Gegenbeispiel genügt: 3/4 hat den größeren Nenner als 1/2, ist aber größer (3/4 = 3/4, 1/2 = 2/4).",
+    "a": [
+     "Er hätte zehn Beispiele testen müssen, denn dann wäre die Aussage bewiesen.",
+     "Nichts, denn wenn mehrere Beispiele passen, stimmt eine Aussage immer.",
+     "Drei Beispiele beweisen nichts, denn 3/4 gegen 1/2 widerlegt die Aussage.",
+     "Er hat falsch gerechnet, denn 1/3 ist größer als 1/2."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Er hätte zehn Beispiele testen müssen, denn dann wäre die Aussage bewiesen.",
+     "beschreibung": "mit mehr Beispielen sei die Aussage bewiesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nichts, denn wenn mehrere Beispiele passen, stimmt eine Aussage immer.",
+     "beschreibung": "viele passende Beispiele als Beweis genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Er hat falsch gerechnet, denn 1/3 ist größer als 1/2.",
+     "beschreibung": "1/3 und 1/2 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|passende Beispiele beweisen nichts"
+  },
+  {
+   "kennung": "VT8-069",
+   "thema": "bruch.brueche",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Brüche mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Aussage lautet: „Addiert man zu Zähler und Nenner 2, bleibt der Bruch gleich.“ Jan testet 1/1 zu 3/3 und sagt: „Stimmt!“ Anna testet 1/2 zu 3/4. Wer kann damit die Aussage widerlegen?"
+    },
+    "w": "1/1 = 1 und 3/3 = 1: gleich, passt zur Aussage. 1/2 = 2/4 und 3/4 ist größer: Gegenbeispiel.",
+    "a": [
+     "Nur Jan, denn 3/3 ist ein anderer Bruch als 1/1.",
+     "Nur Anna, denn 3/4 ist größer als 1/2, aber bei Jan ist 3/3 = 1.",
+     "Beide, denn bei beiden ändern sich Zähler und Nenner.",
+     "Keiner, denn zwei Beispiele reichen nicht."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.kuerzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nur Jan, denn 3/3 ist ein anderer Bruch als 1/1.",
+     "beschreibung": "3/3 und 1/1 nicht als gleich erkannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide, denn bei beiden ändern sich Zähler und Nenner.",
+     "beschreibung": "Änderung der Zahlen mit Änderung des Werts verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn zwei Beispiele reichen nicht.",
+     "beschreibung": "geglaubt, man brauche viele Beispiele zum Widerlegen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|welches Beispiel widerlegt"
+  },
+  {
+   "kennung": "VT8-070",
+   "thema": "bruch.brueche",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Brüche mit Gegenbeispielen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Aussage lautet: „Verdoppelt man den Nenner eines Bruchs, wird der Bruch doppelt so groß.“ Ein Kind testet 3/5. Wie heißt der Bruch mit verdoppeltem Nenner? Um wie viele Zehntel ist er kleiner als 3/5?",
+     "schablone": "Mit verdoppeltem Nenner: □/□, kleiner um □ Zehntel",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "3/5 mit verdoppeltem Nenner ist 3/10. 3/5 = 6/10. 6/10 - 3/10 = 3/10, also um 3 Zehntel kleiner. Der Bruch ist halb so groß: Die Aussage ist widerlegt.",
+    "o": {
+     "werte": [
+      3,
+      10,
+      3
+     ]
+    }
+   },
+   "regel": "rr.kuerzen",
+   "loesung_rechnung": [
+    "3",
+    "5 · 2",
+    "6 - 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "3 · 2",
+     "beschreibung": "den Zähler verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "den Nenner nicht verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "3/5 = 6/10 als Unterschied genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|Nenner verdoppeln"
+  }
+ ]
+}

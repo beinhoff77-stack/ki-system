@@ -21,7 +21,7 @@ Quelle ist die Karte `schule.karte_stand` des Kindes für diese Etappe.
 | `wdh_stufe` | `karte_stand.wdh_stufe` (0–4), nur bei sitzender Etappe. | `1` |
 | `faellig_am` | Ortstag des gespeicherten `karte_stand.faellig_am`, nur bei sitzender Etappe. Siehe Hinweis unten. | `"2026-12-01"` |
 | `wdh_faellig` | `schule.karte_faellig(karte_stand)`. Das ist dieselbe Entscheidung wie bei Mischkarten und Reisekarte, nicht nachgebaut. Ohne Karte `false`. | `true` |
-| `wdh_in_lerntagen` | `schule.karte_wdh_in(karte_stand)` (LA-5): `0` = fällig, sonst Lerntage bis zur nächsten Wiederholung; `null` = nicht sitzend oder alte Zählung über `faellig_am`. | `2` |
+| `wdh_in_lerntagen` | `schule.karte_wdh_in(karte_stand)` (LA-5): `0` = fällig – auf **beiden** Wegen, also auch bei einer schon fälligen Karte der alten Kalenderzählung; sonst Lerntage bis zur nächsten Wiederholung. `null` = Etappe sitzt nicht, oder Kalenderzählung (`faellig_am`) und noch **nicht** fällig. | `2` |
 | `antworten_gesamt` | Wie viele Aufgaben dieser Etappe das Kind **tatsächlich bearbeitet** hat, über die ganze Zeit (siehe unten). | `19` |
 
 ### Werte von `landung_art`
@@ -56,9 +56,9 @@ Die Wiederholung zählt seit R3 in **Lerntagen** (`wdh_ab`, `wdh_lerntage`). **`
 
 | Lage | Anzeige |
 |---|---|
-| `wdh_faellig = true` | „fällig“; ein Datum nur, wenn `wdh_in_lerntagen` `null` ist (alte Zählung) |
+| `wdh_faellig = true` (dann ist `wdh_in_lerntagen` immer `0`) | „fällig“ ohne Datum. Ob die Karte nach Lerntagen oder nach dem Kalender fällig wurde, ist an den Feldern nicht zu erkennen (Gegenprüfung 1405); `faellig_am` deshalb nicht als „fällig seit“ zeigen |
 | `wdh_faellig = false`, `wdh_in_lerntagen` = n | „in n Lerntagen“, **nicht** `faellig_am` |
-| `wdh_in_lerntagen = null`, Etappe sitzt (alte Zählung) | `faellig_am` als Datum |
+| `wdh_faellig = false`, `wdh_in_lerntagen = null`, Etappe sitzt | alte Kalenderzählung, noch nicht fällig: `faellig_am` als Datum („fällig am …“) |
 
 Anzeige „↻ 2“: `wdh_stufe` 0–4; `thema_stufe` nennt `wdh_nr = wdh_stufe + 1` (höchstens 5). Welche Zahl die Seite zeigt, entscheidet der Entwurf.
 

@@ -53,49 +53,60 @@ LESEN_KOPF = S1.LESEN[1]
 API_KOPF = S1.API_KOPF
 
 # ---------- neue Funktionen ----------
-NACHPRUEFUNG = ('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint)',
-                "create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_neu bigint)\n"
-                " returns jsonb language sql stable set search_path to ''\n", """
-  -- Nachprüfung einer besprochenen Etappe (rechnet aus den Antworten, schreibt nichts): gezählt wird je Lerntag die ERSTE Erstantwort (1. Anlauf bzw.
-  -- Testantwort, nie der 2. Anlauf) auf eine andere Aufgabe derselben Etappe (nicht die „Neue Aufgabe“) auf Stufe >= Fehlerstufe, nach „Besprochen“;
-  -- gleich über welchen Weg (Mischkarte, Bordkarte, Check-in, Test). Richtig = richtig ohne Tipp. Jede Antwort (versuch_id) zählt höchstens einmal.
-  with a as (
-    select v.id, v.am, schule.lern_datum(p_l, v.am) tag, v.richtig and coalesce(v.hilfe, 0) = 0 ok, v.testsitzung_id is not null test
-      from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
-     where v.lernender_id = p_l and x.einheit_id = p_e and x.variante_gruppe = p_lz and v.am > p_seit and coalesce(v.anlauf, 1) <> 2
-       and x.id is distinct from p_neu and least(greatest(coalesce(x.stufe, 2), 1), 3) >= p_stufe
-       and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel'),
-  t as (select distinct on (a.tag) a.* from a order by a.tag, a.am, a.id),
-  r as (select schule.wd_regel('cockpit_nachpruefung_anzahl', 3) soll, schule.wd_regel('cockpit_nachpruefung_lerntage', 10) frist),
-  n as (select t.* from t order by t.tag limit (select r.soll from r)),
-  lt as (select count(*)::int n from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'
-           and d.datum >= schule.lern_datum(p_l, p_seit) and d.datum <= schule.heute_tag(p_l)),
-  s as (select case when exists (select 1 from n where not n.ok) then 'nicht_bestanden'
-                    when (select count(*) from n) >= (select r.soll from r) then 'bestanden' else 'offen' end status)
-  select jsonb_build_object('soll', r.soll, 'gezaehlt', (select count(*) from n), 'richtig', (select count(*) filter (where n.ok) from n),
-           'status', s.status, 'frist_lerntage', r.frist, 'lerntage_seit', lt.n,
-           'ueberfaellig', s.status = 'offen' and lt.n > r.frist,
-           'heute', (select count(*) from n where n.tag = schule.heute_tag(p_l)),
-           'antworten', coalesce((select jsonb_agg(jsonb_build_object('versuch_id', n.id, 'tag', n.tag, 'richtig', n.ok, 'test', n.test) order by n.tag) from n), '[]'::jsonb))
-    from r, lt, s;
-""", 'COCKPIT-S2: Stand der Nachprüfung einer besprochenen Etappe (je Lerntag die erste Erstantwort, Stufe >= Fehlerstufe, ohne Neue Aufgabe) – nur lesen')
+NACHPRUEFUNG = ('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])',
+                "create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[])\n"
+                " returns jsonb language plpgsql stable set search_path to ''\n", """
+-- Nachprüfung einer besprochenen Etappe (rechnet aus den Antworten, schreibt nichts). Gezählt werden nach „Besprochen“, in zeitlicher Reihenfolge,
+-- Erstantworten (1. Anlauf bzw. Testantwort, nie der 2. Anlauf) auf ANDERE Aufgaben derselben Etappe – nicht die Fehler-Aufgaben der Besprechung und
+-- nicht die „Neue Aufgabe“ (p_ohne; Entscheidung des Nutzers 2.12.) – auf Stufe >= Fehlerstufe, gleich über welchen Weg (Mischkarte, Bordkarte,
+-- Check-in, Test); je Lerntag höchstens eine und jede Aufgabe höchstens einmal, bis cockpit_nachpruefung_anzahl erreicht ist. Richtig = ohne Tipp.
+-- Gibt es in der Etappe weniger solche Aufgaben als nötig, kann die Nachprüfung nicht vollständig werden: sie bleibt offen (dann überfällig),
+-- zu_wenige_aufgaben = true – nie stillschweigend bestanden.
+declare v_soll int := schule.wd_regel('cockpit_nachpruefung_anzahl', 3); v_frist int := schule.wd_regel('cockpit_nachpruefung_lerntage', 10);
+  r record; v_tage date[] := '{}'; v_aufg bigint[] := '{}'; v_ant jsonb := '[]'::jsonb; v_ok int := 0; v_n int := 0; v_falsch boolean := false;
+  v_verf int; v_lt int; v_status text; v_heute date := schule.heute_tag(p_l); v_heute_n int := 0;
+begin
+  select count(*)::int into v_verf from schule.aufgabe x
+   where x.einheit_id = p_e and x.variante_gruppe = p_lz and x.freigegeben and schule.aufgabe_zaehlt(x) and not (x.id = any(coalesce(p_ohne, '{}')))
+     and least(greatest(coalesce(x.stufe, 2), 1), 3) >= p_stufe and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel';
+  for r in select v.id, v.aufgabe_id, schule.lern_datum(p_l, v.am) tag, v.richtig and coalesce(v.hilfe, 0) = 0 ok, v.testsitzung_id is not null test
+             from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
+            where v.lernender_id = p_l and x.einheit_id = p_e and x.variante_gruppe = p_lz and v.am > p_seit and coalesce(v.anlauf, 1) <> 2
+              and not (x.id = any(coalesce(p_ohne, '{}'))) and least(greatest(coalesce(x.stufe, 2), 1), 3) >= p_stufe
+              and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel'
+            order by v.am, v.id loop
+    exit when v_n >= v_soll;
+    continue when r.tag = any(v_tage) or r.aufgabe_id = any(v_aufg);
+    v_tage := v_tage || r.tag; v_aufg := v_aufg || r.aufgabe_id; v_n := v_n + 1;
+    if r.ok then v_ok := v_ok + 1; else v_falsch := true; end if;
+    if r.tag = v_heute then v_heute_n := v_heute_n + 1; end if;
+    v_ant := v_ant || jsonb_build_object('versuch_id', r.id, 'aufgabe_id', r.aufgabe_id, 'tag', r.tag, 'richtig', r.ok, 'test', r.test);
+  end loop;
+  select count(*)::int into v_lt from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'
+     and d.datum >= schule.lern_datum(p_l, p_seit) and d.datum <= v_heute;
+  v_status := case when v_falsch then 'nicht_bestanden' when v_n >= v_soll then 'bestanden' else 'offen' end;
+  return jsonb_build_object('soll', v_soll, 'gezaehlt', v_n, 'richtig', v_ok, 'status', v_status, 'frist_lerntage', v_frist, 'lerntage_seit', v_lt,
+           'ueberfaellig', v_status = 'offen' and v_lt > v_frist, 'heute', v_heute_n, 'antworten', v_ant,
+           'aufgaben_verfuegbar', v_verf, 'zu_wenige_aufgaben', v_status = 'offen' and v_verf < v_soll);
+end """, 'COCKPIT-S2: Stand der Nachprüfung einer besprochenen Etappe (andere Aufgaben als Fehler-Aufgaben und Neue Aufgabe, je Lerntag eine, je Aufgabe einmal) – nur lesen')
 
 STAND = ('schule.cockpit_besprochen_stand(bigint)',
          "create or replace function schule.cockpit_besprochen_stand(p_l bigint)\n"
          " returns table (einheit_id bigint, lernziel text, besprechung_id bigint, besprochen_am timestamp with time zone, stufe smallint, neue_aufgabe_id bigint,\n"
-         "                anzahl integer, np jsonb, neuer_fehler boolean)\n"
+         "                anzahl integer, np jsonb, neuer_fehler boolean, fehler_aufgaben bigint[])\n"
          " language sql stable set search_path to ''\n", """
   -- je Etappe der LETZTE Vermerk „Besprochen“ (nicht entfernt) mit Nachprüfung und ob seither ein neuer endgültiger Fehler kam
-  with x as (select distinct on (e.einheit_id, e.lernziel) e.einheit_id, e.lernziel, e.besprechung_id, e.besprochen_am, e.stufe, e.neue_aufgabe_id,
+  with x as (select distinct on (e.einheit_id, e.lernziel) e.einheit_id, e.lernziel, e.besprechung_id, e.besprochen_am, e.stufe, e.neue_aufgabe_id, e.fehler_aufgaben,
                     (select count(*)::int from schule.cockpit_besprechung_etappe y where y.lernender_id = p_l and y.einheit_id = e.einheit_id
                         and y.lernziel = e.lernziel and y.besprochen_am is not null and y.entfernt_am is null) anzahl
                from schule.cockpit_besprechung_etappe e
               where e.lernender_id = p_l and e.besprochen_am is not null and e.entfernt_am is null
               order by e.einheit_id, e.lernziel, e.besprochen_am desc, e.id desc)
   select x.einheit_id, x.lernziel, x.besprechung_id, x.besprochen_am, x.stufe, x.neue_aufgabe_id, x.anzahl,
-         schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, x.neue_aufgabe_id),
+         schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, array_remove(x.fehler_aufgaben || x.neue_aufgabe_id, null)),
          exists (select 1 from schule.cockpit_bearbeitungen(p_l, schule.lern_datum(p_l, x.besprochen_am)) b
-                  where b.einheit_id = x.einheit_id and b.lernziel = x.lernziel and b.falsch and b.am > x.besprochen_am)
+                  where b.einheit_id = x.einheit_id and b.lernziel = x.lernziel and b.falsch and b.am > x.besprochen_am),
+         x.fehler_aufgaben
     from x;
 """, 'COCKPIT-S2: je Etappe der letzte Vermerk „Besprochen“ mit Nachprüfung und neuem Fehler – nur lesen')
 
@@ -122,7 +133,8 @@ NP_KARTEN = ('schule.cockpit_np_karten(bigint, bigint)',
       join schule.einheit e on e.id = o.einheit_id join schule.block b on b.id = e.block_id
       cross join lateral (select a.* from schule.aufgabe a
                            where a.einheit_id = o.einheit_id and a.variante_gruppe = o.lernziel and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a)
-                             and a.stufe in (2, 3) and a.stufe >= o.stufe and a.id is distinct from o.neue_aufgabe_id
+                             and a.stufe in (2, 3) and a.stufe >= o.stufe and a.id is distinct from o.neue_aufgabe_id and not (a.id = any(o.fehler_aufgaben))
+                             and not exists (select 1 from jsonb_array_elements(o.np->'antworten') g where (g->>'aufgabe_id')::bigint = a.id)   -- schon gezählt
                            order by exists (select 1 from schule.versuch v where v.lernender_id = p_l and v.aufgabe_id = a.id), a.stufe, a.id limit 1) a
      where e.status in ('geprueft', 'freigegeben')
        and not schule.etappe_heute_beantwortet(p_l, o.einheit_id, o.lernziel)
@@ -201,7 +213,7 @@ ABLEGEN_BODY = """
 """
 
 BESPROCHEN_BODY = """
-declare v_b schule.cockpit_besprechung; v_x schule.cockpit_besprechung_etappe; v_nach timestamptz; v_stufe smallint; v_abgelegt boolean;
+declare v_b schule.cockpit_besprechung; v_x schule.cockpit_besprechung_etappe; v_nach timestamptz; v_stufe smallint; v_abgelegt boolean; v_fa bigint[];
 begin
   select * into v_b from schule.cockpit_besprechung b where b.id = p_b and b.lernender_id = p_l;
   if v_b.id is null then raise exception 'Besprechung nicht gefunden' using errcode = 'P0001'; end if;
@@ -215,7 +227,7 @@ begin
     if exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
                 where v.lernender_id = p_l and a.einheit_id = p_e and a.variante_gruppe = p_lz and v.am > v_x.besprochen_am) then
       raise exception 'Nachprüfung läuft schon – das Kind hat in der Etappe seither geantwortet' using errcode = 'P0001'; end if;
-    update schule.cockpit_besprechung_etappe set besprochen_am = null, besprochen_von = null, zurueck_am = now() where id = v_x.id;
+    update schule.cockpit_besprechung_etappe set besprochen_am = null, besprochen_von = null, zurueck_am = now(), fehler_aufgaben = '{}' where id = v_x.id;
     update schule.cockpit_besprechung set abgelegt_am = null where id = v_b.id and abgelegt_am is not null;
     return jsonb_build_object('ok', true, 'stand', 2, 'geaendert', true, 'besprechung_id', v_b.id, 'offen', true);
   end if;
@@ -224,8 +236,11 @@ begin
   -- Fehlerstufe neu (bis jetzt aufgelaufene Fehler); alle bisherigen Fehler der Etappe gelten ab jetzt als erledigt
   select max(y.besprochen_am) into v_nach from schule.cockpit_besprechung_etappe y
    where y.lernender_id = p_l and y.einheit_id = p_e and y.lernziel = p_lz and y.besprochen_am is not null and y.entfernt_am is null;
-  select coalesce(max(f.stufe), v_x.stufe)::smallint into v_stufe from schule.cockpit_fehler_aufgaben(p_l, p_e, p_lz, v_nach, null) f;
-  update schule.cockpit_besprechung_etappe set besprochen_am = now(), besprochen_von = p_von, stufe = greatest(v_stufe, v_x.stufe) where id = v_x.id;
+  select coalesce(max(f.stufe), v_x.stufe)::smallint, coalesce(array_agg(f.aufgabe_id order by f.aufgabe_id), '{}') into v_stufe, v_fa
+    from schule.cockpit_fehler_aufgaben(p_l, p_e, p_lz, v_nach, null) f;
+  -- die Fehler-Aufgaben dieser Besprechung werden festgehalten: sie zählen nicht als Nachprüfung und kommen nicht als Nachprüfungskarte
+  update schule.cockpit_besprechung_etappe set besprochen_am = now(), besprochen_von = p_von, stufe = greatest(v_stufe, v_x.stufe), fehler_aufgaben = v_fa
+   where id = v_x.id;
   v_abgelegt := coalesce(schule.cockpit_besprechung_ablegen(v_b.id), false);
   return jsonb_build_object('ok', true, 'stand', 2, 'geaendert', true, 'besprechung_id', v_b.id, 'besprochen_am', now(), 'abgelegt', v_abgelegt);
 end """
@@ -250,7 +265,7 @@ begin
           'zuruecknehmbar', x.besprochen_am is not null and v_b.id = (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = p_l)
                             and not exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
                                              where v.lernender_id = p_l and a.einheit_id = x.einheit_id and a.variante_gruppe = x.lernziel and v.am > x.besprochen_am),
-          'nachpruefung', case when x.besprochen_am is not null then schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, x.neue_aufgabe_id) end,
+          'nachpruefung', case when x.besprochen_am is not null then schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, array_remove(x.fehler_aufgaben || x.neue_aufgabe_id, null)) end,
           -- Fehler-Aufgaben: dieselbe Aufgabe OHNE Antwort des Kindes, mit Lösung und Lösungsweg (zum Aufklappen) und Regel-Kennung
           'fehler_aufgaben', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', a.id, 'antworttyp', a.antworttyp, 'frage', a.frage, 'antworten', a.antworten,
                                   'stufe', f.stufe, 'falsch', f.falsch, 'selbst_berichtigt', f.selbst_berichtigt, 'zuletzt', f.zuletzt,
@@ -452,6 +467,7 @@ TABELLEN = [
   stufe smallint not null,          -- Fehlerstufe (höchste Stufe der Fehler); Nachprüfung auf dieser Stufe oder höher
   neue_aufgabe_id bigint,           -- „Neue Aufgabe“ (nur gezeigt; gespeichert wird welche); von der Nachprüfung ausgeschlossen
   neue_gesehen_am timestamptz,      -- nur, wenn es keine ungesehene gab: wann das Kind sie zuletzt sah
+  fehler_aufgaben bigint[] not null default '{}',   -- beim „Besprochen“ festgehalten: zählen nicht als Nachprüfung, keine Nachprüfungskarte
   besprochen_am timestamptz,
   besprochen_von text,
   zurueck_am timestamptz)""",
@@ -459,7 +475,7 @@ TABELLEN = [
       "create index cockpit_besprechung_etappe_kind on schule.cockpit_besprechung_etappe (lernender_id, einheit_id, lernziel)"],
      'COCKPIT-S2: Etappen einer Besprechung; besprochen_am = alle Fehler bis hierher erledigt, Nachprüfung läuft; entfernt/zurück setzen nur Zeitpunkte',
      'id:bigint:NO,besprechung_id:bigint:NO,lernender_id:bigint:NO,einheit_id:bigint:NO,lernziel:text:NO,hinzugefuegt_am:timestamp with time zone:NO,'
-     'hinzugefuegt_von:text:NO,entfernt_am:timestamp with time zone:YES,stufe:smallint:NO,neue_aufgabe_id:bigint:YES,neue_gesehen_am:timestamp with time zone:YES,'
+     'hinzugefuegt_von:text:NO,entfernt_am:timestamp with time zone:YES,stufe:smallint:NO,neue_aufgabe_id:bigint:YES,neue_gesehen_am:timestamp with time zone:YES,fehler_aufgaben:ARRAY:NO,'
      'besprochen_am:timestamp with time zone:YES,besprochen_von:text:YES,zurueck_am:timestamp with time zone:YES'),
     ('schule.cockpit_anfrage', """create table schule.cockpit_anfrage (
   lernender_id bigint not null,

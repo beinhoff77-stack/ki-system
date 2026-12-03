@@ -38,7 +38,7 @@ Branch `schreiber-vtest-8-brueche` (Basis `origin/lernen-app`). Nichts eingespie
 
 ## md5 (Stand dieser Abgabe)
 
-- bruch.brueche.json `b64c3c6d220463cdbc86c70c6d71b414`
+- bruch.brueche.json `3a64054127a6fe9c09805712ddf336a2`
 - bruch.dezimal.json `d052d09a41f3f0b46d02b4b870db5b5a`
 
 ## Werkzeuge
@@ -87,6 +87,10 @@ Geändert wurden 13 Aufgaben:
 - 044: fragt ausdrücklich nach benachbarten ganzen Zahlen, kleinere zuerst.
 - 106: "kleinere Paarnummer zuerst" in Text und Schablone. Mit demselben Maßstab geprüft und geändert: 039 (erstes/zweites Verhältnis benannt) und 100 (je Bruch benannt). Alle anderen Lückenaufgaben haben benannte oder natürlich geordnete Felder.
 - Zahlenstrahl-Bild: Die App kennt `f.grafik` mit typ `zahlenstrahl` (ganzzahliger Anfang/Ende, Abschnitte, Punkte). Die Aufgaben 056 bis 060 bleiben bei Text, weil die Teilungen in Sechstel/Fünftel mit Brüchen als Punktwerten und die Antwort sonst ablesbar wäre; das ist hiermit festgehalten.
+
+## Urteil 1394 (Runde 5)
+
+bruch.dezimal bestätigt, Datei unverändert (md5 d052d09a41f3f0b46d02b4b870db5b5a). In bruch.brueche wurde nur VT8-057 geändert (per Vergleich mit dem Vorstand belegt): Zeile 1 lautet jetzt "Bei einem Schritt nach rechts wird die Zahl um 1/10 größer." (Zahlenwert, damit eindeutig der erste Fehler), Zeile 2 "Nach 7 Schritten ist die Zahl 7/10.", Zeile 3 unverändert; Soll [1, 7, 5]. Blindpaket: `bau/blind/paket-bruch.brueche-5.md` (nur VT8-057, noch nicht gelesen).
 
 ## Offene Zweifel
 

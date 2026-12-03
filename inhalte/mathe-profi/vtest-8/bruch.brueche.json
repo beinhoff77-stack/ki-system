@@ -3891,11 +3891,11 @@
       "zeilen": [
        [
         "1",
-        "Ein Stück ist 1/10."
+        "Bei einem Schritt nach rechts wird die Zahl um 1/10 größer."
        ],
        [
         "2",
-        "7 Stücke sind 7/10."
+        "Nach 7 Schritten ist die Zahl 7/10."
        ],
        [
         "3",
@@ -3904,7 +3904,7 @@
       ]
      }
     },
-    "w": "Der Strahl geht bis 2, also ist ein Stück 2/10 = 1/5. 7 Stücke sind 7/5. Das ist größer als 1, passend zu 7 von 10 Schritten.",
+    "w": "Der Strahl geht bis 2 und hat 10 gleiche Stücke, also wird die Zahl bei einem Schritt um 2/10 = 1/5 größer. 7 Schritte sind 7/5. Das ist größer als 1, passend zu 7 von 10 Schritten.",
     "o": {
      "werte": [
       1,

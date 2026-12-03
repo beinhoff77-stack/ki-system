@@ -455,10 +455,10 @@ I(B.luecken("zahlenstrahl", "test", 3, "umkehr", "umkehren",
     "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt 14 Schritte rechts von 0. Q liegt 3 Schritte weiter, bei 17 Schritten: Q = 17/6."),
   "umkehr|Strich und Bruch verbinden")
 I(B.luecken("zahlenstrahl", "korrektur", 2, "fehler", "fehler_detektiv",
-    "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt 7 Schritte rechts von der 0 (jeder Schritt ist ein Stück).\nZeile 1: Ein Stück ist 1/10.\nZeile 2: 7 Stücke sind 7/10.\nZeile 3: Der Punkt ist 7/10.\n" + ZF + "welcher Bruch ist der Punkt richtig (Nenner 5)?",
+    "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt 7 Schritte rechts von der 0 (jeder Schritt ist ein Stück).\nZeile 1: Bei einem Schritt nach rechts wird die Zahl um 1/10 größer.\nZeile 2: Nach 7 Schritten ist die Zahl 7/10.\nZeile 3: Der Punkt ist 7/10.\n" + ZF + "welcher Bruch ist der Punkt richtig (Nenner 5)?",
     "Fehler in Zeile □, der Punkt ist □/□", [1, 7, 5], ["1", "7", "5"],
     [(1, 2, "2", "Zeile 2 gewählt, aber sie zählt nur auf dem falschen Stück weiter"), (2, 10, "10", "den Nenner nicht angepasst"), (3, 10, "2 · 5", "den Nenner nicht gekürzt")],
-    "Der Strahl geht bis 2, also ist ein Stück 2/10 = 1/5. 7 Stücke sind 7/5. Das ist größer als 1, passend zu 7 von 10 Schritten."),
+    "Der Strahl geht bis 2 und hat 10 gleiche Stücke, also wird die Zahl bei einem Schritt um 2/10 = 1/5 größer. 7 Schritte sind 7/5. Das ist größer als 1, passend zu 7 von 10 Schritten."),
   "fehler|Strahlende bei 2 übersehen")
 I(B.auswahl("zahlenstrahl", "korrektur", 2, "begruenden", None,
     "Ein Zahlenstrahl reicht von 0 bis 2 und ist in Viertel geteilt. Ina sagt: „7/4 liegt zwischen 0 und 1, denn ein Bruch ist immer kleiner als 1.“ Was stimmt?",

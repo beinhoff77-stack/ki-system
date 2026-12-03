@@ -151,8 +151,8 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 8a00bf53868a7d845430c8ca65fbe467 |
-| style.css | 98b59744c716c8efc76a483781640d03 |
+| lernen.js | 867d3eebd543805979f7136648b05374 |
+| style.css | c374e12520213a1737b3f4936c2afa00 |
 | sw.js | f23affa1c624e65c7b290e727f21a487 |
 | index.html | 30ba947264e1f4acd61dcd094a2dbdf0 |
 | lernen/index.html | af64947bb4a5f371789ea93ae8014c7a |

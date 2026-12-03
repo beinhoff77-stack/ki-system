@@ -108,10 +108,10 @@ const AKTIONEN: Record<string, string[]> = {
   schule_ziel_vorschau: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?', 'neu_zaehlen?', 'pausen?'],
   schule_ziel_abloesen: ['lernender_id'],
   schule_ziel_lesen: ['lernender_id'],
-  schule_ziel_pflegen: ['lernender_id'],
+  schule_ziel_pflegen: ['lernender_id'], // Fassung 3: Kind für sich selbst oder Eltern/Lehrer – einziger schreibender Zeitpunkt für „erreicht“
   // EINST-S1 (0.10.4): Einstellungsseite des Lehrers – Werte gelten für alle Kinder; Rechte, Typ, Bereich, Revision prüft die Datenbank
   schule_einstellungen_lesen: [],
-  schule_einstellungen_setzen: ['aenderungen', 'anfrage_id', 'bestaetigt?'], // Fassung 3: Kind für sich selbst oder Eltern/Lehrer – einziger schreibender Zeitpunkt für „erreicht“
+  schule_einstellungen_setzen: ['aenderungen', 'anfrage_id', 'bestaetigt?'],
 }
 
 // Zusatz für GET /hilfe bei Aktionen mit mehreren Aufrufformen (die Parameterliste allein kann „entweder – oder“ nicht ausdrücken)

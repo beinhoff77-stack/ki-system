@@ -1,6 +1,6 @@
 # Lehrer-Cockpit „Was wackelt“ (Nachbesprechung) – Server-Schnittstelle
 
-Stand 03.12.2026, Fassung 4 (Entscheidungen des Nutzers zu den offenen Fragen; Gegenprüfungen 1357, 1359, 1361). Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
+Stand 03.12.2026, Fassung 5: Schritt 2 gebaut (COCKPIT-S2). Davor Entscheidungen des Nutzers und Gegenprüfungen 1357, 1359, 1361. Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
 
 **Schritt 1 ist gebaut** (nicht eingespielt):
 - Migration `supabase/migrations/20261220_cockpit_s1.sql` (= `tools/tests/aus/cockpit_s1_einspielen.sql`), Probe `cockpit_s1_probe.sql`, md5-Abfrage `cockpit_s1_md5_lesen.sql`
@@ -8,7 +8,11 @@ Stand 03.12.2026, Fassung 4 (Entscheidungen des Nutzers zu den offenen Fragen; G
 - Lese-Auswertung `tools/tests/aus/cockpit_auswertung_lesen.sql`: nur SELECT, läuft auch ohne eingespieltes Paket (siehe unten)
 - Edge-Funktion 0.10.2 (zwei neue Aktionen), vorbereitet und nicht ausgeliefert
 
-**Schritt 2** ist unten beschrieben und noch nicht gebaut.
+**Schritt 2 ist gebaut** (COCKPIT-S2, nicht eingespielt):
+- Migration `supabase/migrations/20261222_cockpit_s2.sql` (= `tools/tests/aus/cockpit_s2_einspielen.sql`), Probe `cockpit_s2_probe.sql`, md5-Abfrage `cockpit_s2_md5_lesen.sql`
+- Erzeuger `tools/tests/cockpit_s2_einspielen.py`, Test `tools/tests/cockpit_s2_test.py`
+- Edge-Funktion 0.10.3 (drei neue Aktionen), vorbereitet und nicht ausgeliefert
+- **Reihenfolge:** zuerst das Paket, dann Edge 0.10.3, dann die App.
 
 ## Änderungen gegenüber Fassung 1
 - **Eingangsregel 2 (Quote) entfällt.** Feld `quote_letzte` und Grund `quote` gibt es nicht mehr.
@@ -84,15 +88,18 @@ schule.cockpit_beobachten (id identity pk, lernender_id, einheit_id, lernziel, a
 - Ohne Fremdschlüssel, wie `schule.fehler_erledigt`; RLS an, keine Rechte für anon/authenticated.
 - Es wird nichts gelöscht: Zurückholen und Ersetzen setzen `zurueck_am`.
 
-**Schritt 2 (Vorschlag):**
+**Schritt 2 (gebaut):**
 ```
-schule.cockpit_besprechung        (id, lernender_id, angelegt_am, von, abgelegt_am)    -- unique (lernender_id) where abgelegt_am is null
-schule.cockpit_besprechung_etappe (besprechung_id, einheit_id, lernziel, aufgaben bigint[], neue_aufgabe_id, hinzugefuegt_am,
-                                   besprochen_am, besprochen_von, zurueck_am)            -- pk (besprechung_id, einheit_id, lernziel)
-schule.cockpit_nachpruefung       (id, besprechung_id, einheit_id, lernziel, stufe, start_tag, frist_lerntag_nr, status offen|bestanden|nicht_bestanden|ersetzt)
-schule.cockpit_nachpruefung_karte (nachpruefung_id, nr 1..3, aufgabe_id, ausgegeben_am, versuch_id, quelle misch|checkin|test|mischkarte_wdh, richtig, gezaehlt_am)
-                                   -- pk (nachpruefung_id, nr); unique (versuch_id)
+schule.cockpit_besprechung        (id, lernender_id, angelegt_am, von, abgelegt_am)
+                                   unique (lernender_id) where abgelegt_am is null          -- höchstens eine offene je Kind
+schule.cockpit_besprechung_etappe (id, besprechung_id, lernender_id, einheit_id, lernziel, hinzugefuegt_am, hinzugefuegt_von, entfernt_am,
+                                   stufe (Fehlerstufe), neue_aufgabe_id, neue_gesehen_am, besprochen_am, besprochen_von, zurueck_am)
+                                   unique (besprechung_id, einheit_id, lernziel) where entfernt_am is null
+schule.cockpit_anfrage            (lernender_id, anfrage_id, aktion, daten_md5, antwort, am)   pk (lernender_id, anfrage_id)   -- Idempotenz
 ```
+- Es gibt **keine eigene Nachprüfungs-Tabelle.** Die Nachprüfung wird bei jedem Lesen aus den Antworten gerechnet (`schule.cockpit_nachpruefung`): eine `versuch_id` kann so nie doppelt zählen, und es gibt keinen Zustand, der veralten kann.
+- Ohne Fremdschlüssel auf bestehende Tabellen und ohne Trigger; RLS an. Es wird nichts gelöscht: Entfernen, Zurücknehmen und Ablegen setzen nur Zeitpunkte.
+- **Drei neue Regeln** in `schule.regel`: `cockpit_nachpruefung_anzahl` 3 (1–10), `cockpit_nachpruefung_lerntage` 10 (3–60), `cockpit_nachpruefung_je_lerntag` 3 (1–10).
 
 ## Aktionen (nur Eltern/Lehrer)
 **Rechte** wie bei „Was wackelt“ (WW-S2):
@@ -154,54 +161,74 @@ Die api-Funktionen sind `security definer`, Ausführrecht hat nur `council_mcp`.
   - `wegfall`: `zahlendreher`, `knobel`, `selbst_berichtigt`, `expedition` im Fenster.
 - Im Nachbau-Test stimmt `oben` mit `schule_cockpit_lesen` überein.
 
-### Schritt 2 (geplant)
-| Aktion | Eingabe | Ausgabe / Wirkung |
+### Schritt 2 (gebaut, COCKPIT-S2)
+Alle drei Aktionen gibt es nur für Eltern/Lehrer (Rechte wie Schritt 1). Die schreibenden Aktionen verlangen `anfrage_id` (8–100 Zeichen):
+- dieselbe Anfrage noch einmal → dieselbe Antwort mit `wiederholt: true`, nichts geändert;
+- dieselbe ID mit anderen Daten → Fehler „anfrage_id schon für eine andere Anfrage verwendet“;
+- Anfragen für dasselbe Kind laufen nacheinander (Sperre je Kind).
+
+| Aktion | Eingabe | Antwort / Wirkung |
 |---|---|---|
-| `schule_cockpit_besprechung` | `{lernender_id, anfrage_id, etappen: [{einheit_id, lernziel, aufgaben?: [aufgabe_id]}]}` | Legt die Etappen in die offene Besprechung oder legt eine neue an. Es gibt höchstens eine offene je Kind. |
-| `schule_cockpit_besprechung_lesen` | `{lernender_id, besprechung_id?}` | Ohne id: die offene Besprechung, mit id: eine frühere (nur lesen). Je Etappe: die gewählten Aufgaben **ohne Antwort des Kindes**, Lösung, Lösungsweg und „Neue Aufgabe“. Dazu die Liste früherer Besprechungen. |
-| `schule_cockpit_besprochen` | `{lernender_id, anfrage_id, besprechung_id, einheit_id, lernziel, zurueck?}` | „Besprochen“: Alle bisherigen Fehler der Etappe sind erledigt, die Etappe steht unter Beobachtung als `besprochen`, und die Nachprüfung dieser Besprechung startet. Sind alle Etappen besprochen, wird die Besprechung abgelegt. |
+| `schule_cockpit_besprechung_etappe` | `{lernender_id, anfrage_id, einheit_id, lernziel, entfernen?}` | Nimmt die ganze Etappe in die offene Besprechung auf; gibt es keine, wird eine angelegt. Das geht auch aus „Unter Beobachtung“. Dabei werden Fehlerstufe und Neue Aufgabe bestimmt. `{ok, stand: 2, geaendert, besprechung_id, etappe_id}`; schon drin → `geaendert: false`. `entfernen: true` nur, solange die Etappe nicht besprochen ist. |
+| `schule_cockpit_besprochen` | `{lernender_id, anfrage_id, besprechung_id, einheit_id, lernziel, zurueck?}` | Vermerk „besprochen“: alle bisherigen Fehler der Etappe sind erledigt, die Nachprüfung läuft. Sind alle Etappen besprochen → abgelegt. `{geaendert, besprochen_am, abgelegt}`. `zurueck: true` siehe unten. |
+| `schule_cockpit_besprechung_lesen` | `{lernender_id, besprechung_id?}` | Ohne id die offene (oder `besprechung: null`), mit id eine frühere (nur lesen). Dazu `fruehere`: Liste der abgelegten, je mit Etappen und besprochenen. |
 
-**Neue Aufgabe:**
-- Gleiche Etappe, gleiche oder höhere Stufe, ungesehen.
-- Sie wird nur gezeigt; gespeichert wird nur `neue_aufgabe_id`.
-- Gibt es keine ungesehene, kommt die am längsten nicht gesehene mit Datum.
+**Besprechung lesen, je Etappe:**
+- `einheit_id`, `lernziel`, `flug`, `titel`, `kann`, `stufe`;
+- `erklaerung` `{einheit_id, lernziel}`: Die App öffnet damit die Erklärkarte der Etappe;
+- `besprochen_am`, `zuruecknehmbar`, `nachpruefung` (wenn besprochen);
+- `fehler_aufgaben`: dieselben Aufgaben **ohne Antwort des Kindes**, mit `frage`, `antworten`, `loesung` (`loesung_sicht`), `loesungsweg` zum Aufklappen, `regel` (RB-S), `stufe`, `falsch`, `selbst_berichtigt` und `zuletzt`. Gezeigt werden die Fehler seit dem letzten früheren „Besprochen“ dieser Etappe;
+- `neue_aufgabe`:
+  - gleiche Etappe, Übung, Stufe ≥ Fehlerstufe, keine der Fehler-Aufgaben;
+  - vom Kind noch nie beantwortet; gibt es keine solche, die am längsten nicht gesehene mit `schon_gesehen_am`;
+  - gespeichert wird nur, welche es war.
 
-**Wieder öffnen:**
-- Der Client hält „Wieder öffnen“ bis zum Verlassen der Seite.
-- Der Server erlaubt das Zurücknehmen nur, solange zwei Dinge gelten:
-  - die Besprechung ist die zuletzt angelegte;
-  - für die Nachprüfung dieser Etappe ist **noch keine Antwort gezählt** (`gezaehlt_am` leer).
-- Dann gilt: Die Nachprüfung wird `ersetzt` (nicht gelöscht), die ausgegebenen, aber unbeantworteten Karten verfallen, und die Besprechung ist wieder offen.
-- Sonst lautet die Meldung „Nachprüfung läuft schon“.
+**Zurücknehmen** (`zurueck: true`) ist nur erlaubt, wenn beides gilt:
+- die Besprechung ist die **zuletzt angelegte** des Kindes (sonst Fehler „Zurücknehmen nur in der zuletzt angelegten Besprechung“);
+- das Kind hat in der Etappe **seither nichts beantwortet** (sonst „Nachprüfung läuft schon …“).
 
-**Nachprüfung (festgelegt: als Mischkarten, Vorrang vor den übrigen Mischkarten):**
-- **Bindung** (Gegenprüfung 1357):
-  - Jede Nachprüfung gehört zu genau einer besprochenen Etappe einer Besprechung (`cockpit_nachpruefung.besprechung_id`).
-  - Jede ausgegebene Karte wird mit Nachprüfung und Nummer 1–3 vermerkt (`cockpit_nachpruefung_karte`), beim Ausgeben in `mischkarten_waehlen`, im selben Vorgang wie `schule.misch_ausgabe` (WD-6).
-  - Eine Antwort zählt nur, wenn sie zu einer vermerkten Karte gehört oder (Wiederholungsfrage) zur Etappe **nach** `besprochen_am`.
-- **Welche Antwort einmalig zählt:**
-  1. **Erneute Zustellung** derselben Karte (Neuladen, Netz-Wiederholung): Die Karte behält ihre Nummer. Gezählt wird die **erste gebuchte Erstantwort** (`versuch_id`, eindeutig); weitere Antworten auf dieselbe Karte zählen nicht.
-     - Der 2. Anlauf wird nach derselben Zuordnung wie in Schritt 1 erkannt und zählt nie als eigene Antwort.
-  2. **Zweiter Anlauf:** Gezählt wird der 1. Anlauf. Im 2. Anlauf oder mit Tipp richtig = nicht bestanden. Der 2. Anlauf ändert die gezählte Antwort nicht.
-  3. **Überschneidung mit einer Wiederholung** (WD-6, live): Eine Wiederholungsfrage der Etappe im Check-in, als Mischkarte oder im Flugtest zählt einmal als Nachprüfungsantwort, wenn sie nach `besprochen_am` und auf der Stufe der Fehler (oder höher) beantwortet wurde.
-     - Sie belegt die nächste freie Nummer.
-     - Ihre WD-6-Wirkung (Wiederholung bestanden, Sprung, Erlass) bleibt unverändert; die Nachprüfung liest nur.
-     - Dieselbe Antwort zählt nie für zwei Nachprüfungen.
-     - **Gleichzeitig im Test:** Ist eine Flugtest-Aufgabe zugleich eine Wiederholungsfrage der Etappe, zählt ihre Testantwort genau einmal (eine `versuch_id`, eine Nummer). Eine Nachprüfungskarte, die am selben Tag schon als Mischkarte ausgegeben, aber noch nicht beantwortet ist, verfällt dann für diesen Tag.
-     - Die „Neue Aufgabe“ der Besprechung zählt nicht.
-  4. Je Etappe und Lerntag zählt höchstens eine Antwort, damit die drei Antworten über verschiedene Tage verteilt sind.
-- **3 Aufgaben** in 10 Lerntagen ab dem Besprechungstag: andere Aufgaben der Etappe auf der Stufe der Fehler (bei mehreren Stufen die höchste), ohne die Neue Aufgabe, möglichst ungesehen.
-- **Zuspielen** über `schule.mischkarten_waehlen` (WD-6, live) mit neuer Vorrangstufe: offene Nachprüfung (älteste Besprechung zuerst) → fällige Wiederholungen → übrige.
-  - Höchstens 1 Karte je Etappe und Lerntag, insgesamt höchstens 3 je Lerntag (Vorschlag Regel `nachpruefung_je_lerntag` = 3).
-  - Nachprüfungskarten belegen normale Mischkarten-Plätze; die Gesamtzahl der Mischkarten steigt nicht.
-  - Bei offener Nachprüfung gilt der Stau-Takt (jede 3. Karte, Vorschlag Regel `misch_jede_nachpruefung` = 3), auch ohne Wiederholungs-Stau.
-- **Frist und überfällig (Nutzerentscheidung):**
-  - Gibt es bis zum Ende der 10 Lerntage keinen freien Mischkartenplatz oder nicht genug Antworten, bleibt die Nachprüfung **offen**.
-  - Sie wird im Cockpit als **überfällig** angezeigt („Nachprüfung 1 von 3 · überfällig seit …“) und an den folgenden Lerntagen weiter als Mischkarte mit Vorrang zugespielt.
-  - Kein Eingriff in den Check-in.
-- **Ergebnis:**
-  - 3 von 3 richtig → `bestanden`; die Etappe verschwindet aus „Unter Beobachtung“, der Verlauf bleibt.
-  - Neuer Fehler in der Etappe → zurück nach oben als `wieder_da` mit Verlauf; die offene Nachprüfung wird `nicht_bestanden`.
+Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder offen. Die App hält „Wieder öffnen“ bis zum Verlassen der Seite.
+
+**`schule_cockpit_lesen` (stand 2), neu:**
+- Oben `besprechung` = `{offen: {id, angelegt_am, etappen, besprochen} | null, fruehere: n}`.
+- Neue Zustände:
+  - **`in_besprechung`**: Die Etappe liegt in der offenen Besprechung, noch nicht besprochen. `bereich` bleibt wie vorher, ohne Fehler `unten`; `besprechung` = `{id, zustand_vorher}`.
+  - **`besprochen`**: unten, Nachprüfung läuft, noch keine Antwort gezählt.
+  - **`nachpruefung`**: unten, 1 bis 2 von 3 gezählt.
+  - **`nachpruefung_ueberfaellig`**: unten. Seit dem Besprechungstag sind mehr als `cockpit_nachpruefung_lerntage` Lerntage vergangen und es ist noch nicht vollständig. Die Nachprüfung bleibt offen, die Karten kommen weiter.
+  - **`nachpruefung_nicht_bestanden`**: unten. Eine der gezählten Antworten war nicht richtig ohne Tipp, z. B. im 2. Anlauf richtig; ein neuer endgültiger Fehler war es nicht.
+  - **`wieder_da`**: oben. Seit „Besprochen“ gab es einen neuen endgültigen Fehler in der Etappe.
+  - **Bestanden** (3 von 3 richtig) ohne neuen Fehler: Die Etappe wird nicht mehr gezeigt. Der Verlauf bleibt in den Tabellen und in „Besprechung lesen“.
+- `verlauf` je Etappe mit Besprechung: `{besprochen_anzahl, besprochen_am, besprechung_id, nachpruefung}`.
+- Nach „Besprochen“ zählen in der Etappe nur Bearbeitungen **nach** dem Vermerk (die Fehler davor sind erledigt). Die Flug- und Stufenzahlen bleiben die ganze Fenster-Statistik.
+- **Vorrang:** Ist ein Beobachten-Vermerk jünger als „Besprochen“, gilt die Regel von Schritt 1 (Beobachten).
+
+**Nachprüfung** (`nachpruefung` = `{soll, gezaehlt, richtig, status offen|bestanden|nicht_bestanden, ueberfaellig, frist_lerntage, lerntage_seit, heute, antworten[{versuch_id, tag, richtig, test}]}`)
+- **Was gezählt wird:** je Lerntag die **erste Erstantwort** nach „Besprochen“, höchstens `cockpit_nachpruefung_anzahl` (3).
+  - Erstantwort heißt: 1. Anlauf, eine Antwort ohne zweite Chance oder eine Testantwort; nie der 2. Anlauf.
+  - Es zählt jede Aufgabe der Etappe auf Stufe ≥ Fehlerstufe, außer der Neuen Aufgabe (Übung, Test, Korrektur, Sicherung; nicht Knobel).
+  - Es zählt gleich über welchen Weg: Nachprüfungskarte, normale Bordkarte, Check-in-Wiederholung, Mischkarte oder Flugtest.
+- **Einmaligkeit:**
+  - Eine Antwort (`versuch_id`) zählt höchstens einmal und immer nur für diese Etappe.
+  - Eine erneute Zustellung derselben Karte erzeugt keine zweite Erstantwort am selben Lerntag, die zählt.
+  - Ist eine Flugtest-Frage zugleich eine Wiederholung, ist es eine Antwort.
+- **Richtig** heißt: richtig ohne Tipp.
+
+**Nachprüfungskarten** (Anschluss an die Mischkarten; Abweichung vom Auftrag mit Zustimmung der Werkstatt)
+- `schule.mischkarten_waehlen` bleibt **unverändert** (WD-6, md5 1691aea3…, Voraussetzung des Pakets).
+- `schule.mischkarten` stellt die Nachprüfungskarten beim Auffüllen voran (`schule.cockpit_np_karten`), aber nur, wenn das Kind besprochene Etappen hat. In der Antwort tragen sie `nachpruefung: true`. Die Reihenfolge (`rang`) ist: Nachprüfung, dann fällig, dann wie bisher. `faellig` bleibt die echte Fälligkeit.
+- **Auswahl:**
+  - je offener Nachprüfung (nicht bestanden, nicht durchgefallen, kein neuer Fehler; auch überfällig) **eine** Karte;
+  - nur gelandete Etappen (Mischkarten-Regel);
+  - nicht, wenn die Etappe heute schon dran war oder schon eine offene Mischkarte hat;
+  - Aufgabe: Übung, freigegeben, zählend, Stufe 2/3 und ≥ Fehlerstufe, nicht die Neue Aufgabe; ungesehene zuerst; die älteste Besprechung zuerst.
+- **Höchstens `cockpit_nachpruefung_je_lerntag` (3) je Lerntag.** Heute gezählte Nachprüfungsantworten und offene Nachprüfungskarten werden eingerechnet. Je Etappe und Lerntag ist es höchstens eine (über `etappe_heute_beantwortet`).
+- **Stau-Takt:**
+  - Nachprüfungskarten belegen normale Mischkarten-Plätze. Takt, Stau und die Zahl der Mischkarten bleiben unverändert (`misch_takt` wird nicht angefasst).
+  - Karten, die heute schon ausgegeben und noch offen sind, bleiben stehen; Nachprüfungskarten kommen bei der nächsten Auffüllung.
+- **Überfällig:** Die Nachprüfung bleibt offen, und die Karte kommt an jedem folgenden Lerntag weiter, solange ein Platz frei ist. Kein Eingriff in den Check-in.
+- **Etappe nicht gelandet** (Fehler in der Lernphase): Es gibt keine Nachprüfungskarte. Gezählt werden trotzdem die normalen Bordkarten der Etappe, also die Erstantworten.
+- **Ohne besprochene Etappe läuft `mischkarten` Schritt für Schritt wie bisher.** Paket und Probe vergleichen je aktivem Kind die Ausgabe vorher und nachher bei gleichem Zufallsstart, in Untertransaktionen; bei Abweichung bricht das Paket ab. Der Test tut das in 12 zufälligen Lagen.
 
 ## Was ersetzt wird, was bleibt (Nutzerentscheidung: neu beginnen)
 - **Bleibt unverändert** in der Datenbank: `schule_wackelt_analyse`, `schule_fehler_abhaken` mit `schule.fehler_erledigt` (WW-S2/S3) sowie `schule_wackelt_lesen`, `schule_wackelt_setzen` mit `schule.wackelt_status` (LW-S).
@@ -212,9 +239,14 @@ Die api-Funktionen sind `security definer`, Ausführrecht hat nur `council_mcp`.
 - Schritt 1 liest `versuch`, `aufgabe`, `einheit`, `thema`, `etappe_text`, `lerntag`, `testsitzung`, `lernender` und `regel`.
 - Er schreibt nur `schule.cockpit_beobachten` und legt zwei neue Regeln an (nur wenn sie fehlen).
 - Probe und Selbstprüfung vergleichen den Fingerabdruck aller schule-Daten (außer der neuen Tabelle) vor und nach Lesen und Beobachten.
-- Schritt 2 greift mit der Nachprüfung in `mischkarten_waehlen` ein; das ist ein eigenes Paket.
+- Schritt 2 ändert `schule.cockpit_lesen` und `schule.mischkarten`; `mischkarten_waehlen`, `misch_takt` und der Check-in bleiben unverändert.
+  - `mischkarten` weicht nur ab, wenn es besprochene Etappen gibt (Nachprüfungskarten vorn).
+  - Sonst ist die Ausgabe gleich, und Paket und Probe beweisen das je Kind.
+  - Schritt 2 schreibt nur in die drei neuen Tabellen; die Nachprüfungskarten gehen wie alle Mischkarten in `misch_ausgabe`.
 
 ## Offene Fragen
-1. **Nachprüfung, Regelwerte:** `nachpruefung_je_lerntag` = 3 und `misch_jede_nachpruefung` = 3. Passen diese Vorschläge?
-2. **Wiederholungsfragen auf niedrigerer Stufe als die Fehler** zählen nicht für die Nachprüfung (Vorschlag). Einverstanden?
-3. **„Üblich“:** Sollen die Messungen auf ein Zeitfenster begrenzt werden (z. B. letzte 60 Lerntage)? So gebaut: alle Messungen des Kindes.
+1. **Tageshöchstzahl und Takt:** `cockpit_nachpruefung_je_lerntag` = 3, kein eigener Takt (gebaut). Reicht der normale Mischkarten-Takt, oder soll eine offene Nachprüfung wie Stau wirken (jede 3. Karte)? Das bräuchte einen Eingriff in `misch_takt`.
+2. **Wiederholungsfragen unterhalb der Fehlerstufe** zählen nicht (gebaut). Einverstanden?
+3. **Fehler-Aufgaben selbst als Nachprüfung:** Es zählt jede Aufgabe der Etappe außer der Neuen Aufgabe, also auch eine Fehler-Aufgabe, wenn sie wieder drankommt. Die Karten nehmen ungesehene zuerst. Sollen die Fehler-Aufgaben ganz ausgeschlossen sein?
+4. **„Nicht bestanden“ ohne neuen Fehler** (z. B. im 2. Anlauf richtig): Es bleibt unten als `nachpruefung_nicht_bestanden` (gebaut). Soll es stattdessen oben als „wieder da“ erscheinen?
+5. **„Üblich“:** Sollen die Messungen auf ein Zeitfenster begrenzt werden (z. B. letzte 60 Lerntage)? So gebaut: alle Messungen des Kindes.

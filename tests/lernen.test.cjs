@@ -10783,6 +10783,74 @@ test('0.99.5: Kind-Überblick – Lernstand nicht abrufbar → „Stand gerade n
   await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor();
   assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1);
 });
+// ---------- 0.99.5: Freigabehindernisse aus Gegenprüfung 1372 ----------
+const hang = (page, haengt, ms = 9000) => page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+  if (haengt(b.aktion)) { await new Promise((r) => setTimeout(r, ms)); await route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"fehler":"spät"}' }).catch(() => {}); return; }
+  await route.fallback(); });
+test('1372-1: Netzfrist – hängende Abrufe (Lernstand, Cockpit, alte Zählung) enden nach der Frist als „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (Startseite und Kind-Überblick), nie endlos „Lade …“; Lernstand HTTP 200 ohne Felder = unbekannt', async (t) => {
+  { const srv = ckServer(); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 }); await page.addInitScript(() => { window.lernNetzFristMs = 1200; });
+    let h = true; await hang(page, (a) => h && ['schule_cockpit_lesen', 'schule_wackelt_analyse', 'schule_lernstand'].includes(a));
+    const t0 = Date.now(); await page.goto(origin + '/#/lernen'); await page.locator('.lst-ww-unbekannt').first().waitFor({ timeout: 7000 });
+    assert.ok(Date.now() - t0 < 7000, 'nach der Frist, nicht nach der Serverzeit'); assert.equal(await page.locator('.lst-ww-ok').count(), 0);
+    assert.match(await page.locator('.lst-z-woche dd').first().innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await page.locator('.lern-zutun').innerText(), /kein Lerntag/);
+    await page.screenshot({ path: `${CK2_FOTOS}/1372-startseite-frist-1280.png` });
+    h = false; await page.locator('.lst-ww-nochmal').first().click(); await page.waitForFunction(() => /zu besprechen/.test(document.querySelector('.lst-z-wackelt')?.textContent || ''));
+    await page.close(); }
+  { const { page } = await setup(t); await page.setViewportSize({ width: 820, height: 1180 }); await page.addInitScript(() => { window.lernNetzFristMs = 1200; });
+    let h = true; await hang(page, (a) => h && a === 'schule_lernstand');
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor({ timeout: 7000 });
+    assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag/);
+    h = false; await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor(); await page.close(); }
+  for (const leer of [{ ok: true }, { ok: true, kind: { id: 1 } }]) { // HTTP 200, aber ohne Felder
+    const { page } = await setup(t, { anpassen: (a, e) => (a === 'schule_lernstand' ? leer : e) }); await page.setViewportSize({ width: 820, height: 1180 });
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor();
+    assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag/);
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst-z-woche dd').first().waitFor(); assert.match(await page.locator('.lst-z-woche dd').first().innerText(), /Stand gerade nicht abrufbar/);
+    await page.close(); }
+});
+test('1372-2: zwei gelungene Beobachtungen mit Lese-503 → beide Etappen gesperrt bis zum gelungenen Lesen; Zurückholen bei neuerem Vermerk (geaendert=false) + 503 → tatsächlicher Ausgang; Leseantwort ohne fluege → Hinweis und Wiederholung bleiben', async (t) => {
+  let ohneFluege = false;
+  const { page, srv } = await ckOeffnen(t, 820, 1180, { aendern: (r) => (ohneFluege ? { ok: true, stand: 1, lernender_id: 1 } : r) });
+  let kaputt = false; await ck503(page, (a) => kaputt && a === 'schule_cockpit_lesen');
+  const beob = () => srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten');
+  const zb = page.locator('.wc-bereich.zb'); const z = (titel) => zb.locator('.wc-e', { hasText: titel });
+  kaputt = true;
+  await z('Stellenwert').locator('.wc-t').click(); await z('Stellenwert').getByRole('button', { name: /^Beobachten/ }).click(); await page.locator('.wc-veraltet').waitFor();
+  await z('Zahlenstrahl').locator('.wc-t').click(); await z('Zahlenstrahl').getByRole('button', { name: /^Beobachten/ }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.wc-gesp').length === 2);
+  for (const ti of ['Stellenwert', 'Zahlenstrahl']) { assert.equal(await z(ti).getByRole('button', { name: /Beobachten|Besprechen/ }).count(), 0, `${ti}: gesperrt`); assert.equal(await z(ti).locator('.wc-gesp').count(), 1); }
+  const ban = page.locator('.wc-veraltet'); assert.match(await ban.innerText(), /Gespeichert: „Stellenwert“ steht unter Beobachtung\. Gespeichert: „Zahlenstrahl“ steht unter Beobachtung\./);
+  assert.equal(beob().length, 2); await page.screenshot({ path: `${CK2_FOTOS}/1372-zwei-beobachtet-lesen-503-820.png` });
+  // Antwort ohne fluege: weiter gescheitert, Hinweis und „Erneut laden“ bleiben
+  kaputt = false; ohneFluege = true; await ban.getByRole('button', { name: 'Erneut laden' }).click(); await page.waitForTimeout(600);
+  assert.ok(await ban.isVisible()); assert.match(await ban.innerText(), /Antwort unvollständig/); assert.equal(await page.locator('.wc').count(), 1, 'Cockpit bleibt (kein Wechsel zur alten Ansicht)');
+  assert.equal(await page.locator('.wc-gesp').count(), 2);
+  ohneFluege = false; await ban.getByRole('button', { name: 'Erneut laden' }).click(); await ban.waitFor({ state: 'detached' }); assert.equal(await page.locator('.wc-gesp').count(), 0);
+  assert.equal(await zb.locator('.wc-e').count(), 0); assert.equal(beob().length, 2, 'nur gelesen');
+  // Zurückholen, während der Server einen neueren Vermerk hat (Anzeige kennt noch den alten): geaendert=false + 503
+  await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); const r = page.locator('#wc-ub-1 .wc-e', { hasText: 'Runden' }); await r.locator('.wc-t').click();
+  srv.st.beob.set('runden', { id: 99, am: '2026-12-03T11:00:00Z', tag: '2026-12-03', von: 'eltern:App' }); kaputt = true;
+  await r.getByRole('button', { name: /Nicht mehr beobachten/ }).click(); await ban.waitFor();
+  assert.match(await ban.innerText(), /Nicht zurückgeholt: „Runden“ – inzwischen gibt es einen neueren Vermerk\./); assert.doesNotMatch(await ban.innerText(), /wird nicht mehr beobachtet/);
+  assert.match(await page.locator('.wc-toast').innerText(), /^Nicht zurückgeholt: „Runden“/);
+});
+test('1372-3: Einheit 93 „Warum gilt die Flächenformel?“ – Wechsel Parallelogramm → Dreieck → Trapez zeichnet alle Schritte (Markierungen des alten Bildes fallen weg); fehlende Punkte brechen die Zeichnung nie ab', async (t) => {
+  const { page } = await setup(t); await page.goto(origin + '/#/lernen'); await page.locator('main').waitFor(); await page.waitForTimeout(300);
+  const r = await page.evaluate((e) => { const fehler = []; addEventListener('error', (x) => fehler.push(String(x.message)));
+    let box = null, wurf = null; try { box = el('div', { class: 'lp-erkl' }, lernErklaerung(e)); document.querySelector('main').append(box); } catch (err) { wurf = err.message; }
+    const z = lernSchrittBild(lernSchrittBild(null, e.schritte[0].bild), e.schritte[2].bild);
+    let kaputt = null; try { lernFigur({ typ: 'figur', punkte: { A: [0, 0], B: [4, 0], C: [0, 3] }, flaeche: ['A', 'B', 'X'], linien: [['A', 'Y', 'a']], rechter_winkel: [['_H', 'B', 'D']], winkel: [['A', 'Q', 'B', 'α']], kreise: [{ m: 'Z', r: 1 }] }); } catch (err) { kaputt = err.message; }
+    return { wurf, svgs: box ? box.querySelectorAll('svg.lern-zeichnung').length : 0, rw: z.rechter_winkel || null, linien: z.linien.length, kaputt, fehler, text: !!box && box.innerText.includes('Trapez') }; }, {"lernziel": "herleiten", "titel": "Warum gilt die Flächenformel?", "regel": "Mit einer ⟦Hilfslinie⟧ führst du eine Figur auf eine zurück, deren Fläche du kennst: Parallelogramm → Rechteck, Dreieck → halbes Parallelogramm, Trapez → zwei Dreiecke.", "bild": {"typ": "figur", "punkte": {"A": [0, 0], "B": [5, 0], "C": [7, 3], "D": [2, 3], "_H": [2, 0]}, "flaeche": ["A", "B", "C", "D"], "linien": [["A", "B", "g"], ["B", "C"], ["C", "D"], ["D", "A"], ["D", "_H", "h", "gestrichelt"]], "rechter_winkel": [["_H", "B", "D"]]}, "schritte": [{"text": "Parallelogramm: Die Höhe h ist die Hilfslinie. Sie schneidet links ein Dreieck ab. Es passt rechts genau wieder an und ergibt ein Rechteck mit g und h.", "bild": {"typ": "figur", "punkte": {"A": [0, 0], "B": [5, 0], "C": [7, 3], "D": [2, 3], "_H": [2, 0]}, "flaeche": ["A", "B", "C", "D"], "linien": [["A", "B", "g"], ["B", "C"], ["C", "D"], ["D", "A"], ["D", "_H", "h", "gestrichelt"]], "rechter_winkel": [["_H", "B", "D"]]}}, {"text": "Das Rechteck hat g · h. Nichts kam dazu, nichts ging verloren: Für das Parallelogramm gilt ⟦A = g · h⟧."}, {"text": "Dreieck: Ein zweites gleiches Dreieck, gedreht angelegt, ergänzt es zu einem Parallelogramm mit g · h. Das Dreieck ist die Hälfte: ⟦A = g · h : 2⟧.", "bild": {"typ": "figur", "punkte": {"A": [0, 0], "B": [6, 0], "C": [2, 4], "_P": [8, 4]}, "flaeche": ["A", "B", "C"], "linien": [["A", "B", "g"], ["B", "C"], ["C", "A"], ["B", "_P", "", "gestrichelt"], ["_P", "C", "", "gestrichelt"]]}}, {"text": "Trapez: Die Diagonale ist die Hilfslinie. Sie zerlegt das Trapez in zwei Dreiecke mit derselben Höhe h: a · h : 2 und c · h : 2. Zusammen ⟦A = (a + c) · h : 2⟧.", "bild": {"typ": "figur", "punkte": {"A": [0, 0], "B": [7, 0], "C": [5, 3], "D": [2, 3]}, "flaeche": ["A", "B", "C", "D"], "linien": [["A", "B", "a"], ["B", "C"], ["C", "D", "c"], ["D", "A"], ["A", "C", "", "gestrichelt"]]}}]});
+  assert.equal(r.wurf, null, 'Erklärung bricht nicht ab'); assert.equal(r.kaputt, null, 'fehlende Punkte: kein Abbruch'); assert.deepEqual(r.fehler, []); assert.equal(r.rw, null, 'kein rechter Winkel vom Parallelogramm im Dreieck');
+  assert.equal(r.linien, 5); assert.ok(r.svgs >= 3, `alle Schrittbilder gezeichnet (${r.svgs})`); assert.ok(r.text);
+});
+test('1372-4: Graph-Aufgabe bei 390 px – langer x-Achsentitel bleibt im Bild (eingerückt), kurzer wie bisher', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/lernen'); await page.locator('main').waitFor();
+  const r = await page.evaluate(() => { const mk = (name_x) => { const s = lernKoordinaten({ typ: 'koordinaten', x: [0, 10], y: [0, 50], graphen: [{ art: 'linear', m: 4, t: 2 }], name_x, name_y: 'Weg in km' }); const d = el('div', { style: 'width:358px' }, s); document.querySelector('main').append(d); return s; };
+    const lang = mk('Zeit in Stunden'), kurz = mk('x'); const rechts = (s, n) => { const tx = [...s.querySelectorAll('text')].find((x) => x.textContent === n); const a = tx.getBoundingClientRect(), b = s.getBoundingClientRect(); return [a.right <= b.right + 0.5, a.left >= b.left - 0.5]; };
+    return { lang: rechts(lang, 'Zeit in Stunden'), kurz: rechts(kurz, 'x') }; });
+  assert.deepEqual(r.lang, [true, true], 'langer Titel im Bild'); assert.deepEqual(r.kurz, [true, true]);
+});
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();
   { const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704], felder: { bearbeitungen: 3 }, bearbeitungen: 3, mitzaehlen: true }) });

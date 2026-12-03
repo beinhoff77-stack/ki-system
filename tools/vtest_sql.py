@@ -180,7 +180,7 @@ FB_VGL = """(select r.regel from schule.aufgabe_regel r where r.aufgabe_id = neu
 
 
 
-def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None, etappe=False):
+def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None, etappe=False, kopf_zusatz=''):
     """kz: Kürzel in den Meldungen (Vorgabe: Kürzel der Runde); soll: feste Zählprüfung {aufgaben, fehlbilder, regeln, schema}; quelle: Inhalts-Commit (Kopfzeile).
     etappe (Paket 6): je Etappe (Einheit + Teilfähigkeit) höchstens ein Lernziel mit Verstehens-Aufgaben – hat die Etappe in der Datenbank schon Verstehens-Aufgaben
     (aufgabe_vtest, freigegeben, kein Schema), wird die Gruppe ÜBERSPRUNGEN (kein Abbruch) und am Ende gemeldet; Zählungen und Bericht sind dann je Zustand."""
@@ -228,7 +228,7 @@ def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None, 
 -- (Kurzbericht „übersprungen: …“, Einzelheiten „uebersprungene_paare“). Zahlen (Aufgaben, Fehlbilder, Regeln) gelten dann nur für die nicht übersprungenen Lernziele; die Kopfzahlen oben
 -- sind der volle Umfang. Ergebnis je Thema: Einzelheiten „je_thema“ (Lernziele, neu, fertig, übersprungen, geschriebene Aufgaben). Bestehende freigegebene Aufgaben ändert das Paket nie.
 -- RÜCKNAHME: die neuen Aufgaben sperren (freigegeben = false, über die Kennungen in schule.aufgabe_vtest); nichts wird gelöscht.
-"""
+""" + kopf_zusatz
         g_kopf = ('x(gk, e, l, af, aa, ao, n_soll, t, s)', ', null::text grund')
         decl_etappe = ' grund_ text; d_auf bigint; d_fb bigint; d_rg bigint; d_sch bigint; n_grp_skip int := 0; v_je_thema jsonb; v_skip jsonb; v_skip_text text;'
         etappe_pruefung = """
@@ -650,6 +650,26 @@ PAKETE = {'6': dict(
          'vtest-5/groessen.proportional_teil2_b': 'b20af8baecc5b300288751158cfff723', 'vtest-5/messen.koerper_darstellung': '1ba455ef21a0bd451d52cfaf2478ec44',
          'vtest-5/messen.koerper_berechnung': '4a5fb7a7f97b541ae8dc41deff65e27f'},
     soll=dict(lernziele=53, aufgaben=265),
+    regel_ohne_katalog=set()),
+# Paket 7 (Urteil 1379): die vier Themen, die Paket 6 ausgelassen hat (Dateien an festen Commits, unverändert). Voraussetzung: Paket 6 ist eingespielt.
+# block: eigene Platz-Blöcke 7, 8, 9 (Paket 6 und die Wellen nutzen 1 bis 6) – so kann kein Platz (reihenfolge) mit einer früheren Lieferung kollidieren, auch nicht in der
+# Einheit 304 (groessen.proportional_teil2: Paket 6 hat dort faktor, graph in Block 6, Paket 7 vervielfachen, pruefen in Block 9).
+# Vorrat: groessen.proportional_teil2 VT5-036 bis 040 (Lernziel erkennen) sind Vorrat, VT5-036 trägt trotzdem pool test und ersetzt_test – nicht im Paket; Etappe „begriff“ hat dann VT5-046 (pruefen) als Test.
+'7': dict(
+    kz='VTP7', dateiname='vtest7', paket6_datei='vtest6_einspielen.sql',
+    runden={'3': ['funktionen.grundbegriffe', 'gleichungen.formeln'], '4': ['stochastik.grundbegriffe'], '5': ['groessen.proportional_teil2']},
+    quellen={'3': '7f8788f1', '4': '0e830812', '5': 'b9c2bdf3'},
+    block={'3': 7, '4': 8, '5': 9},
+    md5={'vtest-3/funktionen.grundbegriffe': 'cc08c66336be26d5bebffc49c0b62a8e', 'vtest-3/gleichungen.formeln': '4e794840a871c1f7187a3cb388830866',
+         'vtest-4/stochastik.grundbegriffe': '320648fa84cabe6a2a6d4da3a0e3a769', 'vtest-5/groessen.proportional_teil2': '451cc23452c716ab7f32de58a4da719b'},
+    soll=dict(lernziele=12, aufgaben=60),
+    kopf="""-- PAKET 7 (Urteil 1379): vier Themen, die Paket 6 ausgelassen hat – funktionen.grundbegriffe (Einheit 16), gleichungen.formeln (21, nur zwei_schritte und einsetzen), stochastik.grundbegriffe (31),
+-- groessen.proportional_teil2 (304, nur vervielfachen und pruefen). Paket 6 darf als eingespielt vorausgesetzt werden, wird aber nicht verlangt: dieses Paket liegt auf eigenen Plätzen
+-- (reihenfolge: Test max_r + 80000 + 1000·Block + Nr., Korrektur/Sicherung −100000 + 1000·Block + laufende Nr. mit Block 7, 8, 9; Paket 6 und die Wellen 1 bis 3 nutzen Block 1 bis 6) und
+-- auf eigenen Kennungen (VT3-064 bis 136 ohne die Vorrat-Lücken, VT4-066 bis 080, VT5-041 bis 050). Ist ein Platz der Einheit oder eine Kennung trotzdem belegt, bricht das Paket hart ab (Befund „Platz belegt“ / „Kennung schon vergeben“, alles zurück).
+-- NICHT im Paket: Aufgaben mit „vorrat“: true (funktionen.grundbegriffe: 10 Zusatzaufgaben VT3-065, 070, 074, 077, 080, 084, 088, 091, 095, 098, je eine Korrektur- und eine Sicherungs-Aufgabe der fünf Lernziele; groessen.proportional_teil2: VT5-036 bis 040, das ganze Lernziel erkennen).
+-- VT5-036 trägt pool test und ersetzt_test, ist aber Vorrat und wird nicht eingespielt: für die Etappe „begriff“ der Einheit 304 ist VT5-046 (Lernziel pruefen) die Test-Aufgabe.
+""",
     regel_ohne_katalog=set())}
 
 
@@ -687,7 +707,9 @@ def paket_kontext(nr, runde, argv):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / 'auswahl.json'
         f.write_text(json.dumps(aw, ensure_ascii=False), encoding='utf-8')
-        return P.kontext(**{**opt, 'runde': runde, 'auswahl_datei': f, 'ordner': ordner, 'nur_dateien': set(dateien)})
+        k = P.kontext(**{**opt, 'runde': runde, 'auswahl_datei': f, 'ordner': ordner, 'nur_dateien': set(dateien)})
+    if runde in PAKETE[nr].get('block', {}): k['block'] = PAKETE[nr]['block'][runde]      # eigener Platz-Block des Pakets (Paket 7)
+    return k
 
 
 def paket_daten(nr, argv):
@@ -714,10 +736,11 @@ def paket_pakete(nr, gruppen, kontexte):
     pk = PAKETE[nr]
     soll = dict(aufgaben=sum(len(g['items']) for g in gruppen), fehlbilder=sum(len(it['fb']) for g in gruppen for it in g['items']),
                 regeln=sum(1 for g in gruppen for it in g['items'] if it['regel']), schema=sum(1 for g in gruppen for it in g['items'] if it['schema']))
-    quelle = ', '.join(f'vtest-{r} {c}' for r, c in sorted(pk['quellen'].items())) + '; Dateien unverändert, md5 in inhalte/plan/vtest-paket-6.md'
+    quelle = ', '.join(f'vtest-{r} {c}' for r, c in sorted(pk['quellen'].items())) + f'; Dateien unverändert, md5 in inhalte/plan/vtest-paket-{nr}.md'
     titel = ', '.join(f"{k['ordner'].relative_to(WURZEL).as_posix()} ({', '.join(pk['runden'][k['runde']])})" for k in kontexte)
-    out = [(f"{pk['dateiname']}_probe.sql", paket(kontexte[0], gruppen, True, pk['kz'], titel, soll, quelle, etappe=True)),
-           (f"{pk['dateiname']}_einspielen.sql", paket(kontexte[0], gruppen, False, pk['kz'], titel, soll, quelle, etappe=True))]
+    zusatz = pk.get('kopf', '')
+    out = [(f"{pk['dateiname']}_probe.sql", paket(kontexte[0], gruppen, True, pk['kz'], titel, soll, quelle, etappe=True, kopf_zusatz=zusatz)),
+           (f"{pk['dateiname']}_einspielen.sql", paket(kontexte[0], gruppen, False, pk['kz'], titel, soll, quelle, etappe=True, kopf_zusatz=zusatz))]
     return out
 
 

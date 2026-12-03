@@ -1,0 +1,674 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-3",
+ "kuerzel": "VT3",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 3 (Ergänzung für Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "gleichungen.formeln",
+ "klasse": 8,
+ "themen": [
+  "gleichungen.formeln"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT3-127",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen Formeln mit Plus und Mal in zwei Schritten um und setzen ein. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr, p Preis für 1 km, s Strecke in km). Bei 5 km zahlt man 17 €, bei 8 km zahlt man 26 €. Wie groß ist die Grundgebühr G?"
+    },
+    "w": "Von 5 km auf 8 km sind es 3 km mehr, der Preis steigt von 17 € auf 26 €, also um 9 €. Das sind 9 : 3 = 3 € für 1 km (p = 3). Bei 5 km gilt 17 = G + 3 · 5, also G = 17 − 15 = 2 €. Probe: 2 + 3 · 8 = 26.",
+    "o": {
+     "wert": 2,
+     "einheit": "€"
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "17 − (26 − 17) : (8 − 5) · 5",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "(26 − 17) : (8 − 5)",
+     "beschreibung": "den Preis je km als Grundgebühr angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "17 − 5",
+     "beschreibung": "vom Preis nur die Strecke abgezogen, ohne den Preis je km zu bestimmen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "26 − 17",
+     "beschreibung": "den Unterschied der Preise als Grundgebühr genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|aus zwei Fahrten Preis je km und Grundgebühr bestimmen"
+  },
+  {
+   "kennung": "VT3-128",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen Formeln mit Plus und Mal in zwei Schritten um und setzen ein. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Für ein Rechteck gilt U = 2 · a + 2 · b (Maße in cm). Ein Kind berechnet b für a = 8 und U = 30. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?",
+     "schablone": "Fehler in Zeile □, richtig: b = □ cm",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Zuerst 2 · a abziehen: U − 2 · a = 2 · b."
+       ],
+       [
+        "2",
+        "Dann durch 2 teilen: b = (U − a) : 2."
+       ],
+       [
+        "3",
+        "Einsetzen: b = (30 − 8) : 2 = 22 : 2 = 11."
+       ],
+       [
+        "4",
+        "Die Seite b ist 11 cm lang."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 1 stimmt. In Zeile 2 ist aus 2 · a nur a geworden: richtig ist b = (U − 2 · a) : 2. Mit Zahlen: b = (30 − 16) : 2 = 14 : 2 = 7. Probe: 2 · 8 + 2 · 7 = 30.",
+    "o": {
+     "werte": [
+      2,
+      7
+     ]
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": [
+    "2",
+    "(30 − 2 · 8) : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort die falsche Zahl 11 erscheint; der Fehler steckt aber schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "(30 − 8) : 2",
+     "beschreibung": "mit der falschen Umstellung weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 14,
+     "rechnung": "30 − 2 · 8",
+     "beschreibung": "nur 2 · a abgezogen und das Teilen durch 2 vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: beim Teilen geht der Faktor 2 bei a verloren"
+  },
+  {
+   "kennung": "VT3-129",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen Formeln mit Plus und Mal in zwei Schritten um und setzen ein. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Zwei Zahlenrätsel, gesucht ist jeweils eine natürliche Zahl (0, 1, 2, 3, …). Die Rätsel stehen in der Tabelle. Wie heißt die gesuchte Zahl bei A, wie bei B?",
+     "schablone": "Rätsel A: □, Rätsel B: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Rätsel",
+       "Anweisung"
+      ],
+      "zeilen": [
+       [
+        "A",
+        "Verdopple die Zahl, addiere danach 6. Ergebnis: 30."
+       ],
+       [
+        "B",
+        "Addiere zur Zahl zuerst 6, verdopple danach. Ergebnis: 30."
+       ]
+      ]
+     }
+    },
+    "w": "Rückwärts rechnet man in umgekehrter Reihenfolge. Rätsel A: zuletzt wurde 6 addiert, also zuerst 30 − 6 = 24, dann 24 : 2 = 12. Rätsel B: zuletzt wurde verdoppelt, also zuerst 30 : 2 = 15, dann 15 − 6 = 9. Denkhilfe: Schreibe die Schritte vorwärts auf und kehre jeden um, von hinten nach vorn. Probe A: 2 · 12 + 6 = 30. Probe B: (9 + 6) · 2 = 30.",
+    "o": {
+     "werte": [
+      12,
+      9
+     ]
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": [
+    "(30 − 6) : 2",
+    "30 : 2 − 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 9,
+     "rechnung": "30 : 2 − 6",
+     "beschreibung": "bei Rätsel A zuerst durch 2 geteilt und dann 6 abgezogen: die Reihenfolge der Rückwärts-Schritte vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "(30 + 6) : 2",
+     "beschreibung": "bei Rätsel A statt der Umkehrung (minus 6) noch einmal plus 6 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "(30 − 6) : 2",
+     "beschreibung": "bei Rätsel B zuerst 6 abgezogen und dann halbiert: die Reihenfolge der Rückwärts-Schritte vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "(30 + 6) : 2",
+     "beschreibung": "bei Rätsel B die Umkehrung des Addierens falsch herum gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|zwei Rätsel mit gleichen Schritten in anderer Reihenfolge"
+  },
+  {
+   "kennung": "VT3-130",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen Formeln mit Plus und Mal in zwei Schritten um und setzen ein. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Im Kletterpark gilt K = G + p · h: K Kosten, G Grundgebühr, p Preis für 1 Stunde (alles in €), h Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 € und rechnet h = 30 : 4 − 6 = 1,5. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?"
+    },
+    "w": "In den 30 € stecken die 6 € Grundgebühr. Nur die restlichen 30 − 6 = 24 € gehören zu den Stunden. Diese 24 € teilt man durch 4 € je Stunde: h = 24 : 4 = 6 Stunden. Probe: 6 + 4 · 6 = 30.",
+    "a": [
+     "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.",
+     "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.",
+     "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter.",
+     "Weil nur 24 der 30 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.",
+     "beschreibung": "eine falsche Rechenregel behauptet: Mal und Geteilt werden vor Plus und Minus gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.",
+     "beschreibung": "eine erfundene Regel „mit der kleinsten Zahl beginnen“",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter.",
+     "beschreibung": "die beiden Preise zusammengezählt und 30 : (4 + 6) = 3 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "30 : (4 + 6)"
+    }
+   ],
+   "idee": "begruenden|warum die Grundgebühr zuerst abgezogen wird"
+  },
+  {
+   "kennung": "VT3-131",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen Formeln mit Plus und Mal in zwei Schritten um und setzen ein. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Fotoladen rechnet K = G + 0,2 · n (K Kosten in €, G Grundgebühr in €, n Zahl der Bilder zu je 0,20 €). Normal ist G = 3 €, mit Gutschein G = 1 €. Wie viele Bilder mehr bekommt man mit Gutschein für 12 €?"
+    },
+    "w": "Ohne Gutschein: K = 3 + 0,2 · n, also 12 = 3 + 0,2 · n und n = (12 − 3) : 0,2 = 45. Mit Gutschein: n = (12 − 1) : 0,2 = 55. Es sind 55 − 45 = 10 Bilder mehr. Die gesparten 2 € sind 2 : 0,2 = 10 Bilder.",
+    "o": {
+     "wert": 10
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "(12 − 1) : 0,2 − (12 − 3) : 0,2",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "3 − 1",
+     "beschreibung": "den Unterschied der Grundgebühren in € als Zahl der Bilder genommen, ohne durch 0,2 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 55,
+     "rechnung": "(12 − 1) : 0,2",
+     "beschreibung": "nur die Bilder mit Gutschein berechnet und nicht den Unterschied zu den Bildern ohne Gutschein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 45,
+     "rechnung": "(12 − 3) : 0,2",
+     "beschreibung": "nur die Bilder ohne Gutschein berechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Gebühr sinkt, Zahl der Bilder ändert sich um Ersparnis durch Preis"
+  },
+  {
+   "kennung": "VT3-132",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen eine Formel um und setzen Zahlen mit Einheiten ein. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat eine halb so lange Grundseite und eine doppelt so große Fläche. Wie hoch ist das zweite Dreieck?"
+    },
+    "w": "Das zweite Dreieck hat die Grundseite 8 : 2 = 4 cm und die Fläche 2 · 24 = 48 cm². Nach h umstellen: h = 2 · A : g = 2 · 48 : 4 = 24 cm. Probe: 4 · 24 : 2 = 48 cm². Gegenprobe über das erste Dreieck: Es hat h = 6 cm, und die Höhe des zweiten ist das Vierfache davon.",
+    "o": {
+     "wert": 24,
+     "einheit": "cm"
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "2 · (2 · 24) : (8 : 2)",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "2 · (2 · 24) : 8",
+     "beschreibung": "mit der Grundseite 8 cm des ersten Dreiecks gerechnet statt mit der halben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 · 24 : 8",
+     "beschreibung": "nur die Höhe des ersten Dreiecks berechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 96,
+     "rechnung": "(2 · 24) · (8 : 2) : 2",
+     "beschreibung": "falsch umgestellt: h = A · g : 2 statt h = 2 · A : g",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Grundseite halbiert und Fläche verdoppelt: Formel nach h umstellen, Höhe neu bestimmen"
+  },
+  {
+   "kennung": "VT3-133",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen eine Formel um und setzen Zahlen mit Einheiten ein. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Für ein Rechteck gilt A = a · b (Maße in cm und cm²). Ein Kind berechnet b für A = 48 und a = 6. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?",
+     "schablone": "Fehler in Zeile □, richtig: b = □ cm",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Umgestellt gilt b = A − a."
+       ],
+       [
+        "2",
+        "Einsetzen: b = 48 − 6."
+       ],
+       [
+        "3",
+        "Also ist b = 42 cm."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 1 ist falsch: Die Umkehrung des Malnehmens mit a ist das Teilen durch a, also b = A : a. Mit Zahlen: b = 48 : 6 = 8. Probe: 6 · 8 = 48.",
+    "o": {
+     "werte": [
+      1,
+      8
+     ]
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": [
+    "1",
+    "48 : 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das falsche Ergebnis 42 steht; der Fehler steckt aber schon in Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 42,
+     "rechnung": "48 − 6",
+     "beschreibung": "mit der falschen Umstellung weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 288,
+     "rechnung": "48 · 6",
+     "beschreibung": "die Fläche mit der Seite malgenommen statt durch sie geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: beim Umstellen minus statt geteilt"
+  },
+  {
+   "kennung": "VT3-134",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen eine Formel um und setzen Zahlen mit Einheiten ein. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig und braucht für eine Strecke bei 12 km/h 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?"
+    },
+    "w": "Die Strecke ist s = v · t = 12 · 3 = 36 km. Umgestellt gilt t = s : v. Bei 18 km/h ist t = 36 : 18 = 2 Stunden. Mit 18 km/h braucht er für diese Strecke weniger Zeit als mit 12 km/h.",
+    "o": {
+     "wert": 2,
+     "einheit": "h"
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "12 · 3 : 18",
+   "fehlbilder": [
+    {
+     "antwort": 4.5,
+     "rechnung": "3 · 18 : 12",
+     "beschreibung": "geglaubt, dass die Zeit im selben Verhältnis wächst wie die Geschwindigkeit",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "3 + 18 − 12",
+     "beschreibung": "die größere Geschwindigkeit als Zuwachs auf die Zeit gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 36,
+     "rechnung": "12 · 3",
+     "beschreibung": "nur die Strecke berechnet und nicht durch 18 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|schneller fahren, gleiche Strecke, kürzere Zeit"
+  },
+  {
+   "kennung": "VT3-135",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen eine Formel um und setzen Zahlen mit Einheiten ein. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Aus v = s : t soll s berechnet werden. Welche Umstellung stimmt?"
+    },
+    "w": "In v = s : t wird s durch t geteilt. Die Umkehrung des Teilens ist das Malnehmen: s = v · t. Probe: s = 60 km und t = 2 h ergeben v = 30 km/h, und 30 · 2 = 60.",
+    "a": [
+     "s = v · t, denn Malnehmen mit t macht das Teilen durch t rückgängig.",
+     "s = v : t, denn man teilt beide Seiten der Formel noch einmal durch t.",
+     "s = t : v, denn s und v tauschen beim Umstellen einfach die Plätze.",
+     "s = v − t, denn das Gegenteil von „durch t“ ist „minus t“."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "s = v : t, denn man teilt beide Seiten der Formel noch einmal durch t.",
+     "beschreibung": "beide Seiten durch t geteilt, obwohl s schon durch t geteilt wird",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "60 : 2 : 2"
+    },
+    {
+     "index": 2,
+     "antwort": "s = t : v, denn s und v tauschen beim Umstellen einfach die Plätze.",
+     "beschreibung": "die Plätze von s und v getauscht, ohne die Rechenart zu beachten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "s = v − t, denn das Gegenteil von „durch t“ ist „minus t“.",
+     "beschreibung": "das Teilen durch t mit Minus t rückgängig gemacht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "30 − 2"
+    }
+   ],
+   "idee": "umkehr|Teilen wird beim Umstellen zum Malnehmen"
+  },
+  {
+   "kennung": "VT3-136",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 1 Funktion und Term (Formeln nach einer Größe auflösen, Umstellungen prüfen, fehlende Maße)",
+   "abgrenzung": "Die Übungen stellen eine Formel um und setzen Zahlen mit Einheiten ein. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Für ein rechteckiges Beet gilt u = 2 · (l + b) und A = l · b (u Umfang, l Länge, b Breite in m, A Fläche in m²). Ein Beet ist 6 m lang, der Zaun rings um das Beet 26 m. Wie breit ist das Beet, und wie groß ist seine Fläche?",
+     "schablone": "Breite □ m, Fläche □ m²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Aus u = 2 · (l + b) folgt u : 2 = l + b, also b = u : 2 − l = 26 : 2 − 6 = 13 − 6 = 7 m. Fläche A = l · b = 6 · 7 = 42 m². Probe: 2 · (6 + 7) = 26.",
+    "o": {
+     "werte": [
+      7,
+      42
+     ]
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": [
+    "26 : 2 − 6",
+    "6 · (26 : 2 − 6)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "26 − 6",
+     "beschreibung": "vom Umfang nur die Länge abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "rechnung": "26 : 2",
+     "beschreibung": "nur durch 2 geteilt und die Länge nicht abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 156,
+     "rechnung": "6 · 26",
+     "beschreibung": "die Länge mit dem Umfang statt mit der Breite malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 78,
+     "rechnung": "6 · (26 : 2)",
+     "beschreibung": "die Länge mit l + b statt mit b malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|erst Umfangsformel nach b umstellen, dann Fläche"
+  }
+ ]
+}

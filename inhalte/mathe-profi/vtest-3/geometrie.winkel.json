@@ -113,6 +113,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (nahe an 099); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "zusammenhang|vier Winkel, wie viele sind kleiner als 90° bei einem 100°-Winkel"
   },
   {
@@ -133,9 +135,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zwei Geraden schneiden sich in S; die Winkel α, β, γ, δ liegen der Reihe nach um S, und α liegt gegenüber von γ. Es ist β = 100°.\nZeile 1: Der Winkel δ liegt gegenüber von β, also ist δ = 100°.\nZeile 2: Der Winkel γ liegt ebenfalls gegenüber von β, also ist γ = 100°.\nZeile 3: Alle vier Winkel ergeben zusammen 360°, also ist α = 360° − 100° − 100° − 100° = 60°.\nZeile 4: Nachrechnen: 60° + 100° + 100° + 100° = 360°. In welcher Zeile steckt der erste Fehler, und wie groß ist γ richtig?",
+     "text": "Zwei Geraden schneiden sich in S; die Winkel α, β, γ, δ liegen der Reihe nach um S, und α liegt gegenüber von γ. Es ist β = 100°. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist γ richtig?",
      "schablone": "Fehler in Zeile □, richtig: γ = □°",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Winkel δ liegt gegenüber von β, also ist δ = 100°."
+       ],
+       [
+        "2",
+        "Der Winkel γ liegt ebenfalls gegenüber von β, also ist γ = 100°."
+       ],
+       [
+        "3",
+        "Zusammen 360°, also α = 360° − 3 · 100° = 60°."
+       ],
+       [
+        "4",
+        "Probe: 60° + 100° + 100° + 100° = 360°."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: γ liegt gegenüber von α, nicht von β. γ ist Nachbarwinkel von β, also γ = 180° − 100° = 80°, und α = γ = 80°. Nur δ ist gleich β. Die Summe 360° stimmt auch mit den falschen Werten, sie entdeckt den Fehler also nicht.",
     "o": {
@@ -257,11 +284,11 @@
     "a": [
      "Gegenüberliegende Winkel ergeben zusammen 180°, denn sie liegen auf zwei Geraden.",
      "Mindestens einer der Winkel ist kleiner als 90°, denn die vier Winkel ergeben zusammen 360°.",
-     "Gegenüberliegende Winkel sind gleich groß, denn beide ergänzen den Nachbarwinkel zu 180°.",
-     "Je zwei benachbarte Winkel sind verschieden groß, denn sie liegen auf verschiedenen Seiten."
+     "Je zwei benachbarte Winkel sind verschieden groß, denn sie liegen auf verschiedenen Seiten.",
+     "Gegenüberliegende Winkel sind gleich groß, denn beide ergänzen den Nachbarwinkel zu 180°."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "id.geometrie.winkel",
@@ -281,7 +308,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Je zwei benachbarte Winkel sind verschieden groß, denn sie liegen auf verschiedenen Seiten.",
      "beschreibung": "den Sonderfall 90° übersehen: Dann sind benachbarte Winkel gleich groß",
      "fehlbild": null,
@@ -341,6 +368,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (nahe an 099/102); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "transfer|zwei gegenüberliegende Winkel zusammen 140°, Nachbarwinkel"
   },
   {
@@ -365,33 +394,33 @@
     },
     "w": "Gegenüberliegende Winkel sind gleich (α = γ, β = δ), Nachbarwinkel ergeben 180°. Das trifft nur auf 72°, 108°, 72°, 108° zu.",
     "a": [
+     "α = 72°, β = 108°, γ = 72°, δ = 108°",
      "α = 72°, β = 108°, γ = 108°, δ = 72°",
      "α = 72°, β = 72°, γ = 108°, δ = 108°",
-     "α = 72°, β = 108°, γ = 72°, δ = 98°",
-     "α = 72°, β = 108°, γ = 72°, δ = 108°"
+     "α = 72°, β = 108°, γ = 72°, δ = 98°"
     ],
     "o": {
-     "index": 3
+     "index": 0
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "α = 72°, β = 108°, γ = 108°, δ = 72°",
      "beschreibung": "gegenüberliegende Winkel α und γ als verschieden angenommen (72° und 108°)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "α = 72°, β = 72°, γ = 108°, δ = 108°",
      "beschreibung": "Nachbarwinkel α und β als gleich angenommen (72° und 72°)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "α = 72°, β = 108°, γ = 72°, δ = 98°",
      "beschreibung": "die vier Winkel ergeben nur 350°, δ müsste wie β 108° sein",
      "fehlbild": null,
@@ -405,12 +434,12 @@
    "thema": "geometrie.winkel",
    "lernkarte": "uhr",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 2",
-   "abgrenzung": "Die Übungen berechnen den Winkel zu einer gegebenen Uhrzeit oder die Drehung eines Zeigers. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen berechnen den Winkel zu einer gegebenen Uhrzeit oder die Drehung eines Zeigers. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "uhr",
     "t": "uhr",
@@ -418,41 +447,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Wie groß ist um 4:30 Uhr der kleinere Winkel zwischen den beiden Zeigern? (Der Stundenzeiger wandert gleichmäßig weiter.)"
+     "text": "Um 12:00 Uhr stehen beide Zeiger oben. Seitdem hat sich der Stundenzeiger um 75° gedreht. Wie groß ist jetzt der kleinere Winkel zwischen den beiden Zeigern?"
     },
-    "w": "Minutenzeiger: 30 Minuten sind 30 · 6° = 180°. Stundenzeiger: 4 · 30° = 120°, dazu in 30 Minuten noch 30 · 0,5° = 15°, also 135°. Der Winkel zwischen den Zeigern ist 180° − 135° = 45°.",
+    "w": "Der Stundenzeiger dreht sich 1° in 2 Minuten. 75° sind also 150 Minuten, das ist 2 Stunden 30 Minuten: Es ist 2:30 Uhr. Der Minutenzeiger steht auf der 6, das sind 6 · 30° = 180°. Der Winkel zwischen den Zeigern ist 180° − 75° = 105°. Probe: Um 2:30 Uhr steht der Stundenzeiger bei 2 · 30° + 15° = 75°.",
     "o": {
-     "wert": 45,
+     "wert": 105,
      "einheit": "°"
     }
    },
    "ersetzt_test": true,
    "regel": "id.geometrie.winkel",
-   "loesung_rechnung": "6 · 30 − (4 · 30 + 30 · 0,5)",
+   "loesung_rechnung": "180 − 75",
    "fehlbilder": [
     {
-     "antwort": 60,
-     "rechnung": "6 · 30 − 4 · 30",
-     "beschreibung": "den Stundenzeiger auf der 4 stehen lassen, obwohl er um 4:30 Uhr schon weitergewandert ist",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
      "antwort": 75,
-     "rechnung": "6 · 30 − (4 · 30 − 30 · 0,5)",
-     "beschreibung": "die Wanderung des Stundenzeigers abgezogen statt addiert",
+     "rechnung": "75",
+     "beschreibung": "den Drehwinkel des Stundenzeigers als Winkel zwischen den Zeigern angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 135,
-     "rechnung": "4 · 30 + 30 · 0,5",
-     "beschreibung": "den Winkel des Stundenzeigers statt des Winkels zwischen den Zeigern angegeben",
+     "antwort": 255,
+     "rechnung": "180 + 75",
+     "beschreibung": "den Minutenzeiger bei 180° und den Stundenzeiger bei 75° addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 45,
+     "rechnung": "75 − 30",
+     "beschreibung": "den Minutenzeiger bei 30° statt bei 180° angesetzt: 30 Minuten als 30° gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Winkel um 4:30 Uhr, Stundenzeiger wandert weiter"
+   "idee": "umkehr|Drehwinkel des Stundenzeigers gegeben, Uhrzeit erschließen, Winkel zwischen den Zeigern"
   },
   {
    "kennung": "VT3-107",
@@ -525,9 +554,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Hannah berechnet den kleineren Winkel zwischen den Zeigern um 8:00 Uhr.\nZeile 1: Der Minutenzeiger zeigt auf die 12.\nZeile 2: Der Stundenzeiger zeigt auf die 8, das sind 8 · 30° = 240° von der 12 aus.\nZeile 3: Der kleinere Winkel zwischen den Zeigern ist also 240°.\nZeile 4: Also bilden die Zeiger um 8:00 Uhr einen Winkel von 240°. In welcher Zeile steckt der erste Fehler, und wie groß ist der kleinere Winkel richtig?",
+     "text": "Hannah berechnet den kleineren Winkel zwischen den Zeigern um 8:00 Uhr. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist der kleinere Winkel richtig?",
      "schablone": "Fehler in Zeile □, richtig: □°",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Minutenzeiger zeigt auf die 12."
+       ],
+       [
+        "2",
+        "Der Stundenzeiger zeigt auf die 8, also 8 · 30° = 240°."
+       ],
+       [
+        "3",
+        "Der kleinere Winkel ist also 240°."
+       ],
+       [
+        "4",
+        "Um 8:00 Uhr bilden die Zeiger 240°."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: 240° ist größer als 180°, also nicht der kleinere der beiden Winkel. Der kleinere Winkel ist 360° − 240° = 120°.",
     "o": {
@@ -586,11 +640,11 @@
     "a": [
      "Der kleinere Winkel ist 15°, denn der Minutenzeiger hat sich um 15 Minuten gedreht.",
      "Der kleinere Winkel ist 0°, denn beide Zeiger zeigen genau auf die 3.",
-     "Der kleinere Winkel ist 7,5°, denn der Stundenzeiger ist schon weitergewandert.",
-     "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3."
+     "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3.",
+     "Der kleinere Winkel ist 7,5°, denn der Stundenzeiger ist schon weitergewandert."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "id.geometrie.winkel",
@@ -610,13 +664,15 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Der kleinere Winkel ist 90°, denn der Stundenzeiger bleibt bis 4:00 Uhr auf der 3.",
      "beschreibung": "übersehen, dass sich der Minutenzeiger weiterbewegt hat",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (nahe an 106/107); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "pruefen|Winkel um 3:15 Uhr gegen 3:00 Uhr"
   },
   {
@@ -641,10 +697,69 @@
     },
     "w": "Zu einer vollen Stunde steht der Minutenzeiger auf der 12, der Stundenzeiger auf einer Zahl: Der Winkel ist 0°, 30°, 60°, … oder 180°, also durch 30 teilbar. Gegenbeispiele für die anderen Aussagen: 3:00 Uhr (90°), 6:00 Uhr (180°, keine zweite Stunde).",
     "a": [
+     "Er ist durch 30 teilbar, denn der Minutenzeiger steht auf der 12 und der Stundenzeiger auf einer Zahl.",
      "Er ist bei jeder vollen Stunde stumpf, also größer als 90°, denn die Zeiger stehen weit auseinander.",
      "Zu jeder vollen Stunde gibt es eine andere volle Stunde mit demselben Winkel, denn 5:00 Uhr und 7:00 Uhr haben beide 150°.",
-     "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt.",
-     "Er ist durch 30 teilbar, denn der Minutenzeiger steht auf der 12 und der Stundenzeiger auf einer Zahl."
+     "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.geometrie.winkel",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Er ist bei jeder vollen Stunde stumpf, also größer als 90°, denn die Zeiger stehen weit auseinander.",
+     "beschreibung": "3:00 Uhr ist ein Gegenbeispiel: Dort beträgt der Winkel 90°",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Zu jeder vollen Stunde gibt es eine andere volle Stunde mit demselben Winkel, denn 5:00 Uhr und 7:00 Uhr haben beide 150°.",
+     "beschreibung": "6:00 Uhr (180°) und 12:00 Uhr (0°) haben keine andere Stunde mit demselben Winkel",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt.",
+     "beschreibung": "6:00 Uhr ist ein Gegenbeispiel: Dort beträgt der kleinere Winkel genau 180°",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Aussage über volle Stunden, nahe an 111); bleibt Vorrat, nicht im Einspielpaket",
+   "idee": "immer_nie|Winkel zu den vollen Stunden"
+  },
+  {
+   "kennung": "VT3-111",
+   "thema": "geometrie.winkel",
+   "lernkarte": "uhr",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "abgrenzung": "Die Übungen berechnen den Winkel zu einer gegebenen Uhrzeit oder die Drehung eines Zeigers. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "uhr",
+    "t": "uhr",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Bei welcher der folgenden Uhrzeiten ist der kleinere Winkel zwischen den Zeigern am größten?"
+    },
+    "w": "Der Minutenzeiger steht auf der 12. 5:00 Uhr: 5 · 30° = 150°. 2:00 Uhr: 60°. 4:00 Uhr: 120°. 10:00 Uhr: 300°, der kleinere Winkel ist 360° − 300° = 60°.",
+    "a": [
+     "2:00 Uhr",
+     "4:00 Uhr",
+     "10:00 Uhr",
+     "5:00 Uhr"
     ],
     "o": {
      "index": 3
@@ -654,84 +769,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Er ist bei jeder vollen Stunde stumpf, also größer als 90°, denn die Zeiger stehen weit auseinander.",
-     "beschreibung": "3:00 Uhr ist ein Gegenbeispiel: Dort beträgt der Winkel 90°",
+     "antwort": "2:00 Uhr",
+     "beschreibung": "um 2:00 Uhr sind es nur 60°",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Zu jeder vollen Stunde gibt es eine andere volle Stunde mit demselben Winkel, denn 5:00 Uhr und 7:00 Uhr haben beide 150°.",
-     "beschreibung": "6:00 Uhr (180°) und 12:00 Uhr (0°) haben keine andere Stunde mit demselben Winkel",
+     "antwort": "4:00 Uhr",
+     "beschreibung": "um 4:00 Uhr sind es 120°, weniger als die 150° um 5:00 Uhr",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Er ist bei jeder vollen Stunde kleiner als 180°, denn der größere Winkel wird nicht mitgezählt.",
-     "beschreibung": "6:00 Uhr ist ein Gegenbeispiel: Dort beträgt der kleinere Winkel genau 180°",
+     "antwort": "10:00 Uhr",
+     "beschreibung": "um 10:00 Uhr den großen Winkel 300° als kleineren Winkel genommen: der kleinere Winkel ist 60°",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "immer_nie|Winkel zu den vollen Stunden"
-  },
-  {
-   "kennung": "VT3-111",
-   "thema": "geometrie.winkel",
-   "lernkarte": "uhr",
-   "pool": "sicherung",
-   "typ": "darstellung",
-   "form": null,
-   "stufe": 2,
-   "zaehlt": "ja",
-   "lehrplan": "M5 2",
-   "abgrenzung": "Die Übungen berechnen den Winkel zu einer gegebenen Uhrzeit oder die Drehung eines Zeigers. Diese Aufgabe: Darstellung wechseln.",
-   "aufgabe": {
-    "l": "uhr",
-    "t": "uhr",
-    "p": "sicherung",
-    "s": 2,
-    "y": "auswahl",
-    "f": {
-     "text": "Bei welcher der folgenden Uhrzeiten ist der kleinere Winkel zwischen den Zeigern am kleinsten?"
-    },
-    "w": "1:05 Uhr: Minutenzeiger bei 5 · 6° = 30°, Stundenzeiger bei 30° + 5 · 0,5° = 32,5°, Winkel 2,5°. Die anderen: 90°, 180°, 82,5°.",
-    "a": [
-     "3:00 Uhr",
-     "6:00 Uhr",
-     "1:05 Uhr",
-     "12:15 Uhr"
-    ],
-    "o": {
-     "index": 2
-    }
-   },
-   "regel": "id.geometrie.winkel",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "3:00 Uhr",
-     "beschreibung": "um 3:00 Uhr sind es 90°, nicht weniger als bei 1:05 Uhr",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 1,
-     "antwort": "6:00 Uhr",
-     "beschreibung": "um 6:00 Uhr sind es 180°, der größte mögliche Winkel",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 3,
-     "antwort": "12:15 Uhr",
-     "beschreibung": "den Stundenzeiger um 12:15 Uhr nicht weitergewandert gerechnet: Er steht schon bei 7,5°, also beträgt der Winkel 82,5° und nicht 90°",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    }
-   ],
-   "idee": "groessenvergleich|kleinster Zeigerwinkel"
+   "idee": "groessenvergleich|volle Stunden, an welcher ist der kleinere Winkel am größten"
   },
   {
    "kennung": "VT3-112",
@@ -797,41 +855,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein rechter Winkel wird in drei Teilwinkel geteilt. Der zweite Teilwinkel ist doppelt so groß wie der erste, der dritte dreimal so groß wie der erste. Wie groß ist der dritte Teilwinkel?"
+     "text": "Von der Ecke A eines Rechtecks ABCD gehen zwei Linien ins Innere und teilen den rechten Winkel in drei Teile. Der zweite Teil ist 10° größer als der erste, der dritte 10° größer als der zweite. Wie groß ist der dritte Teil?"
     },
-    "w": "Der erste Teilwinkel sei ein Stück, dann ist der zweite 2 Stücke und der dritte 3 Stücke groß. Zusammen sind es 1 + 2 + 3 = 6 Stücke, und sie ergeben 90°. Ein Stück ist 90° : 6 = 15°, der dritte Teilwinkel 3 · 15° = 45°.",
+    "w": "Die drei Teile ergeben 90°. Der zweite Teil ist 10° größer als der erste, der dritte 10° + 10° = 20° größer als der erste. Zieht man diese Unterschiede ab (10° + 20° = 30°), bleiben drei gleich große Teile: (90° − 30°) : 3 = 20°. Der erste Teil ist 20°, der zweite 30°, der dritte 40°. Probe: 20° + 30° + 40° = 90°.",
     "o": {
-     "wert": 45,
+     "wert": 40,
      "einheit": "°"
     }
    },
    "ersetzt_test": true,
    "regel": "id.geometrie.winkel",
-   "loesung_rechnung": "90 : 6 · 3",
+   "loesung_rechnung": "(90 − 10 − 20) : 3 + 20",
    "fehlbilder": [
     {
      "antwort": 30,
      "rechnung": "90 : 3",
-     "beschreibung": "in drei gleich große Teile geteilt",
+     "beschreibung": "alle drei Teile gleich groß gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 15,
-     "rechnung": "90 : 6",
-     "beschreibung": "den ersten Teilwinkel angegeben",
+     "antwort": 20,
+     "rechnung": "(90 − 10 − 20) : 3",
+     "beschreibung": "den ersten Teil als Antwort angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 75,
-     "rechnung": "90 − 90 : 6",
-     "beschreibung": "vom rechten Winkel nur den ersten Teilwinkel abgezogen",
+     "antwort": 50,
+     "rechnung": "(90 − 10) : 2 + 10",
+     "beschreibung": "nur zwei Teile angesetzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zusammenhang|rechter Winkel in drei Teile im Verhältnis 1 : 2 : 3"
+   "idee": "was_waere_wenn|rechter Winkel in drei Teile, jeder 10° größer als der vorige"
   },
   {
    "kennung": "VT3-114",
@@ -851,7 +909,32 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein rechter Winkel wird von einem Strahl in zwei Teile geteilt, ein Teil ist dreimal so groß wie der andere. Tom rechnet.\nZeile 1: Der kleine Teil ist ein Stück, der große Teil sind drei gleich große Stücke.\nZeile 2: Zusammen sind es 3 Stücke.\nZeile 3: Ein Stück ist 90° : 3 = 30°.\nZeile 4: Der große Teil ist 3 · 30° = 90°.\nWo steckt der erste Fehler?"
+     "text": "Ein rechter Winkel wird von einem Strahl in zwei Teile geteilt, ein Teil ist dreimal so groß wie der andere. Tom rechnet. Die Schritte stehen in der Tabelle. Wo steckt der erste Fehler?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Kleiner Teil: 1 Stück, großer Teil: 3 Stücke."
+       ],
+       [
+        "2",
+        "Zusammen sind es 3 Stücke."
+       ],
+       [
+        "3",
+        "Ein Stück ist 90° : 3 = 30°."
+       ],
+       [
+        "4",
+        "Der große Teil ist 3 · 30° = 90°."
+       ]
+      ]
+     }
     },
     "w": "Der kleine Teil ist 1 Stück, der große 3 Stücke: zusammen 4 Stücke (Zeile 2). Ein Stück ist 22,5°, der kleine Teil 22,5° und der große 67,5°. Zeile 4 zeigt zwar den Widerspruch, entsteht aber erst durch den Fehler in Zeile 2.",
     "a": [
@@ -965,12 +1048,12 @@
     "w": "Ein rechter Winkel hat 90°, ein Drittel davon sind 30°. Ein gestreckter Winkel hat 180°, ein Viertel davon sind 45°. Also ist β größer als α, obwohl ein Drittel mehr ist als ein Viertel.",
     "a": [
      "α ist größer als β, denn ein Drittel ist größer als ein Viertel.",
-     "β ist größer als α, denn 180° : 4 ergibt 45°, mehr als 90° : 3 mit 30°.",
      "α und β sind gleich groß, denn 90° : 3 und 180° : 4 ergeben beide 45°.",
+     "β ist größer als α, denn 180° : 4 ergibt 45°, mehr als 90° : 3 mit 30°.",
      "Man kann α und β nicht vergleichen, denn sie gehören zu verschiedenen Winkelarten."
     ],
     "o": {
-     "index": 1
+     "index": 2
     }
    },
    "regel": "id.geometrie.winkel",
@@ -983,7 +1066,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "α und β sind gleich groß, denn 90° : 3 und 180° : 4 ergeben beide 45°.",
      "beschreibung": "90° : 3 falsch berechnet (richtig sind 30°)",
      "fehlbild": null,
@@ -997,6 +1080,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Bruchteile, nahe an 115); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "groessenvergleich|Bruchteile verschiedener Winkel"
   },
   {
@@ -1021,19 +1106,19 @@
     },
     "w": "Die drei Winkel liegen nebeneinander und füllen den gestreckten Winkel aus: α + 90° + β = 180°, also α + β = 90°. Die einzelnen Winkel können verschieden sein, zum Beispiel 30° und 60°.",
     "a": [
-     "α und β ergeben zusammen 90°, denn alle drei Winkel ergeben zusammen 180°.",
      "α und β sind gleich groß, denn sie liegen links und rechts vom rechten Winkel.",
+     "α und β ergeben zusammen 90°, denn alle drei Winkel ergeben zusammen 180°.",
      "α und β ergeben zusammen 180°, denn sie liegen an derselben Geraden.",
      "α ist größer als β, denn α wird zuerst genannt."
     ],
     "o": {
-     "index": 0
+     "index": 1
     }
    },
    "regel": "id.geometrie.winkel",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "α und β sind gleich groß, denn sie liegen links und rechts vom rechten Winkel.",
      "beschreibung": "α und β für gleich groß gehalten: Bei α = 30° ist β = 60°",
      "fehlbild": null,
@@ -1054,6 +1139,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (gestreckter Winkel, nahe an 118); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "begruenden|gestreckter Winkel in α, 90° und β geteilt"
   },
   {
@@ -1074,17 +1161,17 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein rechter Winkel wird in drei Teilwinkel geteilt, die nebeneinander liegen (jeder Teilwinkel ist größer als 0°). Welche Aussage gilt für jede solche Teilung?"
+     "text": "Was wäre, wenn alle drei Teilwinkel größer als 30° wären? Ein rechter Winkel wird in drei Teilwinkel geteilt, die nebeneinander liegen (jeder ist größer als 0°). Welche Aussage gilt für jede solche Teilung?"
     },
     "w": "Wären alle drei Teilwinkel größer als 30°, so wäre ihre Summe größer als 90°. Das geht nicht bei einem rechten Winkel. Also ist mindestens ein Teilwinkel höchstens 30° groß. Die anderen Aussagen scheitern an Gegenbeispielen.",
     "a": [
      "Jeder Teilwinkel ist mindestens 20° groß.",
-     "Mindestens ein Teilwinkel ist höchstens 30° groß.",
      "Mindestens ein Teilwinkel ist größer als 30°.",
+     "Mindestens ein Teilwinkel ist höchstens 30° groß.",
      "Keine zwei der Teilwinkel sind gleich groß."
     ],
     "o": {
-     "index": 1
+     "index": 2
     }
    },
    "regel": "id.geometrie.winkel",
@@ -1097,7 +1184,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Mindestens ein Teilwinkel ist größer als 30°.",
      "beschreibung": "30°, 30° und 30° ist ein Gegenbeispiel: Kein Teilwinkel ist größer als 30°",
      "fehlbild": null,
@@ -1384,6 +1471,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Winkelarten zuordnen, schwächer als 121/122); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "pruefen|Winkelarten zuordnen: wie viele stumpfe Winkel"
   },
   {
@@ -1475,14 +1564,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Winkel α hat die Größe 40° und Schenkel von 5 cm Länge, Winkel β hat die Größe 60° und Schenkel von 3 cm Länge. Welche Aussage stimmt?"
+     "text": "Winkel α hat die Größe 40°, seine gezeichneten Schenkelstücke sind 5 cm lang. Winkel β hat die Größe 60°, seine gezeichneten Schenkelstücke sind 3 cm lang. Welche Aussage stimmt?"
     },
-    "w": "Die Größe eines Winkels hängt von der Öffnung zwischen den Schenkeln ab. Die Schenkel kann man beliebig verlängern, ohne den Winkel zu ändern. 60° ist größer als 40°.",
+    "w": "Die Größe eines Winkels hängt von der Öffnung zwischen den Schenkeln ab. Die Schenkel sind Strahlen ohne Ende; wie lang das gezeichnete Stück ist, ändert den Winkel nicht. 60° ist größer als 40°.",
     "a": [
      "β ist größer als α, denn die Größe eines Winkels hängt nur von der Öffnung ab.",
-     "α ist größer als β, denn die Schenkel von α sind mit 5 cm länger als die von β mit 3 cm.",
-     "α und β sind gleich groß, denn nur die Länge der Schenkel ist verschieden.",
-     "Man kann α und β nicht vergleichen, weil die Schenkel verschieden lang sind."
+     "α ist größer als β, denn die gezeichneten Schenkelstücke von α sind mit 5 cm länger als die von β mit 3 cm.",
+     "α und β sind gleich groß, denn nur die Länge der gezeichneten Schenkelstücke ist verschieden.",
+     "Man kann α und β nicht vergleichen, weil die gezeichneten Schenkelstücke verschieden lang sind."
     ],
     "o": {
      "index": 0
@@ -1492,21 +1581,21 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "α ist größer als β, denn die Schenkel von α sind mit 5 cm länger als die von β mit 3 cm.",
+     "antwort": "α ist größer als β, denn die gezeichneten Schenkelstücke von α sind mit 5 cm länger als die von β mit 3 cm.",
      "beschreibung": "Schenkellänge mit Winkelgröße verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "α und β sind gleich groß, denn nur die Länge der Schenkel ist verschieden.",
+     "antwort": "α und β sind gleich groß, denn nur die Länge der gezeichneten Schenkelstücke ist verschieden.",
      "beschreibung": "die Winkelgrößen 40° und 60° übersehen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Man kann α und β nicht vergleichen, weil die Schenkel verschieden lang sind.",
+     "antwort": "Man kann α und β nicht vergleichen, weil die gezeichneten Schenkelstücke verschieden lang sind.",
      "beschreibung": "nicht beachtet, dass die Winkelgröße angegeben ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1583,6 +1672,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Summe und Unterschied, nahe an 119); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "umkehr|zwei Winkel, Summe und Unterschied"
   }
  ]

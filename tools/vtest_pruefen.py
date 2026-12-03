@@ -157,9 +157,10 @@ def kontext(runde=None, auswahl_datei=None, ordner=None, plan_datei=None, themen
     rbl = lesen(WURZEL / 'inhalte/plan/regelbezug-lernkarten.json')['themen']
     bestand = defaultdict(list)     # (schluessel, lz) -> [(Quelle, Aufgabe)] (alle Vorräte aus inhalte/themen, Übungen aus den Runden)
     alt_test = {}                   # (schluessel, lz) -> alte Test-Aufgabe (inhalte/themen)
+    haupt = {e['schluessel'] for e in aw['einheiten'] if not e.get('ergaenzung')}
     for e in aw['einheiten']:
-        if e.get('ergaenzung'): continue    # Ergänzungsrunde (z. B. 3b): dieselbe Einheit steht schon als Haupteintrag in der Liste
-        s = e['schluessel']
+        if e.get('ergaenzung') and e['schluessel'] in haupt: continue    # Ergänzungsrunde (z. B. 3b): dieselbe Einheit steht schon als Haupteintrag in der Liste
+        s = e['schluessel']      # Ergänzungs-Einheit ohne Haupteintrag (Runde 4): Bestand und alte Test-Aufgaben werden trotzdem geladen (V15, V16)
         tf = themen_dir / f'{basis(s)}.json'
         if not tf.exists(): continue
         for i, a in enumerate(lesen(tf)['aufgaben']):
@@ -217,8 +218,18 @@ def auswahl_pruefen(k):
 
 
 # ---------- eine Aufgabe ----------
+def zeilen_text(fz):
+    """Text der Aufgabe samt Zeilen aus einer Tabelle in f.grafik (Kopf „Zeile“, erste Spalte = Zeilennummer, wie im Bestand)."""
+    t = fz.get('text', '')
+    g = fz.get('grafik')
+    if isinstance(g, dict) and g.get('typ') == 'tabelle':
+        for r in g.get('zeilen') or []:
+            if len(r) >= 2: t += '\nZeile ' + str(r[0]).replace('Zeile', '').strip() + ': ' + ' '.join(str(c) for c in r[1:])
+    return t
+
+
 def zeilen_im_text(a):
-    return [int(i) for i, _ in VP.ZEILE.findall((a.get('f') or {}).get('text', ''))]
+    return [int(i) for i, _ in VP.ZEILE.findall(zeilen_text(a.get('f') or {}))]
 
 
 def aufgabe_pruefen(x, s, l, k, alt):
@@ -289,7 +300,7 @@ def aufgabe_pruefen(x, s, l, k, alt):
             err = (o.get('werte') or [None])[0] if y == 'luecken' else None
             if err is None and y == 'auswahl' and isinstance(opts, list) and isinstance(o.get('index'), int) and 0 <= o['index'] < len(opts):
                 m = re.search(r'Zeile (\d+)', str(opts[o['index']])); err = int(m.group(1)) if m else None
-            for i, t in VP.ZEILE.findall(fz.get('text', '')):
+            for i, t in VP.ZEILE.findall(zeilen_text(fz)):
                 for kette, ok in VP.gleichungsketten(t):
                     if err is not None and int(i) < err and not ok: h.append(f'{kn}: Zeile {i} vor der Fehlerzeile {err} rechnet falsch: {kette}')
     # V10 Lösung nachrechenbar

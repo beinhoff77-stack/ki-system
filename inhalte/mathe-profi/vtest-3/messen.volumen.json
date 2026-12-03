@@ -14,12 +14,12 @@
    "thema": "messen.volumen",
    "lernkarte": "quader",
    "pool": "test",
-   "typ": "parameter",
-   "form": null,
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 2",
-   "abgrenzung": "Die Übungen berechnen das Volumen aus gegebenen Kanten. Diese Aufgabe: Was-wäre-wenn.",
+   "abgrenzung": "Die Übungen berechnen das Volumen aus gegebenen Kanten. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "quader",
     "t": "quader",
@@ -27,40 +27,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Bei einem Quader wird die Länge verdoppelt, die Breite verdreifacht und die Höhe halbiert. Das Volumen wird dadurch wie viel Mal so groß?"
+     "text": "Ein Quader ist 9 dm lang, 30 cm breit und 10 cm hoch. Ein Würfel hat dasselbe Volumen. Wie lang ist die Kante des Würfels in cm?"
     },
-    "w": "Jede Kante ändert das Volumen mit ihrem Faktor: 2 · 3 · 0,5 = 3. Das Volumen wird 3-mal so groß.",
+    "w": "Erst alle Kanten in dm: 9 dm, 3 dm, 1 dm. Volumen 9 · 3 · 1 = 27 dm³. Beim Würfel gilt V = a · a · a, und 3 · 3 · 3 = 27, also a = 3 dm = 30 cm. Probe: 30 · 30 · 30 = 27 000 cm³ = 90 · 30 · 10.",
     "o": {
-     "wert": 3
+     "wert": 30,
+     "einheit": "cm"
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "2 · 3 · 0,5",
+   "loesung_rechnung": "3 · 10",
    "fehlbilder": [
     {
-     "antwort": 5.5,
-     "rechnung": "2 + 3 + 0,5",
-     "beschreibung": "die Faktoren addiert statt multipliziert",
+     "antwort": 3,
+     "rechnung": "9 · 3 · 1 : 9",
+     "beschreibung": "die Kante in dm statt in cm angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 6,
-     "rechnung": "2 · 3",
-     "beschreibung": "die Halbierung der Höhe vergessen",
+     "antwort": 90,
+     "rechnung": "9 · 10",
+     "beschreibung": "die Länge des Quaders (9 dm) als Würfelkante genommen und in cm umgerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 12,
-     "rechnung": "2 · 3 · 2",
-     "beschreibung": "die Höhe verdoppelt statt halbiert",
+     "antwort": 2700,
+     "rechnung": "9 · 30 · 10",
+     "beschreibung": "die Maße ohne Umrechnen malgenommen und das Volumen als Kante angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|Kanten verdoppelt, verdreifacht, halbiert: Faktor für das Volumen"
+   "idee": "umkehr|Quader mit gemischten Einheiten, Würfel mit gleichem Volumen, Kante gesucht"
   },
   {
    "kennung": "VT3-002",
@@ -164,6 +165,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (ähnlich wie VT3-002 (Würfel in einem Quader zählen)); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "transfer|Quader wird höher: zusätzliche Einheitswürfel"
   },
   {
@@ -184,9 +187,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Tom berechnet das Volumen eines Quaders, der 8 cm lang, 3 cm breit und 5 cm hoch ist.\nZeile 1: Die Grundfläche ist 8 · 3 = 24 cm².\nZeile 2: Die Höhe ist 5 cm.\nZeile 3: Das Volumen ist 24 + 5 = 29 cm³.\nZeile 4: Es passen also 29 Würfel mit 1 cm Kante hinein. In welcher Zeile steckt der erste Fehler, und wie groß ist das Volumen richtig?",
+     "text": "Tom berechnet das Volumen eines Quaders, der 8 cm lang, 3 cm breit und 5 cm hoch ist. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist das Volumen richtig?",
      "schablone": "Fehler in Zeile □, Volumen richtig: □ cm³",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Grundfläche ist 8 · 3 = 24 cm²."
+       ],
+       [
+        "2",
+        "Die Höhe ist 5 cm."
+       ],
+       [
+        "3",
+        "Das Volumen ist 24 + 5 = 29 cm³."
+       ],
+       [
+        "4",
+        "Es passen also 29 Würfel mit 1 cm Kante hinein."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Grundfläche und Höhe werden multipliziert, nicht addiert. V = 24 · 5 = 120 cm³.",
     "o": {
@@ -329,6 +357,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Schichten und Reihen zählen, nahe an VT3-002/003); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "transfer|Würfel mit 8 cm³ in Schichten und Reihen"
   },
   {
@@ -406,40 +436,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein würfelförmiger Behälter fasst genau einen Liter und ist 10 cm hoch. Wie viele solche Behälter braucht man, um einen würfelförmigen Behälter mit 1,5 m Kantenlänge vollständig zu füllen?"
+     "text": "Ein Becken ist innen 60 cm lang, 50 cm breit und 40 cm hoch und zur Hälfte mit Wasser gefüllt. Wie viele Gläser mit je 250 ml kann man damit füllen?"
     },
-    "w": "Der Behälter mit 1,5 m = 150 cm Kante ist 150 : 10 = 15-mal so lang wie ein Ein-Liter-Würfel. In jeder der drei Richtungen passen 15, insgesamt 15 · 15 · 15 = 3 375 Würfel. Kontrolle: 1,5 · 1,5 · 1,5 = 3,375 m³ = 3 375 Liter.",
+    "w": "Das Becken hat 60 · 50 · 40 = 120 000 cm³. Die Hälfte sind 60 000 cm³, und 1 cm³ ist 1 ml, also 60 000 ml. 60 000 : 250 = 240 Gläser. Kontrolle: 60 000 cm³ = 60 dm³ = 60 l, und 4 Gläser sind 1 l: 4 · 60 = 240.",
     "o": {
-     "wert": 3375
+     "wert": 240
     }
    },
    "ersetzt_test": true,
    "regel": "id.verhaeltnisse.groesse",
-   "loesung_rechnung": "(150 : 10) · (150 : 10) · (150 : 10)",
+   "loesung_rechnung": "60 · 50 · 40 : 2 : 250",
    "fehlbilder": [
     {
-     "antwort": 15,
-     "rechnung": "150 : 10",
-     "beschreibung": "nur eine Kante verglichen: 15 Behälter in einer Reihe",
+     "antwort": 480,
+     "rechnung": "60 · 50 · 40 : 250",
+     "beschreibung": "das ganze Becken gerechnet, die Hälfte vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 225,
-     "rechnung": "(150 : 10) · (150 : 10)",
-     "beschreibung": "nur eine Schicht gezählt, die Höhe vergessen",
+     "antwort": 0.24,
+     "rechnung": "60 : 250",
+     "beschreibung": "die Liter durch die Milliliter geteilt, ohne umzurechnen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 1500,
-     "rechnung": "1,5 · 1000",
-     "beschreibung": "1 m³ als 1 000 Liter gerechnet und mit der Kante 1,5 malgenommen statt mit 1,5³",
+     "antwort": 2400,
+     "rechnung": "60 · 50 · 40 : 2 : 25",
+     "beschreibung": "250 ml als 25 ml gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "bruecke|Würfelbehälter, Liter und Anzahl über Kantenverhältnis"
+   "idee": "bruecke|Becken zur Hälfte gefüllt, Gläser in ml (cm³ gleich ml)"
   },
   {
    "kennung": "VT3-009",
@@ -516,9 +546,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Jana will wissen, wie viele Liter hineinpassen.\nZeile 1: Das Volumen ist 60 000 cm³, denn 50 · 30 · 40 = 60 000.\nZeile 2: Ein Liter sind 100 cm³.\nZeile 3: Es passen 60 000 : 100 = 600 Liter hinein.\nZeile 4: Das Aquarium fasst also 600 l. In welcher Zeile steckt der erste Fehler, und wie viele Liter passen wirklich hinein?",
+     "text": "Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Jana will wissen, wie viele Liter hineinpassen. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viele Liter passen wirklich hinein?",
      "schablone": "Fehler in Zeile □, richtig: □ l",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Das Volumen ist 60 000 cm³, denn 50 · 30 · 40 = 60 000."
+       ],
+       [
+        "2",
+        "Ein Liter sind 100 cm³."
+       ],
+       [
+        "3",
+        "Es passen 60 000 : 100 = 600 Liter hinein."
+       ],
+       [
+        "4",
+        "Das Aquarium fasst also 600 l."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: 1 Liter = 1 dm³ = 1 000 cm³. Also 60 000 : 1 000 = 60 Liter.",
     "o": {
@@ -608,6 +663,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Prüfaufgabe mit drei gleichen Hälften, schwächer als 009/010); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "pruefen|welcher Quader fasst nicht genau 2 Liter"
   },
   {
@@ -665,6 +722,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Behälter vergleichen, ähnlich wie 007); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "groessenvergleich|zwei Behälter, Fassungsvermögen vergleichen"
   },
   {
@@ -795,41 +854,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Aquarium hat innen eine Grundfläche von 8 dm mal 5 dm und enthält 48 Liter Wasser. Wie viele Liter müssen noch hinein, damit das Wasser 4 dm hoch steht?"
+     "text": "Ein Aquarium hat innen eine Grundfläche von 8 dm mal 5 dm. Das Wasser steht 3 dm hoch. Dann werden noch 80 Liter hineingegossen. Wie hoch steht das Wasser danach in dm?"
     },
-    "w": "Bei 4 dm Höhe passen 8 · 5 · 4 = 160 dm³ = 160 Liter hinein. Schon drin sind 48 Liter. Es fehlen 160 − 48 = 112 Liter.",
+    "w": "Grundfläche 8 · 5 = 40 dm². Schon drin: 40 · 3 = 120 dm³ = 120 l. Danach 120 + 80 = 200 l = 200 dm³. Rückwärts: Höhe = 200 : 40 = 5 dm. Kürzer: 80 l machen 80 : 40 = 2 dm mehr, also 3 + 2 = 5 dm.",
     "o": {
-     "wert": 112,
-     "einheit": "l"
+     "wert": 5,
+     "einheit": "dm"
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "8 · 5 · 4 − 48",
+   "loesung_rechnung": "(8 · 5 · 3 + 80) : (8 · 5)",
    "fehlbilder": [
     {
-     "antwort": 160,
-     "rechnung": "8 · 5 · 4",
-     "beschreibung": "das schon vorhandene Wasser nicht abgezogen",
+     "antwort": 2,
+     "rechnung": "80 : (8 · 5)",
+     "beschreibung": "nur die Höhe der neuen 80 Liter berechnet, die alte Höhe 3 dm vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 208,
-     "rechnung": "8 · 5 · 4 + 48",
-     "beschreibung": "das vorhandene Wasser addiert statt abgezogen",
+     "antwort": 13,
+     "rechnung": "3 + 80 : 8",
+     "beschreibung": "durch eine Kante statt durch die ganze Grundfläche geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 2.8,
-     "rechnung": "4 − 48 : 40",
-     "beschreibung": "die fehlende Höhe in dm statt der fehlenden Liter angegeben",
+     "antwort": 200,
+     "rechnung": "8 · 5 · 3 + 80",
+     "beschreibung": "das Gesamtvolumen in Litern als Höhe angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Wasser nachfüllen bis 4 dm Höhe"
+   "idee": "umkehr|Wasser steht schon, Zugießen, neue Füllhöhe gesucht"
   },
   {
    "kennung": "VT3-016",
@@ -849,11 +908,36 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Quader hat das Volumen 308 cm³, ist 7 cm lang und 4 cm breit. Lena will die Höhe berechnen.\nZeile 1: Gesucht ist h mit 7 · 4 · h = 308.\nZeile 2: Das heißt 28 · h = 308.\nZeile 3: h = 308 · 28 = 8 624.\nZeile 4: Die Höhe beträgt 8 624 cm. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Quader richtig (in cm)?",
+     "text": "Ein Quader hat das Volumen 308 cm³, ist 7 cm lang und 4 cm breit. Lena will die Höhe berechnen. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Quader richtig (in cm)?",
      "schablone": "Fehler in Zeile □, Höhe richtig: □ cm",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Gesucht ist h mit 7 · 4 · h = 308."
+       ],
+       [
+        "2",
+        "Das heißt 28 · h = 308."
+       ],
+       [
+        "3",
+        "h = 308 · 28 = 8 624."
+       ],
+       [
+        "4",
+        "Die Höhe beträgt 8 624 cm."
+       ]
+      ]
+     }
     },
-    "w": "Zeile 3 ist falsch: Aus 28 · h = 308 folgt h = 308 : 28 = 11. Die Höhe ist 11 cm.",
+    "w": "Zeile 3 ist falsch: Aus 28 · h = 308 folgt h = 308 : 28 = 11. Die Höhe ist 11 cm. Denkhilfe: Schreibe zuerst die Vorwärts-Rechnung auf (Grundfläche mal Höhe gibt das Volumen) und kehre sie um: Teilen macht das Malnehmen rückgängig. Probe: 28 · 11 = 308.",
     "o": {
      "werte": [
       3,
@@ -906,7 +990,7 @@
     "f": {
      "text": "Ein Quader hat das Volumen 1 200 cm³, ist 20 cm lang und 5 cm breit. Welche Rechnung liefert seine Höhe in cm?"
     },
-    "w": "V = Länge · Breite · Höhe, also Höhe = V : (Länge · Breite) = 1 200 : 100 = 12 cm. Die Klammer ist nötig.",
+    "w": "V = Länge · Breite · Höhe, also Höhe = V : (Länge · Breite) = 1 200 : 100 = 12 cm. Die Klammer ist nötig, denn durch beide Kanten zusammen wird geteilt. Denkhilfe: Frage dich, welche Rechnung das Volumen erzeugt hat, und kehre sie um. Probe: 20 · 5 · 12 = 1 200.",
     "a": [
      "1 200 : 20 · 5",
      "1 200 − 20 · 5",
@@ -963,7 +1047,7 @@
     "f": {
      "text": "Zwei Quader haben dasselbe Volumen von 120 cm³. Quader A hat eine Grundfläche von 24 cm², Quader B eine Grundfläche von 40 cm². Welche Aussage stimmt?"
     },
-    "w": "Höhe = Volumen : Grundfläche. A: 120 : 24 = 5 cm, B: 120 : 40 = 3 cm. A ist höher.",
+    "w": "Höhe = Volumen : Grundfläche. A: 120 : 24 = 5 cm, B: 120 : 40 = 3 cm. A ist höher. Denkhilfe: Bei gleichem Volumen braucht die größere Grundfläche weniger Höhe. Probe: 24 · 5 = 40 · 3 = 120.",
     "a": [
      "Quader B ist höher als Quader A, denn seine Grundfläche ist größer.",
      "Quader A ist höher als B, denn 120 : 24 ergibt 5 cm, mehr als 120 : 40 mit 3 cm.",
@@ -998,6 +1082,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Grundflächen vergleichen, nahe an 019); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "groessenvergleich|gleiches Volumen, Grundflächen vergleichen ohne Rechnen"
   },
   {
@@ -1171,6 +1257,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Würfelquader mit gesuchter Höhe, nahe an 025); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "transfer|Quader aus Würfeln, Kantenlänge gesucht"
   },
   {
@@ -1281,6 +1369,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Höhenzuwachs, nahe an 025/028); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "begruenden|Höhe plus 2 cm, Volumenzuwachs unabhängig von der Höhe"
   },
   {
@@ -1301,9 +1391,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Lena berechnet die Luft in einem Zimmer.\nZeile 1: Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch.\nZeile 2: Das Volumen ist 4 · 3 · 250 = 3 000 m³.\nZeile 3: Das sind 3 000 000 Liter Luft.\nZeile 4: Das ist sehr viel für ein Zimmer. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig? (1 m = 100 cm)",
+     "text": "Lena berechnet die Luft in einem Zimmer. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viele m³ hat das Zimmer richtig? (1 m = 100 cm)",
      "schablone": "Fehler in Zeile □, richtig: □ m³",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Das Zimmer ist 4 m lang, 3 m breit und 250 cm hoch."
+       ],
+       [
+        "2",
+        "Das Volumen ist 4 · 3 · 250 = 3 000 m³."
+       ],
+       [
+        "3",
+        "Das sind 3 000 000 Liter Luft."
+       ],
+       [
+        "4",
+        "Das ist sehr viel für ein Zimmer."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Die Höhe 250 cm muss in Meter umgerechnet werden (2,5 m). V = 4 · 3 · 2,5 = 30 m³.",
     "o": {
@@ -1466,7 +1581,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein quaderförmiges Becken, das überall gleich breit ist, wird mit gleichmäßigem Zufluss gefüllt, das Wasser steigt in jeder Stunde gleich viel. Nach 2 Stunden steht das Wasser 30 cm hoch. Wann steht es 90 cm hoch?"
+     "text": "Ein leeres quaderförmiges Becken wird mit gleichmäßigem Zufluss gefüllt: Das Wasser steigt in jeder Stunde gleich viel. Nach 2 Stunden steht es 30 cm hoch. Wann steht es 90 cm hoch?"
     },
     "w": "Bei gleichmäßigem Zufluss und gleicher Grundfläche steigt das Wasser gleichmäßig: 30 cm in 2 Stunden, also 15 cm je Stunde. 90 cm sind 3 mal 30 cm, das dauert 3 mal 2 Stunden, also 6 Stunden. Länge und Breite werden dafür nicht gebraucht.",
     "a": [
@@ -1560,6 +1675,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Länge und Breite ändern, nahe an 001/019); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "was_waere_wenn|Länge verdoppelt, Breite halbiert"
   }
  ]

@@ -50,7 +50,7 @@ B.zahl("berechnen", "sicherung", 2, "rueckwaerts", None,
 
 # ---------------- vertauschen ----------------
 B.zahl("vertauschen", "test", 3, "transfer", None,
-       "a² heißt a · a. „2 hoch a“ heißt: 2 wird a-mal mit sich selbst malgenommen. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?",
+       "a² heißt a · a. „2 hoch a“ ist das Produkt aus a Faktoren 2. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?",
        4, "4",
        [(3, "3", "9 und 8 für gleich gehalten, weil sie fast gleich sind"),
         (5, "5", "25 und 32 für gleich gehalten, weil sie fast gleich sind"),
@@ -58,7 +58,7 @@ B.zahl("vertauschen", "test", 3, "transfer", None,
        "Man rechnet beide Werte aus. a = 3: 9 und 8. a = 4: 16 und 16. a = 5: 25 und 32. a = 6: 36 und 64. Nur bei a = 4 sind die Werte gleich.")["idee"] = "sonderfall|ein Wert, bei dem Basis und Exponent gleich wirken"
 B.luecken("vertauschen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind vergleicht 3⁴ und 4³.\n" +
-          "Zeile 1: 3⁴ = 3 · 3 · 3 · 3 = 81.\nZeile 2: 4³ = 4 · 4 · 4 = 64.\nZeile 3: 81 und 64 sind verschiedene Zahlen.\nZeile 4: Trotzdem sind 3⁴ und 4³ gleich, denn es kommen nur die Zahlen 3 und 4 vor.\n" + ZF + "um wie viel ist 3⁴ größer als 4³?",
+          "Zeile 1: 3⁴ = 3 · 3 · 3 · 3 = 81.\nZeile 2: 4³ = 4 · 4 · 4 = 64.\nZeile 3: 81 und 64 sind verschiedene Zahlen.\nZeile 4: Trotzdem sind 3⁴ und 4³ gleich, es kommen ja 3 und 4 vor.\n" + ZF + "um wie viel ist 3⁴ größer als 4³?",
           "Fehler in Zeile □, 3⁴ ist größer um □", [4, 17], ["4", "81 − 64"],
           [(1, 3, "3", "Zeile 3 gewählt, obwohl dort nur etwas Richtiges über die Werte steht"),
            (2, 0, "81 − 81", "beide Potenzen für gleich gehalten"),
@@ -100,12 +100,12 @@ B.auswahl("vertauschen", "sicherung", 2, "darstellung", None,
 
 # ---------------- negativ ----------------
 B.zahl("negativ", "test", 3, "transfer", None,
-       "Wie groß ist (−1)⁹⁹ + (−1)¹⁰⁰ + (−1)¹⁰¹?",
-       -1, "(0 − 1) + 1 + (0 − 1)",
-       [(1, "1 + (0 − 1) + 1", "gerader Exponent als minus und ungerader als plus gelesen"),
-        (-3, "(0 − 1) + (0 − 1) + (0 − 1)", "jede Potenz mit negativer Basis als −1 gerechnet"),
-        (3, "1 + 1 + 1", "jede Potenz als +1 gerechnet")],
-       "Bei negativer Basis entscheidet der Exponent: gerade gibt plus, ungerade gibt minus. (−1)⁹⁹ = −1, (−1)¹⁰⁰ = 1, (−1)¹⁰¹ = −1. Summe: −1 + 1 − 1 = −1.")["idee"] = "paritaet|Vorzeichen großer Exponenten nur aus gerade/ungerade"
+       "Für eine natürliche Zahl n gilt (−1)ⁿ = −1. Wie groß ist (−1)ⁿ⁺¹ + (−1)ⁿ⁺² + (−1)²ⁿ?",
+       1, "1 + (0 − 1) + 1",
+       [(3, "1 + 1 + 1", "alle drei Exponenten für gerade gehalten"),
+        (-3, "(0 − 1) + (0 − 1) + (0 − 1)", "alle drei Exponenten für ungerade gehalten, weil n ungerade ist"),
+        (-1, "1 + (0 − 1) + (0 − 1)", "den Exponenten 2n für ungerade gehalten, obwohl er immer gerade ist")],
+       "Aus (−1)ⁿ = −1 folgt: n ist ungerade, denn bei geradem Exponenten käme +1 heraus. Dann ist n + 1 gerade, n + 2 ungerade und 2n gerade. Also (−1)ⁿ⁺¹ = 1, (−1)ⁿ⁺² = −1 und (−1)²ⁿ = 1. Summe: 1 − 1 + 1 = 1. Probe mit n = 3: (−1)⁴ + (−1)⁵ + (−1)⁶ = 1 − 1 + 1 = 1.")["idee"] = "bedingung|aus der Bedingung folgt: n ungerade, dann die Gerade/Ungerade-Regel auf neue Exponenten"
 B.luecken("negativ", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind rechnet mit der Zahl 5.\n" +
           "Zeile 1: (−5)² = (−5) · (−5) = 25.\nZeile 2: −5² = (−5) · (−5) = 25.\nZeile 3: Also sind −5² und (−5)² gleich.\nZeile 4: Beide haben den Wert 25.\n" + ZF + "wie groß ist −5² richtig?",

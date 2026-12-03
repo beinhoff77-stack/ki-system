@@ -333,6 +333,18 @@ X[15] = 8 * 5 * 4 - 48
 X[19] = opt("Die Grundfläche von A ist doppelt so groß")
 X[20] = [F(84, 12), F(84, 12) / 2 * 12]
 
+X[1] = next(a for a in range(1, 100) if a ** 3 == 9 * 3 * 1) * 10
+X[8] = F(60 * 50 * 40, 2) / 250
+X[15] = F(8 * 5 * 3 + 80, 8 * 5)
+X[29] = F(9 + 6, F(9) / F(3, 10)) * 100
+X[64] = len([x for x in range(-20, 21) if x * x in (1, 4, 9)])
+X[71] = 2 * (F(21 - 3, 2) + 4) + 3
+X[85] = (11 - 2 * 3) - (7 - (-2) ** 2)
+X[89] = next(x for x in range(1, 50) if 6 + 2 * x == 4 * x) * 4
+X[92] = next(x for x in range(0, 100) if 11 + x < 5 + 2 * x)
+X[106] = min(abs(75 - 6 * (75 * 2 % 60)), 360 - abs(75 - 6 * (75 * 2 % 60)))
+X[111] = opt("5:00 Uhr")
+X[113] = F(90 - 10 - 20, 3) + 20
 
 def gleich(a, b):
     if isinstance(b, list): return isinstance(a, list) and len(a) == len(b) and all(gleich(x, y) for x, y in zip(a, b))

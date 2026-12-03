@@ -78,6 +78,19 @@ def main():
             for x in ys:
                 a = x["aufgabe"]; f = a["f"]
                 teile.append(f"\n## Aufgabe {x['kennung']}\n{f['text']}")
+                g = f.get("grafik")
+                if g and g.get("typ") == "tabelle":
+                    teile.append("[Tabelle in der Aufgabe]\n" + "\n".join(" | ".join(z) for z in ([g["kopf"]] if g.get("kopf") else []) + g["zeilen"]))
+                elif g and g.get("typ") == "koordinaten" and g.get("graphen"):
+                    zl = [f"Koordinatensystem, x von {g['x'][0]} bis {g['x'][1]}, y von {g['y'][0]} bis {g['y'][1]}; gezeichnet sind:"]
+                    for gr in g["graphen"]:
+                        a0, a1 = gr.get("bereich", g["x"])
+                        wert = (lambda x, gr=gr: gr["m"] * x + gr["t"]) if gr["art"] == "linear" else (lambda x, gr=gr: sum(c * x ** i for i, c in enumerate(gr["k"])))
+                        pts = "; ".join(f"({x} | {wert(x):g})" for x in range(int(a0), int(a1) + 1))
+                        zl.append(f"- Graph {gr.get('name', '')}, eine zusammenhängende Linie von x = {a0} bis x = {a1}; sie geht durch " + pts + " (die Gitterlinien liegen bei ganzen Zahlen)")
+                    teile.append("[Bild in der Aufgabe, hier als Text beschrieben]\n" + "\n".join(zl))
+                elif g:
+                    teile.append("[Bild in der Aufgabe (Angaben zur Zeichnung)]\n" + json.dumps(g, ensure_ascii=False))
                 if a["y"] == "auswahl":
                     teile.append("\n".join(f"{'ABCD'[i]}) {o}" for i, o in enumerate(a["a"])))
                 if a["y"] == "luecken":

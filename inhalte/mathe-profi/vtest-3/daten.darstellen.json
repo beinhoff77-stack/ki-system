@@ -14,12 +14,12 @@
    "thema": "daten.darstellen",
    "lernkarte": "relative_haeufigkeit",
    "pool": "test",
-   "typ": "parameter",
-   "form": null,
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 3",
-   "abgrenzung": "Die Übungen rechnen aus Anzahl und Gesamtzahl einen Anteil aus. Diese Aufgabe: Was-wäre-wenn.",
+   "abgrenzung": "Die Übungen rechnen aus Anzahl und Gesamtzahl einen Anteil aus. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "relative_haeufigkeit",
     "t": "relative_haeufigkeit",
@@ -27,40 +27,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Bei 80 Würfen fiel die Sechs 10-mal. Wie viele Sechsen wären es bei 200 Würfen, wenn die relative Häufigkeit der Sechs gleich bliebe?"
+     "text": "9 Kinder einer Klasse spielen Fußball, das sind 30 % der Klasse. 6 Kinder spielen Tennis, keins davon auch Fußball. Wie viel Prozent der Klasse spielen Fußball oder Tennis?"
     },
-    "w": "Die relative Häufigkeit ist 10 : 80 = 0,125 = 12,5 %. Bei 200 Würfen sind 12,5 % davon 0,125 · 200 = 25 Sechsen.",
+    "w": "Anteil = Anzahl : Gesamtzahl. Aus 9 : Gesamtzahl = 0,3 folgt: Die Klasse hat 9 : 0,3 = 30 Kinder (9 Kinder sind 30 %, also 3 Kinder 10 %). Fußball oder Tennis: 9 + 6 = 15 Kinder. 15 : 30 = 0,5 = 50 %.",
     "o": {
-     "wert": 25
+     "wert": 50,
+     "einheit": "%"
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.anteil",
-   "loesung_rechnung": "10 : 80 · 200",
+   "loesung_rechnung": "(9 + 6) : (9 : 0,3) · 100",
    "fehlbilder": [
     {
-     "antwort": 10,
-     "rechnung": "10",
-     "beschreibung": "die Sechsen unverändert übernommen",
+     "antwort": 36,
+     "rechnung": "30 + 6",
+     "beschreibung": "die 6 Kinder als 6 % zu den 30 % addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 120,
-     "rechnung": "200 − 80",
-     "beschreibung": "den Unterschied der Würfe als Sechsen angegeben",
+     "antwort": 15,
+     "rechnung": "9 + 6",
+     "beschreibung": "die Zahl der Kinder als Prozentzahl angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": 20,
-     "rechnung": "200 : 10",
-     "beschreibung": "die Zahl der Würfe durch die Sechsen geteilt",
+     "rechnung": "6 : (9 : 0,3) · 100",
+     "beschreibung": "nur den Anteil der Tennisspieler angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "parameter|gleiche relative Häufigkeit bei mehr Würfen"
+   "idee": "umkehr|Anteil und Anzahl gegeben, Gesamtzahl erschließen, zwei Gruppen zusammen"
   },
   {
    "kennung": "VT3-030",
@@ -119,6 +120,8 @@
      "rechnung": "24 : 100"
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Umwandlung Bruch, Dezimalzahl, Prozent (Bestandsnähe)); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "darstellung|Anteil als Bruch, Dezimalzahl, Prozent"
   },
   {
@@ -139,9 +142,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Bei 250 Würfen eines Würfels fiel die Sechs 40-mal.\nZeile 1: Die Sechs fiel 40-mal bei 250 Würfen.\nZeile 2: Die relative Häufigkeit ist 250 : 40 = 6,25.\nZeile 3: Das sind 625 %.\nZeile 4: Die Sechs fiel also in 625 % der Würfe. In welcher Zeile steckt der erste Fehler, und wie viel Prozent ist die relative Häufigkeit richtig?",
+     "text": "Bei 250 Würfen eines Würfels fiel die Sechs 40-mal. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viel Prozent ist die relative Häufigkeit richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ %",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Sechs fiel 40-mal bei 250 Würfen."
+       ],
+       [
+        "2",
+        "Die relative Häufigkeit ist 250 : 40 = 6,25."
+       ],
+       [
+        "3",
+        "Das sind 625 %."
+       ],
+       [
+        "4",
+        "Die Sechs fiel also in 625 % der Würfe."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Die relative Häufigkeit ist Anzahl : Gesamtzahl = 40 : 250 = 0,16 = 16 %. Ein Anteil an allen Würfen kann nie über 100 % liegen.",
     "o": {
@@ -345,6 +373,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Aussage über jede Versuchsreihe, schwächer als 033/035); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "immer_nie|Aussage über jede Versuchsreihe: Wert liegt von 0 % bis 100 %"
   },
   {
@@ -420,7 +450,7 @@
     "f": {
      "text": "In einem Säulendiagramm (Achse beginnt bei 0) ist die Säule für 18 Kinder 6 cm hoch. Das Diagramm wird mit einem anderen Maßstab neu gezeichnet, nun ist diese Säule 9 cm hoch. Wie hoch wird dann die Säule für 30 Kinder (in cm)?"
     },
-    "w": "Im neuen Diagramm ist die Säule für 18 Kinder 9 cm hoch, also steht 1 cm für 18 : 9 = 2 Kinder. Die Säule für 30 Kinder ist 30 : 2 = 15 cm hoch.",
+    "w": "Im neuen Diagramm ist die Säule für 18 Kinder 9 cm hoch, also steht 1 cm für 18 : 9 = 2 Kinder. Die Säule für 30 Kinder ist 30 : 2 = 15 cm hoch. Zweiter Weg: 30 Kinder sind 30 : 18 mal so viele wie 18 Kinder, also ist die Säule 30 · 9 : 18 = 15 cm hoch.",
     "o": {
      "wert": 15,
      "einheit": "cm"
@@ -472,9 +502,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zeile 1: In einem Säulendiagramm (Achse beginnt bei 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch.\nZeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus.\nZeile 4: Das sind nicht viele Kinder mehr. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
+     "text": "Kinder kommen mit dem Rad oder dem Bus zur Schule. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viele Kinder fahren richtig mehr mit dem Rad?",
      "schablone": "Fehler in Zeile □, richtig: □ Kinder",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Im Säulendiagramm (Achse ab 0) steht 1 cm für 6 Kinder."
+       ],
+       [
+        "2",
+        "Die Säule „Rad“ ist 5,5 cm, die Säule „Bus“ 2 cm hoch."
+       ],
+       [
+        "3",
+        "Mit dem Rad fahren 5,5 − 2 = 3,5 Kinder mehr."
+       ],
+       [
+        "4",
+        "Das sind nicht viele Kinder mehr."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Der Höhenunterschied 3,5 cm muss noch in Kinder umgerechnet werden. 3,5 · 6 = 21 Kinder.",
     "o": {
@@ -590,7 +645,7 @@
     "a": [
      "Es fahren 3 Kinder mehr mit dem Rad als mit dem Bus, denn der Höhenunterschied der Säulen beträgt 3 cm.",
      "Mit dem Rad fahren doppelt so viele Kinder wie mit dem Bus, denn 6 cm sind doppelt so viel wie 3 cm.",
-     "Über das Verhältnis lässt sich nichts sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
+     "Wie viele Kinder mehr es sind, lässt sich nicht sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
      "Mit dem Rad fahren dreimal so viele Kinder wie mit dem Bus, denn der Höhenunterschied beträgt 3 cm."
     ],
     "o": {
@@ -608,8 +663,8 @@
     },
     {
      "index": 2,
-     "antwort": "Über das Verhältnis lässt sich nichts sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
-     "beschreibung": "übersehen, dass das Verhältnis vom Maßstab nicht abhängt",
+     "antwort": "Wie viele Kinder mehr es sind, lässt sich nicht sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
+     "beschreibung": "übersehen, dass das Doppelte vom Maßstab nicht abhängt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -621,6 +676,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Säulenverhältnis, nahe an 038); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "begruenden|Säulenverhältnis und Werteverhältnis"
   },
   {
@@ -678,6 +735,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Werte in Säulenhöhen, nahe an 036/038); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "darstellung|Werte in Säulenhöhen übersetzen"
   },
   {
@@ -814,7 +873,7 @@
     "f": {
      "text": "Ein Säulendiagramm zeigt die Besucher eines Museums. Die Achse beginnt bei 4 600, 1 cm steht für 100 Besucher. Die Säule für Mai ist 4 cm hoch, die für Juni 6 cm. Um wie viel Prozent sind es im Juni wirklich mehr als im Mai?"
     },
-    "w": "Die Achse beginnt nicht bei 0. Im Mai kamen 4 600 + 4 · 100 = 5 000 Besucher, im Juni 4 600 + 6 · 100 = 5 200. Der Unterschied ist 200 Besucher, das sind 200 : 5 000 = 4 % mehr. Die Säulen sehen aus, als hätte sich die Zahl um die Hälfte erhöht.",
+    "w": "Die Achse beginnt nicht bei 0. Im Mai kamen 4 600 + 4 · 100 = 5 000 Besucher, im Juni 4 600 + 6 · 100 = 5 200. Der Unterschied ist 200 Besucher, das sind 200 : 5 000 = 4 % mehr. Bezugswert ist der Mai mit 5 000 Besuchern: 200 : 5 000 = 4 %, nicht durch den Juni-Wert teilen. Die Säulen sehen aus, als hätte sich die Zahl um die Hälfte erhöht.",
     "o": {
      "wert": 4,
      "einheit": "%"
@@ -898,6 +957,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Bilder statt Säulen, Fläche; Randthema); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "pruefen|Bilder statt Säulen: Fläche wächst quadratisch"
   },
   {
@@ -975,11 +1036,36 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Der Anteil ist um 10 gestiegen, denn 30 − 20 = 10.\nZeile 2: Der Anteil ist also um 10 % seines alten Werts gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent seines alten Werts ist der Anteil wirklich gestiegen?",
+     "text": "Der Anteil der Fußballspieler im Verein stieg von 20 % auf 30 %. „10 Prozentpunkte“ heißt: Die Prozentzahl wurde um 10 größer. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und um wie viel Prozent seines alten Werts ist der Anteil wirklich gestiegen?",
      "schablone": "Fehler in Zeile □, wirklich um □ %",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Anteil ist um 10 Prozentpunkte gestiegen."
+       ],
+       [
+        "2",
+        "Der Anteil ist also um 10 % seines alten Werts gestiegen."
+       ],
+       [
+        "3",
+        "Der Verein wirbt: „Nur 10 % mehr Fußballer.“"
+       ],
+       [
+        "4",
+        "Das klingt nach wenig."
+       ]
+      ]
+     }
     },
-    "w": "Zeile 2 ist falsch: Der Anteil steigt um 10 von 20, das ist 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.",
+    "w": "Zeile 1 ist richtig: 30 − 20 = 10 Prozentpunkte. Zeile 2 ist falsch: Der Anteil steigt um 10 von 20, das ist 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.",
     "o": {
      "werte": [
       2,
@@ -1120,6 +1206,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Säulenbreite, nahe an 049); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "darstellung|Säulenbreite und Aussage"
   },
   {

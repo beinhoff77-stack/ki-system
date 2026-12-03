@@ -82,9 +82,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind berechnet 6³.\nZeile 1: 6³ = 6 · 6 · 6.\nZeile 2: 6 · 6 = 36.\nZeile 3: 36 · 36 = 1 296.\nZeile 4: Also ist 6³ = 1 296.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist 6³ richtig?",
+     "text": "Ein Kind berechnet 6³. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist 6³ richtig?",
      "schablone": "Fehler in Zeile □, richtig: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "6³ = 6 · 6 · 6."
+       ],
+       [
+        "2",
+        "6 · 6 = 36."
+       ],
+       [
+        "3",
+        "36 · 36 = 1 296."
+       ],
+       [
+        "4",
+        "Also ist 6³ = 1 296."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: In 6 · 6 · 6 kommt nach der 36 nur noch ein Faktor 6, nicht noch einmal 36. Also 36 · 6 = 216. Probe: 6 · 6 · 6 = 216.",
     "o": {
@@ -310,7 +335,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "a² heißt a · a. „2 hoch a“ heißt: 2 wird a-mal mit sich selbst malgenommen. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?"
+     "text": "a² heißt a · a. „2 hoch a“ ist das Produkt aus a Faktoren 2. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?"
     },
     "w": "Man rechnet beide Werte aus. a = 3: 9 und 8. a = 4: 16 und 16. a = 5: 25 und 32. a = 6: 36 und 64. Nur bei a = 4 sind die Werte gleich.",
     "o": {
@@ -365,9 +390,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind vergleicht 3⁴ und 4³.\nZeile 1: 3⁴ = 3 · 3 · 3 · 3 = 81.\nZeile 2: 4³ = 4 · 4 · 4 = 64.\nZeile 3: 81 und 64 sind verschiedene Zahlen.\nZeile 4: Trotzdem sind 3⁴ und 4³ gleich, denn es kommen nur die Zahlen 3 und 4 vor.\nIn welcher Zeile steckt der erste Fehler, und um wie viel ist 3⁴ größer als 4³?",
+     "text": "Ein Kind vergleicht 3⁴ und 4³. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und um wie viel ist 3⁴ größer als 4³?",
      "schablone": "Fehler in Zeile □, 3⁴ ist größer um □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3⁴ = 3 · 3 · 3 · 3 = 81."
+       ],
+       [
+        "2",
+        "4³ = 4 · 4 · 4 = 64."
+       ],
+       [
+        "3",
+        "81 und 64 sind verschiedene Zahlen."
+       ],
+       [
+        "4",
+        "Trotzdem sind 3⁴ und 4³ gleich, es kommen ja 3 und 4 vor."
+       ]
+      ]
+     }
     },
     "w": "Zeile 4 ist falsch: Gleiche Zahlen in anderer Rolle ergeben hier verschiedene Werte, 81 und 64. Der Unterschied ist 81 − 64 = 17.",
     "o": {
@@ -611,40 +661,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Wie groß ist (−1)⁹⁹ + (−1)¹⁰⁰ + (−1)¹⁰¹?"
+     "text": "Für eine natürliche Zahl n gilt (−1)ⁿ = −1. Wie groß ist (−1)ⁿ⁺¹ + (−1)ⁿ⁺² + (−1)²ⁿ?"
     },
-    "w": "Bei negativer Basis entscheidet der Exponent: gerade gibt plus, ungerade gibt minus. (−1)⁹⁹ = −1, (−1)¹⁰⁰ = 1, (−1)¹⁰¹ = −1. Summe: −1 + 1 − 1 = −1.",
+    "w": "Aus (−1)ⁿ = −1 folgt: n ist ungerade, denn bei geradem Exponenten käme +1 heraus. Dann ist n + 1 gerade, n + 2 ungerade und 2n gerade. Also (−1)ⁿ⁺¹ = 1, (−1)ⁿ⁺² = −1 und (−1)²ⁿ = 1. Summe: 1 − 1 + 1 = 1. Probe mit n = 3: (−1)⁴ + (−1)⁵ + (−1)⁶ = 1 − 1 + 1 = 1.",
     "o": {
-     "wert": -1
+     "wert": 1
     }
    },
    "ersetzt_test": true,
    "regel": "rr.vorzeichen",
-   "loesung_rechnung": "(0 − 1) + 1 + (0 − 1)",
+   "loesung_rechnung": "1 + (0 − 1) + 1",
    "fehlbilder": [
     {
-     "antwort": 1,
-     "rechnung": "1 + (0 − 1) + 1",
-     "beschreibung": "gerader Exponent als minus und ungerader als plus gelesen",
+     "antwort": 3,
+     "rechnung": "1 + 1 + 1",
+     "beschreibung": "alle drei Exponenten für gerade gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "antwort": -3,
      "rechnung": "(0 − 1) + (0 − 1) + (0 − 1)",
-     "beschreibung": "jede Potenz mit negativer Basis als −1 gerechnet",
+     "beschreibung": "alle drei Exponenten für ungerade gehalten, weil n ungerade ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 3,
-     "rechnung": "1 + 1 + 1",
-     "beschreibung": "jede Potenz als +1 gerechnet",
+     "antwort": -1,
+     "rechnung": "1 + (0 − 1) + (0 − 1)",
+     "beschreibung": "den Exponenten 2n für ungerade gehalten, obwohl er immer gerade ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "paritaet|Vorzeichen großer Exponenten nur aus gerade/ungerade"
+   "idee": "bedingung|aus der Bedingung folgt: n ungerade, dann die Gerade/Ungerade-Regel auf neue Exponenten"
   },
   {
    "kennung": "VT3-173",
@@ -664,9 +714,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind rechnet mit der Zahl 5.\nZeile 1: (−5)² = (−5) · (−5) = 25.\nZeile 2: −5² = (−5) · (−5) = 25.\nZeile 3: Also sind −5² und (−5)² gleich.\nZeile 4: Beide haben den Wert 25.\nIn welcher Zeile steckt der erste Fehler, und wie groß ist −5² richtig?",
+     "text": "Ein Kind rechnet mit der Zahl 5. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist −5² richtig?",
      "schablone": "Fehler in Zeile □, richtig: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "(−5)² = (−5) · (−5) = 25."
+       ],
+       [
+        "2",
+        "−5² = (−5) · (−5) = 25."
+       ],
+       [
+        "3",
+        "Also sind −5² und (−5)² gleich."
+       ],
+       [
+        "4",
+        "Beide haben den Wert 25."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Ohne Klammer gehört das Minus nicht zur Basis. −5² heißt −(5 · 5) = −25. Nur (−5)² = 25.",
     "o": {

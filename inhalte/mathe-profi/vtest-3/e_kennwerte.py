@@ -8,7 +8,7 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- mittelwert ----------------
 B.zahl("mittelwert", "test", 3, "umkehr", "umkehren",
-       "Jede von fünf Zahlen wird erst mit 3 multipliziert und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?",
+       "Jede von fünf Zahlen wird erst mit 3 malgenommen und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?",
        10, "(26 + 4) : 3",
        [(22, "26 − 4", "die Verkleinerung um 4 falsch herum rückgängig gemacht und das Verdreifachen vergessen"),
         (30, "26 + 4", "die Verkleinerung rückgängig gemacht, aber nicht durch 3 geteilt")],
@@ -84,13 +84,13 @@ B.zahl("mittel_rueckwaerts", "korrektur", 2, "parameter", None,
        10, "12 − ((2 + 6) − (5 + 1))",
        [(14, "12 + ((2 + 6) − (5 + 1))", "die fünfte Zahl über statt unter dem Mittelwert angesetzt"),
         (2, "(2 + 6) − (5 + 1)", "nur den Abstand der fünften Zahl zum Mittelwert angegeben")],
-       "Die Abstände unter dem Mittelwert und über dem Mittelwert gleichen sich bei allen Zahlen zusammen aus. Über dem Mittelwert liegen 2 + 6 = 8, darunter 5 + 1 = 6. Die fünfte Zahl muss also 2 unter dem Mittelwert liegen: 12 − 2 = 10. Probe: Die Zahlen sind 7, 14, 18, 11 und 10, die Summe ist 60 und 60 : 5 = 12.")
+       "Die Abstände unter dem Mittelwert und über dem Mittelwert gleichen sich bei allen Zahlen zusammen aus. Über dem Mittelwert liegen 2 + 6 = 8, darunter 5 + 1 = 6. Die fünfte Zahl muss also 2 unter dem Mittelwert liegen: 12 − 2 = 10. Probe: Die Zahlen sind 7, 14, 18, 11 und 10, die Summe ist 60 und 60 : 5 = 12. Denkhilfe: Abstände nach oben und nach unten müssen sich ausgleichen, sonst wäre der Mittelwert ein anderer.")
 B.luecken("mittel_rueckwaerts", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden.\nZeile 3: Kontrolle: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. " + ZF + "wie lange darf der fünfte Lauf höchstens dauern?",
+          "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 50 − 2 = 48 Sekunden brauchen.\nZeile 3: Kontrolle: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. " + ZF + "wie lange darf der fünfte Lauf höchstens dauern?",
           "Fehler in Zeile □, richtig: □ Sekunden", [2, 40], ["2", "48 · 5 − 50 · 4"],
           [(2, 48, "50 − 2", "den Zielwert 48 selbst als Zeit des fünften Laufs genommen"),
            (2, 46, "50 − 2 · 2", "nur das Doppelte der Senkung von 50 abgezogen")],
-          "Zeile 2 ist falsch: Fünf Läufe müssen zusammen 5 · 48 = 240 Sekunden haben. Vier Läufe hatten 4 · 50 = 200 Sekunden. Der fünfte Lauf darf also 240 − 200 = 40 Sekunden dauern.")
+          "Zeile 2 ist falsch: Fünf Läufe müssen zusammen 5 · 48 = 240 Sekunden haben. Vier Läufe hatten 4 · 50 = 200 Sekunden. Der fünfte Lauf darf also 240 − 200 = 40 Sekunden dauern. Denkhilfe: Aus einem Mittelwert wird eine Summe, wenn man mit der Anzahl malnimmt. Rechne rückwärts mit Summen, nicht mit Mittelwerten. Probe: (200 + 40) : 5 = 48.")
 B.auswahl("mittel_rueckwaerts", "korrektur", 2, "begruenden", None,
           "Der Mittelwert von vier Zahlen ist 10. Welche Aussage über diese vier Zahlen stimmt auf jeden Fall? („Mindestens eine“ heißt: eine oder mehrere. „Höchstens zwei“ heißt: zwei oder weniger.)",
           ["Mindestens eine der Zahlen ist größer als 10, denn der Mittelwert liegt in der Mitte der Zahlen.",
@@ -101,7 +101,7 @@ B.auswahl("mittel_rueckwaerts", "korrektur", 2, "begruenden", None,
           {0: "die vier Zahlen 10, 10, 10, 10 übersehen: Dann ist keine Zahl größer als 10",
            2: "angenommen, der Mittelwert müsse eine der Zahlen sein: 5, 15, 5, 15 hat den Mittelwert 10 ohne die Zahl 10",
            3: "die Mitte mit dem Mittelwert verwechselt: 9, 9, 9, 13 hat den Mittelwert 10 mit drei Zahlen unter 10"},
-          "Wären alle vier Zahlen kleiner als 10, so wäre ihre Summe kleiner als 40 und der Mittelwert kleiner als 10. Also ist mindestens eine Zahl mindestens 10. Gegenbeispiele widerlegen die anderen Aussagen: 10, 10, 10, 10 / 5, 15, 5, 15 / 9, 9, 9, 13.")
+          "Wären alle vier Zahlen kleiner als 10, so wäre ihre Summe kleiner als 40 und der Mittelwert kleiner als 10. Also ist mindestens eine Zahl mindestens 10. Denkhilfe: Nimm an, die Aussage wäre falsch, und prüfe, ob der Mittelwert dann noch 10 sein könnte. Gegenbeispiele widerlegen die anderen Aussagen: 10, 10, 10, 10 / 5, 15, 5, 15 / 9, 9, 9, 13.")
 B.luecken("mittel_rueckwaerts", "sicherung", 2, "darstellung", None,
           "Mia berechnet den Mittelwert der Zahlen 98, 101, 103, 99 und 104 über den Abstand jeder Zahl von 100 (Zahl minus 100, also −2, +1, +3, −1, +4 mit Vorzeichen). Wie groß ist die Summe dieser fünf Abstände, und wie groß ist der Mittelwert der fünf Zahlen?",
           "Summe der Abstände: □, Mittelwert: □", [5, 101], ["−2 + 1 + 3 − 1 + 4", "100 + 5 : 5"],

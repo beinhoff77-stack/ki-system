@@ -27,9 +27,26 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Roboter geht auf einer geraden Linie.\nErste Regel: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Regel: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
+     "text": "Ein Roboter geht auf einer geraden Linie. Für zwei Regeln steht in der Tabelle, was plus und was minus heißt. Welche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
      "schablone": "Erste Regel: □, zweite Regel: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Regel",
+       "Der Roboter"
+      ],
+      "zeilen": [
+       [
+        "Erste",
+        "nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten."
+       ],
+       [
+        "Zweite",
+        "nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten."
+       ]
+      ]
+     }
     },
     "w": "Bei der ersten Regel zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Regel zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird vereinbart; zur Gegenrichtung gehört dann das Minus.",
     "o": {
@@ -93,9 +110,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit.\nZeile 1: Auf dem Konto liegen 25 € Geld: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\nIn welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
+     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
      "schablone": "Fehler in Zeile □, richtig: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Auf dem Konto liegen 25 € Geld: 25 €."
+       ],
+       [
+        "2",
+        "Im Tiefkühlfach sind es 18 Grad unter null: 18 °C."
+       ],
+       [
+        "3",
+        "Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m."
+       ],
+       [
+        "4",
+        "Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: „unter null“ schreibt man mit Minus, richtig ist −18 °C. Die anderen Zeilen stimmen: Geld 25 €, 12 m unter dem Meeresspiegel −12 m, 800 m darüber 800 m.",
     "o": {
@@ -327,17 +369,14 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Die Zahlen −4, 0, −9, 3 und −1 sollen von der kleinsten zur größten Zahl geordnet werden.",
-     "schablone": "□ < □ < □ < □ < □",
+     "text": "Die Zahlen −4, 0, −9, 3 und −1 werden von klein nach groß geordnet. Welche Zahl steht an dritter Stelle, und wie viele Zahlen stehen links von 0?",
+     "schablone": "Dritte Zahl: □, links von 0: □ Zahlen",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner. Also −9 < −4 < −1, dann die 0, dann die 3.",
+    "w": "Geordnet: −9 < −4 < −1 < 0 < 3. An dritter Stelle steht −1. Links von 0 stehen −9, −4 und −1, das sind 3 Zahlen. Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner.",
     "o": {
      "werte": [
-      -9,
-      -4,
       -1,
-      0,
       3
      ]
     }
@@ -345,39 +384,36 @@
    "ersetzt_test": true,
    "regel": "id.zahlen.zahlengerade",
    "loesung_rechnung": [
-    "0 − 9",
-    "0 − 4",
     "0 − 1",
-    "0",
     "3"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 0,
-     "rechnung": "0",
-     "beschreibung": "nach dem Abstand zur 0 geordnet: die 0 steht dann ganz links",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
      "antwort": -4,
      "rechnung": "0 − 4",
-     "beschreibung": "die Zahl −9 übersehen und mit −4 begonnen",
+     "beschreibung": "nach dem Abstand zur 0 geordnet: an dritter Stelle steht dann −4",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 5,
-     "antwort": -9,
-     "rechnung": "0 − 9",
-     "beschreibung": "nach dem Abstand zur 0 geordnet: −9 steht dann ganz rechts",
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Zahl −1 nicht mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Zahl 0 selbst mitgezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen",
+   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen, Stellung bestimmen",
    "vorrat": true,
    "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
   },
@@ -399,9 +435,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden.\nZeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4.\nZeile 2: Weiter links heißt kleiner.\nZeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9.\nZeile 4: Von klein nach groß: −2, −9, 0, 4.\nIn welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?",
+     "text": "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?",
      "schablone": "Fehler in Zeile □, kleinste Zahl: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "−9 und −2 liegen links von 0 und 4."
+       ],
+       [
+        "2",
+        "Weiter links heißt kleiner."
+       ],
+       [
+        "3",
+        "Von −9 und −2 liegt −2 weiter links, denn 2 < 9."
+       ],
+       [
+        "4",
+        "Von klein nach groß: −2, −9, 0, 4."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: −9 liegt weiter links als −2, also ist −9 kleiner. Die richtige Reihenfolge ist −9, −2, 0, 4. Die kleinste Zahl ist −9.",
     "o": {
@@ -629,14 +690,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind rechnet schriftlich 4 873 + 2 968 und erhält 7 741. Zur Kontrolle macht es den Überschlag 4 900 + 3 000 = 7 900 und sagt: „7 741 passt ungefähr zu 7 900, also stimmt mein Ergebnis.“ Welche Aussage stimmt?"
+     "text": "Ein Kind rundet 4 873 auf 5 000 und 2 968 auf 3 000 und rechnet den Überschlag 5 000 + 3 000 = 8 000. Welche Aussage über das genaue Ergebnis von 4 873 + 2 968 stimmt, ohne schriftlich zu rechnen?"
     },
-    "w": "Schriftlich: 4 873 + 2 968 = 7 841. Das Kind hat den Übertrag bei den Hundertern vergessen und 7 741 erhalten. Der Überschlag 7 900 liegt nahe an 7 841 und auch nahe an 7 741; er findet einen Fehler von 100 nicht. Er hilft nur, grobe Fehler zu erkennen.",
+    "w": "5 000 ist größer als 4 873 und 3 000 ist größer als 2 968. Wer zwei Zahlen vergrößert, bekommt eine größere Summe. Also ist 4 873 + 2 968 kleiner als 8 000. Der Überschlag gibt hier eine obere Grenze. (Schriftlich: 7 841, das ist tatsächlich kleiner als 8 000.)",
     "a": [
-     "Falsch, richtig ist 7 841, denn ein Überschlag zeigt nur grobe Fehler.",
-     "Es stimmt, denn Überschlag und Ergebnis liegen nahe beieinander.",
-     "Falsch, denn der Überschlag hätte genau 7 741 ergeben müssen.",
-     "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen."
+     "Es ist kleiner als 8 000, denn beide Zahlen wurden aufgerundet.",
+     "Es ist größer als 8 000, denn beim Runden geht immer etwas verloren.",
+     "Es ist genau 8 000, denn ein Überschlag ist das richtige Ergebnis.",
+     "Das lässt sich nicht sagen, denn ein Überschlag ist nur ungefähr."
     ],
     "o": {
      "index": 0
@@ -647,27 +708,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Es stimmt, denn Überschlag und Ergebnis liegen nahe beieinander.",
-     "beschreibung": "den Überschlag als Beweis genommen: auch ein falsches Ergebnis kann nahe am Überschlag liegen",
+     "antwort": "Es ist größer als 8 000, denn beim Runden geht immer etwas verloren.",
+     "beschreibung": "gedacht, dass Runden immer etwas wegnimmt, obwohl hier beide Zahlen nach oben gerundet wurden",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Falsch, denn der Überschlag hätte genau 7 741 ergeben müssen.",
+     "antwort": "Es ist genau 8 000, denn ein Überschlag ist das richtige Ergebnis.",
      "beschreibung": "den Überschlag mit dem genauen Ergebnis verwechselt: er rechnet mit gerundeten Zahlen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen.",
-     "beschreibung": "eine erfundene Regel für erlaubte Abweichungen benutzt",
+     "antwort": "Das lässt sich nicht sagen, denn ein Überschlag ist nur ungefähr.",
+     "beschreibung": "nicht erkannt, dass die Richtung des Rundens etwas über das Ergebnis aussagt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "ueberschlag|Grenzen des Überschlags beim Kontrollieren"
+   "idee": "ueberschlag|aus der Richtung des Rundens auf eine Grenze für das Ergebnis schließen"
   },
   {
    "kennung": "VT3-148",
@@ -687,9 +748,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind rechnet schriftlich 468 + 357.\nZeile 1: Einer: 8 + 7 = 15, schreibe 5, Übertrag 1.\nZeile 2: Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1.\nZeile 3: Hunderter: 4 + 3 = 7, schreibe 7.\nZeile 4: Das Ergebnis ist 725.\nIn welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
+     "text": "Ein Kind rechnet schriftlich 468 + 357. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
      "schablone": "Fehler in Zeile □, richtig: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Einer: 8 + 7 = 15, schreibe 5, Übertrag 1."
+       ],
+       [
+        "2",
+        "Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1."
+       ],
+       [
+        "3",
+        "Hunderter: 4 + 3 = 7, schreibe 7."
+       ],
+       [
+        "4",
+        "Das Ergebnis ist 725."
+       ]
+      ]
+     }
     },
     "w": "In Zeile 3 fehlt der Übertrag 1 aus den Zehnern: 4 + 3 + 1 = 8. Das Ergebnis ist 825. Überschlag: 470 + 360 = 830.",
     "o": {
@@ -750,9 +836,9 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Beim schriftlichen Addieren fehlt in der zweiten Zahl eine Ziffer: 354 + 2□8 = 602. Welche Ziffer steht an der Stelle □?"
+     "text": "Beim schriftlichen Addieren ist die mittlere Ziffer der zweiten Zahl unleserlich: 354 + 2?8 = 602. Welche Ziffer gehört auf das Fragezeichen?"
     },
-    "w": "Einer: 4 + 8 = 12, schreibe 2, Übertrag 1. Zehner: 5 + □ + 1 muss mit der Ziffer 0 enden, also 5 + □ + 1 = 10 und □ = 4. Probe: 354 + 248 = 602.",
+    "w": "Einer: 4 + 8 = 12, schreibe 2, Übertrag 1. Zehner: 5 + ? + 1 muss mit der Ziffer 0 enden, also 5 + ? + 1 = 10 und ? = 4. Probe: 354 + 248 = 602.",
     "o": {
      "wert": 4
     }
@@ -763,7 +849,7 @@
     {
      "antwort": 5,
      "rechnung": "10 − 5",
-     "beschreibung": "den Übertrag aus den Einern vergessen: dann müsste 5 + □ = 10 sein",
+     "beschreibung": "den Übertrag aus den Einern vergessen: dann müsste 5 + ? = 10 sein",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -904,40 +990,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "In der Gleichung x + a = −2 steht a für eine ganze Zahl (… −2, −1, 0, 1, …). Die Gleichung hat die Lösung x = 5. Welche Zahl ist a?"
+     "text": "Für zwei ganze Zahlen gilt x + 7 = −3 und y − 4 = x. Wie groß ist y?"
     },
-    "w": "Setzt man x = 5 ein, gilt 5 + a = −2. Die Umkehraufgabe von „5 +“ ist „− 5“: a = −2 − 5 = −7. Probe: 5 + (−7) = −2.",
+    "w": "Erst x: Die Umkehraufgabe zu „+ 7“ ist „− 7“, also x = −3 − 7 = −10. Dann y: Aus y − 4 = x folgt y = x + 4 = −10 + 4 = −6. Probe: −10 + 7 = −3 und −6 − 4 = −10.",
     "o": {
-     "wert": -7
+     "wert": -6
     }
    },
    "ersetzt_test": true,
    "regel": "rr.gegenrechnung",
-   "loesung_rechnung": "(0 − 2) − 5",
+   "loesung_rechnung": "((0 − 3) − 7) + 4",
    "fehlbilder": [
     {
-     "antwort": 7,
-     "rechnung": "2 + 5",
-     "beschreibung": "das Minus der −2 nicht beachtet",
+     "antwort": -14,
+     "rechnung": "((0 − 3) − 7) − 4",
+     "beschreibung": "bei y − 4 = x die Umkehraufgabe falsch herum gerechnet: minus 4 statt plus 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 3,
-     "rechnung": "(0 − 2) + 5",
-     "beschreibung": "die Umkehraufgabe falsch herum gerechnet: plus statt minus",
+     "antwort": -10,
+     "rechnung": "(0 − 3) − 7",
+     "beschreibung": "nur x bestimmt und y vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": -3,
-     "rechnung": "2 − 5",
-     "beschreibung": "das Vorzeichen von −2 weggelassen und dann abgezogen",
+     "antwort": 8,
+     "rechnung": "((0 − 3) + 7) + 4",
+     "beschreibung": "bei x + 7 = −3 die Umkehraufgabe falsch herum gerechnet: plus 7 statt minus 7",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "unbekannte_stelle|nicht x, sondern die Zahl a in der Gleichung gesucht"
+   "idee": "kette|zwei Gleichungen nacheinander umkehren"
   },
   {
    "kennung": "VT3-153",
@@ -957,9 +1043,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind löst die Gleichung x − 6 = −2.\nZeile 1: Die Umkehraufgabe zu − 6 ist + 6.\nZeile 2: Also gilt x = −2 + 6.\nZeile 3: Das ergibt x = −8.\nZeile 4: Die Lösung ist x = −8.\nIn welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?",
+     "text": "Ein Kind löst die Gleichung x − 6 = −2. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?",
      "schablone": "Fehler in Zeile □, richtig: x = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Umkehraufgabe zu − 6 ist + 6."
+       ],
+       [
+        "2",
+        "Also gilt x = −2 + 6."
+       ],
+       [
+        "3",
+        "Das ergibt x = −8."
+       ],
+       [
+        "4",
+        "Die Lösung ist x = −8."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: −2 + 6 = 4. Von −2 geht man 6 Schritte nach rechts und landet bei 4. Probe: 4 − 6 = −2.",
     "o": {
@@ -1192,41 +1303,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad. Bis zum Morgen sinkt es von der Mitternachtstemperatur aus um weitere 4 Grad. Welche Temperatur zeigt es am Morgen?"
+     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen um weitere 4 Grad. Bis zum nächsten Mittag steigt es auf 3 °C. Um wie viele Grad ist es vom Morgen bis zu diesem Mittag gestiegen?"
     },
-    "w": "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Probe: 6 − 11 − 4 = −9.",
+    "w": "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Vom Morgen (−9 °C) bis 3 °C sind es erst 9 Grad bis zur 0 und dann noch 3 Grad: 12 Grad. Probe: −9 + 12 = 3.",
     "o": {
-     "wert": -9,
-     "einheit": "°C"
+     "wert": 12,
+     "einheit": "Grad"
     }
    },
    "ersetzt_test": true,
    "regel": "rr.plusminus",
-   "loesung_rechnung": "(6 − 11) − 4",
+   "loesung_rechnung": "3 − ((6 − 11) − 4)",
    "fehlbilder": [
     {
-     "antwort": -5,
-     "rechnung": "6 − 11",
-     "beschreibung": "nur den ersten Abfall gerechnet",
+     "antwort": 6,
+     "rechnung": "9 − 3",
+     "beschreibung": "die Morgentemperatur −9 °C als +9 °C gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 13,
-     "rechnung": "6 + 11 − 4",
-     "beschreibung": "den ersten Abfall als Anstieg gerechnet",
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Mittagswert als Anstieg angegeben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": -1,
-     "rechnung": "(6 − 11) + 4",
-     "beschreibung": "den zweiten Abfall als Anstieg gerechnet",
+     "antwort": -6,
+     "rechnung": "(0 − 9) + 3",
+     "beschreibung": "Morgenwert und Mittagswert addiert statt den Unterschied gebildet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "kette|zwei Temperaturabfälle hintereinander",
+   "idee": "kette|zwei Temperaturabfälle, dann Anstieg über die Null",
    "vorrat": true,
    "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
   },
@@ -1248,9 +1359,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab.\nZeile 1: Der Startwert ist −12 €.\nZeile 2: Einzahlen ist plus: −12 + 20 = −8.\nZeile 3: Abheben ist minus: −8 − 15 = −23.\nZeile 4: Eva hat jetzt −23 €.\nIn welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?",
+     "text": "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?",
      "schablone": "Fehler in Zeile □, richtig: □ €",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Startwert ist −12 €."
+       ],
+       [
+        "2",
+        "Einzahlen ist plus: −12 + 20 = −8."
+       ],
+       [
+        "3",
+        "Abheben ist minus: −8 − 15 = −23."
+       ],
+       [
+        "4",
+        "Eva hat jetzt −23 €."
+       ]
+      ]
+     }
     },
     "w": "Zeile 2 ist falsch: Von −12 geht man 20 Schritte nach rechts und landet bei 8. Dann 8 − 15 = −7. Das Konto zeigt −7 €, also 7 € Schulden.",
     "o": {

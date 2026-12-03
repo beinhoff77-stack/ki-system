@@ -27,7 +27,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Jede von fünf Zahlen wird erst mit 3 multipliziert und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?"
+     "text": "Jede von fünf Zahlen wird erst mit 3 malgenommen und dann um 4 verringert. Die fünf neuen Zahlen haben den Mittelwert 26. Wie groß war der Mittelwert der fünf ursprünglichen Zahlen?"
     },
     "w": "Der Mittelwert folgt denselben Rechenschritten wie jede einzelne Zahl. Rückwärts: Zuerst die Verkleinerung um 4 rückgängig machen, 26 + 4 = 30, dann das Verdreifachen: 30 : 3 = 10. Probe mit fünf Zahlen 10: neue Zahlen 3 · 10 − 4 = 26.",
     "o": {
@@ -130,9 +130,34 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Mia hat die Noten 2, 3, 2 und 5.\nZeile 1: Die Summe der Noten ist 2 + 3 + 2 + 5 = 12.\nZeile 2: Es sind vier Noten.\nZeile 3: Der Mittelwert ist 12 : 3 = 4.\nZeile 4: Mias Durchschnitt ist also 4. In welcher Zeile steckt der erste Fehler, und wie groß ist der Mittelwert richtig?",
+     "text": "Mia hat die Noten 2, 3, 2 und 5. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist der Mittelwert richtig?",
      "schablone": "Fehler in Zeile □, Mittelwert richtig: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Summe der Noten ist 2 + 3 + 2 + 5 = 12."
+       ],
+       [
+        "2",
+        "Es sind vier Noten."
+       ],
+       [
+        "3",
+        "Der Mittelwert ist 12 : 3 = 4."
+       ],
+       [
+        "4",
+        "Mias Durchschnitt ist also 4."
+       ]
+      ]
+     }
     },
     "w": "Zeile 3 ist falsch: Man teilt durch die Anzahl der Noten, also durch 4. 12 : 4 = 3.",
     "o": {
@@ -222,6 +247,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Gesamtmittelwert, nahe an 051); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "zusammenhang|Gesamtmittelwert liegt näher bei der größeren Gruppe"
   },
   {
@@ -391,6 +418,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (Ausreißer, nahe an 055); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "groessenvergleich|Ausreißer und Mittelwert ohne genaues Rechnen"
   },
   {
@@ -467,7 +496,7 @@
     "f": {
      "text": "Fünf Zahlen haben den Mittelwert 12. Vier dieser Zahlen liegen 5 unter, 2 über, 6 über und 1 unter dem Mittelwert. Wie groß ist die fünfte Zahl?"
     },
-    "w": "Die Abstände unter dem Mittelwert und über dem Mittelwert gleichen sich bei allen Zahlen zusammen aus. Über dem Mittelwert liegen 2 + 6 = 8, darunter 5 + 1 = 6. Die fünfte Zahl muss also 2 unter dem Mittelwert liegen: 12 − 2 = 10. Probe: Die Zahlen sind 7, 14, 18, 11 und 10, die Summe ist 60 und 60 : 5 = 12.",
+    "w": "Die Abstände unter dem Mittelwert und über dem Mittelwert gleichen sich bei allen Zahlen zusammen aus. Über dem Mittelwert liegen 2 + 6 = 8, darunter 5 + 1 = 6. Die fünfte Zahl muss also 2 unter dem Mittelwert liegen: 12 − 2 = 10. Probe: Die Zahlen sind 7, 14, 18, 11 und 10, die Summe ist 60 und 60 : 5 = 12. Denkhilfe: Abstände nach oben und nach unten müssen sich ausgleichen, sonst wäre der Mittelwert ein anderer.",
     "o": {
      "wert": 10
     }
@@ -510,11 +539,36 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken.\nZeile 1: Der Mittelwert soll um 2 Sekunden sinken.\nZeile 2: Also muss der fünfte Lauf 2 Sekunden schneller sein als der Mittelwert, 50 − 2 = 48 Sekunden.\nZeile 3: Kontrolle: Das passt zum Ziel 48.\nZeile 4: Sie braucht im fünften Lauf 48 Sekunden. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
+     "text": "Eine Läuferin hat in vier Läufen im Mittel 50 Sekunden gebraucht. Im fünften Lauf will sie den Mittelwert aller fünf Läufe auf 48 Sekunden senken. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lange darf der fünfte Lauf höchstens dauern?",
      "schablone": "Fehler in Zeile □, richtig: □ Sekunden",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Mittelwert soll um 2 Sekunden sinken."
+       ],
+       [
+        "2",
+        "Also muss der fünfte Lauf 50 − 2 = 48 Sekunden brauchen."
+       ],
+       [
+        "3",
+        "Kontrolle: Das passt zum Ziel 48."
+       ],
+       [
+        "4",
+        "Sie braucht im fünften Lauf 48 Sekunden."
+       ]
+      ]
+     }
     },
-    "w": "Zeile 2 ist falsch: Fünf Läufe müssen zusammen 5 · 48 = 240 Sekunden haben. Vier Läufe hatten 4 · 50 = 200 Sekunden. Der fünfte Lauf darf also 240 − 200 = 40 Sekunden dauern.",
+    "w": "Zeile 2 ist falsch: Fünf Läufe müssen zusammen 5 · 48 = 240 Sekunden haben. Vier Läufe hatten 4 · 50 = 200 Sekunden. Der fünfte Lauf darf also 240 − 200 = 40 Sekunden dauern. Denkhilfe: Aus einem Mittelwert wird eine Summe, wenn man mit der Anzahl malnimmt. Rechne rückwärts mit Summen, nicht mit Mittelwerten. Probe: (200 + 40) : 5 = 48.",
     "o": {
      "werte": [
       2,
@@ -567,7 +621,7 @@
     "f": {
      "text": "Der Mittelwert von vier Zahlen ist 10. Welche Aussage über diese vier Zahlen stimmt auf jeden Fall? („Mindestens eine“ heißt: eine oder mehrere. „Höchstens zwei“ heißt: zwei oder weniger.)"
     },
-    "w": "Wären alle vier Zahlen kleiner als 10, so wäre ihre Summe kleiner als 40 und der Mittelwert kleiner als 10. Also ist mindestens eine Zahl mindestens 10. Gegenbeispiele widerlegen die anderen Aussagen: 10, 10, 10, 10 / 5, 15, 5, 15 / 9, 9, 9, 13.",
+    "w": "Wären alle vier Zahlen kleiner als 10, so wäre ihre Summe kleiner als 40 und der Mittelwert kleiner als 10. Also ist mindestens eine Zahl mindestens 10. Denkhilfe: Nimm an, die Aussage wäre falsch, und prüfe, ob der Mittelwert dann noch 10 sein könnte. Gegenbeispiele widerlegen die anderen Aussagen: 10, 10, 10, 10 / 5, 15, 5, 15 / 9, 9, 9, 13.",
     "a": [
      "Mindestens eine der Zahlen ist größer als 10, denn der Mittelwert liegt in der Mitte der Zahlen.",
      "Mindestens eine der Zahlen ist genau 10, denn der Mittelwert muss unter den Zahlen vorkommen.",
@@ -602,6 +656,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (sehr hohe Lesehürde (mindestens/höchstens)); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "begruenden|Aussage über vier Zahlen mit Mittelwert 10"
   },
   {
@@ -774,6 +830,8 @@
      "regel_des_fehlbilds": null
     }
    ],
+   "vorrat": true,
+   "vorrat_grund": "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (sehr hohe Lesehürde (höchstens/mindestens)); bleibt Vorrat, nicht im Einspielpaket",
    "idee": "gegenbeispiel|größte Zahl streichen, Sonderfall alle Zahlen gleich"
   }
  ]

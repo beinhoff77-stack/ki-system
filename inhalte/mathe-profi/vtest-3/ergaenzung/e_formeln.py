@@ -8,29 +8,31 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- zwei_schritte ----------------
 B.zahl("zwei_schritte", "test", 3, "transfer", None,
-       "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele km kann man höchstens fahren, wenn man höchstens 53 € zahlen will? Es zählen nur ganze Kilometer.",
-       11, "(47 − 3) : 4",
-       [(12, "(47 − 3) : 4 + 1", "47 : 4 = 11,75 aufgerundet statt abgerundet; mit 12 km kostet die Fahrt 54 €"),
-        (47, "53 − 6", "nur die Grundgebühr abgezogen und nicht durch 4 geteilt"),
-        (13, "(53 − 1) : 4", "die Grundgebühr nicht abgezogen: 53 : 4 = 13,25")],
-       "Grenzfall: 53 = 6 + 4 · s. Erst 6 abziehen: 47 = 4 · s. Dann durch 4 teilen: s = 11,75. Ganze Kilometer: 11. Probe: 6 + 4 · 11 = 50 und 6 + 4 · 12 = 54, das ist mehr als 53 €.",
-       einheit="km")["idee"] = "grenze|Höchstzahl aus einer Gleichung bestimmen und abrunden"
+       "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr, p Preis für 1 km, s Strecke in km). Bei 5 km zahlt man 17 €, bei 8 km zahlt man 26 €. Wie groß ist die Grundgebühr G?",
+       2, "17 − (26 − 17) : (8 − 5) · 5",
+       [(3, "(26 − 17) : (8 − 5)", "den Preis je km als Grundgebühr angegeben"),
+        (12, "17 − 5", "vom Preis nur die Strecke abgezogen, ohne den Preis je km zu bestimmen"),
+        (9, "26 − 17", "den Unterschied der Preise als Grundgebühr genommen")],
+       "Von 5 km auf 8 km sind es 3 km mehr, der Preis steigt von 17 € auf 26 €, also um 9 €. Das sind 9 : 3 = 3 € für 1 km (p = 3). Bei 5 km gilt 17 = G + 3 · 5, also G = 17 − 15 = 2 €. Probe: 2 + 3 · 8 = 26.",
+       einheit="€")["idee"] = "umkehr|aus zwei Fahrten Preis je km und Grundgebühr bestimmen"
 B.luecken("zwei_schritte", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Für ein Rechteck gilt U = 2 · a + 2 · b (U Umfang in cm, a und b Seiten in cm). Ein Kind berechnet b für a = 8 cm und U = 30 cm.\n" +
+          "Für ein Rechteck gilt U = 2 · a + 2 · b (Maße in cm). Ein Kind berechnet b für a = 8 und U = 30.\n" +
           "Zeile 1: Zuerst 2 · a abziehen: U − 2 · a = 2 · b.\nZeile 2: Dann durch 2 teilen: b = (U − a) : 2.\nZeile 3: Einsetzen: b = (30 − 8) : 2 = 22 : 2 = 11.\nZeile 4: Die Seite b ist 11 cm lang.\n" + ZF + "wie lang ist b richtig?",
           "Fehler in Zeile □, richtig: b = □ cm", [2, 7], ["2", "(30 − 2 · 8) : 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort die falsche Zahl 11 erscheint; der Fehler steckt aber schon in Zeile 2"),
            (2, 11, "(30 − 8) : 2", "mit der falschen Umstellung weitergerechnet"),
            (2, 14, "30 − 2 · 8", "nur 2 · a abgezogen und das Teilen durch 2 vergessen")],
           "Zeile 1 stimmt. In Zeile 2 ist aus 2 · a nur a geworden: richtig ist b = (U − 2 · a) : 2. Mit Zahlen: b = (30 − 16) : 2 = 14 : 2 = 7. Probe: 2 · 8 + 2 · 7 = 30.")["idee"] = "fehler|Fehler-Detektiv: beim Teilen geht der Faktor 2 bei a verloren"
-B.luecken("zwei_schritte", "korrektur", 2, "rueckwaerts", "umkehren",
-          "Zwei Zahlenrätsel, gesucht ist jeweils eine natürliche Zahl (0, 1, 2, 3, …).\nRätsel A: Verdopple die Zahl, addiere danach 6. Ergebnis: 30.\nRätsel B: Addiere zur Zahl zuerst 6, verdopple danach. Ergebnis: 30.\nWie heißt die gesuchte Zahl bei A, wie bei B?",
+_e = B.luecken("zwei_schritte", "korrektur", 2, "rueckwaerts", "umkehren",
+          "Zwei Zahlenrätsel, gesucht ist jeweils eine natürliche Zahl (0, 1, 2, 3, …). Die Rätsel stehen in der Tabelle. Wie heißt die gesuchte Zahl bei A, wie bei B?",
           "Rätsel A: □, Rätsel B: □", [12, 9], ["(30 − 6) : 2", "30 : 2 − 6"],
           [(1, 9, "30 : 2 − 6", "bei Rätsel A zuerst durch 2 geteilt und dann 6 abgezogen: die Reihenfolge der Rückwärts-Schritte vertauscht"),
            (1, 18, "(30 + 6) : 2", "bei Rätsel A statt der Umkehrung (minus 6) noch einmal plus 6 gerechnet"),
            (2, 12, "(30 − 6) : 2", "bei Rätsel B zuerst 6 abgezogen und dann halbiert: die Reihenfolge der Rückwärts-Schritte vertauscht"),
            (2, 18, "(30 + 6) : 2", "bei Rätsel B die Umkehrung des Addierens falsch herum gerechnet")],
-          "Rückwärts rechnet man in umgekehrter Reihenfolge. Rätsel A: zuletzt wurde 6 addiert, also zuerst 30 − 6 = 24, dann 24 : 2 = 12. Rätsel B: zuletzt wurde verdoppelt, also zuerst 30 : 2 = 15, dann 15 − 6 = 9. Probe A: 2 · 12 + 6 = 30. Probe B: (9 + 6) · 2 = 30.")["idee"] = "umkehr|zwei Rätsel mit gleichen Schritten in anderer Reihenfolge"
+          "Rückwärts rechnet man in umgekehrter Reihenfolge. Rätsel A: zuletzt wurde 6 addiert, also zuerst 30 − 6 = 24, dann 24 : 2 = 12. Rätsel B: zuletzt wurde verdoppelt, also zuerst 30 : 2 = 15, dann 15 − 6 = 9. Denkhilfe: Schreibe die Schritte vorwärts auf und kehre jeden um, von hinten nach vorn. Probe A: 2 · 12 + 6 = 30. Probe B: (9 + 6) · 2 = 30.")
+_e["aufgabe"]["f"]["grafik"] = {"typ": "tabelle", "kopf": ["Rätsel", "Anweisung"], "zeilen": [["A", "Verdopple die Zahl, addiere danach 6. Ergebnis: 30."], ["B", "Addiere zur Zahl zuerst 6, verdopple danach. Ergebnis: 30."]]}
+_e["idee"] = "umkehr|zwei Rätsel mit gleichen Schritten in anderer Reihenfolge"
 B.auswahl("zwei_schritte", "sicherung", 2, "begruenden", None,
           "Im Kletterpark gilt K = G + p · h: K Kosten, G Grundgebühr, p Preis für 1 Stunde (alles in €), h Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 € und rechnet h = 30 : 4 − 6 = 1,5. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?",
           ["Weil nur 24 der 30 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.",
@@ -51,16 +53,16 @@ B.zahl("zwei_schritte", "sicherung", 3, "parameter", None,
        "Ohne Gutschein: K = 3 + 0,2 · n, also 12 = 3 + 0,2 · n und n = (12 − 3) : 0,2 = 45. Mit Gutschein: n = (12 − 1) : 0,2 = 55. Es sind 55 − 45 = 10 Bilder mehr. Die gesparten 2 € sind 2 : 0,2 = 10 Bilder.")["idee"] = "was_waere_wenn|Gebühr sinkt, Zahl der Bilder ändert sich um Ersparnis durch Preis"
 
 # ---------------- einsetzen ----------------
-B.zahl("einsetzen", "test", 3, "transfer", "anwenden",
-       "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in einer halben Stunde (0,5 h). Wie groß ist v?",
-       24, "12 : 0,5",
-       [(6, "12 · 0,5", "mit der Zeit malgenommen statt durch sie geteilt"),
-        (11.5, "12 − 0,5", "die Zeit von der Strecke abgezogen"),
-        (12.5, "12 + 0,5", "Strecke und Zeit addiert")],
-       "Es ist v = s : t = 12 : 0,5. Durch 0,5 teilen heißt: Wie oft passt eine halbe Stunde in eine Stunde, also verdoppeln: 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
-       einheit="km/h")["idee"] = "einsetzen|durch einen Dezimalbruch teilen"
+B.zahl("einsetzen", "test", 3, "parameter", None,
+       "Für die Fläche eines Dreiecks gilt A = g · h : 2. Ein Dreieck hat die Grundseite 8 cm und die Fläche 24 cm². Ein zweites Dreieck hat dieselbe Grundseite und eine doppelt so große Höhe. Wie groß ist seine Fläche?",
+       48, "8 · (2 · 24 : 8 · 2) : 2",
+       [(12, "2 · 24 : 8 · 2", "die doppelte Höhe als Fläche angegeben"),
+        (96, "8 · (2 · 24 : 8 · 2)", "das „: 2“ der Formel vergessen"),
+        (6, "2 · 24 : 8", "nur die Höhe des ersten Dreiecks berechnet")],
+       "Erst nach h umstellen: h = 2 · A : g = 2 · 24 : 8 = 6 cm. Das zweite Dreieck hat die Höhe 12 cm. Einsetzen: A = 8 · 12 : 2 = 48 cm². Probe: Doppelte Höhe heißt doppelte Fläche, 2 · 24 = 48.",
+       einheit="cm²")["idee"] = "was_waere_wenn|Höhe aus der Fläche bestimmen, dann doppelte Höhe einsetzen"
 B.luecken("einsetzen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Für ein Rechteck gilt A = a · b (A Fläche in cm², a und b Seiten in cm). Ein Kind berechnet b für A = 48 cm² und a = 6 cm.\n" +
+          "Für ein Rechteck gilt A = a · b (Maße in cm und cm²). Ein Kind berechnet b für A = 48 und a = 6.\n" +
           "Zeile 1: Umgestellt gilt b = A − a.\nZeile 2: Einsetzen: b = 48 − 6.\nZeile 3: Also ist b = 42 cm.\n" + ZF + "wie lang ist b richtig?",
           "Fehler in Zeile □, richtig: b = □ cm", [1, 8], ["1", "48 : 6"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort das falsche Ergebnis 42 steht; der Fehler steckt aber schon in Zeile 1"),

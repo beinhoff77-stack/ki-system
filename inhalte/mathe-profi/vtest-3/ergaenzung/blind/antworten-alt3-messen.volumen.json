@@ -1,0 +1,86 @@
+{
+  "VT3-001": {
+    "antwort": 3,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer die Faktoren addiert (2 + 3 − 0,5 = 4,5), kommt auf eine andere Zahl. Das ist aber kein Mal-so-groß-Verhältnis.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte „Doppelte Kanten: 8-faches Volumen“ gilt nur für alle drei Kanten gleich. Dass man die Faktoren 2, 3 und 1/2 multipliziert, habe ich aus V = a · b · c geschlossen."
+  },
+  "VT3-002": {
+    "antwort": 24,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Volumen 6 · 4 · 8 = 192 cm³, ein Würfel mit 2 cm Kante hat 8 cm³, also 192 : 8 = 24. Zur Kontrolle: 3 · 2 · 4 = 24 Würfel nebeneinander, passend zur Karte „Schichten mal Würfel je Schicht“."
+  },
+  "VT3-003": {
+    "antwort": 40,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer nach der Gesamtzahl fragt (160 Würfel insgesamt) statt nach dem Mehr, kommt auf 160.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 4 · 5 · 6 = 120 und 4 · 5 · 8 = 160, Differenz 40. Die Karte zeigt nur das Volumen einzeln. Das Vergleichen zweier Volumen habe ich selbst gerechnet."
+  },
+  "VT3-005": {
+    "antwort": "B",
+    "unbekannte_woerter": ["dm³ (Kubikdezimeter, erst später erklärt)"],
+    "zweite_lesart": "Wer C für richtig hält, rechnet mit cm und liest das Ergebnis 300 000 falsch als dm³.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte „Volumen von Quader und Würfel“ rät, alle Kanten vorher umzurechnen (40 cm = 4 dm). Dort steht aber kein Beispiel für 2 m = 20 dm. Den Umgang mit dm³ habe ich aus dem Aufgabentext genommen (1 m = 10 dm)."
+  },
+  "VT3-006": {
+    "antwort": 480,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer 8 cm³ als Kantenlänge 8 cm liest (512 cm³ je Würfel), kommt auf 30 720 cm³.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 3 Schichten mal 4 · 5 Würfel je Schicht = 60 Würfel, 60 · 8 cm³ = 480 cm³. Die Karte gibt das Vorgehen Würfel je Schicht mal Schichten vor."
+  },
+  "VT3-015": {
+    "antwort": 112,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer die Gesamtmenge 160 l nennt statt der noch fehlenden Menge, hat eine andere Antwort.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Grundfläche 8 · 5 = 40 dm², Ziel 40 · 4 = 160 dm³ = 160 l, dann 160 − 48 = 112 l. Die Karte zeigt nur Höhe = Volumen : Grundfläche, nicht die Umkehrung auf das Volumen."
+  },
+  "VT3-019": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „doppelt so großes Volumen“ nicht als Verhältnis der Grundflächen sieht, käme auf D.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte gibt Höhe = Volumen : Grundfläche. Die umgestellte Form Grundfläche = Volumen : Höhe steht nicht dort. Ich habe sie aus derselben Formel umgestellt."
+  },
+  "VT3-020": {
+    "antwort": [7, 42],
+    "unbekannte_woerter": ["cm² (Flächeneinheit, auf den Karten nur dm²)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Höhe = 84 : 12 = 7 cm nach der Karte „Fehlende Kante und Füllhöhe“. Bei halber Höhe (3,5 cm) ergibt 12 · 3,5 = 42 cm³. Das Rechnen Grundfläche mal Höhe zeigt die Karte „Volumen von Quader“ mit 24 · 5 = 120."
+  },
+  "VT3-021": {
+    "antwort": 8,
+    "unbekannte_woerter": ["cm² (Flächeneinheit, auf den Karten nur dm²)"],
+    "zweite_lesart": "Wer 192 als Anzahl der Würfel liest, kommt auf 64 cm. Das passt nicht zum Text, der 192 cm³ angibt.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Grundfläche aus 3 Würfeln zu 2 cm = 6 cm und 2 Würfeln = 4 cm, also 24 cm². Höhe = 192 : 24 = 8 cm. Die Karten rechnen mit dm. Die Umrechnung auf cm und cm² habe ich selbst gemacht."
+  },
+  "VT3-022": {
+    "antwort": 12,
+    "unbekannte_woerter": ["parallel (Kanten parallel zu den Kartonkanten)"],
+    "zweite_lesart": "Wer nur das Volumen teilt (60 000 : 3 375 ≈ 17,8) und abrundet, kommt auf 17. Das passt nicht, weil nur ganze Päckchen zählen und sie gerade stehen müssen.",
+    "lesen": "einmal",
+    "unsicher": "mittel: In jeder Richtung abzählen und abrunden (50 : 15 = 3, 40 : 15 = 2, 30 : 15 = 2) steht nicht auf den Lernkarten. Dort kommen nur Schichten mal Würfel je Schicht vor."
+  },
+  "VT3-024": {
+    "antwort": [2, 30],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: 250 cm sind 2,5 m, also 4 · 3 · 2,5 = 30 m³. Die Karte „Volumen von Quader und Würfel“ verlangt das Umrechnen vorher. Die Angabe 1 m = 100 cm steht im Aufgabentext."
+  },
+  "VT3-027": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer annimmt, dass die 60 cm zusätzlich nur 2 Stunden brauchen (wie in A), kommt auf 4 Stunden und damit auf A.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 30 cm in 2 Stunden heißt 15 cm je Stunde. Dreimal so hoch braucht dreimal so lang, also 6 Stunden. Dass gleichmäßige Zunahme so funktioniert, steht nicht auf den Lernkarten. Das Wort „proportional“ fehlt dort."
+  }
+}

@@ -1,21 +1,21 @@
 """Denkfigur (idee) je Aufgabe: Kategorie|Kurzbeschreibung. Wird von bauen.py als Feld idee in die JSON-Dateien geschrieben.
 Die Kategorie beschreibt, was beim Lösen wirklich gedacht werden muss (nicht das Aufgabenformat)."""
 I = """
-001 was_waere_wenn|Kanten verdoppelt, verdreifacht, halbiert: Faktor für das Volumen
+001 umkehr|Quader mit gemischten Einheiten, Würfel mit gleichem Volumen, Kante gesucht
 002 zusammenhang|Würfel mit 2 cm Kante in einem Quader
 003 transfer|Quader wird höher: zusätzliche Einheitswürfel
 004 fehler|Fehler-Detektiv: Summe statt Produkt
 005 rechnung_waehlen|gemischte Einheiten, Rechnung in dm³ auswählen
 006 transfer|Würfel mit 8 cm³ in Schichten und Reihen
 007 groessenvergleich|Würfel und Quader, gleiche Kantensumme oder Volumen
-008 bruecke|Würfelbehälter, Liter und Anzahl über Kantenverhältnis
+008 bruecke|Becken zur Hälfte gefüllt, Gläser in ml (cm³ gleich ml)
 009 begruenden|Würfel mit 1 m Kante, Liter
 010 fehler|Fehler-Detektiv: cm³ in l falsch umgerechnet
 011 pruefen|welcher Quader fasst nicht genau 2 Liter
 012 groessenvergleich|zwei Behälter, Fassungsvermögen vergleichen
 013 darstellung|welche Angabe ist nicht dasselbe Volumen
 014 transfer|Wanne, Zufluss und Zeit
-015 umkehr|Wasser nachfüllen bis 4 dm Höhe
+015 umkehr|Wasser steht schon, Zugießen, neue Füllhöhe gesucht
 016 fehler|Fehler-Detektiv: Höhe aus Volumen
 017 rechnung_waehlen|welche Rechnung liefert die Höhe
 018 groessenvergleich|gleiches Volumen, Grundflächen vergleichen ohne Rechnen
@@ -29,7 +29,7 @@ I = """
 026 groessenvergleich|zwei Quader ohne Ausrechnen vergleichen
 027 zusammenhang|Wasserhöhe im Becken wächst mit der Zeit gleichmäßig
 028 was_waere_wenn|Länge verdoppelt, Breite halbiert
-029 parameter|gleiche relative Häufigkeit bei mehr Würfen
+029 umkehr|Anteil und Anzahl gegeben, Gesamtzahl erschließen, zwei Gruppen zusammen
 030 darstellung|Anteil als Bruch, Dezimalzahl, Prozent
 031 fehler|Fehler-Detektiv: relative Häufigkeit beim Würfeln
 032 pruefen|ist 30 % bei 8 Würfen überhaupt möglich
@@ -64,35 +64,35 @@ I = """
 061 darstellung|Mittelwert über Abweichungen von 100
 062 was_waere_wenn|Summe ändert sich um Plus und Minus, wie ändert sich der Mittelwert
 063 gegenbeispiel|größte Zahl streichen, Sonderfall alle Zahlen gleich
-064 begruenden|Geburtsmonat als Funktion, Wertemenge
+064 umkehr|Wertemenge von x² gegeben, mögliche Stellen suchen und zählen
 065 immer_nie|höchstens so viele Funktionswerte wie Elemente der Definitionsmenge
 066 umkehr|Definitionsmenge zu x² und gegebener Wertemenge, mehrere Stellen möglich
 067 fehler|Fehler-Detektiv: Wertemenge von x² − 4
 068 gegenbeispiel|welche Zuordnung ist keine Funktion
 069 mengen_deuten|Definitionslücken zweier Nenner
 070 mengen_deuten|Schnitt von D und W
-071 umkehr|Funktionswert 6 größer als bei x = 4, gesuchte Stelle
+071 verknuepfen|Preis gegeben, Stelle suchen, neue Strecke, neuer Preis
 072 zusammenhang|Unterschied zweier Stellen über die Steigung
 073 fehler|Fehler-Detektiv: doppelter Funktionswert heißt nicht doppelte Stelle
 074 rechnung_waehlen|Ansatz für das Füllen eines Beckens
 075 umkehr|zwei Stellen zu gegebenen Werten bei 2x − 10
 076 begruenden|Gleichung hat eine Lösung, die nicht zur Definitionsmenge gehört
 077 transfer|Parkplatz mit Höchstpreis
-078 groessenvergleich|Stellen mit f(x) kleiner als f(1), aus Punkten gelesen
-079 darstellung|Wertetabelle in Term übersetzen
+078 groessenvergleich|am gezeichneten Graphen Stellen mit f(x) kleiner als f(1) zählen
+079 darstellung|am Graphen der Geraden nach links weiterlesen
 080 zusammenhang|Stellen mit f(x) größer als f(0), aus Punkten gelesen
-081 groessenvergleich|Unterschied zweier Wertetabellen bleibt gleich
+081 groessenvergleich|zwei gezeichnete Geraden, Unterschied bleibt gleich
 082 gegenbeispiel|Wertetabelle: liegen die Punkte auf einer geraden Linie
 083 pruefen|Schnittpunkte mit den Achsen
 084 begruenden|Funktionswerte von −3x + 1 werden kleiner
-085 pruefen|welche Funktion enthält beide Punkte
+085 bruecke|Parameter aus zwei Punkten bestimmen, Werte bei x = 0 vergleichen
 086 begruenden|Punktprobe mit Begründung
 087 fehler|Fehler-Detektiv: Punktprobe
 088 pruefen|Beziehung zwischen a und b eines Punktes auf dem Graphen
-089 bruecke|gemeinsamer Punkt zweier Graphen
+089 transfer|gemeinsamer Punkt zweier Tarifgraphen, gleicher Preis
 090 immer_nie|Ursprung auf dem Graphen
 091 darstellung|Punkt auf dem Graphen im Sachzusammenhang deuten
-092 transfer|zwei Handytarife bei 8 GB vergleichen
+092 zusammenhang|zwei Tarife, ab welcher Menge ist der andere billiger
 093 was_waere_wenn|doppelte Strecke, doppelter Preis?
 094 fehler|Fehler-Detektiv: Handytarif
 095 pruefen|Streichholzmuster, Behauptung prüfen
@@ -106,14 +106,14 @@ I = """
 103 immer_nie|welche Aussage über Kreuzungswinkel gilt immer
 104 transfer|zwei gegenüberliegende Winkel zusammen 140°, Nachbarwinkel
 105 darstellung|Winkelfolgen um den Schnittpunkt
-106 transfer|Winkel um 4:30 Uhr, Stundenzeiger wandert weiter
+106 umkehr|Drehwinkel des Stundenzeigers gegeben, Uhrzeit erschließen, Winkel zwischen den Zeigern
 107 zusammenhang|Drehung von Minuten- und Stundenzeiger
 108 fehler|Fehler-Detektiv: kleinerer Winkel um 8:00 Uhr, überstumpfen Winkel genommen
 109 pruefen|Winkel um 3:15 Uhr gegen 3:00 Uhr
 110 immer_nie|Winkel zu den vollen Stunden
-111 groessenvergleich|kleinster Zeigerwinkel
+111 groessenvergleich|volle Stunden, an welcher ist der kleinere Winkel am größten
 112 umkehr|andere Uhrzeit mit gleichem Winkel
-113 zusammenhang|rechter Winkel in drei Teile im Verhältnis 1 : 2 : 3
+113 was_waere_wenn|rechter Winkel in drei Teile, jeder 10° größer als der vorige
 114 fehler|Fehler-Detektiv: Teile im Verhältnis 1 : 3
 115 umkehr|Torte: Zahl der Stücke aus dem Winkel je Stück
 116 groessenvergleich|Bruchteile verschiedener Winkel

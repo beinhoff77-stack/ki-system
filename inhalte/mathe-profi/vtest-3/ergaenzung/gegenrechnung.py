@@ -197,6 +197,13 @@ X[176] = len([x for x in range(-100, 101) if x * x == 25])
 
 # ======================= (weitere Themen: unten anfügen) =======================
 
+X[127] = 17 - F(26 - 17, 8 - 5) * 5
+X[132] = F(8) * (2 * F(24) / 8 * 2) / 2
+X[142] = [sorted([-4, 0, -9, 3, -1])[2], len([z for z in (-4, 0, -9, 3, -1) if z < 0])]
+X[147] = opt("Es ist kleiner als 8 000")
+X[152] = (-3 - 7) + 4
+X[157] = 3 - (6 - 11 - 4)
+X[172] = next(s for s in [(-1) ** (n + 1) + (-1) ** (n + 2) + (-1) ** (2 * n) for n in (1, 3, 5, 7, 9)] if all((-1) ** n == -1 for n in (1, 3, 5, 7, 9)))
 
 def lade():
     for p in sorted(DATEN.glob("*.json")):

@@ -155,6 +155,31 @@ def plaetze(out, seed=20261128):
         e["fehlbilder"].sort(key=lambda f: f["index"])
 
 
+def _alt_vorrat():
+    import auswahl_alt
+    return auswahl_alt.VORRAT
+
+
+def fd_tabelle(out):
+    """Fehler-Detektiv-Aufgaben: Die Zeilen "Zeile n: ..." kommen als Tabelle (f.grafik, typ tabelle, wird von der App gezeichnet),
+    im Text bleiben der Anlass und die Frage. Die App zeigt keine Zeilenumbrüche im Text, deshalb keine Zeilen im Fließtext."""
+    import re
+    for liste in out.values():
+        for e in liste:
+            f = e["aufgabe"]["f"]
+            zl = f["text"].split("\n")
+            idx = [i for i, z in enumerate(zl) if re.match(r"Zeile \d+: ", z)]
+            if not idx or "grafik" in f: continue
+            assert idx == list(range(idx[0], idx[-1] + 1)), (e.get("kennung"), "Zeilen nicht zusammenhängend")
+            rows = [[re.match(r"Zeile (\d+): ", zl[i]).group(1), re.sub(r"^Zeile \d+: ", "", zl[i])] for i in idx]
+            vor = " ".join(zl[:idx[0]]).strip(); nach = " ".join(zl[idx[-1] + 1:]).strip()
+            m = re.search(r" (In welcher Zeile|Wo steckt|In welcher|Welche Zeile)", rows[-1][1])
+            if m:    # Frage steht am Ende der letzten Zeile: abtrennen
+                nach = (rows[-1][1][m.start() + 1:] + " " + nach).strip(); rows[-1][1] = rows[-1][1][:m.start()]
+            f["text"] = (vor + " Die Schritte stehen in der Tabelle. " + nach).strip()
+            f["grafik"] = {"typ": "tabelle", "kopf": ["Zeile", "Das Kind schreibt"], "zeilen": rows}
+
+
 def zusammen(baus, kuerzel="VT3"):
     """Kennungen fortlaufend vergeben, Lernziele in Reihenfolge der Bauten."""
     n = 0
@@ -173,6 +198,10 @@ def zusammen(baus, kuerzel="VT3"):
         for e in feste:
             n += 1
             e["kennung"] = f"{kuerzel}-{n:03d}"
+            if n in _alt_vorrat():
+                e["vorrat"] = True
+                e["vorrat_grund"] = "Überzählig: je Lernziel werden 1 Test, 2 Korrektur und 2 Sicherung gespielt (" + _alt_vorrat()[n] + "); bleibt Vorrat, nicht im Einspielpaket"
         out[b.thema] = feste
     plaetze(out)
+    fd_tabelle(out)
     return out

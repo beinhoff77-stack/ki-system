@@ -1,0 +1,58 @@
+{
+  "VT3-029": {
+    "antwort": 25,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Man könnte fragen, wie viele Sechsen zusätzlich in den 120 neuen Würfen fallen. Dann wäre die Antwort 15 statt 25.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Lernkarte gibt nur Anteil = Anzahl : Gesamtzahl. Dass man den Anteil 10 : 80 = 0,125 auf 200 Würfe überträgt (0,125 · 200 = 25), steht nicht auf den Lernkarten. Das habe ich selbst gefolgert."
+  },
+  "VT3-033": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „größerer Teil“ wie „mehr Kinder“ liest, käme auf A, weil 9 mehr ist als 8.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Anteile 8 : 25 = 0,32 und 9 : 30 = 0,3 nach der Regel Anzahl : Gesamtzahl. Dass 32 % mehr ist als 30 %, ist klar. Warum die Klassengröße egal ist, steht zwar nicht ausdrücklich da, folgt aber aus dem Anteil."
+  },
+  "VT3-034": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Grenzen 0 % und 100 % stehen nicht ausdrücklich auf den Lernkarten. Ich habe sie aus Anzahl : Gesamtzahl und aus „alle zusammen 100 %“ geschlossen. Die Optionen A, C und D habe ich über Gegenbeispiele ausgeschlossen, das steht ebenfalls nicht auf den Karten."
+  },
+  "VT3-039": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Verhältnis (nur in Option C)"],
+    "zweite_lesart": "Wer meint, ohne Maßstab lasse sich kein Verhältnis bestimmen, wählt C.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Beide Säulen haben denselben Maßstab und die Achse beginnt bei 0. Die Höhen verhalten sich deshalb wie die Anzahlen (6 : 3 = 2). Die Karte nennt nur Höhe = Anzahl : Maßstab. Dass sich der Maßstab dabei herauskürzt, habe ich selbst gerechnet."
+  },
+  "VT3-044": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Fläche (gezeichnete Fläche)"],
+    "zweite_lesart": "Wer den Geldsack wie einen Körper sieht und Volumen meint, käme auf 8.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass sich bei doppelter Höhe und doppelter Breite die Fläche vervierfacht, steht nicht auf den Lernkarten. Der Block enthält keine Flächenrechnung. Ich habe mit Höhe mal Breite gerechnet: 2 · 2 = 4. Das Wort Fläche ist nicht erklärt."
+  },
+  "VT3-045": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „mehr“ prozentual liest (50 % gegen 10 %), käme auf A.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zuwachs in Personen ist die Differenz (6 − 4 = 2 bei A, 220 − 200 = 20 bei B). Dass man den Zuwachs als Differenz rechnet, steht nicht auf den Lernkarten. Die Aufgabe sagt aber ausdrücklich „in Personen gezählt“."
+  },
+  "VT3-046": {
+    "antwort": [2, 50],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer Zeile 1 für falsch hält, weil 10 Prozentpunkte nicht dasselbe sind wie 10 Prozent, käme auf Zeile 1 als ersten Fehler.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Lernkarten kennen nur Anteile, nicht die Änderung eines Anteils in Prozent des alten Werts. Den Unterschied zwischen 10 Prozentpunkten und 10 % des alten Werts habe ich aus dem Wort „seines alten Werts“ herausgelesen. Rechnung: 10 : 20 = 0,5, also 50 %."
+  },
+  "VT3-047": {
+    "antwort": 65,
+    "unbekannte_woerter": ["Anfangswert (im Aufgabentext durch 40 Stück erklärt)"],
+    "zweite_lesart": "Wer 26 durch den Endwert 66 teilt, kommt auf rund 39 %. Wer nur die drei Monate (60 auf 66) nimmt, kommt auf 10 %. Der Text verlangt aber den Anfangswert 40.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die prozentuale Zunahme (Änderung : alter Wert, mal 100) steht in keiner Lernkarte, dort kommen nur Anteile vor. Ich habe (66 − 40) : 40 = 0,65 gerechnet, also 65 %."
+  }
+}

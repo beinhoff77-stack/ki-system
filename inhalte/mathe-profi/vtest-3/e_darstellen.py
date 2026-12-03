@@ -8,13 +8,13 @@ B = Bau("daten.darstellen", "M6 3", {
 ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- relative_haeufigkeit ----------------
-B.zahl("relative_haeufigkeit", "test", 3, "parameter", None,
-       "Bei 80 Würfen fiel die Sechs 10-mal. Wie viele Sechsen wären es bei 200 Würfen, wenn die relative Häufigkeit der Sechs gleich bliebe?",
-       25, "10 : 80 · 200",
-       [(10, "10", "die Sechsen unverändert übernommen"),
-        (120, "200 − 80", "den Unterschied der Würfe als Sechsen angegeben"),
-        (20, "200 : 10", "die Zahl der Würfe durch die Sechsen geteilt")],
-       "Die relative Häufigkeit ist 10 : 80 = 0,125 = 12,5 %. Bei 200 Würfen sind 12,5 % davon 0,125 · 200 = 25 Sechsen.")
+B.zahl("relative_haeufigkeit", "test", 3, "umkehr", "umkehren",
+       "9 Kinder einer Klasse spielen Fußball, das sind 30 % der Klasse. 6 Kinder spielen Tennis, keins davon auch Fußball. Wie viel Prozent der Klasse spielen Fußball oder Tennis?",
+       50, "(9 + 6) : (9 : 0,3) · 100",
+       [(36, "30 + 6", "die 6 Kinder als 6 % zu den 30 % addiert"),
+        (15, "9 + 6", "die Zahl der Kinder als Prozentzahl angegeben"),
+        (20, "6 : (9 : 0,3) · 100", "nur den Anteil der Tennisspieler angegeben")],
+       "Anteil = Anzahl : Gesamtzahl. Aus 9 : Gesamtzahl = 0,3 folgt: Die Klasse hat 9 : 0,3 = 30 Kinder (9 Kinder sind 30 %, also 3 Kinder 10 %). Fußball oder Tennis: 9 + 6 = 15 Kinder. 15 : 30 = 0,5 = 50 %.", einheit="%")
 B.auswahl("relative_haeufigkeit", "korrektur", 2, "verknuepfen", "bruecke",
           "18 von 24 Kindern einer Klasse antworten bei einer Umfrage mit „ja“. Welche Angabe beschreibt diesen Anteil?",
           ["0,18", "0,75", "4/3", "0,24"],
@@ -77,9 +77,9 @@ B.zahl("saeulendiagramm", "test", 3, "parameter", None,
        [(10, "30 : (18 : 6)", "mit dem alten Maßstab gerechnet"),
         (5, "30 : 6", "durch die alte Säulenhöhe statt durch die Kinderzahl je cm geteilt"),
         (21, "9 + (30 − 18)", "den Unterschied der Kinderzahlen als cm zur neuen Höhe addiert")],
-       "Im neuen Diagramm ist die Säule für 18 Kinder 9 cm hoch, also steht 1 cm für 18 : 9 = 2 Kinder. Die Säule für 30 Kinder ist 30 : 2 = 15 cm hoch.", einheit="cm")
+       "Im neuen Diagramm ist die Säule für 18 Kinder 9 cm hoch, also steht 1 cm für 18 : 9 = 2 Kinder. Die Säule für 30 Kinder ist 30 : 2 = 15 cm hoch. Zweiter Weg: 30 Kinder sind 30 : 18 mal so viele wie 18 Kinder, also ist die Säule 30 · 9 : 18 = 15 cm hoch.", einheit="cm")
 B.luecken("saeulendiagramm", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Zeile 1: In einem Säulendiagramm (Achse beginnt bei 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule für „Rad“ ist 5,5 cm hoch, die Säule für „Bus“ ist 2 cm hoch.\nZeile 3: Mit dem Rad fahren also 5,5 − 2 = 3,5 Kinder mehr als mit dem Bus.\nZeile 4: Das sind nicht viele Kinder mehr. " + ZF + "wie viele Kinder fahren richtig mehr mit dem Rad?",
+          "Kinder kommen mit dem Rad oder dem Bus zur Schule.\nZeile 1: Im Säulendiagramm (Achse ab 0) steht 1 cm für 6 Kinder.\nZeile 2: Die Säule „Rad“ ist 5,5 cm, die Säule „Bus“ 2 cm hoch.\nZeile 3: Mit dem Rad fahren 5,5 − 2 = 3,5 Kinder mehr.\nZeile 4: Das sind nicht viele Kinder mehr. " + ZF + "wie viele Kinder fahren richtig mehr mit dem Rad?",
           "Fehler in Zeile □, richtig: □ Kinder", [3, 21], ["3", "(5,5 − 2) · 6"],
           [(2, 45, "(5,5 + 2) · 6", "die Höhen addiert statt den Unterschied gebildet"),
            (2, 33, "5,5 · 6", "nur die Rad-Säule in Kinder umgerechnet")],
@@ -98,12 +98,12 @@ B.auswahl("saeulendiagramm", "korrektur", 2, "darstellung", None,
 B.auswahl("saeulendiagramm", "korrektur", 2, "begruenden", None,
           "In einem Säulendiagramm mit einem einzigen Maßstab, dessen Achse bei 0 beginnt, ist die Säule „Rad“ 6 cm und die Säule „Bus“ 3 cm hoch. Welche Aussage stimmt?",
           ["Es fahren 3 Kinder mehr mit dem Rad als mit dem Bus, denn der Höhenunterschied der Säulen beträgt 3 cm.",
-           "Über das Verhältnis lässt sich nichts sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
+           "Wie viele Kinder mehr es sind, lässt sich nicht sagen, denn der Maßstab des Diagramms ist nicht bekannt.",
            "Mit dem Rad fahren doppelt so viele Kinder wie mit dem Bus, denn 6 cm sind doppelt so viel wie 3 cm.",
            "Mit dem Rad fahren dreimal so viele Kinder wie mit dem Bus, denn der Höhenunterschied beträgt 3 cm."],
           2,
           {0: "Höhenunterschied in cm mit einem Unterschied in Kindern gleichgesetzt",
-           1: "übersehen, dass das Verhältnis vom Maßstab nicht abhängt",
+           1: "übersehen, dass das Doppelte vom Maßstab nicht abhängt",
            3: "den Höhenunterschied als Faktor gelesen"},
           "Bei Achsenbeginn 0 gilt: doppelt so hohe Säule, doppelt so viele Kinder. 6 : 3 = 2. Der Maßstab ändert daran nichts.")
 B.auswahl("saeulendiagramm", "sicherung", 3, "darstellung", None,
@@ -144,7 +144,7 @@ B.zahl("irrefuehrend", "test", 3, "darstellung", None,
        [(50, "(6 − 4) : 4 · 100", "die Säulenhöhen verglichen und den Achsenbeginn ignoriert"),
         (2, "6 − 4", "den Höhenunterschied von 2 cm als Prozentzahl angegeben"),
         (200, "(6 − 4) · 100", "die Zunahme von 200 Besuchern als Prozentzahl angegeben")],
-       "Die Achse beginnt nicht bei 0. Im Mai kamen 4 600 + 4 · 100 = 5 000 Besucher, im Juni 4 600 + 6 · 100 = 5 200. Der Unterschied ist 200 Besucher, das sind 200 : 5 000 = 4 % mehr. Die Säulen sehen aus, als hätte sich die Zahl um die Hälfte erhöht.", einheit="%")
+       "Die Achse beginnt nicht bei 0. Im Mai kamen 4 600 + 4 · 100 = 5 000 Besucher, im Juni 4 600 + 6 · 100 = 5 200. Der Unterschied ist 200 Besucher, das sind 200 : 5 000 = 4 % mehr. Bezugswert ist der Mai mit 5 000 Besuchern: 200 : 5 000 = 4 %, nicht durch den Juni-Wert teilen. Die Säulen sehen aus, als hätte sich die Zahl um die Hälfte erhöht.", einheit="%")
 B.zahl("irrefuehrend", "korrektur", 2, "darstellung", None,
        "Ein Diagramm zeigt statt Säulen Geldsäcke. Der Sack für 2 Millionen Euro ist doppelt so hoch und doppelt so breit gezeichnet wie der Sack für 1 Million Euro. Wie viel Mal so groß ist die gezeichnete Fläche des größeren Sacks?",
        4, "2 · 2",
@@ -164,11 +164,11 @@ B.auswahl("irrefuehrend", "korrektur", 2, "begruenden", None,
            3: "die Prozentzahlen geteilt und als Erfolg gedeutet"},
           "A: 6 − 4 = 2 neue Mitglieder, B: 220 − 200 = 20 neue Mitglieder. Ein großer Prozentsatz von einem kleinen Ausgangswert kann eine kleine Anzahl sein; die Prozentzahlen gehören zu verschieden großen Ausgangswerten.")
 B.luecken("irrefuehrend", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Der Anteil der Kinder, die im Verein Fußball spielen, stieg von 20 % auf 30 %.\nZeile 1: Der Anteil ist um 10 gestiegen, denn 30 − 20 = 10.\nZeile 2: Der Anteil ist also um 10 % seines alten Werts gestiegen.\nZeile 3: Der Verein darf werben: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. " + ZF + "um wie viel Prozent seines alten Werts ist der Anteil wirklich gestiegen?",
+          "Der Anteil der Fußballspieler im Verein stieg von 20 % auf 30 %. „10 Prozentpunkte“ heißt: Die Prozentzahl wurde um 10 größer.\nZeile 1: Der Anteil ist um 10 Prozentpunkte gestiegen.\nZeile 2: Der Anteil ist also um 10 % seines alten Werts gestiegen.\nZeile 3: Der Verein wirbt: „Nur 10 % mehr Fußballer.“\nZeile 4: Das klingt nach wenig. " + ZF + "um wie viel Prozent seines alten Werts ist der Anteil wirklich gestiegen?",
           "Fehler in Zeile □, wirklich um □ %", [2, 50], ["2", "(30 − 20) : 20 · 100"],
           [(2, 10, "30 − 20", "den Unterschied 10 als Prozentzahl angegeben"),
            (2, 150, "30 : 20 · 100", "den neuen Anteil als Anteil des alten (150 %) statt als Zunahme angegeben")],
-          "Zeile 2 ist falsch: Der Anteil steigt um 10 von 20, das ist 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.")
+          "Zeile 1 ist richtig: 30 − 20 = 10 Prozentpunkte. Zeile 2 ist falsch: Der Anteil steigt um 10 von 20, das ist 10 : 20 = 0,5, also um 50 %. Der Anteil ist von 20 % auf 30 % gestiegen, das ist die Hälfte mehr.")
 B.zahl("irrefuehrend", "sicherung", 2, "darstellung", None,
        "Eine Zeitung zeigt nur die letzten drei Monate: Dort steigen die Verkäufe von 60 auf 66 Stück. Im ganzen Jahr stiegen sie von 40 auf 66 Stück. Um wie viel Prozent ihres Anfangswerts (40 Stück) sind die Verkäufe im ganzen Jahr gestiegen?",
        65, "26 : 40 · 100",

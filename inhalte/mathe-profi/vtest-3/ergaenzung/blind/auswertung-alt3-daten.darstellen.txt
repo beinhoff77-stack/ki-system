@@ -1,0 +1,9 @@
+VT3-029: ok  Soll 25.0 Ist 25.0 | unbekannte Wörter [] | zweite Lesart Man könnte fragen, wie viele Sechsen zusätzlich in den 120 neuen Würfen fallen. Dann wäre die Antwort 15 statt 25. | einmal gelesen
+VT3-033: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wer „größerer Teil“ wie „mehr Kinder“ liest, käme auf A, weil 9 mehr ist als 8. | einmal gelesen
+VT3-034: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-039: ok  Soll B Ist B | unbekannte Wörter ['Verhältnis (nur in Option C)'] | zweite Lesart Wer meint, ohne Maßstab lasse sich kein Verhältnis bestimmen, wählt C. | einmal gelesen
+VT3-044: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Fläche (gezeichnete Fläche)'] | zweite Lesart Wer den Geldsack wie einen Körper sieht und Volumen meint, käme auf 8. | einmal gelesen
+VT3-045: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Wer „mehr“ prozentual liest (50 % gegen 10 %), käme auf A. | einmal gelesen
+VT3-046: ok  Soll [2.0, 50.0] Ist [2.0, 50.0] | unbekannte Wörter [] | zweite Lesart Wer Zeile 1 für falsch hält, weil 10 Prozentpunkte nicht dasselbe sind wie 10 Prozent, käme auf Zeile 1 als ersten Fehler. | einmal gelesen
+VT3-047: ok  Soll 65.0 Ist 65.0 | unbekannte Wörter ['Anfangswert (im Aufgabentext durch 40 Stück erklärt)'] | zweite Lesart Wer 26 durch den Endwert 66 teilt, kommt auf rund 39 %. Wer nur die drei Monate (60 auf 66) nimmt, kommt auf 10 %. Der Text verlangt aber den Anfangswert 40. | einmal gelesen
+8 Aufgaben, 7 mit Befund

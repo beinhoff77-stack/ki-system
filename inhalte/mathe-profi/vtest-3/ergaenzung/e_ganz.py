@@ -10,13 +10,15 @@ B = Bau("zahlen.ganz", "M5 1 Natürliche und ganze Zahlen – Addition und Subtr
 ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- deuten ----------------
-B.luecken("deuten", "test", 3, "parameter", None,
-          "Ein Roboter geht auf einer geraden Linie.\nErste Regel: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Regel: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
+_e = B.luecken("deuten", "test", 3, "parameter", None,
+          "Ein Roboter geht auf einer geraden Linie. Für zwei Regeln steht in der Tabelle, was plus und was minus heißt. Welche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
           "Erste Regel: □, zweite Regel: □", [-3, 2], ["0 − 3", "2"],
           [(1, 3, "3", "die Schritte nach hinten ohne Minus geschrieben"),
            (2, -2, "0 − 2", "die erste Regel auch für den zweiten Weg benutzt: nach hinten wäre dort −2"),
            (1, 2, "2", "die Zahl der Schritte 3 mit der Zahl der zweiten Aufgabe verwechselt")],
-          "Bei der ersten Regel zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Regel zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird vereinbart; zur Gegenrichtung gehört dann das Minus.")["idee"] = "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist"
+          "Bei der ersten Regel zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Regel zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird vereinbart; zur Gegenrichtung gehört dann das Minus.")
+_e["aufgabe"]["f"]["grafik"] = {"typ": "tabelle", "kopf": ["Regel", "Der Roboter"], "zeilen": [["Erste", "nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten."], ["Zweite", "nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten."]]}
+_e["idee"] = "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist"
 B.luecken("deuten", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind schreibt Angaben als Zahlen mit Einheit.\n" +
           "Zeile 1: Auf dem Konto liegen 25 € Geld: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\n" + ZF + "wie muss die Zahl dort richtig heißen?",
@@ -60,15 +62,15 @@ B.auswahl("deuten", "sicherung", 2, "darstellung", None,
 
 # ---------------- ordnen ----------------
 B.luecken("ordnen", "test", 3, "transfer", None,
-          "Die Zahlen −4, 0, −9, 3 und −1 sollen von der kleinsten zur größten Zahl geordnet werden.",
-          "□ < □ < □ < □ < □", [-9, -4, -1, 0, 3], ["0 − 9", "0 − 4", "0 − 1", "0", "3"],
-          [(1, 0, "0", "nach dem Abstand zur 0 geordnet: die 0 steht dann ganz links"),
-           (1, -4, "0 − 4", "die Zahl −9 übersehen und mit −4 begonnen"),
-           (5, -9, "0 − 9", "nach dem Abstand zur 0 geordnet: −9 steht dann ganz rechts")],
-          "Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner. Also −9 < −4 < −1, dann die 0, dann die 3.")["idee"] = "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen"
+          "Die Zahlen −4, 0, −9, 3 und −1 werden von klein nach groß geordnet. Welche Zahl steht an dritter Stelle, und wie viele Zahlen stehen links von 0?",
+          "Dritte Zahl: □, links von 0: □ Zahlen", [-1, 3], ["0 − 1", "3"],
+          [(1, -4, "0 − 4", "nach dem Abstand zur 0 geordnet: an dritter Stelle steht dann −4"),
+           (2, 2, "2", "die Zahl −1 nicht mitgezählt"),
+           (2, 4, "4", "die Zahl 0 selbst mitgezählt")],
+          "Geordnet: −9 < −4 < −1 < 0 < 3. An dritter Stelle steht −1. Links von 0 stehen −9, −4 und −1, das sind 3 Zahlen. Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner.")["idee"] = "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen, Stellung bestimmen"
 B.luecken("ordnen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden.\n" +
-          "Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4.\nZeile 2: Weiter links heißt kleiner.\nZeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9.\nZeile 4: Von klein nach groß: −2, −9, 0, 4.\n" + ZF + "welche Zahl ist richtig die kleinste?",
+          "Zeile 1: −9 und −2 liegen links von 0 und 4.\nZeile 2: Weiter links heißt kleiner.\nZeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 < 9.\nZeile 4: Von klein nach groß: −2, −9, 0, 4.\n" + ZF + "welche Zahl ist richtig die kleinste?",
           "Fehler in Zeile □, kleinste Zahl: □", [3, -9], ["3", "0 − 9"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Reihenfolge steht; entstanden ist sie aber in Zeile 3"),
            (2, -2, "0 − 2", "die kleinste Zahl aus der falschen Zeile 3 übernommen"),
@@ -102,16 +104,16 @@ B.auswahl("ordnen", "sicherung", 2, "transfer", None,
 
 # ---------------- schriftlich_plus_minus ----------------
 B.auswahl("schriftlich_plus_minus", "test", 3, "begruenden", None,
-          "Ein Kind rechnet schriftlich 4 873 + 2 968 und erhält 7 741. Zur Kontrolle macht es den Überschlag 4 900 + 3 000 = 7 900 und sagt: „7 741 passt ungefähr zu 7 900, also stimmt mein Ergebnis.“ Welche Aussage stimmt?",
-          ["Falsch, richtig ist 7 841, denn ein Überschlag zeigt nur grobe Fehler.",
-           "Es stimmt, denn Überschlag und Ergebnis liegen nahe beieinander.",
-           "Falsch, denn der Überschlag hätte genau 7 741 ergeben müssen.",
-           "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen."],
+          "Ein Kind rundet 4 873 auf 5 000 und 2 968 auf 3 000 und rechnet den Überschlag 5 000 + 3 000 = 8 000. Welche Aussage über das genaue Ergebnis von 4 873 + 2 968 stimmt, ohne schriftlich zu rechnen?",
+          ["Es ist kleiner als 8 000, denn beide Zahlen wurden aufgerundet.",
+           "Es ist größer als 8 000, denn beim Runden geht immer etwas verloren.",
+           "Es ist genau 8 000, denn ein Überschlag ist das richtige Ergebnis.",
+           "Das lässt sich nicht sagen, denn ein Überschlag ist nur ungefähr."],
           0,
-          {1: "den Überschlag als Beweis genommen: auch ein falsches Ergebnis kann nahe am Überschlag liegen",
+          {1: "gedacht, dass Runden immer etwas wegnimmt, obwohl hier beide Zahlen nach oben gerundet wurden",
            2: "den Überschlag mit dem genauen Ergebnis verwechselt: er rechnet mit gerundeten Zahlen",
-           3: "eine erfundene Regel für erlaubte Abweichungen benutzt"},
-          "Schriftlich: 4 873 + 2 968 = 7 841. Das Kind hat den Übertrag bei den Hundertern vergessen und 7 741 erhalten. Der Überschlag 7 900 liegt nahe an 7 841 und auch nahe an 7 741; er findet einen Fehler von 100 nicht. Er hilft nur, grobe Fehler zu erkennen.")["idee"] = "ueberschlag|Grenzen des Überschlags beim Kontrollieren"
+           3: "nicht erkannt, dass die Richtung des Rundens etwas über das Ergebnis aussagt"},
+          "5 000 ist größer als 4 873 und 3 000 ist größer als 2 968. Wer zwei Zahlen vergrößert, bekommt eine größere Summe. Also ist 4 873 + 2 968 kleiner als 8 000. Der Überschlag gibt hier eine obere Grenze. (Schriftlich: 7 841, das ist tatsächlich kleiner als 8 000.)")["idee"] = "ueberschlag|aus der Richtung des Rundens auf eine Grenze für das Ergebnis schließen"
 B.luecken("schriftlich_plus_minus", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind rechnet schriftlich 468 + 357.\n" +
           "Zeile 1: Einer: 8 + 7 = 15, schreibe 5, Übertrag 1.\nZeile 2: Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1.\nZeile 3: Hunderter: 4 + 3 = 7, schreibe 7.\nZeile 4: Das Ergebnis ist 725.\n" + ZF + "wie heißt das Ergebnis richtig?",
@@ -121,11 +123,11 @@ B.luecken("schriftlich_plus_minus", "korrektur", 2, "fehler", "fehler_detektiv",
            (2, 815, "468 + 357 − 10", "beim Übertrag der Zehner statt der Hunderter einen Fehler gemacht")],
           "In Zeile 3 fehlt der Übertrag 1 aus den Zehnern: 4 + 3 + 1 = 8. Das Ergebnis ist 825. Überschlag: 470 + 360 = 830.")["idee"] = "fehler|Fehler-Detektiv: Übertrag bei den Hundertern vergessen"
 B.zahl("schriftlich_plus_minus", "korrektur", 2, "umkehr", None,
-       "Beim schriftlichen Addieren fehlt in der zweiten Zahl eine Ziffer: 354 + 2□8 = 602. Welche Ziffer steht an der Stelle □?",
+       "Beim schriftlichen Addieren ist die mittlere Ziffer der zweiten Zahl unleserlich: 354 + 2?8 = 602. Welche Ziffer gehört auf das Fragezeichen?",
        4, "(602 − 354 − 200 − 8) : 10",
-       [(5, "10 − 5", "den Übertrag aus den Einern vergessen: dann müsste 5 + □ = 10 sein"),
+       [(5, "10 − 5", "den Übertrag aus den Einern vergessen: dann müsste 5 + ? = 10 sein"),
         (0, "0", "die Ziffer der Summe an der Zehnerstelle übernommen")],
-       "Einer: 4 + 8 = 12, schreibe 2, Übertrag 1. Zehner: 5 + □ + 1 muss mit der Ziffer 0 enden, also 5 + □ + 1 = 10 und □ = 4. Probe: 354 + 248 = 602.")["idee"] = "ziffernraetsel|fehlende Ziffer bei Übertrag"
+       "Einer: 4 + 8 = 12, schreibe 2, Übertrag 1. Zehner: 5 + ? + 1 muss mit der Ziffer 0 enden, also 5 + ? + 1 = 10 und ? = 4. Probe: 354 + 248 = 602.")["idee"] = "ziffernraetsel|fehlende Ziffer bei Übertrag"
 B.auswahl("schriftlich_plus_minus", "sicherung", 2, "begruenden", None,
           "Beim schriftlichen Addieren steht in der Einerstelle 8 + 7 = 15. Man schreibt nur die 5 hin und merkt sich die 1. Warum ist das so?",
           ["Weil die 1 für 1 Zehner steht und deshalb zu den Zehnern gezählt wird.",
@@ -147,12 +149,12 @@ B.zahl("schriftlich_plus_minus", "sicherung", 3, "umkehr", None,
 
 # ---------------- umkehraufgabe ----------------
 B.zahl("umkehraufgabe", "test", 3, "umkehr", None,
-       "In der Gleichung x + a = −2 steht a für eine ganze Zahl (… −2, −1, 0, 1, …). Die Gleichung hat die Lösung x = 5. Welche Zahl ist a?",
-       -7, "(0 − 2) − 5",
-       [(7, "2 + 5", "das Minus der −2 nicht beachtet"),
-        (3, "(0 − 2) + 5", "die Umkehraufgabe falsch herum gerechnet: plus statt minus"),
-        (-3, "2 − 5", "das Vorzeichen von −2 weggelassen und dann abgezogen")],
-       "Setzt man x = 5 ein, gilt 5 + a = −2. Die Umkehraufgabe von „5 +“ ist „− 5“: a = −2 − 5 = −7. Probe: 5 + (−7) = −2.")["idee"] = "unbekannte_stelle|nicht x, sondern die Zahl a in der Gleichung gesucht"
+       "Für zwei ganze Zahlen gilt x + 7 = −3 und y − 4 = x. Wie groß ist y?",
+       -6, "((0 − 3) − 7) + 4",
+       [(-14, "((0 − 3) − 7) − 4", "bei y − 4 = x die Umkehraufgabe falsch herum gerechnet: minus 4 statt plus 4"),
+        (-10, "(0 − 3) − 7", "nur x bestimmt und y vergessen"),
+        (8, "((0 − 3) + 7) + 4", "bei x + 7 = −3 die Umkehraufgabe falsch herum gerechnet: plus 7 statt minus 7")],
+       "Erst x: Die Umkehraufgabe zu „+ 7“ ist „− 7“, also x = −3 − 7 = −10. Dann y: Aus y − 4 = x folgt y = x + 4 = −10 + 4 = −6. Probe: −10 + 7 = −3 und −6 − 4 = −10.")["idee"] = "kette|zwei Gleichungen nacheinander umkehren"
 B.luecken("umkehraufgabe", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind löst die Gleichung x − 6 = −2.\n" +
           "Zeile 1: Die Umkehraufgabe zu − 6 ist + 6.\nZeile 2: Also gilt x = −2 + 6.\nZeile 3: Das ergibt x = −8.\nZeile 4: Die Lösung ist x = −8.\n" + ZF + "wie lautet die richtige Lösung?",
@@ -191,13 +193,13 @@ B.auswahl("umkehraufgabe", "sicherung", 2, "begruenden", None,
 
 # ---------------- sach ----------------
 B.zahl("sach", "test", 3, "transfer", "anwenden",
-       "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad. Bis zum Morgen sinkt es von der Mitternachtstemperatur aus um weitere 4 Grad. Welche Temperatur zeigt es am Morgen?",
-       -9, "(6 − 11) − 4",
-       [(-5, "6 − 11", "nur den ersten Abfall gerechnet"),
-        (13, "6 + 11 − 4", "den ersten Abfall als Anstieg gerechnet"),
-        (-1, "(6 − 11) + 4", "den zweiten Abfall als Anstieg gerechnet")],
-       "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Probe: 6 − 11 − 4 = −9.",
-       einheit="°C")["idee"] = "kette|zwei Temperaturabfälle hintereinander"
+       "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen um weitere 4 Grad. Bis zum nächsten Mittag steigt es auf 3 °C. Um wie viele Grad ist es vom Morgen bis zu diesem Mittag gestiegen?",
+       12, "3 − ((6 − 11) − 4)",
+       [(6, "9 − 3", "die Morgentemperatur −9 °C als +9 °C gerechnet"),
+        (3, "3", "den Mittagswert als Anstieg angegeben"),
+        (-6, "(0 − 9) + 3", "Morgenwert und Mittagswert addiert statt den Unterschied gebildet")],
+       "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Vom Morgen (−9 °C) bis 3 °C sind es erst 9 Grad bis zur 0 und dann noch 3 Grad: 12 Grad. Probe: −9 + 12 = 3.",
+       einheit="Grad")["idee"] = "kette|zwei Temperaturabfälle, dann Anstieg über die Null"
 B.luecken("sach", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab.\n" +
           "Zeile 1: Der Startwert ist −12 €.\nZeile 2: Einzahlen ist plus: −12 + 20 = −8.\nZeile 3: Abheben ist minus: −8 − 15 = −23.\nZeile 4: Eva hat jetzt −23 €.\n" + ZF + "wie viel € zeigt das Konto richtig am Ende?",

@@ -1,0 +1,51 @@
+{
+  "VT3-050": {
+    "antwort": 10,
+    "unbekannte_woerter": ["multipliziert (Wort nicht erklärt; die Lernkarte nutzt das Zeichen ·)"],
+    "zweite_lesart": "Wer „dann um 4 verringert“ vor dem Malnehmen liest, rechnet 3 · (m − 4) = 26 und bekommt m = 38/3, also etwa 12,67.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass der Mittelwert eine Rechnung mit jedem Wert mitmacht (neuer Mittelwert = 3 · alter Mittelwert − 4), steht nicht auf den Lernkarten. Die Karte sagt nur Summe : Anzahl. Ich habe 3m − 4 = 26 gesetzt."
+  },
+  "VT3-055": {
+    "antwort": 14,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer das fünfte Kind mit dem neuen Mittelwert 10 gleichsetzt, kommt auf 10 €.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Summe = Mittelwert · Anzahl (steht in der Merke): 4 · 9 = 36 und 5 · 10 = 50, also 50 − 36 = 14. Die Rückwärts-Lernkarte kommt erst im nächsten Block, die Merke reicht aber."
+  },
+  "VT3-056": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer den neuen Mittelwert aus den Gewichten 10 und 60 bildet, also (10 + 60) : 2, kommt auf B mit 35 kg.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die fünf alten Hunde wiegen zusammen 50 kg. Mit dem sechsten sind es 110 kg, geteilt durch 6 ergibt rund 18,3 kg. Die Regel steht auf der Karte „Arithmetisches Mittel berechnen“."
+  },
+  "VT3-057": {
+    "antwort": 8,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: Zwei Mittelwerte mit verschiedenen Weglassungen müssen über die Gesamtsumme zusammenkommen: 4 · 10 = 40 ohne das beste Kind, also 40 + 20 = 60 insgesamt. Die Karte „Rückwärts rechnen“ zeigt nur einen fehlenden Wert aus einem einzigen Mittel. Das Verknüpfen zweier Mittel ist nicht erklärt."
+  },
+  "VT3-060": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „mindestens 10“ als „mehr als 10“ liest, findet C nicht sicher (10, 10, 10, 10 hat den Mittelwert 10). Dann hätte ich keine sichere Antwort.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte gibt nur Mittelwert = Summe : Anzahl. Um A, B und D zu widerlegen, muss ich Gegenbeispiele bauen, zum Beispiel 1, 1, 1, 37 für D. Das ist eigenes Denken, nicht auf den Karten."
+  },
+  "VT3-061": {
+    "antwort": [5, 101],
+    "unbekannte_woerter": ["Vorzeichen (+ und −)"],
+    "zweite_lesart": "Wer nur den Mittelwert der Abstände nennt, bekommt 1 statt 101. Der Text fragt aber nach dem Mittelwert der Zahlen.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Karten lehren nur Summe : Anzahl. Das Rechnen mit Abständen zu 100, also mit negativen Zahlen, und das Verschieben um 100 sind nicht erklärt. Zur Kontrolle habe ich 98 + 101 + 103 + 99 + 104 = 505 und 505 : 5 = 101 gerechnet."
+  },
+  "VT3-063": {
+    "antwort": "D",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „höchstens 12“ als „genau 12“ liest, käme auf B. Das ist nur richtig, wenn alle fünf Zahlen gleich sind.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass die größte Zahl mindestens so groß ist wie der Mittelwert, begründe ich über die Summe 60 (fünf Zahlen mit Mittel 12). Das steht nicht auf den Lernkarten."
+  }
+}

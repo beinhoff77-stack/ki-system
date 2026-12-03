@@ -47,4 +47,5 @@ def zusammen(baus, kuerzel="VT3", start=START, seed=20261203):
             e["kennung"] = f"{kuerzel}-{n:03d}"
         out.setdefault(b.thema, []).extend(feste)
     kern.plaetze(out, seed=seed)
+    kern.fd_tabelle(out)
     return out

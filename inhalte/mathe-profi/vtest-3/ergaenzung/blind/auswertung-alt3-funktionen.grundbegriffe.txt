@@ -1,0 +1,16 @@
+VT3-064: ok  Soll C Ist C | unbekannte Wörter ['Funktionswert (kommt in Option A vor)'] | zweite Lesart Wer glaubt, dass alle zwölf Monate vorkommen müssen, käme auf B. | einmal gelesen
+VT3-065: ok  Soll A Ist A | unbekannte Wörter ['Funktionswert'] | zweite Lesart Wer Funktion so liest, dass jede Ausgabe nur einmal vorkommen darf, käme auf B. | einmal gelesen
+VT3-067: ok  Soll [3.0, 3.0] Ist [3.0, 3.0] | unbekannte Wörter ['x² (Quadrat, Hochzahl)', 'Funktionswert'] | zweite Lesart - | einmal gelesen
+VT3-069: ok  Soll [1.0, 4.0] Ist [1.0, 4.0] | unbekannte Wörter ['Nenner (unten im Bruch)'] | zweite Lesart Wer die Vorzeichen vertauscht und x − 4 als x + 4 liest, nennt −4 und −1. | einmal gelesen
+VT3-071: ok  Soll 6.0 Ist 6.0 | unbekannte Wörter [] | zweite Lesart Wer „um 6 größer“ als „sechsmal so groß“ liest (f(a) = 42), bekommt a = 47/3, also keine ganze Zahl. | einmal gelesen
+VT3-072: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart Wer b − a statt a − b rechnet, bekommt −5. Der Text verlangt aber a − b. | einmal gelesen
+VT3-074: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wer „Nach wie vielen Minuten“ mit f(30) verwechselt, wählt A. Das liefert den Wasserstand 68 l und nicht die Zeit. | einmal gelesen
+VT3-075: ok  Soll [7.0, 2.0] Ist [7.0, 2.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-078: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart Wer „kleiner als“ als „kleiner oder gleich“ liest, zählt zusätzlich x = 1 und x = 5 und kommt auf 5. | einmal gelesen
+VT3-080: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Wer die Koordinaten (x | y) vertauscht liest, zählt anders. | einmal gelesen
+VT3-081: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-084: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-085: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Wer nur den Punkt P prüft, findet B, C und D alle passend und kommt auf eine andere Antwort. | einmal gelesen
+VT3-092: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['Tarif (Preisplan, auf den Karten nur als Handytarif genannt)'] | zweite Lesart Wer nach dem Preis des billigeren Tarifs fragt, nennt 19 €. | einmal gelesen
+VT3-098: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Wer 15 als Zeit liest, nennt B (leer nach 15 Stunden). | einmal gelesen
+15 Aufgaben, 12 mit Befund

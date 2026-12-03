@@ -9,13 +9,13 @@ B = Bau("messen.volumen", "M6 2", {
 ZF = "In welcher Zeile steckt der erste Fehler, und wie "
 
 # ---------------- quader ----------------
-B.zahl("quader", "test", 3, "parameter", None,
-       "Bei einem Quader wird die Länge verdoppelt, die Breite verdreifacht und die Höhe halbiert. Das Volumen wird dadurch wie viel Mal so groß?",
-       3, "2 · 3 · 0,5",
-       [(5.5, "2 + 3 + 0,5", "die Faktoren addiert statt multipliziert"),
-        (6, "2 · 3", "die Halbierung der Höhe vergessen"),
-        (12, "2 · 3 · 2", "die Höhe verdoppelt statt halbiert")],
-       "Jede Kante ändert das Volumen mit ihrem Faktor: 2 · 3 · 0,5 = 3. Das Volumen wird 3-mal so groß.")
+B.zahl("quader", "test", 3, "umkehr", "umkehren",
+       "Ein Quader ist 9 dm lang, 30 cm breit und 10 cm hoch. Ein Würfel hat dasselbe Volumen. Wie lang ist die Kante des Würfels in cm?",
+       30, "3 · 10",
+       [(3, "9 · 3 · 1 : 9", "die Kante in dm statt in cm angegeben"),
+        (90, "9 · 10", "die Länge des Quaders (9 dm) als Würfelkante genommen und in cm umgerechnet"),
+        (2700, "9 · 30 · 10", "die Maße ohne Umrechnen malgenommen und das Volumen als Kante angegeben")],
+       "Erst alle Kanten in dm: 9 dm, 3 dm, 1 dm. Volumen 9 · 3 · 1 = 27 dm³. Beim Würfel gilt V = a · a · a, und 3 · 3 · 3 = 27, also a = 3 dm = 30 cm. Probe: 30 · 30 · 30 = 27 000 cm³ = 90 · 30 · 10.", einheit="cm")
 B.zahl("quader", "korrektur", 2, "transfer", "anwenden",
        "Wie viele Würfel mit 2 cm Kante passen genau in einen Quader, der 6 cm lang, 4 cm breit und 8 cm hoch ist?",
        24, "6 · 4 · 8 : 8",
@@ -68,12 +68,12 @@ B.auswahl("quader", "sicherung", 3, "begruenden", None,
 
 # ---------------- liter ----------------
 B.zahl("liter", "test", 3, "verknuepfen", "bruecke",
-       "Ein würfelförmiger Behälter fasst genau einen Liter und ist 10 cm hoch. Wie viele solche Behälter braucht man, um einen würfelförmigen Behälter mit 1,5 m Kantenlänge vollständig zu füllen?",
-       3375, "(150 : 10) · (150 : 10) · (150 : 10)",
-       [(15, "150 : 10", "nur eine Kante verglichen: 15 Behälter in einer Reihe"),
-        (225, "(150 : 10) · (150 : 10)", "nur eine Schicht gezählt, die Höhe vergessen"),
-        (1500, "1,5 · 1000", "1 m³ als 1 000 Liter gerechnet und mit der Kante 1,5 malgenommen statt mit 1,5³")],
-       "Der Behälter mit 1,5 m = 150 cm Kante ist 150 : 10 = 15-mal so lang wie ein Ein-Liter-Würfel. In jeder der drei Richtungen passen 15, insgesamt 15 · 15 · 15 = 3 375 Würfel. Kontrolle: 1,5 · 1,5 · 1,5 = 3,375 m³ = 3 375 Liter.")
+       "Ein Becken ist innen 60 cm lang, 50 cm breit und 40 cm hoch und zur Hälfte mit Wasser gefüllt. Wie viele Gläser mit je 250 ml kann man damit füllen?",
+       240, "60 · 50 · 40 : 2 : 250",
+       [(480, "60 · 50 · 40 : 250", "das ganze Becken gerechnet, die Hälfte vergessen"),
+        (0.24, "60 : 250", "die Liter durch die Milliliter geteilt, ohne umzurechnen"),
+        (2400, "60 · 50 · 40 : 2 : 25", "250 ml als 25 ml gerechnet")],
+       "Das Becken hat 60 · 50 · 40 = 120 000 cm³. Die Hälfte sind 60 000 cm³, und 1 cm³ ist 1 ml, also 60 000 ml. 60 000 : 250 = 240 Gläser. Kontrolle: 60 000 cm³ = 60 dm³ = 60 l, und 4 Gläser sind 1 l: 4 · 60 = 240.")
 B.auswahl("liter", "korrektur", 2, "begruenden", None,
           "Mia behauptet: „Ein Würfel mit 1 m Kantenlänge fasst 100 Liter, denn 1 m sind 100 cm.“ Welche Antwort zeigt den Fehler richtig auf?",
           ["Mia irrt sich, denn 100 cm · 100 cm = 10 000 cm² sind 10 000 Liter, viel mehr als Mia sagt.",
@@ -131,18 +131,18 @@ B.zahl("liter", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- rueckwaerts ----------------
 B.zahl("rueckwaerts", "test", 3, "umkehr", "umkehren",
-       "Ein Aquarium hat innen eine Grundfläche von 8 dm mal 5 dm und enthält 48 Liter Wasser. Wie viele Liter müssen noch hinein, damit das Wasser 4 dm hoch steht?",
-       112, "8 · 5 · 4 − 48",
-       [(160, "8 · 5 · 4", "das schon vorhandene Wasser nicht abgezogen"),
-        (208, "8 · 5 · 4 + 48", "das vorhandene Wasser addiert statt abgezogen"),
-        (2.8, "4 − 48 : 40", "die fehlende Höhe in dm statt der fehlenden Liter angegeben")],
-       "Bei 4 dm Höhe passen 8 · 5 · 4 = 160 dm³ = 160 Liter hinein. Schon drin sind 48 Liter. Es fehlen 160 − 48 = 112 Liter.", einheit="l")
+       "Ein Aquarium hat innen eine Grundfläche von 8 dm mal 5 dm. Das Wasser steht 3 dm hoch. Dann werden noch 80 Liter hineingegossen. Wie hoch steht das Wasser danach in dm?",
+       5, "(8 · 5 · 3 + 80) : (8 · 5)",
+       [(2, "80 : (8 · 5)", "nur die Höhe der neuen 80 Liter berechnet, die alte Höhe 3 dm vergessen"),
+        (13, "3 + 80 : 8", "durch eine Kante statt durch die ganze Grundfläche geteilt"),
+        (200, "8 · 5 · 3 + 80", "das Gesamtvolumen in Litern als Höhe angegeben")],
+       "Grundfläche 8 · 5 = 40 dm². Schon drin: 40 · 3 = 120 dm³ = 120 l. Danach 120 + 80 = 200 l = 200 dm³. Rückwärts: Höhe = 200 : 40 = 5 dm. Kürzer: 80 l machen 80 : 40 = 2 dm mehr, also 3 + 2 = 5 dm.", einheit="dm")
 B.luecken("rueckwaerts", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Quader hat das Volumen 308 cm³, ist 7 cm lang und 4 cm breit. Lena will die Höhe berechnen.\nZeile 1: Gesucht ist h mit 7 · 4 · h = 308.\nZeile 2: Das heißt 28 · h = 308.\nZeile 3: h = 308 · 28 = 8 624.\nZeile 4: Die Höhe beträgt 8 624 cm. " + ZF + "hoch ist der Quader richtig (in cm)?",
           "Fehler in Zeile □, Höhe richtig: □ cm", [3, 11], ["3", "308 : 28"],
           [(2, 8624, "308 · 28", "mit 28 malgenommen statt durch 28 geteilt"),
            (2, 280, "308 − 28", "28 von 308 abgezogen")],
-          "Zeile 3 ist falsch: Aus 28 · h = 308 folgt h = 308 : 28 = 11. Die Höhe ist 11 cm.")
+          "Zeile 3 ist falsch: Aus 28 · h = 308 folgt h = 308 : 28 = 11. Die Höhe ist 11 cm. Denkhilfe: Schreibe zuerst die Vorwärts-Rechnung auf (Grundfläche mal Höhe gibt das Volumen) und kehre sie um: Teilen macht das Malnehmen rückgängig. Probe: 28 · 11 = 308.")
 B.auswahl("rueckwaerts", "korrektur", 2, "umkehr", "verfahren_waehlen",
           "Ein Quader hat das Volumen 1 200 cm³, ist 20 cm lang und 5 cm breit. Welche Rechnung liefert seine Höhe in cm?",
           ["1 200 : 20 · 5", "1 200 : (20 · 5)", "1 200 − 20 · 5", "1 200 : (20 + 5)"],
@@ -150,7 +150,7 @@ B.auswahl("rueckwaerts", "korrektur", 2, "umkehr", "verfahren_waehlen",
           {0: "von links nach rechts gerechnet: (1 200 : 20) · 5 = 300, dabei wird die Breite multipliziert statt geteilt",
            2: "die Grundfläche vom Volumen abgezogen",
            3: "Länge und Breite addiert statt multipliziert"},
-          "V = Länge · Breite · Höhe, also Höhe = V : (Länge · Breite) = 1 200 : 100 = 12 cm. Die Klammer ist nötig.")
+          "V = Länge · Breite · Höhe, also Höhe = V : (Länge · Breite) = 1 200 : 100 = 12 cm. Die Klammer ist nötig, denn durch beide Kanten zusammen wird geteilt. Denkhilfe: Frage dich, welche Rechnung das Volumen erzeugt hat, und kehre sie um. Probe: 20 · 5 · 12 = 1 200.")
 B.auswahl("rueckwaerts", "korrektur", 2, "begruenden", None,
           "Zwei Quader haben dasselbe Volumen von 120 cm³. Quader A hat eine Grundfläche von 24 cm², Quader B eine Grundfläche von 40 cm². Welche Aussage stimmt?",
           ["Quader B ist höher als Quader A, denn seine Grundfläche ist größer.",
@@ -161,7 +161,7 @@ B.auswahl("rueckwaerts", "korrektur", 2, "begruenden", None,
           {0: "größere Grundfläche mit größerer Höhe verwechselt",
            1: "gleiches Volumen mit gleicher Höhe verwechselt",
            3: "übersehen, dass die Grundfläche genügt, um die Höhe zu bestimmen"},
-          "Höhe = Volumen : Grundfläche. A: 120 : 24 = 5 cm, B: 120 : 40 = 3 cm. A ist höher.")
+          "Höhe = Volumen : Grundfläche. A: 120 : 24 = 5 cm, B: 120 : 40 = 3 cm. A ist höher. Denkhilfe: Bei gleichem Volumen braucht die größere Grundfläche weniger Höhe. Probe: 24 · 5 = 40 · 3 = 120.")
 B.auswahl("rueckwaerts", "sicherung", 2, "rueckwaerts", None,
           "Die Quader A und B sind gleich hoch. Das Volumen von A ist doppelt so groß wie das Volumen von B. Welche Aussage über die Grundflächen stimmt?",
           ["Die Grundfläche von A ist doppelt so groß, denn Grundfläche = Volumen : Höhe und die Höhe ist gleich.",
@@ -232,7 +232,7 @@ B.auswahl("verstehen", "sicherung", 2, "begruenden", None,
            3: "übersehen, dass die Reihenfolge der Faktoren keine Rolle spielt"},
           "Bei beiden stehen die Zahlen 10, 4 und 6, nur in anderer Reihenfolge. Das Volumen ist das Produkt, und das ändert sich bei vertauschten Faktoren nicht: 240 cm³ für beide.")
 B.auswahl("verstehen", "sicherung", 3, "begruenden", None,
-          "Ein quaderförmiges Becken, das überall gleich breit ist, wird mit gleichmäßigem Zufluss gefüllt, das Wasser steigt in jeder Stunde gleich viel. Nach 2 Stunden steht das Wasser 30 cm hoch. Wann steht es 90 cm hoch?",
+          "Ein leeres quaderförmiges Becken wird mit gleichmäßigem Zufluss gefüllt: Das Wasser steigt in jeder Stunde gleich viel. Nach 2 Stunden steht es 30 cm hoch. Wann steht es 90 cm hoch?",
           ["Nach 6 Stunden, denn die dreifache Höhe braucht bei gleichem Zufluss die dreifache Zeit.",
            "Nach 4 Stunden, denn zu den 30 cm kommen 60 cm dazu und dafür braucht man 2 Stunden mehr.",
            "Nach 8 Stunden, denn je höher das Wasser steht, desto langsamer steigt es weiter.",

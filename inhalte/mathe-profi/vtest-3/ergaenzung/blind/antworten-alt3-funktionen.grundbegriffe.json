@@ -1,0 +1,107 @@
+{
+  "VT3-064": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Funktionswert (kommt in Option A vor)"],
+    "zweite_lesart": "Wer glaubt, dass alle zwölf Monate vorkommen müssen, käme auf B.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass nicht jeder Monat vorkommen muss, folgt aus „Wertemenge = alle Zahlen, die herauskommen“. Das steht so nicht ausdrücklich auf den Lernkarten. Ich habe deshalb „höchstens“ gegen „genau“ abgewogen."
+  },
+  "VT3-065": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Funktionswert"],
+    "zweite_lesart": "Wer Funktion so liest, dass jede Ausgabe nur einmal vorkommen darf, käme auf B.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass fünf Eingaben höchstens fünf verschiedene Ausgaben ergeben, folgt aus „jede Eingabe genau eine Ausgabe“. Auf der Karte steht nur das Beispiel mit doppelter Ausgabe. Der Schluss „höchstens 5“ ist meine eigene Folgerung."
+  },
+  "VT3-067": {
+    "antwort": [3, 3],
+    "unbekannte_woerter": ["x² (Quadrat, Hochzahl)", "Funktionswert"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Negative Eingaben in x² kommen in den bis hierhin gültigen Lernkarten nicht vor (die Klammerregel (−2)² = 4 steht erst im späteren Block). Das Rechnen fällt mir in Klasse 8 leicht. Die Fehlerstelle (gleiche Werte zählen nur einmal) habe ich aus der Mengenschreibweise {…} abgeleitet."
+  },
+  "VT3-069": {
+    "antwort": [1, 4],
+    "unbekannte_woerter": ["Nenner (unten im Bruch)"],
+    "zweite_lesart": "Wer die Vorzeichen vertauscht und x − 4 als x + 4 liest, nennt −4 und −1.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Die Karte zeigt „Teilen durch 0 ist nie erlaubt“ nur an einem einzigen Bruch. Dass beide Nenner zählen und man die Stellen aus x − 4 = 0 und x − 1 = 0 holt, habe ich selbst gefolgert."
+  },
+  "VT3-071": {
+    "antwort": 6,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „um 6 größer“ als „sechsmal so groß“ liest (f(a) = 42), bekommt a = 47/3, also keine ganze Zahl.",
+    "lesen": "einmal",
+    "unsicher": "leicht: f(4) = 7 ausrechnen, dann 3a − 5 = 13 nach a auflösen, also a = 6. Das Auflösen nach x kommt auf der Karte „Zu einem y-Wert das x finden“ vor. Dass der gesuchte Wert 7 + 6 = 13 ist, habe ich selbst gesetzt."
+  },
+  "VT3-072": {
+    "antwort": 5,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer b − a statt a − b rechnet, bekommt −5. Der Text verlangt aber a − b.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Aus f(a) = 8 folgt a = 7, aus f(b) = −2 folgt b = 2, also a − b = 5. Die Abkürzung über 2a − 2b = 10 steht nicht auf den Karten, war für die Rechnung aber nicht nötig."
+  },
+  "VT3-074": {
+    "antwort": "C",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „Nach wie vielen Minuten“ mit f(30) verwechselt, wählt A. Das liefert den Wasserstand 68 l und nicht die Zeit.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Die Karte „Zu einem y-Wert das x finden“ passt genau: 30 ist das Ergebnis, gesucht ist t. Die Gleichung 8 + 2t = 30 ist dann eine direkte Anwendung."
+  },
+  "VT3-075": {
+    "antwort": [7, 2],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine (nur eine Verwechslung von a und b wäre möglich)",
+    "lesen": "einmal",
+    "unsicher": "leicht: Zwei Gleichungen 2a − 10 = 4 und 2b − 10 = −6, jede nach der Karte „Zu einem y-Wert das x finden“ gelöst. Das Ergebnis a = 7 und b = 2 habe ich in die Funktion zurückgesetzt und geprüft."
+  },
+  "VT3-078": {
+    "antwort": 3,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer „kleiner als“ als „kleiner oder gleich“ liest, zählt zusätzlich x = 1 und x = 5 und kommt auf 5.",
+    "lesen": "einmal",
+    "unsicher": "leicht: f(1) = 6 vom Punkt (1 | 6) ablesen, dann die y-Werte zählen, die unter 6 liegen. Die Karte „Werte am Graphen ablesen“ zeigt das Ablesen. Dass gleiche Werte nicht mitzählen, folgt aus dem Wort „kleiner“."
+  },
+  "VT3-080": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer die Koordinaten (x | y) vertauscht liest, zählt anders.",
+    "lesen": "einmal",
+    "unsicher": "leicht: f(0) = 0 steht als Punkt da. Ich zähle die Stellen, an denen der y-Wert größer als 0 ist: −2, −1, 1 und 2. Die Karte „Werte am Graphen ablesen“ zeigt die Zuordnung von Punkt zu Wert."
+  },
+  "VT3-081": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Aus den Tabellen folgt f(x) = 2x + 1 und g(x) = 2x − 3. Den Term aus einer Wertetabelle zu bestimmen, zeigt die Karte „Wertetabellen lesen“ nicht. Dass sich die y-Werte um 2 pro Schritt ändern, habe ich selbst gefunden."
+  },
+  "VT3-084": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: Einsetzen von 0, 1 und 2 nach der Karte „Funktionswerte berechnen“ reicht. Dass ein negativer Faktor vor x die Werte fallen lässt, habe ich am Einsetzen gesehen. Die Regel selbst steht nicht auf den Karten."
+  },
+  "VT3-085": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer nur den Punkt P prüft, findet B, C und D alle passend und kommt auf eine andere Antwort.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Setze x = 2 und x = 3 in jede Funktion ein (Karte „Liegt der Punkt auf dem Graphen?“). Nur A passt zu beiden Punkten."
+  },
+  "VT3-092": {
+    "antwort": 2,
+    "unbekannte_woerter": ["Tarif (Preisplan, auf den Karten nur als Handytarif genannt)"],
+    "zweite_lesart": "Wer nach dem Preis des billigeren Tarifs fragt, nennt 19 €.",
+    "lesen": "einmal",
+    "unsicher": "leicht: Tarif A 5 + 2 · 8 = 21 €, Tarif B 11 + 1 · 8 = 19 €, Differenz 2 €. Den Vergleich zweier Terme gibt die Karte „Zusammenhänge aus dem Alltag“ nicht vor. Das Aufstellen der Terme nach Grundgebühr und Preis je Einheit schon."
+  },
+  "VT3-098": {
+    "antwort": "A",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wer 15 als Zeit liest, nennt B (leer nach 15 Stunden).",
+    "lesen": "einmal",
+    "unsicher": "leicht: Start 120 l, minus 15 l pro Stunde, also f(t) = 120 − 15t. Leer heißt f(t) = 0, also t = 120 : 15 = 8 (Karte „Nullstellen berechnen“)."
+  }
+}

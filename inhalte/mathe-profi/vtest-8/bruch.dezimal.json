@@ -1,0 +1,2679 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-8",
+ "kuerzel": "VT8",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 8 (Klasse 6, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "bruch.dezimal",
+ "klasse": 6,
+ "themen": [
+  "bruch.dezimal"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT8-071",
+   "thema": "bruch.dezimal",
+   "lernkarte": "stellenwerte",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen lesen und schreiben Dezimalzahlen mit Zehnteln, Hundertsteln und Tausendsteln. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "stellenwerte",
+    "t": "stellenwerte",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Bei der Zahl 4,568 werden die Ziffern an der Hundertstel- und an der Tausendstelstelle vertauscht. Welche Zahl entsteht? Um wie viele Tausendstel ist die neue Zahl größer als 4,568?",
+     "schablone": "Neue Zahl: 4,5□□, Unterschied: □ Tausendstel",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die 6 steht bei den Hundertsteln, die 8 bei den Tausendsteln. Vertauscht: 4,586. 586 Tausendstel - 568 Tausendstel = 18 Tausendstel.",
+    "o": {
+     "werte": [
+      8,
+      6,
+      18
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "8",
+    "6",
+    "586 - 568"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "die Ziffern nicht vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "die Ziffern nicht vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "8 - 6",
+     "beschreibung": "nur die beiden Ziffern voneinander abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 14,
+     "rechnung": "8 + 6",
+     "beschreibung": "die beiden Ziffern addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Ziffern tauschen, Wert vergleichen"
+  },
+  {
+   "kennung": "VT8-072",
+   "thema": "bruch.dezimal",
+   "lernkarte": "stellenwerte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen lesen und schreiben Dezimalzahlen mit Zehnteln, Hundertsteln und Tausendsteln. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "stellenwerte",
+    "t": "stellenwerte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind schreibt 6 + 4/100 + 2/1 000 als Dezimalzahl. In welcher Zeile steckt der erste Fehler, und wie heißt die Zahl richtig?",
+     "schablone": "Fehler in Zeile □, richtig: 6,□□□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die 6 sind die Einer."
+       ],
+       [
+        "2",
+        "4/100 sind 4 Hundertstel, also kommt die 4 direkt hinter das Komma."
+       ],
+       [
+        "3",
+        "2/1 000 sind 2 Tausendstel, also kommt die 2 danach."
+       ],
+       [
+        "4",
+        "Ich schreibe 6,42."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Direkt hinter dem Komma stehen die Zehntel. Die Zehntel sind 0, dann kommen die Hundertstel (4) und die Tausendstel (2): 6,042.",
+    "o": {
+     "werte": [
+      2,
+      0,
+      4,
+      2
+     ]
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "2",
+    "0",
+    "4",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie schreibt nur auf, was vorher falsch war",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Hundertstelziffer an die Zehntelstelle gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Tausendstelziffer an die Hundertstelstelle gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Nullen an der Zehntelstelle vergessen"
+  },
+  {
+   "kennung": "VT8-073",
+   "thema": "bruch.dezimal",
+   "lernkarte": "stellenwerte",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen lesen und schreiben Dezimalzahlen mit Zehnteln, Hundertsteln und Tausendsteln. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "stellenwerte",
+    "t": "stellenwerte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Tim liest 0,306 und sagt: „Die 6 steht bei den Hundertsteln und ist 6/100 wert.“ Was stimmt?"
+    },
+    "w": "Zehntel: 3, Hundertstel: 0, Tausendstel: 6. Die 6 ist 6/1 000 wert.",
+    "a": [
+     "Falsch, denn die 6 steht an dritter Stelle und gehört zu den Tausendsteln.",
+     "Richtig, denn die letzte Ziffer steht immer bei den Hundertsteln.",
+     "Falsch, denn die 6 steht bei den Zehnteln und ist 6/10 wert.",
+     "Richtig, denn nach dem Komma ist jede Ziffer ihren Wert in Hundertsteln wert."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn die letzte Ziffer steht immer bei den Hundertsteln.",
+     "beschreibung": "die Stelle der letzten Ziffer fest mit Hundertsteln verbunden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn die 6 steht bei den Zehnteln und ist 6/10 wert.",
+     "beschreibung": "die Stelle direkt hinter dem Komma für die 6 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn nach dem Komma ist jede Ziffer ihren Wert in Hundertsteln wert.",
+     "beschreibung": "alle Nachkommastellen als Hundertstel gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Stelle einer Ziffer"
+  },
+  {
+   "kennung": "VT8-074",
+   "thema": "bruch.dezimal",
+   "lernkarte": "stellenwerte",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen lesen und schreiben Dezimalzahlen mit Zehnteln, Hundertsteln und Tausendsteln. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "stellenwerte",
+    "t": "stellenwerte",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Schreibe als Dezimalzahl: 80 Hundertstel und 5 Tausendstel."
+    },
+    "w": "80 Hundertstel = 8 Zehntel = 0,80. Dazu 5 Tausendstel: 0,805.",
+    "o": {
+     "wert": 0.805
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "0,8 + 0,005",
+   "fehlbilder": [
+    {
+     "antwort": 0.085,
+     "rechnung": "0,08 + 0,005",
+     "beschreibung": "80 Hundertstel als 8 Hundertstel gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0.85,
+     "rechnung": "0,8 + 0,05",
+     "beschreibung": "die 5 an die Hundertstelstelle gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0.8005,
+     "rechnung": "0,8 + 0,0005",
+     "beschreibung": "die 5 an die Zehntausendstelstelle gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Hundertstel in Zehntel umrechnen"
+  },
+  {
+   "kennung": "VT8-075",
+   "thema": "bruch.dezimal",
+   "lernkarte": "stellenwerte",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen lesen und schreiben Dezimalzahlen mit Zehnteln, Hundertsteln und Tausendsteln. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "stellenwerte",
+    "t": "stellenwerte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Stellenwerttafel zeigt eine Zahl. Schreibe sie mit Komma. Wie viele Tausendstel ist die Ziffer 5 wert?",
+     "schablone": "Zahl: □,□□□, die 5 ist □ Tausendstel wert",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "E",
+       "z",
+       "h",
+       "t"
+      ],
+      "zeilen": [
+       [
+        "3",
+        "0",
+        "5",
+        "2"
+       ]
+      ]
+     }
+    },
+    "w": "Die Tafel zeigt: 3 Einer, 0 Zehntel, 5 Hundertstel, 2 Tausendstel: 3,052. 5 Hundertstel sind 50 Tausendstel.",
+    "o": {
+     "werte": [
+      3,
+      0,
+      5,
+      2,
+      50
+     ]
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "3",
+    "0",
+    "5",
+    "2",
+    "5 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 5,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die 5 als 5 Tausendstel gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 5,
+     "antwort": 500,
+     "rechnung": "5 · 100",
+     "beschreibung": "die 5 als 500 Tausendstel gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die Hundertstelziffer an die Zehntelstelle gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Stellenwerttafel lesen"
+  },
+  {
+   "kennung": "VT8-076",
+   "thema": "bruch.dezimal",
+   "lernkarte": "vergleichen_ordnen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen vergleichen und ordnen Dezimalzahlen mit Endnullen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "vergleichen_ordnen",
+    "t": "vergleichen_ordnen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Vergleiche die vier Zahlen 12,29 – 12,305 – 12,03 – 12,30 mit der Zahl 12,3. Wie viele sind kleiner, wie viele gleich, wie viele größer als 12,3?",
+     "schablone": "Kleiner: □, gleich: □, größer: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Mit Endnullen: 12,3 = 12,300. 12,290 < 12,300 und 12,030 < 12,300: zwei kleiner. 12,300 ist gleich. 12,305 > 12,300: eine größer.",
+    "o": {
+     "werte": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "2",
+    "1",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "12,30 zu den kleineren Zahlen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "12,30 nicht als gleich erkannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "12,30 als größer gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Endnullen und Gleichheit"
+  },
+  {
+   "kennung": "VT8-077",
+   "thema": "bruch.dezimal",
+   "lernkarte": "vergleichen_ordnen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen vergleichen und ordnen Dezimalzahlen mit Endnullen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "vergleichen_ordnen",
+    "t": "vergleichen_ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind vergleicht 3,07 und 3,1. In welcher Zeile steckt der erste Fehler, und welche Zahl ist größer? Gib sie als 3,□ an.",
+     "schablone": "Fehler in Zeile □, die größere Zahl ist 3,□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Beide Zahlen haben 3 Einer."
+       ],
+       [
+        "2",
+        "Ich vergleiche die Hundertstel: 7 ist mehr als 0."
+       ],
+       [
+        "3",
+        "Also ist 3,07 größer als 3,1."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Zuerst werden die Zehntel verglichen. 3,07 hat 0 Zehntel, 3,10 hat 1 Zehntel. Also ist 3,1 größer.",
+    "o": {
+     "werte": [
+      2,
+      1
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "2",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie folgt nur aus Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "3,07 als größere Zahl genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Stellen überspringen"
+  },
+  {
+   "kennung": "VT8-078",
+   "thema": "bruch.dezimal",
+   "lernkarte": "vergleichen_ordnen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen vergleichen und ordnen Dezimalzahlen mit Endnullen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "vergleichen_ordnen",
+    "t": "vergleichen_ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Eva sagt: „2,50 ist größer als 2,5, weil 50 größer ist als 5.“ Was stimmt?"
+    },
+    "w": "5 Zehntel sind 50 Hundertstel. 2,5 und 2,50 sind dieselbe Zahl.",
+    "a": [
+     "Richtig, denn 50 Hundertstel sind mehr als 5 Zehntel.",
+     "Falsch, denn 2,5 = 2,50: eine Endnull ändert den Wert nicht.",
+     "Falsch, denn 2,5 ist größer, weil 5 mehr als 0 ist und die 0 nichts zählt.",
+     "Richtig, denn je mehr Ziffern eine Zahl hat, desto größer ist sie."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn 50 Hundertstel sind mehr als 5 Zehntel.",
+     "beschreibung": "Hundertstel und Zehntel nicht umgerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn 2,5 ist größer, weil 5 mehr als 0 ist und die 0 nichts zählt.",
+     "beschreibung": "die Endnull als Wert gewertet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn je mehr Ziffern eine Zahl hat, desto größer ist sie.",
+     "beschreibung": "Länge der Zahl mit Größe verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Endnull ändert den Wert nicht"
+  },
+  {
+   "kennung": "VT8-079",
+   "thema": "bruch.dezimal",
+   "lernkarte": "vergleichen_ordnen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen vergleichen und ordnen Dezimalzahlen mit Endnullen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "vergleichen_ordnen",
+    "t": "vergleichen_ordnen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für wie viele Ziffern von 0 bis 9 im Kästchen gilt 3,2□ > 3,27?"
+    },
+    "w": "Gleiche Einer und Zehntel. Bei den Hundertsteln muss die Ziffer größer als 7 sein: 8 und 9. Also 2 Ziffern.",
+    "o": {
+     "wert": 2
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": "9 - 7",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "9 - 7 + 1",
+     "beschreibung": "den Fall 3,27 selbst mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur die 9 gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Ziffer im Kästchen"
+  },
+  {
+   "kennung": "VT8-080",
+   "thema": "bruch.dezimal",
+   "lernkarte": "vergleichen_ordnen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen vergleichen und ordnen Dezimalzahlen mit Endnullen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "vergleichen_ordnen",
+    "t": "vergleichen_ordnen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Die Tabelle zeigt Preise je kg. Welche Sorte kostet am zweitmeisten? Gib ihren Preis in Euro an.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Sorte",
+       "Kirschen",
+       "Äpfel",
+       "Birnen",
+       "Beeren"
+      ],
+      "zeilen": [
+       [
+        "Euro je kg",
+        "1,9",
+        "1,99",
+        "2,05",
+        "2,5"
+       ]
+      ]
+     }
+    },
+    "w": "Mit Endnullen: 1,90 – 1,99 – 2,05 – 2,50. Am meisten kostet 2,50 €, am zweitmeisten 2,05 €.",
+    "o": {
+     "wert": 2.05
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": "2,05",
+   "fehlbilder": [
+    {
+     "antwort": 1.99,
+     "rechnung": "1,99",
+     "beschreibung": "die zweitgünstigste Sorte genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2.5,
+     "rechnung": "2,5",
+     "beschreibung": "die teuerste Sorte genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1.9,
+     "rechnung": "1,9",
+     "beschreibung": "die billigste Sorte genannt, weil 1,9 mehr Ziffern hat",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Reihenfolge in einer Tabelle"
+  },
+  {
+   "kennung": "VT8-081",
+   "thema": "bruch.dezimal",
+   "lernkarte": "runden",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen runden Dezimalzahlen auf eine Stelle. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "runden",
+    "t": "runden",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zahl hat drei Nachkommastellen. Auf Hundertstel gerundet ist sie 7,25, auf Zehntel gerundet ist sie 7,3. Welches ist die größte Zahl, die das erfüllt?"
+    },
+    "w": "Auf Hundertstel zu 7,25 ergeben 7,245 bis 7,254. Auf Zehntel zu 7,3 ergeben 7,25 bis 7,349. Beides: 7,250 bis 7,254. Die größte ist 7,254.",
+    "o": {
+     "wert": 7.254
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "7,254",
+   "fehlbilder": [
+    {
+     "antwort": 7.255,
+     "rechnung": "7,255",
+     "beschreibung": "7,255 gewählt, aber sie wird auf Hundertstel zu 7,26",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7.299,
+     "rechnung": "7,299",
+     "beschreibung": "nur auf die Zehntel geachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7.249,
+     "rechnung": "7,249",
+     "beschreibung": "die kleinste mit Hundertstel 7,25 gewählt, aber sie wird auf Zehntel zu 7,2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Zahl aus zwei Rundungen"
+  },
+  {
+   "kennung": "VT8-082",
+   "thema": "bruch.dezimal",
+   "lernkarte": "runden",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen runden Dezimalzahlen auf eine Stelle. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "runden",
+    "t": "runden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind rundet 8,249 auf Zehntel. In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
+     "schablone": "Fehler in Zeile □, richtig gerundet: 8,□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Rundungsstelle ist die Zehntelstelle."
+       ],
+       [
+        "2",
+        "Ich runde erst auf Hundertstel: 8,249 wird 8,25."
+       ],
+       [
+        "3",
+        "Dann runde ich 8,25 auf Zehntel: 8,3."
+       ],
+       [
+        "4",
+        "Also ist 8,249 gerundet 8,3."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Es zählt nur die Ziffer direkt rechts der Rundungsstelle. Das ist die 4, also abrunden: 8,2.",
+    "o": {
+     "werte": [
+      2,
+      2
+     ]
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "2",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, aber sie folgt nur aus Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "zweimal gerundet statt nur auf die Nachbarziffer geachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Ziffer rechts neben der Rundungsstelle genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|zweimal gerundet"
+  },
+  {
+   "kennung": "VT8-083",
+   "thema": "bruch.dezimal",
+   "lernkarte": "runden",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen runden Dezimalzahlen auf eine Stelle. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "runden",
+    "t": "runden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Jonas rundet 3,996 auf Hundertstel und schreibt 3,99. Was stimmt?"
+    },
+    "w": "Rundungsstelle ist die 9 (zweite Stelle). Rechts davon steht 6: aufrunden. 3,99 + 0,01 = 4,00.",
+    "a": [
+     "Falsch, denn die 6 rechts davon verlangt Aufrunden: 4,00.",
+     "Richtig, denn beim Runden schneidet man nur die letzte Ziffer ab.",
+     "Falsch, denn man rundet auf 3,90, weil die Rundungsstelle eine 9 ist.",
+     "Richtig, denn die 6 ist größer als 5, deshalb bleibt die 9 stehen."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn beim Runden schneidet man nur die letzte Ziffer ab.",
+     "beschreibung": "Runden mit Abschneiden verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn man rundet auf 3,90, weil die Rundungsstelle eine 9 ist.",
+     "beschreibung": "die Rundungsstelle für abzurunden gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn die 6 ist größer als 5, deshalb bleibt die 9 stehen.",
+     "beschreibung": "die Aufrunde-Regel falsch angewandt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Aufrunden über eine 9"
+  },
+  {
+   "kennung": "VT8-084",
+   "thema": "bruch.dezimal",
+   "lernkarte": "runden",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen runden Dezimalzahlen auf eine Stelle. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "runden",
+    "t": "runden",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat zwei Nachkommastellen. Um wie viele Hundertstel unterscheiden sich die kürzeste und die längste mögliche Länge?"
+    },
+    "w": "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel.",
+    "o": {
+     "wert": 9
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "44 - 35",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "rechnung": "44 - 35 + 1",
+     "beschreibung": "beide Grenzen mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "nur die Hälfte genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|mögliche Werte vor dem Runden"
+  },
+  {
+   "kennung": "VT8-085",
+   "thema": "bruch.dezimal",
+   "lernkarte": "runden",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen runden Dezimalzahlen auf eine Stelle. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "runden",
+    "t": "runden",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Brett ist 2,3449 m lang. Runde die Länge auf ganze Zentimeter. Gib sie in Metern an."
+    },
+    "w": "Zentimeter sind Hundertstel eines Meters. Rechts der Hundertstelstelle steht die 4: abrunden, 2,34 m.",
+    "o": {
+     "wert": 2.34,
+     "einheit": "m"
+    }
+   },
+   "regel": "rr.stellenwert",
+   "runden": 2,
+   "loesung_rechnung": "2,3449",
+   "fehlbilder": [
+    {
+     "antwort": 2.35,
+     "rechnung": "2,35",
+     "beschreibung": "erst auf Tausendstel (2,345), dann auf Hundertstel gerundet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2.3,
+     "rechnung": "2,3",
+     "beschreibung": "auf Zehntel statt auf Zentimeter gerundet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Meter auf Zentimeter"
+  },
+  {
+   "kennung": "VT8-086",
+   "thema": "bruch.dezimal",
+   "lernkarte": "bruch_zu_dezimal",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen wandeln Brüche in endliche Dezimalzahlen um. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "bruch_zu_dezimal",
+    "t": "bruch_zu_dezimal",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Bruch hat den Nenner 40 und ist gleich der Dezimalzahl 0,375. Wie heißt sein Zähler? Welcher vollständig gekürzte Bruch ist 0,375?",
+     "schablone": "Zähler: □, gekürzt: □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "0,375 = 375/1 000 = 3/8 (durch 125 gekürzt). Mit Nenner 40 = 8 · 5: Zähler 3 · 5 = 15. Probe: 15 : 40 = 0,375.",
+    "o": {
+     "werte": [
+      15,
+      3,
+      8
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "0,375 · 40",
+    "15 : 5",
+    "40 : 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 375,
+     "rechnung": "375",
+     "beschreibung": "die Ziffern ohne Komma als Zähler genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Zähler des gekürzten Bruchs 3/8 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "nicht gekürzt (15/40)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 40,
+     "rechnung": "40",
+     "beschreibung": "nicht gekürzt (15/40)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|vom Dezimalbruch zum Zähler"
+  },
+  {
+   "kennung": "VT8-087",
+   "thema": "bruch.dezimal",
+   "lernkarte": "bruch_zu_dezimal",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen wandeln Brüche in endliche Dezimalzahlen um. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "bruch_zu_dezimal",
+    "t": "bruch_zu_dezimal",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind schreibt 7/20 als Dezimalzahl. In welcher Zeile steckt der erste Fehler, und wie heißt die Dezimalzahl richtig?",
+     "schablone": "Fehler in Zeile □, richtig: 0,□□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Ich erweitere auf den Nenner 100: 20 · 5 = 100."
+       ],
+       [
+        "2",
+        "Der Zähler: 7 · 5 = 35, also 35/100."
+       ],
+       [
+        "3",
+        "35/100 sind 35 Tausendstel, also 0,035."
+       ],
+       [
+        "4",
+        "Es gilt 7/20 = 0,035."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: 35/100 sind 35 Hundertstel, also 0,35. Probe: 7 : 20 = 0,35.",
+    "o": {
+     "werte": [
+      3,
+      3,
+      5
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "3",
+    "3",
+    "5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie schreibt nur den Fehler auf",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die Null von 0,035 als Zehntelziffer genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Ziffern 3 und 5 vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Nenner 100 mit Tausendstel verwechselt"
+  },
+  {
+   "kennung": "VT8-088",
+   "thema": "bruch.dezimal",
+   "lernkarte": "bruch_zu_dezimal",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen wandeln Brüche in endliche Dezimalzahlen um. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "bruch_zu_dezimal",
+    "t": "bruch_zu_dezimal",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lea sagt: „1/4 = 0,4, denn der Nenner ist 4.“ Was stimmt?"
+    },
+    "w": "Erweitere 1/4 mit 25: 25/100 = 0,25. 0,4 = 4/10 = 2/5, das ist mehr als 1/4.",
+    "a": [
+     "Richtig, denn die Ziffer 4 aus dem Nenner kommt hinter das Komma.",
+     "Falsch, denn 1/4 = 25/100 = 0,25, und 0,4 wären 4/10.",
+     "Falsch, denn 1/4 = 0,14, weil 1 und 4 hintereinander stehen.",
+     "Richtig, denn 1 geteilt durch 4 ergibt 0,4."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn die Ziffer 4 aus dem Nenner kommt hinter das Komma.",
+     "beschreibung": "den Nenner einfach hinter das Komma geschrieben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn 1/4 = 0,14, weil 1 und 4 hintereinander stehen.",
+     "beschreibung": "Zähler und Nenner als Ziffern hintereinander gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn 1 geteilt durch 4 ergibt 0,4.",
+     "beschreibung": "1 : 4 falsch gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Nenner wird nicht einfach Nachkommastelle"
+  },
+  {
+   "kennung": "VT8-089",
+   "thema": "bruch.dezimal",
+   "lernkarte": "bruch_zu_dezimal",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen wandeln Brüche in endliche Dezimalzahlen um. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "bruch_zu_dezimal",
+    "t": "bruch_zu_dezimal",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Der Bruch 9/25 soll als Dezimalzahl geschrieben werden. Mit welcher Zahl muss man erweitern, damit der Nenner 100 wird? Wie lautet die Dezimalzahl?",
+     "schablone": "Erweitert mit □, Dezimalzahl: 0,□□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "25 · 4 = 100. 9/25 = 36/100 = 0,36.",
+    "o": {
+     "werte": [
+      4,
+      3,
+      6
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "100 : 25",
+    "3",
+    "6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "mit 5 erweitert (Nenner 125)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "9",
+     "beschreibung": "den Zähler ohne Erweitern hinter das Komma gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 9,
+     "rechnung": "9",
+     "beschreibung": "den Zähler ohne Erweitern genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|auf Hundertstel erweitern"
+  },
+  {
+   "kennung": "VT8-090",
+   "thema": "bruch.dezimal",
+   "lernkarte": "bruch_zu_dezimal",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen wandeln Brüche in endliche Dezimalzahlen um. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "bruch_zu_dezimal",
+    "t": "bruch_zu_dezimal",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Behälter fasst 3/8 Liter. Wie viele Liter sind in 5 solchen Behältern? Schreibe das Ergebnis als Dezimalzahl."
+    },
+    "w": "3/8 = 375/1 000 = 0,375. 5 · 0,375 = 1,875 Liter.",
+    "o": {
+     "wert": 1.875
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "5 · 0,375",
+   "fehlbilder": [
+    {
+     "antwort": 0.375,
+     "rechnung": "0,375",
+     "beschreibung": "nur den Inhalt eines Behälters genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "5 · 3",
+     "beschreibung": "mit dem Zähler gerechnet, ohne zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1.5,
+     "rechnung": "5 · 0,3",
+     "beschreibung": "3/8 als 0,3 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Mehrfaches eines Bruchs als Dezimalzahl"
+  },
+  {
+   "kennung": "VT8-091",
+   "thema": "bruch.dezimal",
+   "lernkarte": "dezimal_zu_bruch",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "dezimal_zu_bruch",
+    "t": "dezimal_zu_bruch",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Genau in der Mitte zwischen 0,34 und 0,41 liegt eine Zahl. Schreibe sie als vollständig gekürzten Bruch.",
+     "schablone": "Mitte als Bruch: □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die Summe 0,34 + 0,41 = 0,75, die Hälfte davon ist 0,375. Das sind 375/1 000, durch 125 gekürzt: 3/8.",
+    "o": {
+     "werte": [
+      3,
+      8
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "375 : 125",
+    "1000 : 125"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 375,
+     "rechnung": "375",
+     "beschreibung": "nicht gekürzt (375/1 000)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 15,
+     "rechnung": "375 : 25",
+     "beschreibung": "nur durch 25 gekürzt (15/40)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1000,
+     "rechnung": "1000",
+     "beschreibung": "nicht gekürzt (375/1 000)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "1000 : 25",
+     "beschreibung": "nur durch 25 gekürzt (15/40)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Mitte zweier Dezimalzahlen"
+  },
+  {
+   "kennung": "VT8-092",
+   "thema": "bruch.dezimal",
+   "lernkarte": "dezimal_zu_bruch",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "dezimal_zu_bruch",
+    "t": "dezimal_zu_bruch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind schreibt 0,06 als Bruch. In welcher Zeile steckt der erste Fehler, und wie heißt der vollständig gekürzte Bruch richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □/□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "0,06 hat 2 Nachkommastellen, also ist der Nenner 100."
+       ],
+       [
+        "2",
+        "Die 6 steht bei den Hundertsteln."
+       ],
+       [
+        "3",
+        "Also schreibe ich 60/100."
+       ],
+       [
+        "4",
+        "Gekürzt durch 20 ergibt das 3/5."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Die 6 steht bei den Hundertsteln, also 6/100, nicht 60/100. Durch 2 gekürzt: 3/50.",
+    "o": {
+     "werte": [
+      3,
+      3,
+      50
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "3",
+    "6 : 2",
+    "100 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie kürzt nur den falschen Bruch",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "nicht gekürzt (6/100)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 5,
+     "rechnung": "100 : 20",
+     "beschreibung": "den falschen Bruch weiter gekürzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Zähler mit Nachkommastellen verwechselt"
+  },
+  {
+   "kennung": "VT8-093",
+   "thema": "bruch.dezimal",
+   "lernkarte": "dezimal_zu_bruch",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "dezimal_zu_bruch",
+    "t": "dezimal_zu_bruch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Jan schreibt 0,40 = 4/100, denn es sind zwei Nachkommastellen. Was stimmt?"
+    },
+    "w": "Der Zähler ist die Zahl ohne Komma: 40. 40/100 = 2/5. 4/100 wäre 0,04.",
+    "a": [
+     "Falsch, denn 0,40 sind 40/100, gekürzt 2/5.",
+     "Richtig, denn die 0 am Ende zählt nicht als Ziffer.",
+     "Falsch, denn 0,40 sind 4/10, und das ist nicht gleich 2/5.",
+     "Richtig, denn zwei Nachkommastellen heißen Nenner 100 und Zähler 4."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig, denn die 0 am Ende zählt nicht als Ziffer.",
+     "beschreibung": "die Endnull weggelassen und den Nenner trotzdem 100 gelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn 0,40 sind 4/10, und das ist nicht gleich 2/5.",
+     "beschreibung": "4/10 und 2/5 für verschieden gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn zwei Nachkommastellen heißen Nenner 100 und Zähler 4.",
+     "beschreibung": "den Zähler nur aus der ersten Ziffer gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Endnull gehört zum Zähler"
+  },
+  {
+   "kennung": "VT8-094",
+   "thema": "bruch.dezimal",
+   "lernkarte": "dezimal_zu_bruch",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "dezimal_zu_bruch",
+    "t": "dezimal_zu_bruch",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für das Kästchen soll eine Ziffer eingesetzt werden, damit 0,□5 gleich 3/20 ist. Welche Ziffer ist es?"
+    },
+    "w": "3/20 = 15/100 = 0,15. Die Ziffer ist 1.",
+    "o": {
+     "wert": 1
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "1",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Zähler als Ziffer genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "0,05 = 1/20 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "0,25 = 1/4 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Ziffer aus dem Bruch"
+  },
+  {
+   "kennung": "VT8-095",
+   "thema": "bruch.dezimal",
+   "lernkarte": "dezimal_zu_bruch",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "dezimal_zu_bruch",
+    "t": "dezimal_zu_bruch",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Becher fasst 0,125 Liter. Welcher vollständig gekürzte Bruchteil eines Liters ist das? Wie viele solche Becher kann man mit 2 Litern füllen?",
+     "schablone": "Bruchteil: □/□ Liter, Becher aus 2 Litern: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "0,125 = 125/1 000 = 1/8. In 1 Liter sind 8 Becher, in 2 Litern 16.",
+    "o": {
+     "werte": [
+      1,
+      8,
+      16
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "125 : 125",
+    "1000 : 125",
+    "2 · 8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 125,
+     "rechnung": "125",
+     "beschreibung": "nicht gekürzt (125/1 000)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1000,
+     "rechnung": "1000",
+     "beschreibung": "nicht gekürzt (125/1 000)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "nur die Becher für 1 Liter genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Becher füllen"
+  },
+  {
+   "kennung": "VT8-096",
+   "thema": "bruch.dezimal",
+   "lernkarte": "merkwerte",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "merkwerte",
+    "t": "merkwerte",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Fahrrad kostet 240 €. Shop A gibt 1/8 Rabatt, Shop B gibt 15 % Rabatt. Wie viel Euro spart man bei Shop A, wie viel bei Shop B?",
+     "schablone": "Shop A: □ €, Shop B: □ €",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "1/8 von 240 € sind 240 : 8 = 30 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €.",
+    "o": {
+     "werte": [
+      30,
+      36
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "240 : 8",
+    "240 : 100 · 15"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 24,
+     "rechnung": "240 : 10",
+     "beschreibung": "1/8 als 1/10 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 60,
+     "rechnung": "240 : 4",
+     "beschreibung": "1/8 als 1/4 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "die 15 % als 15 € gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3600,
+     "rechnung": "240 · 15",
+     "beschreibung": "den Preis mit 15 malgenommen, ohne durch 100 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Bruch und Prozent als Rabatt"
+  },
+  {
+   "kennung": "VT8-097",
+   "thema": "bruch.dezimal",
+   "lernkarte": "merkwerte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "merkwerte",
+    "t": "merkwerte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht 1/8 als Dezimalzahl. In welcher Zeile steckt der erste Fehler, und wie heißt 1/8 richtig?",
+     "schablone": "Fehler in Zeile □, richtig: 0,□□□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Es gilt 1/4 = 0,25."
+       ],
+       [
+        "2",
+        "1/8 ist die Hälfte von 1/4."
+       ],
+       [
+        "3",
+        "Die Hälfte von 0,25 ist 0,15."
+       ],
+       [
+        "4",
+        "Also ist 1/8 = 0,15."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Die Hälfte von 25 Hundertsteln ist 12,5 Hundertstel, also 0,125. Probe: 8 · 0,125 = 1.",
+    "o": {
+     "werte": [
+      3,
+      1,
+      2,
+      5
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "3",
+    "1",
+    "2",
+    "5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie schreibt nur den Fehler auf",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Hälfte von 0,25 mit 0,2 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "eine Ziffer ausgelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Hälfte falsch gebildet"
+  },
+  {
+   "kennung": "VT8-098",
+   "thema": "bruch.dezimal",
+   "lernkarte": "merkwerte",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "merkwerte",
+    "t": "merkwerte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Tim sagt: „Ein Rabatt von 1/4 und ein Rabatt von 0,4 sind dasselbe.“ Was stimmt?"
+    },
+    "w": "1/4 = 25/100 = 0,25. 0,4 = 40/100 = 40 %. Ein Rabatt von 0,4 ist größer.",
+    "a": [
+     "Richtig, denn die 4 steht in beiden Zahlen.",
+     "Falsch, denn 1/4 = 0,5 = 50 %, und das ist mehr als 0,4.",
+     "Falsch, denn 1/4 = 0,25 = 25 %, aber 0,4 = 40 %.",
+     "Richtig, denn 1/4 und 0,4 sind beide etwa ein Viertel."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn die 4 steht in beiden Zahlen.",
+     "beschreibung": "die Ziffer 4 für den Wert gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn 1/4 = 0,5 = 50 %, und das ist mehr als 0,4.",
+     "beschreibung": "1/4 mit 1/2 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Richtig, denn 1/4 und 0,4 sind beide etwa ein Viertel.",
+     "beschreibung": "gerundet und nicht genau gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Viertel ist nicht 0,4"
+  },
+  {
+   "kennung": "VT8-099",
+   "thema": "bruch.dezimal",
+   "lernkarte": "merkwerte",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "merkwerte",
+    "t": "merkwerte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Bei einer Aktion sind 25 % der Plätze reserviert. Das sind 18 Plätze. Wie viele Plätze gibt es insgesamt?"
+    },
+    "w": "25 % = 1/4. 18 Plätze sind ein Viertel, also ist das Ganze 4 · 18 = 72 Plätze.",
+    "o": {
+     "wert": 72
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "18 · 4",
+   "fehlbilder": [
+    {
+     "antwort": 4.5,
+     "rechnung": "18 : 4",
+     "beschreibung": "18 als Ganzes genommen und davon 25 % gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 450,
+     "rechnung": "18 · 25",
+     "beschreibung": "mit 25 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 13.5,
+     "rechnung": "18 · 0,75",
+     "beschreibung": "75 % von 18 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Ganzes aus Prozent"
+  },
+  {
+   "kennung": "VT8-100",
+   "thema": "bruch.dezimal",
+   "lernkarte": "merkwerte",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "merkwerte",
+    "t": "merkwerte",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Tabelle zeigt drei Brüche. Wie viel Prozent sind es? Nutze die Merkwerte 3/4 und 1/5.",
+     "schablone": "Prozent: □, □, □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Bruch",
+       "3/4",
+       "2/5",
+       "3/5"
+      ],
+      "zeilen": [
+       [
+        "Prozent",
+        "?",
+        "?",
+        "?"
+       ]
+      ]
+     }
+    },
+    "w": "3/4 = 0,75 = 75 %. 1/5 = 20 %, also 2/5 = 2 · 20 % = 40 % und 3/5 = 3 · 20 % = 60 %.",
+    "o": {
+     "werte": [
+      75,
+      40,
+      60
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "75",
+    "2 · 20",
+    "3 · 20"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 34,
+     "rechnung": "34",
+     "beschreibung": "3/4 als 34 % gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "nur das Fünftel als Prozent genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 30,
+     "rechnung": "3 · 10",
+     "beschreibung": "mit 10 statt 20 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Merkwerte weiterdenken"
+  },
+  {
+   "kennung": "VT8-101",
+   "thema": "bruch.dezimal",
+   "lernkarte": "periodisch",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen erkennen periodische Dezimalzahlen und bestimmen Perioden. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "periodisch",
+    "t": "periodisch",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Rechne 8 : 15 mit Rest wie in der Lernkarte. Wie viele Ziffern stehen hinter dem Komma, bevor die Periode beginnt? Welcher Rest kommt zum zweiten Mal vor? Welche Ziffer steht an der 40. Nachkommastelle?",
+     "schablone": "Vor der Periode: □ Ziffer(n), wiederholter Rest: □, 40. Nachkommastelle: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "8 : 15 = 0, Rest 8. 80 : 15 = 5, Rest 5. 50 : 15 = 3, Rest 5. Der Rest 5 kommt wieder: 8/15 = 0,53̅. Nur die 5 steht vor der Periode, danach lauter 3: Die 40. Nachkommastelle ist 3.",
+    "o": {
+     "werte": [
+      1,
+      5,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "1",
+    "5",
+    "3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "gemeint, die Periode beginne sofort",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "den ersten Rest (8) als wiederholt genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die erste Nachkommaziffer für die 40. gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "eine Null gesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Rest erkennen und Stelle bestimmen"
+  },
+  {
+   "kennung": "VT8-102",
+   "thema": "bruch.dezimal",
+   "lernkarte": "periodisch",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen erkennen periodische Dezimalzahlen und bestimmen Perioden. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "periodisch",
+    "t": "periodisch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind rechnet 1 : 6 mit Rest. In welcher Zeile steckt der erste Fehler, und welche Ziffer steht richtig hinter der 1 im Ergebnis?",
+     "schablone": "Fehler in Zeile □, richtige Ziffer: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "1 : 6 = 0, Rest 1."
+       ],
+       [
+        "2",
+        "10 : 6 = 1, Rest 4."
+       ],
+       [
+        "3",
+        "40 : 6 = 7, Rest 4."
+       ],
+       [
+        "4",
+        "Der Rest 4 kommt wieder, also wiederholt sich die Ziffer."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: 6 · 6 = 36, Rest 4. 40 : 6 = 6, Rest 4. 1/6 = 0,16̅.",
+    "o": {
+     "werte": [
+      3,
+      6
+     ]
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": [
+    "3",
+    "6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber 10 : 6 = 1 Rest 4 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "die falsche Ziffer aus Zeile 3 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "den Rest als Ziffer genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Rechenfehler beim Teilen mit Rest"
+  },
+  {
+   "kennung": "VT8-103",
+   "thema": "bruch.dezimal",
+   "lernkarte": "periodisch",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen erkennen periodische Dezimalzahlen und bestimmen Perioden. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "periodisch",
+    "t": "periodisch",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lisa sagt: „3/20 ist periodisch, denn 20 ist durch 2 teilbar und nicht durch 5.“ Was stimmt?"
+    },
+    "w": "3/20 = 15/100 = 0,15. Der gekürzte Nenner 20 hat nur die Primfaktoren 2 und 5: endliche Dezimalzahl.",
+    "a": [
+     "Richtig, denn jede Zahl mit einer geraden Zahl im Nenner ist periodisch.",
+     "Falsch, denn 3/20 ist periodisch, weil man durch 20 nie glatt teilen kann.",
+     "Richtig, denn 20 ist keine Primzahl und deshalb periodisch.",
+     "Falsch, denn 20 = 2 · 2 · 5 hat nur die Primfaktoren 2 und 5: endlich."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn jede Zahl mit einer geraden Zahl im Nenner ist periodisch.",
+     "beschreibung": "gerade Nenner mit periodisch gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn 3/20 ist periodisch, weil man durch 20 nie glatt teilen kann.",
+     "beschreibung": "glatt teilen mit Teilen ohne Rest verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Richtig, denn 20 ist keine Primzahl und deshalb periodisch.",
+     "beschreibung": "Primzahl-Eigenschaft für entscheidend gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|wann ist ein Bruch endlich"
+  },
+  {
+   "kennung": "VT8-104",
+   "thema": "bruch.dezimal",
+   "lernkarte": "periodisch",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen erkennen periodische Dezimalzahlen und bestimmen Perioden. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "periodisch",
+    "t": "periodisch",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für einen Bruch 1/n ist die Dezimalzahl 0,1666… Wie heißt n?"
+    },
+    "w": "1 : 6 = 0, Rest 1; 10 : 6 = 1, Rest 4; 40 : 6 = 6, Rest 4. Es kommt 0,16̅ heraus: n = 6.",
+    "o": {
+     "wert": 6
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "6",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "rechnung": "16",
+     "beschreibung": "die Ziffern 1 und 6 als Nenner gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Nenner von 1/3 = 0,333… genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "den Nenner von 1/7 = 0,142857… genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Nenner aus der Periode"
+  },
+  {
+   "kennung": "VT8-105",
+   "thema": "bruch.dezimal",
+   "lernkarte": "periodisch",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen erkennen periodische Dezimalzahlen und bestimmen Perioden. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "periodisch",
+    "t": "periodisch",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Elf Kinder teilen 3 Liter Saft gerecht. Jedes bekommt 3/11 Liter. Es gilt 3/11 = 0,272727… Welche Ziffer steht an der 30. Nachkommastelle?"
+    },
+    "w": "Die Periode 27 hat 2 Ziffern: Ungerade Stellen sind 2, gerade Stellen sind 7. 30 ist gerade: Die Ziffer ist 7.",
+    "o": {
+     "wert": 7
+    }
+   },
+   "regel": "id.zahlen.schreibweisen",
+   "loesung_rechnung": "7",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die erste Ziffer der Periode genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 27,
+     "rechnung": "27",
+     "beschreibung": "die ganze Periode genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Zähler genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Stelle in der Periode"
+  },
+  {
+   "kennung": "VT8-106",
+   "thema": "bruch.dezimal",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Dezimalzahlen mit Gegenbeispielen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Eine Aussage lautet: „Eine Zahl mit mehr Nachkommastellen ist immer größer als eine mit weniger.“ Die Tabelle zeigt vier Paare. Bei genau zwei Paaren ist die Zahl mit mehr Stellen kleiner (Gegenbeispiele). Welche Paare sind das?",
+     "schablone": "Gegenbeispiele sind die Paare □ und □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Paar",
+       "Mehr Stellen",
+       "Weniger Stellen"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "0,375",
+        "0,8"
+       ],
+       [
+        "2",
+        "4,15",
+        "4,2"
+       ],
+       [
+        "3",
+        "2,061",
+        "2,06"
+       ],
+       [
+        "4",
+        "7,31",
+        "7,3"
+       ]
+      ]
+     }
+    },
+    "w": "Mit Endnullen: 0,375 < 0,800 (Paar 1), 4,15 < 4,20 (Paar 2). Aber 2,061 > 2,060 und 7,31 > 7,30: dort passt die Aussage.",
+    "o": {
+     "werte": [
+      1,
+      2
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "1",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "2,061 für kleiner als 2,06 gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "7,31 für kleiner als 7,3 gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "2,061 für kleiner als 2,06 gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "7,31 für kleiner als 7,3 gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bruecke|Gegenbeispiele in einer Tabelle finden"
+  },
+  {
+   "kennung": "VT8-107",
+   "thema": "bruch.dezimal",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Dezimalzahlen mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Marc behauptet: „0,125 ist größer als 0,25, weil es mehr Ziffern hat.“ Wie kann man das widerlegen?"
+    },
+    "w": "0,25 = 0,250. 125 < 250. Also ist 0,125 kleiner. Dieses eine Beispiel widerlegt die Aussage.",
+    "a": [
+     "Man muss mehr Zahlen testen, denn ein Beispiel genügt nicht.",
+     "Man kann es nicht widerlegen, denn mehr Ziffern sind immer größer.",
+     "Mit Endnullen: 0,25 = 0,250, denn 125 Tausendstel sind weniger als 250.",
+     "Mit dem Taschenrechner, denn nur der kann 0,125 und 0,25 vergleichen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Man muss mehr Zahlen testen, denn ein Beispiel genügt nicht.",
+     "beschreibung": "gemeint, ein Gegenbeispiel genüge nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Man kann es nicht widerlegen, denn mehr Ziffern sind immer größer.",
+     "beschreibung": "die Behauptung für richtig gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Mit dem Taschenrechner, denn nur der kann 0,125 und 0,25 vergleichen.",
+     "beschreibung": "Vergleichen ohne Hilfsmittel für unmöglich gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|mehr Ziffern heißt nicht größer"
+  },
+  {
+   "kennung": "VT8-108",
+   "thema": "bruch.dezimal",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Dezimalzahlen mit Gegenbeispielen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft die Behauptung „Beim Runden wird eine Zahl immer kleiner“. In welcher Zeile steckt der erste Fehler, und wie heißt 2,36 richtig gerundet auf Zehntel?",
+     "schablone": "Fehler in Zeile □, richtig gerundet: 2,□",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Ich teste 2,34 auf Zehntel: 2,3, kleiner."
+       ],
+       [
+        "2",
+        "Ich teste 2,36 auf Zehntel: 2,3, kleiner."
+       ],
+       [
+        "3",
+        "Ich teste 2,31 auf Zehntel: 2,3, kleiner."
+       ],
+       [
+        "4",
+        "Es gibt kein Gegenbeispiel, die Behauptung stimmt."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Rechts der Zehntelstelle steht die 6, also wird aufgerundet: 2,4. Das ist größer als 2,36 und damit ein Gegenbeispiel.",
+    "o": {
+     "werte": [
+      2,
+      4
+     ]
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "2",
+    "4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, aber sie folgt aus dem Fehler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "abgeschnitten statt gerundet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Gegenbeispiel übersehen"
+  },
+  {
+   "kennung": "VT8-109",
+   "thema": "bruch.dezimal",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Dezimalzahlen mit Gegenbeispielen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Aussage lautet: „Jeder Bruch 1/n mit geradem Nenner n ist als Dezimalzahl endlich.“ Für welchen kleinsten geraden Nenner n ab 2 ist die Aussage falsch (Gegenbeispiel)?"
+    },
+    "w": "1/2 = 0,5 und 1/4 = 0,25 sind endlich. 1/6 = 0,16̅ ist periodisch, denn 6 hat den Primfaktor 3. n = 6.",
+    "o": {
+     "wert": 6
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "6",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "einen ungeraden Nenner genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "ein Gegenbeispiel genannt, aber nicht das kleinste",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "1/4 = 0,25 ist endlich und deshalb kein Gegenbeispiel",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|kleinstes Gegenbeispiel"
+  },
+  {
+   "kennung": "VT8-110",
+   "thema": "bruch.dezimal",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M6 1.2 Dezimalbrüche",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Dezimalzahlen mit Gegenbeispielen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Kai rechnet 3 · 0,33 = 0,99 und sagt: „Dann ist 3 · 1/3 nicht 1, sondern 0,99.“ Was stimmt?"
+    },
+    "w": "1/3 = 0,3̅ = 0,333… ohne Ende. 0,33 ist nur gerundet. Genau gilt 3 · 1/3 = 1.",
+    "a": [
+     "Richtig, denn 1/3 ist genau 0,33 und 3 · 0,33 ist 0,99.",
+     "Falsch, denn 1/3 ist 0,13, und 3 · 0,13 ist 0,39.",
+     "Richtig, denn periodische Zahlen kann man nicht malnehmen, also bleibt es 0,99.",
+     "Falsch, denn 1/3 = 0,3̅ ist periodisch; 0,33 ist nur gerundet."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn 1/3 ist genau 0,33 und 3 · 0,33 ist 0,99.",
+     "beschreibung": "0,33 für den genauen Wert von 1/3 gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn 1/3 ist 0,13, und 3 · 0,13 ist 0,39.",
+     "beschreibung": "1/3 falsch geschrieben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Richtig, denn periodische Zahlen kann man nicht malnehmen, also bleibt es 0,99.",
+     "beschreibung": "Malnehmen periodischer Zahlen für unmöglich gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|gerundeter Wert statt genauer Wert"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 -- COCKPIT-S3 – Lehrer-Cockpit „Was wackelt“ Fassung A: je Etappe Landung/Wiederholung/Antworten insgesamt, je Flug der Stand (Probelauf – rollt am Ende ALLES zurück).
 -- Erzeugt von tools/tests/cockpit_s3_einspielen.py – nicht von Hand ändern. Test: tools/tests/cockpit_s3_test.py. Schnittstelle: inhalte/plan/cockpit-s3-schnittstelle.md.
--- Voraussetzung: COCKPIT-S2 (live), KIND-S1 (live). Neu (md5 prosrc): schule.cockpit_s3_etappe(bigint, bigint, text) 9860f013ef712e921791f8e01b8a78f8, schule.cockpit_s3_flug(bigint, bigint, bigint) a49c1ef0f03442f7d5c2a77bf70d1999.
+-- Voraussetzung: COCKPIT-S2 (live), KIND-S1 (live). Neu (md5 prosrc): schule.cockpit_s3_etappe(bigint, bigint, text) 6460202249c378ccce4bc7d9e2331a9f, schule.cockpit_s3_flug(bigint, bigint, bigint) 29adb33befd6d86cfeed02be3410486e.
 -- Geändert: schule.cockpit_lesen(bigint) an GENAU ZWEI Stellen (Zusatzfelder je Etappe, „stand“ je Flug), harte Bindung: vorher prosrc-md5 12ab7e2d22446b70baba35b1265f46bd (COCKPIT-S2),
 --   nachher 3d6dd3d3c2512b4c7b963f6cfad08eb4. Alle bisherigen Felder unverändert (Selbstprüfung je aktivem Kind: Ausgabe ohne neue Felder vorher = nachher).
 -- Unverändert: Wertung, Fenster, Regeln, cockpit_bearbeitungen, thema_stufe, reise_karte, Edge. Keine Tabelle, keine Daten, kein Trigger, kein DROP/DELETE.
@@ -27,10 +27,10 @@ begin
                order by', ''))) / 213) = 1 then 'alt' when md5(d_alt) = '3d6dd3d3c2512b4c7b963f6cfad08eb4' then 'neu' else 'sonst' end;
   if z[1] = 'sonst' then fehler := fehler || format('schule.cockpit_lesen(bigint) hat nicht den geprüften Stand (md5 %s, erwartet 12ab7e2d22446b70baba35b1265f46bd oder 3d6dd3d3c2512b4c7b963f6cfad08eb4)', md5(d_alt)); end if;
   z := z || case when to_regprocedure('schule.cockpit_s3_etappe(bigint, bigint, text)') is null then 'alt'
-                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_etappe(bigint, bigint, text)')) = '9860f013ef712e921791f8e01b8a78f8' then 'neu' else 'sonst' end;
+                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_etappe(bigint, bigint, text)')) = '6460202249c378ccce4bc7d9e2331a9f' then 'neu' else 'sonst' end;
   if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.cockpit_s3_etappe(bigint, bigint, text) vorhanden, aber nicht im geprüften Stand'; end if;
   z := z || case when to_regprocedure('schule.cockpit_s3_flug(bigint, bigint, bigint)') is null then 'alt'
-                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_flug(bigint, bigint, bigint)')) = 'a49c1ef0f03442f7d5c2a77bf70d1999' then 'neu' else 'sonst' end;
+                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_flug(bigint, bigint, bigint)')) = '29adb33befd6d86cfeed02be3410486e' then 'neu' else 'sonst' end;
   if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.cockpit_s3_flug(bigint, bigint, bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
@@ -53,22 +53,25 @@ as $function$
   --   landung_art  direkt|sauber|sturm = gespeicherte Art der letzten EIGENEN Landung (Regel wie KIND-S1/ZD-S2: nicht gesetzt, landung_art da,
   --                landung.am = sitzt_am); gesetzt = „Kann er“ gesetzt (gesetzt_am); unbekannt = sitzt, aber keine eigene Landung gespeichert
   --                (vor AB-S gelandet oder „Sitzt wieder“ ohne neue Zählung).
-  --   bordkarten   Zählung der letzten eigenen Landung (karte_stand.landung->bordkarten, schule.landung_zaehlen), nur bei eigener Landung.
+  --   bordkarten   Zählung der letzten eigenen Landung (karte_stand.landung->bordkarten, schule.landung_zaehlen), nur bei eigener Landung einer
+  --                sitzenden Etappe (wieder offen: null, wie gelandet_am).
   --   wdh_stufe, faellig_am (Ortstag des gespeicherten Kalenderdatums), wdh_in_lerntagen (schule.karte_wdh_in) – nur solange die Etappe sitzt.
   --   wdh_faellig  schule.karte_faellig(karte_stand) – dieselbe Entscheidung wie Mischkarten und Reisekarte.
-  --   antworten_gesamt  alle Bordkarten des Kindes zu dieser Etappe überhaupt: dieselbe Menge wie „bearbeitet“ (schule.cockpit_bearbeitungen), ohne Fenster.
+  --   antworten_gesamt  tatsächlich bearbeitete Bordkarten des Kindes zu dieser Etappe überhaupt: Menge wie „bearbeitet“ (schule.cockpit_bearbeitungen),
+  --                ohne Fenster und ohne leere Testzeilen (ausgelassene Testaufgabe; Leer-Erkennung der Nachprüfung, Gegenprüfung 1400).
   select jsonb_build_object(
     'gelandet_am', case when k.sitzt and k.sitzt_am is not null then schule.lern_datum(p_l, k.sitzt_am) end,
     'landung_art', case when not coalesce(k.sitzt, false) or k.sitzt_am is null then null
                         when x.eigene then k.landung_art when k.gesetzt_am is not null then 'gesetzt' else 'unbekannt' end,
-    'bordkarten', case when x.eigene and coalesce(k.landung->>'bordkarten', '') ~ '^[0-9]{1,9}$' then (k.landung->>'bordkarten')::int end,
+    'bordkarten', case when k.sitzt and x.eigene and coalesce(k.landung->>'bordkarten', '') ~ '^[0-9]{1,9}$' then (k.landung->>'bordkarten')::int end,
     'wdh_stufe', case when k.sitzt then k.wdh_stufe end,
     'faellig_am', case when k.sitzt and k.faellig_am is not null then schule.lern_datum(p_l, k.faellig_am) end,
     'wdh_faellig', coalesce(schule.karte_faellig(k), false),
     'wdh_in_lerntagen', case when k.sitzt then schule.karte_wdh_in(k) end,
     'antworten_gesamt', (select count(*)::int from schule.aufgabe a join schule.versuch v on v.aufgabe_id = a.id
                           where a.einheit_id = p_e and a.variante_gruppe = p_lz and v.lernender_id = p_l and coalesce(v.anlauf, 1) <> 2
-                            and a.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(a.typ, '') <> 'knobel'))
+                            and a.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(a.typ, '') <> 'knobel'
+                            and not (coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null))))
     from (select 1) d
     left join schule.karte_stand k on k.lernender_id = p_l and k.einheit_id = p_e and k.lernziel = p_lz
     cross join lateral (select coalesce(k.gesetzt_am is null and k.landung_art is not null and (k.landung->>'am') is not null
@@ -85,6 +88,7 @@ as $function$
 -- COCKPIT-S3: Stand eines Flugs. Eine Wahrheit mit Reisekarte und Lehrplan-Matrix: schule.thema_stufe (Stufe, Etappen, gelandet, test_offen);
 -- fertig = Stufe komplett oder wiederholung (wie schule.lehrplan_schuljahr/SJ-S). fertig_am = Stempel (schule.flug_erstabschluss, wie reise_karte),
 -- sonst „Kann er“-Datum (schule.kind_s1_flug_gesetzt, KIND-S1), sonst null. null, wenn der Flug nicht die Einheit seines Themas ist.
+-- Fortschritt = gelandet von etappen_gesamt (keine Etappennummer: freie Reihenfolge, Setzen, Wiederöffnen; Gegenprüfung 1400).
 declare v_st jsonb; v_fertig boolean; v_test boolean; v_n int; v_g int; v_am timestamptz; v_q text; v_ges jsonb;
 begin
   if p_thema is null or schule.thema_einheit(p_thema) is distinct from p_e then return null; end if;
@@ -102,7 +106,6 @@ begin
     end if;
   end if;
   return jsonb_build_object('art', case when v_fertig then 'fertig' when v_test then 'flugtest_offen' else 'bei_etappe' end,
-    'etappe_nr', case when not v_fertig and not v_test and v_n > 0 then least(v_g + 1, v_n) end,
     'etappen_gesamt', v_n, 'gelandet', v_g, 'stufe', v_st->>'stufe',
     'fertig_am', case when v_am is not null then schule.lern_datum(p_l, v_am) end, 'fertig_quelle', v_q);
 end $function$
@@ -136,8 +139,8 @@ $c3x$;
                order by', 'from generate_series(1, 3) s),
                  ''etappen'', (select jsonb_agg(ej.j order by ej.bereich, ej.gewicht desc, ej.falsch desc, ej.lz) from ej where ej.einheit_id = fx.einheit_id)))
                order by')) <> '12ab7e2d22446b70baba35b1265f46bd'
-     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_etappe(bigint, bigint, text)')) is distinct from '9860f013ef712e921791f8e01b8a78f8'
-     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_flug(bigint, bigint, bigint)')) is distinct from 'a49c1ef0f03442f7d5c2a77bf70d1999'
+     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_etappe(bigint, bigint, text)')) is distinct from '6460202249c378ccce4bc7d9e2331a9f'
+     or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_s3_flug(bigint, bigint, bigint)')) is distinct from '29adb33befd6d86cfeed02be3410486e'
      or not coalesce((select p.proconfig @> array['jit=off'] from pg_proc p where p.oid = to_regprocedure('schule.cockpit_lesen(bigint)')), false) then
     raise exception 'COCKPIT-S3 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen (md5 %)', md5(d_neu); end if;
   for r in select l.id from schule.lernender l where l.aktiv order by l.id loop
@@ -159,20 +162,22 @@ $c3x$;
                   (select count(*) from jsonb_array_elements(v_x->'fluege') f where f->'stand'->>'art' = 'fertig'), v_ms_vor->>(r.id::text), n)
       into d from jsonb_array_elements(coalesce(v_x->'fluege', '[]'::jsonb)) f, jsonb_array_elements(coalesce(f->'etappen', '[]'::jsonb)) e;
     v_kinder := v_kinder || '; ' || d; n_k := n_k + 1;
-    -- nur Probe: antworten_gesamt = Zahl der Bearbeitungen ohne Fenster (schule.cockpit_bearbeitungen ab 1900), je Etappe; >= bearbeitet im Fenster;
-    -- gelandet_am nur bei sitzender Etappe; Flug-Stand: etappe_nr nur bei bei_etappe und <= etappen_gesamt; fertig_am nur bei fertig
+    -- nur Probe: antworten_gesamt = Bearbeitungen ohne Fenster (schule.cockpit_bearbeitungen ab 1900) minus leere Testzeilen, je Etappe;
+    -- >= im Fenster tatsächlich beantwortete; gelandet_am nur bei sitzender Etappe; Flug-Stand: gelandet <= etappen_gesamt; fertig_am nur bei fertig
     begin
       if exists (select 1 from jsonb_array_elements(coalesce(v_x->'fluege', '[]'::jsonb)) f, jsonb_array_elements(coalesce(f->'etappen', '[]'::jsonb)) e
                   where (e->>'antworten_gesamt')::int <> (select count(*) from schule.cockpit_bearbeitungen(r.id, date '1900-01-01') b
-                                                           where b.einheit_id = (f->>'einheit_id')::bigint and b.lernziel = e->>'lernziel')
-                     or (e->>'antworten_gesamt')::int < coalesce((e->>'bearbeitet')::int, 0)
+                                                           join schule.versuch v on v.id = b.versuch_id
+                                                           where b.einheit_id = (f->>'einheit_id')::bigint and b.lernziel = e->>'lernziel' and not (coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null)))
+                     or (e->>'antworten_gesamt')::int < (select count(*) from schule.cockpit_bearbeitungen(r.id, schule.cockpit_fenster(r.id)) b
+                                                           join schule.versuch v on v.id = b.versuch_id
+                                                           where b.einheit_id = (f->>'einheit_id')::bigint and b.lernziel = e->>'lernziel' and not (coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null)))
                      or (e->>'gelandet_am' is not null) is distinct from exists (select 1 from schule.karte_stand k where k.lernender_id = r.id
                           and k.einheit_id = (f->>'einheit_id')::bigint and k.lernziel = e->>'lernziel' and k.sitzt and k.sitzt_am is not null)
                      or ((e->>'wdh_faellig')::boolean and e->>'gelandet_am' is null)) then
         v_nicht := v_nicht || format('Etappenfelder K%s', r.id); end if;
       if exists (select 1 from jsonb_array_elements(coalesce(v_x->'fluege', '[]'::jsonb)) f where f->'stand' <> 'null'::jsonb and (
-                   (f->'stand'->>'art' = 'bei_etappe') is distinct from (f->'stand'->>'etappe_nr' is not null and (f->'stand'->>'etappen_gesamt')::int > 0)
-                   or coalesce((f->'stand'->>'etappe_nr')::int, 0) > (f->'stand'->>'etappen_gesamt')::int
+                   (f->'stand'->>'gelandet')::int > (f->'stand'->>'etappen_gesamt')::int
                    or (f->'stand'->>'fertig_am' is not null and f->'stand'->>'art' <> 'fertig'))) then
         v_nicht := v_nicht || format('Flugstand K%s', r.id); end if;
     exception when others then v_nicht := v_nicht || format('K%s: %s', r.id, left(sqlerrm, 60));

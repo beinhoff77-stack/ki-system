@@ -1,0 +1,1983 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-9",
+ "kuerzel": "VT9",
+ "hinweis": "Verstehen in Tests, Runde 9 (Klasse 8, Themen gleichungen.lgs2, messen.kreisberechnung, funktionen.gebrochen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "messen.kreisberechnung",
+ "klasse": 8,
+ "themen": [
+  "messen.kreisberechnung"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT9-046",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Umfang aus Radius oder Durchmesser. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Rad hat den Durchmesser 50 cm. Rechne mit π ≈ 3,14. Wie viele cm ist der Umfang, und nach wie vielen Umdrehungen hat das Rad 31,4 m zurückgelegt?",
+     "schablone": "Umfang: □ cm, Umdrehungen: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Umfang: u = π · d = 3,14 · 50 cm = 157 cm. Der Weg: 31,4 m = 3 140 cm. Eine Umdrehung legt 157 cm zurück, also braucht das Rad 3 140 : 157 = 20 Umdrehungen.",
+    "o": {
+     "werte": [
+      157,
+      20
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "3,14 · 50",
+    "31,4 · 100 : 157"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 7850,
+     "rechnung": "3,14 · 50 · 50",
+     "beschreibung": "den Durchmesser quadriert (Flächenformel)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 314,
+     "rechnung": "3,14 · 100",
+     "beschreibung": "den Durchmesser noch einmal verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "314 : 157",
+     "beschreibung": "31,4 m falsch als 314 cm umgerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "3140 : 78,5",
+     "beschreibung": "mit dem falschen Umfang 78,5 cm gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Umfang und Umdrehungen mit Einheitenwechsel"
+  },
+  {
+   "kennung": "VT9-047",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Umfang aus Radius oder Durchmesser. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet den Umfang eines Kreises mit r = 7 cm (π ≈ 3,14). In welcher Zeile steckt der erste Fehler, und wie groß ist d richtig?",
+     "schablone": "Fehler in Zeile □, richtig: d = □ cm",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Radius ist r = 7 cm."
+       ],
+       [
+        "2",
+        "Der Durchmesser ist d = 7 : 2 = 3,5 cm."
+       ],
+       [
+        "3",
+        "Der Umfang ist u = 3,14 · 3,5 = 10,99 cm."
+       ],
+       [
+        "4",
+        "Das Etikett muss also etwa 11 cm lang sein."
+       ]
+      ]
+     }
+    },
+    "w": "Der Durchmesser ist doppelt so lang wie der Radius: d = 2 · 7 = 14 cm, nicht die Hälfte. Dann u = 3,14 · 14 = 43,96 cm, etwa 44 cm.",
+    "o": {
+     "werte": [
+      2,
+      14
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2",
+    "7 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "den Radius als Durchmesser übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 49,
+     "rechnung": "7 · 7",
+     "beschreibung": "den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Durchmesser halbiert statt verdoppelt"
+  },
+  {
+   "kennung": "VT9-048",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Umfang aus Radius oder Durchmesser. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreis hat den Durchmesser 10 cm. Welche Aussage über den Umfang u stimmt?"
+    },
+    "w": "Das Sechseck innen hat 3 · d, das Quadrat außen 4 · d. Der Kreis liegt dazwischen: u ≈ 3,14 · 10 = 31,4 cm, also zwischen 30 cm und 40 cm.",
+    "a": [
+     "u liegt zwischen 20 cm und 30 cm, denn u ist ungefähr doppelt so lang wie d.",
+     "u liegt zwischen 10 cm und 20 cm, denn u ist ungefähr so lang wie d.",
+     "u liegt zwischen 40 cm und 50 cm, denn u ist ungefähr viermal so lang wie d.",
+     "u liegt zwischen 30 cm und 40 cm, denn u ist etwas mehr als dreimal so lang wie d."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "u liegt zwischen 20 cm und 30 cm, denn u ist ungefähr doppelt so lang wie d.",
+     "beschreibung": "u = π · d mit 2 statt π verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "u liegt zwischen 10 cm und 20 cm, denn u ist ungefähr so lang wie d.",
+     "beschreibung": "den Umfang mit dem Durchmesser gleichgesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "u liegt zwischen 40 cm und 50 cm, denn u ist ungefähr viermal so lang wie d.",
+     "beschreibung": "das Quadrat (4 · d) als Umfang genommen; es liegt außerhalb des Kreises",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Umfang als etwas mehr als das Dreifache von d"
+  },
+  {
+   "kennung": "VT9-049",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Umfang aus Radius oder Durchmesser. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Der Stamm einer Eiche hat den Durchmesser 40 cm und wächst auf 50 cm. Um wie viel cm wird der Umfang größer? Rechne mit π ≈ 3,14 und runde auf eine Nachkommastelle."
+    },
+    "w": "Der Umfang ist u = π · d. Vorher 3,14 · 40 = 125,6 cm, nachher 3,14 · 50 = 157 cm. Der Unterschied ist 31,4 cm, also π mal der Zuwachs 10 cm.",
+    "o": {
+     "wert": 31.4,
+     "einheit": "cm"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "runden": 1,
+   "loesung_rechnung": "3,14 · 50 − 3,14 · 40",
+   "fehlbilder": [
+    {
+     "antwort": 62.8,
+     "rechnung": "2 · 3,14 · 10",
+     "beschreibung": "den Zuwachs des Durchmessers verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "50 − 40",
+     "beschreibung": "nur den Zuwachs des Durchmessers angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15.7,
+     "rechnung": "3,14 · 10 : 2",
+     "beschreibung": "nur den halben Zuwachs mit π malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Durchmesser wächst um 10 cm"
+  },
+  {
+   "kennung": "VT9-050",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Umfang aus Radius oder Durchmesser. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Zwei Läufer laufen je einen ganzen Kreis, der eine mit dem Radius 30 m, der andere mit dem Radius 33 m. Um wie viel m ist der äußere Weg länger? Rechne mit π ≈ 3,14 und runde auf eine Nachkommastelle."
+    },
+    "w": "Innen: 2 · 3,14 · 30 = 188,4 m. Außen: 2 · 3,14 · 33 = 207,24 m. Unterschied: 207,24 − 188,4 = 18,84 m, gerundet 18,8 m. Kürzer: 2 · π · 3 m.",
+    "o": {
+     "wert": 18.8,
+     "einheit": "m"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "runden": 1,
+   "loesung_rechnung": "2 · 3,14 · 33 − 2 · 3,14 · 30",
+   "fehlbilder": [
+    {
+     "antwort": 9.4,
+     "rechnung": "3,14 · 3",
+     "beschreibung": "den Radiusunterschied nicht verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 1
+    },
+    {
+     "antwort": 3,
+     "rechnung": "33 − 30",
+     "beschreibung": "nur die Radien verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 · 3",
+     "beschreibung": "den Radiusunterschied verdoppelt, aber ohne π gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "groessenvergleich|zwei Kreisbahnen"
+  },
+  {
+   "kennung": "VT9-051",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Flächeninhalt aus Radius oder Durchmesser. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kreis mit dem Durchmesser 20 cm liegt in einem quadratischen Karton mit der Seitenlänge 20 cm. Rechne mit π ≈ 3,14. Wie groß ist die Kreisfläche, und wie viel cm² Karton bleiben frei?",
+     "schablone": "Kreis: □ cm², frei: □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Radius ist 20 : 2 = 10 cm. Kreisfläche: 3,14 · 10 · 10 = 314 cm². Das Quadrat hat 20 · 20 = 400 cm². Frei bleiben 400 − 314 = 86 cm².",
+    "o": {
+     "werte": [
+      314,
+      86
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "3,14 · 10 · 10",
+    "20 · 20 − 3,14 · 10 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1256,
+     "rechnung": "3,14 · 20 · 20",
+     "beschreibung": "den Durchmesser statt den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 400,
+     "rechnung": "20 · 20",
+     "beschreibung": "die Quadratfläche statt der Kreisfläche angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -856,
+     "rechnung": "400 − 1256",
+     "beschreibung": "mit der zu großen Kreisfläche 1 256 cm² weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "400 − 400",
+     "beschreibung": "gemeint, der Kreis fülle den Karton ganz aus",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Kreis im Quadrat: Rest berechnen"
+  },
+  {
+   "kennung": "VT9-052",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Flächeninhalt aus Radius oder Durchmesser. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet die Fläche eines Kreises mit d = 14 cm (π ≈ 3,14). In welcher Zeile steckt der erste Fehler, und wie groß ist r² richtig?",
+     "schablone": "Fehler in Zeile □, richtig: r² = □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Radius ist r = 14 : 2 = 7 cm."
+       ],
+       [
+        "2",
+        "Zuerst quadrieren: r² = 7 · 2 = 14 cm²."
+       ],
+       [
+        "3",
+        "Dann mal π: A = 3,14 · 14 = 43,96 cm²."
+       ],
+       [
+        "4",
+        "Der Kreis bedeckt also etwa 44 cm²."
+       ]
+      ]
+     }
+    },
+    "w": "r² heißt r mal r: 7 · 7 = 49 cm². Dann A = 3,14 · 49 = 153,86 cm², etwa 153,9 cm².",
+    "o": {
+     "werte": [
+      2,
+      49
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2",
+    "7 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 14,
+     "rechnung": "7 · 2",
+     "beschreibung": "mal 2 gerechnet statt mal sich selbst",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 196,
+     "rechnung": "14 · 14",
+     "beschreibung": "den Durchmesser quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: quadrieren ist nicht verdoppeln"
+  },
+  {
+   "kennung": "VT9-053",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Flächeninhalt aus Radius oder Durchmesser. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreis hat den Durchmesser 12 cm. Welcher Term gibt seinen Flächeninhalt in cm² an (π ≈ 3,14)?"
+    },
+    "w": "Erst den Radius: 12 : 2 = 6 cm. Dann A = π · r · r = 3,14 · 6 · 6 = 113,04 cm².",
+    "a": [
+     "3,14 · 6 · 6",
+     "3,14 · 12 · 12",
+     "3,14 · 12 : 2",
+     "3,14 · 6 · 2"
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "3,14 · 12 · 12",
+     "beschreibung": "den Durchmesser statt den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "3,14 · 12 : 2",
+     "beschreibung": "durch 2 geteilt statt quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "3,14 · 6 · 2",
+     "beschreibung": "den Radius verdoppelt statt quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Term mit dem Radius aufstellen"
+  },
+  {
+   "kennung": "VT9-054",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Flächeninhalt aus Radius oder Durchmesser. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein runder Teich hat den Durchmesser 8 m. Eine Folie kostet 5 € je m². Wie viel € kostet die Folie für den ganzen Teich? Rechne mit π ≈ 3,14 und runde auf eine Nachkommastelle."
+    },
+    "w": "Der Radius ist 4 m. Fläche: 3,14 · 4 · 4 = 50,24 m². Preis: 50,24 · 5 = 251,2 €.",
+    "o": {
+     "wert": 251.2,
+     "einheit": "€"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "runden": 1,
+   "loesung_rechnung": "3,14 · 4 · 4 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 1004.8,
+     "rechnung": "3,14 · 8 · 8 · 5",
+     "beschreibung": "den Durchmesser statt den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 125.6,
+     "rechnung": "2 · 3,14 · 4 · 5",
+     "beschreibung": "den Umfang statt der Fläche genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 50.2,
+     "rechnung": "3,14 · 4 · 4",
+     "beschreibung": "den Preis vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 1
+    }
+   ],
+   "idee": "transfer|Fläche mal Preis"
+  },
+  {
+   "kennung": "VT9-055",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen den Flächeninhalt aus Radius oder Durchmesser. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Eine kreisförmige Tischplatte hat den Durchmesser 1,2 m. Wie groß ist ihre Fläche in cm²? Rechne mit π ≈ 3,14."
+    },
+    "w": "Der Radius ist 1,2 m : 2 = 0,6 m = 60 cm. A = 3,14 · 60 · 60 = 11 304 cm². In m² wären es 1,1304 m².",
+    "o": {
+     "wert": 11304,
+     "einheit": "cm²"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "3,14 · 60 · 60",
+   "fehlbilder": [
+    {
+     "antwort": 1.1304,
+     "rechnung": "3,14 · 0,6 · 0,6",
+     "beschreibung": "in m² gerechnet, nicht in cm² umgerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 45216,
+     "rechnung": "3,14 · 120 · 120",
+     "beschreibung": "den Durchmesser statt den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 22608,
+     "rechnung": "3,14 · 60 · 120",
+     "beschreibung": "Radius und Durchmesser vermischt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "einheiten|m in cm umrechnen, dann quadrieren"
+  },
+  {
+   "kennung": "VT9-056",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "exakt",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen geben Umfang und Fläche exakt mit π an und rechnen vom Umfang auf den Radius. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "exakt",
+    "t": "exakt",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Rand einer runden Scheibe ist 14π cm lang. Wie groß ist der Radius der Scheibe, und wie groß ist ihr Flächeninhalt exakt?",
+     "schablone": "r = □ cm, A = □ · π cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Umfang u = 2 · π · r = 14π, also 2r = 14 und r = 7 cm. Fläche A = π · r² = π · 7² = 49π cm².",
+    "o": {
+     "werte": [
+      7,
+      49
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "14 : 2",
+    "7 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "14",
+     "beschreibung": "den Umfang als Radius genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 28,
+     "rechnung": "14 · 2",
+     "beschreibung": "den Umfang verdoppelt statt halbiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 14,
+     "rechnung": "7 · 2",
+     "beschreibung": "mal 2 gerechnet statt mal sich selbst",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 196,
+     "rechnung": "14 · 14",
+     "beschreibung": "den Umfang quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|vom Umfang zum Radius zur Fläche"
+  },
+  {
+   "kennung": "VT9-057",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "exakt",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen geben Umfang und Fläche exakt mit π an und rechnen vom Umfang auf den Radius. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "exakt",
+    "t": "exakt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet die Fläche eines Kreises mit d = 12 cm exakt. In welcher Zeile steckt der erste Fehler, und wie groß ist A richtig?",
+     "schablone": "Fehler in Zeile □, richtig: A = □π cm²",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Durchmesser ist 12 cm."
+       ],
+       [
+        "2",
+        "Dann ist A = π · 12² = 144π cm²."
+       ],
+       [
+        "3",
+        "Der Umfang ist u = π · 12 = 12π cm."
+       ],
+       [
+        "4",
+        "Mit π ≈ 3,14 ist A etwa 452,2 cm²."
+       ]
+      ]
+     }
+    },
+    "w": "In die Fläche gehört der Radius: r = 6 cm. A = π · 6² = 36π cm². Der Umfang in Zeile 3 stimmt (π mal Durchmesser).",
+    "o": {
+     "werte": [
+      2,
+      36
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2",
+    "6 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, obwohl dort der Umfang richtig berechnet wird",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 144,
+     "rechnung": "12 · 12",
+     "beschreibung": "den Durchmesser statt den Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 72,
+     "rechnung": "6 · 12",
+     "beschreibung": "Radius und Durchmesser vermischt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Durchmesser statt Radius in der Fläche"
+  },
+  {
+   "kennung": "VT9-058",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "exakt",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen geben Umfang und Fläche exakt mit π an und rechnen vom Umfang auf den Radius. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "exakt",
+    "t": "exakt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreis hat den Radius 6 cm. Welche Angabe ist sein Umfang, exakt angegeben?"
+    },
+    "w": "u = 2 · π · r = 2 · π · 6 cm = 12π cm. Exakt heißt: π bleibt als Zeichen stehen. 37,7 cm ist gerundet, 6π ist zu klein, 36π ist die Fläche.",
+    "a": [
+     "37,7 cm",
+     "6π cm",
+     "36π cm",
+     "12π cm"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "37,7 cm",
+     "beschreibung": "gerundet und mit π ≈ 3,14 gerechnet: nicht exakt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "6π cm",
+     "beschreibung": "u = π · r statt 2 · π · r gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "36π cm",
+     "beschreibung": "die Fläche statt den Umfang genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|exakte und gerundete Angabe unterscheiden"
+  },
+  {
+   "kennung": "VT9-059",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "exakt",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen geben Umfang und Fläche exakt mit π an und rechnen vom Umfang auf den Radius. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "exakt",
+    "t": "exakt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Der Radius eines Kreises wird von 4 cm auf 7 cm vergrößert. Um wie viel π cm² wächst der Flächeninhalt? Gib die Zahl vor π an."
+    },
+    "w": "Vorher: π · 4² = 16π cm². Nachher: π · 7² = 49π cm². Der Zuwachs ist 49π − 16π = 33π cm².",
+    "o": {
+     "wert": 33
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "7 · 7 − 4 · 4",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "3 · 3",
+     "beschreibung": "den Zuwachs des Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 · 3",
+     "beschreibung": "den Zuwachs des Radius verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 11,
+     "rechnung": "7 + 4",
+     "beschreibung": "die Radien addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Radius wächst: Fläche exakt vergleichen"
+  },
+  {
+   "kennung": "VT9-060",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "exakt",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen geben Umfang und Fläche exakt mit π an und rechnen vom Umfang auf den Radius. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "exakt",
+    "t": "exakt",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Karussell hat den Radius 4 m. Ein Kind am Rand legt 120π m zurück. Wie viele ganze Umläufe ist es gefahren?"
+    },
+    "w": "Eine Runde ist der Umfang: u = 2 · π · 4 = 8π m. Es sind 120π : 8π = 15 Runden.",
+    "o": {
+     "wert": 15
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "120 : (2 · 4)",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "120 : 4",
+     "beschreibung": "mit dem Radius statt mit dem Umfang 8π geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7.5,
+     "rechnung": "120 : 16",
+     "beschreibung": "durch das Quadrat des Radius geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 60,
+     "rechnung": "120 : 2",
+     "beschreibung": "nur durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Weg zur Zahl der Runden"
+  },
+  {
+   "kennung": "VT9-061",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen suchen Fehler in Kreisformeln und vergleichen Faktoren bei Änderung des Radius. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Der Umfang eines Kreises wird um 50 % größer. Um wie viel Prozent wächst sein Flächeninhalt?"
+    },
+    "w": "Umfang 1,5-fach heißt: Der Radius ist 1,5-fach. Die Fläche wächst mit r², also auf das 1,5 · 1,5 = 2,25-Fache. Das sind 225 % der alten Fläche, der Zuwachs ist 125 %.",
+    "o": {
+     "wert": 125,
+     "einheit": "%"
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "(1,5 · 1,5 − 1) · 100",
+   "fehlbilder": [
+    {
+     "antwort": 50,
+     "rechnung": "50",
+     "beschreibung": "den Zuwachs des Umfangs übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 225,
+     "rechnung": "1,5 · 1,5 · 100",
+     "beschreibung": "den neuen Anteil statt den Zuwachs angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 75,
+     "rechnung": "1,5 · 50",
+     "beschreibung": "den Faktor 1,5 mit dem Zuwachs 50 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|Umfang um die Hälfte größer: Fläche in Prozent"
+  },
+  {
+   "kennung": "VT9-062",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen suchen Fehler in Kreisformeln und vergleichen Faktoren bei Änderung des Radius. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind vergleicht zwei Kreise. Beim zweiten Kreis ist der Radius dreimal so groß. In welcher Zeile steckt der erste Fehler, und das Wievielfache wird die Fläche?",
+     "schablone": "Fehler in Zeile □, die Fläche wird das □-fache",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Radius wird dreimal so groß."
+       ],
+       [
+        "2",
+        "Der Umfang wird dreimal so groß."
+       ],
+       [
+        "3",
+        "Die Fläche wird auch dreimal so groß."
+       ],
+       [
+        "4",
+        "Man braucht also dreimal so viel Farbe zum Ausmalen."
+       ]
+      ]
+     }
+    },
+    "w": "Der Umfang wächst mit r (dreifach). Die Fläche wächst mit r²: (3r)² = 9r², also das 9-Fache. Man braucht neunmal so viel Farbe.",
+    "o": {
+     "werte": [
+      3,
+      9
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "3",
+    "3 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Folgerung steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "3 + 3",
+     "beschreibung": "addiert statt malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 27,
+     "rechnung": "3 · 3 · 3",
+     "beschreibung": "mit r³ statt mit r² gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Fläche wächst mit r²"
+  },
+  {
+   "kennung": "VT9-063",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": "zwei_wege",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen suchen Fehler in Kreisformeln und vergleichen Faktoren bei Änderung des Radius. Diese Aufgabe: zwei Wege vergleichen.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine große Pizza hat 40 cm Durchmesser, eine kleine 20 cm. Drei kleine kosten so viel wie eine große. Was ist günstiger?"
+    },
+    "w": "Groß: r = 20 cm, A = π · 20² = 400π cm². Klein: r = 10 cm, A = π · 10² = 100π cm², drei Stück 300π cm². 400π ist mehr, also ist die große günstiger.",
+    "a": [
+     "Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm².",
+     "Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
+     "Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
+     "Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Die drei kleinen, denn 3 · 20 cm = 60 cm ist mehr als 40 cm.",
+     "beschreibung": "die Durchmesser statt die Flächen verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Gleich viel, denn der doppelte Durchmesser gibt die doppelte Fläche.",
+     "beschreibung": "doppelter Durchmesser mit doppelter Fläche verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die drei kleinen, denn eine kleine hat 200π cm² und das ergibt zusammen mehr.",
+     "beschreibung": "die Fläche der kleinen Pizza falsch berechnet (r = 10 gibt 100π)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zwei_wege|Pizzavergleich über die Fläche"
+  },
+  {
+   "kennung": "VT9-064",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen suchen Fehler in Kreisformeln und vergleichen Faktoren bei Änderung des Radius. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Kreis A hat den Umfang 40 cm, Kreis B hat den Umfang 120 cm. Wie viel Mal so groß ist die Fläche von B?"
+    },
+    "w": "Der Umfang ist 3-mal so groß, also auch der Radius. Die Fläche wächst mit r²: 3 · 3 = 9. Die Fläche von B ist 9-mal so groß.",
+    "o": {
+     "wert": 9
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "(120 : 40) · (120 : 40)",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "120 : 40",
+     "beschreibung": "den Faktor des Umfangs als Faktor der Fläche genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "3 · 2",
+     "beschreibung": "den Faktor 3 mit 2 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 27,
+     "rechnung": "3 · 3 · 3",
+     "beschreibung": "mit r³ gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Umfang dreifach gibt Fläche neunfach"
+  },
+  {
+   "kennung": "VT9-065",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen suchen Fehler in Kreisformeln und vergleichen Faktoren bei Änderung des Radius. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kreis hat den Radius 5 cm. Sein Radius wird auf 10 cm verdoppelt. Wie viel π cm wächst der Umfang, und wie viel π cm² wächst die Fläche?",
+     "schablone": "Umfang: +□π cm, Fläche: +□π cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Umfang: vorher 2π · 5 = 10π, nachher 2π · 10 = 20π. Der Zuwachs ist 10π cm. Fläche: vorher π · 25 = 25π, nachher π · 100 = 100π. Der Zuwachs ist 75π cm². Der Umfang verdoppelt sich, die Fläche vervierfacht sich.",
+    "o": {
+     "werte": [
+      10,
+      75
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2 · 10 − 2 · 5",
+    "10 · 10 − 5 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "rechnung": "10 − 5",
+     "beschreibung": "nur den Zuwachs des Radius angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "2 · 10",
+     "beschreibung": "den neuen Umfang statt den Zuwachs angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "(10 − 5) · (10 − 5)",
+     "beschreibung": "den Zuwachs des Radius quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "10 · 10",
+     "beschreibung": "die neue Fläche statt den Zuwachs angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|Radius verdoppelt: Zuwachs von Umfang und Fläche"
+  },
+  {
+   "kennung": "VT9-066",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Bogen und Fläche eines Kreisausschnitts aus r und α. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kreisausschnitt hat den Radius 12 cm und den Bogen b = 6π cm. Wie groß ist der Mittelpunktswinkel α, und wie groß ist die Fläche des Ausschnitts exakt?",
+     "schablone": "α = □°, A = □π cm²",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der ganze Umfang ist 2π · 12 = 24π cm. Der Bogen 6π ist 6 : 24 = 1/4 davon, also α = 1/4 · 360° = 90°. Die Fläche ist 1/4 von π · 12² = 144π, also 36π cm².",
+    "o": {
+     "werte": [
+      90,
+      36
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "6 : 24 · 360",
+    "90 : 360 · 144"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 180,
+     "rechnung": "6 : 12 · 360",
+     "beschreibung": "den ganzen Umfang als π · r statt 2 · π · r angesetzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 15,
+     "rechnung": "6 : 144 · 360",
+     "beschreibung": "den Bogen mit der Fläche 144π statt mit dem Umfang 24π verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 72,
+     "rechnung": "180 : 360 · 144",
+     "beschreibung": "mit dem falschen Winkel 180° weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 144,
+     "rechnung": "144",
+     "beschreibung": "die ganze Kreisfläche angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|vom Bogen zum Winkel zur Fläche"
+  },
+  {
+   "kennung": "VT9-067",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Bogen und Fläche eines Kreisausschnitts aus r und α. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet den Bogen eines Kreisausschnitts mit r = 6 cm und α = 60°. In welcher Zeile steckt der erste Fehler, und wie groß ist b richtig? Gib die Zahl vor π an.",
+     "schablone": "Fehler in Zeile □, richtig: b = □π cm",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "60° von 360° ist 1/6 des Kreises."
+       ],
+       [
+        "2",
+        "Der Bogen ist b = 1/6 · π · 6 = π cm."
+       ],
+       [
+        "3",
+        "Die Fläche ist A = 1/6 · π · 6² = 6π cm²."
+       ],
+       [
+        "4",
+        "Der Ausschnitt hat den Bogen π cm und die Fläche 6π cm²."
+       ]
+      ]
+     }
+    },
+    "w": "Der ganze Umfang ist 2 · π · 6 = 12π cm. Davon 1/6: b = 12π : 6 = 2π cm. In Zeile 2 fehlt der Faktor 2. Die Fläche in Zeile 3 stimmt: 1/6 · 36π = 6π.",
+    "o": {
+     "werte": [
+      2,
+      2
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2",
+    "12 : 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, obwohl dort die Fläche richtig berechnet wird",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "6 : 6",
+     "beschreibung": "mit u = π · r statt u = 2 · π · r gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "den ganzen Umfang statt 1/6 davon angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: für den Bogen den ganzen Umfang 2πr nehmen"
+  },
+  {
+   "kennung": "VT9-068",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Bogen und Fläche eines Kreisausschnitts aus r und α. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreisausschnitt hat 1/5 der Fläche des ganzen Kreises. Welchen Mittelpunktswinkel hat er?"
+    },
+    "w": "Ein ganzer Kreis hat 360°. 1/5 davon sind 360° : 5 = 72°. Der Anteil an der Fläche ist derselbe wie der Anteil am Winkel.",
+    "a": [
+     "20°",
+     "36°",
+     "72°",
+     "180°"
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "20°",
+     "beschreibung": "1/5 von 100 gerechnet statt von 360",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "36°",
+     "beschreibung": "durch 10 geteilt statt durch 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "180°",
+     "beschreibung": "den Anteil 1/5 mit 1/2 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Anteil zum Winkel"
+  },
+  {
+   "kennung": "VT9-069",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Bogen und Fläche eines Kreisausschnitts aus r und α. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Der Minutenzeiger einer Uhr ist 12 cm lang. Welche Fläche überstreicht er in 10 Minuten? Rechne mit π ≈ 3,14 und runde auf ganze cm²."
+    },
+    "w": "In 60 Minuten dreht sich der Zeiger 360°, in 10 Minuten also 60° = 1/6 des Kreises. Fläche: 1/6 · 3,14 · 12 · 12 = 75,36 cm², gerundet 75 cm².",
+    "o": {
+     "wert": 75,
+     "einheit": "cm²"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "runden": 0,
+   "loesung_rechnung": "3,14 · 12 · 12 : 6",
+   "fehlbilder": [
+    {
+     "antwort": 452,
+     "rechnung": "3,14 · 12 · 12",
+     "beschreibung": "die ganze Kreisfläche angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 0
+    },
+    {
+     "antwort": 13,
+     "rechnung": "3,14 · 12 · 12 · 10 : 360",
+     "beschreibung": "10 Minuten als 10° gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 0
+    }
+   ],
+   "idee": "transfer|aus der Zeit den Winkel bestimmen"
+  },
+  {
+   "kennung": "VT9-070",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "pool": "sicherung",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Bogen und Fläche eines Kreisausschnitts aus r und α. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreisausschnitt mit α = 40° hat die Fläche 8π cm². Wie groß ist die Fläche des ganzen Kreises? Gib die Zahl vor π an."
+    },
+    "w": "40° von 360° ist 1/9 des Kreises. Der ganze Kreis ist 9-mal so groß wie der Ausschnitt: 9 · 8π = 72π cm².",
+    "o": {
+     "wert": 72
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "8 : 40 · 360",
+   "fehlbilder": [
+    {
+     "antwort": 320,
+     "rechnung": "8 · 40",
+     "beschreibung": "mit dem Winkel malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2880,
+     "rechnung": "8 · 360",
+     "beschreibung": "mit 360 malgenommen statt mit 360 : 40",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|vom Ausschnitt zum ganzen Kreis"
+  },
+  {
+   "kennung": "VT9-071",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Kreisringe und Flächen aus Kreisteilen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 9 cm. Wie groß ist seine Fläche exakt, und wie viel Prozent der großen Kreisfläche sind das?",
+     "schablone": "A = □π cm², Anteil □ %",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Großer Kreis: π · 15² = 225π cm². Kleiner Kreis: π · 9² = 81π cm². Ring: 225π − 81π = 144π cm². Anteil: 144 : 225 = 0,64, also 64 %.",
+    "o": {
+     "werte": [
+      144,
+      64
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "15 · 15 − 9 · 9",
+    "(15 · 15 − 9 · 9) : (15 · 15) · 100"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 36,
+     "rechnung": "(15 − 9) · (15 − 9)",
+     "beschreibung": "erst die Radien abgezogen, dann quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 306,
+     "rechnung": "15 · 15 + 9 · 9",
+     "beschreibung": "die Kreisflächen addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "(15 − 9) : 15 · 100",
+     "beschreibung": "die Radien statt der Flächen verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "9 · 9 : (15 · 15) · 100",
+     "beschreibung": "den Anteil des Innenkreises statt des Rings angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Ring exakt und als Anteil"
+  },
+  {
+   "kennung": "VT9-072",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Kreisringe und Flächen aus Kreisteilen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet einen Kreisabschnitt: Viertelkreis mit r = 8 cm minus das Dreieck aus den beiden Radien (π ≈ 3,14). In welcher Zeile steckt der erste Fehler, und wie groß ist das Dreieck richtig?",
+     "schablone": "Fehler in Zeile □, richtig: Dreieck □ cm²",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Viertelkreis: 3,14 · 8 · 8 : 4 = 50,24 cm²."
+       ],
+       [
+        "2",
+        "Dreieck: 8 · 8 = 64 cm²."
+       ],
+       [
+        "3",
+        "Abschnitt: 50,24 − 64 = −13,76 cm²."
+       ],
+       [
+        "4",
+        "Der Abschnitt hat also −13,76 cm²."
+       ]
+      ]
+     }
+    },
+    "w": "Das Dreieck hat die beiden Radien als Katheten, also die halbe Fläche eines Quadrats: 8 · 8 : 2 = 32 cm². Abschnitt: 50,24 − 32 = 18,24 cm². Eine negative Fläche kann es nicht geben.",
+    "o": {
+     "werte": [
+      2,
+      32
+     ]
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": [
+    "2",
+    "8 · 8 : 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das unmögliche Ergebnis steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 64,
+     "rechnung": "8 · 8",
+     "beschreibung": "nicht durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 16,
+     "rechnung": "8 · 8 : 4",
+     "beschreibung": "durch 4 statt durch 2 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Dreieck ist ein halbes Rechteck"
+  },
+  {
+   "kennung": "VT9-073",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Kreisringe und Flächen aus Kreisteilen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Bild zeigt einen Kreisring. Welcher Term gibt seinen Flächeninhalt an?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "_P": [
+        9,
+        0
+       ],
+       "_Q": [
+        0,
+        5
+       ]
+      },
+      "linien": [
+       [
+        "M",
+        "_P",
+        "R = 9 cm"
+       ],
+       [
+        "M",
+        "_Q",
+        "r = 5 cm"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 9
+       },
+       {
+        "m": "M",
+        "r": 5
+       }
+      ]
+     }
+    },
+    "w": "Ring = großer Kreis minus kleiner Kreis: Der große hat r = 9 cm, der kleine r = 5 cm. Also π · 9² − π · 5² = 81π − 25π = 56π cm².",
+    "a": [
+     "π · (9 − 5)²",
+     "π · 9² − π · 5²",
+     "π · 9² + π · 5²",
+     "π · 9 · 5"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "π · (9 − 5)²",
+     "beschreibung": "erst die Radien abgezogen, dann quadriert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "π · 9² + π · 5²",
+     "beschreibung": "die Kreisflächen addiert statt abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "π · 9 · 5",
+     "beschreibung": "die beiden Radien malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Term zum Bild eines Kreisrings"
+  },
+  {
+   "kennung": "VT9-074",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Kreisringe und Flächen aus Kreisteilen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein runder Teich hat den Radius 3 m und ist von einem 1 m breiten Weg umgeben. Wie viele m² hat der Weg? Rechne mit π ≈ 3,14 und runde auf ganze m²."
+    },
+    "w": "Außen: Radius 3 + 1 = 4 m. Weg = großer Kreis minus Teich: 3,14 · 4² − 3,14 · 3² = 50,24 − 28,26 = 21,98 m², gerundet 22 m².",
+    "o": {
+     "wert": 22,
+     "einheit": "m²"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "runden": 0,
+   "loesung_rechnung": "3,14 · (4 · 4 − 3 · 3)",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3,14 · 1 · 1",
+     "beschreibung": "den Weg als Kreis mit Radius 1 m gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 0
+    },
+    {
+     "antwort": 50,
+     "rechnung": "3,14 · 4 · 4",
+     "beschreibung": "den ganzen Kreis mit Weg angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 0
+    },
+    {
+     "antwort": 28,
+     "rechnung": "3,14 · 3 · 3",
+     "beschreibung": "nur die Teichfläche angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "runden": 0
+    }
+   ],
+   "idee": "transfer|Weg um einen Teich"
+  },
+  {
+   "kennung": "VT9-075",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 7 Kreis und Zylinder",
+   "abgrenzung": "Die Übungen berechnen Kreisringe und Flächen aus Kreisteilen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zielscheibe hat in der Mitte einen Kreis mit Radius 5 cm. Darum liegt ein Ring bis zum Radius 10 cm. Wie viel Mal so groß wie der mittlere Kreis ist dieser Ring?"
+    },
+    "w": "Mittlerer Kreis: π · 5² = 25π cm². Großer Kreis: π · 10² = 100π cm². Ring: 100π − 25π = 75π cm². 75π : 25π = 3. Der Ring ist 3-mal so groß wie der mittlere Kreis, obwohl er nur 5 cm breit ist.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "loesung_rechnung": "(10 · 10 − 5 · 5) : (5 · 5)",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "weil der Ring auch 5 cm breit ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 2,
+     "rechnung": "10 : 5",
+     "beschreibung": "die Radien verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "10 · 10 : (5 · 5)",
+     "beschreibung": "den ganzen äußeren Kreis statt den Ring verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|gleich breit heißt nicht gleich groß"
+  }
+ ]
+}

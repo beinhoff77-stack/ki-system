@@ -201,6 +201,60 @@ m45 = [(h_, 10 - h_) for h_ in range(0, 11) if 2 * h_ + 4 * (10 - h_) == 27]; as
 assert 2 * F(13, 2) + 4 * F(7, 2) == 27
 X[45] = opt("Das ist unmöglich")
 
+# ======================= messen.kreisberechnung =======================
+PI = F("3.14")
+# umfang (46-50)
+u46 = PI * 50; n46 = [n for n in range(1, 500) if n * u46 == 31.4 * 100]; assert n46 == [20]
+X[46] = [u46, n46[0]]
+X[47] = [2, 2 * 7]
+assert 3 * 10 < PI * 10 < 4 * 10
+X[48] = opt("u liegt zwischen 30 cm und 40 cm")
+X[49] = rund(PI * 50 - PI * 40, 1)
+X[50] = rund(2 * PI * 33 - 2 * PI * 30, 1)
+# flaeche (51-55)
+A51 = PI * 10 * 10
+X[51] = [A51, 20 * 20 - A51]
+X[52] = [2, 7 * 7]; assert 14 // 2 == 7
+A53 = PI * 6 * 6
+opt53 = {"3,14 · 6 · 6": ev("3,14 · 6 · 6"), "3,14 · 12 · 12": ev("3,14 · 12 · 12"), "3,14 · 12 : 2": ev("3,14 · 12 : 2"), "3,14 · 6 · 2": ev("3,14 · 6 · 2")}
+assert [k for k, v in opt53.items() if v == A53] == ["3,14 · 6 · 6"]
+X[53] = ex("3,14 · 6 · 6")
+X[54] = rund(PI * 4 * 4 * 5, 1)
+X[55] = PI * 60 * 60; assert F(12, 10) * 100 / 2 == 60
+# exakt (56-60)
+r56 = F(14, 2)
+X[56] = [r56, r56 * r56]
+X[57] = [2, (12 // 2) ** 2]
+cu = 2 * 6
+X[58] = ex("12π cm"); assert cu == 12 and {"12π cm": 12, "6π cm": 6}["12π cm"] == cu
+X[59] = 7 ** 2 - 4 ** 2
+u60 = 2 * 4; X[60] = next(n for n in range(1, 200) if n * u60 == 120)
+# verstehen (61-65)
+f61 = F(3, 2); X[61] = (f61 ** 2 - 1) * 100
+X[62] = [3, 3 ** 2]
+a_gross, a_klein = 20 ** 2, 10 ** 2
+assert a_gross > 3 * a_klein and a_gross == 400 and 3 * a_klein == 300
+X[63] = opt("Die große, denn sie hat 400π cm², die drei kleinen zusammen nur 300π cm²")
+X[64] = F(120, 40) ** 2
+X[65] = [2 * 10 - 2 * 5, 10 ** 2 - 5 ** 2]
+# sektor (66-70)
+anteil66 = F(6, 2 * 12)
+X[66] = [anteil66 * 360, anteil66 * 12 * 12]
+X[67] = [2, F(1, 6) * 2 * 6]
+assert F(360, 5) == 72
+X[68] = ex("72°")
+X[69] = rund(F(360 * 10, 60) / 360 * PI * 12 * 12, 0)
+X[70] = 8 * F(360, 40)
+# zusammengesetzt (71-75)
+X[71] = [15 ** 2 - 9 ** 2, F(15 ** 2 - 9 ** 2, 15 ** 2) * 100]
+dreieck = F(8 * 8, 2); assert PI * 64 / 4 - dreieck > 0 and PI * 64 / 4 - 64 < 0
+X[72] = [2, dreieck]
+ring = {"π · 9² − π · 5²": "1 · 9² − 1 · 5²", "π · (9 − 5)²": "1 · (9 − 5)²", "π · 9² + π · 5²": "1 · 9² + 1 · 5²", "π · 9 · 5": "1 · 9 · 5"}
+g73 = [k for k, v in ring.items() if ev(v) == 9 ** 2 - 5 ** 2]; assert g73 == ["π · 9² − π · 5²"]
+X[73] = ex(g73[0])
+X[74] = rund(PI * (4 ** 2 - 3 ** 2), 0)
+X[75] = F(10 ** 2 - 5 ** 2, 5 ** 2)
+
 
 def lade():
     for p in sorted(DATEN.glob("*.json")):

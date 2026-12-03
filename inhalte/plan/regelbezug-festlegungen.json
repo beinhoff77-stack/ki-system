@@ -503,6 +503,29 @@
    "begruendung": "Die Ergänzung zum Regel-Universum (N-V01) ordnet die Kommaschreibweise der Idee „Größe“ zu; die Stellen hinter dem Komma sind Stellenwerte."
   }
  },
+ "groessen.proportional": {
+  "graph": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "id.verhaeltnisse.wert_fuer_eins"
+   ],
+   "begruendung": "Zuordnungen im Graphen lesen: Das Kind liest zu jedem x-Wert den zugehörigen y-Wert aus Tabelle und Graph ab und deutet ihn (Füllgraph), also „zu jedem x gehört genau ein y“; bei proportionalen Graphen bleibt dabei der Wert für eins gleich."
+  },
+  "faktor": {
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "weitere": [
+    "rr.verhaeltnis"
+   ],
+   "begruendung": "Proportionalitätsfaktor berechnen und Ursprungshalbgerade erkennen: Der Faktor ist der Preis für eine Einheit, er ist bei jedem Paar gleich (quotientengleich), und damit rechnet das Kind „erst auf eins, dann auf viele“."
+  },
+  "verhaeltnis": {
+   "regel": "rr.verhaeltnis",
+   "weitere": [
+    "id.verhaeltnisse.wert_fuer_eins"
+   ],
+   "begruendung": "Verhältnisgleichungen aufstellen und lösen: Das Kind bestimmt aus dem bekannten Paar den Wert für eins (Gramm Mehl je Pizza) und rechnet damit weiter, wie bei „Verhältnis (Dreisatz)“; der Fehler „addiert statt mit dem Faktor gerechnet“ ist dort als Fehlbild beschrieben."
+  }
+ },
  "messen.flaechen": {
   "sachaufgaben": {
    "regel": "id.flaeche_raum.auslegen",
@@ -510,6 +533,13 @@
     "id.flaeche_raum.aus_dem_rechteck"
    ],
    "begruendung": "Die Frage „Rand oder Fläche?“ ist der Unterschied Umfang gegen Auslegen und Zählen (Fehlbild der Regel: Umfang statt Fläche); gerechnet wird mit Rechteckformeln."
+  }
+ },
+ "messen.flaechen_vielecke": {
+  "herleiten": {
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "weitere": [],
+   "begruendung": "Flächenformeln mit Hilfslinien begründen: Das Kind zerschneidet, ergänzt und halbiert, bis ein Rechteck entsteht, also „aus dem Rechteck entsteht jede Fläche“."
   }
  },
  "messen.koerper_darstellung": {
@@ -819,6 +849,11 @@
     "rr.reihenfolge"
    ],
    "begruendung": "Terme nach der letzten Rechnung benennen; die Wörter-Tafel ordnet Summe/Differenz/Produkt der Regel „Term und Variable“ zu, die letzte Rechnung folgt der Reihenfolge."
+  },
+  "zahlenfolge": {
+   "regel": "id.funktionen.wachstum",
+   "weitere": [],
+   "begruendung": "Zahlenfolgen nach der Regel fortsetzen: Das Kind prüft, ob immer dieselbe Zahl dazukommt oder immer mit derselben Zahl malgenommen wird, also „plus gleich viel“ gegen „mal gleich viel“ (Gesetz Folgen der Idee Wachstum)."
   }
  },
  "zahlen.schranken": {

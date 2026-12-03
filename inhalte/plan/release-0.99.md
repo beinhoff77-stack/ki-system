@@ -60,3 +60,25 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 | lernen/schule.js | ed2406c5e09ec5c2b2faa97ceb615605 |
 | app.js | feee08d81e892a4f7f57eb810c5b4422 |
 | daten/regelbezug.json | 80b488aec6949de6ee4f81167dfe7c91 |
+
+## Release 0.99.4 (Cache v198, nicht live) – Rücknahme = 0.99.3 (Cache v197)
+- **COCKPIT-S1, Lehrer-Seite Schritt 1** (Vorlage Entwurf 5j, `inhalte/design/wackelt/entwurf5` im Zweig helfer-design-ww5; Schnittstelle `inhalte/plan/cockpit-schnittstelle.md`): Der Reiter „Was wackelt“ der Eltern/Lehrer zeigt das Cockpit, sobald der Server `schule_cockpit_lesen` kennt; die alten Aktionen (`schule_wackelt_analyse`, `_lesen`, `_setzen`) ruft die Seite dann nicht mehr auf. Unbekannte Aktion oder Antwort ohne `fluege` → bisherige Ansicht als Rückfall.
+  - Zwei gleich gebaute, aufklappbare Bereiche „Zu besprechen“ (warm, offen) und „Unter Beobachtung“ (kühl, zu); je Flug eine einklappbare Überschrift (Flug · Land, „x von n Etappen“, „f von b falsch · %“, Stufenzeile); Etappenzeile (Titel · Stadt, Warum-Zeile, „f / b“ und %, drei Stufenkästchen; am Handy in zweiter Zeile); aufgeklappt „Du kannst …“, Fehlerzeilen (Stufe, Aufgabe, eingegeben statt richtig, Datum, Zeit mit Ampel nur bei „üblich“, sonst ohne Farbe, unterbrochen ohne Zeit, „selbst berichtigt“, „Test“, Lösungsweg aufklappbar). Fußzeile „n weitere Fehler in m Etappen (Stufe …) · unter Beobachtung ›“ mit Sprung (Bereich und Flug öffnen, kurz hinterlegt), „n Etappen ohne Fehler“ als Text. Unten: „○ beobachtet seit …“, „einzelne Fehler · n in 10 Lerntagen“, „selbst berichtigt“.
+  - Beobachten (oben) mit je Klick neuer `anfrage_id`, Rückgängig = Zurückholen mit `beobachten_id`; unten „Nicht mehr beobachten“ für beobachtete Etappen; nach Netzfehler „Noch einmal versuchen“ mit derselben `anfrage_id`.
+  - Schritt 2 vorgebaut: Kästchen, „Besprechen“ und „Besprechung starten · n gewählt“ nur, wenn `GET /hilfe` `schule_cockpit_besprechung` nennt.
+  - Zahl „Zu besprechen“ am Reiter aus `zahlen.oben` des Cockpits (Vorladen ebenfalls über das Cockpit).
+- **Regelbezug** (Schreiber, df31a1d9): fünf neue Etappen einer Regel zugeordnet; `daten/regelbezug.json` neu gebaut (665 mit, 18 bewusst ohne Regel); Test App-20 erwartet 18 (die Prüfung von „mit“ war in 0.99.3 durch einen Kommentar ausgeschaltet – wieder aktiv).
+- **Eltern-Startseite** (Entscheidung des Nutzers): „Zu tun“ und Kinder-Kachel zeigen dieselbe Zahl wie das Cockpit (`zahlen.oben`, „n Etappen zu besprechen“ bzw. „n zu besprechen“); die Antwort wird für „Was wackelt“ desselben Kindes hinterlegt (kein zweiter Abruf). Ohne brauchbare Cockpit-Antwort wie bisher `schule_wackelt_analyse`.
+- **Bordkarten-Nummer** (Entscheidung des Nutzers): Die Nummer zählt je Etappe weiter, auch nach Pause oder Neuladen: Nummer = `bearbeitungen` der Etappe (Server, Form-Takt: Übungsversuche ohne Test und ohne Mischkarte, zweiter Anlauf nicht extra) + in dieser Sitzung abgeschlossene Bordkarten der Etappe + 1. Mischkarten: „BORDKARTE · AUS DEINER REISE“ ohne Nummer, zählen nicht mit; zweiter Anlauf behält die Nummer; altes Design „AUFGABE n“ ebenso. Ohne `bearbeitungen` (alter Server) ab 1 je Sitzung.
+- Versionen 0.99.4 überall, Cache v198.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | ec6dbcfdb6a97fdf26e9e6c43d7c6fa5 |
+| style.css | f78ef7b24ded200e2afa07d6ac6369ca |
+| sw.js | 2609c21bdb8290f7acf89052f820d8a1 |
+| index.html | 373dce7b2e941890bc1d0028a5f0319a |
+| lernen/index.html | 9c5caaf3f0f7e3a46c8131e143ddcc8b |
+| lernen/schule.js | 4ef8f0890073dc29a6bd1e64364cbe3a |
+| app.js | b3b886f859efc47d5f2ab0ba38b898c0 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

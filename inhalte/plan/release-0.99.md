@@ -134,3 +134,14 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
   - Tests: „0.99.6 Kind-Seite …“ (drei Tests: Entwicklung/Abschnitte/Fertig nach Tag bei 390/820/1280 mit Tippflächen, Querrollen, Kontrast; Zustände leer, mehrere dran, Flugtest offen, nichts fertig, „kann schon“, Ziel fehlt, Server ohne Ziel; Stand unbekannt). Alte Überblick-Tests auf die neue Seite umgestellt (LW-3, LZ-App, KJ, WK F3, App-24/1322: Ziel-Karte über `-ziel`).
   - **Fehlende Serverdaten** (nicht geraten, siehe Bericht): Bordkarten/% richtig der Vorwoche; `woche` ist 7×24 h nach Serveruhr statt 7 Ortstage; frühere Landedaten einer Etappe (nur letztes `sitzt_am`, daher „Fertig nach Tag“ nur mit der letzten Landung); „wieder gelandet“ (↺ steht für „wieder offen“); `test_offen` nur aus der Matrix; Datum für „kann schon“.
 - Versionen 0.99.6 überall, Cache v200.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | d2d21cec74501abc01bcc95cf5da8dde |
+| style.css | 98b59744c716c8efc76a483781640d03 |
+| sw.js | f23affa1c624e65c7b290e727f21a487 |
+| index.html | 30ba947264e1f4acd61dcd094a2dbdf0 |
+| lernen/index.html | af64947bb4a5f371789ea93ae8014c7a |
+| lernen/schule.js | bdfe6321146ddeff32c50a7dadacabdc |
+| app.js | 9719d3e816f126f3f1de4161f0b25171 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

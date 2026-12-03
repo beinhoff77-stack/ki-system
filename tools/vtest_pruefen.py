@@ -151,6 +151,8 @@ def kontext(runde=None, auswahl_datei=None, ordner=None, plan_datei=None, themen
     rinfo = aw['runden'][runde]
     ordner = Path(ordner or WURZEL / rinfo['ordner'])
     plan = lesen(plan_datei or WURZEL / 'inhalte/plan/rollend-einheiten.json')['einheiten']
+    for e in aw['einheiten']:     # Einheit ganz ohne Eintrag in rollend-einheiten.json (Runde 9, funktionen.gebrochen): Lernziele und tf per „plan_zusatz“ in auswahl.json
+        if e.get('plan_zusatz') and e['schluessel'] not in plan: plan[e['schluessel']] = dict(e['plan_zusatz'])
     for e in aw['einheiten']:     # Ergänzung: Lernziele, die rollend-einheiten.json (noch) nicht nennt, per „lz_zusatz“ in auswahl.json
         if e.get('lz_zusatz') and e['schluessel'] in plan:
             plan[e['schluessel']] = {**plan[e['schluessel']], 'lz': plan[e['schluessel']]['lz'] + [x for x in e['lz_zusatz'] if x not in plan[e['schluessel']]['lz']],

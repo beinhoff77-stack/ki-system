@@ -1,0 +1,1744 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-9",
+ "kuerzel": "VT9",
+ "hinweis": "Verstehen in Tests, Runde 9 (Klasse 8, Themen gleichungen.lgs2, messen.kreisberechnung, funktionen.gebrochen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "funktionen.gebrochen",
+ "klasse": 8,
+ "themen": [
+  "funktionen.gebrochen"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT9-076",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "definitionsmenge",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen bestimmen die Definitionsmenge aus dem Funktionsterm oder dem Graphen. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Funktion f(x) = 8/(x + b) + 2 hat die Definitionsmenge D = ℚ \\ {3}. Wie groß ist b, und wie groß ist f(1)?",
+     "schablone": "b = □; f(1) = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Der Nenner x + b wird bei x = 3 zu 0: 3 + b = 0, also b = −3. Dann f(x) = 8/(x − 3) + 2 und f(1) = 8/(1 − 3) + 2 = 8/(−2) + 2 = −4 + 2 = −2.",
+    "o": {
+     "werte": [
+      -3,
+      -2
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.algebra.erlaubte_zahlen",
+   "loesung_rechnung": [
+    "−3",
+    "8 : (1 − 3) + 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "das Vorzeichen nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "den Zähler als b genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "8 : 2 + 2",
+     "beschreibung": "im Nenner 1 − 3 als 2 gerechnet: das Minus übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "8 + 2",
+     "beschreibung": "den Nenner vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|aus der Definitionsmenge auf b schließen"
+  },
+  {
+   "kennung": "VT9-077",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen bestimmen die Definitionsmenge aus dem Funktionsterm oder dem Graphen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind bestimmt die Definitionsmenge von f(x) = 4/(x − 1) + 2. In welcher Zeile steckt der erste Fehler, und wie lautet D richtig?",
+     "schablone": "Fehler in Zeile □, richtig: D = ℚ \\ {□}",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Nenner ist x − 1."
+       ],
+       [
+        "2",
+        "Nenner gleich 0: x − 1 = 0, also x = 1."
+       ],
+       [
+        "3",
+        "Wegen + 2 ist auch x = −2 verboten."
+       ],
+       [
+        "4",
+        "D = ℚ \\ {1; −2}."
+       ]
+      ]
+     }
+    },
+    "w": "Verboten ist nur, was den Nenner 0 macht: x − 1 = 0 bei x = 1. Die +2 steht hinter dem Bruch und verbietet nichts. Also D = ℚ \\ {1}.",
+    "o": {
+     "werte": [
+      3,
+      1
+     ]
+    }
+   },
+   "regel": "id.algebra.erlaubte_zahlen",
+   "loesung_rechnung": [
+    "3",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, obwohl dort der Nenner richtig gleich 0 gesetzt wird",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -1,
+     "rechnung": "−1",
+     "beschreibung": "das Vorzeichen gedreht, obwohl x − 1 = 0 zu x = 1 führt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die 2 aus dem Term als verbotene Zahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: + c verbietet keine Zahl"
+  },
+  {
+   "kennung": "VT9-078",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen bestimmen die Definitionsmenge aus dem Funktionsterm oder dem Graphen. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Der Funktionsterm soll an der Stelle x = 5 nicht definiert sein, an allen anderen Stellen schon. Welcher passt?"
+    },
+    "w": "Der Nenner muss bei x = 5 null werden: x − 5 = 0. Das ist bei f(x) = 3/(x − 5) + 7 der Fall. In den anderen fehlen −5, 3 oder 0.",
+    "a": [
+     "f(x) = 3/(x + 5) + 7",
+     "f(x) = 5/(x − 3) + 7",
+     "f(x) = 3/x − 5",
+     "f(x) = 3/(x − 5) + 7"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.algebra.erlaubte_zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "f(x) = 3/(x + 5) + 7",
+     "beschreibung": "das Vorzeichen nicht gedreht: hier fehlt die −5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "f(x) = 5/(x − 3) + 7",
+     "beschreibung": "Zähler und Zahl im Nenner vertauscht: hier fehlt die 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "f(x) = 3/x − 5",
+     "beschreibung": "die Zahl 5 hinter dem Bruch als verboten gelesen: hier fehlt die 0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|zur Definitionsmenge eine Funktion finden"
+  },
+  {
+   "kennung": "VT9-079",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen bestimmen die Definitionsmenge aus dem Funktionsterm oder dem Graphen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Vom Tempo v (in km/h) werden 10 km/h abgezogen. Mit dem verminderten Tempo v − 10 dauert eine Fahrt von 60 km t = 60/(v − 10) Stunden. Für welches v wird der Nenner 0, sodass die Formel keinen Sinn ergibt?"
+    },
+    "w": "Verboten ist das v, bei dem der Nenner v − 10 gleich 0 ist: v − 10 = 0, also v = 10 km/h. Hier dreht sich das Vorzeichen nicht, weil v − 10 = 0 ist.",
+    "o": {
+     "wert": 10,
+     "einheit": "km/h"
+    }
+   },
+   "regel": "id.algebra.erlaubte_zahlen",
+   "loesung_rechnung": "10",
+   "fehlbilder": [
+    {
+     "antwort": -10,
+     "rechnung": "−10",
+     "beschreibung": "das Vorzeichen gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 60,
+     "rechnung": "60",
+     "beschreibung": "den Zähler genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "den Nenner nicht gleich 0 gesetzt, sondern v = 0 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|verbotenes Tempo in einer Formel"
+  },
+  {
+   "kennung": "VT9-080",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen bestimmen die Definitionsmenge aus dem Funktionsterm oder dem Graphen. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Die Tabelle zeigt einige Werte der Funktion f(x) = 6/(x − 2) + 1. Was gehört in das Feld mit dem Fragezeichen bei x = 2?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "x",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "zeilen": [
+       [
+        "f(x)",
+        "−2",
+        "−5",
+        "?",
+        "7",
+        "4"
+       ]
+      ]
+     }
+    },
+    "w": "Bei x = 2 ist der Nenner x − 2 = 0. Durch 0 teilt man nicht, also gibt es dort keinen Wert: 2 gehört nicht zu D. Das Muster 7, 4 bei x = 3, 4 geht von der anderen Seite her nicht über die Lücke.",
+    "a": [
+     "Dort bleibt das Feld leer, denn für die Zahl 2 wäre der Nenner 0.",
+     "Dort steht 1, denn die Zahl 1 hinter dem Bruch bleibt übrig.",
+     "Dort steht 0, denn 6 : 0 ist 0.",
+     "Dort steht 6, denn x − 2 ist dort 1."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.algebra.erlaubte_zahlen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Dort steht 1, denn die Zahl 1 hinter dem Bruch bleibt übrig.",
+     "beschreibung": "den Bruch als 0 gerechnet und nur + 1 genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Dort steht 0, denn 6 : 0 ist 0.",
+     "beschreibung": "6 : 0 mit 0 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Dort steht 6, denn x − 2 ist dort 1.",
+     "beschreibung": "x − 2 mit x − 1 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "tabelle|Lücke in einer Wertetabelle"
+  },
+  {
+   "kennung": "VT9-081",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen lesen und berechnen die Asymptoten einer Hyperbel. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "asymptoten",
+    "t": "asymptoten",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Graph von f(x) = a/(x + b) + c hat die Asymptoten x = −1 und y = 4 und geht durch den Punkt P(1 | 6). Bestimme b, c und a.",
+     "schablone": "b = □, c = □, a = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die senkrechte Asymptote x = −b ist x = −1, also b = 1. Die waagrechte y = c ist y = 4, also c = 4. Es ist f(x) = a/(x + 1) + 4. Für P: a/(1 + 1) + 4 = 6, also a/2 = 2 und a = 4.",
+    "o": {
+     "werte": [
+      1,
+      4,
+      4
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "1",
+    "4",
+    "(6 − 4) · (1 + 1)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "rechnung": "−1",
+     "beschreibung": "das Vorzeichen nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -4,
+     "rechnung": "−4",
+     "beschreibung": "das Vorzeichen von c gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 2,
+     "rechnung": "6 − 4",
+     "beschreibung": "nicht mit dem Nenner 1 + 1 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "den y-Wert des Punktes als a genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|aus Asymptoten und Punkt den Term bestimmen"
+  },
+  {
+   "kennung": "VT9-082",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen lesen und berechnen die Asymptoten einer Hyperbel. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "asymptoten",
+    "t": "asymptoten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind untersucht f(x) = 3/(x + 5) − 1. In welcher Zeile steckt der erste Fehler, und wie viele Punkte hat der Graph auf der Geraden x = −5?",
+     "schablone": "Fehler in Zeile □, Anzahl der Punkte: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Senkrechte Asymptote: x + 5 = 0, also x = −5."
+       ],
+       [
+        "2",
+        "Waagrechte Asymptote: y = −1."
+       ],
+       [
+        "3",
+        "Die Asymptoten kreuzen sich in (−5 | −1), und dieser Punkt liegt auf dem Graphen."
+       ],
+       [
+        "4",
+        "Der Graph hat also einen Punkt bei x = −5."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 1 und 2 stimmen. In Zeile 3 steckt der Fehler: Ein Graph nähert sich seiner Asymptote nur an, ohne sie zu erreichen. Bei x = −5 ist f nicht definiert, also gibt es dort keinen Punkt.",
+    "o": {
+     "werte": [
+      3,
+      0
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "3",
+    "0"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Folgerung steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "gemeint, der Graph berühre die Asymptote",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "gemeint, beide Äste des Graphen träfen die Asymptote",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: der Graph erreicht die Asymptote nie"
+  },
+  {
+   "kennung": "VT9-083",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen lesen und berechnen die Asymptoten einer Hyperbel. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "asymptoten",
+    "t": "asymptoten",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Bild zeigt eine Hyperbel mit ihren Asymptoten. Welche Funktionsgleichung passt?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       -3,
+       9
+      ],
+      "y": [
+       -5,
+       7
+      ],
+      "graphen": [
+       {
+        "art": "hyperbel",
+        "a": 2,
+        "b": -3,
+        "c": 1
+       }
+      ],
+      "senkrecht": [
+       3
+      ],
+      "waagrecht": [
+       1
+      ]
+     }
+    },
+    "w": "Die senkrechte Asymptote x = 3 gehört zu x − 3 im Nenner, die waagrechte y = 1 zu + 1 am Ende: f(x) = 2/(x − 3) + 1.",
+    "a": [
+     "f(x) = 2/(x + 3) + 1",
+     "f(x) = 2/(x − 3) − 1",
+     "f(x) = 2/(x − 1) + 3",
+     "f(x) = 2/(x − 3) + 1"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "f(x) = 2/(x + 3) + 1",
+     "beschreibung": "das Vorzeichen der senkrechten Asymptote nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "f(x) = 2/(x − 3) − 1",
+     "beschreibung": "das Vorzeichen der waagrechten Asymptote nicht übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "f(x) = 2/(x − 1) + 3",
+     "beschreibung": "senkrechte und waagrechte Asymptote vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Gleichung aus Asymptoten im Bild"
+  },
+  {
+   "kennung": "VT9-084",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen lesen und berechnen die Asymptoten einer Hyperbel. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "asymptoten",
+    "t": "asymptoten",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Gegeben sind f(x) = 6/(x − 5) + 2 und g(x) = 6/(x + 2) − 4. Wie weit liegen die senkrechten Asymptoten der beiden Graphen voneinander entfernt?"
+    },
+    "w": "Bei f ist die senkrechte Asymptote x = 5, bei g ist sie x = −2. Der Abstand ist 5 − (−2) = 7.",
+    "o": {
+     "wert": 7
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "5 − (−2)",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "5 − 2",
+     "beschreibung": "bei g das Vorzeichen nicht gedreht: Asymptote x = 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 − (−4)",
+     "beschreibung": "die waagrechten Asymptoten verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|Abstand zweier Asymptoten"
+  },
+  {
+   "kennung": "VT9-085",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen lesen und berechnen die Asymptoten einer Hyperbel. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "asymptoten",
+    "t": "asymptoten",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Ausflug kostet 48 € für den Bus und 3 € Eintritt je Kind. Bei x Kindern zahlt jedes Kind 48/x + 3 Euro. Wie viele Kinder müssen mindestens mitkommen, damit jedes Kind weniger als 4 € zahlt?"
+    },
+    "w": "Die Asymptote y = 3 wird nie erreicht. Unter 4 € heißt 48/x + 3 < 4, also 48/x < 1 und x > 48. Bei x = 48 sind es genau 4 €, ab 49 Kindern darunter: 48/49 + 3 ist etwa 3,98 €.",
+    "o": {
+     "wert": 49
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "48 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 48,
+     "rechnung": "48",
+     "beschreibung": "bei 48 Kindern ist der Preis genau 4 €, nicht darunter",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "48 : 4",
+     "beschreibung": "den Zähler durch 4 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 16,
+     "rechnung": "48 : 3",
+     "beschreibung": "den Zähler durch 3 geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Preis je Kind nähert sich der Asymptote"
+  },
+  {
+   "kennung": "VT9-086",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen berechnen den Schnittpunkt mit der y-Achse und die Nullstelle. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Graph von f(x) = a/(x + 1) − 3 schneidet die y-Achse bei y = 3. Bestimme a und die Nullstelle von f.",
+     "schablone": "a = □; Nullstelle x = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Bei x = 0: f(0) = a/1 − 3 = 3, also a = 6. Nullstelle: 6/(x + 1) − 3 = 0, also 6/(x + 1) = 3. Das gilt für x + 1 = 2, also x = 1. Probe: f(1) = 6/2 − 3 = 0.",
+    "o": {
+     "werte": [
+      6,
+      1
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": [
+    "3 + 3",
+    "6 : 3 − 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 0,
+     "rechnung": "3 − 3",
+     "beschreibung": "die −3 abgezogen statt addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den y-Wert als a genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "6 : 3",
+     "beschreibung": "x + 1 = 2 als x = 2 gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -1,
+     "rechnung": "−1",
+     "beschreibung": "mit der Lücke x = −1 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|aus dem y-Achsenpunkt auf a schließen"
+  },
+  {
+   "kennung": "VT9-087",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen berechnen den Schnittpunkt mit der y-Achse und die Nullstelle. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind sucht die Nullstelle von f(x) = 10/(x − 5) + 2. In welcher Zeile steckt der erste Fehler, und wie lautet die Nullstelle richtig?",
+     "schablone": "Fehler in Zeile □, richtig: x = □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Nullstelle heißt f(x) = 0: 10/(x − 5) + 2 = 0."
+       ],
+       [
+        "2",
+        "Also 10/(x − 5) = 2."
+       ],
+       [
+        "3",
+        "Dann ist x − 5 = 5."
+       ],
+       [
+        "4",
+        "x = 10 ist die Nullstelle."
+       ]
+      ]
+     }
+    },
+    "w": "Aus 10/(x − 5) + 2 = 0 folgt 10/(x − 5) = −2, die +2 wechselt mit Vorzeichen die Seite. Dann x − 5 = −5 und x = 0. Probe: f(0) = 10/(−5) + 2 = 0.",
+    "o": {
+     "werte": [
+      2,
+      0
+     ]
+    }
+   },
+   "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": [
+    "2",
+    "5 − 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort der falsche Nenner steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "die falsche Nullstelle aus Zeile 4 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "mit der Lücke x = 5 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: + c wechselt mit Minus die Seite"
+  },
+  {
+   "kennung": "VT9-088",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen berechnen den Schnittpunkt mit der y-Achse und die Nullstelle. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Bild zeigt den Graphen von f(x) = 8/(x + 1) − 2 mit den Punkten A(0 | 6) und B(3 | 0). Was stimmt?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       -3,
+       6
+      ],
+      "y": [
+       -6,
+       10
+      ],
+      "graphen": [
+       {
+        "art": "hyperbel",
+        "a": 8,
+        "b": 1,
+        "c": -2
+       }
+      ],
+      "punkte": [
+       {
+        "x": 0,
+        "y": 6,
+        "name": "A"
+       },
+       {
+        "x": 3,
+        "y": 0,
+        "name": "B"
+       }
+      ]
+     }
+    },
+    "w": "Bei x = 0 liegt der Schnitt mit der y-Achse: f(0) = 8/1 − 2 = 6, das ist A. Nullstelle heißt y = 0: bei x = 3 ist f(3) = 8/4 − 2 = 0, das ist B.",
+    "a": [
+     "A ist der Schnittpunkt mit der y-Achse, B ist die Nullstelle.",
+     "A ist die Nullstelle, B ist der Schnittpunkt mit der y-Achse.",
+     "A und B sind beide Nullstellen.",
+     "A und B sind beide Schnittpunkte mit der y-Achse."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.funktionen.zuordnung",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "A ist die Nullstelle, B ist der Schnittpunkt mit der y-Achse.",
+     "beschreibung": "y-Achsenpunkt und Nullstelle vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "A und B sind beide Nullstellen.",
+     "beschreibung": "beide Punkte für Nullstellen gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "A und B sind beide Schnittpunkte mit der y-Achse.",
+     "beschreibung": "beide Punkte für y-Achsenpunkte gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|y-Achsenpunkt und Nullstelle im Bild unterscheiden"
+  },
+  {
+   "kennung": "VT9-089",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen berechnen den Schnittpunkt mit der y-Achse und die Nullstelle. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für welche Zahl c hat f(x) = 4/(x + 2) + c die Nullstelle x = 2?"
+    },
+    "w": "Bei x = 2 muss f(2) = 0 sein: 4/(2 + 2) + c = 0, also 1 + c = 0 und c = −1.",
+    "o": {
+     "wert": -1
+    }
+   },
+   "regel": "id.funktionen.zuordnung",
+   "loesung_rechnung": "−4 : 4",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "4 : 4",
+     "beschreibung": "das Vorzeichen von c nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -4,
+     "rechnung": "−4",
+     "beschreibung": "den Zähler mit Minus als c genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|c aus einer bekannten Nullstelle"
+  },
+  {
+   "kennung": "VT9-090",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen berechnen den Schnittpunkt mit der y-Achse und die Nullstelle. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Warum hat die Hyperbel f(x) = 5/(x − 1) keine Nullstelle?"
+    },
+    "w": "Bei der Hyperbel f(x) = 5/(x − 1) steht hinter dem Bruch nichts: c = 0. Dann ist die x-Achse (y = 0) die waagrechte Asymptote, und die erreicht der Graph dieser Hyperbel nicht. Darum gibt es keine Nullstelle. Probe: f(5) = 5/4 und nicht 0.",
+    "a": [
+     "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
+     "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.",
+     "Weil c null ist: Die x-Achse ist dann die waagrechte Asymptote, und der Graph kommt ihr nur beliebig nahe.",
+     "Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.zuordnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil x = 1 nicht zu D gehört und die Nullstelle genau an dieser Stelle liegen müsste.",
+     "beschreibung": "die verbotene Stelle mit der Nullstelle verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weil der Graph die y-Achse bei −5 schneidet und deshalb die x-Achse ganz verfehlt.",
+     "beschreibung": "y-Achsenpunkt mit Nullstelle verwechselt (f(0) = −5 ist nur ein Wert)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Weil die Gleichung 5 : (x − 1) = 0 nur eine Lösung hätte, und die wäre dann x = 5 ohne Probe.",
+     "beschreibung": "die Zahl 5 als Lösung genommen, ohne die Probe zu machen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|c = 0: die x-Achse ist Asymptote"
+  },
+  {
+   "kennung": "VT9-091",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "parameter",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, wie b und c den Graphen verschieben. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "parameter",
+    "t": "parameter",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Graph von g(x) = 1/x wird so verschoben, dass die Asymptoten x = −2 und y = 3 entstehen. Der neue Graph gehört zu f(x) = 1/(x + b) + c. Der Punkt (1 | 1) von g liegt nach der Verschiebung bei (u | v). Bestimme b, c, u und v.",
+     "schablone": "b = □, c = □, u = □, v = □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Die Lücke liegt bei x = −2: Das ist 2 nach links, also x + 2 im Nenner, b = 2. Die waagrechte Asymptote y = 3: 3 nach oben, c = 3. Der Punkt (1 | 1) wandert 2 nach links und 3 nach oben: (1 − 2 | 1 + 3) = (−1 | 4).",
+    "o": {
+     "werte": [
+      2,
+      3,
+      -1,
+      4
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "3",
+    "1 − 2",
+    "1 + 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -2,
+     "rechnung": "−2",
+     "beschreibung": "das Vorzeichen nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -3,
+     "rechnung": "−3",
+     "beschreibung": "die Verschiebung nach oben als nach unten gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "1 + 2",
+     "beschreibung": "nach rechts statt nach links verschoben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": -2,
+     "rechnung": "1 − 3",
+     "beschreibung": "nach unten statt nach oben verschoben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|Verschiebung aus den Asymptoten und ein Punkt"
+  },
+  {
+   "kennung": "VT9-092",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "parameter",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, wie b und c den Graphen verschieben. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "parameter",
+    "t": "parameter",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind untersucht f(x) = 1/(x + 2) − 4. In welcher Zeile steckt der erste Fehler, und wie lautet die waagrechte Asymptote richtig?",
+     "schablone": "Fehler in Zeile □, richtig: y = □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "x + 2 im Nenner: Der Graph wird 2 nach links verschoben."
+       ],
+       [
+        "2",
+        "− 4 hinten: Der Graph wird 4 nach oben verschoben."
+       ],
+       [
+        "3",
+        "Die senkrechte Asymptote liegt bei x = −2."
+       ],
+       [
+        "4",
+        "Die waagrechte Asymptote liegt bei y = 4."
+       ]
+      ]
+     }
+    },
+    "w": "Die Zahl − 4 schiebt den Graphen um 4 nach unten, nicht nach oben. Die waagrechte Asymptote ist y = c = −4. Zeile 1 und 3 stimmen: 2 nach links, Lücke bei x = −2.",
+    "o": {
+     "werte": [
+      2,
+      -4
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "2",
+    "−4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Asymptote steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "das Vorzeichen von c nicht übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: − c schiebt nach unten"
+  },
+  {
+   "kennung": "VT9-093",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "parameter",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, wie b und c den Graphen verschieben. Diese Aufgabe: Brücke zwischen zwei Darstellungen.",
+   "aufgabe": {
+    "l": "parameter",
+    "t": "parameter",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Bild zeigt den Graphen g von g(x) = 1/x und einen zweiten Graphen f, der durch Verschieben aus g entsteht. Welche Gleichung hat f?",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "graphen": [
+       {
+        "art": "hyperbel",
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "name": "g"
+       },
+       {
+        "art": "hyperbel",
+        "a": 1,
+        "b": -2,
+        "c": 1,
+        "name": "f"
+       }
+      ],
+      "senkrecht": [
+       2
+      ],
+      "waagrecht": [
+       1
+      ]
+     }
+    },
+    "w": "Die Lücke liegt bei x = 2: 2 nach rechts, also x − 2. Der Graph liegt um 1 höher: + 1. Also f(x) = 1/(x − 2) + 1.",
+    "a": [
+     "f(x) = 1/(x + 2) + 1",
+     "f(x) = 1/(x − 2) + 1",
+     "f(x) = 1/(x − 2) − 1",
+     "f(x) = 1/(x − 1) + 2"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "f(x) = 1/(x + 2) + 1",
+     "beschreibung": "die Verschiebung nach rechts als nach links gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "f(x) = 1/(x − 2) − 1",
+     "beschreibung": "die Verschiebung nach oben als nach unten gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "f(x) = 1/(x − 1) + 2",
+     "beschreibung": "die beiden Verschiebungen vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Verschiebung gegenüber g ablesen"
+  },
+  {
+   "kennung": "VT9-094",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "parameter",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, wie b und c den Graphen verschieben. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "parameter",
+    "t": "parameter",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Der Punkt (2 | 5) liegt auf dem Graphen von g(x) = 10/x. Der Graph wird 3 nach links und 4 nach unten verschoben. Welche x-Koordinate hat der verschobene Punkt?"
+    },
+    "w": "Nach links heißt: von der x-Koordinate 3 abziehen: 2 − 3 = −1. Nach unten ändert nur die y-Koordinate: 5 − 4 = 1. Der neue Punkt ist (−1 | 1).",
+    "o": {
+     "wert": -1
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "2 − 3",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "2 + 3",
+     "beschreibung": "nach rechts statt nach links verschoben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1,
+     "rechnung": "5 − 4",
+     "beschreibung": "die y-Koordinate angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -2,
+     "rechnung": "2 − 4",
+     "beschreibung": "um 4 statt um 3 verschoben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Punkt mit dem Graphen verschieben"
+  },
+  {
+   "kennung": "VT9-095",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "parameter",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen untersuchen, wie b und c den Graphen verschieben. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "parameter",
+    "t": "parameter",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Der Graph von g(x) = 1/x wird so verschoben, dass der Punkt (1 | 1) auf den Punkt (4 | 3) fällt. Welche Gleichung hat der neue Graph?"
+    },
+    "w": "Von (1 | 1) nach (4 | 3): 3 nach rechts und 2 nach oben. Nach rechts heißt x − 3, nach oben heißt + 2: f(x) = 1/(x − 3) + 2.",
+    "a": [
+     "f(x) = 1/(x + 3) + 2",
+     "f(x) = 1/(x − 3) − 2",
+     "f(x) = 1/(x − 3) + 2",
+     "f(x) = 1/(x − 4) + 3"
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "f(x) = 1/(x + 3) + 2",
+     "beschreibung": "die Verschiebung nach rechts als nach links gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "f(x) = 1/(x − 3) − 2",
+     "beschreibung": "die Verschiebung nach oben als nach unten gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "f(x) = 1/(x − 4) + 3",
+     "beschreibung": "die Zielkoordinaten statt der Verschiebung als b und c genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|aus zwei Punkten die Verschiebung bestimmen"
+  },
+  {
+   "kennung": "VT9-096",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Hyperbel f(x) = a/(x − 2) + 3 hat die Nullstelle x = 0. Bestimme a. Gib dann den y-Wert an, den der Graph nie annimmt, und die Zahl x, die nicht zu D gehört.",
+     "schablone": "a = □; nie angenommener y-Wert: □; nicht erlaubtes x: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Nullstelle x = 0: f(0) = a/(0 − 2) + 3 = 0, also −a/2 = −3 und a = 6. Es ist f(x) = 6/(x − 2) + 3. Der Wert 3 ist die waagrechte Asymptote und wird von dieser Hyperbel nie angenommen, denn 6/(x − 2) wird nie 0. Nicht zu D gehört x = 2.",
+    "o": {
+     "werte": [
+      6,
+      3,
+      2
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "6",
+    "3",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -6,
+     "rechnung": "3 · (−2)",
+     "beschreibung": "bei a/(−2) = −3 das Vorzeichen übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Zahl c als a genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "den Wert 0 der Nullstelle mit dem nie angenommenen Wert verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -3,
+     "rechnung": "−3",
+     "beschreibung": "das Vorzeichen von c gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": -2,
+     "rechnung": "−2",
+     "beschreibung": "das Vorzeichen nicht gedreht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die Nullstelle als verbotene Zahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Parameter aus der Nullstelle, dann unmöglicher Wert"
+  },
+  {
+   "kennung": "VT9-097",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind prüft die Aussage: „f(x) = 2/(x + 1) − 3 nimmt den Wert −3 an.“ In welcher Zeile steckt der erste Fehler, und wie oft nimmt f den Wert −3 an?",
+     "schablone": "Fehler in Zeile □, der Wert −3 wird □-mal angenommen",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Dafür müsste 2/(x + 1) − 3 = −3 sein."
+       ],
+       [
+        "2",
+        "Also müsste 2/(x + 1) = 0 sein."
+       ],
+       [
+        "3",
+        "Das gilt für x + 1 = 0, also x = −1."
+       ],
+       [
+        "4",
+        "Die Aussage stimmt: Bei x = −1 ist f(x) = −3."
+       ]
+      ]
+     }
+    },
+    "w": "Bei dieser Hyperbel wird 2/(x + 1) nie 0. Bei x = −1 ist der Nenner 0, dort ist f nicht definiert. Der Wert −3 ist die waagrechte Asymptote und wird nie angenommen: 0-mal.",
+    "o": {
+     "werte": [
+      3,
+      0
+     ]
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": [
+    "3",
+    "0"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Aussage steht; der Fehler steckt schon in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "gemeint, bei x = −1 werde der Wert angenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "gemeint, jeder Ast nehme den Wert einmal an",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: die Asymptote wird nie angenommen"
+  },
+  {
+   "kennung": "VT9-098",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Die Funktion f(x) = 1/(x − 2) wird bei x = 2 gleich 0.“ Was stimmt?"
+    },
+    "w": "Bei x = 2 wäre der Nenner 0, also ist 2 nicht in D. Außerdem ist 1/(x − 2) bei dieser Hyperbel nie 0, weil der Zähler 1 ist. Der Graph berührt die Asymptote x = 2 nicht.",
+    "a": [
+     "Das ist richtig, denn der Nenner wird 0 und damit auch der Bruch.",
+     "Das ist falsch, denn x = 2 liegt außerhalb von D, und 1 ist ungleich 0.",
+     "Das ist falsch, denn f(2) = −1.",
+     "Das ist richtig, denn der Graph berührt dort die Asymptote."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das ist richtig, denn der Nenner wird 0 und damit auch der Bruch.",
+     "beschreibung": "Nenner 0 mit Wert 0 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das ist falsch, denn f(2) = −1.",
+     "beschreibung": "f(2) mit f(1) = −1 verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das ist richtig, denn der Graph berührt dort die Asymptote.",
+     "beschreibung": "gemeint, der Graph berühre die Asymptote",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|Nenner null heißt nicht Wert null"
+  },
+  {
+   "kennung": "VT9-099",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Für große x kommt f(x) = 5/(x − 1) + 2 dem Wert 2 beliebig nahe. Wie lautet die kleinste ganze Zahl x > 1, für die f(x) kleiner als 2,5 ist? (Genau 2,5 zählt nicht.)"
+    },
+    "w": "f(x) < 2,5 heißt 5/(x − 1) < 0,5, also x − 1 > 10 und x > 11. Bei x = 11 ist f genau 2,5, bei x = 12 ist f = 5/11 + 2, etwa 2,45. Die kleinste ganze Zahl ist 12.",
+    "o": {
+     "wert": 12
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "loesung_rechnung": "5 : 0,5 + 2",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "5 : 0,5 + 1",
+     "beschreibung": "bei x = 11 ist f genau 2,5, nicht kleiner",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "5 : 0,5",
+     "beschreibung": "den Nenner x − 1 mit x verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Annäherung an die Asymptote"
+  },
+  {
+   "kennung": "VT9-100",
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 3 Elementare gebrochen-rationale Funktionen",
+   "abgrenzung": "Die Übungen prüfen Aussagen über Hyperbeln. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche der Funktionen nimmt den Wert 4 nie an?"
+    },
+    "w": "Bei einer Hyperbel dieser Form heißt „den Wert 4 nie annehmen“: 4 ist die waagrechte Asymptote y = c. Das ist nur bei f(x) = 5/(x − 2) + 4 der Fall. Bei den anderen gibt es ein x mit f(x) = 4.",
+    "a": [
+     "f(x) = 5/(x − 2) − 4",
+     "f(x) = 4/(x − 2) + 3",
+     "f(x) = 5/(x − 2) + 4",
+     "f(x) = 4/(x − 3) + 5"
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.funktionen.gleichung_form",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "f(x) = 5/(x − 2) − 4",
+     "beschreibung": "bei x = 2,625 ist f(x) = 4: der Wert wird angenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "f(x) = 4/(x − 2) + 3",
+     "beschreibung": "bei x = 6 ist f(x) = 4: der Wert wird angenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "f(x) = 4/(x − 3) + 5",
+     "beschreibung": "bei x = −1 ist f(x) = 4: der Wert wird angenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Funktion mit Asymptote y = 4"
+  }
+ ]
+}

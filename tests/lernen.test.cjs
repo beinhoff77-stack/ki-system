@@ -10284,10 +10284,10 @@ function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = fa
   st.besp = []; st.bNr = 20; st.np = new Set(); st.fix = new Map(); st.zeit = 0; st.s2Themen = s2Themen;
   if (s2vor) { // frühere, abgelegte Besprechung (Kürzen) + Zustände nach „Besprochen“, wie der Server sie liefert (Fassung 6), dazu ein unbekannter Zustand
     st.besp.push({ id: 11, angelegt_am: '2026-11-20T10:00:00Z', abgelegt_am: '2026-11-24T10:00:00Z', etappen: [{ einheit_id: 2, lernziel: 'kuerzen', stufe: 2, besprochen_am: '2026-11-24T10:00:00Z' }] });
-    const np = (g, x = {}) => ({ soll: 3, gezaehlt: g, richtig: g, status: 'offen', ueberfaellig: false, frist_lerntage: 10, lerntage_seit: 4, heute: 0, aufgaben_verfuegbar: 5, zu_wenige_aufgaben: false, antworten: [], ...x });
+    const np = (g, x = {}) => ({ soll: 3, richtig_noetig: 2, falsch_grenze: 2, fehlerstufe: 2, gezaehlt: g, richtig: g, falsch: 0, status: 'offen', ueberfaellig: false, frist_lerntage: 10, lerntage_seit: 4, heute: 0, aufgaben_verfuegbar: 5, zu_wenige_aufgaben: false, antworten: [], ...x });
     const vl = (n) => ({ besprochen_anzahl: 1, besprochen_am: '2026-11-24T10:00:00Z', besprechung_id: 11, nachpruefung: n });
-    st.fix.set('kuerzen', { bereich: 'unten', zustand: 'nachpruefung', verlauf: vl(np(2)) });
-    st.fix.set('binomisch', { bereich: 'unten', zustand: 'nachpruefung_ueberfaellig', verlauf: vl(np(1, { ueberfaellig: true, lerntage_seit: 12 })) });
+    st.fix.set('kuerzen', { bereich: 'unten', zustand: 'nachpruefung', verlauf: vl(np(1)) });
+    st.fix.set('binomisch', { bereich: 'unten', zustand: 'nachpruefung_ueberfaellig', verlauf: vl(np(1, { richtig: 0, falsch: 1, ueberfaellig: true, lerntage_seit: 12 })) });
     st.fix.set('lesen', { bereich: 'unten', zustand: 'nachpruefung_nicht_bestanden', verlauf: vl(np(2, { richtig: 1, status: 'nicht_bestanden' })) });
     st.fix.set('strahl', { bereich: 'oben', zustand: 'wieder_da', verlauf: vl(np(2, { richtig: 0, falsch: 2, status: 'nicht_bestanden' })) }); // Fassung 7: 2 falsch
     st.fix.set('runden', { bereich: 'unten', zustand: 'ganz_neu_vom_server' }); }
@@ -10328,7 +10328,7 @@ function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = fa
         if (ib && !ib.besprochen_am) x = { ...x, zustand: 'in_besprechung', besprechung: { id: bo.id, zustand_vorher: x.zustand } };
         else { const zb = [...st.besp].reverse().map((bb) => [bb, bb.etappen.find((y) => y.lernziel === e.lernziel && y.besprochen_am)]).find(([, y]) => y);
           if (zb && !st.fix.has(e.lernziel)) x = { ...x, bereich: 'unten', zustand: 'besprochen', gruende: [], verlauf: { besprochen_anzahl: 1, besprochen_am: zb[1].besprochen_am, besprechung_id: zb[0].id,
-            nachpruefung: { soll: 3, gezaehlt: 0, richtig: 0, status: 'offen', ueberfaellig: false, frist_lerntage: 10, lerntage_seit: 0, heute: 0, aufgaben_verfuegbar: 4, zu_wenige_aufgaben: false, antworten: [] } } }; }
+            nachpruefung: { soll: 3, richtig_noetig: 2, falsch_grenze: 2, gezaehlt: 0, richtig: 0, falsch: 0, status: 'offen', ueberfaellig: false, frist_lerntage: 10, lerntage_seit: 0, heute: 0, aufgaben_verfuegbar: 4, zu_wenige_aufgaben: false, antworten: [] } } }; }
         return x; });
       const sum = (k) => et.reduce((a, e) => a + (Number(e[k]) || 0), 0);
       const stufen = ckSt(...[1, 2, 3].map((s) => [et.reduce((a, e) => a + e.stufen[s].falsch, 0), et.reduce((a, e) => a + e.stufen[s].bearbeitet, 0)]));
@@ -10352,9 +10352,9 @@ function ckServer({ leer = false, viele = 0, nurUnten = false, fehlerEinmal = fa
     const A = alleE(); const letzte = bLetzte();
     return { ok: true, stand: 2, lernender_id: 1, fruehere: fr, besprechung: { id: b.id, angelegt_am: b.angelegt_am, von: 'eltern:App', ...(b.abgelegt_am ? { abgelegt_am: b.abgelegt_am } : {}), offen: !b.abgelegt_am, zuletzt_angelegt: b.id === letzte.id,
       etappen: b.etappen.map((y) => { const e = A.find((x) => x.lernziel === y.lernziel) || {}; const fa = (e.fehler || []).filter((x) => !x.selbst_berichtigt || true);
-        const neu = { id: 5000 + fa.length, antworttyp: 'zahl', frage: { text: y.lernziel === 'strahl' ? 'Zeile 1: Wo liegt 30 000?\nZeile 2: Und wo 35 000?' : `Neue Aufgabe zu ${e.titel}` }, stufe: Math.max(2, y.stufe || 2), loesung: { wert: 42 }, loesungsweg: 'Neuer Lösungsweg.', ...(y.lernziel === 'kuerzen' ? { schon_gesehen_am: '2026-11-18T09:00:00Z' } : {}) };
+        const neu = { id: 5000 + fa.length, antworttyp: 'zahl', frage: y.lernziel === 'strahl' ? { text: 'In welcher Zeile steckt der Fehler?', grafik: { typ: 'tabelle', kopf: ['Zeile', 'Das Kind schreibt'], zeilen: [['1', '30 000 liegt bei 3 Strichen'], ['2', '35 000 liegt bei 4 Strichen']] } } : { text: `Neue Aufgabe zu ${e.titel}` }, stufe: Math.max(2, y.stufe || 2), loesung: { wert: 42 }, loesungsweg: 'Neuer Lösungsweg.', ...(y.lernziel === 'kuerzen' ? { schon_gesehen_am: '2026-11-18T09:00:00Z' } : {}) };
         return { einheit_id: y.einheit_id, lernziel: y.lernziel, hinzugefuegt_am: b.angelegt_am, stufe: y.stufe || 2, flug: e.flug, titel: e.titel, kann: e.kann, erklaerung: { einheit_id: y.einheit_id, lernziel: y.lernziel },
-          ...(y.besprochen_am ? { besprochen_am: y.besprochen_am, besprochen_von: 'eltern:App', nachpruefung: { soll: 3, gezaehlt: st.np.has(y.lernziel) ? 1 : 0, richtig: st.np.has(y.lernziel) ? 1 : 0, status: 'offen', ueberfaellig: false } } : {}),
+          ...(y.besprochen_am ? { besprochen_am: y.besprochen_am, besprochen_von: 'eltern:App', nachpruefung: { soll: 3, richtig_noetig: 2, falsch_grenze: 2, gezaehlt: st.np.has(y.lernziel) ? 1 : 0, richtig: st.np.has(y.lernziel) ? 1 : 0, falsch: 0, status: 'offen', ueberfaellig: false } } : {}),
           zuruecknehmbar: !!y.besprochen_am && b.id === letzte.id && !st.np.has(y.lernziel),
           fehler_aufgaben: fa.map((x) => ({ id: x.aufgabe.id, antworttyp: x.aufgabe.antworttyp, frage: x.aufgabe.frage, stufe: x.stufe, falsch: 1, selbst_berichtigt: !!x.selbst_berichtigt, zuletzt: x.am, loesung: x.aufgabe.loesung, ...(x.aufgabe.loesungsweg ? { loesungsweg: x.aufgabe.loesungsweg } : {}) })),
           neue_aufgabe: neu }; }) } };
@@ -10520,7 +10520,8 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   assert.equal(await b1.locator('.bs-weg').count(), 0); await b1.getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).first().click();
   assert.match((await b1.locator('.bs-weg').innerText()).replace(/\s+/g, ' '), /Lösung: 4.?000 So geht es bei/);
   assert.match(await b1.locator('.bs-neu').innerText(), /Neue Aufgabe zum Ausprobieren[\s\S]*Stufe 2[\s\S]*hier wird nichts eingegeben oder gespeichert[\s\S]*Neue Aufgabe zu Stellenwert/);
-  const n2 = page.locator('.bs-block').nth(1).locator('.bs-neu .bs-term'); assert.equal(await n2.evaluate((x) => getComputedStyle(x).whiteSpace), 'pre-line'); assert.match(await n2.innerText(), /Zeile 1: Wo liegt 30.000\?\nZeile 2: Und wo 35.000\?/);
+  const n2 = page.locator('.bs-block').nth(1).locator('.bs-neu'); assert.match(await n2.locator('.bs-term').innerText(), /In welcher Zeile steckt der Fehler\?/);
+  assert.match((await n2.locator('.bs-grafik table').innerText()).replace(/\s+/g, ' '), /Zeile Das Kind schreibt 1 30.000 liegt bei 3 Strichen 2 35.000 liegt bei 4 Strichen/, 'Tabelle aus frage.grafik (lernFrageGrafik)');
   assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 2 besprochen');
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-offen-820.png`, fullPage: true });
   // Erklärung und Regel in der Seite (unter 1000 px: Blatt von unten), Escape schließt, Fokus zurück
@@ -10539,7 +10540,7 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   // Besprochen (Doppelklick = eine Anfrage) → erledigt mit „Wieder öffnen“
   await b1.getByRole('button', { name: 'Besprochen' }).dblclick(); const erl = page.locator('.bs-erledigt'); await erl.waitFor();
   const bc = ckS2Calls(srv, 'schule_cockpit_besprochen'); assert.equal(bc.length, 1); assert.equal(bc[0].besprechung_id, 21); assert.equal('zurueck' in bc[0], false);
-  assert.match((await erl.innerText()).replace(/\s+/g, ' '), /✓ ?Stellenwert Besprochen am 3\.12\. · Nachprüfung 0 von 3 Wieder öffnen/);
+  assert.match((await erl.innerText()).replace(/\s+/g, ' '), /✓ ?Stellenwert Besprochen am 3\.12\. · Nachprüfung 0 von 2 richtig · 0 falsch Wieder öffnen/);
   assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-eine-besprochen-820.png` });
   await erl.getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.wc-toast', { hasText: 'ist wieder offen' }).waitFor();
@@ -10552,7 +10553,7 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   await page.locator('.bs-alle').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-bereich.zb').waitFor();
   assert.equal(await page.locator('.wc-leiste .wc-fort').count(), 0); assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').count(), 0, 'nichts mehr oben');
   await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click();
-  const sw = page.locator('#wc-ub-1 .wc-e', { hasText: 'Stellenwert' }); assert.match((await sw.locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim(), /^✓ besprochen am 3\.12\. · Nachprüfung 0 von 3$/);
+  const sw = page.locator('#wc-ub-1 .wc-e', { hasText: 'Stellenwert' }); assert.match((await sw.locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim(), /^✓ besprochen am 3\.12\. · Nachprüfung 0 von 2 richtig · 0 falsch$/);
   assert.equal(await sw.locator('.wc-z2.b').count(), 1);
   const fr = page.locator('.wc-frueh'); assert.match(await fr.locator('button').first().innerText(), /Frühere Besprechungen · 1/); await fr.locator('button').first().click();
   await fr.locator('.wc-br').waitFor(); assert.match((await fr.locator('.wc-br').innerText()).replace(/\s+/g, ' '), /3\.12\. · 2 Etappen 2 von 2 besprochen · abgelegt am 3\.12\. Ansehen/);
@@ -10561,7 +10562,7 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   assert.equal(await page.evaluate(() => location.hash), '#/kind/1-wackelt-besprechung-21');
   assert.match(await page.locator('.bs-kopf').innerText(), /abgelegt, nur zum Lesen/); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), 'Abgelegt · nur zum Lesen');
   assert.equal(await page.getByRole('button', { name: /^Besprochen$|Wieder öffnen/ }).count(), 0, 'nur lesen');
-  assert.match(await page.locator('.bs-block').first().locator('.bs-grund').innerText(), /besprochen am 3\.12\. · Nachprüfung 0 von 3/);
+  assert.match(await page.locator('.bs-block').first().locator('.bs-grund').innerText(), /besprochen am 3\.12\. · Nachprüfung 0 von 2 richtig · 0 falsch/);
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-abgelegt-lesen-820.png`, fullPage: true });
 });
 test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, „Besprechung fortsetzen (k von n)“, „Zur Besprechung hinzufügen · n gewählt“ (auch aus „Unter Beobachtung“); „Wieder öffnen“ nur bis zum Verlassen der Seite', async (t) => {
@@ -10594,8 +10595,8 @@ test('COCKPIT-S2: Zustände nach der Besprechung vom Server – ✓ besprochen m
     assert.match((await wd.locator('.wc-tx').innerText()).replace(/\s+/g, ' '), /↺ wieder da Nachprüfung nicht bestanden \(2 falsch\) · besprochen am 24\.11\./);
     await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); await page.locator('#wc-ub-2 .wc-agk').click();
     const w = async (titel) => (await page.locator('.wc-bereich.ub .wc-e', { hasText: titel }).locator('.wc-warum').innerText()).replace(/\s+/g, ' ').trim();
-    assert.equal(await w('Kürzen'), '✓ besprochen am 24.11. · Nachprüfung 2 von 3 (2 richtig)');
-    assert.equal(await w('Binomische Formeln'), '✓ besprochen am 24.11. · Nachprüfung 1 von 3 (1 richtig) · überfällig');
+    assert.equal(await w('Kürzen'), '✓ besprochen am 24.11. · Nachprüfung 1 von 2 richtig · 0 falsch');
+    assert.equal(await w('Binomische Formeln'), '✓ besprochen am 24.11. · Nachprüfung 0 von 2 richtig · 1 falsch · überfällig');
     assert.equal(await w('Große Zahlen lesen'), 'Nachprüfung nicht bestanden · besprochen am 24.11. · 1 von 2 richtig', 'Zustand aus Fassung 6 (alter Server) neutral');
     assert.equal(await w('Runden'), 'ganz neu vom server 1 Fehler in 10 Lerntagen');
     assert.match(await page.locator('.wc-frueh > button').innerText(), /Frühere Besprechungen · 1/);
@@ -10651,13 +10652,6 @@ test('COCKPIT-S2: alter Server (Edge 0.10.2, /hilfe ohne Schritt-2-Aktionen oder
     assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0); assert.equal(await page.locator('.wc-leiste').count(), 0); assert.equal(await page.locator('.wc-frueh').count(), 0);
     await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText('Besprechungen kennt der Server noch nicht.').waitFor();
     assert.deepEqual(srv.st.calls.filter((c) => /besprech/.test(c.aktion)).map((c) => c.aktion), []); await page.close(); }
-});
-test('0.99.5: Fragetext mit Zeilenumbruch („Zeile 1: …\\nZeile 2: …“) steht in zwei Zeilen (white-space: pre-line), gewöhnlicher Text bleibt eine Zeile', async (t) => {
-  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/lernen'); await page.locator('main').waitFor(); await page.waitForTimeout(300);
-  const r = await page.evaluate(() => { const mk = (text) => { const x = lernAufgabe({ id: 1, antworttyp: 'zahl', frage: { text } }, null).node.querySelector('.lern-frage'); document.querySelector('main').append(x); x.style.width = '600px'; return x; };
-    const a = mk('Zeile 1: 3 6 9\nZeile 2: 4 8 12'), b = mk('Welchen   Wert hat die 4 in 4 052?'); const lh = parseFloat(getComputedStyle(b).lineHeight);
-    return { ws: getComputedStyle(a).whiteSpace, a: a.innerText, hA: Math.round(a.getBoundingClientRect().height / lh), hB: Math.round(b.getBoundingClientRect().height / lh), b: b.innerText }; });
-  assert.equal(r.ws, 'pre-line'); assert.equal(r.a, 'Zeile 1: 3 6 9\nZeile 2: 4 8 12'); assert.equal(r.hA, 2); assert.equal(r.hB, 1); assert.equal(r.b.replace(/\s/g, ' '), 'Welchen Wert hat die 4 in 4 052?');
 });
 test('COCKPIT-S1: Eltern-Startseite zeigt dieselbe Zahl wie das Cockpit (zahlen.oben) – Zu tun und Kachel; kein doppelter Abruf beim Weg zu „Was wackelt“; alter Server: bisherige Zählung (schule_wackelt_analyse)', async (t) => {
   { const srv = ckServer(); const { page, calls } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
@@ -10778,6 +10772,16 @@ test('1365-3: Aufgabenmaterial aus frage.grafik in der Fehlerzeile (Rechenkette 
     await page.keyboard.press('Enter'); await page.waitForFunction(() => !document.querySelector('[data-versuch="903"] .wc-weg'));
     assert.deepEqual(await page.evaluate(() => [document.activeElement?.textContent, document.activeElement?.closest('.wc-f')?.dataset.versuch]), ['Lösungsweg zeigen', '903']);
     await page.close(); }
+});
+test('0.99.5: Kind-Überblick – Lernstand nicht abrufbar → „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ statt „kein Lerntag“ und Nullen; Wiederholung ohne Neuladen', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 820, height: 1180 });
+  let kaputt = true; await ck503(page, (a) => kaputt && a === 'schule_lernstand');
+  await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lw-ue-woche'); await k.waitFor();
+  assert.match(await k.innerText(), /Stand gerade nicht abrufbar/); assert.doesNotMatch(await k.innerText(), /kein Lerntag|Lerntage/); assert.equal(await page.locator('.lw-ue-woche.amp-rot').count(), 0);
+  await page.screenshot({ path: `${CK2_FOTOS}/kind-ueberblick-lernstand-503-820.png` });
+  await page.evaluate(() => { window.__ohneNeuladen = 1; }); kaputt = false;
+  await k.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.lw-ue-woche .lw-ue-werte').waitFor();
+  assert.equal(await page.evaluate(() => window.__ohneNeuladen), 1);
 });
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();

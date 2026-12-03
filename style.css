@@ -3133,7 +3133,7 @@ body[data-area="lernen"] { padding-bottom: calc(100px + env(safe-area-inset-bott
 .lern-filter { display: flex; flex-wrap: wrap; gap: 6px; }
 .lern-filter .pill { margin-left: 0; min-height: 34px; cursor: pointer; }
 .lern-filter .pill.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.lern-frage { font-size: 1.1rem; font-weight: 600; line-height: 1.45; margin: 4px 0 10px; white-space: pre-line; } /* 0.99.5: Zeilenumbrüche im Fragetext (z. B. „Zeile 1: … / Zeile 2: …“) bleiben stehen */
+.lern-frage { font-size: 1.1rem; font-weight: 600; line-height: 1.45; margin: 4px 0 10px; }
 .lern-aufgabe { display: grid; gap: 8px; }
 .lern-aufgabe p { margin: 0; }
 .lern-auswahl { display: grid; gap: 8px; }
@@ -6672,7 +6672,8 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 }
 .bs-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-muted); font-size: 12.5px; font-weight: 700; flex: none; }
 .bs-seite { padding-bottom: 8px; }
-.bs-term { white-space: pre-line; }
+.bs-grafik { margin: 6px 0 4px; max-width: 100%; overflow-x: auto; }
+.bs-grafik .lr-bild { margin: 0; }
 .bs-kann { margin: 6px 0 0; font-size: 14.5px; color: var(--text); }
 .bs-mal { margin-left: 8px; font-size: 12px; color: var(--muted); }
 .bs-nr .bs-s { margin-left: 8px; }

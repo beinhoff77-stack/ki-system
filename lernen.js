@@ -1845,6 +1845,9 @@ function lernUeberblickKarten(k, { u, ls, wk, p, mx, l = null, geschafft = [] })
       el('small', {}, zb.length ? zb.slice(0, 3).map((e) => e.titel).join(' · ') + (zb.length > 3 ? ' …' : '') : 'alles besprochen'),
       knopf('Zu Was wackelt', () => route('kind', `${k.id}-wackelt`))) : null,
     // S2: „Diese Woche“ mit „zuletzt …“ und der Färbung aus „Lernt es?“; „Zuletzt geschafft“ klein daneben
+    // 0.99.5 (offen aus 0.99.4b): Lernstand nicht abrufbar → unbekannt (wie Startseite), nicht „kein Lerntag“ und keine Nullen
+    l?.lsFehlt ? el('section', { class: 'lw-ue-karte lw-ue-woche lw-ue-unbekannt' }, el('h3', { class: 'lw-ue-h' }, 'DIESE WOCHE'),
+      el('p', { class: 'lst-ww-unbekannt', role: 'status' }, 'Stand gerade nicht abrufbar'), knopf('Erneut versuchen', () => render())) :
     el('section', { class: 'lw-ue-karte lw-ue-woche' + (l ? ' amp-' + lernLerntAmpel(l) : '') }, el('h3', { class: 'lw-ue-h' }, 'DIESE WOCHE'),
       el('div', { class: 'lw-ue-werte' }, el('span', {}, el('b', {}, String(tage)), el('small', {}, tage === 1 ? 'Lerntag' : 'Lerntage')),
         el('span', {}, el('b', {}, String(w.aufgaben || 0)), el('small', {}, 'Bordkarten')),
@@ -7687,8 +7690,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
   };
   const bTag = (x) => (x ? lernWwDatum({ am: x }) : '');
   // Fassung 7: jede Stufe zählt, 2 von 3 richtig = bestanden, 2 falsch = wieder da; „Nachprüfung k von 3“, ab der ersten Antwort mit „r richtig“
-  const npText = (n) => { if (!n || typeof n !== 'object') return ''; const g = lernCkN(n.gezaehlt), r = lernCkN(n.richtig), so = lernCkN(n.soll, 3);
-    return ` · Nachprüfung ${lernCkNText(g)} von ${lernCkNText(so)}${g ? ` (${lernCkNText(r)} richtig)` : ''}`; };
+  const npText = (n) => (n && typeof n === 'object' ? ' · ' + lernNpText(n, { status: false }) : '');
   // ---------- Zeilen ----------
   // 0.99.4b: unlesbare Zahlen als „?“ (unbekannt), nicht als 0
   const stZ = (st, s) => { const x = st?.[s] || {}; return { b: lernCkN(x.bearbeitet), fa: lernCkN(x.falsch) }; };
@@ -7703,7 +7705,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
     const e = e0.zustand === 'in_besprechung' && e0.besprechung?.zustand_vorher ? { ...e0, zustand: e0.besprechung.zustand_vorher } : e0; // in der Besprechung: Grund wie vorher
     const v = e.verlauf || {}; const np = v.nachpruefung || e.nachpruefung || null;
     if (['besprochen', 'nachpruefung', 'nachpruefung_ueberfaellig'].includes(e.zustand)) return [el('span', { class: 'wc-z2 b' }, el('span', { 'aria-hidden': 'true' }, '✓'), ' besprochen'),
-      `${v.besprochen_am ? ` am ${bTag(v.besprochen_am)}` : ''}${npText(np)}`, e.zustand === 'nachpruefung_ueberfaellig' || np?.ueberfaellig ? el('span', { class: 'wc-ueberf' }, ' · überfällig') : null];
+      `${v.besprochen_am ? ` am ${bTag(v.besprochen_am)}` : ''}${npText(np ? { ...np, ueberfaellig: false } : np)}`, e.zustand === 'nachpruefung_ueberfaellig' || np?.ueberfaellig ? el('span', { class: 'wc-ueberf' }, ' · überfällig') : null];
     if (e.zustand === 'nachpruefung_nicht_bestanden') return [el('span', { class: 'wc-z2 e' }, 'Nachprüfung'), ` nicht bestanden${v.besprochen_am ? ` · besprochen am ${bTag(v.besprochen_am)}` : ''}${np ? ` · ${Number(np.richtig) || 0} von ${Number(np.gezaehlt) || 0} richtig` : ''}`];
     if (e.zustand === 'wieder_da') { const fa = lernCkN(np?.falsch, null); // Fassung 7: Nachprüfung nicht bestanden (2 falsch)
       return [`Nachprüfung nicht bestanden${fa ? ` (${fa} falsch)` : ''}${v.besprochen_am ? ` · besprochen am ${bTag(v.besprochen_am)}` : ''}`]; }
@@ -7844,8 +7846,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false } = {}) {
 // „Besprochen“ (anfrage_id je Klick, bei „Noch einmal“ dieselbe); „Wieder öffnen“ nur für Etappen, die auf dieser Seite besprochen wurden, und nur, solange der Server es erlaubt.
 const LERN_CK_S2 = 'schule_cockpit_besprechung_etappe';
 const lernBsTag = (iso) => (iso ? lernWwDatum({ am: iso }) : '');
-const lernNpText = (n) => { if (!n || typeof n !== 'object') return ''; const g = lernCkN(n.gezaehlt), r = lernCkN(n.richtig);
-  return `Nachprüfung ${lernCkNText(g)} von ${lernCkNText(lernCkN(n.soll, 3))}${g ? ` (${lernCkNText(r)} richtig)` : ''}${n.ueberfaellig ? ' · überfällig' : ''}${n.status === 'bestanden' ? ' · bestanden' : n.status === 'nicht_bestanden' ? ' · nicht bestanden' : ''}`; };
+// Fassung 7: jede Stufe zählt; richtig_noetig (2) richtige = bestanden, falsch_grenze (2) falsche = nicht bestanden (→ wieder_da) – „Nachprüfung r von 2 richtig · f falsch“
+const lernNpText = (n, { status = true } = {}) => { if (!n || typeof n !== 'object') return '';
+  const r = lernCkN(n.richtig), g = lernCkN(n.gezaehlt), noetig = lernCkN(n.richtig_noetig, 2);
+  const f = n.falsch !== undefined && n.falsch !== null ? lernCkN(n.falsch) : g !== null && r !== null ? Math.max(0, g - r) : null; // Fassung 6 ohne „falsch“: gezählt − richtig
+  return `Nachprüfung ${lernCkNText(r)} von ${lernCkNText(noetig)} richtig · ${lernCkNText(f)} falsch${n.ueberfaellig ? ' · überfällig' : ''}${n.zu_wenige_aufgaben ? ' · zu wenige Aufgaben' : ''}`
+    + (status ? (n.status === 'bestanden' ? ' · bestanden' : n.status === 'nicht_bestanden' ? ' · nicht bestanden' : '') : ''); };
 async function lernBesprechungSeite(kindId, bid, live) {
   const [u, hilfe] = await Promise.all([lernCall('schule_uebersicht').catch(() => null), lernHilfeAktionen()]); if (!live()) return;
   lernEinheitThemenMerken(u);
@@ -7918,7 +7924,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   // ---------- Blöcke ----------
   const aufgabeTerm = (a) => [el('p', { class: 'bs-term' }, lernMathe(String(a.frage?.text || a.frage?.schablone || 'Bordkarte'))),
     a.antworttyp === 'auswahl' && (a.antworten || []).length ? el('ol', { class: 'bs-optionen' }, ...a.antworten.map((t) => el('li', {}, lernMathe(String(t))))) : null,
-    a.frage?.grafik ? lernBild(a.frage.grafik) : null];
+    a.frage?.grafik ? el('div', { class: 'bs-grafik' }, lernFrageGrafik(a)) : null]; // wie Fehlerzeile und Übungsansicht (z. B. Tabelle „Zeile | Das Kind schreibt“)
   const wegZeile = (id, a) => { const o = S.weg.has(id); const l = lernLoesungText({ antworttyp: a.antworttyp, antworten: a.antworten, loesung: a.loesung || {}, frage: a.frage || {} });
     return [el('button', { type: 'button', class: 'bs-link', 'aria-expanded': String(o), onclick: () => { if (o) S.weg.delete(id); else S.weg.add(id); zeichne(); } }, o ? 'Lösung verbergen' : 'Lösung und Lösungsweg zeigen'),
       o ? el('div', { class: 'bs-weg' }, l ? el('p', {}, el('b', {}, 'Lösung: '), lernMathe(l)) : null, a.loesungsweg ? el('p', {}, lernMathe(a.loesungsweg)) : null) : null]; };

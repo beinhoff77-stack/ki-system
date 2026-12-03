@@ -29,12 +29,12 @@
     "f": {
      "text": "Welche dieser Zuordnungen ist proportional?"
     },
-    "w": "Bei den Äpfeln gilt: 4 kg sind das Doppelte von 2 kg, und 10 € sind das Doppelte von 5 €. Außerdem gehört zu 0 kg der Preis 0 €. Bei der Kletterhalle gehört zu 0 Stunden nicht 0 €. Bei den Nüssen sind 2 kg nicht das Doppelte von 1 kg im Preis: 10 € statt 12 €. Beim Kind ist doppelt so alt nicht doppelt so groß.",
+    "w": "Proportional heißt: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Pizzen: Jede Pizza braucht 250 g, 2 Pizzen 500 g, 5 Pizzen 1 250 g. Das passt überall. Karten: 2 Karten 9 €, 4 Karten 18 €, aber 5 Karten 20 € und nicht 22,50 €. Wasser: Zu 0 min gehören 5 l, nicht 0 l. Quadrat: Die doppelte Seitenlänge 2 cm hat die Fläche 4 cm² und nicht 2 cm².",
     "a": [
-     "Äpfel: 0 kg kosten 0 €, 2 kg kosten 5 €, 4 kg kosten 10 €.",
-     "Kletterhalle: Schon der Eintritt kostet 4 €. 1 Stunde kostet 7 €, 2 Stunden 10 €.",
-     "Nüsse: 0 kg kosten 0 €, 1 kg kostet 6 €, 2 kg kosten 10 €.",
-     "Ein Kind ist mit 4 Jahren 100 cm groß und mit 8 Jahren 130 cm."
+     "Pizzen → Mehl: 0 Pizzen 0 g, 2 Pizzen 500 g, 3 Pizzen 750 g, 5 Pizzen 1 250 g.",
+     "Karten → Preis: 0 Karten 0 €, 2 Karten 9 €, 4 Karten 18 €, 5 Karten 20 €.",
+     "Zeit → Wasser: 0 min 5 l, 1 min 8 l, 2 min 11 l, 4 min 17 l.",
+     "Seitenlänge eines Quadrats → Fläche: 0 cm 0 cm², 1 cm 1 cm², 2 cm 4 cm², 3 cm 9 cm²."
     ],
     "o": {
      "index": 0
@@ -45,27 +45,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Kletterhalle: Schon der Eintritt kostet 4 €. 1 Stunde kostet 7 €, 2 Stunden 10 €.",
-     "beschreibung": "nur gesehen, dass der Preis steigt; schon der Eintritt kostet etwas, und 2 Stunden kosten nicht das Doppelte von 1 Stunde",
+     "antwort": "Karten → Preis: 0 Karten 0 €, 2 Karten 9 €, 4 Karten 18 €, 5 Karten 20 €.",
+     "beschreibung": "nur die ersten Paare geprüft: 2 Karten 9 € und 4 Karten 18 € passen, aber 5 Karten kosten 20 € und nicht 22,50 €",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Nüsse: 0 kg kosten 0 €, 1 kg kostet 6 €, 2 kg kosten 10 €.",
-     "beschreibung": "0 kg kosten 0 € passt, aber 2 kg kosten 10 € und nicht das Doppelte von 6 €",
+     "antwort": "Zeit → Wasser: 0 min 5 l, 1 min 8 l, 2 min 11 l, 4 min 17 l.",
+     "beschreibung": "gleichmäßiges Dazukommen mit proportional verwechselt: Zu 0 min gehören schon 5 l",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Ein Kind ist mit 4 Jahren 100 cm groß und mit 8 Jahren 130 cm.",
-     "beschreibung": "nur auf „mehr Jahre, mehr Zentimeter“ geachtet; doppelt so alt heißt nicht doppelt so groß",
+     "antwort": "Seitenlänge eines Quadrats → Fläche: 0 cm 0 cm², 1 cm 1 cm², 2 cm 4 cm², 3 cm 9 cm².",
+     "beschreibung": "geglaubt, die Fläche wachse mit der Seite gleich schnell: Bei doppelter Seitenlänge ist die Fläche vierfach",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "erkennen|vier Zuordnungen auf doppelt und auf null prüfen"
+   "idee": "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall"
   },
   {
    "kennung": "VT5-037",
@@ -742,7 +742,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind prüft die Tabelle mit Preis : Menge.\nZeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\nIn welcher Zeile steckt der erste Fehler, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
+     "text": "Ein Kind prüft die Tabelle mit Preis : Menge.\nZeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
      "schablone": "Fehler in Zeile □, 5 kg müssten □ € kosten",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {

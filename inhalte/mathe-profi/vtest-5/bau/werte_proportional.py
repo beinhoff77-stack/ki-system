@@ -8,9 +8,10 @@ def prop(paare):
     return len(q) <= 1 and all(w == 0 for m, w in paare if m == 0)
 
 # erkennen
-st = {"Äpfel": [(0, 0), (2, 5), (4, 10)], "Kletterhalle": [(0, 4), (1, 7), (2, 10)], "Nüsse": [(0, 0), (1, 6), (2, 10)], "Kind": [(4, 100), (8, 130)]}
-assert [k for k, v in st.items() if prop(v)] == ["Äpfel"]
-X[36] = opt("Äpfel: 0 kg kosten 0 €")
+st = {"Pizzen": [(0, 0), (2, 500), (3, 750), (5, 1250)], "Karten": [(0, 0), (2, 9), (4, 18), (5, 20)], "Wasser": [(0, 5), (1, 8), (2, 11), (4, 17)],
+      "Quadrat": [(0, 0), (1, 1), (2, 4), (3, 9)]}
+assert [k for k, v in st.items() if prop(v)] == ["Pizzen"]
+X[36] = opt("0 Pizzen 0 g")
 tretboot = lambda h: 3 + 2 * h
 assert tretboot(1) == 5 and tretboot(2) == 7 and tretboot(0) == 3 and not prop([(0, tretboot(0)), (1, tretboot(1)), (2, tretboot(2))])
 X[37] = [4, tretboot(0)]

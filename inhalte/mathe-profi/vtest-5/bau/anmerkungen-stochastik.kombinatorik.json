@@ -1,6 +1,6 @@
 {
  "VT5-001": {
-  "text": "Beide Verschenk-Fälle gerechnet (16 und 15), die schlechtere Wahl ist Fehlbild; „behalten“ meint die verbleibenden Outfits. Test: zwei Fälle vergleichen, nicht nur 4 · 5."
+  "text": "Beide Verschenk-Fälle gerechnet (16 und 15), die schlechtere Wahl ist Fehlbild; „behalten“ meint die verbleibenden Outfits. Test: zwei Fälle vergleichen, nicht nur 4 · 5. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-002": {
   "text": "Fehlerzeile 3 (33 fehlt); Zeilen 1, 2 stimmen, Zeile 4 folgt aus Zeile 3. „Zeile“ und „Zahlen mit doppelter Ziffer“ im Text erklärt."
@@ -12,10 +12,10 @@
   "text": "Genau eine Liste ist vollständig und doppelfrei (rechnerisch geprüft); Kürzel B/S und r/w/g im Text erklärt. Zwei Listen haben 6 Einträge, damit „sechs Stück“ nicht genügt."
  },
  "VT5-005": {
-  "text": "Je Zahl zwei Zählwege (festhalten rot / festhalten blau) führen auf dasselbe; Paar im Text erklärt. Lösung 6 und 5 durch Aufzählen aller 36 Paare geprüft."
+  "text": "Je Zahl zwei Zählwege (festhalten rot / festhalten blau) führen auf dasselbe; Paar im Text erklärt. Lösung 6 und 5 durch Aufzählen aller 36 Paare geprüft. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-006": {
-  "text": "Nur die erste Option zeigt das neue Schloss mit richtiger Rechnung; Option D („nicht sagen“) ist falsch, denn man kann beide Anzahlen ausrechnen und vergleichen; die Karte verlangt nirgends gleich viele Rädchen oder Schritte."
+  "text": "Nur die erste Option zeigt das neue Schloss mit richtiger Rechnung; Option D („nicht sagen“) ist falsch, denn man kann beide Anzahlen ausrechnen und vergleichen; die Karte verlangt nirgends gleich viele Rädchen oder Schritte. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-007": {
   "text": "Fehlerzeile 3; Zeile 2 (2 · 4 = 8) ist richtig. Alle Anzahlen malnehmen steht in der Lernkarte."
@@ -24,7 +24,7 @@
   "text": "Eindeutig: 2 · h · 3 = 24 hat nur h = 4. Umkehr durch Probieren möglich; ohne Hilfswort „Faktor“."
  },
  "VT5-009": {
-  "text": "Drei Änderungen gerechnet: 32, 30, 36; nur Nachspeisen führt auf 36. Optionen sind Begründungen ohne wahre Teilurteile (die Gerichtszahlen der Gruppen stehen im Text)."
+  "text": "Drei Änderungen gerechnet: 32, 30, 36; nur Nachspeisen führt auf 36. Optionen sind Begründungen ohne wahre Teilurteile (die Gerichtszahlen der Gruppen stehen im Text). Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-010": {
   "text": "Zwei Lücken, beide durch Aufzählen der Wege geprüft (24 und 16); „gesperrt“ im Text mit „einer der 3 Wege“ eindeutig."
@@ -42,13 +42,13 @@
   "text": "Behauptung 5 · 4 · 3 = 60 ist falsch (120); die falschen Optionen haben je eigene falsche Zahlen (60 als Richtig, 3 125, 15)."
  },
  "VT5-015": {
-  "text": "Zwei Lücken (42 und 210) mit verschiedenen Fehlbildern je Lücke; „zwei verschiedene Kinder“ steht im Text."
+  "text": "Zwei Lücken (42 und 210) mit verschiedenen Fehlbildern je Lücke; „zwei verschiedene Kinder“ steht im Text. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-016": {
-  "text": "Aufzählen aller 16 Folgen: 4 mit einmal K, 6 mit zweimal K. Baumdiagramm/Pfad stehen in der Lernkarte der Etappe. Test: systematisches Zählen mit Bedingung, nicht nur Malnehmen."
+  "text": "Aufzählen aller 16 Folgen: 4 mit einmal K, 6 mit zweimal K. Baumdiagramm/Pfad stehen in der Lernkarte der Etappe. Test: systematisches Zählen mit Bedingung, nicht nur Malnehmen. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-017": {
-  "text": "Fehlerzeile 2; Zeile 3 (2 Äste) ist für die richtige Zählweise nicht nötig, die Zahl der Ziehungen 6 durch Aufzählen geprüft. „Die erste Karte bleibt draußen“ erklärt das Ziehen ohne Zurücklegen."
+  "text": "Fehlerzeile 2; Zeile 3 (2 Äste) ist für die richtige Zählweise nicht nötig, die Zahl der Ziehungen 6 durch Aufzählen geprüft. „Die erste Karte bleibt draußen“ erklärt das Ziehen ohne Zurücklegen. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-018": {
   "text": "Aufzählen aller 8 Folgen: 4 enden mit Z, 2 haben K an beiden Enden."
@@ -57,22 +57,22 @@
   "text": "Drei falsche Erklärungen mit je eigener falscher Zahl (12, 7, 6); keine ist für sich wahr. Richtig: 8 Pfade."
  },
  "VT5-020": {
-  "text": "Brücke Geschichte und Baum; die falschen Optionen haben die Aststufen (2,2,2), (3,3,2), (2,3,3). Keine Grafik nötig, die Stufen stehen im Text."
+  "text": "Brücke Geschichte und Baum; die falschen Optionen haben die Aststufen (2,2,2), (3,3,2), (2,3,3). Keine Grafik nötig, die Stufen stehen im Text. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-021": {
-  "text": "Alle 60 Zahlen aufgezählt, 36 sind ungerade. Bedingung „ungerade“ im Text erklärt. Test: Bedingung an der letzten Stelle, Fehlbild 60 ist die verführerische Zahl."
+  "text": "Alle 60 Zahlen aufgezählt, 36 sind ungerade. Bedingung „ungerade“ im Text erklärt. Test: Bedingung an der letzten Stelle, Fehlbild 60 ist die verführerische Zahl. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-022": {
   "text": "Fehlerzeile 2; 9 000 durch Aufzählen aller Zahlen von 0 bis 9 999 geprüft. „vierstellige Zahl“ im Text erklärt."
  },
  "VT5-023": {
-  "text": "Aufzählen: 24 gerade Zahlen. Die Verfahren-Wahl hat genau eine richtige Begründung; Option B behauptet etwas, das bei gerader erster Ziffer nicht stimmt."
+  "text": "Aufzählen: 24 gerade Zahlen. Die Verfahren-Wahl hat genau eine richtige Begründung; Option B behauptet etwas, das bei gerader erster Ziffer nicht stimmt. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-024": {
   "text": "Unterschied 100 durch Aufzählen aller Codes mit 0 vorn geprüft; Fehlbilder sind 900, 10, 1."
  },
  "VT5-025": {
-  "text": "Zwei Bedingungen getrennt (120 und 108), beide durch Aufzählen geprüft. Beim zweiten Fall steht „hier dürfen Ziffern doppelt vorkommen“."
+  "text": "Zwei Bedingungen getrennt (120 und 108), beide durch Aufzählen geprüft. Beim zweiten Fall steht „hier dürfen Ziffern doppelt vorkommen“. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-026": {
   "text": "Genau eine Mannschaftszahl hat 21 Spiele (7). Umkehr durch Probieren möglich, das Probieren steht im Lösungsweg."
@@ -84,7 +84,7 @@
   "text": "Beide Fälle mit denselben 4 Kindern; 6 und 12 durch Aufzählen geprüft. „beide machen dasselbe“ erklärt, warum die Reihenfolge egal ist."
  },
  "VT5-029": {
-  "text": "Nur die erste Option stimmt in beiden Zahlen (6 und 12); die anderen haben je mindestens eine falsche Zahl."
+  "text": "Nur die erste Option stimmt in beiden Zahlen (6 und 12); die anderen haben je mindestens eine falsche Zahl. Nach Blindlauf 1 überarbeitet (kurz, eine Idee, Voraussetzungen im Text)."
  },
  "VT5-030": {
   "text": "15 − 6 = 9; die Gästezahlen allein (2) und die Anstöße der 4 Gäste (6) sind Fehlbilder. „Später … ebenso an“ erklärt die zweite Gruppe."

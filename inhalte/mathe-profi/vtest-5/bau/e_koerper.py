@@ -12,13 +12,13 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- prisma ----------------
 B.luecken("prisma", "test", 3, "parameter", None,
-          "Ein Prisma hat doppelt so viele Kanten wie Flächen. Wie viele Ecken hat seine Grundfläche? Und wie viele Ecken hat das ganze Prisma?",
-          "Ecken der Grundfläche: □, Ecken des Prismas: □", [4, 8], ["4", "2 · 4"],
-          [(1, 8, "8", "die Ecken des Prismas als Ecken der Grundfläche genommen"),
-           (1, 3, "3", "nur das Dreieck probiert: 9 Kanten sind nicht das Doppelte von 5 Flächen"),
-           (2, 4, "4", "die Ecken der Grundfläche übernommen"),
-           (2, 12, "3 · 4", "die Zahl der Kanten statt der Ecken genommen")],
-          "Probiere die Zahl n der Ecken der Grundfläche. n = 3: 9 Kanten und 5 Flächen, nicht doppelt. n = 4: 12 Kanten und 6 Flächen, genau doppelt. n = 5: 15 Kanten und 7 Flächen, nicht doppelt. Die Grundfläche hat 4 Ecken, das ganze Prisma 2 · 4 = 8 Ecken.")["idee"] = "beziehung|aus einer Beziehung zwischen Kanten und Flächen auf n schließen"
+          "Bei einem Prisma sind die Zahlen der Ecken, der Kanten und der Flächen zusammen 50. Wie viele Ecken hat seine Grundfläche? Und wie viele Kanten hat das ganze Prisma?",
+          "Ecken der Grundfläche: □, Kanten des Prismas: □", [8, 24], ["8", "3 · 8"],
+          [(1, 10, "50 : 5", "die Flächen nicht mitgezählt und nur Ecken und Kanten zusammen als 5 · n gerechnet"),
+           (1, 16, "2 · 8", "die Ecken des Prismas als Ecken der Grundfläche genommen"),
+           (2, 16, "2 · 8", "die Ecken statt der Kanten genommen"),
+           (2, 8, "8", "nur die Ecken der Grundfläche übernommen")],
+          "Für ein Prisma mit n Ecken in der Grundfläche gilt: 2n Ecken, 3n Kanten und n + 2 Flächen. Zusammen sind das 2n + 3n + (n + 2) = 6n + 2. Es sollen 50 sein, also ist 6n = 48 und n = 8. Probe: 16 Ecken, 24 Kanten und 10 Flächen sind zusammen 50. Das Prisma hat 3 · 8 = 24 Kanten.")["idee"] = "beziehung|aus der Summe von Ecken, Kanten und Flächen auf n schließen"
 B.luecken("prisma", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Prisma hat ein Fünfeck (5 Ecken) als Grundfläche. Ein Kind zählt die Kanten.\n" +
           "Zeile 1: Vorn hat es 5 Kanten.\nZeile 2: Hinten hat es auch 5 Kanten.\nZeile 3: Dazwischen sind es 5 + 5 = 10 Kanten.\nZeile 4: Zusammen sind es 5 + 5 + 10 = 20 Kanten.\n" + ZF + "wie viele Kanten sind es richtig?",
@@ -52,13 +52,14 @@ B.zahl("prisma", "sicherung", 3, "transfer", None,
 
 # ---------------- netz ----------------
 B.luecken("netz", "test", 3, "umkehr", None,
-          "Eine Schachtel hat einen rechteckigen Boden, der 8 cm lang ist, und ist 6 cm hoch. Im Netz ist der Streifen für die vier Seiten 28 cm lang. Wie breit ist der Boden? Wie groß ist die Oberfläche der Schachtel?",
-          "Breite: □ cm, Oberfläche: □ cm²", [6, 264], ["28 : 2 − 8", "2 · 8 · 6 + 28 · 6"],
-          [(1, 14, "28 : 2", "nur durch 2 geteilt: das ist Länge plus Breite"),
-           (1, 20, "28 − 8", "die Länge vom Streifen abgezogen, ohne zu halbieren"),
-           (2, 168, "28 · 6", "nur den Streifen gerechnet"),
-           (2, 216, "8 · 6 + 28 · 6", "nur einen Boden gezählt, den Deckel vergessen")],
-          "Der Streifen ist so lang wie der Umfang des Bodens: 28 cm. Länge plus Breite sind die Hälfte, also 14 cm. Die Breite ist 14 − 8 = 6 cm. Boden und Deckel: 2 · 8 · 6 = 96 cm². Streifen: 28 · 6 = 168 cm². Oberfläche: 96 + 168 = 264 cm².")["idee"] = "umkehr|aus der Streifenlänge die Breite des Bodens finden"
+          "Ein Prisma hat als Grundfläche ein Dreieck mit einem rechten Winkel. Die beiden kurzen Seiten sind 3 cm und 4 cm lang und stehen senkrecht aufeinander, die dritte Seite ist 5 cm lang. Das Prisma ist 10 cm hoch. Wie lang ist der Streifen im Netz? Wie groß ist die Oberfläche?",
+          "Streifen: □ cm lang, Oberfläche: □ cm²", [12, 132], ["3 + 4 + 5", "2 · (3 · 4 : 2) + (3 + 4 + 5) · 10"],
+          [(1, 7, "3 + 4", "nur die beiden kurzen Seiten addiert"),
+           (1, 60, "3 · 4 · 5", "die drei Seiten malgenommen"),
+           (2, 120, "12 · 10", "nur den Streifen gerechnet, die beiden Dreiecke vergessen"),
+           (2, 126, "12 · 10 + 3 · 4 : 2", "nur ein Dreieck dazugezählt"),
+           (2, 144, "12 · 10 + 2 · 3 · 4", "die Dreiecke nicht halbiert")],
+          "Der Streifen ist so lang wie der Umfang der Grundfläche: 3 + 4 + 5 = 12 cm. Er ist 10 cm hoch: 12 · 10 = 120 cm². Ein Dreieck hat 3 · 4 : 2 = 6 cm², beide zusammen 12 cm². Oberfläche: 120 + 12 = 132 cm².")["idee"] = "netz|Netz mit Dreiecken als Grundfläche: Streifen und zwei Dreiecke"
 B.luecken("netz", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine Schachtel ist 4 cm lang, 2 cm breit und 5 cm hoch. Ein Kind berechnet die Oberfläche.\n" +
           "Zeile 1: Boden und Deckel: je 4 · 2 = 8 cm², zusammen 16 cm².\nZeile 2: Der Streifen ist so lang wie der Umfang des Bodens: 4 + 2 = 6 cm.\nZeile 3: Streifen: 6 · 5 = 30 cm².\nZeile 4: Oberfläche: 16 + 30 = 46 cm².\n" + ZF + "wie groß ist die Oberfläche richtig?",
@@ -79,7 +80,7 @@ B.auswahl("netz", "korrektur", 2, "begruenden", None,
            3: "nur eine Seite des Bodens als Streifenlänge genommen"},
           "Der Streifen bildet die vier Seiten der Schachtel. Er reicht einmal um den Boden herum: 5 cm + 3 cm + 5 cm + 3 cm = 16 cm. Das ist der Umfang des Bodens.")["idee"] = "begruenden|warum der Streifen den Umfang als Länge hat"
 B.zahl("netz", "sicherung", 2, "parameter", None,
-       "Eine Schachtel ohne Deckel ist 6 cm lang, 4 cm breit und 3 cm hoch. Wie viel cm² Pappe braucht man für Boden und vier Seiten?",
+       "Eine Schachtel ist oben offen, sie hat keinen Deckel. Sie ist 6 cm lang, 4 cm breit und 3 cm hoch. Wie viel cm² Pappe braucht man für Boden und vier Seiten?",
        84, "6 · 4 + (6 + 4 + 6 + 4) · 3",
        [(108, "2 · 6 · 4 + 20 · 3", "auch einen Deckel mitgezählt"),
         (60, "20 · 3", "nur die vier Seiten gezählt"),
@@ -97,13 +98,13 @@ B.luecken("netz", "sicherung", 3, "parameter", None,
 
 # ---------------- zylinder ----------------
 B.luecken("zylinder", "test", 3, "umkehr", None,
-          "Der Mantel eines Zylinders hat 240 cm². Der Kreis hat den Umfang u = 12 cm. Wie hoch ist der Zylinder? Wie groß ist der Mantel, wenn der Zylinder 5 cm höher wäre?",
-          "Höhe: □ cm, Mantel bei 5 cm mehr Höhe: □ cm²", [20, 300], ["240 : 12", "12 · (240 : 12 + 5)"],
-          [(1, 252, "240 + 12", "Mantel und Umfang addiert"),
-           (1, 2880, "240 · 12", "malgenommen statt geteilt"),
-           (2, 245, "240 + 5", "nur 5 cm² zum Mantel dazugezählt"),
-           (2, 60, "12 · 5", "nur den neuen Streifen von 5 cm Höhe gerechnet")],
-          "Der Mantel ist u · h. Aus 240 = 12 · h folgt h = 240 : 12 = 20 cm. Mit 5 cm mehr ist der Zylinder 25 cm hoch. Mantel: 12 · 25 = 300 cm². Es sind 300 − 240 = 60 cm² mehr, das ist der neue Streifen 12 · 5.")["idee"] = "umkehr|aus Mantel und Umfang die Höhe finden, dann weiterrechnen"
+          "Zwei Dosen haben gleich große Etiketten, also gleich große Mäntel. Dose A hat den Umfang 15 cm und ist 8 cm hoch. Dose B ist nur 6 cm hoch. Wie groß ist der Umfang von Dose B? Um wie viel cm ist er größer als der von Dose A?",
+          "Umfang von B: □ cm, Unterschied zu A: □ cm", [20, 5], ["15 · 8 : 6", "15 · 8 : 6 − 15"],
+          [(1, 9, "15 − 6", "die Höhe von B vom Umfang abgezogen"),
+           (1, 23, "15 + 8", "Umfang und Höhe von A addiert"),
+           (2, 15, "15", "den Umfang von A als Unterschied genommen"),
+           (2, 2, "8 − 6", "den Unterschied der Höhen genommen")],
+          "Der Mantel von A ist u · h = 15 · 8 = 120 cm². Dose B hat denselben Mantel, aber nur die Höhe 6 cm: u · 6 = 120, also ist u = 120 : 6 = 20 cm. Der Unterschied ist 20 − 15 = 5 cm.")["idee"] = "umkehr|gleicher Mantel, kleinere Höhe: der Umfang wird größer"
 B.luecken("zylinder", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine Dose hat den Umfang u = 12 cm und ist 7 cm hoch. Ein Kind berechnet die Fläche des Mantels.\n" +
           "Zeile 1: Der Mantel ist ein Rechteck.\nZeile 2: Es ist 12 cm lang und 7 cm hoch.\nZeile 3: Die Fläche ist 12 + 7 = 19 cm².\nZeile 4: Der Mantel hat 19 cm².\n" + ZF + "wie viele cm² hat der Mantel richtig?",
@@ -113,13 +114,13 @@ B.luecken("zylinder", "korrektur", 2, "fehler", "fehler_detektiv",
            (2, 38, "2 · (12 + 7)", "den Umfang des Rechtecks statt seiner Fläche gerechnet")],
           "Zeile 3 ist falsch: Die Fläche eines Rechtecks ist Länge mal Höhe, nicht plus. Der Mantel hat 12 · 7 = 84 cm².")["idee"] = "fehler|Fehler-Detektiv: plus statt mal bei der Fläche"
 B.auswahl("zylinder", "korrektur", 2, "begruenden", None,
-          "Eine Dose ist 6 cm breit (Durchmesser). Ben schneidet ein Etikett, das 6 cm lang ist, und will es einmal um die Dose kleben. Warum reicht es nicht?",
+          "Eine Dose ist an ihrer breitesten Stelle 6 cm breit. Diese Breite heißt Durchmesser. Ben schneidet ein Etikett zu, das 6 cm lang ist. Es soll einmal um die Seite der Dose herum geklebt werden, Deckel und Boden bleiben frei. Warum reicht es nicht?",
           ["Weil das Etikett einmal herumgehen muss: Der Umfang ist etwa dreimal so lang wie 6 cm.",
-           "Weil das Etikett nicht nur um die Dose herum, sondern auch auf Deckel und Boden kleben muss.",
+           "Weil das Etikett eine Klebekante braucht, die zusätzlich 6 cm lang sein muss.",
            "Weil das Etikett genauso hoch sein muss wie die Dose breit ist.",
            "Weil der Umfang halb so lang ist wie die Breite der Dose."],
           0,
-          {1: "gemeint, das Etikett bedecke auch Deckel und Boden; der Mantel ist aber nur die Seite",
+          {1: "geglaubt, das Etikett brauche eine zusätzliche Klebekante von 6 cm; entscheidend ist aber der Umfang",
            2: "die Höhe der Dose mit ihrer Breite verwechselt",
            3: "geglaubt, der Umfang sei kürzer als die Breite"},
           "Das Etikett ist der Mantel. Es muss einmal um die Dose herumreichen, also so lang sein wie der Umfang. Der Umfang ist etwa dreimal so lang wie die Breite von 6 cm, also etwa 18 cm. Mit 6 cm reicht das Etikett nur etwa ein Drittel herum.")["idee"] = "begruenden|warum die Breite der Dose als Etikettlänge nicht reicht"
@@ -132,7 +133,7 @@ B.zahl("zylinder", "sicherung", 2, "parameter", None,
        "Mantel A: 10 · 7 = 70 cm². Dose B ist 14 cm hoch, ihr Mantel ist 10 · 14 = 140 cm². Der Unterschied ist 140 − 70 = 70 cm². Dose B hat doppelt so viel Mantel wie A.",
        einheit="cm²")["idee"] = "was_waere_wenn|doppelte Höhe, gleicher Umfang"
 B.luecken("zylinder", "sicherung", 3, "transfer", "anwenden",
-          "Ein Blatt, 30 cm lang und 20 cm breit, wird ohne Überlappung zu einer Röhre gerollt: dem Mantel eines Zylinders. Bei Rolle A ist die lange Seite der Umfang u. Bei Rolle B ist die kurze Seite der Umfang u. Wie hoch ist Rolle A? Wie groß ist der Mantel von Rolle B?",
+          "Ein Blatt, 30 cm lang und 20 cm breit, wird zur Röhre gerollt. Bei Rolle A läuft die lange Seite rundherum (Umfang 30 cm), die kurze Seite ist die Höhe. Bei Rolle B läuft die kurze Seite rundherum (Umfang 20 cm). Wie hoch ist Rolle A? Wie groß ist der Mantel von Rolle B?",
           "Höhe von A: □ cm, Mantel von B: □ cm²", [20, 600], ["20", "20 · 30"],
           [(1, 30, "30", "die lange Seite als Höhe genommen"),
            (1, 50, "30 + 20", "die Seiten addiert"),
@@ -142,13 +143,13 @@ B.luecken("zylinder", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- schraegbild ----------------
 B.luecken("schraegbild", "test", 3, "umkehr", None,
-          "Im Schrägbild eines Quaders ist die Kante nach hinten 3 cm lang gezeichnet. Wie tief ist der Quader wirklich? Der Quader wird 4 cm tiefer gemacht. Wie lang wird die Kante nach hinten dann gezeichnet?",
-          "Wirkliche Tiefe: □ cm, neue gezeichnete Kante: □ cm", [6, 5], ["3 · 2", "(3 · 2 + 4) : 2"],
-          [(1, 3, "3", "die gezeichnete Länge als wirkliche Tiefe genommen"),
-           (1, 7, "3 + 4", "die 4 cm schon bei der wirklichen Tiefe addiert"),
-           (2, 7, "3 + 4", "die 4 cm zur gezeichneten Kante dazugezählt"),
-           (2, 10, "6 + 4", "die neue wirkliche Tiefe gezeichnet, ohne zu halbieren")],
-          "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Mit 4 cm mehr ist die Tiefe 10 cm. Gezeichnet wird die Hälfte: 10 : 2 = 5 cm.")["idee"] = "umkehr|von der gezeichneten auf die wirkliche Länge und wieder zurück"
+          "Im Schrägbild eines Quaders sind Breite 6 cm und Höhe 4 cm in wahrer Größe gezeichnet. Die Kante nach hinten ist 3 cm lang gezeichnet. Wie lang ist die Kante nach hinten in Wirklichkeit? Wie groß ist dann die ganze Oberfläche des Quaders?",
+          "Wirkliche Tiefe: □ cm, Oberfläche: □ cm²", [6, 168], ["3 · 2", "2 · (6 · 4 + 6 · 6 + 4 · 6)"],
+          [(1, 3, "3", "die gezeichnete Länge als wirkliche genommen"),
+           (1, 9, "3 + 6", "die Breite dazugezählt"),
+           (2, 108, "2 · (6 · 4 + 6 · 3 + 4 · 3)", "mit der gezeichneten Tiefe 3 cm gerechnet"),
+           (2, 84, "6 · 4 + 6 · 6 + 4 · 6", "jede der drei Flächen nur einmal gezählt")],
+          "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Der Quader ist 6 cm breit, 4 cm hoch und 6 cm tief. Oberfläche: 2 · (6 · 4 + 6 · 6 + 4 · 6) = 2 · 84 = 168 cm².")["idee"] = "umkehr|aus der gezeichneten Kante die wirkliche Tiefe und dann die Oberfläche"
 B.luecken("schraegbild", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Quader ist 8 cm breit, 3 cm hoch und 6 cm tief. Ein Kind zeichnet das Schrägbild.\n" +
           "Zeile 1: Die Vorderfläche wird 8 cm breit und 3 cm hoch gezeichnet.\nZeile 2: Nach hinten zeichnet es unter 45° die halbe Länge der Breite: 4 cm.\nZeile 3: Die Kanten, die man nicht sieht, werden gestrichelt.\nZeile 4: Die Höhe bleibt überall 3 cm.\n" + ZF + "wie lang wird die Kante nach hinten richtig gezeichnet?",
@@ -189,16 +190,16 @@ B.auswahl("schraegbild", "sicherung", 2, "begruenden", None,
 
 # ---------------- ansichten ----------------
 B.auswahl("ansichten", "test", 3, "transfer", None,
-          "Eine Dose liegt auf der Seite, der Deckel zeigt nach rechts. Welche Ansichten hat sie?",
-          ["Von vorn: Rechteck. Von rechts: Kreis. Von oben: Rechteck.",
-           "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Kreis.",
-           "Von vorn: Kreis. Von rechts: Rechteck. Von oben: Rechteck.",
-           "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Rechteck."],
+          "Ein Körper hat von vorn ein Rechteck, von oben ein Rechteck und von rechts einen Kreis als Ansicht. Welcher Körper kann das sein?",
+          ["Ein Zylinder, der auf der Seite liegt.",
+           "Ein Zylinder, der auf seinem Boden steht.",
+           "Ein Quader, der auf einer Seite liegt.",
+           "Eine Pyramide mit quadratischem Boden."],
           0,
-          {1: "die Ansichten einer stehenden Dose genommen, obwohl sie liegt",
-           2: "gedacht, der Deckel schaue von vorn; er zeigt aber nach rechts",
-           3: "alle drei Ansichten als Rechteck gedacht, den Deckel von rechts nicht beachtet"},
-          "Von vorn siehst du die lange Seite der liegenden Dose: ein Rechteck. Von oben siehst du ebenfalls die lange Seite: ein Rechteck. Der Deckel zeigt nach rechts. Von rechts siehst du ihn: einen Kreis.")["idee"] = "drehen|eine liegende Dose statt einer stehenden"
+          {1: "den Zylinder stehend gedacht: Von oben sieht man dann den Kreis, von rechts ein Rechteck",
+           2: "einen Quader gewählt: Er zeigt aus jeder Richtung ein Rechteck, nie einen Kreis",
+           3: "eine Pyramide gewählt: Sie zeigt von vorn ein Dreieck, nicht ein Rechteck"},
+          "Ein Kreis von rechts heißt: Man schaut von rechts auf den Deckel. Der Deckel zeigt also nach rechts, der Zylinder liegt. Von vorn und von oben sieht man dann die lange Seite, ein Rechteck. Der stehende Zylinder zeigt von oben einen Kreis. Ein Quader hat nie einen Kreis als Ansicht. Eine Pyramide hat von vorn ein Dreieck.")["idee"] = "transfer|aus drei Ansichten auf den Körper schließen"
 B.luecken("ansichten", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine Dose steht auf ihrem Boden. Sie ist 8 cm breit und 12 cm hoch. Ein Kind beschreibt die Ansichten.\n" +
           "Zeile 1: Von vorn: ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 2: Von der Seite: auch ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 3: Von oben: wieder ein Rechteck, 8 cm breit und 12 cm lang.\nZeile 4: Man sieht also von oben die Höhe der Dose.\n" + ZF + "wie breit ist die Figur von oben richtig?",
@@ -240,16 +241,16 @@ B.zahl("ansichten", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- beurteilen ----------------
 B.auswahl("beurteilen", "test", 3, "begruenden", None,
-          "Mia sagt: „Jeder Körper mit einem Quadrat als Grundfläche ist ein Prisma.“ Ben sagt: „Eine Pyramide mit quadratischem Boden zeigt, dass das nicht stimmt.“ Wer hat recht?",
-          ["Ben, denn die Pyramide hat ein Quadrat als Grundfläche, aber keine zweite Grundfläche.",
-           "Mia, denn jedes Quadrat gehört zu einem Prisma, das man darüber bauen kann.",
-           "Ben, denn eine Pyramide hat gar keine Seitenflächen, sondern nur den Boden.",
-           "Mia, denn die Pyramide hat zwei Grundflächen: den quadratischen Boden und die Spitze oben."],
+          "Mia sagt: „Jeder Körper, der von vorn und von oben ein Rechteck zeigt, ist ein Quader.“ Welcher Körper zeigt, dass das nicht stimmt?",
+          ["Ein liegender Zylinder, denn er ist von vorn und von oben ein Rechteck, aber kein Quader.",
+           "Ein Würfel, denn er ist von vorn und von oben ein Quadrat.",
+           "Eine Pyramide, denn sie ist von vorn und von oben kein Rechteck, also kein Quader.",
+           "Ein Quader, denn er ist von vorn und von oben ein Rechteck."],
           0,
-          {1: "geglaubt, ein Quadrat als Grundfläche genüge für ein Prisma",
-           2: "eine falsche Eigenschaft der Pyramide genannt: Sie hat Seitenflächen, aber keine Rechtecke",
-           3: "die Spitze als zweite Grundfläche angesehen"},
-          "Ein Prisma braucht zwei gleiche, parallele Grundflächen. Die Pyramide mit quadratischem Boden hat nur eine Grundfläche, oben ist eine Spitze. Sie ist also ein Gegenbeispiel zu Mias Satz. Ben hat recht.")["idee"] = "gegenbeispiel|Pyramide widerlegt „Quadrat als Grundfläche genügt“"
+          {1: "ein Beispiel gewählt, das Mias Satz bestätigt: Ein Würfel ist ein Quader",
+           2: "ein Beispiel gewählt, das die Voraussetzung nicht erfüllt: Die Pyramide ist von vorn ein Dreieck",
+           3: "einen Fall gewählt, der Mias Satz bestätigt"},
+          "Ein Gegenbeispiel muss die Voraussetzung erfüllen (von vorn und von oben ein Rechteck) und trotzdem kein Quader sein. Ein liegender Zylinder zeigt von vorn und von oben ein Rechteck und ist kein Quader. Würfel und Quader bestätigen Mias Satz. Die Pyramide erfüllt die Voraussetzung nicht.")["idee"] = "gegenbeispiel|Gegenbeispiel mit Ansichten finden"
 B.luecken("beurteilen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind prüft, welche der vier Körper Prismen sind: Quader, Würfel, Pyramide, Kugel.\n" +
           "Zeile 1: Der Quader hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten: ein Prisma.\nZeile 2: Der Würfel auch: ein Prisma.\nZeile 3: Die Pyramide hat eine Grundfläche: ein Prisma.\nZeile 4: Die Kugel hat keine Grundfläche: kein Prisma.\n" + ZF + "wie viele der vier Körper sind richtig Prismen?",

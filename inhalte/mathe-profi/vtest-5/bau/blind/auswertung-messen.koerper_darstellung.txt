@@ -1,0 +1,31 @@
+VT5-051: ok  Soll [4.0, 8.0] Ist [4.0, 8.0] | unbekannte Wörter [] | zweite Lesart Mit 'doppelt so viele Kanten wie Flächen' könnte man Flächen = 2·Kanten lesen; dann gäbe es kein Prisma. | einmal gelesen
+VT5-052: ok  Soll [3.0, 15.0] Ist [3.0, 15.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-053: ok  Soll [4.0, 6.0, 2.0] Ist [4.0, 6.0, 2.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-054: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-055: ok  Soll 12.0 Ist 12.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-056: ok  Soll [6.0, 264.0] Ist [6.0, 264.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-057: ok  Soll [2.0, 76.0] Ist [2.0, 76.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-058: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-059: ok  Soll 84.0 Ist 84.0 | unbekannte Wörter [] | zweite Lesart Mit Deckel wären es 108; die Aufgabe sagt aber 'ohne Deckel'. | einmal gelesen
+VT5-060: ok  Soll [54.0, 216.0] Ist [54.0, 216.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-061: ok  Soll [20.0, 300.0] Ist [20.0, 300.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-062: ok  Soll [3.0, 84.0] Ist [3.0, 84.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-063: ok  Soll A Ist A | unbekannte Wörter ['Durchmesser'] | zweite Lesart B wäre nur richtig, wenn das Etikett auch über Deckel und Boden reicht; die Aufgabe meint nur den Mantel. | einmal gelesen
+VT5-064: ok  Soll 70.0 Ist 70.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-065: ok  Soll [20.0, 600.0] Ist [20.0, 600.0] | unbekannte Wörter [] | zweite Lesart Man könnte Höhe und Umfang bei Rolle A vertauschen; dann wäre die Höhe 30 cm. | einmal gelesen
+VT5-066: ok  Soll [6.0, 5.0] Ist [6.0, 5.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-067: ok  Soll [2.0, 3.0] Ist [2.0, 3.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-068: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-069: ok  Soll [2.0, 4.0] Ist [2.0, 4.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-070: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-071: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | ZWEIMAL GELESEN (kürzen)
+VT5-072: ok  Soll [3.0, 8.0] Ist [3.0, 8.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-073: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-074: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-075: ok  Soll 24.0 Ist 24.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-076: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-077: ok  Soll [3.0, 2.0] Ist [3.0, 2.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-078: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-079: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-080: ok  Soll 3.0 Ist 3.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+30 Aufgaben, 5 mit Befund

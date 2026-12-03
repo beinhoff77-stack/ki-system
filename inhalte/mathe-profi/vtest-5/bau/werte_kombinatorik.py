@@ -4,8 +4,9 @@ from math import comb, perm
 
 # systematisch
 def outfits(h, t): return len(list(it.product(range(h), range(t))))
-X[1] = max(outfits(4 - 1, 5), outfits(4, 5 - 1))
-assert outfits(3, 5) == 15 and outfits(4, 4) == 16
+bleibt = [outfits(3 - h, 4 - (2 - h)) for h in range(0, 3) if 3 - h >= 0 and 4 - (2 - h) >= 0]      # h Hosen und 2 − h T-Shirts verschenkt
+assert sorted(bleibt) == [4, 6, 6]
+X[1] = max(bleibt) - min(bleibt)
 alle2 = list(it.product("123", repeat=2))
 liste_kind = [a + b for a in "12" for b in "123"] + ["31", "32"]
 assert len(alle2) == 9 and set(a + b for a, b in alle2) - set(liste_kind) == {"33"}
@@ -54,19 +55,20 @@ pf3 = ["".join(p) for p in it.product("KZ", repeat=3)]
 X[18] = [sum(1 for p in pf3 if p[-1] == "Z"), sum(1 for p in pf3 if p[0] == "K" and p[-1] == "K")]
 assert sum(2 ** k for k in range(1, 4)) == 14 and 4 + 8 == 12 and 14 // 2 == 7 and len(pf3) == 8
 X[19] = opt("Weil nur ganze Pfade")
-gesch = {"Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen.": (2, 3, 2), "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.": (2, 2, 2),
-         "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.": (3, 3, 2), "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen.": (2, 3, 3)}
-assert [k for k, v in gesch.items() if v == (2, 3, 2)] == ["Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen."]
-X[20] = opt("Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen.")
+gesch = {"Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen.": (2, 3, 2), "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.": (2, 2, 2),
+         "Zweimal eine Kugel aus 3 Kugeln ziehen, danach eine Münze werfen.": (3, 3, 2), "Eine Münze werfen, danach zweimal eine Kugel aus 3 Kugeln ziehen.": (2, 3, 3)}
+assert [k for k, v in gesch.items() if v == (2, 3, 2)] == ["Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen."]
+X[20] = opt("Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen.")
 # bedingungen
-z5 = [p for p in it.permutations("12345", 3) if int(p[-1]) % 2 == 1]
+z5 = [p for p in it.permutations("01234", 3) if p[0] != "0" and int(p[-1]) % 2 == 0]
 X[21] = len(z5)
+assert len([p for p in it.permutations("01234", 3) if int(p[-1]) % 2 == 0]) == 30 + 6 and len([p for p in it.permutations("01234", 3) if p[0] != "0"]) == 48
 assert len(list(it.permutations("12345", 3))) == 60 and 5 * 5 * 3 == 75
 v4 = [n for n in range(0, 10000) if len(str(n)) == 4]
 X[22] = [2, len(v4)]
 g3 = [p for p in it.permutations("12345", 3) if int(p[-1]) % 2 == 0]
 assert len(g3) == 24 and 5 * 4 * 2 == 40
-X[23] = opt("Ben, denn")
+X[23] = opt("fängt bei der letzten Stelle an")
 X[24] = len(list(it.product(range(10), repeat=3))) - len([c for c in it.product(range(10), repeat=3) if c[0] != 0])
 X[25] = [len(list(it.permutations(range(1, 7), 3))), len([c for c in it.product(range(1, 7), repeat=3) if c[0] % 2 == 0])]
 # grenzen

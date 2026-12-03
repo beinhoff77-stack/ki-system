@@ -2,6 +2,7 @@
 (Text, Optionen/Felder, Grafik als Text) – OHNE Lösung, Lösungsweg, Fehlbilder, Pool, Stufe, Typ. Aufruf: python3 -I blind_pakete.py [thema ...]
 Antworten des Lesers: blind/antworten-<thema>.json, Auswertung: python3 -I blind_auswerten.py blind/antworten-<thema>.json"""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -80,11 +81,15 @@ def karten(basis, lzs):
 
 def main():
     nur = set(sys.argv[1:])
+    kn = set(filter(None, os.environ.get("BLIND_KENNUNGEN", "").split(",")))      # nur diese Aufgaben (zweites Paket nach Überarbeitung)
+    suf = os.environ.get("BLIND_SUFFIX", "")
     (HIER / "blind").mkdir(exist_ok=True)
     for p in sorted(DATEN.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         xs = [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x]
         if not xs or (nur and p.stem not in nur and xs[0]["thema"] not in nur): continue
+        if kn: xs = [x for x in xs if x["kennung"] in kn]
+        if not xs: continue
         s = xs[0]["thema"]
         basis = re.sub(r"_teil\d+$", "", s)
         lzplan = list(PLAN[s]["lz"])
@@ -107,7 +112,7 @@ def main():
                     teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})\nAntwort: Liste der Zahlen in der Reihenfolge der Felder")
                 if a["y"] == "zahl":
                     teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']}, die Einheit nicht mitschreiben)" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket-{p.stem}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / f"paket-{p.stem}{suf}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", p.stem, len(xs))
 
 

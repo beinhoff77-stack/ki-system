@@ -10,9 +10,9 @@ def prisma(n):
     return len(ecken), len(kanten), len(kanten) - len(ecken) + 2
 
 assert prisma(3) == (6, 9, 5) and prisma(4) == (8, 12, 6)
-n_ = [n for n in range(3, 40) if prisma(n)[1] == 2 * prisma(n)[2]]
-assert n_ == [4]
-X[51] = [n_[0], prisma(n_[0])[0]]
+n_ = [n for n in range(3, 60) if sum(prisma(n)) == 50]
+assert n_ == [8] and prisma(8) == (16, 24, 10)
+X[51] = [n_[0], prisma(n_[0])[1]]
 X[52] = [3, prisma(5)[1]]
 X[53] = [prisma(6)[i] - prisma(4)[i] for i in range(3)]
 n_ = next(n for n in range(3, 40) if n == 5)        # 5 Rechtecke an den Seiten: so viele wie Ecken der Grundfläche
@@ -28,8 +28,12 @@ def flaechen(l, b, h):
 
 # netz
 b_ = next(b for b in range(1, 40) if 2 * (8 + b) == 28)
-X[56] = [b_, sum(flaechen(8, b_, 6))]
-assert X[56] == [6, 264]
+assert [b_, sum(flaechen(8, b_, 6))] == [6, 264]
+dreieck = (3, 4, 5)
+s_ = sum(dreieck) / 2
+heron = round((s_ * (s_ - 3) * (s_ - 4) * (s_ - 5)) ** 0.5)      # Flächeninhalt des Dreiecks nach Heron
+assert heron == 6 and 3 ** 2 + 4 ** 2 == 5 ** 2
+X[56] = [sum(dreieck), 2 * heron + sum(dreieck) * 10]
 X[57] = [2, sum(flaechen(4, 2, 5))]
 assert 4 + 2 == 6 and 4 + 2 + 4 + 2 == 12
 assert 2 * (5 + 3) == 16 and 5 * 3 == 15
@@ -38,8 +42,10 @@ X[59] = sum(flaechen(6, 4, 3)) - 6 * 4
 X[60] = [sum(flaechen(3, 3, 3)), sum(flaechen(6, 6, 6))]
 assert X[60] == [54, 216] and X[60][1] == 4 * X[60][0]
 # zylinder
-h_ = next(h for h in range(1, 200) if 12 * h == 240)
-X[61] = [h_, 12 * (h_ + 5)]
+assert next(h for h in range(1, 200) if 12 * h == 240) == 20
+mantel_a = 15 * 8
+u_b = next(u0 for u0 in range(1, 200) if u0 * 6 == mantel_a)
+X[61] = [u_b, u_b - 15]
 X[62] = [3, 12 * 7]
 assert pi * 6 > 3 * 6 - 1 and pi * 6 > 6
 X[63] = opt("Weil das Etikett einmal herumgehen muss")
@@ -48,8 +54,8 @@ X[65] = [30 // 30 * 20, 20 * 30]
 assert 30 * 20 == 20 * 30 and X[65] == [20, 600]
 # schraegbild (q = 1/2)
 tief = next(t for t in range(1, 60) if t / 2 == 3)
-X[66] = [tief, (tief + 4) // 2]
-assert (tief + 4) % 2 == 0
+assert (tief + 4) % 2 == 0 and tief == 6
+X[66] = [tief, sum(flaechen(6, tief, 4))]
 X[67] = [2, 6 // 2]
 X[68] = opt("Nur die Kanten nach hinten, denn")
 X[69] = [4 // 2, 4]
@@ -60,7 +66,9 @@ def ansicht_zyl(achse, blick): return "Kreis" if achse == blick else "Rechteck"
 liegend = [ansicht_zyl("x", d) for d in ("y", "x", "z")]       # von vorn (y), von rechts (x), von oben (z)
 steht = [ansicht_zyl("z", d) for d in ("y", "x", "z")]
 assert liegend == ["Rechteck", "Kreis", "Rechteck"] and steht == ["Rechteck", "Rechteck", "Kreis"]
-X[71] = opt("Von vorn: Rechteck. Von rechts: Kreis. Von oben: Rechteck.")
+koerper = {"Zylinder liegend": liegend, "Zylinder stehend": steht, "Quader": ["Rechteck"] * 3, "Pyramide": ["Dreieck", "Dreieck", "Quadrat"]}
+assert [k for k, v in koerper.items() if v == ["Rechteck", "Kreis", "Rechteck"]] == ["Zylinder liegend"]
+X[71] = opt("auf der Seite liegt")
 X[72] = [3, 8]
 assert ansicht_zyl("z", "z") == "Kreis"
 X[73] = opt("Falsch, denn von oben sieht man nur den Deckel")
@@ -69,7 +77,9 @@ assert quadrate(3, 3, 3) and not quadrate(2, 2, 5)
 X[74] = opt("ein Würfel")
 X[75] = 6 * 4
 # beurteilen
-X[76] = opt("Ben, denn die Pyramide hat ein Quadrat als Grundfläche, aber keine zweite")
+gegen = {"Zylinder liegend": (liegend[0] == "Rechteck" and liegend[2] == "Rechteck", False), "Würfel": (True, True), "Pyramide": (False, False), "Quader": (True, True)}
+assert [k for k, (voraus, quader) in gegen.items() if voraus and not quader] == ["Zylinder liegend"]
+X[76] = opt("Ein liegender Zylinder")
 prismen = {"Quader": True, "Würfel": True, "Pyramide": False, "Kugel": False}
 X[77] = [3, sum(prismen.values())]
 X[78] = opt("Ja, denn er hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten.")

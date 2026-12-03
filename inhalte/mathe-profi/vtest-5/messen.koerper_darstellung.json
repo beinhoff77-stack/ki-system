@@ -27,59 +27,59 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Prisma hat doppelt so viele Kanten wie Flächen. Wie viele Ecken hat seine Grundfläche? Und wie viele Ecken hat das ganze Prisma?",
-     "schablone": "Ecken der Grundfläche: □, Ecken des Prismas: □",
+     "text": "Bei einem Prisma sind die Zahlen der Ecken, der Kanten und der Flächen zusammen 50. Wie viele Ecken hat seine Grundfläche? Und wie viele Kanten hat das ganze Prisma?",
+     "schablone": "Ecken der Grundfläche: □, Kanten des Prismas: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Probiere die Zahl n der Ecken der Grundfläche. n = 3: 9 Kanten und 5 Flächen, nicht doppelt. n = 4: 12 Kanten und 6 Flächen, genau doppelt. n = 5: 15 Kanten und 7 Flächen, nicht doppelt. Die Grundfläche hat 4 Ecken, das ganze Prisma 2 · 4 = 8 Ecken.",
+    "w": "Für ein Prisma mit n Ecken in der Grundfläche gilt: 2n Ecken, 3n Kanten und n + 2 Flächen. Zusammen sind das 2n + 3n + (n + 2) = 6n + 2. Es sollen 50 sein, also ist 6n = 48 und n = 8. Probe: 16 Ecken, 24 Kanten und 10 Flächen sind zusammen 50. Das Prisma hat 3 · 8 = 24 Kanten.",
     "o": {
      "werte": [
-      4,
-      8
+      8,
+      24
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
    "loesung_rechnung": [
-    "4",
-    "2 · 4"
+    "8",
+    "3 · 8"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 8,
-     "rechnung": "8",
+     "antwort": 10,
+     "rechnung": "50 : 5",
+     "beschreibung": "die Flächen nicht mitgezählt und nur Ecken und Kanten zusammen als 5 · n gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 16,
+     "rechnung": "2 · 8",
      "beschreibung": "die Ecken des Prismas als Ecken der Grundfläche genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 1,
-     "antwort": 3,
-     "rechnung": "3",
-     "beschreibung": "nur das Dreieck probiert: 9 Kanten sind nicht das Doppelte von 5 Flächen",
+     "luecke": 2,
+     "antwort": 16,
+     "rechnung": "2 · 8",
+     "beschreibung": "die Ecken statt der Kanten genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 4,
-     "rechnung": "4",
-     "beschreibung": "die Ecken der Grundfläche übernommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 12,
-     "rechnung": "3 · 4",
-     "beschreibung": "die Zahl der Kanten statt der Ecken genommen",
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "nur die Ecken der Grundfläche übernommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "beziehung|aus einer Beziehung zwischen Kanten und Flächen auf n schließen"
+   "idee": "beziehung|aus der Summe von Ecken, Kanten und Flächen auf n schließen"
   },
   {
    "kennung": "VT5-052",
@@ -339,59 +339,67 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Schachtel hat einen rechteckigen Boden, der 8 cm lang ist, und ist 6 cm hoch. Im Netz ist der Streifen für die vier Seiten 28 cm lang. Wie breit ist der Boden? Wie groß ist die Oberfläche der Schachtel?",
-     "schablone": "Breite: □ cm, Oberfläche: □ cm²",
+     "text": "Ein Prisma hat als Grundfläche ein Dreieck mit einem rechten Winkel. Die beiden kurzen Seiten sind 3 cm und 4 cm lang und stehen senkrecht aufeinander, die dritte Seite ist 5 cm lang. Das Prisma ist 10 cm hoch. Wie lang ist der Streifen im Netz? Wie groß ist die Oberfläche?",
+     "schablone": "Streifen: □ cm lang, Oberfläche: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Streifen ist so lang wie der Umfang des Bodens: 28 cm. Länge plus Breite sind die Hälfte, also 14 cm. Die Breite ist 14 − 8 = 6 cm. Boden und Deckel: 2 · 8 · 6 = 96 cm². Streifen: 28 · 6 = 168 cm². Oberfläche: 96 + 168 = 264 cm².",
+    "w": "Der Streifen ist so lang wie der Umfang der Grundfläche: 3 + 4 + 5 = 12 cm. Er ist 10 cm hoch: 12 · 10 = 120 cm². Ein Dreieck hat 3 · 4 : 2 = 6 cm², beide zusammen 12 cm². Oberfläche: 120 + 12 = 132 cm².",
     "o": {
      "werte": [
-      6,
-      264
+      12,
+      132
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
    "loesung_rechnung": [
-    "28 : 2 − 8",
-    "2 · 8 · 6 + 28 · 6"
+    "3 + 4 + 5",
+    "2 · (3 · 4 : 2) + (3 + 4 + 5) · 10"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 14,
-     "rechnung": "28 : 2",
-     "beschreibung": "nur durch 2 geteilt: das ist Länge plus Breite",
+     "antwort": 7,
+     "rechnung": "3 + 4",
+     "beschreibung": "nur die beiden kurzen Seiten addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 20,
-     "rechnung": "28 − 8",
-     "beschreibung": "die Länge vom Streifen abgezogen, ohne zu halbieren",
+     "antwort": 60,
+     "rechnung": "3 · 4 · 5",
+     "beschreibung": "die drei Seiten malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 168,
-     "rechnung": "28 · 6",
-     "beschreibung": "nur den Streifen gerechnet",
+     "antwort": 120,
+     "rechnung": "12 · 10",
+     "beschreibung": "nur den Streifen gerechnet, die beiden Dreiecke vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 216,
-     "rechnung": "8 · 6 + 28 · 6",
-     "beschreibung": "nur einen Boden gezählt, den Deckel vergessen",
+     "antwort": 126,
+     "rechnung": "12 · 10 + 3 · 4 : 2",
+     "beschreibung": "nur ein Dreieck dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 144,
+     "rechnung": "12 · 10 + 2 · 3 · 4",
+     "beschreibung": "die Dreiecke nicht halbiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|aus der Streifenlänge die Breite des Bodens finden"
+   "idee": "netz|Netz mit Dreiecken als Grundfläche: Streifen und zwei Dreiecke"
   },
   {
    "kennung": "VT5-057",
@@ -531,7 +539,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Schachtel ohne Deckel ist 6 cm lang, 4 cm breit und 3 cm hoch. Wie viel cm² Pappe braucht man für Boden und vier Seiten?"
+     "text": "Eine Schachtel ist oben offen, sie hat keinen Deckel. Sie ist 6 cm lang, 4 cm breit und 3 cm hoch. Wie viel cm² Pappe braucht man für Boden und vier Seiten?"
     },
     "w": "Der Boden hat 6 · 4 = 24 cm². Der Streifen für die vier Seiten ist 6 + 4 + 6 + 4 = 20 cm lang und 3 cm hoch: 20 · 3 = 60 cm². Zusammen 24 + 60 = 84 cm². Einen Deckel gibt es nicht.",
     "o": {
@@ -655,59 +663,59 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Der Mantel eines Zylinders hat 240 cm². Der Kreis hat den Umfang u = 12 cm. Wie hoch ist der Zylinder? Wie groß ist der Mantel, wenn der Zylinder 5 cm höher wäre?",
-     "schablone": "Höhe: □ cm, Mantel bei 5 cm mehr Höhe: □ cm²",
+     "text": "Zwei Dosen haben gleich große Etiketten, also gleich große Mäntel. Dose A hat den Umfang 15 cm und ist 8 cm hoch. Dose B ist nur 6 cm hoch. Wie groß ist der Umfang von Dose B? Um wie viel cm ist er größer als der von Dose A?",
+     "schablone": "Umfang von B: □ cm, Unterschied zu A: □ cm",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Mantel ist u · h. Aus 240 = 12 · h folgt h = 240 : 12 = 20 cm. Mit 5 cm mehr ist der Zylinder 25 cm hoch. Mantel: 12 · 25 = 300 cm². Es sind 300 − 240 = 60 cm² mehr, das ist der neue Streifen 12 · 5.",
+    "w": "Der Mantel von A ist u · h = 15 · 8 = 120 cm². Dose B hat denselben Mantel, aber nur die Höhe 6 cm: u · 6 = 120, also ist u = 120 : 6 = 20 cm. Der Unterschied ist 20 − 15 = 5 cm.",
     "o": {
      "werte": [
       20,
-      300
+      5
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
    "loesung_rechnung": [
-    "240 : 12",
-    "12 · (240 : 12 + 5)"
+    "15 · 8 : 6",
+    "15 · 8 : 6 − 15"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 252,
-     "rechnung": "240 + 12",
-     "beschreibung": "Mantel und Umfang addiert",
+     "antwort": 9,
+     "rechnung": "15 − 6",
+     "beschreibung": "die Höhe von B vom Umfang abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 2880,
-     "rechnung": "240 · 12",
-     "beschreibung": "malgenommen statt geteilt",
+     "antwort": 23,
+     "rechnung": "15 + 8",
+     "beschreibung": "Umfang und Höhe von A addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 245,
-     "rechnung": "240 + 5",
-     "beschreibung": "nur 5 cm² zum Mantel dazugezählt",
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "den Umfang von A als Unterschied genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 60,
-     "rechnung": "12 · 5",
-     "beschreibung": "nur den neuen Streifen von 5 cm Höhe gerechnet",
+     "antwort": 2,
+     "rechnung": "8 − 6",
+     "beschreibung": "den Unterschied der Höhen genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|aus Mantel und Umfang die Höhe finden, dann weiterrechnen"
+   "idee": "umkehr|gleicher Mantel, kleinere Höhe: der Umfang wird größer"
   },
   {
    "kennung": "VT5-062",
@@ -790,12 +798,12 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine Dose ist 6 cm breit (Durchmesser). Ben schneidet ein Etikett, das 6 cm lang ist, und will es einmal um die Dose kleben. Warum reicht es nicht?"
+     "text": "Eine Dose ist an ihrer breitesten Stelle 6 cm breit. Diese Breite heißt Durchmesser. Ben schneidet ein Etikett zu, das 6 cm lang ist. Es soll einmal um die Seite der Dose herum geklebt werden, Deckel und Boden bleiben frei. Warum reicht es nicht?"
     },
     "w": "Das Etikett ist der Mantel. Es muss einmal um die Dose herumreichen, also so lang sein wie der Umfang. Der Umfang ist etwa dreimal so lang wie die Breite von 6 cm, also etwa 18 cm. Mit 6 cm reicht das Etikett nur etwa ein Drittel herum.",
     "a": [
      "Weil das Etikett einmal herumgehen muss: Der Umfang ist etwa dreimal so lang wie 6 cm.",
-     "Weil das Etikett nicht nur um die Dose herum, sondern auch auf Deckel und Boden kleben muss.",
+     "Weil das Etikett eine Klebekante braucht, die zusätzlich 6 cm lang sein muss.",
      "Weil das Etikett genauso hoch sein muss wie die Dose breit ist.",
      "Weil der Umfang halb so lang ist wie die Breite der Dose."
     ],
@@ -807,8 +815,8 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Weil das Etikett nicht nur um die Dose herum, sondern auch auf Deckel und Boden kleben muss.",
-     "beschreibung": "gemeint, das Etikett bedecke auch Deckel und Boden; der Mantel ist aber nur die Seite",
+     "antwort": "Weil das Etikett eine Klebekante braucht, die zusätzlich 6 cm lang sein muss.",
+     "beschreibung": "geglaubt, das Etikett brauche eine zusätzliche Klebekante von 6 cm; entscheidend ist aber der Umfang",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -900,7 +908,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Blatt, 30 cm lang und 20 cm breit, wird ohne Überlappung zu einer Röhre gerollt: dem Mantel eines Zylinders. Bei Rolle A ist die lange Seite der Umfang u. Bei Rolle B ist die kurze Seite der Umfang u. Wie hoch ist Rolle A? Wie groß ist der Mantel von Rolle B?",
+     "text": "Ein Blatt, 30 cm lang und 20 cm breit, wird zur Röhre gerollt. Bei Rolle A läuft die lange Seite rundherum (Umfang 30 cm), die kurze Seite ist die Höhe. Bei Rolle B läuft die kurze Seite rundherum (Umfang 20 cm). Wie hoch ist Rolle A? Wie groß ist der Mantel von Rolle B?",
      "schablone": "Höhe von A: □ cm, Mantel von B: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -971,15 +979,15 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Im Schrägbild eines Quaders ist die Kante nach hinten 3 cm lang gezeichnet. Wie tief ist der Quader wirklich? Der Quader wird 4 cm tiefer gemacht. Wie lang wird die Kante nach hinten dann gezeichnet?",
-     "schablone": "Wirkliche Tiefe: □ cm, neue gezeichnete Kante: □ cm",
+     "text": "Im Schrägbild eines Quaders sind Breite 6 cm und Höhe 4 cm in wahrer Größe gezeichnet. Die Kante nach hinten ist 3 cm lang gezeichnet. Wie lang ist die Kante nach hinten in Wirklichkeit? Wie groß ist dann die ganze Oberfläche des Quaders?",
+     "schablone": "Wirkliche Tiefe: □ cm, Oberfläche: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Mit 4 cm mehr ist die Tiefe 10 cm. Gezeichnet wird die Hälfte: 10 : 2 = 5 cm.",
+    "w": "Die Kante nach hinten wird halb so lang gezeichnet. Wirklich ist sie doppelt so lang wie gezeichnet: 3 · 2 = 6 cm. Der Quader ist 6 cm breit, 4 cm hoch und 6 cm tief. Oberfläche: 2 · (6 · 4 + 6 · 6 + 4 · 6) = 2 · 84 = 168 cm².",
     "o": {
      "werte": [
       6,
-      5
+      168
      ]
     }
    },
@@ -987,43 +995,43 @@
    "regel": "id.flaeche_raum.haut",
    "loesung_rechnung": [
     "3 · 2",
-    "(3 · 2 + 4) : 2"
+    "2 · (6 · 4 + 6 · 6 + 4 · 6)"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "die gezeichnete Länge als wirkliche Tiefe genommen",
+     "beschreibung": "die gezeichnete Länge als wirkliche genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 7,
-     "rechnung": "3 + 4",
-     "beschreibung": "die 4 cm schon bei der wirklichen Tiefe addiert",
+     "antwort": 9,
+     "rechnung": "3 + 6",
+     "beschreibung": "die Breite dazugezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 7,
-     "rechnung": "3 + 4",
-     "beschreibung": "die 4 cm zur gezeichneten Kante dazugezählt",
+     "antwort": 108,
+     "rechnung": "2 · (6 · 4 + 6 · 3 + 4 · 3)",
+     "beschreibung": "mit der gezeichneten Tiefe 3 cm gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 10,
-     "rechnung": "6 + 4",
-     "beschreibung": "die neue wirkliche Tiefe gezeichnet, ohne zu halbieren",
+     "antwort": 84,
+     "rechnung": "6 · 4 + 6 · 6 + 4 · 6",
+     "beschreibung": "jede der drei Flächen nur einmal gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|von der gezeichneten auf die wirkliche Länge und wieder zurück"
+   "idee": "umkehr|aus der gezeichneten Kante die wirkliche Tiefe und dann die Oberfläche"
   },
   {
    "kennung": "VT5-067",
@@ -1283,14 +1291,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Eine Dose liegt auf der Seite, der Deckel zeigt nach rechts. Welche Ansichten hat sie?"
+     "text": "Ein Körper hat von vorn ein Rechteck, von oben ein Rechteck und von rechts einen Kreis als Ansicht. Welcher Körper kann das sein?"
     },
-    "w": "Von vorn siehst du die lange Seite der liegenden Dose: ein Rechteck. Von oben siehst du ebenfalls die lange Seite: ein Rechteck. Der Deckel zeigt nach rechts. Von rechts siehst du ihn: einen Kreis.",
+    "w": "Ein Kreis von rechts heißt: Man schaut von rechts auf den Deckel. Der Deckel zeigt also nach rechts, der Zylinder liegt. Von vorn und von oben sieht man dann die lange Seite, ein Rechteck. Der stehende Zylinder zeigt von oben einen Kreis. Ein Quader hat nie einen Kreis als Ansicht. Eine Pyramide hat von vorn ein Dreieck.",
     "a": [
-     "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Kreis.",
-     "Von vorn: Rechteck. Von rechts: Kreis. Von oben: Rechteck.",
-     "Von vorn: Kreis. Von rechts: Rechteck. Von oben: Rechteck.",
-     "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Rechteck."
+     "Ein Zylinder, der auf seinem Boden steht.",
+     "Ein Zylinder, der auf der Seite liegt.",
+     "Ein Quader, der auf einer Seite liegt.",
+     "Eine Pyramide mit quadratischem Boden."
     ],
     "o": {
      "index": 1
@@ -1301,27 +1309,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Kreis.",
-     "beschreibung": "die Ansichten einer stehenden Dose genommen, obwohl sie liegt",
+     "antwort": "Ein Zylinder, der auf seinem Boden steht.",
+     "beschreibung": "den Zylinder stehend gedacht: Von oben sieht man dann den Kreis, von rechts ein Rechteck",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Von vorn: Kreis. Von rechts: Rechteck. Von oben: Rechteck.",
-     "beschreibung": "gedacht, der Deckel schaue von vorn; er zeigt aber nach rechts",
+     "antwort": "Ein Quader, der auf einer Seite liegt.",
+     "beschreibung": "einen Quader gewählt: Er zeigt aus jeder Richtung ein Rechteck, nie einen Kreis",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Von vorn: Rechteck. Von rechts: Rechteck. Von oben: Rechteck.",
-     "beschreibung": "alle drei Ansichten als Rechteck gedacht, den Deckel von rechts nicht beachtet",
+     "antwort": "Eine Pyramide mit quadratischem Boden.",
+     "beschreibung": "eine Pyramide gewählt: Sie zeigt von vorn ein Dreieck, nicht ein Rechteck",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "drehen|eine liegende Dose statt einer stehenden"
+   "idee": "transfer|aus drei Ansichten auf den Körper schließen"
   },
   {
    "kennung": "VT5-072",
@@ -1571,14 +1579,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Mia sagt: „Jeder Körper mit einem Quadrat als Grundfläche ist ein Prisma.“ Ben sagt: „Eine Pyramide mit quadratischem Boden zeigt, dass das nicht stimmt.“ Wer hat recht?"
+     "text": "Mia sagt: „Jeder Körper, der von vorn und von oben ein Rechteck zeigt, ist ein Quader.“ Welcher Körper zeigt, dass das nicht stimmt?"
     },
-    "w": "Ein Prisma braucht zwei gleiche, parallele Grundflächen. Die Pyramide mit quadratischem Boden hat nur eine Grundfläche, oben ist eine Spitze. Sie ist also ein Gegenbeispiel zu Mias Satz. Ben hat recht.",
+    "w": "Ein Gegenbeispiel muss die Voraussetzung erfüllen (von vorn und von oben ein Rechteck) und trotzdem kein Quader sein. Ein liegender Zylinder zeigt von vorn und von oben ein Rechteck und ist kein Quader. Würfel und Quader bestätigen Mias Satz. Die Pyramide erfüllt die Voraussetzung nicht.",
     "a": [
-     "Ben, denn die Pyramide hat ein Quadrat als Grundfläche, aber keine zweite Grundfläche.",
-     "Mia, denn jedes Quadrat gehört zu einem Prisma, das man darüber bauen kann.",
-     "Ben, denn eine Pyramide hat gar keine Seitenflächen, sondern nur den Boden.",
-     "Mia, denn die Pyramide hat zwei Grundflächen: den quadratischen Boden und die Spitze oben."
+     "Ein liegender Zylinder, denn er ist von vorn und von oben ein Rechteck, aber kein Quader.",
+     "Ein Würfel, denn er ist von vorn und von oben ein Quadrat.",
+     "Eine Pyramide, denn sie ist von vorn und von oben kein Rechteck, also kein Quader.",
+     "Ein Quader, denn er ist von vorn und von oben ein Rechteck."
     ],
     "o": {
      "index": 0
@@ -1589,27 +1597,27 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Mia, denn jedes Quadrat gehört zu einem Prisma, das man darüber bauen kann.",
-     "beschreibung": "geglaubt, ein Quadrat als Grundfläche genüge für ein Prisma",
+     "antwort": "Ein Würfel, denn er ist von vorn und von oben ein Quadrat.",
+     "beschreibung": "ein Beispiel gewählt, das Mias Satz bestätigt: Ein Würfel ist ein Quader",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Ben, denn eine Pyramide hat gar keine Seitenflächen, sondern nur den Boden.",
-     "beschreibung": "eine falsche Eigenschaft der Pyramide genannt: Sie hat Seitenflächen, aber keine Rechtecke",
+     "antwort": "Eine Pyramide, denn sie ist von vorn und von oben kein Rechteck, also kein Quader.",
+     "beschreibung": "ein Beispiel gewählt, das die Voraussetzung nicht erfüllt: Die Pyramide ist von vorn ein Dreieck",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Mia, denn die Pyramide hat zwei Grundflächen: den quadratischen Boden und die Spitze oben.",
-     "beschreibung": "die Spitze als zweite Grundfläche angesehen",
+     "antwort": "Ein Quader, denn er ist von vorn und von oben ein Rechteck.",
+     "beschreibung": "einen Fall gewählt, der Mias Satz bestätigt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenbeispiel|Pyramide widerlegt „Quadrat als Grundfläche genügt“"
+   "idee": "gegenbeispiel|Gegenbeispiel mit Ansichten finden"
   },
   {
    "kennung": "VT5-077",

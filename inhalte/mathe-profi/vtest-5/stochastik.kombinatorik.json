@@ -27,40 +27,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Mira hat 4 Hosen und 5 T-Shirts. Sie verschenkt entweder eine Hose oder ein T-Shirt. Sie will möglichst viele Outfits behalten (ein Outfit ist eine Hose mit einem T-Shirt). Wie viele Outfits behält sie dann?"
+     "text": "Mira hat 3 Hosen und 4 T-Shirts. Ein Outfit ist eine Hose mit einem T-Shirt. Mira verschenkt genau zwei Teile: zwei Hosen, zwei T-Shirts oder eine Hose und ein T-Shirt. Sie kann frei wählen. Um wie viele Outfits unterscheidet sich das größtmögliche Ergebnis vom kleinstmöglichen Ergebnis der übrig bleibenden Outfits?"
     },
-    "w": "Vorher gibt es 4 · 5 = 20 Outfits. Eine Hose gehört zu 5 Outfits, ein T-Shirt zu 4 Outfits. Verschenkt Mira ein T-Shirt, bleiben 4 · 4 = 16 Outfits. Verschenkt sie eine Hose, bleiben 3 · 5 = 15 Outfits. Das T-Shirt zu verschenken ist die bessere Wahl.",
+    "w": "Vorher gibt es 3 · 4 = 12 Outfits. Zwei Hosen weg: 1 · 4 = 4 Outfits. Zwei T-Shirts weg: 3 · 2 = 6 Outfits. Eine Hose und ein T-Shirt weg: 2 · 3 = 6 Outfits. Das größte Ergebnis ist 6, das kleinste 4. Der Unterschied ist 6 − 4 = 2.",
     "o": {
-     "wert": 16
+     "wert": 2
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "4 · (5 − 1)",
+   "loesung_rechnung": "(3 − 1) · (4 − 1) − (3 − 2) · 4",
    "fehlbilder": [
     {
-     "antwort": 19,
-     "rechnung": "4 · 5 − 1",
-     "beschreibung": "nur ein Outfit abgezogen, obwohl mit dem T-Shirt gleich 4 Outfits wegfallen",
+     "antwort": 6,
+     "rechnung": "(3 − 1) · (4 − 1)",
+     "beschreibung": "nur den besten Fall genannt, nicht den Unterschied",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 15,
-     "rechnung": "(4 − 1) · 5",
-     "beschreibung": "die Hose verschenkt: dann fallen 5 Outfits weg, das ist die schlechtere Wahl",
+     "antwort": 4,
+     "rechnung": "(3 − 2) · 4",
+     "beschreibung": "nur den schlechtesten Fall genannt, nicht den Unterschied",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 12,
-     "rechnung": "(4 − 1) · (5 − 1)",
-     "beschreibung": "eine Hose und ein T-Shirt verschenkt",
+     "antwort": 8,
+     "rechnung": "12 − 4",
+     "beschreibung": "den schlechtesten Fall mit den 12 Outfits vor dem Verschenken verglichen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "was_waere_wenn|ein Teil abgeben: Hose oder T-Shirt, wo geht weniger verloren"
+   "idee": "was_waere_wenn|zwei Teile abgeben: größter und kleinster Rest im Vergleich"
   },
   {
    "kennung": "VT5-002",
@@ -271,7 +271,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein roter und ein blauer Würfel werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
+     "text": "Ein roter und ein blauer Würfel (jeder zeigt 1 bis 6) werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Die Summe zählt beide Zahlen zusammen, hier 2 + 5 = 7. Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
      "schablone": "Rot 6: □ Paare, Summe 8: □ Paare",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -342,7 +342,7 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Ein altes Zahlenschloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?"
+     "text": "Bei einem Zahlenschloss stellt man auf jedem Rädchen eine Ziffer ein. Der Code ist die Reihe dieser Ziffern. Ein altes Schloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?"
     },
     "w": "Alt: 10 · 10 · 10 = 1 000 Codes. Neu: 6 · 6 · 6 · 6 = 36 · 36 = 1 296 Codes. Das neue Schloss hat mehr Codes, obwohl jedes Rädchen weniger Ziffern hat: Das vierte Rädchen vergrößert die Zahl stark.",
     "a": [
@@ -515,7 +515,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Von genau einer dieser drei Gruppen kommt ein Gericht dazu. Bei welcher Gruppe gibt es danach die meisten Menüs?"
+     "text": "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Zu genau einer dieser drei Gruppen kommt ein neues Gericht dazu. Zu welcher Gruppe soll es kommen, damit es danach insgesamt die meisten Menüs gibt?"
     },
     "w": "Ein neues Gericht kann mit allen Gerichten der anderen beiden Gruppen kombiniert werden. Neue Nachspeise: 3 · 4 = 12 neue Menüs. Neue Hauptspeise: 3 · 2 = 6 neue Menüs. Neue Vorspeise: 4 · 2 = 8 neue Menüs. Mit der Nachspeise gibt es 24 + 12 = 36 Menüs.",
     "a": [
@@ -865,7 +865,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart gewählt wird, wieder ein anderes Kind?",
+     "text": "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart (er verwaltet die Klassenkasse) gewählt wird, wieder ein anderes Kind?",
      "schablone": "Sprecher und Stellvertreter: □, mit Kassenwart: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -936,7 +936,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Münze wird 4-mal geworfen. Jeder Pfad im Baumdiagramm ist eine Folge aus K (Kopf) und Z (Zahl). Wie viele Pfade haben genau einmal K, und wie viele haben genau zweimal K?",
+     "text": "Eine Münze wird 4-mal geworfen. Das Baumdiagramm hat dafür 4 Stufen. Jeder Pfad ist eine Folge aus K (Kopf) und Z (Zahl). Wie viele Pfade haben genau einmal K, und wie viele haben genau zweimal K?",
      "schablone": "Genau einmal K: □ Pfade, genau zweimal K: □ Pfade",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1008,7 +1008,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst nacheinander zwei Karten. Die erste Karte bleibt draußen. Ein Kind zeichnet das Baumdiagramm.\nZeile 1: Erste Stufe: 3 Äste.\nZeile 2: Zweite Stufe: an jedem Ast wieder 3 Äste.\nZeile 3: Pfade: 3 · 3 = 9.\nZeile 4: Es gibt 9 mögliche Ziehungen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ziehungen sind es richtig?",
+     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst zwei Karten nacheinander. Die erste Karte legst du nicht zurück, sie bleibt draußen. Ein Kind zählt die Ziehungen.\nZeile 1: Für die erste Karte gibt es 3 Möglichkeiten.\nZeile 2: Für die zweite Karte gibt es wieder 3 Möglichkeiten.\nZeile 3: 3 · 3 = 9.\nZeile 4: Es gibt 9 Ziehungen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ziehungen sind es richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Ziehungen",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1209,12 +1209,12 @@
     "f": {
      "text": "Ein Baumdiagramm hat 3 Stufen. Auf der ersten Stufe gibt es 2 Äste, auf der zweiten 3 Äste und auf der dritten wieder 2 Äste. Welche Geschichte passt dazu?"
     },
-    "w": "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: ein Rad mit 3 Feldern. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.",
+    "w": "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: eine Kugel aus 3 Kugeln. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.",
     "a": [
-     "Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen.",
+     "Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen.",
      "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.",
-     "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.",
-     "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen."
+     "Zweimal eine Kugel aus 3 Kugeln ziehen, danach eine Münze werfen.",
+     "Eine Münze werfen, danach zweimal eine Kugel aus 3 Kugeln ziehen."
     ],
     "o": {
      "index": 0
@@ -1231,14 +1231,14 @@
     },
     {
      "index": 2,
-     "antwort": "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.",
+     "antwort": "Zweimal eine Kugel aus 3 Kugeln ziehen, danach eine Münze werfen.",
      "beschreibung": "die Reihenfolge der Stufen vertauscht: Das wären 3, 3 und 2 Äste",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen.",
+     "antwort": "Eine Münze werfen, danach zweimal eine Kugel aus 3 Kugeln ziehen.",
      "beschreibung": "die Stufen falsch zugeordnet: Das wären 2, 3 und 3 Äste",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1264,40 +1264,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen. Wie viele dieser Zahlen sind ungerade? Eine Zahl ist ungerade, wenn ihre letzte Ziffer 1, 3 oder 5 ist."
+     "text": "Aus den Ziffern 0, 1, 2, 3, 4 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen, und vorn darf keine 0 stehen. Eine Zahl ist gerade, wenn ihre letzte Ziffer 0, 2 oder 4 ist. Wie viele dieser Zahlen sind gerade?"
     },
-    "w": "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 1, 3 oder 5, das sind 3 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere Stelle 3 Ziffern. Das sind 3 · 4 · 3 = 36 Zahlen.",
+    "w": "Gerade Zahlen enden auf 0, 2 oder 4. Zähle die Fälle getrennt, weil die 0 vorn nicht stehen darf. Endet die Zahl auf 0: Vorn gibt es 4 Ziffern (1 bis 4), in der Mitte 3. Das sind 4 · 3 = 12 Zahlen. Endet sie auf 2: Vorn bleiben 3 Ziffern (1, 3, 4), in der Mitte 3 Ziffern (die 0 ist erlaubt). Das sind 3 · 3 = 9 Zahlen. Endet sie auf 4: ebenfalls 9 Zahlen. Zusammen 12 + 9 + 9 = 30.",
     "o": {
-     "wert": 36
+     "wert": 30
     }
    },
    "ersetzt_test": true,
    "regel": "id.daten.stufen",
-   "loesung_rechnung": "3 · 4 · 3",
+   "loesung_rechnung": "4 · 3 + 2 · 3 · 3",
    "fehlbilder": [
+    {
+     "antwort": 36,
+     "rechnung": "3 · 4 · 3",
+     "beschreibung": "nur die letzte Ziffer beachtet und vorn auch die 0 zugelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 48,
+     "rechnung": "4 · 4 · 3",
+     "beschreibung": "die Bedingung „gerade“ nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
     {
      "antwort": 60,
      "rechnung": "5 · 4 · 3",
-     "beschreibung": "von vorn gezählt und für die letzte Stelle 3 Ziffern angesetzt, obwohl eine davon schon vorn oder in der Mitte stehen kann",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 75,
-     "rechnung": "5 · 5 · 3",
-     "beschreibung": "doppelte Ziffern zugelassen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 125,
-     "rechnung": "5 · 5 · 5",
-     "beschreibung": "die Bedingung nicht beachtet und doppelte Ziffern zugelassen",
+     "beschreibung": "beide Bedingungen nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "bedingung|Bedingung an der letzten Stelle zuerst, dann der Rest ohne Wiederholung"
+   "idee": "bedingung|zwei Bedingungen: gerade Zahl und keine 0 vorn"
   },
   {
    "kennung": "VT5-022",
@@ -1380,14 +1380,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige gerade Zahlen mit lauter verschiedenen Ziffern gebildet. Mara fängt bei der ersten Stelle an und rechnet 5 · 4 · 2 = 40. Ben fängt bei der letzten Stelle an und rechnet 2 · 4 · 3 = 24. Wer rechnet richtig?"
+     "text": "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen mit lauter verschiedenen Ziffern gebildet. Gerade Zahlen enden auf 2 oder 4. Mara rechnet für die geraden Zahlen: 5 · 4 · 2 = 40. Was stimmt?"
     },
     "w": "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 2 oder 4, das sind 2 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere 3. Das sind 2 · 4 · 3 = 24 Zahlen. Maras Rechnung zählt Zahlen mit, bei denen vorn schon die gerade Ziffer steht, die hinten gebraucht wird.",
     "a": [
-     "Mara, denn für die letzte Stelle bleiben immer 2 gerade Ziffern übrig, egal was vorn steht.",
-     "Ben, denn die letzte Ziffer ist 2 oder 4; danach bleiben vorn 4 und in der Mitte 3 Ziffern.",
-     "Beide, denn es ist egal, bei welcher Stelle man anfängt.",
-     "Keiner, denn es sind 5 · 4 · 3 = 60 Zahlen, die Bedingung ändert nichts."
+     "Das stimmt, denn vorn gibt es 5 Ziffern, in der Mitte 4 und hinten 2 gerade Ziffern.",
+     "Das stimmt nicht, denn man fängt bei der letzten Stelle an: 2 · 4 · 3 = 24 Zahlen.",
+     "Das stimmt nicht, denn es sind 5 · 4 · 3 : 2 = 30 Zahlen, weil die Hälfte gerade ist.",
+     "Das stimmt nicht, denn die Bedingung ändert nichts: Es sind 5 · 4 · 3 = 60 Zahlen."
     ],
     "o": {
      "index": 1
@@ -1397,21 +1397,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Mara, denn für die letzte Stelle bleiben immer 2 gerade Ziffern übrig, egal was vorn steht.",
+     "antwort": "Das stimmt, denn vorn gibt es 5 Ziffern, in der Mitte 4 und hinten 2 gerade Ziffern.",
      "beschreibung": "übersehen, dass eine gerade Ziffer vorn oder in der Mitte schon verbraucht sein kann",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Beide, denn es ist egal, bei welcher Stelle man anfängt.",
-     "beschreibung": "geglaubt, die Reihenfolge der Schritte ändere das Ergebnis nicht, obwohl 40 und 24 verschieden sind",
+     "antwort": "Das stimmt nicht, denn es sind 5 · 4 · 3 : 2 = 30 Zahlen, weil die Hälfte gerade ist.",
+     "beschreibung": "geglaubt, die Hälfte der Zahlen sei gerade; von den Ziffern 1 bis 5 sind aber nur 2 gerade",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Keiner, denn es sind 5 · 4 · 3 = 60 Zahlen, die Bedingung ändert nichts.",
+     "antwort": "Das stimmt nicht, denn die Bedingung ändert nichts: Es sind 5 · 4 · 3 = 60 Zahlen.",
      "beschreibung": "die Bedingung „gerade“ nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1489,11 +1489,11 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Fahrradcode hat 3 Ziffern aus 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes haben eine gerade erste Ziffer (hier dürfen Ziffern doppelt vorkommen)?",
-     "schablone": "Lauter verschiedene Ziffern: □ Codes, gerade erste Ziffer: □ Codes",
+     "text": "Ein Fahrradschloss hat 3 Stellen, jede mit einer Ziffer von 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes beginnen mit 2, 4 oder 6 (hier dürfen Ziffern doppelt vorkommen)?",
+     "schablone": "Lauter verschiedene Ziffern: □ Codes, Beginn mit 2, 4 oder 6: □ Codes",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Gerade erste Ziffer: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.",
+    "w": "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Beginn mit 2, 4 oder 6: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.",
     "o": {
      "werte": [
       120,
@@ -1527,7 +1527,7 @@
      "luecke": 2,
      "antwort": 216,
      "rechnung": "6 · 6 · 6",
-     "beschreibung": "die Bedingung „gerade“ nicht beachtet",
+     "beschreibung": "die Bedingung „Beginn mit 2, 4 oder 6“ nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1740,7 +1740,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B schenkt jedes Kind jedem anderen ein Bild. Welche Aussage stimmt?"
+     "text": "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B malt jedes Kind für jedes andere Kind ein eigenes Bild und schenkt es ihm. Welche Aussage stimmt?"
     },
     "w": "Händeschütteln: A–B und B–A ist derselbe Handschlag. Es sind 4 · 3 : 2 = 6 Handschläge. Bilderschenken: Wenn A dem B ein Bild gibt, ist das etwas anderes, als wenn B dem A eins gibt. Es sind 4 · 3 = 12 Bilder.",
     "a": [

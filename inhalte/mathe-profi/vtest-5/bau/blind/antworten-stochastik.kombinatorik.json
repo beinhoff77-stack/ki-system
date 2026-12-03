@@ -1,0 +1,368 @@
+{
+ "VT5-001": {
+  "antwort": 16,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Outfit steht in den Lernkarten; Verschenken eines Teils: Hose weg 3·5=15, T-Shirt weg 4·4=16, also 16."
+ },
+ "VT5-002": {
+  "antwort": [
+   3,
+   9
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Zeile 3 fehlt die 33, deshalb ist Zeile 3 der erste Fehler; die Zählung 9 ist richtig.",
+  "lesen": "einmal",
+  "unsicher": "leicht: Zahlen mit zwei Ziffern aus 1, 2, 3 mit Wiederholung sind 9 (3·3); ich habe nur Zeilen geprüft."
+ },
+ "VT5-003": {
+  "antwort": [
+   3,
+   4
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Die Lernkarten zeigen Malnehmen, aber nicht das Rückwärtsrechnen aus 12 und 7; ich habe probiert (2·5=10, 3·4=12)."
+ },
+ "VT5-004": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: B hat Br doppelt, C fehlt Bg-Sg-Teil, D fehlt Sw."
+ },
+ "VT5-005": {
+  "antwort": [
+   6,
+   5
+  ],
+  "unbekannte_woerter": [
+   "Würfel",
+   "Summe"
+  ],
+  "zweite_lesart": "Summe 8 nur als Paare zählen, nicht die Reihenfolge der Farben vertauschen; sonst wäre die Zahl anders.",
+  "lesen": "einmal",
+  "unsicher": "schwer: Würfel und Summe stehen nicht in den Lernkarten; ich habe die Paare einzeln aufgezählt: (2,6),(3,5),(4,4),(5,3),(6,2)."
+ },
+ "VT5-006": {
+  "antwort": "B",
+  "unbekannte_woerter": [
+   "Zahlenschloss",
+   "Rädchen"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zahlenschloss kommt nur in der späteren Karte vor; die Rechnung 10·10·10·10 bzw. 6·6·6·6 folgt dem Zählprinzip."
+ },
+ "VT5-007": {
+  "antwort": [
+   3,
+   24
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zeile 3 addiert statt zu malnehmen; richtig 8·3=24."
+ },
+ "VT5-008": {
+  "antwort": 4,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Rückwärtsrechnen 2·x·3=24, also x=4; Lernkarte kennt nur Vorwärtsrechnen."
+ },
+ "VT5-009": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Mit 'die meisten' könnte man auch die Gruppe mit den meisten Gerichten meinen (B); bei Rechnung wären das Vorspeisen 32, Hauptspeisen 30, Nachspeisen 36.",
+  "lesen": "einmal",
+  "unsicher": "mittel: Ich musste alle drei Fälle rechnen, weil die Lernkarten nur ein Beispiel zeigen."
+ },
+ "VT5-010": {
+  "antwort": [
+   24,
+   16
+  ],
+  "unbekannte_woerter": [
+   "gesperrt"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Alle Wege 3·2·4=24; mit Sperre 2·2·4=16."
+ },
+ "VT5-011": {
+  "antwort": 30,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: 20 = 5·4 zeigt fünf Kinder; mit sechs Kindern 6·5=30."
+ },
+ "VT5-012": {
+  "antwort": [
+   3,
+   120
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Zeile 3 müsste 4 Kinder sein; richtig 6·5·4=120."
+ },
+ "VT5-013": {
+  "antwort": "B",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "C wäre nur richtig, wenn man beide Rechnungen als gleich ansieht; sie sind verschieden.",
+  "lesen": "einmal",
+  "unsicher": "leicht: Reihenfolge-Karte deckt das ab."
+ },
+ "VT5-014": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: 5·4·3·2·1=120; A ist falsch, weil nicht nur die ersten drei Plätze zählen."
+ },
+ "VT5-015": {
+  "antwort": [
+   42,
+   210
+  ],
+  "unbekannte_woerter": [
+   "Kassenwart"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Kassenwart ist ein Amt, das in den Lernkarten nicht vorkommt; rechnerisch 7·6=42 und 42·5=210."
+ },
+ "VT5-016": {
+  "antwort": [
+   4,
+   6
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "schwer: Die Karte zeigt nur drei Würfe; bei vier Würfen habe ich die Pfade selbst aufgeschrieben: KZZZ, ZKZZ, ZZKZ, ZZZK (einmal K); sechs Pfade mit zweimal K."
+ },
+ "VT5-017": {
+  "antwort": [
+   2,
+   6
+  ],
+  "unbekannte_woerter": [
+   "Zurücklegen"
+  ],
+  "zweite_lesart": "Mit Zurücklegen wären es 9; die Aufgabe meint ohne Zurücklegen (Karte bleibt draußen).",
+  "lesen": "zweimal",
+  "unsicher": "mittel: Der Satz über die herausgelegte Karte war verschachtelt; zweite Stufe hat nur 2 Äste, richtig 3·2=6."
+ },
+ "VT5-018": {
+  "antwort": [
+   4,
+   2
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Pfade mit Z am Ende: 4; K am Anfang und Ende: KKK und KZK, also 2."
+ },
+ "VT5-019": {
+  "antwort": "C",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "B (14 durch 2 gleich 7) wäre nur richtig, wenn jeder Ast doppelt zählt; das tut er nicht.",
+  "lesen": "einmal",
+  "unsicher": "mittel: Die Karte sagt, dass nur ganze Pfade zählen; 2·2·2=8 Pfade."
+ },
+ "VT5-020": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "Rad"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Ein Glücksrad mit 3 Feldern kommt nicht in den Lernkarten vor; nur die Stufenzahlen 2, 3, 2 passen zu A."
+ },
+ "VT5-021": {
+  "antwort": 36,
+  "unbekannte_woerter": [
+   "ungerade"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Die Bedingung (letzte Ziffer) zuerst: 3·4·3=36."
+ },
+ "VT5-022": {
+  "antwort": [
+   2,
+   9000
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Der Tausender darf nicht 0 sein (Aufgabe: 1 000 bis 9 999); Zeile 2 ist falsch, 9·10·10·10=9000."
+ },
+ "VT5-023": {
+  "antwort": "B",
+  "unbekannte_woerter": [
+   "gerade"
+  ],
+  "zweite_lesart": "Mara fängt vorne an, ihr Ergebnis 40 ist bei gleicher Bedingung nicht möglich.",
+  "lesen": "zweimal",
+  "unsicher": "schwer: 'gerade Zahl' steht in den Lernkarten nicht; ich habe angenommen, dass die letzte Ziffer 2 oder 4 sein muss, und die Stellen von hinten gerechnet 2·4·3=24."
+ },
+ "VT5-024": {
+  "antwort": 100,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: 1000 minus 900 = 100."
+ },
+ "VT5-025": {
+  "antwort": [
+   120,
+   108
+  ],
+  "unbekannte_woerter": [
+   "Fahrradcode",
+   "gerade"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "zweimal",
+  "unsicher": "schwer: 'gerade' steht nicht in den Lernkarten; erste Ziffer 2, 4 oder 6 mit doppelten Ziffern: 3·6·6=108."
+ },
+ "VT5-026": {
+  "antwort": 7,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Durch Ausprobieren: 7 Teams ergeben 7·6/2=21 Spiele."
+ },
+ "VT5-027": {
+  "antwort": [
+   4,
+   15
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zeile 4 teilt durch 3, richtig durch 2: 30 : 2 = 15."
+ },
+ "VT5-028": {
+  "antwort": [
+   6,
+   12
+  ],
+  "unbekannte_woerter": [
+   "Tafel"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Fall 1 ohne Reihenfolge 6, Fall 2 mit Reihenfolge 4·3=12."
+ },
+ "VT5-029": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Bei gegenseitigen Geschenken könnte man Bilder als Paare zählen (6); das wäre hier eine andere Antwort.",
+  "lesen": "einmal",
+  "unsicher": "mittel: Handschläge 6, Bilder 12, weil man ein Bild nur einmal verschenkt."
+ },
+ "VT5-030": {
+  "antwort": 9,
+  "unbekannte_woerter": [
+   "Anstoß"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: 6 Gäste: 15 Anstöße, 4 Gäste: 6; 15 minus 6 = 9."
+ },
+ "VT5-031": {
+  "antwort": "C",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: A 5·4=20, B 9 Zahlen, D 120; nur C stimmt."
+ },
+ "VT5-032": {
+  "antwort": [
+   2,
+   24
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Zeile 2 ist die erste falsche Zeile, richtig 4·3·2=24."
+ },
+ "VT5-033": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Paare aus 3 Kindern: 3; Plätze 1 und 2: 3·2=6."
+ },
+ "VT5-034": {
+  "antwort": [
+   12,
+   16
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: ohne Wiederholung 4·3=12, mit Wiederholung 4·4=16."
+ },
+ "VT5-035": {
+  "antwort": "C",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: 4·3·2 ist Plätze 1, 2, 3 aus 4 Kindern."
+ }
+}

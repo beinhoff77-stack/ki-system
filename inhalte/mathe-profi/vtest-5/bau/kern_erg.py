@@ -23,6 +23,27 @@ def _tf(thema, lz):
     return ts.pop()
 
 
+def _fest():
+    """Plätze der richtigen Option aus der ersten Blindlesung (bau/plaetze-blindlauf-1.json): bleiben bei Überarbeitungen unverändert,
+    damit die Antworten der Blindleser zu unveränderten Aufgaben weiter gelten."""
+    p = HIER / "plaetze-blindlauf-1.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _setze(e, ziel):
+    a = e["aufgabe"]
+    idx = a["o"]["index"]
+    opts = a["a"]
+    rest = [i for i in range(len(opts)) if i != idx]
+    reihe = rest[:ziel] + [idx] + rest[ziel:]
+    neu = {alt: pos for pos, alt in enumerate(reihe)}
+    a["a"] = [opts[i] for i in reihe]
+    a["o"] = {"index": ziel}
+    for f in e["fehlbilder"]:
+        f["index"] = neu[f["index"]]
+    e["fehlbilder"].sort(key=lambda f: f["index"])
+
+
 def zusammen(baus, kuerzel="VT5", start=1):
     """Je Thema fortlaufende Kennungen (Start = nächste freie Nummer) und Platzfolge je Thema. baus: Liste von (Bau, Startnummer)."""
     out = {}
@@ -40,6 +61,10 @@ def zusammen(baus, kuerzel="VT5", start=1):
             e["kennung"] = f"{kuerzel}-{n:03d}"
         name = getattr(b, "datei", None) or b.thema          # Ausgabedatei (bei mehreren Bauten derselben Einheit abweichend)
         seed = int(hashlib.sha256(name.encode()).hexdigest()[:6], 16)
-        kern.plaetze({name: feste}, seed=seed)
+        fest = _fest()
+        for e in feste:
+            if e["aufgabe"]["y"] == "auswahl" and e["kennung"] in fest: _setze(e, fest[e["kennung"]])
+        neu = [e for e in feste if e["aufgabe"]["y"] == "auswahl" and e["kennung"] not in fest]
+        if neu: kern.plaetze({name: neu}, seed=seed)
         out[name] = feste
     return out

@@ -13,12 +13,12 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- systematisch ----------------
 B.zahl("systematisch", "test", 3, "parameter", None,
-       "Mira hat 4 Hosen und 5 T-Shirts. Sie verschenkt entweder eine Hose oder ein T-Shirt. Sie will möglichst viele Outfits behalten (ein Outfit ist eine Hose mit einem T-Shirt). Wie viele Outfits behält sie dann?",
-       16, "4 · (5 − 1)",
-       [(19, "4 · 5 − 1", "nur ein Outfit abgezogen, obwohl mit dem T-Shirt gleich 4 Outfits wegfallen"),
-        (15, "(4 − 1) · 5", "die Hose verschenkt: dann fallen 5 Outfits weg, das ist die schlechtere Wahl"),
-        (12, "(4 − 1) · (5 − 1)", "eine Hose und ein T-Shirt verschenkt")],
-       "Vorher gibt es 4 · 5 = 20 Outfits. Eine Hose gehört zu 5 Outfits, ein T-Shirt zu 4 Outfits. Verschenkt Mira ein T-Shirt, bleiben 4 · 4 = 16 Outfits. Verschenkt sie eine Hose, bleiben 3 · 5 = 15 Outfits. Das T-Shirt zu verschenken ist die bessere Wahl.")["idee"] = "was_waere_wenn|ein Teil abgeben: Hose oder T-Shirt, wo geht weniger verloren"
+       "Mira hat 3 Hosen und 4 T-Shirts. Ein Outfit ist eine Hose mit einem T-Shirt. Mira verschenkt genau zwei Teile: zwei Hosen, zwei T-Shirts oder eine Hose und ein T-Shirt. Sie kann frei wählen. Um wie viele Outfits unterscheidet sich das größtmögliche Ergebnis vom kleinstmöglichen Ergebnis der übrig bleibenden Outfits?",
+       2, "(3 − 1) · (4 − 1) − (3 − 2) · 4",
+       [(6, "(3 − 1) · (4 − 1)", "nur den besten Fall genannt, nicht den Unterschied"),
+        (4, "(3 − 2) · 4", "nur den schlechtesten Fall genannt, nicht den Unterschied"),
+        (8, "12 − 4", "den schlechtesten Fall mit den 12 Outfits vor dem Verschenken verglichen")],
+       "Vorher gibt es 3 · 4 = 12 Outfits. Zwei Hosen weg: 1 · 4 = 4 Outfits. Zwei T-Shirts weg: 3 · 2 = 6 Outfits. Eine Hose und ein T-Shirt weg: 2 · 3 = 6 Outfits. Das größte Ergebnis ist 6, das kleinste 4. Der Unterschied ist 6 − 4 = 2.")["idee"] = "was_waere_wenn|zwei Teile abgeben: größter und kleinster Rest im Vergleich"
 B.luecken("systematisch", "korrektur", 2, "fehler", "fehler_detektiv",
           "Zahlen aus den Ziffern 1, 2, 3 haben zwei Stellen. Eine Ziffer darf doppelt vorkommen, zum Beispiel 22. Ein Kind schreibt alle Zahlen auf.\n" +
           "Zeile 1: Mit 1 vorn: 11, 12, 13.\nZeile 2: Mit 2 vorn: 21, 22, 23.\nZeile 3: Mit 3 vorn: 31, 32.\nZeile 4: Das sind 8 Zahlen.\n" + ZF + "wie viele Zahlen sind es richtig?",
@@ -47,7 +47,7 @@ B.auswahl("systematisch", "sicherung", 2, "begruenden", None,
            3: "bei den schwarzen Hosen ein T-Shirt vergessen: Sw fehlt"},
           "Halte erst die blaue Hose fest: Br, Bw, Bg. Dann die schwarze: Sr, Sw, Sg. Das sind 3 + 3 = 6 Outfits, jedes genau einmal. Die anderen Listen haben ein Outfit doppelt oder lassen eines aus.")["idee"] = "pruefen|Liste auf Vollständigkeit und Doppelte prüfen"
 B.luecken("systematisch", "sicherung", 3, "transfer", "anwenden",
-          "Ein roter und ein blauer Würfel werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
+          "Ein roter und ein blauer Würfel (jeder zeigt 1 bis 6) werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Die Summe zählt beide Zahlen zusammen, hier 2 + 5 = 7. Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
           "Rot 6: □ Paare, Summe 8: □ Paare", [6, 5], ["6", "6 − 1"],
           [(1, 1, "1", "nur das Paar (rot 6 | blau 6) gezählt"),
            (1, 36, "6 · 6", "alle Paare mit beiden Würfeln gezählt"),
@@ -57,7 +57,7 @@ B.luecken("systematisch", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- zaehlprinzip ----------------
 B.auswahl("zaehlprinzip", "test", 3, "begruenden", None,
-          "Ein altes Zahlenschloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?",
+          "Bei einem Zahlenschloss stellt man auf jedem Rädchen eine Ziffer ein. Der Code ist die Reihe dieser Ziffern. Ein altes Schloss hat 3 Rädchen mit den Ziffern 0 bis 9. Ein neues Schloss hat 4 Rädchen, aber nur mit den Ziffern 0 bis 5. Welches Schloss hat mehr mögliche Codes?",
           ["Das neue, denn 6 · 6 · 6 · 6 = 1 296 ist mehr als 10 · 10 · 10 = 1 000.",
            "Das alte, denn 10 · 3 = 30 ist mehr als 6 · 4 = 24.",
            "Das alte, denn bei ihm hat jedes Rädchen mehr Ziffern.",
@@ -83,7 +83,7 @@ B.zahl("zaehlprinzip", "korrektur", 2, "rueckwaerts", "umkehren",
         (19, "24 − 2 − 3", "die Anzahlen abgezogen statt durch ihr Produkt zu teilen")],
        "Die Anzahlen der drei Schritte ergeben malgenommen 24: 2 · □ · 3 = 24. Es ist 2 · 3 = 6. Aus 6 · □ = 24 folgt □ = 24 : 6 = 4. Probe: 2 · 4 · 3 = 24.")["idee"] = "umkehr|fehlende Anzahl aus dem Gesamtergebnis"
 B.auswahl("zaehlprinzip", "sicherung", 2, "parameter", None,
-          "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Von genau einer dieser drei Gruppen kommt ein Gericht dazu. Bei welcher Gruppe gibt es danach die meisten Menüs?",
+          "In einem Restaurant gibt es 3 Vorspeisen, 4 Hauptspeisen und 2 Nachspeisen, also 24 Menüs. Zu genau einer dieser drei Gruppen kommt ein neues Gericht dazu. Zu welcher Gruppe soll es kommen, damit es danach insgesamt die meisten Menüs gibt?",
           ["Bei den Nachspeisen, denn dann sind es 3 · 4 · 3 = 36 Menüs.",
            "Bei den Hauptspeisen, denn die haben schon die meisten Gerichte.",
            "Bei den Vorspeisen, denn sie kommen zuerst auf dem Tisch.",
@@ -140,7 +140,7 @@ B.auswahl("reihenfolgen", "sicherung", 2, "begruenden", None,
            3: "die Anzahlen addiert statt malgenommen"},
           "Platz 1: 5 Kinder zur Wahl, Platz 2: 4, Platz 3: 3, Platz 4: 2, Platz 5: 1. Es sind 5 · 4 · 3 · 2 · 1 = 120 Möglichkeiten. Mias Rechnung hört nach drei Plätzen auf; zwei Kinder haben dann noch keinen Platz.")["idee"] = "pruefen|eine Rechnung hört zu früh auf"
 B.luecken("reihenfolgen", "sicherung", 2, "transfer", "anwenden",
-          "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart gewählt wird, wieder ein anderes Kind?",
+          "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart (er verwaltet die Klassenkasse) gewählt wird, wieder ein anderes Kind?",
           "Sprecher und Stellvertreter: □, mit Kassenwart: □", [42, 210], ["7 · 6", "7 · 6 · 5"],
           [(1, 49, "7 · 7", "für beide Ämter alle 7 Kinder gerechnet"),
            (1, 13, "7 + 6", "die Anzahlen addiert"),
@@ -150,7 +150,7 @@ B.luecken("reihenfolgen", "sicherung", 2, "transfer", "anwenden",
 
 # ---------------- baumdiagramm ----------------
 B.luecken("baumdiagramm", "test", 3, "transfer", None,
-          "Eine Münze wird 4-mal geworfen. Jeder Pfad im Baumdiagramm ist eine Folge aus K (Kopf) und Z (Zahl). Wie viele Pfade haben genau einmal K, und wie viele haben genau zweimal K?",
+          "Eine Münze wird 4-mal geworfen. Das Baumdiagramm hat dafür 4 Stufen. Jeder Pfad ist eine Folge aus K (Kopf) und Z (Zahl). Wie viele Pfade haben genau einmal K, und wie viele haben genau zweimal K?",
           "Genau einmal K: □ Pfade, genau zweimal K: □ Pfade", [4, 6], ["4", "4 · 3 : 2"],
           [(1, 1, "1", "nur den Pfad KZZZ gezählt"),
            (1, 2, "2 · 1", "nur K am Anfang und am Ende gezählt"),
@@ -158,8 +158,8 @@ B.luecken("baumdiagramm", "test", 3, "transfer", None,
            (2, 12, "4 · 3", "jedes Paar von Plätzen doppelt gezählt: erst K–K und dann dasselbe Paar andersherum")],
           "Genau einmal K: Das K steht an Stelle 1, 2, 3 oder 4. Die Pfade sind KZZZ, ZKZZ, ZZKZ, ZZZK: 4 Pfade. Genau zweimal K: KKZZ, KZKZ, KZZK, ZKKZ, ZKZK, ZZKK: 6 Pfade. Gehe beim Aufschreiben systematisch vor, dann fehlt kein Pfad.")["idee"] = "modell|Pfade mit genau k Mal K zählen"
 B.luecken("baumdiagramm", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst nacheinander zwei Karten. Die erste Karte bleibt draußen. Ein Kind zeichnet das Baumdiagramm.\n" +
-          "Zeile 1: Erste Stufe: 3 Äste.\nZeile 2: Zweite Stufe: an jedem Ast wieder 3 Äste.\nZeile 3: Pfade: 3 · 3 = 9.\nZeile 4: Es gibt 9 mögliche Ziehungen.\n" + ZF + "wie viele Ziehungen sind es richtig?",
+          "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst zwei Karten nacheinander. Die erste Karte legst du nicht zurück, sie bleibt draußen. Ein Kind zählt die Ziehungen.\n" +
+          "Zeile 1: Für die erste Karte gibt es 3 Möglichkeiten.\nZeile 2: Für die zweite Karte gibt es wieder 3 Möglichkeiten.\nZeile 3: 3 · 3 = 9.\nZeile 4: Es gibt 9 Ziehungen.\n" + ZF + "wie viele Ziehungen sind es richtig?",
           "Fehler in Zeile □, richtig: □ Ziehungen", [2, 6], ["2", "3 · 2"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort zum ersten Mal gerechnet wird; die Äste der zweiten Stufe stimmen aber schon in Zeile 2 nicht"),
            (1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Anzahl steht"),
@@ -187,24 +187,24 @@ B.auswahl("baumdiagramm", "sicherung", 2, "begruenden", None,
           "Eine Möglichkeit ist ein ganzer Weg vom Start bis zum Ende, also ein Pfad. Jeder Pfad endet an einem Ast der letzten Stufe. Dort gibt es 2 · 2 · 2 = 8 Äste, also 8 Pfade.")["idee"] = "begruenden|warum alle Äste zählen falsch ist"
 B.auswahl("baumdiagramm", "sicherung", 2, "darstellung", "bruecke",
           "Ein Baumdiagramm hat 3 Stufen. Auf der ersten Stufe gibt es 2 Äste, auf der zweiten 3 Äste und auf der dritten wieder 2 Äste. Welche Geschichte passt dazu?",
-          ["Münze werfen, Rad mit 3 Feldern drehen, noch einmal Münze werfen.",
+          ["Münze werfen, eine Kugel aus 3 Kugeln ziehen, noch einmal Münze werfen.",
            "Dreimal hintereinander eine Münze werfen und die Ergebnisse notieren.",
-           "Zweimal ein Rad mit 3 Feldern drehen, danach eine Münze werfen.",
-           "Eine Münze werfen, danach zweimal ein Rad mit 3 Feldern drehen."],
+           "Zweimal eine Kugel aus 3 Kugeln ziehen, danach eine Münze werfen.",
+           "Eine Münze werfen, danach zweimal eine Kugel aus 3 Kugeln ziehen."],
           0,
           {1: "bei jeder Stufe 2 Äste angenommen: alle drei Würfe mit der Münze",
            2: "die Reihenfolge der Stufen vertauscht: Das wären 3, 3 und 2 Äste",
            3: "die Stufen falsch zugeordnet: Das wären 2, 3 und 3 Äste"},
-          "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: ein Rad mit 3 Feldern. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.")["idee"] = "bruecke|Baum und Geschichte einander zuordnen"
+          "Die erste Stufe hat 2 Äste: eine Münze. Die zweite Stufe hat 3 Äste: eine Kugel aus 3 Kugeln. Die dritte Stufe hat wieder 2 Äste: wieder eine Münze. Das gibt 2 · 3 · 2 = 12 Pfade.")["idee"] = "bruecke|Baum und Geschichte einander zuordnen"
 
 # ---------------- bedingungen ----------------
 B.zahl("bedingungen", "test", 3, "transfer", None,
-       "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen. Wie viele dieser Zahlen sind ungerade? Eine Zahl ist ungerade, wenn ihre letzte Ziffer 1, 3 oder 5 ist.",
-       36, "3 · 4 · 3",
-       [(60, "5 · 4 · 3", "von vorn gezählt und für die letzte Stelle 3 Ziffern angesetzt, obwohl eine davon schon vorn oder in der Mitte stehen kann"),
-        (75, "5 · 5 · 3", "doppelte Ziffern zugelassen"),
-        (125, "5 · 5 · 5", "die Bedingung nicht beachtet und doppelte Ziffern zugelassen")],
-       "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 1, 3 oder 5, das sind 3 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere Stelle 3 Ziffern. Das sind 3 · 4 · 3 = 36 Zahlen.")["idee"] = "bedingung|Bedingung an der letzten Stelle zuerst, dann der Rest ohne Wiederholung"
+       "Aus den Ziffern 0, 1, 2, 3, 4 werden dreistellige Zahlen gebildet. Jede Ziffer darf höchstens einmal vorkommen, und vorn darf keine 0 stehen. Eine Zahl ist gerade, wenn ihre letzte Ziffer 0, 2 oder 4 ist. Wie viele dieser Zahlen sind gerade?",
+       30, "4 · 3 + 2 · 3 · 3",
+       [(36, "3 · 4 · 3", "nur die letzte Ziffer beachtet und vorn auch die 0 zugelassen"),
+        (48, "4 · 4 · 3", "die Bedingung „gerade“ nicht beachtet"),
+        (60, "5 · 4 · 3", "beide Bedingungen nicht beachtet")],
+       "Gerade Zahlen enden auf 0, 2 oder 4. Zähle die Fälle getrennt, weil die 0 vorn nicht stehen darf. Endet die Zahl auf 0: Vorn gibt es 4 Ziffern (1 bis 4), in der Mitte 3. Das sind 4 · 3 = 12 Zahlen. Endet sie auf 2: Vorn bleiben 3 Ziffern (1, 3, 4), in der Mitte 3 Ziffern (die 0 ist erlaubt). Das sind 3 · 3 = 9 Zahlen. Endet sie auf 4: ebenfalls 9 Zahlen. Zusammen 12 + 9 + 9 = 30.")["idee"] = "bedingung|zwei Bedingungen: gerade Zahl und keine 0 vorn"
 B.luecken("bedingungen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine vierstellige Zahl ist eine Zahl von 1 000 bis 9 999. Ein Kind zählt, wie viele es gibt.\n" +
           "Zeile 1: Die Zahl hat vier Stellen: Tausender, Hunderter, Zehner, Einer.\nZeile 2: Der Tausender darf jede Ziffer von 0 bis 9 haben: 10 Möglichkeiten.\nZeile 3: Hunderter, Zehner und Einer haben je 10 Möglichkeiten.\nZeile 4: 10 · 10 · 10 · 10 = 10 000 vierstellige Zahlen.\n" + ZF + "wie viele vierstellige Zahlen gibt es richtig?",
@@ -214,14 +214,14 @@ B.luecken("bedingungen", "korrektur", 2, "fehler", "fehler_detektiv",
            (2, 9999, "10 000 − 1", "nur die Zahl 0000 abgezogen")],
           "Zeile 2 ist falsch: Der Tausender darf nicht 0 sein, sonst wäre die Zahl nicht vierstellig. Es bleiben 9 Möglichkeiten (1 bis 9). Dann gilt 9 · 10 · 10 · 10 = 9 000 vierstellige Zahlen.")["idee"] = "fehler|Fehler-Detektiv: die Bedingung an der ersten Stelle fehlt"
 B.auswahl("bedingungen", "korrektur", 2, "begruenden", "verfahren_waehlen",
-          "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige gerade Zahlen mit lauter verschiedenen Ziffern gebildet. Mara fängt bei der ersten Stelle an und rechnet 5 · 4 · 2 = 40. Ben fängt bei der letzten Stelle an und rechnet 2 · 4 · 3 = 24. Wer rechnet richtig?",
-          ["Ben, denn die letzte Ziffer ist 2 oder 4; danach bleiben vorn 4 und in der Mitte 3 Ziffern.",
-           "Mara, denn für die letzte Stelle bleiben immer 2 gerade Ziffern übrig, egal was vorn steht.",
-           "Beide, denn es ist egal, bei welcher Stelle man anfängt.",
-           "Keiner, denn es sind 5 · 4 · 3 = 60 Zahlen, die Bedingung ändert nichts."],
+          "Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen mit lauter verschiedenen Ziffern gebildet. Gerade Zahlen enden auf 2 oder 4. Mara rechnet für die geraden Zahlen: 5 · 4 · 2 = 40. Was stimmt?",
+          ["Das stimmt nicht, denn man fängt bei der letzten Stelle an: 2 · 4 · 3 = 24 Zahlen.",
+           "Das stimmt, denn vorn gibt es 5 Ziffern, in der Mitte 4 und hinten 2 gerade Ziffern.",
+           "Das stimmt nicht, denn es sind 5 · 4 · 3 : 2 = 30 Zahlen, weil die Hälfte gerade ist.",
+           "Das stimmt nicht, denn die Bedingung ändert nichts: Es sind 5 · 4 · 3 = 60 Zahlen."],
           0,
           {1: "übersehen, dass eine gerade Ziffer vorn oder in der Mitte schon verbraucht sein kann",
-           2: "geglaubt, die Reihenfolge der Schritte ändere das Ergebnis nicht, obwohl 40 und 24 verschieden sind",
+           2: "geglaubt, die Hälfte der Zahlen sei gerade; von den Ziffern 1 bis 5 sind aber nur 2 gerade",
            3: "die Bedingung „gerade“ nicht beachtet"},
           "Fang bei der Stelle mit der Bedingung an: Die letzte Ziffer ist 2 oder 4, das sind 2 Möglichkeiten. Für die erste Stelle bleiben 4 Ziffern, für die mittlere 3. Das sind 2 · 4 · 3 = 24 Zahlen. Maras Rechnung zählt Zahlen mit, bei denen vorn schon die gerade Ziffer steht, die hinten gebraucht wird.")["idee"] = "verfahren|bei welcher Stelle man anfängt"
 B.zahl("bedingungen", "sicherung", 2, "parameter", None,
@@ -232,13 +232,13 @@ B.zahl("bedingungen", "sicherung", 2, "parameter", None,
         (1, "1", "nur den Code 000 gezählt")],
        "Altes Schloss: 10 · 10 · 10 = 1 000 Codes. Neues Schloss: 9 · 10 · 10 = 900 Codes. Der Unterschied ist 1 000 − 900 = 100 Codes. Das sind die Codes mit 0 vorn: 000 bis 099.")["idee"] = "was_waere_wenn|eine Bedingung am ersten Rädchen"
 B.luecken("bedingungen", "sicherung", 3, "transfer", "anwenden",
-          "Ein Fahrradcode hat 3 Ziffern aus 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes haben eine gerade erste Ziffer (hier dürfen Ziffern doppelt vorkommen)?",
-          "Lauter verschiedene Ziffern: □ Codes, gerade erste Ziffer: □ Codes", [120, 108], ["6 · 5 · 4", "3 · 6 · 6"],
+          "Ein Fahrradschloss hat 3 Stellen, jede mit einer Ziffer von 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes beginnen mit 2, 4 oder 6 (hier dürfen Ziffern doppelt vorkommen)?",
+          "Lauter verschiedene Ziffern: □ Codes, Beginn mit 2, 4 oder 6: □ Codes", [120, 108], ["6 · 5 · 4", "3 · 6 · 6"],
           [(1, 216, "6 · 6 · 6", "doppelte Ziffern zugelassen"),
            (1, 180, "6 · 5 · 6", "nur die ersten beiden Ziffern verschieden gerechnet"),
-           (2, 216, "6 · 6 · 6", "die Bedingung „gerade“ nicht beachtet"),
+           (2, 216, "6 · 6 · 6", "die Bedingung „Beginn mit 2, 4 oder 6“ nicht beachtet"),
            (2, 18, "3 · 6", "die dritte Ziffer vergessen")],
-          "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Gerade erste Ziffer: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.")["idee"] = "transfer|zwei Bedingungen für denselben Code"
+          "Lauter verschiedene Ziffern: 6 Ziffern für die erste Stelle, 5 für die zweite, 4 für die dritte: 6 · 5 · 4 = 120. Beginn mit 2, 4 oder 6: Die erste Stelle hat nur 2, 4 oder 6, das sind 3 Möglichkeiten. Die anderen beiden Stellen haben je 6: 3 · 6 · 6 = 108.")["idee"] = "transfer|zwei Bedingungen für denselben Code"
 
 # ---------------- grenzen ----------------
 B.zahl("grenzen", "test", 3, "umkehr", None,
@@ -264,7 +264,7 @@ B.luecken("grenzen", "korrektur", 2, "transfer", None,
            (1, 8, "4 + 4", "die Anzahlen addiert statt malgenommen")],
           "Fall 1: Die Reihenfolge ist egal, denn Anna und Ben wischen dasselbe wie Ben und Anna. 4 · 3 = 12 zählt jedes Paar doppelt, also 12 : 2 = 6. Fall 2: Sprecher Anna mit Stellvertreter Ben ist etwas anderes als Sprecher Ben mit Stellvertreter Anna. Dort gilt 4 · 3 = 12.")["idee"] = "transfer|dieselben vier Kinder: Reihenfolge egal oder wichtig"
 B.auswahl("grenzen", "sicherung", 2, "begruenden", None,
-          "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B schenkt jedes Kind jedem anderen ein Bild. Welche Aussage stimmt?",
+          "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B malt jedes Kind für jedes andere Kind ein eigenes Bild und schenkt es ihm. Welche Aussage stimmt?",
           ["Handschläge 6, Bilder 12, denn A–B und B–A ist ein Handschlag, aber zwei Bilder.",
            "Beides 12, denn jedes der 4 Kinder hat 3 Partner, also 4 · 3 = 12 für beides.",
            "Beides 6, denn bei Paaren teilt man durch 2, ob Hände oder Bilder.",

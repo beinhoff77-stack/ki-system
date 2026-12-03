@@ -1,6 +1,6 @@
 {
  "VT5-051": {
-  "text": "Nur n = 4 erfüllt „Kanten = 2 · Flächen“ (n von 3 bis 39 aufgezählt, Flächen über den Eulerschen Satz). Probieren führt zur Lösung; Test: Beziehung statt Grundaufgabe. n und Grundfläche stehen in der Lernkarte."
+  "text": "Summe Ecken+Kanten+Flächen = 6n + 2 = 50, nur n = 8 (aufgezählt, Euler); Kanten 24. Test jetzt mit Beziehung und zwei Fragen, Klasse-8-Niveau. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-052": {
   "text": "Fehlerzeile 3 (dazwischen 5, nicht 10); Zeilen 1, 2 stimmen. Fünfeck mit „(5 Ecken)“ erklärt."
@@ -15,7 +15,7 @@
   "text": "3n < 20 gibt n ≤ 6 (n = 7 ergibt 21 Kanten); 12 Ecken. „höchstens“ und „weniger als“ im Text eindeutig."
  },
  "VT5-056": {
-  "text": "Umfang 28, Länge 8, Breite 6; Oberfläche 264 (alle sechs Rechtecke addiert). „rechteckiger Boden“ und Streifen für die vier Seiten stehen im Text. Test: Umkehr der Streifenlänge, dann Oberfläche."
+  "text": "Dreieck-Prisma 3-4-5 (rechter Winkel), Streifen 12, Oberfläche 2 · 6 + 120 = 132 (Heron-Gegenprobe). Netz mit Dreieck statt Rechteck. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-057": {
   "text": "Fehlerzeile 2 (Umfang 12, nicht 6); Zeile 1 stimmt, Zeilen 3 und 4 folgen. Andere Schachtel als in der Lernkarte (4, 2, 5 statt 5, 3, 4)."
@@ -24,28 +24,28 @@
   "text": "Nur A erklärt Lenas Fehler richtig; B verwechselt Fläche und Länge, C addiert die Höhe, D nimmt eine Seite. Zahlen 16 und 15 gerechnet."
  },
  "VT5-059": {
-  "text": "Offene Schachtel ausdrücklich im Text („ohne Deckel“); 84 durch Aufzählen der fünf Rechtecke geprüft (24 + 2 · 18 + 2 · 12)."
+  "text": "Text: Schachtel „oben offen, ohne Deckel“ ausdrücklich. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-060": {
   "text": "Würfel: 6 gleiche Quadrate; 54 und 216; Verdopplung der Kante vervierfacht die Oberfläche (nur für diese Zahlen gerechnet, im Lösungsweg so begrenzt)."
  },
  "VT5-061": {
-  "text": "Mantel = u · h; 240 : 12 = 20 und 12 · 25 = 300. Beide Lücken stehen im Text eindeutig. Test: Umkehr plus Was-wäre-wenn."
+  "text": "Gleicher Mantel 120 cm², kleinere Höhe: Umfang 20, Unterschied 5. Umkehrdenken statt Grundaufgabe. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-062": {
   "text": "Fehlerzeile 3 (plus statt mal); Zeilen 1, 2 stimmen. Mantel 84 cm²."
  },
  "VT5-063": {
-  "text": "„Durchmesser“ steht in der Lernkarte und im Text („6 cm breit“). Nur A nennt den Umfang als Länge des Etiketts; B, C, D sind falsch."
+  "text": "Durchmesser im Text erklärt; Etikett nur um die Seite; falsche Option B: zusätzliche Klebekante. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-064": {
   "text": "Eindeutig: gleicher Umfang, doppelte Höhe, Mantel doppelt: 140 − 70 = 70. Fehlbilder 140, 7, 77."
  },
  "VT5-065": {
-  "text": "Beide Seiten stehen im Text; Höhe A = 20 cm, Mantel B = Fläche des Blatts = 600 cm². Kein Wort außerhalb der Lernkarte (Röhre erklärt als Mantel)."
+  "text": "Rolle A/B: welche Seite Umfang, welche Höhe, steht im Text. Keine Zeichnung nötig. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-066": {
-  "text": "Gezeichnet halb so lang: 3 → 6, dann 10 → 5. „Kante nach hinten“ steht in der Lernkarte. Zwei Fehlbilder je Lücke."
+  "text": "Gezeichnete Tiefe 3 cm, wirklich 6 cm (halb gezeichnet); Oberfläche 168. Zwei Schritte, Klasse-8-Niveau. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-067": {
   "text": "Fehlerzeile 2 (halbe Tiefe, nicht halbe Breite); Zeile 3 und 4 stimmen. Schrägbild und gestrichelt stehen in der Lernkarte."
@@ -60,7 +60,7 @@
   "text": "Nur A ist die richtige Berichtigung; B verdoppelt, C kürzt die Höhe, D behauptet, nichts sei falsch."
  },
  "VT5-071": {
-  "text": "Gedrehte Dose: Deckel zeigt nach rechts; Ansichten durch Blickrichtung gegen Achsenrichtung geprüft. Test: Drehen im Kopf, keine Grundaufgabe. „von rechts“ im Text erklärt durch „Deckel zeigt nach rechts“."
+  "text": "Nur eine Idee: Kreis von rechts, Rechtecke sonst, also liegender Zylinder. Keine Zeichnung nötig. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-072": {
   "text": "Fehlerzeile 3; die Dose steht auf ihrem Boden (Text). Draufsicht ist ein Kreis, 8 cm breit; Radius 4 als Fehlbild."
@@ -75,7 +75,7 @@
   "text": "Breite 6, Tiefe 4 aus den beiden Ansichten; 6 · 4 = 24. Beide Ansichten haben dieselbe Höhe 3 cm (Text). Stufe 3 wegen des Lesens der Maße aus zwei Ansichten."
  },
  "VT5-076": {
-  "text": "Nur Ben liegt richtig; die Pyramide hat nur eine Grundfläche. Mia und Ben sagen ausdrücklich, worum es geht. „Gegenbeispiel“ steht in der Lernkarte."
+  "text": "Gegenbeispiel zu „Rechteck von vorn und oben, also Quader“: liegender Zylinder. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-077": {
   "text": "Fehlerzeile 3; Zeile 4 stimmt. Prismen sind Quader und Würfel, also 2."

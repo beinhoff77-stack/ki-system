@@ -17,15 +17,15 @@ def tab(e, idee, kopf, zeilen):
 # ---------------- erkennen ----------------
 B.auswahl("erkennen", "test", 3, "begruenden", None,
           "Welche dieser Zuordnungen ist proportional?",
-          ["Äpfel: 0 kg kosten 0 €, 2 kg kosten 5 €, 4 kg kosten 10 €.",
-           "Kletterhalle: Schon der Eintritt kostet 4 €. 1 Stunde kostet 7 €, 2 Stunden 10 €.",
-           "Nüsse: 0 kg kosten 0 €, 1 kg kostet 6 €, 2 kg kosten 10 €.",
-           "Ein Kind ist mit 4 Jahren 100 cm groß und mit 8 Jahren 130 cm."],
+          ["Pizzen → Mehl: 0 Pizzen 0 g, 2 Pizzen 500 g, 3 Pizzen 750 g, 5 Pizzen 1 250 g.",
+           "Karten → Preis: 0 Karten 0 €, 2 Karten 9 €, 4 Karten 18 €, 5 Karten 20 €.",
+           "Zeit → Wasser: 0 min 5 l, 1 min 8 l, 2 min 11 l, 4 min 17 l.",
+           "Seitenlänge eines Quadrats → Fläche: 0 cm 0 cm², 1 cm 1 cm², 2 cm 4 cm², 3 cm 9 cm²."],
           0,
-          {1: "nur gesehen, dass der Preis steigt; schon der Eintritt kostet etwas, und 2 Stunden kosten nicht das Doppelte von 1 Stunde",
-           2: "0 kg kosten 0 € passt, aber 2 kg kosten 10 € und nicht das Doppelte von 6 €",
-           3: "nur auf „mehr Jahre, mehr Zentimeter“ geachtet; doppelt so alt heißt nicht doppelt so groß"},
-          "Bei den Äpfeln gilt: 4 kg sind das Doppelte von 2 kg, und 10 € sind das Doppelte von 5 €. Außerdem gehört zu 0 kg der Preis 0 €. Bei der Kletterhalle gehört zu 0 Stunden nicht 0 €. Bei den Nüssen sind 2 kg nicht das Doppelte von 1 kg im Preis: 10 € statt 12 €. Beim Kind ist doppelt so alt nicht doppelt so groß.")["idee"] = "erkennen|vier Zuordnungen auf doppelt und auf null prüfen"
+          {1: "nur die ersten Paare geprüft: 2 Karten 9 € und 4 Karten 18 € passen, aber 5 Karten kosten 20 € und nicht 22,50 €",
+           2: "gleichmäßiges Dazukommen mit proportional verwechselt: Zu 0 min gehören schon 5 l",
+           3: "geglaubt, die Fläche wachse mit der Seite gleich schnell: Bei doppelter Seitenlänge ist die Fläche vierfach"},
+          "Proportional heißt: doppelte Menge, doppelter Wert, und zu 0 gehört 0. Pizzen: Jede Pizza braucht 250 g, 2 Pizzen 500 g, 5 Pizzen 1 250 g. Das passt überall. Karten: 2 Karten 9 €, 4 Karten 18 €, aber 5 Karten 20 € und nicht 22,50 €. Wasser: Zu 0 min gehören 5 l, nicht 0 l. Quadrat: Die doppelte Seitenlänge 2 cm hat die Fläche 4 cm² und nicht 2 cm².")["idee"] = "erkennen|vier Zuordnungen mit Fallen prüfen, nur eine passt überall"
 B.luecken("erkennen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind prüft, ob die Zuordnung Stunden → Preis beim Tretboot proportional ist. Schon das Einsteigen kostet 3 €, jede Stunde kostet dann 2 € dazu.\n" +
           "Zeile 1: 1 Stunde kostet 3 € + 2 € = 5 €.\nZeile 2: 2 Stunden kosten 3 € + 4 € = 7 €.\nZeile 3: 7 € sind nicht das Doppelte von 5 €, also ist die Zuordnung nicht proportional.\nZeile 4: Bei 0 Stunden bezahlt man nichts, also 0 €.\n" + ZF + "wie viele Euro kosten 0 Stunden richtig?",
@@ -120,7 +120,7 @@ tab(B.auswahl("pruefen", "test", 3, "begruenden", None,
     ["Menge in kg", "3", "6", "9"], [["Preis in €", "12", "?", "30"]])
 tab(B.luecken("pruefen", "korrektur", 2, "fehler", "fehler_detektiv",
               "Ein Kind prüft die Tabelle mit Preis : Menge.\n" +
-              "Zeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\n" + ZF + "wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
+              "Zeile 1: 6 € : 2 = 3 €.\nZeile 2: 20 € : 5 = 4 €.\nZeile 3: 24 € : 8 = 3 €.\nZeile 4: Zweimal kommt 3 € heraus, also ist die Zuordnung proportional.\nDie Rechnungen in den Zeilen 1 bis 3 stimmen. In welcher Zeile steht ein falscher Schluss, und wie viel Euro müssten 5 kg kosten, damit die Zuordnung proportional ist?",
               "Fehler in Zeile □, 5 kg müssten □ € kosten", [4, 15], ["4", "5 · 3"],
               [(1, 2, "2", "Zeile 2 gewählt, weil dort 4 € statt 3 € steht; die Rechnung 20 : 5 = 4 stimmt aber"),
                (2, 20, "20", "den Preis aus der Tabelle genommen"),

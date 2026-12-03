@@ -1,0 +1,315 @@
+{
+ "VT5-051": {
+  "antwort": [
+   4,
+   8
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Mit 'doppelt so viele Kanten wie Flächen' könnte man Flächen = 2·Kanten lesen; dann gäbe es kein Prisma.",
+  "lesen": "einmal",
+  "unsicher": "mittel: 3n = 2(n+2) ergibt n = 4; Ecken des Prismas 2·4 = 8."
+ },
+ "VT5-052": {
+  "antwort": [
+   3,
+   15
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Zwischen den Ecken sind es 5 Kanten, nicht 10; richtig 5 + 5 + 5 = 15."
+ },
+ "VT5-053": {
+  "antwort": [
+   4,
+   6,
+   2
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: A: 12 Ecken, 18 Kanten, 8 Flächen; B: 8, 12, 6; Unterschiede 4, 6, 2."
+ },
+ "VT5-054": {
+  "antwort": 10,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: 5 Seitenrechtecke bedeuten ein Fünfeck als Grundfläche, also 2·5 = 10 Ecken."
+ },
+ "VT5-055": {
+  "antwort": 12,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: 3n < 20 ergibt n höchstens 6 (18 Kanten); 2·6 = 12 Ecken."
+ },
+ "VT5-056": {
+  "antwort": [
+   6,
+   264
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Umfang 2·(8 + b) = 28 ergibt b = 6; Boden und Deckel 2·48 = 96, Seiten 28·6 = 168, zusammen 264."
+ },
+ "VT5-057": {
+  "antwort": [
+   2,
+   76
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zeile 2 rechnet nur 4 + 2 statt 2 · (4 + 2) = 12; richtig 12 · 5 = 60, zusammen 76."
+ },
+ "VT5-058": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Der Streifen geht einmal ringsum; Umfang 5 + 3 + 5 + 3 = 16."
+ },
+ "VT5-059": {
+  "antwort": 84,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Mit Deckel wären es 108; die Aufgabe sagt aber 'ohne Deckel'.",
+  "lesen": "einmal",
+  "unsicher": "mittel: Boden 6 · 4 = 24; Seiten Umfang 2 · (6 + 4) = 20, mal 3 = 60; zusammen 84."
+ },
+ "VT5-060": {
+  "antwort": [
+   54,
+   216
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: 6 Flächen · 3 · 3 = 54; mit 6 cm: 6 · 6 · 6 = 216."
+ },
+ "VT5-061": {
+  "antwort": [
+   20,
+   300
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Mantel = u · h, also 240 : 12 = 20 cm; mit 25 cm Höhe 12 · 25 = 300."
+ },
+ "VT5-062": {
+  "antwort": [
+   3,
+   84
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zeile 3 addiert statt zu malnehmen; richtig 12 · 7 = 84."
+ },
+ "VT5-063": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "Durchmesser"
+  ],
+  "zweite_lesart": "B wäre nur richtig, wenn das Etikett auch über Deckel und Boden reicht; die Aufgabe meint nur den Mantel.",
+  "lesen": "einmal",
+  "unsicher": "mittel: Durchmesser kommt in den Lernkarten nur als Gegenbeispiel vor; Umfang ist etwa 3 mal Durchmesser."
+ },
+ "VT5-064": {
+  "antwort": 70,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: A 10 · 7 = 70, B 10 · 14 = 140; Unterschied 70."
+ },
+ "VT5-065": {
+  "antwort": [
+   20,
+   600
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "Man könnte Höhe und Umfang bei Rolle A vertauschen; dann wäre die Höhe 30 cm.",
+  "lesen": "einmal",
+  "unsicher": "schwer: Rolle A hat Umfang 30 cm und die Blattbreite 20 cm als Höhe; Rolle B hat Umfang 20 cm und Höhe 30 cm, Mantel 600 cm². Ohne Zeichnung nicht ganz sicher, welche Seite die Höhe ist."
+ },
+ "VT5-066": {
+  "antwort": [
+   6,
+   5
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Gezeichnet 3 cm entspricht halber Tiefe, also 6 cm; 10 cm tief gezeichnet 5 cm."
+ },
+ "VT5-067": {
+  "antwort": [
+   2,
+   3
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Zeile 2 halbiert die Breite (8) statt die Tiefe (6); richtig 3 cm."
+ },
+ "VT5-068": {
+  "antwort": "C",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Nur die Kanten nach hinten werden halb so lang gezeichnet."
+ },
+ "VT5-069": {
+  "antwort": [
+   2,
+   4
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Nach hinten halb, also 2 cm; nach oben in wahrer Größe, also 4 cm."
+ },
+ "VT5-070": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Die Tiefe 8 cm wird halb so lang, also 4 cm gezeichnet."
+ },
+ "VT5-071": {
+  "antwort": "B",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "zweimal",
+  "unsicher": "schwer: Keine Zeichnung; ich habe mir die liegende Dose mit Deckel nach rechts vorgestellt. Von rechts sieht man den Deckel als Kreis, von vorn und oben Rechtecke."
+ },
+ "VT5-072": {
+  "antwort": [
+   3,
+   8
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Von oben sieht man den Deckel, einen Kreis mit 8 cm Durchmesser; Zeile 3 ist der erste Fehler."
+ },
+ "VT5-073": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Von oben sieht man nur den Deckel, einen Kreis."
+ },
+ "VT5-074": {
+  "antwort": "B",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Nur der Würfel hat in allen drei Ansichten Quadrate."
+ },
+ "VT5-075": {
+  "antwort": 24,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Vorderansicht gibt Breite 6, Seitenansicht gibt Tiefe 4; Draufsicht 6 · 4 = 24 cm²."
+ },
+ "VT5-076": {
+  "antwort": "A",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Die Pyramide hat keine zweite Grundfläche."
+ },
+ "VT5-077": {
+  "antwort": [
+   3,
+   2
+  ],
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Zeile 3 ist falsch, die Pyramide ist kein Prisma; richtig sind Quader und Würfel, also 2."
+ },
+ "VT5-078": {
+  "antwort": "C",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Die Grundfläche darf jede Vieleckform haben; Sechseck ist erlaubt."
+ },
+ "VT5-079": {
+  "antwort": "D",
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "mittel: Der Quader hat 8 Ecken, ist aber kein Würfel, weil die Seiten verschieden lang sind."
+ },
+ "VT5-080": {
+  "antwort": 3,
+  "unbekannte_woerter": [
+   "keins"
+  ],
+  "zweite_lesart": "keine",
+  "lesen": "einmal",
+  "unsicher": "leicht: Prismen sind Würfel, Schokopackung und Quader; Kegel, Pyramide und Kugel sind keine."
+ }
+}

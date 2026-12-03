@@ -10401,8 +10401,8 @@ test('COCKPIT-S1: Cockpit ersetzt „Was wackelt“ – Bereiche, Flüge (Land),
     assert.equal(await zb.locator('.wc-ak').getAttribute('aria-expanded'), 'true'); assert.equal(await ub.locator('.wc-ak').getAttribute('aria-expanded'), 'false', 'Unter Beobachtung zu');
     assert.match((await zb.locator('.wc-ak').innerText()).replace(/\s+/g, ' '), /Zu besprechen 2 Etappen/);
     const kopf = (await zb.locator('.wc-agk').first().innerText()).replace(/\s+/g, ' ');
-    assert.match(kopf, /Natürliche Zahlen · Italien 2 von 9 Etappen 7 von 59 falsch · 12 %/, kopf);
-    assert.match(kopf, /1 2\/40 · 2 4\/16 · 3 1\/3/);
+    assert.match(kopf, /Natürliche Zahlen · Italien 2 von 9 Etappen 2 Etappen: 5 von 24 falsch · 21 %/, kopf); // 0.99.7: Summe der Etappen darunter
+    assert.match(kopf, /1 1\/10 · 2 4\/14 · 3 –/);
     const z1 = zb.locator('.wc-e').first(); assert.match((await z1.innerText()).replace(/\s+/g, ' '), /Stellenwert · \S+.*4 Fehler in 10 Lerntagen \(Flugtest zählt doppelt\) 3 \/ 14 ?21 %/);
     assert.deepEqual(await z1.locator('.wc-sb .wc-b').allInnerTexts(), ['1/6', '2/8', '–']); assert.deepEqual(await z1.locator('.wc-sb .wc-b').evaluateAll((x) => x.map((y) => y.className)), ['wc-b s1', 'wc-b s2', 'wc-b']);
     assert.match(await zb.locator('.wc-e').nth(1).innerText(), /dieselbe Aufgabe an zwei Tagen falsch/);

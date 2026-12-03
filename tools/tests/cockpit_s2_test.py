@@ -45,7 +45,7 @@ def teil1():
         assert not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', code)
         assert code.strip().startswith('do $ck2$') and code.strip().endswith('end $ck2$;')
         assert 'function schule.mischkarten_waehlen' not in code
-        assert re.findall(r'create trigger \w+', code) == ['create trigger cockpit_versuch_vorher'], 'genau ein Trigger (Gegenprüfung 1372)'
+        assert re.findall(r'create trigger \w+', code) == ['create trigger cockpit_versuch_erstwert'], 'genau ein Trigger (Gegenprüfung 1374)'
     ms = (AUS / 'cockpit_s2_messung_lesen.sql').read_text(encoding='utf-8')
     mcode = '\n'.join(z for z in ms.split('\n') if not z.lstrip().startswith('--'))
     assert 'begin transaction read only;' in mcode and mcode.strip().endswith('rollback;')
@@ -97,6 +97,14 @@ def nachbau(pg):
 
 
 def v(l, a, richtig=True, tage=0, minuten=0, anlauf=None, misch=False, hilfe=0, ts=None):
+    """Antwort im Nachbau. Zurückdatiert (tage > 0) steht sie für eine Antwort von damals: dann ist auch ihre Ereigniszeit (Erstwert) die damalige."""
+    nach = (f"do $ew$ begin if to_regclass('schule.cockpit_np_erstwert') is not null then "
+            f"update schule.cockpit_np_erstwert e set am = x.am from schule.versuch x where x.id = e.versuch_id and x.lernender_id = {l} "
+            f"and x.aufgabe_id = {a} and e.am > x.am + interval '1 minute'; end if; end $ew$;") if tage > 0 else ''
+    return nach_einfuegen(l, a, richtig, tage, minuten, anlauf, misch, hilfe, ts) + nach
+
+
+def nach_einfuegen(l, a, richtig, tage, minuten, anlauf, misch, hilfe, ts):
     return (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, testsitzung_id, am, client_id, antwort) values "
             f"({l}, {a}, {str(richtig).lower()}, {hilfe}, {'null' if anlauf is None else anlauf}, {str(misch).lower()}, {'null' if ts is None else ts}, "
             f"now() - interval '{tage} days {minuten} minutes', gen_random_uuid()::text, '{{\"wert\": \"7\"}}');")
@@ -441,7 +449,7 @@ def teil3(einsp):
         # ---------- 3: Gleichzeitigkeit – Antwort in offener Transaktion, zweite Sitzung nimmt „Besprochen“ zurück ----------
         pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt) values (1, 12, 'P', true) on conflict do nothing;")
         bid = besprechen(pg, 1, 12, 'P', 6)
-        pr = sitzung(pg, "begin;\n" + v(1, 302, True, minuten=-1, anlauf=1) + "\nselect pg_sleep(2.5);\ncommit;\n")
+        pr = sitzung(pg, "begin;\n" + v(1, 302, True, minuten=-1, anlauf=1) + "\nselect pg_sleep(1.5);\ncommit;\n")
         api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 12, 'lernziel': 'P', 'anfrage_id': 'g1372-6-z', 'zurueck': True},
             fehler='Nachprüfung läuft schon')
         pr.wait(30)
@@ -449,6 +457,61 @@ def teil3(einsp):
         assert text(pg, "select besprochen_am is not null and zurueck_am is null from schule.cockpit_besprechung_etappe where lernender_id = 1 and lernziel = 'P';") == 't'
         assert np_stand(pg, 'P')['gezaehlt'] == 1
         fa.append('1372/3: Antwort in offener Transaktion, gleichzeitiges Zurücknehmen wartet und wird abgewiesen – Ergebnis eindeutig')
+        # ---------- 1374/1: leere Server-Zeilen unbeantworteter Testaufgaben werden ausgelassen ----------
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt) values (1, 12, 'R', true) on conflict do nothing;")
+        pg.sql("insert into schule.aufgabe (id, einheit_id, variante_gruppe, stufe, pool) values (9315, 12, 'R', 2, 'uebung'), (9316, 12, 'R', 2, 'test');")
+        besprechen(pg, 1, 12, 'R', 7)
+        ts2 = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 12, 'blocktest') returning id;").split('\n')[0]
+        pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort) "
+               f"values (1, 9316, false, 0, 1, {ts2}, 'srv:leer:' || gen_random_uuid(), null);")
+        pg.sql(f"update schule.testsitzung set status = 'abgeschlossen', abgeschlossen_am = now() where id = {ts2};")
+        st = np_stand(pg, 'R')
+        assert st['gezaehlt'] == 0 and st['falsch'] == 0 and st['heute'] == 0, st
+        fa.append('1374/1: leere Server-Zeile (srv:leer, ohne antwort) einer unbeantworteten Testaufgabe zählt weder richtig noch falsch noch heute')
+        # ---------- 1374/2: Antwort-Transaktion beginnt VOR „Besprochen“, die Antwort wird erst danach eingetragen -> zählt (Ereigniszeit) ----------
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt) values (1, 12, 'Q', true) on conflict do nothing;")
+        pg.sql("insert into schule.aufgabe (id, einheit_id, variante_gruppe, stufe, pool) values (9321, 12, 'Q', 2, 'uebung'), (9322, 12, 'Q', 2, 'uebung'), "
+               "(9323, 12, 'Q', 2, 'uebung');")
+        pg.sql(f"update schule.einheit set inhalt = jsonb_set(inhalt, '{{etappen}}', inhalt->'etappen' || '[{{\"lernziel\": \"Q\", \"titel\": \"Q\"}}]'::jsonb) "
+               f"where id = 12 and not inhalt->'etappen' @> '[{{\"lernziel\": \"Q\"}}]';")
+        rq = api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 12, 'lernziel': 'Q', 'anfrage_id': 'g1374-2-a'})
+        neu_q = j(pg, "select neue_aufgabe_id from schule.cockpit_besprechung_etappe where lernender_id = 1 and lernziel = 'Q';")
+        aq = 9322 if neu_q != 9322 else 9323
+        pr = sitzung(pg, "begin;\nselect now();\nselect pg_sleep(2);\n"
+                         f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, client_id) values (1, {aq}, true, 0, 1, gen_random_uuid()::text);\ncommit;\n")
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': rq['besprechung_id'], 'einheit_id': 12, 'lernziel': 'Q', 'anfrage_id': 'g1374-2-b'})
+        pr.wait(30)
+        assert pr.returncode == 0, pr.stderr
+        assert text(pg, f"select v.am < x.besprochen_am and e.am > x.besprochen_am from schule.versuch v join schule.cockpit_np_erstwert e on e.versuch_id = v.id, "
+                        f"schule.cockpit_besprechung_etappe x where v.aufgabe_id = {aq} and x.lernziel = 'Q' and x.besprochen_am is not null;") == 't'
+        assert np_stand(pg, 'Q')['gezaehlt'] == 1, np_stand(pg, 'Q')
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': rq['besprechung_id'], 'einheit_id': 12, 'lernziel': 'Q', 'anfrage_id': 'g1374-2-z',
+                                              'zurueck': True}, fehler='Nachprüfung läuft schon')
+        fa.append('1374/2: Antwort-Transaktion vor „Besprochen“ begonnen, danach eingetragen – zählt (Ereigniszeit), Zurücknehmen abgewiesen')
+        # ---------- 1374/3: Sperrfolge – Mischantwort sperrt Karte vor dem INSERT, gleichzeitig Testantwort (Trigger sperrt danach die Karte) ----------
+        pr1 = sitzung(pg, "begin;\nselect 1 from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = 'A' for update;\nselect pg_sleep(1.5);\n"
+                          "insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, client_id) values (1, 106, true, 0, 1, gen_random_uuid()::text);\ncommit;\n")
+        ts3 = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 10, 'blocktest') returning id;").split('\n')[0]
+        pr2 = sitzung(pg, f"begin;\ninsert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort) "
+                          f"values (1, 103, true, 0, 1, {ts3}, gen_random_uuid()::text, '\"7\"');\nselect pg_sleep(0.5);\ncommit;\n")
+        e1 = pr1.communicate(timeout=30)[1]
+        e2 = pr2.communicate(timeout=30)[1]
+        assert pr1.returncode == 0 and pr2.returncode == 0 and 'deadlock' not in e1 + e2, (e1, e2)
+        fa.append('1374/3: Karte vor dem INSERT gesperrt (Mischantwort) und gleichzeitige Testantwort – keine Verklemmung')
+        # ---------- 1374/4: UPSERT, der eine vorhandene Zeile ändert, legt keinen Erstwert ohne Versuch an ----------
+        pg.sql("create unique index if not exists versuch_test_einmal on schule.versuch (testsitzung_id, aufgabe_id) where testsitzung_id is not null;")
+        ts4 = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 12, 'blocktest') returning id;").split('\n')[0]
+        for ri in ('true', 'false'):
+            pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort) "
+                   f"values (1, 9315, {ri}, 0, 1, {ts4}, gen_random_uuid()::text, '\"7\"') on conflict (testsitzung_id, aufgabe_id) where testsitzung_id is not null "
+                   f"do update set richtig = excluded.richtig, antwort = excluded.antwort, am = clock_timestamp();")
+        assert text(pg, "select count(*) from schule.cockpit_np_erstwert e where not exists (select 1 from schule.versuch v where v.id = e.versuch_id);") == '0'
+        assert text(pg, f"select e.richtig from schule.cockpit_np_erstwert e join schule.versuch v on v.id = e.versuch_id where v.testsitzung_id = {ts4};") == 't'
+        fa.append('1374/4: Test-UPSERT (vorhandene Zeile geändert) – kein Erstwert ohne Versuch, Erstwert bleibt der erste')
+        # ---------- 1374/5: md5-Abfrage läuft ----------
+        out = pg.sql((AUS / 'cockpit_s2_md5_lesen.sql').read_text(encoding='utf-8'))
+        assert 'cockpit_versuch_erstwert' in out and 'typ 5 O' in out, out[-600:]
+        fa.append('1374/5: md5-Abfrage läuft (Trigger cockpit_versuch_erstwert, typ 5)')
         # Laufzeit: mit erzwungenem JIT (jede Abfrage kompiliert) und ohne – die Cockpit-Funktionen schalten JIT für sich ab (Gegenprüfung 1372)
         z = {}
         for name, setz in (('jit_erzwungen', "set jit = on; set jit_above_cost = 0; set jit_inline_above_cost = 0; set jit_optimize_above_cost = 0;"), ('ohne_jit', "set jit = off;")):

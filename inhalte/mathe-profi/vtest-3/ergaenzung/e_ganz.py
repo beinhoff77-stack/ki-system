@@ -191,7 +191,7 @@ B.auswahl("umkehraufgabe", "sicherung", 2, "begruenden", None,
 
 # ---------------- sach ----------------
 B.zahl("sach", "test", 3, "transfer", "anwenden",
-       "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen noch einmal um 4 Grad. Welche Temperatur zeigt es am Morgen?",
+       "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad. Bis zum Morgen sinkt es von der Mitternachtstemperatur aus um weitere 4 Grad. Welche Temperatur zeigt es am Morgen?",
        -9, "(6 − 11) − 4",
        [(-5, "6 − 11", "nur den ersten Abfall gerechnet"),
         (13, "6 + 11 − 4", "den ersten Abfall als Anstieg gerechnet"),

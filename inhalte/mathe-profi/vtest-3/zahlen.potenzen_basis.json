@@ -552,13 +552,13 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Welche Zahl ist größer, 7² oder 2⁷?"
+     "text": "Welche Zahl ist größer, 5² oder 2⁵?"
     },
-    "w": "Man rechnet beide Werte aus. 7² = 7 · 7 = 49. 2⁷ = 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128. 128 ist größer als 49.",
+    "w": "Man rechnet beide Werte aus. 5² = 5 · 5 = 25. 2⁵ = 2 · 2 · 2 · 2 · 2 = 32. 32 ist größer als 25.",
     "a": [
-     "7² ist größer, denn die Basis 7 ist größer als die Basis 2.",
-     "2⁷ ist größer, denn 2⁷ = 128 und 7² = 49.",
-     "Beide sind gleich, denn es kommen dieselben Zahlen 7 und 2 vor.",
+     "5² ist größer, denn die Basis 5 ist größer als die Basis 2.",
+     "2⁵ ist größer, denn 2⁵ = 32 und 5² = 25.",
+     "Beide sind gleich, denn es kommen dieselben Zahlen 5 und 2 vor.",
      "Man kann das nicht vergleichen, denn die Basen sind verschieden."
     ],
     "o": {
@@ -569,14 +569,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "7² ist größer, denn die Basis 7 ist größer als die Basis 2.",
+     "antwort": "5² ist größer, denn die Basis 5 ist größer als die Basis 2.",
      "beschreibung": "nur die Basen verglichen und die Exponenten nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Beide sind gleich, denn es kommen dieselben Zahlen 7 und 2 vor.",
+     "antwort": "Beide sind gleich, denn es kommen dieselben Zahlen 5 und 2 vor.",
      "beschreibung": "„dieselben Zahlen“ als „gleicher Wert“ gelesen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -784,7 +784,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "(−4)² heißt (−4) · (−4). Wie groß ist (−4)²?"
+     "text": "(−4)² heißt (−4) · (−4); ohne Klammer, −4², wäre es −(4 · 4). Wie groß ist (−4)²?"
     },
     "w": "(−4)² = (−4) · (−4). Minus mal Minus ergibt Plus, also 4 · 4 = 16.",
     "o": {

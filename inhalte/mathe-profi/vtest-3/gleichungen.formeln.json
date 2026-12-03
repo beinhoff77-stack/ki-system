@@ -27,7 +27,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele ganze km kann man höchstens fahren, wenn man höchstens 53 € zahlen will?"
+     "text": "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele km kann man höchstens fahren, wenn man höchstens 53 € zahlen will? Es zählen nur ganze Kilometer."
     },
     "w": "Grenzfall: 53 = 6 + 4 · s. Erst 6 abziehen: 47 = 4 · s. Dann durch 4 teilen: s = 11,75. Ganze Kilometer: 11. Probe: 6 + 4 · 11 = 50 und 6 + 4 · 12 = 54, das ist mehr als 53 €.",
     "o": {
@@ -325,9 +325,9 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in 30 Minuten. Wie groß ist v?"
+     "text": "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in einer halben Stunde (0,5 h). Wie groß ist v?"
     },
-    "w": "Die Zeit muss in Stunden stehen: 30 Minuten sind 0,5 h. Dann ist v = 12 : 0,5 = 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
+    "w": "Es ist v = s : t = 12 : 0,5. Durch 0,5 teilen heißt: Wie oft passt eine halbe Stunde in eine Stunde, also verdoppeln: 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
     "o": {
      "wert": 24,
      "einheit": "km/h"
@@ -335,31 +335,31 @@
    },
    "ersetzt_test": true,
    "regel": "rr.gegenrechnung",
-   "loesung_rechnung": "12 : (30 : 60)",
+   "loesung_rechnung": "12 : 0,5",
    "fehlbilder": [
     {
-     "antwort": 0.4,
-     "rechnung": "12 : 30",
-     "beschreibung": "die 30 Minuten als 30 Stunden eingesetzt",
+     "antwort": 6,
+     "rechnung": "12 · 0,5",
+     "beschreibung": "mit der Zeit malgenommen statt durch sie geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 360,
-     "rechnung": "12 · 30",
-     "beschreibung": "mit 30 Minuten malgenommen statt durch die Zeit in Stunden zu teilen",
+     "antwort": 11.5,
+     "rechnung": "12 − 0,5",
+     "beschreibung": "die Zeit von der Strecke abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 42,
-     "rechnung": "12 + 30",
+     "antwort": 12.5,
+     "rechnung": "12 + 0,5",
      "beschreibung": "Strecke und Zeit addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "einheiten|Minuten vor dem Einsetzen in Stunden umrechnen"
+   "idee": "einsetzen|durch einen Dezimalbruch teilen"
   },
   {
    "kennung": "VT3-133",

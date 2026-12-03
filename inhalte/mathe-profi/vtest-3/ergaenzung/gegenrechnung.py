@@ -174,7 +174,7 @@ X[176] = opt("Es gibt keine solche Zahl")
 # ======================= Ersätze nach dem zweiten Blindlauf (VT3-127, 132, 133, 135, 140, 142, 155, 157, 167, 169, 170, 171, 175, 176) =======================
 X[127] = max(s for s in range(0, 100) if 6 + 4 * s <= 53)
 assert 6 + 4 * 12 > 53 and X[127] == 11
-X[132] = next(F(v) for v in range(1, 200) if F(v) * F(30, 60) == 12)
+X[132] = next(F(v) for v in range(1, 200) if F(v) * F(1, 2) == 12)
 b_ = next(b for b in range(1, 100) if 6 * b == 48)
 X[133] = [1, b_]
 X[135] = opt("s = v · t, denn")
@@ -190,8 +190,8 @@ assert 5 ** 3 != 3 ** 5
 X[169] = opt("Das ist falsch, denn die Basis ist 5")
 assert 2 ** 5 == 32 and 5 ** 2 != 32
 X[170] = opt("2⁵, denn")
-assert 7 ** 2 < 2 ** 7
-X[171] = opt("2⁷ ist größer")
+assert 5 ** 2 < 2 ** 5
+X[171] = opt("2⁵ ist größer")
 X[175] = (-4) ** 2
 X[176] = len([x for x in range(-100, 101) if x * x == 25])
 

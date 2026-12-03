@@ -1192,7 +1192,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen noch einmal um 4 Grad. Welche Temperatur zeigt es am Morgen?"
+     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad. Bis zum Morgen sinkt es von der Mitternachtstemperatur aus um weitere 4 Grad. Welche Temperatur zeigt es am Morgen?"
     },
     "w": "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Probe: 6 − 11 − 4 = −9.",
     "o": {

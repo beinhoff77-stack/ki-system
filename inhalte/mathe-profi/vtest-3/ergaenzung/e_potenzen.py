@@ -87,16 +87,16 @@ B.auswahl("vertauschen", "sicherung", 3, "darstellung", None,
            3: ("Basis und Exponent addiert: 7", "2 + 5")},
           "Jede Faltung malnimmt die Lagen mit 2. Nach 5 Faltungen: 2 · 2 · 2 · 2 · 2 = 2⁵ = 32. Die Basis 2 ist der Faktor, der Exponent 5 zählt die Faltungen.")["idee"] = "darstellung|Wachstumsgeschichte als Potenz schreiben"
 B.auswahl("vertauschen", "sicherung", 2, "darstellung", None,
-          "Welche Zahl ist größer, 7² oder 2⁷?",
-          ["2⁷ ist größer, denn 2⁷ = 128 und 7² = 49.",
-           "7² ist größer, denn die Basis 7 ist größer als die Basis 2.",
-           "Beide sind gleich, denn es kommen dieselben Zahlen 7 und 2 vor.",
+          "Welche Zahl ist größer, 5² oder 2⁵?",
+          ["2⁵ ist größer, denn 2⁵ = 32 und 5² = 25.",
+           "5² ist größer, denn die Basis 5 ist größer als die Basis 2.",
+           "Beide sind gleich, denn es kommen dieselben Zahlen 5 und 2 vor.",
            "Man kann das nicht vergleichen, denn die Basen sind verschieden."],
           0,
           {1: "nur die Basen verglichen und die Exponenten nicht beachtet",
            2: "„dieselben Zahlen“ als „gleicher Wert“ gelesen",
            3: "gedacht, nur Potenzen mit gleicher Basis ließen sich vergleichen"},
-          "Man rechnet beide Werte aus. 7² = 7 · 7 = 49. 2⁷ = 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128. 128 ist größer als 49.")["idee"] = "vergleich|Basis und Exponent vertauscht, Werte vergleichen"
+          "Man rechnet beide Werte aus. 5² = 5 · 5 = 25. 2⁵ = 2 · 2 · 2 · 2 · 2 = 32. 32 ist größer als 25.")["idee"] = "vergleich|Basis und Exponent vertauscht, Werte vergleichen"
 
 # ---------------- negativ ----------------
 B.zahl("negativ", "test", 3, "transfer", None,
@@ -126,7 +126,7 @@ B.auswahl("negativ", "korrektur", 2, "begruenden", None,
            3: "die Regel für gerade und ungerade Exponenten vertauscht"},
           "(−3)⁴ = (−3) · (−3) · (−3) · (−3) = 81, positiv. (−3)⁵ = 81 · (−3) = −243, negativ. Bei geradem Exponenten ist das Ergebnis positiv, bei ungeradem negativ.")["idee"] = "vorzeichenregel|gerade und ungerade Exponenten gegenüberstellen"
 B.zahl("negativ", "sicherung", 2, "darstellung", None,
-       "(−4)² heißt (−4) · (−4). Wie groß ist (−4)²?",
+       "(−4)² heißt (−4) · (−4); ohne Klammer, −4², wäre es −(4 · 4). Wie groß ist (−4)²?",
        16, "(0 − 4) · (0 − 4)",
        [(-16, "0 − 4 · 4", "Minus mal Minus als Minus gerechnet"),
         (-8, "(0 − 4) · 2", "Basis mal Exponent gerechnet"),

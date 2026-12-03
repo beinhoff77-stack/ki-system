@@ -1,0 +1,149 @@
+{
+  "VT3-029": {
+    "antwort": 15,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man '25 % bei allen 100 Würfen' als 25 % der weiteren 50 Würfe, käme 12,5 heraus. Das ist keine ganze Zahl, also nicht gemeint.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: 'bei allen 100 Würfen' und 'weiteren 50' musste ich zusammen lesen. Rechnung: 25 Sechsen insgesamt minus 10 ergibt 15."
+  },
+  "VT3-030": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'Anteil' als Anteil der Nein-Antworten (6 von 24), käme 0,25 heraus. Das steht nicht zur Wahl.",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-031": {
+    "antwort": [2, 16],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Zeile 2 ist falsch (250 : 40 statt 40 : 250). Richtig sind 40 : 250 = 0,16 = 16 %."
+  },
+  "VT3-032": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Versuchsreihe"],
+    "zweite_lesart": "Liest man 'genau 30 %' als 'ungefähr 30 %', käme 2 Sechsen (25 %) als Ja heraus. 'genau' steht aber im Text.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 'Versuchsreihe' ist nicht erklärt (kommt nur in Option C vor). Antwort A: 30 % von 8 sind 2,4."
+  },
+  "VT3-033": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'beliebter' als 'mehr Kinder' (9 gegen 8), hätte Jonas recht und A wäre richtig.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: 'beliebter' kann Anzahl oder Anteil heißen. Ich habe nach Anteil verglichen (32 % gegen 30 %)."
+  },
+  "VT3-034": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Vielfaches", "Trefferzahl"],
+    "zweite_lesart": "keine",
+    "lesen": "zweimal",
+    "unsicher": "schwer: 'Vielfaches' und 'Trefferzahl' sind nicht erklärt. Ich habe A, C und D geprüft, sie sind nicht in jedem Fall wahr."
+  },
+  "VT3-035": {
+    "antwort": 15,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'bei allen 100 Würfen' als Mittelwert der beiden Prozentzahlen (25 % und 12,5 %), käme 18,75 % heraus. Das ist falsch.",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit. Rechnung: 5 + 10 = 15 Sechsen bei 100 Würfen, also 15 %."
+  },
+  "VT3-036": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Hochachse"],
+    "zweite_lesart": "keine",
+    "lesen": "zweimal",
+    "unsicher": "mittel: 'Hochachse' ist nicht erklärt. Die Höhenunterschiede verhalten sich wie 2 : 5; 10 cm : 2,5 = 4 cm."
+  },
+  "VT3-037": {
+    "antwort": [3, 21],
+    "unbekannte_woerter": ["Hochachse"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der Fehler steht in Zeile 3, dort wurden cm als Kinder gezählt. Richtig: 5,5 · 6 = 33 und 2 · 6 = 12, also 21 Kinder mehr."
+  },
+  "VT3-038": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Hochachse"],
+    "zweite_lesart": "Liest man 'möglichst hoch' ohne die Grenze von 12 cm, wäre A (18 cm) die Antwort.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'Hochachse' ist nicht erklärt. 90 : 10 = 9 cm passt, 90 : 5 = 18 cm nicht."
+  },
+  "VT3-039": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Hochachse"],
+    "zweite_lesart": "Liest man die Höhendifferenz als Anzahl der Kinder (Option A), käme 3 heraus. Das ist die Fehllesart.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Beide Säulen haben denselben Maßstab, deshalb gilt das Verhältnis 6 : 3 = 2, auch ohne den Maßstab zu kennen. Diese Begründung steht nicht ausdrücklich auf der Karte."
+  },
+  "VT3-040": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-041": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-042": {
+    "antwort": "A",
+    "unbekannte_woerter": ["gestapelte Säule"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'gestapelte Säule' ist nicht erklärt. Oberer Teil 9 − 5 = 4 cm, und 4 · 3 = 12 Jungen."
+  },
+  "VT3-043": {
+    "antwort": 5,
+    "unbekannte_woerter": ["Hochachse"],
+    "zweite_lesart": "Liest man den Anstieg als Verhältnis der Säulenhöhen (3,4 : 1), käme 240 % heraus.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Die Achse beginnt bei 4 700, die Höhen werden ab dort gerechnet (wie bei der abgeschnittenen Achse auf der Karte). Mai 4 800, Juni 5 040, Anstieg 240 : 4 800 = 5 %."
+  },
+  "VT3-044": {
+    "antwort": 4,
+    "unbekannte_woerter": ["Marke", "Hochachse"],
+    "zweite_lesart": "Zählt man die 0 als erste Marke, sind die Werte 40 und 10, das Verhältnis ist wieder 4. Zählt man den Abstand statt der Marken, käme 2 heraus.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Die Marken sind nicht proportional (0, 10, 20, 40, 80, 160 im gleichen Abstand). 'Marke' ist nicht erklärt."
+  },
+  "VT3-045": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Zuwachs"],
+    "zweite_lesart": "Liest man 'mehr' prozentual, käme A heraus. Gefragt sind aber neue Mitglieder als Anzahl.",
+    "lesen": "einmal",
+    "unsicher": "leicht: 'Zuwachs' ist nicht erklärt, die Bedeutung (Zunahme) ist aber aus dem Text klar."
+  },
+  "VT3-046": {
+    "antwort": [2, 50],
+    "unbekannte_woerter": ["Prozentpunkte"],
+    "zweite_lesart": "Wer Zeile 2 als richtig liest, sieht den Fehler erst in Zeile 4. Die Zunahme ist 10 von 20, also 50 %.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'Prozentpunkte' ist nicht erklärt. Zeile 2 ist der erste Fehler, weil 10 Prozentpunkte nicht 10 % Zunahme sind."
+  },
+  "VT3-047": {
+    "antwort": 55,
+    "unbekannte_woerter": ["Prozentpunkte"],
+    "zweite_lesart": "Liest man 'größer' als Verhältnis (65 : 10 = 6,5-mal), käme eine andere Zahl heraus. Gefragt sind aber Prozentpunkte.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: 'Prozentpunkte' ist nicht erklärt. Rechnung: Jahr 40 auf 66 sind 65 %, Ausschnitt 60 auf 66 sind 10 %, Differenz 55 Prozentpunkte."
+  },
+  "VT3-048": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'Platz' als Fläche (doppelte Breite steht für doppelten Wert), käme A heraus.",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-049": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Der Begründungsteil von A ('weil in A der Anstieg steiler wirkt') passt nicht. Die Gleichheit der Werte ist aber richtig. Wer nur den Begründungsteil prüft, sieht einen Widerspruch.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Zeichnung fehlt. Nach den Zahlen zeigen beide Achsen 0 bis 100 (40 und 60 Stück), also gleiche Werte. Die Begründung von A ist schwach, die Wahl stützt sich auf die Gleichheit der Werte."
+  }
+}

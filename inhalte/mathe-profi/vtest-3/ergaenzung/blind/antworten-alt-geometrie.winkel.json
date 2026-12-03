@@ -1,0 +1,198 @@
+{
+  "VT3-099": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-100": {
+    "antwort": 4,
+    "unbekannte_woerter": ["spitz"],
+    "zweite_lesart": "Liest man 'spitz' als 'kleiner als 180°', zählt man alle sechs Winkel (Ergebnis 6 statt 4).",
+    "lesen": "einmal",
+    "unsicher": "schwer: 'spitz' ist nicht erklärt; ich habe 'kleiner als 90°' angenommen. Die Rechnung a + b + c = 180° für die drei Geradenpaare steht nicht auf den Karten."
+  },
+  "VT3-101": {
+    "antwort": [2, 80],
+    "unbekannte_woerter": ["Probe"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der erste Fehler steht in Zeile 2, weil γ gegenüber von α liegt, nicht gegenüber von β. Richtig ist γ = 80° (Probe: 80 + 100 + 80 + 100 = 360)."
+  },
+  "VT3-102": {
+    "antwort": [50, 130],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Dass vier Winkel um S zusammen 360° ergeben, steht auf dieser Karte nicht, nur in der Merkzeile 'Vollwinkel 360°'. Daraus folgt α = 360° − 310° = 50° und β = δ = 130°."
+  },
+  "VT3-103": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Aussage", "spitz"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-104": {
+    "antwort": 65,
+    "unbekannte_woerter": ["senkrecht", "spitz"],
+    "zweite_lesart": "Liest man 'der spitze Winkel zwischen k und h' als den großen Winkel (115°), käme 115 heraus. Auf welcher Seite von g die Gerade k liegt, ändert das Ergebnis 65° nicht.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: 'senkrecht' und 'spitz' sind nicht erklärt; es gibt keine Zeichnung, die Lage von k ist offen. Das Ergebnis 65° gilt aber in beiden Lagen."
+  },
+  "VT3-105": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-106": {
+    "antwort": 75,
+    "unbekannte_woerter": ["Uhr geht vor (die Uhr zeigt mehr Zeit an als richtig ist)"],
+    "zweite_lesart": "Liest man 'geht vor' als 'geht nach' (also zu langsam), zeigt die Uhr 14:30 und der kleinere Winkel wäre 105°.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: zwei Schritte (erst die falsche Uhrzeit, dann der Winkel) und die Richtung von 'vor' musste ich zweimal prüfen."
+  },
+  "VT3-107": {
+    "antwort": 15,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'einen Stundenabstand' statt der Zeit von 30 Minuten, käme 30° heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: keine echte Unsicherheit; 180° Minutenzeiger sind 30 Minuten, und 1° in 2 Minuten steht auf der Karte."
+  },
+  "VT3-108": {
+    "antwort": [3, 120],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der erste Fehler steht in Zeile 3, der kleinere Winkel ist 360° − 240° = 120°."
+  },
+  "VT3-109": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Die Begründung in D ('um 9:15 Uhr ...') passt zu Jonas' Satz, nicht zu Mias. Mias Aussage (9:00 und 3:00 je 90°) stimmt. Liest man 'Winkel' als den größeren Winkel (270°), ändert sich an der Antwort nichts.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Jonas' 9:15-Winkel braucht die Wanderung des Stundenzeigers (0,5° pro Minute). D ist die einzige Option, die 'nur Mia' sagt, aber ihre Begründung passt nicht zu Mia."
+  },
+  "VT3-110": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Vielfaches", "spiegeln"],
+    "zweite_lesart": "Liest man 'höchstens 180°' als 'kleiner als 180°', fiele A bei 6:00 weg und keine Antwort bliebe richtig.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: 'Vielfaches' und 'spiegeln' sind nicht erklärt; die Linie 12–6 wird als bekannt vorausgesetzt."
+  },
+  "VT3-111": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: 1:05 ergibt 2,5°, 12:15 ergibt 82,5°, 3:00 ergibt 90°, 6:00 ergibt 180°. Die Regel für den Stundenzeiger steht auf der Karte."
+  },
+  "VT3-112": {
+    "antwort": 5,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: keine echte Unsicherheit; 5 · 30° = 150°, und bei 7:00 ist es ebenfalls 150°."
+  },
+  "VT3-113": {
+    "antwort": [2, 30],
+    "unbekannte_woerter": ["Strahl"],
+    "zweite_lesart": "Zählt man nur einen äußeren Teil (wie in Zeile 2), kommt 18° heraus. Das ist der Fehler, nicht die richtige Lesart.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: 'Strahl' ist nicht erklärt. Zeichnung fehlt; die Reihenfolge der Teile steht nicht da, für die Zahl ist sie aber ohne Bedeutung."
+  },
+  "VT3-114": {
+    "antwort": "B",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: keine echte Unsicherheit; Zeile 2 ist falsch, weil 1 + 3 = 4 Stücke sind."
+  },
+  "VT3-115": {
+    "antwort": 9,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'Schnitte' als Strecken vom Mittelpunkt zum Rand (Radien), braucht man 18 Schnitte.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Dass ein gerader Schnitt durch den Mittelpunkt zwei Stücke macht, steht nicht auf den Karten. Ich habe 18 Stücke zu 20° geteilt durch 2 gerechnet."
+  },
+  "VT3-116": {
+    "antwort": "A",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-117": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Eckwinkel"],
+    "zweite_lesart": "Lägen AB und AD auf derselben Seite von g, käme nicht α + β = 90° heraus. Der Satz 'auf der anderen Seite' schließt das aber aus.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Zeichnung fehlt. Ich habe mich nur auf den Satz 'auf der anderen Seite' gestützt und nichts geraten."
+  },
+  "VT3-118": {
+    "antwort": "A",
+    "unbekannte_woerter": ["Zerlegung", "paarweise"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: 'Zerlegung' und 'paarweise' sind nicht erklärt. Die Begründung (der kleinste Teil ist höchstens der Durchschnitt 30°) steht nicht auf den Karten."
+  },
+  "VT3-119": {
+    "antwort": [65, 115],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 'überdeckter Winkel' als nur den Teil, den eines der beiden Quadrate allein bedeckt, käme 25° heraus.",
+    "lesen": "zweimal",
+    "unsicher": "schwer: Zeichnung fehlt. Gemeinsamer Winkel 90° − 25° = 65°, zusammen überdeckt 90° + 25° = 115°, aus dem Text abgeleitet."
+  },
+  "VT3-120": {
+    "antwort": 20,
+    "unbekannte_woerter": ["Nebenwinkel"],
+    "zweite_lesart": "Liest man 'Nebenwinkel' als Winkel zu 360°, kommt ebenfalls 20 heraus.",
+    "lesen": "einmal",
+    "unsicher": "mittel: 'Nebenwinkel' ist nicht erklärt (die Karte kennt nur 'Nachbarwinkel', zusammen 180°). Rechnung: 180 − 3α = (180 − α) − 40, also α = 20."
+  },
+  "VT3-121": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Geodreieck", "Skala", "Skalen"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: Geodreieck und Skala sind nicht erklärt. Antwort B folgt aus 'deutlich stumpf' und 180° − 64° = 116°."
+  },
+  "VT3-122": {
+    "antwort": "A",
+    "unbekannte_woerter": ["spitz"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: 'spitz' ist nicht erklärt, für die Antwort aber nicht entscheidend."
+  },
+  "VT3-123": {
+    "antwort": [2, 1],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Liest man 180° als stumpf (Zeile 2 'bis einschließlich 180°'), kämen 2 stumpfe Winkel heraus.",
+    "lesen": "zweimal",
+    "unsicher": "mittel: Die Karte sagt 'stumpf: zwischen 90° und 180°', die Merkzeile sagt 180° ist gestreckt. Ich habe 180° nicht als stumpf gezählt."
+  },
+  "VT3-124": {
+    "antwort": [2, 180],
+    "unbekannte_woerter": ["Umdrehung"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine echte Unsicherheit; 2 · 360° = 720°, 900° − 720° = 180°."
+  },
+  "VT3-125": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht: keine Unsicherheit bei der Antwort."
+  },
+  "VT3-126": {
+    "antwort": [90, 120],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel: keine echte Unsicherheit; x + (x + 30) = 210 ergibt x = 90."
+  }
+}

@@ -8,7 +8,7 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- zwei_schritte ----------------
 B.zahl("zwei_schritte", "test", 3, "transfer", None,
-       "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele ganze km kann man höchstens fahren, wenn man höchstens 53 € zahlen will?",
+       "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele km kann man höchstens fahren, wenn man höchstens 53 € zahlen will? Es zählen nur ganze Kilometer.",
        11, "(47 − 3) : 4",
        [(12, "(47 − 3) : 4 + 1", "47 : 4 = 11,75 aufgerundet statt abgerundet; mit 12 km kostet die Fahrt 54 €"),
         (47, "53 − 6", "nur die Grundgebühr abgezogen und nicht durch 4 geteilt"),
@@ -52,13 +52,13 @@ B.zahl("zwei_schritte", "sicherung", 3, "parameter", None,
 
 # ---------------- einsetzen ----------------
 B.zahl("einsetzen", "test", 3, "transfer", "anwenden",
-       "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in 30 Minuten. Wie groß ist v?",
-       24, "12 : (30 : 60)",
-       [(0.4, "12 : 30", "die 30 Minuten als 30 Stunden eingesetzt"),
-        (360, "12 · 30", "mit 30 Minuten malgenommen statt durch die Zeit in Stunden zu teilen"),
-        (42, "12 + 30", "Strecke und Zeit addiert")],
-       "Die Zeit muss in Stunden stehen: 30 Minuten sind 0,5 h. Dann ist v = 12 : 0,5 = 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
-       einheit="km/h")["idee"] = "einheiten|Minuten vor dem Einsetzen in Stunden umrechnen"
+       "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in einer halben Stunde (0,5 h). Wie groß ist v?",
+       24, "12 : 0,5",
+       [(6, "12 · 0,5", "mit der Zeit malgenommen statt durch sie geteilt"),
+        (11.5, "12 − 0,5", "die Zeit von der Strecke abgezogen"),
+        (12.5, "12 + 0,5", "Strecke und Zeit addiert")],
+       "Es ist v = s : t = 12 : 0,5. Durch 0,5 teilen heißt: Wie oft passt eine halbe Stunde in eine Stunde, also verdoppeln: 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
+       einheit="km/h")["idee"] = "einsetzen|durch einen Dezimalbruch teilen"
 B.luecken("einsetzen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Für ein Rechteck gilt A = a · b (A Fläche in cm², a und b Seiten in cm). Ein Kind berechnet b für A = 48 cm² und a = 6 cm.\n" +
           "Zeile 1: Umgestellt gilt b = A − a.\nZeile 2: Einsetzen: b = 48 − 6.\nZeile 3: Also ist b = 42 cm.\n" + ZF + "wie lang ist b richtig?",

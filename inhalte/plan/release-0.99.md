@@ -159,3 +159,22 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 | lernen/schule.js | bdfe6321146ddeff32c50a7dadacabdc |
 | app.js | 9719d3e816f126f3f1de4161f0b25171 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
+
+## Release 0.99.7 (Cache v201, nicht live) – Rücknahme = 0.99.6 (Cache v200)
+- **„Was wackelt“ Fassung A** (Entwurf 6, Zweig helfer-cockpit-entwurf6; Felder nach `inhalte/plan/cockpit-s3-schnittstelle.md`, COCKPIT-S3 freigegeben, noch nicht eingespielt – abwärtsverträglich):
+  - Mit S3 (erkannt an `stand` je Flug bzw. `antworten_gesamt` je Etappe) je Etappe eine graue Zeile: „✓ 21.11.“ (gelandet am, letzte gespeicherte Landung; `gesetzt` → „✓ gesetzt …“; `unbekannt` nur das Datum; nie gelandet oder wieder offen: nichts), „↻ n“ mit Fälligkeit (Lerntage haben Vorrang: `wdh_faellig` → „fällig“, sonst „in n Lerntagen“, nur ohne Lerntagzählung „fällig am …“), „n Aufg.“ (`antworten_gesamt`). Je Flug der Stand: „4 von 13 gelandet“ / „⚑ Flugtest offen“ / „✓ fertig seit …“ (keine Etappennummer). Ohne S3 keine Zusatzzeile, kein Stand.
+  - Immer: Flug-Kopf = Summe der darunter angezeigten Etappen des Abschnitts („2 Etappen: 5 von 24 falsch · 21 %“, Stufen ebenso) statt des ganzen Flugs; Gewichtung erklärt aus `regeln.flugtest_gewicht` („Flugtest zählt doppelt“ / „… n-fach“); Fenster aus `fenster.lerntage` („Letzte 20 Lerntage“), ohne Wert „im Fenster“ (nicht mehr fest 10).
+  - Höhe je Etappe bei 390 px: +14 px (eine Zeile, 12 px/14 px), bei 820 px +8 px; lange Zeilen (gesetzt mit Lerntagen) können bei 390 px umbrechen.
+- **STUFE3-REGEL Schritt 2 (Kinder-Ansicht)** nach `inhalte/plan/stufe3-regel.md`, Abschnitt 5: Liefert der Server je Übung `schwer_zaehlt`, gilt allein dieses Feld – Auswahl der schweren Bordkarte nur aus anbietbaren Übungen mit `schwer_zaehlt` (nicht gelöst, nicht schon als eigene Lösung gezählt, kein Knobel; kein Ersatz „schwer“), Markierung „schwer“ nur dort (sonst „Stufe 3“), Versprechen „noch eine schwere Bordkarte richtig“ nur, wenn eine solche Übung anbietbar ist. Ohne Feld wie bisher. Nach jedem Schreibaufruf ist der Speicher des Kindes verworfen; die Einheit wird beim nächsten Öffnen frisch gelesen. Eine offene Übungsansicht arbeitet bis dahin mit dem beim Öffnen gelesenen Stand weiter.
+- Versionen 0.99.7 überall, Cache v201.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | 507329d7e7e03ccf6de54f1b846ddf06 |
+| style.css | efb37499025eb7ee4d750ab97fc24139 |
+| sw.js | 78a05d4c228bc28e275c2996fb458fa7 |
+| index.html | 545b3ce6b47d433c19a507e6fb2667f0 |
+| lernen/index.html | 60cb6a3d46d91d90461a2edc68593515 |
+| lernen/schule.js | e5d90a31c0209b0075ee6e302041e0f2 |
+| app.js | e1e6480c67f234bafbb99351d70e22d9 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

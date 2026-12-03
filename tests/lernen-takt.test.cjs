@@ -7,7 +7,7 @@ const path = require('node:path');
 const quelle = fs.readFileSync(path.resolve(__dirname, '..', 'lernen.js'), 'utf8');
 const stueck = (von, bis) => { const a = quelle.indexOf(von), b = quelle.indexOf(bis, a); assert.ok(a >= 0 && b > a, von); return quelle.slice(a, b); };
 const zeile = (von) => { const a = quelle.indexOf(von); assert.ok(a >= 0, von); return quelle.slice(a, quelle.indexOf('\n', a)); };
-const code = [stueck('const LERN_TYP = {', '// Stufenzeichen'), zeile('const lernBauplan = '), zeile('const lernIstSchwer = '),
+const code = [stueck('const LERN_TYP = {', '// Stufenzeichen'), zeile('const lernBauplan = '), zeile('const lernIstSchwer = '), zeile('const lernSchwerFeld = '), zeile('const lernSchwerZaehlt = '), zeile('const lernSchwerAnbietbar = '), // 0.99.7: STUFE3-REGEL
   stueck('const lernSollStufe = ', '// W176 Teil 3: Ist jetzt eine Mischkarte dran?')].join('\n');
 // Bezug: die Auswahl, wie sie bis 0.93.8 war (wörtlich), damit „alter Server = unverändert“ prüfbar bleibt
 const ALT = String.raw`

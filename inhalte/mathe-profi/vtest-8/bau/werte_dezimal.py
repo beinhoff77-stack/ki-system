@@ -58,17 +58,19 @@ X[90] = Fr(5 * 3, 8)
 
 # dezimal_zu_bruch
 mitte = (D("0.34") + D("0.41")) / 2
-X[91] = list(dez_bruch(mitte, 3))
+X[94] = list(dez_bruch(mitte, 3))
+zahl = 2 * D("0.375") - D("0.41")
+X[91] = [int(zahl * 10), int(zahl * 100 % 10), *dez_bruch(zahl, 2)]
 assert Fr(6, 100) == Fr(3, 50) != Fr(60, 100)
 X[92] = [3, *dez_bruch("0.06", 2)]
 assert Fr(40, 100) == Fr(2, 5) != Fr(4, 100)
 X[93] = opt("Falsch, denn 0,40 sind 40/100")
-X[94] = [d for d in range(10) if D("0.%d5" % d) == D(3) / 20][0]
 b = Fr(D("0.125"))
-X[95] = [b.numerator, b.denominator, 2 / (D(1) / D(b.denominator))]
+X[95] = 2 * b.denominator
 
 # merkwerte
-X[96] = [Fr(1, 8) * 240, Fr(15, 100) * 240]
+pr = [p for p in range(1, 1000) if Fr(1, 8) * p == 30][0]
+X[96] = [pr, Fr(15, 100) * pr]
 assert Fr(1, 4) == D("0.25") and Fr(1, 8) == D("0.125") and D("0.25") / 2 == D("0.125")
 X[97] = [3, 1, 2, 5]
 assert Fr(1, 4) == Fr(25, 100) and Fr(2, 5) != Fr(1, 4)

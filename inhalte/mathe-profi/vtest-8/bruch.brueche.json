@@ -14,12 +14,12 @@
    "thema": "bruch.brueche",
    "lernkarte": "bruchteil_von",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "bruchteil_von",
     "t": "bruchteil_von",
@@ -27,51 +27,59 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Päckchen hat 60 Sammelkarten. Mia bekommt 1/4 aller Karten, Jan bekommt 1/3 aller Karten. Den Rest bekommt Lea. Wie viele Karten bekommt Mia, und wie viele bleiben für Lea?",
-     "schablone": "Mia: □ Karten, Lea: □ Karten",
+     "text": "Aus 56 kg Mehl nimmt ein Kind einen Bruchteil mit dem Nenner 8 und erhält 35 kg. Wie heißt der Zähler? Wie viele Kilogramm Mehl bleiben übrig?",
+     "schablone": "Zähler: □, übrig: □ kg",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Mia: 60 : 4 = 15 Karten. Jan: 60 : 3 = 20 Karten. Zusammen 15 + 20 = 35 Karten. Für Lea bleiben 60 - 35 = 25 Karten.",
+    "w": "Ein Achtel von 56 kg ist 56 : 8 = 7 kg. 35 kg sind 35 : 7 = 5 solche Teile: Der Zähler ist 5. Übrig bleiben 56 - 35 = 21 kg.",
     "o": {
      "werte": [
-      15,
-      25
+      5,
+      21
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.schreibweisen",
    "loesung_rechnung": [
-    "60 : 4",
-    "60 - 60 : 4 - 60 : 3"
+    "35 : (56 : 8)",
+    "56 - 35"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 20,
-     "rechnung": "60 : 3",
-     "beschreibung": "Jans Bruchteil 1/3 statt Mias 1/4 berechnet",
+     "antwort": 35,
+     "rechnung": "35",
+     "beschreibung": "die erhaltene Menge als Zähler genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "rechnung": "56 : 8",
+     "beschreibung": "nur den Wert eines Achtels genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 45,
-     "rechnung": "60 - 60 : 4",
-     "beschreibung": "nur Mias Karten abgezogen, Jans vergessen",
+     "antwort": 35,
+     "rechnung": "35",
+     "beschreibung": "die genommene Menge als Rest genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 40,
-     "rechnung": "60 - 60 : 3",
-     "beschreibung": "nur Jans Karten abgezogen, Mias vergessen",
+     "antwort": 7,
+     "rechnung": "56 : 8",
+     "beschreibung": "nur den Wert eines Achtels als Rest genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|zwei Bruchteile und der Rest"
+   "idee": "umkehr|Zähler aus dem Ergebnis bestimmen"
   },
   {
    "kennung": "VT8-002",
@@ -219,52 +227,63 @@
    "thema": "bruch.brueche",
    "lernkarte": "bruchteil_von",
    "pool": "sicherung",
-   "typ": "umkehr",
-   "form": "umkehren",
-   "stufe": 2,
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "abgrenzung": "Die Übungen berechnen einen Bruchteil einer Größe: durch den Nenner, mal den Zähler. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "bruchteil_von",
     "t": "bruchteil_von",
     "p": "sicherung",
-    "s": 2,
-    "y": "zahl",
+    "s": 3,
+    "y": "luecken",
     "f": {
-     "text": "Ein Kind hat 56 kg Mehl gewogen. Es nimmt einen Bruchteil mit dem Nenner 8 und erhält 35 kg. Wie heißt der Zähler?"
+     "text": "Ein Päckchen hat 60 Sammelkarten. Mia bekommt 1/4 aller Karten, Jan bekommt 1/3 aller Karten. Lea bekommt alle Karten, die nach Mia und Jan übrig bleiben. Wie viele Karten bekommt Mia, und wie viele bleiben für Lea?",
+     "schablone": "Mia: □ Karten, Lea: □ Karten",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Ein Achtel von 56 kg ist 56 : 8 = 7 kg. 35 kg sind 35 : 7 = 5 solche Teile. Der Zähler ist 5. Probe: 5 · 7 = 35 kg.",
+    "w": "Mia: 60 : 4 = 15 Karten. Jan: 60 : 3 = 20 Karten. Zusammen 15 + 20 = 35 Karten. Für Lea bleiben 60 - 35 = 25 Karten.",
     "o": {
-     "wert": 5
+     "werte": [
+      15,
+      25
+     ]
     }
    },
    "regel": "id.zahlen.schreibweisen",
-   "loesung_rechnung": "35 : (56 : 8)",
+   "loesung_rechnung": [
+    "60 : 4",
+    "60 - 60 : 4 - 60 : 3"
+   ],
    "fehlbilder": [
     {
-     "antwort": 35,
-     "rechnung": "35",
-     "beschreibung": "die gewogene Menge als Zähler genommen",
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "60 : 3",
+     "beschreibung": "Jans Bruchteil 1/3 statt Mias 1/4 berechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 7,
-     "rechnung": "56 : 8",
-     "beschreibung": "nur den Wert eines Teils genannt",
+     "luecke": 2,
+     "antwort": 45,
+     "rechnung": "60 - 60 : 4",
+     "beschreibung": "nur Mias Karten abgezogen, Jans vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "8",
-     "beschreibung": "den Nenner als Zähler genannt",
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "60 - 60 : 3",
+     "beschreibung": "nur Jans Karten abgezogen, Mias vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Zähler aus dem Ergebnis bestimmen"
+   "idee": "transfer|zwei Bruchteile und der Rest"
   },
   {
    "kennung": "VT8-005",
@@ -284,7 +303,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Verein hat 60 Mitglieder, 2/5 davon sind unter 12 Jahre alt. Nächstes Jahr hat der Verein 15 Mitglieder mehr, und 2/5 bleiben unter 12. Wie viele Kinder unter 12 sind es dann mehr als heute?"
+     "text": "Ein Verein hat 60 Mitglieder, 2/5 davon sind unter 12 Jahre alt. Nächstes Jahr hat der Verein 15 Mitglieder mehr, und 2/5 bleiben unter 12. Um wie viele Kinder unter 12 Jahren ist die Zahl dann größer als heute (nur dieser Unterschied)?"
     },
     "w": "Heute: 60 : 5 · 2 = 24 Kinder. Nächstes Jahr: 75 : 5 · 2 = 30 Kinder. Unterschied 30 - 24 = 6.",
     "o": {
@@ -336,7 +355,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil der Jungen spielt Fußball? Kürze beide Brüche, so weit es geht.",
+     "text": "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil der Jungen spielt Fußball? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
      "schablone": "Jungen: □/□ der Klasse, Fußballer: □/□ der Jungen",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -604,7 +623,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Tabelle zeigt, wie viele Früchte im Obstkorb liegen. Welcher Anteil sind Birnen? Welcher Anteil sind Äpfel und Bananen zusammen? Kürze beide Brüche, so weit es geht.",
+     "text": "Die Tabelle zeigt, wie viele Früchte im Obstkorb liegen. Welcher Anteil sind Birnen? Welcher Anteil sind Äpfel und Bananen zusammen? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
      "schablone": "Birnen: □/□, Äpfel und Bananen: □/□",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -1288,8 +1307,8 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Alle Brüche in der Tabelle sind gleich 2/3. Die Zähler und Nenner stehen in zwei Zeilen. Ergänze die drei fehlenden Zahlen.",
-     "schablone": "Fehlende Zahlen: □, □, □",
+     "text": "Alle Brüche in der Tabelle sind gleich 2/3. Die Zähler und Nenner stehen in zwei Zeilen. Ergänze die drei fehlenden Zahlen in der Reihenfolge der Felder.",
+     "schablone": "Nenner von Bruch 2: □, Zähler von Bruch 3: □, Nenner von Bruch 4: □",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",
@@ -1366,12 +1385,12 @@
    "thema": "bruch.brueche",
    "lernkarte": "ggt",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "ggt",
     "t": "ggt",
@@ -1379,40 +1398,46 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Aus 48 roten und 72 grünen Fliesen sollen möglichst viele gleiche Streifen gelegt werden. Jeder Streifen hat gleich viele rote und gleich viele grüne Fliesen, und es bleibt keine Fliese übrig. Wie viele Streifen sind es, und wie viele Fliesen jeder Farbe liegen in einem Streifen?",
-     "schablone": "Streifen: □, rote je Streifen: □, grüne je Streifen: □",
+     "text": "In einer Packung sind 36 Kekse, in einer zweiten Packung sind mehr als 40 und weniger als 60 Kekse. Aus allen Keksen sollen möglichst viele gleiche Tüten entstehen, ohne dass Kekse übrig bleiben. Es sind genau 12 Tüten. Wie viele Kekse sind in der zweiten Packung? Wie viele Kekse kommen in eine Tüte?",
+     "schablone": "Zweite Packung: □ Kekse, eine Tüte: □ Kekse",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Teiler von 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Teiler von 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Der größte gemeinsame Teiler ist 24. 24 Streifen, je 48 : 24 = 2 rote und 72 : 24 = 3 grüne Fliesen.",
+    "w": "Möglichst viele gleiche Tüten ohne Rest: Die Zahl der Tüten ist der ggT beider Packungen, also 12. Die zweite Zahl ist ein Vielfaches von 12 über 40 und unter 60: 48. Alle Kekse: 36 + 48 = 84, auf 12 Tüten sind es 84 : 12 = 7 Kekse je Tüte.",
     "o": {
      "werte": [
-      24,
-      2,
-      3
+      48,
+      7
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.bausteine",
    "loesung_rechnung": [
-    "24",
-    "48 : 24",
-    "72 : 24"
+    "12 · 4",
+    "(36 + 48) : 12"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
      "antwort": 12,
      "rechnung": "12",
-     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
+     "beschreibung": "die Zahl der Tüten als Packung genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 48,
-     "rechnung": "48",
-     "beschreibung": "die größte Zahl aus nur einer Liste genommen",
+     "antwort": 42,
+     "rechnung": "36 + 6",
+     "beschreibung": "irgendeine Zahl über 40 gewählt, aber der ggT mit 36 ist nicht 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "36 : 12",
+     "beschreibung": "nur die Kekse der ersten Packung je Tüte genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1420,20 +1445,12 @@
      "luecke": 2,
      "antwort": 4,
      "rechnung": "48 : 12",
-     "beschreibung": "mit 12 Streifen gerechnet",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 3,
-     "antwort": 6,
-     "rechnung": "72 : 12",
-     "beschreibung": "mit 12 Streifen gerechnet",
+     "beschreibung": "nur die Kekse der zweiten Packung je Tüte genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Streifen aus zwei Farben"
+   "idee": "umkehr|zweite Zahl aus dem ggT"
   },
   {
    "kennung": "VT8-022",
@@ -1585,52 +1602,73 @@
    "thema": "bruch.brueche",
    "lernkarte": "ggt",
    "pool": "sicherung",
-   "typ": "umkehr",
-   "form": "umkehren",
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "abgrenzung": "Die Übungen suchen den größten gemeinsamen Teiler zweier Zahlen mit Teilerlisten. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "ggt",
     "t": "ggt",
     "p": "sicherung",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Der ggT von 36 und einer zweiten Zahl ist 12. Die zweite Zahl liegt zwischen 40 und 60. Wie heißt sie?"
+     "text": "Aus 48 roten und 72 grünen Fliesen sollen möglichst viele gleiche Streifen gelegt werden. Jeder Streifen hat gleich viele rote und gleich viele grüne Fliesen, und es bleibt keine Fliese übrig. Wie viele Streifen sind es, und wie viele Fliesen jeder Farbe liegen in einem Streifen?",
+     "schablone": "Streifen: □, rote je Streifen: □, grüne je Streifen: □",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die zweite Zahl muss durch 12 teilbar sein: 36, 48, 60. Zwischen 40 und 60 liegt nur 48. Probe: Teiler von 36 und 48 haben den größten gemeinsamen Teiler 12.",
+    "w": "Teiler von 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Teiler von 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Der größte gemeinsame Teiler ist 24. 24 Streifen, je 48 : 24 = 2 rote und 72 : 24 = 3 grüne Fliesen.",
     "o": {
-     "wert": 48
+     "werte": [
+      24,
+      2,
+      3
+     ]
     }
    },
    "regel": "id.zahlen.bausteine",
-   "loesung_rechnung": "12 · 4",
+   "loesung_rechnung": [
+    "24",
+    "48 : 24",
+    "72 : 24"
+   ],
    "fehlbilder": [
     {
-     "antwort": 60,
-     "rechnung": "12 · 5",
-     "beschreibung": "ein Vielfaches von 12 gewählt, das aber nicht zwischen 40 und 60 liegt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 42,
-     "rechnung": "36 + 6",
-     "beschreibung": "keinen gemeinsamen Teiler 12 beachtet",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
+     "luecke": 1,
      "antwort": 12,
      "rechnung": "12",
-     "beschreibung": "den ggT selbst als Zahl genannt",
+     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 48,
+     "rechnung": "48",
+     "beschreibung": "die größte Zahl aus nur einer Liste genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "48 : 12",
+     "beschreibung": "mit 12 Streifen gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "72 : 12",
+     "beschreibung": "mit 12 Streifen gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|zweite Zahl aus dem ggT"
+   "idee": "transfer|Streifen aus zwei Farben"
   },
   {
    "kennung": "VT8-025",
@@ -1648,47 +1686,36 @@
     "t": "ggt",
     "p": "sicherung",
     "s": 2,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Zwei Bänder, 45 cm und 75 cm lang, sollen in lauter gleich lange Stücke geschnitten werden. Die Stücke sollen so lang wie möglich sein, und nichts bleibt übrig. Wie lang ist ein Stück, und wie viele Stücke gibt es insgesamt?",
-     "schablone": "Ein Stück: □ cm, Stücke insgesamt: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Zwei Bänder, 45 cm und 75 cm lang, sollen in lauter gleich lange Stücke geschnitten werden. Die Stücke sollen so lang wie möglich sein, und nichts bleibt übrig. Wie viele Stücke gibt es insgesamt?"
     },
     "w": "Teiler von 45: 1, 3, 5, 9, 15, 45. Teiler von 75: 1, 3, 5, 15, 25, 75. ggT = 15. Aus 45 cm werden 3 Stücke, aus 75 cm werden 5 Stücke: 8 Stücke.",
     "o": {
-     "werte": [
-      15,
-      8
-     ]
+     "wert": 8
     }
    },
    "regel": "id.zahlen.bausteine",
-   "loesung_rechnung": [
-    "15",
-    "45 : 15 + 75 : 15"
-   ],
+   "loesung_rechnung": "45 : 15 + 75 : 15",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 5,
-     "rechnung": "5",
-     "beschreibung": "einen gemeinsamen Teiler genommen, aber nicht den größten",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
      "antwort": 24,
      "rechnung": "120 : 5",
-     "beschreibung": "mit Stücken von 5 cm gerechnet",
+     "beschreibung": "mit Stücken von nur 5 cm gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
      "antwort": 2,
      "rechnung": "2",
      "beschreibung": "nur zwei Bänder gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "die Länge eines Stücks genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -2458,11 +2485,11 @@
       "zeilen": [
        [
         "1",
-        "Von 4 nach 20 geht es um 16 mehr."
+        "Es gilt 20 - 4 = 16."
        ],
        [
         "2",
-        "Dann rechne ich 3 + 16 = 19."
+        "Dann addiere ich bei der 3 auch 16 und erhalte 3 + 16 = 19."
        ],
        [
         "3",
@@ -2489,7 +2516,7 @@
      "luecke": 1,
      "antwort": 1,
      "rechnung": "1",
-     "beschreibung": "Zeile 1 gewählt, aber 20 - 4 = 16 stimmt",
+     "beschreibung": "Zeile 1 gewählt, aber 20 - 4 = 16 stimmt; falsch ist erst der Schluss daraus",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -2650,7 +2677,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Für 3 Kinder braucht man 2 Pizzen. Beim Schulfest sollen genauso viele Pizzen je Kind verteilt werden. Wie viele Kinder werden mit 8 Pizzen satt?"
+     "text": "3 Kinder essen zusammen 2 Pizzen. Wie viele Kinder essen 8 Pizzen, wenn jedes Kind gleich viel isst?"
     },
     "w": "Von 2 Pizzen nach 8 Pizzen gilt mal 4. Kinder: 3 · 4 = 12. Also 3 : 2 = 12 : 8.",
     "o": {
@@ -3017,12 +3044,12 @@
    "thema": "bruch.brueche",
    "lernkarte": "kgv",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen suchen das kleinste gemeinsame Vielfache zweier Zahlen. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "kgv",
     "t": "kgv",
@@ -3030,53 +3057,59 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Rad A hat 12 Zähne, Rad B hat 20 Zähne. Beide greifen ineinander. Eine Markierung an beiden Rädern steht am Start gegenüber. Nach wie vielen Zähnen stehen die Markierungen zum ersten Mal wieder gegenüber? Wie viele Umdrehungen haben dann Rad A und Rad B gemacht?",
-     "schablone": "Nach □ Zähnen, Rad A: □ Umdrehungen, Rad B: □ Umdrehungen",
+     "text": "Zwei Zahnräder greifen ineinander, Rad A hat 12 Zähne. Am Start ist an jedem Rad eine Markierung am Berührpunkt. Zum ersten Mal wieder sind beide Markierungen am Berührpunkt, wenn Rad A 5 Umdrehungen und Rad B 4 Umdrehungen gemacht hat. Wie viele Zähne sind dabei am Berührpunkt vorbeigelaufen? Wie viele Zähne hat Rad B?",
+     "schablone": "Vorbeigelaufene Zähne: □, Zähne von Rad B: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Vielfache von 20: 20, 40, 60. Vielfache von 12: 12, 24, 36, 48, 60. Das kgV ist 60. Rad A: 60 : 12 = 5 Umdrehungen, Rad B: 60 : 20 = 3 Umdrehungen.",
+    "w": "Rad A hat 5 · 12 = 60 Zähne am Berührpunkt vorbeilaufen lassen. Rad B hat in derselben Zeit 4 Umdrehungen gemacht, also 60 : 4 = 15 Zähne. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60).",
     "o": {
      "werte": [
       60,
-      5,
-      3
+      15
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.bausteine",
    "loesung_rechnung": [
-    "60",
-    "60 : 12",
-    "60 : 20"
+    "12 · 5",
+    "60 : 4"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 240,
-     "rechnung": "12 · 20",
-     "beschreibung": "das Produkt statt des kleinsten Vielfachen genommen",
+     "antwort": 48,
+     "rechnung": "12 · 4",
+     "beschreibung": "mit den 4 Umdrehungen von Rad B gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 17,
+     "rechnung": "12 + 5",
+     "beschreibung": "Zähne und Umdrehungen addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 3,
-     "rechnung": "60 : 20",
-     "beschreibung": "die Umdrehungen vertauscht",
+     "antwort": 12,
+     "rechnung": "60 : 5",
+     "beschreibung": "durch die Umdrehungen von Rad A geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 3,
-     "antwort": 5,
-     "rechnung": "60 : 12",
-     "beschreibung": "die Umdrehungen vertauscht",
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "60 : 3",
+     "beschreibung": "mit einer falschen Umdrehungszahl gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Zahnräder"
+   "idee": "umkehr|Zähne aus den Umdrehungen"
   },
   {
    "kennung": "VT8-047",
@@ -3661,12 +3694,12 @@
    "thema": "bruch.brueche",
    "lernkarte": "zahlenstrahl",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "zahlenstrahl",
     "t": "zahlenstrahl",
@@ -3674,53 +3707,59 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt beim 14. Strich rechts von der 0. Schreibe P als gemischte Zahl, den Bruchteil vollständig gekürzt.",
-     "schablone": "P = □ □/□",
+     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt bei 2 1/3. Der wievielte Strich rechts von 0 ist das? Der Punkt Q liegt 3 Striche weiter rechts als P. Welchen Zähler hat Q als Bruch mit dem Nenner 6?",
+     "schablone": "P liegt beim □. Strich, Q = □/6",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "14 Sechstel sind 2 Ganze (12 Sechstel) und 2 Sechstel. 2/6 gekürzt durch 2 ist 1/3. P = 2 1/3.",
+    "w": "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt beim 14. Strich. Q liegt 3 Striche weiter, beim 17. Strich: Q = 17/6.",
     "o": {
      "werte": [
-      2,
-      1,
-      3
+      14,
+      17
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.zahlengerade",
    "loesung_rechnung": [
-    "(14 - 2) : 6",
-    "2 : 2",
-    "6 : 2"
+    "2 · 6 + 2",
+    "14 + 3"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 14,
-     "rechnung": "14",
-     "beschreibung": "den Strich als Ganze genommen",
+     "antwort": 7,
+     "rechnung": "2 · 3 + 1",
+     "beschreibung": "mit dem Nenner 3 statt 6 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "rechnung": "2 · 6 + 1",
+     "beschreibung": "den Zähler 1 ohne Erweitern addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 2,
-     "rechnung": "2",
-     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
+     "antwort": 10,
+     "rechnung": "7 + 3",
+     "beschreibung": "mit dem Strich 7 von P gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 3,
-     "antwort": 6,
-     "rechnung": "6",
-     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
+     "luecke": 2,
+     "antwort": 16,
+     "rechnung": "13 + 3",
+     "beschreibung": "mit dem Strich 13 von P gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Strich zählen, umwandeln und kürzen"
+   "idee": "umkehr|Strich und Bruch verbinden"
   },
   {
    "kennung": "VT8-057",
@@ -3826,13 +3865,13 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ina sagt: „7/4 liegt beim 7. Strich, wenn der Zahlenstrahl von 0 bis 1 in 4 Stücke geteilt ist.“ Was stimmt?"
+     "text": "Ein Zahlenstrahl reicht von 0 bis 2 und ist in Viertel geteilt. Ina sagt: „7/4 liegt zwischen 0 und 1, denn ein Bruch ist immer kleiner als 1.“ Was stimmt?"
     },
-    "w": "Vom 0 an 4 Stücke gehen heißt bei 1 sein. Für 7/4 muss man den Strahl nach rechts verlängern: noch 3 Viertel über die 1 hinaus.",
+    "w": "Vom 0 an liegen 4 Viertel bei der 1. Mit 7 Vierteln geht man noch 3 Viertel über die 1 hinaus, also zwischen 1 und 2. 8 Viertel wären die 2.",
     "a": [
-     "Richtig, denn der Zähler 7 sagt, wie viele Stücke man geht.",
-     "Falsch, denn der Strahl hat nur 4 Striche und mehr gibt es nicht.",
-     "Richtig, denn man geht immer bis zum Nenner.",
+     "Richtig, denn ein Bruch ist immer kleiner als 1.",
+     "Falsch, denn 7/4 liegt genau bei der 2, denn 7 ist fast 8.",
+     "Richtig, denn man zählt 7 Striche von der 2 nach links.",
      "Falsch, denn 4 Viertel sind schon 1, und 7/4 liegt weiter rechts."
     ],
     "o": {
@@ -3843,22 +3882,22 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Richtig, denn der Zähler 7 sagt, wie viele Stücke man geht.",
-     "beschreibung": "übersehen, dass der Strahl nur bis 1 geht",
+     "antwort": "Richtig, denn ein Bruch ist immer kleiner als 1.",
+     "beschreibung": "gemeint, jeder Bruch liege vor der 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Falsch, denn der Strahl hat nur 4 Striche und mehr gibt es nicht.",
-     "beschreibung": "nur die Striche bis 1 gesehen",
+     "antwort": "Falsch, denn 7/4 liegt genau bei der 2, denn 7 ist fast 8.",
+     "beschreibung": "7/4 mit 8/4 = 2 gleichgesetzt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Richtig, denn man geht immer bis zum Nenner.",
-     "beschreibung": "Zähler und Nenner verwechselt",
+     "antwort": "Richtig, denn man zählt 7 Striche von der 2 nach links.",
+     "beschreibung": "von der falschen Seite gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -3870,52 +3909,65 @@
    "thema": "bruch.brueche",
    "lernkarte": "zahlenstrahl",
    "pool": "sicherung",
-   "typ": "umkehr",
-   "form": "umkehren",
+   "typ": "transfer",
+   "form": "anwenden",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1 Rationale Zahlen (Brüche und Anteile)",
-   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "abgrenzung": "Die Übungen tragen Brüche am Zahlenstrahl ein und lesen sie ab. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "zahlenstrahl",
     "t": "zahlenstrahl",
     "p": "sicherung",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Ein Zahlenstrahl von 0 bis 2 ist in 16 gleiche Stücke geteilt. Der Punkt Q liegt bei 7/4. Der wievielte Strich rechts von 0 ist das?"
+     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt beim 14. Strich rechts von der 0. Schreibe P als gemischte Zahl, den Bruchteil so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl geteilt, bis es nicht mehr geht).",
+     "schablone": "P = □ □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Eine Einheit hat 8 Stücke (16 : 2), ein Stück ist 1/8. 7/4 = 14/8, also 14 Stücke. Der 14. Strich liegt noch vor dem Ende bei 16.",
+    "w": "14 Sechstel sind 2 Ganze (12 Sechstel) und 2 Sechstel. 2/6 gekürzt durch 2 ist 1/3. P = 2 1/3.",
     "o": {
-     "wert": 14
+     "werte": [
+      2,
+      1,
+      3
+     ]
     }
    },
    "regel": "id.zahlen.zahlengerade",
-   "loesung_rechnung": "7 · 2",
+   "loesung_rechnung": [
+    "(14 - 2) : 6",
+    "2 : 2",
+    "6 : 2"
+   ],
    "fehlbilder": [
     {
-     "antwort": 7,
-     "rechnung": "7",
-     "beschreibung": "den Zähler als Strich genommen",
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "14",
+     "beschreibung": "den Strich als Ganze genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 28,
-     "rechnung": "7 · 4",
-     "beschreibung": "Zähler mal Nenner gerechnet",
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 16,
-     "rechnung": "16",
-     "beschreibung": "das Ende des Strahls genommen",
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "den Bruchteil nicht gekürzt (2/6)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Strich zu einem Bruch finden"
+   "idee": "transfer|Strich zählen, umwandeln und kürzen"
   },
   {
    "kennung": "VT8-060",
@@ -3933,36 +3985,19 @@
     "t": "zahlenstrahl",
     "p": "sicherung",
     "s": 2,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km. Das wievielte Schild ist das? Wie viele Fünftelkilometer sind es von der Hütte bis zum Ziel bei 3 km?",
-     "schablone": "Hütte beim □. Schild, bis zum Ziel □ Fünftelkilometer",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km, das Ziel bei 3 km. Wie viele Fünftelkilometer sind es von der Hütte bis zum Ziel?"
     },
-    "w": "Ein Schild je Fünftelkilometer: 8/5 km ist das 8. Schild. Das Ziel 3 km = 15/5 km. Von 8/5 bis 15/5 sind es 7 Fünftelkilometer.",
+    "w": "Das Ziel 3 km = 15/5 km. Die Hütte liegt bei 8/5 km. Von 8/5 bis 15/5 sind es 7 Fünftelkilometer.",
     "o": {
-     "werte": [
-      8,
-      7
-     ]
+     "wert": 7
     }
    },
    "regel": "id.zahlen.zahlengerade",
-   "loesung_rechnung": [
-    "8",
-    "15 - 8"
-   ],
+   "loesung_rechnung": "15 - 8",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 5,
-     "rechnung": "5",
-     "beschreibung": "den Nenner als Nummer des Schilds genommen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
      "antwort": 15,
      "rechnung": "15",
      "beschreibung": "alle Fünftelkilometer des Weges genannt",
@@ -3970,10 +4005,16 @@
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
      "antwort": 3,
      "rechnung": "3",
      "beschreibung": "die Kilometer des Weges genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "die Fünftelkilometer bis zur Hütte genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -4162,12 +4203,12 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Lena sagt: „5/8 bedeutet 8 : 5, denn der Bruchstrich heißt geteilt, und die größere Zahl steht vorne.“ Was ist falsch?"
+     "text": "Lena sagt: „5/8 bedeutet 8 : 5, denn der Bruchstrich heißt geteilt, und die größere Zahl steht vorne.“ Wie ist es richtig?"
     },
     "w": "Jeder Bruch ist ein Quotient: a/b = a : b. 5/8 ist 5 : 8, also 5 Pizzen für 8 Kinder.",
     "a": [
      "Der Bruchstrich bedeutet 5 : 8, denn der Zähler wird geteilt: 5 Pizzen auf 8 Kinder.",
-     "Nichts ist falsch, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
+     "Es stimmt so, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
      "Der Bruchstrich bedeutet 5 - 8, denn Brüche sind Differenzen.",
      "Der Bruchstrich bedeutet 5 · 8, denn man nimmt beide Zahlen mal."
     ],
@@ -4179,7 +4220,7 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Nichts ist falsch, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
+     "antwort": "Es stimmt so, denn die größere Zahl muss immer zuerst gerechnet werden, also 8 : 5.",
      "beschreibung": "die Reihenfolge nach der Größe der Zahlen gewählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -4219,7 +4260,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Der Bruch -□/8 liegt zwischen -1/2 und -1/4. Welche Zahl gehört in das Kästchen?"
+     "text": "Der Bruch -□/8 ist größer als -1/2 und kleiner als -1/4. Welche Zahl gehört in das Kästchen?"
     },
     "w": "-1/2 = -4/8 und -1/4 = -2/8. Dazwischen liegt -3/8 (weiter links ist kleiner: -4/8 < -3/8 < -2/8).",
     "o": {
@@ -4344,7 +4385,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Aussage lautet: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel ist ein Bruch mit dem Nenner 12 zwischen 1/3 und 1/2. Es gibt genau eines. Wie heißt sein Zähler? Und wie viele Brüche mit dem Nenner 24 liegen zwischen 1/3 und 1/2?",
+     "text": "Eine Aussage lautet: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel ist ein Bruch mit dem Nenner 12, der größer als 1/3 und kleiner als 1/2 ist. Es gibt genau eines. Wie heißt sein Zähler? Und wie viele Brüche mit dem Nenner 24 sind größer als 1/3 und kleiner als 1/2?",
      "schablone": "Zähler des Gegenbeispiels: □, Brüche mit Nenner 24: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },

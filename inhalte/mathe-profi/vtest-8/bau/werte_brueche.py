@@ -10,11 +10,12 @@ def kuerz(z, n): g = ggt(z, n); return (z // g, n // g)
 
 # bruchteil_von
 mia, jan = Fr(1, 4) * 60, Fr(1, 3) * 60
-X[1] = [mia, 60 - mia - jan]
+X[4] = [mia, 60 - mia - jan]
 X[2] = [1, Fr(3, 4) * 36]
 X[3] = opt("Es kann nicht stimmen, denn 58 ist mehr")
 assert Fr(5, 6) * 48 == 40
-X[4] = [z for z in range(1, 9) if Fr(z, 8) * 56 == 35][0]
+z8 = [z for z in range(1, 9) if Fr(z, 8) * 56 == 35][0]
+X[1] = [z8, 56 - 35]
 X[5] = Fr(2, 5) * 75 - Fr(2, 5) * 60
 
 # anteil_bestimmen
@@ -50,15 +51,17 @@ X[19] = 3 * 5
 X[20] = [[n for n in range(1, 40) if Fr(6, n) == Fr(2, 3)][0], [z for z in range(1, 40) if Fr(z, 18) == Fr(2, 3)][0], [n for n in range(1, 60) if Fr(14, n) == Fr(2, 3)][0]]
 
 # ggt
-X[21] = [ggt(48, 72), 48 // ggt(48, 72), 72 // ggt(48, 72)]
+X[24] = [ggt(48, 72), 48 // ggt(48, 72), 72 // ggt(48, 72)]
 assert 8 in teiler(24) and 8 in teiler(40)
 X[22] = [1, ggt(24, 40)]
 assert 60 not in teiler(12) and ggt(12, 30) == 6
 X[23] = opt("Er hat ein Vielfaches gesucht")
-X[24] = [n for n in range(41, 60) if ggt(36, n) == 12][0]
+zw = [n for n in range(41, 60) if ggt(36, n) == 12]
+assert len(zw) == 1
+X[21] = [zw[0], (36 + zw[0]) // 12]
 assert len([n for n in range(41, 60) if ggt(36, n) == 12]) == 1
 s = ggt(45, 75)
-X[25] = [s, 45 // s + 75 // s]
+X[25] = 45 // s + 75 // s
 
 # kuerzen
 X[26] = [96 // 8, 5 * (96 // 8)]
@@ -101,7 +104,8 @@ X[45] = [b for b in range(1, 100) if Fr(b, 3) == Fr(5, 1) + Fr(1, 3)][0]
 
 # kgv
 k = kgv(12, 20)
-X[46] = [k, k // 12, k // 20]
+assert kgv(12, 15) == 60 and 60 // 12 == 5 and 60 // 15 == 4
+X[46] = [kgv(12, 15), kgv(12, 15) // 4]
 X[47] = [3, kgv(9, 6)]
 assert kgv(5, 10) == 10
 X[48] = opt("Falsch, denn 10 steht schon")
@@ -124,13 +128,15 @@ X[55] = opt("Vom Apfelkuchen ist mehr übrig")
 # zahlenstrahl
 stueck = Fr(1, 6)
 p = 14 * stueck
-X[56] = [int(p), *kuerz(int((p - int(p)) * 6), 6)]
+X[59] = [int(p), *kuerz(int((p - int(p)) * 6), 6)]
+p0 = 2 + Fr(1, 3)
+st = [i for i in range(0, 19) if Fr(i, 6) == p0][0]
+X[56] = [st, st + 3]
 assert Fr(2, 1) / 10 == Fr(1, 5)
 X[57] = [1, 7, 5]
 assert Fr(7, 4) > 1
 X[58] = opt("Falsch, denn 4 Viertel sind schon 1")
-X[59] = [i for i in range(0, 17) if Fr(2 * i, 16) == Fr(7, 4)][0]
-X[60] = [[i for i in range(1, 16) if Fr(i, 5) == Fr(8, 5)][0], 15 - 8]
+X[60] = [i for i in range(1, 16) if Fr(8, 5) + Fr(i, 5) == 3][0]
 
 # zahlbereiche
 t = [Fr(-3, 4), Fr(-1, 2), Fr(-5, 8), Fr(1, 4)]

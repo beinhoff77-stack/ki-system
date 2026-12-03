@@ -712,6 +712,7 @@
    },
    "ersetzt_test": true,
    "regel": "rr.stellenwert",
+   "runden": 3,
    "loesung_rechnung": "7,254",
    "fehlbilder": [
     {
@@ -901,7 +902,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat zwei Nachkommastellen. Um wie viele Hundertstel unterscheiden sich die kürzeste und die längste mögliche Länge?"
+     "text": "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Um wie viele Hundertstel ist die längste mögliche Länge größer als die kürzeste mögliche Länge?"
     },
     "w": "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel.",
     "o": {
@@ -909,6 +910,7 @@
     }
    },
    "regel": "rr.stellenwert",
+   "runden": 0,
    "loesung_rechnung": "44 - 35",
    "fehlbilder": [
     {
@@ -1318,12 +1320,12 @@
    "thema": "bruch.dezimal",
    "lernkarte": "dezimal_zu_bruch",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1.2 Dezimalbrüche",
-   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "dezimal_zu_bruch",
     "t": "dezimal_zu_bruch",
@@ -1331,59 +1333,63 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Genau in der Mitte zwischen 0,34 und 0,41 liegt eine Zahl. Schreibe sie als vollständig gekürzten Bruch.",
-     "schablone": "Mitte als Bruch: □/□",
+     "text": "Genau in der Mitte zwischen einer Zahl und 0,41 liegt 0,375. Wie heißt die Zahl? Schreibe sie als vollständig gekürzten Bruch.",
+     "schablone": "Die Zahl ist 0,□□, als Bruch □/□",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Die Summe 0,34 + 0,41 = 0,75, die Hälfte davon ist 0,375. Das sind 375/1 000, durch 125 gekürzt: 3/8.",
+    "w": "Von 0,41 bis zur Mitte 0,375 sind es 0,035. Dieselbe Strecke geht es auf der anderen Seite weiter: 0,375 - 0,035 = 0,34. Als Bruch 34/100 = 17/50 (durch 2 gekürzt).",
     "o": {
      "werte": [
       3,
-      8
+      4,
+      17,
+      50
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.schreibweisen",
    "loesung_rechnung": [
-    "375 : 125",
-    "1000 : 125"
+    "3",
+    "4",
+    "34 : 2",
+    "100 : 2"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 375,
-     "rechnung": "375",
-     "beschreibung": "nicht gekürzt (375/1 000)",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
-     "antwort": 15,
-     "rechnung": "375 : 25",
-     "beschreibung": "nur durch 25 gekürzt (15/40)",
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Ziffern 3 und 4 vertauscht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 1000,
-     "rechnung": "1000",
-     "beschreibung": "nicht gekürzt (375/1 000)",
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Ziffern 3 und 4 vertauscht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 40,
-     "rechnung": "1000 : 25",
-     "beschreibung": "nur durch 25 gekürzt (15/40)",
+     "luecke": 3,
+     "antwort": 34,
+     "rechnung": "34",
+     "beschreibung": "nicht gekürzt (34/100)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 4,
+     "antwort": 100,
+     "rechnung": "100",
+     "beschreibung": "nicht gekürzt (34/100)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Mitte zweier Dezimalzahlen"
+   "idee": "umkehr|Zahl aus der Mitte bestimmen"
   },
   {
    "kennung": "VT8-092",
@@ -1537,52 +1543,71 @@
    "thema": "bruch.dezimal",
    "lernkarte": "dezimal_zu_bruch",
    "pool": "sicherung",
-   "typ": "umkehr",
-   "form": "umkehren",
-   "stufe": 2,
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1.2 Dezimalbrüche",
-   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "abgrenzung": "Die Übungen schreiben Dezimalzahlen als gekürzte Brüche. Diese Aufgabe: Transfer auf eine neue Situation.",
    "aufgabe": {
     "l": "dezimal_zu_bruch",
     "t": "dezimal_zu_bruch",
     "p": "sicherung",
-    "s": 2,
-    "y": "zahl",
+    "s": 3,
+    "y": "luecken",
     "f": {
-     "text": "Für das Kästchen soll eine Ziffer eingesetzt werden, damit 0,□5 gleich 3/20 ist. Welche Ziffer ist es?"
+     "text": "Genau in der Mitte zwischen 0,34 und 0,41 liegt eine Zahl. Schreibe sie als vollständig gekürzten Bruch.",
+     "schablone": "Mitte als Bruch: □/□",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "3/20 = 15/100 = 0,15. Die Ziffer ist 1.",
+    "w": "Die Summe 0,34 + 0,41 = 0,75, die Hälfte davon ist 0,375. Das sind 375/1 000, durch 125 gekürzt: 3/8.",
     "o": {
-     "wert": 1
+     "werte": [
+      3,
+      8
+     ]
     }
    },
    "regel": "id.zahlen.schreibweisen",
-   "loesung_rechnung": "1",
+   "loesung_rechnung": [
+    "375 : 125",
+    "1000 : 125"
+   ],
    "fehlbilder": [
     {
-     "antwort": 3,
-     "rechnung": "3",
-     "beschreibung": "den Zähler als Ziffer genommen",
+     "luecke": 1,
+     "antwort": 375,
+     "rechnung": "375",
+     "beschreibung": "nicht gekürzt (375/1 000)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 0,
-     "rechnung": "0",
-     "beschreibung": "0,05 = 1/20 genommen",
+     "luecke": 1,
+     "antwort": 15,
+     "rechnung": "375 : 25",
+     "beschreibung": "nur durch 25 gekürzt (15/40)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 2,
-     "rechnung": "2",
-     "beschreibung": "0,25 = 1/4 genommen",
+     "luecke": 2,
+     "antwort": 1000,
+     "rechnung": "1000",
+     "beschreibung": "nicht gekürzt (375/1 000)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "1000 : 25",
+     "beschreibung": "nur durch 25 gekürzt (15/40)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Ziffer aus dem Bruch"
+   "idee": "transfer|Mitte zweier Dezimalzahlen"
   },
   {
    "kennung": "VT8-095",
@@ -1600,49 +1625,36 @@
     "t": "dezimal_zu_bruch",
     "p": "sicherung",
     "s": 2,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Ein Becher fasst 0,125 Liter. Welcher vollständig gekürzte Bruchteil eines Liters ist das? Wie viele solche Becher kann man mit 2 Litern füllen?",
-     "schablone": "Bruchteil: □/□ Liter, Becher aus 2 Litern: □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "Ein Becher fasst 0,125 Liter. Das ist ein Bruchteil eines Liters. Wie viele solche Becher kann man mit 2 Litern füllen?"
     },
     "w": "0,125 = 125/1 000 = 1/8. In 1 Liter sind 8 Becher, in 2 Litern 16.",
     "o": {
-     "werte": [
-      1,
-      8,
-      16
-     ]
+     "wert": 16
     }
    },
    "regel": "id.zahlen.schreibweisen",
-   "loesung_rechnung": [
-    "125 : 125",
-    "1000 : 125",
-    "2 · 8"
-   ],
+   "loesung_rechnung": "2 · 8",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 125,
-     "rechnung": "125",
-     "beschreibung": "nicht gekürzt (125/1 000)",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": 1000,
-     "rechnung": "1000",
-     "beschreibung": "nicht gekürzt (125/1 000)",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 3,
      "antwort": 8,
-     "rechnung": "8",
+     "rechnung": "1000 : 125",
      "beschreibung": "nur die Becher für 1 Liter genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 250,
+     "rechnung": "2 · 125",
+     "beschreibung": "2 mit den 125 aus der Dezimalzahl malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "2 : 0,5",
+     "beschreibung": "mit 0,5 Liter je Becher gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1654,12 +1666,12 @@
    "thema": "bruch.dezimal",
    "lernkarte": "merkwerte",
    "pool": "test",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "umkehr",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M6 1.2 Dezimalbrüche",
-   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "abgrenzung": "Die Übungen nutzen die Merkwerte 1/2, 1/4, 3/4, 1/5, 1/8 mit Dezimalzahl und Prozent. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
    "aufgabe": {
     "l": "merkwerte",
     "t": "merkwerte",
@@ -1667,14 +1679,14 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Fahrrad kostet 240 €. Shop A gibt 1/8 Rabatt, Shop B gibt 15 % Rabatt. Wie viel Euro spart man bei Shop A, wie viel bei Shop B?",
-     "schablone": "Shop A: □ €, Shop B: □ €",
+     "text": "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B?",
+     "schablone": "Preis: □ €, Ersparnis bei B: □ €",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "1/8 von 240 € sind 240 : 8 = 30 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €.",
+    "w": "1/8 des Preises sind 30 €, also ist der Preis 30 · 8 = 240 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €.",
     "o": {
      "werte": [
-      30,
+      240,
       36
      ]
     }
@@ -1682,23 +1694,23 @@
    "ersetzt_test": true,
    "regel": "id.zahlen.schreibweisen",
    "loesung_rechnung": [
-    "240 : 8",
+    "30 · 8",
     "240 : 100 · 15"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 24,
-     "rechnung": "240 : 10",
-     "beschreibung": "1/8 als 1/10 gerechnet",
+     "antwort": 38,
+     "rechnung": "30 + 8",
+     "beschreibung": "den Nenner addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 60,
-     "rechnung": "240 : 4",
-     "beschreibung": "1/8 als 1/4 gerechnet",
+     "antwort": 15,
+     "rechnung": "30 : 2",
+     "beschreibung": "die Ersparnis halbiert statt mit dem Nenner malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1712,14 +1724,14 @@
     },
     {
      "luecke": 2,
-     "antwort": 3600,
-     "rechnung": "240 · 15",
-     "beschreibung": "den Preis mit 15 malgenommen, ohne durch 100 zu teilen",
+     "antwort": 90,
+     "rechnung": "30 · 3",
+     "beschreibung": "die Ersparnis von Shop A mit 3 malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Bruch und Prozent als Rabatt"
+   "idee": "umkehr|Preis aus dem Bruchteil"
   },
   {
    "kennung": "VT8-097",

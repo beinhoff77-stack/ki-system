@@ -99,7 +99,7 @@ I(B.zahl("runden", "test", 3, "rueckwaerts", None,
     "Eine Zahl hat drei Nachkommastellen. Auf Hundertstel gerundet ist sie 7,25, auf Zehntel gerundet ist sie 7,3. Welches ist die größte Zahl, die das erfüllt?",
     7.254, "7,254",
     [(7.255, "7,255", "7,255 gewählt, aber sie wird auf Hundertstel zu 7,26"), (7.299, "7,299", "nur auf die Zehntel geachtet"), (7.249, "7,249", "die kleinste mit Hundertstel 7,25 gewählt, aber sie wird auf Zehntel zu 7,2")],
-    "Auf Hundertstel zu 7,25 ergeben 7,245 bis 7,254. Auf Zehntel zu 7,3 ergeben 7,25 bis 7,349. Beides: 7,250 bis 7,254. Die größte ist 7,254."),
+    "Auf Hundertstel zu 7,25 ergeben 7,245 bis 7,254. Auf Zehntel zu 7,3 ergeben 7,25 bis 7,349. Beides: 7,250 bis 7,254. Die größte ist 7,254.", runden=3),
   "rueckwaerts|Zahl aus zwei Rundungen")
 I(B.luecken("runden", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind rundet 8,249 auf Zehntel.\nZeile 1: Die Rundungsstelle ist die Zehntelstelle.\nZeile 2: Ich runde erst auf Hundertstel: 8,249 wird 8,25.\nZeile 3: Dann runde ich 8,25 auf Zehntel: 8,3.\nZeile 4: Also ist 8,249 gerundet 8,3.\n" + ZF + "wie heißt das Ergebnis richtig?",
@@ -117,10 +117,10 @@ I(B.auswahl("runden", "korrektur", 2, "begruenden", None,
     "Rundungsstelle ist die 9 (zweite Stelle). Rechts davon steht 6: aufrunden. 3,99 + 0,01 = 4,00."),
   "begruenden|Aufrunden über eine 9")
 I(B.zahl("runden", "sicherung", 2, "umkehr", "umkehren",
-    "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat zwei Nachkommastellen. Um wie viele Hundertstel unterscheiden sich die kürzeste und die längste mögliche Länge?",
+    "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Um wie viele Hundertstel ist die längste mögliche Länge größer als die kürzeste mögliche Länge?",
     9, "44 - 35",
     [(10, "44 - 35 + 1", "beide Grenzen mitgezählt"), (5, "5", "nur die Hälfte genommen")],
-    "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel."),
+    "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel.", runden=0),
   "umkehr|mögliche Werte vor dem Runden")
 I(B.zahl("runden", "sicherung", 2, "transfer", None,
     "Ein Brett ist 2,3449 m lang. Runde die Länge auf ganze Zentimeter. Gib sie in Metern an.",
@@ -165,12 +165,12 @@ I(B.zahl("bruch_zu_dezimal", "sicherung", 3, "transfer", "anwenden",
   "transfer|Mehrfaches eines Bruchs als Dezimalzahl")
 
 # ---------------- dezimal_zu_bruch (VT8-091 bis 095) ----------------
-I(B.luecken("dezimal_zu_bruch", "test", 3, "transfer", "anwenden",
-    "Genau in der Mitte zwischen 0,34 und 0,41 liegt eine Zahl. Schreibe sie als vollständig gekürzten Bruch.",
-    "Mitte als Bruch: □/□", [3, 8], ["375 : 125", "1000 : 125"],
-    [(1, 375, "375", "nicht gekürzt (375/1 000)"), (1, 15, "375 : 25", "nur durch 25 gekürzt (15/40)"), (2, 1000, "1000", "nicht gekürzt (375/1 000)"), (2, 40, "1000 : 25", "nur durch 25 gekürzt (15/40)")],
-    "Die Summe 0,34 + 0,41 = 0,75, die Hälfte davon ist 0,375. Das sind 375/1 000, durch 125 gekürzt: 3/8."),
-  "transfer|Mitte zweier Dezimalzahlen")
+I(B.luecken("dezimal_zu_bruch", "test", 3, "umkehr", "umkehren",
+    "Genau in der Mitte zwischen einer Zahl und 0,41 liegt 0,375. Wie heißt die Zahl? Schreibe sie als vollständig gekürzten Bruch.",
+    "Die Zahl ist 0,□□, als Bruch □/□", [3, 4, 17, 50], ["3", "4", "34 : 2", "100 : 2"],
+    [(1, 4, "4", "die Ziffern 3 und 4 vertauscht"), (2, 3, "3", "die Ziffern 3 und 4 vertauscht"), (3, 34, "34", "nicht gekürzt (34/100)"), (4, 100, "100", "nicht gekürzt (34/100)")],
+    "Von 0,41 bis zur Mitte 0,375 sind es 0,035. Dieselbe Strecke geht es auf der anderen Seite weiter: 0,375 - 0,035 = 0,34. Als Bruch 34/100 = 17/50 (durch 2 gekürzt)."),
+  "umkehr|Zahl aus der Mitte bestimmen")
 I(B.luecken("dezimal_zu_bruch", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind schreibt 0,06 als Bruch.\nZeile 1: 0,06 hat 2 Nachkommastellen, also ist der Nenner 100.\nZeile 2: Die 6 steht bei den Hundertsteln.\nZeile 3: Also schreibe ich 60/100.\nZeile 4: Gekürzt durch 20 ergibt das 3/5.\n" + ZF + "wie heißt der vollständig gekürzte Bruch richtig?",
     "Fehler in Zeile □, richtig: □/□", [3, 3, 50], ["3", "6 : 2", "100 : 2"],
@@ -186,26 +186,26 @@ I(B.auswahl("dezimal_zu_bruch", "korrektur", 2, "begruenden", None,
     0, {1: "die Endnull weggelassen und den Nenner trotzdem 100 gelassen", 2: "4/10 und 2/5 für verschieden gehalten", 3: "den Zähler nur aus der ersten Ziffer gebildet"},
     "Der Zähler ist die Zahl ohne Komma: 40. 40/100 = 2/5. 4/100 wäre 0,04."),
   "begruenden|Endnull gehört zum Zähler")
-I(B.zahl("dezimal_zu_bruch", "sicherung", 2, "umkehr", "umkehren",
-    "Für das Kästchen soll eine Ziffer eingesetzt werden, damit 0,□5 gleich 3/20 ist. Welche Ziffer ist es?",
-    1, "1",
-    [(3, "3", "den Zähler als Ziffer genommen"), (0, "0", "0,05 = 1/20 genommen"), (2, "2", "0,25 = 1/4 genommen")],
-    "3/20 = 15/100 = 0,15. Die Ziffer ist 1."),
-  "umkehr|Ziffer aus dem Bruch")
-I(B.luecken("dezimal_zu_bruch", "sicherung", 2, "transfer", "anwenden",
-    "Ein Becher fasst 0,125 Liter. Welcher vollständig gekürzte Bruchteil eines Liters ist das? Wie viele solche Becher kann man mit 2 Litern füllen?",
-    "Bruchteil: □/□ Liter, Becher aus 2 Litern: □", [1, 8, 16], ["125 : 125", "1000 : 125", "2 · 8"],
-    [(1, 125, "125", "nicht gekürzt (125/1 000)"), (2, 1000, "1000", "nicht gekürzt (125/1 000)"), (3, 8, "8", "nur die Becher für 1 Liter genannt")],
+I(B.luecken("dezimal_zu_bruch", "sicherung", 3, "transfer", "anwenden",
+    "Genau in der Mitte zwischen 0,34 und 0,41 liegt eine Zahl. Schreibe sie als vollständig gekürzten Bruch.",
+    "Mitte als Bruch: □/□", [3, 8], ["375 : 125", "1000 : 125"],
+    [(1, 375, "375", "nicht gekürzt (375/1 000)"), (1, 15, "375 : 25", "nur durch 25 gekürzt (15/40)"), (2, 1000, "1000", "nicht gekürzt (375/1 000)"), (2, 40, "1000 : 25", "nur durch 25 gekürzt (15/40)")],
+    "Die Summe 0,34 + 0,41 = 0,75, die Hälfte davon ist 0,375. Das sind 375/1 000, durch 125 gekürzt: 3/8."),
+  "transfer|Mitte zweier Dezimalzahlen")
+I(B.zahl("dezimal_zu_bruch", "sicherung", 2, "transfer", "anwenden",
+    "Ein Becher fasst 0,125 Liter. Das ist ein Bruchteil eines Liters. Wie viele solche Becher kann man mit 2 Litern füllen?",
+    16, "2 · 8",
+    [(8, "1000 : 125", "nur die Becher für 1 Liter genannt"), (250, "2 · 125", "2 mit den 125 aus der Dezimalzahl malgenommen"), (4, "2 : 0,5", "mit 0,5 Liter je Becher gerechnet")],
     "0,125 = 125/1 000 = 1/8. In 1 Liter sind 8 Becher, in 2 Litern 16."),
   "transfer|Becher füllen")
 
 # ---------------- merkwerte (VT8-096 bis 100) ----------------
-I(B.luecken("merkwerte", "test", 3, "transfer", "anwenden",
-    "Ein Fahrrad kostet 240 €. Shop A gibt 1/8 Rabatt, Shop B gibt 15 % Rabatt. Wie viel Euro spart man bei Shop A, wie viel bei Shop B?",
-    "Shop A: □ €, Shop B: □ €", [30, 36], ["240 : 8", "240 : 100 · 15"],
-    [(1, 24, "240 : 10", "1/8 als 1/10 gerechnet"), (1, 60, "240 : 4", "1/8 als 1/4 gerechnet"), (2, 15, "15", "die 15 % als 15 € gerechnet"), (2, 3600, "240 · 15", "den Preis mit 15 malgenommen, ohne durch 100 zu teilen")],
-    "1/8 von 240 € sind 240 : 8 = 30 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €."),
-  "transfer|Bruch und Prozent als Rabatt")
+I(B.luecken("merkwerte", "test", 3, "umkehr", "umkehren",
+    "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B?",
+    "Preis: □ €, Ersparnis bei B: □ €", [240, 36], ["30 · 8", "240 : 100 · 15"],
+    [(1, 38, "30 + 8", "den Nenner addiert"), (1, 15, "30 : 2", "die Ersparnis halbiert statt mit dem Nenner malgenommen"), (2, 15, "15", "die 15 % als 15 € gerechnet"), (2, 90, "30 · 3", "die Ersparnis von Shop A mit 3 malgenommen")],
+    "1/8 des Preises sind 30 €, also ist der Preis 30 · 8 = 240 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €."),
+  "umkehr|Preis aus dem Bruchteil")
 I(B.luecken("merkwerte", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind sucht 1/8 als Dezimalzahl.\nZeile 1: Es gilt 1/4 = 0,25.\nZeile 2: 1/8 ist die Hälfte von 1/4.\nZeile 3: Die Hälfte von 0,25 ist 0,15.\nZeile 4: Also ist 1/8 = 0,15.\n" + ZF + "wie heißt 1/8 richtig?",
     "Fehler in Zeile □, richtig: 0,□□□", [3, 1, 2, 5], ["3", "1", "2", "5"],

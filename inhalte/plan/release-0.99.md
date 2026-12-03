@@ -114,7 +114,7 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 69c233c2fe6fbfadc861cda8b62ccd0b |
+| lernen.js | 5ae02f7e0b33be0d69ee2c90566d7ecc |
 | style.css | 86ff155d75ab783c4e087475db5fe209 |
 | sw.js | 75c7adfdabe5bed542158dcc6fa5846f |
 | index.html | f5139c17b1219ca25d2e5a4774d15efc |

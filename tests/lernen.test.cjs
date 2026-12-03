@@ -10709,12 +10709,12 @@ test('1365-1b: Zahlen mit falschem Typ → unbekannt statt 0 (Startseite: „Sta
     assert.match((await page.locator('.wc-bereich.zb .wc-agk').first().innerText()).replace(/\s+/g, ' '), /0 von \? falsch|\? von \? falsch/);
     assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').count(), 0, 'Reiter ohne Zahl statt 0');
     await page.close(); }
-  { let n = 0; const srv = ckServer({ aendern: (r, d) => (d.lernender_id === 1 && n++ === 0 ? { ok: true, stand: 1, lernender_id: 1 } : r) }); // erste Antwort für Kind 1 ohne fluege
+  { let kaputt1 = true; const srv = ckServer({ aendern: (r, d) => (d.lernender_id === 1 && kaputt1 ? { ok: true, stand: 1, lernender_id: 1 } : r) }); // Antworten für Kind 1 ohne fluege (werden nie gemerkt, 1374)
     const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww, .wk-karte, .ls-wackelt').first().waitFor(); assert.equal(await page.locator('.wc').count(), 0, 'Kind 1: Rückfall');
     await page.goto(origin + '/#/kind/2-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 2: Cockpit (kein globaler Rückfall)
-    await page.goto(origin + '/#/kind/1-ueberblick'); await page.waitForTimeout(200); await page.evaluate(() => lernVergessen(1));
-    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 1, nächster Abruf: wieder Cockpit
+    kaputt1 = false; await page.goto(origin + '/#/kind/1-ueberblick'); await page.waitForTimeout(200);
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); // Kind 1, nächster Abruf: wieder Cockpit (nichts gemerkt, kein lernVergessen nötig)
     await page.close(); }
 });
 test('1365-2: Beobachten gespeichert, danach Lesen 503 → „Gespeichert …“ und „Liste nicht aktuell – Erneut laden“ getrennt (kein Rückgängig, kein zweites Schreiben); Erneut laden liest nur; dasselbe bei „Nicht mehr beobachten“', async (t) => {

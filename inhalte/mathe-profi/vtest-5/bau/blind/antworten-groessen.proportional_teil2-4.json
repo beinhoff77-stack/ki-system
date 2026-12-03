@@ -1,0 +1,23 @@
+{
+  "VT5-037": {
+    "antwort": [4, 3],
+    "unbekannte_woerter": ["→ (Pfeil in „Stunden → Preis“, in den Karten nicht erklärt)"],
+    "zweite_lesart": "Wer bei 0 Stunden gar nicht ins Boot steigt, zahlt 0 €. Dann wäre Zeile 4 richtig und der Fehler läge nicht dort.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der Text sagt nicht ausdrücklich, ob bei 0 Stunden der Einstieg von 3 € bezahlt wird. Ich rechne damit, weil das Einsteigen schon 3 € kostet."
+  },
+  "VT5-042": {
+    "antwort": [1, 24],
+    "unbekannte_woerter": ["→ (Pfeil in „Menge → Preis“, in den Karten nicht erklärt)"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-047": {
+    "antwort": [4, 15],
+    "unbekannte_woerter": ["Schluss (im Sinn von Folgerung)"],
+    "zweite_lesart": "Man könnte den falschen Schluss in Zeile 2 sehen (20 € : 5 = 4 € passt nicht zu 3 €). Dann wäre die Antwort [2, 15]. Der Text sagt aber, dass die Rechnungen in den Zeilen 1 bis 3 stimmen.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  }
+}

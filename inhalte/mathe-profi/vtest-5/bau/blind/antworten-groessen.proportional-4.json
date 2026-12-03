@@ -1,0 +1,37 @@
+{
+  "VT5-082": {
+    "antwort": [3, 36],
+    "unbekannte_woerter": ["Zwischenmenge"],
+    "zweite_lesart": "Ein Kind könnte Zeile 4 (9 Karten kosten 24 €) für den ersten Fehler halten. Dann wäre die Antwort [4, 36].",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-087": {
+    "antwort": [3, 18],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-091": {
+    "antwort": [25, 15, 11],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "schwer: Drei Teilaufgaben. Die Zeit von 8 bis 14 Uhr muss ich erst mit der gleichmäßigen Rate ausrechnen, bevor ich die 210 Liter finde."
+  },
+  "VT5-092": {
+    "antwort": [3, 10],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-097": {
+    "antwort": [3, 5],
+    "unbekannte_woerter": ["Gleichung"],
+    "zweite_lesart": "Liest man die Gleichung als 8 : 2 = x : 20, käme x = 80 heraus. Die Frage nach Broten passt aber zu 20 : x = 4.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  }
+}

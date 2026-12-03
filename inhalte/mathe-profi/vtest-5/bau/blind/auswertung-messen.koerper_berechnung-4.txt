@@ -1,0 +1,10 @@
+VT5-112: ok  Soll [1.0, 60.0] Ist [1.0, 60.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-116: ok  Soll [150.0, 66.0] Ist [150.0, 66.0] | unbekannte Wörter [] | zweite Lesart Lässt man den Boden des Quaders weg, wären es 141 cm² und 75 cm² Unterschied. Der Text sagt aber „Oberfläche des Quaders“, also alle Flächen. | einmal gelesen
+VT5-117: ok  Soll [3.0, 108.0] Ist [3.0, 108.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-121: ok  Soll [79.0, 4.0] Ist [79.0, 4.0] | unbekannte Wörter [] | zweite Lesart Ohne Abzug von Tür und Fenster wären es 84 m² und 5 Eimer. Der Text sagt aber, dass beide keine Farbe bekommen. Mit Boden wären es 103 m² und 6 Eimer; das widerspricht dem Text, weil der Boden frei bleibt. | einmal gelesen
+VT5-122: ok  Soll [4.0, 4700.0] Ist [4.0, 4700.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-126: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Rechnet man A minus B, käme −4 heraus. Gefragt ist aber, um wie viel B größer ist: 4. | einmal gelesen
+VT5-127: ok  Soll [4.0, 90.0] Ist [4.0, 90.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-132: ok  Soll [2.0, 216.0] Ist [2.0, 216.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+FEHLT in den Antworten: VT5-111, VT5-113, VT5-114, VT5-115, VT5-118, VT5-119, VT5-120, VT5-123, VT5-124, VT5-125, VT5-128, VT5-129, VT5-130, VT5-131, VT5-133, VT5-134, VT5-135
+8 Aufgaben, 3 mit Befund, 17 ohne Antwort

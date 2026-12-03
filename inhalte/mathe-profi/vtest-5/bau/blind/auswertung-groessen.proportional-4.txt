@@ -1,0 +1,7 @@
+VT5-082: ok  Soll [3.0, 36.0] Ist [3.0, 36.0] | unbekannte Wörter ['Zwischenmenge'] | zweite Lesart Ein Kind könnte Zeile 4 (9 Karten kosten 24 €) für den ersten Fehler halten. Dann wäre die Antwort [4, 36]. | einmal gelesen
+VT5-087: ok  Soll [3.0, 18.0] Ist [3.0, 18.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-091: ok  Soll [25.0, 15.0, 11.0] Ist [25.0, 15.0, 11.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-092: ok  Soll [3.0, 10.0] Ist [3.0, 10.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-097: ok  Soll [3.0, 5.0] Ist [3.0, 5.0] | unbekannte Wörter ['Gleichung'] | zweite Lesart Liest man die Gleichung als 8 : 2 = x : 20, käme x = 80 heraus. Die Frage nach Broten passt aber zu 20 : x = 4. | einmal gelesen
+FEHLT in den Antworten: VT5-081, VT5-083, VT5-084, VT5-085, VT5-086, VT5-088, VT5-089, VT5-090, VT5-093, VT5-094, VT5-095, VT5-096, VT5-098, VT5-099, VT5-100
+5 Aufgaben, 2 mit Befund, 15 ohne Antwort

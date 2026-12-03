@@ -1,0 +1,10 @@
+VT5-002: ok  Soll [3.0, 9.0] Ist [3.0, 9.0] | unbekannte Wörter ['Ziffer', 'Stellen (zwei Stellen)'] | zweite Lesart Mit „richtig“ könnte gemeint sein, wie viele der geschriebenen Zahlen richtig sind: dann 8 statt 9. Oder Zeile 4 (dort steht „8 Zahlen“) gilt als erster Fehler: dann Zeile 4. | einmal gelesen
+VT5-007: ok  Soll [3.0, 24.0] Ist [3.0, 24.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-012: ok  Soll [3.0, 120.0] Ist [3.0, 120.0] | unbekannte Wörter [] | zweite Lesart Wenn „höchstens einen Platz“ heißt, dass Plätze frei bleiben dürfen, wären es mehr Möglichkeiten. Der Text sagt aber, dass die Plätze 1, 2 und 3 vergeben werden. | einmal gelesen
+VT5-017: ok  Soll [2.0, 6.0] Ist [2.0, 6.0] | unbekannte Wörter [] | zweite Lesart Zählt man die Karten als Paar ohne Reihenfolge (1 und 2 gleich 2 und 1), wären es 3 statt 6. Der Text sagt aber ausdrücklich, dass die Reihenfolge zählt. | einmal gelesen
+VT5-022: ok  Soll [2.0, 9000.0] Ist [2.0, 9000.0] | unbekannte Wörter ['Tausender', 'Ziffer'] | zweite Lesart Wenn Zahlen mit Null vorne mitgezählt würden, wäre Zeile 2 richtig. Das widerspricht aber der Angabe 1 000 bis 9 999. | einmal gelesen
+VT5-026: ok  Soll [8.0, 17.0] Ist [8.0, 17.0] | unbekannte Wörter ['Partie'] | zweite Lesart Mit „zwei Mitglieder mehr“ könnte man nur die 2 zusätzlichen Partien meinen. Gefragt sind aber alle neuen Partien: 10 Mitglieder ergeben 45 Partien, also 45 − 28 = 17. | einmal gelesen
+VT5-027: ok  Soll [4.0, 15.0] Ist [4.0, 15.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-032: ok  Soll [2.0, 24.0] Ist [2.0, 24.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+FEHLT in den Antworten: VT5-001, VT5-003, VT5-004, VT5-005, VT5-006, VT5-008, VT5-009, VT5-010, VT5-011, VT5-013, VT5-014, VT5-015, VT5-016, VT5-018, VT5-019, VT5-020, VT5-021, VT5-023, VT5-024, VT5-025, VT5-028, VT5-029, VT5-030, VT5-031, VT5-033, VT5-034, VT5-035
+8 Aufgaben, 5 mit Befund, 27 ohne Antwort

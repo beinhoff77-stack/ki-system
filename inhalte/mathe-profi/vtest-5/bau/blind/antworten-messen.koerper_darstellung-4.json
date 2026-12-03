@@ -1,0 +1,44 @@
+{
+  "VT5-052": {
+    "antwort": [3, 15],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Meint „wie viele Kanten“ nur die dazwischen liegenden, sind es 5 (dann [3, 5]).",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-057": {
+    "antwort": [2, 76],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-062": {
+    "antwort": [3, 84],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-067": {
+    "antwort": [2, 3],
+    "unbekannte_woerter": ["q (Verkürzungsfaktor, nur in der Merkzeile genannt)"],
+    "zweite_lesart": "„Halb so lang“ könnte man auf die Höhe (3 cm) beziehen; dann wären es 1,5 cm. Die Karte meint aber die Tiefe (6 cm).",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-072": {
+    "antwort": [3, 8],
+    "unbekannte_woerter": ["r (in der Zeichnung „r = 4 cm“, nicht erklärt)"],
+    "zweite_lesart": "Mit „breit“ könnte der Radius (4 cm) gemeint sein. Dann wäre die Antwort [3, 4].",
+    "lesen": "einmal",
+    "unsicher": "mittel: Ohne Zeichnung habe ich mir die Ansicht von oben als Kreis vorgestellt."
+  },
+  "VT5-077": {
+    "antwort": [3, 2],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  }
+}

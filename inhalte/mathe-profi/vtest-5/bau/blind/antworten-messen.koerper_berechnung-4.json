@@ -1,0 +1,58 @@
+{
+  "VT5-112": {
+    "antwort": [1, 60],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-116": {
+    "antwort": [150, 66],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Lässt man den Boden des Quaders weg, wären es 141 cm² und 75 cm² Unterschied. Der Text sagt aber „Oberfläche des Quaders“, also alle Flächen.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-117": {
+    "antwort": [3, 108],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-121": {
+    "antwort": [79, 4],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Ohne Abzug von Tür und Fenster wären es 84 m² und 5 Eimer. Der Text sagt aber, dass beide keine Farbe bekommen. Mit Boden wären es 103 m² und 6 Eimer; das widerspricht dem Text, weil der Boden frei bleibt.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Mehrere Schritte (Wände, Decke, Abzug von Tür und Fenster, Aufrunden auf ganze Eimer)."
+  },
+  "VT5-122": {
+    "antwort": [4, 4700],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-126": {
+    "antwort": 4,
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Rechnet man A minus B, käme −4 heraus. Gefragt ist aber, um wie viel B größer ist: 4.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Keine Zeichnung. Ich habe mir Körper B als eine Schicht aus 8 Würfeln vorgestellt und die Berührflächen nachgezählt."
+  },
+  "VT5-127": {
+    "antwort": [4, 90],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-132": {
+    "antwort": [2, 216],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  }
+}

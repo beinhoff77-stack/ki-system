@@ -1,0 +1,58 @@
+{
+  "VT5-002": {
+    "antwort": [3, 9],
+    "unbekannte_woerter": ["Ziffer", "Stellen (zwei Stellen)"],
+    "zweite_lesart": "Mit „richtig“ könnte gemeint sein, wie viele der geschriebenen Zahlen richtig sind: dann 8 statt 9. Oder Zeile 4 (dort steht „8 Zahlen“) gilt als erster Fehler: dann Zeile 4.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-007": {
+    "antwort": [3, 24],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-012": {
+    "antwort": [3, 120],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Wenn „höchstens einen Platz“ heißt, dass Plätze frei bleiben dürfen, wären es mehr Möglichkeiten. Der Text sagt aber, dass die Plätze 1, 2 und 3 vergeben werden.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-017": {
+    "antwort": [2, 6],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Zählt man die Karten als Paar ohne Reihenfolge (1 und 2 gleich 2 und 1), wären es 3 statt 6. Der Text sagt aber ausdrücklich, dass die Reihenfolge zählt.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-022": {
+    "antwort": [2, 9000],
+    "unbekannte_woerter": ["Tausender", "Ziffer"],
+    "zweite_lesart": "Wenn Zahlen mit Null vorne mitgezählt würden, wäre Zeile 2 richtig. Das widerspricht aber der Angabe 1 000 bis 9 999.",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  },
+  "VT5-026": {
+    "antwort": [8, 17],
+    "unbekannte_woerter": ["Partie"],
+    "zweite_lesart": "Mit „zwei Mitglieder mehr“ könnte man nur die 2 zusätzlichen Partien meinen. Gefragt sind aber alle neuen Partien: 10 Mitglieder ergeben 45 Partien, also 45 − 28 = 17.",
+    "lesen": "einmal",
+    "unsicher": "schwer: Die Mitgliederzahl habe ich nur durch Ausprobieren gefunden (8 mal 7 gleich 56, durch 2 gleich 28). Die Karten geben keine Formel."
+  },
+  "VT5-027": {
+    "antwort": [4, 15],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-032": {
+    "antwort": [2, 24],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "mittel"
+  }
+}

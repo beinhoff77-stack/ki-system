@@ -1,0 +1,8 @@
+VT5-052: ok  Soll [3.0, 15.0] Ist [3.0, 15.0] | unbekannte Wörter [] | zweite Lesart Meint „wie viele Kanten“ nur die dazwischen liegenden, sind es 5 (dann [3, 5]). | einmal gelesen
+VT5-057: ok  Soll [2.0, 76.0] Ist [2.0, 76.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-062: ok  Soll [3.0, 84.0] Ist [3.0, 84.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-067: ok  Soll [2.0, 3.0] Ist [2.0, 3.0] | unbekannte Wörter ['q (Verkürzungsfaktor, nur in der Merkzeile genannt)'] | zweite Lesart „Halb so lang“ könnte man auf die Höhe (3 cm) beziehen; dann wären es 1,5 cm. Die Karte meint aber die Tiefe (6 cm). | einmal gelesen
+VT5-072: ok  Soll [3.0, 8.0] Ist [3.0, 8.0] | unbekannte Wörter ['r (in der Zeichnung „r = 4 cm“, nicht erklärt)'] | zweite Lesart Mit „breit“ könnte der Radius (4 cm) gemeint sein. Dann wäre die Antwort [3, 4]. | einmal gelesen
+VT5-077: ok  Soll [3.0, 2.0] Ist [3.0, 2.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+FEHLT in den Antworten: VT5-051, VT5-053, VT5-054, VT5-055, VT5-056, VT5-058, VT5-059, VT5-060, VT5-061, VT5-063, VT5-064, VT5-065, VT5-066, VT5-068, VT5-069, VT5-070, VT5-071, VT5-073, VT5-074, VT5-075, VT5-076, VT5-078, VT5-079, VT5-080
+6 Aufgaben, 3 mit Befund, 24 ohne Antwort

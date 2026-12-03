@@ -1,0 +1,23 @@
+{
+  "VT5-106": {
+    "antwort": "B",
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "Vertauscht man die Achsen und liest die Höhe auf der x-Achse, kommt A heraus. Der Text sagt aber, dass die Zeit auf der x-Achse steht.",
+    "lesen": "einmal",
+    "unsicher": "mittel: Der Graph liegt nur als Koordinatenangaben vor. Ich habe mir das Gefäß dazu vorgestellt."
+  },
+  "VT5-107": {
+    "antwort": [3, 20],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  },
+  "VT5-102": {
+    "antwort": [3, 28],
+    "unbekannte_woerter": ["keins"],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "leicht"
+  }
+}

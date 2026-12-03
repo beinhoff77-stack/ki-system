@@ -1,0 +1,76 @@
+"""Erzeugt die Blindlösungs-Pakete (Punkt 20): je Thema eine Markdown-Datei mit Erklärung der Lernkarten (bis zum Lernziel der Aufgabe) und den Aufgaben
+(Text, Optionen/Schablone) – OHNE Lösung, Lösungsweg, Fehlbilder, Pool, Stufe, Typ. Aufruf: python3 -I blind_pakete.py
+Auswertung: python3 -I blind_auswerten.py blind/antworten-<thema>.json"""
+import json
+import re
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+WURZEL = HIER.parents[3]
+DATEN = HIER.parent
+PLAN = json.loads((WURZEL / "inhalte/plan/rollend-einheiten.json").read_text(encoding="utf-8"))["einheiten"]
+KOPF = """Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
+Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
+1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
+2. jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (oder „keins“),
+3. jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (oder „keine“),
+4. wenn du dir bei der Antwort unsicher bist: warum.
+Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "unsicher": "..."}, ...}
+"""
+
+
+def klar(t):
+    return re.sub(r"[⟦⟧]", "", str(t))
+
+
+def karten(basis, lzs):
+    d = json.loads((WURZEL / f"inhalte/themen/{basis}.json").read_text(encoding="utf-8"))
+    et = {e["lernziel"]: e for e in d["inhalt"]["etappen"]}
+    out = [f"Ziel des Themas: {klar(d['inhalt']['ziel'])}", "Merke: " + " | ".join(klar(m) for m in d["inhalt"]["merke"])]
+    for lz in lzs:
+        e = et[lz]
+        out.append(f"### Lernkarte „{klar(e['titel'])}“")
+        out.append(f"Einstieg: {klar(e['einstieg'])}")
+        out.append(f"Regel: {klar(e['regel'])}")
+        out.append("Wörter: " + "; ".join(f"{w}: {klar(x)}" for w, x in e.get("woerter", [])))
+        for i, s in enumerate(e["schritte"], 1):
+            b = s.get("bild")
+            zusatz = ""
+            if b and b.get("zeilen"): zusatz = " [Tabelle: " + "; ".join(" / ".join(z) for z in [b["kopf"]] + b["zeilen"]) + "]"
+            out.append(f"Schritt {i}: {klar(s['text'])}{zusatz}")
+        if e.get("fehler"): out.append(f"Typischer Fehler: {klar(e['fehler'])}")
+    return "\n".join(out)
+
+
+def main():
+    (HIER / "blind").mkdir(exist_ok=True)
+    for p in sorted(DATEN.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        xs = [x for x in d.get("aufgaben", []) if isinstance(x, dict) and "aufgabe" in x and int(x["kennung"].split("-")[1]) >= 127]
+        if not xs: continue
+        s = xs[0]["thema"]
+        basis = re.sub(r"_teil\d+$", "", s)
+        lzplan = PLAN[s]["lz"]
+        teile = [f"# Blindlösung {s} (Klasse {d['klasse']})\n", KOPF]
+        gesehen = []
+        for lz in lzplan:
+            gesehen.append(lz)
+            ys = [x for x in xs if x["lernkarte"] == lz]
+            if not ys: continue
+            teile.append(f"\n## Lernkarten bis „{lz}“\n" + karten(basis, gesehen))
+            for x in ys:
+                a = x["aufgabe"]; f = a["f"]
+                teile.append(f"\n## Aufgabe {x['kennung']}\n{f['text']}")
+                if a["y"] == "auswahl":
+                    teile.append("\n".join(f"{'ABCD'[i]}) {o}" for i, o in enumerate(a["a"])))
+                if a["y"] == "luecken":
+                    teile.append(f"Antwort-Schablone: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})")
+                if a["y"] == "zahl":
+                    teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
+        (HIER / "blind" / f"paket-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        print("Paket", s, len(xs))
+
+
+if __name__ == "__main__":
+    main()

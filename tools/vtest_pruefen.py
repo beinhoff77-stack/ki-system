@@ -158,6 +158,7 @@ def kontext(runde=None, auswahl_datei=None, ordner=None, plan_datei=None, themen
     bestand = defaultdict(list)     # (schluessel, lz) -> [(Quelle, Aufgabe)] (alle Vorräte aus inhalte/themen, Übungen aus den Runden)
     alt_test = {}                   # (schluessel, lz) -> alte Test-Aufgabe (inhalte/themen)
     for e in aw['einheiten']:
+        if e.get('ergaenzung'): continue    # Ergänzungsrunde (z. B. 3b): dieselbe Einheit steht schon als Haupteintrag in der Liste
         s = e['schluessel']
         tf = themen_dir / f'{basis(s)}.json'
         if not tf.exists(): continue
@@ -189,6 +190,7 @@ def auswahl_pruefen(k):
     fehler, zeilen = [], []
     gesehen = set()
     for e in k['aw']['einheiten']:
+        if e.get('ergaenzung'): continue    # Ergänzungsrunde: wird in runde_pruefen gegen die anderen Runden geprüft
         s = e['schluessel']
         if s in gesehen: fehler.append(f'Auswahl: Einheit {s} doppelt'); continue
         gesehen.add(s)
@@ -364,6 +366,22 @@ def zeile(x):
 
 
 # ---------- Runde ----------
+def schon_versorgt(k):
+    """(Einheit, Lernkarte) -> Runden (außer der geprüften), die dort schon Verstehens-Aufgaben haben (Ergänzungsrunden schreiben nur für die übrigen)."""
+    r = defaultdict(set)
+    for rn, ri in k['aw']['runden'].items():
+        if rn == k['runde']: continue
+        d0 = WURZEL / ri['ordner']
+        if not d0.exists(): continue
+        for p in sorted(d0.glob('*.json')):
+            try: d = lesen(p)
+            except Exception: continue  # noqa: BLE001
+            if not isinstance(d, dict) or not isinstance(d.get('aufgaben'), list): continue
+            for x in d['aufgaben']:
+                if isinstance(x, dict) and 'aufgabe' in x: r[(x.get('thema'), x.get('lernkarte'))].add(rn)
+    return r
+
+
 def runde_pruefen(k):
     fehler, hinweise = auswahl_pruefen(k)[0], []
     ein = {e['schluessel']: dict(e) for e in k['aw']['einheiten'] if str(e.get('runde')) == k['runde']}
@@ -379,15 +397,23 @@ def runde_pruefen(k):
         if l not in k['plan'][s]['lz']: fehler.append(f'{x.get("kennung")}: Lernkarte {l} gibt es in {s} nicht (lz: {k["plan"][s]["lz"]})'); continue
         if datei != f'{s}.json': hinweise.append(f'{x.get("kennung")}: steht in {datei}, erwartet {s}.json')
         je[(s, l)].append(x)
+    vers = None
     for s, e in ein.items():
         lz = k['plan'][s]['lz']
         gewaehlt = [l for l in lz if je.get((s, l))]          # tatsächliche Auswahl = Lernziele mit Aufgaben
         muster = ''.join('V' if l in gewaehlt else 'R' for l in lz)
         soll = math.ceil(len(lz) / 2)
         if not gewaehlt: fehler.append(f'{s}: keine Aufgaben in der Runde'); continue
-        if len(gewaehlt) != soll: fehler.append(f'{s}: {len(gewaehlt)} Verstehens-Lernziele ({muster}), Soll ⌈{len(lz)}/2⌉ = {soll}')
-        if 'RR' in muster or 'VVV' in muster: hinweise.append(f'{s}: Auswahl {muster} nicht abwechselnd (zwei R oder drei V nebeneinander)')
-        if set(gewaehlt) != set(e['verstehen']): hinweise.append(f'{s}: Auswahl weicht vom Vorschlag in auswahl.json ab: gewählt {gewaehlt}, Vorschlag {e["verstehen"]}')
+        if e.get('ergaenzung'):
+            # Ergänzungsrunde: nur Lernziele, die in keiner anderen Runde Verstehens-Aufgaben haben; ⌈n/2⌉ und RR/VVV gelten für die Haupteinträge
+            if vers is None: vers = schon_versorgt(k)
+            doppelt = {l: sorted(vers[(s, l)]) for l in gewaehlt if (s, l) in vers}
+            if doppelt: fehler.append(f'{s}: Lernziele {doppelt} haben schon Verstehens-Aufgaben in anderen Runden (Ergänzungsrunde schreibt nur für die übrigen)')
+            if set(gewaehlt) != set(e['verstehen']): fehler.append(f'{s}: Ergänzungsrunde: gewählt {gewaehlt}, auswahl.json nennt {e["verstehen"]}')
+        else:
+            if len(gewaehlt) != soll: fehler.append(f'{s}: {len(gewaehlt)} Verstehens-Lernziele ({muster}), Soll ⌈{len(lz)}/2⌉ = {soll}')
+            if 'RR' in muster or 'VVV' in muster: hinweise.append(f'{s}: Auswahl {muster} nicht abwechselnd (zwei R oder drei V nebeneinander)')
+            if set(gewaehlt) != set(e['verstehen']): hinweise.append(f'{s}: Auswahl weicht vom Vorschlag in auswahl.json ab: gewählt {gewaehlt}, Vorschlag {e["verstehen"]}')
         e['verstehen'] = gewaehlt
         for l in gewaehlt:
             xs = je.get((s, l), [])

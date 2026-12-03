@@ -38,13 +38,13 @@ Branch `schreiber-vtest-8-brueche` (Basis `origin/lernen-app`). Nichts eingespie
 
 ## md5 (Stand dieser Abgabe)
 
-- bruch.brueche.json `6e3583b75478aae55b48b8fd024f5ad0`
-- bruch.dezimal.json `f9dd5c8ba384100e09548bf9fe806c1a`
+- bruch.brueche.json `1c6fdc2c4e7d3bb81c6f3efb36452b3a`
+- bruch.dezimal.json `d8327deb3975b204a14defabc3b5316e`
 
 ## Werkzeuge
 
 - bauen.py: feste Prüfungen ok (110 Aufgaben). gegenrechnung.py: 110 Aufgaben, 0 Abweichungen. `tools/vtest_pruefen.py --runde 1a/1b/2/3/4/5/8`: ohne Fehler (Runde 8: 5 Hinweise, siehe unten). `pruefen-aufgabentexte.py vtest-8`: 0 auffällig.
-- Blindpakete: `bau/blind/paket-bruch.brueche.md`, `bau/blind/paket-bruch.dezimal.md` (Lauf 1, gelesen); `bau/blind/paket-bruch.brueche-2.md`, `bau/blind/paket-bruch.dezimal-2.md` (nur die 24 geänderten Aufgaben, noch nicht gelesen).
+- Blindpakete: `bau/blind/paket-bruch.brueche.md`, `bau/blind/paket-bruch.dezimal.md` (Lauf 1, gelesen); `bau/blind/paket-bruch.brueche-2.md`, `bau/blind/paket-bruch.dezimal-2.md` (nur die 24 geänderten Aufgaben, gelesen: 23 von 24 wie Soll); `bau/blind/paket-bruch.brueche-3.md` (11 Aufgaben) und `bau/blind/paket-bruch.dezimal-3.md` (2 Aufgaben): nur die in Runde 3 geänderten Aufgaben, noch nicht gelesen.
 - Änderung gemeinsamer Dateien: nur `inhalte/mathe-profi/vtest-1/auswahl.json` (Runde 8, Einheiten 9 und 10 als Ergänzungsrunde). `tools/vtest_pruefen.py` unverändert. `bau/gegenrechnung.py` (diese Runde) beachtet das Feld `runden` mit eigener Rundung.
 
 ## Blindlauf 1 (zwei Leser) und Nachbesserung
@@ -62,10 +62,24 @@ Ergebnis: 107 von 110 wie Soll (bruch.dezimal 40/40, bruch.brueche 67/70). Abwei
 - 081 und 084: Feld `runden` gesetzt (3 bzw. 0); der Werkzeug-Hinweis ist weg.
 - Geprüft und unverändert: 099 (die Merkwerte-Karte nennt 0,25 = 25 % = 1/4), 101 (Rest-Verfahren steht in der Periodisch-Karte), 109 (Primfaktor-Regel steht in der Periodisch-Karte).
 
+## Blindlauf 2 und Nachbesserung
+
+Ergebnis: 23 von 24 wie Soll. Geändert wurden 13 Aufgaben (alle anderen unverändert, Optionsplätze unverändert):
+- 037: Zeile 1 ist jetzt ein eindeutig richtiger Schritt ("Aus 4 wird 20, denn 4 · 5 = 20."), nur Zeile 2 enthält den Fehler (5 addiert statt malgenommen). Alle anderen Fehler-Tabellen geprüft: Zeilen vor der Fehlerzeile gehören zum richtigen Weg.
+- 056 und 059: "Strich" ersetzt durch "Schritte rechts von 0 (jeder Schritt ist ein Stück)".
+- 066: auch kürzbare Brüche mit Nenner 24 zählen ausdrücklich mit; "zwischen" durch "größer als ... und kleiner als ..." ersetzt, Text gekürzt.
+- 060: gefragt ist die Länge in Fünftelkilometern, nicht die Zahl der Schilder.
+- 046: neuer Zusammenhang ohne Zahnräder: zwei Läufer, Rundenzeit von A 12 Minuten, A 5 Runden und B 4 Runden bis zum gemeinsamen Start.
+- 064: "größer/kleiner" mit der Lage auf dem Zahlenstrahl erklärt.
+- 096: "Ersparnis" als gesparter Betrag in Euro festgelegt.
+- 006: Bezug eindeutig (Anteil von den Jungen, nicht von der ganzen Klasse).
+- 084: Grenzfall ausdrücklich (8,35 gehört dazu, 8,45 nicht).
+- 016, 026, 036: je ein zweites Rückschlussfeld ergänzt (016: neuer Nenner 63 mit Faktor und Zähler; 026: zweiter Bruch mit Zähler 35; 036: zweite Mischung mit 20 Eimern Blau).
+
 ## Offene Zweifel
 
 - Hinweise der Prüfung (3, alle falscher Alarm): VT8-087 und VT8-102 (Zeilen-Rechenketten der Zeilen vor dem Fehler werden vom Werkzeug falsch gelesen: „20 · 5 = 100“ bzw. Division mit Rest; beide Zeilen stimmen).
-- Tests, bei denen ich nicht sicher bin, ob sie schwer genug sind: VT8-016/026/036 (Rückschluss, aber nur eine Umkehrung), VT8-061 (Ordnen negativer Brüche). Neu mit Rückschluss: 001, 021, 046, 056, 091, 096.
+- Tests, bei denen ich nicht sicher bin, ob sie schwer genug sind: VT8-061 (Ordnen negativer Brüche). Neu mit Rückschluss: 001, 021, 046, 056, 091, 096.
 - Lernkarten-Treue: VT8-016 und 026 verlangen die Umkehrung des Erweiterns/Kürzens (Teilen bzw. Malnehmen durch die Kürzungszahl); VT8-099 setzt voraus, dass 25 % = 1/4 genutzt wird (Merkwerte-Karte); VT8-101 verlangt das Teilen mit Rest wie in der Periodisch-Karte (Rest wiederholt sich); VT8-109 nutzt die Primfaktor-Regel der Periodisch-Karte.
 - Alle Verstehens-Aufgaben sind ohne Bild bis auf Tabellen (`f.grafik`, typ tabelle). Zahlenstrahl und Stellenwerttafeln stehen als Text beziehungsweise Tabelle.
 Auswahl-Aufgaben: Plätze der richtigen Option gleichmäßig, richtige Option selten die längste.

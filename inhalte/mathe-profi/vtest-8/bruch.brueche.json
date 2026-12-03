@@ -355,7 +355,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil der Jungen spielt Fußball? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
+     "text": "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil von diesen Jungen (nicht von der ganzen Klasse) spielt Fußball? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
      "schablone": "Jungen: □/□ der Klasse, Fußballer: □/□ der Jungen",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1034,17 +1034,17 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Bruch wurde mit 6 erweitert. Danach heißt er 30/42. Wie hieß der Bruch vorher, und wie heißt er, wenn man den ursprünglichen Bruch mit 4 erweitert?",
-     "schablone": "Vorher: □/□, mit 4 erweitert: □/□",
+     "text": "Ein Bruch wurde mit 6 erweitert. Danach heißt er 30/42. Wie hieß der Bruch vorher? Der ursprüngliche Bruch soll jetzt so erweitert werden, dass der Nenner 63 wird. Mit welcher Zahl muss man erweitern, und wie heißt dann der Zähler?",
+     "schablone": "Vorher: □/□, erweitert mit □, neuer Zähler: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Rückwärts: 30 : 6 = 5 und 42 : 6 = 7, vorher 5/7. Mit 4 erweitert: 5 · 4 = 20 und 7 · 4 = 28, also 20/28.",
+    "w": "Rückwärts: 30 : 6 = 5 und 42 : 6 = 7, vorher 5/7. Von 7 nach 63 gilt mal 9 (7 · 9 = 63). Der Zähler wird mit 9 malgenommen: 5 · 9 = 45. Also 5/7 = 45/63.",
     "o": {
      "werte": [
       5,
       7,
-      20,
-      28
+      9,
+      45
      ]
     }
    },
@@ -1053,8 +1053,8 @@
    "loesung_rechnung": [
     "30 : 6",
     "42 : 6",
-    "30 : 6 · 4",
-    "42 : 6 · 4"
+    "63 : 7",
+    "5 · 9"
    ],
    "fehlbilder": [
     {
@@ -1075,22 +1075,30 @@
     },
     {
      "luecke": 3,
-     "antwort": 120,
-     "rechnung": "30 · 4",
-     "beschreibung": "den erweiterten Bruch noch einmal mit 4 erweitert",
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "wieder mit 6 erweitert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 56,
+     "rechnung": "63 - 7",
+     "beschreibung": "den Nenner abgezogen statt geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 4,
-     "antwort": 168,
-     "rechnung": "42 · 4",
-     "beschreibung": "den erweiterten Bruch noch einmal mit 4 erweitert",
+     "antwort": 63,
+     "rechnung": "63",
+     "beschreibung": "den neuen Nenner als Zähler genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "rueckwaerts|Erweitern rückgängig machen"
+   "idee": "rueckwaerts|Erweitern rückgängig machen und weiter erweitern"
   },
   {
    "kennung": "VT8-017",
@@ -1740,15 +1748,16 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Bruch mit dem Nenner 96 wird vollständig gekürzt und ergibt 5/8. Mit welcher Zahl wurde gekürzt? Wie heißt der Zähler des ungekürzten Bruchs?",
-     "schablone": "Gekürzt mit □, Zähler vorher: □",
+     "text": "Ein Bruch mit dem Nenner 96 wird vollständig gekürzt und ergibt 5/8. Mit welcher Zahl wurde gekürzt? Wie heißt der Zähler des ungekürzten Bruchs? Ein zweiter ungekürzter Bruch hat den Zähler 35 und ergibt gekürzt ebenfalls 5/8. Wie heißt sein Nenner?",
+     "schablone": "Gekürzt mit □, Zähler vorher: □, Nenner des zweiten Bruchs: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Nenner wurde von 96 auf 8 gekürzt: 96 : 8 = 12. Also wurde mit 12 gekürzt, und der Zähler war 5 · 12 = 60. Probe: 60 : 12 = 5 und 96 : 12 = 8.",
+    "w": "Der Nenner wurde von 96 auf 8 gekürzt: 96 : 8 = 12. Also wurde mit 12 gekürzt, und der Zähler war 5 · 12 = 60. Beim zweiten Bruch: 35 : 5 = 7, also wurde mit 7 gekürzt und der Nenner ist 8 · 7 = 56.",
     "o": {
      "werte": [
       12,
-      60
+      60,
+      56
      ]
     }
    },
@@ -1756,7 +1765,8 @@
    "regel": "rr.kuerzen",
    "loesung_rechnung": [
     "96 : 8",
-    "5 · 12"
+    "5 · 12",
+    "35 : 5 · 8"
    ],
    "fehlbilder": [
     {
@@ -1782,9 +1792,25 @@
      "beschreibung": "den Zähler und den Nenner addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 40,
+     "rechnung": "35 + 5",
+     "beschreibung": "zum Nenner dieselbe Zahl addiert wie beim Zähler",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 280,
+     "rechnung": "35 · 8",
+     "beschreibung": "Zähler mit dem Nenner 8 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
     }
    ],
-   "idee": "rueckwaerts|Kürzen rückgängig machen"
+   "idee": "rueckwaerts|Kürzen rückgängig machen, zweimal"
   },
   {
    "kennung": "VT8-027",
@@ -2409,15 +2435,16 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Beim Farbenmischen gilt Blau : Gelb = 4 : 7. Es werden 28 Eimer Gelb verwendet. Wie viele Eimer Blau gehören dazu, und wie viele Eimer Farbe sind es zusammen?",
-     "schablone": "Blau: □ Eimer, zusammen: □ Eimer",
+     "text": "Beim Farbenmischen gilt Blau : Gelb = 4 : 7. Es werden 28 Eimer Gelb verwendet. Wie viele Eimer Blau gehören dazu, und wie viele Eimer Farbe sind es zusammen? Bei einer zweiten Mischung sind es 20 Eimer Blau. Wie viele Eimer Gelb gehören dazu?",
+     "schablone": "Blau: □ Eimer, zusammen: □ Eimer, zweite Mischung Gelb: □ Eimer",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Von 7 nach 28 gilt mal 4. Blau: 4 · 4 = 16 Eimer. Zusammen 16 + 28 = 44 Eimer.",
+    "w": "Von 7 nach 28 gilt mal 4. Blau: 4 · 4 = 16 Eimer. Zusammen 16 + 28 = 44 Eimer. Zweite Mischung: Von 4 nach 20 gilt mal 5, also Gelb 7 · 5 = 35 Eimer.",
     "o": {
      "werte": [
       16,
-      44
+      44,
+      35
      ]
     }
    },
@@ -2425,7 +2452,8 @@
    "regel": "rr.kuerzen",
    "loesung_rechnung": [
     "28 : 7 · 4",
-    "28 : 7 · 4 + 28"
+    "28 : 7 · 4 + 28",
+    "20 : 4 · 7"
    ],
    "fehlbilder": [
     {
@@ -2451,9 +2479,25 @@
      "beschreibung": "11 addiert statt mit dem Faktor gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 23,
+     "rechnung": "20 + 3",
+     "beschreibung": "den Unterschied 3 addiert statt mit dem Faktor gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 80,
+     "rechnung": "20 · 4",
+     "beschreibung": "mit dem Blau-Wert 4 statt dem Gelb-Wert 7 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Mischung hochrechnen"
+   "idee": "transfer|Mischung hochrechnen, zwei Richtungen"
   },
   {
    "kennung": "VT8-037",
@@ -2485,20 +2529,20 @@
       "zeilen": [
        [
         "1",
-        "Es gilt 20 - 4 = 16."
+        "Aus 4 wird 20, denn 4 · 5 = 20."
        ],
        [
         "2",
-        "Dann addiere ich bei der 3 auch 16 und erhalte 3 + 16 = 19."
+        "Zur 3 addiere ich auch 5 und erhalte 3 + 5 = 8."
        ],
        [
         "3",
-        "Also ist 3 : 4 = 19 : 20."
+        "Also ist 3 : 4 = 8 : 20."
        ]
       ]
      }
     },
-    "w": "Von 4 nach 20 gilt mal 5 (4 · 5 = 20), nicht plus 16. Also 3 · 5 = 15 und 3 : 4 = 15 : 20.",
+    "w": "Von 4 nach 20 gilt mal 5 (4 · 5 = 20). Das muss auch für die 3 gelten, nicht plus 5. Also 3 · 5 = 15 und 3 : 4 = 15 : 20.",
     "o": {
      "werte": [
       2,
@@ -2516,15 +2560,15 @@
      "luecke": 1,
      "antwort": 1,
      "rechnung": "1",
-     "beschreibung": "Zeile 1 gewählt, aber 20 - 4 = 16 stimmt; falsch ist erst der Schluss daraus",
+     "beschreibung": "Zeile 1 gewählt, aber 4 · 5 = 20 stimmt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 19,
-     "rechnung": "3 + 16",
-     "beschreibung": "addiert statt malgenommen",
+     "antwort": 8,
+     "rechnung": "3 + 5",
+     "beschreibung": "5 addiert statt mit 5 malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -3057,11 +3101,11 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Zwei Zahnräder greifen ineinander, Rad A hat 12 Zähne. Am Start ist an jedem Rad eine Markierung am Berührpunkt. Zum ersten Mal wieder sind beide Markierungen am Berührpunkt, wenn Rad A 5 Umdrehungen und Rad B 4 Umdrehungen gemacht hat. Wie viele Zähne sind dabei am Berührpunkt vorbeigelaufen? Wie viele Zähne hat Rad B?",
-     "schablone": "Vorbeigelaufene Zähne: □, Zähne von Rad B: □",
+     "text": "Zwei Läufer starten gleichzeitig an derselben Stelle. Läufer A braucht für eine Runde 12 Minuten. Zum ersten Mal wieder gleichzeitig am Start sind sie, wenn A 5 Runden und B 4 Runden gelaufen ist. Nach wie vielen Minuten ist das? Wie viele Minuten braucht Läufer B für eine Runde?",
+     "schablone": "Nach □ Minuten, eine Runde von B: □ Minuten",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Rad A hat 5 · 12 = 60 Zähne am Berührpunkt vorbeilaufen lassen. Rad B hat in derselben Zeit 4 Umdrehungen gemacht, also 60 : 4 = 15 Zähne. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60).",
+    "w": "A läuft 5 · 12 = 60 Minuten. In 60 Minuten läuft B 4 Runden, also braucht er für eine Runde 60 : 4 = 15 Minuten. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60).",
     "o": {
      "werte": [
       60,
@@ -3080,7 +3124,7 @@
      "luecke": 1,
      "antwort": 48,
      "rechnung": "12 · 4",
-     "beschreibung": "mit den 4 Umdrehungen von Rad B gerechnet",
+     "beschreibung": "mit den 4 Runden von B gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -3088,7 +3132,7 @@
      "luecke": 1,
      "antwort": 17,
      "rechnung": "12 + 5",
-     "beschreibung": "Zähne und Umdrehungen addiert",
+     "beschreibung": "Minuten und Runden addiert",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -3096,7 +3140,7 @@
      "luecke": 2,
      "antwort": 12,
      "rechnung": "60 : 5",
-     "beschreibung": "durch die Umdrehungen von Rad A geteilt",
+     "beschreibung": "durch die Runden von A geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -3104,12 +3148,12 @@
      "luecke": 2,
      "antwort": 20,
      "rechnung": "60 : 3",
-     "beschreibung": "mit einer falschen Umdrehungszahl gerechnet",
+     "beschreibung": "mit einer falschen Rundenzahl gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "umkehr|Zähne aus den Umdrehungen"
+   "idee": "umkehr|Rundenzeit aus den Runden"
   },
   {
    "kennung": "VT8-047",
@@ -3707,11 +3751,11 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt bei 2 1/3. Der wievielte Strich rechts von 0 ist das? Der Punkt Q liegt 3 Striche weiter rechts als P. Welchen Zähler hat Q als Bruch mit dem Nenner 6?",
-     "schablone": "P liegt beim □. Strich, Q = □/6",
+     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt bei 2 1/3. Wie viele Schritte (jeder Schritt ist ein Stück) liegt P rechts von der 0? Q liegt 3 Schritte weiter rechts als P. Welchen Zähler hat Q als Bruch mit dem Nenner 6?",
+     "schablone": "P liegt □ Schritte rechts von 0, Q = □/6",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt beim 14. Strich. Q liegt 3 Striche weiter, beim 17. Strich: Q = 17/6.",
+    "w": "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt 14 Schritte rechts von 0. Q liegt 3 Schritte weiter, bei 17 Schritten: Q = 17/6.",
     "o": {
      "werte": [
       14,
@@ -3922,7 +3966,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt beim 14. Strich rechts von der 0. Schreibe P als gemischte Zahl, den Bruchteil so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl geteilt, bis es nicht mehr geht).",
+     "text": "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt 14 Schritte rechts von der 0 (jeder Schritt ist ein Stück). Schreibe P als gemischte Zahl, den Bruchteil so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl geteilt, bis es nicht mehr geht).",
      "schablone": "P = □ □/□",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -3987,7 +4031,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km, das Ziel bei 3 km. Wie viele Fünftelkilometer sind es von der Hütte bis zum Ziel?"
+     "text": "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km, das Ziel bei 3 km. Wie lang ist das Wegstück von der Hütte bis zum Ziel? Gib die Länge in Fünftelkilometern an (nicht die Zahl der Schilder)."
     },
     "w": "Das Ziel 3 km = 15/5 km. Die Hütte liegt bei 8/5 km. Von 8/5 bis 15/5 sind es 7 Fünftelkilometer.",
     "o": {
@@ -4260,7 +4304,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Der Bruch -□/8 ist größer als -1/2 und kleiner als -1/4. Welche Zahl gehört in das Kästchen?"
+     "text": "Auf dem Zahlenstrahl liegt der Bruch -□/8 rechts von -1/2 und links von -1/4. Er ist also größer als -1/2 und kleiner als -1/4. Welche Zahl gehört in das Kästchen?"
     },
     "w": "-1/2 = -4/8 und -1/4 = -2/8. Dazwischen liegt -3/8 (weiter links ist kleiner: -4/8 < -3/8 < -2/8).",
     "o": {
@@ -4385,7 +4429,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Eine Aussage lautet: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel ist ein Bruch mit dem Nenner 12, der größer als 1/3 und kleiner als 1/2 ist. Es gibt genau eines. Wie heißt sein Zähler? Und wie viele Brüche mit dem Nenner 24 sind größer als 1/3 und kleiner als 1/2?",
+     "text": "Behauptung: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel hat den Nenner 12 und ist größer als 1/3 und kleiner als 1/2 (es gibt genau eines). Wie heißt sein Zähler? Wie viele Brüche mit dem Nenner 24 erfüllen dasselbe (auch kürzbare zählen mit)?",
      "schablone": "Zähler des Gegenbeispiels: □, Brüche mit Nenner 24: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },

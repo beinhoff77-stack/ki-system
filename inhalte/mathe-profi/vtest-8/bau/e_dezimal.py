@@ -117,7 +117,7 @@ I(B.auswahl("runden", "korrektur", 2, "begruenden", None,
     "Rundungsstelle ist die 9 (zweite Stelle). Rechts davon steht 6: aufrunden. 3,99 + 0,01 = 4,00."),
   "begruenden|Aufrunden über eine 9")
 I(B.zahl("runden", "sicherung", 2, "umkehr", "umkehren",
-    "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Um wie viele Hundertstel ist die längste mögliche Länge größer als die kürzeste mögliche Länge?",
+    "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Alle Längen, die auf Zehntel gerundet 8,4 ergeben, kommen infrage (8,35 gehört dazu, 8,45 nicht). Um wie viele Hundertstel ist die längste infrage kommende Länge größer als die kürzeste?",
     9, "44 - 35",
     [(10, "44 - 35 + 1", "beide Grenzen mitgezählt"), (5, "5", "nur die Hälfte genommen")],
     "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel.", runden=0),
@@ -201,8 +201,8 @@ I(B.zahl("dezimal_zu_bruch", "sicherung", 2, "transfer", "anwenden",
 
 # ---------------- merkwerte (VT8-096 bis 100) ----------------
 I(B.luecken("merkwerte", "test", 3, "umkehr", "umkehren",
-    "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B?",
-    "Preis: □ €, Ersparnis bei B: □ €", [240, 36], ["30 · 8", "240 : 100 · 15"],
+    "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B (gesparter Betrag in Euro)?",
+    "Preis: □ €, bei Shop B gesparter Betrag: □ €", [240, 36], ["30 · 8", "240 : 100 · 15"],
     [(1, 38, "30 + 8", "den Nenner addiert"), (1, 15, "30 : 2", "die Ersparnis halbiert statt mit dem Nenner malgenommen"), (2, 15, "15", "die 15 % als 15 € gerechnet"), (2, 90, "30 · 3", "die Ersparnis von Shop A mit 3 malgenommen")],
     "1/8 des Preises sind 30 €, also ist der Preis 30 · 8 = 240 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €."),
   "umkehr|Preis aus dem Bruchteil")

@@ -42,7 +42,8 @@ X[15] = [g for g in range(1, 1000) if Fr(5, 8) * g == 35][0]
 
 # erweitern
 vorher = [(z, n) for z in range(1, 43) for n in range(1, 43) if (z * 6, n * 6) == (30, 42)][0]
-X[16] = [*vorher, vorher[0] * 4, vorher[1] * 4]
+fk = [k for k in range(1, 64) if vorher[1] * k == 63][0]
+X[16] = [*vorher, fk, vorher[0] * fk]
 assert 3 * 4 == 12
 X[17] = [3, 12]
 assert (Fr(2, 5) == Fr(8, 20)) and Fr(2, 5) != Fr(17, 20) and Fr(2, 5) != Fr(2, 20) and Fr(2, 5) != Fr(10, 20)
@@ -64,7 +65,7 @@ s = ggt(45, 75)
 X[25] = 45 // s + 75 // s
 
 # kuerzen
-X[26] = [96 // 8, 5 * (96 // 8)]
+X[26] = [96 // 8, 5 * (96 // 8), [n for n in range(1, 200) if Fr(35, n) == Fr(5, 8)][0]]
 assert kuerz(60, 96) == (5, 8) or True
 assert kuerz(5 * 12, 96) == (5, 8)
 X[27] = [3, *kuerz(48, 72)]
@@ -85,7 +86,7 @@ X[35] = [*kuerz(12, 18), *kuerz(12, 18 + 6)]
 
 # gleichwertig
 f = 28 // 7
-X[36] = [4 * f, 4 * f + 28]
+X[36] = [4 * f, 4 * f + 28, [g for g in range(1, 100) if Fr(20, g) == Fr(4, 7)][0]]
 assert 3 * 5 == 15 and 4 * 5 == 20
 X[37] = [2, 15]
 assert Fr(2, 3) != Fr(6, 8) and Fr(2, 3) == Fr(6, 9) and Fr(6, 8) > Fr(6, 9)

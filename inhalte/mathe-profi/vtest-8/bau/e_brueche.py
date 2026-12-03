@@ -74,7 +74,7 @@ I(B.zahl("bruchteil_von", "sicherung", 3, "parameter", None,
 
 # ---------------- anteil_bestimmen (VT8-006 bis 010) ----------------
 I(B.luecken("anteil_bestimmen", "test", 3, "transfer", "anwenden",
-    "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil der Jungen spielt Fußball? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
+    "In einer Klasse sind 28 Kinder, davon 12 Mädchen. Von den Jungen spielen 4 Fußball. Welcher Anteil der Klasse sind Jungen? Welcher Anteil von diesen Jungen (nicht von der ganzen Klasse) spielt Fußball? Schreibe beide Brüche so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl teilen, bis es nicht mehr geht).",
     "Jungen: □/□ der Klasse, Fußballer: □/□ der Jungen", [4, 7, 1, 4], ["(28 - 12) : 4", "28 : 4", "4 : 4", "(28 - 12) : 4"],
     [(1, 3, "12 : 4", "den Anteil der Mädchen (12/28) gekürzt"),
      (2, 3, "12 : 4", "Nenner der Mädchen-Anteils genommen"),
@@ -154,12 +154,12 @@ I(B.zahl("ganzes_bestimmen", "sicherung", 2, "umkehr", "verfahren_waehlen",
 
 # ---------------- erweitern (VT8-016 bis 020) ----------------
 I(B.luecken("erweitern", "test", 3, "rueckwaerts", None,
-    "Ein Bruch wurde mit 6 erweitert. Danach heißt er 30/42. Wie hieß der Bruch vorher, und wie heißt er, wenn man den ursprünglichen Bruch mit 4 erweitert?",
-    "Vorher: □/□, mit 4 erweitert: □/□", [5, 7, 20, 28], ["30 : 6", "42 : 6", "30 : 6 · 4", "42 : 6 · 4"],
+    "Ein Bruch wurde mit 6 erweitert. Danach heißt er 30/42. Wie hieß der Bruch vorher? Der ursprüngliche Bruch soll jetzt so erweitert werden, dass der Nenner 63 wird. Mit welcher Zahl muss man erweitern, und wie heißt dann der Zähler?",
+    "Vorher: □/□, erweitert mit □, neuer Zähler: □", [5, 7, 9, 45], ["30 : 6", "42 : 6", "63 : 7", "5 · 9"],
     [(1, 24, "30 - 6", "6 vom Zähler abgezogen"), (2, 36, "42 - 6", "6 vom Nenner abgezogen"),
-     (3, 120, "30 · 4", "den erweiterten Bruch noch einmal mit 4 erweitert"), (4, 168, "42 · 4", "den erweiterten Bruch noch einmal mit 4 erweitert")],
-    "Rückwärts: 30 : 6 = 5 und 42 : 6 = 7, vorher 5/7. Mit 4 erweitert: 5 · 4 = 20 und 7 · 4 = 28, also 20/28."),
-  "rueckwaerts|Erweitern rückgängig machen")
+     (3, 6, "6", "wieder mit 6 erweitert"), (3, 56, "63 - 7", "den Nenner abgezogen statt geteilt"), (4, 63, "63", "den neuen Nenner als Zähler genannt")],
+    "Rückwärts: 30 : 6 = 5 und 42 : 6 = 7, vorher 5/7. Von 7 nach 63 gilt mal 9 (7 · 9 = 63). Der Zähler wird mit 9 malgenommen: 5 · 9 = 45. Also 5/7 = 45/63."),
+  "rueckwaerts|Erweitern rückgängig machen und weiter erweitern")
 I(B.luecken("erweitern", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind erweitert 3/8 mit 4.\nZeile 1: Ich erweitere 3/8 mit 4.\nZeile 2: Der Nenner: 8 · 4 = 32.\nZeile 3: Der Zähler: 3 + 4 = 7.\nZeile 4: Also ist 3/8 = 7/32.\n" + ZF + "wie heißt der richtige Zähler?",
     "Fehler in Zeile □, der richtige Zähler ist □", [3, 12], ["3", "3 · 4"],
@@ -228,11 +228,12 @@ I(B.zahl("ggt", "sicherung", 2, "transfer", "anwenden",
 
 # ---------------- kuerzen (VT8-026 bis 030) ----------------
 I(B.luecken("kuerzen", "test", 3, "rueckwaerts", None,
-    "Ein Bruch mit dem Nenner 96 wird vollständig gekürzt und ergibt 5/8. Mit welcher Zahl wurde gekürzt? Wie heißt der Zähler des ungekürzten Bruchs?",
-    "Gekürzt mit □, Zähler vorher: □", [12, 60], ["96 : 8", "5 · 12"],
-    [(1, 8, "8", "den gekürzten Nenner als Kürzungszahl genommen"), (2, 40, "5 · 8", "mit dem falschen Faktor 8 erweitert"), (2, 13, "5 + 8", "den Zähler und den Nenner addiert")],
-    "Der Nenner wurde von 96 auf 8 gekürzt: 96 : 8 = 12. Also wurde mit 12 gekürzt, und der Zähler war 5 · 12 = 60. Probe: 60 : 12 = 5 und 96 : 12 = 8."),
-  "rueckwaerts|Kürzen rückgängig machen")
+    "Ein Bruch mit dem Nenner 96 wird vollständig gekürzt und ergibt 5/8. Mit welcher Zahl wurde gekürzt? Wie heißt der Zähler des ungekürzten Bruchs? Ein zweiter ungekürzter Bruch hat den Zähler 35 und ergibt gekürzt ebenfalls 5/8. Wie heißt sein Nenner?",
+    "Gekürzt mit □, Zähler vorher: □, Nenner des zweiten Bruchs: □", [12, 60, 56], ["96 : 8", "5 · 12", "35 : 5 · 8"],
+    [(1, 8, "8", "den gekürzten Nenner als Kürzungszahl genommen"), (2, 40, "5 · 8", "mit dem falschen Faktor 8 erweitert"), (2, 13, "5 + 8", "den Zähler und den Nenner addiert"),
+     (3, 40, "35 + 5", "zum Nenner dieselbe Zahl addiert wie beim Zähler"), (3, 280, "35 · 8", "Zähler mit dem Nenner 8 malgenommen")],
+    "Der Nenner wurde von 96 auf 8 gekürzt: 96 : 8 = 12. Also wurde mit 12 gekürzt, und der Zähler war 5 · 12 = 60. Beim zweiten Bruch: 35 : 5 = 7, also wurde mit 7 gekürzt und der Nenner ist 8 · 7 = 56."),
+  "rueckwaerts|Kürzen rückgängig machen, zweimal")
 I(B.luecken("kuerzen", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind kürzt 48/72 vollständig.\nZeile 1: 48 und 72 sind beide durch 4 teilbar.\nZeile 2: 48 : 4 = 12 und 72 : 4 = 18.\nZeile 3: Also ist 48/72 = 12/18 vollständig gekürzt.\n" + ZF + "wie heißt der vollständig gekürzte Bruch?",
     "Fehler in Zeile □, vollständig gekürzt: □/□", [3, 2, 3], ["3", "48 : 24", "72 : 24"],
@@ -298,16 +299,17 @@ I(B.luecken("verhaeltnis_kuerzen", "sicherung", 3, "parameter", None,
 
 # ---------------- gleichwertig (VT8-036 bis 040) ----------------
 I(B.luecken("gleichwertig", "test", 3, "transfer", "anwenden",
-    "Beim Farbenmischen gilt Blau : Gelb = 4 : 7. Es werden 28 Eimer Gelb verwendet. Wie viele Eimer Blau gehören dazu, und wie viele Eimer Farbe sind es zusammen?",
-    "Blau: □ Eimer, zusammen: □ Eimer", [16, 44], ["28 : 7 · 4", "28 : 7 · 4 + 28"],
-    [(1, 25, "28 - 3", "den Unterschied 7 - 4 vom Gelb abgezogen"), (2, 28, "28", "nur das Gelb gezählt"), (2, 39, "28 + 11", "11 addiert statt mit dem Faktor gerechnet")],
-    "Von 7 nach 28 gilt mal 4. Blau: 4 · 4 = 16 Eimer. Zusammen 16 + 28 = 44 Eimer."),
-  "transfer|Mischung hochrechnen")
+    "Beim Farbenmischen gilt Blau : Gelb = 4 : 7. Es werden 28 Eimer Gelb verwendet. Wie viele Eimer Blau gehören dazu, und wie viele Eimer Farbe sind es zusammen? Bei einer zweiten Mischung sind es 20 Eimer Blau. Wie viele Eimer Gelb gehören dazu?",
+    "Blau: □ Eimer, zusammen: □ Eimer, zweite Mischung Gelb: □ Eimer", [16, 44, 35], ["28 : 7 · 4", "28 : 7 · 4 + 28", "20 : 4 · 7"],
+    [(1, 25, "28 - 3", "den Unterschied 7 - 4 vom Gelb abgezogen"), (2, 28, "28", "nur das Gelb gezählt"), (2, 39, "28 + 11", "11 addiert statt mit dem Faktor gerechnet"),
+     (3, 23, "20 + 3", "den Unterschied 3 addiert statt mit dem Faktor gerechnet"), (3, 80, "20 · 4", "mit dem Blau-Wert 4 statt dem Gelb-Wert 7 gerechnet")],
+    "Von 7 nach 28 gilt mal 4. Blau: 4 · 4 = 16 Eimer. Zusammen 16 + 28 = 44 Eimer. Zweite Mischung: Von 4 nach 20 gilt mal 5, also Gelb 7 · 5 = 35 Eimer."),
+  "transfer|Mischung hochrechnen, zwei Richtungen")
 I(B.luecken("gleichwertig", "korrektur", 2, "fehler", "fehler_detektiv",
-    "Ein Kind soll 3 : 4 = □ : 20 ergänzen.\nZeile 1: Es gilt 20 - 4 = 16.\nZeile 2: Dann addiere ich bei der 3 auch 16 und erhalte 3 + 16 = 19.\nZeile 3: Also ist 3 : 4 = 19 : 20.\n" + ZF + "wie heißt die fehlende Zahl richtig?",
+    "Ein Kind soll 3 : 4 = □ : 20 ergänzen.\nZeile 1: Aus 4 wird 20, denn 4 · 5 = 20.\nZeile 2: Zur 3 addiere ich auch 5 und erhalte 3 + 5 = 8.\nZeile 3: Also ist 3 : 4 = 8 : 20.\n" + ZF + "wie heißt die fehlende Zahl richtig?",
     "Fehler in Zeile □, die fehlende Zahl ist □", [2, 15], ["2", "3 · 5"],
-    [(1, 1, "1", "Zeile 1 gewählt, aber 20 - 4 = 16 stimmt; falsch ist erst der Schluss daraus"), (2, 19, "3 + 16", "addiert statt malgenommen"), (2, 12, "3 · 4", "mit dem falschen Faktor 4 malgenommen")],
-    "Von 4 nach 20 gilt mal 5 (4 · 5 = 20), nicht plus 16. Also 3 · 5 = 15 und 3 : 4 = 15 : 20."),
+    [(1, 1, "1", "Zeile 1 gewählt, aber 4 · 5 = 20 stimmt"), (2, 8, "3 + 5", "5 addiert statt mit 5 malgenommen"), (2, 12, "3 · 4", "mit dem falschen Faktor 4 malgenommen")],
+    "Von 4 nach 20 gilt mal 5 (4 · 5 = 20). Das muss auch für die 3 gelten, nicht plus 5. Also 3 · 5 = 15 und 3 : 4 = 15 : 20."),
   "fehler|addiert statt malgenommen")
 I(B.auswahl("gleichwertig", "korrektur", 2, "begruenden", None,
     "Mischung A: 2 Becher Sirup auf 3 Becher Wasser. Mischung B: 6 Becher Sirup auf 8 Becher Wasser. Wie schmecken die Saftmischungen?",
@@ -368,12 +370,12 @@ I(B.zahl("gemischte_zahlen", "sicherung", 2, "transfer", "anwenden",
 
 # ---------------- kgv (VT8-046 bis 050) ----------------
 I(B.luecken("kgv", "test", 3, "umkehr", "umkehren",
-    "Zwei Zahnräder greifen ineinander, Rad A hat 12 Zähne. Am Start ist an jedem Rad eine Markierung am Berührpunkt. Zum ersten Mal wieder sind beide Markierungen am Berührpunkt, wenn Rad A 5 Umdrehungen und Rad B 4 Umdrehungen gemacht hat. Wie viele Zähne sind dabei am Berührpunkt vorbeigelaufen? Wie viele Zähne hat Rad B?",
-    "Vorbeigelaufene Zähne: □, Zähne von Rad B: □", [60, 15], ["12 · 5", "60 : 4"],
-    [(1, 48, "12 · 4", "mit den 4 Umdrehungen von Rad B gerechnet"), (1, 17, "12 + 5", "Zähne und Umdrehungen addiert"),
-     (2, 12, "60 : 5", "durch die Umdrehungen von Rad A geteilt"), (2, 20, "60 : 3", "mit einer falschen Umdrehungszahl gerechnet")],
-    "Rad A hat 5 · 12 = 60 Zähne am Berührpunkt vorbeilaufen lassen. Rad B hat in derselben Zeit 4 Umdrehungen gemacht, also 60 : 4 = 15 Zähne. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60)."),
-  "umkehr|Zähne aus den Umdrehungen")
+    "Zwei Läufer starten gleichzeitig an derselben Stelle. Läufer A braucht für eine Runde 12 Minuten. Zum ersten Mal wieder gleichzeitig am Start sind sie, wenn A 5 Runden und B 4 Runden gelaufen ist. Nach wie vielen Minuten ist das? Wie viele Minuten braucht Läufer B für eine Runde?",
+    "Nach □ Minuten, eine Runde von B: □ Minuten", [60, 15], ["12 · 5", "60 : 4"],
+    [(1, 48, "12 · 4", "mit den 4 Runden von B gerechnet"), (1, 17, "12 + 5", "Minuten und Runden addiert"),
+     (2, 12, "60 : 5", "durch die Runden von A geteilt"), (2, 20, "60 : 3", "mit einer falschen Rundenzahl gerechnet")],
+    "A läuft 5 · 12 = 60 Minuten. In 60 Minuten läuft B 4 Runden, also braucht er für eine Runde 60 : 4 = 15 Minuten. Probe: 60 ist das erste gemeinsame Vielfache von 12 und 15 (Vielfache von 15: 15, 30, 45, 60)."),
+  "umkehr|Rundenzeit aus den Runden")
 I(B.luecken("kgv", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Kind sucht kgV(9, 6).\nZeile 1: Vielfache von 9: 9, 18, 27, 36.\nZeile 2: Vielfache von 6: 6, 12, 18, 24, 30, 36.\nZeile 3: In beiden Reihen steht 36 als erste gemeinsame Zahl.\nZeile 4: Also ist kgV(9, 6) = 36.\n" + ZF + "wie groß ist das kgV richtig?",
     "Fehler in Zeile □, kgV(9, 6) = □", [3, 18], ["3", "18"],
@@ -442,11 +444,11 @@ I(B.auswahl("vergleichen", "sicherung", 3, "transfer", None,
 
 # ---------------- zahlenstrahl (VT8-056 bis 060) ----------------
 I(B.luecken("zahlenstrahl", "test", 3, "umkehr", "umkehren",
-    "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt bei 2 1/3. Der wievielte Strich rechts von 0 ist das? Der Punkt Q liegt 3 Striche weiter rechts als P. Welchen Zähler hat Q als Bruch mit dem Nenner 6?",
-    "P liegt beim □. Strich, Q = □/6", [14, 17], ["2 · 6 + 2", "14 + 3"],
+    "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt bei 2 1/3. Wie viele Schritte (jeder Schritt ist ein Stück) liegt P rechts von der 0? Q liegt 3 Schritte weiter rechts als P. Welchen Zähler hat Q als Bruch mit dem Nenner 6?",
+    "P liegt □ Schritte rechts von 0, Q = □/6", [14, 17], ["2 · 6 + 2", "14 + 3"],
     [(1, 7, "2 · 3 + 1", "mit dem Nenner 3 statt 6 gerechnet"), (1, 13, "2 · 6 + 1", "den Zähler 1 ohne Erweitern addiert"),
      (2, 10, "7 + 3", "mit dem Strich 7 von P gerechnet"), (2, 16, "13 + 3", "mit dem Strich 13 von P gerechnet")],
-    "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt beim 14. Strich. Q liegt 3 Striche weiter, beim 17. Strich: Q = 17/6."),
+    "2 1/3 = 2 2/6 (mit 2 erweitert). 2 Ganze sind 12 Sechstel, dazu 2: P liegt 14 Schritte rechts von 0. Q liegt 3 Schritte weiter, bei 17 Schritten: Q = 17/6."),
   "umkehr|Strich und Bruch verbinden")
 I(B.luecken("zahlenstrahl", "korrektur", 2, "fehler", "fehler_detektiv",
     "Ein Zahlenstrahl geht von 0 bis 2 und ist in 10 gleiche Stücke geteilt. Ein Punkt liegt beim 7. Strich.\nZeile 1: Ein Stück ist 1/10.\nZeile 2: 7 Stücke sind 7/10.\nZeile 3: Der Punkt ist 7/10.\n" + ZF + "welcher Bruch ist der Punkt richtig (Nenner 5)?",
@@ -464,13 +466,13 @@ I(B.auswahl("zahlenstrahl", "korrektur", 2, "begruenden", None,
     "Vom 0 an liegen 4 Viertel bei der 1. Mit 7 Vierteln geht man noch 3 Viertel über die 1 hinaus, also zwischen 1 und 2. 8 Viertel wären die 2."),
   "begruenden|Brüche über 1")
 I(B.luecken("zahlenstrahl", "sicherung", 3, "transfer", "anwenden",
-    "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt beim 14. Strich rechts von der 0. Schreibe P als gemischte Zahl, den Bruchteil so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl geteilt, bis es nicht mehr geht).",
+    "Ein Zahlenstrahl geht von 0 bis 3. Jede Einheit ist in 6 gleiche Stücke geteilt. Der Punkt P liegt 14 Schritte rechts von der 0 (jeder Schritt ist ein Stück). Schreibe P als gemischte Zahl, den Bruchteil so einfach wie möglich (Zähler und Nenner durch dieselbe Zahl geteilt, bis es nicht mehr geht).",
     "P = □ □/□", [2, 1, 3], ["(14 - 2) : 6", "2 : 2", "6 : 2"],
     [(1, 14, "14", "den Strich als Ganze genommen"), (2, 2, "2", "den Bruchteil nicht gekürzt (2/6)"), (3, 6, "6", "den Bruchteil nicht gekürzt (2/6)")],
     "14 Sechstel sind 2 Ganze (12 Sechstel) und 2 Sechstel. 2/6 gekürzt durch 2 ist 1/3. P = 2 1/3."),
   "transfer|Strich zählen, umwandeln und kürzen")
 I(B.zahl("zahlenstrahl", "sicherung", 2, "transfer", "anwenden",
-    "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km, das Ziel bei 3 km. Wie viele Fünftelkilometer sind es von der Hütte bis zum Ziel?",
+    "Ein Weg ist 3 km lang. Alle 1/5 km steht ein Schild, das erste bei 1/5 km. Die Hütte liegt bei 8/5 km, das Ziel bei 3 km. Wie lang ist das Wegstück von der Hütte bis zum Ziel? Gib die Länge in Fünftelkilometern an (nicht die Zahl der Schilder).",
     7, "15 - 8",
     [(15, "15", "alle Fünftelkilometer des Weges genannt"), (3, "3", "die Kilometer des Weges genannt"), (8, "8", "die Fünftelkilometer bis zur Hütte genannt")],
     "Das Ziel 3 km = 15/5 km. Die Hütte liegt bei 8/5 km. Von 8/5 bis 15/5 sind es 7 Fünftelkilometer."),
@@ -499,7 +501,7 @@ I(B.auswahl("zahlbereiche", "korrektur", 2, "begruenden", None,
     "Jeder Bruch ist ein Quotient: a/b = a : b. 5/8 ist 5 : 8, also 5 Pizzen für 8 Kinder."),
   "begruenden|Bruch als Quotient richtig lesen")
 I(B.zahl("zahlbereiche", "sicherung", 3, "umkehr", "umkehren",
-    "Der Bruch -□/8 ist größer als -1/2 und kleiner als -1/4. Welche Zahl gehört in das Kästchen?",
+    "Auf dem Zahlenstrahl liegt der Bruch -□/8 rechts von -1/2 und links von -1/4. Er ist also größer als -1/2 und kleiner als -1/4. Welche Zahl gehört in das Kästchen?",
     3, "3",
     [(4, "4", "-1/2 als -4/8 selbst als Antwort genannt"), (2, "2", "-1/4 als -2/8 selbst als Antwort genannt"), (5, "5", "den Strahl nach der falschen Seite geordnet")],
     "-1/2 = -4/8 und -1/4 = -2/8. Dazwischen liegt -3/8 (weiter links ist kleiner: -4/8 < -3/8 < -2/8)."),
@@ -513,7 +515,7 @@ I(B.luecken("zahlbereiche", "sicherung", 2, "transfer", "anwenden",
 
 # ---------------- verstehen (VT8-066 bis 070) ----------------
 I(B.luecken("verstehen", "test", 3, "begruenden", "bruecke",
-    "Eine Aussage lautet: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel ist ein Bruch mit dem Nenner 12, der größer als 1/3 und kleiner als 1/2 ist. Es gibt genau eines. Wie heißt sein Zähler? Und wie viele Brüche mit dem Nenner 24 sind größer als 1/3 und kleiner als 1/2?",
+    "Behauptung: „Zwischen 1/3 und 1/2 liegt kein Bruch mit dem Nenner 12.“ Ein Gegenbeispiel hat den Nenner 12 und ist größer als 1/3 und kleiner als 1/2 (es gibt genau eines). Wie heißt sein Zähler? Wie viele Brüche mit dem Nenner 24 erfüllen dasselbe (auch kürzbare zählen mit)?",
     "Zähler des Gegenbeispiels: □, Brüche mit Nenner 24: □", [5, 3], ["5", "3"],
     [(1, 4, "4", "1/3 = 4/12 selbst als Gegenbeispiel genommen"), (1, 6, "6", "1/2 = 6/12 selbst als Gegenbeispiel genommen"), (2, 5, "12 - 8 + 1", "die Grenzen 8/24 und 12/24 mitgezählt"), (2, 4, "12 - 8", "nur eine Grenze ausgeschlossen")],
     "1/3 = 4/12 und 1/2 = 6/12. Dazwischen liegt 5/12, das ist das Gegenbeispiel. Mit Nenner 24: 1/3 = 8/24 und 1/2 = 12/24, dazwischen 9/24, 10/24 und 11/24: drei Brüche."),

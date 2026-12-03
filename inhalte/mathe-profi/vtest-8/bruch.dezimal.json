@@ -902,7 +902,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Um wie viele Hundertstel ist die längste mögliche Länge größer als die kürzeste mögliche Länge?"
+     "text": "Auf einem Schild steht: „Der Fluss ist 8,4 km lang.“ Das ist auf Zehntel gerundet. Die wirkliche Länge hat genau zwei Nachkommastellen. Alle Längen, die auf Zehntel gerundet 8,4 ergeben, kommen infrage (8,35 gehört dazu, 8,45 nicht). Um wie viele Hundertstel ist die längste infrage kommende Länge größer als die kürzeste?"
     },
     "w": "Auf Zehntel zu 8,4 ergeben 8,35 bis 8,44. Von 35 bis 44 Hundertstel ist der Unterschied 9 Hundertstel.",
     "o": {
@@ -1679,8 +1679,8 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B?",
-     "schablone": "Preis: □ €, Ersparnis bei B: □ €",
+     "text": "Ein Fahrrad wird mit Rabatt verkauft. Shop A gibt 1/8 Rabatt, und man spart dort 30 €. Shop B gibt 15 % Rabatt auf denselben Preis. Wie viel Euro kostet das Fahrrad ohne Rabatt? Wie viel Euro spart man bei Shop B (gesparter Betrag in Euro)?",
+     "schablone": "Preis: □ €, bei Shop B gesparter Betrag: □ €",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "1/8 des Preises sind 30 €, also ist der Preis 30 · 8 = 240 €. 15 % sind 15 Hundertstel: 240 : 100 · 15 = 36 €.",

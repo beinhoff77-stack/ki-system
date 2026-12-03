@@ -6760,3 +6760,8 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .ks .lr-zd-lehrer { margin: 0; }
 .ks .ks-fehlt { color: var(--warn); font-weight: 600; }
 .ks .kleer.ks-unb { color: var(--warn); background: var(--warn-bg); }
+
+/* 0.99.7: Was wackelt Fassung A (Entwurf 6) – eine graue Zeile je Etappe, Stand je Flug */
+.wc .wx-a { display: block; margin: 0; font-size: 12px; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: normal; }
+.wc .wx-a .f { color: var(--warn); font-weight: 700; }
+.wc .wx-pos { font-weight: 650; color: #1b4a80; } .wc .wx-pos.o { color: var(--warn); } .wc .wx-pos.k { color: var(--accent); }

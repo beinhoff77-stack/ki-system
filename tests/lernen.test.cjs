@@ -6238,9 +6238,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.6') && huelle.includes('./lernen-regeln.css?v=0.99.6'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.7') && huelle.includes('./lernen-regeln.css?v=0.99.7'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.6', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.7', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -11117,6 +11117,106 @@ test('1400-2: „Erneut versuchen“ ist an jeder Stelle ein eigener, wirklich k
     const n0 = calls.filter((c) => c.aktion === 'schule_lernstand').length; await page.locator(wo).click();
     await page.waitForFunction((n) => true, n0); await page.waitForTimeout(500); assert.ok(calls.filter((c) => c.aktion === 'schule_lernstand').length > n0, `${wo}: Klick liest frisch`); }
   kaputt = false; await page.locator('.kdev .ks-nochmal').click(); await page.locator('.ks-w7').waitFor(); await page.locator('.kr a.zbz').waitFor();
+});
+// ---------- 0.99.7 Teil 1: Was wackelt Fassung A (Entwurf 6, COCKPIT-S3) ----------
+const CK7_FOTOS = '/home/claude/arbeit/0997-fotos';
+const ckS3 = (r, { gewicht = 2, lerntage = 20 } = {}) => { r.fenster = { ...(r.fenster || {}), lerntage }; r.regeln = { ...(r.regeln || {}), flugtest_gewicht: gewicht };
+  const leer = { gelandet_am: null, landung_art: null, bordkarten: null, wdh_stufe: null, faellig_am: null, wdh_faellig: false, wdh_in_lerntagen: null };
+  const S3 = { [r.fluege[0].etappen[0].lernziel]: { gelandet_am: '2026-11-21', landung_art: 'sauber', bordkarten: 9, wdh_stufe: 2, faellig_am: '2026-12-01', wdh_faellig: true, wdh_in_lerntagen: 0, antworten_gesamt: 19 },
+    strahl: { ...leer, antworten_gesamt: 31 }, binomisch: { ...leer, gelandet_am: '2026-12-02', landung_art: 'gesetzt', wdh_stufe: 1, faellig_am: '2026-12-09', wdh_in_lerntagen: 3, antworten_gesamt: 5 },
+    runden: { ...leer, gelandet_am: '2026-11-25', landung_art: 'unbekannt', wdh_stufe: 0, faellig_am: '2026-12-09', wdh_in_lerntagen: null, antworten_gesamt: 6 },
+    lesen: { ...leer, antworten_gesamt: 4 }, kuerzen: { ...leer, antworten_gesamt: 7 } };
+  r.fluege[0].stand = { art: 'bei_etappe', etappen_gesamt: 13, gelandet: 4, stufe: 'dran', fertig_am: null, fertig_quelle: null };
+  r.fluege[1].stand = { art: 'fertig', etappen_gesamt: 6, gelandet: 6, stufe: 'wiederholung', fertig_am: '2026-11-22', fertig_quelle: 'flugtest' };
+  for (const f of r.fluege) for (const e of f.etappen) Object.assign(e, S3[e.lernziel] || { ...leer, antworten_gesamt: 0 });
+  return r; };
+const ckZeilenHoehe = (page) => page.evaluate(() => [...document.querySelectorAll('.wc-bereich.zb .wc-e > .wc-z')].map((z) => Math.round(z.getBoundingClientRect().height)));
+test('0.99.7 Was wackelt A: je Etappe eine graue Zeile (gelandet am / gesetzt / Wiederholung mit Lerntag-Vorrang / Aufg.), je Flug der Stand, Flug-Kopf = Summe der Etappen darunter, Fenster und Gewicht aus den Serverdaten; ohne S3 wie bisher', async (t) => {
+  require('node:fs').mkdirSync(CK7_FOTOS, { recursive: true });
+  const hoehe = {};
+  for (const [b, h] of [[390, 844], [820, 1180]]) {
+    { const { page } = await ckOeffnen(t, b, h); // vorher (Server ohne S3)
+      assert.equal(await page.locator('.wx-a').count(), 0, 'ohne S3 keine Zusatzzeile'); assert.equal(await page.locator('.wx-pos').count(), 0);
+      assert.match(await ksText(page.locator('.wc-bereich.zb .wc-agk').first()), /2 von 9 Etappen 2 Etappen: 5 von 24 falsch · 21 %/);
+      hoehe[b] = { vorher: await ckZeilenHoehe(page) };
+      await page.screenshot({ path: `${CK7_FOTOS}/vorher-${b}.png`, fullPage: true }); await page.close(); }
+    { const { page } = await ckOeffnen(t, b, h, { aendern: (r) => ckS3(r) });
+      const zb = page.locator('.wc-bereich.zb'); const kopf = zb.locator('.wc-agk').first();
+      assert.match(await ksText(kopf), /^▸ ?Natürliche Zahlen · Italien 4 von 13 gelandet 2 Etappen: 5 von 24 falsch · 21 % 1 1\/10 · 2 4\/14 · 3 –$/, 'Kopf = Summe der Etappen darunter');
+      assert.match(await ksText(page.locator('.wc-leg0')), /^Letzte 20 Lerntage/);
+      const z = (titel) => zb.locator('.wc-e', { hasText: titel }).locator('.wx-a');
+      assert.equal(await ksText(z('Stellenwert')), '✓ 21.11. · ↻ 2 fällig · 19 Aufg.');
+      assert.equal(await ksText(z('Zahlenstrahl')), '31 Aufg.', 'nie gelandet: nur Aufgaben');
+      assert.match(await ksText(zb.locator('.wc-e', { hasText: 'Stellenwert' }).locator('.wc-warum')), /4 Fehler in 20 Lerntagen \(Flugtest zählt doppelt\)/);
+      await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); await page.locator('#wc-ub-2 .wc-agk').click();
+      const u = (titel) => page.locator('.wc-bereich.ub .wc-e', { hasText: titel }).locator('.wx-a');
+      assert.equal(await ksText(u('Binomische Formeln')), '✓ gesetzt 2.12. · ↻ 1 · in 3 Lerntagen · 5 Aufg.', 'Lerntage vor Kalenderdatum');
+      assert.equal(await ksText(u('Runden')), '✓ 25.11. · ↻ 0 · fällig am 9.12. · 6 Aufg.', 'alte Kalenderzählung; landung_art unbekannt = nur Datum');
+      assert.match(await ksText(page.locator('#wc-ub-2 .wc-agk')), /✓ fertig seit 22\.11\./);
+      assert.match(await ksText(page.locator('#wc-ub-1 .wc-agk')), /4 von 13 gelandet · auch oben 3 Etappen:/);
+      hoehe[b].nachher = await ckZeilenHoehe(page);
+      const m = await ckMasse(page); assert.equal(m.quer, false, `${b}: kein Querrollen`); assert.deepEqual(m.klein, []);
+      const k = await kontrastVon(z('Stellenwert')); assert.ok(k.kontrast >= 4.5, `Kontrast ${k.kontrast}`);
+      await page.screenshot({ path: `${CK7_FOTOS}/nachher-${b}.png`, fullPage: true }); await page.close(); }
+    const mehr = hoehe[b].nachher.map((x, i) => x - hoehe[b].vorher[i]); console.log(`# 0.99.7 Höhe je Etappe ${b}: vorher ${hoehe[b].vorher} nachher ${hoehe[b].nachher}`);
+    if (b === 390) assert.ok(mehr.every((x) => x <= 16), `390: je Etappe höchstens rund 14 px mehr (${mehr})`);
+  }
+  { const { page } = await ckOeffnen(t, 820, 1180, { aendern: (r) => { ckS3(r, { gewicht: 3 }); r.fluege[0].stand = { art: 'flugtest_offen', etappen_gesamt: 13, gelandet: 13, stufe: 'dran' }; return r; } });
+    assert.match(await ksText(page.locator('.wc-bereich.zb .wc-agk').first()), /⚑ Flugtest offen/);
+    assert.match(await ksText(page.locator('.wc-bereich.zb .wc-e').first().locator('.wc-warum')), /\(Flugtest zählt 3-fach\)/); await page.close(); }
+});
+// ---------- 0.99.7 Teil 2: STUFE3-REGEL Schritt 2 (schwer_zaehlt) ----------
+test('0.99.7 STUFE3: Auswahl, Markierung und Versprechen der schweren Bordkarte folgen schwer_zaehlt (wahr/falsch/fehlend), Schutzfall, schon gezählte Karte', async (t) => {
+  const { page } = await setup(t); await page.goto(origin + '/#/lernen'); await page.locator('main').waitFor();
+  const r = await page.evaluate(() => {
+    const k = (id, stufe, typ, sz) => ({ id, stufe, typ, frage: { text: `Aufgabe ${id}: rechne 3 + ${id}.` }, ...(sz === undefined ? {} : { schwer_zaehlt: sz }) });
+    const e = (x = {}) => ({ ziel: 6, serie: 6, schwerNoetig: true, schwerOk: false, ...x });
+    const w = (liste, ee) => (lernWaehleKern(liste, ee, null, new Set(), null, 'schwer') ? liste[0].id : 'nicht schwer'); // nur der Schwer-Vorrang
+    return {
+      // Schalter 0 (heute): gelistete Aufgabe hat true – wie bisher gewählt
+      s0: w([k(20, 2, 'direkt', false), k(21, 3, 'begruenden', true)], e()),
+      // Schalter 1: gelistete Stufe-3-Aufgabe false, eine andere true → die echte schwere
+      s1: w([k(30, 3, 'begruenden', false), k(31, 2, 'direkt', false), k(32, 3, 'transfer', true)], e()),
+      // nur gelistete (false), keine echte: keine wird als „schwer“ vorgezogen
+      keine: w([k(40, 2, 'direkt', false), k(41, 3, 'begruenden', false)], e()),
+      // Schutzfall: Server liefert für die gelistete wieder true → sie wird gewählt
+      schutz: w([k(50, 2, 'direkt', false), k(51, 3, 'begruenden', true)], e()),
+      // schon gezählte Karte (H3) liefert kein Häkchen: nicht als schwere vorgezogen
+      gezaehlt: w([k(60, 2, 'direkt', false), k(61, 3, 'begruenden', true)], e({ gezaehlt: new Set([61]) })),
+      // Altserver (Feld fehlt): Stufe/Typ wie bisher
+      alt: w([k(70, 2, 'direkt'), k(71, 3, 'begruenden')], e()),
+      // Versprechen
+      vWahr: lernSchwerVersprechen(e({ aufgaben: [k(1, 3, 'begruenden', true)] })),
+      vFalsch: lernSchwerVersprechen(e({ aufgaben: [k(1, 3, 'begruenden', false), k(2, 2, 'direkt', false)] })),
+      vGeloest: lernSchwerVersprechen(e({ aufgaben: [{ ...k(1, 3, 'begruenden', true), geloest: true }] })),
+      vGezaehlt: lernSchwerVersprechen(e({ aufgaben: [k(1, 3, 'begruenden', true)], gezaehlt: new Set([1]) })),
+      vAlt: lernSchwerVersprechen(e({ aufgaben: [k(1, 3, 'direkt')] })),
+      // Markierung
+      mWahr: lernStufeZeichen(k(1, 3, 'begruenden', true)).getAttribute('aria-label'),
+      mFalsch: lernStufeZeichen(k(1, 3, 'begruenden', false)).getAttribute('aria-label'),
+      mAlt: lernStufeZeichen(k(1, 3, 'begruenden')).getAttribute('aria-label'),
+    };
+  });
+  assert.deepEqual([r.s0, r.s1, r.keine, r.schutz, r.gezaehlt, r.alt], [21, 32, 'nicht schwer', 51, 'nicht schwer', 71]);
+  assert.deepEqual([r.vWahr, r.vFalsch, r.vGeloest, r.vGezaehlt, r.vAlt], [true, false, false, false, true]);
+  assert.deepEqual([r.mWahr, r.mFalsch, r.mAlt], ['Stufe: schwer', 'Stufe: Stufe 3', 'Stufe: schwer']);
+});
+test('0.99.7 STUFE3: Übungsansicht – „Fast geschafft: noch eine schwere Bordkarte richtig“ nur mit anbietbarer Übung (schwer_zaehlt wahr), sonst die allgemeine Zeile; nach einer Antwort liest die Einheit beim nächsten Öffnen frisch', async (t) => {
+  for (const [sz, versprochen] of [[true, true], [false, false], [undefined, true]]) {
+    const anpassen = (a, e) => { if (a !== 'schule_einheit_lesen' || !e) return e; const x = structuredClone(e);
+      x.etappen_stand = { ...(x.etappen_stand || {}), stellenwert: { ...(x.etappen_stand?.stellenwert || {}), serie: 6, ziel: 6, schwer_noetig: true, schwer_ok: false, sitzt: false, fertig: false } };
+      x.uebungen = x.uebungen.map((u) => (u.lernziel === 'stellenwert' ? { ...u, stufe: 3, typ: 'begruenden', ...(sz === undefined ? {} : { schwer_zaehlt: sz }) } : u)); return x; };
+    const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    await page.locator('.lr-ueben-flaeche, .lr-bord-kopf').first().waitFor(); await page.waitForTimeout(300);
+    const txt = await page.locator('main').innerText();
+    if (versprochen) assert.match(txt, /Fast geschafft: noch eine schwere Bordkarte richtig/, `schwer_zaehlt=${sz}`); else assert.doesNotMatch(txt, /noch eine schwere Bordkarte/, `schwer_zaehlt=${sz}`);
+    if (sz === false) { // Kopf der Bordkarte: Stufe 3 ohne „schwer“
+      assert.equal(await page.locator('.lr-stufe-3').first().getAttribute('title'), 'Stufe 3');
+      const n0 = calls.filter((c) => c.aktion === 'schule_einheit_lesen').length;
+      await page.evaluate(() => lernCall('schule_uebung_pruefen', { lernender_id: 1, aufgabe_id: 701, antwort: { wert: '1' } }).catch(() => null)); // Schreibaufruf
+      await page.goto(origin + '/#/reise/1'); await page.waitForTimeout(200); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-bord-kopf').first().waitFor();
+      assert.ok(calls.filter((c) => c.aktion === 'schule_einheit_lesen').length > n0, 'nach dem Schreiben frisch gelesen'); }
+    await page.close(); }
 });
 test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – nach Neuladen, zweiter Anlauf gleiche Nummer, Mischkarte ohne Nummer und ohne Mitzählen, neue Etappe ab 1, gelandete Etappe mit Gesamtzahl; altes Design „AUFGABE n“', async (t) => {
   const kopf = (page) => page.locator('.lr-bord-kopf > span').first().innerText();

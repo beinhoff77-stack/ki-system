@@ -22,7 +22,12 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-
 - **Unverändert:** `karte_landet`, `etappen_stand`, `karte_schwer_noetig` und alle übrigen Funktionen. Die vtest-Pakete, die den Text von `karte_landet`/`etappen_stand` verlangen, sind damit nicht betroffen.
 - **Harte Bindung:** Live-md5 von `karte_buchen` vor dem Einspielen = `28265ece5fe8745fd0d985a1a4312488` (Lese-Abfrage 3.12.). Im Zweitlauf muss das Zurückersetzen der einen Stelle genau diesen Stand ergeben, sonst bricht das Paket ab.
 - **Folge:** Der md5 von `karte_buchen` ändert sich. Ein künftiges Paket, das den md5 von `karte_buchen` als Vorbedingung bindet, braucht den neuen Wert. Paket und Probe melden „md5 alt -> neu“.
-- **Schalter:** `schule.regel` `stufe3_nicht_schwer_an` = 1 (Standard); 0 = wie bisher.
+- **Schalter:** `schule.regel` `stufe3_nicht_schwer_an`; 1 = Regel wirkt, 0 = wie bisher. **Standard 0** (STUFE3-REGEL-C, Urteil 1391): Das Hauptpaket legt die Regel mit 0 an, eingeschaltet wird nur mit dem getrennten Einschalt-Paket (siehe 5). Fehlt die Zeile, gilt 0.
+- **Neu (STUFE3-REGEL-C):** Funktion `schule.stufe3_uebungen_markieren(jsonb)` und Feld `schwer_zaehlt` je Übung in `schule_einheit_lesen` (siehe 5). Dafür wird `schule.einheit_lesen_intern` an **genau einer Stelle** der Rückgabe geändert: `'uebungen', v_ueb,` -> `'uebungen', schule.stufe3_uebungen_markieren(v_ueb),`.
+  - **Harte Bindung** wie bei `karte_buchen`: Stelle genau einmal und Live-md5 vor dem Einspielen = `842c0310caf98465077cae45738db520` (Lese-Datei `stufe3_regel_einheit_lesen.sql`, 3.12.: Stelle alt 1, neu 0). Im Zweitlauf und im Einschalt-Paket muss das Zurückersetzen der einen Stelle genau diesen Stand ergeben.
+  - **Rechte (live 3.12.):** `api.schule_einheit_lesen(text, jsonb)` ist `security definer`, Eigentümer postgres, und ruft `einheit_lesen_intern` (nicht secdef, Eigentümer postgres). Die ganze Kette läuft also im Recht von postgres; `revoke from public` auf `stufe3_uebungen_markieren` und `aufgabe_schwer_zaehlt` stört nicht. Die Rolle `council_mcp` hat im Repo nur Rechte auf `api.*`-Funktionen, nie auf `schule.*` direkt – sie braucht die Hilfsfunktionen nicht.
+  - **Folge:** Der md5 von `einheit_lesen_intern` ändert sich; das Paket meldet „el alt -> neu“. Die alten Pakete W150-F und AB-S, die diese Stelle als Anker benutzen, würden bei einem erneuten Lauf mit „nicht gefunden“ abbrechen (nichts geändert). Sie sind eingespielt und werden nicht wiederholt.
+  - `etappen_stand`, `karte_landet`, `test_starten_intern` und `aufgabe_anzeige` bleiben unverändert.
 
 ## 3. Karten, die schwer_ok schon mit einer jetzt zu leichten Aufgabe erfüllt haben
 - **Gelandete Etappen bleiben gelandet.** Nichts wird aberkannt; die Regel gilt für künftige Buchungen.
@@ -40,6 +45,34 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-
   - Die Zweitdurchsicht zählte aus den Dateien 21 Etappen mit weniger als 4 verbleibenden Stufe-3-Aufgaben.
 - **Schutzregel** (in der Funktion): Hat eine Etappe keine verbleibende schwere Aufgabe, zählt dort weiter jede Stufe-3-Aufgabe mit schwerem Typ. Ein Kind kann also nie wegen der Liste am Landen gehindert werden.
 - **Altfall, unabhängig von dieser Regel:** Eine Etappe mit Stufe-3-Übungen nur ohne schweren Typ verlangt nach `karte_schwer_noetig` eine schwere Aufgabe, die keine Aufgabe setzen kann. Die Lese-Datei zählt solche Etappen nicht mit; bei Bedarf eigener Schritt.
+
+## 5. Schnittstelle für die App (STUFE3-REGEL-C, Urteil 1391) – für den App-Helfer
+**Anlass:** Die App wählt die „schwere Bordkarte“ heute selbst nach `stufe`/`typ` (lernen.js `lernIstSchwer`, `lernWaehleKern` Teil `schwer`) und verspricht „Fast geschafft: noch eine schwere Bordkarte richtig“ (`e.schwerNoetig && !e.schwerOk`). Mit der Regel könnte sie eine gelistete Aufgabe anbieten, deren richtige Lösung `schwer_ok` nicht setzt – das Versprechen wäre falsch.
+
+**Feld:** `schule_einheit_lesen` -> `uebungen[]` (daraus liest `lernEtappen` die Aufgaben einer Etappe) hat je Übung zusätzlich `schwer_zaehlt: true|false`.
+- `true` heißt: Eine richtige Lösung dieser Aufgabe erfüllt die schwere Aufgabe der Etappe (`schwer_ok`), genau nach der Regel in `karte_buchen`: Stufe 3, schwerer Typ (`rueckwaerts, verknuepfen, begruenden, fehler, transfer, parameter, pruefung` oder ohne Typ), zählender Rechenbeleg (`aufgabe_zaehlt`) und `schule.aufgabe_schwer_zaehlt` (Liste, Schalter, Schutzregel).
+- `false` bei allen anderen (Stufe 1/2, Knobel, Stufe 3 ohne schweren Typ, `zaehlt = nein`, bei Schalter 1 gelistete Aufgaben einer Etappe mit verbleibender schwerer Aufgabe).
+- Bei **Schalter 0** gilt `schwer_zaehlt` = genau die heutige Regel. Die gelisteten Aufgaben haben dann `true`; es ändert sich nichts außer dem neuen Feld.
+- Der Wert wird bei **jedem** Aufruf frisch berechnet (Server speichert nichts zwischen).
+
+**Alter Server (Feld fehlt):** Hat eine Übung kein Feld `schwer_zaehlt` (Server ohne STUFE3-REGEL), verhält sich die App wie heute (`lernIstSchwer(x) && x.zaehlt !== 'nein'`). Unterscheidung: `typeof x.schwer_zaehlt === 'boolean'`.
+
+**Was die App tun soll:**
+1. **Auswahl:** Die schwere Bordkarte (Teil `schwer` in `lernWaehleKern`) nur aus Übungen mit `schwer_zaehlt === true` wählen, wenn das Feld da ist. Die übrigen Bedingungen (nicht die letzte, nicht gelöst, `ex(x)`) bleiben.
+2. **Markierung:** Drei Punkte / Titel „schwer“ (`lernStufeZeichen`) und jede andere Anzeige „schwere Aufgabe“ an `schwer_zaehlt === true` binden, wenn das Feld da ist. Eine gelistete Stufe-3-Aufgabe ist dann nicht „schwer“ markiert (die Stufe darf weiter angezeigt werden, aber ohne „schwer“).
+3. **Versprechen:** „noch eine schwere Bordkarte richtig“ nur zeigen, wenn es in der Etappe mindestens eine Übung mit `schwer_zaehlt === true` gibt, die die App anbieten kann (nicht gelöst; nicht Bonus). Sonst nicht diese Zeile, sondern die allgemeine.
+4. **Schutzfall:** Die Schutzregel im Server sorgt dafür, dass eine Etappe mit schweren Aufgaben nie ohne `schwer_zaehlt === true` dasteht (hat sie keine verbleibende echte schwere Aufgabe, zählt jede gelistete wieder). Gibt es trotzdem keine anbietbare Übung mit `schwer_zaehlt === true`, darf die App **nichts versprechen und keine Aufgabe als Ersatz „schwer“ nennen**. Beispiele: alle schon gelöst, oder der Altfall aus 4 (Etappe nur mit Stufe-3-Übungen ohne schweren Typ). `schwerNoetig`/`schwerOk` kommen weiter unverändert aus `etappen_stand`.
+5. **Nach der Antwort:** `e.schwerOk` weiter aus `r.karte` übernehmen (unverändert).
+
+**Zwischenspeicher:** Der Server speichert nichts zwischen. Die App hält `schule_einheit_lesen` nur im Speicher (`LERN_NUR_LESEN`, kurze Wiederverwendung, bei jedem Schreibaufruf vergessen, nicht in `LERN_MERKEN`/Dauer-Speicher). Nach dem Einschalten gilt das neue Feld ab dem nächsten Lesen der Einheit. Eine Seite, die vorher geöffnet war und die Einheit nicht neu liest, kann bis dahin noch alte Werte zeigen. Deshalb einschalten, wenn kein Kind übt, oder danach neu laden.
+
+**Reihenfolge (ohne falsches Versprechen):**
+1. `20261223_stufe3_regel.sql` (Probe: `stufe3_regel_probe.sql`). Legt Schalter 0 an: Tabelle, Funktionen, Feld sichtbar, Regel **nicht** aktiv. Die Probe prüft beim Testkind beide Schalterstellungen (Feld und `karte_buchen`) und rollt alles zurück.
+2. App mit den Punkten 1–4 live (App-Helfer). Mit Schalter 0 ändert sich für die Kinder nichts.
+3. Erst dann `stufe3_regel_einschalten.sql` (Probe: `stufe3_regel_einschalten_probe.sql`).
+   - Voraussetzungen, hart geprüft: Tabelle mit 380 Einträgen, beide Funktionen im geprüften md5, `karte_buchen` im Regel-Stand (Zurückersetzen ergibt `28265ece…`), `einheit_lesen_intern` liefert das Feld.
+   - Weiche: 0 -> 1, 1 -> nichts, sonst Abbruch. Ändert nur die eine Regel-Zeile.
+   - Rücknahme: Wert wieder 0 – Feld und `karte_buchen` folgen sofort.
 
 ## Zuordnung der Liste zur Datenbank
 - Die Liste enthält keine Datenbank-IDs, sondern Register-Schlüssel, Thema, Teilfähigkeit und den Erkennungs-Hash `md5(frage::text ␟ antworten::text)` – denselben, mit dem `einheit_abgleichen`/`aufgaben_einfuegen` Aufgaben wiederfinden.
@@ -62,10 +95,14 @@ Stand 03.12.2026, gebaut, **nicht eingespielt**; nachgezogen nach den Live-Lese-
 - **Karten:** 93 mit `schwer_ok`; nur aus zu leichten Aufgaben: gelandet 3 (Kind-ID 2, bleiben), nicht gelandet 0.
 
 ## Dateien
-`tools/tests/stufe3_regel_einspielen.py` (Erzeuger), `tools/tests/stufe3_regel_test.py` (Test), `supabase/migrations/20261223_stufe3_regel.sql` = `tools/tests/aus/stufe3_regel_einspielen.sql`, `stufe3_regel_probe.sql`, drei Lese-Dateien, `stufe3_regel_zuruecksetzen(_probe).sql`.
+`tools/tests/stufe3_regel_einspielen.py` (Erzeuger), `tools/tests/stufe3_regel_test.py` (Test), `supabase/migrations/20261223_stufe3_regel.sql` = `tools/tests/aus/stufe3_regel_einspielen.sql`, `stufe3_regel_probe.sql`, `stufe3_regel_einschalten(_probe).sql`, vier Lese-Dateien (Zuordnung, Etappen, Karten, `stufe3_regel_einheit_lesen.sql`), `stufe3_regel_zuruecksetzen(_probe).sql`.
 
 ## Nur an der echten Datenbank zu klären
 - Ob alle 384 Einträge eindeutig zuzuordnen sind (Text, Lernziel und Einheit live gleich dem Repo).
 - Ob `karte_buchen` die Stelle live genau einmal hat und welcher md5 vorher gilt.
 - Wie viele Etappen unter die Schutzregel fallen und wie viele Karten Variante (b) beträfe.
 - Ob die Probe beim Testkind eine passende Etappe findet.
+- STUFE3-REGEL-C:
+  - Geklärt 3.12.: md5 von `einheit_lesen_intern` (`842c0310…`, Stelle genau einmal, jetzt hart gebunden) und Rechte (Kette läuft als postgres, siehe 2).
+  - Ob `einheit_lesen_intern` für das Testkind eine passende Einheit liefert (sonst meldet die Probe „NICHT vollständig“).
+  - Laufzeit von `schule_einheit_lesen` mit dem Feld bei großen Einheiten (je Übung ein Nachschlagen; die Hilfsfunktion ist `stable`).

@@ -65,21 +65,29 @@ NP_AUFGABE = ('schule.cockpit_np_aufgabe(schule.aufgabe, bigint[])',
 
 VORHER = ('schule.cockpit_versuch_erstwert()',
           "create or replace function schule.cockpit_versuch_erstwert()\n returns trigger language plpgsql security definer set search_path to ''\n", """
--- COCKPIT-S2 (Gegenprüfungen 1372, 1374), Trigger AFTER INSERT auf schule.versuch, nur für Kinder mit Etappen im Cockpit: hält den Erstwert der
+-- COCKPIT-S2 (Gegenprüfungen 1372, 1374, 1378), Trigger AFTER INSERT auf schule.versuch, für JEDE neue Antwort (1378): hält den Erstwert der
 -- tatsächlich eingetragenen Antwort fest (richtig, Tipp, Anlauf, leer) mit der EREIGNISZEIT clock_timestamp() – nicht new.am (= Beginn der Transaktion).
 -- Feuert nur beim echten INSERT (ein UPSERT, der eine vorhandene Zeile ändert, feuert ihn nicht). Nimmt KEINE Sperre: Antwortwege bekommen durch S2 keine
 -- neue Sperrfolge. Die Ereigniszeit entsteht, während die Antwort die Tabellensperre ROW EXCLUSIVE auf schule.versuch hält; „Besprochen“/„Zurücknehmen“
 -- nehmen ihre Zeit unter SHARE auf schule.versuch – so sind beide eindeutig geordnet. Leer = Server-Zeile für eine unbeantwortete Testaufgabe
--- (client_id 'srv:leer…' oder Testantwort ohne antwort).
+-- (client_id 'srv:leer…' oder Testantwort ohne antwort). Zeilen OHNE Erstwert sind vor dem Einspielen entstanden und zählen nie (1378).
 begin
-  if exists (select 1 from schule.cockpit_besprechung_etappe x where x.lernender_id = new.lernender_id) then
-    insert into schule.cockpit_np_erstwert (versuch_id, lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, zeile_am, testsitzung_id, leer)
-    values (new.id, new.lernender_id, new.aufgabe_id, new.richtig, new.hilfe, new.anlauf, clock_timestamp(), new.am, new.testsitzung_id,
-            coalesce(new.client_id, '') like 'srv:leer%' or (new.testsitzung_id is not null and new.antwort is null))
-    on conflict (versuch_id) do nothing;
-  end if;
+  insert into schule.cockpit_np_erstwert (versuch_id, lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, zeile_am, testsitzung_id, leer)
+  values (new.id, new.lernender_id, new.aufgabe_id, new.richtig, new.hilfe, new.anlauf, clock_timestamp(), new.am, new.testsitzung_id,
+          coalesce(new.client_id, '') like 'srv:leer%' or (new.testsitzung_id is not null and new.antwort is null))
+  on conflict (versuch_id) do nothing;
   return null;
 end """, 'COCKPIT-S2: Trigger nach dem Eintragen einer Antwort – Erstwert mit Ereigniszeit für die Nachprüfung (keine Sperre)')
+
+SEITHER = ('schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone)',
+           "create or replace function schule.cockpit_np_seither(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone)\n"
+           " returns boolean language sql stable set search_path to ''\n", """
+  -- Gegenprüfung 1378: hat das Kind in der Etappe nach p_seit geantwortet? Dieselbe Grundlage wie die Nachprüfung: nur Antworten mit Erstwert (beim
+  -- Eintragen nach dem Einspielen festgehalten; Zeilen ohne Erstwert stammen von vorher), Ereigniszeit des Erstwerts, leere Server-Testzeilen zählen nicht.
+  -- Eine echte Antwort mit Tipp zählt hier (sperrt die Rücknahme), auch wenn sie in der Nachprüfung ausgelassen wird.
+  select exists (select 1 from schule.cockpit_np_erstwert ew join schule.aufgabe a on a.id = ew.aufgabe_id
+                  where ew.lernender_id = p_l and a.einheit_id = p_e and a.variante_gruppe = p_lz and not ew.leer and ew.am > p_seit);
+""", 'COCKPIT-S2: Antwort in der Etappe seit einem Zeitpunkt (Erstwert, ohne leere Testzeilen) – für das Zurücknehmen; nur lesen')
 
 NACHPRUEFUNG = ('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])',
                 "create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[])\n"
@@ -106,12 +114,10 @@ begin
    where x.einheit_id = p_e and x.variante_gruppe = p_lz and schule.cockpit_np_aufgabe(x, p_ohne);
   for r in select v.id, v.aufgabe_id, w.zeit, schule.lern_datum(p_l, w.zeit) tag, w.richtig, w.hilfe, v.testsitzung_id is not null test
              from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
-             left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
+             join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id      -- 1378: nur Antworten mit Erstwert (Zeilen von vor dem Einspielen zählen nie)
              left join schule.testsitzung t on t.id = v.testsitzung_id
-             cross join lateral (select case when v.testsitzung_id is null then coalesce(ew.am, v.am) else t.abgeschlossen_am end zeit,
-                                        coalesce(ew.richtig, v.richtig) richtig, coalesce(ew.hilfe, v.hilfe, 0) hilfe, coalesce(ew.anlauf, v.anlauf, 1) anlauf,
-                                        coalesce(ew.am, v.am) am,
-                                        coalesce(ew.leer, coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null)) leer) w
+             cross join lateral (select case when v.testsitzung_id is null then ew.am else t.abgeschlossen_am end zeit,
+                                        ew.richtig, coalesce(ew.hilfe, 0) hilfe, coalesce(ew.anlauf, 1) anlauf, ew.am, ew.leer) w
             where v.lernender_id = p_l and x.einheit_id = p_e and x.variante_gruppe = p_lz and w.am > p_seit and w.anlauf <> 2 and not w.leer
               and schule.cockpit_np_aufgabe(x, p_ohne)
               and (v.testsitzung_id is null or (t.status = 'abgeschlossen' and t.abgeschlossen_am is not null))
@@ -281,8 +287,7 @@ begin
     if v_x.besprochen_am is null then return jsonb_build_object('ok', true, 'stand', 2, 'geaendert', false, 'grund', 'nicht besprochen'); end if;
     if v_b.id <> (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = p_l) then
       raise exception 'Zurücknehmen nur in der zuletzt angelegten Besprechung' using errcode = 'P0001'; end if;
-    if exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
-                where v.lernender_id = p_l and a.einheit_id = p_e and a.variante_gruppe = p_lz and coalesce(ew.am, v.am) > v_x.besprochen_am) then
+    if schule.cockpit_np_seither(p_l, p_e, p_lz, v_x.besprochen_am) then
       raise exception 'Nachprüfung läuft schon – das Kind hat in der Etappe seither geantwortet' using errcode = 'P0001'; end if;
     update schule.cockpit_besprechung_etappe set besprochen_am = null, besprochen_von = null, zurueck_am = v_zeit, fehler_aufgaben = '{}' where id = v_x.id;
     update schule.cockpit_besprechung set abgelegt_am = null where id = v_b.id and abgelegt_am is not null;
@@ -320,9 +325,7 @@ begin
           'erklaerung', jsonb_build_object('einheit_id', x.einheit_id, 'lernziel', x.lernziel),
           'besprochen_am', x.besprochen_am, 'besprochen_von', x.besprochen_von,
           'zuruecknehmbar', x.besprochen_am is not null and v_b.id = (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = p_l)
-                            and not exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
-                                             where v.lernender_id = p_l and a.einheit_id = x.einheit_id and a.variante_gruppe = x.lernziel
-                                               and coalesce(ew.am, v.am) > x.besprochen_am),
+                            and not schule.cockpit_np_seither(p_l, x.einheit_id, x.lernziel, x.besprochen_am),
           'nachpruefung', case when x.besprochen_am is not null then schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, array_remove(x.fehler_aufgaben || x.neue_aufgabe_id, null)) end,
           -- Fehler-Aufgaben: dieselbe Aufgabe OHNE Antwort des Kindes, mit Lösung und Lösungsweg (zum Aufklappen) und Regel-Kennung
           'fehler_aufgaben', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', a.id, 'antworttyp', a.antworttyp, 'frage', a.frage, 'antworten', a.antworten,
@@ -391,7 +394,7 @@ API_BESPROCHEN = api('schule_cockpit_besprochen', 'besprochen', PRUEF_ETAPPE + "
                      "coalesce((p_daten->>'zurueck')::boolean, false), schule.ww_von(p_schluessel))")
 
 NEU_FUNKTIONEN = [
-    NP_AUFGABE, VORHER, NACHPRUEFUNG, STAND, NP_KARTEN, NEUE_AUFGABE, FEHLER_AUFGABEN,
+    NP_AUFGABE, VORHER, SEITHER, NACHPRUEFUNG, STAND, NP_KARTEN, NEUE_AUFGABE, FEHLER_AUFGABEN,
     ('schule.cockpit_besprechung_ablegen(bigint)', "create or replace function schule.cockpit_besprechung_ablegen(p_b bigint)\n returns boolean language sql set search_path to ''\n",
      ABLEGEN_BODY, 'COCKPIT-S2: Besprechung ablegen, wenn alle ihre Etappen besprochen sind'),
     ('schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)',
@@ -601,7 +604,8 @@ TABELLEN = [
   zeile_am timestamptz,             -- versuch.am beim Eintragen (nur zur Kontrolle)
   testsitzung_id bigint,
   leer boolean not null default false)""",
-     [], 'COCKPIT-S2: Erstwert einer Antwort beim Eintragen (nur Kinder mit Etappen im Cockpit) – Wertung der Nachprüfung ändert sich nachträglich nicht',
+     ["create index cockpit_np_erstwert_kind on schule.cockpit_np_erstwert (lernender_id, am)"],
+     'COCKPIT-S2: Erstwert jeder Antwort beim Eintragen (ab dem Einspielen) – Wertung der Nachprüfung ändert sich nachträglich nicht',
      'versuch_id:bigint:NO,lernender_id:bigint:NO,aufgabe_id:bigint:NO,richtig:boolean:NO,hilfe:smallint:YES,anlauf:smallint:YES,am:timestamp with time zone:NO,'
      'zeile_am:timestamp with time zone:YES,testsitzung_id:bigint:YES,leer:boolean:NO'),
     ('schule.cockpit_anfrage', """create table schule.cockpit_anfrage (

@@ -1,6 +1,6 @@
 # Lehrer-Cockpit „Was wackelt“ (Nachbesprechung) – Server-Schnittstelle
 
-Stand 03.12.2026, Fassung 9: Nacharbeit nach Gegenprüfung 1374 (leere Testzeilen ausgelassen, Ereigniszeit, keine Sperre im Antwortweg, Erstwert nur beim echten INSERT, md5-Abfrage). Fassung 8: Nacharbeit nach Gegenprüfung 1372 (Kennzeichnung und Tagesbudget der Nachprüfungskarten, Erstwert, Tests erst nach Abschluss, Tipp ausgelassen, eine Aufgabenmenge, Sperre je Kind, JIT aus). Fassung 7: Schritt 2 gebaut (COCKPIT-S2); Nachprüfung ohne die Fehler-Aufgaben der Besprechung, jede Stufe zählt, 2 von 3 richtig = bestanden, „wieder da“ erst bei 2 falschen (Entscheidungen 3.12.). Davor Entscheidungen des Nutzers und Gegenprüfungen 1357, 1359, 1361. Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
+Stand 03.12.2026, Fassung 10: Nacharbeit nach Gegenprüfung 1378 (Erstwert für jede neue Antwort; Zeilen ohne Erstwert zählen nie; leere Testzeilen sperren die Rücknahme nicht). Fassung 9: Nacharbeit nach Gegenprüfung 1374 (leere Testzeilen ausgelassen, Ereigniszeit, keine Sperre im Antwortweg, Erstwert nur beim echten INSERT, md5-Abfrage). Fassung 8: Nacharbeit nach Gegenprüfung 1372 (Kennzeichnung und Tagesbudget der Nachprüfungskarten, Erstwert, Tests erst nach Abschluss, Tipp ausgelassen, eine Aufgabenmenge, Sperre je Kind, JIT aus). Fassung 7: Schritt 2 gebaut (COCKPIT-S2); Nachprüfung ohne die Fehler-Aufgaben der Besprechung, jede Stufe zählt, 2 von 3 richtig = bestanden, „wieder da“ erst bei 2 falschen (Entscheidungen 3.12.). Davor Entscheidungen des Nutzers und Gegenprüfungen 1357, 1359, 1361. Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
 
 **Schritt 1 ist gebaut** (nicht eingespielt):
 - Migration `supabase/migrations/20261220_cockpit_s1.sql` (= `tools/tests/aus/cockpit_s1_einspielen.sql`), Probe `cockpit_s1_probe.sql`, md5-Abfrage `cockpit_s1_md5_lesen.sql`
@@ -106,7 +106,7 @@ Trigger cockpit_versuch_erstwert  AFTER INSERT ON schule.versuch FOR EACH ROW ->
   - Testantworten erst nach Abschluss der Sitzung (siehe Nachprüfung).
   - Eine `versuch_id` zählt nie doppelt; spätere Änderungen einer Antwortzeile ändern die Wertung nicht.
 - **Trigger** (der einzige, Fassung 9 nach Gegenprüfung 1374): `cockpit_versuch_erstwert` **nach** dem Eintragen einer Antwort, nur bei Kindern mit Etappen im Cockpit.
-  - Er legt den Erstwert mit der Ereigniszeit ab.
+  - Er legt den Erstwert mit der Ereigniszeit ab – seit Fassung 10 für **jede** neue Antwort, nicht nur bei Kindern mit Etappen im Cockpit (wenige Dutzend Zeilen am Tag).
   - Er feuert nur beim echten INSERT: Ein UPSERT, der eine vorhandene Zeile ändert, löst ihn nicht aus, es entsteht also kein Erstwert ohne Versuch.
   - Er **nimmt keine Sperre** und ändert nichts an der Antwort. Er läuft als `security definer`.
   - Der Trigger `cockpit_versuch_vorher` aus Fassung 8 entfällt; ist er vorhanden, bricht das Paket ab.
@@ -219,6 +219,13 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 - **Eine Aufgabenmenge** (Fassung 8): `schule.cockpit_np_aufgabe(aufgabe, ohne)` umfasst Aufgaben, die freigegeben und zählend sind (`zaehlt` nicht „nein“), aus Übung, Test, Korrektur oder Sicherung, keine Knobelaufgabe, nicht in `ohne` (Fehler-Aufgaben, Neue Aufgabe). Wertung, `aufgaben_verfuegbar` und Kartenauswahl verwenden dieselbe Menge; die Auswahl verlangt zusätzlich Übung und Stufe 2/3.
 - **Erstwert** (Fassung 8): gewertet wird der Wert beim Eintragen der Antwort (richtig, Tipp, Anlauf, Zeit), nicht der heutige Stand der Zeile.
 - **Leere Testzeilen** (Fassung 9): Server-Zeilen für unbeantwortete Testaufgaben (`client_id` „srv:leer…“ oder Testantwort ohne `antwort`) werden ausgelassen – weder gezählt noch falsch noch „heute“.
+- **Nur Antworten mit Erstwert** (Fassung 10, Gegenprüfung 1378): Zeilen ohne Erstwert sind vor dem Einspielen entstanden. Sie zählen für keine Nachprüfung und gelten nicht als „seither geantwortet“.
+  - Das ist sicher, weil es vor dem Einspielen kein „Besprochen“ gab. Eine Antwort nach einem „Besprochen“ ist immer nach dem Einspielen eingetragen worden und hat deshalb einen Erstwert.
+  - Wird eine alte Zeile später geändert (Test-UPSERT im Konfliktzweig, auch in einer vor dem Einspielen begonnenen Sitzung), entsteht kein Erstwert. Ihr geänderter Zeitstempel `am` wird nie herangezogen.
+  - Eine Testantwort, die vor der ersten Etappe des Kindes eingetragen und nach „Besprochen“ korrigiert wurde, behält den Erstwert von damals. Sie zählt nicht, weil ihre Ereigniszeit vor „Besprochen“ liegt.
+- **Rücknahmeprüfung** (Fassung 10): Eine gemeinsame Funktion `schule.cockpit_np_seither(kind, einheit, lernziel, seit)` prüft auf derselben Grundlage wie die Nachprüfung, ob seither geantwortet wurde: nur Erstwerte, Ereigniszeit, keine leeren Server-Testzeilen.
+  - Eine echte Antwort mit Tipp sperrt die Rücknahme weiterhin, auch wenn sie in der Nachprüfung ausgelassen wird.
+  - `zuruecknehmbar` in „Besprechung lesen“ nutzt dieselbe Funktion.
 - **Ereigniszeit** (Fassung 9): Reihenfolge, Zählung „nach Besprochen“ und Rücknahmeprüfung verwenden die Ereigniszeit des Erstwerts. Das ist `clock_timestamp()` beim Eintragen, nicht `versuch.am` (= Beginn der Transaktion). Eine Antwort, deren Transaktion vor „Besprochen“ begann, die aber erst danach eingetragen wurde, zählt.
 - **Testantworten** (Fassung 8): Sie zählen erst, wenn die Testsitzung abgeschlossen ist. Zeitpunkt, Reihenfolge und Lerntag ist dann der Abschluss der Sitzung. Laufende Tests zählen nicht. Weil Antworten in der Reihenfolge gezählt werden, in der sie endgültig werden, kann ein Ergebnis nachträglich nicht kippen.
 - **Mit Tipp** (Fassung 8, entschieden): Eine Antwort mit Tipp wird ausgelassen; sie zählt weder richtig noch falsch und belegt weder Lerntag noch Aufgabe. `mit_tipp_ausgelassen` nennt die Zahl.
@@ -313,7 +320,8 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
   - Eine vorher eingetragene Antwort sieht „Zurücknehmen“ und weist ab; eine später eingetragene zählt.
 - **Verklemmung ausgeschlossen:** Die Cockpit-Aktionen halten nur ihre Advisory-Sperre, `SHARE` auf `versuch` und Zeilen in den Cockpit-Tabellen. Kein Antwortweg wartet auf eines davon, darum kann kein Kreis entstehen.
 - **Wartezeit:**
-  - Eine Cockpit-Aktion wartet höchstens 3 s auf laufende Antworten; danach bricht sie ab („bitte erneut versuchen“).
+  - Die 3 s (`lock_timeout`) gelten **je Sperrversuch** nach dem Setzen, also für die Tabellensperre `SHARE`. Sie gelten nicht für die ganze Aktion und nicht für das Warten auf die Advisory-Sperre davor.
+  - Wird die Zeit überschritten, bricht die Aktion ab. Über die Edge kommt das als allgemeiner Fehler mit dem Hinweis, es erneut zu versuchen.
   - Solange sie wartet oder läuft, warten neue Antwort-Einträge **aller** Kinder mit: höchstens 3 s plus die Dauer der Aktion (Millisekunden).
   - Im Normalfall dauern Antwort-Transaktionen Millisekunden. Die Aussage „wartet höchstens, solange eine Cockpit-Aktion desselben Kindes läuft“ aus Fassung 8 ist damit ersetzt.
   - Die Probe hält `SHARE` nur in ihrer Untertransaktion (Millisekunden).
@@ -329,6 +337,7 @@ Dann wird der Vermerk leer und eine dadurch abgelegte Besprechung ist wieder off
 | `schule.uebung_pruefen_intern` (Übung, 2. Versuch) | INSERT `versuch` → Trigger (`versuch_karte` → `karte_buchen`: `karte_stand` for update) | wie oben |
 | `test_antwort_intern` (Testantwort, UPSERT) | Testsitzung (`schule_test` advisory bzw. Zeile) → INSERT … ON CONFLICT DO UPDATE `versuch` → `versuch_test_wdh` (`karte_stand` for update) | Erstwert nur beim echten INSERT |
 | Testabschluss (leere Zeilen `srv:leer`) | Testsitzung → INSERT `versuch` je unbeantworteter Aufgabe → Trigger | Erstwert mit `leer` = ja, wird ausgelassen |
+| Weitere live vorhandene Trigger/Funktionen auf `versuch` (nur genannt; was sie sperren, ist live nicht gegengelesen) | `versuch_hilfe_merken` (BEFORE), `versuch_lerntag`, `versuch_misch_verfall`, `versuch_sterne` (AFTER) | – |
 | Trigger auf `versuch` | BEFORE: `versuch_dauer`, `versuch_fehlbild`; AFTER: `cockpit_versuch_erstwert`, `versuch_karte` (→ `offene_entscheiden`: `versuch` for update skip locked; `versuch_buchen` → `karte_stand`), `versuch_test_wdh` (`karte_stand` for update) | `cockpit_versuch_erstwert` |
 | `schule.mischkarten` (Flug lesen) | Advisory `cockpit_np_ausgabe` (nur versucht, nur mit besprochenen Etappen) → UPDATE/INSERT `misch_ausgabe` → INSERT `cockpit_np_ausgabe` | Reservierungs-Sperre, Log |
 | Wiederholungsrunde (`wdh_runde_sperre`, WD-S4/WD-5) | Advisory `schule.wdh_runde` → alle `karte_stand` des Kindes (sortiert, for update) | – |

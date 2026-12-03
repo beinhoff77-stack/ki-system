@@ -3,16 +3,17 @@
 -- Voraussetzung: COCKPIT-S1 (live), WD-6 (live; schule.mischkarten_waehlen md5 1691aea3d4286dd6391d048e03249777 bleibt UNVERÄNDERT).
 -- Neu: Tabellen schule.cockpit_besprechung, schule.cockpit_besprechung_etappe, schule.cockpit_np_ausgabe, schule.cockpit_np_erstwert, schule.cockpit_anfrage; Funktionen (md5 prosrc):
 --   schule.cockpit_np_aufgabe(schule.aufgabe, bigint[])  963136c77e03406632b7fe98776ccda0
---   schule.cockpit_versuch_erstwert()  7cca68d738f238baa30da531f2b03b7d
---   schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])  d5bf2a8b691c16c6122e7720b723c7e7
+--   schule.cockpit_versuch_erstwert()  90c0a900fa7fce102f24ec7b736c3280
+--   schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone)  9d5aa9ce948392b89e8ee1ca4b7448aa
+--   schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])  9bc59733d448a4bb0cc3428e1b1d7e43
 --   schule.cockpit_besprochen_stand(bigint)  0f71a11c532d715db3cc90cf53569150
 --   schule.cockpit_np_karten(bigint, bigint)  e8a21e173f87fe237e8e59d78d64bfbc
 --   schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])  dd514b45626339d3216b6fa54c270904
 --   schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)  e0c1e14a2d6e557dfd7db8d28cb71230
 --   schule.cockpit_besprechung_ablegen(bigint)  c00e996aff65349f68bc1e4549ac4a6d
 --   schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)  de68c83a9c09e423f66072b4e0ec16b5
---   schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)  e906c0d4627e94642e32eba8fbbc1eea
---   schule.cockpit_besprechung_lesen(bigint, bigint)  6141b4c0a88401a11c0809d218a35e5a
+--   schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)  9ce6a0fb61968dbf4f2a935ac6d9f98f
+--   schule.cockpit_besprechung_lesen(bigint, bigint)  22ad96ae26222728547c8bac835abd00
 --   api.schule_cockpit_besprechung_lesen(text, jsonb)  f6b95cfe9e90ca4fddf6fd766c7af4b3
 --   api.schule_cockpit_besprechung_etappe(text, jsonb)  c9de98bea32c5ef36de6819a342b6663
 --   api.schule_cockpit_besprochen(text, jsonb)  9e596fdd18ad0774b63efd98d989e240
@@ -27,19 +28,20 @@
 do $ck2$
 declare
   n_0 constant text := '963136c77e03406632b7fe98776ccda0';
-  n_1 constant text := '7cca68d738f238baa30da531f2b03b7d';
-  n_2 constant text := 'd5bf2a8b691c16c6122e7720b723c7e7';
-  n_3 constant text := '0f71a11c532d715db3cc90cf53569150';
-  n_4 constant text := 'e8a21e173f87fe237e8e59d78d64bfbc';
-  n_5 constant text := 'dd514b45626339d3216b6fa54c270904';
-  n_6 constant text := 'e0c1e14a2d6e557dfd7db8d28cb71230';
-  n_7 constant text := 'c00e996aff65349f68bc1e4549ac4a6d';
-  n_8 constant text := 'de68c83a9c09e423f66072b4e0ec16b5';
-  n_9 constant text := 'e906c0d4627e94642e32eba8fbbc1eea';
-  n_10 constant text := '6141b4c0a88401a11c0809d218a35e5a';
-  n_11 constant text := 'f6b95cfe9e90ca4fddf6fd766c7af4b3';
-  n_12 constant text := 'c9de98bea32c5ef36de6819a342b6663';
-  n_13 constant text := '9e596fdd18ad0774b63efd98d989e240';
+  n_1 constant text := '90c0a900fa7fce102f24ec7b736c3280';
+  n_2 constant text := '9d5aa9ce948392b89e8ee1ca4b7448aa';
+  n_3 constant text := '9bc59733d448a4bb0cc3428e1b1d7e43';
+  n_4 constant text := '0f71a11c532d715db3cc90cf53569150';
+  n_5 constant text := 'e8a21e173f87fe237e8e59d78d64bfbc';
+  n_6 constant text := 'dd514b45626339d3216b6fa54c270904';
+  n_7 constant text := 'e0c1e14a2d6e557dfd7db8d28cb71230';
+  n_8 constant text := 'c00e996aff65349f68bc1e4549ac4a6d';
+  n_9 constant text := 'de68c83a9c09e423f66072b4e0ec16b5';
+  n_10 constant text := '9ce6a0fb61968dbf4f2a935ac6d9f98f';
+  n_11 constant text := '22ad96ae26222728547c8bac835abd00';
+  n_12 constant text := 'f6b95cfe9e90ca4fddf6fd766c7af4b3';
+  n_13 constant text := 'c9de98bea32c5ef36de6819a342b6663';
+  n_14 constant text := '9e596fdd18ad0774b63efd98d989e240';
   g_alt_0 constant text := '511cbac0b61350129d4e5e9459ea1972'; g_neu_0 constant text := '12ab7e2d22446b70baba35b1265f46bd';
   g_alt_1 constant text := '15854001fb57605fa0355f3cc7df1283'; g_neu_1 constant text := '80b789692ad6c1dc2ae53adab1280cb9';
   m_mw constant text := '1691aea3d4286dd6391d048e03249777';
@@ -61,42 +63,45 @@ begin
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_versuch_erstwert()');
   z := z || case when d is null then 'alt' when d = n_1 then 'neu' else 'sonst' end;
   if d is not null and d <> n_1 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_versuch_erstwert()', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])');
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone)');
   z := z || case when d is null then 'alt' when d = n_2 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_2 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprochen_stand(bigint)');
+  if d is not null and d <> n_2 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])');
   z := z || case when d is null then 'alt' when d = n_3 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprochen_stand(bigint)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_np_karten(bigint, bigint)');
+  if d is not null and d <> n_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprochen_stand(bigint)');
   z := z || case when d is null then 'alt' when d = n_4 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_4 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_np_karten(bigint, bigint)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])');
+  if d is not null and d <> n_4 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprochen_stand(bigint)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_np_karten(bigint, bigint)');
   z := z || case when d is null then 'alt' when d = n_5 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_5 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)');
+  if d is not null and d <> n_5 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_np_karten(bigint, bigint)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])');
   z := z || case when d is null then 'alt' when d = n_6 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_6 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_ablegen(bigint)');
+  if d is not null and d <> n_6 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)');
   z := z || case when d is null then 'alt' when d = n_7 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_7 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_ablegen(bigint)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)');
+  if d is not null and d <> n_7 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_ablegen(bigint)');
   z := z || case when d is null then 'alt' when d = n_8 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_8 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)');
+  if d is not null and d <> n_8 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_ablegen(bigint)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)');
   z := z || case when d is null then 'alt' when d = n_9 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_9 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_lesen(bigint, bigint)');
+  if d is not null and d <> n_9 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)');
   z := z || case when d is null then 'alt' when d = n_10 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_10 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_lesen(bigint, bigint)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprechung_lesen(text, jsonb)');
+  if d is not null and d <> n_10 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_lesen(bigint, bigint)');
   z := z || case when d is null then 'alt' when d = n_11 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_11 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprechung_lesen(text, jsonb)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprechung_etappe(text, jsonb)');
+  if d is not null and d <> n_11 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.cockpit_besprechung_lesen(bigint, bigint)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprechung_lesen(text, jsonb)');
   z := z || case when d is null then 'alt' when d = n_12 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_12 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprechung_etappe(text, jsonb)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprochen(text, jsonb)');
+  if d is not null and d <> n_12 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprechung_lesen(text, jsonb)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprechung_etappe(text, jsonb)');
   z := z || case when d is null then 'alt' when d = n_13 then 'neu' else 'sonst' end;
-  if d is not null and d <> n_13 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprochen(text, jsonb)', d); end if;
+  if d is not null and d <> n_13 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprechung_etappe(text, jsonb)', d); end if;
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprochen(text, jsonb)');
+  z := z || case when d is null then 'alt' when d = n_14 then 'neu' else 'sonst' end;
+  if d is not null and d <> n_14 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_cockpit_besprochen(text, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.cockpit_lesen(bigint)');
   z := z || case when d = g_alt_0 then 'alt' when d = g_neu_0 then 'neu' else 'sonst' end;
   if d is null or (d <> g_alt_0 and d <> g_neu_0) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'schule.cockpit_lesen(bigint)', d, g_alt_0, g_neu_0); end if;
@@ -229,11 +234,12 @@ begin
   zeile_am timestamptz,             -- versuch.am beim Eintragen (nur zur Kontrolle)
   testsitzung_id bigint,
   leer boolean not null default false)$ckx$;
+    execute $ckx$create index cockpit_np_erstwert_kind on schule.cockpit_np_erstwert (lernender_id, am)$ckx$;
     execute 'alter table schule.cockpit_np_erstwert enable row level security';
     execute 'revoke all on table schule.cockpit_np_erstwert from public';
     if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on table schule.cockpit_np_erstwert from anon'; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on table schule.cockpit_np_erstwert from authenticated'; end if;
-    execute $ckx$comment on table schule.cockpit_np_erstwert is 'COCKPIT-S2: Erstwert einer Antwort beim Eintragen (nur Kinder mit Etappen im Cockpit) – Wertung der Nachprüfung ändert sich nachträglich nicht'$ckx$;
+    execute $ckx$comment on table schule.cockpit_np_erstwert is 'COCKPIT-S2: Erstwert jeder Antwort beim Eintragen (ab dem Einspielen) – Wertung der Nachprüfung ändert sich nachträglich nicht'$ckx$;
     execute $ckx$create table schule.cockpit_anfrage (
   lernender_id bigint not null,
   anfrage_id text not null,
@@ -263,19 +269,17 @@ $ckx$;
     execute $ckx$create or replace function schule.cockpit_versuch_erstwert()
  returns trigger language plpgsql security definer set search_path to ''
 as $function$
--- COCKPIT-S2 (Gegenprüfungen 1372, 1374), Trigger AFTER INSERT auf schule.versuch, nur für Kinder mit Etappen im Cockpit: hält den Erstwert der
+-- COCKPIT-S2 (Gegenprüfungen 1372, 1374, 1378), Trigger AFTER INSERT auf schule.versuch, für JEDE neue Antwort (1378): hält den Erstwert der
 -- tatsächlich eingetragenen Antwort fest (richtig, Tipp, Anlauf, leer) mit der EREIGNISZEIT clock_timestamp() – nicht new.am (= Beginn der Transaktion).
 -- Feuert nur beim echten INSERT (ein UPSERT, der eine vorhandene Zeile ändert, feuert ihn nicht). Nimmt KEINE Sperre: Antwortwege bekommen durch S2 keine
 -- neue Sperrfolge. Die Ereigniszeit entsteht, während die Antwort die Tabellensperre ROW EXCLUSIVE auf schule.versuch hält; „Besprochen“/„Zurücknehmen“
 -- nehmen ihre Zeit unter SHARE auf schule.versuch – so sind beide eindeutig geordnet. Leer = Server-Zeile für eine unbeantwortete Testaufgabe
--- (client_id 'srv:leer…' oder Testantwort ohne antwort).
+-- (client_id 'srv:leer…' oder Testantwort ohne antwort). Zeilen OHNE Erstwert sind vor dem Einspielen entstanden und zählen nie (1378).
 begin
-  if exists (select 1 from schule.cockpit_besprechung_etappe x where x.lernender_id = new.lernender_id) then
-    insert into schule.cockpit_np_erstwert (versuch_id, lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, zeile_am, testsitzung_id, leer)
-    values (new.id, new.lernender_id, new.aufgabe_id, new.richtig, new.hilfe, new.anlauf, clock_timestamp(), new.am, new.testsitzung_id,
-            coalesce(new.client_id, '') like 'srv:leer%' or (new.testsitzung_id is not null and new.antwort is null))
-    on conflict (versuch_id) do nothing;
-  end if;
+  insert into schule.cockpit_np_erstwert (versuch_id, lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, zeile_am, testsitzung_id, leer)
+  values (new.id, new.lernender_id, new.aufgabe_id, new.richtig, new.hilfe, new.anlauf, clock_timestamp(), new.am, new.testsitzung_id,
+          coalesce(new.client_id, '') like 'srv:leer%' or (new.testsitzung_id is not null and new.antwort is null))
+  on conflict (versuch_id) do nothing;
   return null;
 end $function$
 $ckx$;
@@ -283,6 +287,20 @@ $ckx$;
     if exists (select 1 from pg_roles where rolname = 'anon') then execute $ckx$revoke all on function schule.cockpit_versuch_erstwert() from anon$ckx$; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $ckx$revoke all on function schule.cockpit_versuch_erstwert() from authenticated$ckx$; end if;
     execute $ckx$comment on function schule.cockpit_versuch_erstwert() is 'COCKPIT-S2: Trigger nach dem Eintragen einer Antwort – Erstwert mit Ereigniszeit für die Nachprüfung (keine Sperre)'$ckx$;
+    execute $ckx$create or replace function schule.cockpit_np_seither(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone)
+ returns boolean language sql stable set search_path to ''
+as $function$
+  -- Gegenprüfung 1378: hat das Kind in der Etappe nach p_seit geantwortet? Dieselbe Grundlage wie die Nachprüfung: nur Antworten mit Erstwert (beim
+  -- Eintragen nach dem Einspielen festgehalten; Zeilen ohne Erstwert stammen von vorher), Ereigniszeit des Erstwerts, leere Server-Testzeilen zählen nicht.
+  -- Eine echte Antwort mit Tipp zählt hier (sperrt die Rücknahme), auch wenn sie in der Nachprüfung ausgelassen wird.
+  select exists (select 1 from schule.cockpit_np_erstwert ew join schule.aufgabe a on a.id = ew.aufgabe_id
+                  where ew.lernender_id = p_l and a.einheit_id = p_e and a.variante_gruppe = p_lz and not ew.leer and ew.am > p_seit);
+$function$
+$ckx$;
+    execute $ckx$revoke all on function schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone) from public$ckx$;
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute $ckx$revoke all on function schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone) from anon$ckx$; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $ckx$revoke all on function schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone) from authenticated$ckx$; end if;
+    execute $ckx$comment on function schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone) is 'COCKPIT-S2: Antwort in der Etappe seit einem Zeitpunkt (Erstwert, ohne leere Testzeilen) – für das Zurücknehmen; nur lesen'$ckx$;
     execute $ckx$create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[])
  returns jsonb language plpgsql stable set search_path to '' set jit to 'off'
 as $function$
@@ -308,12 +326,10 @@ begin
    where x.einheit_id = p_e and x.variante_gruppe = p_lz and schule.cockpit_np_aufgabe(x, p_ohne);
   for r in select v.id, v.aufgabe_id, w.zeit, schule.lern_datum(p_l, w.zeit) tag, w.richtig, w.hilfe, v.testsitzung_id is not null test
              from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
-             left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
+             join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id      -- 1378: nur Antworten mit Erstwert (Zeilen von vor dem Einspielen zählen nie)
              left join schule.testsitzung t on t.id = v.testsitzung_id
-             cross join lateral (select case when v.testsitzung_id is null then coalesce(ew.am, v.am) else t.abgeschlossen_am end zeit,
-                                        coalesce(ew.richtig, v.richtig) richtig, coalesce(ew.hilfe, v.hilfe, 0) hilfe, coalesce(ew.anlauf, v.anlauf, 1) anlauf,
-                                        coalesce(ew.am, v.am) am,
-                                        coalesce(ew.leer, coalesce(v.client_id, '') like 'srv:leer%' or (v.testsitzung_id is not null and v.antwort is null)) leer) w
+             cross join lateral (select case when v.testsitzung_id is null then ew.am else t.abgeschlossen_am end zeit,
+                                        ew.richtig, coalesce(ew.hilfe, 0) hilfe, coalesce(ew.anlauf, 1) anlauf, ew.am, ew.leer) w
             where v.lernender_id = p_l and x.einheit_id = p_e and x.variante_gruppe = p_lz and w.am > p_seit and w.anlauf <> 2 and not w.leer
               and schule.cockpit_np_aufgabe(x, p_ohne)
               and (v.testsitzung_id is null or (t.status = 'abgeschlossen' and t.abgeschlossen_am is not null))
@@ -517,8 +533,7 @@ begin
     if v_x.besprochen_am is null then return jsonb_build_object('ok', true, 'stand', 2, 'geaendert', false, 'grund', 'nicht besprochen'); end if;
     if v_b.id <> (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = p_l) then
       raise exception 'Zurücknehmen nur in der zuletzt angelegten Besprechung' using errcode = 'P0001'; end if;
-    if exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
-                where v.lernender_id = p_l and a.einheit_id = p_e and a.variante_gruppe = p_lz and coalesce(ew.am, v.am) > v_x.besprochen_am) then
+    if schule.cockpit_np_seither(p_l, p_e, p_lz, v_x.besprochen_am) then
       raise exception 'Nachprüfung läuft schon – das Kind hat in der Etappe seither geantwortet' using errcode = 'P0001'; end if;
     update schule.cockpit_besprechung_etappe set besprochen_am = null, besprochen_von = null, zurueck_am = v_zeit, fehler_aufgaben = '{}' where id = v_x.id;
     update schule.cockpit_besprechung set abgelegt_am = null where id = v_b.id and abgelegt_am is not null;
@@ -562,9 +577,7 @@ begin
           'erklaerung', jsonb_build_object('einheit_id', x.einheit_id, 'lernziel', x.lernziel),
           'besprochen_am', x.besprochen_am, 'besprochen_von', x.besprochen_von,
           'zuruecknehmbar', x.besprochen_am is not null and v_b.id = (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = p_l)
-                            and not exists (select 1 from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id left join schule.cockpit_np_erstwert ew on ew.versuch_id = v.id
-                                             where v.lernender_id = p_l and a.einheit_id = x.einheit_id and a.variante_gruppe = x.lernziel
-                                               and coalesce(ew.am, v.am) > x.besprochen_am),
+                            and not schule.cockpit_np_seither(p_l, x.einheit_id, x.lernziel, x.besprochen_am),
           'nachpruefung', case when x.besprochen_am is not null then schule.cockpit_nachpruefung(p_l, x.einheit_id, x.lernziel, x.besprochen_am, x.stufe, array_remove(x.fehler_aufgaben || x.neue_aufgabe_id, null)) end,
           -- Fehler-Aufgaben: dieselbe Aufgabe OHNE Antwort des Kindes, mit Lösung und Lösungsweg (zum Aufklappen) und Regel-Kennung
           'fehler_aufgaben', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', a.id, 'antworttyp', a.antworttyp, 'frage', a.frage, 'antworten', a.antworten,
@@ -887,18 +900,19 @@ $ckx$;
   end if;
   if (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_np_aufgabe(schule.aufgabe, bigint[])')) is distinct from n_0
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_versuch_erstwert()')) is distinct from n_1
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])')) is distinct from n_2
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprochen_stand(bigint)')) is distinct from n_3
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_np_karten(bigint, bigint)')) is distinct from n_4
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])')) is distinct from n_5
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)')) is distinct from n_6
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_ablegen(bigint)')) is distinct from n_7
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)')) is distinct from n_8
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)')) is distinct from n_9
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_lesen(bigint, bigint)')) is distinct from n_10
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprechung_lesen(text, jsonb)')) is distinct from n_11
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprechung_etappe(text, jsonb)')) is distinct from n_12
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprochen(text, jsonb)')) is distinct from n_13
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_np_seither(bigint, bigint, text, timestamp with time zone)')) is distinct from n_2
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])')) is distinct from n_3
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprochen_stand(bigint)')) is distinct from n_4
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_np_karten(bigint, bigint)')) is distinct from n_5
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_neue_aufgabe(bigint, bigint, text, smallint, bigint[])')) is distinct from n_6
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_fehler_aufgaben(bigint, bigint, text, timestamp with time zone, timestamp with time zone)')) is distinct from n_7
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_ablegen(bigint)')) is distinct from n_8
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_etappe_setzen(bigint, bigint, text, boolean, text)')) is distinct from n_9
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprochen_setzen(bigint, bigint, bigint, text, boolean, text)')) is distinct from n_10
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_besprechung_lesen(bigint, bigint)')) is distinct from n_11
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprechung_lesen(text, jsonb)')) is distinct from n_12
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprechung_etappe(text, jsonb)')) is distinct from n_13
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_cockpit_besprochen(text, jsonb)')) is distinct from n_14
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.cockpit_lesen(bigint)')) is distinct from g_neu_0
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.mischkarten(bigint, bigint, integer)')) is distinct from g_neu_1
      or not exists (select 1 from pg_trigger g where g.tgname = 'cockpit_versuch_erstwert' and g.tgrelid = 'schule.versuch'::regclass

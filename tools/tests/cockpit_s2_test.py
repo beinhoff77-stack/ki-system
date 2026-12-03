@@ -508,6 +508,41 @@ def teil3(einsp):
         assert text(pg, "select count(*) from schule.cockpit_np_erstwert e where not exists (select 1 from schule.versuch v where v.id = e.versuch_id);") == '0'
         assert text(pg, f"select e.richtig from schule.cockpit_np_erstwert e join schule.versuch v on v.id = e.versuch_id where v.testsitzung_id = {ts4};") == 't'
         fa.append('1374/4: Test-UPSERT (vorhandene Zeile geändert) – kein Erstwert ohne Versuch, Erstwert bleibt der erste')
+        # ---------- 1378/1: nach „Besprochen“ nur eine leere Server-Testzeile -> Zurücknehmen geht; eine echte Antwort mit Tipp sperrt es ----------
+        pg.sql("insert into schule.lernender (id, ist_test, zeitzone, klasse) values (4, false, 'Europe/Berlin', 8), (5, false, 'Europe/Berlin', 8) on conflict do nothing;")
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt) values (4, 10, 'B', true) on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true;")
+        b2 = besprechen(pg, 4, 10, 'B', 8)
+        ts5 = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (4, 10, 'blocktest') returning id;").split('\n')[0]
+        pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort) "
+               f"values (4, 113, false, 0, 1, {ts5}, 'srv:leer:' || gen_random_uuid(), null);")
+        pg.sql(f"update schule.testsitzung set status = 'abgeschlossen', abgeschlossen_am = now() where id = {ts5};")
+        st = np_stand(pg, 'B', 4)
+        assert st['gezaehlt'] == 0 and st['falsch'] == 0 and st['heute'] == 0, st
+        assert api(pg, 'schule_cockpit_besprochen', {'lernender_id': 4, 'besprechung_id': b2, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'g1378-1-z',
+                                                     'zurueck': True})['geaendert']
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 4, 'besprechung_id': b2, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'g1378-1-b'})
+        pg.sql(v(4, 112, True, minuten=-1, anlauf=1, hilfe=1))            # echte Antwort mit Tipp
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 4, 'besprechung_id': b2, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'g1378-1-y',
+                                              'zurueck': True}, fehler='Nachprüfung läuft schon')
+        fa.append('1378/1: nur leere Server-Testzeile seit „Besprochen“ – Zurücknehmen geht; echte Antwort mit Tipp sperrt es weiter')
+        # ---------- 1378/2: Testantwort VOR der ersten Cockpit-Etappe (mit/ohne Erstwert), nach „Besprochen“ per UPSERT korrigiert -> zählt nicht ----------
+        pg.sql("create unique index if not exists versuch_test_einmal on schule.versuch (testsitzung_id, aufgabe_id) where testsitzung_id is not null;")
+        pg.sql(W6T.karte(5, 10, 'C', nicht_faellig=True, stufe=2))
+        ts6 = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (5, 10, 'blocktest') returning id;").split('\n')[0]
+        ein = lambda a, ri: (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort) "  # noqa: E731
+                             f"values (5, {a}, {ri}, 0, 1, {ts6}, gen_random_uuid()::text, '\"7\"') on conflict (testsitzung_id, aufgabe_id) where testsitzung_id is not null "
+                             f"do update set richtig = excluded.richtig, antwort = excluded.antwort, am = now();")
+        pg.sql(ein(123, 'true'))                                           # Kind ohne Cockpit-Etappe: Erstwert (seit 1378 für jede Antwort)
+        pg.sql("alter table schule.versuch disable trigger cockpit_versuch_erstwert;\n" + ein(124, 'true')
+               + "\nalter table schule.versuch enable trigger cockpit_versuch_erstwert;")   # wie eine Zeile von vor dem Einspielen: ohne Erstwert
+        b5 = besprechen(pg, 5, 10, 'C', 9)
+        pg.sql(ein(123, 'false') + ein(124, 'false'))                      # Korrektur nach „Besprochen“ (Konfliktzweig, am = now())
+        pg.sql(f"update schule.testsitzung set status = 'abgeschlossen', abgeschlossen_am = now() where id = {ts6};")
+        st = np_stand(pg, 'C', 5)
+        assert st['gezaehlt'] == 0 and st['falsch'] == 0 and st['heute'] == 0, st
+        assert api(pg, 'schule_cockpit_besprochen', {'lernender_id': 5, 'besprechung_id': b5, 'einheit_id': 10, 'lernziel': 'C', 'anfrage_id': 'g1378-2-z',
+                                                     'zurueck': True})['geaendert']
+        fa.append('1378/2: alte Testantwort (vor der ersten Etappe, mit und ohne Erstwert) nach „Besprochen“ korrigiert – zählt nicht, Zurücknehmen geht')
         # ---------- 1374/5: md5-Abfrage läuft ----------
         out = pg.sql((AUS / 'cockpit_s2_md5_lesen.sql').read_text(encoding='utf-8'))
         assert 'cockpit_versuch_erstwert' in out and 'typ 5 O' in out, out[-600:]

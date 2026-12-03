@@ -1,0 +1,1627 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-3",
+ "kuerzel": "VT3",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 3 (Ergänzung für Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "zahlen.ganz",
+ "klasse": 5,
+ "themen": [
+  "zahlen.ganz"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT3-137",
+   "thema": "zahlen.ganz",
+   "lernkarte": "deuten",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lesen negative Zahlen am Thermometer oder bei Schulden ab. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Roboter geht auf einer geraden Linie. Für zwei Regeln steht in der Tabelle, was plus und was minus heißt. Welche Zahl beschreibt den Weg bei der ersten Regel, welche bei der zweiten?",
+     "schablone": "Erste Regel: □, zweite Regel: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Regel",
+       "Der Roboter"
+      ],
+      "zeilen": [
+       [
+        "Erste",
+        "nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten."
+       ],
+       [
+        "Zweite",
+        "nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten."
+       ]
+      ]
+     }
+    },
+    "w": "Bei der ersten Regel zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Regel zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird vereinbart; zur Gegenrichtung gehört dann das Minus.",
+    "o": {
+     "werte": [
+      -3,
+      2
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "0 − 3",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Schritte nach hinten ohne Minus geschrieben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -2,
+     "rechnung": "0 − 2",
+     "beschreibung": "die erste Regel auch für den zweiten Weg benutzt: nach hinten wäre dort −2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Zahl der Schritte 3 mit der Zahl der zweiten Aufgabe verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-138",
+   "thema": "zahlen.ganz",
+   "lernkarte": "deuten",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lesen negative Zahlen am Thermometer oder bei Schulden ab. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
+     "schablone": "Fehler in Zeile □, richtig: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Auf dem Konto liegen 25 € Geld: 25 €."
+       ],
+       [
+        "2",
+        "Im Tiefkühlfach sind es 18 Grad unter null: 18 °C."
+       ],
+       [
+        "3",
+        "Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m."
+       ],
+       [
+        "4",
+        "Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: „unter null“ schreibt man mit Minus, richtig ist −18 °C. Die anderen Zeilen stimmen: Geld 25 €, 12 m unter dem Meeresspiegel −12 m, 800 m darüber 800 m.",
+    "o": {
+     "werte": [
+      2,
+      -18
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "2",
+    "0 − 18"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort ein Minus steht; die Zeile ist aber richtig",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "18",
+     "beschreibung": "die Zahl ohne Minus wiederholt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: „unter null“ ohne Minus geschrieben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-139",
+   "thema": "zahlen.ganz",
+   "lernkarte": "deuten",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lesen negative Zahlen am Thermometer oder bei Schulden ab. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Der Kontostand sagt, wie viel Geld auf dem Konto ist; Schulden schreibt man mit Minus. Eva hat den Kontostand −35 €, Jan hat 35 €. Welche Aussage stimmt?"
+    },
+    "w": "Das Minus steht hier für Schulden. Eva schuldet 35 €. Jan hat 35 € Guthaben, denn bei ihm steht kein Minus.",
+    "a": [
+     "Beide haben gleich viel, denn 35 € sind 35 €, mit oder ohne Minus.",
+     "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
+     "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug.",
+     "Eva hat 35 € Schulden und Jan 35 € Geld, denn das Minus steht für Schulden."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide haben gleich viel, denn 35 € sind 35 €, mit oder ohne Minus.",
+     "beschreibung": "das Minus übersehen: Schulden und Guthaben sind nicht dasselbe",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
+     "beschreibung": "das Minus als Guthaben gelesen, obwohl die Aufgabe es für Schulden festlegt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug.",
+     "beschreibung": "nur auf die Zahl 35 geachtet und das Vorzeichen nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "kontext|Kontostand: Minus bedeutet hier Schulden",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-140",
+   "thema": "zahlen.ganz",
+   "lernkarte": "deuten",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lesen negative Zahlen am Thermometer oder bei Schulden ab. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Konten haben die Kontostände −8 € und −3 €. Welches Konto hat mehr Schulden?"
+    },
+    "w": "Ein Minus bedeutet hier Schulden. −8 € sind 8 € Schulden, −3 € sind 3 € Schulden. 8 € Schulden sind mehr als 3 € Schulden.",
+    "a": [
+     "Das Konto mit −8 €, denn es hat 8 € Schulden und das andere nur 3 €.",
+     "Das Konto mit −3 €, denn 3 ist kleiner als 8.",
+     "Beide gleich viel, denn bei beiden steht ein Minus.",
+     "Das Konto mit −3 €, denn die Schulden wachsen mit der Zahl."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Das Konto mit −3 €, denn 3 ist kleiner als 8.",
+     "beschreibung": "nur auf die Zahlen 3 und 8 geachtet und das Minus als Schulden nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide gleich viel, denn bei beiden steht ein Minus.",
+     "beschreibung": "das Minus für das einzig Wichtige gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das Konto mit −3 €, denn die Schulden wachsen mit der Zahl.",
+     "beschreibung": "gedacht, die größere Zahl bedeute größere Schulden, obwohl −3 die kleineren Schulden sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|Schulden zweier Konten vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-141",
+   "thema": "zahlen.ganz",
+   "lernkarte": "deuten",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lesen negative Zahlen am Thermometer oder bei Schulden ab. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "deuten",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Bei Höhenangaben steht 0 m für den Meeresspiegel. Ort A hat die Angabe 120 m, Ort B hat −5 m. Welche Aussage stimmt?"
+    },
+    "w": "0 m ist der Meeresspiegel. 120 m ist 120 m darüber. −5 m ist 5 m darunter, denn unter null schreibt man ein Minus.",
+    "a": [
+     "Ort A liegt 120 m unter dem Meeresspiegel und Ort B liegt 5 m darüber, denn das Minus gehört zur kleineren Zahl.",
+     "Beide Orte liegen über dem Meeresspiegel, denn Höhenangaben haben kein Vorzeichen.",
+     "Ort A liegt 120 m über dem Meeresspiegel und Ort B liegt 5 m darunter, denn das Minus bedeutet „darunter“.",
+     "Ort B liegt 5 m über dem Meeresspiegel, denn bei einer Höhe zeigt das Minus nach oben."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ort A liegt 120 m unter dem Meeresspiegel und Ort B liegt 5 m darüber, denn das Minus gehört zur kleineren Zahl.",
+     "beschreibung": "das Minus zur kleineren Zahl gezählt statt zur Lage unter null",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Beide Orte liegen über dem Meeresspiegel, denn Höhenangaben haben kein Vorzeichen.",
+     "beschreibung": "behauptet, Höhen könnten nicht negativ sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ort B liegt 5 m über dem Meeresspiegel, denn bei einer Höhe zeigt das Minus nach oben.",
+     "beschreibung": "das Minus als „nach oben“ gedeutet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Höhenangaben auf einer Karte lesen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verstehen) ist schon durch das Lernziel zahlengerade versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-142",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ordnen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen vergleichen zwei Zahlen oder ordnen eine kurze Liste auf der Zahlengeraden. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "ordnen",
+    "t": "ordnen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zahlen −4, 0, −9, 3 und −1 werden von klein nach groß geordnet. Welche Zahl steht an dritter Stelle, und wie viele Zahlen stehen links von 0?",
+     "schablone": "Dritte Zahl: □, links von 0: □ Zahlen",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Geordnet: −9 < −4 < −1 < 0 < 3. An dritter Stelle steht −1. Links von 0 stehen −9, −4 und −1, das sind 3 Zahlen. Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner.",
+    "o": {
+     "werte": [
+      -1,
+      3
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "0 − 1",
+    "3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -4,
+     "rechnung": "0 − 4",
+     "beschreibung": "nach dem Abstand zur 0 geordnet: an dritter Stelle steht dann −4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "die Zahl −1 nicht mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "die Zahl 0 selbst mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen, Stellung bestimmen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-143",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ordnen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen vergleichen zwei Zahlen oder ordnen eine kurze Liste auf der Zahlengeraden. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "ordnen",
+    "t": "ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?",
+     "schablone": "Fehler in Zeile □, kleinste Zahl: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "−9 und −2 liegen links von 0 und 4."
+       ],
+       [
+        "2",
+        "Weiter links heißt kleiner."
+       ],
+       [
+        "3",
+        "Von −9 und −2 liegt −2 weiter links, denn 2 < 9."
+       ],
+       [
+        "4",
+        "Von klein nach groß: −2, −9, 0, 4."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: −9 liegt weiter links als −2, also ist −9 kleiner. Die richtige Reihenfolge ist −9, −2, 0, 4. Die kleinste Zahl ist −9.",
+    "o": {
+     "werte": [
+      3,
+      -9
+     ]
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": [
+    "3",
+    "0 − 9"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Reihenfolge steht; entstanden ist sie aber in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -2,
+     "rechnung": "0 − 2",
+     "beschreibung": "die kleinste Zahl aus der falschen Zeile 3 übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die 0 als kleinste Zahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: negative Zahlen nach der Ziffer statt nach der Lage geordnet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-144",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ordnen",
+   "pool": "korrektur",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen vergleichen zwei Zahlen oder ordnen eine kurze Liste auf der Zahlengeraden. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "ordnen",
+    "t": "ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Auf einem Zettel stehen die Zahlen −7, 3, −1, 0, −12 und 5. Wie viele dieser Zahlen sind kleiner als −2?"
+    },
+    "w": "Kleiner als −2 heißt: weiter links als −2 auf der Zahlengeraden. Das sind −7 und −12. Die Zahl −1 liegt rechts von −2, ebenso 0, 3 und 5. Es sind also 2 Zahlen.",
+    "o": {
+     "wert": 2
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "loesung_rechnung": "2",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "alle negativen Zahlen gezählt, auch −1, das rechts von −2 liegt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "alle Zahlen ohne Plus gezählt: −7, −1, 0 und −12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "schwelle|Zahlen links von −2 auswählen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-145",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ordnen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen vergleichen zwei Zahlen oder ordnen eine kurze Liste auf der Zahlengeraden. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "ordnen",
+    "t": "ordnen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Tim sagt: „Von zwei Zahlen ist die größer, die größer aussieht, wenn man das Minuszeichen weglässt.“ Welches Zahlenpaar zeigt, dass Tim nicht recht hat?"
+    },
+    "w": "Bei −9 und 3 sieht die 9 größer aus als die 3. Aber −9 liegt links von 3, also ist −9 kleiner als 3. Bei den anderen Paaren ist die Zahl, die größer aussieht, wirklich die größere.",
+    "a": [
+     "−1 und 6",
+     "−9 und 3",
+     "4 und 9",
+     "−2 und 7"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "−1 und 6",
+     "beschreibung": "Tim hat hier zufällig recht: 6 ist ohne Minus und mit Minus die größere Zahl",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "4 und 9",
+     "beschreibung": "Tim hat hier recht: beide Zahlen sind positiv",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "−2 und 7",
+     "beschreibung": "Tim hat hier zufällig recht: 7 ist die größere Zahl und sieht auch ohne Minus größer aus",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenbeispiel|Gegenbeispiel zu „ohne Minus größer“",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-146",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ordnen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen vergleichen zwei Zahlen oder ordnen eine kurze Liste auf der Zahlengeraden. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "ordnen",
+    "t": "ordnen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Im Golf gewinnt, wer die kleinste Zahl hat. Vier Spieler haben nach der Runde diese Ergebnisse: Spieler A hat −3, Spieler B hat 2, Spieler C hat −7 und Spieler D hat 0. Wer gewinnt?"
+    },
+    "w": "−7 liegt auf der Zahlengeraden am weitesten links, also ist −7 die kleinste Zahl. Spieler C gewinnt. Es folgen A mit −3, D mit 0 und B mit 2.",
+    "a": [
+     "Spieler B, denn 2 ist die kleinste Zahl.",
+     "Spieler D, denn 0 ist die kleinste Zahl ohne Minus.",
+     "Spieler A, denn −3 hat die kleinste Ziffer unter den Zahlen mit Minus.",
+     "Spieler C, denn −7 ist die kleinste Zahl."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.zahlen.zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Spieler B, denn 2 ist die kleinste Zahl.",
+     "beschreibung": "die Zahl mit dem kleinsten Ergebnis aus den positiven gewählt und die negativen übersehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Spieler D, denn 0 ist die kleinste Zahl ohne Minus.",
+     "beschreibung": "0 für die kleinste Zahl gehalten, weil sie ohne Minus geschrieben wird",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Spieler A, denn −3 hat die kleinste Ziffer unter den Zahlen mit Minus.",
+     "beschreibung": "bei den negativen Zahlen nach der kleinsten Ziffer statt nach der Lage geordnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|kleinste Zahl im Golf-Ergebnis",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit ordnen) ist schon durch das Lernziel betrag versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-147",
+   "thema": "zahlen.ganz",
+   "lernkarte": "schriftlich_plus_minus",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen addieren und subtrahieren große Zahlen schriftlich. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "schriftlich_plus_minus",
+    "t": "schriftlich",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind rundet 4 873 auf 5 000 und 2 968 auf 3 000 und rechnet den Überschlag 5 000 + 3 000 = 8 000. Welche Aussage über das genaue Ergebnis von 4 873 + 2 968 stimmt, ohne schriftlich zu rechnen?"
+    },
+    "w": "5 000 ist größer als 4 873 und 3 000 ist größer als 2 968. Wer zwei Zahlen vergrößert, bekommt eine größere Summe. Also ist 4 873 + 2 968 kleiner als 8 000. Der Überschlag gibt hier eine obere Grenze. (Schriftlich: 7 841, das ist tatsächlich kleiner als 8 000.)",
+    "a": [
+     "Es ist kleiner als 8 000, denn beide Zahlen wurden aufgerundet.",
+     "Es ist größer als 8 000, denn beim Runden geht immer etwas verloren.",
+     "Es ist genau 8 000, denn ein Überschlag ist das richtige Ergebnis.",
+     "Das lässt sich nicht sagen, denn ein Überschlag ist nur ungefähr."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Es ist größer als 8 000, denn beim Runden geht immer etwas verloren.",
+     "beschreibung": "gedacht, dass Runden immer etwas wegnimmt, obwohl hier beide Zahlen nach oben gerundet wurden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Es ist genau 8 000, denn ein Überschlag ist das richtige Ergebnis.",
+     "beschreibung": "den Überschlag mit dem genauen Ergebnis verwechselt: er rechnet mit gerundeten Zahlen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das lässt sich nicht sagen, denn ein Überschlag ist nur ungefähr.",
+     "beschreibung": "nicht erkannt, dass die Richtung des Rundens etwas über das Ergebnis aussagt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "ueberschlag|aus der Richtung des Rundens auf eine Grenze für das Ergebnis schließen"
+  },
+  {
+   "kennung": "VT3-148",
+   "thema": "zahlen.ganz",
+   "lernkarte": "schriftlich_plus_minus",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen addieren und subtrahieren große Zahlen schriftlich. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "schriftlich_plus_minus",
+    "t": "schriftlich",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind rechnet schriftlich 468 + 357. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Einer: 8 + 7 = 15, schreibe 5, Übertrag 1."
+       ],
+       [
+        "2",
+        "Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1."
+       ],
+       [
+        "3",
+        "Hunderter: 4 + 3 = 7, schreibe 7."
+       ],
+       [
+        "4",
+        "Das Ergebnis ist 725."
+       ]
+      ]
+     }
+    },
+    "w": "In Zeile 3 fehlt der Übertrag 1 aus den Zehnern: 4 + 3 + 1 = 8. Das Ergebnis ist 825. Überschlag: 470 + 360 = 830.",
+    "o": {
+     "werte": [
+      3,
+      825
+     ]
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": [
+    "3",
+    "468 + 357"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; entstanden ist es aber in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 725,
+     "rechnung": "468 + 357 − 100",
+     "beschreibung": "das Ergebnis des Kindes übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 815,
+     "rechnung": "468 + 357 − 10",
+     "beschreibung": "beim Übertrag der Zehner statt der Hunderter einen Fehler gemacht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Übertrag bei den Hundertern vergessen"
+  },
+  {
+   "kennung": "VT3-149",
+   "thema": "zahlen.ganz",
+   "lernkarte": "schriftlich_plus_minus",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen addieren und subtrahieren große Zahlen schriftlich. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "schriftlich_plus_minus",
+    "t": "schriftlich",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Beim schriftlichen Addieren ist die mittlere Ziffer der zweiten Zahl unleserlich: 354 + 2?8 = 602. Welche Ziffer gehört auf das Fragezeichen?"
+    },
+    "w": "Einer: 4 + 8 = 12, schreibe 2, Übertrag 1. Zehner: 5 + ? + 1 muss mit der Ziffer 0 enden, also 5 + ? + 1 = 10 und ? = 4. Probe: 354 + 248 = 602.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "(602 − 354 − 200 − 8) : 10",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "10 − 5",
+     "beschreibung": "den Übertrag aus den Einern vergessen: dann müsste 5 + ? = 10 sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "die Ziffer der Summe an der Zehnerstelle übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "ziffernraetsel|fehlende Ziffer bei Übertrag"
+  },
+  {
+   "kennung": "VT3-150",
+   "thema": "zahlen.ganz",
+   "lernkarte": "schriftlich_plus_minus",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen addieren und subtrahieren große Zahlen schriftlich. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "schriftlich_plus_minus",
+    "t": "schriftlich",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Beim schriftlichen Addieren steht in der Einerstelle 8 + 7 = 15. Man schreibt nur die 5 hin und merkt sich die 1. Warum ist das so?"
+    },
+    "w": "Die 15 bedeuten 1 Zehner und 5 Einer. In die Einerstelle passt nur die 5. Der eine Zehner kommt als Übertrag zu den Zehnern.",
+    "a": [
+     "Weil die 1 für 1 Einer steht und deshalb im nächsten Schritt wieder abgezogen wird.",
+     "Weil in jeder Stelle die Ziffer 1 nur einmal vorkommen darf.",
+     "Weil die 5 die größere der beiden Ziffern ist und die kleinere nicht mitgerechnet wird.",
+     "Weil die 1 für 1 Zehner steht und deshalb zu den Zehnern gezählt wird."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.stellenwert",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil die 1 für 1 Einer steht und deshalb im nächsten Schritt wieder abgezogen wird.",
+     "beschreibung": "den Übertrag für Einer gehalten, die man später wieder abzieht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Weil in jeder Stelle die Ziffer 1 nur einmal vorkommen darf.",
+     "beschreibung": "eine erfundene Regel über die Ziffer 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil die 5 die größere der beiden Ziffern ist und die kleinere nicht mitgerechnet wird.",
+     "beschreibung": "gemeint, die kleinere Ziffer werde weggelassen, obwohl 5 und 1 gar nicht verglichen werden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum ein Übertrag entsteht"
+  },
+  {
+   "kennung": "VT3-151",
+   "thema": "zahlen.ganz",
+   "lernkarte": "schriftlich_plus_minus",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen addieren und subtrahieren große Zahlen schriftlich. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "schriftlich_plus_minus",
+    "t": "schriftlich",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Zu 387 654 soll eine Zahl addiert werden, sodass genau 1 000 000 herauskommt. Wie heißt diese Zahl?"
+    },
+    "w": "Gesucht ist die Differenz 1 000 000 − 387 654 = 612 346. Probe: 387 654 + 612 346 = 1 000 000. Überschlag: 400 000 + 600 000 = 1 000 000.",
+    "o": {
+     "wert": 612346
+    }
+   },
+   "regel": "rr.stellenwert",
+   "loesung_rechnung": "1 000 000 − 387 654",
+   "fehlbilder": [
+    {
+     "antwort": 1387654,
+     "rechnung": "1 000 000 + 387 654",
+     "beschreibung": "addiert statt die Differenz zu bilden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 612345,
+     "rechnung": "999 999 − 387 654",
+     "beschreibung": "von 999 999 statt von 1 000 000 abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 612446,
+     "rechnung": "1 000 000 − 387 554",
+     "beschreibung": "beim Subtrahieren mit der Stelle der Zehner verrechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "ergaenzen|auf eine runde Zahl ergänzen"
+  },
+  {
+   "kennung": "VT3-152",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lösen Gleichungen der Form x + a = b mit einer Umkehraufgabe. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "umkehraufgabe",
+    "t": "gleichungen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für zwei ganze Zahlen gilt x + 7 = −3 und y − 4 = x. Wie groß ist y?"
+    },
+    "w": "Erst x: Die Umkehraufgabe zu „+ 7“ ist „− 7“, also x = −3 − 7 = −10. Dann y: Aus y − 4 = x folgt y = x + 4 = −10 + 4 = −6. Probe: −10 + 7 = −3 und −6 − 4 = −10.",
+    "o": {
+     "wert": -6
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "((0 − 3) − 7) + 4",
+   "fehlbilder": [
+    {
+     "antwort": -14,
+     "rechnung": "((0 − 3) − 7) − 4",
+     "beschreibung": "bei y − 4 = x die Umkehraufgabe falsch herum gerechnet: minus 4 statt plus 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -10,
+     "rechnung": "(0 − 3) − 7",
+     "beschreibung": "nur x bestimmt und y vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "((0 − 3) + 7) + 4",
+     "beschreibung": "bei x + 7 = −3 die Umkehraufgabe falsch herum gerechnet: plus 7 statt minus 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "kette|zwei Gleichungen nacheinander umkehren"
+  },
+  {
+   "kennung": "VT3-153",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lösen Gleichungen der Form x + a = b mit einer Umkehraufgabe. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "umkehraufgabe",
+    "t": "gleichungen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind löst die Gleichung x − 6 = −2. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?",
+     "schablone": "Fehler in Zeile □, richtig: x = □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Umkehraufgabe zu − 6 ist + 6."
+       ],
+       [
+        "2",
+        "Also gilt x = −2 + 6."
+       ],
+       [
+        "3",
+        "Das ergibt x = −8."
+       ],
+       [
+        "4",
+        "Die Lösung ist x = −8."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: −2 + 6 = 4. Von −2 geht man 6 Schritte nach rechts und landet bei 4. Probe: 4 − 6 = −2.",
+    "o": {
+     "werte": [
+      3,
+      4
+     ]
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": [
+    "3",
+    "(0 − 2) + 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort die falsche Lösung steht; entstanden ist sie aber in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -8,
+     "rechnung": "(0 − 2) − 6",
+     "beschreibung": "die falsche Lösung des Kindes übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "2 + 6",
+     "beschreibung": "das Minus von −2 weggelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: −2 + 6 falsch gerechnet"
+  },
+  {
+   "kennung": "VT3-154",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "korrektur",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lösen Gleichungen der Form x + a = b mit einer Umkehraufgabe. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "umkehraufgabe",
+    "t": "gleichungen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Jan hebt 40 € von seinem Konto ab. Danach zeigt das Konto −15 € (15 € Schulden). Wie viel € waren vor dem Abheben auf dem Konto?"
+    },
+    "w": "Die Gleichung ist x − 40 = −15. Die Umkehraufgabe zu − 40 ist + 40: x = −15 + 40 = 25. Probe: 25 − 40 = −15.",
+    "o": {
+     "wert": 25,
+     "einheit": "€"
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "loesung_rechnung": "(0 − 15) + 40",
+   "fehlbilder": [
+    {
+     "antwort": -55,
+     "rechnung": "(0 − 15) − 40",
+     "beschreibung": "die Abhebung noch einmal abgezogen statt rückgängig gemacht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 55,
+     "rechnung": "15 + 40",
+     "beschreibung": "die Schulden als Guthaben gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -25,
+     "rechnung": "(0 − 15) + 40 − 50",
+     "beschreibung": "das Ergebnis mit falschem Vorzeichen übernommen: 25 mit Minus",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "anwenden|Abhebung rückgängig machen"
+  },
+  {
+   "kennung": "VT3-155",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lösen Gleichungen der Form x + a = b mit einer Umkehraufgabe. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "umkehraufgabe",
+    "t": "gleichungen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche dieser Gleichungen hat die Lösung x = −4? Setze −4 für x ein."
+    },
+    "w": "Probe mit x = −4: (−4) + 6 = 2, das passt zur ersten Gleichung. Bei den anderen ergibt die Probe nicht die rechte Seite: (−4) − 6 = −10 statt 2, (−4) + 6 = 2 statt −2 und (−4) − 6 = −10 statt −2.",
+    "a": [
+     "x − 6 = 2",
+     "x + 6 = 2",
+     "x + 6 = −2",
+     "x − 6 = −2"
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "x − 6 = 2",
+     "beschreibung": "als Lösung x = 8 erhalten: 2 + 6 = 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "2 + 6"
+    },
+    {
+     "index": 2,
+     "antwort": "x + 6 = −2",
+     "beschreibung": "als Lösung x = −8 erhalten: −2 − 6 = −8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 2) − 6"
+    },
+    {
+     "index": 3,
+     "antwort": "x − 6 = −2",
+     "beschreibung": "als Lösung x = 4 erhalten: −2 + 6 = 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 2) + 6"
+    }
+   ],
+   "idee": "probe|Gleichung zur gegebenen Lösung finden"
+  },
+  {
+   "kennung": "VT3-156",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen lösen Gleichungen der Form x + a = b mit einer Umkehraufgabe. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "umkehraufgabe",
+    "t": "gleichungen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lena löst x − 5 = −9 so: x = −9 − 5 = −14. Welche Aussage stimmt?"
+    },
+    "w": "Die Umkehraufgabe zu − 5 ist + 5: x = −9 + 5 = −4. Probe: (−4) − 5 = −9, das stimmt. Lenas Wert −14 ergibt (−14) − 5 = −19.",
+    "a": [
+     "Ja, denn die Probe (−14) − 5 ergibt −9.",
+     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
+     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = −4.",
+     "Nein, denn die Lösung darf nicht negativ sein; richtig ist x = 14."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja, denn die Probe (−14) − 5 ergibt −9.",
+     "beschreibung": "die Probe falsch gerechnet: (−14) − 5 ist −19 und nicht −9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 14) − 5"
+    },
+    {
+     "index": 1,
+     "antwort": "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
+     "beschreibung": "die Probe richtig erkannt, aber −9 + 5 ohne Beachtung des Minus als 4 gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "9 − 5"
+    },
+    {
+     "index": 3,
+     "antwort": "Nein, denn die Lösung darf nicht negativ sein; richtig ist x = 14.",
+     "beschreibung": "behauptet, eine Lösung dürfe nicht negativ sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "probe|falsche Umkehraufgabe mit der Probe erkennen"
+  },
+  {
+   "kennung": "VT3-157",
+   "thema": "zahlen.ganz",
+   "lernkarte": "sach",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen rechnen kurze Geschichten mit Startwert und Änderung. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "verbinden",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen um weitere 4 Grad. Bis zum nächsten Mittag steigt es auf 3 °C. Um wie viele Grad ist es vom Morgen bis zu diesem Mittag gestiegen?"
+    },
+    "w": "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Vom Morgen (−9 °C) bis 3 °C sind es erst 9 Grad bis zur 0 und dann noch 3 Grad: 12 Grad. Probe: −9 + 12 = 3.",
+    "o": {
+     "wert": 12,
+     "einheit": "Grad"
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.plusminus",
+   "loesung_rechnung": "3 − ((6 − 11) − 4)",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "9 − 3",
+     "beschreibung": "die Morgentemperatur −9 °C als +9 °C gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "den Mittagswert als Anstieg angegeben",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -6,
+     "rechnung": "(0 − 9) + 3",
+     "beschreibung": "Morgenwert und Mittagswert addiert statt den Unterschied gebildet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "kette|zwei Temperaturabfälle, dann Anstieg über die Null",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-158",
+   "thema": "zahlen.ganz",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen rechnen kurze Geschichten mit Startwert und Änderung. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "sach",
+    "t": "verbinden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?",
+     "schablone": "Fehler in Zeile □, richtig: □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Startwert ist −12 €."
+       ],
+       [
+        "2",
+        "Einzahlen ist plus: −12 + 20 = −8."
+       ],
+       [
+        "3",
+        "Abheben ist minus: −8 − 15 = −23."
+       ],
+       [
+        "4",
+        "Eva hat jetzt −23 €."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Von −12 geht man 20 Schritte nach rechts und landet bei 8. Dann 8 − 15 = −7. Das Konto zeigt −7 €, also 7 € Schulden.",
+    "o": {
+     "werte": [
+      2,
+      -7
+     ]
+    }
+   },
+   "regel": "rr.plusminus",
+   "loesung_rechnung": [
+    "2",
+    "(0 − 12) + 20 − 15"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Endergebnis steht; entstanden ist es aber in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -23,
+     "rechnung": "(0 − 8) − 15",
+     "beschreibung": "mit dem falschen Zwischenwert −8 weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 17,
+     "rechnung": "12 + 20 − 15",
+     "beschreibung": "die Schulden als Guthaben gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Einzahlung auf Schulden falsch verrechnet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-159",
+   "thema": "zahlen.ganz",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen rechnen kurze Geschichten mit Startwert und Änderung. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "verbinden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Taucher ist 18 m unter der Wasseroberfläche (−18 m). Er taucht 7 m nach oben und dann 4 m nach unten. Auf welcher Höhe ist er jetzt? Die Wasseroberfläche ist die 0."
+    },
+    "w": "Start: −18. Nach oben ist plus: −18 + 7 = −11. Nach unten ist minus: −11 − 4 = −15. Der Taucher ist auf −15 m, also 15 m unter Wasser.",
+    "o": {
+     "wert": -15,
+     "einheit": "m"
+    }
+   },
+   "regel": "rr.plusminus",
+   "loesung_rechnung": "(0 − 18) + 7 − 4",
+   "fehlbilder": [
+    {
+     "antwort": -29,
+     "rechnung": "(0 − 18) − 7 − 4",
+     "beschreibung": "„nach oben“ als minus gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -11,
+     "rechnung": "(0 − 18) + 7",
+     "beschreibung": "die zweite Änderung vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 15,
+     "rechnung": "18 − 7 + 4",
+     "beschreibung": "den Startwert ohne Minus genommen und die Richtungen vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "anwenden|Tauchgang mit zwei Änderungen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-160",
+   "thema": "zahlen.ganz",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen rechnen kurze Geschichten mit Startwert und Änderung. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "verbinden",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Geschichte passt zur Rechnung −8 + 5?"
+    },
+    "w": "−8 + 5 heißt: Start −8 (8 m unter Wasser), dann plus 5 (5 m nach oben). Man landet bei −3, also 3 m unter Wasser.",
+    "a": [
+     "Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben.",
+     "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.",
+     "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.",
+     "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "rr.plusminus",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.",
+     "beschreibung": "passt zu −8 − 5 = −13: „weiter nach unten“ ist minus",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 8) − 5"
+    },
+    {
+     "index": 2,
+     "antwort": "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.",
+     "beschreibung": "passt zu −5 + 8 = 3: Start und Änderung vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 5) + 8"
+    },
+    {
+     "index": 3,
+     "antwort": "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.",
+     "beschreibung": "passt zu −8 + 13 = 5: Änderung falsch gewählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "(0 − 8) + 13"
+    }
+   ],
+   "idee": "darstellung|Geschichte zu einer Rechnung wählen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-161",
+   "thema": "zahlen.ganz",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 Natürliche und ganze Zahlen – Addition und Subtraktion",
+   "abgrenzung": "Die Übungen rechnen kurze Geschichten mit Startwert und Änderung. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "verbinden",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Annas Konto zeigt −30 €, Tims Konto zeigt −45 €. Anna zahlt 20 € ein, Tim zahlt 40 € ein. Wie viel € zeigt danach Annas Konto, wie viel Tims Konto, und um wie viel € zeigt Tims Konto danach mehr als Annas?",
+     "schablone": "Anna □ €, Tim □ €, Unterschied □ €",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Anna: −30 + 20 = −10. Tim: −45 + 40 = −5. Tims Konto zeigt −5, Annas −10; −5 liegt weiter rechts. Unterschied: (−5) − (−10) = −5 + 10 = 5 €.",
+    "o": {
+     "werte": [
+      -10,
+      -5,
+      5
+     ]
+    }
+   },
+   "regel": "rr.plusminus",
+   "loesung_rechnung": [
+    "(0 − 30) + 20",
+    "(0 − 45) + 40",
+    "((0 − 45) + 40) − ((0 − 30) + 20)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "rechnung": "30 − 20",
+     "beschreibung": "die Schulden von 30 € als Guthaben gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -85,
+     "rechnung": "(0 − 45) − 40",
+     "beschreibung": "die Einzahlung abgezogen statt addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": -5,
+     "rechnung": "((0 − 30) + 20) − ((0 − 45) + 40)",
+     "beschreibung": "Anna minus Tim gerechnet statt Tim minus Anna",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 15,
+     "rechnung": "10 + 5",
+     "beschreibung": "die beiden Kontostände ohne Minus addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|zwei Kontostände nach Einzahlungen vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit verbinden) ist schon durch das Lernziel ketten versorgt; nicht ins Einspielpaket"
+  }
+ ]
+}

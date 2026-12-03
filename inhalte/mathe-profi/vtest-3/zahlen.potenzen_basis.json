@@ -1,0 +1,949 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-3",
+ "kuerzel": "VT3",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 3 (Ergänzung für Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "zahlen.potenzen_basis",
+ "klasse": 5,
+ "themen": [
+  "zahlen.potenzen_basis"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT3-162",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "berechnen",
+   "pool": "test",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen schreiben eine Potenz lang aus und rechnen ihren Wert aus. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "berechnen",
+    "t": "berechnen",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Potenz 2ⁿ hat die Basis 2 und den Exponenten n. n ist eine der Zahlen 1, 2, 3, … . Welches ist das kleinste n, für das der Wert von 2ⁿ größer als 200 ist?"
+    },
+    "w": "Man verdoppelt Schritt für Schritt: 2, 4, 8, 16, 32, 64, 128, 256. Das ist 2¹ bis 2⁸. 2⁷ = 128 ist noch kleiner als 200, 2⁸ = 256 ist größer. Also ist n = 8.",
+    "o": {
+     "wert": 8
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.potenz",
+   "loesung_rechnung": "7 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "beschreibung": "2⁷ = 128 gehalten für „groß genug“; es ist noch kleiner als 200",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 100,
+     "rechnung": "200 : 2",
+     "beschreibung": "200 durch die Basis 2 geteilt statt die Potenzen auszurechnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "8 + 1",
+     "beschreibung": "eine Stufe zu weit gezählt, obwohl 2⁸ = 256 schon größer als 200 ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|Exponent gesucht, bis der Wert eine Grenze überschreitet",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-163",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "berechnen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen schreiben eine Potenz lang aus und rechnen ihren Wert aus. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "berechnen",
+    "t": "berechnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind berechnet 6³. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist 6³ richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "6³ = 6 · 6 · 6."
+       ],
+       [
+        "2",
+        "6 · 6 = 36."
+       ],
+       [
+        "3",
+        "36 · 36 = 1 296."
+       ],
+       [
+        "4",
+        "Also ist 6³ = 1 296."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: In 6 · 6 · 6 kommt nach der 36 nur noch ein Faktor 6, nicht noch einmal 36. Also 36 · 6 = 216. Probe: 6 · 6 · 6 = 216.",
+    "o": {
+     "werte": [
+      3,
+      216
+     ]
+    }
+   },
+   "regel": "rr.potenz",
+   "loesung_rechnung": [
+    "3",
+    "6 · 6 · 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; entstanden ist es aber in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1296,
+     "rechnung": "36 · 36",
+     "beschreibung": "das Zwischenergebnis 36 mit sich selbst malgenommen statt mit der dritten 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "rechnung": "6 · 3",
+     "beschreibung": "Basis mal Exponent gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Zwischenergebnis mit sich selbst malgenommen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-164",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "berechnen",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen schreiben eine Potenz lang aus und rechnen ihren Wert aus. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "berechnen",
+    "t": "berechnen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Der Wert von 2⁷ ist 128. Wie groß ist der Wert von 2⁸?"
+    },
+    "w": "2⁸ = 2⁷ · 2, denn es steht eine 2 mehr da: 128 · 2 = 256. Probe: 2⁸ = 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 = 256.",
+    "a": [
+     "129, denn der Exponent wird um 1 größer, also wird auch der Wert um 1 größer.",
+     "1 024, denn der Wert 128 wird mit dem neuen Exponenten 8 malgenommen.",
+     "136, denn zu 128 kommt der neue Exponent 8 dazu.",
+     "256, denn bei 2⁸ wird noch einmal mit 2 malgenommen."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.potenz",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "129, denn der Exponent wird um 1 größer, also wird auch der Wert um 1 größer.",
+     "beschreibung": "den Wert um 1 erhöht, weil der Exponent um 1 größer ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "128 + 1"
+    },
+    {
+     "index": 1,
+     "antwort": "1 024, denn der Wert 128 wird mit dem neuen Exponenten 8 malgenommen.",
+     "beschreibung": "den Wert mit dem Exponenten statt mit der Basis malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "128 · 8"
+    },
+    {
+     "index": 2,
+     "antwort": "136, denn zu 128 kommt der neue Exponent 8 dazu.",
+     "beschreibung": "den Exponenten zum Wert addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "128 + 8"
+    }
+   ],
+   "idee": "was_waere_wenn|Exponent um 1 größer, Wert wird mit der Basis malgenommen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-165",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "berechnen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen schreiben eine Potenz lang aus und rechnen ihren Wert aus. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "berechnen",
+    "t": "berechnen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zahlenschloss hat 4 Räder mit je 5 Ziffern. Jedes Rad wird unabhängig von den anderen auf eine Ziffer gestellt. Wie viele verschiedene Einstellungen gibt es?"
+    },
+    "w": "Das erste Rad hat 5 Möglichkeiten. Zu jeder gehören 5 Möglichkeiten für das zweite Rad, also 5 · 5 = 25. Mit dem dritten Rad 25 · 5 = 125, mit dem vierten 125 · 5 = 625. Das ist 5⁴ = 625.",
+    "o": {
+     "wert": 625
+    }
+   },
+   "regel": "rr.potenz",
+   "loesung_rechnung": "5 · 5 · 5 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "rechnung": "4 · 5",
+     "beschreibung": "Zahl der Räder mal Zahl der Ziffern gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1024,
+     "rechnung": "4 · 4 · 4 · 4 · 4",
+     "beschreibung": "Basis und Exponent vertauscht: 4⁵ statt 5⁴",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "4 + 5",
+     "beschreibung": "die beiden Zahlen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Zahl der Einstellungen eines Schlosses als Potenz",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-166",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "berechnen",
+   "pool": "sicherung",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen schreiben eine Potenz lang aus und rechnen ihren Wert aus. Diese Aufgabe: rückwärts denken.",
+   "aufgabe": {
+    "l": "berechnen",
+    "t": "berechnen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Eine Potenz hat den Exponenten 4 und den Wert 81. Ihre Basis ist eine der Zahlen 1, 2, 3, … . Probiere nacheinander 1, 2, 3 aus. Wie heißt die Basis?"
+    },
+    "w": "Gesucht ist die Zahl, die viermal malgenommen 81 ergibt: 3 · 3 = 9, 9 · 3 = 27, 27 · 3 = 81. Das sind vier Faktoren 3, also 3⁴ = 81. Die Basis ist 3.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "rr.potenz",
+   "loesung_rechnung": "3",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "9",
+     "beschreibung": "nur zwei gleiche Faktoren gesucht: 9 · 9 = 81 ist 9², nicht eine Potenz mit Exponent 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 20.25,
+     "rechnung": "81 : 4",
+     "beschreibung": "den Wert durch den Exponenten geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|Basis aus Exponent und Wert suchen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit berechnen) ist schon durch das Lernziel quadrat versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-167",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "a² heißt a · a. „2 hoch a“ ist das Produkt aus a Faktoren 2. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?"
+    },
+    "w": "Man rechnet beide Werte aus. a = 3: 9 und 8. a = 4: 16 und 16. a = 5: 25 und 32. a = 6: 36 und 64. Nur bei a = 4 sind die Werte gleich.",
+    "o": {
+     "wert": 4
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.potenz",
+   "loesung_rechnung": "4",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "9 und 8 für gleich gehalten, weil sie fast gleich sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "25 und 32 für gleich gehalten, weil sie fast gleich sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "36 und 64 für gleich gehalten, weil dieselbe Zahl 6 vorkommt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "sonderfall|ein Wert, bei dem Basis und Exponent gleich wirken",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-168",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind vergleicht 3⁴ und 4³. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und um wie viel ist 3⁴ größer als 4³?",
+     "schablone": "Fehler in Zeile □, 3⁴ ist größer um □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3⁴ = 3 · 3 · 3 · 3 = 81."
+       ],
+       [
+        "2",
+        "4³ = 4 · 4 · 4 = 64."
+       ],
+       [
+        "3",
+        "81 und 64 sind verschiedene Zahlen."
+       ],
+       [
+        "4",
+        "Trotzdem sind 3⁴ und 4³ gleich, es kommen ja 3 und 4 vor."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 4 ist falsch: Gleiche Zahlen in anderer Rolle ergeben hier verschiedene Werte, 81 und 64. Der Unterschied ist 81 − 64 = 17.",
+    "o": {
+     "werte": [
+      4,
+      17
+     ]
+    }
+   },
+   "regel": "rr.potenz",
+   "loesung_rechnung": [
+    "4",
+    "81 − 64"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, obwohl dort nur etwas Richtiges über die Werte steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "81 − 81",
+     "beschreibung": "beide Potenzen für gleich gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 145,
+     "rechnung": "81 + 64",
+     "beschreibung": "die beiden Werte addiert statt voneinander abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: „dieselben Zahlen“ als „gleicher Wert“ gelesen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-169",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind schreibt 5 · 5 · 5 als 3⁵. Welche Aussage stimmt?"
+    },
+    "w": "In 5 · 5 · 5 wird die Zahl 5 dreimal malgenommen. Die Basis ist 5, der Exponent ist 3: 5³ = 125. 3⁵ wäre 3 · 3 · 3 · 3 · 3 = 243.",
+    "a": [
+     "Das ist richtig, denn in 5 · 5 · 5 kommen die Zahlen 3 und 5 vor.",
+     "Das ist falsch, denn die Basis ist 5 und es sind 3 Faktoren, also 5³.",
+     "Das ist richtig, denn die Basis ist die Zahl der Faktoren.",
+     "Das ist richtig, denn man darf Basis und Exponent tauschen."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.potenz",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das ist richtig, denn in 5 · 5 · 5 kommen die Zahlen 3 und 5 vor.",
+     "beschreibung": "an die Anzahl der Fünfen und die Zahl 3 gedacht, aber die Rollen nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das ist richtig, denn die Basis ist die Zahl der Faktoren.",
+     "beschreibung": "Basis und Exponent verwechselt: die Zahl der Faktoren ist der Exponent",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das ist richtig, denn man darf Basis und Exponent tauschen.",
+     "beschreibung": "gedacht, Basis und Exponent dürfe man tauschen, obwohl 3⁵ = 243 und 5³ = 125",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "3 · 3 · 3 · 3 · 3"
+    }
+   ],
+   "idee": "darstellung|Malkette als Potenz schreiben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-170",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Blatt Papier wird gefaltet, jedes Falten verdoppelt die Zahl der Lagen. Welche Potenz gibt die Zahl der Lagen nach 5 Faltungen an?"
+    },
+    "w": "Jede Faltung malnimmt die Lagen mit 2. Nach 5 Faltungen: 2 · 2 · 2 · 2 · 2 = 2⁵ = 32. Die Basis 2 ist der Faktor, der Exponent 5 zählt die Faltungen.",
+    "a": [
+     "5², denn es wird zweimal mit 5 malgenommen.",
+     "2 · 5, denn jede Faltung zählt zwei dazu.",
+     "2⁵, denn es wird fünfmal mit 2 malgenommen.",
+     "2 + 5, denn zu 2 kommt die Zahl der Faltungen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.potenz",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "5², denn es wird zweimal mit 5 malgenommen.",
+     "beschreibung": "Basis und Exponent vertauscht: 5² = 25 statt 2⁵ = 32",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "5 · 5"
+    },
+    {
+     "index": 1,
+     "antwort": "2 · 5, denn jede Faltung zählt zwei dazu.",
+     "beschreibung": "Basis mal Exponent gerechnet: 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "2 · 5"
+    },
+    {
+     "index": 3,
+     "antwort": "2 + 5, denn zu 2 kommt die Zahl der Faltungen.",
+     "beschreibung": "Basis und Exponent addiert: 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "2 + 5"
+    }
+   ],
+   "idee": "darstellung|Wachstumsgeschichte als Potenz schreiben",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-171",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Zahl ist größer, 5² oder 2⁵?"
+    },
+    "w": "Man rechnet beide Werte aus. 5² = 5 · 5 = 25. 2⁵ = 2 · 2 · 2 · 2 · 2 = 32. 32 ist größer als 25.",
+    "a": [
+     "5² ist größer, denn die Basis 5 ist größer als die Basis 2.",
+     "2⁵ ist größer, denn 2⁵ = 32 und 5² = 25.",
+     "Beide sind gleich, denn es kommen dieselben Zahlen 5 und 2 vor.",
+     "Man kann das nicht vergleichen, denn die Basen sind verschieden."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "rr.potenz",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "5² ist größer, denn die Basis 5 ist größer als die Basis 2.",
+     "beschreibung": "nur die Basen verglichen und die Exponenten nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide sind gleich, denn es kommen dieselben Zahlen 5 und 2 vor.",
+     "beschreibung": "„dieselben Zahlen“ als „gleicher Wert“ gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Man kann das nicht vergleichen, denn die Basen sind verschieden.",
+     "beschreibung": "gedacht, nur Potenzen mit gleicher Basis ließen sich vergleichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|Basis und Exponent vertauscht, Werte vergleichen",
+   "vorrat": true,
+   "vorrat_grund": "Etappe (Teilfähigkeit begriff) ist schon durch das Lernziel schreibweise versorgt; nicht ins Einspielpaket"
+  },
+  {
+   "kennung": "VT3-172",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "negativ",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "negativ",
+    "t": "negativ",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für eine natürliche Zahl n gilt (−1)ⁿ = −1. Wie groß ist (−1)ⁿ⁺¹ + (−1)ⁿ⁺² + (−1)²ⁿ?"
+    },
+    "w": "Aus (−1)ⁿ = −1 folgt: n ist ungerade, denn bei geradem Exponenten käme +1 heraus. Dann ist n + 1 gerade, n + 2 ungerade und 2n gerade. Also (−1)ⁿ⁺¹ = 1, (−1)ⁿ⁺² = −1 und (−1)²ⁿ = 1. Summe: 1 − 1 + 1 = 1. Probe mit n = 3: (−1)⁴ + (−1)⁵ + (−1)⁶ = 1 − 1 + 1 = 1.",
+    "o": {
+     "wert": 1
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.vorzeichen",
+   "loesung_rechnung": "1 + (0 − 1) + 1",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "1 + 1 + 1",
+     "beschreibung": "alle drei Exponenten für gerade gehalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -3,
+     "rechnung": "(0 − 1) + (0 − 1) + (0 − 1)",
+     "beschreibung": "alle drei Exponenten für ungerade gehalten, weil n ungerade ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -1,
+     "rechnung": "1 + (0 − 1) + (0 − 1)",
+     "beschreibung": "den Exponenten 2n für ungerade gehalten, obwohl er immer gerade ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "bedingung|aus der Bedingung folgt: n ungerade, dann die Gerade/Ungerade-Regel auf neue Exponenten"
+  },
+  {
+   "kennung": "VT3-173",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "negativ",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "negativ",
+    "t": "negativ",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind rechnet mit der Zahl 5. Die Schritte stehen in der Tabelle. In welcher Zeile steckt der erste Fehler, und wie groß ist −5² richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "(−5)² = (−5) · (−5) = 25."
+       ],
+       [
+        "2",
+        "−5² = (−5) · (−5) = 25."
+       ],
+       [
+        "3",
+        "Also sind −5² und (−5)² gleich."
+       ],
+       [
+        "4",
+        "Beide haben den Wert 25."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2 ist falsch: Ohne Klammer gehört das Minus nicht zur Basis. −5² heißt −(5 · 5) = −25. Nur (−5)² = 25.",
+    "o": {
+     "werte": [
+      2,
+      -25
+     ]
+    }
+   },
+   "regel": "rr.vorzeichen",
+   "loesung_rechnung": [
+    "2",
+    "0 − 5 · 5"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort das Wort „gleich“ steht; entstanden ist der Fehler schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "5 · 5",
+     "beschreibung": "die Klammer um −5 stillschweigend dazugedacht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": -10,
+     "rechnung": "(0 − 5) · 2",
+     "beschreibung": "Basis mal Exponent gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Klammer fehlt, Minus nicht Teil der Basis"
+  },
+  {
+   "kennung": "VT3-174",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "negativ",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "negativ",
+    "t": "negativ",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Aussage über (−3)⁴ und (−3)⁵ stimmt?"
+    },
+    "w": "(−3)⁴ = (−3) · (−3) · (−3) · (−3) = 81, positiv. (−3)⁵ = 81 · (−3) = −243, negativ. Bei geradem Exponenten ist das Ergebnis positiv, bei ungeradem negativ.",
+    "a": [
+     "Beide sind negativ, denn die Basis −3 ist negativ.",
+     "Beide sind positiv, denn Minus mal Minus ergibt Plus.",
+     "(−3)⁴ ist positiv, (−3)⁵ ist negativ, denn gerader Exponent gibt plus und ungerader minus.",
+     "(−3)⁴ ist negativ, (−3)⁵ ist positiv, denn gerader Exponent gibt minus und ungerader plus."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.vorzeichen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide sind negativ, denn die Basis −3 ist negativ.",
+     "beschreibung": "gemeint, das Vorzeichen der Basis bleibe immer erhalten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Beide sind positiv, denn Minus mal Minus ergibt Plus.",
+     "beschreibung": "nur an Minus mal Minus gedacht und die weiteren Faktoren nicht beachtet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "(−3)⁴ ist negativ, (−3)⁵ ist positiv, denn gerader Exponent gibt minus und ungerader plus.",
+     "beschreibung": "die Regel für gerade und ungerade Exponenten vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vorzeichenregel|gerade und ungerade Exponenten gegenüberstellen"
+  },
+  {
+   "kennung": "VT3-175",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "negativ",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "negativ",
+    "t": "negativ",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "(−4)² heißt (−4) · (−4); ohne Klammer, −4², wäre es −(4 · 4). Wie groß ist (−4)²?"
+    },
+    "w": "(−4)² = (−4) · (−4). Minus mal Minus ergibt Plus, also 4 · 4 = 16.",
+    "o": {
+     "wert": 16
+    }
+   },
+   "regel": "rr.vorzeichen",
+   "loesung_rechnung": "(0 − 4) · (0 − 4)",
+   "fehlbilder": [
+    {
+     "antwort": -16,
+     "rechnung": "0 − 4 · 4",
+     "beschreibung": "Minus mal Minus als Minus gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": -8,
+     "rechnung": "(0 − 4) · 2",
+     "beschreibung": "Basis mal Exponent gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "4 · 2",
+     "beschreibung": "Basis mal Exponent gerechnet und das Minus weggelassen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "klammer|negative Basis quadrieren"
+  },
+  {
+   "kennung": "VT3-176",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "negativ",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "negativ",
+    "t": "negativ",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele ganze Zahlen x erfüllen x² = 25? (x² heißt x · x.)"
+    },
+    "w": "5 · 5 = 25 und (−5) · (−5) = 25. Andere ganze Zahlen geben 25 nicht: 4 · 4 = 16 und 6 · 6 = 36. Es gibt zwei Zahlen: 5 und −5.",
+    "o": {
+     "wert": 2
+    }
+   },
+   "regel": "rr.vorzeichen",
+   "loesung_rechnung": "1 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur die positive Zahl 5 gefunden",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "gedacht, eine negative Zahl könne nicht Basis sein",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 25,
+     "rechnung": "5 · 5",
+     "beschreibung": "den Wert statt der Zahl der Lösungen genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "unmoeglichkeit|zwei Lösungen mit entgegengesetztem Vorzeichen"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "VT4-066": {"text": "Test: Ereignis bei zwei Würfen mit Reihenfolge; die Reihenfolge-Regel steht im Text (ein Satz). Zweifel: Paare (a | b) schreibt die Karte nicht; im Lösungsweg erklärt."},
+ "VT4-070": {"text": "Zählen über das Gegenereignis ist möglich (36 − 25), aber nicht vorgeschrieben; Karte „Gegenereignis“ steht im Flug später."},
+ "VT4-071": {"text": "Test: gemeinsame relative Häufigkeit; Mittelwert der Anteile ist die Falle."},
+ "VT4-076": {"text": "Test: Vierfeldertafel selbst aufbauen (Karte zeigt sie nur mit Zahlen); kein Bild nötig. Zweifel: Textlänge drei Sätze, Stufe 3 für Klasse 8 angemessen."},
+ "VT4-080": {"text": "„Baumdiagramm“ steht in der Karte darstellen; Wege Z2, Z4, Z6 erklärt der Lösungsweg."},
+ "_schluss": "Laplace-Karten (laplace, laplace_pruefen, gegenereignis, grosse_zahlen) gehören zur Einheit stochastik.grundbegriffe_teil2 und sind hier nicht bearbeitet (nur die drei Etappen des Auftrags). Punkt 17: keine Schema-Aufgabe gekennzeichnet; VT4-072 (relative Häufigkeit aus zwei Zahlen) kommt dem Schema am nächsten."
+}

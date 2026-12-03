@@ -204,6 +204,40 @@ X[64] = x64
 c65 = pv(pm([F(3), 1], [F(3), 1]), 4) - 16
 X[65] = c65
 
+# ======================= stochastik.grundbegriffe =======================
+import itertools as it
+W2 = list(it.product(range(1, 7), repeat=2))
+# begriffe (66-70)
+X[66] = sum(1 for a, b in W2 if a + b == 7)
+m2 = ["".join(p) for p in it.product("WZ", repeat=2)]
+X[67] = [1, sum(1 for e in m2 if e.count("Z") == 1)]
+assert len(m2) == 4
+mind5 = {w for w in range(1, 7) if w >= 5}; mehr5 = {w for w in range(1, 7) if w > 5}
+assert mind5 == {5, 6} and mehr5 == {6}
+X[68] = opt("„Mindestens 5“ ist {5; 6}, „mehr als 5“ ist {6}.")
+assert {w for w in range(1, 7) if w % 2 == 0} == {2, 4, 6} and {w for w in range(1, 7) if w > 1} != {2, 4, 6} and {w for w in range(1, 7) if w % 3 == 0} == {3, 6}
+X[69] = opt("Die Augenzahl ist gerade.")
+X[70] = sum(1 for a, b in W2 if 6 in (a, b))
+# rel_haeufigkeit (71-75)
+X[71] = F(12 + 18, 50 + 150); assert F(12, 50) != X[71] and (F(12, 50) + F(18, 150)) / 2 != X[71]
+x72 = F(5, 20) * 100
+X[72] = [2, x72]
+assert F(6, 20) > F(8, 40) and 8 > 6
+X[73] = opt("In Klasse A, denn 6 von 20")
+X[74] = F(12, 50) * 200
+X[75] = opt("Weil die absolute Häufigkeit kleiner oder gleich")
+assert all(F(k, n) <= 1 for n in range(1, 30) for k in range(0, n + 1))
+# darstellen (76-80)
+k = range(30)
+sol = [w for w in range(0, 31) if (18 - 12) + (21 - 12) + 12 + w == 30]
+X[76] = sol[0]; assert sol == [3]
+w3 = list(it.product("WZ", repeat=3)); assert len(w3) == 8
+X[77] = [3, len(w3)]
+X[78] = opt("WZ und ZW"); assert sorted(e for e in m2 if e.count("Z") == 1) == ["WZ", "ZW"]
+mae, jun = 25, 15; fb, fbj = 18, 10
+X[79] = mae - (fb - fbj); assert mae + jun == 40
+X[80] = sum(1 for m, w in it.product("WZ", range(1, 7)) if m == "Z" and w % 2 == 0); assert len(list(it.product("WZ", range(1, 7)))) == 12
+
 def lade():
     for p in sorted(DATEN.glob("*.json")):
         try: d = json.loads(p.read_text(encoding="utf-8"))

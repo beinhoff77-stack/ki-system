@@ -1,0 +1,81 @@
+{
+ "VT3-137": {
+  "text": "Beide Festlegungen stehen im Text; Fehlbilder: Vorzeichen weggelassen, erste Festlegung auf den zweiten Weg übertragen."
+ },
+ "VT3-138": {
+  "text": "Fehlerzeile 2 (nur eine Zeile ist falsch; die anderen drei stimmen)."
+ },
+ "VT3-139": {
+  "text": "Option 2 widerspricht dem Satz, dass Schulden mit Minus stehen, ist also eindeutig falsch."
+ },
+ "VT3-140": {
+  "text": "Genau ein Beispiel (Taucher) enthält nichts, das weggenommen wird; die drei anderen passen zu Lenas Satz."
+ },
+ "VT3-141": {
+  "text": "Nur die erste Option stimmt in beiden Teilaussagen; kein Ordnen nötig (Etappe ordnen kommt später)."
+ },
+ "VT3-142": {
+  "text": "Eindeutig: im Bereich nur −3, −2, −1; geprüft durch Aufzählen aller Möglichkeiten."
+ },
+ "VT3-143": {
+  "text": "Fehlerzeile 3; Zeile 4 folgt aus Zeile 3. Erste Zeile und Zeile 2 sind richtig."
+ },
+ "VT3-144": {
+  "text": "Ersetzt eine zu ähnliche Fassung („zwischen“ zählen); Abstand der Aufgabe zum Bestand von vtest_pruefen geprüft."
+ },
+ "VT3-145": {
+  "text": "Optionen sind reine Paare; genau ein Paar widerlegt Tim (geprüft für alle vier).",
+  "punkte": {
+   "9": "j",
+   "11": "j"
+  }
+ },
+ "VT3-146": {
+  "text": "„Im Golf gewinnt die kleinste Zahl“ steht im Text; Option „D, 0“ hat eine falsche Begründung."
+ },
+ "VT3-147": {
+  "text": "Rechnung 4 873 + 2 968 = 7 841 geprüft; der Überschlag allein trennt 7 741 und 7 841 nicht."
+ },
+ "VT3-148": {
+  "text": "Fehlerzeile 3; Zeile 4 folgt rechnerisch aus Zeile 3."
+ },
+ "VT3-149": {
+  "text": "Ziffer eindeutig (0 bis 9 durchprobiert)."
+ },
+ "VT3-150": {
+  "text": "Nur die erste Option erklärt den Übertrag richtig."
+ },
+ "VT3-151": {
+  "text": "Fehlbild 612 345 trifft den bekannten Fehler (von 999 999 abziehen)."
+ },
+ "VT3-152": {
+  "text": "a ist eine ganze Zahl; Probe 5 + (−7) = −2."
+ },
+ "VT3-153": {
+  "text": "Fehlerzeile 3; Zeile 4 folgt aus Zeile 3."
+ },
+ "VT3-154": {
+  "text": "Gleichung x − 40 = −15 im Lösungsweg."
+ },
+ "VT3-155": {
+  "text": "Vier Gleichungen mit vier verschiedenen Lösungen (−3, 5, −11, 3); Klammer-Schreibweise (−4) steht schon in der Karte „subtrahieren“."
+ },
+ "VT3-156": {
+  "text": "Option 2 (x = 4) und 0 (x = −4) unterscheiden sich nur im Vorzeichen: Probe 4 − 5 = −1 entscheidet eindeutig."
+ },
+ "VT3-157": {
+  "text": "Drei Zeitpunkte, drei Werte (−3, 5, −4); tiefste ist abends."
+ },
+ "VT3-158": {
+  "text": "Fehlerzeile 2; Zeile 3 und 4 folgen aus Zeile 2."
+ },
+ "VT3-159": {
+  "text": "Wasseroberfläche = 0 steht im Text."
+ },
+ "VT3-160": {
+  "text": "Vier Geschichten mit vier verschiedenen Rechnungen (−3, −13, 3, 5)."
+ },
+ "VT3-161": {
+  "text": "Drei Lücken, jede mit eigenem Fehlbild."
+ }
+}

@@ -10,7 +10,8 @@ HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parents[3]
 DATEN = HIER.parent
 PLAN = json.loads((WURZEL / "inhalte/plan/rollend-einheiten.json").read_text(encoding="utf-8"))["einheiten"]
-KOPF = """Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
+KOPF = """Hinweis: Die Bilder der Lernkarten (Zahlengeraden, Skizzen) sind in dieser Textfassung nicht abgedruckt; der Schritt-Text dazu steht da.
+Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
 Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
 1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
 2. jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (oder „keins“),
@@ -37,7 +38,8 @@ def karten(basis, lzs):
         for i, s in enumerate(e["schritte"], 1):
             b = s.get("bild")
             zusatz = ""
-            if b and b.get("zeilen"): zusatz = " [Tabelle: " + "; ".join(" / ".join(z) for z in [b["kopf"]] + b["zeilen"]) + "]"
+            if b and b.get("zeilen"): zusatz = " [Tabelle: " + "; ".join(" / ".join(z) for z in ([b["kopf"]] if b.get("kopf") else []) + b["zeilen"]) + "]"
+            elif b: zusatz = " [Bild: Zahlengerade bzw. Skizze, hier nur als Text wiedergegeben]"
             out.append(f"Schritt {i}: {klar(s['text'])}{zusatz}")
         if e.get("fehler"): out.append(f"Typischer Fehler: {klar(e['fehler'])}")
     return "\n".join(out)

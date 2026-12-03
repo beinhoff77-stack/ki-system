@@ -53,7 +53,7 @@ assert 30 / 2 - 6 == 9 and (30 - 6) / 2 == 12
 # Kletterpark: nur die 24 € gehören zu den Stunden
 h_ = next(h for h in range(0, 50) if 6 + 4 * h == 30)
 assert h_ == 6 and F(30, 4) - 6 == F(3, 2) and F(30, 4 + 6) == 3
-X[130] = opt("Weil von den 30 € nur 24 €")
+X[130] = opt("Weil nur 24 der 30 €")
 # Fotoladen: Abzüge mit G = 3 und G = 1 bei 12 €
 n3 = next(n for n in range(0, 500) if F(3) + F(1, 5) * n == 12)
 n1 = next(n for n in range(0, 500) if F(1) + F(1, 5) * n == 12)
@@ -81,6 +81,64 @@ X[135] = opt("Nur wenn man ρ mit V malnimmt")
 # Beet: u = 2 (l + b), l = 6, u = 26
 b2 = next(b for b in range(1, 100) if 2 * (6 + b) == 26)
 X[136] = [b2, 6 * b2]
+
+# ======================= zahlen.ganz =======================
+# deuten
+def vorzeichen(richtung, plus_richtung):                  # +1, wenn die Richtung als plus festgelegt ist, sonst −1
+    return 1 if richtung == plus_richtung else -1
+X[137] = [3 * vorzeichen("hinten", "vorn"), 2 * vorzeichen("hinten", "hinten")]
+assert X[137] == [-3, 2]
+X[138] = [2, -18]                                          # nur „unter null“ braucht ein Minus, Zeile 2
+X[139] = opt("Eva hat 35 € Schulden und Jan")
+X[140] = opt("denn ein Taucher ist 2 m unter")
+X[141] = opt("Ort A liegt 120 m über dem Meeresspiegel und Ort B liegt 5 m darunter")
+# ordnen
+lsg = [(a, b, c) for a in range(-3, 0) for b in range(-3, 0) for c in range(-3, 0) if len({a, b, c}) == 3 and a < b and c < a]
+assert len(lsg) == 1
+X[142] = list(lsg[0])
+assert min([-9, 4, -2, 0]) == -9 and sorted([-9, 4, -2, 0]) != [-2, -9, 0, 4]
+X[143] = [3, min([-9, 4, -2, 0])]
+X[144] = len([z for z in (-7, 3, -1, 0, -12, 5) if z < -2])
+paare = {"−9 und 3": (-9, 3), "−1 und 6": (-1, 6), "4 und 9": (4, 9), "−2 und 7": (-2, 7)}
+gegen = [t for t, (p, q) in paare.items() if (abs(p) > abs(q)) != (p > q)]
+assert gegen == ["−9 und 3"]
+X[145] = opt(gegen[0])
+ergebn = {"A": -3, "B": 2, "C": -7, "D": 0}
+X[146] = opt("Spieler " + min(ergebn, key=ergebn.get) + ", denn")
+# schriftlich
+assert 4873 + 2968 == 7841 and 4873 + 2968 - 100 == 7741
+X[147] = opt("Falsch, richtig ist 7 841")
+def schriftlich_ohne_uebertrag_hunderter(a, b):          # Fehlerbild: Übertrag der Zehner vergessen
+    e, z, h = a % 10 + b % 10, (a // 10) % 10 + (b // 10) % 10, a // 100 + b // 100
+    ue = e // 10; z += ue; uz = z // 10
+    return (h) * 100 + (z % 10) * 10 + e % 10
+assert schriftlich_ohne_uebertrag_hunderter(468, 357) == 725
+X[148] = [3, 468 + 357]
+X[149] = next(d for d in range(10) if 354 + 200 + 10 * d + 8 == 602)
+X[150] = opt("Weil die 1 für 1 Zehner steht")
+X[151] = 1000000 - 387654
+assert 387654 + X[151] == 1000000
+# umkehraufgabe
+X[152] = next(a for a in range(-50, 50) if 5 + a == -2)
+X[153] = [3, next(x for x in range(-50, 50) if x - 6 == -2)]
+X[154] = next(x for x in range(-200, 200) if x - 40 == -15)
+gl = {"x − (−4) = 1": lambda x: x + 4 == 1, "x + (−4) = 1": lambda x: x - 4 == 1, "x − (−4) = −7": lambda x: x + 4 == -7, "x + 4 = 7": lambda x: x + 4 == 7}
+assert [t for t, f in gl.items() if f(-3)] == ["x − (−4) = 1"]
+X[155] = opt("x − (−4) = 1")
+x_l = next(x for x in range(-50, 50) if x - 5 == -9)
+assert x_l == -4 and -14 - 5 != -9 and 4 - 5 != -9
+X[156] = opt("richtig ist x = −4")
+# sach
+t_m, t_mi, t_a = -3, -3 + 8, -3 + 8 - 9
+X[157] = max(t_m, t_mi, t_a) - min(t_m, t_mi, t_a)
+X[158] = [2, -12 + 20 - 15]
+assert -12 + 20 == 8
+X[159] = -18 + 7 - 4
+terme = {"Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben": -8 + 5, "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten": -8 - 5, "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben": -5 + 8, "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt": -8 + 13}
+assert [k for k, v in terme.items() if v == -8 + 5] == ["Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben"] and len(set(terme.values())) == 4
+X[160] = opt("Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben")
+anna, tim = -30 + 20, -45 + 40
+X[161] = [anna, tim, tim - anna]
 
 # ======================= (weitere Themen: unten anfügen) =======================
 

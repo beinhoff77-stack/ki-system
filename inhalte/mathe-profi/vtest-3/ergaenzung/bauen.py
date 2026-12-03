@@ -60,9 +60,11 @@ for x in au:
     if len(o) != 4: fehler.append(f"{x['kennung']}: nicht vier Optionen")
     if len({bool(re.search(r"\b(denn|weil)\b", t, re.I)) for t in o}) > 1: fehler.append(f"{x['kennung']}: denn/weil nicht in allen Optionen")
     if len(o[r]) >= 1.25 * max(len(t) for i, t in enumerate(o) if i != r): fehler.append(f"{x['kennung']}: richtige Option mindestens 25 % länger als jede falsche")
+lg = sum(1 for x in au if (lambda L, i: L[i] == max(L) and L.count(max(L)) == 1)([len(t) for t in x["aufgabe"]["a"]], x["aufgabe"]["o"]["index"]))
+if au and lg > 0.4 * len(au): fehler.append(f"richtige Option ist in {lg} von {len(au)} Auswahl-Aufgaben die längste (mehr als 40 %)")
 if au:
     print("Auswahl", len(au), "Plätze", [sum(1 for x in au if x["aufgabe"]["o"]["index"] == p) for p in range(4)],
-          "richtige längste", sum(1 for x in au if len(x["aufgabe"]["a"][x["aufgabe"]["o"]["index"]]) == max(map(len, x["aufgabe"]["a"]))))
+          "richtige eindeutig längste", lg)
 if fehler:
     print("FESTE PRÜFUNG FEHLGESCHLAGEN:"); [print("  ", f) for f in fehler]; sys.exit(1)
 print("feste Prüfungen: ok", len(alle), "Aufgaben")

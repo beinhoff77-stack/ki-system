@@ -31,10 +31,10 @@
     },
     "w": "Richtig ist s = (K − G) : p. Teilt man K − G durch p, teilt man beide Teile: (K − G) : p = K : p − G : p. Probe mit K = 20, G = 4, p = 2: (20 − 4) : 2 = 8 und 20 : 2 − 4 : 2 = 10 − 2 = 8. Falsch wäre s = K : p − G; das ergäbe 20 : 2 − 4 = 6.",
     "a": [
-     "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.",
+     "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden, nur K.",
      "Ben hat sich geirrt, denn beim Umstellen darf die Größe p nur einmal in der Formel vorkommen.",
      "Ben hat sich geirrt, denn mit K = 20, G = 4 und p = 2 ergibt seine Formel 6 km, die richtige Umstellung aber 8 km.",
-     "Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und die Ergebnisse abzuziehen."
+     "Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und abzuziehen."
     ],
     "o": {
      "index": 3
@@ -45,7 +45,7 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.",
+     "antwort": "Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden, nur K.",
      "beschreibung": "das bekannte Fehlbild s = K : p − G wiedererkannt, aber nicht gesehen, dass bei Ben auch G durch p geteilt wird",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -225,10 +225,10 @@
     },
     "w": "In den 30 € stecken die 6 € Grundgebühr. Nur die restlichen 30 − 6 = 24 € gehören zu den Stunden. Diese 24 € teilt man durch 4 € je Stunde: h = 24 : 4 = 6 Stunden. Probe: 6 + 4 · 6 = 30.",
     "a": [
-     "Weil von den 30 € nur 24 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.",
-     "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird.",
-     "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist kleiner als 30.",
-     "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10."
+     "Weil nur 24 der 30 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.",
+     "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.",
+     "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.",
+     "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter."
     ],
     "o": {
      "index": 0
@@ -238,21 +238,21 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird.",
+     "antwort": "Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.",
      "beschreibung": "eine falsche Rechenregel behauptet: Mal und Geteilt werden vor Plus und Minus gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist kleiner als 30.",
+     "antwort": "Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.",
      "beschreibung": "eine erfundene Regel „mit der kleinsten Zahl beginnen“",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10.",
+     "antwort": "Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter.",
      "beschreibung": "die beiden Preise zusammengezählt und 30 : (4 + 6) = 3 gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -507,11 +507,11 @@
     "a": [
      "Die Einheit g kommt in ρ : V nicht vor, deshalb kann nur eine Zahl ohne Einheit herauskommen.",
      "Eine Masse ergibt sich nur aus Größen mit gleicher Einheit, und ρ und V haben verschiedene Einheiten.",
-     "Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig.",
-     "Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben."
+     "Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.",
+     "Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "rr.gegenrechnung",
@@ -531,7 +531,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.",
      "beschreibung": "die Einheit der gesuchten Größe mit der Einheit aus der Ausgangsformel verwechselt",
      "fehlbild": null,

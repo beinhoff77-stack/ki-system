@@ -1,5 +1,6 @@
 # Blindlösung gleichungen.formeln (Klasse 8)
 
+Hinweis: Die Bilder der Lernkarten (Zahlengeraden, Skizzen) sind in dieser Textfassung nicht abgedruckt; der Schritt-Text dazu steht da.
 Du bist ein Kind der genannten Klassenstufe und löst Aufgaben nur mit dem, was in den Lernkarten (Erklärungen) und im Aufgabentext steht.
 Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
 1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
@@ -33,10 +34,10 @@ Typischer Fehler: s = K : p − G ist falsch: 20 : 2 − 4 = 6 km statt 8 km. Di
 
 ## Aufgabe VT3-127
 Für Taxifahrten gilt K = G + p · s: K sind die Gesamtkosten in €, G die Grundgebühr in €, p der Preis für 1 km in € und s die Strecke in km. Ben stellt die Formel nach s um und schreibt s = K : p − G : p. Welche Aussage stimmt?
-A) Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.
+A) Ben hat sich geirrt, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden, nur K.
 B) Ben hat sich geirrt, denn beim Umstellen darf die Größe p nur einmal in der Formel vorkommen.
 C) Ben hat sich geirrt, denn mit K = 20, G = 4 und p = 2 ergibt seine Formel 6 km, die richtige Umstellung aber 8 km.
-D) Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und die Ergebnisse abzuziehen.
+D) Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und abzuziehen.
 
 ## Aufgabe VT3-128
 Für ein Rechteck mit den Seiten a und b gilt U = 2 · a + 2 · b; U ist der Umfang in cm. Ein Kind will b ausrechnen, wenn a = 8 cm und U = 30 cm sind. Zeile 1: Zuerst wird 2 · a abgezogen: U − 2 · a = 2 · b. Zeile 2: Dann wird durch 2 geteilt: b = (U − a) : 2. Zeile 3: Einsetzen ergibt b = (30 − 8) : 2 = 22 : 2 = 11. Zeile 4: Die Seite b ist 11 cm lang. In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?
@@ -48,10 +49,10 @@ Antwort-Schablone: Rätsel A: □, Rätsel B: □  (Hinweis: Je Feld eine ganze 
 
 ## Aufgabe VT3-130
 Im Kletterpark gilt K = G + p · h: K sind die Kosten in €, G die Grundgebühr in €, p der Preis für 1 Stunde in € und h die Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 €. Sie rechnet h = 30 : 4 − 6 = 1,5 und merkt, dass 1,5 Stunden zu wenig sind. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?
-A) Weil von den 30 € nur 24 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.
-B) Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird.
-C) Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist kleiner als 30.
-D) Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10.
+A) Weil nur 24 der 30 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.
+B) Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.
+C) Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.
+D) Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter.
 
 ## Aufgabe VT3-131
 Ein Fotoladen berechnet für n Abzüge die Kosten K = G + 0,2 · n: K sind die Kosten in €, G die Grundgebühr in €, und ein Abzug kostet 0,20 €. Normalerweise ist G = 3 €. Mit einem Gutschein sinkt G auf 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?
@@ -83,7 +84,7 @@ Einstieg: Ein quadratisches Beet bekommt einen Zaun: Umfang = 4 · Seitenlänge.
 Regel: Prüfe mit zwei erfundenen Zahlen. Original und Umstellung müssen dasselbe ergeben. Nimm keine 0 und keine 1.
 Wörter: Umfang: die Länge einmal um die Figur herum; Probe mit Zahlen: erfundene Werte einsetzen und vergleichen
 Schritt 1: Behauptung: Aus u = 4 · a folgt a = u − 4.
-Schritt 2: Erfinde a = 3 m. Dann ist u = 4 · 3 = 12 m.
+Schritt 2: Erfinde a = 3 m. Dann ist u = 4 · 3 = 12 m. [Bild: Zahlengerade bzw. Skizze, hier nur als Text wiedergegeben]
 Schritt 3: In die Umstellung: 12 − 4 = 8. Herauskommen müsste aber 3.
 Schritt 4: Also ist die Umstellung falsch. Richtig ist a = u : 4.
 Typischer Fehler: Ein Beispiel kann zufällig passen: a = u − 12 klappt bei a = 4. Mit a = 5 aber nicht mehr. Teste zwei verschiedene Zahlen.
@@ -113,8 +114,8 @@ Antwort: eine Zahl (Einheit h)
 Für die Dichte eines Körpers gilt ρ = m : V: ρ ist die Dichte in g/cm³, m die Masse in g und V das Volumen in cm³. Ein Kind will die Masse m berechnen und schreibt m = ρ : V. Woran erkennt man schon an den Einheiten, dass das nicht stimmen kann?
 A) Die Einheit g kommt in ρ : V nicht vor, deshalb kann nur eine Zahl ohne Einheit herauskommen.
 B) Eine Masse ergibt sich nur aus Größen mit gleicher Einheit, und ρ und V haben verschiedene Einheiten.
-C) Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig.
-D) Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.
+C) Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb müsste m dann g/cm³ haben.
+D) Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig.
 
 ## Aufgabe VT3-136
 Für ein rechteckiges Beet mit der Länge l und der Breite b gilt: Der Umfang ist u = 2 · (l + b), die Fläche ist A = l · b (Längen in m, A in m²). Ein Beet ist 6 m lang. Der Zaun rings um das Beet ist 26 m lang. Wie breit ist das Beet, und wie groß ist seine Fläche?

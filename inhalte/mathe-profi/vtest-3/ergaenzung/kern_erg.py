@@ -12,6 +12,15 @@ START = 127          # VT3-001 bis VT3-126 gehören zum ersten Teil der Runde
 POOLREIHE = kern.POOLREIHE
 
 
+def _tf(thema, lz):
+    """Teilfähigkeit t der Aufgabe = t der alten Test-Aufgabe des Lernziels (inhalte/themen)."""
+    import json, re
+    d = json.loads((kern.WURZEL / "inhalte/themen" / (re.sub(r"_teil\d+$", "", thema) + ".json")).read_text(encoding="utf-8"))
+    ts = {a["t"] for a in d["aufgaben"] if a["l"] == lz and a["p"] == "test" and a.get("t")}
+    assert len(ts) == 1, (thema, lz, ts)
+    return ts.pop()
+
+
 def zusammen(baus, kuerzel="VT3", start=START, seed=20261203):
     n = start - 1
     out = {}
@@ -24,6 +33,7 @@ def zusammen(baus, kuerzel="VT3", start=START, seed=20261203):
             xs = sorted((e for e in b.liste if e["lernkarte"] == lz), key=lambda e: POOLREIHE[e["pool"]])
             feste += xs
         for e in feste:
+            e["aufgabe"]["t"] = _tf(b.thema, e["lernkarte"])
             n += 1
             e["kennung"] = f"{kuerzel}-{n:03d}"
         out.setdefault(b.thema, []).extend(feste)

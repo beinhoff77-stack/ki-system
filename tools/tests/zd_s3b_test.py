@@ -72,6 +72,20 @@ def teil2():
         Z3T.grundzustand(pg)
         pg.sql("alter table schule.testsitzung add column if not exists flug_geschafft boolean;")   # live seit AB-S Nachtrag
         pg.sql("update schule.pause set geloescht_am = now() where lernender_id in (1, 2) and geloescht_am is null;")   # live: keine aktive Pause (89 Tage ohne Pause)
+        # Fall Ziel 2 live (172 statt 171): ein Pflicht-Flug von Ziel 2 war beim Setzen schon fertig (alle Etappen gelandet, Blocktest abgeschlossen ->
+        # „wiederholung“), eine Etappe wurde seither erneut gelandet (zählt nicht: Flug schon vorher gutgeschrieben). Später kommt eine neue Etappe dazu.
+        f_w = text(pg, """select schule.thema_einheit(f.thema_id) || '|' || f.thema_id from schule.schuljahr_fluege_alle(2, false) f
+                            where f.mit_einheit and f.pflicht and f.schulart = 'gym_by' and f.klasse = 5 and not f.fertig order by f.thema_id desc limit 1;""")
+        e_w, th_w = f_w.split('|')
+        lz_w = json.loads(text(pg, f"select jsonb_agg(x->>'lernziel') from schule.einheit, jsonb_array_elements(inhalt->'etappen') x where id = {e_w};"))
+        start2 = text(pg, "select am from schule.ziel where id = 2;")
+        for i, x in enumerate(lz_w):
+            zeit = f"'{start2}'::timestamptz - interval '3 days'" if i else "now() - interval '1 hour'"     # erste Etappe seither erneut gelandet
+            pg.sql(f"""insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, landung_art, landung) values
+                       (2, {e_w}, '{x}', true, {zeit}, 'direkt', jsonb_build_object('am', {zeit}))
+                       on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, landung_art = 'direkt', landung = excluded.landung;""")
+        pg.sql(f"insert into schule.testsitzung (lernender_id, einheit_id, art, status) values (2, {e_w}, 'blocktest', 'abgeschlossen');")
+        assert j(pg, f"select schule.thema_stufe(2, {th_w});")['stufe'] == 'wiederholung'
         m = [text(pg, f"select md5(bedingungen::text) from schule.ziel where id = {i};") for i in (1, 2)]
         am = tuple(text(pg, f"select to_char(am at time zone 'UTC', 'YYYY-MM-DD HH24:MI') from schule.ziel where id = {i};") for i in (1, 2))
         e3, _ = Z3T.variante(m)
@@ -105,10 +119,14 @@ def teil2():
         print(f'Lese-Abfrage bestanden: offen jetzt = Ziel-Feld; Landung heute (Flug {e}, {lz}) senkt offen jetzt, nicht offen am Beginn; Startwerte {s1}/{s2}')
 
         # ---------- Fall LUECKEN58: Etappen NACH ziel.am in den Katalog gekommen (je eine in einem offenen Pflicht-Flug beider Ziele) ----------
-        neu = []
+        neu = [f'{e_w}/neuw']
+        pg.sql(f"""update schule.einheit set inhalt = jsonb_set(inhalt, '{{etappen}}', inhalt->'etappen' || jsonb_build_array(jsonb_build_object('lernziel', 'neuw', 'titel', 'Neu')))
+                    where id = {e_w};""")
+        assert j(pg, f"select schule.thema_stufe(2, {th_w});")['stufe'] == 'dran'   # heute nicht mehr fertig – nur wegen der neuen Etappe
         for l, kl in ((1, 7), (2, 5)):   # 100-%-Bedingung des Ziels: gym_by Klasse 7 bzw. 5
             e_n = text(pg, f"""select schule.thema_einheit(f.thema_id) from schule.schuljahr_fluege_alle({l}, false) f
                                 where f.mit_einheit and f.pflicht and f.schulart = 'gym_by' and f.klasse = {kl} and not f.fertig and f.stufe is distinct from 'wiederholung'
+                                  and schule.thema_einheit(f.thema_id) <> {e_w}
                                 order by f.thema_id limit 1;""")
             assert e_n, l
             pg.sql(f"""update schule.einheit set inhalt = jsonb_set(inhalt, '{{etappen}}', inhalt->'etappen' || jsonb_build_array(jsonb_build_object('lernziel', 'neu{l}', 'titel', 'Neue Etappe')))
@@ -118,10 +136,17 @@ def teil2():
         lesen_n = variante(0, 0, m[0], m[1], am, neu)[2]
         r3 = lesen(pg, lesen_n)
         for zid, s_ in ((1, s1), (2, s2)):
-            assert r3[zid]['offen_beim_setzen'] > s_, ('heutiger Katalog rechnet die neue Etappe mit', r3[zid])           # wie live 152/175
-            assert r3[zid]['offen_beim_setzen_katalog_damals'] == s_, ('Katalog beim Setzen', r3[zid])
-            assert r3[zid]['offen_jetzt'] == r[zid]['offen_jetzt'] + (r3[zid]['offen_beim_setzen'] - s_) == r3[zid]['offen_jetzt_laut_ziel'], (r[zid], r3[zid])
-            assert r3[zid]['nach_setzen_hinzugekommen'] == [neu[zid - 1]], r3[zid]   # nur Etappen in Flügen der Bedingungen des Ziels
+            n_neu = 1 if zid == 1 else 2
+            # heute: neue Etappen offen; bei Ziel 2 zusätzlich die erneute Landung im nicht mehr fertigen Flug (wie live 175: Rückrechnung zieht sie ab)
+            assert r3[zid]['offen_beim_setzen'] > s_, ('heutiger Katalog rechnet die neuen Etappen mit', s_, r3[zid])
+            assert r3[zid]['offen_beim_setzen_katalog_damals'] == s_, ('Katalog beim Setzen', s_, r3[zid])        # vorher bei Ziel 2: s_ + 1 (wie live 172)
+            assert r[zid]['offen_jetzt'] < r3[zid]['offen_jetzt'] <= r[zid]['offen_jetzt'] + n_neu and r3[zid]['offen_jetzt'] == r3[zid]['offen_jetzt_laut_ziel'], (r[zid], r3[zid])
+            assert sorted(r3[zid]['nach_setzen_hinzugekommen']) == sorted([neu[zid]] + ([neu[0]] if zid == 2 else [])), r3[zid]   # nur Flüge der Bedingungen
+            for x in r3[zid]['neu_etappen']:
+                assert x['gehoert_zum_ziel'] == (x['etappe'] in r3[zid]['nach_setzen_hinzugekommen']), x
+        assert any(x['lernziel'] == lz_w[0] and x['warum'] == 'flug_schon_vorher_gutgeschrieben' for x in r3[2]['seit_setzen_gelandet']), r3[2]['seit_setzen_gelandet']
+        fw = next(f for f in r3[2]['fluege_mit_neuen'] if int(f['einheit_id']) == int(e_w))
+        assert fw['damals_fertig'] and fw['g_damals'] == fw['etappen_damals'] and fw['g_heute'] == fw['etappen_damals'] - 1, fw   # heute: erneute Landung abgezogen
         d1, d2 = r3[1]['offen_beim_setzen'] - s1, r3[2]['offen_beim_setzen'] - s2
         print(f'Etappen nach ziel.am: heutiger Katalog {r3[1]["offen_beim_setzen"]}/{r3[2]["offen_beim_setzen"]} (+{d1}/+{d2}), Katalog beim Setzen {s1}/{s2}; offen jetzt enthält sie')
 

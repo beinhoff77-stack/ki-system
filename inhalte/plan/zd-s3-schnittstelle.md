@@ -279,6 +279,23 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
   - Abbrüche: Platzhalter, Fingerabdruck, `ziel.am`, `repeatable read`, aktive Pause, drittes Ziel.
 - Varianten erzeugt der Test über `--variante '<JSON>' VERZEICHNIS`, nur in ein temporäres Verzeichnis.
 
+**Warum „damals“ bei Ziel 2 live 172 statt 171 ergab (berichtigt 03.12.)**
+- **Ursache:** Ein Pflicht-Flug von Ziel 2 war beim Setzen schon fertig: alle Etappen gelandet, Blocktest abgeschlossen, also Stufe „wiederholung“. Darin hat das Kind seither eine Etappe erneut gelandet. Diese Landung zählt nicht, weil der Flug schon vorher gutgeschrieben war.
+- Durch die neue LUECKEN58-Etappe in diesem Flug sind heute nicht mehr alle Etappen gelandet. `schule.thema_stufe` gibt deshalb „dran“, der Flug ist nicht mehr fertig.
+- Die Rückrechnung fiel damit auf „gelandet jetzt − seither gelandete“ und zog die erneute Landung ab, die vorher nicht zählte: +1. Das Abziehen der neuen Etappe allein stellt den alten Stand nicht wieder her.
+- Bei Einheit 93 (Flugtest-Gutschrift) ist das Ergebnis ohnehin gleich: damals 3 sitzend, also 5 bzw. heute 6 offen.
+- **Berichtigung „damals“:** Ein Flug mit neuen Etappen, der heute nicht fertig ist, gilt damals als fertig, wenn
+  - alle **alten** Etappen sitzen,
+  - kein laufender Test, kein Lernziel-Fehler und keine Rückreise vorliegt,
+  - und alle alten Etappen sicher sind (komplett) oder ein Blocktest abgeschlossen ist (wiederholung).
+  - Dann gilt die Fertig-Regel von damals: wiederholung = alle Etappen; komplett = alle − seither gelandete; seither per Flugtest gutgeschrieben = damals sitzende.
+  - Die Liste „seit dem Setzen gelandet“ führt solche Landungen wieder als `flug_schon_vorher_gutgeschrieben`.
+- **Auch „heute“ zählt diese Landung mit.** Live +4 statt +5 heißt: Mindestens eine neue Etappe liegt in einem heute noch fertigen Flug (zählt als gelandet) oder in einer Teil-Bedingung.
+- **Lese-Abfrage neu:**
+  - `neu_etappen`: je benannte Etappe `gehoert_zum_ziel`, dazu die Flüge mit `stufe`, `fertig`, `in_bedingung`, `sitzt`, `in_heute_offen` (Flug-Ebene), `in_damals_abgezogen`, `g_heute`, `g_damals`, `damals_fertig`;
+  - `fluege_mit_neuen`: heutige und damalige Rechnung je Flug mit `seit`.
+- **Test:** Nachbau-Fall „fertiger Flug, erneute Landung seither, neue Etappe“. Damals ergibt wieder genau den Startwert, vorher lag er 1 darüber.
+
 **Neue Etappen nach dem Setzen (Nutzerentscheidung)**
 - Das Grundtempo bleibt beim Stand des Setzens (147/171). Später hinzugekommene Etappen erhöhen nur „offen jetzt“ und schieben das Datum nach hinten.
 - `ziel_rechnen_aus` tut genau das: Das Grundtempo kommt aus `ziel.grund_*`, „offen“ aus dem heutigen Katalog (im Test geprüft).

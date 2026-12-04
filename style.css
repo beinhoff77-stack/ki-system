@@ -3435,6 +3435,8 @@ body.lern-seite { padding-bottom: 32px; }
 .lr-punkte.gross i { width: 16px; height: 16px; border-width: 3px; }
 .lr-lk-punkte { display: flex; align-items: center; gap: 10px; }
 .lr-lk-punkte small { color: var(--lr-leise); font-weight: 700; }
+.lr-lk-punkte:has(.lr-zur-schweren) { flex-wrap: wrap; }
+.lr-lk-punkte .lr-zur-schweren { flex: 1 0 100%; min-height: 44px; font-size: 15px; } /* 1411 C2: eigener Platz unter der Zeile */
 .lr-bereich { display: flex; flex-direction: column; gap: 8px; }
 .lr-lks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .lr-lk a { display: flex; align-items: center; gap: 12px; background: var(--lr-flaeche); border: 1px solid var(--lr-linie); border-radius: var(--lr-radius-klein); padding: 12px 14px; color: var(--lr-text); text-decoration: none; min-height: 52px; }
@@ -6602,16 +6604,27 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .bs-kopf h2 { margin: 0; font-size: 20px; color: var(--accent); }
 .bs-kopf p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .bs-block { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 16px 18px; margin: 0 0 16px; scroll-margin-top: 150px; }
-.bs-block h3 { margin: 0; font-size: 22px; line-height: 1.25; color: var(--text); }
-.bs-grund { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
-.bs-nach { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 4px; }
+.bs-block h3 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--text); }
+/* 0.99.7 D: Kopf der Etappen-Karte – Band (Farbe der aktiven Reiter), „Etappe“, Titel, kann-Satz, Grund als Marke, zwei Knöpfe */
+.bs-band { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: -16px -16px 12px; padding: 10px 16px; border-radius: 17px 17px 0 0; background: var(--accent); color: var(--on-accent); }
+.bs-band-t { font-weight: 600; font-size: 15px; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.bs-band-n { flex: none; font-size: 12.5px; font-weight: 600; opacity: .92; }
+.bs-etl { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #4e5f57; }
+.bs-grund { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.bs-marke { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--err-bg); color: var(--err); font-weight: 700; font-size: 13px; }
+.bs-nach { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
+.bs .bs-kn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 0; padding: 6px 10px; border: 1.5px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--accent); font-weight: 600; font-size: 15px; line-height: 1.2; text-align: center; }
+.bs .bs-kn svg { flex: none; }
+.bs .bs-kn:hover { background: var(--accent-soft); }
+.bs .bs-kn.keine, .bs .bs-kn.laedt { border-style: dashed; border-color: var(--border); color: var(--muted); background: var(--surface-muted); cursor: default; }
+.bs .bs-kn.fehler { border-color: var(--err); color: var(--err); }
 .bs-link { border: 0; background: none; padding: 0; color: var(--accent); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .bs .bs-link:hover { background: none; }
 .bs-aufg { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
 .bs-a { border-top: 1px solid var(--border); padding: 14px 0 4px; }
 .bs-a:first-child { border-top: 0; }
 .bs-nr { font-size: 12.5px; color: var(--muted); }
-.bs-term { margin: 2px 0 0; font-size: clamp(24px, 6.4vw, 34px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+.bs-term { margin: 2px 0 0; font-size: 1.2rem; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .bs-weg { margin: 4px 0 8px; padding: 10px 12px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 10px; font-size: 17px; line-height: 1.5; }
 .bs-neu { margin: 12px 0 0; padding: 12px 14px 4px; background: var(--info-bg, #e8f1fc); border-radius: 14px; }
 .bs-neu-k { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 700; color: var(--info, #275d98); }
@@ -6657,8 +6670,9 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
   .bs-liste .bs-ok { margin-left: auto; color: var(--ok, #25663a); font-weight: 800; }
   .bs-liste li > a { position: relative; }
   .bs-block { padding: 22px 26px 24px; }
-  .bs-block h3 { font-size: 26px; }
-  .bs-term { font-size: 34px; }
+  .bs-block h3 { font-size: 28px; }
+  .bs-band { margin: -22px -26px 14px; padding: 11px 26px; }
+  .bs-term { font-size: 1.35rem; }
   .bs-fertig { width: auto; min-width: 260px; }
   /* Mit offener Spalte weicht die Etappenliste auf einen schmalen Streifen (nur Nummer und Häkchen): so behalten die großen Aufgaben ihre Breite */
   .bs-raster.mit { grid-template-columns: 56px minmax(0, 1fr) clamp(300px, 30vw, 380px); gap: 20px; }
@@ -6666,7 +6680,7 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
   .bs-raster.mit .bs-liste h2 { display: none; }
   .bs-raster.mit .bs-liste a { justify-content: center; padding: 4px 0; }
   .bs-raster.mit .bs-liste .bs-ok { margin-left: 0; }
-  .bs-raster.mit .bs-term { font-size: 28px; }
+  .bs-raster.mit .bs-term { font-size: 1.25rem; }
   .bs-panel { display: block; position: sticky; top: 100px; max-height: calc(100vh - 124px); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px 16px; }
   .bs-sheet, .bs-back { display: none; }
 }
@@ -6674,7 +6688,7 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .bs-seite { padding-bottom: 8px; }
 .bs-grafik { margin: 6px 0 4px; max-width: 100%; overflow-x: auto; }
 .bs-grafik .lr-bild { margin: 0; }
-.bs-kann { margin: 6px 0 0; font-size: 14.5px; color: var(--text); }
+.bs-kann { margin: 6px 0 0; font-size: 14.5px; color: #4e5f57; } /* 0.99.7 D: gedämpft, Kontrast ≥ 4,5 */
 .bs-mal { margin-left: 8px; font-size: 12px; color: var(--muted); }
 .bs-nr .bs-s { margin-left: 8px; }
 .bs-optionen { margin: 4px 0 6px; padding-left: 22px; font-size: 17px; }

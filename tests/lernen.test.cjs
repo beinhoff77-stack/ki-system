@@ -10959,10 +10959,10 @@ test('0.99.6 Kind-Seite: Entwicklung (letzte 7 Tage aus Ortstagen, Ziel, Stand j
     assert.ok((await dev.locator('.kdt tbody tr').count()) >= 1); assert.equal(await dev.locator('.kdt tr.k').count(), 1, 'Klasse des Kindes hervorgehoben');
     // Abschnitte: jeder Flug in genau einem
     const dran = page.locator('.kab.dran'), naech = page.locator('.kab.naech'), fertig = page.locator('.kab.fertig');
-    assert.match(await ksText(dran.locator('.kah')), /Gerade dran · 1/i); assert.match(await ksText(dran.locator('.kz').first()), /^▸ Natürliche Zahlen ?· Italien 4\/\d+/);
-    assert.match(await ksText(naech.locator('.kah')), /Als nächstes · 3/i);
+    assert.match(await ksText(dran.locator('.kah')), /^▶ Gerade dran 1 Flug ▸$/); assert.match(await ksText(dran.locator('.kz').first()), /^▸ Natürliche Zahlen ?· Italien 4\/\d+/);
+    assert.match(await ksText(naech.locator('.kah')), /^○ Als nächstes 3 Flüge ▸$/);
     const alleTitel = [...await dran.locator('.kz .n').allInnerTexts(), ...(await naech.locator('.kz .n').allInnerTexts())]; assert.ok(alleTitel.length >= 2);
-    assert.match(await ksText(fertig.locator('.kah')), /Fertig · 1 in 7 Tagen/i);
+    assert.match(await ksText(fertig.locator('.kah')), /^✓ Fertig 1 in 7 Tagen ▸$/);
     assert.match(await ksText(page.locator('.kr .zbz')), /^Zu besprechen · 2 Stellenwert, Zahlenstrahl ›/);
     assert.equal(await page.locator('.kr .zbz').getAttribute('href'), '#/kind/1-wackelt');
     const m = await ksMasse(page); assert.equal(m.quer, false, `${b}: kein Querrollen`); assert.deepEqual(m.klein, [], `${b}: Tippflächen`);
@@ -10976,12 +10976,12 @@ test('0.99.6 Kind-Seite: Entwicklung (letzte 7 Tage aus Ortstagen, Ziel, Stand j
     assert.match(await ksText(li.first()), new RegExp(`· \\S.* ✓ ${ksKurz(0).replace(/\./g, '\\.')}$`), 'Etappe · Stadt, Zeichen, Datum klein');
     await naech.locator('.kah').click(); await naech.locator('.kz').first().click(); await naech.locator('.ke li').first().waitFor();
     await fertig.locator('.kah').click(); await fertig.getByRole('button', { name: /Ältere anzeigen · 1 Flug/ }).click();
-    assert.match(await ksText(fertig), /Fertig · 1 in 7 Tagen nach Flug nach Tag .*· Österreich .*/i);
+    assert.match(await ksText(fertig), /Fertig 1 in 7 Tagen ▸ nach Flug nach Tag .*· Österreich .*/i);
     await page.screenshot({ path: `${KS_FOTOS}/02-aufgeklappt-${b}.png`, fullPage: true });
     assert.equal((await ksMasse(page)).quer, false);
     // nach Tag
     await fertig.getByRole('button', { name: 'nach Tag' }).click(); assert.equal(await fertig.getByRole('button', { name: 'nach Tag' }).getAttribute('aria-pressed'), 'true');
-    assert.match(await ksText(fertig.locator('.kah')), /Fertig · 4 Lerntage mit Landung/i);
+    assert.match(await ksText(fertig.locator('.kah')), /^✓ Fertig 4 Lerntage mit Landung ▸$/);
     const heute = fertig.locator('.kd').first(); assert.match(await ksText(heute), /heute 1 Etappe/); await heute.locator('.kz').first().click(); await heute.locator('.ks-tagfl .kz').first().click();
     assert.match(await ksText(heute.locator('.ke')), /✓/);
     assert.ok((await fertig.locator('.kleer').count()) >= 1, 'Tage ohne Landung zusammengefasst');
@@ -10989,10 +10989,50 @@ test('0.99.6 Kind-Seite: Entwicklung (letzte 7 Tage aus Ortstagen, Ziel, Stand j
     await fertig.getByRole('button', { name: 'nach Flug' }).click(); // Wahl bleibt gespeichert – zurücksetzen
     await page.close(); }
 });
+// 0.99.8 (Wunsch vom 4.12.): Fotos und Höhenmessung des Überblicks – FOTO_PRAEFIX=vorher|nachher (Standard nachher); Höhe als Zeile „# HOEHE“ im Lauf
+const FOTO_0998 = '/home/claude/arbeit/0998-fotos';
+test('0.99.8 Überblick: Fotos und Gesamthöhe (390 px, Foto-Fall zugeklappt und aufgeklappt)', async (t) => {
+  require('node:fs').mkdirSync(FOTO_0998, { recursive: true }); const pre = process.env.FOTO_PRAEFIX || 'nachher'; const hoehen = {};
+  for (const [b, h] of [[390, 844], [820, 1180]]) {
+    const { page } = await ksOeffnen(t, b, h, { stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ziel: { ziel_id: 4, zieldatum: '2027-02-28', lage: 'im_plan', prognose_datum: '2027-02-25', tage_abstand: -3, noetig_je_lerntag: 1.8, gerechnet_am: new Date().toISOString(), stand_tag: ksVor(0) }, ckOpt: {} });
+    const hoehe = () => page.evaluate(() => Math.round(document.querySelector('.ks').getBoundingClientRect().height));
+    hoehen[`${b}-zu`] = await hoehe(); await page.screenshot({ path: `${FOTO_0998}/ueberblick-${pre}-${b}.png`, fullPage: true });
+    await page.locator('.kab.dran .kah').click(); await page.locator('.kab.naech .kah').click(); await page.locator('.kab.fertig .kah').click(); hoehen[`${b}-auf`] = await hoehe(); await page.screenshot({ path: `${FOTO_0998}/ueberblick-${pre}-aufgeklappt-${b}.png`, fullPage: true });
+    await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { alleLeer: true, etappenTage: [], lerntage: [], ziel: null }); await page.screenshot({ path: `${FOTO_0998}/ueberblick-${pre}-leer-390.png`, fullPage: true }); await page.close(); }
+  console.log('# HOEHE', pre, JSON.stringify(hoehen));
+});
+test('0.99.8 Überblick (Wunsch 4.12.): vier getrennte Karten mit Überschriftenzeile – Reihenfolge, echte Überschriften, Zahl rechts (Einzahl/Mehrzahl), nur „Gerade dran“ hervorgehoben, Umschalter wie vorher, 360/390/820/1280 ohne Querrollen, Tippflächen, Kontrast hell und dunkel', async (t) => {
+  for (const [b, h] of [[360, 740], [390, 844], [820, 1180], [1280, 900]]) for (const modus of ['light', 'dark']) {
+    const { page } = await ksOeffnen(t, b, h, { stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ziel: { ziel_id: 4, zieldatum: '2027-02-28', lage: 'im_plan', prognose_datum: '2027-02-25', tage_abstand: -3, noetig_je_lerntag: 1.8, gerechnet_am: new Date().toISOString(), stand_tag: ksVor(0) }, ckOpt: {} });
+    await page.emulateMedia({ colorScheme: modus });
+    const hs = await page.locator('.ks h3.eb-h').allInnerTexts(); assert.deepEqual(hs.map((x) => x.replace(/\s+/g, ' ').trim()), ['↗ Entwicklung letzte 7 Tage', '▶ Gerade dran 1 Flug ▸', '○ Als nächstes 3 Flüge ▸', '✓ Fertig 1 in 7 Tagen ▸'], `${b}/${modus}: Reihenfolge, Titel, Zahl rechts`);
+    assert.equal(await page.getByRole('heading', { name: /Gerade dran/ }).count(), 1, 'echte Überschrift');
+    const karten = await page.locator('.ks .eb-abschnitt').evaluateAll((e) => e.map((x) => { const c = getComputedStyle(x); const ico = getComputedStyle(x.querySelector('.eb-ico')); const r = x.getBoundingClientRect(); const ir = x.querySelector('.eb-ico').getBoundingClientRect(); const titel = getComputedStyle(x.querySelector('.eb-titel'));
+      return { dran: x.classList.contains('eb-dran'), rand: c.borderTopWidth, randFarbe: c.borderTopColor, icoBg: ico.backgroundColor, ico: [Math.round(ir.width), Math.round(ir.height)], titel: titel.fontSize + '/' + titel.fontWeight + '/' + titel.textTransform, oben: Math.round(r.top), unten: Math.round(r.bottom) }; }));
+    assert.equal(karten.length, 4); assert.deepEqual(karten.map((k) => k.dran), [false, true, false, false], 'nur „Gerade dran“ hervorgehoben');
+    assert.deepEqual(karten.map((k) => k.rand), ['1px', '2px', '1px', '1px']); assert.notEqual(karten[1].icoBg, karten[0].icoBg, 'Symbolkasten der hervorgehobenen Karte dunkel'); assert.equal(karten[0].icoBg, karten[2].icoBg); assert.equal(karten[0].icoBg, karten[3].icoBg);
+    for (const k of karten) { assert.deepEqual(k.ico, [30, 30]); assert.equal(k.titel, '17px/650/none'); } if (b < 1100) for (let i = 1; i < 4; i++) assert.ok(karten[i].oben - karten[i - 1].unten >= 4, 'Karten mit Abstand');
+    // Umschalter wie bisher: Kopfzeile klappt auf/zu, aria-expanded bleibt
+    for (const sec of ['dran', 'naech', 'fertig']) { const kn = page.locator(`.kab.${sec} .kah`); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); await kn.click(); assert.equal(await page.locator(`.kab.${sec} .kah`).getAttribute('aria-expanded'), 'true'); }
+    assert.ok((await page.locator('.kab.dran .ke li').count()) >= 1); await page.locator('.kdev').getByRole('button', { name: 'Details' }).click(); assert.equal(await page.locator('.kdev .eb-weitere').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.kab.dran').getByRole('button', { name: /im Lehrplan öffnen/ }).count(), 1); assert.equal(await page.locator('.kab.fertig').getByRole('button', { name: 'nach Tag' }).count(), 1);
+    const m = await ksMasse(page); assert.equal(await page.evaluate(() => [...document.querySelectorAll('.ks, .ks *')].some((e) => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1)), false, `${b}/${modus}: Überblick ohne Querrollen`); // die Reiterleiste darüber ist bei 360 px schon vorher 18 px zu breit (nicht Teil dieses Wunsches, im Bericht genannt)
+    if (b >= 390) assert.equal(m.quer, false, `${b}/${modus}: kein Querrollen`); assert.deepEqual(m.klein, [], `${b}/${modus}: Tippflächen ≥ 44 px`);
+    for (const sel of ['.kdev .eb-titel', '.kdev .eb-zahl', '.kdev .eb-ico', '.kab.dran .eb-titel', '.kab.dran .eb-zahl', '.kab.dran .eb-ico', '.kab.naech .eb-titel', '.kab.naech .eb-zahl', '.kab.naech .eb-ico', '.kab.fertig .eb-titel', '.kab.fertig .eb-zahl', '.kab.fertig .eb-ico', '.kdev .eb-weitere']) {
+      const k = await kontrastVon(page.locator(sel).first()); assert.ok(k.kontrast >= 4.5, `${b}/${modus} ${sel}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
+    await page.close(); }
+  { // Einzahl/Mehrzahl und Leerzustände: kein Flug, nichts fertig, Ziel fehlt, Stand unbekannt
+    const { page } = await ksOeffnen(t, 390, 844, { alleLeer: true, etappenTage: [], lerntage: [], ziel: null });
+    assert.deepEqual((await page.locator('.ks h3.eb-h').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim()), ['↗ Entwicklung 7 Tage', '▶ Gerade dran 0 Flüge ▸', '○ Als nächstes 0 Flüge ▸', '✓ Fertig 0 in 7 Tagen ▸']);
+    assert.match(await ksText(page.locator('.kab.dran')), /Gerade ist kein Flug angefangen\./); assert.match(await ksText(page.locator('.kab.naech')), /Nichts weiter im Fahrplan\./); assert.match(await ksText(page.locator('.kab.fertig')), /Noch kein Flug fertig\./); assert.match(await ksText(page.locator('.kdev')), /Kein Ziel gesetzt/); await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { rkKaputt: true }); assert.match(await ksText(page.locator('.kab.dran')), /Gerade dran[\s\S]*Flüge: Stand gerade nicht abrufbar/); assert.equal(await page.locator('.kab.dran h3.eb-h').count(), 1); await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { lernstand: () => ({ ok: true, kind: { id: 1 } }) }); assert.match(await ksText(page.locator('.kdev')), /Entwicklung[\s\S]*Stand gerade nicht abrufbar/); assert.equal(await page.locator('.kdev .eb-weitere').count(), 0, 'ohne Stand kein Details-Knopf'); await page.close(); }
+});
 test('0.99.6 Kind-Seite: Zustände – leer, mehrere Flüge dran, Flugtest offen, nichts fertig, Kann schon ohne Datum, Ziel fehlt (Ziel setzen öffnet die Ziel-Karte), Server ohne Ziel', async (t) => {
   { // leer: kein Flug im Plan, nichts gelandet
     const { page } = await ksOeffnen(t, 820, 1180, { alleLeer: true, etappenTage: [], lerntage: [], ziel: null });
-    assert.match(await ksText(page.locator('.kab.dran')), /Gerade dran · 0 Gerade ist kein Flug angefangen\./i); assert.match(await ksText(page.locator('.kab.naech')), /Nichts weiter im Fahrplan\./);
+    assert.match(await ksText(page.locator('.kab.dran')), /Gerade dran 0 Flüge ▸ Gerade ist kein Flug angefangen\./i); assert.match(await ksText(page.locator('.kab.naech')), /Nichts weiter im Fahrplan\./);
     assert.match(await ksText(page.locator('.ks-w7')), /^0 Lerntage · 40 Bordkarten/);
     assert.match(await ksText(page.locator('.kab.fertig')), /Noch kein Flug fertig\./);
     assert.match(await ksText(page.locator('.ks-ziel')), /^Kein Ziel gesetzt Ziel setzen · kein Lerntag in 4 Wochen$/);
@@ -11000,10 +11040,10 @@ test('0.99.6 Kind-Seite: Zustände – leer, mehrere Flüge dran, Flugtest offen
     await page.screenshot({ path: `${KS_FOTOS}/04-leer-ziel-fehlt-820.png`, fullPage: true }); await page.close(); }
   { // mehrere Flüge dran, einer mit offenem Flugtest; nichts fertig; „kann schon“ ohne Datum
     const { page } = await ksOeffnen(t, 390, 844, { stand: { 16: { stufe: 'dran', im_plan: true, plan_platz: 2, alle: 'gelandet' }, '29-1': { stufe: 'komplett', gesetzt: 'komplett', alle: 'offen' } }, stempel: { 16: null, '29-1': null } });
-    const dran = page.locator('.kab.dran'); assert.match(await ksText(dran.locator('.kah')), /Gerade dran · 2/i);
+    const dran = page.locator('.kab.dran'); assert.match(await ksText(dran.locator('.kah')), /^▶ Gerade dran 2 Flüge ▸$/);
     assert.match(await ksText(dran.locator('.kz').nth(1)), /alle gelandet · Test\?$/, 'ohne test_offen: Näherung gekennzeichnet');
     await dran.locator('.kah').click(); await dran.locator('.ke').nth(1).waitFor(); assert.match(await ksText(dran.locator('.ke').nth(1)), /Flugtest vermutlich offen$/);
-    const fertig = page.locator('.kab.fertig'); assert.match(await ksText(fertig), /Fertig · 0 in 7 Tagen/i);
+    const fertig = page.locator('.kab.fertig'); assert.match(await ksText(fertig), /Fertig 0 in 7 Tagen ▸/i);
     await fertig.locator('.kah').click(); await fertig.getByRole('button', { name: /Kann schon \(gesetzt\), ohne Datum · 1 Flug/ }).click(); assert.match(await ksText(fertig.locator('.ke')), /·/);
     assert.deepEqual((await ksMasse(page)).klein, []); assert.equal((await ksMasse(page)).quer, false);
     await page.screenshot({ path: `${KS_FOTOS}/05-zwei-dran-flugtest-offen-390.png`, fullPage: true }); await page.close(); }
@@ -11027,7 +11067,7 @@ test('1391-1: Flugereignisse unabhängig vom Abschnitt – zwei Flugtests im Zei
   const { page } = await ksOeffnen(t, 820, 1180, { stand: { 16: { stempel: true, stufe: 'dran', im_plan: true, plan_platz: 2, staedte: { 1: 'wieder_offen' }, alle: 'gelandet' }, '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' }, 18: { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } },
     stempel: { 16: 2, '29-1': 4, 18: 9 } });
   assert.match(await ksText(page.locator('.ks-w7')), /· 2 Flüge$/, 'beide Flugtests der 7 Tage, auch der wieder dran stehende Flug');
-  assert.match(await ksText(page.locator('.kab.dran .kah')), /Gerade dran · 2/i);
+  assert.match(await ksText(page.locator('.kab.dran .kah')), /^▶ Gerade dran 2 Flüge ▸$/);
   await page.locator('.kdev').getByRole('button', { name: 'Details' }).click(); assert.match(await ksText(page.locator('.kdev .ex')), /· 1 Flug/);
   const fertig = page.locator('.kab.fertig'); await fertig.getByRole('button', { name: 'nach Tag' }).click(); await fertig.locator('.kah').click();
   const vor2 = fertig.locator('.kd', { hasText: ksKurz(2) }); assert.match(await ksText(vor2), /1 ★/, 'Tagesansicht: Flugtest des wieder dran stehenden Flugs');

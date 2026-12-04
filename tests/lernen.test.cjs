@@ -11600,7 +11600,8 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
   f.aussen = (k, w) => { const alt0 = st.wert[k]; st.wert[k] = w; st.rev[k]++; st.verlauf.unshift({ am: am(), wer: 'aussen:postgres', anfrage_id: null, gruppe_nr: null, schluessel: k, art: 'aussen', alt: alt0, alt_vorhanden: true, neu: w, neu_vorhanden: true, revision_vorher: st.rev[k] - 1, revision: st.rev[k], wirkt_ab: 'sofort', bestaetigt: false }); };
   return f;
 }
-const eiOeffnen = async (t, b, h, opt = {}) => { const srv = eiServer(opt); const { page } = await setup(t, { anpassen: srv, rolle: opt.rolle }); if (opt.verzoegere) await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_setzen') await new Promise((f) => setTimeout(f, opt.verzoegere)); await route.fallback(); });
+// lesenSpaet: Antwort mit dem Stand zum Anfragezeitpunkt, aber später geliefert
+const eiOeffnen = async (t, b, h, opt = {}) => { const srv = eiServer(opt); const { page } = await setup(t, { anpassen: srv, rolle: opt.rolle, verzoegerungJe: (a) => (a === 'schule_einstellungen_lesen' ? srv.st.lesenSpaet || 0 : 0) }); if (opt.verzoegere) await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_setzen') await new Promise((f) => setTimeout(f, opt.verzoegere)); await route.fallback(); });
   if (opt.verliere !== undefined || true) await page.route('**/functions/v1/lernen-api/**', async (route) => { const b0 = JSON.parse(route.request().postData() || '{}'); if (b0.aktion === 'schule_einstellungen_lesen' && srv.st.lesenMs) await new Promise((f) => setTimeout(f, srv.st.lesenMs));
     if (b0.aktion === 'schule_einstellungen_setzen' && srv.st.verliere > 0) { srv.st.verliere--; srv.st.calls.push({ aktion: b0.aktion, ...structuredClone(b0.daten) }); try { srv.setzen(b0.daten); } catch { /* Antwort geht verloren */ } await route.abort('failed'); return; } await route.fallback(); });
   await page.addInitScript(() => { globalThis.lernEinstBesetztMs = 40; });
@@ -11645,7 +11646,7 @@ test('0.99.8 Einstellungen: Wert ändern → Speichern → gespeichert mit neuer
   await page.locator('#ei-r-sterne_uebung_mit_hilfe').getByRole('button', { name: 'Speichern' }).click(); await page.locator('#ei-r-sterne_uebung_mit_hilfe .ei-hinweis').waitFor();
   assert.match(await page.locator('.ei-hinweis').innerText(), /^Hinweis: Mit Hilfe sollte nicht mehr bringen/); assert.equal(await page.locator('#ei-r-sterne_uebung_mit_hilfe .ei-fehler').count(), 0); assert.equal(srv.st.wert.sterne_uebung_mit_hilfe, 20);
   // Cockpit liest nach dem Speichern frisch (Anfragespeicher verworfen)
-  assert.equal(await page.evaluate(() => lernSpeicher.size), 0);
+  await page.waitForFunction(() => lernSpeicher.size === 0, null, { timeout: 3000 }); // das Nachlesen der Seite selbst ist ein flüchtiger Eintrag
 });
 test('0.99.8 Einstellungen: Block – gemeinsam in EINEM Aufruf mit einem Speichern; Abhängigkeit als Text; Rückfrage bei Risiko hoch, dann bestaetigt: true', async (t) => {
   const { page, srv } = await eiOeffnen(t, 820, 1180, { blockSchreibbar: true, hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Wiederholung');
@@ -11862,22 +11863,54 @@ const EI_ZUSTAND = {
   'prüft Stand': { opt: { verliere: 1 }, hin: async (p, r, srv) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor(); srv.st.lesenMs = 1500; await r.getByRole('button', { name: 'Stand prüfen' }).click(); await r.getByRole('button', { name: 'Prüft den Stand …' }).waitFor(); }, extraLesen: 1 },
   'Entwurf-Angebot': { opt: {}, hin: async (p) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await p.goto(origin + '/#/lernen'); await p.locator('#main').waitFor(); await p.goBack(); await p.locator('.ei-entwurf').waitFor(); } },
 };
-test('0.99.8 Einstellungen (1425-3): für JEDEN Zustand der Einheit wird JEDER bedienbare Knopf doppelt ausgelöst – höchstens ein Aufruf, keine falsche Erfolgsmeldung, Anzeige == bestätigter oder als ungespeichert markierter Wert', async (t) => {
+test('0.99.8 Einstellungen (1425-3): für JEDEN Zustand der Einheit wird JEDER bedienbare Knopf doppelt ausgelöst – einmal direkt, einmal nach Tastatureingabe VOR dem Knopf – höchstens ein Aufruf, keine falsche Erfolgsmeldung, Anzeige == bestätigter oder als ungespeichert markierter Wert', async (t) => {
   const sel = '#ei-r-cockpit_fehler button:not(:disabled), .ei-entwurf button:not(:disabled)'; const berichte = [];
-  for (const [name, z] of Object.entries(EI_ZUSTAND)) {
-    const oeffnen = async () => { const o = await eiOeffnen(t, 390, 844, z.opt); await o.page.locator('#ei-r-cockpit_fehler').waitFor(); await z.hin(o.page, o.page.locator('#ei-r-cockpit_fehler'), o.srv); return o; };
+  for (const modus of ['Knopf', 'tippen dann Knopf']) for (const [name, z] of Object.entries(EI_ZUSTAND)) {
+    const oeffnen = async () => { const o = await eiOeffnen(t, 390, 844, z.opt); await o.page.locator('#ei-r-cockpit_fehler').waitFor(); await z.hin(o.page, o.page.locator('#ei-r-cockpit_fehler'), o.srv); if (modus !== 'Knopf') { const f = eiWert(o.page, EI_FEHLER_T); if (await f.isEnabled()) await f.fill('5'); } return o; };
     const o0 = await oeffnen(); const labels = await o0.page.evaluate((q) => [...new Set([...document.querySelectorAll(q)].map((b) => b.getAttribute('aria-label') || b.textContent.trim()))], sel); await o0.page.close();
-    assert.ok(labels.length > 0 || ['speichert', 'prüft Stand'].includes(name), `${name}: Knöpfe gefunden`);
+    assert.ok(labels.length > 0 || ['speichert', 'prüft Stand'].includes(name), `${modus} / ${name}: Knöpfe gefunden`);
     for (const label of labels) {
       const { page, srv } = await oeffnen(); const s0 = eiCalls(srv).length, l0 = eiCalls(srv, 'schule_einstellungen_lesen').length;
-      const geklickt = await page.evaluate(([q, l]) => { const b = [...document.querySelectorAll(q)].find((x) => (x.getAttribute('aria-label') || x.textContent.trim()) === l); if (!b) return false; b.click(); b.click(); return true; }, [sel, label]); assert.equal(geklickt, true, `${name} / ${label}`);
+      const geklickt = await page.evaluate(([q, l]) => { const b = [...document.querySelectorAll(q)].find((x) => (x.getAttribute('aria-label') || x.textContent.trim()) === l); if (!b) return false; b.click(); b.click(); return true; }, [sel, label]); assert.equal(geklickt, true, `${modus} / ${name} / ${label}`);
       await page.waitForTimeout(2300);
-      const gesendet = eiCalls(srv).length - s0, erlaubt = (EI_KNOPF_SENDET.test(label) ? 1 : 0) + (z.extraSetzen || 0); assert.ok(gesendet <= erlaubt, `${name} / ${label}: ${gesendet} Schreibaufrufe, erlaubt ${erlaubt}`);
-      if (/Stand prüfen/.test(label)) assert.ok(eiCalls(srv, 'schule_einstellungen_lesen').length - l0 <= 1 + (z.extraLesen || 0), `${name} / ${label}: höchstens ein Lesen`);
+      const gesendet = eiCalls(srv).length - s0, erlaubt = (EI_KNOPF_SENDET.test(label) ? 1 : 0) + (z.extraSetzen || 0); assert.ok(gesendet <= erlaubt, `${modus} / ${name} / ${label}: ${gesendet} Schreibaufrufe, erlaubt ${erlaubt}`);
+      if (/Stand prüfen/.test(label)) assert.ok(eiCalls(srv, 'schule_einstellungen_lesen').length - l0 <= 1 + (z.extraLesen || 0), `${modus} / ${name} / ${label}: höchstens ein Lesen`);
       const reg = page.locator('#ei-r-cockpit_fehler'); const w = Number(await eiWert(page, EI_FEHLER_T).inputValue()), sw = srv.st.wert.cockpit_fehler; const ok = await reg.locator('.ei-ok').count();
-      if (ok) assert.equal(w, sw, `${name} / ${label}: „Gespeichert“ nur mit gleichem Serverwert (${w} / ${sw})`);
-      else if (w !== sw) { const marker = await reg.evaluate((e) => e.classList.contains('dirty') || e.classList.contains('ungewiss') || e.classList.contains('abgelehnt') || !!e.querySelector('.ei-akt button, .ei-veraltet')); assert.equal(marker, true, `${name} / ${label}: Anzeige ${w} ≠ Server ${sw}, aber nicht als ungespeichert markiert`); }
-      berichte.push(`${name}/${label}:${gesendet}`); await page.close(); }
+      if (ok) assert.equal(w, sw, `${modus} / ${name} / ${label}: „Gespeichert“ nur mit gleichem Serverwert (${w} / ${sw})`);
+      else if (w !== sw) { const marker = await reg.evaluate((e) => e.classList.contains('dirty') || e.classList.contains('ungewiss') || e.classList.contains('abgelehnt') || !!e.querySelector('.ei-akt button, .ei-veraltet')); assert.equal(marker, true, `${modus} / ${name} / ${label}: Anzeige ${w} ≠ Server ${sw}, aber nicht als ungespeichert markiert`); }
+      berichte.push(`${modus}/${name}/${label}:${gesendet}`); await page.close(); }
   }
   console.log('# 1425-3 Matrix:', berichte.length, 'Zustand/Knopf-Paare doppelt ausgelöst');
+});
+
+// ---------- 0.99.8 Einstellungen: Nachbesserung nach Gegenprüfung 1429 (eine Quelle je Wert, Sitzungsspeicher für Aufträge, Konflikt-Abschluss) ----------
+test('0.99.8 Einstellungen (1429-1): Plus/Minus rechnen nach Tastatureingabe aus dem aktuellen Feldinhalt; geöffnete Info (Standardhinweis, Zurücksetzen), Gruppenmarke und Knöpfe folgen derselben Eingabe', async (t) => {
+  { const { page, srv } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler');
+    await w.fill('6'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); assert.equal(await w.inputValue(), '7', 'Plus nach Eintippen von 6'); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv).at(-1).aenderungen[0].wert, 7); assert.equal(srv.st.wert.cockpit_fehler, 7); }
+  { const { page } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); await w.fill('6'); await page.getByRole('button', { name: `${EI_FEHLER_T}: weniger` }).click(); assert.equal(await w.inputValue(), '5', 'Minus nach Eintippen von 6');
+    await w.fill('10'); assert.equal(await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).isDisabled(), true, 'Plus bei Höchstwert gesperrt'); await w.fill('9'); assert.equal(await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).isEnabled(), true, 'Plus wieder frei');
+    await w.fill('1'); assert.equal(await page.getByRole('button', { name: `${EI_FEHLER_T}: weniger` }).isDisabled(), true); await w.fill('2'); assert.equal(await page.getByRole('button', { name: `${EI_FEHLER_T}: weniger` }).isEnabled(), true); }
+  { const { page } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler'); await r.locator('.ei-infoknopf').click(); assert.match(await r.locator('.ei-info').innerText(), /steht auf Standard/);
+    await w.fill('5'); assert.match(await r.locator('.ei-info').innerText(), /Zurücksetzen/); assert.doesNotMatch(await r.locator('.ei-info').innerText(), /steht auf Standard/); assert.match(await page.locator('#ei-g-besprechen .ei-marken').innerText(), /1 nicht gespeichert/, 'Gruppenmarke ohne weitere Aktion');
+    await w.fill('2'); assert.match(await r.locator('.ei-info').innerText(), /steht auf Standard/); assert.doesNotMatch(await r.locator('.ei-info').innerText(), /Zurücksetzen/); assert.doesNotMatch(await page.locator('#ei-g-besprechen .ei-marken').innerText(), /nicht gespeichert/);
+    await w.fill('5'); await r.getByRole('button', { name: `${EI_FEHLER_T} auf Standard zurücksetzen` }).click(); assert.equal(await w.inputValue(), '2'); }
+});
+test('0.99.8 Einstellungen (1429-2): Seitenwechsel während einer Speicherung – die neu geöffnete Seite übernimmt den Auftrag („speichert“ mit dem gesendeten Wert), der Abschluss gilt dort; auch wenn die Leseantwort älter ist als der Abschluss', async (t) => {
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { verzoegere: 1500 }); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Speichert …' }).waitFor();
+    await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.goBack(); await page.locator('.ei .ei-gruppe').first().waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Speichert …' }).count(), 1, 'neue Seite zeigt den laufenden Auftrag'); assert.equal(await w.inputValue(), '3'); assert.equal(await w.isDisabled(), true); assert.equal(await page.locator('.ei-entwurf').count(), 0);
+    await r.locator('.ei-ok').waitFor(); assert.equal(await w.inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 3); assert.equal(eiCalls(srv).length, 1); await page.waitForTimeout(500); assert.match(await page.locator('.ei-verlauf').innerText(), /2 Fehler → 3 Fehler/, 'Verlauf nachgelesen'); }
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { verzoegere: 1200 }); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Speichert …' }).waitFor();
+    srv.st.lesenSpaet = 1800; await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.goBack(); await page.locator('.ei .ei-gruppe').first().waitFor(); // Lesestand 2, geliefert NACH dem Abschluss von 3
+    assert.equal(await w.inputValue(), '3', 'kein veralteter Stand 2'); assert.equal(srv.st.wert.cockpit_fehler, 3); assert.equal(await w.isDisabled(), false); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); assert.equal(await w.inputValue(), '4'); srv.st.lesenSpaet = 0;
+    await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv).at(-1).aenderungen[0].revision, 1, 'neue Revision aus dem Abschluss'); assert.equal(srv.st.wert.cockpit_fehler, 4); }
+});
+test('0.99.8 Einstellungen (1429-3): Konflikt – eigene Eingabe == Serverwert schließt die Übernahme sichtbar ab; ungültige Eingabe erhält Konflikt samt „Aktuellen Wert übernehmen“', async (t) => {
+  const konflikt = async () => { const o = await eiOeffnen(t, 390, 844); o.srv.aussen('cockpit_fehler', 7); const r = o.page.locator('#ei-r-cockpit_fehler'); await o.page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-veraltet').waitFor(); return { ...o, r, w: eiWert(o.page, EI_FEHLER_T) }; };
+  { const { page, srv, r, w } = await konflikt(); await w.fill('7'); await r.getByRole('button', { name: 'Meinen Wert trotzdem setzen' }).click(); assert.equal(eiCalls(srv).length, 1, 'kein zweiter Schreibaufruf');
+    assert.equal(await r.locator('.ei-veraltet').count(), 0, 'Konflikt weg'); assert.equal(await r.getByRole('button', { name: 'Meinen Wert trotzdem setzen' }).count() + await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).count(), 0, 'beide Konfliktknöpfe weg'); assert.equal(await w.inputValue(), '7'); assert.equal(await r.getByRole('button', { name: 'Speichern' }).count(), 0, 'ruhig');
+    assert.match(await r.locator('.ei-akt').innerText(), /entspricht schon dem gespeicherten Stand/); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv).at(-1).aenderungen[0].revision, 1, 'neue Revision'); assert.equal(srv.st.wert.cockpit_fehler, 8); }
+  { const { page, srv, r, w } = await konflikt(); await w.fill('99'); await r.getByRole('button', { name: 'Meinen Wert trotzdem setzen' }).click(); assert.equal(eiCalls(srv).length, 1);
+    assert.equal(await r.locator('.ei-veraltet').count(), 1, 'Konflikt bleibt'); assert.match(await r.locator('.ei-meta').innerText(), /Erlaubt ist 1 bis 10/); assert.equal(await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).count(), 1);
+    await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).click(); assert.equal(await w.inputValue(), '7'); assert.equal(await r.locator('.ei-veraltet').count(), 0); assert.equal(eiCalls(srv).length, 1); }
 });

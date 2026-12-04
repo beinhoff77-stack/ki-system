@@ -6813,6 +6813,10 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .ei-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
 .ei-fest { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-muted); font-weight: 700; }
 .ei-sperr { margin: 0; font-size: .8125rem; color: var(--text-muted); font-weight: 600; }
+.ei-fehlt { margin: 0; font-size: .8125rem; color: var(--text-muted); font-weight: 600; }
+.ei-entwurf { display: grid; gap: 8px; padding: 10px 12px; margin: 0 0 12px; border-radius: 12px; background: var(--info-bg); color: var(--info); border: 1px solid var(--border); }
+.ei-entwurf p { margin: 0; }
+.ei-angebot:empty { display: none; }
 .ei-reg.gesp h3 { color: var(--text-muted); }
 .ei-info { display: grid; gap: 4px; font-size: .875rem; color: var(--text-muted); }
 .ei-info p, .ei-meta p, .ei-akt p { margin: 0; }

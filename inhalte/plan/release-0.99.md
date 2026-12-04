@@ -264,11 +264,11 @@ Zweig helfer-app-0998c ab `lernen-app` 5a5a3e3b, mit „F: Stempel fest über de
   - Der Entwurf (`lernEiEntwurf`) gehört zur Sitzung und wird beim Zugangswechsel/Abmelden geleert (`lernSitzungPruefen`).
   - Spätere schreibbare Blöcke: Ein Mitglied ohne gespeicherten Wert (fehlende Zeile) bleibt auch unverändert „leer“; die Seite verlangt dann, es zusammen mit den anderen festzulegen (heute: muss festgelegt werden, Meldung am Wert). Ein Block wird nie mit einem fehlenden Mitglied gespeichert.
   - Tests (neu, 3): „1425-1“ (Entwurf-Angebot, Antwort zurückgehalten), „1425-2“ (zweimal „Stand prüfen“, überlappender Neuversand; zwei Fälle), „1425-3“ (jeder Zustand × jeder bedienbare Knopf, doppelt ausgelöst: höchstens ein Aufruf, „Gespeichert“ nur bei gleichem Serverwert, sonst Markierung als ungespeichert; 34 Paare). Alle drei schlagen auf 5a5a3e3b fehl (geprüft) und bestehen auf dem Endstand.
-- Läufe auf dem Endstand: lernen 470 Tests, 466 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21 (`RELEASE_CACHE_VORHER=v201`, Stand nach Merge von 0997d).
+- Läufe auf dem Endstand (alle fünf, RELEASE_CACHE_VORHER=v201, Ausgabe /tmp/lauf-0998c.log): lernen 479 Tests, 475 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21.
 
 | Datei | md5 |
 |---|---|
-| lernen.js | e76dd847c5ad1517071f82e10db6810c |
+| lernen.js | 52c0460b1385114207c02647b9004fde |
 | style.css | 26005943178279dbf2fd1b6a508fc5d2 |
 | sw.js | 6d991f689f77b052be8cb36277ea1a7f |
 | index.html | 547cd9af0ff5fa09a418c9bef7fc3ede |

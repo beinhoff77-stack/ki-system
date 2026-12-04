@@ -3976,6 +3976,21 @@ details.lr-woerter > summary::-webkit-details-marker { display: none; }
 .lern-info-schritt a, .lern-info-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .lern-info-frage summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .lern-info-frage ul { margin: 6px 0 4px; padding-left: 1.2em; display: grid; gap: 6px; }
+.lern-info-frage summary h3 { margin: 0; font-size: 1.05rem; }
+.lern-info-frage .lern-info-inhalt-text > :first-child { margin-top: 4px; }
+.lern-info-frage p { margin: 0 0 10px; line-height: 1.5; max-width: 62ch; }
+.lern-info-liste { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 8px; line-height: 1.5; max-width: 62ch; }
+.lern-info-h4 { margin: 18px 0 6px; font-size: 1rem; color: var(--accent); }
+.lern-info-kasten { margin: 14px 0; padding: 12px 14px; border-radius: 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.lern-info-kasten h4 { margin: 0 0 6px; font-size: 1rem; }
+.lern-info-kasten > :last-child { margin-bottom: 0; }
+.lern-info-tipp { background: transparent; border: 1px dashed var(--accent); border-left-width: 4px; }
+.lern-info-zitat { font-style: italic; }
+.lern-info-inhalt ol { margin: 4px 0 0; padding-left: 1.4em; display: grid; gap: 2px; }
+.lern-info-inhalt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.lern-info-kinder { margin-top: 8px; }
+.bs-info, .wc-info { margin: 0 0 8px; }
+.bs-info a, .wc-info a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* N1: Was in einem Schritt neu ins Bild kommt – Akzentfarbe, kräftig */
 .lr-abflug-tag { --lr-neu: #B45309; }

@@ -914,16 +914,15 @@ test('Info-Seite „So funktioniert’s“: ein Tipp von der Startseite und vom 
   await link.click();
   await page.waitForURL(/#\/info$/);
   await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
-  assert.deepEqual(await page.locator('.lern-info-schritt h3').allInnerTexts(), ['Lehrplan und Fahrplan', 'Lernstand lesen', 'Inhalte ansehen', 'Ändern lassen']);
-  assert.equal(await page.locator('details.lern-info-frage').count(), 7);
-  await page.getByText('Wie wird gelernt?').click();
-  await page.getByText('6 eigene Lösungen (richtig im ersten Versuch ohne Tipp', { exact: false }).waitFor();
+  assert.equal(await page.locator('details.lern-info-frage').count(), 10); // neuer Text (4.12.): zehn Abschnitte, „Erste Schritte“ und „Besprechen“ offen
+  assert.deepEqual(await page.locator('details.lern-info-frage[open] > summary').allInnerTexts(), ['Erste Schritte', 'Besprechen']);
+  await page.locator('#info-lernen > summary').click();
+  await page.getByText('6 eigene Lösungen (richtig im ersten Versuch, ohne Tipp', { exact: false }).waitFor();
   await page.getByText('nach 1, 3, 7, 14 und 30 Lerntagen', { exact: false }).waitFor();
-  await page.getByText('mindestens 6 und höchstens 12', { exact: false }).waitFor();
-  await page.getByText('Zuerst kommt die Erklärung', { exact: false }).waitFor();
-  await page.getByText('zuerst einen zweiten Versuch', { exact: false }).waitFor();
+  await page.getByText('Zuerst die Erklärung, dann die Bordkarten', { exact: false }).waitFor();
+  await page.getByText('einen zweiten Versuch ohne Lösung', { exact: false }).waitFor();
   const text = await page.locator('#main').innerText();
-  assert.doesNotMatch(text, /Lernkarte|Aufgabe|Themenplan/, 'nur Reisewörter'); // Entscheidung 21.11.: „Thema/Themen“ auf Eltern-/Lehrerseiten erlaubt
+  assert.doesNotMatch(text, /Lernkarte|Themenplan/, 'nur Reisewörter'); // Entscheidung 21.11.: „Thema/Themen“ auf Eltern-/Lehrerseiten erlaubt; „Aufgabe“ nennt der abgenommene Text vom 4.12. (Besprechungsseite heißt so)
   fs.mkdirSync(path.join(root, 'test-results'), { recursive: true });
   await page.screenshot({ path: path.join(root, 'test-results/info-820.png'), fullPage: true });
   // aus dem Flugplan mit einem Tipp
@@ -932,6 +931,65 @@ test('Info-Seite „So funktioniert’s“: ein Tipp von der Startseite und vom 
   await kopfMehr(page); await page.locator('.lern-kind-kopf a[href="#/info"]:visible').first().click();
   await page.waitForURL(/#\/info$/);
   // Kinder kommen nicht auf die Info-Seite.
+});
+
+// ---------- Info-Seite, neuer Text vom 4.12. (info-seite.md): Abschnitte, Sprungziele, Besprechen, Verweise aus Cockpit und Besprechungsseite ----------
+const INFO_NAMEN = ['erste-schritte', 'kindseite', 'wackelt', 'besprechen', 'ziel', 'lernen', 'stufen', 'sterne', 'verwalten', 'begriffe'];
+test('Info-Seite neu: zehn Abschnitte, Inhalt mit zehn Sprüngen, jedes Sprungziel #/info/<name> öffnet genau seinen Abschnitt (auch #/info/stufen)', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+  assert.deepEqual(await page.locator('details.lern-info-frage').evaluateAll((ds) => ds.map((d) => d.id)), INFO_NAMEN.map((n) => 'info-' + n));
+  assert.equal(await page.locator('#info-inhalt a').count(), 10, 'Inhalt: zehn Sprünge');
+  for (const n of INFO_NAMEN) {
+    await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+    await page.evaluate((h) => { location.hash = h; }, '#/info/' + n); await page.waitForTimeout(150);
+    assert.equal(await page.locator(`#info-${n}`).evaluate((d) => d.open), true, `#/info/${n} öffnet seinen Abschnitt`);
+    const r = await page.locator(`#info-${n}`).boundingBox(); assert.ok(r.y < 300, `#/info/${n} ist ins Bild gescrollt: y=${r.y}`);
+  }
+  // Tipp auf einen Sprung im Inhalt
+  await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+  await page.locator('#info-inhalt a', { hasText: 'Stufen' }).click(); assert.equal(await page.locator('#info-stufen').evaluate((d) => d.open), true);
+  assert.equal(await page.locator('#info-inhalt').getByText('hierher führt das ⓘ bei „Stufe“ im Lehrplan').count(), 1);
+  // Verweis im Text (Besprechen → oben)
+  await page.locator('#info-besprechen a', { hasText: 'oben' }).click(); assert.equal(await page.locator('#info-wackelt').evaluate((d) => d.open), true);
+});
+test('Info-Seite neu: Ⓘ „Stufe“ im Lehrplan führt weiter auf #/info/stufen', async () => {
+  const q = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); assert.ok(q.includes("href: '#/info/stufen'"));
+});
+test('Info-Seite neu: Abschnitt „Besprechen“ – fünf Schritte, Kästen Nachprüfung und Planungs-Tipp, Knopf „Aus der Besprechung nehmen“, keine Einstellungsseite', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/info/besprechen'); await page.locator('#info-besprechen[open]').waitFor();
+  const b = page.locator('#info-besprechen');
+  assert.deepEqual(await b.locator('.lern-info-inhalt-text > h4').allInnerTexts(), ['1. Wo anfangen', '2. Etappen auswählen', '3. Die Besprechungsseite', '4. Abschließen', '5. Nicht alles geschafft']);
+  assert.deepEqual(await b.locator('aside.lern-info-kasten h4').allInnerTexts(), ['Die Nachprüfung', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)']);
+  const bt = (await b.innerText()).replace(/\s+/g, ' ');
+  assert.ok(bt.includes('In der Besprechung gibt es bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“.'));
+  assert.doesNotMatch(bt, /kann die App in dieser Fassung nicht|nur über Umwege/);
+  assert.ok(bt.includes('Es gibt immer nur eine offene Besprechung pro Kind.') && bt.includes('Gezählt werden bis zu 3 Antworten (Standard)'));
+  // keine Einstellungsseite: das Wort „Einstellungen“ kommt auf der ganzen Seite nicht vor (die Kind-Funktion „Einstellen (⚙)“ gibt es)
+  await page.evaluate(() => document.querySelectorAll('details.lern-info-frage').forEach((d) => { d.open = true; }));
+  const alles = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
+  assert.doesNotMatch(alles, /Einstellungen/);
+  assert.ok(alles.includes('Einstellen (⚙) pro Kind'));
+  assert.ok(!(await page.locator('#main a[href*="einst"]').count()), 'kein Verweis auf eine Einstellungsseite');
+});
+test('Info-Seite neu: „So geht Besprechen“ im Cockpit (Was wackelt) und im Kopf der Besprechungsseite führt zu #/info/besprechen', async (t) => {
+  const { page } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true });
+  const cl = page.locator('.wc-seite .wc-info a'); assert.equal(await cl.count(), 1); assert.equal(await cl.getAttribute('href'), '#/info/besprechen'); assert.equal(await cl.innerText(), 'So geht Besprechen ›');
+  await ckWaehle(page, 'Stellenwert'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
+  const bl = page.locator('.bs-seite .bs-info a'); assert.equal(await bl.count(), 1, 'genau eine Stelle auf der Besprechungsseite'); assert.equal(await bl.getAttribute('href'), '#/info/besprechen');
+  await bl.click(); await page.waitForURL(/#\/info\/besprechen$/); await page.locator('#info-besprechen[open]').waitFor();
+  assert.equal(await page.locator('details.lern-info-frage[open]').evaluateAll((ds) => ds.map((d) => d.id)).then((l) => l.includes('info-besprechen')), true);
+});
+test('Info-Seite neu: Handy 390×844 – Fotos zugeklappt und mit offenem Besprechen, keine Querscrollleiste', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 });
+  const dir = process.env.INFO_FOTOS; if (dir) fs.mkdirSync(dir, { recursive: true });
+  await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+  await page.evaluate(() => document.querySelectorAll('details.lern-info-frage').forEach((d) => { d.open = false; }));
+  if (dir) await page.screenshot({ path: path.join(dir, 'info-zugeklappt.png'), fullPage: true });
+  await page.goto(origin + '/#/info/besprechen'); await page.locator('#info-besprechen[open]').waitFor(); await page.waitForTimeout(200);
+  if (dir) { await page.screenshot({ path: path.join(dir, 'info-besprechen-oben.png') }); await page.locator('#info-besprechen').screenshot({ path: path.join(dir, 'info-besprechen.png') }); }
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'keine Querscrollleiste');
 });
 
 test('Reisewörter auf allen Eltern-/Lehrerseiten', async (t) => {
@@ -954,8 +1012,9 @@ test('Reisewörter auf allen Eltern-/Lehrerseiten', async (t) => {
       c.querySelectorAll('select option').forEach((o) => { o.textContent = o.textContent; });
       return c.innerText.replaceAll('Mehr Aufgaben zum Runden.', '').replaceAll('6 neue Aufgaben ergänzt.', '').replaceAll('= ein Mathe-Thema', '').replace(/Themen im Plan oder schon gekonnt/g, '') + ' ' + // die gewollte Erklärung auf der Info-Seite
  [...c.querySelectorAll('[placeholder],[aria-label]')].map((x) => (x.getAttribute('placeholder') || '') + ' ' + (x.getAttribute('aria-label') || '')).join(' '); });
-    const treffer = text.match(new RegExp(verboten.source, 'g'));
-    assert.equal(treffer, null, `${pfad}: ${treffer && text.slice(Math.max(0, text.search(verboten) - 60), text.search(verboten) + 60)}`);
+    const streng = pfad === 'info' ? /Lernkarte|Themenplan|Lernziel|\bGebiet/ : verboten; // Info-Seite: „Aufgabe“ nur so, wie die Besprechungsseite die Wörter selbst trägt (Neue Aufgabe zum Ausprobieren, Fehler-Aufgaben)
+    const treffer = text.match(new RegExp(streng.source, 'g'));
+    assert.equal(treffer, null, `${pfad}: ${treffer && text.slice(Math.max(0, text.search(streng) - 60), text.search(streng) + 60)}`);
   }
 });
 // TEMPO/g: Der Test oben öffnet „wackelt/1“ ohne nachgestellten WW-S3-Server – dort steht nur die Rückfall-Ansicht. Die Seite „Was wackelt“ (WW-S3,
@@ -1567,8 +1626,8 @@ test('W176 T1: Stufe fällt erst nach 2 Fehlern in Folge (stufe_senkung), keine 
   assert.deepEqual(r, [3, 2, 1, 3]);
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
   assert.doesNotMatch(quelle, /kostet 2 Punkte|−2 Punkte|Punkte verlier/);
-  await page.goto(origin + '/#/info'); await page.getByText('Wie wird gelernt?').click();
-  assert.doesNotMatch(await page.locator('#main').innerText(), /−2|Minuspunkt(?!e:)/);
+  await page.goto(origin + '/#/info'); await page.locator('#info-lernen > summary').click();
+  assert.doesNotMatch(await page.locator('#main').innerText(), /−2|(?<!keine )Minuspunkt/);
 });
 
 test('W176 T1: gelandet und sicher – Kind sieht „Gelandet“/„Sicher“, Eltern sehen eigene Lösungen und „sicher“', async (t) => {
@@ -1637,7 +1696,7 @@ test('LA-2: „Lernen starten“ bleibt für Eltern (Zeile und Seite des Kindes)
   await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
   await page.goto(origin + '/#/kind/1-ueberblick'); await kopfMehr(page); await page.locator('.lern-kind-kopf').getByRole('link', { name: 'Lernen starten: Kind A' }).waitFor();
   await page.goto(origin + '/#/info');
-  await page.getByText('Im Eltern-Zugang hat jede Zeile und die Seite des Kindes den Knopf „Lernen starten“', { exact: false }).waitFor();
+  await page.getByText('„Lernen starten“ öffnet die Reisekarte deines Kindes. Mit einem Lehrer-Zugang steht dort „Lernreise ansehen“.', { exact: false }).waitFor();
 });
 
 test('LA-2: Lehrer – kein „Lernen starten“, auf der Seite des Kindes klein „Lernreise ansehen“', async (t) => {
@@ -1816,10 +1875,10 @@ test('H7: Texte ohne „Serie“/„Punkte“ – Tipp „zählt nicht als eigen
   assert.doesNotMatch(quelle, /zählt nicht für die Serie|deine Punkte bleiben|Punkte gesammelt|von \$\{[^}]+\} Punkten/);
   assert.match(quelle, /zählt nicht als eigene Lösung; unterbricht deine Folge nicht/);
   const { page } = await setup(t, { gestaltung: 'nacht' });
-  await page.goto(origin + '/#/info'); await page.getByText('Wie wird gelernt?').click();
+  await page.goto(origin + '/#/info'); await page.locator('#info-lernen > summary').click();
   const info = await page.locator('#main').innerText();
   assert.doesNotMatch(info, /\bSerie\b/);
-  assert.match(info, /Wieder offen:/); assert.match(info, /Flug-Nachtest bestanden/);
+  assert.match(info, /Zwei Fehler hintereinander: Die Etappe ist wieder offen/);
 });
 
 test('H13: Dosierung der Mischkarten – Klasse 5 jede 6., Klasse 8 jede 4., nie mit nur 2 gelandeten, nie bei gewählter Stufe, alle 8 verbraucht, nach Neustart wieder von vorn', async (t) => {
@@ -2190,8 +2249,8 @@ test('IB: MYP-Jahr = Klasse − 5 überall gleich; Beschriftung „MYP-Jahr n“
   const kb = page.locator('.lw-kz-zelle .lw-kb'); assert.match(await kb.first().innerText(), /^MYP-Jahr\s+\d$/);
   assert.equal(await kb.first().getAttribute('title'), 'MYP-Jahr 1–5 entspricht etwa Klasse 6–10');
   assert.match(await page.getByLabel('Bereit für Klasse …?').innerText(), /MYP-Jahr 1[\s\S]*MYP-Jahr 5/);
-  await page.goto(origin + '/#/info'); await page.getByText('Worauf baut die App auf?').click();
-  assert.match(await page.locator('#main').innerText(), /MYP-Jahr 1–5; entspricht etwa Klasse 6–10/);
+  await page.goto(origin + '/#/info'); await page.locator('#info-kindseite > summary').click();
+  assert.match(await page.locator('#main').innerText(), /IB MYP \(MYP-Jahr = Klasse minus 5\)/);
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
   assert.doesNotMatch(quelle, /klasse - 4|Klasse − 4|'MYP ' \+/);
 });
@@ -2808,13 +2867,9 @@ test('LB Teil 7: Info-Seite – neue Texte, alte doppelte Einträge entfernt, Ei
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details.lern-info-frage').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  for (const s of ['Reiter „Lehrplan“ auf der Seite des Kindes – das ist dein Arbeitsplatz', 'Viele auf einmal: „Auswählen“.',
-    '„Auswählen“: Karten antippen setzt Häkchen; oben dann die Knöpfe für alle ausgewählten auf einmal (ein Schritt, ein „Rückgängig“)',
-    'Für so gesetzte Flüge gibt es keinen Flug-Test und keine Nachtests.', 'die Wiederholungen beginnen dann wieder nach 1 Lerntag.',
-    'Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert.', '„Erst üben: (Name der Etappe)“ oder „Gleich verbessern“',
-    'Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“)',
-    'Der Filter „Inhalt“ zeigt, was fertig ist (●), was in Prüfung ist (◐) und was noch fehlt (○).', 'Gymnasium und Realschule nach LehrplanPLUS Bayern, IB nach dem MYP-Rahmenplan',
-    'Abschluss einer Etappe:', '⚡ Direkt, ✓ Sauber oder ⚡ Ausdauer', 'Landungen vor dieser Version haben kein Abzeichen.'])
+  for (const s of ['„Auswählen“ setzt Häkchen, dann gilt ein Knopf für alle gewählten Themen.', 'Die Reihenfolge im Fahrplan änderst du durch Ziehen (⋮⋮) oder mit ↑ ↓.',
+    'Kann er – wiederholen: keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test.', 'Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“',
+    'Knobel-Bordkarten. Freiwillige Zusatzaufgaben nach einer Landung.', 'Zum Abschluss zeigt die App eine von drei Landungen: Direktflug', 'Saubere Landung (höchstens 2 endgültige Fehler)', 'Sturmflug gemeistert'])
     assert.ok(text.includes(s), 'fehlt: ' + s);
   for (const s of ['Lernstand: die Lehrplan-Landkarte', 'Was wackelt?: was sitzt', 'setzt Häkchen je Flug', 'Sie erscheinen, wenn eine Etappe sitzt', 'eine Tabelle aller Flüge', 'hake ab, was es schon kann', 'Lehrplan-Übersicht', 'Eine Zeile antippen öffnet „Inhalte ansehen“'])
     assert.ok(!text.includes(s), 'noch da: ' + s);
@@ -3364,10 +3419,8 @@ test('WD: Info-Seite (Eltern) und Kindertext – Check-in, unterbrechen, abgeleg
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  for (const s of ['sonst ein Fünftel der fälligen (aufgerundet), mindestens 6 und höchstens 12 (bis Klasse 6 höchstens 10)', 'Auf der Kinderseite heißt die Runde „Check-in“',
-    'nie die Zahl aller fälligen Etappen', 'auch auf einem anderen Gerät', 'Endgültig abgelegt:', 'der Flug steht im Reisepass golden', 'wird auch der Stempel des Orts golden',
-    'kommt sie am nächsten Lerntag wieder zur Wiederholung; Gold und Sterne bleiben', 'zählt sie als bestandene Wiederholung dieser Etappe', 'Wiederholungen bringen 10 ★, wenn sie selbst gelöst sind',
-    'je Lerntag kommen höchstens 6 solche Etappen neu in den Takt'])
+  for (const s of ['Die Runde am Anfang eines Lerntags heißt Check-in', 'nie die Zahl aller Fälligen', 'Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.',
+    'Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder', 'Check-in: die Wiederholungsrunde am Anfang eines Lerntags.'])
     assert.ok(text.includes(s), 'fehlt: ' + s);
   const kind = await page.evaluate(() => lernWdhErklaert(true).textContent);
   assert.doesNotMatch(kind, /fällig|endgültig|Stufe|Takt/); assert.match(kind, /checkst du kurz ein/);
@@ -3734,9 +3787,7 @@ test('FP-4: Info-Seite „Sterne“ nach der Vorgabe', async (t) => {
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  for (const s of ['Jede Übungsaufgabe bringt einmal Sterne: 10 ★, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5 ★.', 'Landungs-Bonus: +80 ★ ohne Fehler, +40 ★ mit 1–2 Fehlern, sonst +10 ★',
-    'Tipps zählen nicht als Fehler.', 'Tests, Wiederholungen und Mischkarten zählen hier nicht mit.', 'Wiederholungen bringen 10 ★, wenn sie selbst gelöst sind',
-    'Für Etappen, die vor dem 22.11. gelandet sind, wurde der Bonus einmal nachgetragen. Gebuchte Sterne werden nie abgezogen.'])
+  for (const s of ['Jede Übungsaufgabe bringt einmal Sterne: 10, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5.', 'Bei jeder Landung kommt ein Bonus. Gebuchte Sterne werden nie abgezogen.', 'Jeder Wunsch eines Kindes landet bei „Zu tun“'])
     assert.ok(text.includes(s), 'fehlt: ' + s);
   assert.ok(!text.includes('10 Sterne für jede Bordkarte, die zum ersten Mal richtig ist'), 'alter Satz');
 });
@@ -4366,9 +4417,9 @@ test('LW-3 Abnahme 400 / 820 / 1280: Umschalter (Handy nur aktives Kind ausgesch
 });
 
 test('LW-3: Info-Seite nennt Arbeitsliste, Überblick-Karten und Kinder-Umschalter', async (t) => {
-  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('main').getByText('Arbeitsliste in drei Bereichen', { exact: false }).first().waitFor({ state: 'attached' });
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('#info-wackelt').waitFor({ state: 'attached' });
   const txt = await page.locator('main').evaluate((m) => m.textContent);
-  for (const s of ['eine Arbeitsliste in drei Bereichen – Zu besprechen · Beobachten · Besprochen', 'Die rote Zahl am Reiter zählt „Zu besprechen“', 'Kinder-Umschalter: ein Klick auf ein Kind', 'Gerade dran → „Im Lehrplan öffnen“'])
+  for (const s of ['Zu besprechen (oben): Etappen, in denen jetzt Fehler anstehen.', 'Unter Beobachtung (darunter)', 'Überblick: die Woche des Kindes', 'Oben wechselst du mit dem Kinder-Umschalter das Kind; der gewählte Reiter bleibt dabei.'])
     assert.ok(txt.includes(s), s);
 });
 
@@ -4406,10 +4457,9 @@ test('LW-3b: eine Kopfzeile (Zurück · Kinder · Reiter), Matrix füllt das Fen
 });
 
 test('LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“', async (t) => {
-  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('main').getByText('Lehrplan von:', { exact: false }).first().waitFor({ state: 'attached' });
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('#info-kindseite').waitFor({ state: 'attached' });
   const txt = await page.locator('main').evaluate((m) => m.textContent);
-  assert.ok(txt.includes('oben die Leiste „Lehrplan von:“ (Gymnasium | Realschule | IB MYP; Standard = Schulart des Kindes; ⓘ: nach welchem Lehrplan die Themen den Klassen zugeordnet werden'));
-  assert.ok(txt.includes('„Bereit für Klasse …?“') && txt.includes('‹ · Kinder · ⋯'), 'LZ-App: Info-Seite angepasst');
+  assert.ok(txt.includes('Oben stellst du ein, nach welchem Lehrplan die Themen den Klassen zugeordnet werden: Gymnasium Bayern, Realschule Bayern oder IB MYP'));
   assert.ok(!txt.includes('Leiste „Einordnen“'));
 });
 
@@ -5179,9 +5229,12 @@ test('RK-App: Startknopf zeigt Check-in und Flug-Test wie die Tafel; nach einer 
 });
 
 test('RK-App: Info-Seite nennt die Reisekarte und die Quellen (GeoNames CC BY 4.0, Natural Earth, COMNAP); Lizenztexte liegen im Repo', async (t) => {
-  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('main').getByText('Reisekarte:', { exact: false }).first().waitFor({ state: 'attached' });
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.locator('#info-lernen').waitFor({ state: 'attached' });
   const txt = await page.locator('main').evaluate((m) => m.textContent);
-  for (const s2 of ['GeoNames (CC BY 4.0)', 'Natural Earth (gemeinfrei)', 'COMNAP Antarctic Facilities (nur private, nicht kommerzielle Bildungs-Nutzung)', 'Abflugtafel']) assert.ok(txt.includes(s2), s2);
+  assert.ok(txt.includes('Reisekarte. Die Startseite des Kindes ist eine Landkarte.'), 'Info-Seite nennt die Reisekarte');
+  // Die Quellen stehen seit dem neuen Info-Text (4.12.) auf der Karte selbst (Zeile unter der Karte), nicht mehr auf der Info-Seite.
+  const quelleJs = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  for (const s2 of ['Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)', 'Stationen: COMNAP']) assert.ok(quelleJs.includes(s2), s2);
   const lz = fs.readFileSync(path.join(root, 'karte/LIZENZEN.md'), 'utf8');
   for (const s2 of ['## flag-icons', '## i18n-iso-countries', '## countries-list', 'MIT', 'CC BY 4.0', 'COMNAP']) assert.ok(lz.includes(s2), s2);
 });

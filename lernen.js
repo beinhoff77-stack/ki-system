@@ -6654,61 +6654,155 @@ function lernEtappeStandText(x) {
   return `${x.serie || 0} von ${x.ziel || 6} richtig · ${x.richtig} richtig, ${x.falsch} falsch`;
 }
 
-// ---------- Eltern/Lehrer: Info-Seite „So funktioniert’s“ (E-1). Text aus inhalte/pruefung/eltern/info-seite.md, gegen den Code geprüft (Stand 0.80.0). ----------
-// Ändert sich eine Regel aus „Wie wird gelernt?“ (Etappe sitzt, Wiederholung, Tests), diesen Text im selben Schritt anpassen.
-const LERN_INFO_FRAGEN = [
-  ['Worauf baut die App auf?', [
-    'Die App deckt Mathematik für drei Schularten ab: Gymnasium Bayern (LehrplanPLUS, Klassen 5–10), Realschule Bayern (LehrplanPLUS, Klassen 5–10) und das IB Middle Years Programme (MYP-Jahr 1–5; entspricht etwa Klasse 6–10, also MYP-Jahr = Klasse − 5; unter Klasse 6: noch kein MYP-Jahr).',
-    'Grundlage ist eine Liste aller Mathe-Flüge (über 90). Für jeden Flug ist hinterlegt, in welcher Klasse er in welcher Schulart dran ist, z. B. „Ganze Zahlen: Gym 5 · RS 5 · IB 2“. Der Lehrplan (Nachschlagen auf der Startseite) zeigt alle Flüge auf einer Seite: Klasse 5 bis 10 und alle Themengebiete.',
-    'Für jede Schulart ist die Reihenfolge des Lehrplans und der Lernbereich hinterlegt (Gymnasium und Realschule nach LehrplanPLUS Bayern, IB nach dem MYP-Rahmenplan). Beim IB sind manche Zuordnungen als „Annahme“ gekennzeichnet, weil der Rahmenplan dort nicht genau festlegt, in welchem Jahr ein Flug dran ist. Den Lehrplan-Bezug eines Flugs sieht man, wenn man ihn im Lehrplan aufklappt.',
-    'Ein Kind lernt jeden Flug nur einmal; er zählt für alle Schularten.']],
-  ['Wie ist die Lernreise aufgebaut?', [
-    ['Kontinent', ' = ein Bereich der Mathematik (Zahlen = Europa, Geometrie = Afrika …)'],
-    ['Ort', ' = eine Stadt mit einem oder mehreren Flügen. Sind alle Flüge eines Ortes geschafft, gibt es einen Stempel.'],
-    ['Flug', ' = ein Mathe-Thema, z. B. „Ganze Zahlen“'],
-    ['Etappe', ' = ein Lernschritt mit eigener Erklärung'],
-    ['Bordkarte', ' = eine Übungsaufgabe'],
-    'Jede Etappe hat eine Erklärung (Alltagseinstieg, neue Wörter, Beispiel Schritt für Schritt, typischer Fehler, Merksatz) und im Schnitt etwa 20 Bordkarten in drei Stufen.',
-    ['Drei Stufen = drei Arten zu denken:', ' ● leicht – wie im Beispiel oder etwas erkennen; ●● mittel – mehrere Schritte, eine Sachaufgabe, umgekehrt gefragt oder die Darstellung wechseln; ●●● schwer – rückwärts rechnen, mit früherem Stoff verknüpfen, begründen, einen Fehler finden, ein Modell selbst aufstellen oder mit einer Variablen statt einer Zahl. Schwer heißt also ein anderer Gedanke, nicht größere Zahlen. Das Zeichen steht im Kopf jeder Bordkarte; unter „Inhalte ansehen“ steht bei jeder Bordkarte auch ihre Art.'],
-    ['Knobel-Bordkarten:', ' freiwillige Zusatzaufgaben auf Wettbewerbsniveau. Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“). Ein Versuch; falsch kostet nichts und zeigt den Lösungsweg. Richtig beim ersten Versuch: 30 Sterne und ein Knobel-Stern im Reisepass. Sie zählen nicht für „sitzt“, Wiederholung oder Test.']]],
-  ['Wie wird gelernt?', [
-    ['Neue Etappe:', ' Zuerst kommt die Erklärung, danach die Bordkarten.'],
-    ['Zweiter Versuch:', ' Bei einem Fehler gibt es zuerst einen zweiten Versuch, ohne Lösung (nicht bei Auswahl-Bordkarten mit nur zwei Antworten). Erst wenn auch er falsch ist, zeigt die App Lösung und Lösungsweg.'],
-    ['Etappe gelandet:', ' wenn alles zusammenkommt: 6 eigene Lösungen (richtig im ersten Versuch ohne Tipp; bei Etappen mit wenigen Bordkarten entsprechend weniger, mindestens 2), darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere Bordkarte (falls die Etappe welche hat), und die letzten 3 Bordkarten in Folge richtig. Es gibt keine Minuspunkte: Ein Fehler setzt nur „in Folge“ auf 0, eigene Lösungen bleiben. Richtig mit Tipp oder im zweiten Versuch zählt nicht, unterbricht aber die Folge nicht. Die Stufe steigt mit den eigenen Lösungen – erst leicht, dann mittel, dann schwer – und wird erst nach 2 Fehlern in Folge eine Stufe leichter. Jede Bordkarte zählt je Etappe nur einmal als eigene Lösung; dieselbe noch einmal richtig heißt „Die kennst du schon – gut wiederholt.“ und zählt für „in Folge“. Das Kind sieht dazu eine Checkliste und, getrennt davon, wie viele Bordkarten es heute selbst gelöst hat.'],
-    ['Abschluss einer Etappe:', ' Nach der Landung (und der Knobel-Bordkarte) zeigt die App eine von drei Fassungen – jede mit eigenem Bild und eigener Farbe: Direktflug (alle Bordkarten im ersten Versuch richtig, ohne Tipp, genau so viele wie nötig), Saubere Landung (höchstens 2 endgültige Fehler, Stufe nie leichter geworden, höchstens 4 Bordkarten mehr als nötig; nach „wieder offen“ heißt sie „Wieder gelandet“) oder Sturmflug gemeistert (alles darüber; ohne Fehlerzahl, die Knobel-Bordkarte kommt dann nicht von selbst, nur als Textlink). Dazu ein Abzeichen – ⚡ Direkt, ✓ Sauber oder ⚡ Ausdauer –, das im Reisepass gezählt wird, der Satz „Du kannst jetzt …“ und genau ein Knopf zum nächsten Schritt (nächste Etappe, Flug-Test oder Abflugtafel); zurück in die Übungen derselben Etappe führt von dort kein Weg. Nach dem bestandenen Flug-Test: „Flug geschafft“ mit den Sternen des Flugs und der Liste „Das kannst du jetzt“, danach eine Bordkarte zum nächsten Flug im Plan („Boarding“ öffnet seine erste Erklärung). Mit dem letzten Flug eines Orts kommt dazwischen der Reisepass-Stempel. Landungen vor dieser Version haben kein Abzeichen.'],
-    ['Wieder offen:', ' Zwei Fehler in einer fälligen Wiederholung öffnen eine gelandete Etappe wieder – überall: auf der Abflugtafel, in der Etappe, bei den Eltern und für den Flug-Test. Eigene Lösungen und Arten bleiben; es fehlen nur 3 eigene Lösungen in Folge. Ein früher bestandener Test bleibt getrennt als Beleg stehen. Fehler in Mischkarten oder Expeditionen öffnen nie, sie machen die Etappe nur am nächsten Lerntag fällig.'],
-    ['Etappe sicher:', ' gelandet, die Wiederholung nach 14 Lerntagen bestanden und – beides nach der letzten Landung – einmal in einer Mischkarte richtig erkannt und im Nachtest des Flugs die Bordkarte dieser Etappe richtig. Ist nur der Nachtest des Flugs bestanden, steht bei den Eltern „Flug-Nachtest bestanden“.'],
-    ['Reisekarte:', ' die Startseite des Kindes ist eine echte Landkarte (ohne Google, ohne Kartenserver): Welt › Kontinent › Land. Jedes Land mit Flug ist ein Flaggen-Pin (Kopf = Flagge, Spitze = Hauptstadt, bei Landesteilen der Hauptort); die Farbe zeigt den Stand – blau gerade dran, gelb im Plan (mit Platznummer), grün geschafft (noch in Wiederholung), ◉ „kann er“, gold = alles sitzt, „+“ = Zusatz. Geteilte Themen liegen in Nachbarländern („1/2“, „2/2“, feine Kette). Land antippen → „Städte in … ansehen“: die Städte der Reise als nummerierte Haltestellen mit Stand, gestrichelt die Kür. Der gelbe Startknopf schwebt unten in der Karte (Rechner: rechte Spalte) und führt wie bisher – erst der Check-in, dann das Thema bzw. der Flug-Test; eine offene Expedition steht darüber. In der Welt-Ansicht zeigt die Antarktis die Stationen der Expeditionen. Verschieben mit Finger oder Maus, Zoomen mit zwei Fingern, Mausrad oder + / −. Der Schalter „Abflugtafel“ zeigt bis zur Freigabe die bisherige Tafel (je Kind auf dem Gerät gemerkt). Quellen: Ländergrenzen Natural Earth (gemeinfrei); Städte und ihre Lage GeoNames (CC BY 4.0); Antarktis-Stationen COMNAP Antarctic Facilities (nur private, nicht kommerzielle Bildungs-Nutzung); Flaggen flag-icons, Ländernamen i18n-iso-countries, Kontinente countries-list (MIT) – Lizenztexte in karte/LIZENZEN.md.'],
-    ['Expeditionen:', ' größere Bordkarten aus 3–5 Teilen (a, b, c …), die Stoff aus mehreren Etappen verbinden – wie in einer Schulaufgabe mit Teil a, b, c. Sobald alle ihre Etappen beim Kind gelandet sind, ist die Expedition freigeschaltet: Nach der Landung, die das auslöst, kommt einmal die Ansicht „Expedition freigeschaltet“ (großer Knopf „Jetzt starten“, kleiner Textlink „Später“). Solange sie offen ist, steht sie als oberste und größte Karte auf der Abflugtafel, vor dem nächsten Flug; nach „Später“ steht bis zum Ende des Lerntags nur ein kleiner Hinweis da, am nächsten Lerntag ist die Karte wieder oben. Auf der Kinderseite steht nirgends „freiwillig“ – die Regel bleibt trotzdem: Eine Expedition sperrt nichts und zählt nicht für „gelandet“. Jeder Teil hat zwei Versuche, danach steht die Lösung da und es geht mit dem nächsten Teil weiter (jeder Teil nennt seine Zahlen selbst). Richtig im ersten Versuch ist ein Beleg für die Etappe; falsch macht sie am nächsten Lerntag zur Wiederholung fällig – ohne Abzüge. Eine begonnene Expedition kann das Kind auch dann zu Ende führen, wenn eine ihrer Etappen inzwischen wieder offen ist. Gebucht wird auf die Version der Etappe, die beim Kind gelandet ist. Geschafft: Expeditions-Stempel und 150 Sterne, 200 Sterne bei fehlerfreiem Lösen (alle Teile im ersten Versuch, ohne Tipp; Werte vom Server). Jede Expedition gehört zu einer Forschungsstation in der Antarktis; der Reisepass zeigt die Stempel-Sammlung „k von 21 Stationen“ – gesperrte Stationen zeigen, welche Etappen noch fehlen. Quelle der Stationen: COMNAP Antarctic Facilities (nur private, nicht kommerzielle Bildungs-Nutzung). Alle Expeditionen mit Lösungen: Lehrplan → „Expeditionen ansehen“.'],
-    ['Mischkarten:', ' Sind im Flug mindestens 3 Etappen gelandet, ist beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) eine aus einer anderen Etappe, die schon gelandet ist – meist aus demselben Flug oder Kontinent, manchmal aus einem älteren Flug. Sie ist gekennzeichnet („Aus deiner Reise – erkennst du, was gefragt ist?“), nach der Lösung steht, aus welcher Etappe sie kam. Das Kind soll selbst erkennen, welches Verfahren passt. Sie zählt nicht für die gerade geübte Etappe; richtig ist ein Beleg für „sicher“, falsch macht die Herkunfts-Etappe am nächsten Lerntag zur Wiederholung fällig – ohne Abzüge. Ist die Herkunfts-Etappe gerade fällig und die Mischkarte im ersten Versuch ohne Tipp richtig, zählt sie als bestandene Wiederholung dieser Etappe – Mischkarten bauen so fällige Wiederholungen mit ab. Der Server prüft jede Mischkarte (Etappe gelandet, Stufe 2–3, nicht die gerade geübte); sonst zählt sie wie eine normale Bordkarte.'],
-    ['Wiederholung:', ' Ist eine Etappe gelandet, kommt sie nach 1, 3, 7, 14 und 30 Lerntagen wieder, jeweils mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt; Reisetage ohne Mathe zählen nicht. Am Anfang eines Lerntags kommt eine Runde: sind höchstens 6 Etappen fällig, alle; sonst ein Fünftel der fälligen (aufgerundet), mindestens 6 und höchstens 12 (bis Klasse 6 höchstens 10) – zuerst Etappen mit einem Wiederholungs-Fehler, dann die am längsten fälligen. Weitere werden nur angeboten. Auf der Kinderseite heißt die Runde „Check-in“: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller fälligen Etappen. Es kann unterbrechen und am selben Lerntag fortsetzen, auch auf einem anderen Gerät; erledigt ist die Runde, wenn alle ihre Bordkarten beantwortet sind (falsch zählt als bearbeitet). Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Das Kind übt sie noch einmal – eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
-    ['Endgültig abgelegt:', ' Besteht eine Etappe auch die letzte Wiederholung (nach 30 Lerntagen), ist sie abgelegt: Sie fällt aus der regelmäßigen Wiederholung und wird nur noch bei Bedarf aufgefrischt, das Kind bekommt 30 Sterne und eine kurze Einblendung. Sind alle Etappen eines Flugs abgelegt: 100 Sterne, eine große Einblendung, und der Flug steht im Reisepass golden. Sind alle Flüge eines Orts abgelegt, wird auch der Stempel des Orts golden. Fällt eine abgelegte Etappe später im Nachtest oder beim Üben auf, kommt sie am nächsten Lerntag wieder zur Wiederholung; Gold und Sterne bleiben, ein zweites Ablegen bringt nichts.'],
-    ['Flug-Test:', ' Ist die letzte Pflicht-Etappe gelandet, führt der Landebildschirm nur noch zum Test („Weiter: Flug-Test“): eine Bordkarte je Etappe, ohne Tipps. Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert. Bei Fehlern zwei Wege: „Erst üben: (Name der Etappe)“ oder „Gleich verbessern“. Alles richtig verbessert → Flug geschafft.'],
-    ['Nachtests:', ' später, nach Lerntagen gezählt (nach 10, 25 und 60 Lerntagen); alle Etappen des Flugs, ohne Tipps. Ab 80 %: bestanden. 60–79 %: wiederholen. Unter 60 %: automatische Rückreise im Flugplan.'],
-    ['Sterne:', ' Jede Übungsaufgabe bringt einmal Sterne: 10 ★, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5 ★. Bei jeder Landung einer Etappe gibt es einmal einen Landungs-Bonus: +80 ★ ohne Fehler, +40 ★ mit 1–2 Fehlern, sonst +10 ★. Tipps zählen nicht als Fehler. Tests, Wiederholungen und Mischkarten zählen hier nicht mit. Wiederholungen bringen 10 ★, wenn sie selbst gelöst sind (mit Tipp oder im zweiten Versuch: keine Sterne, die Etappe kommt am nächsten Lerntag wieder). Für Etappen, die vor dem 22.11. gelandet sind, wurde der Bonus einmal nachgetragen. Gebuchte Sterne werden nie abgezogen.'],
-    ['Belohnungen:', ' 20 Sterne für jede richtige Bordkarte im Test, 30 Sterne für eine endgültig abgelegte Etappe, 100 Sterne für einen abgelegten Flug, 30 Sterne für eine Knobel-Bordkarte beim ersten Versuch, 100 Sterne und ein Stempel für jeden geschafften Ort. Welche Belohnungen es gibt, legen die Eltern fest, und sie bestätigen jede Einlösung.'],
-    'Keine Zeitvorgaben, keine Uhr, keine Ranglisten.']],
-  ['Wie entstehen die Inhalte, und wer prüft sie?', [
-    'Erklärungen und Bordkarten erstellt eine KI (Claude) nach festen Regeln: Bezug zum Lehrplan, Alltagseinstieg, einfache Sprache, jede Lösung vom Programm berechnet und geprüft.',
-    'Ein neuer Flug ist zuerst „in Prüfung“: Nur das Testkind sieht ihn. Nach der Freigabe ist er „fertig“ und für alle Kinder da. Der Lehrplan (Nachschlagen auf der Startseite) zeigt alle Flüge als Übersicht: Zeilen Klasse 5–10, Spalten die Themengebiete, eingeordnet nach Gymnasium, Realschule oder IB, in der Reihenfolge des Lehrplans. Der Filter „Inhalt“ zeigt, was fertig ist (●), was in Prüfung ist (◐) und was noch fehlt (○). Ein Thema antippen: was gefordert ist, was es vorher braucht, worauf es aufbaut, Lernbereich und „Inhalte ansehen“. Mit „Lernstand“ steht bei jedem Thema die Stufe eines Kindes (◉ ↻ ▶ ○ +) – ist ein Kind gewählt, lässt sich der Plan dort direkt ändern.',
-    'Jeder Inhalt ist mit allen Lösungen einsehbar („Inhalte ansehen“). In einem fertigen Flug sind Bordkarten, die ersetzt wurden oder überzählig sind, „aussortiert“: Sie werden nie ausgegeben, zählen nicht mit und stehen zugeklappt am Ende der Etappe.']],
-  ['Was kann ich selbst ändern?', [
-    ['Lehrplan je Kind', ' (Reiter „Lehrplan“ auf der Seite des Kindes – ersetzt „Stand“ und „Plan“): oben die Leiste „Lehrplan von:“ (Gymnasium | Realschule | IB MYP; Standard = Schulart des Kindes; ⓘ: nach welchem Lehrplan die Themen den Klassen zugeordnet werden – z. B. steht „Satz des Pythagoras“ im Gymnasium in Kl. 8, in der Realschule in Kl. 9; gezeigt werden immer alle Themen), „Zeigen“ (Alle Themen | Noch nicht im Plan · n | Im Plan · n – hebt hervor, nichts verschwindet), „Klassen“ 5–10 zum An- und Abschalten (Standard: Klasse des Kindes bis 10, je Kind auf dem Gerät gemerkt; ein blauer Punkt zeigt Themen aus dem Fahrplan), „Bereit für Klasse …?“ (hebt hervor, was bis zu dieser Klasse fehlt – Orientierung, keine Einstufung durch eine Schule), Suchen, „Auswählen“ und „ⓘ Farben“. Am Rechner steht das in zwei festen Zeilen; Hinweise und Farben öffnen als schwebendes Feld, die Matrix springt nicht. „Gespeichert“ erscheint nicht mehr, nur „Speichere …“ oder „Nicht gespeichert“. Links der Fahrplan: ▶ Gerade dran mit Fortschritt, darunter ○ Kommt noch nummeriert (am Griff ⋮⋮ ziehen oder ↑ ↓), unten zugeklappt ↻ In Wiederholung und ✓ Fertig (kann er) mit „Wieder in die Wiederholung“. Rechts die Matrix: Spalten = Themengebiete, Zeilen = Klassen; links je Klasse drei Ringe (groß die gewählte Schule, klein die beiden anderen): gelandete Etappen von allen Etappen der Pflichtthemen dieser Schule in dieser Klasse (IB: MYP-Jahr = Klasse − 5). Ganz gekonnte Klassen stehen eingeklappt als eine Zeile. Farben der Karten: blau = gerade dran, hellgelb mit Platznummer = im Plan, hellgrün = Wiederholung, durchsichtig = fertig, weiß = Lehrplan der gewählten Schule, grau = nur andere Schule. Ein Thema antippen öffnet rechts die Schublade (auf dem Handy ein Blatt von unten): Stand mit jeder Etappe, Planen („In den Plan: als Nächstes ▾“ mit „… ans Ende“ und „… nach Lehrplan einsortieren“; im Plan „Als Nächstes“, „Ans Ende“, „Aus dem Plan“), Stufe (Lernen | Kann er – wiederholen | Kann er komplett; bei ◉ „Wieder in die Wiederholung“), Lehrstoff und Zusammenhang. „Kann er – aber wiederholen“: keine Übung, nur die Wiederholungen; zwei Fehler hintereinander → wieder offen; je Lerntag kommen höchstens 6 solche Etappen neu in den Takt. Für so gesetzte Flüge gibt es keinen Flug-Test und keine Nachtests. Ist die Wiederholung nach 14 Lerntagen bestanden (und eine Mischkarte richtig, falls eine kam), steht der Flug auf ◉. „Wieder in die Wiederholung“ holt einen ◉-Flug zurück; die Wiederholungen beginnen dann wieder nach 1 Lerntag. „Auswählen“: Karten antippen setzt Häkchen; oben dann die Knöpfe für alle ausgewählten auf einmal (ein Schritt, ein „Rückgängig“). Jede Änderung wird sofort gespeichert; unten erscheint 5 Sekunden „↶ Rückgängig“ (oben rechts dauerhaft, nur für den letzten Schritt). Hat jemand anderes den Plan inzwischen geändert, meldet die App das und überschreibt nichts – dann „Neu laden“. Ziehen: eine Karte aus der Matrix in den Fahrplan ziehen plant sie an dieser Stelle ein (blaue Linie); einen Eintrag aus dem Fahrplan zurück in die Matrix ziehen nimmt ihn aus dem Plan (Matrix rot gestrichelt). Bei „Noch nicht im Plan“ steht oben im Fahrplan „Alle n einplanen (nach Klasse und Lehrplan)“ – nur für die gewählten Klassen, ohne Zusatz-Teile. Reihenfolge-Warnung (keine Sperre): Steht ein Thema vor seiner harten Voraussetzung, ist die Voraussetzung weder gekonnt noch im Plan oder wird sie hinter ein darauf aufbauendes Thema geschoben, erscheint unten eine dunkelrote Meldung mit Knopf zum Reparieren („… davor setzen“, „… davor einplanen“, „… dahinter setzen“); solange der Konflikt besteht, hat der Eintrag im Fahrplan einen roten Rand mit „braucht … – kommt erst auf Platz n“ bzw. „– nicht gelernt, nicht im Plan“. Empfohlene Voraussetzungen warnen nicht. Bis zum Reise-Aufbau ist ein Platz ein Ort; mehrere Themen eines Orts heißen „3a, 3b …“. Geteilte Themen: jeder Teil ist ein eigenes Thema („Terme umformen – Teil 2 von 3“, auf der Karte „2/3“); Teil 2 baut auf Teil 1 auf. „Zusatz“ = Teil ohne Lehrplan-Punkt in der gewählten Schulart: gestrichelt, zählt nicht im Ring und nicht bei „Noch nicht im Plan“. Die Seite des Kindes hat eine Kopfzeile: Zurück · Kinder-Umschalter (am Rechner mit „Schulart · Klasse“ bei jedem Kind) · Reiter Überblick | Was wackelt | Lehrplan · Lernen starten, ⚙ Einstellen und ⓘ rechts; auf Tablet und Handy eine Zeile ‹ · Kinder · ⋯ (Lernen starten, Einstellen, So funktioniert’s), darunter die Reiter. Matrix und Fahrplan füllen das Fenster bis unten. Kinder-Umschalter: ein Klick auf ein Kind (am Rechner auch Alt+← / Alt+→) wechselt das Kind, der gewählte Reiter bleibt; die Markierung wechselt sofort, der bisherige Inhalt bleibt abgeblendet stehen, bis der neue da ist. Die App merkt sich je Sitzung Übersicht, Lehrplan und die Daten je Kind und lädt das andere Kind schon vorab; nach jeder Änderung liest sie gezielt neu, im Hintergrund frischt sie alle 10 Sekunden auf; Schule und Klassen übernehmen die Werte des Kindes, Detail und Auswahl schließen, „Rückgängig“ verfällt. Auf dem Handy ist nur das aktive Kind ausgeschrieben. Tablet: Fahrplan über den Knopf „Fahrplan · n“; Tablet und Handy: „Lehrplan von“, Zeigen, Klassen, Einstieg, Suchen und Auswählen im Blatt „Filter ▾“, Farben hinter ⓘ; Handy: Umschalter „Fahrplan | Alle Themen“.'],
-
-    ['Was wackelt', ' (Reiter auf der Seite des Kindes): eine Arbeitsliste in drei Bereichen – Zu besprechen · Beobachten · Besprochen. Je Eintrag (ein Thema, oder eine Etappe mit eigenem Status) Etappe, Anzahl Fehler und wann; Knöpfe „✓ Besprochen“, „Beobachten“ (bzw. „Zu besprechen“) und „Im Lehrplan“ (öffnet den Reiter „Lehrplan“ mit dem Thema; auf dem Handy kurz „→ Lehrplan“). Die Wochenzahlen stehen im Überblick. „Bordkarte und Antwort“ klappt die letzten falschen Antworten auf. Der Status wird gespeichert (5 Sekunden „↶ Rückgängig“); neue Fehler im selben Thema holen einen Eintrag von selbst zurück nach „Zu besprechen“ („wieder offen“). Die rote Zahl am Reiter zählt „Zu besprechen“. Darunter zugeklappt wie bisher'],
-    ['Was wackelt – je Etappe', ': eine Tabelle aller Etappen mit falschen Antworten – wackelnde zuerst – mit „richtig / falsch“, dem häufigsten Fehler (Vorzeichen, Komma, vertauscht, gerundet, Einheit; nur wenn er mindestens zweimal vorkam) und seit wann. Antippen zeigt die letzten 3 falschen Antworten, „Kurz gesagt“ der Etappe und „Erklärung ansehen“. „Besprochen ✓“ merkt Datum und Person und nimmt die Etappe aus „Zu tun“ – bis wieder eine Antwort endgültig falsch ist.'],
-    ['⚙ Einstellen', ' (in der Zeile des Kindes auf der Startseite und oben auf seiner Seite): Hauptschulart und Klasse („bestimmt seine Klasse in Lernreise und Plan“), Stand messen gegen … (Stufe je Schulart, nur für „Wo steht es?“), Notizen und Verlauf, Neuer Plan aus Lehrplan-Vorlage (mit Rückfrage und „↶ Rückgängig“). Alles speichert sofort.'],
-    'Inhalte werden nicht direkt geändert, sondern beauftragt (nächste Frage). Belohnungen und Zugänge verwalten nur Eltern.']],
-  ['Wie beauftrage ich eine Änderung?', [
-    'An der betroffenen Stelle „✎ Ändern lassen“ tippen – derselbe Knopf an Erklärung, Etappe, Bordkarte, Flug und Flugplan; der Auftrag weiß dann, worum es geht. An einzelnen Bordkarten steht er in der Lernreise eines Kindes (am einfachsten beim Testkind). Für Flüge ohne Inhalt steht er im Lehrplan, wenn man das Thema antippt, mit „Neuer Flug“ vorbelegt. Allgemeine Wünsche: „Meine Aufträge“ → „Neuer Auftrag“.',
-    'Art wählen (Erklärung, Bordkarten, Fehler, Neuer Flug, Sonstiges), bei Bedarf eine Vorlage antippen (z. B. „Schwieriger“, „Lösung falsch“) und in einem Satz sagen, was anders sein soll.',
-    'Die Entwicklung (Eltern mit KI) bearbeitet den Auftrag. Status: offen → in Arbeit → erledigt oder nicht umgesetzt, jeweils mit Antwort – alles unter „Meine Aufträge“.',
-    'Neue Antworten stehen auf der Startseite unter „Neue Antworten auf eure Aufträge“.',
-    'Gute Aufträge nennen ein Beispiel: „Bordkarte 7: Lösung muss −56 sein“ statt „Fehler im Flug“.']],
-  ['Wer hat Zugang, und wie steht es um den Datenschutz?', [
-    'Ein Lern-Code öffnet nur den Bereich Lernen; für alle anderen Bereiche der App lehnt der Server ihn ab. Eltern legen Codes an (für Lehrer, Eltern oder ein Kind) und können sie jederzeit sperren. Ein Kind-Code öffnet nur die eigene Lernreise.',
-    'Code und Link getrennt weitergeben.']],
+// ---------- Eltern/Lehrer: Info-Seite „So funktioniert’s“ (E-1). Text aus inhalte/pruefung/eltern/info-seite.md (Stand 4.12.2026, gegen 0.99.8 geschrieben); Einbau-Hinweise in info-seite-einbau.md. ----------
+// Aufbau: zehn aufklappbare Abschnitte; Sprungziele #/info/<name> (erste-schritte, kindseite, wackelt, besprechen, ziel, lernen, stufen, sterne, verwalten, begriffe).
+// Ändert sich eine Lernregel (Etappe gelandet, Wiederholung, Tests, Nachprüfung), diesen Text im selben Schritt anpassen.
+// Blöcke: ['p', text] · ['ol'|'ul', [text …]] · ['h4', text] · ['kasten', art, titel|null, [Blöcke]]. Im Text: **fett**, [Wort](#info-name) = Sprung innerhalb der Seite.
+const LERN_INFO_ABSCHNITTE = [
+  ['erste-schritte', 'Erste Schritte', true, [
+    ['ol', [
+      '**Kind öffnen.** Auf der Startseite unter „Wer lernt heute?“ die Zeile deines Kindes antippen. Oben bei „Zu tun“ steht, was auf dich wartet: zum Beispiel einen Wunsch bestätigen oder ablehnen, oder dass seit einigen Tagen nicht gelernt wurde.',
+      '**Lernstand ansehen.** Auf der Seite des Kindes zeigt der Reiter „Überblick“ die Woche. Der Reiter „Was wackelt“ zeigt, wo Fehler anstehen.',
+      '**Plan prüfen.** Im Reiter „Lehrplan“ siehst du alle Themen (Klasse 5 bis 10) und den Fahrplan, also die Reihenfolge, in der dein Kind lernt. Hier änderst du den Plan.',
+      '**Ziel setzen (freiwillig).** Im Überblick „Ziel setzen“: bis wann soll ein Stück Stoff geschafft sein?',
+      '**Lernen starten.** „Lernen starten“ öffnet die Reisekarte deines Kindes. Mit einem Lehrer-Zugang steht dort „Lernreise ansehen“.']],
+    ['p', 'Nachschlagen (Startseite): Lehrplan, Regel-Universum, Expeditionen, Meine Aufträge und diese Seite.']]],
+  ['kindseite', 'Die Seite deines Kindes', false, [
+    ['p', 'Ein Tipp auf die Zeile des Kindes öffnet seine Seite. Oben wechselst du mit dem Kinder-Umschalter das Kind; der gewählte Reiter bleibt dabei. Rechts oben: „Lernen starten“, „Einstellen“ (⚙) und diese Info (ⓘ). Auf dem Handy liegen sie hinter „⋯“.'],
+    ['p', 'Drei Reiter:'],
+    ['ul', [
+      '**Überblick:** die Woche des Kindes (wann es gelernt hat), was gerade dran ist, was als Nächstes kommt, was zu besprechen ist, zuletzt Geschafftes, das Ziel.',
+      '**Was wackelt:** Etappen mit Fehlern. Hier beginnt das [Besprechen](#info-besprechen).',
+      '**Lehrplan:** alle Themen als Raster (Themengebiete mal Klassen) und links der Fahrplan.']],
+    ['p', '**Einstellen (⚙)** pro Kind: Schulart und Klasse, „Stand messen gegen …“ (nur für die Anzeige „Wo steht es?“), Notizen und Verlauf, „Neuer Plan aus Vorlage“ und Reisetage. Jede Änderung wird sofort gespeichert.'],
+    ['p', '**Reisetage und Pausen:** Über „+ Reisetag eintragen“ trägst du Tage ohne Lernen ein, für ein Kind oder für alle. Sie zählen nicht als verpasste Lerntage. Pausentage ändern keine Lernregel.'],
+    ['p', '**Lehrplan.** Oben stellst du ein, nach welchem Lehrplan die Themen den Klassen zugeordnet werden: Gymnasium Bayern, Realschule Bayern oder IB MYP (MYP-Jahr = Klasse minus 5). Alle Themen bleiben sichtbar, die Auswahl hebt hervor. Ein Thema antippen öffnet Stand je Etappe, Planen und Stufe. Dort planst du:'],
+    ['ul', [
+      '„In den Plan“: als Nächstes oder ans Ende. Im Plan: „Als Nächstes“, „Ans Ende“, „Aus dem Plan“.',
+      'Die Reihenfolge im Fahrplan änderst du durch Ziehen (⋮⋮) oder mit ↑ ↓.',
+      '„Auswählen“ setzt Häkchen, dann gilt ein Knopf für alle gewählten Themen.',
+      'Jede Änderung speichert sofort. Unten steht kurz „Rückgängig“.',
+      'Steht ein Thema vor einer harten Voraussetzung, warnt dich die App und bietet eine Reparatur an. Sie sperrt nichts.']]]],
+  ['wackelt', 'Was wackelt lesen', false, [
+    ['p', 'Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.'],
+    ['ul', [
+      '**Zu besprechen** (oben): Etappen, in denen jetzt Fehler anstehen.',
+      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie wieder nach oben.']],
+    ['p', 'Warum steht eine Etappe oben? Sie hat im Zeitraum mindestens so viele endgültig falsche Antworten, wie die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der auch nach dem zweiten Versuch falsch bleibt. Einzelne Fehler und selbst berichtigte Fehler reichen nicht, solche Etappen stehen unter Beobachtung.'],
+    ['p', 'Eine Zeile antippen zeigt die letzten falschen Antworten mit der Bordkarte.']]],
+  ['besprechen', 'Besprechen', true, [
+    ['p', 'Besprechen heißt: Ihr schaut gemeinsam auf die Etappen mit Fehlern, du hast die Aufgaben samt Lösung vor dir und das Kind erklärt oder rechnet mit. Die App bereitet das vor, du musst nichts zusammensuchen.'],
+    ['h4', '1. Wo anfangen'],
+    ['p', 'Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Beobachtung** (siehe [oben](#info-wackelt), wie das zustande kommt).'],
+    ['h4', '2. Etappen auswählen'],
+    ['ul', [
+      'Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.',
+      'Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.',
+      'Es gibt immer nur **eine** offene Besprechung pro Kind.',
+      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück.']],
+    ['h4', '3. Die Besprechungsseite'],
+    ['p', 'Pro Etappe ein Block:'],
+    ['ul', [
+      '**Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.',
+      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
+      '**Neue Aufgabe zum Ausprobieren:** eine frische Aufgabe der Etappe, die das Kind noch nicht kennt. Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
+      '**Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.',
+      '**Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.']],
+    ['h4', '4. Abschließen'],
+    ['p', 'Bist du mit einer Etappe fertig, tippst du dort **Besprochen**. Das passiert dann:'],
+    ['ul', [
+      'Die bisherigen Fehler der Etappe gelten als erledigt.',
+      'Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).',
+      'Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.']],
+    ['p', 'Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.'],
+    ['h4', '5. Nicht alles geschafft'],
+    ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
+    ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder herausnehmen: In der Besprechung gibt es bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“.']]],
+    ['kasten', 'hinweis', 'Die Nachprüfung', [
+      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.'],
+      ['ul', [
+        'Gezählt werden bis zu **3** Antworten (Standard), höchstens eine pro Lerntag.',
+        '**Nur andere Aufgaben** der Etappe zählen, nicht die besprochenen Fehler-Aufgaben und nicht die „Neue Aufgabe“.',
+        'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
+        '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
+        '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
+        'Ist nach 10 Lerntagen (Standard) noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+      ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
+    ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
+      ['ul', [
+        'Pro Stunde zwei bis drei Etappen. Mehr schafft kaum jemand.',
+        'Beginne mit der Etappe, die ihr als Erste im Fahrplan hattet, denn der spätere Stoff baut darauf auf.',
+        'Lies mit dem Kind zuerst die Erklärung. Dann die Fehler-Aufgaben: Das Kind rechnet, du schaust nur auf den Lösungsweg.',
+        'Zum Schluss die „Neue Aufgabe“. Schafft sie das Kind ohne Hilfe, tippst du „Besprochen“.',
+        'Blieb etwas offen? Lass die Etappe ohne Haken in der Besprechung. Du setzt sie beim nächsten Mal fort.']]]]]],
+  ['ziel', 'Ziel und Zieldatum', false, [
+    ['p', 'Du kannst pro Kind ein Ziel setzen: Welche Themen bis wann? Im Überblick des Kindes steht „Ziel setzen“ (oder „ändern“). Die Maske zeigt dir sofort eine Vorschau.'],
+    ['p', 'Die App rechnet aus dem bisherigen Tempo des Kindes aus, ob das Ziel erreichbar ist. Die Lage steht als Stempel: **Früher da**, **Im Plan**, **Verspätet** oder **Geschafft**. Ohne ausreichend Daten steht nur „Ziel“ mit dem Datum. Das ist eine Prognose, keine Wertung.'],
+    ['p', 'Das Kind sieht das Datum auf seiner Karte und unter „Mein Weg“.']]],
+  ['lernen', 'Wie dein Kind lernt', false, [
+    ['p', '**Reisewörter.** Kontinent = ein Bereich der Mathematik. Ort = eine Stadt mit einem oder mehreren Flügen. **Flug** = ein Mathe-Thema, z. B. „Ganze Zahlen“. **Etappe** = ein Lernschritt mit eigener Erklärung. **Bordkarte** = eine Übungsaufgabe.'],
+    ['p', '**Reisekarte.** Die Startseite des Kindes ist eine Landkarte. Jedes Land mit einem Flug ist ein Pin. Die Farbe zeigt den Stand: blau gerade dran, gelb im Plan, grün geschafft und noch in Wiederholung, gold alles sitzt. Der gelbe Startknopf führt erst zum Check-in, dann zum Thema.'],
+    ['p', '**Eine neue Etappe.** Zuerst die Erklärung, dann die Bordkarten. Bei einem Fehler gibt es einen zweiten Versuch ohne Lösung (nicht bei Auswahl-Aufgaben mit nur zwei Antworten). Erst wenn auch der falsch ist, zeigt die App Lösung und Lösungsweg.'],
+    ['p', '**Landung.** Eine Etappe ist gelandet, wenn alles zusammenkommt:'],
+    ['ul', [
+      '6 eigene Lösungen (richtig im ersten Versuch, ohne Tipp; bei Etappen mit wenigen Bordkarten weniger, mindestens 2),',
+      'darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,',
+      'die letzten 3 Bordkarten in Folge richtig.']],
+    ['p', 'Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.'],
+    ['p', 'Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).'],
+    ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
+    ['p', '**Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.'],
+    ['p', '**Mischkarten.** Sind im Flug mindestens 3 Etappen gelandet, kommt beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) aus einer anderen, schon gelandeten Etappe. Sie ist gekennzeichnet.'],
+    ['p', '**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung.'],
+    ['p', '**Knobel-Bordkarten.** Freiwillige Zusatzaufgaben nach einer Landung. Ein Versuch, falsch kostet nichts.']]],
+  ['stufen', 'Stufen', false, [
+    ['p', 'Hier gibt es zwei verschiedene Dinge, die beide „Stufe“ heißen:'],
+    ['p', '**Schwierigkeit einer Bordkarte (●, ●●, ●●●).** Leicht: wie im Beispiel. Mittel: mehrere Schritte, Sachaufgabe oder umgekehrt gefragt. Schwer: ein anderer Gedanke, zum Beispiel rückwärts rechnen oder begründen, nicht größere Zahlen. Die Stufe steigt mit den eigenen Lösungen und sinkt erst nach 2 Fehlern in Folge um eine Stufe.'],
+    ['p', '**Stufe eines Themas im Lehrplan** (das ⓘ bei „Stufe“ führt hierher):'],
+    ['ul', [
+      '**Lernen:** Das Kind lernt das Thema neu.',
+      '**Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Zwei Fehler hintereinander machen die Etappe wieder offen.',
+      '**Kann er komplett:** abgeschlossen. „Wieder in die Wiederholung“ holt das Thema zurück.']]]],
+  ['sterne', 'Sterne, Belohnungen, Adventskalender', false, [
+    ['p', '**Sterne.** Jede Übungsaufgabe bringt einmal Sterne: 10, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5. Bei jeder Landung kommt ein Bonus. Gebuchte Sterne werden nie abgezogen. Die Werte sind für alle Kinder gleich.'],
+    ['p', '**Belohnungen.** Welche es gibt, legst du fest. Jeder Wunsch eines Kindes landet bei „Zu tun“, du bestätigst oder lehnst ab.'],
+    ['p', '**Adventskalender.** Für Eltern gibt es unter „Verwalten“ auf der Startseite den Bereich „Adventskalender“ (Türchen, Gutscheine).'],
+    ['p', 'Keine Zeitvorgaben, keine Uhr, keine Ranglisten.']]],
+  ['verwalten', 'Verwalten', false, [
+    ['p', '**Zugänge.** Ein Lern-Code öffnet nur den Bereich Lernen. Du legst Codes an (für Lehrer, Eltern oder ein Kind) und sperrst sie jederzeit. Ein Kind-Code öffnet nur die eigene Lernreise. Gib Code und Link getrennt weiter.'],
+    ['p', '**Fahrplan.** Siehe [Die Seite deines Kindes](#info-kindseite).'],
+    ['p', '**Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).']]],
+  ['begriffe', 'Begriffe A–Z', false, [
+    ['ul', [
+      '**Bordkarte:** eine Übungsaufgabe.',
+      '**Check-in:** die Wiederholungsrunde am Anfang eines Lerntags.',
+      '**Etappe:** ein Lernschritt mit eigener Erklärung.',
+      '**Flug:** ein Mathe-Thema.',
+      '**Flug-Test:** eine Bordkarte je Etappe nach der letzten Landung.',
+      '**Landung:** eine Etappe ist geschafft.',
+      '**Lerntag:** ein Tag, an dem das Kind Mathe übt.',
+      '**Nachprüfung:** automatische Prüfung nach „Besprochen“.',
+      '**Reisekarte:** die Landkarte als Startseite des Kindes.',
+      '**Unter Beobachtung:** Etappen mit Fehlern, die nicht oben stehen.',
+      '**Zu besprechen:** Etappen, in denen jetzt Fehler anstehen.']]]],
 ];
+
+// Text mit **fett** und [Wort](#info-name) in DOM-Knoten. Sprünge innerhalb der Seite sind echte Links auf #/info/<name>; ein Tipp öffnet den Abschnitt ohne die Seite neu zu laden.
+function lernInfoText(text, sprung) {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(#info-[a-z-]+\))/).filter(Boolean).map((t) => {
+    let m = /^\*\*([^*]+)\*\*$/.exec(t); if (m) return el('b', {}, m[1]);
+    m = /^\[([^\]]+)\]\(#info-([a-z-]+)\)$/.exec(t);
+    return m ? el('a', { href: `#/info/${m[2]}`, class: 'lern-info-sprung', onclick: (ev) => { ev.preventDefault(); sprung(m[2]); } }, m[1]) : t;
+  });
+}
+function lernInfoBlock(b, sprung) {
+  const txt = (s) => lernInfoText(s, sprung);
+  if (b[0] === 'p') return el('p', {}, ...txt(b[1]));
+  if (b[0] === 'h4') return el('h4', { class: 'lern-info-h4' }, b[1]);
+  if (b[0] === 'ul' || b[0] === 'ol') return el(b[0], { class: 'lern-info-liste' }, ...b[1].map((s) => el('li', {}, ...txt(s))));
+  if (b[0] === 'kasten') return el('aside', { class: `lern-info-kasten lern-info-${b[1]}` }, b[2] ? el('h4', {}, b[2]) : null, ...b[3].map((x) => lernInfoBlock(x, sprung)));
+  return null;
+}
 
 async function viewInfo(arg) {
   setChrome('So funktioniert’s', { back: true, showTabs: false });
@@ -6719,29 +6813,25 @@ async function viewInfo(arg) {
   const kinder = (u?.lernende || []).filter((k) => !k.ist_test);
   const jeKind = (reiter, wort) => kinder.length ? el('div', { class: 'lern-info-links' }, ...kinder.map((k) => el('a', { href: `#/kind/${k.id}-${reiter}` }, `${wort} ${k.name} ›`)))
     : el('a', { href: '#/lernen' }, 'Zur Startseite ›');
-  const schritt = (nr, titel, text, ...ziel) => el('article', { class: 'card lern-info-schritt' },
-    el('span', { class: 'lern-info-nr', 'aria-hidden': 'true' }, String(nr)), el('h3', {}, titel), el('p', { class: 'small' }, text), ...ziel);
-  const zeile = (x) => Array.isArray(x) ? el('li', {}, el('b', {}, x[0]), x[1]) : el('li', {}, x);
+  const abschnitte = new Map();
+  const zeige = (name, ohneScroll) => { // Abschnitt aufklappen und hinscrollen
+    const d = abschnitte.get(name); if (d) { d.open = true; if (!ohneScroll) d.scrollIntoView({ block: 'start' }); return true; }
+    if (name === 'inhalt') { main.querySelector('#info-inhalt')?.scrollIntoView({ block: 'start' }); return true; }
+    return false; };
+  const inhalt = el('nav', { class: 'card lern-info-inhalt', id: 'info-inhalt', 'aria-label': 'Inhalt' }, el('h3', {}, 'Inhalt'),
+    el('ol', {}, ...LERN_INFO_ABSCHNITTE.map(([name, titel]) => el('li', {}, el('a', { href: `#/info/${name}`, onclick: (ev) => { ev.preventDefault(); zeige(name); } }, titel),
+      name === 'stufen' ? el('span', { class: 'small muted' }, ' (hierher führt das ⓘ bei „Stufe“ im Lehrplan)') : null))));
+  const liste = LERN_INFO_ABSCHNITTE.map(([name, titel, offen, bloecke]) => {
+    const d = el('details', { class: 'card lern-info-frage', id: `info-${name}`, open: offen ? true : null },
+      el('summary', {}, el('h3', {}, titel)), el('div', { class: 'lern-info-inhalt-text' },
+        ...bloecke.map((b) => lernInfoBlock(b, zeige)),
+        name === 'erste-schritte' ? el('div', { class: 'lern-info-kinder' }, jeKind('lehrplan', 'Lehrplan'), jeKind('wackelt', 'Was wackelt')) : null));
+    abschnitte.set(name, d); return d; });
   lernErsetze(main,
     el('section', { class: 'start-intro' }, el('p', { class: 'eyebrow' }, 'FÜR ELTERN UND LEHRER'), el('h2', {}, 'So funktioniert’s'),
-      el('p', {}, 'Die Lernreise in Kürze: erst die vier wichtigsten Schritte, darunter Antworten auf die häufigsten Fragen.'),
-      el('p', {}, el('b', {}, 'Startseite: '), 'Oben „Zu tun“ – rot: seit 3 Tagen kein Lerntag oder eine Rückreise (Nachtest nicht bestanden); gelb: eine Etappe wackelt und ist noch nicht besprochen; blau: ein Wunsch eines Kindes, eine Belohnung einzulösen (Bestätigen oder Ablehnen direkt im Eintrag), oder eine neue Antwort auf einen Auftrag. Darunter je Kind eine Zeile: Lernt (Lerntage diese Woche, zuletzt), Wackelt, Stand in Gymnasium, Realschule und IB MYP (Prozent der Flüge der Klasse, die gelandet sind) und was jetzt dran ist. Auf dem Handy steht statt der Tabelle je Kind eine Karte.'),
-      el('p', {}, el('b', {}, 'Reisetage und Pausen: '), 'Über „+ Reisetag eintragen“ in „Zu tun“ oder im „⚙ Einstellen“ des Kindes lassen sich Tage ohne Lernen eintragen (für ein Kind oder alle); sie zählen nicht für „Lernt“ und „kein Lerntag seit …“, dort steht dann „Pause bis …“. Ein Pausentag gilt für den ganzen Kalendertag am Ort des Kindes (Ortszeit, nicht die Uhr der Eltern). Lernregeln, Wiederholungen und Nachtests ändern sich dadurch nicht.'),
-      el('p', {}, el('b', {}, 'Seite des Kindes: '), 'Eine Zeile antippen öffnet sie, mit drei Reitern: Überblick (oben Karten mit Sprüngen: Gerade dran → „Im Lehrplan öffnen“, Als Nächstes → „Fahrplan ändern“, Zu besprechen → „Zu Was wackelt“, Diese Woche mit „zuletzt am …“ und Farbe, Zuletzt geschafft, Stand mit Ringen um die Klasse des Kindes und der Einstufung je Schulart in einer Zeile), Was wackelt und Lehrplan. „⚙ Einstellen“ in der Zeile und oben auf der Seite des Kindes: Schulart, Klasse, Stufen, Notizen.'),
-      el('p', {}, el('b', {}, 'Lernen starten: '), 'Im Eltern-Zugang hat jede Zeile und die Seite des Kindes den Knopf „Lernen starten“ – er öffnet die Abflugtafel des Kindes. Im Lehrer-Zugang steht dort klein „Lernreise ansehen“.')),
-    el('h3', {}, 'Erste Schritte'),
-    el('div', { class: 'lern-info-schritte' },
-      schritt(1, 'Lehrplan und Fahrplan', 'Reiter „Lehrplan“ auf der Seite des Kindes – das ist dein Arbeitsplatz: links der Fahrplan (▶ Gerade dran · ○ Kommt noch; ziehen oder ↑ ↓), rechts alle Themen als Matrix (Themengebiete × Klassen) mit Ringen je Klasse. Thema antippen: Stand, Planen, Stufe, Lehrstoff. Viele auf einmal: „Auswählen“. Jede Änderung wird sofort gespeichert.', jeKind('lehrplan', 'Lehrplan')),
-      schritt(2, 'Lernstand lesen', 'Im Reiter „Lehrplan“ zeigen Karten und Ringe, wo das Kind steht; „Bereit für Klasse …?“ hebt hervor, was bis zu einer Klasse fehlt (Orientierung, keine Einstufung durch eine Schule). Reiter „Was wackelt“: je Etappe, was sitzt und was wackelt, mit den echten falschen Antworten. Alle Kinder nebeneinander: die Tabelle auf der Startseite.', jeKind('wackelt', 'Was wackelt')),
-      schritt(3, 'Inhalte ansehen', 'Im Lehrplan ein Thema antippen, dann „Inhalte ansehen“: jede Etappe mit ihrer Erklärung und alle Bordkarten mit Lösung.', el('a', { href: '#/lehrplan' }, 'Lehrplan ›')),
-      schritt(4, 'Ändern lassen', 'Fehlt etwas oder stimmt etwas nicht? Mit „✎ Ändern lassen“ direkt an der Stelle beauftragen; Status und Antwort stehen unter „Meine Aufträge“.', el('a', { href: '#/lernauftraege' }, 'Meine Aufträge ›'))),
-    el('h3', {}, 'Fragen'),
-    ...LERN_INFO_FRAGEN.map(([frage, teile], i) => el('details', { class: 'card lern-info-frage' },
-      el('summary', {}, frage), el('ul', {}, ...teile.map(zeile)))));
-  if (arg === 'stufen') { // LB Teil 8: „Stufe ⓘ“ im Lehrplan führt hierher
-    const d = [...main.querySelectorAll('details.lern-info-frage')].find((x) => x.querySelector('summary')?.textContent === 'Was kann ich selbst ändern?');
-    if (d) { d.open = true; d.id = 'info-stufen'; d.scrollIntoView({ block: 'start' }); }
-  }
+      el('p', {}, 'Die Lernreise in Kürze: erst die Schritte zum Start, darunter Antworten auf die häufigsten Fragen. Tippe einen Abschnitt an, um ihn zu öffnen.')),
+    inhalt, ...liste);
+  if (arg) zeige(arg); // z. B. #/info/stufen (ⓘ „Stufe“ im Lehrplan), #/info/besprechen („So geht Besprechen“)
 }
 
 async function viewZugaenge() {
@@ -8201,6 +8291,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const von = S.d.fenster?.von ? ` (seit ${lernWwDatum({ tag: S.d.fenster.von })})` : '';
     lernErsetze(wurzel,
       el('p', { class: 'wc-leg0' }, `${lt() ? `Letzte ${lt()} Lerntage` : 'Im Fenster'}${von}. Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.${fl.some((f) => s3Flug(f)) ? ' ✓ gelandet am · ↻ = Wiederholung Nr. · Aufg. = alle bearbeiteten Aufgaben.' : ''}`),
+      el('p', { class: 'wc-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
       hilfeUnbekannt ? el('div', { class: 'wc-veraltet wc-hilfe-unbekannt', role: 'status' }, el('span', {}, 'Ob Besprechungen möglich sind, ist gerade nicht abrufbar – Auswahl und „Besprechung starten“ fehlen deshalb.'),
         el('button', { type: 'button', 'data-fk': 'hilfe', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen')) : null,
       S.lesefehler ? el('div', { class: 'wc-veraltet', role: 'alert' }, el('span', {}, ...S.offen2.map((o) => el('b', {}, o.text + ' ')), `Die Liste konnte nicht neu geladen werden (${S.lesefehler}) – sie zeigt noch den alten Stand.`),
@@ -8373,6 +8464,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
           el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
+          el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
           ...es.map(block),
           !S.lesend && es.length && fertig === es.length ? el('div', { class: 'bs-alle' }, el('b', {}, 'Alle besprochen.'), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit')) : null,
           S.lesend ? null : fruehere()),

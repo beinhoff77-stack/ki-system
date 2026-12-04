@@ -78,10 +78,12 @@ function lernAuffrischen(s, aktion, daten, alt) {
   }, () => { alt.frisch = false; });
 }
 // TEMPO: anderer Zugang (Abmelden, neu angemeldet) → nichts aus der alten Sitzung weiterverwenden
+// Sitzungsende-Haken: Ansichten mit Dialogen/laufenden Aufträgen (Besprechung) melden sich an und werden beim Zugangswechsel/Abmelden einmal gerufen
+const lernSitzungsHaken = new Set();
 function lernSitzungPruefen() {
   const tok = typeof store !== 'undefined' ? store.token || null : null;
   if (lernSpeicherToken === undefined) { lernSpeicherToken = tok; return; }
-  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; if (typeof lernEinstEntwurfVergessen === 'function') lernEinstEntwurfVergessen(); if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
+  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; for (const f of [...lernSitzungsHaken]) { try { f(); } catch { /* Haken darf nie den Wechsel stören */ } } lernSitzungsHaken.clear(); lernKurzKind = null; if (typeof lernEinstEntwurfVergessen === 'function') lernEinstEntwurfVergessen(); if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
 }
 // 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
 // 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
@@ -8216,6 +8218,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }
   zahlSetzen(); zeichne();
+  if (lernCkFlash && lernCkFlash.kind === kindId) { meldung(lernCkFlash.text); lernCkFlash = null; }
   lernErsetze(main, el('section', { class: 'wc-seite', 'aria-label': 'Was wackelt' }, wurzel), leiste);
 }
 // ---------- 0.99.5 / COCKPIT-S2: Besprechungsseite (Entwurf 5j besprechung.html; Schnittstelle inhalte/plan/cockpit-schnittstelle.md, Schritt 2) ----------
@@ -8223,6 +8226,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
 // Je Etappe: Fehler-Aufgaben ohne Antwort des Kindes, Lösung und Lösungsweg zum Aufklappen, Neue Aufgabe, Erklärung und Regel in der Seite (Spalte ab 1000 px, sonst Blatt von unten),
 // „Besprochen“ (anfrage_id je Klick, bei „Noch einmal“ dieselbe); „Wieder öffnen“ nur für Etappen, die auf dieser Seite besprochen wurden, und nur, solange der Server es erlaubt.
 const LERN_CK_S2 = 'schule_cockpit_besprechung_etappe';
+let lernCkFlash = null; // { kind, text }: kurze Meldung, die das Cockpit einmal zeigt (z. B. nach „Aus der Besprechung nehmen“ der einzigen Etappe)
 const lernBsTag = (iso) => (iso ? lernWwDatum({ am: iso }) : '');
 // Fassung 7: jede Stufe zählt; richtig_noetig (2) richtige = bestanden, falsch_grenze (2) falsche = nicht bestanden (→ wieder_da) – „Nachprüfung r von 2 richtig · f falsch“
 // Gegenprüfung 1374: Netzfehler beim Schreiben (keine Serverantwort, oder 5xx ohne JSON) → Ausgang ungewiss statt „Nicht gespeichert“
@@ -8242,13 +8246,16 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
     el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
-  const S = { d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
+  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
     lernErsetze(toast, el('span', {}, text), ...knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t)));
     uhr = setTimeout(() => { toast.hidden = true; }, knoepfe.length ? 8000 : 6000); };
   const da = () => document.body.contains(wurzel);
+  // 0.99.8 „Aus der Besprechung nehmen“: gebunden an die Sitzung/den Zugang, in dem die Ansicht entstand – vor jedem Versand und nach Dialog/Antwort geprüft; Sitzungsende schließt den Dialog
+  const aktiv = () => !S.ende && (store.token || null) === S.tok;
+  lernSitzungsHaken.add(() => { S.ende = true; for (const f of [...S.dialoge]) f(false); S.dialoge.clear(); });
   const breit = matchMedia('(min-width: 1000px)');
   const ek = (e) => `${e.einheit_id}.${e.lernziel}`;
   // Lesen getrennt vom Schreiben (wie Urteil 1365 im Cockpit): scheitert das Lesen bei schon geladener Seite, bleibt ein Hinweis „nicht aktuell – Erneut laden“ (S.veraltet)
@@ -8284,6 +8291,31 @@ async function lernBesprechungSeite(kindId, bid, live) {
       S.schreibt.delete(ek(e)); zeichne();
       if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${e.titel || lernZielName(e.lernziel)}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
       else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })]]); // dieselbe anfrage_id
+    }
+  };
+  // Etappe, die noch nicht „Besprochen“ ist, wieder aus der offenen Besprechung nehmen (schule_cockpit_besprechung_etappe mit entfernen: true); eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe
+  const nehmen = async (e, { bestaetigt = false } = {}) => {
+    const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv()) return;
+    if (!bestaetigt) { const ja = await lernFrageDialog({ titel: 'Etappe aus der Besprechung nehmen?', koerper: [el('p', {}, `„${t}“: Sie steht dann wieder oben in „Was wackelt“.`)], ja: 'Aus der Besprechung nehmen', nein: 'Abbrechen', sitzung: S, beiAnsichtwechsel: true });
+      if (!ja || !aktiv() || S.schreibt.has(k)) return; }
+    const ak = k + ':x'; if (!S.aid.has(ak)) S.aid.set(ak, lernAnfrageId());
+    S.schreibt.add(k); zeichne();
+    try {
+      const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.aid.get(ak), einheit_id: e.einheit_id, lernziel: e.lernziel, entfernen: true }, { tok0: S.tok });
+      if (!aktiv()) return; S.aid.delete(ak); S.schreibt.delete(k);
+      lernVergessen(kindId); lernWackeltZahl = null; // Anfragespeicher verwerfen: das Cockpit liest neu und zeigt die Etappe wieder oben (ohne „in Besprechung“)
+      const nVorher = (S.d?.besprechung?.etappen || []).length;
+      if (nVorher <= 1 && r?.geaendert !== false) { lernCkFlash = { kind: kindId, text: `„${t}“ ist aus der Besprechung genommen – es gibt keine offene Besprechung mehr.` }; zahlNeu(); zumCockpit(); return; }
+      const ok = await laden(); if (!aktiv() || !da()) return; zahlNeu();
+      const text = r?.geaendert === false ? `Nichts geändert: „${t}“ war nicht mehr in der Besprechung.` : `„${t}“ ist aus der Besprechung genommen.`;
+      if (!ok) { S.veraltet = { texte: [], ks: new Set(), fehler: '', ...(S.veraltet || {}) }; S.veraltet.texte = [...S.veraltet.texte, `Gespeichert: ${text}`]; S.veraltet.ks = new Set([...S.veraltet.ks, k]); zeichne();
+        meldung(`Gespeichert: ${text} Die Seite konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); return; }
+      zeichne();
+      meldung(S.d?.besprechung?.abgelegt_am ? `${text} Alle übrigen sind besprochen – die Besprechung ist abgelegt.` : `${text} Sie steht wieder oben in „Was wackelt“.`);
+    } catch (err) {
+      if (!aktiv()) return; S.schreibt.delete(k); zeichne();
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${t}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
+      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })]]);
     }
   };
   // ---------- Einblendung: Erklärung der Etappe und Regel (Bausteine der App: lernErklaerung, Regel-Universum) ----------
@@ -8349,7 +8381,8 @@ async function lernBesprechungSeite(kindId, bid, live) {
           el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.')),
         ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
         ...wegZeile(`n:${k}`, n)) : null),
-      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null);
+      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null,
+      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
   };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
@@ -9517,6 +9550,7 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
 const LERN_EINSTELLUNGEN_AN = false;
+const lernEiDialog = lernFrageDialog;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
@@ -9530,17 +9564,18 @@ document.addEventListener('click', (ev) => {
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
-function lernEiDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null }) {
+// Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
+function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
   return new Promise((fertig) => {
     const zurueck = document.activeElement; const id = 'ei-dlg-' + (++lernLsNr);
-    const zu = (v) => { if (sitzung) sitzung.dialoge.delete(zu); document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
+    const wechsel = () => zu(false); const zu = (v) => { if (sitzung) sitzung.dialoge.delete(zu); removeEventListener('hashchange', wechsel); document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
     const bn = el('button', { type: 'button', class: 'secondary', 'data-ei': 'dlg-nein', onclick: () => zu(false) }, nein);
     const bj = el('button', { type: 'button', class: gefahr ? 'primary ei-gefahr' : 'primary', 'data-ei': 'dlg-ja', onclick: () => zu(true) }, ja);
     const dlg = el('div', { class: 'ei-dlg', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d' },
       el('h2', { id: id + '-t' }, titel), el('div', { id: id + '-d' }, ...koerper), el('div', { class: 'ei-akt' }, bn, bj));
     const hg = el('div', { class: 'ei-hg' }, dlg);
     const taste = (e) => { if (e.key === 'Escape') { e.preventDefault(); zu(false); } else if (e.key === 'Tab') { const f = [bn, bj]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[1].focus(); } else if (!e.shiftKey && i === 1) { e.preventDefault(); f[0].focus(); } } };
-    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus(); if (sitzung) sitzung.dialoge.add(zu);
+    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus(); if (sitzung) sitzung.dialoge.add(zu); if (beiAnsichtwechsel) addEventListener('hashchange', wechsel, { once: true });
   });
 }
 async function viewLernEinst() {

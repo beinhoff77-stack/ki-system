@@ -6238,9 +6238,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.7') && huelle.includes('./lernen-regeln.css?v=0.99.7'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.8') && huelle.includes('./lernen-regeln.css?v=0.99.8'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.7', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.8', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -7542,7 +7542,7 @@ test('LS: Kachel je Kind – fünf Zeilen (Woche mit Textalternative, Aufgaben, 
   assert.deepEqual(await nach.getByRole('link').allInnerTexts(), ['Lehrplan', 'Regeln', 'Expeditionen', 'Meine Aufträge', 'So funktioniert’s']);
   assert.deepEqual(await nach.getByRole('link').evaluateAll((as) => as.map((x) => x.getAttribute('href'))), ['#/lehrplan', '#/regeln', '#/expeditionen', '#/lernauftraege', '#/info']);
   assert.equal(await page.locator('#' + await nach.getByRole('link', { name: 'Meine Aufträge' }).getAttribute('aria-describedby')).innerText(), 'keiner offen, 1 neue Antwort');
-  assert.deepEqual(await page.locator('.lst-verw').getByRole('link').evaluateAll((as) => as.map((x) => x.textContent + ' ' + x.getAttribute('href'))), ['Eigene Lernen-Seite ↗ lernen/', 'Testkind #/reise/3', 'Zugänge #/zugaenge', 'Projektplan https://claude.ai/artifact/Cs3wuLuy1aqB3zaqiPAgLW']);
+  assert.deepEqual(await page.locator('.lst-verw').getByRole('link').evaluateAll((as) => as.map((x) => x.textContent + ' ' + x.getAttribute('href'))), ['Eigene Lernen-Seite ↗ lernen/', 'Testkind #/reise/3', 'Einstellungen #/lerneinst', 'Zugänge #/zugaenge', 'Projektplan https://claude.ai/artifact/Cs3wuLuy1aqB3zaqiPAgLW']);
   for (const [b, h] of [[1280, 900], [820, 1180], [390, 844]]) {
     await page.setViewportSize({ width: b, height: h }); await page.waitForTimeout(100);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${b}: Querrollen`);
@@ -11529,4 +11529,195 @@ test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt
   for (const [n, wort] of [[0, 'heute'], [1, 'gestern']]) {
     const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, lerntage: [n, 9], tage: ksTage({ aendern: (x, i) => (i < n ? { ...x, lerntag: false, bordkarten: 0, richtig: 0 } : x) }) });
     const z = page.locator('.ks-ziel'); await z.waitFor(); assert.match(await ksText(z), new RegExp(`zuletzt ${wort}$`)); assert.equal(await z.locator('.u.z').getAttribute('class'), 'u z'); await page.close(); }
+});
+
+// ---------- 0.99.8: Einstellungsseite des Lehrers (EINST-S1) – Server nachgebaut nach inhalte/plan/einst-s1-schnittstelle.md ----------
+const EI_FOTOS = '/home/claude/arbeit/0998-fotos';
+function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false } = {}) {
+  const num = (key, gruppe, titel, min, max, schritt, std, extra = {}) => ({ schluessel: key, gruppe, untergruppe: extra.untergruppe ?? null, einstellbar: 'ja', stufe: 1, block: null, typ: 'zahl', json_typ: null, min, max, schritt, standard: std, aus_wert: null, hat_aus: false,
+    risiko: 'niedrig', wirkung_ab: 'sofort', abhaengigkeit: [], schreibbar: true, titel, erklaerung: `Erklärung zu ${titel}.`, einheit: extra.einheit ?? 'Sterne', wirkung_hinweis: extra.wh ?? '', risiko_grund: 'ändert nur die Anzeige', ...extra });
+  const regeln = [num('cockpit_fehler', 'besprechen', 'Zu besprechen ab … Fehlern', 1, 10, 1, 2, { einheit: 'Fehler', wh: 'Das Cockpit rechnet bei jedem Öffnen neu.' }), num('cockpit_lerntage', 'besprechen', 'Zeitraum des Cockpits: letzte … Lerntage', 3, 60, 1, 20, { einheit: 'Lerntage' }),
+    num('cockpit_nachpruefung_anzahl', 'besprechen', 'Nachprüfung: so viele Aufgaben', 1, 5, 1, 3, { einheit: 'Aufgaben', stufe: 3, schreibbar: false, block: 'nachpruefung', risiko: 'mittel', risiko_grund: 'kann laufende Nachprüfungen drehen' }),
+    num('wdh_runde_max', 'wiederholung', 'Tägliche Runde: höchstens … Aufgaben', 4, 20, 1, 12, { einheit: 'Aufgaben', stufe: blockSchreibbar ? 1 : 2, schreibbar: blockSchreibbar, block: 'runde', untergruppe: 'Tägliche Runde', wirkung_ab: 'nächster Lerntag' }),
+    num('wdh_runde_max_bis_kl6', 'wiederholung', 'Tägliche Runde bis Klasse 6', 3, 15, 1, 10, { einheit: 'Aufgaben', stufe: blockSchreibbar ? 1 : 2, schreibbar: blockSchreibbar, block: 'runde', untergruppe: 'Tägliche Runde', abhaengigkeit: [{ text: 'bis Klasse 6 höchstens so viel wie die tägliche Runde' }] }),
+    { ...num('stufe3_nicht_schwer_an', 'wiederholung', 'Zu leichte Stufe-3-Aufgaben zählen nicht als schwer', 0, 1, 1, 0, { einheit: '' }), einstellbar: 'nein-gesperrt', schreibbar: false, stufe: null, typ: 'schalter' },
+    num('sterne_uebung_richtig', 'sterne', 'Übung richtig (erster Versuch, ohne Tipp)', 0, 50, 5, 10, { untergruppe: 'Üben und Wiederholen', wh: 'Bereits gebuchte Sterne bleiben.', wirkung_ab: 'nur neue Fälle' }), num('sterne_uebung_mit_hilfe', 'sterne', 'Übung richtig mit Tipp', 0, 50, 5, 5, { untergruppe: 'Üben und Wiederholen' }),
+    num('sterne_test_richtig', 'sterne', 'Testaufgabe richtig', 0, 50, 5, 20, { untergruppe: 'Tests und Knobeln' }), num('sterne_flug_abgelegt', 'sterne', 'Flug abgelegt', 0, 250, 5, 100, { untergruppe: 'Ablegen', ...(hoch === 'sterne_flug_abgelegt' ? { risiko: 'hoch', risiko_grund: 'Kinder bekommen deutlich mehr Sterne' } : {}) })];
+  const st = { wert: Object.fromEntries(regeln.map((r) => [r.schluessel, r.standard])), rev: Object.fromEntries(regeln.map((r) => [r.schluessel, 0])), verlauf: [], anfragen: new Map(), calls: [], nr: 0, besetzt, verliere, zeit: 0 };
+  st.wert.cockpit_lerntage = 20;
+  const am = () => `2026-12-05T09:${String(10 + st.zeit++).padStart(2, '0')}:00+01:00`;
+  const lesen = () => ({ ok: true, stand: 'einst-s1', freigegeben_stufen: blockSchreibbar ? [1, 2] : [1], gruppen: { besprechen: 'Besprechen', wiederholung: 'Wiederholung', sterne: 'Sterne' },
+    stufen: { 1: 'Anzeigegrenzen des Cockpits und alle Sterne-Tarife', 2: 'Üben, Wiederholung, Tests', 3: 'Nachprüfung und Advent' },
+    regeln: regeln.map((r) => ({ ...r, wert: st.wert[r.schluessel], wert_vorhanden: true, revision: st.rev[r.schluessel], geaendert_am: null })), weitere: { spaeter: 4, 'nein-innere-Regel': 9, 'nein-technisch': 3 }, verlauf: ohneVerlauf ? [] : st.verlauf.slice(0, 50) });
+  const setzen = (d) => {
+    const sig = JSON.stringify({ a: [...d.aenderungen].sort((x, y) => x.schluessel.localeCompare(y.schluessel)).map((a) => ({ schluessel: a.schluessel, wert: a.wert, revision: a.revision })), b: !!d.bestaetigt });
+    if (typeof d.anfrage_id !== 'string' || d.anfrage_id.length < 8 || d.anfrage_id.length > 100) throw new Error('EINST_EINGABE: anfrage_id 8–100 Zeichen');
+    const alt = st.anfragen.get(d.anfrage_id); if (alt) { if (alt.sig !== sig) return { ok: false, geaendert: false, anfrage_id: d.anfrage_id, fehler: [{ code: 'EINST_ANFRAGE_ANDERS' }] }; return { ...alt.r, wiederholt: true, geaendert: false }; }
+    const fe = [];
+    for (const a of d.aenderungen) { const r = regeln.find((x) => x.schluessel === a.schluessel);
+      if (!r) { fe.push({ code: 'EINST_UNBEKANNT', schluessel: a.schluessel }); continue; } if (r.einstellbar !== 'ja') { fe.push({ code: 'EINST_GESPERRT', schluessel: a.schluessel }); continue; } if (!r.schreibbar) { fe.push({ code: 'EINST_STUFE_NICHT_FREIGEGEBEN', schluessel: a.schluessel }); continue; }
+      if (a.revision !== st.rev[a.schluessel]) { fe.push({ code: 'EINST_STAND_VERALTET', schluessel: a.schluessel, aktuell: { wert: st.wert[a.schluessel], wert_vorhanden: true, revision: st.rev[a.schluessel] } }); continue; }
+      if (typeof a.wert !== 'number') fe.push({ code: 'EINST_TYP', schluessel: a.schluessel }); else if (!Number.isInteger(a.wert)) fe.push({ code: 'EINST_GANZZAHL', schluessel: a.schluessel });
+      else if (a.wert < r.min || a.wert > (hartMax[a.schluessel] ?? r.max)) fe.push({ code: 'EINST_BEREICH', schluessel: a.schluessel }); else if ((a.wert - r.min) % r.schritt) fe.push({ code: 'EINST_SCHRITT', schluessel: a.schluessel });
+      else if (r.risiko === 'hoch' && !d.bestaetigt) fe.push({ code: 'EINST_BESTAETIGUNG_FEHLT', schluessel: a.schluessel }); }
+    if (fe.length) return { ok: false, geaendert: false, anfrage_id: d.anfrage_id, fehler: fe };
+    const nr = ++st.nr, ae = []; let geaendert = false;
+    for (const a of d.aenderungen) { const k = a.schluessel, alt0 = st.wert[k]; if (alt0 === a.wert) { ae.push({ schluessel: k, alt: alt0, alt_vorhanden: true, neu: a.wert, revision_vorher: st.rev[k], revision: st.rev[k], unveraendert: true, wirkung_ab: 'sofort' }); continue; }
+      geaendert = true; st.wert[k] = a.wert; st.rev[k]++; ae.push({ schluessel: k, alt: alt0, alt_vorhanden: true, neu: a.wert, revision_vorher: st.rev[k] - 1, revision: st.rev[k], wirkung_ab: 'sofort' });
+      st.verlauf.unshift({ am: am(), wer: 'eltern:Test', anfrage_id: d.anfrage_id, gruppe_nr: nr, schluessel: k, art: 'seite', alt: alt0, alt_vorhanden: true, neu: a.wert, neu_vorhanden: true, revision_vorher: st.rev[k] - 1, revision: st.rev[k], wirkt_ab: 'sofort', bestaetigt: !!d.bestaetigt }); }
+    const hinweise = st.wert.sterne_uebung_mit_hilfe > st.wert.sterne_uebung_richtig ? [{ bedingung: 'sterne_uebung_mit_hilfe <= sterne_uebung_richtig', text: 'Mit Hilfe sollte nicht mehr bringen als selbst gelöst.' }] : [];
+    const r = { ok: true, geaendert, anfrage_id: d.anfrage_id, gruppe_nr: nr, am: am(), aenderungen: ae, hinweise }; st.anfragen.set(d.anfrage_id, { sig, r }); return r; };
+  const f = (aktion, e, d) => {
+    if (aktion === 'schule_einstellungen_lesen') { st.calls.push({ aktion }); if (nichtBerechtigt) throw new Error('EINST_NICHT_BERECHTIGT: nur Eltern/Lehrer ohne einzelnes Kind'); return lesen(); }
+    if (aktion === 'schule_einstellungen_setzen') { st.calls.push({ aktion, ...structuredClone(d) }); if (st.besetzt > 0) { st.besetzt--; throw new Error('EINST_BESETZT: Regeln werden gerade geändert'); } return setzen(d); }
+    return undefined; };
+  f.neueAktionen = true; f.st = st; f.setzen = setzen;
+  f.aussen = (k, w) => { const alt0 = st.wert[k]; st.wert[k] = w; st.rev[k]++; st.verlauf.unshift({ am: am(), wer: 'aussen:postgres', anfrage_id: null, gruppe_nr: null, schluessel: k, art: 'aussen', alt: alt0, alt_vorhanden: true, neu: w, neu_vorhanden: true, revision_vorher: st.rev[k] - 1, revision: st.rev[k], wirkt_ab: 'sofort', bestaetigt: false }); };
+  return f;
+}
+const eiOeffnen = async (t, b, h, opt = {}) => { const srv = eiServer(opt); const { page } = await setup(t, { anpassen: srv, rolle: opt.rolle });
+  if (opt.verliere !== undefined || true) await page.route('**/functions/v1/lernen-api/**', async (route) => { const b0 = JSON.parse(route.request().postData() || '{}');
+    if (b0.aktion === 'schule_einstellungen_setzen' && srv.st.verliere > 0) { srv.st.verliere--; srv.st.calls.push({ aktion: b0.aktion, ...structuredClone(b0.daten) }); try { srv.setzen(b0.daten); } catch { /* Antwort geht verloren */ } await route.abort('failed'); return; } await route.fallback(); });
+  await page.addInitScript(() => { globalThis.lernEinstBesetztMs = 40; });
+  await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); return { page, srv }; };
+const eiCalls = (srv, a = 'schule_einstellungen_setzen') => srv.st.calls.filter((c) => c.aktion === a);
+const eiWert = (page, titel) => page.getByRole('textbox', { name: titel }).or(page.getByRole('spinbutton', { name: titel }));
+const eiGruppe = async (page, name) => { const k = page.locator('.ei-gk', { hasText: name }); if ((await k.getAttribute('aria-expanded')) !== 'true') await k.click(); };
+const eiMasse = (page) => page.evaluate(() => ({ quer: document.documentElement.scrollWidth > innerWidth + 1,
+  klein: [...document.querySelectorAll('.ei button, .ei input, .ei-dlg button')].filter((x) => x.getClientRects().length && !x.closest('[hidden]')).map((x) => { const r = x.getBoundingClientRect(); return { t: (x.textContent || x.getAttribute('aria-label') || '').trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) }; }).filter((x) => x.h < 44 || x.w < 44) }));
+test('0.99.8 Einstellungen: Einstieg unter „Verwalten“, Seite mit Gruppen (Besprechen offen, übrige zu), Satz „für alle Kinder gemeinsam“, Zahlen im Fuß, gesperrte Werte ohne Regler; Info klappt auf und zu', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844); assert.deepEqual(eiCalls(srv, 'schule_einstellungen_lesen').length, 1);
+  assert.match(await page.locator('.ei-alle').innerText(), /^Diese Einstellungen gelten für alle Kinder gemeinsam\.$/);
+  assert.deepEqual(await page.locator('.ei-gk').evaluateAll((e) => e.map((x) => x.querySelector('.ei-tt b').textContent + ':' + x.getAttribute('aria-expanded'))), ['Besprechen:true', 'Wiederholung:false', 'Sterne:false']);
+  assert.match(await page.locator('.ei-fuss').first().innerText(), /^12 innere Regeln – nicht einstellbar · 4 kommen später$/);
+  assert.equal(await eiWert(page, 'Zu besprechen ab … Fehlern').inputValue(), '2');
+  // gesperrt: Wert sichtbar, kein Regler, Halbsatz
+  const g = page.locator('#ei-r-cockpit_nachpruefung_anzahl'); assert.equal(await g.locator('input, .ei-st').count(), 0); assert.match(await g.locator('.ei-sperr').innerText(), /^Gesperrt: kommt mit Stufe 3\.$/); assert.match(await g.locator('.ei-fest').innerText(), /^3 Aufgaben$/);
+  await g.locator('.ei-fest').click({ force: true }); assert.deepEqual(eiCalls(srv).length, 0, 'keine Wirkung');
+  // Info
+  const r = page.locator('#ei-r-cockpit_fehler'); const info = r.locator('.ei-infoknopf'); assert.equal(await info.getAttribute('aria-expanded'), 'false'); assert.equal(await r.locator('.ei-info').isHidden(), true);
+  await info.click(); assert.equal(await page.locator('#ei-r-cockpit_fehler .ei-infoknopf').getAttribute('aria-expanded'), 'true');
+  const txt = await r.locator('.ei-info').innerText(); assert.match(txt, /Erklärung zu Zu besprechen ab/); assert.match(txt, /Standard: 2 Fehler/); assert.match(txt, /Erlaubt: 1 bis 10 Fehler/); assert.match(txt, /Wirkt ab: sofort\. Das Cockpit rechnet bei jedem Öffnen neu\./);
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset?.ei), 'cockpit_fehler:info', 'Fokus bleibt am Knopf');
+  await page.locator('#ei-r-cockpit_fehler .ei-infoknopf').click(); assert.equal(await page.locator('#ei-r-cockpit_fehler .ei-info').isHidden(), true);
+  // Einstieg auf der Startseite
+  await page.goto(origin + '/#/lernen'); const a = page.locator('.lst-verw').getByRole('link', { name: 'Einstellungen' }); await a.waitFor(); assert.equal(await a.getAttribute('href'), '#/lerneinst');
+});
+test('0.99.8 Einstellungen: Wert ändern → Speichern → gespeichert mit neuer Revision; zweite Änderung schickt die neue Revision; Zurücksetzen stellt nur den Standard ein; Hinweis des Servers ruhig; Anfragespeicher verworfen', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844); const w = eiWert(page, 'Zu besprechen ab … Fehlern');
+  await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); assert.equal(await w.inputValue(), '3');
+  const s = page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }); assert.equal(await s.isEnabled(), true); await s.click(); await page.locator('#ei-r-cockpit_fehler .ei-ok').waitFor();
+  let c = eiCalls(srv); assert.equal(c.length, 1); assert.deepEqual(c[0].aenderungen, [{ schluessel: 'cockpit_fehler', wert: 3, revision: 0 }]); assert.ok(c[0].anfrage_id.length >= 8 && !('bestaetigt' in c[0]));
+  assert.match(await page.locator('#ei-r-cockpit_fehler .ei-ok').innerText(), /^✓ Gespeichert um \d\d:\d\d Uhr\./);
+  await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.locator('#ei-r-cockpit_fehler .ei-ok').waitFor();
+  c = eiCalls(srv); assert.equal(c.length, 2); assert.equal(c[1].aenderungen[0].revision, 1, 'neue Revision mitgeschickt'); assert.notEqual(c[0].anfrage_id, c[1].anfrage_id);
+  // Verlauf zeigt die Änderung
+  await page.waitForFunction(() => document.querySelectorAll('.ei-v').length >= 2); assert.match(await page.locator('.ei-v').first().innerText(), /Zu besprechen ab … Fehlern[\s\S]*3 Fehler → 4 Fehler/);
+  // Zurücksetzen (Info): nur Wert, kein Speichern
+  await page.locator('#ei-r-cockpit_fehler .ei-infoknopf').click(); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern auf Standard zurücksetzen' }).click(); assert.equal(await eiWert(page, 'Zu besprechen ab … Fehlern').inputValue(), '2'); assert.equal(eiCalls(srv).length, 2);
+  // Hinweise des Servers (Sterne): ruhiger Hinweis, gespeichert wird trotzdem
+  await eiGruppe(page, 'Sterne'); const m = page.getByRole('button', { name: 'Übung richtig mit Tipp: mehr' }); for (let i = 0; i < 3; i++) await m.click();
+  await page.locator('#ei-r-sterne_uebung_mit_hilfe').getByRole('button', { name: 'Speichern' }).click(); await page.locator('#ei-r-sterne_uebung_mit_hilfe .ei-hinweis').waitFor();
+  assert.match(await page.locator('.ei-hinweis').innerText(), /^Hinweis: Mit Hilfe sollte nicht mehr bringen/); assert.equal(await page.locator('#ei-r-sterne_uebung_mit_hilfe .ei-fehler').count(), 0); assert.equal(srv.st.wert.sterne_uebung_mit_hilfe, 20);
+  // Cockpit liest nach dem Speichern frisch (Anfragespeicher verworfen)
+  assert.equal(await page.evaluate(() => lernSpeicher.size), 0);
+});
+test('0.99.8 Einstellungen: Block – gemeinsam in EINEM Aufruf mit einem Speichern; Abhängigkeit als Text; Rückfrage bei Risiko hoch, dann bestaetigt: true', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 820, 1180, { blockSchreibbar: true, hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Wiederholung');
+  assert.equal(await page.locator('.ei-block .ei-akt button').count(), 0, 'ohne Änderung kein Speichern');
+  await page.getByRole('button', { name: 'Tägliche Runde: höchstens … Aufgaben: weniger' }).click(); await page.getByRole('button', { name: 'Tägliche Runde bis Klasse 6: weniger' }).click();
+  assert.equal(await page.locator('.ei-block').getByRole('button', { name: 'Speichern (gemeinsam)' }).count(), 1, 'ein Speichern für den Block'); assert.equal(await page.locator('#ei-r-wdh_runde_max .ei-akt').count(), 0);
+  await page.locator('#ei-r-wdh_runde_max_bis_kl6 .ei-infoknopf').click(); assert.match(await page.locator('#ei-r-wdh_runde_max_bis_kl6 .ei-info').innerText(), /Abhängigkeit: bis Klasse 6 höchstens so viel/);
+  await page.locator('.ei-block').getByRole('button', { name: 'Speichern (gemeinsam)' }).click(); await page.locator('.ei-block .ei-ok').waitFor();
+  const c = eiCalls(srv); assert.equal(c.length, 1); assert.deepEqual(c[0].aenderungen.map((a) => [a.schluessel, a.wert, a.revision]).sort(), [['wdh_runde_max', 11, 0], ['wdh_runde_max_bis_kl6', 9, 0]]);
+  await page.waitForFunction(() => /gemeinsam gespeichert \(2 Werte\)/.test(document.querySelector('.ei-verlauf').innerText));
+  // Risiko hoch
+  await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
+  const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); assert.match(await dlg.innerText(), /Wirklich speichern\?[\s\S]*100 Sterne → 105 Sterne[\s\S]*Risiko hoch: Kinder bekommen deutlich mehr Sterne/); assert.equal(eiCalls(srv).length, 1);
+  assert.deepEqual((await eiMasse(page)).klein, []); await dlg.getByRole('button', { name: 'Abbrechen' }).click(); await dlg.waitFor({ state: 'detached' }); assert.equal(eiCalls(srv).length, 1, 'abgebrochen: nichts gesendet');
+  await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click(); await dlg.waitFor(); await page.keyboard.press('Escape'); await dlg.waitFor({ state: 'detached' });
+  await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click(); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt .ei-ok').waitFor();
+  assert.equal(eiCalls(srv).at(-1).bestaetigt, true);
+});
+test('0.99.8 Einstellungen: veraltete Revision → „aktuell“ gezeigt; „Aktuellen Wert übernehmen“; „Meinen Wert trotzdem setzen“ = neue Revision und NEUE anfrage_id', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844); const w = eiWert(page, 'Zu besprechen ab … Fehlern');
+  await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); srv.aussen('cockpit_fehler', 7);
+  const r = page.locator('#ei-r-cockpit_fehler'); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-veraltet').waitFor();
+  assert.match(await r.locator('.ei-veraltet').innerText(), /^Der Wert wurde inzwischen geändert\. Jetzt gespeichert: 7 Fehler \(Revision 1\)\. Dein Wert: 3 Fehler\.$/); assert.equal(await w.inputValue(), '3', 'Eingabe bleibt stehen'); assert.equal(srv.st.wert.cockpit_fehler, 7);
+  await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).click(); assert.equal(await w.inputValue(), '7'); assert.equal(await r.locator('.ei-akt button').count(), 0);
+  // zweiter Fall: trotzdem
+  await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: weniger' }).click(); srv.aussen('cockpit_fehler', 9);
+  await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-veraltet').waitFor(); const erste = eiCalls(srv).at(-1);
+  await r.getByRole('button', { name: 'Meinen Wert trotzdem setzen' }).click(); await r.locator('.ei-ok').waitFor(); const zweite = eiCalls(srv).at(-1);
+  assert.equal(zweite.aenderungen[0].revision, 2, 'Revision aus „aktuell“'); assert.equal(zweite.aenderungen[0].wert, 6); assert.notEqual(zweite.anfrage_id, erste.anfrage_id); assert.equal(srv.st.wert.cockpit_fehler, 6);
+});
+test('0.99.8 Einstellungen: EINST_BESETZT → selbst noch einmal mit gleicher anfrage_id (höchstens 3 Versuche), danach „Gleich noch einmal“ von Hand; ungewisser Ausgang: „Stand prüfen“ und „Nochmal senden“ mit gleicher anfrage_id', async (t) => {
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { besetzt: 2 }); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click();
+    await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.locator('#ei-r-cockpit_fehler .ei-ok').waitFor(); const c = eiCalls(srv); assert.equal(c.length, 3); assert.equal(new Set(c.map((x) => x.anfrage_id)).size, 1); }
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { besetzt: 5 }); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click();
+    await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); const n = page.getByRole('button', { name: 'Gleich noch einmal' }); await n.waitFor(); assert.equal(eiCalls(srv).length, 3, 'nicht endlos'); assert.match(await page.locator('#ei-r-cockpit_fehler .ei-akt').innerText(), /Der Server ist gerade beschäftigt\. Es wurde nichts geändert\./);
+    await n.click(); await page.locator('#ei-r-cockpit_fehler .ei-ok').waitFor(); const c = eiCalls(srv); assert.equal(c.length, 6, '3 Versuche + 3 von Hand (2 besetzt, 1 gut)'); assert.equal(new Set(c.map((x) => x.anfrage_id)).size, 1); }
+  { // Antwort geht verloren, Server hat gespeichert → Stand prüfen übernimmt; dann zweiter Fall: Nochmal senden = Wiederholung
+    const { page, srv } = await eiOeffnen(t, 390, 844, { verliere: 1 }); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click();
+    const r = page.locator('#ei-r-cockpit_fehler'); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor(); assert.match(await r.locator('.ei-akt').innerText(), /Ausgang ungewiss/); assert.equal(srv.st.wert.cockpit_fehler, 3);
+    await r.getByRole('button', { name: 'Stand prüfen' }).click(); await r.locator('.ei-ok').waitFor(); assert.match(await r.locator('.ei-ok').innerText(), /Der Server hat den neuen Stand\./);
+    await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); srv.st.verliere = 1; await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Nochmal senden' }).waitFor();
+    const vorher = eiCalls(srv).at(-1).anfrage_id; await r.getByRole('button', { name: 'Nochmal senden' }).click(); await r.locator('.ei-ok').waitFor(); const c = eiCalls(srv); assert.equal(c.at(-1).anfrage_id, vorher); assert.equal(srv.st.wert.cockpit_fehler, 4);
+    assert.equal(srv.st.anfragen.size, 2, 'Server hat die Wiederholung erkannt (keine zweite Buchung)'); }
+});
+test('0.99.8 Einstellungen: Bereichsfehler vom Server bleibt als Text am Wert, Eingabe bleibt stehen, neuer Versuch möglich; nicht berechtigt: ruhige Seite; Altserver: „kennt die Seite noch nicht“', async (t) => {
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { hartMax: { cockpit_fehler: 2 } }); const w = eiWert(page, 'Zu besprechen ab … Fehlern'); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click();
+    const r = page.locator('#ei-r-cockpit_fehler'); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-fehler').first().waitFor();
+    assert.match(await r.locator('.ei-fehler').first().innerText(), /^Nicht gespeichert: Erlaubt ist 1 bis 10 Fehler\.$/); assert.equal(await w.inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 2);
+    await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-fehler').first().waitFor(); assert.equal(eiCalls(srv).length, 2); assert.notEqual(eiCalls(srv)[0].anfrage_id, eiCalls(srv)[1].anfrage_id); }
+  { const { page } = await setup(t, { anpassen: eiServer({ nichtBerechtigt: true }) }); await page.goto(origin + '/#/lerneinst'); const k = page.locator('.ei-keinrecht'); await k.waitFor();
+    assert.match(await k.innerText(), /Mit diesem Zugang kannst du die Einstellungen nicht sehen/); assert.equal(await page.locator('.ei-gruppe').count(), 0); assert.equal(await k.getByRole('link', { name: /Zurück/ }).getAttribute('href'), '#/lernen'); }
+  { const { page } = await setup(t, {}); await page.goto(origin + '/#/lerneinst'); await page.locator('.lr-konto-fehler').waitFor(); assert.match(await page.locator('.lr-konto-fehler').innerText(), /Stand gerade nicht abrufbar/); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1); }
+});
+test('0.99.8 Einstellungen: Kind-Zugang sieht den Eintrag nicht und kommt nicht auf die Seite', async (t) => {
+  const { page } = await setup(t, { lernSeite: true, rolle: 'kind', anpassen: eiServer() }); await page.goto(origin + '/lernen/');
+  await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/); await page.waitForTimeout(500);
+  assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0); await page.goto(origin + '/lernen/#/lerneinst'); await page.waitForTimeout(500);
+  assert.match(await page.evaluate(() => location.hash), /^#\/reise\/1/); assert.equal(await page.locator('.ei').count(), 0);
+});
+test('0.99.8 Einstellungen: Suche und Filter „nur geänderte“ / „nicht gespeichert“ mit Zählern; Verlauf mit „von außen (Paket)“; Verlassen mit ungespeicherten Änderungen fragt nach', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844); srv.aussen('cockpit_lerntage', 30); await page.reload(); await page.locator('.ei-gruppe').first().waitFor();
+  const chips = async () => (await page.locator('.ei-chip').allTextContents()).map((x) => x.replace(/\s+/g, ' ').trim()); assert.deepEqual(await chips(), ['Nur geänderte 1', 'Nicht gespeichert 0']);
+  await page.getByRole('button', { name: /Nur geänderte/ }).click(); assert.equal(await page.locator('.ei-reg').count(), 1); assert.match(await page.locator('.ei-reg h3').innerText(), /Zeitraum des Cockpits/); assert.equal(await page.getByRole('button', { name: /Nur geänderte/ }).getAttribute('aria-pressed'), 'true');
+  await page.getByRole('button', { name: /Nur geänderte/ }).click();
+  await page.getByRole('searchbox', { name: 'Einstellung suchen' }).fill('tipp'); assert.deepEqual(await page.locator('.ei-reg h3').allInnerTexts(), ['Übung richtig (erster Versuch, ohne Tipp)', 'Übung richtig mit Tipp']); assert.equal(await page.locator('.ei-gk').count(), 1, 'Gruppen ohne Treffer fehlen; Treffer-Gruppe offen');
+  await page.getByRole('searchbox', { name: 'Einstellung suchen' }).fill('gibtesnicht'); await page.getByText('Keine Einstellung gefunden.').waitFor(); await page.getByRole('button', { name: 'Filter zurücksetzen' }).click(); assert.equal(await page.getByRole('searchbox', { name: 'Einstellung suchen' }).inputValue(), '');
+  await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); assert.deepEqual(await chips(), ['Nur geänderte 1', 'Nicht gespeichert 1']);
+  await page.getByRole('button', { name: /Nicht gespeichert/ }).click(); assert.deepEqual(await page.locator('.ei-reg h3').allInnerTexts(), ['Zu besprechen ab … Fehlern']); await page.getByRole('button', { name: /Nicht gespeichert/ }).click();
+  // Verlauf: Außenänderung
+  const v = page.locator('.ei-v').first(); assert.match(await v.innerText(), /von außen \(Paket\)[\s\S]*Zeitraum des Cockpits[\s\S]*20 Lerntage → 30 Lerntage/); assert.match(await v.innerText(), /5\.12\.2026, 09:\d\d Uhr/);
+  // Verlassen: Rückfrage; „Hier bleiben“ bleibt, „Verlassen“ geht
+  await page.locator('#btn-back').click(); const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); assert.match(await dlg.innerText(), /Nicht gespeicherte Änderungen/); assert.equal(await page.evaluate(() => location.hash), '#/lerneinst');
+  await dlg.getByRole('button', { name: 'Hier bleiben' }).click(); await dlg.waitFor({ state: 'detached' }); assert.equal(await eiWert(page, 'Zu besprechen ab … Fehlern').inputValue(), '3');
+  await page.locator('#btn-back').click(); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Verlassen' }).click(); await page.waitForFunction(() => location.hash !== '#/lerneinst');
+  // ohne Änderung: keine Rückfrage
+  await page.goto(origin + '/#/lerneinst'); await page.locator('.ei-gruppe').first().waitFor(); await page.locator('#btn-back').click(); await page.waitForTimeout(300); assert.equal(await page.getByRole('alertdialog').count(), 0);
+});
+test('0.99.8 Einstellungen: 390/820/1280 px ohne Querrollen, Tippflächen ≥ 44 px, Kontrast ≥ 4,5:1, Tastatur, aria; Fotos', async (t) => {
+  require('node:fs').mkdirSync(EI_FOTOS, { recursive: true });
+  for (const b of [390, 820, 1280]) { const { page, srv } = await eiOeffnen(t, b, b === 390 ? 844 : 1000, { blockSchreibbar: true }); const m0 = await eiMasse(page); assert.equal(m0.quer, false, `${b} quer`); assert.deepEqual(m0.klein, [], `${b} klein`);
+    if (b !== 1280) await page.screenshot({ path: `${EI_FOTOS}/seite-zu-${b}.png`, fullPage: true });
+    await page.locator('#ei-r-cockpit_fehler .ei-infoknopf').click(); await eiGruppe(page, 'Wiederholung'); await eiGruppe(page, 'Sterne');
+    const m = await eiMasse(page); assert.equal(m.quer, false, `${b} quer offen`); assert.deepEqual(m.klein, [], `${b} klein offen`);
+    // Kontrast aller sichtbaren Texte
+    const schlecht = await page.evaluate(() => { const lum = (c) => { const [r, g, bl] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * bl; };
+      const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number); const hg = (e) => { for (let x = e; x; x = x.parentElement) { const c = rgb(getComputedStyle(x).backgroundColor); if (c.length >= 3 && (c[3] === undefined || c[3] > .9)) return c.slice(0, 3); } return [255, 255, 255]; };
+      const out = []; for (const e of document.querySelectorAll('.ei h2, .ei h3, .ei p, .ei span, .ei button, .ei li, .ei b')) { if (!e.getClientRects().length || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const f = rgb(getComputedStyle(e).color).slice(0, 3), g = hg(e), a = lum(f), c = lum(g), k = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); if (k < 4.5 && !e.closest('button:disabled')) out.push([e.textContent.trim().slice(0, 30), k.toFixed(2)]); } return out; });
+    assert.deepEqual(schlecht, [], `${b} Kontrast`);
+    if (b === 390) { await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); await page.screenshot({ path: `${EI_FOTOS}/gruppe-offen-info-390.png`, fullPage: true });
+      await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.locator('#ei-r-cockpit_fehler .ei-ok').waitFor(); await page.screenshot({ path: `${EI_FOTOS}/gespeichert-390.png`, fullPage: false });
+      srv.aussen('cockpit_lerntage', 40); await page.getByRole('button', { name: 'Zeitraum des Cockpits: letzte … Lerntage: mehr' }).click(); await page.locator('#ei-r-cockpit_lerntage').getByRole('button', { name: 'Speichern' }).click(); await page.locator('.ei-veraltet').waitFor(); await page.screenshot({ path: `${EI_FOTOS}/veraltet-390.png` });
+      await page.locator('#ei-r-wdh_runde_max').scrollIntoViewIfNeeded(); }
+    if (b === 820) { await page.screenshot({ path: `${EI_FOTOS}/gruppe-offen-info-820.png`, fullPage: true }); srv.aussen('cockpit_fehler', 4); await page.getByRole('button', { name: 'Zu besprechen ab … Fehlern: mehr' }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.locator('.ei-veraltet').waitFor(); await page.screenshot({ path: `${EI_FOTOS}/veraltet-820.png` }); }
+    // Tastatur: Info per Enter, Fokus bleibt; Gruppe per Leertaste
+    await page.locator('#ei-r-sterne_uebung_richtig .ei-infoknopf').focus(); await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => document.activeElement?.dataset?.ei), 'sterne_uebung_richtig:info'); assert.equal(await page.locator('#ei-r-sterne_uebung_richtig .ei-infoknopf').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.ei-status').getAttribute('aria-live'), 'polite'); await page.close(); }
+  { const { page } = await eiOeffnen(t, 390, 844, { blockSchreibbar: false }); await eiGruppe(page, 'Wiederholung'); await page.locator('#ei-r-wdh_runde_max').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${EI_FOTOS}/gesperrte-gruppe-390.png`, fullPage: true });
+    await page.setViewportSize({ width: 820, height: 1000 }); await page.screenshot({ path: `${EI_FOTOS}/gesperrte-gruppe-820.png`, fullPage: true }); }
 });

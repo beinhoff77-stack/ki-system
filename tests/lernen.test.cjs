@@ -9750,9 +9750,9 @@ test('0.99.1 (neu gefasst 4.12.): Ziel-Stempel liegt fest im Seitenfluss über d
     await bl.getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await page.waitForTimeout(500); await page.screenshot({ path: `${ZD_FIX}/ebene-land-${b}.png` });
     assert.equal(await page.locator('.lr-zd').count(), 1); await page.close();
   }
-  { // Antippen klappt die zweite Zeile auf; Vollbild: an derselben Stelle
+  { // beide Zeilen stehen dauerhaft (Entscheidung 4.12., „Immer sichtbar“); Vollbild: an derselben Stelle
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
-    assert.equal(await zd.locator('.zd-klein').isVisible(), false); await zd.click(); assert.equal(await zd.locator('.zd-klein').isVisible(), true); assert.equal(await zd.getAttribute('aria-expanded'), 'true');
+    assert.equal(await zd.locator('.zd-klein').isVisible(), true, 'Detailzeile von Anfang an sichtbar'); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.getAttribute('role'), 'img');
     await page.screenshot({ path: `${ZD_FIX}/kind-start-hinterher-aufgeklappt-390x844.png` });
     const voll = page.locator('.rk-zoom button[aria-label*="Vollbild"], .rk-zoom button[title*="Vollbild"]').first();
     if (await voll.count()) { await voll.click(); await page.waitForTimeout(500); /* Vollbild zeigt nur die Karte; der Stempel liegt fest darüber im Seitenfluss (Entscheidung 4.12.) */ await page.screenshot({ path: `${ZD_FIX}/kind-start-vollbild-390x844.png` }); }
@@ -9848,13 +9848,13 @@ test('1347: Vorlesetext bei „hinterher“ ohne Prognose – Kalendergrund (Zie
     ['im-plan', ZD_ZIEL('im_plan'), /^Ziel 31\. Januar\. Voraussichtlich fertig am 29\. Januar, .*\. Noch 46 Etappen, nötig 1,3 je Lerntag, zurzeit 1,4 je Lerntag\.$/]];
   for (const [name, z, text] of faelle) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(200);
     const vor = await zd.getAttribute('aria-label'); if (typeof text === 'string') assert.equal(vor, text, name); else assert.match(vor, text, name);
-    if (name.startsWith('vorbei') || name.startsWith('pause')) { assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET', `${name}: Lage hinterher bleibt`); await zd.click(); assert.match(await zd.locator('.zd-klein').innerText(), /keine Lerntage mehr/); assert.doesNotMatch(await zd.innerText(), /du: |kein Tempo/); }
+    if (name.startsWith('vorbei') || name.startsWith('pause')) { assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET', `${name}: Lage hinterher bleibt`); assert.match(await zd.locator('.zd-klein').innerText(), /keine Lerntage mehr/); assert.doesNotMatch(await zd.innerText(), /du: |kein Tempo/); }
     await page.close(); }
-  // Stempel ohne Detailzeile: kein aria-expanded, Antippen ändert nichts
+  // Stempel ohne Detailzeile: reine Anzeige, kein aria-expanded
   for (const z of [ZD_GESTARTET({ lage: 'neu_irgendwas', seit_start: undefined }), ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true })]) {
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
-    assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); await zd.click(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
-  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), 'false'); await page.close(); }
+    assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.getAttribute('tabindex'), null); assert.equal(await zd.locator('.zd-klein').isVisible(), true); await page.close(); }
   // Lehrer-Maske: Schulart-Feld messen
   for (const [b, h] of [[1920, 940], [1366, 768], [390, 844]]) { const { page } = await setup(t, { anpassen: zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick-ziel'); await page.locator('.lr-zd-lehrer').waitFor();
     await page.getByRole('button', { name: 'Ziel ändern' }).click(); const sa = page.locator('.lr-zd-maske select[aria-label="Schulart"]').first(); await sa.waitFor();
@@ -11450,48 +11450,96 @@ test('0.99.7 F (Nutzerentscheidung 4.12.): Stempel fest über der Karte – Welt
   for (const [b, h] of [[360, 844], [390, 844], [390, 700], [844, 390]]) for (const advent of ['aus', 'an']) {
     const page = await stempelSeite(t, b, h, { advent }); const nm = `${b}x${h} Advent ${advent}`; await page.locator('.rk .rk-pin').first().waitFor();
     await stempelFest(page, `${nm} Kontinent`); const top0 = await kartenTop(page);
-    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-390.png` }); }
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-advent-390.png` }); }
     await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click().catch(async () => { await page.locator('.rk-pfad-kurz').click(); }); await page.locator('.rk-kname').first().waitFor(); await stempelFest(page, `${nm} Welt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt`);
     await page.goto(origin + '/#/info'); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor();
     await blattOeffnen(page); await stempelFest(page, `${nm} Blatt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt mit Blatt`);
-    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-blatt-offen-390.png` }); }
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-blatt-offen-390.png` }); }
     await page.locator('.rk-blatt').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await stempelFest(page, `${nm} Land`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt im Land`);
     await page.close(); }
 });
-for (const e of ['tl', 'tr', 'bl', 'br']) test(`0.99.7 F (Nutzerentscheidung 4.12.): Regel-Universum in der Ecke ${e}, hohes Ortsblatt – Stempel schneidet nichts (360 × 844, 390 × 700)`, async (t) => {
-  for (const [b, h] of [[360, 844], [390, 700]]) { const page = await stempelSeite(t, b, h, { ecken: e, hoch: true, blattTop: 123 }); await stempelFest(page, `${e} ${b}x${h} ohne Blatt`);
-    await blattOeffnen(page); await stempelFest(page, `${e} ${b}x${h} Blatt offen`); await page.close(); }
+for (const e of ['tl', 'tr', 'bl', 'br']) for (const blattTop of [50, 123]) test(`0.99.7 F (Nutzerentscheidung 4.12.): Regel-Universum in der Ecke ${e}, hohes Ortsblatt (Oberkante ${blattTop} px) – Stempel schneidet nichts (360 × 844, 390 × 700)`, async (t) => {
+  for (const [b, h] of [[360, 844], [390, 700]]) { const page = await stempelSeite(t, b, h, { ecken: e, hoch: true, blattTop }); assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.rk-karte')).display !== 'none'), true);
+    await stempelFest(page, `${e} ${blattTop} ${b}x${h} ohne Blatt`); await blattOeffnen(page); assert.equal(await page.evaluate(() => Math.round(document.querySelector('.rk-blatt').getBoundingClientRect().top - document.querySelector('.rk-karte').getBoundingClientRect().top)), blattTop, `Blattoberkante wirklich ${blattTop} px unter dem Kartenbeginn`);
+    await stempelFest(page, `${e} ${blattTop} ${b}x${h} Blatt offen`); await page.close(); }
 });
-test('0.99.7 F (Grenzfall 1419): 360 × 844, Universum unten rechts, Blattoberkante 123 px – Tastatur-Fokus + Enter: Detailzeile offen, nach 250 ms und 700 ms weiter offen und lesbar, Fokus bleibt auf dem Stempel, nichts springt; Foto', async (t) => {
-  const page = await stempelSeite(t, 360, 844, { ecken: 'br', hoch: true, blattTop: 123 }); await blattOeffnen(page);
-  const top0 = await kartenTop(page); const z = page.locator('.lr-zd'); await z.focus(); assert.equal(await z.getAttribute('aria-expanded'), 'false'); await page.keyboard.press('Enter');
-  for (const warte of [0, 250, 450]) { await page.waitForTimeout(warte); const r = await stempelFest(page, `Enter +${warte}`); assert.equal(await z.getAttribute('aria-expanded'), 'true', `+${warte}: offen`); assert.equal(r.offen, true);
-    assert.ok(r.klein && r.klein.sichtbar && r.klein.r.height > 8, `+${warte}: Detailzeile lesbar`); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, `+${warte}: Fokus auf dem Stempel`); assert.equal(await kartenTop(page), top0, `+${warte}: nichts verschoben`); }
-  assert.match((await z.locator('.zd-klein').innerText()), /Ziel 31\.01\./); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-detail-offen-390.png` });
-  await page.keyboard.press(' '); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false);
+// Entscheidung des Nutzers 4.12. („Immer sichtbar“, Gegenprüfung 1423): beide Zeilen stehen dauerhaft; keine Rolle „Knopf“, kein aria-expanded, kein tabindex, keine Handler.
+// Der Grenzfall 1419 (Fokus + Enter, Zeitangaben 250/700 ms) ist damit gegenstandslos: es gibt nichts mehr zum Öffnen. Stattdessen wird dieselbe Geometrie auf „beide Zeilen sichtbar“ und „nicht anwählbar“ geprüft.
+test('0.99.7 F (Immer sichtbar): beide Zeilen stehen dauerhaft da (360 × 844, Universum unten rechts, Blatt 123 px), reine Anzeige – kein Knopf, kein aria-expanded, kein tabindex, Tab landet nie im Stempel, Tippen ändert nichts; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const page = await stempelSeite(t, 360, 844, { ecken: 'br', hoch: true, blattTop: 123 }); await blattOeffnen(page); const top0 = await kartenTop(page); const z = page.locator('.lr-zd');
+  assert.deepEqual(await z.evaluate((x) => ({ role: x.getAttribute('role'), tab: x.getAttribute('tabindex'), exp: x.getAttribute('aria-expanded'), offen: x.classList.contains('offen'), label: !!x.getAttribute('aria-label'), pointer: getComputedStyle(x).cursor })), { role: 'img', tab: null, exp: null, offen: false, label: true, pointer: 'auto' });
+  for (const warte of [0, 250, 700]) { await page.waitForTimeout(warte); const r = await stempelFest(page, `immer +${warte}`); assert.ok(r.klein && r.klein.sichtbar && r.klein.r.height > 8, `+${warte}: Detailzeile sichtbar`); assert.equal(await z.locator('.zd-zeile').isVisible(), true); assert.equal(await kartenTop(page), top0, 'nichts verschoben'); }
+  assert.match(await z.locator('.zd-klein').innerText(), /Ziel 31\.01\./);
+  for (let i = 0; i < 30; i++) { await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement?.closest('.lr-zd')), false, `Tab ${i}: Fokus nie im Stempel`); }
+  await z.click({ position: { x: 20, y: 20 } }); await page.keyboard.press('Enter'); await page.waitForTimeout(200); assert.equal(await z.getAttribute('aria-expanded'), null); assert.equal(await z.locator('.zd-klein').isVisible(), true); assert.equal(await kartenTop(page), top0);
+  await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-390.png` });
 });
-test('0.99.7 F (Klick-Test mit ausdrücklicher Auswertung des Endzustands): Antippen öffnet die Detailzeile und lässt sie offen bis zum erneuten Antippen – hoch und quer, mit geöffnetem Blatt; Höhe der Zeile und Oberkante der Karte ändern sich dabei nicht; Foto quer', async (t) => {
-  for (const [b, h] of [[390, 844], [844, 390]]) { const page = await stempelSeite(t, b, h); await blattOeffnen(page); const z = page.locator('.lr-zd'); await z.scrollIntoViewIfNeeded(); const top0 = await kartenTop(page), h0 = await z.evaluate((e) => e.getBoundingClientRect().height);
-    await z.click(); await page.waitForTimeout(300); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach Klick offen`); assert.equal(await z.locator('.zd-klein').isVisible(), true, `${b}x${h}: Detailzeile sichtbar`);
-    const r = await stempelFest(page, `${b}x${h} Detail offen`, { scroll: false }); assert.equal(r.offen, true); await page.waitForTimeout(700); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach 700 ms noch offen`);
-    assert.equal(await z.evaluate((e) => Math.round(e.getBoundingClientRect().height)), Math.round(h0), 'Zeilenhöhe gleich'); assert.equal(await kartenTop(page), top0, 'Karte nicht verschoben');
-    if (h === 390) await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-quer.png` });
-    await z.click(); await page.waitForTimeout(200); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false); assert.equal(await kartenTop(page), top0); await page.close(); }
+test('0.99.7 F (Immer sichtbar, Gegenprüfung 1423): Neuaufbau derselben Kinder-Reise durch das verspätete Merkheft – der Stempel steht vorher und nachher mit beiden Zeilen, Platz und Kartenposition bleiben, der Fokus außerhalb wird nicht angetastet', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')), verzoegerungJe: (a) => (a === 'schule_merkheft' ? 2500 : 0), touch: true }); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor(); await page.locator('.rk-karte').waitFor();
+  const mass = () => page.evaluate(() => { const z = document.querySelector('.lr-zd'), k = document.querySelector('.rk-karte'), zr = z.getBoundingClientRect(), kr = k.getBoundingClientRect(), kl = z.querySelector('.zd-klein');
+    return { anzahl: document.querySelectorAll('.lr-zd').length, zt: Math.round(zr.top + scrollY), zh: Math.round(zr.height), kt: Math.round(kr.top + scrollY), kh: Math.round(kr.height), klein: !!kl && kl.getClientRects().length > 0 && getComputedStyle(kl).display !== 'none', zeile: !!z.querySelector('.zd-zeile')?.getClientRects().length }; });
+  const vor = await mass(); assert.equal(vor.klein, true, 'beide Zeilen von Anfang an'); assert.equal(vor.zeile, true);
+  await page.evaluate(() => { window.__zdAlt = document.querySelector('.lr-zd'); const i = document.createElement('input'); i.id = 'fokus-test'; i.setAttribute('aria-label', 'Fokus-Test'); document.body.append(i); i.focus(); });
+  await page.waitForFunction(() => document.querySelector('.lr-zd') && document.querySelector('.lr-zd') !== window.__zdAlt, null, { timeout: 9000 }); // der Rahmen wurde neu gebaut
+  await page.waitForTimeout(300); const nach = await mass(); assert.deepEqual(nach, vor, 'nach dem Neuaufbau: gleiche beide Zeilen, gleiche Höhe, gleiche Kartenposition'); assert.equal(nach.anzahl, 1);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'fokus-test', 'kein Fokuswechsel durch den Neuaufbau');
+  assert.equal(await page.locator('.lr-zd').getAttribute('tabindex'), null);
 });
-test('0.99.7 F (Nutzerentscheidung 4.12.): Platz von Anfang an reserviert – „wird berechnet“ → Ergebnis ohne Sprung (Stempel und Karte bleiben, Detailzeile bleibt offen und der Fokus auf dem Stempel); ohne Ziel/ohne Feld kein Stempel und kein Leerraum; gemessene Höhen', async (t) => {
+test('0.99.7 F (Immer sichtbar): Querformat 844 × 390 – echte Maus- und Touch-Treffer (Koordinaten, kein dispatchEvent) auf Pin, Zoom und Ortsblatt öffnen/schließen; unterer Kartenbereich nach Scrollen erreichbar; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const neuSeite = async () => { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')), touch: true }); await page.setViewportSize({ width: 844, height: 390 }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor(); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(500); return page; };
+  let page = await neuSeite();
+  const mitte = async (loc) => { await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); assert.ok(b && b.width > 0, 'sichtbar'); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const trifft = (loc, p) => loc.evaluate((e, q) => { const x = document.elementFromPoint(q.x, q.y); return !!x && (e === x || e.contains(x) || x.contains(e) && x.closest('.rk-pin, button, .rk-x') === e); }, p);
+  const viewBox = () => page.locator('.rk-svg').first().getAttribute('viewBox');
+  await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-quer.png` });
+  for (const art of ['Maus', 'Touch']) { if (art === 'Touch') { await page.close(); page = await neuSeite(); }
+    // Zoom
+    const plus = page.locator('.rk-zoom button').first(); const pz = await mitte(plus); assert.equal(await trifft(plus, pz), true, `${art}: Zoom-Knopf ist treffbar`); const vb0 = await viewBox();
+    if (art === 'Maus') await page.mouse.click(pz.x, pz.y); else await page.touchscreen.tap(pz.x, pz.y); await page.waitForTimeout(500); assert.notEqual(await viewBox(), vb0, `${art}: Zoom wirkt`);
+    // Pin → Ortsblatt
+    const pin = page.locator('.rk .rk-pin').first(); const pp = await mitte(pin); assert.equal(await trifft(pin, pp), true, `${art}: Pin treffbar`);
+    if (art === 'Maus') await page.mouse.click(pp.x, pp.y); else await page.touchscreen.tap(pp.x, pp.y); await page.locator('.rk-blatt').waitFor({ timeout: 4000 }); assert.equal(await page.locator('.lr-zd').isVisible(), true, `${art}: Stempel bleibt`);
+    // Blatt schließen
+    const x = page.locator('.rk-blatt .rk-x').first(); const px = await mitte(x); assert.equal(await trifft(x, px), true, `${art}: Schließen treffbar`);
+    if (art === 'Maus') await page.mouse.click(px.x, px.y); else await page.touchscreen.tap(px.x, px.y); await page.locator('.rk-blatt').waitFor({ state: 'hidden', timeout: 4000 }); }
+  // unterer Kartenbereich: nach dem Scrollen im Fenster, nichts verdeckt ihn
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200);
+  const unten = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const px = [k.left + k.width / 2, k.bottom - 12]; const e = document.elementFromPoint(px[0], px[1]); return { kb: Math.round(k.bottom), vh: innerHeight, drin: !!e && !!e.closest('.rk-karte'), zdUeber: !!e && !!e.closest('.lr-zd') }; });
+  assert.ok(unten.kb <= unten.vh + 1, `Kartenunterkante im Fenster (${unten.kb} / ${unten.vh})`); assert.equal(unten.drin, true, 'unterster Kartenstreifen trifft die Karte'); assert.equal(unten.zdUeber, false);
+  const r = await stempelFest(page, 'quer unten', { scroll: false }).catch(() => null); // Stempel ist oben, nach dem Scrollen evtl. außerhalb: nur Geometrie über der Karte
+});
+test('0.99.7 F (Immer sichtbar): lange Detailzeile (kein Grundtempo) und vergrößerte Schrift (130 %/150 %) bei 360 px – nichts abgeschnitten, kein Querrollen, Karte beginnt entsprechend tiefer, nichts überlappt; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const lang = ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02', nicht_bestimmbar_weil: 'keine_lerntage_bis_ziel' }, noetig_je_lerntag: 1.8, keine_lerntage_bis_ziel: false });
+  const kurz = await stempelSeite(t, 360, 844, {}); const h0 = await kurz.evaluate(() => ({ zh: Math.round(document.querySelector('.lr-zd').getBoundingClientRect().height), kt: Math.round(document.querySelector('.rk-karte').getBoundingClientRect().top + scrollY) })); await kurz.close();
+  const verlauf = [];
+  for (const faktor of [1, 1.3, 1.5]) { const page = await stempelSeite(t, 360, 844, { ziel: lang });
+    await page.evaluate((f) => { document.documentElement.style.fontSize = `${f * 100}%`; for (const e of document.querySelectorAll('.lr-zd, .lr-zd *')) { const c = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = `${(c * f).toFixed(2)}px`; } }, faktor); await page.waitForTimeout(400);
+    const m = await page.evaluate(() => { const z = document.querySelector('.lr-zd'), zr = z.getBoundingClientRect(), kr = document.querySelector('.rk-karte').getBoundingClientRect(); const kl = z.querySelector('.zd-klein'); const alle = [...z.querySelectorAll('.zd-text > *, .lr-zd-stempel')].map((e) => e.getBoundingClientRect());
+      return { zh: Math.round(zr.height), zr: Math.round(zr.right), vw: innerWidth, kt: Math.round(kr.top + scrollY), zb: Math.round(zr.bottom + scrollY), quer: document.documentElement.scrollWidth > innerWidth + 1, text: kl.innerText.trim().length, abgeschnitten: [...z.querySelectorAll('.zd-text p')].some((p) => p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1),
+        raus: alle.some((r) => r.right > innerWidth + 1 || r.left < -1 || r.bottom > zr.bottom + 1 + 8), ueberlapp: (() => { const s = z.querySelector('.lr-zd-stempel').getBoundingClientRect(), t = z.querySelector('.zd-text').getBoundingClientRect(); return !(s.right <= t.left + 1 || t.right <= s.left); })() }; });
+    assert.ok(m.text > 60, 'lange Detailzeile'); assert.equal(m.quer, false, `${faktor}: kein Querrollen`); assert.equal(m.abgeschnitten, false, `${faktor}: nichts abgeschnitten`); assert.equal(m.ueberlapp, false, `${faktor}: Stempel und Text überlappen nicht`); assert.equal(m.raus, false, `${faktor}: alles im Fenster`);
+    assert.ok(m.kt >= m.zb, `${faktor}: Karte beginnt unter dem Stempel (${m.kt} / ${m.zb})`); await stempelFest(page, `lang ${faktor}`);
+    verlauf.push({ faktor, zh: m.zh, kt: m.kt }); if (faktor === 1.5) await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-lang-360.png` }); await page.close(); }
+  assert.ok(verlauf[0].zh >= h0.zh && verlauf[2].zh >= verlauf[0].zh, 'Zeile wächst nur, wenn der Text es braucht'); assert.ok(verlauf[2].kt >= verlauf[0].kt, 'Karte beginnt entsprechend tiefer'); console.log('# 0.99.7 F lang/zoom 360x844:', JSON.stringify({ kurz: h0, verlauf }));
+});
+test('0.99.7 F (Immer sichtbar): Platz von Anfang an reserviert – „wird berechnet“ → Ergebnis ohne Sprung; ohne Ziel/ohne Feld kein Stempel und kein Leerraum; gemessene Höhen', async (t) => {
   const wb = { ziel_id: 12, titel: 'Klasse 5 fertig', status: 'aktiv', erreicht_gesichert: false, zieldatum: '2027-01-31', tempo_art: 'woche', lage: 'wird_berechnet', geschafft_am: null, bedingungen_gesamt: 2, gerechnet_am: null, stand_tag: null, stand_heute: false };
   const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(wb, { pflege: ZD_ZIEL('hinterher', { gerechnet_am: '2026-12-01T10:00:00Z', stand_heute: true }) }), verzoegerungJe: (a) => (a === 'schule_ziel_pflegen' ? 900 : 0), touch: true });
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/reise/1'); const z = page.locator('.lr-zd'); await z.waitFor(); await page.locator('.rk-karte').waitFor();
-  const mass = () => page.evaluate(() => { const zz = document.querySelector('.lr-zd').getBoundingClientRect(), k = document.querySelector('.rk-karte').getBoundingClientRect(); return { zt: Math.round(zz.top + scrollY), zh: Math.round(zz.height), kt: Math.round(k.top + scrollY), kh: Math.round(k.height) }; });
-  const vorher = await mass(); await z.focus(); await page.keyboard.press('Enter'); await page.locator('.lr-zd[data-lage="hinterher"]').waitFor(); await page.waitForTimeout(200); const nachher = await mass();
-  assert.deepEqual(nachher, vorher, 'kein Sprung zwischen „wird berechnet“ und Ergebnis'); assert.equal(await page.locator('.lr-zd').getAttribute('aria-expanded'), 'true', 'offen geblieben'); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, 'Fokus geblieben');
-  await page.close();
+  const mass = () => page.evaluate(() => { const zz = document.querySelector('.lr-zd').getBoundingClientRect(), k = document.querySelector('.rk-karte').getBoundingClientRect(); return { zt: Math.round(zz.top + scrollY), zh: Math.round(zz.height), kt: Math.round(k.top + scrollY), kh: Math.round(k.height), zwei: document.querySelectorAll('.lr-zd .zd-text p').length, klein: document.querySelector('.lr-zd .zd-klein')?.getClientRects().length > 0 }; });
+  const vorher = await mass(); assert.equal(vorher.zwei, 2); assert.equal(vorher.klein, true, 'zwei Zeilen von Anfang an'); await page.locator('.lr-zd[data-lage="hinterher"]').waitFor(); await page.waitForTimeout(300); const nachher = await mass();
+  assert.deepEqual(nachher, vorher, 'kein Sprung zwischen „wird berechnet“ und Ergebnis'); await page.close();
   const gemessen = {};
   for (const [name, ziel] of [['mit', ZD_ZIEL('im_plan')], ['ohne', null], ['feldfehlt', undefined]]) { const { page: p2 } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ziel), touch: true }); await p2.setViewportSize({ width: 390, height: 844 }); await p2.goto(origin + '/#/reise/1'); await p2.locator('.rk-karte').waitFor(); await p2.waitForTimeout(400);
     gemessen[name] = await p2.evaluate(() => { const zz = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte').getBoundingClientRect(); return { stempel: !!zz, zh: zz ? Math.round(zz.getBoundingClientRect().height) : 0, rand: zz ? Math.round(parseFloat(getComputedStyle(zz).marginTop) + parseFloat(getComputedStyle(zz).marginBottom)) : 0, kh: Math.round(k.height), kt: Math.round(k.top + scrollY), klasse: !!document.querySelector('.rk-mit-ziel') }; }); await p2.close(); }
   console.log('# 0.99.7 F gemessen 390x844:', JSON.stringify(gemessen));
   assert.equal(gemessen.mit.stempel, true); assert.equal(gemessen.ohne.stempel, false); assert.equal(gemessen.feldfehlt.stempel, false); assert.equal(gemessen.ohne.klasse, false); assert.equal(gemessen.feldfehlt.klasse, false);
-  assert.equal(gemessen.ohne.kh, gemessen.feldfehlt.kh); assert.equal(gemessen.ohne.kt, gemessen.feldfehlt.kt, 'ohne Ziel kein Leerraum'); const diff = gemessen.mit.kt - gemessen.ohne.kt; assert.equal(gemessen.ohne.kh - gemessen.mit.kh, diff, 'Karte endet unten gleich: um die Stempelhöhe niedriger'); assert.ok(diff >= gemessen.mit.zh + gemessen.mit.rand && diff <= gemessen.mit.zh + gemessen.mit.rand + 12, `Stempelzeile belegt ${diff} px`);
+  assert.equal(gemessen.ohne.kh, gemessen.feldfehlt.kh); assert.equal(gemessen.ohne.kt, gemessen.feldfehlt.kt, 'ohne Ziel kein Leerraum');
+  const diff = gemessen.mit.kt - gemessen.ohne.kt; assert.equal(gemessen.ohne.kh - gemessen.mit.kh, diff, 'Karte endet unten gleich: um die Stempelhöhe niedriger'); assert.ok(diff >= gemessen.mit.zh + gemessen.mit.rand && diff <= gemessen.mit.zh + gemessen.mit.rand + 12, `Stempelzeile belegt ${diff} px`);
 });
 // Nacharbeit zu 1417 (direkter Positivtest, vorher verloren): sicherer Anker (Cockpit liefert heute = jüngster Tag aus tage) und letzter Lerntag mehr als 2 Tage zurück →
 // „zuletzt am …“, gedämpft (Klasse alt); bei letztem Lerntag heute/gestern: „zuletzt heute/gestern“ ohne Dämpfung
@@ -11507,7 +11555,7 @@ test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt
 
 // ---------- 0.99.8: Einstellungsseite des Lehrers (EINST-S1) – Server nachgebaut nach inhalte/plan/einst-s1-schnittstelle.md ----------
 const EI_FOTOS = '/home/claude/arbeit/0998-fotos';
-function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0 } = {}) {
+function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false } = {}) {
   const num = (key, gruppe, titel, min, max, schritt, std, extra = {}) => ({ schluessel: key, gruppe, untergruppe: extra.untergruppe ?? null, einstellbar: 'ja', stufe: 1, block: null, typ: 'zahl', json_typ: null, min, max, schritt, standard: std, aus_wert: null, hat_aus: false,
     risiko: 'niedrig', wirkung_ab: 'sofort', abhaengigkeit: [], schreibbar: true, titel, erklaerung: `Erklärung zu ${titel}.`, einheit: extra.einheit ?? 'Sterne', wirkung_hinweis: extra.wh ?? '', risiko_grund: 'ändert nur die Anzeige', ...extra });
   const regeln = [num('cockpit_fehler', 'besprechen', 'Zu besprechen ab … Fehlern', 1, 10, 1, 2, { einheit: 'Fehler', wh: 'Das Cockpit rechnet bei jedem Öffnen neu.' }), num('cockpit_lerntage', 'besprechen', 'Zeitraum des Cockpits: letzte … Lerntage', 3, 60, 1, 20, { einheit: 'Lerntage' }),
@@ -11546,14 +11594,14 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
     const r = { ok: true, geaendert, anfrage_id: d.anfrage_id, gruppe_nr: nr, am: am(), aenderungen: ae, hinweise }; st.anfragen.set(d.anfrage_id, { sig, r }); return r; };
   const f = (aktion, e, d) => {
     if (aktion === 'schule_einstellungen_lesen') { st.calls.push({ aktion }); if (nichtBerechtigt) throw new Error('EINST_NICHT_BERECHTIGT: nur Eltern/Lehrer ohne einzelnes Kind'); return lesen(); }
-    if (aktion === 'schule_einstellungen_setzen') { st.calls.push({ aktion, ...structuredClone(d) }); if (st.besetzt > 0) { st.besetzt--; throw new Error('EINST_BESETZT: Regeln werden gerade geändert'); } { const r0 = setzen(d); if (st.kurz > 0) { st.kurz--; return { ok: true }; } return r0; } }
+    if (aktion === 'schule_einstellungen_setzen') { st.calls.push({ aktion, ...structuredClone(d) }); if (st.besetzt > 0) { st.besetzt--; throw new Error('EINST_BESETZT: Regeln werden gerade geändert'); } { if (st.kurz > 0 && kurzOhne) { st.kurz--; return { ok: true }; } const r0 = setzen(d); if (st.kurz > 0) { st.kurz--; return { ok: true }; } return r0; } }
     return undefined; };
   f.neueAktionen = true; f.st = st; f.setzen = setzen;
   f.aussen = (k, w) => { const alt0 = st.wert[k]; st.wert[k] = w; st.rev[k]++; st.verlauf.unshift({ am: am(), wer: 'aussen:postgres', anfrage_id: null, gruppe_nr: null, schluessel: k, art: 'aussen', alt: alt0, alt_vorhanden: true, neu: w, neu_vorhanden: true, revision_vorher: st.rev[k] - 1, revision: st.rev[k], wirkt_ab: 'sofort', bestaetigt: false }); };
   return f;
 }
 const eiOeffnen = async (t, b, h, opt = {}) => { const srv = eiServer(opt); const { page } = await setup(t, { anpassen: srv, rolle: opt.rolle }); if (opt.verzoegere) await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_setzen') await new Promise((f) => setTimeout(f, opt.verzoegere)); await route.fallback(); });
-  if (opt.verliere !== undefined || true) await page.route('**/functions/v1/lernen-api/**', async (route) => { const b0 = JSON.parse(route.request().postData() || '{}');
+  if (opt.verliere !== undefined || true) await page.route('**/functions/v1/lernen-api/**', async (route) => { const b0 = JSON.parse(route.request().postData() || '{}'); if (b0.aktion === 'schule_einstellungen_lesen' && srv.st.lesenMs) await new Promise((f) => setTimeout(f, srv.st.lesenMs));
     if (b0.aktion === 'schule_einstellungen_setzen' && srv.st.verliere > 0) { srv.st.verliere--; srv.st.calls.push({ aktion: b0.aktion, ...structuredClone(b0.daten) }); try { srv.setzen(b0.daten); } catch { /* Antwort geht verloren */ } await route.abort('failed'); return; } await route.fallback(); });
   await page.addInitScript(() => { globalThis.lernEinstBesetztMs = 40; });
   await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); return { page, srv }; };
@@ -11776,4 +11824,60 @@ test('0.99.8 Einstellungen (1421 e): Kontrast im dunklen Modus – alle sichtbar
   srv.st.besetzt = 3; await page.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).click(); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.getByRole('button', { name: 'Gleich noch einmal' }).waitFor(); alle.push(await messen('besetzt'));
   const schlecht = alle.flatMap((x) => x.out); console.log('# Kontrast dunkel, kleinster Wert je Zustand:', JSON.stringify(alle.map((x) => x.min))); await page.screenshot({ path: `${EI_FOTOS}/dunkel-besetzt-390.png`, fullPage: false });
   assert.deepEqual(schlecht, [], 'Kontrast dunkel');
+});
+
+// ---------- 0.99.8 Einstellungen: Nachbesserung nach Gegenprüfung 1425 (Auftragsnummer je Einheit, Zustandstabelle, Doppelklick-Schutz) ----------
+test('0.99.8 Einstellungen (1425-1): das Angebot „Wiederherstellen“ verschwindet, sobald irgendein Wert geändert wird – ein gesperrtes Feld kann nie durch einen alten Entwurf überschrieben werden (Antwort zurückgehalten)', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844, { verzoegere: 1500 }); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler');
+  await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); assert.equal(await w.inputValue(), '4'); await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.goBack(); await page.locator('.ei-entwurf').waitFor();
+  assert.equal(await w.inputValue(), '2'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); assert.equal(await page.locator('.ei-entwurf').count(), 0, 'Angebot weg, sobald ein Wert geändert wird'); assert.equal(await w.inputValue(), '3');
+  await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Speichert …' }).waitFor(); assert.equal(await w.isDisabled(), true); assert.equal(await page.locator('[data-ei="entwurf:ja"]').count(), 0, 'während des Auftrags kein Wiederherstellen');
+  await r.locator('.ei-ok').waitFor(); assert.equal(await w.inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 3); assert.equal(eiCalls(srv).length, 1);
+  { // Das Angebot steht, ein Speichern ohne Änderung ist nicht möglich; „Zurücksetzen“ in der Info zählt als Änderung und lässt das Angebot ebenfalls verschwinden
+    const { page: p2 } = await eiOeffnen(t, 390, 844); await p2.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await p2.goto(origin + '/#/lernen'); await p2.locator('#main').waitFor(); await p2.goBack(); await p2.locator('.ei-entwurf').waitFor();
+    await p2.locator('#ei-r-cockpit_lerntage .ei-infoknopf').click(); await p2.locator('.ei-entwurf').waitFor(); await p2.getByRole('searchbox', { name: 'Einstellung suchen' }).fill('Tipp'); assert.equal(await p2.locator('.ei-entwurf').count(), 1, 'Info, Suche und Filter ändern das Angebot nicht'); }
+});
+test('0.99.8 Einstellungen (1425-2): zweimal „Stand prüfen“ und überlappender Neuversand – nur EIN Lesen, nie eine falsche Speicherbestätigung (leere Liste ist nie Erfolg)', async (t) => {
+  { // Schreibantwort unvollständig UND nichts gespeichert; beide Leseantworten (zurückgehalten) liefern den alten Stand 2
+    const { page, srv } = await eiOeffnen(t, 390, 844, { kurzAntwort: 1, kurzOhne: true }); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor();
+    srv.st.lesenMs = 1200; const l0 = eiCalls(srv, 'schule_einstellungen_lesen').length, s0 = eiCalls(srv).length;
+    await page.evaluate(() => { const finden = (x) => [...document.querySelectorAll('#ei-r-cockpit_fehler button')].find((b) => b.textContent.trim() === x); window.__nochmal = finden('Nochmal senden'); const b = finden('Stand prüfen'); b.click(); b.click(); });
+    await r.getByRole('button', { name: 'Prüft den Stand …' }).waitFor(); await page.evaluate(() => { window.__nochmal.click(); window.__nochmal.click(); }); await page.waitForTimeout(2000);
+    assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length - l0, 1, 'nur ein Lesen'); assert.equal(eiCalls(srv).length - s0, 0, 'kein Neuversand während der Prüfung'); assert.equal(await r.locator('.ei-ok').count(), 0, 'kein „Gespeichert“'); assert.equal(await w.inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 2);
+    assert.equal(await r.getByRole('button', { name: 'Speichern' }).isEnabled(), true, 'Eingabe bleibt als ungespeichert erkennbar'); }
+  { // Schreibantwort unvollständig, aber gespeichert: Standprüfung bestätigt genau einmal
+    const { page, srv } = await eiOeffnen(t, 390, 844, { kurzAntwort: 1 }); const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor();
+    const l0 = eiCalls(srv, 'schule_einstellungen_lesen').length; await page.evaluate(() => { const b = [...document.querySelectorAll('#ei-r-cockpit_fehler button')].find((x) => x.textContent.trim() === 'Stand prüfen'); b.click(); b.click(); }); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length - l0, 1); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 3); }
+});
+const EI_KNOPF_SENDET = /Speichern|Gleich noch einmal|Nochmal senden|trotzdem/;
+const EI_ZUSTAND = {
+  ruhig: { opt: {}, hin: async () => {} },
+  'geändert': { opt: {}, hin: async (p) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); } },
+  speichert: { opt: { verzoegere: 1500 }, hin: async (p, r) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Speichert …' }).waitFor(); }, extraSetzen: 1 },
+  gespeichert: { opt: {}, hin: async (p, r) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-ok').waitFor(); await p.waitForTimeout(300); } },
+  abgelehnt: { opt: { hartMax: { cockpit_fehler: 2 } }, hin: async (p, r) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-fehler').first().waitFor(); } },
+  veraltet: { opt: {}, hin: async (p, r, srv) => { srv.aussen('cockpit_fehler', 6); await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.locator('.ei-veraltet').waitFor(); } },
+  besetzt: { opt: { besetzt: 3 }, hin: async (p, r) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Gleich noch einmal' }).waitFor(); } },
+  ungewiss: { opt: { verliere: 1 }, hin: async (p, r) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor(); } },
+  'prüft Stand': { opt: { verliere: 1 }, hin: async (p, r, srv) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor(); srv.st.lesenMs = 1500; await r.getByRole('button', { name: 'Stand prüfen' }).click(); await r.getByRole('button', { name: 'Prüft den Stand …' }).waitFor(); }, extraLesen: 1 },
+  'Entwurf-Angebot': { opt: {}, hin: async (p) => { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await p.goto(origin + '/#/lernen'); await p.locator('#main').waitFor(); await p.goBack(); await p.locator('.ei-entwurf').waitFor(); } },
+};
+test('0.99.8 Einstellungen (1425-3): für JEDEN Zustand der Einheit wird JEDER bedienbare Knopf doppelt ausgelöst – höchstens ein Aufruf, keine falsche Erfolgsmeldung, Anzeige == bestätigter oder als ungespeichert markierter Wert', async (t) => {
+  const sel = '#ei-r-cockpit_fehler button:not(:disabled), .ei-entwurf button:not(:disabled)'; const berichte = [];
+  for (const [name, z] of Object.entries(EI_ZUSTAND)) {
+    const oeffnen = async () => { const o = await eiOeffnen(t, 390, 844, z.opt); await o.page.locator('#ei-r-cockpit_fehler').waitFor(); await z.hin(o.page, o.page.locator('#ei-r-cockpit_fehler'), o.srv); return o; };
+    const o0 = await oeffnen(); const labels = await o0.page.evaluate((q) => [...new Set([...document.querySelectorAll(q)].map((b) => b.getAttribute('aria-label') || b.textContent.trim()))], sel); await o0.page.close();
+    assert.ok(labels.length > 0 || ['speichert', 'prüft Stand'].includes(name), `${name}: Knöpfe gefunden`);
+    for (const label of labels) {
+      const { page, srv } = await oeffnen(); const s0 = eiCalls(srv).length, l0 = eiCalls(srv, 'schule_einstellungen_lesen').length;
+      const geklickt = await page.evaluate(([q, l]) => { const b = [...document.querySelectorAll(q)].find((x) => (x.getAttribute('aria-label') || x.textContent.trim()) === l); if (!b) return false; b.click(); b.click(); return true; }, [sel, label]); assert.equal(geklickt, true, `${name} / ${label}`);
+      await page.waitForTimeout(2300);
+      const gesendet = eiCalls(srv).length - s0, erlaubt = (EI_KNOPF_SENDET.test(label) ? 1 : 0) + (z.extraSetzen || 0); assert.ok(gesendet <= erlaubt, `${name} / ${label}: ${gesendet} Schreibaufrufe, erlaubt ${erlaubt}`);
+      if (/Stand prüfen/.test(label)) assert.ok(eiCalls(srv, 'schule_einstellungen_lesen').length - l0 <= 1 + (z.extraLesen || 0), `${name} / ${label}: höchstens ein Lesen`);
+      const reg = page.locator('#ei-r-cockpit_fehler'); const w = Number(await eiWert(page, EI_FEHLER_T).inputValue()), sw = srv.st.wert.cockpit_fehler; const ok = await reg.locator('.ei-ok').count();
+      if (ok) assert.equal(w, sw, `${name} / ${label}: „Gespeichert“ nur mit gleichem Serverwert (${w} / ${sw})`);
+      else if (w !== sw) { const marker = await reg.evaluate((e) => e.classList.contains('dirty') || e.classList.contains('ungewiss') || e.classList.contains('abgelehnt') || !!e.querySelector('.ei-akt button, .ei-veraltet')); assert.equal(marker, true, `${name} / ${label}: Anzeige ${w} ≠ Server ${sw}, aber nicht als ungespeichert markiert`); }
+      berichte.push(`${name}/${label}:${gesendet}`); await page.close(); }
+  }
+  console.log('# 1425-3 Matrix:', berichte.length, 'Zustand/Knopf-Paare doppelt ausgelöst');
 });

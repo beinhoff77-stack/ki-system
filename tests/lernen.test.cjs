@@ -27,7 +27,7 @@ function inhaltStabil(datei) {
   return fs.readFileSync(datei, 'utf8');
 }
 const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
-let einstSchalterAn = true;
+let einstSchalterAn = true, besprSchalterAn = true;
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
@@ -39,7 +39,7 @@ before(async () => {
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
     // 0.99.8: Die Einstellungsseite ist im Code abgeschaltet (LERN_EINSTELLUNGEN_AN = false); ihre Tests laufen mit eingeschaltetem Schalter – nur der Testserver setzt ihn beim Ausliefern von lernen.js (einstSchalterAn = false für den Aus-Test)
-    if (name === '/lernen.js' && einstSchalterAn) { res.end(fs.readFileSync(file, 'utf8').replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;')); return; }
+    if (name === '/lernen.js' && (einstSchalterAn || besprSchalterAn)) { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); if (besprSchalterAn) q = q.replace('const LERN_BESPR_NEHMEN_AN = false;', 'const LERN_BESPR_NEHMEN_AN = true;'); res.end(q); return; } // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
     res.end(fs.readFileSync(file));
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -955,21 +955,21 @@ test('Info-Seite neu: zehn Abschnitte, Inhalt mit zehn Sprüngen, jedes Sprungzi
   assert.equal(await page.locator('#info-inhalt').getByText('(ⓘ im Lehrplan)').count(), 1);
   { const hh = await page.locator('#info-inhalt li', { hasText: 'Stufen' }).evaluate((x) => Math.round(x.getBoundingClientRect().height)); assert.ok(hh <= 46, `Inhalt „Stufen“ bricht am Handy nicht um (${hh} px)`); }
   { const alles = (await page.locator('.lern-info-frage').allInnerTexts()).join(' '); assert.doesNotMatch(alles, /Einstellungsseite|Einstellungen\./, 'abgeschaltete Einstellungsseite wird nirgends beschrieben'); assert.doesNotMatch(alles, /unter „Verwalten“[^.]*Einstellungen/);
-    assert.match(alles, /bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“/, 'Wortlaut wie der Knopf der Besprechungsseite'); }
+    assert.doesNotMatch(alles, /Aus der Besprechung nehmen/, 'abgeschaltete Aktion: der Info-Text nennt den Knopf nicht als vorhanden'); assert.match(alles, /Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht\. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung\./); }
   // Verweis im Text (Besprechen → oben)
   await page.locator('#info-besprechen a', { hasText: 'oben' }).click(); assert.equal(await page.locator('#info-wackelt').evaluate((d) => d.open), true);
 });
 test('Info-Seite neu: Ⓘ „Stufe“ im Lehrplan führt weiter auf #/info/stufen', async () => {
   const q = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); assert.ok(q.includes("href: '#/info/stufen'"));
 });
-test('Info-Seite neu: Abschnitt „Besprechen“ – fünf Schritte, Kästen Nachprüfung und Planungs-Tipp, Knopf „Aus der Besprechung nehmen“, keine Einstellungsseite', async (t) => {
+test('Info-Seite neu: Abschnitt „Besprechen“ – fünf Schritte, Kästen Nachprüfung und Planungs-Tipp, Hinweis „noch nicht“ statt Knopf, keine Einstellungsseite', async (t) => {
   const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + '/#/info/besprechen'); await page.locator('#info-besprechen[open]').waitFor();
   const b = page.locator('#info-besprechen');
   assert.deepEqual(await b.locator('.lern-info-inhalt-text > h4').allInnerTexts(), ['1. Wo anfangen', '2. Etappen auswählen', '3. Die Besprechungsseite', '4. Abschließen', '5. Nicht alles geschafft']);
   assert.deepEqual(await b.locator('aside.lern-info-kasten h4').allInnerTexts(), ['Die Nachprüfung', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)']);
   const bt = (await b.innerText()).replace(/\s+/g, ' ');
-  assert.ok(bt.includes('In der Besprechung gibt es bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“.'));
+  assert.ok(bt.includes('Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht.') && !bt.includes('Aus der Besprechung nehmen'), 'abgeschaltete Aktion: Info-Text nennt den Knopf nicht als vorhanden');
   assert.doesNotMatch(bt, /kann die App in dieser Fassung nicht|nur über Umwege/);
   assert.ok(bt.includes('Es gibt immer nur eine offene Besprechung pro Kind.') && bt.includes('Gezählt werden bis zu 3 Antworten (Standard)'));
   // keine Einstellungsseite: das Wort „Einstellungen“ kommt auf der ganzen Seite nicht vor (die Kind-Funktion „Einstellen (⚙)“ gibt es)
@@ -12175,4 +12175,17 @@ test('0.99.8 Aus der Besprechung nehmen: an Sitzung und Zugang gebunden – Zuga
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0, 'spätes „Ja“ unter dem neuen Zugang sendet nichts'); }
   { const { page, srv } = await bsStart(t, 390, 844); await bsRaus(page, 0).click(); await page.getByRole('alertdialog').waitFor(); await page.evaluate(() => { location.hash = '#/kind/1-wackelt'; }); await page.getByRole('alertdialog').waitFor({ state: 'detached' });
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0); }
+});
+
+test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Schalter LERN_BESPR_NEHMEN_AN = false im ausgelieferten Code): in der Besprechung kein solcher Knopf, kein Request mit entfernen', async (t) => {
+  besprSchalterAn = false;
+  try {
+    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Standard aus');
+    const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'kein Knopf'); assert.equal(await page.locator('.bs-raus').count(), 0);
+    assert.equal(await page.evaluate(() => lernSitzungsHaken.size), 0, 'kein Sitzungsende-Haken registriert');
+    await page.evaluate(() => { document.querySelector('.bs-block'); }); await page.waitForTimeout(300);
+    assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'kein entfernen-Request');
+    assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen unverändert');
+  } finally { besprSchalterAn = true; }
 });

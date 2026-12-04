@@ -6719,7 +6719,7 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.'],
     ['h4', '5. Nicht alles geschafft'],
     ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
-    ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder herausnehmen: In der Besprechung gibt es bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“.']]],
+    ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung.']]],
     ['kasten', 'hinweis', 'Die Nachprüfung', [
       ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.'],
       ['ul', [
@@ -8346,7 +8346,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   const da = () => document.body.contains(wurzel);
   // 0.99.8 „Aus der Besprechung nehmen“: gebunden an die Sitzung/den Zugang, in dem die Ansicht entstand – vor jedem Versand und nach Dialog/Antwort geprüft; Sitzungsende schließt den Dialog
   const aktiv = () => !S.ende && (store.token || null) === S.tok;
-  lernSitzungsHaken.add(() => { S.ende = true; for (const f of [...S.dialoge]) f(false); S.dialoge.clear(); });
+  if (LERN_BESPR_NEHMEN_AN) lernSitzungsHaken.add(() => { S.ende = true; for (const f of [...S.dialoge]) f(false); S.dialoge.clear(); });
   const breit = matchMedia('(min-width: 1000px)');
   const ek = (e) => `${e.einheit_id}.${e.lernziel}`;
   // Lesen getrennt vom Schreiben (wie Urteil 1365 im Cockpit): scheitert das Lesen bei schon geladener Seite, bleibt ein Hinweis „nicht aktuell – Erneut laden“ (S.veraltet)
@@ -8386,6 +8386,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   };
   // Etappe, die noch nicht „Besprochen“ ist, wieder aus der offenen Besprechung nehmen (schule_cockpit_besprechung_etappe mit entfernen: true); eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe
   const nehmen = async (e, { bestaetigt = false } = {}) => {
+    if (!LERN_BESPR_NEHMEN_AN) return; // abgeschaltet
     const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv()) return;
     if (!bestaetigt) { const ja = await lernFrageDialog({ titel: 'Etappe aus der Besprechung nehmen?', koerper: [el('p', {}, `„${t}“: Sie steht dann wieder oben in „Was wackelt“.`)], ja: 'Aus der Besprechung nehmen', nein: 'Abbrechen', sitzung: S, beiAnsichtwechsel: true });
       if (!ja || !aktiv() || S.schreibt.has(k)) return; }
@@ -8473,7 +8474,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
         ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
         ...wegZeile(`n:${k}`, n)) : null),
       offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null,
-      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
+      LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
   };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
@@ -9642,6 +9643,8 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
 const LERN_EINSTELLUNGEN_AN = false;
+// Zweiter Schalter (Urteil 1437): „Aus der Besprechung nehmen“ ist im Code, aber ABGESCHALTET. Bei false wird der Knopf nirgends gezeichnet, es geht kein Aufruf mit entfernen: true hinaus und der Sitzungsende-Haken dafür wird nicht registriert.
+const LERN_BESPR_NEHMEN_AN = false;
 const lernEiDialog = lernFrageDialog;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.

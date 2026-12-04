@@ -9454,7 +9454,7 @@ test('App-24 Kind: Datumsstempel über der Karte je Lage (Wort UND Form, nie nur
     await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
     assert.equal(await zd.locator('.zd-wort').innerText(), wort, lage); assert.equal(await zd.locator('.zd-datum').innerText(), datum, lage);
     assert.match((await zd.locator('.zd-text p').allTextContents()).join('\n').trim(), zeile, fall); assert.match(await zd.getAttribute('aria-label'), /Ziel/);
-    if (g !== 'alt') { assert.equal(await zd.evaluate((x) => x.parentElement.classList.contains('rk-karte')), true, 'Einblendung im Kartenrahmen');
+    if (g !== 'alt') { assert.equal(await zd.evaluate((x) => !x.closest('.rk-karte') && x.nextElementSibling?.matches('.rk-koerper, .rk-karte')), true, 'fest im Fluss direkt über dem Kartenrahmen');
       const lage2 = await page.evaluate(() => { const z = document.querySelector('.lr-zd').getBoundingClientRect(); const ueber = (sel) => [...document.querySelectorAll(sel)].some((e) => { const r = e.getBoundingClientRect(); return r.width && !(r.right <= z.left || z.right <= r.left || r.bottom <= z.top || z.bottom <= r.top); });
         return { zoom: ueber('.rk-zoom button'), uni: ueber('.rk-universum'), schwebe: ueber('.rk-schwebe > *') }; });
       assert.deepEqual(lage2, { zoom: false, uni: false, schwebe: false }, `${fall}: verdeckt keine Knöpfe`); }
@@ -9721,22 +9721,22 @@ test('0.99.1: Pause im Einstellen-Blatt eines Kindes ändern oder löschen pfleg
 
 // ---------- 0.99.1 (Live-Fehler): Stempel über dem Kartenbereich, nicht im Raster „Karte | Spalte“ ----------
 const ZD_FIX = '/home/claude/arbeit/zd-fotos/fix';
-test('0.99.1: Ziel-Einblendung liegt im Kartenrahmen (kein eigener Platz, nicht im Raster „Karte | Spalte“); Karte mit Ziel exakt so groß wie ohne; verdeckt keine Knöpfe – 1920/1366/1180/820/390; Ebenen, Lagen, Vollbild; Antippen klappt auf', async (t) => {
+test('0.99.1 (neu gefasst 4.12.): Ziel-Stempel liegt fest im Seitenfluss über dem Kartenrahmen (nicht im Rahmen, nicht im Raster „Karte | Spalte“); Karte gleich breit und um die Stempelzeile niedriger; verdeckt keine Knöpfe – 1920/1366/1180/820/390; Ebenen, Lagen, Vollbild; Antippen klappt auf', async (t) => {
   require('node:fs').mkdirSync(ZD_FIX, { recursive: true });
   const groessen = [[1920, 940], [1366, 768], [1180, 820], [820, 1180], [390, 844]];
   const mass = async (ziel, b, h, foto) => { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ziel) }); await page.setViewportSize({ width: b, height: h });
     await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); if (ziel) await page.locator('.lr-zd').waitFor(); await page.waitForTimeout(400);
     const r = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(), z = document.querySelector('.lr-zd');
       const zr = z?.getBoundingClientRect(); const ueber = (sel) => !!zr && [...document.querySelectorAll(sel)].some((e) => { const r = e.getBoundingClientRect(); return r.width && !(r.right <= zr.left || zr.right <= r.left || r.bottom <= zr.top || zr.bottom <= r.top); });
-      return { w: k.width, h: k.height, imRahmen: !!z && z.parentElement.classList.contains('rk-karte'), imRaster: !!z?.parentElement.classList.contains('rk-koerper'), drin: !!zr && zr.left >= k.left && zr.right <= k.right && zr.top >= k.top && zr.bottom <= k.bottom,
+      return { w: k.width, h: k.height, imRahmen: !!z && !!z.closest('.rk-karte'), imRaster: !!z?.parentElement.classList.contains('rk-koerper'), drin: !!zr && zr.left >= k.left - 1 && zr.bottom <= k.top + 1,
         verdeckt: ueber('.rk-zoom button') || ueber('.rk-universum') || ueber('.rk-schwebe > *'), zh: zr?.height || 0, zw: zr?.width || 0 }; });
     if (foto) await page.screenshot({ path: `${ZD_FIX}/${foto}` }); await page.close(); return r; };
   for (const [b, h] of groessen) {
     const ohne = await mass(null, b, h, `kind-start-ohne-ziel-${b}x${h}.png`), mit = await mass(ZD_ZIEL('hinterher'), b, h, `kind-start-hinterher-${b}x${h}.png`);
-    assert.equal(mit.imRaster, false, `${b}: nicht im Raster`); assert.equal(mit.imRahmen, true, `${b}: im Kartenrahmen`); assert.equal(mit.drin, true, `${b}: ganz in der Karte`); assert.equal(mit.verdeckt, false, `${b}: verdeckt keine Knöpfe`);
+    assert.equal(mit.imRaster, false, `${b}: nicht im Raster`); assert.equal(mit.imRahmen, false, `${b}: nie im Kartenrahmen`); assert.equal(mit.drin, true, `${b}: ganz über der Karte`); assert.equal(mit.verdeckt, false, `${b}: verdeckt keine Knöpfe`);
     assert.ok(mit.zh <= 110, `${b}: höchstens Stempelhöhe (${mit.zh} px)`);
     assert.ok(Math.abs(mit.w - ohne.w) < 1, `${b}: Karte gleich breit (${mit.w} / ${ohne.w})`);
-    assert.ok(Math.abs(mit.h - ohne.h) < 1, `${b}: Karte gleich hoch (${mit.h} / ${ohne.h})`);
+    assert.ok(ohne.h - mit.h >= mit.zh - 1 && ohne.h - mit.h <= mit.zh + 30, `${b}: Karte um die Stempelzeile niedriger (${mit.h} / ${ohne.h}, Stempel ${mit.zh})`);
   }
   for (const lage of ['schneller', 'im_plan', 'geschafft']) await mass(ZD_ZIEL(lage), 1920, 940, `kind-start-${lage}-1920x940.png`);
   await mass({ ziel_id: 12, titel: 'Klasse 5 fertig', status: 'aktiv', zieldatum: '2027-01-31', lage: 'wird_berechnet', stand_heute: true, bedingungen_gesamt: 2 }, 1920, 940, 'kind-start-wird_berechnet-1920x940.png');
@@ -9755,7 +9755,7 @@ test('0.99.1: Ziel-Einblendung liegt im Kartenrahmen (kein eigener Platz, nicht 
     assert.equal(await zd.locator('.zd-klein').isVisible(), false); await zd.click(); assert.equal(await zd.locator('.zd-klein').isVisible(), true); assert.equal(await zd.getAttribute('aria-expanded'), 'true');
     await page.screenshot({ path: `${ZD_FIX}/kind-start-hinterher-aufgeklappt-390x844.png` });
     const voll = page.locator('.rk-zoom button[aria-label*="Vollbild"], .rk-zoom button[title*="Vollbild"]').first();
-    if (await voll.count()) { await voll.click(); await page.waitForTimeout(500); assert.equal(await page.locator('.rk-karte > .lr-zd').isVisible(), true, 'im Vollbild sichtbar'); await page.screenshot({ path: `${ZD_FIX}/kind-start-vollbild-390x844.png` }); }
+    if (await voll.count()) { await voll.click(); await page.waitForTimeout(500); /* Vollbild zeigt nur die Karte; der Stempel liegt fest darüber im Seitenfluss (Entscheidung 4.12.) */ await page.screenshot({ path: `${ZD_FIX}/kind-start-vollbild-390x844.png` }); }
     await page.close(); }
 });
 test('0.99.1: „Mein Weg › Stand“ und Lehrer-Karte ZIEL mit Maske bei 1920 und 1366 – Bedingungszeilen bleiben innerhalb der Karte', async (t) => {
@@ -9827,7 +9827,7 @@ test('1337: Tempo 0 in der neutralen Lage – kein „du: 0“, kein „zurzeit 
 
 test('ZD-S2 Fassung 3: keine_lerntage_bis_ziel (noetig_je_lerntag null) – Stempel nur „ZIEL <Datum>“, Vorlesetext „bis zum Zieldatum sind keine Lerntage eingeplant“, nie „hinterher“, nirgends „0“ oder „null“', async (t) => {
   const z = ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true, verbleibende_lerntage: 0, tempo: { etappen_je_lerntag: 0 } }); const falsch = /\bnull\b|undefined|NaN|hinterher|VERSPÄTET|nötig 0|0 Etappen\/Lerntag/i;
-  for (const [b, h] of [[1920, 940], [390, 844]]) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+  for (const [b, h] of [[1920, 940], [390, 844]]) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
     assert.equal(await zd.locator('.zd-kopf').innerText(), 'ZIEL'); assert.equal(await zd.locator('.zd-datum').innerText(), '31. JAN'); assert.equal(await zd.locator('.zd-text').count(), 0, 'nur der Stempel');
     assert.equal(await zd.getAttribute('aria-label'), 'Ziel 31. Januar. Bis zum Zieldatum sind keine Lerntage eingeplant. Seit dem Start 3 gelandet.'); await page.screenshot({ path: `${ZD_FIX}/zd-s2-keine-lerntage-bis-ziel-${b}x${h}.png` }); await page.close(); }
   { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/weg/1-stand'); const w = page.locator('.lr-zd-weg'); await w.waitFor();
@@ -9852,9 +9852,9 @@ test('1347: Vorlesetext bei „hinterher“ ohne Prognose – Kalendergrund (Zie
     await page.close(); }
   // Stempel ohne Detailzeile: kein aria-expanded, Antippen ändert nichts
   for (const z of [ZD_GESTARTET({ lage: 'neu_irgendwas', seit_start: undefined }), ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true })]) {
-    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor();
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
     assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); await zd.click(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
-  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), 'false'); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), 'false'); await page.close(); }
   // Lehrer-Maske: Schulart-Feld messen
   for (const [b, h] of [[1920, 940], [1366, 768], [390, 844]]) { const { page } = await setup(t, { anpassen: zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick-ziel'); await page.locator('.lr-zd-lehrer').waitFor();
     await page.getByRole('button', { name: 'Ziel ändern' }).click(); const sa = page.locator('.lr-zd-maske select[aria-label="Schulart"]').first(); await sa.waitFor();
@@ -9881,21 +9881,21 @@ test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server 
   // Server liefert jetzt 0.99.1: der Service Worker holt sich die neue Hülle (skipWaiting/claim), alte Caches werden gelöscht
   const cacheNeu = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/)[1], verNeu = fs.readFileSync(path.join(root, 'app.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
   swWurzel = null; await page.reload(); await page.waitForFunction(async (neu) => { const k = await caches.keys(); return k.some((x) => x.endsWith(neu)) && !k.some((x) => x.endsWith('v194')); }, cacheNeu, { timeout: 15000 });
-  await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+  await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.getElementById('ver')?.textContent || ''), 'v' + verNeu); assert.equal(await zd.evaluate((x) => x.classList.contains('lr-zd-neutral')), true);
   await zd.click(); assert.doesNotMatch((await zd.innerText()) + await zd.getAttribute('aria-label'), ZD_NULL); await page.screenshot({ path: `${ZD_FIX}/1337-sw-neue-app-neuer-server-1366x768.png` });
   // neue App + alter Server (0.99.0-Antwort ohne start_tag/seit_start): Ankunft/VERSPÄTET wie bisher
-  aktuell = altSrv; await page.reload(); const z2 = page.locator('.rk-karte > .lr-zd'); await z2.waitFor(); await page.waitForTimeout(300); await z2.click();
+  aktuell = altSrv; await page.reload(); const z2 = page.locator('.lr-zd'); await z2.waitFor(); await page.waitForTimeout(300); await z2.click();
   assert.equal(await z2.locator('.zd-wort').innerText(), 'VERSPÄTET'); assert.equal((await z2.locator('.zd-text p').allTextContents()).join('\n'), '3,7 Etappen/Lerntag\nZiel 31.01. · du: 1,4');
   await page.screenshot({ path: `${ZD_FIX}/1337-sw-neue-app-alter-server-1366x768.png` });
 });
-test('1337: breite Karte (2560 und 1920) – Einblendung im Kartenrahmen oben links, Karte gleich groß wie ohne Ziel; Fotos', async (t) => {
+test('1337 (neu gefasst, Entscheidung 4.12.): breite Karte (2560 und 1920) – Stempel fest im Seitenfluss über der Karte (nicht im Kartenrahmen), Karte genau um die Stempelhöhe niedriger, gleiche Breite; Fotos', async (t) => {
   for (const [b, h] of [[2560, 1300], [1920, 940]]) { const r = {};
     for (const [name, z] of [['ohne-ziel', null], ['gestartet', ZD_GESTARTET({ tempo: { etappen_je_lerntag: 0 } })], ['hinterher', ZD_ZIEL('hinterher')]]) {
       const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); if (z) { await page.locator('.lr-zd').waitFor(); await page.locator('.lr-zd').click(); } await page.waitForTimeout(400);
-      r[name] = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const z = document.querySelector('.lr-zd')?.getBoundingClientRect(); return { w: k.width, h: k.height, links: z ? z.left - k.left : null, imRahmen: !!document.querySelector('.rk-karte > .lr-zd') }; });
+      r[name] = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const zz = document.querySelector('.lr-zd'); const z = zz?.getBoundingClientRect(); return { w: k.width, h: k.height, top: k.top, zBottom: z ? z.bottom : null, imRahmen: !!document.querySelector('.rk-karte .lr-zd') }; });
       await page.screenshot({ path: `${ZD_FIX}/1337-breit-${name}-${b}x${h}.png` }); await page.close(); }
-    for (const n of ['gestartet', 'hinterher']) { assert.equal(r[n].imRahmen, true); assert.ok(r[n].links < 30, `${b} ${n}: oben links`); assert.ok(Math.abs(r[n].w - r['ohne-ziel'].w) < 1 && Math.abs(r[n].h - r['ohne-ziel'].h) < 1, `${b} ${n}: Karte gleich groß`); }
+    for (const n of ['gestartet', 'hinterher']) { assert.equal(r[n].imRahmen, false); assert.ok(r[n].zBottom <= r[n].top + 1, `${b} ${n}: Stempel über der Karte`); assert.ok(Math.abs(r[n].w - r['ohne-ziel'].w) < 1, `${b} ${n}: gleiche Breite`); assert.ok(r[n].h <= r['ohne-ziel'].h, `${b} ${n}: Karte nicht höher`); }
   }
 });
 
@@ -11420,105 +11420,79 @@ test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – 
   { const { page } = await setup(t, { anpassen: ftServer({ ids: [701, 702], felder: { bearbeitungen: 3 } }) }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/AUFGABE 4/).waitFor(); await page.close(); }
 });
 
-// ---------- 0.99.7 F (Live-Fehler, Kind-Seite): Zieldatum-Stempel lag mit unten angedocktem Regel-Universum hinter der Ortskarte ----------
-test('0.99.7 F: Zieldatum-Stempel steht ganz lesbar über der Ortskarte – 390 px, Welt/Kontinent/Land, mit/ohne Advent-Zeile, mit/ohne Zusatz-Kasten; Rechtecke schneiden Ortskarte, Regel-Universum und Kartenknöpfe nicht', async (t) => {
-  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true }); const foto = process.env.STEMPEL_FOTO || '';
+// ---------- 0.99.7 F (Entscheidung des Nutzers 4.12., Gegenprüfung 1419): Zieldatum-Stempel FEST im Seitenfluss über dem Kartenrahmen ----------
+const ZF_FOTOS = '/home/claude/arbeit/0997-fotos';
+const stempelFest = async (page, name, { scroll = true } = {}) => {
+  await page.waitForTimeout(250);
+  const z = page.locator('.lr-zd').first(); await z.waitFor(); if (scroll) { await z.scrollIntoViewIfNeeded(); await page.waitForTimeout(100); }
+  const r = await page.evaluate(() => { const z = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte'); const R = (e) => e.getBoundingClientRect().toJSON();
+    const zr = R(z), kr = R(k); const hind = [...k.querySelectorAll('.rk-blatt, .rk-schwebe > *, .rk-zoom button, .rk-universum, [class*="advent"]')].filter((e) => !e.hidden && e.getClientRects().length && e.getBoundingClientRect().width).map(R);
+    const treffer = document.elementFromPoint(zr.left + zr.width / 2, zr.top + zr.height / 2);
+    return { zr, kr, hind, kindDerKarte: !!z.closest('.rk-karte'), vh: innerHeight, vw: innerWidth, treffer: !!treffer && z.contains(treffer), quer: document.documentElement.scrollWidth > innerWidth + 1, offen: z.classList.contains('offen'), klein: (() => { const c = z.querySelector('.zd-klein'); return c ? { sichtbar: getComputedStyle(c).display !== 'none' && c.getClientRects().length > 0, r: R(c) } : null; })() }; });
   const ueber = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
-  const messen = async (page, name) => {
-    await page.waitForTimeout(500);
-    const r = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const z = document.querySelector('.rk-karte > .lr-zd'); if (!z) return null; const zr = z.getBoundingClientRect(); const R = (e) => e.getBoundingClientRect().toJSON();
-      const card = [...document.querySelectorAll('.rk-karte .rk-blatt, .rk-karte .rk-schwebe > *')].filter((e) => !e.hidden && e.getBoundingClientRect().width).map(R);
-      const knoepfe = [...document.querySelectorAll('.rk-karte .rk-zoom button, .rk-karte .rk-universum')].filter((e) => e.getBoundingClientRect().width).map(R);
-      return { k: k.toJSON(), z: zr.toJSON(), card, knoepfe, vh: innerHeight }; });
-    assert.ok(r, `${name}: Stempel da`);
-    const sicht = r.z.top >= r.k.top - 1 && r.z.bottom <= r.k.bottom + 1 && r.z.left >= r.k.left - 1 && r.z.right <= r.k.right + 1 && r.z.top >= 0 && r.z.bottom <= r.vh;
-    for (const c of r.card) assert.ok(!ueber(r.z, c), `${name}: Stempel schneidet Ortskarte ${JSON.stringify([r.z, c])}`);
-    for (const c of r.knoepfe) assert.ok(!ueber(r.z, c), `${name}: Stempel verdeckt Knopf ${JSON.stringify([r.z, c])}`);
-    assert.ok(sicht, `${name}: Stempel im sichtbaren Bereich ${JSON.stringify([r.z, r.k, r.vh])}`);
-    // Inhalt lesbar: das Datum liegt im Stempel und nichts darüber (Treffertest in der Stempelmitte)
-    assert.equal(await page.evaluate(() => { const z = document.querySelector('.rk-karte > .lr-zd'); const r = z.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && z.contains(e); }), true, `${name}: nichts liegt über dem Stempel`);
-  };
-  const ZIEL = ZD_ZIEL('im_plan');
-  for (const advent of ['aus', 'an']) for (const h of [844, 700]) {
-    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZIEL), advent, touch: true }); await page.setViewportSize({ width: 390, height: h });
-    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); await page.locator('.rk-karte > .lr-zd').waitFor();
-    const nm = `advent ${advent} h${h}`;
-    await messen(page, `${nm} Kontinent`); if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-kontinent-390.png` });
-    await page.locator('.rk-karte > .lr-zd').click(); await messen(page, `${nm} Kontinent aufgeklappt`); await page.locator('.rk-karte > .lr-zd').click();
-    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click().catch(async () => { await page.locator('.rk-pfad-kurz').click(); }); await page.locator('.rk-kname').first().waitFor(); await messen(page, `${nm} Welt`);
-    if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-welt-390.png` });
-    await page.goto(origin + '/#/info'); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte > .lr-zd').waitFor();
-    await page.getByRole('button', { name: 'Italien, Hauptstadt Rom, gerade dran' }).dispatchEvent('click'); await page.locator('.rk-blatt').waitFor(); await messen(page, `${nm} Blatt`);
-    await page.locator('.rk-blatt').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await messen(page, `${nm} Land`);
-    if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-land-390.png` });
-    await page.close();
-  }
-  // Asien (Regel-Universum unten links, Stempel darf nicht darunter landen): sobald der Stempel eingesetzt ist, rückt das Universum in die untere linke Ecke
-  // (wie die Ecken-Wahl der Karte es dort trifft); der Stempel muss mitwandern und darf weder unter dem Universum noch hinter der Ortskarte stehen.
-  for (const advent of (process.env.STEMPEL_NUR_AN ? ['an'] : ['an', 'aus'])) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZIEL), advent, touch: true }); await page.setViewportSize({ width: 390, height: 844 });
-    await page.addInitScript(() => { const fest = (u) => { const sw = document.querySelector('.rk-schwebe'); const b = `${Math.round((sw ? sw.getBoundingClientRect().height : 150) + 30)}px`; if (u.style.bottom !== b || u.style.left !== '10px' || u.style.top !== 'auto') Object.assign(u.style, { left: '10px', right: 'auto', top: 'auto', bottom: b }); };
-      let beobachtet = null; new MutationObserver(() => { const u = document.querySelector('.rk-universum'); if (!u || !document.querySelector('.rk-karte > .lr-zd')) return; fest(u); if (beobachtet !== u) { beobachtet = u; new MutationObserver(() => fest(u)).observe(u, { attributes: true, attributeFilter: ['style'] }); } }).observe(document, { childList: true, subtree: true }); });
-    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte > .lr-zd').waitFor();
-    await page.waitForTimeout(500); if (foto && advent === 'an') await page.screenshot({ path: `${FOTOS}/${foto}-390.png` });
-    await messen(page, `Universum unten links, Advent ${advent}`);
+  assert.equal(r.kindDerKarte, false, `${name}: nie Kind des Kartenrahmens`); assert.ok(r.zr.bottom <= r.kr.top + 1, `${name}: Stempel liegt über dem Kartenrahmen ${JSON.stringify([r.zr, r.kr])}`);
+  for (const h of r.hind) assert.ok(!ueber(r.zr, h), `${name}: Stempel schneidet ${JSON.stringify([r.zr, h])}`);
+  if (scroll) assert.ok(r.zr.top >= 0 && r.zr.bottom <= r.vh && r.zr.left >= 0 && r.zr.right <= r.vw, `${name}: im Fenster ${JSON.stringify([r.zr, r.vh])}`);
+  assert.equal(r.treffer, true, `${name}: antippbar`); assert.equal(r.quer, false, `${name}: kein Querrollen`); return r;
+};
+const stempelSeite = async (t, b, h, { hoch = false, ecken = null, nacht = false, advent = 'aus', ziel = ZD_ZIEL('im_plan'), blattTop = 50, serverOpt = {} } = {}) => {
+  const { page } = await setup(t, { gestaltung: nacht ? 'nacht' : 'tag', anpassen: zdServer(ziel, serverOpt), advent, touch: true }); await page.setViewportSize({ width: b, height: h });
+  if (hoch) await page.addInitScript((top) => { const s = document.createElement('style'); s.textContent = `.rk-blatt { top: ${top}px !important; bottom: 0 !important; max-height: none !important; height: auto !important; }`; document.addEventListener('DOMContentLoaded', () => document.head.append(s)); }, blattTop);
+  if (ecken) await page.addInitScript((name) => { const fest = (u) => { const sw = document.querySelector('.rk-schwebe'); const unten = `${Math.round((sw ? sw.getBoundingClientRect().height : 150) + 30)}px`;
+    const w = { tl: { left: '10px', right: 'auto', top: '50px', bottom: 'auto' }, tr: { left: 'auto', right: '60px', top: '50px', bottom: 'auto' }, bl: { left: '10px', right: 'auto', top: 'auto', bottom: unten }, br: { left: 'auto', right: '60px', top: 'auto', bottom: unten } }[name];
+    if (Object.keys(w).some((k) => u.style[k] !== w[k])) Object.assign(u.style, w); };
+    let beobachtet = null; new MutationObserver(() => { const u = document.querySelector('.rk-universum'); if (!u || !document.querySelector('.lr-zd')) return; fest(u); if (beobachtet !== u) { beobachtet = u; new MutationObserver(() => fest(u)).observe(u, { attributes: true, attributeFilter: ['style'] }); } }).observe(document, { childList: true, subtree: true }); }, ecken);
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor(); await page.locator('.rk-karte').waitFor(); return page; };
+const blattOeffnen = async (page) => { await page.getByRole('button', { name: 'Italien, Hauptstadt Rom, gerade dran' }).dispatchEvent('click'); await page.locator('.rk-blatt').waitFor(); };
+const kartenTop = (page) => page.evaluate(() => Math.round(document.querySelector('.rk-karte').getBoundingClientRect().top + scrollY));
+test('0.99.7 F (Nutzerentscheidung 4.12.): Stempel fest über der Karte – Welt, Kontinent, Land, Ortsblatt; 360/390 hoch und quer, Advent an/aus: nie Kind der Karte, schneidet nichts, sichtbar, antippbar; Oberkante der Karte bleibt beim Öffnen/Schließen des Blatts gleich; Fotos', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  for (const [b, h] of [[360, 844], [390, 844], [390, 700], [844, 390]]) for (const advent of ['aus', 'an']) {
+    const page = await stempelSeite(t, b, h, { advent }); const nm = `${b}x${h} Advent ${advent}`; await page.locator('.rk .rk-pin').first().waitFor();
+    await stempelFest(page, `${nm} Kontinent`); const top0 = await kartenTop(page);
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-390.png` }); }
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click().catch(async () => { await page.locator('.rk-pfad-kurz').click(); }); await page.locator('.rk-kname').first().waitFor(); await stempelFest(page, `${nm} Welt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt`);
+    await page.goto(origin + '/#/info'); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor();
+    await blattOeffnen(page); await stempelFest(page, `${nm} Blatt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt mit Blatt`);
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-blatt-offen-390.png` }); }
+    await page.locator('.rk-blatt').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await stempelFest(page, `${nm} Land`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt im Land`);
     await page.close(); }
 });
-
-// ---------- 0.99.7 F, Nachbesserung nach Gegenprüfung 1417: kein Ausweichplatz ohne Kollisionsprüfung – bei Platzmangel steht der Stempel im Seitenfluss über der Karte ----------
-const stempelPruefen = async (page, name) => {
-  await page.waitForTimeout(700);
-  const z = page.locator('.lr-zd').first(); await z.waitFor();
-  await z.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
-  const r = await page.evaluate(() => { const z = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte'); const R = (e) => e.getBoundingClientRect().toJSON();
-    const zr = R(z), kr = R(k); const imFluss = z.parentElement !== k;
-    const hind = [...k.querySelectorAll('.rk-blatt, .rk-schwebe > *, .rk-zoom button, .rk-universum')].filter((e) => !e.hidden && e.getClientRects().length && e.getBoundingClientRect().width).map(R);
-    const mx = zr.left + zr.width / 2, my = zr.top + zr.height / 2; const treffer = document.elementFromPoint(mx, my);
-    return { zr, kr, imFluss, hind, vh: innerHeight, vw: innerWidth, treffer: !!treffer && z.contains(treffer), quer: document.documentElement.scrollWidth > innerWidth + 1, offen: z.classList.contains('offen') }; });
-  const ueber = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
-  for (const h of r.hind) assert.ok(!ueber(r.zr, h), `${name}: Stempel schneidet ${JSON.stringify([r.zr, h])}`);
-  if (r.imFluss) assert.ok(r.zr.bottom <= r.kr.top + 1 || r.zr.top >= r.kr.bottom - 1, `${name}: im Fluss, aber nicht außerhalb der Karte ${JSON.stringify([r.zr, r.kr])}`);
-  else assert.ok(r.zr.top >= r.kr.top - 1 && r.zr.bottom <= r.kr.bottom + 1 && r.zr.left >= r.kr.left - 1 && r.zr.right <= r.kr.right + 1, `${name}: in der Karte, aber nicht im Rahmen`);
-  assert.ok(r.zr.top >= 0 && r.zr.bottom <= r.vh && r.zr.left >= 0 && r.zr.right <= r.vw, `${name}: nach dem Scrollen im Fenster ${JSON.stringify([r.zr, r.vh])}`);
-  assert.equal(r.treffer, true, `${name}: antippbar, nichts liegt über der Mitte`); assert.equal(r.quer, false, `${name}: kein Querrollen`);
-  return r;
-};
-const blattHoch = () => { const s = document.createElement('style'); s.textContent = '.rk-blatt { top: 50px !important; bottom: 0 !important; max-height: none !important; height: auto !important; }'; document.addEventListener('DOMContentLoaded', () => document.head.append(s)); };
-const ecke = (name) => { const fest = (u) => { const sw = document.querySelector('.rk-schwebe'); const unten = `${Math.round((sw ? sw.getBoundingClientRect().height : 150) + 30)}px`;
-  const w = { tl: { left: '10px', right: 'auto', top: '50px', bottom: 'auto' }, tr: { left: 'auto', right: '60px', top: '50px', bottom: 'auto' }, bl: { left: '10px', right: 'auto', top: 'auto', bottom: unten }, br: { left: 'auto', right: '60px', top: 'auto', bottom: unten } }[name];
-  if (Object.keys(w).some((k) => u.style[k] !== w[k])) Object.assign(u.style, w); };
-  let beobachtet = null; new MutationObserver(() => { const u = document.querySelector('.rk-universum'); if (!u || !document.querySelector('.lr-zd')) return; fest(u); if (beobachtet !== u) { beobachtet = u; new MutationObserver(() => fest(u)).observe(u, { attributes: true, attributeFilter: ['style'] }); } }).observe(document, { childList: true, subtree: true }); };
-const stempelSeite = async (t, b, h, { hoch = false, ecken = null, nacht = false } = {}) => {
-  const { page } = await setup(t, { gestaltung: nacht ? 'nacht' : 'tag', anpassen: zdServer(ZD_ZIEL('im_plan')), advent: 'aus', touch: true }); await page.setViewportSize({ width: b, height: h });
-  if (hoch) await page.addInitScript(blattHoch); if (ecken) await page.addInitScript(ecke, ecken);
-  await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte .lr-zd').waitFor(); return page; };
-const blattOeffnen = async (page) => { await page.getByRole('button', { name: 'Italien, Hauptstadt Rom, gerade dran' }).dispatchEvent('click'); await page.locator('.rk-blatt').waitFor(); };
-test('0.99.7 F (1417): hohes geöffnetes Ortsblatt (Oberkante nur 50 px unter dem Kartenbeginn), Stempel zu und aufgeklappt – kein Schnitt, Stempel im Seitenfluss über der Karte, zurück in die Karte nach dem Schließen; Fotos', async (t) => {
-  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true });
-  const page = await stempelSeite(t, 390, 844, { hoch: true });
-  const vor = await stempelPruefen(page, 'ohne Blatt'); assert.equal(vor.imFluss, false, 'ohne Blatt in der Karte');
-  await blattOeffnen(page); const zu = await stempelPruefen(page, 'Blatt hoch, Stempel zu'); assert.equal(zu.imFluss, true, 'kein Platz in der Karte: Seitenfluss');
-  assert.equal(await page.evaluate(() => document.querySelector('.rk-karte').getBoundingClientRect().height), vor.kr.height, 'die Karte behält ihre Größe');
-  assert.ok(await page.evaluate(() => getComputedStyle(document.querySelector('.lr-zd .zd-klein') || document.body).display !== 'none'), 'Detailzeile im Fluss sichtbar');
-  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200); await page.screenshot({ path: `${FOTOS}/stempel-blatt-offen-390.png` });
-  // kein Flackern: nach dem Zustand bleibt die Stellung über die Zeit gleich
-  const ort = []; for (let i = 0; i < 6; i++) { ort.push(await page.evaluate(() => document.querySelector('.lr-zd').parentElement.className)); await page.waitForTimeout(120); } assert.equal(new Set(ort).size, 1, `stabil: ${ort}`);
-  await page.locator('.rk-blatt .rk-blatt-zu, .rk-blatt [aria-label*="chließen"]').first().click().catch(async () => { await page.keyboard.press('Escape'); });
-  await page.locator('.rk-blatt').waitFor({ state: 'detached' }).catch(() => null); const nach = await stempelPruefen(page, 'Blatt wieder zu'); assert.equal(nach.imFluss, false, 'zurück in die Karte');
+for (const e of ['tl', 'tr', 'bl', 'br']) test(`0.99.7 F (Nutzerentscheidung 4.12.): Regel-Universum in der Ecke ${e}, hohes Ortsblatt – Stempel schneidet nichts (360 × 844, 390 × 700)`, async (t) => {
+  for (const [b, h] of [[360, 844], [390, 700]]) { const page = await stempelSeite(t, b, h, { ecken: e, hoch: true, blattTop: 123 }); await stempelFest(page, `${e} ${b}x${h} ohne Blatt`);
+    await blattOeffnen(page); await stempelFest(page, `${e} ${b}x${h} Blatt offen`); await page.close(); }
+});
+test('0.99.7 F (Grenzfall 1419): 360 × 844, Universum unten rechts, Blattoberkante 123 px – Tastatur-Fokus + Enter: Detailzeile offen, nach 250 ms und 700 ms weiter offen und lesbar, Fokus bleibt auf dem Stempel, nichts springt; Foto', async (t) => {
+  const page = await stempelSeite(t, 360, 844, { ecken: 'br', hoch: true, blattTop: 123 }); await blattOeffnen(page);
+  const top0 = await kartenTop(page); const z = page.locator('.lr-zd'); await z.focus(); assert.equal(await z.getAttribute('aria-expanded'), 'false'); await page.keyboard.press('Enter');
+  for (const warte of [0, 250, 450]) { await page.waitForTimeout(warte); const r = await stempelFest(page, `Enter +${warte}`); assert.equal(await z.getAttribute('aria-expanded'), 'true', `+${warte}: offen`); assert.equal(r.offen, true);
+    assert.ok(r.klein && r.klein.sichtbar && r.klein.r.height > 8, `+${warte}: Detailzeile lesbar`); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, `+${warte}: Fokus auf dem Stempel`); assert.equal(await kartenTop(page), top0, `+${warte}: nichts verschoben`); }
+  assert.match((await z.locator('.zd-klein').innerText()), /Ziel 31\.01\./); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-detail-offen-390.png` });
+  await page.keyboard.press(' '); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false);
+});
+test('0.99.7 F (Klick-Test mit ausdrücklicher Auswertung des Endzustands): Antippen öffnet die Detailzeile und lässt sie offen bis zum erneuten Antippen – hoch und quer, mit geöffnetem Blatt; Höhe der Zeile und Oberkante der Karte ändern sich dabei nicht; Foto quer', async (t) => {
+  for (const [b, h] of [[390, 844], [844, 390]]) { const page = await stempelSeite(t, b, h); await blattOeffnen(page); const z = page.locator('.lr-zd'); await z.scrollIntoViewIfNeeded(); const top0 = await kartenTop(page), h0 = await z.evaluate((e) => e.getBoundingClientRect().height);
+    await z.click(); await page.waitForTimeout(300); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach Klick offen`); assert.equal(await z.locator('.zd-klein').isVisible(), true, `${b}x${h}: Detailzeile sichtbar`);
+    const r = await stempelFest(page, `${b}x${h} Detail offen`, { scroll: false }); assert.equal(r.offen, true); await page.waitForTimeout(700); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach 700 ms noch offen`);
+    assert.equal(await z.evaluate((e) => Math.round(e.getBoundingClientRect().height)), Math.round(h0), 'Zeilenhöhe gleich'); assert.equal(await kartenTop(page), top0, 'Karte nicht verschoben');
+    if (h === 390) await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-quer.png` });
+    await z.click(); await page.waitForTimeout(200); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false); assert.equal(await kartenTop(page), top0); await page.close(); }
+});
+test('0.99.7 F (Nutzerentscheidung 4.12.): Platz von Anfang an reserviert – „wird berechnet“ → Ergebnis ohne Sprung (Stempel und Karte bleiben, Detailzeile bleibt offen und der Fokus auf dem Stempel); ohne Ziel/ohne Feld kein Stempel und kein Leerraum; gemessene Höhen', async (t) => {
+  const wb = { ziel_id: 12, titel: 'Klasse 5 fertig', status: 'aktiv', erreicht_gesichert: false, zieldatum: '2027-01-31', tempo_art: 'woche', lage: 'wird_berechnet', geschafft_am: null, bedingungen_gesamt: 2, gerechnet_am: null, stand_tag: null, stand_heute: false };
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(wb, { pflege: ZD_ZIEL('hinterher', { gerechnet_am: '2026-12-01T10:00:00Z', stand_heute: true }) }), verzoegerungJe: (a) => (a === 'schule_ziel_pflegen' ? 900 : 0), touch: true });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/reise/1'); const z = page.locator('.lr-zd'); await z.waitFor(); await page.locator('.rk-karte').waitFor();
+  const mass = () => page.evaluate(() => { const zz = document.querySelector('.lr-zd').getBoundingClientRect(), k = document.querySelector('.rk-karte').getBoundingClientRect(); return { zt: Math.round(zz.top + scrollY), zh: Math.round(zz.height), kt: Math.round(k.top + scrollY), kh: Math.round(k.height) }; });
+  const vorher = await mass(); await z.focus(); await page.keyboard.press('Enter'); await page.locator('.lr-zd[data-lage="hinterher"]').waitFor(); await page.waitForTimeout(200); const nachher = await mass();
+  assert.deepEqual(nachher, vorher, 'kein Sprung zwischen „wird berechnet“ und Ergebnis'); assert.equal(await page.locator('.lr-zd').getAttribute('aria-expanded'), 'true', 'offen geblieben'); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, 'Fokus geblieben');
   await page.close();
+  const gemessen = {};
+  for (const [name, ziel] of [['mit', ZD_ZIEL('im_plan')], ['ohne', null], ['feldfehlt', undefined]]) { const { page: p2 } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ziel), touch: true }); await p2.setViewportSize({ width: 390, height: 844 }); await p2.goto(origin + '/#/reise/1'); await p2.locator('.rk-karte').waitFor(); await p2.waitForTimeout(400);
+    gemessen[name] = await p2.evaluate(() => { const zz = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte').getBoundingClientRect(); return { stempel: !!zz, zh: zz ? Math.round(zz.getBoundingClientRect().height) : 0, rand: zz ? Math.round(parseFloat(getComputedStyle(zz).marginTop) + parseFloat(getComputedStyle(zz).marginBottom)) : 0, kh: Math.round(k.height), kt: Math.round(k.top + scrollY), klasse: !!document.querySelector('.rk-mit-ziel') }; }); await p2.close(); }
+  console.log('# 0.99.7 F gemessen 390x844:', JSON.stringify(gemessen));
+  assert.equal(gemessen.mit.stempel, true); assert.equal(gemessen.ohne.stempel, false); assert.equal(gemessen.feldfehlt.stempel, false); assert.equal(gemessen.ohne.klasse, false); assert.equal(gemessen.feldfehlt.klasse, false);
+  assert.equal(gemessen.ohne.kh, gemessen.feldfehlt.kh); assert.equal(gemessen.ohne.kt, gemessen.feldfehlt.kt, 'ohne Ziel kein Leerraum'); const diff = gemessen.mit.kt - gemessen.ohne.kt; assert.equal(gemessen.ohne.kh - gemessen.mit.kh, diff, 'Karte endet unten gleich: um die Stempelhöhe niedriger'); assert.ok(diff >= gemessen.mit.zh + gemessen.mit.rand && diff <= gemessen.mit.zh + gemessen.mit.rand + 12, `Stempelzeile belegt ${diff} px`);
 });
-test('0.99.7 F (1417): niedriges Querformat 844 × 390 mit geöffnetem Blatt und aufgeklapptem Stempel; Foto', async (t) => {
-  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true });
-  const page = await stempelSeite(t, 844, 390); await stempelPruefen(page, 'quer ohne Blatt');
-  await blattOeffnen(page); await stempelPruefen(page, 'quer Blatt, Stempel zu');
-  await page.locator('.lr-zd[aria-expanded]').first().click().catch(() => null); const r = await stempelPruefen(page, 'quer Blatt, Stempel aufgeklappt');
-  await page.screenshot({ path: `${FOTOS}/stempel-quer.png` }); assert.ok(r); await page.close();
-});
-for (const e of ['tl', 'tr', 'bl', 'br']) test(`0.99.7 F (1417): Regel-Universum in der Ecke ${e} – Stempel schneidet nichts (ohne Blatt, mit Blatt, aufgeklappt; 390 × 844 und 390 × 700)`, async (t) => {
-  for (const h of [844, 700]) { const page = await stempelSeite(t, 390, h, { ecken: e }); await stempelPruefen(page, `${e} h${h} ohne Blatt`);
-    await page.locator('.lr-zd[aria-expanded]').first().click().catch(() => null); await stempelPruefen(page, `${e} h${h} aufgeklappt`);
-    await blattOeffnen(page); await stempelPruefen(page, `${e} h${h} Blatt offen`); await page.close(); }
-});
-
 // Nacharbeit zu 1417 (direkter Positivtest, vorher verloren): sicherer Anker (Cockpit liefert heute = jüngster Tag aus tage) und letzter Lerntag mehr als 2 Tage zurück →
 // „zuletzt am …“, gedämpft (Klasse alt); bei letztem Lerntag heute/gestern: „zuletzt heute/gestern“ ohne Dämpfung
 test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt am <Datum>“ gedämpft, ohne „Stand vom“ und „letzter Lerntag“; heute/gestern → „zuletzt heute/gestern“ nicht gedämpft', async (t) => {

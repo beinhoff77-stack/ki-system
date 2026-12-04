@@ -210,7 +210,7 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
 
 ## Release 0.99.8 (Cache v202, nicht live) – Rücknahme = 0.99.7 (v201)
-Zweig helfer-app-0998 ab `lernen-app` 31247e93, mit der F-Nachbesserung nach Gegenprüfung 1417 aus helfer-app-0997c (d7e2e4fa) hineingemergt. Versionssprung 0.99.7 → 0.99.8 an `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name · `tests/lernen.test.cjs` 3 feste Versionsadressen. Release-Test: `RELEASE_CACHE_VORHER=v201 node --test tests/lernen-tempo.test.cjs`. Edge-Datei unverändert (0.10.4 kennt die zwei Aktionen).
+Zweig helfer-app-0998b ab `lernen-app` 47f85473, mit „F: Stempel fest über der Karte“ (Entscheidung des Nutzers vom 4.12., Gegenprüfung 1419) aus helfer-app-0997d (4f28addc) hineingemergt; die Zwischenfassung aus 0997c ist ersetzt. Versionssprung 0.99.7 → 0.99.8 an `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name · `tests/lernen.test.cjs` 2 feste Versionsadressen (Berichtigung: nicht 3). Release-Test: `RELEASE_CACHE_VORHER=v201 node --test tests/lernen-tempo.test.cjs`. Edge-Datei unverändert (0.10.4 kennt die zwei Aktionen).
 
 ### Inhalt: Einstellungsseite des Lehrers, Stufe 1 (Entwurf 4, `inhalte/plan/einst-s1-schnittstelle.md`)
 - **Einstieg:** Startseite „Was ist los?“ › Karte „Verwalten“ › „Einstellungen“ (`#/lerneinst`, Eltern und Lehrer; vor „Zugänge“). Die Adresse `#/einstellungen` gehört schon einer Ansicht der Council-App, daher `lerneinst`. Kind-Zugänge haben den Eintrag nicht und kommen nicht auf die Seite. Oben steht in einem Satz „Diese Einstellungen gelten für alle Kinder gemeinsam.“ Lehnt der Server das Lesen ab (`EINST_NICHT_BERECHTIGT`), steht eine ruhige Meldung mit Weg zurück da.
@@ -231,12 +231,12 @@ Zweig helfer-app-0998 ab `lernen-app` 31247e93, mit der F-Nachbesserung nach Geg
 
 ### Tests (tests/lernen.test.cjs, Server im Test nachgebaut)
 „0.99.8 Einstellungen“ (9 Tests): Einstieg, Laden, Gruppen, Fuß, gesperrt ohne Klickwirkung, Info auf/zu und Fokus; Ändern → Speichern → neue Revision, zweite Änderung mit neuer Revision, Zurücksetzen, weiche Hinweise, Anfragespeicher leer; Block in einem Aufruf, Abhängigkeitstext, Rückfrage Risiko hoch (Abbrechen, Escape, Ja → `bestaetigt`); veraltete Revision mit „aktuell“ (übernehmen / trotzdem mit neuer Revision und `anfrage_id`); EINST_BESETZT (3 Versuche, dann von Hand, gleiche `anfrage_id`); ungewisser Ausgang (Antwort geht verloren, Stand prüfen, Nochmal senden, Server erkennt die Wiederholung); Bereichsfehler vom Server; nicht berechtigt; Altserver; Kind-Zugang; Suche und Filter mit Zählern; Verlauf mit Außenänderung; Verlassen mit Rückfrage; Maße, Tippflächen, Kontrast bei 390/820/1280. Angepasst: Verwalten-Linkliste („Einstellungen #/lerneinst“), feste Versionsadressen. Fotos in `/home/claude/arbeit/0998-fotos/`.
-- Läufe auf dem Endstand: lernen 462 Tests, 458 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21 (`RELEASE_CACHE_VORHER=v201`).
+- Läufe auf dem Endstand: lernen 463 Tests, 459 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21 (`RELEASE_CACHE_VORHER=v201`, Stand nach Merge von 0997d).
 
 | Datei | md5 |
 |---|---|
-| lernen.js | d8ee563d5bd98d91eb694f9da231b77d |
-| style.css | 854d03f58ec2d2db0b6c5edceaf54dd7 |
+| lernen.js | 5b9aa98bf54252fffbcdb87ec4582277 |
+| style.css | 6218feab7b8b3f5bfdd78bfa5f24b879 |
 | sw.js | 6d991f689f77b052be8cb36277ea1a7f |
 | index.html | 547cd9af0ff5fa09a418c9bef7fc3ede |
 | lernen/index.html | a51b280a318007b69bfc3a825079c642 |

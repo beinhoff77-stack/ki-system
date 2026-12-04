@@ -6285,7 +6285,6 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 
 /* App-24 (0.99.0): Zieldatum – Datumsstempel über der Karte, Block in „Mein Weg → Stand“, Lehrer-Zeile und Maske */
 .lr-zd { --zd-f: #4A5563; display: flex; align-items: center; gap: 12px; margin: 6px 12px 8px; color: var(--lr-text, #1F2A24); }
-.lr-zd.lr-zd-ueber-karte { margin: 4px 12px 8px; }
 .lr-zd[data-lage="schneller"] { --zd-f: #1F7A45; } .lr-zd[data-lage="im_plan"] { --zd-f: #2E5E9E; }
 .lr-zd[data-lage="hinterher"] { --zd-f: #C0521A; } .lr-zd[data-lage="geschafft"] { --zd-f: #7A3FA0; } .lr-zd[data-lage="keine_prognose"] { --zd-f: #6B7280; }
 .lr-zd-stempel { flex: 0 0 auto; display: grid; justify-items: center; gap: 0; min-width: 92px; padding: 5px 9px 4px; border: 2.5px solid var(--zd-f); border-radius: 8px; color: var(--zd-f);
@@ -6402,17 +6401,12 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-abflug-nacht .lr-zd.lr-zd-neutral { --zd-f: #A9B3C1; }
 .lr-zd-lehrer .lr-zd-lage-neutral { --zd-f: #6B7280; }
 .lr-zd-lehrer .lr-zd-bisher { margin: 0; color: #6B7280; }
-/* 0.99.1 (Vorgabe des Nutzers, mit Korrektur: Stempel in der bisherigen Größe): halbtransparente Einblendung oben links im Kartenrahmen, unter dem
-   Regel-Universum (Lage per JS gemessen, sonst 96 px), nicht unter der Knopfspalte rechts (44 px + Rand); kein Platz im Seitenfluss.
-   Lesbarkeit vor Transparenz (Grund 85 % deckend). Wird es schmal, rutscht die Zeile unter den Stempel. */
-.rk-karte > .lr-zd.lr-zd-auf-karte { position: absolute; z-index: 5; top: 96px; left: 10px; max-width: calc(100% - 10px - 66px); margin: 0; gap: 4px 10px; padding: 6px 10px 6px 8px;
-  flex-wrap: wrap; border-radius: 14px; background: color-mix(in srgb, var(--karteF, #FBF9F4) 85%, transparent); border: 1px solid color-mix(in srgb, var(--zd-f) 30%, transparent);
-  box-shadow: 0 2px 10px #0002; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-.rk-karte > .lr-zd-auf-karte:focus-visible { outline: 3px solid #FFD23F; outline-offset: 1px; }
-.rk-karte > .lr-zd-auf-karte .zd-text { min-width: 0; flex: 0 1 auto; }
-.rk-karte > .lr-zd-auf-karte .zd-klein { display: none; }
-.rk-karte > .lr-zd-auf-karte.offen .zd-klein { display: block; }
-.lr-abflug-nacht .rk-karte > .lr-zd.lr-zd-auf-karte { background: color-mix(in srgb, var(--karteF, #151B24) 85%, transparent); }
+/* 0.99.7 (Entscheidung des Nutzers 4.12., Gegenprüfung 1419): Zieldatum-Stempel fest über dem Kartenrahmen, im Seitenfluss – feste Zeilenhöhe (72 px + Ränder 6/8),
+   die Karte ist um genau diese Höhe niedriger; die Detailzeile (zd-klein) klappt in der Zeile auf, ohne dass sich etwas verschiebt. */
+.lr-zd.lr-zd-fest { box-sizing: border-box; min-height: 72px; margin: 6px 12px 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px; }
+.lr-zd.lr-zd-fest:focus-visible { outline: 3px solid #1F5FA8; outline-offset: 2px; }
+.lr-zd.lr-zd-fest .zd-klein { display: none; }
+.lr-zd.lr-zd-fest.offen .zd-klein { display: block; }
 /* 0.99.2 / HEFT-K7: Heft-Aufgabe (f.heft) – Symbol und kurzer Hinweis über der Antwort; Farben aus der Gestaltung (hell und dunkel) */
 .lern-heft-hinweis { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 10px; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3;
   color: var(--lr-leise, #555); background: var(--lr-blass, #F1EEE6); border: 1px solid var(--lr-linie, #E4DED1); max-width: 100%; box-sizing: border-box; }

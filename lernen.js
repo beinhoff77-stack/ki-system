@@ -78,10 +78,12 @@ function lernAuffrischen(s, aktion, daten, alt) {
   }, () => { alt.frisch = false; });
 }
 // TEMPO: anderer Zugang (Abmelden, neu angemeldet) → nichts aus der alten Sitzung weiterverwenden
+// Sitzungsende-Haken: Ansichten mit Dialogen/laufenden Aufträgen (Besprechung) melden sich an und werden beim Zugangswechsel/Abmelden einmal gerufen
+const lernSitzungsHaken = new Set();
 function lernSitzungPruefen() {
   const tok = typeof store !== 'undefined' ? store.token || null : null;
   if (lernSpeicherToken === undefined) { lernSpeicherToken = tok; return; }
-  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; if (typeof lernEinstEntwurfVergessen === 'function') lernEinstEntwurfVergessen(); if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
+  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; for (const f of [...lernSitzungsHaken]) { try { f(); } catch { /* Haken darf nie den Wechsel stören */ } } lernSitzungsHaken.clear(); lernKurzKind = null; if (typeof lernEinstEntwurfVergessen === 'function') lernEinstEntwurfVergessen(); if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
 }
 // 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
 // 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
@@ -1471,7 +1473,7 @@ async function viewLernen() {
     ['#/lernauftraege', 'Meine Aufträge', [offen ? `${offen} offen` : 'keiner offen', neueAntworten.length ? `${neueAntworten.length} ${neueAntworten.length === 1 ? 'neue Antwort' : 'neue Antworten'}` : ''].filter(Boolean).join(', ')],
     ['#/info', 'So funktioniert’s', 'Erste Schritte, Begriffe']]);
   const verwalten = [...testkinder.map((k) => [`#/reise/${k.id}`, k.name, 'zum Ausprobieren']),
-    ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'], // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
+    LERN_EINSTELLUNGEN_AN ? ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'] : null, // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
     eltern ? ['#/zugaenge', 'Zugänge', 'Codes der Kinder'] : null,
     eltern && lernAdventFenster() ? ['#/adventeltern', 'Adventskalender', 'Türchen, Gutscheine, Krampus'] : null, // Advent: nur im Fenster verlinkt (Seite selbst geht immer)
     istEltern ? [LERN_PROJEKTPLAN_URL, 'Projektplan', 'Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)', true] : null, // 0.99.2: nur Eltern-Zugang (nicht Lehrer, nie Kind)
@@ -1843,6 +1845,12 @@ const lernKsSeit = (iso) => { const t = lernKsTag(iso); return t ? lernTageSeit(
 const lernKsKurz = (tag) => { const d = new Date(tag + 'T12:00:00'); return Number.isNaN(d.getTime()) ? '' : `${d.getDate()}.${d.getMonth() + 1}.`; };
 const lernKsLang = (tag) => { const d = new Date(tag + 'T12:00:00'); return Number.isNaN(d.getTime()) ? '' : `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`; };
 const lernKsTagVor = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return lernIso(d); };
+// 0.99.8 (Wunsch des Nutzers vom 4.12.): EINE Kopfzeile für alle Abschnittskarten der Lehrer-Ansichten (Überblick, Was wackelt, Besprechung): Symbolkasten, Überschrift (echte h3), Zahl rechts.
+// tog = { fk, offen, onclick } macht die ganze Zeile zum Umschalter (Überschrift bleibt Überschrift: h3 > button); extra = weitere Knöpfe in der Zeile (Details, nach Flug/nach Tag).
+function lernEbKopf({ ico, titel, zahl = null, tog = null, extra = [], cls = '', titelCls = '', zahlCls = '' }) {
+  const inhalt = [el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, ico), el('span', { class: 'eb-titel ' + titelCls }, titel), zahl ? el('span', { class: 'eb-zahl ' + zahlCls }, zahl) : null];
+  return el('div', { class: 'eb-kopf ' + cls }, el('h3', { class: 'eb-h' }, tog ? el('button', { type: 'button', class: 'kah ' + (tog.cls || ''), 'data-fk': tog.fk, 'aria-expanded': String(!!tog.offen), onclick: tog.onclick }, ...inhalt, el('i', { 'aria-hidden': 'true' }, '▸')) : el('span', { class: 'kah-s' }, ...inhalt)), ...extra);
+}
 const nEt2 = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
 const nFl = (n) => `${n} ${n === 1 ? 'Flug' : 'Flüge'}`;
 // Zeichen statt Wort-Marken (Entwurf 4): ✓ gelandet · ↺ wieder offen · ▶ angefangen · ○ offen · ★ Flugtest bestanden
@@ -1915,14 +1923,14 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const nochmalKnopf = () => el('button', { type: 'button', class: 'secondary ks-nochmal', onclick: () => lernNochmal(k.id) }, 'Erneut versuchen');
   const unbekannt = (was) => el('p', { class: 'ks-unbekannt', role: 'status' }, el('span', {}, `${was}: Stand gerade nicht abrufbar`), nochmalKnopf());
   const kz = (fk, offen, titel, rechts, fn, cls = '') => el('button', { type: 'button', class: 'kz ' + cls, 'data-fk': fk, 'aria-expanded': offen === null ? null : String(offen), onclick: () => { fn(); neu(); } },
-    offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
+    offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' + (/\beb-flug\b/.test(cls) ? ' eb-fname' : '') }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
   const nm = (f) => [f.titel, f.land ? el('em', {}, '· ' + f.land) : null];
-  const etappenListe = (f, { datum = true, flugtest = false } = {}) => el('ul', { class: 'ke' },
-    ...f.es.map((x) => el('li', {}, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
+  const etappenListe = (f, { datum = true, flugtest = false } = {}) => el('ul', { class: 'ke eb-etappen' },
+    ...f.es.map((x) => el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
       datum ? el('span', { class: 'r' }, lernKsZk(x.art), x.am && x.art === 'g' ? lernKsKurz(x.am) : '') : null)),
-    flugtest ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, f.testNaeherung ? 'vermutlich offen' : 'offen'))) : null);
-  const kopf = (sec, titel, zahl, cls = '') => el('button', { type: 'button', class: 'kah ' + cls, 'data-fk': 'h:' + sec, 'aria-expanded': String(!!S.sec[sec]), onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } },
-    el('i', { 'aria-hidden': 'true' }, '▸'), titel, el('span', { class: 'zahl' }, '· ' + zahl));
+    flugtest ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, f.testNaeherung ? 'vermutlich offen' : 'offen'))) : null);
+  const KOPF_ICO = { naech: '○', fertig: '✓', dran: '▶' };
+  const kopf = (sec, titel, zahl, extra = []) => lernEbKopf({ ico: KOPF_ICO[sec], titel, zahl, extra, tog: { fk: 'h:' + sec, offen: S.sec[sec], onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } } });
   const lehrplan = (thema) => { if (thema) lernPlanZiel = { kind: k.id, thema }; route('kind', `${k.id}-lehrplan`); };
   const fahrplan = () => { lernLwStart = { kind: k.id, fahrplan: true }; lehrplan(null); };
   // ---------- Entwicklung ----------
@@ -1973,30 +1981,30 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
           return el('tr', { class: ks.length === 1 && ks[0] === kl ? 'k' : '' }, el('th', { scope: 'row' }, name),
             ...sas.map((sa, i) => { const vs = ks.map((x) => pz(sa, x)).filter((v) => v !== null); return zelle(vs.length ? Math.min(...vs) : null, i === 0); })); })));
     } else tab = el('p', { class: 'ks-unbekannt small' }, 'Stand je Klasse: gerade nicht abrufbar'); // ohne Schuljahrstand des Servers
-    return el('section', { class: 'kdev', 'aria-label': 'Entwicklung' },
-      el('div', { class: 'kdw' }, el('div', { class: 'kdh' }, el('span', {}, ankerSicher ? 'Letzte 7 Tage' : standVom ? `7 Tage bis ${lernTag(anker)}` : '7 Tage'), lsOk ? el('button', { type: 'button', 'data-fk': 'dev', 'aria-expanded': String(!!a), onclick: () => { S.sec.dev = !S.sec.dev; neu(); } }, a ? 'weniger' : 'Details') : null), ...woche),
-      tab);
+    return el('section', { class: 'kdev eb-abschnitt', 'aria-label': 'Entwicklung' },
+      lernEbKopf({ ico: '↗', titel: 'Entwicklung', zahl: ankerSicher ? 'letzte 7 Tage' : standVom ? `7 Tage bis ${lernTag(anker)}` : '7 Tage', cls: 'kdh',
+        extra: lsOk ? [el('button', { type: 'button', class: 'eb-weitere', 'data-fk': 'dev', 'aria-expanded': String(!!a), onclick: () => { S.sec.dev = !S.sec.dev; neu(); } }, a ? 'weniger' : 'Details')] : [] }),
+      el('div', { class: 'kdg' }, el('div', { class: 'kdw' }, ...woche), tab));
   }
   // ---------- Gerade dran · Als nächstes · Fertig ----------
   function dranSek() {
-    if (!rkOk) return el('section', { class: 'kab dran', 'aria-label': 'Gerade dran' }, el('div', { class: 'kah dr' }, 'Gerade dran'), unbekannt('Flüge'));
+    if (!rkOk) return el('section', { class: 'kab dran eb-abschnitt eb-dran', 'aria-label': 'Gerade dran' }, lernEbKopf({ ico: KOPF_ICO.dran, titel: 'Gerade dran' }), unbekannt('Flüge'));
     // Kopf „Gerade dran“ klappt alle Flüge des Abschnitts auf bzw. zu (Entwurf 4); die Flugzeilen stehen immer da
-    const kopfD = el('button', { type: 'button', class: 'kah dr', 'data-fk': 'h:dran', 'aria-expanded': String(!!S.sec.dran), onclick: () => { S.sec.dran = !S.sec.dran; dran.forEach((f) => (S.sec.dran ? S.auf.add('d' + f.id) : S.auf.delete('d' + f.id))); neu(); } },
-      el('i', { 'aria-hidden': 'true' }, '▸'), 'Gerade dran', el('span', { class: 'zahl' }, '· ' + dran.length));
+    const kopfD = lernEbKopf({ ico: KOPF_ICO.dran, titel: 'Gerade dran', zahl: nFl(dran.length), tog: { fk: 'h:dran', offen: S.sec.dran, onclick: () => { S.sec.dran = !S.sec.dran; dran.forEach((f) => (S.sec.dran ? S.auf.add('d' + f.id) : S.auf.delete('d' + f.id))); neu(); } } });
     const offen = true;
-    return el('section', { class: 'kab dran', 'aria-label': 'Gerade dran' }, kopfD,
+    return el('section', { class: 'kab dran eb-abschnitt eb-dran', 'aria-label': 'Gerade dran' }, kopfD,
       !dran.length ? el('p', { class: 'kleer' }, 'Gerade ist kein Flug angefangen.') : null,
       offen ? el('ul', { class: 'ks-l' }, ...dran.map((f) => { const a = S.auf.has('d' + f.id);
         const rechts = f.testOffen ? [`${f.g}/${f.n}`, el('span', { class: 'kfo', title: f.testNaeherung ? 'Näherung: alle Etappen gelandet, der Flug ist noch dran (Server ohne Angabe „Test offen“)' : null }, f.testNaeherung ? 'alle gelandet · Test?' : 'Test offen')] : [`${f.g}/${f.n}`, el('span', { class: 'kb', role: 'img', 'aria-label': `${f.g} von ${f.n} Etappen gelandet` }, el('i', { style: `width:${lernPz(Math.min(f.g, f.n), f.n)}%` }))];
-        return el('li', {}, kz('d' + f.id, a, nm(f), rechts, () => { if (a) S.auf.delete('d' + f.id); else S.auf.add('d' + f.id); }), a ? etappenListe(f, { flugtest: f.testOffen }) : null,
+        return el('li', {}, kz('d' + f.id, a, nm(f), rechts, () => { if (a) S.auf.delete('d' + f.id); else S.auf.add('d' + f.id); }, 'eb-flug'), a ? etappenListe(f, { flugtest: f.testOffen }) : null,
           a ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', 'aria-label': `${f.titel} im Lehrplan öffnen`, onclick: () => lehrplan(f.id) }, 'Im Lehrplan öffnen')) : null); })) : null);
   }
   function naechSek() {
     if (!rkOk) return null; const a = S.sec.naech;
-    return el('section', { class: 'kab naech', 'aria-label': 'Als nächstes' }, kopf('naech', 'Als nächstes', naech.length),
+    return el('section', { class: 'kab naech eb-abschnitt', 'aria-label': 'Als nächstes' }, kopf('naech', 'Als nächstes', nFl(naech.length)),
       !naech.length ? el('p', { class: 'kleer' }, 'Nichts weiter im Fahrplan.') : !a ? kz('naech-eins', null, naech.slice(0, 4).map((f) => f.titel).join(' · ') + (naech.length > 4 ? ' …' : ''), null, () => { S.sec.naech = true; }, 'eins')
         : el('ul', { class: 'ks-l' }, ...naech.map((f, i) => { const o = S.auf.has('n' + f.id);
-          return el('li', {}, kz('n' + f.id, o, [el('span', { class: 'lw-nr nr' }, String(i + 1)), ...nm(f)], nEt2(f.n), () => { if (o) S.auf.delete('n' + f.id); else S.auf.add('n' + f.id); }),
+          return el('li', {}, kz('n' + f.id, o, [el('span', { class: 'lw-nr nr' }, String(i + 1)), ...nm(f)], nEt2(f.n), () => { if (o) S.auf.delete('n' + f.id); else S.auf.add('n' + f.id); }, 'eb-flug'),
             o ? etappenListe(f, { datum: false }) : null); })),
       a || !naech.length ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern')) : null);
   }
@@ -2022,9 +2030,9 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       if (!fl.length) { out.push(el('div', { class: 'kd' }, kz('t' + tag, null, [el('b', {}, lernKsLang(tag)), ankerSicher && n === 0 ? el('em', {}, 'heute') : ankerSicher && n === 1 ? el('em', {}, 'gestern') : null], rechts, () => {}))); continue; }
       out.push(el('div', { class: 'kd' }, kz('t' + tag, a, [el('b', {}, lernKsLang(tag)), ankerSicher && n === 0 ? el('em', {}, 'heute') : ankerSicher && n === 1 ? el('em', {}, 'gestern') : null], rechts, () => { if (a) S.tag.delete(tag); else S.tag.add(tag); }),
         a ? fl.map((x) => { const key = tag + ':' + x.f.id, o = S.tagFl.has(key);
-          return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }),
-            o ? el('ul', { class: 'ke' }, ...x.e.map((e) => el('li', {}, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
-              x.t ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern())) : null) : null); }) : null));
+          return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }, 'eb-flug'),
+            o ? el('ul', { class: 'ke eb-etappen' }, ...x.e.map((e) => el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
+              x.t ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern())) : null) : null); }) : null));
     }
     leerAus(); return out;
   }
@@ -2040,9 +2048,9 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     const lt2 = (n) => (n === 1 ? 'Lerntag' : 'Lerntage');
     const tmText = (m) => (!m.unb ? `${m.n} ${lt2(m.n)}` : m.n ? `mindestens ${m.n} ${lt2(m.n)}` : 'Lerntage unbekannt'); // bei Lücke nie eine sichere Zahl
     const tagUnbekannt = tagMode && !kartenOk; // ohne Lerntage/Landedaten: nie „kein Lerntag“ oder „keine Landung“
-    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }),
+    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }, 'eb-flug'),
       o ? etappenListe(f, { flugtest: !!f.stempel }) : null); };
-    const zahl = tagUnbekannt ? 'Tage unbekannt' : tagMode ? `${tmText(tageMit(0, LERN_KS_SICHT))} mit Landung` : `${sicht.length} in 7 Tagen`;
+    const zahl = tagUnbekannt ? 'Tage unbekannt' : tagMode ? `${tmText(tageMit(0, LERN_KS_SICHT))} mit Landung` : `${sicht.length} in 7 Tagen`; // „1 in 7 Tagen“ – gezählt werden Flüge, die Einheit steht im Abschnittsnamen
     let body;
     if (tagUnbekannt) body = [unbekannt('Tage')];
     else if (!fertig.length && !kann.length) body = [el('p', { class: 'kleer' }, 'Noch kein Flug fertig.')];
@@ -2063,7 +2071,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
         nAlt || mAlt.unb || S.alt ? el('div', { class: 'kfuss' }, el('button', { type: 'button', 'data-fk': 'alt', onclick: () => { S.alt = !S.alt; neu(); } }, S.alt ? 'Ältere ausblenden' : `Ältere anzeigen · ${tagMode ? tmText(mAlt) : `${nAlt} ${nAlt === 1 ? 'Flug' : 'Flüge'}`}`)) : null];
     }
     const um = (m, t) => el('button', { type: 'button', 'data-fk': 'um:' + m, 'aria-pressed': String(lernKsModus === m), onclick: () => { lernKsModus = m; try { localStorage.setItem('lern_ks_fertig', m); } catch { /* ohne Speicher */ } neu(); } }, t);
-    return el('section', { class: 'kab fertig', 'aria-label': 'Fertig' }, el('div', { class: 'kfh' }, kopf('fertig', 'Fertig', zahl), el('span', { class: 'kum', role: 'group', 'aria-label': 'Ansicht' }, um('flug', 'nach Flug'), um('tag', 'nach Tag'))), ...body);
+    return el('section', { class: 'kab fertig eb-abschnitt', 'aria-label': 'Fertig' }, kopf('fertig', 'Fertig', zahl, [el('span', { class: 'kum', role: 'group', 'aria-label': 'Ansicht' }, um('flug', 'nach Flug'), um('tag', 'nach Tag'))]), ...body);
   }
   // ---------- Rest ----------
   function rest() {
@@ -6648,61 +6656,155 @@ function lernEtappeStandText(x) {
   return `${x.serie || 0} von ${x.ziel || 6} richtig · ${x.richtig} richtig, ${x.falsch} falsch`;
 }
 
-// ---------- Eltern/Lehrer: Info-Seite „So funktioniert’s“ (E-1). Text aus inhalte/pruefung/eltern/info-seite.md, gegen den Code geprüft (Stand 0.80.0). ----------
-// Ändert sich eine Regel aus „Wie wird gelernt?“ (Etappe sitzt, Wiederholung, Tests), diesen Text im selben Schritt anpassen.
-const LERN_INFO_FRAGEN = [
-  ['Worauf baut die App auf?', [
-    'Die App deckt Mathematik für drei Schularten ab: Gymnasium Bayern (LehrplanPLUS, Klassen 5–10), Realschule Bayern (LehrplanPLUS, Klassen 5–10) und das IB Middle Years Programme (MYP-Jahr 1–5; entspricht etwa Klasse 6–10, also MYP-Jahr = Klasse − 5; unter Klasse 6: noch kein MYP-Jahr).',
-    'Grundlage ist eine Liste aller Mathe-Flüge (über 90). Für jeden Flug ist hinterlegt, in welcher Klasse er in welcher Schulart dran ist, z. B. „Ganze Zahlen: Gym 5 · RS 5 · IB 2“. Der Lehrplan (Nachschlagen auf der Startseite) zeigt alle Flüge auf einer Seite: Klasse 5 bis 10 und alle Themengebiete.',
-    'Für jede Schulart ist die Reihenfolge des Lehrplans und der Lernbereich hinterlegt (Gymnasium und Realschule nach LehrplanPLUS Bayern, IB nach dem MYP-Rahmenplan). Beim IB sind manche Zuordnungen als „Annahme“ gekennzeichnet, weil der Rahmenplan dort nicht genau festlegt, in welchem Jahr ein Flug dran ist. Den Lehrplan-Bezug eines Flugs sieht man, wenn man ihn im Lehrplan aufklappt.',
-    'Ein Kind lernt jeden Flug nur einmal; er zählt für alle Schularten.']],
-  ['Wie ist die Lernreise aufgebaut?', [
-    ['Kontinent', ' = ein Bereich der Mathematik (Zahlen = Europa, Geometrie = Afrika …)'],
-    ['Ort', ' = eine Stadt mit einem oder mehreren Flügen. Sind alle Flüge eines Ortes geschafft, gibt es einen Stempel.'],
-    ['Flug', ' = ein Mathe-Thema, z. B. „Ganze Zahlen“'],
-    ['Etappe', ' = ein Lernschritt mit eigener Erklärung'],
-    ['Bordkarte', ' = eine Übungsaufgabe'],
-    'Jede Etappe hat eine Erklärung (Alltagseinstieg, neue Wörter, Beispiel Schritt für Schritt, typischer Fehler, Merksatz) und im Schnitt etwa 20 Bordkarten in drei Stufen.',
-    ['Drei Stufen = drei Arten zu denken:', ' ● leicht – wie im Beispiel oder etwas erkennen; ●● mittel – mehrere Schritte, eine Sachaufgabe, umgekehrt gefragt oder die Darstellung wechseln; ●●● schwer – rückwärts rechnen, mit früherem Stoff verknüpfen, begründen, einen Fehler finden, ein Modell selbst aufstellen oder mit einer Variablen statt einer Zahl. Schwer heißt also ein anderer Gedanke, nicht größere Zahlen. Das Zeichen steht im Kopf jeder Bordkarte; unter „Inhalte ansehen“ steht bei jeder Bordkarte auch ihre Art.'],
-    ['Knobel-Bordkarten:', ' freiwillige Zusatzaufgaben auf Wettbewerbsniveau. Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“). Ein Versuch; falsch kostet nichts und zeigt den Lösungsweg. Richtig beim ersten Versuch: 30 Sterne und ein Knobel-Stern im Reisepass. Sie zählen nicht für „sitzt“, Wiederholung oder Test.']]],
-  ['Wie wird gelernt?', [
-    ['Neue Etappe:', ' Zuerst kommt die Erklärung, danach die Bordkarten.'],
-    ['Zweiter Versuch:', ' Bei einem Fehler gibt es zuerst einen zweiten Versuch, ohne Lösung (nicht bei Auswahl-Bordkarten mit nur zwei Antworten). Erst wenn auch er falsch ist, zeigt die App Lösung und Lösungsweg.'],
-    ['Etappe gelandet:', ' wenn alles zusammenkommt: 6 eigene Lösungen (richtig im ersten Versuch ohne Tipp; bei Etappen mit wenigen Bordkarten entsprechend weniger, mindestens 2), darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere Bordkarte (falls die Etappe welche hat), und die letzten 3 Bordkarten in Folge richtig. Es gibt keine Minuspunkte: Ein Fehler setzt nur „in Folge“ auf 0, eigene Lösungen bleiben. Richtig mit Tipp oder im zweiten Versuch zählt nicht, unterbricht aber die Folge nicht. Die Stufe steigt mit den eigenen Lösungen – erst leicht, dann mittel, dann schwer – und wird erst nach 2 Fehlern in Folge eine Stufe leichter. Jede Bordkarte zählt je Etappe nur einmal als eigene Lösung; dieselbe noch einmal richtig heißt „Die kennst du schon – gut wiederholt.“ und zählt für „in Folge“. Das Kind sieht dazu eine Checkliste und, getrennt davon, wie viele Bordkarten es heute selbst gelöst hat.'],
-    ['Abschluss einer Etappe:', ' Nach der Landung (und der Knobel-Bordkarte) zeigt die App eine von drei Fassungen – jede mit eigenem Bild und eigener Farbe: Direktflug (alle Bordkarten im ersten Versuch richtig, ohne Tipp, genau so viele wie nötig), Saubere Landung (höchstens 2 endgültige Fehler, Stufe nie leichter geworden, höchstens 4 Bordkarten mehr als nötig; nach „wieder offen“ heißt sie „Wieder gelandet“) oder Sturmflug gemeistert (alles darüber; ohne Fehlerzahl, die Knobel-Bordkarte kommt dann nicht von selbst, nur als Textlink). Dazu ein Abzeichen – ⚡ Direkt, ✓ Sauber oder ⚡ Ausdauer –, das im Reisepass gezählt wird, der Satz „Du kannst jetzt …“ und genau ein Knopf zum nächsten Schritt (nächste Etappe, Flug-Test oder Abflugtafel); zurück in die Übungen derselben Etappe führt von dort kein Weg. Nach dem bestandenen Flug-Test: „Flug geschafft“ mit den Sternen des Flugs und der Liste „Das kannst du jetzt“, danach eine Bordkarte zum nächsten Flug im Plan („Boarding“ öffnet seine erste Erklärung). Mit dem letzten Flug eines Orts kommt dazwischen der Reisepass-Stempel. Landungen vor dieser Version haben kein Abzeichen.'],
-    ['Wieder offen:', ' Zwei Fehler in einer fälligen Wiederholung öffnen eine gelandete Etappe wieder – überall: auf der Abflugtafel, in der Etappe, bei den Eltern und für den Flug-Test. Eigene Lösungen und Arten bleiben; es fehlen nur 3 eigene Lösungen in Folge. Ein früher bestandener Test bleibt getrennt als Beleg stehen. Fehler in Mischkarten oder Expeditionen öffnen nie, sie machen die Etappe nur am nächsten Lerntag fällig.'],
-    ['Etappe sicher:', ' gelandet, die Wiederholung nach 14 Lerntagen bestanden und – beides nach der letzten Landung – einmal in einer Mischkarte richtig erkannt und im Nachtest des Flugs die Bordkarte dieser Etappe richtig. Ist nur der Nachtest des Flugs bestanden, steht bei den Eltern „Flug-Nachtest bestanden“.'],
-    ['Reisekarte:', ' die Startseite des Kindes ist eine echte Landkarte (ohne Google, ohne Kartenserver): Welt › Kontinent › Land. Jedes Land mit Flug ist ein Flaggen-Pin (Kopf = Flagge, Spitze = Hauptstadt, bei Landesteilen der Hauptort); die Farbe zeigt den Stand – blau gerade dran, gelb im Plan (mit Platznummer), grün geschafft (noch in Wiederholung), ◉ „kann er“, gold = alles sitzt, „+“ = Zusatz. Geteilte Themen liegen in Nachbarländern („1/2“, „2/2“, feine Kette). Land antippen → „Städte in … ansehen“: die Städte der Reise als nummerierte Haltestellen mit Stand, gestrichelt die Kür. Der gelbe Startknopf schwebt unten in der Karte (Rechner: rechte Spalte) und führt wie bisher – erst der Check-in, dann das Thema bzw. der Flug-Test; eine offene Expedition steht darüber. In der Welt-Ansicht zeigt die Antarktis die Stationen der Expeditionen. Verschieben mit Finger oder Maus, Zoomen mit zwei Fingern, Mausrad oder + / −. Der Schalter „Abflugtafel“ zeigt bis zur Freigabe die bisherige Tafel (je Kind auf dem Gerät gemerkt). Quellen: Ländergrenzen Natural Earth (gemeinfrei); Städte und ihre Lage GeoNames (CC BY 4.0); Antarktis-Stationen COMNAP Antarctic Facilities (nur private, nicht kommerzielle Bildungs-Nutzung); Flaggen flag-icons, Ländernamen i18n-iso-countries, Kontinente countries-list (MIT) – Lizenztexte in karte/LIZENZEN.md.'],
-    ['Expeditionen:', ' größere Bordkarten aus 3–5 Teilen (a, b, c …), die Stoff aus mehreren Etappen verbinden – wie in einer Schulaufgabe mit Teil a, b, c. Sobald alle ihre Etappen beim Kind gelandet sind, ist die Expedition freigeschaltet: Nach der Landung, die das auslöst, kommt einmal die Ansicht „Expedition freigeschaltet“ (großer Knopf „Jetzt starten“, kleiner Textlink „Später“). Solange sie offen ist, steht sie als oberste und größte Karte auf der Abflugtafel, vor dem nächsten Flug; nach „Später“ steht bis zum Ende des Lerntags nur ein kleiner Hinweis da, am nächsten Lerntag ist die Karte wieder oben. Auf der Kinderseite steht nirgends „freiwillig“ – die Regel bleibt trotzdem: Eine Expedition sperrt nichts und zählt nicht für „gelandet“. Jeder Teil hat zwei Versuche, danach steht die Lösung da und es geht mit dem nächsten Teil weiter (jeder Teil nennt seine Zahlen selbst). Richtig im ersten Versuch ist ein Beleg für die Etappe; falsch macht sie am nächsten Lerntag zur Wiederholung fällig – ohne Abzüge. Eine begonnene Expedition kann das Kind auch dann zu Ende führen, wenn eine ihrer Etappen inzwischen wieder offen ist. Gebucht wird auf die Version der Etappe, die beim Kind gelandet ist. Geschafft: Expeditions-Stempel und 150 Sterne, 200 Sterne bei fehlerfreiem Lösen (alle Teile im ersten Versuch, ohne Tipp; Werte vom Server). Jede Expedition gehört zu einer Forschungsstation in der Antarktis; der Reisepass zeigt die Stempel-Sammlung „k von 21 Stationen“ – gesperrte Stationen zeigen, welche Etappen noch fehlen. Quelle der Stationen: COMNAP Antarctic Facilities (nur private, nicht kommerzielle Bildungs-Nutzung). Alle Expeditionen mit Lösungen: Lehrplan → „Expeditionen ansehen“.'],
-    ['Mischkarten:', ' Sind im Flug mindestens 3 Etappen gelandet, ist beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) eine aus einer anderen Etappe, die schon gelandet ist – meist aus demselben Flug oder Kontinent, manchmal aus einem älteren Flug. Sie ist gekennzeichnet („Aus deiner Reise – erkennst du, was gefragt ist?“), nach der Lösung steht, aus welcher Etappe sie kam. Das Kind soll selbst erkennen, welches Verfahren passt. Sie zählt nicht für die gerade geübte Etappe; richtig ist ein Beleg für „sicher“, falsch macht die Herkunfts-Etappe am nächsten Lerntag zur Wiederholung fällig – ohne Abzüge. Ist die Herkunfts-Etappe gerade fällig und die Mischkarte im ersten Versuch ohne Tipp richtig, zählt sie als bestandene Wiederholung dieser Etappe – Mischkarten bauen so fällige Wiederholungen mit ab. Der Server prüft jede Mischkarte (Etappe gelandet, Stufe 2–3, nicht die gerade geübte); sonst zählt sie wie eine normale Bordkarte.'],
-    ['Wiederholung:', ' Ist eine Etappe gelandet, kommt sie nach 1, 3, 7, 14 und 30 Lerntagen wieder, jeweils mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt; Reisetage ohne Mathe zählen nicht. Am Anfang eines Lerntags kommt eine Runde: sind höchstens 6 Etappen fällig, alle; sonst ein Fünftel der fälligen (aufgerundet), mindestens 6 und höchstens 12 (bis Klasse 6 höchstens 10) – zuerst Etappen mit einem Wiederholungs-Fehler, dann die am längsten fälligen. Weitere werden nur angeboten. Auf der Kinderseite heißt die Runde „Check-in“: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller fälligen Etappen. Es kann unterbrechen und am selben Lerntag fortsetzen, auch auf einem anderen Gerät; erledigt ist die Runde, wenn alle ihre Bordkarten beantwortet sind (falsch zählt als bearbeitet). Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Das Kind übt sie noch einmal – eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
-    ['Endgültig abgelegt:', ' Besteht eine Etappe auch die letzte Wiederholung (nach 30 Lerntagen), ist sie abgelegt: Sie fällt aus der regelmäßigen Wiederholung und wird nur noch bei Bedarf aufgefrischt, das Kind bekommt 30 Sterne und eine kurze Einblendung. Sind alle Etappen eines Flugs abgelegt: 100 Sterne, eine große Einblendung, und der Flug steht im Reisepass golden. Sind alle Flüge eines Orts abgelegt, wird auch der Stempel des Orts golden. Fällt eine abgelegte Etappe später im Nachtest oder beim Üben auf, kommt sie am nächsten Lerntag wieder zur Wiederholung; Gold und Sterne bleiben, ein zweites Ablegen bringt nichts.'],
-    ['Flug-Test:', ' Ist die letzte Pflicht-Etappe gelandet, führt der Landebildschirm nur noch zum Test („Weiter: Flug-Test“): eine Bordkarte je Etappe, ohne Tipps. Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert. Bei Fehlern zwei Wege: „Erst üben: (Name der Etappe)“ oder „Gleich verbessern“. Alles richtig verbessert → Flug geschafft.'],
-    ['Nachtests:', ' später, nach Lerntagen gezählt (nach 10, 25 und 60 Lerntagen); alle Etappen des Flugs, ohne Tipps. Ab 80 %: bestanden. 60–79 %: wiederholen. Unter 60 %: automatische Rückreise im Flugplan.'],
-    ['Sterne:', ' Jede Übungsaufgabe bringt einmal Sterne: 10 ★, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5 ★. Bei jeder Landung einer Etappe gibt es einmal einen Landungs-Bonus: +80 ★ ohne Fehler, +40 ★ mit 1–2 Fehlern, sonst +10 ★. Tipps zählen nicht als Fehler. Tests, Wiederholungen und Mischkarten zählen hier nicht mit. Wiederholungen bringen 10 ★, wenn sie selbst gelöst sind (mit Tipp oder im zweiten Versuch: keine Sterne, die Etappe kommt am nächsten Lerntag wieder). Für Etappen, die vor dem 22.11. gelandet sind, wurde der Bonus einmal nachgetragen. Gebuchte Sterne werden nie abgezogen.'],
-    ['Belohnungen:', ' 20 Sterne für jede richtige Bordkarte im Test, 30 Sterne für eine endgültig abgelegte Etappe, 100 Sterne für einen abgelegten Flug, 30 Sterne für eine Knobel-Bordkarte beim ersten Versuch, 100 Sterne und ein Stempel für jeden geschafften Ort. Welche Belohnungen es gibt, legen die Eltern fest, und sie bestätigen jede Einlösung.'],
-    'Keine Zeitvorgaben, keine Uhr, keine Ranglisten.']],
-  ['Wie entstehen die Inhalte, und wer prüft sie?', [
-    'Erklärungen und Bordkarten erstellt eine KI (Claude) nach festen Regeln: Bezug zum Lehrplan, Alltagseinstieg, einfache Sprache, jede Lösung vom Programm berechnet und geprüft.',
-    'Ein neuer Flug ist zuerst „in Prüfung“: Nur das Testkind sieht ihn. Nach der Freigabe ist er „fertig“ und für alle Kinder da. Der Lehrplan (Nachschlagen auf der Startseite) zeigt alle Flüge als Übersicht: Zeilen Klasse 5–10, Spalten die Themengebiete, eingeordnet nach Gymnasium, Realschule oder IB, in der Reihenfolge des Lehrplans. Der Filter „Inhalt“ zeigt, was fertig ist (●), was in Prüfung ist (◐) und was noch fehlt (○). Ein Thema antippen: was gefordert ist, was es vorher braucht, worauf es aufbaut, Lernbereich und „Inhalte ansehen“. Mit „Lernstand“ steht bei jedem Thema die Stufe eines Kindes (◉ ↻ ▶ ○ +) – ist ein Kind gewählt, lässt sich der Plan dort direkt ändern.',
-    'Jeder Inhalt ist mit allen Lösungen einsehbar („Inhalte ansehen“). In einem fertigen Flug sind Bordkarten, die ersetzt wurden oder überzählig sind, „aussortiert“: Sie werden nie ausgegeben, zählen nicht mit und stehen zugeklappt am Ende der Etappe.']],
-  ['Was kann ich selbst ändern?', [
-    ['Lehrplan je Kind', ' (Reiter „Lehrplan“ auf der Seite des Kindes – ersetzt „Stand“ und „Plan“): oben die Leiste „Lehrplan von:“ (Gymnasium | Realschule | IB MYP; Standard = Schulart des Kindes; ⓘ: nach welchem Lehrplan die Themen den Klassen zugeordnet werden – z. B. steht „Satz des Pythagoras“ im Gymnasium in Kl. 8, in der Realschule in Kl. 9; gezeigt werden immer alle Themen), „Zeigen“ (Alle Themen | Noch nicht im Plan · n | Im Plan · n – hebt hervor, nichts verschwindet), „Klassen“ 5–10 zum An- und Abschalten (Standard: Klasse des Kindes bis 10, je Kind auf dem Gerät gemerkt; ein blauer Punkt zeigt Themen aus dem Fahrplan), „Bereit für Klasse …?“ (hebt hervor, was bis zu dieser Klasse fehlt – Orientierung, keine Einstufung durch eine Schule), Suchen, „Auswählen“ und „ⓘ Farben“. Am Rechner steht das in zwei festen Zeilen; Hinweise und Farben öffnen als schwebendes Feld, die Matrix springt nicht. „Gespeichert“ erscheint nicht mehr, nur „Speichere …“ oder „Nicht gespeichert“. Links der Fahrplan: ▶ Gerade dran mit Fortschritt, darunter ○ Kommt noch nummeriert (am Griff ⋮⋮ ziehen oder ↑ ↓), unten zugeklappt ↻ In Wiederholung und ✓ Fertig (kann er) mit „Wieder in die Wiederholung“. Rechts die Matrix: Spalten = Themengebiete, Zeilen = Klassen; links je Klasse drei Ringe (groß die gewählte Schule, klein die beiden anderen): gelandete Etappen von allen Etappen der Pflichtthemen dieser Schule in dieser Klasse (IB: MYP-Jahr = Klasse − 5). Ganz gekonnte Klassen stehen eingeklappt als eine Zeile. Farben der Karten: blau = gerade dran, hellgelb mit Platznummer = im Plan, hellgrün = Wiederholung, durchsichtig = fertig, weiß = Lehrplan der gewählten Schule, grau = nur andere Schule. Ein Thema antippen öffnet rechts die Schublade (auf dem Handy ein Blatt von unten): Stand mit jeder Etappe, Planen („In den Plan: als Nächstes ▾“ mit „… ans Ende“ und „… nach Lehrplan einsortieren“; im Plan „Als Nächstes“, „Ans Ende“, „Aus dem Plan“), Stufe (Lernen | Kann er – wiederholen | Kann er komplett; bei ◉ „Wieder in die Wiederholung“), Lehrstoff und Zusammenhang. „Kann er – aber wiederholen“: keine Übung, nur die Wiederholungen; zwei Fehler hintereinander → wieder offen; je Lerntag kommen höchstens 6 solche Etappen neu in den Takt. Für so gesetzte Flüge gibt es keinen Flug-Test und keine Nachtests. Ist die Wiederholung nach 14 Lerntagen bestanden (und eine Mischkarte richtig, falls eine kam), steht der Flug auf ◉. „Wieder in die Wiederholung“ holt einen ◉-Flug zurück; die Wiederholungen beginnen dann wieder nach 1 Lerntag. „Auswählen“: Karten antippen setzt Häkchen; oben dann die Knöpfe für alle ausgewählten auf einmal (ein Schritt, ein „Rückgängig“). Jede Änderung wird sofort gespeichert; unten erscheint 5 Sekunden „↶ Rückgängig“ (oben rechts dauerhaft, nur für den letzten Schritt). Hat jemand anderes den Plan inzwischen geändert, meldet die App das und überschreibt nichts – dann „Neu laden“. Ziehen: eine Karte aus der Matrix in den Fahrplan ziehen plant sie an dieser Stelle ein (blaue Linie); einen Eintrag aus dem Fahrplan zurück in die Matrix ziehen nimmt ihn aus dem Plan (Matrix rot gestrichelt). Bei „Noch nicht im Plan“ steht oben im Fahrplan „Alle n einplanen (nach Klasse und Lehrplan)“ – nur für die gewählten Klassen, ohne Zusatz-Teile. Reihenfolge-Warnung (keine Sperre): Steht ein Thema vor seiner harten Voraussetzung, ist die Voraussetzung weder gekonnt noch im Plan oder wird sie hinter ein darauf aufbauendes Thema geschoben, erscheint unten eine dunkelrote Meldung mit Knopf zum Reparieren („… davor setzen“, „… davor einplanen“, „… dahinter setzen“); solange der Konflikt besteht, hat der Eintrag im Fahrplan einen roten Rand mit „braucht … – kommt erst auf Platz n“ bzw. „– nicht gelernt, nicht im Plan“. Empfohlene Voraussetzungen warnen nicht. Bis zum Reise-Aufbau ist ein Platz ein Ort; mehrere Themen eines Orts heißen „3a, 3b …“. Geteilte Themen: jeder Teil ist ein eigenes Thema („Terme umformen – Teil 2 von 3“, auf der Karte „2/3“); Teil 2 baut auf Teil 1 auf. „Zusatz“ = Teil ohne Lehrplan-Punkt in der gewählten Schulart: gestrichelt, zählt nicht im Ring und nicht bei „Noch nicht im Plan“. Die Seite des Kindes hat eine Kopfzeile: Zurück · Kinder-Umschalter (am Rechner mit „Schulart · Klasse“ bei jedem Kind) · Reiter Überblick | Was wackelt | Lehrplan · Lernen starten, ⚙ Einstellen und ⓘ rechts; auf Tablet und Handy eine Zeile ‹ · Kinder · ⋯ (Lernen starten, Einstellen, So funktioniert’s), darunter die Reiter. Matrix und Fahrplan füllen das Fenster bis unten. Kinder-Umschalter: ein Klick auf ein Kind (am Rechner auch Alt+← / Alt+→) wechselt das Kind, der gewählte Reiter bleibt; die Markierung wechselt sofort, der bisherige Inhalt bleibt abgeblendet stehen, bis der neue da ist. Die App merkt sich je Sitzung Übersicht, Lehrplan und die Daten je Kind und lädt das andere Kind schon vorab; nach jeder Änderung liest sie gezielt neu, im Hintergrund frischt sie alle 10 Sekunden auf; Schule und Klassen übernehmen die Werte des Kindes, Detail und Auswahl schließen, „Rückgängig“ verfällt. Auf dem Handy ist nur das aktive Kind ausgeschrieben. Tablet: Fahrplan über den Knopf „Fahrplan · n“; Tablet und Handy: „Lehrplan von“, Zeigen, Klassen, Einstieg, Suchen und Auswählen im Blatt „Filter ▾“, Farben hinter ⓘ; Handy: Umschalter „Fahrplan | Alle Themen“.'],
-
-    ['Was wackelt', ' (Reiter auf der Seite des Kindes): eine Arbeitsliste in drei Bereichen – Zu besprechen · Beobachten · Besprochen. Je Eintrag (ein Thema, oder eine Etappe mit eigenem Status) Etappe, Anzahl Fehler und wann; Knöpfe „✓ Besprochen“, „Beobachten“ (bzw. „Zu besprechen“) und „Im Lehrplan“ (öffnet den Reiter „Lehrplan“ mit dem Thema; auf dem Handy kurz „→ Lehrplan“). Die Wochenzahlen stehen im Überblick. „Bordkarte und Antwort“ klappt die letzten falschen Antworten auf. Der Status wird gespeichert (5 Sekunden „↶ Rückgängig“); neue Fehler im selben Thema holen einen Eintrag von selbst zurück nach „Zu besprechen“ („wieder offen“). Die rote Zahl am Reiter zählt „Zu besprechen“. Darunter zugeklappt wie bisher'],
-    ['Was wackelt – je Etappe', ': eine Tabelle aller Etappen mit falschen Antworten – wackelnde zuerst – mit „richtig / falsch“, dem häufigsten Fehler (Vorzeichen, Komma, vertauscht, gerundet, Einheit; nur wenn er mindestens zweimal vorkam) und seit wann. Antippen zeigt die letzten 3 falschen Antworten, „Kurz gesagt“ der Etappe und „Erklärung ansehen“. „Besprochen ✓“ merkt Datum und Person und nimmt die Etappe aus „Zu tun“ – bis wieder eine Antwort endgültig falsch ist.'],
-    ['⚙ Einstellen', ' (in der Zeile des Kindes auf der Startseite und oben auf seiner Seite): Hauptschulart und Klasse („bestimmt seine Klasse in Lernreise und Plan“), Stand messen gegen … (Stufe je Schulart, nur für „Wo steht es?“), Notizen und Verlauf, Neuer Plan aus Lehrplan-Vorlage (mit Rückfrage und „↶ Rückgängig“). Alles speichert sofort.'],
-    'Inhalte werden nicht direkt geändert, sondern beauftragt (nächste Frage). Belohnungen und Zugänge verwalten nur Eltern.']],
-  ['Wie beauftrage ich eine Änderung?', [
-    'An der betroffenen Stelle „✎ Ändern lassen“ tippen – derselbe Knopf an Erklärung, Etappe, Bordkarte, Flug und Flugplan; der Auftrag weiß dann, worum es geht. An einzelnen Bordkarten steht er in der Lernreise eines Kindes (am einfachsten beim Testkind). Für Flüge ohne Inhalt steht er im Lehrplan, wenn man das Thema antippt, mit „Neuer Flug“ vorbelegt. Allgemeine Wünsche: „Meine Aufträge“ → „Neuer Auftrag“.',
-    'Art wählen (Erklärung, Bordkarten, Fehler, Neuer Flug, Sonstiges), bei Bedarf eine Vorlage antippen (z. B. „Schwieriger“, „Lösung falsch“) und in einem Satz sagen, was anders sein soll.',
-    'Die Entwicklung (Eltern mit KI) bearbeitet den Auftrag. Status: offen → in Arbeit → erledigt oder nicht umgesetzt, jeweils mit Antwort – alles unter „Meine Aufträge“.',
-    'Neue Antworten stehen auf der Startseite unter „Neue Antworten auf eure Aufträge“.',
-    'Gute Aufträge nennen ein Beispiel: „Bordkarte 7: Lösung muss −56 sein“ statt „Fehler im Flug“.']],
-  ['Wer hat Zugang, und wie steht es um den Datenschutz?', [
-    'Ein Lern-Code öffnet nur den Bereich Lernen; für alle anderen Bereiche der App lehnt der Server ihn ab. Eltern legen Codes an (für Lehrer, Eltern oder ein Kind) und können sie jederzeit sperren. Ein Kind-Code öffnet nur die eigene Lernreise.',
-    'Code und Link getrennt weitergeben.']],
+// ---------- Eltern/Lehrer: Info-Seite „So funktioniert’s“ (E-1). Text aus inhalte/pruefung/eltern/info-seite.md (Stand 4.12.2026, gegen 0.99.8 geschrieben); Einbau-Hinweise in info-seite-einbau.md. ----------
+// Aufbau: zehn aufklappbare Abschnitte; Sprungziele #/info/<name> (erste-schritte, kindseite, wackelt, besprechen, ziel, lernen, stufen, sterne, verwalten, begriffe).
+// Ändert sich eine Lernregel (Etappe gelandet, Wiederholung, Tests, Nachprüfung), diesen Text im selben Schritt anpassen.
+// Blöcke: ['p', text] · ['ol'|'ul', [text …]] · ['h4', text] · ['kasten', art, titel|null, [Blöcke]]. Im Text: **fett**, [Wort](#info-name) = Sprung innerhalb der Seite.
+const LERN_INFO_ABSCHNITTE = [
+  ['erste-schritte', 'Erste Schritte', true, [
+    ['ol', [
+      '**Kind öffnen.** Auf der Startseite unter „Wer lernt heute?“ die Zeile deines Kindes antippen. Oben bei „Zu tun“ steht, was auf dich wartet: zum Beispiel einen Wunsch bestätigen oder ablehnen, oder dass seit einigen Tagen nicht gelernt wurde.',
+      '**Lernstand ansehen.** Auf der Seite des Kindes zeigt der Reiter „Überblick“ die Woche. Der Reiter „Was wackelt“ zeigt, wo Fehler anstehen.',
+      '**Plan prüfen.** Im Reiter „Lehrplan“ siehst du alle Themen (Klasse 5 bis 10) und den Fahrplan, also die Reihenfolge, in der dein Kind lernt. Hier änderst du den Plan.',
+      '**Ziel setzen (freiwillig).** Im Überblick „Ziel setzen“: bis wann soll ein Stück Stoff geschafft sein?',
+      '**Lernen starten.** „Lernen starten“ öffnet die Reisekarte deines Kindes. Mit einem Lehrer-Zugang steht dort „Lernreise ansehen“.']],
+    ['p', 'Nachschlagen (Startseite): Lehrplan, Regel-Universum, Expeditionen, Meine Aufträge und diese Seite.']]],
+  ['kindseite', 'Die Seite deines Kindes', false, [
+    ['p', 'Ein Tipp auf die Zeile des Kindes öffnet seine Seite. Oben wechselst du mit dem Kinder-Umschalter das Kind; der gewählte Reiter bleibt dabei. Rechts oben: „Lernen starten“, „Einstellen“ (⚙) und diese Info (ⓘ). Auf dem Handy liegen sie hinter „⋯“.'],
+    ['p', 'Drei Reiter:'],
+    ['ul', [
+      '**Überblick:** die Woche des Kindes (wann es gelernt hat), was gerade dran ist, was als Nächstes kommt, was zu besprechen ist, zuletzt Geschafftes, das Ziel.',
+      '**Was wackelt:** Etappen mit Fehlern. Hier beginnt das [Besprechen](#info-besprechen).',
+      '**Lehrplan:** alle Themen als Raster (Themengebiete mal Klassen) und links der Fahrplan.']],
+    ['p', '**Einstellen (⚙)** pro Kind: Schulart und Klasse, „Stand messen gegen …“ (nur für die Anzeige „Wo steht es?“), Notizen und Verlauf, „Neuer Plan aus Vorlage“ und Reisetage. Jede Änderung wird sofort gespeichert.'],
+    ['p', '**Reisetage und Pausen:** Über „+ Reisetag eintragen“ trägst du Tage ohne Lernen ein, für ein Kind oder für alle. Sie zählen nicht als verpasste Lerntage. Pausentage ändern keine Lernregel.'],
+    ['p', '**Lehrplan.** Oben stellst du ein, nach welchem Lehrplan die Themen den Klassen zugeordnet werden: Gymnasium Bayern, Realschule Bayern oder IB MYP (MYP-Jahr = Klasse minus 5). Alle Themen bleiben sichtbar, die Auswahl hebt hervor. Ein Thema antippen öffnet Stand je Etappe, Planen und Stufe. Dort planst du:'],
+    ['ul', [
+      '„In den Plan“: als Nächstes oder ans Ende. Im Plan: „Als Nächstes“, „Ans Ende“, „Aus dem Plan“.',
+      'Die Reihenfolge im Fahrplan änderst du durch Ziehen (⋮⋮) oder mit ↑ ↓.',
+      '„Auswählen“ setzt Häkchen, dann gilt ein Knopf für alle gewählten Themen.',
+      'Jede Änderung speichert sofort. Unten steht kurz „Rückgängig“.',
+      'Steht ein Thema vor einer harten Voraussetzung, warnt dich die App und bietet eine Reparatur an. Sie sperrt nichts.']]]],
+  ['wackelt', 'Was wackelt lesen', false, [
+    ['p', 'Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.'],
+    ['ul', [
+      '**Zu besprechen** (oben): Etappen, in denen jetzt Fehler anstehen.',
+      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie wieder nach oben.']],
+    ['p', 'Warum steht eine Etappe oben? Sie hat im Zeitraum mindestens so viele endgültig falsche Antworten, wie die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der auch nach dem zweiten Versuch falsch bleibt. Einzelne Fehler und selbst berichtigte Fehler reichen nicht, solche Etappen stehen unter Beobachtung.'],
+    ['p', 'Eine Zeile antippen zeigt die letzten falschen Antworten mit der Bordkarte.']]],
+  ['besprechen', 'Besprechen', true, [
+    ['p', 'Besprechen heißt: Ihr schaut gemeinsam auf die Etappen mit Fehlern, du hast die Aufgaben samt Lösung vor dir und das Kind erklärt oder rechnet mit. Die App bereitet das vor, du musst nichts zusammensuchen.'],
+    ['h4', '1. Wo anfangen'],
+    ['p', 'Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Beobachtung** (siehe [oben](#info-wackelt), wie das zustande kommt).'],
+    ['h4', '2. Etappen auswählen'],
+    ['ul', [
+      'Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.',
+      'Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.',
+      'Es gibt immer nur **eine** offene Besprechung pro Kind.',
+      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück.']],
+    ['h4', '3. Die Besprechungsseite'],
+    ['p', 'Pro Etappe ein Block:'],
+    ['ul', [
+      '**Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.',
+      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
+      '**Neue Aufgabe zum Ausprobieren:** eine frische Aufgabe der Etappe, die das Kind noch nicht kennt. Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
+      '**Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.',
+      '**Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.']],
+    ['h4', '4. Abschließen'],
+    ['p', 'Bist du mit einer Etappe fertig, tippst du dort **Besprochen**. Das passiert dann:'],
+    ['ul', [
+      'Die bisherigen Fehler der Etappe gelten als erledigt.',
+      'Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).',
+      'Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.']],
+    ['p', 'Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.'],
+    ['h4', '5. Nicht alles geschafft'],
+    ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
+    ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder herausnehmen: In der Besprechung gibt es bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“.']]],
+    ['kasten', 'hinweis', 'Die Nachprüfung', [
+      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.'],
+      ['ul', [
+        'Gezählt werden bis zu **3** Antworten (Standard), höchstens eine pro Lerntag.',
+        '**Nur andere Aufgaben** der Etappe zählen, nicht die besprochenen Fehler-Aufgaben und nicht die „Neue Aufgabe“.',
+        'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
+        '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
+        '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
+        'Ist nach 10 Lerntagen (Standard) noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+      ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
+    ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
+      ['ul', [
+        'Pro Stunde zwei bis drei Etappen. Mehr schafft kaum jemand.',
+        'Beginne mit der Etappe, die ihr als Erste im Fahrplan hattet, denn der spätere Stoff baut darauf auf.',
+        'Lies mit dem Kind zuerst die Erklärung. Dann die Fehler-Aufgaben: Das Kind rechnet, du schaust nur auf den Lösungsweg.',
+        'Zum Schluss die „Neue Aufgabe“. Schafft sie das Kind ohne Hilfe, tippst du „Besprochen“.',
+        'Blieb etwas offen? Lass die Etappe ohne Haken in der Besprechung. Du setzt sie beim nächsten Mal fort.']]]]]],
+  ['ziel', 'Ziel und Zieldatum', false, [
+    ['p', 'Du kannst pro Kind ein Ziel setzen: Welche Themen bis wann? Im Überblick des Kindes steht „Ziel setzen“ (oder „ändern“). Die Maske zeigt dir sofort eine Vorschau.'],
+    ['p', 'Die App rechnet aus dem bisherigen Tempo des Kindes aus, ob das Ziel erreichbar ist. Die Lage steht als Stempel: **Früher da**, **Im Plan**, **Verspätet** oder **Geschafft**. Ohne ausreichend Daten steht nur „Ziel“ mit dem Datum. Das ist eine Prognose, keine Wertung.'],
+    ['p', 'Das Kind sieht das Datum auf seiner Karte und unter „Mein Weg“.']]],
+  ['lernen', 'Wie dein Kind lernt', false, [
+    ['p', '**Reisewörter.** Kontinent = ein Bereich der Mathematik. Ort = eine Stadt mit einem oder mehreren Flügen. **Flug** = ein Mathe-Thema, z. B. „Ganze Zahlen“. **Etappe** = ein Lernschritt mit eigener Erklärung. **Bordkarte** = eine Übungsaufgabe.'],
+    ['p', '**Reisekarte.** Die Startseite des Kindes ist eine Landkarte. Jedes Land mit einem Flug ist ein Pin. Die Farbe zeigt den Stand: blau gerade dran, gelb im Plan, grün geschafft und noch in Wiederholung, gold alles sitzt. Der gelbe Startknopf führt erst zum Check-in, dann zum Thema.'],
+    ['p', '**Eine neue Etappe.** Zuerst die Erklärung, dann die Bordkarten. Bei einem Fehler gibt es einen zweiten Versuch ohne Lösung (nicht bei Auswahl-Aufgaben mit nur zwei Antworten). Erst wenn auch der falsch ist, zeigt die App Lösung und Lösungsweg.'],
+    ['p', '**Landung.** Eine Etappe ist gelandet, wenn alles zusammenkommt:'],
+    ['ul', [
+      '6 eigene Lösungen (richtig im ersten Versuch, ohne Tipp; bei Etappen mit wenigen Bordkarten weniger, mindestens 2),',
+      'darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,',
+      'die letzten 3 Bordkarten in Folge richtig.']],
+    ['p', 'Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.'],
+    ['p', 'Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).'],
+    ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
+    ['p', '**Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.'],
+    ['p', '**Mischkarten.** Sind im Flug mindestens 3 Etappen gelandet, kommt beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) aus einer anderen, schon gelandeten Etappe. Sie ist gekennzeichnet.'],
+    ['p', '**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung.'],
+    ['p', '**Knobel-Bordkarten.** Freiwillige Zusatzaufgaben nach einer Landung. Ein Versuch, falsch kostet nichts.']]],
+  ['stufen', 'Stufen', false, [
+    ['p', 'Hier gibt es zwei verschiedene Dinge, die beide „Stufe“ heißen:'],
+    ['p', '**Schwierigkeit einer Bordkarte (●, ●●, ●●●).** Leicht: wie im Beispiel. Mittel: mehrere Schritte, Sachaufgabe oder umgekehrt gefragt. Schwer: ein anderer Gedanke, zum Beispiel rückwärts rechnen oder begründen, nicht größere Zahlen. Die Stufe steigt mit den eigenen Lösungen und sinkt erst nach 2 Fehlern in Folge um eine Stufe.'],
+    ['p', '**Stufe eines Themas im Lehrplan** (das ⓘ bei „Stufe“ führt hierher):'],
+    ['ul', [
+      '**Lernen:** Das Kind lernt das Thema neu.',
+      '**Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Zwei Fehler hintereinander machen die Etappe wieder offen.',
+      '**Kann er komplett:** abgeschlossen. „Wieder in die Wiederholung“ holt das Thema zurück.']]]],
+  ['sterne', 'Sterne, Belohnungen, Adventskalender', false, [
+    ['p', '**Sterne.** Jede Übungsaufgabe bringt einmal Sterne: 10, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5. Bei jeder Landung kommt ein Bonus. Gebuchte Sterne werden nie abgezogen. Die Werte sind für alle Kinder gleich.'],
+    ['p', '**Belohnungen.** Welche es gibt, legst du fest. Jeder Wunsch eines Kindes landet bei „Zu tun“, du bestätigst oder lehnst ab.'],
+    ['p', '**Adventskalender.** Für Eltern gibt es unter „Verwalten“ auf der Startseite den Bereich „Adventskalender“ (Türchen, Gutscheine).'],
+    ['p', 'Keine Zeitvorgaben, keine Uhr, keine Ranglisten.']]],
+  ['verwalten', 'Verwalten', false, [
+    ['p', '**Zugänge.** Ein Lern-Code öffnet nur den Bereich Lernen. Du legst Codes an (für Lehrer, Eltern oder ein Kind) und sperrst sie jederzeit. Ein Kind-Code öffnet nur die eigene Lernreise. Gib Code und Link getrennt weiter.'],
+    ['p', '**Fahrplan.** Siehe [Die Seite deines Kindes](#info-kindseite).'],
+    ['p', '**Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).']]],
+  ['begriffe', 'Begriffe A–Z', false, [
+    ['ul', [
+      '**Bordkarte:** eine Übungsaufgabe.',
+      '**Check-in:** die Wiederholungsrunde am Anfang eines Lerntags.',
+      '**Etappe:** ein Lernschritt mit eigener Erklärung.',
+      '**Flug:** ein Mathe-Thema.',
+      '**Flug-Test:** eine Bordkarte je Etappe nach der letzten Landung.',
+      '**Landung:** eine Etappe ist geschafft.',
+      '**Lerntag:** ein Tag, an dem das Kind Mathe übt.',
+      '**Nachprüfung:** automatische Prüfung nach „Besprochen“.',
+      '**Reisekarte:** die Landkarte als Startseite des Kindes.',
+      '**Unter Beobachtung:** Etappen mit Fehlern, die nicht oben stehen.',
+      '**Zu besprechen:** Etappen, in denen jetzt Fehler anstehen.']]]],
 ];
+
+// Text mit **fett** und [Wort](#info-name) in DOM-Knoten. Sprünge innerhalb der Seite sind echte Links auf #/info/<name>; ein Tipp öffnet den Abschnitt ohne die Seite neu zu laden.
+function lernInfoText(text, sprung) {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(#info-[a-z-]+\))/).filter(Boolean).map((t) => {
+    let m = /^\*\*([^*]+)\*\*$/.exec(t); if (m) return el('b', {}, m[1]);
+    m = /^\[([^\]]+)\]\(#info-([a-z-]+)\)$/.exec(t);
+    return m ? el('a', { href: `#/info/${m[2]}`, class: 'lern-info-sprung', onclick: (ev) => { ev.preventDefault(); sprung(m[2]); } }, m[1]) : t;
+  });
+}
+function lernInfoBlock(b, sprung) {
+  const txt = (s) => lernInfoText(s, sprung);
+  if (b[0] === 'p') return el('p', {}, ...txt(b[1]));
+  if (b[0] === 'h4') return el('h4', { class: 'lern-info-h4' }, b[1]);
+  if (b[0] === 'ul' || b[0] === 'ol') return el(b[0], { class: 'lern-info-liste' }, ...b[1].map((s) => el('li', {}, ...txt(s))));
+  if (b[0] === 'kasten') return el('aside', { class: `lern-info-kasten lern-info-${b[1]}` }, b[2] ? el('h4', {}, b[2]) : null, ...b[3].map((x) => lernInfoBlock(x, sprung)));
+  return null;
+}
 
 async function viewInfo(arg) {
   setChrome('So funktioniert’s', { back: true, showTabs: false });
@@ -6713,29 +6815,25 @@ async function viewInfo(arg) {
   const kinder = (u?.lernende || []).filter((k) => !k.ist_test);
   const jeKind = (reiter, wort) => kinder.length ? el('div', { class: 'lern-info-links' }, ...kinder.map((k) => el('a', { href: `#/kind/${k.id}-${reiter}` }, `${wort} ${k.name} ›`)))
     : el('a', { href: '#/lernen' }, 'Zur Startseite ›');
-  const schritt = (nr, titel, text, ...ziel) => el('article', { class: 'card lern-info-schritt' },
-    el('span', { class: 'lern-info-nr', 'aria-hidden': 'true' }, String(nr)), el('h3', {}, titel), el('p', { class: 'small' }, text), ...ziel);
-  const zeile = (x) => Array.isArray(x) ? el('li', {}, el('b', {}, x[0]), x[1]) : el('li', {}, x);
+  const abschnitte = new Map();
+  const zeige = (name, ohneScroll) => { // Abschnitt aufklappen und hinscrollen
+    const d = abschnitte.get(name); if (d) { d.open = true; if (!ohneScroll) d.scrollIntoView({ block: 'start' }); return true; }
+    if (name === 'inhalt') { main.querySelector('#info-inhalt')?.scrollIntoView({ block: 'start' }); return true; }
+    return false; };
+  const inhalt = el('nav', { class: 'card lern-info-inhalt', id: 'info-inhalt', 'aria-label': 'Inhalt' }, el('h3', {}, 'Inhalt'),
+    el('ol', {}, ...LERN_INFO_ABSCHNITTE.map(([name, titel]) => el('li', {}, el('a', { href: `#/info/${name}`, onclick: (ev) => { ev.preventDefault(); zeige(name); } }, titel),
+      name === 'stufen' ? el('span', { class: 'small muted' }, ' (ⓘ im Lehrplan)') : null))));
+  const liste = LERN_INFO_ABSCHNITTE.map(([name, titel, offen, bloecke]) => {
+    const d = el('details', { class: 'card lern-info-frage', id: `info-${name}`, open: offen ? true : null },
+      el('summary', {}, el('h3', {}, titel)), el('div', { class: 'lern-info-inhalt-text' },
+        ...bloecke.map((b) => lernInfoBlock(b, zeige)),
+        name === 'erste-schritte' ? el('div', { class: 'lern-info-kinder' }, jeKind('lehrplan', 'Lehrplan'), jeKind('wackelt', 'Was wackelt')) : null));
+    abschnitte.set(name, d); return d; });
   lernErsetze(main,
     el('section', { class: 'start-intro' }, el('p', { class: 'eyebrow' }, 'FÜR ELTERN UND LEHRER'), el('h2', {}, 'So funktioniert’s'),
-      el('p', {}, 'Die Lernreise in Kürze: erst die vier wichtigsten Schritte, darunter Antworten auf die häufigsten Fragen.'),
-      el('p', {}, el('b', {}, 'Startseite: '), 'Oben „Zu tun“ – rot: seit 3 Tagen kein Lerntag oder eine Rückreise (Nachtest nicht bestanden); gelb: eine Etappe wackelt und ist noch nicht besprochen; blau: ein Wunsch eines Kindes, eine Belohnung einzulösen (Bestätigen oder Ablehnen direkt im Eintrag), oder eine neue Antwort auf einen Auftrag. Darunter je Kind eine Zeile: Lernt (Lerntage diese Woche, zuletzt), Wackelt, Stand in Gymnasium, Realschule und IB MYP (Prozent der Flüge der Klasse, die gelandet sind) und was jetzt dran ist. Auf dem Handy steht statt der Tabelle je Kind eine Karte.'),
-      el('p', {}, el('b', {}, 'Reisetage und Pausen: '), 'Über „+ Reisetag eintragen“ in „Zu tun“ oder im „⚙ Einstellen“ des Kindes lassen sich Tage ohne Lernen eintragen (für ein Kind oder alle); sie zählen nicht für „Lernt“ und „kein Lerntag seit …“, dort steht dann „Pause bis …“. Ein Pausentag gilt für den ganzen Kalendertag am Ort des Kindes (Ortszeit, nicht die Uhr der Eltern). Lernregeln, Wiederholungen und Nachtests ändern sich dadurch nicht.'),
-      el('p', {}, el('b', {}, 'Seite des Kindes: '), 'Eine Zeile antippen öffnet sie, mit drei Reitern: Überblick (oben Karten mit Sprüngen: Gerade dran → „Im Lehrplan öffnen“, Als Nächstes → „Fahrplan ändern“, Zu besprechen → „Zu Was wackelt“, Diese Woche mit „zuletzt am …“ und Farbe, Zuletzt geschafft, Stand mit Ringen um die Klasse des Kindes und der Einstufung je Schulart in einer Zeile), Was wackelt und Lehrplan. „⚙ Einstellen“ in der Zeile und oben auf der Seite des Kindes: Schulart, Klasse, Stufen, Notizen.'),
-      el('p', {}, el('b', {}, 'Lernen starten: '), 'Im Eltern-Zugang hat jede Zeile und die Seite des Kindes den Knopf „Lernen starten“ – er öffnet die Abflugtafel des Kindes. Im Lehrer-Zugang steht dort klein „Lernreise ansehen“.')),
-    el('h3', {}, 'Erste Schritte'),
-    el('div', { class: 'lern-info-schritte' },
-      schritt(1, 'Lehrplan und Fahrplan', 'Reiter „Lehrplan“ auf der Seite des Kindes – das ist dein Arbeitsplatz: links der Fahrplan (▶ Gerade dran · ○ Kommt noch; ziehen oder ↑ ↓), rechts alle Themen als Matrix (Themengebiete × Klassen) mit Ringen je Klasse. Thema antippen: Stand, Planen, Stufe, Lehrstoff. Viele auf einmal: „Auswählen“. Jede Änderung wird sofort gespeichert.', jeKind('lehrplan', 'Lehrplan')),
-      schritt(2, 'Lernstand lesen', 'Im Reiter „Lehrplan“ zeigen Karten und Ringe, wo das Kind steht; „Bereit für Klasse …?“ hebt hervor, was bis zu einer Klasse fehlt (Orientierung, keine Einstufung durch eine Schule). Reiter „Was wackelt“: je Etappe, was sitzt und was wackelt, mit den echten falschen Antworten. Alle Kinder nebeneinander: die Tabelle auf der Startseite.', jeKind('wackelt', 'Was wackelt')),
-      schritt(3, 'Inhalte ansehen', 'Im Lehrplan ein Thema antippen, dann „Inhalte ansehen“: jede Etappe mit ihrer Erklärung und alle Bordkarten mit Lösung.', el('a', { href: '#/lehrplan' }, 'Lehrplan ›')),
-      schritt(4, 'Ändern lassen', 'Fehlt etwas oder stimmt etwas nicht? Mit „✎ Ändern lassen“ direkt an der Stelle beauftragen; Status und Antwort stehen unter „Meine Aufträge“.', el('a', { href: '#/lernauftraege' }, 'Meine Aufträge ›'))),
-    el('h3', {}, 'Fragen'),
-    ...LERN_INFO_FRAGEN.map(([frage, teile], i) => el('details', { class: 'card lern-info-frage' },
-      el('summary', {}, frage), el('ul', {}, ...teile.map(zeile)))));
-  if (arg === 'stufen') { // LB Teil 8: „Stufe ⓘ“ im Lehrplan führt hierher
-    const d = [...main.querySelectorAll('details.lern-info-frage')].find((x) => x.querySelector('summary')?.textContent === 'Was kann ich selbst ändern?');
-    if (d) { d.open = true; d.id = 'info-stufen'; d.scrollIntoView({ block: 'start' }); }
-  }
+      el('p', {}, 'Die Lernreise in Kürze: erst die Schritte zum Start, darunter Antworten auf die häufigsten Fragen. Tippe einen Abschnitt an, um ihn zu öffnen.')),
+    inhalt, ...liste);
+  if (arg) zeige(arg); // z. B. #/info/stufen (ⓘ „Stufe“ im Lehrplan), #/info/besprechen („So geht Besprechen“)
 }
 
 async function viewZugaenge() {
@@ -8094,7 +8192,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const weg = x.aufgabe?.loesungsweg;
     // 0.99.4b (Urteil 1365): Aufgabenmaterial aus frage.grafik (Tabelle, Rechenkette, Zeichnung …) mit derselben Darstellung wie beim Üben
     const gr = a.frage.grafik ? lernFrageGrafik(a, { gewaehlt: x.antwort?.index }) : null;
-    return el('li', { class: 'wc-f' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
+    return el('li', { class: 'wc-f eb-aufgabe' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
       el('div', { class: 'wc-f-in' },
         el('div', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
           el('span', { class: 'wc-aufg' }, lernMathe(String(a.frage.text || 'Bordkarte').replace(/\s+/g, ' ').trim())), zeit),
@@ -8120,7 +8218,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'b:' + k, onclick: () => { S.sel.add(k); S.offen.delete(k); zeichne(); } }, 'Besprechen', el('small', {}, 'für die Besprechung wählen')) : null,
       art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten', el('small', {}, 'erst bei neuem Fehler wieder zeigen')) : null,
       art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten', el('small', {}, 'gilt wieder die übliche Regel')) : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
-    return el('li', { class: 'wc-e', 'data-e': k },
+    return el('li', { class: 'wc-e eb-etappe', 'data-e': k },
       el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
         ck,
         el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
@@ -8133,7 +8231,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
         stufenKaesten(e.stufen)),
       auf ? el('div', { class: 'wc-panel' },
         el('div', { class: 'wc-ph' }, el('span', {}, e.kann ? lernMathe(e.kann) : ''), hatAmpel ? el('span', { class: 'wc-leg', 'aria-label': 'Zeit im Vergleich zu üblich' }, 'Zeit: ', el('b', { class: 'wc-leg-g' }, '● üblich'), ' · ', el('b', { class: 'wc-leg-y' }, '▲ länger'), ' · ', el('b', { class: 'wc-leg-r' }, '▲▲ viel länger')) : null),
-        fehler.length ? el('ul', { class: 'wc-fl' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.'),
+        fehler.length ? el('ul', { class: 'wc-fl eb-aufgaben' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.'),
         knoepfe.length ? el('div', { class: 'wc-akt' + (knoepfe.length === 1 ? ' eins' : '') }, ...knoepfe) : null) : null);
   };
   // Fußzeile oben je Flug: was vom Flug nicht oben steht (Fehler je Stufe), mit Sprung nach „Unter Beobachtung“; „n Etappen ohne Fehler“ als Text
@@ -8163,17 +8261,17 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const zahl = stand ? (art === 'ub' && obenIds.has(f.einheit_id) ? [stand, el('span', { class: 'wc-aga' }, ' · auch oben')] : stand)
       : el('span', { class: 'wc-aga' }, art === 'zb' ? `${es.length} von ${nEt(lernCkN(f.etappen_gesamt, null) || es.length)}` : `${nEt(es.length)}${obenIds.has(f.einheit_id) ? ' · auch oben' : ''}`);
     return el('div', { class: 'wc-ag' + (art === 'ub' && S.hl === f.einheit_id ? ' hl' : ''), id: `wc-${art}-${f.einheit_id}` },
-      el('button', { type: 'button', class: 'wc-agk', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
-        el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), f.titel || 'Flug', ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), zahl,
+      el('button', { type: 'button', class: 'wc-agk eb-flug', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
+        el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), el('span', { class: 'eb-fname' }, f.titel || 'Flug'), ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'eb-fzahl' }, ...[zahl].flat()),
         el('span', { class: 'wc-fz' }, el('b', {}, `${nEt(es.length)}: ${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(stS)),
       auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', {}), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3'))),
-        el('ul', { class: 'wc-el' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
+        el('ul', { class: 'wc-el eb-etappen' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {
     const offen = S[art]; const n = liste.reduce((a, [, es]) => a + es.length, 0);
-    return el('section', { class: 'wc-bereich ' + art, id: art === 'zb' ? 'wc-zubesprechen' : 'wc-beobachtung', 'aria-label': titel },
-      el('button', { type: 'button', class: 'wc-ak', 'data-fk': 'ak:' + art, 'aria-expanded': String(offen), onclick: () => { S[art] = !offen; zeichne(); } },
-        el('span', { class: 'wc-fn' }, el('i', { 'aria-hidden': 'true' }, '▸'), titel), el('span', { class: 'wc-anz' }, nEt(n)), el('small', {}, hinweis)),
+    return el('section', { class: 'wc-bereich eb-abschnitt ' + art, id: art === 'zb' ? 'wc-zubesprechen' : 'wc-beobachtung', 'aria-label': titel },
+      lernEbKopf({ ico: art === 'zb' ? '⚑' : '○', titel, zahl: nEt(n), titelCls: 'wc-fn', zahlCls: 'wc-anz', tog: { fk: 'ak:' + art, offen, cls: 'wc-ak', onclick: () => { S[art] = !offen; zeichne(); } } }),
+      el('p', { class: 'eb-hinweis' }, hinweis),
       offen ? (liste.length ? liste.map(([f, es]) => flugGruppe(art, f, es, obenIds)) : el('p', { class: 'wc-leer' }, leer)) : null);
   };
   // „Frühere Besprechungen · n“ (n aus cockpit_lesen); die Liste kommt beim Aufklappen aus schule_cockpit_besprechung_lesen
@@ -8195,6 +8293,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const von = S.d.fenster?.von ? ` (seit ${lernWwDatum({ tag: S.d.fenster.von })})` : '';
     lernErsetze(wurzel,
       el('p', { class: 'wc-leg0' }, `${lt() ? `Letzte ${lt()} Lerntage` : 'Im Fenster'}${von}. Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.${fl.some((f) => s3Flug(f)) ? ' ✓ gelandet am · ↻ = Wiederholung Nr. · Aufg. = alle bearbeiteten Aufgaben.' : ''}`),
+      el('p', { class: 'wc-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
       hilfeUnbekannt ? el('div', { class: 'wc-veraltet wc-hilfe-unbekannt', role: 'status' }, el('span', {}, 'Ob Besprechungen möglich sind, ist gerade nicht abrufbar – Auswahl und „Besprechung starten“ fehlen deshalb.'),
         el('button', { type: 'button', 'data-fk': 'hilfe', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen')) : null,
       S.lesefehler ? el('div', { class: 'wc-veraltet', role: 'alert' }, el('span', {}, ...S.offen2.map((o) => el('b', {}, o.text + ' ')), `Die Liste konnte nicht neu geladen werden (${S.lesefehler}) – sie zeigt noch den alten Stand.`),
@@ -8210,6 +8309,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }
   zahlSetzen(); zeichne();
+  if (lernCkFlash && lernCkFlash.kind === kindId) { meldung(lernCkFlash.text); lernCkFlash = null; }
   lernErsetze(main, el('section', { class: 'wc-seite', 'aria-label': 'Was wackelt' }, wurzel), leiste);
 }
 // ---------- 0.99.5 / COCKPIT-S2: Besprechungsseite (Entwurf 5j besprechung.html; Schnittstelle inhalte/plan/cockpit-schnittstelle.md, Schritt 2) ----------
@@ -8217,6 +8317,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
 // Je Etappe: Fehler-Aufgaben ohne Antwort des Kindes, Lösung und Lösungsweg zum Aufklappen, Neue Aufgabe, Erklärung und Regel in der Seite (Spalte ab 1000 px, sonst Blatt von unten),
 // „Besprochen“ (anfrage_id je Klick, bei „Noch einmal“ dieselbe); „Wieder öffnen“ nur für Etappen, die auf dieser Seite besprochen wurden, und nur, solange der Server es erlaubt.
 const LERN_CK_S2 = 'schule_cockpit_besprechung_etappe';
+let lernCkFlash = null; // { kind, text }: kurze Meldung, die das Cockpit einmal zeigt (z. B. nach „Aus der Besprechung nehmen“ der einzigen Etappe)
 const lernBsTag = (iso) => (iso ? lernWwDatum({ am: iso }) : '');
 // Fassung 7: jede Stufe zählt; richtig_noetig (2) richtige = bestanden, falsch_grenze (2) falsche = nicht bestanden (→ wieder_da) – „Nachprüfung r von 2 richtig · f falsch“
 // Gegenprüfung 1374: Netzfehler beim Schreiben (keine Serverantwort, oder 5xx ohne JSON) → Ausgang ungewiss statt „Nicht gespeichert“
@@ -8236,13 +8337,16 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
     el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
-  const S = { d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
+  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
     lernErsetze(toast, el('span', {}, text), ...knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t)));
     uhr = setTimeout(() => { toast.hidden = true; }, knoepfe.length ? 8000 : 6000); };
   const da = () => document.body.contains(wurzel);
+  // 0.99.8 „Aus der Besprechung nehmen“: gebunden an die Sitzung/den Zugang, in dem die Ansicht entstand – vor jedem Versand und nach Dialog/Antwort geprüft; Sitzungsende schließt den Dialog
+  const aktiv = () => !S.ende && (store.token || null) === S.tok;
+  lernSitzungsHaken.add(() => { S.ende = true; for (const f of [...S.dialoge]) f(false); S.dialoge.clear(); });
   const breit = matchMedia('(min-width: 1000px)');
   const ek = (e) => `${e.einheit_id}.${e.lernziel}`;
   // Lesen getrennt vom Schreiben (wie Urteil 1365 im Cockpit): scheitert das Lesen bei schon geladener Seite, bleibt ein Hinweis „nicht aktuell – Erneut laden“ (S.veraltet)
@@ -8278,6 +8382,31 @@ async function lernBesprechungSeite(kindId, bid, live) {
       S.schreibt.delete(ek(e)); zeichne();
       if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${e.titel || lernZielName(e.lernziel)}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
       else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => besprochen(e, { zurueck })]]); // dieselbe anfrage_id
+    }
+  };
+  // Etappe, die noch nicht „Besprochen“ ist, wieder aus der offenen Besprechung nehmen (schule_cockpit_besprechung_etappe mit entfernen: true); eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe
+  const nehmen = async (e, { bestaetigt = false } = {}) => {
+    const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv()) return;
+    if (!bestaetigt) { const ja = await lernFrageDialog({ titel: 'Etappe aus der Besprechung nehmen?', koerper: [el('p', {}, `„${t}“: Sie steht dann wieder oben in „Was wackelt“.`)], ja: 'Aus der Besprechung nehmen', nein: 'Abbrechen', sitzung: S, beiAnsichtwechsel: true });
+      if (!ja || !aktiv() || S.schreibt.has(k)) return; }
+    const ak = k + ':x'; if (!S.aid.has(ak)) S.aid.set(ak, lernAnfrageId());
+    S.schreibt.add(k); zeichne();
+    try {
+      const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.aid.get(ak), einheit_id: e.einheit_id, lernziel: e.lernziel, entfernen: true }, { tok0: S.tok });
+      if (!aktiv()) return; S.aid.delete(ak); S.schreibt.delete(k);
+      lernVergessen(kindId); lernWackeltZahl = null; // Anfragespeicher verwerfen: das Cockpit liest neu und zeigt die Etappe wieder oben (ohne „in Besprechung“)
+      const nVorher = (S.d?.besprechung?.etappen || []).length;
+      if (nVorher <= 1 && r?.geaendert !== false) { lernCkFlash = { kind: kindId, text: `„${t}“ ist aus der Besprechung genommen – es gibt keine offene Besprechung mehr.` }; zahlNeu(); zumCockpit(); return; }
+      const ok = await laden(); if (!aktiv() || !da()) return; zahlNeu();
+      const text = r?.geaendert === false ? `Nichts geändert: „${t}“ war nicht mehr in der Besprechung.` : `„${t}“ ist aus der Besprechung genommen.`;
+      if (!ok) { S.veraltet = { texte: [], ks: new Set(), fehler: '', ...(S.veraltet || {}) }; S.veraltet.texte = [...S.veraltet.texte, `Gespeichert: ${text}`]; S.veraltet.ks = new Set([...S.veraltet.ks, k]); zeichne();
+        meldung(`Gespeichert: ${text} Die Seite konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); return; }
+      zeichne();
+      meldung(S.d?.besprechung?.abgelegt_am ? `${text} Alle übrigen sind besprochen – die Besprechung ist abgelegt.` : `${text} Sie steht wieder oben in „Was wackelt“.`);
+    } catch (err) {
+      if (!aktiv()) return; S.schreibt.delete(k); zeichne();
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${t}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
+      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })]]);
     }
   };
   // ---------- Einblendung: Erklärung der Etappe und Regel (Bausteine der App: lernErklaerung, Regel-Universum) ----------
@@ -8327,22 +8456,24 @@ async function lernBesprechungSeite(kindId, bid, live) {
     // 0.99.7 D (Wunsch 3.12.): Kopf der Etappen-Karte – Thema als Band (Farbe der aktiven Reiter) mit „n von m“, darunter „Etappe“, Titel als größte Zeile,
     // „kann“-Satz gedämpft, der Grund als Marke in der Fehlerfarbe, zwei echte Knöpfe „Erklärung“ und „Regel“ (je halbe Breite)
     const nebenbei = [lesend && e.besprochen_am ? `besprochen am ${lernBsTag(e.besprochen_am)}` : null, lesend && e.nachpruefung ? lernNpText(e.nachpruefung) : null].filter(Boolean).join(' · ');
-    return el('section', { class: 'bs-block', id: `bs-${i}`, 'aria-label': titel },
-      el('div', { class: 'bs-band' }, el('span', { class: 'bs-band-t' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n' }, `${i + 1} von ${(alle || []).length || 1}`)),
+    return el('section', { class: 'bs-block eb-abschnitt', id: `bs-${i}`, 'aria-label': titel },
+      el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n eb-fzahl' }, `${i + 1} von ${(alle || []).length || 1}`)),
+      el('div', { class: 'eb-etappen eb-etappe bs-etappe' },
       el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, titel),
       e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
       e.stufe || nebenbei ? el('p', { class: 'bs-grund' }, e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null) : null,
       el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
         regelKnopf(e)),
-      fa.length ? el('ol', { class: 'bs-aufg' }, ...fa.map((a, j) => el('li', { class: 'bs-a' },
+      fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map((a, j) => el('li', { class: 'bs-a eb-aufgabe' },
         el('div', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(a.stufe))), 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
           Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
         ...aufgabeTerm(a), ...wegZeile(`f:${k}:${a.id ?? j}`, a)))) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
       n ? el('div', { class: 'bs-neu' }, el('div', { class: 'bs-neu-k' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null,
           el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.')),
         ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
-        ...wegZeile(`n:${k}`, n)) : null,
-      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null);
+        ...wegZeile(`n:${k}`, n)) : null),
+      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null,
+      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
   };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
@@ -8366,6 +8497,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
           el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
+          el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
           ...es.map(block),
           !S.lesend && es.length && fertig === es.length ? el('div', { class: 'bs-alle' }, el('b', {}, 'Alle besprochen.'), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit')) : null,
           S.lesend ? null : fruehere()),
@@ -9506,8 +9638,17 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
 const LERN_EI_LESEN = 'schule_einstellungen_lesen', LERN_EI_SETZEN = 'schule_einstellungen_setzen';
 const LERN_EI_BESETZT_MAX = 3; // Versuche mit derselben anfrage_id, danach „Gleich noch einmal“ von Hand
 const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Number(globalThis.lernEinstBesetztMs) : 1500);
+// 0.99.8 (Entscheidung des Nutzers, abgetrennt): Die Einstellungsseite ist im Code, aber ABGESCHALTET (kommt später als eigene Fassung). EIN Schalter: bei false gibt es keinen Einstieg unter „Verwalten“,
+// #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
+// Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
+const LERN_EINSTELLUNGEN_AN = false;
+const lernEiDialog = lernFrageDialog;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
-function lernEinstEntwurfVergessen() { lernEiEntwurf = null; } // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
+// Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
+// Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
+let lernEiS = null; // { tok, saved, draft, U, gen, seite }
+function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (!lernEiS || lernEiS.tok !== tok) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
+function lernEinstEntwurfVergessen() { const S = lernEiS; lernEiEntwurf = null; lernEiS = null; if (S) { S.ende = true; for (const f of [...S.dialoge]) f(false); for (const f of [...S.warten]) f(); S.dialoge.clear(); S.warten.clear(); } } // Sitzungsende (Zugangswechsel/Abmelden): offene Dialoge zu (Antwort „nein“), wartende Timer abgebrochen, laufende Aufträge verworfen (aktiv() = false) // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
   const w = lernEiWache; if (!w || !w.da() || w.frei || !w.dirty()) return;
@@ -9515,22 +9656,25 @@ document.addEventListener('click', (ev) => {
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
-function lernEiDialog({ titel, koerper, ja, nein, gefahr = false }) {
+// Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
+function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
   return new Promise((fertig) => {
     const zurueck = document.activeElement; const id = 'ei-dlg-' + (++lernLsNr);
-    const zu = (v) => { document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
+    const wechsel = () => zu(false); const zu = (v) => { if (sitzung) sitzung.dialoge.delete(zu); removeEventListener('hashchange', wechsel); document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
     const bn = el('button', { type: 'button', class: 'secondary', 'data-ei': 'dlg-nein', onclick: () => zu(false) }, nein);
     const bj = el('button', { type: 'button', class: gefahr ? 'primary ei-gefahr' : 'primary', 'data-ei': 'dlg-ja', onclick: () => zu(true) }, ja);
     const dlg = el('div', { class: 'ei-dlg', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d' },
       el('h2', { id: id + '-t' }, titel), el('div', { id: id + '-d' }, ...koerper), el('div', { class: 'ei-akt' }, bn, bj));
     const hg = el('div', { class: 'ei-hg' }, dlg);
     const taste = (e) => { if (e.key === 'Escape') { e.preventDefault(); zu(false); } else if (e.key === 'Tab') { const f = [bn, bj]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[1].focus(); } else if (!e.shiftKey && i === 1) { e.preventDefault(); f[0].focus(); } } };
-    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus();
+    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus(); if (sitzung) sitzung.dialoge.add(zu); if (beiAnsichtwechsel) addEventListener('hashchange', wechsel, { once: true });
   });
 }
 async function viewLernEinst() {
+  if (!LERN_EINSTELLUNGEN_AN) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
   setChrome('Einstellungen', { back: true, showTabs: false });
   const live = viewGuard(); loading(); lernEiWache = null;
+  const gen0 = lernEiSitzung().gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort
   let k, fehler = null;
   try { k = await lernCall(LERN_EI_LESEN, {}); if (!k || typeof k !== 'object' || !Array.isArray(k.regeln)) throw new Error('Antwort unvollständig'); } catch (err) { fehler = err; }
   if (!live()) return;
@@ -9545,9 +9689,9 @@ async function viewLernEinst() {
     lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand gerade nicht abrufbar.'), ' ', /Unbekannte Aktion/.test(msg) ? 'Der Server kennt die Einstellungsseite noch nicht.' : msg),
       el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen'), el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück')))); return;
   }
-  lernEinstSeite(k, live);
+  lernEinstSeite(k, live, gen0);
 }
-function lernEinstSeite(k0, live) {
+function lernEinstSeite(k0, live, gen0 = 0) {
   const num = (v) => typeof v === 'number' && Number.isFinite(v);
   const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const K = { gruppen: k0.gruppen && typeof k0.gruppen === 'object' ? k0.gruppen : {}, stufen: k0.stufen && typeof k0.stufen === 'object' ? k0.stufen : {}, frei: (k0.freigegeben_stufen || []).map(Number), weitere: k0.weitere || {}, verlauf: Array.isArray(k0.verlauf) ? k0.verlauf : [] };
@@ -9557,16 +9701,22 @@ function lernEinstSeite(k0, live) {
   const unlesbar = (r) => r.typ === 'zahl' && r.wert_vorhanden !== false && !num(r.wert); // gespeicherter Wert mit unerwarteter Form: nie still durch den Standard verdecken
   const bedienbar = (r) => r.einstellbar === 'ja' && r.schreibbar === true && r.typ === 'zahl' && !unlesbar(r) && num(r.min) && num(r.max) && num(r.schritt) && r.schritt > 0;
   const start = (r) => (r.wert_vorhanden === false ? null : r.wert); // fehlende Regelzeile = KEIN Wert (weder Standard noch Rückfall)
-  const saved = {}, draft = {}; const setzeSaved = (r, w, vorh, rev) => { saved[r.schluessel] = { wert: w, vorhanden: vorh, revision: rev }; };
-  for (const r of regeln) { setzeSaved(r, start(r), r.wert_vorhanden !== false, r.revision); draft[r.schluessel] = start(r); }
+  const S = lernEiSitzung(); const saved = S.saved, draft = S.draft; // EINE Quelle je Wert: draft[schluessel] (Sitzungsspeicher); alles andere liest daraus
+  const setzeSaved = (r, w, vorh, rev) => { saved[r.schluessel] = { wert: w, vorhanden: vorh, revision: rev, gen: ++S.gen }; };
   const E = { angebot: lernEiEntwurf && Object.keys(lernEiEntwurf).some((k) => BY.has(k)) ? lernEiEntwurf : null, auf: new Set(), offen: new Set(), q: '', nurG: false, nurO: false, verlauf: K.verlauf, weitere: K.weitere };
   const erste = gruppenIds.includes('besprechen') ? 'besprechen' : gruppenIds[0]; if (erste) E.offen.add(erste);
-  const U = new Map();
+  const U = S.U;
   const einheitId = (r) => (r.block ? 'b:' + r.block : 'k:' + r.schluessel);
   const unit = (r) => { const id = einheitId(r); if (!U.has(id)) U.set(id, { id, st: 'sauber', nr: 0, lauf: false, keys: regeln.filter((x) => bedienbar(x) && (r.block ? x.block === r.block : x.schluessel === r.schluessel)).map((x) => x.schluessel), fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null, bestaetigt: false, zeit: '' }); return U.get(id); };
   const fehlt = (r) => saved[r.schluessel].vorhanden === false; // keine Zeile in schule.regel
   const leer = (r) => fehlt(r) && draft[r.schluessel] === null;
   const dirty = (r) => bedienbar(r) && !gleich(draft[r.schluessel], saved[r.schluessel].wert);
+  // Start der Seite: Einheiten mit laufendem/ungewissem/besetztem/prüfendem Auftrag oder Konflikt behalten ihren Zustand samt Eingabe (Seitenwechsel); ebenso Werte, die nach dem Beginn
+  // dieses Lesens lokal abgeschlossen wurden (die Leseantwort ist dann älter). Alles andere wird frisch gelesen und ruhig gestellt; ungespeicherte Eingaben bietet lernEiEntwurf an.
+  for (const r of regeln) { const k = r.schluessel, alt = saved[k], u0 = bedienbar(r) ? unit(r) : null;
+    if (alt && ((u0 && (u0.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft', 'veraltet'].includes(u0.st))) || alt.gen > gen0)) continue;
+    if (alt && u0) Object.assign(u0, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null });
+    setzeSaved(r, start(r), r.wert_vorhanden !== false, r.revision); draft[k] = start(r); }
   const BUSY = ['speichert', 'ungewiss', 'abgelehnt', 'veraltet', 'besetzt', 'prueft'];
   /* ZUSTANDSTABELLE je Einheit (Einzelwert oder Block). `nr` = Auftragsnummer: jede neue Aktion zählt hoch; eine Antwort gilt nur, wenn u.nr noch ihre Nummer ist (sonst verworfen).
      `lauf` = ein Aufruf/Dialog der Einheit läuft: jeder weitere Auslöser kehrt sofort zurück (Doppelklick-Schutz). Zustände: ruhig / geändert (= sauber, mit/ohne Abweichung), speichert, ok (gespeichert),
@@ -9581,6 +9731,11 @@ function lernEinstSeite(k0, live) {
        besetzt           -            -            -          J           J               -               -              -                 -
        ungewiss          -            -            -          -           -               J               J              -                 -
        prueft            -            -            -          -           -               -               -              -                 -
+     Weitere Übergänge (wie im Releaseplan 0.99.8):
+       Tastatureingabe              nur in ruhig/geändert/ok/abgelehnt/veraltet: setzt den Entwurf (draft = einzige Quelle); aus ok/abgelehnt wird geändert; in speichert/ungewiss/besetzt/prueft wirkungslos (Feld bleibt beim Wert des Auftrags).
+       Zustandswechsel ohne Versand veraltet -> ruhig durch „Trotzdem“ bei gleichem Wert oder „Übernehmen“ (ungültige Eingabe: bleibt veraltet); geändert/abgelehnt -> ruhig durch „Verwerfen“.
+       Seitenwechsel                speichert/ungewiss/besetzt/prueft/veraltet bleiben samt Eingabe und Auftrag im Sitzungsspeicher (lernEiS); alle anderen Zustände werden ruhig und frisch gelesen (Angebot „Wiederherstellen“).
+       Zugangswechsel/Abmelden      Sitzung endet (lernEinstEntwurfVergessen): Dialoge zu, Timer weg, Aufträge verworfen; vor JEDEM Versand prüft aktiv(), ob Sitzung und Zugang noch die des Auftrags sind (sonst kein Request).
      Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu (ändern nichts am Auftrag). Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird. */
   const gesp = (u) => u.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft'].includes(u.st);
   const angebotWeg = () => { if (E.angebot || E.notiz) { E.angebot = null; E.notiz = ''; angebotZeichnen(); } };
@@ -9609,20 +9764,25 @@ function lernEinstSeite(k0, live) {
   // ---- Bausteine ----
   const wurzel = el('div', { class: 'ei' }); const gruppenBox = el('div', { class: 'ei-gruppen' }); const statusEl = el('p', { class: 'ei-status', role: 'status', 'aria-live': 'polite' });
   const da = () => document.body.contains(wurzel);
+  const aktiv = () => !S.ende && lernEiS === S && (typeof store !== 'undefined' ? store.token || null : null) === S.tok; // der Auftrag gehört zu der Sitzung/dem Zugang, in dem er angelegt wurde
+  const warte = (ms) => new Promise((f) => { const h = setTimeout(() => { S.warten.delete(ende); f(); }, ms); const ende = () => { clearTimeout(h); S.warten.delete(ende); f(); }; S.warten.add(ende); });
+  const statusP = { set textContent(t) { const s2 = S.seite; if (s2 && s2.da()) s2.status(t); } }; // Meldungen gehen immer an die aktuell offene Seite (nicht an eine entfernte Instanz)
   const angebotBox = el('div', { class: 'ei-angebot' });
   const fokusOrt = () => document.activeElement?.dataset?.ei || null;
   const fokusSetzen = (ids) => { for (const id of [ids].flat().filter(Boolean)) { const e = wurzel.querySelector(`[data-ei="${CSS.escape(id)}"]:not(:disabled)`); if (e) { e.focus({ preventScroll: true }); return; } } };
   const gesamtDirty = () => regeln.some(beschaeftigt);
   lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) { lernEiEntwurf = null; weiter(); } }) };
 
-  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), ok = num(v) || (ln && num(r.standard)), gesperrt = gesp(u); // in diesen Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
-    const ziel = (d) => (ln ? r.standard : Math.min(r.max, Math.max(r.min, v + d)));
-    const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: gesperrt || !ok || (num(v) && v <= r.min), onclick: () => setze(key, ziel(-r.schritt), [key + ':minus', key + ':plus']) }, '−');
-    const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: gesperrt || !ok || (num(v) && v >= r.max), onclick: () => setze(key, ziel(r.schritt), [key + ':plus', key + ':minus']) }, '+');
+  // Plus/Minus rechnen IMMER aus dem aktuellen Entwurf (draft) zum Zeitpunkt des Klicks – nie aus einer beim Zeichnen gemerkten Kopie.
+  const knopfStand = (r, u) => { const v = draft[r.schluessel], ok = num(v) || (leer(r) && num(r.standard)), g = gesp(u); return { minus: g || !ok || (num(v) && v <= r.min), plus: g || !ok || (num(v) && v >= r.max) }; };
+  const schritt = (r, d) => { const v = draft[r.schluessel]; if (leer(r)) return r.standard; if (!num(v)) return null; return Math.min(r.max, Math.max(r.min, Math.round(v) + d)); };
+  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), gesperrt = gesp(u), ks = knopfStand(r, u); // in gesperrten Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
+    const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: ks.minus, onclick: () => { const w = schritt(r, -r.schritt); if (w !== null) setze(key, w, [key + ':minus', key + ':plus']); } }, '−');
+    const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: ks.plus, onclick: () => { const w = schritt(r, r.schritt); if (w !== null) setze(key, w, [key + ':plus', key + ':minus']); } }, '+');
     const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: num(v) ? String(v) : '', placeholder: ln ? 'kein Wert' : '', disabled: gesperrt,
-      oninput: (ev) => { if (gesp(u)) { ev.target.value = num(draft[key]) ? String(draft[key]) : ''; return; } angebotWeg(); draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
+      oninput: (ev) => { if (gesp(u)) { ev.target.value = num(draft[key]) ? String(draft[key]) : ''; return; } angebotWeg(); if (u.st === 'sauber') u.msg = ''; draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); }, onblur: () => abgleichSpaeter() });
     return el('span', { class: 'ei-st', role: 'group', 'aria-label': r.titel }, minus, eingabe, plus, r.einheit ? el('span', { class: 'ei-einh' }, r.einheit.replace(/^\. /, '. ')) : null); };
-  const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); if (gesp(u)) return; angebotWeg(); draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
+  const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); if (gesp(u)) return; angebotWeg(); if (u.st === 'sauber') u.msg = ''; draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
   const infoNodes = (r) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), n = [];
     if (r.erklaerung) n.push(el('p', { class: 'ei-erkl' }, r.erklaerung));
     const abw = !gleich(draft[key], r.standard), gesp1 = !lock && gesp(u);
@@ -9655,6 +9815,7 @@ function lernEinstSeite(k0, live) {
     if (u.st === 'besetzt') { out.push(el('p', { class: 'ei-warn', role: 'alert' }, 'Der Server ist gerade beschäftigt. Es wurde nichts geändert.'), el('div', { class: 'ei-zeile' }, knopf('Gleich noch einmal', 'nochmal', () => senden(u, { wiederholung: true }), 'primary'), knopf('Verwerfen', 'verwerfen', () => verwerfen(u)))); return out; }
     if (u.st === 'veraltet') { out.push(el('div', { class: 'ei-zeile' }, knopf('Meinen Wert trotzdem setzen', 'trotzdem', () => trotzdem(u), 'primary'), knopf('Aktuellen Wert übernehmen', 'uebernehmen', () => uebernehmen(u)))); return out; }
     if (u.st === 'ok') out.push(el('p', { class: 'ei-ok', role: 'status' }, `✓ Gespeichert um ${u.zeit} Uhr. ${u.msg}`.trim()));
+    if (u.st === 'sauber' && u.msg) out.push(el('p', { class: 'ei-hinweis', role: 'status' }, u.msg));
     if (u.st === 'abgelehnt' && u.msg) out.push(el('p', { class: 'ei-fehler', role: 'alert' }, u.msg));
     if (n) out.push(el('div', { class: 'ei-zeile' }, knopf(blk ? 'Speichern (gemeinsam)' : 'Speichern', 'speichern', () => senden(u), 'primary', !!fe), knopf('Verwerfen', 'verwerfen', () => verwerfen(u)), el('span', { class: 'ei-marke' }, blk ? `${n} geändert` : 'geändert')));
     return out; };
@@ -9671,6 +9832,12 @@ function lernEinstSeite(k0, live) {
   const passt = (r) => { if (bedienbar(r) && ['veraltet', 'besetzt', 'ungewiss', 'speichert', 'abgelehnt', 'prueft'].includes(unit(r).st)) return true; /* Konflikte und offene Zustände bleiben trotz Filter sichtbar */ if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
     if (E.q) return norm(E.q).split(/\s+/).filter(Boolean).every((w) => norm(`${r.titel} ${r.erklaerung || ''} ${r.untergruppe || ''}`).includes(w)); return true; };
   const filterAktiv = () => !!(E.q || E.nurG || E.nurO);
+  // Filter „Nicht gespeichert“/„Nur geänderte“ nach Rücktippen: die Liste wird erst beim Verlassen des Feldes mit dem Zähler abgeglichen (nie während des Tippens, und erst nach dem
+  // Antippen eines Knopfes, damit sich nichts unter dem Finger verschiebt: Wartezeit, dann nur wenn der Fokus nicht mehr in einem Eingabefeld liegt)
+  let abgleichUhr = null;
+  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
+    if (!regeln.some((r) => !!wurzel.querySelector('#ei-r-' + CSS.escape(r.schluessel)) !== passt(r))) return; const k = ae?.getAttribute?.('data-ei'); zeichne(k ? [k] : undefined); }, 350); }
+  const markenNodes = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length; return [nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null]; };
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
     const offen = filterAktiv() || E.offen.has(gid); const nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length, nS = alle.filter((r) => !bedienbar(r)).length; const kinder = []; let ug = null; const fertig = new Set();
     if (offen) for (const r of sicht) { if (r.untergruppe && r.untergruppe !== ug) { ug = r.untergruppe; kinder.push(el('p', { class: 'ei-ug' }, ug)); }
@@ -9678,7 +9845,7 @@ function lernEinstSeite(k0, live) {
     return el('section', { class: 'ei-gruppe', id: 'ei-g-' + gid }, el('h2', {}, el('button', { type: 'button', class: 'ei-gk', 'data-ei': 'g:' + gid, 'aria-expanded': String(offen), 'aria-controls': 'ei-gb-' + gid,
       onclick: () => { if (E.offen.has(gid)) E.offen.delete(gid); else E.offen.add(gid); zeichne(['g:' + gid]); } }, el('span', { class: 'ei-pf', 'aria-hidden': 'true' }, '▶'),
       el('span', { class: 'ei-tt' }, el('b', {}, K.gruppen[gid] || gid), el('span', {}, `${filterAktiv() ? sicht.length + ' von ' + alle.length : alle.length} Einstellungen${nS ? ` · ${nS} gesperrt` : ''}`)),
-      el('span', { class: 'ei-marken' }, nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null))),
+      el('span', { class: 'ei-marken' }, ...markenNodes(gid)))),
       el('div', { class: 'ei-gb', id: 'ei-gb-' + gid, hidden: !offen }, ...kinder)); };
   const chipG = el('button', { type: 'button', class: 'ei-chip', 'aria-pressed': 'false', 'data-ei': 'f:g', onclick: () => { E.nurG = !E.nurG; zeichne(['f:g']); } });
   const chipO = el('button', { type: 'button', class: 'ei-chip', 'aria-pressed': 'false', 'data-ei': 'f:o', onclick: () => { E.nurO = !E.nurO; zeichne(['f:o']); } });
@@ -9700,77 +9867,94 @@ function lernEinstSeite(k0, live) {
   const angebotZeichnen = () => { const a = E.angebot; if (!a) { lernErsetze(angebotBox, ...(E.notiz ? [el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, E.notiz))] : [])); return; } const ks = Object.keys(a).filter((k) => BY.has(k));
     lernErsetze(angebotBox, el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, el('b', {}, `Nicht gespeicherte Eingaben von vorhin (${ks.length}): `), ks.map((k) => BY.get(k).titel).join('; ') + '.'),
       el('div', { class: 'ei-zeile' }, el('button', { type: 'button', class: 'primary', 'data-ei': 'entwurf:ja', disabled: regeln.some((r) => bedienbar(r) && (dirty(r) || gesp(unit(r)))), onclick: () => { if (regeln.some((r) => bedienbar(r) && (dirty(r) || gesp(unit(r))))) { angebotWeg(); zeichne(); return; } let n = 0, aus = 0; for (const k of ks) { const r = BY.get(k), x = a[k]; if (bedienbar(r) && saved[k].revision === x.basisRev && gleich(saved[k].wert, x.basisWert)) { draft[k] = x.wert; E.offen.add(r.gruppe); n++; } else aus++; }
-          E.angebot = null; const msg = `${n} Eingabe${n === 1 ? '' : 'n'} wiederhergestellt${aus ? `; ${aus} nicht, weil der Wert inzwischen geändert wurde` : ''}.`; E.notiz = aus ? msg : ''; statusEl.textContent = msg; zeichne(); } }, 'Wiederherstellen'),
-        el('button', { type: 'button', class: 'secondary', 'data-ei': 'entwurf:nein', onclick: () => { E.angebot = null; E.notiz = ''; statusEl.textContent = 'Eingaben verworfen.'; zeichne(['q']); } }, 'Verwerfen')))); };
-  function zeichne(fokus) { const f = fokus || fokusOrt(); merke(); angebotZeichnen(); const alle = gruppenIds.map(gruppeEl).filter(Boolean);
+          E.angebot = null; const msg = `${n} Eingabe${n === 1 ? '' : 'n'} wiederhergestellt${aus ? `; ${aus} nicht, weil der Wert inzwischen geändert wurde` : ''}.`; E.notiz = aus ? msg : ''; statusP.textContent = msg; zeichne(); } }, 'Wiederherstellen'),
+        el('button', { type: 'button', class: 'secondary', 'data-ei': 'entwurf:nein', onclick: () => { E.angebot = null; E.notiz = ''; statusP.textContent = 'Eingaben verworfen.'; zeichne(['q']); } }, 'Verwerfen')))); };
+  const zeichne = (fokus) => { const s2 = S.seite; if (s2 && s2.da()) s2.zeichne(fokus); }; // Zeichnen nur auf der aktuell offenen Seite
+  function zeichneEcht(fokus) { const f = fokus || fokusOrt(); merke(); angebotZeichnen(); const alle = gruppenIds.map(gruppeEl).filter(Boolean);
     lernErsetze(gruppenBox, ...(alle.length ? alle : [el('div', { class: 'ei-leer' }, el('p', {}, 'Keine Einstellung gefunden.'), el('button', { type: 'button', class: 'secondary', 'data-ei': 'alles', onclick: () => { E.q = ''; E.nurG = false; E.nurO = false; suche.value = ''; zeichne(['q']); } }, 'Filter zurücksetzen'))]));
     kopfzeile(); verlaufZeichnen(); if (f) fokusSetzen(f); }
   function leicht(r) { const u = unit(r); for (const x of u.keys.map((y) => BY.get(y))) { const art = wurzel.querySelector('#ei-r-' + CSS.escape(x.schluessel)); if (!art) continue;
       art.classList.toggle('dirty', dirty(x) && !['ok', 'ungewiss', 'abgelehnt'].includes(u.st)); lernErsetze(art.querySelector('.ei-meta'), ...metaNodes(x));
-      const v = draft[x.schluessel], ok = num(v); const mi = art.querySelector('[data-ei$=":minus"]'), pl = art.querySelector('[data-ei$=":plus"]'); if (mi) mi.disabled = !ok || v <= x.min; if (pl) pl.disabled = !ok || v >= x.max; }
+      const ks = knopfStand(x, u); const mi = art.querySelector('[data-ei$=":minus"]'), pl = art.querySelector('[data-ei$=":plus"]'); if (mi) mi.disabled = ks.minus; if (pl) pl.disabled = ks.plus;
+      const info = art.querySelector('.ei-info'); if (info && E.auf.has(x.schluessel)) lernErsetze(info, ...infoNodes(x)); // geöffnete Info: Standardhinweis und „Zurücksetzen“ folgen dem Entwurf
+      const gm = wurzel.querySelector('#ei-g-' + CSS.escape(x.gruppe) + ' .ei-marken'); if (gm) lernErsetze(gm, ...markenNodes(x.gruppe)); }
     const box = wurzel.querySelector('#ei-a-' + u.id.replace(/\W/g, '_')); if (box) lernErsetze(box, ...aktNodes(u)); kopfzeile(); merke(); }
-  const verwerfen = (u) => { if (u.lauf || ['speichert', 'ungewiss', 'prueft'].includes(u.st)) return; u.nr++; angebotWeg(); for (const key of u.keys) draft[key] = saved[key].wert; Object.assign(u, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); statusEl.textContent = 'Änderung verworfen.'; zeichne(); };
-  const uebernehmen = (u) => { if (u.lauf || u.st !== 'veraltet') return; u.nr++; angebotWeg(); for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; } u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = u.keys.some((x) => dirty(BY.get(x))) ? 'sauber' : 'sauber'; statusEl.textContent = 'Aktuellen Wert übernommen.'; zeichne(); };
-  const trotzdem = (u) => { if (u.lauf || u.st !== 'veraltet') return; u.nr++; for (const [key, a] of Object.entries(u.veraltet)) setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = 'sauber'; senden(u); };
-  const aktuellUebernehmen = (kn, ausser) => { // Lesen einarbeiten, ohne Ungespeichertes oder offene Zustände zu überschreiben
+  const verwerfen = (u) => { if (u.lauf || ['speichert', 'ungewiss', 'prueft'].includes(u.st)) return; u.nr++; angebotWeg(); for (const key of u.keys) draft[key] = saved[key].wert; Object.assign(u, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); statusP.textContent = 'Änderung verworfen.'; zeichne(); };
+  const uebernehmen = (u) => { if (u.lauf || u.st !== 'veraltet') return; u.nr++; angebotWeg(); for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; } u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = u.keys.some((x) => dirty(BY.get(x))) ? 'sauber' : 'sauber'; statusP.textContent = 'Aktuellen Wert übernommen.'; zeichne(); };
+  const trotzdem = (u) => { if (u.lauf || u.st !== 'veraltet') return; const rs = u.keys.map((x) => BY.get(x)); const serverWert = (k) => (u.veraltet[k] ? u.veraltet[k].wert : saved[k].wert);
+    if (rs.some((r) => pruefe(r))) { statusP.textContent = 'Bitte die Eingabe berichtigen. Der Konflikt bleibt bestehen.'; zeichne([u.keys[0] + ':eingabe']); return; } // ungültig: Konflikt samt Übernahme erhalten, neu zeichnen (Fehler steht am Wert)
+    u.nr++;
+    if (u.keys.every((k) => gleich(draft[k], serverWert(k)))) { // Eingabe == Serverwert: kein Schreibaufruf nötig; Übernahme sichtbar abschließen (Konflikt weg, Revision neu, ruhig)
+      for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; }
+      Object.assign(u, { st: 'sauber', veraltet: {}, fehler: {}, hinweise: [], nutzlast: null, msg: 'Der Wert entspricht schon dem gespeicherten Stand – übernommen.' }); statusP.textContent = u.msg; zeichne([u.keys[0] + ':eingabe']); return; }
+    for (const [key, a] of Object.entries(u.veraltet)) setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = 'sauber'; senden(u); };
+  const aktuellUebernehmen = (kn, ausser, g0 = Infinity) => { // Lesen einarbeiten, ohne Ungespeichertes oder offene Zustände zu überschreiben
     E.verlauf = Array.isArray(kn.verlauf) ? kn.verlauf : E.verlauf; if (kn.weitere) E.weitere = kn.weitere;
-    for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
-  const nachlesen = async () => { try { const kn = await lernCall(LERN_EI_LESEN, {}); if (kn && Array.isArray(kn.regeln)) { aktuellUebernehmen(kn, null); if (da()) zeichne(); } } catch { if (da()) statusEl.textContent += ' Der Verlauf konnte nicht aktualisiert werden.'; } };
+    for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; if (saved[alt.schluessel].gen > g0) continue; /* lokal nach Beginn dieses Lesens verändert: Leseantwort ist älter */ setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
+  const nachlesen = async () => { const s2 = S.seite; if (!s2 || !s2.da()) return; const g0 = S.gen; // ohne offene Seite genügt das frische Lesen beim nächsten Öffnen
+    try { const kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
   async function standPruefen(u) {
     if (u.lauf || u.st !== 'ungewiss' || !u.nutzlast?.aenderungen?.length) return; // zweiter Klick, falscher Zustand oder nichts Gesendetes: nie auswerten
-    const nutz = u.nutzlast; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusEl.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
+    if (!aktiv()) return; const nutz = u.nutzlast; const g0 = S.gen; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusP.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
     try { let kn;
-      try { kn = await lernCall(LERN_EI_LESEN, {}); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr || !da()) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusEl.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
-      if (u.nr !== nr || !da()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
+      try { kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
+      if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
       const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map(nutz.aenderungen.map((a) => [a.schluessel, a])); let neu = 0; const konflikt = {};
       for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision !== a.revision) konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }
-      aktuellUebernehmen(kn, [...gesendet.keys()]);
-      if (Object.keys(konflikt).length) { u.veraltet = konflikt; u.st = 'veraltet'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Wert wurde inzwischen geändert.'; }
-      else if (gesendet.size > 0 && neu === gesendet.size) { for (const [key, a] of gesendet) { const s = srv.get(key); setzeSaved(BY.get(key), a.wert, true, s.revision); draft[key] = a.wert; } u.st = 'ok'; u.zeit = hhmm(); u.msg = 'Der Server hat den neuen Stand.'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Server hat den neuen Stand.'; lernVergessen(); } // Bestätigung nur mit mindestens EINER gesendeten Änderung und passendem Serverwert für JEDEN Schlüssel
-      else { for (const [key] of gesendet) { const s = srv.get(key); if (s) setzeSaved(BY.get(key), start(s), s.wert_vorhanden !== false, s.revision); } u.st = 'sauber'; u.nutzlast = null; u.msg = ''; statusEl.textContent = 'Stand geprüft: Der Server hat noch den alten Stand. Bitte noch einmal speichern.'; }
+      const s4 = S.seite; if (s4) s4.aktuell(kn, [...gesendet.keys()], g0);
+      if (Object.keys(konflikt).length) { u.veraltet = konflikt; u.st = 'veraltet'; u.nutzlast = null; statusP.textContent = 'Stand geprüft: Der Wert wurde inzwischen geändert.'; }
+      else if (gesendet.size > 0 && neu === gesendet.size) { for (const [key, a] of gesendet) { const s = srv.get(key); setzeSaved(BY.get(key), a.wert, true, s.revision); draft[key] = a.wert; } u.st = 'ok'; u.zeit = hhmm(); u.msg = 'Der Server hat den neuen Stand.'; u.nutzlast = null; statusP.textContent = 'Stand geprüft: Der Server hat den neuen Stand.'; lernVergessen(); } // Bestätigung nur mit mindestens EINER gesendeten Änderung und passendem Serverwert für JEDEN Schlüssel
+      else { for (const [key] of gesendet) { const s = srv.get(key); if (s) setzeSaved(BY.get(key), start(s), s.wert_vorhanden !== false, s.revision); } u.st = 'sauber'; u.nutzlast = null; u.msg = ''; statusP.textContent = 'Stand geprüft: Der Server hat noch den alten Stand. Bitte noch einmal speichern.'; }
       u.lauf = false; zeichne([u.id + ':speichern', u.keys[0] + ':eingabe']);
     } finally { u.lauf = false; } }
   async function senden(u, opt = {}) { // Wrapper: Zustandsprüfung, Doppelklick-Schutz, Auftragsnummer
     const wiederholung = !!opt.wiederholung;
-    if (u.lauf || u.st === 'speichert' || u.st === 'prueft') return;
+    if (!aktiv() || u.lauf || u.st === 'speichert' || u.st === 'prueft') return;
     if (wiederholung ? !['besetzt', 'ungewiss'].includes(u.st) : !['sauber', 'abgelehnt', 'ok'].includes(u.st)) return;
     u.lauf = true; const nr = ++u.nr; angebotWeg();
     try { await sendenKern(u, nr, { wiederholung }); } finally { u.lauf = false; } }
   async function sendenKern(u, nr, { wiederholung = false } = {}) {
     let nutz;
-    if (wiederholung && u.nutzlast && !u.nutzlast.aenderungen.every((a) => gleich(draft[a.schluessel], a.wert))) { u.nutzlast = null; u.st = 'sauber'; statusEl.textContent = 'Die Eingabe hat sich geändert: Bitte neu speichern.'; u.lauf = false; if (da()) zeichne(); return; } // nie eine alte Nutzlast senden
+    if (wiederholung && u.nutzlast && !u.nutzlast.aenderungen.every((a) => gleich(draft[a.schluessel], a.wert))) { u.nutzlast = null; u.st = 'sauber'; statusP.textContent = 'Die Eingabe hat sich geändert: Bitte neu speichern.'; u.lauf = false; zeichne(); return; } // nie eine alte Nutzlast senden
     if (wiederholung && u.nutzlast) nutz = u.nutzlast;
-    else { const rs = u.keys.map((x) => BY.get(x)).filter(dirty); if (!rs.length || rs.some((r) => pruefe(r))) return;
-      let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
-        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok || u.nr !== nr || !da()) return; best = true; }
+    else { const rs = u.keys.map((x) => BY.get(x)).filter(dirty); u.lauf = false;
+      // Vollständigkeit prüft die Versandroutine selbst (nicht nur die Oberfläche): jedes Mitglied der Einheit braucht eine gültige Zahl, ein fehlendes Mitglied eines Blocks muss festgelegt sein
+      const offen = u.keys.filter((k) => !num(draft[k]));
+      if (!rs.length || rs.some((r) => pruefe(r))) { zeichne(); return; }
+      if (offen.length) { u.st = 'abgelehnt'; u.msg = `Bitte zuerst alle Werte festlegen: ${offen.map((k) => BY.get(k).titel).join(', ')}.`; statusP.textContent = 'Nicht gespeichert: ' + u.msg; zeichne([u.keys[0] + ':eingabe']); return; }
+      u.lauf = true;
+      let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ sitzung: S, titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
+        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok || u.nr !== nr || !aktiv()) return; best = true; }
+      if (!aktiv()) return; // Sitzung/Zugang währenddessen gewechselt: kein Versand
       u.bestaetigt = best; nutz = { aenderungen: rs.map((r) => ({ schluessel: r.schluessel, wert: draft[r.schluessel], revision: saved[r.schluessel].revision })), anfrage_id: 'einst-' + lernAnfrageId(), ...(best ? { bestaetigt: true } : {}) }; u.nutzlast = nutz; }
-    Object.assign(u, { st: 'speichert', msg: '', fehler: {}, hinweise: [], veraltet: {} }); statusEl.textContent = 'Speichert …'; if (da()) zeichne([u.keys[0] + ':eingabe']);
+    Object.assign(u, { st: 'speichert', msg: '', fehler: {}, hinweise: [], veraltet: {} }); statusP.textContent = 'Speichert …'; zeichne([u.keys[0] + ':eingabe']);
     let r = null, err = null;
     for (let versuch = 1; ; versuch++) {
-      try { r = await lernCall(LERN_EI_SETZEN, nutz); err = null; break; }
-      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; if (da()) zeichne(); await new Promise((f) => setTimeout(f, lernEiWarteMs())); if (u.nr !== nr || !da()) return; continue; } err = e; break; }
+      if (!aktiv()) return; // vor JEDEM Versand: Sitzung und Zugang des Auftrags prüfen (auch nach Wartezeit)
+      try { r = await lernCall(LERN_EI_SETZEN, nutz, { tok0: S.tok }); err = null; break; }
+      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; zeichne(); await warte(lernEiWarteMs()); if (u.nr !== nr || !aktiv()) return; continue; } err = e; break; }
     }
-    if (u.nr !== nr) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
-    const fertig = (fokus) => { u.lauf = false; if (da()) zeichne(fokus); };
+    if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag oder zu einem beendeten Zugang
+    const fertig = (fokus) => { u.lauf = false; zeichne(fokus); };
     if (err) { const m = String(err.message || '');
-      if (/^EINST_BESETZT/.test(m)) { u.st = 'besetzt'; u.msg = ''; statusEl.textContent = 'Der Server ist gerade beschäftigt. Nichts geändert.'; return fertig([u.id + ':nochmal']); }
-      if (lernUngewiss(err)) { u.st = 'ungewiss'; statusEl.textContent = 'Ausgang ungewiss: keine Antwort vom Server.'; return fertig([u.id + ':pruefen']); }
+      if (/^EINST_BESETZT/.test(m)) { u.st = 'besetzt'; u.msg = ''; statusP.textContent = 'Der Server ist gerade beschäftigt. Nichts geändert.'; return fertig([u.id + ':nochmal']); }
+      if (lernUngewiss(err)) { u.st = 'ungewiss'; statusP.textContent = 'Ausgang ungewiss: keine Antwort vom Server.'; return fertig([u.id + ':pruefen']); }
       u.st = 'abgelehnt'; u.nutzlast = null;
       u.msg = /EINST_NICHT_BERECHTIGT|Nicht angemeldet/.test(m) ? 'Mit diesem Zugang darfst du die Einstellungen nicht ändern.' : /^EINST_EINGABE/.test(m) ? 'Die Eingabe war unvollständig oder fehlerhaft: ' + m.replace(/^EINST_EINGABE:?\s*/, '') : `Der Server hat die Änderung abgelehnt: ${m}`;
-      statusEl.textContent = 'Nicht gespeichert.'; return fertig([u.keys[0] + ':eingabe']); }
+      statusP.textContent = 'Nicht gespeichert.'; return fertig([u.keys[0] + ':eingabe']); }
     if (r && r.ok === false) { const fe = Array.isArray(r.fehler) ? r.fehler : [];
       for (const e of fe) { const keys = Array.isArray(e.schluessel) ? e.schluessel : e.schluessel ? [e.schluessel] : []; const rr = BY.get(keys[0]);
         if (e.code === 'EINST_STAND_VERALTET' && keys[0] && e.aktuell) u.veraltet[keys[0]] = { wert: e.aktuell.wert, wert_vorhanden: e.aktuell.wert_vorhanden !== false, revision: e.aktuell.revision };
         else if (keys.length) for (const key of keys) u.fehler[key] = fehlerText(e, BY.get(key)); else u.msg = fehlerText(e, rr); }
-      if (Object.keys(u.veraltet).length) { u.st = 'veraltet'; statusEl.textContent = 'Der Wert wurde inzwischen geändert.'; return fertig([u.id + ':trotzdem']); }
+      if (Object.keys(u.veraltet).length) { u.st = 'veraltet'; statusP.textContent = 'Der Wert wurde inzwischen geändert.'; return fertig([u.id + ':trotzdem']); }
       u.st = 'abgelehnt'; if (fe.some((e) => e.code === 'EINST_ANFRAGE_ANDERS')) u.nutzlast = null; else u.nutzlast = null; if (!u.msg && !Object.keys(u.fehler).length) u.msg = 'Der Server hat die Änderung abgelehnt.';
-      statusEl.textContent = 'Nicht gespeichert: ' + (u.msg || Object.values(u.fehler)[0]); return fertig([u.keys[0] + ':eingabe']); }
+      statusP.textContent = 'Nicht gespeichert: ' + (u.msg || Object.values(u.fehler)[0]); return fertig([u.keys[0] + ':eingabe']); }
     // Erfolg nur bei vollständiger positiver Antwort: ok === true und zu JEDER gesendeten Änderung ein Eintrag mit Revision; sonst „Ausgang ungewiss“ (gleiche anfrage_id wiederholbar)
     const eintraege = Array.isArray(r?.aenderungen) ? r.aenderungen : [];
-    if (!(r && r.ok === true && nutz.aenderungen.every((a) => { const e = eintraege.find((x) => x && x.schluessel === a.schluessel); return e && num(e.revision); }))) { u.st = 'ungewiss'; statusEl.textContent = 'Ausgang ungewiss: Die Antwort des Servers war unvollständig.'; return fertig([u.id + ':pruefen']); }
+    if (!(r && r.ok === true && nutz.aenderungen.every((a) => { const e = eintraege.find((x) => x && x.schluessel === a.schluessel); return e && num(e.revision); }))) { u.st = 'ungewiss'; statusP.textContent = 'Ausgang ungewiss: Die Antwort des Servers war unvollständig.'; return fertig([u.id + ':pruefen']); }
     for (const a of nutz.aenderungen) { const e = eintraege.find((x) => x.schluessel === a.schluessel); setzeSaved(BY.get(a.schluessel), a.wert, true, e.revision); draft[a.schluessel] = a.wert; }
     u.st = 'ok'; u.zeit = hhmm(); u.nutzlast = null; u.hinweise = Array.isArray(r?.hinweise) ? r.hinweise : []; u.msg = r?.geaendert === false ? 'Nichts geändert: Der Wert war schon so gespeichert.' : '';
-    statusEl.textContent = `Gespeichert: ${u.keys.map((x) => BY.get(x)).filter((x) => nutz.aenderungen.some((a) => a.schluessel === x.schluessel)).map((x) => x.titel).join(', ')}.`;
+    statusP.textContent = `Gespeichert: ${u.keys.map((x) => BY.get(x)).filter((x) => nutz.aenderungen.some((a) => a.schluessel === x.schluessel)).map((x) => x.titel).join(', ')}.`;
     lernVergessen(); lernWackeltZahl = null; fertig([u.keys[0] + ':eingabe', u.keys[0] + ':info']); u.lauf = false; await nachlesen(); }
 
   lernErsetze(main, lernAnhaengen(wurzel,
@@ -9780,5 +9964,5 @@ function lernEinstSeite(k0, live) {
     el('div', { class: 'ei-tools', role: 'search' }, el('label', { class: 'sr-only', for: 'ei-q' }, 'Einstellung suchen'), lernAnhaengen(suche, null), el('div', { class: 'ei-filter', role: 'group', 'aria-label': 'Filter' }, chipG, chipO), statusEl),
     gruppenBox, fuss, el('p', { class: 'ei-fuss' }, 'Werte für das Zieldatum (Lerntage je Woche, Tempo, Mindest-Lerntage) stellst du je Ziel ein, nicht hier.'),
     el('section', { class: 'ei-verlauf', 'aria-labelledby': 'ei-vh' }, el('h2', { id: 'ei-vh' }, 'Verlauf der Änderungen'), el('p', { class: 'muted small' }, 'Neueste zuerst; Änderungen von außen stehen als „von außen (Paket)“.'), verlaufBox)));
-  suche.id = 'ei-q'; zeichne();
+  suche.id = 'ei-q'; S.seite = { da, zeichne: zeichneEcht, status: (t) => { statusEl.textContent = t; }, lesen: (kn, g0) => { aktuellUebernehmen(kn, null, g0); zeichneEcht(); }, aktuell: aktuellUebernehmen }; zeichne();
 }

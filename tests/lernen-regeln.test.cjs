@@ -426,8 +426,8 @@ test('Tafeln: Auflagen aus Werkstatt 1152 (Dezimalkomma, Kreisausschnitt, Kreisr
   const za = S.seite('tafel-zahlen'), i0 = za.indexOf('<span class="ru-tafel-zk">0</span>'); assert.ok(i0 >= 0);
   assert.equal(text(za.slice(i0, za.indexOf('</tr>', i0))).trim(), '0 0 0 1', 'n = 0: 0² = 0, 0³ = 0, 2⁰ = 1');
   // Hilfe-Text: „Knobeln des Tages“ wird nicht mehr versprochen
-  const hilfe = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8').split('\n').find((z) => z.includes("['Knobel-Bordkarten:'"));
-  assert.ok(hilfe && hilfe.includes('Heute keine Knobel-Bordkarte') && !hilfe.includes('des Tages'), 'Hilfe ohne „Knobeln des Tages“');
+  const hilfe = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8').split('\n').find((z) => z.includes("'**Knobel-Bordkarten.**"));
+  assert.ok(hilfe && !hilfe.includes('des Tages'), 'Hilfe (Info-Seite, Text vom 4.12.) ohne „Knobeln des Tages“');
 });
 
 // ---------- Auflagen aus Werkstatt 1156 a: Wort-Aliasse der Tafel „Zeichen und Wörter“ ----------

@@ -9750,9 +9750,9 @@ test('0.99.1 (neu gefasst 4.12.): Ziel-Stempel liegt fest im Seitenfluss über d
     await bl.getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await page.waitForTimeout(500); await page.screenshot({ path: `${ZD_FIX}/ebene-land-${b}.png` });
     assert.equal(await page.locator('.lr-zd').count(), 1); await page.close();
   }
-  { // Antippen klappt die zweite Zeile auf; Vollbild: an derselben Stelle
+  { // beide Zeilen stehen dauerhaft (Entscheidung 4.12., „Immer sichtbar“); Vollbild: an derselben Stelle
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
-    assert.equal(await zd.locator('.zd-klein').isVisible(), false); await zd.click(); assert.equal(await zd.locator('.zd-klein').isVisible(), true); assert.equal(await zd.getAttribute('aria-expanded'), 'true');
+    assert.equal(await zd.locator('.zd-klein').isVisible(), true, 'Detailzeile von Anfang an sichtbar'); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.getAttribute('role'), 'img');
     await page.screenshot({ path: `${ZD_FIX}/kind-start-hinterher-aufgeklappt-390x844.png` });
     const voll = page.locator('.rk-zoom button[aria-label*="Vollbild"], .rk-zoom button[title*="Vollbild"]').first();
     if (await voll.count()) { await voll.click(); await page.waitForTimeout(500); /* Vollbild zeigt nur die Karte; der Stempel liegt fest darüber im Seitenfluss (Entscheidung 4.12.) */ await page.screenshot({ path: `${ZD_FIX}/kind-start-vollbild-390x844.png` }); }
@@ -9848,13 +9848,13 @@ test('1347: Vorlesetext bei „hinterher“ ohne Prognose – Kalendergrund (Zie
     ['im-plan', ZD_ZIEL('im_plan'), /^Ziel 31\. Januar\. Voraussichtlich fertig am 29\. Januar, .*\. Noch 46 Etappen, nötig 1,3 je Lerntag, zurzeit 1,4 je Lerntag\.$/]];
   for (const [name, z, text] of faelle) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(200);
     const vor = await zd.getAttribute('aria-label'); if (typeof text === 'string') assert.equal(vor, text, name); else assert.match(vor, text, name);
-    if (name.startsWith('vorbei') || name.startsWith('pause')) { assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET', `${name}: Lage hinterher bleibt`); await zd.click(); assert.match(await zd.locator('.zd-klein').innerText(), /keine Lerntage mehr/); assert.doesNotMatch(await zd.innerText(), /du: |kein Tempo/); }
+    if (name.startsWith('vorbei') || name.startsWith('pause')) { assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET', `${name}: Lage hinterher bleibt`); assert.match(await zd.locator('.zd-klein').innerText(), /keine Lerntage mehr/); assert.doesNotMatch(await zd.innerText(), /du: |kein Tempo/); }
     await page.close(); }
-  // Stempel ohne Detailzeile: kein aria-expanded, Antippen ändert nichts
+  // Stempel ohne Detailzeile: reine Anzeige, kein aria-expanded
   for (const z of [ZD_GESTARTET({ lage: 'neu_irgendwas', seit_start: undefined }), ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true })]) {
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
-    assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); await zd.click(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
-  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), 'false'); await page.close(); }
+    assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.getAttribute('tabindex'), null); assert.equal(await zd.locator('.zd-klein').isVisible(), true); await page.close(); }
   // Lehrer-Maske: Schulart-Feld messen
   for (const [b, h] of [[1920, 940], [1366, 768], [390, 844]]) { const { page } = await setup(t, { anpassen: zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick-ziel'); await page.locator('.lr-zd-lehrer').waitFor();
     await page.getByRole('button', { name: 'Ziel ändern' }).click(); const sa = page.locator('.lr-zd-maske select[aria-label="Schulart"]').first(); await sa.waitFor();
@@ -11450,48 +11450,96 @@ test('0.99.7 F (Nutzerentscheidung 4.12.): Stempel fest über der Karte – Welt
   for (const [b, h] of [[360, 844], [390, 844], [390, 700], [844, 390]]) for (const advent of ['aus', 'an']) {
     const page = await stempelSeite(t, b, h, { advent }); const nm = `${b}x${h} Advent ${advent}`; await page.locator('.rk .rk-pin').first().waitFor();
     await stempelFest(page, `${nm} Kontinent`); const top0 = await kartenTop(page);
-    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-390.png` }); }
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-advent-390.png` }); }
     await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click().catch(async () => { await page.locator('.rk-pfad-kurz').click(); }); await page.locator('.rk-kname').first().waitFor(); await stempelFest(page, `${nm} Welt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt`);
     await page.goto(origin + '/#/info'); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor();
     await blattOeffnen(page); await stempelFest(page, `${nm} Blatt`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt mit Blatt`);
-    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-blatt-offen-390.png` }); }
+    if (b === 390 && h === 844 && advent === 'an') { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-blatt-offen-390.png` }); }
     await page.locator('.rk-blatt').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await stempelFest(page, `${nm} Land`); assert.equal(await kartenTop(page), top0, `${nm}: Karte bleibt im Land`);
     await page.close(); }
 });
-for (const e of ['tl', 'tr', 'bl', 'br']) test(`0.99.7 F (Nutzerentscheidung 4.12.): Regel-Universum in der Ecke ${e}, hohes Ortsblatt – Stempel schneidet nichts (360 × 844, 390 × 700)`, async (t) => {
-  for (const [b, h] of [[360, 844], [390, 700]]) { const page = await stempelSeite(t, b, h, { ecken: e, hoch: true, blattTop: 123 }); await stempelFest(page, `${e} ${b}x${h} ohne Blatt`);
-    await blattOeffnen(page); await stempelFest(page, `${e} ${b}x${h} Blatt offen`); await page.close(); }
+for (const e of ['tl', 'tr', 'bl', 'br']) for (const blattTop of [50, 123]) test(`0.99.7 F (Nutzerentscheidung 4.12.): Regel-Universum in der Ecke ${e}, hohes Ortsblatt (Oberkante ${blattTop} px) – Stempel schneidet nichts (360 × 844, 390 × 700)`, async (t) => {
+  for (const [b, h] of [[360, 844], [390, 700]]) { const page = await stempelSeite(t, b, h, { ecken: e, hoch: true, blattTop }); assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.rk-karte')).display !== 'none'), true);
+    await stempelFest(page, `${e} ${blattTop} ${b}x${h} ohne Blatt`); await blattOeffnen(page); assert.equal(await page.evaluate(() => Math.round(document.querySelector('.rk-blatt').getBoundingClientRect().top - document.querySelector('.rk-karte').getBoundingClientRect().top)), blattTop, `Blattoberkante wirklich ${blattTop} px unter dem Kartenbeginn`);
+    await stempelFest(page, `${e} ${blattTop} ${b}x${h} Blatt offen`); await page.close(); }
 });
-test('0.99.7 F (Grenzfall 1419): 360 × 844, Universum unten rechts, Blattoberkante 123 px – Tastatur-Fokus + Enter: Detailzeile offen, nach 250 ms und 700 ms weiter offen und lesbar, Fokus bleibt auf dem Stempel, nichts springt; Foto', async (t) => {
-  const page = await stempelSeite(t, 360, 844, { ecken: 'br', hoch: true, blattTop: 123 }); await blattOeffnen(page);
-  const top0 = await kartenTop(page); const z = page.locator('.lr-zd'); await z.focus(); assert.equal(await z.getAttribute('aria-expanded'), 'false'); await page.keyboard.press('Enter');
-  for (const warte of [0, 250, 450]) { await page.waitForTimeout(warte); const r = await stempelFest(page, `Enter +${warte}`); assert.equal(await z.getAttribute('aria-expanded'), 'true', `+${warte}: offen`); assert.equal(r.offen, true);
-    assert.ok(r.klein && r.klein.sichtbar && r.klein.r.height > 8, `+${warte}: Detailzeile lesbar`); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, `+${warte}: Fokus auf dem Stempel`); assert.equal(await kartenTop(page), top0, `+${warte}: nichts verschoben`); }
-  assert.match((await z.locator('.zd-klein').innerText()), /Ziel 31\.01\./); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-detail-offen-390.png` });
-  await page.keyboard.press(' '); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false);
+// Entscheidung des Nutzers 4.12. („Immer sichtbar“, Gegenprüfung 1423): beide Zeilen stehen dauerhaft; keine Rolle „Knopf“, kein aria-expanded, kein tabindex, keine Handler.
+// Der Grenzfall 1419 (Fokus + Enter, Zeitangaben 250/700 ms) ist damit gegenstandslos: es gibt nichts mehr zum Öffnen. Stattdessen wird dieselbe Geometrie auf „beide Zeilen sichtbar“ und „nicht anwählbar“ geprüft.
+test('0.99.7 F (Immer sichtbar): beide Zeilen stehen dauerhaft da (360 × 844, Universum unten rechts, Blatt 123 px), reine Anzeige – kein Knopf, kein aria-expanded, kein tabindex, Tab landet nie im Stempel, Tippen ändert nichts; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const page = await stempelSeite(t, 360, 844, { ecken: 'br', hoch: true, blattTop: 123 }); await blattOeffnen(page); const top0 = await kartenTop(page); const z = page.locator('.lr-zd');
+  assert.deepEqual(await z.evaluate((x) => ({ role: x.getAttribute('role'), tab: x.getAttribute('tabindex'), exp: x.getAttribute('aria-expanded'), offen: x.classList.contains('offen'), label: !!x.getAttribute('aria-label'), pointer: getComputedStyle(x).cursor })), { role: 'img', tab: null, exp: null, offen: false, label: true, pointer: 'auto' });
+  for (const warte of [0, 250, 700]) { await page.waitForTimeout(warte); const r = await stempelFest(page, `immer +${warte}`); assert.ok(r.klein && r.klein.sichtbar && r.klein.r.height > 8, `+${warte}: Detailzeile sichtbar`); assert.equal(await z.locator('.zd-zeile').isVisible(), true); assert.equal(await kartenTop(page), top0, 'nichts verschoben'); }
+  assert.match(await z.locator('.zd-klein').innerText(), /Ziel 31\.01\./);
+  for (let i = 0; i < 30; i++) { await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement?.closest('.lr-zd')), false, `Tab ${i}: Fokus nie im Stempel`); }
+  await z.click({ position: { x: 20, y: 20 } }); await page.keyboard.press('Enter'); await page.waitForTimeout(200); assert.equal(await z.getAttribute('aria-expanded'), null); assert.equal(await z.locator('.zd-klein').isVisible(), true); assert.equal(await kartenTop(page), top0);
+  await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-390.png` });
 });
-test('0.99.7 F (Klick-Test mit ausdrücklicher Auswertung des Endzustands): Antippen öffnet die Detailzeile und lässt sie offen bis zum erneuten Antippen – hoch und quer, mit geöffnetem Blatt; Höhe der Zeile und Oberkante der Karte ändern sich dabei nicht; Foto quer', async (t) => {
-  for (const [b, h] of [[390, 844], [844, 390]]) { const page = await stempelSeite(t, b, h); await blattOeffnen(page); const z = page.locator('.lr-zd'); await z.scrollIntoViewIfNeeded(); const top0 = await kartenTop(page), h0 = await z.evaluate((e) => e.getBoundingClientRect().height);
-    await z.click(); await page.waitForTimeout(300); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach Klick offen`); assert.equal(await z.locator('.zd-klein').isVisible(), true, `${b}x${h}: Detailzeile sichtbar`);
-    const r = await stempelFest(page, `${b}x${h} Detail offen`, { scroll: false }); assert.equal(r.offen, true); await page.waitForTimeout(700); assert.equal(await z.getAttribute('aria-expanded'), 'true', `${b}x${h}: nach 700 ms noch offen`);
-    assert.equal(await z.evaluate((e) => Math.round(e.getBoundingClientRect().height)), Math.round(h0), 'Zeilenhöhe gleich'); assert.equal(await kartenTop(page), top0, 'Karte nicht verschoben');
-    if (h === 390) await page.screenshot({ path: `${ZF_FOTOS}/stempel-fest-quer.png` });
-    await z.click(); await page.waitForTimeout(200); assert.equal(await z.getAttribute('aria-expanded'), 'false'); assert.equal(await z.locator('.zd-klein').isVisible(), false); assert.equal(await kartenTop(page), top0); await page.close(); }
+test('0.99.7 F (Immer sichtbar, Gegenprüfung 1423): Neuaufbau derselben Kinder-Reise durch das verspätete Merkheft – der Stempel steht vorher und nachher mit beiden Zeilen, Platz und Kartenposition bleiben, der Fokus außerhalb wird nicht angetastet', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')), verzoegerungJe: (a) => (a === 'schule_merkheft' ? 2500 : 0), touch: true }); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor(); await page.locator('.rk-karte').waitFor();
+  const mass = () => page.evaluate(() => { const z = document.querySelector('.lr-zd'), k = document.querySelector('.rk-karte'), zr = z.getBoundingClientRect(), kr = k.getBoundingClientRect(), kl = z.querySelector('.zd-klein');
+    return { anzahl: document.querySelectorAll('.lr-zd').length, zt: Math.round(zr.top + scrollY), zh: Math.round(zr.height), kt: Math.round(kr.top + scrollY), kh: Math.round(kr.height), klein: !!kl && kl.getClientRects().length > 0 && getComputedStyle(kl).display !== 'none', zeile: !!z.querySelector('.zd-zeile')?.getClientRects().length }; });
+  const vor = await mass(); assert.equal(vor.klein, true, 'beide Zeilen von Anfang an'); assert.equal(vor.zeile, true);
+  await page.evaluate(() => { window.__zdAlt = document.querySelector('.lr-zd'); const i = document.createElement('input'); i.id = 'fokus-test'; i.setAttribute('aria-label', 'Fokus-Test'); document.body.append(i); i.focus(); });
+  await page.waitForFunction(() => document.querySelector('.lr-zd') && document.querySelector('.lr-zd') !== window.__zdAlt, null, { timeout: 9000 }); // der Rahmen wurde neu gebaut
+  await page.waitForTimeout(300); const nach = await mass(); assert.deepEqual(nach, vor, 'nach dem Neuaufbau: gleiche beide Zeilen, gleiche Höhe, gleiche Kartenposition'); assert.equal(nach.anzahl, 1);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'fokus-test', 'kein Fokuswechsel durch den Neuaufbau');
+  assert.equal(await page.locator('.lr-zd').getAttribute('tabindex'), null);
 });
-test('0.99.7 F (Nutzerentscheidung 4.12.): Platz von Anfang an reserviert – „wird berechnet“ → Ergebnis ohne Sprung (Stempel und Karte bleiben, Detailzeile bleibt offen und der Fokus auf dem Stempel); ohne Ziel/ohne Feld kein Stempel und kein Leerraum; gemessene Höhen', async (t) => {
+test('0.99.7 F (Immer sichtbar): Querformat 844 × 390 – echte Maus- und Touch-Treffer (Koordinaten, kein dispatchEvent) auf Pin, Zoom und Ortsblatt öffnen/schließen; unterer Kartenbereich nach Scrollen erreichbar; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const neuSeite = async () => { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')), touch: true }); await page.setViewportSize({ width: 844, height: 390 }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor(); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(500); return page; };
+  let page = await neuSeite();
+  const mitte = async (loc) => { await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); assert.ok(b && b.width > 0, 'sichtbar'); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const trifft = (loc, p) => loc.evaluate((e, q) => { const x = document.elementFromPoint(q.x, q.y); return !!x && (e === x || e.contains(x) || x.contains(e) && x.closest('.rk-pin, button, .rk-x') === e); }, p);
+  const viewBox = () => page.locator('.rk-svg').first().getAttribute('viewBox');
+  await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-quer.png` });
+  for (const art of ['Maus', 'Touch']) { if (art === 'Touch') { await page.close(); page = await neuSeite(); }
+    // Zoom
+    const plus = page.locator('.rk-zoom button').first(); const pz = await mitte(plus); assert.equal(await trifft(plus, pz), true, `${art}: Zoom-Knopf ist treffbar`); const vb0 = await viewBox();
+    if (art === 'Maus') await page.mouse.click(pz.x, pz.y); else await page.touchscreen.tap(pz.x, pz.y); await page.waitForTimeout(500); assert.notEqual(await viewBox(), vb0, `${art}: Zoom wirkt`);
+    // Pin → Ortsblatt
+    const pin = page.locator('.rk .rk-pin').first(); const pp = await mitte(pin); assert.equal(await trifft(pin, pp), true, `${art}: Pin treffbar`);
+    if (art === 'Maus') await page.mouse.click(pp.x, pp.y); else await page.touchscreen.tap(pp.x, pp.y); await page.locator('.rk-blatt').waitFor({ timeout: 4000 }); assert.equal(await page.locator('.lr-zd').isVisible(), true, `${art}: Stempel bleibt`);
+    // Blatt schließen
+    const x = page.locator('.rk-blatt .rk-x').first(); const px = await mitte(x); assert.equal(await trifft(x, px), true, `${art}: Schließen treffbar`);
+    if (art === 'Maus') await page.mouse.click(px.x, px.y); else await page.touchscreen.tap(px.x, px.y); await page.locator('.rk-blatt').waitFor({ state: 'hidden', timeout: 4000 }); }
+  // unterer Kartenbereich: nach dem Scrollen im Fenster, nichts verdeckt ihn
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200);
+  const unten = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const px = [k.left + k.width / 2, k.bottom - 12]; const e = document.elementFromPoint(px[0], px[1]); return { kb: Math.round(k.bottom), vh: innerHeight, drin: !!e && !!e.closest('.rk-karte'), zdUeber: !!e && !!e.closest('.lr-zd') }; });
+  assert.ok(unten.kb <= unten.vh + 1, `Kartenunterkante im Fenster (${unten.kb} / ${unten.vh})`); assert.equal(unten.drin, true, 'unterster Kartenstreifen trifft die Karte'); assert.equal(unten.zdUeber, false);
+  const r = await stempelFest(page, 'quer unten', { scroll: false }).catch(() => null); // Stempel ist oben, nach dem Scrollen evtl. außerhalb: nur Geometrie über der Karte
+});
+test('0.99.7 F (Immer sichtbar): lange Detailzeile (kein Grundtempo) und vergrößerte Schrift (130 %/150 %) bei 360 px – nichts abgeschnitten, kein Querrollen, Karte beginnt entsprechend tiefer, nichts überlappt; Foto', async (t) => {
+  require('node:fs').mkdirSync(ZF_FOTOS, { recursive: true });
+  const lang = ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02', nicht_bestimmbar_weil: 'keine_lerntage_bis_ziel' }, noetig_je_lerntag: 1.8, keine_lerntage_bis_ziel: false });
+  const kurz = await stempelSeite(t, 360, 844, {}); const h0 = await kurz.evaluate(() => ({ zh: Math.round(document.querySelector('.lr-zd').getBoundingClientRect().height), kt: Math.round(document.querySelector('.rk-karte').getBoundingClientRect().top + scrollY) })); await kurz.close();
+  const verlauf = [];
+  for (const faktor of [1, 1.3, 1.5]) { const page = await stempelSeite(t, 360, 844, { ziel: lang });
+    await page.evaluate((f) => { document.documentElement.style.fontSize = `${f * 100}%`; for (const e of document.querySelectorAll('.lr-zd, .lr-zd *')) { const c = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = `${(c * f).toFixed(2)}px`; } }, faktor); await page.waitForTimeout(400);
+    const m = await page.evaluate(() => { const z = document.querySelector('.lr-zd'), zr = z.getBoundingClientRect(), kr = document.querySelector('.rk-karte').getBoundingClientRect(); const kl = z.querySelector('.zd-klein'); const alle = [...z.querySelectorAll('.zd-text > *, .lr-zd-stempel')].map((e) => e.getBoundingClientRect());
+      return { zh: Math.round(zr.height), zr: Math.round(zr.right), vw: innerWidth, kt: Math.round(kr.top + scrollY), zb: Math.round(zr.bottom + scrollY), quer: document.documentElement.scrollWidth > innerWidth + 1, text: kl.innerText.trim().length, abgeschnitten: [...z.querySelectorAll('.zd-text p')].some((p) => p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1),
+        raus: alle.some((r) => r.right > innerWidth + 1 || r.left < -1 || r.bottom > zr.bottom + 1 + 8), ueberlapp: (() => { const s = z.querySelector('.lr-zd-stempel').getBoundingClientRect(), t = z.querySelector('.zd-text').getBoundingClientRect(); return !(s.right <= t.left + 1 || t.right <= s.left); })() }; });
+    assert.ok(m.text > 60, 'lange Detailzeile'); assert.equal(m.quer, false, `${faktor}: kein Querrollen`); assert.equal(m.abgeschnitten, false, `${faktor}: nichts abgeschnitten`); assert.equal(m.ueberlapp, false, `${faktor}: Stempel und Text überlappen nicht`); assert.equal(m.raus, false, `${faktor}: alles im Fenster`);
+    assert.ok(m.kt >= m.zb, `${faktor}: Karte beginnt unter dem Stempel (${m.kt} / ${m.zb})`); await stempelFest(page, `lang ${faktor}`);
+    verlauf.push({ faktor, zh: m.zh, kt: m.kt }); if (faktor === 1.5) await page.screenshot({ path: `${ZF_FOTOS}/stempel-immer-lang-360.png` }); await page.close(); }
+  assert.ok(verlauf[0].zh >= h0.zh && verlauf[2].zh >= verlauf[0].zh, 'Zeile wächst nur, wenn der Text es braucht'); assert.ok(verlauf[2].kt >= verlauf[0].kt, 'Karte beginnt entsprechend tiefer'); console.log('# 0.99.7 F lang/zoom 360x844:', JSON.stringify({ kurz: h0, verlauf }));
+});
+test('0.99.7 F (Immer sichtbar): Platz von Anfang an reserviert – „wird berechnet“ → Ergebnis ohne Sprung; ohne Ziel/ohne Feld kein Stempel und kein Leerraum; gemessene Höhen', async (t) => {
   const wb = { ziel_id: 12, titel: 'Klasse 5 fertig', status: 'aktiv', erreicht_gesichert: false, zieldatum: '2027-01-31', tempo_art: 'woche', lage: 'wird_berechnet', geschafft_am: null, bedingungen_gesamt: 2, gerechnet_am: null, stand_tag: null, stand_heute: false };
   const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(wb, { pflege: ZD_ZIEL('hinterher', { gerechnet_am: '2026-12-01T10:00:00Z', stand_heute: true }) }), verzoegerungJe: (a) => (a === 'schule_ziel_pflegen' ? 900 : 0), touch: true });
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/reise/1'); const z = page.locator('.lr-zd'); await z.waitFor(); await page.locator('.rk-karte').waitFor();
-  const mass = () => page.evaluate(() => { const zz = document.querySelector('.lr-zd').getBoundingClientRect(), k = document.querySelector('.rk-karte').getBoundingClientRect(); return { zt: Math.round(zz.top + scrollY), zh: Math.round(zz.height), kt: Math.round(k.top + scrollY), kh: Math.round(k.height) }; });
-  const vorher = await mass(); await z.focus(); await page.keyboard.press('Enter'); await page.locator('.lr-zd[data-lage="hinterher"]').waitFor(); await page.waitForTimeout(200); const nachher = await mass();
-  assert.deepEqual(nachher, vorher, 'kein Sprung zwischen „wird berechnet“ und Ergebnis'); assert.equal(await page.locator('.lr-zd').getAttribute('aria-expanded'), 'true', 'offen geblieben'); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('lr-zd')), true, 'Fokus geblieben');
-  await page.close();
+  const mass = () => page.evaluate(() => { const zz = document.querySelector('.lr-zd').getBoundingClientRect(), k = document.querySelector('.rk-karte').getBoundingClientRect(); return { zt: Math.round(zz.top + scrollY), zh: Math.round(zz.height), kt: Math.round(k.top + scrollY), kh: Math.round(k.height), zwei: document.querySelectorAll('.lr-zd .zd-text p').length, klein: document.querySelector('.lr-zd .zd-klein')?.getClientRects().length > 0 }; });
+  const vorher = await mass(); assert.equal(vorher.zwei, 2); assert.equal(vorher.klein, true, 'zwei Zeilen von Anfang an'); await page.locator('.lr-zd[data-lage="hinterher"]').waitFor(); await page.waitForTimeout(300); const nachher = await mass();
+  assert.deepEqual(nachher, vorher, 'kein Sprung zwischen „wird berechnet“ und Ergebnis'); await page.close();
   const gemessen = {};
   for (const [name, ziel] of [['mit', ZD_ZIEL('im_plan')], ['ohne', null], ['feldfehlt', undefined]]) { const { page: p2 } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ziel), touch: true }); await p2.setViewportSize({ width: 390, height: 844 }); await p2.goto(origin + '/#/reise/1'); await p2.locator('.rk-karte').waitFor(); await p2.waitForTimeout(400);
     gemessen[name] = await p2.evaluate(() => { const zz = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte').getBoundingClientRect(); return { stempel: !!zz, zh: zz ? Math.round(zz.getBoundingClientRect().height) : 0, rand: zz ? Math.round(parseFloat(getComputedStyle(zz).marginTop) + parseFloat(getComputedStyle(zz).marginBottom)) : 0, kh: Math.round(k.height), kt: Math.round(k.top + scrollY), klasse: !!document.querySelector('.rk-mit-ziel') }; }); await p2.close(); }
   console.log('# 0.99.7 F gemessen 390x844:', JSON.stringify(gemessen));
   assert.equal(gemessen.mit.stempel, true); assert.equal(gemessen.ohne.stempel, false); assert.equal(gemessen.feldfehlt.stempel, false); assert.equal(gemessen.ohne.klasse, false); assert.equal(gemessen.feldfehlt.klasse, false);
-  assert.equal(gemessen.ohne.kh, gemessen.feldfehlt.kh); assert.equal(gemessen.ohne.kt, gemessen.feldfehlt.kt, 'ohne Ziel kein Leerraum'); const diff = gemessen.mit.kt - gemessen.ohne.kt; assert.equal(gemessen.ohne.kh - gemessen.mit.kh, diff, 'Karte endet unten gleich: um die Stempelhöhe niedriger'); assert.ok(diff >= gemessen.mit.zh + gemessen.mit.rand && diff <= gemessen.mit.zh + gemessen.mit.rand + 12, `Stempelzeile belegt ${diff} px`);
+  assert.equal(gemessen.ohne.kh, gemessen.feldfehlt.kh); assert.equal(gemessen.ohne.kt, gemessen.feldfehlt.kt, 'ohne Ziel kein Leerraum');
+  const diff = gemessen.mit.kt - gemessen.ohne.kt; assert.equal(gemessen.ohne.kh - gemessen.mit.kh, diff, 'Karte endet unten gleich: um die Stempelhöhe niedriger'); assert.ok(diff >= gemessen.mit.zh + gemessen.mit.rand && diff <= gemessen.mit.zh + gemessen.mit.rand + 12, `Stempelzeile belegt ${diff} px`);
 });
 // Nacharbeit zu 1417 (direkter Positivtest, vorher verloren): sicherer Anker (Cockpit liefert heute = jüngster Tag aus tage) und letzter Lerntag mehr als 2 Tage zurück →
 // „zuletzt am …“, gedämpft (Klasse alt); bei letztem Lerntag heute/gestern: „zuletzt heute/gestern“ ohne Dämpfung

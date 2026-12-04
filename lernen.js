@@ -9233,24 +9233,16 @@ function lernZdStempelNeutral(z, kindId) {
 // Über der Karte (bzw. ohne Karte über der Abflugtafel / dem Kopf): eigenes Element davor, die Karte selbst bleibt unberührt
 function lernZdEinsetzen(wurzel, d) {
   if (!wurzel || !d) return;
-  // Entscheidung des Nutzers (4.12., Gegenprüfung 1419): „Fest über der Karte“ – der Stempel ist immer ein normales Element im Seitenfluss direkt über dem
-  // Kartenrahmen, nie eine Einblendung auf der Karte (keine Lage-, Ausweich- oder Beobachterlogik mehr). Die Karte wird um die feste Stempelhöhe niedriger (ihre Höhe setzt hoeheSetzen aus der Oberkante; rk-mit-ziel nur als Merkklasse),
-  // der Platz steht von Anfang an (auch bei „wird berechnet“; Ersetzen behält die Höhe). Ohne Ziel: kein Stempel, kein Leerraum. Die Detailzeile (zd-klein) klappt auf
-  // Antippen/Enter in der Zeile selbst auf – die Zeile hat eine feste Mindesthöhe, in die zwei Textzeilen passen, daher verschiebt sich dabei nichts.
-  const alt = wurzel.querySelector('.lr-zd'); const hatteFokus = !!alt && alt.contains(document.activeElement), warOffen = !!alt && alt.classList.contains('offen');
+  // Entscheidung des Nutzers (4.12., Gegenprüfung 1419/1423): „Fest über der Karte“ und „Immer sichtbar“ – der Stempel ist reine Anzeige und immer ein normales Element im Seitenfluss
+  // direkt über dem Kartenrahmen, nie eine Einblendung auf der Karte. Beide Textzeilen (Tempo und Detailzeile) stehen dauerhaft da; es gibt keinen Zustand (kein Auf-/Zuklappen,
+  // kein Fokus, keine Handler), also geht beim Neuaufbau der Seite nichts verloren. Die Zeile hat eine Mindesthöhe für zwei Textzeilen (wächst nur, wenn der Text es braucht).
+  // Ohne Ziel: kein Stempel, kein Leerraum. Die Kartenhöhe setzt hoeheSetzen aus der Oberkante (rk-mit-ziel nur als Merkklasse).
   wurzel.querySelectorAll('.lr-zd').forEach((x) => x.remove()); wurzel.querySelector('.rk')?.classList.remove('rk-mit-ziel');
   d.ziel = lernZdAktuell(d.kind?.id, d.ziel, { kind: true }); const s = lernZdStempel(d.ziel, d.kind?.id ?? null); if (!s) return;
   const karte = wurzel.querySelector('.rk-karte');
   if (karte) {
-    s.classList.add('lr-zd-fest'); const details = !!s.querySelector('.zd-klein'); // 1347 (b): nur mit Detailzeile auf-/zuklappbar
-    if (details) {
-      s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', String(warOffen)); s.classList.toggle('offen', warOffen);
-      const umschalten = () => { const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
-      s.addEventListener('click', umschalten);
-      s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
-    }
+    s.classList.add('lr-zd-fest');
     (karte.closest('.rk-koerper') || karte).before(s); (karte.closest('.rk') || wurzel).classList.add('rk-mit-ziel');
-    if (hatteFokus && details) s.focus({ preventScroll: true });
     return;
   }
   const ort = wurzel.querySelector('.lr-abflugtafel') || wurzel.querySelector('.lr-kopf');

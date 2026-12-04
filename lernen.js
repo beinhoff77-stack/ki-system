@@ -81,7 +81,7 @@ function lernAuffrischen(s, aktion, daten, alt) {
 function lernSitzungPruefen() {
   const tok = typeof store !== 'undefined' ? store.token || null : null;
   if (lernSpeicherToken === undefined) { lernSpeicherToken = tok; return; }
-  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
+  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; if (typeof lernEinstEntwurfVergessen === 'function') lernEinstEntwurfVergessen(); if (typeof lernZdVergessenAlle === 'function') lernZdVergessenAlle(); lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
 }
 // 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
 // 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
@@ -9507,6 +9507,7 @@ const LERN_EI_LESEN = 'schule_einstellungen_lesen', LERN_EI_SETZEN = 'schule_ein
 const LERN_EI_BESETZT_MAX = 3; // Versuche mit derselben anfrage_id, danach „Gleich noch einmal“ von Hand
 const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Number(globalThis.lernEinstBesetztMs) : 1500);
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
+function lernEinstEntwurfVergessen() { lernEiEntwurf = null; } // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
   const w = lernEiWache; if (!w || !w.da() || w.frei || !w.dirty()) return;
@@ -9562,11 +9563,27 @@ function lernEinstSeite(k0, live) {
   const erste = gruppenIds.includes('besprechen') ? 'besprechen' : gruppenIds[0]; if (erste) E.offen.add(erste);
   const U = new Map();
   const einheitId = (r) => (r.block ? 'b:' + r.block : 'k:' + r.schluessel);
-  const unit = (r) => { const id = einheitId(r); if (!U.has(id)) U.set(id, { id, st: 'sauber', keys: regeln.filter((x) => bedienbar(x) && (r.block ? x.block === r.block : x.schluessel === r.schluessel)).map((x) => x.schluessel), fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null, bestaetigt: false, zeit: '' }); return U.get(id); };
+  const unit = (r) => { const id = einheitId(r); if (!U.has(id)) U.set(id, { id, st: 'sauber', nr: 0, lauf: false, keys: regeln.filter((x) => bedienbar(x) && (r.block ? x.block === r.block : x.schluessel === r.schluessel)).map((x) => x.schluessel), fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null, bestaetigt: false, zeit: '' }); return U.get(id); };
   const fehlt = (r) => saved[r.schluessel].vorhanden === false; // keine Zeile in schule.regel
   const leer = (r) => fehlt(r) && draft[r.schluessel] === null;
   const dirty = (r) => bedienbar(r) && !gleich(draft[r.schluessel], saved[r.schluessel].wert);
-  const BUSY = ['speichert', 'ungewiss', 'abgelehnt', 'veraltet', 'besetzt'];
+  const BUSY = ['speichert', 'ungewiss', 'abgelehnt', 'veraltet', 'besetzt', 'prueft'];
+  /* ZUSTANDSTABELLE je Einheit (Einzelwert oder Block). `nr` = Auftragsnummer: jede neue Aktion zählt hoch; eine Antwort gilt nur, wenn u.nr noch ihre Nummer ist (sonst verworfen).
+     `lauf` = ein Aufruf/Dialog der Einheit läuft: jeder weitere Auslöser kehrt sofort zurück (Doppelklick-Schutz). Zustände: ruhig / geändert (= sauber, mit/ohne Abweichung), speichert, ok (gespeichert),
+     abgelehnt, veraltet, besetzt, ungewiss, prueft (Stand wird gelesen). J = erlaubt, - = gesperrt (Knopf deaktiviert, Handler wirkungslos).
+                    Eingabe/+/−  Zurücksetzen  Speichern  Verwerfen  Gleich nochmal  Nochmal senden  Stand prüfen  Trotzdem/Übernehmen  Entwurf-Angebot
+       ruhig             J            J            -          -           -               -               -              -                 J
+       geändert          J            J            J          J           -               -               -              -                 (Angebot weg)
+       speichert         -            -            -          -           -               -               -              -                 -
+       ok                J            J            -          -           -               -               -              -                 (Angebot weg)
+       abgelehnt         J            J            J          J           -               -               -              -                 (Angebot weg)
+       veraltet          J            J            -          -           -               -               -              J                 (Angebot weg)
+       besetzt           -            -            -          J           J               -               -              -                 -
+       ungewiss          -            -            -          -           -               J               J              -                 -
+       prueft            -            -            -          -           -               -               -              -                 -
+     Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu (ändern nichts am Auftrag). Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird. */
+  const gesp = (u) => u.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft'].includes(u.st);
+  const angebotWeg = () => { if (E.angebot || E.notiz) { E.angebot = null; E.notiz = ''; angebotZeichnen(); } };
   const beschaeftigt = (r) => bedienbar(r) && (dirty(r) || BUSY.includes(unit(r).st));
   const aenderlich = (r) => fehlt(r) || !gleich(saved[r.schluessel].wert, r.standard);
   const einheit = (r) => (r.einheit ? (r.einheit.startsWith('.') ? r.einheit : ' ' + r.einheit) : '');
@@ -9598,18 +9615,18 @@ function lernEinstSeite(k0, live) {
   const gesamtDirty = () => regeln.some(beschaeftigt);
   lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) { lernEiEntwurf = null; weiter(); } }) };
 
-  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), ok = num(v) || (ln && num(r.standard)), gesperrt = ['speichert', 'ungewiss', 'besetzt'].includes(u.st); // in diesen Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
+  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), ok = num(v) || (ln && num(r.standard)), gesperrt = gesp(u); // in diesen Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
     const ziel = (d) => (ln ? r.standard : Math.min(r.max, Math.max(r.min, v + d)));
     const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: gesperrt || !ok || (num(v) && v <= r.min), onclick: () => setze(key, ziel(-r.schritt), [key + ':minus', key + ':plus']) }, '−');
     const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: gesperrt || !ok || (num(v) && v >= r.max), onclick: () => setze(key, ziel(r.schritt), [key + ':plus', key + ':minus']) }, '+');
     const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: num(v) ? String(v) : '', placeholder: ln ? 'kein Wert' : '', disabled: gesperrt,
-      oninput: (ev) => { draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
+      oninput: (ev) => { if (gesp(u)) { ev.target.value = num(draft[key]) ? String(draft[key]) : ''; return; } angebotWeg(); draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
     return el('span', { class: 'ei-st', role: 'group', 'aria-label': r.titel }, minus, eingabe, plus, r.einheit ? el('span', { class: 'ei-einh' }, r.einheit.replace(/^\. /, '. ')) : null); };
-  const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
+  const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); if (gesp(u)) return; angebotWeg(); draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
   const infoNodes = (r) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), n = [];
     if (r.erklaerung) n.push(el('p', { class: 'ei-erkl' }, r.erklaerung));
-    const abw = !gleich(draft[key], r.standard), gesp = !lock && ['speichert', 'ungewiss', 'besetzt'].includes(u.st);
-    const stdKnopf = (text) => el('button', { type: 'button', class: 'ei-link', 'data-ei': key + ':std', 'aria-label': text === 'Zurücksetzen' ? `${r.titel} auf Standard zurücksetzen` : `${r.titel}: ${text}`, disabled: gesp, onclick: () => setze(key, r.standard, [key + ':std', key + ':info']) }, text);
+    const abw = !gleich(draft[key], r.standard), gesp1 = !lock && gesp(u);
+    const stdKnopf = (text) => el('button', { type: 'button', class: 'ei-link', 'data-ei': key + ':std', 'aria-label': text === 'Zurücksetzen' ? `${r.titel} auf Standard zurücksetzen` : `${r.titel}: ${text}`, disabled: gesp1, onclick: () => setze(key, r.standard, [key + ':std', key + ':info']) }, text);
     n.push(el('p', { class: 'ei-std' }, el('span', {}, 'Standard: ', el('b', {}, fmt(r, r.standard))), lock ? el('span', {}, unlesbar(r) ? ' · kein Zurücksetzen, solange der gespeicherte Wert nicht lesbar ist' : ' · kein Zurücksetzen, solange gesperrt')
       : leer(r) ? el('span', {}, ' · Es ist noch kein Wert gespeichert. ', num(r.standard) ? stdKnopf(`Standard ${fmt(r, r.standard)} als festen Wert setzen`) : null)
       : fehlt(r) ? el('span', {}, ' · wird als fester Wert gespeichert, sobald du speicherst')
@@ -9632,6 +9649,7 @@ function lernEinstSeite(k0, live) {
     const knopf = (text, ei, fn, cls = 'secondary', dis = false) => el('button', { type: 'button', class: cls, 'data-ei': u.id + ':' + ei, disabled: dis, onclick: fn }, text);
     if (u.hinweise.length) for (const h of u.hinweise) out.push(el('p', { class: 'ei-hinweis', role: 'status' }, 'Hinweis: ' + (h.text || h.bedingung || '')));
     if (u.st === 'speichert') { out.push(el('div', { class: 'ei-zeile' }, knopf('Speichert …', 'speichern', () => {}, 'primary', true), el('span', { class: 'ei-einh', role: 'status' }, u.msg || 'Bitte warten, die Antwort vom Server steht aus.'))); return out; }
+    if (u.st === 'prueft') { out.push(el('div', { class: 'ei-zeile' }, knopf('Prüft den Stand …', 'pruefen', () => {}, 'primary', true), el('span', { class: 'ei-einh', role: 'status' }, 'Bitte warten, die Antwort vom Server steht aus.'))); return out; }
     if (u.st === 'ungewiss') { out.push(el('p', { class: 'ei-warn', role: 'alert' }, `Ausgang ungewiss: Keine Antwort vom Server. ${blk ? 'Die neuen Werte sind' : 'Der neue Wert ist'} vielleicht schon gespeichert.`),
       el('div', { class: 'ei-zeile' }, knopf('Stand prüfen', 'pruefen', () => standPruefen(u), 'primary'), knopf('Nochmal senden', 'nochmal', () => senden(u, { wiederholung: true })))); return out; }
     if (u.st === 'besetzt') { out.push(el('p', { class: 'ei-warn', role: 'alert' }, 'Der Server ist gerade beschäftigt. Es wurde nichts geändert.'), el('div', { class: 'ei-zeile' }, knopf('Gleich noch einmal', 'nochmal', () => senden(u, { wiederholung: true }), 'primary'), knopf('Verwerfen', 'verwerfen', () => verwerfen(u)))); return out; }
@@ -9641,7 +9659,7 @@ function lernEinstSeite(k0, live) {
     if (n) out.push(el('div', { class: 'ei-zeile' }, knopf(blk ? 'Speichern (gemeinsam)' : 'Speichern', 'speichern', () => senden(u), 'primary', !!fe), knopf('Verwerfen', 'verwerfen', () => verwerfen(u)), el('span', { class: 'ei-marke' }, blk ? `${n} geändert` : 'geändert')));
     return out; };
   const aktBox = (u) => el('div', { class: 'ei-akt', id: 'ei-a-' + u.id.replace(/\W/g, '_') }, ...aktNodes(u));
-  const regEl = (r, imBlock) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), auf = E.auf.has(key); const st = lock ? 'gesp' : u.st === 'ok' ? 'ok' : u.st === 'ungewiss' || u.st === 'besetzt' ? 'ungewiss' : u.st === 'abgelehnt' || u.st === 'veraltet' ? 'abgelehnt' : dirty(r) ? 'dirty' : '';
+  const regEl = (r, imBlock) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), auf = E.auf.has(key); const st = lock ? 'gesp' : u.st === 'ok' ? 'ok' : u.st === 'ungewiss' || u.st === 'besetzt' || u.st === 'prueft' ? 'ungewiss' : u.st === 'abgelehnt' || u.st === 'veraltet' ? 'abgelehnt' : dirty(r) ? 'dirty' : '';
     const marken = [lock ? el('span', { class: 'ei-marke grau' }, 'gesperrt') : null, !lock && r.risiko === 'hoch' ? el('span', { class: 'ei-marke err' }, 'Risiko hoch') : !lock && r.risiko === 'mittel' ? el('span', { class: 'ei-marke warn' }, 'Risiko mittel') : null];
     const info = el('button', { type: 'button', class: 'ei-link ei-infoknopf', 'data-ei': key + ':info', 'aria-expanded': String(auf), 'aria-controls': 'ei-e-' + key, 'aria-label': `${r.titel}: ${auf ? 'Info zuklappen' : 'Info aufklappen'}`, onclick: () => { if (E.auf.has(key)) E.auf.delete(key); else E.auf.add(key); zeichne([key + ':info']); } }, auf ? 'Zu' : 'Info');
     const bed = el('div', { class: 'ei-bed' }, lock ? el('span', { class: 'ei-fest' }, unlesbar(r) ? 'unlesbarer Wert' : fmt(r, saved[key].wert)) : kontrolle(r, u), info);
@@ -9650,7 +9668,7 @@ function lernEinstSeite(k0, live) {
       el('div', { class: 'ei-info', id: 'ei-e-' + key, hidden: !auf }, ...(auf ? infoNodes(r) : [])), lock ? null : el('div', { class: 'ei-meta', id: 'ei-m-' + key }, ...metaNodes(r)), !lock && !imBlock ? aktBox(u) : null); };
   const blockEl = (blk, rs) => { const ms = regeln.filter((x) => x.block === blk && bedienbar(x)); const u = ms.length ? unit(ms[0]) : null;
     return el('div', { class: 'ei-block', id: 'ei-u-' + blk }, el('p', { class: 'ei-blk-t' }, 'Diese Werte hängen zusammen und werden gemeinsam gespeichert.'), ...rs.map((r) => regEl(r, true)), u ? aktBox(u) : null); };
-  const passt = (r) => { if (bedienbar(r) && ['veraltet', 'besetzt', 'ungewiss', 'speichert', 'abgelehnt'].includes(unit(r).st)) return true; /* Konflikte und offene Zustände bleiben trotz Filter sichtbar */ if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
+  const passt = (r) => { if (bedienbar(r) && ['veraltet', 'besetzt', 'ungewiss', 'speichert', 'abgelehnt', 'prueft'].includes(unit(r).st)) return true; /* Konflikte und offene Zustände bleiben trotz Filter sichtbar */ if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
     if (E.q) return norm(E.q).split(/\s+/).filter(Boolean).every((w) => norm(`${r.titel} ${r.erklaerung || ''} ${r.untergruppe || ''}`).includes(w)); return true; };
   const filterAktiv = () => !!(E.q || E.nurG || E.nurO);
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
@@ -9681,7 +9699,7 @@ function lernEinstSeite(k0, live) {
     lernEiEntwurf = Object.keys(e).length ? e : E.angebot || null; };
   const angebotZeichnen = () => { const a = E.angebot; if (!a) { lernErsetze(angebotBox, ...(E.notiz ? [el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, E.notiz))] : [])); return; } const ks = Object.keys(a).filter((k) => BY.has(k));
     lernErsetze(angebotBox, el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, el('b', {}, `Nicht gespeicherte Eingaben von vorhin (${ks.length}): `), ks.map((k) => BY.get(k).titel).join('; ') + '.'),
-      el('div', { class: 'ei-zeile' }, el('button', { type: 'button', class: 'primary', 'data-ei': 'entwurf:ja', onclick: () => { let n = 0, aus = 0; for (const k of ks) { const r = BY.get(k), x = a[k]; if (bedienbar(r) && saved[k].revision === x.basisRev && gleich(saved[k].wert, x.basisWert)) { draft[k] = x.wert; E.offen.add(r.gruppe); n++; } else aus++; }
+      el('div', { class: 'ei-zeile' }, el('button', { type: 'button', class: 'primary', 'data-ei': 'entwurf:ja', disabled: regeln.some((r) => bedienbar(r) && (dirty(r) || gesp(unit(r)))), onclick: () => { if (regeln.some((r) => bedienbar(r) && (dirty(r) || gesp(unit(r))))) { angebotWeg(); zeichne(); return; } let n = 0, aus = 0; for (const k of ks) { const r = BY.get(k), x = a[k]; if (bedienbar(r) && saved[k].revision === x.basisRev && gleich(saved[k].wert, x.basisWert)) { draft[k] = x.wert; E.offen.add(r.gruppe); n++; } else aus++; }
           E.angebot = null; const msg = `${n} Eingabe${n === 1 ? '' : 'n'} wiederhergestellt${aus ? `; ${aus} nicht, weil der Wert inzwischen geändert wurde` : ''}.`; E.notiz = aus ? msg : ''; statusEl.textContent = msg; zeichne(); } }, 'Wiederherstellen'),
         el('button', { type: 'button', class: 'secondary', 'data-ei': 'entwurf:nein', onclick: () => { E.angebot = null; E.notiz = ''; statusEl.textContent = 'Eingaben verworfen.'; zeichne(['q']); } }, 'Verwerfen')))); };
   function zeichne(fokus) { const f = fokus || fokusOrt(); merke(); angebotZeichnen(); const alle = gruppenIds.map(gruppeEl).filter(Boolean);
@@ -9691,37 +9709,49 @@ function lernEinstSeite(k0, live) {
       art.classList.toggle('dirty', dirty(x) && !['ok', 'ungewiss', 'abgelehnt'].includes(u.st)); lernErsetze(art.querySelector('.ei-meta'), ...metaNodes(x));
       const v = draft[x.schluessel], ok = num(v); const mi = art.querySelector('[data-ei$=":minus"]'), pl = art.querySelector('[data-ei$=":plus"]'); if (mi) mi.disabled = !ok || v <= x.min; if (pl) pl.disabled = !ok || v >= x.max; }
     const box = wurzel.querySelector('#ei-a-' + u.id.replace(/\W/g, '_')); if (box) lernErsetze(box, ...aktNodes(u)); kopfzeile(); merke(); }
-  const verwerfen = (u) => { for (const key of u.keys) draft[key] = saved[key].wert; Object.assign(u, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); statusEl.textContent = 'Änderung verworfen.'; zeichne(); };
-  const uebernehmen = (u) => { for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; } u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = u.keys.some((x) => dirty(BY.get(x))) ? 'sauber' : 'sauber'; statusEl.textContent = 'Aktuellen Wert übernommen.'; zeichne(); };
-  const trotzdem = (u) => { for (const [key, a] of Object.entries(u.veraltet)) setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = 'sauber'; senden(u); };
+  const verwerfen = (u) => { if (u.lauf || ['speichert', 'ungewiss', 'prueft'].includes(u.st)) return; u.nr++; angebotWeg(); for (const key of u.keys) draft[key] = saved[key].wert; Object.assign(u, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); statusEl.textContent = 'Änderung verworfen.'; zeichne(); };
+  const uebernehmen = (u) => { if (u.lauf || u.st !== 'veraltet') return; u.nr++; angebotWeg(); for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; } u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = u.keys.some((x) => dirty(BY.get(x))) ? 'sauber' : 'sauber'; statusEl.textContent = 'Aktuellen Wert übernommen.'; zeichne(); };
+  const trotzdem = (u) => { if (u.lauf || u.st !== 'veraltet') return; u.nr++; for (const [key, a] of Object.entries(u.veraltet)) setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = 'sauber'; senden(u); };
   const aktuellUebernehmen = (kn, ausser) => { // Lesen einarbeiten, ohne Ungespeichertes oder offene Zustände zu überschreiben
     E.verlauf = Array.isArray(kn.verlauf) ? kn.verlauf : E.verlauf; if (kn.weitere) E.weitere = kn.weitere;
-    for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || BUSY.includes(u.st))) continue; setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
+    for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
   const nachlesen = async () => { try { const kn = await lernCall(LERN_EI_LESEN, {}); if (kn && Array.isArray(kn.regeln)) { aktuellUebernehmen(kn, null); if (da()) zeichne(); } } catch { if (da()) statusEl.textContent += ' Der Verlauf konnte nicht aktualisiert werden.'; } };
-  async function standPruefen(u) { statusEl.textContent = 'Prüft den Stand auf dem Server …'; let kn;
-    try { kn = await lernCall(LERN_EI_LESEN, {}); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch { u.msg = 'Der Stand konnte nicht geprüft werden.'; statusEl.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; zeichne([u.id + ':pruefen']); return; }
-    const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map((u.nutzlast?.aenderungen || []).map((a) => [a.schluessel, a])); let neu = 0, alt = 0; const konflikt = {};
-    for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision === a.revision) alt++; else konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }
-    aktuellUebernehmen(kn, [...gesendet.keys()]);
-    if (Object.keys(konflikt).length) { u.veraltet = konflikt; u.st = 'veraltet'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Wert wurde inzwischen geändert.'; }
-    else if (neu === gesendet.size) { for (const [key, a] of gesendet) { const s = srv.get(key); setzeSaved(BY.get(key), a.wert, true, s.revision); draft[key] = a.wert; } u.st = 'ok'; u.zeit = hhmm(); u.msg = 'Der Server hat den neuen Stand.'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Server hat den neuen Stand.'; lernVergessen(); }
-    else { for (const [key] of gesendet) { const s = srv.get(key); if (s) setzeSaved(BY.get(key), start(s), s.wert_vorhanden !== false, s.revision); } u.st = 'sauber'; u.nutzlast = null; u.msg = ''; statusEl.textContent = 'Stand geprüft: Der Server hat noch den alten Stand. Bitte noch einmal speichern.'; }
-    zeichne([u.id + ':speichern', u.keys[0] + ':eingabe']); }
-  async function senden(u, { wiederholung = false } = {}) {
-    if (u.st === 'speichert') return; let nutz;
-    if (wiederholung && u.nutzlast && !u.nutzlast.aenderungen.every((a) => gleich(draft[a.schluessel], a.wert))) { u.nutzlast = null; u.st = 'sauber'; statusEl.textContent = 'Die Eingabe hat sich geändert: Bitte neu speichern.'; if (da()) zeichne(); return; } // nie eine alte Nutzlast senden
+  async function standPruefen(u) {
+    if (u.lauf || u.st !== 'ungewiss' || !u.nutzlast?.aenderungen?.length) return; // zweiter Klick, falscher Zustand oder nichts Gesendetes: nie auswerten
+    const nutz = u.nutzlast; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusEl.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
+    try { let kn;
+      try { kn = await lernCall(LERN_EI_LESEN, {}); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr || !da()) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusEl.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
+      if (u.nr !== nr || !da()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
+      const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map(nutz.aenderungen.map((a) => [a.schluessel, a])); let neu = 0; const konflikt = {};
+      for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision !== a.revision) konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }
+      aktuellUebernehmen(kn, [...gesendet.keys()]);
+      if (Object.keys(konflikt).length) { u.veraltet = konflikt; u.st = 'veraltet'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Wert wurde inzwischen geändert.'; }
+      else if (gesendet.size > 0 && neu === gesendet.size) { for (const [key, a] of gesendet) { const s = srv.get(key); setzeSaved(BY.get(key), a.wert, true, s.revision); draft[key] = a.wert; } u.st = 'ok'; u.zeit = hhmm(); u.msg = 'Der Server hat den neuen Stand.'; u.nutzlast = null; statusEl.textContent = 'Stand geprüft: Der Server hat den neuen Stand.'; lernVergessen(); } // Bestätigung nur mit mindestens EINER gesendeten Änderung und passendem Serverwert für JEDEN Schlüssel
+      else { for (const [key] of gesendet) { const s = srv.get(key); if (s) setzeSaved(BY.get(key), start(s), s.wert_vorhanden !== false, s.revision); } u.st = 'sauber'; u.nutzlast = null; u.msg = ''; statusEl.textContent = 'Stand geprüft: Der Server hat noch den alten Stand. Bitte noch einmal speichern.'; }
+      u.lauf = false; zeichne([u.id + ':speichern', u.keys[0] + ':eingabe']);
+    } finally { u.lauf = false; } }
+  async function senden(u, opt = {}) { // Wrapper: Zustandsprüfung, Doppelklick-Schutz, Auftragsnummer
+    const wiederholung = !!opt.wiederholung;
+    if (u.lauf || u.st === 'speichert' || u.st === 'prueft') return;
+    if (wiederholung ? !['besetzt', 'ungewiss'].includes(u.st) : !['sauber', 'abgelehnt', 'ok'].includes(u.st)) return;
+    u.lauf = true; const nr = ++u.nr; angebotWeg();
+    try { await sendenKern(u, nr, { wiederholung }); } finally { u.lauf = false; } }
+  async function sendenKern(u, nr, { wiederholung = false } = {}) {
+    let nutz;
+    if (wiederholung && u.nutzlast && !u.nutzlast.aenderungen.every((a) => gleich(draft[a.schluessel], a.wert))) { u.nutzlast = null; u.st = 'sauber'; statusEl.textContent = 'Die Eingabe hat sich geändert: Bitte neu speichern.'; u.lauf = false; if (da()) zeichne(); return; } // nie eine alte Nutzlast senden
     if (wiederholung && u.nutzlast) nutz = u.nutzlast;
     else { const rs = u.keys.map((x) => BY.get(x)).filter(dirty); if (!rs.length || rs.some((r) => pruefe(r))) return;
       let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
-        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok) return; best = true; }
+        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok || u.nr !== nr || !da()) return; best = true; }
       u.bestaetigt = best; nutz = { aenderungen: rs.map((r) => ({ schluessel: r.schluessel, wert: draft[r.schluessel], revision: saved[r.schluessel].revision })), anfrage_id: 'einst-' + lernAnfrageId(), ...(best ? { bestaetigt: true } : {}) }; u.nutzlast = nutz; }
     Object.assign(u, { st: 'speichert', msg: '', fehler: {}, hinweise: [], veraltet: {} }); statusEl.textContent = 'Speichert …'; if (da()) zeichne([u.keys[0] + ':eingabe']);
     let r = null, err = null;
     for (let versuch = 1; ; versuch++) {
       try { r = await lernCall(LERN_EI_SETZEN, nutz); err = null; break; }
-      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; if (da()) zeichne(); await new Promise((f) => setTimeout(f, lernEiWarteMs())); continue; } err = e; break; }
+      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; if (da()) zeichne(); await new Promise((f) => setTimeout(f, lernEiWarteMs())); if (u.nr !== nr || !da()) return; continue; } err = e; break; }
     }
-    const fertig = (fokus) => { if (da()) zeichne(fokus); };
+    if (u.nr !== nr) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
+    const fertig = (fokus) => { u.lauf = false; if (da()) zeichne(fokus); };
     if (err) { const m = String(err.message || '');
       if (/^EINST_BESETZT/.test(m)) { u.st = 'besetzt'; u.msg = ''; statusEl.textContent = 'Der Server ist gerade beschäftigt. Nichts geändert.'; return fertig([u.id + ':nochmal']); }
       if (lernUngewiss(err)) { u.st = 'ungewiss'; statusEl.textContent = 'Ausgang ungewiss: keine Antwort vom Server.'; return fertig([u.id + ':pruefen']); }
@@ -9741,7 +9771,7 @@ function lernEinstSeite(k0, live) {
     for (const a of nutz.aenderungen) { const e = eintraege.find((x) => x.schluessel === a.schluessel); setzeSaved(BY.get(a.schluessel), a.wert, true, e.revision); draft[a.schluessel] = a.wert; }
     u.st = 'ok'; u.zeit = hhmm(); u.nutzlast = null; u.hinweise = Array.isArray(r?.hinweise) ? r.hinweise : []; u.msg = r?.geaendert === false ? 'Nichts geändert: Der Wert war schon so gespeichert.' : '';
     statusEl.textContent = `Gespeichert: ${u.keys.map((x) => BY.get(x)).filter((x) => nutz.aenderungen.some((a) => a.schluessel === x.schluessel)).map((x) => x.titel).join(', ')}.`;
-    lernVergessen(); lernWackeltZahl = null; fertig([u.keys[0] + ':eingabe', u.keys[0] + ':info']); await nachlesen(); }
+    lernVergessen(); lernWackeltZahl = null; fertig([u.keys[0] + ':eingabe', u.keys[0] + ':info']); u.lauf = false; await nachlesen(); }
 
   lernErsetze(main, lernAnhaengen(wurzel,
     el('section', { class: 'ei-kopf-seite' }, el('p', { class: 'ei-ey' }, 'NUR FÜR ELTERN UND LEHRER'), el('h2', {}, 'Einstellungen'), el('p', { class: 'ei-alle' }, 'Diese Einstellungen gelten für alle Kinder gemeinsam.'),

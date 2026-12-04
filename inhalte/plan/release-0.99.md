@@ -242,6 +242,28 @@ Zweig helfer-app-0998c ab `lernen-app` 5a5a3e3b, mit „F: Stempel fest über de
   - e) Kontrast im dunklen Modus (`prefers-color-scheme: dark`, 390 px): kleinste gemessene Verhältnisse je Zustand (Seite, geändert/leer, Entwurf-Angebot, Konflikt, besetzt) 5,17 / 4,74 / 5,17 / 4,74 / 4,74 – alle sichtbaren, nicht gesperrten Texte ≥ 4,5:1. Foto `0998-fotos/dunkel-besetzt-390.png`.
   - Server: **braucht der Server** – die Schnittstelle (`inhalte/plan/einst-s1-schnittstelle.md`) liefert für eine fehlende Regelzeile keinen Rückfallwert (nur „es gilt der Rückfall im Code“, z. B. `cockpit_lerntage` 10 gegen Standard 20). Ein Feld je Eintrag (z. B. `rueckfall`, Zahl oder null) würde der Seite erlauben, den wirksamen Wert zu nennen; bis dahin steht dort „(unbekannt)“.
   - Tests (neu, 7): „1421-1“ (besetzt/ungewiss/speichert, beide Bedienfolgen), „1421-2“, „1421 a“ (Nachbau mit Schalter `true`, JSON-null, Objekt/Liste als Wert, Liste als Block), „1421 b“, „1421 c“ (3 Fälle), „1421 d“, „1421 e“.
+- **Nachbesserung nach Gegenprüfung 1425 (Einstellungsseite, Auftragsnummer und Zustände)** – Version bleibt 0.99.8 / v202:
+  - Hindernis 1 („Wiederherstellen“ umging die Eingabesperre): Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird (der alte Entwurf gilt dann als verworfen); Info, Suche, Filter und Gruppen auf/zu ändern es nicht. Der Knopf ist zusätzlich deaktiviert und im Handler wirkungslos, solange irgendeine Einheit geändert ist oder einen laufenden, ungewissen oder besetzten Auftrag hat. Umgesetzt wie vorgeschlagen (kein Abweichen).
+  - Hindernis 2 (zweimal „Stand prüfen“): „Stand prüfen“ stellt die Einheit auf den Zustand `prueft` (alle Knöpfe und die Eingabe gesperrt, zweiter Klick wirkungslos); ausgewertet wird nur der vor dem Lesen festgehaltene Auftrag (`nutzlast` wird vorher in eine lokale Variable genommen) und nur, wenn die Auftragsnummer noch stimmt. Eine Bestätigung verlangt mindestens EINE gesendete Änderung und für JEDEN Schlüssel einen passenden Serverwert; eine leere Liste ist nie Erfolg.
+  - Allgemein: Jede Einheit (Einzelwert oder Block) hat eine **Auftragsnummer** `nr` (jede neue Aktion zählt hoch; eine Antwort gilt nur, wenn `nr` noch ihre Nummer ist, sonst wird sie verworfen) und ein Lauf-Kennzeichen `lauf` (Doppelklick-Schutz: jeder weitere Auslöser kehrt sofort zurück, auch während einer Risiko-Rückfrage). Der Versand prüft vor dem Start den Zustand (Speichern nur aus ruhig/geändert/gespeichert/abgelehnt, Wiederholung nur aus besetzt/ungewiss, „Trotzdem“ und „Übernehmen“ nur aus veraltet).
+  - Zustandstabelle (auch als Kommentar vor `BUSY` in `lernEinstSeite`; J = erlaubt, - = gesperrt):
+
+    | Zustand | Eingabe/+/− | Zurücksetzen | Speichern | Verwerfen | Gleich noch einmal | Nochmal senden | Stand prüfen | Trotzdem/Übernehmen | Entwurf-Angebot |
+    |---|---|---|---|---|---|---|---|---|---|
+    | ruhig | J | J | - | - | - | - | - | - | J |
+    | geändert | J | J | J | J | - | - | - | - | Angebot weg |
+    | speichert | - | - | - | - | - | - | - | - | - |
+    | gespeichert | J | J | - | - | - | - | - | - | Angebot weg |
+    | abgelehnt | J | J | J | J | - | - | - | - | Angebot weg |
+    | veraltet | J | J | - | - | - | - | - | J | Angebot weg |
+    | besetzt | - | - | - | J | J | - | - | - | - |
+    | ungewiss | - | - | - | - | - | J | J | - | - |
+    | prüft Stand | - | - | - | - | - | - | - | - | - |
+
+    Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu.
+  - Der Entwurf (`lernEiEntwurf`) gehört zur Sitzung und wird beim Zugangswechsel/Abmelden geleert (`lernSitzungPruefen`).
+  - Spätere schreibbare Blöcke: Ein Mitglied ohne gespeicherten Wert (fehlende Zeile) bleibt auch unverändert „leer“; die Seite verlangt dann, es zusammen mit den anderen festzulegen (heute: muss festgelegt werden, Meldung am Wert). Ein Block wird nie mit einem fehlenden Mitglied gespeichert.
+  - Tests (neu, 3): „1425-1“ (Entwurf-Angebot, Antwort zurückgehalten), „1425-2“ (zweimal „Stand prüfen“, überlappender Neuversand; zwei Fälle), „1425-3“ (jeder Zustand × jeder bedienbare Knopf, doppelt ausgelöst: höchstens ein Aufruf, „Gespeichert“ nur bei gleichem Serverwert, sonst Markierung als ungespeichert; 34 Paare). Alle drei schlagen auf 5a5a3e3b fehl (geprüft) und bestehen auf dem Endstand.
 - Läufe auf dem Endstand: lernen 470 Tests, 466 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21 (`RELEASE_CACHE_VORHER=v201`, Stand nach Merge von 0997d).
 
 | Datei | md5 |

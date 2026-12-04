@@ -6822,7 +6822,7 @@ async function viewInfo(arg) {
     return false; };
   const inhalt = el('nav', { class: 'card lern-info-inhalt', id: 'info-inhalt', 'aria-label': 'Inhalt' }, el('h3', {}, 'Inhalt'),
     el('ol', {}, ...LERN_INFO_ABSCHNITTE.map(([name, titel]) => el('li', {}, el('a', { href: `#/info/${name}`, onclick: (ev) => { ev.preventDefault(); zeige(name); } }, titel),
-      name === 'stufen' ? el('span', { class: 'small muted' }, ' (hierher führt das ⓘ bei „Stufe“ im Lehrplan)') : null))));
+      name === 'stufen' ? el('span', { class: 'small muted' }, ' (ⓘ im Lehrplan)') : null))));
   const liste = LERN_INFO_ABSCHNITTE.map(([name, titel, offen, bloecke]) => {
     const d = el('details', { class: 'card lern-info-frage', id: `info-${name}`, open: offen ? true : null },
       el('summary', {}, el('h3', {}, titel)), el('div', { class: 'lern-info-inhalt-text' },

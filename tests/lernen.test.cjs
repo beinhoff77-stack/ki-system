@@ -952,7 +952,10 @@ test('Info-Seite neu: zehn Abschnitte, Inhalt mit zehn Sprüngen, jedes Sprungzi
   // Tipp auf einen Sprung im Inhalt
   await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
   await page.locator('#info-inhalt a', { hasText: 'Stufen' }).click(); assert.equal(await page.locator('#info-stufen').evaluate((d) => d.open), true);
-  assert.equal(await page.locator('#info-inhalt').getByText('hierher führt das ⓘ bei „Stufe“ im Lehrplan').count(), 1);
+  assert.equal(await page.locator('#info-inhalt').getByText('(ⓘ im Lehrplan)').count(), 1);
+  { const hh = await page.locator('#info-inhalt li', { hasText: 'Stufen' }).evaluate((x) => Math.round(x.getBoundingClientRect().height)); assert.ok(hh <= 46, `Inhalt „Stufen“ bricht am Handy nicht um (${hh} px)`); }
+  { const alles = (await page.locator('.lern-info-frage').allInnerTexts()).join(' '); assert.doesNotMatch(alles, /Einstellungsseite|Einstellungen\./, 'abgeschaltete Einstellungsseite wird nirgends beschrieben'); assert.doesNotMatch(alles, /unter „Verwalten“[^.]*Einstellungen/);
+    assert.match(alles, /bei jeder noch nicht besprochenen Etappe den Knopf „Aus der Besprechung nehmen“/, 'Wortlaut wie der Knopf der Besprechungsseite'); }
   // Verweis im Text (Besprechen → oben)
   await page.locator('#info-besprechen a', { hasText: 'oben' }).click(); assert.equal(await page.locator('#info-wackelt').evaluate((d) => d.open), true);
 });

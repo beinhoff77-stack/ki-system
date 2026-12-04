@@ -9241,27 +9241,40 @@ function lernZdEinsetzen(wurzel, d) {
   if (karte) {
     s.classList.add('lr-zd-auf-karte'); const details = !!s.querySelector('.zd-klein'); // 1347 (b): nur mit Detailzeile auf-/zuklappbar
     if (details) { s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); }
-    const umschalten = () => { if (!details) return; const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
+    const umschalten = () => { if (!details || s.classList.contains('lr-zd-ueber-karte')) return; const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
     s.addEventListener('click', (ev) => { ev.stopPropagation(); umschalten(); });
     s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
     for (const art of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel', 'dblclick', 'mousedown']) s.addEventListener(art, (ev) => ev.stopPropagation(), { passive: true });
     karte.append(s);
-    // Platz für den Stempel (0.99.7, Live-Fehler F: Regel-Universum unten links, Stempel darunter = hinter dem Ortsblatt): Kandidaten oben links –
-    // unter dem Regel-Universum, sonst ganz oben –, genommen wird der erste, der sich weder mit dem Regel-Universum noch mit dem Ortsblatt (.rk-blatt,
-    // liegt über dem Stempel) schneidet und im Kartenrahmen bleibt; sonst unmittelbar über dem Blatt. Neu gerechnet bei Größenänderung von Karte/Blatt,
-    // beim Zeigen/Verbergen des Blatts, beim Verschieben des Regel-Universums und beim Auf-/Zuklappen der Detailzeile.
-    const lage = () => { if (!s.isConnected) return; const u = karte.querySelector('.rk-universum'); const kr = karte.getBoundingClientRect(); if (!kr.height) return;
+    // Platz für den Stempel (0.99.7, Live-Fehler F; Nachbesserung nach Gegenprüfung 1417): Kandidaten oben links – unter dem Regel-Universum, sonst ganz oben –,
+    // genommen wird der erste, der sich weder mit dem Regel-Universum noch mit dem Ortsblatt (.rk-blatt, liegt über dem Stempel) schneidet und im Kartenrahmen
+    // bleibt. Findet sich keiner, wird NIE eine ungeprüfte Stelle genommen: Der Stempel wechselt dann als normales Element in den Seitenfluss direkt ÜBER dem
+    // Kartenrahmen (lr-zd-ueber-karte, Detailzeile immer sichtbar) und kehrt in die Karte zurück, sobald dort (mit den zugeklappten Maßen) wieder Platz ist.
+    // Der Wechsel ist entprellt (Entscheidung muss WECHSEL_MS lang gleich bleiben – kein Flackern, solange das Ortsblatt auf- oder zugeht); die eigenen
+    // Umbauten werden den Beobachtern nicht gemeldet (takeRecords), die Karte selbst ändert ihre Größe dabei nicht (Höhe hängt nur vom Fenster ab).
+    const WECHSEL_MS = 160; let imFluss = false, zuMass = null, plan = null, uhr = null; const anker = karte.closest('.rk-koerper') || karte;
+    const platz = (hoch, sl, sb) => { const u = karte.querySelector('.rk-universum'); const kr = karte.getBoundingClientRect(); if (!kr.height) return null;
       const hindern = [...karte.querySelectorAll('.rk-blatt, .rk-schwebe > *')].filter((e) => !e.hidden && e.getClientRects().length && e.getBoundingClientRect().width).map((e) => e.getBoundingClientRect());
       const br = hindern.length ? { top: Math.min(...hindern.map((r) => r.top)) } : null; // Ortskarte(n) unten und Blatt: liegen über dem Stempel
-      const ur = u && u.getClientRects().length ? u.getBoundingClientRect() : null; const gr = s.getBoundingClientRect(); const hoch = Math.ceil(Math.max(s.offsetHeight, gr.height));
-      const grenze = br ? br.top - kr.top - 6 : kr.height - 6; const sl = gr.left - kr.left, sr = sl + gr.width; // Kästchen ohne Drehung genügt als Näherung
+      const ur = u && u.getClientRects().length ? u.getBoundingClientRect() : null; const grenze = br ? br.top - kr.top - 6 : kr.height - 6; const sr = sl + sb; // Kästchen ohne Drehung genügt als Näherung
       const frei = (top) => top + hoch <= grenze && top >= 2 && !(ur && sr + 2 > ur.left - kr.left && sl - 2 < ur.right - kr.left && top + hoch + 2 > ur.top - kr.top && top - 2 < ur.bottom - kr.top);
       const kand = []; if (ur) kand.push(Math.round(ur.bottom - kr.top + 6)); kand.push(34, 10);
-      let top = kand.find(frei); if (top === undefined) top = Math.max(2, Math.round(grenze - hoch));
-      s.style.top = `${top}px`; };
+      const top = kand.find(frei); return top === undefined ? null : top; };
+    const still = (f) => { f(); if (mo) mo.takeRecords(); };
+    const wechsle = (fluss, top) => { if (!s.isConnected) return; still(() => {
+      if (fluss) { imFluss = true; s.classList.remove('lr-zd-auf-karte', 'offen'); s.classList.add('lr-zd-ueber-karte'); s.style.top = ''; s.removeAttribute('tabindex'); s.removeAttribute('aria-expanded'); s.setAttribute('role', 'img'); anker.before(s); }
+      else { imFluss = false; s.classList.remove('lr-zd-ueber-karte'); s.classList.add('lr-zd-auf-karte'); if (details) { s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); } karte.append(s); s.style.top = `${top}px`; } }); };
+    const lage = () => { if (!s.isConnected) { clearTimeout(uhr); return; } const kr = karte.getBoundingClientRect(); if (!kr.height) return; let ziel; // ziel: 'fluss' | Zahl (top in der Karte)
+      if (!imFluss) { const gr = s.getBoundingClientRect(); const hoch = Math.ceil(Math.max(s.offsetHeight, gr.height)), sl = gr.left - kr.left;
+        if (!s.classList.contains('offen')) zuMass = { hoch, sl, sb: gr.width };
+        const top = platz(hoch, sl, gr.width); if (top !== null) { clearTimeout(uhr); plan = null; s.style.top = `${top}px`; return; } ziel = 'fluss'; }
+      else { const top = zuMass ? platz(zuMass.hoch, zuMass.sl, zuMass.sb) : null; if (top === null) { clearTimeout(uhr); plan = null; return; } ziel = top; }
+      if (plan === ziel || (typeof ziel === 'number' && typeof plan === 'number')) return; plan = ziel; clearTimeout(uhr);
+      uhr = setTimeout(() => { const z = plan; plan = null; if (!s.isConnected) return; if (z === 'fluss') { if (!imFluss) wechsle(true); } else if (imFluss) { const t2 = zuMass ? platz(zuMass.hoch, zuMass.sl, zuMass.sb) : null; if (t2 !== null) wechsle(false, t2); } lage(); }, WECHSEL_MS); };
+    let mo = null;
     lage(); requestAnimationFrame(lage);
     if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { if (!s.isConnected) { ro.disconnect(); return; } lage(); }); ro.observe(karte); for (const e of karte.querySelectorAll('.rk-blatt, .rk-schwebe')) ro.observe(e); }
-    if (typeof MutationObserver === 'function') { const mo = new MutationObserver(() => { if (!s.isConnected) { mo.disconnect(); return; } lage(); });
+    if (typeof MutationObserver === 'function') { mo = new MutationObserver(() => { if (!s.isConnected) { mo.disconnect(); return; } lage(); });
       const u0 = karte.querySelector('.rk-universum'); if (u0) mo.observe(u0, { attributes: true, attributeFilter: ['style'] }); for (const e of karte.querySelectorAll('.rk-blatt, .rk-schwebe')) mo.observe(e, { attributes: true, attributeFilter: ['hidden'], childList: true }); mo.observe(s, { attributes: true, attributeFilter: ['class'] }); }
     return;
   }

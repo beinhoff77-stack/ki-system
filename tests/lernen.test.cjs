@@ -11463,3 +11463,70 @@ test('0.99.7 F: Zieldatum-Stempel steht ganz lesbar über der Ortskarte – 390 
     await messen(page, `Universum unten links, Advent ${advent}`);
     await page.close(); }
 });
+
+// ---------- 0.99.7 F, Nachbesserung nach Gegenprüfung 1417: kein Ausweichplatz ohne Kollisionsprüfung – bei Platzmangel steht der Stempel im Seitenfluss über der Karte ----------
+const stempelPruefen = async (page, name) => {
+  await page.waitForTimeout(700);
+  const z = page.locator('.lr-zd').first(); await z.waitFor();
+  await z.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
+  const r = await page.evaluate(() => { const z = document.querySelector('.lr-zd'); const k = document.querySelector('.rk-karte'); const R = (e) => e.getBoundingClientRect().toJSON();
+    const zr = R(z), kr = R(k); const imFluss = z.parentElement !== k;
+    const hind = [...k.querySelectorAll('.rk-blatt, .rk-schwebe > *, .rk-zoom button, .rk-universum')].filter((e) => !e.hidden && e.getClientRects().length && e.getBoundingClientRect().width).map(R);
+    const mx = zr.left + zr.width / 2, my = zr.top + zr.height / 2; const treffer = document.elementFromPoint(mx, my);
+    return { zr, kr, imFluss, hind, vh: innerHeight, vw: innerWidth, treffer: !!treffer && z.contains(treffer), quer: document.documentElement.scrollWidth > innerWidth + 1, offen: z.classList.contains('offen') }; });
+  const ueber = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+  for (const h of r.hind) assert.ok(!ueber(r.zr, h), `${name}: Stempel schneidet ${JSON.stringify([r.zr, h])}`);
+  if (r.imFluss) assert.ok(r.zr.bottom <= r.kr.top + 1 || r.zr.top >= r.kr.bottom - 1, `${name}: im Fluss, aber nicht außerhalb der Karte ${JSON.stringify([r.zr, r.kr])}`);
+  else assert.ok(r.zr.top >= r.kr.top - 1 && r.zr.bottom <= r.kr.bottom + 1 && r.zr.left >= r.kr.left - 1 && r.zr.right <= r.kr.right + 1, `${name}: in der Karte, aber nicht im Rahmen`);
+  assert.ok(r.zr.top >= 0 && r.zr.bottom <= r.vh && r.zr.left >= 0 && r.zr.right <= r.vw, `${name}: nach dem Scrollen im Fenster ${JSON.stringify([r.zr, r.vh])}`);
+  assert.equal(r.treffer, true, `${name}: antippbar, nichts liegt über der Mitte`); assert.equal(r.quer, false, `${name}: kein Querrollen`);
+  return r;
+};
+const blattHoch = () => { const s = document.createElement('style'); s.textContent = '.rk-blatt { top: 50px !important; bottom: 0 !important; max-height: none !important; height: auto !important; }'; document.addEventListener('DOMContentLoaded', () => document.head.append(s)); };
+const ecke = (name) => { const fest = (u) => { const sw = document.querySelector('.rk-schwebe'); const unten = `${Math.round((sw ? sw.getBoundingClientRect().height : 150) + 30)}px`;
+  const w = { tl: { left: '10px', right: 'auto', top: '50px', bottom: 'auto' }, tr: { left: 'auto', right: '60px', top: '50px', bottom: 'auto' }, bl: { left: '10px', right: 'auto', top: 'auto', bottom: unten }, br: { left: 'auto', right: '60px', top: 'auto', bottom: unten } }[name];
+  if (Object.keys(w).some((k) => u.style[k] !== w[k])) Object.assign(u.style, w); };
+  let beobachtet = null; new MutationObserver(() => { const u = document.querySelector('.rk-universum'); if (!u || !document.querySelector('.lr-zd')) return; fest(u); if (beobachtet !== u) { beobachtet = u; new MutationObserver(() => fest(u)).observe(u, { attributes: true, attributeFilter: ['style'] }); } }).observe(document, { childList: true, subtree: true }); };
+const stempelSeite = async (t, b, h, { hoch = false, ecken = null, nacht = false } = {}) => {
+  const { page } = await setup(t, { gestaltung: nacht ? 'nacht' : 'tag', anpassen: zdServer(ZD_ZIEL('im_plan')), advent: 'aus', touch: true }); await page.setViewportSize({ width: b, height: h });
+  if (hoch) await page.addInitScript(blattHoch); if (ecken) await page.addInitScript(ecke, ecken);
+  await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte .lr-zd').waitFor(); return page; };
+const blattOeffnen = async (page) => { await page.getByRole('button', { name: 'Italien, Hauptstadt Rom, gerade dran' }).dispatchEvent('click'); await page.locator('.rk-blatt').waitFor(); };
+test('0.99.7 F (1417): hohes geöffnetes Ortsblatt (Oberkante nur 50 px unter dem Kartenbeginn), Stempel zu und aufgeklappt – kein Schnitt, Stempel im Seitenfluss über der Karte, zurück in die Karte nach dem Schließen; Fotos', async (t) => {
+  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true });
+  const page = await stempelSeite(t, 390, 844, { hoch: true });
+  const vor = await stempelPruefen(page, 'ohne Blatt'); assert.equal(vor.imFluss, false, 'ohne Blatt in der Karte');
+  await blattOeffnen(page); const zu = await stempelPruefen(page, 'Blatt hoch, Stempel zu'); assert.equal(zu.imFluss, true, 'kein Platz in der Karte: Seitenfluss');
+  assert.equal(await page.evaluate(() => document.querySelector('.rk-karte').getBoundingClientRect().height), vor.kr.height, 'die Karte behält ihre Größe');
+  assert.ok(await page.evaluate(() => getComputedStyle(document.querySelector('.lr-zd .zd-klein') || document.body).display !== 'none'), 'Detailzeile im Fluss sichtbar');
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200); await page.screenshot({ path: `${FOTOS}/stempel-blatt-offen-390.png` });
+  // kein Flackern: nach dem Zustand bleibt die Stellung über die Zeit gleich
+  const ort = []; for (let i = 0; i < 6; i++) { ort.push(await page.evaluate(() => document.querySelector('.lr-zd').parentElement.className)); await page.waitForTimeout(120); } assert.equal(new Set(ort).size, 1, `stabil: ${ort}`);
+  await page.locator('.rk-blatt .rk-blatt-zu, .rk-blatt [aria-label*="chließen"]').first().click().catch(async () => { await page.keyboard.press('Escape'); });
+  await page.locator('.rk-blatt').waitFor({ state: 'detached' }).catch(() => null); const nach = await stempelPruefen(page, 'Blatt wieder zu'); assert.equal(nach.imFluss, false, 'zurück in die Karte');
+  await page.close();
+});
+test('0.99.7 F (1417): niedriges Querformat 844 × 390 mit geöffnetem Blatt und aufgeklapptem Stempel; Foto', async (t) => {
+  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true });
+  const page = await stempelSeite(t, 844, 390); await stempelPruefen(page, 'quer ohne Blatt');
+  await blattOeffnen(page); await stempelPruefen(page, 'quer Blatt, Stempel zu');
+  await page.locator('.lr-zd[aria-expanded]').first().click().catch(() => null); const r = await stempelPruefen(page, 'quer Blatt, Stempel aufgeklappt');
+  await page.screenshot({ path: `${FOTOS}/stempel-quer.png` }); assert.ok(r); await page.close();
+});
+for (const e of ['tl', 'tr', 'bl', 'br']) test(`0.99.7 F (1417): Regel-Universum in der Ecke ${e} – Stempel schneidet nichts (ohne Blatt, mit Blatt, aufgeklappt; 390 × 844 und 390 × 700)`, async (t) => {
+  for (const h of [844, 700]) { const page = await stempelSeite(t, 390, h, { ecken: e }); await stempelPruefen(page, `${e} h${h} ohne Blatt`);
+    await page.locator('.lr-zd[aria-expanded]').first().click().catch(() => null); await stempelPruefen(page, `${e} h${h} aufgeklappt`);
+    await blattOeffnen(page); await stempelPruefen(page, `${e} h${h} Blatt offen`); await page.close(); }
+});
+
+// Nacharbeit zu 1417 (direkter Positivtest, vorher verloren): sicherer Anker (Cockpit liefert heute = jüngster Tag aus tage) und letzter Lerntag mehr als 2 Tage zurück →
+// „zuletzt am …“, gedämpft (Klasse alt); bei letztem Lerntag heute/gestern: „zuletzt heute/gestern“ ohne Dämpfung
+test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt am <Datum>“ gedämpft, ohne „Stand vom“ und „letzter Lerntag“; heute/gestern → „zuletzt heute/gestern“ nicht gedämpft', async (t) => {
+  { const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, lerntage: [4, 9], tage: ksTage({ aendern: (x, n) => (n < 4 ? { ...x, lerntag: false, bordkarten: 0, richtig: 0 } : x) }) });
+    const z = page.locator('.ks-ziel'); await z.waitFor(); const txt = await ksText(z);
+    assert.match(txt, new RegExp(`zuletzt am ${ksRe(ksTagDe(4))}$`)); assert.doesNotMatch(txt, /Stand vom|letzter Lerntag|zuletzt heute|zuletzt gestern/);
+    assert.equal(await z.locator('.u.z').getAttribute('class'), 'u z alt', 'gedämpft'); await page.close(); }
+  for (const [n, wort] of [[0, 'heute'], [1, 'gestern']]) {
+    const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, lerntage: [n, 9], tage: ksTage({ aendern: (x, i) => (i < n ? { ...x, lerntag: false, bordkarten: 0, richtig: 0 } : x) }) });
+    const z = page.locator('.ks-ziel'); await z.waitFor(); assert.match(await ksText(z), new RegExp(`zuletzt ${wort}$`)); assert.equal(await z.locator('.u.z').getAttribute('class'), 'u z'); await page.close(); }
+});

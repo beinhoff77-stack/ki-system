@@ -11278,13 +11278,13 @@ test('1410-1: „Fertig → nach Tag“ – je Tag Landung sicher / beide Zähle
   { // ohne Lücke: sichere Zahl (Landungen an Tag 0, 1, 3 aus den Einzelheiten), Vorwoche ohne Landung → kein „Ältere anzeigen“
     const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, tage: ksTage() });
     const f = page.locator('.kab.fertig'); await f.getByRole('button', { name: 'nach Tag' }).click();
-    assert.match(await ksText(f.locator('.kah')), /· 3 Lerntage mit Landung$/);
+    assert.match(await ksText(f.locator('.kah')), / 3 Lerntage mit Landung ▸$/);
     assert.match(await ksText(f.locator('[data-fk="m-fertig"]')), /(^|▸ )2 weitere Tage$/);
     await f.locator('.kah').click(); assert.equal(await f.locator('[data-fk="alt"]').count(), 0, 'Vorwoche sicher ohne Landung'); await ksZurueck(page); await page.close(); }
   { // Lücke an Tag 2 (fehlt), Tag 4 mit unlesbarem Zähler, Tag 9 (Vorwoche) fehlt
     const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, tage: ksTage({ ohne: [2, 9], aendern: (x, n) => (n === 4 ? { ...x, etappen_gelandet: null } : x) }) });
     const f = page.locator('.kab.fertig'); await f.getByRole('button', { name: 'nach Tag' }).click();
-    assert.match(await ksText(f.locator('.kah')), /· mindestens 3 Lerntage mit Landung$/, 'Kopf: nie eine sichere Zahl bei Lücke');
+    assert.match(await ksText(f.locator('.kah')), / mindestens 3 Lerntage mit Landung ▸$/, 'Kopf: nie eine sichere Zahl bei Lücke');
     assert.match(await ksText(f.locator('[data-fk="m-fertig"]')), /(^|▸ )mindestens 2 weitere Tage$/);
     await f.locator('.kah').click();
     const alt = f.locator('[data-fk="alt"]'); assert.match(await ksText(alt), /Ältere anzeigen · Lerntage unbekannt$/, 'Vorwoche mit unbekanntem Tag erreichbar');
@@ -11294,8 +11294,8 @@ test('1410-1: „Fertig → nach Tag“ – je Tag Landung sicher / beide Zähle
     const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, etappenTage: [], tage: ksTage({ aendern: (x, n) => (n >= 1 && n <= 6 ? { ...x, fluege_bestanden: 'x' } : x) }) });
     const f = page.locator('.kab.fertig'); await f.getByRole('button', { name: 'nach Tag' }).click();
     const kopfText = await ksText(f.locator('.kah'));
-    if (!/Noch kein Flug fertig/.test(await ksText(f))) { assert.match(kopfText, /· Lerntage unbekannt mit Landung$/); assert.match(await ksText(f.locator('[data-fk="m-fertig"]')), /(^|▸ )weitere Tage unbekannt$/); }
-    else assert.match(kopfText, /· Lerntage unbekannt mit Landung$/);
+    if (!/Noch kein Flug fertig/.test(await ksText(f))) { assert.match(kopfText, / Lerntage unbekannt mit Landung ▸$/); assert.match(await ksText(f.locator('[data-fk="m-fertig"]')), /(^|▸ )weitere Tage unbekannt$/); }
+    else assert.match(kopfText, / Lerntage unbekannt mit Landung ▸$/);
     await ksZurueck(page); await page.close(); }
 });
 test('1410-2: Feld tage fehlt → alte Quelle; geliefert als null oder Objekt → wie leere Liste (alles unbekannt, kein Rückfall)', async (t) => {
@@ -11308,13 +11308,13 @@ test('1410-2: Feld tage fehlt → alte Quelle; geliefert als null oder Objekt �
 });
 test('1410-3: Anker = „heute“ aus schule_cockpit_lesen – passt es zum jüngsten Tag aus tage, „zuletzt heute“ und „heute/gestern“; fehlt es oder weicht ab: „Stand vom …“ ohne heute/gestern/zuletzt (Geräteuhr kein Ersatz)', async (t) => {
   { const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, tage: ksTage() });
-    assert.match(await ksText(page.locator('.ks-ziel')), /zuletzt heute$/); assert.match(await ksText(page.locator('.kdh')), /^Letzte 7 Tage/i);
+    assert.match(await ksText(page.locator('.ks-ziel')), /zuletzt heute$/); assert.match(await ksText(page.locator('.kdh')), /^↗ Entwicklung letzte 7 Tage/i);
     const f = await ksNachTag(page); assert.match(await ksText(f.locator('.kd').first()), /heute/); await ksZurueck(page); await page.close(); }
   for (const [was, opt, stand] of [['Feld heute fehlt', { ckHeute: null }, 0], ['heute weicht ab (Server schon am nächsten Tag)', { ckHeute: ksVor(-1) }, 0], ['Cockpit nicht abrufbar', { kaputt: (a) => a === 'schule_cockpit_lesen' }, 0], ['heute mit Uhrzeit', { ckHeute: ksVor(0) + 'T00:00:00Z' }, 0]]) {
     const { page } = await ksOeffnen(t, 820, 1180, { ckOpt: {}, tage: ksTage(), ...opt });
     const z = await ksText(page.locator('.ks-ziel'));
     assert.match(z, new RegExp(`letzter Lerntag ${ksRe(ksTagDe(0))} · Stand vom ${ksRe(ksTagDe(stand))}$`), was);
-    assert.doesNotMatch(z, /zuletzt|heute|gestern/, was); assert.doesNotMatch(await ksText(page.locator('.kdh')), /Letzte 7 Tage/i, was);
+    assert.doesNotMatch(z, /zuletzt|heute|gestern/, was); assert.doesNotMatch(await ksText(page.locator('.kdh')), /letzte 7 Tage/i, was);
     const f = await ksNachTag(page); assert.doesNotMatch(await ksText(f), /heute|gestern/, was);
     if (was === 'Feld heute fehlt') await page.screenshot({ path: `${KS_FOTOS}/11-1410-stand-vom-820.png`, fullPage: true });
     await ksZurueck(page); await page.close(); }

@@ -27,6 +27,7 @@ function inhaltStabil(datei) {
   return fs.readFileSync(datei, 'utf8');
 }
 const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
+let einstSchalterAn = true;
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
@@ -37,6 +38,8 @@ before(async () => {
     if (!file.startsWith(basis + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
+    // 0.99.8: Die Einstellungsseite ist im Code abgeschaltet (LERN_EINSTELLUNGEN_AN = false); ihre Tests laufen mit eingeschaltetem Schalter – nur der Testserver setzt ihn beim Ausliefern von lernen.js (einstSchalterAn = false für den Aus-Test)
+    if (name === '/lernen.js' && einstSchalterAn) { res.end(fs.readFileSync(file, 'utf8').replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;')); return; }
     res.end(fs.readFileSync(file));
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -12045,4 +12048,20 @@ test('0.99.8 Einstellungen (1431-a): Filter „Nicht gespeichert“ – nach Rü
   await w.fill('5'); await page.locator('[data-ei="f:o"]').click(); assert.equal(await r.count(), 1, 'Regel sichtbar'); await w.click(); await w.fill('2');
   await page.waitForTimeout(600); assert.equal(await r.count(), 1, 'während das Feld den Fokus hat: bleibt (Tastatureingabe nicht unterbrochen)'); assert.equal(await w.evaluate((e) => document.activeElement === e), true);
   await page.locator('.ei-kopf-seite h2').click(); await page.waitForFunction(() => !document.querySelector('#ei-r-cockpit_fehler'), null, { timeout: 3000 }); assert.match(await page.locator('[data-ei="f:o"]').innerText(), /0/);
+});
+
+// ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
+test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
+  einstSchalterAn = false;
+  try {
+    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_EINSTELLUNGEN_AN = false;/, 'ausgeliefert: Standard aus');
+    const srv = eiServer(); const calls = []; const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 });
+    page.on('request', (r) => { try { const d = JSON.parse(r.postData() || '{}'); if (d.aktion) calls.push(d.aktion); } catch { /* kein JSON */ } });
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.waitForTimeout(800);
+    assert.equal(await page.getByRole('link', { name: /Einstellungen/ }).count(), 0, 'kein Einstieg'); assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0);
+    await page.goto(origin + '/#/lerneinst'); await page.waitForTimeout(800);
+    assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'wie eine unbekannte Route: Startseite'); assert.equal(await page.locator('.ei').count(), 0);
+    assert.deepEqual(calls.filter((a) => /schule_einstellungen/.test(a)), [], 'kein Einstellungs-Request'); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length + eiCalls(srv).length, 0);
+    assert.equal(await page.evaluate(() => lernEiWache), null, 'kein Wächter aktiv');
+  } finally { einstSchalterAn = true; }
 });

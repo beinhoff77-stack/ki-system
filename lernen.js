@@ -1471,7 +1471,7 @@ async function viewLernen() {
     ['#/lernauftraege', 'Meine Aufträge', [offen ? `${offen} offen` : 'keiner offen', neueAntworten.length ? `${neueAntworten.length} ${neueAntworten.length === 1 ? 'neue Antwort' : 'neue Antworten'}` : ''].filter(Boolean).join(', ')],
     ['#/info', 'So funktioniert’s', 'Erste Schritte, Begriffe']]);
   const verwalten = [...testkinder.map((k) => [`#/reise/${k.id}`, k.name, 'zum Ausprobieren']),
-    ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'], // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
+    LERN_EINSTELLUNGEN_AN ? ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'] : null, // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
     eltern ? ['#/zugaenge', 'Zugänge', 'Codes der Kinder'] : null,
     eltern && lernAdventFenster() ? ['#/adventeltern', 'Adventskalender', 'Türchen, Gutscheine, Krampus'] : null, // Advent: nur im Fenster verlinkt (Seite selbst geht immer)
     istEltern ? [LERN_PROJEKTPLAN_URL, 'Projektplan', 'Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)', true] : null, // 0.99.2: nur Eltern-Zugang (nicht Lehrer, nie Kind)
@@ -9513,6 +9513,10 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
 const LERN_EI_LESEN = 'schule_einstellungen_lesen', LERN_EI_SETZEN = 'schule_einstellungen_setzen';
 const LERN_EI_BESETZT_MAX = 3; // Versuche mit derselben anfrage_id, danach „Gleich noch einmal“ von Hand
 const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Number(globalThis.lernEinstBesetztMs) : 1500);
+// 0.99.8 (Entscheidung des Nutzers, abgetrennt): Die Einstellungsseite ist im Code, aber ABGESCHALTET (kommt später als eigene Fassung). EIN Schalter: bei false gibt es keinen Einstieg unter „Verwalten“,
+// #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
+// Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
+const LERN_EINSTELLUNGEN_AN = false;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
@@ -9540,6 +9544,7 @@ function lernEiDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null
   });
 }
 async function viewLernEinst() {
+  if (!LERN_EINSTELLUNGEN_AN) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
   setChrome('Einstellungen', { back: true, showTabs: false });
   const live = viewGuard(); loading(); lernEiWache = null;
   const gen0 = lernEiSitzung().gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort

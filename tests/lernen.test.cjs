@@ -944,7 +944,7 @@ test('Reisewörter auf allen Eltern-/Lehrerseiten', async (t) => {
     if (b.aktion === 'schule_zugaenge') return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, zugaenge: [{ id: 1, name: 'Herr Lehrer', rolle: 'lehrer', aktiv: true, zuletzt: null }] } }) });
     return route.fallback();
   });
-  for (const [pfad, warte] of [['lernen', 'Zu tun'], ['kind/1-ueberblick', 'Letzte 7 Tage'], ['plan/1', 'Lehrplan'], ['lehrplan', 'Mathe Klasse 5–10'], ['inhalte/1', 'zum Üben'], ['wackelt/1', 'Was wackelt?'], ['lernstand/1', 'Fahrplan'], ['schulstand', 'Alle Kinder im Vergleich'], ['lernauftraege', 'Neuer Auftrag (allgemein)'], ['zugaenge', 'Neuen Zugang anlegen'], ['info', 'Erste Schritte']]) {
+  for (const [pfad, warte] of [['lernen', 'Zu tun'], ['kind/1-ueberblick', '7 Tage'], ['plan/1', 'Lehrplan'], ['lehrplan', 'Mathe Klasse 5–10'], ['inhalte/1', 'zum Üben'], ['wackelt/1', 'Was wackelt?'], ['lernstand/1', 'Fahrplan'], ['schulstand', 'Alle Kinder im Vergleich'], ['lernauftraege', 'Neuer Auftrag (allgemein)'], ['zugaenge', 'Neuen Zugang anlegen'], ['info', 'Erste Schritte']]) {
     await page.goto(origin + '/#/' + pfad);
     await page.getByText(warte, { exact: false }).first().waitFor();
     await page.evaluate(() => document.querySelectorAll('#main details').forEach((d) => { d.open = true; }));
@@ -1918,7 +1918,7 @@ test('LA-2/LS: Startseite „Was ist los?“ – Zu tun rot → gelb → blau mi
   await page.setViewportSize({ width: 820, height: 1180 });
   await b.getByRole('link', { name: 'Kind B', exact: true }).click();
   await page.waitForURL(/#\/kind\/2-ueberblick$/);
-  await page.locator('.kdev .z.alt').waitFor(); // 0.99.6: „zuletzt …“ gedämpft, wenn länger kein Lerntag (vorher Färbung „Diese Woche“)
+  await page.locator('.kdev .z').waitFor(); assert.match(await page.locator('.kdev .z').innerText(), /^(letzter Lerntag|kein Lerntag in 4 Wochen)/); assert.equal(await page.locator('.kdev .z.alt').count(), 0); // 0.99.7 (1410-3): dieser Server liefert kein „heute“ → „letzter Lerntag …“ ohne relative Wörter und ohne Dämpfung (die Dämpfung „zuletzt …“ mit sicherem Anker: Tests 1410-3)
   await page.screenshot({ path: path.join(root, 'test-results/la1-ueberblick-820.png'), fullPage: true });
   await page.setViewportSize({ width: 400, height: 860 }); await page.screenshot({ path: path.join(root, 'test-results/la1-ueberblick-400.png'), fullPage: true });
 });
@@ -11418,4 +11418,48 @@ test('0.99.4: Bordkarten-Nummer zählt je Etappe weiter (bearbeitungen + 1) – 
     await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Prüfen' }).click(); await page.getByText('Das war: Große Zahlen lesen – New York').waitFor();
     await page.getByRole('button', { name: /Neue Bordkarte/ }).click(); await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); await page.close(); }
   { const { page } = await setup(t, { anpassen: ftServer({ ids: [701, 702], felder: { bearbeitungen: 3 } }) }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/AUFGABE 4/).waitFor(); await page.close(); }
+});
+
+// ---------- 0.99.7 F (Live-Fehler, Kind-Seite): Zieldatum-Stempel lag mit unten angedocktem Regel-Universum hinter der Ortskarte ----------
+test('0.99.7 F: Zieldatum-Stempel steht ganz lesbar über der Ortskarte – 390 px, Welt/Kontinent/Land, mit/ohne Advent-Zeile, mit/ohne Zusatz-Kasten; Rechtecke schneiden Ortskarte, Regel-Universum und Kartenknöpfe nicht', async (t) => {
+  const FOTOS = '/home/claude/arbeit/0997-fotos'; require('node:fs').mkdirSync(FOTOS, { recursive: true }); const foto = process.env.STEMPEL_FOTO || '';
+  const ueber = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+  const messen = async (page, name) => {
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const z = document.querySelector('.rk-karte > .lr-zd'); if (!z) return null; const zr = z.getBoundingClientRect(); const R = (e) => e.getBoundingClientRect().toJSON();
+      const card = [...document.querySelectorAll('.rk-karte .rk-blatt, .rk-karte .rk-schwebe > *')].filter((e) => !e.hidden && e.getBoundingClientRect().width).map(R);
+      const knoepfe = [...document.querySelectorAll('.rk-karte .rk-zoom button, .rk-karte .rk-universum')].filter((e) => e.getBoundingClientRect().width).map(R);
+      return { k: k.toJSON(), z: zr.toJSON(), card, knoepfe, vh: innerHeight }; });
+    assert.ok(r, `${name}: Stempel da`);
+    const sicht = r.z.top >= r.k.top - 1 && r.z.bottom <= r.k.bottom + 1 && r.z.left >= r.k.left - 1 && r.z.right <= r.k.right + 1 && r.z.top >= 0 && r.z.bottom <= r.vh;
+    for (const c of r.card) assert.ok(!ueber(r.z, c), `${name}: Stempel schneidet Ortskarte ${JSON.stringify([r.z, c])}`);
+    for (const c of r.knoepfe) assert.ok(!ueber(r.z, c), `${name}: Stempel verdeckt Knopf ${JSON.stringify([r.z, c])}`);
+    assert.ok(sicht, `${name}: Stempel im sichtbaren Bereich ${JSON.stringify([r.z, r.k, r.vh])}`);
+    // Inhalt lesbar: das Datum liegt im Stempel und nichts darüber (Treffertest in der Stempelmitte)
+    assert.equal(await page.evaluate(() => { const z = document.querySelector('.rk-karte > .lr-zd'); const r = z.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && z.contains(e); }), true, `${name}: nichts liegt über dem Stempel`);
+  };
+  const ZIEL = ZD_ZIEL('im_plan');
+  for (const advent of ['aus', 'an']) for (const h of [844, 700]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZIEL), advent, touch: true }); await page.setViewportSize({ width: 390, height: h });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); await page.locator('.rk-karte > .lr-zd').waitFor();
+    const nm = `advent ${advent} h${h}`;
+    await messen(page, `${nm} Kontinent`); if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-kontinent-390.png` });
+    await page.locator('.rk-karte > .lr-zd').click(); await messen(page, `${nm} Kontinent aufgeklappt`); await page.locator('.rk-karte > .lr-zd').click();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click().catch(async () => { await page.locator('.rk-pfad-kurz').click(); }); await page.locator('.rk-kname').first().waitFor(); await messen(page, `${nm} Welt`);
+    if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-welt-390.png` });
+    await page.goto(origin + '/#/info'); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte > .lr-zd').waitFor();
+    await page.getByRole('button', { name: 'Italien, Hauptstadt Rom, gerade dran' }).dispatchEvent('click'); await page.locator('.rk-blatt').waitFor(); await messen(page, `${nm} Blatt`);
+    await page.locator('.rk-blatt').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click(); await page.locator('.rk-stadt').first().waitFor(); await messen(page, `${nm} Land`);
+    if (foto && advent === 'an' && h === 844) await page.screenshot({ path: `${FOTOS}/${foto}-land-390.png` });
+    await page.close();
+  }
+  // Asien (Regel-Universum unten links, Stempel darf nicht darunter landen): sobald der Stempel eingesetzt ist, rückt das Universum in die untere linke Ecke
+  // (wie die Ecken-Wahl der Karte es dort trifft); der Stempel muss mitwandern und darf weder unter dem Universum noch hinter der Ortskarte stehen.
+  for (const advent of (process.env.STEMPEL_NUR_AN ? ['an'] : ['an', 'aus'])) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZIEL), advent, touch: true }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => { const fest = (u) => { const sw = document.querySelector('.rk-schwebe'); const b = `${Math.round((sw ? sw.getBoundingClientRect().height : 150) + 30)}px`; if (u.style.bottom !== b || u.style.left !== '10px' || u.style.top !== 'auto') Object.assign(u.style, { left: '10px', right: 'auto', top: 'auto', bottom: b }); };
+      let beobachtet = null; new MutationObserver(() => { const u = document.querySelector('.rk-universum'); if (!u || !document.querySelector('.rk-karte > .lr-zd')) return; fest(u); if (beobachtet !== u) { beobachtet = u; new MutationObserver(() => fest(u)).observe(u, { attributes: true, attributeFilter: ['style'] }); } }).observe(document, { childList: true, subtree: true }); });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte > .lr-zd').waitFor();
+    await page.waitForTimeout(500); if (foto && advent === 'an') await page.screenshot({ path: `${FOTOS}/${foto}-390.png` });
+    await messen(page, `Universum unten links, Advent ${advent}`);
+    await page.close(); }
 });

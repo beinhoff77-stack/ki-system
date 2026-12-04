@@ -187,12 +187,18 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 ### Gewollte Änderung für die Kinder
 - STUFE3 bei Schalter 0 (Gegenprüfung 1411-C1): Ist die Zielserie erreicht und die schwere Übung der Etappe schon gelöst, zieht 0.99.6 sie erneut als „schwere“ vor (Schwer-Vorrang wahr), 0.99.7 nicht (Schwer-Vorrang falsch) – die Zeile „noch eine schwere Bordkarte richtig“ erscheint nur noch, wenn wirklich eine solche Aufgabe kommen kann, sonst der allgemeine Hinweis. Vom Nutzer am 4.12. freigegeben. An den Landungsregeln ändert sich nichts. Test „1411-C“ (alt/neu).
 
+### Gewollte Änderung für die Kinder (F, Fehlerbehebung): Zieldatum-Stempel auf der Karte
+- Live-Fehler (vom Nutzer am iPhone gemeldet, 0.99.5, Kind 2, Ansicht „Asien“): Der Zieldatum-Stempel (kleine Einblendung oben links im Kartenrahmen) lag fast ganz HINTER der Ortskarte (`.rk-schwebe`, z-index 6 und 8 für das Ortsblatt, Stempel 5); sichtbar war nur seine Oberkante.
+- Ursache: Der Stempel wird mit seiner Oberkante unter das Regel-Universum gesetzt (`lage()` in `lernZdEinsetzen`). Das Regel-Universum wählt je Ansicht die Ecke mit der kleinsten Überdeckung – in „Asien“ unten links, direkt über der Ortskarte. „Unter dem Regel-Universum“ war damit der Bereich hinter der Ortskarte; zusätzlich wurde die Lage nur einmal (und einen Bild später) gerechnet, nicht neu, wenn das Universum später wanderte oder die Ortskarte (Advent-Zeile, Zusatz-Kasten) höher wurde.
+- Behebung (nur `lernen.js`, keine Stiländerung): Kandidaten oben links (unter dem Regel-Universum, sonst 34 px, sonst 10 px); genommen wird der erste, der im Kartenrahmen bleibt und weder Regel-Universum noch Ortskarte/Ortsblatt schneidet, sonst unmittelbar über der Ortskarte. Neu gerechnet bei Größenänderung von Karte, Ortskarte und Blatt, beim Wechsel der Ortskarten-Inhalte, beim Verschieben des Universums und beim Auf-/Zuklappen. Die Kartenknöpfe (+ − ⤢ Pin i) bleiben rechts frei.
+- Test „0.99.7 F“: misst bei 390 px (Höhe 844 und 700), mit und ohne Advent-Zeile, Kontinent/Welt/Land/Ortsblatt, Stempel auf- und zugeklappt, und mit unten links gezwungenem Regel-Universum: Stempelrechteck schneidet weder Ortskarte noch Universum noch Knöpfe, liegt im sichtbaren Bereich, nichts liegt über der Stempelmitte. Vor der Behebung schlägt er fehl (Stempel y 679 bzw. 808, hinter der Ortskarte). Fotos `stempel-vorher-390.png` / `stempel-nachher-390.png`. Zusätzlich angepasst: die älteren Tests „Reisewörter auf allen Eltern-/Lehrerseiten“ und „LA-2/LS: Startseite“ (erwarteten „Letzte 7 Tage“ bzw. „zuletzt …“ ohne Serverdatum; seit 1410-3 gilt dort „7 Tage“ bzw. „letzter Lerntag …“). Nicht nachgebildet: Zusatz-Kasten in den Testdaten (die Ortskarte wird insgesamt als Hindernis gemessen, egal wie hoch).
+
 - Versionen 0.99.7 überall, Cache v201.
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 507329d7e7e03ccf6de54f1b846ddf06 |
-| style.css | efb37499025eb7ee4d750ab97fc24139 |
+| lernen.js | d3f396283d25587634d9fdcb9fa915d3 |
+| style.css | 55a3ed2d47ee1b54ecfa70328515dfae |
 | sw.js | 78a05d4c228bc28e275c2996fb458fa7 |
 | index.html | 545b3ce6b47d433c19a507e6fb2667f0 |
 | lernen/index.html | 60cb6a3d46d91d90461a2edc68593515 |

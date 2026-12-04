@@ -1845,9 +1845,9 @@ const lernKsLang = (tag) => { const d = new Date(tag + 'T12:00:00'); return Numb
 const lernKsTagVor = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return lernIso(d); };
 // 0.99.8 (Wunsch des Nutzers vom 4.12.): EINE Kopfzeile für alle Abschnittskarten der Lehrer-Ansichten (Überblick, Was wackelt, Besprechung): Symbolkasten, Überschrift (echte h3), Zahl rechts.
 // tog = { fk, offen, onclick } macht die ganze Zeile zum Umschalter (Überschrift bleibt Überschrift: h3 > button); extra = weitere Knöpfe in der Zeile (Details, nach Flug/nach Tag).
-function lernEbKopf({ ico, titel, zahl = null, tog = null, extra = [], hell = false, cls = '' }) {
-  const inhalt = [el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, ico), el('span', { class: 'eb-titel' }, titel), zahl ? el('span', { class: 'eb-zahl' }, zahl) : null];
-  return el('div', { class: 'eb-kopf ' + cls }, el('h3', { class: 'eb-h' }, tog ? el('button', { type: 'button', class: 'kah', 'data-fk': tog.fk, 'aria-expanded': String(!!tog.offen), onclick: tog.onclick }, ...inhalt, el('i', { 'aria-hidden': 'true' }, '▸')) : el('span', { class: 'kah-s' }, ...inhalt)), ...extra);
+function lernEbKopf({ ico, titel, zahl = null, tog = null, extra = [], cls = '', titelCls = '', zahlCls = '' }) {
+  const inhalt = [el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, ico), el('span', { class: 'eb-titel ' + titelCls }, titel), zahl ? el('span', { class: 'eb-zahl ' + zahlCls }, zahl) : null];
+  return el('div', { class: 'eb-kopf ' + cls }, el('h3', { class: 'eb-h' }, tog ? el('button', { type: 'button', class: 'kah ' + (tog.cls || ''), 'data-fk': tog.fk, 'aria-expanded': String(!!tog.offen), onclick: tog.onclick }, ...inhalt, el('i', { 'aria-hidden': 'true' }, '▸')) : el('span', { class: 'kah-s' }, ...inhalt)), ...extra);
 }
 const nEt2 = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
 const nFl = (n) => `${n} ${n === 1 ? 'Flug' : 'Flüge'}`;
@@ -1921,12 +1921,12 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const nochmalKnopf = () => el('button', { type: 'button', class: 'secondary ks-nochmal', onclick: () => lernNochmal(k.id) }, 'Erneut versuchen');
   const unbekannt = (was) => el('p', { class: 'ks-unbekannt', role: 'status' }, el('span', {}, `${was}: Stand gerade nicht abrufbar`), nochmalKnopf());
   const kz = (fk, offen, titel, rechts, fn, cls = '') => el('button', { type: 'button', class: 'kz ' + cls, 'data-fk': fk, 'aria-expanded': offen === null ? null : String(offen), onclick: () => { fn(); neu(); } },
-    offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
+    offen === null ? null : el('i', { class: 'pf', 'aria-hidden': 'true' }, '▸'), el('span', { class: 'n' + (/\beb-flug\b/.test(cls) ? ' eb-fname' : '') }, ...[titel].flat()), rechts ? el('span', { class: 'r' }, ...[rechts].flat()) : null);
   const nm = (f) => [f.titel, f.land ? el('em', {}, '· ' + f.land) : null];
-  const etappenListe = (f, { datum = true, flugtest = false } = {}) => el('ul', { class: 'ke' },
-    ...f.es.map((x) => el('li', {}, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
+  const etappenListe = (f, { datum = true, flugtest = false } = {}) => el('ul', { class: 'ke eb-etappen' },
+    ...f.es.map((x) => el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
       datum ? el('span', { class: 'r' }, lernKsZk(x.art), x.am && x.art === 'g' ? lernKsKurz(x.am) : '') : null)),
-    flugtest ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, f.testNaeherung ? 'vermutlich offen' : 'offen'))) : null);
+    flugtest ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, f.testNaeherung ? 'vermutlich offen' : 'offen'))) : null);
   const KOPF_ICO = { naech: '○', fertig: '✓', dran: '▶' };
   const kopf = (sec, titel, zahl, extra = []) => lernEbKopf({ ico: KOPF_ICO[sec], titel, zahl, extra, tog: { fk: 'h:' + sec, offen: S.sec[sec], onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } } });
   const lehrplan = (thema) => { if (thema) lernPlanZiel = { kind: k.id, thema }; route('kind', `${k.id}-lehrplan`); };
@@ -1986,7 +1986,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   }
   // ---------- Gerade dran · Als nächstes · Fertig ----------
   function dranSek() {
-    if (!rkOk) return el('section', { class: 'kab dran eb-abschnitt eb-dran', 'aria-label': 'Gerade dran' }, lernEbKopf({ ico: KOPF_ICO.dran, titel: 'Gerade dran', hell: true }), unbekannt('Flüge'));
+    if (!rkOk) return el('section', { class: 'kab dran eb-abschnitt eb-dran', 'aria-label': 'Gerade dran' }, lernEbKopf({ ico: KOPF_ICO.dran, titel: 'Gerade dran' }), unbekannt('Flüge'));
     // Kopf „Gerade dran“ klappt alle Flüge des Abschnitts auf bzw. zu (Entwurf 4); die Flugzeilen stehen immer da
     const kopfD = lernEbKopf({ ico: KOPF_ICO.dran, titel: 'Gerade dran', zahl: nFl(dran.length), tog: { fk: 'h:dran', offen: S.sec.dran, onclick: () => { S.sec.dran = !S.sec.dran; dran.forEach((f) => (S.sec.dran ? S.auf.add('d' + f.id) : S.auf.delete('d' + f.id))); neu(); } } });
     const offen = true;
@@ -1994,7 +1994,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       !dran.length ? el('p', { class: 'kleer' }, 'Gerade ist kein Flug angefangen.') : null,
       offen ? el('ul', { class: 'ks-l' }, ...dran.map((f) => { const a = S.auf.has('d' + f.id);
         const rechts = f.testOffen ? [`${f.g}/${f.n}`, el('span', { class: 'kfo', title: f.testNaeherung ? 'Näherung: alle Etappen gelandet, der Flug ist noch dran (Server ohne Angabe „Test offen“)' : null }, f.testNaeherung ? 'alle gelandet · Test?' : 'Test offen')] : [`${f.g}/${f.n}`, el('span', { class: 'kb', role: 'img', 'aria-label': `${f.g} von ${f.n} Etappen gelandet` }, el('i', { style: `width:${lernPz(Math.min(f.g, f.n), f.n)}%` }))];
-        return el('li', {}, kz('d' + f.id, a, nm(f), rechts, () => { if (a) S.auf.delete('d' + f.id); else S.auf.add('d' + f.id); }), a ? etappenListe(f, { flugtest: f.testOffen }) : null,
+        return el('li', {}, kz('d' + f.id, a, nm(f), rechts, () => { if (a) S.auf.delete('d' + f.id); else S.auf.add('d' + f.id); }, 'eb-flug'), a ? etappenListe(f, { flugtest: f.testOffen }) : null,
           a ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', 'aria-label': `${f.titel} im Lehrplan öffnen`, onclick: () => lehrplan(f.id) }, 'Im Lehrplan öffnen')) : null); })) : null);
   }
   function naechSek() {
@@ -2002,7 +2002,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     return el('section', { class: 'kab naech eb-abschnitt', 'aria-label': 'Als nächstes' }, kopf('naech', 'Als nächstes', nFl(naech.length)),
       !naech.length ? el('p', { class: 'kleer' }, 'Nichts weiter im Fahrplan.') : !a ? kz('naech-eins', null, naech.slice(0, 4).map((f) => f.titel).join(' · ') + (naech.length > 4 ? ' …' : ''), null, () => { S.sec.naech = true; }, 'eins')
         : el('ul', { class: 'ks-l' }, ...naech.map((f, i) => { const o = S.auf.has('n' + f.id);
-          return el('li', {}, kz('n' + f.id, o, [el('span', { class: 'lw-nr nr' }, String(i + 1)), ...nm(f)], nEt2(f.n), () => { if (o) S.auf.delete('n' + f.id); else S.auf.add('n' + f.id); }),
+          return el('li', {}, kz('n' + f.id, o, [el('span', { class: 'lw-nr nr' }, String(i + 1)), ...nm(f)], nEt2(f.n), () => { if (o) S.auf.delete('n' + f.id); else S.auf.add('n' + f.id); }, 'eb-flug'),
             o ? etappenListe(f, { datum: false }) : null); })),
       a || !naech.length ? el('div', { class: 'kfuss' }, el('span'), el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern')) : null);
   }
@@ -2028,9 +2028,9 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       if (!fl.length) { out.push(el('div', { class: 'kd' }, kz('t' + tag, null, [el('b', {}, lernKsLang(tag)), ankerSicher && n === 0 ? el('em', {}, 'heute') : ankerSicher && n === 1 ? el('em', {}, 'gestern') : null], rechts, () => {}))); continue; }
       out.push(el('div', { class: 'kd' }, kz('t' + tag, a, [el('b', {}, lernKsLang(tag)), ankerSicher && n === 0 ? el('em', {}, 'heute') : ankerSicher && n === 1 ? el('em', {}, 'gestern') : null], rechts, () => { if (a) S.tag.delete(tag); else S.tag.add(tag); }),
         a ? fl.map((x) => { const key = tag + ':' + x.f.id, o = S.tagFl.has(key);
-          return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }),
-            o ? el('ul', { class: 'ke' }, ...x.e.map((e) => el('li', {}, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
-              x.t ? el('li', {}, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern())) : null) : null); }) : null));
+          return el('div', { class: 'ks-tagfl' }, kz('tf' + key, o, nm(x.f), [x.t ? lernKsStern() : null, x.e.length ? nEt2(x.e.length) : ''], () => { if (o) S.tagFl.delete(key); else S.tagFl.add(key); }, 'eb-flug'),
+            o ? el('ul', { class: 'ke eb-etappen' }, ...x.e.map((e) => el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, e.titel, e.stadt ? el('em', {}, '· ' + e.stadt) : null), el('span', { class: 'r' }, lernKsZk('g')))),
+              x.t ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern())) : null) : null); }) : null));
     }
     leerAus(); return out;
   }
@@ -2046,7 +2046,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     const lt2 = (n) => (n === 1 ? 'Lerntag' : 'Lerntage');
     const tmText = (m) => (!m.unb ? `${m.n} ${lt2(m.n)}` : m.n ? `mindestens ${m.n} ${lt2(m.n)}` : 'Lerntage unbekannt'); // bei Lücke nie eine sichere Zahl
     const tagUnbekannt = tagMode && !kartenOk; // ohne Lerntage/Landedaten: nie „kein Lerntag“ oder „keine Landung“
-    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }),
+    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }, 'eb-flug'),
       o ? etappenListe(f, { flugtest: !!f.stempel }) : null); };
     const zahl = tagUnbekannt ? 'Tage unbekannt' : tagMode ? `${tmText(tageMit(0, LERN_KS_SICHT))} mit Landung` : `${sicht.length} in 7 Tagen`; // „1 in 7 Tagen“ – gezählt werden Flüge, die Einheit steht im Abschnittsnamen
     let body;
@@ -8100,7 +8100,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const weg = x.aufgabe?.loesungsweg;
     // 0.99.4b (Urteil 1365): Aufgabenmaterial aus frage.grafik (Tabelle, Rechenkette, Zeichnung …) mit derselben Darstellung wie beim Üben
     const gr = a.frage.grafik ? lernFrageGrafik(a, { gewaehlt: x.antwort?.index }) : null;
-    return el('li', { class: 'wc-f' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
+    return el('li', { class: 'wc-f eb-aufgabe' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
       el('div', { class: 'wc-f-in' },
         el('div', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
           el('span', { class: 'wc-aufg' }, lernMathe(String(a.frage.text || 'Bordkarte').replace(/\s+/g, ' ').trim())), zeit),
@@ -8126,7 +8126,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'b:' + k, onclick: () => { S.sel.add(k); S.offen.delete(k); zeichne(); } }, 'Besprechen', el('small', {}, 'für die Besprechung wählen')) : null,
       art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten', el('small', {}, 'erst bei neuem Fehler wieder zeigen')) : null,
       art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten', el('small', {}, 'gilt wieder die übliche Regel')) : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
-    return el('li', { class: 'wc-e', 'data-e': k },
+    return el('li', { class: 'wc-e eb-etappe', 'data-e': k },
       el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
         ck,
         el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
@@ -8139,7 +8139,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
         stufenKaesten(e.stufen)),
       auf ? el('div', { class: 'wc-panel' },
         el('div', { class: 'wc-ph' }, el('span', {}, e.kann ? lernMathe(e.kann) : ''), hatAmpel ? el('span', { class: 'wc-leg', 'aria-label': 'Zeit im Vergleich zu üblich' }, 'Zeit: ', el('b', { class: 'wc-leg-g' }, '● üblich'), ' · ', el('b', { class: 'wc-leg-y' }, '▲ länger'), ' · ', el('b', { class: 'wc-leg-r' }, '▲▲ viel länger')) : null),
-        fehler.length ? el('ul', { class: 'wc-fl' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.'),
+        fehler.length ? el('ul', { class: 'wc-fl eb-aufgaben' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.'),
         knoepfe.length ? el('div', { class: 'wc-akt' + (knoepfe.length === 1 ? ' eins' : '') }, ...knoepfe) : null) : null);
   };
   // Fußzeile oben je Flug: was vom Flug nicht oben steht (Fehler je Stufe), mit Sprung nach „Unter Beobachtung“; „n Etappen ohne Fehler“ als Text
@@ -8169,17 +8169,17 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const zahl = stand ? (art === 'ub' && obenIds.has(f.einheit_id) ? [stand, el('span', { class: 'wc-aga' }, ' · auch oben')] : stand)
       : el('span', { class: 'wc-aga' }, art === 'zb' ? `${es.length} von ${nEt(lernCkN(f.etappen_gesamt, null) || es.length)}` : `${nEt(es.length)}${obenIds.has(f.einheit_id) ? ' · auch oben' : ''}`);
     return el('div', { class: 'wc-ag' + (art === 'ub' && S.hl === f.einheit_id ? ' hl' : ''), id: `wc-${art}-${f.einheit_id}` },
-      el('button', { type: 'button', class: 'wc-agk', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
-        el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), f.titel || 'Flug', ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), zahl,
+      el('button', { type: 'button', class: 'wc-agk eb-flug', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
+        el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), el('span', { class: 'eb-fname' }, f.titel || 'Flug'), ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'eb-fzahl' }, ...[zahl].flat()),
         el('span', { class: 'wc-fz' }, el('b', {}, `${nEt(es.length)}: ${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(stS)),
       auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', {}), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3'))),
-        el('ul', { class: 'wc-el' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
+        el('ul', { class: 'wc-el eb-etappen' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {
     const offen = S[art]; const n = liste.reduce((a, [, es]) => a + es.length, 0);
-    return el('section', { class: 'wc-bereich ' + art, id: art === 'zb' ? 'wc-zubesprechen' : 'wc-beobachtung', 'aria-label': titel },
-      el('button', { type: 'button', class: 'wc-ak', 'data-fk': 'ak:' + art, 'aria-expanded': String(offen), onclick: () => { S[art] = !offen; zeichne(); } },
-        el('span', { class: 'wc-fn' }, el('i', { 'aria-hidden': 'true' }, '▸'), titel), el('span', { class: 'wc-anz' }, nEt(n)), el('small', {}, hinweis)),
+    return el('section', { class: 'wc-bereich eb-abschnitt ' + art, id: art === 'zb' ? 'wc-zubesprechen' : 'wc-beobachtung', 'aria-label': titel },
+      lernEbKopf({ ico: art === 'zb' ? '⚑' : '○', titel, zahl: nEt(n), titelCls: 'wc-fn', zahlCls: 'wc-anz', tog: { fk: 'ak:' + art, offen, cls: 'wc-ak', onclick: () => { S[art] = !offen; zeichne(); } } }),
+      el('p', { class: 'eb-hinweis' }, hinweis),
       offen ? (liste.length ? liste.map(([f, es]) => flugGruppe(art, f, es, obenIds)) : el('p', { class: 'wc-leer' }, leer)) : null);
   };
   // „Frühere Besprechungen · n“ (n aus cockpit_lesen); die Liste kommt beim Aufklappen aus schule_cockpit_besprechung_lesen
@@ -8333,21 +8333,22 @@ async function lernBesprechungSeite(kindId, bid, live) {
     // 0.99.7 D (Wunsch 3.12.): Kopf der Etappen-Karte – Thema als Band (Farbe der aktiven Reiter) mit „n von m“, darunter „Etappe“, Titel als größte Zeile,
     // „kann“-Satz gedämpft, der Grund als Marke in der Fehlerfarbe, zwei echte Knöpfe „Erklärung“ und „Regel“ (je halbe Breite)
     const nebenbei = [lesend && e.besprochen_am ? `besprochen am ${lernBsTag(e.besprochen_am)}` : null, lesend && e.nachpruefung ? lernNpText(e.nachpruefung) : null].filter(Boolean).join(' · ');
-    return el('section', { class: 'bs-block', id: `bs-${i}`, 'aria-label': titel },
-      el('div', { class: 'bs-band' }, el('span', { class: 'bs-band-t' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n' }, `${i + 1} von ${(alle || []).length || 1}`)),
+    return el('section', { class: 'bs-block eb-abschnitt', id: `bs-${i}`, 'aria-label': titel },
+      el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n eb-fzahl' }, `${i + 1} von ${(alle || []).length || 1}`)),
+      el('div', { class: 'eb-etappen eb-etappe bs-etappe' },
       el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, titel),
       e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
       e.stufe || nebenbei ? el('p', { class: 'bs-grund' }, e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null) : null,
       el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
         regelKnopf(e)),
-      fa.length ? el('ol', { class: 'bs-aufg' }, ...fa.map((a, j) => el('li', { class: 'bs-a' },
+      fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map((a, j) => el('li', { class: 'bs-a eb-aufgabe' },
         el('div', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(a.stufe))), 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
           Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
         ...aufgabeTerm(a), ...wegZeile(`f:${k}:${a.id ?? j}`, a)))) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
       n ? el('div', { class: 'bs-neu' }, el('div', { class: 'bs-neu-k' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null,
           el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.')),
         ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
-        ...wegZeile(`n:${k}`, n)) : null,
+        ...wegZeile(`n:${k}`, n)) : null),
       offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null);
   };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;

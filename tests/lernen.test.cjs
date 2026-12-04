@@ -10989,6 +10989,58 @@ test('0.99.6 Kind-Seite: Entwicklung (letzte 7 Tage aus Ortstagen, Ziel, Stand j
     await fertig.getByRole('button', { name: 'nach Flug' }).click(); // Wahl bleibt gespeichert – zurücksetzen
     await page.close(); }
 });
+// 0.99.8 (Wunsch vom 4.12.): einheitliche Ebenen Abschnitt / Flug / Etappe / Aufgabe in Überblick, Was wackelt und Besprechung
+const ebMessen = (page, sel) => page.evaluate((q) => { const eff = (e) => { while (e) { const c = getComputedStyle(e).backgroundColor; const m = c.match(/[\d.]+/g); if (m && (m.length < 4 || Number(m[3]) > 0.5)) return c; e = e.parentElement; } return 'rgb(255, 255, 255)'; };
+  const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { bg: eff(e), links: Math.round(r.left), breite: Math.round(r.width), rand: c.borderLeftStyle + ' ' + c.borderLeftWidth, fs: parseFloat(c.fontSize), ebKlassen: [...e.classList].filter((k) => k.startsWith('eb-')) }; }, sel);
+test('0.99.8 Einheitliche Ebenen (Wunsch 4.12.): in Überblick, Was wackelt und Besprechung dieselben Klassen – Flug = einzige getönte Zeile, Etappe/Aufgabe in Kartenfarbe, Einrückung Aufgabe > Etappe > Flug, Linie durchgezogen/gepunktet; Kontrast, Tippflächen, kein Querrollen', async (t) => {
+  const pruefe = async (page, ansicht, b, { flug, etappe, aufgabe, karte }) => { await page.mouse.move(1, 1); assert.equal(await page.evaluate(() => [...document.querySelectorAll('.ks *, .wc *, .bs *')].some((e) => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.wc-grafik, .bs-grafik'))), false, `${ansicht}/${b}: Inhalt ohne Querrollen`);
+    const k = await ebMessen(page, karte); const f = await ebMessen(page, flug); const e = await ebMessen(page, etappe); const a = aufgabe ? await ebMessen(page, aufgabe) : null; assert.ok(k && f && e, `${ansicht}/${b}: Ebenen vorhanden`);
+    assert.ok(f.ebKlassen.includes('eb-flug'), `${ansicht}: Flug trägt eb-flug`); assert.equal(f.bg, 'rgb(229, 237, 228)', `${ansicht}/${b}: Flug getönt (helles App-Grün), kein Grau`);
+    assert.ok(e.ebKlassen.some((x) => x === 'eb-etappe' || x === 'eb-etappen'), `${ansicht}: Etappe trägt eb-etappe(n)`); assert.equal(e.bg, k.bg, `${ansicht}/${b}: Etappe in Kartenfarbe`); assert.match(e.rand, /^solid 2px$/, `${ansicht}: Etappe mit durchgezogener Linie`);
+    assert.ok(e.links - f.links >= 12 && e.links - f.links <= 16, `${ansicht}/${b}: Etappe rund 14 px eingerückt (${e.links - f.links})`);
+    if (a) { assert.ok(a.ebKlassen.some((x) => x === 'eb-aufgabe' || x === 'eb-aufgaben'), `${ansicht}: Aufgabe trägt eb-aufgabe(n)`); assert.equal(a.bg, k.bg, `${ansicht}/${b}: Aufgabe in Kartenfarbe, kein Kasten`); assert.match(a.rand, /^dotted 2px$/, `${ansicht}: Aufgabe mit gepunkteter Linie`);
+      assert.ok(a.links > e.links && a.links - f.links >= 26 && a.links - f.links <= 34, `${ansicht}/${b}: Aufgabe rund 30 px eingerückt (${a.links - f.links}), tiefer als Etappe (${e.links - f.links})`); }
+    for (const sel of [`${flug} .eb-fname, ${flug}.eb-fname`, `${flug} .eb-fzahl, ${flug} .r, ${flug} .wc-fz`]) { const l = page.locator(sel).first(); if (!(await l.count())) continue; const kk = await kontrastVon(l); assert.ok(kk.kontrast >= 4.5, `${ansicht}/${b} ${sel}: ${kk.kontrast.toFixed(2)} (${kk.fg} auf ${kk.bg})`); }
+  };
+  for (const [b, h] of [[360, 740], [390, 844], [820, 1180], [1280, 900]]) {
+    { const { page } = await ksOeffnen(t, b, h, { stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ckOpt: {} });
+      await page.locator('.kab.dran .kah').click(); await page.locator('.kab.naech .kah').click(); await page.locator('.kab.naech .kz').first().click(); await page.locator('.kab.fertig .kah').click(); await page.locator('.kab.fertig .kz.eb-flug').first().click();
+      for (const sec of ['dran', 'naech', 'fertig']) await pruefe(page, `Überblick ${sec}`, b, { karte: `.kab.${sec}`, flug: `.kab.${sec} .kz.eb-flug`, etappe: `.kab.${sec} .eb-etappen` });
+      assert.equal(await page.locator('.kab .kz.eb-flug').count() >= 3, true); assert.equal(await page.locator('.ks .kz.eb-flug').evaluateAll((x) => x.every((e) => getComputedStyle(e).backgroundColor === 'rgb(229, 237, 228)')), true);
+      const m = await ksMasse(page); assert.deepEqual(m.klein, [], `Überblick ${b}: Tippflächen`); if (b >= 390) assert.equal(m.quer, false); await page.close(); }
+    { const { page } = await ckOeffnen(t, b, h, { aendern: (r) => ckS3(r), hilfe: CK_S2 }); await page.locator('.wc-bereich.zb .wc-t').first().click();
+      assert.equal(await page.locator('.wc-bereich.eb-abschnitt.zb h3.eb-h').count(), 1, 'Zu besprechen: Kopfzeile wie die Karten im Überblick'); assert.deepEqual(await page.locator('.wc-bereich h3.eb-h').allInnerTexts().then((x) => x.map((y) => y.replace(/\s+/g, ' ').trim().replace(/ \d+ Etapp.*$/, ''))), ['⚑ Zu besprechen', '○ Unter Beobachtung']);
+      await pruefe(page, 'Was wackelt', b, { karte: '.wc-bereich.zb', flug: '.wc-bereich.zb .wc-agk', etappe: '.wc-bereich.zb .wc-el', aufgabe: '.wc-bereich.zb .wc-fl' });
+      await page.locator('.wc-bereich.ub .wc-ak').click(); assert.equal(await page.locator('.wc-bereich.ub h3.eb-h').count(), 1, 'Unter Beobachtung: gleiche Kopfzeile');
+      assert.equal(await page.locator('.wc-bereich.zb .eb-ico').evaluate((x) => getComputedStyle(x).backgroundColor), await page.locator('.wc-bereich.ub .eb-ico').evaluate((x) => getComputedStyle(x).backgroundColor));
+      assert.equal(await page.locator('.wc-bereich').evaluateAll((x) => x.every((e) => getComputedStyle(e).borderLeftWidth === '1px')), true, 'kein farbiger Streifen mehr (warm/kühl)');
+      await page.locator('#wc-ub-1 .wc-agk').click(); await page.locator('.wc-bereich.ub .wc-t').first().click(); await pruefe(page, 'Unter Beobachtung', b, { karte: '.wc-bereich.ub', flug: '.wc-bereich.ub .wc-agk', etappe: '.wc-bereich.ub .wc-el', aufgabe: '.wc-bereich.ub .wc-fl' });
+      for (const sel of ['.wc-bereich .eb-titel', '.wc-bereich .eb-zahl', '.wc-bereich .eb-ico', '.wc-bereich .eb-hinweis']) { const kk = await kontrastVon(page.locator(sel).first()); assert.ok(kk.kontrast >= 4.5, `Was wackelt ${b} ${sel}: ${kk.kontrast.toFixed(2)}`); }
+      const m = await ckMasse(page); assert.deepEqual(m.klein, [], `Was wackelt ${b}`); if (b >= 390) assert.equal(m.quer, false, `Was wackelt ${b}`); await page.close(); }
+    { const { page } = await bsStart(t, b, h); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
+      await pruefe(page, 'Besprechung', b, { karte: '.bs-block', flug: '.bs-block .bs-band', etappe: '.bs-block .bs-etappe', aufgabe: '.bs-block .bs-aufg' });
+      assert.equal(await page.locator('.bs-aufg .bs-weg').count(), 0); await page.locator('.bs-block .bs-link').first().click(); assert.equal(await page.locator('.bs-block .bs-weg').first().evaluate((x) => getComputedStyle(x).backgroundColor), 'rgba(0, 0, 0, 0)', 'Lösung ohne graues Kästchen');
+      const kn = await page.locator('.bs-neu').first().evaluate((x) => getComputedStyle(x).backgroundColor); assert.equal(kn, 'rgba(0, 0, 0, 0)', 'neue Aufgabe ohne farbigen Kasten');
+      for (const sel of ['.bs-band-t', '.bs-band-n']) { const kk = await kontrastVon(page.locator(sel).first()); assert.ok(kk.kontrast >= 4.5, `Besprechung ${b} ${sel}: ${kk.kontrast.toFixed(2)}`); }
+      const m = await bsMasse(page); assert.deepEqual(m.klein, [], `Besprechung ${b}`); if (b >= 390) assert.equal(m.quer, false, `Besprechung ${b}`); await page.close(); }
+  }
+  { // dunkel erzwungen: der Lernbereich bleibt hell, die Ebenen sehen gleich aus
+    const { page } = await ckOeffnen(t, 390, 844, { aendern: (r) => ckS3(r), hilfe: CK_S2 }); await page.emulateMedia({ colorScheme: 'dark' }); assert.equal((await ebMessen(page, '.wc-bereich.zb .wc-agk')).bg, 'rgb(229, 237, 228)'); await page.close(); }
+});
+// 0.99.8 (Wunsch vom 4.12.): Fotos und Höhe „Was wackelt“ / Besprechung (FOTO_PRAEFIX=vorher|nachher); Höhe als Zeile „# HOEHE-EBENEN“
+test('0.99.8 Ebenen: Fotos und Höhe von „Was wackelt“ und der Besprechungsseite (390/820, hell; dunkel erzwungen)', async (t) => {
+  require('node:fs').mkdirSync(FOTO_0998, { recursive: true }); const pre = process.env.FOTO_PRAEFIX || 'nachher'; const hoehen = {};
+  for (const [b, h] of [[390, 844], [820, 1180]]) for (const modus of ['light', 'dark']) {
+    if (modus === 'dark' && b !== 390) continue;
+    { const { page } = await ckOeffnen(t, b, h, { aendern: (r) => ckS3(r), hilfe: CK_S2 }); await page.emulateMedia({ colorScheme: modus });
+      await page.locator('.wc-bereich.zb .wc-agk').first().waitFor(); await page.locator('.wc-bereich.ub .wc-ak').click(); await page.locator('#wc-ub-1 .wc-agk').click(); await page.locator('.wc-bereich.zb .wc-t').first().click(); await page.locator('.wc-bereich.ub .wc-t').first().click();
+      const hh = () => page.evaluate(() => Math.round(document.querySelector('.wc-seite').getBoundingClientRect().height)); hoehen[`wackelt-${b}-${modus}`] = await hh();
+      await page.screenshot({ path: `${FOTO_0998}/wackelt-${pre}-${b}${modus === 'dark' ? '-dunkel' : ''}.png`, fullPage: true }); await page.close(); }
+    if (modus === 'dark') continue;
+    { const { page } = await bsStart(t, b, h); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor(); hoehen[`besprechung-${b}`] = await page.evaluate(() => Math.round(document.querySelector('.bs-seite').getBoundingClientRect().height));
+      await page.screenshot({ path: `${FOTO_0998}/besprechung-${pre}-${b}.png`, fullPage: true }); await page.close(); } }
+  console.log('# HOEHE-EBENEN', pre, JSON.stringify(hoehen));
+});
 // 0.99.8 (Wunsch vom 4.12.): Fotos und Höhenmessung des Überblicks – FOTO_PRAEFIX=vorher|nachher (Standard nachher); Höhe als Zeile „# HOEHE“ im Lauf
 const FOTO_0998 = '/home/claude/arbeit/0998-fotos';
 test('0.99.8 Überblick: Fotos und Gesamthöhe (390 px, Foto-Fall zugeklappt und aufgeklappt)', async (t) => {
@@ -11303,8 +11355,9 @@ test('0.99.7 D: Kopf der Etappen-Karte – Thema als Band (n von m), „Etappe�
         voll: Math.abs(band.left - box.left) <= 1.5 && Math.abs(band.right - box.right) <= 1.5 && Math.abs(band.top - box.top) <= 1.5, radius: g('.bs-band').borderTopLeftRadius,
         h3: parseFloat(g('h3').fontSize), term: parseFloat(g('.bs-term').fontSize), lh: parseFloat(g('.bs-term').lineHeight) / parseFloat(g('.bs-term').fontSize), kann: g('.bs-kann').color, text: g('h3').color,
         marke: g('.bs-marke').color, err: getComputedStyle(document.body).getPropertyValue('--err').trim(), etl: x.querySelector('.bs-etl').textContent }; });
-    assert.equal(st.voll, true, `${b}: Band über die volle Breite oben`); assert.notEqual(st.radius, '0px'); assert.ok(Number(st.fw) >= 600);
-    assert.equal(st.bandBg, 'rgb(37, 77, 62)', `${b}: Band in der Farbe der aktiven Reiter (--accent ${st.akzent})`);
+    // 0.99.8 (Wunsch 4.12., einheitliche Ebenen): Flug-Zeile = getönte Zeile (helles App-Grün) innerhalb der Karte, nicht mehr dunkles Band über die volle Breite
+    assert.equal(st.voll, false, `${b}: Flug-Zeile liegt innerhalb der Karte`); assert.notEqual(st.radius, '0px'); assert.ok(Number(st.fw) >= 600);
+    assert.equal(st.bandBg, 'rgb(229, 237, 228)', `${b}: Flug-Zeile in hellem App-Grün (--accent-soft)`);
     assert.equal(st.etl, 'Etappe'); assert.ok(st.h3 > st.term, `${b}: Titel (${st.h3}) größer als Aufgabentext (${st.term})`); assert.notEqual(st.kann, st.text, 'kann-Satz gedämpft');
     if (b === 390) { assert.ok(st.term >= 18.4 && st.term <= 20, `390: Aufgabentext ${st.term} px ≈ 1,15–1,25 rem`); assert.ok(st.lh >= 1.35 && st.lh <= 1.45); }
     assert.equal(await ksText(b1.locator('.bs-marke')), 'Fehler auf Stufe 2'); assert.equal(st.marke, 'rgb(167, 46, 55)', 'Marke in der Fehlerfarbe');

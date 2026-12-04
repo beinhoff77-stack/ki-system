@@ -6434,12 +6434,6 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .wc-bereich { --bc: #5f87ad; --bh: #eaf1f8; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--bc); border-radius: 16px; margin: 14px 0 0; overflow: hidden; box-shadow: var(--shadow); }
 .wc-bereich.zb { --bc: #d28a1c; --bh: #fdf0d6; } /* warm: Handlungsbedarf */
 .wc-bereich.ub { --bc: #5f87ad; --bh: #eaf1f8; } /* kühl: ruhig */
-.wc-ak { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 0; background: var(--bh); text-align: left; }
-.wc .wc-ak:hover { background: var(--bh); }
-.wc-ak .wc-fn { display: flex; gap: 6px; font-size: 17px; font-weight: 700; color: var(--text); } .wc-ak .wc-fn i { font-style: normal; flex: none; width: 14px; padding-top: 3px; color: var(--muted); font-size: 12px; transition: transform .12s; }
-.wc-ak[aria-expanded="true"] .wc-fn i { transform: rotate(90deg); }
-.wc-ak .wc-anz { font-size: 14px; font-weight: 650; color: var(--text); white-space: nowrap; }
-.wc-ak small { grid-column: 1 / -1; padding-left: 20px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
 .wc-spalten, .wc-z { display: grid; grid-template-columns: 44px minmax(0, 1fr) 62px; column-gap: 4px; align-items: center; }
 .wc-spalten { padding: 5px 10px 2px 0; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); }
 .wc-spalten > span:nth-child(2), .wc-spalten > span:nth-child(3) { display: none; }
@@ -6864,3 +6858,55 @@ button.ei-gefahr { background: var(--err); border-color: var(--err); color: #fff
 }
 @media (prefers-reduced-motion: reduce) { .ei-pf { transition: none; } }
 .ei-ey { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--text-muted); }
+
+/* 0.99.8 (Wunsch des Nutzers vom 4.12.): EINE Regel für Abschnitt / Flug / Etappe / Aufgabe in allen Lehrer-Ansichten (Überblick, Was wackelt, Besprechung).
+   Ebene durch Einrückung und Linie, nicht durch wechselnde Hintergründe: Abschnitt = Karte mit Kopfzeile (.eb-abschnitt, .eb-kopf), Flug = einzige getönte Zeile (.eb-flug, Flugzeug-Zeichen vor dem Namen),
+   Etappe = Kartenfarbe, 14 px eingerückt, durchgezogene grüne Linie links (.eb-etappen/.eb-etappe), Aufgabe = Kartenfarbe, 30 px eingerückt, gepunktete Linie, kleiner und gedämpft (.eb-aufgaben/.eb-aufgabe).
+   Farbe sonst nur mit Bedeutung: Rot nur für Fehlermarken, grüner Rand nur für „Gerade dran“, Grau nur für Nebeninfos. */
+.eb-flug { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; background: var(--accent-soft); color: var(--accent); border-radius: 9px; }
+.eb-fname { font-weight: 650; color: var(--accent); }
+.eb-fname::before { content: "✈"; display: inline-block; margin-right: 6px; font-weight: 400; font-size: .95em; }
+.eb-fzahl { margin-left: auto; flex: none; font-size: 12.5px; font-weight: 600; color: #3A4A42; font-variant-numeric: tabular-nums; }
+.eb-etappen { margin: 2px 0 4px 14px; padding: 0; list-style: none; border-left: 2px solid var(--accent); background: transparent; }
+.eb-etappe { background: var(--surface); }
+.eb-etappen > .eb-etappe { padding-left: 10px; }
+.eb-aufgaben { margin: 0 0 0 4px; padding: 0 0 0 10px; list-style: none; border-left: 2px dotted #5E7F6B; }
+.eb-aufgabe { background: none; font-size: 13px; color: var(--text-muted); }
+.eb-hinweis { margin: 0; padding: 2px 4px 6px; font-size: 12.5px; color: var(--text-muted); }
+/* Überblick: Flugzeilen */
+.ks .kz.eb-flug { width: 100%; margin: 3px 0 0; padding: 0 10px; border-radius: 9px; }
+.ks .kz.eb-flug .n { font-size: 14.5px; } .ks .kz.eb-flug .n em, .ks .kz.eb-flug .r { color: #3A4A42; }
+.ks .kz.eb-flug:hover { background: #dbe6d9; }
+.ks .eb-etappen { margin: 2px 0 4px 14px; } .ks .ke li { padding-left: 10px; }
+.kab.fertig .ke, .kab.naech .ke { border-left-color: var(--accent); }
+/* Was wackelt: Bereiche als Karten, Flug-Zeile getönt, Etappe weiß mit Linie, Aufgaben eingerückt */
+.wc-bereich { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin: 8px 0 0; padding: 0 10px 6px; box-shadow: none; overflow: hidden; }
+.wc-bereich .eb-kopf { margin: 0 0 2px; }
+.wc-ag { border-top: 0; margin: 4px 0 0; }
+.wc-agk.eb-flug { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1px 10px; width: 100%; padding: 6px 10px; background: var(--accent-soft); border-radius: 9px; text-align: left; }
+.wc .wc-agk.eb-flug:hover { background: #dbe6d9; }
+.wc-agk .wc-fz, .wc-agk .wc-fs { grid-column: 1 / -1; flex-basis: auto; } .wc-agk .wc-fz { font-size: 12.5px; color: #3A4A42; } .wc-agk .wc-fz b { color: #22372e; }
+.wc-agk .wc-fs, .wc-agk .wc-aga, .wc-agk .wc-ort, .wc-agk .wc-agn i { color: #3A4A42; }
+.wc-agk .wc-agn { color: var(--accent); font-size: 15px; font-weight: 650; }
+.wc .wx-pos { color: var(--accent); }
+.wc-spalten { margin-left: 16px; border-top: 0; }
+.wc-el.eb-etappen { margin-left: 14px; }
+.wc-ag .wc-e:first-child { border-top: 0; }
+.wc-e { border-top: 1px solid #EDE8DB; }
+.wc-panel { background: none; border-top: 0; padding: 2px 8px 10px 0; }
+.wc-fl.eb-aufgaben { margin-left: 4px; }
+.wc-f.eb-aufgabe { border-top: 0; padding: 2px 0; margin-left: 0; font-size: 13px; }
+.wc-f.eb-aufgabe .wc-aufg { font-size: 13.5px; color: var(--text-muted); } .wc-f.eb-aufgabe .wc-ant { color: var(--text-muted); }
+.wc-z2.b, .wc-z2.o { background: none; padding: 0 2px; } .wc-z2.b { color: var(--accent); } .wc-z2.o { color: #4f5b56; }
+.wc-wieder, .wc-gesp { background: none; border: 1px solid currentColor; }
+/* Besprechung: Flug-Zeile statt dunklem Band; Etappe mit Linie; Aufgaben eingerückt, ohne graue/blaue Kästen */
+.bs-block { padding: 10px 12px 14px; }
+.bs-band.eb-flug { margin: 0 0 6px; padding: 0 10px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); justify-content: space-between; }
+.bs-band-t { color: var(--accent); font-size: 15px; font-weight: 650; } .bs-band-n { color: #3A4A42; opacity: 1; }
+.bs-etappe.eb-etappen { margin: 6px 0 0 14px; padding-left: 10px; }
+.bs-etappe .eb-aufgaben { margin: 8px 0 0 4px; }
+.bs-a.eb-aufgabe { border-top: 0; padding: 8px 0 4px; font-size: inherit; color: inherit; }
+.bs-aufg .bs-nr { color: var(--text-muted); }
+.bs-weg { background: none; border: 0; padding: 4px 0; border-radius: 0; }
+.bs-neu { background: none; border-radius: 0; margin: 12px 0 0 0; padding: 4px 0 2px 10px; border-left: 2px dotted #5E7F6B; }
+.bs-neu-k { color: var(--text); }

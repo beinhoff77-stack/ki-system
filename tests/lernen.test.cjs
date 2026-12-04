@@ -11850,6 +11850,10 @@ test('0.99.8 Einstellungen (1425-2): zweimal „Stand prüfen“ und überlappen
     const { page, srv } = await eiOeffnen(t, 390, 844, { kurzAntwort: 1 }); const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await r.getByRole('button', { name: 'Stand prüfen' }).waitFor();
     const l0 = eiCalls(srv, 'schule_einstellungen_lesen').length; await page.evaluate(() => { const b = [...document.querySelectorAll('#ei-r-cockpit_fehler button')].find((x) => x.textContent.trim() === 'Stand prüfen'); b.click(); b.click(); }); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length - l0, 1); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '3'); assert.equal(srv.st.wert.cockpit_fehler, 3); }
 });
+// Erwartete Anzeige nach einer Aktion, unabhängig vom simulierten Server: Ausgangswert je Zustand (Knopf: ruhig/Angebot 2, sonst 3; nach Tippen: 5, in gesperrten Zuständen bleibt der Wert des Auftrags 3), dann Wirkung des Knopfes
+const eiZielwerte = (modus, name, label) => { const gesperrt = ['speichert', 'besetzt', 'ungewiss', 'prüft Stand'].includes(name); const start = modus === 'Knopf' ? (['ruhig', 'Entwurf-Angebot'].includes(name) ? 2 : 3) : (gesperrt ? 3 : 5);
+  if (/Wiederherstellen/.test(label)) return [3]; if (/Verwerfen/.test(label)) return [name === 'gespeichert' ? 3 : 2]; /* zurück auf den gespeicherten Wert (nach „Gespeichert“ also 3) */ if (/zurücksetzen/i.test(label)) return [2]; if (/übernehmen/.test(label)) return [6];
+  if (/: mehr$/.test(label)) return [Math.min(10, start + 1), Math.min(10, start + 2)]; if (/: weniger$/.test(label)) return [Math.max(1, start - 1), Math.max(1, start - 2)]; return [start]; };
 const EI_KNOPF_SENDET = /Speichern|Gleich noch einmal|Nochmal senden|trotzdem/;
 const EI_ZUSTAND = {
   ruhig: { opt: {}, hin: async () => {} },
@@ -11876,6 +11880,7 @@ test('0.99.8 Einstellungen (1425-3): für JEDEN Zustand der Einheit wird JEDER b
       const gesendet = eiCalls(srv).length - s0, erlaubt = (EI_KNOPF_SENDET.test(label) ? 1 : 0) + (z.extraSetzen || 0); assert.ok(gesendet <= erlaubt, `${modus} / ${name} / ${label}: ${gesendet} Schreibaufrufe, erlaubt ${erlaubt}`);
       if (/Stand prüfen/.test(label)) assert.ok(eiCalls(srv, 'schule_einstellungen_lesen').length - l0 <= 1 + (z.extraLesen || 0), `${modus} / ${name} / ${label}: höchstens ein Lesen`);
       const reg = page.locator('#ei-r-cockpit_fehler'); const w = Number(await eiWert(page, EI_FEHLER_T).inputValue()), sw = srv.st.wert.cockpit_fehler; const ok = await reg.locator('.ei-ok').count();
+      { const ziel = eiZielwerte(modus, name, label); assert.ok(ziel.includes(w), `${modus} / ${name} / ${label}: erwarteter Zielwert ${ziel.join(' oder ')}, angezeigt ${w}`); } // 1431c: der ERWARTETE Wert, nicht nur Anzeige == simulierter Server
       if (ok) assert.equal(w, sw, `${modus} / ${name} / ${label}: „Gespeichert“ nur mit gleichem Serverwert (${w} / ${sw})`);
       else if (w !== sw) { const marker = await reg.evaluate((e) => e.classList.contains('dirty') || e.classList.contains('ungewiss') || e.classList.contains('abgelehnt') || !!e.querySelector('.ei-akt button, .ei-veraltet')); assert.equal(marker, true, `${modus} / ${name} / ${label}: Anzeige ${w} ≠ Server ${sw}, aber nicht als ungespeichert markiert`); }
       berichte.push(`${modus}/${name}/${label}:${gesendet}`); await page.close(); }
@@ -11913,4 +11918,38 @@ test('0.99.8 Einstellungen (1429-3): Konflikt – eigene Eingabe == Serverwert s
   { const { page, srv, r, w } = await konflikt(); await w.fill('99'); await r.getByRole('button', { name: 'Meinen Wert trotzdem setzen' }).click(); assert.equal(eiCalls(srv).length, 1);
     assert.equal(await r.locator('.ei-veraltet').count(), 1, 'Konflikt bleibt'); assert.match(await r.locator('.ei-meta').innerText(), /Erlaubt ist 1 bis 10/); assert.equal(await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).count(), 1);
     await r.getByRole('button', { name: 'Aktuellen Wert übernehmen' }).click(); assert.equal(await w.inputValue(), '7'); assert.equal(await r.locator('.ei-veraltet').count(), 0); assert.equal(eiCalls(srv).length, 1); }
+});
+
+// ---------- 0.99.8 Einstellungen: Gegenprüfung 1431 – Aufträge gehören zu ihrer Sitzung und ihrem Zugang ----------
+const eiZugangWechsel = (page, wie) => page.evaluate((w) => { store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; lernSitzungPruefen(); }, wie);
+test('0.99.8 Einstellungen (1431-1): Zugangswechsel/Abmelden in der Wartezeit nach EINST_BESETZT – kein weiterer Schreibrequest aus dem alten Zugang; Wiederkehr im selben Zugang setzt fort', async (t) => {
+  for (const wie of ['wechseln', 'abmelden']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844, { besetzt: 1 }); await page.evaluate(() => { globalThis.lernEinstBesetztMs = 1200; });
+    const r = page.locator('#ei-r-cockpit_fehler'); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await page.waitForFunction(() => /neuer Versuch/.test(document.body.innerText)); assert.equal(eiCalls(srv).length, 1, 'erster Versuch');
+    await eiZugangWechsel(page, wie); await page.goto(origin + '/#/lernen'); await page.goBack(); await page.waitForTimeout(2200);
+    assert.equal(eiCalls(srv).length, 1, `${wie}: kein weiterer Schreibrequest aus dem alten Zugang`); assert.equal(srv.st.wert.cockpit_fehler, 2, 'nichts gespeichert'); }
+  { // Wiederkehr im SELBEN Zugang: der Auftrag läuft weiter und endet dort (wie 1429-2)
+    const { page, srv } = await eiOeffnen(t, 390, 844, { besetzt: 1 }); await page.evaluate(() => { globalThis.lernEinstBesetztMs = 900; }); const r = page.locator('#ei-r-cockpit_fehler');
+    await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await r.getByRole('button', { name: 'Speichern' }).click(); await page.waitForFunction(() => /neuer Versuch/.test(document.body.innerText));
+    await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.goBack(); await r.locator('.ei-ok').waitFor(); assert.equal(eiCalls(srv).length, 2); assert.equal(srv.st.wert.cockpit_fehler, 3);
+    assert.equal(eiCalls(srv)[0].anfrage_id, eiCalls(srv)[1].anfrage_id, 'dieselbe anfrage_id'); }
+});
+test('0.99.8 Einstellungen (1431-2): offener Bestätigungsdialog „Risiko hoch“ überlebt keinen Zugangswechsel – kein Versand unter dem neuen Zugang', async (t) => {
+  for (const wie of ['wechseln', 'abmelden']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await eiZugangWechsel(page, wie); await dlg.waitFor({ state: 'detached' }); await page.waitForTimeout(300);
+    assert.equal(eiCalls(srv).length, 0, `${wie}: nichts gesendet`); }
+  { // Bestätigung kommt erst nach dem Wechsel (Dialog war nicht schließbar): kein Request
+    const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); const ja = await dlg.getByRole('button', { name: 'Ja, speichern' }).elementHandle(); await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); window.__ja.click(); }); void ja;
+    await page.waitForTimeout(400); assert.equal(eiCalls(srv).length, 0, 'auch ein spätes „Ja“ sendet nichts'); }
+  { // innerhalb desselben Zugangs: Ansichtswechsel mit offenem Dialog und Bestätigung sendet weiterhin unter dem eigenen Zugang
+    const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt .ei-ok').waitFor(); assert.equal(eiCalls(srv).length, 1); assert.equal(eiCalls(srv)[0].bestaetigt, true); }
+});
+test('0.99.8 Einstellungen (1431-a): Filter „Nicht gespeichert“ – nach Rücktippen auf den gespeicherten Wert verschwindet die Regel beim Verlassen des Feldes, nicht während des Tippens', async (t) => {
+  const { page } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler');
+  await w.fill('5'); await page.locator('[data-ei="f:o"]').click(); assert.equal(await r.count(), 1, 'Regel sichtbar'); await w.click(); await w.fill('2');
+  await page.waitForTimeout(600); assert.equal(await r.count(), 1, 'während das Feld den Fokus hat: bleibt (Tastatureingabe nicht unterbrochen)'); assert.equal(await w.evaluate((e) => document.activeElement === e), true);
+  await page.locator('.ei-kopf-seite h2').click(); await page.waitForFunction(() => !document.querySelector('#ei-r-cockpit_fehler'), null, { timeout: 3000 }); assert.match(await page.locator('[data-ei="f:o"]').innerText(), /0/);
 });

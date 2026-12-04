@@ -9510,8 +9510,8 @@ let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die S
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
 let lernEiS = null; // { tok, saved, draft, U, gen, seite }
-function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (!lernEiS || lernEiS.tok !== tok) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null }; return lernEiS; }
-function lernEinstEntwurfVergessen() { lernEiEntwurf = null; lernEiS = null; } // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
+function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (!lernEiS || lernEiS.tok !== tok) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
+function lernEinstEntwurfVergessen() { const S = lernEiS; lernEiEntwurf = null; lernEiS = null; if (S) { S.ende = true; for (const f of [...S.dialoge]) f(false); for (const f of [...S.warten]) f(); S.dialoge.clear(); S.warten.clear(); } } // Sitzungsende (Zugangswechsel/Abmelden): offene Dialoge zu (Antwort „nein“), wartende Timer abgebrochen, laufende Aufträge verworfen (aktiv() = false) // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
   const w = lernEiWache; if (!w || !w.da() || w.frei || !w.dirty()) return;
@@ -9519,17 +9519,17 @@ document.addEventListener('click', (ev) => {
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
-function lernEiDialog({ titel, koerper, ja, nein, gefahr = false }) {
+function lernEiDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null }) {
   return new Promise((fertig) => {
     const zurueck = document.activeElement; const id = 'ei-dlg-' + (++lernLsNr);
-    const zu = (v) => { document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
+    const zu = (v) => { if (sitzung) sitzung.dialoge.delete(zu); document.removeEventListener('keydown', taste, true); hg.remove(); if (zurueck && document.body.contains(zurueck)) zurueck.focus(); fertig(v); };
     const bn = el('button', { type: 'button', class: 'secondary', 'data-ei': 'dlg-nein', onclick: () => zu(false) }, nein);
     const bj = el('button', { type: 'button', class: gefahr ? 'primary ei-gefahr' : 'primary', 'data-ei': 'dlg-ja', onclick: () => zu(true) }, ja);
     const dlg = el('div', { class: 'ei-dlg', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d' },
       el('h2', { id: id + '-t' }, titel), el('div', { id: id + '-d' }, ...koerper), el('div', { class: 'ei-akt' }, bn, bj));
     const hg = el('div', { class: 'ei-hg' }, dlg);
     const taste = (e) => { if (e.key === 'Escape') { e.preventDefault(); zu(false); } else if (e.key === 'Tab') { const f = [bn, bj]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[1].focus(); } else if (!e.shiftKey && i === 1) { e.preventDefault(); f[0].focus(); } } };
-    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus();
+    document.addEventListener('keydown', taste, true); document.body.append(hg); bn.focus(); if (sitzung) sitzung.dialoge.add(zu);
   });
 }
 async function viewLernEinst() {
@@ -9592,6 +9592,11 @@ function lernEinstSeite(k0, live, gen0 = 0) {
        besetzt           -            -            -          J           J               -               -              -                 -
        ungewiss          -            -            -          -           -               J               J              -                 -
        prueft            -            -            -          -           -               -               -              -                 -
+     Weitere Übergänge (wie im Releaseplan 0.99.8):
+       Tastatureingabe              nur in ruhig/geändert/ok/abgelehnt/veraltet: setzt den Entwurf (draft = einzige Quelle); aus ok/abgelehnt wird geändert; in speichert/ungewiss/besetzt/prueft wirkungslos (Feld bleibt beim Wert des Auftrags).
+       Zustandswechsel ohne Versand veraltet -> ruhig durch „Trotzdem“ bei gleichem Wert oder „Übernehmen“ (ungültige Eingabe: bleibt veraltet); geändert/abgelehnt -> ruhig durch „Verwerfen“.
+       Seitenwechsel                speichert/ungewiss/besetzt/prueft/veraltet bleiben samt Eingabe und Auftrag im Sitzungsspeicher (lernEiS); alle anderen Zustände werden ruhig und frisch gelesen (Angebot „Wiederherstellen“).
+       Zugangswechsel/Abmelden      Sitzung endet (lernEinstEntwurfVergessen): Dialoge zu, Timer weg, Aufträge verworfen; vor JEDEM Versand prüft aktiv(), ob Sitzung und Zugang noch die des Auftrags sind (sonst kein Request).
      Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu (ändern nichts am Auftrag). Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird. */
   const gesp = (u) => u.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft'].includes(u.st);
   const angebotWeg = () => { if (E.angebot || E.notiz) { E.angebot = null; E.notiz = ''; angebotZeichnen(); } };
@@ -9620,6 +9625,8 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   // ---- Bausteine ----
   const wurzel = el('div', { class: 'ei' }); const gruppenBox = el('div', { class: 'ei-gruppen' }); const statusEl = el('p', { class: 'ei-status', role: 'status', 'aria-live': 'polite' });
   const da = () => document.body.contains(wurzel);
+  const aktiv = () => !S.ende && lernEiS === S && (typeof store !== 'undefined' ? store.token || null : null) === S.tok; // der Auftrag gehört zu der Sitzung/dem Zugang, in dem er angelegt wurde
+  const warte = (ms) => new Promise((f) => { const h = setTimeout(() => { S.warten.delete(ende); f(); }, ms); const ende = () => { clearTimeout(h); S.warten.delete(ende); f(); }; S.warten.add(ende); });
   const statusP = { set textContent(t) { const s2 = S.seite; if (s2 && s2.da()) s2.status(t); } }; // Meldungen gehen immer an die aktuell offene Seite (nicht an eine entfernte Instanz)
   const angebotBox = el('div', { class: 'ei-angebot' });
   const fokusOrt = () => document.activeElement?.dataset?.ei || null;
@@ -9634,7 +9641,7 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: ks.minus, onclick: () => { const w = schritt(r, -r.schritt); if (w !== null) setze(key, w, [key + ':minus', key + ':plus']); } }, '−');
     const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: ks.plus, onclick: () => { const w = schritt(r, r.schritt); if (w !== null) setze(key, w, [key + ':plus', key + ':minus']); } }, '+');
     const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: num(v) ? String(v) : '', placeholder: ln ? 'kein Wert' : '', disabled: gesperrt,
-      oninput: (ev) => { if (gesp(u)) { ev.target.value = num(draft[key]) ? String(draft[key]) : ''; return; } angebotWeg(); if (u.st === 'sauber') u.msg = ''; draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
+      oninput: (ev) => { if (gesp(u)) { ev.target.value = num(draft[key]) ? String(draft[key]) : ''; return; } angebotWeg(); if (u.st === 'sauber') u.msg = ''; draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); }, onblur: () => abgleichSpaeter() });
     return el('span', { class: 'ei-st', role: 'group', 'aria-label': r.titel }, minus, eingabe, plus, r.einheit ? el('span', { class: 'ei-einh' }, r.einheit.replace(/^\. /, '. ')) : null); };
   const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); if (gesp(u)) return; angebotWeg(); if (u.st === 'sauber') u.msg = ''; draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
   const infoNodes = (r) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), n = [];
@@ -9686,6 +9693,11 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const passt = (r) => { if (bedienbar(r) && ['veraltet', 'besetzt', 'ungewiss', 'speichert', 'abgelehnt', 'prueft'].includes(unit(r).st)) return true; /* Konflikte und offene Zustände bleiben trotz Filter sichtbar */ if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
     if (E.q) return norm(E.q).split(/\s+/).filter(Boolean).every((w) => norm(`${r.titel} ${r.erklaerung || ''} ${r.untergruppe || ''}`).includes(w)); return true; };
   const filterAktiv = () => !!(E.q || E.nurG || E.nurO);
+  // Filter „Nicht gespeichert“/„Nur geänderte“ nach Rücktippen: die Liste wird erst beim Verlassen des Feldes mit dem Zähler abgeglichen (nie während des Tippens, und erst nach dem
+  // Antippen eines Knopfes, damit sich nichts unter dem Finger verschiebt: Wartezeit, dann nur wenn der Fokus nicht mehr in einem Eingabefeld liegt)
+  let abgleichUhr = null;
+  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
+    if (!regeln.some((r) => !!wurzel.querySelector('#ei-r-' + CSS.escape(r.schluessel)) !== passt(r))) return; const k = ae?.getAttribute?.('data-ei'); zeichne(k ? [k] : undefined); }, 350); }
   const markenNodes = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length; return [nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null]; };
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
     const offen = filterAktiv() || E.offen.has(gid); const nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length, nS = alle.filter((r) => !bedienbar(r)).length; const kinder = []; let ug = null; const fertig = new Set();
@@ -9741,13 +9753,13 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     E.verlauf = Array.isArray(kn.verlauf) ? kn.verlauf : E.verlauf; if (kn.weitere) E.weitere = kn.weitere;
     for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; if (saved[alt.schluessel].gen > g0) continue; /* lokal nach Beginn dieses Lesens verändert: Leseantwort ist älter */ setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
   const nachlesen = async () => { const s2 = S.seite; if (!s2 || !s2.da()) return; const g0 = S.gen; // ohne offene Seite genügt das frische Lesen beim nächsten Öffnen
-    try { const kn = await lernCall(LERN_EI_LESEN, {}); if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
+    try { const kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
   async function standPruefen(u) {
     if (u.lauf || u.st !== 'ungewiss' || !u.nutzlast?.aenderungen?.length) return; // zweiter Klick, falscher Zustand oder nichts Gesendetes: nie auswerten
-    const nutz = u.nutzlast; const g0 = S.gen; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusP.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
+    if (!aktiv()) return; const nutz = u.nutzlast; const g0 = S.gen; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusP.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
     try { let kn;
-      try { kn = await lernCall(LERN_EI_LESEN, {}); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
-      if (u.nr !== nr) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
+      try { kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
+      if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
       const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map(nutz.aenderungen.map((a) => [a.schluessel, a])); let neu = 0; const konflikt = {};
       for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision !== a.revision) konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }
       const s4 = S.seite; if (s4) s4.aktuell(kn, [...gesendet.keys()], g0);
@@ -9758,7 +9770,7 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     } finally { u.lauf = false; } }
   async function senden(u, opt = {}) { // Wrapper: Zustandsprüfung, Doppelklick-Schutz, Auftragsnummer
     const wiederholung = !!opt.wiederholung;
-    if (u.lauf || u.st === 'speichert' || u.st === 'prueft') return;
+    if (!aktiv() || u.lauf || u.st === 'speichert' || u.st === 'prueft') return;
     if (wiederholung ? !['besetzt', 'ungewiss'].includes(u.st) : !['sauber', 'abgelehnt', 'ok'].includes(u.st)) return;
     u.lauf = true; const nr = ++u.nr; angebotWeg();
     try { await sendenKern(u, nr, { wiederholung }); } finally { u.lauf = false; } }
@@ -9772,16 +9784,18 @@ function lernEinstSeite(k0, live, gen0 = 0) {
       if (!rs.length || rs.some((r) => pruefe(r))) { zeichne(); return; }
       if (offen.length) { u.st = 'abgelehnt'; u.msg = `Bitte zuerst alle Werte festlegen: ${offen.map((k) => BY.get(k).titel).join(', ')}.`; statusP.textContent = 'Nicht gespeichert: ' + u.msg; zeichne([u.keys[0] + ':eingabe']); return; }
       u.lauf = true;
-      let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
-        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok || u.nr !== nr) return; best = true; }
+      let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ sitzung: S, titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
+        koerper: [...rs.map((r) => el('p', { class: 'ei-vw' }, el('b', {}, r.titel), el('br'), `${fmt(r, saved[r.schluessel].wert)} → ${fmt(r, draft[r.schluessel])}`)), ...rs.filter((r) => r.risiko === 'hoch').map((r) => el('p', { class: 'ei-warn' }, `Risiko hoch: ${r.risiko_grund || ''}`))] }); if (!ok || u.nr !== nr || !aktiv()) return; best = true; }
+      if (!aktiv()) return; // Sitzung/Zugang währenddessen gewechselt: kein Versand
       u.bestaetigt = best; nutz = { aenderungen: rs.map((r) => ({ schluessel: r.schluessel, wert: draft[r.schluessel], revision: saved[r.schluessel].revision })), anfrage_id: 'einst-' + lernAnfrageId(), ...(best ? { bestaetigt: true } : {}) }; u.nutzlast = nutz; }
     Object.assign(u, { st: 'speichert', msg: '', fehler: {}, hinweise: [], veraltet: {} }); statusP.textContent = 'Speichert …'; zeichne([u.keys[0] + ':eingabe']);
     let r = null, err = null;
     for (let versuch = 1; ; versuch++) {
-      try { r = await lernCall(LERN_EI_SETZEN, nutz); err = null; break; }
-      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; zeichne(); await new Promise((f) => setTimeout(f, lernEiWarteMs())); if (u.nr !== nr) return; continue; } err = e; break; }
+      if (!aktiv()) return; // vor JEDEM Versand: Sitzung und Zugang des Auftrags prüfen (auch nach Wartezeit)
+      try { r = await lernCall(LERN_EI_SETZEN, nutz, { tok0: S.tok }); err = null; break; }
+      catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; zeichne(); await warte(lernEiWarteMs()); if (u.nr !== nr || !aktiv()) return; continue; } err = e; break; }
     }
-    if (u.nr !== nr) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
+    if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag oder zu einem beendeten Zugang
     const fertig = (fokus) => { u.lauf = false; zeichne(fokus); };
     if (err) { const m = String(err.message || '');
       if (/^EINST_BESETZT/.test(m)) { u.st = 'besetzt'; u.msg = ''; statusP.textContent = 'Der Server ist gerade beschäftigt. Nichts geändert.'; return fertig([u.id + ':nochmal']); }

@@ -212,3 +212,38 @@ Ein Release für alles seit 0.99.3: enthält 0.99.4 und die Nachbesserung 0.99.4
 | lernen/schule.js | e5d90a31c0209b0075ee6e302041e0f2 |
 | app.js | e1e6480c67f234bafbb99351d70e22d9 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
+
+## Release 0.99.8 (Cache v202, nicht live) – Rücknahme = 0.99.7 (v201)
+Zweig helfer-app-0998 ab `lernen-app` 31247e93, mit der F-Nachbesserung nach Gegenprüfung 1417 aus helfer-app-0997c (d7e2e4fa) hineingemergt. Versionssprung 0.99.7 → 0.99.8 an `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name · `tests/lernen.test.cjs` 3 feste Versionsadressen. Release-Test: `RELEASE_CACHE_VORHER=v201 node --test tests/lernen-tempo.test.cjs`. Edge-Datei unverändert (0.10.4 kennt die zwei Aktionen).
+
+### Inhalt: Einstellungsseite des Lehrers, Stufe 1 (Entwurf 4, `inhalte/plan/einst-s1-schnittstelle.md`)
+- **Einstieg:** Startseite „Was ist los?“ › Karte „Verwalten“ › „Einstellungen“ (`#/lerneinst`, Eltern und Lehrer; vor „Zugänge“). Die Adresse `#/einstellungen` gehört schon einer Ansicht der Council-App, daher `lerneinst`. Kind-Zugänge haben den Eintrag nicht und kommen nicht auf die Seite. Oben steht in einem Satz „Diese Einstellungen gelten für alle Kinder gemeinsam.“ Lehnt der Server das Lesen ab (`EINST_NICHT_BERECHTIGT`), steht eine ruhige Meldung mit Weg zurück da.
+- **Seite:** Gruppen in Katalogreihenfolge (Besprechen offen, übrige zu), Suche, Filter „Nur geänderte“ (Wert ≠ Standard) und „Nicht gespeichert“ mit Zählern; je Wert Titel + Regler; „Info“ klappt Erklärung, Standard (mit „Zurücksetzen“ = nur Wert, nicht speichern), Erlaubt, Wirkt ab, Risiko, Abhängigkeitstexte und letzte Änderung auf. Alles kommt vom Server (Titel, Grenzen, Schritt, Standard, Texte); nichts ist fest verdrahtet.
+- **Bedienbar** ist nur, was der Server mit `schreibbar: true` meldet und als Zahl mit min/max/schritt beschreibt (Stufe 1: 2 Cockpit- und 13 Sterne-Werte). Übrige sind sichtbar und gesperrt mit Halbsatz („Gesperrt: kommt mit Stufe n.“, „Gesperrt: wird nicht über diese Seite geändert.“), ohne Regler und ohne Klickwirkung.
+- **Speichern:** je Wert ein Aufruf, Werte eines Blocks gemeinsam mit einem „Speichern (gemeinsam)“ in einem Aufruf; je Speicherung eigene `anfrage_id`, mitgeschickt die zuletzt gelesene `revision`; Risiko hoch → Rückfrage, dann `bestaetigt: true`.
+- **Zustände:** speichert (Knopf gesperrt) · gespeichert (Zeit, neue Revision übernommen, weiche `hinweise` ruhig) · abgelehnt (Text je Fehlercode, Eingabe bleibt) · `EINST_STAND_VERALTET` (aktueller Wert und Revision aus `aktuell`; „Aktuellen Wert übernehmen“ oder „Meinen Wert trotzdem setzen“ = neue Revision und neue `anfrage_id`) · `EINST_BESETZT` (bis zu 3 Versuche mit derselben `anfrage_id`, danach „Gleich noch einmal“ von Hand) · Ausgang ungewiss („Stand prüfen“ = neu lesen und vergleichen, „Nochmal senden“ = dieselbe `anfrage_id`).
+- **Anfragespeicher:** `schule_einstellungen_setzen` ist ein Schreibaufruf und lässt `lernCall` den ganzen Speicher vergessen; Cockpit und Startseite lesen beim nächsten Öffnen frisch (Test prüft `lernSpeicher.size == 0`). Nach dem Speichern wird still neu gelesen (Verlauf, Revisionen anderer Werte); Werte mit Ungespeichertem oder offenem Zustand werden dabei nicht überschrieben.
+- **Unten:** „Verlauf der Änderungen“ (wann, Wert, alt → neu, wer; „gemeinsam gespeichert (n Werte)“; Außenänderungen als „von außen (Paket)“) und „N innere Regeln – nicht einstellbar · M kommen später“ (Zahlen aus `weitere`).
+- **Verlassen mit Ungespeichertem:** Rückfrage beim Zurück-Knopf, bei Links, Reitern und beim Schließen/Neuladen der Seite (beforeunload).
+- **Zugänglichkeit:** 390/820/1280 px ohne Querrollen, Tippflächen ≥ 44 px, Kontrast ≥ 4,5:1 (gemessen), Tastatur, `aria-expanded`/`aria-controls` an Gruppen und Info, `aria-live` an der Statuszeile, Rückfrage als `alertdialog` mit Fokusfalle und Escape, Fokus bleibt nach dem Neuzeichnen am Wert.
+
+### Abweichungen vom Entwurf 4 (von der echten Schnittstelle erzwungen)
+- Nur Zahlen sind bedienbar (kein Schalter/Auswahl/Datum): Stufe 1 hat nur Zahlen; ein anderer schreibbarer Typ erscheint gesperrt mit „Dieser Werttyp ist in dieser App-Version nicht bedienbar.“.
+- Kein Demo-Schalter, keine eingebetteten Beispieldaten. Die Sperrtexte „kommt mit Stufe n“ kommen aus `stufe` und `stufen`; ein Text „innere Regel“ je Wert entfällt, weil innere Regeln nur als Zahl in `weitere` kommen.
+- „Info“ zeigt einen Grund zum Sperren nur, wenn der Server `stufe_grund` oder `begruendung` mitschickt (die Schnittstellen-Doku nennt beide Felder nicht).
+- Der Kontrollkasten „Nur Testkind“ (Schalter mit drei Stellungen) entfällt (Stufe 2).
+
+### Tests (tests/lernen.test.cjs, Server im Test nachgebaut)
+„0.99.8 Einstellungen“ (9 Tests): Einstieg, Laden, Gruppen, Fuß, gesperrt ohne Klickwirkung, Info auf/zu und Fokus; Ändern → Speichern → neue Revision, zweite Änderung mit neuer Revision, Zurücksetzen, weiche Hinweise, Anfragespeicher leer; Block in einem Aufruf, Abhängigkeitstext, Rückfrage Risiko hoch (Abbrechen, Escape, Ja → `bestaetigt`); veraltete Revision mit „aktuell“ (übernehmen / trotzdem mit neuer Revision und `anfrage_id`); EINST_BESETZT (3 Versuche, dann von Hand, gleiche `anfrage_id`); ungewisser Ausgang (Antwort geht verloren, Stand prüfen, Nochmal senden, Server erkennt die Wiederholung); Bereichsfehler vom Server; nicht berechtigt; Altserver; Kind-Zugang; Suche und Filter mit Zählern; Verlauf mit Außenänderung; Verlassen mit Rückfrage; Maße, Tippflächen, Kontrast bei 390/820/1280. Angepasst: Verwalten-Linkliste („Einstellungen #/lerneinst“), feste Versionsadressen. Fotos in `/home/claude/arbeit/0998-fotos/`.
+- Läufe auf dem Endstand: lernen 462 Tests, 458 bestanden, 0 fehlgeschlagen, 4 übersprungen; lernen-bruch 24/24; lernen-regeln 25/25; lernen-takt 10/10; lernen-tempo 21/21 (`RELEASE_CACHE_VORHER=v201`).
+
+| Datei | md5 |
+|---|---|
+| lernen.js | d8ee563d5bd98d91eb694f9da231b77d |
+| style.css | 854d03f58ec2d2db0b6c5edceaf54dd7 |
+| sw.js | 6d991f689f77b052be8cb36277ea1a7f |
+| index.html | 547cd9af0ff5fa09a418c9bef7fc3ede |
+| lernen/index.html | a51b280a318007b69bfc3a825079c642 |
+| lernen/schule.js | eb1f793435187154360a68e779998587 |
+| app.js | 34f8f2c79da6da75a63d0b72b0eded37 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

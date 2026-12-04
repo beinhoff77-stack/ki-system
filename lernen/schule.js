@@ -111,7 +111,7 @@ async function render() {
   // Kinder kommen nur in ihre eigene Lernreise.
   if (lernIch?.rolle === 'kind' && !KIND_ANSICHTEN.includes(current.view)) { route('reise', lernIch.lernender_id); return; }
   const views = { login: viewLogin, lernen: viewLernen, lerneinheit: viewLernEinheit, reise: viewReise, weltkarte: viewWeltkarte, reisepass: viewReisepass, route: viewRoute,
-    weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo, regeln: viewRegeln, advent: viewAdvent, gutscheine: viewGutscheine, adventeltern: viewAdventEltern };
+    weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lerneinst: viewLernEinst, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo, regeln: viewRegeln, advent: viewAdvent, gutscheine: viewGutscheine, adventeltern: viewAdventEltern };
   const fn = views[current.view] || (() => route('lernen'));
   try { await fn(current.arg); } catch (e) { if (live()) showError(e); }
 }

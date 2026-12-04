@@ -9233,50 +9233,25 @@ function lernZdStempelNeutral(z, kindId) {
 }
 // Über der Karte (bzw. ohne Karte über der Abflugtafel / dem Kopf): eigenes Element davor, die Karte selbst bleibt unberührt
 function lernZdEinsetzen(wurzel, d) {
-  if (!wurzel || !d) return; wurzel.querySelectorAll('.lr-zd').forEach((x) => x.remove());
+  if (!wurzel || !d) return;
+  // Entscheidung des Nutzers (4.12., Gegenprüfung 1419): „Fest über der Karte“ – der Stempel ist immer ein normales Element im Seitenfluss direkt über dem
+  // Kartenrahmen, nie eine Einblendung auf der Karte (keine Lage-, Ausweich- oder Beobachterlogik mehr). Die Karte wird um die feste Stempelhöhe niedriger (ihre Höhe setzt hoeheSetzen aus der Oberkante; rk-mit-ziel nur als Merkklasse),
+  // der Platz steht von Anfang an (auch bei „wird berechnet“; Ersetzen behält die Höhe). Ohne Ziel: kein Stempel, kein Leerraum. Die Detailzeile (zd-klein) klappt auf
+  // Antippen/Enter in der Zeile selbst auf – die Zeile hat eine feste Mindesthöhe, in die zwei Textzeilen passen, daher verschiebt sich dabei nichts.
+  const alt = wurzel.querySelector('.lr-zd'); const hatteFokus = !!alt && alt.contains(document.activeElement), warOffen = !!alt && alt.classList.contains('offen');
+  wurzel.querySelectorAll('.lr-zd').forEach((x) => x.remove()); wurzel.querySelector('.rk')?.classList.remove('rk-mit-ziel');
   d.ziel = lernZdAktuell(d.kind?.id, d.ziel, { kind: true }); const s = lernZdStempel(d.ziel, d.kind?.id ?? null); if (!s) return;
-  // 0.99.1 (Live-Fehler und Vorgabe des Nutzers): als kleine, halbtransparente Einblendung IN den Kartenrahmen (.rk-karte, absolut oben links neben dem
-  // Regel-Universum, nicht über den Knöpfen rechts) – kein eigener Platz im Seitenfluss, die Karte bleibt so groß wie ohne Ziel; im Vollbild an derselben Stelle.
-  // Antippen klappt die zweite Zeile auf/zu; Zieh-/Zoom-Gesten werden nur auf der eigenen kleinen Fläche abgefangen.
   const karte = wurzel.querySelector('.rk-karte');
   if (karte) {
-    s.classList.add('lr-zd-auf-karte'); const details = !!s.querySelector('.zd-klein'); // 1347 (b): nur mit Detailzeile auf-/zuklappbar
-    if (details) { s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); }
-    const umschalten = () => { if (!details || s.classList.contains('lr-zd-ueber-karte')) return; const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
-    s.addEventListener('click', (ev) => { ev.stopPropagation(); umschalten(); });
-    s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
-    for (const art of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel', 'dblclick', 'mousedown']) s.addEventListener(art, (ev) => ev.stopPropagation(), { passive: true });
-    karte.append(s);
-    // Platz für den Stempel (0.99.7, Live-Fehler F; Nachbesserung nach Gegenprüfung 1417): Kandidaten oben links – unter dem Regel-Universum, sonst ganz oben –,
-    // genommen wird der erste, der sich weder mit dem Regel-Universum noch mit dem Ortsblatt (.rk-blatt, liegt über dem Stempel) schneidet und im Kartenrahmen
-    // bleibt. Findet sich keiner, wird NIE eine ungeprüfte Stelle genommen: Der Stempel wechselt dann als normales Element in den Seitenfluss direkt ÜBER dem
-    // Kartenrahmen (lr-zd-ueber-karte, Detailzeile immer sichtbar) und kehrt in die Karte zurück, sobald dort (mit den zugeklappten Maßen) wieder Platz ist.
-    // Der Wechsel ist entprellt (Entscheidung muss WECHSEL_MS lang gleich bleiben – kein Flackern, solange das Ortsblatt auf- oder zugeht); die eigenen
-    // Umbauten werden den Beobachtern nicht gemeldet (takeRecords), die Karte selbst ändert ihre Größe dabei nicht (Höhe hängt nur vom Fenster ab).
-    const WECHSEL_MS = 160; let imFluss = false, zuMass = null, plan = null, uhr = null; const anker = karte.closest('.rk-koerper') || karte;
-    const platz = (hoch, sl, sb) => { const u = karte.querySelector('.rk-universum'); const kr = karte.getBoundingClientRect(); if (!kr.height) return null;
-      const hindern = [...karte.querySelectorAll('.rk-blatt, .rk-schwebe > *')].filter((e) => !e.hidden && e.getClientRects().length && e.getBoundingClientRect().width).map((e) => e.getBoundingClientRect());
-      const br = hindern.length ? { top: Math.min(...hindern.map((r) => r.top)) } : null; // Ortskarte(n) unten und Blatt: liegen über dem Stempel
-      const ur = u && u.getClientRects().length ? u.getBoundingClientRect() : null; const grenze = br ? br.top - kr.top - 6 : kr.height - 6; const sr = sl + sb; // Kästchen ohne Drehung genügt als Näherung
-      const frei = (top) => top + hoch <= grenze && top >= 2 && !(ur && sr + 2 > ur.left - kr.left && sl - 2 < ur.right - kr.left && top + hoch + 2 > ur.top - kr.top && top - 2 < ur.bottom - kr.top);
-      const kand = []; if (ur) kand.push(Math.round(ur.bottom - kr.top + 6)); kand.push(34, 10);
-      const top = kand.find(frei); return top === undefined ? null : top; };
-    const still = (f) => { f(); if (mo) mo.takeRecords(); };
-    const wechsle = (fluss, top) => { if (!s.isConnected) return; still(() => {
-      if (fluss) { imFluss = true; s.classList.remove('lr-zd-auf-karte', 'offen'); s.classList.add('lr-zd-ueber-karte'); s.style.top = ''; s.removeAttribute('tabindex'); s.removeAttribute('aria-expanded'); s.setAttribute('role', 'img'); anker.before(s); }
-      else { imFluss = false; s.classList.remove('lr-zd-ueber-karte'); s.classList.add('lr-zd-auf-karte'); if (details) { s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); } karte.append(s); s.style.top = `${top}px`; } }); };
-    const lage = () => { if (!s.isConnected) { clearTimeout(uhr); return; } const kr = karte.getBoundingClientRect(); if (!kr.height) return; let ziel; // ziel: 'fluss' | Zahl (top in der Karte)
-      if (!imFluss) { const gr = s.getBoundingClientRect(); const hoch = Math.ceil(Math.max(s.offsetHeight, gr.height)), sl = gr.left - kr.left;
-        if (!s.classList.contains('offen')) zuMass = { hoch, sl, sb: gr.width };
-        const top = platz(hoch, sl, gr.width); if (top !== null) { clearTimeout(uhr); plan = null; s.style.top = `${top}px`; return; } ziel = 'fluss'; }
-      else { const top = zuMass ? platz(zuMass.hoch, zuMass.sl, zuMass.sb) : null; if (top === null) { clearTimeout(uhr); plan = null; return; } ziel = top; }
-      if (plan === ziel || (typeof ziel === 'number' && typeof plan === 'number')) return; plan = ziel; clearTimeout(uhr);
-      uhr = setTimeout(() => { const z = plan; plan = null; if (!s.isConnected) return; if (z === 'fluss') { if (!imFluss) wechsle(true); } else if (imFluss) { const t2 = zuMass ? platz(zuMass.hoch, zuMass.sl, zuMass.sb) : null; if (t2 !== null) wechsle(false, t2); } lage(); }, WECHSEL_MS); };
-    let mo = null;
-    lage(); requestAnimationFrame(lage);
-    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { if (!s.isConnected) { ro.disconnect(); return; } lage(); }); ro.observe(karte); for (const e of karte.querySelectorAll('.rk-blatt, .rk-schwebe')) ro.observe(e); }
-    if (typeof MutationObserver === 'function') { mo = new MutationObserver(() => { if (!s.isConnected) { mo.disconnect(); return; } lage(); });
-      const u0 = karte.querySelector('.rk-universum'); if (u0) mo.observe(u0, { attributes: true, attributeFilter: ['style'] }); for (const e of karte.querySelectorAll('.rk-blatt, .rk-schwebe')) mo.observe(e, { attributes: true, attributeFilter: ['hidden'], childList: true }); mo.observe(s, { attributes: true, attributeFilter: ['class'] }); }
+    s.classList.add('lr-zd-fest'); const details = !!s.querySelector('.zd-klein'); // 1347 (b): nur mit Detailzeile auf-/zuklappbar
+    if (details) {
+      s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', String(warOffen)); s.classList.toggle('offen', warOffen);
+      const umschalten = () => { const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
+      s.addEventListener('click', umschalten);
+      s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
+    }
+    (karte.closest('.rk-koerper') || karte).before(s); (karte.closest('.rk') || wurzel).classList.add('rk-mit-ziel');
+    if (hatteFokus && details) s.focus({ preventScroll: true });
     return;
   }
   const ort = wurzel.querySelector('.lr-abflugtafel') || wurzel.querySelector('.lr-kopf');
@@ -9540,6 +9515,7 @@ const LERN_EI_LESEN = 'schule_einstellungen_lesen', LERN_EI_SETZEN = 'schule_ein
 const LERN_EI_BESETZT_MAX = 3; // Versuche mit derselben anfrage_id, danach „Gleich noch einmal“ von Hand
 const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Number(globalThis.lernEinstBesetztMs) : 1500);
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
+let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
   const w = lernEiWache; if (!w || !w.da() || w.frei || !w.dirty()) return;
   const a = ev.target.closest?.('a[href^="#"], #btn-back, #tabs button, #areas a'); if (!a || (a.matches('a[href]') && (a.target || a.getAttribute('href') === location.hash))) return;
@@ -9582,26 +9558,30 @@ function lernEinstSeite(k0, live) {
   const num = (v) => typeof v === 'number' && Number.isFinite(v);
   const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const K = { gruppen: k0.gruppen && typeof k0.gruppen === 'object' ? k0.gruppen : {}, stufen: k0.stufen && typeof k0.stufen === 'object' ? k0.stufen : {}, frei: (k0.freigegeben_stufen || []).map(Number), weitere: k0.weitere || {}, verlauf: Array.isArray(k0.verlauf) ? k0.verlauf : [] };
-  const regeln = k0.regeln.filter((r) => r && typeof r.schluessel === 'string'); const BY = new Map(regeln.map((r) => [r.schluessel, r]));
+  const blk0 = (b) => (typeof b === 'string' && b ? b : Array.isArray(b) && b.length === 1 && typeof b[0] === 'string' && b[0] ? b[0] : null); // Block nur als Text; alles andere = ohne Block
+  const regeln = k0.regeln.filter((r) => r && typeof r.schluessel === 'string').map((r) => ({ ...r, block: blk0(r.block) })); const BY = new Map(regeln.map((r) => [r.schluessel, r]));
   const gruppenIds = [...Object.keys(K.gruppen)]; for (const r of regeln) if (!gruppenIds.includes(r.gruppe)) gruppenIds.push(r.gruppe);
-  const bedienbar = (r) => r.einstellbar === 'ja' && r.schreibbar === true && r.typ === 'zahl' && num(r.min) && num(r.max) && num(r.schritt) && r.schritt > 0;
-  const start = (r) => (r.wert_vorhanden === false || !num(r.wert) ? (num(r.standard) ? r.standard : r.wert ?? null) : r.wert);
+  const unlesbar = (r) => r.typ === 'zahl' && r.wert_vorhanden !== false && !num(r.wert); // gespeicherter Wert mit unerwarteter Form: nie still durch den Standard verdecken
+  const bedienbar = (r) => r.einstellbar === 'ja' && r.schreibbar === true && r.typ === 'zahl' && !unlesbar(r) && num(r.min) && num(r.max) && num(r.schritt) && r.schritt > 0;
+  const start = (r) => (r.wert_vorhanden === false ? null : r.wert); // fehlende Regelzeile = KEIN Wert (weder Standard noch Rückfall)
   const saved = {}, draft = {}; const setzeSaved = (r, w, vorh, rev) => { saved[r.schluessel] = { wert: w, vorhanden: vorh, revision: rev }; };
   for (const r of regeln) { setzeSaved(r, start(r), r.wert_vorhanden !== false, r.revision); draft[r.schluessel] = start(r); }
-  const E = { auf: new Set(), offen: new Set(), q: '', nurG: false, nurO: false, verlauf: K.verlauf, weitere: K.weitere };
+  const E = { angebot: lernEiEntwurf && Object.keys(lernEiEntwurf).some((k) => BY.has(k)) ? lernEiEntwurf : null, auf: new Set(), offen: new Set(), q: '', nurG: false, nurO: false, verlauf: K.verlauf, weitere: K.weitere };
   const erste = gruppenIds.includes('besprechen') ? 'besprechen' : gruppenIds[0]; if (erste) E.offen.add(erste);
   const U = new Map();
   const einheitId = (r) => (r.block ? 'b:' + r.block : 'k:' + r.schluessel);
   const unit = (r) => { const id = einheitId(r); if (!U.has(id)) U.set(id, { id, st: 'sauber', keys: regeln.filter((x) => bedienbar(x) && (r.block ? x.block === r.block : x.schluessel === r.schluessel)).map((x) => x.schluessel), fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null, bestaetigt: false, zeit: '' }); return U.get(id); };
+  const fehlt = (r) => saved[r.schluessel].vorhanden === false; // keine Zeile in schule.regel
+  const leer = (r) => fehlt(r) && draft[r.schluessel] === null;
   const dirty = (r) => bedienbar(r) && !gleich(draft[r.schluessel], saved[r.schluessel].wert);
   const BUSY = ['speichert', 'ungewiss', 'abgelehnt', 'veraltet', 'besetzt'];
   const beschaeftigt = (r) => bedienbar(r) && (dirty(r) || BUSY.includes(unit(r).st));
-  const aenderlich = (r) => !gleich(saved[r.schluessel].wert, r.standard);
+  const aenderlich = (r) => fehlt(r) || !gleich(saved[r.schluessel].wert, r.standard);
   const einheit = (r) => (r.einheit ? (r.einheit.startsWith('.') ? r.einheit : ' ' + r.einheit) : '');
   const fmt = (r, v) => (v === null || v === undefined ? 'kein Wert' : num(v) ? `${v}${einheit(r)}` : typeof v === 'boolean' ? (v ? 'an' : 'aus') : typeof v === 'string' ? v : JSON.stringify(v));
   const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const sperrText = (r) => (r.einstellbar !== 'ja' ? 'Gesperrt: wird nicht über diese Seite geändert.' : r.schreibbar !== true ? (num(Number(r.stufe)) && r.stufe && !K.frei.includes(Number(r.stufe)) ? `Gesperrt: kommt mit Stufe ${r.stufe}.` : 'Gesperrt.') : 'Dieser Werttyp ist in dieser App-Version nicht bedienbar.');
-  const pruefe = (r) => { const v = draft[r.schluessel];
+  const sperrText = (r) => (unlesbar(r) && r.einstellbar === 'ja' && r.schreibbar === true ? 'Gesperrt: Der gespeicherte Wert hat eine unerwartete Form (unlesbarer Wert) und wird hier nicht überschrieben.' : r.einstellbar !== 'ja' ? 'Gesperrt: wird nicht über diese Seite geändert.' : r.schreibbar !== true ? (num(Number(r.stufe)) && r.stufe && !K.frei.includes(Number(r.stufe)) ? `Gesperrt: kommt mit Stufe ${r.stufe}.` : 'Gesperrt.') : 'Dieser Werttyp ist in dieser App-Version nicht bedienbar.');
+  const pruefe = (r) => { const v = draft[r.schluessel]; if (v === null && fehlt(r)) return '';
     if (!num(v)) return 'Bitte eine Zahl eingeben.'; if (!Number.isInteger(v)) return 'Bitte eine ganze Zahl eingeben.';
     if (v < r.min || v > r.max) return `Erlaubt ist ${r.min} bis ${r.max}${einheit(r)}.`;
     if ((v - r.min) % r.schritt !== 0) return `Nur in Schritten von ${r.schritt} (ab ${r.min}).`; return ''; };
@@ -9620,27 +9600,32 @@ function lernEinstSeite(k0, live) {
   // ---- Bausteine ----
   const wurzel = el('div', { class: 'ei' }); const gruppenBox = el('div', { class: 'ei-gruppen' }); const statusEl = el('p', { class: 'ei-status', role: 'status', 'aria-live': 'polite' });
   const da = () => document.body.contains(wurzel);
+  const angebotBox = el('div', { class: 'ei-angebot' });
   const fokusOrt = () => document.activeElement?.dataset?.ei || null;
   const fokusSetzen = (ids) => { for (const id of [ids].flat().filter(Boolean)) { const e = wurzel.querySelector(`[data-ei="${CSS.escape(id)}"]:not(:disabled)`); if (e) { e.focus({ preventScroll: true }); return; } } };
   const gesamtDirty = () => regeln.some(beschaeftigt);
-  lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) weiter(); }) };
+  lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) { lernEiEntwurf = null; weiter(); } }) };
 
-  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ok = num(v), gesperrt = u.st === 'speichert' || u.st === 'ungewiss';
-    const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: gesperrt || !ok || v <= r.min, onclick: () => setze(key, Math.max(r.min, v - r.schritt), [key + ':minus', key + ':plus']) }, '−');
-    const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: gesperrt || !ok || v >= r.max, onclick: () => setze(key, Math.min(r.max, v + r.schritt), [key + ':plus', key + ':minus']) }, '+');
-    const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: ok ? String(v) : '', disabled: gesperrt,
-      oninput: (ev) => { draft[key] = ev.target.value === '' ? NaN : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
+  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), ok = num(v) || (ln && num(r.standard)), gesperrt = ['speichert', 'ungewiss', 'besetzt'].includes(u.st); // in diesen Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
+    const ziel = (d) => (ln ? r.standard : Math.min(r.max, Math.max(r.min, v + d)));
+    const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: gesperrt || !ok || (num(v) && v <= r.min), onclick: () => setze(key, ziel(-r.schritt), [key + ':minus', key + ':plus']) }, '−');
+    const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: gesperrt || !ok || (num(v) && v >= r.max), onclick: () => setze(key, ziel(r.schritt), [key + ':plus', key + ':minus']) }, '+');
+    const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: num(v) ? String(v) : '', placeholder: ln ? 'kein Wert' : '', disabled: gesperrt,
+      oninput: (ev) => { draft[key] = ev.target.value === '' ? (fehlt(r) ? null : NaN) : Number(ev.target.value); if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } leicht(r); } });
     return el('span', { class: 'ei-st', role: 'group', 'aria-label': r.titel }, minus, eingabe, plus, r.einheit ? el('span', { class: 'ei-einh' }, r.einheit.replace(/^\. /, '. ')) : null); };
   const setze = (key, v, fokus) => { const r = BY.get(key), u = unit(r); draft[key] = v; if (u.st === 'ok' || u.st === 'abgelehnt') { u.st = 'sauber'; u.fehler = {}; } zeichne(fokus); };
   const infoNodes = (r) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), n = [];
     if (r.erklaerung) n.push(el('p', { class: 'ei-erkl' }, r.erklaerung));
-    const abw = !gleich(draft[key], r.standard);
-    n.push(el('p', { class: 'ei-std' }, el('span', {}, 'Standard: ', el('b', {}, fmt(r, r.standard))), lock ? el('span', {}, ' · kein Zurücksetzen, solange gesperrt')
-      : abw ? el('button', { type: 'button', class: 'ei-link', 'data-ei': key + ':std', 'aria-label': `${r.titel} auf Standard zurücksetzen`, disabled: u.st === 'speichert' || u.st === 'ungewiss', onclick: () => setze(key, r.standard, [key + ':std', key + ':info']) }, 'Zurücksetzen') : el('span', {}, ' · steht auf Standard')));
+    const abw = !gleich(draft[key], r.standard), gesp = !lock && ['speichert', 'ungewiss', 'besetzt'].includes(u.st);
+    const stdKnopf = (text) => el('button', { type: 'button', class: 'ei-link', 'data-ei': key + ':std', 'aria-label': text === 'Zurücksetzen' ? `${r.titel} auf Standard zurücksetzen` : `${r.titel}: ${text}`, disabled: gesp, onclick: () => setze(key, r.standard, [key + ':std', key + ':info']) }, text);
+    n.push(el('p', { class: 'ei-std' }, el('span', {}, 'Standard: ', el('b', {}, fmt(r, r.standard))), lock ? el('span', {}, unlesbar(r) ? ' · kein Zurücksetzen, solange der gespeicherte Wert nicht lesbar ist' : ' · kein Zurücksetzen, solange gesperrt')
+      : leer(r) ? el('span', {}, ' · Es ist noch kein Wert gespeichert. ', num(r.standard) ? stdKnopf(`Standard ${fmt(r, r.standard)} als festen Wert setzen`) : null)
+      : fehlt(r) ? el('span', {}, ' · wird als fester Wert gespeichert, sobald du speicherst')
+      : abw ? stdKnopf('Zurücksetzen') : el('span', {}, ' · steht auf Standard')));
     const z = zuletzt(key); if (z) n.push(el('p', {}, `Zuletzt geändert: ${wann(z.am)} (${wer(z)}).`));
     if (!lock) n.push(el('p', {}, `Erlaubt: ${r.min} bis ${r.max}${einheit(r)}${r.schritt > 1 ? `, in Schritten von ${r.schritt}` : ''}.`));
     else { if (r.stufe && K.stufen[r.stufe]) n.push(el('p', {}, `Stufe ${r.stufe}: ${K.stufen[r.stufe]}.`)); for (const f of [r.stufe_grund, r.begruendung]) if (f) n.push(el('p', {}, f)); }
-    if (r.wert_vorhanden === false) n.push(el('p', {}, 'Noch kein gespeicherter Wert: Es gilt der Rückfall im Programm.'));
+    if (fehlt(r)) n.push(el('p', {}, 'Kein Wert gespeichert – wirksam ist ein Rückfall im Programm (unbekannt). Der Standard gilt erst, wenn er als fester Wert gespeichert ist.'));
     n.push(el('p', {}, `Wirkt ab: ${r.wirkung_ab || 'sofort'}${r.wirkung_hinweis ? '. ' + r.wirkung_hinweis : ''}`));
     if (r.risiko && r.risiko !== 'niedrig') n.push(el('p', { class: r.risiko === 'hoch' ? 'ei-warn' : '' }, `Risiko ${r.risiko}${r.risiko_grund ? ': ' + r.risiko_grund : ''}${r.risiko === 'hoch' ? '. Vor dem Speichern kommt eine Rückfrage.' : '.'}`));
     for (const a of Array.isArray(r.abhaengigkeit) ? r.abhaengigkeit : []) if (a?.text) n.push(el('p', { class: 'ei-dep' }, 'Abhängigkeit: ' + a.text));
@@ -9648,6 +9633,7 @@ function lernEinstSeite(k0, live) {
   const metaNodes = (r) => { const key = r.schluessel, u = unit(r), n = [];
     const fe = dirty(r) || !num(draft[key]) ? pruefe(r) : ''; if (fe && u.st !== 'speichert') n.push(el('p', { class: 'ei-fehler', role: 'alert' }, fe));
     if (u.fehler[key]) n.push(el('p', { class: 'ei-fehler', role: 'alert' }, 'Nicht gespeichert: ' + u.fehler[key]));
+    if (leer(r) && u.keys.length > 1 && u.keys.some((x) => dirty(BY.get(x)))) n.push(el('p', { class: 'ei-fehler', role: 'alert' }, 'Dieser Wert gehört zum Block und hat noch keinen gespeicherten Wert: bitte auch ihn festlegen.'));
     const v = u.veraltet[key]; if (v) n.push(el('p', { class: 'ei-veraltet', role: 'alert' }, el('b', {}, 'Der Wert wurde inzwischen geändert. '), `Jetzt gespeichert: ${fmt(r, v.wert)} (Revision ${v.revision}). Dein Wert: ${fmt(r, draft[key])}.`));
     return n; };
   const aktNodes = (u) => { const rs = u.keys.map((x) => BY.get(x)); const n = rs.filter(dirty).length, fe = rs.find((r) => dirty(r) && pruefe(r) || !num(draft[r.schluessel])); const blk = u.keys.length > 1; const out = [];
@@ -9666,19 +9652,19 @@ function lernEinstSeite(k0, live) {
   const regEl = (r, imBlock) => { const key = r.schluessel, lock = !bedienbar(r), u = lock ? null : unit(r), auf = E.auf.has(key); const st = lock ? 'gesp' : u.st === 'ok' ? 'ok' : u.st === 'ungewiss' || u.st === 'besetzt' ? 'ungewiss' : u.st === 'abgelehnt' || u.st === 'veraltet' ? 'abgelehnt' : dirty(r) ? 'dirty' : '';
     const marken = [lock ? el('span', { class: 'ei-marke grau' }, 'gesperrt') : null, !lock && r.risiko === 'hoch' ? el('span', { class: 'ei-marke err' }, 'Risiko hoch') : !lock && r.risiko === 'mittel' ? el('span', { class: 'ei-marke warn' }, 'Risiko mittel') : null];
     const info = el('button', { type: 'button', class: 'ei-link ei-infoknopf', 'data-ei': key + ':info', 'aria-expanded': String(auf), 'aria-controls': 'ei-e-' + key, 'aria-label': `${r.titel}: ${auf ? 'Info zuklappen' : 'Info aufklappen'}`, onclick: () => { if (E.auf.has(key)) E.auf.delete(key); else E.auf.add(key); zeichne([key + ':info']); } }, auf ? 'Zu' : 'Info');
-    const bed = el('div', { class: 'ei-bed' }, lock ? el('span', { class: 'ei-fest' }, fmt(r, saved[key].wert)) : kontrolle(r, u), info);
+    const bed = el('div', { class: 'ei-bed' }, lock ? el('span', { class: 'ei-fest' }, unlesbar(r) ? 'unlesbarer Wert' : fmt(r, saved[key].wert)) : kontrolle(r, u), info);
     return el('article', { class: `ei-reg${st ? ' ' + st : ''}${auf ? ' auf' : ''}`, id: 'ei-r-' + key, 'data-k': key },
-      el('div', { class: 'ei-kopf' }, el('h3', {}, r.titel), ...marken), bed, lock ? el('p', { class: 'ei-sperr' }, sperrText(r)) : null,
+      el('div', { class: 'ei-kopf' }, el('h3', {}, r.titel), ...marken), bed, !lock && fehlt(r) ? el('p', { class: 'ei-fehlt' }, 'Kein Wert gespeichert – wirksam ist ein Rückfall im Programm (unbekannt).') : null, lock ? el('p', { class: 'ei-sperr' }, sperrText(r)) : null,
       el('div', { class: 'ei-info', id: 'ei-e-' + key, hidden: !auf }, ...(auf ? infoNodes(r) : [])), lock ? null : el('div', { class: 'ei-meta', id: 'ei-m-' + key }, ...metaNodes(r)), !lock && !imBlock ? aktBox(u) : null); };
   const blockEl = (blk, rs) => { const ms = regeln.filter((x) => x.block === blk && bedienbar(x)); const u = ms.length ? unit(ms[0]) : null;
     return el('div', { class: 'ei-block', id: 'ei-u-' + blk }, el('p', { class: 'ei-blk-t' }, 'Diese Werte hängen zusammen und werden gemeinsam gespeichert.'), ...rs.map((r) => regEl(r, true)), u ? aktBox(u) : null); };
-  const passt = (r) => { if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
+  const passt = (r) => { if (bedienbar(r) && ['veraltet', 'besetzt', 'ungewiss', 'speichert', 'abgelehnt'].includes(unit(r).st)) return true; /* Konflikte und offene Zustände bleiben trotz Filter sichtbar */ if (E.nurG && !aenderlich(r)) return false; if (E.nurO && !beschaeftigt(r)) return false;
     if (E.q) return norm(E.q).split(/\s+/).filter(Boolean).every((w) => norm(`${r.titel} ${r.erklaerung || ''} ${r.untergruppe || ''}`).includes(w)); return true; };
   const filterAktiv = () => !!(E.q || E.nurG || E.nurO);
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
     const offen = filterAktiv() || E.offen.has(gid); const nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length, nS = alle.filter((r) => !bedienbar(r)).length; const kinder = []; let ug = null; const fertig = new Set();
     if (offen) for (const r of sicht) { if (r.untergruppe && r.untergruppe !== ug) { ug = r.untergruppe; kinder.push(el('p', { class: 'ei-ug' }, ug)); }
-      if (r.block && bedienbar(r)) { if (!fertig.has(r.block)) { fertig.add(r.block); kinder.push(blockEl(r.block, sicht.filter((x) => x.block === r.block))); } } else kinder.push(regEl(r, false)); }
+      if (r.block && regeln.some((x) => x.block === r.block && bedienbar(x))) { if (!fertig.has(r.block)) { fertig.add(r.block); kinder.push(blockEl(r.block, sicht.filter((x) => x.block === r.block))); } } else kinder.push(regEl(r, false)); }
     return el('section', { class: 'ei-gruppe', id: 'ei-g-' + gid }, el('h2', {}, el('button', { type: 'button', class: 'ei-gk', 'data-ei': 'g:' + gid, 'aria-expanded': String(offen), 'aria-controls': 'ei-gb-' + gid,
       onclick: () => { if (E.offen.has(gid)) E.offen.delete(gid); else E.offen.add(gid); zeichne(['g:' + gid]); } }, el('span', { class: 'ei-pf', 'aria-hidden': 'true' }, '▶'),
       el('span', { class: 'ei-tt' }, el('b', {}, K.gruppen[gid] || gid), el('span', {}, `${filterAktiv() ? sicht.length + ' von ' + alle.length : alle.length} Einstellungen${nS ? ` · ${nS} gesperrt` : ''}`)),
@@ -9699,13 +9685,20 @@ function lernEinstSeite(k0, live) {
       const a = v.alt_vorhanden === false ? 'kein Wert' : r ? fmt(r, v.alt) : String(v.alt), b = v.neu_vorhanden === false ? 'gelöscht' : r ? fmt(r, v.neu) : String(v.neu);
       return el('li', { class: 'ei-v' + (v.art === 'aussen' ? ' aussen' : '') }, el('span', { class: 'wann' }, `${wann(v.am)} · ${wer(v)}${v.wirkt_ab ? ' · wirkt ab: ' + v.wirkt_ab : ''}${gr.get(v.gruppe_nr) > 1 ? ` · gemeinsam gespeichert (${gr.get(v.gruppe_nr)} Werte)` : ''}`),
         el('span', { class: 'was' }, r ? r.titel : v.schluessel), el('span', { class: 'wert' }, `${a} → ${b}`)); }) : [el('li', { class: 'ei-v' }, 'Noch keine Änderungen.')])); };
-  function zeichne(fokus) { const f = fokus || fokusOrt(); const alle = gruppenIds.map(gruppeEl).filter(Boolean);
+  const merke = () => { const e = {}; for (const r of regeln) { if (!bedienbar(r) || !dirty(r) || !num(draft[r.schluessel]) || !['sauber', 'abgelehnt', 'ok'].includes(unit(r).st)) continue; e[r.schluessel] = { wert: draft[r.schluessel], basisWert: saved[r.schluessel].wert, basisRev: saved[r.schluessel].revision }; }
+    lernEiEntwurf = Object.keys(e).length ? e : E.angebot || null; };
+  const angebotZeichnen = () => { const a = E.angebot; if (!a) { lernErsetze(angebotBox, ...(E.notiz ? [el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, E.notiz))] : [])); return; } const ks = Object.keys(a).filter((k) => BY.has(k));
+    lernErsetze(angebotBox, el('div', { class: 'ei-entwurf', role: 'status' }, el('p', {}, el('b', {}, `Nicht gespeicherte Eingaben von vorhin (${ks.length}): `), ks.map((k) => BY.get(k).titel).join('; ') + '.'),
+      el('div', { class: 'ei-zeile' }, el('button', { type: 'button', class: 'primary', 'data-ei': 'entwurf:ja', onclick: () => { let n = 0, aus = 0; for (const k of ks) { const r = BY.get(k), x = a[k]; if (bedienbar(r) && saved[k].revision === x.basisRev && gleich(saved[k].wert, x.basisWert)) { draft[k] = x.wert; E.offen.add(r.gruppe); n++; } else aus++; }
+          E.angebot = null; const msg = `${n} Eingabe${n === 1 ? '' : 'n'} wiederhergestellt${aus ? `; ${aus} nicht, weil der Wert inzwischen geändert wurde` : ''}.`; E.notiz = aus ? msg : ''; statusEl.textContent = msg; zeichne(); } }, 'Wiederherstellen'),
+        el('button', { type: 'button', class: 'secondary', 'data-ei': 'entwurf:nein', onclick: () => { E.angebot = null; E.notiz = ''; statusEl.textContent = 'Eingaben verworfen.'; zeichne(['q']); } }, 'Verwerfen')))); };
+  function zeichne(fokus) { const f = fokus || fokusOrt(); merke(); angebotZeichnen(); const alle = gruppenIds.map(gruppeEl).filter(Boolean);
     lernErsetze(gruppenBox, ...(alle.length ? alle : [el('div', { class: 'ei-leer' }, el('p', {}, 'Keine Einstellung gefunden.'), el('button', { type: 'button', class: 'secondary', 'data-ei': 'alles', onclick: () => { E.q = ''; E.nurG = false; E.nurO = false; suche.value = ''; zeichne(['q']); } }, 'Filter zurücksetzen'))]));
     kopfzeile(); verlaufZeichnen(); if (f) fokusSetzen(f); }
   function leicht(r) { const u = unit(r); for (const x of u.keys.map((y) => BY.get(y))) { const art = wurzel.querySelector('#ei-r-' + CSS.escape(x.schluessel)); if (!art) continue;
       art.classList.toggle('dirty', dirty(x) && !['ok', 'ungewiss', 'abgelehnt'].includes(u.st)); lernErsetze(art.querySelector('.ei-meta'), ...metaNodes(x));
       const v = draft[x.schluessel], ok = num(v); const mi = art.querySelector('[data-ei$=":minus"]'), pl = art.querySelector('[data-ei$=":plus"]'); if (mi) mi.disabled = !ok || v <= x.min; if (pl) pl.disabled = !ok || v >= x.max; }
-    const box = wurzel.querySelector('#ei-a-' + u.id.replace(/\W/g, '_')); if (box) lernErsetze(box, ...aktNodes(u)); kopfzeile(); }
+    const box = wurzel.querySelector('#ei-a-' + u.id.replace(/\W/g, '_')); if (box) lernErsetze(box, ...aktNodes(u)); kopfzeile(); merke(); }
   const verwerfen = (u) => { for (const key of u.keys) draft[key] = saved[key].wert; Object.assign(u, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); statusEl.textContent = 'Änderung verworfen.'; zeichne(); };
   const uebernehmen = (u) => { for (const [key, a] of Object.entries(u.veraltet)) { setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); draft[key] = a.wert; } u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = u.keys.some((x) => dirty(BY.get(x))) ? 'sauber' : 'sauber'; statusEl.textContent = 'Aktuellen Wert übernommen.'; zeichne(); };
   const trotzdem = (u) => { for (const [key, a] of Object.entries(u.veraltet)) setzeSaved(BY.get(key), a.wert, a.wert_vorhanden !== false, a.revision); u.veraltet = {}; u.fehler = {}; u.nutzlast = null; u.st = 'sauber'; senden(u); };
@@ -9724,6 +9717,7 @@ function lernEinstSeite(k0, live) {
     zeichne([u.id + ':speichern', u.keys[0] + ':eingabe']); }
   async function senden(u, { wiederholung = false } = {}) {
     if (u.st === 'speichert') return; let nutz;
+    if (wiederholung && u.nutzlast && !u.nutzlast.aenderungen.every((a) => gleich(draft[a.schluessel], a.wert))) { u.nutzlast = null; u.st = 'sauber'; statusEl.textContent = 'Die Eingabe hat sich geändert: Bitte neu speichern.'; if (da()) zeichne(); return; } // nie eine alte Nutzlast senden
     if (wiederholung && u.nutzlast) nutz = u.nutzlast;
     else { const rs = u.keys.map((x) => BY.get(x)).filter(dirty); if (!rs.length || rs.some((r) => pruefe(r))) return;
       let best = false; if (rs.some((r) => r.risiko === 'hoch')) { const ok = await lernEiDialog({ titel: 'Wirklich speichern?', gefahr: true, ja: 'Ja, speichern', nein: 'Abbrechen',
@@ -9749,9 +9743,10 @@ function lernEinstSeite(k0, live) {
       if (Object.keys(u.veraltet).length) { u.st = 'veraltet'; statusEl.textContent = 'Der Wert wurde inzwischen geändert.'; return fertig([u.id + ':trotzdem']); }
       u.st = 'abgelehnt'; if (fe.some((e) => e.code === 'EINST_ANFRAGE_ANDERS')) u.nutzlast = null; else u.nutzlast = null; if (!u.msg && !Object.keys(u.fehler).length) u.msg = 'Der Server hat die Änderung abgelehnt.';
       statusEl.textContent = 'Nicht gespeichert: ' + (u.msg || Object.values(u.fehler)[0]); return fertig([u.keys[0] + ':eingabe']); }
-    // Erfolg: neue Revision übernehmen
+    // Erfolg nur bei vollständiger positiver Antwort: ok === true und zu JEDER gesendeten Änderung ein Eintrag mit Revision; sonst „Ausgang ungewiss“ (gleiche anfrage_id wiederholbar)
     const eintraege = Array.isArray(r?.aenderungen) ? r.aenderungen : [];
-    for (const a of nutz.aenderungen) { const e = eintraege.find((x) => x.schluessel === a.schluessel); setzeSaved(BY.get(a.schluessel), a.wert, true, e && e.revision !== undefined ? e.revision : a.revision); draft[a.schluessel] = a.wert; }
+    if (!(r && r.ok === true && nutz.aenderungen.every((a) => { const e = eintraege.find((x) => x && x.schluessel === a.schluessel); return e && num(e.revision); }))) { u.st = 'ungewiss'; statusEl.textContent = 'Ausgang ungewiss: Die Antwort des Servers war unvollständig.'; return fertig([u.id + ':pruefen']); }
+    for (const a of nutz.aenderungen) { const e = eintraege.find((x) => x.schluessel === a.schluessel); setzeSaved(BY.get(a.schluessel), a.wert, true, e.revision); draft[a.schluessel] = a.wert; }
     u.st = 'ok'; u.zeit = hhmm(); u.nutzlast = null; u.hinweise = Array.isArray(r?.hinweise) ? r.hinweise : []; u.msg = r?.geaendert === false ? 'Nichts geändert: Der Wert war schon so gespeichert.' : '';
     statusEl.textContent = `Gespeichert: ${u.keys.map((x) => BY.get(x)).filter((x) => nutz.aenderungen.some((a) => a.schluessel === x.schluessel)).map((x) => x.titel).join(', ')}.`;
     lernVergessen(); lernWackeltZahl = null; fertig([u.keys[0] + ':eingabe', u.keys[0] + ':info']); await nachlesen(); }
@@ -9759,6 +9754,7 @@ function lernEinstSeite(k0, live) {
   lernErsetze(main, lernAnhaengen(wurzel,
     el('section', { class: 'ei-kopf-seite' }, el('p', { class: 'ei-ey' }, 'NUR FÜR ELTERN UND LEHRER'), el('h2', {}, 'Einstellungen'), el('p', { class: 'ei-alle' }, 'Diese Einstellungen gelten für alle Kinder gemeinsam.'),
       el('p', { class: 'muted small' }, 'Jeder Wert wird einzeln gespeichert, zusammengehörende Werte eines Blocks gemeinsam. „Info“ zeigt, was ein Wert bewirkt. Gesperrte Werte sind nur zum Lesen da.')),
+    angebotBox,
     el('div', { class: 'ei-tools', role: 'search' }, el('label', { class: 'sr-only', for: 'ei-q' }, 'Einstellung suchen'), lernAnhaengen(suche, null), el('div', { class: 'ei-filter', role: 'group', 'aria-label': 'Filter' }, chipG, chipO), statusEl),
     gruppenBox, fuss, el('p', { class: 'ei-fuss' }, 'Werte für das Zieldatum (Lerntage je Woche, Tempo, Mindest-Lerntage) stellst du je Ziel ein, nicht hier.'),
     el('section', { class: 'ei-verlauf', 'aria-labelledby': 'ei-vh' }, el('h2', { id: 'ei-vh' }, 'Verlauf der Änderungen'), el('p', { class: 'muted small' }, 'Neueste zuerst; Änderungen von außen stehen als „von außen (Paket)“.'), verlaufBox)));

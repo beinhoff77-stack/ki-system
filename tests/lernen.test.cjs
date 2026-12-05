@@ -12605,7 +12605,7 @@ test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: 
   einstSchalterAn = false; besprSchalterAn = false;
   try {
     const platte = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = true;/, 'ausgeliefert (COCKPIT-S4): an – hier liefert der Testserver ihn ausdrücklich als false aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
+    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert (0.99.12 ohne Teil A, 1480): aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
     const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
     assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte.replace('const LERN_BESPR_NEHMEN_AN = true;', 'const LERN_BESPR_NEHMEN_AN = false;'), 'der Testserver ändert in lernen.js nur den zweiten Schalter (false)');
     assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, LERN_BESPR_NEHMEN_AN]).then((x) => x.join()), 'false,false', 'beide Schalter im laufenden Code aus');

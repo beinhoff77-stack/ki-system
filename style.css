@@ -6963,3 +6963,4 @@ button[aria-busy="true"]::before { content: ''; }
 .wc-leiste button[aria-busy="true"], .wc-ra button[aria-busy="true"], .bs-fertig[aria-busy="true"] { filter: brightness(.82); cursor: progress; opacity: 1; display: inline-flex; align-items: center; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .wc-dreh, button[aria-busy="true"]::before { animation: none; border-right-color: currentColor; } }
 .wc-leiste button[aria-busy="true"]:disabled { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bs-etappe .bs-grund { display: block; line-height: 1.6; } .bs-etappe .bs-grund .bs-marke { display: inline-block; }

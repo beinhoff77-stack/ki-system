@@ -1,0 +1,1579 @@
+{
+ "stand": "2026-12-05",
+ "hinweis": "gesichert = gelesen/gezählt; Urteil = Einschätzung nach Lesen der Kandidaten; annahme/nicht geprüft getrennt ausgewiesen",
+ "etappen": [
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "schaetzen",
+   "titel": "Wurzeln einschätzen",
+   "n_aufgaben": 39,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "zahlen.wurzeln_basis/abschaetzen (Gym 9, RS 9, IB 1); zahlen.reell/eingrenzen",
+   "beleg": "„Zwischen welchen aufeinanderfolgenden Zahlen liegt √73?“ (Regel: Quadratzahlen links und rechts suchen); Fallzeit-Wurzel „zwischen welchen ganzen Sekunden“.",
+   "fehlt": "Ordnen von Wurzeln mit Dezimalzahlen (√50, 7,2, 7) nicht belegt",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "groessen.einheiten"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "grundform",
+   "titel": "x² = a lösen",
+   "n_aufgaben": 41,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "gleichungen.quadratisch/reinquadratisch (40 Aufg., Gym 9, RS 9, IB 4); gleichungen.potenz/gerade",
+   "beleg": "„Löse x² − 169 = 0“, „Welche Lösungsmenge hat 2x² + 98 = 0?“, Fehlerbild „x = ±√5 bei 5x² = 5“. 48 Aufgaben des Entwurfs haben dort dasselbe Muster (Zahlen maskiert), 2 sind wörtlich gleich.",
+   "fehlt": "nichts Wesentliches",
+   "wortgleiche_fragen_gesamt": 3,
+   "wortgleich_nach_etappe": [
+    [
+     "gleichungen.quadratisch",
+     "reinquadratisch",
+     2
+    ],
+    [
+     "gleichungen.potenz",
+     "gerade",
+     1
+    ]
+   ],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Schlüsselvergleich übersieht diese Etappe (anderer Schlüssel „reinquadratisch“)"
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "umformen",
+   "titel": "Erst nach x² auflösen",
+   "n_aufgaben": 42,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "gleichungen.quadratisch/reinquadratisch (58 Muster-Treffer); gleichungen.potenz/umformen",
+   "beleg": "„Löse 5x² − 320 = 0“, „0,5x² = 8“, „3x² = 12“, „3x⁴ + 9 = 57“.",
+   "fehlt": "nichts Wesentliches",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "funktionen.quadratisch",
+    "gleichungen.potenz",
+    "gleichungen.trig",
+    "gleichungen.ungleichungen"
+   ],
+   "schluessel_treffer_echt": [
+    "gleichungen.potenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "gerundet",
+   "titel": "Lösungen runden",
+   "n_aufgaben": 39,
+   "urteil": "teilweise",
+   "wo": "gleichungen.potenz/naeherung (x³ = 83, x⁴ = 194 mit Taschenrechner gerundet; Gym 9, RS 10); zahlen.reell/heron",
+   "beleg": "„Löse x³ = 83. Runde auf zwei Nachkommastellen.“",
+   "fehlt": "x² = a mit gerundeter Lösung (±) und exakte Schreibweise ±√a als Ziel; keine einzige Aufgabe „x² = a, runden“ in freigegebenen Themen gefunden (Regex-Suche)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "klammer",
+   "titel": "Quadrat einer Klammer: (x − p)² = q",
+   "n_aufgaben": 40,
+   "urteil": "teilweise",
+   "wo": "gleichungen.quadratisch/reinquadratisch (4 Aufgaben (x±p)² = q, nur Stufe 3); gleichungen.potenz/umformen (1); gleichungen.quadratisch/ergaenzung",
+   "beleg": "„Löse (x + 2)² = 25“; Fehlerbild „x + 9 = 2, also x = −7“.",
+   "fehlt": "eigene Karte mit Stufe 1 und 2 für (x − p)² = q und Mischformen 4(x − 7)² − 17 = 19",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "sachaufgabe",
+   "titel": "Sachaufgaben mit x² = a",
+   "n_aufgaben": 38,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "zahlen.wurzeln_basis/wurzel_sache; gleichungen.potenz/sachaufgabe; gleichungen.wurzel/sachaufgabe (Fallzeit); gleichungen.quadratisch/sachaufgabe",
+   "beleg": "„Quadratischer Platz 625 m²: Umfang?“, „Würfelkante aus 1 331 dm³“, „Stein fällt 2 s: Höhe?“",
+   "fehlt": "Fallweg s = 5·t² genau in dieser Form nur als t = √(h:5) in gleichungen.wurzel",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "gleichungen.lgs2",
+    "gleichungen.lgs3",
+    "gleichungen.potenz",
+    "gleichungen.quadratisch",
+    "gleichungen.ungleichungen",
+    "gleichungen.wurzel"
+   ],
+   "schluessel_treffer_echt": [
+    "gleichungen.potenz",
+    "gleichungen.quadratisch",
+    "gleichungen.wurzel"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "kuerzen",
+   "titel": "Verhältnisse kürzen",
+   "n_aufgaben": 38,
+   "urteil": "identisch vorhanden",
+   "wo": "bruch.brueche/verhaeltnis_kuerzen (Gym 6, RS 6, IB 1)",
+   "beleg": "Entwurf und Gast zeigen dieselbe Karte (Regel gleich) und dieselben Aufgaben: „Zoo: 27 Erwachsene, 63 Kinder, Verhältnis gekürzt“, „Kürze 105 : 180“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 35,
+   "wortgleich_nach_etappe": [
+    [
+     "bruch.brueche",
+     "verhaeltnis_kuerzen",
+     35
+    ]
+   ],
+   "schluessel_treffer": [
+    "bruch.brueche",
+    "terme.bruchterme"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Schlüssel „kuerzen“ trifft bruch.brueche/kuerzen (Brüche kürzen) – falscher Treffer; der echte liegt unter „verhaeltnis_kuerzen“"
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "gleichwertig",
+   "titel": "Gleichwertige Verhältnisse",
+   "n_aufgaben": 39,
+   "urteil": "identisch vorhanden",
+   "wo": "bruch.brueche/gleichwertig",
+   "beleg": "„Ergänze: 5 : 8 = 45 : □“, Mischung A/B Sirup, Fehlerbild „zu beiden Zahlen 8 addiert“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 31,
+   "wortgleich_nach_etappe": [
+    [
+     "bruch.brueche",
+     "gleichwertig",
+     31
+    ]
+   ],
+   "schluessel_treffer": [
+    "bruch.brueche"
+   ],
+   "schluessel_treffer_echt": [
+    "bruch.brueche"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "aufteilen",
+   "titel": "Im Verhältnis aufteilen",
+   "n_aufgaben": 39,
+   "urteil": "fehlt",
+   "wo": "– (nur Randberührung: gleichungen.bruch/verhaeltnis 9 Aufg., bruch.brueche/gleichwertig 7, groessen.proportional/verhaeltnis 2)",
+   "beleg": "Entwurf: „Teile 110 im Verhältnis 7 : 4 auf“, „500 € Gewinn im Verhältnis 7 : 3“. Freigegeben nur: „Saft und Wasser im Verhältnis 1 : 3, wie viel Wasser für 100 ml Saft“ (ein Teil bekannt, keine Gesamtmenge aufteilen).",
+   "fehlt": "das ganze Ziel: Gesamtmenge im Verhältnis aufteilen (Teile zusammenzählen)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Suche nach „im Verhältnis … aufteilen“ im ganzen Bestand ohne Treffer dieser Art"
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "proportion",
+   "titel": "Proportionen lösen",
+   "n_aufgaben": 36,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "groessen.proportional/verhaeltnis (Verhältnisgleichungen), /dreisatz, /sach (Gym 5, RS 6, IB 2)",
+   "beleg": "„Löse die Verhältnisgleichung 12 : 4 = x : 7“; „Für 6 Portionen 900 g Kartoffeln, wie viel für 10?“ (so auch im Entwurf)",
+   "fehlt": "Wechselkurs-Aufgaben und Zahlenpaar-Proportion „2 : 5 = 4 : x“ nur teilweise",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Etappe in der Datei seit 2.12.2026 (nicht im DB-Stand 22.11.); Freigabestatus in der DB nicht geprüft (Etappe „verhaeltnis“); dreisatz/sach waren schon am 22.11. freigegeben"
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "einheitsrate",
+   "titel": "Einheitsraten und Stückpreise",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "groessen.proportional/einheit (38 Aufg.) und /dreisatz; bruch.rechnen/dezimal_geteilt",
+   "beleg": "„12 Brezen kosten 8,40 €, was kostet 1?“, „Packung A 250 g für 2,00 € / B 400 g für 3,00 €: Cent pro 100 g“.",
+   "fehlt": "Raten mit Zeiteinheit (km pro Stunde) und Angebotsvergleich mit drei Angeboten als eigenes Ziel; „pro 100 g“ nur 2–3 Aufgaben",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "aenderung",
+   "titel": "Änderungsraten berechnen",
+   "n_aufgaben": 40,
+   "urteil": "identisch vorhanden",
+   "wo": "groessen.proportional/aenderung (Gym 5, RS 6, IB 2)",
+   "beleg": "Identische Karte; „Kerze 24 cm, nach 3 h noch 18 cm: Änderungsrate in cm pro Stunde“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 31,
+   "wortgleich_nach_etappe": [
+    [
+     "groessen.proportional",
+     "aenderung",
+     31
+    ]
+   ],
+   "schluessel_treffer": [
+    "groessen.proportional"
+   ],
+   "schluessel_treffer_echt": [
+    "groessen.proportional"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "nach_oben",
+   "titel": "Nach oben oder unten verschieben",
+   "n_aufgaben": 37,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "funktionen.quadratisch/parameter (42 Aufg.) und /scheitel (Gym 9, RS 9, IB 4)",
+   "beleg": "„Die Normalparabel wird um 2 nach rechts und um 4 nach oben verschoben. Welche Gleichung?“, „Scheitel von y = x² − 8“.",
+   "fehlt": "getrennte Einzelkarte nur für e; im Gast in einer Karte zusammengefasst",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "nach_rechts",
+   "titel": "Nach links oder rechts verschieben",
+   "n_aufgaben": 38,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "funktionen.quadratisch/parameter und /scheitel",
+   "beleg": "„Normalparabel um 4 nach links und 2 nach unten verschoben, Gleichung?“, „Scheitel von −3(x + 3)² − 1“ (Vorzeichenfalle).",
+   "fehlt": "getrennte Einzelkarte nur für d",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "strecken",
+   "titel": "Strecken, stauchen, nach unten öffnen",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "funktionen.quadratisch/parameter (enger/weiter/nach unten); /bestimmen (a aus Punkt)",
+   "beleg": "„Wie sieht y = −(x − 2)² + 1 im Vergleich zur Normalparabel aus?“, „Welcher Graph ist am schmalsten?“",
+   "fehlt": "a aus Punkt bei y = a·x² (nur über Scheitelform in bestimmen), Streckfaktor 0,25x² berechnen",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "geometrie.grundbegriffe"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "spiegeln",
+   "titel": "An den Achsen spiegeln",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.quadratisch/spiegeln (34 von 36 Aufg. wörtlich gleich)",
+   "beleg": "„Spiegle P(5 | −6) an der y-Achse“, „Parabel an der y-Achse gespiegelt: Scheitel der Bildparabel“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 34,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.quadratisch",
+     "spiegeln",
+     34
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.potenz",
+    "funktionen.quadratisch"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.quadratisch"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "kombiniert",
+   "titel": "Mehrere Schritte: y = a(x − d)² + e",
+   "n_aufgaben": 37,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "funktionen.quadratisch/scheitel (12 Muster-Treffer), /parameter, /bestimmen",
+   "beleg": "„Gib den Scheitel von y = 3(x + 3)² − 1 an“, „Parabel mit Scheitel S(−5 | −5) durch P(−2 | 4): a“.",
+   "fehlt": "Mehrschritt-Abbildungsfolge in Worten (spiegeln, stauchen, verschieben) nur teilweise",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "punkte",
+   "titel": "Punkte mit abbilden",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.exponential_log/punkte (33 von 36 wörtlich gleich; Gym 10, RS 10, IB 5)",
+   "beleg": "„P(−1 | −4) liegt auf f. Wohin kommt P auf g(x) = 2·f(x − 1) + 5?“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 33,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.exponential_log",
+     "punkte",
+     33
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.exponential_log",
+    "funktionen.quadratisch"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.exponential_log"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "explizit",
+   "titel": "Folgenglieder berechnen",
+   "n_aufgaben": 37,
+   "urteil": "teilweise",
+   "wo": "funktionen.reihen/arithmetisch (aₙ = a₁ + (n − 1)·d; IB 5); zahlen.rechengesetze/zahlenfolge (Kl. 5)",
+   "beleg": "„Arithmetische Folge −2; 0; 2; … Berechne a₁₁“; „Ist 52 ein Glied der Folge 4, 10, 16, 22, …?“",
+   "fehlt": "allgemeine explizite Formeln (aₙ = 5n + 9, aₙ = 3n² + 2), Folgenglied aus Formel berechnen, „ab welchem n größer als 100?“",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "rekursiv",
+   "titel": "Rekursiv weiterrechnen",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.reihen/rekursiv (36 von 36 wörtlich gleich; IB 5)",
+   "beleg": "„a₁ = 4, aₙ₊₁ = aₙ − 4. Berechne a₄“; Fibonacci-artige Folge.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 36,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.reihen",
+     "rekursiv",
+     36
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.reihen"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.reihen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "arithmetisch",
+   "titel": "Arithmetische Folgen",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.reihen/arithmetisch (34 von 36 wörtlich gleich)",
+   "beleg": "„Arithmetische Folge mit a₁ = 15 und a₃ = 23. Berechne d.“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 34,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.reihen",
+     "arithmetisch",
+     34
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.reihen"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.reihen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "geometrisch",
+   "titel": "Geometrische Folgen",
+   "n_aufgaben": 35,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.reihen/geometrisch (34 von 35 wörtlich gleich)",
+   "beleg": "„Geometrische Folge 5; 10; 20; 40; … Berechne a₇.“, Wertverlust 25 % pro Jahr.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 34,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.reihen",
+     "geometrisch",
+     34
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.reihen"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.reihen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "erkennen",
+   "titel": "Folgen erkennen und prüfen",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "funktionen.reihen/arithmetisch und /geometrisch; zahlen.rechengesetze/zahlenfolge (Muster fortsetzen, Regel nennen)",
+   "beleg": "„Setze die Folge fort: 4, 9, 14, 19, …“, „Welche Regel gehört zu 5, 10, 20, 40, 80?“",
+   "fehlt": "Entscheidung „arithmetisch oder geometrisch?“ über Differenz/Quotient als Ziel; Suche nach „arithmetisch oder“ / „Art von Folge“ ohne Treffer",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "groessen.indirekt",
+    "groessen.proportional"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "vektor_bestimmen",
+   "titel": "Einen Vektor aus zwei Punkten",
+   "n_aufgaben": 37,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "abbildungen.kongruenz/vektor_koordinaten (Gym 7, RS 6, IB 3)",
+   "beleg": "Regel „Vektor von A nach B: Ende minus Anfang“; „A(2|1), B(7|4): wie viele Einheiten nach rechts?“",
+   "fehlt": "Vektor in Abhängigkeit von x (Stufe 3 des Entwurfs)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Etappe in der Datei seit 2.12.2026 (nicht im DB-Stand 22.11.); Freigabestatus in der DB nicht geprüft"
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "bildpunkt",
+   "titel": "Punkte verschieben",
+   "n_aufgaben": 42,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "abbildungen.kongruenz/verschiebung (26 Aufg., schon 22.11. freigegeben) und /vektor_koordinaten",
+   "beleg": "„Verschiebe P(−7 | 3) mit v = (1 | −4)“, „A(3 | −1) mit (−5 | 4) verschoben: A′“.",
+   "fehlt": "nichts Wesentliches",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "abbildungen.matrizen"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "gegenvektor",
+   "titel": "Gegenvektor und Rückweg",
+   "n_aufgaben": 40,
+   "urteil": "identisch vorhanden",
+   "wo": "abbildungen.kongruenz/gegenvektor (30 von 40 wörtlich gleich)",
+   "beleg": "„Gib den Gegenvektor zu v = (−6 | −9) an“, „Urpunkt aus Bildpunkt und v“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 30,
+   "wortgleich_nach_etappe": [
+    [
+     "abbildungen.kongruenz",
+     "gegenvektor",
+     30
+    ]
+   ],
+   "schluessel_treffer": [
+    "abbildungen.kongruenz"
+   ],
+   "schluessel_treffer_echt": [
+    "abbildungen.kongruenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "addition",
+   "titel": "Vektoren addieren",
+   "n_aufgaben": 39,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "abbildungen.kongruenz/verketten (Verschiebungen hintereinander)",
+   "beleg": "„Berechne v + w für v = (3 | −5), w = (−1 | 2)“; Fehlerbild „(4 + 5 | −2 + (−1))“.",
+   "fehlt": "Schreibweise AB + BC = AC mit Punkten",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "gleichungen.lgs2"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Etappe in der Datei seit 2.12.2026 (nicht im DB-Stand 22.11.); Freigabestatus in der DB nicht geprüft"
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "punkt_berechnen",
+   "titel": "Punkte mit Vektoren berechnen",
+   "n_aufgaben": 39,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "abbildungen.kongruenz/vektor_koordinaten (4. Ecke Parallelogramm) und /mittelpunkt; abbildungen.determinanten2/parallelogramm",
+   "beleg": "„ABCD Parallelogramm mit A(1|1), B(6|2), C(7|5): D“, „Mittelpunkt von [AB]“.",
+   "fehlt": "nichts Wesentliches",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Etappe in der Datei seit 2.12.2026 (nicht im DB-Stand 22.11.); Freigabestatus in der DB nicht geprüft"
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "eigenschaften",
+   "titel": "Was bleibt bei der Verschiebung?",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "abbildungen.kongruenz/eigenschaften (allgemein für Kongruenzabbildungen)",
+   "beleg": "„Kongruenzabbildungen erhalten Längen und Winkel“.",
+   "fehlt": "Verschiebung speziell mit Vektorrechnung (A′B′ parallel und gleich lang zu AB zeigen)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "abbildungen.kongruenz",
+    "daten.normalverteilung",
+    "daten.standardabweichung",
+    "funktionen.trig"
+   ],
+   "schluessel_treffer_echt": [
+    "abbildungen.kongruenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "jahr",
+   "titel": "Zinsen Jahr für Jahr",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "bruch.prozent_grundwert/formel (Aufg. „Zinsen genau im 6. Jahr“); finanzen.zinsen/begriffe",
+   "beleg": "„10 000 € zu 5 % Zinseszins: Zinsen im 6. Jahr“; „1 200 €: 24 € im 1. Jahr, 24,48 € im 2. Jahr“.",
+   "fehlt": "Jahr-für-Jahr-Tabelle als Einstieg („Zinsen werden mitverzinst“) und Vergleich mit einfachen Zinsen",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "faktor",
+   "titel": "Der Wachstumsfaktor q",
+   "n_aufgaben": 38,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "bruch.prozent_grundwert/faktor; funktionen.exponential_log/faktor (Gym 10, RS 10, IB 5)",
+   "beleg": "„Wertverlust 8 % pro Jahr: Wachstumsfaktor b?“, „Angebot A 4 % pro Jahr, B 2 % pro Halbjahr“.",
+   "fehlt": "Faktor über mehrere Jahre mit wechselnden Zinssätzen (Stufe 3 des Entwurfs)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "bruch.prozent_grundwert",
+    "funktionen.exponential_log",
+    "groessen.proportional"
+   ],
+   "schluessel_treffer_echt": [
+    "bruch.prozent_grundwert",
+    "funktionen.exponential_log"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "formel",
+   "titel": "Kapital nach n Jahren",
+   "n_aufgaben": 40,
+   "urteil": "identisch vorhanden",
+   "wo": "bruch.prozent_grundwert/formel (30 von 40 wörtlich gleich; Gym 7, RS 7, IB 3)",
+   "beleg": "„2 500 € werden 5 Jahre mit 8 % Zinseszins angelegt: Endkapital (auf Cent)“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 30,
+   "wortgleich_nach_etappe": [
+    [
+     "bruch.prozent_grundwert",
+     "formel",
+     30
+    ]
+   ],
+   "schluessel_treffer": [
+    "bruch.prozent_grundwert"
+   ],
+   "schluessel_treffer_echt": [
+    "bruch.prozent_grundwert"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "rueck",
+   "titel": "Rückwärts rechnen",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "finanzen.zinsen/kapital und /zinssatz (1 Jahr); gleichungen.potenz/sachaufgabe (Zinssatz aus 2 Jahren, 11 Aufg.); bruch.prozent_grundwert/zurueck",
+   "beleg": "„Nach einem Jahr mit 4 % sind 1 040 € da: wie viel eingezahlt?“, „1 000 € → 1 060,90 € in 2 Jahren: Zinssatz?“",
+   "fehlt": "Anfangskapital über mehrere Jahre (K₀ = Kₙ : qⁿ)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "vergleich",
+   "titel": "Angebote vergleichen",
+   "n_aufgaben": 35,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "gleichungen.exponential/wachstum (14 Aufg.: Verdopplung, Konto A gegen B); funktionen.exponential_log/faktor",
+   "beleg": "„Konto A 5 000 € bei 2 %, Konto B 4 000 € bei 4 %: nach wie vielen Jahren ist B vorn?“, „Guthaben bei 5 % erstmals verdoppelt“.",
+   "fehlt": "nichts Wesentliches (Logarithmus dort erlaubt, im Entwurf nur Probieren)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "umkehrbar",
+   "titel": "Ist eine Funktion umkehrbar?",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.potenz/umkehrbar (Gym 9, RS 10, IB 4)",
+   "beleg": "Gleiche Karte; „Ist f(x) = −x³ umkehrbar?“, Tabellenfrage.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 131,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.potenz",
+     "umkehrbar",
+     131
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.potenz"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.potenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "werte",
+   "titel": "Werte der Umkehrfunktion",
+   "n_aufgaben": 40,
+   "urteil": "teilweise",
+   "wo": "funktionen.potenz/linear und /quadratisch (f⁻¹(25), f⁻¹(x) bestimmen)",
+   "beleg": "„f(x) = x², x ≥ 0: Berechne f⁻¹(25)“.",
+   "fehlt": "Werte der Umkehrfunktion aus Tabelle ablesen; „f(x) = f⁻¹(x)“ nur im Entwurf",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "funktionen.exponential_log",
+    "funktionen.potenz",
+    "funktionen.trig"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "linear",
+   "titel": "Umkehrfunktion einer Geraden",
+   "n_aufgaben": 40,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.potenz/linear (35 von 40 wörtlich gleich)",
+   "beleg": "„Bestimme die Umkehrfunktion von f(x) = 0,5x − 1“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 35,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.potenz",
+     "linear",
+     35
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.potenz"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.potenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "quadratisch",
+   "titel": "Umkehrfunktion einer Parabel",
+   "n_aufgaben": 35,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.potenz/quadratisch (32 von 35 wörtlich gleich)",
+   "beleg": "„f(x) = (x + 2)² − 2, x ≥ −2: f⁻¹(79)“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 32,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.potenz",
+     "quadratisch",
+     32
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.potenz"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.potenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "exp_log",
+   "titel": "Exponential- und Logarithmusfunktion",
+   "n_aufgaben": 38,
+   "urteil": "teilweise",
+   "wo": "funktionen.exponential_log/logfunktion (Log als Umkehr von bˣ, 12 Aufg.); gleichungen.exponential/logarithmus",
+   "beleg": "„Welche Funktion ist die Umkehrfunktion von f(x) = 2^x + 1?“ (nur 1 Aufgabe); „Berechne log₂(16)“.",
+   "fehlt": "Umkehrfunktion von k·aˣ + c bestimmen und f⁻¹(68) berechnen als eigenes Ziel (RS 10 LB4 verlangt die Gleichung der Umkehrfunktion)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "spiegeln",
+   "titel": "Graph der Umkehrfunktion",
+   "n_aufgaben": 38,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.potenz/spiegeln (30 von 38 wörtlich gleich)",
+   "beleg": "„P(7 | 1) an y = x gespiegelt: Bildpunkt“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 30,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.potenz",
+     "spiegeln",
+     30
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.potenz",
+    "funktionen.quadratisch"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.potenz"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "einsetzen",
+   "titel": "Einen Parameterwert einsetzen",
+   "n_aufgaben": 39,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.linear/einsetzen (35 von 39 wörtlich gleich; Gym 8, RS 8, IB 3)",
+   "beleg": "„Schar y = k·x + 5, Gleichung für k = 4“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 35,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.linear",
+     "einsetzen",
+     35
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.linear",
+    "gleichungen.formeln",
+    "gleichungen.lgs2"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.linear"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "parallelenschar",
+   "titel": "Parallele Geraden: y = m · x + t",
+   "n_aufgaben": 37,
+   "urteil": "teilweise",
+   "wo": "funktionen.linear/wirkung (parallel zu y = 5x + 2), /lage, /aufstellen (Gerade durch P parallel zu …)",
+   "beleg": "„Für welches k ist die Gerade parallel zu y = 5x + 2?“, „Gib die Steigung einer zu y = 4x + 6 parallelen Geraden an“.",
+   "fehlt": "Das Schar-Ziel selbst: „Schar y = m·x + t mit festem m, t aus Punkt bestimmen“ (Entwurf: „y = −5x + t durch P(−1 | −1)“); RS M8 LB6 nennt „Parallelenscharen“ wörtlich",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": "Der Lehrplan-Abgleich vom 1.12. wertet RS M8 6.5 als „abgedeckt“ nur über diese Entwurfs-Etappe (78.parallelenschar)"
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "bueschel",
+   "titel": "Geraden durch einen Punkt",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.linear/bueschel (34 von 36 wörtlich gleich)",
+   "beleg": "„Alle Geraden y = m·(x − 2) + 5 gehen durch Z: Gib Z an.“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 34,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.linear",
+     "bueschel",
+     34
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.linear"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.linear"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "wirkung",
+   "titel": "Was bewirkt der Parameter?",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "funktionen.linear/wirkung (35 von 36 wörtlich gleich)",
+   "beleg": "„Für welches k ist die Gerade y = (k − 3)x + 1 parallel zur x-Achse?“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 35,
+   "wortgleich_nach_etappe": [
+    [
+     "funktionen.linear",
+     "wirkung",
+     35
+    ]
+   ],
+   "schluessel_treffer": [
+    "funktionen.linear"
+   ],
+   "schluessel_treffer_echt": [
+    "funktionen.linear"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "loesung_parameter",
+   "titel": "Lösungen, die vom Parameter abhängen",
+   "n_aufgaben": 37,
+   "urteil": "identisch vorhanden",
+   "wo": "gleichungen.lgs2/loesung_parameter (33 von 37 wörtlich gleich; Gym 8, RS 9, IB 4)",
+   "beleg": "„Für welches k haben die Geraden keinen Schnittpunkt?“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 33,
+   "wortgleich_nach_etappe": [
+    [
+     "gleichungen.lgs2",
+     "loesung_parameter",
+     33
+    ]
+   ],
+   "schluessel_treffer": [
+    "gleichungen.lgs2"
+   ],
+   "schluessel_treffer_echt": [
+    "gleichungen.lgs2"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "sachaufgabe",
+   "titel": "Parameter in Sachaufgaben",
+   "n_aufgaben": 39,
+   "urteil": "teilweise",
+   "wo": "funktionen.linear (aufstellen, deuten, schnittpunkte); gleichungen.formeln; terme.aufstellen/sachsituation (Tarife mit Grundgebühr)",
+   "beleg": "„Handwerker: 30 € Anfahrt und 45 € pro Stunde, K(x)“; „Tarif A 9 € + 3 € je GB, B 14 € + 2 € je GB“.",
+   "fehlt": "Sachaufgaben mit Parameter m als Unbekannter („Für 150 kWh 64,50 €: berechne m“) ausdrücklich als Schar-Sprache",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "gleichungen.lgs2",
+    "gleichungen.lgs3",
+    "gleichungen.potenz",
+    "gleichungen.quadratisch",
+    "gleichungen.ungleichungen",
+    "gleichungen.wurzel"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "tafel",
+   "titel": "P(A | B) aus der Vierfeldertafel",
+   "n_aufgaben": 36,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "stochastik.verknuepft/vierfeld, /tafel_wkeit, /bedingt (Gym 9, RS 9, IB 4)",
+   "beleg": "„Tafel mit 200 Teilnehmenden: Wahrscheinlichkeit für B unter der Bedingung A (P_B(A))“.",
+   "fehlt": "nur die IB-Schreibweise P(A | B); Gast schreibt P_B(A)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "sonder.logik"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "formel",
+   "titel": "Die Formel P(A | B)",
+   "n_aufgaben": 36,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "stochastik.verknuepft/bedingt (P_B(A) = P(A ∩ B) : P(B))",
+   "beleg": "Regel gleich, nur andere Schreibweise; „Berechne P_B(A) mit dem Baumdiagramm“.",
+   "fehlt": "Aufgaben mit P(nicht A | B)",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "bruch.prozent_grundwert"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "baum",
+   "titel": "Ziehen ohne Zurücklegen",
+   "n_aufgaben": 35,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "stochastik.mehrstufig/ohne_zuruecklegen (Gym 10, RS 10, IB 4); /pfad_mult",
+   "beleg": "„Urne 8 rote, 7 grüne: zwei Kugeln ohne Zurücklegen, P(rot, rot)“ – gleicher Aufgabentyp wie im Entwurf.",
+   "fehlt": "nichts Wesentliches",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "unabhaengig",
+   "titel": "Abhängig oder unabhängig?",
+   "n_aufgaben": 36,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.mehrstufig/unabhaengig (alle 36 Fragen wörtlich gleich; 39 Treffer wegen Mehrfachzählung; Gym 10, RS 10, IB 4)",
+   "beleg": "„A und B unabhängig, P(A) = 0,3, P(B) = 0,4: P(A ∩ B)“; Vierfeldertafel-Unabhängigkeit.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 39,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.mehrstufig",
+     "unabhaengig",
+     39
+    ]
+   ],
+   "schluessel_treffer": [
+    "stochastik.mehrstufig"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.mehrstufig"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "rueckschluss",
+   "titel": "Rückschlüsse mit 1000 Fällen",
+   "n_aufgaben": 35,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.verknuepft/rueckschluss (35 von 35 wörtlich gleich)",
+   "beleg": "„Schnelltest erkennt 95 %, irrtümlich 20 %: 1 000 Pflanzen“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 35,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.verknuepft",
+     "rueckschluss",
+     35
+    ]
+   ],
+   "schluessel_treffer": [
+    "stochastik.verknuepft"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.verknuepft"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "verstehen",
+   "titel": "Bedingungen richtig lesen",
+   "n_aufgaben": 36,
+   "urteil": "teilweise",
+   "wo": "stochastik.verknuepft/bedingt (teilweise)",
+   "beleg": "Nur allgemeine Aufgaben zu P_B(A).",
+   "fehlt": "P(A|B) gegen P(B|A) verwechseln, Bedingung hinter dem Strich erkennen (Entwurf: „90 % der Hundebesitzer gehen spazieren“); keine Treffer für diese Aufgabentypen",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [
+    "bruch.brueche",
+    "bruch.dezimal",
+    "bruch.prozent",
+    "funktionen.betrag",
+    "funktionen.reihen",
+    "geometrie.grundbegriffe",
+    "geometrie.ortslinien",
+    "geometrie.winkel",
+    "gleichungen.exponential",
+    "gleichungen.polynom",
+    "groessen.einheiten",
+    "messen.flaechen",
+    "messen.flaechen_vielecke",
+    "messen.koerper_berechnung",
+    "messen.kreisberechnung",
+    "messen.prisma_zylinder",
+    "messen.volumen",
+    "raum.pyramide_kegel_kugel",
+    "sonder.graphentheorie",
+    "stochastik.kombinatorik",
+    "stochastik.mehrstufig",
+    "stochastik.verknuepft",
+    "zahlen.ganz",
+    "zahlen.rationale_exponenten"
+   ],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "elemente",
+   "titel": "Was gehört zu einer Menge?",
+   "n_aufgaben": 38,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.verknuepft/elemente (36 von 38 wörtlich gleich)",
+   "beleg": "„A = Quadratzahlen bis 12: 3 □ A“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 36,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.verknuepft",
+     "elemente",
+     36
+    ]
+   ],
+   "schluessel_treffer": [
+    "stochastik.verknuepft"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.verknuepft"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "schnitt",
+   "titel": "Die Schnittmenge A ∩ B",
+   "n_aufgaben": 38,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.verknuepft/schnitt (38 von 38 wörtlich gleich)",
+   "beleg": "„A = Vielfache von 6 bis 24, B = Zahlen von 13 bis 24: Elemente von A ∩ B“.",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 38,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.verknuepft",
+     "schnitt",
+     38
+    ]
+   ],
+   "schluessel_treffer": [
+    "stochastik.verknuepft"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.verknuepft"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "vereinigung",
+   "titel": "Die Vereinigungsmenge A ∪ B",
+   "n_aufgaben": 40,
+   "urteil": "inhaltlich abgedeckt",
+   "wo": "stochastik.verknuepft/verknuepfen (∩ und, ∪ oder), /mengen_verstehen (A ∪ B), /additionssatz",
+   "beleg": "„A = Vielfache von 4 bis 24, B = gerade Zahlen: Was ist A ∪ B?“, „n(A) = 9, n(B) = 13, n(A ∩ B) = 7: n(A ∪ B)“.",
+   "fehlt": "eigene Karte nur für ∪ ohne Wahrscheinlichkeit",
+   "wortgleiche_fragen_gesamt": 0,
+   "wortgleich_nach_etappe": [],
+   "schluessel_treffer": [],
+   "schluessel_treffer_echt": [],
+   "hinweis": ""
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "venn",
+   "titel": "Mit Venn-Diagrammen zählen",
+   "n_aufgaben": 40,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.verknuepft/venn (alle Fragen wörtlich gleich; 60 Treffer wegen Mehrfachzählung)",
+   "beleg": "„30 Kinder: 18 Fußball, 15 Schwimmen, 6 keines: wie viele beides?“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 60,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.verknuepft",
+     "venn",
+     60
+    ]
+   ],
+   "schluessel_treffer": [
+    "stochastik.verknuepft"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.verknuepft"
+   ],
+   "hinweis": ""
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "verstehen",
+   "titel": "Aussagen über Mengen prüfen",
+   "n_aufgaben": 38,
+   "urteil": "identisch vorhanden",
+   "wo": "stochastik.verknuepft/mengen_verstehen (33 von 38 wörtlich gleich)",
+   "beleg": "„n(A) = 9, n(B) = 13, n(A ∩ B) = 7, Tom rechnet 22: stimmt das?“",
+   "fehlt": "nichts",
+   "wortgleiche_fragen_gesamt": 33,
+   "wortgleich_nach_etappe": [
+    [
+     "stochastik.verknuepft",
+     "mengen_verstehen",
+     33
+    ]
+   ],
+   "schluessel_treffer": [
+    "bruch.brueche",
+    "bruch.dezimal",
+    "bruch.prozent",
+    "funktionen.betrag",
+    "funktionen.reihen",
+    "geometrie.grundbegriffe",
+    "geometrie.ortslinien",
+    "geometrie.winkel",
+    "gleichungen.exponential",
+    "gleichungen.polynom",
+    "groessen.einheiten",
+    "messen.flaechen",
+    "messen.flaechen_vielecke",
+    "messen.koerper_berechnung",
+    "messen.kreisberechnung",
+    "messen.prisma_zylinder",
+    "messen.volumen",
+    "raum.pyramide_kegel_kugel",
+    "sonder.graphentheorie",
+    "stochastik.kombinatorik",
+    "stochastik.mehrstufig",
+    "stochastik.verknuepft",
+    "zahlen.ganz",
+    "zahlen.rationale_exponenten"
+   ],
+   "schluessel_treffer_echt": [
+    "stochastik.verknuepft"
+   ],
+   "hinweis": "Schlüssel „verstehen“ trifft 25 Themen (Zufall); der echte Treffer liegt unter „mengen_verstehen“"
+  }
+ ],
+ "themen": {
+  "gleichungen.reinquadratisch": {
+   "id": 12,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "rs_by": 9
+   },
+   "lernbereich": {
+    "rs_by": "M9 1 Reelle Zahlen",
+    "ib_myp": "MYP 4"
+   },
+   "ib_kl9_aequiv": "MYP 4 ≈ Kl. 9",
+   "gast": [
+    [
+     "gleichungen.quadratisch",
+     "Gym 9, RS 9, IB 4"
+    ],
+    [
+     "gleichungen.potenz",
+     "Gym 9, RS 10, IB 4"
+    ],
+    [
+     "zahlen.wurzeln_basis",
+     "Gym 9, RS 9, IB 1"
+    ],
+    [
+     "zahlen.reell",
+     "Gym 9, RS 9, IB 4"
+    ]
+   ],
+   "rs": "GESICHERT: RS Kl. 9, Lernbereich 1 „Reelle Zahlen“: „quadratische Gleichungen der Form x² = a“ lösen (Web-Abruf 5.12.2026 lehrplanplus.bayern.de/fachlehrplan/realschule/9/mathematik/wpfg1, nur Zusammenfassung des Abrufwerkzeugs; deckt sich mit punkte_rs.tsv RS M9 1.2). Das Wort „reinquadratisch“ steht nicht im Text.",
+   "gym": "Wort „reinquadratisch“ nicht im Gym-9-Text (Web 5.12.); LB 2.1 verlangt quadratische Gleichungen zu lösen (Ausklammern, Lösungsformel). Kein eigener Beleg für x² = a.",
+   "ib": "ANNAHME (Lehrwerk Haese H4 Kap. 20B, „üblich“; vorschlag-rsib.md 17.11.): Standard, MYP 4. IB-Guide ältere Ausgabe (japanische Fassung 2014/2017, S. 33): quadratische Gleichungen Standard und Extended, ohne Jahr. Das Jahr gibt der IB-Text nicht vor.",
+   "vorschlag": "nichts nötig, vollständig abgedeckt – höchstens zwei Etappen (gerundet, klammer) in Gast gleichungen.quadratisch (Gym 9, RS 9, IB 4) ergänzen",
+   "grund": "4 von 6 Etappen sind in gleichungen.quadratisch/potenz/wurzeln_basis schon enthalten; „gerundet“ und „klammer“ fehlen nur teilweise. Klassen des Gasts (RS 9, IB 4) passen zum Entwurf; trifft Gym 9, nicht Gym 5 oder 8.",
+   "urteile": {
+    "inhaltlich abgedeckt": 4,
+    "teilweise": 2
+   }
+  },
+  "groessen.verhaeltnisse": {
+   "id": 27,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "ib_myp": 2
+   },
+   "lernbereich": {
+    "ib_myp": "MYP 2"
+   },
+   "ib_kl9_aequiv": "MYP 2 ≈ Kl. 7",
+   "gast": [
+    [
+     "bruch.brueche",
+     "Gym 6, RS 6, IB 1"
+    ],
+    [
+     "groessen.proportional",
+     "Gym 5, RS 6, IB 2"
+    ]
+   ],
+   "rs": "KEIN eigener Beleg für Verhältnisse kürzen/aufteilen; RS M6 6.3 Dreisatz und Verhältnisgleichungen, RS M8 5.2 Verhältnisgleichungen, RS M9 2.7 Strecken im Verhältnis teilen (punkte_rs.tsv, gelesen). Verhältnis-Aufteilen von Größen steht dort nicht.",
+   "gym": "KEIN Beleg in punkte_gym.tsv (nur Maßstab M5 4.1/5).",
+   "ib": "ANNAHME (Lehrwerk Haese H2 Kap. 16, „üblich“; Framework „MYP 1–3“ laut vorschlag-rsib.md): Verhältnisse. Japanische Ausgabe 2014/2017 S. 31: Verhältnisse und Proportionen Standard und Extended, ohne Jahr; „Raten“ nicht als eigener Punkt.",
+   "vorschlag": "eigener schlanker Flug mit den fehlenden Etappen (IB MYP 2, nur Etappen aufteilen und einheitsrate)",
+   "grund": "Nur „aufteilen“ fehlt wirklich, „einheitsrate“ teilweise. Ein Beleg gibt es nur für IB. Eine Ergänzung im Gast groessen.proportional (Gym 5, RS 6, IB 2) träfe Gymnasiasten Kl. 5 ohne Lehrplanbeleg; bruch.brueche (Gym 6) ebenso. Ein eigener Flug nur mit ib_myp trifft weder Gym 5 noch Gym 8. Alternative, wenn kein eigener Flug gewünscht: in groessen.proportional ergänzen und Gym-Treffer in Kauf nehmen.",
+   "urteile": {
+    "identisch vorhanden": 3,
+    "fehlt": 1,
+    "inhaltlich abgedeckt": 1,
+    "teilweise": 1
+   }
+  },
+  "funktionen.transformation": {
+   "id": 40,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "rs_by": 9
+   },
+   "lernbereich": {
+    "rs_by": "M9 7 Quadratische Funktionen und quadratische Gleichungen",
+    "ib_myp": "MYP 5"
+   },
+   "ib_kl9_aequiv": "MYP 5 ≈ Kl. 10",
+   "gast": [
+    [
+     "funktionen.quadratisch",
+     "Gym 9, RS 9, IB 4"
+    ],
+    [
+     "funktionen.exponential_log",
+     "Gym 10, RS 10, IB 5"
+    ]
+   ],
+   "rs": "GESICHERT: RS Kl. 9 LB 7: Parabeln in Scheitelpunktsform, Bedeutung der Parameter; Verschiebung/Spiegelung werden nicht ausdrücklich genannt (Web 5.12.). RS Kl. 10 LB 2 (Abbildungen): Gleichungen von Graphen bestimmen, die durch Parallelverschiebung, zentrische Streckung oder Achsenspiegelung aus Potenz-, Exponential- und Logarithmusfunktionen entstehen (Web 5.12.).",
+   "gym": "Gym 9 LB 2.1: Wirkung der Parameter d und e auf die Parabel (Web 5.12.); Gym 10 M10 3/5 Parameter bei trig. Funktionen (punkte_gym.tsv).",
+   "ib": "ANNAHME (Haese H4 Kap. 21C, H5E Kap. 20E): Extended, MYP 5. Japanische Ausgabe 2014/2017 S. 33–34: Verschieben, Spiegeln, Strecken von Funktionen Standard; transformierte Log-/rationale/trig. Funktionen Extended; ohne Jahr.",
+   "vorschlag": "Etappen in Gast-Flug funktionen.quadratisch ergänzen (nur strecken); sonst nichts nötig",
+   "grund": "3 von 6 Etappen identisch (spiegeln, punkte) oder abgedeckt, 3 komprimiert in funktionen.quadratisch/parameter. Lernbereich passt (RS 9, IB 4). Trifft Gym 9, nicht Gym 5 oder 8.",
+   "urteile": {
+    "inhaltlich abgedeckt": 3,
+    "teilweise": 1,
+    "identisch vorhanden": 2
+   }
+  },
+  "funktionen.folgen": {
+   "id": 41,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "ib_myp": 4
+   },
+   "lernbereich": {
+    "ib_myp": "MYP 5 (Widerspruch zur Datei: 4)"
+   },
+   "ib_kl9_aequiv": "MYP 4 ≈ Kl. 9 (Datei) bzw. MYP 5 ≈ Kl. 10 (Lernbereich-Feld, Vorschlag 17.11.)",
+   "gast": [
+    [
+     "funktionen.reihen",
+     "nur IB 5"
+    ]
+   ],
+   "rs": "KEIN Beleg: Folgen nicht in RS Kl. 10 LB 2–4 (Web 5.12.), nicht in punkte_rs.tsv.",
+   "gym": "KEIN Beleg: Folgen kommen im Gym-Lehrplan Kl. 9 und 10 nicht vor (Web 5.12.; punkte_gym.tsv).",
+   "ib": "ANNAHME: japanische Ausgabe 2014/2017: Zahlenfolgen (S. 31, 33) Standard und Extended; arithmetische und geometrische Reihen Extended (S. 34); ohne Jahr. Repo (Ausgabe 2020/21, vorschlag-rsib.md): Stufe in der Zusammenfassung unklar, „Annahme“, Jahr 4 oder 5.",
+   "vorschlag": "Etappen in Gast-Flug funktionen.reihen ergänzen (explizit, erkennen); Folgen-Flug selbst bleibt Entwurf",
+   "grund": "3 von 5 Etappen sind wörtlich in funktionen.reihen (nur IB 5). Dort Etappen explizit und erkennen ergänzen: trifft nur IB, kein Gymnasiast Kl. 5 oder 8. Klassenabweichung IB 4 (Entwurf) gegen IB 5 (Gast) klären.",
+   "urteile": {
+    "teilweise": 2,
+    "identisch vorhanden": 3
+   }
+  },
+  "abbildungen.vektoren": {
+   "id": 48,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "rs_by": 7
+   },
+   "lernbereich": {
+    "rs_by": "M7 2 Parallelverschiebung"
+   },
+   "ib_kl9_aequiv": "kein IB-Jahr",
+   "gast": [
+    [
+     "abbildungen.kongruenz",
+     "Gym 7, RS 6, IB 3"
+    ],
+    [
+     "abbildungen.determinanten2",
+     "nur RS 7"
+    ]
+   ],
+   "rs": "GESICHERT: RS Kl. 7 (Gruppe I) LB 2: Parallelverschiebung, Gegenvektor, Koordinaten von Vektoren und Punkten, Vektoraddition (punkte_rs.tsv RS M7 2.1–2.4, Abruf 1.12.; vorschlag-rsib.md). RS M8 2.5 Vektoren drehen. Nicht neu abgerufen am 5.12.",
+   "gym": "Vektoren stehen nicht in punkte_gym.tsv (Gym 7: Abbilden im Koordinatensystem, M7 2.1/1 H).",
+   "ib": "ANNAHME/kein IB im Feld: Repo (Ausgabe 2020/21): Vektoren Enrichment, „nicht im Framework“ (H5E Kap. 27). Japanische Ausgabe 2014/2017 S. 35: Vektoren Extended. Die beiden Ausgaben widersprechen sich. Kein ib_myp in Datei und Themenliste.",
+   "vorschlag": "nichts nötig, vollständig abgedeckt (Gast abbildungen.kongruenz), Freigabe der am 2.12. ergänzten Gast-Etappen prüfen",
+   "grund": "5 von 6 Etappen stecken im Gast (3 davon erst seit 2.12.). Klassenlage: Gast hat RS 6, Lehrplan RS 7 – Abweichung. Trifft Gym 7, nicht Gym 5 oder 8.",
+   "urteile": {
+    "inhaltlich abgedeckt": 4,
+    "identisch vorhanden": 1,
+    "teilweise": 1
+   }
+  },
+  "finanzen.zinseszins": {
+   "id": 72,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "zusatz": 10
+   },
+   "lernbereich": {
+    "ib_myp": "MYP 4"
+   },
+   "ib_kl9_aequiv": "MYP 4 ≈ Kl. 9 (Annahme)",
+   "gast": [
+    [
+     "bruch.prozent_grundwert",
+     "Gym 7, RS 7, IB 3"
+    ],
+    [
+     "funktionen.exponential_log",
+     "Gym 10, RS 10, IB 5"
+    ],
+    [
+     "gleichungen.exponential",
+     "Gym 10, RS 10, IB 5"
+    ],
+    [
+     "finanzen.zinsen",
+     "Gym 6, RS 7, IB 4"
+    ]
+   ],
+   "rs": "KEIN wörtlicher Beleg. RS Kl. 10 LB 4: exponentielle Wachstums- und Abklingprozesse mit Funktionsgleichungen beschreiben; Zinseszins nur als typisches Beispiel dafür, Querverweis Verbraucherbildung (Web 5.12., Zusammenfassung). RS M7 7.2 Zinsrechnung (einfach).",
+   "gym": "KEIN wörtlicher Beleg: Gym 10 LB 1 Wachstum/Abklingen sinngemäß, Zinseszins nicht genannt (Web 5.12.). Gym M6 3/1 Zinsen (einfach).",
+   "ib": "UNBELEGT (Annahme bestätigt als Annahme): „compound interest“ steht in der japanischen Ausgabe 2014/2017 nicht im Framework (Abruf 5.12.); Repo: „im Framework nicht ausdrücklich genannt“ (Haese H4 Kap. 11D–E). Geometrische Folgen: Standard/Extended je nach Ausgabe.",
+   "vorschlag": "nichts nötig, vollständig abgedeckt (als Kür-/Zusatz-Flug lassen oder ruhen)",
+   "grund": "1 identisch, 2 abgedeckt, 2 teilweise; Lehrplanbeleg fehlt in allen drei Schularten, daher kein Handlungsdruck. Falls gewünscht: jahr/rueck in funktionen.exponential_log (Gym 10, RS 10, IB 5) ergänzen – trifft nur Kl. 10.",
+   "urteile": {
+    "teilweise": 2,
+    "inhaltlich abgedeckt": 2,
+    "identisch vorhanden": 1
+   }
+  },
+  "funktionen.umkehr": {
+   "id": 77,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "rs_by": 10,
+    "ib_myp": 4
+   },
+   "lernbereich": {
+    "rs_by": "M10 3 Potenzen und Potenzfunktionen",
+    "ib_myp": "MYP 5"
+   },
+   "ib_kl9_aequiv": "MYP 4 ≈ Kl. 9 (Datei) bzw. MYP 5 ≈ Kl. 10 (Lernbereich-Feld)",
+   "gast": [
+    [
+     "funktionen.potenz",
+     "Gym 9, RS 10, IB 4"
+    ],
+    [
+     "funktionen.exponential_log",
+     "Gym 10, RS 10, IB 5"
+    ]
+   ],
+   "rs": "GESICHERT: RS Kl. 10 (Gruppe I) LB 3: Potenzfunktionen y = a(x + b)^c + d „einschließlich der Gleichung der Umkehrfunktion“; LB 4: Exponential- und Logarithmusfunktionen „einschließlich der Gleichung der Umkehrfunktion“; LB 2: Achsenspiegelung an Koordinatenachsen und den Winkelhalbierenden des I./III. Quadranten (= y = x) (Web 5.12., Zusammenfassung). Die Annahme „RS 10“ ist damit belegt.",
+   "gym": "Umkehrfunktion kommt im Gym-Lehrplan Kl. 9 und 10 nicht vor (Web 5.12.).",
+   "ib": "ANNAHME bleibt: Repo (Ausgabe 2020/21): Enrichment, „nicht im Framework“; japanische Ausgabe 2014/2017 S. 33: Umkehr- und verkettete Funktionen Extended. Jahr 4 (Datei) ist nicht belegt; Lehrwerk H5E → Jahr 5.",
+   "vorschlag": "Etappen in Gast-Flug ergänzen: exp_log und werte in funktionen.exponential_log (RS 10)",
+   "grund": "4 von 6 Etappen wörtlich in funktionen.potenz; exp_log (RS 10 LB 4 verlangt die Umkehrung) und werte teilweise. Gast exponential_log: Gym 10, RS 10, IB 5 – trifft nur Kl. 10.",
+   "urteile": {
+    "identisch vorhanden": 4,
+    "teilweise": 2
+   }
+  },
+  "funktionen.scharen": {
+   "id": 78,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "rs_by": 8
+   },
+   "lernbereich": {
+    "rs_by": "M8 6 Funktionen"
+   },
+   "ib_kl9_aequiv": "kein IB-Jahr",
+   "gast": [
+    [
+     "funktionen.linear",
+     "Gym 8, RS 8, IB 3"
+    ],
+    [
+     "gleichungen.lgs2",
+     "Gym 8, RS 9, IB 4"
+    ]
+   ],
+   "rs": "GESICHERT (Teil): RS Kl. 8 LB 6, Punkt 5: Funktionsgleichungen aus zwei Bestimmungsstücken, Steigungen paralleler/orthogonaler Geraden und „Parallelenscharen“ untersuchen (Web 5.12.). Das Wort „Geradenbüschel“ steht nicht im Text; „Parameter“ nur für m und t. NICHT BELEGT: Geradenbüschel, vom Parameter abhängige Lösungen (Annahme der Datei). Parabelscharen: RS Kl. 9 LB 7 mit Trägergraph der Scheitelpunkte (Web 5.12.).",
+   "gym": "KEIN Beleg für Scharen (Gym 8 M8 2/1: Parameter m, t ablesen).",
+   "ib": "KEIN Beleg (vorschlag-rsib.md: „kein Beleg für IB gefunden“); in der japanischen Ausgabe nicht gezielt geprüft.",
+   "vorschlag": "Etappen in Gast-Flug funktionen.linear ergänzen (parallelenschar, danach sachaufgabe)",
+   "grund": "4 von 6 Etappen wörtlich in funktionen.linear/lgs2. Die Lehrplanstelle „Parallelenscharen“ (RS 8) ist mit freigegebenen Etappen nur indirekt gedeckt – die Entwurfs-Etappe parallelenschar ist die einzige, die das Wort trägt. Gast funktionen.linear: Gym 8, RS 8, IB 3 – trifft Gymnasiasten Kl. 8 (dort kein Lehrplanbeleg, aber sie sehen die Schar-Etappen heute schon).",
+   "urteile": {
+    "identisch vorhanden": 4,
+    "teilweise": 2
+   }
+  },
+  "stochastik.bedingt": {
+   "id": 82,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "ib_myp": 4
+   },
+   "lernbereich": {
+    "ib_myp": "MYP 5 (Widerspruch zur Datei: 4)"
+   },
+   "ib_kl9_aequiv": "MYP 4 ≈ Kl. 9 (Datei) bzw. MYP 5 ≈ Kl. 10 (Lernbereich-Feld, Vorschlag 17.11.)",
+   "gast": [
+    [
+     "stochastik.verknuepft",
+     "Gym 9, RS 9, IB 4"
+    ],
+    [
+     "stochastik.mehrstufig",
+     "Gym 10, RS 10, IB 4"
+    ]
+   ],
+   "rs": "KEIN Beleg: RS M8 7.1 nur Baum und Vierfeldertafel darstellen (punkte_rs.tsv).",
+   "gym": "KEIN wörtlicher Beleg: Gym 9 LB 3: Vierfeldertafeln, Mengendiagramme, Additionssatz; „bedingte Wahrscheinlichkeit“ fehlt; Gym 10 LB 2: Baumdiagramme, Pfadregeln (Web 5.12.). Notiz im Repo (postfach/durchsicht-kl9.md): bedingte Wahrscheinlichkeit erst in der Oberstufe – hier nicht neu geprüft.",
+   "ib": "ANNAHME teils belegt: japanische Ausgabe 2014/2017 S. 37: bedingte Wahrscheinlichkeit Extended; unabhängige Ereignisse Standard und Extended; ohne Jahr. Repo (2020/21): Extended; Lehrwerk H5E Kap. 17H → Jahr 5.",
+   "vorschlag": "nichts nötig, vollständig abgedeckt (Etappe verstehen höchstens in stochastik.verknuepft nachziehen, nur IB)",
+   "grund": "5 von 6 Etappen abgedeckt oder identisch; verstehen (P(A|B) gegen P(B|A)) teilweise. Gym/RS-Lehrplan verlangt das Thema nicht, daher kein Anlass, Gymnasiasten Kl. 9 mehr zuzumuten.",
+   "urteile": {
+    "inhaltlich abgedeckt": 3,
+    "identisch vorhanden": 2,
+    "teilweise": 1
+   }
+  },
+  "mengen.grundbegriffe": {
+   "id": 83,
+   "liste_klasse": {},
+   "datei_klasse": {
+    "ib_myp": 1
+   },
+   "lernbereich": {
+    "ib_myp": "MYP 3 (Widerspruch zur Datei: 1)"
+   },
+   "ib_kl9_aequiv": "MYP 1 ≈ Kl. 6 (Datei) bzw. MYP 3 ≈ Kl. 8 (Lernbereich-Feld, Vorschlag 17.11.)",
+   "gast": [
+    [
+     "stochastik.verknuepft",
+     "Gym 9, RS 9, IB 4"
+    ]
+   ],
+   "rs": "KEIN Beleg für Mengenlehre (RS M7 6.3 betrifft Intervall-/Mengenschreibweise bei Ungleichungen).",
+   "gym": "GESICHERT (Teil): Gym Kl. 9 LB 3: Mengendiagramme sowie Schnitt- und Vereinigungsmengen (Web 5.12.; punkte_gym.tsv M9 3/1). Gym 10: Mengen nicht.",
+   "ib": "ANNAHME: japanische Ausgabe 2014/2017 S. 31, 37: Mengen und Venn-Diagramme Standard und Extended; ohne Jahr. Repo (2020/21): Extended; Lehrwerk Jahr 3 – Widerspruch zu Jahr 1 der Datei.",
+   "vorschlag": "nichts nötig, vollständig abgedeckt (Gast stochastik.verknuepft)",
+   "grund": "5 von 5 Etappen identisch oder abgedeckt. Gast stochastik.verknuepft hat Gym 9, RS 9, IB 4; ein IB-Kind im Jahr 1 (Kl. 6) sähe die Mengenkarten nur, wenn der Flug dort steht – Klassenlage prüfen.",
+   "urteile": {
+    "identisch vorhanden": 4,
+    "inhaltlich abgedeckt": 1
+   }
+  }
+ },
+ "zaehlung": {
+  "inhaltlich abgedeckt": 18,
+  "teilweise": 14,
+  "identisch vorhanden": 24,
+  "fehlt": 1
+ },
+ "schluesselvergleich": {
+  "mit_schluessel_treffer": 38,
+  "davon_echt_inhaltlich_gleich": 27,
+  "nur_zufall": 11,
+  "ohne_schluessel_treffer_aber_inhaltlich_vorhanden": 10,
+  "zufallstreffer": [
+   "gleichungen.reinquadratisch/schaetzen",
+   "groessen.verhaeltnisse/kuerzen",
+   "funktionen.transformation/strecken",
+   "funktionen.folgen/erkennen",
+   "abbildungen.vektoren/bildpunkt",
+   "abbildungen.vektoren/addition",
+   "funktionen.umkehr/werte",
+   "funktionen.scharen/sachaufgabe",
+   "stochastik.bedingt/tafel",
+   "stochastik.bedingt/formel",
+   "stochastik.bedingt/verstehen"
+  ],
+  "ohne_treffer_aber_vorhanden": [
+   "gleichungen.reinquadratisch/grundform (inhaltlich abgedeckt)",
+   "groessen.verhaeltnisse/proportion (inhaltlich abgedeckt)",
+   "funktionen.transformation/nach_oben (inhaltlich abgedeckt)",
+   "funktionen.transformation/nach_rechts (inhaltlich abgedeckt)",
+   "funktionen.transformation/kombiniert (inhaltlich abgedeckt)",
+   "abbildungen.vektoren/vektor_bestimmen (inhaltlich abgedeckt)",
+   "abbildungen.vektoren/punkt_berechnen (inhaltlich abgedeckt)",
+   "finanzen.zinseszins/vergleich (inhaltlich abgedeckt)",
+   "stochastik.bedingt/baum (inhaltlich abgedeckt)",
+   "mengen.grundbegriffe/vereinigung (inhaltlich abgedeckt)"
+  ]
+ }
+}

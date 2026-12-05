@@ -12343,12 +12343,12 @@ function ubDaten({ leer = false } = {}) {
 const ubOeffnen = async (t, b, h, { leer = false, variante = 'A' } = {}) => { const d = ubDaten({ leer });
   const srv = ksServer({ stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ziel: d.ziel, tage: d.tage, lerntage: [0, 1, 3, 4, 6, 7, 10, 11, 13],
     pausen: [{ id: 5, von: ksVor(5), bis: ksVor(5), grund: 'Ausflug', wer: 'eltern:App' }],
-    extra: { wiederholung: { gelandet: 91, faellig: 6, stufen: { 0: 18, 1: 11, 2: 42, 3: 20 }, mit_fehler: 2, runden: { tage: 14, gesamt: 13, abgeschlossen: 10, etappen_gesamt: 144, etappen_bearbeitet: 123 } }, mischkarten: { tage: 14, ausgegeben: 276, beantwortet: 40, offen: 4, verfallen: 232 } },
+    extra: { wiederholung: variante === 'C' || variante === 'D' ? { gelandet: 91, abgelegt: 0, in_wiederholung: 91, heute_faellig: 6, vor: { 1: 17, 2: 10, 3: 44, 4: 20, 5: 0 } } : { gelandet: 91, faellig: 6, stufen: { 0: 18, 1: 11, 2: 42, 3: 20 }, mit_fehler: 2, runden: { tage: 14, gesamt: 13, abgeschlossen: 10, etappen_gesamt: 144, etappen_bearbeitet: 123 } }, mischkarten: variante === 'C' || variante === 'D' ? { tage: 14, beantwortet: 40, richtig: 34 } : { tage: 14, ausgegeben: 276, beantwortet: 40, offen: 4, verfallen: 232 } },
     ckOpt: { viele: 6, s2vor: !leer, aendern: d.aendern }, rkFeld: (f) => { if (!leer && Number(f.thema_id) === 15) f.test_offen = true; } });
   const { page, calls } = await setup(t, { anpassen: srv.anpassen }); await page.addInitScript((v) => { window.__lernKsVariante = v; }, variante);
   await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.ks').waitFor(); await page.waitForTimeout(400); return { page, calls }; };
 test('ENTWURF Überblick: Fotos (FOTO_NAME, FOTO_VARIANTE)', async (t) => {
   require('node:fs').mkdirSync(UB_FOTOS, { recursive: true }); const name = process.env.FOTO_NAME || 'vorher'; const variante = process.env.FOTO_VARIANTE || 'A'; const leer = /leer/.test(name);
   for (const [b, h] of leer ? [[1280, 900]] : [[1280, 900], [390, 844]]) { const { page } = await ubOeffnen(t, b, h, { leer, variante });
-    await page.screenshot({ path: `${UB_FOTOS}/${name}-${b}.png`, fullPage: true }); await page.close(); }
+    console.log('# HOEHE-ENTWICKLUNG', name, b, await page.evaluate(() => Math.round(document.querySelector('.kdev').getBoundingClientRect().height))); await page.screenshot({ path: `${UB_FOTOS}/${name}-${b}.png`, fullPage: true }); await page.close(); }
 });

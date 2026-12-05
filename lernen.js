@@ -1880,7 +1880,7 @@ function lernKsFluege(k, rk, ls, M) {
       n, g, es, testOffen, testNaeherung: testOffen && !quelle, angefangen, stempel: f.stempel_am ? lernKsTag(f.stempel_am) : null, kannAm, fertigAm }; });
 }
 // ENTWURF (Überblick, vier neue Angaben): Variante A = „Zu besprechen“-Zeile unten entfällt (steht oben in „Für dich zu tun“), B = bleibt. Nur zum Fotografieren; kein Release.
-const lernKsVariante = () => (typeof window !== 'undefined' && window.__lernKsVariante === 'B' ? 'B' : 'A');
+const lernKsVariante = () => (typeof window !== 'undefined' && ['B', 'C', 'D'].includes(window.__lernKsVariante) ? window.__lernKsVariante : 'A'); // C/D = zweiter Entwurf (ruhig, einzeilig)
 function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const S = lernKindseite.zustand.get(k.id) || { sec: { dran: false, naech: false, fertig: false, dev: false, kann: false }, auf: new Set(), tag: new Set(), tagFl: new Set(), alt: false, ziel: false };
   lernKindseite.zustand.set(k.id, S); if (zielOffen) S.ziel = true;
@@ -1935,6 +1935,15 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
   const kopf = (sec, titel, zahl, extra = []) => lernEbKopf({ ico: KOPF_ICO[sec], titel, zahl, extra, tog: { fk: 'h:' + sec, offen: S.sec[sec], onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } } });
   const lehrplan = (thema) => { if (thema) lernPlanZiel = { kind: k.id, thema }; route('kind', `${k.id}-lehrplan`); };
   const fahrplan = () => { lernLwStart = { kind: k.id, fahrplan: true }; lehrplan(null); };
+  // ENTWURF C/D (nur Testserver-Beispielzahlen): ls.wiederholung = {gelandet, abgelegt, in_wiederholung, heute_faellig, vor: {1..5}}, ls.mischkarten = {tage, beantwortet, richtig}
+  const wdhDaten = () => { const W = ls && typeof ls.wiederholung === 'object' && ls.wiederholung ? ls.wiederholung : null; if (!W) return null; const n = (v) => lernCkN(v, null);
+    return { fae: n(W.heute_faellig), inW: n(W.in_wiederholung), abg: n(W.abgelegt), vor: [1, 2, 3, 4, 5].map((i) => n(W.vor?.[i]) ?? 0), mk: ls.mischkarten && typeof ls.mischkarten === 'object' ? ls.mischkarten : null }; };
+  function wdhZeile() {
+    const d = wdhDaten(); if (!d) return null; const tot = d.vor.reduce((a, b) => a + b, 0) || 1; const mk = d.mk && lernCkN(d.mk.beantwortet, null) !== null ? d.mk : null;
+    return el('p', { class: 'ks-wdh' }, 'Wiederholung: ', el('b', {}, String(d.fae ?? '–')), ' heute fällig · ', el('b', {}, String(d.inW ?? '–')), ' Etappen in Wiederholung · ', el('b', {}, String(d.abg ?? '–')), ' abgelegt',
+      el('span', { class: 'wdh-bal', role: 'img', 'aria-label': 'Etappen vor der 1. bis 5. Wiederholung: ' + d.vor.join(', ') }, ...d.vor.map((v, i) => (v ? el('i', { style: `flex:${v} 1 0`, class: 's' + (i + 1), title: `${v} Etappen vor der ${i + 1}. Wiederholung` }) : null))),
+      mk ? el('span', { class: 'wdh-mk' }, ` · Mischkarten (${lernCkN(mk.tage, 14)} Tage): ${mk.beantwortet} beantwortet${lernCkN(mk.richtig, null) !== null ? `, ${mk.richtig} richtig` : ''}`) : null);
+  }
   // ---------- Entwicklung ----------
   function entwicklung() {
     const a = S.sec.dev; const z = 'ziel' in k ? lernZdAktuell(k.id, k.ziel && typeof k.ziel === 'object' ? k.ziel : null) : undefined;
@@ -1962,20 +1971,33 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       const txt = (v, eins, mehr) => (v === null || v === undefined ? `${mehr} unbekannt` : `${v} ${v === 1 ? eins : mehr}`);
       // ENTWURF: mit Tageswerten (tage) stehen Bordkarten und % richtig in der Trendzeile (letzte 7 gegen die 7 davor); die Zeile darüber behält Lerntage, Etappen, Flüge
       const pfeil = (d) => (d === null || d === undefined ? null : el('span', { class: 'pf ' + (d > 0 ? 'auf' : d < 0 ? 'ab' : 'gl'), role: 'img', 'aria-label': d > 0 ? `${d} mehr` : d < 0 ? `${-d} weniger` : 'unverändert' }, d > 0 ? ` ▲ +${d}` : d < 0 ? ` ▼ −${-d}` : ' ● ±0'));
-      let trend = null;
+      const V = lernKsVariante(), cd = V === 'C' || V === 'D'; let trend = null, dPzV = null, dBkV = null;
       if (TAGE) {
         const tp0 = tageSumme(0, LERN_KS_SICHT, 'mit_tipp'); const num = (v) => typeof v === 'number';
         const pz0 = num(w0.bk) && w0.bk > 0 && num(w0.ri) ? lernPz(w0.ri, w0.bk) : null; const pz1 = num(w1.bk) && w1.bk > 0 && num(w1.ri) ? lernPz(w1.ri, w1.bk) : null;
         const dPz = pz0 !== null && pz1 !== null && w0.bk >= 20 && w1.bk >= 20 ? pz0 - pz1 : null; // zu wenig Daten: kein Pfeil
         const dBk = num(w0.bk) && num(w1.bk) && w1.bk > 0 ? w0.bk - w1.bk : null;
         const tipp = num(w0.bk) && w0.bk > 0 && num(tp0) ? Math.round(100 * tp0 / w0.bk) : null;
-        const g = (...x) => el('span', { class: 'tg' }, ...x);
-        trend = el('p', { class: 'ks-trend' }, pz0 !== null ? [g(el('b', {}, `${pz0} %`), ' richtig', pfeil(dPz)), dPz !== null ? ' gegenüber Vorwoche' : ''] : el('span', { class: 'u' }, '% richtig unbekannt'), ' · ',
+        dPzV = dPz; dBkV = dBk; const g = (...x) => el('span', { class: 'tg' }, ...x);
+        if (!cd) trend = el('p', { class: 'ks-trend' }, pz0 !== null ? [g(el('b', {}, `${pz0} %`), ' richtig', pfeil(dPz)), dPz !== null ? ' gegenüber Vorwoche' : ''] : el('span', { class: 'u' }, '% richtig unbekannt'), ' · ',
           num(w0.bk) ? g(el('b', {}, String(w0.bk)), w0.bk === 1 ? ' Bordkarte' : ' Bordkarten', pfeil(dBk)) : el('span', { class: 'u' }, 'Bordkarten unbekannt'), tipp !== null ? [' · ', g(el('b', {}, `${tipp} %`), ' mit Tipp')] : null); }
       // ENTWURF: Wochenstreifen – zwei Kalenderwochen Mo–So (Vorwoche, diese Woche), Zahl = Bordkarten, Färbung = Anteil richtig, Rahmen = heute, Strich = Pause
       const pausenL = Array.isArray(ls.pausen) ? ls.pausen.filter((x) => x && tagOk(x.von) && tagOk(x.bis)) : []; const istPause = (d) => pausenL.some((x) => d >= x.von && d <= x.bis);
-      let streifen = null;
-      if (TAGE) {
+      let streifen = null, spark = null;
+      if (TAGE && cd) {
+        const dow = (ankerT.getDay() + 6) % 7; const sel = S.wTag && S.wTag <= anker ? S.wTag : null; const NAME = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+        const info = (d) => { const x = TAGE.get(d); const l = lernKsLang(d); if (!x) return `${l}: unbekannt`; if (x.lerntag !== true) return `${l}: ${istPause(d) ? 'Pause' : 'kein Lerntag'}`; const b = lernCkN(x.bordkarten, null), r = lernCkN(x.richtig, null), t = lernCkN(x.mit_tipp, null);
+          return `${l}: ${b === null ? 'Bordkarten unbekannt' : `${b} ${b === 1 ? 'Bordkarte' : 'Bordkarten'}`}${b && r !== null ? `, ${lernPz(r, b)} % richtig` : ''}${t !== null ? `, ${t} mit Tipp` : ''}`; };
+        if (V === 'C') { const mx = Math.max(1, ...[...TAGE.values()].map((x) => lernCkN(x.bordkarten, 0)));
+          const bal = (d) => { if (d > anker) return el('i', { class: 'sp zuk', 'aria-hidden': 'true' }); const x = TAGE.get(d); let cls = 'sp', st = '';
+            if (!x) cls += ' unb'; else if (x.lerntag === true) { cls += ' bal'; st = `height:${Math.max(3, Math.round(17 * lernCkN(x.bordkarten, 0) / mx))}px`; } else if (istPause(d)) cls += ' pause'; else cls += ' kein';
+            if (d === anker) cls += ' h'; if (d === sel) cls += ' s';
+            return el('button', { type: 'button', class: cls, style: st, 'data-fk': 'w:' + d, 'aria-pressed': String(d === sel), 'aria-label': info(d), title: info(d), onclick: () => { S.wTag = d === S.wTag ? null : d; neu(); } }); };
+          const gr = (von) => el('span', { class: 'spw' }, ...Array.from({ length: 7 }, (_, i) => bal(tagVor(dow + von - i))));
+          spark = el('div', { class: 'ks-spk', role: 'group', 'aria-label': 'Lerntage der letzten zwei Wochen, Vorwoche links' }, gr(7), gr(0), sel ? el('span', { class: 'spk-info', role: 'status' }, info(sel)) : null); }
+        else { const ds = Array.from({ length: dow + 1 }, (_, i) => tagVor(dow - i)); const l = (d) => TAGE.get(d)?.lerntag === true;
+          spark = el('p', { class: 'ks-spk-t' }, 'gelernt an: ', ...ds.map((d, i) => [i ? ' ' : '', el('span', { class: l(d) ? 'ja' : 'nein', title: info(d) }, NAME[(new Date(d + 'T12:00:00').getDay() + 6) % 7])]), el('span', { class: 'u2' }, ' (diese Woche)')); } }
+      if (TAGE && !cd) {
         const dow = (ankerT.getDay() + 6) % 7; const sel = S.wTag && S.wTag <= anker ? S.wTag : anker; const kurz = (d) => lernKsKurz(d);
         const info = (d) => { const x = TAGE.get(d); const l = lernKsLang(d); if (!x) return `${l}: unbekannt`; if (x.lerntag !== true) return `${l}: ${istPause(d) ? 'Pause' : 'kein Lerntag'}`;
           const b = lernCkN(x.bordkarten, null), r = lernCkN(x.richtig, null), t = lernCkN(x.mit_tipp, null);
@@ -1994,11 +2016,15 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
       let tempo = null;
       if (z && typeof z === 'object' && !lernZdNeutral(z) && z.lage !== 'geschafft') {
         const need = lernZdZahl(z.noetig_je_lerntag), cur = lernZdTempo(z), abst = lernZdAbstand(z);
-        const t = [Number(z.noetig_je_lerntag) > 0 && need ? `braucht ${need} Etappen je Lerntag` : null, cur ? `schafft zurzeit ${cur}` : null, z.prognose_datum ? `Ankunft voraussichtlich ${lernZdKurz(z.prognose_datum)}${abst ? ` (${abst})` : ''}` : null].filter(Boolean);
+        const plan = lernZdGt(z) || (Number(z.noetig_je_lerntag) > 0 ? need : null); // C/D: „Plan“ = Grundtempo, sonst nötig je Lerntag
+        const t = cd ? [plan ? `Plan ${plan} Etappen je Lerntag` : null, cur ? `zurzeit ${cur}` : null, z.prognose_datum ? `Ankunft voraussichtlich ${lernZdKurz(z.prognose_datum)}` : null].filter(Boolean)
+          : [Number(z.noetig_je_lerntag) > 0 && need ? `braucht ${need} Etappen je Lerntag` : null, cur ? `schafft zurzeit ${cur}` : null, z.prognose_datum ? `Ankunft voraussichtlich ${lernZdKurz(z.prognose_datum)}${abst ? ` (${abst})` : ''}` : null].filter(Boolean);
         if (t.length) tempo = el('p', { class: 'ks-tempo', title: lernZdGtArt(z) ? 'Das Datum folgt aus dem festen Grundtempo des Ziels; „zurzeit“ ist das gemessene Tempo der letzten Lerntage.' : null }, t.join(' · ')); }
-      woche = [el('p', { class: 'ks-w7' }, ...(TAGE ? [zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')]
-        : [zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.bk, 'Bordkarte', 'Bordkarten'), ' · ', pzRichtig(w0), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')])), trend, streifen,
-        el('p', { class: 'ks-ziel' }, ziel, ziel ? ' · ' : null, el('span', { class: 'u z' + (ankerSicher && (lSeit === null || lSeit > 2) ? ' alt' : '') }, zul)), tempo,
+      const pf2 = (d) => (d === null || d === undefined || d === 0 ? null : el('span', { class: 'pf2 ' + (d > 0 ? 'auf' : 'ab'), title: 'gegenüber Vorwoche', role: 'img', 'aria-label': `${d > 0 ? d + ' mehr' : -d + ' weniger'} als in der Vorwoche` }, d > 0 ? ` ▲${d}` : ` ▼${-d}`));
+      const w7cd = TAGE && cd ? [zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.bk, 'Bordkarte', 'Bordkarten'), pf2(dBkV), ' · ', pzRichtig(w0), pf2(dPzV), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')] : null;
+      woche = [el('p', { class: 'ks-w7' }, ...(w7cd ? w7cd : TAGE ? [zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')]
+        : [zahl(w0.lt, 'Lerntag', 'Lerntage'), ' · ', zahl(w0.bk, 'Bordkarte', 'Bordkarten'), ' · ', pzRichtig(w0), ' · ', zahl(w0.et, 'Etappe', 'Etappen'), ' · ', zahl(w0.fl, 'Flug', 'Flüge')])), trend, streifen, spark,
+        el('p', { class: 'ks-ziel' }, ziel, ziel ? ' · ' : null, el('span', { class: 'u z' + (ankerSicher && (lSeit === null || lSeit > 2) ? ' alt' : '') }, zul)), tempo, V === 'C' ? wdhZeile() : null,
         a ? el('p', { class: 'ex' }, `Vorwoche: ${txt(w1.lt, 'Lerntag', 'Lerntage')} · ${w1.bk === undefined ? 'ohne Bordkarten (liefert der Server nicht)' : `${txt(w1.bk, 'Bordkarte', 'Bordkarten')} · ${w1.bk && w1.ri !== null ? `${lernPz(w1.ri, w1.bk)} % richtig` : w1.bk ? '% richtig unbekannt' : '– richtig'}`} · ${txt(w1.et, 'Etappe', 'Etappen')} · ${txt(w1.fl, 'Flug', 'Flüge')}`,
           TAGE ? null : [el('br'), 'Etappen nach der letzten gespeicherten Landung je Etappe; Lerntage, Bordkarten und % richtig ohne Tageswerte des Servers.'],
           z && typeof z === 'object' && z.zieldatum ? [el('br'), `Ziel: ${[lernZdAbstand(z), lernZdZahl(z.noetig_je_lerntag) ? `nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag` : null].filter(Boolean).join(' · ') || (LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose)[1]}`] : null,
@@ -2123,7 +2149,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     else if (n) zb = el('a', { class: 'zbz', href: ziel }, el('span', { class: 't' }, `Zu besprechen · ${n}`), el('span', { class: 'u' }, oben ? oben.slice(0, 3).join(', ') + (oben.length > 3 ? ' …' : '') : ''), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'), el('span', { class: 'lw-vh' }, ' – zu Was wackelt'));
     else zb = el('a', { class: 'zbz leer', href: ziel }, el('span', { class: 't' }, 'Nichts zu besprechen'), el('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
     const nz = (p?.notizen || []).slice().sort((a, b) => String(b.am || '').localeCompare(String(a.am || '')))[0] || null;
-    if (lernKsVariante() === 'A' && n !== null) zb = null; // Variante A: steht oben in „Für dich zu tun“ (bei unbekanntem Stand bleibt die Zeile mit „Erneut versuchen“)
+    if (lernKsVariante() !== 'B' && n !== null) zb = null; // Variante A: steht oben in „Für dich zu tun“ (bei unbekanntem Stand bleibt die Zeile mit „Erneut versuchen“)
     return el('section', { class: 'kr' + (zb ? '' : ' ohne-zb'), 'aria-label': 'Weiteres' }, zb,
       el('div', { class: 'drei' }, el('button', { type: 'button', onclick: fahrplan }, 'Fahrplan ändern'),
         'ziel' in k ? el('button', { type: 'button', 'data-fk': 'ziel', 'aria-expanded': String(!!S.ziel), onclick: () => { S.ziel = !S.ziel; neu(); if (S.ziel) wurzel.querySelector('.lr-zd-lehrer')?.scrollIntoView({ block: 'nearest' }); } }, 'Ziel pflegen') : null,
@@ -2139,10 +2165,15 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     const nP = ckOk ? (ck.r.fluege || []).reduce((a, f) => a + (f.etappen || []).filter((e) => e.zustand === 'nachpruefung_ueberfaellig').length, 0) : 0;
     if (nP) eintr.push({ z: nP, w: nP === 1 ? 'Nachprüfung' : 'Nachprüfungen', t: ' überfällig', href: `#/kind/${k.id}-wackelt` });
     const bo = ckOk ? ck.r.besprechung?.offen : null;
-    if (bo) { const nb = Number(bo.besprochen) || 0; eintr.push({ txt: [el('span', {}, 'Besprechung offen: '), el('b', {}, nEt2(Number(bo.etappen) || 0)), `, ${nb ? nb + ' besprochen' : 'noch keine besprochen'}`], href: `#/kind/${k.id}-wackelt-besprechung` }); }
+    if (bo) { const nb = Number(bo.besprochen) || 0; eintr.push({ besp: [nb, Number(bo.etappen) || 0], txt: [el('span', {}, 'Besprechung offen: '), el('b', {}, nEt2(Number(bo.etappen) || 0)), `, ${nb ? nb + ' besprochen' : 'noch keine besprochen'}`], href: `#/kind/${k.id}-wackelt-besprechung` }); }
     if (!eintr.length && !(ckOk && rkOk)) return null; // Quelle unbekannt: nie „Nichts zu tun“
     const li = (e) => { const inh = [el('span', { class: 'tx' }, ...(e.txt || [el('b', {}, String(e.z)), ' ' + e.w + e.t]))]; const go = el('span', { class: 'go', 'aria-hidden': 'true' }, '›');
       return el('li', {}, e.href ? el('a', { href: e.href }, ...inh, go) : el('button', { type: 'button', 'data-fk': 'tun', onclick: e.tun }, ...inh, go)); };
+    if (lernKsVariante() === 'C' || lernKsVariante() === 'D') { // ruhige Fassung: eine Fließtextzeile ohne Kartenoptik
+      const li2 = (e) => { const go = el('span', { class: 'go', 'aria-hidden': 'true' }, ' ›'); const inh = e.txt2 || [el('b', {}, String(e.z)), ' ' + (e.k || e.w + e.t)];
+        return e.href ? el('a', { href: e.href }, ...inh, go) : el('button', { type: 'button', class: 'lk', 'data-fk': 'tun', onclick: e.tun }, ...inh, go); };
+      const kurz = eintr.map((e) => (e.besp ? { ...e, txt2: ['Besprechung offen (', el('b', {}, String(e.besp[0])), ` von ${e.besp[1]})`] } : e.w === 'Etappen' || e.w === 'Etappe' ? { ...e, k: 'zu besprechen' } : e));
+      return el('p', { class: 'ks-zutun' + (eintr.length ? '' : ' leer'), 'aria-label': 'Zu tun' }, 'Zu tun: ', eintr.length ? kurz.flatMap((e, i) => [i ? ' · ' : '', li2(e)]) : el('span', { class: 'nix' }, 'Nichts zu tun ✓')); }
     return el('section', { class: 'ks-tun' + (eintr.length ? '' : ' leer'), 'aria-label': 'Für dich zu tun' }, el('h3', { class: 'ks-tun-h' }, 'Für dich zu tun'),
       eintr.length ? el('ul', { class: 'ks-tun-l' }, ...eintr.map(li)) : el('p', { class: 'ks-tun-nix' }, 'Nichts zu tun ✓'));
   }
@@ -2162,13 +2193,20 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
         el('p', { class: 'wm-klein' }, el('b', {}, String(a)), ' ausgegeben · ', el('b', {}, String(b)), ' beantwortet · ', el('b', {}, String(v)), ' verfallen')); }
     return el('div', { class: 'kwm' }, karteW, karteM);
   }
+  function wdhKarte() { // Variante D: kleine Karte in der Reihe
+    const d = wdhDaten(); if (!d) return null; const mk = d.mk && lernCkN(d.mk.beantwortet, null) !== null ? d.mk : null;
+    return el('section', { class: 'kab wdh eb-abschnitt', 'aria-label': 'Wiederholung' }, lernEbKopf({ ico: '↻', titel: 'Wiederholung', zahl: `${d.fae ?? '–'} fällig` }),
+      el('p', { class: 'wdh-z' }, el('b', {}, String(d.inW ?? '–')), ' in Wiederholung · ', el('b', {}, String(d.abg ?? '–')), ' abgelegt'),
+      el('p', { class: 'wdh-z klein' }, 'vor der ', ...d.vor.flatMap((v, i) => [i ? ' · ' : '', el('span', { class: 'nw' }, `${i + 1}.: `, el('b', {}, String(v)))])),
+      mk ? el('p', { class: 'wdh-z klein' }, `Mischkarten (${lernCkN(mk.tage, 14)} Tage): ${mk.beantwortet} beantwortet${lernCkN(mk.richtig, null) !== null ? `, ${mk.richtig} richtig` : ''}`) : null);
+  }
   let zielKarte = null;
   function teile() {
     const legende = S.auf.size || (lernKsModus === 'tag' && S.sec.fertig) ? el('p', { class: 'kleg' }, '✓ gelandet (Datum = letzte gespeicherte Landung) · ↺ wieder offen · ▶ angefangen · ○ offen · ★ Flugtest bestanden') : null;
     // Ziel-Karte (Pflege, Maske) entsteht immer – sie hält den Stand des Ziels frisch –, sichtbar erst über „Ziel pflegen“/„Ziel setzen“
     if ('ziel' in k && !zielKarte) { const zk = lernZdLehrerKarte(k); zielKarte = zk ? el('div', { class: 'ks-ziel-karte' }, zk) : null; }
     if (zielKarte) zielKarte.hidden = !S.ziel;
-    return [fuerDich(), entwicklung(), wiederholung(), el('div', { class: 'kk' }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
+    return [fuerDich(), entwicklung(), lernKsVariante() === 'C' || lernKsVariante() === 'D' ? null : wiederholung(), el('div', { class: 'kk' + (lernKsVariante() === 'D' && wdhDaten() ? ' vier' : '') }, dranSek(), naechSek(), fertigSek(), lernKsVariante() === 'D' ? wdhKarte() : null), legende, rest(), zielKarte];
   }
   lernErsetze(wurzel, ...teile());
   return wurzel;

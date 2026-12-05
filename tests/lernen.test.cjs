@@ -12937,6 +12937,8 @@ async function bs11Start(t, b, h, fertig, opt = {}) {
   alle.forEach((y, i) => { if (fertig.includes(y.lernziel === stell.lernziel ? 'stellenwert' : y.lernziel)) y.besprochen_am = `2026-12-03T10:${10 + i}:00Z`; });
   srv.st.besp.push({ id: 30, angelegt_am: '2026-12-03T09:00:00Z', etappen: alle });
   await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.locator('.bs-block, .bs-erledigt').first().waitFor(); await page.waitForTimeout(150);
+  // 0.99.12: ein verspäteter Cockpit-Abruf der Seite (Zähler am Reiter) kam je nach Rechnerlast erst nach den 150 ms – die Tests, die „ruft nichts ab“ prüfen, warten, bis die Aufrufe ruhen
+  for (let n = -1, still = 0; still < 4;) { await page.waitForTimeout(150); const m = srv.st.calls.length; still = m === n ? still + 1 : 0; n = m; }
   return { page, srv };
 }
 const bs11Aufrufe = (srv) => srv.st.calls.map((c) => c.aktion);

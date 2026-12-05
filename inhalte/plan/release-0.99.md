@@ -305,3 +305,37 @@ Zweig helfer-app-0998c ab `lernen-app` 5a5a3e3b, mit „F: Stempel fest über de
 | lernen/schule.js | eb1f793435187154360a68e779998587 |
 | app.js | 34f8f2c79da6da75a63d0b72b0eded37 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
+
+## Release 0.99.9 (Cache v203, nicht live) – Rücknahme = 0.99.8 (v202)
+Zweig helfer-app-0999a ab `lernen-app` 8a99deb6 (= Stand 0.99.8, live mit Freigabe 1440). Versionssprung 0.99.8 → 0.99.9 an `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name v203 · `tests/lernen.test.cjs` 2 feste Versionsadressen. Beide Schalter bleiben `false` (`LERN_EINSTELLUNGEN_AN`, `LERN_BESPR_NEHMEN_AN`): ausgeliefert wird weiterhin weder die Einstellungsseite noch „Aus der Besprechung nehmen“.
+
+### Einstellungsseite (abgeschaltet): zwei Dialog-Lücken aus 1433
+- Der Verlassen-Dialog („Nicht gespeicherte Änderungen“) ist an die Sitzung gebunden (Zugangswechsel, Abmelden, Sitzungsende oder Wechsel der Adresse schließen ihn mit „nein“). Seine Fortsetzung prüft vor dem Verwerfen des Entwurfs und vor dem Weitergehen noch einmal Sitzung, Zugang und Seite.
+- `lernEiSitzung()` beendet bei geändertem Zugang ohne vorherige Sitzungsprüfung (zweiter Tab) zuerst die alte Sitzung (Dialoge zu, Timer ab, Entwurf weg) und legt dann die neue an.
+- Neuer `storage`-Handler: ändert sich der Zugangsschlüssel (App `ks_token`, Schule `lern_token`, auch `key === null`), endet die offene Einstellungsseite des alten Zugangs sofort und wird neu aufgebaut; fremde Schlüssel beenden nichts.
+- Alle Aufrufstellen der Rückfrage-Dialoge: (1) Besprechung „Aus der Besprechung nehmen“, (2) Verlassen-Dialog, (3) Risiko-Dialog „Wirklich speichern?“ – alle drei an die Sitzung gebunden. Weitere Überlagerungen der Einstellungsseite gibt es nicht.
+- Tests: neu „1433-1“ (Verlassen-Dialog: Wechsel und Abmelden, Dialog schließbar und nicht schließbar, Entwurf von B bleibt, keine Navigation, Adresswechsel) und „1433-2“ (Zugang von außen ohne Sitzungsprüfung mit erneutem `viewLernEinst()`, Speicherereignis mit Zugangsschlüssel, `null` und fremdem Schlüssel); beide scheitern am Stand 8a99deb6. Das späte „Ja“ in „1431-2“ ist jetzt echt isoliert (Dialog nicht schließbar, Spion auf `lernCall`; ohne die `aktiv()`-Prüfungen schlägt der Test fehl). Der positive Test wechselt wirklich die Ansicht.
+
+### Tests: Aus-Tests
+- Beide Aus-Tests liefern `lernen.js` unverändert aus (beide Schalter aus, geprüft per Abruf gegen die Datei) und klicken in der Besprechung „Besprochen“ und „Wieder öffnen“ mit Zähler („0 von 2“ → „1 von 2“ → „0 von 2“); es geht kein Request mit `entfernen` hinaus.
+
+### Info-Seite: redaktionelle Nacharbeit (1437), Quelle `inhalte/pruefung/eltern/info-seite.md` angepasst
+- Die Fehlergrenze zählt das Gewicht der Fehler; ein endgültiger Fehler im Flug-Test zählt doppelt; endgültig ist auch ein Fehler ohne zweiten Versuch (Tests, Aufgaben ohne zweiten Versuch).
+- „Ein neuer Fehler holt sie wieder nach oben“ gilt für beobachtete Etappen; bei offener Nachprüfung entscheidet erst diese; „Nicht mehr beobachten“ holt sie nur zurück, wenn die übliche Regel sie nach oben stellt.
+- „Neue Aufgabe zum Ausprobieren“: meist unbekannt, bei erschöpftem Vorrat auch eine schon gesehene (die App zeigt dann das frühere Datum).
+- „Überfällig“ erst bei mehr als 10 gezählten Mathe-Lerntagen.
+- „Wieder öffnen“ gilt, solange man in der Ansicht bleibt und das Kind nichts beantwortet hat (nur die zuletzt angelegte Besprechung), nicht „kurz“.
+- Kosmetik: Inhalts-Eintrag „Sterne, Belohnungen, Adventskalender“ bei 390 px 44 statt 50 px hoch (`line-height` 1,25); Reiterleiste der Kind-Seite bei 360 px passt (war rund 18 px zu breit; unter 400 px engere Abstände und 15 px Schrift, Tippfläche 44 px).
+- Test (neu): „0.99.9 Info-Seite (Nacharbeit 1437)“ (fünf Textstellen, Höhe der zehn Inhaltseinträge, Reiterleiste 360/390 px).
+
+### Offene Punkte (nicht in 0.99.9)
+- „Aus der Besprechung nehmen“: Reparatur nach Urteil 1437 (Schnittstellenentscheidung nötig); Schalter bleibt aus.
+- Cockpit-Aktionen aus 0.99.7 an die ursprüngliche Sitzung binden.
+- Nicht geprüft: echter Zwei-Tab-Betrieb im Browser (das Speicherereignis wird im Test ausgelöst).
+
+### Läufe und Dateien
+LAUF_PLATZHALTER
+
+| Datei | md5 |
+|---|---|
+MD5_PLATZHALTER

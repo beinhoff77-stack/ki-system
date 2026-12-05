@@ -6927,3 +6927,19 @@ button.ei-gefahr { background: var(--err); border-color: var(--err); color: #fff
 .bs-weg { background: none; border: 0; padding: 4px 0; border-radius: 0; }
 .bs-neu { background: none; border-radius: 0; margin: 12px 0 0 0; padding: 4px 0 2px 10px; border-left: 2px dotted #5E7F6B; }
 .bs-neu-k { color: var(--text); }
+
+/* ---------- 0.99.9 „Was wackelt“: Knöpfe in der Etappenzeile, Ebenen auf einen Blick (Wunsch des Nutzers nach echter Benutzung) ---------- */
+.wc-pf { font-size: 22px; line-height: 1; color: var(--accent); cursor: pointer; }
+.wc-ra { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px 10px 44px; }
+.wc-ra button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; font-weight: 650; line-height: 1.2; }
+.wc-ra button.wc-prim { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
+.wc-ra button.wc-prim.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.wc-ra button.wc-beob { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.wc-ra button[disabled] { opacity: .7; }
+.wc-fkopf { position: sticky; top: var(--wc-top, 0px); z-index: 2; margin: 0 -12px 4px; padding: 6px 12px; background: #f9f7f0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.25; display: grid; gap: 1px; }
+.wc-fk1 { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wc-fk2 { font-size: 12px; font-weight: 600; color: var(--muted); }
+@media (min-width: 760px) { .wc-ra { padding-left: 60px; } }
+.wc-bereich { overflow: clip; } /* statt hidden: hidden macht den Abschnitt zum Scroll-Container, dann bleibt die Überschrift der offenen Etappe nicht stehen */
+.wc-offene-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 14px; line-height: 1.35; }
+.wc-offene-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

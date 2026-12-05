@@ -81,10 +81,10 @@ Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Be
 
 ### 2. Etappen auswählen
 
-- Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.
-- Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.
+- Tippe in der Zeile der Etappe auf „Besprechen“ (es erscheint ein Haken). Du wählst damit die ganze Etappe, nicht einzelne Fehler. Die Knöpfe stehen direkt in der Zeile, du musst nichts aufklappen. Noch einmal tippen nimmt die Wahl zurück.
+- Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“, und oben steht die Zeile „Offene Besprechung: …“ mit dem Link „Zur Besprechung“.
 - Es gibt immer nur **eine** offene Besprechung pro Kind.
-- Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.
+- Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“, ebenfalls direkt in der Zeile. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.
 
 ### 3. Die Besprechungsseite
 

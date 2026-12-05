@@ -11620,7 +11620,7 @@ test('1411-B: ↻ = Wiederholung Nr. (wdh_stufe + 1, eine Funktion, Legende), �
 });
 // ---------- 0.99.7 D/E (Wunsch 3.12., „So bauen“): Kopf der Etappen-Karte in der Besprechung, Regel mit einem Klick ----------
 const bsAuf = async (page) => { for (const sel of ['.bs-ek[aria-expanded="false"]', '.bs-ak[aria-expanded="false"]']) while (await page.locator(sel).count()) await page.locator(sel).first().click(); await page.waitForFunction(() => !document.querySelector('.bs-ek[aria-expanded="false"], .bs-ak[aria-expanded="false"]')); };
-const bsStart = async (t, b, h, opt = {}) => { const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true });
+const bsStart = async (t, b, h, opt = {}) => { const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true, ...(opt.s4 ? { s4: true } : {}) }); // opt.s4: Server mit S4-Fähigkeit (besprechung_id/etappen[]); die 0.99.8-Tests zum Herausnehmen brauchen sie seit 1472
   if (opt.route) await opt.route(page);
   await page.locator('.wc-leiste button').waitFor(); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl');
   await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
@@ -12551,7 +12551,7 @@ test('0.99.10 Testzugang: ?probe=einstellungen schaltet die Seite für diese Bro
 const bsRaus = (page, i = 0) => page.locator('.bs-block').nth(i).getByRole('button', { name: 'Aus der Besprechung nehmen' });
 const bsBestaetige = async (page) => { const d = page.getByRole('alertdialog'); await d.waitFor(); assert.match(await d.innerText(), /Etappe aus der Besprechung nehmen\?[\s\S]*Sie steht dann wieder oben in „Was wackelt“\./); await d.getByRole('button', { name: 'Aus der Besprechung nehmen' }).click(); await d.waitFor({ state: 'detached' }); };
 test('0.99.8 Aus der Besprechung nehmen: aus 2 Etappen (bleibt 1 offen) – Rückfrage, eigene anfrage_id, Zähler im Band und in der Leiste passen sich an, Cockpit zeigt die Etappe wieder oben ohne „in Besprechung“; besprochene Etappe hat die Aktion nicht', async (t) => {
-  const { page, srv } = await bsStart(t, 390, 844); assert.equal(await page.locator('.bs-block').count(), 2); assert.equal(await bsRaus(page, 0).count(), 1); assert.equal(await bsRaus(page, 1).count(), 1);
+  const { page, srv } = await bsStart(t, 390, 844, { s4: true }); assert.equal(await page.locator('.bs-block').count(), 2); assert.equal(await bsRaus(page, 0).count(), 1); assert.equal(await bsRaus(page, 1).count(), 1);
   assert.equal((await bsRaus(page, 0).boundingBox()).height >= 44, true, 'Tippfläche ≥ 44 px'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 2 besprochen');
   await bsRaus(page, 0).click(); const d = page.getByRole('alertdialog'); await d.waitFor(); await d.getByRole('button', { name: 'Abbrechen' }).click(); await d.waitFor({ state: 'detached' }); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'Abbrechen sendet nichts');
   await bsRaus(page, 0).click(); await bsBestaetige(page); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1);
@@ -12565,39 +12565,39 @@ test('0.99.8 Aus der Besprechung nehmen: aus 2 Etappen (bleibt 1 offen) – Rüc
   const oben = await page.locator('.wc-bereich.zb .wc-e').allInnerTexts(); assert.ok(oben.some((x) => /Stellenwert|Zahlenstrahl/.test(x))); assert.equal(await page.locator('.wc-bereich.zb .wc-e', { hasText: 'Stellenwert' }).count() + await page.locator('.wc-bereich.zb .wc-e', { hasText: 'Zahlenstrahl' }).count() >= 1, true);
 });
 test('0.99.8 Aus der Besprechung nehmen: die einzige Etappe – keine offene Besprechung mehr, zurück zum Cockpit mit kurzer Meldung, Etappe wieder oben ohne Marke', async (t) => {
-  const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await ckWaehle(page, 'Stellenwert'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').waitFor();
+  const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, s4: true }); await ckWaehle(page, 'Stellenwert'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').waitFor();
   assert.equal(await page.locator('.bs-block').count(), 1); await bsRaus(page).click(); await bsBestaetige(page);
   await page.waitForFunction(() => location.hash === '#/kind/1-wackelt'); await page.locator('.wc-toast', { hasText: 'keine offene Besprechung mehr' }).waitFor(); await page.locator('.wc-bereich.zb').waitFor();
   assert.equal(srv.st.besp.some((b) => !b.abgelegt_am), false, 'Server: keine offene Besprechung'); assert.equal(await page.locator('.wc-bereich.zb .wc-e', { hasText: 'Stellenwert' }).count(), 1, 'Etappe wieder oben'); assert.equal(await page.locator('.wc-inb').count(), 0, 'ohne Marke „in Besprechung“');
   assert.equal(await page.locator('.wc-leiste a.wc-fort').count(), 0, 'kein „Besprechung fortsetzen“');
 });
 test('0.99.8 Aus der Besprechung nehmen: letzte offene Etappe bei sonst besprochenen – die Besprechung ist abgelegt', async (t) => {
-  const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await bsZeige(page); await page.locator('.bs-erledigt').waitFor();
+  const { page, srv } = await bsStart(t, 390, 844, { s4: true }); await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await bsZeige(page); await page.locator('.bs-erledigt').waitFor();
   await bsRaus(page, 0).click(); await bsBestaetige(page); await page.locator('.bs-alle').waitFor(); await page.locator('.wc-toast', { hasText: 'die Besprechung ist abgelegt' }).waitFor();
   assert.equal(srv.st.besp.find((b) => b.etappen.length === 1).abgelegt_am !== undefined, true, 'Server: abgelegt'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 1 besprochen'); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0);
 });
 test('0.99.8 Aus der Besprechung nehmen: ungewisser Ausgang – „Noch einmal versuchen“ sendet dieselbe anfrage_id (ohne neue Rückfrage); Ablehnung zeigt den Servertext, nichts verschoben; läuft = Knopf gesperrt, kein Doppelversand', async (t) => {
-  { const { page, srv } = await bsStart(t, 820, 1180); let abbrechen = true;
+  { const { page, srv } = await bsStart(t, 820, 1180, { s4: true }); let abbrechen = true;
     await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (abbrechen && b.aktion === 'schule_cockpit_besprechung_etappe' && b.daten?.entfernen) { abbrechen = false; await route.abort('failed'); return; } await route.fallback(); });
     await bsRaus(page, 0).click(); await bsBestaetige(page); await page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }).waitFor(); assert.equal(await page.locator('.bs-block').count(), 2, 'nichts verschoben');
     await page.locator('.wc-toast').getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1); assert.equal(await page.getByRole('alertdialog').count(), 0, 'keine zweite Rückfrage');
     const c = ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen); assert.equal(c.length, 1, 'der erste Versuch kam nicht an'); }
-  { const { page, srv } = await bsStart(t, 820, 1180); srv.st.besp.find((b) => !b.abgelegt_am).etappen[0].besprochen_am = '2026-12-03T10:00:00Z'; // der Server weiß schon: besprochen
-    await bsRaus(page, 0).click(); await bsBestaetige(page); await page.locator('.wc-toast', { hasText: 'Nicht gespeichert: schon besprochen' }).waitFor(); assert.equal(await page.locator('.bs-block').count(), 2, 'nichts verschoben'); }
-  { const { page, srv } = await bsStart(t, 820, 1180); await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (b.aktion === 'schule_cockpit_besprechung_etappe' && b.daten?.entfernen) await new Promise((f) => setTimeout(f, 800)); await route.fallback(); });
+  { const { page, srv } = await bsStart(t, 820, 1180, { s4: true }); srv.st.besp.find((b) => !b.abgelegt_am).etappen[0].besprochen_am = '2026-12-03T10:00:00Z'; // der Server weiß schon: besprochen
+    await bsRaus(page, 0).click(); await bsBestaetige(page); await page.locator('.wc-toast', { hasText: 'ist schon besprochen und kann nicht mehr herausgenommen werden' }).waitFor(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 1', 'nach dem Neuladen steht sie unter „Besprochen“ (S4-Meldung seit 0.99.12)'); }
+  { const { page, srv } = await bsStart(t, 820, 1180, { s4: true }); await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (b.aktion === 'schule_cockpit_besprechung_etappe' && b.daten?.entfernen) await new Promise((f) => setTimeout(f, 800)); await route.fallback(); });
     await bsRaus(page, 0).click(); await bsBestaetige(page); await page.waitForFunction(() => document.querySelector('.bs-block [data-k$=":raus"]')?.disabled === true); await page.evaluate(() => { const b = document.querySelector('.bs-block [data-k$=":raus"]'); b.click(); b.click(); }); await page.waitForTimeout(1500);
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 1, 'kein Doppelversand'); assert.equal(await page.getByRole('alertdialog').count(), 0); }
 });
 test('0.99.8 Aus der Besprechung nehmen: an Sitzung und Zugang gebunden – Zugangswechsel/Abmelden schließt die Rückfrage; ein spätes „Ja“ nach einem Wechsel von außen (ohne Sitzungsprüfung) sendet nichts; Ansichtswechsel schließt die Rückfrage', async (t) => {
   for (const wie of ['wechseln', 'abmelden']) {
-    const { page, srv } = await bsStart(t, 390, 844); await bsRaus(page, 0).click(); const d = page.getByRole('alertdialog'); await d.waitFor();
+    const { page, srv } = await bsStart(t, 390, 844, { s4: true }); await bsRaus(page, 0).click(); const d = page.getByRole('alertdialog'); await d.waitFor();
     await page.evaluate((w) => { store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; lernSitzungPruefen(); }, wie); await d.waitFor({ state: 'detached' }); await page.waitForTimeout(300);
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0, `${wie}: nichts gesendet`); }
   { // spätes „Ja“ isoliert: der Token wird von außen geändert, OHNE dass der Sitzungshaken läuft – nur die Prüfung vor dem Versand schützt
-    const { page, srv } = await bsStart(t, 390, 844); await bsRaus(page, 0).click(); await page.getByRole('alertdialog').waitFor();
+    const { page, srv } = await bsStart(t, 390, 844, { s4: true }); await bsRaus(page, 0).click(); await page.getByRole('alertdialog').waitFor();
     await page.evaluate(() => { store.token = 'synthetic-zugang-b'; document.querySelector('[data-ei="dlg-ja"]').click(); }); await page.waitForTimeout(500);
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0, 'spätes „Ja“ unter dem neuen Zugang sendet nichts'); }
-  { const { page, srv } = await bsStart(t, 390, 844); await bsRaus(page, 0).click(); await page.getByRole('alertdialog').waitFor(); await page.evaluate(() => { location.hash = '#/kind/1-wackelt'; }); await page.getByRole('alertdialog').waitFor({ state: 'detached' });
+  { const { page, srv } = await bsStart(t, 390, 844, { s4: true }); await bsRaus(page, 0).click(); await page.getByRole('alertdialog').waitFor(); await page.evaluate(() => { location.hash = '#/kind/1-wackelt'; }); await page.getByRole('alertdialog').waitFor({ state: 'detached' });
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0); }
 });
 

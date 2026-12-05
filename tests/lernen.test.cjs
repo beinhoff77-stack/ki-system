@@ -6297,9 +6297,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.9') && huelle.includes('./lernen-regeln.css?v=0.99.9'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.10') && huelle.includes('./lernen-regeln.css?v=0.99.10'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.9', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.10', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -10619,7 +10619,7 @@ test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, �
   await ckWaehle(page, 'Stellenwert'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').waitFor();
   await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-bereich.zb').waitFor();
   const sw = page.locator('.wc-bereich.zb .wc-e', { hasText: 'Stellenwert' }); await sw.locator('.wc-inb').waitFor();
-  assert.equal(await sw.locator('button[aria-pressed]').count(), 0, 'schon in der Besprechung: kein Kästchen'); assert.match(await sw.locator('.wc-warum').innerText(), /4 Fehler in 10 Lerntagen/, 'Grund wie vorher');
+  assert.equal(await sw.locator('button[aria-pressed]:visible').count(), 0, 'schon in der Besprechung: kein Kästchen'); assert.match(await sw.locator('.wc-warum').innerText(), /4 Fehler in 10 Lerntagen/, 'Grund wie vorher');
   const fort = page.locator('.wc-leiste .wc-fort'); assert.equal(await fort.innerText(), 'Besprechung fortsetzen (0 von 1)'); assert.equal(await page.locator('.wc-leiste button').count(), 0, 'ohne Wahl nur „fortsetzen“');
   await sw.locator('.wc-t').click(); assert.equal(await sw.getByRole('button', { name: /^Beobachten/ }).count(), 0); await sw.getByRole('button', { name: /Zur Besprechung/ }).waitFor();
   await page.screenshot({ path: `${CK2_FOTOS}/cockpit-in-besprechung-390.png`, fullPage: true });
@@ -12324,18 +12324,37 @@ test('0.99.9 Was wackelt (e): sofortige Rückmeldung – „Besprechung starten�
   const { page: p2 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_beobachten' ? 900 : 0) }); await p2.locator('.wc-leiste button').waitFor();
   const bk = p2.getByRole('button', { name: 'Beobachten: Zahlenstrahl' }); await bk.click(); assert.equal(await bk.getAttribute('aria-busy'), 'true'); assert.equal(await bk.isDisabled(), true); assert.match(await bk.innerText(), /Speichere/); assert.ok(await bk.evaluate((b) => parseFloat(getComputedStyle(b, '::before').width) > 0), 'Drehkreis'); await p2.waitForFunction(() => document.querySelector('.wc-toast:not([hidden])'));
 });
-test('0.99.9 Was wackelt ab 760 px: 0.99.8-Optik mit Kästchen „besprechen“ vorn, Spaltenkopf, „Beobachten“ am Zeilenende (eine Zeile, Auge mit Abstand), in Besprechung getönt, geöffnete Etappe als Einheit, keine Knopfleiste unter den Aufgaben', async (t) => {
+test('0.99.10 Was wackelt ab 760 px: zwei gleich große Symbol-Knöpfe nebeneinander vorn (Sprechblase = besprechen, Fernrohr = beobachten), Spaltenkopf, keine Pille rechts, kein Kästchen, keine Knopfleiste im Feld', async (t) => {
   const { page } = await ckOeffnen(t, 1280, 900, { hilfe: CK_S2, s2Themen: true });
   const zb = page.locator('.wc-bereich.zb'); await zb.locator('.wc-e').first().waitFor();
-  assert.equal(await zb.locator('.wc-sp-b').first().innerText(), 'besprechen', 'Spaltenkopf');
+  assert.deepEqual(await zb.locator('.wc-sp-b > span').allInnerTexts(), ['besprechen', 'beobachten'], 'Spaltenkopf');
   const z0 = zb.locator('.wc-e').first();
-  assert.equal(await z0.locator('.wc-ra').isVisible(), false, 'keine Pillenreihe'); assert.equal(await z0.locator('.wc-stufenzeile, .wc-chips').first().isVisible().catch(() => false), false, 'Stufen als Kästen, nicht als Chips');
-  const cb = z0.getByRole('checkbox', { name: /Etappe für die Besprechung wählen: Stellenwert/ }); assert.equal(await cb.isVisible(), true); assert.match(await z0.locator('.wc-ck-w small').innerText(), /besprechen/);
-  const be = z0.getByRole('button', { name: /beobachten/i }).first(); const bt = (await be.innerText()).trim(); assert.equal(bt, 'Beobachten');
-  const bb = await be.boundingBox(); assert.ok(bb.height <= 48 && bb.height >= 36, `Beobachten eine Zeile (${bb.height})`); assert.ok(await be.evaluate((x) => { const a = x.querySelector('.wc-auge'); return a && parseFloat(getComputedStyle(a).marginRight) >= 6; }), 'Auge mit Abstand');
+  assert.equal(await z0.locator('.wc-ra').isVisible(), false, 'keine Pillenreihe'); assert.equal(await z0.locator('input[type=checkbox]').count(), 0, 'kein Kästchen mehr'); assert.equal(await z0.locator('.wc-txa').count(), 0, 'keine Textaktion rechts');
+  const b = z0.getByRole('button', { name: 'Besprechen: Stellenwert' }), w = z0.getByRole('button', { name: 'Beobachten: Stellenwert' });
+  const bb = await b.boundingBox(), wb = await w.boundingBox(); assert.ok(Math.abs(bb.width - wb.width) < 1 && Math.abs(bb.height - wb.height) < 1, 'gleich groß'); assert.ok(bb.height >= 44 && bb.width >= 44, `Tippfläche ${bb.width}×${bb.height}`); assert.ok(Math.abs(bb.y - wb.y) < 1 && wb.x > bb.x + bb.width - 1, 'nebeneinander');
+  assert.deepEqual(await Promise.all([b, w].map((x) => x.locator('small').innerText())), ['besprechen', 'beobachten']); assert.equal(await b.locator('svg').count(), 1); assert.equal(await w.locator('svg').count(), 1, 'eigenes Symbol (SVG)');
+  assert.deepEqual(await Promise.all([b, w].map((x) => x.getAttribute('title').then((v) => !!v))), [true, true]);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querrollen');
   await z0.locator('.wc-t').click(); await z0.locator('.wc-panel').waitFor(); assert.equal(await z0.locator('.wc-panel button.wc-prim, .wc-panel button.wc-beob, .wc-panel .wc-ra').count(), 0, 'keine Knopfleiste im Feld');
-  await ckWaehle(page, 'Stellenwert'); assert.equal(await cb.isChecked(), true); assert.equal(await z0.evaluate((x) => x.classList.contains('gew')), true, 'gewählte Etappe ist markiert');
-  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); await page.goBack(); await zb.locator('.wc-e').first().waitFor();
-  const inb = zb.locator('.wc-e.inb'); if (await inb.count()) { assert.match(await inb.first().innerText(), /Zur Besprechung/); assert.equal(await inb.first().locator('.wc-act-w').evaluate((x) => x.getBoundingClientRect().height < 60), true, '„Zur Besprechung ›“ bricht nicht um'); }
+});
+test('0.99.10 Was wackelt: Zustände der Knöpfe – nicht gewählt hell mit Rand, gewählt / in Besprechung gefüllt grün mit Haken, Beobachten beim Speichern gefüllt und gesperrt; „in Besprechung“ nicht abwählbar (kein Aufruf) – bei 1280 und 390 px', async (t) => {
+  for (const [bw, hh] of [[1280, 900], [390, 844]]) {
+    const { page, srv } = await ckOeffnen(t, bw, hh, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_beobachten' ? 1500 : 0) });
+    const z = (n) => page.locator('.wc-bereich.zb .wc-e').filter({ hasText: n }).first();
+    const bg = (loc) => loc.evaluate((x) => { const cs = getComputedStyle(x); const a = getComputedStyle(x, '::after'); const f = (c) => (c.backgroundColor !== 'rgba(0, 0, 0, 0)' ? c.backgroundColor : null); return { bg: f(cs) || f(a), pressed: x.getAttribute('aria-pressed'), cls: x.className }; });
+    const bS = z('Stellenwert').getByRole('button', { name: 'Besprechen: Stellenwert' }), wS = z('Stellenwert').getByRole('button', { name: 'Beobachten: Stellenwert' });
+    const hell = (c) => { const m = c.match(/\d+/g).map(Number); return m[0] > 200 && m[1] > 200 && m[2] > 200; };
+    let s0 = await bg(bS); assert.ok(hell(s0.bg), `${bw}: nicht gewählt = hell (${s0.bg})`); if (bw >= 760) assert.equal(s0.pressed, 'false');
+    await bS.click(); await page.waitForTimeout(400); s0 = await bg(z('Stellenwert').getByRole('button', { name: 'Besprechen: Stellenwert' })); assert.ok(!hell(s0.bg), `${bw}: gewählt = gefüllt (${s0.bg} ${s0.cls} ${s0.pressed})`); assert.equal(s0.pressed === 'true' || /✓/.test(await bS.innerText()), true);
+    await z('Stellenwert').getByRole('button', { name: 'Besprechen: Stellenwert' }).click(); await page.waitForTimeout(400); assert.ok(hell((await bg(z('Stellenwert').getByRole('button', { name: 'Besprechen: Stellenwert' }))).bg), `${bw}: noch einmal = wieder hell`);
+    // Beobachten: beim Speichern gefüllt + gesperrt + in Arbeit, danach verschwindet die Zeile wie bisher
+    await wS.click(); await page.waitForTimeout(400); const sw = await bg(wS); assert.ok(!hell(sw.bg), `${bw}: Beobachten gedrückt = gefüllt (${sw.bg})`); assert.equal(await wS.getAttribute('aria-busy'), 'true'); assert.equal(await wS.isDisabled(), true, 'gesperrt'); { const bq = await z('Stellenwert').getByRole('button', { name: 'Besprechen: Stellenwert' }).boundingBox(), wq = await wS.boundingBox(); assert.ok(Math.abs(bq.y - wq.y) < 2, `${bw}: beide Knöpfe bleiben nebeneinander beim Speichern`); }
+    await page.waitForTimeout(2500); assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten').length, 1);
+    // in Besprechung: Zahlenstrahl aufnehmen → gefüllt, nicht abwählbar (kein Aufruf mit entfernen), Zeile grün
+    await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); await page.goBack(); await page.locator('.wc-bereich.zb .wc-e').first().waitFor();
+    const inb = page.locator('.wc-bereich.zb .wc-e.inb').first(); const zB = inb.getByRole('button', { name: 'Zur Besprechung: Zahlenstrahl' }); await zB.waitFor();
+    assert.ok(!hell((await bg(zB)).bg), `${bw}: in Besprechung gefüllt`); if (bw >= 760) { assert.equal(await zB.getAttribute('aria-pressed'), 'true'); assert.equal(await zB.locator('.wc-kn-h').count(), 1, 'Haken-Marke'); assert.equal(await inb.getByRole('button', { name: /Beobachten/ }).count(), 0); }
+    const vorher = srv.st.calls.length; if (bw >= 760) { await zB.click(); await page.locator('.bs-block').first().waitFor(); assert.equal(srv.st.calls.slice(vorher).some((c) => /entfernen/.test(JSON.stringify(c))), false, 'kein Abwählen'); }
+    await page.close();
+  }
 });

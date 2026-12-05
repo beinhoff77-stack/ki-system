@@ -12145,7 +12145,7 @@ test('0.99.9 Einstellungen (1433-2): Zugang von außen geändert (ohne lernSitzu
 
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
 test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
-  einstSchalterAn = false;
+  einstSchalterAn = false; besprSchalterAn = false; // Auslieferungsstand: BEIDE Schalter aus, lernen.js wird unverändert ausgeliefert
   try {
     assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_EINSTELLUNGEN_AN = false;/, 'ausgeliefert: Standard aus');
     const srv = eiServer(); const calls = []; const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 });
@@ -12156,7 +12156,7 @@ test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = fa
     assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'wie eine unbekannte Route: Startseite'); assert.equal(await page.locator('.ei').count(), 0);
     assert.deepEqual(calls.filter((a) => /schule_einstellungen/.test(a)), [], 'kein Einstellungs-Request'); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length + eiCalls(srv).length, 0);
     assert.equal(await page.evaluate(() => lernEiWache), null, 'kein Wächter aktiv');
-  } finally { einstSchalterAn = true; }
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
 
 // ---------- 0.99.8: „Aus der Besprechung nehmen“ (Wunsch des Nutzers: „Kann ich auch nachträglich was von der Besprechung nehmen?“) ----------
@@ -12213,15 +12213,24 @@ test('0.99.8 Aus der Besprechung nehmen: an Sitzung und Zugang gebunden – Zuga
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0); }
 });
 
-test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Schalter LERN_BESPR_NEHMEN_AN = false im ausgelieferten Code): in der Besprechung kein solcher Knopf, kein Request mit entfernen', async (t) => {
-  besprSchalterAn = false;
+test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: BEIDE Schalter aus, Datei unverändert): kein solcher Knopf, kein Request mit entfernen; Besprechen und „Wieder öffnen“ arbeiten mit Zähler weiter', async (t) => {
+  einstSchalterAn = false; besprSchalterAn = false;
   try {
-    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Standard aus');
+    const platte = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Standard aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
     const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
+    assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte, 'der Testserver liefert lernen.js UNVERÄNDERT aus');
+    assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, LERN_BESPR_NEHMEN_AN]).then((x) => x.join()), 'false,false', 'beide Schalter im laufenden Code aus');
     assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'kein Knopf'); assert.equal(await page.locator('.bs-raus').count(), 0);
     assert.equal(await page.evaluate(() => lernSitzungsHaken.size), 0, 'kein Sitzungsende-Haken registriert');
-    await page.evaluate(() => { document.querySelector('.bs-block'); }); await page.waitForTimeout(300);
-    assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'kein entfernen-Request');
-    assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen unverändert');
-  } finally { besprSchalterAn = true; }
+    const stand = () => page.locator('.bs-leiste .bs-stand').innerText(); const entf = () => ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length;
+    assert.equal(await stand(), '0 von 2 besprochen'); assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen vorhanden');
+    // Besprechen wirklich klicken
+    await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); const erl = page.locator('.bs-erledigt'); await erl.waitFor(); assert.equal(await stand(), '1 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, 1);
+    assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'auch bei besprochener Etappe kein solcher Knopf');
+    // „Wieder öffnen“ wirklich klicken
+    await erl.getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.wc-toast', { hasText: 'ist wieder offen' }).waitFor(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
+    assert.equal(await stand(), '0 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').at(-1).zurueck, true);
+    assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); await page.waitForTimeout(300); assert.equal(entf(), 0, 'kein entfernen-Request');
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });

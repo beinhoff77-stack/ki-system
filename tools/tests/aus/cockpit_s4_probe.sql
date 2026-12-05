@@ -14,7 +14,7 @@
 do $ck4$
 declare
   fehler text[] := '{}'; z text[] := '{}'; d text; n_alt int; n_neu int; v_kurz text; r record; v_x jsonb; v_vor jsonb := '{}'::jsonb; v_blv jsonb := '{}'::jsonb;
-  v_nicht text[] := '{}'; v_l bigint; v_e bigint; v_lz text[]; v_b bigint; v_fr jsonb; n_k int := 0;
+  v_nicht text[] := '{}'; v_l bigint; v_e bigint; v_lz text[]; v_b bigint; v_fr jsonb; n_k int := 0; v_auf bigint[];
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.cockpit_besprechung') is null or to_regclass('schule.cockpit_besprechung_etappe') is null or to_regclass('schule.cockpit_anfrage') is null then
@@ -44,24 +44,38 @@ begin
     fehler := fehler || text 'api.schule_cockpit_besprechung_lesen(text, jsonb) nicht im geprüften Stand (bleibt unverändert, muss f6b95cfe9e90ca4fddf6fd766c7af4b3 sein)'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('api.schule_cockpit_besprochen(text, jsonb)')) is distinct from '9e596fdd18ad0774b63efd98d989e240' then
     fehler := fehler || text 'api.schule_cockpit_besprochen(text, jsonb) nicht im geprüften Stand (bleibt unverändert, muss 9e596fdd18ad0774b63efd98d989e240 sein)'; end if;
-  z := z || case when exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'cockpit_besprechung' and c.column_name = 'aufgeloest_am')
-                 then 'neu' else 'alt' end;
-  z := z || case when to_regprocedure('schule.cockpit_besprechung_aufruf(bigint, jsonb, text)') is null then 'alt'
-                 when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_aufruf(bigint, jsonb, text)')) = 'b112a277ce48201a9547a37c34ec42c3' then 'neu' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.cockpit_besprechung_aufruf(bigint, jsonb, text) vorhanden, aber nicht im geprüften Stand'; end if;
+  -- Spalte und neue Funktion entscheiden die Weiche nicht (nach einer Rücknahme bleiben sie stehen): fehlen -> anlegen; vorhanden -> nur im geprüften Stand
+  if exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'cockpit_besprechung' and c.column_name = 'aufgeloest_am'
+              and c.data_type <> 'timestamp with time zone') then fehler := fehler || text 'cockpit_besprechung.aufgeloest_am vorhanden, aber anders gebaut'; end if;
+  if to_regprocedure('schule.cockpit_besprechung_aufruf(bigint, jsonb, text)') is not null and (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_besprechung_aufruf(bigint, jsonb, text)')) <> 'b112a277ce48201a9547a37c34ec42c3' then
+    fehler := fehler || text 'schule.cockpit_besprechung_aufruf(bigint, jsonb, text) vorhanden, aber nicht im geprüften Stand'; end if;
   n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
   if cardinality(fehler) > 0 then raise exception 'COCKPIT-S4 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
   -- vorher: Cockpit und Besprechung jedes aktiven Kindes
   for r in select l.id from schule.lernender l where l.aktiv order by l.id loop
-    v_vor := v_vor || jsonb_build_object(r.id::text, (case when schule.cockpit_lesen(r.id)->'besprechung'->'offen' is not null and jsonb_typeof(schule.cockpit_lesen(r.id)->'besprechung'->'offen') = 'object' then jsonb_set(schule.cockpit_lesen(r.id), '{besprechung,offen}', (schule.cockpit_lesen(r.id)->'besprechung'->'offen') - 'von') else schule.cockpit_lesen(r.id) end));
-    v_blv := v_blv || jsonb_build_object(r.id::text, schule.cockpit_besprechung_lesen(r.id, null));
+    -- schon vorhandene leer aufgelöste (nur nach einer Rücknahme möglich) zählen künftig nicht mehr als „frühere“: im Vorher herausrechnen
+    v_auf := (select coalesce(array_agg(b.id), '{}') from schule.cockpit_besprechung b where b.lernender_id = r.id and (to_jsonb(b)->>'aufgeloest_am') is not null);
+    v_x := (case when schule.cockpit_lesen(r.id)->'besprechung'->'offen' is not null and jsonb_typeof(schule.cockpit_lesen(r.id)->'besprechung'->'offen') = 'object' then jsonb_set(schule.cockpit_lesen(r.id), '{besprechung,offen}', (schule.cockpit_lesen(r.id)->'besprechung'->'offen') - 'von') else schule.cockpit_lesen(r.id) end);
+    if cardinality(v_auf) > 0 then v_x := jsonb_set(v_x, '{besprechung,fruehere}', to_jsonb((v_x->'besprechung'->>'fruehere')::int - cardinality(v_auf))); end if;
+    v_vor := v_vor || jsonb_build_object(r.id::text, v_x);
+    v_x := schule.cockpit_besprechung_lesen(r.id, null);
+    if cardinality(v_auf) > 0 then
+      v_x := jsonb_set(v_x, '{fruehere}', coalesce((select jsonb_agg(f order by i) from jsonb_array_elements(v_x->'fruehere') with ordinality q(f, i)
+                                                     where not ((f->>'id')::bigint = any(v_auf))), '[]'::jsonb));
+      if v_x->'besprechung' <> 'null'::jsonb then
+        v_x := jsonb_set(v_x, '{besprechung,zuletzt_angelegt}', to_jsonb((v_x->'besprechung'->>'id')::bigint =
+                 (select max(b.id) from schule.cockpit_besprechung b where b.lernender_id = r.id and not (b.id = any(v_auf))))); end if;
+    end if;
+    v_blv := v_blv || jsonb_build_object(r.id::text, v_x);
   end loop;
   if n_alt = 0 then
     v_kurz := 'schon eingespielt, nichts geändert';
   else
-    execute 'alter table schule.cockpit_besprechung add column aufgeloest_am timestamptz';
-    execute 'alter table schule.cockpit_besprechung add constraint cockpit_besprechung_aufgeloest_abgelegt check (aufgeloest_am is null or abgelegt_am is not null)';
+    execute 'alter table schule.cockpit_besprechung add column if not exists aufgeloest_am timestamptz';
+    if not exists (select 1 from pg_constraint x where x.conrelid = 'schule.cockpit_besprechung'::regclass and x.conname = 'cockpit_besprechung_aufgeloest_abgelegt') then
+      execute 'alter table schule.cockpit_besprechung add constraint cockpit_besprechung_aufgeloest_abgelegt check (aufgeloest_am is null or abgelegt_am is not null)';
+    end if;
     execute $c4x$comment on column schule.cockpit_besprechung.aufgeloest_am is 'COCKPIT-S4: leer aufgelöst (letzte Etappe herausgenommen) – zählt nicht als frühere oder zuletzt angelegte Besprechung'$c4x$;
     execute $c4x$create or replace function schule.cockpit_besprechung_aufruf(p_l bigint, p_daten jsonb, p_von text)
  returns jsonb language plpgsql set search_path to '' set jit to 'off'

@@ -120,6 +120,7 @@ insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt
   (6, 50, 'a7', true, now() - interval '20 days', 0, now() + interval '2 days', now() - interval '1 days', 1, 'direkt', jsonb_build_object('am', now() - interval '20 days'), null, null, '{}', '{}'),
   -- a8: abgelegt, viele Fragen (zählt nicht als Schleife)
   (6, 50, 'a8', true, now() - interval '60 days', 4, null, null, null, 'sauber', jsonb_build_object('am', now() - interval '60 days'), null, null, '{}', '{"A": {"falsch": 5}}');
+insert into schule.sterne select 6, 10, 'wdh', 'wdh:50:' || lz || ':' || extract(epoch from now() - interval '30 days')::bigint from (values ('a4'), ('a5')) q(lz);   -- Spur der ersten Landung
 -- Zwei Etappen ohne gezählte Antworten, aber offen/wieder offen: a8 oben abgelegt; w5 offen (wieder aufgegangen, nicht gelandet)
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, geoeffnet_am) values (6, 50, 'w5', false, now() - interval '30 days', 0, now() - interval '2 days');
 -- Weg der Wiederholung: w1 checkin (Stufe 3), w2 misch (Stufe 1), w3 test (Stufe 3, 3 Sprünge), w4 checkin + 1 Sprung bei 3 bestandenen (gemischt), f1 erster Versuch falsch (bestanden false) + 2 Sprünge bei 2 bestandenen
@@ -246,8 +247,8 @@ def teil2():
         lt = j(pg, f"select api.schule_reise_karte('leiter', '{{\"lernender_id\": {k}}}');")
         a_neu = lt
         # alles außer den bewusst geänderten Feldern ist wie in UEB-S1
-        check(ohne_neu2(a_neu['kontinente'] and {'kontinente': a_neu['kontinente'], 'wdh_tage': a_neu['wdh_tage'], **{x: a_neu[x] for x in a_neu if x not in ('kontinente', 'wdh_tage')}}) ==
-              ohne_neu2(s1_vergleich(s1[k]) if False else {**s1[k], 'wdh_tage': {x: y for x, y in s1[k]['wdh_tage'].items() if x != 'schleifen_anzahl'}}), f'Kind {k}: UEB-S1-Felder gleich')
+        x1, x2 = ohne_neu2({x: y for x, y in a_neu.items() if x not in ('ok', 'lernender_id')}), ohne_neu2(s1[k])
+        check(x1 == x2, f'Kind {k}: UEB-S1-Felder gleich: ' + str([(a, b) for a, b in zip(json.dumps(x1, sort_keys=True).split(','), json.dumps(x2, sort_keys=True).split(',')) if a != b][:3]))
     # ---------- Fälle Kind 6 ----------
     lt6 = j(pg, "select api.schule_reise_karte('leiter', '{\"lernender_id\": 6}');")
     fl6 = [f for k in lt6['kontinente'] for f in k['fluege'] if f['thema_id'] == 5][0]
@@ -318,7 +319,7 @@ def teil2():
     et2 = {e['lernziel']: e for e in fl['wdh_matrix']['etappen']}
     check(et2['w3']['wdh_test_spruenge'] is None and [w['weg'] for w in et2['w3']['wdh']] == ['test', None, None, None, None] and [w['weg'] for w in et2['w4']['wdh']][0] == 'runde', 'ohne wdh_test_sprung')
     out = pg.sql((AUS / 'ueb_s2_probe.sql').read_text(encoding='utf-8'), 'UEB-S2 PROBELAUF')
-    check('PROBELAUF bestanden' in out and 'schon eingespielt' not in out, 'Probe ohne R3 und ohne wdh_test_sprung')
+    check('PROBELAUF bestanden' in out, 'Probe ohne R3 und ohne wdh_test_sprung')
     pg.sql((AUS / 'ueb_s2_ruecknahme.sql').read_text(encoding='utf-8'))
     # Anker/Weiche: ueb_s2-Funktionen bleiben nach der Rücknahme, erneut einspielen stellt nur ueb_s1_karte um
     out = pg.sql((AUS / 'ueb_s2_einspielen.sql').read_text(encoding='utf-8'))

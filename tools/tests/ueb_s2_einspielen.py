@@ -52,7 +52,7 @@ end;
 _e = E1.ETAPPEN[2]
 _e = sub(_e, "  -- UEB-S1: je Etappe, die sitzt", """  -- UEB-S2 (gegenüber UEB-S1 geändert/neu, alles andere wörtlich wie S1):
   --   aufgaben_danach/fehler_danach zählen jetzt auch Flugtest- und Korrekturaufgaben (pool test, korrektur; Zuordnung wie Übungsaufgaben: aufgabe.einheit_id + variante_gruppe = lernziel,
-  --   Versuche mit oder ohne Testsitzung) seit der ersten Landung; dazu getrennt aufgaben_danach_test/fehler_danach_test (nur dieser Teil). Knobel (bonus), Sicherung, Expeditionen nicht.
+  --   Versuche mit oder ohne Testsitzung) seit der ersten Landung; Fehler = nicht richtig (bei Testsitzung gibt es keine Wertung „falsch“: schule.versuch_wertung liefert dort „test“); dazu getrennt aufgaben_danach_test/fehler_danach_test (nur dieser Teil). Knobel (bonus), Sicherung, Expeditionen nicht.
   --   wdh[]: fragen/fragen_falsch/fragen_tipp aus karte_stand.wdh_fragen für den Buchstaben (nur wenn dort gezählt wurde, sonst null; die Zahlen werden nie zurückgesetzt, gelten also über alle
   --   Landungen); weg = runde|misch|test|null (nur bestandene): Position A über wdh_erlass.weg (checkin -> runde), weitere Positionen nur dann 'test', wenn alle übrigen bestandenen Positionen
   --   zusammen genau so viele Flugtest-Sprünge seit der Landung haben (wdh_test_sprung), sonst null.
@@ -68,7 +68,7 @@ Z = """  z as (
            count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int ad,
            count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am > g.l_zeit and not v.richtig and schule.versuch_wertung(v) = 'falsch')::int fd,
            count(*) filter (where a.pool in ('test', 'korrektur') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int adt,
-           count(*) filter (where a.pool in ('test', 'korrektur') and v.am > g.l_zeit and not v.richtig and schule.versuch_wertung(v) = 'falsch')::int fdt
+           count(*) filter (where a.pool in ('test', 'korrektur') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2 and not v.richtig and (v.testsitzung_id is not null or schule.versuch_wertung(v) = 'falsch'))::int fdt
       from g join schule.aufgabe a on a.einheit_id = g.einheit_id and a.variante_gruppe = g.lernziel and a.pool in ('uebung', 'test', 'korrektur')
              join schule.versuch v on v.aufgabe_id = a.id and v.lernender_id = p_l
      group by g.einheit_id, g.lernziel),
@@ -279,7 +279,7 @@ $ux$;
     for f in st:
         s += f"""  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) is distinct from {sq(st[f])} then raise exception 'UEB-S2 ABBRUCH – nichts geändert: {f} nicht im Stand'; end if;
 """
-    s += f"""  v_msg := format('md5(prosrc) ueb_s1_karte %s -> %s; md5(pg_get_functiondef) %s -> %s; api.schule_reise_karte unverändert (md5(pg_get_functiondef) %s)', v_kp0,
+    s += f"""  v_msg := format('ueb_s1_karte md5(prosrc) %s -> %s, md5(pg_get_functiondef) %s -> %s, api.schule_reise_karte unverändert (%s)', v_kp0,
                   (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(KARTE1)})), v_kf0, md5(pg_get_functiondef(to_regprocedure({sq(KARTE1)}))), v_api0);
   for r in select l.id from schule.lernender l where l.aktiv order by l.id loop
     v_kind := schule.ueb_s1_karte(false, r.id);
@@ -322,8 +322,7 @@ $ux$;
   end loop;
 """
     if probe:
-        s += ("  raise exception '%', left(format('UEB-S2 PROBELAUF bestanden – %s – %s – ALLES zurückgerollt (Et Etappen, Zd davon mit Zählerdaten, Sch Schleifen, Alt alte Landeregel, "
-              "T Test-/Korrekturaufgaben danach)', v_msg, v_kurz), 590);\n")
+        s += "  raise exception '%', left(format('UEB-S2 PROBELAUF bestanden, ALLES zurückgerollt – %s – %s', v_msg, v_kurz), 590);\n"
     else:
         s += "  raise notice 'UEB-S2 % – %', v_kurz, v_msg;\n"
     return s + 'end $ub2$;\n'

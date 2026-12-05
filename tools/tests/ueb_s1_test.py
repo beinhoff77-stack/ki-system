@@ -173,7 +173,8 @@ insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt
 insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher, zurueck_am)
   select 'wdh_r1', 5, 40, lz, teil, art, jsonb_build_object('wdh_stufe', alt, 'wdh_sprung', 0), jsonb_build_object('wdh_stufe', stufe, 'wdh_erlass', jsonb_build_object('am', coalesce(sich_am, '2026-12-04T10:00:00+00:00'))),
          case when zurueck then now() end from rw where mit_sicherung;
--- r8: R1 alt 2 + 2 erlassen, danach Plan-Zurücksetzen (Stufe 0) und R3 gibt 3 Stufen zurück: Vermerk bleibt, Sicherung bleibt -> Position 2 erlassen, 0 und 1 bestanden
+-- r8: R1 alt 2 + 2 erlassen (Positionen C und D), danach Plan-Zurücksetzen (Stufe 0) und R3 gibt 3 Stufen zurück (nachher 3): Vermerk und Sicherung bleiben.
+-- Vorrang „bestanden“: A, B, C (die 3 zurückgegebenen) sind bestanden, also auch C trotz R1-Erlass; D ist noch nicht erreicht (dran) -> bbbds
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, wdh_sprung) values
   (5, 40, 'r8', true, now() - interval '30 days', 3, now() + interval '3 days', now() - interval '1 days', 14, 'direkt', jsonb_build_object('am', now() - interval '30 days'),
    jsonb_build_object('erlassen', 2, 'bestanden', true, 'art', 'direkt', 'weg', 'rueckwirkung', 'vorher', null, 'am', '2026-12-04T10:00:00+00:00'), 2);
@@ -192,6 +193,13 @@ insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, l
   select 'wdh_r1', 5, 40, lz, case when gesetzt then 'B' else 'A' end, 'direkt', jsonb_build_object('wdh_stufe', alt), jsonb_build_object('wdh_stufe', alt + n, 'wdh_erlass', jsonb_build_object('am', '2026-12-04T10:00:00+00:00')) from r3f where n > 0;
 insert into schule.wdh_zurueckgabe_sicherung (lauf, lernender_id, einheit_id, lernziel, verloren, vorher, nachher, zurueck_am)
   select 'wdh_r3', 5, 40, lz, stufe - vor, jsonb_build_object('wdh_stufe', vor), jsonb_build_object('wdh_stufe', stufe), case when zurueck then now() end from r3f;
+-- r18 (Regression „neue Landung nach R3“): R3 gab 2 Stufen zurück, danach wurde die Etappe neu gelandet (sitzt_am NACH dem am der R3-Zeile); der R1-Vermerk (Erlass B, C) gilt wieder allein -> beeds
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, wdh_sprung) values
+  (5, 40, 'r18', true, now() - interval '2 days', 3, now() + interval '3 days', now() - interval '1 days', 14, 'direkt', jsonb_build_object('am', now() - interval '2 days'),
+   jsonb_build_object('erlassen', 2, 'bestanden', true, 'art', 'direkt', 'weg', 'rueckwirkung', 'vorher', null, 'am', '2026-12-04T10:00:00+00:00'), 2);
+insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher) values
+  ('wdh_r1', 5, 40, 'r18', 'A', 'direkt', '{"wdh_stufe": 1}', '{"wdh_stufe": 3, "wdh_erlass": {"am": "2026-12-04T10:00:00+00:00"}}');
+insert into schule.wdh_zurueckgabe_sicherung (lauf, lernender_id, einheit_id, lernziel, verloren, vorher, nachher, am) values ('wdh_r3', 5, 40, 'r18', 2, '{"wdh_stufe": 1}', '{"wdh_stufe": 3}', now() - interval '5 days');
 -- r9: nach Wiederöffnen und neuer Landung ist wdh_erlass null (Trigger) – die alte Sicherungszeile (nicht zurückgenommen) darf nichts bewirken
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, geoeffnet_am) values
   (5, 40, 'r9', true, now() - interval '2 days', 2, now() + interval '3 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '2 days', 'wieder_gelandet', true), now() - interval '9 days');
@@ -320,7 +328,8 @@ def teil2():
         check(s5('r14') == 'bbeed', k5['r14'])                                      # alt 2: Erlass C,D; R3 gab 1 zurück (A): beide bleiben erlassen
         check(s5('r15') == 'bbbbd', k5['r15'])                                      # alt 3: Erlass D; R3 gab 4 zurück (A-D): D bestanden
         check(s5('r16') == 'bebds' and k5['r16']['landung_art'] == 'gesetzt', k5['r16'])   # Teil B: Erlass A,B; R3 gab 1 zurück (A): A bestanden, B erlassen
-        check(s5('r17') == 'beeds', k5['r17'])                                      # R3-Zeile zurückgenommen: ignoriert, Erlass wie R1
+        check(s5('r17') == 'beeds', k5['r17'])
+        check(s5('r18') == 'beeds' and k5['r18']['erlass_genau'] is True, k5['r18'])                                # neue Landung nach R3: R3 wirkt nicht mehr                                      # R3-Zeile zurückgenommen: ignoriert, Erlass wie R1
         check(s5('r9') == 'bbdss' and k5['r9']['erlass_genau'] is True, k5['r9'])                   # Neu-Landung: Vermerk weg, alte Sicherungszeile ohne Wirkung
         check(s5('r11') == 'beeds' and k5['r11']['erlass_genau'] is True, k5['r11'])                # normaler Erlass: direkt nach der ersten
         e = k5['r10']        # direkt gelandet, danach gesetzter Wiederholungsstart: gesetzt, Datum des Setzens, keine Zahlen bis zur Landung

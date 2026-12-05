@@ -59,6 +59,16 @@ def teil2(einsp, probe, rueck):
         pg.paket((AUS / 'cockpit_s3_einspielen.sql').read_text(encoding='utf-8'))
         assert text(pg, "select md5(prosrc) from pg_proc where oid = 'schule.cockpit_lesen(bigint)'::regprocedure;") == E.ALT_MD5_LIVE[E.F_LESEN]
         pg.sql(C2T.v(1, 101, False, tage=2) + C2T.v(1, 101, False, tage=3) + C2T.v(1, 111, False, tage=3))
+        # Live-Lage 5.12. nachstellen: Testkind mit offener Besprechung (3 Etappen, nichts besprochen); Kind 1 mit abgelegter Besprechung,
+        # in der fast alle Etappen entfernt sind und eine besprochen ist (dazu die offene von oben, damit Kind 1 auch eine offene hat)
+        pg.sql(C2T.v(3, 101, False, tage=2))
+        for i, lz in enumerate(('A', 'B', 'C')):
+            api(pg, {'lernender_id': 3, 'anfrage_id': f'testkind-{i:04d}', 'einheit_id': 10, 'lernziel': lz})
+        pg.sql("""insert into schule.cockpit_besprechung (lernender_id, von, angelegt_am, abgelegt_am) values (1, 'eltern:App', now() - interval '3 days', now() - interval '1 day');
+insert into schule.cockpit_besprechung_etappe (besprechung_id, lernender_id, einheit_id, lernziel, hinzugefuegt_von, stufe, entfernt_am, besprochen_am)
+select (select max(id) from schule.cockpit_besprechung where lernender_id = 1 and abgelegt_am is not null), 1, 11, lz, 'eltern:App', 2,
+       case when lz = 'X' then null else now() - interval '1 day' end, case when lz = 'X' then now() - interval '2 days' end
+  from unnest(array['X', 'Y']) lz;""")
         # Vorher (Stand 0.99.8): Kind 1 – Etappe A aufnehmen, Antwortform
         a0 = api(pg, {'lernender_id': 1, 'anfrage_id': 'vorher-0001', 'einheit_id': 10, 'lernziel': 'A'})
         assert a0['geaendert'] and set(a0) == {'ok', 'stand', 'geaendert', 'besprechung_id', 'etappe_id'}, a0
@@ -75,7 +85,7 @@ def teil2(einsp, probe, rueck):
         assert text(pg, "select count(*) from information_schema.columns where table_name = 'cockpit_besprechung' and column_name = 'aufgeloest_am';") == '0'
         assert 'COCKPIT-S4 eingespielt' in pg.paket(einsp)
         assert 'COCKPIT-S4 schon eingespielt, nichts geändert' in pg.paket(einsp)
-        assert text(pg, "select count(*) from schule.cockpit_besprechung where lernender_id = 3;") == '0', 'Selbsttest hat nichts hinterlassen'
+        assert text(pg, "select count(*) || '/' || count(*) filter (where abgelegt_am is null) from schule.cockpit_besprechung where lernender_id = 3;") == '1/1', 'Selbsttest hat nichts hinterlassen'
         print('Abbrüche, Probe (zurückgerollt), Einspielen mit Selbsttest, Zweitlauf bestanden:', o[o.index('COCKPIT-S4'):][:160])
         # Einzelaufruf wie 0.99.8 – zusätzliche Felder
         a = api(pg, {'lernender_id': 1, 'anfrage_id': 'einzel-0001', 'einheit_id': 10, 'lernziel': 'B'})
@@ -114,8 +124,8 @@ def teil2(einsp, probe, rueck):
         assert x['aufgeloest'] and not x['abgelegt'] and not x['besprechung_offen'] and x['rest'] == 0, x
         assert text(pg, f"select (aufgeloest_am is not null and abgelegt_am is not null)::text from schule.cockpit_besprechung where id = {b2};") == 'true'
         bl = C2T.api(pg, 'schule_cockpit_besprechung_lesen', {'lernender_id': 1})
-        assert bl['besprechung'] is None and [f['id'] for f in bl['fruehere']] == [b1], bl['fruehere']
-        assert j(pg, "select schule.cockpit_lesen(1)::text;")['besprechung'] == {'offen': None, 'fruehere': 1}
+        assert bl['besprechung'] is None and b2 not in [f['id'] for f in bl['fruehere']] and b1 in [f['id'] for f in bl['fruehere']], bl['fruehere']
+        assert j(pg, "select schule.cockpit_lesen(1)::text;")['besprechung'] == {'offen': None, 'fruehere': 2}
         assert C2T.api(pg, 'schule_cockpit_besprechung_lesen', {'lernender_id': 1, 'besprechung_id': b2})['besprechung']['leer_aufgeloest'] is True
         # Zurücknehmen in b1 weiter möglich (b2 zählt nicht als zuletzt angelegte)
         z = C2T.api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'anfrage_id': 'zurueck-001', 'besprechung_id': b1, 'einheit_id': 10, 'lernziel': 'A', 'zurueck': True})

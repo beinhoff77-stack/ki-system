@@ -7068,6 +7068,7 @@ button[aria-busy="true"]::before { content: ''; }
   .wc-ra, .wc-fkopf, .wc-pf { display: none; }
   .wc-kn2 { display: flex; } .wc-wpf { display: inline-block; } .wc-sp-b, .wc-sp-a { display: block; }
   .wc-spalten, .wc-z { grid-template-columns: 148px minmax(0, 1fr) 100px 212px; column-gap: 8px; }
+  .wc.wc-ohne-wahl .wc-spalten, .wc.wc-ohne-wahl .wc-z { grid-template-columns: 148px minmax(0, 1fr) 100px 212px; } /* 0.99.10: auch ohne Besprechungswahl bleibt Platz für die zwei Knopfplätze (sonst 14 px breit) */
   .wc-spalten .wc-sp-b { display: flex; text-align: center; gap: 6px; } .wc-spalten .wc-sp-b > span { flex: 1 1 0; }
   /* 0.99.10: zwei gleich große Symbol-Knöpfe nebeneinander (Sprechblase = besprechen, Fernrohr = beobachten); nicht gewählt = hell mit Rand, gewählt = gefüllt (Besprechung grün mit Häkchen, Beobachten ruhig blau) */
   .wc-z .wc-kn2 { grid-column: 1; grid-row: 1; align-self: center; gap: 6px; }

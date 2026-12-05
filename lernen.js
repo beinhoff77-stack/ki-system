@@ -8286,7 +8286,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       el('button', { type: 'button', class: 'wc-agk eb-flug', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
         el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), el('span', { class: 'eb-fname' }, f.titel || 'Flug'), ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'eb-fzahl' }, ...[zahl].flat()),
         el('span', { class: 'wc-fz' }, el('b', {}, `${nEt(es.length)}: ${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(stS)),
-      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', { class: 'wc-sp-b' }, schritt2 ? el('span', {}, 'besprechen') : null, el('span', {}, 'beobachten')), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3')), el('span', { class: 'wc-sp-a' })),
+      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', { class: 'wc-sp-b' }, el('span', {}, schritt2 ? 'besprechen' : ''), el('span', {}, 'beobachten')), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3')), el('span', { class: 'wc-sp-a' })),
         el('ul', { class: 'wc-el eb-etappen' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {

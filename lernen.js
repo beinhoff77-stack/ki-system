@@ -8311,7 +8311,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   // Je Etappe eine anfrage_id; schlägt eine fehl, bleiben die übrigen gewählt und „Noch einmal versuchen“ schickt für sie DIESELBE ID (nichts doppelt).
   const aufnehmen = async () => {
     if (S.nimmt) return; const keys = [...S.sel]; if (!keys.length) return;
-    if (s4an) return aufnehmenSammel(keys);
+    if (s4an) return aufnehmenSammel(S.job ? S.job.bloecke.flatMap((x) => x.keys) : keys);
     S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0; // 0.99.9: sofort sichtbar: Knopf gesperrt, Drehkreis, „Nehme auf … k von n“; die Zeilenknöpfe sind währenddessen gesperrt
     try {
       for (const k of keys) {
@@ -8365,34 +8365,40 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     }
   };
   // Sammelaufruf beim Aufnehmen: alle gewählten Etappen in EINEM Aufruf (etappen[], höchstens 60; mehr in Blöcken). Mit besprechung_id der angezeigten Besprechung (sonst legt der Server eine neue an).
+  // Gegenprüfung 1472: Ein Vorgang (S.job) hält Ziel, Blöcke (Nutzlast) und je Block die anfrage_id FEST. „Noch einmal versuchen“ setzt GENAU diesen Vorgang fort (bestätigte Blöcke nie noch einmal, der ungewisse Block mit
+  // derselben Ziel-ID, Nutzlast und anfrage_id); das Ziel der Folgeblöcke ist die besprechung_id aus der Antwort des ersten bestätigten Blocks – es wird nie neu aus dem aktuellen Stand gelesen.
   const aufnehmenSammel = async (keys) => {
-    const bo = S.d.besprechung?.offen || null; let erwartet = bo?.id ?? null;
-    const bloecke = []; for (let i = 0; i < keys.length; i += 60) bloecke.push(keys.slice(i, i + 60));
-    S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0, offen = !!bo; const probleme = []; let stopp = null; const titel0 = new Map(keys.map((k) => [k, titelVon(k)]));
+    if (!S.job) { const bo = S.d.besprechung?.offen || null; const bloecke = []; for (let i = 0; i < keys.length; i += 60) { const bl = keys.slice(i, i + 60);
+        bloecke.push({ keys: bl, anfrage_id: lernAnfrageId(), etappen: bl.map((k) => { const [ei, ...lz] = k.split('.'); return { einheit_id: Number(ei), lernziel: lz.join('.') }; }), fertig: false }); }
+      S.job = { ziel: bo?.id ?? null, bloecke, ok: 0, probleme: [], offen: !!bo, n: keys.length, titel: new Map(keys.map((k) => [k, titelVon(k)])) }; }
+    const J = S.job; const jobKeys = J.bloecke.flatMap((x) => x.keys);
+    S.nimmt = true; S.fort = { i: J.bloecke.filter((x) => x.fertig).reduce((a, x) => a + x.keys.length, 0), n: J.n }; zeichne(); let stopp = false;
     try {
-      for (const bl of bloecke) {
-        const sk = `sammel:${erwartet ?? '-'}:${bl.join('|')}`; if (!S.anf.has(sk)) S.anf.set(sk, lernAnfrageId()); // dieselbe Auswahl = dieselbe anfrage_id
-        const etappen = bl.map((k) => { const [ei, ...lz] = k.split('.'); return { einheit_id: Number(ei), lernziel: lz.join('.') }; });
-        const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.anf.get(sk), etappen, ...(erwartet ? { besprechung_id: Number(erwartet) } : {}) }, { tok0: S.tok });
+      for (const bl of J.bloecke) {
+        if (bl.fertig) continue;
+        const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: bl.anfrage_id, etappen: bl.etappen, ...(J.ziel ? { besprechung_id: Number(J.ziel) } : {}) }, { tok0: S.tok });
         if (!aktiv()) return; // späte Antwort: verwerfen
-        S.anf.delete(sk);
-        if (r?.geaendert === false && r?.grund === 'andere_besprechung') { stopp = 'andere'; break; }
+        if (r?.geaendert === false && r?.grund === 'andere_besprechung') { stopp = true; break; }
         const erg = Array.isArray(r?.ergebnisse) ? r.ergebnisse : null; if (!erg) throw new Error('Antwort unvollständig');
+        bl.fertig = true;
         const fehl = new Map(erg.filter((x) => x && x.ok === false).map((x) => [`${x.einheit_id}.${x.lernziel}`, x.fehler || 'nicht aufgenommen']));
-        for (const k of bl) { S.sel.delete(k); if (fehl.has(k)) probleme.push([k, fehl.get(k)]); else ok++; }
-        if (r?.besprechung_id) erwartet = r.besprechung_id; offen = r?.besprechung_offen !== false; S.fort.i += bl.length; zeichne();
+        for (const k of bl.keys) { S.sel.delete(k); if (fehl.has(k)) J.probleme.push([k, fehl.get(k)]); else J.ok++; }
+        if (r?.besprechung_id && !J.ziel) J.ziel = r.besprechung_id; // Ziel des Vorgangs = die Besprechung des ersten bestätigten Blocks (legt Block 1 eine neue an: deren ID)
+        J.offen = r?.besprechung_offen !== false; S.fort.i += bl.keys.length; zeichne();
       }
-      S.nimmt = false; S.fort = null; lernVergessen(kindId);
-      if (!stopp && !probleme.length && offen) { route('kind', `${kindId}-wackelt-besprechung`); return; }
+      S.nimmt = false; S.fort = null; S.job = null; lernVergessen(kindId);
+      const ok = J.ok, nicht = jobKeys.length - ok; // „nicht“ = Fehler einzelner Etappen plus (bei Konflikt) die nicht mehr gesendeten Blöcke
+      if (!stopp && !J.probleme.length && J.offen) { route('kind', `${kindId}-wackelt-besprechung`); return; }
       await laden({ still: true }); if (!aktiv()) return;
-      if (stopp) meldung('Die Besprechung hat sich inzwischen geändert – es wurde nichts aufgenommen. Die Liste ist neu geladen; bitte noch einmal wählen.');
-      else if (probleme.length) meldung(`${ok ? `${nEt(ok)} aufgenommen, ` : ''}${probleme.length === 1 ? 'eine Etappe' : `${probleme.length} Etappen`} nicht: ${probleme.slice(0, 3).map(([k, m]) => `„${titel0.get(k)}“ (${m})`).join('; ')}${probleme.length > 3 ? ' …' : ''}`);
+      if (stopp) meldung(ok ? `${nEt(ok)} aufgenommen, ${nicht} nicht: Die Besprechung hat sich inzwischen geändert. Die Liste ist neu geladen; bitte die übrigen noch einmal wählen.` : 'Die Besprechung hat sich inzwischen geändert – es wurde nichts aufgenommen. Die Liste ist neu geladen; bitte noch einmal wählen.');
+      else if (J.probleme.length) meldung(`${ok ? `${nEt(ok)} aufgenommen, ` : ''}${J.probleme.length === 1 ? 'eine Etappe' : `${J.probleme.length} Etappen`} nicht: ${J.probleme.slice(0, 3).map(([k, m]) => `„${J.titel.get(k)}“ (${m})`).join('; ')}${J.probleme.length > 3 ? ' …' : ''}`);
       else meldung('Die Besprechung ist inzwischen abgelegt oder aufgelöst – die Liste ist neu geladen.');
     } catch (err) {
-      S.nimmt = false; S.fort = null; if (!aktiv()) return;
+      S.nimmt = false; S.fort = null; if (!aktiv()) return; const ok = J.ok;
       if (ok) { lernVergessen(kindId); await laden(); if (!aktiv()) return; } else zeichne();
-      if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächsten Etappen aufgenommen wurden, ist unklar.`, [['Noch einmal versuchen', aufnehmen], ['Erneut laden', () => laden()]]);
-      else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
+      const nochmal = ['Noch einmal versuchen', () => aufnehmenSammel(jobKeys)]; // S.job bleibt: genau dieser Auftrag wird fortgesetzt
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächsten Etappen aufgenommen wurden, ist unklar.`, [nochmal, ['Erneut laden', () => laden()]]);
+      else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [nochmal]);
     }
   };
   const bTag = (x) => (x ? lernWwDatum({ am: x }) : '');
@@ -8666,15 +8672,18 @@ async function lernBesprechungSeite(kindId, bid, live) {
     }
   };
   // Etappe, die noch nicht „Besprochen“ ist, wieder aus der offenen Besprechung nehmen (schule_cockpit_besprechung_etappe mit entfernen: true); eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe
-  const nehmen = async (e, { bestaetigt = false } = {}) => {
+  const nehmen = async (e, { bestaetigt = false, bindung = null } = {}) => {
     if (!LERN_BESPR_NEHMEN_AN) return; // abgeschaltet
     const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv()) return;
+    // Gegenprüfung 1472: Entfernen nur mit bestätigter S4-Fähigkeit UND fest gebundener Besprechung. Die ID wird beim Öffnen der Rückfrage gebunden und bei Bestätigen und „Noch einmal versuchen“ unverändert weitergegeben.
+    const bid = bindung ?? (hilfe.s4 && S.bid ? Number(S.bid) : null);
+    if (!hilfe.s4 || !bid) { meldung('Das Herausnehmen ist gerade nicht möglich (die angezeigte Besprechung ist nicht eindeutig). Die Seite wird neu geladen.'); neuLaden(); return; }
     if (!bestaetigt) { const ja = await lernFrageDialog({ titel: 'Etappe aus der Besprechung nehmen?', koerper: [el('p', {}, `„${t}“: Sie steht dann wieder oben in „Was wackelt“.`)], ja: 'Aus der Besprechung nehmen', nein: 'Abbrechen', sitzung: S, beiAnsichtwechsel: true });
       if (!ja || !aktiv() || S.schreibt.has(k)) return; }
-    const ak = k + ':x'; if (!S.aid.has(ak)) S.aid.set(ak, lernAnfrageId());
+    const ak = `${k}:x:${bid}`; if (!S.aid.has(ak)) S.aid.set(ak, lernAnfrageId());
     S.schreibt.add(k); zeichne();
     try {
-      const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.aid.get(ak), einheit_id: e.einheit_id, lernziel: e.lernziel, entfernen: true, ...(hilfe.s4 && S.bid ? { besprechung_id: Number(S.bid) } : {}) }, { tok0: S.tok }); // S4: die angezeigte Besprechung mitschicken (nur wenn der Server das Feld kennt)
+      const r = await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.aid.get(ak), einheit_id: e.einheit_id, lernziel: e.lernziel, entfernen: true, besprechung_id: bid }, { tok0: S.tok }); // S4: die angezeigte Besprechung mitschicken (nur wenn der Server das Feld kennt)
       if (!aktiv()) return; S.aid.delete(ak); S.schreibt.delete(k);
       lernVergessen(kindId); lernWackeltZahl = null; // Anfragespeicher verwerfen: das Cockpit liest neu und zeigt die Etappe wieder oben (ohne „in Besprechung“)
       const nVorher = (S.d?.besprechung?.etappen || []).length;
@@ -8688,9 +8697,9 @@ async function lernBesprechungSeite(kindId, bid, live) {
       meldung(S.d?.besprechung?.abgelegt_am ? `${text} Alle übrigen sind besprochen – die Besprechung ist abgelegt.` : `${text} Sie steht wieder oben in „Was wackelt“.`);
     } catch (err) {
       if (!aktiv()) return; S.schreibt.delete(k); zeichne();
-      if (hilfe.s4 && /schon besprochen/i.test(err?.message || '')) { S.aid.delete(ak); meldung(`„${t}“ ist schon besprochen und kann nicht mehr herausgenommen werden. Die Seite wird neu geladen.`); neuLaden(); return; }
-      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${t}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
-      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true })]]);
+      if (/schon besprochen/i.test(err?.message || '')) { S.aid.delete(ak); meldung(`„${t}“ ist schon besprochen und kann nicht mehr herausgenommen werden. Die Seite wird neu geladen.`); neuLaden(); return; }
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${t}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true, bindung: bid })], ['Erneut laden', neuLaden]]); // dieselbe anfrage_id
+      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => nehmen(e, { bestaetigt: true, bindung: bid })]]);
     }
   };
   // ---------- Einblendung: Erklärung der Etappe und Regel (Bausteine der App: lernErklaerung, Regel-Universum) ----------
@@ -8765,7 +8774,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
           offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null), // kompakt rechts in der Kopfzeile
         el('p', { class: 'bs-grund' }, ...[e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null,
           el('span', { class: 'bs-zst' }, e.besprochen_am ? 'besprochen' : 'offen'), el('span', { class: 'bs-zn' }, `${fa.length} ${fa.length === 1 ? 'Fehler-Aufgabe' : 'Fehler-Aufgaben'}`)].filter(Boolean).flatMap((x, j) => (j ? [' · ', x] : [x]))),
-        LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
+        LERN_BESPR_NEHMEN_AN && hilfe.s4 && S.bid && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
         auf ? el('div', { class: 'bs-in', id: bid },
           e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
           el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),

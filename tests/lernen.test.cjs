@@ -12938,7 +12938,7 @@ async function bs11Start(t, b, h, fertig, opt = {}) {
   srv.st.besp.push({ id: 30, angelegt_am: '2026-12-03T09:00:00Z', etappen: alle });
   await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.locator('.bs-block, .bs-erledigt').first().waitFor(); await page.waitForTimeout(150);
   // 0.99.12: ein verspäteter Cockpit-Abruf der Seite (Zähler am Reiter) kam je nach Rechnerlast erst nach den 150 ms – die Tests, die „ruft nichts ab“ prüfen, warten, bis die Aufrufe ruhen
-  for (let n = -1, still = 0; still < 4;) { await page.waitForTimeout(150); const m = srv.st.calls.length; still = m === n ? still + 1 : 0; n = m; }
+  { const t0 = Date.now(); let n = -1, still = 0; while (still < 4) { if (Date.now() - t0 > 6000) throw new Error('bs11Start: die Aufrufe der Seite kamen nicht zur Ruhe (6 s): ' + JSON.stringify(srv.st.calls.map((c) => c.aktion))); await page.waitForTimeout(150); const m = srv.st.calls.length; still = m === n ? still + 1 : 0; n = m; } } // begrenzt, mit Diagnose im Fehlerfall
   return { page, srv };
 }
 const bs11Aufrufe = (srv) => srv.st.calls.map((c) => c.aktion);
@@ -13188,10 +13188,50 @@ test('S4 (10) Besprechungsseite geteilt: der Server meldet „andere Besprechung
   assert.equal(await page.locator('.bs-noch').count(), 0); assert.equal(await page.locator('.bs-besprochen').count(), 0); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 2 besprochen'); assert.equal(b30.etappen.length, 5, 'alte Besprechung unverändert'); assert.equal(srv.st.besp.find((x) => x.id === 31).etappen.length, 2, 'neue unverändert');
   assert.equal(s4Etappe(srv).filter((x) => x.entfernen)[0].besprechung_id, 30); await page.close();
 });
-test('S4 (11) Besprechungsseite geteilt ohne S4-Server (Edge ohne besprechung_id): Herausnehmen sendet kein besprechung_id und kein etappen[], Teilung und Zähler stimmen danach trotzdem', async (t) => {
-  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl', 'kuerzen'], { s4: false }); await s7Raus(page, 'Binomische').click(); await bsBestaetige(page);
-  await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 4'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2');
-  const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal('besprechung_id' in c[0], false); assert.equal('etappen' in c[0], false); await page.close();
+test('S4 (11) Besprechungsseite ohne bestätigte S4-Fähigkeit (Edge ohne besprechung_id): kein Link „Aus der Besprechung nehmen“, kein Schreibaufruf mit entfernen; Teilung wie 0.99.11 (1472)', async (t) => {
+  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl', 'kuerzen'], { s4: false });
+  assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); assert.equal(await page.locator('.bs-ra, .bs-raus').count(), 0);
+  assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 3 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2');
+  await page.waitForTimeout(300); assert.equal(s4Etappe(srv).length, 0, 'kein Aufruf an schule_cockpit_besprechung_etappe'); await page.close();
+});
+// ---------- 1472: Zwei-Geräte-Regressionen (Besprechungswechsel, feste Bindung, Sammelvorgang) ----------
+const s8Wechsel = (srv, ausId, neueEtappen) => { const x = srv.st.besp.find((b) => b.id === ausId); x.abgelegt_am = '2026-12-04T08:00:00Z'; const y = { id: ausId + 1, angelegt_am: '2026-12-04T09:00:00Z', etappen: neueEtappen.map((lz, i) => ({ id: 800 + i, einheit_id: 1, lernziel: lz, stufe: 2 })) }; srv.st.besp.push(y); return y; };
+test('S4 (13) Besprechungsseite, Besprechungswechsel X→Y nach dem Öffnen der Rückfrage: die gebundene besprechung_id (X) geht mit, der Server antwortet andere_besprechung, in Y wird nichts entfernt', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, ['strahl', 'kuerzen'], { s4: true });
+  await s7Raus(page, 'Runden').click(); const d = page.getByRole('alertdialog'); await d.waitFor(); const y = s8Wechsel(srv, 30, ['runden', 'binomisch']); // zweites Gerät: X zu, Y mit derselben Etappe
+  await d.getByRole('button', { name: 'Aus der Besprechung nehmen' }).click(); await d.waitFor({ state: 'detached' });
+  await page.locator('.wc-toast', { hasText: 'Die Besprechung hat sich inzwischen geändert' }).waitFor();
+  const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal(c[0].besprechung_id, 30); assert.equal(y.etappen.length, 2, 'Y unverändert'); assert.ok(y.etappen.some((e) => e.lernziel === 'runden'), 'Runden steht noch in Y'); await page.close();
+});
+test('S4 (14) „Was wackelt“, Besprechungswechsel X→Y zwischen Anzeige und Tipp auf den gefüllten Knopf: gebundene ID (X) geht mit, nichts wird in Y entfernt', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt()); const y = s8Wechsel(srv, 21, ['strahl', 'binomisch']); y.etappen.push({ id: 810, einheit_id: 1, lernziel: srv.st.besp.find((x) => x.id === 21).etappen[0].lernziel, stufe: 2 });
+  const n0 = y.etappen.length; await s4Kn(page, 'Stellenwert').click(); await page.locator('.wc-toast', { hasText: 'Die Besprechung hat sich inzwischen geändert' }).waitFor();
+  const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal(c[0].besprechung_id, 21); assert.equal(y.etappen.length, n0, 'Y unverändert'); await page.close();
+});
+test('S4 (15) Besprechungsseite: „Noch einmal versuchen“ nach Netzfehler sendet dieselbe besprechung_id und dieselbe anfrage_id – auch wenn inzwischen eine andere Besprechung offen ist', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, ['strahl', 'kuerzen'], { s4: true }); let erste = true; const reqs = [];
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (x.aktion === 'schule_cockpit_besprechung_etappe' && x.daten?.entfernen) reqs.push(x.daten); if (erste && x.aktion === 'schule_cockpit_besprechung_etappe' && x.daten?.entfernen) { erste = false; await route.abort('failed'); return; } await route.fallback(); });
+  await s7Raus(page, 'Runden').click(); await bsBestaetige(page); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor();
+  const y = s8Wechsel(srv, 30, ['runden', 'binomisch']); await m.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.wc-toast', { hasText: 'Die Besprechung hat sich inzwischen geändert' }).waitFor();
+  const c = reqs; assert.equal(c.length, 2); assert.equal(c[1].besprechung_id, 30); assert.equal(c[0].besprechung_id, 30); assert.equal(c[0].anfrage_id, c[1].anfrage_id); assert.equal(y.etappen.length, 2, 'Y unverändert'); await page.close();
+});
+const s8Viele = async (t, b, h) => { const o = await ckOeffnen(t, b, h, s4Opt({ offenB: false, viele: 62 })); const { page } = o;
+  await page.evaluate(() => { for (let i = 0; i < 100; i++) { const x = [...document.querySelectorAll('button[aria-label^="Besprechen: "]')].find((v) => v.getClientRects().length && v.getAttribute('aria-pressed') === 'false'); if (!x) break; x.click(); } });
+  await page.waitForFunction(() => /· 64 gewählt/.test(document.querySelector('.wc-leiste button')?.innerText || '')); return o; };
+test('S4 (16) Sammelvorgang 60 + 4: Block 1 bestätigt, Antwort zu Block 2 verloren, inzwischen X→Y – „Noch einmal versuchen“ sendet nur Block 2 mit alter Ziel-ID, Nutzlast und anfrage_id; Y bleibt unberührt', async (t) => {
+  const { page, srv } = await s8Viele(t, 390, 844); let zweite = true;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (zweite && x.aktion === 'schule_cockpit_besprechung_etappe' && x.daten?.etappen?.length === 4) { zweite = false; srv(x.aktion, null, x.daten); await route.abort('failed'); return; } await route.fallback(); });
+  await page.locator('.wc-leiste button').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); assert.match(await m.innerText(), /60 Etappen schon in der Besprechung/);
+  const x = srv.st.besp[0]; const xid = x.id; const y = s8Wechsel(srv, xid, ['strahl']); const yn = y.etappen.length;
+  await m.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.bs-block').first().waitFor().catch(() => {}); await page.waitForTimeout(500);
+  const c = s4Etappe(srv); assert.deepEqual(c.map((q) => q.etappen.length), [60, 4, 4], 'Block 1 nicht noch einmal'); assert.equal(c[1].anfrage_id, c[2].anfrage_id); assert.deepEqual(c[1].etappen, c[2].etappen); assert.equal(c[2].besprechung_id, xid); assert.equal(c[1].besprechung_id, xid, 'Folgeblock mit der Ziel-ID des ersten Blocks'); assert.notEqual(c[0].anfrage_id, c[1].anfrage_id);
+  assert.equal(y.etappen.length, yn, 'Y unverändert'); assert.equal(x.etappen.length, 64, 'X: genau einmal aufgenommen'); await page.close();
+});
+test('S4 (17) Sammelvorgang 60 + 4: Konflikt (andere_besprechung) im zweiten Block – die Meldung weist die 60 bestätigten Etappen aus, nicht „nichts aufgenommen“', async (t) => {
+  const { page, srv } = await s8Viele(t, 1280, 900); let einmal = true;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (einmal && x.aktion === 'schule_cockpit_besprechung_etappe' && x.daten?.etappen?.length === 4) { einmal = false; s8Wechsel(srv, srv.st.besp[0].id, ['strahl']); } await route.fallback(); }); // zweites Gerät wechselt zwischen den Blöcken
+  await page.locator('.wc-leiste button').click(); const m = page.locator('.wc-toast', { hasText: '60 Etappen aufgenommen, 4 nicht' }); await m.waitFor(); assert.doesNotMatch(await m.innerText(), /nichts aufgenommen/);
+  const c = s4Etappe(srv); assert.equal(c.length, 2); assert.equal(c[1].besprechung_id, c[0].besprechung_id === undefined ? srv.st.besp[0].id : c[0].besprechung_id); assert.equal(srv.st.besp[0].etappen.length, 60, 'X hat die 60'); assert.equal(srv.st.besp[1].etappen.length, 1, 'Y unverändert'); await page.close();
 });
 test('S4 (12) Schalter aus (LERN_BESPR_NEHMEN_AN = false) bei geteilter Besprechungsseite: wie 0.99.11 – Teilung und Besprochen-Abschnitt wie gehabt, kein Link „Aus der Besprechung nehmen“, kein Aufruf mit entfernen; Toast ohne Zusatzklasse', async (t) => {
   einstSchalterAn = false; besprSchalterAn = false;

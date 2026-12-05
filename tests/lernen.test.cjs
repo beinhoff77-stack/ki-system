@@ -12205,6 +12205,25 @@ test('0.99.9 Einstellungen (1442-4): Ereignis während eines laufenden Schreibau
     assert.equal(await page.evaluate(() => [...lernEiS.U.values()].filter((u) => u.st !== 'sauber').length), 0, `${wann}: neue Sitzung ruhig`); await p2.close(); }
 });
 
+test('0.99.9 Einstellungen (1442-5, SYNTHETISCH): Rückkehr aus dem Zurück-Zwischenspeicher (pageshow persisted) / Tab wieder sichtbar nach unbemerktem Zugangswechsel – Sitzung endet, auf der Route Neuaufbau; gleicher Zugang: keine Wirkung; andere Ansicht: kein render', async (t) => {
+  for (const ereignis of ['pageshow', 'sichtbar']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844); const ausloeser = () => page.evaluate((e) => { if (e === 'pageshow') dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); else document.dispatchEvent(new Event('visibilitychange')); }, ereignis);
+    await eiMarke(page); const lesen0 = eiLeseCalls(srv); await ausloeser(); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => lernEiS === window.__alteSitzung), true, `${ereignis}: gleicher Zugang – nichts passiert`); assert.equal(eiLeseCalls(srv), lesen0);
+    await page.evaluate(() => { localStorage.setItem('ks_token', 'synthetic-zugang-b'); }); await ausloeser(); await eiSitzungNeu(page); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.ok(eiLeseCalls(srv) > lesen0, `${ereignis}: neu gelesen`);
+    await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForTimeout(300); await eiMarke(page); await page.evaluate(() => { window.__rend = 0; const o = render; globalThis.render = (...a) => { window.__rend++; return o(...a); }; localStorage.setItem('ks_token', 'synthetic-zugang-c'); }); const l1 = eiLeseCalls(srv); await ausloeser();
+    await page.waitForFunction(() => lernEiS === null); await page.waitForTimeout(200); assert.equal(await page.evaluate(() => window.__rend), 0, `${ereignis}: andere Ansicht, kein render`); assert.equal(eiLeseCalls(srv), l1); }
+});
+test('0.99.9 Einstellungen (1442-6, SYNTHETISCH): Sitzung endet während des ersten Lesens OHNE Neuaufbau durch das Ereignis (lernSitzungPruefen von anderer Stelle) – die Ansicht baut sich selbst neu auf, nie leer; Schleifenschutz', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844); const gehalten = [];
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_lesen') await new Promise((f) => gehalten.push(f)); await route.fallback(); });
+  await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen'); await page.evaluate(() => { location.hash = '#/lerneinst'; }); await page.waitForTimeout(300); assert.equal(gehalten.length, 1);
+  await page.evaluate(() => { store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); }); gehalten[0](); await page.waitForTimeout(500); assert.equal(gehalten.length, 2, 'für die neue Sitzung wird neu gelesen'); assert.equal(await page.locator('.ei .ei-gruppe').count(), 0, 'alte Antwort nicht angezeigt');
+  gehalten[1](); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(await page.evaluate(() => lernEiS.tok), 'synthetic-zugang-b');
+  { // Schleifenschutz: der Zugang wechselt bei JEDEM Lesen – nach höchstens 3 Neuaufbauten steht eine Fehlerseite mit „Erneut versuchen“ (kein Dauerlesen, keine leere Ansicht)
+    const n0 = gehalten.length; await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen'); await page.evaluate(() => { location.hash = '#/lerneinst'; });
+    for (let i = 0; i < 6; i++) { await page.waitForFunction((n) => true, n0); await page.waitForTimeout(250); if (gehalten.length > n0 + i) { await page.evaluate((i2) => { store.token = 'synthetic-zugang-' + i2; lernSitzungPruefen(); }, i); gehalten[n0 + i](); } }
+    await page.locator('.lr-konto-fehler').waitFor(); assert.ok(gehalten.length - n0 <= 5, `begrenzt (${gehalten.length - n0})`); assert.match(await page.locator('.lr-konto-fehler').innerText(), /mehrfach gewechselt/); }
+});
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
 test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
   einstSchalterAn = false; besprSchalterAn = false; // Auslieferungsstand: BEIDE Schalter aus, lernen.js wird unverändert ausgeliefert

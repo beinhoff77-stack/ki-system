@@ -9674,6 +9674,14 @@ addEventListener('storage', (ev) => {
   lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
   if (aufRoute && typeof render === 'function') render();
 });
+// 1442 (Gegenlesen): Ein Speicherereignis kann ausbleiben (Seite im Zurück-Zwischenspeicher/eingefroren, Tab im Hintergrund). Beim Zurückkehren (pageshow mit persisted, Tab wieder sichtbar) wird die Sitzung mit dem lesbaren Zugang
+// verglichen: weicht er ab, endet sie (wie beim Speicherereignis); steht #/lerneinst, wird neu aufgebaut. Gleicher Zugang: keine Wirkung (ein unbemerktes A → B → A ist so nicht erkennbar – siehe Bericht).
+function lernEiAbgleich() {
+  if (!LERN_EINSTELLUNGEN_AN || !lernEiS) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS.tok === tok) return;
+  const aufRoute = lernEiAufRoute(); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null; if (aufRoute && typeof render === 'function') render();
+}
+addEventListener('pageshow', (ev) => { if (ev.persisted) lernEiAbgleich(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lernEiAbgleich(); });
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 // Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
 function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
@@ -9863,7 +9871,7 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   // Filter „Nicht gespeichert“/„Nur geänderte“ nach Rücktippen: die Liste wird erst beim Verlassen des Feldes mit dem Zähler abgeglichen (nie während des Tippens, und erst nach dem
   // Antippen eines Knopfes, damit sich nichts unter dem Finger verschiebt: Wartezeit, dann nur wenn der Fokus nicht mehr in einem Eingabefeld liegt)
   let abgleichUhr = null;
-  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
+  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !aktiv() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
     if (!regeln.some((r) => !!wurzel.querySelector('#ei-r-' + CSS.escape(r.schluessel)) !== passt(r))) return; const k = ae?.getAttribute?.('data-ei'); zeichne(k ? [k] : undefined); }, 350); }
   const markenNodes = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length; return [nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null]; };
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
@@ -9920,12 +9928,12 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     E.verlauf = Array.isArray(kn.verlauf) ? kn.verlauf : E.verlauf; if (kn.weitere) E.weitere = kn.weitere;
     for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; if (saved[alt.schluessel].gen > g0) continue; /* lokal nach Beginn dieses Lesens verändert: Leseantwort ist älter */ setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
   const nachlesen = async () => { const s2 = S.seite; if (!s2 || !s2.da()) return; const g0 = S.gen; // ohne offene Seite genügt das frische Lesen beim nächsten Öffnen
-    try { const kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
+    try { const kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { if (!aktiv()) return; statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
   async function standPruefen(u) {
     if (u.lauf || u.st !== 'ungewiss' || !u.nutzlast?.aenderungen?.length) return; // zweiter Klick, falscher Zustand oder nichts Gesendetes: nie auswerten
     if (!aktiv()) return; const nutz = u.nutzlast; const g0 = S.gen; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusP.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
     try { let kn;
-      try { kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
+      try { kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr || !aktiv()) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
       if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
       const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map(nutz.aenderungen.map((a) => [a.schluessel, a])); let neu = 0; const konflikt = {};
       for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision !== a.revision) konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }

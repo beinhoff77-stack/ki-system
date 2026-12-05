@@ -8309,8 +8309,14 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   };
   // 0.99.5: Aufnehmen in die offene Besprechung (gibt es keine, legt der Server eine an) – Etappe für Etappe, dann zur Besprechungsseite.
   // Je Etappe eine anfrage_id; schlägt eine fehl, bleiben die übrigen gewählt und „Noch einmal versuchen“ schickt für sie DIESELBE ID (nichts doppelt).
+  const jobOffen = () => !!(s4an && S.job && S.job.bloecke.some((x) => !x.fertig)); // Gegenprüfung 1476: offener Sammelvorgang = Auswahl gesperrt, Hauptknopf benennt den Auftrag
+  const jobText = () => { const J = S.job; const n = J.bloecke.filter((x) => !x.fertig).reduce((a, x) => a + x.keys.length, 0); const bo = S.d.besprechung?.offen || null;
+    const ziel = J.ziel === null ? 'eine neue Besprechung' : bo && Number(bo.id) === Number(J.ziel) && bo.angelegt_am ? `die Besprechung vom ${bTag(bo.angelegt_am)}` : `die Besprechung Nr. ${J.ziel}`;
+    return `Offener Auftrag: noch ${nEt(n)} in ${ziel} – Noch einmal versuchen`; };
+  const verwerfen = async () => { if (S.nimmt || !S.job) return; S.job = null; S.sel.clear(); zeichne(); const x = await laden({ still: true }); if (!aktiv()) return; S.sel.clear(); zeichne();
+    meldung('Auftrag verworfen. Bitte prüfe, was schon in der Besprechung steht.'); if (x?.art && x.art !== 'ok') meldung('Auftrag verworfen. Die Liste konnte nicht neu geladen werden – bitte prüfe, was schon in der Besprechung steht.', [['Erneut laden', neuLaden]]); }; // sendet nichts
   const aufnehmen = async () => {
-    if (S.nimmt) return; const keys = [...S.sel]; if (!keys.length) return;
+    if (S.nimmt) return; const keys = [...S.sel]; if (!keys.length && !jobOffen()) return;
     if (s4an) return aufnehmenSammel(S.job ? S.job.bloecke.flatMap((x) => x.keys) : keys);
     S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0; // 0.99.9: sofort sichtbar: Knopf gesperrt, Drehkreis, „Nehme auf … k von n“; die Zeilenknöpfe sind währenddessen gesperrt
     try {
@@ -8473,13 +8479,13 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const gew = S.sel.has(k);
     // breit (≥ 760 px, Wunsch des Nutzers): wie 0.99.8 das Kästchen vorn (mit Wort „besprechen“), dazu am Zeilenende die dezente Aktion „Beobachten“; „in Besprechung“ = gefülltes grünes Häkchen-Feld (später anklickbar)
     // 0.99.10 (Wunsch des Nutzers): ab 760 px zwei gleich große Symbol-Knöpfe nebeneinander vorn in der Zeile – Sprechblase = Besprechen, Fernrohr = Beobachten; gewählt = gefüllt (reine Darstellung, gleiche Aufrufe wie die Pillen)
-    const dis = schreibt || S.nimmt || S.offen2.some((o) => o.k === k);
+    const dis = schreibt || S.nimmt || jobOffen() || S.offen2.some((o) => o.k === k);
     const symKn = (cls, icon, wort, on, attrs) => el('button', { type: 'button', class: 'wc-kn ' + cls + (on ? ' on' : ''), 'aria-pressed': String(!!on), ...attrs }, el('span', { class: 'wc-kn-s', 'aria-hidden': 'true' }, lernIcon(icon, 22), on && cls === 'wc-kn-b' ? el('i', { class: 'wc-kn-h' }, lernIcon(LI.haken, 10)) : null), el('small', { 'aria-hidden': 'true' }, wort));
     const raus0 = s4an && inB; const rausBusy = raus0 && schreibt; const rausGesp = raus0 && S.offen2.some((o) => o.k === k); // S4: gespeichert, Liste noch nicht neu gelesen: zählt schon als „nicht gewählt“
     const knB = !schritt2 ? null
       : raus0 ? symKn('wc-kn-b', LI.sprech, 'besprechen', !rausGesp, { 'data-fk': 'zw:' + k, disabled: dis, 'aria-busy': rausBusy ? 'true' : null, 'aria-label': `Besprechen: ${titel}`, title: rausBusy ? 'wird aus der Besprechung genommen …' : 'liegt in der offenen Besprechung – noch einmal klicken nimmt die Etappe wieder heraus', onclick: () => rausnehmen(f, e) })
       : inB ? symKn('wc-kn-b', LI.sprech, 'besprechen', true, { 'data-fk': 'zw:' + k, title: 'liegt schon in der offenen Besprechung – zur Besprechung', 'aria-label': `Zur Besprechung: ${titel}`, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) })
-      : symKn('wc-kn-b', LI.sprech, 'besprechen', gew, { 'data-fk': 'bw:' + k, disabled: S.nimmt, 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal klicken nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } });
+      : symKn('wc-kn-b', LI.sprech, 'besprechen', gew, { 'data-fk': 'bw:' + k, disabled: S.nimmt || jobOffen(), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal klicken nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } });
     const knW = inB ? null
       : art === 'zb' ? symKn('wc-kn-w', LI.fern, 'beobachten', schreibt, { 'data-fk': 'ww:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) })
       : art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? symKn('wc-kn-w', LI.fern, 'beobachten', true, { 'data-fk': 'nw:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'wird beobachtet – klicken: gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) })
@@ -8489,7 +8495,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const knoepfe = [
       raus0 ? el('button', { type: 'button', class: 'wc-prim' + (rausGesp ? '' : ' on'), 'data-fk': 'z:' + k, disabled: dis, 'aria-pressed': String(!rausGesp), 'aria-busy': rausBusy ? 'true' : null, 'aria-label': `Besprechen: ${titel}`, title: rausBusy ? 'wird aus der Besprechung genommen …' : 'liegt in der offenen Besprechung – noch einmal tippen nimmt die Etappe wieder heraus', onclick: () => rausnehmen(f, e) }, rausBusy ? 'Nehme heraus …' : [rausGesp ? null : el('span', { 'aria-hidden': 'true' }, '✓ '), lernIcon(LI.sprech, 17), 'Besprechen'])
       : schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim on', 'data-fk': 'z:' + k, disabled: S.nimmt, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
-      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt, 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, lernIcon(LI.sprech, 17), 'Besprechen') : null,
+      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt || jobOffen(), 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, lernIcon(LI.sprech, 17), 'Besprechen') : null,
       art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob' + (schreibt ? ' on' : ''), 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Beobachten') : null,
       art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob on', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
     return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : '') + (inB ? ' inb' : '') + (gew ? ' gew' : ''), 'data-e': k },
@@ -8590,8 +8596,9 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     if (leiste) { const n = S.sel.size; const bo = S.d.besprechung?.offen || null; const nb = Number(bo?.etappen) || 0;
       lernErsetze(leiste, el('div', {},
         bo ? el('a', { class: 'wc-fort' + (n ? ' zweit' : ''), href: `#/kind/${kindId}-wackelt-besprechung` }, `Besprechung fortsetzen (${Number(bo.besprochen) || 0} von ${nb})`) : null,
-        bo && !n ? null : el('button', { type: 'button', disabled: !n || S.nimmt, 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
-          S.nimmt ? [el('span', { class: 'wc-dreh', 'aria-hidden': 'true' }), `Nehme auf … ${Math.min((S.fort?.i || 0) + 1, S.fort?.n || 1)} von ${S.fort?.n || 1}`] : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
+        bo && !n && !jobOffen() ? null : el('button', { type: 'button', class: jobOffen() && !S.nimmt ? 'wc-job' : null, disabled: (!n && !jobOffen()) || S.nimmt, 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
+          S.nimmt ? [el('span', { class: 'wc-dreh', 'aria-hidden': 'true' }), `Nehme auf … ${Math.min((S.fort?.i || 0) + 1, S.fort?.n || 1)} von ${S.fort?.n || 1}`] : jobOffen() ? jobText() : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`),
+        jobOffen() && !S.nimmt ? el('button', { type: 'button', class: 'secondary wc-job-weg', onclick: verwerfen }, 'Auftrag verwerfen') : null)); }
     kopfHoehe();
     if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }

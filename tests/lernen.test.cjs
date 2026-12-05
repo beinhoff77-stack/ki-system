@@ -13242,3 +13242,24 @@ test('S4 (12) Schalter aus (LERN_BESPR_NEHMEN_AN = false) bei geteilter Besprech
     assert.equal(s4Etappe(srv).length, 0, 'kein Aufruf schule_cockpit_besprechung_etappe'); await page.close();
   } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
+// ---------- 1476: offener Sammelvorgang sperrt die Auswahl; Hauptknopf benennt den Auftrag; „Auftrag verwerfen“ ----------
+const s9Verloren = async (page, srv, ausfuehren = true) => { let zweite = true; await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (zweite && x.aktion === 'schule_cockpit_besprechung_etappe' && x.daten?.etappen?.length === 4) { zweite = false; if (ausfuehren) srv(x.aktion, null, x.daten); await route.abort('failed'); return; } await route.fallback(); }); };
+test('S4 (18) Offener Sammelvorgang (60 bestätigt, Block 2 verloren): Auswahl gesperrt, Hauptknopf nennt „noch 4 Etappen“, Klick sendet genau Block 2 mit alter Bindung – keine andere Etappe; bei 390 px passt die Beschriftung', async (t) => {
+  const { page, srv } = await s8Viele(t, 390, 844); await s9Verloren(page, srv);
+  await page.locator('.wc-leiste button').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor();
+  const hk = page.locator('.wc-leiste button.wc-job'); await hk.waitFor(); const txt = (await hk.innerText()).replace(/\s+/g, ' '); assert.match(txt, /^Offener Auftrag: noch 4 Etappen in die Besprechung vom \d+\.\d+\.? – Noch einmal versuchen$/); assert.equal(await page.locator('.wc-leiste button.wc-job-weg').innerText(), 'Auftrag verwerfen');
+  const kn = page.locator('button[aria-label^="Besprechen: "]:visible'); assert.ok(await kn.count() > 10); assert.equal(await kn.evaluateAll((l) => l.filter((x) => !x.disabled).length), 0, 'alle Auswahlknöpfe gesperrt');
+  const mass = await page.evaluate(() => ({ quer: document.documentElement.scrollWidth > document.documentElement.clientWidth, l: [...document.querySelectorAll('.wc-leiste button')].map((b) => { const r = b.getBoundingClientRect(); return [r.left >= 0, r.right <= innerWidth, r.height]; }) })); assert.equal(mass.quer, false, 'kein Querrollen'); for (const [a, b2, h] of mass.l) { assert.ok(a && b2); assert.ok(h >= 44); }
+  const xid = srv.st.besp[0].id; const y = s8Wechsel(srv, xid, ['strahl']); const yn = y.etappen.length; await kn.first().click({ force: true }).catch(() => {});
+  await hk.dispatchEvent('click'); await page.waitForTimeout(800); const c = s4Etappe(srv); assert.deepEqual(c.map((q) => q.etappen.length), [60, 4, 4]); assert.equal(c[2].besprechung_id, xid); assert.equal(c[2].anfrage_id, c[1].anfrage_id); assert.deepEqual(c[2].etappen, c[1].etappen); assert.equal(y.etappen.length, yn);
+  await page.close();
+});
+test('S4 (19) „Auftrag verwerfen“: kein Schreibaufruf, Stand neu geladen, Auswahl leer und frei; eine neue Auswahl geht normal mit neuer anfrage_id und aktuellem Ziel; Sperre nach Abschluss weg', async (t) => {
+  const { page, srv } = await s8Viele(t, 1280, 900); await s9Verloren(page, srv, false);
+  await page.locator('.wc-leiste button').click(); await page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }).waitFor(); await page.locator('.wc-leiste button.wc-job').waitFor();
+  const n0 = s4Etappe(srv).length, l0 = ckS2Calls(srv, 'schule_cockpit_lesen').length; const alt = null; await page.locator('.wc-leiste button.wc-job-weg').click();
+  await page.locator('.wc-toast', { hasText: 'Auftrag verworfen. Bitte prüfe, was schon in der Besprechung steht.' }).waitFor(); assert.equal(s4Etappe(srv).length, n0, 'nichts geschrieben'); assert.ok(ckS2Calls(srv, 'schule_cockpit_lesen').length > l0, 'neu geladen');
+  assert.equal(await page.locator('.wc-leiste button.wc-job, .wc-leiste button.wc-job-weg').count(), 0); const kn = page.locator('button[aria-label^="Besprechen: "]:visible:not([aria-pressed="true"])'); assert.ok(await kn.count() > 0); assert.equal(await kn.evaluateAll((l) => l.filter((x) => x.disabled).length), 0, 'frei');
+  await kn.first().click(); const start = page.locator('.wc-leiste button'); assert.match(await start.innerText(), /Zur Besprechung hinzufügen · 1 gewählt/); await start.click(); await page.locator('.bs-block').first().waitFor();
+  const c = s4Etappe(srv); assert.equal(c.length, n0 + 1); assert.equal(c.at(-1).etappen.length, 1); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); assert.equal(c.length, 2); assert.notEqual(c[0].anfrage_id, c[1].anfrage_id, 'neue anfrage_id'); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); await page.close();
+});

@@ -7173,3 +7173,5 @@ button[aria-busy="true"]::before { content: ''; }
 @media (max-width: 759px) { 
 .ks .kwl-kopf, .ks .kwl-kopf:hover { background: none; } .kwl-lin em { right: auto; left: 0; }
 .wm .wm-r, .kwl-b { position: relative; }
+.wc-leiste button.wc-job { height: auto; padding: 8px 12px; line-height: 1.3; white-space: normal; } /* 1476: offener Sammelauftrag – lange Beschriftung bricht um (Handy) */
+.wc-leiste button.wc-job-weg { background: transparent; color: var(--accent); min-height: 44px; }

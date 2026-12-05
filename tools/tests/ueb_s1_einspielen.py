@@ -282,7 +282,7 @@ def paket(probe, live_api=None):
 -- schule.reise_karte, alle schreibenden Funktionen und die Edge bleiben unberührt. Bestehende Felder unverändert; Kind-Ansicht Byte für Byte gleich.
 -- Weiche: alles alt -> einbauen; alles neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE, kein Trigger, keine Daten.
 do $ub1$
-declare fehler text[] := '{{}}'; z text[] := '{{}}'; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 jsonb := '{{}}'::jsonb;
+declare fehler text[] := '{{}}'; z text[] := '{{}}'; zf text[] := '{{}}'; za text; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 jsonb := '{{}}'::jsonb;
   v_vor jsonb; v_kind jsonb; v_lt jsonb; v_ohne jsonb; v_t jsonb; n_k int := 0; v_n int; v_ung int; v_ges int; v_bad int; v_fl int; v_dran int; v_vsum int; v_erw int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -295,26 +295,30 @@ begin
   if cardinality(fehler) > 0 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
 """
     for f, kopf, t, k in NEU:
-        s += f"""  z := z || case when to_regprocedure({sq(f)}) is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) = {sq(st[f])} then 'neu' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || text '{f} vorhanden, aber nicht im geprüften Stand'; end if;
+        s += f"""  zf := zf || case when to_regprocedure({sq(f)}) is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) = {sq(st[f])} then 'neu' else 'sonst' end;
+  if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text '{f} vorhanden, aber nicht im geprüften Stand'; end if;
 """
     s += f"""  d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(API)}));
   v_md5 := v_md5 || jsonb_build_object({sq(API)}, md5(d));
-  z := z || case when {zahl('d', API_NEU)} = 1 and position('UEB-S1' in replace(d, {sq(API_NEU)}, '')) = 0 then 'neu'
+  za := case when {zahl('d', API_NEU)} = 1 and position('UEB-S1' in replace(d, {sq(API_NEU)}, '')) = 0 then 'neu'
                  when {zahl('d', API_ANKER)} = 1 and position('UEB-S1' in d) = 0 then 'alt' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', {sq(API)}, md5(d)); end if;
+  if za = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', {sq(API)}, md5(d)); end if;
 """
     if live_api:
-        s += f"""  if z[cardinality(z)] = 'alt' and md5(d) <> {sq(live_api)} then
+        s += f"""  if za = 'alt' and md5(d) <> {sq(live_api)} then
     fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet {live_api})', {sq(API)}, md5(d)); end if;
-  if z[cardinality(z)] = 'neu' and md5(replace(d, {sq(API_NEU)}, {sq(API_ANKER)})) <> {sq(live_api)} then
+  if za = 'neu' and md5(replace(d, {sq(API_NEU)}, {sq(API_ANKER)})) <> {sq(live_api)} then
     fehler := fehler || format('%s: neuer Stand passt nicht zum geprüften (md5 %s)', {sq(API)}, md5(d)); end if;
 """
-    s += """  n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
-  if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
+    s += """  -- Neue Funktionen: alle da oder alle fehlen (nach einer Rücknahme bleiben sie); api neu setzt die Funktionen voraus
+  n_alt := (select count(*) from unnest(zf) x where x = 'alt'); n_neu := (select count(*) from unnest(zf) x where x = 'neu');
+  if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(zf, ',')); end if;
+  if cardinality(fehler) = 0 and za = 'neu' and n_alt > 0 then fehler := fehler || text 'api.schule_reise_karte umgestellt, aber neue Funktionen fehlen'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  if n_alt = 0 then v_kurz := 'schon eingespielt, nichts geändert';
+  if n_alt = 0 and za = 'neu' then v_kurz := 'schon eingespielt, nichts geändert';
   else
+    v_kurz := 'eingespielt';
+    if n_alt > 0 then
 """
     for f, kopf, t, k in NEU:
         s += f"    execute $ux${kopf}as $function$" + t + f"$function$\n$ux$;\n"
@@ -322,8 +326,8 @@ begin
         s += f"    if exists (select 1 from pg_roles where rolname = 'anon') then execute $ux$revoke all on function {f} from anon$ux$; end if;\n"
         s += f"    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $ux$revoke all on function {f} from authenticated$ux$; end if;\n"
         s += f"    execute $ux$comment on function {f} is {sq(k)}$ux$;\n"
-    s += f"""    execute replace(pg_get_functiondef(to_regprocedure({sq(API)})), {sq(API_ANKER)}, {sq(API_NEU)});
-    v_kurz := 'eingespielt';
+    s += f"""    end if;
+    if za = 'alt' then execute replace(pg_get_functiondef(to_regprocedure({sq(API)})), {sq(API_ANKER)}, {sq(API_NEU)}); end if;
   end if;
   -- Selbstprüfung: Stelle da, Funktionen im Stand, je aktivem Kind: Kind-Ansicht unverändert, Leiter-Ansicht = bisherige Felder + neue, Form und Plausibilität
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(API)}));

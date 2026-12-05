@@ -5,7 +5,7 @@
 -- schule.reise_karte, alle schreibenden Funktionen und die Edge bleiben unberührt. Bestehende Felder unverändert; Kind-Ansicht Byte für Byte gleich.
 -- Weiche: alles alt -> einbauen; alles neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE, kein Trigger, keine Daten.
 do $ub1$
-declare fehler text[] := '{}'; z text[] := '{}'; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 jsonb := '{}'::jsonb;
+declare fehler text[] := '{}'; z text[] := '{}'; zf text[] := '{}'; za text; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 jsonb := '{}'::jsonb;
   v_vor jsonb; v_kind jsonb; v_lt jsonb; v_ohne jsonb; v_t jsonb; n_k int := 0; v_n int; v_ung int; v_ges int; v_bad int; v_fl int; v_dran int; v_vsum int; v_erw int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -16,22 +16,26 @@ begin
               where not exists (select 1 from information_schema.columns x where x.table_schema = 'schule' and x.table_name = c.t and x.column_name = c.s)) then
     fehler := fehler || text 'Voraussetzung fehlt: Spalten in karte_stand/versuch/wdh_runde/wdh_runde_etappe/lerntag/sterne/lernender'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  z := z || case when to_regprocedure('schule.ueb_s1_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) = 'c5020937f63add2e3939b62c9ad5c7ee' then 'neu' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_etappen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
-  z := z || case when to_regprocedure('schule.ueb_s1_wdh_tage(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_wdh_tage(bigint)')) = '0286ace01690a5dc41f2454d189825ac' then 'neu' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_wdh_tage(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
-  z := z || case when to_regprocedure('schule.ueb_s1_karte(boolean, bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) = 'fc6697048a259ce84258827dc47b4426' then 'neu' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_karte(boolean, bigint) vorhanden, aber nicht im geprüften Stand'; end if;
+  zf := zf || case when to_regprocedure('schule.ueb_s1_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) = 'c5020937f63add2e3939b62c9ad5c7ee' then 'neu' else 'sonst' end;
+  if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_etappen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
+  zf := zf || case when to_regprocedure('schule.ueb_s1_wdh_tage(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_wdh_tage(bigint)')) = '0286ace01690a5dc41f2454d189825ac' then 'neu' else 'sonst' end;
+  if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_wdh_tage(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
+  zf := zf || case when to_regprocedure('schule.ueb_s1_karte(boolean, bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) = 'fc6697048a259ce84258827dc47b4426' then 'neu' else 'sonst' end;
+  if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_karte(boolean, bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('api.schule_reise_karte(text, jsonb)'));
   v_md5 := v_md5 || jsonb_build_object('api.schule_reise_karte(text, jsonb)', md5(d));
-  z := z || case when ((length(d) - length(replace(d, 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */', ''))) / 71) = 1 and position('UEB-S1' in replace(d, 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */', '')) = 0 then 'neu'
+  za := case when ((length(d) - length(replace(d, 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */', ''))) / 71) = 1 and position('UEB-S1' in replace(d, 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */', '')) = 0 then 'neu'
                  when ((length(d) - length(replace(d, 'schule.reise_karte(v_l);', ''))) / 24) = 1 and position('UEB-S1' in d) = 0 then 'alt' else 'sonst' end;
-  if z[cardinality(z)] = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', 'api.schule_reise_karte(text, jsonb)', md5(d)); end if;
-  n_alt := (select count(*) from unnest(z) x where x = 'alt'); n_neu := (select count(*) from unnest(z) x where x = 'neu');
-  if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(z, ',')); end if;
+  if za = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', 'api.schule_reise_karte(text, jsonb)', md5(d)); end if;
+  -- Neue Funktionen: alle da oder alle fehlen (nach einer Rücknahme bleiben sie); api neu setzt die Funktionen voraus
+  n_alt := (select count(*) from unnest(zf) x where x = 'alt'); n_neu := (select count(*) from unnest(zf) x where x = 'neu');
+  if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(zf, ',')); end if;
+  if cardinality(fehler) = 0 and za = 'neu' and n_alt > 0 then fehler := fehler || text 'api.schule_reise_karte umgestellt, aber neue Funktionen fehlen'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  if n_alt = 0 then v_kurz := 'schon eingespielt, nichts geändert';
+  if n_alt = 0 and za = 'neu' then v_kurz := 'schon eingespielt, nichts geändert';
   else
+    v_kurz := 'eingespielt';
+    if n_alt > 0 then
     execute $ux$create or replace function schule.ueb_s1_etappen(p_l bigint)
  returns jsonb language sql stable set search_path to '' set jit to 'off'
 as $function$
@@ -254,8 +258,8 @@ $ux$;
     if exists (select 1 from pg_roles where rolname = 'anon') then execute $ux$revoke all on function schule.ueb_s1_karte(boolean, bigint) from anon$ux$; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $ux$revoke all on function schule.ueb_s1_karte(boolean, bigint) from authenticated$ux$; end if;
     execute $ux$comment on function schule.ueb_s1_karte(boolean, bigint) is 'UEB-S1: Reisekarte mit wdh_matrix und wdh_tage, nur für Eltern/Lehrer (nur lesen)'$ux$;
-    execute replace(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)')), 'schule.reise_karte(v_l);', 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */');
-    v_kurz := 'eingespielt';
+    end if;
+    if za = 'alt' then execute replace(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)')), 'schule.reise_karte(v_l);', 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */'); end if;
   end if;
   -- Selbstprüfung: Stelle da, Funktionen im Stand, je aktivem Kind: Kind-Ansicht unverändert, Leiter-Ansicht = bisherige Felder + neue, Form und Plausibilität
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('api.schule_reise_karte(text, jsonb)'));

@@ -1,4 +1,4 @@
-"""Test für UEB-S1: tools/tests/ueb_s1_einspielen.py, Migration 20261229_ueb_s1.sql, Pakete unter tools/tests/aus/.
+"""Test für UEB-S1: tools/tests/ueb_s1_einspielen.py, Migration 20261231_ueb_s1.sql, Pakete unter tools/tests/aus/.
 
 Teil 1: Dateien auf dem Stand; Paket/Probe/Rücknahme je eine do-Anweisung ohne DROP/DELETE/Trigger; Lese-Datei nur SELECT; Anker in der Repo-Fassung genau einmal;
   die Edge lernen-api kennt schule_reise_karte schon (keine neue Aktion, keine Änderung nötig).
@@ -78,11 +78,18 @@ create table schule.sterne (lernender_id bigint, menge int, grund text, bezug te
 create table schule.karte_stand (lernender_id bigint, einheit_id bigint, lernziel text, serie int default 0, richtig int default 0, falsch int default 0,
   sitzt boolean default false, sitzt_am timestamptz, wdh_stufe smallint not null default 0, faellig_am timestamptz, zuletzt timestamptz,
   wdh_ab timestamptz, wdh_lerntage smallint, wdh_fehler smallint not null default 0, gesetzt_am timestamptz, wdh_gesetzt_am timestamptz, geoeffnet_am timestamptz,
-  landung_art text, landung jsonb, wdh_erlass jsonb, wdh_sprung smallint not null default 0, primary key (lernender_id, einheit_id, lernziel));
+  landung_art text, landung jsonb, wdh_erlass jsonb, wdh_sprung smallint not null default 0, wdh_fragen jsonb not null default '{}', primary key (lernender_id, einheit_id, lernziel));
 create table schule.wdh_runde (lernender_id bigint not null, tag date not null, ziel integer not null default 0, faellig integer not null default 0,
   angelegt_am timestamptz not null default now(), fertig_am timestamptz, primary key (lernender_id, tag));
 create table schule.wdh_runde_etappe (lernender_id bigint not null, tag date not null, nr integer not null, einheit_id bigint not null, lernziel text not null,
   bearbeitet_am timestamptz, primary key (lernender_id, tag, einheit_id, lernziel), foreign key (lernender_id, tag) references schule.wdh_runde (lernender_id, tag));
+-- Stand „WDH-R1 und WDH-R2 eingespielt“ (wie live): Sicherung der Rückwirkung, Zähler-Trigger ohne Spaltenliste, Regeln; R3: eigene Sicherung
+create table schule.wdh_rueckwirkung_sicherung (lauf text not null, lernender_id bigint not null, einheit_id bigint not null, lernziel text not null, teil text not null, art text,
+  vorher jsonb not null, nachher jsonb not null, sterne_bezug text, sterne_menge integer not null default 0, am timestamptz not null default now(), zurueck_am timestamptz, zurueck_sterne integer,
+  primary key (lauf, lernender_id, einheit_id, lernziel));
+create table schule.wdh_zurueckgabe_sicherung (lauf text, lernender_id bigint, einheit_id bigint, lernziel text, vorher jsonb, nachher jsonb, zurueck_am timestamptz);
+create function schule.karte_wdh_zaehler() returns trigger language plpgsql as $$ begin return new; end $$;
+create trigger karte_wdh_zaehler before update on schule.karte_stand for each row execute function schule.karte_wdh_zaehler();
 create table schule.flug_stufe (lernender_id bigint, thema_id bigint, stufe text);
 create function schule.ist_leiter(p text) returns boolean language sql as $$ select p = 'leiter' $$;
 create function schule.zugriff(p text, l bigint) returns bigint language sql as $$ select 1::bigint $$;
@@ -92,14 +99,15 @@ begin
     (select coalesce(jsonb_agg(jsonb_build_object('thema_id', s.thema_id, 'stufe', s.stufe, 'titel', 'T' || s.thema_id) order by s.thema_id), '[]'::jsonb)
        from schule.flug_stufe s where s.lernender_id = p_l))), 'naechster_start', null);
 end $f$;
-insert into schule.regel values ('wdh_erlass_direkt', '2', null), ('wdh_erlass_sauber', '1', null), ('wdh_spruenge_max', '2', null);
-insert into schule.lernender (id, anzeigename, klasse, zeitzone) values (1, 'Kind 1', 5, 'UTC'), (2, 'Kind 2', 8, 'UTC'), (3, 'Kind 3', 5, 'UTC'), (4, 'Kind 4', 5, 'UTC');
+insert into schule.regel values ('wdh_rueckfall', '0', null), ('wdh_fragen_zaehlen', '1', null), ('wdh_erlass_direkt', '2', null), ('wdh_erlass_sauber', '1', null), ('wdh_spruenge_max', '2', null);
+insert into schule.lernender (id, anzeigename, klasse, zeitzone) values (1, 'Kind 1', 5, 'UTC'), (2, 'Kind 2', 8, 'UTC'), (3, 'Kind 3', 5, 'UTC'), (4, 'Kind 4', 5, 'UTC'), (5, 'Kind 5', 5, 'UTC');
 insert into schule.thema values (1, 'Flug eins'), (2, 'Flug zwei'), (3, 'Flug drei');
 insert into schule.einheit (id, thema_id, inhalt) values
   (10, 1, '{"etappen": [{"lernziel": "e1"}, {"lernziel": "e2"}, {"lernziel": "e3"}, {"lernziel": "e4"}, {"lernziel": "e5"}, {"lernziel": "e6"}, {"lernziel": "e7"}, {"lernziel": "e8"}]}'),
-  (20, 2, '{"etappen": [{"lernziel": "z1"}]}'), (30, 3, '{"etappen": []}');
+  (20, 2, '{"etappen": [{"lernziel": "z1"}]}'), (30, 3, '{"etappen": []}'),
+  (40, 4, '{"etappen": [{"lernziel": "r1"}, {"lernziel": "r2"}, {"lernziel": "r3"}, {"lernziel": "r4"}, {"lernziel": "r5"}, {"lernziel": "r6"}, {"lernziel": "r7"}, {"lernziel": "r8"}, {"lernziel": "r9"}, {"lernziel": "r10"}, {"lernziel": "r11"}]}');
 insert into schule.aufgabe select 100 + i, 10, 'e' || ((i - 1) / 3 + 1), 'uebung' from generate_series(1, 24) i;   -- drei Aufgaben je Etappe
-insert into schule.flug_stufe values (1, 1, 'wiederholung'), (1, 2, 'dran'), (2, 1, 'dran'), (3, 3, 'komplett');
+insert into schule.flug_stufe values (1, 1, 'wiederholung'), (1, 2, 'dran'), (2, 1, 'dran'), (3, 3, 'komplett'), (5, 4, 'wiederholung');
 """
 
 # Zeitpunkte relativ zu jetzt (UTC, Kind 1)
@@ -151,6 +159,38 @@ insert into schule.wdh_runde (lernender_id, tag, ziel, faellig)
   select 1, heute + t, 6, f from h, (values (-7, 20), (-6, 22), (-4, 25), (-1, 19), (0, 17)) q(t, f);
 insert into schule.wdh_runde_etappe (lernender_id, tag, nr, einheit_id, lernziel, bearbeitet_am)
   select 1, heute + t, n, 10, 'r' || n, case when n <= g then now() end from h, (values (-7, 6), (-6, 6), (-4, 6), (-1, 4), (0, 2)) q(t, g), generate_series(1, 6) n;
+-- Kind 5: Position der erlassenen Wiederholungen nach WDH-R1 (Rückwirkung), Teil B, fehlende/zurückgenommene/veraltete Sicherung, R3, Neu-Landung, gesetzt nach direkter Landung
+create temp table rw (lz text, stufe int, alt int, n int, art text, mit_sicherung boolean, zurueck boolean, sich_am text, gesetzt boolean, teil text);
+insert into rw values ('r1', 3, 1, 2, 'direkt', true, false, null, false, 'A'), ('r2', 4, 2, 2, 'direkt', true, false, null, false, 'A'), ('r3', 4, 3, 1, 'sauber', true, false, null, false, 'A'),
+  ('r4', 2, 0, 2, 'gesetzt', true, false, null, true, 'B'), ('r5', 3, 1, 2, 'direkt', false, false, null, false, 'A'), ('r6', 3, 1, 2, 'direkt', true, true, null, false, 'A'),
+  ('r7', 3, 1, 2, 'direkt', true, false, '2026-11-01T10:00:00+00:00', false, 'A');
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, gesetzt_am, wdh_erlass, wdh_sprung)
+  select 5, 40, lz, true, now() - interval '30 days', stufe, now() + interval '3 days', now() - interval '1 days', 7,
+         case when gesetzt then null else art end, case when gesetzt then null else jsonb_build_object('am', now() - interval '30 days') end,
+         case when gesetzt then now() - interval '30 days' end,
+         jsonb_build_object('erlassen', n, 'bestanden', true, 'art', art, 'weg', 'rueckwirkung', 'sterne', 0, 'vorher', null, 'am', '2026-12-04T10:00:00+00:00'), n from rw;
+insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher, zurueck_am)
+  select 'wdh_r1', 5, 40, lz, teil, art, jsonb_build_object('wdh_stufe', alt, 'wdh_sprung', 0), jsonb_build_object('wdh_stufe', stufe, 'wdh_erlass', jsonb_build_object('am', coalesce(sich_am, '2026-12-04T10:00:00+00:00'))),
+         case when zurueck then now() end from rw where mit_sicherung;
+-- r8: R1 alt 2 + 2 erlassen, danach Plan-Zurücksetzen (Stufe 0) und R3 gibt 3 Stufen zurück: Vermerk bleibt, Sicherung bleibt -> Position 2 erlassen, 0 und 1 bestanden
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, wdh_sprung) values
+  (5, 40, 'r8', true, now() - interval '30 days', 3, now() + interval '3 days', now() - interval '1 days', 14, 'direkt', jsonb_build_object('am', now() - interval '30 days'),
+   jsonb_build_object('erlassen', 2, 'bestanden', true, 'art', 'direkt', 'weg', 'rueckwirkung', 'vorher', null, 'am', '2026-12-04T10:00:00+00:00'), 2);
+insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher) values
+  ('wdh_r1', 5, 40, 'r8', 'A', 'direkt', '{"wdh_stufe": 2}', '{"wdh_stufe": 4, "wdh_erlass": {"am": "2026-12-04T10:00:00+00:00"}}');
+insert into schule.wdh_zurueckgabe_sicherung values ('wdh_r3', 5, 40, 'r8', '{"wdh_stufe": 0}', '{"wdh_stufe": 3}', null);
+-- r9: nach Wiederöffnen und neuer Landung ist wdh_erlass null (Trigger) – die alte Sicherungszeile (nicht zurückgenommen) darf nichts bewirken
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, geoeffnet_am) values
+  (5, 40, 'r9', true, now() - interval '2 days', 2, now() + interval '3 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '2 days', 'wieder_gelandet', true), now() - interval '9 days');
+insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher) values
+  ('wdh_r1', 5, 40, 'r9', 'A', 'direkt', '{"wdh_stufe": 1}', '{"wdh_stufe": 3, "wdh_erlass": {"am": "2026-12-04T10:00:00+00:00"}}');
+-- r10: vor langer Zeit direkt gelandet, danach „Kann er – aber wiederholen“ (wdh_gesetzt_am) gesetzt, Stufe 0
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_gesetzt_am) values
+  (5, 40, 'r10', true, now() - interval '20 days', 0, now() + interval '2 days', now() - interval '3 days', 1, 'direkt', jsonb_build_object('am', now() - interval '20 days'), now() - interval '3 days');
+-- r11: normaler WD-6-Erlass (checkin), Stufe 3: Positionen direkt nach der ersten
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, wdh_sprung) values
+  (5, 40, 'r11', true, now() - interval '12 days', 3, now() + interval '14 days', now() - interval '1 days', 14, 'direkt', jsonb_build_object('am', now() - interval '12 days'),
+   jsonb_build_object('erlassen', 2, 'bestanden', true, 'art', 'direkt', 'weg', 'checkin'), 2);
 -- Kind 3: 60 fällige Etappen im Anfangszustand (ohne Landungsart, kein Erlass), Kind 4 (Laufzeit) wird im Test gebaut
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage)
   select 3, 30, 'z' || n, true, now() - interval '3 days', 0, now() - interval '1 days', now() - interval '2 days', 1 from generate_series(1, 60) n;
@@ -176,7 +216,7 @@ def teil2():
         heute = j(pg, "select to_jsonb(schule.heute_tag(1));")
         api_alt = text(pg, "select md5(prosrc) from pg_proc where oid = 'api.schule_reise_karte(text, jsonb)'::regprocedure;")
         le = j(pg, (AUS / 'ueb_s1_lesen.sql').read_text(encoding='utf-8'))
-        check(le['api']['anker'] == 1 and le['api']['neu'] == 0 and le['api']['md5'] == api_alt and le['fehlende_funktionen'] == [], le)
+        check(le['api']['anker'] == 1 and le['api']['neu'] == 0 and le['api']['md5_prosrc'] == api_alt and le['fehlende_funktionen'] == [], le)
         # gebundene Datei mit falschem Ausgangs-md5 bricht ab, nichts geändert
         import tempfile
         with tempfile.TemporaryDirectory() as dd:
@@ -185,7 +225,7 @@ def teil2():
         # ---------- Probe: rollt zurück ----------
         out = pg.sql((AUS / 'ueb_s1_probe.sql').read_text(encoding='utf-8'), 'UEB-S1 PROBELAUF')
         kern = out[out.index('UEB-S1 PROBELAUF'):].split('\n')[0]
-        check('PROBELAUF bestanden' in kern and len(kern) < 600, kern)
+        check('PROBELAUF bestanden' in kern and len(kern) < 600 and 'md5(prosrc) ' + api_alt in kern and 'md5(pg_get_functiondef) b1c51c3443524bd533f1bb689258545b' in kern, kern)
         check(text(pg, "select md5(prosrc) from pg_proc where oid = 'api.schule_reise_karte(text, jsonb)'::regprocedure;") == api_alt
               and text(pg, "select to_regprocedure('schule.ueb_s1_karte(boolean, bigint)') is null;") == 't', 'Probe zurückgerollt')
         print('Probe:', kern)
@@ -202,6 +242,7 @@ def teil2():
         check(kind == bisher, 'Kind: Antwort Byte für Byte wie bisher')
         check('wdh_tage' not in kind and all('wdh_matrix' not in f for k in kind['kontinente'] for f in k['fluege']), 'Kind ohne neue Felder')
         check('wdh_tage' in lt, 'Leiter mit wdh_tage')
+        lt5 = j(pg, "select api.schule_reise_karte('leiter', '{\"lernender_id\": 5}');")
         fl = {f['thema_id']: f for k in lt['kontinente'] for f in k['fluege']}
         check('wdh_matrix' in fl[1] and 'wdh_matrix' not in fl[2], 'wdh_matrix nur am fertigen Flug')
         et = {e['lernziel']: e for e in fl[1]['wdh_matrix']['etappen']}
@@ -212,6 +253,7 @@ def teil2():
         d = lambda n: str(__import__('datetime').date.fromisoformat(heute) - __import__('datetime').timedelta(days=n))  # noqa: E731
         # e1 direkt, 2 bestanden
         e = et['e1']
+        check(e['erlass_genau'] is True, e)
         check(st('e1') == 'bbdss' and e['landung_art'] == 'direkt' and e['landung_genau'] is True and e['landung_am'] == d(10) and e['wieder_auf_am'] is None, e)
         check((e['aufgaben_bis'], e['fehler_bis']) == (3, 1) or (e['aufgaben_bis'], e['fehler_bis']) == (4, 1), e)   # bis zur Landung (inkl. 11 Tage zuvor)
         check(all(x['fragen'] is None for x in e['wdh']) and [x['name'] for x in e['wdh']] == list('ABCDE'), 'fragen null, A-E')
@@ -248,6 +290,21 @@ def teil2():
         check(wt['faellig_7'] == sum(t['neu_faellig'] for t in T_[8:]), 'faellig_7')
         check(sum(wt['verteilung'].values()) == 7, wt['verteilung'])    # 7 Etappen im Takt (e8 abgelegt zählt nicht)
         check(wt['verteilung'] == {'A': 3, 'B': 1, 'C': 2, 'D': 1, 'E': 0}, wt['verteilung'])   # Stufen e1 2, e2 2, e3 3, e4 1, e5/e6/e7 0
+        # ---------- Position der erlassenen Wiederholungen (R1-Rückwirkung, Teil B, Sicherung fehlt/zurück/veraltet, R3, Neu-Landung) ----------
+        k5 = {e['lernziel']: e for e in [f for k in lt5['kontinente'] for f in k['fluege']][0]['wdh_matrix']['etappen']}
+        s5 = lambda z: ''.join(x['status'][0] for x in k5[z]['wdh'])  # noqa: E731
+        check(s5('r1') == 'beeds' and k5['r1']['erlass_genau'] is True, k5['r1'])                   # alt 1, 2 erlassen: B und C erlassen, D dran
+        check(s5('r2') == 'bbeed' and k5['r2']['erlass_genau'] is True, k5['r2'])                   # alt 2, 2 erlassen: C und D
+        check(s5('r3') == 'bbbed' and k5['r3']['erlass_genau'] is True, k5['r3'])                   # alt 3, 1 erlassen: D
+        check(s5('r4') == 'eedss' and k5['r4']['landung_art'] == 'gesetzt' and k5['r4']['erlass_genau'] is True, k5['r4'])   # Teil B: A und B erlassen
+        check(s5('r5') == 'beeds' and k5['r5']['erlass_genau'] is False, k5['r5'])                  # Sicherung fehlt: letzte erreichte, nicht genau
+        check(s5('r6') == 'beeds' and k5['r6']['erlass_genau'] is False, k5['r6'])                  # Sicherung zurückgenommen: wie fehlend
+        check(s5('r7') == 'beeds' and k5['r7']['erlass_genau'] is False, k5['r7'])                  # Sicherung gehört zu einem anderen Vermerk: wie fehlend
+        check(s5('r8') == 'bbeds' and k5['r8']['erlass_genau'] is True, k5['r8'])                   # R1 -> Plan-Reset -> R3: zurückgegebene Stufen sind bestanden
+        check(s5('r9') == 'bbdss' and k5['r9']['erlass_genau'] is True, k5['r9'])                   # Neu-Landung: Vermerk weg, alte Sicherungszeile ohne Wirkung
+        check(s5('r11') == 'beeds' and k5['r11']['erlass_genau'] is True, k5['r11'])                # normaler Erlass: direkt nach der ersten
+        e = k5['r10']        # direkt gelandet, danach gesetzter Wiederholungsstart: gesetzt, Datum des Setzens, keine Zahlen bis zur Landung
+        check(e['landung_art'] == 'gesetzt' and e['landung_am'] == d(3) and e['aufgaben_bis'] is None and e['fehler_bis'] is None and e['landung_genau'] is True, e)
         # ---------- Kind ohne Runden und ohne Etappen (Kind 2) ----------
         k2 = j(pg, "select schule.ueb_s1_wdh_tage(2);")
         check(len(k2['tage']) == 15 and k2['rueckstand_heute'] == 0 and k2['abbau_lerntage'] == 0 and k2['faellig_7'] == 0 and sum(k2['verteilung'].values()) == 0, k2)

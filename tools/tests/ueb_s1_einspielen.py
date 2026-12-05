@@ -11,7 +11,7 @@ Geändert an GENAU EINER Stelle (Anker genau einmal, sonst Abbruch)
 Nicht angefasst: schule.reise_karte und alle schreibenden Funktionen/Regeln (WDH-R1/R2, karte_buchen, karte_wdh_ereignis …), die Edge lernen-api.
 
 Erzeugt
-  supabase/migrations/20261229_ueb_s1.sql = tools/tests/aus/ueb_s1_einspielen.sql   Einspielen (mit Selbstprüfung je Kind)
+  supabase/migrations/20261231_ueb_s1.sql = tools/tests/aus/ueb_s1_einspielen.sql   Einspielen (mit Selbstprüfung je Kind)
   tools/tests/aus/ueb_s1_probe.sql        Probelauf (rollt ALLES zurück, Meldung < 600 Zeichen)
   tools/tests/aus/ueb_s1_ruecknahme.sql   Rücknahme: api.schule_reise_karte zurück auf den Stand vorher (neue Funktionen bleiben, ungenutzt)
   tools/tests/aus/ueb_s1_lesen.sql        nur SELECT: Stand der geänderten Funktion und Voraussetzungen vor dem Einspielen
@@ -23,7 +23,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent.parent
 AUS = WURZEL / 'tools/tests/aus'
-MIGRATION = WURZEL / 'supabase/migrations/20261229_ueb_s1.sql'
+MIGRATION = WURZEL / 'supabase/migrations/20261231_ueb_s1.sql'
 
 API = 'api.schule_reise_karte(text, jsonb)'
 API_ANKER = 'schule.reise_karte(v_l);'
@@ -50,17 +50,27 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
            "create or replace function schule.ueb_s1_etappen(p_l bigint)\n returns jsonb language sql stable set search_path to '' set jit to 'off'\n", """
   -- UEB-S1: je Etappe, die sitzt (gelandet oder abgelegt): {"<einheit_id>": [ {lernziel, landung_am, landung_genau, landung_art, wieder_auf_am,
   --   aufgaben_bis, fehler_bis, aufgaben_danach, fehler_danach, wdh [5 x {name, status, fragen}], naechste_in} … ]} in der Reihenfolge der Etappen des Flugs.
-  -- eigene Landung (Regel wie ZD-S2/KIND-S1): gesetzt_am leer, landung_art da, landung.am = sitzt_am. gesetzt: gesetzt_am oder wdh_gesetzt_am ohne eigene Landung.
+  -- eigene Landung (Regel wie ZD-S2/KIND-S1): gesetzt_am UND wdh_gesetzt_am leer, landung_art da, landung.am = sitzt_am.
+  -- gesetzt = gesetzt_am ODER wdh_gesetzt_am gefüllt (auch bei vorher eigener Landung): landung_art gesetzt, Datum = das frühere der beiden, keine Zahlen bis zur Landung.
   -- wieder: Etappe ging wieder auf und wurde erneut gelandet (geoeffnet_am < sitzt_am). Dann ist sitzt_am die LETZTE Landung; die erste wird aus Spuren geschätzt:
   --   früheste Wiederholungs-Sterne-Buchung (Bezug wdh:/wdh_erlass:/wdh_r1: <einheit>:<lernziel>:<Epoche>) oder früheste Mischkarte VOR dem Wiederöffnen
   --   (beides gibt es erst nach einer Landung, die Landung liegt also davor). Ohne Spur: gespeicherte Landung. landung_genau ist dann false.
   -- Zählung wie schule.landung_zaehlen: Bordkarten = Antwortzeilen ohne 2. Anlauf, Fehler = endgültige (versuch_wertung = falsch); bis = Übungsaufgaben ohne
   --   Mischkarten und Tests bis zur ersten Landung; danach = alles andere seit der Landung (Runden, Mischkarten, weiteres Üben) ohne Test-Antworten.
-  -- Wiederholungen: wdh_stufe 0-4 = bestandene (oder erlassene); abgelegt (nichts mehr geplant, Stufe 4) = alle fünf. Erlassen = die Positionen direkt nach der
-  --   ersten bestandenen, Zahl aus wdh_erlass.erlassen (nicht mehr als bestanden-1). Genau eine Position ist dran (die nächste), bei abgelegten keine.
+  -- Wiederholungen: wdh_stufe 0-4 = bestandene (oder erlassene); abgelegt (nichts mehr geplant, Stufe 4) = alle fünf. Erlassen, Zahl aus wdh_erlass.erlassen:
+  --   normaler Erlass (WD-6: weg checkin/misch/test) = die Positionen direkt nach der ersten bestandenen (ab B);
+  --   WDH-R1-Rückwirkung (weg rueckwirkung, Teil A und B) = die Positionen alte Stufe .. alte Stufe + erlassen - 1, alte Stufe aus schule.wdh_rueckwirkung_sicherung
+  --   (nur die Zeile mit gleichem Zeitpunkt am wie der Vermerk, ohne zurueck_am). Fehlt sie: die LETZTEN erreichten Positionen, erlass_genau false.
+  --   Zurückgegebene Stufen (WDH-R3, ändert wdh_erlass nicht) und alles andere Erreichte sind bestanden. Neue Landung/Wiederöffnen setzt wdh_erlass auf null (Trigger).
+  --   Genau eine Position ist dran (die nächste), bei abgelegten keine.
   with k as (
     select ks.*, (ks.sitzt_am is not null and ks.geoeffnet_am is not null and ks.geoeffnet_am < ks.sitzt_am) wieder,
-           (ks.gesetzt_am is null and ks.landung_art is not null and (ks.landung->>'am') is not null and (ks.landung->>'am')::timestamptz = ks.sitzt_am) eigene,
+           (ks.gesetzt_am is null and ks.wdh_gesetzt_am is null and ks.landung_art is not null and (ks.landung->>'am') is not null
+            and (ks.landung->>'am')::timestamptz = ks.sitzt_am) eigene,
+           (ks.gesetzt_am is not null or ks.wdh_gesetzt_am is not null) gesetzt,
+           case when jsonb_typeof(ks.wdh_erlass) = 'object' and (ks.wdh_erlass->>'erlassen') ~ '^[0-9]+$' then (ks.wdh_erlass->>'erlassen')::int else 0 end erl_n,
+           coalesce(jsonb_typeof(ks.wdh_erlass) = 'object' and ks.wdh_erlass->>'weg' = 'rueckwirkung', false) rw,
+           case when ks.wdh_ab is null and ks.wdh_lerntage is null and ks.faellig_am is null and ks.wdh_stufe >= 4 then 5 else ks.wdh_stufe end passed,
            (ks.wdh_ab is null and ks.wdh_lerntage is null and ks.faellig_am is null and ks.wdh_stufe >= 4) abgelegt,
            schule.karte_wdh_in(ks) wdh_in
       from schule.karte_stand ks where ks.lernender_id = p_l and ks.sitzt and ks.sitzt_am is not null),
@@ -75,11 +85,15 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
               where v.lernender_id = p_l and v.misch and v.testsitzung_id is null and a.einheit_id = k.einheit_id and a.variante_gruppe = k.lernziel) x
              on x.t < k.geoeffnet_am
      where k.wieder group by k.einheit_id, k.lernziel),
+  sc as (   -- WDH-R1-Rückwirkung: die alte Stufe vor dem Sprung, nur die Sicherungszeile DIESES Vermerks (gleiche Zeit am), nicht zurückgenommen
+    select k.einheit_id, k.lernziel, (s.vorher->>'wdh_stufe')::int alt
+      from k join schule.wdh_rueckwirkung_sicherung s on s.lauf = 'wdh_r1' and s.lernender_id = p_l and s.einheit_id = k.einheit_id and s.lernziel = k.lernziel
+     where k.rw and s.zurueck_am is null and s.nachher->'wdh_erlass'->>'am' = k.wdh_erlass->>'am' and (s.vorher->>'wdh_stufe') ~ '^[0-9]+$'),
   f as (
-    select k.*, (not k.eigene and (k.gesetzt_am is not null or k.wdh_gesetzt_am is not null)) gesetzt, sp.t spur
-      from k left join sp on sp.einheit_id = k.einheit_id and sp.lernziel = k.lernziel),
+    select k.*, sp.t spur, sc.alt erl_alt
+      from k left join sp on sp.einheit_id = k.einheit_id and sp.lernziel = k.lernziel left join sc on sc.einheit_id = k.einheit_id and sc.lernziel = k.lernziel),
   g as (
-    select f.*, case when f.gesetzt then coalesce(f.gesetzt_am, f.wdh_gesetzt_am) when f.wieder then coalesce(f.spur, f.sitzt_am) else f.sitzt_am end l_zeit
+    select f.*, case when f.gesetzt then least(f.gesetzt_am, f.wdh_gesetzt_am) when f.wieder then coalesce(f.spur, f.sitzt_am) else f.sitzt_am end l_zeit
       from f),
   z as (
     select g.einheit_id, g.lernziel,
@@ -92,6 +106,7 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
      group by g.einheit_id, g.lernziel),
   r as (
     select g.*, coalesce(z.ab, 0) ab, coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,
+           case when g.rw then coalesce(g.erl_alt, greatest(g.passed - g.erl_n, 0)) else 1 end erl_start,
            (select q.o from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality q(x, o)
              where e.id = g.einheit_id and q.x->>'lernziel' = g.lernziel limit 1) nr
       from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel)
@@ -107,13 +122,10 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
              'aufgaben_danach', r.ad,
              'fehler_danach', r.fd,
              'wdh', (select jsonb_agg(jsonb_build_object('name', chr(65 + i), 'fragen', null,
-                       'status', case when i < (case when r.abgelegt then 5 else r.wdh_stufe end)
-                                      then case when i between 1 and least(case when jsonb_typeof(r.wdh_erlass) = 'object' and (r.wdh_erlass->>'erlassen') ~ '^[0-9]+$'
-                                                                                 then (r.wdh_erlass->>'erlassen')::int else 0 end,
-                                                                        (case when r.abgelegt then 5 else r.wdh_stufe end) - 1)
-                                                then 'erlassen' else 'bestanden' end
-                                      when i = (case when r.abgelegt then 5 else r.wdh_stufe end) then 'dran' else 'spaeter' end) order by i)
+                       'status', case when i < r.passed then case when i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
+                                      when i = r.passed then 'dran' else 'spaeter' end) order by i)
                        from generate_series(0, 4) i),
+             'erlass_genau', not (r.rw and r.erl_alt is null and r.erl_n > 0),
              'naechste_in', case when r.abgelegt then null else r.wdh_in end) order by r.nr nulls last, r.lernziel) j
       from r group by r.einheit_id) q;
 """, 'UEB-S1: je Etappe erste Landung, Landungsart, Aufgaben/Fehler bis und nach der Landung, Wiederholungen A-E (nur lesen)')
@@ -261,7 +273,7 @@ VORAUSSETZUNG_F = [API, 'schule.reise_karte(bigint)', 'schule.karte_faellig(schu
 VORAUSSETZUNG_S = [('karte_stand', c) for c in ('wdh_erlass', 'wdh_sprung', 'geoeffnet_am', 'gesetzt_am', 'wdh_gesetzt_am', 'landung_art', 'landung', 'wdh_ab', 'wdh_lerntage',
                                                  'wdh_stufe', 'faellig_am', 'sitzt_am')] + \
                   [('versuch', c) for c in ('misch', 'anlauf', 'testsitzung_id', 'am', 'richtig')] + [('wdh_runde', c) for c in ('tag', 'faellig', 'fertig_am')] + \
-                  [('wdh_runde_etappe', c) for c in ('tag', 'bearbeitet_am')] + [('lerntag', 'datum'), ('lerntag', 'fach'), ('sterne', 'bezug'), ('sterne', 'grund'),
+                  [('wdh_runde_etappe', c) for c in ('tag', 'bearbeitet_am')] + [('wdh_rueckwirkung_sicherung', c) for c in ('lauf', 'lernender_id', 'einheit_id', 'lernziel', 'vorher', 'nachher', 'zurueck_am')] + [('lerntag', 'datum'), ('lerntag', 'fach'), ('sterne', 'bezug'), ('sterne', 'grund'),
                                                                                    ('lernender', 'klasse'), ('lernender', 'zeitzone')]
 
 
@@ -280,9 +292,10 @@ def paket(probe, live_api=None):
 -- Neu (nur lesen, jit off): """ + ', '.join(f'{f} (md5 {st[f]})' for f in st) + f"""
 -- Geändert an GENAU EINER Stelle (Anker genau einmal, sonst Abbruch): {API}: "{API_ANKER}" -> "{API_NEU}"
 -- schule.reise_karte, alle schreibenden Funktionen und die Edge bleiben unberührt. Bestehende Felder unverändert; Kind-Ansicht Byte für Byte gleich.
--- Weiche: alles alt -> einbauen; alles neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE, kein Trigger, keine Daten.
+-- MD5 IN DIESEM PAKET = md5(prosrc), also der Quelltext zwischen den Dollarzeichen (pg_proc.prosrc), NICHT md5(pg_get_functiondef) (das enthält den Kopf und ist ein anderer Wert).
+-- Probe und Einspielen melden beide Werte vorher -> nachher. Weiche: alles alt -> einbauen; alles neu -> nichts; sonst Abbruch. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE, kein Trigger, keine Daten.
 do $ub1$
-declare fehler text[] := '{{}}'; z text[] := '{{}}'; zf text[] := '{{}}'; za text; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 jsonb := '{{}}'::jsonb;
+declare fehler text[] := '{{}}'; z text[] := '{{}}'; zf text[] := '{{}}'; za text; d text; r record; v_kurz text := ''; n_alt int; n_neu int; v_md5 text; v_p0 text; v_f0 text;
   v_vor jsonb; v_kind jsonb; v_lt jsonb; v_ohne jsonb; v_t jsonb; n_k int := 0; v_n int; v_ung int; v_ges int; v_bad int; v_fl int; v_dran int; v_vsum int; v_erw int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -299,7 +312,7 @@ begin
   if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text '{f} vorhanden, aber nicht im geprüften Stand'; end if;
 """
     s += f"""  d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(API)}));
-  v_md5 := v_md5 || jsonb_build_object({sq(API)}, md5(d));
+  v_p0 := md5(d); v_f0 := md5(pg_get_functiondef(to_regprocedure({sq(API)})));   -- prosrc und Funktionstext vorher
   za := case when {zahl('d', API_NEU)} = 1 and position('UEB-S1' in replace(d, {sq(API_NEU)}, '')) = 0 then 'neu'
                  when {zahl('d', API_ANKER)} = 1 and position('UEB-S1' in d) = 0 then 'alt' else 'sonst' end;
   if za = 'sonst' then fehler := fehler || format('%s: Stelle nicht genau einmal (md5 %s)', {sq(API)}, md5(d)); end if;
@@ -332,7 +345,7 @@ begin
   -- Selbstprüfung: Stelle da, Funktionen im Stand, je aktivem Kind: Kind-Ansicht unverändert, Leiter-Ansicht = bisherige Felder + neue, Form und Plausibilität
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(API)}));
   if {zahl('d', API_NEU)} <> 1 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: % nicht umgestellt', {sq(API)}; end if;
-  v_md5 := jsonb_set(v_md5, array[{sq(API)}], to_jsonb((v_md5->>{sq(API)}) || ' -> ' || md5(d)));
+  v_md5 := format('md5(prosrc) %s -> %s; md5(pg_get_functiondef) %s -> %s', v_p0, md5(d), v_f0, md5(pg_get_functiondef(to_regprocedure({sq(API)}))));
 """
     for f in st:
         s += f"""  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) is distinct from {sq(st[f])} then
@@ -380,21 +393,22 @@ begin
                  and not (ks.wdh_ab is null and ks.wdh_lerntage is null and ks.faellig_am is null and ks.wdh_stufe >= 4));
     if v_vsum <> v_erw then raise exception 'UEB-S1 ABBRUCH – nichts geändert: verteilung für Kind % zählt % statt %', r.id, v_vsum, v_erw; end if;
     n_k := n_k + 1;
-    v_kurz := v_kurz || format('; K%s: Fl %s Et %s ungen %s ges %s, Rü %s/%s Ab %s F7 %s V %s', r.id, v_fl, v_n, v_ung, v_ges, v_t->>'rueckstand_heute', v_t->>'rueckstand_vor_7',
+    v_kurz := v_kurz || format('; K%s Fl%s Et%s ung%s ges%s Rü%s/%s Ab%s F7_%s V%s', r.id, v_fl, v_n, v_ung, v_ges, v_t->>'rueckstand_heute', v_t->>'rueckstand_vor_7',
                                coalesce(v_t->>'abbau_lerntage', 'nie'), v_t->>'faellig_7', v_vsum);
   end loop;
 """
     if probe:
-        s += ("  raise exception '%', left(format('UEB-S1 PROBELAUF bestanden – md5 %s – %s (Fl fertige Flüge, Et Etappen, ungen = erste Landung nur geschätzt, ges gesetzt, "
-              "Rü Rückstand heute/vor 7, Ab Abbau in Lerntagen, F7 fällig in 7 Tagen, V anstehende Wiederholungen) – ALLES zurückgerollt', v_md5, v_kurz), 590);\n")
+        s += ("  raise exception '%', left(format('UEB-S1 PROBELAUF bestanden – api.schule_reise_karte: %s – %s – ALLES zurückgerollt (Fl Flüge, Et Etappen, ung erste Landung geschätzt, "
+              "ges gesetzt, Rü Rückstand heute/vor 7, Ab Abbau, F7 fällig in 7 Tagen, V anstehende Wiederholungen)', v_md5, v_kurz), 590);\n")
     else:
-        s += "  raise notice 'UEB-S1 % (md5 vorher -> nachher %)', v_kurz, v_md5;\n"
+        s += "  raise notice 'UEB-S1 % – api.schule_reise_karte: %', v_kurz, v_md5;\n"
     return s + 'end $ub1$;\n'
 
 
 def ruecknahme():
     return f"""-- UEB-S1 RÜCKNAHME – api.schule_reise_karte zurück auf den Stand vorher (Anker "{API_ANKER}" statt "{API_NEU}").
 -- Erzeugt von tools/tests/ueb_s1_einspielen.py. Die App braucht dafür nichts (sie liest die neuen Felder nur, wenn sie da sind).
+-- md5 = md5(prosrc), nicht md5(pg_get_functiondef); die Rücknahme meldet beide.
 -- Bleiben (kein DROP): schule.ueb_s1_etappen, schule.ueb_s1_wdh_tage, schule.ueb_s1_karte – danach ungenutzt.
 -- Weiche: neu -> zurück; alt -> nichts; sonst Abbruch. Eine do-Anweisung, lock_timeout 3 s. Kein DROP, kein DELETE.
 do $ub1r$
@@ -406,12 +420,12 @@ begin
   v_md5 := md5(d);
   z := case when {zahl('d', API_NEU)} = 1 and position('UEB-S1' in replace(d, {sq(API_NEU)}, '')) = 0 then 'neu'
             when {zahl('d', API_ANKER)} = 1 and position('UEB-S1' in d) = 0 then 'alt' else 'sonst' end;
-  if z = 'sonst' then raise exception 'UEB-S1 RÜCKNAHME ABBRUCH – nichts geändert: % weder im UEB-S1-Stand noch im Stand davor (md5 %)', {sq(API)}, v_md5; end if;
-  if z = 'alt' then raise notice 'UEB-S1 Rücknahme: war schon zurückgenommen, nichts geändert (md5 %)', v_md5; return; end if;
+  if z = 'sonst' then raise exception 'UEB-S1 RÜCKNAHME ABBRUCH – nichts geändert: % weder im UEB-S1-Stand noch im Stand davor (md5(prosrc) %)', {sq(API)}, v_md5; end if;
+  if z = 'alt' then raise notice 'UEB-S1 Rücknahme: war schon zurückgenommen, nichts geändert (md5(prosrc) %)', v_md5; return; end if;
   execute replace(pg_get_functiondef(to_regprocedure({sq(API)})), {sq(API_NEU)}, {sq(API_ANKER)});
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure({sq(API)}));
   if {zahl('d', API_ANKER)} <> 1 or position('UEB-S1' in d) > 0 then raise exception 'UEB-S1 RÜCKNAHME ABBRUCH – nichts geändert: Rücknahme nicht gelungen'; end if;
-  raise notice 'UEB-S1 zurückgenommen (md5 % -> %)', v_md5, md5(d);
+  raise notice 'UEB-S1 zurückgenommen (md5(prosrc) % -> %; md5(pg_get_functiondef) jetzt %)', v_md5, md5(d), md5(pg_get_functiondef(to_regprocedure({sq(API)})));
 end $ub1r$;
 """
 
@@ -419,10 +433,10 @@ end $ub1r$;
 def lesen():
     fs = ', '.join(sq(f) for f in VORAUSSETZUNG_F)
     return f"""-- UEB-S1: Stand vor dem Einspielen – REINE SELECT-Abfrage, ändert nichts. Erzeugt von tools/tests/ueb_s1_einspielen.py.
--- Liefert md5 von {API} (daran lässt sich das Paket mit --live-md5 binden), wie oft Anker und neue Stelle vorkommen (vor dem Einspielen 1/0),
+-- Liefert md5(prosrc) und md5(pg_get_functiondef) von {API} (--live-md5 erwartet md5(prosrc)), wie oft Anker und neue Stelle vorkommen (vor dem Einspielen 1/0),
 -- fehlende Funktionen, Zahl aktiver Kinder, Zahl Runden und Etappen im Takt.
 select jsonb_build_object(
-  'api', (select jsonb_build_object('md5', md5(p.prosrc), 'anker', {zahl('p.prosrc', API_ANKER)}, 'neu', {zahl('p.prosrc', API_NEU)}, 'jit', p.proconfig)
+  'api', (select jsonb_build_object('md5_prosrc', md5(p.prosrc), 'md5_funktionstext', md5(pg_get_functiondef(p.oid)), 'anker', {zahl('p.prosrc', API_ANKER)}, 'neu', {zahl('p.prosrc', API_NEU)}, 'jit', p.proconfig)
             from pg_proc p where p.oid = to_regprocedure({sq(API)})),
   'fehlende_funktionen', (select coalesce(jsonb_agg(f), '[]'::jsonb) from unnest(array[{fs}]) f where to_regprocedure(f) is null),
   'kinder', (select count(*) from schule.lernender l where l.aktiv),

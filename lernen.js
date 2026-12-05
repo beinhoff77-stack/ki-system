@@ -6703,10 +6703,10 @@ const LERN_INFO_ABSCHNITTE = [
       'Es gibt immer nur **eine** offene Besprechung pro Kind.',
       'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“, ebenfalls direkt in der Zeile. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.']],
     ['h4', '3. Die Besprechungsseite'],
-    ['p', 'Pro Etappe ein Block:'],
+    ['p', 'Pro Etappe eine Karte. Sie ist zuerst zugeklappt: Du siehst Flug, Etappe, Fehlerstufe, „offen“ oder „besprochen“, die Zahl der Fehler-Aufgaben und den Knopf „Besprochen“. Tippe auf den Titel (Pfeil links), dann klappt die Etappe auf; mehrere dürfen offen sein. Gibt es nur eine Etappe, ist sie gleich offen. Aufgeklappt:'],
     ['ul', [
       '**Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.',
-      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
+      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, **ohne die falsche Antwort des Kindes**. Jede steht als eigene Zeile und klappt einzeln auf. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
       '**Neue Aufgabe zum Ausprobieren:** eine Aufgabe der Etappe, die das Kind meist noch nicht kennt. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein (die App zeigt dann das frühere Datum). Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
       '**Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.',
       '**Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.']],
@@ -8351,7 +8351,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
     el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
-  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
+  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null, eb: new Set(), ab: new Set(), ebEin: false };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
@@ -8471,24 +8471,39 @@ async function lernBesprechungSeite(kindId, bid, live) {
     // 0.99.7 D (Wunsch 3.12.): Kopf der Etappen-Karte – Thema als Band (Farbe der aktiven Reiter) mit „n von m“, darunter „Etappe“, Titel als größte Zeile,
     // „kann“-Satz gedämpft, der Grund als Marke in der Fehlerfarbe, zwei echte Knöpfe „Erklärung“ und „Regel“ (je halbe Breite)
     const nebenbei = [lesend && e.besprochen_am ? `besprochen am ${lernBsTag(e.besprochen_am)}` : null, lesend && e.nachpruefung ? lernNpText(e.nachpruefung) : null].filter(Boolean).join(' · ');
+    // 0.99.9 (Wunsch des Nutzers): jede Etappe ist eine Karte mit Kopfzeile (Flug-Band, Titel mit Pfeil, Fehlerstufe, Zustand, Zahl der Fehler-Aufgaben, „Besprochen“) und standardmäßig ZUGEKLAPPT;
+    // Aufgaben sind einzeln aufklappbar. Der Zustand (S.eb, S.ab) bleibt beim Neuzeichnen, nach „Besprochen“ und „Wieder öffnen“. „Besprochen“ steht im Kopf (ohne Aufklappen erreichbar).
+    const auf = S.eb.has(k); const bid = `bs-in-${i}`;
+    const kurz = (a) => { const t = String(a.frage?.text || a.frage?.schablone || 'Bordkarte').replace(/\s+/g, ' ').trim(); return t.length > 70 ? t.slice(0, 69) + '…' : t; };
+    const aufgabe = (a, j) => { const id = `f:${k}:${a.id ?? j}`; const ao = S.ab.has(id); const st = a.stufe ? Math.min(3, Math.max(1, Number(a.stufe))) : null;
+      return el('li', { class: 'bs-a eb-aufgabe' + (ao ? ' offen' : '') },
+        el('button', { type: 'button', class: 'bs-ak', 'aria-expanded': String(ao), 'data-k': id, onclick: () => { if (ao) S.ab.delete(id); else S.ab.add(id); zeichne(); } },
+          el('span', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + st, 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
+            Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
+          ao ? null : el('span', { class: 'bs-kurz' }, lernMathe(kurz(a)))),
+        ao ? el('div', { class: 'bs-ab' }, ...aufgabeTerm(a), ...wegZeile(id, a)) : null); };
+    const neuA = () => { if (!n) return null; const id = `n:${k}`; const ao = S.ab.has(id);
+      return el('div', { class: 'bs-neu' + (ao ? ' offen' : '') },
+        el('button', { type: 'button', class: 'bs-ak bs-neu-k', 'aria-expanded': String(ao), 'data-k': id, onclick: () => { if (ao) S.ab.delete(id); else S.ab.add(id); zeichne(); } },
+          el('span', { class: 'bs-nr' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null),
+          ao ? null : el('span', { class: 'bs-kurz' }, lernMathe(kurz(n)))),
+        ao ? el('div', { class: 'bs-ab' }, el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.'),
+          ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
+          ...wegZeile(id, n)) : null); };
     return el('section', { class: 'bs-block eb-abschnitt', id: `bs-${i}`, 'aria-label': titel },
       el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n eb-fzahl' }, `${i + 1} von ${(alle || []).length || 1}`)),
-      el('div', { class: 'eb-etappen eb-etappe bs-etappe' },
-      el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, titel),
-      e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
-      e.stufe || nebenbei ? el('p', { class: 'bs-grund' }, e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null) : null,
-      el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
-        regelKnopf(e)),
-      fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map((a, j) => el('li', { class: 'bs-a eb-aufgabe' },
-        el('div', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(a.stufe))), 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
-          Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
-        ...aufgabeTerm(a), ...wegZeile(`f:${k}:${a.id ?? j}`, a)))) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
-      n ? el('div', { class: 'bs-neu' }, el('div', { class: 'bs-neu-k' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null,
-          el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.')),
-        ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
-        ...wegZeile(`n:${k}`, n)) : null),
-      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null,
-      LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
+      el('div', { class: 'eb-etappen eb-etappe bs-etappe' + (auf ? ' offen' : '') },
+        el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, el('button', { type: 'button', class: 'bs-ek', 'aria-expanded': String(auf), 'aria-controls': bid, 'data-k': k + ':auf', onclick: () => { if (auf) S.eb.delete(k); else S.eb.add(k); zeichne(); } }, titel)),
+        el('p', { class: 'bs-grund' }, ...[e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null,
+          el('span', { class: 'bs-zst' }, e.besprochen_am ? 'besprochen' : 'offen'), el('span', { class: 'bs-zn' }, `${fa.length} ${fa.length === 1 ? 'Fehler-Aufgabe' : 'Fehler-Aufgaben'}`)].filter(Boolean).flatMap((x, j) => (j ? [' · ', x] : [x]))),
+        offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen'),
+          LERN_BESPR_NEHMEN_AN ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null) : null,
+        auf ? el('div', { class: 'bs-in', id: bid },
+          e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
+          el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
+            regelKnopf(e)),
+          fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map(aufgabe)) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
+          neuA()) : null));
   };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
@@ -8503,13 +8518,14 @@ async function lernBesprechungSeite(kindId, bid, live) {
     if (!b) { lernErsetze(wurzel, el('section', { class: 'bs-leer card' }, el('p', {}, 'Gerade gibt es keine offene Besprechung. Etappen im Cockpit ankreuzen und „Besprechung starten“.')), fruehere(), toast);
       lernErsetze(leiste, el('div', {}, el('span', {}, ''), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit'))); return; }
     const es = b.etappen || []; const fertig = es.filter((e) => e.besprochen_am).length; const mit = !!S.panel && breit.matches;
+    if (!S.ebEin && es.length) { S.ebEin = true; if (es.length === 1) S.eb.add(ek(es[0])); } // genau eine Etappe: gleich offen
     const pe = S.panel ? es.find((e) => ek(e) === S.panel.k) : null; if (S.panel && !pe) S.panel = null;
     const nA = es.reduce((a, e) => a + (e.fehler_aufgaben || []).length, 0);
     lernErsetze(wurzel, S.veraltet ? el('div', { class: 'wc-veraltet bs-veraltet', role: 'alert' }, el('span', {}, ...(S.veraltet.texte || []).map((x) => el('b', {}, x + ' ')), `Die Seite konnte nicht neu geladen werden (${S.veraltet.fehler}) – sie zeigt noch den alten Stand.`),
         el('button', { type: 'button', onclick: neuLaden }, 'Erneut laden')) : null,
       el('div', { class: 'bs-raster' + (mit ? ' mit' : '') },
         el('aside', { class: 'bs-liste', 'aria-label': 'Etappen dieser Besprechung' }, el('h2', {}, 'Etappen'), el('ol', {}, ...es.map((e, i) => el('li', {},
-          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
+          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); if (!e.besprochen_am || S.lesend) { S.eb.add(ek(e)); zeichne(); } wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
           el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),

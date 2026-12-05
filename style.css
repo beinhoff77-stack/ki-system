@@ -6943,3 +6943,16 @@ button.ei-gefahr { background: var(--err); border-color: var(--err); color: #fff
 .wc-bereich { overflow: clip; } /* statt hidden: hidden macht den Abschnitt zum Scroll-Container, dann bleibt die Überschrift der offenen Etappe nicht stehen */
 .wc-offene-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 14px; line-height: 1.35; }
 .wc-offene-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* ---------- 0.99.9 Besprechungsseite: Etappen als aufklappbare Karten, Aufgaben einzeln aufklappbar ---------- */
+.bs-ek { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.bs-ek::before { content: '▸'; flex: none; width: 24px; text-align: center; font-size: 20px; line-height: 1.2; color: var(--accent); }
+.bs-ek[aria-expanded="true"]::before { content: '▾'; }
+.bs-etappe h3 { margin: 0; }
+.bs-zst, .bs-zn { font-size: 13px; color: var(--muted); }
+.bs-ra { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 6px; } .bs-ra .bs-fertig { margin: 0; min-height: 44px; }
+.bs-in { padding-top: 4px; }
+.bs-ak { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 6px 0 6px 24px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; position: relative; }
+.bs-ak::before { content: '▸'; position: absolute; left: 4px; top: 8px; font-size: 16px; color: var(--accent); }
+.bs-ak[aria-expanded="true"]::before { content: '▾'; }
+.bs-kurz { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--muted); }
+.bs-ab { padding: 0 0 8px 24px; }

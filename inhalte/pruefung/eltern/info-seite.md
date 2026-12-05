@@ -88,10 +88,10 @@ Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Be
 
 ### 3. Die Besprechungsseite
 
-Pro Etappe ein Block:
+Pro Etappe eine Karte. Sie ist zuerst zugeklappt: Du siehst Flug, Etappe, Fehlerstufe, „offen“ oder „besprochen“, die Zahl der Fehler-Aufgaben und den Knopf „Besprochen“. Tippe auf den Titel (Pfeil links), dann klappt die Etappe auf; mehrere dürfen offen sein. Gibt es nur eine Etappe, ist sie gleich offen. Aufgeklappt:
 
 - **Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.
-- **Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.
+- **Fehler-Aufgaben:** die Aufgaben, die falsch waren, **ohne die falsche Antwort des Kindes**. Jede steht als eigene Zeile und klappt einzeln auf. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.
 - **Neue Aufgabe zum Ausprobieren:** eine Aufgabe der Etappe, die das Kind meist noch nicht kennt. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein (die App zeigt dann das frühere Datum). Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.
 - **Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.
 - **Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.

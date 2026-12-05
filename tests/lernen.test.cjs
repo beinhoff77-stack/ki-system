@@ -10562,7 +10562,9 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   assert.notEqual(auf[0].anfrage_id, auf[1].anfrage_id); assert.deepEqual(auf.map((c) => [c.einheit_id, c.lernziel !== undefined, 'entfernen' in c]), [[1, true, false], [1, true, false]]);
   // Seite: Kopf, Blöcke, Aufgaben ohne Antwort des Kindes
   assert.match(await page.locator('.bs-kopf').innerText(), /^Besprechung vom 3\.12\. · 2 Etappen · 6 Aufgaben aus dem Cockpit, dazu je Etappe eine neue\.$/);
-  const b1 = page.locator('.bs-block').nth(0); assert.equal(await b1.locator('h3').innerText(), 'Stellenwert'); assert.equal(await b1.locator('.bs-band-t').innerText(), 'Natürliche Zahlen'); assert.equal(await b1.locator('.bs-grund').innerText(), 'Fehler auf Stufe 2');
+  const b1 = page.locator('.bs-block').nth(0); assert.equal(await b1.locator('h3').innerText(), 'Stellenwert'); assert.equal(await b1.locator('.bs-band-t').innerText(), 'Natürliche Zahlen'); assert.equal((await b1.locator('.bs-grund').innerText()).replace(/\s+/g, ' '), 'Fehler auf Stufe 2 · offen · 4 Fehler-Aufgaben');
+  assert.equal(await b1.locator('.bs-ek').getAttribute('aria-expanded'), 'false', 'standardmäßig zugeklappt'); assert.equal(await b1.locator('.bs-a').count(), 0); assert.equal(await b1.locator('.bs-fertig').count(), 1, '„Besprochen“ steht im Kopf, ohne Aufklappen');
+  await bsAuf(page);
   assert.equal(await b1.locator('.bs-a').count(), 4); assert.match(await b1.locator('.bs-a .bs-term').first().innerText(), /Welchen Wert hat die 4 in 4.052\?/);
   const text = await page.locator('.bs').innerText(); assert.doesNotMatch(text, /statt|20000|400 /, 'keine Antwort des Kindes');
   assert.equal(await b1.locator('.bs-weg').count(), 0); await b1.getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).first().click();
@@ -10627,7 +10629,7 @@ test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, �
   await page.screenshot({ path: `${CK2_FOTOS}/cockpit-hinzufuegen-390.png` });
   await page.locator('.wc-leiste button').click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
   assert.equal(srv.st.besp.length, 1, 'dieselbe Besprechung'); assert.deepEqual(srv.st.besp[0].etappen.map((y) => y.lernziel).slice(1), ['kuerzen']);
-  assert.match(await page.locator('.bs-block').nth(1).locator('.bs-gesehen').innerText(), /schon einmal gesehen am 18\.11\./);
+  await bsAuf(page); assert.match(await page.locator('.bs-block').nth(1).locator('.bs-gesehen').innerText(), /schon einmal gesehen am 18\.11\./);
   const bm = await bsMasse(page); assert.equal(bm.quer, false); assert.deepEqual(bm.klein, []);
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-390.png`, fullPage: true });
   await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-erledigt .bs-link').waitFor();
@@ -11079,7 +11081,7 @@ test('0.99.8 Einheitliche Ebenen (Wunsch 4.12.): in Überblick, Was wackelt und 
       const m = await ckMasse(page); assert.deepEqual(m.klein, [], `Was wackelt ${b}`); if (b >= 390) assert.equal(m.quer, false, `Was wackelt ${b}`); await page.close(); }
     { const { page } = await bsStart(t, b, h); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
       await pruefe(page, 'Besprechung', b, { karte: '.bs-block', flug: '.bs-block .bs-band', etappe: '.bs-block .bs-etappe', aufgabe: '.bs-block .bs-aufg' });
-      assert.equal(await page.locator('.bs-aufg .bs-weg').count(), 0); await page.locator('.bs-block .bs-link').first().click(); assert.equal(await page.locator('.bs-block .bs-weg').first().evaluate((x) => getComputedStyle(x).backgroundColor), 'rgba(0, 0, 0, 0)', 'Lösung ohne graues Kästchen');
+      assert.equal(await page.locator('.bs-aufg .bs-weg').count(), 0); await page.locator('.bs-aufg .bs-link').first().click(); assert.equal(await page.locator('.bs-block .bs-weg').first().evaluate((x) => getComputedStyle(x).backgroundColor), 'rgba(0, 0, 0, 0)', 'Lösung ohne graues Kästchen');
       const kn = await page.locator('.bs-neu').first().evaluate((x) => getComputedStyle(x).backgroundColor); assert.equal(kn, 'rgba(0, 0, 0, 0)', 'neue Aufgabe ohne farbigen Kasten');
       for (const sel of ['.bs-band-t', '.bs-band-n']) { const kk = await kontrastVon(page.locator(sel).first()); assert.ok(kk.kontrast >= 4.5, `Besprechung ${b} ${sel}: ${kk.kontrast.toFixed(2)}`); }
       const m = await bsMasse(page); assert.deepEqual(m.klein, [], `Besprechung ${b}`); if (b >= 390) assert.equal(m.quer, false, `Besprechung ${b}`); await page.close(); }
@@ -11400,10 +11402,13 @@ test('1411-B: ↻ = Wiederholung Nr. (wdh_stufe + 1, eine Funktion, Legende), �
     await page.close(); }
 });
 // ---------- 0.99.7 D/E (Wunsch 3.12., „So bauen“): Kopf der Etappen-Karte in der Besprechung, Regel mit einem Klick ----------
+const bsAuf = async (page) => { for (const sel of ['.bs-ek[aria-expanded="false"]', '.bs-ak[aria-expanded="false"]']) while (await page.locator(sel).count()) await page.locator(sel).first().click(); await page.waitForFunction(() => !document.querySelector('.bs-ek[aria-expanded="false"], .bs-ak[aria-expanded="false"]')); };
 const bsStart = async (t, b, h, opt = {}) => { const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true });
   if (opt.route) await opt.route(page);
   await page.locator('.wc-leiste button').waitFor(); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl');
-  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); return { page, srv }; };
+  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
+  if (!opt.zu) await bsAuf(page); // 0.99.9: die Etappen sind standardmäßig zugeklappt; die älteren Tests arbeiten mit aufgeklappten Etappen (opt.zu = true: Standardzustand)
+  return { page, srv }; };
 test('0.99.7 D: Kopf der Etappen-Karte – Thema als Band (n von m), „Etappe“ + Titel als größte Zeile, kann-Satz gedämpft, Grund als Marke, zwei Knöpfe Erklärung/Regel; Aufgabentext kleiner; 390/820 ohne Querrollen, ≥ 44 px, Kontrast', async (t) => {
   require('node:fs').mkdirSync('/home/claude/arbeit/0997-fotos', { recursive: true });
   for (const [b, h] of [[390, 844], [820, 1180]]) {
@@ -12286,4 +12291,23 @@ test('0.99.9 Was wackelt (c): Zeile „Offene Besprechung: n Etappen, k besproch
   await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-offene-b').waitFor();
   const z = page.locator('.wc-offene-b'); assert.match((await z.innerText()).replace(/\s+/g, ' '), /^Offene Besprechung: 2 Etappen, 0 besprochen · angelegt am \S+ Zur Besprechung$/); assert.ok((await z.locator('a').boundingBox()).height >= 44);
   await z.getByRole('link', { name: 'Zur Besprechung' }).click(); await page.locator('.bs-block').first().waitFor(); assert.equal(await page.evaluate(() => location.hash), '#/kind/1-wackelt-besprechung');
+});
+test('0.99.9 Besprechungsseite (d): Etappen zugeklappt, einzeln aufklappbar (Pfeil, aria-expanded), Aufgaben einzeln aufklappbar; „Besprochen“ im Kopf ohne Aufklappen; Zustand bleibt nach „Besprochen“/„Wieder öffnen“; genau eine Etappe = offen', async (t) => {
+  const { page, srv } = await bsStart(t, 390, 844, { zu: true }); const b = (i) => page.locator('.bs-block').nth(i);
+  for (const i of [0, 1]) { assert.equal(await b(i).locator('.bs-ek').getAttribute('aria-expanded'), 'false'); assert.equal(await b(i).locator('.bs-in').count(), 0, 'Inhalt zu'); assert.equal(await b(i).locator('.bs-a').count(), 0); assert.ok((await b(i).locator('.bs-ek').boundingBox()).height >= 44); assert.ok((await b(i).locator('.bs-fertig').boundingBox()).height >= 44); }
+  assert.match((await b(0).locator('.bs-grund').innerText()).replace(/\s+/g, ' '), /Fehler auf Stufe 2 · offen · 4 Fehler-Aufgaben/); assert.equal(await b(0).locator('.bs-ek').evaluate((e) => getComputedStyle(e, '::before').content), '"▸"');
+  // Etappe 2 aufklappen: Erklärung/Regel oben, Aufgaben als einzelne zugeklappte Zeilen
+  await b(1).locator('.bs-ek').click(); assert.equal(await b(1).locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'false', 'mehrere dürfen offen sein, aber nur die gewählte öffnet');
+  await b(0).locator('.bs-ek').click(); const zeilen = b(0).locator('.bs-aufg > li'); assert.equal(await zeilen.count(), 4); for (let j = 0; j < 4; j++) { assert.equal(await zeilen.nth(j).locator('.bs-ak').getAttribute('aria-expanded'), 'false'); assert.ok((await zeilen.nth(j).locator('.bs-ak').boundingBox()).height >= 44); assert.match(await zeilen.nth(j).locator('.bs-kurz').innerText(), /\S/); assert.equal(await zeilen.nth(j).locator('.bs-term').count(), 0); }
+  assert.equal(await b(0).locator('.bs-neu .bs-ak').getAttribute('aria-expanded'), 'false'); assert.match(await b(0).locator('.bs-a').nth(0).locator('.bs-ak').innerText(), /Aufgabe 1/);
+  await zeilen.nth(0).locator('.bs-ak').click(); assert.equal(await zeilen.nth(0).locator('.bs-term').count(), 1); assert.equal(await zeilen.nth(1).locator('.bs-term').count(), 0, 'jede Aufgabe einzeln'); await zeilen.nth(0).getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).click(); assert.equal(await zeilen.nth(0).locator('.bs-weg').count(), 1);
+  await b(0).locator('.bs-neu .bs-ak').click(); assert.match(await b(0).locator('.bs-neu').innerText(), /Neue Aufgabe zu Stellenwert/);
+  // „Besprochen“ ohne Aufklappen (Etappe 2 zuklappen): Zustand der Etappe 1 und ihrer Aufgaben bleibt
+  await b(1).locator('.bs-ek').click(); await b(1).locator('.bs-fertig').click(); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
+  assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-a').nth(0).locator('.bs-ak').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-weg').count(), 1, 'Lösung blieb offen');
+  await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true', 'nach „Wieder öffnen“ unverändert'); assert.equal(await b(1).locator('.bs-ek').getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querrollen'); assert.equal(await page.locator('.bs-leiste').count(), 1);
+  // genau eine Etappe: gleich offen
+  const { page: p1 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await p1.locator('.wc-leiste button').waitFor(); await ckWaehle(p1, 'Stellenwert'); await p1.locator('.wc-leiste button').click(); await p1.locator('.bs-block').first().waitFor();
+  assert.equal(await p1.locator('.bs-block').count(), 1); assert.equal(await p1.locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await p1.locator('.bs-aufg > li').count(), 4);
 });

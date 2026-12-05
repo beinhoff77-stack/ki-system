@@ -10,6 +10,7 @@
 do $wr1$
 declare
   fehler text[] := '{}'; r record; v_kurz text := ''; v_vor jsonb; v_nach jsonb; n int := 0; n_s int; v_fa_vor jsonb := '{}'::jsonb; v_t text; v_kinder bigint[];
+  v_rg_vor jsonb := '{}'::jsonb; v_rg int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.karte_wdh_ereignis()')) is distinct from '80e2d20d3df01cae6795a2be342f19ad' then
@@ -58,6 +59,10 @@ begin
     raise exception 'WDH-R1 ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
   foreach n in array coalesce(v_kinder, '{}') loop
     v_fa_vor := v_fa_vor || jsonb_build_object(n::text, (select count(*) from schule.karte_stand k where k.lernender_id = n and schule.karte_faellig(k)));
+    v_rg := null;   -- Rundengröße nach der Regel (wie wdh_runde_holen: wdh_runde_groesse aus der Zahl der fälligen), nur wenn die Funktion da ist
+    if to_regprocedure('schule.wdh_runde_groesse(bigint, integer)') is not null then
+      execute 'select schule.wdh_runde_groesse($1, $2)' into v_rg using n, (v_fa_vor->>(n::text))::int; end if;
+    v_rg_vor := v_rg_vor || jsonb_build_object(n::text, v_rg);
   end loop;
   v_vor := (select jsonb_object_agg(k.lernender_id || '/' || k.einheit_id || '/' || k.lernziel, to_jsonb(k) - array['wdh_stufe', 'wdh_lerntage', 'faellig_am', 'wdh_erlass', 'wdh_sprung']) from schule.karte_stand k);
   -- nur Probe: Zahlen beider Varianten je Kind (vor dem Ändern)
@@ -137,14 +142,19 @@ begin
      or (select count(*) from schule.wdh_rueckwirkung_sicherung z where z.lauf = 'wdh_r1' and z.am = now()) <> n then
     raise exception 'WDH-R1 ABBRUCH – nichts geändert: Grenzen oder Sicherung nicht wie erwartet'; end if;
   v_kurz := format('%s Etappen, %s Sterne%s; je Kind: %s', n, n_s, case when n = 0 then ' (schon gelaufen oder nichts zu tun)' else '' end,
-    coalesce((select string_agg(format('K%s A%s/%s B%s/%s St%s %s fäl%s>%s', z.lernender_id, count(*) filter (where z.teil = 'A'),
-                                       coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'A'), 0),
-                                       count(*) filter (where z.teil = 'B'), coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'B'), 0),
-                                       sum(z.sterne_menge),
-                                       (select string_agg(q.v || '>' || q.b || ':' || q.c, ',' order by q.v, q.b) from (select (y.vorher->>'wdh_stufe') v, (y.nachher->>'wdh_stufe') b, count(*) c
-                                          from schule.wdh_rueckwirkung_sicherung y where y.lauf = 'wdh_r1' and y.am = now() and y.lernender_id = z.lernender_id group by 1, 2) q),
-                                       v_fa_vor->>(z.lernender_id::text),
-                                       (select count(*) from schule.karte_stand k where k.lernender_id = z.lernender_id and schule.karte_faellig(k))), '; ' order by z.lernender_id)
-                from schule.wdh_rueckwirkung_sicherung z where z.lauf = 'wdh_r1' and z.am = now() group by z.lernender_id), '–')) || v_kurz;
+    coalesce((select string_agg(q.t, '; ' order by q.l) from (
+      select z.lernender_id l, format('K%s A%s/%s B%s/%s St%s %s fäl%s>%s rd%s>%s', z.lernender_id, count(*) filter (where z.teil = 'A'),
+               coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'A'), 0),
+               count(*) filter (where z.teil = 'B'), coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'B'), 0),
+               sum(z.sterne_menge),
+               (select string_agg(q2.v || '>' || q2.b || ':' || q2.c, ',' order by q2.v, q2.b) from (select (y.vorher->>'wdh_stufe') v, (y.nachher->>'wdh_stufe') b, count(*) c
+                  from schule.wdh_rueckwirkung_sicherung y where y.lauf = 'wdh_r1' and y.am = now() and y.lernender_id = z.lernender_id group by 1, 2) q2),
+               v_fa_vor->>(z.lernender_id::text),
+               (select count(*) from schule.karte_stand k where k.lernender_id = z.lernender_id and schule.karte_faellig(k)),
+               coalesce(v_rg_vor->>(z.lernender_id::text), '-'),
+               coalesce(case when to_regprocedure('schule.wdh_runde_groesse(bigint, integer)') is not null then
+                 (xpath('/row/g/text()', query_to_xml(format('select schule.wdh_runde_groesse(%s, %s) g', z.lernender_id,
+                   (select count(*) from schule.karte_stand k where k.lernender_id = z.lernender_id and schule.karte_faellig(k))), false, true, '')))[1]::text end, '-')) t
+        from schule.wdh_rueckwirkung_sicherung z where z.lauf = 'wdh_r1' and z.am = now() group by z.lernender_id) q), '–')) || v_kurz;
   raise exception '%', left(format('WDH-R1 PROBELAUF bestanden – %s – Varianten (Etappen/erlassen): %s – ALLES zurückgerollt', v_kurz, v_t), 1200);
 end $wr1$;

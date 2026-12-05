@@ -12224,6 +12224,59 @@ test('0.99.9 Einstellungen (1442-6, SYNTHETISCH): Sitzung endet während des ers
     for (let i = 0; i < 6; i++) { await page.waitForFunction((n) => true, n0); await page.waitForTimeout(250); if (gehalten.length > n0 + i) { await page.evaluate((i2) => { store.token = 'synthetic-zugang-' + i2; lernSitzungPruefen(); }, i); gehalten[n0 + i](); } }
     await page.locator('.lr-konto-fehler').waitFor(); assert.ok(gehalten.length - n0 <= 5, `begrenzt (${gehalten.length - n0})`); assert.match(await page.locator('.lr-konto-fehler').innerText(), /mehrfach gewechselt/); }
 });
+// ---------- 0.99.9 Einstellungen: Vorprüfung 1444 ----------
+test('0.99.9 Einstellungen (1444-1, SYNTHETISCH mit festgelegter Reihenfolge): erste Lesung unter A zurückgehalten, A→B und B→A kommen an, wenn A schon wieder lesbar ist (und clear()) – jede neue Sitzung macht einen EIGENEN Abruf, angezeigt wird die letzte Antwort; doppelte Meldung verwirft den neuen Entwurf nicht', async (t) => {
+  for (const wie of ['A-B-A', 'clear']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844); const gehalten = [];
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_lesen') await new Promise((f) => gehalten.push(f)); await route.fallback(); });
+    await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen'); await page.evaluate(() => { location.hash = '#/lerneinst'; }); await page.waitForTimeout(300); assert.equal(gehalten.length, 1, 'erste Lesung läuft (zurückgehalten)');
+    // A bleibt im Speicher lesbar; beide Meldungen kommen erst jetzt
+    await page.evaluate((w) => { if (w === 'clear') dispatchEvent(new StorageEvent('storage', { key: null })); else { dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'synthetic-test-session', newValue: 'synthetic-zugang-b' })); dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'synthetic-zugang-b', newValue: 'synthetic-test-session' })); } }, wie);
+    await page.waitForTimeout(400); assert.equal(gehalten.length, wie === 'clear' ? 2 : 3, `${wie}: jede neue Sitzung ruft selbst ab (${gehalten.length})`);
+    srv.st.wert.cockpit_fehler = 2; gehalten[0](); await page.waitForTimeout(300); assert.equal(await page.locator('.ei .ei-gruppe').count(), 0, `${wie}: die alte Antwort wird nicht angezeigt`);
+    for (let i = 1; i < gehalten.length - 1; i++) { srv.st.wert.cockpit_fehler = 3; gehalten[i](); await page.waitForTimeout(150); }
+    srv.st.wert.cockpit_fehler = 4; gehalten[gehalten.length - 1](); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '4', `${wie}: angezeigt wird die Antwort der letzten Sitzung`);
+    if (wie === 'A-B-A') { // doppelt zugestellte Meldung desselben Übergangs: ein inzwischen neu begonnener Entwurf bleibt
+      await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await eiMarke(page); const n0 = gehalten.length;
+      await page.evaluate(() => dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'synthetic-zugang-b', newValue: 'synthetic-test-session' }))); await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => lernEiS === window.__alteSitzung && lernEiS.ende === false), true, 'Wiederholung beendet die neue Sitzung nicht'); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '5', 'Entwurf bleibt'); assert.equal(gehalten.length, n0, 'kein weiteres Lesen');
+      await page.evaluate(() => dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'synthetic-test-session', newValue: 'synthetic-zugang-b' }))); await page.waitForTimeout(300); assert.ok(gehalten.length > n0, 'eine ANDERE Meldung beendet unbedingt'); } }
+});
+test('0.99.9 Einstellungen (1444-2): Sitzungsende während eines laufenden Schreibens – die neue Ansicht zeigt die Regel als „wird geprüft“ (gesperrt), liest nach dem späten Server-Abschluss neu (angezeigt 3, nicht 2); scheitert der alte Versand: angezeigt 2 und bedienbar; andere Regeln bleiben bedienbar und behalten Eingaben', async (t) => {
+  for (const wie of ['commit', 'scheitert']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844, wie === 'commit' ? { verzoegere: 1500 } : { verzoegere: 1500, besetzt: 3 }); const p2 = await eiZweiteSeite(page);
+    await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.waitForTimeout(300); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '3');
+    await eiMarke(page); await p2.evaluate(() => localStorage.setItem('ks_token', 'synthetic-zugang-b')); await eiSitzungNeu(page); await page.locator('.ei .ei-gruppe').first().waitFor();
+    assert.equal(await eiWert(page, EI_FEHLER_T).isDisabled(), true, `${wie}: gesperrt, solange der alte Versand offen ist`); assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '2', `${wie}: bis dahin der Serverstand von vorhin`);
+    assert.equal(await eiWert(page, EI_LT_T).isDisabled(), false, 'andere Regel bedienbar'); await page.getByRole('button', { name: `${EI_LT_T}: mehr` }).click(); assert.equal(await eiWert(page, EI_LT_T).inputValue(), '21');
+    await page.waitForFunction((t2) => { const e = [...document.querySelectorAll('input[data-ei$=":eingabe"]')].find((x) => x.getAttribute('aria-label') === t2); return e && !e.disabled; }, EI_FEHLER_T, { timeout: 8000 });
+    assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), wie === 'commit' ? '3' : '2', `${wie}: nach dem Abschluss der Serverstand`); assert.equal(await eiWert(page, EI_LT_T).inputValue(), '21', 'Eingabe in der anderen Regel bleibt');
+    assert.equal(srv.st.wert.cockpit_fehler, wie === 'commit' ? 3 : 2); assert.equal(eiCalls(srv).length, 1, `${wie}: kein zweiter Versand`); assert.equal(await page.locator('.ei-ok').count(), 0, 'keine alte Erfolgsmeldung'); await p2.close(); }
+});
+test('0.99.9 Einstellungen (1444-3): zwei Einstiege (App ks_token / Schule lern_token) mit je eigenem Zugang und offenem Entwurf – Zugangswechsel im einen verwirft im anderen nichts (der eigene Schlüssel beendet)', async (t) => {
+  const { page } = await eiOeffnen(t, 390, 844); const ctx = page.context(); const p2 = await ctx.newPage(); const srv2 = eiServer();
+  await p2.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); const e = b.aktion === 'schule_ich' ? { ok: true, rolle: 'eltern', name: 'Eltern', lernender_id: null, app: false } : (srv2(b.aktion, null, b.daten || {}) ?? { ok: true }); await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: e }) }); });
+  await p2.goto(origin + '/icon.svg'); await p2.evaluate(() => localStorage.setItem('lern_token', 'schule-a')); await p2.goto(origin + '/lernen/#/lerneinst'); await p2.locator('.ei .ei-gruppe').first().waitFor();
+  for (const p of [page, p2]) { await p.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await p.evaluate(() => { window.__s = lernEiS; }); }
+  const heil = async (p, was) => { assert.equal(await p.evaluate(() => lernEiS === window.__s && !lernEiS.ende), true, was + ': Sitzung unberührt'); assert.equal(await eiWert(p, EI_FEHLER_T).inputValue(), '3', was + ': Entwurf da'); };
+  const p3 = await ctx.newPage(); await p3.goto(origin + '/icon.svg');
+  await p3.evaluate(() => { localStorage.setItem('lern_token', 'schule-b'); localStorage.setItem('lern_token', 'schule-a'); }); // Zugang der Schule wechselt (A → B → A)
+  await p2.waitForFunction(() => window.__s.ende === true); await page.waitForTimeout(500); await heil(page, 'App nach Zugangswechsel der Schule'); // Gegenprobe: die Schule selbst endet
+  await p2.locator('.ei .ei-gruppe').first().waitFor(); await p2.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await p2.evaluate(() => { window.__s = lernEiS; });
+  await p3.evaluate(() => { localStorage.setItem('ks_token', 'app-b'); localStorage.setItem('ks_token', 'synthetic-test-session'); }); // Zugang der App wechselt (A → B → A)
+  await page.waitForFunction(() => window.__s.ende === true); await p2.waitForTimeout(500); await heil(p2, 'Schule nach Zugangswechsel der App');
+});
+test('0.99.9 Einstellungen (1444-4): 401 mitten im Schreiben – keine Erfolgsanzeige, Anmeldung, kein Fehler im Skript; Neuladen mitten im Auftrag – die neue Seite liest frisch und sendet nichts', async (t) => {
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { verzoegere: 600 });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_setzen') { await new Promise((f) => setTimeout(f, 400)); await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Nicht angemeldet' }) }); return; } await route.fallback(); });
+    await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.waitForFunction(() => location.hash === '#/login'); await page.waitForTimeout(500);
+    assert.equal(await page.locator('.ei-ok').count(), 0); assert.equal(await page.evaluate(() => lernEiS === null && !lernEiEntwurf), true, 'Sitzung weg, Entwurf weg'); assert.equal(eiCalls(srv).length, 0); }
+  { const { page, srv } = await eiOeffnen(t, 390, 844, { verzoegere: 1200 });
+    await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click(); await page.waitForTimeout(300);
+    await page.reload(); await page.locator('.ei .ei-gruppe').first().waitFor(); await page.waitForTimeout(2200);
+    assert.ok(eiCalls(srv).length <= 1, 'die neue Seite sendet nichts'); assert.equal(await page.locator('.ei-ok').count(), 0); assert.equal(await page.evaluate(() => [...lernEiS.U.values()].filter((u) => u.st !== 'sauber').length), 0, 'nichts Altes in der neuen Seite'); }
+});
+
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
 test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
   einstSchalterAn = false; besprSchalterAn = false; // Auslieferungsstand: BEIDE Schalter aus, lernen.js wird unverändert ausgeliefert

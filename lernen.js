@@ -8050,7 +8050,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
   const wurzel = el('div', { class: 'wc' + (schritt2 ? '' : ' wc-ohne-wahl'), 'aria-busy': 'false' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
-  const leiste = schritt2 ? el('div', { class: 'wc-leiste' }) : null;
+  const leiste = schritt2 ? el('div', { class: 'wc-leiste', 'aria-live': 'polite' }) : null; // aria-live: der Fortschritt „Nehme auf … 3 von 22“ wird vorgelesen
   const da = () => document.body.contains(wurzel);
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
     lernErsetze(toast, el('span', {}, text), ...knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t)));
@@ -8134,16 +8134,16 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   // Je Etappe eine anfrage_id; schlägt eine fehl, bleiben die übrigen gewählt und „Noch einmal versuchen“ schickt für sie DIESELBE ID (nichts doppelt).
   const aufnehmen = async () => {
     if (S.nimmt) return; const keys = [...S.sel]; if (!keys.length) return;
-    S.nimmt = true; zeichne(); let ok = 0;
+    S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0; // 0.99.9: sofort sichtbar: Knopf gesperrt, Drehkreis, „Nehme auf … k von n“; die Zeilenknöpfe sind währenddessen gesperrt
     try {
       for (const k of keys) {
         const [ei, ...lz] = k.split('.'); if (!S.anf.has(k)) S.anf.set(k, lernAnfrageId());
         await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.anf.get(k), einheit_id: Number(ei), lernziel: lz.join('.') });
-        S.anf.delete(k); S.sel.delete(k); ok++;
+        S.anf.delete(k); S.sel.delete(k); ok++; S.fort.i = ok; if (da()) zeichne();
       }
-      S.nimmt = false; lernVergessen(kindId); if (da()) route('kind', `${kindId}-wackelt-besprechung`);
+      S.nimmt = false; S.fort = null; lernVergessen(kindId); if (da()) route('kind', `${kindId}-wackelt-besprechung`);
     } catch (err) {
-      S.nimmt = false; if (!da()) return;
+      S.nimmt = false; S.fort = null; if (!da()) return;
       if (ok) { lernVergessen(kindId); await laden(); } else zeichne();
       if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächste Etappe aufgenommen wurde, ist unklar.`, [['Noch einmal versuchen', aufnehmen], ['Erneut laden', () => laden()]]); // 1378: wie bei Beobachten/Besprochen
       else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
@@ -8217,10 +8217,10 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const ck = el('span', { class: 'wc-ck wc-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸');
     const gew = S.sel.has(k);
     const knoepfe = [
-      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
-      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, 'Besprechen') : null,
-      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten') : null,
-      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
+      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, disabled: S.nimmt, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
+      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt, 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, 'Besprechen') : null,
+      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten') : null,
+      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
     return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : ''), 'data-e': k },
       el('div', { class: 'wc-kopf' },
         el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
@@ -8318,7 +8318,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       lernErsetze(leiste, el('div', {},
         bo ? el('a', { class: 'wc-fort' + (n ? ' zweit' : ''), href: `#/kind/${kindId}-wackelt-besprechung` }, `Besprechung fortsetzen (${Number(bo.besprochen) || 0} von ${nb})`) : null,
         bo && !n ? null : el('button', { type: 'button', disabled: !n || S.nimmt, 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
-          S.nimmt ? 'Speichere …' : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
+          S.nimmt ? [el('span', { class: 'wc-dreh', 'aria-hidden': 'true' }), `Nehme auf … ${Math.min((S.fort?.i || 0) + 1, S.fort?.n || 1)} von ${S.fort?.n || 1}`] : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
     kopfHoehe();
     if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }

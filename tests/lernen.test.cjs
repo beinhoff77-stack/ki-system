@@ -12311,3 +12311,16 @@ test('0.99.9 Besprechungsseite (d): Etappen zugeklappt, einzeln aufklappbar (Pfe
   const { page: p1 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await p1.locator('.wc-leiste button').waitFor(); await ckWaehle(p1, 'Stellenwert'); await p1.locator('.wc-leiste button').click(); await p1.locator('.bs-block').first().waitFor();
   assert.equal(await p1.locator('.bs-block').count(), 1); assert.equal(await p1.locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await p1.locator('.bs-aufg > li').count(), 4);
 });
+test('0.99.9 Was wackelt (e): sofortige Rückmeldung – „Besprechung starten“ gesperrt mit Drehkreis und „Nehme auf … k von n“, Zeilenknöpfe gesperrt, aria-live; „Beobachten“ zeigt sofort „Speichere …“ mit Drehkreis', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_besprechung_etappe' ? 700 : a === 'schule_cockpit_beobachten' ? 900 : 0) }); await page.locator('.wc-leiste button').waitFor();
+  assert.equal(await page.locator('.wc-leiste').getAttribute('aria-live'), 'polite');
+  await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); const start = page.locator('.wc-leiste button'); assert.match(await start.innerText(), /Besprechung starten · 2 gewählt/);
+  await start.click(); // sofort, noch vor der ersten Antwort (700 ms)
+  assert.equal(await start.getAttribute('aria-busy'), 'true'); assert.equal(await start.isDisabled(), true); assert.match(await start.innerText(), /Nehme auf … 1 von 2/); assert.ok(await start.locator('.wc-dreh').count() === 1, 'Drehkreis');
+  assert.equal(await page.getByRole('button', { name: 'Besprechen: Stellenwert' }).isDisabled(), true, 'Zeilenknöpfe gesperrt'); assert.equal(await page.locator('.wc-ra button:not([disabled])').count(), 0);
+  await page.waitForFunction(() => /Nehme auf … 2 von 2/.test(document.querySelector('.wc-leiste')?.innerText || ''), null, { timeout: 4000 });
+  await page.locator('.bs-block').first().waitFor(); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').length, 2, 'je Etappe ein Aufruf, nacheinander');
+  // Beobachten: Zustand unmittelbar nach dem Klick (vor der Antwort), auf frischer Seite
+  const { page: p2 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_beobachten' ? 900 : 0) }); await p2.locator('.wc-leiste button').waitFor();
+  const bk = p2.getByRole('button', { name: 'Beobachten: Zahlenstrahl' }); await bk.click(); assert.equal(await bk.getAttribute('aria-busy'), 'true'); assert.equal(await bk.isDisabled(), true); assert.match(await bk.innerText(), /Speichere/); assert.ok(await bk.evaluate((b) => parseFloat(getComputedStyle(b, '::before').width) > 0), 'Drehkreis'); await p2.waitForFunction(() => document.querySelector('.wc-toast:not([hidden])'));
+});

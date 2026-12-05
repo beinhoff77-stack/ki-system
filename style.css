@@ -6956,3 +6956,10 @@ button.ei-gefahr { background: var(--err); border-color: var(--err); color: #fff
 .bs-ak[aria-expanded="true"]::before { content: '▾'; }
 .bs-kurz { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--muted); }
 .bs-ab { padding: 0 0 8px 24px; }
+/* 0.99.9: sofortige Rückmeldung bei Speichern (Besprechung starten/hinzufügen, Besprochen, Beobachten): gesperrt, abgedunkelt, kleiner Drehkreis */
+@keyframes wc-dreh { to { transform: rotate(360deg); } }
+.wc-dreh, button[aria-busy="true"]::before { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: wc-dreh .8s linear infinite; vertical-align: -2px; flex: none; }
+button[aria-busy="true"]::before { content: ''; }
+.wc-leiste button[aria-busy="true"], .wc-ra button[aria-busy="true"], .bs-fertig[aria-busy="true"] { filter: brightness(.82); cursor: progress; opacity: 1; display: inline-flex; align-items: center; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .wc-dreh, button[aria-busy="true"]::before { animation: none; border-right-color: currentColor; } }
+.wc-leiste button[aria-busy="true"]:disabled { background: var(--accent); border-color: var(--accent); color: #fff; }

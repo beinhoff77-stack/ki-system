@@ -1929,7 +1929,9 @@ function lernWmLeiste(wt, offen, umschalten, hang = null) { // hang = { offen, u
     el('i', { 'aria-hidden': 'true' }, '▸'));
   let koerper = null;
   if (offen) {
-    const heute = T[7], rm = heute.rmax ?? [...T].reverse().find((t) => t.rmax !== null)?.rmax ?? null; const mx = Math.max(1, rm ?? 0, ...T.map(faellig)); const H = 64; const px = (n) => `${(n / mx) * H}px`;
+    const heute = T[7], rm = heute.rmax ?? [...T].reverse().find((t) => t.rmax !== null)?.rmax ?? null; const mx0 = Math.max(1, rm ?? 0, ...T.map(faellig)); const H = 64;
+    // Skala links (nur Darstellung): runde Schritte (1/2/5 × 10^k), höchstens 3 Abschnitte = 4 Beschriftungen ab 0; die Skala reicht mindestens bis zum höchsten Balken
+    const schritt = [1, 2, 5].flatMap((m) => [1, 10, 100, 1000, 10000].map((e) => m * e)).sort((x, y) => x - y).find((x) => Math.ceil(mx0 / x) <= 3) || mx0, mx = schritt * Math.ceil(mx0 / schritt); const px = (n) => `${(n / mx) * H}px`;
     const bar = (t, i) => { const vor = i < 7, hh = i === 7, f = faellig(t), zuk = !vor && !hh; const ue = z(t.ue), ne = z(t.neu);
       const gm = zuk ? f : Math.min(z(t.gem), f); const doneUe = Math.min(gm, ue), doneNe = Math.max(0, gm - ue);
       const seg = (kl, n) => (n > 0 ? el('i', { class: kl, style: `height:${px(n)}` }) : null); const [wt1, tag] = lernWmTagKurz(t.datum); const ohne = vor && t.ohne && t.lern; // „ohne Runde“ gilt nur für vergangene Lerntage (heute und voraus gibt es keine gespeicherte Runde)
@@ -1938,7 +1940,8 @@ function lernWmLeiste(wt, offen, umschalten, hang = null) { // hang = { offen, u
         el('span', { class: 'kwl-s', 'aria-hidden': 'true' }, t.lern ? [seg('ne ok', doneNe), seg('ne nok', ne - doneNe), seg('ue ok', doneUe), seg('ue nok', ue - doneUe)] : el('i', { class: 'nul' })),
         el('span', { class: 'kwl-d', 'aria-hidden': 'true' }, el('span', {}, wt1), el('span', {}, tag)), el('span', { class: 'sr-only' }, text)); };
     koerper = el('div', { class: 'kwl-auf' },
-      el('div', { class: 'kwl-chart', style: `--h:${H}px` }, el('ol', { class: 'kwl-bars', 'aria-label': 'Wiederholungen je Tag, 7 Tage zurück, heute und 7 Tage voraus' }, ...T.map(bar)),
+      el('div', { class: 'kwl-chart', style: `--h:${H}px` }, el('div', { class: 'kwl-ax', 'aria-hidden': 'true' }, ...Array.from({ length: mx / schritt + 1 }, (_, i) => i * schritt).map((v) => { const nah = rm !== null && v > 0 && Math.abs(((v - rm) / mx) * H) < 7; // die Runden-Linie behält ihren Platz: Zahl und Hilfslinie an dieser Stelle weglassen
+          return nah ? null : el('span', { class: 'kwl-at' + (v === 0 ? ' null' : ''), 'data-v': String(v), style: `bottom:calc(${px(v)} + 24px)` }, el('em', {}, String(v))); })), el('ol', { class: 'kwl-bars', 'aria-label': 'Wiederholungen je Tag, 7 Tage zurück, heute und 7 Tage voraus' }, ...T.map(bar)),
         rm === null ? null : el('span', { class: 'kwl-lin', 'aria-hidden': 'true', style: `bottom:calc(${px(rm)} + 24px)` }, el('em', {}, `Runde ${rm}`))),
       el('p', { class: 'kwl-leg' }, el('span', { class: 'k ne' }), 'neu fällig ', el('span', { class: 'k ue' }), 'vom Vortag liegen geblieben ', el('span', { class: 'k nok' }), 'hell = nicht gemacht · gestrichelt = voraussichtlich · grauer Strich = kein Lerntag'),
       el('p', { class: 'kwl-sum' }, 'Anstehende Wiederholungen: ' + LERN_WM_BST.map((b) => `${b} ${lernWmZahl(wt.verteilung?.[b]) ?? '–'}`).join(' · ')));

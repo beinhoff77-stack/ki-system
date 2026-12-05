@@ -13318,11 +13318,28 @@ test('UEB2 Leiste: „Etappen hängen: n“ aufklappbar mit Etappennamen und Gru
   for (const w of [(d) => { const x = ueb1Tage('waechst', false); x.schleifen_anzahl = 2; d.wdh_tage = x; }, (d) => { const x = ueb1Tage('waechst', false); x.schleifen_anzahl = 0; x.schleifen = []; d.wdh_tage = x; }]) {
     const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: w }); assert.equal(await page.locator('.kwl-hang').count(), 0, 'ohne Liste oder bei 0: keine Aufklapp-Zeile'); await page.close(); }
 });
-test('UEB2 alter Server (ohne neue Felder): Überblick wie 0.99.11 (DOM gleich, gleiche Abrufe), kein Aufruf zusätzlich', async (t) => {
+test('UEB2 alter Server (ohne neue Felder): Überblick wie 0.99.11 (DOM bei zugeklappter Leiste gleich, gleiche Abrufe), kein Aufruf zusätzlich', async (t) => {
   const { execFileSync } = require('node:child_process'); const alt = execFileSync('git', ['show', '137968db:lernen.js'], { cwd: root, encoding: 'utf8', maxBuffer: 64e6 });
-  const lauf = async (js, b, h) => { const opt = { ...UEB1_OPT, rkFeld: ueb1Matrix(true), rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst', false); } }; lernenJsErsatz = js; try { const { page, calls } = await ksOeffnen(t, b, h, opt); const fertig = await ueb1Auf(page); await fertig.locator('.kz.eb-flug').first().click(); await page.waitForTimeout(100); await page.locator('.kwl-kopf').click(); await page.waitForTimeout(80);
+  const lauf = async (js, b, h) => { const opt = { ...UEB1_OPT, rkFeld: ueb1Matrix(true), rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst', false); } }; lernenJsErsatz = js; try { const { page, calls } = await ksOeffnen(t, b, h, opt); const fertig = await ueb1Auf(page); await fertig.locator('.kz.eb-flug').first().click(); await page.waitForTimeout(100);
     const dom = await page.locator('.ks').evaluate((x) => x.outerHTML); const nur = calls.map((c) => c.aktion).filter(Boolean); await page.close(); return { dom, nur }; } finally { lernenJsErsatz = null; } };
   for (const [b, h] of [[1280, 900], [390, 844]]) { const neu = await lauf(null, b, h), vor = await lauf(alt, b, h); assert.equal(neu.dom, vor.dom, `${b}: DOM wie 0.99.11`); assert.deepEqual(neu.nur, vor.nur); assert.doesNotMatch(neu.dom, /wm-st|wm-fuss|wm-dt|wm-ar|kwl-hang/); }
+});
+test('UEB2 Leiste: Skala links – Start 0, runde Werte (höchstens 4), Maximum ≥ höchster Balken, Hilfslinien, „Runde“-Linie an der richtigen Höhe; aria-hidden; ohne Querrollen; 390 und 1280; Runde-Kollision lässt die Zahl weg', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst'); } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    const r = await page.evaluate(() => { const ax = document.querySelector('.kwl-ax'), ts = [...ax.querySelectorAll('.kwl-at')]; const bars = [...document.querySelectorAll('.kwl-s')]; const lin = document.querySelector('.kwl-lin'); const chart = document.querySelector('.kwl-chart').getBoundingClientRect();
+      const y0 = ts.find((x) => x.dataset.v === '0').getBoundingClientRect().top; const hoechst = Math.max(...bars.map((x) => [...x.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0)));
+      return { hidden: ax.getAttribute('aria-hidden'), v: ts.map((x) => Number(x.dataset.v)), tops: ts.map((x) => y0 - x.getBoundingClientRect().top), hoechst, linY: lin ? y0 - lin.getBoundingClientRect().top : null, linText: lin?.textContent, axW: ts[0].querySelector('em').getBoundingClientRect().width, barsL: document.querySelector('.kwl-bars').getBoundingClientRect().left - chart.left, quer: document.documentElement.scrollWidth > innerWidth }; });
+    assert.equal(r.hidden, 'true'); assert.equal(r.v[0], 0); assert.ok(r.v.length >= 2 && r.v.length <= 4, `Beschriftungen: ${r.v}`); assert.ok(r.v.every((x, i) => i === 0 || x > r.v[i - 1]));
+    const schritt = r.v.find((x) => x > 0); assert.ok([1, 2, 5].includes(Number(String(schritt).replace(/0+$/, ''))), 'runder Schritt');
+    const pxJe = r.tops[r.tops.length - 1] / r.v[r.v.length - 1]; assert.ok(r.tops[r.tops.length - 1] + 0.5 >= r.hoechst, 'Maximum der Skala ≥ höchster Balken');
+    assert.match(r.linText, /Runde 12/); assert.ok(Math.abs(r.linY - 12 * pxJe) < 1.5, `Runde-Linie auf Höhe 12 der Skala (${r.linY} vs ${12 * pxJe})`);
+    assert.ok(r.barsL <= 24.5, 'Achse kostet höchstens 24 px'); assert.equal(r.quer, false, `${b}: kein Querrollen`); await page.close();
+  }
+  { const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst'); } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    assert.equal(await page.locator('.kwl-bars li').count(), 15, 'Balken unverändert'); assert.match(await page.locator('.kwl-bars li .sr-only').first().textContent(), /\S/, 'Balken behalten ihren Text'); await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: (d) => { const w = ueb1Tage('waechst'); w.tage = w.tage.map((x) => ({ ...x, neu_faellig: 5, uebertrag: 0, in_runde: 5, liegen_geblieben: 0, runde_max: 10 })); d.wdh_tage = w; } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    const v = await page.locator('.kwl-at').evaluateAll((l) => l.map((x) => x.dataset.v)); assert.ok(!v.includes('10') && v.includes('0'), `Kollision mit Runde 10: Zahl weggelassen (${v})`); await page.close(); }
 });
 test('UEB2 Info-Seite: Absatz zu Zahl, Sternchen, „alte Regel“ und „Etappen hängen“ (Quelle = Seite)', async () => {
   const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
@@ -13333,6 +13350,6 @@ test('UEB2 Fotos (klein): Überblick mit Zahlen/Sternchen/alte Regel, Leiste mit
   for (const [b, h] of [[1280, 900], [390, 844]]) {
     const cap = []; const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkFeld: ueb2Matrix(cap), rkTop: ueb2Tage() });
     await ueb1Flug(page, 0); await page.locator('.kab.fertig').screenshot({ path: `${UEB2_FOTOS}/flug-auf-${b}.jpg`, type: 'jpeg', quality: 60 });
-    await page.locator('.kwl-kopf').click(); await page.locator('.kwl-hang > button').click(); await page.locator('.kwl').screenshot({ path: `${UEB2_FOTOS}/leiste-haengen-${b}.jpg`, type: 'jpeg', quality: 60 }); await page.close();
+    await page.locator('.kwl').screenshot({ path: `${UEB2_FOTOS}/leiste-zu-${b}.jpg`, type: 'jpeg', quality: 60 }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-hang > button').click(); await page.locator('.kwl').screenshot({ path: `${UEB2_FOTOS}/leiste-haengen-${b}.jpg`, type: 'jpeg', quality: 60 }); await page.close();
   }
 });

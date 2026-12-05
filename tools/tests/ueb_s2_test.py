@@ -63,6 +63,7 @@ as $function$
   select least(6, greatest(2, count(*)))::int from schule.aufgabe a
    where a.einheit_id = p_einheit and a.pool = 'uebung' and a.variante_gruppe = p_lz and a.freigegeben;
 $function$;
+create table schule.abgelegt (lernender_id bigint not null, bezug text not null, art text not null default 'etappe', einheit_id bigint, lernziel text, am timestamptz not null default now(), primary key (lernender_id, bezug));
 create table schule.testsitzung (id bigserial primary key, lernender_id bigint, einheit_id bigint, art text);
 create table schule.wdh_test_sprung (testsitzung_id bigint not null references schule.testsitzung(id), einheit_id bigint not null, lernziel text not null, versuch_id bigint,
   am timestamptz not null default now(), primary key (testsitzung_id, einheit_id, lernziel));
@@ -73,12 +74,12 @@ insert into schule.thema values (5, 'Flug fuenf');
 S2_SZENARIO = r"""
 create temp table h2 on commit drop as select 1;
 insert into schule.einheit (id, thema_id, inhalt) values (50, 5, '{"etappen": [{"lernziel": "d1"}, {"lernziel": "a1"}, {"lernziel": "a2"}, {"lernziel": "a3"}, {"lernziel": "a4"}, {"lernziel": "a5"}, {"lernziel": "a6"}, {"lernziel": "a7"},
-  {"lernziel": "a8"}, {"lernziel": "w1"}, {"lernziel": "w2"}, {"lernziel": "w3"}, {"lernziel": "w4"}, {"lernziel": "w5"}, {"lernziel": "f1"}, {"lernziel": "f2"}, {"lernziel": "f3"}]}'),
+  {"lernziel": "a8"}, {"lernziel": "w1"}, {"lernziel": "w2"}, {"lernziel": "w3"}, {"lernziel": "w4"}, {"lernziel": "w5"}, {"lernziel": "f1"}, {"lernziel": "f2"}, {"lernziel": "f3"}, {"lernziel": "o1"}, {"lernziel": "o2"}, {"lernziel": "n1"}, {"lernziel": "n2"}, {"lernziel": "x1"}, {"lernziel": "x2"}]}'),
   (60, 6, '{"etappen": []}');
 insert into schule.thema values (6, 'Flug sechs');
 -- 6 Übungsaufgaben je Etappe (Ziel 6), a6 nur 2 (Ziel 2); je 2 Test-, 1 Korrektur-, 2 Knobelaufgaben (bonus) für d1
 insert into schule.aufgabe select 5000 + i * 10 + n, 50, lz, 'uebung'
-  from (values (1, 'd1'), (2, 'a1'), (3, 'a2'), (4, 'a3'), (5, 'a4'), (6, 'a5'), (8, 'a7'), (9, 'a8'), (10, 'w1'), (11, 'w2'), (12, 'w3'), (13, 'w4'), (14, 'w5'), (15, 'f1'), (16, 'f2'), (17, 'f3')) q(i, lz),
+  from (values (1, 'd1'), (2, 'a1'), (3, 'a2'), (4, 'a3'), (5, 'a4'), (6, 'a5'), (8, 'a7'), (9, 'a8'), (10, 'w1'), (11, 'w2'), (12, 'w3'), (13, 'w4'), (14, 'w5'), (15, 'f1'), (16, 'f2'), (17, 'f3'), (18, 'o1'), (19, 'o2'), (20, 'n1'), (21, 'n2'), (22, 'x1'), (23, 'x2')) q(i, lz),
        generate_series(1, 6) n;
 insert into schule.aufgabe select 5700 + n, 50, 'a6', 'uebung' from generate_series(1, 2) n;
 insert into schule.aufgabe select 5800 + n, 50, 'd1', 'test' from generate_series(1, 3) n;
@@ -123,28 +124,36 @@ insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt
 insert into schule.sterne select 6, 10, 'wdh', 'wdh:50:' || lz || ':' || extract(epoch from now() - interval '30 days')::bigint from (values ('a4'), ('a5')) q(lz);   -- Spur der ersten Landung
 -- Zwei Etappen ohne gezählte Antworten, aber offen/wieder offen: a8 oben abgelegt; w5 offen (wieder aufgegangen, nicht gelandet)
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, geoeffnet_am) values (6, 50, 'w5', false, now() - interval '30 days', 0, now() - interval '2 days');
--- Weg der Wiederholung: w1 checkin (Stufe 3), w2 misch (Stufe 1), w3 test (Stufe 3, 3 Sprünge), w4 checkin + 1 Sprung bei 3 bestandenen (gemischt), f1 erster Versuch falsch (bestanden false) + 2 Sprünge bei 2 bestandenen
+-- Weg der Wiederholung (Zeiten: Landung vor 30 Tagen; E = wdh_erlass.am = Zeitpunkt der ersten fälligen Wiederholung; Sprünge = Flugtest-Buchungen)
+--  w1 Vermerk checkin, Stufe 3, kein Sprung -> A runde, B/C null (nicht belegt)    w2 misch, Stufe 1 -> A misch
+--  w3 Vermerk test (Sprung genau bei E) + 2 Sprünge später, Stufe 3 -> A, B, C test    w4 checkin + 1 Sprung nach E bei 3 bestandenen -> nur A runde
+--  o1 Sprung VOR E (Stufe 0 -> 1), dann Vermerk checkin (1 -> 2): A test, B runde      o2 Vermerk checkin, dann Sprung (identische Summen): A runde, B test
+--  f1 Fehlstart (bestanden false) + 2 Sprünge: alles null    f2 checkin, Stufe 2, kein Sprung: A runde    f3 Vermerk test bei E, Stufe 2: A test, B null
+--  n1 kein Vermerk, 2 Sprünge bei Stufe 2: A, B test    n2 kein Vermerk, 1 Sprung bei Stufe 2: null    r1w R1 (rueckwirkung) + 1 Sprung, Stufe 3: alles null
+--  x1 Rückfall nach dem Ablegen (Zeile in schule.abgelegt), Stufe 2, alte Sprunghistorie: alles null    x2 Vermerk checkin bei E, Sprung 1 s nach E-Fenster, mehrdeutig (Sprung bei E trotz checkin): null
+create temp table wv (lz text, stufe int, weg text, best boolean, e_vor int, erl int);
+insert into wv values ('w1', 3, 'checkin', true, 20, 0), ('w2', 1, 'misch', true, 20, 0), ('w3', 3, 'test', true, 25, 0), ('w4', 3, 'checkin', true, 20, 0), ('o1', 2, 'checkin', true, 20, 0),
+  ('o2', 2, 'checkin', true, 25, 0), ('f1', 2, 'checkin', false, 25, 0), ('f2', 2, 'checkin', true, 25, 0), ('f3', 2, 'test', true, 25, 0), ('x1', 2, 'checkin', true, 25, 0), ('x2', 2, 'checkin', true, 25, 0);
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, gezaehlt)
+  select 6, 50, lz, true, now() - interval '30 days', stufe, now() + interval '2 days', now() - interval '1 days', 14, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
+         jsonb_build_object('erlassen', erl, 'bestanden', best, 'art', 'sauber', 'weg', weg, 'am', (now() - (e_vor || ' days')::interval)), '{}' from wv;
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, gezaehlt) values
-  (6, 50, 'w1', true, now() - interval '30 days', 3, now() + interval '2 days', now() - interval '1 days', 14, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'checkin'), '{}'),
-  (6, 50, 'w2', true, now() - interval '30 days', 1, now() + interval '2 days', now() - interval '1 days', 3, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'misch'), '{}'),
-  (6, 50, 'w3', true, now() - interval '30 days', 3, now() + interval '2 days', now() - interval '1 days', 14, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'test'), '{}'),
-  (6, 50, 'w4', true, now() - interval '30 days', 3, now() + interval '2 days', now() - interval '1 days', 14, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'checkin'), '{}'),
-  (6, 50, 'f1', true, now() - interval '30 days', 2, now() + interval '2 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', false, 'art', 'sauber', 'weg', 'checkin'), '{}'),
-  (6, 50, 'f2', true, now() - interval '30 days', 2, now() + interval '2 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'checkin'), '{}'),
-  (6, 50, 'f3', true, now() - interval '30 days', 2, now() + interval '2 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
-   jsonb_build_object('erlassen', 0, 'bestanden', true, 'art', 'sauber', 'weg', 'test'), '{}');
-insert into schule.testsitzung (id, lernender_id, einheit_id, art) select 910 + n, 6, 50, 'flug' from generate_series(1, 12) n;
-insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, am) values
-  (911, 50, 'w3', now() - interval '25 days'), (912, 50, 'w3', now() - interval '20 days'), (913, 50, 'w3', now() - interval '15 days'),
-  (914, 50, 'w4', now() - interval '20 days'), (915, 50, 'f1', now() - interval '25 days'), (916, 50, 'f1', now() - interval '20 days'),
-  (917, 50, 'f3', now() - interval '25 days'),
-  (918, 50, 'w2', now() - interval '40 days');     -- VOR der Landung: zählt nicht
+  (6, 50, 'n1', true, now() - interval '30 days', 2, now() + interval '2 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '30 days'), null, '{}'),
+  (6, 50, 'n2', true, now() - interval '30 days', 2, now() + interval '2 days', now() - interval '1 days', 7, 'sauber', jsonb_build_object('am', now() - interval '30 days'), null, '{}');
+-- r1w: R1-Rückwirkung (alte Stufe 1, 2 erlassen: B/C), drei erreichte Positionen, 1 Sprung, kein R3
+insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, wdh_sprung, gezaehlt) values
+  (6, 50, 'x3', true, now() - interval '30 days', 3, now() + interval '2 days', now() - interval '1 days', 14, 'direkt', jsonb_build_object('am', now() - interval '30 days'),
+   jsonb_build_object('erlassen', 2, 'bestanden', true, 'art', 'direkt', 'weg', 'rueckwirkung', 'vorher', null, 'am', now() - interval '20 days'), 2, '{}');
+insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher)
+  select 'wdh_r1', 6, 50, 'x3', 'A', 'direkt', '{"wdh_stufe": 1}', jsonb_build_object('wdh_stufe', 3, 'wdh_erlass', jsonb_build_object('am', (select (wdh_erlass->>'am') from schule.karte_stand where lernender_id = 6 and lernziel = 'x3')));
+insert into schule.abgelegt (lernender_id, bezug, einheit_id, lernziel) values (6, 'etappe:50:x1', 50, 'x1');
+insert into schule.testsitzung (id, lernender_id, einheit_id, art) select 910 + n, 6, 50, 'flug' from generate_series(1, 20) n;
+insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, am)
+  select 910 + q.n, 50, q.lz, coalesce((select (k.wdh_erlass->>'am')::timestamptz from schule.karte_stand k where k.lernender_id = 6 and k.lernziel = q.lz), now() - interval '20 days') + q.off
+  from (values (1, 'w3', interval '0'), (2, 'w3', interval '5 days'), (3, 'w3', interval '10 days'), (4, 'w4', interval '10 days'), (5, 'o1', interval '-5 days'), (6, 'o2', interval '5 days'),
+               (7, 'f1', interval '1 days'), (8, 'f1', interval '3 days'), (9, 'f3', interval '0'), (10, 'n1', interval '-1 days'), (11, 'n1', interval '0'), (12, 'n2', interval '0'),
+               (13, 'x1', interval '5 days'), (14, 'x2', interval '0')) q(n, lz, off);
+insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, am) values (918, 50, 'w2', now() - interval '40 days'), (919, 50, 'x3', now() - interval '25 days');   -- w2: VOR der Landung zählt nicht
 -- Kind 7: 25 wieder aufgegangene, nicht abgelegte Etappen (Grenze 20)
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, geoeffnet_am)
   select 7, 60, 's' || n, true, now() - interval '3 days', 0, now() + interval '1 days', now() - interval '1 days', 1, 'sauber', jsonb_build_object('am', now() - interval '3 days', 'wieder_gelandet', true), now() - interval '5 days'
@@ -282,20 +291,26 @@ def teil2():
     check((et['a5']['landung_alte_regel'], et['a5']['loesungen_bei_landung']) == (None, None), et['a5'])                                         # nicht zu sagen
     check((et['a6']['landung_alte_regel'], et['a6']['loesungen_bei_landung'], et['a6']['loesungen_ziel_heute']) == (False, 2, 2), et['a6'])      # Ziel 2
     check((et['a7']['landung_alte_regel'], et['a7']['loesungen_bei_landung']) == (None, None), et['a7'])                                         # ohne Beleg
-    # Weg
+    # Weg: nur dort, wo die Position zeitlich belegt ist
     wg = lambda z: [w['weg'] for w in et[z]['wdh']]  # noqa: E731
+    N = [None] * 5
     check(wg('w1') == ['runde', None, None, None, None] and s('w1') == 'bbbds' and et['w1']['wdh_test_spruenge'] == 0, (wg('w1'), s('w1')))
-    check(wg('w2') == ['misch', None, None, None, None], wg('w2'))
-    check(wg('w3') == ['test', 'test', 'test', None, None] and et['w3']['wdh_test_spruenge'] == 3, wg('w3'))
-    check(wg('w4') == ['runde', None, None, None, None] and et['w4']['wdh_test_spruenge'] == 1, wg('w4'))        # gemischt: nur A belegt
-    check(wg('f1') == ['test', 'test', None, None, None] and et['f1']['wdh_test_spruenge'] == 2, wg('f1'))    # erster Versuch falsch, beide bestandenen über Test
-    check(wg('f2') == ['runde', None, None, None, None] and et['f2']['wdh_test_spruenge'] == 0, wg('f2'))
+    check(wg('w2') == ['misch', None, None, None, None] and et['w2']['wdh_test_spruenge'] == 0, 'Sprung VOR der Landung zählt nicht')
+    check(wg('w3') == ['test', 'test', 'test', None, None] and et['w3']['wdh_test_spruenge'] == 3, wg('w3'))        # Vermerk test + alle weiteren Positionen Sprünge
+    check(wg('w4') == ['runde', None, None, None, None] and et['w4']['wdh_test_spruenge'] == 1, wg('w4'))          # gemischt/nicht belegt: nur der Vermerk
+    check(wg('o1') == ['test', 'runde', None, None, None] and s('o1') == 'bbdss', (wg('o1'), s('o1')))             # Reihenfolge: erst Test (nicht fällig), dann Check-in
+    check(wg('o2') == ['runde', 'test', None, None, None] and s('o2') == 'bbdss' and et['o1']['wdh_test_spruenge'] == et['o2']['wdh_test_spruenge'] == 1, (wg('o2'), s('o2')))   # Reihenfolge: erst Check-in, dann Test, gleiche Summen
+    check(wg('f1') == N and et['f1']['wdh_test_spruenge'] == 2, wg('f1'))                                          # Fehlstart: null
+    check(wg('f2') == ['runde', None, None, None, None], wg('f2'))
     check(wg('f3') == ['test', None, None, None, None] and et['f3']['wdh_test_spruenge'] == 1, wg('f3'))
-    check(wg('w2')[0] == 'misch' and et['w2']['wdh_test_spruenge'] == 0, 'Sprung VOR der Landung zählt nicht')
-    # Kind 5: R1/R3-Fälle haben nie einen Weg außer r11 (normaler Erlass, checkin)
+    check(wg('n1') == ['test', 'test', None, None, None] and wg('n2') == N and et['n2']['wdh_test_spruenge'] == 1, (wg('n1'), wg('n2')))   # kein Vermerk: Sprünge = bestandene Positionen
+    check(wg('x1') == N, wg('x1'))                                                                                 # Rückfall (schon abgelegt gewesen) mit alter Sprunghistorie: null
+    check(wg('x2') == N, wg('x2'))                                                                                 # Sprung bei E trotz Vermerk checkin: widersprüchlich -> null
+    x3 = et['x3']                                                                                                   # R1 (rueckwirkung) mit Sprung, ohne R3: ausdrücklich null
+    check(x3['wdh_test_spruenge'] == 1 and s('x3') == 'beeds' and [w['weg'] for w in x3['wdh']] == N and x3['erlass_genau'] is True, x3)
+    # Kind 5: R1/R3-Fälle und der Vermerk ohne Zeitpunkt (r11) haben nie einen Weg
     e5 = {e['lernziel']: e for f in j(pg, "select schule.ueb_s1_karte(true, 5);")['kontinente'][0]['fluege'] for e in f['wdh_matrix']['etappen']}
-    check(all(w['weg'] is None for z, e in e5.items() if z != 'r11' for w in e['wdh']), 'R1/R3: kein Weg')
-    check([w['weg'] for w in e5['r11']['wdh']] == ['runde', None, None, None, None], e5['r11']['wdh'])
+    check(all(w['weg'] is None for e in e5.values() for w in e['wdh']), 'R1/R3/ohne Zeitpunkt: kein Weg')
     # ---------- Zwischenzustand/fremder Stand ----------
     pg.sql("do $x$ begin execute replace(pg_get_functiondef('schule.ueb_s1_etappen(bigint)'::regprocedure), 'UEB-S1: je Etappe', 'UEB-S1: je Etappe (x)'); end $x$;")
     pg.sql((AUS / 'ueb_s2_einspielen.sql').read_text(encoding='utf-8'), 'nicht im UEB-S1-Stand')
@@ -317,7 +332,7 @@ def teil2():
     e6 = {e['lernziel']: e for f in j(pg, "select schule.ueb_s1_karte(true, 6);")['kontinente'] for e in []} or {}
     fl = [f for k in j(pg, "select schule.ueb_s1_karte(true, 6);")['kontinente'] for f in k['fluege'] if f['thema_id'] == 5][0]
     et2 = {e['lernziel']: e for e in fl['wdh_matrix']['etappen']}
-    check(et2['w3']['wdh_test_spruenge'] is None and [w['weg'] for w in et2['w3']['wdh']] == ['test', None, None, None, None] and [w['weg'] for w in et2['w4']['wdh']][0] == 'runde', 'ohne wdh_test_sprung')
+    check(et2['w3']['wdh_test_spruenge'] is None and all(w['weg'] is None for z in et2.values() for w in z['wdh']), 'ohne wdh_test_sprung: kein Weg, keine Sprungzahl')
     out = pg.sql((AUS / 'ueb_s2_probe.sql').read_text(encoding='utf-8'), 'UEB-S2 PROBELAUF')
     check('PROBELAUF bestanden' in out, 'Probe ohne R3 und ohne wdh_test_sprung')
     pg.sql((AUS / 'ueb_s2_ruecknahme.sql').read_text(encoding='utf-8'))

@@ -10986,13 +10986,13 @@ const ksKurz = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate
 // Schuljahrstand des Servers je Schulart (schuljahr_stand.schularten); werte: { sa: { klasse: prozent } }
 const ksSj = (werte = { gym_by: { 5: 100, 6: 100, 7: 90, 8: 41, 9: 6, 10: 0 }, rs_by: { 5: 100, 6: 100, 7: 100, 8: 77, 9: 12, 10: 0 }, ib_myp: { 6: 100, 7: 96, 8: 30, 9: 3, 10: 0 } }) => ({ schularten: Object.fromEntries(Object.entries(werte).map(([sa, kl]) =>
   [sa, { klassen: Object.entries(kl).map(([k, pz]) => ({ klasse: Number(k), prozent: pz, etappen: { gesamt: 100, gelandet: pz }, fluege: { gesamt: 10, fertig: Math.round(pz / 10) }, haupt: sa === 'gym_by' && Number(k) === 8 })) }])) });
-function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false, sj = ksSj(), klasse = 8, tage = null, rkFeld = null, ckHeute = ksVor(0) } = {}) {
+function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false, sj = ksSj(), klasse = 8, tage = null, rkFeld = null, ckHeute = ksVor(0), pausen = null, extra = null } = {}) {
   // 1410: das Cockpit liefert „heute“ (Ortstag des Kindes) – hier der Gerätetag der Tests; ckHeute: null = Feld fehlt
   const ck0 = ckOpt ? ckServer(ckOpt) : null;
   const ck = ck0 ? (a, e, d) => { const r = ck0(a, e, d); if (a === 'schule_cockpit_lesen' && r && typeof r === 'object' && r.fluege) { const x = { ...r }; if (ckHeute === null) delete x.heute; else x.heute = ckHeute; return x; } return r; } : null;
   const rk = rkServer({ stand, basis: (a, e, d) => {
     if (a === 'schule_uebersicht' && e) { const x = structuredClone(e); x.einheiten = x.einheiten.map((y) => (y.id === 1 ? { ...y, thema_id: 15 } : y)); x.lernende = x.lernende.map((c) => (c.id === 1 ? { ...c, klasse, ...(sj ? { schuljahr_stand: sj } : {}) } : c)); if (ziel !== undefined) x.lernende = x.lernende.map((c) => (c.id === 1 ? { ...c, ziel } : c)); return x; }
-    if (a === 'schule_lernstand' && e) { if (lernstand) return lernstand(e); const x = structuredClone(e); x.lerntage = lerntage.map(ksVor); x.woche = { aufgaben: 40, richtig: 30, mit_tipp: 2 }; if (tage) x.tage = tage();
+    if (a === 'schule_lernstand' && e) { if (lernstand) return lernstand(e); const x = structuredClone(e); x.lerntage = lerntage.map(ksVor); x.woche = { aufgaben: 40, richtig: 30, mit_tipp: 2 }; if (tage) x.tage = tage(); if (pausen) x.pausen = pausen; if (extra) Object.assign(x, structuredClone(extra));
       x.einheiten = [{ einheit_id: 1, titel: 'Natürliche Zahlen', karten: it.staedte.map((c, i) => ({ lernziel: c.lernziel, titel: c.titel, sitzt: i < etappenTage.length, sitzt_am: i < etappenTage.length ? `${ksVor(etappenTage[i])}T10:00:00Z` : null, richtig: 1, falsch: 0 })) }]; return x; }
     return ck ? (ck(a, e, d) ?? e) : e; } });
   const it = rk.daten.kontinente.flatMap((k) => k.fluege).find((f) => Number(f.thema_id) === 15);
@@ -12323,4 +12323,32 @@ test('0.99.9 Was wackelt (e): sofortige Rückmeldung – „Besprechung starten�
   // Beobachten: Zustand unmittelbar nach dem Klick (vor der Antwort), auf frischer Seite
   const { page: p2 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_beobachten' ? 900 : 0) }); await p2.locator('.wc-leiste button').waitFor();
   const bk = p2.getByRole('button', { name: 'Beobachten: Zahlenstrahl' }); await bk.click(); assert.equal(await bk.getAttribute('aria-busy'), 'true'); assert.equal(await bk.isDisabled(), true); assert.match(await bk.innerText(), /Speichere/); assert.ok(await bk.evaluate((b) => parseFloat(getComputedStyle(b, '::before').width) > 0), 'Drehkreis'); await p2.waitForFunction(() => document.querySelector('.wc-toast:not([hidden])'));
+});
+
+// ---------- ENTWURF Überblick (vier neue Angaben): Fotos für den Nutzer, kein Release ----------
+// FOTO_NAME = vorher | entwurfA | entwurfB (| entwurfA-leer); FOTO_VARIANTE = A | B; Fotos nach /home/claude/arbeit/ueberblick-fotos
+const UB_FOTOS = '/home/claude/arbeit/ueberblick-fotos';
+function ubDaten({ leer = false } = {}) {
+  // 14 Ortstage (älteste zuerst): Bordkarten, Quote richtig, mit Tipp; 0 = kein Lerntag; Tag 8 (Index 8) ist ein Pausentag
+  const bk = [44, 38, 0, 46, 41, 0, 52, 34, 0, 30, 47, 55, 0, 45], q = [0.8, 0.84, 0, 0.78, 0.9, 0, 0.82, 0.88, 0, 0, 0.91, 0.87, 0, 0.93], tp = [6, 3, 0, 7, 4, 0, 5, 3, 0, 0, 4, 2, 0, 3];
+  const tage = () => bk.map((n, i) => ({ datum: ksVor(13 - i), lerntag: n > 0, bordkarten: n, richtig: Math.round(n * q[i]), mit_tipp: tp[i], etappen_gelandet: n ? 1 : 0, fluege_bestanden: 0 }));
+  const ziel = { ziel_id: 4, zieldatum: '2027-02-28', lage: 'im_plan', prognose_datum: '2027-02-26', tage_abstand: -2, noetig_je_lerntag: 2.3, offene_etappen: 96, gerechnet_am: new Date().toISOString(), stand_tag: ksVor(0),
+    prognose_art: 'grundtempo', lerntage_noetig: 41.7, tempo: { etappen_je_lerntag: 2.7, etappen_je_woche: 13.5, landungen: 8, lerntage: 3, von: ksVor(5) }, grundtempo: { etappen_je_lerntag: 2.3, offen_am_start: 142, lerntage: 61.7, tag: ksVor(10), gespeichert: true },
+    prognosen: { grundtempo: { prognose_datum: '2027-02-26', tage_abstand: -2, lage: 'im_plan', jenseits_horizont: false, tempo_seit_start: 2.7 } }, seit_start: { landungen: 8, lerntage: 3 } };
+  const aendern = (r) => { if (leer) { r.zahlen = { oben: 0, unten: 0 }; r.fluege.forEach((f) => f.etappen.forEach((e) => { e.bereich = 'unten'; e.zustand = 'einzelne_fehler'; })); r.besprechung = { offen: null, fruehere: 0 }; return r; }
+    r.besprechung = { offen: { id: 31, angelegt_am: '2026-12-03T10:00:00Z', etappen: 3, besprochen: 1 }, fruehere: 1 }; return r; };
+  return { tage, ziel, aendern };
+}
+// extra: erfundene Beispielzahlen (Wiederholung/Mischkarten) – gibt es so noch nicht am Server
+const ubOeffnen = async (t, b, h, { leer = false, variante = 'A' } = {}) => { const d = ubDaten({ leer });
+  const srv = ksServer({ stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ziel: d.ziel, tage: d.tage, lerntage: [0, 1, 3, 4, 6, 7, 10, 11, 13],
+    pausen: [{ id: 5, von: ksVor(5), bis: ksVor(5), grund: 'Ausflug', wer: 'eltern:App' }],
+    extra: { wiederholung: { gelandet: 91, faellig: 6, stufen: { 0: 18, 1: 11, 2: 42, 3: 20 }, mit_fehler: 2, runden: { tage: 14, gesamt: 13, abgeschlossen: 10, etappen_gesamt: 144, etappen_bearbeitet: 123 } }, mischkarten: { tage: 14, ausgegeben: 276, beantwortet: 40, offen: 4, verfallen: 232 } },
+    ckOpt: { viele: 6, s2vor: !leer, aendern: d.aendern }, rkFeld: (f) => { if (!leer && Number(f.thema_id) === 15) f.test_offen = true; } });
+  const { page, calls } = await setup(t, { anpassen: srv.anpassen }); await page.addInitScript((v) => { window.__lernKsVariante = v; }, variante);
+  await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.ks').waitFor(); await page.waitForTimeout(400); return { page, calls }; };
+test('ENTWURF Überblick: Fotos (FOTO_NAME, FOTO_VARIANTE)', async (t) => {
+  require('node:fs').mkdirSync(UB_FOTOS, { recursive: true }); const name = process.env.FOTO_NAME || 'vorher'; const variante = process.env.FOTO_VARIANTE || 'A'; const leer = /leer/.test(name);
+  for (const [b, h] of leer ? [[1280, 900]] : [[1280, 900], [390, 844]]) { const { page } = await ubOeffnen(t, b, h, { leer, variante });
+    await page.screenshot({ path: `${UB_FOTOS}/${name}-${b}.png`, fullPage: true }); await page.close(); }
 });

@@ -3992,9 +3992,193 @@ test('LW-1: keine Funktion aus „Plan“ verloren – Ziehen und ↑ ↓ im Fah
   // Wieder in die Wiederholung: aus „✓ Fertig (kann er)“
   const fertig = page.locator('.lw-zu', { hasText: '✓ Fertig (kann er)' }); await fertig.locator('summary').click();
   const w = fertig.getByRole('button', { name: /: Wieder in die Wiederholung$/ }).first(); const wn = (await w.getAttribute('aria-label')).replace(': Wieder in die Wiederholung', '');
-  await w.click(); await page.locator('.lw-stand', { hasText: /^Gespeichert$/ }).waitFor();
+  await w.click(); // seit der Schutz-Rückfrage (0.99.10): ein fertiger Flug verliert beim Zurücksetzen seine Wiederholungen – erst bestätigen
+  await page.locator('.ei-dlg').getByRole('button', { name: 'Trotzdem speichern' }).click(); await page.locator('.lw-stand', { hasText: /^Gespeichert$/ }).waitFor();
   const wx = THEMEN_ECHT.find((x) => x.titel === wn); assert.ok(lwSetzen(calls).at(-1).daten.eintraege.find((y) => y.block_id === wx.block_id).wieder_wdh_themen.includes(wx.thema_id));
 });
+
+// ---------- Schutz-Rückfrage „Achtung: Wiederholungen gehen verloren“ (nur Darstellung vor schule_plan_setzen) ----------
+// Testdaten (echtePlanDaten): Gym 8 mit Reihenfolge < 4 = Wiederholung (gelandet), = 4 dran, > 4 kommt (nichts gelandet); Gym 9 nicht im Plan.
+const rfG8 = () => THEMEN_ECHT.filter((x) => x.klasse.gym_by === 8);
+const rfFluege = () => { const g = rfG8(); const wdh = g.filter((x) => x.reihenfolge.gym_by < 4), kommt = g.filter((x) => x.reihenfolge.gym_by > 4);
+  return { W: wdh[0], Z: wdh[1], K: kommt[0], K2: kommt[1], N: THEMEN_ECHT.find((x) => x.klasse.gym_by === 9) }; };
+// opt.kw: Flug ist bereits „Kann er – aber wiederholen“ (gesetzt, gelandet); opt.leer: Flug ohne Fortschritt (gelandet 0) – derselbe Plan-Schritt, nur ohne betroffene Etappen
+const rfAnpassen = ({ kw = [], leer = [] } = {}) => { const basis = lmsAnpassen(); const f = (aktion, e, daten) => { const r = basis(aktion, e, daten); if (!r) return r;
+  const aend = (s, tid) => (kw.includes(tid) ? { ...s, stufe: 'wiederholung', gesetzt: 'wiederholen', wdh_nr: 1, naechste_in: 1 } : leer.includes(tid) ? { ...s, stufe: 'kommt', gelandet: 0, sicher: 0, begonnen: 0, gesetzt: null } : s);
+  if (aktion === 'schule_plan_lesen') { for (const o of r.orte) for (const t of o.themen) { t.stufe = aend(t.stufe, t.thema_id); if (kw.includes(t.thema_id)) t.kann_wdh = true; }
+    for (const pl of r.plan) { const o = r.orte.find((q) => q.block_id === pl.block_id); pl.kann_wdh_themen = [...new Set([...(pl.kann_wdh_themen || []), ...o.themen.filter((t) => kw.includes(t.thema_id)).map((t) => t.thema_id)])]; } }
+  if (aktion === 'schule_lehrplan_matrix') for (const tid of [...kw, ...leer]) if (r.lernstand[1][tid]) r.lernstand[1][tid] = aend(r.lernstand[1][tid], tid);
+  return r; }; f.neueAktionen = true; return f; };
+const rfWaehle = async (page, tid, knopf) => { const sammel = page.getByRole('region', { name: 'Sammelaktionen' });
+  if (!(await sammel.isVisible())) { const ab = page.getByRole('button', { name: 'Auswählen', exact: true });
+    if (!(await ab.isVisible())) await page.locator('.lw-filter-knopf').click(); // Handy: der Knopf liegt im Filterblatt
+    await ab.click(); }
+  await page.locator(`.lw-karte[data-id="${tid}"]`).click(); await sammel.getByRole('button', { name: knopf, exact: true }).click(); };
+// wartet, bis die Anzeige nach dem Senden wieder „Gespeichert“ sagt (am Handy ist sie nur für Vorleser da, also nicht „sichtbar“)
+const rfGespeichert = async (page) => { await page.waitForTimeout(100); await page.waitForFunction(() => /^Gespeichert$/.test(document.querySelector('.lw-stand')?.textContent || '')); };
+const rfTitel = (x) => x.titel;
+
+for (const breite of [1280, 390]) {
+test(`Schutz-Rückfrage ${breite}: betroffene Änderung → Rückfrage, Abbrechen (Knopf, Standardfokus, Esc) sendet nichts, „Trotzdem speichern“ sendet denselben Aufruf wie ohne Rückfrage`, async (t) => {
+  const { W } = rfFluege();
+  // Vergleichslauf: derselbe Schritt, aber der Flug hat nichts gelandet → keine Rückfrage, Aufruf direkt
+  const ref = await lwOeffnen(t, breite, { anpassen: rfAnpassen({ leer: [W.thema_id] }) });
+  await rfWaehle(ref.page, W.thema_id, 'Kann er – aber wiederholen'); await rfGespeichert(ref.page);
+  assert.equal(await ref.page.locator('.ei-dlg').count(), 0, 'ohne Fortschritt keine Rückfrage');
+  const soll = lwSetzen(ref.calls); assert.equal(soll.length, 1); assert.ok(soll[0].daten.eintraege.find((y) => y.block_id === W.block_id).kann_wdh_themen.includes(W.thema_id));
+  // betroffener Lauf
+  const { page, calls } = await lwOeffnen(t, breite, { anpassen: rfAnpassen() });
+  await rfWaehle(page, W.thema_id, 'Kann er – aber wiederholen');
+  const dlg = page.locator('.ei-dlg'); await dlg.waitFor();
+  assert.equal(await dlg.getAttribute('role'), 'alertdialog');
+  assert.equal(await dlg.locator('h2').innerText(), 'Achtung: Wiederholungen gehen verloren');
+  assert.match(await dlg.innerText(), new RegExp(`Bei diesen Flügen beginnen alle Wiederholungen wieder von vorn: ${rfTitel(W).replace(/[()]/g, '\\$&')}\\. Schon bestandene Wiederholungen zählen dann nicht mehr\\.`));
+  assert.deepEqual(await dlg.getByRole('button').allInnerTexts(), ['Abbrechen', 'Trotzdem speichern']);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Abbrechen', 'Abbrechen ist der Standard');
+  assert.equal(lwSetzen(calls).length, 0, 'vor der Antwort nichts gesendet');
+  await page.screenshot({ path: path.join(root, `test-results/rueckfrage-${breite}.png`) });
+  // Esc = Abbrechen
+  await page.keyboard.press('Escape'); await dlg.waitFor({ state: 'detached' });
+  await page.waitForTimeout(150); assert.equal(lwSetzen(calls).length, 0, 'Esc sendet nichts');
+  assert.match(await page.locator('.lw-stand').innerText(), /Nichts geändert/);
+  assert.equal(await page.getByRole('region', { name: 'Sammelaktionen' }).count(), 1, 'Seite bleibt offen');
+  // Abbrechen gibt die Auswahl zurück und stellt den gespeicherten Stand her: dieselbe Änderung fragt erneut; Abbrechen per Klick
+  const sammel = page.getByRole('region', { name: 'Sammelaktionen' });
+  assert.match(await sammel.innerText(), /1 Thema ausgewählt/, 'die Auswahl bleibt, wie der Nutzer sie hatte');
+  await sammel.getByRole('button', { name: 'Kann er – aber wiederholen', exact: true }).click(); await dlg.waitFor();
+  await dlg.getByRole('button', { name: 'Abbrechen' }).click(); await dlg.waitFor({ state: 'detached' });
+  await page.waitForTimeout(150); assert.equal(lwSetzen(calls).length, 0, 'Abbrechen sendet nichts');
+  // Trotzdem speichern: derselbe Aufruf mit denselben Parametern wie im Vergleichslauf
+  await sammel.getByRole('button', { name: 'Kann er – aber wiederholen', exact: true }).click(); await dlg.waitFor();
+  await dlg.getByRole('button', { name: 'Trotzdem speichern' }).click(); await rfGespeichert(page);
+  assert.equal(lwSetzen(calls).length, 1, 'genau ein Aufruf');
+  assert.deepEqual(lwSetzen(calls)[0], soll[0], 'gleiche Aktion und gleiche Parameter wie ohne Rückfrage');
+  assert.deepEqual(Object.keys(lwSetzen(calls)[0].daten).sort(), ['eintraege', 'lernender_id', 'revision']);
+});
+}
+
+test('Schutz-Rückfrage: nicht betroffene Änderungen fragen nicht (Flug ohne Fortschritt, Abwählen, „Kann er komplett“, Verschieben)', async (t) => {
+  const { K, K2, N } = rfFluege();
+  const { page, calls } = await lwOeffnen(t, 1280, { anpassen: rfAnpassen() });
+  await rfWaehle(page, K.thema_id, 'Kann er – aber wiederholen'); await rfGespeichert(page);
+  assert.equal(await page.locator('.ei-dlg').count(), 0); assert.equal(lwSetzen(calls).length, 1);
+  await rfWaehle(page, K2.thema_id, 'Kann er komplett'); await rfGespeichert(page);
+  assert.equal(await page.locator('.ei-dlg').count(), 0); assert.equal(lwSetzen(calls).length, 2);
+  await rfWaehle(page, N.thema_id, 'Kann er – aber wiederholen'); await rfGespeichert(page);
+  assert.equal(await page.locator('.ei-dlg').count(), 0, 'nicht im Plan, nichts gelandet'); assert.equal(lwSetzen(calls).length, 3);
+  // Fahrplan verschieben: keine Rückfrage
+  await page.getByRole('button', { name: 'Auswahl beenden' }).click();
+  const fp = page.locator('.lw-rail .lw-fp'); await fp.nth(1).hover(); await fp.nth(1).getByRole('button', { name: /nach unten$/ }).click();
+  await rfGespeichert(page); await page.waitForTimeout(150);
+  assert.equal(await page.locator('.ei-dlg').count(), 0); assert.equal(lwSetzen(calls).length, 4);
+});
+
+test('Schutz-Rückfrage: Herausnehmen aus „Kann er – aber wiederholen“ → eigener Satz; Abbrechen sendet nichts, Trotzdem sendet den Aufruf', async (t) => {
+  const { Z } = rfFluege();
+  const { page, calls } = await lwOeffnen(t, 1280, { anpassen: rfAnpassen({ kw: [rfFluege().Z.thema_id] }) });
+  await rfWaehle(page, Z.thema_id, 'Lernen');
+  const dlg = page.locator('.ei-dlg'); await dlg.waitFor();
+  assert.equal(await dlg.locator('h2').innerText(), 'Achtung: Wiederholungen gehen verloren');
+  assert.equal(await dlg.locator('[data-wdh="wieder"]').count(), 0);
+  assert.match(await dlg.locator('[data-wdh="zurueck"]').innerText(), new RegExp(`nicht mehr auf „Kann er – aber wiederholen“ gestellt: ${Z.titel.replace(/[()]/g, '\\$&')}\\. Etappen, die nur gesetzt .* werden wieder offen\\.`));
+  await dlg.getByRole('button', { name: 'Abbrechen' }).click(); await page.waitForTimeout(150);
+  assert.equal(lwSetzen(calls).length, 0);
+  await page.getByRole('region', { name: 'Sammelaktionen' }).getByRole('button', { name: 'Lernen', exact: true }).click(); await dlg.waitFor();
+  await dlg.getByRole('button', { name: 'Trotzdem speichern' }).click(); await rfGespeichert(page);
+  assert.equal(lwSetzen(calls).length, 1);
+  assert.ok(!lwSetzen(calls)[0].daten.eintraege.find((y) => y.block_id === Z.block_id).kann_wdh_themen.includes(Z.thema_id));
+});
+
+test('Schutz-Rückfrage: „Wieder in die Wiederholung“ eines fertigen Flugs fragt; Abbrechen sendet nichts und hinterlässt keinen Rückgängig-Schritt', async (t) => {
+  const { page, calls } = await lwOeffnen(t, 1280, { anpassen: rfAnpassen() });
+  const fertig = page.locator('.lw-zu', { hasText: '✓ Fertig (kann er)' }); await fertig.locator('summary').click();
+  const w = fertig.getByRole('button', { name: /: Wieder in die Wiederholung$/ }).first(); const wn = (await w.getAttribute('aria-label')).replace(': Wieder in die Wiederholung', '');
+  await w.click(); const dlg = page.locator('.ei-dlg'); await dlg.waitFor();
+  assert.match(await dlg.locator('[data-wdh="wieder"]').innerText(), new RegExp(wn.replace(/[()]/g, '\\$&')));
+  await dlg.getByRole('button', { name: 'Abbrechen' }).click(); await page.waitForTimeout(150); assert.equal(lwSetzen(calls).length, 0);
+  assert.equal(await page.locator('.lw-rueck').isDisabled(), true, 'Abbrechen hinterlässt keinen Rückgängig-Schritt');
+});
+
+test('Schutz-Rückfrage: Auslöse-Regel – nachgerechnet wie schule.plan_setzen_intern (wieder_wdh_themen, neu/weg in kann_wdh_themen, Ort komplett/abgewählt/weg), Risiko nach Stufe', async (t) => {
+  const { page } = await setup(t); await page.goto(origin + '/#/lernen'); await page.waitForFunction(() => typeof lernPlanWirkung === 'function');
+  const r = await page.evaluate(() => {
+    const alle = (b) => ({ 1: [10, 11, 12], 2: [20, 21] }[b] || []); const F = { kannAbwaehlen: true, kannJeFlug: true, kannWdh: true };
+    const E = (b, x = {}) => ({ block_id: b, kann_schon: false, status: 'offen', ausgelassen: [], kann: [], kw: [], ww: [], ...x });
+    const w = (alt, neu, f = F) => { const q = lernPlanWirkung(alt, neu, f, alle); return [q.wieder.sort(), q.zurueck.sort()]; };
+    const alt = [E(1, { kw: [10] }), E(2, { kann: [20] })];
+    return {
+      gleich: w(alt, alt.map((x) => ({ ...x }))),
+      neuInKw: w(alt, [E(1, { kw: [10, 11] }), E(2, { kann: [20] })]),
+      ausKw: w(alt, [E(1, { kw: [] }), E(2, { kann: [20] })]),
+      kwZuKomplett: w(alt, [E(1, { kann: [10] }), E(2, { kann: [20] })]),
+      kwZuAbgewaehlt: w(alt, [E(1, { ausgelassen: [10] }), E(2, { kann: [20] })]),
+      ortKomplett: w(alt, [E(1, { kw: [10], kann_schon: true }), E(2, { kann: [20] })]),
+      ortWeg: w(alt, [E(2, { kann: [20] })]),
+      wiederKomplettFlug: w(alt, [E(1, { kw: [10] }), E(2, { kann: [20], ww: [20] })]),
+      wiederKomplettOrt: w([E(2, { kann_schon: true })], [E(2, { kann_schon: true, ww: [21] })]),
+      neuerOrtMitKw: w([], [E(1, { kw: [12] })]),
+      abgewaehltNeuInKw: w([E(1, { ausgelassen: [11] })], [E(1, { ausgelassen: [11], kw: [11] })]),
+      ohneKwFlag: w(alt, [E(1, { kw: [] }), E(2)], { ...F, kannWdh: false }),
+      vorlageBehaeltKw: w(alt, [{ block_id: 1, kann_schon: false, ausgelassen: [10] }, { block_id: 2, kann_schon: false, ausgelassen: [] }], { kannAbwaehlen: true, kannJeFlug: false, kannWdh: false }),
+      vorlageOrtWeg: w(alt, [{ block_id: 2, kann_schon: false, ausgelassen: [] }], { kannAbwaehlen: true, kannJeFlug: false, kannWdh: false }),
+      risiko: [undefined, { stufe: 'kommt', gelandet: 0 }, { stufe: 'nicht_im_plan' }, { stufe: 'wiederholung' }, { stufe: 'komplett', gesetzt: null }, { stufe: 'dran', gelandet: 2 }, { stufe: 'wiederholung', gelandet: 0 }, { stufe: 'wiederholung', gelandet: 0, wdh_stufe_min: 1 }, { stufe: 'kommt', geschaetzt: true }].map(lernWdhRisiko),
+    };
+  });
+  assert.deepEqual(r.gleich, [[], []]);
+  assert.deepEqual(r.neuInKw, [[11], []], 'flug_wdh_setzen');
+  assert.deepEqual(r.ausKw, [[], [10]], 'flug_wdh_zuruecknehmen');
+  assert.deepEqual(r.kwZuKomplett, [[], [10]], 'aus kw in „komplett“: Rücknahme');
+  assert.deepEqual(r.kwZuAbgewaehlt, [[], [10]]);
+  assert.deepEqual(r.ortKomplett, [[], [10]], '„Kann er komplett“ für den ganzen Ort leert kann_wdh_themen auf dem Server');
+  assert.deepEqual(r.ortWeg, [[], [10]], 'Ort fällt aus dem Plan');
+  assert.deepEqual(r.wiederKomplettFlug, [[20], []], 'flug_wieder_wdh');
+  assert.deepEqual(r.wiederKomplettOrt, [[21], []]);
+  assert.deepEqual(r.neuerOrtMitKw, [[12], []]);
+  assert.deepEqual(r.abgewaehltNeuInKw, [[], []], 'abgewählter Flug bleibt außen vor');
+  assert.deepEqual(r.ohneKwFlag, [[], []], 'ohne Liste kann_wdh_themen im Aufruf bleibt die bisherige');
+  assert.deepEqual(r.vorlageBehaeltKw, [[], [10]], 'Vorlage ohne kann_wdh_themen, aber der Flug wird abgewählt → fällt aus kw');
+  assert.deepEqual(r.vorlageOrtWeg, [[], [10]]);
+  assert.deepEqual(r.risiko, [true, false, false, true, true, true, false, true, false]);
+});
+
+// zweiter Aufrufer: „Neuer Plan aus Lehrplan-Vorlage“ im Blatt „⚙ Einstellen“
+for (const breite of [1280, 390]) {
+test(`Schutz-Rückfrage ${breite} (Vorlage): fällt ein Ort mit „Kann er – aber wiederholen“ weg, fragt die App; ohne Fortschritt nicht; Abbrechen sendet nichts, Trotzdem sendet denselben Aufruf`, async (t) => {
+  for (const mitFortschritt of [false, true]) {
+    const { page, calls } = await setup(t); await page.setViewportSize({ width: breite, height: breite < 760 ? 860 : 900 }); const sets = () => lwSetzen(calls);
+    const orte = [
+      { block_id: 200, titel: 'B', stadt: 'Oslo', kontinent: 'Zahlen', themen: [{ thema_id: 1, titel: 'Zweiter', jahrgang: { gym_by: 5 }, lehrplan_reihenfolge: { gym_by: 2 }, stufe: { stufe: 'kommt', gelandet: 0 } }] },
+      { block_id: 201, titel: 'A', stadt: 'Wien', kontinent: 'Zahlen', themen: [{ thema_id: 3, titel: 'Erster', jahrgang: { gym_by: 5 }, lehrplan_reihenfolge: { gym_by: 1 }, stufe: { stufe: 'kommt', gelandet: 0 } }] },
+      { block_id: 202, titel: 'C', stadt: 'Prag', kontinent: 'Zahlen', themen: [{ thema_id: 4, titel: 'Bruchrechnen', jahrgang: { gym_by: 6 }, kann_wdh: true,
+        stufe: mitFortschritt ? { stufe: 'wiederholung', gesetzt: 'wiederholen', etappen: 5, gelandet: 5, wdh_stufe_min: 2 } : { stufe: 'wiederholung', gesetzt: 'wiederholen', etappen: 5, gelandet: 0, wdh_stufe_min: null } }] }];
+    let revision = 1; let eintraege = [{ block_id: 202, kann_schon: false, ausgelassen: [], kann_schon_themen: [], kann_wdh_themen: [4] }];
+    await page.route('**/functions/v1/lernen-api/**', async (route) => {
+      const b = JSON.parse(route.request().postData() || '{}'); const d = b.daten || {}; const antwort = (e) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: e }) });
+      if (b.aktion === 'schule_plan_setzen') { calls.push(b); revision++; eintraege = d.eintraege; return antwort({ ok: true, revision }); }
+      if (b.aktion === 'schule_plan_lesen') return antwort({ ok: true, kann_abwaehlen: true, kann_wdh: true, kind: { id: 1, name: 'Kind A', klasse: 5, schulart: 'gym_by' }, revision, orte, notizen: [], verlauf: [],
+        plan: eintraege.map((x, i) => ({ position: i + 1, art: 'normal', status: 'offen', kann_schon_themen: [], kann_wdh_themen: [], ...x })) });
+      return route.fallback(); });
+    await page.goto(origin + '/#/plan/1'); await kopfMehr(page); await page.locator('.lern-kind-kopf').getByRole('button', { name: /einstellen$/ }).click();
+    const blatt = page.getByRole('dialog', { name: /einstellen/ }); await blatt.locator('.lern-vorlage summary').click();
+    const jaKnopf = () => blatt.getByRole('button', { name: 'Ja, Plan ersetzen' });
+    await blatt.locator('.lern-vorlage .row > button').first().click(); await jaKnopf().click();
+    const dlg = page.locator('.ei-dlg');
+    if (!mitFortschritt) { await blatt.getByText('Plan ersetzt und gespeichert.').waitFor(); assert.equal(await dlg.count(), 0, 'ohne Fortschritt keine Rückfrage'); assert.equal(sets().length, 1); continue; }
+    await dlg.waitFor(); assert.equal(sets().length, 0);
+    assert.equal(await dlg.locator('h2').innerText(), 'Achtung: Wiederholungen gehen verloren');
+    assert.match(await dlg.locator('[data-wdh="zurueck"]').innerText(), /gestellt: Bruchrechnen\./);
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Abbrechen');
+    await page.screenshot({ path: path.join(root, `test-results/rueckfrage-vorlage-${breite}.png`) });
+    await page.keyboard.press('Escape'); await dlg.waitFor({ state: 'detached' });
+    assert.equal(await blatt.count(), 1, 'Esc schließt nur die Rückfrage, nicht das Blatt'); assert.equal(sets().length, 0, 'Esc sendet nichts');
+    await blatt.locator('.lern-vorlage .row > button').first().click(); await jaKnopf().click(); await dlg.waitFor();
+    await dlg.getByRole('button', { name: 'Abbrechen' }).click(); await page.waitForTimeout(150); assert.equal(sets().length, 0, 'Abbrechen sendet nichts');
+    await blatt.locator('.lern-vorlage .row > button').first().click(); await jaKnopf().click(); await dlg.waitFor();
+    await dlg.getByRole('button', { name: 'Trotzdem speichern' }).click(); await blatt.getByText('Plan ersetzt und gespeichert.').waitFor();
+    assert.equal(sets().length, 1); assert.deepEqual(sets()[0].daten, { lernender_id: 1, revision: 1, eintraege: [{ block_id: 201, kann_schon: false, ausgelassen: [] }, { block_id: 200, kann_schon: false, ausgelassen: [] }] });
+  }
+});
+}
 
 test('LW-1: Konflikt – Plan inzwischen geändert: nichts überschrieben, Seite gesperrt, „Neu laden“', async (t) => {
   const { page, calls } = await setup(t, { anpassen: lmsAnpassen() });

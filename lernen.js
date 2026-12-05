@@ -2268,7 +2268,7 @@ async function lernEinstellenBlatt(id) {
   const vorher = document.activeElement; let geaendert = false;
   const inhalt = el('div', { class: 'lern-blatt-inhalt' }, el('p', { class: 'muted' }, 'Lade …'));
   const titel = el('h2', { id: 'lern-blatt-titel' }, 'Einstellen');
-  const taste = (ev) => { if (ev.key === 'Escape') zu(); };
+  const taste = (ev) => { if (ev.key === 'Escape' && !ev.defaultPrevented) zu(); }; // Esc, das die Rückfrage „Wiederholungen gehen verloren“ schon verbraucht hat, schließt das Blatt nicht mit
   const zu = () => { huelle.remove(); document.removeEventListener('keydown', taste); if (geaendert) render(); else vorher?.focus?.(); };
   const schliessen = el('button', { type: 'button', class: 'lern-blatt-zu', 'aria-label': 'Schließen', onclick: zu }, '×');
   const blatt = el('section', { class: 'lern-blatt', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'lern-blatt-titel' }, el('div', { class: 'lern-blatt-kopf' }, titel, schliessen), inhalt);
@@ -2324,6 +2324,15 @@ async function lernEinstellenBlatt(id) {
   let revision = p.revision; let alt = normal.map((r) => ({ block_id: r.block_id, kann_schon: !!r.kann_schon, ...(kannAbwaehlen ? { ausgelassen: r.ausgelassen || [] } : {}) }));
   const rueckfrage = el('div', { class: 'lern-blatt-rueckfrage', role: 'alert', hidden: true });
   const setze = async (eintraege) => { const r = await lernCall('schule_plan_setzen', { lernender_id: id, revision, eintraege }); revision = r?.revision ?? revision + 1; geaendert = true; };
+  // Schutz-Rückfrage (nur Darstellung): setzt der Server dabei Wiederholungen zurück oder öffnet gesetzte Etappen wieder, fragt die App vorher; „Abbrechen“ sendet nichts (false)
+  let bestand = lernPlanArbeitskopie(p); const flugT = new Map((p.orte || []).flatMap((o) => (o.themen || []).map((t) => [t.thema_id, t])));
+  const themenVon = (b) => ((p.orte || []).find((o) => o.block_id === b)?.themen || []).map((t) => t.thema_id);
+  const setzeGefragt = async (eintraege) => {
+    const w = lernPlanWirkung(bestand, eintraege, { kannAbwaehlen, kannJeFlug: false, kannWdh: false }, themenVon);
+    if (p.kann_wdh) { const v = lernPlanVerlust(w, (t) => { const f = flugT.get(t); return f?.stufe || (f ? lernStufeSchaetzen(f, true, false) : null); });
+      if ((v.wieder.length || v.zurueck.length) && !(await lernWdhFrage(v, (t) => flugT.get(t)?.titel || `Flug ${t}`))) return false; }
+    await setze(eintraege); bestand = w.plan; return true;
+  };
   const vorlage = lernPlanVorlage(p, kannAbwaehlen, (neuerPlan) => {
     rueckfrage.hidden = false;
     lernErsetze(rueckfrage, el('p', {}, el('b', {}, `Den ganzen Plan durch ${neuerPlan.length} ${neuerPlan.length === 1 ? 'Ort' : 'Orte'} ersetzen?`), ' Geschaffte Orte bleiben geschafft.'),
@@ -2331,9 +2340,9 @@ async function lernEinstellenBlatt(id) {
         el('button', { type: 'button', class: 'primary', onclick: async () => {
           const ks = new Map(alt.map((x) => [x.block_id, x.kann_schon]));
           const neu = neuerPlan.map((x) => ({ block_id: x.block_id, kann_schon: !!ks.get(x.block_id), ...(kannAbwaehlen ? { ausgelassen: x.ausgelassen } : {}) }));
-          try { const vorher2 = alt; await setze(neu); alt = neu;
+          try { const vorher2 = alt; if (!(await setzeGefragt(neu))) { rueckfrage.hidden = true; return; } alt = neu;
             lernErsetze(rueckfrage, el('p', {}, 'Plan ersetzt und gespeichert.'), el('button', { type: 'button', class: 'secondary', onclick: async () => {
-              try { await setze(vorher2); alt = vorher2; lernErsetze(rueckfrage, el('p', {}, 'Rückgängig gemacht · Gespeichert')); } catch (err) { lernErsetze(rueckfrage, el('p', { class: 'err-text' }, err.message)); } } }, '↶ Rückgängig'));
+              try { if (!(await setzeGefragt(vorher2))) return; alt = vorher2; lernErsetze(rueckfrage, el('p', {}, 'Rückgängig gemacht · Gespeichert')); } catch (err) { lernErsetze(rueckfrage, el('p', { class: 'err-text' }, err.message)); } } }, '↶ Rückgängig'));
           } catch (err) { lernErsetze(rueckfrage, el('p', { class: 'err-text' }, 'Nicht gespeichert: ' + err.message)); } } }, 'Ja, Plan ersetzen'),
         el('button', { type: 'button', class: 'secondary', onclick: () => { rueckfrage.hidden = true; } }, 'Abbrechen')));
   });
@@ -6458,6 +6467,56 @@ const lernPlanFlags = (p) => { const normal = (p.plan || []).filter((r) => r.art
     kannJeFlug: normal.some((r) => Array.isArray(r.kann_schon_themen)) || (p.orte || []).some((o) => (o.themen || []).some((t) => t.kann_schon !== undefined)), kannWdh: !!p.kann_wdh }; };
 const lernPlanEintraege = (plan, { kannAbwaehlen, kannJeFlug, kannWdh }) => plan.map((x) => ({ block_id: x.block_id, kann_schon: !!x.kann_schon, ...(kannAbwaehlen ? { ausgelassen: x.ausgelassen } : {}),
   ...(kannJeFlug ? { kann_schon_themen: x.kann } : {}), ...(kannWdh ? { kann_wdh_themen: x.kw } : {}), ...(kannWdh && x.ww.length ? { wieder_wdh_themen: x.ww } : {}) }));
+// Schutz-Rückfrage vor schule_plan_setzen (nur Darstellung, kein neuer Speicheraufruf): rechnet aus „Plan wie gespeichert“ (alt) und „Plan wie er gesendet würde“ (neu) nach,
+// was schule.plan_setzen_intern (Stand 20261120_lb3_*) je Flug auslöst – flug_wieder_wdh (wieder_wdh_themen), flug_wdh_setzen (Flug neu in kann_wdh_themen),
+// flug_wdh_zuruecknehmen (Flug nicht mehr in kann_wdh_themen: herausgenommen, auf „komplett“/„aus dem Plan“ gestellt, Ort komplett, Ort fällt weg).
+// sendet: welche Listen der Aufruf wirklich mitschickt (fehlt eine Liste, bleibt auf dem Server die bisherige); alleThemen(block_id) → Flug-IDs des Ortes.
+// Liefert { wieder: [Flug-IDs], zurueck: [Flug-IDs], plan: Stand nach dem Speichern }. wieder = Wiederholungen beginnen von vorn, zurueck = gesetzte Etappen werden wieder offen.
+function lernPlanWirkung(alt, neu, sendet, alleThemen) {
+  const altBy = new Map((alt || []).filter((r) => r.status !== 'entfernt').map((r) => [r.block_id, r]));
+  const wieder = new Set(), zurueck = new Set(), ergebnis = [];
+  for (const n of neu) {
+    const o = altBy.get(n.block_id); const kwAlt = [...(o?.kw || [])];
+    let kann = !!n.kann_schon;
+    let ks = sendet.kannJeFlug && Array.isArray(n.kann) ? [...n.kann] : [...(o?.kann || [])];
+    const aus = sendet.kannAbwaehlen && Array.isArray(n.ausgelassen) ? [...n.ausgelassen] : [...(o?.ausgelassen || [])];
+    let kw = sendet.kannWdh && Array.isArray(n.kw) ? [...n.kw] : [...kwAlt];
+    const ww = sendet.kannWdh && Array.isArray(n.ww) ? [...n.ww] : [];
+    if (ww.length) { // „Wieder in die Wiederholung“ eines „Kann er komplett“-Flugs = „Kann er – aber wiederholen“
+      if (kann) { kann = false; ks = alleThemen(n.block_id).filter((t) => !aus.includes(t)); }
+      kw = [...new Set([...kw, ...ww.filter((t) => ks.includes(t))])]; ks = ks.filter((t) => !ww.includes(t));
+    }
+    if (kann) kw = [];
+    kw = kw.filter((t) => !ks.includes(t) && !aus.includes(t));
+    ww.forEach((t) => wieder.add(t));
+    kw.filter((t) => !kwAlt.includes(t)).forEach((t) => wieder.add(t));
+    kwAlt.filter((t) => !kw.includes(t)).forEach((t) => zurueck.add(t));
+    ergebnis.push({ block_id: n.block_id, kann_schon: kann, status: o?.status || 'offen', ausgelassen: aus, kann: ks, kw, ww: [] });
+  }
+  const ids = new Set(neu.map((n) => n.block_id));
+  for (const [b, o] of altBy) if (!ids.has(b)) (o.kw || []).forEach((t) => zurueck.add(t)); // Ort fällt weg: gesetzte Landungen zurück
+  return { wieder: [...wieder], zurueck: [...zurueck].filter((t) => !wieder.has(t)), plan: ergebnis };
+}
+// Kann dieser Flug Wiederholungs-Fortschritt verlieren? Nach der geladenen Stufe (schule.thema_stufe): ohne gelandete Etappe gibt es nichts zu verlieren.
+// Im Zweifel (keine Stufe, geschätzte Stufe, keine Zahl „gelandet“) ja. Genauer geht es mit den App-Daten nicht: die Wiederholungs-Stufe je Etappe kennt die App nicht (nur die kleinste).
+function lernWdhRisiko(s) {
+  if (!s || typeof s !== 'object') return true;
+  if (s.gelandet === undefined || s.gelandet === null) return !['kommt', 'nicht_im_plan'].includes(s.stufe);
+  return Number(s.gelandet) > 0 || Number(s.wdh_stufe_min) > 0;
+}
+// Ergebnis von lernPlanWirkung auf die Flüge einschränken, bei denen etwas verloren gehen kann: { wieder: [id], zurueck: [id] }
+function lernPlanVerlust(w, stufeVon) {
+  return { wieder: w.wieder.filter((t) => lernWdhRisiko(stufeVon(t))), zurueck: w.zurueck.filter((t) => lernWdhRisiko(stufeVon(t))) };
+}
+// Rückfrage im vorhandenen Bestätigungsdialog (lernFrageDialog, wie „Wirklich speichern?“): Promise<boolean>, Abbrechen ist Vorgabe und Escape
+function lernWdhFrage(v, nameVon) {
+  const namen = (ids) => el('b', {}, ids.map(nameVon).join(', '));
+  const koerper = [];
+  if (v.wieder.length) koerper.push(el('p', { 'data-wdh': 'wieder' }, 'Bei diesen Flügen beginnen alle Wiederholungen wieder von vorn: ', namen(v.wieder), '. Schon bestandene Wiederholungen zählen dann nicht mehr.'));
+  if (v.zurueck.length) koerper.push(el('p', { 'data-wdh': 'zurueck' }, 'Diese Flüge sind nicht mehr auf „Kann er – aber wiederholen“ gestellt: ', namen(v.zurueck),
+    '. Etappen, die nur gesetzt und vom Kind nicht selbst geschafft wurden, werden wieder offen. Ihre bestandenen Wiederholungen zählen dann nicht mehr.'));
+  return lernFrageDialog({ titel: 'Achtung: Wiederholungen gehen verloren', koerper, ja: 'Trotzdem speichern', nein: 'Abbrechen', gefahr: true, beiAnsichtwechsel: true });
+}
 // Einstellung je Flug: lernen | wiederholen | komplett | aus | wieder. Gibt true zurück, wenn der Ort dadurch aus dem Plan fällt.
 function lernPlanSetzeIn(plan, alle, kannAbwaehlen, blockId, themaId, wahl) {
   let i = plan.findIndex((y) => y.block_id === blockId); let x = plan[i];
@@ -6685,6 +6744,7 @@ const LERN_INFO_ABSCHNITTE = [
       'Die Reihenfolge im Fahrplan änderst du durch Ziehen (⋮⋮) oder mit ↑ ↓.',
       '„Auswählen“ setzt Häkchen, dann gilt ein Knopf für alle gewählten Themen.',
       'Jede Änderung speichert sofort. Unten steht kurz „Rückgängig“.',
+      'Stellst du einen fertigen Flug auf „Kann er – aber wiederholen“ oder „Wieder in die Wiederholung“ (oder nimmst ihn daraus heraus), beginnen seine Wiederholungen von vorn, und gesetzte Etappen werden wieder offen. Die App fragt vorher nach („Achtung: Wiederholungen gehen verloren“); mit „Abbrechen“ bleibt alles, wie es war.',
       'Steht ein Thema vor einer harten Voraussetzung, warnt dich die App und bietet eine Reparatur an. Sie sperrt nichts.']]]],
   ['wackelt', 'Was wackelt lesen', false, [
     ['p', 'Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.'],
@@ -7300,7 +7360,8 @@ async function viewKindLehrplan(id, rest = []) {
   // ---------- Plan (Arbeitskopie, sofort speichern, Rückgängig – wie bisher im Reiter „Plan“) ----------
   let plan = lernPlanArbeitskopie(p); let revision = p.revision; const flags = lernPlanFlags(p);
   const { kannAbwaehlen, kannJeFlug, kannWdh } = flags;
-  const vorher = []; let laeuft = null, nochmal = false, gesperrt = false, rueckgaengig = false, rueckSchritt = null;
+  const vorher = []; let laeuft = null, nochmal = false, gesperrt = false, rueckgaengig = false, rueckSchritt = null, rueckV = null, abbruchHaken = null, frageOffen = false, nachFrage = null;
+  let gespeichert = lernPlanKopie(plan); // Plan wie zuletzt geladen/gespeichert (Grundlage der Schutz-Rückfrage vor dem Speichern)
   const blockVon = (x) => planT.get(x.id)?.o.block_id ?? x.roh.block_id;
   const alleThemen = (b) => { const o = ortById.get(b); return o ? (o.themen || []).map((t) => t.thema_id) : M.themen.filter((y) => y.roh.block_id === b).map((y) => y.id); };
   const themenImOrt = (b) => alleThemen(b).map((tid) => M.by.get(tid)).filter(Boolean);
@@ -7317,6 +7378,10 @@ async function viewKindLehrplan(id, rest = []) {
     if (s.stufe === 'nicht_im_plan') return { ...s, stufe: 'kommt' };
     return s;
   };
+  // Stufe wie geladen (ohne die ungespeicherten Änderungen): Grundlage für „kann hier etwas verloren gehen?“
+  const geladeneStufe = (tid) => { const x = M.by.get(tid); const pt = planT.get(tid)?.t; const a = pt?.stufe, b = x?.roh?.stufe?.[id];
+    return a || b ? { ...(a || {}), ...(b || {}) } : pt ? lernStufeSchaetzen(pt, true, false) : null; };
+  const flugName = (tid) => { const x = M.by.get(tid); return x ? kurzName(x) : `Flug ${tid}`; };
   const ortStufe = (px) => { const ts = themenImOrt(px.block_id).filter((x) => !px.ausgelassen.includes(x.id)); const st = ts.map((x) => stufeVon(x).stufe);
     return !ts.length ? 'kommt' : st.includes('dran') ? 'dran' : st.includes('kommt') ? 'kommt' : st.includes('wiederholung') ? 'wiederholung' : 'komplett'; };
   let sichtbar = []; // Indizes der ▶/○-Orte im Plan, in Reihenfolge des Fahrplans
@@ -7341,14 +7406,26 @@ async function viewKindLehrplan(id, rest = []) {
     if (laeuft) { nochmal = true; return laeuft; }
     stand.textContent = 'Speichere …'; stand.classList.remove('lw-still');
     laeuft = (async () => {
+      let abgebrochen = false;
       try {
         do {
           nochmal = false; const rs = rueckSchritt; rueckSchritt = null;
-          const r = await lernCall('schule_plan_setzen', { lernender_id: id, revision, eintraege: lernPlanEintraege(plan, flags), ...(rs ? { rueckgaengig: rs } : {}) });
+          const eintraege = lernPlanEintraege(plan, flags); const gesendet = lernPlanKopie(plan);
+          // Schutz-Rückfrage: nur wenn der Server dabei Wiederholungen zurücksetzt oder gesetzte Etappen wieder öffnet; sonst unverändert
+          if (kannWdh) { const v = lernPlanVerlust(lernPlanWirkung(gespeichert, plan, flags, alleThemen), geladeneStufe);
+            if (v.wieder.length || v.zurueck.length) {
+              stand.textContent = 'Wartet auf Antwort'; stand.classList.remove('lw-still'); tosteWeg(); frageOffen = true;
+              const ok = await lernWdhFrage(v, flugName); frageOffen = false;
+              if (!ok) { abgebrochen = true; nachFrage = null; if (rs && rueckV) vorher.push(rueckV); break; } stand.textContent = 'Speichere …'; } }
+          const r = await lernCall('schule_plan_setzen', { lernender_id: id, revision, eintraege, ...(rs ? { rueckgaengig: rs } : {}) });
+          gespeichert = gesendet; rueckV = null; if (nachFrage) { const z = nachFrage; nachFrage = null; z(); }
           revision = r?.revision ?? revision + 1; plan.forEach((x) => { x.ww = []; });
           if (!rs && r?.schritt_id) vorher.forEach((v) => { if (v.schritt === undefined) v.schritt = r.schritt_id; });
           if (rs) vorher.length = 0; // der Server nimmt Rückgängig nur für den jüngsten Schritt an
         } while (nochmal);
+        if (abgebrochen) { // „Abbrechen“: nichts gesendet, die Auswahl bleibt wie gespeichert
+          nochmal = false; plan = lernPlanKopie(gespeichert); while (vorher.length && vorher[vorher.length - 1].schritt === undefined) vorher.pop(); rueckgaengig = false;
+          if (!live()) return; stand.textContent = 'Nichts geändert · Gespeichert'; stand.classList.add('lw-still'); abbruchHaken?.(); abbruchHaken = null; zeichneAlles(); return; }
         stand.textContent = rueckgaengig ? 'Rückgängig gemacht · Gespeichert' : 'Gespeichert'; stand.classList.add('lw-still'); melde(); // S1: „Gespeichert“ still (nur für Vorleser)
         neuLaden();
       } catch (err) {
@@ -7364,17 +7441,19 @@ async function viewKindLehrplan(id, rest = []) {
   };
   // LW-2 (4a): nach jeder Änderung prüfen, ob eine harte Voraussetzung neu verletzt ist → dunkelrote Einblendung mit Reparieren-Knopf (Warnung, keine Sperre)
   const kSchl = (k) => `${k.fall}:${k.x.id}:${k.v.id}`;
-  const aendere = (fn, text = null, getan = null) => {
+  const aendere = (fn, text = null, getan = null, beiAbbruch = null) => {
     if (gesperrt) return;
+    abbruchHaken = beiAbbruch;
     const vorK = new Set(konflikte().map(kSchl));
     vorher.push({ plan: lernPlanKopie(plan), schritt: undefined }); if (vorher.length > 30) vorher.shift();
     fn(); ordne(); const neu = konflikte().filter((k) => !vorK.has(kSchl(k)));
     zeichneAlles(); speichere();
     const ids = new Set((Array.isArray(getan) ? getan : getan ? [getan] : []).map((y) => y.id));
     const w = ids.size ? neu.find((k) => ids.has(k.x.id)) || neu.find((k) => ids.has(k.v.id)) : neu[0];
-    if (w) warne(w, text, ids); else if (text) toste(text);
+    const zeige = () => { if (w) warne(w, text, ids); else if (text) toste(text); };
+    if (frageOffen) nachFrage = zeige; else zeige(); // die Meldung „… · Rückgängig“ käme sonst über die Rückfrage; sie folgt nach „Trotzdem speichern“
   };
-  function zuruecknehmen() { if (gesperrt || !vorher.length) return; const v = vorher.pop(); plan = v.plan; rueckgaengig = true; rueckSchritt = v.schritt || null; tosteWeg(); zeichneAlles(); speichere(); }
+  function zuruecknehmen() { if (gesperrt || !vorher.length) return; const v = vorher.pop(); rueckV = v; plan = v.plan; rueckgaengig = true; rueckSchritt = v.schritt || null; tosteWeg(); zeichneAlles(); speichere(); }
   // Meldung unten: „‹Thema› als Nächstes eingeplant · ↶ Rückgängig“ (5 s); Warnung bleibt stehen, bis sie geschlossen wird
   const toast = el('div', { class: 'lw-toast', role: 'status', hidden: true }); let toastUhr = null;
   const rueckIn = () => el('button', { type: 'button', class: 'lw-rueck-k', 'aria-label': '↶ Rückgängig', title: 'Rückgängig', onclick: () => zuruecknehmen() }, '↶ Rückgängig');
@@ -7823,7 +7902,7 @@ async function viewKindLehrplan(id, rest = []) {
     // Sammelleiste (ein Schritt, ein Rückgängig)
     sammel.hidden = !zst.auswahl; if (!zst.auswahl) return;
     const n = zst.auswahl.size;
-    const tu = (wahl) => aendere(() => { [...zst.auswahl].forEach((k) => { const [b, tid] = k.split(':').map(Number); setze(b, tid, wahl); }); zst.auswahl = new Set(); }, `${n} ${n === 1 ? 'Thema' : 'Themen'} geändert`);
+    const tu = (wahl) => { const gewaehlt = new Set(zst.auswahl); aendere(() => { [...zst.auswahl].forEach((k) => { const [b, tid] = k.split(':').map(Number); setze(b, tid, wahl); }); zst.auswahl = new Set(); }, `${n} ${n === 1 ? 'Thema' : 'Themen'} geändert`, null, () => { zst.auswahl = gewaehlt; }); }; // „Abbrechen“ der Rückfrage gibt die Auswahl zurück
     const k = (wahl, text) => el('button', { type: 'button', class: 'lern-st-knopf lern-st-knopf-' + wahl, disabled: n ? null : true, onclick: () => tu(wahl) }, text);
     lernErsetze(sammel, el('b', {}, `${n} ${n === 1 ? 'Thema' : 'Themen'} ausgewählt`),
       k('lernen', 'Lernen'), kannWdh ? k('wiederholen', 'Kann er – aber wiederholen') : null, kannJeFlug ? k('komplett', 'Kann er komplett') : null,

@@ -8047,7 +8047,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   const u = await lernCall('schule_uebersicht').catch(() => null); if (!live()) return;
   const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
   $('#title').textContent = 'Was wackelt? · ' + name;
-  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
+  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), af: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
   const wurzel = el('div', { class: 'wc' + (schritt2 ? '' : ' wc-ohne-wahl'), 'aria-busy': 'false' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const leiste = schritt2 ? el('div', { class: 'wc-leiste', 'aria-live': 'polite' }) : null; // aria-live: der Fortschritt „Nehme auf … 3 von 22“ wird vorgelesen
@@ -8192,10 +8192,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const weg = x.aufgabe?.loesungsweg;
     // 0.99.4b (Urteil 1365): Aufgabenmaterial aus frage.grafik (Tabelle, Rechenkette, Zeichnung …) mit derselben Darstellung wie beim Üben
     const gr = a.frage.grafik ? lernFrageGrafik(a, { gewaehlt: x.antwort?.index }) : null;
+    // 0.99.9 g: zugeklappt EINE Zeile (Stufe · gekürzte Frage · Zeit), Einzelheiten erst aufgeklappt (details/summary; offen bleibt über S.af beim Neuzeichnen)
     return el('li', { class: 'wc-f eb-aufgabe' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
-      el('div', { class: 'wc-f-in' },
-        el('div', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
+      el('details', { class: 'wc-fd', open: breitW() ? !S.af.has('z:' + id) : S.af.has(id), ontoggle: (ev) => { const o = ev.target.open; if (breitW()) { if (o) S.af.delete('z:' + id); else S.af.add('z:' + id); } else if (o) S.af.add(id); else S.af.delete(id); } }, // breit (≥ 760 px) wie 0.99.8: Einzelheiten offen; schmal eine Zeile je Aufgabe
+      el('summary', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
           el('span', { class: 'wc-aufg' }, lernMathe(String(a.frage.text || 'Bordkarte').replace(/\s+/g, ' ').trim())), zeit),
+      el('div', { class: 'wc-f-in' },
         gr ? el('div', { class: 'wc-grafik' }, gr) : null,
         el('div', { class: 'wc-l2' }, el('span', { class: 'wc-ant' }, lernMathe(lernAntwortText(a, x.antwort) || '–'), el('span', { class: 'muted' }, ' statt '), el('b', {}, lernMathe(lernLoesungText(a) || '–'))),
           x.selbst_berichtigt ? el('span', { class: 'wc-z2 b wc-selbst' }, el('span', { 'aria-hidden': 'true' }, '✓'), ' selbst berichtigt') : null,
@@ -8203,7 +8205,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
           el('span', {}, lernCkTag(x)),
           hatDauer && am && x.ueblich_ms ? el('span', { class: 'wc-ueb' }, `üblich ${lernCkDauer(x.ueblich_ms)}`) : null,
           weg ? el('button', { type: 'button', class: 'wc-lw', 'data-fk': 'lw:' + id, 'aria-expanded': String(lw), onclick: () => { if (lw) S.lw.delete(id); else S.lw.add(id); zeichne(); } }, lw ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen') : null),
-        lw && weg ? el('div', { class: 'wc-weg' }, lernMathe(weg)) : null));
+        lw && weg ? el('div', { class: 'wc-weg' }, lernMathe(weg)) : null)));
   };
   const etappeZeile = (f, e, art) => {
     const k = ek(f, e); const auf = S.offen.has(k); const fa = lernCkN(e.falsch, null), b = lernCkN(e.bearbeitet, null); const titel = e.titel || lernZielName(e.lernziel); const sd = stadt(f, e);
@@ -8232,9 +8234,10 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
               S.offen2.some((o) => o.k === k) ? el('span', { class: 'wc-gesp' }, 'gespeichert – Liste nicht aktuell') : null,
               el('span', { class: 'wc-warum' }, ...warum(f, e)), s3Zeile(e)))),
           el('div', { class: 'wc-zahl' }, el('b', {}, `${lernCkNText(fa)} / ${lernCkNText(b)}`), el('span', {}, quote(fa, b))),
-          stufenKaesten(e.stufen)),
+          stufenKaesten(e.stufen), stufenZeile(e.stufen)), // beide Darstellungen: breit die großen Kästen (wie 0.99.8), schmal (< 760 px) die kleine Chip-Reihe – per CSS umgeschaltet
         knoepfe.length ? el('div', { class: 'wc-ra' }, ...knoepfe) : null),
       auf ? el('div', { class: 'wc-panel' },
+        s3Zeile(e) ? el('div', { class: 'wc-s3p' }, s3Zeile(e)) : null, // die ausführlichen Angaben (gelandet, Wiederholung, Aufgaben) stehen erst im aufgeklappten Feld
         el('div', { class: 'wc-ph' }, el('span', {}, e.kann ? lernMathe(e.kann) : ''), hatAmpel ? el('span', { class: 'wc-leg', 'aria-label': 'Zeit im Vergleich zu üblich' }, 'Zeit: ', el('b', { class: 'wc-leg-g' }, '● üblich'), ' · ', el('b', { class: 'wc-leg-y' }, '▲ länger'), ' · ', el('b', { class: 'wc-leg-r' }, '▲▲ viel länger')) : null),
         fehler.length ? el('h4', { class: 'wc-fkopf' }, el('span', { class: 'wc-fk1' }, f.titel || 'Flug', ' › ', titel), el('span', { class: 'wc-fk2' }, `Fehler-Aufgaben dieser Etappe · ${fehler.length}`)) : null, // bleibt beim Scrollen oben stehen: Flug › Etappe, darunter Aufgaben
         fehler.length ? el('ul', { class: 'wc-fl eb-aufgaben' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.')) : null);
@@ -8291,6 +8294,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
         : S.frL?.fehler ? el('p', { class: 'small' }, `Konnte nicht geladen werden: ${S.frL.fehler.message} `, el('button', { type: 'button', class: 'secondary', onclick: () => { S.frL = null; S.fr = false; auf(); } }, 'Erneut versuchen'))
         : el('p', { class: 'small muted' }, 'lädt …')) : null); };
   // 0.99.9: Abstand der stehenbleibenden Kopfzeile einer offenen Etappe = Unterkante der festen Kopfleiste der App
+  const breitW = () => matchMedia('(min-width: 760px)').matches;
   const kopfHoehe = () => { const h = document.querySelector('header.top'); const pos = h ? getComputedStyle(h).position : ''; wurzel.style.setProperty('--wc-top', (h && (pos === 'sticky' || pos === 'fixed') ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0) + 'px'); };
   addEventListener('resize', () => { if (da()) kopfHoehe(); });
   let kopfRaf = 0; addEventListener('scroll', () => { if (!kopfRaf) kopfRaf = requestAnimationFrame(() => { kopfRaf = 0; if (da()) kopfHoehe(); }); }, { passive: true }); // die Kopfleiste ist beim Scrollen etwas höher als im Ruhezustand
@@ -8490,14 +8494,13 @@ async function lernBesprechungSeite(kindId, bid, live) {
         ao ? el('div', { class: 'bs-ab' }, el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.'),
           ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
           ...wegZeile(id, n)) : null); };
-    return el('section', { class: 'bs-block eb-abschnitt', id: `bs-${i}`, 'aria-label': titel },
-      el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n eb-fzahl' }, `${i + 1} von ${(alle || []).length || 1}`)),
+    return el('section', { class: 'bs-block', id: `bs-${i}`, 'aria-label': titel }, // 0.99.9 g: das Flug-Band steht einmal je Flug (bs-fgruppe), die Etappe ist die Karte darunter
       el('div', { class: 'eb-etappen eb-etappe bs-etappe' + (auf ? ' offen' : '') },
-        el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, el('button', { type: 'button', class: 'bs-ek', 'aria-expanded': String(auf), 'aria-controls': bid, 'data-k': k + ':auf', onclick: () => { if (auf) S.eb.delete(k); else S.eb.add(k); zeichne(); } }, titel)),
+        el('div', { class: 'bs-kz' }, el('h3', {}, el('button', { type: 'button', class: 'bs-ek', 'aria-expanded': String(auf), 'aria-controls': bid, 'data-k': k + ':auf', onclick: () => { if (auf) S.eb.delete(k); else S.eb.add(k); zeichne(); } }, titel)),
+          offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null), // kompakt rechts in der Kopfzeile
         el('p', { class: 'bs-grund' }, ...[e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null,
           el('span', { class: 'bs-zst' }, e.besprochen_am ? 'besprochen' : 'offen'), el('span', { class: 'bs-zn' }, `${fa.length} ${fa.length === 1 ? 'Fehler-Aufgabe' : 'Fehler-Aufgaben'}`)].filter(Boolean).flatMap((x, j) => (j ? [' · ', x] : [x]))),
-        offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen'),
-          LERN_BESPR_NEHMEN_AN ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null) : null,
+        LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
         auf ? el('div', { class: 'bs-in', id: bid },
           e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
           el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
@@ -8505,6 +8508,9 @@ async function lernBesprechungSeite(kindId, bid, live) {
           fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map(aufgabe)) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
           neuA()) : null));
   };
+  // 0.99.9 g: Flug als Gruppenkopf EINMAL je Flug (aufeinanderfolgende Etappen desselben Flugs), darunter die Etappen-Karten; besprochene Etappen bleiben in ihrer Gruppe
+  const gruppen = (es) => { const out = []; let cur = null; es.forEach((e, i) => { const f = e.flug || 'Thema'; if (!cur || cur.f !== f) { cur = { f, items: [] }; out.push(cur); } cur.items.push(block(e, i, es)); });
+    return out.map((g) => el('section', { class: 'bs-fgruppe eb-abschnitt', 'aria-label': `Flug ${g.f}` }, el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, g.f), el('small', { class: 'bs-band-n eb-fzahl' }, nEt(g.items.length))), ...g.items)); };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
       S.fr ? el('div', { class: 'wc-fl2' }, ...l.map((b) => { const n = Number(b.etappen) || 0;
@@ -8529,7 +8535,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
           el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
-          ...es.map(block),
+          ...gruppen(es),
           !S.lesend && es.length && fertig === es.length ? el('div', { class: 'bs-alle' }, el('b', {}, 'Alle besprochen.'), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit')) : null,
           S.lesend ? null : fruehere()),
         mit ? el('aside', { class: 'bs-panel', 'aria-label': 'Erklärung der Etappe' }, ...panelInhalt(pe)) : null),

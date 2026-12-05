@@ -9695,21 +9695,50 @@ let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die S
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
 let lernEiS = null; // { tok, saved, draft, U, gen, seite }
-function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS && lernEiS.tok !== tok) lernEinstEntwurfVergessen(); /* 1433: Zugang geändert, ohne dass lernSitzungPruefen() davor lief (zweiter Tab): die ALTE Sitzung erst beenden (Dialoge zu, Timer ab, Entwurf weg), dann die neue anlegen */ if (!lernEiS) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
+function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS && lernEiS.tok !== tok) lernEinstEntwurfVergessen(); /* 1433: Zugang geändert, ohne dass lernSitzungPruefen() davor lief (zweiter Tab): die ALTE Sitzung erst beenden (Dialoge zu, Timer ab, Entwurf weg), dann die neue anlegen */ if (!lernEiS) lernEiS = { nr: ++lernEiNr, tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
 function lernEinstEntwurfVergessen() { const S = lernEiS; lernEiEntwurf = null; lernEiS = null; if (S) { S.ende = true; for (const f of [...S.dialoge]) f(false); for (const f of [...S.warten]) f(); S.dialoge.clear(); S.warten.clear(); } } // Sitzungsende (Zugangswechsel/Abmelden): offene Dialoge zu (Antwort „nein“), wartende Timer abgebrochen, laufende Aufträge verworfen (aktiv() = false) // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
+// 1444/1: Die Lesung der Einstellungsseite teilt NIE ein laufendes oder zwischengespeichertes Promise des Lesespeichers (lernSpeicher) mit einer früheren Sitzung: der Eintrag wird vor dem Abruf verworfen, jede Sitzung macht ihren eigenen frischen Abruf.
+// (Nur diese Seite ruft die Aktion auf; der verworfene Eintrag betrifft keinen anderen Aufrufer – wer schon auf das alte Promise wartet, behält es.)
+const lernEiLesen = (tok0) => { lernSpeicher.delete(lernSpeicherSchl(LERN_EI_LESEN, {})); return lernCall(LERN_EI_LESEN, {}, tok0 === undefined ? {} : { tok0 }); };
+// 1444/2: Schreibaufträge, die gesendet sind und deren Antwort noch aussteht, gehören dem DOKUMENT, nicht der Sitzung: überlebt der Versand das Sitzungsende, kann der Server den Wert noch nachträglich ändern.
+// Die neue Sitzung zeigt diese Regeln als „Prüft den Stand …“ (nicht bedienbar), bis der alte Versand abgeschlossen/abgebrochen ist (oder LERN_EI_UNGEKLAERT_MS vergehen) und frisch gelesen wurde.
+const lernEiOffen = new Set(); const LERN_EI_UNGEKLAERT_MS = 20000;
+function lernEiOffenAnmelden(S, keys) { let fertig; const bis = new Promise((f) => { fertig = f; }); const o = { S, keys, bis }; lernEiOffen.add(o); return () => { lernEiOffen.delete(o); fertig(); }; }
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
   const w = lernEiWache; if (!w || !w.da() || w.frei || !w.dirty()) return;
   const a = ev.target.closest?.('a[href^="#"], #btn-back, #tabs button, #areas a'); if (!a || (a.matches('a[href]') && (a.target || a.getAttribute('href') === location.hash))) return;
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
-// 1433: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel – App „ks_token“, Schule „lern_token“; ev.key === null = alles geleert): die offene Einstellungsseite des alten Zugangs endet sofort (Sitzung, Dialoge, Timer, Entwurf), die Ansicht wird neu aufgebaut.
+// 1433/1442/1444: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel dieses Einstiegs (TOKEN_KEY) oder key === null = alles geleert).
+// REGEL: Jedes solche Ereignis mit oldValue ≠ newValue (bei key === null immer) beendet die Einstellungs-Sitzung dieses Dokuments UNBEDINGT (Dialoge zu, Timer ab, Entwurf weg, laufende Aufträge verworfen) –
+// unabhängig davon, welcher Zugang danach lesbar ist (A → B → A und clear() mit wiederhergestelltem Zugang eingeschlossen; lieber einmal zu oft neu laden). Ausgenommen nur ein Ereignis ohne Änderung
+// (oldValue === newValue bei einem Schlüssel), solange der lesbare Zugang noch der der Sitzung ist. Neuaufbau nach ROUTE: steht #/lerneinst, wird neu gerendert (auch aus Lade-, „nicht verfügbar“- und Fehlerzustand);
+// auf anderen Ansichten endet nur die Sitzung (kein render, kein Request). Schalter false: keinerlei Wirkung. Mehrfache/verspätete Ereignisse: jeder Neuaufbau macht die Ansicht des vorigen ungültig (viewGuard) – idempotent.
+const lernEiTokenSchluessel = (k) => k === null || (typeof TOKEN_KEY !== 'undefined' && k === TOKEN_KEY); // 1444: NUR der Schlüssel dieses Einstiegs (App „ks_token“, Schule „lern_token“ – je Dokument ein TOKEN_KEY); der Zugang des anderen Einstiegs berührt diese Sitzung nicht. key === null (clear()) gilt für beide.
+let lernEiNr = 0, lernEiLetztes = null; // Zähler der Sitzungen; zuletzt verarbeiteter Übergang { key, alt, neu, nr } (nr = Zähler zum Zeitpunkt der Verarbeitung)
+const lernEiAufRoute = () => { try { return typeof parseHash === 'function' && parseHash().view === 'lerneinst'; } catch { return false; } };
+let lernEiNeuN = 0; // Neuaufbauten in Folge wegen Zugangswechsel während des Lesens (Schutz gegen Endlosschleife)
 addEventListener('storage', (ev) => {
-  if (ev.key !== null && typeof TOKEN_KEY !== 'undefined' && ev.key !== TOKEN_KEY) return;
-  const S = lernEiS; if (!S) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (tok === S.tok) return;
-  const sichtbar = !!(lernEiWache && lernEiWache.da()); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
-  if (sichtbar && typeof render === 'function') render();
+  if (!LERN_EINSTELLUNGEN_AN || !lernEiTokenSchluessel(ev.key)) return;
+  const tok = typeof store !== 'undefined' ? store.token || null : null;
+  if (ev.key !== null && ev.oldValue === ev.newValue && (!lernEiS || lernEiS.tok === tok)) return; // nichts geändert
+  // 1444: Dieselbe Übergangsmeldung gleich noch einmal (doppelt zugestellt), obwohl seither eine NEUE Sitzung begonnen wurde und der lesbare Zugang zu ihr passt: nicht noch einmal verarbeiten (ihr Entwurf bliebe sonst nicht erhalten).
+  // Bewusst nur die UNMITTELBAR letzte Meldung: eine spät eintreffende ältere Meldung (z. B. A → B nach B → A) lässt sich von einem echten neuen Hin und Her nicht unterscheiden – im Zweifel endet die Sitzung (lieber einmal zu oft). key === null wird nie zusammengefasst.
+  const L = lernEiLetztes; if (ev.key !== null && L && L.key === ev.key && L.alt === ev.oldValue && L.neu === ev.newValue && lernEiS && lernEiS.nr > L.nr && lernEiS.tok === tok) return;
+  const aufRoute = lernEiAufRoute(); if (!lernEiS && !aufRoute) return;
+  lernEiLetztes = { key: ev.key, alt: ev.oldValue, neu: ev.newValue, nr: lernEiNr };
+  lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
+  if (aufRoute && typeof render === 'function') render();
 });
+// 1442 (Gegenlesen): Ein Speicherereignis kann ausbleiben (Seite im Zurück-Zwischenspeicher/eingefroren, Tab im Hintergrund). Beim Zurückkehren (pageshow mit persisted, Tab wieder sichtbar) wird die Sitzung mit dem lesbaren Zugang
+// verglichen: weicht er ab, endet sie (wie beim Speicherereignis); steht #/lerneinst, wird neu aufgebaut. Gleicher Zugang: keine Wirkung (ein unbemerktes A → B → A ist so nicht erkennbar – siehe Bericht).
+function lernEiAbgleich() {
+  if (!LERN_EINSTELLUNGEN_AN || !lernEiS) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS.tok === tok) return;
+  const aufRoute = lernEiAufRoute(); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null; if (aufRoute && typeof render === 'function') render();
+}
+addEventListener('pageshow', (ev) => { if (ev.persisted) lernEiAbgleich(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lernEiAbgleich(); });
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 // Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
 function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
@@ -9729,10 +9758,17 @@ async function viewLernEinst() {
   if (!LERN_EINSTELLUNGEN_AN) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
   setChrome('Einstellungen', { back: true, showTabs: false });
   const live = viewGuard(); loading(); lernEiWache = null;
-  const gen0 = lernEiSitzung().gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort
+  const S0 = lernEiSitzung(), gen0 = S0.gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort. Das Lesen gehört zu S0 (1442).
+  const fehlerSeite = (text) => lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand gerade nicht abrufbar.'), ' ', text),
+    el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen'), el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück'))));
   let k, fehler = null;
-  try { k = await lernCall(LERN_EI_LESEN, {}); if (!k || typeof k !== 'object' || !Array.isArray(k.regeln)) throw new Error('Antwort unvollständig'); } catch (err) { fehler = err; }
+  try { k = await lernEiLesen(); if (!k || typeof k !== 'object' || !Array.isArray(k.regeln)) throw new Error('Antwort unvollständig'); } catch (err) { fehler = err; }
   if (!live()) return;
+  // 1442: Die Antwort gehört zur Sitzung S0. Endete sie (oder wechselte der Zugang) ohne Neuaufbau der Ansicht, wird die Antwort verworfen und für die NEUE Sitzung neu gelesen – nie eine leere/stehengebliebene Ansicht.
+  const neuAufbauen = () => { if (!live()) return; if (++lernEiNeuN <= 3) { render(); return; } lernEiNeuN = 0; fehlerSeite('Der Zugang hat mehrfach gewechselt. Bitte noch einmal versuchen.'); };
+  if (S0.ende || lernEiS !== S0 || (typeof store !== 'undefined' ? store.token || null : null) !== S0.tok) { neuAufbauen(); return; }
+  if (fehler && lernFehlerArt(fehler) === 'zugang') { neuAufbauen(); return; }
+  lernEiNeuN = 0;
   if (fehler) {
     const msg = String(fehler.message || '');
     if (/EINST_NICHT_BERECHTIGT/.test(msg) || lernFehlerArt(fehler) === 'zugriff' || lernFehlerArt(fehler) === 'rolle') {
@@ -9740,9 +9776,7 @@ async function viewLernEinst() {
         el('p', {}, 'Mit diesem Zugang kannst du die Einstellungen nicht sehen. Sie gelten für alle Kinder gemeinsam und sind nur mit einem Eltern- oder Lehrer-Zugang ohne einzelnes Kind erreichbar.'),
         el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück zur Startseite'))); return;
     }
-    if (lernFehlerArt(fehler) === 'zugang') return;
-    lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand gerade nicht abrufbar.'), ' ', /Unbekannte Aktion/.test(msg) ? 'Der Server kennt die Einstellungsseite noch nicht.' : msg),
-      el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen'), el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück')))); return;
+    fehlerSeite(/Unbekannte Aktion/.test(msg) ? 'Der Server kennt die Einstellungsseite noch nicht.' : msg); return;
   }
   lernEinstSeite(k, live, gen0);
 }
@@ -9772,6 +9806,9 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     if (alt && ((u0 && (u0.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft', 'veraltet'].includes(u0.st))) || alt.gen > gen0)) continue;
     if (alt && u0) Object.assign(u0, { st: 'sauber', fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null });
     setzeSaved(r, start(r), r.wert_vorhanden !== false, r.revision); draft[k] = start(r); }
+  // 1444/2: Versand einer ENDGÜLTIG beendeten Sitzung noch unterwegs → diese Regeln sind „ungeklärt“: wie „prueft“ gesperrt, bis nach dem Abschluss frisch gelesen wurde (kein zweiter Versand, keine alte Erfolgsmeldung, andere Regeln bleiben bedienbar)
+  const ungeklaertO = [...lernEiOffen].filter((o) => o.S !== S && o.keys.some((k) => BY.has(k))), ungeklaertU = new Set();
+  for (const o of ungeklaertO) for (const k of o.keys) { const r = BY.get(k); if (!r || !bedienbar(r)) continue; const u = unit(r); if (u.ungeklaert) continue; Object.assign(u, { st: 'prueft', lauf: true, ungeklaert: true, fehler: {}, hinweise: [], veraltet: {}, msg: '', nutzlast: null }); u.nr++; for (const x of u.keys) draft[x] = saved[x].wert; ungeklaertU.add(u); }
   const BUSY = ['speichert', 'ungewiss', 'abgelehnt', 'veraltet', 'besetzt', 'prueft'];
   /* ZUSTANDSTABELLE je Einheit (Einzelwert oder Block). `nr` = Auftragsnummer: jede neue Aktion zählt hoch; eine Antwort gilt nur, wenn u.nr noch ihre Nummer ist (sonst verworfen).
      `lauf` = ein Aufruf/Dialog der Einheit läuft: jeder weitere Auslöser kehrt sofort zurück (Doppelklick-Schutz). Zustände: ruhig / geändert (= sauber, mit/ohne Abweichung), speichert, ok (gespeichert),
@@ -9791,6 +9828,13 @@ function lernEinstSeite(k0, live, gen0 = 0) {
        Zustandswechsel ohne Versand veraltet -> ruhig durch „Trotzdem“ bei gleichem Wert oder „Übernehmen“ (ungültige Eingabe: bleibt veraltet); geändert/abgelehnt -> ruhig durch „Verwerfen“.
        Seitenwechsel                speichert/ungewiss/besetzt/prueft/veraltet bleiben samt Eingabe und Auftrag im Sitzungsspeicher (lernEiS); alle anderen Zustände werden ruhig und frisch gelesen (Angebot „Wiederherstellen“).
        Zugangswechsel/Abmelden      Sitzung endet (lernEinstEntwurfVergessen): Dialoge zu, Timer weg, Aufträge verworfen; vor JEDEM Versand prüft aktiv(), ob Sitzung und Zugang noch die des Auftrags sind (sonst kein Request).
+       Speicherereignis (1442)      Zugangsschlüssel (ks_token/lern_token) oder key null, oldValue ≠ newValue: Sitzung endet UNBEDINGT (auch A → B → A, clear() mit wiederhergestelltem Zugang) – in jedem Zustand, auch ohne sichtbare Seite.
+                                    Steht #/lerneinst: Neuaufbau (render) aus JEDEM Ansichtszustand (Laden, Seite, „nicht verfügbar“, Fehler); sonst kein render/Request. Schalter false: keine Wirkung.
+       Sitzungsende mit Versand     (1444) Ein gesendeter Auftrag, dessen Antwort aussteht, ist im Dokument vermerkt (lernEiOffen). Die NEUE Sitzung zeigt diese Regeln als „prueft“ (gesperrt, Eingabe = Serverstand von vorhin), wartet auf Abschluss/Abbruch (höchstens 20 s),
+                                    liest dann frisch (eigener Abruf unter dem aktuellen Zugang) und gibt die Regeln erst danach frei; scheitert das Lesen zweimal, werden sie mit Hinweis freigegeben (der Server prüft die Revision ohnehin).
+       Lesen (jede Sitzung)         (1444) Eigener frischer Abruf: der Lesespeicher-Eintrag der Aktion wird vorher verworfen (lernEiLesen) – nie das Promise einer früheren Sitzung.
+       Doppelte Meldung             (1444) Derselbe Übergang unmittelbar noch einmal, nachdem eine neue Sitzung begann und zum lesbaren Zugang passt: wird nicht noch einmal verarbeitet; alles andere beendet (lieber zu oft).
+       Lesen beim Öffnen            Die Antwort gehört zur Sitzung, die das Lesen startete: ist sie beendet (oder der Zugang ein anderer), wird sie verworfen und für die neue Sitzung neu gelesen (höchstens 3 Neuaufbauten in Folge, dann Fehlerseite mit „Erneut versuchen“).
      Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu (ändern nichts am Auftrag). Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird. */
   const gesp = (u) => u.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft'].includes(u.st);
   const angebotWeg = () => { if (E.angebot || E.notiz) { E.angebot = null; E.notiz = ''; angebotZeichnen(); } };
@@ -9891,7 +9935,7 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   // Filter „Nicht gespeichert“/„Nur geänderte“ nach Rücktippen: die Liste wird erst beim Verlassen des Feldes mit dem Zähler abgeglichen (nie während des Tippens, und erst nach dem
   // Antippen eines Knopfes, damit sich nichts unter dem Finger verschiebt: Wartezeit, dann nur wenn der Fokus nicht mehr in einem Eingabefeld liegt)
   let abgleichUhr = null;
-  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
+  function abgleichSpaeter() { if (!filterAktiv()) return; clearTimeout(abgleichUhr); abgleichUhr = setTimeout(() => { abgleichUhr = null; if (!da() || !aktiv() || !filterAktiv()) return; const ae = document.activeElement; if (ae && ae.matches?.('input[data-ei$=":eingabe"]') && wurzel.contains(ae)) return;
     if (!regeln.some((r) => !!wurzel.querySelector('#ei-r-' + CSS.escape(r.schluessel)) !== passt(r))) return; const k = ae?.getAttribute?.('data-ei'); zeichne(k ? [k] : undefined); }, 350); }
   const markenNodes = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length; return [nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null]; };
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
@@ -9948,12 +9992,18 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     E.verlauf = Array.isArray(kn.verlauf) ? kn.verlauf : E.verlauf; if (kn.weitere) E.weitere = kn.weitere;
     for (const r of kn.regeln || []) { const alt = BY.get(r?.schluessel); if (!alt || ausser?.includes(alt.schluessel)) continue; const u = bedienbar(alt) ? unit(alt) : null; if (u && (dirty(alt) || u.lauf || BUSY.includes(u.st))) continue; if (saved[alt.schluessel].gen > g0) continue; /* lokal nach Beginn dieses Lesens verändert: Leseantwort ist älter */ setzeSaved(alt, start(r), r.wert_vorhanden !== false, r.revision); draft[alt.schluessel] = start(r); } };
   const nachlesen = async () => { const s2 = S.seite; if (!s2 || !s2.da()) return; const g0 = S.gen; // ohne offene Seite genügt das frische Lesen beim nächsten Öffnen
-    try { const kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
+    try { const kn = await lernEiLesen(S.tok); if (!aktiv()) return; if (kn && Array.isArray(kn.regeln)) { const s3 = S.seite; if (s3 && s3.da()) s3.lesen(kn, g0); } } catch { if (!aktiv()) return; statusP.textContent = 'Gespeichert. Der Verlauf konnte nicht aktualisiert werden.'; } };
+  async function ungeklaertAbwarten(us, os) {
+    await Promise.race([Promise.all(os.map((o) => o.bis)), warte(LERN_EI_UNGEKLAERT_MS)]); if (!aktiv()) return;
+    const g0 = S.gen; let kn = null; for (let i = 0; i < 2 && !kn; i++) { try { const x = await lernEiLesen(S.tok); if (x && Array.isArray(x.regeln)) kn = x; } catch (e) { if (e?.zugang || !aktiv()) return; } }
+    if (!aktiv()) return; for (const u of us) { u.st = 'sauber'; u.lauf = false; u.ungeklaert = false; }
+    if (kn) aktuellUebernehmen(kn, null, g0); else statusP.textContent = 'Der Stand konnte nicht geprüft werden. Bitte die Seite neu öffnen, bevor du etwas änderst.';
+    zeichne(); }
   async function standPruefen(u) {
     if (u.lauf || u.st !== 'ungewiss' || !u.nutzlast?.aenderungen?.length) return; // zweiter Klick, falscher Zustand oder nichts Gesendetes: nie auswerten
     if (!aktiv()) return; const nutz = u.nutzlast; const g0 = S.gen; u.lauf = true; const nr = ++u.nr; u.st = 'prueft'; angebotWeg(); statusP.textContent = 'Prüft den Stand auf dem Server …'; zeichne();
     try { let kn;
-      try { kn = await lernCall(LERN_EI_LESEN, {}, { tok0: S.tok }); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
+      try { kn = await lernEiLesen(S.tok); if (!kn || !Array.isArray(kn.regeln)) throw new Error('unvollständig'); } catch (e) { if (e?.zugang || u.nr !== nr || !aktiv()) return; u.st = 'ungewiss'; u.msg = 'Der Stand konnte nicht geprüft werden.'; statusP.textContent = u.msg + ' Bitte „Nochmal senden“ oder später prüfen.'; u.lauf = false; zeichne([u.id + ':pruefen']); return; }
       if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag
       const srv = new Map(kn.regeln.map((r) => [r.schluessel, r])); const gesendet = new Map(nutz.aenderungen.map((a) => [a.schluessel, a])); let neu = 0; const konflikt = {};
       for (const [key, a] of gesendet) { const s = srv.get(key); if (!s) continue; if (gleich(s.wert, a.wert)) neu++; else if (s.revision !== a.revision) konflikt[key] = { wert: s.wert, wert_vorhanden: s.wert_vorhanden !== false, revision: s.revision }; }
@@ -9984,12 +10034,12 @@ function lernEinstSeite(k0, live, gen0 = 0) {
       if (!aktiv()) return; // Sitzung/Zugang währenddessen gewechselt: kein Versand
       u.bestaetigt = best; nutz = { aenderungen: rs.map((r) => ({ schluessel: r.schluessel, wert: draft[r.schluessel], revision: saved[r.schluessel].revision })), anfrage_id: 'einst-' + lernAnfrageId(), ...(best ? { bestaetigt: true } : {}) }; u.nutzlast = nutz; }
     Object.assign(u, { st: 'speichert', msg: '', fehler: {}, hinweise: [], veraltet: {} }); statusP.textContent = 'Speichert …'; zeichne([u.keys[0] + ':eingabe']);
-    let r = null, err = null;
-    for (let versuch = 1; ; versuch++) {
+    let r = null, err = null; const offenEnde = lernEiOffenAnmelden(S, nutz.aenderungen.map((a) => a.schluessel)); // 1444/2: bis die Antwort da ist (oder der Versand abbricht), gilt der Wert dieser Regeln für das Dokument als ungeklärt
+    try { for (let versuch = 1; ; versuch++) {
       if (!aktiv()) return; // vor JEDEM Versand: Sitzung und Zugang des Auftrags prüfen (auch nach Wartezeit)
       try { r = await lernCall(LERN_EI_SETZEN, nutz, { tok0: S.tok }); err = null; break; }
       catch (e) { if (e?.zugang) return; if (/^EINST_BESETZT/.test(String(e?.message)) && versuch < LERN_EI_BESETZT_MAX) { u.msg = `Der Server ist gerade beschäftigt – neuer Versuch (${versuch + 1} von ${LERN_EI_BESETZT_MAX}) …`; zeichne(); await warte(lernEiWarteMs()); if (u.nr !== nr || !aktiv()) return; continue; } err = e; break; }
-    }
+    } } finally { offenEnde(); }
     if (u.nr !== nr || !aktiv()) return; // Antwort gehört nicht mehr zum festgehaltenen Auftrag oder zu einem beendeten Zugang
     const fertig = (fokus) => { u.lauf = false; zeichne(fokus); };
     if (err) { const m = String(err.message || '');
@@ -10021,4 +10071,5 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     gruppenBox, fuss, el('p', { class: 'ei-fuss' }, 'Werte für das Zieldatum (Lerntage je Woche, Tempo, Mindest-Lerntage) stellst du je Ziel ein, nicht hier.'),
     el('section', { class: 'ei-verlauf', 'aria-labelledby': 'ei-vh' }, el('h2', { id: 'ei-vh' }, 'Verlauf der Änderungen'), el('p', { class: 'muted small' }, 'Neueste zuerst; Änderungen von außen stehen als „von außen (Paket)“.'), verlaufBox)));
   suche.id = 'ei-q'; S.seite = { da, zeichne: zeichneEcht, status: (t) => { statusEl.textContent = t; }, lesen: (kn, g0) => { aktuellUebernehmen(kn, null, g0); zeichneEcht(); }, aktuell: aktuellUebernehmen }; zeichne();
+  if (ungeklaertU.size) ungeklaertAbwarten([...ungeklaertU], ungeklaertO);
 }

@@ -12173,7 +12173,7 @@ test('0.99.8 Aus der Besprechung nehmen: aus 2 Etappen (bleibt 1 offen) – Rüc
   await bsRaus(page, 0).click(); const d = page.getByRole('alertdialog'); await d.waitFor(); await d.getByRole('button', { name: 'Abbrechen' }).click(); await d.waitFor({ state: 'detached' }); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'Abbrechen sendet nichts');
   await bsRaus(page, 0).click(); await bsBestaetige(page); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1);
   const c = ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal(c[0].einheit_id, 1); assert.equal(c[0].entfernen, true); assert.match(c[0].anfrage_id, /\S/); assert.equal(c[0].lernender_id, 1);
-  assert.equal(await page.locator('.bs-block .bs-band-n').innerText(), '1 von 1'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 1 besprochen'); await page.locator('.wc-toast', { hasText: 'Sie steht wieder oben in „Was wackelt“' }).waitFor();
+  assert.equal(await page.locator('.bs-band-n').first().innerText(), '1 Etappe'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 1 besprochen'); await page.locator('.wc-toast', { hasText: 'Sie steht wieder oben in „Was wackelt“' }).waitFor();
   assert.equal(srv.st.besp.find((b) => !b.abgelegt_am).etappen.length, 1);
   // besprochene Etappe: keine Aktion, nur „Wieder öffnen“
   await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-alle, .bs-erledigt').first().waitFor(); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'besprochen: keine Aktion'); assert.equal(await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).count(), 1);
@@ -12264,7 +12264,7 @@ test('0.99.9 Info-Seite (Nacharbeit 1437): Fehlergrenze zählt Gewicht, Beobacht
 // ---------- 0.99.9 „Was wackelt“: Knöpfe in der Etappenzeile, Ebenen auf einen Blick (Wunsch des Nutzers nach echter Benutzung) ----------
 test('0.99.9 Was wackelt (a/b): Knöpfe stehen in der Etappenzeile (ohne Aufklappen, ≥ 44 px, kein Kästchen, keine Doppelung im Feld); aufgeklappt: Überschrift „Flug › Etappe“ mit Aufgabenzahl bleibt beim Scrollen unter der Kopfleiste', async (t) => {
   const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await page.locator('.wc-bereich.zb .wc-e').first().waitFor(); await page.waitForTimeout(300);
-  assert.equal(await page.locator('.wc-panel').count(), 0, 'alles zugeklappt'); assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0, 'kein Kästchen mehr');
+  assert.equal(await page.locator('.wc-panel').count(), 0, 'alles zugeklappt'); assert.equal(await page.locator('.wc input[type=checkbox]:visible').count(), 0, 'kein Kästchen mehr');
   const zeilen = page.locator('.wc-bereich.zb .wc-e'); const n = await zeilen.count(); assert.ok(n >= 2);
   for (let i = 0; i < n; i++) { const z = zeilen.nth(i); const inB = (await z.locator('.wc-inb').count()) > 0;
     assert.deepEqual(await z.locator('.wc-ra button').allInnerTexts(), inB ? ['Zur Besprechung'] : ['Besprechen', 'Beobachten'], `Zeile ${i}`);

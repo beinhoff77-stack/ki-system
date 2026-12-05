@@ -325,17 +325,36 @@ Zweig helfer-app-0999a ab `lernen-app` 8a99deb6 (= Stand 0.99.8, live mit Freiga
 - „Neue Aufgabe zum Ausprobieren“: meist unbekannt, bei erschöpftem Vorrat auch eine schon gesehene (die App zeigt dann das frühere Datum).
 - „Überfällig“ erst bei mehr als 10 gezählten Mathe-Lerntagen.
 - „Wieder öffnen“ gilt, solange man in der Ansicht bleibt und das Kind nichts beantwortet hat (nur die zuletzt angelegte Besprechung), nicht „kurz“.
-- Kosmetik: Inhalts-Eintrag „Sterne, Belohnungen, Adventskalender“ bei 390 px 44 statt 50 px hoch (`line-height` 1,25); Reiterleiste der Kind-Seite bei 360 px passt (war rund 18 px zu breit; unter 400 px engere Abstände und 15 px Schrift, Tippfläche 44 px).
+- Kosmetik: Inhalts-Eintrag „Sterne, Belohnungen, Adventskalender“ bei 390 px 44 statt 50 px hoch (`line-height` 1,25); Reiterleiste der Kind-Seite bei 360 px passt (war rund 18 px zu breit; unter 386 px engere Abstände und 15 px Schrift, Tippfläche 44 px).
 - Test (neu): „0.99.9 Info-Seite (Nacharbeit 1437)“ (fünf Textstellen, Höhe der zehn Inhaltseinträge, Reiterleiste 360/390 px).
+
+### Was wackelt und Besprechungsseite (Zusätze a–e, g, Darstellung nach Rückmeldung)
+- a: Aktionen in der Etappenzeile, ohne Aufklappen: „Besprechen“ und „Beobachten“ (bei „in Besprechung“: „Zur Besprechung“, bei beobachteten Etappen „Nicht mehr beobachten“). Unter 760 px als Pillen (Tippfläche 44 px); ab 760 px ein Kästchen mit dem Wort „besprechen“ vor der Zeile und die dezent umrandete Textaktion „Beobachten“ (Auge, eine Zeile) am Zeilenende, Spaltenkopf „besprechen · Etappe · falsch · St.1–3“. Keine Knopfleiste unter den Aufgaben.
+- b: Überschrift „Flug › Etappe“ der aufgeklappten Etappe bleibt beim Scrollen unter der Kopfleiste stehen (nur unter 760 px); geöffnete Etappe ist eine sichtbare Einheit (Rahmen, getönter Kopf, kräftigerer Titel); „in Besprechung“ grün getönt mit gefülltem Haken und Marke; gewählte Etappe grün umrandet.
+- c: Hinweiszeile „Offene Besprechung: n Etappen, k besprochen · angelegt am …“ mit Sprung zur Besprechung (alle Breiten).
+- d: Besprechungsseite: Etappen als zugeklappte Karten mit Pfeil, Aufgaben einzeln aufklappbar, „Besprochen“ im Kopf, nur eine Etappe offen, Flug-Band einmal je Flug; Aufgabentext bleibt groß (17 px).
+- e: sofortige Rückmeldung beim Speichern (Drehkreis, Fortschritt „k von n“, Zeilenknöpfe gesperrt, `aria-live`).
+- g: unter 760 px kompakter (Stufung Flug 17,5 > Etappe 15 > Aufgabe 14 px, Stufen als Chips, Warum zwei Zeilen, Aufgaben einzeilig zugeklappt); ab 760 px Optik von 0.99.8 mit den Ergänzungen oben.
+- Zusatz f (Zahlenanzeige 4/5/6) entfällt, zurückgenommen. „Rückgängig“ von „in Besprechung“ nicht gebaut.
+- Tests: neu „0.99.9 Was wackelt (a/b)“, „(c)“, „(e)“, „Besprechungsseite (d)“ und „… ab 760 px“; ältere Cockpit-Tests laufen zum Teil bei 390 statt 820 px (Pillen), Aufgaben werden dort vor dem Lesen aufgeklappt; Ebenen- und Kopf-Test an Flug-Band/Einrückung angepasst (Aufgabentext 17 px statt 18,4).
 
 ### Offene Punkte (nicht in 0.99.9)
 - „Aus der Besprechung nehmen“: Reparatur nach Urteil 1437 (Schnittstellenentscheidung nötig); Schalter bleibt aus.
 - Cockpit-Aktionen aus 0.99.7 an die ursprüngliche Sitzung binden.
-- Nicht geprüft: echter Zwei-Tab-Betrieb im Browser (das Speicherereignis wird im Test ausgelöst).
+- 1442 (Einstellungsseite): zweiter Helfer, Zweig helfer-app-0999b, nicht in diesem Zweig.
+- Serverlücken: `cockpit_lesen` liefert bei `besprechung.offen` kein `von`; die Besprechungsseite hat kein Sprungziel je Etappe; paralleles Senden mehrerer Etappen unverändert.
+- Nicht geprüft: echtes Gerät; echter Zwei-Tab-Betrieb im Browser (das Speicherereignis wird im Test ausgelöst).
 
 ### Läufe und Dateien
-LAUF_PLATZHALTER
+Stand: Code 070faacd, Tests danach nur in der Testdatei angepasst. `lernen.test.cjs`: 509 Tests, 505 bestanden, 0 fehlgeschlagen, 4 übersprungen (Endlauf). `lernen-regeln` 25/25, `lernen-bruch` 24/24, `lernen-takt` 10/10, `lernen-tempo` 21/21 (Lauf auf Code 070faacd). Chromium 1243, `RELEASE_CACHE_VORHER=v202`.
 
 | Datei | md5 |
 |---|---|
-MD5_PLATZHALTER
+| `lernen.js` | 9f4b8897f5d55afb68618979b31753b4 |
+| `style.css` | f8fc14f5cd5733c50bbd6ceed07432da |
+| `sw.js` | 9f34fb1e9f276e2ad3c7a0df7edc13ce |
+| `index.html` | 50223047d3bfbeaab804c300c120217c |
+| `lernen/index.html` | eba1035fe96eccc0ca039ac57d969f8e |
+| `lernen/schule.js` | 5353524386671080ee07d8223b43abe1 |
+| `app.js` | 5d73832287eac1045313e615ff802845 |
+| `daten/regelbezug.json` | 790583e553a6b2b200f26dec26f6e7f5 |

@@ -11,14 +11,23 @@
 -- die Liste unten ändern, z. B. '{272,274}' oder '{272,274,108}'. Erlaubt sind nur die geprüften ids 108, 272, 274; die Probe meldet auch die nicht gewählten.
 -- Die Einträge werden über ihre Merkmale gefunden (anlass plan, karten[].vorher.wdh_stufe > 0) UND gegen die erwarteten ids/Zahlen geprüft; jede Abweichung = Abbruch ohne Änderung.
 -- Vorbedingungen: md5 von schule.karte_wdh_ereignis(), schule.karte_faellig(schule.karte_stand), schule.karte_wdh_in(schule.karte_stand), schule.wdh_runde_sperre(bigint); Trigger auf karte_stand: außer schule.karte_wdh_ereignis(), schule.karte_wdh_zaehler() keiner, der auf diese Spalten reagiert.
--- Sperre wie WDH-R1 (Gegenprüfung 1452): zuerst Rundensperre je aktivem Kind (aufsteigend), dann ALLE Karten dieser Kinder mit FOR UPDATE in fester Reihenfolge, ERST DANACH lesen
--- (Protokoll, Eignung, Stufen). READ COMMITTED; lock_timeout 3 s: Sperrkonflikt = Abbruch ohne Änderung. Abbruch auch, wenn ein betroffenes Kind in den letzten 15 Minuten
+-- SPERREN (Gegenprüfungen 1452 und 1459), Reihenfolge Kind-Zeile < Rundensperre < Karten, ERST DANACH lesen (Protokoll, Eignung, Stufen):
+--   1. Zeile des Kindes in schule.lernender, je aktivem Kind aufsteigend, FOR NO KEY UPDATE. plan_setzen_intern (LB-3, auch der Rückgängig-Weg im selben Schritt) nimmt dieselbe Zeile mit
+--      FOR UPDATE zuerst und setzt danach Karten zurück; beide Arten stehen im Konflikt, Planspeichern und dieses Paket sind je Kind also serialisiert. NO KEY UPDATE statt UPDATE, damit
+--      die Schlüssel-Freigabe der Fremdschlüssel (Antwort-Einträge wie Sterne/abgelegt) nicht blockiert: sonst könnte eine Antwort, die ihre Karte hält und auf die Kind-Zeile wartet,
+--      mit uns (Kind-Zeile gehalten, Karte erwartet) in einen Deadlock laufen.
+--   2. Rundensperre je Kind (schule.wdh_runde_sperre), danach ALLE Karten der Kinder FOR UPDATE (Kind, einheit_id, lernziel) – wie wdh_runde_holen, Neuverteilung und Rückweg der Staffel
+--      (WD-5, wdh_staffel_strecken: Rundensperre, dann alle Karten des Kindes in dieser Reihenfolge; sie nehmen die Kind-Zeile nicht).
+--   Reihenfolge der anderen Wege: plan_setzen_intern Kind-Zeile, dann Karten (keine Rundensperre); karte_buchen, misch_buchen (UPDATE der Karte) und versuch_test_wdh nur die eigene Karte.
+--   Jeder Weg nimmt höchstens diese Ebenen und nie in umgekehrter Folge: kein Zyklus. Planänderungen und Rückgängig, die vor unserer Sperre fertig sind, sind sichtbar (Einträge werden
+--   erst NACH den Sperren gelesen); spätere warten bis zum Ende dieser Transaktion und setzen dann nach eigenem Protokolleintrag zurück.
+--   READ COMMITTED; lock_timeout 3 s: Sperrkonflikt = Abbruch ohne Änderung. Abbruch auch, wenn ein betroffenes Kind in den letzten 15 Minuten
 -- geantwortet hat oder ein Test läuft. Eine do-Anweisung = eine Transaktion.
 do $wr3$
 declare
   v_wahl bigint[] := '{272}';   -- <<< HIER wählen: 272 allein = Standard; 274 / 108 nur auf Ansage ergänzen
   fehler text[] := '{}'; r record; v_kurz text := ''; v_vor jsonb; v_nach jsonb; n int := 0; v_t text; v_kinder bigint[]; v_alle bigint[]; v_k jsonb; v_info text;
-  v_fa_vor jsonb := '{}'::jsonb; v_rg_vor jsonb := '{}'::jsonb; v_bk_vor jsonb := '{}'::jsonb; v_fv jsonb; v_rg int; v_gef bigint[]; v_abg_vor bigint; v_st_vor text; i int;
+  v_fa_vor jsonb := '{}'::jsonb; v_rg_vor jsonb := '{}'::jsonb; v_bk_vor jsonb := '{}'::jsonb; v_fv jsonb; v_rg int; v_gef bigint[]; v_r1 int; v_abg_vor bigint; v_st_vor text; i int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.karte_wdh_ereignis()')) is distinct from '80e2d20d3df01cae6795a2be342f19ad' then
@@ -57,10 +66,11 @@ begin
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: Transaktion nicht READ COMMITTED'; end if;
   v_alle := array(select l.id from schule.lernender l where l.aktiv and not l.ist_test order by l.id);
   begin
+    perform 1 from schule.lernender l where l.id = any(v_alle) order by l.id for no key update;
     foreach n in array coalesce(v_alle, '{}') loop perform schule.wdh_runde_sperre(n); end loop;
     perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update;
   exception when lock_not_available then
-    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Karten oder Runde eines Kindes gerade in Benutzung) – später erneut';
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Kind, Karten oder Runde gerade in Benutzung, z. B. Planspeichern) – später erneut';
   end;
   -- erst jetzt (unter Sperre): Einträge nach Merkmalen finden und gegen die Erwartung prüfen
   v_gef := array(select q.id from (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a
@@ -75,9 +85,9 @@ begin
                   (select count(*) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object' and (y->'vorher'->>'wdh_stufe')::int > 0) mit_ist,
                   (select coalesce(sum((y->'vorher'->>'wdh_stufe')::int), 0) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object') summe_ist,
                   (select array_agg(distinct (y->>'einheit_id')::bigint order by (y->>'einheit_id')::bigint) from jsonb_array_elements(q.ereignis->'karten') y) einh
-             from (values (108, true, array[2]::bigint[], 8, 1, 2, '2026-11-20 12:53:49', '{"fertig_durch_abwahl": 1}'::jsonb),
-         (272, false, array[1]::bigint[], 13, 12, 30, '2026-11-28 05:46:54', '{"entfernt": 0, "fertig_durch_abwahl": 0, "karten_zurueck": 0, "wieder_offen": 0}'::jsonb),
-         (274, true, array[93]::bigint[], 7, 3, 5, '2026-11-28 08:34:38', '{"wieder_offen": 1}'::jsonb)) x(id, kind2, einheiten, karten, mit, summe, am_erw, kopf)
+             from (values (108, 2, array[2]::bigint[], 8, 1, 2, '2026-11-20 12:53:49', '{"fertig_durch_abwahl": 1}'::jsonb),
+         (272, 1, array[1]::bigint[], 13, 12, 30, '2026-11-28 05:46:54', '{"entfernt": 0, "fertig_durch_abwahl": 0, "karten_zurueck": 0, "wieder_offen": 0}'::jsonb),
+         (274, 2, array[93]::bigint[], 7, 3, 5, '2026-11-28 08:34:38', '{"wieder_offen": 1}'::jsonb)) x(id, kind, einheiten, karten, mit, summe, am_erw, kopf)
              join (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a
         where a.anlass = 'plan' and jsonb_typeof(a.ereignis->'karten') = 'array'
           and exists (select 1 from jsonb_array_elements(a.ereignis->'karten') x
@@ -89,7 +99,7 @@ begin
     if to_char(r.am at time zone 'UTC', 'YYYY-MM-DD HH24:MI:SS') <> r.am_erw then fehler := fehler || format('Eintrag %s: Zeit weicht ab', r.id); end if;
     if not (r.ereignis @> r.kopf) then fehler := fehler || format('Eintrag %s: Kopf (entfernt/wieder_offen/fertig_durch_abwahl …) weicht ab', r.id); end if;
     if coalesce((r.ereignis->>'zurueckgenommen')::boolean, false) then fehler := fehler || format('Eintrag %s: wurde zurückgenommen (Rückgängig) – dann ist nichts verloren', r.id); end if;
-    if (r.lernender_id = 2) <> r.kind2 then fehler := fehler || format('Eintrag %s: gehört zu Kind-ID %s, erwartet %s Kind 2 (ID 2)', r.id, r.lernender_id, case when r.kind2 then 'das' else 'nicht das' end); end if;
+    if r.lernender_id <> r.kind then fehler := fehler || format('Eintrag %s: gehört zu Kind-ID %s, erwartet Kind-ID %s', r.id, r.lernender_id, r.kind); end if;
   end loop;
   if cardinality(fehler) > 0 then raise exception 'WDH-R3 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
   -- Karten der Einträge mit Lage heute und Grund (unter Sperre gelesen); gewählte Einträge dürfen sich nicht überschneiden
@@ -101,6 +111,10 @@ begin
                when not k.sitzt then 'nicht_gelandet'
                when k.sitzt_am is distinct from (x->'vorher'->>'sitzt_am')::timestamptz then 'neu_gelandet'
                when exists (select 1 from schule.abgelegt g where g.lernender_id = e.lernender_id and g.bezug = 'etappe:' || (x->>'einheit_id') || ':' || (x->>'lernziel')) then 'abgelegt'
+               when exists (select 1 from schule.route_aenderung a2 cross join lateral jsonb_array_elements(a2.ereignis->'karten') x2
+                             where a2.anlass = 'plan' and a2.lernender_id = e.lernender_id and a2.id <> e.id and (a2.am, a2.id) > (e.am, e.id)
+                               and (x2->>'einheit_id')::bigint = (x->>'einheit_id')::bigint and x2->>'lernziel' = x->>'lernziel'
+                               and jsonb_typeof(x2->'vorher') = 'object' and coalesce((x2->'vorher'->>'wdh_stufe')::int, 0) > 0) then 'spaeter_zurueckgesetzt'
                when k.wdh_ab is null then 'ohne_wdh_ab'
                when k.wdh_ab < e.am then 'kein_reset_nachweis'
                when exists (select 1 from schule.wdh_runde_etappe re join schule.wdh_runde w on w.lernender_id = re.lernender_id and w.tag = re.tag
@@ -108,16 +122,22 @@ begin
                                and re.tag = schule.heute_tag(e.lernender_id) and re.bearbeitet_am is null and w.fertig_am is null) then 'in_runde'
                when k.wdh_stufe >= 4 then 'obergrenze'
                else 'ok' end grund,
-          least((x->'vorher'->>'wdh_stufe')::int, 4 - coalesce(k.wdh_stufe, 4)) n
+          least((x->'vorher'->>'wdh_stufe')::int, 4 - coalesce(k.wdh_stufe, 4)) n,
+          -- WDH-R1-Anspruch (eigene Landung, Art direkt/sauber, nicht gesetzt, nicht wieder gelandet, Vermerk vor_wd6 oder keiner), der wegen Stufe 0 offen blieb
+          coalesce(k.landung_art in ('direkt', 'sauber') and (k.wdh_erlass is null or k.wdh_erlass = '{"vor_wd6": true}'::jsonb)
+                   and k.gesetzt_am is null and k.wdh_gesetzt_am is null and not coalesce((k.landung->>'wieder_gelandet')::boolean, false)
+                   and (k.landung->>'am') is not null and (k.landung->>'am')::timestamptz = k.sitzt_am, false) r1
      from (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a
         where a.anlass = 'plan' and jsonb_typeof(a.ereignis->'karten') = 'array'
           and exists (select 1 from jsonb_array_elements(a.ereignis->'karten') x
                        where jsonb_typeof(x->'vorher') = 'object' and coalesce((x->'vorher'->>'wdh_stufe')::int, 0) > 0)) e cross join lateral jsonb_array_elements(e.ereignis->'karten') x
      left join schule.karte_stand k on k.lernender_id = e.lernender_id and k.einheit_id = (x->>'einheit_id')::bigint and k.lernziel = x->>'lernziel'
     where jsonb_typeof(x->'vorher') = 'object' and (x->'vorher'->>'wdh_stufe')::int > 0) c);
-  if exists (select 1 from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int) where c.eid = any(v_wahl) group by c.l, c.einheit_id, c.lernziel having count(*) > 1) then
+  if exists (select 1 from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) where c.eid = any(v_wahl) group by c.l, c.einheit_id, c.lernziel having count(*) > 1) then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: eine Etappe steht in mehreren gewählten Einträgen'; end if;
-  v_kinder := array(select distinct c.l from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int) where c.eid = any(v_wahl) order by 1);
+  v_kinder := array(select distinct c.l from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) where c.eid = any(v_wahl) order by 1);
+  -- Gegenprüfung 1459: zurückgegebene Etappen dürfen keinen offenen WDH-R1-Anspruch haben (sonst neu entscheiden)
+  v_r1 := (select count(*) from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) where c.eid = any(v_wahl) and c.grund = 'ok' and c.r1);
   if exists (select 1 from schule.versuch v where v.lernender_id = any(v_kinder) and v.am > now() - interval '15 minutes')
      or exists (select 1 from schule.testsitzung t where t.lernender_id = any(v_kinder) and t.status = 'laeuft') then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
@@ -125,8 +145,8 @@ begin
   v_info := (select string_agg(format('E%s%s ok%s/%s von %s/%s%s', q.eid, case when q.eid = any(v_wahl) then '' else '(nicht gewählt)' end, q.ok, q.stufen, q.karten, q.verloren,
                                       case when q.gruende is not null then ' [' || q.gruende || ']' else '' end), '; ' order by q.eid)
                from (select c.eid, count(*) filter (where c.grund = 'ok') ok, coalesce(sum(c.n) filter (where c.grund = 'ok'), 0) stufen, count(*) karten, sum(c.verloren) verloren,
-                            (select string_agg(g.grund || g.cnt, ' ' order by g.grund) from (select c2.grund, count(*) cnt from jsonb_to_recordset(v_k) as c2(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int) where c2.eid = c.eid and c2.grund <> 'ok' group by 1) g) gruende
-                       from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int) group by c.eid) q);
+                            (select string_agg(g.grund || g.cnt, ' ' order by g.grund) from (select c2.grund, count(*) cnt from jsonb_to_recordset(v_k) as c2(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) where c2.eid = c.eid and c2.grund <> 'ok' group by 1) g) gruende
+                       from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) group by c.eid) q);
   foreach n in array coalesce(v_kinder, '{}') loop
     v_fa_vor := v_fa_vor || jsonb_build_object(n::text, (select count(*) from schule.karte_stand k where k.lernender_id = n and schule.karte_faellig(k)));
     v_rg := null;
@@ -143,7 +163,7 @@ begin
   v_st_vor := (select count(*) || '/' || coalesce(sum(menge), 0) from schule.sterne);
   -- zurückgeben (je Etappe)
   n := 0;
-  for r in select c.* from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int) where c.eid = any(v_wahl) and c.grund = 'ok' order by c.l, c.einheit_id, c.lernziel loop
+  for r in select c.* from jsonb_to_recordset(v_k) as c(eid bigint, l bigint, einheit_id bigint, lernziel text, verloren int, alt_stufe int, grund text, n int, r1 boolean) where c.eid = any(v_wahl) and c.grund = 'ok' order by c.l, c.einheit_id, c.lernziel loop
     declare k schule.karte_stand; v_neu smallint; v_diff smallint; v_war boolean;
     begin
       select * into k from schule.karte_stand x where x.lernender_id = r.l and x.einheit_id = r.einheit_id and x.lernziel = r.lernziel for update;
@@ -181,9 +201,9 @@ begin
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: eine Etappe wäre durch das Paket früher fällig geworden'; end if;
   if exists (select 1 from unnest(v_kinder) x where (select count(*) from schule.karte_stand k where k.lernender_id = x and schule.karte_faellig(k)) > (v_fa_vor->>(x::text))::int) then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: mehr fällige Etappen als vorher'; end if;
-  v_kurz := format('%s Etappen, %s Stufen zurückgegeben%s; je Kind: %s; Einträge: %s', n,
+  v_kurz := format('%s Etappen, %s Stufen zurückgegeben%s; R1-Anspruch offen: %s; je Kind: %s; Einträge: %s', n,
     (select coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int), 0) from schule.wdh_zurueckgabe_sicherung z where z.lauf = 'wdh_r3' and z.am = now()),
-    case when n = 0 then ' (schon gelaufen oder nichts zu tun)' else '' end,
+    case when n = 0 then ' (schon gelaufen oder nichts zu tun)' else '' end, v_r1,
     coalesce((select string_agg(q.t, '; ' order by q.l) from (
       select z.lernender_id l, format('K%s E%s/S%s %s fäl%s>%s rd%s>%s in(1-5/6-10/11-20/>20) %s>%s', z.lernender_id, count(*),
                sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int),

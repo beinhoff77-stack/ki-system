@@ -6,9 +6,16 @@ declare z record; n int := 0; n_b int := 0; v_m int; v_bleibt text := ''; v_s in
 begin
   perform set_config('lock_timeout', '3s', true);
   if to_regclass('schule.wdh_rueckwirkung_sicherung') is null then raise exception 'WDH-R1 RÜCKNAHME ABBRUCH – nichts geändert: WDH-R1 ist nicht eingespielt'; end if;
-  for z in select distinct lernender_id from schule.wdh_rueckwirkung_sicherung where lauf = 'wdh_r1' and zurueck_am is null order by 1 loop
-    perform schule.wdh_runde_sperre(z.lernender_id);
-  end loop;
+  -- erst sperren, dann lesen (wie das Einspielen): Rundensperre je Kind, dann die betroffenen Karten FOR UPDATE in fester Reihenfolge; Sperrkonflikt = Abbruch ohne Änderung
+  begin
+    for z in select distinct lernender_id from schule.wdh_rueckwirkung_sicherung where lauf = 'wdh_r1' and zurueck_am is null order by 1 loop
+      perform schule.wdh_runde_sperre(z.lernender_id);
+    end loop;
+    perform 1 from schule.karte_stand k join schule.wdh_rueckwirkung_sicherung s on s.lernender_id = k.lernender_id and s.einheit_id = k.einheit_id and s.lernziel = k.lernziel
+     where s.lauf = 'wdh_r1' and s.zurueck_am is null order by k.lernender_id, k.einheit_id, k.lernziel for update of k;
+  exception when lock_not_available then
+    raise exception 'WDH-R1 RÜCKNAHME ABBRUCH – nichts geändert: Sperrkonflikt (Karten oder Runde gerade in Benutzung) – später erneut';
+  end;
   if exists (select 1 from schule.versuch v where v.lernender_id in (select lernender_id from schule.wdh_rueckwirkung_sicherung where lauf = 'wdh_r1' and zurueck_am is null)
               and v.am > now() - interval '15 minutes') then
     raise exception 'WDH-R1 RÜCKNAHME ABBRUCH – nichts geändert: ein Kind übt gerade – später erneut'; end if;

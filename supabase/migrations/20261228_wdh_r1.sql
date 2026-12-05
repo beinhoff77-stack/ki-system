@@ -5,13 +5,17 @@
 -- Geändert nur wdh_stufe, wdh_lerntage, faellig_am, wdh_erlass, wdh_sprung, wdh_ab in schule.karte_stand. Fälligkeit: nie früher als bisher – der bisherige Fälligkeitspunkt rückt um die Differenz der
 -- Standardabstände nach hinten (wdh_lerntage + Differenz, faellig_am + Differenz Tage, wdh_ab bleibt); schon fällige warten ab jetzt die Differenz (wdh_ab = jetzt). Sicherung: schule.wdh_rueckwirkung_sicherung (lauf wdh_r1).
 -- Vorbedingungen: md5 von schule.karte_wdh_ereignis(), schule.karte_faellig(schule.karte_stand), schule.karte_wdh_in(schule.karte_stand), schule.wdh_runde_sperre(bigint); Trigger auf karte_stand: außer karte_wdh_ereignis keiner, der auf diese Spalten reagiert.
--- Übersprungen (und gemeldet): ohne wdh_ab, Etappe in einer offenen Runde von heute, Obergrenze schon erreicht.
--- Abbruch: ein betroffenes Kind hat in den letzten 15 Minuten geantwortet oder ein Test läuft. Sperre je Kind wie die Runde (schule.wdh_runde_sperre).
+-- Übersprungen (und gemeldet): ohne wdh_ab, Etappe in der heutigen OFFENEN Runde (wdh_runde.fertig_am leer, Eintrag nicht bearbeitet), Obergrenze schon erreicht.
+-- Abbruch: ein betroffenes Kind hat in den letzten 15 Minuten geantwortet oder ein Test läuft; Sperrkonflikt (siehe unten). Sperre je Kind wie die Runde (schule.wdh_runde_sperre), danach alle Karten (FOR UPDATE).
+-- SCHREIB-RENNEN (Gegenprüfung 1452): Die 15-Minuten-Prüfung und der Advisory Lock allein schützen nicht – karte_buchen/misch_buchen nehmen den Runden-Lock nicht. Darum zu Beginn ALLE Karten der
+-- aktiven Kinder (ohne Testkind) in fester Reihenfolge mit FOR UPDATE sperren und ERST DANACH Kandidaten, Eignung, Stufe und Sprungzahl lesen; die Buchungsfunktionen bleiben unverändert.
+-- Begründung: Jede Buchung sperrt ihre Karte vor dem Schreiben. Vor unserer Sperre fertige Buchungen sind sichtbar und gehen in die Rechnung ein, spätere warten bis zum Ende dieser Transaktion.
+-- Zwischen Auswahl und Schreiben liegt daher kein fremder Schreibvorgang auf einer Karte. lock_timeout 3 s: bei Sperrkonflikt Abbruch ohne Änderung.
 -- Einmalig: ein zweiter Lauf ändert nichts. Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
 do $wr1$
 declare
   fehler text[] := '{}'; r record; v_kurz text := ''; v_vor jsonb; v_nach jsonb; n int := 0; n_s int; v_fa_vor jsonb := '{}'::jsonb; v_t text; v_kinder bigint[];
-  v_rg_vor jsonb := '{}'::jsonb; v_rg int; v_fv jsonb; v_bk_vor jsonb := '{}'::jsonb;
+  v_rg_vor jsonb := '{}'::jsonb; v_rg int; v_fv jsonb; v_bk_vor jsonb := '{}'::jsonb; v_alle bigint[];
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.karte_wdh_ereignis()')) is distinct from '80e2d20d3df01cae6795a2be342f19ad' then
@@ -43,7 +47,22 @@ begin
     if exists (select 1 from pg_roles where rolname = 'council_mcp') then execute 'revoke all on table schule.wdh_rueckwirkung_sicherung from council_mcp'; end if;
     execute $x$comment on table schule.wdh_rueckwirkung_sicherung is 'WDH-R1: Stand je Etappe vor/nach der Rückwirkung des Erlasses (Rücknahme: tools/tests/aus/wdh_r1_ruecknahme.sql)'$x$;
   end if;
-  -- betroffene Kinder: Sperre je Kind wie die Runde, dann „übt gerade?“ / Test läuft
+  -- Schreib-Rennen (Gegenprüfung 1452): ERST sperren, DANACH lesen. Bis hierher wurde keine Zeile von karte_stand gelesen. Jetzt: Rundensperre je aktivem Kind (aufsteigend),
+  -- dann ALLE Karten dieser Kinder mit FOR UPDATE in fester Reihenfolge (Kind, einheit_id, lernziel – wie wdh_staffel_strecken). karte_buchen/misch_buchen sperren ihre Karte
+  -- ebenfalls mit FOR UPDATE und schreiben erst danach: eine Buchung, die vor unserer Sperre fertig ist, ist (READ COMMITTED, neue Momentaufnahme je Anweisung) in allem Folgenden
+  -- sichtbar; eine, die später kommt, wartet auf unsere Transaktion. Es kann also KEIN Versuch mehr zwischen Auswahl und Schreiben liegen. Zeitüberschreitung (3 s) = sauberer
+  -- Abbruch, alles in einer Transaktion, nichts geändert. Neu angelegte Karten kann die Zeilensperre nicht erfassen; sie können aber nie Kandidat sein (Vermerk vor_wd6 wird
+  -- nirgends neu geschrieben, Teil B nur bei bestehendem gesetzt_am).
+  if current_setting('transaction_isolation') <> 'read committed' then
+    raise exception 'WDH-R1 ABBRUCH – nichts geändert: Transaktion nicht READ COMMITTED'; end if;
+  v_alle := array(select l.id from schule.lernender l where l.aktiv and not l.ist_test order by l.id);
+  begin
+    foreach n in array coalesce(v_alle, '{}') loop perform schule.wdh_runde_sperre(n); end loop;
+    perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update;
+  exception when lock_not_available then
+    raise exception 'WDH-R1 ABBRUCH – nichts geändert: Sperrkonflikt (Karten oder Runde eines Kindes gerade in Benutzung) – später erneut';
+  end;
+  -- erst jetzt (unter Sperre): betroffene Kinder bestimmen, dann „übt gerade?“ / Test läuft
   v_kinder := array(select distinct c.lernender_id from (select k.lernender_id, k.einheit_id, k.lernziel, t.teil, t.art, k.wdh_stufe alt_stufe, k.wdh_sprung alt_sprung, k.wdh_ab,
          least(t.soll, greatest(schule.wd_regel('wdh_spruenge_max', 2) - coalesce(k.wdh_sprung, 0), 0), 4 - k.wdh_stufe) n
     from schule.karte_stand k join schule.lernender l on l.id = k.lernender_id
@@ -54,7 +73,6 @@ begin
                                case when k.gesetzt_am is not null then 2 when k.landung_art = 'direkt' then schule.wd_regel('wdh_erlass_direkt', 2)
                                     else schule.wd_regel('wdh_erlass_sauber', 1) end soll) t
    where l.aktiv and not l.ist_test and k.sitzt and t.teil is not null) c order by 1);
-  foreach n in array coalesce(v_kinder, '{}') loop perform schule.wdh_runde_sperre(n); end loop;
   if exists (select 1 from schule.versuch v where v.lernender_id = any(v_kinder) and v.am > now() - interval '15 minutes')
      or exists (select 1 from schule.testsitzung t where t.lernender_id = any(v_kinder) and t.status = 'laeuft') then
     raise exception 'WDH-R1 ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
@@ -74,8 +92,9 @@ begin
   -- ändern (je Etappe; übersprungen: ohne wdh_ab, in offener Runde von heute, n = 0)
   n := 0; n_s := 0;
   for r in select c.*, (c.wdh_ab is null) ohne_ab,
-                  exists (select 1 from schule.wdh_runde_etappe re where re.lernender_id = c.lernender_id and re.einheit_id = c.einheit_id and re.lernziel = c.lernziel
-                            and re.tag = schule.heute_tag(c.lernender_id) and re.bearbeitet_am is null) in_runde
+                  exists (select 1 from schule.wdh_runde_etappe re join schule.wdh_runde w on w.lernender_id = re.lernender_id and w.tag = re.tag
+                          where re.lernender_id = c.lernender_id and re.einheit_id = c.einheit_id and re.lernziel = c.lernziel
+                            and re.tag = schule.heute_tag(c.lernender_id) and re.bearbeitet_am is null and w.fertig_am is null) in_runde
              from (select k.lernender_id, k.einheit_id, k.lernziel, t.teil, t.art, k.wdh_stufe alt_stufe, k.wdh_sprung alt_sprung, k.wdh_ab,
          least(t.soll, greatest(schule.wd_regel('wdh_spruenge_max', 2) - coalesce(k.wdh_sprung, 0), 0), 4 - k.wdh_stufe) n
     from schule.karte_stand k join schule.lernender l on l.id = k.lernender_id

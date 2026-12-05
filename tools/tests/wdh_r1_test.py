@@ -8,10 +8,12 @@ Teil 2 (lokales PostgreSQL, NACHBAU – NICHT die echte Datenbank): WD-6-Nachbau
 Aufruf: python3 -I tools/tests/wdh_r1_test.py   (endet mit OK)
 """
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent.parent
@@ -72,6 +74,10 @@ LAGE = (
     + karte(2, 12, 'Q', 0, None, gesetzt=True, ab_tage=6, lerntage=12)
     # Altweg (wdh_lerntage leer, nur faellig_am in 5 Tagen): Kind 1 10/B sauber Stufe 1
     + karte(1, 10, 'B', 1, 'sauber', altweg=True, faellig_tage=5)
+    # Rundenfilter (Gegenprüfung 1452): Eintrag 1/12/S steht unbearbeitet in einer GESCHLOSSENEN Runde von heute (fertig_am gesetzt) -> wird NICHT übersprungen
+    + karte(1, 12, 'S', 2, 'direkt')
+    + "insert into schule.wdh_runde (lernender_id, tag, ziel, faellig, fertig_am) values (1, schule.heute_tag(1), 1, 1, now() - interval '1 hour') on conflict do nothing;\n"
+    + "insert into schule.wdh_runde_etappe (lernender_id, tag, nr, einheit_id, lernziel) values (1, schule.heute_tag(1), 1, 12, 'S');\n"
     # Testkind
     + karte(3, 10, 'A', 2, 'direkt')
     + "insert into schule.wdh_runde (lernender_id, tag, ziel, faellig) values (2, schule.heute_tag(2), 1, 1) on conflict do nothing;\n"
@@ -84,6 +90,66 @@ def zustand(pg):
                                                          "'sprung', wdh_sprung, 'lt', wdh_lerntage, 'erlass', wdh_erlass, 'faellig', schule.karte_faellig(k), 'ab', extract(epoch from wdh_ab), "
                                                          "'fa', extract(epoch from faellig_am)))::text "
                                                          "from schule.karte_stand k where sitzt;")}
+
+
+def blocker(pg, sql, sekunden):
+    """Zweite Verbindung: eigene Transaktion, nimmt die Sperre (sql) und hält sie `sekunden` Sekunden, dann commit. Kehrt zurück, wenn die Sperre gehalten wird."""
+    f = Path(pg.dir) / 'blocker.sql'
+    f.write_text(f"begin;\n{sql}\nselect pg_sleep({sekunden}) /* BLOCKER_MARKE */;\ncommit;\n", encoding='utf-8'); os.chmod(f, 0o644)
+    prozess = subprocess.Popen([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-f', str(f)],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    for _ in range(100):
+        if text(pg, "select count(*) from pg_stat_activity where state = 'active' and query like '%BLOCKER_MARKE%' and query not like '%pg_stat_activity%';") == '1':
+            break
+        time.sleep(0.05)
+    else:
+        raise AssertionError('Blocker hält keine Sperre')
+    return prozess
+
+
+FORTSETZUNG = """
+do $f$
+declare ok text := ''; e jsonb; k schule.karte_stand; n int;
+begin
+  -- fällig machen (Lerntage-Weg): Beginn weit zurück, alles andere (Vermerk!) bleibt wie nach R1
+  update schule.karte_stand set wdh_ab = now() - interval '30 days', wdh_lerntage = 1, faellig_am = now() - interval '29 days'
+   where (lernender_id, einheit_id, lernziel) in ((1, 10, 'B'), (1, 10, 'A'), (1, 11, 'Y'), (2, 10, 'A'));
+  -- 1) sauber/R1, Stufe 2 -> richtige Antwort: Stufe 3, Vermerk unverändert, KEIN zweiter Erlass, nur die normalen Wiederholungs-Sterne
+  select * into k from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';
+  if k.wdh_stufe <> 2 or k.wdh_erlass->>'weg' <> 'rueckwirkung' or not schule.karte_faellig(k) then raise exception 'FORTSETZUNG ABBRUCH 1 Ausgangslage %', to_jsonb(k); end if;
+  insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, client_id) values (1, 111, true, 0, 1, now(), 'fort1');
+  select * into k from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';
+  if k.wdh_stufe <> 3 or k.wdh_sprung <> 1 or k.wdh_erlass->>'weg' <> 'rueckwirkung' or (k.wdh_erlass->>'erlassen')::int <> 1 then raise exception 'FORTSETZUNG ABBRUCH 1 Karte %', to_jsonb(k); end if;
+  e := current_setting('schule.wdh_ergebnis')::jsonb;
+  if e->>'erlassen' is not null or (e->>'bestanden')::boolean is not true or (e->>'stufe_neu')::int <> 3 then raise exception 'FORTSETZUNG ABBRUCH 1 Ergebnis %', e; end if;
+  if (select count(*) from schule.sterne s where s.lernender_id = 1 and s.bezug like 'wdh_erlass:10:B:%') <> 0
+     or (select count(*) from schule.sterne s where s.lernender_id = 1 and s.bezug like 'wdh:10:B:%') <> 1 then raise exception 'FORTSETZUNG ABBRUCH 1 Sterne'; end if;
+  ok := ok || ' sauber->Stufe3 ohne zweiten Erlass;';
+  -- 2) gesetzt/R1 (Kind 2), Stufe 2 -> richtig: Stufe 3, kein Erlass-Sterne-Eintrag
+  insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, client_id) values (2, 101, true, 0, 1, now(), 'fort2');
+  select * into k from schule.karte_stand where lernender_id = 2 and einheit_id = 10 and lernziel = 'A';
+  if k.wdh_stufe <> 3 or k.wdh_erlass->>'art' <> 'gesetzt' or (select count(*) from schule.sterne s where s.lernender_id = 2 and s.bezug like 'wdh_erlass:%') <> 0 then
+    raise exception 'FORTSETZUNG ABBRUCH 2 Karte %', to_jsonb(k); end if;
+  ok := ok || ' gesetzt->Stufe3;';
+  -- 3) direkt/R1 auf Stufe 4 (nie abgelegt durch das Paket): echte fünfte Wiederholung bestanden -> jetzt abgelegt, Vermerk unberührt
+  if (select count(*) from schule.abgelegt where lernender_id = 1 and bezug = 'etappe:10:A') <> 0 then raise exception 'FORTSETZUNG ABBRUCH 3 schon abgelegt'; end if;
+  insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, client_id) values (1, 101, true, 0, 1, now(), 'fort3');
+  if (select count(*) from schule.abgelegt where lernender_id = 1 and bezug = 'etappe:10:A') <> 1 then raise exception 'FORTSETZUNG ABBRUCH 3 nicht abgelegt'; end if;
+  ok := ok || ' Stufe4->abgelegt erst mit der echten 5. Wiederholung;';
+  -- 4) direkt/R1, Stufe 4, falsche Antwort: normaler Rückfall um eine Stufe, Vermerk bleibt, kein neuer Erlass
+  insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, am, client_id) values (1, 211, false, 0, 1, now(), 'fort4');
+  select * into k from schule.karte_stand where lernender_id = 1 and einheit_id = 11 and lernziel = 'Y';
+  if k.wdh_erlass->>'weg' <> 'rueckwirkung' or k.wdh_sprung <> 1 or (select count(*) from schule.sterne s where s.lernender_id = 1 and s.bezug like 'wdh_erlass:11:Y:%') <> 0 then
+    raise exception 'FORTSETZUNG ABBRUCH 4 Karte %', to_jsonb(k); end if;
+  ok := ok || ' Fehler lässt den Vermerk unberührt;';
+  -- 5) neue Landung setzt den Vermerk zurück (Anspruch neu): sitzt_am ändern -> wdh_erlass null, wdh_sprung 0
+  update schule.karte_stand set sitzt_am = now() where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';
+  select * into k from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';
+  if k.wdh_erlass is not null or k.wdh_sprung <> 0 then raise exception 'FORTSETZUNG ABBRUCH 5 Karte %', to_jsonb(k); end if;
+  ok := ok || ' neue Landung setzt zurück;';
+  raise exception 'FORTSETZUNG OK –%', ok;
+end $f$;
+"""
 
 
 def variante(live):
@@ -118,20 +184,40 @@ def teil2():
         pg.sql("update schule.versuch set am = now() - interval '1 day' where client_id = 'jetzt';")
         vorher = zustand(pg)
         sterne0 = text(pg, "select coalesce(sum(menge), 0) from schule.sterne;")
+        # Schreib-Rennen (Gegenprüfung 1452) a) zweite Verbindung hält EINE Kartenzeile gesperrt -> sauberer Abbruch nach lock_timeout, nichts geändert, Sicherungstabelle nicht angelegt
+        b = blocker(pg, "update schule.karte_stand set wdh_stufe = wdh_stufe where lernender_id = 2 and einheit_id = 12 and lernziel = 'Q';", 6)
+        t0 = time.time()
+        o = fehlerzeile(pg.paket(v['wdh_r1_einspielen.sql'], 'ERROR:'))
+        dt = time.time() - t0
+        b.wait()
+        assert 'Sperrkonflikt' in o and 2.5 < dt < 5.5, (o, dt)
+        assert zustand(pg) == vorher and text(pg, "select coalesce(sum(menge), 0) from schule.sterne;") == sterne0
+        assert text(pg, "select to_regclass('schule.wdh_rueckwirkung_sicherung') is null;") == 't', 'Abbruch rollt auch die Sicherungstabelle zurück'
+        # a2) dasselbe mit gesperrter Rundensperre eines Kindes (Runde startet gerade)
+        b = blocker(pg, "select schule.wdh_runde_sperre(2);", 6)
+        o = fehlerzeile(pg.paket(v['wdh_r1_einspielen.sql'], 'ERROR:')); b.wait()
+        assert 'Sperrkonflikt' in o and zustand(pg) == vorher, o
+        # b) zweite Verbindung bucht VOR der Sperre (Karte gesperrt, committet während das Paket wartet): Probe rechnet mit dem neuen Stand (1/10/A Stufe 2 -> 3: nur noch 1 erlassen)
+        b = blocker(pg, "update schule.karte_stand set wdh_stufe = 3 where lernender_id = 1 and einheit_id = 10 and lernziel = 'A';", 2)
+        o = fehlerzeile(pg.paket(v['wdh_r1_probe.sql'], 'ERROR:')); b.wait()
+        assert 'WDH-R1 PROBELAUF bestanden' in o and 'K1 A5/6 B0/0 St60 1>2:1,2>3:1,2>4:1,3>4:2 fäl' in o, o
+        pg.sql("update schule.karte_stand set wdh_stufe = 2 where lernender_id = 1 and einheit_id = 10 and lernziel = 'A';")
+        assert zustand(pg) == vorher, 'Stand für die weiteren Tests wiederhergestellt'
+        print('Schreib-Rennen bestanden: gesperrte Karte -> Abbruch ohne Änderung (%.1f s), gesperrte Rundensperre -> Abbruch, Buchung vor der Sperre -> Paket rechnet mit neuem Stand' % dt)
         # Probe
         o = fehlerzeile(pg.paket(v['wdh_r1_probe.sql'], 'ERROR:'))
         assert 'WDH-R1 PROBELAUF bestanden' in o, o
-        assert 'K1 gr A4/5 B0/0 | st A1/2 B0/0' in o and 'K2 gr A2/3 B5/10 | st A1/2 B5/10' in o, o   # Kandidaten vor den Ausschlüssen (Runde, ohne wdh_ab)
-        assert 'K1 A4/5 B0/0 St50 1>2:1,2>3:1,2>4:1,3>4:1 fäl' in o and 'K2 A1/2 B4/8 St20 0>2:2,1>3:2,2>4:1 fäl' in o and 'in(1-5/6-10/11-20/>20)' in o, o
+        assert 'K1 gr A5/7 B0/0 | st A1/2 B0/0' in o and 'K2 gr A2/3 B5/10 | st A1/2 B5/10' in o, o   # Kandidaten vor den Ausschlüssen (Runde, ohne wdh_ab)
+        assert 'K1 A5/7 B0/0 St70 1>2:1,2>3:1,2>4:2,3>4:1 fäl' in o and 'K2 A1/2 B4/8 St20 0>2:2,1>3:2,2>4:1 fäl' in o and 'in(1-5/6-10/11-20/>20)' in o, o
         assert all(int(a) >= int(b) for a, b in re.findall(r'fäl(\d+)>(\d+)', o)), 'nie mehr fällig'
         assert zustand(pg) == vorher and text(pg, "select coalesce(sum(menge), 0) from schule.sterne;") == sterne0, 'Probe zurückgerollt'
         print('Probe bestanden und zurückgerollt:', o[o.index('WDH-R1'):][:400])
         # Einspielen
         out = pg.paket(v['wdh_r1_einspielen.sql'])
-        assert 'WDH-R1 9 Etappen, 70 Sterne' in out, out[-600:]
-        assert 'ohne_wdh_ab:2/11/Y' in out and 'in_runde:2/12/P' in out and 'obergrenze:1/12/R' in out, out[-600:]
+        assert 'WDH-R1 10 Etappen, 90 Sterne' in out, out[-600:]
+        assert 'ohne_wdh_ab:2/11/Y' in out and 'in_runde:2/12/P' in out and 'obergrenze:1/12/R' in out and 'in_runde:1/12/S' not in out, out[-600:]   # S: Runde geschlossen -> verarbeitet
         z = zustand(pg)
-        erwartet = {(1, 10, 'A'): (4, 2), (1, 10, 'B'): (2, 1), (1, 11, 'Y'): (4, 1), (1, 12, 'P'): (3, 2),
+        erwartet = {(1, 10, 'A'): (4, 2), (1, 10, 'B'): (2, 1), (1, 11, 'Y'): (4, 1), (1, 12, 'P'): (3, 2), (1, 12, 'S'): (4, 2),
                     (2, 10, 'A'): (2, 2), (2, 10, 'B'): (4, 2), (2, 10, 'C'): (3, 2), (2, 11, 'X'): (3, 2), (2, 12, 'Q'): (2, 2)}
         A = (1, 3, 7, 14, 30)
         for k, (st, sp) in erwartet.items():
@@ -149,9 +235,9 @@ def teil2():
             assert z[k] == vorher[k], k
         assert z[(2, 10, 'A')]['erlass']['art'] == 'gesetzt' and z[(2, 10, 'A')]['erlass']['sterne'] == 0 and z[(1, 10, 'A')]['erlass']['sterne'] == 20
         assert z[(2, 10, 'B')]['erlass']['vorher'] == {'vor_wd6': True}
-        # Sterne nur A: 1/10A 20, 1/10B 10, 1/11Y 10, 1/12P 10 (direkt, sprung 1 -> 1 erlassen), 2/11X 20 = 70; B ohne Sterne
+        # Sterne nur A: 1/10A 20, 1/10B 10, 1/11Y 10, 1/12P 10 (direkt, sprung 1 -> 1 erlassen), 1/12S 20 (geschlossene Runde: nicht übersprungen), 2/11X 20 = 90; B ohne Sterne
         assert text(pg, "select string_agg(lernender_id || ':' || menge, ',' order by lernender_id, bezug) from schule.sterne where bezug like 'wdh_r1:%';") \
-            == '1:20,1:10,1:10,1:10,2:20'
+            == '1:20,1:10,1:10,1:10,1:20,2:20'
         assert text(pg, "select count(*) from schule.abgelegt;") == '0'
         # nie früher fällig: keine Etappe nachher fällig, die vorher nicht fällig war
         assert not [k for k in z if z[k]['faellig'] and not vorher[k]['faellig']]
@@ -159,10 +245,16 @@ def teil2():
         assert 'WDH-R1 0 Etappen, 0 Sterne (schon gelaufen oder nichts zu tun)' in pg.paket(v['wdh_r1_einspielen.sql'])
         print('Einspielen bestanden: direkt/sauber/sprung/Obergrenze 4, gesetzte ohne Sterne, sturm/ohne Art/Stufe 0/ohne wdh_ab/in Runde/Testkind unverändert, '
               'Fälligkeit nie früher (gestaffelt 12 -> 18, schon fällige warten die Differenz ab jetzt, Altweg verschoben), nichts abgelegt; Zweitlauf nichts')
+        # Weiterverwendung des Vermerks nach R1 (Gegenprüfung 1452, Punkt 3): echte Buchungen über versuch -> karte_buchen -> Trigger karte_wdh_ereignis; alles wird zurückgerollt
+        o = pg.sql(FORTSETZUNG, 'FORTSETZUNG OK')
+        print('Fortsetzung bestanden:', fehlerzeile(o)[-260:])
         # Rücknahme: eine Etappe seither verändert -> bleibt; übrige zurück, Sterne gegengebucht
         pg.sql("update schule.karte_stand set wdh_stufe = 1 where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
+        b = blocker(pg, "update schule.karte_stand set wdh_stufe = wdh_stufe where lernender_id = 2 and einheit_id = 12 and lernziel = 'Q';", 5)
+        assert 'Sperrkonflikt' in fehlerzeile(pg.paket(v['wdh_r1_ruecknahme.sql'], 'ERROR:')); b.wait()
+        assert text(pg, "select count(*) from schule.wdh_rueckwirkung_sicherung where zurueck_am is not null;") == '0', 'Rücknahme-Abbruch ändert nichts'
         out = pg.paket(v['wdh_r1_ruecknahme.sql'])
-        assert 'WDH-R1 RÜCKNAHME 8 Etappen zurückgesetzt' in out and '1 seither verändert und belassen: 1/10/B' in out, out[-400:]
+        assert 'WDH-R1 RÜCKNAHME 9 Etappen zurückgesetzt' in out and '1 seither verändert und belassen: 1/10/B' in out, out[-400:]
         z2 = zustand(pg)
         for k in erwartet:
             if k != (1, 10, 'B'):

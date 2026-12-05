@@ -6482,9 +6482,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.11') && huelle.includes('./lernen-regeln.css?v=0.99.11'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.12') && huelle.includes('./lernen-regeln.css?v=0.99.12'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.11', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.12', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein

@@ -6531,7 +6531,7 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .wc-leiste button:disabled { background: var(--surface-muted); border-color: var(--border); color: var(--muted); opacity: 1; }
 .wc-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; z-index: 25; max-width: min(560px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; background: #22372e; color: #fff; padding: 6px 8px 6px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px #0004; }
 .wc-toast[hidden] { display: none; }
-.wc-toast.wc-toast-s4 { width: max-content; max-width: min(560px, calc(100vw - 24px)); } /* S4 (nur mit eingeschaltetem Schalter LERN_BESPR_NEHMEN_AN): lange Meldungen mit Knöpfen werden am Handy nicht mehr in eine schmale Spalte gedrückt (left: 50% allein ließ nur die halbe Breite) */
+@media (max-width: 640px) { .wc-toast.wc-toast-s4 { width: max-content; max-width: min(560px, calc(100vw - 24px)); } .wc-toast.wc-toast-s4:not(:has(button)) { pointer-events: none; } } /* Meldungen ohne Knopf lassen Tipps durch (die breitere Meldung läge sonst bis zu 6 s über Knöpfen wie „Wieder öffnen“) */ /* S4 (nur mit eingeschaltetem Schalter LERN_BESPR_NEHMEN_AN): lange Meldungen mit Knöpfen werden am Handy nicht mehr in eine schmale Spalte gedrückt (left: 50% allein ließ nur die halbe Breite) */
 .wc-toast button { min-height: 44px; border: 0; background: none; color: #bfe3cf; padding: 0 10px; text-decoration: underline; }
 .wc-leer { padding: 16px; color: var(--muted); }
 @media (min-width: 760px) {

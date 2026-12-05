@@ -1,0 +1,3281 @@
+{
+ "frei_themen": 87,
+ "etappen": [
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "schaetzen",
+   "titel": "Wurzeln einschätzen",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "groessen.einheiten"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "zahlen.wurzeln_basis",
+     "etappe": "abschaetzen",
+     "titel": "Zwischen welchen Zahlen liegt √a?",
+     "cos": 0.391
+    },
+    {
+     "thema": "zahlen.reell",
+     "etappe": "eingrenzen",
+     "titel": "Wurzeln genauer eingrenzen",
+     "cos": 0.261
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "naeherung",
+     "titel": "Lösungen mit dem Taschenrechner",
+     "cos": 0.249
+    },
+    {
+     "thema": "zahlen.wurzeln_basis",
+     "etappe": "quadratwurzel",
+     "titel": "Quadratwurzeln von Quadratzahlen",
+     "cos": 0.24
+    },
+    {
+     "thema": "zahlen.wurzeln_basis",
+     "etappe": "wurzel_dezimal",
+     "titel": "Wurzeln aus Dezimalzahlen und Brüchen",
+     "cos": 0.224
+    },
+    {
+     "thema": "zahlen.potenzen_basis",
+     "etappe": "quadrat",
+     "titel": "Quadratzahlen bis 400",
+     "cos": 0.193
+    }
+   ]
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "grundform",
+   "titel": "x² = a lösen",
+   "n_aufgaben": 41,
+   "n_verschiedene_fragen": 41,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "n": 2,
+     "beispiel": "Löse x² = 4."
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "n": 1,
+     "beispiel": "Löse x² = 1."
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "n": 48
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "n": 32
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "anzahl",
+     "n": 14
+    },
+    {
+     "thema": "messen.flaechen",
+     "etappe": "rechteck",
+     "n": 1
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "substitution",
+     "titel": "Biquadratische Gleichungen",
+     "cos": 0.444
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "titel": "xⁿ = c mit geradem Exponenten",
+     "cos": 0.436
+    },
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "nullprodukt",
+     "titel": "Produktform lesen",
+     "cos": 0.413
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "titel": "Gleichungen ohne x-Glied lösen",
+     "cos": 0.41
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "ausklammern",
+     "titel": "Gleichungen ohne Zahlglied lösen",
+     "cos": 0.394
+    },
+    {
+     "thema": "funktionen.betrag",
+     "etappe": "gleichung",
+     "titel": "Betragsgleichungen lösen",
+     "cos": 0.384
+    }
+   ]
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "umformen",
+   "titel": "Erst nach x² auflösen",
+   "n_aufgaben": 42,
+   "n_verschiedene_fragen": 42,
+   "schluessel_in_frei": [
+    "funktionen.quadratisch",
+    "gleichungen.potenz",
+    "gleichungen.trig",
+    "gleichungen.ungleichungen"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "n": 58
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "umformen",
+     "n": 9
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "umformen",
+     "titel": "Erst umformen, dann Wurzel ziehen",
+     "cos": 0.589
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "titel": "Gleichungen ohne x-Glied lösen",
+     "cos": 0.368
+    },
+    {
+     "thema": "gleichungen.wurzel",
+     "etappe": "quadrieren",
+     "titel": "Durch Quadrieren lösen",
+     "cos": 0.365
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "titel": "xⁿ = c mit geradem Exponenten",
+     "cos": 0.334
+    },
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "substitution",
+     "titel": "Biquadratische Gleichungen",
+     "cos": 0.324
+    },
+    {
+     "thema": "gleichungen.wurzel",
+     "etappe": "zwei_seiten",
+     "titel": "Wurzel und x auf beiden Seiten",
+     "cos": 0.319
+    }
+   ]
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "gerundet",
+   "titel": "Lösungen runden",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "naeherung",
+     "titel": "Lösungen mit dem Taschenrechner",
+     "cos": 0.359
+    },
+    {
+     "thema": "trigo.rechtwinklig",
+     "etappe": "schnittwinkel",
+     "titel": "Schnittwinkel zweier Geraden",
+     "cos": 0.277
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "titel": "xⁿ = c mit geradem Exponenten",
+     "cos": 0.273
+    },
+    {
+     "thema": "abbildungen.matrizen",
+     "etappe": "drehung",
+     "titel": "Drehung um einen beliebigen Winkel",
+     "cos": 0.271
+    },
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "substitution",
+     "titel": "Biquadratische Gleichungen",
+     "cos": 0.262
+    },
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "nullprodukt",
+     "titel": "Produktform lesen",
+     "cos": 0.239
+    }
+   ]
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "klammer",
+   "titel": "Quadrat einer Klammer: (x − p)² = q",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "n": 12
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "umformen",
+     "n": 6
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "faktorisieren",
+     "n": 6
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "reinquadratisch",
+     "titel": "Gleichungen ohne x-Glied lösen",
+     "cos": 0.393
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "umformen",
+     "titel": "Erst umformen, dann Wurzel ziehen",
+     "cos": 0.393
+    },
+    {
+     "thema": "gleichungen.polynom",
+     "etappe": "substitution",
+     "titel": "Biquadratische Gleichungen",
+     "cos": 0.344
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "gerade",
+     "titel": "xⁿ = c mit geradem Exponenten",
+     "cos": 0.337
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "ausklammern",
+     "titel": "Gleichungen ohne Zahlglied lösen",
+     "cos": 0.331
+    },
+    {
+     "thema": "gleichungen.wurzel",
+     "etappe": "zwei_seiten",
+     "titel": "Wurzel und x auf beiden Seiten",
+     "cos": 0.323
+    }
+   ]
+  },
+  {
+   "thema": "gleichungen.reinquadratisch",
+   "etappe": "sachaufgabe",
+   "titel": "Sachaufgaben mit x² = a",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "gleichungen.lgs2",
+    "gleichungen.lgs3",
+    "gleichungen.potenz",
+    "gleichungen.quadratisch",
+    "gleichungen.ungleichungen",
+    "gleichungen.wurzel"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "zahlen.wurzeln_basis",
+     "etappe": "wurzel_sache",
+     "n": 3
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.wurzel",
+     "etappe": "sachaufgabe",
+     "titel": "Formeln mit Wurzeln",
+     "cos": 0.294
+    },
+    {
+     "thema": "zahlen.wurzeln_basis",
+     "etappe": "wurzel_sache",
+     "titel": "Seitenlänge aus Fläche und Volumen",
+     "cos": 0.251
+    },
+    {
+     "thema": "gleichungen.potenz",
+     "etappe": "sachaufgabe",
+     "titel": "Sachaufgaben mit Potenzgleichungen",
+     "cos": 0.226
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "sachaufgabe",
+     "titel": "Sachaufgaben lösen",
+     "cos": 0.212
+    },
+    {
+     "thema": "trigo.rechtwinklig",
+     "etappe": "schnittwinkel",
+     "titel": "Schnittwinkel zweier Geraden",
+     "cos": 0.189
+    },
+    {
+     "thema": "gleichungen.quadratisch",
+     "etappe": "ergaenzung",
+     "titel": "Quadratische Ergänzung",
+     "cos": 0.176
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "kuerzen",
+   "titel": "Verhältnisse kürzen",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "bruch.brueche",
+    "terme.bruchterme"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verhaeltnis_kuerzen",
+     "n": 35,
+     "beispiel": "Es gilt a : b = 2 : 3 und b : c = 4 : 5. Gib a : b : c mit möglichst kleinen ganzen Zahlen an."
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verhaeltnis_kuerzen",
+     "n": 80
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verhaeltnis_kuerzen",
+     "titel": "Verhältnisse kürzen",
+     "cos": 0.997
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "kuerzen",
+     "titel": "Brüche vollständig kürzen",
+     "cos": 0.37
+    },
+    {
+     "thema": "terme.bruchterme",
+     "etappe": "kuerzen",
+     "titel": "Bruchterme kürzen",
+     "cos": 0.281
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "gleichwertig",
+     "titel": "Gleichwertige Verhältnisse",
+     "cos": 0.279
+    },
+    {
+     "thema": "bruch.rechnen",
+     "etappe": "brueche_mal",
+     "titel": "Brüche multiplizieren",
+     "cos": 0.232
+    },
+    {
+     "thema": "gleichungen.bruch",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen",
+     "cos": 0.226
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "gleichwertig",
+   "titel": "Gleichwertige Verhältnisse",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "bruch.brueche"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "gleichwertig",
+     "n": 31,
+     "beispiel": "Wie viele Verhältnisse a : b mit natürlichen Zahlen a und b, beide höchstens 20, sind gleichwertig zu 3 : 4?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "gleichwertig",
+     "n": 149
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "gleichwertig",
+     "titel": "Gleichwertige Verhältnisse",
+     "cos": 0.983
+    },
+    {
+     "thema": "gleichungen.bruch",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen",
+     "cos": 0.288
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verhaeltnis_kuerzen",
+     "titel": "Verhältnisse kürzen",
+     "cos": 0.257
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "vergleichen",
+     "titel": "Brüche vergleichen",
+     "cos": 0.179
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "anteil_bestimmen",
+     "titel": "Welcher Anteil ist das?",
+     "cos": 0.148
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen lösen",
+     "cos": 0.145
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "aufteilen",
+   "titel": "Im Verhältnis aufteilen",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.brueche",
+     "etappe": "gleichwertig",
+     "titel": "Gleichwertige Verhältnisse",
+     "cos": 0.239
+    },
+    {
+     "thema": "gleichungen.bruch",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen",
+     "cos": 0.205
+    },
+    {
+     "thema": "bruch.dezimal",
+     "etappe": "bruch_zu_dezimal",
+     "titel": "Bruch in Dezimalzahl umwandeln",
+     "cos": 0.167
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verhaeltnis_kuerzen",
+     "titel": "Verhältnisse kürzen",
+     "cos": 0.166
+    },
+    {
+     "thema": "geometrie.winkel",
+     "etappe": "figuren",
+     "titel": "Winkel in Rechteck und Quadrat",
+     "cos": 0.149
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen lösen",
+     "cos": 0.149
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "proportion",
+   "titel": "Proportionen lösen",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "groessen.proportional",
+     "etappe": "sach",
+     "titel": "Sachaufgaben mit Dreisatz",
+     "cos": 0.282
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen lösen",
+     "cos": 0.253
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "vervielfachen",
+     "titel": "Verdoppeln, verdreifachen, halbieren",
+     "cos": 0.244
+    },
+    {
+     "thema": "groessen.einheiten",
+     "etappe": "massstab",
+     "titel": "Maßstab auf Karten und Plänen",
+     "cos": 0.227
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "proportional",
+     "titel": "Proportionalität: Ursprungsgerade",
+     "cos": 0.204
+    },
+    {
+     "thema": "gleichungen.bruch",
+     "etappe": "verhaeltnis",
+     "titel": "Verhältnisgleichungen",
+     "cos": 0.193
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "einheitsrate",
+   "titel": "Einheitsraten und Stückpreise",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "groessen.proportional",
+     "etappe": "einheit",
+     "titel": "Auf die Einheit schließen",
+     "cos": 0.235
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "proportional",
+     "titel": "Proportionalität: Ursprungsgerade",
+     "cos": 0.196
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "dreisatz",
+     "titel": "Der Dreisatz",
+     "cos": 0.185
+    },
+    {
+     "thema": "gleichungen.formeln",
+     "etappe": "einsetzen",
+     "titel": "Umstellen und Werte einsetzen",
+     "cos": 0.182
+    },
+    {
+     "thema": "bruch.prozent",
+     "etappe": "rabatt_aufschlag",
+     "titel": "Rabatt und Aufschlag",
+     "cos": 0.174
+    },
+    {
+     "thema": "gleichungen.ungleichungen",
+     "etappe": "klammern",
+     "titel": "Klammern und x auf beiden Seiten",
+     "cos": 0.162
+    }
+   ]
+  },
+  {
+   "thema": "groessen.verhaeltnisse",
+   "etappe": "aenderung",
+   "titel": "Änderungsraten berechnen",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [
+    "groessen.proportional"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "groessen.proportional",
+     "etappe": "aenderung",
+     "n": 31,
+     "beispiel": "Ein leeres Becken mit 200 l wird mit 8 l pro Minute gefüllt, gleichzeitig laufen 3 l pro Minute aus. Nach wie vielen Minuten ist es voll?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "groessen.proportional",
+     "etappe": "aenderung",
+     "n": 127
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "groessen.proportional",
+     "etappe": "aenderung",
+     "titel": "Änderungsraten berechnen",
+     "cos": 0.961
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "deuten",
+     "titel": "Lineare Funktionen im Sachzusammenhang",
+     "cos": 0.357
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "nullstellen",
+     "titel": "Nullstellen berechnen",
+     "cos": 0.263
+    },
+    {
+     "thema": "terme.aufstellen",
+     "etappe": "deuten",
+     "titel": "Terme deuten und prüfen",
+     "cos": 0.256
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "graph",
+     "titel": "Zuordnungen im Graphen lesen",
+     "cos": 0.25
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "stelle",
+     "titel": "Zu einem y-Wert das x finden",
+     "cos": 0.246
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "nach_oben",
+   "titel": "Nach oben oder unten verschieben",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "parameter",
+     "titel": "Was bewirken a, d und e?",
+     "cos": 0.521
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "titel": "Scheitelpunkt ablesen",
+     "cos": 0.469
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "bestimmen",
+     "titel": "Funktionsterm bestimmen",
+     "cos": 0.395
+    },
+    {
+     "thema": "gleichungen.lgs3",
+     "etappe": "parabel",
+     "titel": "Parabel durch drei Punkte",
+     "cos": 0.317
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verschiebung",
+     "titel": "Figuren verschieben",
+     "cos": 0.286
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "titel": "Punkte mit abbilden",
+     "cos": 0.284
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "nach_rechts",
+   "titel": "Nach links oder rechts verschieben",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "n": 3
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "parameter",
+     "titel": "Was bewirken a, d und e?",
+     "cos": 0.532
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "titel": "Scheitelpunkt ablesen",
+     "cos": 0.469
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "bestimmen",
+     "titel": "Funktionsterm bestimmen",
+     "cos": 0.422
+    },
+    {
+     "thema": "gleichungen.lgs3",
+     "etappe": "parabel",
+     "titel": "Parabel durch drei Punkte",
+     "cos": 0.329
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "spiegeln",
+     "titel": "An den Achsen spiegeln",
+     "cos": 0.297
+    },
+    {
+     "thema": "funktionen.gebrochen",
+     "etappe": "parameter",
+     "titel": "Verschieben: Einfluss von b und c",
+     "cos": 0.26
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "strecken",
+   "titel": "Strecken, stauchen, nach unten öffnen",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [
+    "geometrie.grundbegriffe"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "parameter",
+     "titel": "Was bewirken a, d und e?",
+     "cos": 0.444
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "titel": "Scheitelpunkt ablesen",
+     "cos": 0.363
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "bestimmen",
+     "titel": "Funktionsterm bestimmen",
+     "cos": 0.357
+    },
+    {
+     "thema": "gleichungen.lgs3",
+     "etappe": "parabel",
+     "titel": "Parabel durch drei Punkte",
+     "cos": 0.329
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "schnittpunkte",
+     "titel": "Schnittpunkte von Parabel und Gerade",
+     "cos": 0.232
+    },
+    {
+     "thema": "funktionen.ganzrational",
+     "etappe": "term_bestimmen",
+     "titel": "Funktionsterm aus Nullstellen",
+     "cos": 0.226
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "spiegeln",
+   "titel": "An den Achsen spiegeln",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.potenz",
+    "funktionen.quadratisch"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "spiegeln",
+     "n": 34,
+     "beispiel": "Wie viele der Parabeln y = (x − d)² + e mit d, e aus {−1, 0, 1} ändern sich beim Spiegeln an der y-Achse nicht?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "spiegeln",
+     "n": 60
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "spiegeln",
+     "titel": "An den Achsen spiegeln",
+     "cos": 1.0
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "achsenspiegelung",
+     "titel": "An einer Achse spiegeln",
+     "cos": 0.422
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "titel": "Scheitelpunkt ablesen",
+     "cos": 0.37
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "punktspiegelung",
+     "titel": "An einem Punkt spiegeln",
+     "cos": 0.36
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "bestimmen",
+     "titel": "Funktionsterm bestimmen",
+     "cos": 0.305
+    },
+    {
+     "thema": "gleichungen.lgs3",
+     "etappe": "parabel",
+     "titel": "Parabel durch drei Punkte",
+     "cos": 0.283
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "kombiniert",
+   "titel": "Mehrere Schritte: y = a(x − d)² + e",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "n": 12
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "scheitel",
+     "titel": "Scheitelpunkt ablesen",
+     "cos": 0.574
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "parameter",
+     "titel": "Was bewirken a, d und e?",
+     "cos": 0.552
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "bestimmen",
+     "titel": "Funktionsterm bestimmen",
+     "cos": 0.419
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "spiegeln",
+     "titel": "An den Achsen spiegeln",
+     "cos": 0.349
+    },
+    {
+     "thema": "gleichungen.lgs3",
+     "etappe": "parabel",
+     "titel": "Parabel durch drei Punkte",
+     "cos": 0.319
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "umformen",
+     "titel": "Wiederholung: Scheitelform bestimmen",
+     "cos": 0.274
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.transformation",
+   "etappe": "punkte",
+   "titel": "Punkte mit abbilden",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.exponential_log",
+    "funktionen.quadratisch"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "n": 33,
+     "beispiel": "Es ist g(x) = −f(x) + 4. Welche Punkte des Graphen von f liegen auch auf dem Graphen von g an derselben Stelle (Punkt und Bild gleich)?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "n": 42
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "titel": "Punkte mit abbilden",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "punkt_graph",
+     "titel": "Liegt der Punkt auf dem Graphen?",
+     "cos": 0.355
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "punkte",
+     "titel": "Funktionswerte und Punktprobe",
+     "cos": 0.31
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "titel": "Graph der Umkehrfunktion",
+     "cos": 0.292
+    },
+    {
+     "thema": "abbildungen.matrizen",
+     "etappe": "bildpunkt",
+     "titel": "Bildpunkte mit einer Matrix",
+     "cos": 0.288
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "titel": "Gegenvektor und Rückweg",
+     "cos": 0.245
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "explizit",
+   "titel": "Folgenglieder berechnen",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 37,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "titel": "Arithmetische Folgen",
+     "cos": 0.332
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arith",
+     "titel": "Arithmetische Reihen",
+     "cos": 0.302
+    },
+    {
+     "thema": "zahlen.rechengesetze",
+     "etappe": "zahlenfolge",
+     "titel": "Zahlenfolgen fortsetzen",
+     "cos": 0.269
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geom",
+     "titel": "Geometrische Reihen",
+     "cos": 0.206
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "verstehen",
+     "titel": "Fehler bei Reihen finden",
+     "cos": 0.2
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "titel": "Geometrische Folgen",
+     "cos": 0.195
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "rekursiv",
+   "titel": "Rekursiv weiterrechnen",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.reihen"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "rekursiv",
+     "n": 36,
+     "beispiel": "Für welchen Startwert a₁ liefern die Regeln aₙ₊₁ = aₙ + 2 und aₙ₊₁ = 3 · aₙ dasselbe a₂?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "rekursiv",
+     "n": 50
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "rekursiv",
+     "titel": "Rekursiv weiterrechnen",
+     "cos": 1.0
+    },
+    {
+     "thema": "zahlen.rechengesetze",
+     "etappe": "zahlenfolge",
+     "titel": "Zahlenfolgen fortsetzen",
+     "cos": 0.211
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "titel": "Geometrische Folgen",
+     "cos": 0.184
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "titel": "Arithmetische Folgen",
+     "cos": 0.167
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "faktor",
+     "titel": "Wachstumsfaktor und Prozent",
+     "cos": 0.165
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arith",
+     "titel": "Arithmetische Reihen",
+     "cos": 0.164
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "arithmetisch",
+   "titel": "Arithmetische Folgen",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.reihen"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "n": 34,
+     "beispiel": "Die Folgen 2; 7; 12; 17; … und 3; 7; 11; 15; … haben gemeinsame Zahlen. Welches ist die zweitkleinste gemeinsame Zahl?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "n": 54
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "titel": "Arithmetische Folgen",
+     "cos": 0.999
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arith",
+     "titel": "Arithmetische Reihen",
+     "cos": 0.399
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "verstehen",
+     "titel": "Fehler bei Reihen finden",
+     "cos": 0.303
+    },
+    {
+     "thema": "zahlen.rechengesetze",
+     "etappe": "zahlenfolge",
+     "titel": "Zahlenfolgen fortsetzen",
+     "cos": 0.257
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "titel": "Geometrische Folgen",
+     "cos": 0.233
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geom",
+     "titel": "Geometrische Reihen",
+     "cos": 0.204
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "geometrisch",
+   "titel": "Geometrische Folgen",
+   "n_aufgaben": 35,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [
+    "funktionen.reihen"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "n": 34,
+     "beispiel": "In einer geometrischen Folge mit positiven Gliedern gilt a₃ · a₅ = 144. Wie groß ist a₄?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "n": 67
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "titel": "Geometrische Folgen",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geom",
+     "titel": "Geometrische Reihen",
+     "cos": 0.309
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "titel": "Arithmetische Folgen",
+     "cos": 0.233
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "verstehen",
+     "titel": "Fehler bei Reihen finden",
+     "cos": 0.219
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arith",
+     "titel": "Arithmetische Reihen",
+     "cos": 0.214
+    },
+    {
+     "thema": "zahlen.rechengesetze",
+     "etappe": "zahlenfolge",
+     "titel": "Zahlenfolgen fortsetzen",
+     "cos": 0.21
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.folgen",
+   "etappe": "erkennen",
+   "titel": "Folgen erkennen und prüfen",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "groessen.indirekt",
+    "groessen.proportional"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arithmetisch",
+     "titel": "Arithmetische Folgen",
+     "cos": 0.346
+    },
+    {
+     "thema": "zahlen.rechengesetze",
+     "etappe": "zahlenfolge",
+     "titel": "Zahlenfolgen fortsetzen",
+     "cos": 0.317
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geometrisch",
+     "titel": "Geometrische Folgen",
+     "cos": 0.289
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "arith",
+     "titel": "Arithmetische Reihen",
+     "cos": 0.273
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "verstehen",
+     "titel": "Fehler bei Reihen finden",
+     "cos": 0.234
+    },
+    {
+     "thema": "funktionen.reihen",
+     "etappe": "geom",
+     "titel": "Geometrische Reihen",
+     "cos": 0.211
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "vektor_bestimmen",
+   "titel": "Einen Vektor aus zwei Punkten",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 37,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.429
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verketten",
+     "titel": "Verschiebungen hintereinander",
+     "cos": 0.312
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_drehen",
+     "titel": "Vektoren um 90° und 180° drehen",
+     "cos": 0.3
+    },
+    {
+     "thema": "abbildungen.aehnlichkeit",
+     "etappe": "streckung_vektor",
+     "titel": "Strecken mit Vektoren rechnen",
+     "cos": 0.286
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "mittelpunkt",
+     "titel": "Mittelpunkt einer Strecke",
+     "cos": 0.281
+    },
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "viereck",
+     "titel": "Fläche eines Vierecks",
+     "cos": 0.263
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "bildpunkt",
+   "titel": "Punkte verschieben",
+   "n_aufgaben": 42,
+   "n_verschiedene_fragen": 42,
+   "schluessel_in_frei": [
+    "abbildungen.matrizen"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.499
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verschiebung",
+     "titel": "Figuren verschieben",
+     "cos": 0.476
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verketten",
+     "titel": "Verschiebungen hintereinander",
+     "cos": 0.414
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "titel": "Gegenvektor und Rückweg",
+     "cos": 0.394
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "titel": "Punkte mit abbilden",
+     "cos": 0.347
+    },
+    {
+     "thema": "geometrie.grundbegriffe",
+     "etappe": "koordinaten",
+     "titel": "Punkte im Koordinatensystem",
+     "cos": 0.305
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "gegenvektor",
+   "titel": "Gegenvektor und Rückweg",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [
+    "abbildungen.kongruenz"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "n": 30,
+     "beispiel": "Von (0 | 0) aus wird nacheinander verschoben mit v, 2 · (−v), 3 · v, 4 · (−v), …, bis 10 · (−v). Dabei ist v = (1 | 2). Wo landet man?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "n": 61
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "titel": "Gegenvektor und Rückweg",
+     "cos": 0.99
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.342
+    },
+    {
+     "thema": "abbildungen.matrizen",
+     "etappe": "bildpunkt",
+     "titel": "Bildpunkte mit einer Matrix",
+     "cos": 0.258
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verketten",
+     "titel": "Verschiebungen hintereinander",
+     "cos": 0.256
+    },
+    {
+     "thema": "abbildungen.aehnlichkeit",
+     "etappe": "streckung_vektor",
+     "titel": "Strecken mit Vektoren rechnen",
+     "cos": 0.25
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "titel": "Punkte mit abbilden",
+     "cos": 0.241
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "addition",
+   "titel": "Vektoren addieren",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "gleichungen.lgs2"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.445
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verketten",
+     "titel": "Verschiebungen hintereinander",
+     "cos": 0.391
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_drehen",
+     "titel": "Vektoren um 90° und 180° drehen",
+     "cos": 0.313
+    },
+    {
+     "thema": "abbildungen.aehnlichkeit",
+     "etappe": "streckung_vektor",
+     "titel": "Strecken mit Vektoren rechnen",
+     "cos": 0.313
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "titel": "Gegenvektor und Rückweg",
+     "cos": 0.292
+    },
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "viereck",
+     "titel": "Fläche eines Vierecks",
+     "cos": 0.266
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "punkt_berechnen",
+   "titel": "Punkte mit Vektoren berechnen",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "parallelogramm",
+     "titel": "Fläche eines Parallelogramms",
+     "cos": 0.483
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.44
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "mittelpunkt",
+     "titel": "Mittelpunkt einer Strecke",
+     "cos": 0.348
+    },
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "viereck",
+     "titel": "Fläche eines Vierecks",
+     "cos": 0.34
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_drehen",
+     "titel": "Vektoren um 90° und 180° drehen",
+     "cos": 0.302
+    },
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "dreieck",
+     "titel": "Fläche eines Dreiecks",
+     "cos": 0.271
+    }
+   ]
+  },
+  {
+   "thema": "abbildungen.vektoren",
+   "etappe": "eigenschaften",
+   "titel": "Was bleibt bei der Verschiebung?",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 24,
+   "schluessel_in_frei": [
+    "abbildungen.kongruenz",
+    "daten.normalverteilung",
+    "daten.standardabweichung",
+    "funktionen.trig"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "gegenvektor",
+     "titel": "Gegenvektor und Rückweg",
+     "cos": 0.26
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "eigenschaften",
+     "titel": "Was bleibt bei Abbildungen gleich?",
+     "cos": 0.241
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "vektor_koordinaten",
+     "titel": "Vektoren in Koordinaten",
+     "cos": 0.226
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verschiebung",
+     "titel": "Figuren verschieben",
+     "cos": 0.22
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "verketten",
+     "titel": "Verschiebungen hintereinander",
+     "cos": 0.21
+    },
+    {
+     "thema": "abbildungen.determinanten2",
+     "etappe": "dreieck",
+     "titel": "Fläche eines Dreiecks",
+     "cos": 0.192
+    }
+   ]
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "jahr",
+   "titel": "Zinsen Jahr für Jahr",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "titel": "Kapital nach n Jahren",
+     "cos": 0.539
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "begriffe",
+     "titel": "Die drei Größen",
+     "cos": 0.395
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "kapital",
+     "titel": "Kapital finden",
+     "cos": 0.384
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "zinssatz",
+     "titel": "Zinssatz finden",
+     "cos": 0.378
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen",
+     "titel": "Jahreszinsen berechnen",
+     "cos": 0.364
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen_komma",
+     "titel": "Zinssatz mit Komma",
+     "cos": 0.339
+    }
+   ]
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "faktor",
+   "titel": "Der Wachstumsfaktor q",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "bruch.prozent_grundwert",
+    "funktionen.exponential_log",
+    "groessen.proportional"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "faktor",
+     "titel": "Wachstumsfaktor und Prozent",
+     "cos": 0.399
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "zinssatz",
+     "titel": "Zinssatz finden",
+     "cos": 0.384
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "kapital",
+     "titel": "Kapital finden",
+     "cos": 0.369
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen",
+     "titel": "Jahreszinsen berechnen",
+     "cos": 0.341
+    },
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "titel": "Kapital nach n Jahren",
+     "cos": 0.339
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "begriffe",
+     "titel": "Die drei Größen",
+     "cos": 0.324
+    }
+   ]
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "formel",
+   "titel": "Kapital nach n Jahren",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [
+    "bruch.prozent_grundwert"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "n": 30,
+     "beispiel": "Ein Kapital wächst mit 10 % Zinseszins. Nach 2 Jahren beträgt es 1 210 €. Wie viel beträgt es nach 4 Jahren?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "n": 180
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "titel": "Kapital nach n Jahren",
+     "cos": 0.994
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "kapital",
+     "titel": "Kapital finden",
+     "cos": 0.317
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "begriffe",
+     "titel": "Die drei Größen",
+     "cos": 0.317
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "zinssatz",
+     "titel": "Zinssatz finden",
+     "cos": 0.315
+    },
+    {
+     "thema": "gleichungen.exponential",
+     "etappe": "wachstum",
+     "titel": "Wachstum und Zerfall: Wann?",
+     "cos": 0.312
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen_komma",
+     "titel": "Zinssatz mit Komma",
+     "cos": 0.303
+    }
+   ]
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "rueck",
+   "titel": "Rückwärts rechnen",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "titel": "Kapital nach n Jahren",
+     "cos": 0.462
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "kapital",
+     "titel": "Kapital finden",
+     "cos": 0.421
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "begriffe",
+     "titel": "Die drei Größen",
+     "cos": 0.355
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "zinssatz",
+     "titel": "Zinssatz finden",
+     "cos": 0.347
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen",
+     "titel": "Jahreszinsen berechnen",
+     "cos": 0.333
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "jahreszinsen_komma",
+     "titel": "Zinssatz mit Komma",
+     "cos": 0.324
+    }
+   ]
+  },
+  {
+   "thema": "finanzen.zinseszins",
+   "etappe": "vergleich",
+   "titel": "Angebote vergleichen",
+   "n_aufgaben": 35,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "bruch.prozent_grundwert",
+     "etappe": "formel",
+     "titel": "Kapital nach n Jahren",
+     "cos": 0.628
+    },
+    {
+     "thema": "gleichungen.exponential",
+     "etappe": "wachstum",
+     "titel": "Wachstum und Zerfall: Wann?",
+     "cos": 0.348
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "faktor",
+     "titel": "Wachstumsfaktor und Prozent",
+     "cos": 0.27
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "kapital",
+     "titel": "Kapital finden",
+     "cos": 0.255
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "zinssatz",
+     "titel": "Zinssatz finden",
+     "cos": 0.239
+    },
+    {
+     "thema": "finanzen.zinsen",
+     "etappe": "begriffe",
+     "titel": "Die drei Größen",
+     "cos": 0.23
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "umkehrbar",
+   "titel": "Ist eine Funktion umkehrbar?",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 22,
+   "schluessel_in_frei": [
+    "funktionen.potenz"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "umkehrbar",
+     "n": 131,
+     "beispiel": "Eine Funktion ist nur für x = 1, 2, 3, 4, 5 definiert und hat dort die Werte 2, 4, 2, 6, 4. Wie viele x-Werte muss man mindestens streichen,"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "umkehrbar",
+     "n": 131
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "umkehrbar",
+     "titel": "Ist eine Funktion umkehrbar?",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "eindeutig",
+     "titel": "Ist die Zuordnung eine Funktion?",
+     "cos": 0.264
+    },
+    {
+     "thema": "funktionen.ganzrational",
+     "etappe": "term_bestimmen",
+     "titel": "Funktionsterm aus Nullstellen",
+     "cos": 0.193
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "titel": "Umkehrfunktion einer Parabel",
+     "cos": 0.151
+    },
+    {
+     "thema": "groessen.proportional",
+     "etappe": "pruefen",
+     "titel": "Ist die Tabelle proportional?",
+     "cos": 0.146
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "punkte",
+     "titel": "Funktionswerte und Punktprobe",
+     "cos": 0.142
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "werte",
+   "titel": "Werte der Umkehrfunktion",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "funktionen.exponential_log",
+    "funktionen.potenz",
+    "funktionen.trig"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "titel": "Umkehrfunktion einer Parabel",
+     "cos": 0.445
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "titel": "Umkehrfunktion einer Geraden",
+     "cos": 0.36
+    },
+    {
+     "thema": "gleichungen.wurzel",
+     "etappe": "definitionsmenge",
+     "titel": "Wann ist die Wurzel definiert?",
+     "cos": 0.335
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "wurzelfunktion",
+     "titel": "Wurzelfunktionen und Umkehrung",
+     "cos": 0.324
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "mengen",
+     "titel": "Definitionsmenge und Wertemenge",
+     "cos": 0.322
+    },
+    {
+     "thema": "funktionen.gebrochen",
+     "etappe": "definitionsmenge",
+     "titel": "Definitionsmenge von a/(x + b) + c",
+     "cos": 0.298
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "linear",
+   "titel": "Umkehrfunktion einer Geraden",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [
+    "funktionen.potenz"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "n": 35,
+     "beispiel": "Die Gerade f(x) = 2x + b und ihre Umkehrfunktion schneiden sich im Punkt (4 | 4). Wie groß ist b?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "n": 75
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "titel": "Umkehrfunktion einer Geraden",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "titel": "Umkehrfunktion einer Parabel",
+     "cos": 0.412
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "wurzelfunktion",
+     "titel": "Wurzelfunktionen und Umkehrung",
+     "cos": 0.393
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "titel": "Graph der Umkehrfunktion",
+     "cos": 0.377
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "logfunktion",
+     "titel": "Die Logarithmusfunktion",
+     "cos": 0.288
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "parameter",
+     "titel": "a oder n aus einem Punkt bestimmen",
+     "cos": 0.256
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "quadratisch",
+   "titel": "Umkehrfunktion einer Parabel",
+   "n_aufgaben": 35,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [
+    "funktionen.potenz"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "n": 32,
+     "beispiel": "f(x) = (x − 3)² mit x ≥ 3. Berechne f⁻¹(f⁻¹(1))."
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "n": 58
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "titel": "Umkehrfunktion einer Parabel",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "wurzelfunktion",
+     "titel": "Wurzelfunktionen und Umkehrung",
+     "cos": 0.437
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "titel": "Umkehrfunktion einer Geraden",
+     "cos": 0.409
+    },
+    {
+     "thema": "funktionen.quadratisch",
+     "etappe": "punkte",
+     "titel": "Funktionswerte und Punktprobe",
+     "cos": 0.267
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "logfunktion",
+     "titel": "Die Logarithmusfunktion",
+     "cos": 0.266
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "titel": "Graph der Umkehrfunktion",
+     "cos": 0.253
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "exp_log",
+   "titel": "Exponential- und Logarithmusfunktion",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "logfunktion",
+     "titel": "Die Logarithmusfunktion",
+     "cos": 0.556
+    },
+    {
+     "thema": "gleichungen.exponential",
+     "etappe": "logarithmus",
+     "titel": "Logarithmen berechnen",
+     "cos": 0.411
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "wurzelfunktion",
+     "titel": "Wurzelfunktionen und Umkehrung",
+     "cos": 0.378
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "quadratisch",
+     "titel": "Umkehrfunktion einer Parabel",
+     "cos": 0.377
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "titel": "Umkehrfunktion einer Geraden",
+     "cos": 0.343
+    },
+    {
+     "thema": "gleichungen.exponential",
+     "etappe": "potenzregel",
+     "titel": "Die Potenzregel für Logarithmen",
+     "cos": 0.302
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.umkehr",
+   "etappe": "spiegeln",
+   "titel": "Graph der Umkehrfunktion",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "funktionen.potenz",
+    "funktionen.quadratisch"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "n": 30,
+     "beispiel": "Eine Gerade f geht durch (1 | 2), ihre Umkehrfunktion f⁻¹ durch (3 | 4). Welche Steigung hat f?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "n": 56
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "spiegeln",
+     "titel": "Graph der Umkehrfunktion",
+     "cos": 0.998
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "linear",
+     "titel": "Umkehrfunktion einer Geraden",
+     "cos": 0.374
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "graph",
+     "titel": "Eigenschaften der Graphen",
+     "cos": 0.334
+    },
+    {
+     "thema": "funktionen.exponential_log",
+     "etappe": "punkte",
+     "titel": "Punkte mit abbilden",
+     "cos": 0.316
+    },
+    {
+     "thema": "abbildungen.kongruenz",
+     "etappe": "achsenspiegelung",
+     "titel": "An einer Achse spiegeln",
+     "cos": 0.298
+    },
+    {
+     "thema": "funktionen.potenz",
+     "etappe": "wurzelfunktion",
+     "titel": "Wurzelfunktionen und Umkehrung",
+     "cos": 0.291
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "einsetzen",
+   "titel": "Einen Parameterwert einsetzen",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "funktionen.linear",
+    "gleichungen.formeln",
+    "gleichungen.lgs2"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "n": 35,
+     "beispiel": "Die Geraden y = k · x + 1 für k = 1, 2, 3, …, 10 schneiden die waagrechte Gerade y = 11. Bei wie vielen davon ist die x-Koordinate des Schni"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "n": 49
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "titel": "Einen Parameterwert einsetzen",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "titel": "Geraden durch einen Punkt",
+     "cos": 0.476
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "titel": "Was bewirkt der Parameter?",
+     "cos": 0.459
+    },
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "loesung_parameter",
+     "titel": "Lösungen, die vom Parameter abhängen",
+     "cos": 0.274
+    },
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "grafisch",
+     "titel": "Gleichungssystem grafisch lösen",
+     "cos": 0.217
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "schnittpunkte",
+     "titel": "Schnittpunkte berechnen",
+     "cos": 0.187
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "parallelenschar",
+   "titel": "Parallele Geraden: y = m · x + t",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "titel": "Was bewirkt der Parameter?",
+     "cos": 0.58
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "titel": "Geraden durch einen Punkt",
+     "cos": 0.496
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "titel": "Einen Parameterwert einsetzen",
+     "cos": 0.447
+    },
+    {
+     "thema": "geometrie.grundbegriffe",
+     "etappe": "lagebeziehungen",
+     "titel": "Parallel, senkrecht, Abstand",
+     "cos": 0.268
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "zwei_punkte",
+     "titel": "Steigung aus zwei Punkten",
+     "cos": 0.226
+    },
+    {
+     "thema": "funktionen.ganzrational",
+     "etappe": "term_bestimmen",
+     "titel": "Funktionsterm aus Nullstellen",
+     "cos": 0.222
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "bueschel",
+   "titel": "Geraden durch einen Punkt",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.linear"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "n": 34,
+     "beispiel": "Für welche m schneidet die Gerade des Büschels y = m · (x − 2) + 3 die x-Achse rechts vom Ursprung (x > 0)?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "n": 65
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "titel": "Geraden durch einen Punkt",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "titel": "Was bewirkt der Parameter?",
+     "cos": 0.55
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "titel": "Einen Parameterwert einsetzen",
+     "cos": 0.476
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "zwei_punkte",
+     "titel": "Steigung aus zwei Punkten",
+     "cos": 0.212
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "aufstellen",
+     "titel": "Geradengleichung aufstellen",
+     "cos": 0.202
+    },
+    {
+     "thema": "geometrie.grundbegriffe",
+     "etappe": "lagebeziehungen",
+     "titel": "Parallel, senkrecht, Abstand",
+     "cos": 0.197
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "wirkung",
+   "titel": "Was bewirkt der Parameter?",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "funktionen.linear"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "n": 35,
+     "beispiel": "Für welche k ist die Gerade y = (k − 3) · x + k steigend und schneidet die y-Achse unterhalb von 5?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "n": 51
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.linear",
+     "etappe": "wirkung",
+     "titel": "Was bewirkt der Parameter?",
+     "cos": 1.0
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "bueschel",
+     "titel": "Geraden durch einen Punkt",
+     "cos": 0.548
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "einsetzen",
+     "titel": "Einen Parameterwert einsetzen",
+     "cos": 0.457
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "aufstellen",
+     "titel": "Geradengleichung aufstellen",
+     "cos": 0.203
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "ablesen",
+     "titel": "Steigung m und Achsenabschnitt t",
+     "cos": 0.195
+    },
+    {
+     "thema": "funktionen.ganzrational",
+     "etappe": "term_bestimmen",
+     "titel": "Funktionsterm aus Nullstellen",
+     "cos": 0.193
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "loesung_parameter",
+   "titel": "Lösungen, die vom Parameter abhängen",
+   "n_aufgaben": 37,
+   "n_verschiedene_fragen": 37,
+   "schluessel_in_frei": [
+    "gleichungen.lgs2"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "loesung_parameter",
+     "n": 33,
+     "beispiel": "Die Gleichung (k − 2) · x = k² − 4 hat für k = 2 unendlich viele Lösungen. Welche Lösung hat sie für k = 7?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "loesung_parameter",
+     "n": 55
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "loesung_parameter",
+     "titel": "Lösungen, die vom Parameter abhängen",
+     "cos": 0.999
+    },
+    {
+     "thema": "gleichungen.linear",
+     "etappe": "sonderfaelle",
+     "titel": "Keine oder unendlich viele Lösungen",
+     "cos": 0.365
+    },
+    {
+     "thema": "gleichungen.bruch",
+     "etappe": "graphisch",
+     "titel": "Bruchgleichung am Graphen lösen",
+     "cos": 0.364
+    },
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "loesbarkeit",
+     "titel": "Wie viele Lösungen hat das System?",
+     "cos": 0.306
+    },
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "grafisch",
+     "titel": "Gleichungssystem grafisch lösen",
+     "cos": 0.3
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "schnittpunkte",
+     "titel": "Schnittpunkte berechnen",
+     "cos": 0.294
+    }
+   ]
+  },
+  {
+   "thema": "funktionen.scharen",
+   "etappe": "sachaufgabe",
+   "titel": "Parameter in Sachaufgaben",
+   "n_aufgaben": 39,
+   "n_verschiedene_fragen": 39,
+   "schluessel_in_frei": [
+    "gleichungen.lgs2",
+    "gleichungen.lgs3",
+    "gleichungen.potenz",
+    "gleichungen.quadratisch",
+    "gleichungen.ungleichungen",
+    "gleichungen.wurzel"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "sachzusammenhang",
+     "titel": "Zusammenhänge aus dem Alltag beschreiben",
+     "cos": 0.383
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "funktionswert",
+     "titel": "Funktionswerte berechnen",
+     "cos": 0.346
+    },
+    {
+     "thema": "funktionen.linear",
+     "etappe": "schnittpunkte",
+     "titel": "Schnittpunkte berechnen",
+     "cos": 0.293
+    },
+    {
+     "thema": "gleichungen.lgs2",
+     "etappe": "gleichsetzen",
+     "titel": "Gleichsetzungsverfahren",
+     "cos": 0.267
+    },
+    {
+     "thema": "terme.aufstellen",
+     "etappe": "sachsituation",
+     "titel": "Terme zu Sachsituationen",
+     "cos": 0.247
+    },
+    {
+     "thema": "funktionen.grundbegriffe",
+     "etappe": "stelle",
+     "titel": "Zu einem y-Wert das x finden",
+     "cos": 0.21
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "tafel",
+   "titel": "P(A | B) aus der Vierfeldertafel",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 32,
+   "schluessel_in_frei": [
+    "sonder.logik"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "unabhaengig",
+     "titel": "Abhängig oder unabhängig?",
+     "cos": 0.385
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "bedingt",
+     "titel": "Bedingte Wahrscheinlichkeit",
+     "cos": 0.35
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "vierfeld",
+     "titel": "Vierfeldertafel ergänzen",
+     "cos": 0.296
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "tafel_wkeit",
+     "titel": "Wahrscheinlichkeiten aus der Tafel",
+     "cos": 0.295
+    },
+    {
+     "thema": "daten.darstellen",
+     "etappe": "tabelle_auswerten",
+     "titel": "Häufigkeitstabellen auswerten",
+     "cos": 0.206
+    },
+    {
+     "thema": "stochastik.grundbegriffe",
+     "etappe": "darstellen",
+     "titel": "Baumdiagramm und Vierfeldertafel",
+     "cos": 0.189
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "formel",
+   "titel": "Die Formel P(A | B)",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "bruch.prozent_grundwert"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "titel": "Mit Venn-Diagrammen zählen",
+     "cos": 0.243
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.124
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "additionssatz",
+     "titel": "Der Additionssatz",
+     "cos": 0.122
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "bedingt",
+     "titel": "Bedingte Wahrscheinlichkeit",
+     "cos": 0.118
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "tafel_wkeit",
+     "titel": "Wahrscheinlichkeiten aus der Tafel",
+     "cos": 0.118
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "verknuepfen",
+     "titel": "Schnitt, Vereinigung, Gegenereignis",
+     "cos": 0.115
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "baum",
+   "titel": "Ziehen ohne Zurücklegen",
+   "n_aufgaben": 35,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "ohne_zuruecklegen",
+     "titel": "Ziehen ohne Zurücklegen",
+     "cos": 0.59
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "verstehen",
+     "titel": "Aussagen prüfen",
+     "cos": 0.564
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "pfad_mult",
+     "titel": "Pfadregel: Multiplizieren",
+     "cos": 0.534
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "pfad_add",
+     "titel": "Pfadregel: Addieren",
+     "cos": 0.438
+    },
+    {
+     "thema": "stochastik.kombinatorik",
+     "etappe": "baumdiagramm",
+     "titel": "Mit dem Baumdiagramm zählen",
+     "cos": 0.348
+    },
+    {
+     "thema": "stochastik.grundbegriffe",
+     "etappe": "laplace",
+     "titel": "Laplace-Wahrscheinlichkeit",
+     "cos": 0.331
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "unabhaengig",
+   "titel": "Abhängig oder unabhängig?",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 33,
+   "schluessel_in_frei": [
+    "stochastik.mehrstufig"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "unabhaengig",
+     "n": 39,
+     "beispiel": "Wie oft muss man eine faire Münze mindestens werfen, damit die Wahrscheinlichkeit für „mindestens einmal Kopf“ größer als 0,99 ist?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "unabhaengig",
+     "n": 113
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "unabhaengig",
+     "titel": "Abhängig oder unabhängig?",
+     "cos": 0.997
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "gegenereignis",
+     "titel": "Mindestens einmal: Gegenereignis",
+     "cos": 0.225
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "pfad_mult",
+     "titel": "Pfadregel: Multiplizieren",
+     "cos": 0.185
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "bedingt",
+     "titel": "Bedingte Wahrscheinlichkeit",
+     "cos": 0.18
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "additionssatz",
+     "titel": "Der Additionssatz",
+     "cos": 0.177
+    },
+    {
+     "thema": "stochastik.grundbegriffe",
+     "etappe": "darstellen",
+     "titel": "Baumdiagramm und Vierfeldertafel",
+     "cos": 0.173
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "rueckschluss",
+   "titel": "Rückschlüsse mit 1000 Fällen",
+   "n_aufgaben": 35,
+   "n_verschiedene_fragen": 35,
+   "schluessel_in_frei": [
+    "stochastik.verknuepft"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "rueckschluss",
+     "n": 35,
+     "beispiel": "1 % der Menschen haben eine Krankheit. Ein Test erkennt 90 % der Kranken und schlägt bei 10 % der Gesunden falsch an. Der Test wird zweimal "
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "rueckschluss",
+     "n": 75
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "rueckschluss",
+     "titel": "Rückschlüsse mit 1000 Fällen",
+     "cos": 1.0
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "bedingt",
+     "titel": "Bedingte Wahrscheinlichkeit",
+     "cos": 0.134
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "baum_ergaenzen",
+     "titel": "Baumdiagramm vervollständigen",
+     "cos": 0.113
+    },
+    {
+     "thema": "stochastik.mehrstufig",
+     "etappe": "gegenereignis",
+     "titel": "Mindestens einmal: Gegenereignis",
+     "cos": 0.109
+    },
+    {
+     "thema": "daten.darstellen",
+     "etappe": "relative_haeufigkeit",
+     "titel": "Relative Häufigkeit bestimmen",
+     "cos": 0.101
+    },
+    {
+     "thema": "zahlen.potenzen_zehner",
+     "etappe": "negativer_exponent",
+     "titel": "Zehnerpotenzen mit Minus im Exponenten",
+     "cos": 0.081
+    }
+   ]
+  },
+  {
+   "thema": "stochastik.bedingt",
+   "etappe": "verstehen",
+   "titel": "Bedingungen richtig lesen",
+   "n_aufgaben": 36,
+   "n_verschiedene_fragen": 36,
+   "schluessel_in_frei": [
+    "bruch.brueche",
+    "bruch.dezimal",
+    "bruch.prozent",
+    "funktionen.betrag",
+    "funktionen.reihen",
+    "geometrie.grundbegriffe",
+    "geometrie.ortslinien",
+    "geometrie.winkel",
+    "gleichungen.exponential",
+    "gleichungen.polynom",
+    "groessen.einheiten",
+    "messen.flaechen",
+    "messen.flaechen_vielecke",
+    "messen.koerper_berechnung",
+    "messen.kreisberechnung",
+    "messen.prisma_zylinder",
+    "messen.volumen",
+    "raum.pyramide_kegel_kugel",
+    "sonder.graphentheorie",
+    "stochastik.kombinatorik",
+    "stochastik.mehrstufig",
+    "stochastik.verknuepft",
+    "zahlen.ganz",
+    "zahlen.rationale_exponenten"
+   ],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "bedingt",
+     "titel": "Bedingte Wahrscheinlichkeit",
+     "cos": 0.218
+    },
+    {
+     "thema": "bruch.prozent",
+     "etappe": "prozentwert",
+     "titel": "Prozentwert berechnen",
+     "cos": 0.156
+    },
+    {
+     "thema": "bruch.prozent",
+     "etappe": "verstehen",
+     "titel": "Prozentaussagen prüfen",
+     "cos": 0.143
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verstehen",
+     "titel": "Aussagen prüfen, Fehler finden",
+     "cos": 0.138
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "titel": "Mit Venn-Diagrammen zählen",
+     "cos": 0.137
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "vierfeld",
+     "titel": "Vierfeldertafel ergänzen",
+     "cos": 0.131
+    }
+   ]
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "elemente",
+   "titel": "Was gehört zu einer Menge?",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "stochastik.verknuepft"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "n": 36,
+     "beispiel": "A = die Zahlen von 1 bis 100, die zugleich eine Quadratzahl und eine Kubikzahl sind. Wie viele Elemente hat A?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "n": 66
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "titel": "Was gehört zu einer Menge?",
+     "cos": 0.999
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "titel": "Die Schnittmenge A ∩ B",
+     "cos": 0.508
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.338
+    },
+    {
+     "thema": "zahlen.natuerlich",
+     "etappe": "vergleichen",
+     "titel": "Welche Zahl ist größer?",
+     "cos": 0.211
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "primzahl",
+     "titel": "Primzahlen",
+     "cos": 0.207
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "primfaktoren",
+     "titel": "In Primzahlen zerlegen",
+     "cos": 0.174
+    }
+   ]
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "schnitt",
+   "titel": "Die Schnittmenge A ∩ B",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "stochastik.verknuepft"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "n": 38,
+     "beispiel": "Von 1 bis 60: A = gerade Zahlen, B = Vielfache von 3, C = Vielfache von 5. Wie viele Elemente hat A ∩ B ∩ C?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "n": 60
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "titel": "Die Schnittmenge A ∩ B",
+     "cos": 1.0
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "titel": "Was gehört zu einer Menge?",
+     "cos": 0.511
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.462
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "vielfache",
+     "titel": "Vielfache",
+     "cos": 0.203
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "teiler",
+     "titel": "Teiler finden",
+     "cos": 0.185
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "primzahl",
+     "titel": "Primzahlen",
+     "cos": 0.17
+    }
+   ]
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "vereinigung",
+   "titel": "Die Vereinigungsmenge A ∪ B",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 40,
+   "schluessel_in_frei": [],
+   "exakt_gleiche_fragen": [],
+   "zahlenmaskiert_gleich": [],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "titel": "Was gehört zu einer Menge?",
+     "cos": 0.442
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "titel": "Die Schnittmenge A ∩ B",
+     "cos": 0.44
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.32
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "titel": "Mit Venn-Diagrammen zählen",
+     "cos": 0.183
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "primzahl",
+     "titel": "Primzahlen",
+     "cos": 0.183
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "teiler",
+     "titel": "Teiler finden",
+     "cos": 0.17
+    }
+   ]
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "venn",
+   "titel": "Mit Venn-Diagrammen zählen",
+   "n_aufgaben": 40,
+   "n_verschiedene_fragen": 33,
+   "schluessel_in_frei": [
+    "stochastik.verknuepft"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "n": 60,
+     "beispiel": "In einer Klasse mit 30 Kindern mögen 20 Mathe und 18 Sport. Wie viele mögen mindestens und höchstens beides?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "n": 60
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "titel": "Mit Venn-Diagrammen zählen",
+     "cos": 1.0
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.248
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "additionssatz",
+     "titel": "Der Additionssatz",
+     "cos": 0.174
+    },
+    {
+     "thema": "daten.darstellen",
+     "etappe": "absolute_haeufigkeit",
+     "titel": "Absolute Häufigkeit zählen",
+     "cos": 0.174
+    },
+    {
+     "thema": "daten.darstellen",
+     "etappe": "tabelle_auswerten",
+     "titel": "Häufigkeitstabellen auswerten",
+     "cos": 0.158
+    },
+    {
+     "thema": "daten.darstellen",
+     "etappe": "saeulendiagramm",
+     "titel": "Säulendiagramme und Maßstab",
+     "cos": 0.154
+    }
+   ]
+  },
+  {
+   "thema": "mengen.grundbegriffe",
+   "etappe": "verstehen",
+   "titel": "Aussagen über Mengen prüfen",
+   "n_aufgaben": 38,
+   "n_verschiedene_fragen": 38,
+   "schluessel_in_frei": [
+    "bruch.brueche",
+    "bruch.dezimal",
+    "bruch.prozent",
+    "funktionen.betrag",
+    "funktionen.reihen",
+    "geometrie.grundbegriffe",
+    "geometrie.ortslinien",
+    "geometrie.winkel",
+    "gleichungen.exponential",
+    "gleichungen.polynom",
+    "groessen.einheiten",
+    "messen.flaechen",
+    "messen.flaechen_vielecke",
+    "messen.koerper_berechnung",
+    "messen.kreisberechnung",
+    "messen.prisma_zylinder",
+    "messen.volumen",
+    "raum.pyramide_kegel_kugel",
+    "sonder.graphentheorie",
+    "stochastik.kombinatorik",
+    "stochastik.mehrstufig",
+    "stochastik.verknuepft",
+    "zahlen.ganz",
+    "zahlen.rationale_exponenten"
+   ],
+   "exakt_gleiche_fragen": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "n": 33,
+     "beispiel": "Für welche Mengen A und B gilt A ∩ B = A ∪ B?"
+    }
+   ],
+   "zahlenmaskiert_gleich": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "n": 130
+    }
+   ],
+   "aehnlich_top6": [
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "mengen_verstehen",
+     "titel": "Aussagen über Mengen prüfen",
+     "cos": 0.999
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "schnitt",
+     "titel": "Die Schnittmenge A ∩ B",
+     "cos": 0.465
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "elemente",
+     "titel": "Was gehört zu einer Menge?",
+     "cos": 0.349
+    },
+    {
+     "thema": "stochastik.verknuepft",
+     "etappe": "venn",
+     "titel": "Mit Venn-Diagrammen zählen",
+     "cos": 0.245
+    },
+    {
+     "thema": "zahlen.teilbarkeit",
+     "etappe": "vielfache",
+     "titel": "Vielfache",
+     "cos": 0.145
+    },
+    {
+     "thema": "bruch.brueche",
+     "etappe": "verstehen",
+     "titel": "Aussagen prüfen, Fehler finden",
+     "cos": 0.142
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+{
+ "thema": "abbildungen.vektoren",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 65,
+ "aufgaben_abgedeckt": 80,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:abbildungen.vektoren#0",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#1",
+   "geschwister": [
+    "T:abbildungen.vektoren#6",
+    "T:abbildungen.vektoren#8",
+    "T:abbildungen.vektoren#9",
+    "T:abbildungen.vektoren#11",
+    "T:abbildungen.vektoren#12"
+   ],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#2",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#3",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#4",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#5",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#7",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#10",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#13",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#14",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#15",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#16",
+   "geschwister": [
+    "T:abbildungen.vektoren#29"
+   ],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#17",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#18",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#19",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#20",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#21",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#22",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#23",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#24",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#25",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#26",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#27",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#28",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#30",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#31",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#32",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#33",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#34",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#35",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#36",
+   "geschwister": [],
+   "etappe": "vektor_bestimmen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#59",
+   "geschwister": [],
+   "etappe": "bildpunkt",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#103",
+   "geschwister": [],
+   "etappe": "gegenvektor",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#142",
+   "geschwister": [],
+   "etappe": "addition",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#158",
+   "geschwister": [
+    "T:abbildungen.vektoren#178"
+   ],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#159",
+   "geschwister": [
+    "T:abbildungen.vektoren#161",
+    "T:abbildungen.vektoren#167",
+    "T:abbildungen.vektoren#168",
+    "T:abbildungen.vektoren#170",
+    "T:abbildungen.vektoren#171"
+   ],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#160",
+   "geschwister": [
+    "T:abbildungen.vektoren#183"
+   ],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#162",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#163",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#164",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#165",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#166",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#169",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#172",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#173",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#174",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#175",
+   "geschwister": [
+    "T:abbildungen.vektoren#177",
+    "T:abbildungen.vektoren#185"
+   ],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#176",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#179",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#180",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#181",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#182",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#184",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#186",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#187",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#188",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#189",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#190",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#191",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#192",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#193",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#194",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#195",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#196",
+   "geschwister": [],
+   "etappe": "punkt_berechnen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:abbildungen.vektoren#218",
+   "geschwister": [],
+   "etappe": "eigenschaften",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

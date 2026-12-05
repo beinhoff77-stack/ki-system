@@ -1,0 +1,459 @@
+{
+ "thema": "funktionen.umkehr",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 40,
+ "aufgaben_abgedeckt": 61,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:funktionen.umkehr#20",
+   "geschwister": [],
+   "etappe": "umkehrbar",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#58",
+   "geschwister": [
+    "T:funktionen.umkehr#55",
+    "T:funktionen.umkehr#67"
+   ],
+   "etappe": "werte",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#76",
+   "geschwister": [],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#84",
+   "geschwister": [
+    "T:funktionen.umkehr#96",
+    "T:funktionen.umkehr#102"
+   ],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#88",
+   "geschwister": [],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#90",
+   "geschwister": [],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#93",
+   "geschwister": [],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#94",
+   "geschwister": [
+    "T:funktionen.umkehr#99"
+   ],
+   "etappe": "linear",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#98",
+   "geschwister": [],
+   "etappe": "linear",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#101",
+   "geschwister": [
+    "T:funktionen.umkehr#99"
+   ],
+   "etappe": "linear",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#104",
+   "geschwister": [
+    "T:funktionen.umkehr#78"
+   ],
+   "etappe": "linear",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#106",
+   "geschwister": [
+    "T:funktionen.umkehr#99"
+   ],
+   "etappe": "linear",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#136",
+   "geschwister": [
+    "T:funktionen.umkehr#145"
+   ],
+   "etappe": "quadratisch",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#151",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#152",
+   "geschwister": [
+    "T:funktionen.umkehr#156",
+    "T:funktionen.umkehr#169",
+    "T:funktionen.umkehr#176",
+    "T:funktionen.umkehr#182"
+   ],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#153",
+   "geschwister": [
+    "T:funktionen.umkehr#157"
+   ],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#154",
+   "geschwister": [
+    "T:funktionen.umkehr#158",
+    "T:funktionen.umkehr#174",
+    "T:funktionen.umkehr#177",
+    "T:funktionen.umkehr#179",
+    "T:funktionen.umkehr#180",
+    "T:funktionen.umkehr#181"
+   ],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#155",
+   "geschwister": [
+    "T:funktionen.umkehr#164"
+   ],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#159",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#160",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#161",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#162",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "‚f(x) = 2ˣ⁻¹‘: Die hochgestellte Zeichenfolge ‚ˣ⁻¹‘ lässt 2^(x − 1) oder 2^(1/x) zu (x⁻¹). Soll 5 passt nur zur ersten Lesart (zweite: x = 1/4).",
+   "vorschlag": "Exponent eindeutig schreiben (z. B. 2^(x − 1) mit Klammer oder „2 hoch (x − 1)“)."
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#163",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#165",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#166",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#167",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#168",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#170",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3, aber nur das Urteil ‚log₅ 25 = 2‘ (Einzelschritt, Wortlaut der Erklärung).",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#171",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#172",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Option (2) ‚Weil −4 keine Zweierpotenz ist, aber 4 schon.‘ ist für sich wahr (Teilbegründung) neben der Soll-Option (4) ‚Weil 2ˣ nie negativ wird.‘; zwei Optionen verteidigbar (Vorgabe B.10). Blindlösung (4) = Soll.",
+   "vorschlag": "Option (2) so ändern, dass sie falsch ist, oder streichen."
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#173",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#175",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#178",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#183",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#184",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#185",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#186",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3, aber Einzelschritt (lg 0,001 = −3, direkt aus der Erklärung); kein Verknüpfen.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#187",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#188",
+   "geschwister": [],
+   "etappe": "exp_log",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "‚2ˣ = 4ˣ⁻¹‘ gleiche Schreibweise wie in #162 (x − 1 oder x⁻¹ = 1/x). Soll 2 passt zu x − 1.",
+   "vorschlag": "Exponent eindeutig schreiben."
+  },
+  {
+   "schluessel": "T:funktionen.umkehr#210",
+   "geschwister": [],
+   "etappe": "spiegeln",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

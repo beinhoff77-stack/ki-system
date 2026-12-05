@@ -1,0 +1,838 @@
+{
+ "thema": "gleichungen.reinquadratisch",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 72,
+ "aufgaben_abgedeckt": 152,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#20",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#18",
+    "T:gleichungen.reinquadratisch#25",
+    "T:gleichungen.reinquadratisch#27"
+   ],
+   "etappe": "schaetzen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#39",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#41",
+    "T:gleichungen.reinquadratisch#48",
+    "T:gleichungen.reinquadratisch#50",
+    "T:gleichungen.reinquadratisch#51",
+    "T:gleichungen.reinquadratisch#53"
+   ],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#40",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#62"
+   ],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#42",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#43",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#45",
+    "T:gleichungen.reinquadratisch#52"
+   ],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#44",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#46",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (Fehler finden), aber nur ‚zwei Lösungen ±5‘; wie Stufe 1–2.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#47",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#49",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#54",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#57",
+    "T:gleichungen.reinquadratisch#64"
+   ],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#55",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#56",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#58",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#68"
+   ],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#59",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#60",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#70"
+   ],
+   "etappe": "grundform",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#61",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#63",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#65",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#66",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#67",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#69",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#71",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#72",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (Fehler finden), aber nur ‚zwei Lösungen ±4‘; wie #46.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#73",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#74",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#75",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#76",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#77",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#78",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#79",
+   "geschwister": [],
+   "etappe": "grundform",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#100",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#84",
+    "T:gleichungen.reinquadratisch#86",
+    "T:gleichungen.reinquadratisch#108"
+   ],
+   "etappe": "umformen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#122",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#124",
+    "T:gleichungen.reinquadratisch#140",
+    "T:gleichungen.reinquadratisch#141",
+    "T:gleichungen.reinquadratisch#150",
+    "T:gleichungen.reinquadratisch#151"
+   ],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#123",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#129",
+    "T:gleichungen.reinquadratisch#157",
+    "T:gleichungen.reinquadratisch#158"
+   ],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#125",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#130",
+    "T:gleichungen.reinquadratisch#132",
+    "T:gleichungen.reinquadratisch#133",
+    "T:gleichungen.reinquadratisch#135",
+    "T:gleichungen.reinquadratisch#136"
+   ],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#126",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#127",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#128",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#147",
+    "T:gleichungen.reinquadratisch#153"
+   ],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#131",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#134",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#137",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#138",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#139",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#142",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#143",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#144",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#124",
+    "T:gleichungen.reinquadratisch#140",
+    "T:gleichungen.reinquadratisch#141",
+    "T:gleichungen.reinquadratisch#150",
+    "T:gleichungen.reinquadratisch#151"
+   ],
+   "etappe": "gerundet",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#145",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#146",
+    "T:gleichungen.reinquadratisch#148",
+    "T:gleichungen.reinquadratisch#149",
+    "T:gleichungen.reinquadratisch#152"
+   ],
+   "etappe": "gerundet",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#154",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#155",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#156",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Eingabevorschrift ‚Gib die positive Lösung … in Hundertsteln an (5,92 als 592)‘ ist eine künstliche Zusatzregel (Feld nimmt nur ganze Zahlen); Kind muss sie lesen und umrechnen. Soll 35 und 592; Blindlösung gleich.",
+   "vorschlag": "Text vereinfachen oder Feld mit Toleranz/Dezimalzahl (T5 beachten)."
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#159",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#160",
+   "geschwister": [],
+   "etappe": "gerundet",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#161",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#163",
+    "T:gleichungen.reinquadratisch#170",
+    "T:gleichungen.reinquadratisch#171",
+    "T:gleichungen.reinquadratisch#173",
+    "T:gleichungen.reinquadratisch#174",
+    "T:gleichungen.reinquadratisch#177",
+    "T:gleichungen.reinquadratisch#179",
+    "T:gleichungen.reinquadratisch#180",
+    "T:gleichungen.reinquadratisch#182",
+    "T:gleichungen.reinquadratisch#183",
+    "T:gleichungen.reinquadratisch#185",
+    "T:gleichungen.reinquadratisch#187",
+    "T:gleichungen.reinquadratisch#188",
+    "T:gleichungen.reinquadratisch#190"
+   ],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#162",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#164",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#175"
+   ],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#165",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#169",
+    "T:gleichungen.reinquadratisch#184",
+    "T:gleichungen.reinquadratisch#186",
+    "T:gleichungen.reinquadratisch#189",
+    "T:gleichungen.reinquadratisch#191"
+   ],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#166",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#167",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#168",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#172",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#176",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#178",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#181",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#163",
+    "T:gleichungen.reinquadratisch#170",
+    "T:gleichungen.reinquadratisch#171",
+    "T:gleichungen.reinquadratisch#173",
+    "T:gleichungen.reinquadratisch#174",
+    "T:gleichungen.reinquadratisch#177",
+    "T:gleichungen.reinquadratisch#179",
+    "T:gleichungen.reinquadratisch#180",
+    "T:gleichungen.reinquadratisch#182",
+    "T:gleichungen.reinquadratisch#183",
+    "T:gleichungen.reinquadratisch#185",
+    "T:gleichungen.reinquadratisch#187",
+    "T:gleichungen.reinquadratisch#188",
+    "T:gleichungen.reinquadratisch#190"
+   ],
+   "etappe": "klammer",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#192",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#193",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#194",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#195",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#196",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#197",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (Parameter), aber nur ‚Quadrat nie negativ, q < 0‘.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#198",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#199",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#200",
+   "geschwister": [],
+   "etappe": "klammer",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.reinquadratisch#224",
+   "geschwister": [
+    "T:gleichungen.reinquadratisch#203",
+    "T:gleichungen.reinquadratisch#206",
+    "T:gleichungen.reinquadratisch#214",
+    "T:gleichungen.reinquadratisch#216"
+   ],
+   "etappe": "sachaufgabe",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

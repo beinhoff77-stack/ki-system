@@ -1,0 +1,719 @@
+{
+ "thema": "finanzen.zinseszins",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 60,
+ "aufgaben_abgedeckt": 142,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:finanzen.zinseszins#0",
+   "geschwister": [
+    "T:finanzen.zinseszins#8",
+    "T:finanzen.zinseszins#10"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#1",
+   "geschwister": [
+    "T:finanzen.zinseszins#26"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#2",
+   "geschwister": [
+    "T:finanzen.zinseszins#4"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#3",
+   "geschwister": [
+    "T:finanzen.zinseszins#15",
+    "T:finanzen.zinseszins#17",
+    "T:finanzen.zinseszins#18",
+    "T:finanzen.zinseszins#27",
+    "T:finanzen.zinseszins#29"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#5",
+   "geschwister": [
+    "T:finanzen.zinseszins#24"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#6",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#7",
+   "geschwister": [
+    "T:finanzen.zinseszins#31"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#9",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#11",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#12",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#13",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#14",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#16",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#19",
+   "geschwister": [
+    "T:finanzen.zinseszins#25",
+    "T:finanzen.zinseszins#28"
+   ],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#20",
+   "geschwister": [
+    "T:finanzen.zinseszins#25",
+    "T:finanzen.zinseszins#28"
+   ],
+   "etappe": "jahr",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#21",
+   "geschwister": [
+    "T:finanzen.zinseszins#23"
+   ],
+   "etappe": "jahr",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#22",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#30",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#32",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#33",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#34",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#35",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#36",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#37",
+   "geschwister": [],
+   "etappe": "jahr",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#58",
+   "geschwister": [
+    "T:finanzen.zinseszins#39",
+    "T:finanzen.zinseszins#52",
+    "T:finanzen.zinseszins#55",
+    "T:finanzen.zinseszins#56",
+    "T:finanzen.zinseszins#59",
+    "T:finanzen.zinseszins#62"
+   ],
+   "etappe": "faktor",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#73",
+   "geschwister": [
+    "T:finanzen.zinseszins#43",
+    "T:finanzen.zinseszins#68"
+   ],
+   "etappe": "faktor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#96",
+   "geschwister": [
+    "T:finanzen.zinseszins#98"
+   ],
+   "etappe": "formel",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#116",
+   "geschwister": [
+    "T:finanzen.zinseszins#118",
+    "T:finanzen.zinseszins#125",
+    "T:finanzen.zinseszins#127",
+    "T:finanzen.zinseszins#128"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#117",
+   "geschwister": [
+    "T:finanzen.zinseszins#129",
+    "T:finanzen.zinseszins#133",
+    "T:finanzen.zinseszins#138",
+    "T:finanzen.zinseszins#139",
+    "T:finanzen.zinseszins#140",
+    "T:finanzen.zinseszins#141",
+    "T:finanzen.zinseszins#142",
+    "T:finanzen.zinseszins#143"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#119",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#120",
+   "geschwister": [
+    "T:finanzen.zinseszins#135"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#121",
+   "geschwister": [
+    "T:finanzen.zinseszins#146",
+    "T:finanzen.zinseszins#151"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#122",
+   "geschwister": [
+    "T:finanzen.zinseszins#147"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#123",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#124",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#126",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#130",
+   "geschwister": [
+    "T:finanzen.zinseszins#137",
+    "T:finanzen.zinseszins#144",
+    "T:finanzen.zinseszins#145",
+    "T:finanzen.zinseszins#150"
+   ],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#131",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#132",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#134",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#136",
+   "geschwister": [
+    "T:finanzen.zinseszins#129",
+    "T:finanzen.zinseszins#133",
+    "T:finanzen.zinseszins#138",
+    "T:finanzen.zinseszins#139",
+    "T:finanzen.zinseszins#140",
+    "T:finanzen.zinseszins#141",
+    "T:finanzen.zinseszins#142",
+    "T:finanzen.zinseszins#143"
+   ],
+   "etappe": "rueck",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#148",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#149",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#152",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#153",
+   "geschwister": [],
+   "etappe": "rueck",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#154",
+   "geschwister": [
+    "T:finanzen.zinseszins#161",
+    "T:finanzen.zinseszins#186"
+   ],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#155",
+   "geschwister": [
+    "T:finanzen.zinseszins#158",
+    "T:finanzen.zinseszins#162",
+    "T:finanzen.zinseszins#164",
+    "T:finanzen.zinseszins#165",
+    "T:finanzen.zinseszins#167",
+    "T:finanzen.zinseszins#171",
+    "T:finanzen.zinseszins#176",
+    "T:finanzen.zinseszins#180",
+    "T:finanzen.zinseszins#182"
+   ],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#156",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#157",
+   "geschwister": [
+    "T:finanzen.zinseszins#166",
+    "T:finanzen.zinseszins#170",
+    "T:finanzen.zinseszins#175",
+    "T:finanzen.zinseszins#177",
+    "T:finanzen.zinseszins#178",
+    "T:finanzen.zinseszins#179",
+    "T:finanzen.zinseszins#181",
+    "T:finanzen.zinseszins#183"
+   ],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#159",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#160",
+   "geschwister": [
+    "T:finanzen.zinseszins#173"
+   ],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Knapper Vergleich: 1,04¹² ≈ 1,6010 gegen 1 + 12 · 0,05 = 1,60; nach Runden auf zwei Dezimalen scheinbar gleich, ein Kind kann 13 statt 12 antworten. Soll 12; Blindlösung 12 (mit Rechner ungerundet).",
+   "vorschlag": "Zahlen so wählen, dass der Abstand beim Runden sichtbar bleibt, oder Hinweis „nicht runden“."
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#163",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#168",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#169",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#172",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#174",
+   "geschwister": [
+    "T:finanzen.zinseszins#158",
+    "T:finanzen.zinseszins#162",
+    "T:finanzen.zinseszins#164",
+    "T:finanzen.zinseszins#165",
+    "T:finanzen.zinseszins#167",
+    "T:finanzen.zinseszins#171",
+    "T:finanzen.zinseszins#176",
+    "T:finanzen.zinseszins#180",
+    "T:finanzen.zinseszins#182"
+   ],
+   "etappe": "vergleich",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#184",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#185",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#187",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:finanzen.zinseszins#188",
+   "geschwister": [],
+   "etappe": "vergleich",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

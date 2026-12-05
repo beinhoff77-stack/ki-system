@@ -1,0 +1,878 @@
+{
+ "thema": "groessen.verhaeltnisse",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 78,
+ "aufgaben_abgedeckt": 137,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:groessen.verhaeltnisse#2",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#0",
+    "T:groessen.verhaeltnisse#18"
+   ],
+   "etappe": "kuerzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#21",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#0",
+    "T:groessen.verhaeltnisse#18"
+   ],
+   "etappe": "kuerzen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#52",
+   "geschwister": [],
+   "etappe": "gleichwertig",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Text ‚Ein Bild zeigt 2 Becher Mehl und 1 Becher Milch‘ und Tipp ‚Lies erst das Verhältnis am Bild ab.‘ verweisen auf ein Bild; in der Kinderansicht liegt keines bei (grafik: nein). Das Verhältnis steht im Text, die Aufgabe ist lösbar (Blindlösung 6 : 3 = Soll).",
+   "vorschlag": "Wort „Bild“ im Text und im Tipp streichen („Mehl und Milch im Verhältnis 2 : 1 …“)."
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#59",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#42",
+    "T:groessen.verhaeltnisse#46",
+    "T:groessen.verhaeltnisse#54",
+    "T:groessen.verhaeltnisse#56",
+    "T:groessen.verhaeltnisse#60",
+    "T:groessen.verhaeltnisse#66",
+    "T:groessen.verhaeltnisse#68"
+   ],
+   "etappe": "gleichwertig",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#69",
+   "geschwister": [],
+   "etappe": "gleichwertig",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#77",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#81",
+    "T:groessen.verhaeltnisse#99"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#78",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#82",
+    "T:groessen.verhaeltnisse#88",
+    "T:groessen.verhaeltnisse#89",
+    "T:groessen.verhaeltnisse#91",
+    "T:groessen.verhaeltnisse#92"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#79",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#83",
+    "T:groessen.verhaeltnisse#98",
+    "T:groessen.verhaeltnisse#100",
+    "T:groessen.verhaeltnisse#101",
+    "T:groessen.verhaeltnisse#105"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#80",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#86"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#84",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#94",
+    "T:groessen.verhaeltnisse#113"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#85",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#87",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#90",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#93",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#106"
+   ],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#95",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#96",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#97",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#102",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#103"
+   ],
+   "etappe": "aufteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#104",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#107",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#108",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#109",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#110",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#111",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#112",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#114",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#115",
+   "geschwister": [],
+   "etappe": "aufteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#116",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#119",
+    "T:groessen.verhaeltnisse#132",
+    "T:groessen.verhaeltnisse#143"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#117",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#126",
+    "T:groessen.verhaeltnisse#128",
+    "T:groessen.verhaeltnisse#129"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#118",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#122"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#120",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#121",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#131",
+    "T:groessen.verhaeltnisse#146"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#123",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#133"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#124",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#134"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#125",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#127",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#130",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#139",
+    "T:groessen.verhaeltnisse#142",
+    "T:groessen.verhaeltnisse#145"
+   ],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#135",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#136",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#137",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#122"
+   ],
+   "etappe": "proportion",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#138",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#140",
+    "T:groessen.verhaeltnisse#141",
+    "T:groessen.verhaeltnisse#144"
+   ],
+   "etappe": "proportion",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#147",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#148",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#149",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#150",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#151",
+   "geschwister": [],
+   "etappe": "proportion",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#152",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#158",
+    "T:groessen.verhaeltnisse#171",
+    "T:groessen.verhaeltnisse#179",
+    "T:groessen.verhaeltnisse#183"
+   ],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#153",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#154",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#160"
+   ],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#155",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#156",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#157",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#159",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#161",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#162",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#163",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#164",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#166"
+   ],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#165",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#167",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#168",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#177"
+   ],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#169",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#170",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#172",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#173",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#174",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#175",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#176",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#178",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#180",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#181",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#182",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#184",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#185",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#186",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#187",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#188",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#189",
+   "geschwister": [],
+   "etappe": "einheitsrate",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.verhaeltnisse#214",
+   "geschwister": [
+    "T:groessen.verhaeltnisse#191",
+    "T:groessen.verhaeltnisse#195",
+    "T:groessen.verhaeltnisse#215",
+    "T:groessen.verhaeltnisse#218",
+    "T:groessen.verhaeltnisse#219",
+    "T:groessen.verhaeltnisse#223"
+   ],
+   "etappe": "aenderung",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

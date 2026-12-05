@@ -1,0 +1,390 @@
+{
+ "thema": "funktionen.scharen",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 36,
+ "aufgaben_abgedeckt": 48,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:funktionen.scharen#21",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#24",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#39",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#40",
+   "geschwister": [
+    "T:funktionen.scharen#42",
+    "T:funktionen.scharen#63"
+   ],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#41",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#43",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#44",
+   "geschwister": [
+    "T:funktionen.scharen#56"
+   ],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#45",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#46",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#47",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#48",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#49",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#50",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#51",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#52",
+   "geschwister": [
+    "T:funktionen.scharen#61"
+   ],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#53",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#54",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#55",
+   "geschwister": [
+    "T:funktionen.scharen#64",
+    "T:funktionen.scharen#67",
+    "T:funktionen.scharen#68"
+   ],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#57",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#58",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#59",
+   "geschwister": [
+    "T:funktionen.scharen#56"
+   ],
+   "etappe": "parallelenschar",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#60",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#62",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#65",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#66",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#69",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#70",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#71",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#72",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#73",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#74",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#75",
+   "geschwister": [],
+   "etappe": "parallelenschar",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#97",
+   "geschwister": [
+    "T:funktionen.scharen#81",
+    "T:funktionen.scharen#90",
+    "T:funktionen.scharen#103"
+   ],
+   "etappe": "bueschel",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#132",
+   "geschwister": [
+    "T:funktionen.scharen#135"
+   ],
+   "etappe": "wirkung",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#169",
+   "geschwister": [],
+   "etappe": "loesung_parameter",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.scharen#207",
+   "geschwister": [],
+   "etappe": "sachaufgabe",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "thema": "stochastik.bedingt",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 29,
+ "aufgaben_abgedeckt": 56,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:stochastik.bedingt#20",
+   "geschwister": [
+    "T:stochastik.bedingt#1",
+    "T:stochastik.bedingt#16",
+    "T:stochastik.bedingt#33"
+   ],
+   "etappe": "tafel",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#56",
+   "geschwister": [
+    "T:stochastik.bedingt#39",
+    "T:stochastik.bedingt#52",
+    "T:stochastik.bedingt#58"
+   ],
+   "etappe": "formel",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#72",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#73",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#74",
+   "geschwister": [
+    "T:stochastik.bedingt#80"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#75",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#76",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#77",
+   "geschwister": [
+    "T:stochastik.bedingt#100"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen).",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#78",
+   "geschwister": [
+    "T:stochastik.bedingt#84"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#79",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#81",
+   "geschwister": [
+    "T:stochastik.bedingt#89",
+    "T:stochastik.bedingt#104"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen).",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#82",
+   "geschwister": [
+    "T:stochastik.bedingt#90"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp und Lösungsweg nutzen ‚Gegenereignis‘ (‚Mindestens eine‘); das Wort steht in keiner Erklärung des Themas (nur in stochastik.mehrstufig/gegenereignis).",
+   "vorschlag": "Wort erklären („Gegenereignis = das Gegenteil, hier: keine rote Kugel“)."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#83",
+   "geschwister": [
+    "T:stochastik.bedingt#91"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#85",
+   "geschwister": [
+    "T:stochastik.bedingt#99"
+   ],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#86",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen).",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#87",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#88",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#92",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "test",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen) – beim Test fehlt der Tipp.",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#93",
+   "geschwister": [
+    "T:stochastik.bedingt#94",
+    "T:stochastik.bedingt#101"
+   ],
+   "etappe": "baum",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen).",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#95",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Die Lösung braucht das Addieren der Pfade (zwei Pfade, ‚gleichfarbig‘/‚verschiedenfarbig‘/‚ein Mädchen und ein Junge‘). Die Erklärungen tafel/formel/baum lehren nur das Multiplizieren entlang eines Pfades; die Pfadsumme steht erst in stochastik.mehrstufig/pfad_add (Kl. 10). Blindlösung stimmt mit Soll (über den Tipp bzw. eigenes Vorwissen).",
+   "vorschlag": "Pfadsumme in die Erklärung „baum“ aufnehmen oder Voraussetzung (stochastik.mehrstufig) im Plan sichern."
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#96",
+   "geschwister": [
+    "T:stochastik.bedingt#98"
+   ],
+   "etappe": "baum",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#97",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#102",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#103",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#105",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#106",
+   "geschwister": [],
+   "etappe": "baum",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#127",
+   "geschwister": [
+    "T:stochastik.bedingt#111",
+    "T:stochastik.bedingt#121",
+    "T:stochastik.bedingt#125",
+    "T:stochastik.bedingt#130",
+    "T:stochastik.bedingt#131",
+    "T:stochastik.bedingt#133"
+   ],
+   "etappe": "unabhaengig",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#163",
+   "geschwister": [
+    "T:stochastik.bedingt#170",
+    "T:stochastik.bedingt#171",
+    "T:stochastik.bedingt#172"
+   ],
+   "etappe": "rueckschluss",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.bedingt#198",
+   "geschwister": [
+    "T:stochastik.bedingt#191"
+   ],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

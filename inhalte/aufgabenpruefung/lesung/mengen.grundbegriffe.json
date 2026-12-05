@@ -1,0 +1,429 @@
+{
+ "thema": "mengen.grundbegriffe",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 40,
+ "aufgaben_abgedeckt": 46,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:mengen.grundbegriffe#24",
+   "geschwister": [
+    "T:mengen.grundbegriffe#5",
+    "T:mengen.grundbegriffe#32"
+   ],
+   "etappe": "elemente",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#60",
+   "geschwister": [],
+   "etappe": "schnitt",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#76",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#77",
+   "geschwister": [
+    "T:mengen.grundbegriffe#100",
+    "T:mengen.grundbegriffe#111"
+   ],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#78",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#79",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#80",
+   "geschwister": [
+    "T:mengen.grundbegriffe#83"
+   ],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#81",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#82",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#84",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#85",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#86",
+   "geschwister": [
+    "T:mengen.grundbegriffe#96"
+   ],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#87",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#88",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#89",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#90",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#91",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (begründen), aber disjunkt: 4 + 5 = 9 (Einzelschritt).",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#92",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#93",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#94",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#95",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#97",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#98",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#99",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#101",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#102",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#103",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#104",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#105",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#106",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#107",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#108",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#109",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#110",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (Fehler finden), aber 6 + 4 − 2 = 8 genügt (Formel der Erklärung).",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#112",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#113",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#114",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#115",
+   "geschwister": [],
+   "etappe": "vereinigung",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#140",
+   "geschwister": [],
+   "etappe": "venn",
+   "pool": "test",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": true,
+   "sichtbar_geprueft": true,
+   "beleg": "Das Venn-Diagramm trägt die Gesamtzahl als Beschriftung (‚33 Jugendliche‘); die Frage ‚Wie viele Jugendliche sind es insgesamt?‘ ist damit direkt ablesbar (Soll 33 = Beschriftung). Als Test ohne Prüfwirkung (Vorgabe B.13: Antwort nicht im Bild). Gleicher Befund in 117, 141, 142, 147, 148 (Datenprüfung).",
+   "vorschlag": "Beschriftung ohne Zahl („Jugendliche“) oder Frage ändern; Test ersetzen, bevor die Etappe venn freigegeben wird."
+  },
+  {
+   "schluessel": "T:mengen.grundbegriffe#179",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -1,0 +1,1023 @@
+{
+ "thema": "funktionen.transformation",
+ "klasse": null,
+ "gelesen_am": "2026-12-05",
+ "stand_commit": "8a99deb6",
+ "vorlagen_gelesen": 95,
+ "aufgaben_abgedeckt": 123,
+ "hinweis": "Entwurfs-Thema (aufgelöst, in der Datenbank ohne Lernstände). Gelesen: die 19 Vorrang-Etappen je Vorlage (--je-vorlage), dazu je Etappe der Test und die Lesefälle der Technikprüfung. Blindlösung durch den Prüf-Helfer; Kategorie-Buchstaben nur f, g, j, e wie in den früheren Lesungen, Stufen-Befunde ohne Kategorie.",
+ "eintraege": [
+  {
+   "schluessel": "T:funktionen.transformation#0",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#1",
+   "geschwister": [
+    "T:funktionen.transformation#7",
+    "T:funktionen.transformation#15"
+   ],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#2",
+   "geschwister": [
+    "T:funktionen.transformation#26"
+   ],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#3",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (rückwärts), aber eine Subtraktion der y-Koordinaten (−4 − 1).",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.transformation#4",
+   "geschwister": [
+    "T:funktionen.transformation#6",
+    "T:funktionen.transformation#30"
+   ],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#5",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#8",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#9",
+   "geschwister": [
+    "T:funktionen.transformation#17",
+    "T:funktionen.transformation#34"
+   ],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#10",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (rückwärts), aber eine Subtraktion der y-Koordinaten (−5 − (−2)).",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.transformation#11",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#12",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (begründen), aber Subtraktion 2 − (−3) = 5; Ablesen des Terms.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.transformation#13",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#14",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#16",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#18",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#19",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#20",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#21",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#22",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Stufe 3 (Fehler finden), aber nur das Vorzeichen von −4 lesen.",
+   "vorschlag": "Stufe auf 2 senken oder Aufgabe verschärfen (zweiter Schritt, Verknüpfung)."
+  },
+  {
+   "schluessel": "T:funktionen.transformation#23",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#24",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#25",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#27",
+   "geschwister": [
+    "T:funktionen.transformation#29"
+   ],
+   "etappe": "nach_oben",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#28",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#31",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#32",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#33",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#35",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#36",
+   "geschwister": [],
+   "etappe": "nach_oben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#37",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#38",
+   "geschwister": [
+    "T:funktionen.transformation#66"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#39",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#40",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#41",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#42",
+   "geschwister": [
+    "T:funktionen.transformation#63"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#43",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#44",
+   "geschwister": [
+    "T:funktionen.transformation#49",
+    "T:funktionen.transformation#54"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#45",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#46",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#47",
+   "geschwister": [
+    "T:funktionen.transformation#51",
+    "T:funktionen.transformation#72"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#48",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#50",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#52",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#53",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#55",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#56",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#57",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#58",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#59",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#60",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#61",
+   "geschwister": [
+    "T:funktionen.transformation#62",
+    "T:funktionen.transformation#64"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#65",
+   "geschwister": [
+    "T:funktionen.transformation#68"
+   ],
+   "etappe": "nach_rechts",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#67",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#69",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#70",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#71",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#73",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#74",
+   "geschwister": [],
+   "etappe": "nach_rechts",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#95",
+   "geschwister": [
+    "T:funktionen.transformation#86",
+    "T:funktionen.transformation#90",
+    "T:funktionen.transformation#103"
+   ],
+   "etappe": "strecken",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#133",
+   "geschwister": [
+    "T:funktionen.transformation#140",
+    "T:funktionen.transformation#141"
+   ],
+   "etappe": "spiegeln",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#149",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#150",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#151",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#152",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#153",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#154",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#155",
+   "geschwister": [
+    "T:funktionen.transformation#171"
+   ],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp ‚Spiegeln heißt a negativ.‘ bei einer Aufgabe ohne Spiegelung (nur Verschiebung um 1 nach links und 5 nach unten); Kind kann a = −1 raten. Soll a = 1; Blindlösung gleich.",
+   "vorschlag": "Tipp ändern („Wird nur verschoben, bleibt a = 1.“)."
+  },
+  {
+   "schluessel": "T:funktionen.transformation#156",
+   "geschwister": [
+    "T:funktionen.transformation#162"
+   ],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#157",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#158",
+   "geschwister": [
+    "T:funktionen.transformation#166"
+   ],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#159",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#160",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#161",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#163",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#164",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#165",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#167",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#168",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#169",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#170",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#172",
+   "geschwister": [
+    "T:funktionen.transformation#176"
+   ],
+   "etappe": "kombiniert",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#173",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#174",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#175",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#177",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#178",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#179",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#180",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#181",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#182",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#183",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#184",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#185",
+   "geschwister": [],
+   "etappe": "kombiniert",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "‚Wie groß ist das Rechteck?‘ nennt weder Fläche noch Umfang; zweite Lesart Umfang (18) bzw. Seitenlängen. Nur die Einheit ‚FE‘ im Antwortfeld deutet auf die Fläche. Blindlösung 20 (nach der Einheit) = Soll.",
+   "vorschlag": "„Wie groß ist der Flächeninhalt des Rechtecks?“"
+  },
+  {
+   "schluessel": "T:funktionen.transformation#207",
+   "geschwister": [
+    "T:funktionen.transformation#191",
+    "T:funktionen.transformation#211"
+   ],
+   "etappe": "punkte",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.transformation#220",
+   "geschwister": [],
+   "etappe": "punkte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -47,12 +47,12 @@ create or replace function schule.wdh_runde_sperre(p_l bigint) returns void lang
 """
 
 
-def karte(l, e, lz, stufe, art=None, erlass='{"vor_wd6": true}', sprung=0, gesetzt=False, ab_tage=10, lerntage=None, faellig_tage=None):
+def karte(l, e, lz, stufe, art=None, erlass='{"vor_wd6": true}', sprung=0, gesetzt=False, ab_tage=10, lerntage=None, faellig_tage=None, altweg=False):
     lt = lerntage if lerntage is not None else (1, 3, 7, 14, 30)[stufe]
     ab = 'null' if ab_tage is None else f"now() - interval '{ab_tage} days'"
     fa = f"now() + interval '{faellig_tage} days'" if faellig_tage is not None else ('null' if ab_tage is None else f"now() - interval '{ab_tage} days' + interval '{lt} days'")
     return (f"insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, wdh_ab, wdh_lerntage, faellig_am, wdh_erlass, wdh_sprung, "
-            f"landung_art, landung, gesetzt_am, wdh_gesetzt_am) values ({l}, {e}, '{lz}', true, now() - interval '40 days', {stufe}, {ab}, {'null' if ab_tage is None else lt}, {fa}, "
+            f"landung_art, landung, gesetzt_am, wdh_gesetzt_am) values ({l}, {e}, '{lz}', true, now() - interval '40 days', {stufe}, {ab}, {'null' if ab_tage is None or altweg else lt}, {fa}, "
             f"{'null' if erlass is None else repr(erlass) + '::jsonb'}, {sprung}, {'null' if art is None else repr(art)}, "
             f"jsonb_build_object('am', now() - interval '40 days'), {'now() - interval ' + repr('30 days') if gesetzt else 'null'}, "
             f"{'now() - interval ' + repr('30 days') if gesetzt else 'null'}) "
@@ -68,6 +68,10 @@ LAGE = (
     # Kind 2: gesetzte (B), A fällig, gesetzt ohne wdh_ab, Etappe der offenen Runde von heute
     + karte(2, 10, 'A', 0, None, erlass=None, gesetzt=True) + karte(2, 10, 'B', 2, None, gesetzt=True) + karte(2, 10, 'C', 1, None, gesetzt=True)
     + karte(2, 11, 'X', 1, 'direkt', ab_tage=5) + karte(2, 11, 'Y', 0, None, gesetzt=True, ab_tage=None) + karte(2, 12, 'P', 1, 'sauber')
+    # gestaffelt (WD-5): gesetzt, Stufe 0, gestreckter Abstand 12 Lerntage, wdh_ab vor 6 Tagen, nicht fällig – nach altem Standardabstand (7) wäre sie sofort fällig
+    + karte(2, 12, 'Q', 0, None, gesetzt=True, ab_tage=6, lerntage=12)
+    # Altweg (wdh_lerntage leer, nur faellig_am in 5 Tagen): Kind 1 10/B sauber Stufe 1
+    + karte(1, 10, 'B', 1, 'sauber', altweg=True, faellig_tage=5)
     # Testkind
     + karte(3, 10, 'A', 2, 'direkt')
     + "insert into schule.wdh_runde (lernender_id, tag, ziel, faellig) values (2, schule.heute_tag(2), 1, 1) on conflict do nothing;\n"
@@ -77,8 +81,9 @@ LAGE = (
 
 def zustand(pg):
     return {(r['l'], r['e'], r['lz']): r for r in j(pg, "select jsonb_agg(jsonb_build_object('l', lernender_id, 'e', einheit_id, 'lz', lernziel, 'stufe', wdh_stufe, "
-                                                         "'sprung', wdh_sprung, 'lt', wdh_lerntage, 'erlass', wdh_erlass, 'fa_ok', faellig_am = wdh_ab + wdh_lerntage * interval '1 day'))::text "
-                                                         "from schule.karte_stand where sitzt;")}
+                                                         "'sprung', wdh_sprung, 'lt', wdh_lerntage, 'erlass', wdh_erlass, 'faellig', schule.karte_faellig(k), 'ab', extract(epoch from wdh_ab), "
+                                                         "'fa', extract(epoch from faellig_am)))::text "
+                                                         "from schule.karte_stand k where sitzt;")}
 
 
 def variante(live):
@@ -116,19 +121,30 @@ def teil2():
         # Probe
         o = fehlerzeile(pg.paket(v['wdh_r1_probe.sql'], 'ERROR:'))
         assert 'WDH-R1 PROBELAUF bestanden' in o, o
-        assert 'K1 gr A4/5 B0/0 | st A1/2 B0/0' in o and 'K2 gr A2/3 B4/8 | st A1/2 B4/8' in o, o   # Kandidaten vor den Ausschlüssen (Runde, ohne wdh_ab)
-        assert 'K1 A4/5 B0/0 St50 1>2:1,2>3:1,2>4:1,3>4:1 fäl7>5' in o and 'K2 A1/2 B3/6 St20 0>2:1,1>3:2,2>4:1 fäl5>2' in o, o
+        assert 'K1 gr A4/5 B0/0 | st A1/2 B0/0' in o and 'K2 gr A2/3 B5/10 | st A1/2 B5/10' in o, o   # Kandidaten vor den Ausschlüssen (Runde, ohne wdh_ab)
+        assert 'K1 A4/5 B0/0 St50 1>2:1,2>3:1,2>4:1,3>4:1 fäl' in o and 'K2 A1/2 B4/8 St20 0>2:2,1>3:2,2>4:1 fäl' in o and 'in(1-5/6-10/11-20/>20)' in o, o
+        assert all(int(a) >= int(b) for a, b in re.findall(r'fäl(\d+)>(\d+)', o)), 'nie mehr fällig'
         assert zustand(pg) == vorher and text(pg, "select coalesce(sum(menge), 0) from schule.sterne;") == sterne0, 'Probe zurückgerollt'
         print('Probe bestanden und zurückgerollt:', o[o.index('WDH-R1'):][:400])
         # Einspielen
         out = pg.paket(v['wdh_r1_einspielen.sql'])
-        assert 'WDH-R1 8 Etappen, 70 Sterne' in out, out[-600:]
+        assert 'WDH-R1 9 Etappen, 70 Sterne' in out, out[-600:]
         assert 'ohne_wdh_ab:2/11/Y' in out and 'in_runde:2/12/P' in out and 'obergrenze:1/12/R' in out, out[-600:]
         z = zustand(pg)
         erwartet = {(1, 10, 'A'): (4, 2), (1, 10, 'B'): (2, 1), (1, 11, 'Y'): (4, 1), (1, 12, 'P'): (3, 2),
-                    (2, 10, 'A'): (2, 2), (2, 10, 'B'): (4, 2), (2, 10, 'C'): (3, 2), (2, 11, 'X'): (3, 2)}
+                    (2, 10, 'A'): (2, 2), (2, 10, 'B'): (4, 2), (2, 10, 'C'): (3, 2), (2, 11, 'X'): (3, 2), (2, 12, 'Q'): (2, 2)}
+        A = (1, 3, 7, 14, 30)
         for k, (st, sp) in erwartet.items():
-            assert (z[k]['stufe'], z[k]['sprung']) == (st, sp) and z[k]['fa_ok'] and z[k]['lt'] == (1, 3, 7, 14, 30)[st] and z[k]['erlass']['weg'] == 'rueckwirkung', (k, z[k])
+            v0, z1 = vorher[k], z[k]
+            diff = A[st] - A[v0['stufe']]
+            assert (z1['stufe'], z1['sprung']) == (st, sp) and z1['erlass']['weg'] == 'rueckwirkung' and not z1['faellig'], (k, z1)
+            if v0['faellig']:   # war fällig: wartet ab jetzt die Differenz
+                assert z1['ab'] > v0['ab'] and (z1['lt'] == diff or (v0['lt'] is None and z1['lt'] is None)), (k, v0, z1)
+            else:               # bisheriger Punkt + Differenz, wdh_ab bleibt
+                assert z1['ab'] == v0['ab'] and z1['lt'] == (None if v0['lt'] is None else v0['lt'] + diff) and abs(z1['fa'] - v0['fa'] - diff * 86400) < 1, (k, v0, z1)
+        assert vorher[(2, 12, 'Q')]['faellig'] is False and z[(2, 12, 'Q')]['lt'] == 18, z[(2, 12, 'Q')]   # gestaffelt: 12 + (7 − 1)
+        assert vorher[(1, 10, 'B')]['lt'] is None and z[(1, 10, 'B')]['lt'] is None, 'Altweg bleibt Altweg'
+        assert any(vorher[k]['faellig'] for k in erwartet), 'mindestens eine vorher fällige Etappe im Test'
         for k in ((1, 10, 'C'), (1, 11, 'X'), (1, 12, 'R'), (1, 12, 'Q'), (2, 11, 'Y'), (2, 12, 'P'), (3, 10, 'A')):
             assert z[k] == vorher[k], k
         assert z[(2, 10, 'A')]['erlass']['art'] == 'gesetzt' and z[(2, 10, 'A')]['erlass']['sterne'] == 0 and z[(1, 10, 'A')]['erlass']['sterne'] == 20
@@ -137,20 +153,20 @@ def teil2():
         assert text(pg, "select string_agg(lernender_id || ':' || menge, ',' order by lernender_id, bezug) from schule.sterne where bezug like 'wdh_r1:%';") \
             == '1:20,1:10,1:10,1:10,2:20'
         assert text(pg, "select count(*) from schule.abgelegt;") == '0'
-        # 2/11/X war fällig, danach nicht mehr (Stufe 3, Abstand 14 ab wdh_ab vor 5 Tagen)
-        assert text(pg, "select schule.karte_faellig(k)::text from schule.karte_stand k where lernender_id = 2 and einheit_id = 11 and lernziel = 'X';") == 'false'
+        # nie früher fällig: keine Etappe nachher fällig, die vorher nicht fällig war
+        assert not [k for k in z if z[k]['faellig'] and not vorher[k]['faellig']]
         # Zweitlauf
         assert 'WDH-R1 0 Etappen, 0 Sterne (schon gelaufen oder nichts zu tun)' in pg.paket(v['wdh_r1_einspielen.sql'])
         print('Einspielen bestanden: direkt/sauber/sprung/Obergrenze 4, gesetzte ohne Sterne, sturm/ohne Art/Stufe 0/ohne wdh_ab/in Runde/Testkind unverändert, '
-              'Fälligkeit konsistent, nichts abgelegt; Zweitlauf nichts')
+              'Fälligkeit nie früher (gestaffelt 12 -> 18, schon fällige warten die Differenz ab jetzt, Altweg verschoben), nichts abgelegt; Zweitlauf nichts')
         # Rücknahme: eine Etappe seither verändert -> bleibt; übrige zurück, Sterne gegengebucht
         pg.sql("update schule.karte_stand set wdh_stufe = 1 where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
         out = pg.paket(v['wdh_r1_ruecknahme.sql'])
-        assert 'WDH-R1 RÜCKNAHME 7 Etappen zurückgesetzt' in out and '1 seither verändert und belassen: 1/10/B' in out, out[-400:]
+        assert 'WDH-R1 RÜCKNAHME 8 Etappen zurückgesetzt' in out and '1 seither verändert und belassen: 1/10/B' in out, out[-400:]
         z2 = zustand(pg)
         for k in erwartet:
             if k != (1, 10, 'B'):
-                assert {x: z2[k][x] for x in ('stufe', 'sprung', 'lt', 'erlass')} == {x: vorher[k][x] for x in ('stufe', 'sprung', 'lt', 'erlass')}, k
+                assert {x: z2[k][x] for x in ('stufe', 'sprung', 'lt', 'erlass', 'ab', 'fa')} == {x: vorher[k][x] for x in ('stufe', 'sprung', 'lt', 'erlass', 'ab', 'fa')}, k
         summe = text(pg, "select coalesce(sum(menge), 0) from schule.sterne where bezug like 'wdh_r1%';")
         assert summe == text(pg, "select coalesce(sum(sterne_menge), 0) from schule.wdh_rueckwirkung_sicherung where zurueck_am is null;"), summe
         assert 'WDH-R1 RÜCKNAHME 0 Etappen zurückgesetzt' in pg.paket(v['wdh_r1_ruecknahme.sql'])

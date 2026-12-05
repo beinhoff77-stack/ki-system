@@ -3987,7 +3987,7 @@ details.lr-woerter > summary::-webkit-details-marker { display: none; }
 .lern-info-tipp { background: transparent; border: 1px dashed var(--accent); border-left-width: 4px; }
 .lern-info-zitat { font-style: italic; }
 .lern-info-inhalt ol { margin: 4px 0 0; padding-left: 1.4em; display: grid; gap: 2px; }
-.lern-info-inhalt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.lern-info-inhalt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; line-height: 1.25; }
 .lern-info-kinder { margin-top: 8px; }
 .bs-info, .wc-info { margin: 0 0 8px; }
 .bs-info a, .wc-info a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -5608,6 +5608,8 @@ body.lw-kopf-schlank header.top { padding-top: calc(3px + env(safe-area-inset-to
 /* 1280: drei Kinder mit „Schulart · Klasse“ + Reiter + Knöpfe in einer Zeile – Pfeile entfallen (Alt+←/→ bleibt) */
 .lw-schlank .lw-k-pfeil { display: none; }
 @media (min-width: 1100px) { .lw-schlank .lern-reiter a { padding: 0 12px; } .lw-schlank .lw-k-chip { padding-right: 12px; } header.top > .lern-kind-kopf.lw-schlank { gap: 6px 12px; } }
+/* 0.99.9: Reiterleiste bei 360 px war rund 18 px zu breit (Überblick · Was wackelt mit Zahl · Lehrplan neben dem Zurück-Knopf): auf schmalen Handys engere Abstände und 15 px Schrift, Tippfläche bleibt 44 px hoch */
+@media (max-width: 400px) { .lw-schlank .lern-reiter { gap: 2px; padding-left: 0; padding-right: 0; } .lw-schlank .lern-reiter a { padding: 0 3px; font-size: 15px; } .lern-reiter .lw-zb { margin-left: 4px; } }
 header.top .lw-schlank .lern-kind-kopf-knoepfe .lern-einstellen { height: 44px; min-height: 44px; min-width: 44px; box-sizing: border-box; }
 header.top .lw-schlank .btn.lern-start { min-height: 44px; }
 @media (max-width: 1099px) { body.lw-kopf-schlank header.top { align-items: flex-start; } }

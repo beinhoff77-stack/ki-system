@@ -6689,8 +6689,8 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.'],
     ['ul', [
       '**Zu besprechen** (oben): Etappen, in denen jetzt Fehler anstehen.',
-      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie wieder nach oben.']],
-    ['p', 'Warum steht eine Etappe oben? Sie hat im Zeitraum mindestens so viele endgültig falsche Antworten, wie die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der auch nach dem zweiten Versuch falsch bleibt. Einzelne Fehler und selbst berichtigte Fehler reichen nicht, solche Etappen stehen unter Beobachtung.'],
+      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt eine beobachtete Etappe wieder nach oben, sobald sie die Fehlergrenze erreicht. Läuft für sie noch eine Nachprüfung, entscheidet erst diese.']],
+    ['p', 'Warum steht eine Etappe oben? Die Fehler im Zeitraum haben zusammen mindestens das Gewicht, das die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der bleibt: falsch nach dem zweiten Versuch, oder falsch bei einer Aufgabe, die keinen zweiten Versuch hat (zum Beispiel in Tests). Ein endgültiger Fehler im Flug-Test zählt doppelt, jeder andere einfach. Selbst berichtigte Fehler zählen nicht. Reicht das Gewicht nicht, steht die Etappe unter Beobachtung.'],
     ['p', 'Eine Zeile antippen zeigt die letzten falschen Antworten mit der Bordkarte.']]],
   ['besprechen', 'Besprechen', true, [
     ['p', 'Besprechen heißt: Ihr schaut gemeinsam auf die Etappen mit Fehlern, du hast die Aufgaben samt Lösung vor dir und das Kind erklärt oder rechnet mit. Die App bereitet das vor, du musst nichts zusammensuchen.'],
@@ -6701,13 +6701,13 @@ const LERN_INFO_ABSCHNITTE = [
       'Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.',
       'Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.',
       'Es gibt immer nur **eine** offene Besprechung pro Kind.',
-      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück.']],
+      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.']],
     ['h4', '3. Die Besprechungsseite'],
     ['p', 'Pro Etappe ein Block:'],
     ['ul', [
       '**Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.',
       '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
-      '**Neue Aufgabe zum Ausprobieren:** eine frische Aufgabe der Etappe, die das Kind noch nicht kennt. Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
+      '**Neue Aufgabe zum Ausprobieren:** eine Aufgabe der Etappe, die das Kind meist noch nicht kennt. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein (die App zeigt dann das frühere Datum). Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
       '**Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.',
       '**Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.']],
     ['h4', '4. Abschließen'],
@@ -6716,7 +6716,7 @@ const LERN_INFO_ABSCHNITTE = [
       'Die bisherigen Fehler der Etappe gelten als erledigt.',
       'Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).',
       'Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.']],
-    ['p', 'Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.'],
+    ['p', 'Vertippt? Direkt nach „Besprochen“ steht „Wieder öffnen“. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung. Danach läuft die Nachprüfung schon.'],
     ['h4', '5. Nicht alles geschafft'],
     ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
     ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung.']]],
@@ -6728,7 +6728,7 @@ const LERN_INFO_ABSCHNITTE = [
         'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
         '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
         '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
-        'Ist nach 10 Lerntagen (Standard) noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+        'Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
       ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
     ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
       ['ul', [

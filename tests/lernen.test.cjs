@@ -12234,3 +12234,24 @@ test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: 
     assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); await page.waitForTimeout(300); assert.equal(entf(), 0, 'kein entfernen-Request');
   } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
+test('0.99.9 Info-Seite (Nacharbeit 1437): Fehlergrenze zählt Gewicht, Beobachtung, Neue Aufgabe, überfällig, „Wieder öffnen“ – Text; Inhalt bricht bei 390 px nicht über 44 px; Reiterleiste passt bei 360 px', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+  assert.deepEqual(await page.locator('#info-inhalt a').evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)).filter((h) => h !== 44)), [], 'jeder Eintrag im Inhalt genau 44 px hoch (auch „Sterne, Belohnungen, Adventskalender“)');
+  const alles = (await page.locator('main').evaluate((m) => { m.querySelectorAll('details').forEach((d) => { d.open = true; }); return m.innerText; })).replace(/\s+/g, ' ');
+  // (a) Gewicht der Fehler
+  assert.match(alles, /zusammen mindestens das Gewicht, das die Fehlergrenze verlangt \(Standard: 2\)/); assert.match(alles, /falsch bei einer Aufgabe, die keinen zweiten Versuch hat \(zum Beispiel in Tests\)/); assert.match(alles, /Ein endgültiger Fehler im Flug-Test zählt doppelt/);
+  assert.doesNotMatch(alles, /mindestens so viele endgültig falsche Antworten|auch nach dem zweiten Versuch falsch bleibt\. Einzelne/);
+  // (b) neuer Fehler / Nachprüfung / Nicht mehr beobachten
+  assert.match(alles, /Ein neuer Fehler holt eine beobachtete Etappe wieder nach oben, sobald sie die Fehlergrenze erreicht\. Läuft für sie noch eine Nachprüfung, entscheidet erst diese\./); assert.match(alles, /„Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung/);
+  // (c) Neue Aufgabe
+  assert.match(alles, /die das Kind meist noch nicht kennt\. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein \(die App zeigt dann das frühere Datum\)/);
+  // (d) überfällig
+  assert.match(alles, /Sind mehr als 10 gezählte Mathe-Lerntage \(Standard\) vergangen und ist noch nichts entschieden, steht sie als „überfällig“/); assert.doesNotMatch(alles, /Ist nach 10 Lerntagen/);
+  // (e) Wieder öffnen
+  assert.match(alles, /steht „Wieder öffnen“\. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung/); assert.doesNotMatch(alles, /steht kurz „Wieder öffnen“/);
+  assert.doesNotMatch(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“/, 'Einstellungsseite bleibt aus dem Text');
+  // Reiterleiste 360 px
+  for (const b of [360, 390]) { const { page: p2 } = await ckOeffnen(t, b, 800); await p2.setViewportSize({ width: b, height: 800 }); await p2.locator('.lern-reiter a').first().waitFor(); await p2.waitForTimeout(400);
+    const m = await p2.evaluate(() => { const r = document.querySelector('.lern-reiter'), q = r.getBoundingClientRect(), pr = r.parentElement.getBoundingClientRect(); return { sw: r.scrollWidth, cw: r.clientWidth, rechts: q.right, elternRechts: pr.right, vw: innerWidth, doc: document.documentElement.scrollWidth, hoehe: [...r.querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().height)) }; });
+    assert.ok(m.rechts <= m.vw && m.rechts <= m.elternRechts + 0.5 && m.sw <= m.cw && m.doc <= m.vw, `${b}: Reiterleiste passt (${JSON.stringify(m)})`); assert.ok(m.hoehe.every((h) => h >= 44), `${b}: Tippfläche ≥ 44 px`); }
+});

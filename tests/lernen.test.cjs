@@ -12727,3 +12727,75 @@ test('UEB1 Fotos (klein): Überblick 1280 und 390 mit Stufe-1-Daten, Leiste zu/a
     await page.close();
   }
 });
+
+// ---------- 0.99.11: Besprechungsseite – besprochene Etappen rutschen in den zugeklappten Abschnitt „Besprochen · n“ (nur Darstellung) ----------
+const BS11_FOTOS = process.env.BS11_FOTOS || '/home/claude/arbeit/09911-fotos';
+// 5 Etappen in 2 Flügen: Reihenfolge Stellenwert, Zahlenstrahl, Binomische, Runden (Flug 1), Kürzen (Flug 2); fertig = Lernziele, die schon besprochen sind
+async function bs11Start(t, b, h, fertig, opt = {}) {
+  const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: opt.verzoegerungJe });
+  const reihe = [[1, 'c0'], [1, 'strahl'], [1, 'binomisch'], [1, 'runden'], [2, 'kuerzen']];
+  const alle = reihe.map(([ein, z]) => ({ id: 100 + srv.st.zeit++, einheit_id: ein, lernziel: z === 'c0' ? null : z, stufe: 2 }));
+  // Lernziel der ersten Etappe („Stellenwert“) aus dem Cockpit-Stand des Servers holen
+  const roh = srv('schule_cockpit_lesen', null, {}); const stell = roh.fluege.flatMap((f) => f.etappen).find((e) => e.titel === 'Stellenwert'); alle[0].lernziel = stell.lernziel;
+  alle.forEach((y, i) => { if (fertig.includes(y.lernziel === stell.lernziel ? 'stellenwert' : y.lernziel)) y.besprochen_am = `2026-12-03T10:${10 + i}:00Z`; });
+  srv.st.besp.push({ id: 30, angelegt_am: '2026-12-03T09:00:00Z', etappen: alle });
+  await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.locator('.bs-block, .bs-erledigt').first().waitFor(); await page.waitForTimeout(150);
+  return { page, srv };
+}
+const bs11Aufrufe = (srv) => srv.st.calls.map((c) => c.aktion);
+test('0.99.11 Besprechung: besprochene Etappen stehen im zugeklappten Abschnitt „Besprochen · n“, oben nur „Noch zu besprechen · k von n“; aufklappbar per Maus und Tastatur; 1280 und 390', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page, srv } = await bs11Start(t, b, h, ['stellenwert', 'strahl', 'kuerzen', 'binomisch']);
+    assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 1 von 5');
+    assert.equal(await page.locator('.bs-block').count(), 1, 'oben nur die offene Etappe'); assert.equal(await ksText(page.locator('.bs-block .bs-ek')), 'Runden');
+    const kn = page.locator('.bs-bb'); assert.equal(await ksText(kn), '▸ Besprochen · 4'); assert.equal(await page.getByRole('button', { name: 'Besprochen · 4' }).count(), 1, 'Name ohne Pfeil'); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); assert.equal(await kn.getAttribute('aria-controls'), null);
+    assert.equal(await page.locator('.bs-erledigt').count(), 0, 'zugeklappt: keine Karten im DOM'); assert.ok((await kn.boundingBox()).height >= 44, '≥ 44 px');
+    assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '4 von 5 besprochen');
+    const n0 = bs11Aufrufe(srv).length;
+    // Tastatur: Fokus auf den Knopf, Enter öffnet, Leertaste schließt, Fokus bleibt am Knopf
+    await kn.focus(); await page.keyboard.press('Enter'); assert.equal(await kn.getAttribute('aria-expanded'), 'true'); assert.equal(await page.evaluate(() => document.activeElement?.className), 'bs-bb', 'Fokus bleibt am Knopf');
+    assert.equal(await kn.getAttribute('aria-controls'), 'bs-besprochen-liste'); assert.equal(await page.locator('#bs-besprochen-liste').count(), 1);
+    assert.equal(await page.locator('.bs-erledigt').count(), 4); assert.equal(await page.locator('#bs-besprochen-liste .bs-fgruppe').count(), 2, 'weiterhin nach Flug gruppiert');
+    const txt = await page.locator('#bs-besprochen-liste .bs-erledigt').first().innerText(); assert.match(txt, /✓\s*Stellenwert/); assert.match(txt, /Besprochen am \d+\.\d+\./); assert.match(txt, /Nachprüfung \d von \d richtig/);
+    assert.equal(await page.locator('#bs-besprochen-liste .bs-fgruppe').first().locator('.bs-band-t').innerText(), 'Natürliche Zahlen');
+    await page.keyboard.press('Space'); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); assert.equal(await page.locator('.bs-erledigt').count(), 0);
+    await kn.click(); assert.equal(await kn.getAttribute('aria-expanded'), 'true');
+    assert.equal((await ksMasse(page)).quer, false, `${b}: kein Querrollen`);
+    assert.deepEqual(bs11Aufrufe(srv).slice(n0), [], 'Auf- und Zuklappen ruft nichts ab');
+    await page.close();
+  }
+});
+test('0.99.11 Besprechung: „Besprochen“ verschiebt erst nach der Server-Antwort; „Wieder öffnen“ holt die Karte nach oben; sind alle besprochen, bleibt alles wie heute', async (t) => {
+  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl', 'kuerzen', 'binomisch'], { verzoegerungJe: (a) => (a === 'schule_cockpit_besprochen' ? 600 : 0) });
+  assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 5'); assert.equal(await page.locator('.bs-block').count(), 2);
+  const runden = page.locator('.bs-block', { hasText: 'Runden' }); await runden.locator('.bs-fertig').click();
+  assert.equal(await runden.locator('.bs-fertig').innerText(), 'Speichere …'); assert.equal(await page.locator('.bs-block').count(), 2, 'vor der Antwort kein Verschieben'); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 5');
+  await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 1 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 4');
+  assert.equal(await page.locator('.bs-bb').getAttribute('aria-expanded'), 'false', 'Abschnitt bleibt zu'); assert.equal(await page.locator('.bs-erledigt').count(), 0);
+  const bc = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_besprochen'); assert.equal(bc.length, 1); assert.equal(bc[0].lernziel, 'runden'); assert.equal('zurueck' in bc[0], false);
+  // Wieder öffnen (Etappe wurde auf dieser Seite besprochen): Abschnitt aufklappen, Knopf an der Karte, Karte wandert nach oben
+  await page.locator('.bs-bb').click(); const kr = page.locator('.bs-erledigt', { hasText: 'Runden' }); await kr.getByRole('button', { name: 'Wieder öffnen' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 3');
+  assert.equal(await page.locator('.bs-bb').getAttribute('aria-expanded'), 'true', 'Abschnitt bleibt offen'); assert.equal(await page.locator('.bs-erledigt').count(), 3);
+  const zc = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_besprochen'); assert.equal(zc.length, 2); assert.equal(zc[1].zurueck, true); assert.deepEqual(Object.keys(zc[1]).sort(), ['aktion', 'anfrage_id', 'besprechung_id', 'einheit_id', 'lernender_id', 'lernziel', 'zurueck']);
+  // alle besprochen: keine Teilung mehr, Karten wie heute, „Alle besprochen.“
+  for (const nm of ['Runden', 'Stellenwert']) { const bl = page.locator('.bs-block', { hasText: nm }); await bl.locator('.bs-fertig').click(); await page.waitForFunction((x) => !document.querySelector('.bs-block .bs-ek')?.textContent.includes(x), nm); }
+  await page.locator('.bs-alle').waitFor(); assert.equal(await page.locator('.bs-noch').count(), 0); assert.equal(await page.locator('.bs-besprochen').count(), 0); assert.equal(await page.locator('.bs-erledigt').count(), 5);
+  await page.close();
+});
+test('0.99.11 Besprechung: keine Teilung ohne besprochene Etappe, bei abgelegter (nur lesen) Besprechung und der Anker in der Etappenliste öffnet den Abschnitt', async (t) => {
+  const a = await bs11Start(t, 390, 844, []);
+  assert.equal(await a.page.locator('.bs-noch').count(), 0); assert.equal(await a.page.locator('.bs-besprochen').count(), 0); assert.equal(await a.page.locator('.bs-block').count(), 5); await a.page.close();
+  const { page } = await bs11Start(t, 1280, 900, ['strahl', 'kuerzen']);
+  assert.equal(await page.locator('.bs-erledigt').count(), 0); await page.locator('.bs-liste a', { hasText: 'Zahlenstrahl' }).click();
+  assert.equal(await page.locator('.bs-bb').getAttribute('aria-expanded'), 'true', 'Sprung zu einer besprochenen Etappe klappt den Abschnitt auf'); assert.equal(await page.locator('#bs-1.bs-erledigt').count(), 1, 'Anker behält die Nummer in der ganzen Besprechung'); await page.close();
+});
+test('0.99.11 Fotos (klein): Besprechungsseite mit 5 Etappen, davon 4 besprochen – Abschnitt zu und auf, 1280 und 390', async (t) => {
+  fs.mkdirSync(BS11_FOTOS, { recursive: true });
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page } = await bs11Start(t, b, h, ['stellenwert', 'strahl', 'kuerzen', 'binomisch']);
+    await page.screenshot({ path: `${BS11_FOTOS}/besprechung-4von5-zu-${b}.jpg`, type: 'jpeg', quality: 55 });
+    await page.locator('.bs-bb').click(); await page.locator('.bs-erledigt').first().scrollIntoViewIfNeeded(); await page.waitForTimeout(100);
+    await page.screenshot({ path: `${BS11_FOTOS}/besprechung-4von5-auf-${b}.jpg`, type: 'jpeg', quality: 55 }); await page.close();
+  }
+});

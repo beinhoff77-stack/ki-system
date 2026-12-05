@@ -8537,7 +8537,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
     el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
-  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null, eb: new Set(), ab: new Set(), ebEin: false };
+  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null, eb: new Set(), ab: new Set(), ebEin: false, bsAuf: false };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
@@ -8690,9 +8690,21 @@ async function lernBesprechungSeite(kindId, bid, live) {
           fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map(aufgabe)) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
           neuA()) : null));
   };
-  // 0.99.9 g: Flug als Gruppenkopf EINMAL je Flug (aufeinanderfolgende Etappen desselben Flugs), darunter die Etappen-Karten; besprochene Etappen bleiben in ihrer Gruppe
-  const gruppen = (es) => { const out = []; let cur = null; es.forEach((e, i) => { const f = e.flug || 'Thema'; if (!cur || cur.f !== f) { cur = { f, items: [] }; out.push(cur); } cur.items.push(block(e, i, es)); });
+  // 0.99.9 g: Flug als Gruppenkopf EINMAL je Flug (aufeinanderfolgende Etappen desselben Flugs), darunter die Etappen-Karten; liste = Paare [Etappe, Nummer in der ganzen Besprechung] (die Nummer bleibt der Anker #bs-i)
+  const gruppen = (liste, es = liste.map((x) => x[0])) => { const out = []; let cur = null; liste.forEach(([e, i]) => { const f = e.flug || 'Thema'; if (!cur || cur.f !== f) { cur = { f, items: [] }; out.push(cur); } cur.items.push(block(e, i, es)); });
     return out.map((g) => el('section', { class: 'bs-fgruppe eb-abschnitt', 'aria-label': `Flug ${g.f}` }, el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, g.f), el('small', { class: 'bs-band-n eb-fzahl' }, nEt(g.items.length))), ...g.items)); };
+  // 0.99.11 (Wunsch des Nutzers): in der OFFENEN Besprechung, sobald mindestens eine, aber nicht alle Etappen besprochen sind, stehen oben nur die Etappen, die noch zu besprechen sind
+  // („Noch zu besprechen · k von n“), die besprochenen darunter in einem zugeklappten Abschnitt „Besprochen · n“ (S.bsAuf). Reine Darstellung: gleiche Karten, gleiche Aufrufe;
+  // verschoben wird erst, wenn die Server-Antwort geladen ist (kein optimistisches Verschieben). Abgelegt/nur lesen und „alle besprochen“: wie bisher.
+  const teilung = (es) => { const fertig = es.filter((e) => e.besprochen_am).length; return !S.lesend && fertig > 0 && fertig < es.length; };
+  const abschnitte = (es) => { const paare = es.map((e, i) => [e, i]);
+    if (!teilung(es)) return gruppen(paare, es);
+    const offen = paare.filter(([e]) => !e.besprochen_am), fertig = paare.filter(([e]) => e.besprochen_am);
+    return [el('h2', { class: 'bs-noch', 'data-bs': 'noch' }, `Noch zu besprechen · ${offen.length} von ${es.length}`), ...gruppen(offen, es),
+      el('section', { class: 'bs-besprochen', 'aria-label': `Besprochen · ${fertig.length}` },
+        el('button', { type: 'button', class: 'bs-bb', 'data-bs': 'knopf', 'aria-expanded': String(!!S.bsAuf), ...(S.bsAuf ? { 'aria-controls': 'bs-besprochen-liste' } : {}),
+          onclick: () => { S.bsAuf = !S.bsAuf; zeichne(); wurzel.querySelector('[data-bs="knopf"]')?.focus({ preventScroll: true }); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Besprochen · ${fertig.length}`),
+        S.bsAuf ? el('div', { class: 'bs-bl', id: 'bs-besprochen-liste' }, ...gruppen(fertig, es)) : null)]; };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
       S.fr ? el('div', { class: 'wc-fl2' }, ...l.map((b) => { const n = Number(b.etappen) || 0;
@@ -8713,11 +8725,11 @@ async function lernBesprechungSeite(kindId, bid, live) {
         el('button', { type: 'button', onclick: neuLaden }, 'Erneut laden')) : null,
       el('div', { class: 'bs-raster' + (mit ? ' mit' : '') },
         el('aside', { class: 'bs-liste', 'aria-label': 'Etappen dieser Besprechung' }, el('h2', {}, 'Etappen'), el('ol', {}, ...es.map((e, i) => el('li', {},
-          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); if (!e.besprochen_am || S.lesend) { S.eb.add(ek(e)); zeichne(); } wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
+          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); if (!e.besprochen_am || S.lesend) { S.eb.add(ek(e)); zeichne(); } else if (teilung(es) && !S.bsAuf) { S.bsAuf = true; zeichne(); } wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
           el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
-          ...gruppen(es),
+          ...abschnitte(es),
           !S.lesend && es.length && fertig === es.length ? el('div', { class: 'bs-alle' }, el('b', {}, 'Alle besprochen.'), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit')) : null,
           S.lesend ? null : fruehere()),
         mit ? el('aside', { class: 'bs-panel', 'aria-label': 'Erklärung der Etappe' }, ...panelInhalt(pe)) : null),

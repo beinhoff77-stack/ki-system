@@ -9650,7 +9650,7 @@ let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die S
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
 let lernEiS = null; // { tok, saved, draft, U, gen, seite }
-function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (!lernEiS || lernEiS.tok !== tok) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
+function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS && lernEiS.tok !== tok) lernEinstEntwurfVergessen(); /* 1433: Zugang geändert, ohne dass lernSitzungPruefen() davor lief (zweiter Tab): die ALTE Sitzung erst beenden (Dialoge zu, Timer ab, Entwurf weg), dann die neue anlegen */ if (!lernEiS) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
 function lernEinstEntwurfVergessen() { const S = lernEiS; lernEiEntwurf = null; lernEiS = null; if (S) { S.ende = true; for (const f of [...S.dialoge]) f(false); for (const f of [...S.warten]) f(); S.dialoge.clear(); S.warten.clear(); } } // Sitzungsende (Zugangswechsel/Abmelden): offene Dialoge zu (Antwort „nein“), wartende Timer abgebrochen, laufende Aufträge verworfen (aktiv() = false) // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
@@ -9658,6 +9658,13 @@ document.addEventListener('click', (ev) => {
   const a = ev.target.closest?.('a[href^="#"], #btn-back, #tabs button, #areas a'); if (!a || (a.matches('a[href]') && (a.target || a.getAttribute('href') === location.hash))) return;
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
+// 1433: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel – App „ks_token“, Schule „lern_token“; ev.key === null = alles geleert): die offene Einstellungsseite des alten Zugangs endet sofort (Sitzung, Dialoge, Timer, Entwurf), die Ansicht wird neu aufgebaut.
+addEventListener('storage', (ev) => {
+  if (ev.key !== null && typeof TOKEN_KEY !== 'undefined' && ev.key !== TOKEN_KEY) return;
+  const S = lernEiS; if (!S) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (tok === S.tok) return;
+  const sichtbar = !!(lernEiWache && lernEiWache.da()); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
+  if (sichtbar && typeof render === 'function') render();
+});
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 // Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
 function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
@@ -9774,7 +9781,8 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const fokusOrt = () => document.activeElement?.dataset?.ei || null;
   const fokusSetzen = (ids) => { for (const id of [ids].flat().filter(Boolean)) { const e = wurzel.querySelector(`[data-ei="${CSS.escape(id)}"]:not(:disabled)`); if (e) { e.focus({ preventScroll: true }); return; } } };
   const gesamtDirty = () => regeln.some(beschaeftigt);
-  lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) { lernEiEntwurf = null; weiter(); } }) };
+  // 1433: Der Verlassen-Dialog gehört zur Sitzung (Zugangswechsel/Abmelden/Sitzungsende schließen ihn mit „nein“, ebenso ein Wechsel der Adresse) und seine Fortsetzung prüft vor dem Verwerfen des Entwurfs und vor dem Weitergehen noch einmal: gleiche Sitzung, gleicher Zugang, dieselbe Seite.
+  const wache = lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben', sitzung: S, beiAnsichtwechsel: true }).then((ok) => { if (!ok || !aktiv() || lernEiWache !== wache || !wache.da()) return; lernEiEntwurf = null; weiter(); }) };
 
   // Plus/Minus rechnen IMMER aus dem aktuellen Entwurf (draft) zum Zeitpunkt des Klicks – nie aus einer beim Zeichnen gemerkten Kopie.
   const knopfStand = (r, u) => { const v = draft[r.schluessel], ok = num(v) || (leer(r) && num(r.standard)), g = gesp(u); return { minus: g || !ok || (num(v) && v <= r.min), plus: g || !ok || (num(v) && v >= r.max) }; };

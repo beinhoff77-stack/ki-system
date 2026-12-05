@@ -6297,9 +6297,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.8') && huelle.includes('./lernen-regeln.css?v=0.99.8'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.9') && huelle.includes('./lernen-regeln.css?v=0.99.9'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.8', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.9', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -12092,19 +12092,55 @@ test('0.99.8 Einstellungen (1431-2): offener Bestätigungsdialog „Risiko hoch�
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
     const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await eiZugangWechsel(page, wie); await dlg.waitFor({ state: 'detached' }); await page.waitForTimeout(300);
     assert.equal(eiCalls(srv).length, 0, `${wie}: nichts gesendet`); }
-  { // Bestätigung kommt erst nach dem Wechsel (Dialog war nicht schließbar): kein Request
+  { // 0.99.9 (1433, Nacharbeit): Bestätigung kommt erst nach dem Wechsel – und zwar wirklich bei OFFENEM Dialog: er wird vor dem Wechsel aus der Sitzungsliste genommen (nicht schließbar), der Wechsel läuft, dann wird auf „Ja“ geklickt. Nur die nachgelagerte Prüfung (aktiv()) kann den Versand noch verhindern.
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
-    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); const ja = await dlg.getByRole('button', { name: 'Ja, speichern' }).elementHandle(); await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); window.__ja.click(); }); void ja;
-    await page.waitForTimeout(400); assert.equal(eiCalls(srv).length, 0, 'auch ein spätes „Ja“ sendet nichts'); }
-  { // innerhalb desselben Zugangs: Ansichtswechsel mit offenem Dialog und Bestätigung sendet weiterhin unter dem eigenen Zugang
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor();
+    await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); lernEiS.dialoge.clear(); store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); });
+    assert.equal(await dlg.count(), 1, 'der Dialog steht noch (nicht schließbar) – der Test prüft nur die Fortsetzung'); assert.equal(await page.evaluate(() => window.__ja.isConnected), true);
+    await page.evaluate(() => { window.__aufrufe = []; const orig = lernCall; globalThis.lernCall = (...a) => { window.__aufrufe.push(String(a[0])); return orig(...a); }; }); // Spion: schon der AUFRUF des Schreibens (vor der Bindung des Zugangs im Aufruf selbst) muss ausbleiben
+    await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(400); assert.deepEqual(await page.evaluate(() => window.__aufrufe.filter((x) => /einstellungen_setzen/.test(x))), [], 'kein Schreibaufruf aus der Fortsetzung'); assert.equal(eiCalls(srv).length, 0, 'ein spätes „Ja“ bei noch offenem Dialog sendet nichts'); }
+  { // innerhalb desselben Zugangs: Ansichtswechsel mit offenem Dialog – die Ansicht WECHSELT wirklich (Hash #/lernen, Einstellungsseite weg), der Dialog bleibt, „Ja“ sendet unter dem eigenen Zugang
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
-    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt .ei-ok').waitFor(); assert.equal(eiCalls(srv).length, 1); assert.equal(eiCalls(srv)[0].bestaetigt, true); }
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen' && !document.querySelector('.ei'));
+    assert.equal(await dlg.count(), 1, 'Dialog steht nach dem Ansichtswechsel noch'); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.waitForFunction(() => !document.querySelector('[role="alertdialog"]'));
+    await page.waitForFunction(() => true); await page.waitForTimeout(600); assert.equal(eiCalls(srv).length, 1); assert.equal(eiCalls(srv)[0].bestaetigt, true); assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'es bleibt bei der neuen Ansicht'); }
 });
 test('0.99.8 Einstellungen (1431-a): Filter „Nicht gespeichert“ – nach Rücktippen auf den gespeicherten Wert verschwindet die Regel beim Verlassen des Feldes, nicht während des Tippens', async (t) => {
   const { page } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler');
   await w.fill('5'); await page.locator('[data-ei="f:o"]').click(); assert.equal(await r.count(), 1, 'Regel sichtbar'); await w.click(); await w.fill('2');
   await page.waitForTimeout(600); assert.equal(await r.count(), 1, 'während das Feld den Fokus hat: bleibt (Tastatureingabe nicht unterbrochen)'); assert.equal(await w.evaluate((e) => document.activeElement === e), true);
   await page.locator('.ei-kopf-seite h2').click(); await page.waitForFunction(() => !document.querySelector('#ei-r-cockpit_fehler'), null, { timeout: 3000 }); assert.match(await page.locator('[data-ei="f:o"]').innerText(), /0/);
+});
+
+// ---------- 0.99.9 Einstellungen: Gegenprüfung 1433 – Verlassen-Dialog und Sitzungsersatz ----------
+test('0.99.9 Einstellungen (1433-1): Verlassen-Dialog gehört zur Sitzung – Wechsel/Abmelden schließt ihn; ein altes „Verlassen“ löscht den Entwurf des neuen Zugangs nicht und navigiert nicht', async (t) => {
+  for (const wie of ['wechseln', 'abmelden']) for (const schliessbar of [true, false]) {
+    const { page } = await eiOeffnen(t, 390, 844); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); assert.match(await dlg.innerText(), /Nicht gespeicherte Änderungen/); assert.equal(await page.evaluate(() => location.hash), '#/lerneinst');
+    await page.evaluate((s) => { window.__verl = document.querySelector('[data-ei="dlg-ja"]'); if (!s) lernEiS.dialoge.clear(); }, schliessbar); // schliessbar = false: Dialog bleibt offen, nur die Fortsetzung wird geprüft
+    await eiZugangWechsel(page, wie);
+    if (schliessbar) await dlg.waitFor({ state: 'detached' }); else assert.equal(await dlg.count(), 1, 'Dialog steht noch (Prüfung der Fortsetzung)');
+    await page.evaluate(() => { lernEiEntwurf = { cockpit_fehler: { wert: 9, basisWert: 2, basisRev: 0 } }; }); // Entwurf des NEUEN Zugangs (B)
+    await page.evaluate(() => window.__verl.click()); await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => lernEiEntwurf && lernEiEntwurf.cockpit_fehler && lernEiEntwurf.cockpit_fehler.wert), 9, `${wie}/${schliessbar ? 'geschlossen' : 'offen'}: Entwurf von B bleibt`);
+    assert.equal(await page.evaluate(() => location.hash), '#/lerneinst', 'keine Navigation durch das alte „Verlassen“'); }
+  { // Wechsel der Adresse (z. B. Browser-Zurück) schließt den Dialog; im selben Zugang geht „Verlassen“ weiterhin und navigiert
+    const { page } = await eiOeffnen(t, 390, 844); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click(); const dlg = page.getByRole('alertdialog'); await dlg.waitFor();
+    await page.evaluate(() => { location.hash = '#/lernen'; }); await dlg.waitFor({ state: 'detached' });
+    await page.goto(origin + '/#/lerneinst'); await page.locator('.ei-gruppe').first().waitFor(); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click(); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Verlassen' }).click(); await page.waitForFunction(() => location.hash !== '#/lerneinst'); }
+});
+test('0.99.9 Einstellungen (1433-2): Zugang von außen geändert (ohne lernSitzungPruefen) – die alte Sitzung endet vor der neuen: kein alter Dialog über der Seite; ebenso über das Speicherereignis', async (t) => {
+  const offen = async (o) => { const { page, srv } = o; await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click(); const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); return { page, srv, dlg }; };
+  for (const wie of ['wechseln', 'abmelden']) { // neu angelegte Sitzung per erneutem viewLernEinst()
+    const { page, srv, dlg } = await offen(await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }));
+    await page.evaluate((w) => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; viewLernEinst(); }, wie);
+    await dlg.waitFor({ state: 'detached' }); await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(500); assert.equal(eiCalls(srv).length, 0, `${wie}: nichts aus dem alten Zugang gesendet`); assert.equal(await page.getByRole('alertdialog').count(), 0, `${wie}: kein alter Dialog über der Seite`); }
+  for (const schluessel of ['token', 'null']) for (const wie of ['wechseln', 'abmelden']) { // Speicherereignis des anderen Tabs
+    const { page, srv, dlg } = await offen(await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }));
+    await page.evaluate((w) => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; dispatchEvent(new StorageEvent('storage', { key: 'etwas_anderes' })); }, wie);
+    await page.waitForTimeout(300); assert.equal(await dlg.count(), 1, 'ein fremder Schlüssel beendet nichts');
+    await page.evaluate((k) => dispatchEvent(new StorageEvent('storage', { key: k === 'null' ? null : TOKEN_KEY })), schluessel); await dlg.waitFor({ state: 'detached' });
+    await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(500); assert.equal(eiCalls(srv).length, 0, `${schluessel}/${wie}: nichts gesendet`); assert.equal(await page.evaluate(() => lernEiS && lernEiS.tok), wie === 'abmelden' ? null : 'synthetic-zugang-b', 'neue Sitzung gehört zum neuen Zugang (oder noch keine)'); }
 });
 
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------

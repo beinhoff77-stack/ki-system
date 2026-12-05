@@ -11746,7 +11746,7 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
     const hinweise = st.wert.sterne_uebung_mit_hilfe > st.wert.sterne_uebung_richtig ? [{ bedingung: 'sterne_uebung_mit_hilfe <= sterne_uebung_richtig', text: 'Mit Hilfe sollte nicht mehr bringen als selbst gelöst.' }] : [];
     const r = { ok: true, geaendert, anfrage_id: d.anfrage_id, gruppe_nr: nr, am: am(), aenderungen: ae, hinweise }; st.anfragen.set(d.anfrage_id, { sig, r }); return r; };
   const f = (aktion, e, d) => {
-    if (aktion === 'schule_einstellungen_lesen') { st.calls.push({ aktion }); if (nichtBerechtigt) throw new Error('EINST_NICHT_BERECHTIGT: nur Eltern/Lehrer ohne einzelnes Kind'); return lesen(); }
+    if (aktion === 'schule_einstellungen_lesen') { st.calls.push({ aktion }); if (nichtBerechtigt || st.nichtBerechtigt) throw new Error('EINST_NICHT_BERECHTIGT: nur Eltern/Lehrer ohne einzelnes Kind'); if (st.lesenFehler) throw new Error('EINST_KAPUTT: Server kaputt'); return lesen(); }
     if (aktion === 'schule_einstellungen_setzen') { st.calls.push({ aktion, ...structuredClone(d) }); if (st.besetzt > 0) { st.besetzt--; throw new Error('EINST_BESETZT: Regeln werden gerade geändert'); } { if (st.kurz > 0 && kurzOhne) { st.kurz--; return { ok: true }; } const r0 = setzen(d); if (st.kurz > 0) { st.kurz--; return { ok: true }; } return r0; } }
     return undefined; };
   f.neueAktionen = true; f.st = st; f.setzen = setzen;
@@ -12141,6 +12141,68 @@ test('0.99.9 Einstellungen (1433-2): Zugang von außen geändert (ohne lernSitzu
     await page.waitForTimeout(300); assert.equal(await dlg.count(), 1, 'ein fremder Schlüssel beendet nichts');
     await page.evaluate((k) => dispatchEvent(new StorageEvent('storage', { key: k === 'null' ? null : TOKEN_KEY })), schluessel); await dlg.waitFor({ state: 'detached' });
     await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(500); assert.equal(eiCalls(srv).length, 0, `${schluessel}/${wie}: nichts gesendet`); assert.equal(await page.evaluate(() => lernEiS && lernEiS.tok), wie === 'abmelden' ? null : 'synthetic-zugang-b', 'neue Sitzung gehört zum neuen Zugang (oder noch keine)'); }
+});
+
+// ---------- 0.99.9 Einstellungen: Gegenprüfung 1442 – Speicherereignis beendet die Sitzung unbedingt, Neuaufbau nach Route ----------
+// Zweite echte Seite im selben Browser-Kontext: Schreiben in localStorage löst in der ersten Seite ein ECHTES storage-Ereignis aus (echt = nicht dispatchEvent). Nur Fälle mit "synthetisch" im Namen benutzen dispatchEvent.
+const eiZweiteSeite = async (page) => { const p2 = await page.context().newPage(); await p2.goto(origin + '/icon.svg'); return p2; };
+const eiLeseCalls = (srv) => eiCalls(srv, 'schule_einstellungen_lesen').length;
+const eiMarke = (page) => page.evaluate(() => { window.__alteSitzung = lernEiS; return !!lernEiS; });
+const eiSitzungNeu = (page) => page.waitForFunction(() => !!window.__alteSitzung && window.__alteSitzung.ende === true && lernEiS !== window.__alteSitzung);
+test('0.99.9 Einstellungen (1442-1): schneller Wechsel A→B→A im anderen Tab (ECHTE Speicherereignisse) und clear() mit wiederhergestelltem Zugang beenden die Sitzung: Dialog zu, Entwurf weg, Seite frisch gelesen', async (t) => {
+  const offen = async () => { const o = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); const { page } = o; await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await eiMarke(page); await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); }); return { ...o, dlg, lesen0: eiLeseCalls(o.srv) }; };
+  const danach = async ({ page, srv, dlg }, wie) => { await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(400); assert.equal(eiCalls(srv).length, 0, `${wie}: spätes „Ja“ sendet nichts`); assert.equal(await page.getByRole('alertdialog').count(), 0); };
+  { // ECHT: A → B → A
+    const o = await offen(); const { page, srv, dlg } = o; const p2 = await eiZweiteSeite(page);
+    await p2.evaluate(() => { const a = localStorage.getItem('ks_token'); localStorage.setItem('ks_token', 'synthetic-zugang-b'); localStorage.setItem('ks_token', a); });
+    await dlg.waitFor({ state: 'detached' }); await eiSitzungNeu(page); await page.locator('.ei .ei-gruppe').first().waitFor();
+    assert.equal(await page.evaluate(() => store.token), 'synthetic-test-session', 'derselbe Zugang wie vorher'); assert.ok(eiLeseCalls(srv) > o.lesen0, 'frisch gelesen'); assert.equal(await page.evaluate(() => lernEiEntwurf), null, 'Entwurf weg'); await danach(o, 'A-B-A'); await p2.close(); }
+  { // ECHT: clear() und Token zurückschreiben – die Sitzung endet, der Dialog ist zu, nichts gesendet (die Ansicht danach ist die Anmeldung, weil der Zwischenstand „abgemeldet“ gelesen wird)
+    const o = await offen(); const { page, dlg } = o; const p2 = await eiZweiteSeite(page);
+    await p2.evaluate(() => { const a = localStorage.getItem('ks_token'); localStorage.clear(); localStorage.setItem('ks_token', a); });
+    await dlg.waitFor({ state: 'detached' }); await page.waitForFunction(() => window.__alteSitzung.ende === true); await danach(o, 'clear echt'); await p2.close(); }
+  { // SYNTHETISCH (dispatchEvent): clear() mit bereits wiederhergestelltem Token – key null beendet unbedingt, Neuaufbau, frisch gelesen; ein Ereignis ohne Änderung am Zugangsschlüssel beendet nichts
+    const o = await offen(); const { page, srv, dlg } = o;
+    await page.evaluate(() => dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'x', newValue: 'x' }))); await page.waitForTimeout(300); assert.equal(await dlg.count(), 1, 'unverändertes Ereignis beendet nichts'); assert.equal(eiLeseCalls(srv), o.lesen0);
+    await page.evaluate(() => dispatchEvent(new StorageEvent('storage', { key: null }))); await dlg.waitFor({ state: 'detached' }); await eiSitzungNeu(page); await page.locator('.ei .ei-gruppe').first().waitFor();
+    assert.ok(eiLeseCalls(srv) > o.lesen0, 'frisch gelesen'); assert.equal(await page.evaluate(() => lernEiEntwurf), null); await danach(o, 'clear synthetisch'); }
+});
+test('0.99.9 Einstellungen (1442-2): Wechsel während des ersten Ladens – die alte Antwort wird nicht angezeigt, die neue Sitzung liest neu (auch bei A→B→A); echte Speicherereignisse', async (t) => {
+  for (const wie of ['wechsel', 'A-B-A']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844); const p2 = await eiZweiteSeite(page); const gehalten = [];
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { if (JSON.parse(route.request().postData() || '{}').aktion === 'schule_einstellungen_lesen') await new Promise((f) => gehalten.push(f)); await route.fallback(); });
+    const lesen0 = eiLeseCalls(srv);
+    await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen'); await page.evaluate(() => { location.hash = '#/lerneinst'; });
+    await page.waitForFunction(() => !document.querySelector('.ei')); await page.waitForTimeout(200); assert.equal(gehalten.length, 1, 'erstes Lesen läuft (zurückgehalten)'); await eiMarke(page);
+    if (wie === 'wechsel') await p2.evaluate(() => localStorage.setItem('ks_token', 'synthetic-zugang-b')); else await p2.evaluate(() => { const a = localStorage.getItem('ks_token'); localStorage.setItem('ks_token', 'synthetic-zugang-b'); localStorage.setItem('ks_token', a); });
+    await page.waitForFunction(() => window.__alteSitzung.ende === true); await page.waitForTimeout(300);
+    assert.ok(gehalten.length >= 2, `${wie}: die neue Sitzung liest neu (${gehalten.length})`);
+    srv.st.wert.cockpit_fehler = 2; gehalten[0](); await page.waitForTimeout(400); assert.equal(await page.locator('.ei .ei-gruppe').count(), 0, `${wie}: die verworfene alte Antwort zeigt nichts`);
+    srv.st.wert.cockpit_fehler = 4; for (const f of gehalten.slice(1)) f(); await page.locator('.ei .ei-gruppe').first().waitFor();
+    assert.equal(await eiWert(page, EI_FEHLER_T).inputValue(), '4', `${wie}: Anzeige aus der Antwort der neuen Sitzung`); assert.equal(await page.evaluate(() => lernEiS !== window.__alteSitzung && lernEiS.tok === store.token), true);
+    assert.ok(eiLeseCalls(srv) >= lesen0 + 2); await p2.close(); }
+});
+test('0.99.9 Einstellungen (1442-3): „Einstellungen nicht verfügbar“ und die Fehlerseite stehen nach Wechsel auf einen berechtigten Zugang nicht mehr – die Einstellungen erscheinen (echtes Speicherereignis); andere Ansicht: keine Wirkung', async (t) => {
+  for (const art of ['nichtBerechtigt', 'lesenFehler']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844); const p2 = await eiZweiteSeite(page); srv.st[art] = true;
+    await page.evaluate(() => { lernVergessen(); render(); }); await page.locator(art === 'nichtBerechtigt' ? '.ei-keinrecht' : '.lr-konto-fehler').waitFor(); await eiMarke(page);
+    srv.st[art] = false; await p2.evaluate(() => localStorage.setItem('ks_token', 'synthetic-zugang-b'));
+    await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(await page.locator('.ei-keinrecht, .lr-konto-fehler').count(), 0, `${art}: Hinweisseite weg`); assert.equal(await page.evaluate(() => lernEiS.tok), 'synthetic-zugang-b'); await p2.close(); }
+  { // Ansicht ist eine andere: Sitzung (Entwurf) endet, aber kein render und kein Lesen
+    const { page, srv } = await eiOeffnen(t, 390, 844); const p2 = await eiZweiteSeite(page); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.evaluate(() => { location.hash = '#/lernen'; }); await page.locator('.lst-verw').waitFor().catch(() => {}); await page.waitForTimeout(300);
+    const lesen0 = eiLeseCalls(srv); await page.evaluate(() => { window.__rend = 0; const o = render; globalThis.render = (...a) => { window.__rend++; return o(...a); }; });
+    await p2.evaluate(() => localStorage.setItem('ks_token', 'synthetic-zugang-b')); await page.waitForFunction(() => lernEiS === null); await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => window.__rend), 0, 'kein render auf anderer Ansicht'); assert.equal(eiLeseCalls(srv), lesen0, 'kein Request'); assert.equal(await page.evaluate(() => lernEiEntwurf), null, 'Entwurf weg'); await p2.close(); }
+});
+test('0.99.9 Einstellungen (1442-4): Ereignis während eines laufenden Schreibauftrags (unterwegs und in der Wartezeit vor dem neuen Versuch) – kein zweiter Versand, keine Erfolgsanzeige der alten Sitzung', async (t) => {
+  for (const wann of ['unterwegs', 'wartezeit']) {
+    const { page, srv } = await eiOeffnen(t, 390, 844, wann === 'unterwegs' ? { verzoegere: 800 } : { besetzt: 3 }); const p2 = await eiZweiteSeite(page); if (wann === 'wartezeit') await page.evaluate(() => { globalThis.lernEinstBesetztMs = 1200; });
+    await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await eiMarke(page); await page.locator('#ei-r-cockpit_fehler').getByRole('button', { name: 'Speichern' }).click();
+    if (wann === 'unterwegs') await page.waitForTimeout(200); else await page.waitForFunction(() => /beschäftigt/.test(document.querySelector('#ei-r-cockpit_fehler')?.textContent || '')); 
+    await p2.evaluate(() => { const a = localStorage.getItem('ks_token'); localStorage.setItem('ks_token', 'synthetic-zugang-b'); localStorage.setItem('ks_token', a); }); await eiSitzungNeu(page); await page.locator('.ei .ei-gruppe').first().waitFor(); await page.waitForTimeout(2200); // A → B → A: am alten Stand lief die Sitzung weiter
+    assert.equal(eiCalls(srv).length, 1, `${wann}: genau ein Versand (der schon unterwegs war), kein zweiter`); assert.equal(await page.locator('.ei-ok').count(), 0, `${wann}: keine Erfolgsanzeige der alten Sitzung`);
+    assert.equal(await page.evaluate(() => [...lernEiS.U.values()].filter((u) => u.st !== 'sauber').length), 0, `${wann}: neue Sitzung ruhig`); await p2.close(); }
 });
 
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------

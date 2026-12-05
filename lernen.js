@@ -9658,12 +9658,21 @@ document.addEventListener('click', (ev) => {
   const a = ev.target.closest?.('a[href^="#"], #btn-back, #tabs button, #areas a'); if (!a || (a.matches('a[href]') && (a.target || a.getAttribute('href') === location.hash))) return;
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
-// 1433: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel – App „ks_token“, Schule „lern_token“; ev.key === null = alles geleert): die offene Einstellungsseite des alten Zugangs endet sofort (Sitzung, Dialoge, Timer, Entwurf), die Ansicht wird neu aufgebaut.
+// 1433/1442: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel – App „ks_token“ (TOKEN_KEY), Schule „lern_token“ – oder key === null = alles geleert).
+// REGEL: Jedes solche Ereignis mit oldValue ≠ newValue (bei key === null immer) beendet die Einstellungs-Sitzung dieses Dokuments UNBEDINGT (Dialoge zu, Timer ab, Entwurf weg, laufende Aufträge verworfen) –
+// unabhängig davon, welcher Zugang danach lesbar ist (A → B → A und clear() mit wiederhergestelltem Zugang eingeschlossen; lieber einmal zu oft neu laden). Ausgenommen nur ein Ereignis ohne Änderung
+// (oldValue === newValue bei einem Schlüssel), solange der lesbare Zugang noch der der Sitzung ist. Neuaufbau nach ROUTE: steht #/lerneinst, wird neu gerendert (auch aus Lade-, „nicht verfügbar“- und Fehlerzustand);
+// auf anderen Ansichten endet nur die Sitzung (kein render, kein Request). Schalter false: keinerlei Wirkung. Mehrfache/verspätete Ereignisse: jeder Neuaufbau macht die Ansicht des vorigen ungültig (viewGuard) – idempotent.
+const lernEiTokenSchluessel = (k) => k === null || (typeof TOKEN_KEY !== 'undefined' && k === TOKEN_KEY) || k === 'lern_token';
+const lernEiAufRoute = () => { try { return typeof parseHash === 'function' && parseHash().view === 'lerneinst'; } catch { return false; } };
+let lernEiNeuN = 0; // Neuaufbauten in Folge wegen Zugangswechsel während des Lesens (Schutz gegen Endlosschleife)
 addEventListener('storage', (ev) => {
-  if (ev.key !== null && typeof TOKEN_KEY !== 'undefined' && ev.key !== TOKEN_KEY) return;
-  const S = lernEiS; if (!S) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (tok === S.tok) return;
-  const sichtbar = !!(lernEiWache && lernEiWache.da()); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
-  if (sichtbar && typeof render === 'function') render();
+  if (!LERN_EINSTELLUNGEN_AN || !lernEiTokenSchluessel(ev.key)) return;
+  const tok = typeof store !== 'undefined' ? store.token || null : null;
+  if (ev.key !== null && ev.oldValue === ev.newValue && (!lernEiS || lernEiS.tok === tok)) return; // nichts geändert
+  const aufRoute = lernEiAufRoute(); if (!lernEiS && !aufRoute) return;
+  lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
+  if (aufRoute && typeof render === 'function') render();
 });
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 // Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
@@ -9684,10 +9693,17 @@ async function viewLernEinst() {
   if (!LERN_EINSTELLUNGEN_AN) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
   setChrome('Einstellungen', { back: true, showTabs: false });
   const live = viewGuard(); loading(); lernEiWache = null;
-  const gen0 = lernEiSitzung().gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort
+  const S0 = lernEiSitzung(), gen0 = S0.gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort. Das Lesen gehört zu S0 (1442).
+  const fehlerSeite = (text) => lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand gerade nicht abrufbar.'), ' ', text),
+    el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen'), el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück'))));
   let k, fehler = null;
   try { k = await lernCall(LERN_EI_LESEN, {}); if (!k || typeof k !== 'object' || !Array.isArray(k.regeln)) throw new Error('Antwort unvollständig'); } catch (err) { fehler = err; }
   if (!live()) return;
+  // 1442: Die Antwort gehört zur Sitzung S0. Endete sie (oder wechselte der Zugang) ohne Neuaufbau der Ansicht, wird die Antwort verworfen und für die NEUE Sitzung neu gelesen – nie eine leere/stehengebliebene Ansicht.
+  const neuAufbauen = () => { if (!live()) return; if (++lernEiNeuN <= 3) { render(); return; } lernEiNeuN = 0; fehlerSeite('Der Zugang hat mehrfach gewechselt. Bitte noch einmal versuchen.'); };
+  if (S0.ende || lernEiS !== S0 || (typeof store !== 'undefined' ? store.token || null : null) !== S0.tok) { neuAufbauen(); return; }
+  if (fehler && lernFehlerArt(fehler) === 'zugang') { neuAufbauen(); return; }
+  lernEiNeuN = 0;
   if (fehler) {
     const msg = String(fehler.message || '');
     if (/EINST_NICHT_BERECHTIGT/.test(msg) || lernFehlerArt(fehler) === 'zugriff' || lernFehlerArt(fehler) === 'rolle') {
@@ -9695,9 +9711,7 @@ async function viewLernEinst() {
         el('p', {}, 'Mit diesem Zugang kannst du die Einstellungen nicht sehen. Sie gelten für alle Kinder gemeinsam und sind nur mit einem Eltern- oder Lehrer-Zugang ohne einzelnes Kind erreichbar.'),
         el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück zur Startseite'))); return;
     }
-    if (lernFehlerArt(fehler) === 'zugang') return;
-    lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand gerade nicht abrufbar.'), ' ', /Unbekannte Aktion/.test(msg) ? 'Der Server kennt die Einstellungsseite noch nicht.' : msg),
-      el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen'), el('a', { class: 'btn', href: '#/lernen' }, '‹ Zurück')))); return;
+    fehlerSeite(/Unbekannte Aktion/.test(msg) ? 'Der Server kennt die Einstellungsseite noch nicht.' : msg); return;
   }
   lernEinstSeite(k, live, gen0);
 }
@@ -9746,6 +9760,9 @@ function lernEinstSeite(k0, live, gen0 = 0) {
        Zustandswechsel ohne Versand veraltet -> ruhig durch „Trotzdem“ bei gleichem Wert oder „Übernehmen“ (ungültige Eingabe: bleibt veraltet); geändert/abgelehnt -> ruhig durch „Verwerfen“.
        Seitenwechsel                speichert/ungewiss/besetzt/prueft/veraltet bleiben samt Eingabe und Auftrag im Sitzungsspeicher (lernEiS); alle anderen Zustände werden ruhig und frisch gelesen (Angebot „Wiederherstellen“).
        Zugangswechsel/Abmelden      Sitzung endet (lernEinstEntwurfVergessen): Dialoge zu, Timer weg, Aufträge verworfen; vor JEDEM Versand prüft aktiv(), ob Sitzung und Zugang noch die des Auftrags sind (sonst kein Request).
+       Speicherereignis (1442)      Zugangsschlüssel (ks_token/lern_token) oder key null, oldValue ≠ newValue: Sitzung endet UNBEDINGT (auch A → B → A, clear() mit wiederhergestelltem Zugang) – in jedem Zustand, auch ohne sichtbare Seite.
+                                    Steht #/lerneinst: Neuaufbau (render) aus JEDEM Ansichtszustand (Laden, Seite, „nicht verfügbar“, Fehler); sonst kein render/Request. Schalter false: keine Wirkung.
+       Lesen beim Öffnen            Die Antwort gehört zur Sitzung, die das Lesen startete: ist sie beendet (oder der Zugang ein anderer), wird sie verworfen und für die neue Sitzung neu gelesen (höchstens 3 Neuaufbauten in Folge, dann Fehlerseite mit „Erneut versuchen“).
      Immer erlaubt: Info auf/zu, Suche, Filter, Gruppe auf/zu (ändern nichts am Auftrag). Das Angebot „Wiederherstellen/Verwerfen“ verschwindet, sobald irgendein Wert geändert oder gespeichert wird. */
   const gesp = (u) => u.lauf || ['speichert', 'ungewiss', 'besetzt', 'prueft'].includes(u.st);
   const angebotWeg = () => { if (E.angebot || E.notiz) { E.angebot = null; E.notiz = ''; angebotZeichnen(); } };

@@ -8216,25 +8216,34 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const inB = e.zustand === 'in_besprechung';
     // 0.99.9 (Wunsch des Nutzers nach echter Benutzung): die Aktionen stehen in der Etappenzeile selbst (ohne Aufklappen), das Kästchen links entfällt (der Zustand steht im Knopf „Besprechen“ – ✓, aria-pressed);
     // links steht stattdessen der Pfeil ▸/▾ als Zeichen „offen/zu“. Keine Doppelung: im aufgeklappten Feld gibt es keine Knöpfe mehr.
-    const ck = el('span', { class: 'wc-ck wc-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸');
+    const ck = el('span', { class: 'wc-ck wc-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸'); // schmal (< 760 px): Pfeil + Knopfreihe unter der Zeile
     const gew = S.sel.has(k);
+    // breit (≥ 760 px, Wunsch des Nutzers): wie 0.99.8 das Kästchen vorn (mit Wort „besprechen“), dazu am Zeilenende die dezente Aktion „Beobachten“; „in Besprechung“ = gefülltes grünes Häkchen-Feld (später anklickbar)
+    const ckW = schritt2 && !inB ? el('label', { class: 'wc-ck wc-ck-w' + (gew ? ' gew' : ''), title: `Etappe „${titel}“ für die Besprechung wählen` }, el('input', { type: 'checkbox', checked: gew, disabled: S.nimmt, 'aria-label': `Etappe für die Besprechung wählen: ${titel}`, onchange: (ev) => { if (ev.target.checked) S.sel.add(k); else S.sel.delete(k); zeichne(); } }), el('small', { 'aria-hidden': 'true' }, 'besprechen'))
+      : inB ? el('span', { class: 'wc-ck wc-ck-w wc-ck-in', title: `„${titel}“ liegt in der offenen Besprechung` }, el('span', { class: 'wc-hk', 'aria-hidden': 'true' }, '✓'), el('small', { 'aria-hidden': 'true' }, 'in Besprechung'))
+      : el('span', { class: 'wc-ck wc-ck-w wc-ck-leer', 'aria-hidden': 'true' });
+    const aktW = (() => { const dis = schreibt || S.nimmt || S.offen2.some((o) => o.k === k);
+      if (inB && schritt2) return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'zw:' + k, title: 'liegt schon in der offenen Besprechung', 'aria-label': `Zur Besprechung: ${titel}`, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung ›');
+      if (art === 'zb') return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'ww:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, title: 'erst bei neuem Fehler wieder zeigen', 'aria-label': `Etappe „${titel}“ beobachten`, onclick: () => beobachten(f, e) }, el('span', { class: 'wc-auge', 'aria-hidden': 'true' }), schreibt ? 'Speichere …' : 'Beobachten');
+      if (art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id) return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'nw:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, title: 'gilt wieder die übliche Regel', 'aria-label': `Etappe „${titel}“: nicht mehr beobachten`, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, el('span', { 'aria-hidden': 'true' }, '◉ '), schreibt ? 'Speichere …' : 'Nicht mehr beobachten');
+      return null; })();
     const knoepfe = [
       schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, disabled: S.nimmt, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
       schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt, 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, 'Besprechen') : null,
       art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten') : null,
       art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
-    return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : ''), 'data-e': k },
+    return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : '') + (inB ? ' inb' : '') + (gew ? ' gew' : ''), 'data-e': k },
       el('div', { class: 'wc-kopf' },
         el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
-          ck,
+          ck, ckW,
           el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
-            el('span', { class: 'wc-tx' }, titel, sd ? el('small', { class: 'wc-ort' }, ' · ' + sd) : null,
+            el('span', { class: 'wc-tx' }, titel, sd ? el('small', { class: 'wc-ort' }, ' · ' + sd) : null, el('i', { class: 'wc-wpf', 'aria-hidden': 'true' }, '▸'),
               inB ? el('span', { class: 'wc-inb' }, 'in Besprechung') : null,
               e.zustand === 'wieder_da' ? el('span', { class: 'wc-wieder' }, el('span', { 'aria-hidden': 'true' }, '↺'), ' wieder da') : null,
               S.offen2.some((o) => o.k === k) ? el('span', { class: 'wc-gesp' }, 'gespeichert – Liste nicht aktuell') : null,
               el('span', { class: 'wc-warum' }, ...warum(f, e)), s3Zeile(e)))),
           el('div', { class: 'wc-zahl' }, el('b', {}, `${lernCkNText(fa)} / ${lernCkNText(b)}`), el('span', {}, quote(fa, b))),
-          stufenKaesten(e.stufen), stufenZeile(e.stufen)), // beide Darstellungen: breit die großen Kästen (wie 0.99.8), schmal (< 760 px) die kleine Chip-Reihe – per CSS umgeschaltet
+          stufenKaesten(e.stufen), stufenZeile(e.stufen), aktW), // beide Darstellungen: breit die großen Kästen (wie 0.99.8), schmal (< 760 px) die kleine Chip-Reihe – per CSS umgeschaltet
         knoepfe.length ? el('div', { class: 'wc-ra' }, ...knoepfe) : null),
       auf ? el('div', { class: 'wc-panel' },
         s3Zeile(e) ? el('div', { class: 'wc-s3p' }, s3Zeile(e)) : null, // die ausführlichen Angaben (gelandet, Wiederholung, Aufgaben) stehen erst im aufgeklappten Feld
@@ -8272,7 +8281,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       el('button', { type: 'button', class: 'wc-agk eb-flug', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
         el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), el('span', { class: 'eb-fname' }, f.titel || 'Flug'), ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'eb-fzahl' }, ...[zahl].flat()),
         el('span', { class: 'wc-fz' }, el('b', {}, `${nEt(es.length)}: ${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(stS)),
-      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', {}), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3'))),
+      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', { class: 'wc-sp-b' }, schritt2 ? 'besprechen' : ''), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3')), el('span', { class: 'wc-sp-a' })),
         el('ul', { class: 'wc-el eb-etappen' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {

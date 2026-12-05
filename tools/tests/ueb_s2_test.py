@@ -64,6 +64,7 @@ as $function$
    where a.einheit_id = p_einheit and a.pool = 'uebung' and a.variante_gruppe = p_lz and a.freigegeben;
 $function$;
 create table schule.abgelegt (lernender_id bigint not null, bezug text not null, art text not null default 'etappe', einheit_id bigint, lernziel text, am timestamptz not null default now(), primary key (lernender_id, bezug));
+create table schule.regel_protokoll (id bigserial primary key, am timestamptz not null default now(), schluessel text not null, alt jsonb, neu jsonb);
 create table schule.testsitzung (id bigserial primary key, lernender_id bigint, einheit_id bigint, art text);
 create table schule.wdh_test_sprung (testsitzung_id bigint not null references schule.testsitzung(id), einheit_id bigint not null, lernziel text not null, versuch_id bigint,
   am timestamptz not null default now(), primary key (testsitzung_id, einheit_id, lernziel));
@@ -74,12 +75,12 @@ insert into schule.thema values (5, 'Flug fuenf');
 S2_SZENARIO = r"""
 create temp table h2 on commit drop as select 1;
 insert into schule.einheit (id, thema_id, inhalt) values (50, 5, '{"etappen": [{"lernziel": "d1"}, {"lernziel": "a1"}, {"lernziel": "a2"}, {"lernziel": "a3"}, {"lernziel": "a4"}, {"lernziel": "a5"}, {"lernziel": "a6"}, {"lernziel": "a7"},
-  {"lernziel": "a8"}, {"lernziel": "w1"}, {"lernziel": "w2"}, {"lernziel": "w3"}, {"lernziel": "w4"}, {"lernziel": "w5"}, {"lernziel": "f1"}, {"lernziel": "f2"}, {"lernziel": "f3"}, {"lernziel": "o1"}, {"lernziel": "o2"}, {"lernziel": "n1"}, {"lernziel": "n2"}, {"lernziel": "x1"}, {"lernziel": "x2"}]}'),
+  {"lernziel": "a8"}, {"lernziel": "w1"}, {"lernziel": "w2"}, {"lernziel": "w3"}, {"lernziel": "w4"}, {"lernziel": "w5"}, {"lernziel": "f1"}, {"lernziel": "f2"}, {"lernziel": "f3"}, {"lernziel": "o1"}, {"lernziel": "o2"}, {"lernziel": "n1"}, {"lernziel": "n2"}, {"lernziel": "x1"}, {"lernziel": "x2"}, {"lernziel": "v1"}]}'),
   (60, 6, '{"etappen": []}');
 insert into schule.thema values (6, 'Flug sechs');
 -- 6 Übungsaufgaben je Etappe (Ziel 6), a6 nur 2 (Ziel 2); je 2 Test-, 1 Korrektur-, 2 Knobelaufgaben (bonus) für d1
 insert into schule.aufgabe select 5000 + i * 10 + n, 50, lz, 'uebung'
-  from (values (1, 'd1'), (2, 'a1'), (3, 'a2'), (4, 'a3'), (5, 'a4'), (6, 'a5'), (8, 'a7'), (9, 'a8'), (10, 'w1'), (11, 'w2'), (12, 'w3'), (13, 'w4'), (14, 'w5'), (15, 'f1'), (16, 'f2'), (17, 'f3'), (18, 'o1'), (19, 'o2'), (20, 'n1'), (21, 'n2'), (22, 'x1'), (23, 'x2')) q(i, lz),
+  from (values (1, 'd1'), (2, 'a1'), (3, 'a2'), (4, 'a3'), (5, 'a4'), (6, 'a5'), (8, 'a7'), (9, 'a8'), (10, 'w1'), (11, 'w2'), (12, 'w3'), (13, 'w4'), (14, 'w5'), (15, 'f1'), (16, 'f2'), (17, 'f3'), (18, 'o1'), (19, 'o2'), (20, 'n1'), (21, 'n2'), (22, 'x1'), (23, 'x2'), (24, 'v1')) q(i, lz),
        generate_series(1, 6) n;
 insert into schule.aufgabe select 5700 + n, 50, 'a6', 'uebung' from generate_series(1, 2) n;
 insert into schule.aufgabe select 5800 + n, 50, 'd1', 'test' from generate_series(1, 3) n;
@@ -133,7 +134,8 @@ insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt
 --  x1 Rückfall nach dem Ablegen (Zeile in schule.abgelegt), Stufe 2, alte Sprunghistorie: alles null    x2 Vermerk checkin bei E, Sprung 1 s nach E-Fenster, mehrdeutig (Sprung bei E trotz checkin): null
 create temp table wv (lz text, stufe int, weg text, best boolean, e_vor int, erl int);
 insert into wv values ('w1', 3, 'checkin', true, 20, 0), ('w2', 1, 'misch', true, 20, 0), ('w3', 3, 'test', true, 25, 0), ('w4', 3, 'checkin', true, 20, 0), ('o1', 2, 'checkin', true, 20, 0),
-  ('o2', 2, 'checkin', true, 25, 0), ('f1', 2, 'checkin', false, 25, 0), ('f2', 2, 'checkin', true, 25, 0), ('f3', 2, 'test', true, 25, 0), ('x1', 2, 'checkin', true, 25, 0), ('x2', 2, 'checkin', true, 25, 0);
+  ('o2', 2, 'checkin', true, 25, 0), ('f1', 2, 'checkin', false, 25, 0), ('f2', 2, 'checkin', true, 25, 0), ('f3', 2, 'test', true, 25, 0), ('x1', 2, 'checkin', true, 25, 0), ('x2', 2, 'checkin', true, 25, 0),
+  ('v1', 2, 'checkin', true, 25, 0);   -- v1: Verlust-Fall (A Check-in, B Test, Stufenverlust vor R2, B wieder per Runde): in den Daten nicht von o2 zu unterscheiden
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, wdh_erlass, gezaehlt)
   select 6, 50, lz, true, now() - interval '30 days', stufe, now() + interval '2 days', now() - interval '1 days', 14, 'sauber', jsonb_build_object('am', now() - interval '30 days'),
          jsonb_build_object('erlassen', erl, 'bestanden', best, 'art', 'sauber', 'weg', weg, 'am', (now() - (e_vor || ' days')::interval)), '{}' from wv;
@@ -152,7 +154,7 @@ insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, am)
   select 910 + q.n, 50, q.lz, coalesce((select (k.wdh_erlass->>'am')::timestamptz from schule.karte_stand k where k.lernender_id = 6 and k.lernziel = q.lz), now() - interval '20 days') + q.off
   from (values (1, 'w3', interval '0'), (2, 'w3', interval '5 days'), (3, 'w3', interval '10 days'), (4, 'w4', interval '10 days'), (5, 'o1', interval '-5 days'), (6, 'o2', interval '5 days'),
                (7, 'f1', interval '1 days'), (8, 'f1', interval '3 days'), (9, 'f3', interval '0'), (10, 'n1', interval '-1 days'), (11, 'n1', interval '0'), (12, 'n2', interval '0'),
-               (13, 'x1', interval '5 days'), (14, 'x2', interval '0')) q(n, lz, off);
+               (13, 'x1', interval '5 days'), (14, 'x2', interval '0'), (15, 'v1', interval '5 days')) q(n, lz, off);
 insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, am) values (918, 50, 'w2', now() - interval '40 days'), (919, 50, 'x3', now() - interval '25 days');   -- w2: VOR der Landung zählt nicht
 -- Kind 7: 25 wieder aufgegangene, nicht abgelegte Etappen (Grenze 20)
 insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage, landung_art, landung, geoeffnet_am)
@@ -171,7 +173,7 @@ def ohne_neu(antwort):
     for k in a['kontinente']:
         for f in k['fluege']:
             if 'wdh_matrix' in f:
-                f['wdh_matrix'].pop('fragen_ab', None)
+                f['wdh_matrix'].pop('fragen_ab', None); f['wdh_matrix'].pop('weg_ab', None)
                 for e in f['wdh_matrix']['etappen']:
                     for x in NEU_FELDER_E:
                         e.pop(x, None)
@@ -291,26 +293,8 @@ def teil2():
     check((et['a5']['landung_alte_regel'], et['a5']['loesungen_bei_landung']) == (None, None), et['a5'])                                         # nicht zu sagen
     check((et['a6']['landung_alte_regel'], et['a6']['loesungen_bei_landung'], et['a6']['loesungen_ziel_heute']) == (False, 2, 2), et['a6'])      # Ziel 2
     check((et['a7']['landung_alte_regel'], et['a7']['loesungen_bei_landung']) == (None, None), et['a7'])                                         # ohne Beleg
-    # Weg: nur dort, wo die Position zeitlich belegt ist
-    wg = lambda z: [w['weg'] for w in et[z]['wdh']]  # noqa: E731
-    N = [None] * 5
-    check(wg('w1') == ['runde', None, None, None, None] and s('w1') == 'bbbds' and et['w1']['wdh_test_spruenge'] == 0, (wg('w1'), s('w1')))
-    check(wg('w2') == ['misch', None, None, None, None] and et['w2']['wdh_test_spruenge'] == 0, 'Sprung VOR der Landung zählt nicht')
-    check(wg('w3') == ['test', 'test', 'test', None, None] and et['w3']['wdh_test_spruenge'] == 3, wg('w3'))        # Vermerk test + alle weiteren Positionen Sprünge
-    check(wg('w4') == ['runde', None, None, None, None] and et['w4']['wdh_test_spruenge'] == 1, wg('w4'))          # gemischt/nicht belegt: nur der Vermerk
-    check(wg('o1') == ['test', 'runde', None, None, None] and s('o1') == 'bbdss', (wg('o1'), s('o1')))             # Reihenfolge: erst Test (nicht fällig), dann Check-in
-    check(wg('o2') == ['runde', 'test', None, None, None] and s('o2') == 'bbdss' and et['o1']['wdh_test_spruenge'] == et['o2']['wdh_test_spruenge'] == 1, (wg('o2'), s('o2')))   # Reihenfolge: erst Check-in, dann Test, gleiche Summen
-    check(wg('f1') == N and et['f1']['wdh_test_spruenge'] == 2, wg('f1'))                                          # Fehlstart: null
-    check(wg('f2') == ['runde', None, None, None, None], wg('f2'))
-    check(wg('f3') == ['test', None, None, None, None] and et['f3']['wdh_test_spruenge'] == 1, wg('f3'))
-    check(wg('n1') == ['test', 'test', None, None, None] and wg('n2') == N and et['n2']['wdh_test_spruenge'] == 1, (wg('n1'), wg('n2')))   # kein Vermerk: Sprünge = bestandene Positionen
-    check(wg('x1') == N, wg('x1'))                                                                                 # Rückfall (schon abgelegt gewesen) mit alter Sprunghistorie: null
-    check(wg('x2') == N, wg('x2'))                                                                                 # Sprung bei E trotz Vermerk checkin: widersprüchlich -> null
-    x3 = et['x3']                                                                                                   # R1 (rueckwirkung) mit Sprung, ohne R3: ausdrücklich null
-    check(x3['wdh_test_spruenge'] == 1 and s('x3') == 'beeds' and [w['weg'] for w in x3['wdh']] == N and x3['erlass_genau'] is True, x3)
-    # Kind 5: R1/R3-Fälle und der Vermerk ohne Zeitpunkt (r11) haben nie einen Weg
-    e5 = {e['lernziel']: e for f in j(pg, "select schule.ueb_s1_karte(true, 5);")['kontinente'][0]['fluege'] for e in f['wdh_matrix']['etappen']}
-    check(all(w['weg'] is None for e in e5.values() for w in e['wdh']), 'R1/R3/ohne Zeitpunkt: kein Weg')
+    check(fl6['wdh_matrix']['weg_ab'] == E.WEG_AB, fl6['wdh_matrix'])
+    weg_phase2(pg)
     # ---------- Zwischenzustand/fremder Stand ----------
     pg.sql("do $x$ begin execute replace(pg_get_functiondef('schule.ueb_s1_etappen(bigint)'::regprocedure), 'UEB-S1: je Etappe', 'UEB-S1: je Etappe (x)'); end $x$;")
     pg.sql((AUS / 'ueb_s2_einspielen.sql').read_text(encoding='utf-8'), 'nicht im UEB-S1-Stand')
@@ -346,6 +330,90 @@ def teil2():
     pg.sql('drop function schule.ueb_s2_etappen(bigint); drop function schule.ueb_s2_spruenge(bigint); drop function schule.ueb_s2_schleifen(bigint); drop function schule.ueb_s2_wdh_tage(bigint);')
     print(f'Teil 2 bestanden: {Z["faelle"]} Prüfungen')
     teil3(pg)
+
+
+def api6(pg):
+    lt6 = j(pg, "select api.schule_reise_karte('leiter', '{\"lernender_id\": 6}');")
+    fl6 = [f for k in lt6['kontinente'] for f in k['fluege'] if f['thema_id'] == 5][0]
+    return fl6['wdh_matrix'], {e['lernziel']: e for e in fl6['wdh_matrix']['etappen']}
+
+
+def weg_gelten(pg, et, s):
+    """Fälle für weg bei einer Landung NACH dem Schnitt (weg_ab) und Rückfallregel aus."""
+    wg = lambda z: [w['weg'] for w in et[z]['wdh']]  # noqa: E731
+    N = [None] * 5
+    check(wg('w1') == ['runde', None, None, None, None] and s('w1') == 'bbbds' and et['w1']['wdh_test_spruenge'] == 0, (wg('w1'), s('w1')))
+    check(wg('w2') == ['misch', None, None, None, None] and et['w2']['wdh_test_spruenge'] == 0, 'Sprung VOR der Landung zählt nicht')
+    check(wg('w3') == ['test', 'test', 'test', None, None] and et['w3']['wdh_test_spruenge'] == 3, wg('w3'))        # Vermerk test + alle weiteren Positionen Sprünge
+    check(wg('w4') == ['runde', None, None, None, None] and et['w4']['wdh_test_spruenge'] == 1, wg('w4'))          # gemischt/nicht belegt: nur der Vermerk
+    check(wg('o1') == ['test', 'runde', None, None, None] and s('o1') == 'bbdss', (wg('o1'), s('o1')))             # Reihenfolge: erst Test (nicht fällig), dann Check-in
+    check(wg('o2') == ['runde', 'test', None, None, None] and s('o2') == 'bbdss' and et['o1']['wdh_test_spruenge'] == et['o2']['wdh_test_spruenge'] == 1, (wg('o2'), s('o2')))   # Reihenfolge: erst Check-in, dann Test, gleiche Summen
+    check(wg('f1') == N and et['f1']['wdh_test_spruenge'] == 2, wg('f1'))                                          # Fehlstart: null
+    check(wg('f2') == ['runde', None, None, None, None], wg('f2'))
+    check(wg('f3') == ['test', None, None, None, None] and et['f3']['wdh_test_spruenge'] == 1, wg('f3'))
+    check(wg('n1') == ['test', 'test', None, None, None] and wg('n2') == N and et['n2']['wdh_test_spruenge'] == 1, (wg('n1'), wg('n2')))   # kein Vermerk: Sprünge = bestandene Positionen
+    check(wg('x1') == N, wg('x1'))                                                                                 # Rückfall (schon abgelegt gewesen) mit alter Sprunghistorie: null
+    check(wg('x2') == N, wg('x2'))                                                                                 # Sprung bei E trotz Vermerk checkin: widersprüchlich -> null
+    x3 = et['x3']                                                                                                   # R1 (rueckwirkung) mit Sprung, ohne R3: ausdrücklich null
+    check(x3['wdh_test_spruenge'] == 1 and s('x3') == 'beeds' and [w['weg'] for w in x3['wdh']] == N and x3['erlass_genau'] is True, x3)
+    # Kind 5: R1/R3-Fälle und der Vermerk ohne Zeitpunkt (r11) haben nie einen Weg
+    e5 = {e['lernziel']: e for f in j(pg, "select schule.ueb_s1_karte(true, 5);")['kontinente'][0]['fluege'] for e in f['wdh_matrix']['etappen']}
+    check(all(w['weg'] is None for e in e5.values() for w in e['wdh']), 'R1/R3/ohne Zeitpunkt: kein Weg')
+
+
+def weg_phase2(pg):
+    """Zwei Varianten des Pakets mit anderem weg_ab (nur im Nachbau): Schnitt in der Zukunft (alle Landungen davor -> alles null, auch der Verlust-Fall) und weit zurück (Landung danach)."""
+    def entfernen():
+        if text(pg, "select md5(prosrc) from pg_proc where oid = 'schule.ueb_s1_karte(boolean, bigint)'::regprocedure;") == E.neu_karte_md5():
+            pg.sql(E.ruecknahme())
+        pg.sql('drop function if exists schule.ueb_s2_karte(boolean, bigint); drop function if exists schule.ueb_s2_etappen(bigint); drop function if exists schule.ueb_s2_spruenge(bigint); '
+               'drop function if exists schule.ueb_s2_schleifen(bigint); drop function if exists schule.ueb_s2_wdh_tage(bigint);')   # nur im Nachbau
+
+    def tauschen(weg_ab):
+        entfernen()
+        E.WEG_AB = weg_ab
+        E.baue()
+        pg.sql(E.paket(False))
+    alt = E.WEG_AB
+    try:
+        # Variante A: Schnitt nach allen Landungen -> weg überall null (Regression Stufenverlust vor WDH-R2: Verlust, Wiederaufstieg über anderen Weg)
+        tauschen('2099-01-01T00:00:00Z')
+        mx, et = api6(pg)
+        check(mx['weg_ab'] == '2099-01-01T00:00:00Z' and all(w['weg'] is None for e in et.values() for w in e['wdh']), 'Landung vor dem Schnitt: alles null')
+        check(et['v1']['wdh_test_spruenge'] == 1 and ''.join(x['status'][0] for x in et['v1']['wdh']) == 'bbdss', et['v1'])
+        # Variante B: Schnitt weit zurück
+        tauschen('2000-01-01T00:00:00Z')
+        mx, et = api6(pg)
+        check(mx['weg_ab'] == '2000-01-01T00:00:00Z', mx)
+        weg_gelten(pg, et, lambda z: ''.join(x['status'][0] for x in et[z]['wdh']))
+        check([w['weg'] for w in et['v1']['wdh']] == ['runde', 'test', None, None, None], 'nach dem Schnitt ist der Fall belegt wie o2')
+        # Rückfallregel an: alles null
+        pg.sql("update schule.regel set wert = '1'::jsonb where schluessel = 'wdh_rueckfall';")
+        mx, et = api6(pg)
+        check(all(w['weg'] is None for e in et.values() for w in e['wdh']), 'wdh_rueckfall = 1: alles null')
+        pg.sql("update schule.regel set wert = '0'::jsonb where schluessel = 'wdh_rueckfall';")
+        mx, et = api6(pg)
+        check([w['weg'] for w in et['o1']['wdh']][:2] == ['test', 'runde'], 'Regel wieder 0: wie vorher')
+        # Protokoll: 1-Phase seit der Landung -> null; 1-Phase vor der Landung, vorbei -> belegt; Wert 1 zur Landung -> null
+        pg.sql("insert into schule.regel_protokoll (am, schluessel, alt, neu) values (now() - interval '10 days', 'wdh_rueckfall', '{\"w\": 0}', '{\"w\": 1}'), (now() - interval '9 days', 'wdh_rueckfall', '{\"w\": 1}', '{\"w\": 0}');")
+        mx, et = api6(pg)
+        check(all(w['weg'] is None for e in et.values() for w in e['wdh']), '1-Phase seit der Landung: alles null')
+        pg.sql("delete from schule.regel_protokoll; insert into schule.regel_protokoll (am, schluessel, alt, neu) values (now() - interval '40 days', 'wdh_rueckfall', '{\"w\": 0}', '{\"w\": 1}'), (now() - interval '35 days', 'wdh_rueckfall', '{\"w\": 1}', '{\"w\": 0}');")
+        mx, et = api6(pg)
+        check([w['weg'] for w in et['o1']['wdh']][:2] == ['test', 'runde'], '1-Phase vor der Landung, beendet: belegt')
+        pg.sql("delete from schule.regel_protokoll; insert into schule.regel_protokoll (am, schluessel, alt, neu) values (now() - interval '40 days', 'wdh_rueckfall', '{\"w\": 0}', '{\"w\": 1}');")
+        mx, et = api6(pg)
+        check(all(w['weg'] is None for e in et.values() for w in e['wdh']), 'Wert 1 zur Landung: alles null')
+        pg.sql("delete from schule.regel_protokoll; insert into schule.regel_protokoll (am, schluessel, alt, neu) values (now() - interval '10 days', 'andere_regel', '{\"w\": 0}', '{\"w\": 1}');")
+        mx, et = api6(pg)
+        check([w['weg'] for w in et['o1']['wdh']][:2] == ['test', 'runde'], 'andere Regel stört nicht')
+        pg.sql('delete from schule.regel_protokoll;')
+    finally:
+        E.WEG_AB = alt
+        E.baue()
+    # zurück auf die ausgelieferte Fassung
+    entfernen()
+    pg.sql(E.paket(False))
 
 
 def teil3(pg):

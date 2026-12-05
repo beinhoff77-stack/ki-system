@@ -1,6 +1,6 @@
 -- UEB-S2 – Überblick Stufe 2: Fragen/Weg je Wiederholung, Test- und Korrekturaufgaben „danach“, alte Landeregel, Schleifen (Einspielen). Setzt UEB-S1 voraus.
 -- Erzeugt von tools/tests/ueb_s2_einspielen.py – nicht von Hand ändern. Test: tools/tests/ueb_s2_test.py. Schnittstelle: inhalte/plan/ueb-s2-schnittstelle.md.
--- Neu (nur lesen, jit off): schule.ueb_s2_spruenge(bigint) (md5 00da70cf804285d193633c62b292fb68), schule.ueb_s2_etappen(bigint) (md5 f3a87539fd32f7ed767e0827e5b11784), schule.ueb_s2_schleifen(bigint) (md5 8b42f7d296698cfb21d0db9c1358f09d), schule.ueb_s2_wdh_tage(bigint) (md5 207a4797654a3676e66ba887ff914243), schule.ueb_s2_karte(boolean, bigint) (md5 6106efd560369e4ef6b45ef3cfdfc555)
+-- Neu (nur lesen, jit off): schule.ueb_s2_spruenge(bigint) (md5 95e214dc5f6b7f656a239e33c3623cbd), schule.ueb_s2_etappen(bigint) (md5 9ff92a1e8180ec838bea3524335c8076), schule.ueb_s2_schleifen(bigint) (md5 8b42f7d296698cfb21d0db9c1358f09d), schule.ueb_s2_wdh_tage(bigint) (md5 207a4797654a3676e66ba887ff914243), schule.ueb_s2_karte(boolean, bigint) (md5 01baa1452615f2fe81d0d07d087f1fee)
 -- Ersetzt GENAU EINE Funktion: schule.ueb_s1_karte(boolean, bigint) – md5 fc6697048a259ce84258827dc47b4426 (UEB-S1) -> 8a4381ca3058f619b96360edd98cac04 (leitet an ueb_s2_karte weiter).
 -- api.schule_reise_karte und alle UEB-S1-Funktionen außer ueb_s1_karte bleiben Byte für Byte unberührt; schule.reise_karte, schreibende Funktionen, Regeln und die Edge ebenso.
 -- Bindung: ueb_s1_etappen 58d9a5d3dbfa679c5bc918cf8d42b404, ueb_s1_wdh_tage 0286ace01690a5dc41f2454d189825ac, ueb_s1_r3 84b996383696c81fe4ef6442aec00458 (md5(prosrc), UEB-S1-Stand);
@@ -28,15 +28,15 @@ begin
   zk := case when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) = 'fc6697048a259ce84258827dc47b4426' then 'alt'
              when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) = '8a4381ca3058f619b96360edd98cac04' then 'neu' else 'sonst' end;
   if zk = 'sonst' then fehler := fehler || text 'schule.ueb_s1_karte(boolean, bigint) weder im UEB-S1- noch im UEB-S2-Stand'; end if;
-  zs := zs || case when to_regprocedure('schule.ueb_s2_spruenge(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) = '00da70cf804285d193633c62b292fb68' then 'neu' else 'sonst' end;
+  zs := zs || case when to_regprocedure('schule.ueb_s2_spruenge(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) = '95e214dc5f6b7f656a239e33c3623cbd' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_spruenge(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
-  zs := zs || case when to_regprocedure('schule.ueb_s2_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) = 'f3a87539fd32f7ed767e0827e5b11784' then 'neu' else 'sonst' end;
+  zs := zs || case when to_regprocedure('schule.ueb_s2_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) = '9ff92a1e8180ec838bea3524335c8076' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_etappen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   zs := zs || case when to_regprocedure('schule.ueb_s2_schleifen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_schleifen(bigint)')) = '8b42f7d296698cfb21d0db9c1358f09d' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_schleifen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   zs := zs || case when to_regprocedure('schule.ueb_s2_wdh_tage(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_wdh_tage(bigint)')) = '207a4797654a3676e66ba887ff914243' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_wdh_tage(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
-  zs := zs || case when to_regprocedure('schule.ueb_s2_karte(boolean, bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) = '6106efd560369e4ef6b45ef3cfdfc555' then 'neu' else 'sonst' end;
+  zs := zs || case when to_regprocedure('schule.ueb_s2_karte(boolean, bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) = '01baa1452615f2fe81d0d07d087f1fee' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_karte(boolean, bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   n_alt := (select count(*) from unnest(zs) x where x = 'alt'); n_neu := (select count(*) from unnest(zs) x where x = 'neu');
   if cardinality(fehler) = 0 and n_alt > 0 and n_neu > 0 then fehler := fehler || format('Zwischenzustand: %s', array_to_string(zs, ',')); end if;
@@ -58,9 +58,13 @@ as $function$
 -- UEB-S2: Belege für die Herkunft einer bestandenen Wiederholung: {"s": {"<einheit_id>:<lernziel>": [Zeitpunkte]} oder null, "a": ["<einheit_id>:<lernziel>", …] oder null}.
 --   s = Flugtest-Sprünge aus schule.wdh_test_sprung (WD-6: je Testsitzung und Etappe höchstens eine Buchung durch eine richtige Testaufgabe; die Zeile entsteht nur, wenn wirklich
 --       gebucht wurde; am = Zeitpunkt der Buchung); null, wenn die Tabelle (oder testsitzung) fehlt.
+--   rw0 = heutiger Wert der Regel wdh_rueckfall (0 = kein Rückfall, WDH-R2; 1 = alte Rückfallregel); rp = Änderungsprotokoll dieser Regel aus schule.regel_protokoll (EINST-S1: am, alt, neu) oder null, wenn es das nicht gibt.
 --   a = Etappen, die schon einmal abgelegt waren (schule.abgelegt, bezug etappe:<einheit>:<lernziel>; bleibt auch, wenn die Etappe später per Rückfall wieder in den Takt kam); null, wenn die Tabelle fehlt.
-declare v jsonb; w jsonb;
+declare v jsonb; w jsonb; rp jsonb;
 begin
+  if to_regclass('schule.regel_protokoll') is not null then
+    execute $q$select coalesce(jsonb_agg(jsonb_build_object('am', p.am, 'alt', p.alt, 'neu', p.neu) order by p.am), '[]'::jsonb) from schule.regel_protokoll p where p.schluessel = 'wdh_rueckfall'$q$ into rp;
+  end if;
   if to_regclass('schule.wdh_test_sprung') is not null and to_regclass('schule.testsitzung') is not null then
     execute $q$select coalesce(jsonb_object_agg(q.k, q.t), '{}'::jsonb) from (
                  select s.einheit_id::text || ':' || s.lernziel k, jsonb_agg(s.am order by s.am) t
@@ -69,7 +73,7 @@ begin
   if to_regclass('schule.abgelegt') is not null then
     execute $q$select coalesce(jsonb_agg(substring(g.bezug from 8)), '[]'::jsonb) from schule.abgelegt g where g.lernender_id = $1 and g.bezug like 'etappe:%'$q$ into w using p_l;
   end if;
-  return jsonb_build_object('s', v, 'a', w);
+  return jsonb_build_object('s', v, 'a', w, 'rw0', schule.wd_regel('wdh_rueckfall', 0), 'rp', rp);
 end;
 $function$
 $ux$;
@@ -159,14 +163,19 @@ as $function$
            case when jsonb_typeof(tsp.m->'s') = 'object' then (select coalesce(array_agg(x::timestamptz order by x::timestamptz), '{}'::timestamptz[])
                   from jsonb_array_elements_text(coalesce(tsp.m->'s'->(g.einheit_id::text || ':' || g.lernziel), '[]'::jsonb)) x where x::timestamptz > g.sitzt_am) end jt,
            (jsonb_typeof(tsp.m->'s') = 'object' and jsonb_typeof(tsp.m->'a') = 'array' and not (tsp.m->'a' ? (g.einheit_id::text || ':' || g.lernziel))) beleg_ok,
+           ((tsp.m->>'rw0')::int = 0 and not coalesce((select (q->'neu'->>'w') = '1' from jsonb_array_elements(case when jsonb_typeof(tsp.m->'rp') = 'array' then tsp.m->'rp' else '[]'::jsonb end) q
+                                                      where (q->>'am')::timestamptz <= g.sitzt_am order by (q->>'am')::timestamptz desc limit 1), false)
+            and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(tsp.m->'rp') = 'array' then tsp.m->'rp' else '[]'::jsonb end) q
+                             where (q->>'am')::timestamptz > g.sitzt_am and (q->'alt'->>'w' = '1' or q->'neu'->>'w' = '1'))) rf_ok,
            case when g.rw then coalesce(g.erl_alt, greatest(g.passed - g.erl_n, 0)) else 1 end erl_start,
            (select q.o from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality q(x, o)
              where e.id = g.einheit_id and q.x->>'lernziel' = g.lernziel limit 1) nr
       from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3 cross join tsp),
   r1 as (   -- Weg der Wiederholung nur dort, wo die Position zeitlich belegt ist: nicht Rückwirkung (R1), keine R3-Rückgabe, nicht wieder aufgegangen, nicht gesetzt, nie abgelegt gewesen
-            -- (Rückfall), Belege lesbar. Zeitpunkt der ersten fälligen Wiederholung = wdh_erlass.am.
+            -- (Rückfall), Belege lesbar, Landung NACH WDH-R2 (WEG_AB, davor kann ein Stufenverlust nach der alten Rückfallregel Sprünge und Aufstiege vertauschen), Rückfallregel (wdh_rueckfall)
+            -- seit der Landung nie an (rf_ok: heute 0 und laut Protokoll keine 1-Phase seit der Landung). Zeitpunkt der ersten fälligen Wiederholung = wdh_erlass.am.
     select r0.*, cardinality(r0.jt) nt,
-           (not r0.rw and r0.ret = 0 and not r0.wieder and not r0.gesetzt and r0.beleg_ok) wok,
+           (not r0.rw and r0.ret = 0 and not r0.wieder and not r0.gesetzt and r0.beleg_ok and r0.rf_ok and r0.sitzt_am > timestamptz '2026-12-05T06:31:42.996498Z') wok,
            case when jsonb_typeof(r0.wdh_erlass) = 'object' and (r0.wdh_erlass->>'am') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' then (r0.wdh_erlass->>'am')::timestamptz end e_am
       from r0),
   r2 as (
@@ -268,7 +277,7 @@ begin
   m := schule.ueb_s2_etappen(p_l);
   return jsonb_set(v, '{kontinente}', coalesce((select jsonb_agg(case when jsonb_typeof(k->'fluege') = 'array' then jsonb_set(k, '{fluege}', coalesce(
             (select jsonb_agg(case when f->>'stufe' in ('komplett', 'wiederholung')
-                                   then f || jsonb_build_object('wdh_matrix', jsonb_build_object('etappen', coalesce(m->(schule.thema_einheit((f->>'thema_id')::bigint))::text, '[]'::jsonb), 'fragen_ab', '2026-12-05'))
+                                   then f || jsonb_build_object('wdh_matrix', jsonb_build_object('etappen', coalesce(m->(schule.thema_einheit((f->>'thema_id')::bigint))::text, '[]'::jsonb), 'fragen_ab', '2026-12-05', 'weg_ab', '2026-12-05T06:31:42.996498Z'))
                                    else f end order by fo) from jsonb_array_elements(k->'fluege') with ordinality q(f, fo)), '[]'::jsonb)) else k end order by ko)
           from jsonb_array_elements(v->'kontinente') with ordinality p(k, ko)), '[]'::jsonb))
          || jsonb_build_object('wdh_tage', schule.ueb_s2_wdh_tage(p_l));
@@ -296,11 +305,11 @@ $ux$;
   -- Selbstprüfung
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) is distinct from '8a4381ca3058f619b96360edd98cac04' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: ueb_s1_karte nicht umgestellt'; end if;
   if md5(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)'))) <> v_api0 then raise exception 'UEB-S2 ABBRUCH – nichts geändert: api.schule_reise_karte hat sich geändert'; end if;
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) is distinct from '00da70cf804285d193633c62b292fb68' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_spruenge(bigint) nicht im Stand'; end if;
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) is distinct from 'f3a87539fd32f7ed767e0827e5b11784' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_etappen(bigint) nicht im Stand'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) is distinct from '95e214dc5f6b7f656a239e33c3623cbd' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_spruenge(bigint) nicht im Stand'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) is distinct from '9ff92a1e8180ec838bea3524335c8076' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_etappen(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_schleifen(bigint)')) is distinct from '8b42f7d296698cfb21d0db9c1358f09d' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_schleifen(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_wdh_tage(bigint)')) is distinct from '207a4797654a3676e66ba887ff914243' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_wdh_tage(bigint) nicht im Stand'; end if;
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) is distinct from '6106efd560369e4ef6b45ef3cfdfc555' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_karte(boolean, bigint) nicht im Stand'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) is distinct from '01baa1452615f2fe81d0d07d087f1fee' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_karte(boolean, bigint) nicht im Stand'; end if;
   v_msg := format('ueb_s1_karte md5(prosrc) %s -> %s, md5(pg_get_functiondef) %s -> %s, api.schule_reise_karte unverändert (%s)', v_kp0,
                   (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')), v_kf0, md5(pg_get_functiondef(to_regprocedure('schule.ueb_s1_karte(boolean, bigint)'))), v_api0);
   for r in select l.id from schule.lernender l where l.aktiv order by l.id loop

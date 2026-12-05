@@ -11,7 +11,7 @@ Wie (Entscheidung): NUR schule.ueb_s1_karte(boolean, bigint) wird ersetzt (feste
 Bindung: ueb_s1_etappen / ueb_s1_wdh_tage / ueb_s1_r3 müssen genau im UEB-S1-Stand sein (md5(prosrc) aus ueb_s1_einspielen.py), ueb_s1_karte im S1- oder S2-Stand; sonst Abbruch.
 
 Erzeugt: supabase/migrations/20270101_ueb_s2.sql = tools/tests/aus/ueb_s2_einspielen.sql, ueb_s2_probe.sql (rollt ALLES zurück), ueb_s2_ruecknahme.sql, ueb_s2_lesen.sql (nur SELECT)
-Aufruf:  python3 -I tools/tests/ueb_s2_einspielen.py [--pruefen] [--fragen-ab JJJJ-MM-TT]
+Aufruf:  python3 -I tools/tests/ueb_s2_einspielen.py [--pruefen] [--fragen-ab JJJJ-MM-TT] [--weg-ab JJJJ-MM-TTTHH:MM:SS.ffffffZ]
 """
 import hashlib
 import sys
@@ -24,6 +24,7 @@ import ueb_s1_einspielen as E1  # noqa: E402
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = WURZEL / 'supabase/migrations/20270101_ueb_s2.sql'
 API = E1.API
+WEG_AB = '2026-12-05T06:31:42.996498Z'   # WDH-R2 wirksam (live: Änderung 489, 2026-12-05 06:31:42.996498 UTC); weg nur für Landungen DANACH; --weg-ab ändert es
 FRAGEN_AB = '2026-12-05'   # ab hier zählt WDH-R2 (laut Auftrag: 5.12.2026 abends); --fragen-ab ändert es
 sq = E1.sq
 md5 = E1.md5
@@ -40,9 +41,13 @@ SPR = ('schule.ueb_s2_spruenge(bigint)',
 -- UEB-S2: Belege für die Herkunft einer bestandenen Wiederholung: {"s": {"<einheit_id>:<lernziel>": [Zeitpunkte]} oder null, "a": ["<einheit_id>:<lernziel>", …] oder null}.
 --   s = Flugtest-Sprünge aus schule.wdh_test_sprung (WD-6: je Testsitzung und Etappe höchstens eine Buchung durch eine richtige Testaufgabe; die Zeile entsteht nur, wenn wirklich
 --       gebucht wurde; am = Zeitpunkt der Buchung); null, wenn die Tabelle (oder testsitzung) fehlt.
+--   rw0 = heutiger Wert der Regel wdh_rueckfall (0 = kein Rückfall, WDH-R2; 1 = alte Rückfallregel); rp = Änderungsprotokoll dieser Regel aus schule.regel_protokoll (EINST-S1: am, alt, neu) oder null, wenn es das nicht gibt.
 --   a = Etappen, die schon einmal abgelegt waren (schule.abgelegt, bezug etappe:<einheit>:<lernziel>; bleibt auch, wenn die Etappe später per Rückfall wieder in den Takt kam); null, wenn die Tabelle fehlt.
-declare v jsonb; w jsonb;
+declare v jsonb; w jsonb; rp jsonb;
 begin
+  if to_regclass('schule.regel_protokoll') is not null then
+    execute $q$select coalesce(jsonb_agg(jsonb_build_object('am', p.am, 'alt', p.alt, 'neu', p.neu) order by p.am), '[]'::jsonb) from schule.regel_protokoll p where p.schluessel = 'wdh_rueckfall'$q$ into rp;
+  end if;
   if to_regclass('schule.wdh_test_sprung') is not null and to_regclass('schule.testsitzung') is not null then
     execute $q$select coalesce(jsonb_object_agg(q.k, q.t), '{}'::jsonb) from (
                  select s.einheit_id::text || ':' || s.lernziel k, jsonb_agg(s.am order by s.am) t
@@ -51,94 +56,19 @@ begin
   if to_regclass('schule.abgelegt') is not null then
     execute $q$select coalesce(jsonb_agg(substring(g.bezug from 8)), '[]'::jsonb) from schule.abgelegt g where g.lernender_id = $1 and g.bezug like 'etappe:%'$q$ into w using p_l;
   end if;
-  return jsonb_build_object('s', v, 'a', w);
+  return jsonb_build_object('s', v, 'a', w, 'rw0', schule.wd_regel('wdh_rueckfall', 0), 'rp', rp);
 end;
 """, 'UEB-S2: Belege für die Herkunft bestandener Wiederholungen (Flugtest-Sprünge, schon abgelegt gewesen) (nur lesen)')
 
-_e = E1.ETAPPEN[2]
-_e = sub(_e, "  -- UEB-S1: je Etappe, die sitzt", """  -- UEB-S2 (gegenüber UEB-S1 geändert/neu, alles andere wörtlich wie S1):
-  --   aufgaben_danach/fehler_danach zählen jetzt auch Flugtest- und Korrekturaufgaben (pool test, korrektur; Zuordnung wie Übungsaufgaben: aufgabe.einheit_id + variante_gruppe = lernziel,
-  --   Versuche mit oder ohne Testsitzung) seit der ersten Landung; Fehler = nicht richtig (bei Testsitzung gibt es keine Wertung „falsch“: schule.versuch_wertung liefert dort „test“); dazu getrennt aufgaben_danach_test/fehler_danach_test (nur dieser Teil). Knobel (bonus), Sicherung, Expeditionen nicht.
-  --   wdh[]: fragen/fragen_falsch/fragen_tipp aus karte_stand.wdh_fragen für den Buchstaben (nur wenn dort gezählt wurde, sonst null; die Zahlen werden nie zurückgesetzt, gelten also über alle
-  --   Landungen); weg = runde|misch|test|null (nur bestandene) NUR dort, wo die Position zeitlich belegt ist: Sprung-Zeiten (wdh_test_sprung) gegen wdh_erlass.am; Positionen vor dem Vermerk = Sprünge,
-  --   die Position des Vermerks = dessen weg, spätere nur 'test', wenn alle weiteren bestandenen Positionen Sprünge waren; nie bei R1, R3-Rückgabe, Fehlstart, wieder aufgegangen, gesetzt, Rückfall.
-  --   landung_alte_regel: selbst gelandet (nicht gesetzt) mit weniger eigenen Lösungen (karte_stand.gezaehlt bis zur Landung) als schule.karte_ziel heute verlangt; bei wieder gelandeten nur true, sonst null.
-  -- UEB-S1: je Etappe, die sitzt""")
-_e = sub(_e, "returns jsonb", "returns jsonb") if False else _e
-# z-CTE
-i = _e.index("  z as (\n"); j = _e.index("  r3 as (")
-Z = """  z as (
-    select g.einheit_id, g.lernziel,
-           count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am <= g.l_zeit and not v.misch and coalesce(v.anlauf, 1) <> 2)::int ab,
-           count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am <= g.l_zeit and not v.misch and not v.richtig and schule.versuch_wertung(v) = 'falsch')::int fb,
-           count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int ad,
-           count(*) filter (where a.pool = 'uebung' and v.testsitzung_id is null and v.am > g.l_zeit and not v.richtig and schule.versuch_wertung(v) = 'falsch')::int fd,
-           count(*) filter (where a.pool in ('test', 'korrektur') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int adt,
-           count(*) filter (where a.pool in ('test', 'korrektur') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2 and not v.richtig and (v.testsitzung_id is not null or schule.versuch_wertung(v) = 'falsch'))::int fdt
-      from g join schule.aufgabe a on a.einheit_id = g.einheit_id and a.variante_gruppe = g.lernziel and a.pool in ('uebung', 'test', 'korrektur')
-             join schule.versuch v on v.aufgabe_id = a.id and v.lernender_id = p_l
-     group by g.einheit_id, g.lernziel),
-"""
-_e = _e[:i] + Z + _e[j:]
-_e = sub(_e, "  r3 as (select schule.ueb_s1_r3(p_l) m),\n  r as (", "  r3 as (select schule.ueb_s1_r3(p_l) m),\n  tsp as (select schule.ueb_s2_spruenge(p_l) m),\n  r0 as (")
-_e = sub(_e, "coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,",
-         "coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd, coalesce(z.adt, 0) adt, coalesce(z.fdt, 0) fdt,\n"
-         "           (select count(*) from jsonb_each_text(case when jsonb_typeof(g.gezaehlt) = 'object' then g.gezaehlt else '{}'::jsonb end) x\n"
-         "             where case when x.value ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' then x.value::timestamptz <= g.l_zeit else false end)::int n_at,\n"
-         "           schule.karte_ziel(g.einheit_id, g.lernziel) ziel,\n"
-         "           case when jsonb_typeof(tsp.m->'s') = 'object' then (select coalesce(array_agg(x::timestamptz order by x::timestamptz), '{}'::timestamptz[])\n"
-         "                  from jsonb_array_elements_text(coalesce(tsp.m->'s'->(g.einheit_id::text || ':' || g.lernziel), '[]'::jsonb)) x where x::timestamptz > g.sitzt_am) end jt,\n"
-         "           (jsonb_typeof(tsp.m->'s') = 'object' and jsonb_typeof(tsp.m->'a') = 'array' and not (tsp.m->'a' ? (g.einheit_id::text || ':' || g.lernziel))) beleg_ok,")
-_e = sub(_e, "left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3)",
-         """left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3 cross join tsp),
-  r1 as (   -- Weg der Wiederholung nur dort, wo die Position zeitlich belegt ist: nicht Rückwirkung (R1), keine R3-Rückgabe, nicht wieder aufgegangen, nicht gesetzt, nie abgelegt gewesen
-            -- (Rückfall), Belege lesbar. Zeitpunkt der ersten fälligen Wiederholung = wdh_erlass.am.
-    select r0.*, cardinality(r0.jt) nt,
-           (not r0.rw and r0.ret = 0 and not r0.wieder and not r0.gesetzt and r0.beleg_ok) wok,
-           case when jsonb_typeof(r0.wdh_erlass) = 'object' and (r0.wdh_erlass->>'am') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' then (r0.wdh_erlass->>'am')::timestamptz end e_am
-      from r0),
-  r2 as (
-    select r1.*,
-           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and t < r1.e_am - interval '1 second')::int jk,
-           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and abs(extract(epoch from t - r1.e_am)) <= 1)::int j0,
-           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and t > r1.e_am + interval '1 second')::int ja
-      from r1),
-  r as (
-    select r2.*,
-           -- Fall 1: noch keine fällige Wiederholung (kein Vermerk): jede bestandene Position kam durch einen Sprung, wenn Sprünge = bestandene Positionen
-           (r2.wok and r2.wdh_erlass is null and r2.passed > 0 and r2.nt = r2.passed) w_all,
-           -- Fall 2: Vermerk der ersten fälligen Wiederholung, bestanden (kein Fehlstart): davor nur Sprünge (jk Positionen), dann die Buchung des Vermerks (checkin/misch/test),
-           --   danach Sprünge nur, wenn ALLE weiteren bestandenen Positionen Sprünge waren (reihenfolgeunabhängig)
-           case when r2.wok and jsonb_typeof(r2.wdh_erlass) = 'object' and (r2.wdh_erlass->>'bestanden') = 'true' and r2.e_am is not null
-                     and case r2.wdh_erlass->>'weg' when 'checkin' then r2.j0 = 0 when 'misch' then r2.j0 = 0 when 'test' then r2.j0 = 1 else false end
-                     and (r2.erl_n = 0 or r2.jk = 0) and r2.passed >= r2.jk + 1 + r2.erl_n then r2.jk end w_k,
-           case r2.wdh_erlass->>'weg' when 'checkin' then 'runde' when 'misch' then 'misch' when 'test' then 'test' end w_pos
-      from r2)""")
-# Ausgabe
-_alt_w = _e[_e.index("             'aufgaben_danach', r.ad,"):_e.index("             'erlass_genau'")]
-FR = "case when jsonb_typeof(r.wdh_fragen) = 'object' and r.wdh_fragen ? chr(65 + i) and jsonb_typeof(r.wdh_fragen->chr(65 + i)) = 'object' then {x} end"
-neu_w = """             'aufgaben_danach', r.ad + r.adt,
-             'fehler_danach', r.fd + r.fdt,
-             'aufgaben_danach_test', r.adt,
-             'fehler_danach_test', r.fdt,
-             'landung_alte_regel', case when r.gesetzt or coalesce(r.gezaehlt, '{}'::jsonb) = '{}'::jsonb then null when r.n_at < r.ziel then true when r.wieder then null else false end,
-             'loesungen_bei_landung', case when r.gesetzt or r.wieder or coalesce(r.gezaehlt, '{}'::jsonb) = '{}'::jsonb then null else r.n_at end,
-             'loesungen_ziel_heute', r.ziel,
-             'wdh_test_spruenge', r.nt,
-             'wdh', (select jsonb_agg(jsonb_build_object('name', chr(65 + i),
-                       'fragen', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>'richtig')::int, 0) + coalesce((r.wdh_fragen->chr(65 + i)->>'falsch')::int, 0) + coalesce((r.wdh_fragen->chr(65 + i)->>'tipp')::int, 0)") + """,
-                       'fragen_falsch', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>'falsch')::int, 0)") + """,
-                       'fragen_tipp', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>'tipp')::int, 0)") + """,
-                       'status', s.st,
-                       'weg', case when s.st <> 'bestanden' then null when r.w_all then 'test'
-                                   when r.w_k is not null then case when i < r.w_k then 'test' when i = r.w_k then r.w_pos
-                                                                    when i >= r.w_k + 1 + r.erl_n and r.ja > 0 and r.ja = r.passed - r.w_k - 1 - r.erl_n then 'test' end end) order by i)
-                       from generate_series(0, 4) i cross join lateral (select case when i < r.passed then case when i >= r.ret and i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
-                                                                                    when i = r.passed then 'dran' else 'spaeter' end st) s),
-"""
-_e = _e.replace(_alt_w, neu_w)
-ETAPPEN = ('schule.ueb_s2_etappen(bigint)', "create or replace function schule.ueb_s2_etappen(p_l bigint)\n returns jsonb language sql stable set search_path to '' set jit to 'off'\n", _e,
-           'UEB-S2: je Etappe wie UEB-S1, dazu Fragen und Weg je Wiederholung, Test-/Korrekturaufgaben danach, alte Landeregel (nur lesen)')
+def etappen_bauen():
+    global WEG_AB
+    src = '_e = E1.ETAPPEN[2]\n_e = sub(_e, "  -- UEB-S1: je Etappe, die sitzt", """  -- UEB-S2 (gegenüber UEB-S1 geändert/neu, alles andere wörtlich wie S1):\n  --   aufgaben_danach/fehler_danach zählen jetzt auch Flugtest- und Korrekturaufgaben (pool test, korrektur; Zuordnung wie Übungsaufgaben: aufgabe.einheit_id + variante_gruppe = lernziel,\n  --   Versuche mit oder ohne Testsitzung) seit der ersten Landung; Fehler = nicht richtig (bei Testsitzung gibt es keine Wertung „falsch“: schule.versuch_wertung liefert dort „test“); dazu getrennt aufgaben_danach_test/fehler_danach_test (nur dieser Teil). Knobel (bonus), Sicherung, Expeditionen nicht.\n  --   wdh[]: fragen/fragen_falsch/fragen_tipp aus karte_stand.wdh_fragen für den Buchstaben (nur wenn dort gezählt wurde, sonst null; die Zahlen werden nie zurückgesetzt, gelten also über alle\n  --   Landungen); weg = runde|misch|test|null (nur bestandene) NUR dort, wo die Position zeitlich belegt ist: Sprung-Zeiten (wdh_test_sprung) gegen wdh_erlass.am; Positionen vor dem Vermerk = Sprünge,\n  --   die Position des Vermerks = dessen weg, spätere nur \'test\', wenn alle weiteren bestandenen Positionen Sprünge waren; nie bei R1, R3-Rückgabe, Fehlstart, wieder aufgegangen, gesetzt, Rückfall.\n  --   landung_alte_regel: selbst gelandet (nicht gesetzt) mit weniger eigenen Lösungen (karte_stand.gezaehlt bis zur Landung) als schule.karte_ziel heute verlangt; bei wieder gelandeten nur true, sonst null.\n  -- UEB-S1: je Etappe, die sitzt""")\n_e = sub(_e, "returns jsonb", "returns jsonb") if False else _e\n# z-CTE\ni = _e.index("  z as (\\n"); j = _e.index("  r3 as (")\nZ = """  z as (\n    select g.einheit_id, g.lernziel,\n           count(*) filter (where a.pool = \'uebung\' and v.testsitzung_id is null and v.am <= g.l_zeit and not v.misch and coalesce(v.anlauf, 1) <> 2)::int ab,\n           count(*) filter (where a.pool = \'uebung\' and v.testsitzung_id is null and v.am <= g.l_zeit and not v.misch and not v.richtig and schule.versuch_wertung(v) = \'falsch\')::int fb,\n           count(*) filter (where a.pool = \'uebung\' and v.testsitzung_id is null and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int ad,\n           count(*) filter (where a.pool = \'uebung\' and v.testsitzung_id is null and v.am > g.l_zeit and not v.richtig and schule.versuch_wertung(v) = \'falsch\')::int fd,\n           count(*) filter (where a.pool in (\'test\', \'korrektur\') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2)::int adt,\n           count(*) filter (where a.pool in (\'test\', \'korrektur\') and v.am > g.l_zeit and coalesce(v.anlauf, 1) <> 2 and not v.richtig and (v.testsitzung_id is not null or schule.versuch_wertung(v) = \'falsch\'))::int fdt\n      from g join schule.aufgabe a on a.einheit_id = g.einheit_id and a.variante_gruppe = g.lernziel and a.pool in (\'uebung\', \'test\', \'korrektur\')\n             join schule.versuch v on v.aufgabe_id = a.id and v.lernender_id = p_l\n     group by g.einheit_id, g.lernziel),\n"""\n_e = _e[:i] + Z + _e[j:]\n_e = sub(_e, "  r3 as (select schule.ueb_s1_r3(p_l) m),\\n  r as (", "  r3 as (select schule.ueb_s1_r3(p_l) m),\\n  tsp as (select schule.ueb_s2_spruenge(p_l) m),\\n  r0 as (")\n_e = sub(_e, "coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,",\n         "coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd, coalesce(z.adt, 0) adt, coalesce(z.fdt, 0) fdt,\\n"\n         "           (select count(*) from jsonb_each_text(case when jsonb_typeof(g.gezaehlt) = \'object\' then g.gezaehlt else \'{}\'::jsonb end) x\\n"\n         "             where case when x.value ~ \'^[0-9]{4}-[0-9]{2}-[0-9]{2}\' then x.value::timestamptz <= g.l_zeit else false end)::int n_at,\\n"\n         "           schule.karte_ziel(g.einheit_id, g.lernziel) ziel,\\n"\n         "           case when jsonb_typeof(tsp.m->\'s\') = \'object\' then (select coalesce(array_agg(x::timestamptz order by x::timestamptz), \'{}\'::timestamptz[])\\n"\n         "                  from jsonb_array_elements_text(coalesce(tsp.m->\'s\'->(g.einheit_id::text || \':\' || g.lernziel), \'[]\'::jsonb)) x where x::timestamptz > g.sitzt_am) end jt,\\n"\n         "           (jsonb_typeof(tsp.m->\'s\') = \'object\' and jsonb_typeof(tsp.m->\'a\') = \'array\' and not (tsp.m->\'a\' ? (g.einheit_id::text || \':\' || g.lernziel))) beleg_ok,\\n"\n         "           ((tsp.m->>\'rw0\')::int = 0 and not coalesce((select (q->\'neu\'->>\'w\') = \'1\' from jsonb_array_elements(case when jsonb_typeof(tsp.m->\'rp\') = \'array\' then tsp.m->\'rp\' else \'[]\'::jsonb end) q\\n"\n         "                                                      where (q->>\'am\')::timestamptz <= g.sitzt_am order by (q->>\'am\')::timestamptz desc limit 1), false)\\n"\n         "            and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(tsp.m->\'rp\') = \'array\' then tsp.m->\'rp\' else \'[]\'::jsonb end) q\\n"\n         "                             where (q->>\'am\')::timestamptz > g.sitzt_am and (q->\'alt\'->>\'w\' = \'1\' or q->\'neu\'->>\'w\' = \'1\'))) rf_ok,")\n_e = sub(_e, "left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3)",\n         """left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3 cross join tsp),\n  r1 as (   -- Weg der Wiederholung nur dort, wo die Position zeitlich belegt ist: nicht Rückwirkung (R1), keine R3-Rückgabe, nicht wieder aufgegangen, nicht gesetzt, nie abgelegt gewesen\n            -- (Rückfall), Belege lesbar, Landung NACH WDH-R2 (WEG_AB, davor kann ein Stufenverlust nach der alten Rückfallregel Sprünge und Aufstiege vertauschen), Rückfallregel (wdh_rueckfall)\n            -- seit der Landung nie an (rf_ok: heute 0 und laut Protokoll keine 1-Phase seit der Landung). Zeitpunkt der ersten fälligen Wiederholung = wdh_erlass.am.\n    select r0.*, cardinality(r0.jt) nt,\n           (not r0.rw and r0.ret = 0 and not r0.wieder and not r0.gesetzt and r0.beleg_ok and r0.rf_ok and r0.sitzt_am > timestamptz \'@@WEG_AB@@\') wok,\n           case when jsonb_typeof(r0.wdh_erlass) = \'object\' and (r0.wdh_erlass->>\'am\') ~ \'^[0-9]{4}-[0-9]{2}-[0-9]{2}\' then (r0.wdh_erlass->>\'am\')::timestamptz end e_am\n      from r0),\n  r2 as (\n    select r1.*,\n           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and t < r1.e_am - interval \'1 second\')::int jk,\n           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and abs(extract(epoch from t - r1.e_am)) <= 1)::int j0,\n           (select count(*) from unnest(r1.jt) t where r1.e_am is not null and t > r1.e_am + interval \'1 second\')::int ja\n      from r1),\n  r as (\n    select r2.*,\n           -- Fall 1: noch keine fällige Wiederholung (kein Vermerk): jede bestandene Position kam durch einen Sprung, wenn Sprünge = bestandene Positionen\n           (r2.wok and r2.wdh_erlass is null and r2.passed > 0 and r2.nt = r2.passed) w_all,\n           -- Fall 2: Vermerk der ersten fälligen Wiederholung, bestanden (kein Fehlstart): davor nur Sprünge (jk Positionen), dann die Buchung des Vermerks (checkin/misch/test),\n           --   danach Sprünge nur, wenn ALLE weiteren bestandenen Positionen Sprünge waren (reihenfolgeunabhängig)\n           case when r2.wok and jsonb_typeof(r2.wdh_erlass) = \'object\' and (r2.wdh_erlass->>\'bestanden\') = \'true\' and r2.e_am is not null\n                     and case r2.wdh_erlass->>\'weg\' when \'checkin\' then r2.j0 = 0 when \'misch\' then r2.j0 = 0 when \'test\' then r2.j0 = 1 else false end\n                     and (r2.erl_n = 0 or r2.jk = 0) and r2.passed >= r2.jk + 1 + r2.erl_n then r2.jk end w_k,\n           case r2.wdh_erlass->>\'weg\' when \'checkin\' then \'runde\' when \'misch\' then \'misch\' when \'test\' then \'test\' end w_pos\n      from r2)""")\n# Ausgabe\n_alt_w = _e[_e.index("             \'aufgaben_danach\', r.ad,"):_e.index("             \'erlass_genau\'")]\nFR = "case when jsonb_typeof(r.wdh_fragen) = \'object\' and r.wdh_fragen ? chr(65 + i) and jsonb_typeof(r.wdh_fragen->chr(65 + i)) = \'object\' then {x} end"\nneu_w = """             \'aufgaben_danach\', r.ad + r.adt,\n             \'fehler_danach\', r.fd + r.fdt,\n             \'aufgaben_danach_test\', r.adt,\n             \'fehler_danach_test\', r.fdt,\n             \'landung_alte_regel\', case when r.gesetzt or coalesce(r.gezaehlt, \'{}\'::jsonb) = \'{}\'::jsonb then null when r.n_at < r.ziel then true when r.wieder then null else false end,\n             \'loesungen_bei_landung\', case when r.gesetzt or r.wieder or coalesce(r.gezaehlt, \'{}\'::jsonb) = \'{}\'::jsonb then null else r.n_at end,\n             \'loesungen_ziel_heute\', r.ziel,\n             \'wdh_test_spruenge\', r.nt,\n             \'wdh\', (select jsonb_agg(jsonb_build_object(\'name\', chr(65 + i),\n                       \'fragen\', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>\'richtig\')::int, 0) + coalesce((r.wdh_fragen->chr(65 + i)->>\'falsch\')::int, 0) + coalesce((r.wdh_fragen->chr(65 + i)->>\'tipp\')::int, 0)") + """,\n                       \'fragen_falsch\', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>\'falsch\')::int, 0)") + """,\n                       \'fragen_tipp\', """ + FR.format(x="coalesce((r.wdh_fragen->chr(65 + i)->>\'tipp\')::int, 0)") + """,\n                       \'status\', s.st,\n                       \'weg\', case when s.st <> \'bestanden\' then null when r.w_all then \'test\'\n                                   when r.w_k is not null then case when i < r.w_k then \'test\' when i = r.w_k then r.w_pos\n                                                                    when i >= r.w_k + 1 + r.erl_n and r.ja > 0 and r.ja = r.passed - r.w_k - 1 - r.erl_n then \'test\' end end) order by i)\n                       from generate_series(0, 4) i cross join lateral (select case when i < r.passed then case when i >= r.ret and i >= r.erl_start and i < r.erl_start + r.erl_n then \'erlassen\' else \'bestanden\' end\n                                                                                    when i = r.passed then \'dran\' else \'spaeter\' end st) s),\n"""\n_e = _e.replace(_alt_w, neu_w)\nETAPPEN = (\'schule.ueb_s2_etappen(bigint)\', "create or replace function schule.ueb_s2_etappen(p_l bigint)\\n returns jsonb language sql stable set search_path to \'\' set jit to \'off\'\\n", _e,\n           \'UEB-S2: je Etappe wie UEB-S1, dazu Fragen und Weg je Wiederholung, Test-/Korrekturaufgaben danach, alte Landeregel (nur lesen)\')\n\n'
+    ns = {'E1': E1, 'sub': sub, 'sq': sq, 'WEG_AB': WEG_AB}
+    exec(src, ns)
+    f, kopf, t, k = ns['ETAPPEN']
+    assert t.count('@@WEG_AB@@') == 1
+    return (f, kopf, t.replace('@@WEG_AB@@', WEG_AB), k)
+
 
 SCHL = ('schule.ueb_s2_schleifen(bigint)',
         "create or replace function schule.ueb_s2_schleifen(p_l bigint)\n returns jsonb language sql stable set search_path to '' set jit to 'off'\n", """
@@ -171,7 +101,7 @@ def karte2():
     k = sub(k, "-- UEB-S1: die Reisekarte des Kindes;", "-- UEB-S2 (wie UEB-S1, mit ueb_s2_etappen/ueb_s2_wdh_tage und wdh_matrix.fragen_ab): die Reisekarte des Kindes;")
     k = sub(k, "m := schule.ueb_s1_etappen(p_l);", "m := schule.ueb_s2_etappen(p_l);")
     k = sub(k, "jsonb_build_object('etappen', coalesce(m->(schule.thema_einheit((f->>'thema_id')::bigint))::text, '[]'::jsonb))",
-            "jsonb_build_object('etappen', coalesce(m->(schule.thema_einheit((f->>'thema_id')::bigint))::text, '[]'::jsonb), 'fragen_ab', " + sq(FRAGEN_AB) + ")")
+            "jsonb_build_object('etappen', coalesce(m->(schule.thema_einheit((f->>'thema_id')::bigint))::text, '[]'::jsonb), 'fragen_ab', " + sq(FRAGEN_AB) + ", 'weg_ab', " + sq(WEG_AB) + ")")
     k = sub(k, "schule.ueb_s1_wdh_tage(p_l)", "schule.ueb_s2_wdh_tage(p_l)")
     return k
 
@@ -187,12 +117,13 @@ KARTE_ALT = E1.KARTE   # ueb_s1_karte im UEB-S1-Wortlaut (Rücknahme und Ausgang
 
 
 def baue():
-    global KARTE2, NEU, KARTE_NEU, FRAGEN_AB
+    global KARTE2, NEU, KARTE_NEU, FRAGEN_AB, WEG_AB, ETAPPEN
     k2 = (KARTE2[0], KARTE2[1], karte2(), KARTE2[3])
     KARTE2 = k2
     # ueb_s1_karte (neu) delegiert nur
     KARTE_NEU = (E1.KARTE[0], E1.KARTE[1], "\n-- UEB-S2: die Reisekarte kommt jetzt aus schule.ueb_s2_karte (UEB-S1-Wortlaut: siehe Rücknahme). Rechte wie bisher: nur wenn p_leiter.\nbegin\n  return schule.ueb_s2_karte(p_leiter, p_l);\nend;\n",
                  'UEB-S2: leitet an schule.ueb_s2_karte weiter (UEB-S1: Reisekarte mit wdh_matrix und wdh_tage, nur für Eltern/Lehrer)')
+    ETAPPEN = etappen_bauen()
     NEU = [SPR, ETAPPEN, SCHL, TAGE, KARTE2]
 
 
@@ -398,9 +329,12 @@ def dateien():
 
 
 def main():
-    global FRAGEN_AB
-    if '--fragen-ab' in sys.argv:
-        FRAGEN_AB = sys.argv[sys.argv.index('--fragen-ab') + 1]
+    global FRAGEN_AB, WEG_AB
+    if '--fragen-ab' in sys.argv or '--weg-ab' in sys.argv:
+        if '--fragen-ab' in sys.argv:
+            FRAGEN_AB = sys.argv[sys.argv.index('--fragen-ab') + 1]
+        if '--weg-ab' in sys.argv:
+            WEG_AB = sys.argv[sys.argv.index('--weg-ab') + 1]
         baue()
     pruefen = '--pruefen' in sys.argv
     falsch = 0

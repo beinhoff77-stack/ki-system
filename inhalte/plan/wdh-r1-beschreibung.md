@@ -18,7 +18,14 @@ Der Erlass aus WD-6 (Abschnitt 7 von `wd6-schnittstelle.md`) gilt nur für Landu
 - Stufe höchstens 4, **nie ablegen** (die echte fünfte Wiederholung bleibt immer). Wer auf Stufe 3 steht und 2 bekäme, bekommt 1; wer auf 4 steht, nichts.
 
 ## Wie
-- **Geändert werden nur** `wdh_stufe`, `wdh_lerntage` (= 1/3/7/14/30 je neuer Stufe), `faellig_am` (= `wdh_ab` + `wdh_lerntage` Tage, wie im Trigger), `wdh_erlass` und `wdh_sprung`. `wdh_ab` bleibt.
+- **Geändert werden nur** `wdh_stufe`, `wdh_lerntage`, `faellig_am`, `wdh_erlass`, `wdh_sprung` und – nur bei schon fälligen Etappen – `wdh_ab`.
+- **Fälligkeit: nie früher als bisher** (Regel des Projektleiters nach der ersten Probe, 5.12.). Abstand = 1/3/7/14/30 je Stufe, Differenz = Abstand(neu) − Abstand(alt).
+  - **Nicht fällig:** Der bisherige Fälligkeitspunkt bleibt die Basis und rückt um die Differenz nach hinten: `wdh_lerntage` + Differenz, `faellig_am` + Differenz Tage, `wdh_ab` bleibt. Gestaffelte oder gestreckte Abstände (WD-4b/WD-5) bleiben so erhalten; jede Etappe wartet genau so viele Lerntage länger, wie die erlassenen Wiederholungen gedauert hätten.
+  - **Altweg** (`wdh_lerntage` leer, nur `faellig_am`): `faellig_am` + Differenz Tage; `wdh_lerntage` bleibt leer.
+  - **Schon fällig:** `wdh_ab` = jetzt, `wdh_lerntage` = Differenz, `faellig_am` = jetzt + Differenz. Begründung: Mit dem alten `wdh_ab` wäre eine überfällige Etappe oft weiter fällig, weil seither mehr Lerntage verstrichen sind als die verlängerte Frist. `karte_faellig` zählt Lerntage nach `wdh_ab`; der heutige Tag zählt nicht mit (gleicher Kalendertag). Die Etappe wird also nach genau „Differenz“ Lerntagen wieder fällig. `wdh_ab` ist auch der Beginn, an dem der Trigger die Sterne der nächsten Wiederholung festmacht; das bleibt einmalig je Beginn.
+  - Der Trigger reagiert auch auf die Änderung von `wdh_ab` nicht: Der Rückfall-Zweig greift nur bei bisher leerem `wdh_ab`.
+  - **Selbstprüfung:** Keine Etappe ist nachher fällig, die vorher nicht fällig war, und je Kind sind nachher höchstens so viele Etappen fällig wie vorher. Sonst Abbruch.
+- **Erste Probe 5.12.:** Mit „Standardabstand ab altem `wdh_ab`“ wären bei Kind 2 14 Etappen sofort fällig geworden (Runde 0 → 12), weil die gestaffelten Abstände länger waren als der Standard. Deshalb die neue Regel.
 - **Vermerk:** `wdh_erlass = {erlassen, bestanden: true, art: direkt|sauber|gesetzt, weg: 'rueckwirkung', am, sterne, vorher: <alter Vermerk>}`; `wdh_sprung += erlassen`.
 - **Trigger `karte_wdh_ereignis` bucht dabei nichts.** Er reagiert nur auf diese Fälle:
   - Änderungen von `sitzt`/`sitzt_am` oder `richtig`/`falsch`;
@@ -51,10 +58,11 @@ Das Paket zählt selbst und meldet je Kind:
 - Sterne;
 - Verschiebungen von→auf;
 - fällige Etappen vorher und nachher;
+- fällig in den nächsten 1–5 / 6–10 / 11–20 / >20 Lerntagen vorher → nachher (`karte_wdh_in`), damit kein Klumpen entsteht;
 - Rundengröße nach der Regel vorher und nachher (`wdh_runde_groesse`).
 
 ## Nebenwirkungen
-- **Fällig und Runde:** Höhere Stufen bedeuten längere Abstände ab dem gleichen `wdh_ab`. Fällige Etappen werden weniger (im Nachbau Kind 1: 7 → 5, Kind 2: 5 → 2), und die Tagesrunde wird kleiner. Keine Etappe wird früher fällig.
+- **Fällig und Runde:** Keine Etappe wird früher fällig (geprüft). Schon fällige rücken um die Differenz nach hinten, die Tagesrunde wird kleiner (im Nachbau Kind 1: 6 → 4, Kind 2: 5 → 1).
 - **Cockpit „↻“:** zeigt die neue `wdh_stufe` und die neue Fälligkeit; `wdh_in_lerntagen` wird größer.
 - **Mischkarten:** Sie wählen nach Fälligkeit; nicht mehr fällige Etappen kommen dort seltener.
 - **Zieldatum / Lehrplan:** Die Stufen „wiederholung“/„komplett“ in `thema_stufe` hängen an gelandet/sicher, nicht an `wdh_stufe`. Keine Änderung erwartet. `wdh_nr` und „nächste in“ ändern sich mit der Stufe.
@@ -63,16 +71,17 @@ Das Paket zählt selbst und meldet je Kind:
 
 ## Rücknahme
 `tools/tests/aus/wdh_r1_ruecknahme.sql`:
-- setzt nur Etappen zurück, deren fünf Spalten noch genau dem Stand „nachher“ der Sicherung entsprechen; veränderte werden gemeldet und bleiben;
+- setzt nur Etappen zurück, deren sechs Spalten (mit `wdh_ab`) noch genau dem Stand „nachher“ der Sicherung entsprechen; veränderte werden gemeldet und bleiben;
 - Sterne: **Gegenbuchung** mit negativer Menge (Grund `korrektur_hand`, Bezug `wdh_r1_zurueck:…`; die Tabelle erlaubt negative Mengen) – Vorschlag, Entscheidung offen;
 - gleiche Sperre und Übt-Prüfung; der Zweitlauf ändert nichts.
 
-## Offene Entscheidungen
-1. **Sterne der Rücknahme:** Gegenbuchung (gebaut, Schalter `GEGENBUCHUNG` im Erzeuger) oder stehen lassen?
-2. **Teil B ohne Sterne:** vom Nutzer bestätigt.
-3. **Kind-ID für Teil B** = 2 (laut Lese-Abfragen; bitte bestätigen).
-4. **Variante streng statt großzügig?** Großzügig ist eingespielt; streng nur als Zahl.
-5. **Etappen in der offenen Runde von heute** werden übersprungen. Ein zweiter Lauf an einem späteren Tag holt sie nach – gewünscht?
+## Entscheidungen (5.12.)
+1. Sterne bei der Rücknahme: Gegenbuchung (gebaut).
+2. Teil B ohne Sterne.
+3. Kind-ID für Teil B = 2 (bestätigt).
+4. Großzügig eingespielt, streng nur als Zahl in der Probe.
+5. Etappen der offenen Runde von heute werden übersprungen; ein späterer Lauf holt sie nach.
+6. Meldung der Probe bis 1200 Zeichen.
 
 ## Dateien
 | Datei | Inhalt |

@@ -7,7 +7,7 @@ A  Etappen, die VOR WD-6 gelandet und schon wiederholt wurden (wdh_erlass = {"vo
    Antwort der Etappe an einem späteren Ortstag als die Landung richtig, im 1. Anlauf und ohne Tipp.
 B  Alle gesetzten Etappen (gesetzt_am, sitzt) von Kind 2 (Kind-ID B_KIND): 2 Wiederholungen vor, ohne Sterne.
 Grenzen: je Landung höchstens wdh_spruenge_max (2) übersprungene insgesamt (vorhandenes wdh_sprung abgezogen); Stufe höchstens 4, nie ablegen.
-Geändert werden NUR wdh_stufe, wdh_lerntage, faellig_am, wdh_erlass, wdh_sprung (wdh_ab bleibt): der Trigger karte_wdh_ereignis bucht dabei nichts
+Geändert werden NUR wdh_stufe, wdh_lerntage, faellig_am, wdh_erlass, wdh_sprung und – nur bei schon fälligen Etappen – wdh_ab: der Trigger karte_wdh_ereignis bucht dabei nichts
 (er reagiert nur auf sitzt/sitzt_am, richtig/falsch und den Rückfall abgelegter Etappen ohne wdh_ab – Zeilen ohne wdh_ab werden übersprungen).
 Erzeugt
   supabase/migrations/20261228_wdh_r1.sql = tools/tests/aus/wdh_r1_einspielen.sql   Einspielen
@@ -27,7 +27,7 @@ LAUF = 'wdh_r1'
 B_KIND = 2                # Kind 2 (Kind-ID laut Lese-Abfragen; zu bestätigen)
 GEGENBUCHUNG = True       # Rücknahme bucht die Rückwirkungs-Sterne als negative Menge gegen (Vorschlag; Entscheidung des Nutzers offen)
 UEBT_MINUTEN = 15
-SPALTEN = ['wdh_stufe', 'wdh_lerntage', 'faellig_am', 'wdh_erlass', 'wdh_sprung']
+SPALTEN = ['wdh_stufe', 'wdh_lerntage', 'faellig_am', 'wdh_erlass', 'wdh_sprung', 'wdh_ab']
 # Live-md5 (an der Datenbank gelesen 5.12.)
 LIVE = {'schule.karte_wdh_ereignis()': '80e2d20d3df01cae6795a2be342f19ad', 'schule.karte_faellig(schule.karte_stand)': '3f038037554a0c27ab57cbac48c8ca21',
         'schule.karte_wdh_in(schule.karte_stand)': '39d2e6f2603760e7d5056c44d68684f7', 'schule.wdh_runde_sperre(bigint)': 'a6640129fbcb9d27acdc97eb0cd7f65a'}
@@ -70,6 +70,11 @@ def zaehlen(cte, kind):
              from {cte} c where c.lernender_id = {kind} and c.n > 0)"""
 
 
+# fällig in den nächsten 1–5 / 6–10 / 11–20 / >20 Lerntagen (schule.karte_wdh_in) je Kind – als Text a/b/c/d
+BUCKETS = """(select count(*) filter (where w between 1 and 5) || '/' || count(*) filter (where w between 6 and 10) || '/' || count(*) filter (where w between 11 and 20)
+                || '/' || count(*) filter (where w > 20) from (select schule.karte_wdh_in(k) w from schule.karte_stand k where k.lernender_id = KIND and k.sitzt) q)"""
+
+
 def paket(probe, live=None):
     live = live or LIVE
     voraus = ''.join(f"""  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) is distinct from {sq(m)} then
@@ -81,7 +86,8 @@ def paket(probe, live=None):
 -- Erzeugt von tools/tests/wdh_r1_einspielen.py – nicht von Hand ändern. Test: tools/tests/wdh_r1_test.py. Beschreibung: inhalte/plan/wdh-r1-beschreibung.md.
 -- A: vor WD-6 gelandete, schon wiederholte Etappen (Vermerk vor_wd6), eigene Landung direkt (2) / sauber (1), Stufe >= 1 („großzügig“), mit Erlass-Sternen.
 -- B: gesetzte Etappen von Kind-ID {B_KIND}: 2 vor, ohne Sterne. Grenzen: wdh_spruenge_max je Landung, Stufe höchstens 4 (nie ablegen). Testkind unverändert.
--- Geändert nur {', '.join(SPALTEN)} in schule.karte_stand (wdh_ab bleibt). Sicherung: schule.wdh_rueckwirkung_sicherung (lauf {LAUF}).
+-- Geändert nur {', '.join(SPALTEN)} in schule.karte_stand. Fälligkeit: nie früher als bisher – der bisherige Fälligkeitspunkt rückt um die Differenz der
+-- Standardabstände nach hinten (wdh_lerntage + Differenz, faellig_am + Differenz Tage, wdh_ab bleibt); schon fällige warten ab jetzt die Differenz (wdh_ab = jetzt). Sicherung: schule.wdh_rueckwirkung_sicherung (lauf {LAUF}).
 -- Vorbedingungen: md5 von {', '.join(live)}; Trigger auf karte_stand: außer karte_wdh_ereignis keiner, der auf diese Spalten reagiert.
 -- Übersprungen (und gemeldet): ohne wdh_ab, Etappe in einer offenen Runde von heute, Obergrenze schon erreicht.
 -- Abbruch: ein betroffenes Kind hat in den letzten {UEBT_MINUTEN} Minuten geantwortet oder ein Test läuft. Sperre je Kind wie die Runde (schule.wdh_runde_sperre).
@@ -89,7 +95,7 @@ def paket(probe, live=None):
 do $wr1$
 declare
   fehler text[] := '{{}}'; r record; v_kurz text := ''; v_vor jsonb; v_nach jsonb; n int := 0; n_s int; v_fa_vor jsonb := '{{}}'::jsonb; v_t text; v_kinder bigint[];
-  v_rg_vor jsonb := '{{}}'::jsonb; v_rg int;
+  v_rg_vor jsonb := '{{}}'::jsonb; v_rg int; v_fv jsonb; v_bk_vor jsonb := '{{}}'::jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
 {voraus}  if exists (select 1 from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'schule.karte_stand'::regclass and not t.tgisinternal
@@ -125,7 +131,11 @@ begin
     if to_regprocedure('schule.wdh_runde_groesse(bigint, integer)') is not null then
       execute 'select schule.wdh_runde_groesse($1, $2)' into v_rg using n, (v_fa_vor->>(n::text))::int; end if;
     v_rg_vor := v_rg_vor || jsonb_build_object(n::text, v_rg);
+    v_bk_vor := v_bk_vor || jsonb_build_object(n::text, {BUCKETS.replace('KIND', 'n')});
   end loop;
+  -- fällige Etappen vorher (je Karte), für die Selbstprüfung „nie früher fällig“
+  v_fv := (select coalesce(jsonb_object_agg(k.lernender_id || '/' || k.einheit_id || '/' || k.lernziel, true), '{{}}') from schule.karte_stand k
+            where k.lernender_id = any(v_kinder) and schule.karte_faellig(k));
   v_vor := (select jsonb_object_agg(k.lernender_id || '/' || k.einheit_id || '/' || k.lernziel, to_jsonb(k) - array[{spalten}]) from schule.karte_stand k);
 """
     if probe:
@@ -143,7 +153,10 @@ begin
       v_kurz := v_kurz || case when r.ohne_ab then ' ohne_wdh_ab:' when r.in_runde then ' in_runde:' else ' obergrenze:' end || r.lernender_id || '/' || r.einheit_id || '/' || r.lernziel;
       continue;
     end if;
-    declare k schule.karte_stand; v_st int := 0; v_bez text; v_neu smallint := r.alt_stufe + r.n; v_lt smallint := (array[1, 3, 7, 14, 30])[r.alt_stufe + r.n + 1];
+    declare k schule.karte_stand; v_st int := 0; v_bez text; v_neu smallint := r.alt_stufe + r.n;
+      -- Fälligkeit (Projektleiter 5.12. nach der Probe): nie früher fällig als bisher. Basis bleibt der bisherige Fälligkeitspunkt; er rückt um die Differenz
+      -- der Standardabstände nach hinten (gestaffelte/gestreckte Abstände bleiben erhalten). War die Etappe schon fällig, wartet sie ab jetzt genau die Differenz.
+      v_diff smallint := (array[1, 3, 7, 14, 30])[r.alt_stufe + r.n + 1] - (array[1, 3, 7, 14, 30])[r.alt_stufe + 1]; v_war_faellig boolean;
     begin
       select * into k from schule.karte_stand x where x.lernender_id = r.lernender_id and x.einheit_id = r.einheit_id and x.lernziel = r.lernziel for update;
       if r.teil = 'A' and schule.wd_regel('wdh_erlass_sterne', 1) = 1 then
@@ -151,15 +164,21 @@ begin
         insert into schule.sterne (lernender_id, menge, grund, bezug) values (r.lernender_id, schule.wd_regel('sterne_wdh_richtig', 10) * r.n, 'wdh', v_bez)
         on conflict do nothing returning menge into v_st;
       end if;
-      update schule.karte_stand set wdh_stufe = v_neu, wdh_lerntage = v_lt, faellig_am = k.wdh_ab + v_lt * interval '1 day',
+      v_war_faellig := coalesce(schule.karte_faellig(k), false);
+      update schule.karte_stand set wdh_stufe = v_neu,
+             -- schon fällig: ab jetzt die Differenz (wdh_ab = jetzt; Lerntage-Weg zählt ab morgen, Altweg über faellig_am); sonst bisherigen Punkt verschieben
+             wdh_ab = case when v_war_faellig then now() else k.wdh_ab end,
+             wdh_lerntage = case when k.wdh_lerntage is null then null when v_war_faellig then v_diff else k.wdh_lerntage + v_diff end,
+             faellig_am = case when v_war_faellig then now() + v_diff * interval '1 day'
+                               else coalesce(k.faellig_am, k.wdh_ab + coalesce(k.wdh_lerntage, 0) * interval '1 day') + v_diff * interval '1 day' end,
              wdh_sprung = coalesce(k.wdh_sprung, 0) + r.n,
              wdh_erlass = jsonb_build_object('erlassen', r.n, 'bestanden', true, 'art', r.art, 'weg', 'rueckwirkung', 'am', now(), 'sterne', coalesce(v_st, 0),
                                              'vorher', k.wdh_erlass)
        where lernender_id = r.lernender_id and einheit_id = r.einheit_id and lernziel = r.lernziel;
       insert into schule.wdh_rueckwirkung_sicherung (lauf, lernender_id, einheit_id, lernziel, teil, art, vorher, nachher, sterne_bezug, sterne_menge)
       select {sq(LAUF)}, x.lernender_id, x.einheit_id, x.lernziel, r.teil, r.art,
-             jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung),
-             jsonb_build_object('wdh_stufe', x.wdh_stufe, 'wdh_lerntage', x.wdh_lerntage, 'faellig_am', x.faellig_am, 'wdh_erlass', x.wdh_erlass, 'wdh_sprung', x.wdh_sprung),
+             jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung, 'wdh_ab', k.wdh_ab),
+             jsonb_build_object('wdh_stufe', x.wdh_stufe, 'wdh_lerntage', x.wdh_lerntage, 'faellig_am', x.faellig_am, 'wdh_erlass', x.wdh_erlass, 'wdh_sprung', x.wdh_sprung, 'wdh_ab', x.wdh_ab),
              case when coalesce(v_st, 0) > 0 then v_bez end, coalesce(v_st, 0)
         from schule.karte_stand x where x.lernender_id = r.lernender_id and x.einheit_id = r.einheit_id and x.lernziel = r.lernziel;
       n := n + 1; n_s := n_s + coalesce(v_st, 0);
@@ -172,9 +191,15 @@ begin
      or exists (select 1 from schule.wdh_rueckwirkung_sicherung z join schule.lernender l on l.id = z.lernender_id where l.ist_test)
      or (select count(*) from schule.wdh_rueckwirkung_sicherung z where z.lauf = {sq(LAUF)} and z.am = now()) <> n then
     raise exception 'WDH-R1 ABBRUCH – nichts geändert: Grenzen oder Sicherung nicht wie erwartet'; end if;
+  -- nie früher fällig: keine Etappe ist nachher fällig, die vorher nicht fällig war; fällige Summe je Kind nachher <= vorher
+  if exists (select 1 from schule.karte_stand k where k.lernender_id = any(v_kinder) and schule.karte_faellig(k)
+              and not (v_fv ? (k.lernender_id || '/' || k.einheit_id || '/' || k.lernziel))) then
+    raise exception 'WDH-R1 ABBRUCH – nichts geändert: eine Etappe wäre durch das Paket früher fällig geworden'; end if;
+  if exists (select 1 from unnest(v_kinder) x where (select count(*) from schule.karte_stand k where k.lernender_id = x and schule.karte_faellig(k)) > (v_fa_vor->>(x::text))::int) then
+    raise exception 'WDH-R1 ABBRUCH – nichts geändert: mehr fällige Etappen als vorher'; end if;
   v_kurz := format('%s Etappen, %s Sterne%s; je Kind: %s', n, n_s, case when n = 0 then ' (schon gelaufen oder nichts zu tun)' else '' end,
     coalesce((select string_agg(q.t, '; ' order by q.l) from (
-      select z.lernender_id l, format('K%s A%s/%s B%s/%s St%s %s fäl%s>%s rd%s>%s', z.lernender_id, count(*) filter (where z.teil = 'A'),
+      select z.lernender_id l, format('K%s A%s/%s B%s/%s St%s %s fäl%s>%s rd%s>%s in(1-5/6-10/11-20/>20) %s>%s', z.lernender_id, count(*) filter (where z.teil = 'A'),
                coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'A'), 0),
                count(*) filter (where z.teil = 'B'), coalesce(sum((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int) filter (where z.teil = 'B'), 0),
                sum(z.sterne_menge),
@@ -185,7 +210,8 @@ begin
                coalesce(v_rg_vor->>(z.lernender_id::text), '-'),
                coalesce(case when to_regprocedure('schule.wdh_runde_groesse(bigint, integer)') is not null then
                  (xpath('/row/g/text()', query_to_xml(format('select schule.wdh_runde_groesse(%s, %s) g', z.lernender_id,
-                   (select count(*) from schule.karte_stand k where k.lernender_id = z.lernender_id and schule.karte_faellig(k))), false, true, '')))[1]::text end, '-')) t
+                   (select count(*) from schule.karte_stand k where k.lernender_id = z.lernender_id and schule.karte_faellig(k))), false, true, '')))[1]::text end, '-'),
+               v_bk_vor->>(z.lernender_id::text), {BUCKETS.replace('KIND', 'z.lernender_id')}) t
         from schule.wdh_rueckwirkung_sicherung z where z.lauf = {sq(LAUF)} and z.am = now() group by z.lernender_id) q), '–')) || v_kurz;
 """
     if probe:
@@ -202,7 +228,7 @@ def ruecknahme(live=None):
         on conflict do nothing returning menge into v_m;
       end if;""" if GEGENBUCHUNG else "      v_m := null;   -- keine Gegenbuchung (Sterne bleiben)"
     cols = ', '.join(f"{c} = {('(z.vorher->>' + sq(c) + ')::' + t) if c != 'wdh_erlass' else 'z.vorher->' + sq(c)}"
-                     for c, t in (('wdh_stufe', 'smallint'), ('wdh_lerntage', 'smallint'), ('faellig_am', 'timestamptz'), ('wdh_erlass', ''), ('wdh_sprung', 'smallint')))
+                     for c, t in (('wdh_stufe', 'smallint'), ('wdh_lerntage', 'smallint'), ('faellig_am', 'timestamptz'), ('wdh_erlass', ''), ('wdh_sprung', 'smallint'), ('wdh_ab', 'timestamptz')))
     return f"""-- WDH-R1 RÜCKNAHME – setzt Etappen aus schule.wdh_rueckwirkung_sicherung (lauf {LAUF}) zurück, aber NUR solche, die seither unverändert sind
 -- (Stand = „nachher“ der Sicherung); die übrigen werden gemeldet und bleiben. Sterne: {'Gegenbuchung (grund korrektur_hand, negative Menge, bezug wdh_r1_zurueck:…)' if GEGENBUCHUNG else 'bleiben'}.
 -- Erzeugt von tools/tests/wdh_r1_einspielen.py. Zweitlauf: nichts mehr zu tun. Kein DROP, kein DELETE. Eine do-Anweisung; lock_timeout 3 s.
@@ -218,7 +244,7 @@ begin
               and v.am > now() - interval '{UEBT_MINUTEN} minutes') then
     raise exception 'WDH-R1 RÜCKNAHME ABBRUCH – nichts geändert: ein Kind übt gerade – später erneut'; end if;
   for z in select s.* from schule.wdh_rueckwirkung_sicherung s where s.lauf = {sq(LAUF)} and s.zurueck_am is null order by s.lernender_id, s.einheit_id, s.lernziel loop
-    if (select jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung)
+    if (select jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung, 'wdh_ab', k.wdh_ab)
           from schule.karte_stand k where k.lernender_id = z.lernender_id and k.einheit_id = z.einheit_id and k.lernziel = z.lernziel) is distinct from z.nachher then
       n_b := n_b + 1; v_bleibt := v_bleibt || ' ' || z.lernender_id || '/' || z.einheit_id || '/' || z.lernziel; continue;
     end if;

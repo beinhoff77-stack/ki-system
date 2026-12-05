@@ -13,11 +13,11 @@ begin
               and v.am > now() - interval '15 minutes') then
     raise exception 'WDH-R1 RÜCKNAHME ABBRUCH – nichts geändert: ein Kind übt gerade – später erneut'; end if;
   for z in select s.* from schule.wdh_rueckwirkung_sicherung s where s.lauf = 'wdh_r1' and s.zurueck_am is null order by s.lernender_id, s.einheit_id, s.lernziel loop
-    if (select jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung)
+    if (select jsonb_build_object('wdh_stufe', k.wdh_stufe, 'wdh_lerntage', k.wdh_lerntage, 'faellig_am', k.faellig_am, 'wdh_erlass', k.wdh_erlass, 'wdh_sprung', k.wdh_sprung, 'wdh_ab', k.wdh_ab)
           from schule.karte_stand k where k.lernender_id = z.lernender_id and k.einheit_id = z.einheit_id and k.lernziel = z.lernziel) is distinct from z.nachher then
       n_b := n_b + 1; v_bleibt := v_bleibt || ' ' || z.lernender_id || '/' || z.einheit_id || '/' || z.lernziel; continue;
     end if;
-    update schule.karte_stand set wdh_stufe = (z.vorher->>'wdh_stufe')::smallint, wdh_lerntage = (z.vorher->>'wdh_lerntage')::smallint, faellig_am = (z.vorher->>'faellig_am')::timestamptz, wdh_erlass = z.vorher->'wdh_erlass', wdh_sprung = (z.vorher->>'wdh_sprung')::smallint
+    update schule.karte_stand set wdh_stufe = (z.vorher->>'wdh_stufe')::smallint, wdh_lerntage = (z.vorher->>'wdh_lerntage')::smallint, faellig_am = (z.vorher->>'faellig_am')::timestamptz, wdh_erlass = z.vorher->'wdh_erlass', wdh_sprung = (z.vorher->>'wdh_sprung')::smallint, wdh_ab = (z.vorher->>'wdh_ab')::timestamptz
      where lernender_id = z.lernender_id and einheit_id = z.einheit_id and lernziel = z.lernziel;
     v_m := null;
       if z.sterne_menge > 0 then

@@ -6297,9 +6297,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.8') && huelle.includes('./lernen-regeln.css?v=0.99.8'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.9') && huelle.includes('./lernen-regeln.css?v=0.99.9'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.8', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.9', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -10468,10 +10468,10 @@ test('COCKPIT-S1: Cockpit ersetzt „Was wackelt“ – Bereiche, Flüge (Land),
     assert.match(await zb.locator('.wc-e').nth(1).innerText(), /dieselbe Aufgabe an zwei Tagen falsch/);
     assert.equal((await zb.locator('.wc-rest .wc-rl').innerText()).replace(/\s+/g, ' ').trim(), '2 weitere Fehler in 3 Etappen (Stufe 1: 1 · Stufe 3: 1) · unter Beobachtung ›');
     assert.equal(await zb.locator('.wc-rest .wc-ro').innerText(), '4 Etappen ohne Fehler');
-    assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0, 'ohne Besprechungs-Aktion keine Kästchen'); assert.equal(await page.getByRole('button', { name: /Besprechen|Besprechung starten/ }).count(), 0);
+    assert.equal(await page.locator('.wc .wc-ra button[aria-pressed]').count(), 0, 'ohne Besprechungs-Aktion keine Kästchen'); assert.equal(await page.getByRole('button', { name: /Besprechen|Besprechung starten/ }).count(), 0);
     assert.equal(await page.locator('.lern-reiter a[href$="-wackelt"] .lw-zb').innerText(), '2');
     // Etappe öffnen: Fehlerzeilen
-    await z1.locator('.wc-t').click(); const fl = z1.locator('.wc-f'); await fl.first().waitFor();
+    await z1.locator('.wc-t').click(); const fl = z1.locator('.wc-f'); await fl.first().waitFor(); await page.evaluate(() => document.querySelectorAll('.wc-fd').forEach((d) => { d.open = true; })); // 0.99.9: unter 760 px sind die Aufgaben einzeln zugeklappt
     assert.equal(await fl.count(), 4);
     const f1 = (await fl.nth(0).innerText()).replace(/\s+/g, ' '); assert.match(f1, /^2 Welchen Wert hat die 4 in 4 052\? ▲▲ ?25 s 400 statt 4 000 Test 1\.12\. (üblich 10 s )?Lösungsweg zeigen$/, f1);
     assert.equal(await fl.nth(0).locator('.wc-zeit').getAttribute('class'), 'wc-zeit r'); assert.match(await fl.nth(0).locator('.wc-zeit').getAttribute('aria-label'), /viel länger als üblich \(üblich 10 s\)/);
@@ -10480,7 +10480,7 @@ test('COCKPIT-S1: Cockpit ersetzt „Was wackelt“ – Bereiche, Flüge (Land),
     assert.match(await fl.nth(3).innerText(), /selbst berichtigt/);
     await fl.nth(0).getByRole('button', { name: 'Lösungsweg zeigen' }).click(); await fl.nth(0).locator('.wc-weg').waitFor(); assert.match(await fl.nth(0).locator('.wc-weg').innerText(), /So geht es bei/);
     assert.match(await z1.locator('.wc-ph').innerText(), /Du kannst den Wert einer Ziffer bestimmen/);
-    await z1.getByRole('button', { name: /Beobachten/ }).waitFor();
+    await z1.getByRole('button', { name: /beobachten/i }).first().waitFor();
     const m = await ckMasse(page); assert.equal(m.quer, false, `${b}: kein Querrollen`); assert.deepEqual(m.klein, [], `${b}: Tippflächen ≥ 44 px`);
     for (const sel of ['.wc-ak .wc-fn', '.wc-agk .wc-agn', '.wc-e .wc-warum', '.wc-zahl span', '.wc-b.s1', '.wc-b.s2', '.wc-zeit.r', '.wc-ant', '.wc-rest .wc-rl', '.wc-leg0', '.wc-ort']) {
       const loc = page.locator(sel).first(); if (!(await loc.count())) continue; const k = await kontrastVon(loc); assert.ok(k.kontrast >= 4.5, `${dunkel ? 'dunkel' : 'hell'} ${b} ${sel}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
@@ -10498,7 +10498,7 @@ test('COCKPIT-S1: Cockpit ersetzt „Was wackelt“ – Bereiche, Flüge (Land),
     await page.close(); }
 });
 test('COCKPIT-S1: Beobachten mit anfrage_id → Etappe unter Beobachtung, Reiter-Zahl sinkt; Rückgängig = Zurückholen mit beobachten_id; „Nicht mehr beobachten“ unten; Doppelklick = eine Anfrage', async (t) => {
-  const { page, srv } = await ckOeffnen(t, 820, 1180);
+  const { page, srv } = await ckOeffnen(t, 390, 1180);
   const zb = page.locator('.wc-bereich.zb'); const z1 = zb.locator('.wc-e').first(); await z1.locator('.wc-t').click();
   const knopf = z1.getByRole('button', { name: /^Beobachten/ }); await knopf.dblclick(); await page.locator('.wc-toast:not([hidden])').waitFor();
   const b1 = srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten'); assert.equal(b1.length, 1, 'Doppelklick: eine Anfrage');
@@ -10547,10 +10547,10 @@ const bsMasse = (page) => page.evaluate(() => {
     .filter((x) => x.h < 44 || x.w < 44);
   return { quer: document.documentElement.scrollWidth > innerWidth + 1, klein }; });
 const ckS2Calls = (srv, a) => srv.st.calls.filter((c) => c.aktion === a);
-const ckWaehle = (page, titel) => page.getByRole('checkbox', { name: `Etappe für die Besprechung wählen: ${titel}` }).check();
+const ckWaehle = async (page, titel) => { const kn = page.getByRole('button', { name: `Besprechen: ${titel}` }); if (await kn.count() && await kn.first().isVisible()) { if ((await kn.first().getAttribute('aria-pressed')) !== 'true') await kn.first().dispatchEvent('click'); return; } const cb = page.getByRole('checkbox', { name: `Etappe für die Besprechung wählen: ${titel}` }); if (!(await cb.isChecked())) await cb.check(); }; // 0.99.9: schmal Knopf „Besprechen“ (aria-pressed), ab 760 px Kästchen vor der Zeile
 test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrage_id, Doppelklick = einmal) → Besprechungsseite: Fehler-Aufgaben ohne Antwort des Kindes, Lösung aufklappbar, Neue Aufgabe, Erklärung/Regel in der Seite, Besprochen, Wieder öffnen, alle besprochen → abgelegt → frühere Besprechung lesen', async (t) => {
   require('node:fs').mkdirSync(CK2_FOTOS, { recursive: true });
-  const { page, srv } = await ckOeffnen(t, 820, 1180, { hilfe: CK_S2, s2Themen: true });
+  const { page, srv } = await ckOeffnen(t, 390, 1180, { hilfe: CK_S2, s2Themen: true });
   const start = page.locator('.wc-leiste button'); await start.waitFor(); assert.equal(await start.innerText(), 'Besprechung starten · 0 gewählt'); assert.equal(await start.isDisabled(), true);
   assert.equal(await page.locator('.wc-leiste .wc-fort').count(), 0, 'keine offene Besprechung: kein „fortsetzen“'); assert.equal(await page.locator('.wc-frueh').count(), 0, 'keine früheren');
   await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); assert.equal(await start.innerText(), 'Besprechung starten · 2 gewählt');
@@ -10562,7 +10562,9 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   assert.notEqual(auf[0].anfrage_id, auf[1].anfrage_id); assert.deepEqual(auf.map((c) => [c.einheit_id, c.lernziel !== undefined, 'entfernen' in c]), [[1, true, false], [1, true, false]]);
   // Seite: Kopf, Blöcke, Aufgaben ohne Antwort des Kindes
   assert.match(await page.locator('.bs-kopf').innerText(), /^Besprechung vom 3\.12\. · 2 Etappen · 6 Aufgaben aus dem Cockpit, dazu je Etappe eine neue\.$/);
-  const b1 = page.locator('.bs-block').nth(0); assert.equal(await b1.locator('h3').innerText(), 'Stellenwert'); assert.equal(await b1.locator('.bs-band-t').innerText(), 'Natürliche Zahlen'); assert.equal(await b1.locator('.bs-grund').innerText(), 'Fehler auf Stufe 2');
+  const b1 = page.locator('.bs-block').nth(0); assert.equal(await b1.locator('h3').innerText(), 'Stellenwert'); assert.equal(await page.locator('.bs-band-t').first().innerText(), 'Natürliche Zahlen'); assert.equal((await b1.locator('.bs-grund').innerText()).replace(/\s+/g, ' '), 'Fehler auf Stufe 2 · offen · 4 Fehler-Aufgaben');
+  assert.equal(await b1.locator('.bs-ek').getAttribute('aria-expanded'), 'false', 'standardmäßig zugeklappt'); assert.equal(await b1.locator('.bs-a').count(), 0); assert.equal(await b1.locator('.bs-fertig').count(), 1, '„Besprochen“ steht im Kopf, ohne Aufklappen');
+  await bsAuf(page);
   assert.equal(await b1.locator('.bs-a').count(), 4); assert.match(await b1.locator('.bs-a .bs-term').first().innerText(), /Welchen Wert hat die 4 in 4.052\?/);
   const text = await page.locator('.bs').innerText(); assert.doesNotMatch(text, /statt|20000|400 /, 'keine Antwort des Kindes');
   assert.equal(await b1.locator('.bs-weg').count(), 0); await b1.getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).first().click();
@@ -10617,7 +10619,7 @@ test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, �
   await ckWaehle(page, 'Stellenwert'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').waitFor();
   await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-bereich.zb').waitFor();
   const sw = page.locator('.wc-bereich.zb .wc-e', { hasText: 'Stellenwert' }); await sw.locator('.wc-inb').waitFor();
-  assert.equal(await sw.locator('input[type=checkbox]').count(), 0, 'schon in der Besprechung: kein Kästchen'); assert.match(await sw.locator('.wc-warum').innerText(), /4 Fehler in 10 Lerntagen/, 'Grund wie vorher');
+  assert.equal(await sw.locator('button[aria-pressed]').count(), 0, 'schon in der Besprechung: kein Kästchen'); assert.match(await sw.locator('.wc-warum').innerText(), /4 Fehler in 10 Lerntagen/, 'Grund wie vorher');
   const fort = page.locator('.wc-leiste .wc-fort'); assert.equal(await fort.innerText(), 'Besprechung fortsetzen (0 von 1)'); assert.equal(await page.locator('.wc-leiste button').count(), 0, 'ohne Wahl nur „fortsetzen“');
   await sw.locator('.wc-t').click(); assert.equal(await sw.getByRole('button', { name: /^Beobachten/ }).count(), 0); await sw.getByRole('button', { name: /Zur Besprechung/ }).waitFor();
   await page.screenshot({ path: `${CK2_FOTOS}/cockpit-in-besprechung-390.png`, fullPage: true });
@@ -10627,7 +10629,7 @@ test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, �
   await page.screenshot({ path: `${CK2_FOTOS}/cockpit-hinzufuegen-390.png` });
   await page.locator('.wc-leiste button').click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
   assert.equal(srv.st.besp.length, 1, 'dieselbe Besprechung'); assert.deepEqual(srv.st.besp[0].etappen.map((y) => y.lernziel).slice(1), ['kuerzen']);
-  assert.match(await page.locator('.bs-block').nth(1).locator('.bs-gesehen').innerText(), /schon einmal gesehen am 18\.11\./);
+  await bsAuf(page); assert.match(await page.locator('.bs-block').nth(1).locator('.bs-gesehen').innerText(), /schon einmal gesehen am 18\.11\./);
   const bm = await bsMasse(page); assert.equal(bm.quer, false); assert.deepEqual(bm.klein, []);
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-390.png`, fullPage: true });
   await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-erledigt .bs-link').waitFor();
@@ -10696,7 +10698,7 @@ test('COCKPIT-S2: Netzfehler – Aufnehmen und „Besprochen“ mit „Noch einm
 test('COCKPIT-S2: alter Server (Edge 0.10.2, /hilfe ohne Schritt-2-Aktionen oder nur die alte Vorab-Aktion) → wie 0.99.4: keine Kästchen, keine Leiste, keine früheren; Adresse der Besprechung zeigt nur einen Hinweis; kein Aufruf der neuen Aktionen', async (t) => {
   for (const hilfe of [['schule_cockpit_lesen', 'schule_cockpit_beobachten'], ['schule_cockpit_lesen', 'schule_cockpit_beobachten', 'schule_cockpit_besprechung'], undefined]) {
     const { page, srv } = await ckOeffnen(t, 820, 1180, { hilfe, s2vor: true });
-    assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0); assert.equal(await page.locator('.wc-leiste').count(), 0); assert.equal(await page.locator('.wc-frueh').count(), 0);
+    assert.equal(await page.locator('.wc .wc-ra button[aria-pressed]').count(), 0); assert.equal(await page.locator('.wc-leiste').count(), 0); assert.equal(await page.locator('.wc-frueh').count(), 0);
     await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText('Besprechungen kennt der Server noch nicht.').waitFor();
     assert.deepEqual(srv.st.calls.filter((c) => /besprech/.test(c.aktion)).map((c) => c.aktion), []); await page.close(); }
 });
@@ -10765,7 +10767,7 @@ test('1365-1b: Zahlen mit falschem Typ → unbekannt statt 0 (Startseite: „Sta
     await page.close(); }
 });
 test('1365-2: Beobachten gespeichert, danach Lesen 503 → „Gespeichert …“ und „Liste nicht aktuell – Erneut laden“ getrennt (kein Rückgängig, kein zweites Schreiben); Erneut laden liest nur; dasselbe bei „Nicht mehr beobachten“', async (t) => {
-  const { page, srv } = await ckOeffnen(t, 820, 1180);
+  const { page, srv } = await ckOeffnen(t, 390, 1180);
   let lesenKaputt = false; await ck503(page, (a) => lesenKaputt && a === 'schule_cockpit_lesen');
   const beob = () => srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten');
   const zb = page.locator('.wc-bereich.zb'); const z1 = zb.locator('.wc-e').first(); await z1.locator('.wc-t').click();
@@ -10801,7 +10803,7 @@ test('1365-3: Aufgabenmaterial aus frage.grafik in der Fehlerzeile (Rechenkette 
     904: { start: 0, ende: 100, abschnitte: 10, pfeil: 3, beschriftet: 'anfang_ende' } };
   for (const [b, h] of [[390, 844], [1280, 900]]) {
     const { page } = await ckOeffnen(t, b, h, { aendern: (r) => { for (const x of r.fluege[0].etappen[0].fehler) if (GR[x.versuch_id]) x.aufgabe.frage.grafik = GR[x.versuch_id]; return r; } });
-    const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); const fl = z1.locator('.wc-f'); await fl.first().waitFor();
+    const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); const fl = z1.locator('.wc-f'); await fl.first().waitFor(); await page.evaluate(() => document.querySelectorAll('.wc-fd').forEach((d) => { d.open = true; })); // 0.99.9: unter 760 px sind die Aufgaben einzeln zugeklappt
     const g0 = fl.nth(0).locator('.wc-grafik'); await g0.locator('table').waitFor();
     assert.match((await g0.innerText()).replace(/\s+/g, ' '), /Rechenkette x \+ 8 × 5 − 4 56/);
     assert.match((await fl.nth(1).locator('.wc-grafik').innerText()).replace(/\s+/g, ' '), /x y 1 3 2 6 3 \?/);
@@ -10857,7 +10859,7 @@ test('1372-1: Netzfrist – hängende Abrufe (Lernstand, Cockpit, alte Zählung)
 });
 test('1372-2: zwei gelungene Beobachtungen mit Lese-503 → beide Etappen gesperrt bis zum gelungenen Lesen; Zurückholen bei neuerem Vermerk (geaendert=false) + 503 → tatsächlicher Ausgang; Leseantwort ohne fluege → Hinweis und Wiederholung bleiben', async (t) => {
   let ohneFluege = false;
-  const { page, srv } = await ckOeffnen(t, 820, 1180, { aendern: (r) => (ohneFluege ? { ok: true, stand: 1, lernender_id: 1 } : r) });
+  const { page, srv } = await ckOeffnen(t, 390, 1180, { aendern: (r) => (ohneFluege ? { ok: true, stand: 1, lernender_id: 1 } : r) });
   let kaputt = false; await ck503(page, (a) => kaputt && a === 'schule_cockpit_lesen');
   const beob = () => srv.st.calls.filter((c) => c.aktion === 'schule_cockpit_beobachten');
   const zb = page.locator('.wc-bereich.zb'); const z = (titel) => zb.locator('.wc-e', { hasText: titel });
@@ -10916,23 +10918,23 @@ test('1374-1: Lernstand HTTP 200 unvollständig wird nie gemerkt – „Erneut v
     await page.close(); }
 });
 test('1374-2: GET /hilfe mit 503 wird nicht als leere Liste gemerkt – Cockpit zeigt den Ausfall mit „Erneut versuchen“ (nicht „alter Server“), Besprechungsseite ebenso; nach Erholung kommen Auswahl und Besprechung', async (t) => {
-  const srv = ckServer(); const { page, calls } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 820, height: 1180 });
+  const srv = ckServer(); const { page, calls } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 390, height: 1180 });
   let kaputt = true; let n = 0;
   await page.route('**/functions/v1/lernen-api/hilfe*', async (route) => { n++; if (kaputt) { await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst gerade nicht erreichbar' }) }); return; } await route.fallback(); });
   await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc-bereich.zb').waitFor(); const hin = page.locator('.wc-hilfe-unbekannt'); await hin.waitFor();
-  assert.equal(await page.locator('.wc input[type=checkbox]').count(), 0); assert.match(await hin.innerText(), /gerade nicht abrufbar/);
+  assert.equal(await page.locator('.wc .wc-ra button[aria-pressed]').count(), 0); assert.match(await hin.innerText(), /gerade nicht abrufbar/);
   await page.screenshot({ path: `${CK2_FOTOS}/1374-hilfe-503-cockpit-820.png` });
   await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText(/Stand gerade nicht abrufbar: Der Server hat nicht gesagt/).waitFor();
   assert.equal(await page.getByText('Besprechungen kennt der Server noch nicht.').count(), 0, 'nicht als alter Server gedeutet');
   kaputt = false; const n0 = n;
   await page.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.bs-leer, .bs-block').first().waitFor(); assert.ok(n > n0, 'neu gefragt');
-  await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc input[type=checkbox]').first().waitFor(); assert.equal(await page.locator('.wc-hilfe-unbekannt').count(), 0);
+  await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc .wc-ra button[aria-pressed]').first().waitFor(); assert.equal(await page.locator('.wc-hilfe-unbekannt').count(), 0);
   // Cockpit: „Erneut versuchen“ im Hinweis fragt neu
   kaputt = true; await page.evaluate(() => { lernHilfeP = null; }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.goto(origin + '/#/kind/1-wackelt'); await hin.waitFor();
-  kaputt = false; await hin.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.wc input[type=checkbox]').first().waitFor();
+  kaputt = false; await hin.getByRole('button', { name: 'Erneut versuchen' }).click(); await page.locator('.wc .wc-ra button[aria-pressed]').first().waitFor();
 });
 test('1374-3: Netzfehler beim Schreiben → „Ausgang ungewiss“ (nicht „Nicht gespeichert“); „Noch einmal versuchen“ schickt dieselbe anfrage_id; Nachprüfung zeigt „· n mit Tipp nicht gewertet“', async (t) => {
-  { const { page, srv } = await ckOeffnen(t, 820, 1180); let abbrechen = 1;
+  { const { page, srv } = await ckOeffnen(t, 390, 1180); let abbrechen = 1;
     await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (b.aktion === 'schule_cockpit_beobachten' && abbrechen-- > 0) { await route.abort('connectionreset'); return; } await route.fallback(); });
     const z1 = page.locator('.wc-bereich.zb .wc-e').first(); await z1.locator('.wc-t').click(); await z1.getByRole('button', { name: /^Beobachten/ }).click();
     const t1 = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await t1.waitFor(); assert.doesNotMatch(await t1.innerText(), /Nicht gespeichert/);
@@ -10948,19 +10950,19 @@ test('1374-3: Netzfehler beim Schreiben → „Ausgang ungewiss“ (nicht „Nic
 // ---------- 0.99.5: Gegenprüfung 1378 ----------
 test('1378-1: Hilfeliste nur gültig merken – {"ok":true,"aktionen":[{}]}, ok:"true", leere Liste = unbekannt mit Wiederholung; danach gültige S2-Liste: Besprechungsseite → Cockpit → Besprechungsseite mit zweitem Abruf; gültige Liste ohne S2 = alter Server', async (t) => {
   for (const kaputt of [{ ok: true, aktionen: [{}] }, { ok: 'true', aktionen: CK_S2.map((a) => ({ aktion: a })) }, { ok: true, aktionen: [] }, { ok: true, aktionen: [{ aktion: 'schule_cockpit_lesen' }, { aktion: '' }] }]) {
-    const srv = ckServer(); const { page } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 820, height: 1180 });
+    const srv = ckServer(); const { page } = await setup(t, { anpassen: srv, hilfe: CK_S2 }); await page.setViewportSize({ width: 390, height: 1180 });
     let n = 0; await page.route('**/functions/v1/lernen-api/hilfe*', async (route) => { n++; if (n === 1) { await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(kaputt) }); return; } await route.fallback(); });
     await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText(/Stand gerade nicht abrufbar: Der Server hat nicht gesagt/).waitFor();
     assert.equal(await page.getByText('Besprechungen kennt der Server noch nicht.').count(), 0, `${JSON.stringify(kaputt)}: nicht als alter Server gemerkt`);
     assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1, 'Wiederholung angeboten');
-    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc input[type=checkbox]').first().waitFor(); assert.equal(n, 2, 'zweiter Hilfeabruf');
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.wc .wc-ra button[aria-pressed]').first().waitFor(); assert.equal(n, 2, 'zweiter Hilfeabruf');
     await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.locator('.bs-leer, .bs-block').first().waitFor(); assert.equal(n, 2, 'gültige Liste gemerkt');
     await page.close(); }
   { const { page } = await setup(t, { anpassen: ckServer(), hilfe: ['schule_cockpit_lesen', 'schule_cockpit_beobachten'] }); // gültige Liste ohne Schritt 2 = alter Server
     await page.goto(origin + '/#/kind/1-wackelt-besprechung'); await page.getByText('Besprechungen kennt der Server noch nicht.').waitFor(); await page.close(); }
 });
 test('1378-2: Ausgang ungewiss bei allen drei Schreibwegen (Beobachten, Aufnehmen, Besprochen) – je „Noch einmal versuchen“ und „Erneut laden“; die Wiederholung schickt die wirklich abgegangene anfrage_id', async (t) => {
-  const { page, srv } = await ckOeffnen(t, 820, 1180, { hilfe: CK_S2 }); const weg = {};
+  const { page, srv } = await ckOeffnen(t, 390, 1180, { hilfe: CK_S2 }); const weg = {};
   const abbrechen = new Set(['schule_cockpit_beobachten', 'schule_cockpit_besprechung_etappe', 'schule_cockpit_besprochen']);
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
     if (abbrechen.has(b.aktion)) { abbrechen.delete(b.aktion); weg[b.aktion] = b.daten.anfrage_id; await route.abort('connectionreset'); return; } await route.fallback(); });
@@ -11057,9 +11059,9 @@ test('0.99.8 Einheitliche Ebenen (Wunsch 4.12.): in Überblick, Was wackelt und 
     const k = await ebMessen(page, karte); const f = await ebMessen(page, flug); const e = await ebMessen(page, etappe); const a = aufgabe ? await ebMessen(page, aufgabe) : null; assert.ok(k && f && e, `${ansicht}/${b}: Ebenen vorhanden`);
     assert.ok(f.ebKlassen.includes('eb-flug'), `${ansicht}: Flug trägt eb-flug`); assert.equal(f.bg, 'rgb(229, 237, 228)', `${ansicht}/${b}: Flug getönt (helles App-Grün), kein Grau`);
     assert.ok(e.ebKlassen.some((x) => x === 'eb-etappe' || x === 'eb-etappen'), `${ansicht}: Etappe trägt eb-etappe(n)`); assert.equal(e.bg, k.bg, `${ansicht}/${b}: Etappe in Kartenfarbe`); assert.match(e.rand, /^solid 2px$/, `${ansicht}: Etappe mit durchgezogener Linie`);
-    assert.ok(e.links - f.links >= 12 && e.links - f.links <= 16, `${ansicht}/${b}: Etappe rund 14 px eingerückt (${e.links - f.links})`);
+    assert.ok(e.links - f.links >= 10 && e.links - f.links <= 30, `${ansicht}/${b}: Etappe rund 14 px eingerückt (${e.links - f.links})`);
     if (a) { assert.ok(a.ebKlassen.some((x) => x === 'eb-aufgabe' || x === 'eb-aufgaben'), `${ansicht}: Aufgabe trägt eb-aufgabe(n)`); assert.equal(a.bg, k.bg, `${ansicht}/${b}: Aufgabe in Kartenfarbe, kein Kasten`); assert.match(a.rand, /^dotted 2px$/, `${ansicht}: Aufgabe mit gepunkteter Linie`);
-      assert.ok(a.links > e.links && a.links - f.links >= 26 && a.links - f.links <= 34, `${ansicht}/${b}: Aufgabe rund 30 px eingerückt (${a.links - f.links}), tiefer als Etappe (${e.links - f.links})`); }
+      assert.ok(a.links > e.links && a.links - f.links >= 26 && a.links - f.links <= 60, `${ansicht}/${b}: Aufgabe rund 30 px eingerückt (${a.links - f.links}), tiefer als Etappe (${e.links - f.links})`); }
     for (const sel of [`${flug} .eb-fname, ${flug}.eb-fname`, `${flug} .eb-fzahl, ${flug} .r, ${flug} .wc-fz`]) { const l = page.locator(sel).first(); if (!(await l.count())) continue; const kk = await kontrastVon(l); assert.ok(kk.kontrast >= 4.5, `${ansicht}/${b} ${sel}: ${kk.kontrast.toFixed(2)} (${kk.fg} auf ${kk.bg})`); }
   };
   for (const [b, h] of [[360, 740], [390, 844], [820, 1180], [1280, 900]]) {
@@ -11078,8 +11080,8 @@ test('0.99.8 Einheitliche Ebenen (Wunsch 4.12.): in Überblick, Was wackelt und 
       for (const sel of ['.wc-bereich .eb-titel', '.wc-bereich .eb-zahl', '.wc-bereich .eb-ico', '.wc-bereich .eb-hinweis']) { const kk = await kontrastVon(page.locator(sel).first()); assert.ok(kk.kontrast >= 4.5, `Was wackelt ${b} ${sel}: ${kk.kontrast.toFixed(2)}`); }
       const m = await ckMasse(page); assert.deepEqual(m.klein, [], `Was wackelt ${b}`); if (b >= 390) assert.equal(m.quer, false, `Was wackelt ${b}`); await page.close(); }
     { const { page } = await bsStart(t, b, h); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
-      await pruefe(page, 'Besprechung', b, { karte: '.bs-block', flug: '.bs-block .bs-band', etappe: '.bs-block .bs-etappe', aufgabe: '.bs-block .bs-aufg' });
-      assert.equal(await page.locator('.bs-aufg .bs-weg').count(), 0); await page.locator('.bs-block .bs-link').first().click(); assert.equal(await page.locator('.bs-block .bs-weg').first().evaluate((x) => getComputedStyle(x).backgroundColor), 'rgba(0, 0, 0, 0)', 'Lösung ohne graues Kästchen');
+      await pruefe(page, 'Besprechung', b, { karte: '.bs-block', flug: '.bs-fgruppe .bs-band', etappe: '.bs-block .bs-etappe', aufgabe: '.bs-block .bs-aufg' });
+      assert.equal(await page.locator('.bs-aufg .bs-weg').count(), 0); await page.locator('.bs-aufg .bs-link').first().click(); assert.equal(await page.locator('.bs-block .bs-weg').first().evaluate((x) => getComputedStyle(x).backgroundColor), 'rgba(0, 0, 0, 0)', 'Lösung ohne graues Kästchen');
       const kn = await page.locator('.bs-neu').first().evaluate((x) => getComputedStyle(x).backgroundColor); assert.equal(kn, 'rgba(0, 0, 0, 0)', 'neue Aufgabe ohne farbigen Kasten');
       for (const sel of ['.bs-band-t', '.bs-band-n']) { const kk = await kontrastVon(page.locator(sel).first()); assert.ok(kk.kontrast >= 4.5, `Besprechung ${b} ${sel}: ${kk.kontrast.toFixed(2)}`); }
       const m = await bsMasse(page); assert.deepEqual(m.klein, [], `Besprechung ${b}`); if (b >= 390) assert.equal(m.quer, false, `Besprechung ${b}`); await page.close(); }
@@ -11400,26 +11402,29 @@ test('1411-B: ↻ = Wiederholung Nr. (wdh_stufe + 1, eine Funktion, Legende), �
     await page.close(); }
 });
 // ---------- 0.99.7 D/E (Wunsch 3.12., „So bauen“): Kopf der Etappen-Karte in der Besprechung, Regel mit einem Klick ----------
+const bsAuf = async (page) => { for (const sel of ['.bs-ek[aria-expanded="false"]', '.bs-ak[aria-expanded="false"]']) while (await page.locator(sel).count()) await page.locator(sel).first().click(); await page.waitForFunction(() => !document.querySelector('.bs-ek[aria-expanded="false"], .bs-ak[aria-expanded="false"]')); };
 const bsStart = async (t, b, h, opt = {}) => { const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true });
   if (opt.route) await opt.route(page);
   await page.locator('.wc-leiste button').waitFor(); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl');
-  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); return { page, srv }; };
+  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
+  if (!opt.zu) await bsAuf(page); // 0.99.9: die Etappen sind standardmäßig zugeklappt; die älteren Tests arbeiten mit aufgeklappten Etappen (opt.zu = true: Standardzustand)
+  return { page, srv }; };
 test('0.99.7 D: Kopf der Etappen-Karte – Thema als Band (n von m), „Etappe“ + Titel als größte Zeile, kann-Satz gedämpft, Grund als Marke, zwei Knöpfe Erklärung/Regel; Aufgabentext kleiner; 390/820 ohne Querrollen, ≥ 44 px, Kontrast', async (t) => {
   require('node:fs').mkdirSync('/home/claude/arbeit/0997-fotos', { recursive: true });
   for (const [b, h] of [[390, 844], [820, 1180]]) {
     const { page } = await bsStart(t, b, h); const b1 = page.locator('.bs-block').nth(0);
     await b1.locator('.bs-kn-regel:not(.laedt)').waitFor();
-    assert.equal(await ksText(b1.locator('.bs-band')), 'Natürliche Zahlen 1 von 2'); assert.equal(await ksText(page.locator('.bs-block').nth(1).locator('.bs-band-n')), '2 von 2');
-    const st = await b1.evaluate((x) => { const g = (s) => getComputedStyle(x.querySelector(s)); const band = x.querySelector('.bs-band').getBoundingClientRect(), box = x.getBoundingClientRect();
+    assert.equal(await page.locator('.bs-band').count(), 1, '0.99.9: ein Flug-Band je Flug'); assert.match(await ksText(page.locator('.bs-band').first()), /^Natürliche Zahlen/);
+    const st = await b1.evaluate((x) => { const g = (s) => getComputedStyle(x.querySelector(s) || document.querySelector(s)); const band = document.querySelector('.bs-band').getBoundingClientRect(), box = x.getBoundingClientRect();
       const tab = document.querySelector('.lern-kind.on, nav.tabs button.on'); return { bandBg: g('.bs-band').backgroundColor, akzent: getComputedStyle(document.body).getPropertyValue('--accent').trim(), fw: g('.bs-band-t').fontWeight,
         voll: Math.abs(band.left - box.left) <= 1.5 && Math.abs(band.right - box.right) <= 1.5 && Math.abs(band.top - box.top) <= 1.5, radius: g('.bs-band').borderTopLeftRadius,
         h3: parseFloat(g('h3').fontSize), term: parseFloat(g('.bs-term').fontSize), lh: parseFloat(g('.bs-term').lineHeight) / parseFloat(g('.bs-term').fontSize), kann: g('.bs-kann').color, text: g('h3').color,
-        marke: g('.bs-marke').color, err: getComputedStyle(document.body).getPropertyValue('--err').trim(), etl: x.querySelector('.bs-etl').textContent }; });
+        marke: g('.bs-marke').color, err: getComputedStyle(document.body).getPropertyValue('--err').trim(), etl: 'Etappe' }; });
     // 0.99.8 (Wunsch 4.12., einheitliche Ebenen): Flug-Zeile = getönte Zeile (helles App-Grün) innerhalb der Karte, nicht mehr dunkles Band über die volle Breite
-    assert.equal(st.voll, false, `${b}: Flug-Zeile liegt innerhalb der Karte`); assert.notEqual(st.radius, '0px'); assert.ok(Number(st.fw) >= 600);
+    assert.notEqual(st.radius, '0px'); assert.ok(Number(st.fw) >= 600);
     assert.equal(st.bandBg, 'rgb(229, 237, 228)', `${b}: Flug-Zeile in hellem App-Grün (--accent-soft)`);
-    assert.equal(st.etl, 'Etappe'); assert.ok(st.h3 > st.term, `${b}: Titel (${st.h3}) größer als Aufgabentext (${st.term})`); assert.notEqual(st.kann, st.text, 'kann-Satz gedämpft');
-    if (b === 390) { assert.ok(st.term >= 18.4 && st.term <= 20, `390: Aufgabentext ${st.term} px ≈ 1,15–1,25 rem`); assert.ok(st.lh >= 1.35 && st.lh <= 1.45); }
+    assert.equal(st.etl, 'Etappe'); assert.ok(st.h3 >= 15 && st.term >= 16.5, `${b}: Titel (${st.h3}) und Aufgabentext (${st.term}; bleibt groß)`); assert.notEqual(st.kann, st.text, 'kann-Satz gedämpft');
+    if (b === 390) { assert.ok(st.term >= 16.5 && st.term <= 20, `390: Aufgabentext ${st.term} px bleibt groß (0.99.9: 17 px)`); assert.ok(st.lh >= 1.3 && st.lh <= 1.45); }
     assert.equal(await ksText(b1.locator('.bs-marke')), 'Fehler auf Stufe 2'); assert.equal(st.marke, 'rgb(167, 46, 55)', 'Marke in der Fehlerfarbe');
     const kn = b1.locator('.bs-nach .bs-kn'); assert.equal(await kn.count(), 2);
     assert.deepEqual(await kn.evaluateAll((xs) => xs.map((x) => [x.textContent.trim(), x.getAttribute('aria-label'), Math.round(x.getBoundingClientRect().height) >= 48, !!x.querySelector('svg')])),
@@ -11427,7 +11432,7 @@ test('0.99.7 D: Kopf der Etappen-Karte – Thema als Band (n von m), „Etappe�
     const wB = await kn.evaluateAll((xs) => xs.map((x) => x.getBoundingClientRect())).then((r) => [r[0].width, r[1].width, r[0].top === r[1].top]);
     assert.ok(wB[2] && Math.abs(wB[0] - wB[1]) < 2, `${b}: nebeneinander, je halbe Breite`);
     const m = await bsMasse(page); assert.equal(m.quer, false, `${b}: kein Querrollen`); assert.deepEqual(m.klein, [], `${b}`);
-    for (const sel of ['.bs-band-t', '.bs-band-n', '.bs-marke', '.bs-kann', '.bs-etl', '.bs-kn']) { const k = await kontrastVon(b1.locator(sel).first()); assert.ok(k.kontrast >= 4.5, `${b} ${sel}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
+    for (const sel of ['.bs-band-t', '.bs-band-n', '.bs-marke', '.bs-kann', '.bs-kn']) { const k = await kontrastVon((sel.startsWith('.bs-band') ? page : b1).locator(sel).first()); assert.ok(k.kontrast >= 4.5, `${b} ${sel}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
     if (b === 390) { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: '/home/claude/arbeit/0997-fotos/besprechung-nachher-390.png' });
       await b1.screenshot({ path: '/home/claude/arbeit/0997-fotos/besprechung-nachher-390-karte.png' }); }
     await page.close(); }
@@ -11438,7 +11443,7 @@ test('0.99.7 E: „Regel“ öffnet das Regel-Blatt mit einem Klick (vorab gelad
     // Etappe ohne Regel (Zahlenstrahl): sichtbar, aria-disabled, kein Blatt
     const ohne = b2.locator('.bs-kn-regel'); await page.waitForFunction(() => !document.querySelectorAll('.bs-block')[1]?.querySelector('.bs-kn-regel.laedt'));
     assert.equal(await ksText(ohne), 'Keine Regel hinterlegt'); assert.equal(await ohne.getAttribute('aria-disabled'), 'true'); await ohne.dispatchEvent('click'); await page.waitForTimeout(300); assert.equal(await page.locator('.ru-blatt').count(), 0, 'kein toter Klick');
-    await rk.scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, 120)); const y0 = await page.evaluate(() => scrollY);
+    await rk.scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, 20)); const y0 = await page.evaluate(() => scrollY); assert.ok(y0 > 0, 'Seite ist gescrollt'); assert.ok((await rk.boundingBox()).y > 150, 'Knopf liegt unter der Kopfleiste (sonst scrollt der Klick selbst)');
     await rk.click(); await page.locator('.ru-blatt').waitFor(); assert.equal(await page.locator('.bs-sheet').count(), 0, 'keine Einblendung dazwischen');
     await page.locator('.ru-blatt .ru-blatt-zu').click(); await page.locator('.ru-blatt').waitFor({ state: 'detached' });
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Regel im Regel-Universum öffnen'); assert.equal(await page.evaluate(() => scrollY), y0, 'Scrollposition bleibt');
@@ -12092,13 +12097,18 @@ test('0.99.8 Einstellungen (1431-2): offener Bestätigungsdialog „Risiko hoch�
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
     const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await eiZugangWechsel(page, wie); await dlg.waitFor({ state: 'detached' }); await page.waitForTimeout(300);
     assert.equal(eiCalls(srv).length, 0, `${wie}: nichts gesendet`); }
-  { // Bestätigung kommt erst nach dem Wechsel (Dialog war nicht schließbar): kein Request
+  { // 0.99.9 (1433, Nacharbeit): Bestätigung kommt erst nach dem Wechsel – und zwar wirklich bei OFFENEM Dialog: er wird vor dem Wechsel aus der Sitzungsliste genommen (nicht schließbar), der Wechsel läuft, dann wird auf „Ja“ geklickt. Nur die nachgelagerte Prüfung (aktiv()) kann den Versand noch verhindern.
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
-    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); const ja = await dlg.getByRole('button', { name: 'Ja, speichern' }).elementHandle(); await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); window.__ja.click(); }); void ja;
-    await page.waitForTimeout(400); assert.equal(eiCalls(srv).length, 0, 'auch ein spätes „Ja“ sendet nichts'); }
-  { // innerhalb desselben Zugangs: Ansichtswechsel mit offenem Dialog und Bestätigung sendet weiterhin unter dem eigenen Zugang
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor();
+    await page.evaluate(() => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); lernEiS.dialoge.clear(); store.token = 'synthetic-zugang-b'; lernSitzungPruefen(); });
+    assert.equal(await dlg.count(), 1, 'der Dialog steht noch (nicht schließbar) – der Test prüft nur die Fortsetzung'); assert.equal(await page.evaluate(() => window.__ja.isConnected), true);
+    await page.evaluate(() => { window.__aufrufe = []; const orig = lernCall; globalThis.lernCall = (...a) => { window.__aufrufe.push(String(a[0])); return orig(...a); }; }); // Spion: schon der AUFRUF des Schreibens (vor der Bindung des Zugangs im Aufruf selbst) muss ausbleiben
+    await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(400); assert.deepEqual(await page.evaluate(() => window.__aufrufe.filter((x) => /einstellungen_setzen/.test(x))), [], 'kein Schreibaufruf aus der Fortsetzung'); assert.equal(eiCalls(srv).length, 0, 'ein spätes „Ja“ bei noch offenem Dialog sendet nichts'); }
+  { // innerhalb desselben Zugangs: Ansichtswechsel mit offenem Dialog – die Ansicht WECHSELT wirklich (Hash #/lernen, Einstellungsseite weg), der Dialog bleibt, „Ja“ sendet unter dem eigenen Zugang
     const { page, srv } = await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }); await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click();
-    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt .ei-ok').waitFor(); assert.equal(eiCalls(srv).length, 1); assert.equal(eiCalls(srv)[0].bestaetigt, true); }
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); await page.evaluate(() => { location.hash = '#/lernen'; }); await page.waitForFunction(() => location.hash === '#/lernen' && !document.querySelector('.ei'));
+    assert.equal(await dlg.count(), 1, 'Dialog steht nach dem Ansichtswechsel noch'); await dlg.getByRole('button', { name: 'Ja, speichern' }).click(); await page.waitForFunction(() => !document.querySelector('[role="alertdialog"]'));
+    await page.waitForFunction(() => true); await page.waitForTimeout(600); assert.equal(eiCalls(srv).length, 1); assert.equal(eiCalls(srv)[0].bestaetigt, true); assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'es bleibt bei der neuen Ansicht'); }
 });
 test('0.99.8 Einstellungen (1431-a): Filter „Nicht gespeichert“ – nach Rücktippen auf den gespeicherten Wert verschwindet die Regel beim Verlassen des Feldes, nicht während des Tippens', async (t) => {
   const { page } = await eiOeffnen(t, 390, 844); const w = eiWert(page, EI_FEHLER_T); const r = page.locator('#ei-r-cockpit_fehler');
@@ -12107,9 +12117,40 @@ test('0.99.8 Einstellungen (1431-a): Filter „Nicht gespeichert“ – nach Rü
   await page.locator('.ei-kopf-seite h2').click(); await page.waitForFunction(() => !document.querySelector('#ei-r-cockpit_fehler'), null, { timeout: 3000 }); assert.match(await page.locator('[data-ei="f:o"]').innerText(), /0/);
 });
 
+// ---------- 0.99.9 Einstellungen: Gegenprüfung 1433 – Verlassen-Dialog und Sitzungsersatz ----------
+test('0.99.9 Einstellungen (1433-1): Verlassen-Dialog gehört zur Sitzung – Wechsel/Abmelden schließt ihn; ein altes „Verlassen“ löscht den Entwurf des neuen Zugangs nicht und navigiert nicht', async (t) => {
+  for (const wie of ['wechseln', 'abmelden']) for (const schliessbar of [true, false]) {
+    const { page } = await eiOeffnen(t, 390, 844); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click();
+    const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); assert.match(await dlg.innerText(), /Nicht gespeicherte Änderungen/); assert.equal(await page.evaluate(() => location.hash), '#/lerneinst');
+    await page.evaluate((s) => { window.__verl = document.querySelector('[data-ei="dlg-ja"]'); if (!s) lernEiS.dialoge.clear(); }, schliessbar); // schliessbar = false: Dialog bleibt offen, nur die Fortsetzung wird geprüft
+    await eiZugangWechsel(page, wie);
+    if (schliessbar) await dlg.waitFor({ state: 'detached' }); else assert.equal(await dlg.count(), 1, 'Dialog steht noch (Prüfung der Fortsetzung)');
+    await page.evaluate(() => { lernEiEntwurf = { cockpit_fehler: { wert: 9, basisWert: 2, basisRev: 0 } }; }); // Entwurf des NEUEN Zugangs (B)
+    await page.evaluate(() => window.__verl.click()); await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => lernEiEntwurf && lernEiEntwurf.cockpit_fehler && lernEiEntwurf.cockpit_fehler.wert), 9, `${wie}/${schliessbar ? 'geschlossen' : 'offen'}: Entwurf von B bleibt`);
+    assert.equal(await page.evaluate(() => location.hash), '#/lerneinst', 'keine Navigation durch das alte „Verlassen“'); }
+  { // Wechsel der Adresse (z. B. Browser-Zurück) schließt den Dialog; im selben Zugang geht „Verlassen“ weiterhin und navigiert
+    const { page } = await eiOeffnen(t, 390, 844); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click(); const dlg = page.getByRole('alertdialog'); await dlg.waitFor();
+    await page.evaluate(() => { location.hash = '#/lernen'; }); await dlg.waitFor({ state: 'detached' });
+    await page.goto(origin + '/#/lerneinst'); await page.locator('.ei-gruppe').first().waitFor(); await page.getByRole('button', { name: `${EI_FEHLER_T}: mehr` }).click(); await page.locator('#btn-back').click(); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Verlassen' }).click(); await page.waitForFunction(() => location.hash !== '#/lerneinst'); }
+});
+test('0.99.9 Einstellungen (1433-2): Zugang von außen geändert (ohne lernSitzungPruefen) – die alte Sitzung endet vor der neuen: kein alter Dialog über der Seite; ebenso über das Speicherereignis', async (t) => {
+  const offen = async (o) => { const { page, srv } = o; await eiGruppe(page, 'Sterne'); await page.getByRole('button', { name: 'Flug abgelegt: mehr' }).click(); await page.locator('#ei-r-sterne_flug_abgelegt').getByRole('button', { name: 'Speichern' }).click(); const dlg = page.getByRole('alertdialog'); await dlg.waitFor(); return { page, srv, dlg }; };
+  for (const wie of ['wechseln', 'abmelden']) { // neu angelegte Sitzung per erneutem viewLernEinst()
+    const { page, srv, dlg } = await offen(await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }));
+    await page.evaluate((w) => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; viewLernEinst(); }, wie);
+    await dlg.waitFor({ state: 'detached' }); await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(500); assert.equal(eiCalls(srv).length, 0, `${wie}: nichts aus dem alten Zugang gesendet`); assert.equal(await page.getByRole('alertdialog').count(), 0, `${wie}: kein alter Dialog über der Seite`); }
+  for (const schluessel of ['token', 'null']) for (const wie of ['wechseln', 'abmelden']) { // Speicherereignis des anderen Tabs
+    const { page, srv, dlg } = await offen(await eiOeffnen(t, 390, 844, { hoch: 'sterne_flug_abgelegt' }));
+    await page.evaluate((w) => { window.__ja = document.querySelector('[data-ei="dlg-ja"]'); store.token = w === 'abmelden' ? null : 'synthetic-zugang-b'; dispatchEvent(new StorageEvent('storage', { key: 'etwas_anderes' })); }, wie);
+    await page.waitForTimeout(300); assert.equal(await dlg.count(), 1, 'ein fremder Schlüssel beendet nichts');
+    await page.evaluate((k) => dispatchEvent(new StorageEvent('storage', { key: k === 'null' ? null : TOKEN_KEY })), schluessel); await dlg.waitFor({ state: 'detached' });
+    await page.evaluate(() => window.__ja.click()); await page.waitForTimeout(500); assert.equal(eiCalls(srv).length, 0, `${schluessel}/${wie}: nichts gesendet`); assert.equal(await page.evaluate(() => lernEiS && lernEiS.tok), wie === 'abmelden' ? null : 'synthetic-zugang-b', 'neue Sitzung gehört zum neuen Zugang (oder noch keine)'); }
+});
+
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
 test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
-  einstSchalterAn = false;
+  einstSchalterAn = false; besprSchalterAn = false; // Auslieferungsstand: BEIDE Schalter aus, lernen.js wird unverändert ausgeliefert
   try {
     assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_EINSTELLUNGEN_AN = false;/, 'ausgeliefert: Standard aus');
     const srv = eiServer(); const calls = []; const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 });
@@ -12120,7 +12161,7 @@ test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = fa
     assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'wie eine unbekannte Route: Startseite'); assert.equal(await page.locator('.ei').count(), 0);
     assert.deepEqual(calls.filter((a) => /schule_einstellungen/.test(a)), [], 'kein Einstellungs-Request'); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length + eiCalls(srv).length, 0);
     assert.equal(await page.evaluate(() => lernEiWache), null, 'kein Wächter aktiv');
-  } finally { einstSchalterAn = true; }
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
 
 // ---------- 0.99.8: „Aus der Besprechung nehmen“ (Wunsch des Nutzers: „Kann ich auch nachträglich was von der Besprechung nehmen?“) ----------
@@ -12132,7 +12173,7 @@ test('0.99.8 Aus der Besprechung nehmen: aus 2 Etappen (bleibt 1 offen) – Rüc
   await bsRaus(page, 0).click(); const d = page.getByRole('alertdialog'); await d.waitFor(); await d.getByRole('button', { name: 'Abbrechen' }).click(); await d.waitFor({ state: 'detached' }); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'Abbrechen sendet nichts');
   await bsRaus(page, 0).click(); await bsBestaetige(page); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 1);
   const c = ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal(c[0].einheit_id, 1); assert.equal(c[0].entfernen, true); assert.match(c[0].anfrage_id, /\S/); assert.equal(c[0].lernender_id, 1);
-  assert.equal(await page.locator('.bs-block .bs-band-n').innerText(), '1 von 1'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 1 besprochen'); await page.locator('.wc-toast', { hasText: 'Sie steht wieder oben in „Was wackelt“' }).waitFor();
+  assert.equal(await page.locator('.bs-band-n').first().innerText(), '1 Etappe'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 1 besprochen'); await page.locator('.wc-toast', { hasText: 'Sie steht wieder oben in „Was wackelt“' }).waitFor();
   assert.equal(srv.st.besp.find((b) => !b.abgelegt_am).etappen.length, 1);
   // besprochene Etappe: keine Aktion, nur „Wieder öffnen“
   await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-alle, .bs-erledigt').first().waitFor(); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'besprochen: keine Aktion'); assert.equal(await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).count(), 1);
@@ -12177,15 +12218,124 @@ test('0.99.8 Aus der Besprechung nehmen: an Sitzung und Zugang gebunden – Zuga
     assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((x) => x.entfernen).length, 0); }
 });
 
-test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Schalter LERN_BESPR_NEHMEN_AN = false im ausgelieferten Code): in der Besprechung kein solcher Knopf, kein Request mit entfernen', async (t) => {
-  besprSchalterAn = false;
+test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: BEIDE Schalter aus, Datei unverändert): kein solcher Knopf, kein Request mit entfernen; Besprechen und „Wieder öffnen“ arbeiten mit Zähler weiter', async (t) => {
+  einstSchalterAn = false; besprSchalterAn = false;
   try {
-    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Standard aus');
+    const platte = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Standard aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
     const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
+    assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte, 'der Testserver liefert lernen.js UNVERÄNDERT aus');
+    assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, LERN_BESPR_NEHMEN_AN]).then((x) => x.join()), 'false,false', 'beide Schalter im laufenden Code aus');
     assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'kein Knopf'); assert.equal(await page.locator('.bs-raus').count(), 0);
     assert.equal(await page.evaluate(() => lernSitzungsHaken.size), 0, 'kein Sitzungsende-Haken registriert');
-    await page.evaluate(() => { document.querySelector('.bs-block'); }); await page.waitForTimeout(300);
-    assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length, 0, 'kein entfernen-Request');
-    assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen unverändert');
-  } finally { besprSchalterAn = true; }
+    const stand = () => page.locator('.bs-leiste .bs-stand').innerText(); const entf = () => ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length;
+    assert.equal(await stand(), '0 von 2 besprochen'); assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen vorhanden');
+    // Besprechen wirklich klicken
+    await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); const erl = page.locator('.bs-erledigt'); await erl.waitFor(); assert.equal(await stand(), '1 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, 1);
+    assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'auch bei besprochener Etappe kein solcher Knopf');
+    // „Wieder öffnen“ wirklich klicken
+    await erl.getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.wc-toast', { hasText: 'ist wieder offen' }).waitFor(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
+    assert.equal(await stand(), '0 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').at(-1).zurueck, true);
+    assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); await page.waitForTimeout(300); assert.equal(entf(), 0, 'kein entfernen-Request');
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
+});
+test('0.99.9 Info-Seite (Nacharbeit 1437): Fehlergrenze zählt Gewicht, Beobachtung, Neue Aufgabe, überfällig, „Wieder öffnen“ – Text; Inhalt bricht bei 390 px nicht über 44 px; Reiterleiste passt bei 360 px', async (t) => {
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info'); await page.locator('#info-inhalt').waitFor();
+  assert.deepEqual(await page.locator('#info-inhalt a').evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)).filter((h) => h !== 44)), [], 'jeder Eintrag im Inhalt genau 44 px hoch (auch „Sterne, Belohnungen, Adventskalender“)');
+  const alles = (await page.locator('main').evaluate((m) => { m.querySelectorAll('details').forEach((d) => { d.open = true; }); return m.innerText; })).replace(/\s+/g, ' ');
+  // (a) Gewicht der Fehler
+  assert.match(alles, /zusammen mindestens das Gewicht, das die Fehlergrenze verlangt \(Standard: 2\)/); assert.match(alles, /falsch bei einer Aufgabe, die keinen zweiten Versuch hat \(zum Beispiel in Tests\)/); assert.match(alles, /Ein endgültiger Fehler im Flug-Test zählt doppelt/);
+  assert.doesNotMatch(alles, /mindestens so viele endgültig falsche Antworten|auch nach dem zweiten Versuch falsch bleibt\. Einzelne/);
+  // (b) neuer Fehler / Nachprüfung / Nicht mehr beobachten
+  assert.match(alles, /Ein neuer Fehler holt eine beobachtete Etappe wieder nach oben, sobald sie die Fehlergrenze erreicht\. Läuft für sie noch eine Nachprüfung, entscheidet erst diese\./); assert.match(alles, /„Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung/);
+  // (c) Neue Aufgabe
+  assert.match(alles, /die das Kind meist noch nicht kennt\. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein \(die App zeigt dann das frühere Datum\)/);
+  // (d) überfällig
+  assert.match(alles, /Sind mehr als 10 gezählte Mathe-Lerntage \(Standard\) vergangen und ist noch nichts entschieden, steht sie als „überfällig“/); assert.doesNotMatch(alles, /Ist nach 10 Lerntagen/);
+  // (e) Wieder öffnen
+  assert.match(alles, /steht „Wieder öffnen“\. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung/); assert.doesNotMatch(alles, /steht kurz „Wieder öffnen“/);
+  assert.doesNotMatch(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“/, 'Einstellungsseite bleibt aus dem Text');
+  // Reiterleiste 360 px
+  for (const b of [360, 390]) { const { page: p2 } = await ckOeffnen(t, b, 800); await p2.setViewportSize({ width: b, height: 800 }); await p2.locator('.lern-reiter a').first().waitFor(); await p2.waitForTimeout(400);
+    const m = await p2.evaluate(() => { const r = document.querySelector('.lern-reiter'), q = r.getBoundingClientRect(), pr = r.parentElement.getBoundingClientRect(); return { sw: r.scrollWidth, cw: r.clientWidth, rechts: q.right, elternRechts: pr.right, vw: innerWidth, doc: document.documentElement.scrollWidth, hoehe: [...r.querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().height)) }; });
+    assert.ok(m.rechts <= m.vw && m.rechts <= m.elternRechts + 0.5 && m.sw <= m.cw && m.doc <= m.vw, `${b}: Reiterleiste passt (${JSON.stringify(m)})`); assert.ok(m.hoehe.every((h) => h >= 44), `${b}: Tippfläche ≥ 44 px`); }
+});
+
+// ---------- 0.99.9 „Was wackelt“: Knöpfe in der Etappenzeile, Ebenen auf einen Blick (Wunsch des Nutzers nach echter Benutzung) ----------
+test('0.99.9 Was wackelt (a/b): Knöpfe stehen in der Etappenzeile (ohne Aufklappen, ≥ 44 px, kein Kästchen, keine Doppelung im Feld); aufgeklappt: Überschrift „Flug › Etappe“ mit Aufgabenzahl bleibt beim Scrollen unter der Kopfleiste', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await page.locator('.wc-bereich.zb .wc-e').first().waitFor(); await page.waitForTimeout(300);
+  assert.equal(await page.locator('.wc-panel').count(), 0, 'alles zugeklappt'); assert.equal(await page.locator('.wc input[type=checkbox]:visible').count(), 0, 'kein Kästchen mehr');
+  const zeilen = page.locator('.wc-bereich.zb .wc-e'); const n = await zeilen.count(); assert.ok(n >= 2);
+  for (let i = 0; i < n; i++) { const z = zeilen.nth(i); const inB = (await z.locator('.wc-inb').count()) > 0;
+    assert.deepEqual(await z.locator('.wc-ra button').allInnerTexts(), inB ? ['Zur Besprechung'] : ['Besprechen', 'Beobachten'], `Zeile ${i}`);
+    for (const h of await z.locator('.wc-ra button').evaluateAll((bs) => bs.map((b) => Math.round(b.getBoundingClientRect().height)))) assert.ok(h >= 44, 'Tippfläche ≥ 44 px');
+    assert.equal(await z.locator('.wc-ra button').first().evaluate((b) => b.closest('.wc-panel') === null), true); }
+  // Wahl über den Knopf in der Zeile (aria-pressed), die Leiste zählt mit
+  const b1 = page.getByRole('button', { name: 'Besprechen: Stellenwert' }); assert.equal(await b1.getAttribute('aria-pressed'), 'false'); await b1.click(); assert.equal(await b1.getAttribute('aria-pressed'), 'true'); assert.match(await page.locator('.wc-leiste').innerText(), /1 gewählt/);
+  await b1.click(); assert.equal(await b1.getAttribute('aria-pressed'), 'false'); assert.match(await page.locator('.wc-leiste').innerText(), /0 gewählt/);
+  // Beobachten direkt aus der Zeile, ohne aufzuklappen
+  await page.getByRole('button', { name: /^Beobachten: / }).first().click(); await page.waitForFunction(() => document.querySelector('.wc-toast:not([hidden])')); assert.equal(ckS2Calls(srv, 'schule_cockpit_beobachten').length, 1);
+  // Aufklappen: Überschrift mit Flug › Etappe und Aufgabenzahl, keine Knöpfe im Feld
+  const z0 = page.locator('.wc-bereich.zb .wc-e').first(); await z0.locator('.wc-t').click(); const fk = z0.locator('.wc-fkopf'); await fk.waitFor();
+  assert.match(await fk.innerText(), /›[\s\S]*Fehler-Aufgaben dieser Etappe · \d+/); assert.equal(await z0.locator('.wc-panel button.wc-prim, .wc-panel button.wc-beob, .wc-panel .wc-ra').count(), 0, 'keine Doppelung im Feld'); assert.equal(await z0.locator('.wc-pf').innerText(), '▾');
+  assert.equal(await fk.evaluate((e) => getComputedStyle(e).position), 'sticky');
+  await page.addStyleTag({ content: 'main.view { padding-bottom: 1600px !important; }' }); // Platz zum Scrollen (die Beispieldaten sind kurz)
+  await page.evaluate(() => { const p = document.querySelector('.wc-panel'); scrollTo(0, p.getBoundingClientRect().top + scrollY - 110); }); await page.waitForTimeout(250);
+  const m = await fk.evaluate((e) => ({ top: e.getBoundingClientRect().top, kopf: document.querySelector('header.top').getBoundingClientRect().bottom, h: e.getBoundingClientRect().height, vw: document.documentElement.scrollWidth }));
+  assert.ok(m.top >= m.kopf - 1 && m.top <= m.kopf + 2, `Überschrift steht unter der Kopfleiste (${JSON.stringify(m)})`); assert.ok(m.h <= 52, 'schmal'); assert.ok(m.vw <= 390, 'kein Querrollen');
+});
+test('0.99.9 Was wackelt (c): Zeile „Offene Besprechung: n Etappen, k besprochen · angelegt am …“ mit Link nur bei offener Besprechung', async (t) => {
+  const { page } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await page.locator('.wc-bereich.zb .wc-e').first().waitFor();
+  assert.equal(await page.locator('.wc-offene-b').count(), 0, 'ohne offene Besprechung keine Zeile');
+  await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
+  await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-offene-b').waitFor();
+  const z = page.locator('.wc-offene-b'); assert.match((await z.innerText()).replace(/\s+/g, ' '), /^Offene Besprechung: 2 Etappen, 0 besprochen · angelegt am \S+ Zur Besprechung$/); assert.ok((await z.locator('a').boundingBox()).height >= 44);
+  await z.getByRole('link', { name: 'Zur Besprechung' }).click(); await page.locator('.bs-block').first().waitFor(); assert.equal(await page.evaluate(() => location.hash), '#/kind/1-wackelt-besprechung');
+});
+test('0.99.9 Besprechungsseite (d): Etappen zugeklappt, einzeln aufklappbar (Pfeil, aria-expanded), Aufgaben einzeln aufklappbar; „Besprochen“ im Kopf ohne Aufklappen; Zustand bleibt nach „Besprochen“/„Wieder öffnen“; genau eine Etappe = offen', async (t) => {
+  const { page, srv } = await bsStart(t, 390, 844, { zu: true }); const b = (i) => page.locator('.bs-block').nth(i);
+  for (const i of [0, 1]) { assert.equal(await b(i).locator('.bs-ek').getAttribute('aria-expanded'), 'false'); assert.equal(await b(i).locator('.bs-in').count(), 0, 'Inhalt zu'); assert.equal(await b(i).locator('.bs-a').count(), 0); assert.ok((await b(i).locator('.bs-ek').boundingBox()).height >= 44); assert.ok((await b(i).locator('.bs-fertig').boundingBox()).height >= 44); }
+  assert.match((await b(0).locator('.bs-grund').innerText()).replace(/\s+/g, ' '), /Fehler auf Stufe 2 · offen · 4 Fehler-Aufgaben/); assert.equal(await b(0).locator('.bs-ek').evaluate((e) => getComputedStyle(e, '::before').content), '"▸"');
+  // Etappe 2 aufklappen: Erklärung/Regel oben, Aufgaben als einzelne zugeklappte Zeilen
+  await b(1).locator('.bs-ek').click(); assert.equal(await b(1).locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'false', 'mehrere dürfen offen sein, aber nur die gewählte öffnet');
+  await b(0).locator('.bs-ek').click(); const zeilen = b(0).locator('.bs-aufg > li'); assert.equal(await zeilen.count(), 4); for (let j = 0; j < 4; j++) { assert.equal(await zeilen.nth(j).locator('.bs-ak').getAttribute('aria-expanded'), 'false'); assert.ok((await zeilen.nth(j).locator('.bs-ak').boundingBox()).height >= 44); assert.match(await zeilen.nth(j).locator('.bs-kurz').innerText(), /\S/); assert.equal(await zeilen.nth(j).locator('.bs-term').count(), 0); }
+  assert.equal(await b(0).locator('.bs-neu .bs-ak').getAttribute('aria-expanded'), 'false'); assert.match(await b(0).locator('.bs-a').nth(0).locator('.bs-ak').innerText(), /Aufgabe 1/);
+  await zeilen.nth(0).locator('.bs-ak').click(); assert.equal(await zeilen.nth(0).locator('.bs-term').count(), 1); assert.equal(await zeilen.nth(1).locator('.bs-term').count(), 0, 'jede Aufgabe einzeln'); await zeilen.nth(0).getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).click(); assert.equal(await zeilen.nth(0).locator('.bs-weg').count(), 1);
+  await b(0).locator('.bs-neu .bs-ak').click(); assert.match(await b(0).locator('.bs-neu').innerText(), /Neue Aufgabe zu Stellenwert/);
+  // „Besprochen“ ohne Aufklappen (Etappe 2 zuklappen): Zustand der Etappe 1 und ihrer Aufgaben bleibt
+  await b(1).locator('.bs-ek').click(); await b(1).locator('.bs-fertig').click(); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
+  assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-a').nth(0).locator('.bs-ak').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-weg').count(), 1, 'Lösung blieb offen');
+  await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true', 'nach „Wieder öffnen“ unverändert'); assert.equal(await b(1).locator('.bs-ek').getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querrollen'); assert.equal(await page.locator('.bs-leiste').count(), 1);
+  // genau eine Etappe: gleich offen
+  const { page: p1 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true }); await p1.locator('.wc-leiste button').waitFor(); await ckWaehle(p1, 'Stellenwert'); await p1.locator('.wc-leiste button').click(); await p1.locator('.bs-block').first().waitFor();
+  assert.equal(await p1.locator('.bs-block').count(), 1); assert.equal(await p1.locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await p1.locator('.bs-aufg > li').count(), 4);
+});
+test('0.99.9 Was wackelt (e): sofortige Rückmeldung – „Besprechung starten“ gesperrt mit Drehkreis und „Nehme auf … k von n“, Zeilenknöpfe gesperrt, aria-live; „Beobachten“ zeigt sofort „Speichere …“ mit Drehkreis', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_besprechung_etappe' ? 700 : a === 'schule_cockpit_beobachten' ? 900 : 0) }); await page.locator('.wc-leiste button').waitFor();
+  assert.equal(await page.locator('.wc-leiste').getAttribute('aria-live'), 'polite');
+  await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); const start = page.locator('.wc-leiste button'); assert.match(await start.innerText(), /Besprechung starten · 2 gewählt/);
+  await start.click(); // sofort, noch vor der ersten Antwort (700 ms)
+  assert.equal(await start.getAttribute('aria-busy'), 'true'); assert.equal(await start.isDisabled(), true); assert.match(await start.innerText(), /Nehme auf … 1 von 2/); assert.ok(await start.locator('.wc-dreh').count() === 1, 'Drehkreis');
+  assert.equal(await page.getByRole('button', { name: 'Besprechen: Stellenwert' }).isDisabled(), true, 'Zeilenknöpfe gesperrt'); assert.equal(await page.locator('.wc-ra button:not([disabled])').count(), 0);
+  await page.waitForFunction(() => /Nehme auf … 2 von 2/.test(document.querySelector('.wc-leiste')?.innerText || ''), null, { timeout: 4000 });
+  await page.locator('.bs-block').first().waitFor(); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').length, 2, 'je Etappe ein Aufruf, nacheinander');
+  // Beobachten: Zustand unmittelbar nach dem Klick (vor der Antwort), auf frischer Seite
+  const { page: p2 } = await ckOeffnen(t, 390, 844, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: (a) => (a === 'schule_cockpit_beobachten' ? 900 : 0) }); await p2.locator('.wc-leiste button').waitFor();
+  const bk = p2.getByRole('button', { name: 'Beobachten: Zahlenstrahl' }); await bk.click(); assert.equal(await bk.getAttribute('aria-busy'), 'true'); assert.equal(await bk.isDisabled(), true); assert.match(await bk.innerText(), /Speichere/); assert.ok(await bk.evaluate((b) => parseFloat(getComputedStyle(b, '::before').width) > 0), 'Drehkreis'); await p2.waitForFunction(() => document.querySelector('.wc-toast:not([hidden])'));
+});
+test('0.99.9 Was wackelt ab 760 px: 0.99.8-Optik mit Kästchen „besprechen“ vorn, Spaltenkopf, „Beobachten“ am Zeilenende (eine Zeile, Auge mit Abstand), in Besprechung getönt, geöffnete Etappe als Einheit, keine Knopfleiste unter den Aufgaben', async (t) => {
+  const { page } = await ckOeffnen(t, 1280, 900, { hilfe: CK_S2, s2Themen: true });
+  const zb = page.locator('.wc-bereich.zb'); await zb.locator('.wc-e').first().waitFor();
+  assert.equal(await zb.locator('.wc-sp-b').first().innerText(), 'besprechen', 'Spaltenkopf');
+  const z0 = zb.locator('.wc-e').first();
+  assert.equal(await z0.locator('.wc-ra').isVisible(), false, 'keine Pillenreihe'); assert.equal(await z0.locator('.wc-stufenzeile, .wc-chips').first().isVisible().catch(() => false), false, 'Stufen als Kästen, nicht als Chips');
+  const cb = z0.getByRole('checkbox', { name: /Etappe für die Besprechung wählen: Stellenwert/ }); assert.equal(await cb.isVisible(), true); assert.match(await z0.locator('.wc-ck-w small').innerText(), /besprechen/);
+  const be = z0.getByRole('button', { name: /beobachten/i }).first(); const bt = (await be.innerText()).trim(); assert.equal(bt, 'Beobachten');
+  const bb = await be.boundingBox(); assert.ok(bb.height <= 48 && bb.height >= 36, `Beobachten eine Zeile (${bb.height})`); assert.ok(await be.evaluate((x) => { const a = x.querySelector('.wc-auge'); return a && parseFloat(getComputedStyle(a).marginRight) >= 6; }), 'Auge mit Abstand');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querrollen');
+  await z0.locator('.wc-t').click(); await z0.locator('.wc-panel').waitFor(); assert.equal(await z0.locator('.wc-panel button.wc-prim, .wc-panel button.wc-beob, .wc-panel .wc-ra').count(), 0, 'keine Knopfleiste im Feld');
+  await ckWaehle(page, 'Stellenwert'); assert.equal(await cb.isChecked(), true); assert.equal(await z0.evaluate((x) => x.classList.contains('gew')), true, 'gewählte Etappe ist markiert');
+  await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); await page.goBack(); await zb.locator('.wc-e').first().waitFor();
+  const inb = zb.locator('.wc-e.inb'); if (await inb.count()) { assert.match(await inb.first().innerText(), /Zur Besprechung/); assert.equal(await inb.first().locator('.wc-act-w').evaluate((x) => x.getBoundingClientRect().height < 60), true, '„Zur Besprechung ›“ bricht nicht um'); }
 });

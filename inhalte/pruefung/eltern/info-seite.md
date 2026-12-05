@@ -61,9 +61,9 @@ Drei Reiter:
 Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20, einstellbar). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.
 
 - **Zu besprechen** (oben): Etappen, in denen jetzt Fehler anstehen.
-- **Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie wieder nach oben.
+- **Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt eine beobachtete Etappe wieder nach oben, sobald sie die Fehlergrenze erreicht. Läuft für sie noch eine Nachprüfung, entscheidet erst diese.
 
-Warum steht eine Etappe oben? Sie hat im Zeitraum mindestens so viele endgültig falsche Antworten, wie die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der auch nach dem zweiten Versuch falsch bleibt. Einzelne Fehler und selbst berichtigte Fehler reichen nicht, solche Etappen stehen unter Beobachtung.
+Warum steht eine Etappe oben? Die Fehler im Zeitraum haben zusammen mindestens das Gewicht, das die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der bleibt: falsch nach dem zweiten Versuch, oder falsch bei einer Aufgabe, die keinen zweiten Versuch hat (zum Beispiel in Tests). Ein endgültiger Fehler im Flug-Test zählt doppelt, jeder andere einfach. Selbst berichtigte Fehler zählen nicht. Reicht das Gewicht nicht, steht die Etappe unter Beobachtung.
 
 Beide Werte (Fenster und Fehlergrenze) legt der Eltern-Zugang für alle Kinder fest (siehe [Verwalten](#info-verwalten)).
 
@@ -81,18 +81,18 @@ Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Be
 
 ### 2. Etappen auswählen
 
-- Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.
-- Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.
+- Tippe in der Zeile der Etappe auf „Besprechen“ (es erscheint ein Haken). Du wählst damit die ganze Etappe, nicht einzelne Fehler. Die Knöpfe stehen direkt in der Zeile, du musst nichts aufklappen. Noch einmal tippen nimmt die Wahl zurück.
+- Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“, und oben steht die Zeile „Offene Besprechung: …“ mit dem Link „Zur Besprechung“.
 - Es gibt immer nur **eine** offene Besprechung pro Kind.
-- Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück.
+- Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“, ebenfalls direkt in der Zeile. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.
 
 ### 3. Die Besprechungsseite
 
-Pro Etappe ein Block:
+Pro Etappe eine Karte. Sie ist zuerst zugeklappt: Du siehst Flug, Etappe, Fehlerstufe, „offen“ oder „besprochen“, die Zahl der Fehler-Aufgaben und den Knopf „Besprochen“. Tippe auf den Titel (Pfeil links), dann klappt die Etappe auf; mehrere dürfen offen sein. Gibt es nur eine Etappe, ist sie gleich offen. Aufgeklappt:
 
 - **Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.
-- **Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.
-- **Neue Aufgabe zum Ausprobieren:** eine frische Aufgabe der Etappe, die das Kind noch nicht kennt. Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.
+- **Fehler-Aufgaben:** die Aufgaben, die falsch waren, **ohne die falsche Antwort des Kindes**. Jede steht als eigene Zeile und klappt einzeln auf. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.
+- **Neue Aufgabe zum Ausprobieren:** eine Aufgabe der Etappe, die das Kind meist noch nicht kennt. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein (die App zeigt dann das frühere Datum). Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.
 - **Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.
 - **Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.
 
@@ -104,7 +104,7 @@ Bist du mit einer Etappe fertig, tippst du dort **Besprochen**. Das passiert dan
 - Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).
 - Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.
 
-Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.
+Vertippt? Direkt nach „Besprochen“ steht „Wieder öffnen“. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung. Danach läuft die Nachprüfung schon.
 
 ### 5. Nicht alles geschafft
 
@@ -121,7 +121,7 @@ Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Da
 - Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.
 - **2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.
 - **2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.
-- Ist nach 10 Lerntagen (Standard) noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
+- Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
 
 Diese Zahlen kannst du in dieser Fassung noch nicht selbst ändern.
 

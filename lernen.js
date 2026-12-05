@@ -6689,8 +6689,8 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Im Reiter „Was wackelt“ steht oben der Zeitraum: die letzten Lerntage (Standard: 20). Unter jeder Etappe stehen die Zahlen „falsch / bearbeitet“, je Schwierigkeitsstufe getrennt.'],
     ['ul', [
       '**Zu besprechen** (oben): Etappen, in denen jetzt Fehler anstehen.',
-      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie wieder nach oben.']],
-    ['p', 'Warum steht eine Etappe oben? Sie hat im Zeitraum mindestens so viele endgültig falsche Antworten, wie die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der auch nach dem zweiten Versuch falsch bleibt. Einzelne Fehler und selbst berichtigte Fehler reichen nicht, solche Etappen stehen unter Beobachtung.'],
+      '**Unter Beobachtung** (darunter): Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt eine beobachtete Etappe wieder nach oben, sobald sie die Fehlergrenze erreicht. Läuft für sie noch eine Nachprüfung, entscheidet erst diese.']],
+    ['p', 'Warum steht eine Etappe oben? Die Fehler im Zeitraum haben zusammen mindestens das Gewicht, das die Fehlergrenze verlangt (Standard: 2). Ein „endgültiger“ Fehler ist einer, der bleibt: falsch nach dem zweiten Versuch, oder falsch bei einer Aufgabe, die keinen zweiten Versuch hat (zum Beispiel in Tests). Ein endgültiger Fehler im Flug-Test zählt doppelt, jeder andere einfach. Selbst berichtigte Fehler zählen nicht. Reicht das Gewicht nicht, steht die Etappe unter Beobachtung.'],
     ['p', 'Eine Zeile antippen zeigt die letzten falschen Antworten mit der Bordkarte.']]],
   ['besprechen', 'Besprechen', true, [
     ['p', 'Besprechen heißt: Ihr schaut gemeinsam auf die Etappen mit Fehlern, du hast die Aufgaben samt Lösung vor dir und das Kind erklärt oder rechnet mit. Die App bereitet das vor, du musst nichts zusammensuchen.'],
@@ -6698,16 +6698,16 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Reiter „Was wackelt“. Ganz oben steht **Zu besprechen**, darunter **Unter Beobachtung** (siehe [oben](#info-wackelt), wie das zustande kommt).'],
     ['h4', '2. Etappen auswählen'],
     ['ul', [
-      'Tippe das Kästchen vor einer Etappe an. Du wählst damit die ganze Etappe, nicht einzelne Fehler.',
-      'Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“.',
+      'Tippe in der Zeile der Etappe auf „Besprechen“ (es erscheint ein Haken). Du wählst damit die ganze Etappe, nicht einzelne Fehler. Die Knöpfe stehen direkt in der Zeile, du musst nichts aufklappen. Noch einmal tippen nimmt die Wahl zurück.',
+      'Unten erscheint „Besprechung starten · 2 gewählt“. Gibt es schon eine offene Besprechung, heißt der Knopf „Zur Besprechung hinzufügen“, und oben steht die Zeile „Offene Besprechung: …“ mit dem Link „Zur Besprechung“.',
       'Es gibt immer nur **eine** offene Besprechung pro Kind.',
-      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück.']],
+      'Du willst eine Etappe nicht besprechen, sondern nur im Blick behalten? Dann „Beobachten“, ebenfalls direkt in der Zeile. Sie wandert nach „Unter Beobachtung“. „Nicht mehr beobachten“ holt sie zurück, wenn die übliche Regel sie nach oben stellt; sonst bleibt sie unter Beobachtung.']],
     ['h4', '3. Die Besprechungsseite'],
-    ['p', 'Pro Etappe ein Block:'],
+    ['p', 'Pro Etappe eine Karte. Sie ist zuerst zugeklappt: Du siehst Flug, Etappe, Fehlerstufe, „offen“ oder „besprochen“, die Zahl der Fehler-Aufgaben und den Knopf „Besprochen“. Tippe auf den Titel (Pfeil links), dann klappt die Etappe auf; mehrere dürfen offen sein. Gibt es nur eine Etappe, ist sie gleich offen. Aufgeklappt:'],
     ['ul', [
       '**Oben:** das Thema (der Flug), darunter „Etappe“ mit dem Titel, was das Kind hier können soll, und der Grund, zum Beispiel „Fehler auf Stufe 2“.',
-      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, groß dargestellt, **ohne die falsche Antwort des Kindes**. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
-      '**Neue Aufgabe zum Ausprobieren:** eine frische Aufgabe der Etappe, die das Kind noch nicht kennt. Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
+      '**Fehler-Aufgaben:** die Aufgaben, die falsch waren, **ohne die falsche Antwort des Kindes**. Jede steht als eigene Zeile und klappt einzeln auf. Es soll nicht an seinem Fehler hängen. Gezeigt werden die Fehler seit dem letzten „Besprochen“ dieser Etappe. Die Lösung und der Lösungsweg klappst du bei Bedarf auf.',
+      '**Neue Aufgabe zum Ausprobieren:** eine Aufgabe der Etappe, die das Kind meist noch nicht kennt. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein (die App zeigt dann das frühere Datum). Sie wird nur angesehen und im Gespräch oder im Heft gelöst. Hier wird nichts eingegeben und nichts gespeichert.',
       '**Erklärung:** öffnet die Erklärung der Etappe, so wie das Kind sie sieht.',
       '**Regel:** öffnet direkt das passende Regel-Blatt im Regel-Universum. Ist keine Regel hinterlegt, lässt er sich nicht öffnen.']],
     ['h4', '4. Abschließen'],
@@ -6716,7 +6716,7 @@ const LERN_INFO_ABSCHNITTE = [
       'Die bisherigen Fehler der Etappe gelten als erledigt.',
       'Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).',
       'Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.']],
-    ['p', 'Vertippt? Direkt nach „Besprochen“ steht kurz „Wieder öffnen“. Das gibt es nur, solange du die Seite nicht verlassen hast, nur in der zuletzt angelegten Besprechung und nur, solange das Kind in dieser Etappe noch nichts beantwortet hat. Danach läuft die Nachprüfung schon.'],
+    ['p', 'Vertippt? Direkt nach „Besprochen“ steht „Wieder öffnen“. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung. Danach läuft die Nachprüfung schon.'],
     ['h4', '5. Nicht alles geschafft'],
     ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
     ['kasten', 'zitat', null, [['p', 'Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung.']]],
@@ -6728,7 +6728,7 @@ const LERN_INFO_ABSCHNITTE = [
         'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
         '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
         '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
-        'Ist nach 10 Lerntagen (Standard) noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+        'Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
       ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
     ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
       ['ul', [
@@ -8047,10 +8047,10 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   const u = await lernCall('schule_uebersicht').catch(() => null); if (!live()) return;
   const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
   $('#title').textContent = 'Was wackelt? · ' + name;
-  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
+  const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), af: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
   const wurzel = el('div', { class: 'wc' + (schritt2 ? '' : ' wc-ohne-wahl'), 'aria-busy': 'false' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
-  const leiste = schritt2 ? el('div', { class: 'wc-leiste' }) : null;
+  const leiste = schritt2 ? el('div', { class: 'wc-leiste', 'aria-live': 'polite' }) : null; // aria-live: der Fortschritt „Nehme auf … 3 von 22“ wird vorgelesen
   const da = () => document.body.contains(wurzel);
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
     lernErsetze(toast, el('span', {}, text), ...knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t)));
@@ -8134,16 +8134,16 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   // Je Etappe eine anfrage_id; schlägt eine fehl, bleiben die übrigen gewählt und „Noch einmal versuchen“ schickt für sie DIESELBE ID (nichts doppelt).
   const aufnehmen = async () => {
     if (S.nimmt) return; const keys = [...S.sel]; if (!keys.length) return;
-    S.nimmt = true; zeichne(); let ok = 0;
+    S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0; // 0.99.9: sofort sichtbar: Knopf gesperrt, Drehkreis, „Nehme auf … k von n“; die Zeilenknöpfe sind währenddessen gesperrt
     try {
       for (const k of keys) {
         const [ei, ...lz] = k.split('.'); if (!S.anf.has(k)) S.anf.set(k, lernAnfrageId());
         await lernCall(LERN_CK_S2, { lernender_id: kindId, anfrage_id: S.anf.get(k), einheit_id: Number(ei), lernziel: lz.join('.') });
-        S.anf.delete(k); S.sel.delete(k); ok++;
+        S.anf.delete(k); S.sel.delete(k); ok++; S.fort.i = ok; if (da()) zeichne();
       }
-      S.nimmt = false; lernVergessen(kindId); if (da()) route('kind', `${kindId}-wackelt-besprechung`);
+      S.nimmt = false; S.fort = null; lernVergessen(kindId); if (da()) route('kind', `${kindId}-wackelt-besprechung`);
     } catch (err) {
-      S.nimmt = false; if (!da()) return;
+      S.nimmt = false; S.fort = null; if (!da()) return;
       if (ok) { lernVergessen(kindId); await laden(); } else zeichne();
       if (lernUngewiss(err)) meldung(`Ausgang ungewiss${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: Die Verbindung brach ab – ob die nächste Etappe aufgenommen wurde, ist unklar.`, [['Noch einmal versuchen', aufnehmen], ['Erneut laden', () => laden()]]); // 1378: wie bei Beobachten/Besprochen
       else meldung(`Nicht gespeichert${ok ? ` (${nEt(ok)} schon in der Besprechung)` : ''}: ${err.message}`, [['Noch einmal versuchen', aufnehmen]]);
@@ -8192,10 +8192,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const weg = x.aufgabe?.loesungsweg;
     // 0.99.4b (Urteil 1365): Aufgabenmaterial aus frage.grafik (Tabelle, Rechenkette, Zeichnung …) mit derselben Darstellung wie beim Üben
     const gr = a.frage.grafik ? lernFrageGrafik(a, { gewaehlt: x.antwort?.index }) : null;
+    // 0.99.9 g: zugeklappt EINE Zeile (Stufe · gekürzte Frage · Zeit), Einzelheiten erst aufgeklappt (details/summary; offen bleibt über S.af beim Neuzeichnen)
     return el('li', { class: 'wc-f eb-aufgabe' + (x.selbst_berichtigt ? ' wc-f-selbst' : ''), 'data-versuch': id },
-      el('div', { class: 'wc-f-in' },
-        el('div', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
+      el('details', { class: 'wc-fd', open: breitW() ? !S.af.has('z:' + id) : S.af.has(id), ontoggle: (ev) => { const o = ev.target.open; if (breitW()) { if (o) S.af.delete('z:' + id); else S.af.add('z:' + id); } else if (o) S.af.add(id); else S.af.delete(id); } }, // breit (≥ 760 px) wie 0.99.8: Einzelheiten offen; schmal eine Zeile je Aufgabe
+      el('summary', { class: 'wc-l1' }, el('span', { class: 'wc-s s' + st, title: `Stufe ${st}`, 'aria-label': `Stufe ${st}` }, String(st)),
           el('span', { class: 'wc-aufg' }, lernMathe(String(a.frage.text || 'Bordkarte').replace(/\s+/g, ' ').trim())), zeit),
+      el('div', { class: 'wc-f-in' },
         gr ? el('div', { class: 'wc-grafik' }, gr) : null,
         el('div', { class: 'wc-l2' }, el('span', { class: 'wc-ant' }, lernMathe(lernAntwortText(a, x.antwort) || '–'), el('span', { class: 'muted' }, ' statt '), el('b', {}, lernMathe(lernLoesungText(a) || '–'))),
           x.selbst_berichtigt ? el('span', { class: 'wc-z2 b wc-selbst' }, el('span', { 'aria-hidden': 'true' }, '✓'), ' selbst berichtigt') : null,
@@ -8203,7 +8205,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
           el('span', {}, lernCkTag(x)),
           hatDauer && am && x.ueblich_ms ? el('span', { class: 'wc-ueb' }, `üblich ${lernCkDauer(x.ueblich_ms)}`) : null,
           weg ? el('button', { type: 'button', class: 'wc-lw', 'data-fk': 'lw:' + id, 'aria-expanded': String(lw), onclick: () => { if (lw) S.lw.delete(id); else S.lw.add(id); zeichne(); } }, lw ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen') : null),
-        lw && weg ? el('div', { class: 'wc-weg' }, lernMathe(weg)) : null));
+        lw && weg ? el('div', { class: 'wc-weg' }, lernMathe(weg)) : null)));
   };
   const etappeZeile = (f, e, art) => {
     const k = ek(f, e); const auf = S.offen.has(k); const fa = lernCkN(e.falsch, null), b = lernCkN(e.bearbeitet, null); const titel = e.titel || lernZielName(e.lernziel); const sd = stadt(f, e);
@@ -8212,27 +8214,42 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const fehler = e.fehler || [];
     const hatAmpel = fehler.some((x) => LERN_CK_AMPEL[x.ampel] && x.ueblich_ms && !x.dauer_unterbrochen);
     const inB = e.zustand === 'in_besprechung';
-    const ck = schritt2 && !inB ? el('label', { class: 'wc-ck' }, el('input', { type: 'checkbox', checked: S.sel.has(k), 'aria-label': `Etappe für die Besprechung wählen: ${titel}`, onchange: (ev) => { if (ev.target.checked) S.sel.add(k); else S.sel.delete(k); zeichne(); } })) : el('span', { class: 'wc-ck wc-ck-leer', 'aria-hidden': 'true' });
+    // 0.99.9 (Wunsch des Nutzers nach echter Benutzung): die Aktionen stehen in der Etappenzeile selbst (ohne Aufklappen), das Kästchen links entfällt (der Zustand steht im Knopf „Besprechen“ – ✓, aria-pressed);
+    // links steht stattdessen der Pfeil ▸/▾ als Zeichen „offen/zu“. Keine Doppelung: im aufgeklappten Feld gibt es keine Knöpfe mehr.
+    const ck = el('span', { class: 'wc-ck wc-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸'); // schmal (< 760 px): Pfeil + Knopfreihe unter der Zeile
+    const gew = S.sel.has(k);
+    // breit (≥ 760 px, Wunsch des Nutzers): wie 0.99.8 das Kästchen vorn (mit Wort „besprechen“), dazu am Zeilenende die dezente Aktion „Beobachten“; „in Besprechung“ = gefülltes grünes Häkchen-Feld (später anklickbar)
+    const ckW = schritt2 && !inB ? el('label', { class: 'wc-ck wc-ck-w' + (gew ? ' gew' : ''), title: `Etappe „${titel}“ für die Besprechung wählen` }, el('input', { type: 'checkbox', checked: gew, disabled: S.nimmt, 'aria-label': `Etappe für die Besprechung wählen: ${titel}`, onchange: (ev) => { if (ev.target.checked) S.sel.add(k); else S.sel.delete(k); zeichne(); } }), el('small', { 'aria-hidden': 'true' }, 'besprechen'))
+      : inB ? el('span', { class: 'wc-ck wc-ck-w wc-ck-in', title: `„${titel}“ liegt in der offenen Besprechung` }, el('span', { class: 'wc-hk', 'aria-hidden': 'true' }, '✓'), el('small', { 'aria-hidden': 'true' }, 'in Besprechung'))
+      : el('span', { class: 'wc-ck wc-ck-w wc-ck-leer', 'aria-hidden': 'true' });
+    const aktW = (() => { const dis = schreibt || S.nimmt || S.offen2.some((o) => o.k === k);
+      if (inB && schritt2) return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'zw:' + k, title: 'liegt schon in der offenen Besprechung', 'aria-label': `Zur Besprechung: ${titel}`, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung ›');
+      if (art === 'zb') return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'ww:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, title: 'erst bei neuem Fehler wieder zeigen', 'aria-label': `Etappe „${titel}“ beobachten`, onclick: () => beobachten(f, e) }, el('span', { class: 'wc-auge', 'aria-hidden': 'true' }), schreibt ? 'Speichere …' : 'Beobachten');
+      if (art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id) return el('button', { type: 'button', class: 'wc-txa wc-act-w', 'data-fk': 'nw:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, title: 'gilt wieder die übliche Regel', 'aria-label': `Etappe „${titel}“: nicht mehr beobachten`, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, el('span', { 'aria-hidden': 'true' }, '◉ '), schreibt ? 'Speichere …' : 'Nicht mehr beobachten');
+      return null; })();
     const knoepfe = [
-      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung', el('small', {}, 'liegt schon in der offenen Besprechung')) : null,
-      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'b:' + k, onclick: () => { S.sel.add(k); S.offen.delete(k); zeichne(); } }, 'Besprechen', el('small', {}, 'für die Besprechung wählen')) : null,
-      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt, 'aria-busy': schreibt ? 'true' : null, onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten', el('small', {}, 'erst bei neuem Fehler wieder zeigen')) : null,
-      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt, onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten', el('small', {}, 'gilt wieder die übliche Regel')) : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
-    return el('li', { class: 'wc-e eb-etappe', 'data-e': k },
-      el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
-        ck,
-        el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
-          el('span', { class: 'wc-tx' }, titel, sd ? el('small', { class: 'wc-ort' }, ' · ' + sd) : null, el('i', { 'aria-hidden': 'true' }, '▸'),
-            inB ? el('span', { class: 'wc-inb' }, 'in Besprechung') : null,
-            e.zustand === 'wieder_da' ? el('span', { class: 'wc-wieder' }, el('span', { 'aria-hidden': 'true' }, '↺'), ' wieder da') : null,
-            S.offen2.some((o) => o.k === k) ? el('span', { class: 'wc-gesp' }, 'gespeichert – Liste nicht aktuell') : null,
-            el('span', { class: 'wc-warum' }, ...warum(f, e)), s3Zeile(e)))),
-        el('div', { class: 'wc-zahl' }, el('b', {}, `${lernCkNText(fa)} / ${lernCkNText(b)}`), el('span', {}, quote(fa, b))),
-        stufenKaesten(e.stufen)),
+      schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim', 'data-fk': 'z:' + k, disabled: S.nimmt, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
+      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt, 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, 'Besprechen') : null,
+      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, schreibt ? 'Speichere …' : 'Beobachten') : null,
+      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
+    return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : '') + (inB ? ' inb' : '') + (gew ? ' gew' : ''), 'data-e': k },
+      el('div', { class: 'wc-kopf' },
+        el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
+          ck, ckW,
+          el('div', { class: 'wc-tt' }, el('button', { type: 'button', class: 'wc-t', 'data-fk': 't:' + k, 'aria-expanded': String(auf), onclick: umschalten },
+            el('span', { class: 'wc-tx' }, titel, sd ? el('small', { class: 'wc-ort' }, ' · ' + sd) : null, el('i', { class: 'wc-wpf', 'aria-hidden': 'true' }, '▸'),
+              inB ? el('span', { class: 'wc-inb' }, 'in Besprechung') : null,
+              e.zustand === 'wieder_da' ? el('span', { class: 'wc-wieder' }, el('span', { 'aria-hidden': 'true' }, '↺'), ' wieder da') : null,
+              S.offen2.some((o) => o.k === k) ? el('span', { class: 'wc-gesp' }, 'gespeichert – Liste nicht aktuell') : null,
+              el('span', { class: 'wc-warum' }, ...warum(f, e)), s3Zeile(e)))),
+          el('div', { class: 'wc-zahl' }, el('b', {}, `${lernCkNText(fa)} / ${lernCkNText(b)}`), el('span', {}, quote(fa, b))),
+          stufenKaesten(e.stufen), stufenZeile(e.stufen), aktW), // beide Darstellungen: breit die großen Kästen (wie 0.99.8), schmal (< 760 px) die kleine Chip-Reihe – per CSS umgeschaltet
+        knoepfe.length ? el('div', { class: 'wc-ra' }, ...knoepfe) : null),
       auf ? el('div', { class: 'wc-panel' },
+        s3Zeile(e) ? el('div', { class: 'wc-s3p' }, s3Zeile(e)) : null, // die ausführlichen Angaben (gelandet, Wiederholung, Aufgaben) stehen erst im aufgeklappten Feld
         el('div', { class: 'wc-ph' }, el('span', {}, e.kann ? lernMathe(e.kann) : ''), hatAmpel ? el('span', { class: 'wc-leg', 'aria-label': 'Zeit im Vergleich zu üblich' }, 'Zeit: ', el('b', { class: 'wc-leg-g' }, '● üblich'), ' · ', el('b', { class: 'wc-leg-y' }, '▲ länger'), ' · ', el('b', { class: 'wc-leg-r' }, '▲▲ viel länger')) : null),
-        fehler.length ? el('ul', { class: 'wc-fl eb-aufgaben' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.'),
-        knoepfe.length ? el('div', { class: 'wc-akt' + (knoepfe.length === 1 ? ' eins' : '') }, ...knoepfe) : null) : null);
+        fehler.length ? el('h4', { class: 'wc-fkopf' }, el('span', { class: 'wc-fk1' }, f.titel || 'Flug', ' › ', titel), el('span', { class: 'wc-fk2' }, `Fehler-Aufgaben dieser Etappe · ${fehler.length}`)) : null, // bleibt beim Scrollen oben stehen: Flug › Etappe, darunter Aufgaben
+        fehler.length ? el('ul', { class: 'wc-fl eb-aufgaben' }, ...fehler.map((x) => fehlerZeile(f, e, x))) : el('p', { class: 'small muted' }, 'Keine Fehler im Fenster.')) : null);
   };
   // Fußzeile oben je Flug: was vom Flug nicht oben steht (Fehler je Stufe), mit Sprung nach „Unter Beobachtung“; „n Etappen ohne Fehler“ als Text
   const rest = (f) => {
@@ -8264,7 +8281,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       el('button', { type: 'button', class: 'wc-agk eb-flug', 'data-fk': 'ag:' + key, 'aria-expanded': String(auf), onclick: () => { if (auf) S.fo.delete(key); else S.fo.add(key); zeichne(); } },
         el('span', { class: 'wc-agn' }, el('i', { 'aria-hidden': 'true' }, '▸'), el('span', { class: 'eb-fname' }, f.titel || 'Flug'), ld ? el('small', { class: 'wc-ort' }, ' · ' + ld) : null), el('span', { class: 'eb-fzahl' }, ...[zahl].flat()),
         el('span', { class: 'wc-fz' }, el('b', {}, `${nEt(es.length)}: ${lernCkNText(fa)} von ${lernCkNText(b)} falsch${b && fa !== null ? ` · ${Math.round((fa / b) * 100)} %` : ''}`)), stufenZeile(stS)),
-      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', {}), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3'))),
+      auf ? [el('div', { class: 'wc-spalten', 'aria-hidden': 'true' }, el('span', { class: 'wc-sp-b' }, schritt2 ? 'besprechen' : ''), el('span', {}, 'Etappe'), el('span', {}, 'falsch'), el('span', { class: 'wc-sb' }, el('span', {}, 'St.1'), el('span', {}, 'St.2'), el('span', {}, 'St.3')), el('span', { class: 'wc-sp-a' })),
         el('ul', { class: 'wc-el eb-etappen' }, ...es.map((e) => etappeZeile(f, e, art))), art === 'zb' ? rest(f) : null] : null);
   };
   const bereich = (art, titel, hinweis, liste, obenIds, leer) => {
@@ -8285,6 +8302,12 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
           el('a', { href: `#/kind/${kindId}-wackelt-besprechung-${b.id}`, 'aria-label': `Besprechung vom ${bTag(b.angelegt_am)} ansehen` }, 'Ansehen')); }))
         : S.frL?.fehler ? el('p', { class: 'small' }, `Konnte nicht geladen werden: ${S.frL.fehler.message} `, el('button', { type: 'button', class: 'secondary', onclick: () => { S.frL = null; S.fr = false; auf(); } }, 'Erneut versuchen'))
         : el('p', { class: 'small muted' }, 'lädt …')) : null); };
+  // 0.99.9: Abstand der stehenbleibenden Kopfzeile einer offenen Etappe = Unterkante der festen Kopfleiste der App
+  const breitW = () => matchMedia('(min-width: 760px)').matches;
+  const kopfHoehe = () => { const h = document.querySelector('header.top'); const pos = h ? getComputedStyle(h).position : ''; wurzel.style.setProperty('--wc-top', (h && (pos === 'sticky' || pos === 'fixed') ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0) + 'px'); };
+  addEventListener('resize', () => { if (da()) kopfHoehe(); });
+  let kopfRaf = 0; addEventListener('scroll', () => { if (!kopfRaf) kopfRaf = requestAnimationFrame(() => { kopfRaf = 0; if (da()) kopfHoehe(); }); }, { passive: true }); // die Kopfleiste ist beim Scrollen etwas höher als im Ruhezustand
+  if (typeof ResizeObserver === 'function') { const hk = document.querySelector('header.top'); if (hk) { const ro = new ResizeObserver(() => { if (da()) kopfHoehe(); else ro.disconnect(); }); ro.observe(hk); } } // die Kopfleiste ändert ihre Höhe nach dem ersten Zeichnen (Kinder-Leiste, Schrift)
   function zeichne() {
     if (!da() && wurzel.isConnected) return;
     const fl = fluege(); const obenL = fl.filter((f) => oben(f).length).map((f) => [f, oben(f)]); const obenIds = new Set(obenL.map(([f]) => f.einheit_id));
@@ -8294,6 +8317,9 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     lernErsetze(wurzel,
       el('p', { class: 'wc-leg0' }, `${lt() ? `Letzte ${lt()} Lerntage` : 'Im Fenster'}${von}. Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.${fl.some((f) => s3Flug(f)) ? ' ✓ gelandet am · ↻ = Wiederholung Nr. · Aufg. = alle bearbeiteten Aufgaben.' : ''}`),
       el('p', { class: 'wc-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
+      schritt2 && S.d.besprechung?.offen ? (() => { const bo = S.d.besprechung.offen; const n = Number(bo.etappen) || 0; // 0.99.9: sichtbar machen, dass eine Besprechung offen ist (nur Felder aus cockpit_lesen: etappen, besprochen, angelegt_am; „von“ liefert der Server dort nicht)
+        return el('div', { class: 'wc-offene-b', role: 'status' }, el('span', {}, el('b', {}, 'Offene Besprechung: '), `${nEt(n)}, ${Number(bo.besprochen) || 0} besprochen${bo.angelegt_am ? ` · angelegt am ${bTag(bo.angelegt_am)}` : ''}`),
+          el('a', { class: 'wc-offene-link', href: `#/kind/${kindId}-wackelt-besprechung` }, 'Zur Besprechung')); })() : null,
       hilfeUnbekannt ? el('div', { class: 'wc-veraltet wc-hilfe-unbekannt', role: 'status' }, el('span', {}, 'Ob Besprechungen möglich sind, ist gerade nicht abrufbar – Auswahl und „Besprechung starten“ fehlen deshalb.'),
         el('button', { type: 'button', 'data-fk': 'hilfe', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen')) : null,
       S.lesefehler ? el('div', { class: 'wc-veraltet', role: 'alert' }, el('span', {}, ...S.offen2.map((o) => el('b', {}, o.text + ' ')), `Die Liste konnte nicht neu geladen werden (${S.lesefehler}) – sie zeigt noch den alten Stand.`),
@@ -8305,7 +8331,8 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
       lernErsetze(leiste, el('div', {},
         bo ? el('a', { class: 'wc-fort' + (n ? ' zweit' : ''), href: `#/kind/${kindId}-wackelt-besprechung` }, `Besprechung fortsetzen (${Number(bo.besprochen) || 0} von ${nb})`) : null,
         bo && !n ? null : el('button', { type: 'button', disabled: !n || S.nimmt, 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
-          S.nimmt ? 'Speichere …' : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
+          S.nimmt ? [el('span', { class: 'wc-dreh', 'aria-hidden': 'true' }), `Nehme auf … ${Math.min((S.fort?.i || 0) + 1, S.fort?.n || 1)} von ${S.fort?.n || 1}`] : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`))); }
+    kopfHoehe();
     if (fok && !fok.isConnected) (fokK ? wurzel.querySelector(`[data-fk="${CSS.escape(fokK)}"]`) : [...wurzel.querySelectorAll('button')].find((b) => b.className === fokKl && b.textContent === fokText))?.focus({ preventScroll: true }); // 0.99.4b: Fokus an Versuch und Aktion gebunden
   }
   zahlSetzen(); zeichne();
@@ -8337,7 +8364,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (hilfe === null) { lernErsetze(main, el('section', { class: 'card lr-konto-fehler', role: 'alert' }, el('p', {}, 'Stand gerade nicht abrufbar: Der Server hat nicht gesagt, welche Aktionen er kennt.'),
     el('div', { class: 'row' }, el('button', { type: 'button', class: 'secondary', onclick: () => { lernHilfeP = null; render(); } }, 'Erneut versuchen'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit')))); return; }
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
-  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null };
+  const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null, eb: new Set(), ab: new Set(), ebEin: false };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
   const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
@@ -8457,25 +8484,42 @@ async function lernBesprechungSeite(kindId, bid, live) {
     // 0.99.7 D (Wunsch 3.12.): Kopf der Etappen-Karte – Thema als Band (Farbe der aktiven Reiter) mit „n von m“, darunter „Etappe“, Titel als größte Zeile,
     // „kann“-Satz gedämpft, der Grund als Marke in der Fehlerfarbe, zwei echte Knöpfe „Erklärung“ und „Regel“ (je halbe Breite)
     const nebenbei = [lesend && e.besprochen_am ? `besprochen am ${lernBsTag(e.besprochen_am)}` : null, lesend && e.nachpruefung ? lernNpText(e.nachpruefung) : null].filter(Boolean).join(' · ');
-    return el('section', { class: 'bs-block eb-abschnitt', id: `bs-${i}`, 'aria-label': titel },
-      el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, e.flug || 'Thema'), el('small', { class: 'bs-band-n eb-fzahl' }, `${i + 1} von ${(alle || []).length || 1}`)),
-      el('div', { class: 'eb-etappen eb-etappe bs-etappe' },
-      el('small', { class: 'bs-etl' }, 'Etappe'), el('h3', {}, titel),
-      e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
-      e.stufe || nebenbei ? el('p', { class: 'bs-grund' }, e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null) : null,
-      el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
-        regelKnopf(e)),
-      fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map((a, j) => el('li', { class: 'bs-a eb-aufgabe' },
-        el('div', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(a.stufe))), 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
-          Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
-        ...aufgabeTerm(a), ...wegZeile(`f:${k}:${a.id ?? j}`, a)))) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
-      n ? el('div', { class: 'bs-neu' }, el('div', { class: 'bs-neu-k' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null,
-          el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.')),
-        ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
-        ...wegZeile(`n:${k}`, n)) : null),
-      offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null,
-      LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen') : null);
+    // 0.99.9 (Wunsch des Nutzers): jede Etappe ist eine Karte mit Kopfzeile (Flug-Band, Titel mit Pfeil, Fehlerstufe, Zustand, Zahl der Fehler-Aufgaben, „Besprochen“) und standardmäßig ZUGEKLAPPT;
+    // Aufgaben sind einzeln aufklappbar. Der Zustand (S.eb, S.ab) bleibt beim Neuzeichnen, nach „Besprochen“ und „Wieder öffnen“. „Besprochen“ steht im Kopf (ohne Aufklappen erreichbar).
+    const auf = S.eb.has(k); const bid = `bs-in-${i}`;
+    const kurz = (a) => { const t = String(a.frage?.text || a.frage?.schablone || 'Bordkarte').replace(/\s+/g, ' ').trim(); return t.length > 70 ? t.slice(0, 69) + '…' : t; };
+    const aufgabe = (a, j) => { const id = `f:${k}:${a.id ?? j}`; const ao = S.ab.has(id); const st = a.stufe ? Math.min(3, Math.max(1, Number(a.stufe))) : null;
+      return el('li', { class: 'bs-a eb-aufgabe' + (ao ? ' offen' : '') },
+        el('button', { type: 'button', class: 'bs-ak', 'aria-expanded': String(ao), 'data-k': id, onclick: () => { if (ao) S.ab.delete(id); else S.ab.add(id); zeichne(); } },
+          el('span', { class: 'bs-nr' }, `Aufgabe ${j + 1}`, a.stufe ? el('span', { class: 'bs-s s' + st, 'aria-label': `Stufe ${a.stufe}` }, `Stufe ${a.stufe}`) : null,
+            Number(a.falsch) > 1 ? el('span', { class: 'bs-mal' }, `${a.falsch}× falsch`) : null, a.selbst_berichtigt ? el('span', { class: 'bs-mal' }, 'selbst berichtigt') : null),
+          ao ? null : el('span', { class: 'bs-kurz' }, lernMathe(kurz(a)))),
+        ao ? el('div', { class: 'bs-ab' }, ...aufgabeTerm(a), ...wegZeile(id, a)) : null); };
+    const neuA = () => { if (!n) return null; const id = `n:${k}`; const ao = S.ab.has(id);
+      return el('div', { class: 'bs-neu' + (ao ? ' offen' : '') },
+        el('button', { type: 'button', class: 'bs-ak bs-neu-k', 'aria-expanded': String(ao), 'data-k': id, onclick: () => { if (ao) S.ab.delete(id); else S.ab.add(id); zeichne(); } },
+          el('span', { class: 'bs-nr' }, 'Neue Aufgabe zum Ausprobieren', n.stufe ? el('span', { class: 'bs-s s' + Math.min(3, Math.max(1, Number(n.stufe))), 'aria-label': `Stufe ${n.stufe}` }, `Stufe ${n.stufe}`) : null),
+          ao ? null : el('span', { class: 'bs-kurz' }, lernMathe(kurz(n)))),
+        ao ? el('div', { class: 'bs-ab' }, el('small', {}, 'Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.'),
+          ...aufgabeTerm(n), n.schon_gesehen_am ? el('p', { class: 'bs-gesehen' }, `Keine ungesehene Aufgabe gefunden: schon einmal gesehen am ${lernBsTag(n.schon_gesehen_am)}.`) : null,
+          ...wegZeile(id, n)) : null); };
+    return el('section', { class: 'bs-block', id: `bs-${i}`, 'aria-label': titel }, // 0.99.9 g: das Flug-Band steht einmal je Flug (bs-fgruppe), die Etappe ist die Karte darunter
+      el('div', { class: 'eb-etappen eb-etappe bs-etappe' + (auf ? ' offen' : '') },
+        el('div', { class: 'bs-kz' }, el('h3', {}, el('button', { type: 'button', class: 'bs-ek', 'aria-expanded': String(auf), 'aria-controls': bid, 'data-k': k + ':auf', onclick: () => { if (auf) S.eb.delete(k); else S.eb.add(k); zeichne(); } }, titel)),
+          offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null), // kompakt rechts in der Kopfzeile
+        el('p', { class: 'bs-grund' }, ...[e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null,
+          el('span', { class: 'bs-zst' }, e.besprochen_am ? 'besprochen' : 'offen'), el('span', { class: 'bs-zn' }, `${fa.length} ${fa.length === 1 ? 'Fehler-Aufgabe' : 'Fehler-Aufgaben'}`)].filter(Boolean).flatMap((x, j) => (j ? [' · ', x] : [x]))),
+        LERN_BESPR_NEHMEN_AN && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
+        auf ? el('div', { class: 'bs-in', id: bid },
+          e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
+          el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),
+            regelKnopf(e)),
+          fa.length ? el('ol', { class: 'bs-aufg eb-aufgaben' }, ...fa.map(aufgabe)) : el('p', { class: 'small muted' }, 'Keine Fehler-Aufgaben.'),
+          neuA()) : null));
   };
+  // 0.99.9 g: Flug als Gruppenkopf EINMAL je Flug (aufeinanderfolgende Etappen desselben Flugs), darunter die Etappen-Karten; besprochene Etappen bleiben in ihrer Gruppe
+  const gruppen = (es) => { const out = []; let cur = null; es.forEach((e, i) => { const f = e.flug || 'Thema'; if (!cur || cur.f !== f) { cur = { f, items: [] }; out.push(cur); } cur.items.push(block(e, i, es)); });
+    return out.map((g) => el('section', { class: 'bs-fgruppe eb-abschnitt', 'aria-label': `Flug ${g.f}` }, el('div', { class: 'bs-band eb-flug' }, el('span', { class: 'bs-band-t eb-fname' }, g.f), el('small', { class: 'bs-band-n eb-fzahl' }, nEt(g.items.length))), ...g.items)); };
   const fruehere = () => { const l = Array.isArray(S.d.fruehere) ? S.d.fruehere : []; if (!l.length) return null;
     return el('section', { class: 'wc-frueh bs-frueh', 'aria-label': 'Frühere Besprechungen' }, el('button', { type: 'button', 'aria-expanded': String(!!S.fr), onclick: () => { S.fr = !S.fr; zeichne(); } }, el('i', { 'aria-hidden': 'true' }, '▸'), `Frühere Besprechungen · ${l.length}`),
       S.fr ? el('div', { class: 'wc-fl2' }, ...l.map((b) => { const n = Number(b.etappen) || 0;
@@ -8489,17 +8533,18 @@ async function lernBesprechungSeite(kindId, bid, live) {
     if (!b) { lernErsetze(wurzel, el('section', { class: 'bs-leer card' }, el('p', {}, 'Gerade gibt es keine offene Besprechung. Etappen im Cockpit ankreuzen und „Besprechung starten“.')), fruehere(), toast);
       lernErsetze(leiste, el('div', {}, el('span', {}, ''), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit'))); return; }
     const es = b.etappen || []; const fertig = es.filter((e) => e.besprochen_am).length; const mit = !!S.panel && breit.matches;
+    if (!S.ebEin && es.length) { S.ebEin = true; if (es.length === 1) S.eb.add(ek(es[0])); } // genau eine Etappe: gleich offen
     const pe = S.panel ? es.find((e) => ek(e) === S.panel.k) : null; if (S.panel && !pe) S.panel = null;
     const nA = es.reduce((a, e) => a + (e.fehler_aufgaben || []).length, 0);
     lernErsetze(wurzel, S.veraltet ? el('div', { class: 'wc-veraltet bs-veraltet', role: 'alert' }, el('span', {}, ...(S.veraltet.texte || []).map((x) => el('b', {}, x + ' ')), `Die Seite konnte nicht neu geladen werden (${S.veraltet.fehler}) – sie zeigt noch den alten Stand.`),
         el('button', { type: 'button', onclick: neuLaden }, 'Erneut laden')) : null,
       el('div', { class: 'bs-raster' + (mit ? ' mit' : '') },
         el('aside', { class: 'bs-liste', 'aria-label': 'Etappen dieser Besprechung' }, el('h2', {}, 'Etappen'), el('ol', {}, ...es.map((e, i) => el('li', {},
-          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
+          el('a', { href: `#bs-${i}`, title: e.titel || '', 'aria-label': `${e.titel || lernZielName(e.lernziel)}${e.besprochen_am ? ' (besprochen)' : ''}`, onclick: (ev) => { ev.preventDefault(); if (!e.besprochen_am || S.lesend) { S.eb.add(ek(e)); zeichne(); } wurzel.querySelector(`#bs-${i}`)?.scrollIntoView({ block: 'start' }); } },
             el('span', { class: 'bs-n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 'bs-t' }, e.titel || lernZielName(e.lernziel)), e.besprochen_am ? el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓') : null))))),
         el('div', {}, el('div', { class: 'bs-kopf' }, el('p', {}, `Besprechung vom ${lernBsTag(b.angelegt_am)} · ${S.lesend ? 'abgelegt, nur zum Lesen · ' : ''}${nEt(es.length)} · ${nA} ${nA === 1 ? 'Aufgabe' : 'Aufgaben'} aus dem Cockpit, dazu je Etappe eine neue.`)),
           el('p', { class: 'bs-info' }, el('a', { href: '#/info/besprechen' }, 'So geht Besprechen ›')),
-          ...es.map(block),
+          ...gruppen(es),
           !S.lesend && es.length && fertig === es.length ? el('div', { class: 'bs-alle' }, el('b', {}, 'Alle besprochen.'), el('button', { type: 'button', onclick: zumCockpit }, 'Zurück zum Cockpit')) : null,
           S.lesend ? null : fruehere()),
         mit ? el('aside', { class: 'bs-panel', 'aria-label': 'Erklärung der Etappe' }, ...panelInhalt(pe)) : null),
@@ -9650,7 +9695,7 @@ let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die S
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.
 // Eine neu geöffnete Seite übernimmt laufende Aufträge (Einheit steht auf „speichert“ mit dem gesendeten Wert); der Abschluss wird im Speicher angewendet und an die jeweils offene Seite gemeldet.
 let lernEiS = null; // { tok, saved, draft, U, gen, seite }
-function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (!lernEiS || lernEiS.tok !== tok) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
+function lernEiSitzung() { const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS && lernEiS.tok !== tok) lernEinstEntwurfVergessen(); /* 1433: Zugang geändert, ohne dass lernSitzungPruefen() davor lief (zweiter Tab): die ALTE Sitzung erst beenden (Dialoge zu, Timer ab, Entwurf weg), dann die neue anlegen */ if (!lernEiS) lernEiS = { tok, saved: {}, draft: {}, U: new Map(), gen: 0, seite: null, ende: false, dialoge: new Set(), warten: new Set() }; return lernEiS; }
 function lernEinstEntwurfVergessen() { const S = lernEiS; lernEiEntwurf = null; lernEiS = null; if (S) { S.ende = true; for (const f of [...S.dialoge]) f(false); for (const f of [...S.warten]) f(); S.dialoge.clear(); S.warten.clear(); } } // Sitzungsende (Zugangswechsel/Abmelden): offene Dialoge zu (Antwort „nein“), wartende Timer abgebrochen, laufende Aufträge verworfen (aktiv() = false) // Zugangswechsel/Abmelden: der Entwurf gehört zur Sitzung und wird geleert (lernSitzungPruefen)
 let lernEiEntwurf = null; // ungespeicherte Eingaben { schluessel: { wert, basisWert, basisRev } }: bleiben beim Verlassen (auch per Browser-Zurück) im Speicher der Seite und werden beim Wiederkommen angeboten
 document.addEventListener('click', (ev) => {
@@ -9658,6 +9703,13 @@ document.addEventListener('click', (ev) => {
   const a = ev.target.closest?.('a[href^="#"], #btn-back, #tabs button, #areas a'); if (!a || (a.matches('a[href]') && (a.target || a.getAttribute('href') === location.hash))) return;
   ev.preventDefault(); ev.stopImmediatePropagation(); w.fragen(() => { w.frei = true; a.click(); });
 }, true);
+// 1433: Zugang in einem anderen Tab geändert (Speicherereignis auf dem Zugangsschlüssel – App „ks_token“, Schule „lern_token“; ev.key === null = alles geleert): die offene Einstellungsseite des alten Zugangs endet sofort (Sitzung, Dialoge, Timer, Entwurf), die Ansicht wird neu aufgebaut.
+addEventListener('storage', (ev) => {
+  if (ev.key !== null && typeof TOKEN_KEY !== 'undefined' && ev.key !== TOKEN_KEY) return;
+  const S = lernEiS; if (!S) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (tok === S.tok) return;
+  const sichtbar = !!(lernEiWache && lernEiWache.da()); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null;
+  if (sichtbar && typeof render === 'function') render();
+});
 addEventListener('beforeunload', (ev) => { const w = lernEiWache; if (w && w.da() && !w.frei && w.dirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 // Bestätigungsdialog (Einstellungsseite und Besprechung): sitzung = { dialoge: Set } bindet ihn an eine Sitzung (Sitzungsende schließt ihn mit „nein“); beiAnsichtwechsel schließt ihn, wenn die Adresse wechselt
 function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = null, beiAnsichtwechsel = false }) {
@@ -9774,7 +9826,8 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const fokusOrt = () => document.activeElement?.dataset?.ei || null;
   const fokusSetzen = (ids) => { for (const id of [ids].flat().filter(Boolean)) { const e = wurzel.querySelector(`[data-ei="${CSS.escape(id)}"]:not(:disabled)`); if (e) { e.focus({ preventScroll: true }); return; } } };
   const gesamtDirty = () => regeln.some(beschaeftigt);
-  lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben' }).then((ok) => { if (ok) { lernEiEntwurf = null; weiter(); } }) };
+  // 1433: Der Verlassen-Dialog gehört zur Sitzung (Zugangswechsel/Abmelden/Sitzungsende schließen ihn mit „nein“, ebenso ein Wechsel der Adresse) und seine Fortsetzung prüft vor dem Verwerfen des Entwurfs und vor dem Weitergehen noch einmal: gleiche Sitzung, gleicher Zugang, dieselbe Seite.
+  const wache = lernEiWache = { da, frei: false, dirty: gesamtDirty, fragen: (weiter) => lernEiDialog({ titel: 'Nicht gespeicherte Änderungen', koerper: [el('p', {}, 'Es gibt Einstellungen, die noch nicht gespeichert sind. Beim Verlassen gehen sie verloren.')], ja: 'Verlassen', nein: 'Hier bleiben', sitzung: S, beiAnsichtwechsel: true }).then((ok) => { if (!ok || !aktiv() || lernEiWache !== wache || !wache.da()) return; lernEiEntwurf = null; weiter(); }) };
 
   // Plus/Minus rechnen IMMER aus dem aktuellen Entwurf (draft) zum Zeitpunkt des Klicks – nie aus einer beim Zeichnen gemerkten Kopie.
   const knopfStand = (r, u) => { const v = draft[r.schluessel], ok = num(v) || (leer(r) && num(r.standard)), g = gesp(u); return { minus: g || !ok || (num(v) && v <= r.min), plus: g || !ok || (num(v) && v >= r.max) }; };

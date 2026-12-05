@@ -3987,7 +3987,7 @@ details.lr-woerter > summary::-webkit-details-marker { display: none; }
 .lern-info-tipp { background: transparent; border: 1px dashed var(--accent); border-left-width: 4px; }
 .lern-info-zitat { font-style: italic; }
 .lern-info-inhalt ol { margin: 4px 0 0; padding-left: 1.4em; display: grid; gap: 2px; }
-.lern-info-inhalt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.lern-info-inhalt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; line-height: 1.25; }
 .lern-info-kinder { margin-top: 8px; }
 .bs-info, .wc-info { margin: 0 0 8px; }
 .bs-info a, .wc-info a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -5608,6 +5608,8 @@ body.lw-kopf-schlank header.top { padding-top: calc(3px + env(safe-area-inset-to
 /* 1280: drei Kinder mit „Schulart · Klasse“ + Reiter + Knöpfe in einer Zeile – Pfeile entfallen (Alt+←/→ bleibt) */
 .lw-schlank .lw-k-pfeil { display: none; }
 @media (min-width: 1100px) { .lw-schlank .lern-reiter a { padding: 0 12px; } .lw-schlank .lw-k-chip { padding-right: 12px; } header.top > .lern-kind-kopf.lw-schlank { gap: 6px 12px; } }
+/* 0.99.9: Reiterleiste bei 360 px war rund 18 px zu breit (Überblick · Was wackelt mit Zahl · Lehrplan neben dem Zurück-Knopf): auf schmalen Handys engere Abstände und 15 px Schrift, Tippfläche bleibt 44 px hoch */
+@media (max-width: 385px) { .lw-schlank .lern-reiter { gap: 2px; padding-left: 0; padding-right: 0; } .lw-schlank .lern-reiter a { padding: 0 3px; font-size: 15px; } .lern-reiter .lw-zb { margin-left: 4px; } }
 header.top .lw-schlank .lern-kind-kopf-knoepfe .lern-einstellen { height: 44px; min-height: 44px; min-width: 44px; box-sizing: border-box; }
 header.top .lw-schlank .btn.lern-start { min-height: 44px; }
 @media (max-width: 1099px) { body.lw-kopf-schlank header.top { align-items: flex-start; } }
@@ -6925,3 +6927,168 @@ button.ei-gefahr { background: var(--err); border-color: var(--err); color: #fff
 .bs-weg { background: none; border: 0; padding: 4px 0; border-radius: 0; }
 .bs-neu { background: none; border-radius: 0; margin: 12px 0 0 0; padding: 4px 0 2px 10px; border-left: 2px dotted #5E7F6B; }
 .bs-neu-k { color: var(--text); }
+
+/* ---------- 0.99.9 „Was wackelt“: Knöpfe in der Etappenzeile, Ebenen auf einen Blick (Wunsch des Nutzers nach echter Benutzung) ---------- */
+.wc-pf { font-size: 22px; line-height: 1; color: var(--accent); cursor: pointer; }
+.wc-ra { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px 10px 44px; }
+.wc-ra button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; font-weight: 650; line-height: 1.2; }
+.wc-ra button.wc-prim { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
+.wc-ra button.wc-prim.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.wc-ra button.wc-beob { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.wc-ra button[disabled] { opacity: .7; }
+.wc-fkopf { position: sticky; top: var(--wc-top, 0px); z-index: 2; margin: 0 -12px 4px; padding: 6px 12px; background: #f9f7f0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.25; display: grid; gap: 1px; }
+.wc-fk1 { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wc-fk2 { font-size: 12px; font-weight: 600; color: var(--muted); }
+@media (min-width: 760px) { .wc-ra { padding-left: 60px; } }
+.wc-bereich { overflow: clip; } /* statt hidden: hidden macht den Abschnitt zum Scroll-Container, dann bleibt die Überschrift der offenen Etappe nicht stehen */
+.wc-offene-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 14px; line-height: 1.35; }
+.wc-offene-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* ---------- 0.99.9 Besprechungsseite: Etappen als aufklappbare Karten, Aufgaben einzeln aufklappbar ---------- */
+.bs-ek { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.bs-ek::before { content: '▸'; flex: none; width: 24px; text-align: center; font-size: 20px; line-height: 1.2; color: var(--accent); }
+.bs-ek[aria-expanded="true"]::before { content: '▾'; }
+.bs-etappe h3 { margin: 0; }
+.bs-zst, .bs-zn { font-size: 13px; color: var(--muted); }
+.bs-ra { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 6px; } .bs-ra .bs-fertig { margin: 0; min-height: 44px; }
+.bs-in { padding-top: 4px; }
+.bs-ak { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 6px 0 6px 24px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; position: relative; }
+.bs-ak::before { content: '▸'; position: absolute; left: 4px; top: 8px; font-size: 16px; color: var(--accent); }
+.bs-ak[aria-expanded="true"]::before { content: '▾'; }
+.bs-kurz { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--muted); }
+.bs-ab { padding: 0 0 8px 24px; }
+/* 0.99.9: sofortige Rückmeldung bei Speichern (Besprechung starten/hinzufügen, Besprochen, Beobachten): gesperrt, abgedunkelt, kleiner Drehkreis */
+@keyframes wc-dreh { to { transform: rotate(360deg); } }
+.wc-dreh, button[aria-busy="true"]::before { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: wc-dreh .8s linear infinite; vertical-align: -2px; flex: none; }
+button[aria-busy="true"]::before { content: ''; }
+.wc-leiste button[aria-busy="true"], .wc-ra button[aria-busy="true"], .bs-fertig[aria-busy="true"] { filter: brightness(.82); cursor: progress; opacity: 1; display: inline-flex; align-items: center; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .wc-dreh, button[aria-busy="true"]::before { animation: none; border-right-color: currentColor; } }
+.wc-leiste button[aria-busy="true"]:disabled { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bs-etappe .bs-grund { display: block; line-height: 1.6; } .bs-etappe .bs-grund .bs-marke { display: inline-block; }
+
+/* ======== 0.99.9 g (NUR unter 760 px; ab 760 px bleibt die Darstellung wie in 0.99.8): feste Schriftstufung FLUG > ETAPPE > AUFGABE und kompakte Zeilen (Was wackelt, Überblick, Besprechungsseite) ========
+   Flug 17,5 px fett im getönten Band mit ✈, Etappe 15 px halbfett (Einrückung 12 px, Linie grün), Aufgabe 14 px normal (Einrückung +12 px, gepunktete Linie).
+   Auf der Besprechungsseite bleibt der Aufgabentext gut lesbar (17 px): dort trägt die Struktur (Gruppenkopf, Einrückung, Linien), nicht die Verkleinerung. */
+@media (max-width: 759px) {
+  .eb-fname { font-size: 17.5px; font-weight: 700; }
+  .eb-etappen { margin-left: 12px; }
+  /* ---- Was wackelt ---- */
+  .wc-agk .wc-agn { font-size: 17.5px; font-weight: 700; }
+  .wc-agk.eb-flug { padding: 5px 10px; row-gap: 0; }
+  .wc-spalten { display: none; }
+  .wc-el.eb-etappen { margin-left: 12px; }
+  .wc-e { border-top: 1px solid #EDE8DB; }
+  .wc-z { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 4px; align-items: start; padding: 0 10px 0 0; min-height: 0; }
+  .wc-z .wc-ck { grid-column: 1; grid-row: 1; width: 30px; height: 44px; align-self: start; font-size: 18px; }
+  .wc-z .wc-tt { grid-column: 2; grid-row: 1; min-width: 0; }
+  .wc-z .wc-zahl { grid-column: 3; grid-row: 1; align-self: start; padding-top: 5px; text-align: right; white-space: nowrap; }
+  .wc-z .wc-zahl b, .wc-z .wc-zahl span { display: inline; font-size: 13px; } .wc-z .wc-zahl span { margin-left: 0; } .wc-z .wc-zahl span::before { content: ' · '; }
+  .wc-z .wc-fs { grid-column: 2 / -1; grid-row: 2; flex-basis: auto; padding: 0 0 4px; font-size: 12.5px; }
+  .wc-t { font-size: 15px; font-weight: 600; line-height: 1.25; min-height: 44px; padding: 3px 0; }
+  .wc-t .wc-ort { font-size: 12.5px; font-weight: 400; }
+  .wc-warum { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; margin-top: 0; }
+  .wc-warum .wc-z2, .wc-warum .wc-ueberf { display: inline; }
+  .wc-tx .wx-a { display: none; } .wc-s3p { padding: 2px 0 4px; font-size: 12.5px; color: var(--muted); } .wc-s3p .wx-a { display: inline; }
+  /* Knopfreihe: schlanke Pillen (sichtbar ~32 px, Tippfläche 44 px) */
+  .wc-ra { padding: 0 8px 4px 30px; gap: 6px; }
+  .wc-ra button, .bs-kz .bs-fertig { position: relative; isolation: isolate; min-height: 44px; padding: 0 14px; border: 0 !important; background: none !important; box-shadow: none; font-size: 14px; font-weight: 650; border-radius: 999px; }
+  .wc-ra button::after, .bs-kz .bs-fertig::after { content: ''; position: absolute; inset: 6px 0; z-index: -1; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+  .wc-ra button.wc-prim, .bs-kz .bs-fertig { color: var(--on-accent); } .wc-ra button.wc-prim::after, .bs-kz .bs-fertig::after { background: var(--accent); border-color: var(--accent); }
+  .wc-ra button.wc-prim.on { color: var(--accent); } .wc-ra button.wc-prim.on::after { background: var(--accent-soft); }
+  .wc-ra button.wc-beob { color: var(--text); }
+  .wc-ra button[aria-busy="true"], .bs-fertig[aria-busy="true"] { filter: none; } .wc-ra button[aria-busy="true"]::after, .bs-fertig[aria-busy="true"]::after { filter: brightness(.82); }
+  .wc-ra button[disabled]:not([aria-busy]) { opacity: .6; }
+  /* Panel und Aufgaben: eine Zeile je Aufgabe, Einzelheiten aufgeklappt */
+  .wc-panel { padding: 4px 8px 8px 12px; }
+  .wc-fkopf { font-size: 13px; }
+  .wc-f { display: block; margin-left: 0; padding: 0; border-top: 0; }
+  .wc-fd > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; cursor: pointer; }
+  .wc-fd > summary::-webkit-details-marker { display: none; }
+  .wc-fd > summary .wc-s { flex: none; }
+  .wc-fd:not([open]) > summary .wc-aufg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wc-fd > summary .wc-aufg { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.3; }
+  .wc-fd > summary .wc-zeit { flex: none; margin-left: auto; font-size: 12px; padding: 2px 6px; }
+  .wc-fd[open] > summary { align-items: flex-start; padding-top: 8px; }
+  .wc-fd .wc-l1 { padding-top: 0; }
+  .wc-f.eb-aufgabe .wc-aufg { font-size: 14px; font-weight: 400; }
+  .wc-f-in { padding: 0 0 6px 30px; } .wc-fd .wc-l2 { margin-left: 0; } .wc-fd .wc-grafik { margin-left: 0; }
+  .wc-fd[open] > summary .wc-zeit { margin-top: 2px; }
+  /* ---- Überblick: gleiche Stufung ---- */
+  .ks .kz.eb-flug .n { font-size: 17px; font-weight: 700; }
+  .ks .ke li { font-size: 15px; font-weight: 600; } .ks .ke li .r { font-weight: 400; }
+  .ks .eb-etappen, .ke { margin-left: 12px; }
+  /* ---- Besprechungsseite: Flug als Gruppenkopf, Etappe als Karte darunter, Aufgabe groß ---- */
+  .bs-fgruppe { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 0 0 6px; margin: 0 0 12px; }
+  .bs-fgruppe > .bs-band.eb-flug { margin: 0 0 6px; padding: 0 12px; min-height: 44px; border-radius: 13px 13px 0 0; background: var(--accent-soft); color: var(--accent); }
+  .bs-fgruppe .bs-band-t { font-size: 17.5px; font-weight: 700; color: var(--accent); }
+  .bs-fgruppe .bs-band-t::before { content: '✈'; margin-right: 6px; font-weight: 400; }
+  .bs-block { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0 8px 4px 12px; scroll-margin-top: 150px; }
+  .bs-block + .bs-block { border-top: 1px solid #EDE8DB; }
+  .bs-etappe.eb-etappen { margin: 0; padding: 0 0 4px 10px; border-left: 2px solid var(--accent); }
+  .bs-block h3 { font-size: 16px; font-weight: 650; line-height: 1.25; margin: 0; }
+  .bs-kz { display: flex; align-items: center; gap: 8px; }
+  .bs-kz h3 { flex: 1 1 auto; min-width: 0; }
+  .bs-kz .bs-fertig { flex: none; width: auto; min-width: 0; margin: 0; }
+  .bs-ek { min-height: 44px; padding: 4px 0; }
+  .bs-etappe .bs-grund { margin: 0 0 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .bs-etl { display: none; }
+  .bs-in { padding: 2px 0 0 0; }
+  .bs-etappe .eb-aufgaben { margin: 4px 0 0 12px; padding-left: 10px; border-left: 2px dotted #5E7F6B; }
+  .bs-a.eb-aufgabe { font-size: 17px; color: var(--text); padding: 0; }
+  .bs-aufg .bs-nr { color: var(--text-muted); font-size: 13px; }
+  .bs-kurz { font-size: 16px; color: var(--text); }
+  .bs-term { font-size: 17px; line-height: 1.45; }
+  .wc-f.eb-aufgabe { padding: 0; } .wc-fd { margin: 0 !important; } .wc-fd > summary { margin: 0 !important; }
+  .wc-z > .wc-sb { display: none; }
+  .wc-warum { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* Begründung am Handy auf zwei Zeilen */
+  .wc-t { min-height: 44px; }
+  .bs-ek, .bs-ek:hover, .bs-ek:focus, .bs-ek:active, .bs-ak, .bs-ak:hover, .bs-ak:focus, .bs-ak:active { background: none !important; box-shadow: none; } /* kein grauer Kasten um Etappentitel/Aufgabenzeile */
+  .bs-ek:focus-visible, .bs-ak:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+/* ======== ab 760 px: Darstellung wie 0.99.8 (große Stufen-Kästen, bisherige Größen), dazu die Neuerungen a–e: Knöpfe rechts in der Zeile, Flug-Gruppenkopf ======== */
+@media (min-width: 760px) {
+  .wc-z > .wc-fs { display: none; } .wc-s3p { display: none; }
+  .bs-fgruppe { margin: 0 0 16px; }
+  .bs-fgruppe > .bs-band.eb-flug { margin: 0 0 8px; border-radius: 9px; min-height: 44px; padding: 0 14px; }
+  .bs-fgruppe .bs-band-t::before { content: '✈'; margin-right: 6px; font-weight: 400; }
+  .bs-kz { display: flex; align-items: center; gap: 12px; } .bs-kz h3 { flex: 1 1 auto; min-width: 0; }
+  .bs-kz .bs-fertig { flex: none; width: auto; min-width: 180px; min-height: 48px; margin: 0; }
+  .bs-etl { display: none; }
+  .bs-ek, .bs-ek:hover, .bs-ak, .bs-ak:hover { background: none !important; }
+  .bs-a.eb-aufgabe { font-size: inherit; }
+  .wc-fd { grid-column: 2; margin: 0 !important; } .wc-fd > summary { list-style: none; display: flex; align-items: flex-start; gap: 8px; padding: 8px 0 0; margin: 0 !important; min-height: 0; cursor: default; } .wc-fd > summary.wc-l1 { padding-top: 8px; } .wc-fd > summary::-webkit-details-marker { display: none; }
+  .wc-fd > summary .wc-aufg { flex: 1; min-width: 0; } .wc-f-in { padding: 0; }
+}
+
+/* ======== ab 760 px, Wunsch des Nutzers: Kästchen vorn (mit Wort), Beobachten am Zeilenende, „in Besprechung“ farblich klar, aufgeklappte Etappe als EINE Einheit; keine Knopfreihe, keine stehenbleibende Überschrift ======== */
+.wc-ck-w, .wc-act-w, .wc-wpf, .wc-sp-b, .wc-sp-a { display: none; }
+@media (min-width: 760px) {
+  .wc-ra, .wc-fkopf, .wc-pf { display: none; }
+  .wc-ck-w { display: grid; } .wc-act-w { display: inline-flex; } .wc-wpf { display: inline-block; } .wc-sp-b, .wc-sp-a { display: block; }
+  .wc-spalten, .wc-z { grid-template-columns: 84px minmax(0, 1fr) 100px 212px 150px; column-gap: 8px; }
+  .wc-spalten .wc-sp-b { text-align: center; }
+  .wc-z .wc-ck-w { grid-column: 1; grid-row: 1; align-self: center; width: 84px; height: auto; min-height: 44px; place-items: center; align-content: center; gap: 0; }
+  .wc-ck-w small { font-size: 11.5px; line-height: 1.1; color: var(--muted); text-align: center; }
+  .wc-z .wc-act-w { grid-column: 5; grid-row: 1; align-self: center; justify-self: end; }
+  .wc-txa { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 650; cursor: pointer; text-align: right; }
+  .wc-txa { white-space: nowrap; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; padding: 0 12px; min-height: 36px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+  .wc-txa:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .wc-auge { display: inline-block; width: 15px; height: 9px; margin-right: 7px; border: 1.6px solid currentColor; border-radius: 50%; position: relative; vertical-align: -0.5px; }
+  .wc-auge::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: currentColor; }
+  .wc-ck-w.gew { border-radius: 10px; box-shadow: inset 0 0 0 2px var(--accent); } /* gewählt, noch nicht gespeichert: grüner Rahmen, nicht gefüllt */
+  .wc-ck-in { cursor: default; } .wc-ck-in .wc-hk { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; }
+  .wc-ck-in small { color: var(--accent); font-weight: 650; }
+  .wc-e.inb > .wc-kopf { background: #eaf3ec; }
+  .wc-e.inb .wc-inb { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+  /* aufgeklappte Etappe = eine Einheit: grüner Rahmen, getönte Kopfzeile, kräftigerer Titel; zugeklappt klare Trennlinie */
+  .wc-e { border-top: 1px solid #D9D3C4; }
+  .wc-e.offen { border: 1px solid var(--accent); border-radius: 10px; margin: 8px 6px 8px 0; background: var(--surface); overflow: clip; }
+  .wc-e.offen > .wc-kopf { background: #f1f6f2; }
+  .wc-e.offen .wc-panel { border-top: 1px solid #cfe0d3; }
+  .wc-t { font-size: 16px; font-weight: 650; } .wc-e.offen .wc-t { font-size: 17px; font-weight: 700; }
+  .wc-f.eb-aufgabe { font-size: 14px; }
+}
+/* alle Breiten: „in Besprechung“ farblich klar, aufgeklappte Etappe mit getöntem Kopf */
+.wc-e.inb > .wc-kopf { background: #eaf3ec; }
+.wc-e .wc-inb { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+.wc-e.offen > .wc-kopf { background: #f1f6f2; } .wc-e.inb.offen > .wc-kopf { background: #eaf3ec; }
+.wc-e.offen .wc-t { font-weight: 700; }

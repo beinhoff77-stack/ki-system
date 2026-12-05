@@ -1,6 +1,6 @@
 -- UEB-S2 – Überblick Stufe 2: Fragen/Weg je Wiederholung, Test- und Korrekturaufgaben „danach“, alte Landeregel, Schleifen (Probelauf – rollt am Ende ALLES zurück). Setzt UEB-S1 voraus.
 -- Erzeugt von tools/tests/ueb_s2_einspielen.py – nicht von Hand ändern. Test: tools/tests/ueb_s2_test.py. Schnittstelle: inhalte/plan/ueb-s2-schnittstelle.md.
--- Neu (nur lesen, jit off): schule.ueb_s2_spruenge(bigint) (md5 95e214dc5f6b7f656a239e33c3623cbd), schule.ueb_s2_etappen(bigint) (md5 9ff92a1e8180ec838bea3524335c8076), schule.ueb_s2_schleifen(bigint) (md5 8b42f7d296698cfb21d0db9c1358f09d), schule.ueb_s2_wdh_tage(bigint) (md5 207a4797654a3676e66ba887ff914243), schule.ueb_s2_karte(boolean, bigint) (md5 01baa1452615f2fe81d0d07d087f1fee)
+-- Neu (nur lesen, jit off): schule.ueb_s2_spruenge(bigint) (md5 95e214dc5f6b7f656a239e33c3623cbd), schule.ueb_s2_etappen(bigint) (md5 2d86cd2074a3e9b50e7ff39d4af3f7f7), schule.ueb_s2_schleifen(bigint) (md5 8b42f7d296698cfb21d0db9c1358f09d), schule.ueb_s2_wdh_tage(bigint) (md5 207a4797654a3676e66ba887ff914243), schule.ueb_s2_karte(boolean, bigint) (md5 01baa1452615f2fe81d0d07d087f1fee)
 -- Ersetzt GENAU EINE Funktion: schule.ueb_s1_karte(boolean, bigint) – md5 fc6697048a259ce84258827dc47b4426 (UEB-S1) -> 8a4381ca3058f619b96360edd98cac04 (leitet an ueb_s2_karte weiter).
 -- api.schule_reise_karte und alle UEB-S1-Funktionen außer ueb_s1_karte bleiben Byte für Byte unberührt; schule.reise_karte, schreibende Funktionen, Regeln und die Edge ebenso.
 -- Bindung: ueb_s1_etappen 58d9a5d3dbfa679c5bc918cf8d42b404, ueb_s1_wdh_tage 0286ace01690a5dc41f2454d189825ac, ueb_s1_r3 84b996383696c81fe4ef6442aec00458 (md5(prosrc), UEB-S1-Stand);
@@ -15,9 +15,9 @@ begin
   foreach d in array array['api.schule_reise_karte(text, jsonb)', 'schule.reise_karte(bigint)', 'schule.karte_ziel(bigint, text)', 'schule.versuch_wertung(schule.versuch)', 'schule.thema_einheit(bigint)', 'schule.ist_leiter(text)', 'schule.karte_wdh_in(schule.karte_stand)', 'schule.ueb_s1_etappen(bigint)', 'schule.ueb_s1_wdh_tage(bigint)', 'schule.ueb_s1_r3(bigint)', 'schule.ueb_s1_karte(boolean, bigint)'] loop
     if to_regprocedure(d) is null then fehler := fehler || format('Voraussetzung fehlt: %s', d); end if;
   end loop;
-  if exists (select 1 from (values ('karte_stand', 'gezaehlt'), ('karte_stand', 'wdh_fragen'), ('karte_stand', 'geoeffnet_am'), ('karte_stand', 'landung'), ('karte_stand', 'wdh_erlass'), ('karte_stand', 'eigene_loesungen'), ('aufgabe', 'pool'), ('aufgabe', 'variante_gruppe'), ('aufgabe', 'einheit_id'), ('versuch', 'anlauf'), ('versuch', 'richtig'), ('versuch', 'am'), ('versuch', 'testsitzung_id')) c(t, s)
+  if exists (select 1 from (values ('karte_stand', 'gezaehlt'), ('karte_stand', 'wdh_fragen'), ('karte_stand', 'geoeffnet_am'), ('karte_stand', 'landung'), ('karte_stand', 'wdh_erlass'), ('karte_stand', 'eigene_loesungen'), ('aufgabe', 'pool'), ('aufgabe', 'variante_gruppe'), ('aufgabe', 'einheit_id'), ('versuch', 'anlauf'), ('versuch', 'richtig'), ('versuch', 'am'), ('versuch', 'testsitzung_id'), ('regel_protokoll', 'am'), ('regel_protokoll', 'schluessel'), ('regel_protokoll', 'alt'), ('regel_protokoll', 'neu')) c(t, s)
               where not exists (select 1 from information_schema.columns x where x.table_schema = 'schule' and x.table_name = c.t and x.column_name = c.s)) then
-    fehler := fehler || text 'Voraussetzung fehlt: Spalten in karte_stand/aufgabe/versuch (WDH-R2 und W176 H3)'; end if;
+    fehler := fehler || text 'Voraussetzung fehlt: Spalten in karte_stand/aufgabe/versuch/regel_protokoll (WDH-R2, W176 H3, EINST-S1: schule.regel_protokoll)'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S2 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) is distinct from '58d9a5d3dbfa679c5bc918cf8d42b404' then
     fehler := fehler || text 'schule.ueb_s1_etappen(bigint) nicht im UEB-S1-Stand'; end if;
@@ -30,7 +30,7 @@ begin
   if zk = 'sonst' then fehler := fehler || text 'schule.ueb_s1_karte(boolean, bigint) weder im UEB-S1- noch im UEB-S2-Stand'; end if;
   zs := zs || case when to_regprocedure('schule.ueb_s2_spruenge(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) = '95e214dc5f6b7f656a239e33c3623cbd' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_spruenge(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
-  zs := zs || case when to_regprocedure('schule.ueb_s2_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) = '9ff92a1e8180ec838bea3524335c8076' then 'neu' else 'sonst' end;
+  zs := zs || case when to_regprocedure('schule.ueb_s2_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) = '2d86cd2074a3e9b50e7ff39d4af3f7f7' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_etappen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   zs := zs || case when to_regprocedure('schule.ueb_s2_schleifen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_schleifen(bigint)')) = '8b42f7d296698cfb21d0db9c1358f09d' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s2_schleifen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
@@ -163,7 +163,7 @@ as $function$
            case when jsonb_typeof(tsp.m->'s') = 'object' then (select coalesce(array_agg(x::timestamptz order by x::timestamptz), '{}'::timestamptz[])
                   from jsonb_array_elements_text(coalesce(tsp.m->'s'->(g.einheit_id::text || ':' || g.lernziel), '[]'::jsonb)) x where x::timestamptz > g.sitzt_am) end jt,
            (jsonb_typeof(tsp.m->'s') = 'object' and jsonb_typeof(tsp.m->'a') = 'array' and not (tsp.m->'a' ? (g.einheit_id::text || ':' || g.lernziel))) beleg_ok,
-           ((tsp.m->>'rw0')::int = 0 and not coalesce((select (q->'neu'->>'w') = '1' from jsonb_array_elements(case when jsonb_typeof(tsp.m->'rp') = 'array' then tsp.m->'rp' else '[]'::jsonb end) q
+           (jsonb_typeof(tsp.m->'rp') = 'array' and (tsp.m->>'rw0')::int = 0 and not coalesce((select (q->'neu'->>'w') = '1' from jsonb_array_elements(case when jsonb_typeof(tsp.m->'rp') = 'array' then tsp.m->'rp' else '[]'::jsonb end) q
                                                       where (q->>'am')::timestamptz <= g.sitzt_am order by (q->>'am')::timestamptz desc limit 1), false)
             and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(tsp.m->'rp') = 'array' then tsp.m->'rp' else '[]'::jsonb end) q
                              where (q->>'am')::timestamptz > g.sitzt_am and (q->'alt'->>'w' = '1' or q->'neu'->>'w' = '1'))) rf_ok,
@@ -306,7 +306,7 @@ $ux$;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_karte(boolean, bigint)')) is distinct from '8a4381ca3058f619b96360edd98cac04' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: ueb_s1_karte nicht umgestellt'; end if;
   if md5(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)'))) <> v_api0 then raise exception 'UEB-S2 ABBRUCH – nichts geändert: api.schule_reise_karte hat sich geändert'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_spruenge(bigint)')) is distinct from '95e214dc5f6b7f656a239e33c3623cbd' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_spruenge(bigint) nicht im Stand'; end if;
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) is distinct from '9ff92a1e8180ec838bea3524335c8076' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_etappen(bigint) nicht im Stand'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_etappen(bigint)')) is distinct from '2d86cd2074a3e9b50e7ff39d4af3f7f7' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_etappen(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_schleifen(bigint)')) is distinct from '8b42f7d296698cfb21d0db9c1358f09d' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_schleifen(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_wdh_tage(bigint)')) is distinct from '207a4797654a3676e66ba887ff914243' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_wdh_tage(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) is distinct from '01baa1452615f2fe81d0d07d087f1fee' then raise exception 'UEB-S2 ABBRUCH – nichts geändert: schule.ueb_s2_karte(boolean, bigint) nicht im Stand'; end if;

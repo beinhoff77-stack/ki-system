@@ -392,7 +392,14 @@ def weg_phase2(pg):
         mx, et = api6(pg)
         check(all(w['weg'] is None for e in et.values() for w in e['wdh']), 'wdh_rueckfall = 1: alles null')
         pg.sql("update schule.regel set wert = '0'::jsonb where schluessel = 'wdh_rueckfall';")
+        # Protokoll fehlt (rp = null) bei sonst belegbarem Aufstieg: überall null; ein erneutes Einspielen bricht ohne Änderung ab
+        pg.sql('alter table schule.regel_protokoll rename to regel_protokoll_weg;')   # nur im Nachbau
         mx, et = api6(pg)
+        check(all(w['weg'] is None for e in et.values() for w in e['wdh']), 'Protokoll fehlt: alles null')
+        pg.sql(E.paket(False), 'Voraussetzung fehlt')
+        pg.sql('alter table schule.regel_protokoll_weg rename to regel_protokoll;')
+        mx, et = api6(pg)
+        check([w['weg'] for w in et['o1']['wdh']][:2] == ['test', 'runde'], 'Protokoll wieder da: wie vorher')
         check([w['weg'] for w in et['o1']['wdh']][:2] == ['test', 'runde'], 'Regel wieder 0: wie vorher')
         # Protokoll: 1-Phase seit der Landung -> null; 1-Phase vor der Landung, vorbei -> belegt; Wert 1 zur Landung -> null
         pg.sql("insert into schule.regel_protokoll (am, schluessel, alt, neu) values (now() - interval '10 days', 'wdh_rueckfall', '{\"w\": 0}', '{\"w\": 1}'), (now() - interval '9 days', 'wdh_rueckfall', '{\"w\": 1}', '{\"w\": 0}');")

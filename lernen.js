@@ -9957,7 +9957,7 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
 const LERN_EINSTELLUNGEN_AN = false;
 // Zweiter Schalter (Urteil 1437, ab COCKPIT-S4 eingeschaltet): „Aus der Besprechung nehmen“ (Besprechungsseite und Knopf in „Was wackelt“). Bei false wird der Knopf nirgends gezeichnet, es geht kein Aufruf mit entfernen: true hinaus und der Sitzungsende-Haken dafür wird nicht registriert.
-const LERN_BESPR_NEHMEN_AN = true; // COCKPIT-S4: eingeschaltet, nachdem die Tests grün waren (Serverseite COCKPIT-S4 / Edge 0.10.5 ist live); bei false verhält sich die App wie auf helfer-app-knoepfe
+const LERN_BESPR_NEHMEN_AN = true; // COCKPIT-S4: eingeschaltet, nachdem die Tests grün waren (Serverseite COCKPIT-S4 / Edge 0.10.5 ist live); bei false verhält sich die App wie 0.99.11
 const lernEiDialog = lernFrageDialog;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.

@@ -13263,3 +13263,16 @@ test('S4 (19) „Auftrag verwerfen“: kein Schreibaufruf, Stand neu geladen, Au
   await kn.first().click(); const start = page.locator('.wc-leiste button'); assert.match(await start.innerText(), /Zur Besprechung hinzufügen · 1 gewählt/); await start.click(); await page.locator('.bs-block').first().waitFor();
   const c = s4Etappe(srv); assert.equal(c.length, n0 + 1); assert.equal(c.at(-1).etappen.length, 1); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); assert.equal(c.length, 2); assert.notEqual(c[0].anfrage_id, c[1].anfrage_id, 'neue anfrage_id'); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); await page.close();
 });
+// ---------- 0.99.12 ausgeliefert ohne Teil A (Gegenprüfung 1480): Schalter in der AUSGELIEFERTEN Datei false – Verhalten wie 0.99.11, auch gegen einen S4-fähigen Server ----------
+test('0.99.12 ausgeliefert: LERN_BESPR_NEHMEN_AN = false in lernen.js; gegen S4-Server kein Sammelaufruf (etappen), kein entfernen-Aufruf, kein Link „Aus der Besprechung nehmen“, Toast ohne wc-toast-s4, Aufnehmen Etappe für Etappe', async (t) => {
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Schalter aus'); assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_EINSTELLUNGEN_AN = false;/);
+  einstSchalterAn = false; besprSchalterAn = false; // Testserver liefert lernen.js unverändert (beide Schalter wie in der Datei)
+  try {
+    { const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt({ offenB: false, verzoegerungJe: s4Verz(0) })); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
+      const c = s4Etappe(srv); assert.equal(c.length, 2, 'je Etappe ein Aufruf'); assert.ok(c.every((x) => x.etappen === undefined && !('entfernen' in x) && !('besprechung_id' in x))); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); assert.equal(await page.locator('.bs-ra, .bs-raus').count(), 0);
+      assert.equal(await page.locator('.wc-toast-s4').count(), 0); assert.equal(await page.evaluate(() => LERN_BESPR_NEHMEN_AN), false); await page.close(); }
+    { const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt()); await page.locator('.wc-leiste a.wc-fort').waitFor(); assert.equal(await s4Kn(page, 'Stellenwert').count(), 0, 'kein Entfernen-Knopf'); await page.getByRole('button', { name: /Zur Besprechung: Stellenwert/ }).first().click(); await page.locator('.bs-block').first().waitFor();
+      assert.equal(s4Etappe(srv).length, 0, 'kein Schreibaufruf'); assert.equal(await page.locator('.wc-toast-s4').count(), 0); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); await page.close(); }
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
+});
+

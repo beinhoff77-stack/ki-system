@@ -9977,8 +9977,8 @@ const LERN_EINSTELLUNGEN_AN = false;
 const LERN_PROBE_SCHLUESSEL = 'lern.probe';
 (() => { try { const p = new URLSearchParams(location.search).get('probe'); if (p === 'einstellungen') sessionStorage.setItem(LERN_PROBE_SCHLUESSEL, 'einstellungen'); else if (p === 'aus') sessionStorage.removeItem(LERN_PROBE_SCHLUESSEL); } catch { /* kein Speicher: kein Merkmal */ } })();
 const lernEiAn = () => { if (LERN_EINSTELLUNGEN_AN) return true; try { return sessionStorage.getItem(LERN_PROBE_SCHLUESSEL) === 'einstellungen'; } catch { return false; } };
-// Zweiter Schalter (Urteil 1437, ab COCKPIT-S4 eingeschaltet): „Aus der Besprechung nehmen“ (Besprechungsseite und Knopf in „Was wackelt“). Bei false wird der Knopf nirgends gezeichnet, es geht kein Aufruf mit entfernen: true hinaus und der Sitzungsende-Haken dafür wird nicht registriert.
-const LERN_BESPR_NEHMEN_AN = true; // COCKPIT-S4: eingeschaltet, nachdem die Tests grün waren (Serverseite COCKPIT-S4 / Edge 0.10.5 ist live); bei false verhält sich die App wie 0.99.11
+// Zweiter Schalter (Urteil 1437, COCKPIT-S4, in 0.99.12 ausgeschaltet bis zur Freigabe von Teil A): „Aus der Besprechung nehmen“ (Besprechungsseite und Knopf in „Was wackelt“). Bei false wird der Knopf nirgends gezeichnet, es geht kein Aufruf mit entfernen: true hinaus und der Sitzungsende-Haken dafür wird nicht registriert.
+const LERN_BESPR_NEHMEN_AN = false; // 0.99.12: ausgeschaltet bis zur Freigabe von Teil A (Gegenprüfung 1480); die Tests schalten ihn über den Testserver ein, die ausgelieferte Datei verhält sich wie 0.99.11
 const lernEiDialog = lernFrageDialog;
 let lernEiWache = null; // { da(), dirty(), frei, fragen(weiter) } solange die Seite zu sehen ist
 // Sitzungsspeicher der Einstellungsseite: Entwürfe, gespeicherte Stände und die Zustände der Einheiten (inkl. LAUFENDER Aufträge) leben hier, nicht in der Seiteninstanz.

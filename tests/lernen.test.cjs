@@ -27,7 +27,7 @@ function inhaltStabil(datei) {
   return fs.readFileSync(datei, 'utf8');
 }
 const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
-let einstSchalterAn = true, besprSchalterAn = true, wdhMatrixAn = false; // wdhMatrixAn: Entwurf Wiederholungs-Matrix im Überblick (Schalter im Code standardmäßig aus)
+let einstSchalterAn = true, besprSchalterAn = true, wdhMatrixAn = false, wdhLeisteB = false; // wdhMatrixAn: Entwurf Wiederholungs-Matrix im Überblick (Schalter im Code standardmäßig aus)
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
@@ -39,7 +39,7 @@ before(async () => {
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
     // 0.99.8: Die Einstellungsseite ist im Code abgeschaltet (LERN_EINSTELLUNGEN_AN = false); ihre Tests laufen mit eingeschaltetem Schalter – nur der Testserver setzt ihn beim Ausliefern von lernen.js (einstSchalterAn = false für den Aus-Test)
-    if (name === '/lernen.js' && (einstSchalterAn || besprSchalterAn)) { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); if (besprSchalterAn) q = q.replace('const LERN_BESPR_NEHMEN_AN = false;', 'const LERN_BESPR_NEHMEN_AN = true;'); if (wdhMatrixAn) q = q.replace('const LERN_WDH_MATRIX_AN = false;', 'const LERN_WDH_MATRIX_AN = true;'); res.end(q); return; } // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
+    if (name === '/lernen.js' && (einstSchalterAn || besprSchalterAn)) { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); if (besprSchalterAn) q = q.replace('const LERN_BESPR_NEHMEN_AN = false;', 'const LERN_BESPR_NEHMEN_AN = true;'); if (wdhMatrixAn) q = q.replace('const LERN_WDH_MATRIX_AN = false;', 'const LERN_WDH_MATRIX_AN = true;'); if (wdhLeisteB) q = q.replace('const LERN_WDH_LEISTE_B = false;', 'const LERN_WDH_LEISTE_B = true;'); res.end(q); return; } // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
     res.end(fs.readFileSync(file));
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -10986,7 +10986,7 @@ const ksKurz = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate
 // Schuljahrstand des Servers je Schulart (schuljahr_stand.schularten); werte: { sa: { klasse: prozent } }
 const ksSj = (werte = { gym_by: { 5: 100, 6: 100, 7: 90, 8: 41, 9: 6, 10: 0 }, rs_by: { 5: 100, 6: 100, 7: 100, 8: 77, 9: 12, 10: 0 }, ib_myp: { 6: 100, 7: 96, 8: 30, 9: 3, 10: 0 } }) => ({ schularten: Object.fromEntries(Object.entries(werte).map(([sa, kl]) =>
   [sa, { klassen: Object.entries(kl).map(([k, pz]) => ({ klasse: Number(k), prozent: pz, etappen: { gesamt: 100, gelandet: pz }, fluege: { gesamt: 10, fertig: Math.round(pz / 10) }, haupt: sa === 'gym_by' && Number(k) === 8 })) }])) });
-function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false, sj = ksSj(), klasse = 8, tage = null, rkFeld = null, ckHeute = ksVor(0) } = {}) {
+function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, lerntage = [0, 1, 3, 9], lernstand = null, ckOpt = null, rkKaputt = false, alleLeer = false, sj = ksSj(), klasse = 8, tage = null, rkFeld = null, rkTop = null, ckHeute = ksVor(0) } = {}) {
   // 1410: das Cockpit liefert „heute“ (Ortstag des Kindes) – hier der Gerätetag der Tests; ckHeute: null = Feld fehlt
   const ck0 = ckOpt ? ckServer(ckOpt) : null;
   const ck = ck0 ? (a, e, d) => { const r = ck0(a, e, d); if (a === 'schule_cockpit_lesen' && r && typeof r === 'object' && r.fluege) { const x = { ...r }; if (ckHeute === null) delete x.heute; else x.heute = ckHeute; return x; } return r; } : null;
@@ -10998,6 +10998,7 @@ function ksServer({ stand = {}, etappenTage = [0, 1, 1, 3], stempel = {}, ziel, 
   const it = rk.daten.kontinente.flatMap((k) => k.fluege).find((f) => Number(f.thema_id) === 15);
   if (alleLeer) for (const k of rk.daten.kontinente) for (const f of k.fluege) Object.assign(f, { stufe: 'nicht_im_plan', im_plan: false, plan_platz: null, stempel: false, stempel_am: null, gelandet: 0, staedte: f.staedte.map((c) => ({ ...c, stand: 'offen' })) });
   for (const k of rk.daten.kontinente) for (const f of k.fluege) if (stempel[f.flug] !== undefined) f.stempel_am = stempel[f.flug] === null ? null : ksVor(stempel[f.flug]);
+  if (rkTop) rkTop(rk.daten);
   if (rkFeld) for (const k of rk.daten.kontinente) for (const f of k.fluege) rkFeld(f);
   const f = (a, e, d) => { if (rkKaputt && a === 'schule_reise_karte') throw new Error('Dienst gerade nicht erreichbar'); return rk.anpassen(a, e, d); }; f.neueAktionen = true;
   return { anpassen: f, daten: rk.daten, it };
@@ -12378,5 +12379,34 @@ test('ENTWURF Wiederholungs-Matrix im Überblick: Fotos vorher und nachher (390 
         await page.close();
       } finally { wdhMatrixAn = false; }
     }
+  }
+});
+
+// Wiederholungs-Leiste (Entwurf, Varianten A und B): erfundene Zahlen, zwei Fälle „entspannt“ und „Stau“
+function wmTageDaten(fall) {
+  const iso = (n) => { const e = new Date(); e.setDate(e.getDate() - n); return e.toISOString().slice(0, 10); };
+  const rm = 12; const neu = fall === 'stau' ? [8, 10, 8, 11, 9, 12, 9, 11, 12, 12, 13, 12, 13, 12, 13] : [6, 8, 7, 5, 9, 7, 6, 8, 7, 6, 9, 8, 7, 6, 8];
+  const aus = new Set([-4, -3].map((x) => x + 7)); let carry = 0; let rueck = [];
+  const tage = neu.map((n, i) => { const vor = i < 7, heute = i === 7; const ue = carry; const f = n + ue; const lern = !aus.has(i);
+    const inR = lern ? Math.min(f, rm) : 0; const gem = vor ? inR : heute ? Math.round(inR * 0.4) : 0; const lieg = f - inR; carry = lieg; rueck.push(lieg);
+    return { datum: iso(7 - i), lerntag: lern, neu_faellig: n, uebertrag: ue, in_runde: inR, gemacht: gem, liegen_geblieben: lieg, runde_max: rm }; });
+  const f7 = tage.slice(8).reduce((s, t) => s + t.neu_faellig, 0);
+  return { tage, rueckstand_heute: tage[7].liegen_geblieben, rueckstand_vor_7: tage[0].liegen_geblieben, abbau_lerntage: fall === 'stau' ? null : 0, faellig_7: f7, schaffbar_7: rm * 7, schleifen_anzahl: fall === 'stau' ? 3 : 0,
+    verteilung: { A: 20, B: 15, C: 22, D: 12, E: 3 } };
+}
+test('ENTWURF Wiederholungs-Leiste: Fotos Variante A und B (390 / 1280)', async (t) => {
+  fs.mkdirSync(WM_FOTOS, { recursive: true });
+  const faelle = [['stau', 1280, 900, 'A'], ['stau', 390, 844, 'A'], ['entspannt', 1280, 900, 'A'], ['stau', 1280, 900, 'B'], ['stau', 390, 844, 'B'], ['entspannt', 1280, 900, 'B']];
+  for (const [fall, b, h, v] of faelle) {
+    wdhMatrixAn = true; wdhLeisteB = v === 'B';
+    try {
+      const { page } = await ksOeffnen(t, b, h, { stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ckOpt: {}, rkTop: (d) => { d.wdh_tage = wmTageDaten(fall); } });
+      const nm = `wdh-leiste${v === 'B' ? '-B' : ''}`, suf = fall === 'entspannt' ? `${b}-entspannt` : `${b}`;
+      await page.locator('.kwl-kopf').waitFor();
+      await page.screenshot({ path: `${WM_FOTOS}/${nm}-zu-${suf}.png`, fullPage: true });
+      if (fall === 'stau') { await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor(); assert.equal(await page.locator('.kwl-b').count(), 15); assert.equal((await ksMasse(page)).quer, false, `${v}/${b}: kein Querrollen`);
+        await page.screenshot({ path: `${WM_FOTOS}/${nm}-auf-${suf}.png`, fullPage: true }); }
+      await page.close();
+    } finally { wdhMatrixAn = false; wdhLeisteB = false; }
   }
 });

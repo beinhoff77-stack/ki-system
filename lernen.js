@@ -1862,6 +1862,7 @@ const lernKsStern = () => el('span', { class: 'zk ft', title: 'Flugtest bestande
 // wieder_auf_am, aufgaben_bis, fehler_bis, aufgaben_danach, fehler_danach, wdh [5 × { status: bestanden|erlassen|dran|spaeter, fragen }], naechste_in (Lerntage).
 const LERN_WDH_MATRIX_AN = false;
 const LERN_WM_BST = ['A', 'B', 'C', 'D', 'E'];
+const LERN_WDH_LEISTE_B = false; // Entwurf: Variante B der Wiederholungs-Leiste („Antwort statt Zahlenreihe“); false = Variante A
 const lernWmZahl = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v) : null);
 const lernWmSchlechter = (x) => { const ab = lernWmZahl(x.aufgaben_bis), fb = lernWmZahl(x.fehler_bis), ad = lernWmZahl(x.aufgaben_danach), fd = lernWmZahl(x.fehler_danach);
   return ab > 0 && ad >= 2 && fd !== null && fb !== null && fd / ad - fb / ab >= 0.2; };
@@ -1888,6 +1889,56 @@ function lernWmZeile(x) { // eine kompakte Zeile je Etappe (Name · erste Landun
     el('span', { class: 'wm-bw', 'data-l': 'Wiederholung' }, boxen), el('span', { class: 'wm-nx', 'data-l': 'nächste in' }, nae === null ? '–' : String(nae)));
 }
 const lernWmKopf = () => el('li', { class: 'wm-kopf', 'aria-hidden': 'true' }, el('span', { class: 'wm-leg' }, 'Zahlen = Aufgaben / Fehler · nächste in = Lerntage'), el('span', {}, 'Etappe'), el('span', {}, 'erste Landung'), el('span', {}, 'bis zur Landung', el('small', {}, 'Aufg. / Fehler')), el('span', {}, 'danach', el('small', {}, 'Aufg. / Fehler')), el('span', {}, 'Wiederholung A–E'), el('span', {}, 'nächste in'));
+// ENTWURF „Wiederholung“-Leiste im Überblick (gleicher Schalter): gestern · heute · morgen, aufgeklappt 7 Lerntage zurück und 7 voraus als Balken.
+// Feld rk.wdh_tage = { tage: [15 × { datum, lerntag, neu_faellig, uebertrag, in_runde, gemacht, liegen_geblieben, runde_max }] } (Index 7 = heute; Zukunft = voraussichtlich).
+const lernWmTagKurz = (d) => { const x = new Date(String(d).slice(0, 10) + 'T12:00:00'); return Number.isNaN(x.getTime()) ? ['', ''] : [['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][x.getDay()], `${x.getDate()}.`]; };
+function lernWmLeiste(wt, offen, umschalten) {
+  const T = Array.isArray(wt?.tage) && wt.tage.length === 15 ? wt.tage : null; if (!T) return null;
+  const z = (v) => lernWmZahl(v) ?? 0; const faellig = (t) => z(t.neu_faellig) + z(t.uebertrag);
+  const [g, h, m] = [T[6], T[7], T[8]]; const rm = z(h.runde_max) || 10;
+  const stau = z(m.uebertrag); const mehr = faellig(m) > rm;
+  const worte = stau > 0 ? `Stau: ${stau} bleiben liegen` : 'passt';
+  const sum = T.slice(8).reduce((s, t) => s + z(t.neu_faellig), 0), schaff = rm * 7;
+  const zelle = (kl, titel, ...inhalt) => el('span', { class: 'kwl-t ' + kl }, el('b', {}, titel), ' ', ...inhalt);
+  const rot = (n, text) => (n > 0 ? el('span', { class: 'kwl-rot' }, `${n} ${text}`) : `0 ${text}`);
+  const kopf = el('button', { type: 'button', class: 'kwl-kopf', 'data-fk': 'h:wdh', 'aria-expanded': String(!!offen), onclick: umschalten },
+    el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, '↻'), el('span', { class: 'kwl-titel' }, 'Wiederholung'),
+    el('span', { class: 'kwl-tage' },
+      zelle('g', 'gestern', `${faellig(g)} fällig · ${z(g.gemacht)} gemacht · `, rot(z(g.liegen_geblieben), 'liegen')),
+      zelle('h', 'heute', `${faellig(h)} fällig `, el('small', {}, `(${z(h.neu_faellig)} neu + ${z(h.uebertrag)} Übertrag)`), ` · ${z(h.gemacht)} gemacht`),
+      zelle('m', 'morgen', `${z(m.neu_faellig)} neu + `, rot(z(m.uebertrag), 'liegen'), mehr ? el('small', { class: 'kwl-rot' }, ` · mehr als eine Runde (${rm})`) : null)),
+    el('span', { class: 'kwl-w' + (stau > 0 ? ' stau' : '') }, worte), el('i', { 'aria-hidden': 'true' }, '▸'));
+  let kopfB = null;
+  if (LERN_WDH_LEISTE_B) {
+    const rh = z(wt.rueckstand_heute), r7 = z(wt.rueckstand_vor_7), ab = lernWmZahl(wt.abbau_lerntage), f7 = z(wt.faellig_7), sc = z(wt.schaffbar_7) || 1, sl = z(wt.schleifen_anzahl);
+    const stufe = rh === 0 ? ['ok', 'im Takt'] : rh > r7 && (ab === null || ab > 7) ? ['rt', 'Stau wächst'] : ['gb', 'leichter Stau'];
+    const tr = rh > r7 ? ['↑', 'größer', 'rt'] : rh < r7 ? ['↓', 'kleiner', 'ok'] : ['→', 'gleich', ''];
+    kopfB = el('button', { type: 'button', class: 'kwl-kopf kwl-b2', 'data-fk': 'h:wdh', 'aria-expanded': String(!!offen), onclick: umschalten },
+      el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, '↻'), el('span', { class: 'kwl-titel' }, 'Wiederholung'),
+      el('span', { class: 'kwl-tk' }, el('b', { class: 'kwl-wort ' + stufe[0] }, stufe[1]), rh ? ` · ${rh} liegen geblieben · ${ab === null ? 'bei diesem Tempo nicht abgebaut' : `in ${ab} ${ab === 1 ? 'Lerntag' : 'Lerntagen'} abgebaut, wenn jede Runde gemacht wird`}` : ' · nichts liegen geblieben',
+        el('span', { class: 'kwl-tr ' + tr[2], title: `Rückstand gegenüber vor 7 Lerntagen ${tr[1]} (${r7} → ${rh})`, 'aria-label': `Rückstand gegenüber vor 7 Lerntagen ${tr[1]}` }, ' ' + tr[0])),
+      el('span', { class: 'kwl-ls' }, el('span', { class: 'kwl-lt' }, `nächste 7 Lerntage: ${f7} fällig · schaffbar ${sc}`), el('span', { class: 'kwl-fb' + (f7 > sc ? ' ueber' : ''), role: 'img', 'aria-label': `${f7} von ${sc}` }, el('i', { style: `width:${Math.min(100, Math.round((f7 / sc) * 100))}%` }))),
+      sl ? el('span', { class: 'kwl-sl', title: 'Etappen, die 3 oder mehr Fragen für eine Wiederholung brauchten oder wieder aufgingen (Verweis auf „Was wackelt“, im Entwurf ohne Funktion)' }, `${sl} Etappen hängen ›`) : el('span', { class: 'kwl-sl leer' }, 'nichts hängt'),
+      el('i', { 'aria-hidden': 'true' }, '▸'));
+  }
+  let koerper = null;
+  if (offen) {
+    const mx = Math.max(rm, ...T.map(faellig)); const H = 64; const px = (n) => `${(n / mx) * H}px`;
+    const bar = (t, i) => { const vor = i < 7, heute = i === 7, f = faellig(t); const lern = t.lerntag !== false; const ue = z(t.uebertrag), ne = z(t.neu_faellig);
+      const gm = vor || heute ? Math.min(z(t.gemacht), f) : f; const doneUe = Math.min(gm, ue), doneNe = Math.max(0, gm - ue);
+      const seg = (kl, n) => (n > 0 ? el('i', { class: kl, style: `height:${px(n)}` }) : null); const [wt1, tag] = lernWmTagKurz(t.datum);
+      return el('li', { class: 'kwl-b' + (heute ? ' heute' : '') + (i > 7 ? ' fut' : '') + (!lern ? ' leer' : ''), title: lern ? `${wt1} ${tag}: ${ne} neu fällig${ue ? ` + ${ue} Übertrag` : ''}${vor || heute ? `, ${z(t.gemacht)} gemacht` : ' (voraussichtlich)'}` : `${wt1} ${tag}: kein Lerntag` },
+        el('span', { class: 'kwl-s' }, lern ? [seg('ne ok', doneNe), seg('ne nok', ne - doneNe), seg('ue ok', doneUe), seg('ue nok', ue - doneUe)] : el('i', { class: 'nul' })),
+        el('span', { class: 'kwl-d' }, el('span', {}, wt1), el('span', {}, tag))); };
+    koerper = el('div', { class: 'kwl-auf' },
+      el('div', { class: 'kwl-chart', style: `--h:${H}px` }, el('ol', { class: 'kwl-bars', 'aria-label': 'Wiederholungen je Lerntag, 7 zurück und 7 voraus' }, ...T.map(bar)),
+        el('span', { class: 'kwl-lin', style: `bottom:calc(${px(rm)} + 24px)` }, el('em', {}, `Runde ${rm}`))),
+      el('p', { class: 'kwl-leg' }, el('span', { class: 'k ne' }), 'neu fällig ', el('span', { class: 'k ue' }), 'vom Vortag liegen geblieben ', el('span', { class: 'k nok' }), 'hell = nicht gemacht · gestrichelt = voraussichtlich'),
+      LERN_WDH_LEISTE_B ? el('p', { class: 'kwl-sum' }, 'Anstehende Wiederholungen: ' + LERN_WM_BST.map((b) => `${b} ${z(wt.verteilung?.[b])}`).join(' · '))
+        : el('p', { class: 'kwl-sum' }, `nächste 7 Lerntage: ${sum} fällig · schaffbar ${schaff}`, sum > schaff ? el('span', { class: 'kwl-rot' }, ` · ${sum - schaff} zu viel`) : null));
+  }
+  return el('section', { class: 'kwl eb-abschnitt', 'aria-label': 'Wiederholung' }, kopfB || kopf, koerper);
+}
 // Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
 function lernKsFluege(k, rk, ls, M) {
   const einheitVon = new Map([...lernEinheitThema].map(([e, t]) => [Number(t), Number(e)]));
@@ -2128,7 +2179,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     // Ziel-Karte (Pflege, Maske) entsteht immer – sie hält den Stand des Ziels frisch –, sichtbar erst über „Ziel pflegen“/„Ziel setzen“
     if ('ziel' in k && !zielKarte) { const zk = lernZdLehrerKarte(k); zielKarte = zk ? el('div', { class: 'ks-ziel-karte' }, zk) : null; }
     if (zielKarte) zielKarte.hidden = !S.ziel;
-    return [entwicklung(), el('div', { class: 'kk' + (LERN_WDH_MATRIX_AN ? ' kk-wm' : '') }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
+    return [entwicklung(), LERN_WDH_MATRIX_AN ? lernWmLeiste(rk?.wdh_tage, S.sec.wdh, () => { S.sec.wdh = !S.sec.wdh; neu(); }) : null, el('div', { class: 'kk' + (LERN_WDH_MATRIX_AN ? ' kk-wm' : '') }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
   }
   lernErsetze(wurzel, ...teile());
   return wurzel;

@@ -1,6 +1,6 @@
 -- UEB-S1 – Überblick Stufe 1: wdh_matrix je fertigem Flug und wdh_tage in schule_reise_karte, nur für Eltern/Lehrer (Einspielen).
 -- Erzeugt von tools/tests/ueb_s1_einspielen.py – nicht von Hand ändern. Test: tools/tests/ueb_s1_test.py. Schnittstelle: inhalte/plan/ueb-s1-schnittstelle.md.
--- Neu (nur lesen, jit off): schule.ueb_s1_etappen(bigint) (md5 1255ca45c392395caaa375f3688228ce), schule.ueb_s1_wdh_tage(bigint) (md5 0286ace01690a5dc41f2454d189825ac), schule.ueb_s1_karte(boolean, bigint) (md5 fc6697048a259ce84258827dc47b4426)
+-- Neu (nur lesen, jit off): schule.ueb_s1_r3(bigint) (md5 84b996383696c81fe4ef6442aec00458), schule.ueb_s1_etappen(bigint) (md5 58d9a5d3dbfa679c5bc918cf8d42b404), schule.ueb_s1_wdh_tage(bigint) (md5 0286ace01690a5dc41f2454d189825ac), schule.ueb_s1_karte(boolean, bigint) (md5 fc6697048a259ce84258827dc47b4426)
 -- Geändert an GENAU EINER Stelle (Anker genau einmal, sonst Abbruch): api.schule_reise_karte(text, jsonb): "schule.reise_karte(v_l);" -> "schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */"
 -- schule.reise_karte, alle schreibenden Funktionen und die Edge bleiben unberührt. Bestehende Felder unverändert; Kind-Ansicht Byte für Byte gleich.
 -- MD5 IN DIESEM PAKET = md5(prosrc), also der Quelltext zwischen den Dollarzeichen (pg_proc.prosrc), NICHT md5(pg_get_functiondef) (das enthält den Kopf und ist ein anderer Wert).
@@ -17,7 +17,9 @@ begin
               where not exists (select 1 from information_schema.columns x where x.table_schema = 'schule' and x.table_name = c.t and x.column_name = c.s)) then
     fehler := fehler || text 'Voraussetzung fehlt: Spalten in karte_stand/versuch/wdh_runde/wdh_runde_etappe/lerntag/sterne/lernender'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-  zf := zf || case when to_regprocedure('schule.ueb_s1_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) = '1255ca45c392395caaa375f3688228ce' then 'neu' else 'sonst' end;
+  zf := zf || case when to_regprocedure('schule.ueb_s1_r3(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_r3(bigint)')) = '84b996383696c81fe4ef6442aec00458' then 'neu' else 'sonst' end;
+  if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_r3(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
+  zf := zf || case when to_regprocedure('schule.ueb_s1_etappen(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) = '58d9a5d3dbfa679c5bc918cf8d42b404' then 'neu' else 'sonst' end;
   if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_etappen(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   zf := zf || case when to_regprocedure('schule.ueb_s1_wdh_tage(bigint)') is null then 'alt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_wdh_tage(bigint)')) = '0286ace01690a5dc41f2454d189825ac' then 'neu' else 'sonst' end;
   if zf[cardinality(zf)] = 'sonst' then fehler := fehler || text 'schule.ueb_s1_wdh_tage(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
@@ -37,6 +39,24 @@ begin
   else
     v_kurz := 'eingespielt';
     if n_alt > 0 then
+    execute $ux$create or replace function schule.ueb_s1_r3(p_l bigint)
+ returns jsonb language plpgsql stable set search_path to '' set jit to 'off'
+as $function$
+-- UEB-S1: die von WDH-R3 zurückgegebenen Stufen je Etappe {"<einheit_id>:<lernziel>": {ret, am}}, nur Zeilen lauf wdh_r3 ohne zurueck_am. Die Tabelle
+-- schule.wdh_zurueckgabe_sicherung gibt es erst mit R3: fehlt sie, liefert die Funktion {} (Verhalten wie ohne R3). Dynamisch gelesen, damit das Paket nicht von R3 abhängt.
+declare v jsonb;
+begin
+  if to_regclass('schule.wdh_zurueckgabe_sicherung') is null then return '{}'::jsonb; end if;
+  execute $q$select coalesce(jsonb_object_agg(z.einheit_id::text || ':' || z.lernziel, jsonb_build_object('ret', greatest((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int, 0), 'am', z.am)), '{}'::jsonb)
+               from schule.wdh_zurueckgabe_sicherung z where z.lauf = 'wdh_r3' and z.lernender_id = $1 and z.zurueck_am is null$q$ into v using p_l;
+  return v;
+end;
+$function$
+$ux$;
+    execute $ux$revoke all on function schule.ueb_s1_r3(bigint) from public$ux$;
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute $ux$revoke all on function schule.ueb_s1_r3(bigint) from anon$ux$; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $ux$revoke all on function schule.ueb_s1_r3(bigint) from authenticated$ux$; end if;
+    execute $ux$comment on function schule.ueb_s1_r3(bigint) is 'UEB-S1: von WDH-R3 zurückgegebene Stufen je Etappe, falls die R3-Sicherung existiert (nur lesen)'$ux$;
     execute $ux$create or replace function schule.ueb_s1_etappen(p_l bigint)
  returns jsonb language sql stable set search_path to '' set jit to 'off'
 as $function$
@@ -54,6 +74,8 @@ as $function$
   --   WDH-R1-Rückwirkung (weg rueckwirkung, Teil A und B) = die Positionen alte Stufe .. alte Stufe + erlassen - 1, alte Stufe aus schule.wdh_rueckwirkung_sicherung
   --   (nur die Zeile mit gleichem Zeitpunkt am wie der Vermerk, ohne zurueck_am). Fehlt sie: die LETZTEN erreichten Positionen, erlass_genau false.
   --   Zurückgegebene Stufen (WDH-R3, ändert wdh_erlass nicht) und alles andere Erreichte sind bestanden. Neue Landung/Wiederöffnen setzt wdh_erlass auf null (Trigger).
+  --   Vorrang „bestanden“ (WDH-R3, nur wenn schule.wdh_zurueckgabe_sicherung existiert): hat R3 für die Etappe ret Stufen zurückgegeben (nachher - vorher, Zeile lauf wdh_r3 ohne
+  --   zurueck_am, Landung seit R3 unverändert), sind die Positionen A.. bis ret bestanden – auch wenn der Erlass sie früher abdeckte. Erlass nur dort, wo nie bestanden wurde.
   --   Genau eine Position ist dran (die nächste), bei abgelegten keine.
   with k as (
     select ks.*, (ks.sitzt_am is not null and ks.geoeffnet_am is not null and ks.geoeffnet_am < ks.sitzt_am) wieder,
@@ -96,12 +118,15 @@ as $function$
       from g join schule.aufgabe a on a.einheit_id = g.einheit_id and a.variante_gruppe = g.lernziel and a.pool = 'uebung'
              join schule.versuch v on v.aufgabe_id = a.id and v.lernender_id = p_l and v.testsitzung_id is null
      group by g.einheit_id, g.lernziel),
+  r3 as (select schule.ueb_s1_r3(p_l) m),
   r as (
-    select g.*, coalesce(z.ab, 0) ab, coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,
+    select g.*, coalesce(z.ab, 0) ab,
+           case when r3.m->(g.einheit_id::text || ':' || g.lernziel) is not null and g.sitzt_am < (r3.m->(g.einheit_id::text || ':' || g.lernziel)->>'am')::timestamptz
+                then least(greatest((r3.m->(g.einheit_id::text || ':' || g.lernziel)->>'ret')::int, 0), g.passed) else 0 end ret, coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,
            case when g.rw then coalesce(g.erl_alt, greatest(g.passed - g.erl_n, 0)) else 1 end erl_start,
            (select q.o from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality q(x, o)
              where e.id = g.einheit_id and q.x->>'lernziel' = g.lernziel limit 1) nr
-      from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel)
+      from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3)
   select coalesce(jsonb_object_agg(q.e, q.j), '{}'::jsonb) from (
     select r.einheit_id::text e, jsonb_agg(jsonb_build_object(
              'lernziel', r.lernziel,
@@ -114,7 +139,7 @@ as $function$
              'aufgaben_danach', r.ad,
              'fehler_danach', r.fd,
              'wdh', (select jsonb_agg(jsonb_build_object('name', chr(65 + i), 'fragen', null,
-                       'status', case when i < r.passed then case when i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
+                       'status', case when i < r.passed then case when i >= r.ret and i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
                                       when i = r.passed then 'dran' else 'spaeter' end) order by i)
                        from generate_series(0, 4) i),
              'erlass_genau', not (r.rw and r.erl_alt is null and r.erl_n > 0),
@@ -278,7 +303,9 @@ $ux$;
   d := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('api.schule_reise_karte(text, jsonb)'));
   if ((length(d) - length(replace(d, 'schule.ueb_s1_karte(schule.ist_leiter(p_schluessel), v_l); /* UEB-S1 */', ''))) / 71) <> 1 then raise exception 'UEB-S1 ABBRUCH – nichts geändert: % nicht umgestellt', 'api.schule_reise_karte(text, jsonb)'; end if;
   v_md5 := format('md5(prosrc) %s -> %s; md5(pg_get_functiondef) %s -> %s', v_p0, md5(d), v_f0, md5(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)'))));
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) is distinct from '1255ca45c392395caaa375f3688228ce' then
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_r3(bigint)')) is distinct from '84b996383696c81fe4ef6442aec00458' then
+    raise exception 'UEB-S1 ABBRUCH – nichts geändert: schule.ueb_s1_r3(bigint) nicht im Stand'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_etappen(bigint)')) is distinct from '58d9a5d3dbfa679c5bc918cf8d42b404' then
     raise exception 'UEB-S1 ABBRUCH – nichts geändert: schule.ueb_s1_etappen(bigint) nicht im Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s1_wdh_tage(bigint)')) is distinct from '0286ace01690a5dc41f2454d189825ac' then
     raise exception 'UEB-S1 ABBRUCH – nichts geändert: schule.ueb_s1_wdh_tage(bigint) nicht im Stand'; end if;

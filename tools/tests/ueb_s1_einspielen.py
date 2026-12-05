@@ -62,6 +62,8 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
   --   WDH-R1-Rückwirkung (weg rueckwirkung, Teil A und B) = die Positionen alte Stufe .. alte Stufe + erlassen - 1, alte Stufe aus schule.wdh_rueckwirkung_sicherung
   --   (nur die Zeile mit gleichem Zeitpunkt am wie der Vermerk, ohne zurueck_am). Fehlt sie: die LETZTEN erreichten Positionen, erlass_genau false.
   --   Zurückgegebene Stufen (WDH-R3, ändert wdh_erlass nicht) und alles andere Erreichte sind bestanden. Neue Landung/Wiederöffnen setzt wdh_erlass auf null (Trigger).
+  --   Vorrang „bestanden“ (WDH-R3, nur wenn schule.wdh_zurueckgabe_sicherung existiert): hat R3 für die Etappe ret Stufen zurückgegeben (nachher - vorher, Zeile lauf wdh_r3 ohne
+  --   zurueck_am, Landung seit R3 unverändert), sind die Positionen A.. bis ret bestanden – auch wenn der Erlass sie früher abdeckte. Erlass nur dort, wo nie bestanden wurde.
   --   Genau eine Position ist dran (die nächste), bei abgelegten keine.
   with k as (
     select ks.*, (ks.sitzt_am is not null and ks.geoeffnet_am is not null and ks.geoeffnet_am < ks.sitzt_am) wieder,
@@ -104,12 +106,15 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
       from g join schule.aufgabe a on a.einheit_id = g.einheit_id and a.variante_gruppe = g.lernziel and a.pool = 'uebung'
              join schule.versuch v on v.aufgabe_id = a.id and v.lernender_id = p_l and v.testsitzung_id is null
      group by g.einheit_id, g.lernziel),
+  r3 as (select schule.ueb_s1_r3(p_l) m),
   r as (
-    select g.*, coalesce(z.ab, 0) ab, coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,
+    select g.*, coalesce(z.ab, 0) ab,
+           case when r3.m->(g.einheit_id::text || ':' || g.lernziel) is not null and g.sitzt_am < (r3.m->(g.einheit_id::text || ':' || g.lernziel)->>'am')::timestamptz
+                then least(greatest((r3.m->(g.einheit_id::text || ':' || g.lernziel)->>'ret')::int, 0), g.passed) else 0 end ret, coalesce(z.fb, 0) fb, coalesce(z.ad, 0) ad, coalesce(z.fd, 0) fd,
            case when g.rw then coalesce(g.erl_alt, greatest(g.passed - g.erl_n, 0)) else 1 end erl_start,
            (select q.o from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality q(x, o)
              where e.id = g.einheit_id and q.x->>'lernziel' = g.lernziel limit 1) nr
-      from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel)
+      from g left join z on z.einheit_id = g.einheit_id and z.lernziel = g.lernziel cross join r3)
   select coalesce(jsonb_object_agg(q.e, q.j), '{}'::jsonb) from (
     select r.einheit_id::text e, jsonb_agg(jsonb_build_object(
              'lernziel', r.lernziel,
@@ -122,7 +127,7 @@ ETAPPEN = ('schule.ueb_s1_etappen(bigint)',
              'aufgaben_danach', r.ad,
              'fehler_danach', r.fd,
              'wdh', (select jsonb_agg(jsonb_build_object('name', chr(65 + i), 'fragen', null,
-                       'status', case when i < r.passed then case when i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
+                       'status', case when i < r.passed then case when i >= r.ret and i >= r.erl_start and i < r.erl_start + r.erl_n then 'erlassen' else 'bestanden' end
                                       when i = r.passed then 'dran' else 'spaeter' end) order by i)
                        from generate_series(0, 4) i),
              'erlass_genau', not (r.rw and r.erl_alt is null and r.erl_n > 0),
@@ -266,7 +271,20 @@ begin
 end;
 """, 'UEB-S1: Reisekarte mit wdh_matrix und wdh_tage, nur für Eltern/Lehrer (nur lesen)')
 
-NEU = [ETAPPEN, TAGE, KARTE]
+R3 = ('schule.ueb_s1_r3(bigint)',
+      "create or replace function schule.ueb_s1_r3(p_l bigint)\n returns jsonb language plpgsql stable set search_path to '' set jit to 'off'\n", """
+-- UEB-S1: die von WDH-R3 zurückgegebenen Stufen je Etappe {"<einheit_id>:<lernziel>": {ret, am}}, nur Zeilen lauf wdh_r3 ohne zurueck_am. Die Tabelle
+-- schule.wdh_zurueckgabe_sicherung gibt es erst mit R3: fehlt sie, liefert die Funktion {} (Verhalten wie ohne R3). Dynamisch gelesen, damit das Paket nicht von R3 abhängt.
+declare v jsonb;
+begin
+  if to_regclass('schule.wdh_zurueckgabe_sicherung') is null then return '{}'::jsonb; end if;
+  execute $q$select coalesce(jsonb_object_agg(z.einheit_id::text || ':' || z.lernziel, jsonb_build_object('ret', greatest((z.nachher->>'wdh_stufe')::int - (z.vorher->>'wdh_stufe')::int, 0), 'am', z.am)), '{}'::jsonb)
+               from schule.wdh_zurueckgabe_sicherung z where z.lauf = 'wdh_r3' and z.lernender_id = $1 and z.zurueck_am is null$q$ into v using p_l;
+  return v;
+end;
+""", 'UEB-S1: von WDH-R3 zurückgegebene Stufen je Etappe, falls die R3-Sicherung existiert (nur lesen)')
+
+NEU = [R3, ETAPPEN, TAGE, KARTE]
 VORAUSSETZUNG_F = [API, 'schule.reise_karte(bigint)', 'schule.karte_faellig(schule.karte_stand)', 'schule.karte_wdh_in(schule.karte_stand)', 'schule.heute_tag(bigint)',
                    'schule.lern_datum(bigint, timestamp with time zone)', 'schule.wdh_runde_groesse(bigint, integer)', 'schule.wd_regel(text, integer)',
                    'schule.versuch_wertung(schule.versuch)', 'schule.thema_einheit(bigint)', 'schule.ist_leiter(text)']

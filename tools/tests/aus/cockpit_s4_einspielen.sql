@@ -449,8 +449,9 @@ $c4x$;
   if v_l is null or v_e is null then v_nicht := v_nicht || text 'Selbsttest (kein Testkind oder keine Einheit)';
   else
     begin
-      v_fr := schule.cockpit_besprechung_lesen(v_l, null)->'fruehere';
       update schule.cockpit_besprechung set abgelegt_am = clock_timestamp() where lernender_id = v_l and abgelegt_am is null;
+      -- Vergleichsstand NACH dem vorübergehenden Ablegen: eine offene Besprechung des Testkinds zählt danach zu Recht als „frühere“ (Probe 5.12.)
+      v_fr := schule.cockpit_besprechung_lesen(v_l, null)->'fruehere';
       -- erwartete Besprechung passt nicht
       v_x := schule.cockpit_besprechung_aufruf(v_l, jsonb_build_object('besprechung_id', -1, 'einheit_id', v_e, 'lernziel', v_lz[1]), 'probe:S4');
       if v_x->>'grund' is distinct from 'andere_besprechung' or (v_x->>'geaendert')::boolean or v_x->'besprechung_id' <> 'null'::jsonb then

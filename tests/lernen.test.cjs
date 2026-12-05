@@ -12381,6 +12381,38 @@ test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = fa
   } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
 
+// ---------- 0.99.10: versteckter Testzugang (Probe-Merkmal) ----------
+test('0.99.10 Testzugang: ohne Probe-Merkmal wie 0.99.9 (kein Einstieg, #/lerneinst → Startseite, kein Request, kein Wächter, Speicherereignis ohne Wirkung); fremde Werte von ?probe= setzen nichts', async (t) => {
+  einstSchalterAn = false; besprSchalterAn = false;
+  try {
+    const srv = eiServer(); const calls = []; const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 });
+    page.on('request', (r) => { try { const d = JSON.parse(r.postData() || '{}'); if (d.aktion) calls.push(d.aktion); } catch { /* kein JSON */ } });
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const zusatz of ['?probe=ein', '?probe=', '?probe=Einstellungen', '?probe=einstellungen%20', '?probe=aus']) { await page.goto(origin + '/' + zusatz + '#/lernen'); await page.locator('#main').waitFor(); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => sessionStorage.getItem('lern.probe')), null, `${zusatz}: kein Merkmal`); }
+    await page.waitForTimeout(500); assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0, 'kein Einstieg'); assert.equal(await page.getByText(/probe/i).count(), 0, 'keine Anzeige');
+    await page.goto(origin + '/#/lerneinst'); await page.waitForTimeout(600); assert.equal(await page.evaluate(() => location.hash), '#/lernen'); assert.equal(await page.locator('.ei').count(), 0);
+    await page.evaluate(() => { window.__r = 0; const o = render; globalThis.render = (...a) => { window.__r++; return o(...a); }; dispatchEvent(new StorageEvent('storage', { key: null })); dispatchEvent(new StorageEvent('storage', { key: TOKEN_KEY, oldValue: 'a', newValue: 'b' })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    await page.waitForTimeout(300); assert.equal(await page.evaluate(() => window.__r), 0, 'Speicherereignis/pageshow ohne Wirkung'); assert.equal(await page.evaluate(() => lernEiWache), null);
+    assert.deepEqual(calls.filter((a) => /schule_einstellungen/.test(a)), [], 'kein Einstellungs-Request');
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
+});
+test('0.99.10 Testzugang: ?probe=einstellungen schaltet die Seite für diese Browser-Sitzung frei (Einstieg, Seite, Neuladen); anderer Tab ohne Merkmal bleibt aus; ?probe=aus löscht; auch im Schule-Einstieg', async (t) => {
+  einstSchalterAn = false; besprSchalterAn = false;
+  try {
+    const srv = eiServer(); const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/?probe=einstellungen#/lernen'); const a = page.locator('.lst-verw').getByRole('link', { name: 'Einstellungen' }); await a.waitFor(); assert.equal(await a.getAttribute('href'), '#/lerneinst');
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('lern.probe')), 'einstellungen'); assert.equal(await page.evaluate(() => localStorage.getItem('lern.probe')), null, 'nur sessionStorage');
+    await a.click(); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length, 1);
+    await page.goto(origin + '/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); await page.reload(); await page.locator('.ei .ei-gruppe').first().waitFor(); // Adresse ohne Zusatz: Merkmal bleibt in dieser Sitzung
+    { const p2 = await page.context().newPage(); await p2.goto(origin + '/#/lerneinst'); await p2.waitForTimeout(800); assert.equal(await p2.evaluate(() => location.hash), '#/lernen', 'neuer Tab: kein Merkmal'); assert.equal(await p2.locator('.ei').count(), 0); await p2.close(); }
+    await page.goto(origin + '/?probe=aus#/lernen'); await page.locator('.lst-verw').waitFor().catch(() => {}); await page.waitForTimeout(500); assert.equal(await page.evaluate(() => sessionStorage.getItem('lern.probe')), null); assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0, 'Einstieg weg');
+    await page.goto(origin + '/#/lerneinst'); await page.waitForTimeout(600); assert.equal(await page.evaluate(() => location.hash), '#/lernen'); assert.equal(await page.locator('.ei').count(), 0);
+    // Schule-Einstieg (lernen/): dasselbe Merkmal, eigener Zugangsschlüssel
+    const s = await setup(t, { anpassen: eiServer(), lernSeite: true, rolle: 'eltern' }); const p = s.page; await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto(origin + '/lernen/'); await p.evaluate(() => localStorage.setItem('lern_token', 'schule-a')); await p.goto(origin + '/lernen/?probe=einstellungen#/lerneinst'); await p.locator('.ei .ei-gruppe').first().waitFor();
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
+});
+
 // ---------- 0.99.8: „Aus der Besprechung nehmen“ (Wunsch des Nutzers: „Kann ich auch nachträglich was von der Besprechung nehmen?“) ----------
 const bsRaus = (page, i = 0) => page.locator('.bs-block').nth(i).getByRole('button', { name: 'Aus der Besprechung nehmen' });
 const bsBestaetige = async (page) => { const d = page.getByRole('alertdialog'); await d.waitFor(); assert.match(await d.innerText(), /Etappe aus der Besprechung nehmen\?[\s\S]*Sie steht dann wieder oben in „Was wackelt“\./); await d.getByRole('button', { name: 'Aus der Besprechung nehmen' }).click(); await d.waitFor({ state: 'detached' }); };

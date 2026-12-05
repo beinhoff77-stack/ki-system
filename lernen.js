@@ -1474,7 +1474,7 @@ async function viewLernen() {
     ['#/lernauftraege', 'Meine Aufträge', [offen ? `${offen} offen` : 'keiner offen', neueAntworten.length ? `${neueAntworten.length} ${neueAntworten.length === 1 ? 'neue Antwort' : 'neue Antworten'}` : ''].filter(Boolean).join(', ')],
     ['#/info', 'So funktioniert’s', 'Erste Schritte, Begriffe']]);
   const verwalten = [...testkinder.map((k) => [`#/reise/${k.id}`, k.name, 'zum Ausprobieren']),
-    LERN_EINSTELLUNGEN_AN ? ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'] : null, // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
+    lernEiAn() ? ['#/lerneinst', 'Einstellungen', 'Werte für alle Kinder: Cockpit, Sterne'] : null, // 0.99.8: Eltern und Lehrer (Kind-Zugänge kommen nicht auf diese Startseite; der Server prüft die Berechtigung)
     eltern ? ['#/zugaenge', 'Zugänge', 'Codes der Kinder'] : null,
     eltern && lernAdventFenster() ? ['#/adventeltern', 'Adventskalender', 'Türchen, Gutscheine, Krampus'] : null, // Advent: nur im Fenster verlinkt (Seite selbst geht immer)
     istEltern ? [LERN_PROJEKTPLAN_URL, 'Projektplan', 'Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)', true] : null, // 0.99.2: nur Eltern-Zugang (nicht Lehrer, nie Kind)
@@ -9956,6 +9956,11 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
 const LERN_EINSTELLUNGEN_AN = false;
+// 0.99.10: Versteckter Testzugang. Der Schalter bleibt false. Ein Probe-Merkmal (sessionStorage 'lern.probe' = 'einstellungen') schaltet die Seite NUR für diese Browser-Sitzung des Geräts frei; gesetzt wird es ausschließlich über den nicht verlinkten
+// Adresszusatz ?probe=einstellungen (gelöscht mit ?probe=aus). Ohne Merkmal verhält sich die App wie 0.99.11: kein Menüpunkt, #/lerneinst führt zur Startseite, kein Request, kein Wächter. Es gibt keine Anzeige des Merkmals.
+const LERN_PROBE_SCHLUESSEL = 'lern.probe';
+(() => { try { const p = new URLSearchParams(location.search).get('probe'); if (p === 'einstellungen') sessionStorage.setItem(LERN_PROBE_SCHLUESSEL, 'einstellungen'); else if (p === 'aus') sessionStorage.removeItem(LERN_PROBE_SCHLUESSEL); } catch { /* kein Speicher: kein Merkmal */ } })();
+const lernEiAn = () => { if (LERN_EINSTELLUNGEN_AN) return true; try { return sessionStorage.getItem(LERN_PROBE_SCHLUESSEL) === 'einstellungen'; } catch { return false; } };
 // Zweiter Schalter (Urteil 1437, ab COCKPIT-S4 eingeschaltet): „Aus der Besprechung nehmen“ (Besprechungsseite und Knopf in „Was wackelt“). Bei false wird der Knopf nirgends gezeichnet, es geht kein Aufruf mit entfernen: true hinaus und der Sitzungsende-Haken dafür wird nicht registriert.
 const LERN_BESPR_NEHMEN_AN = true; // COCKPIT-S4: eingeschaltet, nachdem die Tests grün waren (Serverseite COCKPIT-S4 / Edge 0.10.5 ist live); bei false verhält sich die App wie 0.99.11
 const lernEiDialog = lernFrageDialog;
@@ -9988,7 +9993,7 @@ let lernEiNr = 0, lernEiLetztes = null; // Zähler der Sitzungen; zuletzt verarb
 const lernEiAufRoute = () => { try { return typeof parseHash === 'function' && parseHash().view === 'lerneinst'; } catch { return false; } };
 let lernEiNeuN = 0; // Neuaufbauten in Folge wegen Zugangswechsel während des Lesens (Schutz gegen Endlosschleife)
 addEventListener('storage', (ev) => {
-  if (!LERN_EINSTELLUNGEN_AN || !lernEiTokenSchluessel(ev.key)) return;
+  if (!lernEiAn() || !lernEiTokenSchluessel(ev.key)) return;
   const tok = typeof store !== 'undefined' ? store.token || null : null;
   if (ev.key !== null && ev.oldValue === ev.newValue && (!lernEiS || lernEiS.tok === tok)) return; // nichts geändert
   // 1444: Dieselbe Übergangsmeldung gleich noch einmal (doppelt zugestellt), obwohl seither eine NEUE Sitzung begonnen wurde und der lesbare Zugang zu ihr passt: nicht noch einmal verarbeiten (ihr Entwurf bliebe sonst nicht erhalten).
@@ -10002,7 +10007,7 @@ addEventListener('storage', (ev) => {
 // 1442 (Gegenlesen): Ein Speicherereignis kann ausbleiben (Seite im Zurück-Zwischenspeicher/eingefroren, Tab im Hintergrund). Beim Zurückkehren (pageshow mit persisted, Tab wieder sichtbar) wird die Sitzung mit dem lesbaren Zugang
 // verglichen: weicht er ab, endet sie (wie beim Speicherereignis); steht #/lerneinst, wird neu aufgebaut. Gleicher Zugang: keine Wirkung (ein unbemerktes A → B → A ist so nicht erkennbar – siehe Bericht).
 function lernEiAbgleich() {
-  if (!LERN_EINSTELLUNGEN_AN || !lernEiS) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS.tok === tok) return;
+  if (!lernEiAn() || !lernEiS) return; const tok = typeof store !== 'undefined' ? store.token || null : null; if (lernEiS.tok === tok) return;
   const aufRoute = lernEiAufRoute(); lernSitzungPruefen(); lernEinstEntwurfVergessen(); lernEiWache = null; if (aufRoute && typeof render === 'function') render();
 }
 addEventListener('pageshow', (ev) => { if (ev.persisted) lernEiAbgleich(); });
@@ -10023,7 +10028,7 @@ function lernFrageDialog({ titel, koerper, ja, nein, gefahr = false, sitzung = n
   });
 }
 async function viewLernEinst() {
-  if (!LERN_EINSTELLUNGEN_AN) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
+  if (!lernEiAn()) { route('lernen'); return; } // abgeschaltet: wie eine unbekannte Route
   setChrome('Einstellungen', { back: true, showTabs: false });
   const live = viewGuard(); loading(); lernEiWache = null;
   const S0 = lernEiSitzung(), gen0 = S0.gen; // Stand des Sitzungsspeichers vor dem Lesen: was danach lokal abgeschlossen wurde, ist jünger als die Leseantwort. Das Lesen gehört zu S0 (1442).

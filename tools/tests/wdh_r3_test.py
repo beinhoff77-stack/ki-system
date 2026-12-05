@@ -83,6 +83,8 @@ begin
   insert into schule.route_aenderung (id, lernender_id, akteur, anlass, ereignis) values (1003, 2, 'lehrer:test', 'plan',
     jsonb_build_object('reihenfolge', '[]'::jsonb, 'entfernt', 0, 'revision', 7, 'fertig_durch_abwahl', 1, 'wieder_offen', 0, 'karten', v, 'rueckgaengig_von', null, 'karten_zurueck', 0));
 end $r$;
+-- zwei Elemente ohne Vorstand (vorher = null, z. B. neu angelegte Etappen beim Setzen): keine Kandidaten, aber Teil von karten[]
+update schule.route_aenderung set ereignis = jsonb_set(ereignis, '{karten}', (ereignis->'karten') || '[{"vorher": null, "lernziel": "N1", "einheit_id": 10}, {"vorher": null, "lernziel": "N2", "einheit_id": 11}]'::jsonb) where id = 1001;
 -- Zeit zurückdrehen: Eintrag und Rücksetzen vor 9 Tagen (wdh_ab der zurückgesetzten Karten = Zeit des Eintrags, fällig am nächsten Lerntag)
 update schule.route_aenderung set am = now() - interval '9 days';
 update schule.karte_stand set wdh_ab = now() - interval '9 days', faellig_am = now() - interval '8 days'
@@ -105,7 +107,7 @@ update schule.karte_stand set wdh_stufe = 1, wdh_ab = now() - interval '2 days',
 
 # Erwartung zum Nachbau (Zahlen der Einträge 1001–1003, wie sie die echten Funktionen geschrieben haben)
 ERW = [
-    {'id': 1001, 'kind2': False, 'einheiten': [10, 11, 12], 'karten': 8, 'mit': 7, 'summe': 16, 'kopf': {'entfernt': 0}},
+    {'id': 1001, 'kind2': False, 'einheiten': [10, 11, 12], 'karten': 10, 'mit': 7, 'summe': 16, 'kopf': {'entfernt': 0}},
     {'id': 1002, 'kind2': True, 'einheiten': [10], 'karten': 3, 'mit': 2, 'summe': 3, 'kopf': {'wieder_offen': 1}},
     {'id': 1003, 'kind2': True, 'einheiten': [12], 'karten': 3, 'mit': 3, 'summe': 6, 'kopf': {'fertig_durch_abwahl': 1}},
 ]
@@ -192,7 +194,7 @@ def teil2():
         o = fehlerzeile(pg.paket(variante(pg, live, [1001], schlecht)['wdh_r3_einspielen.sql'], 'ERROR:'))
         assert 'Eintrag 1001: Summe der Stufen 16, erwartet 99' in o, o
         schlecht = [dict(e) for e in erwartung(pg)]; schlecht[1]['karten'] = 9
-        assert 'Eintrag 1002: 3 Karten, erwartet 9' in fehlerzeile(pg.paket(variante(pg, live, [1001], schlecht)['wdh_r3_einspielen.sql'], 'ERROR:'))
+        assert 'Eintrag 1002: 3 Elemente in karten[] (davon 3 mit vorher-Objekt, Rest vorher = null), erwartet 9 Elemente' in fehlerzeile(pg.paket(variante(pg, live, [1001], schlecht)['wdh_r3_einspielen.sql'], 'ERROR:'))
         schlecht = [dict(e) for e in erwartung(pg)]; schlecht[2]['kopf'] = {'wieder_offen': 5}
         assert 'Kopf' in fehlerzeile(pg.paket(variante(pg, live, [1001], schlecht)['wdh_r3_einspielen.sql'], 'ERROR:'))
         schlecht = [dict(e) for e in erwartung(pg)]; schlecht[0]['am'] = '2020-01-01 00:00:00'

@@ -167,13 +167,14 @@ begin
   if v_gef is distinct from array[{', '.join(str(i) for i in ids)}]::bigint[] then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: gefundene Einträge mit verlorener Stufe %, erwartet {ids}', v_gef; end if;
   for r in select x.*, q.lernender_id, q.am, q.ereignis,
-                  (select count(*) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object') kt,
+                  jsonb_array_length(q.ereignis->'karten') kt,
+                  (select count(*) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object') kv,
                   (select count(*) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object' and (y->'vorher'->>'wdh_stufe')::int > 0) mit_ist,
                   (select coalesce(sum((y->'vorher'->>'wdh_stufe')::int), 0) from jsonb_array_elements(q.ereignis->'karten') y where jsonb_typeof(y->'vorher') = 'object') summe_ist,
                   (select array_agg(distinct (y->>'einheit_id')::bigint order by (y->>'einheit_id')::bigint) from jsonb_array_elements(q.ereignis->'karten') y) einh
              from (values {erwartet_sql(erw)}) x(id, kind2, einheiten, karten, mit, summe, am_erw, kopf)
              join ({EINTRAEGE}) q on q.id = x.id loop
-    if r.kt <> r.karten then fehler := fehler || format('Eintrag %s: %s Karten, erwartet %s', r.id, r.kt, r.karten); end if;
+    if r.kt <> r.karten then fehler := fehler || format('Eintrag %s: %s Elemente in karten[] (davon %s mit vorher-Objekt, Rest vorher = null), erwartet %s Elemente', r.id, r.kt, r.kv, r.karten); end if;
     if r.mit_ist <> r.mit then fehler := fehler || format('Eintrag %s: %s Karten mit Stufe > 0, erwartet %s', r.id, r.mit_ist, r.mit); end if;
     if r.summe_ist <> r.summe then fehler := fehler || format('Eintrag %s: Summe der Stufen %s, erwartet %s', r.id, r.summe_ist, r.summe); end if;
     if r.einh is distinct from r.einheiten then fehler := fehler || format('Eintrag %s: Einheiten %s, erwartet %s', r.id, r.einh, r.einheiten); end if;

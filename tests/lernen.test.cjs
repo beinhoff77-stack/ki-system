@@ -12950,7 +12950,7 @@ test('0.99.11 Besprechung: besprochene Etappen stehen im zugeklappten Abschnitt 
     const kn = page.locator('.bs-bb'); assert.equal(await ksText(kn), '▸ Besprochen · 4'); assert.equal(await page.getByRole('button', { name: 'Besprochen · 4' }).count(), 1, 'Name ohne Pfeil'); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); assert.equal(await kn.getAttribute('aria-controls'), null);
     assert.equal(await page.locator('.bs-erledigt').count(), 0, 'zugeklappt: keine Karten im DOM'); assert.ok((await kn.boundingBox()).height >= 44, '≥ 44 px');
     assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '4 von 5 besprochen');
-    await page.waitForTimeout(600); const n0 = bs11Aufrufe(srv).length; // erst die Lesezugriffe vom Laden der Seite abwarten
+    const n0 = bs11Aufrufe(srv).length;
     // Tastatur: Fokus auf den Knopf, Enter öffnet, Leertaste schließt, Fokus bleibt am Knopf
     await kn.focus(); await page.keyboard.press('Enter'); assert.equal(await kn.getAttribute('aria-expanded'), 'true'); assert.equal(await page.evaluate(() => document.activeElement?.className), 'bs-bb', 'Fokus bleibt am Knopf');
     assert.equal(await kn.getAttribute('aria-controls'), 'bs-besprochen-liste'); assert.equal(await page.locator('#bs-besprochen-liste').count(), 1);

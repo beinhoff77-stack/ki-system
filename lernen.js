@@ -8222,7 +8222,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   $('#title').textContent = 'Was wackelt? · ' + name;
   const S = { d: ck.r, zb: true, ub: false, fo: new Set(), offen: new Set(), lw: new Set(), schreibt: new Set(), af: new Set(), hl: null, sel: new Set(), nr: 0, anf: new Map(), aid: new Map(), tok: store.token || null, nimmt: false, fr: false, frL: null, offen2: [], lesefehler: null, laedt: false };
   const wurzel = el('div', { class: 'wc' + (schritt2 ? '' : ' wc-ohne-wahl'), 'aria-busy': 'false' });
-  const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
+  const toast = el('div', { class: 'wc-toast' + (LERN_BESPR_NEHMEN_AN ? ' wc-toast-s4' : ''), role: 'status', hidden: true }); let uhr = null;
   const leiste = schritt2 ? el('div', { class: 'wc-leiste', 'aria-live': 'polite' }) : null; // aria-live: der Fortschritt „Nehme auf … 3 von 22“ wird vorgelesen
   const da = () => document.body.contains(wurzel);
   // COCKPIT-S4 (Schalter LERN_BESPR_NEHMEN_AN, Server mit etappen[]/besprechung_id): Herausnehmen am Knopf, Sammelaufruf, „angelegt von“. Bei false/ohne S4 bleibt alles wie in 0.99.10.
@@ -8620,7 +8620,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
   if (!hilfe.has(LERN_CK_S2)) { lernErsetze(main, el('section', { class: 'card' }, el('p', {}, 'Besprechungen kennt der Server noch nicht.'), el('button', { type: 'button', class: 'secondary', onclick: zumCockpit }, '‹ Zurück zum Cockpit'))); return; }
   const S = { tok: store.token || null, ende: false, dialoge: new Set(), d: null, bid: bid || null, lesend: null, fr: false, veraltet: null, weg: new Set(), panel: null, von: null, heute: new Set(), aid: new Map(), schreibt: new Set(), erkl: new Map(), regel: new Map(), regelZ: new Map(), regelWill: null, eb: new Set(), ab: new Set(), ebEin: false, bsAuf: false };
   const wurzel = el('div', { class: 'bs' }); const leiste = el('div', { class: 'bs-leiste' });
-  const toast = el('div', { class: 'wc-toast', role: 'status', hidden: true }); let uhr = null;
+  const toast = el('div', { class: 'wc-toast' + (LERN_BESPR_NEHMEN_AN ? ' wc-toast-s4' : ''), role: 'status', hidden: true }); let uhr = null;
   const meldung = (text, knoepfe = []) => { clearTimeout(uhr); toast.hidden = false;
     lernErsetze(toast, el('span', {}, text), ...knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t)));
     uhr = setTimeout(() => { toast.hidden = true; }, knoepfe.length ? 8000 : 6000); };

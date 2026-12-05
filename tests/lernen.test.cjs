@@ -12929,7 +12929,7 @@ test('UEB1 Fotos (klein): Überblick 1280 und 390 mit Stufe-1-Daten, Leiste zu/a
 const BS11_FOTOS = process.env.BS11_FOTOS || '/home/claude/arbeit/09911-fotos';
 // 5 Etappen in 2 Flügen: Reihenfolge Stellenwert, Zahlenstrahl, Binomische, Runden (Flug 1), Kürzen (Flug 2); fertig = Lernziele, die schon besprochen sind
 async function bs11Start(t, b, h, fertig, opt = {}) {
-  const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: opt.verzoegerungJe });
+  const { page, srv } = await ckOeffnen(t, b, h, { hilfe: CK_S2, s2Themen: true, verzoegerungJe: opt.verzoegerungJe, ...(opt.s4 ? { s4: true } : {}) });
   const reihe = [[1, 'c0'], [1, 'strahl'], [1, 'binomisch'], [1, 'runden'], [2, 'kuerzen']];
   const alle = reihe.map(([ein, z]) => ({ id: 100 + srv.st.zeit++, einheit_id: ein, lernziel: z === 'c0' ? null : z, stufe: 2 }));
   // Lernziel der ersten Etappe („Stellenwert“) aus dem Cockpit-Stand des Servers holen
@@ -13137,4 +13137,66 @@ test('S4 (5) Schalter aus (LERN_BESPR_NEHMEN_AN = false) = Verhalten wie auf hel
 test('S4 (6) Info-Seite „So funktioniert’s“: mit Schalter an steht der Satz zum Herausnehmen am gefüllten Knopf', async (t) => {
   const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info/besprechen'); await page.locator('#info-besprechen[open]').waitFor(); const bt = (await page.locator('#info-besprechen').innerText()).replace(/\s+/g, ' ');
   assert.ok(bt.includes('Liegt die Etappe schon in der offenen Besprechung (der Knopf ist gefüllt), nimmt ein Tipp auf den gefüllten Knopf sie wieder heraus – solange sie noch nicht besprochen ist.'), bt.slice(0, 400)); assert.ok(!bt.includes('kann die App in dieser Fassung noch nicht'));
+});
+
+// ---------- App 0.99.12: „Aus der Besprechung nehmen“ (COCKPIT-S4) zusammen mit der geteilten Besprechungsseite von 0.99.11 ----------
+const s7Raus = (page, titel) => page.locator('.bs-block', { hasText: titel }).getByRole('button', { name: 'Aus der Besprechung nehmen' });
+const s7Ids = (page) => page.evaluate(() => [...document.querySelectorAll('.bs-block, .bs-erledigt')].map((x) => x.id).sort());
+test('S4 (7) Besprechungsseite geteilt (3 offen, 2 besprochen): Herausnehmen einer offenen Etappe – Karte bleibt bis zur Antwort, danach „Noch zu besprechen · 2 von 4“, „Besprochen · 2“ unverändert (Abschnitt bleibt offen), Zähler, Etappenliste und Anker stimmen; besprochene Karten haben keinen Link; Aufruf mit besprechung_id', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page, srv } = await bs11Start(t, b, h, ['strahl', 'kuerzen'], { s4: true, verzoegerungJe: (a) => (a === 'schule_cockpit_besprechung_etappe' ? 500 : 0) });
+    assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 3 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '2 von 5 besprochen');
+    await page.locator('.bs-bb').click(); assert.equal(await page.locator('.bs-erledigt').count(), 2);
+    assert.equal(await page.locator('.bs-erledigt').getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, `${b}: besprochene Karten ohne Link`); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 3, 'je offene Karte ein Link');
+    await s7Raus(page, 'Runden').click(); await bsBestaetige(page);
+    assert.equal(await s7Raus(page, 'Runden').isDisabled(), true, 'sofort gesperrt'); assert.equal(await page.locator('.bs-block').count(), 3, 'bis zur Antwort bleibt die Karte stehen'); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 3 von 5');
+    await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
+    assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 4'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2'); assert.equal(await page.locator('.bs-bb').getAttribute('aria-expanded'), 'true', 'Abschnitt bleibt offen');
+    assert.equal(await page.locator('.bs-erledigt').count(), 2); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '2 von 4 besprochen'); assert.equal(await page.locator('.bs-liste li').count(), 4);
+    assert.deepEqual(await s7Ids(page), ['bs-0', 'bs-1', 'bs-2', 'bs-3'], 'Anker lückenlos'); assert.match(await page.locator('.bs-kopf').innerText(), /4 Etappen/);
+    await page.locator('.wc-toast', { hasText: 'Sie steht wieder oben in „Was wackelt“' }).waitFor();
+    const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal(c[0].besprechung_id, 30); assert.equal(c[0].einheit_id, 1); assert.equal(c[0].lernziel, 'runden'); assert.equal('etappen' in c[0], false); assert.match(c[0].anfrage_id, /\S{8}/);
+    assert.equal(srv.st.besp.find((x) => x.id === 30).etappen.length, 4, 'Server: Etappe heraus'); assert.equal((await ksMasse(page)).quer, false, `${b}: kein Querrollen`);
+    await page.close();
+  }
+});
+test('S4 (8) Besprechungsseite: letzte offene Etappe bei sonst besprochenen herausnehmen – Server legt die Besprechung ab; Seite zeigt „Alle besprochen.“, keine Teilung, keine Knöpfe zum Besprechen oder Herausnehmen, Meldung „abgelegt“; Cockpit zeigt keine offene Besprechung mehr', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, ['stellenwert', 'strahl', 'kuerzen', 'binomisch'], { s4: true });
+  assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 1 von 5'); await s7Raus(page, 'Runden').click(); await bsBestaetige(page);
+  await page.locator('.bs-alle').waitFor(); await page.locator('.wc-toast', { hasText: 'die Besprechung ist abgelegt' }).waitFor();
+  assert.equal(await page.locator('.bs-noch').count(), 0); assert.equal(await page.locator('.bs-besprochen').count(), 0); assert.equal(await page.locator('.bs-erledigt').count(), 4); assert.equal(await page.locator('.bs-block').count(), 0);
+  assert.equal(await page.locator('.bs-fertig').count(), 0); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '4 von 4 besprochen'); assert.equal(await page.locator('.bs-liste li').count(), 4);
+  assert.ok(srv.st.besp.find((x) => x.id === 30).abgelegt_am, 'Server: abgelegt'); assert.equal(s4Etappe(srv).filter((x) => x.entfernen).length, 1);
+  await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-bereich.zb').waitFor();
+  assert.equal(await page.locator('.wc-offene-b').count(), 0, 'keine offene Besprechung mehr im Cockpit'); assert.equal(await page.locator('.wc-inb, .wc-e.inb').count(), 0, 'keine Etappe „in Besprechung“');
+  await page.close();
+});
+test('S4 (9) Besprechungsseite: veralteter Stand – der Server meldet „aufgelöst“ (die anderen Etappen wurden anderswo schon herausgenommen): zurück zum Cockpit mit Meldung, keine offene Besprechung mehr', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, [], { s4: true }); assert.equal(await page.locator('.bs-block').count(), 5);
+  const b30 = srv.st.besp.find((x) => x.id === 30); b30.etappen = b30.etappen.filter((y) => y.lernziel === 'runden'); // anderswo: nur „Runden“ ist noch drin
+  await s7Raus(page, 'Runden').click(); await bsBestaetige(page);
+  await page.waitForFunction(() => location.hash === '#/kind/1-wackelt'); await page.locator('.wc-toast', { hasText: 'keine offene Besprechung mehr' }).waitFor();
+  assert.equal(srv.st.besp.some((x) => !x.abgelegt_am), false, 'Server: keine offene Besprechung'); assert.equal(s4Etappe(srv).filter((x) => x.entfernen)[0].besprechung_id, 30); await page.close();
+});
+test('S4 (10) Besprechungsseite geteilt: der Server meldet „andere Besprechung“ – nichts geändert, die Seite zeigt die jetzt offene Besprechung (ohne Teilung, mit eigenen Zählern) und sagt es', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, ['strahl', 'kuerzen'], { s4: true }); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 3 von 5');
+  const b30 = srv.st.besp.find((x) => x.id === 30); b30.abgelegt_am = '2026-12-04T08:00:00Z'; srv.st.besp.push({ id: 31, angelegt_am: '2026-12-04T09:00:00Z', etappen: [{ id: 901, einheit_id: 1, lernziel: 'strahl', stufe: 2 }, { id: 902, einheit_id: 1, lernziel: 'binomisch', stufe: 2 }] });
+  await s7Raus(page, 'Runden').click(); await bsBestaetige(page);
+  await page.locator('.wc-toast', { hasText: 'Die Besprechung hat sich inzwischen geändert' }).waitFor(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
+  assert.equal(await page.locator('.bs-noch').count(), 0); assert.equal(await page.locator('.bs-besprochen').count(), 0); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '0 von 2 besprochen'); assert.equal(b30.etappen.length, 5, 'alte Besprechung unverändert'); assert.equal(srv.st.besp.find((x) => x.id === 31).etappen.length, 2, 'neue unverändert');
+  assert.equal(s4Etappe(srv).filter((x) => x.entfernen)[0].besprechung_id, 30); await page.close();
+});
+test('S4 (11) Besprechungsseite geteilt ohne S4-Server (Edge ohne besprechung_id): Herausnehmen sendet kein besprechung_id und kein etappen[], Teilung und Zähler stimmen danach trotzdem', async (t) => {
+  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl', 'kuerzen'], { s4: false }); await s7Raus(page, 'Binomische').click(); await bsBestaetige(page);
+  await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 4'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2');
+  const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1); assert.equal('besprechung_id' in c[0], false); assert.equal('etappen' in c[0], false); await page.close();
+});
+test('S4 (12) Schalter aus (LERN_BESPR_NEHMEN_AN = false) bei geteilter Besprechungsseite: wie 0.99.11 – Teilung und Besprochen-Abschnitt wie gehabt, kein Link „Aus der Besprechung nehmen“, kein Aufruf mit entfernen; Toast ohne Zusatzklasse', async (t) => {
+  einstSchalterAn = false; besprSchalterAn = false;
+  try {
+    const { page, srv } = await bs11Start(t, 390, 844, ['strahl', 'kuerzen'], { s4: true }); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 3 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 2');
+    await page.locator('.bs-bb').click(); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0); assert.equal(await page.locator('.bs-ra, .bs-raus').count(), 0); assert.equal(await page.locator('.wc-toast.wc-toast-s4').count(), 0);
+    await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await ksText(page.locator('.bs-noch')), 'Noch zu besprechen · 2 von 5'); assert.equal(await ksText(page.locator('.bs-bb')), '▸ Besprochen · 3');
+    assert.equal(s4Etappe(srv).length, 0, 'kein Aufruf schule_cockpit_besprechung_etappe'); await page.close();
+  } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });

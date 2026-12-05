@@ -133,12 +133,16 @@ def paket(probe, live=None, erw=None, wahl=None):
 --      FOR UPDATE zuerst und setzt danach Karten zurück; beide Arten stehen im Konflikt, Planspeichern und dieses Paket sind je Kind also serialisiert. NO KEY UPDATE statt UPDATE, damit
 --      die Schlüssel-Freigabe der Fremdschlüssel (Antwort-Einträge wie Sterne/abgelegt) nicht blockiert: sonst könnte eine Antwort, die ihre Karte hält und auf die Kind-Zeile wartet,
 --      mit uns (Kind-Zeile gehalten, Karte erwartet) in einen Deadlock laufen.
---   2. Rundensperre je Kind (schule.wdh_runde_sperre), danach ALLE Karten der Kinder FOR UPDATE (Kind, einheit_id, lernziel) – wie wdh_runde_holen, Neuverteilung und Rückweg der Staffel
---      (WD-5, wdh_staffel_strecken: Rundensperre, dann alle Karten des Kindes in dieser Reihenfolge; sie nehmen die Kind-Zeile nicht).
---   Reihenfolge der anderen Wege: plan_setzen_intern Kind-Zeile, dann Karten (keine Rundensperre); karte_buchen, misch_buchen (UPDATE der Karte) und versuch_test_wdh nur die eigene Karte.
---   Jeder Weg nimmt höchstens diese Ebenen und nie in umgekehrter Folge: kein Zyklus. Planänderungen und Rückgängig, die vor unserer Sperre fertig sind, sind sichtbar (Einträge werden
+--   2. Rundensperre je Kind: pg_try_advisory_xact_lock auf denselben Schlüssel wie schule.wdh_runde_sperre, OHNE zu warten (belegt = sofortiger Abbruch „Runde belegt“).
+--   3. ALLE Karten der Kinder FOR UPDATE NOWAIT (Kind, einheit_id, lernziel): ist irgendeine belegt, sofortiger Abbruch „Karte belegt – ein Kind antwortet gerade; nichts geändert“.
+--   Warum kein Zyklus (Gegenprüfung 1464): dieses Paket WARTET nur auf die Kind-Zeile und hält dabei weder Rundensperre noch Karte. Auf Karten und Runde wartet es nie. Eine Kette
+--   Antwort(hält Karte A, will Karte B) – Antwort/Mischantwort(hält B, will A) – wir kann also nicht entstehen: wer von uns eine Sperre hält, wartet auf nichts. Der echte Antwortweg
+--   (versuch_karte > offene_entscheiden > versuch_buchen > karte_buchen sperrt die Karte eines älteren offenen Versuchs, nachdem die aktuelle Karte schon gesperrt ist) kann damit
+--   mit uns keinen Deadlock bilden; eine laufende Antwort lässt unser Paket abbrechen (nicht umgekehrt), und die Antwort läuft ungestört weiter.
+--   Reihenfolge der anderen Wege: plan_setzen_intern Kind-Zeile, dann Karten (keine Rundensperre); karte_buchen, misch_buchen (UPDATE der Karte) und versuch_test_wdh nur die eigene Karte;
+--   wdh_runde_holen/wdh_staffel_strecken Rundensperre, dann Karten. Planänderungen und Rückgängig, die vor unserer Sperre fertig sind, sind sichtbar (Einträge werden
 --   erst NACH den Sperren gelesen); spätere warten bis zum Ende dieser Transaktion und setzen dann nach eigenem Protokolleintrag zurück.
---   READ COMMITTED; lock_timeout 3 s: Sperrkonflikt = Abbruch ohne Änderung. Abbruch auch, wenn ein betroffenes Kind in den letzten {UEBT_MINUTEN} Minuten
+--   READ COMMITTED; lock_timeout 3 s (nur für die Kind-Zeile): Sperrkonflikt = Abbruch ohne Änderung. Vorab (vor den Sperren) und unter den Sperren Abbruch, wenn ein betroffenes Kind in den letzten {UEBT_MINUTEN} Minuten
 -- geantwortet hat oder ein Test läuft. Eine do-Anweisung = eine Transaktion.
 do $wr3$
 declare
@@ -174,12 +178,24 @@ begin
   if current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: Transaktion nicht READ COMMITTED'; end if;
   v_alle := array(select l.id from schule.lernender l where l.aktiv and not l.ist_test order by l.id);
+  -- Vorabprüfung (Gegenprüfung 1464, nur zum frühen Abbruch; unter den Sperren unten wird sie wiederholt): kein gewähltes Kind übt gerade, kein Test läuft
+  if exists (select 1 from schule.versuch v where v.lernender_id in (select q.lernender_id from ({EINTRAEGE}) q where q.id = any(v_wahl)) and v.am > now() - interval '{UEBT_MINUTEN} minutes')
+     or exists (select 1 from schule.testsitzung t where t.lernender_id in (select q.lernender_id from ({EINTRAEGE}) q where q.id = any(v_wahl)) and t.status = 'laeuft') then
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
+  -- Sperren; auf KEINE Kartensperre und keine Rundensperre wird gewartet (nur die Kind-Zeile, bis lock_timeout)
   begin
     perform 1 from schule.lernender l where l.id = any(v_alle) order by l.id for no key update;
-    foreach n in array coalesce(v_alle, '{{}}') loop perform schule.wdh_runde_sperre(n); end loop;
-    perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update;
   exception when lock_not_available then
-    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Kind, Karten oder Runde gerade in Benutzung, z. B. Planspeichern) – später erneut';
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Kind gerade in Benutzung, z. B. Planspeichern) – später erneut';
+  end;
+  foreach n in array coalesce(v_alle, '{{}}') loop
+    if not pg_try_advisory_xact_lock(hashtext('schule.wdh_runde'), n::int) then
+      raise exception 'WDH-R3 ABBRUCH – nichts geändert: Runde belegt (Rundenbildung läuft gerade) – später erneut'; end if;
+  end loop;
+  begin
+    perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update nowait;
+  exception when lock_not_available then
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Karte belegt – ein Kind antwortet gerade; nichts geändert';
   end;
   -- erst jetzt (unter Sperre): Einträge nach Merkmalen finden und gegen die Erwartung prüfen
   v_gef := array(select q.id from ({EINTRAEGE}) q order by q.id);
@@ -305,22 +321,32 @@ def ruecknahme(live=None):
     return ersetzen(f"""-- WDH-R3 RÜCKNAHME – setzt Etappen aus @TABELLE@ (lauf {LAUF}) zurück, aber NUR solche, die seither unverändert sind
 -- (die vier Spalten = „nachher“ der Sicherung); die übrigen werden gemeldet und bleiben. Sterne wurden nicht gebucht, also auch keine Gegenbuchung.
 -- Erzeugt von tools/tests/wdh_r3_einspielen.py. Zweitlauf: nichts mehr zu tun. Ein erneutes Einspielen nach der Rücknahme ist nicht vorgesehen (Sicherungszeilen bleiben).
--- Kein DROP, kein DELETE. Eine do-Anweisung; lock_timeout 3 s; Sperre wie das Einspielen.
+-- Kein DROP, kein DELETE. Eine do-Anweisung. Prüft laufende Tests und Übungen (vorab und unter den Sperren) und sperrt nur die noch offenen Sicherungskarten:
+-- Kind-Zeile (wartet bis lock_timeout 3 s), Rundensperre per try-lock, Karten FOR UPDATE NOWAIT – auf Karten und Runde wird nie gewartet, belegt = sofortiger Abbruch ohne Änderung.
 do $wr3z$
 declare z record; n int := 0; n_b int := 0; v_bleibt text := ''; v_k bigint[];
 begin
   perform set_config('lock_timeout', '3s', true);
   if to_regclass('@TABELLE@') is null then raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: WDH-R3 ist nicht eingespielt'; end if;
   -- Sperrreihenfolge wie das Einspielen: Kind-Zeile (FOR NO KEY UPDATE, wie dort begründet), Rundensperre, Karten
+  -- Vorabprüfung (nur früher Abbruch; unter den Sperren wiederholt)
+  if exists (select 1 from schule.versuch v where v.lernender_id in (select lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null) and v.am > now() - interval '{UEBT_MINUTEN} minutes')
+     or exists (select 1 from schule.testsitzung t where t.lernender_id in (select lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null) and t.status = 'laeuft') then
+    raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
   begin
     perform 1 from schule.lernender l where l.id in (select lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null) order by l.id for no key update;
-    for z in select distinct lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null order by 1 loop
-      perform schule.wdh_runde_sperre(z.lernender_id);
-    end loop;
-    perform 1 from schule.karte_stand k join @TABELLE@ s on s.lernender_id = k.lernender_id and s.einheit_id = k.einheit_id and s.lernziel = k.lernziel
-     where s.lauf = {sq(LAUF)} and s.zurueck_am is null order by k.lernender_id, k.einheit_id, k.lernziel for update of k;
   exception when lock_not_available then
-    raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: Sperrkonflikt (Kind, Karten oder Runde gerade in Benutzung) – später erneut';
+    raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: Sperrkonflikt (Kind gerade in Benutzung) – später erneut';
+  end;
+  for z in select distinct lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null order by 1 loop
+    if not pg_try_advisory_xact_lock(hashtext('schule.wdh_runde'), z.lernender_id::int) then
+      raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: Runde belegt (Rundenbildung läuft gerade) – später erneut'; end if;
+  end loop;
+  begin
+    perform 1 from schule.karte_stand k join @TABELLE@ s on s.lernender_id = k.lernender_id and s.einheit_id = k.einheit_id and s.lernziel = k.lernziel
+     where s.lauf = {sq(LAUF)} and s.zurueck_am is null order by k.lernender_id, k.einheit_id, k.lernziel for update of k nowait;
+  exception when lock_not_available then
+    raise exception 'WDH-R3 RÜCKNAHME ABBRUCH – nichts geändert: Karte belegt – ein Kind antwortet gerade; nichts geändert';
   end;
   v_k := array(select distinct lernender_id from @TABELLE@ where lauf = {sq(LAUF)} and zurueck_am is null);
   if exists (select 1 from schule.versuch v where v.lernender_id = any(v_k) and v.am > now() - interval '{UEBT_MINUTEN} minutes')

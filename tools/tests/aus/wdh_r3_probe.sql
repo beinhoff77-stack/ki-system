@@ -16,12 +16,16 @@
 --      FOR UPDATE zuerst und setzt danach Karten zurück; beide Arten stehen im Konflikt, Planspeichern und dieses Paket sind je Kind also serialisiert. NO KEY UPDATE statt UPDATE, damit
 --      die Schlüssel-Freigabe der Fremdschlüssel (Antwort-Einträge wie Sterne/abgelegt) nicht blockiert: sonst könnte eine Antwort, die ihre Karte hält und auf die Kind-Zeile wartet,
 --      mit uns (Kind-Zeile gehalten, Karte erwartet) in einen Deadlock laufen.
---   2. Rundensperre je Kind (schule.wdh_runde_sperre), danach ALLE Karten der Kinder FOR UPDATE (Kind, einheit_id, lernziel) – wie wdh_runde_holen, Neuverteilung und Rückweg der Staffel
---      (WD-5, wdh_staffel_strecken: Rundensperre, dann alle Karten des Kindes in dieser Reihenfolge; sie nehmen die Kind-Zeile nicht).
---   Reihenfolge der anderen Wege: plan_setzen_intern Kind-Zeile, dann Karten (keine Rundensperre); karte_buchen, misch_buchen (UPDATE der Karte) und versuch_test_wdh nur die eigene Karte.
---   Jeder Weg nimmt höchstens diese Ebenen und nie in umgekehrter Folge: kein Zyklus. Planänderungen und Rückgängig, die vor unserer Sperre fertig sind, sind sichtbar (Einträge werden
+--   2. Rundensperre je Kind: pg_try_advisory_xact_lock auf denselben Schlüssel wie schule.wdh_runde_sperre, OHNE zu warten (belegt = sofortiger Abbruch „Runde belegt“).
+--   3. ALLE Karten der Kinder FOR UPDATE NOWAIT (Kind, einheit_id, lernziel): ist irgendeine belegt, sofortiger Abbruch „Karte belegt – ein Kind antwortet gerade; nichts geändert“.
+--   Warum kein Zyklus (Gegenprüfung 1464): dieses Paket WARTET nur auf die Kind-Zeile und hält dabei weder Rundensperre noch Karte. Auf Karten und Runde wartet es nie. Eine Kette
+--   Antwort(hält Karte A, will Karte B) – Antwort/Mischantwort(hält B, will A) – wir kann also nicht entstehen: wer von uns eine Sperre hält, wartet auf nichts. Der echte Antwortweg
+--   (versuch_karte > offene_entscheiden > versuch_buchen > karte_buchen sperrt die Karte eines älteren offenen Versuchs, nachdem die aktuelle Karte schon gesperrt ist) kann damit
+--   mit uns keinen Deadlock bilden; eine laufende Antwort lässt unser Paket abbrechen (nicht umgekehrt), und die Antwort läuft ungestört weiter.
+--   Reihenfolge der anderen Wege: plan_setzen_intern Kind-Zeile, dann Karten (keine Rundensperre); karte_buchen, misch_buchen (UPDATE der Karte) und versuch_test_wdh nur die eigene Karte;
+--   wdh_runde_holen/wdh_staffel_strecken Rundensperre, dann Karten. Planänderungen und Rückgängig, die vor unserer Sperre fertig sind, sind sichtbar (Einträge werden
 --   erst NACH den Sperren gelesen); spätere warten bis zum Ende dieser Transaktion und setzen dann nach eigenem Protokolleintrag zurück.
---   READ COMMITTED; lock_timeout 3 s: Sperrkonflikt = Abbruch ohne Änderung. Abbruch auch, wenn ein betroffenes Kind in den letzten 15 Minuten
+--   READ COMMITTED; lock_timeout 3 s (nur für die Kind-Zeile): Sperrkonflikt = Abbruch ohne Änderung. Vorab (vor den Sperren) und unter den Sperren Abbruch, wenn ein betroffenes Kind in den letzten 15 Minuten
 -- geantwortet hat oder ein Test läuft. Eine do-Anweisung = eine Transaktion.
 do $wr3$
 declare
@@ -65,12 +69,30 @@ begin
   if current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'WDH-R3 ABBRUCH – nichts geändert: Transaktion nicht READ COMMITTED'; end if;
   v_alle := array(select l.id from schule.lernender l where l.aktiv and not l.ist_test order by l.id);
+  -- Vorabprüfung (Gegenprüfung 1464, nur zum frühen Abbruch; unter den Sperren unten wird sie wiederholt): kein gewähltes Kind übt gerade, kein Test läuft
+  if exists (select 1 from schule.versuch v where v.lernender_id in (select q.lernender_id from (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a
+        where a.anlass = 'plan' and jsonb_typeof(a.ereignis->'karten') = 'array'
+          and exists (select 1 from jsonb_array_elements(a.ereignis->'karten') x
+                       where jsonb_typeof(x->'vorher') = 'object' and coalesce((x->'vorher'->>'wdh_stufe')::int, 0) > 0)) q where q.id = any(v_wahl)) and v.am > now() - interval '15 minutes')
+     or exists (select 1 from schule.testsitzung t where t.lernender_id in (select q.lernender_id from (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a
+        where a.anlass = 'plan' and jsonb_typeof(a.ereignis->'karten') = 'array'
+          and exists (select 1 from jsonb_array_elements(a.ereignis->'karten') x
+                       where jsonb_typeof(x->'vorher') = 'object' and coalesce((x->'vorher'->>'wdh_stufe')::int, 0) > 0)) q where q.id = any(v_wahl)) and t.status = 'laeuft') then
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: ein Kind übt gerade oder ein Test läuft – später erneut'; end if;
+  -- Sperren; auf KEINE Kartensperre und keine Rundensperre wird gewartet (nur die Kind-Zeile, bis lock_timeout)
   begin
     perform 1 from schule.lernender l where l.id = any(v_alle) order by l.id for no key update;
-    foreach n in array coalesce(v_alle, '{}') loop perform schule.wdh_runde_sperre(n); end loop;
-    perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update;
   exception when lock_not_available then
-    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Kind, Karten oder Runde gerade in Benutzung, z. B. Planspeichern) – später erneut';
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Sperrkonflikt (Kind gerade in Benutzung, z. B. Planspeichern) – später erneut';
+  end;
+  foreach n in array coalesce(v_alle, '{}') loop
+    if not pg_try_advisory_xact_lock(hashtext('schule.wdh_runde'), n::int) then
+      raise exception 'WDH-R3 ABBRUCH – nichts geändert: Runde belegt (Rundenbildung läuft gerade) – später erneut'; end if;
+  end loop;
+  begin
+    perform 1 from schule.karte_stand k where k.lernender_id = any(v_alle) order by k.lernender_id, k.einheit_id, k.lernziel for update nowait;
+  exception when lock_not_available then
+    raise exception 'WDH-R3 ABBRUCH – nichts geändert: Karte belegt – ein Kind antwortet gerade; nichts geändert';
   end;
   -- erst jetzt (unter Sperre): Einträge nach Merkmalen finden und gegen die Erwartung prüfen
   v_gef := array(select q.id from (select a.id, a.lernender_id, a.am, a.ereignis from schule.route_aenderung a

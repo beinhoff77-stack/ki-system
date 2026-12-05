@@ -240,17 +240,18 @@ def teil2():
         import time
         b = blocker(pg, "update schule.karte_stand set wdh_stufe = wdh_stufe where lernender_id = 2 and einheit_id = 12 and lernziel = 'R';", 6)
         t0 = time.time(); o = fehlerzeile(pg.paket(v['wdh_r3_einspielen.sql'], 'ERROR:')); dt = time.time() - t0; b.wait()
-        assert 'Sperrkonflikt' in o and 2.5 < dt < 5.5, (o, dt)
+        assert 'Karte belegt – ein Kind antwortet gerade; nichts geändert' in o and dt < 1.5, (o, dt)   # NOWAIT: kein Warten
         assert zustand(pg) == vor and text(pg, "select to_regclass('schule.wdh_zurueckgabe_sicherung') is null;") == 't'
         b = blocker(pg, "select schule.wdh_runde_sperre(2);", 6)
-        assert 'Sperrkonflikt' in fehlerzeile(pg.paket(v['wdh_r3_einspielen.sql'], 'ERROR:')); b.wait()
+        assert 'Runde belegt' in fehlerzeile(pg.paket(v['wdh_r3_einspielen.sql'], 'ERROR:')); b.wait()
         # Buchung VOR der Sperre (Karte gehalten, committet während das Paket wartet): 10/A wird von 1 auf 3 gesetzt -> verloren 3, heute 3 -> n = 1 (Obergrenze 4)
         b = blocker(pg, "update schule.karte_stand set wdh_stufe = 3 where lernender_id = 1 and einheit_id = 10 and lernziel = 'A';", 2)
-        o = fehlerzeile(pg.paket(variante(pg, live, [1001])['wdh_r3_probe.sql'], 'ERROR:')); b.wait()
+        assert 'Karte belegt' in fehlerzeile(pg.paket(variante(pg, live, [1001])['wdh_r3_probe.sql'], 'ERROR:')); b.wait()
+        o = fehlerzeile(pg.paket(variante(pg, live, [1001])['wdh_r3_probe.sql'], 'ERROR:'))
         assert 'WDH-R3 PROBELAUF bestanden' in o and 'K1 E2/S3' in o, o   # A: 3+3 -> 4 (+1), B: 0+2 -> 2 (+2)
         pg.sql("update schule.karte_stand set wdh_stufe = 1 where lernender_id = 1 and einheit_id = 10 and lernziel = 'A';")
         assert zustand(pg) == vor
-        print('Abbruchfälle bestanden: md5, abweichende Erwartung (Zahl/Kopf/Zeit/Kind), ungültige Wahl, zusätzlicher und zurückgenommener Eintrag, übt gerade, Sperrkonflikt (%.1f s), Buchung vor der Sperre' % dt)
+        print('Abbruchfälle bestanden: md5, abweichende Erwartung (Zahl/Kopf/Zeit/Kind), ungültige Wahl, zusätzlicher und zurückgenommener Eintrag, übt gerade, Karte belegt (%.2f s, kein Warten), Runde belegt, Buchung vor der Sperre' % dt)
         pg.sql("delete from schule.route_aenderung where id = 1099;")
         # Probe (rollt zurück)
         o = fehlerzeile(pg.paket(v['wdh_r3_probe.sql'], 'ERROR:'))
@@ -291,7 +292,7 @@ def teil2():
         # Rücknahme: eine Etappe seither verändert -> bleibt
         pg.sql("update schule.karte_stand set wdh_stufe = 3 where lernender_id = 1 and einheit_id = 10 and lernziel = 'A';")
         b = blocker(pg, "update schule.karte_stand set wdh_stufe = wdh_stufe where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';", 5)
-        assert 'Sperrkonflikt' in fehlerzeile(pg.paket(v['wdh_r3_ruecknahme.sql'], 'ERROR:')); b.wait()
+        assert 'Karte belegt' in fehlerzeile(pg.paket(v['wdh_r3_ruecknahme.sql'], 'ERROR:')); b.wait()
         out = pg.paket(v['wdh_r3_ruecknahme.sql'])
         assert 'WDH-R3 RÜCKNAHME 1 Etappen zurückgesetzt, 1 seither verändert und belassen: 1/10/A' in out, out[-300:]
         z2 = zustand(pg)
@@ -438,12 +439,14 @@ def konkurrenz():
         assert zustand(pg)[(1, 10, 'B')]['stufe'] == 0 and zustand(pg)[(1, 10, 'B')]['faellig']
         b = blocker(pg, ANTWORT, 2)
         o = fehlerzeile(pg.paket(v['wdh_r3_probe.sql'], 'ERROR:')); b.wait()
+        assert 'Karte belegt' in o, o   # Antwort hält die Karte: sofortiger Abbruch, kein Warten
+        o = fehlerzeile(pg.paket(v['wdh_r3_probe.sql'], 'ERROR:'))
         assert 'übt gerade' in o, o   # frische Antwort (< 15 Minuten): Abbruch ohne Änderung
         pg.sql("update schule.versuch set am = now() - interval '1 hour' where client_id = 'konkurrenz';")
         o = fehlerzeile(pg.paket(v['wdh_r3_probe.sql'], 'ERROR:'))
         assert zustand(pg)[(1, 10, 'B')]['stufe'] == 1, 'die Antwort hat die Wiederholung bestanden (Stufe 1)'
         assert 'WDH-R3 PROBELAUF bestanden' in o and '0>2' not in o and '1>3:1' in o and '1>4:1' in o, o   # B: heute 1 + verloren 2 = 3 (nicht 0 + 2)
-        print('Konkurrenz a bestanden (Antwort über karte_buchen VOR der Sperre): Paket wartet, bricht bei frischer Antwort ab (übt gerade); nach 15 Minuten rechnet es mit dem neuen Stand (1>3 statt 0>2)')
+        print('Konkurrenz a bestanden (Antwort über karte_buchen VOR der Sperre): Paket bricht sofort ab (Karte belegt), danach bei frischer Antwort (übt gerade); nach 15 Minuten rechnet es mit dem neuen Stand (1>3 statt 0>2)')
     finally:
         pg.ende()
     # b) Antwort kommt WÄHREND das Paket die Sperren hält: sie wartet bis zum Ende des Pakets und sieht dann den Stand danach
@@ -459,6 +462,122 @@ def konkurrenz():
         assert dt > 1.0, ('Antwort hat nicht gewartet', dt)
         assert z['stufe'] == 2 and not z['faellig'], ('Antwort kam nach R3: Etappe wartet (nicht fällig), keine Wiederholung gebucht', z)
         print('Konkurrenz b bestanden (Antwort über karte_buchen WÄHREND des Pakets): wartet %.1f s, danach Stufe 2 unverändert (Etappe nicht fällig, nichts doppelt)' % dt)
+    finally:
+        pg.ende()
+
+
+# ---------- Gegenprüfung 1464: echter Antwortweg mit Mischantwort und älterem offenem Versuch (Zyklus Karte B -> Karte A) ----------
+# ECHT (aus der Migration 20261120_i3): versuch_karte (Trigger), offene_entscheiden, versuch_wertung, versuch_buchen sowie karte_buchen; misch_buchen und Trigger-Gerüst aus dem Nachbau.
+# STUMMEL: expedition_buchen (tut nichts) und antwort_stub = Ersatz für uebung_pruefen_wd/uebung_pruefen_intern: sperrt zuerst die aktuelle Karte (wie live), wartet p Sekunden, legt den Versuch an.
+ANTWORTWEG = (
+    "create or replace function schule.expedition_buchen(p_l bigint, p_a bigint, p_r boolean, p_h smallint, p_an smallint, p_z timestamptz) returns void language plpgsql set search_path to '' as $f$ begin null; end $f$;\n"
+    + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_wertung(') + '\n'
+    + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_buchen(') + '\n'
+    + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.offene_entscheiden(') + '\n'
+    + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_karte(') + '\n'
+    + """create or replace function schule.antwort_stub(p numeric) returns void language plpgsql set search_path to '' as $f$
+begin
+  perform 1 from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = 'B' for update;   -- aktuelle Karte zuerst (wie uebung_pruefen_wd)
+  perform pg_sleep(p);
+  insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, am, client_id) values (1, 111, true, 0, 1, true, now(), 'misch_neu');
+end $f$;
+alter table schule.versuch disable trigger versuch_karte;
+insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, am, client_id, wertung_offen) values (1, 101, false, 0, 1, false, now() - interval '1 hour', 'alt_offen', true);
+alter table schule.versuch enable trigger versuch_karte;
+""")
+KARTEN_ST = ("select jsonb_agg(jsonb_build_object('e', einheit_id, 'lz', lernziel, 'r', richtig, 'f', falsch, 'st', wdh_stufe) order by einheit_id, lernziel)::text "
+             "from schule.karte_stand where lernender_id = 1 and einheit_id = 10;")
+
+
+def antwort_start(pg, sekunden):
+    """Zweite Verbindung: begin; antwort_stub (hält Karte 10/B während des Wartens); commit. Kehrt zurück, wenn die Karte gehalten wird."""
+    import os, time
+    f = Path(pg.dir) / 'antwort.sql'
+    f.write_text(f"begin;\nselect schule.antwort_stub({sekunden});\ncommit;\n", encoding='utf-8'); os.chmod(f, 0o644)
+    prozess = subprocess.Popen([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-f', str(f)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    for _ in range(200):
+        if text(pg, "select count(*) from pg_stat_activity where state = 'active' and wait_event = 'PgSleep' and query like '%antwort_stub%' and query not like '%pg_stat_activity%';") == '1':
+            return prozess
+        time.sleep(0.05)
+    raise AssertionError('Antwort hält die Karte nicht')
+
+
+def antwort_ende(prozess):
+    o, e = prozess.communicate(timeout=30)
+    return prozess.returncode, e
+
+
+def antwortweg_zyklus():
+    import time
+    # 1. Gegenprobe ohne Nebenläufigkeit: der echte Weg bucht die Mischantwort (B) und den älteren offenen Fehlversuch (A) genau einmal
+    pg, live = aufbauen()
+    try:
+        pg.sql(ANTWORTWEG)
+        a0 = text(pg, KARTEN_ST)
+        rc, err = antwort_ende(antwort_start(pg, 0.3))
+        assert rc == 0 and 'deadlock' not in err, err
+        ohne = text(pg, KARTEN_ST)
+        assert ohne != a0, 'der Antwortweg hat gebucht'
+        assert text(pg, "select wertung_fest || '/' || coalesce(wertung_offen::text, '-') from schule.versuch where client_id = 'alt_offen';") == 'falsch/false'
+        assert text(pg, "select wertung_fest from schule.versuch where client_id = 'misch_neu';") == 'eigen'
+        print('Antwortweg ohne R3 bestanden: Mischantwort auf B (eigen), älterer offener Versuch auf A wird beansprucht und als falsch gebucht')
+    finally:
+        pg.ende()
+    # 2. NEU: Antwort hält B (Mischantwort) und will gleich A (älterer Versuch); R3 (Probe, Einspielen, Rücknahme) startet mittendrin -> sofortiger Abbruch, die Antwort läuft ungestört durch
+    pg, live = aufbauen()
+    try:
+        pg.sql(ANTWORTWEG)
+        v = variante(pg, live, [1001])
+        vor = zustand(pg)
+        pa = antwort_start(pg, 2.5)
+        for name in ('wdh_r3_probe.sql', 'wdh_r3_einspielen.sql'):
+            t0 = time.time(); o = fehlerzeile(pg.paket(v[name], 'ERROR:')); dt = time.time() - t0
+            assert 'Karte belegt – ein Kind antwortet gerade; nichts geändert' in o and dt < 1.5, (name, o, dt)
+        assert text(pg, "select to_regclass('schule.wdh_zurueckgabe_sicherung') is null;") == 't'
+        rc, err = antwort_ende(pa)
+        assert rc == 0 and 'deadlock' not in err and 'timeout' not in err, err
+        assert text(pg, KARTEN_ST) == ohne, 'Antwort bucht dasselbe wie ohne R3'
+        # danach: die frische Antwort lässt R3 (15 Minuten) nicht durch
+        assert 'übt gerade' in fehlerzeile(pg.paket(v['wdh_r3_einspielen.sql'], 'ERROR:'))
+        print('Antwortweg mit R3 bestanden: Antwort hält B und will A, Probe und Einspielen brechen sofort ab (Karte belegt, < 1,5 s), kein Deadlock, Antwort bucht wie ohne R3, danach „übt gerade“')
+    finally:
+        pg.ende()
+    # 3. NEU: R3 hält die Sperren, die Antwort wartet auf B und läuft danach durch (kein Zyklus: R3 wartet auf nichts)
+    pg, live = aufbauen()
+    try:
+        pg.sql(ANTWORTWEG)
+        v = variante(pg, live, [1001])
+        h = halter(pg, v['wdh_r3_einspielen.sql'], 3)
+        t0 = time.time(); pg.sql("select schule.antwort_stub(0);"); dt = time.time() - t0
+        rc = h.wait(); assert rc == 0, h.stderr.read()
+        assert dt > 1.0, dt
+        assert text(pg, "select wertung_fest from schule.versuch where client_id = 'alt_offen';") == 'falsch' and text(pg, "select wertung_fest from schule.versuch where client_id = 'misch_neu';") == 'eigen'
+        print('Antwortweg nach R3 bestanden: Antwort wartet %.1f s auf B, läuft nach dem Paket ungestört durch, beide Versuche gebucht' % dt)
+    finally:
+        pg.ende()
+    # 4. ALTER Stand d7d3fb17 (Warten auf Karten): derselbe Ablauf läuft in einen Deadlock (Nachweis, dass der Test den Fehler findet)
+    import shutil, tempfile as tf
+    alt = subprocess.run(['git', 'show', 'd7d3fb17:tools/tests/wdh_r3_einspielen.py'], capture_output=True, text=True, cwd=str(WURZEL))
+    if alt.returncode != 0:
+        print('Alter Stand d7d3fb17 nicht verfügbar – Deadlock-Nachweis übersprungen'); return
+    pg, live = aufbauen()
+    try:
+        pg.sql(ANTWORTWEG)
+        with tf.TemporaryDirectory() as d:
+            (Path(d) / 'tools/tests').mkdir(parents=True)
+            (Path(d) / 'tools/tests/wdh_r3_einspielen.py').write_text(alt.stdout, encoding='utf-8')
+            (Path(d) / 'v.json').write_text(json.dumps({'live': live, 'erwartet': erwartung(pg), 'wahl': [1001]}), encoding='utf-8')
+            pr = subprocess.run([sys.executable, '-I', str(Path(d) / 'tools/tests/wdh_r3_einspielen.py'), '--variante', str(Path(d) / 'v.json'), d + '/aus'], capture_output=True, text=True, cwd=d)
+            assert pr.returncode == 0, pr.stderr
+            alt_sql = (Path(d) / 'aus/wdh_r3_einspielen.sql').read_text(encoding='utf-8')
+        pa = antwort_start(pg, 1.2)
+        try:
+            o = pg.paket(alt_sql)   # alt: hält A, wartet auf B
+        except AssertionError as ex:
+            o = str(ex)
+        rc, err = antwort_ende(pa)
+        assert 'deadlock detected' in err + o, ('alter Stand sollte im Deadlock enden', o, err)
+        print('Alter Stand d7d3fb17 (Warten auf Karten): Deadlock reproduziert (Opfer: %s)' % ('die Antwort des Kindes' if 'deadlock' in err else 'das Paket'))
     finally:
         pg.ende()
 
@@ -507,7 +626,7 @@ def planweg():
         vor = zustand(pg)
         b = blocker(pg, PLAN_WIEDER, 6)
         t0 = time.time(); o = fehlerzeile(pg.paket(v['wdh_r3_einspielen.sql'], 'ERROR:')); dt = time.time() - t0
-        assert 'Sperrkonflikt' in o and 2.5 < dt < 5.5, (o, dt)
+        assert 'Sperrkonflikt' in o and 2.5 < dt < 5.5, (o, dt)   # Kind-Zeile: Warten bis lock_timeout
         assert zustand(pg) == vor and text(pg, "select to_regclass('schule.wdh_zurueckgabe_sicherung') is null;") == 't', 'nichts geändert'
         b.wait()
         # Planspeichern ist durch: neuer Eintrag mit verlorener Stufe -> R3 erkennt das (nicht mehr die erwarteten Einträge)
@@ -554,6 +673,7 @@ if __name__ == '__main__':
     teil2()
     zustaende()
     konkurrenz()
+    antwortweg_zyklus()
     fremder_trigger()
     r1_anspruch()
     spaeter_zurueckgesetzt()

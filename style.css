@@ -7092,3 +7092,35 @@ button[aria-busy="true"]::before { content: ''; }
 .wc-e .wc-inb { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
 .wc-e.offen > .wc-kopf { background: #f1f6f2; } .wc-e.inb.offen > .wc-kopf { background: #eaf3ec; }
 .wc-e.offen .wc-t { font-weight: 700; }
+
+/* ENTWURF Wiederholungs-Matrix unter „Fertig“ (nur mit LERN_WDH_MATRIX_AN): je Etappe eine kompakte Zeile; Rechner: breite Karte unter „Gerade dran“/„Als nächstes“ */
+.kab.fertig .wm-sum { font-size: 12px; font-weight: 500; color: #3A4A42; white-space: normal; text-align: right; }
+.kab.fertig .kz.eb-flug .r:has(.wm-sum) { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; min-width: 0; white-space: normal; }
+@media (max-width: 759px) { .kab.fertig .kz.eb-flug:has(.wm-sum) { flex-wrap: wrap; padding-bottom: 4px; } .kab.fertig .kz.eb-flug:has(.wm-sum) .r { flex: 1 0 100%; justify-content: flex-start; margin-left: 0; padding-left: 22px; } .kab.fertig .wm-sum { text-align: left; } }
+.ks .wm { margin: 2px 0 4px 14px; }
+.ks .wm li { min-height: 0; }
+.wm .wm-r, .wm .wm-kopf { display: grid; grid-template-columns: minmax(110px, 1.2fr) 150px 92px 82px 130px 60px; gap: 4px 10px; align-items: center; padding: 3px 8px 3px 10px; }
+.wm .wm-kopf { border-bottom: 1px solid #E4DED1; font-size: 10.5px; font-weight: 650; color: #5F6B66; align-items: end; text-transform: none; padding-bottom: 2px; }
+.wm .wm-kopf small { display: block; font-weight: 400; font-size: 10px; color: #7a847f; }
+.wm .wm-r + .wm-r { border-top: 1px solid #F0ECE0; }
+.wm .wm-n { font-size: 13px; font-weight: 600; min-width: 0; }
+.wm .wm-l { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; } .wm .wm-l small { font-size: 10.5px; color: #5F6B66; } .wm .wm-auf { color: var(--warn); font-weight: 700; font-size: 12px; }
+.wm .wm-z { font-size: 13px; font-variant-numeric: tabular-nums; } .wm .wm-z.rot { color: #B23A2E; font-weight: 700; }
+.wm .wm-nx { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: center; }
+.wm-bx, .wm .wm-bw { display: flex; align-items: center; gap: 3px; }
+.wm .wm-leg { display: none; }
+.wm-b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid #C3CBC5; font-size: 11.5px; font-weight: 700; line-height: 1; box-sizing: border-box; color: #6C766F; background: #fff; }
+.wm-b.gr { background: #2C6E52; border-color: #2C6E52; color: #fff; } .wm-b.gb { background: #B98A12; border-color: #B98A12; color: #fff; } .wm-b.rt { background: #B23A2E; border-color: #B23A2E; color: #fff; }
+.wm-b.w-er { background: #CFE6D6; border-color: #8FBF9F; color: #1F5D42; } .wm-b.w-dr { border: 2px solid #C98A00; color: #7A5600; background: #FFF9E8; } .wm-b.w-sp { background: #EEF0EC; color: #6C766F; }
+.wm .wm-l::before, .wm .wm-z::before, .wm .wm-bw::before, .wm .wm-nx::before { content: none; }
+@media (min-width: 1100px) { .kk.kk-wm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .kk.kk-wm .kab.fertig { grid-column: 1 / -1; } }
+@media (max-width: 759px) {
+  .wm .wm-kopf { display: block; border: 0; padding: 0 8px 2px 10px; } .wm .wm-kopf > span { display: none; } .wm .wm-kopf > .wm-leg { display: block; font-size: 10.5px; font-weight: 400; color: #7a847f; }
+  .wm .wm-r { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 4px 6px 5px 8px; }
+  .wm .wm-r::before { content: ""; flex-basis: 100%; order: 4; height: 0; }
+  .wm .wm-n { order: 1; flex: 1 1 auto; } .wm .wm-l { order: 2; } .wm .wm-nx { order: 3; text-align: right; min-width: 42px; }
+  .wm .wm-z1 { order: 5; } .wm .wm-z2 { order: 6; } .wm .wm-bw { order: 7; margin-left: auto; }
+  .wm .wm-z, .wm .wm-nx { display: inline-flex; flex-direction: column; font-size: 13px; white-space: nowrap; }
+  .wm .wm-z::before, .wm .wm-nx::before { content: attr(data-l); display: block; font-size: 9.5px; font-weight: 500; color: #7a847f; line-height: 1.1; }
+  .ks .ke li.wm-r { font-size: 13px; font-weight: 400; }
+}

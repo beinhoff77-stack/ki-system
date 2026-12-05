@@ -27,7 +27,7 @@ function inhaltStabil(datei) {
   return fs.readFileSync(datei, 'utf8');
 }
 const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
-let einstSchalterAn = true, besprSchalterAn = true;
+let einstSchalterAn = true, besprSchalterAn = true, wdhMatrixAn = false; // wdhMatrixAn: Entwurf Wiederholungs-Matrix im Überblick (Schalter im Code standardmäßig aus)
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
@@ -39,7 +39,7 @@ before(async () => {
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
     // 0.99.8: Die Einstellungsseite ist im Code abgeschaltet (LERN_EINSTELLUNGEN_AN = false); ihre Tests laufen mit eingeschaltetem Schalter – nur der Testserver setzt ihn beim Ausliefern von lernen.js (einstSchalterAn = false für den Aus-Test)
-    if (name === '/lernen.js' && (einstSchalterAn || besprSchalterAn)) { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); if (besprSchalterAn) q = q.replace('const LERN_BESPR_NEHMEN_AN = false;', 'const LERN_BESPR_NEHMEN_AN = true;'); res.end(q); return; } // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
+    if (name === '/lernen.js' && (einstSchalterAn || besprSchalterAn)) { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); if (besprSchalterAn) q = q.replace('const LERN_BESPR_NEHMEN_AN = false;', 'const LERN_BESPR_NEHMEN_AN = true;'); if (wdhMatrixAn) q = q.replace('const LERN_WDH_MATRIX_AN = false;', 'const LERN_WDH_MATRIX_AN = true;'); res.end(q); return; } // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
     res.end(fs.readFileSync(file));
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -12338,4 +12338,45 @@ test('0.99.9 Was wackelt ab 760 px: 0.99.8-Optik mit Kästchen „besprechen“ 
   await ckWaehle(page, 'Stellenwert'); assert.equal(await cb.isChecked(), true); assert.equal(await z0.evaluate((x) => x.classList.contains('gew')), true, 'gewählte Etappe ist markiert');
   await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor(); await page.goBack(); await zb.locator('.wc-e').first().waitFor();
   const inb = zb.locator('.wc-e.inb'); if (await inb.count()) { assert.match(await inb.first().innerText(), /Zur Besprechung/); assert.equal(await inb.first().locator('.wc-act-w').evaluate((x) => x.getBoundingClientRect().height < 60), true, '„Zur Besprechung ›“ bricht nicht um'); }
+});
+
+// ---------- ENTWURF: Wiederholungs-Matrix im Überblick unter „Fertig“ (Schalter LERN_WDH_MATRIX_AN; erfundene Daten, nur Fotos) ----------
+const WM_FOTOS = process.env.WM_FOTOS || '/home/claude/arbeit/ueberblick2-fotos';
+// erfundene Matrix je fertigem Flug: reihum alle Fälle (Anhieb, erlassen, 3 Fragen, wieder aufgegangen, gesetzt, noch keine Wiederholung …)
+function wmDaten(f, flugNr) {
+  const w = (...l) => l.map((x) => (x === 'e' ? { status: 'erlassen' } : x === 'd' ? { status: 'dran' } : x === 's' ? { status: 'spaeter' } : { status: 'bestanden', fragen: x }));
+  const F = [
+    { landung_art: 'direkt', aufgaben_bis: 11, fehler_bis: 3, aufgaben_danach: 2, fehler_danach: 0, wdh: w(1, 1, 1, 'd', 's'), naechste_in: 2 },
+    { landung_art: 'sauber', aufgaben_bis: 8, fehler_bis: 1, aufgaben_danach: 0, fehler_danach: 0, wdh: w('e', 'e', 'd', 's', 's'), naechste_in: 1 },
+    { landung_art: 'direkt', aufgaben_bis: 9, fehler_bis: 2, aufgaben_danach: 7, fehler_danach: 3, wdh: w(1, 3, 'd', 's', 's'), naechste_in: 1 },
+    { landung_art: 'sauber', aufgaben_bis: 14, fehler_bis: 4, aufgaben_danach: 9, fehler_danach: 5, wieder_auf: '2026-11-27', wdh: w(6, 2, 'd', 's', 's'), naechste_in: 3 },
+    { landung_art: 'gesetzt', aufgaben_bis: null, fehler_bis: null, aufgaben_danach: 1, fehler_danach: 0, wdh: w('e', 'e', 'e', 'd', 's'), naechste_in: 4 },
+    { landung_art: 'direkt', aufgaben_bis: 6, fehler_bis: 0, aufgaben_danach: 0, fehler_danach: 0, wdh: w('d', 's', 's', 's', 's'), naechste_in: 0 },
+    { landung_art: 'sauber', aufgaben_bis: 12, fehler_bis: 2, aufgaben_danach: 6, fehler_danach: 1, wdh: w(2, 1, 1, 2, 'd'), naechste_in: 9 },
+  ];
+  const es = f.staedte.filter((c) => c.stand !== 'offen').map((c, i) => { const x = F[(i + flugNr * 2) % F.length]; const tage = 3 + ((i * 5 + flugNr * 3) % 24);
+    const d = new Date(); d.setDate(d.getDate() - tage); const iso = (n) => { const e = new Date(); e.setDate(e.getDate() - n); return e.toISOString().slice(0, 10); };
+    return { lernziel: c.lernziel, landung_am: iso(tage), landung_art: x.landung_art, wieder_auf_am: x.wieder_auf ? iso(8) : null, aufgaben_bis: x.aufgaben_bis, fehler_bis: x.fehler_bis, aufgaben_danach: x.aufgaben_danach, fehler_danach: x.fehler_danach, wdh: x.wdh, naechste_in: x.naechste_in }; });
+  return { etappen: es };
+}
+test('ENTWURF Wiederholungs-Matrix im Überblick: Fotos vorher und nachher (390 / 1280)', async (t) => {
+  fs.mkdirSync(WM_FOTOS, { recursive: true }); let nr = 0;
+  const rkFeld = (f) => { if (f.stufe === 'komplett' || f.stufe === 'wiederholung') f.wdh_matrix = wmDaten(f, nr++); };
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    for (const an of [false, true]) {
+      wdhMatrixAn = an; nr = 0;
+      try {
+        const { page } = await ksOeffnen(t, b, h, { stand: { '29-1': { stempel: true, alle: 'gelandet', stufe: 'wiederholung' } }, stempel: { 16: 2, '29-1': 12 }, ckOpt: {}, rkFeld });
+        const fertig = page.locator('.kab.fertig'); await fertig.locator('.kah').click(); await page.waitForTimeout(150);
+        const sicht = await fertig.locator('.wm-r').count(); assert.equal(sicht, 0);
+        if (!an) { assert.equal(await page.locator('.wm-sum, .kk-wm').count(), 0, 'Schalter aus: nichts anders'); await page.screenshot({ path: `${WM_FOTOS}/vorher-ueberblick-${b}.png`, fullPage: true }); await page.close(); continue; }
+        await fertig.getByRole('button', { name: /Ältere anzeigen/ }).click().catch(() => {});
+        await page.screenshot({ path: `${WM_FOTOS}/nachher-1-zugeklappt-${b}.png`, fullPage: true });
+        await fertig.locator('.kz.eb-flug').first().click(); await page.locator('.wm-r').first().waitFor();
+        assert.equal((await ksMasse(page)).quer, false, `${b}: kein Querrollen`);
+        await page.screenshot({ path: `${WM_FOTOS}/nachher-2-flug-aufgeklappt-${b}.png`, fullPage: true });
+        await page.close();
+      } finally { wdhMatrixAn = false; }
+    }
+  }
 });

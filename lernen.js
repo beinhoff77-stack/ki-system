@@ -1858,6 +1858,90 @@ const nFl = (n) => `${n} ${n === 1 ? 'Flug' : 'Flüge'}`;
 const LERN_KS_ZK = { g: ['✓', 'gelandet'], w: ['↺', 'wieder offen'], a: ['▶', 'angefangen'], o: ['○', 'offen'] };
 const lernKsZk = (art) => el('span', { class: 'zk ' + art, title: LERN_KS_ZK[art][1], 'aria-label': LERN_KS_ZK[art][1] }, LERN_KS_ZK[art][0]);
 const lernKsStern = () => el('span', { class: 'zk ft', title: 'Flugtest bestanden', 'aria-label': 'Flugtest bestanden' }, '★');
+// Wiederholungs-Matrix und -Leiste im Überblick (nur Eltern/Lehrer): gespeist ausschließlich aus Feldern, die schule_reise_karte ohnehin liefert (je fertigem Flug wdh_matrix, oben wdh_tage;
+// Form: inhalte/plan/ueb-s1-schnittstelle.md). Fehlen sie oder sind sie unbrauchbar (heutiger Server, Kind-Zugang), erscheint nichts davon und der Überblick bleibt wie vorher.
+// Alles wird defensiv gelesen: nur echte Zahlen ≥ 0 und echte Kalendertage zählen, alles andere ist „unbekannt“ (null) und erscheint als „–“. Nichts davon wirft einen Fehler.
+const LERN_WM_BST = ['A', 'B', 'C', 'D', 'E'], LERN_WM_STATUS = ['bestanden', 'erlassen', 'dran', 'spaeter'], LERN_WM_ART = ['direkt', 'sauber', 'sturm', 'gesetzt'];
+const lernWmZahl = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null);
+const lernWmTag = (d) => { if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(d)) return null; const t = d.slice(0, 10), x = new Date(t + 'T12:00:00'); return !Number.isNaN(x.getTime()) && lernIso(x) === t ? t : null; };
+const lernWmOk = (s) => s === 'bestanden' || s === 'erlassen';
+function lernWmEtappe(x) { // eine Etappe der Matrix prüfen und glätten; null = unbrauchbar (dann gibt es für sie die gewohnte Zeile)
+  if (!x || typeof x !== 'object' || typeof x.lernziel !== 'string' || !Array.isArray(x.wdh) || x.wdh.length !== 5) return null;
+  return { lernziel: x.lernziel, landung_am: lernWmTag(x.landung_am), genau: x.landung_genau !== false, art: LERN_WM_ART.includes(x.landung_art) ? x.landung_art : null, wieder_auf_am: lernWmTag(x.wieder_auf_am),
+    ab: lernWmZahl(x.aufgaben_bis), fb: lernWmZahl(x.fehler_bis), ad: lernWmZahl(x.aufgaben_danach), fd: lernWmZahl(x.fehler_danach), nae: lernWmZahl(x.naechste_in),
+    wdh: x.wdh.map((e) => { const s = e && typeof e === 'object' && LERN_WM_STATUS.includes(e.status) ? e.status : null; return { status: s, fragen: lernWmZahl(e?.fragen) }; }) };
+}
+const lernWmMatrix = (f) => new Map((Array.isArray(f?.wdh_matrix?.etappen) ? f.wdh_matrix.etappen : []).map(lernWmEtappe).filter(Boolean).map((w) => [w.lernziel, w]));
+const lernWmSchlechter = (w) => w.ab > 0 && w.ad >= 2 && w.fd !== null && w.fb !== null && w.fd / w.ad - w.fb / w.ab >= 0.2; // nach der Landung deutlich mehr Fehler als davor
+const lernWmLt = (n) => `${n} ${n === 1 ? 'Lerntag' : 'Lerntagen'}`;
+function lernWmSumme(f) { // kurze Summe der zugeklappten Flugzeile (null: keine Matrix-Zeilen in diesem Flug)
+  const l = f.es.map((e) => e.wdh).filter(Boolean); if (!l.length) return null;
+  const bisC = l.filter((w) => lernWmOk(w.wdh[2].status)).length, fehler = l.filter((w) => w.fd > 0).length;
+  const nae = l.map((w) => w.nae).filter((v) => v !== null); const m = nae.length ? Math.min(...nae) : null;
+  return [nEt2(l.length), `${bisC} bis C oder weiter`, `${fehler} mit Fehlern danach`, m === null ? null : m <= 0 ? 'Wiederholung fällig' : `nächste in ${lernWmLt(m)}`].filter(Boolean).join(' · ');
+}
+function lernWmZeile(x) { // eine kompakte Zeile je Etappe (Name · erste Landung · bis zur Landung · danach · A–E · nächste in)
+  const w = x.wdh; const zahlen = (a, fe) => (a === null ? '–' : `${a} / ${fe ?? '–'}`);
+  const zelle = (titel, a, fe, rot = false) => el('span', { class: 'wm-z ' + (titel === 'danach' ? 'wm-z2' : 'wm-z1') + (rot ? ' rot' : ''), 'data-l': titel, 'aria-hidden': 'true' }, zahlen(a, fe));
+  const dat = w.landung_am ? lernKsKurz(w.landung_am) : '', auf = w.wieder_auf_am ? lernKsKurz(w.wieder_auf_am) : '';
+  const bTitel = (b, e, i) => (e.status === 'bestanden' ? `${b}: bestanden${e.fragen === null ? '' : ` mit ${e.fragen} ${e.fragen === 1 ? 'Frage' : 'Fragen'}`}${i === 0 && w.wieder_auf_am && e.fragen !== null ? ' (Etappe ging zwischendurch wieder auf)' : ''}`
+    : e.status === 'erlassen' ? `${b}: erlassen` : e.status === 'dran' ? `${b}: als Nächstes dran` : e.status === 'spaeter' ? `${b}: kommt später` : `${b}: unbekannt`);
+  const boxen = el('span', { class: 'wm-bx', role: 'group', 'aria-label': 'Wiederholungen A bis E' }, ...LERN_WM_BST.map((b, i) => { const e = w.wdh[i]; const t = bTitel(b, e, i); const n = e.fragen;
+    if (e.status === 'bestanden') { const cl = n === null ? 'gr' : i === 0 && w.wieder_auf_am ? 'rt' : n >= 3 ? 'gb' : 'gr'; return el('span', { class: 'wm-b ' + cl, title: t }, n === null ? '✓' : String(n)); } // Stufe 1: Haken statt Zahl
+    return el('span', { class: 'wm-b ' + (e.status === 'erlassen' ? 'w-er' : e.status === 'dran' ? 'w-dr' : 'w-sp'), title: t }, e.status === 'erlassen' ? '–' : b); }));
+  const sr = `${x.titel}: erste Landung ${dat ? (w.genau ? '' : 'ungefähr ') + dat : 'unbekannt'}${w.art ? ', ' + w.art : ''}${auf ? ', ging am ' + auf + ' wieder auf' : ''}; bis zur Landung ${w.ab === null ? 'keine Angabe' : `${w.ab} Aufgaben, ${w.fb ?? 'unbekannt viele'} Fehler`}; danach ${w.ad === null ? 'keine Angabe' : `${w.ad} Aufgaben, ${w.fd ?? 'unbekannt viele'} Fehler`}; `
+    + `Wiederholungen: ${LERN_WM_BST.map((b, i) => bTitel(b, w.wdh[i], i)).join(', ')}; nächste ${w.nae === null ? 'unbekannt' : w.nae === 0 ? 'jetzt fällig' : 'in ' + lernWmLt(w.nae)}`;
+  return el('li', { class: 'eb-etappe wm-r' },
+    el('span', { class: 'n wm-n' }, x.titel),
+    el('span', { class: 'wm-l', 'data-l': 'erste Landung', 'aria-hidden': 'true' }, dat ? (w.genau ? dat : el('span', { title: 'Datum geschätzt' }, 'ca. ' + dat)) : '–', w.art ? el('small', {}, ' ' + w.art) : null, auf ? el('span', { class: 'wm-auf', title: 'Etappe ging wieder auf' }, ' ↺ ' + auf) : null),
+    zelle('bis zur Landung', w.ab, w.fb), zelle('danach', w.ad, w.fd, lernWmSchlechter(w)),
+    el('span', { class: 'wm-bw', 'data-l': 'Wiederholung' }, boxen), el('span', { class: 'wm-nx', 'data-l': 'nächste in', 'aria-hidden': 'true', title: w.nae === 0 ? 'fällig' : null }, w.nae === null ? '–' : String(w.nae)),
+    el('span', { class: 'sr-only' }, sr));
+}
+const lernWmKopf = () => el('li', { class: 'wm-kopf', 'aria-hidden': 'true' }, el('span', { class: 'wm-leg' }, 'Zahlen = Aufgaben / Fehler · nächste in = Lerntage'), el('span', {}, 'Etappe'), el('span', {}, 'erste Landung'), el('span', {}, 'bis zur Landung', el('small', {}, 'Aufg. / Fehler')), el('span', {}, 'danach', el('small', {}, 'Aufg. / Fehler')), el('span', {}, 'Wiederholung A–E'), el('span', {}, 'nächste in'));
+// Wiederholungs-Leiste: zugeklappt eine Antwort („im Takt“ / „leichter Stau“ / „Stau wächst“), aufgeklappt 15 Balken (7 Tage zurück, heute, 7 voraus) und die Verteilung A–E.
+const lernWmTagKurz = (d) => { const x = new Date(d + 'T12:00:00'); return [['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][x.getDay()], `${x.getDate()}.`]; };
+function lernWmTage(wt) { // genau 15 Kalendertage mit echtem Datum, sonst null (dann keine Leiste)
+  if (!wt || typeof wt !== 'object' || !Array.isArray(wt.tage) || wt.tage.length !== 15) return null; const T = [];
+  for (const t of wt.tage) { const d = t && typeof t === 'object' ? lernWmTag(t.datum) : null; if (!d) return null;
+    T.push({ datum: d, lern: t.lerntag !== false, neu: lernWmZahl(t.neu_faellig), ue: lernWmZahl(t.uebertrag), gem: lernWmZahl(t.gemacht), rmax: lernWmZahl(t.runde_max), ohne: t.runde === false, vor: t.voraussichtlich === true }); }
+  return T;
+}
+function lernWmLeiste(wt, offen, umschalten) {
+  const T = lernWmTage(wt); if (!T) return null;
+  const z = (v) => v ?? 0; const faellig = (t) => z(t.neu) + z(t.ue);
+  const rh = lernWmZahl(wt.rueckstand_heute), r7 = lernWmZahl(wt.rueckstand_vor_7), f7 = lernWmZahl(wt.faellig_7), sc = lernWmZahl(wt.schaffbar_7), sl = lernWmZahl(wt.schleifen_anzahl);
+  const ab = 'abbau_lerntage' in wt ? lernWmZahl(wt.abbau_lerntage) : undefined; // 0 = kein Rückstand, null = in absehbarer Zeit nicht, fehlt = unbekannt
+  const schnell = typeof ab === 'number' && ab <= 7;
+  const stufe = rh === null ? ['', '–'] : rh === 0 ? ['ok', 'im Takt'] : r7 !== null && rh > r7 && !schnell ? ['rt', 'Stau wächst'] : ['gb', 'leichter Stau'];
+  const tr = rh === null || r7 === null ? null : rh > r7 ? ['↑', 'größer', 'rt'] : rh < r7 ? ['↓', 'kleiner', 'ok'] : ['→', 'gleich', ''];
+  const rest = rh === null ? '' : rh === 0 ? ' · nichts liegen geblieben' : ` · ${rh} liegen geblieben${ab === null ? ' · bei diesem Tempo nicht abgebaut' : typeof ab === 'number' && ab > 0 ? ` · in ${lernWmLt(ab)} abgebaut, wenn jede Runde gemacht wird` : ''}`;
+  const kopf = el('button', { type: 'button', class: 'kwl-kopf kwl-b2', 'data-fk': 'h:wdh', 'aria-expanded': String(!!offen), onclick: umschalten },
+    el('span', { class: 'eb-ico', 'aria-hidden': 'true' }, '↻'), el('span', { class: 'kwl-titel' }, 'Wiederholung'),
+    el('span', { class: 'kwl-tk' }, el('b', { class: 'kwl-wort ' + stufe[0] }, stufe[1]), rest,
+      tr ? el('span', { class: 'kwl-tr ' + tr[2], title: `Rückstand gegenüber vor 7 Tagen ${tr[1]} (${r7} → ${rh})`, 'aria-label': `Rückstand gegenüber vor 7 Tagen ${tr[1]}` }, ' ' + tr[0]) : null),
+    el('span', { class: 'kwl-ls' }, el('span', { class: 'kwl-lt' }, `nächste 7 Tage: ${f7 ?? '–'} fällig · schaffbar ${sc ?? '–'}`),
+      f7 !== null && sc ? el('span', { class: 'kwl-fb' + (f7 > sc ? ' ueber' : ''), role: 'img', 'aria-label': `${f7} von ${sc}` }, el('i', { style: `width:${Math.min(100, Math.round((f7 / sc) * 100))}%` })) : null),
+    sl === null ? null : sl > 0 ? el('span', { class: 'kwl-sl', title: 'Etappen, die 3 oder mehr Fragen für eine Wiederholung brauchten oder wieder aufgingen' }, `${sl} ${sl === 1 ? 'Etappe hängt' : 'Etappen hängen'}`) : el('span', { class: 'kwl-sl leer' }, 'nichts hängt'),
+    el('i', { 'aria-hidden': 'true' }, '▸'));
+  let koerper = null;
+  if (offen) {
+    const heute = T[7], rm = heute.rmax ?? [...T].reverse().find((t) => t.rmax !== null)?.rmax ?? null; const mx = Math.max(1, rm ?? 0, ...T.map(faellig)); const H = 64; const px = (n) => `${(n / mx) * H}px`;
+    const bar = (t, i) => { const vor = i < 7, hh = i === 7, f = faellig(t), zuk = !vor && !hh; const ue = z(t.ue), ne = z(t.neu);
+      const gm = zuk ? f : Math.min(z(t.gem), f); const doneUe = Math.min(gm, ue), doneNe = Math.max(0, gm - ue);
+      const seg = (kl, n) => (n > 0 ? el('i', { class: kl, style: `height:${px(n)}` }) : null); const [wt1, tag] = lernWmTagKurz(t.datum); const ohne = vor && t.ohne && t.lern; // „ohne Runde“ gilt nur für vergangene Lerntage (heute und voraus gibt es keine gespeicherte Runde)
+      const text = !t.lern ? `${wt1} ${tag}: kein Lerntag` : `${wt1} ${tag}: ${t.neu === null ? '–' : ne} neu fällig${ue ? ` + ${ue} Übertrag` : ''}${ohne ? ', keine Runde an diesem Tag' : zuk || t.vor ? ' (voraussichtlich)' : `, ${t.gem === null ? '–' : t.gem} gemacht`}`;
+      return el('li', { class: 'kwl-b' + (hh ? ' heute' : '') + (zuk || t.vor ? ' fut' : '') + (!t.lern ? ' leer' : '') + (ohne ? ' ohne' : ''), title: text },
+        el('span', { class: 'kwl-s', 'aria-hidden': 'true' }, t.lern ? [seg('ne ok', doneNe), seg('ne nok', ne - doneNe), seg('ue ok', doneUe), seg('ue nok', ue - doneUe)] : el('i', { class: 'nul' })),
+        el('span', { class: 'kwl-d', 'aria-hidden': 'true' }, el('span', {}, wt1), el('span', {}, tag)), el('span', { class: 'sr-only' }, text)); };
+    koerper = el('div', { class: 'kwl-auf' },
+      el('div', { class: 'kwl-chart', style: `--h:${H}px` }, el('ol', { class: 'kwl-bars', 'aria-label': 'Wiederholungen je Tag, 7 Tage zurück, heute und 7 Tage voraus' }, ...T.map(bar)),
+        rm === null ? null : el('span', { class: 'kwl-lin', 'aria-hidden': 'true', style: `bottom:calc(${px(rm)} + 24px)` }, el('em', {}, `Runde ${rm}`))),
+      el('p', { class: 'kwl-leg' }, el('span', { class: 'k ne' }), 'neu fällig ', el('span', { class: 'k ue' }), 'vom Vortag liegen geblieben ', el('span', { class: 'k nok' }), 'hell = nicht gemacht · gestrichelt = voraussichtlich · grauer Strich = kein Lerntag'),
+      el('p', { class: 'kwl-sum' }, 'Anstehende Wiederholungen: ' + LERN_WM_BST.map((b) => `${b} ${lernWmZahl(wt.verteilung?.[b]) ?? '–'}`).join(' · ')));
+  }
+  return el('section', { class: 'kwl eb-abschnitt', 'aria-label': 'Wiederholung' }, kopf, koerper);
+}
 // Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
 function lernKsFluege(k, rk, ls, M) {
   const einheitVon = new Map([...lernEinheitThema].map(([e, t]) => [Number(t), Number(e)]));
@@ -1866,10 +1950,11 @@ function lernKsFluege(k, rk, ls, M) {
   const alle = (rk?.kontinente || []).flatMap((ko) => (ko.fluege || []).map((f) => ({ ...f, kontinent: ko.reise || ko.themengebiet || '' })));
   return alle.map((f) => {
     const kk = karten.get(einheitVon.get(Number(f.thema_id)));
+    const wm = lernWmMatrix(f); // Wiederholungs-Matrix dieses Flugs (leer, wenn der Server sie nicht liefert)
     const es = (f.staedte || []).filter((c) => c.pflicht !== false || ['gelandet', 'sicher', 'wieder_offen', 'begonnen'].includes(c.stand)).map((c) => {
       const kx = kk?.get(c.lernziel); const am = kx?.sitzt && kx.sitzt_am ? lernKsTag(kx.sitzt_am) : null;
       const art = c.stand === 'gelandet' || c.stand === 'sicher' ? 'g' : c.stand === 'wieder_offen' ? 'w' : c.stand === 'begonnen' ? 'a' : 'o';
-      return { titel: c.titel || lernZielName(c.lernziel), stadt: c.name || '', lernziel: c.lernziel, art, am }; });
+      return { titel: c.titel || lernZielName(c.lernziel), stadt: c.name || '', lernziel: c.lernziel, art, am, wdh: wm.get(c.lernziel) || null }; });
     const n = Number(f.etappen) || es.length; const g = Number(f.gelandet) || es.filter((x) => x.art === 'g').length;
     // test_offen: zuerst die Reisekarte (KIND-S1), dann die Matrix; fehlt beides, Näherung „alle Etappen gelandet, Flug noch dran“ (als solche gekennzeichnet)
     const s = mxSt(f.thema_id); const quelle = typeof f.test_offen === 'boolean' ? 'rk' : s && typeof s.test_offen === 'boolean' ? 'mx' : null;
@@ -1930,6 +2015,9 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     ...f.es.map((x) => el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, x.titel, x.stadt ? el('em', {}, '· ' + x.stadt) : null),
       datum ? el('span', { class: 'r' }, lernKsZk(x.art), x.am && x.art === 'g' ? lernKsKurz(x.am) : '') : null)),
     flugtest ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, f.stempel ? [lernKsStern(), lernKsKurz(f.stempel)] : el('span', { class: 'kfo' }, f.testNaeherung ? 'vermutlich offen' : 'offen'))) : null);
+  // Matrix-Liste eines fertigen Flugs: Matrix-Zeilen für Etappen mit gültigen Daten, die übrigen Etappen und der Flugtest wie gewohnt
+  const wmListe = (f) => el('ul', { class: 'ke eb-etappen wm' }, lernWmKopf(), ...f.es.map((x) => (x.wdh ? lernWmZeile(x) : el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, x.titel), el('span', { class: 'r' }, lernKsZk(x.art), x.am && x.art === 'g' ? lernKsKurz(x.am) : '')))),
+    f.stempel ? el('li', { class: 'eb-etappe' }, el('span', { class: 'n' }, el('b', {}, 'Flugtest')), el('span', { class: 'r' }, lernKsStern(), lernKsKurz(f.stempel))) : null);
   const KOPF_ICO = { naech: '○', fertig: '✓', dran: '▶' };
   const kopf = (sec, titel, zahl, extra = []) => lernEbKopf({ ico: KOPF_ICO[sec], titel, zahl, extra, tog: { fk: 'h:' + sec, offen: S.sec[sec], onclick: () => { S.sec[sec] = !S.sec[sec]; neu(); } } });
   const lehrplan = (thema) => { if (thema) lernPlanZiel = { kind: k.id, thema }; route('kind', `${k.id}-lehrplan`); };
@@ -2049,8 +2137,8 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     const lt2 = (n) => (n === 1 ? 'Lerntag' : 'Lerntage');
     const tmText = (m) => (!m.unb ? `${m.n} ${lt2(m.n)}` : m.n ? `mindestens ${m.n} ${lt2(m.n)}` : 'Lerntage unbekannt'); // bei Lücke nie eine sichere Zahl
     const tagUnbekannt = tagMode && !kartenOk; // ohne Lerntage/Landedaten: nie „kein Lerntag“ oder „keine Landung“
-    const zeile = (f) => { const o = S.auf.has('f' + f.id); return el('li', {}, kz('f' + f.id, o, nm(f), `${nEt2(f.n)} · ${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`, () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }, 'eb-flug'),
-      o ? etappenListe(f, { flugtest: !!f.stempel }) : null); };
+    const zeile = (f) => { const o = S.auf.has('f' + f.id); const ws = lernWmSumme(f); return el('li', {}, kz('f' + f.id, o, nm(f), [ws ? el('span', { class: 'wm-sum' }, ws) : null, `${ws ? '' : nEt2(f.n) + ' · '}${!f.stempel && f.kannAm ? 'kann schon seit ' : ''}${lernKsLang(f.fertigAm)}`], () => { if (o) S.auf.delete('f' + f.id); else S.auf.add('f' + f.id); }, 'eb-flug'),
+      o ? (ws ? wmListe(f) : etappenListe(f, { flugtest: !!f.stempel })) : null); };
     const zahl = tagUnbekannt ? 'Tage unbekannt' : tagMode ? `${tmText(tageMit(0, LERN_KS_SICHT))} mit Landung` : `${sicht.length} in 7 Tagen`; // „1 in 7 Tagen“ – gezählt werden Flüge, die Einheit steht im Abschnittsnamen
     let body;
     if (tagUnbekannt) body = [unbekannt('Tage')];
@@ -2097,7 +2185,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     // Ziel-Karte (Pflege, Maske) entsteht immer – sie hält den Stand des Ziels frisch –, sichtbar erst über „Ziel pflegen“/„Ziel setzen“
     if ('ziel' in k && !zielKarte) { const zk = lernZdLehrerKarte(k); zielKarte = zk ? el('div', { class: 'ks-ziel-karte' }, zk) : null; }
     if (zielKarte) zielKarte.hidden = !S.ziel;
-    return [entwicklung(), el('div', { class: 'kk' }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
+    return [entwicklung(), lernWmLeiste(rk?.wdh_tage, S.sec.wdh, () => { S.sec.wdh = !S.sec.wdh; neu(); }), el('div', { class: 'kk' + (FL.some((f) => f.es.some((x) => x.wdh)) ? ' kk-wm' : '') }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
   }
   lernErsetze(wurzel, ...teile());
   return wurzel;
@@ -6677,6 +6765,7 @@ const LERN_INFO_ABSCHNITTE = [
       '**Überblick:** die Woche des Kindes (wann es gelernt hat), was gerade dran ist, was als Nächstes kommt, was zu besprechen ist, zuletzt Geschafftes, das Ziel.',
       '**Was wackelt:** Etappen mit Fehlern. Hier beginnt das [Besprechen](#info-besprechen).',
       '**Lehrplan:** alle Themen als Raster (Themengebiete mal Klassen) und links der Fahrplan.']],
+    ['p', '**Wiederholungen A–E im Überblick.** Sobald der Server die Zahlen liefert, steht im Überblick eine Zeile „Wiederholung“. Sie sagt in einem Wort, wie es steht: „im Takt“ (nichts liegt geblieben), „leichter Stau“ (es liegt etwas, aber der Rückstand ist nicht größer als vor 7 Tagen oder in wenigen Lerntagen abgebaut) oder „Stau wächst“ (mehr liegt als vor 7 Tagen und es ist in den nächsten 7 Lerntagen nicht abzubauen). Antippen zeigt 15 Tage als Balken: 7 zurück, heute, 7 voraus (gestrichelt = Vorschau). Unter „Fertig“ lässt sich jeder Flug aufklappen: je Etappe eine Zeile mit erster Landung, Aufgaben und Fehlern bis zur Landung und danach sowie fünf Kästchen für die Wiederholungen A bis E. Haken oder Zahl = bestanden (die Zahl sind die Fragen, die es gebraucht hat; ab 3 gelb), „–“ = erlassen, Rahmen = als Nächstes dran, grau = kommt später. „nächste in“ sind die Lerntage bis zur nächsten Wiederholung (0 = fällig).'],
     ['p', '**Einstellen (⚙)** pro Kind: Schulart und Klasse, „Stand messen gegen …“ (nur für die Anzeige „Wo steht es?“), Notizen und Verlauf, „Neuer Plan aus Vorlage“ und Reisetage. Jede Änderung wird sofort gespeichert.'],
     ['p', '**Reisetage und Pausen:** Über „+ Reisetag eintragen“ trägst du Tage ohne Lernen ein, für ein Kind oder für alle. Sie zählen nicht als verpasste Lerntage. Pausentage ändern keine Lernregel.'],
     ['p', '**Lehrplan.** Oben stellst du ein, nach welchem Lehrplan die Themen den Klassen zugeordnet werden: Gymnasium Bayern, Realschule Bayern oder IB MYP (MYP-Jahr = Klasse minus 5). Alle Themen bleiben sichtbar, die Auswahl hebt hervor. Ein Thema antippen öffnet Stand je Etappe, Planen und Stufe. Dort planst du:'],

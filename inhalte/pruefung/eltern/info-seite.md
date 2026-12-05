@@ -42,7 +42,7 @@ Drei Reiter:
 - **Was wackelt:** Etappen mit Fehlern. Hier beginnt das Besprechen.
 - **Lehrplan:** alle Themen als Raster (Themengebiete mal Klassen) und links der Fahrplan.
 
-**Wiederholungen A–E im Überblick.** Sobald der Server die Zahlen liefert, steht im Überblick eine Zeile „Wiederholung“. Sie sagt in einem Wort, wie es steht: „im Takt“ (nichts liegt geblieben), „leichter Stau“ (es liegt etwas, aber der Rückstand ist nicht größer als vor 7 Tagen oder in wenigen Lerntagen abgebaut) oder „Stau wächst“ (mehr liegt als vor 7 Tagen und es ist in den nächsten 7 Lerntagen nicht abzubauen). Antippen zeigt 15 Tage als Balken: 7 zurück, heute, 7 voraus (gestrichelt = Vorschau). Unter „Fertig“ lässt sich jeder Flug aufklappen: je Etappe eine Zeile mit erster Landung, Aufgaben und Fehlern bis zur Landung und danach sowie fünf Kästchen für die Wiederholungen A bis E. Haken oder Zahl = bestanden (die Zahl sind die Fragen, die es gebraucht hat; ab 3 gelb), „–“ = erlassen, Rahmen = als Nächstes dran, grau = kommt später. „nächste in“ sind die Lerntage bis zur nächsten Wiederholung (0 = fällig).
+**Wiederholungen A–E im Überblick.** Sobald der Server die Zahlen liefert, steht im Überblick eine Zeile „Wiederholung“. Sie sagt in einem Wort, wie es steht: „im Takt“ (nichts liegt geblieben), „leichter Stau“ (es liegt etwas, aber der Rückstand ist nicht größer als vor 7 Tagen oder in wenigen Lerntagen abgebaut) oder „Stau wächst“ (mehr liegt als vor 7 Tagen und es ist in den nächsten 7 Lerntagen nicht abzubauen). Antippen zeigt 15 Tage als Balken: 7 zurück, heute, 7 voraus (gestrichelt = Vorschau). Unter „Fertig“ lässt sich jeder Flug aufklappen: je Etappe eine Zeile mit erster Landung, Aufgaben und Fehlern bis zur Landung und danach sowie fünf Kästchen für die Wiederholungen A bis E. Haken oder Zahl = bestanden (die Zahl sind die Fragen, die es gebraucht hat; ab 3 gelb), „–“ = erlassen (gestrichelter Rand: wo die erlassenen Wiederholungen stehen, ist nur angenommen), Rahmen = als Nächstes dran, grau = kommt später. „nächste in“ sind die Lerntage bis zur nächsten Wiederholung (0 = fällig).
 
 **Einstellen (⚙)** pro Kind: Schulart und Klasse, „Stand messen gegen …“ (nur für die Anzeige „Wo steht es?“), Notizen und Verlauf, „Neuer Plan aus Vorlage“ und Reisetage. Jede Änderung wird sofort gespeichert.
 
@@ -105,6 +105,7 @@ Bist du mit einer Etappe fertig, tippst du dort **Besprochen**. Das passiert dan
 - Die bisherigen Fehler der Etappe gelten als erledigt.
 - Die Etappe steht danach unter Beobachtung, bis die Nachprüfung entschieden ist (Kasten unten).
 - Sind alle Etappen der Besprechung besprochen, wird die Besprechung abgelegt. Unter „Frühere Besprechungen“ kannst du sie ansehen.
+- Eine besprochene Etappe rutscht, sobald der Server geantwortet hat, nach unten in den zugeklappten Abschnitt „Besprochen · n“ (dort steht auch „Wieder öffnen“); oben bleiben nur die Etappen „Noch zu besprechen“.
 
 Vertippt? Direkt nach „Besprochen“ steht „Wieder öffnen“. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung. Danach läuft die Nachprüfung schon.
 

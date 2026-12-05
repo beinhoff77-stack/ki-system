@@ -3993,7 +3993,7 @@ test('LW-1: keine Funktion aus „Plan“ verloren – Ziehen und ↑ ↓ im Fah
   // Wieder in die Wiederholung: aus „✓ Fertig (kann er)“
   const fertig = page.locator('.lw-zu', { hasText: '✓ Fertig (kann er)' }); await fertig.locator('summary').click();
   const w = fertig.getByRole('button', { name: /: Wieder in die Wiederholung$/ }).first(); const wn = (await w.getAttribute('aria-label')).replace(': Wieder in die Wiederholung', '');
-  await w.click(); // seit der Schutz-Rückfrage (0.99.10): ein fertiger Flug verliert beim Zurücksetzen seine Wiederholungen – erst bestätigen
+  await w.click(); // seit der Schutz-Rückfrage (0.99.11): ein fertiger Flug verliert beim Zurücksetzen seine Wiederholungen – erst bestätigen
   await page.locator('.ei-dlg').getByRole('button', { name: 'Trotzdem speichern' }).click(); await page.locator('.lw-stand', { hasText: /^Gespeichert$/ }).waitFor();
   const wx = THEMEN_ECHT.find((x) => x.titel === wn); assert.ok(lwSetzen(calls).at(-1).daten.eintraege.find((y) => y.block_id === wx.block_id).wieder_wdh_themen.includes(wx.thema_id));
 });
@@ -6482,9 +6482,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.10') && huelle.includes('./lernen-regeln.css?v=0.99.10'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.11') && huelle.includes('./lernen-regeln.css?v=0.99.11'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.10', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.11', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -10725,6 +10725,7 @@ test('COCKPIT-S1: alter Server ohne schule_cockpit_lesen → bisherige Ansicht; 
 });
 // ---------- 0.99.5 / COCKPIT-S2: Besprechung im Lehrerbereich (Entwurf 5j besprechung.html; Schnittstelle Fassung 6) ----------
 const CK2_FOTOS = '/home/claude/arbeit/0995-fotos';
+const bsZeige = async (page) => { const k = page.locator('.bs-bb'); await k.waitFor(); if ((await k.getAttribute('aria-expanded')) === 'false') await k.click(); }; // 0.99.11: besprochene Etappen stehen im zugeklappten Abschnitt „Besprochen · n“ – aufklappen, bevor man sie ansieht
 const CK_S2 = ['schule_cockpit_lesen', 'schule_cockpit_beobachten', 'schule_cockpit_besprechung_lesen', 'schule_cockpit_besprechung_etappe', 'schule_cockpit_besprochen'];
 const bsMasse = (page) => page.evaluate(() => {
   const klein = [...document.querySelectorAll('.bs button, .bs a, .bs-leiste button, .wc-leiste a, .wc-frueh button, .wc-br a')].filter((x) => x.getClientRects().length && !x.closest('[hidden]') && !x.closest('.lp-erkl'))
@@ -10772,7 +10773,7 @@ test('COCKPIT-S2: Etappen wählen → Besprechung starten (je Etappe eine anfrag
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Regel im Regel-Universum öffnen');
   assert.equal(await page.evaluate(() => location.hash), '#/kind/1-wackelt-besprechung', 'keine neue Seite');
   // Besprochen (Doppelklick = eine Anfrage) → erledigt mit „Wieder öffnen“
-  await b1.getByRole('button', { name: 'Besprochen' }).dblclick(); const erl = page.locator('.bs-erledigt'); await erl.waitFor();
+  await b1.getByRole('button', { name: 'Besprochen' }).dblclick(); await bsZeige(page); const erl = page.locator('.bs-erledigt'); await erl.waitFor();
   const bc = ckS2Calls(srv, 'schule_cockpit_besprochen'); assert.equal(bc.length, 1); assert.equal(bc[0].besprechung_id, 21); assert.equal('zurueck' in bc[0], false);
   assert.match((await erl.innerText()).replace(/\s+/g, ' '), /✓ ?Stellenwert Besprochen am 3\.12\. · Nachprüfung 0 von 2 richtig · 0 falsch Wieder öffnen/);
   assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
@@ -10817,10 +10818,10 @@ test('COCKPIT-S2: offene Besprechung – „in Besprechung“ ohne Kästchen, �
   await bsAuf(page); assert.match(await page.locator('.bs-block').nth(1).locator('.bs-gesehen').innerText(), /schon einmal gesehen am 18\.11\./);
   const bm = await bsMasse(page); assert.equal(bm.quer, false); assert.deepEqual(bm.klein, []);
   await page.screenshot({ path: `${CK2_FOTOS}/besprechung-390.png`, fullPage: true });
-  await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-erledigt .bs-link').waitFor();
+  await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await bsZeige(page); await page.locator('.bs-erledigt .bs-link').waitFor();
   await page.locator('.bs-leiste').getByRole('button', { name: 'Zurück zum Cockpit' }).click(); await page.locator('.wc-bereich.zb').waitFor();
   assert.equal(await fort.innerText(), 'Besprechung fortsetzen (1 von 2)');
-  await fort.click(); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-erledigt .bs-link').count(), 0, 'nach dem Verlassen kein „Wieder öffnen“ mehr');
+  await fort.click(); await bsZeige(page); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-erledigt .bs-link').count(), 0, 'nach dem Verlassen kein „Wieder öffnen“ mehr');
 });
 test('COCKPIT-S2: Zustände nach der Besprechung vom Server – ✓ besprochen mit Nachprüfung k von 3, überfällig, nicht bestanden, ↺ wieder da oben, unbekannter Zustand neutral; Frühere Besprechungen; 390/820/1280; ≥ 44 px, kein Querrollen, Kontrast; Besprechungsseite breit mit Spalte', async (t) => {
   for (const [b, h] of [[390, 844], [820, 1180], [1280, 900]]) {
@@ -12375,7 +12376,7 @@ test('0.99.8 Aus der Besprechung nehmen: die einzige Etappe – keine offene Bes
   assert.equal(await page.locator('.wc-leiste a.wc-fort').count(), 0, 'kein „Besprechung fortsetzen“');
 });
 test('0.99.8 Aus der Besprechung nehmen: letzte offene Etappe bei sonst besprochenen – die Besprechung ist abgelegt', async (t) => {
-  const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await page.locator('.bs-erledigt').waitFor();
+  const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await bsZeige(page); await page.locator('.bs-erledigt').waitFor();
   await bsRaus(page, 0).click(); await bsBestaetige(page); await page.locator('.bs-alle').waitFor(); await page.locator('.wc-toast', { hasText: 'die Besprechung ist abgelegt' }).waitFor();
   assert.equal(srv.st.besp.find((b) => b.etappen.length === 1).abgelegt_am !== undefined, true, 'Server: abgelegt'); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 1 besprochen'); assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0);
 });
@@ -12417,7 +12418,7 @@ test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: 
     const stand = () => page.locator('.bs-leiste .bs-stand').innerText(); const entf = () => ckS2Calls(srv, 'schule_cockpit_besprechung_etappe').filter((c) => c.entfernen).length;
     assert.equal(await stand(), '0 von 2 besprochen'); assert.equal(await page.locator('.bs-block').getByRole('button', { name: 'Besprochen' }).count(), 2, 'Besprochen vorhanden');
     // Besprechen wirklich klicken
-    await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); const erl = page.locator('.bs-erledigt'); await erl.waitFor(); assert.equal(await stand(), '1 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, 1);
+    await page.locator('.bs-block').first().getByRole('button', { name: 'Besprochen' }).click(); await bsZeige(page); const erl = page.locator('.bs-erledigt'); await erl.waitFor(); assert.equal(await stand(), '1 von 2 besprochen'); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, 1);
     assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'auch bei besprochener Etappe kein solcher Knopf');
     // „Wieder öffnen“ wirklich klicken
     await erl.getByRole('button', { name: 'Wieder öffnen' }).click(); await page.locator('.wc-toast', { hasText: 'ist wieder offen' }).waitFor(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2);
@@ -12489,7 +12490,7 @@ test('0.99.9 Besprechungsseite (d): Etappen zugeklappt, einzeln aufklappbar (Pfe
   await zeilen.nth(0).locator('.bs-ak').click(); assert.equal(await zeilen.nth(0).locator('.bs-term').count(), 1); assert.equal(await zeilen.nth(1).locator('.bs-term').count(), 0, 'jede Aufgabe einzeln'); await zeilen.nth(0).getByRole('button', { name: 'Lösung und Lösungsweg zeigen' }).click(); assert.equal(await zeilen.nth(0).locator('.bs-weg').count(), 1);
   await b(0).locator('.bs-neu .bs-ak').click(); assert.match(await b(0).locator('.bs-neu').innerText(), /Neue Aufgabe zu Stellenwert/);
   // „Besprochen“ ohne Aufklappen (Etappe 2 zuklappen): Zustand der Etappe 1 und ihrer Aufgaben bleibt
-  await b(1).locator('.bs-ek').click(); await b(1).locator('.bs-fertig').click(); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
+  await b(1).locator('.bs-ek').click(); await b(1).locator('.bs-fertig').click(); await bsZeige(page); await page.locator('.bs-erledigt').waitFor(); assert.equal(await page.locator('.bs-leiste .bs-stand').innerText(), '1 von 2 besprochen');
   assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-a').nth(0).locator('.bs-ak').getAttribute('aria-expanded'), 'true'); assert.equal(await b(0).locator('.bs-weg').count(), 1, 'Lösung blieb offen');
   await page.locator('.bs-erledigt').getByRole('button', { name: 'Wieder öffnen' }).click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 2); assert.equal(await b(0).locator('.bs-ek').getAttribute('aria-expanded'), 'true', 'nach „Wieder öffnen“ unverändert'); assert.equal(await b(1).locator('.bs-ek').getAttribute('aria-expanded'), 'false');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querrollen'); assert.equal(await page.locator('.bs-leiste').count(), 1);
@@ -12798,4 +12799,8 @@ test('0.99.11 Fotos (klein): Besprechungsseite mit 5 Etappen, davon 4 besprochen
     await page.locator('.bs-bb').click(); await page.locator('.bs-erledigt').first().scrollIntoViewIfNeeded(); await page.waitForTimeout(100);
     await page.screenshot({ path: `${BS11_FOTOS}/besprechung-4von5-auf-${b}.jpg`, type: 'jpeg', quality: 55 }); await page.close();
   }
+});
+test('0.99.11 Info-Seite: Satz zum Abschnitt „Besprochen · n“ (Besprechen) und Hinweis zum gestrichelten Rand (Wiederholungen); Quelle und Seite gleich', async () => {
+  const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  for (const q of [md, js]) { assert.ok(q.includes('rutscht, sobald der Server geantwortet hat, nach unten in den zugeklappten Abschnitt „Besprochen · n“')); assert.ok(q.includes('gestrichelter Rand: wo die erlassenen Wiederholungen stehen, ist nur angenommen')); }
 });

@@ -6999,6 +6999,7 @@ button[aria-busy="true"]::before { content: ''; }
   .wc-ra button svg { width: 17px; height: 17px; margin-right: 6px; flex: none; }
   .wc-ra button[aria-busy="true"], .bs-fertig[aria-busy="true"] { filter: none; } .wc-ra button[aria-busy="true"]::after, .bs-fertig[aria-busy="true"]::after { filter: brightness(.82); }
   .wc-ra button[disabled]:not([aria-busy]) { opacity: .6; }
+  .wc-ra:has(button[aria-busy="true"]) { flex-wrap: nowrap; } .wc-ra:has(button[aria-busy="true"]) button { flex: 0 1 auto; min-width: 0; padding: 0 10px; white-space: nowrap; } /* 0.99.10: beim Speichern bleiben die zwei Pillen nebeneinander (Text „Speichere …“ macht die Pille sonst breiter) */
   /* Panel und Aufgaben: eine Zeile je Aufgabe, Einzelheiten aufgeklappt */
   .wc-panel { padding: 4px 8px 8px 12px; }
   .wc-fkopf { font-size: 13px; }
@@ -7077,6 +7078,7 @@ button[aria-busy="true"]::before { content: ''; }
   .wc-kn-s { position: relative; display: inline-grid; place-items: center; width: 26px; height: 26px; }
   .wc-kn-h { position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #fff; color: var(--ok); border: 1.5px solid var(--ok); } .wc-kn-h svg { stroke-width: 3.6; }
   .wc-kn-b.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .wc-kn-b.on small { color: var(--on-accent); }
+  .wc-kn-b.on:not(:disabled):hover { background: var(--accent); } .wc-kn-w.on:not(:disabled):hover { background: var(--info); } /* gewählt bleibt beim Hover gefüllt (sonst überschreibt die allgemeine Hover-Regel) */
   .wc-kn-w.on { background: var(--info); border-color: var(--info); color: #fff; } .wc-kn-w.on small { color: #fff; }
   .wc-kn.on[disabled]:not([aria-busy]) { opacity: .85; }
   .wc-kn[disabled]:not(.on) { opacity: .55; cursor: default; }

@@ -1977,9 +1977,9 @@ function lernArtenBlock(roh) {
     el('tbody', {}, zeile('etappe', el('th', { scope: 'row' }, LERN_AR_NAME.etappe)), zeile('bonus', el('th', { scope: 'row' }, LERN_AR_NAME.bonus)),
       el('tr', { class: 'ka-gr' }, el('th', { scope: 'rowgroup', colspan: '4' }, 'Wiederholung', seit ? el('small', {}, ` · gezählt seit ${lernKsKurz(seit)}`) : null)),
       ...['A', 'B', 'C', 'D', 'E'].map((b) => zeile('wdh_' + b.toLowerCase(), el('th', { scope: 'row' }, el('span', { class: 'sr-only' }, 'Wiederholung '), el('span', { class: 'wm-b ka-b', 'aria-hidden': 'true' }, b)), 'ka-w')),
-      zeile('misch', el('th', { scope: 'row' }, el('span', { class: 'ka-dv' }, 'davon '), LERN_AR_NAME.misch), 'ka-davon'),
-      zeile('test', el('th', { scope: 'row' }, LERN_AR_NAME.test)), zeile('gesamt', el('th', { scope: 'row' }, LERN_AR_NAME.gesamt), 'ka-ges')));
-  return el('section', { class: 'kab arten eb-abschnitt', 'aria-label': 'Aufgaben nach Art' }, kopf, tabelle, el('p', { class: 'kleg' }, 'Ø Stufe = Schwierigkeit 1 bis 3 · Mischfragen zählen auch als Wiederholung'));
+      zeile('test', el('th', { scope: 'row' }, LERN_AR_NAME.test)),
+      zeile('misch', el('th', { scope: 'row' }, el('span', { class: 'ka-dv' }, 'darin '), LERN_AR_NAME.misch), 'ka-davon'), zeile('gesamt', el('th', { scope: 'row' }, LERN_AR_NAME.gesamt), 'ka-ges')));
+  return el('section', { class: 'kab arten eb-abschnitt', 'aria-label': 'Aufgaben nach Art' }, kopf, tabelle, el('p', { class: 'kleg' }, 'Ø Stufe = Schwierigkeit 1 bis 3 · Mischfragen stecken in den Zeilen darüber'));
 }
 // Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
 function lernKsFluege(k, rk, ls, M) {

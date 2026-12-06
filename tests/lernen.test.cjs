@@ -13719,7 +13719,7 @@ test('UEB-ARTEN ohne Feld fehlt der Block, mit Feld zeigt er die Tabelle (1280 u
     assert.deepEqual(await blk.locator('thead th').allInnerTexts(), ['Art', 'Aufgaben', 'Fehlerquote', 'Ø Stufe']);
     const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim()).join('|')));
     assert.deepEqual(zeilen, ['Etappenfragen|463|13 %|2,0', 'Bonuskarten|41|29 %|3,0', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|105|13 %|–', 'Wiederholung B|57|19 %|–', 'Wiederholung C|18|17 %|–', 'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–',
-      'davon Mischfragen|37|11 %|–', 'Tests|62|8 %|2,2', 'Gesamt|746|14 %|2,2']);
+      'Tests|62|8 %|2,2', 'darin Mischfragen|37|11 %|–', 'Gesamt|746|14 %|2,2']);
     // Fehlerquote ab 25 % (gerundet wie angezeigt) rot: hier nur Bonuskarten (29 %); alle anderen neutral, „–“ ebenfalls
     assert.deepEqual(await blk.locator('tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td.ka-rot')).map((r) => r.querySelector('th').textContent.trim())), ['Bonuskarten']);
     assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`);
@@ -13738,7 +13738,7 @@ test('UEB-ARTEN Schwelle: 24 % neutral, 25 % und 29 % rot (gerundet wie angezeig
     const blk = page.locator('.kab.arten'); await blk.waitFor();
     const z = await blk.locator('tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td')).map((r) => [r.querySelector('th').textContent.replace(/\s+/g, ' ').trim(), r.children[2].textContent.replace(/\u00A0/g, ' ').trim(), r.children[2].classList.contains('ka-rot')]));
     assert.deepEqual(z, [['Etappenfragen', '24 %', false], ['Bonuskarten', '25 %', true], ['Wiederholung A', '29 %', true], ['Wiederholung B', '25 %', true], ['Wiederholung C', '24 %', false], ['Wiederholung D', '–', false],
-      ['Wiederholung E', '30 %', true], ['davon Mischfragen', '25 %', true], ['Tests', '–', false], ['Gesamt', '30 %', true]]);
+      ['Wiederholung E', '30 %', true], ['Tests', '–', false], ['darin Mischfragen', '25 %', true], ['Gesamt', '30 %', true]]);
     const f = await blk.locator('td.ka-rot').first().evaluate((c) => { const k = getComputedStyle(c), n = getComputedStyle(c.parentElement.parentElement.querySelector('tr:not(.ka-gr) td:nth-child(3):not(.ka-rot)')); return { rot: k.color, wt: k.fontWeight, neutral: n.color }; });
     assert.equal(f.rot, 'rgb(178, 58, 46)'); assert.notEqual(f.neutral, f.rot); assert.ok(Number(f.wt) >= 600);
     assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`); await page.close();
@@ -13752,7 +13752,7 @@ test('UEB-ARTEN mit echtem Paket-Format (UEB-S3): Zeilen, Reihenfolge, seit, Rot
   const blk = page.locator('.kab.arten'); await blk.waitFor();
   const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim()).join('|') + (r.querySelector('td.ka-rot') ? '|ROT' : '')));
   assert.deepEqual(zeilen, ['Etappenfragen|758|13 %|2,1', 'Bonuskarten|41|29 %|3,0|ROT', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|4|25 %|–', 'Wiederholung B|1|0 %|–', 'Wiederholung C|3|33 %|–',
-    'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–', 'davon Mischfragen|67|15 %|2,4', 'Tests|62|8 %|2,1', 'Gesamt|869|14 %|2,2']);
+    'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–', 'Tests|62|8 %|2,1', 'darin Mischfragen|67|15 %|2,4', 'Gesamt|869|14 %|2,2']);
   assert.equal(await blk.locator('h3 .eb-zahl').innerText().catch(() => ''), '869 Aufgaben'); await page.close();
 });
 

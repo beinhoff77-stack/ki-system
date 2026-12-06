@@ -6936,6 +6936,7 @@ const LERN_INFO_ABSCHNITTE = [
   ['verwalten', 'Verwalten', false, [
     ['p', '**Zugänge.** Ein Lern-Code öffnet nur den Bereich Lernen. Du legst Codes an (für Lehrer, Eltern oder ein Kind) und sperrst sie jederzeit. Ein Kind-Code öffnet nur die eigene Lernreise. Gib Code und Link getrennt weiter.'],
     ['p', '**Fahrplan.** Siehe [Die Seite deines Kindes](#info-kindseite).'],
+    ['p', '**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.'],
     ['p', '**Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).']]],
   ['begriffe', 'Begriffe A–Z', false, [
     ['ul', [
@@ -9983,7 +9984,7 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // 0.99.8 (Entscheidung des Nutzers, abgetrennt): Die Einstellungsseite ist im Code, aber ABGESCHALTET (kommt später als eigene Fassung). EIN Schalter: bei false gibt es keinen Einstieg unter „Verwalten“,
 // #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
-const LERN_EINSTELLUNGEN_AN = false;
+const LERN_EINSTELLUNGEN_AN = true; // 0.99.14: freigegeben für Eltern und Lehrer (Kind-Zugänge sehen den Punkt nicht)
 // 0.99.10: Versteckter Testzugang. Der Schalter bleibt false. Ein Probe-Merkmal (sessionStorage 'lern.probe' = 'einstellungen') schaltet die Seite NUR für diese Browser-Sitzung des Geräts frei; gesetzt wird es ausschließlich über den nicht verlinkten
 // Adresszusatz ?probe=einstellungen (gelöscht mit ?probe=aus). Ohne Merkmal verhält sich die App wie 0.99.11: kein Menüpunkt, #/lerneinst führt zur Startseite, kein Request, kein Wächter. Es gibt keine Anzeige des Merkmals.
 const LERN_PROBE_SCHLUESSEL = 'lern.probe';

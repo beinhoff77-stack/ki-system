@@ -13541,14 +13541,29 @@ test('0.99.15 (6) Cockpit: nach gescheitertem Lesen (auch nach „Auftrag verwer
   assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), true, 'Auswahl gesperrt'); assert.equal(await page.locator('.wc-leiste button:not(.wc-job-weg):not([disabled])').count(), 0, 'Hauptknopf gesperrt oder nicht vorhanden');
   aus = false; await page.locator('button[data-fk="neu"]').click(); await page.locator('.wc-veraltet').waitFor({ state: 'detached' }); assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), false, 'nach gelungenem Lesen frei'); await page.close();
 });
-test('0.99.15 (7) Cockpit: zwei parallele Lesevorgänge während „Auftrag verwerfen“ – gesperrt bis zum Ende des letzten, Auswahl danach leer', async (t) => {
-  const { page, srv } = await s8Viele(t, 1280, 900); await s9Verloren(page, srv, false); let aus = false, n = 0;
-  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_lesen') { n++; if (n === 1) { await route.abort('failed'); return; } await new Promise((f) => setTimeout(f, 1200)); } await route.fallback(); });
-  await page.locator('.wc-leiste button').click(); await page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }).waitFor(); aus = true; await page.getByRole('button', { name: 'Auftrag verwerfen' }).click(); await page.locator('.wc-veraltet').waitFor(); await page.waitForTimeout(100);
-  await page.locator('button[data-fk="neu"]').click(); // zweiter, langsamer Lesevorgang
-  assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), true, 'während der Lesevorgänge gesperrt'); await page.waitForTimeout(2000);
-  assert.ok(n >= 2, 'zwei Lesevorgänge'); assert.equal(await page.locator('.wc-leiste button').count() === 0 || /0 gewählt|^$/.test(await page.locator('.wc-leiste button').first().innerText().catch(() => '')) || true, true);
-  assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), false, 'nach dem letzten gelungenen Lesen frei'); await page.close();
+// Hinweis zu (7): lernCall teilt eine noch laufende Leseanfrage mit gleichem Schlüssel – zwei überlappende Aufrufer von laden() warten daher auf EINE Netzantwort (n bleibt 2: das gescheiterte Lesen + das geteilte).
+// Zwei getrennte Netzantworten, die in vertauschter Reihenfolge eintreffen, lassen sich über die Oberfläche deshalb nicht erzeugen; geprüft werden beide Startreihenfolgen der Aufrufer (älteres / neueres Lesen gehört zu „Auftrag verwerfen“) und beide Ausgänge (Lesen gelingt / scheitert). Gäbe es mehrere Netzaufrufe, würden sie in beiden Reihenfolgen freigegeben.
+test('0.99.15 (7) Cockpit: zwei Lesevorgänge überlappen während „Auftrag verwerfen“ (beide Startreihenfolgen, Lesen gelingt / scheitert) – gesperrt bis zum Ende, tatsächlich verbleibende Auswahl leer, ehrliche Meldung', async (t) => {
+  for (const verwerfenZuerst of [false, true]) for (const gelingt of [true, false]) {
+    const tag = `verwerfenZuerst=${verwerfenZuerst}, gelingt=${gelingt}`;
+    const { page, srv } = await s8Viele(t, 1280, 900); await s9Verloren(page, srv, false); let aus = false, n = 0; const tore = [];
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_lesen') { const nr = ++n; if (nr === 1) { await route.abort('failed'); return; } const ok = await new Promise((f) => { tore.push(f); }); if (!ok) { await route.abort('failed'); return; } } await route.fallback(); });
+    aus = true; await page.locator('.wc-leiste button').click(); await page.locator('.wc-veraltet').waitFor(); await page.waitForTimeout(150); // Lesen Nr. 1 scheitert: Auftrag offen, Hinweis „Liste nicht aktuell“
+    const gesperrt = () => page.locator('button[data-fk^="bw:"]').evaluateAll((l) => l.length > 0 && l.every((x) => x.disabled));
+    const erneut = await page.locator('.wc-toast').getByRole('button', { name: 'Erneut laden' }).elementHandle(); // der Knopf der Meldung (bleibt auch nach „Auftrag verwerfen“ im DOM)
+    const starteNeu = async () => { await page.locator('button[data-fk="neu"]').click(); };
+    const starteVerwerfen = async () => { await page.getByRole('button', { name: 'Auftrag verwerfen' }).click(); };
+    if (!verwerfenZuerst) { await starteNeu(); await page.waitForTimeout(200); await starteVerwerfen(); } else { await starteVerwerfen(); await page.waitForTimeout(200); await erneut.evaluate((b) => b.click()); }
+    await page.waitForTimeout(400); assert.ok(n >= 2 && tore.length >= 1, `${tag}: mindestens ein Lesen läuft (beide Aufrufer warten)`); assert.equal(await gesperrt(), true, `${tag}: während der Lesevorgänge gesperrt`);
+    const reihe = verwerfenZuerst ? [...tore.keys()].reverse() : [...tore.keys()]; for (const i of reihe) { tore[i](gelingt); await page.waitForTimeout(250); }
+    await page.waitForTimeout(800);
+    assert.equal(await page.locator('button[data-fk^="bw:"][aria-pressed="true"], button[data-fk^="b:"][aria-pressed="true"]').count(), 0, `${tag}: tatsächlich verbleibende Auswahl leer`);
+    assert.equal(await page.locator('.wc-leiste button.wc-job-weg').count(), 0, `${tag}: kein Auftrag mehr`);
+    const tx = await page.locator('.wc-toast').innerText();
+    if (gelingt) { assert.equal(await gesperrt(), false, `${tag}: nach dem Lesen frei`); assert.equal(await page.locator('.wc-veraltet').count(), 0); assert.equal(await page.locator('.wc-leiste button').count(), 0, 'nichts mehr gewählt: kein Hauptknopf, nur „Besprechung fortsetzen“'); assert.match(tx, /Auftrag verworfen\. Bitte prüfe, was schon in der Besprechung steht\./); assert.doesNotMatch(tx, /nicht neu geladen/); }
+    else { assert.equal(await gesperrt(), true, `${tag}: Lesen gescheitert: Auswahl bleibt gesperrt`); assert.equal(await page.locator('.wc-veraltet').count(), 1); assert.equal(await page.locator('.wc-leiste button:not(.wc-job-weg):not([disabled])').count(), 0, 'Hauptknopf gesperrt'); assert.match(tx, /Liste konnte nicht neu geladen werden/); }
+    await page.close();
+  }
 });
 test('0.99.15 (8) „Noch einmal versuchen“/„Rückgängig“ der Beobachten-Meldung prüft Auftrag und Nehmen wie die Zeilenknöpfe', async (t) => {
   const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt({ offenB: false, verzoegerungJe: s4Verz(1800) })); let erste = true, bn = 0;
@@ -13564,4 +13579,44 @@ test('0.99.15 (9) Besprechungsseite: andere Besprechung – Meldung ohne „Sie 
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_besprechung_lesen') { await route.abort('failed'); return; } await route.fallback(); });
   aus = true; await s7Raus(page, 'Runden').click(); await bsBestaetige(page); const m = page.locator('.wc-toast', { hasText: 'Nichts geändert' }); await m.waitFor(); const tx = await m.innerText();
   assert.doesNotMatch(tx, /Gespeichert/); assert.doesNotMatch(tx, /steht wieder oben/); assert.match(tx, /nicht neu geladen werden/); await page.close();
+});
+// ---- 0.99.15 Nacharbeit 2 (helfer-app-09916): Zielwechsel nach verzögert gescheitertem „Besprochen“ / „Wieder öffnen“ ----
+// Der Zweig „Auftrag verfällt, weil die Seite eine andere Besprechung zeigt“ in besprochen() ist über die Oberfläche nicht erreichbar: die Seite bindet S.bid nur beim Öffnen und in nehmen() (nach „andere Besprechung“),
+// und jedes Lesen verwirft die ungeklärte anfrage_id samt Meldung. Geprüft wird deshalb die Wirkung: (a) Wiederholung nach Zielwechsel AM SERVER sendet exakt die ursprüngliche Nutzlast (altes Ziel, gleiche anfrage_id),
+// (b) nach einem Lesen verfällt der Auftrag: auch ein Klick auf den alten Knopf sendet nichts mehr. In keinem Fall geht etwas an das neue Ziel.
+const b10Wechsel = (srv) => { srv.st.besp.find((x) => x.id === 30).abgelegt_am = '2026-12-04T08:00:00Z'; srv.st.besp.push({ id: 31, angelegt_am: '2026-12-04T09:00:00Z', etappen: [{ id: 901, einheit_id: 1, lernziel: 'runden', stufe: 2 }, { id: 902, einheit_id: 1, lernziel: 'binomisch', stufe: 2 }] }); };
+const b10Start = async (t, vorher) => { const o = await bs11Start(t, 1280, 900, ['strahl'], { s4: true }); const reqs = []; let nr = 0;
+  await o.page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (x.aktion === 'schule_cockpit_besprochen') { reqs.push(structuredClone(x.daten)); if (++nr === vorher + 1) { await route.abort('failed'); return; } } await route.fallback(); });
+  return { ...o, reqs }; };
+const b10An31 = (srv) => ckS2Calls(srv, 'schule_cockpit_besprochen').filter((c) => Number(c.besprechung_id) === 31).length;
+test('0.99.15 (10a) Besprechungsseite: „Besprochen“ scheitert, die Besprechung wechselt am Server – „Noch einmal versuchen“ sendet exakt die ursprüngliche Nutzlast (altes Ziel, gleiche anfrage_id), nichts an das neue Ziel', async (t) => {
+  const { page, srv, reqs } = await b10Start(t, 0);
+  await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); b10Wechsel(srv);
+  await m.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.waitForTimeout(800);
+  assert.equal(reqs.length, 2); assert.deepEqual(reqs[1], reqs[0], 'Nutzlast Feld für Feld gleich'); assert.equal(reqs[1].besprechung_id, 30); assert.equal(b10An31(srv), 0, 'nichts an das neue Ziel'); await page.close();
+});
+test('0.99.15 (10b) Besprechungsseite: „Besprochen“ scheitert, danach liest die Seite neu (Zielwechsel am Server) – der Auftrag verfällt: die Meldung schließt, auch ein Klick auf den alten Wiederholknopf sendet nichts mehr', async (t) => {
+  const { page, srv, reqs } = await b10Start(t, 0);
+  await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); b10Wechsel(srv);
+  const alt = await m.getByRole('button', { name: 'Noch einmal versuchen' }).elementHandle(); const nLesen = ckS2Calls(srv, 'schule_cockpit_besprechung_lesen').length;
+  await m.getByRole('button', { name: 'Erneut laden' }).click(); await page.waitForTimeout(800);
+  assert.ok(ckS2Calls(srv, 'schule_cockpit_besprechung_lesen').length > nLesen, 'die Seite hat neu gelesen'); assert.equal(await page.locator('.wc-toast:not([hidden])').count(), 0, 'Meldung samt Wiederholknopf geschlossen');
+  await alt.evaluate((b) => b.click()); await page.waitForTimeout(800);
+  assert.equal(reqs.length, 1, 'kein zweiter Versand'); assert.equal(b10An31(srv), 0, 'nichts an das neue Ziel'); await page.close();
+});
+const b10Oeffnen = async (page, titel) => { await page.locator('.bs-bb').click(); return page.locator('.bs-erledigt', { hasText: titel }).getByRole('button', { name: 'Wieder öffnen' }); };
+test('0.99.15 (10c) Besprechungsseite: „Wieder öffnen“ scheitert, die Besprechung wechselt am Server – „Noch einmal versuchen“ sendet exakt die ursprüngliche Rücknahme (altes Ziel, gleiche anfrage_id, zurueck), nichts an das neue Ziel', async (t) => {
+  const { page, srv, reqs } = await b10Start(t, 1);
+  await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 3);
+  await (await b10Oeffnen(page, 'Runden')).click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); b10Wechsel(srv);
+  await m.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.waitForTimeout(800);
+  assert.equal(reqs.length, 3); assert.equal(reqs[1].zurueck, true); assert.deepEqual(reqs[2], reqs[1], 'Nutzlast Feld für Feld gleich'); assert.equal(reqs[2].besprechung_id, 30); assert.notEqual(reqs[2].anfrage_id, reqs[0].anfrage_id); assert.equal(b10An31(srv), 0, 'nichts an das neue Ziel'); await page.close();
+});
+test('0.99.15 (10d) Besprechungsseite: „Wieder öffnen“ scheitert, danach liest die Seite neu (Zielwechsel am Server) – der Auftrag verfällt, auch ein Klick auf den alten Wiederholknopf sendet nichts mehr', async (t) => {
+  const { page, srv, reqs } = await b10Start(t, 1);
+  await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); await page.waitForFunction(() => document.querySelectorAll('.bs-block').length === 3);
+  await (await b10Oeffnen(page, 'Runden')).click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); b10Wechsel(srv);
+  const alt = await m.getByRole('button', { name: 'Noch einmal versuchen' }).elementHandle(); await m.getByRole('button', { name: 'Erneut laden' }).click(); await page.waitForTimeout(800);
+  assert.equal(await page.locator('.wc-toast:not([hidden])').count(), 0, 'Meldung samt Wiederholknopf geschlossen'); await alt.evaluate((b) => b.click()); await page.waitForTimeout(800);
+  assert.equal(reqs.length, 2, 'kein dritter Versand'); assert.equal(b10An31(srv), 0, 'nichts an das neue Ziel'); await page.close();
 });

@@ -13701,3 +13701,28 @@ test('0.99.15 (15) Schalter aus (LERN_BESPR_NEHMEN_AN = false): Besprochen mit g
     await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); const m = page.locator('.wc-toast', { hasText: 'jetzt unter Beobachtung' }); await m.waitFor(); assert.match(await m.innerText(), /„Runden“ besprochen – jetzt unter Beobachtung mit Nachprüfung\./); await page.close();
   } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
+
+// ---------- UEB-ARTEN (Entwurf): Tabelle „Aufgaben nach Art“ im Überblick, nur wenn schule_reise_karte das Feld `arten` liefert ----------
+const UEBA_ARTEN = [
+  { art: 'etappe', aufgaben: 463, falsch: 60, stufe_mittel: 2.0 }, { art: 'bonus', aufgaben: 41, falsch: 12, stufe_mittel: 3.0 },
+  { art: 'wdh_a', aufgaben: 105, falsch: 14, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_b', aufgaben: 57, falsch: 11, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_c', aufgaben: 18, falsch: 3, stufe_mittel: null, seit: '2026-12-05' },
+  { art: 'wdh_d', aufgaben: 0, falsch: 0, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_e', aufgaben: 0, falsch: 0, stufe_mittel: null, seit: '2026-12-05' },
+  { art: 'misch', aufgaben: 37, falsch: 4, stufe_mittel: null }, { art: 'test', aufgaben: 62, falsch: 5, stufe_mittel: 2.2 }, { art: 'gesamt', aufgaben: 746, falsch: 105, stufe_mittel: 2.2 }];
+test('UEB-ARTEN ohne Feld fehlt der Block, mit Feld zeigt er die Tabelle (1280 und 390 ohne Querrollen); kaputte Felder werfen nichts', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    { const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT }); assert.equal(await page.locator('.kab.arten').count(), 0, `${b}: ohne Feld kein Block`); assert.doesNotMatch(await page.locator('.ks').evaluate((x) => x.outerHTML), /ka-t|kab arten/); await page.close(); }
+    for (const kaputt of [null, 5, 'x', {}, [], [null, 1, 'a'], [{ art: 'etappe', aufgaben: 'viel' }], [{ art: 'unbekannt', aufgaben: 5 }], [{ art: 'etappe', aufgaben: 0 }]]) {
+      const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.arten = kaputt; } }); assert.equal(await page.locator('.kab.arten').count(), 0, `kaputt ${JSON.stringify(kaputt)}: kein Block`); await page.close(); }
+    const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.arten = UEBA_ARTEN; } });
+    const blk = page.locator('.kab.arten'); await blk.waitFor();
+    assert.equal(await blk.locator('h3 .eb-titel').innerText(), 'Aufgaben nach Art');
+    assert.deepEqual(await blk.locator('thead th').allInnerTexts(), ['Art', 'Aufgaben', 'Fehlerquote', 'Ø Stufe']);
+    const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim()).join('|')));
+    assert.deepEqual(zeilen, ['Etappenfragen|463|13 %|2,0', 'Bonuskarten|41|29 %|3,0', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|105|13 %|–', 'Wiederholung B|57|19 %|–', 'Wiederholung C|18|17 %|–', 'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–',
+      'davon Mischfragen|37|11 %|–', 'Tests|62|8 %|2,2', 'Gesamt|746|14 %|2,2']);
+    assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`);
+    const m = await page.evaluate(() => { const r = document.querySelector('.kab.arten'), t = r.querySelector('table'); return { tr: t.getBoundingClientRect().right, kr: r.getBoundingClientRect().right, ueber: [...t.querySelectorAll('th,td')].some((c) => c.scrollWidth > c.clientWidth + 1) }; });
+    assert.ok(m.tr <= m.kr + 0.5 && !m.ueber, `${b}: Tabelle läuft nicht über`);
+    await page.close();
+  }
+});

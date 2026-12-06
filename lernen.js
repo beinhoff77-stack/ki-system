@@ -1952,6 +1952,32 @@ function lernWmLeiste(wt, offen, umschalten, hang = null) { // hang = { offen, u
     hang.offen ? el('ul', { id: 'kwl-hang-liste' }, ...liste.map((x) => el('li', {}, el('b', {}, hang.name(x)), GRUND[x.grund] ? el('span', {}, GRUND[x.grund]) : null)), sl > liste.length ? el('li', { class: 'kwl-hang-mehr' }, `und ${sl - liste.length} weitere`) : null) : null) : null;
   return el('section', { class: 'kwl eb-abschnitt', 'aria-label': 'Wiederholung' }, kopf, koerper, hk);
 }
+// ENTWURF „Aufgaben nach Art“ (nur lesen): Tabelle je Kind aus dem optionalen Lesefeld `arten` der Reisekarte (Liste von { art, aufgaben, falsch, stufe_mittel, seit? }; Form: inhalte/plan/ueberblick-arten-entwurf.md).
+// Fehlt das Feld (heutiger Server, Kind-Zugang) oder ist nichts Brauchbares darin, erscheint der Block nicht und der Überblick bleibt wie vorher. Fehlerquote und Anzeige rechnet nur die App (falsch / aufgaben).
+const LERN_AR_ZEILEN = ['etappe', 'bonus', 'wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e', 'misch', 'test', 'gesamt'];
+const LERN_AR_NAME = { etappe: 'Etappenfragen', bonus: 'Bonuskarten', misch: 'Mischfragen', test: 'Tests', gesamt: 'Gesamt' };
+function lernArtenBlock(roh) {
+  if (!Array.isArray(roh)) return null; const M = new Map();
+  for (const x of roh) { if (!x || typeof x !== 'object' || typeof x.art !== 'string' || !LERN_AR_ZEILEN.includes(x.art) || M.has(x.art)) continue;
+    const n = lernWmZahl(x.aufgaben), fa = lernWmZahl(x.falsch), st = lernWmZahl(x.stufe_mittel);
+    M.set(x.art, { n, fa: n !== null && fa !== null && fa <= n ? fa : null, st: st !== null && st >= 1 && st <= 3 ? st : null, seit: lernWmTag(x.seit) }); }
+  if (!LERN_AR_ZEILEN.some((a) => M.get(a)?.n > 0)) return null;
+  const zahl = (n) => n.toLocaleString('de-DE'), nb = '\u00A0';
+  const zellen = (a) => { const r = M.get(a); if (!r || !r.n) return ['–', '–', '–']; // leer oder unbekannt: nie 0 % vortäuschen
+    return [zahl(r.n), r.fa === null ? '–' : `${Math.round((r.fa / r.n) * 100)}${nb}%`, r.st === null ? '–' : r.st.toFixed(1).replace('.', ',')]; };
+  const zeile = (a, th, cls = '') => el('tr', { class: cls }, th, ...zellen(a).map((z, i) => el('td', { class: i === 2 ? 'ka-st' : '' }, z)));
+  const seit = ['wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e'].map((a) => M.get(a)?.seit).find(Boolean) || null;
+  const ges = M.get('gesamt');
+  const kopf = lernEbKopf({ ico: '∑', titel: 'Aufgaben nach Art', zahl: ges?.n ? `${zahl(ges.n)} Aufgaben` : null });
+  const tabelle = el('table', { class: 'ka-t' }, el('caption', { class: 'sr-only' }, 'Aufgaben nach Art: Anzahl, Fehlerquote und mittlere Stufe'),
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Art'), el('th', { scope: 'col' }, 'Aufgaben'), el('th', { scope: 'col' }, 'Fehlerquote'), el('th', { scope: 'col', title: 'Schwierigkeit 1 bis 3' }, 'Ø Stufe'))),
+    el('tbody', {}, zeile('etappe', el('th', { scope: 'row' }, LERN_AR_NAME.etappe)), zeile('bonus', el('th', { scope: 'row' }, LERN_AR_NAME.bonus)),
+      el('tr', { class: 'ka-gr' }, el('th', { scope: 'rowgroup', colspan: '4' }, 'Wiederholung', seit ? el('small', {}, ` · gezählt seit ${lernKsKurz(seit)}`) : null)),
+      ...['A', 'B', 'C', 'D', 'E'].map((b) => zeile('wdh_' + b.toLowerCase(), el('th', { scope: 'row' }, el('span', { class: 'sr-only' }, 'Wiederholung '), el('span', { class: 'wm-b ka-b', 'aria-hidden': 'true' }, b)), 'ka-w')),
+      zeile('misch', el('th', { scope: 'row' }, el('span', { class: 'ka-dv' }, 'davon '), LERN_AR_NAME.misch), 'ka-davon'),
+      zeile('test', el('th', { scope: 'row' }, LERN_AR_NAME.test)), zeile('gesamt', el('th', { scope: 'row' }, LERN_AR_NAME.gesamt), 'ka-ges')));
+  return el('section', { class: 'kab arten eb-abschnitt', 'aria-label': 'Aufgaben nach Art' }, kopf, tabelle, el('p', { class: 'kleg' }, 'Ø Stufe = Schwierigkeit 1 bis 3 · Mischfragen zählen auch als Wiederholung'));
+}
 // Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
 function lernKsFluege(k, rk, ls, M) {
   const einheitVon = new Map([...lernEinheitThema].map(([e, t]) => [Number(t), Number(e)]));
@@ -2196,7 +2222,7 @@ function lernKindseite(k, { u, ls, rk, M, ck, p, wk, zielOffen = false }) {
     // Ziel-Karte (Pflege, Maske) entsteht immer – sie hält den Stand des Ziels frisch –, sichtbar erst über „Ziel pflegen“/„Ziel setzen“
     if ('ziel' in k && !zielKarte) { const zk = lernZdLehrerKarte(k); zielKarte = zk ? el('div', { class: 'ks-ziel-karte' }, zk) : null; }
     if (zielKarte) zielKarte.hidden = !S.ziel;
-    return [entwicklung(), lernWmLeiste(rk?.wdh_tage, S.sec.wdh, () => { S.sec.wdh = !S.sec.wdh; neu(); }, { offen: S.sec.hang, umschalten: () => { S.sec.hang = !S.sec.hang; neu(); }, name: (x) => { const fl = (rk?.kontinente || []).flatMap((ko) => ko.fluege || []); const c = (fl.find((f) => Number(f.thema_id) === Number(lernEinheitThema.get(Number(x.einheit_id)))) || {}).staedte?.find((y) => y.lernziel === x.lernziel) || fl.flatMap((f) => f.staedte || []).find((y) => y.lernziel === x.lernziel); return c?.titel || lernZielName(x.lernziel); } }), el('div', { class: 'kk' + (FL.some((f) => f.es.some((x) => x.wdh)) ? ' kk-wm' : '') }, dranSek(), naechSek(), fertigSek()), legende, rest(), zielKarte];
+    return [entwicklung(), lernWmLeiste(rk?.wdh_tage, S.sec.wdh, () => { S.sec.wdh = !S.sec.wdh; neu(); }, { offen: S.sec.hang, umschalten: () => { S.sec.hang = !S.sec.hang; neu(); }, name: (x) => { const fl = (rk?.kontinente || []).flatMap((ko) => ko.fluege || []); const c = (fl.find((f) => Number(f.thema_id) === Number(lernEinheitThema.get(Number(x.einheit_id)))) || {}).staedte?.find((y) => y.lernziel === x.lernziel) || fl.flatMap((f) => f.staedte || []).find((y) => y.lernziel === x.lernziel); return c?.titel || lernZielName(x.lernziel); } }), el('div', { class: 'kk' + (FL.some((f) => f.es.some((x) => x.wdh)) ? ' kk-wm' : '') }, dranSek(), naechSek(), fertigSek()), legende, lernArtenBlock(rk?.arten), rest(), zielKarte];
   }
   lernErsetze(wurzel, ...teile());
   return wurzel;

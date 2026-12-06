@@ -1,6 +1,6 @@
 # Teil A (COCKPIT-S4): schreibende Einstiegspunkte, Zustände, Prüfregeln
 
-Stand: App 0.99.15 (Schalter `LERN_BESPR_NEHMEN_AN = true`) mit Nacharbeit 2 (Branch `helfer-app-09916`: Sperren während des Lesens vereinheitlicht, Sitzungsprüfung nach später Schreibantwort, neutrale Meldung bei „nichts geändert“; Versions- und Cache-Nummer unverändert). Prüfunterlage für die externe Gegenprüfung. Die Schnittstelle selbst steht in `cockpit-s4-schnittstelle.md`. Bezüge auf die Werkstatt nur mit Nummern.
+Stand: App 0.99.16 / Cache v210 (Schalter `LERN_BESPR_NEHMEN_AN = true`) mit Nacharbeit 2 (Branch `helfer-app-09916`: Sperren während des Lesens vereinheitlicht, Sitzungsprüfung nach später Schreibantwort, neutrale Meldung bei „nichts geändert“; der Schritt auf 0.99.16/v210 ändert nur Versionsangaben). Prüfunterlage für die externe Gegenprüfung. Die Schnittstelle selbst steht in `cockpit-s4-schnittstelle.md`. Bezüge auf die Werkstatt nur mit Nummern.
 
 Kürzel: Cockpit = `lernCockpitSeite` („Was wackelt“), Besprechungsseite = `lernBesprechungSeite`. `S.aid` = Map der ungeklärten anfrage_ids (Schlüssel `<einheit>.<lernziel>:x:<besprechung_id>` beim Entfernen, `<einheit>.<lernziel>` bzw. `…:z` bei „Besprochen“/„Wieder öffnen“). `S.job` = offener Sammelvorgang. `S4` = Server kennt `etappen[]` und `besprechung_id` (aus der Hilfe-Liste, `hilfe.s4`).
 
@@ -41,7 +41,7 @@ Gemeinsam: Während ein Schreibvorgang für eine Etappe läuft (`S.schreibt`), i
 
 Ein Schreibvorgang zur Zeit (Besprechungsseite): Solange irgendein Schreibvorgang läuft (`S.schreibt` nicht leer), sind die schreibenden Knöpfe aller Karten gesperrt (`schreibtAnderes()`); dasselbe gilt in den Einstiegsfunktionen. Eine Überlappung A/B ist damit ausgeschlossen.
 
-Welche Sperre gilt wo (Stand Nacharbeit 2; alle nur bei Schalter an, S4-Server):
+Welche Sperre gilt wo (Stand Nacharbeit 2). Die Zeilen E1–E8 (Cockpit) gelten nur bei Schalter an UND S4-Server; ohne S4 oder bei Schalter false gilt im Cockpit keine der neuen Sperren. Für die Besprechungsseite (E9–E13) trifft das nicht zu: Der Lese-Wrapper (`lesen`), die Lesesperre (`S.liest`), die kartenübergreifende Schreibsperre (`schreibtAnderes()`), die Sitzungsprüfung von `besprochen()` und die neutrale Meldung bei `geaendert:false` hängen am lokalen Schalter `LERN_BESPR_NEHMEN_AN` und wirken bei Schalter true auch ohne S4. Bei Schalter false verhält sich die Besprechungsseite wie 0.99.14 (Lese-Wrapper ruft nur `laden`, Wortlaut der Meldungen wie bisher).
 
 | Einstieg | Sperre am Einstieg (auch bei Meldungsaktion „Noch einmal versuchen“/„Rückgängig“) | Zeilenknopf gesperrt bei |
 |---|---|---|
@@ -49,11 +49,13 @@ Welche Sperre gilt wo (Stand Nacharbeit 2; alle nur bei Schalter an, S4-Server):
 | E3/E4/E5 Cockpit Sammelvorgang (`aufnehmen`, `fortsetzen`) | `S.nimmt`, `S.verwirft`, jedes Schreiben einer Etappe (`S.schreibt`, nur `aufnehmen`), Lesefehler, `S.laedt`; `fortsetzen` zusätzlich Auftragsinstanz und Sitzung | Hauptknopf: dieselben Bedingungen |
 | E6 Verwerfen | `S.nimmt`, kein Auftrag, `S.verwirft` (sendet nichts) | Knopf nur bei offenem Auftrag und ohne `S.nimmt` |
 | E7 Cockpit Beobachten (`beobachten`) | `S.schreibt` der Etappe, `S.offen2`, `S.nimmt`, `jobOffen()`, Lesefehler, `S.laedt` | wie E1 |
-| E8 Aufnehmen ohne S4 | `S.nimmt`, `S.verwirft` (Einzelpfad, bewusst nicht erweitert; ohne S4 gilt keine der neuen Sperren) | `S.nimmt` |
+| E8 Aufnehmen ohne S4 | `S.nimmt`, `S.verwirft` (Einzelpfad, bewusst nicht erweitert; im Cockpit gilt ohne S4 keine der neuen Sperren) | `S.nimmt` |
 | E9/E10 Besprechungsseite Entfernen (`nehmen`) | `S.schreibt` der Karte, Sitzung, laufendes Lesen (`S.liest`), irgendein Schreibvorgang (`S.schreibt`) | dieselben Bedingungen |
 | E11/E12/E13 Besprechungsseite (`besprochen`) | `S.schreibt` der Karte, `S.liest`, irgendein Schreibvorgang, Sitzung | dieselben Bedingungen |
 
 `S.liest` (Besprechungsseite) zählt jetzt jedes Lesen der Seite: Neuabruf („Erneut laden“), Lesen nach „Besprochen“/„Wieder öffnen“ und Lesen nach „Aus der Besprechung nehmen“. Im Cockpit gilt für jedes Lesen `S.laedt`. Nach einem gescheiterten Lesen bleiben die Sperren (Cockpit: `S.lesefehler`; Besprechungsseite: gespeicherte Etappen in `S.veraltet.ks`) bis zu einem gelungenen Lesen. Bewusst zugelassen: Im Cockpit dürfen Zeilenschreibvorgänge verschiedener Etappen nebeneinander laufen (der Hauptknopf ist währenddessen gesperrt); Auswahlknöpfe (rein lokal, kein Schreiben) sind beim Lesen nicht gesperrt, die Auswahl wird nach dem Lesen bereinigt.
+
+Abgrenzung zu Schalter false: `beobachten()` beendet jetzt auch bei Schalter false bzw. ohne S4 die Verarbeitung nach Verlassen der Seite früher (neue Prüfung `lebt()` – bei Schalter false/ohne S4 gleich `da()` – direkt nach der Schreibantwort, im Fehlerzweig und nach dem Nachlesen; vorher wurde erst nach dem Nachlesen geprüft). Das ist eine Verhaltensänderung gegenüber 0.99.14 auch außerhalb der neuen Sperren. Volle Verhaltensgleichheit aller neuen Zeilen bei Schalter false wird nicht behauptet; belegt ist nur, was die Schalter-false-Tests prüfen (kein `etappen[]`, kein Entfernen, kein Link, Wortlaut der Meldungen).
 
 Gebunden an (je Einstiegspunkt, was beim Wiederholen aus dem gebundenen Auftrag kommt und nie neu aus dem Stand gelesen wird):
 
@@ -102,7 +104,7 @@ Alle Tests stehen in `tests/lernen.test.cjs`.
 | R27 Späte Schreibantwort nach Verlassen der Seite (E7, E11, E12): kein Nachlesen, keine Meldung | 0.99.15 (12a), (12b) |
 | R28 Antwort `geaendert:false` bei „Besprochen“/„Wieder öffnen“: neutrale Meldung „Nichts geändert“ (Schalter aus: Wortlaut wie 0.99.14) | 0.99.15 (14), (15) |
 | R29 Zielwechsel am Server nach gescheitertem „Besprochen“/„Wieder öffnen“: Wiederholung sendet exakt die ursprüngliche Nutzlast (altes Ziel, gleiche anfrage_id) oder gar nichts (nach einem Lesen); nie an das neue Ziel | 0.99.15 (10a), (10b), (10c), (10d) |
-| R19 Auslieferung: Cache v209, Versionen 0.99.15 in allen Dateien | Release-/SW-Tests (RELEASE_CACHE_VORHER=v208) |
+| R19 Auslieferung: Cache v210, Versionen 0.99.16 in allen Dateien | Release-/SW-Tests (RELEASE_CACHE_VORHER=v209) |
 
 ## d) Annahmen und bekannte Lücken
 
@@ -111,8 +113,8 @@ Alle Tests stehen in `tests/lernen.test.cjs`.
 - B6 (Vorab-Prüfung) hat keinen eigenen Test.
 - B7: Schreibaufrufe haben keine Frist (kein Zeitlimit); ein hängender Aufruf sperrt die Etappe, bis die Verbindung abbricht.
 - Der Verfallszweig in `besprochen()` („Die Besprechung hat sich geändert, bitte neu prüfen“) ist über die Oberfläche nicht erreichbar: `S.bid` ändert sich nur beim Öffnen und in `nehmen()` nach „andere Besprechung“, und jedes Lesen verwirft die ungeklärte anfrage_id samt Meldung. Er hat deshalb keinen eigenen Test; getestet ist seine Wirkung (Tests 10a–10d).
-- Zwei gleichzeitig laufende Leseanfragen mit gleichem Schlüssel teilen sich in `lernCall` eine Netzantwort; eine vertauschte Eintreffreihenfolge zweier getrennter Netzantworten lässt sich über die Oberfläche nicht erzeugen. Test (7) prüft beide Startreihenfolgen und beide Ausgänge. Die Besprechungsseite nummeriert ihre Lesevorgänge nicht (das Cockpit schon); ein veraltetes Lesen könnte dort ein neueres überschreiben – nicht beobachtet, nicht behoben.
+- Zwei gleichzeitig laufende Leseanfragen mit gleichem Schlüssel teilen sich in `lernCall` eine Netzantwort; eine vertauschte Eintreffreihenfolge zweier getrennter Netzantworten lässt sich über die Oberfläche nicht erzeugen. Test (7) belegt genau zwei Aufrufer, die sich eine laufende Netzantwort teilen (beide Startreihenfolgen, beide Ausgänge); er belegt keine allgemeine Unmöglichkeit unterschiedlich geordneter Leseantworten. Die Besprechungsseite nummeriert ihre Lesevorgänge nicht (das Cockpit schon); ein veraltetes Lesen könnte dort ein neueres überschreiben – nicht beobachtet, nicht behoben. Die fehlende Nummerierung der Lesevorgänge auf der Besprechungsseite bleibt Nacharbeit.
 - Meldet der Server bei „Besprochen“ `geaendert:false`, merkt sich die Seite die Etappe trotzdem unter „heute besprochen“ (Link „Wieder öffnen“); der Server lehnt eine Rücknahme gegebenenfalls ab. Nicht geändert.
 - Gleichzeitiger Erststart (zwei Geräte ohne offene Besprechung) ist nicht gesondert getestet.
-- Keine Prüfung gegen den echten Edge-Server (Version mit S4) und kein Test auf einem echten iPhone-Safari; die Tests laufen gegen einen Testserver mit Chromium.
+- Die automatischen Tests laufen gegen einen Testserver mit Chromium. Echte Proben am 6.12. (Stand 0.99.15, nicht 0.99.16): (1) gegen den echten Server am Rechner mit einem Testzugang: eine Etappe am gefüllten Knopf herausgenommen und wieder aufgenommen, jeweils erfolgreich; (2) am iPhone, vom Nutzer als bestanden gemeldet, Umfang: Herausnehmen am Knopf. Nicht am echten Server geprüft: Fehlerfälle (Abbruch, Ausgang ungewiss, `andere_besprechung`, `aufgeloest`/`abgelegt`) und der Link „Aus der Besprechung nehmen“ auf der Besprechungsseite. Für 0.99.16 gibt es keine eigene Probe am echten Server oder iPhone.
 - Ein Gerätewechsel wird nur über den Testserver nachgestellt (Besprechung wird im Test serverseitig ersetzt, abgelegt oder aufgelöst).

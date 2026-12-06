@@ -38,9 +38,9 @@ before(async () => {
     if (!file.startsWith(basis + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
-    // 0.99.8: Die Einstellungsseite ist im Code abgeschaltet (LERN_EINSTELLUNGEN_AN = false); ihre Tests laufen mit eingeschaltetem Schalter – nur der Testserver setzt ihn beim Ausliefern von lernen.js (einstSchalterAn = false für den Aus-Test)
+    // 0.99.14: Die Einstellungsseite ist freigegeben (LERN_EINSTELLUNGEN_AN = true im ausgelieferten Code); die Aus-Tests stellen den Schalter im Testserver auf false (einstSchalterAn = false)
     if (name === '/lernen.js' && lernenJsErsatz !== null) { res.end(lernenJsErsatz); return; } // UEB1: Vergleich mit der Fassung vor der Wiederholungs-Darstellung
-    if (name === '/lernen.js') { let q = fs.readFileSync(file, 'utf8'); if (einstSchalterAn) q = q.replace('const LERN_EINSTELLUNGEN_AN = false;', 'const LERN_EINSTELLUNGEN_AN = true;'); q = q.replace(/const LERN_BESPR_NEHMEN_AN = (?:true|false);/, `const LERN_BESPR_NEHMEN_AN = ${besprSchalterAn};`); res.end(q); return; } // COCKPIT-S4: der Testserver setzt den zweiten Schalter AUSDRÜCKLICH (unabhängig vom Wert in der Datei) // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
+    if (name === '/lernen.js') { let q = fs.readFileSync(file, 'utf8'); q = q.replace(/const LERN_EINSTELLUNGEN_AN = (?:true|false);/, `const LERN_EINSTELLUNGEN_AN = ${einstSchalterAn};`); /* 0.99.14: der Testserver setzt BEIDE Schalter ausdrücklich (ausgeliefert: true) */ q = q.replace(/const LERN_BESPR_NEHMEN_AN = (?:true|false);/, `const LERN_BESPR_NEHMEN_AN = ${besprSchalterAn};`); res.end(q); return; } // COCKPIT-S4: der Testserver setzt den zweiten Schalter AUSDRÜCKLICH (unabhängig vom Wert in der Datei) // zweiter Schalter: „Aus der Besprechung nehmen“ (Urteil 1437)
     res.end(fs.readFileSync(file));
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -955,7 +955,7 @@ test('Info-Seite neu: zehn Abschnitte, Inhalt mit zehn Sprüngen, jedes Sprungzi
   await page.locator('#info-inhalt a', { hasText: 'Stufen' }).click(); assert.equal(await page.locator('#info-stufen').evaluate((d) => d.open), true);
   assert.equal(await page.locator('#info-inhalt').getByText('(ⓘ im Lehrplan)').count(), 1);
   { const hh = await page.locator('#info-inhalt li', { hasText: 'Stufen' }).evaluate((x) => Math.round(x.getBoundingClientRect().height)); assert.ok(hh <= 46, `Inhalt „Stufen“ bricht am Handy nicht um (${hh} px)`); }
-  { const alles = (await page.locator('.lern-info-frage').allInnerTexts()).join(' '); assert.doesNotMatch(alles, /Einstellungsseite|Einstellungen\./, 'abgeschaltete Einstellungsseite wird nirgends beschrieben'); assert.doesNotMatch(alles, /unter „Verwalten“[^.]*Einstellungen/);
+  { await page.evaluate(() => document.querySelectorAll('details.lern-info-frage').forEach((d) => { d.open = true; })); const alles = (await page.locator('.lern-info-frage').allInnerTexts()).join(' '); assert.match(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“ \(nur mit Eltern- oder Lehrer-Zugang\)/, '0.99.14: Einstellungsseite ist freigegeben und beschrieben');
     assert.doesNotMatch(alles, /Aus der Besprechung nehmen/, 'abgeschaltete Aktion: der Info-Text nennt den Knopf nicht als vorhanden'); assert.match(alles, (await page.evaluate(() => LERN_BESPR_NEHMEN_AN)) ? /Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung, bis du sie am gefüllten Knopf „besprechen“ herausnimmst\./ : /Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht\. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung\./); } // COCKPIT-S4: der Text hängt vom Schalter ab
   // Verweis im Text (Besprechen → oben)
   await page.locator('#info-besprechen a', { hasText: 'oben' }).click(); assert.equal(await page.locator('#info-wackelt').evaluate((d) => d.open), true);
@@ -973,10 +973,9 @@ test('Info-Seite neu: Abschnitt „Besprechen“ – fünf Schritte, Kästen Nac
   assert.ok(((await page.evaluate(() => LERN_BESPR_NEHMEN_AN)) ? bt.includes('herausnimmst') : bt.includes('Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht.')) && !bt.includes('Aus der Besprechung nehmen'), 'Info-Text passend zum Schalter (S4)');
   assert.doesNotMatch(bt, /kann die App in dieser Fassung nicht|nur über Umwege/);
   assert.ok(bt.includes('Es gibt immer nur eine offene Besprechung pro Kind.') && bt.includes('Gezählt werden bis zu 3 Antworten (Standard)'));
-  // keine Einstellungsseite: das Wort „Einstellungen“ kommt auf der ganzen Seite nicht vor (die Kind-Funktion „Einstellen (⚙)“ gibt es)
+  // 0.99.14: die Einstellungsseite gibt es (Absatz „Einstellungen“ im Abschnitt Verwalten); hier zählt nur: kein Verweis aus dem Besprechen-Abschnitt
   await page.evaluate(() => document.querySelectorAll('details.lern-info-frage').forEach((d) => { d.open = true; }));
   const alles = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  assert.doesNotMatch(alles, /Einstellungen/);
   assert.ok(alles.includes('Einstellen (⚙) pro Kind'));
   assert.ok(!(await page.locator('#main a[href*="einst"]').count()), 'kein Verweis auf eine Einstellungsseite');
 });
@@ -11930,7 +11929,7 @@ test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt
 
 // ---------- 0.99.8: Einstellungsseite des Lehrers (EINST-S1) – Server nachgebaut nach inhalte/plan/einst-s1-schnittstelle.md ----------
 const EI_FOTOS = '/home/claude/arbeit/0998-fotos';
-function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false } = {}) {
+function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false, verschachtelt = false } = {}) {
   const num = (key, gruppe, titel, min, max, schritt, std, extra = {}) => ({ schluessel: key, gruppe, untergruppe: extra.untergruppe ?? null, einstellbar: 'ja', stufe: 1, block: null, typ: 'zahl', json_typ: null, min, max, schritt, standard: std, aus_wert: null, hat_aus: false,
     risiko: 'niedrig', wirkung_ab: 'sofort', abhaengigkeit: [], schreibbar: true, titel, erklaerung: `Erklärung zu ${titel}.`, einheit: extra.einheit ?? 'Sterne', wirkung_hinweis: extra.wh ?? '', risiko_grund: 'ändert nur die Anzeige', ...extra });
   const regeln = [num('cockpit_fehler', 'besprechen', 'Zu besprechen ab … Fehlern', 1, 10, 1, 2, { einheit: 'Fehler', wh: 'Das Cockpit rechnet bei jedem Öffnen neu.' }), num('cockpit_lerntage', 'besprechen', 'Zeitraum des Cockpits: letzte … Lerntage', 3, 60, 1, 20, { einheit: 'Lerntage' }),
@@ -11943,6 +11942,7 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
   if (extra) regeln.push({ ...num('wdh_nur_selbst', 'wiederholung', 'Wiederholung nur selbst gelöst', 0, 1, 1, 0, { einheit: '' }), typ: 'schalter', json_typ: 'boolean' }, { ...num('json_null_regel', 'wiederholung', 'Regel mit JSON-null', 0, 1, 1, 0, { einheit: '' }), typ: 'json', json_typ: 'objekt' },
     num('kaputt_zahl', 'sterne', 'Zahl mit Objekt als Wert', 0, 50, 5, 10, { untergruppe: 'Ablegen' }), num('listen_block', 'sterne', 'Zahl mit Liste als Wert und Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }),
     num('listen_block_2', 'sterne', 'Zweite Zahl im Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }));
+  if (verschachtelt) regeln.splice(regeln.findIndex((r) => r.schluessel === 'sterne_test_richtig'), 0, num('sterne_etappe_abgelegt', 'sterne', 'Etappe abgelegt', 0, 250, 5, 20, { untergruppe: 'Ablegen' })); // Serverreihenfolge: Ablegen, Tests und Knobeln, Ablegen
   const st = { keine: new Set(ohneZeile), kurz: kurzAntwort, wert: Object.fromEntries(regeln.map((r) => [r.schluessel, r.standard])), rev: Object.fromEntries(regeln.map((r) => [r.schluessel, 0])), verlauf: [], anfragen: new Map(), calls: [], nr: 0, besetzt, verliere, zeit: 0 };
   st.wert.cockpit_lerntage = 20; if (extra) { st.wert.wdh_nur_selbst = true; st.wert.json_null_regel = null; st.wert.kaputt_zahl = { a: 1 }; st.wert.listen_block = ['x']; }
   const am = () => `2026-12-05T09:${String(10 + st.zeit++).padStart(2, '0')}:00+01:00`;
@@ -12076,10 +12076,10 @@ test('0.99.8 Einstellungen: Bereichsfehler vom Server bleibt als Text am Wert, E
   { const { page } = await setup(t, {}); await page.goto(origin + '/#/lerneinst'); await page.locator('.lr-konto-fehler').waitFor(); assert.match(await page.locator('.lr-konto-fehler').innerText(), /Stand gerade nicht abrufbar/); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1); }
 });
 test('0.99.8 Einstellungen: Kind-Zugang sieht den Eintrag nicht und kommt nicht auf die Seite', async (t) => {
-  const { page } = await setup(t, { lernSeite: true, rolle: 'kind', anpassen: eiServer() }); await page.goto(origin + '/lernen/');
+  const srv = eiServer(); const { page } = await setup(t, { lernSeite: true, rolle: 'kind', anpassen: srv }); await page.goto(origin + '/lernen/');
   await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/); await page.waitForTimeout(500);
   assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0); await page.goto(origin + '/lernen/#/lerneinst'); await page.waitForTimeout(500);
-  assert.match(await page.evaluate(() => location.hash), /^#\/reise\/1/); assert.equal(await page.locator('.ei').count(), 0);
+  assert.match(await page.evaluate(() => location.hash), /^#\/reise\/1/); assert.equal(await page.locator('.ei').count(), 0); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length + eiCalls(srv).length, 0, 'kein Einstellungs-Aufruf für ein Kind');
 });
 test('0.99.8 Einstellungen: Suche und Filter „nur geänderte“ / „nicht gespeichert“ mit Zählern; Verlauf mit „von außen (Paket)“; Verlassen mit ungespeicherten Änderungen fragt nach', async (t) => {
   const { page, srv } = await eiOeffnen(t, 390, 844); srv.aussen('cockpit_lerntage', 30); await page.reload(); await page.locator('.ei-gruppe').first().waitFor();
@@ -12500,13 +12500,13 @@ test('0.99.9 Einstellungen (1444-4): 401 mitten im Schreiben – keine Erfolgsan
 });
 
 // ---------- 0.99.8: Einstellungsseite abgeschaltet (Entscheidung des Nutzers) ----------
-test('0.99.8 Einstellungsseite abgeschaltet (Schalter LERN_EINSTELLUNGEN_AN = false im ausgelieferten Code): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
+test('0.99.8 Einstellungsseite abgeschaltet (Code mit im Test auf false gestelltem Schalter LERN_EINSTELLUNGEN_AN; ausgeliefert ist er seit 0.99.14 true): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter', async (t) => {
   einstSchalterAn = false; besprSchalterAn = false; // Auslieferungsstand: BEIDE Schalter aus, lernen.js wird unverändert ausgeliefert
   try {
-    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_EINSTELLUNGEN_AN = false;/, 'ausgeliefert: Standard aus');
+    assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_EINSTELLUNGEN_AN = true;/, 'ausgeliefert (0.99.14): an; der Testserver stellt ihn hier auf false');
     const srv = eiServer(); const calls = []; const { page } = await setup(t, { anpassen: srv, verzoegerungJe: () => 0 });
     page.on('request', (r) => { try { const d = JSON.parse(r.postData() || '{}'); if (d.aktion) calls.push(d.aktion); } catch { /* kein JSON */ } });
-    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.waitForTimeout(800);
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/lernen'); await page.locator('#main').waitFor(); await page.waitForTimeout(800); assert.equal(await page.evaluate(() => LERN_EINSTELLUNGEN_AN), false, 'im laufenden Code false');
     assert.equal(await page.getByRole('link', { name: /Einstellungen/ }).count(), 0, 'kein Einstieg'); assert.equal(await page.locator('a[href="#/lerneinst"]').count(), 0);
     await page.goto(origin + '/#/lerneinst'); await page.waitForTimeout(800);
     assert.equal(await page.evaluate(() => location.hash), '#/lernen', 'wie eine unbekannte Route: Startseite'); assert.equal(await page.locator('.ei').count(), 0);
@@ -12605,9 +12605,9 @@ test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: 
   einstSchalterAn = false; besprSchalterAn = false;
   try {
     const platte = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = true;/, 'ausgeliefert (0.99.15): an – hier liefert der Testserver ihn ausdrücklich als false aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
+    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = true;/, 'ausgeliefert (0.99.15): an – hier liefert der Testserver ihn ausdrücklich als false aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = true;/, 'ausgeliefert (0.99.14): an');
     const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
-    assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte.replace('const LERN_BESPR_NEHMEN_AN = true;', 'const LERN_BESPR_NEHMEN_AN = false;'), 'der Testserver ändert in lernen.js nur den zweiten Schalter (false)');
+    assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte.replace('const LERN_BESPR_NEHMEN_AN = true;', 'const LERN_BESPR_NEHMEN_AN = false;').replace('const LERN_EINSTELLUNGEN_AN = true;', 'const LERN_EINSTELLUNGEN_AN = false;'), 'der Testserver ändert in lernen.js nur die zwei Schalter (hier beide false)');
     assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, LERN_BESPR_NEHMEN_AN]).then((x) => x.join()), 'false,false', 'beide Schalter im laufenden Code aus');
     assert.equal(await page.getByRole('button', { name: 'Aus der Besprechung nehmen' }).count(), 0, 'kein Knopf'); assert.equal(await page.locator('.bs-raus').count(), 0);
     assert.equal(await page.evaluate(() => lernSitzungsHaken.size), 0, 'kein Sitzungsende-Haken registriert');
@@ -12637,7 +12637,7 @@ test('0.99.9 Info-Seite (Nacharbeit 1437): Fehlergrenze zählt Gewicht, Beobacht
   assert.match(alles, /Sind mehr als 10 gezählte Mathe-Lerntage \(Standard\) vergangen und ist noch nichts entschieden, steht sie als „überfällig“/); assert.doesNotMatch(alles, /Ist nach 10 Lerntagen/);
   // (e) Wieder öffnen
   assert.match(alles, /steht „Wieder öffnen“\. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung/); assert.doesNotMatch(alles, /steht kurz „Wieder öffnen“/);
-  assert.doesNotMatch(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“/, 'Einstellungsseite bleibt aus dem Text');
+  assert.match(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“/, '0.99.14: Absatz Einstellungen steht im Text');
   // Reiterleiste 360 px
   for (const b of [360, 390]) { const { page: p2 } = await ckOeffnen(t, b, 800); await p2.setViewportSize({ width: b, height: 800 }); await p2.locator('.lern-reiter a').first().waitFor(); await p2.waitForTimeout(400);
     const m = await p2.evaluate(() => { const r = document.querySelector('.lern-reiter'), q = r.getBoundingClientRect(), pr = r.parentElement.getBoundingClientRect(); return { sw: r.scrollWidth, cw: r.clientWidth, rechts: q.right, elternRechts: pr.right, vw: innerWidth, doc: document.documentElement.scrollWidth, hoehe: [...r.querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().height)) }; });
@@ -13267,7 +13267,7 @@ test('S4 (19) „Auftrag verwerfen“: kein Schreibaufruf, Stand neu geladen, Au
 });
 // ---------- 0.99.12 ausgeliefert ohne Teil A (Gegenprüfung 1480): Schalter in der AUSGELIEFERTEN Datei false – Verhalten wie 0.99.11, auch gegen einen S4-fähigen Server ----------
 test('0.99.15 Schalter im Test auf false gestellt (Verhalten wie 0.99.13): gegen S4-Server kein Sammelaufruf (etappen), kein entfernen-Aufruf, kein Link „Aus der Besprechung nehmen“, Toast ohne wc-toast-s4, Aufnehmen Etappe für Etappe', async (t) => {
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_BESPR_NEHMEN_AN = true;/, 'Datei: Schalter an; der Testserver stellt ihn für diesen Test ausdrücklich auf false'); assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_EINSTELLUNGEN_AN = false;/);
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_BESPR_NEHMEN_AN = true;/, 'Datei: Schalter an; der Testserver stellt ihn für diesen Test ausdrücklich auf false'); assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_EINSTELLUNGEN_AN = true;/);
   einstSchalterAn = false; besprSchalterAn = false; // Testserver liefert lernen.js unverändert (beide Schalter wie in der Datei)
   try {
     { const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt({ offenB: false, verzoegerungJe: s4Verz(0) })); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
@@ -13493,4 +13493,26 @@ test('0.99.15 (4b) Besprechungsseite: verfällt die anfrage_id der Meldung durch
   await beobHidden(page); await s7Raus(page, 'Binomische').click(); await bsBestaetige(page); await page.locator('.wc-toast', { hasText: 'ist aus der Besprechung genommen' }).waitFor();
   assert.ok(await page.evaluate(() => window.__hid) >= 1, 'die alte Meldung wurde durch das Lesen geschlossen, bevor die neue erschien');
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lernen.js'), 'utf8'); assert.equal((src.match(/if \(S\.aid\.has\(k\)\) besprochen\(e, \{ zurueck \}\);/g) || []).length, 2, 'Besprochen und Wieder öffnen (beide über besprochen()) prüfen S.aid.has'); await page.close();
+});
+
+test('0.99.14 Einstellungen: gleiche Unterüberschrift steht nur einmal (Server liefert verschachtelt); Reihenfolge nach erstem Auftreten; Speichern unverändert', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844, { verschachtelt: true }); await eiGruppe(page, 'Sterne');
+  const ug = await page.locator('#ei-gb-sterne .ei-ug').allInnerTexts(); assert.deepEqual(ug.map((x) => x.toLowerCase()), ['üben und wiederholen', 'ablegen', 'tests und knobeln'], 'jede Unterüberschrift einmal, nach erstem Auftreten');
+  const ids = await page.locator('#ei-gb-sterne [id^="ei-r-"]').evaluateAll((l) => l.map((x) => x.id)); assert.deepEqual(ids, ['ei-r-sterne_uebung_richtig', 'ei-r-sterne_uebung_mit_hilfe', 'ei-r-sterne_etappe_abgelegt', 'ei-r-sterne_flug_abgelegt', 'ei-r-sterne_test_richtig']);
+  assert.equal(await page.locator('[data-ei="sterne_flug_abgelegt:eingabe"]').count(), 1, 'Schlüssel unverändert');
+  await page.getByRole('button', { name: 'Testaufgabe richtig: mehr' }).dispatchEvent('click'); await page.locator('#ei-r-sterne_test_richtig').getByRole('button', { name: 'Speichern' }).dispatchEvent('click'); await page.waitForTimeout(500);
+  const c = eiCalls(srv); assert.equal(c.length, 1); assert.deepEqual(c[0].aenderungen.map((a) => [a.schluessel, a.wert, a.revision]), [['sterne_test_richtig', 25, 0]]);
+});
+
+// ---------- 0.99.14: Einstellungsseite freigegeben ----------
+test('0.99.14 Einstellungen freigegeben: Eltern und Lehrer sehen den Einstieg ohne Probe-Merkmal; ?probe=aus kann die Seite nicht abschalten (Schalter true); Absatz in der Info-Seite gleich in Quelle und Seite', async (t) => {
+  for (const rolle of ['eltern', 'lehrer']) {
+    const srv = eiServer(); const { page } = await setup(t, { anpassen: srv, rolle, lernSeite: true, verzoegerungJe: () => 0 }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/lernen/'); await page.evaluate(() => localStorage.setItem('lern_token', 'schule-a')); await page.goto(origin + '/lernen/#/lernen'); await page.reload();
+    const a = page.locator('.lst-verw').getByRole('link', { name: 'Einstellungen' }); await a.waitFor(); assert.equal(await a.getAttribute('href'), '#/lerneinst', rolle);
+    assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, sessionStorage.getItem('lern.probe')].join()), 'true,', 'Schalter an, kein Merkmal nötig');
+    await page.goto(origin + '/lernen/?probe=aus#/lernen'); await page.locator('.lst-verw').getByRole('link', { name: 'Einstellungen' }).waitFor();
+    await page.goto(origin + '/lernen/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length >= 1, true, `${rolle}: Seite lädt auch nach ?probe=aus`); await page.close(); }
+  const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  for (const q of [md, js]) for (const satz of ['Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern', 'die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt', 'Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert']) assert.ok(q.includes(satz), satz);
 });

@@ -1955,6 +1955,7 @@ function lernWmLeiste(wt, offen, umschalten, hang = null) { // hang = { offen, u
 // ENTWURF „Aufgaben nach Art“ (nur lesen): Tabelle je Kind aus dem optionalen Lesefeld `arten` der Reisekarte (Liste von { art, aufgaben, falsch, stufe_mittel, seit? }; Form: inhalte/plan/ueberblick-arten-entwurf.md).
 // Fehlt das Feld (heutiger Server, Kind-Zugang) oder ist nichts Brauchbares darin, erscheint der Block nicht und der Überblick bleibt wie vorher. Fehlerquote und Anzeige rechnet nur die App (falsch / aufgaben).
 const LERN_AR_ZEILEN = ['etappe', 'bonus', 'wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e', 'misch', 'test', 'gesamt'];
+const LERN_AR_ROT = 25; // Fehlerquote ab diesem Wert (in Prozent, gerundet wie angezeigt) erscheint rot; gilt für alle Zeilen mit Wert, „–“ bleibt neutral
 const LERN_AR_NAME = { etappe: 'Etappenfragen', bonus: 'Bonuskarten', misch: 'Mischfragen', test: 'Tests', gesamt: 'Gesamt' };
 function lernArtenBlock(roh) {
   if (!Array.isArray(roh)) return null; const M = new Map();
@@ -1965,7 +1966,8 @@ function lernArtenBlock(roh) {
   const zahl = (n) => n.toLocaleString('de-DE'), nb = '\u00A0';
   const zellen = (a) => { const r = M.get(a); if (!r || !r.n) return ['–', '–', '–']; // leer oder unbekannt: nie 0 % vortäuschen
     return [zahl(r.n), r.fa === null ? '–' : `${Math.round((r.fa / r.n) * 100)}${nb}%`, r.st === null ? '–' : r.st.toFixed(1).replace('.', ',')]; };
-  const zeile = (a, th, cls = '') => el('tr', { class: cls }, th, ...zellen(a).map((z, i) => el('td', { class: i === 2 ? 'ka-st' : '' }, z)));
+  const rot = (a) => { const r = M.get(a); return !!r && !!r.n && r.fa !== null && Math.round((r.fa / r.n) * 100) >= LERN_AR_ROT; }; // dieselbe gerundete Zahl wie in der Zelle
+  const zeile = (a, th, cls = '') => el('tr', { class: cls }, th, ...zellen(a).map((z, i) => el('td', { class: i === 2 ? 'ka-st' : i === 1 && rot(a) ? 'ka-rot' : '' }, z)));
   const seit = ['wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e'].map((a) => M.get(a)?.seit).find(Boolean) || null;
   const ges = M.get('gesamt');
   const kopf = lernEbKopf({ ico: '∑', titel: 'Aufgaben nach Art', zahl: ges?.n ? `${zahl(ges.n)} Aufgaben` : null });

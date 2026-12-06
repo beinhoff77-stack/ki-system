@@ -3,7 +3,7 @@
 Stand 6.12.2026. Anzeige im Zweig `helfer-ueb-arten-entwurf` (lernen.js `lernArtenBlock`, Tests „UEB-ARTEN“). Das Lesepaket UEB-S3 liegt als Dateien vor und ist an der echten Datenbank NICHT eingespielt; an Datenbank und Server ist nichts geändert.
 
 ## Was die App zeigt
-Auf der Überblicksseite eines Kindes (nur Eltern/Lehrer) steht unter „Fertig“ ein Block „Aufgaben nach Art“, immer offen (kein Auf-/Zuklappen): Zeilen Etappenfragen, Bonuskarten, Wiederholung A bis E, davon Mischfragen, Tests, Gesamt; Spalten Art, Aufgaben, Fehlerquote, Ø Stufe (Schwierigkeit 1 bis 3). Keine Spalte „Anteil“.
+Auf der Überblicksseite eines Kindes (nur Eltern/Lehrer) steht unter „Fertig“ ein Block „Aufgaben nach Art“, immer offen (kein Auf-/Zuklappen): Zeilen Etappenfragen, Bonuskarten, Wiederholung A bis E, Tests, darin Mischfragen (gedämpft, direkt über Gesamt; Mischfragen sind seit Beginn gezählt, A–E erst seit 5.12.), Gesamt; Spalten Art, Aufgaben, Fehlerquote, Ø Stufe (Schwierigkeit 1 bis 3). Keine Spalte „Anteil“.
 Fehlerquote ab 25 % (`LERN_AR_ROT`; gerundet wie angezeigt) UND mindestens 10 Aufgaben in der Zeile (`LERN_AR_ROT_AB`) erscheint rot (Klasse `ka-rot`, Rot `#B23A2E` wie `.kwl-rot`, fett), nur die Zahl in der Spalte Fehlerquote, in allen Zeilen; „–“ bleibt neutral.
 
 ## Lesefeld `arten` (Antwort von `api.schule_reise_karte`, oberste Ebene, nur Leiter-Ansicht)

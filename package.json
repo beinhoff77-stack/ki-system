@@ -2,6 +2,16 @@
   "name": "ki-system-app",
   "private": true,
   "version": "0.32.0",
-  "scripts": { "test": "node --test tests/*.test.cjs" },
-  "devDependencies": { "playwright": "1.62.1" }
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:zuordnung": "node tools/tests/lauf.cjs pruefen",
+    "test:bereiche": "node tools/tests/lauf.cjs bereiche",
+    "test:bereich": "node tools/tests/lauf.cjs bereich",
+    "test:rundgang": "node tools/tests/lauf.cjs rundgang",
+    "test:voll": "node tools/tests/lauf.cjs voll",
+    "test:voll:parallel": "node tools/tests/lauf.cjs voll --parallel"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
 }

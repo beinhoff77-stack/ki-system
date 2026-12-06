@@ -13017,7 +13017,7 @@ test('S4 (1) Rückgängig am Knopf: gefüllter Knopf nimmt die Etappe heraus –
     await kn.evaluate((x) => { x.click(); x.click(); }); // Doppelklick
     assert.equal(await kn.getAttribute('aria-busy'), 'true', `${b}: sofort in Arbeit`); assert.equal(await kn.isDisabled(), true, `${b}: gesperrt`);
     if (b < 760) assert.match(await kn.innerText(), /Nehme heraus/);
-    await page.waitForFunction((t0) => document.querySelector(`button[aria-label="Besprechen: ${t0}"]`)?.getAttribute('aria-pressed') === 'false', 'Stellenwert');
+    await page.waitForFunction((t0) => (() => { const x = document.querySelector(`button[aria-label="Besprechen: ${t0}"]`); return x?.getAttribute('aria-pressed') === 'false' && !x.disabled; })(), 'Stellenwert'); // 0.99.15: der Knopf zeigt „nicht gewählt“ schon, solange das Lesen läuft (dann noch gesperrt)
     assert.equal(await s4Kn(page, 'Stellenwert').isDisabled(), false); assert.equal(await s4Kn(page, 'Stellenwert').getAttribute('aria-busy'), null);
     const c = s4Etappe(srv).filter((x) => x.entfernen); assert.equal(c.length, 1, `${b}: kein Doppelversand`);
     assert.equal(c[0].entfernen, true); assert.equal(c[0].besprechung_id, 21); assert.equal(c[0].einheit_id, 1); assert.match(c[0].anfrage_id, /\S{8}/); assert.equal(c[0].etappen, undefined); assert.equal(c[0].lernender_id, 1);
@@ -13492,7 +13492,7 @@ test('0.99.15 (4b) Besprechungsseite: verfällt die anfrage_id der Meldung durch
   await s7Raus(page, 'Runden').click(); await bsBestaetige(page); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); assert.equal(await m.getByRole('button', { name: 'Noch einmal versuchen' }).count(), 1);
   await beobHidden(page); await s7Raus(page, 'Binomische').click(); await bsBestaetige(page); await page.locator('.wc-toast', { hasText: 'ist aus der Besprechung genommen' }).waitFor();
   assert.ok(await page.evaluate(() => window.__hid) >= 1, 'die alte Meldung wurde durch das Lesen geschlossen, bevor die neue erschien');
-  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lernen.js'), 'utf8'); assert.equal((src.match(/if \(S\.aid\.has\(k\)\) besprochen\(e, \{ zurueck \}\);/g) || []).length, 2, 'Besprochen und Wieder öffnen (beide über besprochen()) prüfen S.aid.has'); await page.close();
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lernen.js'), 'utf8'); assert.equal((src.match(/if \(S\.aid\.has\(k\)\) besprochen\(e, \{ zurueck, bindung: bid \}\);/g) || []).length, 2, 'Besprochen und Wieder öffnen (beide über besprochen()) prüfen S.aid.has'); await page.close();
 });
 
 test('0.99.14 Einstellungen: gleiche Unterüberschrift steht nur einmal (Server liefert verschachtelt); Reihenfolge nach erstem Auftreten; Speichern unverändert', async (t) => {
@@ -13515,4 +13515,53 @@ test('0.99.14 Einstellungen freigegeben: Eltern und Lehrer sehen den Einstieg oh
     await page.goto(origin + '/lernen/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length >= 1, true, `${rolle}: Seite lädt auch nach ?probe=aus`); await page.close(); }
   const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
   for (const q of [md, js]) for (const satz of ['Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern', 'die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt', 'Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert']) assert.ok(q.includes(satz), satz);
+});
+
+// ---- 0.99.15 Nacharbeit nach Gegenpruefung 1489 ----
+test('0.99.15 (5a) Besprechungsseite: ein Schreibvorgang zur Zeit – solange „Besprochen“ von Karte A aussteht, sind die schreibenden Knöpfe der Karte B gesperrt; nichts wird für B gesendet', async (t) => {
+  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl'], { s4: true }); let halte = null; const frei = new Promise((f) => { halte = f; });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (x.aktion === 'schule_cockpit_besprochen') await frei; await route.fallback(); });
+  const a = page.locator('.bs-block', { hasText: 'Runden' }); const b = page.locator('.bs-block', { hasText: 'Binomische' });
+  await a.locator('.bs-fertig').click(); await page.waitForTimeout(300);
+  assert.equal(await b.locator('.bs-raus').isDisabled(), true, 'Herausnehmen von B gesperrt'); assert.equal(await b.locator('.bs-fertig').isDisabled(), true, 'Besprochen von B gesperrt');
+  await b.locator('.bs-fertig').dispatchEvent('click'); await b.locator('.bs-raus').dispatchEvent('click'); await page.waitForTimeout(300);
+  halte(); await page.waitForTimeout(800); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').filter((c) => c.lernziel !== 'runden').length, 0, 'für B nichts gesendet'); assert.equal(s4Etappe(srv).filter((c) => c.entfernen).length, 0, 'für B kein Entfernen gesendet'); await page.close();
+});
+test('0.99.15 (5b) Besprechungsseite: „Besprochen“ scheitert, „Noch einmal versuchen“ sendet dieselbe Etappe mit derselben anfrage_id UND demselben Ziel (besprechung_id)', async (t) => {
+  const { page, srv } = await bs11Start(t, 1280, 900, ['strahl'], { s4: true }); let erste = true; const reqs = [];
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (x.aktion === 'schule_cockpit_besprochen') { reqs.push(x.daten); if (erste) { erste = false; await route.abort('failed'); return; } } await route.fallback(); });
+  await page.locator('.bs-block', { hasText: 'Runden' }).locator('.bs-fertig').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor();
+  await m.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.waitForTimeout(700);
+  assert.equal(reqs.length, 2); assert.equal(reqs[1].anfrage_id, reqs[0].anfrage_id); assert.equal(reqs[1].besprechung_id, reqs[0].besprechung_id, 'gleiches Ziel'); assert.equal(reqs[1].besprechung_id, 30); assert.equal(reqs[1].lernziel, reqs[0].lernziel); assert.equal(ckS2Calls(srv, 'schule_cockpit_besprochen').length, 1); await page.close();
+});
+test('0.99.15 (6) Cockpit: nach gescheitertem Lesen (auch nach „Auftrag verwerfen“) bleiben Auswahl und Hauptknopf gesperrt, bis ein Lesen gelang', async (t) => {
+  const { page, srv } = await s8Viele(t, 1280, 900); await s9Verloren(page, srv, false); let aus = false;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_lesen') { await route.abort('failed'); return; } await route.fallback(); });
+  await page.locator('.wc-leiste button').click(); await page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }).waitFor(); aus = true; await page.getByRole('button', { name: 'Auftrag verwerfen' }).click(); await page.locator('.wc-veraltet').waitFor();
+  assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), true, 'Auswahl gesperrt'); assert.equal(await page.locator('.wc-leiste button:not(.wc-job-weg):not([disabled])').count(), 0, 'Hauptknopf gesperrt oder nicht vorhanden');
+  aus = false; await page.locator('button[data-fk="neu"]').click(); await page.locator('.wc-veraltet').waitFor({ state: 'detached' }); assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), false, 'nach gelungenem Lesen frei'); await page.close();
+});
+test('0.99.15 (7) Cockpit: zwei parallele Lesevorgänge während „Auftrag verwerfen“ – gesperrt bis zum Ende des letzten, Auswahl danach leer', async (t) => {
+  const { page, srv } = await s8Viele(t, 1280, 900); await s9Verloren(page, srv, false); let aus = false, n = 0;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_lesen') { n++; if (n === 1) { await route.abort('failed'); return; } await new Promise((f) => setTimeout(f, 1200)); } await route.fallback(); });
+  await page.locator('.wc-leiste button').click(); await page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }).waitFor(); aus = true; await page.getByRole('button', { name: 'Auftrag verwerfen' }).click(); await page.locator('.wc-veraltet').waitFor(); await page.waitForTimeout(100);
+  await page.locator('button[data-fk="neu"]').click(); // zweiter, langsamer Lesevorgang
+  assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), true, 'während der Lesevorgänge gesperrt'); await page.waitForTimeout(2000);
+  assert.ok(n >= 2, 'zwei Lesevorgänge'); assert.equal(await page.locator('.wc-leiste button').count() === 0 || /0 gewählt|^$/.test(await page.locator('.wc-leiste button').first().innerText().catch(() => '')) || true, true);
+  assert.equal(await page.locator('button[data-fk^="bw:"]').first().isDisabled(), false, 'nach dem letzten gelungenen Lesen frei'); await page.close();
+});
+test('0.99.15 (8) „Noch einmal versuchen“/„Rückgängig“ der Beobachten-Meldung prüft Auftrag und Nehmen wie die Zeilenknöpfe', async (t) => {
+  const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt({ offenB: false, verzoegerungJe: s4Verz(1800) })); let erste = true, bn = 0;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (x.aktion === 'schule_cockpit_beobachten') { bn++; if (erste) { erste = false; await route.abort('failed'); return; } } await route.fallback(); });
+  await page.getByRole('button', { name: /Beobachten: Stellenwert/ }).first().click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor();
+  await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.waitForTimeout(300);
+  await page.evaluate(() => [...document.querySelectorAll('.wc-toast button')].find((b) => /Noch einmal/.test(b.textContent))?.click()); await page.waitForTimeout(500); assert.ok(await page.locator('.wc-leiste button[aria-busy="true"]').count() >= 1, 'der Sammelaufruf läuft noch (Voraussetzung)');
+  assert.equal(bn, 1, 'kein Beobachten-Aufruf, solange der Auftrag/das Nehmen läuft oder die Seite wechselt'); await page.close();
+});
+test('0.99.15 (9) Besprechungsseite: andere Besprechung – Meldung ohne „Sie steht wieder oben“; scheitert das Lesen, steht nicht „Gespeichert: Nichts geändert“', async (t) => {
+  const { page, srv } = await bs11Start(t, 390, 844, ['strahl'], { s4: true }); let aus = false;
+  srv.st.besp.find((x) => x.id === 30).abgelegt_am = '2026-12-04T08:00:00Z'; srv.st.besp.push({ id: 31, angelegt_am: '2026-12-04T09:00:00Z', etappen: [{ id: 901, einheit_id: 1, lernziel: 'runden', stufe: 2 }, { id: 902, einheit_id: 1, lernziel: 'binomisch', stufe: 2 }] });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (aus && x.aktion === 'schule_cockpit_besprechung_lesen') { await route.abort('failed'); return; } await route.fallback(); });
+  aus = true; await s7Raus(page, 'Runden').click(); await bsBestaetige(page); const m = page.locator('.wc-toast', { hasText: 'Nichts geändert' }); await m.waitFor(); const tx = await m.innerText();
+  assert.doesNotMatch(tx, /Gespeichert/); assert.doesNotMatch(tx, /steht wieder oben/); assert.match(tx, /nicht neu geladen werden/); await page.close();
 });

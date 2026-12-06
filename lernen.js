@@ -8286,7 +8286,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   // Meldung nach dem Lesen). Bis ein Lesen gelingt, bleiben ALLE diese Etappen gesperrt (keine Knöpfe) und ein Hinweis „Liste nicht aktuell – Erneut laden“
   // steht da (S.lesefehler). Auch eine Leseantwort ohne fluege zählt als gescheitertes Lesen (Hinweis und Wiederholung bleiben). „Erneut laden“ liest nur.
   const laden = async ({ still = false } = {}) => {
-    const nr = ++S.nr; wurzel.setAttribute('aria-busy', 'true'); S.laedt = true; if (S.lesefehler) zeichne();
+    const nr = ++S.nr; wurzel.setAttribute('aria-busy', 'true'); S.laedt = true; if (S.lesefehler || s4an) zeichne();
     const x = await lernCockpitHolen(kindId, { frisch: true });
     if (nr !== S.nr || !da()) return x;
     wurzel.setAttribute('aria-busy', 'false'); S.laedt = false;
@@ -8311,7 +8311,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   };
   // Beobachten / Zurückholen: je Klick eine neue anfrage_id; „Noch einmal“ nach einem Fehler schickt DIESELBE (der Server ändert dann nichts doppelt)
   const beobachten = async (f, e, { zurueck = false, beobachtenId = null, anfrageId = lernAnfrageId(), titel = e.titel || lernZielName(e.lernziel) } = {}) => {
-    const k = ek(f, e); if (S.schreibt.has(k) || S.offen2.some((o) => o.k === k)) return; S.schreibt.add(k); zeichne();
+    const k = ek(f, e); if (S.schreibt.has(k) || S.offen2.some((o) => o.k === k) || (s4an && (S.nimmt || jobOffen() || S.lesefehler))) return; S.schreibt.add(k); zeichne(); // N2: auch Meldungsaktionen („Noch einmal versuchen“, „Rückgängig“) prüfen Auftrag und Lesen wie die Zeilenknöpfe
     try {
       const r = await lernCall('schule_cockpit_beobachten', { lernender_id: kindId, einheit_id: f.einheit_id, lernziel: e.lernziel, anfrage_id: anfrageId, ...(zurueck ? { zurueck: true, beobachten_id: beobachtenId } : {}) });
       S.schreibt.delete(k); S.offen.delete(k);
@@ -8329,6 +8329,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   };
   // 0.99.5: Aufnehmen in die offene Besprechung (gibt es keine, legt der Server eine an) – Etappe für Etappe, dann zur Besprechungsseite.
   // Je Etappe eine anfrage_id; schlägt eine fehl, bleiben die übrigen gewählt und „Noch einmal versuchen“ schickt für sie DIESELBE ID (nichts doppelt).
+  const lesenKaputt = () => s4an && !!S.lesefehler; // N1: nach gescheitertem Lesen (auch nach „Auftrag verwerfen“) bleiben Auswahl und Hauptknopf gesperrt, bis ein Lesen gelang
   const jobOffen = () => !!(s4an && ((S.job && S.job.bloecke.some((x) => !x.fertig)) || S.verwirft)); // auch während „Auftrag verwerfen“ lädt: Auswahl bleibt bis zum Ende des Neuladens gesperrt // Gegenprüfung 1476: offener Sammelvorgang = Auswahl gesperrt, Hauptknopf benennt den Auftrag
   const jobText = () => { const J = S.job; if (!J) return 'Auftrag wird verworfen …'; const n = J.bloecke.filter((x) => !x.fertig).reduce((a, x) => a + x.keys.length, 0); const bo = S.d.besprechung?.offen || null;
     const ziel = J.ziel === null ? 'die Besprechung' : bo && Number(bo.id) === Number(J.ziel) && bo.angelegt_am ? `die Besprechung vom ${bTag(bo.angelegt_am)}` : `die Besprechung Nr. ${J.ziel}`;
@@ -8339,7 +8340,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     if (!aktiv()) return; if (x?.art === 'ok' && S.lesefehler) x = { art: 'fehler' }; S.sel.clear(); zeichne(); // Auswahl erst NACH dem Neuladen frei und leer
     if (x?.art && x.art !== 'ok') meldung('Auftrag verworfen. Die Liste konnte nicht neu geladen werden – bitte prüfe, was schon in der Besprechung steht.', [['Erneut laden', neuLaden]]); else meldung('Auftrag verworfen. Bitte prüfe, was schon in der Besprechung steht.'); };
   const aufnehmen = async () => {
-    if (S.nimmt || S.verwirft || (s4an && S.schreibt.size)) return; const keys = [...S.sel]; if (!keys.length && !(s4an && S.job && jobOffen())) return;
+    if (S.nimmt || S.verwirft || (s4an && (S.schreibt.size || S.lesefehler || S.laedt))) return; const keys = [...S.sel]; if (!keys.length && !(s4an && S.job && jobOffen())) return;
     if (s4an) { if (S.job && jobOffen()) return fortsetzen(S.job); S.job = null; return aufnehmenSammel(keys); } // A5: ein Auftrag nur mit fertigen Blöcken ist keiner mehr
     S.nimmt = true; S.fort = { i: 0, n: keys.length }; zeichne(); let ok = 0; // 0.99.9: sofort sichtbar: Knopf gesperrt, Drehkreis, „Nehme auf … k von n“; die Zeilenknöpfe sind währenddessen gesperrt
     try {
@@ -8396,7 +8397,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
   // Sammelaufruf beim Aufnehmen: alle gewählten Etappen in EINEM Aufruf (etappen[], höchstens 60; mehr in Blöcken). Mit besprechung_id der angezeigten Besprechung (sonst legt der Server eine neue an).
   // Gegenprüfung 1472: Ein Vorgang (S.job) hält Ziel, Blöcke (Nutzlast) und je Block die anfrage_id FEST. „Noch einmal versuchen“ setzt GENAU diesen Vorgang fort (bestätigte Blöcke nie noch einmal, der ungewisse Block mit
   // derselben Ziel-ID, Nutzlast und anfrage_id); das Ziel der Folgeblöcke ist die besprechung_id aus der Antwort des ersten bestätigten Blocks – es wird nie neu aus dem aktuellen Stand gelesen.
-  const fortsetzen = (J) => { if (S.job !== J || S.nimmt || S.verwirft || !aktiv()) return; return aufnehmenSammel(null, J); }; // nur die bestehende Auftragsinstanz; nie ein neuer Auftrag aus einem alten Knopf
+  const fortsetzen = (J) => { if (S.job !== J || S.nimmt || S.verwirft || S.lesefehler || S.laedt || !aktiv()) return; return aufnehmenSammel(null, J); }; // nur die bestehende Auftragsinstanz; nie ein neuer Auftrag aus einem alten Knopf
   const aufnehmenSammel = async (keys, fort = null) => {
     if (fort) { if (S.job !== fort) return; } else if (S.job) return; // „keys“ nur für einen NEUEN Auftrag, und nur wenn keiner offen ist
     if (!S.job) { const bo = S.d.besprechung?.offen || null; const bloecke = []; for (let i = 0; i < keys.length; i += 60) { const bl = keys.slice(i, i + 60);
@@ -8508,13 +8509,13 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const gew = S.sel.has(k);
     // breit (≥ 760 px, Wunsch des Nutzers): wie 0.99.8 das Kästchen vorn (mit Wort „besprechen“), dazu am Zeilenende die dezente Aktion „Beobachten“; „in Besprechung“ = gefülltes grünes Häkchen-Feld (später anklickbar)
     // 0.99.10 (Wunsch des Nutzers): ab 760 px zwei gleich große Symbol-Knöpfe nebeneinander vorn in der Zeile – Sprechblase = Besprechen, Fernrohr = Beobachten; gewählt = gefüllt (reine Darstellung, gleiche Aufrufe wie die Pillen)
-    const dis = schreibt || S.nimmt || jobOffen() || S.offen2.some((o) => o.k === k);
+    const dis = schreibt || S.nimmt || jobOffen() || lesenKaputt() || S.offen2.some((o) => o.k === k);
     const symKn = (cls, icon, wort, on, attrs) => el('button', { type: 'button', class: 'wc-kn ' + cls + (on ? ' on' : ''), 'aria-pressed': String(!!on), ...attrs }, el('span', { class: 'wc-kn-s', 'aria-hidden': 'true' }, lernIcon(icon, 22), on && cls === 'wc-kn-b' ? el('i', { class: 'wc-kn-h' }, lernIcon(LI.haken, 10)) : null), el('small', { 'aria-hidden': 'true' }, wort));
     const raus0 = s4an && inB; const rausBusy = raus0 && schreibt; const rausGesp = raus0 && S.offen2.some((o) => o.k === k); // S4: gespeichert, Liste noch nicht neu gelesen: zählt schon als „nicht gewählt“
     const knB = !schritt2 ? null
       : raus0 ? symKn('wc-kn-b', LI.sprech, 'besprechen', !rausGesp, { 'data-fk': 'zw:' + k, disabled: dis, 'aria-busy': rausBusy ? 'true' : null, 'aria-label': `Besprechen: ${titel}`, title: rausBusy ? 'wird aus der Besprechung genommen …' : 'liegt in der offenen Besprechung – noch einmal klicken nimmt die Etappe wieder heraus', onclick: () => rausnehmen(f, e) })
       : inB ? symKn('wc-kn-b', LI.sprech, 'besprechen', true, { 'data-fk': 'zw:' + k, title: 'liegt schon in der offenen Besprechung – zur Besprechung', 'aria-label': `Zur Besprechung: ${titel}`, onclick: () => route('kind', `${kindId}-wackelt-besprechung`) })
-      : symKn('wc-kn-b', LI.sprech, 'besprechen', gew, { 'data-fk': 'bw:' + k, disabled: S.nimmt || jobOffen() || (s4an && S.offen2.some((o) => o.k === k)), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal klicken nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } });
+      : symKn('wc-kn-b', LI.sprech, 'besprechen', gew, { 'data-fk': 'bw:' + k, disabled: S.nimmt || jobOffen() || lesenKaputt() || (s4an && S.offen2.some((o) => o.k === k)), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal klicken nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } });
     const knW = inB ? null
       : art === 'zb' ? symKn('wc-kn-w', LI.fern, 'beobachten', schreibt, { 'data-fk': 'ww:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) })
       : art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? symKn('wc-kn-w', LI.fern, 'beobachten', true, { 'data-fk': 'nw:' + k, disabled: dis, 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'wird beobachtet – klicken: gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) })
@@ -8524,9 +8525,9 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     const knoepfe = [
       raus0 ? el('button', { type: 'button', class: 'wc-prim' + (rausGesp ? '' : ' on'), 'data-fk': 'z:' + k, disabled: dis, 'aria-pressed': String(!rausGesp), 'aria-busy': rausBusy ? 'true' : null, 'aria-label': `Besprechen: ${titel}`, title: rausBusy ? 'wird aus der Besprechung genommen …' : 'liegt in der offenen Besprechung – noch einmal tippen nimmt die Etappe wieder heraus', onclick: () => rausnehmen(f, e) }, rausBusy ? 'Nehme heraus …' : [rausGesp ? null : el('span', { 'aria-hidden': 'true' }, '✓ '), lernIcon(LI.sprech, 17), 'Besprechen'])
       : schritt2 && inB ? el('button', { type: 'button', class: 'wc-prim on', 'data-fk': 'z:' + k, disabled: S.nimmt, 'aria-label': `Zur Besprechung: ${titel}`, title: 'liegt schon in der offenen Besprechung', onclick: () => route('kind', `${kindId}-wackelt-besprechung`) }, 'Zur Besprechung') : null,
-      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt || jobOffen() || (s4an && S.offen2.some((o) => o.k === k)), 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, lernIcon(LI.sprech, 17), 'Besprechen') : null,
-      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob' + (schreibt ? ' on' : ''), 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt || jobOffen(), 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Beobachten') : null,
-      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob on', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt || jobOffen(), 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
+      schritt2 && !inB ? el('button', { type: 'button', class: 'wc-prim' + (gew ? ' on' : ''), 'data-fk': 'b:' + k, disabled: S.nimmt || jobOffen() || lesenKaputt() || (s4an && S.offen2.some((o) => o.k === k)), 'aria-pressed': String(gew), 'aria-label': `Besprechen: ${titel}`, title: gew ? 'für die Besprechung gewählt – noch einmal tippen nimmt die Wahl zurück' : 'für die Besprechung wählen', onclick: () => { if (S.sel.has(k)) S.sel.delete(k); else S.sel.add(k); zeichne(); } }, gew ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, lernIcon(LI.sprech, 17), 'Besprechen') : null,
+      art === 'zb' && !inB ? el('button', { type: 'button', class: 'wc-beob' + (schreibt ? ' on' : ''), 'data-fk': 'w:' + k, disabled: schreibt || S.nimmt || jobOffen() || lesenKaputt(), 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Beobachten: ${titel}`, title: 'erst bei neuem Fehler wieder zeigen', onclick: () => beobachten(f, e) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Beobachten') : null,
+      art === 'ub' && e.zustand === 'beobachtet' && e.beobachtet?.id ? el('button', { type: 'button', class: 'wc-beob on', 'data-fk': 'n:' + k, disabled: schreibt || S.nimmt || jobOffen() || lesenKaputt(), 'aria-busy': schreibt ? 'true' : null, 'aria-label': `Nicht mehr beobachten: ${titel}`, title: 'gilt wieder die übliche Regel', onclick: () => beobachten(f, e, { zurueck: true, beobachtenId: e.beobachtet.id }) }, lernIcon(LI.fern, 17), schreibt ? 'Speichere …' : 'Nicht mehr beobachten') : null].filter(Boolean).filter(() => !S.offen2.some((o) => o.k === k)); // gespeichert, Liste nicht aktuell: erst neu laden, nichts doppelt schreiben
     return el('li', { class: 'wc-e eb-etappe' + (auf ? ' offen' : '') + (inB ? ' inb' : '') + (gew ? ' gew' : ''), 'data-e': k },
       el('div', { class: 'wc-kopf' },
         el('div', { class: 'wc-z', onclick: (ev) => { if (ev.target.closest('label, input, button, a')) return; umschalten(); } },
@@ -8625,7 +8626,7 @@ async function lernCockpitSeite(kindId, ck, live, { schritt2 = false, hilfeUnbek
     if (leiste) { const n = S.sel.size; const bo = S.d.besprechung?.offen || null; const nb = Number(bo?.etappen) || 0;
       lernErsetze(leiste, el('div', {},
         bo ? el('a', { class: 'wc-fort' + (n ? ' zweit' : ''), href: `#/kind/${kindId}-wackelt-besprechung` }, `Besprechung fortsetzen (${Number(bo.besprochen) || 0} von ${nb})`) : null,
-        bo && !n && !jobOffen() ? null : el('button', { type: 'button', class: jobOffen() && !S.nimmt ? 'wc-job' : null, disabled: (!n && !jobOffen()) || S.nimmt || (s4an && S.schreibt.size > 0), 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
+        bo && !n && !jobOffen() ? null : el('button', { type: 'button', class: jobOffen() && !S.nimmt ? 'wc-job' : null, disabled: (!n && !jobOffen()) || S.nimmt || (s4an && (S.schreibt.size > 0 || S.lesefehler || S.laedt || S.verwirft)), 'aria-busy': S.nimmt ? 'true' : null, onclick: aufnehmen },
           S.nimmt ? [el('span', { class: 'wc-dreh', 'aria-hidden': 'true' }), `Nehme auf … ${Math.min((S.fort?.i || 0) + 1, S.fort?.n || 1)} von ${S.fort?.n || 1}`] : jobOffen() ? jobText() : `${bo ? 'Zur Besprechung hinzufügen' : 'Besprechung starten'} · ${n} gewählt`),
         jobOffen() && !S.nimmt ? el('button', { type: 'button', class: 'secondary wc-job-weg', onclick: verwerfen }, 'Auftrag verwerfen') : null)); }
     kopfHoehe();
@@ -8687,13 +8688,17 @@ async function lernBesprechungSeite(kindId, bid, live) {
   };
   const neuLaden = async () => { if (await laden()) { zahlNeu(); if (da()) zeichne(); } else if (da()) { zeichne(); meldung(`Stand konnte nicht neu geladen werden: ${S.veraltet?.fehler || ''}`, [['Erneut laden', neuLaden]]); } };
   // Zahl „Zu besprechen“ am Reiter nach dem Besprechen auffrischen (das Cockpit ist danach anders)
-  const zahlNeu = () => lernCockpitHolen(kindId, { frisch: true }).then((x) => { if (x.art !== 'ok') return; const n = lernCockpitOben(x.r); lernWackeltZahl = n === null ? null : { kind: kindId, n }; lernZbSetzen(n); }).catch(() => {});
-  const besprochen = async (e, { zurueck = false } = {}) => {
-    const k = ek(e) + (zurueck ? ':z' : ''); if (S.schreibt.has(ek(e)) || liestGesperrt()) return;
+  const zahlNeu = () => lernCockpitHolen(kindId, { frisch: true }).then((x) => { if (x.art !== 'ok') return; if (LERN_BESPR_NEHMEN_AN && !(document.querySelector('.lern-reiter a[href$="-wackelt"]')?.getAttribute('href') || '').endsWith(`/${kindId}-wackelt`)) return; /* nur wenn noch dasselbe Kind angezeigt wird */ const n = lernCockpitOben(x.r); lernWackeltZahl = n === null ? null : { kind: kindId, n }; lernZbSetzen(n); }).catch(() => {});
+  // Ein Auftrag = Besprechung + Aktion (besprochen/zurück) + Etappe + anfrage_id, beim Erstklick gebunden (wie nehmen() mit „bindung“). „Noch einmal versuchen“ sendet genau diesen Auftrag (gleiches Ziel);
+  // zeigt die Seite inzwischen eine andere Besprechung, verfällt er ausdrücklich (der Server kennt bei schule_cockpit_besprochen kein „andere_besprechung“): keine Wiederholung, Meldung, Neulesen.
+  const besprochen = async (e, { zurueck = false, bindung = undefined } = {}) => {
+    const k = ek(e) + (zurueck ? ':z' : ''); if (S.schreibt.has(ek(e)) || liestGesperrt() || schreibtAnderes()) return;
+    const bid = bindung === undefined ? S.bid : bindung;
+    if (LERN_BESPR_NEHMEN_AN && bindung !== undefined && (bid ?? null) !== (S.bid ?? null)) { S.aid.delete(k); zeichne(); meldung('Die Besprechung hat sich geändert, bitte neu prüfen. Die Seite wird neu geladen.'); neuLaden(); return; }
     if (!S.aid.has(k)) S.aid.set(k, lernAnfrageId());
     S.schreibt.add(ek(e)); zeichne();
     try {
-      const r = await lernCall('schule_cockpit_besprochen', { lernender_id: kindId, anfrage_id: S.aid.get(k), besprechung_id: S.bid, einheit_id: e.einheit_id, lernziel: e.lernziel, ...(zurueck ? { zurueck: true } : {}) });
+      const r = await lernCall('schule_cockpit_besprochen', { lernender_id: kindId, anfrage_id: S.aid.get(k), besprechung_id: bid, einheit_id: e.einheit_id, lernziel: e.lernziel, ...(zurueck ? { zurueck: true } : {}) });
       S.aid.delete(k); S.schreibt.delete(ek(e));
       if (zurueck) S.heute.delete(ek(e)); else S.heute.add(ek(e));
       lernVergessen(kindId); const ok = await laden(); if (!da()) return; zahlNeu();
@@ -8706,20 +8711,21 @@ async function lernBesprechungSeite(kindId, bid, live) {
       else meldung(r?.abgelegt ? 'Alle Etappen besprochen – die Besprechung ist abgelegt.' : `„${t}“ besprochen – jetzt unter Beobachtung mit Nachprüfung.`);
     } catch (err) {
       S.schreibt.delete(ek(e)); zeichne();
-      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${e.titel || lernZielName(e.lernziel)}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => { if (S.aid.has(k)) besprochen(e, { zurueck }); }], ['Erneut laden', neuLaden]], { ak: k }); // dieselbe anfrage_id, nur solange der Vorgang ungeklärt ist
-      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => { if (S.aid.has(k)) besprochen(e, { zurueck }); }]], { ak: k }); // dieselbe anfrage_id, nur solange der Vorgang ungeklärt ist
+      if (lernUngewiss(err)) meldung(`Ausgang ungewiss: „${e.titel || lernZielName(e.lernziel)}“ – die Verbindung brach ab, ob gespeichert wurde, ist unklar.`, [['Noch einmal versuchen', () => { if (S.aid.has(k)) besprochen(e, { zurueck, bindung: bid }); }], ['Erneut laden', neuLaden]], { ak: k }); // dieselbe anfrage_id, nur solange der Vorgang ungeklärt ist
+      else meldung(`Nicht gespeichert: ${err.message}`, [['Noch einmal versuchen', () => { if (S.aid.has(k)) besprochen(e, { zurueck, bindung: bid }); }]], { ak: k }); // dieselbe anfrage_id, nur solange der Vorgang ungeklärt ist
     }
   };
   // Etappe, die noch nicht „Besprochen“ ist, wieder aus der offenen Besprechung nehmen (schule_cockpit_besprechung_etappe mit entfernen: true); eigene anfrage_id je Etappe, bei „Noch einmal“ dieselbe
+  const schreibtAnderes = () => LERN_BESPR_NEHMEN_AN && S.schreibt.size > 0; // ein Schreibvorgang zur Zeit: solange einer läuft, sind die schreibenden Knöpfe ALLER Karten gesperrt
   const liestGesperrt = () => LERN_BESPR_NEHMEN_AN && !!S.liest; // A4: solange das Lesen läuft, binden schreibende Knöpfe keine ID an eine alte Karte
   const nehmen = async (e, { bestaetigt = false, bindung = null } = {}) => {
     if (!LERN_BESPR_NEHMEN_AN) return; // abgeschaltet
-    const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv() || liestGesperrt()) return;
+    const k = ek(e); const t = e.titel || lernZielName(e.lernziel); if (S.schreibt.has(k) || !aktiv() || liestGesperrt() || schreibtAnderes()) return;
     // Gegenprüfung 1472: Entfernen nur mit bestätigter S4-Fähigkeit UND fest gebundener Besprechung. Die ID wird beim Öffnen der Rückfrage gebunden und bei Bestätigen und „Noch einmal versuchen“ unverändert weitergegeben.
     const bid = bindung ?? (hilfe.s4 && S.bid ? Number(S.bid) : null);
     if (!hilfe.s4 || !bid) { meldung('Das Herausnehmen ist gerade nicht möglich (die angezeigte Besprechung ist nicht eindeutig). Die Seite wird neu geladen.'); neuLaden(); return; }
     if (!bestaetigt) { const ja = await lernFrageDialog({ titel: 'Etappe aus der Besprechung nehmen?', koerper: [el('p', {}, `„${t}“: Sie steht dann wieder oben in „Was wackelt“.`)], ja: 'Aus der Besprechung nehmen', nein: 'Abbrechen', sitzung: S, beiAnsichtwechsel: true });
-      if (!ja || !aktiv() || !da() || S.schreibt.has(k) || liestGesperrt()) return; }
+      if (!ja || !aktiv() || !da() || S.schreibt.has(k) || liestGesperrt() || schreibtAnderes()) return; }
     const ak = `${k}:x:${bid}`; if (!S.aid.has(ak)) S.aid.set(ak, lernAnfrageId());
     S.schreibt.add(k); zeichne();
     try {
@@ -8731,9 +8737,11 @@ async function lernBesprechungSeite(kindId, bid, live) {
       // A4: bis das Lesen angekommen ist, sind die schreibenden Knöpfe gesperrt; S.bid wird erst mit der Antwort umgestellt (S.liest nur im try, damit es immer zurückgesetzt wird)
       let ok; try { S.liest = true; zeichne(); ok = await laden(andere ? { bid: r.besprechung_id ?? null } : {}); } finally { S.liest = false; } if (!aktiv() || !da()) return; zahlNeu();
       const text = andere ? `Nichts geändert: Die Besprechung hat sich inzwischen geändert${ok ? ' (die Seite ist neu geladen)' : ''}.` : r?.geaendert === false ? `Nichts geändert: „${t}“ war nicht mehr in der Besprechung.` : `„${t}“ ist aus der Besprechung genommen.`;
-      if (!ok) { S.veraltet = { texte: [], ks: new Set(), fehler: '', ...(S.veraltet || {}) }; S.veraltet.texte = [...S.veraltet.texte, `Gespeichert: ${text}`]; S.veraltet.ks = new Set([...S.veraltet.ks, k]); zeichne();
-        meldung(`Gespeichert: ${text} Die Seite konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); return; }
+      const geaendert = !andere && r?.geaendert !== false; // nur der bestätigte Ausgang wird gemeldet: „Gespeichert“ nur, wenn der Server wirklich etwas geändert hat
+      if (!ok) { S.veraltet = { texte: [], ks: new Set(), fehler: '', ...(S.veraltet || {}) }; S.veraltet.texte = [...S.veraltet.texte, geaendert ? `Gespeichert: ${text}` : text]; S.veraltet.ks = new Set([...S.veraltet.ks, k]); zeichne();
+        meldung(`${geaendert ? 'Gespeichert: ' : ''}${text} Die Seite konnte nicht neu geladen werden.`, [['Erneut laden', neuLaden]]); return; }
       zeichne();
+      if (andere) { meldung(text); return; } // nichts geändert: kein „steht wieder oben“ (die Etappe liegt ggf. in der neuen Besprechung)
       meldung(r?.abgelegt === true || S.d?.besprechung?.abgelegt_am ? `${text} Alle übrigen sind besprochen – die Besprechung ist abgelegt.` : `${text} Sie steht wieder oben in „Was wackelt“.`);
     } catch (err) {
       if (!aktiv() || !da()) return; S.schreibt.delete(k); zeichne();
@@ -8784,7 +8792,7 @@ async function lernBesprechungSeite(kindId, bid, live) {
     const k = ek(e); const titel = e.titel || lernZielName(e.lernziel); const lesend = S.lesend; const offenB = S.d.besprechung?.offen !== false && !lesend;
     if (!lesend && e.besprochen_am) return el('div', { class: 'bs-erledigt', id: `bs-${i}` },
       el('div', {}, el('b', {}, el('span', { class: 'bs-ok', 'aria-hidden': 'true' }, '✓'), titel), el('span', {}, `Besprochen am ${lernBsTag(e.besprochen_am)}${e.nachpruefung ? ' · ' + lernNpText(e.nachpruefung) : ''}`)),
-      S.heute.has(k) && e.zuruecknehmbar && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link', disabled: S.schreibt.has(k) || liestGesperrt(), onclick: () => besprochen(e, { zurueck: true }) }, S.schreibt.has(k) ? 'Speichere …' : 'Wieder öffnen') : null);
+      S.heute.has(k) && e.zuruecknehmbar && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-link', disabled: S.schreibt.has(k) || liestGesperrt() || schreibtAnderes(), onclick: () => besprochen(e, { zurueck: true }) }, S.schreibt.has(k) ? 'Speichere …' : 'Wieder öffnen') : null);
     const fa = e.fehler_aufgaben || []; const n = e.neue_aufgabe;
     // 0.99.7 D (Wunsch 3.12.): Kopf der Etappen-Karte – Thema als Band (Farbe der aktiven Reiter) mit „n von m“, darunter „Etappe“, Titel als größte Zeile,
     // „kann“-Satz gedämpft, der Grund als Marke in der Fehlerfarbe, zwei echte Knöpfe „Erklärung“ und „Regel“ (je halbe Breite)
@@ -8811,10 +8819,10 @@ async function lernBesprechungSeite(kindId, bid, live) {
     return el('section', { class: 'bs-block', id: `bs-${i}`, 'aria-label': titel }, // 0.99.9 g: das Flug-Band steht einmal je Flug (bs-fgruppe), die Etappe ist die Karte darunter
       el('div', { class: 'eb-etappen eb-etappe bs-etappe' + (auf ? ' offen' : '') },
         el('div', { class: 'bs-kz' }, el('h3', {}, el('button', { type: 'button', class: 'bs-ek', 'aria-expanded': String(auf), 'aria-controls': bid, 'data-k': k + ':auf', onclick: () => { if (auf) S.eb.delete(k); else S.eb.add(k); zeichne(); } }, titel)),
-          offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k) || liestGesperrt(), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null), // kompakt rechts in der Kopfzeile
+          offenB && !S.veraltet?.ks?.has(k) ? el('button', { type: 'button', class: 'bs-fertig', disabled: S.schreibt.has(k) || liestGesperrt() || schreibtAnderes(), 'aria-busy': S.schreibt.has(k) ? 'true' : null, onclick: () => besprochen(e) }, S.schreibt.has(k) ? 'Speichere …' : 'Besprochen') : null), // kompakt rechts in der Kopfzeile
         el('p', { class: 'bs-grund' }, ...[e.stufe ? el('span', { class: 'bs-marke' }, `Fehler auf Stufe ${e.stufe}`) : null, nebenbei ? el('span', {}, nebenbei) : null,
           el('span', { class: 'bs-zst' }, e.besprochen_am ? 'besprochen' : 'offen'), el('span', { class: 'bs-zn' }, `${fa.length} ${fa.length === 1 ? 'Fehler-Aufgabe' : 'Fehler-Aufgaben'}`)].filter(Boolean).flatMap((x, j) => (j ? [' · ', x] : [x]))),
-        LERN_BESPR_NEHMEN_AN && hilfe.s4 && S.bid && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k) || liestGesperrt(), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
+        LERN_BESPR_NEHMEN_AN && hilfe.s4 && S.bid && offenB && !S.veraltet?.ks?.has(k) ? el('div', { class: 'bs-ra' }, el('button', { type: 'button', class: 'bs-link bs-raus', 'data-k': k + ':raus', disabled: S.schreibt.has(k) || liestGesperrt() || schreibtAnderes(), onclick: () => nehmen(e) }, 'Aus der Besprechung nehmen')) : null,
         auf ? el('div', { class: 'bs-in', id: bid },
           e.kann ? el('p', { class: 'bs-kann' }, lernMathe(e.kann)) : null,
           el('div', { class: 'bs-nach' }, el('button', { type: 'button', class: 'bs-kn', 'data-k': k + ':erkl', 'aria-label': 'Erklärung der Etappe', onclick: () => oeffnen(e, 'erkl') }, lernIcon(LI.heft, 18), el('span', {}, 'Erklärung')),

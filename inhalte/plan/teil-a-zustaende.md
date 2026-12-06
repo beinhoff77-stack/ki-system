@@ -35,9 +35,22 @@ Gemeinsam: Während ein Schreibvorgang für eine Etappe läuft (`S.schreibt`), i
 | E4/E5 Fortsetzen | `S.job` -> weiter bzw. beendet | wie E3 (Auftragsinstanz) | wie E3 | idempotent über die feste anfrage_id | wie E3 | ein alter Knopf einer verworfenen/beendeten Instanz tut nichts (`S.job !== J`) | wie E3 |
 | E6 Verwerfen | `S.job` -> leer; Auswahl leer, erst nach dem Neulesen frei | schreibt nicht | Lesen schlägt fehl: Meldung mit „Erneut laden“, Auswahl bleibt gesperrt (`S.verwirft`) | – | zeigt nach dem Lesen den Serverstand | alte Meldung („Noch einmal versuchen“) sofort geschlossen und wirkungslos | zweiter Klick wirkt nicht |
 | E7 Beobachten | Etappe oben <-> beobachtet; Etappe gesperrt, bis das Lesen gelang | je Klick neue anfrage_id; „Rückgängig“ trägt `beobachten_id` | Meldung mit „Noch einmal versuchen“ (dieselbe anfrage_id) | dieselbe anfrage_id: Server ändert nichts doppelt | Server entscheidet (`neuerer Vermerk` u. ä.) | späte Antwort verworfen; Beobachten ist während eines offenen Auftrags gesperrt | gesperrt über `S.schreibt` |
-| E8 Aufnehmen ohne S4 | Einzelaufrufe je Etappe | anfrage_id je Etappe in `S.anf`, keine besprechung_id | Meldung, Rest bleibt gewählt | gleiche ID je Etappe | Server legt neu an / hängt an wie bisher (Verhalten von 0.99.13) | wie E3 | wie E3 |
+| E8 Aufnehmen ohne S4 (Ausnahme) | Einzelaufrufe je Etappe | anfrage_id je Etappe in `S.anf`, keine besprechung_id | Meldung, Rest bleibt gewählt | gleiche ID je Etappe | Server legt neu an / hängt an wie bisher (Verhalten von 0.99.13) | AUSNAHME: die Schleife läuft nach dem Verlassen der Seite weiter (Verhalten von 0.99.11 bei Schalter false, bewusst nicht geändert) | wie E3 |
 | E9 Besprechungsseite Entfernen | Karte bleibt bis zur Antwort; danach Seite neu gelesen | besprechung_id beim Öffnen der Rückfrage gebunden (`S.bid`), nur mit `hilfe.s4`; anfrage_id neu je Absicht in `S.aid`. Bei `andere_besprechung` wird `S.bid` erst mit der angekommenen Leseantwort umgestellt | Meldung mit „Noch einmal versuchen“ (E10) | E10: dieselbe Bindung und anfrage_id, auch wenn inzwischen eine andere Besprechung offen ist | `andere_besprechung`: Meldung + Neulesen der genannten Besprechung; `aufgeloest`: zurück zum Cockpit mit Meldung (nur nach Antwortfeld); `abgelegt`: Meldung „abgelegt“ | späte Antwort verworfen (keine Navigation, keine Meldung); Sitzungsende schließt den Dialog | gesperrt über `S.schreibt` und `S.liest` |
-| E11/E12 Besprochen / Wieder öffnen | Etappe offen <-> besprochen; Karte gesperrt bis zur Antwort und, falls das Lesen scheitert, bis „Erneut laden“ | besprechung_id = `S.bid`; anfrage_id neu je Absicht in `S.aid` (`k` bzw. `k:z`) | Meldung mit „Noch einmal versuchen“ (E13), dieselbe anfrage_id | E13 nur, solange `S.aid` den Schlüssel hat | Server entscheidet (`geaendert:false`); Seite liest neu | wie E9 | gesperrt über `S.schreibt` und `S.liest` |
+| E11/E12 Besprochen / Wieder öffnen | Etappe offen <-> besprochen; Karte gesperrt bis zur Antwort und, falls das Lesen scheitert, bis „Erneut laden“ | Auftrag = Besprechung (`S.bid` beim Erstklick) + Aktion + Etappe + anfrage_id, als EIN Auftrag gebunden; anfrage_id neu je Absicht in `S.aid` (`k` bzw. `k:z`) | Meldung mit „Noch einmal versuchen“ (E13) | E13 sendet genau diesen Auftrag (gleiches Ziel, gleiche anfrage_id), nur solange `S.aid` den Schlüssel hat. Zeigt die Seite inzwischen eine andere Besprechung, VERFÄLLT der Auftrag: kein Versand, Meldung „Die Besprechung hat sich geändert, bitte neu prüfen“, Neulesen (der Server kennt bei `schule_cockpit_besprochen` kein `andere_besprechung`, ein Versand mit neuem Ziel wäre nicht sicher) | Server entscheidet (`geaendert:false`); Seite liest neu | wie E9 | gesperrt über `S.schreibt` (alle Karten) und `S.liest` |
+
+Ein Schreibvorgang zur Zeit (Besprechungsseite): Solange irgendein Schreibvorgang läuft (`S.schreibt` nicht leer), sind die schreibenden Knöpfe aller Karten gesperrt (`schreibtAnderes()`); dasselbe gilt in den Einstiegsfunktionen. Eine Überlappung A/B ist damit ausgeschlossen.
+
+Gebunden an (je Einstiegspunkt, was beim Wiederholen aus dem gebundenen Auftrag kommt und nie neu aus dem Stand gelesen wird):
+
+| Einstieg | gebunden an |
+|---|---|
+| E2 (Cockpit Entfernen, Wiederholen) | besprechung_id `bid` aus dem Erstklick, Etappe `f`/`e`, anfrage_id in `S.aid` |
+| E5 (Sammelvorgang, Wiederholen) | Auftragsinstanz `S.job`: Ziel, Nutzlast und anfrage_id je Block |
+| E7 (Beobachten, „Noch einmal“ und „Rückgängig“) | Etappe, `anfrageId`, `beobachtenId`; kein Besprechungsziel. Beim Eintritt wird `S.job`/`S.nimmt` geprüft |
+| E10 (Besprechungsseite Entfernen, Wiederholen) | `bindung` = besprechung_id des Erstklicks, Etappe, anfrage_id |
+| E13 (Besprochen / Wieder öffnen, Wiederholen) | `bindung` = besprechung_id des Erstklicks, Aktion, Etappe, anfrage_id; bei geänderter Seite Verfall |
+| E8 (ohne S4) | Etappe und anfrage_id je Etappe (`S.anf`) |
 
 Ungültigwerden von ids durch Lesen: Jedes gelungene Lesen (Cockpit `laden`, Besprechungsseite `laden`) löscht alle `S.aid`-Einträge, deren Etappe nicht mehr schreibt. Eine Meldung, deren „Noch einmal versuchen“ an einen solchen Eintrag gebunden war, wird dabei geschlossen. Eine neue Absicht für dieselbe Etappe bekommt eine neue anfrage_id.
 
@@ -65,6 +78,11 @@ Alle Tests stehen in `tests/lernen.test.cjs`.
 | R16 Ohne bestätigte S4-Fähigkeit oder besprechung_id wird nie ein Entfernen gesendet | S4 (11), S4 (1), S4 (22) |
 | R17 Schalter false: Verhalten wie 0.99.13 (kein etappen[], kein entfernen, kein Link) | „0.99.15 Schalter im Test auf false gestellt“, S4 (5), S4 (12) |
 | R18 Offener Auftrag sperrt die Auswahl; Meldung steht über der Leiste und überdeckt den Hauptknopf nicht; Layout ab 760 px | S4 (18), S4 (20) (berechneter Stil bei 1280 px) |
+| R20 Ein Schreibvorgang zur Zeit auf der Besprechungsseite: Knöpfe der anderen Karten gesperrt, nichts wird für sie gesendet | 0.99.15 (5a) |
+| R21 Wiederholung von „Besprochen“ trägt dasselbe Ziel und dieselbe anfrage_id | 0.99.15 (5b) |
+| R22 Nach gescheitertem Lesen (auch nach Verwerfen) bleiben Auswahl und Hauptknopf gesperrt; zwei parallele Lesevorgänge heben die Sperre erst am Ende auf | 0.99.15 (6), 0.99.15 (7) |
+| R23 Meldungsaktionen von Beobachten prüfen Auftrag und Nehmen wie die Zeilenknöpfe | 0.99.15 (8) |
+| R24 Nur der bestätigte Ausgang wird gemeldet („Gespeichert“ nur bei geändertem Stand; bei `andere_besprechung` kein „steht wieder oben“) | 0.99.15 (9) |
 | R19 Auslieferung: Cache v209, Versionen 0.99.15 in allen Dateien | Release-/SW-Tests (RELEASE_CACHE_VORHER=v208) |
 
 ## d) Annahmen und bekannte Lücken
@@ -73,6 +91,7 @@ Alle Tests stehen in `tests/lernen.test.cjs`.
 - Annahme: `besprechung_id` in der Antwort des ersten Blocks ist die Besprechung, in der alle bestätigten Etappen liegen.
 - B6 (Vorab-Prüfung) hat keinen eigenen Test.
 - B7: Schreibaufrufe haben keine Frist (kein Zeitlimit); ein hängender Aufruf sperrt die Etappe, bis die Verbindung abbricht.
+- Der Verfall des Auftrags in E13 bei geänderter Seite ist durch die Sperre „ein Schreibvorgang zur Zeit“ und das Schließen der Meldung beim Lesen praktisch nicht erreichbar; er ist als zweite Sicherung eingebaut und hat keinen eigenen Test.
 - Gleichzeitiger Erststart (zwei Geräte ohne offene Besprechung) ist nicht gesondert getestet.
 - Keine Prüfung gegen den echten Edge-Server (Version mit S4) und kein Test auf einem echten iPhone-Safari; die Tests laufen gegen einen Testserver mit Chromium.
 - Ein Gerätewechsel wird nur über den Testserver nachgestellt (Besprechung wird im Test serverseitig ersetzt, abgelegt oder aufgelöst).

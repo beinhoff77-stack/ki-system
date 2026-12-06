@@ -212,7 +212,7 @@ Keine Zeitvorgaben, keine Uhr, keine Ranglisten.
 
 **Fahrplan.** Siehe „Die Seite deines Kindes“.
 
-**Einstellungen.** Auf der Startseite unter „Verwalten“: Werte für alle Kinder, zum Beispiel Zeitraum und Fehlergrenze von „Was wackelt“ und die Sterne. Jeder Wert zeigt seinen Standard.
+**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.
 
 **Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).
 

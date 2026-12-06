@@ -6936,6 +6936,7 @@ const LERN_INFO_ABSCHNITTE = [
   ['verwalten', 'Verwalten', false, [
     ['p', '**Zugänge.** Ein Lern-Code öffnet nur den Bereich Lernen. Du legst Codes an (für Lehrer, Eltern oder ein Kind) und sperrst sie jederzeit. Ein Kind-Code öffnet nur die eigene Lernreise. Gib Code und Link getrennt weiter.'],
     ['p', '**Fahrplan.** Siehe [Die Seite deines Kindes](#info-kindseite).'],
+    ['p', '**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.'],
     ['p', '**Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).']]],
   ['begriffe', 'Begriffe A–Z', false, [
     ['ul', [
@@ -9983,7 +9984,7 @@ const lernEiWarteMs = () => (globalThis.lernEinstBesetztMs !== undefined ? Numbe
 // 0.99.8 (Entscheidung des Nutzers, abgetrennt): Die Einstellungsseite ist im Code, aber ABGESCHALTET (kommt später als eigene Fassung). EIN Schalter: bei false gibt es keinen Einstieg unter „Verwalten“,
 // #/lerneinst führt wie eine unbekannte Route zur Startseite, es geht kein Aufruf schule_einstellungen_lesen/_setzen hinaus, und kein Dialog-, Timer- oder Wächter-Code der Seite wird aktiv.
 // Die Tests der Seite laufen mit eingeschaltetem Schalter (der Testserver setzt ihn beim Ausliefern von lernen.js; sonst steht er hier auf false).
-const LERN_EINSTELLUNGEN_AN = false;
+const LERN_EINSTELLUNGEN_AN = true; // 0.99.14: freigegeben für Eltern und Lehrer (Kind-Zugänge sehen den Punkt nicht)
 // 0.99.10: Versteckter Testzugang. Der Schalter bleibt false. Ein Probe-Merkmal (sessionStorage 'lern.probe' = 'einstellungen') schaltet die Seite NUR für diese Browser-Sitzung des Geräts frei; gesetzt wird es ausschließlich über den nicht verlinkten
 // Adresszusatz ?probe=einstellungen (gelöscht mit ?probe=aus). Ohne Merkmal verhält sich die App wie 0.99.11: kein Menüpunkt, #/lerneinst führt zur Startseite, kein Request, kein Wächter. Es gibt keine Anzeige des Merkmals.
 const LERN_PROBE_SCHLUESSEL = 'lern.probe';
@@ -10241,7 +10242,8 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const markenNodes = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length; return [nO ? el('span', { class: 'ei-marke warn' }, `${nO} nicht gespeichert`) : null, nG ? el('span', { class: 'ei-marke info' }, `${nG} geändert`) : null]; };
   const gruppeEl = (gid) => { const alle = regeln.filter((r) => r.gruppe === gid), sicht = alle.filter(passt); if (!sicht.length) return null;
     const offen = filterAktiv() || E.offen.has(gid); const nG = alle.filter(aenderlich).length, nO = alle.filter(beschaeftigt).length, nS = alle.filter((r) => !bedienbar(r)).length; const kinder = []; let ug = null; const fertig = new Set();
-    if (offen) for (const r of sicht) { if (r.untergruppe && r.untergruppe !== ug) { ug = r.untergruppe; kinder.push(el('p', { class: 'ei-ug' }, ug)); }
+    const geordnet = []; { const reihe = new Map(); for (const r of sicht) { const k = r.untergruppe || ''; if (!reihe.has(k)) reihe.set(k, []); reihe.get(k).push(r); } for (const l of reihe.values()) geordnet.push(...l); } // reine Darstellung: gleiche Unterüberschrift = eine Überschrift (Untergruppen nach erstem Auftreten, darin Server-Reihenfolge)
+    if (offen) for (const r of geordnet) { if (r.untergruppe && r.untergruppe !== ug) { ug = r.untergruppe; kinder.push(el('p', { class: 'ei-ug' }, ug)); }
       if (r.block && regeln.some((x) => x.block === r.block && bedienbar(x))) { if (!fertig.has(r.block)) { fertig.add(r.block); kinder.push(blockEl(r.block, sicht.filter((x) => x.block === r.block))); } } else kinder.push(regEl(r, false)); }
     return el('section', { class: 'ei-gruppe', id: 'ei-g-' + gid }, el('h2', {}, el('button', { type: 'button', class: 'ei-gk', 'data-ei': 'g:' + gid, 'aria-expanded': String(offen), 'aria-controls': 'ei-gb-' + gid,
       onclick: () => { if (E.offen.has(gid)) E.offen.delete(gid); else E.offen.add(gid); zeichne(['g:' + gid]); } }, el('span', { class: 'ei-pf', 'aria-hidden': 'true' }, '▶'),

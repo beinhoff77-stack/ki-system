@@ -6482,9 +6482,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.12') && huelle.includes('./lernen-regeln.css?v=0.99.12'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.13') && huelle.includes('./lernen-regeln.css?v=0.99.13'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.12', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.13', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -13276,3 +13276,80 @@ test('0.99.12 ausgeliefert: LERN_BESPR_NEHMEN_AN = false in lernen.js; gegen S4-
   } finally { einstSchalterAn = true; besprSchalterAn = true; }
 });
 
+
+// ---------- UEB-S2 (0.99.13): Zahl/Sternchen/„davon im Flugtest“/„alte Regel“ in der Matrix, Liste „Etappen hängen“ in der Leiste (nur lesen, datengetrieben) ----------
+const UEB2_FOTOS = process.env.UEB2_FOTOS || '/home/claude/arbeit/ueb2-fotos';
+function ueb2Matrix(cap = []) { const m = ueb1Matrix(true); return (f) => { m(f); if (!f.wdh_matrix) return; f.wdh_matrix.weg_ab = '2026-12-05T06:31:42Z'; f.wdh_matrix.fragen_ab = '2026-12-05';
+  f.wdh_matrix.etappen.forEach((e, i) => { const c = f.staedte.find((x) => x.lernziel === e.lernziel); cap.push({ lernziel: e.lernziel, titel: c?.titel || '' }); e.wdh.forEach((w) => Object.assign(w, { fragen_falsch: null, fragen_tipp: null, weg: null }));
+    if (i === 0) { e.wdh[0].weg = 'test'; e.wdh[1].weg = 'runde'; e.wdh[2].weg = 'test'; Object.assign(e, { aufgaben_danach_test: 2, landung_alte_regel: true, loesungen_bei_landung: 2, loesungen_ziel_heute: 6 }); }
+    if (i === 1) Object.assign(e, { aufgaben_danach_test: 0, landung_alte_regel: false });
+    if (i === 2) Object.assign(e, { landung_alte_regel: true, loesungen_bei_landung: null, loesungen_ziel_heute: 6 });
+    if (i === 3) { e.wdh[0].weg = 'misch'; Object.assign(e, { landung_alte_regel: null, aufgaben_danach_test: 1 }); } }); }; }
+const ueb2Tage = () => (d) => { const w = ueb1Tage('waechst', false); const z = rkServer().daten.kontinente.flatMap((k) => k.fluege).flatMap((f) => f.staedte).filter((c) => c.stand !== 'offen').slice(0, 3); w.schleifen_anzahl = 23; w.schleifen = z.map((c, i) => ({ einheit_id: 1, lernziel: c.lernziel, grund: ['beides', 'fragen', 'wieder_auf'][i], fragen_max: 4 })); d.wdh_tage = w; };
+test('UEB2 Matrix: Zahl im Kästchen, Sternchen nur bei weg „test“ (mit Legende), „davon n im Flugtest“, „alte Regel“ / „alte Regel: 2 von heute 6“; 1280 und 390 ohne Querrollen', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkFeld: ueb2Matrix() }); await ueb1Flug(page, 0); const z = (i) => ueb1Zeile(page, i);
+    assert.deepEqual(await ueb1Boxen(z(0)), [{ t: '1*', c: 'gr' }, { t: '1', c: 'gr' }, { t: '1*', c: 'gr' }, { t: 'D', c: 'w-dr' }, { t: 'E', c: 'w-sp' }], 'Zahl bleibt; Sternchen nur A und C');
+    assert.equal(await z(0).locator('.wm-st').count(), 2); assert.equal(await z(0).locator('.wm-b').first().getAttribute('title'), 'A: bestanden mit 1 Frage, über den Flugtest');
+    assert.equal(await z(0).locator('.wm-b').nth(1).getAttribute('title'), 'B: bestanden mit 1 Frage', 'runde: kein Zeichen');
+    assert.equal(await z(3).locator('.wm-st').count(), 0, 'misch: kein Zeichen'); assert.equal(await z(1).locator('.wm-st').count(), 0);
+    assert.equal(await ksText(page.locator('.wm-fuss').first()), '* über den Flugtest bestanden'); assert.equal(await page.locator('.wm-fuss').count(), 1, 'Legende je Flug mit Sternchen einmal');
+    assert.equal(await ksText(z(0).locator('.wm-dt')), 'davon 2 im Flugtest'); assert.equal(await z(1).locator('.wm-dt').count(), 0, '0 Test-Aufgaben: nichts'); assert.equal(await ksText(z(3).locator('.wm-dt')), 'davon 1 im Flugtest');
+    assert.match(await ksText(z(0).locator('.wm-z1')), /alte Regel: 2 von heute 6$/); assert.match(await ksText(z(2).locator('.wm-z1')), /alte Regel$/, 'ohne Zahl nur „alte Regel“'); assert.doesNotMatch(await ksText(z(2).locator('.wm-z1')), /von heute/);
+    assert.equal(await z(1).locator('.wm-ar').count(), 0, 'false: nichts'); assert.equal(await z(3).locator('.wm-ar').count(), 0, 'null: nichts');
+    assert.match(await z(0).locator('.sr-only').textContent(), /alte Regel: 2 von heute 6 Lösungen.*davon 2 im Flugtest/);
+    assert.equal((await ksMasse(page)).quer, false, `${b}: kein Querrollen`); await page.close();
+  }
+});
+test('UEB2 ohne Sternchen keine Legende; kaputte neue Felder werfen nichts', async (t) => {
+  const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkFeld: (f) => { ueb1Matrix(true)(f); f.wdh_matrix?.etappen.forEach((e) => { e.wdh.forEach((w) => { w.weg = 'unsinn'; }); Object.assign(e, { aufgaben_danach_test: 'x', landung_alte_regel: 'ja', loesungen_bei_landung: -3, loesungen_ziel_heute: NaN }); }); } });
+  await ueb1Flug(page, 0); assert.equal(await page.locator('.wm-st, .wm-fuss, .wm-dt, .wm-ar').count(), 0); assert.ok(await page.locator('.wm-r').count() >= 5); await page.close();
+});
+test('UEB2 Leiste: „Etappen hängen: n“ aufklappbar mit Etappennamen und Grund in Worten; Tastatur, aria; 1280 und 390; ohne Liste/0 nichts', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const cap = []; const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkFeld: ueb2Matrix(cap), rkTop: ueb2Tage() });
+    const kn = page.locator('.kwl-hang > button'); assert.equal(await ksText(kn), '▸ Etappen hängen: 23'); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); assert.ok((await kn.boundingBox()).height >= 44);
+    await kn.focus(); await page.keyboard.press('Enter'); assert.equal(await kn.getAttribute('aria-expanded'), 'true'); assert.equal(await kn.getAttribute('aria-controls'), 'kwl-hang-liste');
+    const li = page.locator('#kwl-hang-liste > li'); assert.equal(await li.count(), 4, '3 Einträge + „und 20 weitere“'); assert.equal(await ksText(li.nth(3)), 'und 20 weitere');
+    assert.deepEqual(await li.evaluateAll((l) => l.slice(0, 3).map((x) => x.querySelector('span').textContent)), ['beides', '3 oder mehr Fragen', 'wieder aufgegangen']);
+    const titel = (await li.nth(0).locator('b').textContent()); const st0 = rkServer().daten.kontinente.flatMap((k) => k.fluege).flatMap((f) => f.staedte).find((c) => c.stand !== 'offen'); assert.equal(titel, st0.titel || titel); assert.notEqual(titel, st0.lernziel, 'Name der Etappe statt Kennung');
+    await page.keyboard.press('Space'); assert.equal(await kn.getAttribute('aria-expanded'), 'false'); assert.equal(await page.locator('#kwl-hang-liste').count(), 0);
+    assert.equal((await ksMasse(page)).quer, false); await page.close(); }
+  for (const w of [(d) => { const x = ueb1Tage('waechst', false); x.schleifen_anzahl = 2; d.wdh_tage = x; }, (d) => { const x = ueb1Tage('waechst', false); x.schleifen_anzahl = 0; x.schleifen = []; d.wdh_tage = x; }]) {
+    const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: w }); assert.equal(await page.locator('.kwl-hang').count(), 0, 'ohne Liste oder bei 0: keine Aufklapp-Zeile'); await page.close(); }
+});
+test('UEB2 alter Server (ohne neue Felder): Überblick wie 0.99.11 (DOM bei zugeklappter Leiste gleich, gleiche Abrufe), kein Aufruf zusätzlich', async (t) => {
+  const { execFileSync } = require('node:child_process'); const alt = execFileSync('git', ['show', '137968db:lernen.js'], { cwd: root, encoding: 'utf8', maxBuffer: 64e6 });
+  const lauf = async (js, b, h) => { const opt = { ...UEB1_OPT, rkFeld: ueb1Matrix(true), rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst', false); } }; lernenJsErsatz = js; try { const { page, calls } = await ksOeffnen(t, b, h, opt); const fertig = await ueb1Auf(page); await fertig.locator('.kz.eb-flug').first().click(); await page.waitForTimeout(100);
+    const dom = await page.locator('.ks').evaluate((x) => x.outerHTML); const nur = calls.map((c) => c.aktion).filter(Boolean); await page.close(); return { dom, nur }; } finally { lernenJsErsatz = null; } };
+  for (const [b, h] of [[1280, 900], [390, 844]]) { const neu = await lauf(null, b, h), vor = await lauf(alt, b, h); assert.equal(neu.dom, vor.dom, `${b}: DOM wie 0.99.11`); assert.deepEqual(neu.nur, vor.nur); assert.doesNotMatch(neu.dom, /wm-st|wm-fuss|wm-dt|wm-ar|kwl-hang/); }
+});
+test('UEB2 Leiste: Skala links – Start 0, runde Werte (höchstens 4), Maximum ≥ höchster Balken, Hilfslinien, „Runde“-Linie an der richtigen Höhe; aria-hidden; ohne Querrollen; 390 und 1280; Runde-Kollision lässt die Zahl weg', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst'); } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    const r = await page.evaluate(() => { const ax = document.querySelector('.kwl-ax'), ts = [...ax.querySelectorAll('.kwl-at')]; const bars = [...document.querySelectorAll('.kwl-s')]; const lin = document.querySelector('.kwl-lin'); const chart = document.querySelector('.kwl-chart').getBoundingClientRect();
+      const y0 = ts.find((x) => x.dataset.v === '0').getBoundingClientRect().top; const hoechst = Math.max(...bars.map((x) => [...x.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0)));
+      return { hidden: ax.getAttribute('aria-hidden'), v: ts.map((x) => Number(x.dataset.v)), tops: ts.map((x) => y0 - x.getBoundingClientRect().top), hoechst, linY: lin ? y0 - lin.getBoundingClientRect().top : null, linText: lin?.textContent, axW: ts[0].querySelector('em').getBoundingClientRect().width, barsL: document.querySelector('.kwl-bars').getBoundingClientRect().left - chart.left, quer: document.documentElement.scrollWidth > innerWidth }; });
+    assert.equal(r.hidden, 'true'); assert.equal(r.v[0], 0); assert.ok(r.v.length >= 2 && r.v.length <= 4, `Beschriftungen: ${r.v}`); assert.ok(r.v.every((x, i) => i === 0 || x > r.v[i - 1]));
+    const schritt = r.v.find((x) => x > 0); assert.ok([1, 2, 5].includes(Number(String(schritt).replace(/0+$/, ''))), 'runder Schritt');
+    const pxJe = r.tops[r.tops.length - 1] / r.v[r.v.length - 1]; assert.ok(r.tops[r.tops.length - 1] + 0.5 >= r.hoechst, 'Maximum der Skala ≥ höchster Balken');
+    assert.match(r.linText, /Runde 12/); assert.ok(Math.abs(r.linY - 12 * pxJe) < 1.5, `Runde-Linie auf Höhe 12 der Skala (${r.linY} vs ${12 * pxJe})`);
+    assert.ok(r.barsL <= 24.5, 'Achse kostet höchstens 24 px'); assert.equal(r.quer, false, `${b}: kein Querrollen`); await page.close();
+  }
+  { const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: (d) => { d.wdh_tage = ueb1Tage('waechst'); } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    assert.equal(await page.locator('.kwl-bars li').count(), 15, 'Balken unverändert'); assert.match(await page.locator('.kwl-bars li .sr-only').first().textContent(), /\S/, 'Balken behalten ihren Text'); await page.close(); }
+  { const { page } = await ksOeffnen(t, 390, 844, { ...UEB1_OPT, rkTop: (d) => { const w = ueb1Tage('waechst'); w.tage = w.tage.map((x) => ({ ...x, neu_faellig: 5, uebertrag: 0, in_runde: 5, liegen_geblieben: 0, runde_max: 10 })); d.wdh_tage = w; } }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-bars').waitFor();
+    const v = await page.locator('.kwl-at').evaluateAll((l) => l.map((x) => x.dataset.v)); assert.ok(!v.includes('10') && v.includes('0'), `Kollision mit Runde 10: Zahl weggelassen (${v})`); await page.close(); }
+});
+test('UEB2 Info-Seite: Absatz zu Zahl, Sternchen, „alte Regel“ und „Etappen hängen“ (Quelle = Seite)', async () => {
+  const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  for (const q of [md, js]) { assert.ok(q.includes('**Zahl, Sternchen, „alte Regel“, „Etappen hängen“.**')); assert.ok(q.includes('Ein Sternchen heißt: über den Flugtest bestanden')); }
+});
+test('UEB2 Fotos (klein): Überblick mit Zahlen/Sternchen/alte Regel, Leiste mit „Etappen hängen“, 1280 und 390', async (t) => {
+  fs.mkdirSync(UEB2_FOTOS, { recursive: true });
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const cap = []; const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkFeld: ueb2Matrix(cap), rkTop: ueb2Tage() });
+    await ueb1Flug(page, 0); await page.locator('.kab.fertig').screenshot({ path: `${UEB2_FOTOS}/flug-auf-${b}.jpg`, type: 'jpeg', quality: 60 });
+    await page.locator('.kwl').screenshot({ path: `${UEB2_FOTOS}/leiste-zu-${b}.jpg`, type: 'jpeg', quality: 60 }); await page.locator('.kwl-kopf').click(); await page.locator('.kwl-hang > button').click(); await page.locator('.kwl').screenshot({ path: `${UEB2_FOTOS}/leiste-haengen-${b}.jpg`, type: 'jpeg', quality: 60 }); await page.close();
+  }
+});

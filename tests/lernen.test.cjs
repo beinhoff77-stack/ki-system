@@ -12913,6 +12913,13 @@ test('UEB1 Info-Seite: Absatz „Wiederholungen A–E im Überblick“ steht im 
   const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info/kindseite'); await page.locator('#info-kindseite[open]').waitFor();
   const x = (await page.locator('#info-kindseite').innerText()).replace(/\s+/g, ' '); assert.ok(x.includes('Wiederholungen A–E im Überblick.') && x.includes('„im Takt“') && x.includes('„Stau wächst“') && x.includes('„nächste in“'));
 });
+test('UEB-ARTEN Info-Seite: Absatz „Aufgaben nach Art“ steht in Quelle (info-seite.md) und Seite gleich und nennt Zeilen, Fehler, Rot-Schwelle und Etappenfragen', async (t) => {
+  const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  const teile = ['**Aufgaben nach Art.**', 'Etappenfragen, Bonuskarten, die Wiederholungen A bis E („gezählt seit 5.12.“), Tests und Gesamt', '„darin Mischfragen“', 'enthält auch ältere Wiederholungen und Antworten auf Etappen, die noch nicht fällig sind', '„Fehler“ heißt falsch beantwortet: richtig mit Tipp zählt nicht als Fehler', 'rot ab 25 %, aber erst bei mindestens 10 Aufgaben'];
+  for (const q of [md, js]) for (const x of teile) assert.ok(q.includes(x), x);
+  const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info/kindseite'); await page.locator('#info-kindseite[open]').waitFor();
+  const x = (await page.locator('#info-kindseite').innerText()).replace(/\s+/g, ' '); for (const q of ['Aufgaben nach Art.', 'darin Mischfragen', 'richtig mit Tipp zählt nicht als Fehler', 'rot ab 25 %']) assert.ok(x.includes(q), q);
+});
 test('UEB1 Fotos (klein): Überblick 1280 und 390 mit Stufe-1-Daten, Leiste zu/auf, ein Flug aufgeklappt', async (t) => {
   fs.mkdirSync(UEB1_FOTOS, { recursive: true });
   for (const [b, h] of [[1280, 900], [390, 844]]) {

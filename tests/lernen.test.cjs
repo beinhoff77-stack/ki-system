@@ -6482,9 +6482,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.13') && huelle.includes('./lernen-regeln.css?v=0.99.13'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.14') && huelle.includes('./lernen-regeln.css?v=0.99.14'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.13', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.14', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -12606,7 +12606,7 @@ test('0.99.8 „Aus der Besprechung nehmen“ abgeschaltet (Auslieferungsstand: 
   einstSchalterAn = false; besprSchalterAn = false;
   try {
     const platte = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert (0.99.12 ohne Teil A, 1480): aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
+    assert.match(platte, /const LERN_BESPR_NEHMEN_AN = true;/, 'ausgeliefert (0.99.14): an – hier liefert der Testserver ihn ausdrücklich als false aus'); assert.match(platte, /const LERN_EINSTELLUNGEN_AN = false;/);
     const { page, srv } = await bsStart(t, 390, 844); await page.locator('.bs-block').first().locator('.bs-kn-regel:not(.laedt)').waitFor();
     assert.equal(await page.evaluate(async () => (await (await fetch('lernen.js?v=pruefung', { cache: 'no-store' })).text())), platte.replace('const LERN_BESPR_NEHMEN_AN = true;', 'const LERN_BESPR_NEHMEN_AN = false;'), 'der Testserver ändert in lernen.js nur den zweiten Schalter (false)');
     assert.equal(await page.evaluate(() => [LERN_EINSTELLUNGEN_AN, LERN_BESPR_NEHMEN_AN]).then((x) => x.join()), 'false,false', 'beide Schalter im laufenden Code aus');
@@ -13267,8 +13267,8 @@ test('S4 (19) „Auftrag verwerfen“: kein Schreibaufruf, Stand neu geladen, Au
   const c = s4Etappe(srv); assert.equal(c.length, n0 + 1); assert.equal(c.at(-1).etappen.length, 1); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); assert.equal(c.length, 2); assert.notEqual(c[0].anfrage_id, c[1].anfrage_id, 'neue anfrage_id'); assert.equal(c.at(-1).besprechung_id, srv.st.besp[0].id); await page.close();
 });
 // ---------- 0.99.12 ausgeliefert ohne Teil A (Gegenprüfung 1480): Schalter in der AUSGELIEFERTEN Datei false – Verhalten wie 0.99.11, auch gegen einen S4-fähigen Server ----------
-test('0.99.12 ausgeliefert: LERN_BESPR_NEHMEN_AN = false in lernen.js; gegen S4-Server kein Sammelaufruf (etappen), kein entfernen-Aufruf, kein Link „Aus der Besprechung nehmen“, Toast ohne wc-toast-s4, Aufnehmen Etappe für Etappe', async (t) => {
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_BESPR_NEHMEN_AN = false;/, 'ausgeliefert: Schalter aus'); assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_EINSTELLUNGEN_AN = false;/);
+test('0.99.14 Schalter im Test auf false gestellt (Verhalten wie 0.99.13): gegen S4-Server kein Sammelaufruf (etappen), kein entfernen-Aufruf, kein Link „Aus der Besprechung nehmen“, Toast ohne wc-toast-s4, Aufnehmen Etappe für Etappe', async (t) => {
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_BESPR_NEHMEN_AN = true;/, 'Datei: Schalter an; der Testserver stellt ihn für diesen Test ausdrücklich auf false'); assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /\nconst LERN_EINSTELLUNGEN_AN = false;/);
   einstSchalterAn = false; besprSchalterAn = false; // Testserver liefert lernen.js unverändert (beide Schalter wie in der Datei)
   try {
     { const { page, srv } = await ckOeffnen(t, 390, 844, s4Opt({ offenB: false, verzoegerungJe: s4Verz(0) })); await ckWaehle(page, 'Stellenwert'); await ckWaehle(page, 'Zahlenstrahl'); await page.locator('.wc-leiste button').click(); await page.locator('.bs-block').first().waitFor();
@@ -13361,6 +13361,7 @@ test('S4 (20) „Auftrag verwerfen“ mit verzögerter Leseantwort: der alte „
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const x = JSON.parse(route.request().postData() || '{}'); if (lesen && x.aktion === 'schule_cockpit_lesen') await new Promise((f) => setTimeout(f, 1200)); await route.fallback(); });
   await page.locator('.wc-leiste button').click(); const m = page.locator('.wc-toast', { hasText: 'Ausgang ungewiss' }); await m.waitFor(); const alt = await m.getByRole('button', { name: 'Noch einmal versuchen' }).elementHandle();
   assert.equal(await page.locator('button[aria-label^="Beobachten: "]:visible').evaluateAll((l) => l.filter((x) => !x.disabled).length), 0, 'Beobachten gesperrt (breit)');
+  { const st = await page.evaluate(() => { const w = getComputedStyle(document.querySelector('.wc-leiste button.wc-job-weg')), j = document.querySelector('.wc-leiste button.wc-job'), g = getComputedStyle(j); return { bg: w.backgroundColor, hoehe: j.getBoundingClientRect().height, umbruch: g.whiteSpace, fenster: innerWidth }; }); assert.equal(st.fenster, 1280); assert.equal(st.bg, 'rgba(0, 0, 0, 0)', 'Auftrag verwerfen: heller Knopf auch ab 760 px'); assert.equal(st.umbruch, 'normal', 'Hauptknopf bricht um (ab 760 px)'); } // Regeln stehen vor dem @media-Block der Überblick-Leiste
   const n0 = s4Etappe(srv).length; lesen = true; await page.locator('.wc-leiste button.wc-job-weg').click(); await page.waitForTimeout(200);
   assert.equal(await page.locator('.wc-toast').isHidden(), true, 'alte Meldung sofort zu'); assert.equal(await page.locator('button[aria-label^="Besprechen: "]:visible').evaluateAll((l) => l.filter((x) => !x.disabled).length), 0, 'Auswahl während des Neuladens gesperrt');
   await alt.evaluate((b) => b.click()); await page.waitForTimeout(200); assert.equal(s4Etappe(srv).length, n0, 'alter Knopf: kein Schreibaufruf');

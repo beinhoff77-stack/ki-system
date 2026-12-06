@@ -7171,11 +7171,11 @@ button[aria-busy="true"]::before { content: ''; }
 .kwl-lin { position: absolute; left: 24px; right: 0; z-index: 2; border-top: 1px dashed #5F6B66; height: 0; pointer-events: none; } .kwl-lin em { position: absolute; right: 0; top: -13px; font-style: normal; font-size: 9.5px; color: #5F6B66; background: var(--surface); padding: 0 3px; }
 .kwl-leg { margin: 4px 0 0; font-size: 11px; color: #5F6B66; } .kwl-leg .k { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 8px; border-radius: 2px; vertical-align: -1px; } .kwl-leg .k:first-child { margin-left: 0; } .kwl-leg .k.ne { background: #6F9C86; } .kwl-leg .k.ue { background: #B23A2E; } .kwl-leg .k.nok { background: #DCE8E1; }
 .kwl-sum { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: #3A4A42; }
+.wc-leiste button.wc-job { height: auto; padding: 8px 12px; line-height: 1.3; white-space: normal; } /* 1476: offener Sammelauftrag – lange Beschriftung bricht um (Handy) */
+.wc-leiste button.wc-job-weg { background: transparent; color: var(--accent); min-height: 44px; }
 @media (max-width: 759px) { 
 .ks .kwl-kopf, .ks .kwl-kopf:hover { background: none; } .kwl-lin em { right: auto; left: 0; }
 .wm .wm-r, .kwl-b { position: relative; }
-.wc-leiste button.wc-job { height: auto; padding: 8px 12px; line-height: 1.3; white-space: normal; } /* 1476: offener Sammelauftrag – lange Beschriftung bricht um (Handy) */
-.wc-leiste button.wc-job-weg { background: transparent; color: var(--accent); min-height: 44px; }
 }
 
 /* UEB-S2: Sternchen (über den Flugtest), „davon n im Flugtest“, „alte Regel“, Liste „Etappen hängen“ */

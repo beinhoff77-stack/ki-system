@@ -4,7 +4,7 @@ Stand 6.12.2026. Anzeige im Zweig `helfer-ueb-arten-entwurf` (lernen.js `lernArt
 
 ## Was die App zeigt
 Auf der Überblicksseite eines Kindes (nur Eltern/Lehrer) steht unter „Fertig“ ein Block „Aufgaben nach Art“, immer offen (kein Auf-/Zuklappen): Zeilen Etappenfragen, Bonuskarten, Wiederholung A bis E, davon Mischfragen, Tests, Gesamt; Spalten Art, Aufgaben, Fehlerquote, Ø Stufe (Schwierigkeit 1 bis 3). Keine Spalte „Anteil“.
-Fehlerquote ab 25 % (`LERN_AR_ROT` in lernen.js; gerundet wie angezeigt, also ab angezeigten 25 %) erscheint rot (Klasse `ka-rot`, Rot `#B23A2E` wie `.kwl-rot`, fett), nur die Zahl in der Spalte Fehlerquote, in allen Zeilen; „–“ bleibt neutral.
+Fehlerquote ab 25 % (`LERN_AR_ROT`; gerundet wie angezeigt) UND mindestens 10 Aufgaben in der Zeile (`LERN_AR_ROT_AB`) erscheint rot (Klasse `ka-rot`, Rot `#B23A2E` wie `.kwl-rot`, fett), nur die Zahl in der Spalte Fehlerquote, in allen Zeilen; „–“ bleibt neutral.
 
 ## Lesefeld `arten` (Antwort von `api.schule_reise_karte`, oberste Ebene, nur Leiter-Ansicht)
 Liste von Objekten in fester Reihenfolge (die App ordnet nach `art`, nicht nach Position):

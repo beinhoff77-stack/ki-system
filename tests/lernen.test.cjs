@@ -11930,7 +11930,7 @@ test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt
 
 // ---------- 0.99.8: Einstellungsseite des Lehrers (EINST-S1) – Server nachgebaut nach inhalte/plan/einst-s1-schnittstelle.md ----------
 const EI_FOTOS = '/home/claude/arbeit/0998-fotos';
-function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false } = {}) {
+function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false, verschachtelt = false } = {}) {
   const num = (key, gruppe, titel, min, max, schritt, std, extra = {}) => ({ schluessel: key, gruppe, untergruppe: extra.untergruppe ?? null, einstellbar: 'ja', stufe: 1, block: null, typ: 'zahl', json_typ: null, min, max, schritt, standard: std, aus_wert: null, hat_aus: false,
     risiko: 'niedrig', wirkung_ab: 'sofort', abhaengigkeit: [], schreibbar: true, titel, erklaerung: `Erklärung zu ${titel}.`, einheit: extra.einheit ?? 'Sterne', wirkung_hinweis: extra.wh ?? '', risiko_grund: 'ändert nur die Anzeige', ...extra });
   const regeln = [num('cockpit_fehler', 'besprechen', 'Zu besprechen ab … Fehlern', 1, 10, 1, 2, { einheit: 'Fehler', wh: 'Das Cockpit rechnet bei jedem Öffnen neu.' }), num('cockpit_lerntage', 'besprechen', 'Zeitraum des Cockpits: letzte … Lerntage', 3, 60, 1, 20, { einheit: 'Lerntage' }),
@@ -11943,6 +11943,7 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
   if (extra) regeln.push({ ...num('wdh_nur_selbst', 'wiederholung', 'Wiederholung nur selbst gelöst', 0, 1, 1, 0, { einheit: '' }), typ: 'schalter', json_typ: 'boolean' }, { ...num('json_null_regel', 'wiederholung', 'Regel mit JSON-null', 0, 1, 1, 0, { einheit: '' }), typ: 'json', json_typ: 'objekt' },
     num('kaputt_zahl', 'sterne', 'Zahl mit Objekt als Wert', 0, 50, 5, 10, { untergruppe: 'Ablegen' }), num('listen_block', 'sterne', 'Zahl mit Liste als Wert und Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }),
     num('listen_block_2', 'sterne', 'Zweite Zahl im Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }));
+  if (verschachtelt) regeln.splice(regeln.findIndex((r) => r.schluessel === 'sterne_test_richtig'), 0, num('sterne_etappe_abgelegt', 'sterne', 'Etappe abgelegt', 0, 250, 5, 20, { untergruppe: 'Ablegen' })); // Serverreihenfolge: Ablegen, Tests und Knobeln, Ablegen
   const st = { keine: new Set(ohneZeile), kurz: kurzAntwort, wert: Object.fromEntries(regeln.map((r) => [r.schluessel, r.standard])), rev: Object.fromEntries(regeln.map((r) => [r.schluessel, 0])), verlauf: [], anfragen: new Map(), calls: [], nr: 0, besetzt, verliere, zeit: 0 };
   st.wert.cockpit_lerntage = 20; if (extra) { st.wert.wdh_nur_selbst = true; st.wert.json_null_regel = null; st.wert.kaputt_zahl = { a: 1 }; st.wert.listen_block = ['x']; }
   const am = () => `2026-12-05T09:${String(10 + st.zeit++).padStart(2, '0')}:00+01:00`;
@@ -13453,3 +13454,12 @@ test('VG B8: während ein Herausnehmen läuft, ist der Hauptknopf gesperrt', asy
   await s4Kn(page, 'Stellenwert').click(); await page.waitForTimeout(200); assert.equal(await hk.isDisabled(), true, 'gesperrt, solange S.schreibt gesetzt ist'); await page.waitForTimeout(1500); await page.close();
 });
 
+
+test('0.99.13 Einstellungen: gleiche Unterüberschrift steht nur einmal (Server liefert verschachtelt); Reihenfolge nach erstem Auftreten; Speichern unverändert', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844, { verschachtelt: true }); await eiGruppe(page, 'Sterne');
+  const ug = await page.locator('#ei-gb-sterne .ei-ug').allInnerTexts(); assert.deepEqual(ug.map((x) => x.toLowerCase()), ['üben und wiederholen', 'ablegen', 'tests und knobeln'], 'jede Unterüberschrift einmal, nach erstem Auftreten');
+  const ids = await page.locator('#ei-gb-sterne [id^="ei-r-"]').evaluateAll((l) => l.map((x) => x.id)); assert.deepEqual(ids, ['ei-r-sterne_uebung_richtig', 'ei-r-sterne_uebung_mit_hilfe', 'ei-r-sterne_etappe_abgelegt', 'ei-r-sterne_flug_abgelegt', 'ei-r-sterne_test_richtig']);
+  assert.equal(await page.locator('[data-ei="sterne_flug_abgelegt:eingabe"]').count(), 1, 'Schlüssel unverändert');
+  await page.getByRole('button', { name: 'Testaufgabe richtig: mehr' }).dispatchEvent('click'); await page.locator('#ei-r-sterne_test_richtig').getByRole('button', { name: 'Speichern' }).dispatchEvent('click'); await page.waitForTimeout(500);
+  const c = eiCalls(srv); assert.equal(c.length, 1); assert.deepEqual(c[0].aenderungen.map((a) => [a.schluessel, a.wert, a.revision]), [['sterne_test_richtig', 25, 0]]);
+});

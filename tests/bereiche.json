@@ -242,7 +242,8 @@
     "^UEB\\d+ Matrix Stufe \\d+\\s*[:(]",
     "^UEB\\d+ Leiste\\s*[:(]",
     "^UEB\\d+ Info-Seite\\s*[:(]",
-    "^UEB\\d+ Fotos\\s*[:(]"
+    "^UEB\\d+ Fotos\\s*[:(]",
+    "^UEB-ARTEN\\s"
    ],
    "namen": [
     "LZ-App: nach einer Plan-Änderung stimmen die gemerkten Daten (Plan wird neu gelesen, Überblick zeigt die Änderung)",

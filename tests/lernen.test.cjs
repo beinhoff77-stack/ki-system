@@ -13720,9 +13720,38 @@ test('UEB-ARTEN ohne Feld fehlt der Block, mit Feld zeigt er die Tabelle (1280 u
     const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim()).join('|')));
     assert.deepEqual(zeilen, ['Etappenfragen|463|13 %|2,0', 'Bonuskarten|41|29 %|3,0', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|105|13 %|–', 'Wiederholung B|57|19 %|–', 'Wiederholung C|18|17 %|–', 'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–',
       'davon Mischfragen|37|11 %|–', 'Tests|62|8 %|2,2', 'Gesamt|746|14 %|2,2']);
+    // Fehlerquote ab 25 % (gerundet wie angezeigt) rot: hier nur Bonuskarten (29 %); alle anderen neutral, „–“ ebenfalls
+    assert.deepEqual(await blk.locator('tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td.ka-rot')).map((r) => r.querySelector('th').textContent.trim())), ['Bonuskarten']);
     assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`);
     const m = await page.evaluate(() => { const r = document.querySelector('.kab.arten'), t = r.querySelector('table'); return { tr: t.getBoundingClientRect().right, kr: r.getBoundingClientRect().right, ueber: [...t.querySelectorAll('th,td')].some((c) => c.scrollWidth > c.clientWidth + 1) }; });
     assert.ok(m.tr <= m.kr + 0.5 && !m.ueber, `${b}: Tabelle läuft nicht über`);
     await page.close();
   }
+});
+test('UEB-ARTEN Schwelle: 24 % neutral, 25 % und 29 % rot (gerundet wie angezeigt), alle Zeilen, „–“ neutral', async (t) => {
+  const ROT = [{ art: 'etappe', aufgaben: 100, falsch: 24, stufe_mittel: 2.0 }, { art: 'bonus', aufgaben: 100, falsch: 25, stufe_mittel: 3.0 },
+    { art: 'wdh_a', aufgaben: 100, falsch: 29, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_b', aufgaben: 1000, falsch: 246, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_c', aufgaben: 1000, falsch: 244, stufe_mittel: null, seit: '2026-12-05' },
+    { art: 'wdh_d', aufgaben: 0, falsch: 0, stufe_mittel: null, seit: '2026-12-05' }, { art: 'wdh_e', aufgaben: 8, falsch: 8, stufe_mittel: null, seit: '2026-12-05' },
+    { art: 'misch', aufgaben: 4, falsch: 1, stufe_mittel: null }, { art: 'test', aufgaben: 50, falsch: 'viel', stufe_mittel: 2.2 }, { art: 'gesamt', aufgaben: 400, falsch: 120, stufe_mittel: 2.2 }];
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.arten = ROT; } });
+    const blk = page.locator('.kab.arten'); await blk.waitFor();
+    const z = await blk.locator('tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td')).map((r) => [r.querySelector('th').textContent.replace(/\s+/g, ' ').trim(), r.children[2].textContent.replace(/\u00A0/g, ' ').trim(), r.children[2].classList.contains('ka-rot')]));
+    assert.deepEqual(z, [['Etappenfragen', '24 %', false], ['Bonuskarten', '25 %', true], ['Wiederholung A', '29 %', true], ['Wiederholung B', '25 %', true], ['Wiederholung C', '24 %', false], ['Wiederholung D', '–', false],
+      ['Wiederholung E', '100 %', true], ['davon Mischfragen', '25 %', true], ['Tests', '–', false], ['Gesamt', '30 %', true]]);
+    const f = await blk.locator('td.ka-rot').first().evaluate((c) => { const k = getComputedStyle(c), n = getComputedStyle(c.parentElement.parentElement.querySelector('tr:not(.ka-gr) td:nth-child(3):not(.ka-rot)')); return { rot: k.color, wt: k.fontWeight, neutral: n.color }; });
+    assert.equal(f.rot, 'rgb(178, 58, 46)'); assert.notEqual(f.neutral, f.rot); assert.ok(Number(f.wt) >= 600);
+    assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`); await page.close();
+  }
+});
+
+// Antwort des Lesepakets UEB-S3 (Format wie vom Paket geliefert, Schlüsselfolge art/falsch/aufgaben/stufe_mittel[/seit]; Zahlen aus der echten Abfrage vom 6.12.2026, nur Zahlen)
+const UEBA_PAKET = JSON.parse('[{"art":"etappe","falsch":102,"aufgaben":758,"stufe_mittel":2.1397},{"art":"bonus","falsch":12,"aufgaben":41,"stufe_mittel":3},{"art":"wdh_a","seit":"2026-12-05","falsch":1,"aufgaben":4,"stufe_mittel":null},{"art":"wdh_b","seit":"2026-12-05","falsch":0,"aufgaben":1,"stufe_mittel":null},{"art":"wdh_c","seit":"2026-12-05","falsch":1,"aufgaben":3,"stufe_mittel":null},{"art":"wdh_d","seit":"2026-12-05","falsch":0,"aufgaben":0,"stufe_mittel":null},{"art":"wdh_e","seit":"2026-12-05","falsch":0,"aufgaben":0,"stufe_mittel":null},{"art":"misch","falsch":10,"aufgaben":67,"stufe_mittel":2.4179},{"art":"test","falsch":5,"aufgaben":62,"stufe_mittel":2.1452},{"art":"gesamt","falsch":121,"aufgaben":869,"stufe_mittel":2.1807}]');
+test('UEB-ARTEN mit echtem Paket-Format (UEB-S3): Zeilen, Reihenfolge, seit, Rot ab 25 %, Zahlen wie geliefert', async (t) => {
+  const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkTop: (d) => { d.arten = UEBA_PAKET; } });
+  const blk = page.locator('.kab.arten'); await blk.waitFor();
+  const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim()).join('|') + (r.querySelector('td.ka-rot') ? '|ROT' : '')));
+  assert.deepEqual(zeilen, ['Etappenfragen|758|13 %|2,1', 'Bonuskarten|41|29 %|3,0|ROT', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|4|25 %|–|ROT', 'Wiederholung B|1|0 %|–', 'Wiederholung C|3|33 %|–|ROT',
+    'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–', 'davon Mischfragen|67|15 %|2,4', 'Tests|62|8 %|2,1', 'Gesamt|869|14 %|2,2']);
+  assert.equal(await blk.locator('h3 .eb-zahl').innerText().catch(() => ''), '869 Aufgaben'); await page.close();
 });

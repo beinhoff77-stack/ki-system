@@ -7179,7 +7179,7 @@ button[aria-busy="true"]::before { content: ''; }
 .ka-t thead th:first-child { font-weight: 650; }
 .ka-t thead th:nth-child(1) { width: auto; } .ka-t thead th:nth-child(2) { width: 64px; } .ka-t thead th:nth-child(3) { width: 76px; } .ka-t thead th:nth-child(4) { width: 52px; }
 .ka-t tbody tr + tr > * { border-top: 1px solid #F0ECE0; }
-.ka-t td { color: #1F2A25; } .ka-t td.ka-st { color: #3A4A42; }
+.ka-t td { color: #1F2A25; } .ka-t td.ka-st { color: #3A4A42; } .ka-t tbody tr td.ka-rot { color: #B23A2E; font-weight: 700; } /* Fehlerquote ab LERN_AR_ROT (lernen.js): gleiches Rot wie .kwl-rot / .wm-z.rot */
 .ka-t .ka-gr th { text-align: left; font-size: 12.5px; font-weight: 650; color: #3A4A42; background: #F4F2EA; border-top: 1px solid #E4DED1; padding: 3px 6px 3px 2px; } .ka-t .ka-gr small { font-weight: 400; font-size: 11.5px; color: #5F6B66; }
 .ka-t .ka-w th { padding-left: 14px; } .ka-b { width: 20px; height: 20px; font-size: 11px; color: #3A4A42; border-color: #B7C0B9; }
 .ka-t .ka-davon th { padding-left: 14px; font-weight: 400; color: #3A4A42; font-size: 13px; } .ka-t .ka-davon td { color: #3A4A42; font-size: 13px; } .ka-dv { color: #7a847f; font-size: 12px; }

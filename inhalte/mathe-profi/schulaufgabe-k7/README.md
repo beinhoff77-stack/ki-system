@@ -27,8 +27,8 @@ Alle Lösungen sind mit sympy nachgerechnet: 182 · −4y + 4 · m¹² · 12u³v
 
 ## Abgleich mit unserem Stoff
 
-**Kein einziges fremdes Thema.** Jede der acht Aufgaben trifft eine Lernkarte, die es bei uns gibt
-und die vor dem Stoff der Jahrgangsstufe 8 liegt.
+**Kein einziges fremdes Thema.** Jede der acht Aufgaben trifft eine Lernkarte, die bei uns für
+Gymnasium Klasse 7 eingeplant ist – eine sogar schon für Klasse 5.
 
 Zahl der Aufgaben = freigegebene Aufgaben der Lernkarte in der Datenbank (Stand 7.12.2026).
 
@@ -46,11 +46,14 @@ Zahl der Aufgaben = freigegebene Aufgaben der Lernkarte in der Datenbank (Stand 
 | 8 | `terme.aufstellen / muster` + `sachsituation` | 40 + 44 |
 
 **Korrektur gegenüber der ersten Fassung:** Aufgabe 6 gehört zu `zahlen.rechengesetze / vorrang`;
-eine Lernkarte `klammern` gibt es in diesem Thema nicht. Die Spalte „Gym-Klasse bei uns" ist
-entfernt: `thema.klasse_fest` nennt für `terme.aufstellen`, `terme.umformen` und
-`zahlen.rechengesetze` nur `rs_by` (6, 7, 5) und keinen Gym-Wert. Die Themen liegen auf der Route
-eines Kindes der Jahrgangsstufe 8 vor dem aktuellen Stand, der Lehrplan-Beleg für „Gymnasium
-Klasse 7" fehlt aber – siehe „Nicht geprüft".
+eine Lernkarte `klammern` gibt es in diesem Thema nicht.
+
+**Gym-Klasse, zweite Korrektur:** Die Inhaltsdateien `inhalte/themen/*.json` führen im Feld `klasse`
+sehr wohl einen Gym-Wert – `terme.aufstellen` und `terme.umformen` je `gym_by: 7`,
+`zahlen.rechengesetze` `gym_by: 5`, `terme.potenzgesetze_natuerlich` `gym_by: 7`. Die Aussage
+„bei uns für Gymnasium Klasse 7 eingeplant" ist damit belegt; nur `thema.klasse_fest` in der
+Datenbank trägt den Wert nicht (dort stehen für diese drei Themen nur `rs_by` und `ib_myp`).
+Meine Zwischen-Korrektur, die Aussage sei unbelegt, war falsch.
 
 ## Zwei echte Lücken – nicht im Stoff, sondern in der Form
 
@@ -78,5 +81,5 @@ in einer Arbeit.
 - Keine Vorlage für die Arbeitszeit: auf dem Original steht keine. Ich habe 45 Minuten angenommen.
 - Der Notenschlüssel ist ein Richtwert, kein Wert aus der Vorlage.
 - Die beiden Skizzen zu Aufgabe 3 und 8 sind im HTML als SVG gezeichnet, nicht aus der Vorlage kopiert.
-- Lehrplan-Zuordnung „Gymnasium Klasse 7": nicht belegt. `thema.klasse_fest` führt für drei der vier
-  beteiligten Themen keinen `gym_by`-Wert; nur `terme.potenzgesetze_natuerlich` hat `gym_by: 7`.
+- Warum `thema.klasse_fest` in der Datenbank den `gym_by`-Wert der Inhaltsdateien nicht trägt
+  (Absicht oder Lücke beim Einspielen) – nicht nachgesehen.

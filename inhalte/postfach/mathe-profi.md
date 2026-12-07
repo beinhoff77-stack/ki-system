@@ -1,5 +1,22 @@
 # Postfach mathe-profi
 
+## 2026-12-07 – SECHS VORSCHLÄGE ZUR APP: `inhalte/plan/app-verbesserung-vorschlaege.md`
+
+**Geliefert.** Neue Datei im gemeinsamen Plan-Ordner. Grundlage: die nachgebaute Klasse-7-Arbeit wurde von einem Kind der Jahrgangsstufe 8 unter echten Bedingungen geschrieben (30 BE, 45 min) und danach ohne Zeitgrenze fertig gerechnet. Das trennt zum ersten Mal **Können, Zeit und Form** voneinander.
+
+**Kernbefund:** 14 von 30 BE in 45 Minuten, 21,5 ohne Zeitgrenze – aber **90 % richtig auf dem, was in der Zeit bearbeitet wurde**. Das Kind kann rechnen. Es scheitert an (a) Themen, die `kann_schon` nie geprüft hat, (b) Antwortformen, die der Bestand nicht übt, (c) Zeiteinteilung, die die App nicht kennt.
+
+**V1** `kann_schon` als Nachweis statt Überspringen – bei einer Jgst.-8-Route betrifft das 13 Blöcke, 17 Themen, **144 Lernkarten, 6 256 Aufgaben**, nie ausgegeben.
+**V2** Antwortform-Quote je Lernkarte als Regel R4 – im Bestand 20 `text` und 81 `markierung` gegen 27 289 freigegebene Aufgaben; eine echte Arbeit verlangt 27 % der BE in diesen Formen.
+**V3** Prüfungsmodus mit Gesamtzeit und Überblick – in der Probearbeit gingen allein dadurch 7,5 BE verloren.
+**V4** Fachwörter vor dem ersten Gebrauch (R3 + die 20 Wörter aus `fachbegriffe-rollen.md`).
+**V5** „Vom Beispiel zum Allgemeinen" als Aufgabenform, Figuren immer mit zwei Beispielgrößen – zwei verschiedene Kinder haben an derselben Aufgabe denselben Fehler gemacht.
+**V6** Keine neue Aufgabenform ohne Abgleich gegen eine echte Arbeit.
+
+**Für dieses Schuljahr gemessen** (nächste acht offene Blöcke beider Routen, Jgst. 5 und 8): 21 Themen, **132 Lernkarten, 6 537 freigegebene Aufgaben – davon 0 mit `text` und 1 mit `markierung`**. Arbeitspaket: 264 neue Aufgaben (V2), 144 Nachweis-Aufgaben (V1), 20 Worterklärungen (V4), Probearbeits-Modus (V3), zwei Beispielgrößen (V5).
+
+**Nicht geprüft:** ob `kann_schon` absichtlich so gesetzt ist; ob serverseitige Bewertung freier Texte machbar ist; Lehrplanbelege. **Nichts eingespielt, keine fremde Datei geändert.**
+
 ## 2026-12-07 – ERKENNTNISSE FÜR DEN PROJEKTLEITER: `inhalte/plan/fachbegriffe-rollen.md`
 
 **Geliefert.** Neue Datei im gemeinsamen Plan-Ordner (keine fremde Datei angefasst), dazu in meinem Ordner `inhalte/mathe-profi/fachbegriffe-rollen/`: `ergaenzungen.json` (Format von EE1, also über `tools/erklaerung_sql.py` einspielbar) und `pruefen.py` (läuft ohne Netz und ohne Datenbank).

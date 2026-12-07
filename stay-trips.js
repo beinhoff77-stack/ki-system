@@ -240,16 +240,19 @@ async function viewReisen(arg){
     const erlebNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='erleben').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,
      // W188: Essen hat eine eigene Kachel – in „Nebenkosten“ nur noch Unterwegs + Sonstiges (inkl. Auslandsgebühr)
      essenNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='essen').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,
-     restNeben=Math.round((nebenTotal-erlebNeben-essenNeben)*100)/100,erlebAll=Math.round((otherTotal+erlebNeben)*100)/100;
+     // W190: „Unterwegs“ (Uber, Taxi, Sprit, Fähre …) gehört zur Kachel Transport
+     unterwegsNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='unterwegs').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,
+     transportAll=Math.round((carTotal+unterwegsNeben)*100)/100,
+     restNeben=Math.round((nebenTotal-erlebNeben-essenNeben-unterwegsNeben)*100)/100,erlebAll=Math.round((otherTotal+erlebNeben)*100)/100;
     const det=el('details',{class:'rp-total-money rp-total-fold',open:!!stayRead('ks_rp_kosten_offen',false)||null},
      el('summary',{class:'rp-fold-sum'},el('span',{},'Kosten'),el('i',{'aria-hidden':'true'})),
      el('div',{class:'rp-total-big'},el('span',{},'Ausgegeben'),el('b',{},(approx?'ca. ':'')+tripEuro(total,0))),
      el('div',{class:'rp-tiles'},
       tile('Unterkünfte',tripEuro(stayTotal,0),pricedNights?'Ø '+tripEuro(stayTotal/pricedNights,0)+' / Nacht':null),
       flightTotal?tile('Flüge',tripEuro(flightTotal,0),flightCount+(flightCount===1?' Flug':' Flüge')):null,
-      carTotal?tile('Transport',tripEuro(carTotal,0),'Mietwagen & Co.'):null,
+      transportAll?tile('Transport',tripEuro(transportAll,0),[carTotal?'Mietwagen '+tripEuro(carTotal,0):null,unterwegsNeben?'Unterwegs '+tripEuro(unterwegsNeben,0):null].filter(Boolean).join(' · ')):null,
       (diveTotal+erlebAll)?tile('Tauchen & Erlebnisse',tripEuro(diveTotal+erlebAll,0),[diveDays?diveDays+(diveDays===1?' Tauchtag':' Tauchtage'):null,erlebAll?'Erlebnisse '+tripEuro(erlebAll,0):null].filter(Boolean).join(' · ')):null,
-      restNeben?tile('Nebenkosten',tripEuro(restNeben,0),['Unterwegs & Sonstiges',nebenStand?'bis '+tripDM(nebenStand):null].filter(Boolean).join(' · ')):null,
+      restNeben?tile('Nebenkosten',tripEuro(restNeben,0),['Sonstiges',nebenStand?'bis '+tripDM(nebenStand):null].filter(Boolean).join(' · ')):null,
       all.days?tile('Essen','Ø '+tripEuro(all.essen/all.days,0)+'/Tag',tripEuro(all.essen,0)+' gesamt','is-food'):null));
     det.addEventListener('toggle',()=>stayWrite('ks_rp_kosten_offen',det.open));return det;})(),
    missing?el('p',{class:'rp-total-hint'},missing+' Buchung(en) ohne Euro-Preis – nicht eingerechnet'+(postenBooked.some(p=>p.kurs?.offen)?' (Wechselkurs wird abgerufen).':'.')):null));

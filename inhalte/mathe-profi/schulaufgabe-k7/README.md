@@ -27,21 +27,30 @@ Alle Lösungen sind mit sympy nachgerechnet: 182 · −4y + 4 · m¹² · 12u³v
 
 ## Abgleich mit unserem Stoff
 
-**Kein einziges fremdes Thema.** Jede der acht Aufgaben trifft eine Lernkarte, die bei uns für
-Gymnasium Klasse 7 eingeplant ist – eine sogar schon für Klasse 5.
+**Kein einziges fremdes Thema.** Jede der acht Aufgaben trifft eine Lernkarte, die es bei uns gibt
+und die vor dem Stoff der Jahrgangsstufe 8 liegt.
 
-| Nr. | unsere Lernkarte | Gym-Klasse bei uns | Aufgaben im Bestand |
-|---|---|---|---|
-| 1 | `terme.aufstellen / struktur` | 7 | 34 |
-| 2 | `terme.aufstellen / termwert` | 7 | 37 |
-| 3 | `terme.aufstellen / deuten` + `sachsituation` | 7 | 34 + 39 |
-| 4a | `terme.umformen / zusammenfassen` | 7 | 32 |
-| 4b | `terme.potenzgesetze_natuerlich / potenz_von_potenz` | 7 | 35 |
-| 4c, d | `terme.umformen / produkte` + `… / mal_gleiche_basis` | 7 | 32 + 56 |
-| 5 | `terme.umformen / minusklammer` | 7 | 35 |
-| 6 | `zahlen.rechengesetze / klammern` | **5** | 39 |
-| 7 | `terme.potenzgesetze_natuerlich / anwenden` | 7 | 42 |
-| 8 | `terme.aufstellen / muster` + `sachsituation` | 7 | 36 + 39 |
+Zahl der Aufgaben = freigegebene Aufgaben der Lernkarte in der Datenbank (Stand 7.12.2026).
+
+| Nr. | unsere Lernkarte | Aufgaben im Bestand |
+|---|---|---|
+| 1 | `terme.aufstellen / struktur` | 40 |
+| 2 | `terme.aufstellen / termwert` | 43 |
+| 3 | `terme.aufstellen / deuten` + `sachsituation` | 39 + 44 |
+| 4a | `terme.umformen / zusammenfassen` | 45 |
+| 4b | `terme.potenzgesetze_natuerlich / potenz_von_potenz` | 42 |
+| 4c, d | `terme.umformen / produkte` + `terme.potenzgesetze_natuerlich / mal_gleiche_basis` | 40 + 56 |
+| 5 | `terme.umformen / minusklammer` | 48 |
+| 6 | `zahlen.rechengesetze / vorrang` | 87 |
+| 7 | `terme.potenzgesetze_natuerlich / anwenden` | 48 |
+| 8 | `terme.aufstellen / muster` + `sachsituation` | 40 + 44 |
+
+**Korrektur gegenüber der ersten Fassung:** Aufgabe 6 gehört zu `zahlen.rechengesetze / vorrang`;
+eine Lernkarte `klammern` gibt es in diesem Thema nicht. Die Spalte „Gym-Klasse bei uns" ist
+entfernt: `thema.klasse_fest` nennt für `terme.aufstellen`, `terme.umformen` und
+`zahlen.rechengesetze` nur `rs_by` (6, 7, 5) und keinen Gym-Wert. Die Themen liegen auf der Route
+eines Kindes der Jahrgangsstufe 8 vor dem aktuellen Stand, der Lehrplan-Beleg für „Gymnasium
+Klasse 7" fehlt aber – siehe „Nicht geprüft".
 
 ## Zwei echte Lücken – nicht im Stoff, sondern in der Form
 
@@ -69,3 +78,5 @@ in einer Arbeit.
 - Keine Vorlage für die Arbeitszeit: auf dem Original steht keine. Ich habe 45 Minuten angenommen.
 - Der Notenschlüssel ist ein Richtwert, kein Wert aus der Vorlage.
 - Die beiden Skizzen zu Aufgabe 3 und 8 sind im HTML als SVG gezeichnet, nicht aus der Vorlage kopiert.
+- Lehrplan-Zuordnung „Gymnasium Klasse 7": nicht belegt. `thema.klasse_fest` führt für drei der vier
+  beteiligten Themen keinen `gym_by`-Wert; nur `terme.potenzgesetze_natuerlich` hat `gym_by: 7`.

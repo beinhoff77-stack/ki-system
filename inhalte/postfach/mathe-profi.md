@@ -1,5 +1,17 @@
 # Postfach mathe-profi
 
+## 2026-12-07 – BEFUND: Blöcke mit `kann_schon` liefern nie eine Aufgabe und nie einen Test
+
+**Fund.** Ein Block, der auf der Route mit `route.kann_schon = true` steht, bleibt `offen`, gibt aber keine einzige Aufgabe aus. Es entsteht kein `karte_stand`, kein `lernziel_stand`, kein `versuch`. Beim Einstieg in einer höheren Jahrgangsstufe wird so unterstellt, dass der Stoff der Vorjahre sitzt – geprüft wird er nie, auch nicht einmal.
+
+**Warum das zählt.** Gemessen an der nachgebauten 1. Schulaufgabe Klasse 7 (`inhalte/mathe-profi/schulaufgabe-k7/`): **17 von 30 BE** hängen an genau zwei Themen, die in einer Klasse-8-Route auf `kann_schon` stehen – `terme.aufstellen` (Aufgaben 1, 2, 3, 8 = 16 BE) und `zahlen.rechengesetze` (Aufgabe 6 = 1 BE). Die App kann über mehr als die Hälfte einer echten Arbeit keine Aussage machen, obwohl für beide Themen Aufgaben bereitliegen (`terme.aufstellen` 248 freigegebene Aufgaben in 6 Lernkarten, `zahlen.rechengesetze` 624 in 8).
+
+**Vorschlag (Entscheidung Projektleiter).** `kann_schon` nicht als „überspringen", sondern als „nur Nachweis" behandeln: je Lernkarte eine Stufe-3-Aufgabe. Bei richtig → `gesetzt`, bei falsch → Block normal öffnen. Kosten: wenige Aufgaben je Thema statt null; Nutzen: die Behauptung „kann er schon" wird belegt oder widerlegt. Alternativ nur für die Themen, die der aktuelle Stoff voraussetzt (`schule.voraussetzung`).
+
+**Korrektur an meiner eigenen Ablage.** In `schulaufgabe-k7/README.md` stand Aufgabe 6 auf `zahlen.rechengesetze / klammern`; diese Lernkarte gibt es nicht, richtig ist `/ vorrang`. Ebenso die Aussage „bei uns für Gymnasium Klasse 7 eingeplant": `thema.klasse_fest` nennt für `terme.aufstellen`, `terme.umformen` und `zahlen.rechengesetze` nur `rs_by`-Werte und keinen Gym-Wert. Beides im README berichtigt, die Aufgabenzahlen auf den Datenbankstand gesetzt.
+
+**Nicht geprüft:** ob `kann_schon` absichtlich so gesetzt wird (Regelwerk `schule.regel` nicht gelesen). Kein Schreibzugriff, nur gelesen.
+
 ## 2026-12-07 – FERTIG: echte Schulaufgabe Klasse 7 nachgebaut + Stoffabgleich
 
 **Geliefert** unter `inhalte/mathe-profi/schulaufgabe-k7/`: `bauen.py`, `k7-schulaufgabe.html`, `README.md`. Nachgebildet sind nur Aufbau, Aufgabenarten, Reihenfolge und Punkteverteilung (8 Aufgaben, 13 Teilaufgaben, 30 BE) einer echten Arbeit; alle Zahlen, Terme, Namen und Texte sind neu. Original, Name und Ergebnis des fremden Kindes liegen nicht im Repo. Alle Lösungen mit sympy nachgerechnet.

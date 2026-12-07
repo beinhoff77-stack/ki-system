@@ -1,5 +1,25 @@
 # Postfach mathe-profi
 
+## 2026-12-07 – ERKENNTNISSE FÜR DEN PROJEKTLEITER: `inhalte/plan/fachbegriffe-rollen.md`
+
+**Geliefert.** Neue Datei im gemeinsamen Plan-Ordner (keine fremde Datei angefasst), dazu in meinem Ordner `inhalte/mathe-profi/fachbegriffe-rollen/`: `ergaenzungen.json` (Format von EE1, also über `tools/erklaerung_sql.py` einspielbar) und `pruefen.py` (läuft ohne Netz und ohne Datenbank).
+
+**Anlass:** Der Nutzer fragte, wo sein Sohn „Faktor · Faktor = Produkt" in unseren Unterlagen findet. Nirgends.
+
+**Messung** über 97 Themen, 683 Etappen, 26 698 Aufgaben, Wortliste mit 24 Fachbegriffen:
+- **47 A-Stellen in 88 Aufgaben**: das Wort ist nirgends erklärt oder nur in einem Thema, das später oder gar nicht einsortiert ist. Davon **36 allein für „Summand"** – erklärt nur in `funktionen.reihen/verstehen`, einem Thema ohne Gym- und ohne RS-Klasse auf Route-Platz 409.
+- **531 B-Hinweise in 1 526 Aufgaben**: anderswo erklärt, in der eigenen Lernkarte nicht wiederholt.
+- **Minuend, Divisor, Potenzwert, Wurzelwert: 0 Erklärungen im ganzen Bestand.** Subtrahend und Dividend je 0, kommen aber in `terme.aufstellen/struktur` in Frage bzw. Antwort vor.
+- **Reihenfolge-Fehler in der ersten Lernkarte der Klasse 5:** `zahlen.rechengesetze` Etappe 1 und 2 benutzen Term, Produkt, Differenz; erklärt werden sie in Etappe 3 (`termaufbau`).
+
+**Vorschläge** (Entscheidung Projektleiter): V1 sieben Etappen um 20 Wörter ergänzen plus `termaufbau` nach vorn ziehen – das räumt 37 der 47 A-Stellen ab. V2 24 neue Aufgaben in vier Lernkarten, davon 12 in der Antwortform `markierung` (von 27 289 freigegebenen Aufgaben haben nur 81 diese Form). V3 Abschnitt „Wie die Teile heißen" in der Tafel „Zeichen und Wörter". R3 als dritte maschinelle Regel neben R1/R2 in `aufgabentexte-regeln.md`.
+
+**Vorbild Potenz:** Dort stimmt es schon – zwei Etappen erklären Potenz, Basis und Exponent gemeinsam, und die Regel nennt das Schema. Genau das fehlt bei Summe, Differenz, Quotient und Wurzel.
+
+**Nicht geprüft:** ob die fünf Rollennamen im LehrplanPLUS für Gymnasium Klasse 5 verbindlich sind (Lehrplan nicht gelesen); ob EE1 schon eingespielt ist. **Annahme:** „erklärt" = Wort steht in `woerter`, `regel`, `einstieg`, `schritte` oder `fehler` derselben Etappe.
+
+**Nichts eingespielt, nichts an fremden Dateien geändert.** Die Aufgaben aus V2 baue ich erst auf Ansage.
+
 ## 2026-12-07 – BEFUND: Blöcke mit `kann_schon` liefern nie eine Aufgabe und nie einen Test
 
 **Fund.** Ein Block, der auf der Route mit `route.kann_schon = true` steht, bleibt `offen`, gibt aber keine einzige Aufgabe aus. Es entsteht kein `karte_stand`, kein `lernziel_stand`, kein `versuch`. Beim Einstieg in einer höheren Jahrgangsstufe wird so unterstellt, dass der Stoff der Vorjahre sitzt – geprüft wird er nie, auch nicht einmal.

@@ -2799,7 +2799,7 @@ test('W142: Nebenkosten am Monatsende mit Kategorien, in der Gesamtsumme und eig
  const {page}=await setup(t,p=>p.aktion==='unterkunft_etappen_lesen'?data:{fotos:[]},{width:390,height:844});
  await page.goto(origin+'/#/reisen/1');await page.locator('.rp-sec').first().waitFor();
  await rpOpenAll(page);
- assert.match(await page.locator('.rp-tiles').textContent(),/Nebenkosten\s*350\s€\s*bis 03\.10\./);
+ assert.match(await page.locator('.rp-tiles').textContent(),/Nebenkosten\s*150\s€\s*Unterwegs & Sonstiges · bis 03\.10\./);
  assert.match(await page.locator('.rp-total-big b').textContent(),/1\.350/);
  assert.equal(await page.locator('.rp-total-fold').evaluate(d=>d.open),false);assert.equal(await page.locator('.rp-total-big').isVisible(),false);
  await page.locator('.rp-total-fold>summary').click();assert.equal(await page.locator('.rp-tiles').isVisible(),true);

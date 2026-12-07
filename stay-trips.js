@@ -237,7 +237,10 @@ async function viewReisen(arg){
    (()=>{const all=essenIn(tageVon||'0000',tripDayAdd(tageBis||'0000-01-01',1)),tile=(lab,val,sub,cls)=>el('div',{class:'rp-tile'+(cls?' '+cls:'')},el('span',{class:'rp-tile-lab'},lab),el('b',{},val),sub?el('span',{class:'rp-tile-sub'},sub):null);
     const diveDays=postenBooked.filter(p=>p.art==='tauchen').length;
     // W175c: Erlebnisse = gebuchte Tickets/Events + Kategorie „erleben“ aus den Nebenkosten (dort abgezogen, Summe bleibt gleich)
-    const erlebNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='erleben').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,erlebAll=Math.round((otherTotal+erlebNeben)*100)/100;
+    const erlebNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='erleben').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,
+     // W188: Essen hat eine eigene Kachel – in „Nebenkosten“ nur noch Unterwegs + Sonstiges (inkl. Auslandsgebühr)
+     essenNeben=neben.reduce((c,n)=>c+(Array.isArray(n.kategorien)?n.kategorien:[]).filter(k=>k.key==='essen').reduce((x,k)=>x+cents(Number(k.eur)||0),0),0)/100,
+     restNeben=Math.round((nebenTotal-erlebNeben-essenNeben)*100)/100,erlebAll=Math.round((otherTotal+erlebNeben)*100)/100;
     const det=el('details',{class:'rp-total-money rp-total-fold',open:!!stayRead('ks_rp_kosten_offen',false)||null},
      el('summary',{class:'rp-fold-sum'},el('span',{},'Kosten'),el('i',{'aria-hidden':'true'})),
      el('div',{class:'rp-total-big'},el('span',{},'Ausgegeben'),el('b',{},(approx?'ca. ':'')+tripEuro(total,0))),
@@ -246,7 +249,7 @@ async function viewReisen(arg){
       flightTotal?tile('Flüge',tripEuro(flightTotal,0),flightCount+(flightCount===1?' Flug':' Flüge')):null,
       carTotal?tile('Transport',tripEuro(carTotal,0),'Mietwagen & Co.'):null,
       (diveTotal+erlebAll)?tile('Tauchen & Erlebnisse',tripEuro(diveTotal+erlebAll,0),[diveDays?diveDays+(diveDays===1?' Tauchtag':' Tauchtage'):null,erlebAll?'Erlebnisse '+tripEuro(erlebAll,0):null].filter(Boolean).join(' · ')):null,
-      (nebenTotal-erlebNeben)?tile('Nebenkosten',tripEuro(nebenTotal-erlebNeben,0),nebenStand?'bis '+tripDM(nebenStand):null):null,
+      restNeben?tile('Nebenkosten',tripEuro(restNeben,0),['Unterwegs & Sonstiges',nebenStand?'bis '+tripDM(nebenStand):null].filter(Boolean).join(' · ')):null,
       all.days?tile('Essen','Ø '+tripEuro(all.essen/all.days,0)+'/Tag',tripEuro(all.essen,0)+' gesamt','is-food'):null));
     det.addEventListener('toggle',()=>stayWrite('ks_rp_kosten_offen',det.open));return det;})(),
    missing?el('p',{class:'rp-total-hint'},missing+' Buchung(en) ohne Euro-Preis – nicht eingerechnet'+(postenBooked.some(p=>p.kurs?.offen)?' (Wechselkurs wird abgerufen).':'.')):null));
@@ -281,7 +284,7 @@ async function viewReisen(arg){
    const sumPlan=sec.items.reduce((c,it)=>it.typ==='stay'?c+cents(tripPrice(it.e)||0):(it.typ==='seg'&&it.i===0&&it.p.segmente.length<=3?c+cents(pPrice(it.p)||0):c),0)/100;
    const secAus=essenIn(sec.von,sec.bis),sum=Math.round((sumPlan+secAus.neben)*100)/100;
    const secStays=sec.items.filter(it=>it.typ==='stay'&&tripPrice(it.e)!==null),secStayEur=secStays.reduce((c,it)=>c+(tripPrice(it.e)||0),0),secNights=secStays.reduce((c,it)=>c+tripNights(it.e),0);
-   const avg=[secNights?'Hotel Ø '+tripEuro(secStayEur/secNights,0)+'/Nacht':null,secAus.days?'Essen Ø '+tripEuro(secAus.essen/secAus.days,0)+'/Tag':null,secAus.neben?'Nebenkosten '+tripEuro(secAus.neben,0):null].filter(Boolean).join(' · ');
+   const avg=[secNights?'Hotel Ø '+tripEuro(secStayEur/secNights,0)+'/Nacht':null,secAus.days?'Essen Ø '+tripEuro(secAus.essen/secAus.days,0)+'/Tag':null,(secAus.neben-secAus.essen)>0.5?'Nebenkosten '+tripEuro(secAus.neben-secAus.essen,0):null].filter(Boolean).join(' · ');
    const offen=sec.items.filter(it=>it.typ==='gap'&&it.bis>today).reduce((c,it)=>c+tripDayDiff(it.von>today?it.von:today,it.bis),0);
    const nFl=sec.items.filter(it=>it.typ==='seg'&&it.p.art==='flug').length,nSt=sec.items.filter(it=>it.typ==='stay').length,nTg=sec.items.filter(it=>it.typ==='seg'&&it.p.art==='tauchen').length;
    const when=isNow?'jetzt':isPast?'abgeschlossen':(()=>{const d=tripDayDiff(today,sec.von);return d<=1?'morgen':d<=31?'in '+d+' Tagen':'ab '+tripMonthYear(sec.von);})();

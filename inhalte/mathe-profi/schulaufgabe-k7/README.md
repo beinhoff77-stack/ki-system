@@ -3,7 +3,14 @@
 Vorlage: eine echte Schulaufgabe von November 2026, die der Nutzer fotografiert hat (bayerisches
 Gymnasium, 7. Jahrgangsstufe, 30 BE, Hilfsmittel nicht zugelassen). **Nichts daraus ist wörtlich
 übernommen** – nachgebildet sind nur Aufbau, Aufgabenarten, Reihenfolge und Punkteverteilung. Alle
-Zahlen, Terme, Namen und Texte sind neu geschrieben. Original und Name des Kindes liegen nicht im Repo.
+Zahlen, Terme, Namen und Texte sind neu geschrieben.
+
+**Ausnahme, am 7.12. selbst gefunden und hier richtiggestellt: Aufgabe 8 ist kein Nachbau,
+sondern dieselbe Aufgabe in anderer Kleidung.** Die Vorlage klebt Holzwürfel mit doppelseitigem
+Klebeband zu einer Platte, meine Fassung legt Fliesen mit Fugenband; Fragestellung, Variablen
+(m, n), Teilaufgaben und beide Lösungsterme sind identisch (m·n und 2mn − m − n). Der Satzbau der
+Angabe folgt der Vorlage Satz für Satz. Das verstößt gegen die eigene Vorgabe. Aufgabe 8 ist
+auszutauschen, bevor diese Arbeit über den eigenen Haushalt hinaus benutzt wird. Original und Name des Kindes liegen nicht im Repo.
 
 Bauen: `python3 -I inhalte/mathe-profi/schulaufgabe-k7/bauen.py` → `k7-schulaufgabe.html`, daraus das
 PDF. Seiten 1–4 sind die Arbeit, Seiten 5–6 Lösungen und Bewertungsvorschlag – getrennt ausdruckbar.

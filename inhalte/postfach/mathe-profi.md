@@ -1,5 +1,19 @@
 # Postfach mathe-profi
 
+## 2026-12-07 – FERTIG: echte Schulaufgabe Klasse 7 nachgebaut + Stoffabgleich
+
+**Geliefert** unter `inhalte/mathe-profi/schulaufgabe-k7/`: `bauen.py`, `k7-schulaufgabe.html`, `README.md`. Nachgebildet sind nur Aufbau, Aufgabenarten, Reihenfolge und Punkteverteilung (8 Aufgaben, 13 Teilaufgaben, 30 BE) einer echten Arbeit; alle Zahlen, Terme, Namen und Texte sind neu. Original, Name und Ergebnis des fremden Kindes liegen nicht im Repo. Alle Lösungen mit sympy nachgerechnet.
+
+**Befund für den Projektleiter – kein fremdes Thema, aber zwei Lücken in der Form:**
+1. **Begründen und Markieren fehlt im Bestand.** 8 von 30 BE (27 %) verlangen „erkläre in Worten" und farbiges Markieren. Dafür haben wir im ganzen Bestand **19 Aufgaben mit `text`** und **116 mit `markierung`** – gegen 14 407 `zahl`, 8 217 `auswahl`, 3 939 `luecken`. Inhaltlich sitzt der Stoff, das Formulieren wird nie geübt. Ein Kind, das nur unsere App übt, kann in einer echten Arbeit gut ein Viertel der Punkte nicht erreichen.
+2. **Dünne Stelle bei `terme.aufstellen / termwert`:** 37 Aufgaben, aber nur **4** mit Klammer *und* negativer Zahl gleichzeitig – genau die Kombination, die in Arbeiten als schwerste Einzelstelle vorkommt.
+
+**Offen:** Entscheidung des Projektleiters, ob (a) eine Antwortform fürs freie Begründen gebaut wird (Server-Bewertung nötig, siehe D-Vorschläge aus Auftrag 1) oder ersatzweise Auswahl-Aufgaben „welche Begründung ist richtig?", und (b) ob `termwert` um Aufgaben mit Klammer + negativer Einsetzung aufgefüllt wird.
+
+**Nicht geprüft:** Arbeitszeit (auf der Vorlage steht keine, 45 min angenommen), Notenschlüssel (Richtwert), Lehrplan-Passung der Reihenfolge.
+
+**Annahmen:** Die Punkteverteilung innerhalb der Teilaufgaben ist meine Aufteilung, die Blockpunkte stammen aus der Vorlage.
+
 ## 2026-11-29 – ERKENNTNISSE ABGELEGT, WO ALLE CHATS SIE LESEN: `inhalte/plan/aufgabentexte-regeln.md`
 
 Die beiden Regeln aus den heutigen Funden stehen jetzt nicht mehr nur in meinem Postfach, sondern als eigene Datei im gemeinsamen Plan-Ordner: **`inhalte/plan/aufgabentexte-regeln.md`**. Keine fremde Datei angefasst, nur eine neue angelegt. Sie ist als Vorschlag gekennzeichnet – die Entscheidung liegt beim Projektleiter.

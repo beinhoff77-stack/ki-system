@@ -56,8 +56,7 @@ Das **Formulieren einer Begründung** üben sie bei uns praktisch nie.
 **2. Die schwerste Einzelstelle ist bei uns dünn besetzt.**
 Aufgabe 2 kombiniert vier Stolperstellen in einer Zeile: Potenz vor Punkt vor Strich, Minusklammer,
 negative Zahl einsetzen, Division mit Bruch. Unsere Lernkarte `termwert` hat 37 Aufgaben, aber nur
-**4 davon** enthalten gleichzeitig eine Klammer und eine negative Zahl. Genau an dieser Aufgabe hat
-das Kind der Vorlage 1 von 4 BE geholt.
+**4 davon** enthalten gleichzeitig eine Klammer und eine negative Zahl.
 
 ## Dichte
 

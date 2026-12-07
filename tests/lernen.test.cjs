@@ -12915,7 +12915,7 @@ test('UEB1 Info-Seite: Absatz „Wiederholungen A–E im Überblick“ steht im 
 });
 test('UEB-ARTEN Info-Seite: Absatz „Aufgaben nach Art“ steht in Quelle (info-seite.md) und Seite gleich und nennt Zeilen, Fehler, Rot-Schwelle und Etappenfragen', async (t) => {
   const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-  const teile = ['**Aufgaben nach Art.**', 'Etappenfragen, Bonuskarten, die Wiederholungen A bis E („gezählt seit 5.12.“), Tests und Gesamt', '„darin Mischfragen“', 'enthält auch ältere Wiederholungen und Antworten auf Etappen, die noch nicht fällig sind', '„Fehler“ heißt falsch beantwortet: richtig mit Tipp zählt nicht als Fehler', 'rot ab 25 %, aber erst bei mindestens 10 Aufgaben'];
+  const teile = ['**Aufgaben nach Art.**', 'Etappenfragen, Bonuskarten, die Wiederholungen A bis E (gezählt wird seit dem Zählbeginn, den die Tabelle nennt; Zählpausen sind möglich), Tests und Gesamt', 'Steht hinter der mittleren Stufe der Etappenfragen ein Sternchen, gilt dieser Wert für Etappenfragen und Wiederholungen zusammen; ohne Sternchen ist er genau', '„darin Mischfragen“', 'enthält auch ältere Wiederholungen und Antworten auf Etappen, die noch nicht fällig sind', '„Fehler“ heißt falsch beantwortet: richtig mit Tipp zählt nicht als Fehler', 'rot ab 25 %, aber erst bei mindestens 10 Aufgaben'];
   for (const q of [md, js]) for (const x of teile) assert.ok(q.includes(x), x);
   const { page } = await setup(t); await page.setViewportSize({ width: 390, height: 844 }); await page.goto(origin + '/#/info/kindseite'); await page.locator('#info-kindseite[open]').waitFor();
   const x = (await page.locator('#info-kindseite').innerText()).replace(/\s+/g, ' '); for (const q of ['Aufgaben nach Art.', 'darin Mischfragen', 'richtig mit Tipp zählt nicht als Fehler', 'rot ab 25 %']) assert.ok(x.includes(q), q);
@@ -13725,7 +13725,7 @@ test('UEB-ARTEN ohne Feld fehlt der Block, mit Feld zeigt er die Tabelle (1280 u
     assert.equal(await blk.locator('h3 .eb-titel').innerText(), 'Aufgaben nach Art');
     assert.deepEqual(await blk.locator('thead th').allInnerTexts(), ['Art', 'Aufgaben', 'Fehlerquote', 'Ø Stufe']);
     const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim()).join('|')));
-    assert.deepEqual(zeilen, ['Etappenfragen|463|13 %|2,0', 'Bonuskarten|41|29 %|3,0', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|105|13 %|–', 'Wiederholung B|57|19 %|–', 'Wiederholung C|18|17 %|–', 'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–',
+    assert.deepEqual(zeilen, ['Etappenfragen|463|13 %|2,0*', 'Bonuskarten|41|29 %|3,0', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|105|13 %|–', 'Wiederholung B|57|19 %|–', 'Wiederholung C|18|17 %|–', 'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–',
       'Tests|62|8 %|2,2', 'darin Mischfragen|37|11 %|–', 'Gesamt|746|14 %|2,2']);
     // Fehlerquote ab 25 % (gerundet wie angezeigt) rot: hier nur Bonuskarten (29 %); alle anderen neutral, „–“ ebenfalls
     assert.deepEqual(await blk.locator('tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td.ka-rot')).map((r) => r.querySelector('th').textContent.trim())), ['Bonuskarten']);
@@ -13758,9 +13758,48 @@ test('UEB-ARTEN mit echtem Paket-Format (UEB-S3): Zeilen, Reihenfolge, seit, Rot
   const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkTop: (d) => { d.arten = UEBA_PAKET; } });
   const blk = page.locator('.kab.arten'); await blk.waitFor();
   const zeilen = await blk.locator('tbody tr').evaluateAll((trs) => trs.map((r) => [...r.children].map((c) => c.textContent.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim()).join('|') + (r.querySelector('td.ka-rot') ? '|ROT' : '')));
-  assert.deepEqual(zeilen, ['Etappenfragen|758|13 %|2,1', 'Bonuskarten|41|29 %|3,0|ROT', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|4|25 %|–', 'Wiederholung B|1|0 %|–', 'Wiederholung C|3|33 %|–',
+  assert.deepEqual(zeilen, ['Etappenfragen|758|13 %|2,1*', 'Bonuskarten|41|29 %|3,0|ROT', 'Wiederholung · gezählt seit 5.12.', 'Wiederholung A|4|25 %|–', 'Wiederholung B|1|0 %|–', 'Wiederholung C|3|33 %|–',
     'Wiederholung D|–|–|–', 'Wiederholung E|–|–|–', 'Tests|62|8 %|2,1', 'darin Mischfragen|67|15 %|2,4', 'Gesamt|869|14 %|2,2']);
   assert.equal(await blk.locator('h3 .eb-zahl').innerText().catch(() => ''), '869 Aufgaben'); await page.close();
+});
+
+// ---- UEB-ARTEN Nacharbeit: Bezugsmenge der Etappen-Ø (Sternchen) und Fehlertoleranz für unbrauchbare Serverwerte ----
+const UEBA_BASIS = () => [{ art: 'etappe', aufgaben: 40, falsch: 4, stufe_mittel: 2.0 }, { art: 'bonus', aufgaben: 12, falsch: 1, stufe_mittel: 3 }, { art: 'wdh_a', aufgaben: 5, falsch: 1, stufe_mittel: null, seit: '2026-12-05' },
+  { art: 'wdh_b', aufgaben: 0, falsch: 0, stufe_mittel: null, seit: '2026-12-05' }, { art: 'test', aufgaben: 20, falsch: 2, stufe_mittel: 2.1 }, { art: 'misch', aufgaben: 10, falsch: 1, stufe_mittel: 2.2 }, { art: 'gesamt', aufgaben: 77, falsch: 8, stufe_mittel: 2.2 }];
+const uebaZeilen = (page) => page.locator('.kab.arten tbody tr').evaluateAll((trs) => trs.filter((r) => r.querySelector('td')).map((r) => [r.querySelector('th').textContent.replace(/\s+/g, ' ').trim(), ...[...r.querySelectorAll('td')].map((c) => c.textContent.replace(/ /g, ' ').trim()), r.children[2].classList.contains('ka-rot') ? 'ROT' : '']));
+test('UEB-ARTEN Sternchen: mit gezählter Wiederholung (Summe A–E > 0) steht es an der Etappen-Ø samt Zusatz in der Fußzeile und Beschriftung der Zelle; Summe 0 → weder Sternchen noch Zusatz; nichts bricht um (1280 und 390)', async (t) => {
+  for (const [b, h] of [[1280, 900], [390, 844]]) {
+    { const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.arten = UEBA_BASIS(); } }); const blk = page.locator('.kab.arten'); await blk.waitFor();
+      const zelle = blk.locator('tbody tr').first().locator('td').nth(2); assert.equal((await zelle.textContent()).trim(), '2,0*'); assert.match(await zelle.getAttribute('aria-label'), /Durchschnitt über Etappenfragen und Wiederholungen/); assert.match(await zelle.getAttribute('title'), /Durchschnitt über Etappenfragen und Wiederholungen/);
+      assert.equal(await blk.locator('.ka-stern').count(), 1, 'nur ein Sternchen'); assert.equal(await blk.locator('.ka-stern').getAttribute('aria-hidden'), 'true');
+      const fuss = (await blk.locator('.kleg').innerText()).replace(/\s+/g, ' '); assert.ok(fuss.includes('* Etappenfragen und Wiederholungen zusammen'), fuss); assert.ok(fuss.includes('Etappenfragen enthalten auch ältere Wiederholungen'), fuss);
+      const m = await page.evaluate(() => { const t = document.querySelector('.kab.arten table'), z = t.querySelector('tbody tr td:nth-child(4)'), l = document.querySelector('.kab.arten .kleg'), zv = z.querySelector('.ka-zv').getBoundingClientRect(), zr = z.getBoundingClientRect(), st = z.querySelector('.ka-stern').getBoundingClientRect(), lh = parseFloat(getComputedStyle(l).lineHeight) || 16;
+        return { zeilenHoehe: Math.round(z.parentElement.getBoundingClientRect().height), andere: Math.round(t.querySelectorAll('tbody tr')[1].getBoundingClientRect().height), sternRechts: st.right <= zr.right + 0.5 && st.right <= t.getBoundingClientRect().right + 0.5, fussZeilen: (() => { const rg = document.createRange(); rg.selectNodeContents(l); return new Set([...rg.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top / 4))).size; })(), breite: Math.round(zr.width) }; });
+      assert.ok(m.sternRechts, `${b}: Sternchen innerhalb der Zelle`); assert.ok(m.zeilenHoehe <= m.andere + 2, `${b}: Zeile mit Sternchen nicht höher (${m.zeilenHoehe} gegen ${m.andere})`); assert.ok(m.fussZeilen <= 3, `${b}: Fußzeile höchstens drei Zeilen (${m.fussZeilen})`);
+      assert.ok(await ohneQuerrollen(page), `${b}: ohne Querrollen`); await page.close(); }
+    for (const D of [UEBA_BASIS().map((x) => (x.art === 'wdh_a' ? { ...x, aufgaben: 0, falsch: 0 } : x)), UEBA_BASIS().filter((x) => !x.art.startsWith('wdh'))]) {
+      const { page } = await ksOeffnen(t, b, h, { ...UEB1_OPT, rkTop: (d) => { d.arten = D; } }); const blk = page.locator('.kab.arten'); await blk.waitFor();
+      assert.equal((await blk.locator('tbody tr').first().locator('td').nth(2).innerText()).trim(), '2,0'); assert.equal(await blk.locator('.ka-stern').count(), 0, 'Summe 0: kein Sternchen'); assert.ok(!(await blk.locator('.kleg').innerText()).includes('* Etappenfragen'), 'Summe 0: kein Zusatz');
+      assert.equal(await blk.locator('tbody tr').first().locator('td').nth(2).getAttribute('aria-label'), null); await page.close(); }
+  }
+});
+test('UEB-ARTEN Negativfälle: Zählwerte nur als nichtnegative sichere Ganzzahlen; sonst Zeile „–“ (10,5 Aufgaben, 2,7 Fehler, 1e308, negativ, Text, mehr Fehler als Aufgaben, NaN-Ersatz null)', async (t) => {
+  const F = (z) => async () => { const D = UEBA_BASIS(); Object.assign(D.find((x) => x.art === 'bonus'), z); return D; };
+  const fälle = [{ aufgaben: 10.5, falsch: 3 }, { aufgaben: 10, falsch: 2.7 }, { aufgaben: 1e308, falsch: 1 }, { aufgaben: -12, falsch: 1 }, { aufgaben: 12, falsch: -1 }, { aufgaben: '12', falsch: 1 }, { aufgaben: 12, falsch: null }, { aufgaben: 12, falsch: 13 }, { aufgaben: 2 ** 53, falsch: 1 }, { aufgaben: null, falsch: 1 }, { aufgaben: 12, falsch: undefined }];
+  for (const z of fälle) { const D = await F(z)(); const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkTop: (d) => { d.arten = D; } }); await page.locator('.kab.arten').waitFor();
+    const zl = await uebaZeilen(page); assert.deepEqual(zl.find((x) => x[0] === 'Bonuskarten'), ['Bonuskarten', '–', '–', '–', ''], JSON.stringify(z)); assert.ok(!(await page.locator('.kab.arten').innerText()).match(/\d{6,}|e\+/), 'keine Zahlenflut'); await page.close(); }
+  { const D = UEBA_BASIS(); Object.assign(D.find((x) => x.art === 'gesamt'), { aufgaben: 1e308 }); const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkTop: (d) => { d.arten = D; } }); await page.locator('.kab.arten').waitFor();
+    assert.equal(await page.locator('.kab.arten h3 .eb-zahl').count(), 0, 'Gesamtzahl im Kopf folgt denselben Regeln'); assert.deepEqual((await uebaZeilen(page)).find((x) => x[0] === 'Gesamt'), ['Gesamt', '–', '–', '–', '']); await page.close(); }
+});
+test('UEB-ARTEN Negativfälle: Doppelzeilen, Wiederholung A–E ohne Ø Stufe, mittlere Stufe nur 1 bis 3, seit nur als gültiges Datum', async (t) => {
+  const mit = async (f) => { const D = f(UEBA_BASIS()); const { page } = await ksOeffnen(t, 1280, 900, { ...UEB1_OPT, rkTop: (d) => { d.arten = D; } }); await page.locator('.kab.arten').waitFor(); return page; };
+  { const p = await mit((D) => [...D, { art: 'bonus', aufgaben: 99, falsch: 50, stufe_mittel: 1.5 }]); assert.deepEqual((await uebaZeilen(p)).find((x) => x[0] === 'Bonuskarten'), ['Bonuskarten', '–', '–', '–', ''], 'widersprüchliche Doppelzeile: leer, nicht „erste gewinnt“'); await p.close(); }
+  { const p = await mit((D) => [...D, { ...D.find((x) => x.art === 'bonus') }]); assert.deepEqual((await uebaZeilen(p)).find((x) => x[0] === 'Bonuskarten'), ['Bonuskarten', '12', '8 %', '3,0', ''], 'identische Doppelzeile zählt einmal'); await p.close(); }
+  { const p = await mit((D) => D.map((x) => (x.art === 'wdh_a' ? { ...x, stufe_mittel: 2.5 } : x))); assert.deepEqual((await uebaZeilen(p)).find((x) => x[0] === 'Wiederholung A'), ['Wiederholung A', '5', '20 %', '–', ''], 'Wiederholung: Ø Stufe immer Strich'); await p.close(); }
+  for (const st of [0.5, 3.2, 0, -2, NaN, Infinity, '2', null, 1e9]) { const p = await mit((D) => D.map((x) => (x.art === 'test' ? { ...x, stufe_mittel: st } : x))); assert.deepEqual((await uebaZeilen(p)).find((x) => x[0] === 'Tests'), ['Tests', '20', '10 %', '–', ''], `stufe_mittel ${st}`); await p.close(); }
+  for (const st of [1, 3, 1.04]) { const p = await mit((D) => D.map((x) => (x.art === 'test' ? { ...x, stufe_mittel: st } : x))); assert.equal((await uebaZeilen(p)).find((x) => x[0] === 'Tests')[3], st.toFixed(1).replace('.', ','), `Grenze ${st}`); await p.close(); }
+  for (const sv of ['2026-02-30', 'gestern', 5, '', '2026-13-01']) { const p = await mit((D) => D.map((x) => (x.art.startsWith('wdh') ? { ...x, seit: sv } : x))); const kopf = await p.locator('.kab.arten .ka-gr').innerText(); assert.equal(kopf.replace(/\s+/g, ' ').trim(), 'Wiederholung', `seit ${JSON.stringify(sv)}: kein Datum`); await p.close(); }
+  { const p = await mit((D) => D.map((x) => (x.art === 'wdh_a' ? { ...x, aufgaben: 5.5 } : x.art === 'wdh_b' ? { ...x, aufgaben: 0 } : x))); assert.equal(await p.locator('.kab.arten .ka-stern').count(), 1, 'unbrauchbare Wiederholungs-Zeile: Summe unklar → Sternchen sicherheitshalber'); await p.close(); }
 });
 
 test('UEB-ARTEN Mindestzahl: unter 10 Aufgaben nie rot (4 mit 25 %, 9 mit 33 %), ab 10 Aufgaben rot (10 mit 30 %, 41 mit 29 %)', async (t) => {

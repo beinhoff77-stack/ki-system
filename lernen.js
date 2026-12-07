@@ -1958,28 +1958,38 @@ const LERN_AR_ZEILEN = ['etappe', 'bonus', 'wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', '
 const LERN_AR_ROT = 25; // Fehlerquote ab diesem Wert (in Prozent, gerundet wie angezeigt) erscheint rot; gilt für alle Zeilen mit Wert, „–“ bleibt neutral
 const LERN_AR_ROT_AB = 10; // rot erst, wenn die Zeile mindestens so viele Aufgaben hat (wenige Aufgaben sagen wenig); darunter bleibt die Zahl neutral
 const LERN_AR_NAME = { etappe: 'Etappenfragen', bonus: 'Bonuskarten', misch: 'Mischfragen', test: 'Tests', gesamt: 'Gesamt' };
+const LERN_AR_GANZ = (v) => (typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? v : null); // Zählwerte: nur nichtnegative sichere Ganzzahlen (10,5 oder 1e308 sind unbrauchbar)
+const LERN_AR_STUFE = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 3 ? v : null); // mittlere Stufe: nur endliche Zahl von 1 bis 3
 function lernArtenBlock(roh) {
-  if (!Array.isArray(roh)) return null; const M = new Map();
-  for (const x of roh) { if (!x || typeof x !== 'object' || typeof x.art !== 'string' || !LERN_AR_ZEILEN.includes(x.art) || M.has(x.art)) continue;
-    const n = lernWmZahl(x.aufgaben), fa = lernWmZahl(x.falsch), st = lernWmZahl(x.stufe_mittel);
-    M.set(x.art, { n, fa: n !== null && fa !== null && fa <= n ? fa : null, st: st !== null && st >= 1 && st <= 3 ? st : null, seit: lernWmTag(x.seit) }); }
+  if (!Array.isArray(roh)) return null; const M = new Map(), WDH = ['wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e']; let wdhUnklar = false;
+  const LEER = { n: null, fa: null, st: null, seit: null };
+  for (const x of roh) { if (!x || typeof x !== 'object' || typeof x.art !== 'string' || !LERN_AR_ZEILEN.includes(x.art)) continue;
+    const n = LERN_AR_GANZ(x.aufgaben), fa = LERN_AR_GANZ(x.falsch), ok = n !== null && fa !== null && fa <= n; // eine unbrauchbare Zahl macht die ganze Zeile leer („–“)
+    const r = ok ? { n, fa, st: WDH.includes(x.art) ? null : LERN_AR_STUFE(x.stufe_mittel), seit: WDH.includes(x.art) ? lernWmTag(x.seit) : null } : LEER; // bei Wiederholung A–E nie eine Ø Stufe
+    if (!ok && WDH.includes(x.art)) wdhUnklar = true;
+    const alt = M.get(x.art); if (!alt) M.set(x.art, r); else if (JSON.stringify(alt) !== JSON.stringify(r)) { M.set(x.art, LEER); if (WDH.includes(x.art)) wdhUnklar = true; } } // widersprüchliche Doppelzeilen: leer; gleiche zählen einmal
   if (!LERN_AR_ZEILEN.some((a) => M.get(a)?.n > 0)) return null;
   const zahl = (n) => n.toLocaleString('de-DE'), nb = '\u00A0';
+  const stern = WDH.reduce((s2, a) => s2 + (M.get(a)?.n || 0), 0) > 0 || wdhUnklar; // Etappen-Ø enthält die Wiederholungs-Antworten (Server); bei Summe 0 ist er exakt, bei unklaren Wiederholungs-Zeilen sicherheitshalber mit Hinweis
   const zellen = (a) => { const r = M.get(a); if (!r || !r.n) return ['–', '–', '–']; // leer oder unbekannt: nie 0 % vortäuschen
-    return [zahl(r.n), r.fa === null ? '–' : `${Math.round((r.fa / r.n) * 100)}${nb}%`, r.st === null ? '–' : r.st.toFixed(1).replace('.', ',')]; };
-  const rot = (a) => { const r = M.get(a); return !!r && !!r.n && r.fa !== null && r.n >= LERN_AR_ROT_AB && Math.round((r.fa / r.n) * 100) >= LERN_AR_ROT; }; // dieselbe gerundete Zahl wie in der Zelle
-  const zeile = (a, th, cls = '') => el('tr', { class: cls }, th, ...zellen(a).map((z, i) => el('td', { class: i === 2 ? 'ka-st' : i === 1 && rot(a) ? 'ka-rot' : '' }, z)));
-  const seit = ['wdh_a', 'wdh_b', 'wdh_c', 'wdh_d', 'wdh_e'].map((a) => M.get(a)?.seit).find(Boolean) || null;
+    return [zahl(r.n), `${Math.round((r.fa / r.n) * 100)}${nb}%`, r.st === null ? '–' : r.st.toFixed(1).replace('.', ',')]; };
+  const rot = (a) => { const r = M.get(a); return !!r && !!r.n && r.n >= LERN_AR_ROT_AB && Math.round((r.fa / r.n) * 100) >= LERN_AR_ROT; }; // dieselbe gerundete Zahl wie in der Zelle
+  const zeile = (a, th, cls = '') => el('tr', { class: cls }, th, ...zellen(a).map((z, i) => {
+    if (i === 2 && a === 'etappe' && stern && z !== '–') return el('td', { class: 'ka-st', title: 'Durchschnitt über Etappenfragen und Wiederholungen', 'aria-label': `${z.replace(',', ' Komma ')}, Durchschnitt über Etappenfragen und Wiederholungen` }, el('span', { class: 'ka-zv' }, z, el('span', { class: 'ka-stern', 'aria-hidden': 'true' }, '*')));
+    return el('td', { class: i === 2 ? 'ka-st' : i === 1 && rot(a) ? 'ka-rot' : '' }, z); }));
+  const seit = WDH.map((a) => M.get(a)?.seit).find(Boolean) || null;
   const ges = M.get('gesamt');
   const kopf = lernEbKopf({ ico: '∑', titel: 'Aufgaben nach Art', zahl: ges?.n ? `${zahl(ges.n)} Aufgaben` : null });
-  const tabelle = el('table', { class: 'ka-t' }, el('caption', { class: 'sr-only' }, 'Aufgaben nach Art: Anzahl, Fehlerquote und mittlere Stufe'),
+  const mitStern = stern && zellen('etappe')[2] !== '–';
+  const tabelle = el('table', { class: 'ka-t' + (mitStern ? ' ka-mit-stern' : '') }, el('caption', { class: 'sr-only' }, 'Aufgaben nach Art: Anzahl, Fehlerquote und mittlere Stufe (Schwierigkeit 1 bis 3)'),
     el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Art'), el('th', { scope: 'col' }, 'Aufgaben'), el('th', { scope: 'col' }, 'Fehlerquote'), el('th', { scope: 'col', title: 'Schwierigkeit 1 bis 3' }, 'Ø Stufe'))),
     el('tbody', {}, zeile('etappe', el('th', { scope: 'row' }, LERN_AR_NAME.etappe)), zeile('bonus', el('th', { scope: 'row' }, LERN_AR_NAME.bonus)),
       el('tr', { class: 'ka-gr' }, el('th', { scope: 'rowgroup', colspan: '4' }, 'Wiederholung', seit ? el('small', {}, ` · gezählt seit ${lernKsKurz(seit)}`) : null)),
       ...['A', 'B', 'C', 'D', 'E'].map((b) => zeile('wdh_' + b.toLowerCase(), el('th', { scope: 'row' }, el('span', { class: 'sr-only' }, 'Wiederholung '), el('span', { class: 'wm-b ka-b', 'aria-hidden': 'true' }, b)), 'ka-w')),
       zeile('test', el('th', { scope: 'row' }, LERN_AR_NAME.test)),
       zeile('misch', el('th', { scope: 'row' }, el('span', { class: 'ka-dv' }, 'darin '), LERN_AR_NAME.misch), 'ka-davon'), zeile('gesamt', el('th', { scope: 'row' }, LERN_AR_NAME.gesamt), 'ka-ges')));
-  return el('section', { class: 'kab arten eb-abschnitt', 'aria-label': 'Aufgaben nach Art' }, kopf, tabelle, el('p', { class: 'kleg' }, 'Ø Stufe = Schwierigkeit 1 bis 3 · Mischfragen stecken in den Zeilen darüber'));
+  return el('section', { class: 'kab arten eb-abschnitt', 'aria-label': 'Aufgaben nach Art' }, kopf, tabelle,
+    el('p', { class: 'kleg' }, 'Mischfragen stecken in den Zeilen darüber · Etappenfragen enthalten auch ältere Wiederholungen', mitStern ? el('span', { class: 'ka-fuss-stern' }, '* Etappenfragen und Wiederholungen zusammen') : null));
 }
 // Flüge aus der Reisekarte mit Etappen (Stadt, Stand, Landedatum aus dem Lernstand)
 function lernKsFluege(k, rk, ls, M) {
@@ -6865,7 +6875,7 @@ const LERN_INFO_ABSCHNITTE = [
       '**Was wackelt:** Etappen mit Fehlern. Hier beginnt das [Besprechen](#info-besprechen).',
       '**Lehrplan:** alle Themen als Raster (Themengebiete mal Klassen) und links der Fahrplan.']],
     ['p', '**Wiederholungen A–E im Überblick.** Sobald der Server die Zahlen liefert, steht im Überblick eine Zeile „Wiederholung“. Sie sagt in einem Wort, wie es steht: „im Takt“ (nichts liegt geblieben), „leichter Stau“ (es liegt etwas, aber der Rückstand ist nicht größer als vor 7 Tagen oder in wenigen Lerntagen abgebaut) oder „Stau wächst“ (mehr liegt als vor 7 Tagen und es ist in den nächsten 7 Lerntagen nicht abzubauen). Antippen zeigt 15 Tage als Balken: 7 zurück, heute, 7 voraus (gestrichelt = Vorschau). Unter „Fertig“ lässt sich jeder Flug aufklappen: je Etappe eine Zeile mit erster Landung, Aufgaben und Fehlern bis zur Landung und danach sowie fünf Kästchen für die Wiederholungen A bis E. Haken oder Zahl = bestanden (die Zahl sind die Fragen, die es gebraucht hat; ab 3 gelb), „–“ = erlassen (gestrichelter Rand: wo die erlassenen Wiederholungen stehen, ist nur angenommen), Rahmen = als Nächstes dran, grau = kommt später. „nächste in“ sind die Lerntage bis zur nächsten Wiederholung (0 = fällig).'],
-    ['p', '**Aufgaben nach Art.** Sobald der Server die Zahlen liefert, steht im Überblick unter den Flügen eine Tabelle „Aufgaben nach Art“: je Zeile die Zahl der Aufgaben, die Fehlerquote und die mittlere Stufe (Schwierigkeit 1 bis 3). Die Zeilen sind Etappenfragen, Bonuskarten, die Wiederholungen A bis E („gezählt seit 5.12.“), Tests und Gesamt; „darin Mischfragen“ sind die Mischfragen, die schon in den Zeilen darüber stecken. „Etappenfragen“ enthält auch ältere Wiederholungen und Antworten auf Etappen, die noch nicht fällig sind. „Fehler“ heißt falsch beantwortet: richtig mit Tipp zählt nicht als Fehler. Die Fehlerquote wird rot ab 25 %, aber erst bei mindestens 10 Aufgaben, denn wenige Aufgaben sagen wenig.'],
+    ['p', '**Aufgaben nach Art.** Sobald der Server die Zahlen liefert, steht im Überblick unter den Flügen eine Tabelle „Aufgaben nach Art“: je Zeile die Zahl der Aufgaben, die Fehlerquote und die mittlere Stufe (Schwierigkeit 1 bis 3). Die Zeilen sind Etappenfragen, Bonuskarten, die Wiederholungen A bis E (gezählt wird seit dem Zählbeginn, den die Tabelle nennt; Zählpausen sind möglich), Tests und Gesamt; „darin Mischfragen“ sind die Mischfragen, die schon in den Zeilen darüber stecken. „Etappenfragen“ enthält auch ältere Wiederholungen und Antworten auf Etappen, die noch nicht fällig sind. „Fehler“ heißt falsch beantwortet: richtig mit Tipp zählt nicht als Fehler. Steht hinter der mittleren Stufe der Etappenfragen ein Sternchen, gilt dieser Wert für Etappenfragen und Wiederholungen zusammen; ohne Sternchen ist er genau. Die Fehlerquote wird rot ab 25 %, aber erst bei mindestens 10 Aufgaben, denn wenige Aufgaben sagen wenig.'],
     ['p', '**Zahl, Sternchen, „alte Regel“, „Etappen hängen“.** Die Zahl im Kästchen sagt, wie viele Fragen die Wiederholung gebraucht hat. Ein Sternchen heißt: über den Flugtest bestanden (nur für Landungen ab dem 5.12.2026 zu sehen; darunter steht die Erklärung). Bei „danach“ steht klein „davon n im Flugtest“, wenn Flugtest-Aufgaben dabei sind. „alte Regel: 2 von heute 6“ heißt: bis zur Landung gab es 2 eigene Lösungen, heute verlangt die App 6 – ein Vergleich mit heute, keine Aussage über früher. In der Leiste zeigt „Etappen hängen: n“, welche Etappen 3 oder mehr Fragen brauchten oder wieder aufgingen; antippen zeigt die Namen.'],
     ['p', '**Einstellen (⚙)** pro Kind: Schulart und Klasse, „Stand messen gegen …“ (nur für die Anzeige „Wo steht es?“), Notizen und Verlauf, „Neuer Plan aus Vorlage“ und Reisetage. Jede Änderung wird sofort gespeichert.'],
     ['p', '**Reisetage und Pausen:** Über „+ Reisetag eintragen“ trägst du Tage ohne Lernen ein, für ein Kind oder für alle. Sie zählen nicht als verpasste Lerntage. Pausentage ändern keine Lernregel.'],

@@ -1,0 +1,205 @@
+{
+ "stand": "2026-12-08",
+ "flug": "SM1",
+ "titel": "Schwere Mehrschritt-Aufgaben (Stufe 3)",
+ "fuer": "Vorrat",
+ "klasse": null,
+ "themen": [
+  "terme.potenzgesetze_ganzzahlig"
+ ],
+ "hinweis": "Paket 2 von mathe-profi. Stufe 3, Art mehrschritt: lange Rechnung mit mehreren Stolpersteinen, kein Knobeln. Im Live-Bestand und im ganzen Vorrat gab es davon null Aufgaben. Nichts eingespielt.",
+ "aufgaben": [
+  {
+   "kennung": "SM1-V009",
+   "thema": "terme.potenzgesetze_ganzzahlig",
+   "lernkarte": "exponent_und_potenz",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 6,
+     "rechnung": "4+2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beide Hochzahlen von b positiv genommen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -2,
+     "rechnung": "(-4)+2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei der ersten Klammer 2 · (−2) = −4 vergessen und nur −2 behalten"
+    }
+   ],
+   "aufgabe": {
+    "l": "exponent_und_potenz",
+    "t": "exponent_und_potenz",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (2a⁻³b²)⁻² · (4a²b⁻¹)². Welche Hochzahl steht am Ende bei b?"
+    },
+    "o": {
+     "wert": -6
+    },
+    "c": "(-4)+(-2)",
+    "h": "Zieh beide äußeren Hochzahlen zuerst in die Klammern hinein.",
+    "w": "(2a⁻³b²)⁻² = 2⁻² a⁶ b⁻⁴ und (4a²b⁻¹)² = 16 a⁴ b⁻². Zusammen: ¼ · 16 · a¹⁰ · b⁻⁶ = 4a¹⁰b⁻⁶. Bei b steht −6."
+   }
+  },
+  {
+   "kennung": "SM1-V010",
+   "thema": "terme.potenzgesetze_ganzzahlig",
+   "lernkarte": "exponent_und_potenz",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -17,
+     "rechnung": "(-12)+(-5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Teilen die Hochzahlen addiert statt abgezogen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 7,
+     "rechnung": "12-5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Minuszeichen der Hochzahlen weggelassen"
+    }
+   ],
+   "aufgabe": {
+    "l": "exponent_und_potenz",
+    "t": "exponent_und_potenz",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (2x⁻³)⁴ : (8x⁻⁵). Welche Hochzahl steht am Ende bei x?"
+    },
+    "o": {
+     "wert": -7
+    },
+    "c": "(-12)-(-5)",
+    "h": "Die äußere Hochzahl wird mit der inneren malgenommen, beim Teilen wird abgezogen.",
+    "w": "(2x⁻³)⁴ = 16x⁻¹². Geteilt durch 8x⁻⁵: 16 : 8 = 2 und −12 − (−5) = −7. Ergebnis 2x⁻⁷."
+   }
+  },
+  {
+   "kennung": "SM1-V011",
+   "thema": "terme.potenzgesetze_ganzzahlig",
+   "lernkarte": "exponent_und_potenz",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 4,
+     "rechnung": "6-2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei der zweiten Klammer das Vorzeichen nicht gedreht"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die zweite Klammer bei n ganz vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "exponent_und_potenz",
+    "t": "exponent_und_potenz",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (5m⁻¹n³)² · (2mn⁻²)⁻¹. Welche Hochzahl steht am Ende bei n?"
+    },
+    "o": {
+     "wert": 8
+    },
+    "c": "6+2",
+    "h": "Eine Klammer hoch −1 heißt: jede Hochzahl darin wechselt das Vorzeichen.",
+    "w": "(5m⁻¹n³)² = 25m⁻²n⁶ und (2mn⁻²)⁻¹ = ½ m⁻¹ n². Zusammen: 12,5 · m⁻³ · n⁸. Bei n steht 8."
+   }
+  },
+  {
+   "kennung": "SM1-V012",
+   "thema": "terme.potenzgesetze_ganzzahlig",
+   "lernkarte": "exponent_und_potenz",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 8,
+     "rechnung": "2**3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "am Ende a³ statt a⁻³"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 0.5,
+     "rechnung": "2**(-1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Teilen die 5 addiert statt abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "exponent_und_potenz",
+    "t": "exponent_und_potenz",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (a⁻²)⁻³ · a⁻⁴ : a⁵ und setze dann a = 2 ein. Welche Zahl kommt heraus? Schreibe sie als Dezimalzahl."
+    },
+    "o": {
+     "wert": 0.125
+    },
+    "c": "2**(-3)",
+    "h": "Erst alle Hochzahlen zusammenzählen, dann einsetzen.",
+    "w": "(a⁻²)⁻³ = a⁶. Dann 6 + (−4) − 5 = −3, also a⁻³. Für a = 2: 2⁻³ = 1 : 8 = 0,125."
+   }
+  }
+ ]
+}

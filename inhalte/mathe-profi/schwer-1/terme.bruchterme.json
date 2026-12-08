@@ -1,0 +1,397 @@
+{
+ "stand": "2026-12-08",
+ "flug": "SM1",
+ "titel": "Schwere Mehrschritt-Aufgaben (Stufe 3)",
+ "fuer": "Vorrat",
+ "klasse": null,
+ "themen": [
+  "terme.bruchterme"
+ ],
+ "hinweis": "Paket 2 von mathe-profi. Stufe 3, Art mehrschritt: lange Rechnung mit mehreren Stolpersteinen, kein Knobeln. Im Live-Bestand und im ganzen Vorrat gab es davon null Aufgaben. Nichts eingespielt.",
+ "aufgaben": [
+  {
+   "kennung": "SM1-V001",
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -9,
+     "rechnung": "3*(-3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur 3x mit (x − 3) malgenommen, die −6 vergessen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 15,
+     "rechnung": "-(3*(-3) + (-6)*1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Ausmultiplizieren ein Vorzeichen verloren"
+    }
+   ],
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Erweitere den Bruchterm (3x − 6) : (x + 4) so, dass im Nenner x² + x − 12 steht. Welche Zahl steht dann im Zähler vor x?"
+    },
+    "o": {
+     "wert": -15
+    },
+    "c": "3*(-3) + (-6)*1",
+    "h": "Zerlege zuerst den neuen Nenner in zwei Klammern. Eine davon ist der alte Nenner.",
+    "w": "x² + x − 12 = (x + 4)(x − 3), also wird mit (x − 3) erweitert. (3x − 6)(x − 3) = 3x² − 9x − 6x + 18 = 3x² − 15x + 18. Vor x steht −15."
+   }
+  },
+  {
+   "kennung": "SM1-V002",
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 11,
+     "rechnung": "5+6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beide x-Glieder addiert statt subtrahiert"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 1,
+     "rechnung": "-(5*1 + (-2)*3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minus vor dem x-Glied uebersehen"
+    }
+   ],
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Erweitere den Bruchterm (5 − 2x) : (x − 3) so, dass im Nenner x² − 9 steht. Welche Zahl steht dann im Zähler vor x?"
+    },
+    "o": {
+     "wert": -1
+    },
+    "c": "5*1 + (-2)*3",
+    "h": "x² − 9 ist eine binomische Formel. Welcher Faktor fehlt zum alten Nenner?",
+    "w": "x² − 9 = (x − 3)(x + 3), also wird mit (x + 3) erweitert. (5 − 2x)(x + 3) = 5x + 15 − 2x² − 6x = −2x² − x + 15. Vor x steht −1."
+   }
+  },
+  {
+   "kennung": "SM1-V003",
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 2,
+     "rechnung": "1*2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Zaehler nicht mit erweitert"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -6,
+     "rechnung": "-(3*2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "statt mit −1 mit −3 erweitert"
+    }
+   ],
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Erweitere den Bruchterm (x + 2) : (3 − x) so, dass im Nenner x − 3 steht. Welche Zahl steht dann im Zähler ohne x?"
+    },
+    "o": {
+     "wert": -2
+    },
+    "c": "-1*2",
+    "h": "3 − x und x − 3 unterscheiden sich nur im Vorzeichen.",
+    "w": "x − 3 = −(3 − x), also wird mit −1 erweitert. Der Zähler wird −(x + 2) = −x − 2. Ohne x steht −2."
+   }
+  },
+  {
+   "kennung": "SM1-V004",
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 8,
+     "rechnung": "2*(1*3 + 1*1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 2(x + 3) erweitert, die 2 doppelt gezaehlt"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den alten Zaehler abgeschrieben"
+    }
+   ],
+   "aufgabe": {
+    "l": "erweitern",
+    "t": "erweitern",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Erweitere den Bruchterm (x + 1) : (2x − 6) so, dass im Nenner 2x² − 18 steht. Welche Zahl steht dann im Zähler vor x?"
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "1*3 + 1*1",
+    "h": "Klammere im neuen Nenner zuerst die 2 aus.",
+    "w": "2x² − 18 = 2(x² − 9) = 2(x − 3)(x + 3) und 2x − 6 = 2(x − 3). Erweitert wird mit (x + 3). (x + 1)(x + 3) = x² + 4x + 3. Vor x steht 4."
+   }
+  },
+  {
+   "kennung": "SM1-V005",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 12,
+     "rechnung": "-(4*9/(3*2) * (-2))",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Kuerzen das Minus in (x − 2) verloren"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -24,
+     "rechnung": "4*9/3 * (-2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 4 nicht gegen die 2 gekuerzt"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache so weit wie möglich: (4x² − 16) : (3x) · (9x³) : (2x + 4). Welche Zahl steht im Ergebnis vor x²?"
+    },
+    "o": {
+     "wert": -12
+    },
+    "c": "4*9/(3*2) * (-2)",
+    "h": "Zerlege 4x² − 16 und 2x + 4 zuerst in Faktoren, dann kürze.",
+    "w": "4x² − 16 = 4(x − 2)(x + 2) und 2x + 4 = 2(x + 2). Zusammen: 4(x − 2)(x + 2) · 9x³ : (3x · 2(x + 2)) = 6x²(x − 2) = 6x³ − 12x². Vor x² steht −12."
+   }
+  },
+  {
+   "kennung": "SM1-V006",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 0.5,
+     "rechnung": "1/2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "3 − x wie x − 3 behandelt, also das Minus verloren"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -2,
+     "rechnung": "-2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "am Ende 2 : 1 statt 1 : 2 gerechnet"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache so weit wie möglich: (3 − x) : (x² − 9) · (x + 3) : 2. Welche Zahl kommt heraus? Schreibe sie als Dezimalzahl."
+    },
+    "o": {
+     "wert": -0.5
+    },
+    "c": "-1/2",
+    "h": "3 − x und x − 3 unterscheiden sich nur im Vorzeichen.",
+    "w": "x² − 9 = (x − 3)(x + 3) und 3 − x = −(x − 3). Also −(x − 3)(x + 3) : ((x − 3)(x + 3) · 2) = −1 : 2 = −0,5. Das x fällt ganz weg."
+   }
+  },
+  {
+   "kennung": "SM1-V007",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 0.25,
+     "rechnung": "1/4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minus beim Einsetzen verloren"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 2.25,
+     "rechnung": "(4+5)/4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "(x + 5) statt (x − 5) uebrig gelassen"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (x² − 25) : (x² + 10x + 25) · (x + 5) : x so weit wie möglich und setze dann x = 4 ein. Welche Zahl kommt heraus? Schreibe sie als Dezimalzahl."
+    },
+    "o": {
+     "wert": -0.25
+    },
+    "c": "(4-5)/4",
+    "h": "Im Nenner steht eine binomische Formel. Kürze erst, setze dann ein.",
+    "w": "x² − 25 = (x − 5)(x + 5) und x² + 10x + 25 = (x + 5)². Gekürzt bleibt (x − 5) : x. Für x = 4: (4 − 5) : 4 = −1 : 4 = −0,25."
+   }
+  },
+  {
+   "kennung": "SM1-V008",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 0.8,
+     "rechnung": "2*2/(3+2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "9 − a² wie a² − 9 behandelt, also das Minus verloren"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -4,
+     "rechnung": "-2*2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Nenner 3 + a vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (2a − 6) : a² · a³ : (9 − a²) so weit wie möglich und setze dann a = 2 ein. Welche Zahl kommt heraus? Schreibe sie als Dezimalzahl."
+    },
+    "o": {
+     "wert": -0.8
+    },
+    "c": "-2*2/(3+2)",
+    "h": "Klammere oben die 2 aus und achte darauf, dass 9 − a² nicht a² − 9 ist.",
+    "w": "2a − 6 = 2(a − 3) und 9 − a² = (3 − a)(3 + a) = −(a − 3)(3 + a). Gekürzt bleibt −2a : (3 + a). Für a = 2: −4 : 5 = −0,8."
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
--- UEB-S3 RÜCKNAHME – schule.ueb_s2_karte(boolean, bigint) zurück im bisherigen UEB-S2-Wortlaut (md5(prosrc) 025e647b8302488e39404a3fea958f35 -> 01baa1452615f2fe81d0d07d087f1fee).
+-- UEB-S3 RÜCKNAHME – schule.ueb_s2_karte(boolean, bigint) zurück im bisherigen UEB-S2-Wortlaut (md5(prosrc) feac3ed5d8b6fd1d6835af8bc7930c15 -> 01baa1452615f2fe81d0d07d087f1fee).
 -- Erzeugt von tools/tests/ueb_s3_einspielen.py. Die App braucht dafür nichts (ohne Feld `arten` zeigt sie den Block nicht). api.schule_reise_karte wird nicht angefasst.
--- Bleibt (kein DROP): schule.ueb_s3_arten – danach ungenutzt.
+-- Bleiben (kein DROP): schule.ueb_s3_pruefung, schule.ueb_s3_arten – danach ungenutzt.
 -- Weiche: UEB-S3 -> zurück; UEB-S2 (alt) -> nichts; sonst Abbruch. Eine do-Anweisung, lock_timeout 3 s. Kein DROP, kein DELETE.
 do $ub3r$
 declare v_md5 text; z text;
@@ -8,7 +8,7 @@ begin
   perform set_config('lock_timeout', '3s', true);
   v_md5 := (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)'));
   if v_md5 is null then raise exception 'UEB-S3 RÜCKNAHME ABBRUCH – nichts geändert: schule.ueb_s2_karte(boolean, bigint) fehlt'; end if;
-  z := case v_md5 when '025e647b8302488e39404a3fea958f35' then 'neu' when '01baa1452615f2fe81d0d07d087f1fee' then 'alt' else 'sonst' end;
+  z := case v_md5 when 'feac3ed5d8b6fd1d6835af8bc7930c15' then 'neu' when '01baa1452615f2fe81d0d07d087f1fee' then 'alt' else 'sonst' end;
   if z = 'sonst' then raise exception 'UEB-S3 RÜCKNAHME ABBRUCH – nichts geändert: schule.ueb_s2_karte(boolean, bigint) weder im UEB-S3- noch im UEB-S2-Stand (md5(prosrc) %)', v_md5; end if;
   if z = 'alt' then raise notice 'UEB-S3 Rücknahme: war schon zurückgenommen, nichts geändert (md5(prosrc) %)', v_md5; return; end if;
   execute $ux$create or replace function schule.ueb_s2_karte(p_leiter boolean, p_l bigint)

@@ -41,26 +41,36 @@ def check(b, t):
 def teil1():
     p = subprocess.run([sys.executable, '-I', 'tools/tests/ueb_s2h_einspielen.py', '--pruefen'], capture_output=True, text=True, cwd=str(WURZEL))
     assert p.returncode == 0, p.stderr
-    for name, tag in (('ueb_s2h_einspielen.sql', 'ub2h'), ('ueb_s2h_probe.sql', 'ub2h'), ('ueb_s2h_ruecknahme.sql', 'ub2hr')):
-        t = (AUS / name).read_text(encoding='utf-8')
-        code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
-        assert code.strip().startswith(f'do ${tag}$') and not re.search(r'(?i)\b(drop|delete|truncate|insert)\b|\balter\s+(table|function|schema|index|system)|create (unique )?index|create trigger|create table', code), name
-        assert len(re.findall(r'(?m)^do \$', t)) == 1, name
-    assert (WURZEL / 'supabase/migrations/20270103_ueb_s2h.sql').read_text(encoding='utf-8') == (AUS / 'ueb_s2h_einspielen.sql').read_text(encoding='utf-8')
-    for name in ('ueb_s2h_lesen.sql', 'ueb_s2h_vergleich.sql'):
-        code = '\n'.join(z for z in (AUS / name).read_text(encoding='utf-8').split('\n') if not z.lstrip().startswith('--'))
-        assert code.strip().startswith('select') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|perform)\b', code), name
-    paket = (AUS / 'ueb_s2h_einspielen.sql').read_text(encoding='utf-8')
-    for verboten in ('create or replace function api.', 'function schule.ueb_s1_karte', 'function schule.ueb_s2_karte', 'function schule.ueb_s3_'):
-        assert verboten not in paket, verboten
-    assert 'UEB-S2H' not in (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
+    geaendert = {n: sum(1 for a, b in zip(F.ALT[n].split('\n'), F.NEU[n].split('\n')) if a != b) + abs(len(F.ALT[n].split('\n')) - len(F.NEU[n].split('\n'))) for n in F.ERSETZT}
+    assert max(geaendert.values()) <= 24, geaendert
+    for pk in (E.H, E.K):
+        s = pk.stem
+        for name, tag in ((f'{s}_einspielen.sql', pk.tag), (f'{s}_probe.sql', pk.tag), (f'{s}_ruecknahme.sql', pk.tag + 'r')):
+            t = (AUS / name).read_text(encoding='utf-8')
+            code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
+            assert code.strip().startswith(f'do ${tag}$') and not re.search(r'(?i)\b(drop|delete|truncate|insert)\b|\balter\s+(table|function|schema|index|system)|create (unique )?index|create trigger|create table', code), name
+            assert len(re.findall(r'(?m)^do \$', t)) == 1, name
+        assert pk.migration.read_text(encoding='utf-8') == (AUS / f'{s}_einspielen.sql').read_text(encoding='utf-8')
+        for name in (f'{s}_lesen.sql', f'{s}_vergleich.sql'):
+            code = '\n'.join(z for z in (AUS / name).read_text(encoding='utf-8').split('\n') if not z.lstrip().startswith('--'))
+            assert code.strip().startswith('select') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|perform)\b', code), name
+        paket = (AUS / f'{s}_einspielen.sql').read_text(encoding='utf-8')
+        for verboten in ('create or replace function api.', 'function schule.ueb_s1_karte', 'function schule.ueb_s2_karte', 'function schule.ueb_s3_'):
+            assert verboten not in paket, verboten
+        # genau die vorgesehenen Funktionen (und nur diese) werden ersetzt
+        assert sorted(re.findall(r"(?m)^\s+execute \$ux\$CREATE OR REPLACE FUNCTION schule\.(\w+)", paket)) == sorted(pk.ersetzt), (pk.name, re.findall(r"CREATE OR REPLACE FUNCTION schule\.(\w+)", paket))
+        freigabe = 'vorbereitet, NICHT zur Einspielung freigegeben'
+        for name in (f'{s}_einspielen.sql', f'{s}_probe.sql', f'{s}_ruecknahme.sql', f'{s}_lesen.sql', f'{s}_vergleich.sql'):
+            assert ((freigabe in (AUS / name).read_text(encoding='utf-8')) == (not pk.h)), name
+    assert 'UEB-S2H' not in (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8') and 'UEB-S2K' not in (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
     for t in list(F.NEU.values()) + [h['text'] for h in F.HILFEN.values()]:   # die Funktionen selbst: nur lesend
         c = '\n'.join(z.split('--')[0] for z in t.split('\n'))
         assert not re.search(r'(?i)\b(insert|update|delete|drop|truncate)\b|\balter\s+(table|function)', c)
-    # ALT = live; NEU unterscheidet sich von ALT nur an den vorgesehenen Stellen (Zahl der geänderten Zeilen je Funktion)
-    geaendert = {n: sum(1 for a, b in zip(F.ALT[n].split('\n'), F.NEU[n].split('\n')) if a != b) + abs(len(F.ALT[n].split('\n')) - len(F.NEU[n].split('\n'))) for n in F.ERSETZT}
-    assert max(geaendert.values()) <= 24, geaendert
-    print('Teil 1 bestanden: Dateien auf dem Stand, je eine do-Anweisung ohne DROP/DELETE/INSERT/Trigger/Index, nur lesend, api/ueb_s1_karte/ueb_s2_karte/Edge unberührt; geänderte Zeilen je Funktion', geaendert)
+    # Aufteilung: H und K enthalten genau die zehn, ohne Überschneidung; H nutzt keine K-Funktion, K keine H-Hilfsfunktion außer ueb_ganz
+    assert sorted(F.ERSETZT_H + F.ERSETZT_K) == sorted(F.ERSETZT) and not set(F.ERSETZT_H) & set(F.ERSETZT_K) and len(F.ERSETZT) == 10
+    for n in F.ERSETZT_K:
+        assert 'ueb_zaehler_zahl' not in F.NEU[n] and 'ueb_zeit' not in F.NEU[n], n
+    print('Teil 1 bestanden: Dateien auf dem Stand (S2H und S2K), je eine do-Anweisung ohne DROP/DELETE/INSERT/Trigger/Index, nur lesend, api/ueb_s1_karte/ueb_s2_karte/Edge unberührt, S2K als nicht freigegeben gekennzeichnet; geänderte Zeilen je Funktion', geaendert)
 
 
 def teil2():
@@ -157,7 +167,7 @@ def ordnung_a(bindir):
         m = md5s(holen)
         check(all(m[k.split('.', 1)[1]] == v for k, v in MANIFEST.items()) and len(m) == 45, 'Nachbau: alle 45 Funktionen der Kette im Live-Wortlaut (md5 prosrc)')
         les = js((AUS / 'ueb_s2h_lesen.sql').read_text(encoding='utf-8').replace('ueb_s2h;', 'ueb_s2h;'))
-        check(les['fehlende_funktionen'] == [] and les['hilfsfunktionen_vorhanden'] == [] and all(les['funktionen'][f'schule.{n}({F.SIGNATUR[n]})']['md5_prosrc'] == F.ALT_MD5[n] for n in F.ERSETZT), 'Lesen: Stand wie erwartet (ALT)')
+        check(les['fehlende_funktionen'] == [] and les['hilfsfunktionen_vorhanden'] == [] and all(les['funktionen'][f'schule.{n}({F.SIGNATUR[n]})']['md5_prosrc'] == F.ALT_MD5[n] for n in F.ERSETZT_H), 'Lesen: Stand wie erwartet (ALT)')
         # 1) Reproduktion: die alte Kette wirft bei den kaputten Zählern, nicht bei sauberen
         for i, (name, bad, ref, ea, eb) in enumerate(N.zaehler_faelle()):
             k = 100 + i
@@ -191,13 +201,13 @@ def ordnung_a(bindir):
         out = paket('ueb_s2h_probe.sql', 'UEB-S2H PROBELAUF bestanden')
         check(md5s(holen) == m and holen("select count(*) from pg_proc where proname in ('ueb_ganz', 'ueb_zaehler_zahl', 'ueb_zeit')") == '0', 'Probe ändert nichts')
         mm = re.search(r'Aufrufe nachher (\d+) ohne Fehler; vorher identisch (\d+), vorher mit Fehler (\d+)', out)
-        check(mm and int(mm.group(1)) > 100 and int(mm.group(2)) > 50 and int(mm.group(3)) >= 12, 'Probe meldet Aufrufe, identische und vorher fehlerhafte: ' + (mm.group(0) if mm else out[-600:]))
+        check(mm and int(mm.group(1)) > 80 and int(mm.group(2)) > 50 and int(mm.group(3)) >= 12, 'Probe meldet Aufrufe, identische und vorher fehlerhafte: ' + (mm.group(0) if mm else out[-600:]))
         probe_meldung = out[out.index('UEB-S2H PROBELAUF'):][:900]
         print('Probe-Meldung (Nachbau, kaputte Zähler vorhanden):', probe_meldung)
         # 3) Einspielen
         out = paket('ueb_s2h_einspielen.sql')
         m2 = md5s(holen)
-        check(all(m2[n] == F.NEU_MD5[n] for n in F.ERSETZT) and all(m2[k.split('.', 1)[1]] == v for k, v in MANIFEST.items() if k.split('.', 1)[1] not in F.ERSETZT), 'Einspielen: zehn Funktionen NEU, alle übrigen 35 unverändert')
+        check(all(m2[n] == F.NEU_MD5[n] for n in F.ERSETZT_H) and all(m2[k.split('.', 1)[1]] == v for k, v in MANIFEST.items() if k.split('.', 1)[1] not in F.ERSETZT_H), 'Einspielen: vier Funktionen NEU, alle übrigen 41 (auch die sechs von S2K) unverändert')
         check('UEB-S2H eingespielt' in out, out[-300:])
         check(holen("select string_agg(p.proname || ':' || p.provolatile::text, ',' order by p.proname) from pg_proc p where p.proname in ('ueb_ganz', 'ueb_zaehler_zahl', 'ueb_zeit') and p.pronamespace = 'schule'::regnamespace") == 'ueb_ganz:i,ueb_zaehler_zahl:i,ueb_zeit:s'
               and holen("select count(*) from pg_proc p where p.proname in ('ueb_ganz', 'ueb_zaehler_zahl', 'ueb_zeit') and p.pronamespace = 'schule'::regnamespace and p.proconfig = array['search_path=\"\"'] and not p.prosecdef") == '3', 'Hilfsfunktionen: immutable/stable, search_path leer, kein definer')
@@ -227,14 +237,14 @@ def ordnung_a(bindir):
             check(all((w['fragen'] is None) == (w['fragen_falsch'] is None) == (w['fragen_tipp'] is None) for w in w0), f'{name}: Fragenzahl, falsch, tipp zusammen gezählt oder zusammen nicht gezählt')
             check(b_sch == r_sch or name.startswith(('A schlecht', 'unbekannter')) or ea is not None or eb is not None, f'{name}: Schleifen wie Referenz')
             check(b_sch['anzahl'] == r_sch['anzahl'], f'{name}: Schleifen-Anzahl wie Referenz')
-        # 6) andere handgemachte Werte: nichts wirft (Zeit, Erlass, gezaehlt, Sterne, Sicherungen, Etappenliste, Klasse, Regelwert)
-        handgemacht(pg, holen, wirft, js, neu)
+        # 6) andere handgemachte Werte: nichts wirft in den vier Funktionen und im Überblick (Zeit, Erlass, gezaehlt, Sterne, Sicherungen, Regelgrenze); die K-Fälle werfen noch (Restrisiko, S2K)
+        handgemacht(pg, holen, wirft, js, neu, 'H')
         # 7) Zweitlauf, Probe nach dem Einspielen, Rücknahme
         check('schon eingespielt, nichts geändert' in paket('ueb_s2h_einspielen.sql'), 'Zweitlauf')
         paket('ueb_s2h_probe.sql', 'UEB-S2H PROBELAUF bestanden')
         out = paket('ueb_s2h_ruecknahme.sql')
         m3_ = md5s(holen)
-        check(m3_ == m and 'Rücknahme: 10 Funktionen' in out, 'Rücknahme stellt alle zehn Funktionen im Live-Wortlaut wieder her')
+        check(m3_ == m and 'Rücknahme: 4 Funktionen' in out, 'Rücknahme stellt alle vier Funktionen im Live-Wortlaut wieder her')
         check(holen("select count(*) from pg_proc where proname in ('ueb_ganz', 'ueb_zaehler_zahl', 'ueb_zeit')") == '3', 'Hilfsfunktionen bleiben (kein DROP)')
         check('Rücknahme: 0 Funktionen' in paket('ueb_s2h_ruecknahme.sql'), 'Rücknahme zweimal: nichts mehr zu tun')
         alt2 = momentaufnahme(holen, ALLE_KINDER)
@@ -251,13 +261,13 @@ def ordnung_a(bindir):
         md_h = md5s(holen)
         paket('ueb_s2h_einspielen.sql', 'nicht im geprüften Stand'); check(md5s(holen) == md_h, 'Abbruch bei fremder Hilfsfunktion ändert nichts')
         pg.sql('create or replace function ' + F.HILFEN['schule.ueb_zeit(text)']['kopf'].split('function ', 1)[1] + 'as $function$' + F.HILFEN['schule.ueb_zeit(text)']['text'] + '$function$;')
-        pg.sql("alter table schule.regel rename column wert to wert_x")
-        paket('ueb_s2h_einspielen.sql', 'Voraussetzung fehlt'); pg.sql("alter table schule.regel rename column wert_x to wert")
+        pg.sql("alter table schule.sterne rename column bezug to bezug_x")
+        paket('ueb_s2h_einspielen.sql', 'Voraussetzung fehlt'); pg.sql("alter table schule.sterne rename column bezug_x to bezug")
         # Teilzustand (eine Funktion schon NEU): Einspielen vervollständigt
         paket('ueb_s2h_ruecknahme.sql')
-        pg.sql(erz('wd_regel', F.NEU['wd_regel']))
+        pg.sql(erz('ueb_s1_r3', F.NEU['ueb_s1_r3']))
         paket('ueb_s2h_einspielen.sql')
-        check(all(md5s(holen)[n] == F.NEU_MD5[n] for n in F.ERSETZT), 'Teilzustand wird vervollständigt')
+        check(all(md5s(holen)[n] == F.NEU_MD5[n] for n in F.ERSETZT_H), 'Teilzustand wird vervollständigt')
         # 9) Zeit
         zeit(pg, holen)
         # 10) UEB-S3 NACH S2H: Probe und Einspielen gehen durch, `arten` fehlt bei den kaputten Zählern, sonst alles gleich
@@ -272,10 +282,78 @@ def ordnung_a(bindir):
         check(holen("select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')") == E3.stand()['karte2_neu'], 'S2H-Rücknahme lässt ueb_s2_karte (S3) unberührt')
         paket('ueb_s2h_einspielen.sql')
         check('schon eingespielt, nichts geändert' in paket('ueb_s3_einspielen.sql'), 'S3 Zweitlauf')
-        for f in ('wd_regel', 'ueb_s2_etappen'):
+        for f in F.ERSETZT_H:
             check(md5s(holen)[f] == F.NEU_MD5[f], 'S2H bleibt im Stand')
+        # 11) UEB-S2K (vorbereitet): nach S2H und S3
+        k_teil(pg, holen, wirft, paket, js)
     finally:
         pg.ende()
+
+
+def k_teil(pg, holen, wirft, paket, js):
+    """UEB-S2K (vorbereitet, nicht freigegeben): wird hier trotzdem vollständig getestet, damit die Arbeit nicht verloren geht. Stand: S2H und S3 eingespielt."""
+    m0 = md5s(holen)
+    vor = momentaufnahme(holen, ALLE_KINDER)
+    les = js((AUS / 'ueb_s2k_lesen.sql').read_text(encoding='utf-8'))
+    check(les['fehlende_funktionen'] == [] and les['hilfsfunktionen_vorhanden'] == ['schule.ueb_ganz(text)'] and all(les['funktionen'][f'schule.{n}({F.SIGNATUR[n]})']['md5_prosrc'] == F.ALT_MD5[n] for n in F.ERSETZT_K), 'S2K Lesen: Stand wie erwartet (ALT)')
+    out = paket('ueb_s2k_probe.sql', 'UEB-S2K PROBELAUF bestanden')
+    check(md5s(holen) == m0, 'S2K Probe ändert nichts')
+    mm = re.search(r'Aufrufe nachher (\d+) ohne Fehler; vorher identisch (\d+), vorher mit Fehler (\d+)', out)
+    check(mm and int(mm.group(1)) > 50 and int(mm.group(3)) == 0, 'S2K Probe meldet Aufrufe: ' + (mm.group(0) if mm else out[-500:]))
+    print('S2K-Probe-Meldung (Nachbau):', out[out.index('UEB-S2K PROBELAUF'):][:420])
+    out = paket('ueb_s2k_einspielen.sql')
+    m1 = md5s(holen)
+    check(all(m1[n] == F.NEU_MD5[n] for n in F.ERSETZT_K) and all(m1[k.split('.', 1)[1]] == m0[k.split('.', 1)[1]] for k in MANIFEST if k.split('.', 1)[1] not in F.ERSETZT_K), 'S2K Einspielen: sechs Funktionen NEU, alle übrigen unverändert (auch S2H und S3)')
+    nach = momentaufnahme(holen, ALLE_KINDER)
+    unterschied = [k for k in vor if vor[k] != nach[k]]
+    check(not unterschied, f'S2K: ALT und NEU Byte für Byte gleich bei gültigen Daten ({len(vor)} Aufrufe); abweichend: {unterschied}')
+    for k in ALLE_KINDER:
+        check(nach[f'karte_k:{k}'] == nach[f'reise_karte:{k}'], f'S2K: Kind-Ansicht = reise_karte, Kind {k}')
+    # alle Handfälle, alle Funktionen: nichts wirft mehr
+    handgemacht(pg, holen, wirft, js, nach, 'K')
+    # Wirkung: Regelwerte ungültig -> Standard; "7" als Text zählt; 7.0 zählt
+    pg.sql("update schule.regel set wert = '\"abc\"' where schluessel = 'wdh_runde_max'")
+    check(holen("select schule.wd_regel('wdh_runde_max', 7)") == '7', 'wd_regel: Text -> Standard')
+    pg.sql("update schule.regel set wert = '\"9\"' where schluessel = 'wdh_runde_max'")
+    check(holen("select schule.wd_regel('wdh_runde_max', 7)") == '9', 'wd_regel: Zahl als Text zählt wie bisher')
+    pg.sql("update schule.regel set wert = '9.0' where schluessel = 'wdh_runde_max'")
+    check(holen("select schule.wd_regel('wdh_runde_max', 7)") == '9', 'wd_regel: 9.0 zählt wie bisher')
+    pg.sql("update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'")
+    pg.sql("update schule.einheit set inhalt = '{\"etappen\": 5}' where id = 20")
+    a = holen('select schule.reise_karte(1)::text')
+    pg.sql("update schule.einheit set inhalt = '{\"etappen\": []}' where id = 20")
+    check(a == holen('select schule.reise_karte(1)::text'), 'S2K: Etappenliste keine Liste = leere Liste (Kind-Ansicht)')
+    pg.sql("update schule.einheit set inhalt = '{\"etappen\": [{\"lernziel\": \"a\", \"titel\": \"A2\"}, {\"lernziel\": \"b\", \"titel\": \"B2\"}]}' where id = 20")
+    check(momentaufnahme(holen, ALLE_KINDER) == nach, 'S2K: nach dem Zurücksetzen alles wie vorher')
+    # die Prüfkarten mit kaputten Zählern: Überblick wirft nicht (S2H + S3 + S2K)
+    for i in range(len(N.zaehler_faelle())):
+        check(not wirft(f'select schule.ueb_s2_karte(true, {100 + i})')[0], f'S2K+S2H+S3: Prüfkarte {100 + i} wirft nicht')
+    # Zweitlauf, Probe danach, Rücknahme, Abbrüche, Teilzustand
+    check('schon eingespielt, nichts geändert' in paket('ueb_s2k_einspielen.sql'), 'S2K Zweitlauf')
+    paket('ueb_s2k_probe.sql', 'UEB-S2K PROBELAUF bestanden')
+    out = paket('ueb_s2k_ruecknahme.sql')
+    check(md5s(holen) == m0 and 'Rücknahme: 6 Funktionen' in out, 'S2K Rücknahme stellt alle sechs Funktionen im Live-Wortlaut wieder her')
+    check(holen("select count(*) from pg_proc where proname = 'ueb_ganz'") == '1', 'S2K: Hilfsfunktion bleibt (kein DROP)')
+    check('Rücknahme: 0 Funktionen' in paket('ueb_s2k_ruecknahme.sql'), 'S2K Rücknahme zweimal')
+    check(momentaufnahme(holen, ALLE_KINDER) == vor, 'S2K nach Rücknahme alle Antworten wie vorher')
+    pg.sql("create or replace function schule.wd_regel(p text, p_std integer) returns integer language sql stable set search_path to '' as $$ select p_std $$;")
+    fremd = md5s(holen)
+    paket('ueb_s2k_einspielen.sql', 'nichts geändert'); paket('ueb_s2k_ruecknahme.sql', 'nichts geändert'); paket('ueb_s2k_probe.sql', 'nichts geändert')
+    check(md5s(holen) == fremd, 'S2K Abbruch bei fremdem Stand ändert nichts')
+    pg.sql(erz('wd_regel', F.ALT['wd_regel']))
+    pg.sql("alter table schule.thema rename column klasse_fest to kf_x")
+    paket('ueb_s2k_einspielen.sql', 'Voraussetzung fehlt'); pg.sql("alter table schule.thema rename column kf_x to klasse_fest")
+    check(md5s(holen) == m0, 'S2K Abbrüche haben nichts geändert')
+    pg.sql(erz('reise_karte', F.NEU['reise_karte']))
+    paket('ueb_s2k_einspielen.sql')
+    check(all(md5s(holen)[n] == F.NEU_MD5[n] for n in F.ERSETZT_K), 'S2K Teilzustand wird vervollständigt')
+    # K-Rücknahme berührt H und S3 nicht; H-Rücknahme berührt K nicht (ueb_ganz bleibt, beide unabhängig)
+    paket('ueb_s2h_ruecknahme.sql')
+    check(all(md5s(holen)[n] == F.NEU_MD5[n] for n in F.ERSETZT_K) and all(md5s(holen)[n] == F.ALT_MD5[n] for n in F.ERSETZT_H), 'S2H-Rücknahme lässt S2K unberührt')
+    paket('ueb_s2h_einspielen.sql')
+    paket('ueb_s2k_ruecknahme.sql')
+    check(all(md5s(holen)[n] == F.NEU_MD5[n] for n in F.ERSETZT_H) and all(md5s(holen)[n] == F.ALT_MD5[n] for n in F.ERSETZT_K), 'S2K-Rücknahme lässt S2H unberührt')
+    check(holen("select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')") == E3.stand()['karte2_neu'], 'S2K berührt ueb_s2_karte (S3) nie')
 
 
 def s3_pruefen(js, holen, wirft, vor, vorkind):
@@ -296,13 +374,21 @@ def s3_pruefen(js, holen, wirft, vor, vorkind):
     check(n_ohne >= 10, f'S3: bei kaputten Zählern fehlt arten ({n_ohne} Kinder)')
 
 
-def handgemacht(pg, holen, wirft, js, neu):
+def handgemacht(pg, holen, wirft, js, neu, modus):
     """Weitere kaputte gespeicherte Werte (je einzeln gesetzt, dann zurück): nichts darf werfen."""
-    def alle_ok(text):
+    H_FUNK = ('ueb_s2_karte(true, %d)', 'ueb_s2_etappen(%d)', 'ueb_s2_schleifen(%d)', 'ueb_s1_wdh_tage(%d)', 'ueb_s1_r3(%d)')
+    ALLE_FUNK = H_FUNK + ('ueb_s2_karte(false, %d)', 'reise_karte(%d)', 'nachbessern(%d)', 'rk_d_basis(%d)')
+
+    def alle_ok(text, funk):
         for k in (1, 2, 3, 5):
-            for f in ('ueb_s2_karte(true, %d)' % k, 'ueb_s2_karte(false, %d)' % k, 'ueb_s2_etappen(%d)' % k, 'ueb_s2_schleifen(%d)' % k, 'ueb_s1_wdh_tage(%d)' % k, 'reise_karte(%d)' % k, 'nachbessern(%d)' % k, 'rk_d_basis(%d)' % k):
+            for f in funk:
+                f = f % k
                 w, msg = wirft(f'select schule.{f}')
                 check(not w, f'{text}: schule.{f} wirft ({msg})')
+    H_PRAEFIX = ('landung', 'wdh_erlass', 'gezaehlt', 'Sterne', 'Rückwirkungs', 'R3-', 'Regelwerte an der Grenze', 'Regelwert 2147483647')
+    # Restrisiken, die UEB-S2H bewusst NICHT schließt (Auslöser nur von Hand; heute kein solcher Wert): mindestens eine dieser Funktionen wirft dann noch
+    RESTRISIKO = {'Etappenliste keine Liste (Zahl)': ['reise_karte(1)'], 'Etappenliste Objekt/Text, Inhalt Liste': ['reise_karte(1)'], 'klasse_fest Text/riesig': ['rk_d_basis(1)', 'rk_d_basis(2)', 'rk_d_basis(3)'],
+                  'Regelwerte Text/Bruch/riesig/Boolean/Liste': ["wd_regel('wdh_runde_min', 7)"]}
     faelle = [
         ("landung.am Unsinn", "update schule.karte_stand set landung = '{\"am\": \"kaputt\", \"wieder_gelandet\": false}' where lernender_id = 1 and lernziel = 'a' and einheit_id = 10", "update schule.karte_stand set landung = '{\"am\": \"2026-12-05T10:00:00+00:00\", \"wieder_gelandet\": false}' where lernender_id = 1 and lernziel = 'a' and einheit_id = 10"),
         ("landung.am 2026-13-45", "update schule.karte_stand set landung = '{\"am\": \"2026-13-45T00:00:00Z\", \"wieder_gelandet\": \"vielleicht\"}' where lernender_id = 1 and lernziel = 'b' and einheit_id = 10", "update schule.karte_stand set landung = '{\"am\": \"2026-12-05T10:00:00+00:00\", \"wieder_gelandet\": false}' where lernender_id = 1 and lernziel = 'b' and einheit_id = 10"),
@@ -327,12 +413,25 @@ def handgemacht(pg, holen, wirft, js, neu):
          "update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'; update schule.regel set wert = '6' where schluessel = 'wdh_runde_min'; update schule.regel set wert = '2' where schluessel = 'wdh_spruenge_max'; update schule.regel set wert = '2' where schluessel = 'wdh_erlass_direkt'; update schule.regel set wert = '1' where schluessel = 'wdh_erlass_sauber'; update schule.regel set wert = '1' where schluessel = 'wdh_runde_teiler'"),
     ]
     tabellen = ('karte_stand', 'sterne', 'wdh_rueckwirkung_sicherung', 'wdh_zurueckgabe_sicherung', 'einheit', 'thema', 'regel')
+    pg.sql('; '.join(f'drop table if exists public.bak_{t}' for t in tabellen))
     pg.sql('; '.join(f'create table public.bak_{t} as select * from schule.{t}' for t in tabellen))
     wieder = '; '.join(f'truncate schule.{t}; insert into schule.{t} select * from public.bak_{t}' for t in tabellen)
+    gepr = {'rest': 0, 'ok': 0}
     for text, setzen, _zurueck in faelle:
         pg.sql(setzen)
-        alle_ok(text)
+        if modus == 'H':
+            if text.startswith(H_PRAEFIX):
+                alle_ok(text, H_FUNK); gepr['ok'] += 1
+            elif text in RESTRISIKO:
+                check(any(wirft(f'select schule.{f}')[0] for f in RESTRISIKO[text]), f'Restrisiko (nur S2K) bleibt dokumentiert offen: {text}'); gepr['rest'] += 1
+        else:
+            alle_ok(text, ALLE_FUNK); gepr['ok'] += 1
         pg.sql(wieder)
+    if modus == 'H':
+        check(gepr['ok'] >= 12 and gepr['rest'] == 4, f'S2H-Fälle geprüft: {gepr}')
+        check(momentaufnahme(holen, ALLE_KINDER) == neu, 'nach den Handfällen und dem Zurücksetzen: Antworten wie vorher')
+        pg.sql('; '.join(f'drop table public.bak_{t}' for t in tabellen))
+        return
     # Wirkung: Regelwerte ungültig -> Standard; "7" als Text zählt; 7.0 zählt
     pg.sql("update schule.regel set wert = '\"abc\"' where schluessel = 'wdh_runde_max'")
     check(holen("select schule.wd_regel('wdh_runde_max', 7)") == '7', 'wd_regel: Text -> Standard')
@@ -350,6 +449,7 @@ def handgemacht(pg, holen, wirft, js, neu):
     # nach allem Zurücksetzen: Kinder 1-4 wie vorher
     pg.sql(wieder)
     check(momentaufnahme(holen, ALLE_KINDER) == neu, 'nach den Handfällen und dem Zurücksetzen: Antworten wie vorher')
+    pg.sql('; '.join(f'drop table public.bak_{t}' for t in tabellen))
 
 
 def zeit(pg, holen):
@@ -378,7 +478,11 @@ def ordnung_b(bindir):
         holen, wirft, paket, js = werkzeug(pg)
         aufbau(pg, False)
         paket('ueb_s3_einspielen.sql')
+        # S3 -> S2K -> S2H (jede Reihenfolge): erst S2K allein (ohne S2H)
+        vor0 = momentaufnahme(holen, ALLE_KINDER)
+        paket('ueb_s2k_probe.sql', 'UEB-S2K PROBELAUF bestanden'); paket('ueb_s2k_einspielen.sql')
         vor1 = momentaufnahme(holen, ALLE_KINDER)
+        check(vor0 == vor1, 'Reihenfolge S3 -> S2K: alle Antworten Byte für Byte gleich')
         paket('ueb_s2h_probe.sql', 'UEB-S2H PROBELAUF bestanden')
         paket('ueb_s2h_einspielen.sql')
         nach1 = momentaufnahme(holen, ALLE_KINDER)
@@ -391,7 +495,7 @@ def ordnung_b(bindir):
             check(not wirft(f'select schule.ueb_s2_karte(true, {k})')[0] and 'kontinente' in vor[k] and 'wdh_tage' in vor[k], f'Überblick komplett, Kind {k}')
         # Rücknahme S2H (alles zurück) bei S3: die alte Kette wirft wieder (Beleg, dass S2H die Wirkung ist); danach wieder einspielen
         paket('ueb_s2h_ruecknahme.sql')
-        check(wirft('select schule.ueb_s2_karte(true, 100)')[0], 'ohne S2H wirft die Kette wieder (S2H ist die Ursache der Heilung)')
+        check(wirft('select schule.ueb_s2_karte(true, 100)')[0], 'ohne S2H wirft die Kette wieder (S2H ist die Ursache der Heilung; S2K allein heilt den Zähler nicht)')
         paket('ueb_s2h_einspielen.sql')
         check(not wirft('select schule.ueb_s2_karte(true, 100)')[0], 'mit S2H wirft sie nicht')
     finally:

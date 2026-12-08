@@ -167,6 +167,10 @@ def paket(probe, seit=SEIT):
     fk = [(PRUEF, KOPF_PRUEF, pruefung_text(seit), KOMM_PRUEF, st['pruefung']), (ARTEN, KOPF_ARTEN, arten_text(), KOMM_ARTEN, st['arten'])]
     s = f"""-- UEB-S3 – Überblick: Lesefeld `arten` „Aufgaben nach Art“ ({titel}). Setzt UEB-S1 und UEB-S2 voraus.
 -- Erzeugt von tools/tests/ueb_s3_einspielen.py – nicht von Hand ändern. Test: tools/tests/ueb_s3_test.py. Format: inhalte/plan/ueberblick-arten-entwurf.md.
+-- ZUSICHERUNG (genau so gemeint): Nach UEB-S2H + UEB-S3 kann ein unbrauchbarer Wert in karte_stand.wdh_fragen und in den übrigen von ueb_s2_etappen, ueb_s2_schleifen, ueb_s1_r3 und ueb_s1_wdh_tage gelesenen
+-- Feldern (wdh_erlass, landung, gezaehlt, Sterne-Bezug, Sicherungstabellen) den Eltern-Überblick nicht mehr abbrechen. UEB-S3 selbst liest nur über seine Prüfung (wirft nie, sonst fehlt `arten`).
+-- NICHT abgedeckt, bekannte Restrisiken (heute gibt es keinen solchen Wert): einheit.inhalt.etappen keine Liste (reise_karte, auch Kind-Ansicht) -> UEB-S2K; thema.klasse_fest (rk_d_basis) -> UEB-S2K;
+-- Regelwerte von Hand als Bruch/Text (wd_regel-Restzweig) -> UEB-S2K; Zeitzonen-Text (lernender/lerntag.zeitzone) -> späteres CHECK-Paket. Belege: inhalte/plan/ueb-s2h-kette.md.
 -- Neu (nur lesen, jit off): schule.ueb_s3_pruefung(bigint) (md5(prosrc) {st['pruefung']}), schule.ueb_s3_arten(bigint) (md5(prosrc) {st['arten']}). Beide werfen nie; ohne verlässliche Aufteilung liefert ueb_s3_arten NULL.
 -- Ersetzt GENAU EINE Funktion: schule.ueb_s2_karte(boolean, bigint) – md5(prosrc) {ALT_MD5} (UEB-S2, live) -> {st['karte2_neu']} (hängt `arten` an die Leiter-Antwort, nur wenn ueb_s3_arten nicht NULL ist; sonst fehlt das Feld).
 -- api.schule_reise_karte, schule.ueb_s1_karte, schule.reise_karte, alle übrigen ueb_s1_*/ueb_s2_*-Funktionen, schreibende Funktionen, Regeln, Tabellen und Edge bleiben unberührt. Kein Index.

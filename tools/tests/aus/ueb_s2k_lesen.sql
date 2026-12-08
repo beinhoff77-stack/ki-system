@@ -1,0 +1,11 @@
+-- STATUS: vorbereitet, NICHT zur Einspielung freigegeben. Betrifft die Kind-Ansicht (reise_karte) und den zentralen Regelleser (wd_regel). Auslöser wären nur von Hand geschriebene unbrauchbare Werte
+-- in einheit.inhalt, thema.klasse_fest bzw. schule.regel (heute gibt es keinen, laut SELECT-Vergleich). Erst nach ausdrücklicher Freigabe durch den Projektleiter einspielen.
+-- UEB-S2K: Stand vor dem Einspielen – REINE SELECT-Abfrage, ändert nichts. Erzeugt von tools/tests/ueb_s2k_einspielen.py.
+-- Erwartet: je Funktion md5_prosrc = ALT (siehe ueb_s2k_einspielen.sql, Kopfzeilen); Hilfsfunktionen noch nicht vorhanden; fehlende_funktionen leer.
+select jsonb_build_object(
+  'funktionen', (select coalesce(jsonb_object_agg(f, jsonb_build_object('md5_prosrc', md5(p.prosrc), 'md5_funktionstext', md5(pg_get_functiondef(p.oid)))), '{}'::jsonb) from unnest(array['schule.reise_karte(bigint)', 'schule.rk_d_basis(bigint)', 'schule.nachbessern(bigint)', 'schule.etappen_alle(bigint)', 'schule.stufe_etappen(bigint, bigint)', 'schule.wd_regel(text, integer)']) f join pg_proc p on p.oid = to_regprocedure(f)),
+  'erwartet_alt', '{"reise_karte": "d7a3435adbf84012d047132fb66fe50a", "rk_d_basis": "3508f92d73c60ec404f339692b80c65b", "nachbessern": "ade8c7fa67ad1d49bc4270ecdde6ee89", "etappen_alle": "bdef056786b316314e622e99ef1fe92a", "stufe_etappen": "fcf2e8e6eaca11f593c8b76f934e3c66", "wd_regel": "b2e045da0269f7c06d0c89e96fea1dcf"}',
+  'fehlende_funktionen', (select coalesce(jsonb_agg(f), '[]'::jsonb) from unnest(array['schule.reise_karte(bigint)', 'schule.rk_d_basis(bigint)', 'schule.nachbessern(bigint)', 'schule.etappen_alle(bigint)', 'schule.stufe_etappen(bigint, bigint)', 'schule.wd_regel(text, integer)', 'schule.ueb_s2_karte(boolean, bigint)', 'schule.ueb_s1_karte(boolean, bigint)', 'api.schule_reise_karte(text, jsonb)', 'schule.versuch_wertung(schule.versuch)', 'schule.karte_ziel(bigint, text)', 'schule.ueb_s2_spruenge(bigint)', 'schule.ueb_s2_wdh_tage(bigint)', 'schule.thema_stufe(bigint, bigint)']) f where to_regprocedure(f) is null),
+  'hilfsfunktionen_vorhanden', (select coalesce(jsonb_agg(f), '[]'::jsonb) from unnest(array['schule.ueb_ganz(text)']) f where to_regprocedure(f) is not null),
+  'kinder', (select count(*) from schule.lernender l where l.aktiv)
+)::text ueb_s2h;

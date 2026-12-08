@@ -4,6 +4,33 @@ Stand 8.12.2026. Lebender Quelltext aller 45 Funktionen der Kette aus `pg_proc` 
 
 Kette: `api.schule_reise_karte` -> `ueb_s1_karte` -> `ueb_s2_karte` -> `reise_karte` (Kind- und Leiter-Basis); nur für Eltern/Lehrer zusätzlich `ueb_s2_etappen` (-> `ueb_s1_r3`, `ueb_s2_spruenge`, `versuch_wertung`, `karte_ziel`, `karte_wdh_in`, `lern_datum`) und `ueb_s2_wdh_tage` (-> `ueb_s1_wdh_tage`, `ueb_s2_schleifen`). Unter `reise_karte`: `rk_d_basis`, `thema_stufe`, `stufe_etappen`, `etappen_alle`, `nachbessern`(`_start`, `_folge_noetig`), `pflicht_lernziele` und kleine Hilfen.
 
+## Aufteilung in zwei Pakete (Entscheidung des Projektleiters, 8.12.2026)
+- **UEB-S2H** (zur Einreichung): vier Funktionen, die NUR im Eltern-/Lehrer-Pfad laufen: `ueb_s2_etappen`, `ueb_s2_schleifen`, `ueb_s1_r3`, `ueb_s1_wdh_tage`; dazu die Hilfsfunktionen `ueb_ganz`, `ueb_zaehler_zahl`, `ueb_zeit`. Datei: `supabase/migrations/20270103_ueb_s2h.sql`.
+- **UEB-S2K** (vorbereitet, NICHT zur Einspielung freigegeben; betrifft Kind-Ansicht und zentralen Regelleser): `reise_karte`, `rk_d_basis`, `nachbessern`, `etappen_alle`, `stufe_etappen`, `wd_regel`; Hilfsfunktion nur `ueb_ganz` (gleicher Text wie in S2H, beide Pakete dürfen sie anlegen). Datei: `supabase/migrations/20270104_ueb_s2k.sql` (Dateikopf mit Freigabehinweis). Auslöser wären nur von Hand geschriebene unbrauchbare Werte in `einheit.inhalt`, `thema.klasse_fest` bzw. `schule.regel`.
+- S2H, S2K und UEB-S3 sind voneinander unabhängig (alle Reihenfolgen getestet). Dieselbe Erzeugerdatei und dasselbe Testskript (`ueb_s2h_einspielen.py`, `ueb_s2h_test.py`, Teil S2K) bauen und prüfen beide.
+
+### Beleg „nur Eltern-Pfad“ (Aufrufgraph, live gelesen)
+Gesucht in `pg_proc.prosrc` ALLER Funktionen (alle Schemas), in Sichten, Triggern, Richtlinien und `cron.job` (nur SELECT):
+| Funktion | wird aufgerufen von (ganz live) | Pfad |
+|---|---|---|
+| `ueb_s2_etappen` | nur `ueb_s2_karte`, und zwar NACH `if not coalesce(p_leiter, false) then return v; end if;` (Kind-Pfad kehrt vorher mit `reise_karte` zurück) | nur Leiter |
+| `ueb_s2_schleifen` | nur `ueb_s2_wdh_tage` | nur Leiter (`ueb_s2_wdh_tage` wird nur in `ueb_s2_karte` nach demselben Return aufgerufen) |
+| `ueb_s1_wdh_tage` | nur `ueb_s2_wdh_tage` | nur Leiter |
+| `ueb_s1_r3` | `ueb_s2_etappen` und `ueb_s1_etappen` (siehe unten) | nur Leiter |
+Kein Treffer in `karte_buchen`, `landung_speichern`, `karte_wdh_ereignis`, Triggern (`karte_wdh_zaehler` u. a.), Üben/Tests, `reise_karte` oder einer anderen Funktion, Sicht, Richtlinie, Cron-Aufgabe. Rückwärts: `ueb_s2_karte` wird nur von `ueb_s1_karte` aufgerufen, diese nur von `api.schule_reise_karte`; alle drei sind für `anon`/`authenticated` nicht direkt ausführbar.
+**Nebenbefund:** `schule.ueb_s1_etappen(bigint)` (md5 prosrc `58d9a5d3dbfa679c5bc918cf8d42b404`) ist ein toter Rest aus UEB-S1: derselbe Quelltext mit den alten Casts (`wdh_erlass.erlassen`, `landung.am`, `wdh_stufe`), von NIEMANDEM aufgerufen, für `anon`/`authenticated` nicht ausführbar. Nicht gehärtet (nicht in der Kette); kann bei Gelegenheit ersatzlos gelöscht werden.
+
+## Zusicherung (präzise)
+**Nach UEB-S2H + UEB-S3 kann ein unbrauchbarer Wert in `karte_stand.wdh_fragen` und in den übrigen von den vier Funktionen gelesenen Feldern (`wdh_erlass`, `landung`, `gezaehlt`, Sterne-Bezug, Sicherungstabellen `wdh_rueckwirkung_sicherung`/`wdh_zurueckgabe_sicherung`) den Eltern-Überblick nicht mehr abbrechen.**
+NICHT abgedeckt, bekannte Restrisiken:
+| Restrisiko | Wer schreibt den Wert | Heute ein solcher Wert? | Schließt |
+|---|---|---|---|
+| `einheit.inhalt.etappen` keine Liste (trifft `reise_karte`, also auch die Kind-Ansicht; vorbestehend) | Importfunktionen (ohne Listenprüfung) oder von Hand | nein (SELECT-Vergleich: 105 von 105 Listen) | UEB-S2K |
+| `thema.klasse_fest` mit Text/riesiger Zahl (`rk_d_basis`) | `thema_teilen_ausfuehren`/`tl_teilen` aus handgemachtem Plan, ohne Prüfung | nein (173 Werte, alle gültig) | UEB-S2K |
+| `regel.wert` von Hand als Bruch/Text/zu große Zahl (`wd_regel`-Restzweig; trifft auch `ueb_s1_wdh_tage` über `wd_regel`) | nur SQL (die Seite prüft über `einst_setzen` gegen den Katalog; „innere Regeln“ nur per SQL) | nein (die 38 von `wd_regel` gelesenen Schlüssel alle gültig) | UEB-S2K |
+| Zeitzonen-Text `lernender.zeitzone`/`lerntag.zeitzone` (ungültiger Name wirft in `at time zone`) | Anmeldung/Einstellungen bzw. `lerntag_aus_versuch` aus `lernender.zeitzone`, ohne CHECK | nein (0 ungültige) | späteres CHECK-Paket (z. B. gegen `pg_timezone_names`), schreibend, nicht Teil von S2H/S2K |
+Hinweis: Hängt eine dieser Auslöser-Zeilen schon in der Kind-Ansicht (`reise_karte`), bricht auch `ueb_s2_karte(true, …)` ab, weil sie `reise_karte` aufruft. Die Selbstprüfung von S2H überspringt dann nur diesen Teil (Kind-Ansicht ist nicht Sache von S2H); der Test zeigt, dass diese vier Fälle nach S2H allein noch werfen (dokumentiertes Restrisiko) und nach S2K nicht mehr.
+
 ## Wer schreibt die gespeicherten Werte
 | Wert | Schreiber | Prüfung davor |
 |---|---|---|
@@ -45,9 +72,9 @@ Bewertung: **werfen** = kann bei einem unerwarteten, aber gültigen JSON-/Textwe
 
 Rest ausdrücklich NICHT JSON und nicht Teil von UEB-S2H: `lernender.zeitzone`/`lerntag.zeitzone` sind freier Text ohne CHECK; ein ungültiger Zonenname würde in `at time zone` werfen (live: 0 ungültige von allen Werten). `lerntag.zeitzone` schreibt nur `lerntag_aus_versuch` aus `lernender.zeitzone`. Vorschlag (eigenes, schreibendes Paket): CHECK gegen `pg_timezone_names`.
 
-## Was UEB-S2H ändert
+## Was UEB-S2H und UEB-S2K ändern (Diff unten; S2H = die ersten vier Funktionen, S2K = die übrigen sechs)
 Drei Hilfsfunktionen (neu, nur lesend, werfen nie, `search_path` leer, für `public`/`anon`/`authenticated` gesperrt): `schule.ueb_ganz(text)` (1 bis 7 Ziffern -> int, sonst NULL), `schule.ueb_zaehler_zahl(jsonb)` (JSON-Zahl, ganzzahlig, 0 bis 1 000 000; fehlend/JSON null = 0 wie bisher; sonst NULL), `schule.ueb_zeit(text)` (ISO-Zeit, sonst NULL, mit Ausnahmefang).
-Zehn Funktionen ersetzt, nur an den Lese-/Cast-Stellen (Diff unten). Verhalten bei einem unzuverlässigen Zähler: die Etappe bleibt, die Fragenzahl dieser Wiederholung (`fragen`, `fragen_falsch`, `fragen_tipp` zusammen) ist `null` = „nicht gezählt“ (die App zeigt den Haken); bei den Schleifen zählt dieser Buchstabe nicht mit. Ungültige Zeit oder Nicht-Liste: wie „nicht vorhanden“. Regelwert unbrauchbar: Standardwert des Aufrufers. Sonst bleibt jede Antwort Byte für Byte gleich.
+Zehn Funktionen ersetzt (vier in S2H, sechs in S2K), nur an den Lese-/Cast-Stellen (Diff unten). Verhalten bei einem unzuverlässigen Zähler: die Etappe bleibt, die Fragenzahl dieser Wiederholung (`fragen`, `fragen_falsch`, `fragen_tipp` zusammen) ist `null` = „nicht gezählt“ (die App zeigt den Haken); bei den Schleifen zählt dieser Buchstabe nicht mit. Ungültige Zeit oder Nicht-Liste: wie „nicht vorhanden“. Regelwert unbrauchbar: Standardwert des Aufrufers. Sonst bleibt jede Antwort Byte für Byte gleich.
 
 ## Diff (alt -> neu)
 ### ueb_s2_etappen
@@ -147,3 +174,5 @@ Zehn Funktionen ersetzt, nur an den Lese-/Cast-Stellen (Diff unten). Verhalten b
 - Nachbau (lokales PostgreSQL, `tools/tests/ueb_s2h_test.py`): 45 Funktionen im LIVE-Wortlaut (md5 geprüft), Tabellen aus dem Live-Katalog, erfundene Daten. ALT und NEU Byte für Byte gleich für gültige Daten (Kinder mit sitzenden, erlassenen, per Flugtest bestandenen, wieder geöffneten, abgelegten, gesetzten Etappen, R3-Rückgabe, Rückwirkung, Etappen ohne Zähler) auf allen geänderten Pfaden. Negativfälle (jeder einzeln auf einer sitzenden Etappe mit `sitzt_am`): `richtig` 2147483648, 1e30, -1, 1.5, Text, Boolean, null, Dezimalform 3.0, 1000001; Buchstabe als Liste/Zahl; `wdh_fragen` als Liste/Zahl/null; unbekannter Buchstabe; ein Buchstabe schlecht und einer gut; drei Höchstwerte (1 000 000) in A und in A–E: `ueb_s2_etappen`, `ueb_s2_schleifen`, `ueb_s2_karte(true, …)` werfen nicht, alle übrigen Felder und Etappen sind bis auf die Fragenzahl identisch mit dem Lauf ohne den Wert, Kind-Ansicht unverändert. Dazu handgemachte Werte an allen übrigen Stellen (Zeiten, Erlass, `gezaehlt`, Sterne-Bezug, Sicherungen, Etappenliste keine Liste, Bewertung, Klasse, Regelwerte inklusive Grenzwerte).
 - Mit UEB-S3 in beiden Reihenfolgen: Überblick komplett, nur `arten` fehlt bei kaputten Zählern; S3 allein (ohne S2H) bricht an der alten Kette ab.
 - Echte Datenbank (nur SELECT, `tools/tests/aus/ueb_s2h_vergleich.sql`): alter und neuer Ausdruck über alle gespeicherten Werte: 0 Abweichungen an jeder Stelle (175 `karte_stand`-Zeilen, davon 23 Zähler-Einträge A–E; 741 `gezaehlt`-Zeiten; 81 `landung.am`; 317 Sterne-Bezüge; 77 + 11 Sicherungszeilen; 105 Einheiten; 173 Klassenwerte; 38 Regelwerte).
+- Nach der Aufteilung (Test `tools/tests/ueb_s2h_test.py`, 1304 Prüfungen, OK; `ueb_s3_test.py` 196 Prüfungen, OK): S2H allein heilt die Zähler-/Zeit-/Erlass-/Sicherungsfälle (Überblick wirft nicht, bis auf die Fragenzahl der betroffenen Wiederholung byte-gleich); die vier K-Restrisiken werfen nach S2H allein noch (dokumentiert), nach S2K nicht mehr. Reihenfolgen S2H -> S3 -> S2K und S3 -> S2K -> S2H getestet; Rücknahme von S2H lässt S2K und S3 unberührt und umgekehrt.
+- Echte Datenbank, nur SELECT: `ueb_s2h_vergleich.sql` (zehn Stellen) und `ueb_s2k_vergleich.sql` (klasse_fest 173, einheit.etappen 105, regel 38): überall 0 Abweichungen, 0 neu_null. Live-Stand der zehn Funktionen unverändert (alle ALT, keine Hilfsfunktionen, kein UEB-S3).

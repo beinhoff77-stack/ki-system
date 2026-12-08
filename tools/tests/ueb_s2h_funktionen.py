@@ -72,7 +72,13 @@ end;
 }
 
 # ---- ersetzte Funktionen ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ERSETZT = ['ueb_s2_etappen', 'ueb_s2_schleifen', 'ueb_s1_r3', 'ueb_s1_wdh_tage', 'reise_karte', 'rk_d_basis', 'nachbessern', 'etappen_alle', 'stufe_etappen', 'wd_regel']
+# Aufteilung (Entscheidung des Projektleiters): UEB-S2H = nur Funktionen im reinen Eltern-/Lehrer-Pfad (nie im Kind-Pfad, nie in einem schreibenden Weg);
+# UEB-S2K = die übrigen sechs (Kind-Ansicht, zentraler Regelleser) – vorbereitet, NICHT zur Einspielung freigegeben.
+ERSETZT_H = ['ueb_s2_etappen', 'ueb_s2_schleifen', 'ueb_s1_r3', 'ueb_s1_wdh_tage']
+ERSETZT_K = ['reise_karte', 'rk_d_basis', 'nachbessern', 'etappen_alle', 'stufe_etappen', 'wd_regel']
+ERSETZT = ERSETZT_H + ERSETZT_K
+HILFEN_H = ['schule.ueb_ganz(text)', 'schule.ueb_zaehler_zahl(jsonb)', 'schule.ueb_zeit(text)']
+HILFEN_K = ['schule.ueb_ganz(text)']   # rk_d_basis nutzt nur ueb_ganz (selber Text wie in S2H: beide Pakete dürfen die Hilfsfunktion anlegen, in beliebiger Reihenfolge)
 SIGNATUR = {'ueb_s2_etappen': 'bigint', 'ueb_s2_schleifen': 'bigint', 'ueb_s1_r3': 'bigint', 'ueb_s1_wdh_tage': 'bigint', 'reise_karte': 'bigint', 'rk_d_basis': 'bigint',
             'nachbessern': 'bigint', 'etappen_alle': 'bigint', 'stufe_etappen': 'bigint, bigint', 'wd_regel': 'text, integer'}
 

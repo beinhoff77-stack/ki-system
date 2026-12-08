@@ -24,7 +24,7 @@ def zeit(x):
     return f"(case when ({x}) ~ '^[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}' then ({x})::timestamptz end)"
 
 
-def vergleich():
+def vergleich(h=True):
     def zeile(name, quelle, alt, neu, wo='true'):
         return (f"  select {name!r}::text stelle, count(*) zeilen, count(*) filter (where ({alt}) is distinct from ({neu})) abweichungen, count(*) filter (where ({neu}) is null) neu_null\n"
                 f"    from {quelle} where {wo}")
@@ -67,6 +67,7 @@ def vergleich():
               "case jsonb_typeof(r.wert) when 'number' then case when (r.wert #>> '{}')::numeric = trunc((r.wert #>> '{}')::numeric) and abs((r.wert #>> '{}')::numeric) <= 999999999 then (r.wert #>> '{}')::numeric::int end "
               "when 'string' then case when (r.wert #>> '{}') ~ '^-?[0-9]{1,9}$' then (r.wert #>> '{}')::int end end", "jsonb_typeof(r.wert) in ('number', 'string') and r.schluessel in (" + ', '.join("'" + k + "'" for k in WD_REGEL_SCHLUESSEL) + ")"),
     ]
-    return ("-- UEB-S2H: Gleichheitsprüfung auf der echten Datenbank – REINE SELECT-Abfrage, ändert nichts. Erzeugt von tools/tests/ueb_s2h_vergleich.py.\n"
+    teile = teile[:10] if h else teile[10:]
+    return (("" if h else "-- STATUS: vorbereitet, NICHT zur Einspielung freigegeben (UEB-S2K).\n") + f"-- {'UEB-S2H' if h else 'UEB-S2K'}: Gleichheitsprüfung auf der echten Datenbank – REINE SELECT-Abfrage, ändert nichts. Erzeugt von tools/tests/ueb_s2h_vergleich.py.\n"
             "-- Je geänderte Stelle: alter und neuer Ausdruck über ALLE gespeicherten Werte; abweichungen muss überall 0 sein (neu_null = Werte, die jetzt als nicht verlässlich gelten).\n"
             "select * from (\n" + "\n  union all\n".join(teile) + "\n) q order by 1;\n")

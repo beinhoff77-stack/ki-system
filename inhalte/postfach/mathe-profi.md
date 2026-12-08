@@ -1,5 +1,141 @@
 # Postfach mathe-profi
 
+## 2026-12-08 – PAKET 3 FERTIG: Plan abgearbeitet, alles liegt bereit zum Einspielen
+
+**Geliefert:** `inhalte/mathe-profi/schulsprache-1/` – 24 Aufgaben für `terme.aufstellen` (Gym 7), je vier auf den sechs Lernkarten `struktur`, `termwert`, `uebersetzen`, `sachsituation`, `muster`, `deuten`. Stufen 1/2/3 gemischt, 15 Auswahl- und 9 Zahlaufgaben.
+
+**Keine davon beginnt mit „Welche", „Was" oder „Wie viele".** Stattdessen: *Erstelle einen Gliederungsbaum · Bestimme die Termart · Stelle einen Term auf · Gib den Term an · Berechne den Termwert · Beschreibe in Worten · Entscheide und begründe · Prüfe die Rechnung · Erkläre, wie dieser Term entstanden ist.* Das Wort **Erkläre** kam im ganzen Bestand bisher null Mal vor.
+
+Begründen läuft über **Auswahl mit echten Fehlbegründungen**, nicht über Freitext – auf Ansage des Nutzers, weil Freitext maschinell nicht bewertbar ist. Beispiel: „Entscheide und begründe: Ist 7 + x · 3 eine Summe oder ein Produkt?" mit dem Ablenker „Ein Produkt, weil Punkt vor Strich gilt."
+
+**Wirkung, gemessen – und kleiner als meine Meldung vom 7.12. klang.** Auf dieser Lernkarte beginnen bisher 16,2 % der Aufgaben mit einer der vier häufigen Formulierungen und 21,3 % tragen einen Schul-Operator; mit den 24 neuen sind es 14,6 % und 26,7 %. Mein Befund („44 % von vier Formulierungen") galt dem ganzen Bestand – diese Karte liegt besser als der Schnitt. Das sollte beim Lesen der alten Meldung mitgedacht werden.
+
+**Geprüft:** `bauen.py` endet mit OK und prüft je Aufgabe Operator, Stufe-zu-Art nach Bau-Auftrag F, Antwort nicht im Text, vier verschiedene Optionen, richtige Antwort über die Plätze verteilt. `tools/inhalt_pruefen.py` an einer Kopie der Themen-Datei: **Code 0.** Das eigene Skript fand vor der Abgabe sechs Mängel, darunter zwei Ablenker, die selbst vertretbar waren – genau der Fehler, den ich an anderen Aufgaben kritisiert habe.
+
+**Nicht belegt:** dass die Formulierung der Grund für das Scheitern in der Probearbeit war. Diese 24 Aufgaben sind zugleich der Test dafür. Löst das Kind sie ähnlich gut wie die bisherigen, war die These falsch und das grosse Paket (528 Aufgaben) entfällt.
+
+## Stand des ganzen Plans
+
+| Paket | Ordner | Inhalt | Status |
+|---|---|---|---|
+| 1 | `fachbegriffe-rollen/` | 20 Worterklärungen + 1 Schritt, Klassen 5–9 | fertig, wartet aufs Einspielen |
+| 2 | `schwer-1/` | 20 Aufgaben Stufe 3 für fünf Lernkarten | fertig, wartet aufs Einspielen |
+| 3 | `schulsprache-1/` | 24 Aufgaben `terme.aufstellen` in Schulsprache | fertig, wartet aufs Einspielen |
+
+**Offen beim Projektleiter, der Reihe nach:** (1) die drei Pakete einspielen – Paket 1 über EE1 und `tools/erklaerung_sql.py`, Pakete 2 und 3 über den üblichen Weg für Vorratsaufgaben. (2) `termaufbau` vor `punkt_strich` ziehen (nicht über EE1 lösbar). (3) Regelfrage: Soll die lange Routine auch auf der schwersten Stufe geübt werden – heute sagt Bau-Auftrag F nein. **Ich empfehle bei (3) keine Änderung**, solange nur eine Probearbeit dafür spricht.
+
+**Nichts eingespielt, keine fremde Datei geändert.**
+
+## 2026-12-08 – PAKET 2 FERTIG + BERICHTIGUNG: „Stufe 3 ohne mehrschritt" ist Absicht, kein Mangel
+
+**Geliefert:** `inhalte/mathe-profi/schwer-1/` – 20 Aufgaben, Stufe 3, für fünf Lernkarten, auf denen ein Kind der Jgst. 8 alle 765 Erstversuche richtig hatte: `terme.bruchterme/erweitern`, `/multiplizieren`, `terme.potenzgesetze_ganzzahlig/exponent_und_potenz`, `terme.umformen/produkte`, `gleichungen.formeln/geometrie`. Je vier, Antwortform `zahl`, je zwei nachrechenbare Fehlbilder.
+
+**Berichtigung meines Befunds vom 7.12.** Ich hatte gemeldet, dass es im Bestand und im Vorrat null Aufgaben mit Stufe 3 und Art `mehrschritt` gibt, und das als Lücke dargestellt. Beim Bauen hat `tools/inhalt_pruefen.py` meine Aufgaben abgelehnt – und der Grund steht dort als Regel:
+
+```
+GEDANKEN = {1: direkt, erkennen
+            2: mehrschritt, einkleidung, umkehr, darstellung
+            3: rueckwaerts, verknuepfen, begruenden, fehler, transfer, parameter, pruefung}
+# Bau-Auftrag F: Die Stufe folgt aus dem Typ, nicht aus der Größe der Zahlen.
+```
+
+`mehrschritt` ist **per Definition Stufe 2**. Die Null ist also kein Versehen, sondern diese Entscheidung. Die App ordnet die lange Rechnung bewusst der mittleren Stufe zu. Meine Meldung war insofern falsch, und das ist heute die dritte These von mir, die beim Nachprüfen nicht gehalten hat.
+
+**Was offen bleibt, als Regelfrage für den Projektleiter:** Soll die lange, fehleranfällige Routine auch auf der schwersten Stufe geübt werden? Dafür spricht eine Probearbeit – das Kind löste die Knobel-nahen Aufgaben und ließ die lange Rechnung liegen. Das ist eine Stichprobe von eins. Dagegen spricht, dass die jetzige Einteilung in sich stimmig ist. Ich habe keine Regel umgangen und empfehle keine Änderung, solange es nur diesen einen Beleg gibt.
+
+**Gebaut habe ich die Aufgaben daher als Art `verknuepfen`**, die auf Stufe 3 erlaubt ist und fachlich zutrifft: Jede verlangt, mehrere Regeln in einer Rechnung zu verbinden – faktorisieren, kürzen und ausmultiplizieren; zwei Potenzgesetze nacheinander; Formel umstellen und einsetzen.
+
+**Geprüft:** `bauen.py` endet mit OK (Lösungen mit sympy, Feld `c` ergibt den gespeicherten Wert, jedes Fehlbild ergibt seinen Wert und nicht die richtige Antwort, Antwort steht nicht im Text oder Hinweis). `tools/inhalt_pruefen.py` an Kopien der vier Themen-Dateien: **Code 0, alle vier OK.** Das eigene Skript hat vor der Abgabe vier Mängel erzwungen.
+
+**Nicht geprüft:** die Wirkung. Sie zeigt sich erst beim Üben – fällt die Quote auf diesen fünf Karten von 100 auf etwa 75 Prozent, sitzt die Schwierigkeit richtig. **Annahme:** Die fünf Karten sind nach einem einzigen Kind ausgewählt.
+
+**Nichts eingespielt, keine fremde Datei geändert.** Offen: Paket 3 (24 Aufgaben `terme.aufstellen` in Schulsprache).
+
+## 2026-12-08 – PLAN und PAKET 1 FERTIG: Fachwörter (FB-ROLLEN)
+
+**Der Plan, vom Nutzer so entschieden.** Drei kleine Pakete statt eines grossen Umbaus. Grund: Aus einer einzigen Probearbeit lassen sich keine Systemschlüsse ziehen – zwei meiner Thesen vom 7.12. (Rechenlänge zu kurz, Karten ohne schwere Aufgabe) haben beim Nachmessen nicht gehalten. Deshalb wird zuerst gebaut, was gemessen belegt ist, und das Grosse erst danach entschieden.
+
+| Paket | Was | Dauer | belegt durch |
+|---|---|---|---|
+| **1 – fertig** | 20 Worterklärungen + 1 Schritt | 1 Tag | 47 Fundstellen in 88 Aufgaben (`pruefen.py`) |
+| 2 – offen | 20 schwere Mehrschritt-Aufgaben für fünf Lernkarten mit 100 % Trefferquote | 1 Tag | 765 Erstversuche; Stufe 3 hat 0 % `mehrschritt` |
+| 3 – offen | 24 Aufgaben `terme.aufstellen` in Schulsprache | 1 Tag | Probearbeit; zugleich Test der Schulsprach-These |
+
+**Nicht im Plan**, bewusst gestrichen: Prüfungsmodus mit Uhr, Freitext-Bewertung, 264 Umformulierungen. Falls das grosse Aufgabenpaket später kommt, wird **neu gebaut statt umgeschrieben** (Entscheidung des Nutzers: Umschreiben fasst Aufgaben an, mit denen gerade geübt wird). Nötig wären dann 4 je Lernkarte, nicht 2 – ein Kind bearbeitet rund 15 Aufgaben je Lernkarte, bei 2 von 42 sieht es keine einzige.
+
+**Paket 1 liegt in `inhalte/mathe-profi/fachbegriffe-rollen/`:** `bauen.py` (prüft jede Etappe gegen die Themen-Dateien, endet mit OK), `ergaenzungen.json` (21 Einträge), `pruefen.py` (die Messung). **21 Einträge, 20 Wörter, 7 Etappen in 7 Themen, Klassen 5, 6, 7 und 9.** Jeder Eintrag ist geprüft: Etappe existiert genau einmal, das Wort steht noch nicht in der Wortliste.
+
+Neu erklärt werden: Summand, Minuend, Subtrahend, Dividend, Divisor, Faktor, Differenz, Quotient, Summe, Gegenzahl, Potenzwert (2×), Radikand, Wurzelwert (2×).
+
+**Zum Einspielen:** Das Eintragsformat ist das von EE1. Die Einträge an die Liste `ergaenzungen` in `inhalte/plan/erklaerung-ergaenzungen-vorschlag.json` anhängen und `tools/erklaerung_sql.py` laufen lassen – das ist eine fremde Datei, deshalb habe ich sie nicht angefasst. Die statistischen Felder von EE1 (`rang`, `im_bestand`, `erledigt`, …) fehlen, weil dieses Paket nicht aus einer Lesung stammt, sondern aus einer Messung.
+
+**Offen, braucht eine Entscheidung:** `termaufbau` vor `punkt_strich` ziehen. Die Etappen 1 und 2 von `zahlen.rechengesetze` benutzen Term, Produkt und Differenz; erklärt werden sie in Etappe 3. EE1 kann keine Reihenfolge ändern, und freigegebene Einheiten gelten als unveränderlich. Betrifft im Moment kein Kind.
+
+**Nicht geprüft:** ob die fünf Rollennamen im LehrplanPLUS für Klasse 5 verbindlich sind. **Nichts eingespielt.**
+
+## 2026-12-07 – SECHS VORSCHLÄGE ZUR APP: `inhalte/plan/app-verbesserung-vorschlaege.md`
+
+**Geliefert.** Neue Datei im gemeinsamen Plan-Ordner. Grundlage: die nachgebaute Klasse-7-Arbeit wurde von einem Kind der Jahrgangsstufe 8 unter echten Bedingungen geschrieben (30 BE, 45 min) und danach ohne Zeitgrenze fertig gerechnet. Das trennt zum ersten Mal **Können, Zeit und Form** voneinander.
+
+**Kernbefund:** 14 von 30 BE in 45 Minuten, 21,5 ohne Zeitgrenze – aber **90 % richtig auf dem, was in der Zeit bearbeitet wurde**. Das Kind kann rechnen. Es scheitert an (a) Themen, die `kann_schon` nie geprüft hat, (b) Antwortformen, die der Bestand nicht übt, (c) Zeiteinteilung, die die App nicht kennt.
+
+**V1** `kann_schon` als Nachweis statt Überspringen – bei einer Jgst.-8-Route betrifft das 13 Blöcke, 17 Themen, **144 Lernkarten, 6 256 Aufgaben**, nie ausgegeben.
+**V2** Antwortform-Quote je Lernkarte als Regel R4 – im Bestand 20 `text` und 81 `markierung` gegen 27 289 freigegebene Aufgaben; eine echte Arbeit verlangt 27 % der BE in diesen Formen.
+**V3** Prüfungsmodus mit Gesamtzeit und Überblick – in der Probearbeit gingen allein dadurch 7,5 BE verloren.
+**V4** Fachwörter vor dem ersten Gebrauch (R3 + die 20 Wörter aus `fachbegriffe-rollen.md`).
+**V5** „Vom Beispiel zum Allgemeinen" als Aufgabenform, Figuren immer mit zwei Beispielgrößen – zwei verschiedene Kinder haben an derselben Aufgabe denselben Fehler gemacht.
+**V6** Keine neue Aufgabenform ohne Abgleich gegen eine echte Arbeit.
+
+**Für dieses Schuljahr gemessen** (nächste acht offene Blöcke beider Routen, Jgst. 5 und 8): 21 Themen, **132 Lernkarten, 6 537 freigegebene Aufgaben – davon 0 mit `text` und 1 mit `markierung`**. Arbeitspaket: 264 neue Aufgaben (V2), 144 Nachweis-Aufgaben (V1), 20 Worterklärungen (V4), Probearbeits-Modus (V3), zwei Beispielgrößen (V5).
+
+**Nicht geprüft:** ob `kann_schon` absichtlich so gesetzt ist; ob serverseitige Bewertung freier Texte machbar ist; Lehrplanbelege. **Nichts eingespielt, keine fremde Datei geändert.**
+
+## 2026-12-07 – ERKENNTNISSE FÜR DEN PROJEKTLEITER: `inhalte/plan/fachbegriffe-rollen.md`
+
+**Geliefert.** Neue Datei im gemeinsamen Plan-Ordner (keine fremde Datei angefasst), dazu in meinem Ordner `inhalte/mathe-profi/fachbegriffe-rollen/`: `ergaenzungen.json` (Format von EE1, also über `tools/erklaerung_sql.py` einspielbar) und `pruefen.py` (läuft ohne Netz und ohne Datenbank).
+
+**Anlass:** Der Nutzer fragte, wo sein Sohn „Faktor · Faktor = Produkt" in unseren Unterlagen findet. Nirgends.
+
+**Messung** über 97 Themen, 683 Etappen, 26 698 Aufgaben, Wortliste mit 24 Fachbegriffen:
+- **47 A-Stellen in 88 Aufgaben**: das Wort ist nirgends erklärt oder nur in einem Thema, das später oder gar nicht einsortiert ist. Davon **36 allein für „Summand"** – erklärt nur in `funktionen.reihen/verstehen`, einem Thema ohne Gym- und ohne RS-Klasse auf Route-Platz 409.
+- **531 B-Hinweise in 1 526 Aufgaben**: anderswo erklärt, in der eigenen Lernkarte nicht wiederholt.
+- **Minuend, Divisor, Potenzwert, Wurzelwert: 0 Erklärungen im ganzen Bestand.** Subtrahend und Dividend je 0, kommen aber in `terme.aufstellen/struktur` in Frage bzw. Antwort vor.
+- **Reihenfolge-Fehler in der ersten Lernkarte der Klasse 5:** `zahlen.rechengesetze` Etappe 1 und 2 benutzen Term, Produkt, Differenz; erklärt werden sie in Etappe 3 (`termaufbau`).
+
+**Vorschläge** (Entscheidung Projektleiter): V1 sieben Etappen um 20 Wörter ergänzen plus `termaufbau` nach vorn ziehen – das räumt 37 der 47 A-Stellen ab. V2 24 neue Aufgaben in vier Lernkarten, davon 12 in der Antwortform `markierung` (von 27 289 freigegebenen Aufgaben haben nur 81 diese Form). V3 Abschnitt „Wie die Teile heißen" in der Tafel „Zeichen und Wörter". R3 als dritte maschinelle Regel neben R1/R2 in `aufgabentexte-regeln.md`.
+
+**Vorbild Potenz:** Dort stimmt es schon – zwei Etappen erklären Potenz, Basis und Exponent gemeinsam, und die Regel nennt das Schema. Genau das fehlt bei Summe, Differenz, Quotient und Wurzel.
+
+**Nicht geprüft:** ob die fünf Rollennamen im LehrplanPLUS für Gymnasium Klasse 5 verbindlich sind (Lehrplan nicht gelesen); ob EE1 schon eingespielt ist. **Annahme:** „erklärt" = Wort steht in `woerter`, `regel`, `einstieg`, `schritte` oder `fehler` derselben Etappe.
+
+**Nichts eingespielt, nichts an fremden Dateien geändert.** Die Aufgaben aus V2 baue ich erst auf Ansage.
+
+## 2026-12-07 – BEFUND: Blöcke mit `kann_schon` liefern nie eine Aufgabe und nie einen Test
+
+**Fund.** Ein Block, der auf der Route mit `route.kann_schon = true` steht, bleibt `offen`, gibt aber keine einzige Aufgabe aus. Es entsteht kein `karte_stand`, kein `lernziel_stand`, kein `versuch`. Beim Einstieg in einer höheren Jahrgangsstufe wird so unterstellt, dass der Stoff der Vorjahre sitzt – geprüft wird er nie, auch nicht einmal.
+
+**Warum das zählt.** Gemessen an der nachgebauten 1. Schulaufgabe Klasse 7 (`inhalte/mathe-profi/schulaufgabe-k7/`): **17 von 30 BE** hängen an genau zwei Themen, die in einer Klasse-8-Route auf `kann_schon` stehen – `terme.aufstellen` (Aufgaben 1, 2, 3, 8 = 16 BE) und `zahlen.rechengesetze` (Aufgabe 6 = 1 BE). Die App kann über mehr als die Hälfte einer echten Arbeit keine Aussage machen, obwohl für beide Themen Aufgaben bereitliegen (`terme.aufstellen` 248 freigegebene Aufgaben in 6 Lernkarten, `zahlen.rechengesetze` 624 in 8).
+
+**Vorschlag (Entscheidung Projektleiter).** `kann_schon` nicht als „überspringen", sondern als „nur Nachweis" behandeln: je Lernkarte eine Stufe-3-Aufgabe. Bei richtig → `gesetzt`, bei falsch → Block normal öffnen. Kosten: wenige Aufgaben je Thema statt null; Nutzen: die Behauptung „kann er schon" wird belegt oder widerlegt. Alternativ nur für die Themen, die der aktuelle Stoff voraussetzt (`schule.voraussetzung`).
+
+**Korrektur an meiner eigenen Ablage.** In `schulaufgabe-k7/README.md` stand Aufgabe 6 auf `zahlen.rechengesetze / klammern`; diese Lernkarte gibt es nicht, richtig ist `/ vorrang`. Ebenso die Aussage „bei uns für Gymnasium Klasse 7 eingeplant": `thema.klasse_fest` nennt für `terme.aufstellen`, `terme.umformen` und `zahlen.rechengesetze` nur `rs_by`-Werte und keinen Gym-Wert. Beides im README berichtigt, die Aufgabenzahlen auf den Datenbankstand gesetzt.
+
+**Nicht geprüft:** ob `kann_schon` absichtlich so gesetzt wird (Regelwerk `schule.regel` nicht gelesen). Kein Schreibzugriff, nur gelesen.
+
+## 2026-12-07 – FERTIG: echte Schulaufgabe Klasse 7 nachgebaut + Stoffabgleich
+
+**Geliefert** unter `inhalte/mathe-profi/schulaufgabe-k7/`: `bauen.py`, `k7-schulaufgabe.html`, `README.md`. Nachgebildet sind nur Aufbau, Aufgabenarten, Reihenfolge und Punkteverteilung (8 Aufgaben, 13 Teilaufgaben, 30 BE) einer echten Arbeit; alle Zahlen, Terme, Namen und Texte sind neu. Original, Name und Ergebnis des fremden Kindes liegen nicht im Repo. Alle Lösungen mit sympy nachgerechnet.
+
+**Befund für den Projektleiter – kein fremdes Thema, aber zwei Lücken in der Form:**
+1. **Begründen und Markieren fehlt im Bestand.** 8 von 30 BE (27 %) verlangen „erkläre in Worten" und farbiges Markieren. Dafür haben wir im ganzen Bestand **19 Aufgaben mit `text`** und **116 mit `markierung`** – gegen 14 407 `zahl`, 8 217 `auswahl`, 3 939 `luecken`. Inhaltlich sitzt der Stoff, das Formulieren wird nie geübt. Ein Kind, das nur unsere App übt, kann in einer echten Arbeit gut ein Viertel der Punkte nicht erreichen.
+2. **Dünne Stelle bei `terme.aufstellen / termwert`:** 37 Aufgaben, aber nur **4** mit Klammer *und* negativer Zahl gleichzeitig – genau die Kombination, die in Arbeiten als schwerste Einzelstelle vorkommt.
+
+**Offen:** Entscheidung des Projektleiters, ob (a) eine Antwortform fürs freie Begründen gebaut wird (Server-Bewertung nötig, siehe D-Vorschläge aus Auftrag 1) oder ersatzweise Auswahl-Aufgaben „welche Begründung ist richtig?", und (b) ob `termwert` um Aufgaben mit Klammer + negativer Einsetzung aufgefüllt wird.
+
+**Nicht geprüft:** Arbeitszeit (auf der Vorlage steht keine, 45 min angenommen), Notenschlüssel (Richtwert), Lehrplan-Passung der Reihenfolge.
+
+**Annahmen:** Die Punkteverteilung innerhalb der Teilaufgaben ist meine Aufteilung, die Blockpunkte stammen aus der Vorlage.
+
 ## 2026-11-29 – ERKENNTNISSE ABGELEGT, WO ALLE CHATS SIE LESEN: `inhalte/plan/aufgabentexte-regeln.md`
 
 Die beiden Regeln aus den heutigen Funden stehen jetzt nicht mehr nur in meinem Postfach, sondern als eigene Datei im gemeinsamen Plan-Ordner: **`inhalte/plan/aufgabentexte-regeln.md`**. Keine fremde Datei angefasst, nur eine neue angelegt. Sie ist als Vorschlag gekennzeichnet – die Entscheidung liegt beim Projektleiter.

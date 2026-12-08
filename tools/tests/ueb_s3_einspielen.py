@@ -147,8 +147,10 @@ end;
 def arten_text():
     return """
 -- UEB-S3: nur die Liste für `arten` (siehe schule.ueb_s3_pruefung); null, wenn keine verlässliche Aufteilung möglich ist. Wirft nie.
+declare v jsonb;
 begin
-  return case when jsonb_typeof(schule.ueb_s3_pruefung(p_l)->'arten') = 'array' then schule.ueb_s3_pruefung(p_l)->'arten' end;
+  v := schule.ueb_s3_pruefung(p_l)->'arten';   -- die Prüfung läuft nur EINMAL
+  return case when jsonb_typeof(v) = 'array' then v end;
 exception when others then
   return null;
 end;
@@ -230,6 +232,7 @@ $ux$;
       raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: arten passt nicht zur Prüfung', r.id; end if;
     if v_a is null then
       if jsonb_typeof(v_p->'arten') <> 'null' or (v_p->>'grund') is null then raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: keine Aufteilung ohne Grund', r.id; end if;
+      if v_p->>'grund' = 'fehler' then raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: unerwarteter technischer Fehler in der Prüfung (grund fehler) – kein Befund über die Daten, sondern ein Fehler; bitte melden', r.id; end if;
       v_ohne := v_ohne + 1; v_kurz := v_kurz || format('; K%s keine Aufteilung (%s)', r.id, v_p->>'grund');
       continue;
     end if;

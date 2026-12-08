@@ -1,6 +1,6 @@
 -- UEB-S3 – Überblick: Lesefeld `arten` „Aufgaben nach Art“ (Probelauf – rollt am Ende ALLES zurück). Setzt UEB-S1 und UEB-S2 voraus.
 -- Erzeugt von tools/tests/ueb_s3_einspielen.py – nicht von Hand ändern. Test: tools/tests/ueb_s3_test.py. Format: inhalte/plan/ueberblick-arten-entwurf.md.
--- Neu (nur lesen, jit off): schule.ueb_s3_pruefung(bigint) (md5(prosrc) e049ed6d048fe329f856dd9237de3c0e), schule.ueb_s3_arten(bigint) (md5(prosrc) 0a633d59c1315758f58e310ab3f93d3b). Beide werfen nie; ohne verlässliche Aufteilung liefert ueb_s3_arten NULL.
+-- Neu (nur lesen, jit off): schule.ueb_s3_pruefung(bigint) (md5(prosrc) e049ed6d048fe329f856dd9237de3c0e), schule.ueb_s3_arten(bigint) (md5(prosrc) a76d024b633a1dc677b5d80f671d5a1f). Beide werfen nie; ohne verlässliche Aufteilung liefert ueb_s3_arten NULL.
 -- Ersetzt GENAU EINE Funktion: schule.ueb_s2_karte(boolean, bigint) – md5(prosrc) 01baa1452615f2fe81d0d07d087f1fee (UEB-S2, live) -> feac3ed5d8b6fd1d6835af8bc7930c15 (hängt `arten` an die Leiter-Antwort, nur wenn ueb_s3_arten nicht NULL ist; sonst fehlt das Feld).
 -- api.schule_reise_karte, schule.ueb_s1_karte, schule.reise_karte, alle übrigen ueb_s1_*/ueb_s2_*-Funktionen, schreibende Funktionen, Regeln, Tabellen und Edge bleiben unberührt. Kein Index.
 -- MD5 IN DIESEM PAKET = md5(prosrc) (Quelltext zwischen den Dollarzeichen), NICHT md5(pg_get_functiondef) (mit Kopf; live für ueb_s2_karte 14411503b458862d535b2325cb9afdb3).
@@ -23,7 +23,7 @@ begin
   zs := zs || case when to_regprocedure('schule.ueb_s3_pruefung(bigint)') is null then 'fehlt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_pruefung(bigint)')) = 'e049ed6d048fe329f856dd9237de3c0e' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s3_pruefung(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   if zk = 'neu' and zs[cardinality(zs)] <> 'neu' then fehler := fehler || text 'schule.ueb_s2_karte(boolean, bigint) umgestellt, aber schule.ueb_s3_pruefung(bigint) nicht im Stand'; end if;
-  zs := zs || case when to_regprocedure('schule.ueb_s3_arten(bigint)') is null then 'fehlt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_arten(bigint)')) = '0a633d59c1315758f58e310ab3f93d3b' then 'neu' else 'sonst' end;
+  zs := zs || case when to_regprocedure('schule.ueb_s3_arten(bigint)') is null then 'fehlt' when (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_arten(bigint)')) = 'a76d024b633a1dc677b5d80f671d5a1f' then 'neu' else 'sonst' end;
   if zs[cardinality(zs)] = 'sonst' then fehler := fehler || text 'schule.ueb_s3_arten(bigint) vorhanden, aber nicht im geprüften Stand'; end if;
   if zk = 'neu' and zs[cardinality(zs)] <> 'neu' then fehler := fehler || text 'schule.ueb_s2_karte(boolean, bigint) umgestellt, aber schule.ueb_s3_arten(bigint) nicht im Stand'; end if;
   if cardinality(fehler) > 0 then raise exception 'UEB-S3 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
@@ -116,8 +116,10 @@ $ux$;
  returns jsonb language plpgsql stable set search_path to '' set jit to 'off'
 as $function$
 -- UEB-S3: nur die Liste für `arten` (siehe schule.ueb_s3_pruefung); null, wenn keine verlässliche Aufteilung möglich ist. Wirft nie.
+declare v jsonb;
 begin
-  return case when jsonb_typeof(schule.ueb_s3_pruefung(p_l)->'arten') = 'array' then schule.ueb_s3_pruefung(p_l)->'arten' end;
+  v := schule.ueb_s3_pruefung(p_l)->'arten';   -- die Prüfung läuft nur EINMAL
+  return case when jsonb_typeof(v) = 'array' then v end;
 exception when others then
   return null;
 end;
@@ -150,7 +152,7 @@ $ux$;
   end if;
   -- Selbstprüfung
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s2_karte(boolean, bigint)')) is distinct from 'feac3ed5d8b6fd1d6835af8bc7930c15' then raise exception 'UEB-S3 ABBRUCH – nichts geändert: ueb_s2_karte nicht umgestellt'; end if;
-  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_pruefung(bigint)')) is distinct from 'e049ed6d048fe329f856dd9237de3c0e' or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_arten(bigint)')) is distinct from '0a633d59c1315758f58e310ab3f93d3b' then
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_pruefung(bigint)')) is distinct from 'e049ed6d048fe329f856dd9237de3c0e' or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.ueb_s3_arten(bigint)')) is distinct from 'a76d024b633a1dc677b5d80f671d5a1f' then
     raise exception 'UEB-S3 ABBRUCH – nichts geändert: ueb_s3-Funktionen nicht im Stand'; end if;
   if md5(pg_get_functiondef(to_regprocedure('api.schule_reise_karte(text, jsonb)'))) <> v_api0 then raise exception 'UEB-S3 ABBRUCH – nichts geändert: api.schule_reise_karte hat sich geändert'; end if;
   for r in select l.id from schule.lernender l where l.aktiv order by l.id loop
@@ -164,6 +166,7 @@ $ux$;
       raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: arten passt nicht zur Prüfung', r.id; end if;
     if v_a is null then
       if jsonb_typeof(v_p->'arten') <> 'null' or (v_p->>'grund') is null then raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: keine Aufteilung ohne Grund', r.id; end if;
+      if v_p->>'grund' = 'fehler' then raise exception 'UEB-S3 ABBRUCH – nichts geändert: Kind %: unerwarteter technischer Fehler in der Prüfung (grund fehler) – kein Befund über die Daten, sondern ein Fehler; bitte melden', r.id; end if;
       v_ohne := v_ohne + 1; v_kurz := v_kurz || format('; K%s keine Aufteilung (%s)', r.id, v_p->>'grund');
       continue;
     end if;

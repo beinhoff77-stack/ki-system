@@ -31,3 +31,10 @@ Fehlt `arten` (Kind-Ansicht, Altserver) oder ist nichts Brauchbares darin: kein 
 
 ## Paket UEB-S3
 Erzeuger `tools/tests/ueb_s3_einspielen.py`, Test `tools/tests/ueb_s3_test.py`, Dateien `supabase/migrations/20270102_ueb_s3.sql` (= `tools/tests/aus/ueb_s3_einspielen.sql`), `ueb_s3_probe.sql` (rollt alles zurück), `ueb_s3_ruecknahme.sql`, `ueb_s3_lesen.sql` (nur SELECT). Neu: `schule.ueb_s3_pruefung(bigint)` (liefert {arten, grund}) und `schule.ueb_s3_arten(bigint)` (nur die Liste oder NULL), beide nur lesend. Ersetzt wird genau eine Funktion: `schule.ueb_s2_karte(boolean, bigint)` (hängt `arten` an die Leiter-Antwort an, nur wenn die Liste nicht NULL ist). `api.schule_reise_karte`, `ueb_s1_karte`, `reise_karte`, Tabellen und Edge bleiben unberührt; kein Index. Kind-Ansicht Byte für Byte unverändert, ohne `arten`.
+
+## Festgehaltene Eigenheiten (nicht geändert)
+- `"1.0"` und andere Dezimalformen (auch `1.0` als JSON-Zahl, die als `1.0` gespeichert ist) werden von der Textprüfung des Zählers abgelehnt (nur Ziffern 1 bis 7 Stellen): die Karte gilt dann als unzuverlässig, `arten` fehlt. Der Zähler-Trigger schreibt nur ganze Zahlen; das ist gewollt streng.
+- Die strenge Schemaprüfung (nur Buchstaben A–E, nur `richtig`/`falsch`/`tipp`) blendet die Tabelle aus, sobald der Zähler später ein zusätzliches Feld bekommt. Dann muss `ueb_s3_pruefung` bewusst mitgezogen werden; bis dahin lieber keine Tabelle als eine ungeprüfte.
+- Beim Einspielen (Probe und Selbstprüfung des Pakets) zählt `grund = fehler` (unerwarteter technischer Fehler in der Prüfung) als MISSERFOLG: Abbruch mit Meldung, nichts geändert. Zur Laufzeit bleibt der Fehlerfang: ein solcher Fehler lässt nur `arten` weg.
+- `ueb_s3_arten` ruft die Prüfung nur einmal auf (Ergebnis in einer Variablen).
+- Die vorgelagerten Leser der Leiter-Antwort (`ueb_s2_etappen`, `ueb_s2_schleifen` und weitere) werden mit dem eigenen Paket UEB-S2H gehärtet (`inhalte/plan/ueb-s2h-kette.md`); beide Pakete sind voneinander unabhängig, die Reihenfolge ist gleich.

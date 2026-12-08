@@ -1,5 +1,30 @@
 # Postfach mathe-profi
 
+## 2026-12-08 – PAKET 2 FERTIG + BERICHTIGUNG: „Stufe 3 ohne mehrschritt" ist Absicht, kein Mangel
+
+**Geliefert:** `inhalte/mathe-profi/schwer-1/` – 20 Aufgaben, Stufe 3, für fünf Lernkarten, auf denen ein Kind der Jgst. 8 alle 765 Erstversuche richtig hatte: `terme.bruchterme/erweitern`, `/multiplizieren`, `terme.potenzgesetze_ganzzahlig/exponent_und_potenz`, `terme.umformen/produkte`, `gleichungen.formeln/geometrie`. Je vier, Antwortform `zahl`, je zwei nachrechenbare Fehlbilder.
+
+**Berichtigung meines Befunds vom 7.12.** Ich hatte gemeldet, dass es im Bestand und im Vorrat null Aufgaben mit Stufe 3 und Art `mehrschritt` gibt, und das als Lücke dargestellt. Beim Bauen hat `tools/inhalt_pruefen.py` meine Aufgaben abgelehnt – und der Grund steht dort als Regel:
+
+```
+GEDANKEN = {1: direkt, erkennen
+            2: mehrschritt, einkleidung, umkehr, darstellung
+            3: rueckwaerts, verknuepfen, begruenden, fehler, transfer, parameter, pruefung}
+# Bau-Auftrag F: Die Stufe folgt aus dem Typ, nicht aus der Größe der Zahlen.
+```
+
+`mehrschritt` ist **per Definition Stufe 2**. Die Null ist also kein Versehen, sondern diese Entscheidung. Die App ordnet die lange Rechnung bewusst der mittleren Stufe zu. Meine Meldung war insofern falsch, und das ist heute die dritte These von mir, die beim Nachprüfen nicht gehalten hat.
+
+**Was offen bleibt, als Regelfrage für den Projektleiter:** Soll die lange, fehleranfällige Routine auch auf der schwersten Stufe geübt werden? Dafür spricht eine Probearbeit – das Kind löste die Knobel-nahen Aufgaben und ließ die lange Rechnung liegen. Das ist eine Stichprobe von eins. Dagegen spricht, dass die jetzige Einteilung in sich stimmig ist. Ich habe keine Regel umgangen und empfehle keine Änderung, solange es nur diesen einen Beleg gibt.
+
+**Gebaut habe ich die Aufgaben daher als Art `verknuepfen`**, die auf Stufe 3 erlaubt ist und fachlich zutrifft: Jede verlangt, mehrere Regeln in einer Rechnung zu verbinden – faktorisieren, kürzen und ausmultiplizieren; zwei Potenzgesetze nacheinander; Formel umstellen und einsetzen.
+
+**Geprüft:** `bauen.py` endet mit OK (Lösungen mit sympy, Feld `c` ergibt den gespeicherten Wert, jedes Fehlbild ergibt seinen Wert und nicht die richtige Antwort, Antwort steht nicht im Text oder Hinweis). `tools/inhalt_pruefen.py` an Kopien der vier Themen-Dateien: **Code 0, alle vier OK.** Das eigene Skript hat vor der Abgabe vier Mängel erzwungen.
+
+**Nicht geprüft:** die Wirkung. Sie zeigt sich erst beim Üben – fällt die Quote auf diesen fünf Karten von 100 auf etwa 75 Prozent, sitzt die Schwierigkeit richtig. **Annahme:** Die fünf Karten sind nach einem einzigen Kind ausgewählt.
+
+**Nichts eingespielt, keine fremde Datei geändert.** Offen: Paket 3 (24 Aufgaben `terme.aufstellen` in Schulsprache).
+
 ## 2026-12-08 – PLAN und PAKET 1 FERTIG: Fachwörter (FB-ROLLEN)
 
 **Der Plan, vom Nutzer so entschieden.** Drei kleine Pakete statt eines grossen Umbaus. Grund: Aus einer einzigen Probearbeit lassen sich keine Systemschlüsse ziehen – zwei meiner Thesen vom 7.12. (Rechenlänge zu kurz, Karten ohne schwere Aufgabe) haben beim Nachmessen nicht gehalten. Deshalb wird zuerst gebaut, was gemessen belegt ist, und das Grosse erst danach entschieden.

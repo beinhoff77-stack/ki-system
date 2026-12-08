@@ -1,0 +1,784 @@
+{
+ "stand": "2026-12-08",
+ "flug": "SS1",
+ "titel": "Aufgaben in Schulsprache",
+ "fuer": "Vorrat",
+ "klasse": 7,
+ "themen": [
+  "terme.aufstellen"
+ ],
+ "hinweis": "Paket 3 von mathe-profi. Dieselben Inhalte wie im Bestand, aber mit den Formulierungen einer echten Schulaufgabe (Erstelle, Gib an, Stelle auf, Bestimme, Entscheide und begruende, Pruefe, Beschreibe). Keine Aufgabe beginnt mit 'Welche', 'Was' oder 'Wie viele'. Nichts eingespielt.",
+ "aufgaben": [
+  {
+   "kennung": "SS1-V001",
+   "thema": "terme.aufstellen",
+   "lernkarte": "struktur",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "struktur",
+    "t": "struktur",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Bestimme die Termart von 5 − 3 · (a + 2)."
+    },
+    "a": [
+     "Summe",
+     "Produkt",
+     "Quotient",
+     "Differenz"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Welche Rechnung führst du ganz zuletzt aus?",
+    "w": "Zuerst die Klammer, dann mal 3, zuletzt wird abgezogen: eine Differenz."
+   }
+  },
+  {
+   "kennung": "SS1-V002",
+   "thema": "terme.aufstellen",
+   "lernkarte": "struktur",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "struktur",
+    "t": "struktur",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Erstelle einen Gliederungsbaum zu T(x) = (4x + 1) : 7. Bestimme die Termart des Dividenden."
+    },
+    "a": [
+     "Produkt",
+     "Quotient",
+     "Summe",
+     "Differenz"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Der Dividend ist das, was geteilt wird.",
+    "w": "Oben steht ein Quotient. Der Dividend ist 4x + 1, dort wird zuletzt addiert: eine Summe."
+   }
+  },
+  {
+   "kennung": "SS1-V003",
+   "thema": "terme.aufstellen",
+   "lernkarte": "struktur",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "struktur",
+    "t": "struktur",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Stelle einen Term auf, der eine Differenz ist und dessen Subtrahend ein Produkt ist. Welcher der Terme erfüllt das?"
+    },
+    "a": [
+     "12 − (5 + y)",
+     "12 − 5y",
+     "12 · 5 − y",
+     "(12 − 5) · y"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Der Subtrahend ist das, was abgezogen wird.",
+    "w": "Bei 12 − 5y wird zuletzt abgezogen, also eine Differenz, und der Subtrahend 5y ist ein Produkt."
+   }
+  },
+  {
+   "kennung": "SS1-V004",
+   "thema": "terme.aufstellen",
+   "lernkarte": "struktur",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "struktur",
+    "t": "struktur",
+    "p": "uebung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Entscheide und begründe: Ist 7 + x · 3 eine Summe oder ein Produkt?"
+    },
+    "a": [
+     "Eine Summe, weil zuletzt addiert wird.",
+     "Ein Produkt, weil ein Malpunkt darin steht.",
+     "Ein Produkt, weil Punkt vor Strich gilt.",
+     "Eine Summe, weil der Term mit einer Zahl beginnt."
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Die Termart richtet sich nach der Rechnung, die zuletzt an der Reihe ist.",
+    "w": "Punkt vor Strich heißt: x · 3 wird zuerst gerechnet. Zuletzt kommt die 7 dazu – also eine Summe. Der Malpunkt allein entscheidet nichts, und der Anfang des Terms auch nicht."
+   }
+  },
+  {
+   "kennung": "SS1-V005",
+   "thema": "terme.aufstellen",
+   "lernkarte": "termwert",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "termwert",
+    "t": "termwert",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Berechne den Termwert von 4a − 7 für a = 3."
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "4*3 - 7",
+    "h": "Setze zuerst ein, rechne dann Punkt vor Strich.",
+    "w": "4 · 3 = 12, dann 12 − 7 = 5."
+   }
+  },
+  {
+   "kennung": "SS1-V006",
+   "thema": "terme.aufstellen",
+   "lernkarte": "termwert",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "termwert",
+    "t": "termwert",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Berechne den Termwert von 5 − 2 · (x − 8) für x = 3."
+    },
+    "o": {
+     "wert": 15
+    },
+    "c": "5 - 2*(3-8)",
+    "h": "In der Klammer steht am Ende eine negative Zahl.",
+    "w": "x − 8 = 3 − 8 = −5. Dann 2 · (−5) = −10 und 5 − (−10) = 5 + 10 = 15."
+   }
+  },
+  {
+   "kennung": "SS1-V007",
+   "thema": "terme.aufstellen",
+   "lernkarte": "termwert",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "termwert",
+    "t": "termwert",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Werkstatt berechnet den Preis mit dem Term 45 + 28 · h, dabei ist h die Arbeitszeit in Stunden. Berechne den Preis in Euro für eine Arbeitszeit von 4 Stunden."
+    },
+    "o": {
+     "wert": 157
+    },
+    "c": "45 + 28*4",
+    "h": "Setze die Stundenzahl für h ein.",
+    "w": "45 + 28 · 4 = 45 + 112 = 157 Euro."
+   }
+  },
+  {
+   "kennung": "SS1-V008",
+   "thema": "terme.aufstellen",
+   "lernkarte": "termwert",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "termwert",
+    "t": "termwert",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Der Term 3x − 12 soll den Wert 0 haben. Bestimme x."
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "12/3",
+    "h": "Überlege rückwärts: Was muss 3x sein, damit am Ende 0 herauskommt?",
+    "w": "Damit 3x − 12 = 0 gilt, muss 3x = 12 sein, also x = 4."
+   }
+  },
+  {
+   "kennung": "SS1-V009",
+   "thema": "terme.aufstellen",
+   "lernkarte": "uebersetzen",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "uebersetzen",
+    "t": "uebersetzen",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "auswahl",
+    "f": {
+     "text": "Gib den Term an für: das Dreifache der Summe aus x und 4."
+    },
+    "a": [
+     "3x + 4",
+     "x + 3 · 4",
+     "(3 + x) · 4",
+     "3 · (x + 4)"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Zuerst wird die Summe gebildet, erst danach verdreifacht.",
+    "w": "Die Summe aus x und 4 ist x + 4. Das Dreifache davon braucht eine Klammer: 3 · (x + 4)."
+   }
+  },
+  {
+   "kennung": "SS1-V010",
+   "thema": "terme.aufstellen",
+   "lernkarte": "uebersetzen",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "uebersetzen",
+    "t": "uebersetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Beschreibe den Term 2x + 5 in Worten. Welche Beschreibung trifft zu?"
+    },
+    "a": [
+     "die Summe aus x und dem Fünffachen von 2",
+     "das Doppelte von x, vermindert um 5",
+     "die Summe aus dem Doppelten von x und 5",
+     "das Doppelte der Summe aus x und 5"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Was wird hier zuletzt gerechnet?",
+    "w": "2x ist das Doppelte von x, dazu kommt 5. Das Doppelte der Summe wäre 2 · (x + 5) und etwas anderes."
+   }
+  },
+  {
+   "kennung": "SS1-V011",
+   "thema": "terme.aufstellen",
+   "lernkarte": "uebersetzen",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "uebersetzen",
+    "t": "uebersetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Stelle den Term auf: Subtrahiere von 20 das Produkt aus 4 und y."
+    },
+    "a": [
+     "20 − 4 + y",
+     "20 − 4y",
+     "4y − 20",
+     "(20 − 4) · y"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Von 20 wird etwas abgezogen – 20 ist also der Minuend.",
+    "w": "Das Produkt aus 4 und y ist 4y. Von 20 abgezogen ergibt das 20 − 4y."
+   }
+  },
+  {
+   "kennung": "SS1-V012",
+   "thema": "terme.aufstellen",
+   "lernkarte": "uebersetzen",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "uebersetzen",
+    "t": "uebersetzen",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Schüler übersetzt „das Doppelte der Differenz aus a und 3“ zu 2a − 3. Prüfe das und begründe deine Entscheidung."
+    },
+    "a": [
+     "Falsch: Es muss 2 · (a − 3) heißen, sonst wird nur a verdoppelt.",
+     "Falsch: Es muss a − 3 · 2 heißen, weil die Differenz zuerst kommt.",
+     "Richtig, denn 2a − 3 und 2 · (a − 3) sind gleichwertig.",
+     "Richtig, denn Punkt vor Strich verdoppelt die ganze Differenz."
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Verdoppelt werden soll die ganze Differenz, nicht nur ihr erster Teil.",
+    "w": "Verdoppelt wird a − 3, also 2 · (a − 3) = 2a − 6. Der Term 2a − 3 verdoppelt nur a. Für a = 5 ergibt 2 · (5 − 3) = 4, aber 2 · 5 − 3 = 7."
+   }
+  },
+  {
+   "kennung": "SS1-V013",
+   "thema": "terme.aufstellen",
+   "lernkarte": "sachsituation",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "sachsituation",
+    "t": "sachsituation",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Schwimmbad verlangt 6 Euro Eintritt und 2 Euro je Stunde im Wellenbecken. Stelle einen Term für den Preis bei h Stunden auf."
+    },
+    "a": [
+     "2 + 6h",
+     "(6 + 2)h",
+     "6h + 2h",
+     "6 + 2h"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Der Eintritt fällt einmal an, die Stunden zählen einzeln.",
+    "w": "Einmalig 6 Euro, dazu je Stunde 2 Euro: 6 + 2h."
+   }
+  },
+  {
+   "kennung": "SS1-V014",
+   "thema": "terme.aufstellen",
+   "lernkarte": "sachsituation",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "sachsituation",
+    "t": "sachsituation",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Verein zahlt 240 Euro Miete im Monat und dazu 15 Euro je Mitglied. Berechne die Kosten in Euro bei 32 Mitgliedern."
+    },
+    "o": {
+     "wert": 720
+    },
+    "c": "240 + 15*32",
+    "h": "Erst den Teil ausrechnen, der von der Mitgliederzahl abhängt.",
+    "w": "15 · 32 = 480, dazu die Miete 240: zusammen 720 Euro."
+   }
+  },
+  {
+   "kennung": "SS1-V015",
+   "thema": "terme.aufstellen",
+   "lernkarte": "sachsituation",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "sachsituation",
+    "t": "sachsituation",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Rechteck ist x Zentimeter breit und 3 Zentimeter länger als breit. Stelle einen Term für den Umfang auf."
+    },
+    "a": [
+     "4 · x + 3 · 3",
+     "2 · (x + x + 3)",
+     "2 · (x + 3) + 3",
+     "x · (x + 3) + 2"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Der Umfang ist zweimal Länge plus zweimal Breite.",
+    "w": "Die Länge ist x + 3, die Breite x. Umfang: 2 · (x + (x + 3)) = 4x + 6."
+   }
+  },
+  {
+   "kennung": "SS1-V016",
+   "thema": "terme.aufstellen",
+   "lernkarte": "sachsituation",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "sachsituation",
+    "t": "sachsituation",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Taxi verlangt 12 Euro Grundpreis und 1 Euro je Kilometer. Ein zweites Taxi verlangt keinen Grundpreis, aber 3 Euro je Kilometer. Bestimme die Kilometerzahl, bei der beide Fahrten gleich viel kosten."
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "12/(3-1)",
+    "h": "Stelle für jedes Taxi einen Term auf und setze sie gleich.",
+    "w": "Erstes Taxi: 12 + k. Zweites: 3k. Gleichgesetzt: 12 + k = 3k, also 12 = 2k und k = 6. Probe: 12 + 6 = 18 und 3 · 6 = 18."
+   }
+  },
+  {
+   "kennung": "SS1-V017",
+   "thema": "terme.aufstellen",
+   "lernkarte": "muster",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "muster",
+    "t": "muster",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Figurenfolge hat in Figur n genau 4n + 3 Plättchen. Berechne die Zahl der Plättchen in Figur 6."
+    },
+    "o": {
+     "wert": 27
+    },
+    "c": "4*6 + 3",
+    "h": "Setze die Figurennummer für n ein.",
+    "w": "4 · 6 = 24, dazu 3: 27 Plättchen."
+   }
+  },
+  {
+   "kennung": "SS1-V018",
+   "thema": "terme.aufstellen",
+   "lernkarte": "muster",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "muster",
+    "t": "muster",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Figurenfolge beginnt mit 5, 9, 13, 17 Plättchen. Je Schritt kommt dieselbe Zahl dazu. Berechne die Zahl der Plättchen in Figur 20."
+    },
+    "o": {
+     "wert": 81
+    },
+    "c": "5 + 4*(20-1)",
+    "h": "Wie viele Schritte liegen zwischen Figur 1 und Figur 20?",
+    "w": "Je Schritt kommen 4 dazu. Von Figur 1 bis Figur 20 sind es 19 Schritte: 5 + 4 · 19 = 81."
+   }
+  },
+  {
+   "kennung": "SS1-V019",
+   "thema": "terme.aufstellen",
+   "lernkarte": "muster",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "muster",
+    "t": "muster",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Für eine Figurenfolge gilt der Term 6n − 2. Bestimme die Nummer der Figur, die genau 100 Plättchen hat."
+    },
+    "o": {
+     "wert": 17
+    },
+    "c": "(100+2)/6",
+    "h": "Rechne rückwärts: Was muss 6n sein?",
+    "w": "6n − 2 = 100 heißt 6n = 102, also n = 17. Probe: 6 · 17 − 2 = 100."
+   }
+  },
+  {
+   "kennung": "SS1-V020",
+   "thema": "terme.aufstellen",
+   "lernkarte": "muster",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "muster",
+    "t": "muster",
+    "p": "uebung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zu einer Figurenfolge gehört der Term 3n + 1. Ein Kind behauptet, es gebe eine Figur mit genau 60 Plättchen. Entscheide und begründe."
+    },
+    "a": [
+     "Nein, denn 60 − 1 = 59 ist nicht durch 3 teilbar.",
+     "Nein, denn 60 ist nicht durch 3 teilbar.",
+     "Ja, denn 3 · 20 = 60 ergibt Figur 20.",
+     "Ja, denn zwischen Figur 19 und 20 liegt eine Figur mit 60."
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Welche Zahl müsste durch 3 teilbar sein, damit n eine ganze Zahl wird?",
+    "w": "Aus 3n + 1 = 60 folgt 3n = 59. Das ist nicht durch 3 teilbar, es gibt also keine solche Figur. Figur 20 hat 3 · 20 + 1 = 61 Plättchen."
+   }
+  },
+  {
+   "kennung": "SS1-V021",
+   "thema": "terme.aufstellen",
+   "lernkarte": "deuten",
+   "stufe": 1,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Für einen Handwerker gilt der Preisterm 50 + 35h. Beschreibe, wofür die 35 steht."
+    },
+    "a": [
+     "für den Preis der Anfahrt",
+     "für die Zahl der Stunden",
+     "für den Preis bei einer Stunde",
+     "für den Preis je Stunde"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Welche Zahl steht neben dem Buchstaben?",
+    "w": "Die 35 wird mit der Stundenzahl h malgenommen, ist also der Preis je Stunde. Die 50 fällt einmal an. Bei einer Stunde wären es 85 Euro."
+   }
+  },
+  {
+   "kennung": "SS1-V022",
+   "thema": "terme.aufstellen",
+   "lernkarte": "deuten",
+   "stufe": 2,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Kinder beschreiben dieselbe Fläche: A(x) = 8 · 5 − 2 · x und B(x) = 5 · (8 − x) + 3 · x. Entscheide, ob beide Terme denselben Wert haben, und begründe."
+    },
+    "a": [
+     "Ja, aber nur für x = 0.",
+     "Nein, B enthält ein Plus und A ein Minus.",
+     "Ja, beide ergeben 40 − 2x.",
+     "Nein, A ist stets kleiner als B."
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Multipliziere bei B die Klammer aus und fasse zusammen.",
+    "w": "B(x) = 40 − 5x + 3x = 40 − 2x, und A(x) = 40 − 2x. Beide Terme sind gleichwertig."
+   }
+  },
+  {
+   "kennung": "SS1-V023",
+   "thema": "terme.aufstellen",
+   "lernkarte": "deuten",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "uebung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Term für eine Fläche lautet 12 · 9 − 2 · x · 6. Erkläre, wie dieser Term entstanden ist."
+    },
+    "a": [
+     "Von der Fläche 12 · 9 wird ein Streifen der Breite x und der Höhe 12 abgezogen.",
+     "Von der ganzen Fläche 12 · 9 werden zwei Streifen der Breite x und der Höhe 6 abgezogen.",
+     "Zwei Rechtecke mit den Seiten x und 6 werden zur Fläche 12 · 9 addiert.",
+     "Die Fläche 12 · 9 wird zweimal um x verkleinert."
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Was bedeutet der Faktor 2 vor x · 6?",
+    "w": "12 · 9 ist das ganze Rechteck. Abgezogen wird 2 · (x · 6), also zwei Streifen, jeder x breit und 6 hoch."
+   }
+  },
+  {
+   "kennung": "SS1-V024",
+   "thema": "terme.aufstellen",
+   "lernkarte": "deuten",
+   "stufe": 3,
+   "typ": "Schulsprache",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [],
+   "aufgabe": {
+    "l": "deuten",
+    "t": "deuten",
+    "p": "uebung",
+    "s": 3,
+    "g": "pruefung",
+    "y": "auswahl",
+    "f": {
+     "text": "Für eine Figur gilt F(x) = 4 · (x + 2). Ein Kind rechnet F(3) = 4 · 3 + 2 = 14. Prüfe die Rechnung und begründe deine Entscheidung."
+    },
+    "a": [
+     "Falsch: Die Klammer wird zuerst gerechnet, F(3) = 4 · 5 = 20.",
+     "Falsch: Richtig ist F(3) = 4 · 3 · 2 = 24.",
+     "Richtig, denn Punkt vor Strich erlaubt es, die Klammer wegzulassen.",
+     "Falsch: Richtig ist F(3) = 4 + 3 + 2 = 9."
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Was passiert zuerst, wenn eine Klammer dasteht?",
+    "w": "x + 2 = 5 wird zuerst gerechnet, dann 4 · 5 = 20. Punkt vor Strich gilt erst, wenn keine Klammer mehr im Weg steht."
+   }
+  }
+ ]
+}

@@ -5,8 +5,8 @@
   fbr  FB-ROLLEN   inhalte/mathe-profi/fachbegriffe-rollen/ergaenzungen.json   21 Einträge (20 Wörter + 1 Schritt) in 7 Etappen -> 8 Feldänderungen in schule.einheit.inhalt
                    EIGENSTÄNDIG, ohne die EE1-Einträge (inhalte/plan/erklaerung-ergaenzungen-vorschlag.json wird nur gelesen, nie geändert; EE1 ist nicht freigegeben).
                    Baut auf dem Paket von tools/erklaerung_sql.py (gleiche Prüfungen, gleiche Bindung „Ist = Themen-Datei“), ändert die EE1-Eingabe nicht.
-  sm1  SM1         inhalte/mathe-profi/schwer-1/*.json          20 Aufgaben Stufe 3, Art verknuepfen, Antwort Zahl, 5 Lernkarten in 4 Themen (Runde 52)
-  ss1  SS1         inhalte/mathe-profi/schulsprache-1/*.json    24 Aufgaben terme.aufstellen (15 Auswahl, 9 Zahl), 6 Lernkarten (Runde 53)
+  sm1  SM1         inhalte/mathe-profi/schwer-1/*.json          14 von 20 Aufgaben (Auswahl SM1-A) Stufe 3, Art verknuepfen, Antwort Zahl, 4 Lernkarten in 3 Themen (Runde 52)
+  ss1  SS1         inhalte/mathe-profi/schulsprache-1/*.json    21 von 24 Aufgaben (Auswahl SS1-A) terme.aufstellen, 6 Lernkarten (Runde 53)
 
 Aufruf:  python3 -I tools/mp_pakete_sql.py [--pruefen]     schreibt (bzw. prüft) je Paket  tools/tests/aus/<paket>_{einspielen,probe,ruecknahme}.sql
                                                             und die Migrationen supabase/migrations/2027010{4,5,6}_*.sql (= Einspiel-Datei).
@@ -49,13 +49,15 @@ FBR_DATEI = MP / 'fachbegriffe-rollen/ergaenzungen.json'
 FORM = {'sm1': None, 'ss1': None}
 
 PAKETE = {
-    'sm1': dict(titel='SM1', ordner='schwer-1', runde=52, migration='20270105_sm1_schwer_vorrat.sql', n=20,
-                beschreibung='20 Aufgaben Stufe 3 (Art verknuepfen, Antwort Zahl) für 5 Lernkarten in 4 Themen',
+    'sm1': dict(titel='SM1', ordner='schwer-1', runde=52, migration='20270105_sm1_schwer_vorrat.sql', n=14,
+                ausschluss=('SM1-V005', 'SM1-V012', 'SM1-V013', 'SM1-V014', 'SM1-V015', 'SM1-V016'),
+                beschreibung='14 Aufgaben Stufe 3 (Art verknuepfen, Antwort Zahl) für 4 Lernkarten in 3 Themen (Auswahl SM1-A: 6 der 20 zurückgestellt)',
                 erwartet={  # (Einheit, Lernkarte) -> (Stufe 1, 2, 3 freigegebene Übungen) – gelesen am 8.12.2026 an der echten Datenbank (nur SELECT)
                     (34, 'erweitern'): (7, 9, 12), (34, 'multiplizieren'): (6, 8, 11), (112, 'exponent_und_potenz'): (7, 12, 10),
-                    (3, 'produkte'): (5, 12, 11), (21, 'geometrie'): (7, 15, 12)}),
-    'ss1': dict(titel='SS1', ordner='schulsprache-1', runde=53, migration='20270106_ss1_schulsprache_vorrat.sql', n=24,
-                beschreibung='24 Aufgaben terme.aufstellen in Schulsprache (15 Auswahl, 9 Zahl) für 6 Lernkarten',
+                    (21, 'geometrie'): (7, 15, 12)}),   # Lernkarte produkte (3) entfällt: alle vier Aufgaben (V013–V016) zurückgestellt
+    'ss1': dict(titel='SS1', ordner='schulsprache-1', runde=53, migration='20270106_ss1_schulsprache_vorrat.sql', n=21,
+                ausschluss=('SS1-V015', 'SS1-V021', 'SS1-V023'),
+                beschreibung='21 Aufgaben terme.aufstellen in Schulsprache für 6 Lernkarten (Auswahl SS1-A: 3 der 24 zurückgestellt)',
                 erwartet={(59, 'struktur'): (8, 10, 10), (59, 'termwert'): (6, 15, 10), (59, 'uebersetzen'): (6, 14, 10),
                           (59, 'sachsituation'): (10, 12, 10), (59, 'muster'): (6, 12, 10), (59, 'deuten'): (6, 10, 11)}),
 }
@@ -81,7 +83,8 @@ def zeilen(pk):
             ein = plan['einheiten'][t]
             assert a['l'] in ein['lz'] and a['t'] in ein['tf'] and a['p'] == 'uebung' and a['y'] in RS.ALT, k
             assert e['zaehlt'] in ('ja', 'nein') and a.get('h') and a.get('w'), k
-            slots[t] = slots.get(t, 0) + 1
+            slots[t] = slots.get(t, 0) + 1   # Platz-Nummer immer nach der VOLLEN Datei: zurückgestellte Aufgaben behalten ihren Platz frei
+            if k in cfg['ausschluss']: continue
             max_r = ein.get('max_r', 0)
             r = {f: a[f] for f in RS.FELDER if a.get(f) is not None}
             r['form'], r['zaehlt'] = FORM[pk], e['zaehlt']
@@ -121,7 +124,7 @@ def kopf(pk, modus, z, bind):
     zahl = sum(1 for x in z if x['a']['y'] == 'zahl')
     nfb = sum(len(x['fb']) for x in z)
     s = f"""-- {t} Vorrats-Aufgaben des Mathe-Profis ({titel}). Erzeugt von tools/mp_pakete_sql.py – nicht von Hand ändern. Test: tools/tests/mp_pakete_test.py.
--- {cfg['beschreibung']}; Quelle inhalte/mathe-profi/{cfg['ordner']}/ (Kennungen {t}-V001…V{cfg['n']:03d}); Einheiten {einh}.
+-- {cfg['beschreibung']}; Quelle inhalte/mathe-profi/{cfg['ordner']}/ (Kennungen {t}-V001…V{cfg['n']+len(cfg['ausschluss']):03d} ohne zurückgestellte: {', '.join(k.split('-')[1] for k in cfg['ausschluss'])}; deren Plätze bleiben frei); Einheiten {einh}.
 --   {ab} Auswahl, {zahl} Zahl, {nfb} Fehlbilder, {sum(1 for x in z if x['regel'])} Regelzuordnungen. Plätze max_r + 1000·{cfg['runde']} + Platz. form = {FORM[pk]!r} (leer = Bestand), zaehlt wie in der Datei.
 """
     if modus in ('einspielen', 'probe'):

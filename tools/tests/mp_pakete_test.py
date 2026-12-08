@@ -1,6 +1,6 @@
 """Test für die MP-Pakete (FB-ROLLEN, SM1, SS1): tools/mp_pakete_sql.py, Pakete tools/tests/aus/{fbr,sm1,ss1}_{einspielen,probe,ruecknahme}.sql, Migrationen 2027010{4,5,6}_*.sql.
 
-Teil 1 (immer): Dateien auf dem Stand; Migration = Einspiel-Datei; je Datei genau ein do-Block, kein BEGIN/COMMIT/DROP/TRUNCATE schule; Zahlen (21 Einträge -> 8 Felder, 20 und 24 Aufgaben,
+Teil 1 (immer): Dateien auf dem Stand; Migration = Einspiel-Datei; je Datei genau ein do-Block, kein BEGIN/COMMIT/DROP/TRUNCATE schule; Zahlen (21 Einträge -> 8 Felder, 14 und 21 Aufgaben (SM1-A, SS1-A),
   Plätze im Block 52 000 bzw. 53 000); die Datei der EE1-Einträge und die Themen-Dateien unverändert gegenüber origin/lernen-app; EE1 nicht in den Paketen.
 Teil 2 (lokales Postgres, NACHBAU – NICHT die echte Datenbank):
   FB-ROLLEN: Einheiten wie die Themen-Dateien (erklaerung_sql_test.aufbauen). Probe (rollt zurück), Einspielen (jedes Feld = Datei-Wert + Ergänzung, Aufgaben unverändert, Status freigegeben),
@@ -58,18 +58,24 @@ def teil1():
     ae = M.fbr_aenderungen()
     ok(len(ae) == 8 and sum(len(a['zusatz']) if a['art'] == 'woerter' else 1 for a in ae) == 21 and len({a['thema'] for a in ae}) == 7)
     ok(sum(1 for a in ae if a['art'] == 'schritte') == 1 and sum(len(a['zusatz']) for a in ae if a['art'] == 'woerter') == 20)
-    for pk, n, block in (('sm1', 20, 52000), ('ss1', 24, 53000)):
+    for pk, n, block in (('sm1', 14, 52000), ('ss1', 21, 53000)):
         z, weg = M.zeilen(pk)
         ok(len(z) == n and not weg and all(block < x['r'] - x['max_r'] < block + 1000 for x in z), (pk, weg))
         ok(len({(x['e'], x['r']) for x in z}) == n)
     z, _ = M.zeilen('ss1')
-    ok(sum(x['a']['y'] == 'auswahl' for x in z) == 15 and sum(x['a']['y'] == 'zahl' for x in z) == 9)
+    ok(sum(x['a']['y'] == 'auswahl' for x in z) == 12 and sum(x['a']['y'] == 'zahl' for x in z) == 9)
+    # Auswahl-Pakete: zurückgestellte Kennungen fehlen, ihre Plätze (Slot der VOLLEN Datei) bleiben frei; Karte produkte entfällt bei SM1-A
+    zs, _ = M.zeilen('sm1')
+    ok(not {x['k'] for x in zs} & set(M.PAKETE['sm1']['ausschluss']) and not {x['k'] for x in z} & set(M.PAKETE['ss1']['ausschluss']))
+    ok({x['lz'] for x in zs} == {'erweitern', 'multiplizieren', 'exponent_und_potenz', 'geometrie'})
+    ok({x['k']: x['r'] for x in zs}['SM1-V006'] == 666 + 52000 + 6 and {x['k']: x['r'] for x in zs}['SM1-V010'] == 112 + 52000 + 2 and 'SM1-V012' not in {x['k'] for x in zs})
+    ok({x['k']: x['r'] for x in z}['SS1-V016'] == 534 + 53000 + 16 and not any(x['r'] - 534 - 53000 in (15, 21, 23) for x in z))
     # fremde Dateien unverändert gegenüber origin/lernen-app (EE1-Datei, alle Themen-Dateien, tools/erklaerung_sql.py, tools/rollend_sql.py)
     for pfad in ('inhalte/plan/erklaerung-ergaenzungen-vorschlag.json', 'tools/erklaerung_sql.py', 'tools/rollend_sql.py', 'tools/heft7_sql.py', 'tools/inhalt_pruefen.py'):
         ok((WURZEL / pfad).read_bytes() == git('show', f'origin/lernen-app:{pfad}'), pfad)
     ok(M.fbr_themen(True)[0] != [], 'Themen-Dateien dürfen erst nach dem Einspielen geändert werden')
     ok(len(M.fbr_themen(True)[0]) == 8)
-    print(f'Teil 1 bestanden: Dateien auf dem Stand, je Datei ein do-Block, 8 Feldänderungen (21 Einträge), 20 + 24 Aufgaben, EE1-Datei und Werkzeuge unverändert')
+    print(f'Teil 1 bestanden: Dateien auf dem Stand, je Datei ein do-Block, 8 Feldänderungen (21 Einträge), 14 + 21 Aufgaben, EE1-Datei und Werkzeuge unverändert')
 
 
 def w(pg, sql):

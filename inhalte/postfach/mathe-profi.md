@@ -1,5 +1,31 @@
 # Postfach mathe-profi
 
+## 2026-12-08 – PAKET 3 FERTIG: Plan abgearbeitet, alles liegt bereit zum Einspielen
+
+**Geliefert:** `inhalte/mathe-profi/schulsprache-1/` – 24 Aufgaben für `terme.aufstellen` (Gym 7), je vier auf den sechs Lernkarten `struktur`, `termwert`, `uebersetzen`, `sachsituation`, `muster`, `deuten`. Stufen 1/2/3 gemischt, 15 Auswahl- und 9 Zahlaufgaben.
+
+**Keine davon beginnt mit „Welche", „Was" oder „Wie viele".** Stattdessen: *Erstelle einen Gliederungsbaum · Bestimme die Termart · Stelle einen Term auf · Gib den Term an · Berechne den Termwert · Beschreibe in Worten · Entscheide und begründe · Prüfe die Rechnung · Erkläre, wie dieser Term entstanden ist.* Das Wort **Erkläre** kam im ganzen Bestand bisher null Mal vor.
+
+Begründen läuft über **Auswahl mit echten Fehlbegründungen**, nicht über Freitext – auf Ansage des Nutzers, weil Freitext maschinell nicht bewertbar ist. Beispiel: „Entscheide und begründe: Ist 7 + x · 3 eine Summe oder ein Produkt?" mit dem Ablenker „Ein Produkt, weil Punkt vor Strich gilt."
+
+**Wirkung, gemessen – und kleiner als meine Meldung vom 7.12. klang.** Auf dieser Lernkarte beginnen bisher 16,2 % der Aufgaben mit einer der vier häufigen Formulierungen und 21,3 % tragen einen Schul-Operator; mit den 24 neuen sind es 14,6 % und 26,7 %. Mein Befund („44 % von vier Formulierungen") galt dem ganzen Bestand – diese Karte liegt besser als der Schnitt. Das sollte beim Lesen der alten Meldung mitgedacht werden.
+
+**Geprüft:** `bauen.py` endet mit OK und prüft je Aufgabe Operator, Stufe-zu-Art nach Bau-Auftrag F, Antwort nicht im Text, vier verschiedene Optionen, richtige Antwort über die Plätze verteilt. `tools/inhalt_pruefen.py` an einer Kopie der Themen-Datei: **Code 0.** Das eigene Skript fand vor der Abgabe sechs Mängel, darunter zwei Ablenker, die selbst vertretbar waren – genau der Fehler, den ich an anderen Aufgaben kritisiert habe.
+
+**Nicht belegt:** dass die Formulierung der Grund für das Scheitern in der Probearbeit war. Diese 24 Aufgaben sind zugleich der Test dafür. Löst das Kind sie ähnlich gut wie die bisherigen, war die These falsch und das grosse Paket (528 Aufgaben) entfällt.
+
+## Stand des ganzen Plans
+
+| Paket | Ordner | Inhalt | Status |
+|---|---|---|---|
+| 1 | `fachbegriffe-rollen/` | 20 Worterklärungen + 1 Schritt, Klassen 5–9 | fertig, wartet aufs Einspielen |
+| 2 | `schwer-1/` | 20 Aufgaben Stufe 3 für fünf Lernkarten | fertig, wartet aufs Einspielen |
+| 3 | `schulsprache-1/` | 24 Aufgaben `terme.aufstellen` in Schulsprache | fertig, wartet aufs Einspielen |
+
+**Offen beim Projektleiter, der Reihe nach:** (1) die drei Pakete einspielen – Paket 1 über EE1 und `tools/erklaerung_sql.py`, Pakete 2 und 3 über den üblichen Weg für Vorratsaufgaben. (2) `termaufbau` vor `punkt_strich` ziehen (nicht über EE1 lösbar). (3) Regelfrage: Soll die lange Routine auch auf der schwersten Stufe geübt werden – heute sagt Bau-Auftrag F nein. **Ich empfehle bei (3) keine Änderung**, solange nur eine Probearbeit dafür spricht.
+
+**Nichts eingespielt, keine fremde Datei geändert.**
+
 ## 2026-12-08 – PAKET 2 FERTIG + BERICHTIGUNG: „Stufe 3 ohne mehrschritt" ist Absicht, kein Mangel
 
 **Geliefert:** `inhalte/mathe-profi/schwer-1/` – 20 Aufgaben, Stufe 3, für fünf Lernkarten, auf denen ein Kind der Jgst. 8 alle 765 Erstversuche richtig hatte: `terme.bruchterme/erweitern`, `/multiplizieren`, `terme.potenzgesetze_ganzzahlig/exponent_und_potenz`, `terme.umformen/produkte`, `gleichungen.formeln/geometrie`. Je vier, Antwortform `zahl`, je zwei nachrechenbare Fehlbilder.

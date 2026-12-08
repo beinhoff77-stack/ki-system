@@ -1,201 +1,298 @@
 {
- "stand": "2026-12-07",
+ "stand": "2026-12-08",
  "auftrag": "FB-ROLLEN",
- "fassung": 1,
- "hinweis": "VORSCHLAG von mathe-profi - keine Themen-Datei und keine fremde Datei geaendert. Format wie inhalte/plan/erklaerung-ergaenzungen-vorschlag.json (EE1), damit es ueber tools/erklaerung_sql.py eingespielt werden kann. Der Nutzer entscheidet je Wortlaut.",
- "messung": {
-  "themen": 97,
-  "aufgaben_geprueft": 26698,
-  "woerterliste": 24,
-  "a_stellen": 47,
-  "a_aufgaben": 88,
-  "b_stellen": 531,
-  "b_aufgaben": 1526,
-  "a_je_wort": {
-   "Summand": 36,
-   "Term": 5,
-   "Summe": 2,
-   "Gegenzahl": 2,
-   "Divisor": 2,
-   "Differenz": 1,
-   "Produkt": 1,
-   "Dividend": 1,
-   "Subtrahend": 1
-  },
-  "skript": "inhalte/mathe-profi/fachbegriffe-rollen/pruefen.py"
+ "fassung": 2,
+ "hinweis": "VORSCHLAG von mathe-profi, Paket 1. Keine Themen-Datei und keine fremde Datei geaendert, nichts eingespielt. Eintragsformat wie inhalte/plan/erklaerung-ergaenzungen-vorschlag.json (EE1): zum Einspielen an die Liste ergaenzungen dort anhaengen und tools/erklaerung_sql.py laufen lassen. Die statistischen Felder von EE1 (rang, im_bestand, erledigt, …) fehlen hier, weil dieses Paket nicht aus einer Lesung stammt, sondern aus der Messung in pruefen.py.",
+ "zahlen": {
+  "eintraege": 21,
+  "woerter": 20,
+  "schritte": 1,
+  "themen": 7,
+  "etappen": 7,
+  "klassen": [
+   5,
+   6,
+   7,
+   9
+  ]
  },
+ "offen_kein_eintrag": [
+  {
+   "was": "termaufbau vor punkt_strich ziehen",
+   "thema": "zahlen.rechengesetze",
+   "grund": "Die Etappen 1 (punkt_strich) und 2 (klammern) benutzen Term, Produkt und Differenz; erklaert werden sie in Etappe 3 (termaufbau). EE1 kann keine Reihenfolge aendern, und freigegebene Einheiten sind unveraenderlich – braucht eine Entscheidung des Projektleiters."
+  }
+ ],
  "ergaenzungen": [
   {
    "thema": "zahlen.rechengesetze",
    "etappe": "termaufbau",
    "etappe_titel": "Terme lesen und aufstellen",
-   "klasse": 5,
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
    "ort": "schritte",
-   "fehlt": "Die Namen der Rechenteile (Summand, Minuend, Subtrahend, Dividend, Divisor) kommen im ganzen Bestand nicht vor.",
-   "neuer_wortlaut": [
-    "Jede Rechnung hat Namen für ihre Teile. 3 + 4 = 7: 3 und 4 sind ⟦Summanden⟧, 7 ist die Summe. 9 − 4 = 5: 9 ist der ⟦Minuend⟧, 4 der ⟦Subtrahend⟧, 5 die Differenz. 6 · 7 = 42: 6 und 7 sind ⟦Faktoren⟧, 42 ist das Produkt. 12 : 4 = 3: 12 ist der ⟦Dividend⟧, 4 der ⟦Divisor⟧, 3 der Quotient."
-   ]
+   "neuer_wortlaut": "Jede Rechnung hat Namen für ihre Teile. 3 + 4 = 7: 3 und 4 sind Summanden, 7 ist die Summe. 9 − 4 = 5: 9 ist der Minuend, 4 der Subtrahend, 5 die Differenz. 6 · 7 = 42: 6 und 7 sind Faktoren, 42 ist das Produkt. 12 : 4 = 3: 12 ist der Dividend, 4 der Divisor, 3 der Quotient.",
+   "fehlt": "Die Namen der Rechenteile kommen im ganzen Bestand nicht vor."
   },
   {
    "thema": "zahlen.rechengesetze",
    "etappe": "termaufbau",
    "etappe_titel": "Terme lesen und aufstellen",
-   "klasse": 5,
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Die Regel dieser Etappe nennt Differenz und Quotient, die Wortliste erklärt nur Term, Summe, Produkt.",
-   "neue_woerter": [
-    [
-     "Differenz",
-     "ein Term, bei dem zuletzt minus gerechnet wird; auch das Ergebnis von minus"
-    ],
-    [
-     "Quotient",
-     "ein Term, bei dem zuletzt geteilt wird; auch das Ergebnis von geteilt"
-    ],
-    [
-     "Summand",
-     "eine Zahl, die bei plus dazukommt: in 3 + 4 sind 3 und 4 Summanden"
-    ],
-    [
-     "Minuend",
-     "die Zahl, von der abgezogen wird: in 9 − 4 ist 9 der Minuend"
-    ],
-    [
-     "Subtrahend",
-     "die Zahl, die abgezogen wird: in 9 − 4 ist 4 der Subtrahend"
-    ],
-    [
-     "Faktor",
-     "eine Zahl, die malgenommen wird: in 6 · 7 sind 6 und 7 Faktoren"
-    ],
-    [
-     "Dividend",
-     "die Zahl, die geteilt wird: in 12 : 4 ist 12 der Dividend"
-    ],
-    [
-     "Divisor",
-     "die Zahl, durch die geteilt wird: in 12 : 4 ist 4 der Divisor"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Differenz",
+    "das Ergebnis von minus; auch ein Term, bei dem zuletzt minus gerechnet wird"
+   ],
+   "fehlt": "Die Regel dieser Etappe nennt die Differenz, die Wortliste erklaert sie nicht."
   },
   {
    "thema": "zahlen.rechengesetze",
    "etappe": "termaufbau",
    "etappe_titel": "Terme lesen und aufstellen",
-   "klasse": 5,
-   "ort": "reihenfolge",
-   "fehlt": "punkt_strich (Etappe 1) und klammern (Etappe 2) benutzen Term, Produkt und Differenz, erklärt werden sie erst in Etappe 3.",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
    "neuer_wortlaut": [
-    "termaufbau von Platz 3 auf Platz 1 ziehen (vor punkt_strich und klammern)"
-   ]
+    "Quotient",
+    "das Ergebnis von geteilt; auch ein Term, bei dem zuletzt geteilt wird"
+   ],
+   "fehlt": "Die Regel dieser Etappe nennt den Quotienten, die Wortliste erklaert ihn nicht."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Summand",
+    "eine Zahl, die bei plus dazukommt: in 3 + 4 sind 3 und 4 Summanden"
+   ],
+   "fehlt": "Das Wort kommt in 36 Lernkarten in Aufgaben vor und ist nur in einem Thema ohne Gym-Klasse erklaert."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Minuend",
+    "die Zahl, von der abgezogen wird: in 9 − 4 ist 9 der Minuend"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Subtrahend",
+    "die Zahl, die abgezogen wird: in 9 − 4 ist 4 der Subtrahend"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Faktor",
+    "eine Zahl, die malgenommen wird: in 6 · 7 sind 6 und 7 Faktoren"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Dividend",
+    "die Zahl, die geteilt wird: in 12 : 4 ist 12 der Dividend"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "etappe": "termaufbau",
+   "etappe_titel": "Terme lesen und aufstellen",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Divisor",
+    "die Zahl, durch die geteilt wird: in 12 : 4 ist 4 der Divisor"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
   },
   {
    "thema": "terme.aufstellen",
    "etappe": "struktur",
    "etappe_titel": "Termart bestimmen",
-   "klasse": 7,
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Die Aufgaben fragen nach Summe, Differenz, Quotient, Subtrahend, Dividend und Divisor; erklärt ist nur Produkt.",
-   "neue_woerter": [
-    [
-     "Summe",
-     "ein Term, bei dem zuletzt plus gerechnet wird"
-    ],
-    [
-     "Differenz",
-     "ein Term, bei dem zuletzt minus gerechnet wird"
-    ],
-    [
-     "Quotient",
-     "ein Term, bei dem zuletzt geteilt wird"
-    ],
-    [
-     "Subtrahend",
-     "der Teil, der abgezogen wird: in 12 − 3 · (x + 1) ist 3 · (x + 1) der Subtrahend"
-    ],
-    [
-     "Dividend",
-     "der Teil, der geteilt wird: in (x + 3) : 2 ist x + 3 der Dividend"
-    ],
-    [
-     "Divisor",
-     "der Teil, durch den geteilt wird: in (x + 3) : 2 ist 2 der Divisor"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Summe",
+    "ein Term, bei dem zuletzt plus gerechnet wird"
+   ],
+   "fehlt": "Die Aufgaben dieser Lernkarte fragen danach, die Wortliste erklaert nur Term, Termart, Produkt."
+  },
+  {
+   "thema": "terme.aufstellen",
+   "etappe": "struktur",
+   "etappe_titel": "Termart bestimmen",
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Differenz",
+    "ein Term, bei dem zuletzt minus gerechnet wird"
+   ],
+   "fehlt": "Die Aufgaben dieser Lernkarte fragen danach, die Wortliste erklaert nur Term, Termart, Produkt."
+  },
+  {
+   "thema": "terme.aufstellen",
+   "etappe": "struktur",
+   "etappe_titel": "Termart bestimmen",
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Quotient",
+    "ein Term, bei dem zuletzt geteilt wird"
+   ],
+   "fehlt": "Die Aufgaben dieser Lernkarte fragen danach, die Wortliste erklaert nur Term, Termart, Produkt."
+  },
+  {
+   "thema": "terme.aufstellen",
+   "etappe": "struktur",
+   "etappe_titel": "Termart bestimmen",
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Subtrahend",
+    "der Teil, der abgezogen wird: in 12 − 3 · (x + 1) ist 3 · (x + 1) der Subtrahend"
+   ],
+   "fehlt": "Die richtige Antwort einer Aufgabe dieser Lernkarte lautet „eine Differenz, deren Subtrahend ein Produkt ist“."
+  },
+  {
+   "thema": "terme.aufstellen",
+   "etappe": "struktur",
+   "etappe_titel": "Termart bestimmen",
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Dividend",
+    "der Teil, der geteilt wird: in (x + 3) : 2 ist x + 3 der Dividend"
+   ],
+   "fehlt": "Eine Aufgabe dieser Lernkarte nennt den Dividenden im Text."
+  },
+  {
+   "thema": "terme.aufstellen",
+   "etappe": "struktur",
+   "etappe_titel": "Termart bestimmen",
+   "klasse_lesung": 7,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Divisor",
+    "der Teil, durch den geteilt wird: in (x + 3) : 2 ist 2 der Divisor"
+   ],
+   "fehlt": "Rollenname einer Rechenart; im Bestand nirgends erklaert (FB-ROLLEN, 47 Fundstellen)."
   },
   {
    "thema": "zahlen.ganz",
    "etappe": "zahlengerade",
-   "etappe_titel": "(Titel aus der Themen-Datei)",
-   "klasse": 5,
+   "etappe_titel": "Zahlen auf der Zahlengeraden",
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Gegenzahl wird in Aufgaben der Klasse 5 benutzt, erklärt erst in Klasse 8 und 10.",
-   "neue_woerter": [
-    [
-     "Gegenzahl",
-     "die Zahl auf der anderen Seite der Null, gleich weit weg: die Gegenzahl von 7 ist −7"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Gegenzahl",
+    "die Zahl auf der anderen Seite der Null, gleich weit weg: die Gegenzahl von 7 ist −7"
+   ],
+   "fehlt": "Die Aufgaben der Etappen 2 und 3 benutzen das Wort; erklaert wird es erst in Etappe 4 (betrag)."
   },
   {
    "thema": "zahlen.potenzen_basis",
    "etappe": "schreibweise",
    "etappe_titel": "Was ist eine Potenz?",
-   "klasse": 5,
+   "klasse_lesung": 5,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Das Wort Potenzwert kommt im Bestand nicht vor; in Schulaufgaben steht es.",
-   "neue_woerter": [
-    [
-     "Potenzwert",
-     "das Ergebnis der Potenz: bei 2³ = 8 ist 8 der Potenzwert"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Potenzwert",
+    "das Ergebnis der Potenz: bei 2³ = 8 ist 8 der Potenzwert"
+   ],
+   "fehlt": "Das Wort kommt im Bestand nicht vor; die App schreibt „Wert der Potenz“, Schulaufgaben schreiben „Potenzwert“."
   },
   {
    "thema": "terme.potenzgesetze",
    "etappe": "potenz_begriff",
    "etappe_titel": "Was ist eine Potenz?",
-   "klasse": 6,
+   "klasse_lesung": 6,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Wie oben: Potenzwert fehlt.",
-   "neue_woerter": [
-    [
-     "Potenzwert",
-     "das Ergebnis der Potenz: bei 2⁴ = 16 ist 16 der Potenzwert"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Potenzwert",
+    "das Ergebnis der Potenz: bei 2⁴ = 16 ist 16 der Potenzwert"
+   ],
+   "fehlt": "Wie oben: das Wort kommt im Bestand nicht vor."
   },
   {
    "thema": "zahlen.reell",
    "etappe": "teilweise",
-   "etappe_titel": "(Titel aus der Themen-Datei)",
-   "klasse": 9,
+   "etappe_titel": "Teilweise die Wurzel ziehen",
+   "klasse_lesung": 9,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Wurzelwert kommt im Bestand nicht vor (Radikand steht hier schon).",
-   "neue_woerter": [
-    [
-     "Wurzelwert",
-     "das Ergebnis der Wurzel: bei √49 = 7 ist 7 der Wurzelwert"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Wurzelwert",
+    "das Ergebnis der Wurzel: bei √49 = 7 ist 7 der Wurzelwert"
+   ],
+   "fehlt": "Das Wort kommt im Bestand nicht vor (Radikand steht in dieser Etappe schon)."
   },
   {
    "thema": "zahlen.rationale_exponenten",
    "etappe": "nte_wurzel",
    "etappe_titel": "n-te Wurzeln berechnen",
-   "klasse": 9,
+   "klasse_lesung": 9,
+   "quelle": "FB-ROLLEN",
    "ort": "woerter",
-   "fehlt": "Radikand und Wurzelwert fehlen hier (Wurzelexponent steht schon).",
-   "neue_woerter": [
-    [
-     "Radikand",
-     "die Zahl unter dem Wurzelzeichen: bei ³√8 ist 8 der Radikand"
-    ],
-    [
-     "Wurzelwert",
-     "das Ergebnis der Wurzel: bei ³√8 = 2 ist 2 der Wurzelwert"
-    ]
-   ]
+   "neuer_wortlaut": [
+    "Radikand",
+    "die Zahl unter dem Wurzelzeichen: bei ³√8 ist 8 der Radikand"
+   ],
+   "fehlt": "Diese Etappe erklaert den Wurzelexponenten, aber nicht den Radikanden."
+  },
+  {
+   "thema": "zahlen.rationale_exponenten",
+   "etappe": "nte_wurzel",
+   "etappe_titel": "n-te Wurzeln berechnen",
+   "klasse_lesung": 9,
+   "quelle": "FB-ROLLEN",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Wurzelwert",
+    "das Ergebnis der Wurzel: bei ³√8 = 2 ist 2 der Wurzelwert"
+   ],
+   "fehlt": "Das Wort kommt im Bestand nicht vor."
   }
  ]
 }

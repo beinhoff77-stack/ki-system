@@ -1,5 +1,27 @@
 # Postfach mathe-profi
 
+## 2026-12-08 – PLAN und PAKET 1 FERTIG: Fachwörter (FB-ROLLEN)
+
+**Der Plan, vom Nutzer so entschieden.** Drei kleine Pakete statt eines grossen Umbaus. Grund: Aus einer einzigen Probearbeit lassen sich keine Systemschlüsse ziehen – zwei meiner Thesen vom 7.12. (Rechenlänge zu kurz, Karten ohne schwere Aufgabe) haben beim Nachmessen nicht gehalten. Deshalb wird zuerst gebaut, was gemessen belegt ist, und das Grosse erst danach entschieden.
+
+| Paket | Was | Dauer | belegt durch |
+|---|---|---|---|
+| **1 – fertig** | 20 Worterklärungen + 1 Schritt | 1 Tag | 47 Fundstellen in 88 Aufgaben (`pruefen.py`) |
+| 2 – offen | 20 schwere Mehrschritt-Aufgaben für fünf Lernkarten mit 100 % Trefferquote | 1 Tag | 765 Erstversuche; Stufe 3 hat 0 % `mehrschritt` |
+| 3 – offen | 24 Aufgaben `terme.aufstellen` in Schulsprache | 1 Tag | Probearbeit; zugleich Test der Schulsprach-These |
+
+**Nicht im Plan**, bewusst gestrichen: Prüfungsmodus mit Uhr, Freitext-Bewertung, 264 Umformulierungen. Falls das grosse Aufgabenpaket später kommt, wird **neu gebaut statt umgeschrieben** (Entscheidung des Nutzers: Umschreiben fasst Aufgaben an, mit denen gerade geübt wird). Nötig wären dann 4 je Lernkarte, nicht 2 – ein Kind bearbeitet rund 15 Aufgaben je Lernkarte, bei 2 von 42 sieht es keine einzige.
+
+**Paket 1 liegt in `inhalte/mathe-profi/fachbegriffe-rollen/`:** `bauen.py` (prüft jede Etappe gegen die Themen-Dateien, endet mit OK), `ergaenzungen.json` (21 Einträge), `pruefen.py` (die Messung). **21 Einträge, 20 Wörter, 7 Etappen in 7 Themen, Klassen 5, 6, 7 und 9.** Jeder Eintrag ist geprüft: Etappe existiert genau einmal, das Wort steht noch nicht in der Wortliste.
+
+Neu erklärt werden: Summand, Minuend, Subtrahend, Dividend, Divisor, Faktor, Differenz, Quotient, Summe, Gegenzahl, Potenzwert (2×), Radikand, Wurzelwert (2×).
+
+**Zum Einspielen:** Das Eintragsformat ist das von EE1. Die Einträge an die Liste `ergaenzungen` in `inhalte/plan/erklaerung-ergaenzungen-vorschlag.json` anhängen und `tools/erklaerung_sql.py` laufen lassen – das ist eine fremde Datei, deshalb habe ich sie nicht angefasst. Die statistischen Felder von EE1 (`rang`, `im_bestand`, `erledigt`, …) fehlen, weil dieses Paket nicht aus einer Lesung stammt, sondern aus einer Messung.
+
+**Offen, braucht eine Entscheidung:** `termaufbau` vor `punkt_strich` ziehen. Die Etappen 1 und 2 von `zahlen.rechengesetze` benutzen Term, Produkt und Differenz; erklärt werden sie in Etappe 3. EE1 kann keine Reihenfolge ändern, und freigegebene Einheiten gelten als unveränderlich. Betrifft im Moment kein Kind.
+
+**Nicht geprüft:** ob die fünf Rollennamen im LehrplanPLUS für Klasse 5 verbindlich sind. **Nichts eingespielt.**
+
 ## 2026-12-07 – SECHS VORSCHLÄGE ZUR APP: `inhalte/plan/app-verbesserung-vorschlaege.md`
 
 **Geliefert.** Neue Datei im gemeinsamen Plan-Ordner. Grundlage: die nachgebaute Klasse-7-Arbeit wurde von einem Kind der Jahrgangsstufe 8 unter echten Bedingungen geschrieben (30 BE, 45 min) und danach ohne Zeitgrenze fertig gerechnet. Das trennt zum ersten Mal **Können, Zeit und Form** voneinander.

@@ -1,0 +1,6793 @@
+{
+ "band": 3,
+ "erfasser": "B",
+ "tabellen": [
+  {
+   "seite": 176,
+   "titel": "Nomina / 1 Substantive (a-, o-, e-, u-Deklination)",
+   "musterwort": "domina (f) – „Herrin“; dominus (m) – „Herr“; verbum (n) – „Wort“; ager (m) – „Acker“; rēs (f) – „Sache“; exercitus (m) – „Heer“",
+   "spalten": [
+    "a-Dekl.: domina (f) – „Herrin“",
+    "o-Dekl.: dominus (m) – „Herr“",
+    "o-Dekl.: verbum (n) – „Wort“",
+    "o-Dekl.: ager (m) – „Acker“",
+    "e-Dekl.: rēs (f) – „Sache“",
+    "u-Dekl.: exercitus (m) – „Heer“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "domin-a",
+      "domin-us",
+      "verb-um",
+      "ager",
+      "rēs",
+      "exercit-us"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "domin-ae",
+      "domin-ī",
+      "verb-ī",
+      "agr-ī",
+      "reī",
+      "exercit-ūs"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "domin-ae",
+      "domin-ō",
+      "verb-ō",
+      "agr-ō",
+      "reī",
+      "exercit-uī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "domin-am",
+      "domin-um",
+      "verb-um",
+      "agr-um",
+      "rem",
+      "exercit-um"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "domin-ā",
+      "domin-ō",
+      "verb-ō",
+      "agr-ō",
+      "rē",
+      "exercit-ū"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "domin-ae",
+      "domin-ī",
+      "verb-a",
+      "agr-ī",
+      "rēs",
+      "exercit-ūs"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "domin-ārum",
+      "domin-ōrum",
+      "verb-ōrum",
+      "agr-ōrum",
+      "rērum",
+      "exercit-uum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "domin-īs",
+      "domin-īs",
+      "verb-īs",
+      "agr-īs",
+      "rēbus",
+      "exercit-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "domin-ās",
+      "domin-ōs",
+      "verb-a",
+      "agr-ōs",
+      "rēs",
+      "exercit-ūs"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "domin-īs",
+      "domin-īs",
+      "verb-īs",
+      "agr-īs",
+      "rēbus",
+      "exercit-ibus"
+     ]
+    }
+   ],
+   "fussnoten": []
+  },
+  {
+   "seite": 176,
+   "titel": "Nomina / 1 Substantive (konsonantische Deklination)",
+   "musterwort": "homō (m) – „Mensch“; nōmen (n) – „Name“; vestis (f) – „Kleid“; urbs (f) – „Stadt“; mare (n) – „Meer“",
+   "spalten": [
+    "kons. Dekl.: homō (m) – „Mensch“",
+    "kons. Dekl.: nōmen (n) – „Name“",
+    "kons. Dekl.: vestis (f) – „Kleid“",
+    "kons. Dekl.: urbs (f) – „Stadt“",
+    "kons. Dekl.: mare (n) – „Meer“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "homō",
+      "nōmen",
+      "vestis",
+      "urbs",
+      "mare"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "homin-is",
+      "nōmin-is",
+      "vest-is",
+      "urb-is",
+      "mar-is"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "homin-ī",
+      "nōmin-ī",
+      "vest-ī",
+      "urb-ī",
+      "mar-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "homin-em",
+      "nōmen",
+      "vest-em",
+      "urb-em",
+      "mare"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "homin-e",
+      "nōmin-e",
+      "vest-e",
+      "urb-e",
+      "mar-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "homin-ēs",
+      "nōmin-a",
+      "vest-ēs",
+      "urb-ēs",
+      "mar-ia"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "homin-um",
+      "nōmin-um",
+      "vest-ium",
+      "urb-ium",
+      "mar-ium"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "homin-ibus",
+      "nōmin-ibus",
+      "vest-ibus",
+      "urb-ibus",
+      "mar-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "homin-ēs",
+      "nōmin-a",
+      "vest-ēs",
+      "urb-ēs",
+      "mar-ia"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "homin-ibus",
+      "nōmin-ibus",
+      "vest-ibus",
+      "urb-ibus",
+      "mar-ibus"
+     ]
+    }
+   ],
+   "fussnoten": []
+  },
+  {
+   "seite": 176,
+   "titel": "Nomina / 1 Substantive (Ausnahmen)",
+   "musterwort": "domus (f) – „Haus“; vīs (f) – „Kraft“",
+   "spalten": [
+    "Ausnahmen: domus (f) – „Haus“",
+    "Ausnahmen: vīs (f) – „Kraft“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "dom-us",
+      "vīs"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "dom-ūs",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "dom-uī",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "dom-um",
+      "vim"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "dom-ō",
+      "vī"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "dom-ūs",
+      "vīr-ēs"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "dom-ōrum",
+      "vīr-ium"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "dom-ibus",
+      "vīr-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "dom-ōs",
+      "vīr-ēs"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "dom-ibus",
+      "vīr-ibus"
+     ]
+    }
+   ],
+   "fussnoten": []
+  },
+  {
+   "seite": 176,
+   "titel": "2 Adjektive / 2.1 Positiv (a-/o-Dekl.)",
+   "musterwort": "bonus, -a, -um – „gut“; pulcher, pulchra, pulchrum – „schön“",
+   "spalten": [
+    "bonus m",
+    "bonus f",
+    "bonus n",
+    "pulcher m",
+    "pulchra f",
+    "pulchrum n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "bon-us",
+      "bon-a",
+      "bon-um",
+      "pulch-e-r",
+      "pulchr-a",
+      "pulchr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "bon-ī",
+      "bon-ae",
+      "bon-ī",
+      "pulchr-ī",
+      "pulchr-ae",
+      "pulchr-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "bon-ō",
+      "bon-ae",
+      "bon-ō",
+      "pulchr-ō",
+      "pulchr-ae",
+      "pulchr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "bon-um",
+      "bon-am",
+      "bon-um",
+      "pulchr-um",
+      "pulchr-am",
+      "pulchr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "bon-ō",
+      "bon-ā",
+      "bon-ō",
+      "pulchr-ō",
+      "pulchr-ā",
+      "pulchr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "bon-ī",
+      "bon-ae",
+      "bon-a",
+      "pulchr-ī",
+      "pulchr-ae",
+      "pulchr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "bon-ōrum",
+      "bon-ārum",
+      "bon-ōrum",
+      "pulchr-ōrum",
+      "pulchr-ārum",
+      "pulchr-ōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "bon-īs",
+      "bon-īs",
+      "bon-īs",
+      "pulchr-īs",
+      "pulchr-īs",
+      "pulchr-īs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "bon-ōs",
+      "bon-ās",
+      "bon-a",
+      "pulchr-ōs",
+      "pulchr-ās",
+      "pulchr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "bon-īs",
+      "bon-īs",
+      "bon-īs",
+      "pulchr-īs",
+      "pulchr-īs",
+      "pulchr-īs"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Dat. Pl. und Abl. Pl. sind im Druck über je drei Spalten (bonus m/f/n bzw. pulcher m/f/n) zusammengefasst; hier in jeder Spalte wiederholt."
+   ]
+  },
+  {
+   "seite": 177,
+   "titel": "Tabellen: Adjektive (kons. Dekl.) – 2.1 Positiv (Fortsetzung)",
+   "musterwort": "ācer, ācris, ācre (dreiendig) – „scharf“ (auf -ī, -ia, -ium); dīves, -itis (einendig) – „reich“ (wie Substantive der kons. Dekl.)",
+   "spalten": [
+    "ācer m",
+    "ācer f (ācris)",
+    "ācer n (ācre)",
+    "dīves m",
+    "dīves f",
+    "dīves n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "ācer",
+      "ācr-is",
+      "ācr-e",
+      "dīves",
+      "dīves",
+      "dīves"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "ācr-is",
+      "ācr-is",
+      "ācr-is",
+      "dīvit-is",
+      "dīvit-is",
+      "dīvit-is"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "ācr-is",
+      "ācr-is",
+      "ācr-ī",
+      "dīvit-ī",
+      "dīvit-ī",
+      "dīvit-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "ācr-em",
+      "ācr-em",
+      "ācr-e",
+      "dīvit-em",
+      "dīvit-em",
+      "dīves"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "ācr-ī",
+      "ācr-ī",
+      "ācr-ī",
+      "dīvit-e",
+      "dīvit-e",
+      "dīvit-e"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "ācr-ēs",
+      "ācr-ēs",
+      "ācr-ia",
+      "dīvit-ēs",
+      "dīvit-ēs",
+      "dīvit-a"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "ācr-ium",
+      "ācr-ium",
+      "ācr-ium",
+      "dīvit-um",
+      "dīvit-um",
+      "dīvit-um"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "ācr-ibus",
+      "ācr-ibus",
+      "ācr-ibus",
+      "dīvit-ibus",
+      "dīvit-ibus",
+      "dīvit-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "ācr-ēs",
+      "ācr-ēs",
+      "ācr-ia",
+      "dīvit-ēs",
+      "dīvit-ēs",
+      "dīvit-a"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "ācr-ibus",
+      "ācr-ibus",
+      "ācr-ibus",
+      "dīvit-ibus",
+      "dīvit-ibus",
+      "dīvit-ibus"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Nom. Sg. ācer/ācris/ācre in drei Zellen; Gen./Dat./Abl. Sg. und Gen./Dat./Abl. Pl. über m/f/n zusammengefasst; Akk. Sg. und Nom./Akk. Pl. m/f zusammengefasst, n getrennt (bei dīves: Nom. Sg. über m/f/n zusammengefasst) – hier in jeder Spalte wiederholt."
+   ]
+  },
+  {
+   "seite": 177,
+   "titel": "2.2 Komparativ",
+   "musterwort": "longior, longius – „länger“ (kons. Dekl.)",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "long-ior",
+      "long-ior",
+      "long-ius"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "long-iōr-is",
+      "long-iōr-is",
+      "long-iōr-is"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "long-iōr-ī",
+      "long-iōr-ī",
+      "long-iōr-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "long-iōr-em",
+      "long-iōr-em",
+      "long-ius"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "long-iōr-e",
+      "long-iōr-e",
+      "long-iōr-e"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "long-iōr-ēs",
+      "long-iōr-ēs",
+      "long-iōr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "long-iōr-um",
+      "long-iōr-um",
+      "long-iōr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "long-iōr-ibus",
+      "long-iōr-ibus",
+      "long-iōr-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "long-iōr-ēs",
+      "long-iōr-ēs",
+      "long-iōr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "long-iōr-ibus",
+      "long-iōr-ibus",
+      "long-iōr-ibus"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Im Druck m/f zusammengefasst (Nom. Sg. long-ior; Akk. Sg., Nom./Akk. Pl. m/f gemeinsam, n getrennt; übrige Kasus über m/f/n); hier in jeder Spalte wiederholt."
+   ]
+  },
+  {
+   "seite": 177,
+   "titel": "2.3 Superlativ",
+   "musterwort": "longissimus, -a, -um – „der/die/das längste“ (a-/o-Dekl.)",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "long-issim-us",
+      "long-issim-a",
+      "long-issim-um"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "long-issim-ī",
+      "long-issim-ae",
+      "long-issim-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "long-issim-ō",
+      "long-issim-ae",
+      "long-issim-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "long-issim-um",
+      "long-issim-am",
+      "long-issim-um"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "long-issim-ō",
+      "long-issim-ā",
+      "long-issim-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "long-issim-ī",
+      "long-issim-ae",
+      "long-issim-a"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "long-issim-ōrum",
+      "long-issim-ārum",
+      "long-issim-ōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "long-issim-īs",
+      "long-issim-īs",
+      "long-issim-īs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "long-issim-ōs",
+      "long-issim-ās",
+      "long-issim-a"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "long-issim-īs",
+      "long-issim-īs",
+      "long-issim-īs"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Dat. Pl. und Abl. Pl. im Druck über m/f/n zusammengefasst; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 177,
+   "titel": "2.4 Unregelmäßige Komparation",
+   "musterwort": "",
+   "spalten": [
+    "Positiv (Latein)",
+    "Positiv (Deutsch)",
+    "Komparativ (Latein)",
+    "Komparativ (Deutsch)",
+    "Superlativ (Latein)",
+    "Superlativ (Deutsch)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "1",
+     "formen": [
+      "bonus, -a, -um",
+      "gut",
+      "melior, melius",
+      "besser",
+      "optimus, -a, -um",
+      "der/die/das beste"
+     ]
+    },
+    {
+     "bezeichnung": "2",
+     "formen": [
+      "malus, -a, -um",
+      "schlecht",
+      "pēior, pēius",
+      "schlechter",
+      "pessimus, -a, -um",
+      "der/die/das schlechteste"
+     ]
+    },
+    {
+     "bezeichnung": "3",
+     "formen": [
+      "māgnus, -a, -um",
+      "groß",
+      "māior, māius",
+      "größer",
+      "maximus, -a, -um",
+      "der/die/das größte"
+     ]
+    },
+    {
+     "bezeichnung": "4",
+     "formen": [
+      "parvus, -a, -um",
+      "klein",
+      "minor, minus",
+      "kleiner",
+      "minimus, -a, -um",
+      "der/die/das kleinste"
+     ]
+    },
+    {
+     "bezeichnung": "5",
+     "formen": [
+      "multum/ multī, -ae, -a",
+      "viele",
+      "plūs/ plūrēs, plūra Gen. plūrium",
+      "mehr",
+      "plūrimum/ plūrimī, -ae, -a",
+      "die meisten"
+     ]
+    }
+   ],
+   "fussnoten": []
+  },
+  {
+   "seite": 178,
+   "titel": "3 Pronomina / 3.1 Personalpronomina",
+   "musterwort": "",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "ego\nich",
+      "tū\ndu",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "mihi\nmir",
+      "tibi\ndir",
+      "eī\nihm, ihr, ihm",
+      "sibi\nsich"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "mē\nmich",
+      "tē\ndich",
+      "eum, eam, id\nihn, sie, es",
+      "sē\nsich"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "ā mē/mēcum\nvon mir/mit mir",
+      "ā tē/tēcum\nvon dir/mit dir",
+      "ab/cum eō, eā, eō\nvon/mit ihm, ihr, ihm",
+      "ā sē/sēcum\nvon sich/mit sich"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "nōs\nwir",
+      "vōs\nihr",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "nōbīs\nuns",
+      "vōbīs\neuch",
+      "eīs (iīs)\nihnen",
+      "sibi\nsich"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "nōs\nuns",
+      "vōs\neuch",
+      "eōs, eās, ea\nsie",
+      "sē\nsich"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "ā nōbīs/nōbīscum\nvon uns/mit uns",
+      "ā vōbīs/vōbīscum\nvon euch/mit euch",
+      "ab/cum eīs (iīs)\nvon/mit ihnen",
+      "ā sē/sēcum\nvon sich/mit sich"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Jede Zelle: erste Zeile Latein (kursiv), zweite Zeile deutsche Übersetzung (\\n getrennt)."
+   ]
+  },
+  {
+   "seite": 178,
+   "titel": "3.2 Possessivpronomina",
+   "musterwort": "",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Sg.",
+     "formen": [
+      "meus, mea, meum\nmein",
+      "tuus, tua, tuum\ndein",
+      "eius*\nsein, ihr, sein",
+      "suus, sua, suum\nsein, ihr, sein"
+     ]
+    },
+    {
+     "bezeichnung": "Pl.",
+     "formen": [
+      "noster, nostra, nostrum\nunser",
+      "vester, vestra, vestrum\neuer",
+      "eōrum, eārum, eōrum*\nihr",
+      "suus, sua, suum\nihr"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "* Ersatzform für das Possessivpronomen"
+   ]
+  },
+  {
+   "seite": 178,
+   "titel": "3.3 Demonstrativpronomina / 3.3.1 hic, haec, hoc – „dieser“; ille, illa, illud – „jener“; iste, ista, istud – „dieser (da)“",
+   "musterwort": "hic, haec, hoc; ille, illa, illud; iste, ista, istud",
+   "spalten": [
+    "hic m",
+    "hic f (haec)",
+    "hic n (hoc)",
+    "ille m",
+    "illa f",
+    "illud n",
+    "iste m",
+    "ista f",
+    "istud n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "hic",
+      "haec",
+      "hoc",
+      "ille",
+      "illa",
+      "illud",
+      "iste",
+      "ista",
+      "istud"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "huius",
+      "huius",
+      "huius",
+      "illīus",
+      "illīus",
+      "illīus",
+      "istīus",
+      "istīus",
+      "istīus"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "huic",
+      "huic",
+      "huic",
+      "illī",
+      "illī",
+      "illī",
+      "istī",
+      "istī",
+      "istī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "hunc",
+      "hanc",
+      "hoc",
+      "illum",
+      "illam",
+      "illud",
+      "istum",
+      "istam",
+      "istud"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "hōc",
+      "hāc",
+      "hōc",
+      "illō",
+      "illā",
+      "illō",
+      "istō",
+      "istā",
+      "istō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "hī",
+      "hae",
+      "haec",
+      "illī",
+      "illae",
+      "illa",
+      "istī",
+      "istae",
+      "ista"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "hōrum",
+      "hārum",
+      "hōrum",
+      "illōrum",
+      "illārum",
+      "illōrum",
+      "istōrum",
+      "istārum",
+      "istōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "hīs",
+      "hīs",
+      "hīs",
+      "illīs",
+      "illīs",
+      "illīs",
+      "istīs",
+      "istīs",
+      "istīs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "hōs",
+      "hās",
+      "haec",
+      "illōs",
+      "illās",
+      "illa",
+      "istōs",
+      "istās",
+      "ista"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "hīs",
+      "hīs",
+      "hīs",
+      "illīs",
+      "illīs",
+      "illīs",
+      "istīs",
+      "istīs",
+      "istīs"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gen. Sg., Dat. Sg., Dat. Pl., Abl. Pl. sind im Druck je über m/f/n zusammengefasst; hier in jeder Spalte wiederholt."
+   ]
+  },
+  {
+   "seite": 179,
+   "titel": "3.3.2 is, ea, id – „dieser; der(jenige); er“; īdem, eadem, idem – „derselbe“; ipse, ipsa, ipsum – „selbst; gerade; persönlich“",
+   "musterwort": "is, ea, id; īdem, eadem, idem; ipse, ipsa, ipsum",
+   "spalten": [
+    "is m",
+    "ea f",
+    "id n",
+    "īdem m",
+    "eadem f",
+    "idem n",
+    "ipse m",
+    "ipsa f",
+    "ipsum n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "is",
+      "ea",
+      "id",
+      "īdem",
+      "eadem",
+      "idem",
+      "ipse",
+      "ipsa",
+      "ipsum"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "eius",
+      "eius",
+      "eius",
+      "eiusdem",
+      "eiusdem",
+      "eiusdem",
+      "ipsīus",
+      "ipsīus",
+      "ipsīus"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "eī",
+      "eī",
+      "eī",
+      "eīdem",
+      "eīdem",
+      "eīdem",
+      "ipsī",
+      "ipsī",
+      "ipsī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "eum",
+      "eam",
+      "id",
+      "eundem",
+      "eandem",
+      "idem",
+      "ipsum",
+      "ipsam",
+      "ipsum"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "eō",
+      "eā",
+      "eō",
+      "eōdem",
+      "eādem",
+      "eōdem",
+      "ipsō",
+      "ipsā",
+      "ipsō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "eī (iī)",
+      "eae",
+      "ea",
+      "eī-dem (iī-dem)",
+      "eaedem",
+      "eadem",
+      "ipsī",
+      "ipsae",
+      "ipsa"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "eōrum",
+      "eārum",
+      "eōrum",
+      "eōrundem",
+      "eārundem",
+      "eōrundem",
+      "ipsōrum",
+      "ipsārum",
+      "ipsōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "eīs (iīs)",
+      "eīs (iīs)",
+      "eīs (iīs)",
+      "eīs-dem (iīs-dem)",
+      "eīs-dem (iīs-dem)",
+      "eīs-dem (iīs-dem)",
+      "ipsīs",
+      "ipsīs",
+      "ipsīs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "eōs",
+      "eās",
+      "ea",
+      "eōsdem",
+      "eāsdem",
+      "eadem",
+      "ipsōs",
+      "ipsās",
+      "ipsa"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "eīs (iīs)",
+      "eīs (iīs)",
+      "eīs (iīs)",
+      "eīs-dem (iīs-dem)",
+      "eīs-dem (iīs-dem)",
+      "eīs-dem (iīs-dem)",
+      "ipsīs",
+      "ipsīs",
+      "ipsīs"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gen. Sg., Dat. Sg., Dat. Pl., Abl. Pl. im Druck über m/f/n zusammengefasst; hier wiederholt. Nom. Pl. m/īdem im Druck zweizeilig: „eī-dem (iī-dem)“."
+   ]
+  },
+  {
+   "seite": 179,
+   "titel": "3.4 Relativpronomina quī, quae, quod – „der, die, das; welcher, welche, welches“; quīcumque, quaecumque, quodcumque – „jeder, der; welcher/welche/welches auch immer“",
+   "musterwort": "quī, quae, quod; quīcumque, quaecumque, quodcumque",
+   "spalten": [
+    "quī m",
+    "quae f",
+    "quod n",
+    "quīcumque m",
+    "quaecumque f",
+    "quodcumque n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "quī",
+      "quae",
+      "quod",
+      "quīcumque",
+      "quaecumque",
+      "quodcumque"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "cuius",
+      "cuius",
+      "cuius",
+      "cuiuscumque",
+      "cuiuscumque",
+      "cuiuscumque"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "cui",
+      "cui",
+      "cui",
+      "cuicumque",
+      "cuicumque",
+      "cuicumque"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "quem",
+      "quam",
+      "quod",
+      "quemcumque",
+      "quamcumque",
+      "quodcumque"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "quō",
+      "quā",
+      "quō",
+      "quōcumque",
+      "quācumque",
+      "quōcumque"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "quī",
+      "quae",
+      "quae",
+      "quīcumque",
+      "quaecumque",
+      "quaecumque"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "quōrum",
+      "quārum",
+      "quōrum",
+      "quōrumcumque",
+      "quārumcumque",
+      "quōrumcumque"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "quibus",
+      "quibus",
+      "quibus",
+      "quibuscumque",
+      "quibuscumque",
+      "quibuscumque"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "quōs",
+      "quās",
+      "quae",
+      "quōscumque",
+      "quāscumque",
+      "quaecumque"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "quibus",
+      "quibus",
+      "quibus",
+      "quibuscumque",
+      "quibuscumque",
+      "quibuscumque"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gen. Sg., Dat. Sg., Dat. Pl., Abl. Pl. im Druck über m/f/n zusammengefasst; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 179,
+   "titel": "3.5 Interrogativpronomen quis?, quid? – „wer?, was?“ / quī?, quae?, quod? – „welcher?, welche?, welches?“",
+   "musterwort": "quis, quid (subst.)",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "quis?",
+      "quis?",
+      "quid?"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "cuius?",
+      "cuius?",
+      "cuius?"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "cui?",
+      "cui?",
+      "cui?"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "quem?",
+      "quem?",
+      "quid?"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "ā quō?",
+      "ā quō?",
+      "quō?"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Die Formen des adjektivischen Interrogativpronomens entsprechen den Formen des Relativpronomens (→ Tabelle 3.4).",
+    "Im Druck m/f zusammengefasst (Nom./Akk./Abl. Sg.), Gen./Dat. Sg. über m/f/n; hier wiederholt. Es sind nur Singularformen gedruckt."
+   ]
+  },
+  {
+   "seite": 180,
+   "titel": "3.6 Indefinitpronomina / 3.6.1 aliquis, aliquid – „irgendjemand, irgendetwas“ / aliquī, aliqua, aliquod – „irgendein, irgendeine, irgendein“",
+   "musterwort": "aliquis, aliquid (subst.); aliquī, aliqua, aliquod (adjekt.)",
+   "spalten": [
+    "aliquis (subst.) m",
+    "aliquis (subst.) f",
+    "aliquid (subst.) n",
+    "aliquī (adjekt.) m",
+    "aliqua (adjekt.) f",
+    "aliquod (adjekt.) n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "aliquis",
+      "aliquis",
+      "aliquid",
+      "aliquī",
+      "aliqua",
+      "aliquod"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "alicuius",
+      "alicuius",
+      "alicuius",
+      "alicuius",
+      "alicuius",
+      "alicuius"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "alicui",
+      "alicui",
+      "alicui",
+      "alicui",
+      "alicui",
+      "alicui"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "aliquem",
+      "aliquem",
+      "aliquid",
+      "aliquem",
+      "aliquam",
+      "aliquod"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "aliquō",
+      "aliquō",
+      "aliquō",
+      "aliquō",
+      "aliquā",
+      "aliquō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "aliquī",
+      "aliquae",
+      "aliqua"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "aliquōrum",
+      "aliquārum",
+      "aliquōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "aliquibus",
+      "aliquibus",
+      "aliquibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "aliquōs",
+      "aliquās",
+      "aliqua"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "aliquibus",
+      "aliquibus",
+      "aliquibus"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Substantivisch: nur Singular gedruckt (Plural „–“). Zusammengefasst im Druck: aliquis über m/f; Gen./Dat. Sg. über m/f/n bzw. über m/f/n adjektivisch; Abl. Sg. substantivisch über m/f/n; Dat./Abl. Pl. adjektivisch über m/f/n; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 180,
+   "titel": "3.6.2 quīdam, quaedam, quiddam/quīdam, quaedam, quoddam – „ein gewisser; einige, manche“",
+   "musterwort": "quīdam, quaedam, quiddam/quoddam (subst./adjekt.)",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "quīdam",
+      "quaedam",
+      "quiddam/quoddam"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "cuiusdam",
+      "cuiusdam",
+      "cuiusdam"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "cuidam",
+      "cuidam",
+      "cuidam"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "quendam",
+      "quandam",
+      "quiddam/quoddam"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "quōdam",
+      "quādam",
+      "quōdam"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "quīdam",
+      "quaedam",
+      "quaedam"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "quōrundam",
+      "quārundam",
+      "quōrundam"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "quibusdam",
+      "quibusdam",
+      "quibusdam"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "quōsdam",
+      "quāsdam",
+      "quaedam"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "quibusdam",
+      "quibusdam",
+      "quibusdam"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gen. Sg., Dat. Sg., Dat. Pl., Abl. Pl. im Druck über m/f/n zusammengefasst; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 180,
+   "titel": "3.6.3 nēmō, nihil – „niemand, nichts“ / nūllus, -a, -um – „kein“",
+   "musterwort": "nēmō, nihil (subst.)*; nūllus, -a, -um (adjekt.)",
+   "spalten": [
+    "nēmō (subst.)* m",
+    "nēmō (subst.)* f",
+    "nihil (subst.)* n",
+    "nūllus (adjekt.) m",
+    "nūlla (adjekt.) f",
+    "nūllum (adjekt.) n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "nēmō",
+      "nēmō",
+      "nihil/nīl",
+      "nūllus",
+      "nūlla",
+      "nūllum"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "nūllīus",
+      "nūllīus",
+      "nūllīus reī",
+      "nūllīus",
+      "nūllīus",
+      "nūllīus"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "nēminī",
+      "nēminī",
+      "nūllī reī",
+      "nūllī",
+      "nūllī",
+      "nūllī"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "nēminem",
+      "nēminem",
+      "nihil/nīl",
+      "nūllum",
+      "nūllam",
+      "nūllum"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "nūllō",
+      "nūllō",
+      "nūllā rē",
+      "nūllō",
+      "nūllā",
+      "nūllō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "nūllī",
+      "nūllae",
+      "nūlla"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "nūllōrum",
+      "nūllārum",
+      "nūllōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "nūllīs",
+      "nūllīs",
+      "nūllīs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "nūllōs",
+      "nūllās",
+      "nūlla"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "–",
+      "–",
+      "–",
+      "nūllīs",
+      "nūllīs",
+      "nūllīs"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "*Für nēmō werden im Genitiv und Ablativ die entsprechenden Formen von nūllus verwendet; für nihil werden im Genitiv, Dativ und Ablativ die entsprechenden Formen von nūlla rēs verwendet.",
+    "Im Druck: substantivisch Nom./Gen./Dat./Akk./Abl. Sg. m/f zusammengefasst; Plural „–“ über m/f/n; adjektivisch Gen./Dat. Sg. und Dat./Abl. Pl. über m/f/n; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 181,
+   "titel": "Wörter, die wie nūllus den Gen. Sg. auf -īus und den Dat. Sg. auf -ī bilden",
+   "musterwort": "nūllus",
+   "spalten": [
+    "Latein",
+    "Deutsch"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "1",
+     "formen": [
+      "alius, -a, -ud; Ersatzform: Gen. alterīus, Dat. aliī",
+      "ein anderer"
+     ]
+    },
+    {
+     "bezeichnung": "2",
+     "formen": [
+      "alter, altera, alterum",
+      "der eine (von beiden)"
+     ]
+    },
+    {
+     "bezeichnung": "3",
+     "formen": [
+      "sōlus, -a, -um",
+      "bloß, einzig, allein"
+     ]
+    },
+    {
+     "bezeichnung": "4",
+     "formen": [
+      "tōtus, -a, -um",
+      "ganz"
+     ]
+    },
+    {
+     "bezeichnung": "5",
+     "formen": [
+      "ūllus, -a, -um",
+      "irgendein"
+     ]
+    },
+    {
+     "bezeichnung": "6",
+     "formen": [
+      "ūnus, -a, -um",
+      "ein(er), ein einziger"
+     ]
+    },
+    {
+     "bezeichnung": "7",
+     "formen": [
+      "uterque, utraque, utrumque",
+      "jeder von beiden, beide"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Einleitungssatz: „Wie nūllus bilden auch folgende Wörter den Gen. Sg. auf -īus und den Dat. Sg. auf -ī:“"
+   ]
+  },
+  {
+   "seite": 181,
+   "titel": "4 Numeralia / 4.1 1, 2, 3",
+   "musterwort": "ūnus; duo; trēs",
+   "spalten": [
+    "ūnus m",
+    "ūna f",
+    "ūnum n",
+    "duo m",
+    "duae f",
+    "duo n",
+    "trēs m",
+    "trēs f",
+    "tria n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom.",
+     "formen": [
+      "ūnus",
+      "ūna",
+      "ūnum",
+      "duo",
+      "duae",
+      "duo",
+      "trēs",
+      "trēs",
+      "tria"
+     ]
+    },
+    {
+     "bezeichnung": "Gen.",
+     "formen": [
+      "ūnīus",
+      "ūnīus",
+      "ūnīus",
+      "duōrum",
+      "duārum",
+      "duōrum",
+      "trium",
+      "trium",
+      "trium"
+     ]
+    },
+    {
+     "bezeichnung": "Dat.",
+     "formen": [
+      "ūnī",
+      "ūnī",
+      "ūnī",
+      "duōbus",
+      "duābus",
+      "duōbus",
+      "tribus",
+      "tribus",
+      "tribus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk.",
+     "formen": [
+      "ūnum",
+      "ūnam",
+      "ūnum",
+      "duōs",
+      "duās",
+      "duo",
+      "trēs",
+      "trēs",
+      "tria"
+     ]
+    },
+    {
+     "bezeichnung": "Abl.",
+     "formen": [
+      "ūnō",
+      "ūnā",
+      "ūnō",
+      "duōbus",
+      "duābus",
+      "duōbus",
+      "tribus",
+      "tribus",
+      "tribus"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gen./Dat. von ūnus über m/f/n zusammengefasst; trēs: Nom./Akk. m/f zusammengefasst, Gen./Dat./Abl. über m/f/n; hier wiederholt."
+   ]
+  },
+  {
+   "seite": 182,
+   "titel": "Tabellen: Numeralia / 4.2 1–2000*",
+   "musterwort": "",
+   "spalten": [
+    "Zahlzeichen (römisch)",
+    "Zahlzeichen (arabisch)",
+    "Kardinalzahlen",
+    "Ordinalzahlen"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "I",
+     "formen": [
+      "I",
+      "1",
+      "ūnus, -a, -um",
+      "prīmus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "II",
+     "formen": [
+      "II",
+      "2",
+      "duo, duae, duo",
+      "secundus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "III",
+     "formen": [
+      "III",
+      "3",
+      "trēs, trēs, tria",
+      "tertius, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "IV",
+     "formen": [
+      "IV",
+      "4",
+      "quattuor",
+      "quārtus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "V",
+     "formen": [
+      "V",
+      "5",
+      "quīnque",
+      "quīntus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "VI",
+     "formen": [
+      "VI",
+      "6",
+      "sex",
+      "sextus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "VII",
+     "formen": [
+      "VII",
+      "7",
+      "septem",
+      "septimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "VIII",
+     "formen": [
+      "VIII",
+      "8",
+      "octō",
+      "octāvus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "IX",
+     "formen": [
+      "IX",
+      "9",
+      "novem",
+      "nōnus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "X",
+     "formen": [
+      "X",
+      "10",
+      "decem",
+      "decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XI",
+     "formen": [
+      "XI",
+      "11",
+      "undecim",
+      "undecimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XII",
+     "formen": [
+      "XII",
+      "12",
+      "duodecim",
+      "duodecimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XIII",
+     "formen": [
+      "XIII",
+      "13",
+      "trēdecim",
+      "tertius decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XIV",
+     "formen": [
+      "XIV",
+      "14",
+      "quattuordecim",
+      "quārtus decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XV",
+     "formen": [
+      "XV",
+      "15",
+      "quīndecim",
+      "quīntus decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XVI",
+     "formen": [
+      "XVI",
+      "16",
+      "sēdecim",
+      "sextus decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XVII",
+     "formen": [
+      "XVII",
+      "17",
+      "septendecim",
+      "septimus decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XVIII",
+     "formen": [
+      "XVIII",
+      "18",
+      "duodēvīgintī",
+      "duodēvīcēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XIX",
+     "formen": [
+      "XIX",
+      "19",
+      "undēvīgintī",
+      "undēvīcēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XX",
+     "formen": [
+      "XX",
+      "20",
+      "vīgintī",
+      "vīcēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XXI",
+     "formen": [
+      "XXI",
+      "21",
+      "vīgintī ūnus/ ūnus et vīgintī",
+      "vīcēsimus prīmus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XXIX",
+     "formen": [
+      "XXIX",
+      "29",
+      "undētrīgintā",
+      "undētrīcēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XXX",
+     "formen": [
+      "XXX",
+      "30",
+      "trīgintā",
+      "trīcēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XL",
+     "formen": [
+      "XL",
+      "40",
+      "quadrāgintā",
+      "quadrāgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "L",
+     "formen": [
+      "L",
+      "50",
+      "quīnquāgintā",
+      "quīnquāgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "LX",
+     "formen": [
+      "LX",
+      "60",
+      "sexāgintā",
+      "sexāgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "LXX",
+     "formen": [
+      "LXX",
+      "70",
+      "septuāgintā",
+      "septuāgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "LXXX",
+     "formen": [
+      "LXXX",
+      "80",
+      "octōgintā",
+      "octōgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "XC",
+     "formen": [
+      "XC",
+      "90",
+      "nōnāgintā",
+      "nōnāgēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "C",
+     "formen": [
+      "C",
+      "100",
+      "centum",
+      "centēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "CC",
+     "formen": [
+      "CC",
+      "200",
+      "ducentī, -ae, -a",
+      "ducentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "CCC",
+     "formen": [
+      "CCC",
+      "300",
+      "trecentī, -ae, -a",
+      "trecentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "CCCC",
+     "formen": [
+      "CCCC",
+      "400",
+      "quadringentī, -ae, -a",
+      "quadringentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "D",
+     "formen": [
+      "D",
+      "500",
+      "quīngentī, -ae, -a",
+      "quīngentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "DC",
+     "formen": [
+      "DC",
+      "600",
+      "sescentī, -ae, -a",
+      "sescentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "DCC",
+     "formen": [
+      "DCC",
+      "700",
+      "septingentī, -ae, -a",
+      "septingentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "DCCC",
+     "formen": [
+      "DCCC",
+      "800",
+      "octingentī, -ae, -a",
+      "octingentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "DCCCC",
+     "formen": [
+      "DCCCC",
+      "900",
+      "nongentī, -ae, -a",
+      "nongentēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "M",
+     "formen": [
+      "M",
+      "1000",
+      "mīlle",
+      "mīllēsimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "MM",
+     "formen": [
+      "MM",
+      "2000",
+      "duo mīlia",
+      "bis mīllēsimus, -a, -um"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "* Dekliniert werden nur die Kardinalzahlen ūnus, duo, trēs, alle Hunderter ab ducentī, alle Zusammensetzungen mit mīlia und alle Ordinalzahlen."
+   ]
+  },
+  {
+   "seite": 183,
+   "titel": "Kleine Wörter / 5 Adverbien: unregelmäßige Komparation",
+   "musterwort": "",
+   "spalten": [
+    "Positiv (Latein)",
+    "Positiv (Deutsch)",
+    "Komparativ (Latein)",
+    "Komparativ (Deutsch)",
+    "Superlativ (Latein)",
+    "Superlativ (Deutsch)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "1",
+     "formen": [
+      "bene",
+      "gut",
+      "melius",
+      "besser",
+      "optimē",
+      "am besten"
+     ]
+    },
+    {
+     "bezeichnung": "2",
+     "formen": [
+      "male",
+      "schlecht",
+      "pēius",
+      "schlechter",
+      "pessimē",
+      "am schlechtesten"
+     ]
+    },
+    {
+     "bezeichnung": "3",
+     "formen": [
+      "(māgnopere/valdē)",
+      "sehr",
+      "magis",
+      "mehr",
+      "maximē",
+      "am meisten"
+     ]
+    },
+    {
+     "bezeichnung": "4",
+     "formen": [
+      "paulum",
+      "wenig",
+      "minus",
+      "weniger",
+      "minimē",
+      "am wenigsten"
+     ]
+    },
+    {
+     "bezeichnung": "5",
+     "formen": [
+      "multum",
+      "viel",
+      "plūs",
+      "mehr",
+      "plūrimum",
+      "am meisten"
+     ]
+    }
+   ],
+   "fussnoten": []
+  },
+  {
+   "seite": 183,
+   "titel": "6 Präpositionen",
+   "musterwort": "",
+   "spalten": [
+    "örtlich",
+    "zeitlich",
+    "übertragen"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "causā (nachgestellt)",
+     "gruppe": "Präpositionen, die im Lateinischen mit Genitiv stehen",
+     "formen": [
+      "–",
+      "–",
+      "um ... willen (m. Gen.), wegen (m. Gen.)"
+     ]
+    },
+    {
+     "bezeichnung": "ad",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "zu (... hin) (m. Dat.); bei (m. Dat.), an (m. Dat.)",
+      "an (m. Dat.), zu (m. Dat.)",
+      "zu (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "adversus",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "gegen (m. Akk.)",
+      "–",
+      "gegen (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "ante",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "vor (m. Dat.)",
+      "vor (m. Dat.)",
+      "vor (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "apud",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "bei (m. Dat.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "circum",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "rings um (m. Akk.), um ... herum (m. Akk.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "contrā",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "–",
+      "–",
+      "gegen (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "inter",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "zwischen (m. Dat.)",
+      "während (m. Gen.)",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "intrā",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "innerhalb (m. Gen.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "ob",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "entgegen (m. Dat.)",
+      "–",
+      "wegen (m. Gen.)"
+     ]
+    },
+    {
+     "bezeichnung": "per",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "durch (... hindurch) (m. Akk.)",
+      "durch (m. Akk.)",
+      "durch (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "post",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "hinter (m. Dat.)",
+      "nach (m. Dat.)",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "praeter",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "an ... vorbei (m. Dat.)",
+      "–",
+      "außer (m. Dat.), gegen (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "prope",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "nahe bei (m. Dat.), in der Nähe von (m. Dat.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "propter",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "–",
+      "–",
+      "wegen (m. Gen.)"
+     ]
+    },
+    {
+     "bezeichnung": "super",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "über (m. Dat.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "trāns",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "über ... hinüber (m. Akk.); jenseits (m. Gen.)",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "ūsque ad",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": [
+      "bis nach (m. Dat.), bis zu (m. Dat.)",
+      "bis nach (m. Dat.), bis zu (m. Dat.)",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "ā/ab",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "von (m. Dat.), von ... her (m. Dat.), von ... weg (m. Dat.)",
+      "von (m. Dat.)",
+      "von (m. Dat.), von ... her (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "–",
+      "–",
+      "(zusammen) mit (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "dē",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "von ... herab (m. Dat.); von (m. Dat.)",
+      "von (m. Dat.)",
+      "von (m. Dat.), über (m. Akk.), um (m. Akk.)/wegen (m. Gen.)"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Tabelle ist in drei Gruppen unterteilt (Feld „gruppe“ je Zeile): Genitiv, Akkusativ, Ablativ. Die Kasusangaben „(m. Dat.)“ etc. stehen im Druck kursiv hinter den deutschen Bedeutungen. Im Druck leere Zeilen nach causā und nach ūsque ad (kein Inhalt). Die Tabelle läuft auf S. 184 weiter (dort als „6 Präpositionen (Fortsetzung)“ erfasst)."
+   ]
+  },
+  {
+   "seite": 184,
+   "titel": "6 Präpositionen (Fortsetzung von S. 183)",
+   "musterwort": "",
+   "spalten": [
+    "örtlich",
+    "zeitlich",
+    "übertragen"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "ē/ex",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "aus (m. Dat.), aus ... heraus (m. Dat.); von ... her (m. Dat.)",
+      "von ... her (m. Dat.)",
+      "aus (m. Dat.), von (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "prō",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "vor (m. Dat.)",
+      "–",
+      "für (m. Akk.); statt (m. Gen.), an Stelle von (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "sine",
+     "gruppe": "Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": [
+      "–",
+      "–",
+      "ohne (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "in (m. Akk.) (Frage: Wohin?)",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+     "formen": [
+      "in (m. Akk.); auf (m. Akk.); nach (m. Dat.)",
+      "in (... hinein) (m. Akk.)",
+      "gegen (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "in (m. Abl.) (Frage: Wo?)",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+     "formen": [
+      "in (m. Dat.), an (m. Dat.), auf (m. Dat.), bei (m. Dat.)",
+      "in (m. Dat.)",
+      "an (m. Dat.), bei (m. Dat.)"
+     ]
+    },
+    {
+     "bezeichnung": "sub (m. Akk.) (Frage: Wohin?)",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+     "formen": [
+      "unter (m. Akk.)",
+      "–",
+      "unter (m. Akk.)"
+     ]
+    },
+    {
+     "bezeichnung": "sub (m. Abl.) (Frage: Wo?)",
+     "gruppe": "Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+     "formen": [
+      "unter (m. Dat.)",
+      "–",
+      "unter (m. Dat.)"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Kopfzeile der Seite: „Tabellen: Präpositionen, Konjunktionen“. Fortsetzung der Gruppe „mit Ablativ“ (ā/ab, cum, dē stehen auf S. 183). Im Druck leere Zeile nach sine. Kasusangaben in Klammern (m. Akk./m. Dat./m. Gen.) im Druck kursiv; bei in und sub steht „(m. Akk.)“/„(m. Abl.)“ nicht kursiv."
+   ]
+  },
+  {
+   "seite": 184,
+   "titel": "7 Konjunktionen",
+   "musterwort": "",
+   "spalten": [
+    "Latein",
+    "Deutsch"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "atque; ac",
+      "und, und auch"
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "et",
+      "und; auch"
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "et ... et ...",
+      "sowohl ... als auch ..."
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "etiam",
+      "auch; sogar"
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "neque/nec",
+      "und nicht, auch nicht"
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "neque ... neque ... /nec ... nec",
+      "weder ... noch ..."
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "nōn sōlum ..., sed etiam ...",
+      "nicht nur ..., sondern auch ..."
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "-que (angehängt)",
+      "und"
+     ]
+    },
+    {
+     "bezeichnung": "reihend",
+     "gruppe": "reihend",
+     "formen": [
+      "quoque (nachgestellt)",
+      "auch"
+     ]
+    },
+    {
+     "bezeichnung": "entgegensetzend",
+     "gruppe": "entgegensetzend",
+     "formen": [
+      "at",
+      "aber, jedoch"
+     ]
+    },
+    {
+     "bezeichnung": "entgegensetzend",
+     "gruppe": "entgegensetzend",
+     "formen": [
+      "autem (nachgestellt)",
+      "aber, jedoch"
+     ]
+    },
+    {
+     "bezeichnung": "entgegensetzend",
+     "gruppe": "entgegensetzend",
+     "formen": [
+      "sed",
+      "aber; sondern"
+     ]
+    },
+    {
+     "bezeichnung": "entgegensetzend",
+     "gruppe": "entgegensetzend",
+     "formen": [
+      "tamen",
+      "dennoch, jedoch"
+     ]
+    },
+    {
+     "bezeichnung": "entgegensetzend",
+     "gruppe": "entgegensetzend",
+     "formen": [
+      "vērum",
+      "aber, sondern"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "an (im Fragesatz)",
+      "oder"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "aut",
+      "oder"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "aut ... aut ...",
+      "entweder ... oder ..."
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "seu",
+      "oder, beziehungsweise"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "sive",
+      "oder, beziehungsweise"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "sive ... sive/seu ... seu/sive ...seu",
+      "sei (dass) ... oder (dass)"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "vel",
+      "oder"
+     ]
+    },
+    {
+     "bezeichnung": "ausschließend",
+     "gruppe": "ausschließend",
+     "formen": [
+      "vel ... vel",
+      "entweder ... oder"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gruppenüberschriften im Druck: reihend, entgegensetzend, ausschließend. Im Druck leere Zeilen nach quoque, nach vērum und nach vel ... vel. Auf S. 184 endet die Tabelle mit einer leeren Zeile; Fortsetzung auf S. 185 (folgernd, begründend)."
+   ]
+  },
+  {
+   "seite": 185,
+   "titel": "7 Konjunktionen (Fortsetzung von S. 184)",
+   "musterwort": "",
+   "spalten": [
+    "Latein",
+    "Deutsch"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "folgernd",
+     "gruppe": "folgernd",
+     "formen": [
+      "ergō",
+      "also, folglich"
+     ]
+    },
+    {
+     "bezeichnung": "folgernd",
+     "gruppe": "folgernd",
+     "formen": [
+      "igitur",
+      "also"
+     ]
+    },
+    {
+     "bezeichnung": "folgernd",
+     "gruppe": "folgernd",
+     "formen": [
+      "itaque",
+      "daher, deshalb"
+     ]
+    },
+    {
+     "bezeichnung": "begründend",
+     "gruppe": "begründend",
+     "formen": [
+      "enim (nachgestellt)",
+      "denn, nämlich"
+     ]
+    },
+    {
+     "bezeichnung": "begründend",
+     "gruppe": "begründend",
+     "formen": [
+      "nam",
+      "denn, nämlich"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Kopfzeile der Seite: „Tabellen:Konjunktionen, Subjunktionen“. Im Druck leere Zeile nach itaque."
+   ]
+  },
+  {
+   "seite": 185,
+   "titel": "8 Subjunktionen / 8.1 Subjunktionen mit Indikativ",
+   "musterwort": "",
+   "spalten": [
+    "Latein",
+    "Deutsch"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "cum",
+      "(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); sobald"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "dum (m. Ind. Präs.)",
+      "während (Übs. gleichzeitig zur übergeordneten Handlung)"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "dum",
+      "(solange) bis; solange"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "postquam (m. Ind. Perf.)",
+      "nachdem (Übs. vorzeitig zur übergeordneten Handlung)"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "priusquam",
+      "ehe, bevor"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "ubī",
+      "sobald"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "ut",
+      "sobald"
+     ]
+    },
+    {
+     "bezeichnung": "kausal",
+     "gruppe": "kausal",
+     "formen": [
+      "quia",
+      "weil"
+     ]
+    },
+    {
+     "bezeichnung": "kausal",
+     "gruppe": "kausal",
+     "formen": [
+      "quod",
+      "weil"
+     ]
+    },
+    {
+     "bezeichnung": "kausal",
+     "gruppe": "kausal",
+     "formen": [
+      "quoniam",
+      "weil ja, da ja"
+     ]
+    },
+    {
+     "bezeichnung": "konditional",
+     "gruppe": "konditional",
+     "formen": [
+      "nisī",
+      "wenn nicht; außer"
+     ]
+    },
+    {
+     "bezeichnung": "konditional",
+     "gruppe": "konditional",
+     "formen": [
+      "sī",
+      "wenn, falls"
+     ]
+    },
+    {
+     "bezeichnung": "konzessiv",
+     "gruppe": "konzessiv",
+     "formen": [
+      "etsī",
+      "auch wenn"
+     ]
+    },
+    {
+     "bezeichnung": "konzessiv",
+     "gruppe": "konzessiv",
+     "formen": [
+      "quamquam",
+      "obwohl"
+     ]
+    },
+    {
+     "bezeichnung": "faktisches quod",
+     "gruppe": "faktisches quod",
+     "formen": [
+      "quod",
+      "dass"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gruppenüberschriften im Druck: temporal, kausal, konditional, konzessiv, faktisches quod (quod kursiv). Im Druck leere Zeilen nach ut, quoniam, sī und quamquam. In „dum (m. Ind. Präs.)“ und „postquam (m. Ind. Perf.)“ steht nur das Subjunktionswort kursiv, die Klammer nicht kursiv."
+   ]
+  },
+  {
+   "seite": 186,
+   "titel": "Tabellen: Subjunktionen / 8.2 Subjunktionen mit Konjunktiv",
+   "musterwort": "",
+   "spalten": [
+    "Latein",
+    "Deutsch"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "cum",
+      "als, nachdem (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "temporal",
+     "gruppe": "temporal",
+     "formen": [
+      "priusquam",
+      "ehe, bevor"
+     ]
+    },
+    {
+     "bezeichnung": "kausal",
+     "gruppe": "kausal",
+     "formen": [
+      "cum",
+      "da, weil (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "konditional",
+     "gruppe": "konditional",
+     "formen": [
+      "nisī",
+      "wenn nicht; außer"
+     ]
+    },
+    {
+     "bezeichnung": "konditional",
+     "gruppe": "konditional",
+     "formen": [
+      "sī",
+      "wenn, falls"
+     ]
+    },
+    {
+     "bezeichnung": "konzessiv",
+     "gruppe": "konzessiv",
+     "formen": [
+      "cum",
+      "obwohl (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "konzessiv",
+     "gruppe": "konzessiv",
+     "formen": [
+      "etsī",
+      "auch wenn"
+     ]
+    },
+    {
+     "bezeichnung": "konzessiv",
+     "gruppe": "konzessiv",
+     "formen": [
+      "quamvīs",
+      "wenn auch; wenn auch noch so (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "adversativ",
+     "gruppe": "adversativ",
+     "formen": [
+      "cum",
+      "während (dagegen) (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "Wunsch/Aufforderung",
+     "gruppe": "Wunsch/Aufforderung",
+     "formen": [
+      "nē",
+      "dass nicht"
+     ]
+    },
+    {
+     "bezeichnung": "Wunsch/Aufforderung",
+     "gruppe": "Wunsch/Aufforderung",
+     "formen": [
+      "nē (nach Ausdrücken des Fürchtens und Hinderns)",
+      "dass"
+     ]
+    },
+    {
+     "bezeichnung": "Wunsch/Aufforderung",
+     "gruppe": "Wunsch/Aufforderung",
+     "formen": [
+      "quīn (nach Ausdrücken des Zweifelns)",
+      "dass"
+     ]
+    },
+    {
+     "bezeichnung": "Wunsch/Aufforderung",
+     "gruppe": "Wunsch/Aufforderung",
+     "formen": [
+      "quō",
+      "damit umso"
+     ]
+    },
+    {
+     "bezeichnung": "Wunsch/Aufforderung",
+     "gruppe": "Wunsch/Aufforderung",
+     "formen": [
+      "ut",
+      "dass"
+     ]
+    },
+    {
+     "bezeichnung": "konsekutiv",
+     "gruppe": "konsekutiv",
+     "formen": [
+      "ut",
+      "(so)dass (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "konsekutiv",
+     "gruppe": "konsekutiv",
+     "formen": [
+      "ut nōn",
+      "(so)dass nicht (Übs. m. Ind.)"
+     ]
+    },
+    {
+     "bezeichnung": "final",
+     "gruppe": "final",
+     "formen": [
+      "nē",
+      "damit nicht, um nicht ... zu"
+     ]
+    },
+    {
+     "bezeichnung": "final",
+     "gruppe": "final",
+     "formen": [
+      "ut",
+      "damit, um ... zu"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gruppenüberschriften im Druck: temporal, kausal, konditional, konzessiv, adversativ, Wunsch/Aufforderung, konsekutiv, final. Im Druck leere Zeilen jeweils zwischen den Gruppen."
+   ]
+  },
+  {
+   "seite": 187,
+   "titel": "Tabellen: Einleitende Wörter / 9 Einleitende Wörter mit mehreren Bedeutungen",
+   "musterwort": "",
+   "spalten": [
+    "Deutsche Bedeutung",
+    "Funktion/Wortart"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); sobald",
+      "Subj. m. Ind.: temporal"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "als, nachdem (Übs. m. Ind.)",
+      "Subj. m. Konj.: temporal"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "da, weil (Übs. m. Ind.)",
+      "Subj. m. Konj.: kausal"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "obwohl (Übs. m. Ind.)",
+      "Subj. m. Konj.: konzessiv"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "während (dagegen) (Übs. m. Ind.)",
+      "Subj. m. Konj.: adversativ"
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "gruppe": "cum",
+     "formen": [
+      "(zusammen) mit",
+      "Präp. m. Abl."
+     ]
+    },
+    {
+     "bezeichnung": "ne",
+     "gruppe": "ne",
+     "formen": [
+      "dass nicht",
+      "Subj. m. Konj.: Wunsch/Aufforderung"
+     ]
+    },
+    {
+     "bezeichnung": "ne",
+     "gruppe": "ne",
+     "formen": [
+      "dass",
+      "Subj. m. Konj.: nach Ausdrücken des Fürchtens und Hinderns"
+     ]
+    },
+    {
+     "bezeichnung": "ne",
+     "gruppe": "ne",
+     "formen": [
+      "damit nicht, um nicht ... zu",
+      "Subj. m. Konj.: final"
+     ]
+    },
+    {
+     "bezeichnung": "ne",
+     "gruppe": "ne",
+     "formen": [
+      "–",
+      "Fragepartikel"
+     ]
+    },
+    {
+     "bezeichnung": "ne",
+     "gruppe": "ne",
+     "formen": [
+      "nicht ... einmal",
+      "nē ... quidem"
+     ]
+    },
+    {
+     "bezeichnung": "quam",
+     "gruppe": "quam",
+     "formen": [
+      "die, welche",
+      "Relativpronomen (Akk. Sg. f)"
+     ]
+    },
+    {
+     "bezeichnung": "quam",
+     "gruppe": "quam",
+     "formen": [
+      "als, wie",
+      "Adverb (bei Vergleichen)"
+     ]
+    },
+    {
+     "bezeichnung": "quō",
+     "gruppe": "quō",
+     "formen": [
+      "durch den, durch welchen",
+      "Relativpronomen (Abl. Sg. m/n)"
+     ]
+    },
+    {
+     "bezeichnung": "quō",
+     "gruppe": "quō",
+     "formen": [
+      "wohin; dorthin (relativer Satzanschluss)",
+      "Adverb"
+     ]
+    },
+    {
+     "bezeichnung": "quō",
+     "gruppe": "quō",
+     "formen": [
+      "damit umso",
+      "Subj. m. Konj.: final"
+     ]
+    },
+    {
+     "bezeichnung": "quod",
+     "gruppe": "quod",
+     "formen": [
+      "das, welches",
+      "Relativpronomen (Nom./Akk. Sg. n)"
+     ]
+    },
+    {
+     "bezeichnung": "quod",
+     "gruppe": "quod",
+     "formen": [
+      "weil",
+      "Subj. m. Ind.: kausal"
+     ]
+    },
+    {
+     "bezeichnung": "quod",
+     "gruppe": "quod",
+     "formen": [
+      "dass",
+      "Subj. m. Ind.: faktisch"
+     ]
+    },
+    {
+     "bezeichnung": "ubī",
+     "gruppe": "ubī",
+     "formen": [
+      "sobald",
+      "Subj. m. Ind.: temporal"
+     ]
+    },
+    {
+     "bezeichnung": "ubī",
+     "gruppe": "ubī",
+     "formen": [
+      "wo?",
+      "Adverb"
+     ]
+    },
+    {
+     "bezeichnung": "ut",
+     "gruppe": "ut",
+     "formen": [
+      "sobald",
+      "Subj. m. Ind.: temporal"
+     ]
+    },
+    {
+     "bezeichnung": "ut",
+     "gruppe": "ut",
+     "formen": [
+      "dass",
+      "Subj. m. Konj.: Wunsch/Aufforderung"
+     ]
+    },
+    {
+     "bezeichnung": "ut",
+     "gruppe": "ut",
+     "formen": [
+      "(so)dass (Übs. m. Ind.)",
+      "Subj. m. Konj.: konsekutiv"
+     ]
+    },
+    {
+     "bezeichnung": "ut",
+     "gruppe": "ut",
+     "formen": [
+      "damit, um ... zu",
+      "Subj. m. Konj.: final"
+     ]
+    },
+    {
+     "bezeichnung": "ut",
+     "gruppe": "ut",
+     "formen": [
+      "wie",
+      "Adverb"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Gruppenüberschrift je Wort (fett kursiv): cum, ne, quam, quō, quod, ubī, ut. Die Überschrift „ne“ ist im Druck ohne Längenzeichen gedruckt (in der Zelle „nē ... quidem“ dagegen mit Makron). Im Druck leere Zeilen zwischen den Gruppen."
+   ]
+  },
+  {
+   "seite": 188,
+   "titel": "Tabellen: Verben / Verben / 10 Deutsche Verben",
+   "musterwort": "hören (schwaches Verb); rufen (starkes Verb)",
+   "spalten": [
+    "schwaches Verb Aktiv",
+    "schwaches Verb Passiv",
+    "starkes Verb Aktiv",
+    "starkes Verb Passiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "hören",
+      "gehört werden",
+      "rufen",
+      "gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. ich",
+     "formen": [
+      "ich höre",
+      "ich werde gehört",
+      "ich rufe",
+      "ich werde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. du",
+     "formen": [
+      "du hörst",
+      "du wirst gehört",
+      "du rufst",
+      "du wirst gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. er/sie/es",
+     "formen": [
+      "er/sie/es hört",
+      "er/sie/es wird gehört",
+      "er/sie/es ruft",
+      "er/sie/es wird gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. wir",
+     "formen": [
+      "wir hören",
+      "wir werden gehört",
+      "wir rufen",
+      "wir werden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. ihr",
+     "formen": [
+      "ihr hört",
+      "ihr werdet gehört",
+      "ihr ruft",
+      "ihr werdet gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. sie",
+     "formen": [
+      "sie hören",
+      "sie werden gehört",
+      "sie rufen",
+      "sie werden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. ich",
+     "formen": [
+      "ich hörte",
+      "ich wurde gehört",
+      "ich rief",
+      "ich wurde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. du",
+     "formen": [
+      "du hörtest",
+      "du wurdest gehört",
+      "du riefst",
+      "du wurdest gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. er/sie/es",
+     "formen": [
+      "er/sie/es hörte",
+      "er/sie/es wurde gehört",
+      "er/sie/es rief",
+      "er/sie/es wurde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. wir",
+     "formen": [
+      "wir hörten",
+      "wir wurden gehört",
+      "wir riefen",
+      "wir wurden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. ihr",
+     "formen": [
+      "ihr hörtet",
+      "ihr wurdet gehört",
+      "ihr rieft",
+      "ihr wurdet gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Prät. sie",
+     "formen": [
+      "sie hörten",
+      "sie wurden gehört",
+      "sie riefen",
+      "sie wurden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I ich",
+     "formen": [
+      "ich werde hören",
+      "ich werde gehört werden",
+      "ich werde rufen",
+      "ich werde gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I du",
+     "formen": [
+      "du wirst hören",
+      "du wirst gehört werden",
+      "du wirst rufen",
+      "du wirst gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I er/sie/es",
+     "formen": [
+      "er/sie/es wird hören",
+      "er/sie/es wird gehört werden",
+      "er/sie/es wird rufen",
+      "er/sie/es wird gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I wir",
+     "formen": [
+      "wir werden hören",
+      "wir werden gehört werden",
+      "wir werden rufen",
+      "wir werden gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I ihr",
+     "formen": [
+      "ihr werdet hören",
+      "ihr werdet gehört werden",
+      "ihr werdet rufen",
+      "ihr werdet gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I sie",
+     "formen": [
+      "sie werden hören",
+      "sie werden gehört werden",
+      "sie werden rufen",
+      "sie werden gerufen werden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² ich",
+     "formen": [
+      "ich höre",
+      "ich werde gehört",
+      "ich rufe",
+      "ich werde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² du",
+     "formen": [
+      "du hörest",
+      "du werdest gehört",
+      "du rufest",
+      "du werdest gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² er/sie/es",
+     "formen": [
+      "er/sie/es höre",
+      "er/sie/es werde gehört",
+      "er/sie/es rufe",
+      "er/sie/es werde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² wir",
+     "formen": [
+      "wir hören",
+      "wir werden gehört",
+      "wir rufen",
+      "wir werden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² ihr",
+     "formen": [
+      "ihr höret",
+      "ihr werdet gehört",
+      "ihr rufet",
+      "ihr werdet gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Ggw.² sie",
+     "formen": [
+      "sie hören",
+      "sie werden gehört",
+      "sie rufen",
+      "sie werden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ ich",
+     "formen": [
+      "ich hörte",
+      "ich würde gehört (werden)",
+      "ich riefe",
+      "ich würde gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ du",
+     "formen": [
+      "du hörtest",
+      "du würdest gehört (werden)",
+      "du riefest",
+      "du würdest gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ er/sie/es",
+     "formen": [
+      "er/sie/es hörte",
+      "er/sie/es würde gehört (werden)",
+      "er/sie/es riefe",
+      "er/sie/es würde gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ wir",
+     "formen": [
+      "wir hörten",
+      "wir würden gehört (werden)",
+      "wir riefen",
+      "wir würden gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ ihr",
+     "formen": [
+      "ihr hörtet",
+      "ihr würdet gehört (werden)",
+      "ihr riefet",
+      "ihr würdet gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Ggw.³ sie",
+     "formen": [
+      "sie hörten",
+      "sie würden gehört (werden)",
+      "sie riefen",
+      "sie würden gerufen (werden)"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "Hör(e)!",
+      "–",
+      "Ruf(e)!",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "Hört!",
+      "",
+      "Ruft!",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Partizip I",
+     "formen": [
+      "hörend",
+      "–",
+      "rufend",
+      "–"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zeilenköpfe im Druck: Inf. Präs.; Präs.; Prät.; Fut. I; Konj.¹ I der Ggw.²; Konj.¹ II der Ggw.³; Imp. Sg.; Imp. Pl.; Partizip I. Imp. Pl. Passiv-Zellen im Druck leer (kein Strich), Imp. Sg. Passiv „–“. Die Fußnoten ¹ ² ³ stehen am Ende der Fortsetzungstabelle auf S. 189:",
+    "1 Die Verwendung des Konjunktivs im Deutschen entspricht meistens nicht der Verwendung im Lateinischen. Dabei musst du immer den Kontext beachten.",
+    "2 Wenn die Formen des Konjunktivs I identisch mit denen des Indikativs sind, wird stattdessen die entsprechende Form des Konjunktivs II verwendet.",
+    "3 Wenn die Formen des Konjunktivs II identisch mit denen des Indikativs sind, wird stattdessen die Umschreibung mit „würde“ verwendet: „ich würde hören, …“"
+   ]
+  },
+  {
+   "seite": 189,
+   "titel": "Tabellen: Verben / 10 Deutsche Verben (Fortsetzung von S. 188)",
+   "musterwort": "hören (schwaches Verb); rufen (starkes Verb)",
+   "spalten": [
+    "schwaches Verb Aktiv",
+    "schwaches Verb Passiv",
+    "starkes Verb Aktiv",
+    "starkes Verb Passiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Perf.",
+     "formen": [
+      "gehört haben",
+      "gehört worden sein",
+      "gerufen haben",
+      "gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. ich",
+     "formen": [
+      "ich habe gehört",
+      "ich bin gehört worden",
+      "ich habe gerufen",
+      "ich wurde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. du",
+     "formen": [
+      "du hast gehört",
+      "du bist gehört worden",
+      "du hast gerufen",
+      "du wurdest gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. er/sie/es",
+     "formen": [
+      "er/sie/es hat gehört",
+      "er/sie/es ist gehört worden",
+      "er/sie/es hat gerufen",
+      "er/sie/es wurde gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. wir",
+     "formen": [
+      "wir haben gehört",
+      "wir sind gehört worden",
+      "wir haben gerufen",
+      "wir wurden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. ihr",
+     "formen": [
+      "ihr habt gehört",
+      "ihr seid gehört worden",
+      "ihr habt gerufen",
+      "ihr wurdet gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. sie",
+     "formen": [
+      "sie haben gehört",
+      "sie sind gehört worden",
+      "sie haben gerufen",
+      "sie wurden gerufen"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. ich",
+     "formen": [
+      "ich hatte gehört",
+      "ich war gehört worden",
+      "ich hatte gerufen",
+      "ich war gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. du",
+     "formen": [
+      "du hattest gehört",
+      "du warst gehört worden",
+      "du hattest gerufen",
+      "du warst gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. er/sie/es",
+     "formen": [
+      "er/sie/es hatte gehört",
+      "er/sie/es war gehört worden",
+      "er/sie/es hatte gerufen",
+      "er/sie/es war gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. wir",
+     "formen": [
+      "wir hatten gehört",
+      "wir waren gehört worden",
+      "wir hatten gerufen",
+      "wir waren gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. ihr",
+     "formen": [
+      "ihr hattet gehört",
+      "ihr wart gehört worden",
+      "ihr hattet gerufen",
+      "ihr wart gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. sie",
+     "formen": [
+      "sie hatten gehört",
+      "sie waren gehört worden",
+      "sie hatten gerufen",
+      "sie waren gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II ich",
+     "formen": [
+      "ich werde gehört haben",
+      "ich werde gehört worden sein",
+      "ich werde gerufen haben",
+      "ich werde gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II du",
+     "formen": [
+      "du wirst gehört haben",
+      "du wirst gehört worden sein",
+      "du wirst gerufen haben",
+      "du wirst gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II er/sie/es",
+     "formen": [
+      "er/sie/es wird gehört haben",
+      "er/sie/es wird gehört worden sein",
+      "er/sie/es wird gerufen haben",
+      "er/sie/es wird gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II wir",
+     "formen": [
+      "wir werden gehört haben",
+      "wir werden gehört worden sein",
+      "wir werden gerufen haben",
+      "wir werden gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II ihr",
+     "formen": [
+      "ihr werdet gehört haben",
+      "ihr werdet gehört worden sein",
+      "ihr werdet gerufen haben",
+      "ihr werdet gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II sie",
+     "formen": [
+      "sie werden gehört haben",
+      "sie werden gehört worden sein",
+      "sie werden gerufen haben",
+      "sie werden gerufen worden sein"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² ich",
+     "formen": [
+      "ich habe gehört",
+      "ich sei gehört worden",
+      "ich habe gerufen",
+      "ich sei gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² du",
+     "formen": [
+      "du habest gehört",
+      "du seist/seiest gehört worden",
+      "du habest gerufen",
+      "du seist/seiest gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² er/sie/es",
+     "formen": [
+      "er/sie/es habe gehört",
+      "er/sie/es sei gehört worden",
+      "er/sie/es habe gerufen",
+      "er/sie/es sei gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² wir",
+     "formen": [
+      "wir haben gehört",
+      "wir seien gehört worden",
+      "wir haben gerufen",
+      "wir seien gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² ihr",
+     "formen": [
+      "ihr habet gehört",
+      "ihr seiet gehört worden",
+      "ihr habet gerufen",
+      "ihr seiet gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ I der Verg.² sie",
+     "formen": [
+      "sie haben gehört",
+      "sie seien gehört worden",
+      "sie haben gerufen",
+      "sie seien gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. ich",
+     "formen": [
+      "ich hätte gehört",
+      "ich wäre gehört worden",
+      "ich hätte gerufen",
+      "ich wäre gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. du",
+     "formen": [
+      "du hättest gehört",
+      "du wärst/wärest gehört worden",
+      "du hättest gerufen",
+      "du wärst/wärest gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. er/sie/es",
+     "formen": [
+      "er/sie/es hätte gehört",
+      "er/sie/es wäre gehört worden",
+      "er/sie/es hätte gerufen",
+      "er/sie/es wäre gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. wir",
+     "formen": [
+      "wir hätten gehört",
+      "wir wären gehört worden",
+      "wir hätten gerufen",
+      "wir wären gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. ihr",
+     "formen": [
+      "ihr hättet gehört",
+      "ihr wäret gehört worden",
+      "ihr hättet gerufen",
+      "ihr wäret gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Konj.¹ II der Verg. sie",
+     "formen": [
+      "sie hätten gehört",
+      "sie wären gehört worden",
+      "sie hätten gerufen",
+      "sie wären gerufen worden"
+     ]
+    },
+    {
+     "bezeichnung": "Partizip II",
+     "formen": [
+      "–",
+      "gehört",
+      "–",
+      "gerufen"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "1 Die Verwendung des Konjunktivs im Deutschen entspricht meistens nicht der Verwendung im Lateinischen. Dabei musst du immer den Kontext beachten.",
+    "2 Wenn die Formen des Konjunktivs I identisch mit denen des Indikativs sind, wird stattdessen die entsprechende Form des Konjunktivs II verwendet.",
+    "3 Wenn die Formen des Konjunktivs II identisch mit denen des Indikativs sind, wird stattdessen die Umschreibung mit „würde“ verwendet: „ich würde hören, …“"
+   ]
+  },
+  {
+   "seite": 190,
+   "titel": "11 Lateinische Verben / 11.1 Reguläre Verben / 11.1.1 Tempora mit dem Präsensstamm im Aktiv: Präsens, Imperfekt, Futur I",
+   "musterwort": "vocāre, monēre, audīre, agere, capere",
+   "spalten": [
+    "a-Konj.",
+    "e-Konj.",
+    "i-Konj.",
+    "kons. Konj.",
+    "kons. Konj. (ī)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf.",
+     "formen": [
+      "vocā-re",
+      "monē-re",
+      "audī-re",
+      "ag-e-re",
+      "cape-re"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "voc-ō",
+      "mone-ō",
+      "audi-ō",
+      "ag-ō",
+      "capi-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "vocā-s",
+      "monē-s",
+      "audī-s",
+      "ag-i-s",
+      "capi-s"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "voca-t",
+      "mone-t",
+      "audi-t",
+      "ag-i-t",
+      "capi-t"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "vocā-mus",
+      "monē-mus",
+      "audī-mus",
+      "ag-i-mus",
+      "capi-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "vocā-tis",
+      "monē-tis",
+      "audī-tis",
+      "ag-i-tis",
+      "capi-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "voca-nt",
+      "mone-nt",
+      "audi-u-nt",
+      "ag-u-nt",
+      "capi-u-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "vocā-ba-m",
+      "monē-ba-m",
+      "audi-ēba-m",
+      "ag-ēba-m",
+      "capi-ēba-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "vocā-bā-s",
+      "monē-bā-s",
+      "audi-ēbā-s",
+      "ag-ēbā-s",
+      "capi-ēbā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "vocā-ba-t",
+      "monē-ba-t",
+      "audi-ēba-t",
+      "ag-ēba-t",
+      "capi-ēba-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "vocā-bā-mus",
+      "monē-bā-mus",
+      "audi-ēbā-mus",
+      "ag-ēbā-mus",
+      "capi-ēbā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "vocā-bā-tis",
+      "monē-bā-tis",
+      "audi-ēbā-tis",
+      "ag-ēbā-tis",
+      "capi-ēbā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "vocā-ba-nt",
+      "monē-ba-nt",
+      "audi-ēba-nt",
+      "ag-ēba-nt",
+      "capi-ēba-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "vocā-b-ō",
+      "monē-b-ō",
+      "audi-a-m",
+      "ag-a-m",
+      "capi-a-m"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "vocā-bi-s",
+      "monē-bi-s",
+      "audi-ē-s",
+      "ag-ē-s",
+      "capi-ē-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "vocā-bi-t",
+      "monē-bi-t",
+      "audi-e-t",
+      "ag-e-t",
+      "capi-e-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "vocā-bi-mus",
+      "monē-bi-mus",
+      "audi-ē-mus",
+      "ag-ē-mus",
+      "capi-ē-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "vocā-bi-tis",
+      "monē-bi-tis",
+      "audi-ē-tis",
+      "ag-ē-tis",
+      "capi-ē-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "vocā-bu-nt",
+      "monē-bu-nt",
+      "audi-e-nt",
+      "ag-e-nt",
+      "capi-e-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "voc-e-m",
+      "mone-a-m",
+      "audi-a-m",
+      "ag-a-m",
+      "capi-a-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "voc-ē-s",
+      "mone-ā-s",
+      "audi-ā-s",
+      "ag-ā-s",
+      "capi-ā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "voc-e-t",
+      "mone-a-t",
+      "audi-a-t",
+      "ag-a-t",
+      "capi-a-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "voc-ē-mus",
+      "mone-ā-mus",
+      "audi-ā-mus",
+      "ag-ā-mus",
+      "capi-ā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "voc-ē-tis",
+      "mone-ā-tis",
+      "audi-ā-tis",
+      "ag-ā-tis",
+      "capi-ā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "voc-e-nt",
+      "mone-a-nt",
+      "audi-a-nt",
+      "ag-a-nt",
+      "capi-a-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "vocā-re-m",
+      "monē-re-m",
+      "audī-re-m",
+      "ag-e-re-m",
+      "cape-re-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "vocā-rē-s",
+      "monē-rē-s",
+      "audī-rē-s",
+      "ag-e-rē-s",
+      "cape-rē-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "vocā-re-t",
+      "monē-re-t",
+      "audī-re-t",
+      "ag-e-re-t",
+      "cape-re-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "vocā-rē-mus",
+      "monē-rē-mus",
+      "audī-rē-mus",
+      "ag-e-rē-mus",
+      "cape-rē-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "vocā-rē-tis",
+      "monē-rē-tis",
+      "audī-rē-tis",
+      "ag-e-rē-tis",
+      "cape-rē-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "vocā-re-nt",
+      "monē-re-nt",
+      "audī-re-nt",
+      "ag-e-re-nt",
+      "cape-re-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "vocā!",
+      "monē!",
+      "audī!",
+      "age!",
+      "cape!"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "vocā-te!",
+      "monē-te!",
+      "audī-te!",
+      "ag-i-te!",
+      "capi-te!"
+     ]
+    },
+    {
+     "bezeichnung": "PPA",
+     "formen": [
+      "vocā-ns, -ntis",
+      "monē-ns, -ntis",
+      "audi-ē-ns, -ntis",
+      "ag-ē-ns, -ntis",
+      "capi-ē-ns, -ntis"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Im Druck in der Zeile Präs. 3. Sg./3. Pl. a-Konj.: voca-t, voca-nt (ohne Makron); e-Konj.: mone-t, mone-nt. Zeilenköpfe wie gedruckt: Inf.; Präs.; Imperf.; Fut. I; Konj. Präs.; Konj. Imperf.; Imp. Sg.; Imp. Pl.; PPA."
+   ]
+  },
+  {
+   "seite": 191,
+   "titel": "11.1.2 Tempora mit dem Präsensstamm im Passiv: Präsens, Imperfekt, Futur I",
+   "musterwort": "vocāre, monēre, audīre, agere, capere",
+   "spalten": [
+    "ā-Konj.",
+    "ē-Konj.",
+    "ī-Konj.",
+    "kons. Konj.",
+    "kons. Konj. (ī)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf.",
+     "formen": [
+      "vocā-rī",
+      "monē-rī",
+      "audī-rī",
+      "ag-ī",
+      "capī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "voc-or",
+      "mone-or",
+      "audi-or",
+      "ag-or",
+      "capi-or"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "vocā-ris",
+      "monē-ris",
+      "audī-ris",
+      "ag-e-ris",
+      "cape-ris"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "vocā-tur",
+      "monē-tur",
+      "audī-tur",
+      "ag-i-tur",
+      "capi-tur"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "vocā-mur",
+      "monē-mur",
+      "audī-mur",
+      "ag-i-mur",
+      "capi-mur"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "vocā-minī",
+      "monē-minī",
+      "audī-minī",
+      "ag-i-minī",
+      "capi-minī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "voca-ntur",
+      "mone-ntur",
+      "audi-u-ntur",
+      "ag-u-ntur",
+      "capi-u-ntur"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "vocā-ba-r",
+      "monē-ba-r",
+      "audi-ēba-r",
+      "ag-ēba-r",
+      "capi-ēba-r"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "vocā-bā-ris",
+      "monē-bā-ris",
+      "audi-ēbā-ris",
+      "ag-ēbā-ris",
+      "capi-ēbā-ris"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "vocā-bā-tur",
+      "monē-bā-tur",
+      "audi-ēbā-tur",
+      "ag-ēbā-tur",
+      "capi-ēbā-tur"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "vocā-bā-mur",
+      "monē-bā-mur",
+      "audi-ēbā-mur",
+      "ag-ēbā-mur",
+      "capi-ēbā-mur"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "vocā-bā-minī",
+      "monē-bā-minī",
+      "audi-ēbā-minī",
+      "ag-ēbā-minī",
+      "capi-ēbā-minī"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "vocā-ba-ntur",
+      "monē-ba-ntur",
+      "audi-ēba-ntur",
+      "ag-ēba-ntur",
+      "capi-ēba-ntur"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "vocā-b-or",
+      "monē-b-or",
+      "audi-a-r",
+      "ag-a-r",
+      "capi-a-r"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "vocā-be-ris",
+      "monē-be-ris",
+      "audi-ē-ris",
+      "ag-ē-ris",
+      "capi-ē-ris"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "vocā-bi-tur",
+      "monē-bi-tur",
+      "audi-ē-tur",
+      "ag-ē-tur",
+      "capi-ē-tur"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "vocā-bi-mur",
+      "monē-bi-mur",
+      "audi-ē-mur",
+      "ag-ē-mur",
+      "capi-ē-mur"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "vocā-bi-minī",
+      "monē-bi-minī",
+      "audi-ē-minī",
+      "ag-ē-minī",
+      "capi-ē-minī"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "vocā-bu-ntur",
+      "monē-bu-ntur",
+      "audi-e-ntur",
+      "ag-e-ntur",
+      "capi-e-ntur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "voc-e-r",
+      "mone-a-r",
+      "audi-a-r",
+      "ag-a-r",
+      "capi-a-r"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "voc-ē-ris",
+      "mone-ā-ris",
+      "audi-ā-ris",
+      "ag-ā-ris",
+      "capi-ā-ris"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "voc-ē-tur",
+      "mone-ā-tur",
+      "audi-ā-tur",
+      "ag-ā-tur",
+      "capi-ā-tur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "voc-ē-mur",
+      "mone-ā-mur",
+      "audi-ā-mur",
+      "ag-ā-mur",
+      "capi-ā-mur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "voc-ē-minī",
+      "mone-ā-minī",
+      "audi-ā-minī",
+      "ag-ā-minī",
+      "capi-ā-minī"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "voc-e-ntur",
+      "mone-a-ntur",
+      "audi-a-ntur",
+      "ag-a-ntur",
+      "capi-a-ntur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "vocā-re-r",
+      "monē-re-r",
+      "audī-re-r",
+      "ag-e-re-r",
+      "cape-re-r"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "vocā-rē-ris",
+      "monē-rē-ris",
+      "audī-rē-ris",
+      "ag-e-rē-ris",
+      "cape-rē-ris"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "vocā-rē-tur",
+      "monē-rē-tur",
+      "audī-rē-tur",
+      "ag-e-rē-tur",
+      "cape-rē-tur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "vocā-rē-mur",
+      "monē-rē-mur",
+      "audī-rē-mur",
+      "ag-e-rē-mur",
+      "cape-rē-mur"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "vocā-rē-minī",
+      "monē-rē-minī",
+      "audī-rē-minī",
+      "ag-e-rē-minī",
+      "cape-rē-minī"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "vocā-re-ntur",
+      "monē-re-ntur",
+      "audī-re-ntur",
+      "ag-e-re-ntur",
+      "cape-re-ntur"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Im Druck: voca-ntur, mone-ntur ohne Makron (Präs. 3. Pl.). Spaltenköpfe wie gedruckt mit Makron (ā-Konj., ē-Konj., ī-Konj.). Zeilenköpfe: Inf.; Präs.; Imperf.; Fut. I; Konj. Präs.; Konj. Imperf."
+   ]
+  },
+  {
+   "seite": 192,
+   "titel": "11.1.3 Tempora mit dem Perfektstamm im Aktiv und mit dem PPP im Passiv: Perfekt, Plusquamperfekt, Futur II",
+   "musterwort": "vocāre",
+   "spalten": [
+    "Aktiv",
+    "Passiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf.",
+     "formen": [
+      "vocā-visse",
+      "vocātum esse"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 1. Sg.",
+     "formen": [
+      "vocāv-ī",
+      "vocātus, -a, -um sum"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 2. Sg.",
+     "formen": [
+      "vocāv-istī",
+      "vocātus, -a, -um es"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 3. Sg.",
+     "formen": [
+      "vocāv-it",
+      "vocātus, -a, -um est"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 1. Pl.",
+     "formen": [
+      "vocāv-imus",
+      "vocātī, -ae, -a sumus"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 2. Pl.",
+     "formen": [
+      "vocāv-istis",
+      "vocātī, -ae, -a estis"
+     ]
+    },
+    {
+     "bezeichnung": "Perf. 3. Pl.",
+     "formen": [
+      "vocāv-ērunt",
+      "vocātī, -ae, -a sunt"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 1. Sg.",
+     "formen": [
+      "vocāv-era-m",
+      "vocātus, -a, -um eram"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 2. Sg.",
+     "formen": [
+      "vocāv-erā-s",
+      "vocātus, -a, -um erās"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 3. Sg.",
+     "formen": [
+      "vocāv-era-t",
+      "vocātus, -a, -um erat"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 1. Pl.",
+     "formen": [
+      "vocāv-erā-mus",
+      "vocātī, -ae, -a erāmus"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 2. Pl.",
+     "formen": [
+      "vocāv-erā-tis",
+      "vocātī, -ae, -a erātis"
+     ]
+    },
+    {
+     "bezeichnung": "Plqupf. 3. Pl.",
+     "formen": [
+      "vocāv-era-nt",
+      "vocātī, -ae, -a erant"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 1. Sg.",
+     "formen": [
+      "vocāv-er-ō",
+      "vocātus, -a, -um erō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 2. Sg.",
+     "formen": [
+      "vocāv-eri-s",
+      "vocātus, -a, -um eris"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 3. Sg.",
+     "formen": [
+      "vocāv-eri-t",
+      "vocātus, -a, -um erit"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 1. Pl.",
+     "formen": [
+      "vocāv-eri-mus",
+      "vocātī, -ae, -a erimus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 2. Pl.",
+     "formen": [
+      "vocāv-eri-tis",
+      "vocātī, -ae, -a eritis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. II 3. Pl.",
+     "formen": [
+      "vocāv-eri-nt",
+      "vocātī, -ae, -a erunt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 1. Sg.",
+     "formen": [
+      "vocāv-eri-m",
+      "vocātus, -a, -um sim"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 2. Sg.",
+     "formen": [
+      "vocāv-eri-s",
+      "vocātus, -a, -um sīs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 3. Sg.",
+     "formen": [
+      "vocāv-eri-t",
+      "vocātus, -a, -um sit"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 1. Pl.",
+     "formen": [
+      "vocāv-eri-mus",
+      "vocātī, -ae, -a sīmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 2. Pl.",
+     "formen": [
+      "vocāv-eri-tis",
+      "vocātī, -ae, -a sītis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Perf. 3. Pl.",
+     "formen": [
+      "vocāv-eri-nt",
+      "vocātī, -ae, -a sint"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 1. Sg.",
+     "formen": [
+      "vocāv-isse-m",
+      "vocātus, -a, -um essem"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 2. Sg.",
+     "formen": [
+      "vocāv-issē-s",
+      "vocātus, -a, -um essēs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 3. Sg.",
+     "formen": [
+      "vocāv-isse-t",
+      "vocātus, -a, -um esset"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 1. Pl.",
+     "formen": [
+      "vocāv-issē-mus",
+      "vocātī, -ae, -a essēmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 2. Pl.",
+     "formen": [
+      "vocāv-issē-tis",
+      "vocātī, -ae, -a essētis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Plqupf. 3. Pl.",
+     "formen": [
+      "vocāv-isse-nt",
+      "vocātī, -ae, -a essent"
+     ]
+    },
+    {
+     "bezeichnung": "PPP",
+     "formen": [
+      "–",
+      "vocātus, -a, -um"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zeilenköpfe wie gedruckt: Inf.; Perf.; Plqupf.; Fut. II; Konj. Perf.; Konj. Plqupf.; PPP."
+   ]
+  },
+  {
+   "seite": 192,
+   "titel": "11.2 Deponentien",
+   "musterwort": "patī",
+   "spalten": [
+    "Form (linker Block)",
+    "Bezeichnung (rechter Block)",
+    "Form (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "pat-ī",
+      "Inf. Perf.",
+      "passum esse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      "pati-or",
+      "Perf.",
+      "passus, -a, -um sum"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf.",
+     "formen": [
+      "pati-ēba-r",
+      "Plqupf.",
+      "passus, -a, -um eram"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      "pati-a-r",
+      "Fut. II",
+      "passus, -a, -um erō"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs.",
+     "formen": [
+      "pati-a-r",
+      "Konj. Perf.",
+      "passus, -a, -um sim"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf.",
+     "formen": [
+      "pate-re-r",
+      "Konj. Plqupf.",
+      "passus, -a, -um essem"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "pate-re!",
+      "PPA",
+      "pati-ē-ns, -ntis"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "pati-minī!",
+      "Partizip Perfekt",
+      "passus, -a, -um"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle: links Bezeichnung+Form, rechts Bezeichnung+Form; je Zeile: bezeichnung = linke Bezeichnung."
+   ]
+  },
+  {
+   "seite": 193,
+   "titel": "11.3 Sonderkonjugationen / 11.3.1 esse – „sein“, posse – „können“",
+   "musterwort": "esse, posse",
+   "spalten": [
+    "esse",
+    "posse",
+    "Bezeichnung (rechter Block)",
+    "esse (rechter Block)",
+    "posse (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "esse",
+      "posse",
+      "Inf. Perf.",
+      "fu-isse",
+      "potu-isse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "sum",
+      "pos-sum",
+      "Perf. 1. Sg.",
+      "fu-ī",
+      "potu-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "es",
+      "pot-es",
+      "Perf. 2. Sg.",
+      "fu-istī",
+      "potu-istī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "est",
+      "pot-est",
+      "Perf. 3. Sg.",
+      "fu-it",
+      "potu-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "sumus",
+      "pos-sumus",
+      "Perf. 1. Pl.",
+      "fu-imus",
+      "potu-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "estis",
+      "pot-estis",
+      "Perf. 2. Pl.",
+      "fu-istis",
+      "potu-istis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "sunt",
+      "pos-sunt",
+      "Perf. 3. Pl.",
+      "fu-ērunt",
+      "potu-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "era-m",
+      "pot-eram",
+      "Plqupf. 1. Sg.",
+      "fu-era-m",
+      "potu-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "erā-s",
+      "pot-erās",
+      "Plqupf. 2. Sg.",
+      "fu-erā-s",
+      "potu-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "era-t",
+      "pot-erat",
+      "Plqupf. 3. Sg.",
+      "fu-era-t",
+      "potu-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "erā-mus",
+      "pot-erāmus",
+      "Plqupf. 1. Pl.",
+      "fu-erā-mus",
+      "potu-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "erā-tis",
+      "pot-erātis",
+      "Plqupf. 2. Pl.",
+      "fu-erā-tis",
+      "potu-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "era-nt",
+      "pot-erant",
+      "Plqupf. 3. Pl.",
+      "fu-era-nt",
+      "potu-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "erō",
+      "pot-erō",
+      "Fut. II 1. Sg.",
+      "fu-er-ō",
+      "potu-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "eris",
+      "pot-eris",
+      "Fut. II 2. Sg.",
+      "fu-eri-s",
+      "potu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "erit",
+      "pot-erit",
+      "Fut. II 3. Sg.",
+      "fu-eri-t",
+      "potu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "erimus",
+      "pot-erimus",
+      "Fut. II 1. Pl.",
+      "fu-eri-mus",
+      "potu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "eritis",
+      "pot-eritis",
+      "Fut. II 2. Pl.",
+      "fu-eri-tis",
+      "potu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "erunt",
+      "pot-erunt",
+      "Fut. II 3. Pl.",
+      "fu-eri-nt",
+      "potu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "si-m",
+      "pos-sim",
+      "Konj. Perf. 1. Sg.",
+      "fu-eri-m",
+      "potu-eri-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "sī-s",
+      "pos-sīs",
+      "Konj. Perf. 2. Sg.",
+      "fu-eri-s",
+      "potu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "si-t",
+      "pos-sit",
+      "Konj. Perf. 3. Sg.",
+      "fu-eri-t",
+      "potu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "sī-mus",
+      "pos-sīmus",
+      "Konj. Perf. 1. Pl.",
+      "fu-eri-mus",
+      "potu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "sī-tis",
+      "pos-sītis",
+      "Konj. Perf. 2. Pl.",
+      "fu-eri-tis",
+      "potu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "si-nt",
+      "pos-sint",
+      "Konj. Perf. 3. Pl.",
+      "fu-eri-nt",
+      "potu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "esse-m",
+      "posse-m",
+      "Konj. Plqupf. 1. Sg.",
+      "fu-isse-m",
+      "potu-isse-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "essē-s",
+      "possē-s",
+      "Konj. Plqupf. 2. Sg.",
+      "fu-issē-s",
+      "potu-issē-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "esse-t",
+      "posse-t",
+      "Konj. Plqupf. 3. Sg.",
+      "fu-isse-t",
+      "potu-isse-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "essē-mus",
+      "possē-mus",
+      "Konj. Plqupf. 1. Pl.",
+      "fu-issē-mus",
+      "potu-issē-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "essē-tis",
+      "possē-tis",
+      "Konj. Plqupf. 2. Pl.",
+      "fu-issē-tis",
+      "potu-issē-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "esse-nt",
+      "posse-nt",
+      "Konj. Plqupf. 3. Pl.",
+      "fu-isse-nt",
+      "potu-isse-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "es!",
+      "–",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "es-te!",
+      "–",
+      "",
+      "",
+      ""
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle wie gedruckt: links Präsensstamm (Bezeichnung, esse, posse), rechts Perfektstamm (Bezeichnung, Formen von esse, Formen von posse). Spalte 3 enthält die Bezeichnung des rechten Blocks mit Personenzusatz (1. Sg. ... 3. Pl.), bei Inf. Präs. 'Inf. Perf.'. Zeilen Imp. Sg./Imp. Pl.: rechter Block im Druck leer (Bezeichnungszelle grün, Formenzellen leer). Im Druck 'Konj. Imperf.' und 'Konj. Plqupf.' zweizeilig umbrochen. Formen von posse im Druck: Präs. mit Bindestrich (pos-sum, pot-es), Imperf./Fut. I ohne Bindestrich vor Endung (pot-eram, pot-erō)."
+   ]
+  },
+  {
+   "seite": 194,
+   "titel": "11.3.2 velle – „wollen“, nōlle – „nicht wollen“, mālle – „lieber wollen“",
+   "musterwort": "velle, nōlle, mālle",
+   "spalten": [
+    "velle",
+    "nōlle",
+    "mālle",
+    "Bezeichnung (rechter Block)",
+    "velle (rechter Block)",
+    "nōlle (rechter Block)",
+    "mālle (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "velle",
+      "nōlle",
+      "mālle",
+      "Inf. Perf.",
+      "volu-isse",
+      "nōlu-isse",
+      "mālu-isse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "volō",
+      "nōlō",
+      "mālō",
+      "Perf. 1. Sg.",
+      "volu-ī",
+      "nōlu-ī",
+      "mālu-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "vīs",
+      "nōn vīs",
+      "māvīs",
+      "Perf. 2. Sg.",
+      "volu-istī",
+      "nōlu-istī",
+      "mālu-istī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "vult",
+      "nōn vult",
+      "māvult",
+      "Perf. 3. Sg.",
+      "volu-it",
+      "nōlu-it",
+      "mālu-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "volumus",
+      "nōlumus",
+      "mālumus",
+      "Perf. 1. Pl.",
+      "volu-imus",
+      "nōlu-imus",
+      "mālu-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "vultis",
+      "nōn vultis",
+      "māvultis",
+      "Perf. 2. Pl.",
+      "volu-istis",
+      "nōlu-istis",
+      "mālu-istis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "volunt",
+      "nōlunt",
+      "mālunt",
+      "Perf. 3. Pl.",
+      "volu-ērunt",
+      "nōlu-ērunt",
+      "mālu-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "vol-ēba-m",
+      "nōl-ēba-m",
+      "māl-ēba-m",
+      "Plqupf. 1. Sg.",
+      "volu-era-m",
+      "nōlu-era-m",
+      "mālu-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "vol-ēbā-s",
+      "nōl-ēbā-s",
+      "māl-ēbā-s",
+      "Plqupf. 2. Sg.",
+      "volu-erā-s",
+      "nōlu-erā-s",
+      "mālu-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "vol-ēba-t",
+      "nōl-ēba-t",
+      "māl-ēba-t",
+      "Plqupf. 3. Sg.",
+      "volu-era-t",
+      "nōlu-era-t",
+      "mālu-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "vol-ēbā-mus",
+      "nōl-ēbā-mus",
+      "māl-ēbā-mus",
+      "Plqupf. 1. Pl.",
+      "volu-erā-mus",
+      "nōlu-erā-mus",
+      "mālu-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "vol-ēbā-tis",
+      "nōl-ēbā-tis",
+      "māl-ēbā-tis",
+      "Plqupf. 2. Pl.",
+      "volu-erā-tis",
+      "nōlu-erā-tis",
+      "mālu-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "vol-ēba-nt",
+      "nōl-ēba-nt",
+      "māl-ēba-nt",
+      "Plqupf. 3. Pl.",
+      "volu-era-nt",
+      "nōlu-era-nt",
+      "mālu-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "vol-a-m",
+      "nōl-a-m",
+      "māl-a-m",
+      "Fut. II 1. Sg.",
+      "volu-er-ō",
+      "nōlu-er-ō",
+      "mālu-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "vol-ē-s",
+      "nōl-ē-s",
+      "māl-ē-s",
+      "Fut. II 2. Sg.",
+      "volu-eri-s",
+      "nōlu-eri-s",
+      "mālu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "vol-e-t",
+      "nōl-e-t",
+      "māl-e-t",
+      "Fut. II 3. Sg.",
+      "volu-eri-t",
+      "nōlu-eri-t",
+      "mālu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "vol-ē-mus",
+      "nōl-ē-mus",
+      "māl-ē-mus",
+      "Fut. II 1. Pl.",
+      "volu-eri-mus",
+      "nōlu-eri-mus",
+      "mālu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "vol-ē-tis",
+      "nōl-ē-tis",
+      "māl-ē-tis",
+      "Fut. II 2. Pl.",
+      "volu-eri-tis",
+      "nōlu-eri-tis",
+      "mālu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "vol-e-nt",
+      "nōl-e-nt",
+      "māl-e-nt",
+      "Fut. II 3. Pl.",
+      "volu-eri-nt",
+      "nōlu-eri-nt",
+      "mālu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "veli-m",
+      "nōli-m",
+      "māli-m",
+      "Konj. Perf. 1. Sg.",
+      "volu-eri-m",
+      "nōlu-eri-m",
+      "mālu-eri-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "velī-s",
+      "nōlī-s",
+      "mālī-s",
+      "Konj. Perf. 2. Sg.",
+      "volu-eri-s",
+      "nōlu-eri-s",
+      "mālu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "veli-t",
+      "nōli-t",
+      "māli-t",
+      "Konj. Perf. 3. Sg.",
+      "volu-eri-t",
+      "nōlu-eri-t",
+      "mālu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "velī-mus",
+      "nōlī-mus",
+      "mālī-mus",
+      "Konj. Perf. 1. Pl.",
+      "volu-eri-mus",
+      "nōlu-eri-mus",
+      "mālu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "velī-tis",
+      "nōlī-tis",
+      "mālī-tis",
+      "Konj. Perf. 2. Pl.",
+      "volu-eri-tis",
+      "nōlu-eri-tis",
+      "mālu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "veli-nt",
+      "nōli-nt",
+      "māli-nt",
+      "Konj. Perf. 3. Pl.",
+      "volu-eri-nt",
+      "nōlu-eri-nt",
+      "mālu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "velle-m",
+      "nōlle-m",
+      "mālle-m",
+      "Konj. Plqupf. 1. Sg.",
+      "volu-isse-m",
+      "nōlu-isse-m",
+      "mālu-isse-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "vellē-s",
+      "nōllē-s",
+      "māllē-s",
+      "Konj. Plqupf. 2. Sg.",
+      "volu-issē-s",
+      "nōlu-issē-s",
+      "mālu-issē-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "velle-t",
+      "nōlle-t",
+      "mālle-t",
+      "Konj. Plqupf. 3. Sg.",
+      "volu-isse-t",
+      "nōlu-isse-t",
+      "mālu-isse-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "vellē-mus",
+      "nōllē-mus",
+      "māllē-mus",
+      "Konj. Plqupf. 1. Pl.",
+      "volu-issē-mus",
+      "nōlu-issē-mus",
+      "mālu-issē-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "vellē-tis",
+      "nōllē-tis",
+      "māllē-tis",
+      "Konj. Plqupf. 2. Pl.",
+      "volu-issē-tis",
+      "nōlu-issē-tis",
+      "mālu-issē-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "velle-nt",
+      "nōlle-nt",
+      "mālle-nt",
+      "Konj. Plqupf. 3. Pl.",
+      "volu-isse-nt",
+      "nōlu-isse-nt",
+      "mālu-isse-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "–",
+      "nōlī!",
+      "–",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "–",
+      "nōlī-te!",
+      "–",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "PPA",
+     "formen": [
+      "vol-ē-ns, -ntis",
+      "nōl-ē-ns, -ntis",
+      "–",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle wie gedruckt: links Präsensstamm (Bezeichnung + velle/nōlle/mālle), rechts Perfektstamm (Bezeichnung + Formen). Spalte 4 enthält die Bezeichnung des rechten Blocks mit Personenzusatz. Zeilen Imp. Sg., Imp. Pl., PPA: rechter Block im Druck leer. Im Druck 'Konj. Imperf.' und 'Konj. Plqupf.' zweizeilig umbrochen. Präs. nōlle: 'nōn vīs', 'nōn vult', 'nōn vultis' getrennt geschrieben (mit Leerzeichen)."
+   ]
+  },
+  {
+   "seite": 195,
+   "titel": "11.3.3 īre – „gehen“",
+   "musterwort": "īre",
+   "spalten": [
+    "īre",
+    "Bezeichnung (rechter Block)",
+    "īre (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "ī-re",
+      "Inf. Perf.",
+      "īsse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "e-ō",
+      "Perf. 1. Sg.",
+      "i-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "ī-s",
+      "Perf. 2. Sg.",
+      "īstī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "i-t",
+      "Perf. 3. Sg.",
+      "i-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "ī-mus",
+      "Perf. 1. Pl.",
+      "i-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "ī-tis",
+      "Perf. 2. Pl.",
+      "īstis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "e-u-nt",
+      "Perf. 3. Pl.",
+      "i-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "ī-ba-m",
+      "Plqupf. 1. Sg.",
+      "i-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "ī-bā-s",
+      "Plqupf. 2. Sg.",
+      "i-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "ī-ba-t",
+      "Plqupf. 3. Sg.",
+      "i-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "ī-bā-mus",
+      "Plqupf. 1. Pl.",
+      "i-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "ī-bā-tis",
+      "Plqupf. 2. Pl.",
+      "i-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "ī-ba-nt",
+      "Plqupf. 3. Pl.",
+      "i-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "ī-b-ō",
+      "Fut. II 1. Sg.",
+      "i-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "ī-bi-s",
+      "Fut. II 2. Sg.",
+      "i-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "ī-bi-t",
+      "Fut. II 3. Sg.",
+      "i-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "ī-bi-mus",
+      "Fut. II 1. Pl.",
+      "i-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "ī-bi-tis",
+      "Fut. II 2. Pl.",
+      "i-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "ī-bu-nt",
+      "Fut. II 3. Pl.",
+      "i-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "e-a-m",
+      "Konj. Perf. 1. Sg.",
+      "i-eri-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "e-ā-s",
+      "Konj. Perf. 2. Sg.",
+      "i-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "e-a-t",
+      "Konj. Perf. 3. Sg.",
+      "i-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "e-ā-mus",
+      "Konj. Perf. 1. Pl.",
+      "i-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "e-ā-tis",
+      "Konj. Perf. 2. Pl.",
+      "i-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "e-a-nt",
+      "Konj. Perf. 3. Pl.",
+      "i-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "ī-re-m",
+      "Konj. Plqupf. 1. Sg.",
+      "īsse-m"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "ī-rē-s",
+      "Konj. Plqupf. 2. Sg.",
+      "īssē-s"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "ī-re-t",
+      "Konj. Plqupf. 3. Sg.",
+      "īsse-t"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "ī-rē-mus",
+      "Konj. Plqupf. 1. Pl.",
+      "īssē-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "ī-rē-tis",
+      "Konj. Plqupf. 2. Pl.",
+      "īssē-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "ī-re-nt",
+      "Konj. Plqupf. 3. Pl.",
+      "īsse-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "ī!",
+      "PPA",
+      "i-ē-ns, e-u-ntis"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "ī-te!",
+      "PPP",
+      "i-tum"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle wie gedruckt: links Präsensstamm (Bezeichnung + Form), rechts Perfektstamm (Bezeichnung + Form). Spalte 2 enthält die Bezeichnung des rechten Blocks mit Personenzusatz; in den Zeilen Imp. Sg./Imp. Pl. steht rechts im Druck PPA bzw. PPP. Im Druck 'Konj. Imperf.' und 'Konj. Plqupf.' zweizeilig umbrochen. Gedruckt ohne Makron: 'i-t' (Präs. 3. Sg.), 'i-ī', 'i-it', 'i-imus', 'i-era-m' usw."
+   ]
+  },
+  {
+   "seite": 196,
+   "titel": "11.3.4 ferre – „tragen, bringen; ertragen“",
+   "musterwort": "ferre",
+   "spalten": [
+    "Aktiv",
+    "Passiv",
+    "Bezeichnung (rechter Block)",
+    "Aktiv (rechter Block)",
+    "Passiv (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "fer-re",
+      "fer-rī",
+      "Inf. Perf.",
+      "tul-isse",
+      "lātum esse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "fer-ō",
+      "fer-or",
+      "Perf. 1. Sg.",
+      "tul-ī",
+      "lātus, -a, -um sum"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "fer-s",
+      "fer-ris",
+      "Perf. 2. Sg.",
+      "tul-istī",
+      "lātus, -a, -um es"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "fer-t",
+      "fer-tur",
+      "Perf. 3. Sg.",
+      "tul-it",
+      "lātus, -a, -um est"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "fer-i-mus",
+      "fer-i-mur",
+      "Perf. 1. Pl.",
+      "tul-imus",
+      "lātī, -ae, -a sumus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "fer-tis",
+      "fer-i-minī",
+      "Perf. 2. Pl.",
+      "tul-istis",
+      "lātī, -ae, -a estis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "fer-u-nt",
+      "fer-u-ntur",
+      "Perf. 3. Pl.",
+      "tul-ērunt",
+      "lātī, -ae, -a sunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "fer-ēba-m",
+      "fer-ēba-r",
+      "Plqupf. 1. Sg.",
+      "tul-era-m",
+      "lātus, -a, -um eram"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "fer-ēbā-s",
+      "fer-ēbā-ris",
+      "Plqupf. 2. Sg.",
+      "tul-erā-s",
+      "lātus, -a, -um erās"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "fer-ēba-t",
+      "fer-ēbā-tur",
+      "Plqupf. 3. Sg.",
+      "tul-era-t",
+      "lātus, -a, -um erat"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "fer-ēbā-mus",
+      "fer-ēbā-mur",
+      "Plqupf. 1. Pl.",
+      "tul-erā-mus",
+      "lātī, -ae, -a erāmus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "fer-ēbā-tis",
+      "fer-ēbā-minī",
+      "Plqupf. 2. Pl.",
+      "tul-erā-tis",
+      "lātī, -ae, -a erātis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "fer-ēba-nt",
+      "fer-ēba-ntur",
+      "Plqupf. 3. Pl.",
+      "tul-era-nt",
+      "lātī, -ae, -a erant"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "fer-a-m",
+      "fer-a-r",
+      "Fut. II 1. Sg.",
+      "tul-er-ō",
+      "lātus, -a, -um erō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "fer-ē-s",
+      "fer-ē-ris",
+      "Fut. II 2. Sg.",
+      "tul-eri-s",
+      "lātus, -a, -um eris"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "fer-e-t",
+      "fer-ē-tur",
+      "Fut. II 3. Sg.",
+      "tul-eri-t",
+      "lātus, -a, -um erit"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "fer-ē-mus",
+      "fer-ē-mur",
+      "Fut. II 1. Pl.",
+      "tul-eri-mus",
+      "lātī, -ae, -a erimus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "fer-ē-tis",
+      "fer-ē-minī",
+      "Fut. II 2. Pl.",
+      "tul-eri-tis",
+      "lātī, -ae, -a eritis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "fer-e-nt",
+      "fer-e-ntur",
+      "Fut. II 3. Pl.",
+      "tul-eri-nt",
+      "lātī, -ae, -a erunt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "fer-a-m",
+      "fer-a-r",
+      "Konj. Perf. 1. Sg.",
+      "tul-eri-m",
+      "lātus, -a, -um sim"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "fer-ā-s",
+      "fer-ā-ris",
+      "Konj. Perf. 2. Sg.",
+      "tul-eri-s",
+      "lātus, -a, -um sīs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "fer-a-t",
+      "fer-ā-tur",
+      "Konj. Perf. 3. Sg.",
+      "tul-eri-t",
+      "lātus, -a, -um sit"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "fer-ā-mus",
+      "fer-ā-mur",
+      "Konj. Perf. 1. Pl.",
+      "tul-eri-mus",
+      "lātī, -ae, -a sīmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "fer-ā-tis",
+      "fer-ā-minī",
+      "Konj. Perf. 2. Pl.",
+      "tul-eri-tis",
+      "lātī, -ae, -a sītis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "fer-a-nt",
+      "fer-a-ntur",
+      "Konj. Perf. 3. Pl.",
+      "tul-eri-nt",
+      "lātī, -ae, -a sint"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "fer-re-m",
+      "fer-re-r",
+      "Konj. Plqupf. 1. Sg.",
+      "tul-isse-m",
+      "lātus, -a, -um essem"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "fer-rē-s",
+      "fer-rē-ris",
+      "Konj. Plqupf. 2. Sg.",
+      "tul-issē-s",
+      "lātus, -a, -um essēs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "fer-re-t",
+      "fer-rē-tur",
+      "Konj. Plqupf. 3. Sg.",
+      "tul-isse-t",
+      "lātus, -a, -um esset"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "fer-rē-mus",
+      "fer-rē-mur",
+      "Konj. Plqupf. 1. Pl.",
+      "tul-issē-mus",
+      "lātī, -ae, -a essēmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "fer-rē-tis",
+      "fer-rē-minī",
+      "Konj. Plqupf. 2. Pl.",
+      "tul-issē-tis",
+      "lātī, -ae, -a essētis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "fer-re-nt",
+      "fer-re-ntur",
+      "Konj. Plqupf. 3. Pl.",
+      "tul-isse-nt",
+      "lātī, -ae, -a essent"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "fer!",
+      "–",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "fer-te!",
+      "–",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "PPA",
+     "formen": [
+      "fer-ē-ns, -ntis",
+      "–",
+      "PPP",
+      "–",
+      "lātus, -a, -um"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle wie gedruckt: links Präsensstamm (Aktiv/Passiv), rechts Perfektstamm (Aktiv/Passiv). Spaltenkopf über der Bezeichnungsspalte des rechten Blocks im Druck leer. Spalte 3 enthält die Bezeichnung des rechten Blocks mit Personenzusatz; in der Zeile PPA steht rechts im Druck PPP. Zeilen Imp. Sg./Imp. Pl.: rechter Block im Druck leer. Im Druck 'Konj. Imperf.' und 'Konj. Plqupf.' zweizeilig umbrochen."
+   ]
+  },
+  {
+   "seite": 197,
+   "titel": "11.3.5 fierī – „gemacht werden, werden; entstehen, geschehen“",
+   "musterwort": "fierī",
+   "spalten": [
+    "fierī",
+    "Bezeichnung (rechter Block)",
+    "fierī (rechter Block)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      "fie-rī",
+      "Inf. Perf.",
+      "factum esse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Sg.",
+     "formen": [
+      "fī-ō",
+      "Perf. 1. Sg.",
+      "factus, -a, -um sum"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Sg.",
+     "formen": [
+      "fī-s",
+      "Perf. 2. Sg.",
+      "factus, -a, -um es"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Sg.",
+     "formen": [
+      "fī-t",
+      "Perf. 3. Sg.",
+      "factus, -a, -um est"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 1. Pl.",
+     "formen": [
+      "fī-mus",
+      "Perf. 1. Pl.",
+      "factī, -ae, -a sumus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 2. Pl.",
+     "formen": [
+      "fī-tis",
+      "Perf. 2. Pl.",
+      "factī, -ae, -a estis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. 3. Pl.",
+     "formen": [
+      "fī-u-nt",
+      "Perf. 3. Pl.",
+      "factī, -ae, -a sunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Sg.",
+     "formen": [
+      "fī-ēba-m",
+      "Plqupf. 1. Sg.",
+      "factus, -a, -um eram"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Sg.",
+     "formen": [
+      "fī-ēbā-s",
+      "Plqupf. 2. Sg.",
+      "factus, -a, -um erās"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Sg.",
+     "formen": [
+      "fī-ēba-t",
+      "Plqupf. 3. Sg.",
+      "factus, -a, -um erat"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 1. Pl.",
+     "formen": [
+      "fī-ēbā-mus",
+      "Plqupf. 1. Pl.",
+      "factī, -ae, -a erāmus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 2. Pl.",
+     "formen": [
+      "fī-ēbā-tis",
+      "Plqupf. 2. Pl.",
+      "factī, -ae, -a erātis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. 3. Pl.",
+     "formen": [
+      "fī-ēba-nt",
+      "Plqupf. 3. Pl.",
+      "factī, -ae, -a erant"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Sg.",
+     "formen": [
+      "fī-a-m",
+      "Fut. II 1. Sg.",
+      "factus, -a, -um erō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Sg.",
+     "formen": [
+      "fī-ē-s",
+      "Fut. II 2. Sg.",
+      "factus, -a, -um eris"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Sg.",
+     "formen": [
+      "fī-e-t",
+      "Fut. II 3. Sg.",
+      "factus, -a, -um erit"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 1. Pl.",
+     "formen": [
+      "fī-ē-mus",
+      "Fut. II 1. Pl.",
+      "factī, -ae, -a erimus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 2. Pl.",
+     "formen": [
+      "fī-ē-tis",
+      "Fut. II 2. Pl.",
+      "factī, -ae, -a eritis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I 3. Pl.",
+     "formen": [
+      "fī-e-nt",
+      "Fut. II 3. Pl.",
+      "factī, -ae, -a erunt"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Sg.",
+     "formen": [
+      "fī-a-m",
+      "Konj. Perf. 1. Sg.",
+      "factus, -a, -um sim"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Sg.",
+     "formen": [
+      "fī-ā-s",
+      "Konj. Perf. 2. Sg.",
+      "factus, -a, -um sīs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Sg.",
+     "formen": [
+      "fī-a-t",
+      "Konj. Perf. 3. Sg.",
+      "factus, -a, -um sit"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 1. Pl.",
+     "formen": [
+      "fī-ā-mus",
+      "Konj. Perf. 1. Pl.",
+      "factī, -ae, -a sīmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 2. Pl.",
+     "formen": [
+      "fī-ā-tis",
+      "Konj. Perf. 2. Pl.",
+      "factī, -ae, -a sītis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Präs. 3. Pl.",
+     "formen": [
+      "fī-a-nt",
+      "Konj. Perf. 3. Pl.",
+      "factī, -ae, -a sint"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Sg.",
+     "formen": [
+      "fie-re-m",
+      "Konj. Plqupf. 1. Sg.",
+      "factus, -a, -um essem"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Sg.",
+     "formen": [
+      "fie-rē-s",
+      "Konj. Plqupf. 2. Sg.",
+      "factus, -a, -um essēs"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Sg.",
+     "formen": [
+      "fie-re-t",
+      "Konj. Plqupf. 3. Sg.",
+      "factus, -a, -um esset"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 1. Pl.",
+     "formen": [
+      "fie-rē-mus",
+      "Konj. Plqupf. 1. Pl.",
+      "factī, -ae, -a essēmus"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 2. Pl.",
+     "formen": [
+      "fie-rē-tis",
+      "Konj. Plqupf. 2. Pl.",
+      "factī, -ae, -a essētis"
+     ]
+    },
+    {
+     "bezeichnung": "Konj. Imperf. 3. Pl.",
+     "formen": [
+      "fie-re-nt",
+      "Konj. Plqupf. 3. Pl.",
+      "factī, -ae, -a essent"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "fī!",
+      "PPA",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "fī-te!",
+      "PPP",
+      "factus, -a, -um"
+     ]
+    }
+   ],
+   "fussnoten": [
+    "Zweiblöckige Tabelle wie gedruckt: links Präsensstamm, rechts Perfektstamm (Passivformen mit PPP). Spalte 2 enthält die Bezeichnung des rechten Blocks mit Personenzusatz; in den Zeilen Imp. Sg./Imp. Pl. steht rechts im Druck PPA bzw. PPP. Im Druck 'Konj. Imperf.' und 'Konj. Plqupf.' zweizeilig umbrochen. Seite 197 ist die letzte Seite der Tabellen im Anhang; darunter nur Seitenzahl."
+   ]
+  }
+ ],
+ "erfasste_seiten": "176-197",
+ "unsicher": [
+  "S.187: Gruppenüberschrift „ne“ im Druck ohne Makron (möglicherweise Druckfehler, übernommen wie gedruckt).",
+  "S.189: Perf. Passiv starkes Verb steht im Druck als „ich wurde gerufen“ usw. (also nicht „bin gerufen worden“) – so übernommen, möglicherweise Druckfehler/Besonderheit des Buchs."
+ ]
+}

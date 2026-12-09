@@ -1,0 +1,234 @@
+Adeamus Band 2, Stammformenliste im Anhang. Format: Seite | Nr | Infinitiv | 1. Sg. Präsens | Perfekt | PPP | Deutsch (eingerückt = Kompositum ohne eigene Nummer).
+
+S.261 |   1 | vocāre | vocō | vocāvī | vocātum | rufen; (m. dopp. Akk.) nennen, bezeichnen ... als
+S.261 |   2 | dare | dō | dedī | datum | geben
+S.261 |     |     circumdare | circumdō | circumdedī | circumdatum | umgeben, umzingeln, umschließen
+S.261 |   3 | stāre | stō | stetī | – | stehen, dastehen
+S.261 |     |     īnstāre | īnstō | īnstitī | – | bevorstehen, drohen, bedrängen
+S.261 |     |     praestāre | praestō | praestitī | – | (m. Dat.) übertreffen (m. Abl. an); (m. Akk.) erweisen, geben
+S.261 |     |     restāre | restō | restitī | – | übrig bleiben; widerstehen
+S.261 |   4 | iuvāre (m. Akk.) | iuvō | iūvī | iūtum | helfen, unterstützen; erfreuen
+S.261 |     |     adiuvāre (m. Akk.) | adiuvō | adiūvī | adiūtum | helfen, unterstützen
+S.261 |   5 | complēre | compleō | complēvī | complētum | ausfüllen, anfüllen (mit); erfüllen
+S.261 |   6 | dēlēre | dēleō | dēlēvī | dēlētum | zerstören, vernichten
+S.261 |   7 | flēre | fleō | flēvī | flētum | weinen (über); beweinen; beklagen
+S.261 |   8 | monēre | moneō | monuī | monitum | (er)mahnen, erinnern
+S.261 |   9 | cēnsēre | cēnseō | cēnsuī | cēnsum | meinen; schätzen, einschätzen
+S.261 |  10 | docēre | doceō | docuī | doctum | lehren, beibringen, unterrichten
+S.261 |  11 | tenēre | teneō | tenuī | – | halten, festhalten
+S.261 |     |     retinēre | retineō | retinuī | retentum | zurückhalten, behalten, festhalten
+S.261 |     |     sustinēre | sustineō | sustinuī | sustentum | aushalten, ertragen
+S.261 |  12 | ārdēre | ārdeō | arsī | – | brennen, glühen
+S.261 |  13 | augēre | augeō | auxī | auctum | vermehren, vergrößern; fördern
+S.261 |  14 | iubēre (m. Akk.) | iubeō | iūssī | iussum | befehlen, anordnen
+S.261 |  15 | manēre | maneō | mānsī | – | bleiben; warten (auf), erwarten
+S.261 |     |     remanēre | remaneō | remānsī | – | zurückbleiben
+S.261 |  16 | persuādēre (m. Dat.) | persuādeō | persuāsī | persuāsum | (m. ut) überreden; (m. Acl) überzeugen
+S.261 |  17 | rīdēre | rīdeō | rīsī | rīsum | lachen (über); auslachen
+S.261 |  18 | torquēre | torqueō | torsī | tortum | foltern, quälen; drehen
+S.262 |  19 | (spondēre | spondeō | spopondī | spōnsum | geloben )
+S.262 |     |     respondēre | respondeō | respondī | respōnsum | antworten
+S.262 |  20 | cavēre (m. Akk.) | caveō | cāvī | cautum | sich hüten (vor), sich in Acht nehmen (vor)
+S.262 |  21 | movēre | moveō | mōvī | mōtum | bewegen; erregen
+S.262 |     |     commovēre | commoveō | commōvī | commōtum | bewegen; beunruhigen; veranlassen
+S.262 |  22 | sedēre | sedeō | sēdī | sessum | sitzen, dasitzen
+S.262 |     |     possidēre | possideō | possēdī | possessum | besitzen
+S.262 |  23 | vidēre | videō | vīdī | vīsum | sehen
+S.262 |     |     prōvidēre | prōvideō | prōvīdī | prōvīsum | (m. Dat.) sorgen für; (m. Akk.) vorhersehen
+S.262 |  24 | audīre | audiō | audīvī | audītum | hören, anhören
+S.262 |  25 | sepelīre | sepeliō | sepelīvī | sepultum | bestatten
+S.262 |  26 | aperīre | aperiō | aperuī | apertum | öffnen; aufmachen
+S.262 |  27 | sentīre | sentiō | sēnsī | sēnsum | fühlen, spüren; meinen
+S.262 |  28 | comperīre* | comperiō | cómperī | compertum | erfahren, in Erfahrung bringen
+S.262 |     |     reperīre* | reperiō | répperī | repertum | finden, wiederfinden, entdecken
+S.262 |  29 | venīre | veniō | vēnī | ventum | kommen
+S.262 |     |     convenīre | conveniō | convēnī | conventum | passen; zusammenkommen; treffen
+S.262 |     |     ēvenīre | ēveniō | ēvēnī | ēventum | geschehen, sich ereignen
+S.262 |     |     invenīre | inveniō | invēnī | inventum | finden, auffinden; erfinden
+S.262 |     |     pervenīre | perveniō | pervēnī | perventum | kommen zu/nach, gelangen
+S.262 |  30 | arcessere | arcessō | arcessīvī | arcessītum | herbeirufen, holen, holen lassen
+S.262 |  31 | cernere | cernō | – | – | sehen, erkennen
+S.262 |     |     dēcernere | dēcernō | dēcrēvī | dēcrētum | beschließen, entscheiden
+S.262 |  32 | crēscere | crēscō | crēvī | – | wachsen; zunehmen
+S.262 |  33 | nōscere | nōscō | nōvī | nōtum | kennenlernen; erkennen; Perf. kennen
+S.262 |     |     cōgnōscere | cōgnōscō | cōgnōvī | cōgnitum | kennenlernen, erkennen; erfahren; Perf. auch: wissen, kennen
+S.263 |     |     īgnōscere | īgnōscō | īgnōvī | – | verzeihen
+S.263 |  34 | petere | petō | petīvī | petītum | (er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen
+S.263 |     |     appetere | appetō | appetīvī | appetītum | begehren, anstreben, streben nach
+S.263 |     |     repetere | repetō | repetīvī | repetītum | zurückverlangen; wieder aufsuchen; wiederholen
+S.263 |  35 | quaerere | quaerō | quaesīvī | quaesītum | suchen; (ē/ex) (jemanden) fragen
+S.263 |  36 | quiēscere | quiēscō | quiēvī | – | ruhen, sich ausruhen
+S.263 |  37 | sinere | sinō | sīvī | situm | lassen, zulassen, erlauben
+S.263 |     |     dēsinere | dēsinō | dēsiī | dēsitum | ablassen, aufhören
+S.263 |  38 | alere | alō | aluī | al(i)tum | aufziehen, (er)nähren
+S.263 |  39 | colere | colō | coluī | cultum | bebauen, pflegen; verehren
+S.263 |  40 | cōnsulere | cōnsulō | cōnsuluī | cōnsultum | (m. Dat.) sorgen für; (m. Akk.) um Rat fragen; (dē) beraten (über)
+S.263 |  41 | dēserere | dēserō | dēseruī | dēsertum | verlassen, im Stich lassen
+S.263 |  42 | pōnere | pōnō | posuī | positum | setzen, stellen, legen
+S.263 |     |     compōnere | compōnō | composuī | compositum | zusammenstellen; verfassen; ordnen
+S.263 |     |     dēpōnere | dēpōnō | dēposuī | dēpositum | ablegen, niederlegen
+S.263 |     |     impōnere | impōnō | imposuī | impositum | hineinstellen, auferlegen
+S.263 |  43 | cēdere | cēdō | cessī | cessum | (weg-)gehen, weichen; nachgeben
+S.263 |     |     accēdere | accēdō | accessī | accessum | herbeikommen, herantreten, sich nähern
+S.263 |     |     concēdere | concēdō | concessī | concessum | weichen, nachgeben; erlauben, zugestehen
+S.263 |     |     dēcēdere | dēcēdō | dēcessī | dēcessum | (weg-)gehen; sterben
+S.263 |     |     discēdere | discēdō | discessī | discessum | auseinandergehen; weggehen
+S.263 |     |     incēdere | incēdō | incessī | incessum | einherschreiten; eintreten
+S.263 |     |     prōcēdere | prōcēdō | prōcessī | prōcessum | vorwärtsschreiten, vorrücken; Fortschritte machen
+S.263 |  44 | claudere | claudō | clausī | clausum | schließen, einschließen, versperren
+S.263 |  45 | coniungere | coniungō | coniūnxī | coniūnctum | verbinden, vereinigen
+S.263 |  46 | dīcere | dīcō | dīxī | dictum | sagen, sprechen, reden; (m. dopp. Akk.) nennen/bezeichnen als ...
+S.263 |  47 | dīligere | dīligō | dīlēxī | dīlēctum | lieben, (sehr) schätzen
+S.263 |     |     intellegere | intéllegō | intellēxī | intellēctum | erkennen, verstehen
+S.263 |     |     neglegere | néglegō | neglēxī | neglēctum | vernachlässigen, gering schätzen, nicht beachten
+S.263 |  48 | dūcere | dūcō | dūxī | ductum | führen, ziehen; (m. dopp. Akk.) halten für
+S.263 |     |     abdūcere | abdūcō | abdūxī | abductum | wegführen, wegbringen, entführen
+S.263 |     |     addūcere | addūcō | addūxī | adductum | heranführen; veranlassen
+S.263 |     |     redūcere | redūcō | redūxī | reductum | zurückführen
+S.263 |  49 | exstinguere | exstinguō | exstīnxī | exstīnctum | löschen, auslöschen; vernichten
+S.263 |  50 | fingere | fingō | fīnxī | fictum | formen, gestalten; sich ausdenken, erfinden
+S.263 |  51 | flectere | flectō | flexī | flexum | biegen, beugen; umstimmen
+S.264 |  52 | gerere | gerō | gessī | gestum | tragen; führen, ausführen
+S.264 |  53 | laedere | laedō | laesī | laesum | verletzen; beschädigen
+S.264 |  54 | mittere | mittō | mīsī | missum | schicken; loslassen, laufen lassen; werfen
+S.264 |     |     āmittere | āmittō | āmīsī | āmissum | verlieren
+S.264 |     |     committere | committō | commīsī | commissum | zusammenbringen; begehen; beginnen; anvertrauen
+S.264 |     |     dēmittere | dēmittō | dēmīsī | dēmissum | hinabschicken, sinken lassen
+S.264 |     |     dīmittere | dīmittō | dīmīsī | dīmissum | entsenden, wegschicken, entlassen
+S.264 |     |     permittere | permittō | permīsī | permissum | erlauben, überlassen
+S.264 |     |     praemittere | praemittō | praemīsī | praemissum | vorausschicken
+S.264 |     |     prōmittere | prōmittō | prōmīsī | prōmissum | versprechen
+S.264 |  55 | opprimere | opprimō | oppressī | oppressum | überfallen; überwältigen; unterdrücken
+S.264 |  56 | regere | regō | rēxī | rēctum | lenken, leiten; beherrschen
+S.264 |     |     pergere | pergō | perrēxī | – | fortsetzen (zu tun), weitermachen; aufbrechen
+S.264 |     |     surgere | surgō | surrēxī | surrēctum | aufstehen, sich erheben
+S.264 |  57 | scrībere | scrībō | scrīpsī | scrīptum | schreiben
+S.264 |  58 | spargere | spargō | sparsī | sparsum | streuen, ausstreuen; bespritzen
+S.264 |  59 | sūmere | sūmō | sūmpsī | sūmptum | nehmen
+S.264 |  60 | tegere | tegō | tēxī | tēctum | bedecken, schützen; verbergen
+S.264 |  61 | trahere | trahō | trāxī | tractum | ziehen, schleppen
+S.264 |  62 | vīvere | vīvō | vīxī | – | leben
+S.264 |  63 | abdere | abdō | abdidī | abditum | verstecken, verbergen
+S.264 |     |     addere | addō | addidī | additum | hinzufügen
+S.264 |     |     condere | condō | condidī | conditum | gründen; bestatten
+S.264 |     |     crēdere | crēdō | crēdidī | crēditum | glauben; vertrauen
+S.264 |     |     dēdere | dēdō | dēdidī | dēditum | ausliefern, übergeben
+S.264 |     |     ēdere | ēdō | ēdidī | ēditum | herausgeben; äußern; gebären
+S.264 |     |     perdere | perdō | perdidī | perditum | vernichten, verderben; verlieren
+S.264 |     |     prōdere | prōdō | prōdidī | prōditum | verraten, preisgeben; überliefern
+S.264 |     |     reddere | reddō | reddidī | redditum | zurückgeben; (m. dopp. Akk.) machen zu
+S.264 |     |     trādere | trādō | trādidī | trāditum | übergeben; überliefern
+S.264 |     |     vendere | vendō | vendidī | venditum | verkaufen
+S.264 |  64 | cadere | cadō | cécidī | – | fallen
+S.264 |     |     occidere | óccidō | óccidī | – | untergehen; umkommen, sterben
+S.264 |  65 | cōnsistere | cōnsistō | cōnstitī | – | stehen bleiben; sich aufstellen
+S.264 |     |     resistere | resistō | restitī | – | sich widersetzen, Widerstand leisten
+S.264 |  66 | currere | currō | cucurrī | cursum | laufen, rennen
+S.264 |     |     occurrere | occurrō | occurrī | occursum | entgegenlaufen, -treten, begegnen
+S.264 |  67 | discere | discō | didicī | – | lernen
+S.264 |  68 | fallere | fallō | fefellī | – | täuschen; unbemerkt bleiben
+S.264 |  69 | occīdere | occīdō | occīdī | occīsum | niederschlagen, töten
+S.264 |  70 | parcere (m. Dat.) | parcō | pepercī | – | (ver)schonen, sparen
+S.265 |  71 | pellere | pellō | pepulī | pulsum | schlagen, stoßen; treiben, vertreiben
+S.265 |     |     expellere (m. Abl.) | expellō | expulī | expulsum | vertreiben, verjagen, verbannen
+S.265 |     |     impellere | impellō | impulī | impulsum | in Bewegung setzen; antreiben, veranlassen
+S.265 |     |     repellere | repellō | reppulī | repulsum | zurückstoßen, abwehren, zurückweisen
+S.265 |  72 | pōscere | pōscō | popōscī | – | fordern
+S.265 |  73 | tangere | tangō | tétigī | tāctum | berühren; erreichen
+S.265 |     |     contingere | contingō | contigī | contāctum | berühren; gelingen
+S.265 |  74 | tendere | tendō | tetendī | tentum | spannen; (aus)strecken, richten; streben
+S.265 |     |     contendere | contendō | contendī | contentum | sich anstrengen; kämpfen; eilen; (m. Acl) behaupten
+S.265 |     |     ostendere | ostendō | ostendī | ostentum | zeigen, erklären, offenbaren
+S.265 |  75 | agere | agō | ēgī | āctum | tun; handeln, verhandeln; treiben
+S.265 |     |     cōgere | cōgō | coēgī | coāctum | versammeln; zwingen
+S.265 |  76 | cōnsīdere | cōnsīdō | cōnsēdī | cōnsessum | sich setzen, sich niederlassen
+S.265 |  77 | corrumpere | corrumpō | corrūpī | corruptum | verderben; bestechen
+S.265 |  78 | emere | emō | ēmī | ēmptum | kaufen
+S.265 |  79 | frangere | frangō | frēgī | frāctum | brechen, (etwas) zerbrechen
+S.265 |  80 | fundere | fundō | fūdī | fūsum | (ver)gießen, ausschütten
+S.265 |  81 | legere | legō | lēgī | lēctum | lesen
+S.265 |     |     colligere | colligō | collēgī | collēctum | sammeln
+S.265 |  82 | relinquere | relinquō | relīquī | relictum | verlassen, zurücklassen
+S.265 |  83 | vincere | vincō | vīcī | victum | siegen, besiegen
+S.265 |     |     convincere | convincō | convīcī | convictum | überführen
+S.265 |  84 | ascendere | ascendō | ascendī | ascēnsum | hinaufsteigen, besteigen
+S.265 |     |     dēscendere | dēscendō | dēscendī | dēscēnsum | herabsteigen, hinabsteigen
+S.265 |  85 | bibere | bibō | bibī | – | trinken
+S.265 |  86 | comprehendere | comprehendō | comprehendī | comprehēnsum | ergreifen, festnehmen; erfassen
+S.265 |     |     reprehendere | reprehendō | reprehendī | reprehēnsum | tadeln, kritisieren
+S.265 |  87 | dēfendere (ā/ab) | dēfendō | dēfendī | dēfēnsum | verteidigen (gegen)
+S.265 |  88 | incendere | incendō | incendī | incēnsum | entflammen, in Brand setzen
+S.265 |  89 | metuere | metuō | metuī | – | fürchten, sich fürchten
+S.265 |  90 | ruere | ruō | ruī | – | (sich) stürzen, eilen, rennen
+S.265 |  91 | solvere | solvō | solvī | solūtum | lösen, auflösen
+S.265 |  92 | statuere | statuō | statuī | statūtum | aufstellen; festsetzen; beschließen
+S.265 |     |     cōnstituere | cōnstituō | cōnstituī | cōnstitūtum | aufstellen; festsetzen, einrichten; (m. Inf.) beschließen (zu tun)
+S.265 |     |     īnstituere | īnstituō | īnstituī | īnstitūtum | unterrichten; einführen; errichten
+S.265 |     |     restituere | restituō | restituī | restitūtum | wiederherstellen; zurückversetzen
+S.265 |  93 | tribuere | tribuō | tribuī | tribūtum | zuteilen
+S.265 |  94 | vertere | vertō | vertī | versum | drehen, (um)wenden
+S.266 |     |     animadvertere | animadvertō | animadvertī | animadversum | wahrnehmen, bemerken; (in m. Akk.) vorgehen gegen, einschreiten
+S.266 |     |     āvertere | āvertō | āvertī | āversum | abwenden, fernhalten
+S.266 |     |     convertere | convertō | convertī | conversum | wenden; verwandeln, (ver)ändern
+S.266 |  95 | visere | vīsō | vīsī | – | besuchen, besichtigen
+S.266 |  96 | cupere (m. Inf.) | cupiō | cupīvī | cupītum | wünschen (zu tun), (haben) wollen, begehren
+S.266 |  97 | rapere | rapiō | rapuī | raptum | rauben
+S.266 |     |     corripere | corripiō | corripuī | correptum | packen, (gewaltsam) ergreifen
+S.266 |     |     ēripere | ēripiō | ēripuī | ēreptum | entreißen
+S.266 |  98 | cōnspicere | cōnspiciō | cōnspexī | cōnspectum | erblicken, sehen
+S.266 |     |     dēspicere | dēspiciō | dēspexī | dēspectum | herabsehen (auf), verachten
+S.266 |     |     perspicere | perspiciō | perspexī | perspectum | durchschauen; untersuchen; erkennen
+S.266 |     |     prōspicere | prōspiciō | prōspexī | prōspectum | (m. Dat.) sorgen für; (m. Akk.) vor sich erblicken; vorhersehen
+S.266 |     |     respicere | respiciō | respexī | respectum | zurückblicken auf; berücksichtigen
+S.266 |  99 | parere | pariō | peperī | partum | zur Welt bringen, erzeugen; erwerben
+S.266 | 100 | adicere | adiciō | adiēcī | adiectum | hinzufügen
+S.266 |     |     conicere | coniciō | coniēcī | coniectum | werfen; vermuten
+S.266 |     |     obicere | obiciō | obiēcī | obiectum | entgegenwerfen, vorwerfen
+S.266 |     |     subicere | subiciō | subiēcī | subiectum | unterwerfen
+S.266 | 101 | capere | capiō | cēpī | captum | nehmen, fangen, ergreifen; einnehmen
+S.266 |     |     accipere | accipiō | accēpī | acceptum | annehmen, empfangen, erhalten; vernehmen
+S.266 |     |     incipere | incipiō | coepī | coeptum | anfangen, beginnen
+S.266 |     |     recipere | recipiō | recēpī | receptum | zurücknehmen, aufnehmen (in etwas)
+S.266 |     |     suscipere | suscipiō | suscēpī | susceptum | aufnehmen; auf sich nehmen; unternehmen
+S.266 | 102 | facere | faciō | fēcī | factum | machen, tun, ausführen
+S.266 |     |     afficere (m. Abl.) | afficiō | affēcī | affectum | versehen (mit)
+S.266 |     |     cōnficere | cōnficiō | cōnfēcī | cōnfectum | anfertigen, vollenden; aufbrauchen; erschöpfen
+S.266 |     |     perficere | perficiō | perfēcī | perfectum | durchsetzen, vollenden
+S.266 | 103 | fugere (m. Akk.) | fugiō | fūgī | – | fliehen (vor); meiden
+S.266 |     |     effugere (m. Akk.) | effugiō | effūgī | – | (jemandem) entkommen
+S.267 | 104 | (accidere) | áccidit | áccidit |  | es geschieht, es ereignet sich; es stößt zu
+S.267 | 105 | (cōnstāre) | cōnstat | cōnstitit |  | es steht fest, es ist bekannt
+S.267 | 106 | (ēvenīre) | ēvenit | ēvēnit |  | es geschieht, es ereignet sich
+S.267 | 107 | (interesse) | interest | interfuit |  | es ist wichtig (für) (m. Gen.); es besteht ein Unterschied
+S.267 | 108 | (licēre) | licet | licuit |  | es ist möglich (, zu tun); es ist erlaubt (, zu tun)
+S.267 | 109 | (oportēre) | oportet | oportuit |  | es gehört sich, man muss
+S.267 | 110 | (placēre) | mihi placet | mihi placuit |  | mir gefällt; ich beschließe
+S.267 | 111 | (pudēre) | pudet (m. Akk.) | puduit |  | es beschämt (jdn.)
+S.267 | 112 | esse | sum | fuī | (futūrus) | sein
+S.267 |     |     abesse | absum | āfuī | – | fort sein, weg sein; fehlen
+S.267 |     |     adesse | adsum | affuī | – | da sein; helfen
+S.267 |     |     dēesse | dēsum | dēfuī | – | fehlen
+S.267 |     |     interesse (m. Dat.) | intersum | interfuī | – | dazwischen sein; teilnehmen (an)
+S.267 |     |     posse | possum | potuī | – | können; vermögen
+S.267 |     |     praeesse (m. Dat.) | praesum | praefuī | – | an der Spitze stehen, leiten
+S.267 |     |     prōdesse | prōsum | prōfuī | – | nützen
+S.267 | 113 | ferre | ferō | tulī | lātum | tragen, bringen; ertragen
+S.267 |     |     afferre | afferō | attulī | allātum | herbeibringen, bringen; melden
+S.267 |     |     auferre | auferō | abstulī | ablātum | wegtragen, wegbringen, wegnehmen
+S.267 |     |     cōnferre | cōnferō | contulī | collātum | zusammentragen, zusammenbringen; vergleichen
+S.267 |     |     īnferre | īnferō | intulī | illātum | hineintragen; einflößen
+S.267 |     |     perferre | perferō | pertulī | perlātum | überbringen; ertragen
+S.267 |     |     referre | referō | rettulī | relātum | zurückbringen; berichten
+S.267 |     |     tollere | tollō | sustulī | sublātum | hochheben, aufheben, erheben; beseitigen, wegnehmen; vernichten
+S.267 | 114 | īre | eō | iī | itum | gehen
+S.267 |     |     abīre | abeō | abiī | abitum | weggehen
+S.267 |     |     adīre | adeō | adiī | aditum | herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen
+S.267 |     |     exīre | exeō | exiī | exitum | herausgehen, verlassen
+S.267 |     |     inīre | ineō | iniī | initum | hineingehen, betreten; beginnen
+S.267 |     |     praeterīre (m. Akk.) | praetereō | praeteriī | praeteritum | vorbeigehen; vergehen; übergehen
+S.267 |     |     redīre | redeō | rediī | reditum | zurückgehen, zurückkehren
+S.267 |     |     subīre | subeō | subiī | subitum | daruntertreten; auf sich nehmen
+S.267 |     |     trānsīre (m. Akk.) | trānseō | trānsiī | trānsitum | hinübergehen, überqueren, überschreiten
+S.267 | 115 | velle | volō | voluī | – | wollen
+S.267 |     |     mālle | mālō | māluī | – | lieber wollen
+S.267 |     |     nōlle | nōlō | nōluī | – | nicht wollen

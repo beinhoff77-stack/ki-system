@@ -1,0 +1,8024 @@
+{
+ "quelle": "Konsens aus Fassung A und B (Struktur B)",
+ "tabellen": [
+  {
+   "seite": 240,
+   "titel": "1 Substantive – a-Dekl. / o-Dekl.",
+   "musterwort": "domina (f) – „Herrin“; dominus (m) – „Herr“; verbum (n) – „Wort“; ager (m) – „Acker“",
+   "spalten": [
+    "a-Dekl.: domina (f) – „Herrin“",
+    "o-Dekl.: dominus (m) – „Herr“",
+    "o-Dekl.: verbum (n) – „Wort“",
+    "o-Dekl.: ager (m) – „Acker“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-us",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "ager",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-am",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-ōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ōrum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-īs",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-ās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-ōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-ōs",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Dekl.: domina (f) – „Herrin“",
+       "wert": "domin-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: dominus (m) – „Herr“",
+       "wert": "domin-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: verbum (n) – „Wort“",
+       "wert": "verb-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "o-Dekl.: ager (m) – „Acker“",
+       "wert": "agr-īs",
+       "status": "beide_gleich"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "1 Substantive – kons. Dekl. (+ Ausnahme vīs)",
+   "musterwort": "homō (m) – „Mensch“; nōmen (n) – „Name“; vestis (f) – „Kleid“; urbs (f) – „Stadt“; mare (n) – „Meer“; Ausnahme: vīs (f) – „Kraft“",
+   "spalten": [
+    "homō (m) – „Mensch“",
+    "nōmen (n) – „Name“",
+    "vestis (f) – „Kleid“",
+    "urbs (f) – „Stadt“",
+    "mare (n) – „Meer“",
+    "Ausnahme: vīs (f) – „Kraft“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmen",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vestis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urbs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mare",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīs",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "–",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "–",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-em",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmen",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-em",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-em",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mare",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vim",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-e",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-e",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-e",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-e",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīr-ēs",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīr-ium",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīr-ibus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīr-ēs",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "homō (m) – „Mensch“",
+       "wert": "homin-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōmen (n) – „Name“",
+       "wert": "nōmin-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "vestis (f) – „Kleid“",
+       "wert": "vest-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "urbs (f) – „Stadt“",
+       "wert": "urb-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mare (n) – „Meer“",
+       "wert": "mar-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ausnahme: vīs (f) – „Kraft“",
+       "wert": "vīr-ibus",
+       "status": "beide_gleich"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "2 Adjektive – a-/o-Dekl.",
+   "musterwort": "bonus, -a, -um – „gut“; pulcher, pulchra, pulchrum – „schön“",
+   "spalten": [
+    "bonus m",
+    "bonus f",
+    "bonus n",
+    "pulcher m",
+    "pulchra f",
+    "pulchrum n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-us",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulch-e-r",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-am",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-am",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-a",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-ōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-ōrum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-ōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus f",
+       "wert": "bon-ās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "bonus n",
+       "wert": "bon-a",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-ōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchra f",
+       "wert": "pulchr-ās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "pulchrum n",
+       "wert": "pulchr-a",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "bonus m",
+       "wert": "bon-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "pulcher m",
+       "wert": "pulchr-īs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "2 Adjektive – kons. Dekl. (Fortsetzung, Seite 241)",
+   "musterwort": "ingēns (einendig) – „gewaltig“; brevis, breve (zweiendig) – „kurz“; ācer, ācris ācer (dreiendig) – „scharf“",
+   "spalten": [
+    "ingēns m",
+    "ingēns f",
+    "ingēns n",
+    "brevis m",
+    "brevis f",
+    "breve n",
+    "ācer m",
+    "ācris f",
+    "ācre n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingēns",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brevis",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "breve n",
+       "wert": "breve",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācer",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācris f",
+       "wert": "ācris",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācre n",
+       "wert": "ācre",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-is",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-is",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-is",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-em",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ingēns n",
+       "wert": "ingēns",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-em",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "breve n",
+       "wert": "breve",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-em",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācre n",
+       "wert": "ācre",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ingēns n",
+       "wert": "ingent-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "breve n",
+       "wert": "brev-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācre n",
+       "wert": "ācr-ia",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ium",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ingēns n",
+       "wert": "ingent-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "breve n",
+       "wert": "brev-ia",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācre n",
+       "wert": "ācr-ia",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "ingēns m",
+       "wert": "ingent-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "brevis m",
+       "wert": "brev-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "ācer m",
+       "wert": "ācr-ibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.1 Personalpronomina",
+   "musterwort": "ego/tū/(3. Person nicht-reflexiv, reflexiv); deutsche Bedeutung steht jeweils unter der lat. Form",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "ego",
+       "deutsch": "ich",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "tū",
+       "deutsch": "du",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "–",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "–",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "mihī",
+       "deutsch": "mir",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "tibi",
+       "deutsch": "dir",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eī",
+       "deutsch": "ihm, ihr, ihm",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "sibi",
+       "deutsch": "sich",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "mē",
+       "deutsch": "mich",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "tē",
+       "deutsch": "dich",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eum, eam, id",
+       "deutsch": "ihn, sie, es",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "sē",
+       "deutsch": "sich",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "ā mē/mēcum",
+       "deutsch": "von mir/mit mir",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "ā tē/tēcum",
+       "deutsch": "von dir/mit dir",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "ab/cum eō, eā, eō",
+       "deutsch": "von/mit ihm, ihr, ihm",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "ā sē/sēcum",
+       "deutsch": "von sich/mit sich",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "nōs",
+       "deutsch": "wir",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "vōs",
+       "deutsch": "ihr",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "–",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "–",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "nōbīs",
+       "deutsch": "uns",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "vōbīs",
+       "deutsch": "euch",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eīs (iīs)",
+       "deutsch": "ihnen",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "sibi",
+       "deutsch": "sich",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "nōs",
+       "deutsch": "uns",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "vōs",
+       "deutsch": "euch",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eōs, eās, ea",
+       "deutsch": "sie",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "sē",
+       "deutsch": "sich",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "ā nōbīs/nōbīscum",
+       "deutsch": "von uns/mit uns",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "ā vōbīs/vōbīscum",
+       "deutsch": "von euch/mit euch",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "ab/cum eīs (iīs)",
+       "deutsch": "von/mit ihnen",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "ā sē/sēcum",
+       "deutsch": "von sich/mit sich",
+       "status": "beide_gleich"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.2 Possessivpronomina (Fußnote: * Ersatzform für das Possessivpronomen)",
+   "musterwort": "meus/tuus/noster/vester/eius/suus",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Sg.",
+     "bezeichnung_A": "Sg.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "meus, mea, meum",
+       "deutsch": "mein",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "tuus, tua, tuum",
+       "deutsch": "dein",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eius*",
+       "deutsch": "sein, ihr, sein",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "suus, sua, suum",
+       "deutsch": "sein, ihr, sein",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Pl.",
+     "bezeichnung_A": "Pl.",
+     "formen": [
+      {
+       "spalte": "1. Person",
+       "wert": "noster, nostra, nostrum",
+       "deutsch": "unser",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "2. Person",
+       "wert": "vester, vestra, vestrum",
+       "deutsch": "euer",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person nicht-reflexiv",
+       "wert": "eōrum, eārum, eōrum*",
+       "deutsch": "ihr",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "3. Person reflexiv",
+       "wert": "suus, sua, suum",
+       "deutsch": "ihr",
+       "status": "beide_gleich"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.3 Demonstrativpronomen is, ea, id – „dieser; der(jenige)“",
+   "musterwort": "is, ea, id",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "is",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "ea",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "id",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eius",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "eam",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "id",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "eā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "eō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eī (iī)",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "eae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "ea",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "eārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "eōrum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eīs (iīs)",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "eās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "ea",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "eīs (iīs)",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.4 Relativpronomen quī, quae, quod – „der, die, das; welcher, welche, welches“",
+   "musterwort": "quī, quae, quod",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quod",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "cuius",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "cui",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quem",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quam",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quod",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quae",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quōrum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "quās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "quae",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "quibus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.5 nūllus, -a, -um – „kein“",
+   "musterwort": "nūllus, -a, -um",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "bezeichnung_A": "Nom. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūlla",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūllum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "bezeichnung_A": "Gen. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllīus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "bezeichnung_A": "Dat. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "bezeichnung_A": "Akk. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūllam",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūllum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "bezeichnung_A": "Abl. Sg.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūllā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūllō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "bezeichnung_A": "Nom. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūllae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūlla",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "bezeichnung_A": "Gen. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūllārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūllōrum",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "bezeichnung_A": "Dat. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllīs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "bezeichnung_A": "Akk. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "f",
+       "wert": "nūllās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "n",
+       "wert": "nūlla",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "bezeichnung_A": "Abl. Pl.",
+     "formen": [
+      {
+       "spalte": "m",
+       "wert": "nūllīs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.1 Numeralia 1, 2, 3",
+   "musterwort": "ūnus; duo; trēs",
+   "spalten": [
+    "ūnus m",
+    "ūnus f",
+    "ūnus n",
+    "duo m",
+    "duo f",
+    "duo n",
+    "trēs m",
+    "trēs f",
+    "trēs n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom.",
+     "bezeichnung_A": "Nom.",
+     "formen": [
+      {
+       "spalte": "ūnus m",
+       "wert": "ūnus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus f",
+       "wert": "ūna",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus n",
+       "wert": "ūnum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo m",
+       "wert": "duo",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo f",
+       "wert": "duae",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo n",
+       "wert": "duo",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "trēs m",
+       "wert": "trēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "trēs n",
+       "wert": "tria",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Gen.",
+     "bezeichnung_A": "Gen.",
+     "formen": [
+      {
+       "spalte": "ūnus m",
+       "wert": "ūnīus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "duo m",
+       "wert": "duōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo f",
+       "wert": "duārum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo n",
+       "wert": "duōrum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "trēs m",
+       "wert": "trium",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Dat.",
+     "bezeichnung_A": "Dat.",
+     "formen": [
+      {
+       "spalte": "ūnus m",
+       "wert": "ūnī",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "duo m",
+       "wert": "duōbus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo f",
+       "wert": "duābus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo n",
+       "wert": "duōbus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "trēs m",
+       "wert": "tribus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Akk.",
+     "bezeichnung_A": "Akk.",
+     "formen": [
+      {
+       "spalte": "ūnus m",
+       "wert": "ūnum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus f",
+       "wert": "ūnam",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus n",
+       "wert": "ūnum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo m",
+       "wert": "duōs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo f",
+       "wert": "duās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo n",
+       "wert": "duo",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "trēs m",
+       "wert": "trēs",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "spalte": "trēs n",
+       "wert": "tria",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Abl.",
+     "bezeichnung_A": "Abl.",
+     "formen": [
+      {
+       "spalte": "ūnus m",
+       "wert": "ūnō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus f",
+       "wert": "ūnā",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "ūnus n",
+       "wert": "ūnō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo m",
+       "wert": "duōbus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo f",
+       "wert": "duābus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "duo n",
+       "wert": "duōbus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "trēs m",
+       "wert": "tribus",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.2 Numeralia 1–12* (Fußnote: * Die lateinischen Kardinalzahlen quattuor bis duodecim werden nicht dekliniert.)",
+   "musterwort": "Zahlzeichen / Kardinalzahlen / Ordinalzahlen",
+   "spalten": [
+    "Zahlzeichen (römisch)",
+    "Zahl",
+    "Kardinalzahlen",
+    "Ordinalzahlen"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "1",
+     "bezeichnung_A": "I",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "I",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "1",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "ūnus, -a, -um",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "prīmus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "2",
+     "bezeichnung_A": "II",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "II",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "2",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "duo, duae, duo",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "secundus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "3",
+     "bezeichnung_A": "III",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "III",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "3",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "trēs, trēs, tria",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "tertius, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "4",
+     "bezeichnung_A": "IV",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "IV",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "4",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "quattuor",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "quārtus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "5",
+     "bezeichnung_A": "V",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "V",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "5",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "quīnque",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "quīntus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "6",
+     "bezeichnung_A": "VI",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "VI",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "6",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "sex",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "sextus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "7",
+     "bezeichnung_A": "VII",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "VII",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "7",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "septem",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "septimus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "8",
+     "bezeichnung_A": "VIII",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "VIII",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "8",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "octō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "octāvus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "9",
+     "bezeichnung_A": "IX",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "IX",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "9",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "novem",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "nōnus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "10",
+     "bezeichnung_A": "X",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "X",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "10",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "decem",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "decimus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "11",
+     "bezeichnung_A": "XI",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "XI",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "11",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "ūndecim",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "ūndecimus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "12",
+     "bezeichnung_A": "XII",
+     "formen": [
+      {
+       "spalte": "Zahlzeichen (römisch)",
+       "wert": "XII",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Zahl",
+       "wert": "12",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Kardinalzahlen",
+       "wert": "duodecim",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Ordinalzahlen",
+       "wert": "duodecimus, -a, -um",
+       "status": "beide_gleich"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 244,
+   "titel": "5 Präpositionen (Seitenkopf: Tabellen: Präpositionen; Überschrift Kleine Wörter)",
+   "status": "nur_in_A",
+   "zeilen": [
+    {
+     "bezeichnung": "[Abschnitt] Präpositionen, die im Lateinischen mit Akkusativ stehen",
+     "formen": []
+    },
+    {
+     "bezeichnung": "ad",
+     "formen": [
+      {
+       "wert": "zu (... hin) (m. Dat.); bei (m. Dat.), an (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "zu (... hin) (m. Dat.); bei (m. Dat.), an (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "an (m. Dat.), zu (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "an (m. Dat.), zu (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "zu (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "zu (m. Dat.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "contrā",
+     "formen": [
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "gegen (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "gegen (m. Akk.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "inter",
+     "formen": [
+      {
+       "wert": "zwischen (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "zwischen (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "während (m. Gen.)",
+       "status": "nur_in_A",
+       "a": "während (m. Gen.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "per",
+     "formen": [
+      {
+       "wert": "durch (... hindurch) (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "durch (... hindurch) (m. Akk.)",
+       "b": null
+      },
+      {
+       "wert": "durch (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "durch (m. Akk.)",
+       "b": null
+      },
+      {
+       "wert": "durch (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "durch (m. Akk.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "post",
+     "formen": [
+      {
+       "wert": "hinter (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "hinter (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "nach (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "nach (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "prope",
+     "formen": [
+      {
+       "wert": "nahe bei (m. Dat.), in der Nähe von (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "nahe bei (m. Dat.), in der Nähe von (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "super",
+     "formen": [
+      {
+       "wert": "über (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "über (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[Abschnitt] Präpositionen, die im Lateinischen mit Ablativ stehen",
+     "formen": []
+    },
+    {
+     "bezeichnung": "ā/ab",
+     "formen": [
+      {
+       "wert": "von (m. Dat.), von ... her (m. Dat.), von ... weg (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von (m. Dat.), von ... her (m. Dat.), von ... weg (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "von (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "von (m. Dat.), von ... her (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von (m. Dat.), von ... her (m. Dat.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "cum",
+     "formen": [
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "(zusammen) mit (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "(zusammen) mit (m. Dat.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "dē",
+     "formen": [
+      {
+       "wert": "von ... herab (m. Dat.); von (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von ... herab (m. Dat.); von (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "von (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "von (m. Dat.), über (m. Akk.), um (m. Akk.)/wegen (m. Gen.)",
+       "status": "nur_in_A",
+       "a": "von (m. Dat.), über (m. Akk.), um (m. Akk.)/wegen (m. Gen.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "ē/ex",
+     "formen": [
+      {
+       "wert": "aus (m. Dat.), aus ... heraus (m. Dat.); von ... her (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "aus (m. Dat.), aus ... heraus (m. Dat.); von ... her (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "von ... her (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "von ... her (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "aus (m. Dat.), von (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "aus (m. Dat.), von (m. Dat.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "sine",
+     "formen": [
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "ohne (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "ohne (m. Akk.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[Abschnitt] Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+     "formen": []
+    },
+    {
+     "bezeichnung": "in (m. Akk.) (Frage: Wohin?)",
+     "formen": [
+      {
+       "wert": "in (m. Akk.); auf (m. Akk.); nach (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "in (m. Akk.); auf (m. Akk.); nach (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "in (... hinein) (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "in (... hinein) (m. Akk.)",
+       "b": null
+      },
+      {
+       "wert": "gegen (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "gegen (m. Akk.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "in (m. Abl.) (Frage: Wo?)",
+     "formen": [
+      {
+       "wert": "in (m. Dat.), an (m. Dat.), auf (m. Dat.), bei (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "in (m. Dat.), an (m. Dat.), auf (m. Dat.), bei (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "in (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "in (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "an (m. Dat.), bei (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "an (m. Dat.), bei (m. Dat.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "sub (m. Akk.) (Frage: Wohin?)",
+     "formen": [
+      {
+       "wert": "unter (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "unter (m. Akk.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "unter (m. Akk.)",
+       "status": "nur_in_A",
+       "a": "unter (m. Akk.)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "sub (m. Abl.) (Frage: Wo?)",
+     "formen": [
+      {
+       "wert": "unter (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "unter (m. Dat.)",
+       "b": null
+      },
+      {
+       "wert": "–",
+       "status": "nur_in_A",
+       "a": "–",
+       "b": null
+      },
+      {
+       "wert": "unter (m. Dat.)",
+       "status": "nur_in_A",
+       "a": "unter (m. Dat.)",
+       "b": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 245,
+   "titel": "6 Konjunktionen (Seitenkopf: Tabellen: Konju…)",
+   "status": "nur_in_A",
+   "zeilen": [
+    {
+     "bezeichnung": "[reihend] et",
+     "formen": [
+      {
+       "wert": "und; auch",
+       "status": "nur_in_A",
+       "a": "und; auch",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "et ... et ...",
+     "formen": [
+      {
+       "wert": "sowohl ... als auch ...",
+       "status": "nur_in_A",
+       "a": "sowohl ... als auch ...",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "etiam",
+     "formen": [
+      {
+       "wert": "auch; sogar",
+       "status": "nur_in_A",
+       "a": "auch; sogar",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "nōn sōlum ..., sed etiam ...",
+     "formen": [
+      {
+       "wert": "nicht nur ..., sondern auch ...",
+       "status": "nur_in_A",
+       "a": "nicht nur ..., sondern auch ...",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "-que (angehängt)",
+     "formen": [
+      {
+       "wert": "und",
+       "status": "nur_in_A",
+       "a": "und",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "quoque (nachgestellt)",
+     "formen": [
+      {
+       "wert": "auch",
+       "status": "nur_in_A",
+       "a": "auch",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[entgegensetzend] autem (nachgestellt)",
+     "formen": [
+      {
+       "wert": "aber, jedoch",
+       "status": "nur_in_A",
+       "a": "aber, jedoch",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "sed",
+     "formen": [
+      {
+       "wert": "aber; sondern",
+       "status": "nur_in_A",
+       "a": "aber; sondern",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "tamen",
+     "formen": [
+      {
+       "wert": "dennoch, jedoch",
+       "status": "nur_in_A",
+       "a": "dennoch, jedoch",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[folgernd] ergō",
+     "formen": [
+      {
+       "wert": "also, folglich",
+       "status": "nur_in_A",
+       "a": "also, folglich",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "itaque",
+     "formen": [
+      {
+       "wert": "daher, deshalb",
+       "status": "nur_in_A",
+       "a": "daher, deshalb",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[begründend] enim (nachgestellt)",
+     "formen": [
+      {
+       "wert": "denn, nämlich",
+       "status": "nur_in_A",
+       "a": "denn, nämlich",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "nam",
+     "formen": [
+      {
+       "wert": "denn, nämlich",
+       "status": "nur_in_A",
+       "a": "denn, nämlich",
+       "b": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 245,
+   "titel": "7 Subjunktionen",
+   "status": "nur_in_A",
+   "zeilen": [
+    {
+     "bezeichnung": "[temporal] dum (m. Ind. Präs.)",
+     "formen": [
+      {
+       "wert": "während (Übs. gleichzeitig zur übergeordneten Handlung)",
+       "status": "nur_in_A",
+       "a": "während (Übs. gleichzeitig zur übergeordneten Handlung)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "dum",
+     "formen": [
+      {
+       "wert": "(solange) bis; solange",
+       "status": "nur_in_A",
+       "a": "(solange) bis; solange",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "postquam (m. Ind. Perf.)",
+     "formen": [
+      {
+       "wert": "nachdem (Übs. vorzeitig zur übergeordneten Handlung)",
+       "status": "nur_in_A",
+       "a": "nachdem (Übs. vorzeitig zur übergeordneten Handlung)",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[kausal] quia",
+     "formen": [
+      {
+       "wert": "weil",
+       "status": "nur_in_A",
+       "a": "weil",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[konditional] sī",
+     "formen": [
+      {
+       "wert": "wenn, falls",
+       "status": "nur_in_A",
+       "a": "wenn, falls",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "[konzessiv] quamquam",
+     "formen": [
+      {
+       "wert": "obwohl",
+       "status": "nur_in_A",
+       "a": "obwohl",
+       "b": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 246,
+   "titel": "8 Deutsche Verben (Seitenkopf: Tabellen: Verben; Überschrift Verben)",
+   "status": "nur_in_A",
+   "zeilen": [
+    {
+     "bezeichnung": "Spalten links:",
+     "formen": [
+      {
+       "wert": "schwaches Verb",
+       "status": "nur_in_A",
+       "a": "schwaches Verb",
+       "b": null
+      },
+      {
+       "wert": "starkes Verb ; Spalten rechts:",
+       "status": "nur_in_A",
+       "a": "starkes Verb ; Spalten rechts:",
+       "b": null
+      },
+      {
+       "wert": "schwaches Verb",
+       "status": "nur_in_A",
+       "a": "schwaches Verb",
+       "b": null
+      },
+      {
+       "wert": "starkes Verb",
+       "status": "nur_in_A",
+       "a": "starkes Verb",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Inf. Präs.",
+     "formen": [
+      {
+       "wert": "hören",
+       "status": "nur_in_A",
+       "a": "hören",
+       "b": null
+      },
+      {
+       "wert": "rufen",
+       "status": "nur_in_A",
+       "a": "rufen",
+       "b": null
+      },
+      {
+       "wert": "gehört haben",
+       "status": "nur_in_A",
+       "a": "gehört haben",
+       "b": null
+      },
+      {
+       "wert": "gerufen haben",
+       "status": "nur_in_A",
+       "a": "gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "ich höre",
+       "status": "nur_in_A",
+       "a": "ich höre",
+       "b": null
+      },
+      {
+       "wert": "ich rufe",
+       "status": "nur_in_A",
+       "a": "ich rufe",
+       "b": null
+      },
+      {
+       "wert": "ich habe gehört",
+       "status": "nur_in_A",
+       "a": "ich habe gehört",
+       "b": null
+      },
+      {
+       "wert": "ich habe gerufen",
+       "status": "nur_in_A",
+       "a": "ich habe gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "du hörst",
+       "status": "nur_in_A",
+       "a": "du hörst",
+       "b": null
+      },
+      {
+       "wert": "du rufst",
+       "status": "nur_in_A",
+       "a": "du rufst",
+       "b": null
+      },
+      {
+       "wert": "du hast gehört",
+       "status": "nur_in_A",
+       "a": "du hast gehört",
+       "b": null
+      },
+      {
+       "wert": "du hast gerufen",
+       "status": "nur_in_A",
+       "a": "du hast gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "er/sie/es hört",
+       "status": "nur_in_A",
+       "a": "er/sie/es hört",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es ruft",
+       "status": "nur_in_A",
+       "a": "er/sie/es ruft",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es hat gehört",
+       "status": "nur_in_A",
+       "a": "er/sie/es hat gehört",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es hat gerufen",
+       "status": "nur_in_A",
+       "a": "er/sie/es hat gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "wir hören",
+       "status": "nur_in_A",
+       "a": "wir hören",
+       "b": null
+      },
+      {
+       "wert": "wir rufen",
+       "status": "nur_in_A",
+       "a": "wir rufen",
+       "b": null
+      },
+      {
+       "wert": "wir haben gehört",
+       "status": "nur_in_A",
+       "a": "wir haben gehört",
+       "b": null
+      },
+      {
+       "wert": "wir haben gerufen",
+       "status": "nur_in_A",
+       "a": "wir haben gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "ihr hört",
+       "status": "nur_in_A",
+       "a": "ihr hört",
+       "b": null
+      },
+      {
+       "wert": "ihr ruft",
+       "status": "nur_in_A",
+       "a": "ihr ruft",
+       "b": null
+      },
+      {
+       "wert": "ihr habt gehört",
+       "status": "nur_in_A",
+       "a": "ihr habt gehört",
+       "b": null
+      },
+      {
+       "wert": "ihr habt gerufen",
+       "status": "nur_in_A",
+       "a": "ihr habt gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs.",
+     "formen": [
+      {
+       "wert": "sie hören",
+       "status": "nur_in_A",
+       "a": "sie hören",
+       "b": null
+      },
+      {
+       "wert": "sie rufen",
+       "status": "nur_in_A",
+       "a": "sie rufen",
+       "b": null
+      },
+      {
+       "wert": "sie haben gehört",
+       "status": "nur_in_A",
+       "a": "sie haben gehört",
+       "b": null
+      },
+      {
+       "wert": "sie haben gerufen",
+       "status": "nur_in_A",
+       "a": "sie haben gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "ich hörte",
+       "status": "nur_in_A",
+       "a": "ich hörte",
+       "b": null
+      },
+      {
+       "wert": "ich rief",
+       "status": "nur_in_A",
+       "a": "ich rief",
+       "b": null
+      },
+      {
+       "wert": "ich hatte gehört",
+       "status": "nur_in_A",
+       "a": "ich hatte gehört",
+       "b": null
+      },
+      {
+       "wert": "ich hatte gerufen",
+       "status": "nur_in_A",
+       "a": "ich hatte gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "du hörtest",
+       "status": "nur_in_A",
+       "a": "du hörtest",
+       "b": null
+      },
+      {
+       "wert": "du riefst",
+       "status": "nur_in_A",
+       "a": "du riefst",
+       "b": null
+      },
+      {
+       "wert": "du hattest gehört",
+       "status": "nur_in_A",
+       "a": "du hattest gehört",
+       "b": null
+      },
+      {
+       "wert": "du hattest gerufen",
+       "status": "nur_in_A",
+       "a": "du hattest gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "er/sie/es hörte",
+       "status": "nur_in_A",
+       "a": "er/sie/es hörte",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es rief",
+       "status": "nur_in_A",
+       "a": "er/sie/es rief",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es hatte gehört",
+       "status": "nur_in_A",
+       "a": "er/sie/es hatte gehört",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es hatte gerufen",
+       "status": "nur_in_A",
+       "a": "er/sie/es hatte gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "wir hörten",
+       "status": "nur_in_A",
+       "a": "wir hörten",
+       "b": null
+      },
+      {
+       "wert": "wir riefen",
+       "status": "nur_in_A",
+       "a": "wir riefen",
+       "b": null
+      },
+      {
+       "wert": "wir hatten gehört",
+       "status": "nur_in_A",
+       "a": "wir hatten gehört",
+       "b": null
+      },
+      {
+       "wert": "wir hatten gerufen",
+       "status": "nur_in_A",
+       "a": "wir hatten gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "ihr hörtet",
+       "status": "nur_in_A",
+       "a": "ihr hörtet",
+       "b": null
+      },
+      {
+       "wert": "ihr rieft",
+       "status": "nur_in_A",
+       "a": "ihr rieft",
+       "b": null
+      },
+      {
+       "wert": "ihr hattet gehört",
+       "status": "nur_in_A",
+       "a": "ihr hattet gehört",
+       "b": null
+      },
+      {
+       "wert": "ihr hattet gerufen",
+       "status": "nur_in_A",
+       "a": "ihr hattet gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Prät.",
+     "formen": [
+      {
+       "wert": "sie hörten",
+       "status": "nur_in_A",
+       "a": "sie hörten",
+       "b": null
+      },
+      {
+       "wert": "sie riefen",
+       "status": "nur_in_A",
+       "a": "sie riefen",
+       "b": null
+      },
+      {
+       "wert": "sie hatten gehört",
+       "status": "nur_in_A",
+       "a": "sie hatten gehört",
+       "b": null
+      },
+      {
+       "wert": "sie hatten gerufen",
+       "status": "nur_in_A",
+       "a": "sie hatten gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "ich werde hören",
+       "status": "nur_in_A",
+       "a": "ich werde hören",
+       "b": null
+      },
+      {
+       "wert": "ich werde rufen",
+       "status": "nur_in_A",
+       "a": "ich werde rufen",
+       "b": null
+      },
+      {
+       "wert": "ich werde gehört haben",
+       "status": "nur_in_A",
+       "a": "ich werde gehört haben",
+       "b": null
+      },
+      {
+       "wert": "ich werde gerufen haben",
+       "status": "nur_in_A",
+       "a": "ich werde gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "du wirst hören",
+       "status": "nur_in_A",
+       "a": "du wirst hören",
+       "b": null
+      },
+      {
+       "wert": "du wirst rufen",
+       "status": "nur_in_A",
+       "a": "du wirst rufen",
+       "b": null
+      },
+      {
+       "wert": "du wirst gehört haben",
+       "status": "nur_in_A",
+       "a": "du wirst gehört haben",
+       "b": null
+      },
+      {
+       "wert": "du wirst gerufen haben",
+       "status": "nur_in_A",
+       "a": "du wirst gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "er/sie/es wird hören",
+       "status": "nur_in_A",
+       "a": "er/sie/es wird hören",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es wird rufen",
+       "status": "nur_in_A",
+       "a": "er/sie/es wird rufen",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es wird gehört haben",
+       "status": "nur_in_A",
+       "a": "er/sie/es wird gehört haben",
+       "b": null
+      },
+      {
+       "wert": "er/sie/es wird gerufen haben",
+       "status": "nur_in_A",
+       "a": "er/sie/es wird gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "wir werden hören",
+       "status": "nur_in_A",
+       "a": "wir werden hören",
+       "b": null
+      },
+      {
+       "wert": "wir werden rufen",
+       "status": "nur_in_A",
+       "a": "wir werden rufen",
+       "b": null
+      },
+      {
+       "wert": "wir werden gehört haben",
+       "status": "nur_in_A",
+       "a": "wir werden gehört haben",
+       "b": null
+      },
+      {
+       "wert": "wir werden gerufen haben",
+       "status": "nur_in_A",
+       "a": "wir werden gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "ihr werdet hören",
+       "status": "nur_in_A",
+       "a": "ihr werdet hören",
+       "b": null
+      },
+      {
+       "wert": "ihr werdet rufen",
+       "status": "nur_in_A",
+       "a": "ihr werdet rufen",
+       "b": null
+      },
+      {
+       "wert": "ihr werdet gehört haben",
+       "status": "nur_in_A",
+       "a": "ihr werdet gehört haben",
+       "b": null
+      },
+      {
+       "wert": "ihr werdet gerufen haben",
+       "status": "nur_in_A",
+       "a": "ihr werdet gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I",
+     "formen": [
+      {
+       "wert": "sie werden hören",
+       "status": "nur_in_A",
+       "a": "sie werden hören",
+       "b": null
+      },
+      {
+       "wert": "sie werden rufen",
+       "status": "nur_in_A",
+       "a": "sie werden rufen",
+       "b": null
+      },
+      {
+       "wert": "sie werden gehört haben",
+       "status": "nur_in_A",
+       "a": "sie werden gehört haben",
+       "b": null
+      },
+      {
+       "wert": "sie werden gerufen haben",
+       "status": "nur_in_A",
+       "a": "sie werden gerufen haben",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      {
+       "wert": "Hör(e)!",
+       "status": "nur_in_A",
+       "a": "Hör(e)!",
+       "b": null
+      },
+      {
+       "wert": "Ruf(e)!",
+       "status": "nur_in_A",
+       "a": "Ruf(e)!",
+       "b": null
+      },
+      {
+       "wert": "gehört",
+       "status": "nur_in_A",
+       "a": "gehört",
+       "b": null
+      },
+      {
+       "wert": "gerufen",
+       "status": "nur_in_A",
+       "a": "gerufen",
+       "b": null
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      {
+       "wert": "Hört!",
+       "status": "nur_in_A",
+       "a": "Hört!",
+       "b": null
+      },
+      {
+       "wert": "Ruft!",
+       "status": "nur_in_A",
+       "a": "Ruft!",
+       "b": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 247,
+   "titel": "9.1 Reguläre Verben: Tempora mit dem Präsensstamm (Präsens, Imperfekt, Futur I), Tempora mit dem Perfektstamm (Perfekt, Plusquamperfekt, Futur II)",
+   "musterwort": "vocāre, monēre, audīre, agere, capere",
+   "spalten": [
+    "a-Konj.",
+    "e-Konj.",
+    "i-Konj.",
+    "kons. Konj.",
+    "kons. Konj. (ī)",
+    "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf.",
+     "bezeichnung_A": "Inf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-e-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "cape-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocā-visse",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "voc-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "mone-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-i-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-istī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "voca-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "mone-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-i-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-it",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-i-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-imus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-i-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-istis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "voca-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "mone-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-u-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-u-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-u-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-ērunt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-ba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-ba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-era-m",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-erā-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-ba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-ba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-era-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-erā-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-erā-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-ba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-ba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-era-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-b-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-b-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-er-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bi-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bi-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-eri-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bi-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bi-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-eri-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bi-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bi-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-eri-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bi-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bi-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-eri-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-bu-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-bu-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audi-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)",
+       "wert": "vocāv-eri-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "bezeichnung_A": "Imp. Sg.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "age!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "cape!",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "bezeichnung_A": "Imp. Pl.",
+     "formen": [
+      {
+       "spalte": "a-Konj.",
+       "wert": "vocā-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "e-Konj.",
+       "wert": "monē-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "i-Konj.",
+       "wert": "audī-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj.",
+       "wert": "ag-i-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "kons. Konj. (ī)",
+       "wert": "capi-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2.1 esse – „sein“, posse – „können“",
+   "musterwort": "esse, posse",
+   "spalten": [
+    "esse / Tempora mit Präsensstamm",
+    "posse / Tempora mit Präsensstamm",
+    "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+    "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "bezeichnung_A": "Inf. Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "esse",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "posse",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-isse",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-isse",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "sum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pos-sum",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "es",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-es",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-istī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-istī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "est",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-est",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-it",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-it",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "sumus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pos-sumus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-imus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-imus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "estis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-estis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-istis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-istis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "sunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pos-sunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-ērunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-ērunt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "era-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-eram",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-era-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-era-m",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erās",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-erā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-erā-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "era-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erat",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-era-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-era-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erāmus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-erā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-erā-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erātis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-erā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-erā-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "era-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erant",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-era-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-era-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-er-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-er-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "eris",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-eris",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-eri-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-eri-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erit",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erit",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-eri-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-eri-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erimus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erimus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-eri-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-eri-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "eritis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-eritis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-eri-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-eri-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "erunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "pot-erunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "fu-eri-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "potu-eri-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "bezeichnung_A": "Imp. Sg./Pl.",
+     "formen": [
+      {
+       "spalte": "esse / Tempora mit Präsensstamm",
+       "wert": "es!/es-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "posse / Tempora mit Präsensstamm",
+       "wert": "–",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2.2 velle – „wollen“, nōlle – „nicht wollen“, mālle – „lieber wollen“",
+   "musterwort": "velle, nōlle, mālle",
+   "spalten": [
+    "velle",
+    "nōlle",
+    "mālle",
+    "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+    "nōlle: Perfektstamm-Tempus",
+    "mālle: Perfektstamm-Tempus"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "bezeichnung_A": "Inf. Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "velle",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōlle",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "mālle",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-isse",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-isse",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-isse",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "volō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōlō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "mālō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-ī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vīs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōn vīs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māvīs",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-istī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-istī",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-istī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vult",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōn vult",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māvult",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-it",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-it",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-it",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "volumus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōlumus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "mālumus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-imus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-imus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-imus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vultis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōn vultis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māvultis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-istis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-istis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-istis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "volunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōlunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "mālunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-ērunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-ērunt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-ērunt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-era-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-era-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-era-m",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēbā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-erā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-erā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-erā-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-era-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-era-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-era-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēbā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-erā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-erā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-erā-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēbā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-erā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-erā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-erā-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ēba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-era-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-era-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-era-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-a-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-er-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-er-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-er-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ē-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-eri-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-eri-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-eri-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-e-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-eri-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-eri-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-eri-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ē-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-eri-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-eri-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-eri-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-ē-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-eri-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-eri-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-eri-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "vol-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōl-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "māl-e-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "volu-eri-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle: Perfektstamm-Tempus",
+       "wert": "nōlu-eri-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle: Perfektstamm-Tempus",
+       "wert": "mālu-eri-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "bezeichnung_A": "Imp. Sg./Pl.",
+     "formen": [
+      {
+       "spalte": "velle",
+       "wert": "–",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "nōlle",
+       "wert": "nōlī!/nōlī-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "mālle",
+       "wert": "–",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 249,
+   "titel": "9.2.3 īre – „gehen“",
+   "musterwort": "īre",
+   "spalten": [
+    "īre: Tempora mit Präsensstamm",
+    "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "bezeichnung_A": "Inf. Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-re",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "īsse",
+       "status": "strittig",
+       "a": "isse",
+       "b": "īsse"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "e-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-ī",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "īstī",
+       "status": "strittig",
+       "a": "istī",
+       "b": "īstī"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "i-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-it",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-imus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "īstis",
+       "status": "strittig",
+       "a": "istis",
+       "b": "īstis"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "bezeichnung_A": "Präs.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "e-u-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-ērunt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-ba-m",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-era-m",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bā-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-erā-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-ba-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-era-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bā-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-erā-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bā-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-erā-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "bezeichnung_A": "Imperf.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-ba-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-era-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-b-ō",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-er-ō",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bi-s",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-eri-s",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bi-t",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-eri-t",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bi-mus",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-eri-mus",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bi-tis",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-eri-tis",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "bezeichnung_A": "Fut. I",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī-bu-nt",
+       "status": "beide_gleich"
+      },
+      {
+       "spalte": "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+       "wert": "i-eri-nt",
+       "status": "beide_gleich"
+      }
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "bezeichnung_A": "Imp. Sg./Pl.",
+     "formen": [
+      {
+       "spalte": "īre: Tempora mit Präsensstamm",
+       "wert": "ī!/ī-te!",
+       "status": "beide_gleich"
+      },
+      {
+       "wert": "",
+       "status": "beide_gleich",
+       "verbunden": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stammformen": [
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / v-Perfekt",
+   "nr": "1",
+   "infinitiv": "vocāre",
+   "praesens": "vocō",
+   "perfekt": "vocāvī",
+   "deutsch": "rufen",
+   "eingerueckt": false,
+   "status": "beide_gleich",
+   "hinweis_A": "In gleicher Weise werden die Stammformen der meisten Verben der a-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "2",
+   "infinitiv": "dare",
+   "praesens": "dō",
+   "perfekt": "dedī",
+   "deutsch": "geben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "3",
+   "infinitiv": "stāre",
+   "praesens": "stō",
+   "perfekt": "stetī",
+   "deutsch": "stehen, da stehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "īnstāre",
+   "praesens": "īnstō",
+   "perfekt": "īnstitī",
+   "deutsch": "bevorstehen, drohen, bedrängen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / u-Perfekt",
+   "nr": "4",
+   "infinitiv": "monēre",
+   "praesens": "moneō",
+   "perfekt": "monuī",
+   "deutsch": "(er)mahnen, erinnern",
+   "eingerueckt": false,
+   "status": "beide_gleich",
+   "hinweis_A": "In gleicher Weise werden die Stammformen der meisten Verben der e-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "5",
+   "infinitiv": "ārdēre",
+   "praesens": "ārdeō",
+   "perfekt": "arsī",
+   "deutsch": "brennen, glühen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "6",
+   "infinitiv": "augēre",
+   "praesens": "augeō",
+   "perfekt": "auxī",
+   "deutsch": "vermehren, vergrößern",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "7",
+   "infinitiv": "iubēre (m. Akk.)",
+   "praesens": "iubeō",
+   "perfekt": "iūssī",
+   "deutsch": "befehlen, anordnen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "8",
+   "infinitiv": "rīdēre",
+   "praesens": "rīdeō",
+   "perfekt": "rīsī",
+   "deutsch": "lachen (über); auslachen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "9",
+   "infinitiv": "torquēre",
+   "praesens": "torqueō",
+   "perfekt": "torsī",
+   "deutsch": "foltern, quälen; drehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Reduplikationsperfekt",
+   "nr": "10",
+   "infinitiv": "(spondēre",
+   "praesens": "spondeō",
+   "perfekt": "spopondī",
+   "deutsch": "geloben)",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "respondēre",
+   "praesens": "respondeō",
+   "perfekt": "respondī",
+   "deutsch": "antworten",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "11",
+   "infinitiv": "movēre",
+   "praesens": "moveō",
+   "perfekt": "mōvī",
+   "deutsch": "bewegen; erregen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "12",
+   "infinitiv": "sedēre",
+   "praesens": "sedeō",
+   "perfekt": "sēdī",
+   "deutsch": "sitzen, dasitzen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "possidēre",
+   "praesens": "possideō",
+   "perfekt": "possēdī",
+   "deutsch": "besitzen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "13",
+   "infinitiv": "vidēre",
+   "praesens": "videō",
+   "perfekt": "vīdī",
+   "deutsch": "sehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / i-Konjugation / v-Perfekt",
+   "nr": "14",
+   "infinitiv": "audīre",
+   "praesens": "audiō",
+   "perfekt": "audīvī",
+   "deutsch": "hören, anhören",
+   "eingerueckt": false,
+   "status": "beide_gleich",
+   "hinweis_A": "In gleicher Weise werden die Stammformen der meisten Verben der i-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / i-Konjugation / u-Perfekt",
+   "nr": "15",
+   "infinitiv": "aperīre",
+   "praesens": "aperiō",
+   "perfekt": "aperuī",
+   "deutsch": "öffnen; aufmachen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "16",
+   "infinitiv": "venīre",
+   "praesens": "veniō",
+   "perfekt": "vēnī",
+   "deutsch": "kommen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "convenīre",
+   "praesens": "conveniō",
+   "perfekt": "convēnī",
+   "deutsch": "passen; zusammenkommen; treffen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "invenīre",
+   "praesens": "inveniō",
+   "perfekt": "invēnī",
+   "deutsch": "finden, auffinden; erfinden",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "17",
+   "infinitiv": "arcessere",
+   "praesens": "arcessō",
+   "perfekt": "arcessīvī",
+   "deutsch": "herbeirufen, holen, holen lassen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "18",
+   "infinitiv": "cōgnōscere",
+   "praesens": "cōgnōscō",
+   "perfekt": "cōgnōvī",
+   "deutsch": "kennenlernen, erkennen; erfahren: Perf. auch: wissen, kennen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "19",
+   "infinitiv": "sinere",
+   "praesens": "sinō",
+   "perfekt": "sīvī",
+   "deutsch": "lassen, zulassen, erlauben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "",
+   "infinitiv": "dēsinere",
+   "praesens": "dēsinō",
+   "perfekt": "dēsiī",
+   "deutsch": "ablassen, aufhören",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "20",
+   "infinitiv": "petere",
+   "praesens": "petō",
+   "perfekt": "petīvī",
+   "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "21",
+   "infinitiv": "quaerere",
+   "praesens": "quaerō",
+   "perfekt": "quaesīvī",
+   "deutsch": "suchen; (ē/ex) (jemanden) fragen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "22",
+   "infinitiv": "alere",
+   "praesens": "alō",
+   "perfekt": "aluī",
+   "deutsch": "aufziehen, (er)nähren",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "23",
+   "infinitiv": "colere",
+   "praesens": "colō",
+   "perfekt": "coluī",
+   "deutsch": "bebauen, pflegen; verehren",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "24",
+   "infinitiv": "pōnere",
+   "praesens": "pōnō",
+   "perfekt": "posuī",
+   "deutsch": "setzen, stellen, legen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "compōnere",
+   "praesens": "compōnō",
+   "perfekt": "composuī",
+   "deutsch": "zusammenstellen; verfassen; ordnen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "dēpōnere",
+   "praesens": "dēpōnō",
+   "perfekt": "dēposuī",
+   "deutsch": "ablegen, niederlegen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "impōnere",
+   "praesens": "impōnō",
+   "perfekt": "imposuī",
+   "deutsch": "hineinstellen, auferlegen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "25",
+   "infinitiv": "cēdere",
+   "praesens": "cēdō",
+   "perfekt": "cessī",
+   "deutsch": "(weg-)gehen, weichen; nachgeben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "accēdere",
+   "praesens": "accēdō",
+   "perfekt": "accessī",
+   "deutsch": "herbeikommen, herantreten, sich nähern",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "dēcēdere",
+   "praesens": "dēcēdō",
+   "perfekt": "dēcessī",
+   "deutsch": "(weg-)gehen; sterben",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "26",
+   "infinitiv": "claudere",
+   "praesens": "claudō",
+   "perfekt": "clausī",
+   "deutsch": "schließen, einschließen, versperren",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "27",
+   "infinitiv": "dīcere",
+   "praesens": "dīcō",
+   "perfekt": "dīxī",
+   "deutsch": "sagen, sprechen, reden",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "28",
+   "infinitiv": "dīligere",
+   "praesens": "dīligō",
+   "perfekt": "dīlēxī",
+   "deutsch": "lieben, (sehr) schätzen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "intellegere",
+   "praesens": "intéllegō",
+   "perfekt": "intellēxī",
+   "deutsch": "erkennen, verstehen",
+   "eingerueckt": true,
+   "status": "strittig",
+   "a": {
+    "praesens": "intellegō"
+   },
+   "b": {
+    "praesens": "intéllegō"
+   }
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "neglegere",
+   "praesens": "néglegō",
+   "perfekt": "neglēxī",
+   "deutsch": "vernachlässigen, gering schätzen, nicht beachten",
+   "eingerueckt": true,
+   "status": "strittig",
+   "a": {
+    "praesens": "neglegō"
+   },
+   "b": {
+    "praesens": "néglegō"
+   }
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "29",
+   "infinitiv": "dūcere",
+   "praesens": "dūcō",
+   "perfekt": "dūxī",
+   "deutsch": "führen, ziehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "30",
+   "infinitiv": "fingere",
+   "praesens": "fingō",
+   "perfekt": "fīnxī",
+   "deutsch": "formen, gestalten; sich ausdenken, erfinden",
+   "eingerueckt": false,
+   "status": "strittig",
+   "a": {
+    "perfekt": "finxī"
+   },
+   "b": {
+    "perfekt": "fīnxī"
+   }
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "31",
+   "infinitiv": "mittere",
+   "praesens": "mittō",
+   "perfekt": "mīsī",
+   "deutsch": "schicken; loslassen, laufen lassen; werfen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "āmittere",
+   "praesens": "āmittō",
+   "perfekt": "āmīsī",
+   "deutsch": "verlieren",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "dēmittere",
+   "praesens": "dēmittō",
+   "perfekt": "dēmīsī",
+   "deutsch": "hinabschicken, sinken lassen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "permittere",
+   "praesens": "permittō",
+   "perfekt": "permīsī",
+   "deutsch": "erlauben, überlassen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "32",
+   "infinitiv": "pergere",
+   "praesens": "pergō",
+   "perfekt": "perrēxī",
+   "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "33",
+   "infinitiv": "sūmere",
+   "praesens": "sūmō",
+   "perfekt": "sūmpsī",
+   "deutsch": "nehmen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "34",
+   "infinitiv": "vīvere",
+   "praesens": "vīvō",
+   "perfekt": "vīxī",
+   "deutsch": "leben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "35",
+   "infinitiv": "abdere",
+   "praesens": "abdō",
+   "perfekt": "abdidī",
+   "deutsch": "verstecken, verbergen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "condere",
+   "praesens": "condō",
+   "perfekt": "condidī",
+   "deutsch": "gründen; bestatten",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "crēdere",
+   "praesens": "crēdō",
+   "perfekt": "crēdidī",
+   "deutsch": "glauben; vertrauen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "perdere",
+   "praesens": "perdō",
+   "perfekt": "perdidī",
+   "deutsch": "vernichten; verderben; verlieren",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "trādere",
+   "praesens": "trādō",
+   "perfekt": "trādidī",
+   "deutsch": "übergeben; überliefern",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "vendere",
+   "praesens": "vendō",
+   "perfekt": "vendidī",
+   "deutsch": "verkaufen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "36",
+   "infinitiv": "cōnsistere",
+   "praesens": "cōnsistō",
+   "perfekt": "cōnstitī",
+   "deutsch": "stehen bleiben; sich aufstellen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "resistere",
+   "praesens": "resistō",
+   "perfekt": "restitī",
+   "deutsch": "sich widersetzen, Widerstand leisten",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "37",
+   "infinitiv": "currere",
+   "praesens": "currō",
+   "perfekt": "cucurrī",
+   "deutsch": "laufen, rennen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "occurrere",
+   "praesens": "occurrō",
+   "perfekt": "occurrī",
+   "deutsch": "entgegenlaufen, -treten, begegnen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "38",
+   "infinitiv": "parcere (m. Dat.)",
+   "praesens": "parcō",
+   "perfekt": "pepercī",
+   "deutsch": "(ver)schonen, sparen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "39",
+   "infinitiv": "pōscere",
+   "praesens": "pōscō",
+   "perfekt": "popōscī",
+   "deutsch": "fordern",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "40",
+   "infinitiv": "tangere",
+   "praesens": "tangō",
+   "perfekt": "tétigī",
+   "deutsch": "berühren; erreichen",
+   "eingerueckt": false,
+   "status": "strittig",
+   "a": {
+    "perfekt": "tetigī"
+   },
+   "b": {
+    "perfekt": "tétigī"
+   }
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "41",
+   "infinitiv": "agere",
+   "praesens": "agō",
+   "perfekt": "ēgī",
+   "deutsch": "tun; handeln, verhandeln; treiben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "42",
+   "infinitiv": "emere",
+   "praesens": "emō",
+   "perfekt": "ēmī",
+   "deutsch": "kaufen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "43",
+   "infinitiv": "relinquere",
+   "praesens": "relinquō",
+   "perfekt": "relīquī",
+   "deutsch": "verlassen, zurücklassen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "44",
+   "infinitiv": "vincere",
+   "praesens": "vincō",
+   "perfekt": "vīcī",
+   "deutsch": "siegen, besiegen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "convincere",
+   "praesens": "convincō",
+   "perfekt": "convīcī",
+   "deutsch": "überführen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "45",
+   "infinitiv": "bibere",
+   "praesens": "bibō",
+   "perfekt": "bibī",
+   "deutsch": "trinken",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "46",
+   "infinitiv": "comprehendere",
+   "praesens": "comprehendō",
+   "perfekt": "comprehendī",
+   "deutsch": "ergreifen, festnehmen; erfassen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "",
+   "infinitiv": "reprehendere",
+   "praesens": "reprehendō",
+   "perfekt": "reprehendī",
+   "deutsch": "tadeln, kritisieren",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "47",
+   "infinitiv": "dēfendere (ā/ab)",
+   "praesens": "dēfendō",
+   "perfekt": "dēfendī",
+   "deutsch": "verteidigen (gegen)",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "48",
+   "infinitiv": "dēscendere",
+   "praesens": "dēscendō",
+   "perfekt": "dēscendī",
+   "deutsch": "herabsteigen, hinabsteigen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "49",
+   "infinitiv": "incendere",
+   "praesens": "incendō",
+   "perfekt": "incendī",
+   "deutsch": "entflammen, in Brand setzen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "50",
+   "infinitiv": "īnstituere",
+   "praesens": "īnstituō",
+   "perfekt": "īnstituī",
+   "deutsch": "unterrichten; einführen; errichten",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "",
+   "infinitiv": "restituere",
+   "praesens": "restituō",
+   "perfekt": "restituī",
+   "deutsch": "wiederherstellen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "51",
+   "infinitiv": "ruere",
+   "praesens": "ruō",
+   "perfekt": "ruī",
+   "deutsch": "(sich) stürzen, eilen, rennen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "52",
+   "infinitiv": "vertere",
+   "praesens": "vertō",
+   "perfekt": "vertī",
+   "deutsch": "drehen, (um)wenden",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / v-Perfekt",
+   "nr": "53",
+   "infinitiv": "cupere (m. Inf.)",
+   "praesens": "cupiō",
+   "perfekt": "cupīvī",
+   "deutsch": "wünschen (zu tun), (haben) wollen, begehren",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / u-Perfekt",
+   "nr": "54",
+   "infinitiv": "rapere",
+   "praesens": "rapiō",
+   "perfekt": "rapuī",
+   "deutsch": "rauben",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / s-Perfekt",
+   "nr": "55",
+   "infinitiv": "cōnspicere",
+   "praesens": "cōnspiciō",
+   "perfekt": "cōnspēxī",
+   "deutsch": "erblicken, sehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "56",
+   "infinitiv": "capere",
+   "praesens": "capiō",
+   "perfekt": "cēpī",
+   "deutsch": "nehmen, fangen, ergreifen; einnehmen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "accipere",
+   "praesens": "accipiō",
+   "perfekt": "accēpī",
+   "deutsch": "annehmen, empfangen, erhalten; vernehmen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "incipere",
+   "praesens": "incipiō",
+   "perfekt": "coepī",
+   "deutsch": "anfangen, beginnen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "suscipere",
+   "praesens": "suscipiō",
+   "perfekt": "suscēpī",
+   "deutsch": "aufnehmen; auf sich nehmen; unternehmen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "57",
+   "infinitiv": "facere",
+   "praesens": "faciō",
+   "perfekt": "fēcī",
+   "deutsch": "machen, tun, ausführen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "afficere (m. Abl.)",
+   "praesens": "afficiō",
+   "perfekt": "affēcī",
+   "deutsch": "versehen (mit)",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "58",
+   "infinitiv": "fugere (m. Akk.)",
+   "praesens": "fugiō",
+   "perfekt": "fūgī",
+   "deutsch": "fliehen (vor); meiden",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "effugere (m. Akk.)",
+   "praesens": "effugiō",
+   "perfekt": "effūgī",
+   "deutsch": "(jemandem) entkommen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "59",
+   "infinitiv": "(cōnstāre)",
+   "praesens": "cōnstat",
+   "perfekt": "cōnstitit",
+   "deutsch": "es steht fest, es ist bekannt",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "60",
+   "infinitiv": "(licēre)",
+   "praesens": "licet",
+   "perfekt": "licuit",
+   "deutsch": "es ist möglich (, zu tun); es ist erlaubt (, zu tun)",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "61",
+   "infinitiv": "(oportēre)",
+   "praesens": "oportet",
+   "perfekt": "oportuit",
+   "deutsch": "es gehört sich, man muss",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "62",
+   "infinitiv": "(placēre)",
+   "praesens": "mihī placet",
+   "perfekt": "mihī placuit",
+   "deutsch": "mir gefällt; ich beschließe",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "63",
+   "infinitiv": "esse",
+   "praesens": "sum",
+   "perfekt": "fuī",
+   "deutsch": "sein",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "abesse",
+   "praesens": "absum",
+   "perfekt": "āfuī",
+   "deutsch": "fort sein, weg sein; fehlen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "adesse",
+   "praesens": "adsum",
+   "perfekt": "affuī",
+   "deutsch": "da sein; helfen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "posse",
+   "praesens": "possum",
+   "perfekt": "potuī",
+   "deutsch": "können; vermögen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "prōdesse",
+   "praesens": "prōsum",
+   "perfekt": "prōfuī",
+   "deutsch": "nützen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "64",
+   "infinitiv": "īre",
+   "praesens": "eō",
+   "perfekt": "iī",
+   "deutsch": "gehen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "abīre",
+   "praesens": "abeō",
+   "perfekt": "abiī",
+   "deutsch": "weggehen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "adīre",
+   "praesens": "adeō",
+   "perfekt": "adiī",
+   "deutsch": "herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "inīre",
+   "praesens": "ineō",
+   "perfekt": "iniī",
+   "deutsch": "hineingehen, betreten; beginnen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "praeterīre (m. Akk.)",
+   "praesens": "praetereō",
+   "perfekt": "praeteriī",
+   "deutsch": "vorbeigehen; vergehen; übergehen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "redīre",
+   "praesens": "redeō",
+   "perfekt": "rediī",
+   "deutsch": "zurückgehen, zurückkehren",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "subīre",
+   "praesens": "subeō",
+   "perfekt": "subiī",
+   "deutsch": "daruntertreten; auf sich nehmen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "65",
+   "infinitiv": "velle",
+   "praesens": "volō",
+   "perfekt": "voluī",
+   "deutsch": "wollen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "mālle",
+   "praesens": "mālō",
+   "perfekt": "māluī",
+   "deutsch": "lieber wollen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "nōlle",
+   "praesens": "nōlō",
+   "perfekt": "nōluī",
+   "deutsch": "nicht wollen",
+   "eingerueckt": true,
+   "status": "beide_gleich"
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "66",
+   "infinitiv": "tollere",
+   "praesens": "tollō",
+   "perfekt": "sustulī",
+   "deutsch": "hochheben, aufheben; beseitigen, wegnehmen",
+   "eingerueckt": false,
+   "status": "beide_gleich"
+  }
+ ],
+ "hinweise_B": [
+  {
+   "seite": 250,
+   "text": "Nach 1.: In gleicher Weise werden die Stammformen der meisten Verben der a-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "text": "Nach 4.: In gleicher Weise werden die Stammformen der meisten Verben der e-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "text": "Nach 14.: In gleicher Weise werden die Stammformen der meisten Verben der i-Konjugation gebildet."
+  },
+  {
+   "seite": 242,
+   "text": "Fußnote unter 3.5: Wie nūllus bildet auch ūnus, -a, -um – „ein(er), ein einziger“ den Gen. Sg. auf -īus und den Dat. Sg. auf -ī."
+  }
+ ],
+ "seiten_244_246_B": [
+  {
+   "seite": 244,
+   "titel": "Tabellen: Präpositionen – Kleine Wörter – 5 Präpositionen",
+   "inhalt": "Tabelle mit Spalten örtlich / zeitlich / übertragen; Präpositionen mit Akkusativ (ad, contrā, inter, per, post, prope, super …) und mit Akkusativ/Ablativ (in, sub mit Frage Wohin?/Wo?) samt deutscher Bedeutung. Nur Titel/Inhalt notiert."
+  },
+  {
+   "seite": 245,
+   "titel": "Tabellen: Konjunktionen, Subjunktionen – 6 Konjunktionen (reihend, entgegensetzend …) und Subjunktionen (temporal dum/postquam, kausal quia, konditional si, konzessiv quamquam)",
+   "inhalt": "Konjunktionen- und Subjunktionen-Tabellen lateinisch-deutsch. Nur Titel/Inhalt notiert."
+  },
+  {
+   "seite": 246,
+   "titel": "Tabellen: Verben – 8 Deutsche Verben",
+   "inhalt": "Vergleichstabelle schwaches Verb (hören) und starkes Verb (rufen): Inf. Präs./Perf., Präs., Perf., Prät., Plqupf., Futur, Imperativ, Partizip II. Nur Titel/Inhalt notiert."
+  }
+ ]
+}

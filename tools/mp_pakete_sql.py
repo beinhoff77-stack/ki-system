@@ -64,11 +64,10 @@ PAKETE = {
                           (59, 'sachsituation'): (10, 12, 10), (59, 'muster'): (6, 12, 10), (59, 'deuten'): (6, 10, 11)}),
 }
 PAKETE['nachtrag'] = dict(
-    titel='NACHTRAG', quellen=(('sm1', ('SM1-V012', 'SM1-V013', 'SM1-V014', 'SM1-V015', 'SM1-V016')), ('ss1', ('SS1-V021', 'SS1-V023'))), ausschluss=(), runde=None,
-    migration='20270107_mp_nachtrag.sql', n=7,
-    beschreibung='7 der 9 am 9.12.2026 zurückgestellten Aufgaben in Fassung 2 (SM1-V012 bis V016, SS1-V021, V023) auf ihre freien Plätze; SM1-V005 und SS1-V015 bleiben draußen (Funde der Nachprüfung)',
-    erwartet={  # Stufenzahlen der betroffenen Lernkarten am 9.12.2026 nach dem Einspielen von SM1-A und SS1-A (SELECT an der echten Datenbank)
-        (3, 'produkte'): (5, 12, 11), (112, 'exponent_und_potenz'): (7, 12, 13), (59, 'deuten'): (6, 11, 12)})
+    titel='NACHTRAG', quellen=(('sm1', ('SM1-V005', 'SM1-V012', 'SM1-V013', 'SM1-V014', 'SM1-V015', 'SM1-V016')), ('ss1', ('SS1-V015', 'SS1-V021', 'SS1-V023'))), ausschluss=(), runde=None,
+    migration='20270107_mp_nachtrag.sql', n=9,
+    beschreibung='alle 9 am 9.12.2026 zurückgestellten Aufgaben in Fassung 2 mit den Korrekturen des Projektleiters (SM1-V005, V012 bis V016, SS1-V015, V021, V023)',
+    erwartet={})   # Stufenzahlen: KARTEN_VOR in tools/mp_nachtrag_sql.py
 NOCH_NICHT = ('nachtrag',)   # C1 wird nach C2 (KORREKTUR) fertig
 FBR_MIGRATION = '20270104_fbr_fachbegriffe_rollen.sql'
 
@@ -97,12 +96,28 @@ def zeilen(pk, wurzel=None):
     return out, weg_alle
 
 
+KORREKTUREN = MP / 'projektleiter-korrekturen.json'
+
+
+def korrigiere(e):
+    """Wendet die Korrekturen des Projektleiters (inhalte/mathe-profi/projektleiter-korrekturen.json) auf eine Aufgabe der Mathe-Profi-Dateien an; der alte Wert muss mit der Quelle übereinstimmen."""
+    for k in json.loads(KORREKTUREN.read_text(encoding='utf-8'))['korrekturen']:
+        if k['kennung'] != e['kennung']: continue
+        pfad = k['feld'].split('.')
+        ziel = e
+        for teil in pfad[:-1]: ziel = ziel[int(teil) if isinstance(ziel, list) else teil]
+        letzt = int(pfad[-1]) if isinstance(ziel, list) else pfad[-1]
+        assert ziel[letzt] == k['alt'], f"{k['kennung']} {k['feld']}: Quelle weicht ab ({ziel[letzt]!r} statt {k['alt']!r})"
+        ziel[letzt] = k['neu']
+
+
 def _zeilen(wurzel, ordner, runde, behalte):
     plan = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))
     slots, out, weg_alle, gesehen = {}, [], {}, set()
     for pfad in sorted((Path(wurzel) / ordner).glob('*.json')):
         d = json.loads(pfad.read_text(encoding='utf-8'))
         for e in d['aufgaben']:
+            if Path(wurzel) == MP: korrigiere(e)   # nur Fassung 2; Fassung 1 (eingespielt) bleibt, wie sie war
             k, a, t = e['kennung'], e['aufgabe'], e['thema']
             assert k not in gesehen, f'{k} doppelt'
             gesehen.add(k)

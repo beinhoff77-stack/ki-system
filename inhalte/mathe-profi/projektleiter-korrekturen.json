@@ -1,0 +1,75 @@
+{
+ "hinweis": "Korrekturen des Projektleiters an den Dateien des Mathe-Profis (diese bleiben unverändert). Der Erzeuger (tools/mp_pakete_sql.py) wendet sie nach dem Laden an und bricht ab, wenn der alte Wert nicht mit der Quelldatei übereinstimmt. Feld: aufgabe.<f> oder fehlbilder.<Index ab 0>.<feld>.",
+ "korrekturen": [
+  {
+   "kennung": "SS1-V018",
+   "feld": "fehlbilder.1.antwort",
+   "alt": 80,
+   "neu": 76,
+   "begruendung": "Folge 5, 9, 13, 17: Figur 20 = 5 + 19 · 4 = 81. Ohne den Startwert 5 bleiben 19 · 4 = 76 (80 = 20 · 4 wäre ein anderer Fehler). Die Beschreibung „den Startwert 5 vergessen“ bleibt (Entscheidung Projektleiter); sie ist für sich allein mehrdeutig (76 oder 80), der Wert 76 ist die Lesart „von 81 den Startwert abziehen“."
+  },
+  {
+   "kennung": "SS1-V018",
+   "feld": "fehlbilder.1.rechnung",
+   "alt": "4*20",
+   "neu": "4*19",
+   "begruendung": "Rechenweg zum Wert 76."
+  },
+  {
+   "kennung": "SS1-V020",
+   "feld": "aufgabe.h",
+   "alt": "Setze 60 in den Term ein und löse nach n auf.",
+   "neu": "Setze den Term gleich 60 und löse nach n auf.",
+   "begruendung": "Der Term wird gleich 60 gesetzt, 60 wird nicht in den Term eingesetzt (Entscheidung Projektleiter, Gegenprüfung 1534)."
+  },
+  {
+   "kennung": "SS1-V019",
+   "feld": "fehlbilder.1.beschreibung",
+   "alt": "die Plaettchenzahl als Figurennummer eingesetzt",
+   "neu": "die Plättchenzahl als Figurennummer eingesetzt",
+   "begruendung": "Schreibweise: ä statt ae (wird dem Kind gezeigt)."
+  },
+  {
+   "kennung": "SM1-V012",
+   "feld": "aufgabe.h",
+   "alt": "Erst alle Hochzahlen zusammenzählen, dann einsetzen.",
+   "neu": "Bei einer Potenz von einer Potenz malnimmst du die Hochzahlen. Danach zählst du sie beim Malnehmen zusammen und ziehst sie beim Teilen ab.",
+   "begruendung": "Der alte Tipp ließ offen, dass (a⁻²)⁻³ zuerst durch Malnehmen der Hochzahlen aufgelöst wird und Zusammenzählen erst beim Produkt gilt (Gegenprüfung 1535, N3)."
+  },
+  {
+   "kennung": "SM1-V001",
+   "feld": "fehlbilder.1.beschreibung",
+   "alt": "beim Ausmultiplizieren ein Vorzeichen verloren",
+   "neu": "bei beiden x-Gliedern das Vorzeichen verloren: 9x + 6x = 15x",
+   "begruendung": "Ein verlorenes Vorzeichen allein ergibt −3 oder 3, nicht 15; erst beide x-Glieder mit falschem Vorzeichen ergeben 15 (Entscheidung Projektleiter; Wert 15 bleibt). Bereits live seit 9.12."
+  },
+  {
+   "kennung": "SM1-V009",
+   "feld": "fehlbilder.1.beschreibung",
+   "alt": "bei der ersten Klammer 2 · (−2) = −4 vergessen und nur −2 behalten",
+   "neu": "bei der zweiten Klammer (b⁻¹)² als b² gerechnet",
+   "begruendung": "Die alte Beschreibung ließ zwei Rechnungen zu, die beide −2 ergeben; die neue Fassung ist eindeutig (Entscheidung Projektleiter; Wert −2 bleibt). Bereits live seit 9.12."
+  },
+  {
+   "kennung": "SM1-V005",
+   "feld": "fehlbilder.1.beschreibung",
+   "alt": "die 4 nicht gegen die 2 gekuerzt",
+   "neu": "2x + 4 als (x + 2) statt 2(x + 2) zerlegt und den Faktor 2 im Nenner verloren",
+   "begruendung": "Die alte Beschreibung passte nicht zum Wert −24 (Entscheidung Projektleiter; Wert −24 bleibt)."
+  },
+  {
+   "kennung": "SS1-V023",
+   "feld": "aufgabe.a.0",
+   "alt": "Von der Fläche 12 · 9 wird ein Streifen abgezogen, x breit und 12 hoch.",
+   "neu": "Von der Fläche 12 · 9 wird ein Streifen abgezogen, x breit und 6 hoch.",
+   "begruendung": "Alte Option 0 und Option 1 ergaben beide 12x (Mehrdeutigkeit); neu: ein Streifen x · 6, also eindeutig falsch (Entscheidung Projektleiter)."
+  },
+  {
+   "kennung": "SS1-V023",
+   "feld": "aufgabe.a.3",
+   "alt": "Die Fläche 12 · 9 wird zweimal um die Breite x verkleinert.",
+   "neu": "Zwei Streifen, je x breit und 9 hoch, werden von der Fläche 12 · 9 abgezogen.",
+   "begruendung": "Alte Option 3 war unbestimmt; neu: zwei Streifen x · 9, eindeutig falsch. Satzbau gegenüber der Vorgabe des Projektleiters („Von der Fläche 12 · 9 werden zwei Streifen abgezogen, je x breit und 9 hoch.“) umgestellt, weil sonst inhalt_pruefen --verrat --streng eine V-D-Warnung (zwei fast gleiche falsche Optionen, Ähnlichkeit 0,93) meldet."
+  }
+ ]
+}

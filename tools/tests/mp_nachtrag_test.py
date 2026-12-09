@@ -19,6 +19,7 @@ sys.path.insert(0, str(WURZEL / 'tools'))
 import bestand_berichtigung1_test as T1  # noqa: E402
 import heft7_test as HT  # noqa: E402
 import mp_korrektur_sql as K  # noqa: E402
+import mp_nachtrag_sql as N  # noqa: E402
 import mp_pakete_sql as M  # noqa: E402
 import regelbezug_sql_test as T  # noqa: E402
 
@@ -52,7 +53,22 @@ def teil1():
         ok(not re.search(r'(?i)\bdrop\s+(table|function|trigger|schema|column)\b|\btruncate\s+schule|\balter\s+table|\bcreate\s+table\s+schule', code), modus)
         ok("set_config('lock_timeout', '3s', true)" in code, modus)
         ok(len(re.findall(r'(?i)\bupdate schule\.(\w+)', code)) >= 1 and set(re.findall(r'(?i)\bupdate schule\.(\w+)', code)) <= {'einheit', 'aufgabe'}, modus)
+    p = subprocess.run([sys.executable, '-I', 'tools/mp_nachtrag_sql.py', '--pruefen'], capture_output=True, text=True, cwd=str(WURZEL))
+    ok(p.returncode == 0, p.stdout + p.stderr)
+    einsp_n = (AUS / 'nachtrag_einspielen.sql').read_text(encoding='utf-8')
+    ok((WURZEL / 'supabase/migrations' / N.MIGRATION).read_text(encoding='utf-8') == einsp_n)
+    for modus in ('einspielen', 'probe', 'ruecknahme'):
+        t = (AUS / f'nachtrag_{modus}.sql').read_text(encoding='utf-8')
+        code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
+        ok(len(re.findall(r'(?m)^do \$', code)) == 1 and code.rstrip().endswith(';') and len(t.encode()) < 20000, modus)
+        ok(not re.search(r'(?im)^\s*(begin|commit|rollback|savepoint)\s*;', code) and "set_config('lock_timeout', '3s', true)" in code, modus)
+        ok(not re.search(r'(?i)\bdrop\s+(table|function|trigger|schema|column)\b|\btruncate\s+schule|\balter\s+table|\bcreate\s+table\s+schule', code), modus)
+        if modus != 'ruecknahme': ok('delete from' not in code.lower() and not re.search(r'(?i)\bupdate schule\.', code), modus)
+    ns = N.neue()
+    ok([x['k'] for x in ns] == ['SM1-V012', 'SM1-V013', 'SM1-V014', 'SM1-V015', 'SM1-V016', 'SS1-V021', 'SS1-V023'] and sum(len(x['fb']) for x in ns) == 10 and all(x['regel'] for x in ns))
+    ok(all(-52000 < x['r'] < -51000 for x in ns if x['k'].startswith('SM1')) and all(-53000 < x['r'] < -52000 for x in ns if x['k'].startswith('SS1')))
     es = K.eintraege()
+    ok(not {x['r'] for x in ns} & {x['r'] for x in es if x['e'] in {y['e'] for y in ns}} or all((x['e'], x['r']) not in {(y['e'], y['r']) for y in es} for x in ns))
     z = K.zahlen(es)
     ok(len(es) == 35 and z == {'text_frage': 7, 'text_tipp': 2, 'fehlbilder': 18, 'regeln': 34}, z)
     ok({x['k'] for x in es if x['f1'] != x['f2']} == {'SM1-V001', 'SM1-V002', 'SM1-V003', 'SM1-V004', 'SM1-V018', 'SS1-V002', 'SS1-V003'})
@@ -71,7 +87,7 @@ def teil1():
 def aufbauen():
     """Nachbau mit SM1-A und SS1-A in Fassung 1 (wie live am 9.12.2026). Rückgabe pg, Zeilen, Pakete SM1/SS1."""
     zs = {pk: M.zeilen(pk)[0] for pk in ('sm1', 'ss1')}
-    z = zs['sm1'] + zs['ss1']
+    z = zs['sm1'] + zs['ss1'] + M.zeilen('nachtrag')[0]   # die 7 des Nachtrags nur im Nachbau der Einheiten/Etappen, eingespielt werden SM1-A und SS1-A
     zn = [dict(x, max_r=(545 if x['t'] in M.RS.OHNE_MAX_R else x['max_r'])) for x in z]
     pg = T.PG(T.pg_bin())
     k1, k2 = zn[0], zn[-1]
@@ -97,6 +113,11 @@ def aufbauen():
         o = pg.paket(M.aufgaben_paket(pk, 'einspielen', erw))
         ok(f'{M.PAKETE[pk]["titel"]} eingespielt' in o, o[-500:])
     return pg
+
+
+def karten_vor(pg):
+    return {k: json.loads(w(pg, f"select jsonb_build_array(count(*) filter (where stufe = 1), count(*) filter (where stufe = 2), count(*) filter (where stufe = 3)) from schule.aufgabe "
+                                f"where einheit_id = {k.split(':')[0]} and variante_gruppe = '{k.split(':')[1]}' and pool = 'uebung' and freigegeben;")) for k in N.KARTEN_VOR}
 
 
 def stand(pg):
@@ -214,11 +235,107 @@ def korrektur_teil2():
         pg.ende()
 
 
+def nachtrag_teil2():
+    probe_n, einsp_n, rueck_n, probe_k, einsp_k, rueck_k = (None,) * 6
+    pg = aufbauen()
+    try:
+        kv = karten_vor(pg)
+        pn, en, rn = (N.paket(m, kv) for m in ('probe', 'einspielen', 'ruecknahme'))
+        pk, ek, rk = (K.paket(m) for m in ('probe', 'einspielen', 'ruecknahme'))
+        s0 = stand(pg)
+        o = pg.paket(pn, 'NACHTRAG PROBELAUF bestanden')
+        ok('Zustand frei' in o and stand(pg) == s0, o[:500])
+        o = pg.paket(rn)
+        ok('NACHTRAG schon zurückgenommen, nichts geändert' in o and stand(pg) == s0, o[-400:])
+        ns = N.neue()
+        n0 = ns[0]; n5 = ns[5]
+        e0 = {x['e'] for x in ns}
+        v1 = next(x for x in K.eintraege() if x['k'] == 'SM1-V001')
+        def sperr(sql, e):
+            return f"update schule.einheit set status = 'geprueft' where id = {e}; {sql}; update schule.einheit set status = 'freigegeben' where id = {e};"
+        faelle = (
+            (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge, pool) values ({n0['e']}, 'x', 'zahl', '{{\"text\": \"im Weg\"}}', '{{\"wert\": 1}}', {n0['r']}, 'uebung');", 'Teilstand'),
+            (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge, pool) values ({n5['e']}, 'x', 'zahl', '{{\"text\": \"im Weg\"}}', '{{\"wert\": 1}}', {n5['r']}, 'uebung');", 'Teilstand'),
+            (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge, pool) values ({n0['e']}, 'x', 'zahl', '{{\"text\": \"davor\"}}', '{{\"wert\": 1}}', 0, 'uebung');", 'fremde Übung mit Platz'),
+            (sperr(f"update schule.aufgabe set stufe = 1 where id = (select min(id) from schule.aufgabe where einheit_id = {n0['e']} and variante_gruppe = '{n0['lz']}' and stufe = 3 and reihenfolge > 0)", n0['e']), 'Übungen je Lernkarte'),
+            (sperr(f"update schule.aufgabe set tipp = tipp || '.' where einheit_id = {v1['e']} and reihenfolge = {v1['r']}", v1['e']), 'unverändert (Fassung 1 oder 2)'),
+            (sperr(f"update schule.aufgabe set reihenfolge = -40000 where einheit_id = {v1['e']} and reihenfolge = {v1['r']}", v1['e']), 'unverändert (Fassung 1 oder 2)'),
+            (f"update schule.einheit set status = 'entwurf' where id = {n0['e']};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'geprueft' where id = {n5['e']};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'ersetzt' where id = {v1['e']};", 'nicht freigegeben'),
+        )
+        for vor, meldung in faelle:
+            for paket in (en, pn):
+                o = pg.sql(vor + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'NACHTRAG ABBRUCH')
+                ok(meldung in o, (meldung, o[-400:]))
+        ok(stand(pg) == s0)
+        o = pg.paket(en)
+        ok('NACHTRAG eingespielt: 7 Aufgaben, 10 Fehlbilder, 7 Regeln' in o, o[-500:])
+        s1 = stand(pg)
+        n_auf = T1.zahl(pg, 'select count(*) from schule.aufgabe')
+        ok(T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0 and T1.zahl(pg, 'select count(*) from schule.aufgabe_regel') == 7)
+        o = pg.paket(en)
+        ok('NACHTRAG schon eingespielt, nichts geändert' in o and stand(pg) == s1, o[-400:])
+        o = pg.paket(pn, 'NACHTRAG PROBELAUF bestanden')
+        ok('Zustand da' in o and stand(pg) == s1)
+        for st in ('entwurf', 'geprueft', 'ersetzt'):
+            for paket in (en, pn, rn):
+                o = pg.sql(f"update schule.einheit set status = '{st}' where id = {n0['e']};\n" + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'NACHTRAG ')
+                ok('nicht freigegeben' in o, (st, o[-300:]))
+        # ein Zeichen anders an einer der 7 -> alle Pakete im Zustand „da“ brechen ab
+        for paket in (en, pn, rn):
+            o = pg.sql(sperr(f"update schule.aufgabe set loesungsweg = loesungsweg || '.' where einheit_id = {n0['e']} and reihenfolge = {n0['r']}", n0['e']) + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'NACHTRAG')
+            ok('Teilstand' in o, o[-300:])
+        ok(stand(pg) == s1)
+        # Rücknahme mit Versuch -> Abbruch, ohne -> Zustand vorher
+        pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, richtig) select 1, id, true from schule.aufgabe where einheit_id = {n0['e']} and reihenfolge = {n0['r']};")
+        o = pg.paket(rn, 'NACHTRAG RÜCKNAHME ABBRUCH')
+        ok('Verweise auf die 7 Aufgaben' in o)
+        pg.sql('delete from schule.versuch;')
+        o = pg.paket(rn)
+        ok('NACHTRAG zurückgenommen: 7 Aufgaben' in o and stand(pg) == s0 and T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0, o[-400:])
+        o = pg.paket(rn)
+        ok('NACHTRAG schon zurückgenommen, nichts geändert' in o and stand(pg) == s0)
+        pg.paket(en)   # neue Kennnummern der Aufgaben (Folge läuft weiter): Zahlen vergleichen
+        ok(T1.zahl(pg, 'select count(*) from schule.aufgabe') == n_auf and T1.zahl(pg, 'select count(*) from schule.aufgabe_regel') == 7)
+        print('NACHTRAG: Probe, 9 Abbruchfälle × Einspielen/Probe (Platz belegt ×2, Platz <= 0, Stufenzahl, Fassung der 35 abweichend/fehlt, Status ×3), Einspielen (7 Aufgaben, 10 Fehlbilder, 7 Regeln), Zweitlauf, Status ×3 Dateien, Teilstand, Rücknahme mit Versuch (Abbruch), Rücknahme = Zustand vorher, Zweitlauf, erneut: bestanden')
+    finally:
+        pg.ende()
+
+
+def reihenfolgen():
+    """Beide Pakete in beiden Reihenfolgen (und verschränkt): gleicher Endstand, jede Rücknahme führt zum Anfangsstand."""
+    ende = []
+    for ablauf in (('N+', 'K+', 'K-', 'N-'), ('K+', 'N+', 'N-', 'K-'), ('N+', 'K+', 'N-', 'K-'), ('K+', 'N+', 'K-', 'N-')):
+        pg = aufbauen()
+        try:
+            kv = karten_vor(pg)
+            pak = {'N+': N.paket('einspielen', kv), 'N-': N.paket('ruecknahme', kv), 'K+': K.paket('einspielen'), 'K-': K.paket('ruecknahme')}
+            meld = {'N+': 'NACHTRAG eingespielt', 'N-': 'NACHTRAG zurückgenommen', 'K+': 'KORREKTUR korrigiert', 'K-': 'KORREKTUR zurückgenommen'}
+            s0 = stand(pg)
+            zw = []
+            for schritt in ablauf:
+                o = pg.paket(pak[schritt])
+                ok(meld[schritt] in o, (ablauf, schritt, o[-400:]))
+                zw.append(stand(pg))
+            ok(zw[-1] == s0, ablauf)
+            ok(T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
+            if ablauf[0] in ('N+', 'K+') and ablauf[1] in ('K+', 'N+'):
+                ende.append((ablauf[:2], zw[1]))
+        finally:
+            pg.ende()
+    ok(ende[0][1] == ende[1][1] == ende[2][1] == ende[3][1] or len({e[1] for e in ende if e[0] == ('N+', 'K+')}) == 1, 'Endstand')
+    ok(ende[0][1] == ende[1][1], 'N+K+ und K+N+ führen zum selben Endstand')
+    print('Reihenfolgen: N->K und K->N (je mit Rücknahme in beiden Reihenfolgen) führen zum selben Endstand, jede Rücknahme zum Anfangsstand: bestanden')
+
+
 def main():
     teil1()
     if not T.pg_bin():
         print('Teil 2 übersprungen: kein lokales PostgreSQL'); print('OK'); return
     korrektur_teil2()
+    nachtrag_teil2()
+    reihenfolgen()
     print(f'{PRUEFUNGEN[0]} Prüfungen (ok()) bestanden')
     print('OK')
 

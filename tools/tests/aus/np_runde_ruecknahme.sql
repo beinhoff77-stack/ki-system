@@ -1,11 +1,13 @@
 -- NP-RUNDE Rücknahme: stellt die fünf ursprünglichen Funktionen wieder her, entfernt Trigger, neue Funktionen und Regeln. Offene (unbeantwortete) Nachprüf-Zeilen der Runden werden mit
 -- Korrektur von wdh_runde.ziel gelöscht. Die Spalte wdh_runde_etappe.np_aufgabe_id bleibt (harmlos, leer). Weiche: nur wenn alle fünf im NP-RUNDE-Stand sind, sonst Abbruch.
 do $nprr$
-declare r record; m text; z text[] := '{}';
+declare r record; m text; z text[] := '{}'; v_ee boolean;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  if to_regclass('schule.regel_katalog') is not null and exists (select 1 from schule.regel_katalog c where c.schluessel = 'cockpit_np_runde_max') then   -- EINST-NP (Katalogzeile der Regel) zuerst zurücknehmen
-    raise exception 'NP-RUNDE RÜCKNAHME ABBRUCH – nichts geändert: EINST-NP ist eingespielt (Katalogzeile cockpit_np_runde_max); zuerst EINST-NP zurücknehmen'; end if;
+  if to_regclass('schule.regel_katalog') is not null then   -- EINST-NP (Katalogzeile der Regel) zuerst zurücknehmen; dynamisch, damit es ohne EINST-S1 nicht schon beim Parsen scheitert
+    execute 'select exists (select 1 from schule.regel_katalog c where c.schluessel = ''cockpit_np_runde_max'')' into v_ee;
+    if v_ee then raise exception 'NP-RUNDE RÜCKNAHME ABBRUCH – nichts geändert: EINST-NP ist eingespielt (Katalogzeile cockpit_np_runde_max); zuerst EINST-NP zurücknehmen'; end if;
+  end if;
   for r in select * from (values ('schule.versuch_buchen(schule.versuch)', '2ca579689b6fb904b5c1c9df6e472bc6', 'schule.versuch_buchen_np0(schule.versuch)'), ('schule.wdh_runde_holen(bigint,date)', 'ecd5becda7eac6ab4293d06b4dfd10ca', 'schule.wdh_runde_holen_np0(bigint,date)'), ('schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)', 'ef5b98323d495c1da9e28b0b30d561a5', 'schule.wdh_aufgabe_waehlen_np0(bigint,bigint,text,boolean)'),
       ('schule.cockpit_np_karten(bigint,bigint)', '7f9446ee80a150c4d882f7a826dbf8cf', 'schule.cockpit_np_karten_np0(bigint,bigint)'), ('schule.cockpit_nachpruefung(bigint,bigint,text,timestamptz,smallint,bigint[])', 'd4d8d985103b850c9d64efe22a39db78', 'schule.cockpit_nachpruefung_np0(bigint,bigint,text,timestamptz,smallint,bigint[])')) v(s, neu, np0) loop
     select md5(p.prosrc) into m from pg_proc p where p.oid = to_regprocedure(r.s);

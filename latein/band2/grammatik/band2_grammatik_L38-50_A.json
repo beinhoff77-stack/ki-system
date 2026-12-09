@@ -1,0 +1,2667 @@
+{
+ "band": 2,
+ "eintraege": [
+  {
+   "lektion": 38,
+   "schritt": "G1 S",
+   "titel": "Konjunktiv im Nebensatz: Nebensätze mit ut/nē",
+   "seite": 217,
+   "regel": "1. Bekannt ist ut mit Indikativ in der Bedeutung „sobald“ (Verweis auf L37 G1 S). 2. Die Subjunktion ut kann auch mit Konjunktiv stehen und bedeutet dann „dass/damit“; nē bedeutet „dass nicht/damit nicht“ und steht ebenfalls mit Konjunktiv. 3. Diese Nebensätze haben drei Sinnrichtungen: (a) Wunsch/Aufforderung („dass“/„dass nicht“): Beispiel mit orāvērunt, ut ... servārentur und ... nē ... parceret. (b) Wunsch- und Aufforderungssätze werden im Deutschen oft mit „sollen“ oder einer Infinitivkonstruktion mit „zu“ wiedergegeben (Beispiel: Minos befahl, dass der Minotaurus eingeschlossen werden solle / den Minotaurus einzuschließen). (c) final (Absicht/Zweck): „damit, um ... zu“ / verneint „damit nicht, um nicht ... zu“; Übersetzung mit damit-Satz oder um-zu-Infinitiv. (d) konsekutiv (Folge): „(so)dass“ / „(so)dass nicht“; im übergeordneten Satz steht oft ein Hinweiswort wie adeō oder tantus („so sehr“, „so groß“). 5. Die Verneinung konsekutiver ut-Sätze lautet ut nōn („(so)dass nicht“), nicht nē.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Crētēnsēs rēgem ōrāvērunt, ut ā Mīnōtaurō servārentur.",
+     "de": "Die Kreter baten den König, dass sie vor dem Minotaurus beschützt würden."
+    },
+    {
+     "lat": "Mīnōs labyrinthum aedificāvit, ut Mīnōtaurum servāret.",
+     "de": "Minos baute ein Labyrinth, damit er den Minotaurus rette/um den Minotaurus zu retten."
+    },
+    {
+     "lat": "Amor Pāsiphaēs tantus erat, ut nōn cōgnōsceret Mīnōtaurum bestiam esse.",
+     "de": "Die Liebe Pasiphaes war so groß, dass sie nicht erkannte, dass der Minotaurus ein wildes Tier war."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "ut und nē mit Konjunktiv im Nebensatz erkennen und die Sinnrichtung (Wunsch/Aufforderung, final, konsekutiv) bestimmen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "ut-/nē-Sätze mit dass, damit, um ... zu, sollen bzw. (so)dass (nicht) übersetzen; konsekutives „nicht“ als ut nōn"
+    }
+   ],
+   "voraussetzungen": [
+    "L37 G1 S: ut mit Indikativ = „sobald“"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 38,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! Verwendungen von ut (gedruckt nach G1 S)",
+   "seite": 218,
+   "regel": "Übersicht der Funktionen von ut: als Adverb „wie“; als Subjunktion mit Indikativ ut (prīmum) = „sobald“ (temporal); als Subjunktion mit Konjunktiv = „dass“ (Wunsch/Aufforderung), „damit, um ... zu“ (final), „(so)dass“ (konsekutiv).",
+   "formen": [
+    {
+     "titel": "Verwendungen von ut",
+     "spalten": [
+      "Funktion",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Adverb",
+       "wie"
+      ],
+      [
+       "Subjunktion m. Ind.",
+       "ut (prīmum) – sobald (temporal)"
+      ],
+      [
+       "Subjunktion m. Konj.",
+       "dass (Wunsch/Aufforderung); damit, um ... zu (final); (so)dass (konsekutiv)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "die unterschiedlichen Verwendungen von ut unterscheiden"
+    }
+   ],
+   "voraussetzungen": [
+    "L37 G1 S",
+    "L38 G1 S"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 38,
+   "schritt": "G2 S",
+   "titel": "Konjunktiv im Nebensatz: Nebensätze mit nē nach Ausdrücken des Fürchtens und Hinderns",
+   "seite": 218,
+   "regel": "1. Bekannt: nē leitet einen Nebensatz im Konjunktiv ein und heißt dann „dass nicht; damit nicht, um nicht ... zu“ (Verweis L38 G1 S). 2. In einigen Fällen bedeutet nē aber „dass“, und zwar (a) nach Ausdrücken des Fürchtens und Achtgebens, z. B. timēre, perīculum est, cavēre; (b) nach Ausdrücken des Hinderns und Abhaltens, z. B. impedīre, prohibēre, resistere. Randhinweis (Kasten mit Ausrufezeichen): nē nach Verben des Fürchtens und Hinderns = „dass“ (also ohne Verneinung zu übersetzen).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Multī timuērunt, nē ā Mīnōtaurō necārentur.",
+     "de": "Viele fürchteten, dass sie vom Minotaurus getötet würden/vom Minotaurus getötet zu werden."
+    },
+    {
+     "lat": "Perīculum erat, nē Mīnōtaurus ē labyrinthō fugeret.",
+     "de": "Es bestand die Gefahr, dass der Minotaurus aus dem Labyrinth fliehe."
+    },
+    {
+     "lat": "Mīnōs impedīvit, nē Mīnōtaurus necārētur.",
+     "de": "Minos verhinderte, dass der Minotaurus getötet wurde."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "nē nach Verben des Fürchtens, Achtgebens, Hinderns und Abhaltens als „dass“ erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "solche nē-Sätze ohne Verneinung mit „dass“ übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L38 G1 S: nē mit Konjunktiv = „dass nicht/damit nicht“"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 38,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! Verwendungen von nē (gedruckt nach G2 S)",
+   "seite": 218,
+   "regel": "Übersicht der Funktionen von ne/nē: Fragepartikel -ne (ohne eigene deutsche Übersetzung); nē – quidem = „nicht – einmal“; Subjunktion mit Konjunktiv nē = „dass nicht“ (Wunsch/Aufforderung) bzw. „damit nicht, um nicht ... zu“ (final); Subjunktion mit Konjunktiv nach Ausdrücken des Fürchtens, Achtgebens, Hinderns, Abhaltens = „dass“.",
+   "formen": [
+    {
+     "titel": "Verwendungen von ne",
+     "spalten": [
+      "Funktion",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Fragepartikel: -ne",
+       "–"
+      ],
+      [
+       "nē – quidem",
+       "nicht – einmal"
+      ],
+      [
+       "Subjunktion m. Konj.: nē",
+       "dass nicht (Wunsch/Aufforderung); damit nicht, um nicht ... zu (final)"
+      ],
+      [
+       "Subjunktion m. Konj. nach Ausdrücken des Fürchtens, Achtgebens, Hinderns, Abhaltens: nē",
+       "dass"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "die Verwendungen von ne/nē unterscheiden"
+    }
+   ],
+   "voraussetzungen": [
+    "L38 G1 S",
+    "L38 G2 S"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 39,
+   "schritt": "G1 S",
+   "titel": "Konjunktiv im Nebensatz: Adverbialsätze mit cum",
+   "seite": 219,
+   "regel": "1. Bekannt ist cum mit Indikativ in der Bedeutung „(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); sobald“ (Verweis L37 G1 S). 2. Steht cum mit dem Konjunktiv, kann es weitere Sinnrichtungen haben. Im Deutschen wird der lateinische Konjunktiv mit dem Indikativ übersetzt (Randhinweis „Ü“: Übersetzung von cum-Adverbialsätzen im Konjunktiv: lat. Konj. -> dt. Ind.). Sinnrichtungen: temporal „als, nachdem“; kausal „da, weil“; konzessiv „obwohl“; adversativ „während (dagegen)“. Lerntipp am Rand: tamen im übergeordneten Satz ist oft ein Signal für die konzessive Sinnrichtung. Randhinweis (Ausrufezeichen): Achte auf den Modus!",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Orpheus, cum Eurydicēn cōnspēxisset, amōre incēnsus est.",
+     "de": "Nachdem Orpheus Eurydike erblickt hatte, entbrannte er in Liebe."
+    },
+    {
+     "lat": "Orpheus, cum Eurydicēn amāret, sine eā vīvere nōlēbat.",
+     "de": "Da Orpheus Eurydike liebte, wollte er nicht ohne sie leben."
+    },
+    {
+     "lat": "Cum Herculēs bestiās saevās vī superāret, Orpheus eās superāvit vōce.",
+     "de": "Während Herkules wilde Tiere mit Kraft überwältigte, überwältigte Orpheus sie (dagegen) mit seiner Stimme."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "cum mit Konjunktiv vom cum mit Indikativ unterscheiden (Modus beachten)"
+    },
+    {
+     "art": "erkennen",
+     "text": "die Sinnrichtung (temporal, kausal, konzessiv, adversativ) bestimmen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "cum-Sätze mit Konjunktiv passend mit Indikativ im Deutschen übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L37 G1 S: cum mit Indikativ"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 39,
+   "schritt": "G2 S",
+   "titel": "cum als Präposition und Subjunktion",
+   "seite": 219,
+   "regel": "cum kann als Präposition und als Subjunktion verwendet werden und hat dann verschiedene Bedeutungen. Das gedruckte Kästchen „Geschafft!“ fasst zusammen: als Präposition mit Ablativ „(zusammen) mit“; als Subjunktion mit Indikativ (temporal) „(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich)“, cum (prīmum) „sobald“; als Subjunktion mit Konjunktiv „als, nachdem“ (temporal), „da, weil“ (kausal), „obwohl“ (konzessiv), „während (dagegen)“ (adversativ).",
+   "formen": [
+    {
+     "titel": "Geschafft! cum – Funktion und Übersetzung",
+     "spalten": [
+      "Funktion",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Präposition m. Abl.",
+       "(zusammen) mit"
+      ],
+      [
+       "Subjunktion m. Ind. (temporal)",
+       "(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); cum (prīmum) – sobald"
+      ],
+      [
+       "Subjunktion m. Konj.",
+       "als, nachdem (temporal); da, weil (kausal); obwohl (konzessiv); während (dagegen) (adversativ)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "cum als Präposition (mit Ablativ) oder Subjunktion (mit Indikativ/Konjunktiv) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "cum je nach Funktion und Modus richtig übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L39 G1 S",
+    "L37 G1 S"
+   ],
+   "unsicher": "Das Geschafft!-Kästchen steht in G2 S und wurde diesem Schritt zugeordnet."
+  },
+  {
+   "lektion": 40,
+   "schritt": "G1 S",
+   "titel": "Pronomen: Demonstrativpronomen ipse, ipsa, ipsum",
+   "seite": 220,
+   "regel": "1. ipse – „selbst“ ist ein Demonstrativpronomen und dient der besonderen Hervorhebung. 2. Je nach Textzusammenhang kann ipse weitere Bedeutungen haben (Verweis auf L40 Ü3a): z. B. hīs ipsīs verbīs = „mit genau diesen Worten“; eō ipsō annō = „in gerade diesem Jahr“; post ipsam pūgnam = „unmittelbar nach der Schlacht“; rēx ipse = „der König persönlich“.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Minerva dea ipsa Iāsonī nāvem prōmīsit.",
+     "de": "Die Göttin Minerva selbst versprach Jason ein Schiff."
+    },
+    {
+     "lat": "rēx ipse",
+     "de": "der König persönlich"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "ipse, ipsa, ipsum als hervorhebendes Demonstrativpronomen erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "ipse je nach Zusammenhang mit selbst, genau/gerade dieser, unmittelbar, persönlich wiedergeben"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 40,
+   "schritt": "G1 F",
+   "titel": "Formen (ipse, ipsa, ipsum)",
+   "seite": 220,
+   "regel": "ipse, ipsa, ipsum wird genauso dekliniert wie ille, illa, illud. Nur Nom. und Akk. Sg. n lauten ipsum (im Druck fett hervorgehoben). Hinweis: Im Nom. Sg. m steht ipse (nicht ipsus).",
+   "formen": [
+    {
+     "titel": "ipse – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ipse",
+       "ipsa",
+       "ipsum"
+      ],
+      [
+       "Gen.",
+       "ipsīus",
+       "ipsīus",
+       "ipsīus"
+      ],
+      [
+       "Dat.",
+       "ipsī",
+       "ipsī",
+       "ipsī"
+      ],
+      [
+       "Akk.",
+       "ipsum",
+       "ipsam",
+       "ipsum"
+      ],
+      [
+       "Abl.",
+       "ipsō",
+       "ipsā",
+       "ipsō"
+      ]
+     ]
+    },
+    {
+     "titel": "ipse – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ipsī",
+       "ipsae",
+       "ipsa"
+      ],
+      [
+       "Gen.",
+       "ipsōrum",
+       "ipsārum",
+       "ipsōrum"
+      ],
+      [
+       "Dat.",
+       "ipsīs",
+       "ipsīs",
+       "ipsīs"
+      ],
+      [
+       "Akk.",
+       "ipsōs",
+       "ipsās",
+       "ipsa"
+      ],
+      [
+       "Abl.",
+       "ipsīs",
+       "ipsīs",
+       "ipsīs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formen von ipse bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "ipse, ipsa, ipsum in allen Kasus und Genera deklinieren (wie ille, illa, illud; Nom./Akk. Sg. n auf -um)"
+    }
+   ],
+   "voraussetzungen": [
+    "Deklination von ille, illa, illud (L28 G2)"
+   ],
+   "unsicher": "Der Satz „Im Nom. Sg. m steht ipse“ stammt nicht aus dem Buchtext, sondern aus der Tabelle; im Lerntipp steht nur der Hinweis zu Nom./Akk. Sg. n."
+  },
+  {
+   "lektion": 40,
+   "schritt": "G2 S",
+   "titel": "Doppelter Akkusativ und doppelter Nominativ",
+   "seite": 221,
+   "regel": "1. Wie im Deutschen haben im Lateinischen einige Verben zwei Akkusative bei sich: ein Akkusativ-Objekt und ein Prädikatsnomen im Akkusativ; die Konstruktion heißt doppelter Akkusativ. 2. Einige bereits bekannte Verben werden mit doppeltem Akkusativ anders übersetzt; häufige Wendungen: facere/reddere = „machen ... zu“; vocāre/dīcere = „nennen/bezeichnen ... als“; putāre/dūcere/habēre = „halten ... für“; sē (pārem) praestāre = „sich (als ebenbürtig) erweisen, zeigen“. 3. Im Passiv wird der doppelte Akkusativ zum doppelten Nominativ: das Akkusativ-Objekt wird Subjekt (Nom.), das Prädikatsnomen steht dann ebenfalls im Nominativ (Beispiel: „Jason wird von den Gefährten für einen tapferen Anführer gehalten“).",
+   "formen": [
+    {
+     "titel": "Häufige Wendungen mit doppeltem Akkusativ",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "facere/reddere",
+       "machen ... zu"
+      ],
+      [
+       "vocāre/dīcere",
+       "nennen/bezeichnen ... als"
+      ],
+      [
+       "putāre/dūcere/habēre",
+       "halten ... für"
+      ],
+      [
+       "sē (pārem) praestāre",
+       "sich (als ebenbürtig) erweisen, zeigen"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Comitēs Iāsonis labōrēs māgnōs putant.",
+     "de": "Jasons Gefährten halten die Mühen für groß."
+    },
+    {
+     "lat": "Comitēs Iāsonem ducem fortem dīcunt.",
+     "de": "Die Gefährten nennen Jason einen tapferen Anführer/bezeichnen Jason als einen tapferen Anführer."
+    },
+    {
+     "lat": "Iāsōn ā comitibus dux fortis putātur.",
+     "de": "Jason wird von den Gefährten für einen tapferen Anführer gehalten."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "doppelten Akkusativ (Objekt + Prädikatsnomen) und doppelten Nominativ im Passiv erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Verben mit doppeltem Akkusativ passend (machen zu, nennen als, halten für, sich erweisen) übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Prädikatsnomen/Prädikativum (L29 G1 S)"
+   ],
+   "unsicher": "Voraussetzung L29 G1 S ist nicht im Buchtext genannt, nur sachlich nahe (Prädikativum); ggf. streichen."
+  },
+  {
+   "lektion": 41,
+   "schritt": "G1 F",
+   "titel": "Pronomen: Demonstrativpronomen īdem, eadem, idem",
+   "seite": 222,
+   "regel": "1. īdem – „derselbe“ ist ein Demonstrativpronomen; es bezeichnet etwas Identisches: vir īdem = „derselbe Mann“ (und kein anderer). 2. Die Formen von īdem werden gebildet, indem -dem an die Formen von is, ea, id angefügt wird; in einigen Formen gibt es Ausnahmen. Lerntipp: īdem = is, ea, id + -dem. Randhinweis (Ausrufezeichen): eundem, eandem, eōrundem, eārundem – aus -m + -dem wird -ndem (m vor -dem wird zu n). 3. īdem ac heißt „derselbe wie“. 4. Bei einem ausgedrückten Gegensatz kann īdem, eadem, idem mit „aber auch, trotzdem“ übersetzt werden (Verweis L41 Ü4b); im Beispiel: Eadem = „Sie ... aber auch“.",
+   "formen": [
+    {
+     "titel": "īdem – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ī-dem",
+       "ea-dem",
+       "i-dem"
+      ],
+      [
+       "Gen.",
+       "eius-dem",
+       "eius-dem",
+       "eius-dem"
+      ],
+      [
+       "Dat.",
+       "eī-dem",
+       "eī-dem",
+       "eī-dem"
+      ],
+      [
+       "Akk.",
+       "eun-dem",
+       "ean-dem",
+       "i-dem"
+      ],
+      [
+       "Abl.",
+       "eō-dem",
+       "eā-dem",
+       "eō-dem"
+      ]
+     ]
+    },
+    {
+     "titel": "īdem – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "eī-dem (iī-dem)",
+       "eae-dem",
+       "ea-dem"
+      ],
+      [
+       "Gen.",
+       "eōrun-dem",
+       "eārun-dem",
+       "eōrun-dem"
+      ],
+      [
+       "Dat.",
+       "eīs-dem (iīs-dem)",
+       "eīs-dem (iīs-dem)",
+       "eīs-dem (iīs-dem)"
+      ],
+      [
+       "Akk.",
+       "eōs-dem",
+       "eās-dem",
+       "ea-dem"
+      ],
+      [
+       "Abl.",
+       "eīs-dem (iīs-dem)",
+       "eīs-dem (iīs-dem)",
+       "eīs-dem (iīs-dem)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "vir īdem",
+     "de": "derselbe Mann"
+    },
+    {
+     "lat": "Mēdēa Iāsonem māgnō cum amōre adiūvit. Eadem frātrī īnsidiās crūdēlēs parāvit.",
+     "de": "Medea half Jason mit großer Liebe. Sie bereitete aber auch ihrem Bruder einen grausamen Hinterhalt."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formen von īdem, eadem, idem erkennen; īdem ac = derselbe wie"
+    },
+    {
+     "art": "bilden",
+     "text": "īdem aus is, ea, id + -dem bilden (m vor -dem zu n)"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "īdem als „derselbe“ bzw. bei Gegensatz als „aber auch, trotzdem“ übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "is, ea, id (Demonstrativpronomen, Formen)"
+   ],
+   "unsicher": "Nom. Sg. m „ī-dem“ mit Längenzeichen, Nom. Sg. n und Akk. Sg. n „i-dem“ kurz, wie gedruckt."
+  },
+  {
+   "lektion": 41,
+   "schritt": "G2 S",
+   "titel": "Ortsangaben: Ablativ und Akkusativ",
+   "seite": 222,
+   "regel": "1. Ort, Ausgangspunkt und Richtung werden üblicherweise mit Präpositionen ausgedrückt. Im Lateinischen stehen bei Städtenamen ohne Attribut keine Präpositionen. 2. Ortsangaben werden mit drei Kasus ausgedrückt. 3. Richtung („Wohin?“): Akkusativ der Richtung – gibt eine Richtung an; kann als bloßer Akkusativ oder mit der Präposition in stehen (in Graeciam venīre, Carthāginem venīre, Athēnās venīre). 4. Aufenthaltsort („Wo?“): Ablativ des Ortes (Ablativus loci) – kann als bloßer Ablativ oder mit der Präposition in stehen (in Graeciā esse, Carthāgine esse, Athēnīs esse). Lokativ: Städtenamen der a- und o-Deklination im Singular haben für die Antwort auf „Wo?“ eine eigene Form, den Lokativ (Endung a-Deklination -ae, o-Deklination -ī): Spartae, Corinthī, Tarentī esse. Lerntipp: Lokativ (nur a-/o-Dekl.) entspricht dem Gen. Sg., z. B. Corinthī – „in Korinth“. 6. Ausgangspunkt („Woher?“): Ablativ des Ausgangspunktes – kann als bloßer Ablativ oder mit den Präpositionen ā/ab oder ē/ex stehen (ex Graeciā venīre, Carthāgine venīre, Athēnīs venīre). 7. Sonderformen von domus, -ūs (f): domum (Akk. der Richtung) = nach Hause; domī (Lokativ) = zu Hause; domō (Abl. des Ausgangspunktes) = von zu Hause weg. Das Kästchen „Geschafft!“ (S. 224) fasst die Ortsangaben in einer Tabelle zusammen.",
+   "formen": [
+    {
+     "titel": "Sonderformen von domus",
+     "spalten": [
+      "Form",
+      "Kasus",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "domum",
+       "Akk. der Richtung",
+       "nach Hause"
+      ],
+      [
+       "domī",
+       "Lokativ",
+       "zu Hause"
+      ],
+      [
+       "domō",
+       "Abl. des Ausgangspunktes",
+       "von zu Hause weg"
+      ]
+     ]
+    },
+    {
+     "titel": "Geschafft! Ortsangaben",
+     "spalten": [
+      "Ortsangabe",
+      "Kasus",
+      "Verwendung",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Richtung: Wohin?",
+       "Akkusativ der Richtung",
+       "ohne Präp./in",
+       "Rōmam/in Italiam venīre – „nach Rom/Italien kommen“"
+      ],
+      [
+       "Aufenthaltsort: Wo?",
+       "Ablativ des Ortes / Lokativ",
+       "ohne Präp./in / Gen. Sg.",
+       "Carthāgine/in Italiā esse – „in Karthago/Italien sein“; Rōmae esse – „in Rom sein“"
+      ],
+      [
+       "Ausgangspunkt: Woher?",
+       "Ablativ des Ausgangspunktes",
+       "ohne Präp./ā/ab/ē/ex",
+       "Rōmā/ex Italiā venīre – „aus Rom/Italien kommen“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "in Graeciam venīre",
+     "de": "nach Griechenland kommen"
+    },
+    {
+     "lat": "Corinthī esse",
+     "de": "in Korinth sein"
+    },
+    {
+     "lat": "ex Graeciā venīre",
+     "de": "aus Griechenland kommen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Akkusativ der Richtung, Ablativ des Ortes, Lokativ und Ablativ des Ausgangspunktes erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Ortsangaben bei Städtenamen und Ländernamen mit/ohne Präposition bilden; Lokativ der a-/o-Deklination (-ae/-ī)"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Ortsangaben mit Wohin/Wo/Woher übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Städtenamen ohne Präposition",
+    "a- und o-Deklination, Genitiv Singular"
+   ],
+   "unsicher": "Die Nummerierung im Druck springt von 6 zu 7 (domus: „7. domus, -ūs (f)“ auf S. 224); Nummer 3–4 sind zusätzlich unter Unterüberschriften gedruckt (Richtung/Aufenthaltsort/Ausgangspunkt) und Lokativ-Unterüberschrift ohne Nummer. G2 S ist auf S. 222 begonnen; Fortsetzung S. 223–224."
+  },
+  {
+   "lektion": 42,
+   "schritt": "G1 S",
+   "titel": "Dativ des Vorteils (Dativus commodi)",
+   "seite": 225,
+   "regel": "Der Dativ kann im Lateinischen die Person oder Sache bezeichnen, zu deren Vorteil (oder auch Nachteil) etwas geschieht; er antwortet auf die Frage „Wofür?“ und wird in der Regel mit der Präposition „für“ übersetzt.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Thēseus nōn sōlum sibi, sed etiam aliīs pūgnāvit.",
+     "de": "Theseus kämpfte nicht nur für sich, sondern auch für andere."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Dativ des Vorteils/Nachteils erkennen (Frage „Wofür?“)"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Dativ des Vorteils in der Regel mit „für“ übersetzen"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 42,
+   "schritt": "G2 S",
+   "titel": "Dativ des Zwecks (Dativus finalis)",
+   "seite": 225,
+   "regel": "1. In bestimmten Wendungen kann der Dativ im Lateinischen einen Zweck, eine Wirkung oder eine Folge ausdrücken und antwortet auf die Frage „Wozu?“. 2. Häufig ist die Verbindung eines Substantivs im Dativ mit esse; sie wird meist freier übersetzt (Liste in der Tabelle). 3. Der Dativ des Zwecks tritt auch in weiteren Verbindungen auf (Verweis L42 Ü6): crīminī dare, vitiō dare, auxiliō venīre/arcessere/mittere. 4. Der Dativ des Zwecks kommt häufig zusammen mit einem Dativ des Vorteils vor (Beispiel: Ariadne kommt Theseus zu Hilfe; Thēseō = Dat. des Vorteils, auxiliō = Dat. des Zwecks).",
+   "formen": [
+    {
+     "titel": "Substantiv im Dativ mit esse",
+     "spalten": [
+      "Lateinisch",
+      "wörtlich",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "gaudiō esse",
+       "(zur Freude sein)",
+       "Freude bereiten/erfreulich sein"
+      ],
+      [
+       "honōrī esse",
+       "(zur Ehre sein)",
+       "Ehre bereiten/ehrenvoll sein/ehren"
+      ],
+      [
+       "auxiliō esse",
+       "(zur Hilfe sein)",
+       "hilfreich sein"
+      ],
+      [
+       "odiō esse",
+       "(zum Hass sein)",
+       "gehasst werden"
+      ],
+      [
+       "cūrae esse",
+       "",
+       "sich kümmern um"
+      ],
+      [
+       "cordī esse",
+       "",
+       "am Herzen liegen"
+      ]
+     ]
+    },
+    {
+     "titel": "Weitere Verbindungen mit Dativ des Zwecks",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "crīminī dare",
+       "zum Vorwurf machen"
+      ],
+      [
+       "vitiō dare",
+       "als Fehler anrechnen"
+      ],
+      [
+       "auxiliō venīre/arcessere/mittere",
+       "zu Hilfe kommen/rufen/schicken"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "gaudiō esse",
+     "de": "Freude bereiten/erfreulich sein"
+    },
+    {
+     "lat": "Ariadna Thēseō auxiliō venit.",
+     "de": "Ariadne kommt Theseus zu Hilfe."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Dativ des Zwecks (Frage „Wozu?“) erkennen, auch zusammen mit Dativ des Vorteils"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Wendungen wie gaudiō/honōrī/auxiliō/odiō/cūrae/cordī esse, crīminī/vitiō dare, auxiliō venīre usw. frei übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L42 G1 S: Dativ des Vorteils"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 42,
+   "schritt": "G3 S",
+   "titel": "Verben mit Dativ und Akkusativ",
+   "seite": 226,
+   "regel": "1. Einige Verben haben unterschiedliche Bedeutungen, je nachdem, ob sie mit Dativ oder Akkusativ stehen (Verweis L42 Ü7a). 2. Wichtige Verben: siehe Tabelle. Lerntipp: Man lernt die unterschiedlichen Bedeutungen mit ihrem jeweiligen Kasus, z. B. prōvidēre m. Dat. – „sorgen für“, prōvidēre m. Akk. – „vorhersehen“. 3. Beim Dativ dieser Verben handelt es sich um einen Dativ des Vorteils (Verweis L42 G1 S). 4. Verben, die mit einem Akkusativ-Objekt stehen, heißen transitive Verben; Verben, die kein Akkusativ-Objekt bei sich haben können, heißen intransitive Verben (Beispiele: Thēseus hominēs scelerātōs vīcit – Objekt im Akk.; Thēseus numquam dēspērābat – intransitiv; Ariadna Thēseō adest – Objekt im Dat.).",
+   "formen": [
+    {
+     "titel": "Verben mit Dativ oder Akkusativ",
+     "spalten": [
+      "",
+      "mit Dativ",
+      "mit Akkusativ",
+      "(mit Präposition)"
+     ],
+     "zeilen": [
+      [
+       "prōspicere",
+       "sorgen für",
+       "vor sich erblicken; vorhersehen",
+       ""
+      ],
+      [
+       "prōvidēre",
+       "sorgen für",
+       "vorhersehen",
+       ""
+      ],
+      [
+       "cōnsulere",
+       "sorgen für",
+       "um Rat fragen",
+       "(dē) beraten (über)"
+      ],
+      [
+       "temperāre",
+       "mäßigen; schonen",
+       "mischen; ordnen",
+       "(ā/ab) sich fernhalten (von)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Thēseus hominēs scelerātōs vīcit.",
+     "de": "Theseus hat verbrecherische Menschen besiegt."
+    },
+    {
+     "lat": "Thēseus numquam dēspērābat.",
+     "de": "Theseus verzweifelte niemals."
+    },
+    {
+     "lat": "Ariadna Thēseō adest.",
+     "de": "Ariadne hilft Theseus."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "transitive und intransitive Verben unterscheiden; Verben mit Dativ erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "prōspicere, prōvidēre, cōnsulere, temperāre je nach Kasus richtig übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L42 G1 S: Dativ des Vorteils",
+    "Akkusativ-Objekt"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 43,
+   "schritt": "WH F",
+   "titel": "Partizipien",
+   "seite": 227,
+   "regel": "Wiederholung der beiden lateinischen Partizipien. Partizip Präsens Aktiv (PPA), z. B. vocāns, vocantis: Signal -ns/-nt-; konsonantische Deklination; drückt Gleichzeitigkeit aus. Partizip Perfekt Passiv (PPP), z. B. vocātus, -a, -um; monitus, -a, -um; missus, -a, -um: bei der a-/e-/i-Konjugation Präsensstamm + -tus, -ta, -tum, wobei bei der e-Konjugation das ē des Stammes zu i wird; bei der konsonantischen Konjugation und unregelmäßigen Verben ist es die letzte Form der Stammformen; a-/o-Deklination; drückt Vorzeitigkeit aus.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "vocāns, vocantis",
+     "de": "(PPA, Beispiel)"
+    },
+    {
+     "lat": "vocātus, -a, -um; monitus, -a, -um; missus, -a, -um",
+     "de": "(PPP, Beispiele)"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPA (Signal -ns/-nt-, Gleichzeitigkeit) und PPP (Endung -tus/-ta/-tum bzw. -sus, Vorzeitigkeit) erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "PPP aus Präsensstamm + -tus (e-Konj.: ē -> i) bzw. aus den Stammformen bilden"
+    }
+   ],
+   "voraussetzungen": [
+    "PPA (L33 G1 F)",
+    "PPP (L30 G1 F)"
+   ],
+   "unsicher": "Die Formenbeispiele im Druck haben keine deutsche Wiedergabe; „de“ in buchbeispiele_kurz ist ein Hinweis, keine Übersetzung."
+  },
+  {
+   "lektion": 43,
+   "schritt": "WH S",
+   "titel": "Partizip als PC",
+   "seite": 227,
+   "regel": "2. PPA und PPP können als Participium coniunctum (PC) die Funktion eines Adverbiales übernehmen und mit drei Übersetzungsmöglichkeiten wiedergegeben werden: als Adverbialsatz (Nebensatz mit Subjunktion), als Beiordnung (Hauptsatz, Anschluss mit „und“ + Adverb) oder als Präpositionalausdruck (Substantivierung mit Präposition). 3. Vorgehen beim Übersetzen eines PC (Verweis L43 Ü2a): (a) Partizip sowie Bezugswort bestimmen (KNG); (b) den Partizipialausdruck samt zugehörigen Wörtern (geschlossene Wortstellung) zunächst als Aussagesatz übersetzen; (c) den übrigen Satz übersetzen; (d) eine passende Übersetzungsmöglichkeit und eine geeignete Sinnrichtung wählen und das PC in den übrigen Satz einfügen. Die Tabelle ordnet jeder Sinnrichtung (temporal, kausal, konzessiv, modal) passende Subjunktionen, Adverbien und Präpositionen zu; beim temporalen PC wird zwischen PPA (Gleichzeitigkeit) und PPP (Vorzeitigkeit) unterschieden.",
+   "formen": [
+    {
+     "titel": "Übersetzungsmöglichkeiten des PC nach Sinnrichtung",
+     "spalten": [
+      "Sinnrichtung",
+      "Adverbialsatz (Subjunktionen)",
+      "Beiordnung (Adverbien)",
+      "Präpositionalausdruck (Präpositionen)"
+     ],
+     "zeilen": [
+      [
+       "temporal (Zeit)",
+       "PPA: während, als; PPP: nachdem, als",
+       "PPA: und dabei/und währenddessen; PPP: und dann/und danach",
+       "PPA: bei(m); PPP: nach"
+      ],
+      [
+       "kausal (Grund)",
+       "weil, da",
+       "und daher/und deshalb",
+       "wegen"
+      ],
+      [
+       "konzessiv (Einschränkung)",
+       "obwohl, obgleich",
+       "und dennoch/und trotzdem",
+       "trotz"
+      ],
+      [
+       "modal (Art und Weise)",
+       "indem; dadurch, dass",
+       "und dadurch/und so",
+       "durch, mit"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Lāius verba ōrāculī timēns fīlium abdūcere iūssit.",
+     "de": "Weil Laius die Worte des Orakels fürchtete, ließ er seinen Sohn wegbringen. / Laius fürchtete die Worte des Orakels und deshalb ... / Aus Furcht vor den Worten des Orakels ..."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Partizip und Bezugswort eines PC (KNG) bestimmen; Sinnrichtung temporal/kausal/konzessiv/modal erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PC als Adverbialsatz, Beiordnung oder Präpositionalausdruck übersetzen und dabei Zeitverhältnis (PPA gleichzeitig, PPP vorzeitig) beachten"
+    }
+   ],
+   "voraussetzungen": [
+    "PC als Adverbiale (L32 G2 S, L33 G2 S, L34 G2 S)",
+    "Partizipien (L43 WH F)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 43,
+   "schritt": "G S",
+   "titel": "Ablativus absolutus (Abl. abs.)",
+   "seite": 228,
+   "regel": "1. Der Ablativus absolutus („losgelöster“ Ablativ) ist eine häufige Konstruktion; er besteht aus einem Substantiv oder Pronomen im Ablativ und einem Partizip (PPP oder PPA) im Ablativ: Iocastā amante = „Obwohl Iokaste liebt“. Lerntipp: Meist gilt: Partizip + Nomen im Ablativ = Abl. abs. 2. Wie das adverbiale PC beschreibt der Abl. abs. die Umstände der übergeordneten Handlung näher und übernimmt die Funktion eines Adverbiales. 3. Beim PC ist das Bezugswort des Partizips Teil des Satzes (meist Subjekt oder Objekt), beim Abl. abs. ist das Bezugswort nicht Teil des Satzes (also losgelöst) (Verweis L43 Ü7). 4. Der Abl. abs. kann wie das adverbiale PC mit einem Adverbialsatz wiedergegeben werden (Verweise L32 G2 S, L33 G2 S, L43 WH F/S). Randhinweis (Ausrufezeichen): Abl. abs. = Adverbiale; daher kann ein Abl. abs. niemals wörtlich oder als Relativsatz übersetzt werden. 5. Der Abl. abs. kann wie das PC verschiedene Sinnrichtungen haben: temporal, kausal, konzessiv, modal (Verweise L34 G2 S Geschafft!, L43 WH F/S, L43 Ü5). Auch hier muss das Zeitverhältnis beachtet werden: PPP -> Vorzeitigkeit, PPA -> Gleichzeitigkeit. Randhinweis: vocante (PPA: aktiv, Gleichzeitigkeit) <-> vocātō, -ā, -ō (PPP: passiv, Vorzeitigkeit). 6. Wie das PC kann auch der Abl. abs. erweitert sein. Randhinweis „Ü“: cōnsiliō ā rēge captō – „nachdem der König den Plan gefasst hatte“; oft kann ein Abl. abs. mit PPP im Deutschen auch aktiv übersetzt werden.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Iocastā amante Oedipūs abdūcitur.",
+     "de": "Obwohl Iokaste liebt, wird Ödipus weggebracht."
+    },
+    {
+     "lat": "Cōnsiliō ā rēge captō Oedipūs abductus est.",
+     "de": "Nachdem vom König der Plan gefasst worden war, ist Ödipus weggebracht worden."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Abl. abs. (Substantiv/Pronomen + Partizip im Ablativ, nicht Satzteil) erkennen und vom PC abgrenzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Abl. abs. als Adverbialsatz mit passender Sinnrichtung und richtigem Zeitverhältnis übersetzen (nie wörtlich oder als Relativsatz)"
+    }
+   ],
+   "voraussetzungen": [
+    "PC als Adverbiale (L32 G2 S, L33 G2 S, L34 G2 S)",
+    "L43 WH F/S"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 44,
+   "schritt": "G1 S",
+   "titel": "Ablativus absolutus (Abl. abs.): Übersetzung mit Präpositionalausdruck",
+   "seite": 229,
+   "regel": "Der Abl. abs. kann – wie das adverbiale PC (Verweis L34 G2 S, L43 WH S) – auch mit einem Präpositionalausdruck übersetzt werden (Beispiel: Patre necātō = „Nach der Ermordung des Vaters“). Randhinweis: Eine passende Sinnrichtung wählen (Verweis L44 Ü3b, 4c).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Patre necātō Oedipūs Thēbās relīquit.",
+     "de": "Nach der Ermordung des Vaters verließ Ödipus Theben."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Abl. abs. als Präpositionalausdruck wiedergebbar erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Abl. abs. mit passender Präposition und Sinnrichtung als Präpositionalausdruck übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L43 G S: Abl. abs.",
+    "L34 G2 S, L43 WH S: PC als Präpositionalausdruck"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 44,
+   "schritt": "G2 S",
+   "titel": "Nominaler Ablativus absolutus (Abl. abs.)",
+   "seite": 229,
+   "regel": "1. Bekannt ist der Abl. abs. aus Substantiv oder Pronomen und Partizip im Ablativ: Oedipō/eō expulsō = „nachdem Ödipus/er vertrieben worden ist/war“ (Verweis L43 G S). 2. Statt eines Partizips kann zum Substantiv oder Pronomen auch nur ein weiteres Substantiv oder ein Adjektiv im Ablativ hinzutreten. Als Partizip wird dabei eine Form von esse gedacht, die es im Lateinischen nicht gibt. Weil der zweite Bestandteil dann ein Nomen ist, spricht man von einem nominalen Abl. abs. 3. Meist wird der nominale Abl. abs. mit einem Präpositionalausdruck übersetzt. 4. Wichtige Wendungen: siehe Tabelle.",
+   "formen": [
+    {
+     "titel": "Wichtige Wendungen des nominalen Abl. abs.",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "Polynīce duce",
+       "unter der Führung des Polyneikes"
+      ],
+      [
+       "Oedipō rēge",
+       "unter der Königsherrschaft von Ödipus"
+      ],
+      [
+       "Polynīce auctōre",
+       "auf Veranlassung von Polyneikes"
+      ],
+      [
+       "Antigonā vīvā",
+       "zu Lebzeiten Antigones"
+      ],
+      [
+       "Creonte invītō",
+       "gegen den Willen Kreons"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Creonte invītō Antigona frātrem sepelīre cupīvit.",
+     "de": "Obwohl Kreon dagegen war, wollte Antigone ihren Bruder bestatten."
+    },
+    {
+     "lat": "Polynīce auctōre mīlitēs Thēbās oppūgnāvērunt.",
+     "de": "Auf Veranlassung von Polyneikes griffen die Soldaten Theben an."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "nominalen Abl. abs. (Substantiv + Substantiv/Adjektiv im Ablativ, esse-Partizip gedacht) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "nominalen Abl. abs. meist als Präpositionalausdruck übersetzen; Wendungen wie duce, rēge, auctōre, vīvā, invītō kennen"
+    }
+   ],
+   "voraussetzungen": [
+    "L43 G S: Abl. abs."
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 44,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! Die beiden Partizipialkonstruktionen (PC und Abl. abs.)",
+   "seite": 230,
+   "regel": "Zusammenfassung der beiden Partizipialkonstruktionen: Participium coniunctum (PC) als Attribut (Lāius verba ab ōrāculō ēdita timuit) und als Adverbiale (Lāius verba ōrāculī timēns fīlium ā servīs abdūcere iūssit); Ablativus absolutus (Lāiō iubente servī fīlium abdūxērunt). Die Tabelle nennt Kasus und Übersetzungsmöglichkeiten: PC als Attribut in allen Kasus, wörtlich oder als Relativsatz; PC als Adverbiale in allen Kasus, als Adverbialsatz, Beiordnung oder Präpositionalausdruck; Abl. abs. nur im Ablativ, als Adverbialsatz, Beiordnung oder Präpositionalausdruck.",
+   "formen": [
+    {
+     "titel": "PC und Abl. abs. – Kasus und Übersetzungsmöglichkeiten",
+     "spalten": [
+      "Konstruktion",
+      "Verwendung",
+      "Kasus",
+      "Übersetzungsmöglichkeiten"
+     ],
+     "zeilen": [
+      [
+       "PC",
+       "Attribut",
+       "alle Kasus",
+       "wörtlich: „Laios fürchtete die vom Orakel geäußerten Worte.“ Relativsatz: „Laios fürchtete die Worte, die vom Orakel geäußert worden waren.“"
+      ],
+      [
+       "PC",
+       "Adverbiale",
+       "alle Kasus",
+       "Adverbialsatz: „Weil Laios die Worte des Orakels fürchtete, ließ er seinen Sohn von Sklaven wegbringen.“ Beiordnung: „Laios fürchtete die Worte des Orakels und ließ deshalb seinen Sohn von Sklaven wegbringen.“ Präpositionalausdruck: „Aus Furcht vor den Worten des Orakels ließ Laios seinen Sohn von Sklaven wegbringen.“"
+      ],
+      [
+       "Abl. abs.",
+       "",
+       "NUR Abl.",
+       "Adverbialsatz: „Da Laios es befahl, brachten die Sklaven seinen Sohn weg.“ Beiordnung: „Laios befahl es und deshalb brachten die Sklaven seinen Sohn weg.“ Präpositionalausdruck: „Auf Befehl des Laios brachten die Sklaven seinen Sohn weg.“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Lāius verba ab ōrāculō ēdita timuit.",
+     "de": "Laios fürchtete die vom Orakel geäußerten Worte."
+    },
+    {
+     "lat": "Lāiō iubente servī fīlium abdūxērunt.",
+     "de": "Da Laios es befahl, brachten die Sklaven seinen Sohn weg."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PC (Attribut/Adverbiale) und Abl. abs. unterscheiden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PC und Abl. abs. mit den passenden Übersetzungsmöglichkeiten wiedergeben"
+    }
+   ],
+   "voraussetzungen": [
+    "L43 WH S, L43 G S, L44 G1 S, L44 G2 S"
+   ],
+   "unsicher": "Die Beiordnungs-Übersetzung des Abl. abs. im Druck: „Laios befahl es und deshalb brachten die Sklaven seinen Sohn weg.“ (wie gedruckt, Kommasetzung fehlt)."
+  },
+  {
+   "lektion": 45,
+   "schritt": "G1 S",
+   "titel": "Verb: Konjunktiv Präsens",
+   "seite": 231,
+   "regel": "1. Der lateinische Konjunktiv Präsens tritt in der Regel in Nebensätzen auf und wird meist mit Indikativ übersetzt. 2. Im Nebensatz drückt er eine Gleichzeitigkeit zum Geschehen im übergeordneten Satz aus.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Präsens im Nebensatz erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Konjunktiv Präsens im Nebensatz meist mit Indikativ übersetzen; Gleichzeitigkeit beachten"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv im Nebensatz (L38, L39)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G1 F",
+   "titel": "Verb: Bildung des Konjunktiv Präsens",
+   "seite": 231,
+   "regel": "Aufbau: Präsensstamm + Moduszeichen + Personalendung (z. B. mone- -a- -t). 3. Der Konjunktiv Präsens wird in der e-, i- und kons. Konjugation gebildet, indem an den Präsensstamm das Moduszeichen -ā- und die Personalendungen -m, -s, -t, -mus, -tis, -nt im Aktiv bzw. -r, -ris, -tur, -mur, -minī, -ntur im Passiv angefügt werden. Randhinweis: audiam / audiās <-> audiēs: Die 1. P. Sg. ist in der i-/kons. Konj. im Konj. Präs. und Fut. I gleich; die übrigen Formen unterscheiden sich durch ihr Moduszeichen: Moduszeichen -ā- -> Konj. Präs., Moduszeichen -ē- -> Fut. I. 4. In der a-Konjugation erscheint anstelle des -ā- im Präsensstamm das Moduszeichen -ē-. Lerntipp: Das Moduszeichen -ā- (ē in der a-Konj.) ist das Signal für den Konjunktiv Präsens. 5. Sonderkonjugationen: esse und posse; velle, nōlle, mālle, īre mit den unten gedruckten Formen. Lerntipp: pos-sim = Konj. Präs. von posse = pos- + Konj. Präs. von esse.",
+   "formen": [
+    {
+     "titel": "e-Konj. Aktiv (Konjunktiv Präsens)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "mone-a-m",
+       "mone-ā-mus"
+      ],
+      [
+       "2. P.",
+       "mone-ā-s",
+       "mone-ā-tis"
+      ],
+      [
+       "3. P.",
+       "mone-a-t",
+       "mone-a-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "e-Konj. Passiv (Konjunktiv Präsens)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "mone-a-r",
+       "mone-ā-mur"
+      ],
+      [
+       "2. P.",
+       "mone-ā-ris",
+       "mone-ā-minī"
+      ],
+      [
+       "3. P.",
+       "mone-ā-tur",
+       "mone-a-ntur"
+      ]
+     ]
+    },
+    {
+     "titel": "i-Konj. / kons. Konj. / kons. Konj. (ī), Beispiel 1. P. Sg.",
+     "spalten": [
+      "i-Konj.",
+      "kons. Konj.",
+      "kons. Konj. (ī)"
+     ],
+     "zeilen": [
+      [
+       "audi-a-m",
+       "ag-a-m",
+       "capi-a-m"
+      ],
+      [
+       "...",
+       "...",
+       "..."
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konjugation Aktiv (Konjunktiv Präsens)",
+     "spalten": [
+      "1. Sg.",
+      "2. Sg.",
+      "3. Sg.",
+      "1. Pl.",
+      "2. Pl.",
+      "3. Pl."
+     ],
+     "zeilen": [
+      [
+       "vocem",
+       "vocēs",
+       "vocet",
+       "vocēmus",
+       "vocētis",
+       "vocent"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konjugation Passiv (Konjunktiv Präsens)",
+     "spalten": [
+      "1. Sg.",
+      "2. Sg.",
+      "3. Sg.",
+      "1. Pl.",
+      "2. Pl.",
+      "3. Pl."
+     ],
+     "zeilen": [
+      [
+       "vocer",
+       "vocēris",
+       "vocētur",
+       "vocēmur",
+       "vocēminī",
+       "vocentur"
+      ]
+     ]
+    },
+    {
+     "titel": "esse – Konjunktiv Präsens",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "sim",
+       "sīmus"
+      ],
+      [
+       "2. P.",
+       "sīs",
+       "sītis"
+      ],
+      [
+       "3. P.",
+       "sit",
+       "sint"
+      ]
+     ]
+    },
+    {
+     "titel": "posse – Konjunktiv Präsens",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "pos-sim",
+       "pos-sīmus"
+      ],
+      [
+       "2. P.",
+       "pos-sīs",
+       "pos-sītis"
+      ],
+      [
+       "3. P.",
+       "pos-sit",
+       "pos-sint"
+      ]
+     ]
+    },
+    {
+     "titel": "velle, nōlle, mālle, īre – Konjunktiv Präsens",
+     "spalten": [
+      "Verb",
+      "1. Sg.",
+      "2. Sg.",
+      "3. Sg.",
+      "1. Pl.",
+      "2. Pl.",
+      "3. Pl."
+     ],
+     "zeilen": [
+      [
+       "velle",
+       "velim",
+       "velīs",
+       "velit",
+       "velīmus",
+       "velītis",
+       "velint"
+      ],
+      [
+       "nōlle",
+       "nōlim",
+       "nōlīs",
+       "nōlit",
+       "nōlīmus",
+       "nōlītis",
+       "nōlint"
+      ],
+      [
+       "mālle",
+       "mālim",
+       "mālīs",
+       "mālit",
+       "mālīmus",
+       "mālītis",
+       "mālint"
+      ],
+      [
+       "īre",
+       "eam",
+       "eās",
+       "eat",
+       "eāmus",
+       "eātis",
+       "eant"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Präsens am Moduszeichen -ā- (a-Konj.: -ē-) erkennen und vom Futur I abgrenzen"
+    },
+    {
+     "art": "bilden",
+     "text": "Konjunktiv Präsens Aktiv und Passiv aller Konjugationen sowie von esse, posse, velle, nōlle, mālle, īre bilden"
+    }
+   ],
+   "voraussetzungen": [
+    "Futur I (Moduszeichen -ē-/-ē-)",
+    "Personalendungen Aktiv und Passiv"
+   ],
+   "unsicher": "Beim Stammformen-Schema ist in der e-Konj. 3. P. Sg. „mone-a-t“ und 3. P. Pl. „mone-a-nt“ kurz gedruckt (wie gedruckt)."
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 S",
+   "titel": "Verb: Konjunktiv Perfekt",
+   "seite": 232,
+   "regel": "1. Der lateinische Konjunktiv Perfekt tritt in der Regel in Nebensätzen auf und wird meist mit Indikativ übersetzt. 2. Im Nebensatz drückt er eine Vorzeitigkeit zum Geschehen im übergeordneten Satz aus.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Perfekt im Nebensatz erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Konjunktiv Perfekt im Nebensatz meist mit Indikativ übersetzen; Vorzeitigkeit beachten"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens (L45 G1 S)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 F",
+   "titel": "Verb: Bildung des Konjunktiv Perfekt",
+   "seite": 232,
+   "regel": "Konjunktiv Perfekt Aktiv: Aufbau Perfektstamm + Moduszeichen -eri- + Personalendung (z. B. vocāv- -eri- -t). Lerntipp: Das Moduszeichen -eri- ist das Signal für den Konjunktiv Perfekt Aktiv. 3. Gebildet wird er, indem an den Perfektstamm das Moduszeichen -eri- und die Personalendungen -m, -s, -t, -mus, -tis, -nt angefügt werden (v-Perfekt; ebenso u-Perfekt, s-Perfekt, Reduplikationsperfekt, Dehnungsperfekt, Perfekt ohne Veränderung). Randhinweis: vocāv-erim (Konj. Perf.) <-> vocāv-erō (Fut. II): Die Formen des Konj. Perf. Akt. und des Fut. II Akt. sind gleich; nur in der 1. P. Sg. unterscheiden sie sich. 4. Auch die Sonderkonjugationen bilden den Konjunktiv Perfekt so (esse, posse, velle, nōlle, mālle, īre). Konjunktiv Perfekt Passiv: 5. Er wird mit dem PPP und einer Form von esse im Konjunktiv Präsens gebildet. Lerntipp: vocātus sit – Konjunktiv Perfekt Passiv = PPP + Konj. Präs. von esse.",
+   "formen": [
+    {
+     "titel": "v-Perfekt – Konjunktiv Perfekt Aktiv",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "vocāv-eri-m",
+       "vocāv-eri-mus"
+      ],
+      [
+       "2. P.",
+       "vocāv-eri-s",
+       "vocāv-eri-tis"
+      ],
+      [
+       "3. P.",
+       "vocāv-eri-t",
+       "vocāv-eri-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Konjunktiv Perfekt Aktiv – weitere Perfektbildungen (Beispiel 1. P. Sg.)",
+     "spalten": [
+      "u-Perfekt",
+      "s-Perfekt",
+      "Reduplikationsperfekt",
+      "Dehnungsperfekt",
+      "Perfekt ohne Veränderung"
+     ],
+     "zeilen": [
+      [
+       "monu-eri-m",
+       "mīs-eri-m",
+       "cucurr-eri-m",
+       "ēg-eri-m",
+       "dēfend-eri-m"
+      ],
+      [
+       "...",
+       "...",
+       "...",
+       "...",
+       "..."
+      ]
+     ]
+    },
+    {
+     "titel": "esse – Konjunktiv Perfekt",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "fu-eri-m",
+       "fu-eri-mus"
+      ],
+      [
+       "2. P.",
+       "fu-eri-s",
+       "fu-eri-tis"
+      ],
+      [
+       "3. P.",
+       "fu-eri-t",
+       "fu-eri-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "posse – Konjunktiv Perfekt",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "potu-eri-m",
+       "potu-eri-mus"
+      ],
+      [
+       "2. P.",
+       "potu-eri-s",
+       "potu-eri-tis"
+      ],
+      [
+       "3. P.",
+       "potu-eri-t",
+       "potu-eri-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "velle, nōlle, mālle, īre – Konjunktiv Perfekt",
+     "spalten": [
+      "Verb",
+      "1. Sg.",
+      "2. Sg.",
+      "3. Sg.",
+      "1. Pl.",
+      "2. Pl.",
+      "3. Pl."
+     ],
+     "zeilen": [
+      [
+       "velle",
+       "voluerim",
+       "volueris",
+       "voluerit",
+       "voluerimus",
+       "volueritis",
+       "voluerint"
+      ],
+      [
+       "nōlle",
+       "nōluerim",
+       "nōlueris",
+       "nōluerit",
+       "nōluerimus",
+       "nōlueritis",
+       "nōluerint"
+      ],
+      [
+       "mālle",
+       "māluerim",
+       "mālueris",
+       "māluerit",
+       "māluerimus",
+       "mālueritis",
+       "māluerint"
+      ],
+      [
+       "īre",
+       "ierim",
+       "ieris",
+       "ierit",
+       "ierimus",
+       "ieritis",
+       "ierint"
+      ]
+     ]
+    },
+    {
+     "titel": "Konjunktiv Perfekt Passiv",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "vocātus, -a, -um sim",
+       "vocātī, -ae, -a sīmus"
+      ],
+      [
+       "2. P.",
+       "vocātus, -a, -um sīs",
+       "vocātī, -ae, -a sītis"
+      ],
+      [
+       "3. P.",
+       "vocātus, -a, -um sit",
+       "vocātī, -ae, -a sint"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Perfekt Aktiv am Moduszeichen -eri- erkennen; Abgrenzung zum Futur II (nur 1. P. Sg. verschieden)"
+    },
+    {
+     "art": "bilden",
+     "text": "Konjunktiv Perfekt Aktiv (Perfektstamm + -eri- + Endung) und Passiv (PPP + Konj. Präs. von esse) bilden, auch von Sonderkonjugationen"
+    }
+   ],
+   "voraussetzungen": [
+    "Perfektstammbildungen (v-, u-, s-Perfekt, Reduplikations-, Dehnungsperfekt, Perfekt ohne Veränderung)",
+    "Futur II",
+    "PPP"
+   ],
+   "unsicher": "Die Sonderkonjugationen esse/posse/velle/nōlle/mālle/īre stehen im Druck auf S. 233 (Punkt 4)."
+  },
+  {
+   "lektion": 45,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! Alle Tempora im Konjunktiv Aktiv und Passiv (gedruckt nach G2 F)",
+   "seite": 233,
+   "regel": "Übersicht aller Tempora im Konjunktiv: Tempora mit dem Präsensstamm (Präsens, Imperfekt, Aktiv/Passiv) und Tempora mit dem Perfektstamm (Aktiv) bzw. dem PPP (Passiv) (Perfekt, Plusquamperfekt). Zusatz: Eine flektierte Verbform wird vollständig bestimmt nach Person (1., 2., 3.), Numerus (Sg., Pl.), Modus (Indikativ, Konjunktiv, Imperativ), Tempus (Präs., Imperf., Fut. I, Perf., Plqupf., Fut. II) und Genus Verbi (Aktiv, Passiv). Beispiel: vocātus esset: 3. P. Sg. Konj. Plqupf. Pass.",
+   "formen": [
+    {
+     "titel": "Tempora mit dem Präsensstamm",
+     "spalten": [
+      "",
+      "Akt.",
+      "Pass."
+     ],
+     "zeilen": [
+      [
+       "Präs.",
+       "mone-a-m",
+       "mone-a-r"
+      ],
+      [
+       "Imperf.",
+       "monē-re-m",
+       "monē-re-r"
+      ]
+     ]
+    },
+    {
+     "titel": "Tempora mit dem Perfektstamm (Akt.) bzw. dem PPP (Pass.)",
+     "spalten": [
+      "",
+      "Akt.",
+      "Pass."
+     ],
+     "zeilen": [
+      [
+       "Perf.",
+       "monu-eri-m",
+       "monitus sim"
+      ],
+      [
+       "Plqupf.",
+       "monu-isse-m",
+       "monitus essem"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "vocātus esset",
+     "de": "3. P. Sg. Konj. Plqupf. Pass."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "alle Konjunktiv-Tempora Aktiv und Passiv erkennen und eine Verbform nach Person, Numerus, Modus, Tempus, Genus Verbi vollständig bestimmen"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Imperfekt/Plusquamperfekt (L36)",
+    "Konjunktiv Präsens/Perfekt (L45 G1/G2)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 S (Zeitenfolge)",
+   "titel": "Zeitenfolge (Consecutio temporum)",
+   "seite": 233,
+   "regel": "Der Konjunktiv im Nebensatz drückt folgendes Zeitverhältnis zum übergeordneten Satz aus: Gleichzeitigkeit – bei Präsens/Futur I im übergeordneten Satz steht im Nebensatz Konjunktiv Präsens, bei einem Vergangenheitstempus Konjunktiv Imperfekt. Vorzeitigkeit – bei Präsens/Futur I steht Konjunktiv Perfekt, bei einem Vergangenheitstempus Konjunktiv Plusquamperfekt.",
+   "formen": [
+    {
+     "titel": "Zeitenfolge (Consecutio temporum)",
+     "spalten": [
+      "Zeitverhältnis",
+      "Übergeordneter Satz",
+      "Nebensatz im Konjunktiv"
+     ],
+     "zeilen": [
+      [
+       "Gleichzeitigkeit",
+       "Präsens/Futur I",
+       "Konjunktiv Präsens"
+      ],
+      [
+       "Gleichzeitigkeit",
+       "Vergangenheitstempus",
+       "Konjunktiv Imperfekt"
+      ],
+      [
+       "Vorzeitigkeit",
+       "Präsens/Futur I",
+       "Konjunktiv Perfekt"
+      ],
+      [
+       "Vorzeitigkeit",
+       "Vergangenheitstempus",
+       "Konjunktiv Plusquamperfekt"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zeitverhältnis (gleichzeitig/vorzeitig) des Konjunktivs im Nebensatz aus der Zeitenfolge bestimmen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Konjunktiv im Nebensatz mit richtigem Zeitverhältnis wiedergeben"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens, Imperfekt, Perfekt, Plusquamperfekt"
+   ],
+   "unsicher": "Im Inhaltsverzeichnis nur als Kennung „S“ geführt; im Druck steht neben der Überschrift eine Kennzeichnung G2 S (Lektion hat G2 S auch für Konjunktiv Perfekt) – Kennung ggf. am Buch gegenprüfen."
+  },
+  {
+   "lektion": 46,
+   "schritt": "G1 F",
+   "titel": "Pronomen: Demonstrativpronomen iste, ista, istud",
+   "seite": 234,
+   "regel": "iste – „dieser“ ist ein Demonstrativpronomen und wird auf zwei Arten verwendet. Es verweist (a) auf eine Person oder Sache in unmittelbarer Nähe des Sprechers: iste – „dieser (hier)“; (b) auf eine Person oder Sache, die der Sprecher verachtet: iste – „dieser (Kerl) da!“. Lerntipp: iste, ista, istud wird genauso dekliniert wie ille, illa, illud.",
+   "formen": [
+    {
+     "titel": "iste – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "iste",
+       "ista",
+       "istud"
+      ],
+      [
+       "Gen.",
+       "istīus",
+       "istīus",
+       "istīus"
+      ],
+      [
+       "Dat.",
+       "istī",
+       "istī",
+       "istī"
+      ],
+      [
+       "Akk.",
+       "istum",
+       "istam",
+       "istud"
+      ],
+      [
+       "Abl.",
+       "istō",
+       "istā",
+       "istō"
+      ]
+     ]
+    },
+    {
+     "titel": "iste – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "istī",
+       "istae",
+       "ista"
+      ],
+      [
+       "Gen.",
+       "istōrum",
+       "istārum",
+       "istōrum"
+      ],
+      [
+       "Dat.",
+       "istīs",
+       "istīs",
+       "istīs"
+      ],
+      [
+       "Akk.",
+       "istōs",
+       "istās",
+       "ista"
+      ],
+      [
+       "Abl.",
+       "istīs",
+       "istīs",
+       "istīs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formen von iste, ista, istud erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "iste wie ille, illa, illud deklinieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "iste als „dieser (hier)“ oder abwertend als „dieser (Kerl) da“ übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Deklination von ille, illa, illud (L28 G2)"
+   ],
+   "unsicher": "Beim ersten Laden war die Tabelle teilweise unscharf; Gen. Sg. als „istīus“ gelesen (analog ipsīus, illīus) – Längenzeichen nicht eindeutig; bitte am Buch prüfen."
+  },
+  {
+   "lektion": 46,
+   "schritt": "G2 S",
+   "titel": "Adjektive mit Genitiv",
+   "seite": 234,
+   "regel": "Einige Adjektive stehen im Lateinischen mit Genitiv (Liste in der Tabelle). Lerntipp: Auch im Deutschen stehen einige Adjektive mit Genitiv: „früherer Taten eingedenk“, „sich des Verbrechens bewusst“.",
+   "formen": [
+    {
+     "titel": "Adjektive mit Genitiv",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "cōnscius, -a, -um",
+       "mitwissend, eingeweiht; sich bewusst"
+      ],
+      [
+       "cupidus, -a, -um",
+       "gierig, begierig (nach)"
+      ],
+      [
+       "īgnārus, -a, -um",
+       "unwissend, ohne Wissen"
+      ],
+      [
+       "memor; Gen. memoris",
+       "eingedenk, in Erinnerung (an), (sich einer Sache) bewusst"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Adjektive mit Genitiv (cōnscius, cupidus, īgnārus, memor) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "diese Adjektive samt Genitiv richtig übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Genitiv"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 47,
+   "schritt": "G1 S",
+   "titel": "Pronomen: Interrogativpronomina",
+   "seite": 235,
+   "regel": "1. „Wer? Welcher?“ sind Interrogativpronomina (Fragepronomina; interrogāre – „fragen“). Sie leiten Fragesätze ein und können wie ein Substantiv oder wie ein Adjektiv verwendet werden. 2. Beim substantivischen Gebrauch steht das Pronomen anstelle eines Substantivs. 3. Beim adjektivischen Gebrauch ist das Pronomen Attribut.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Quis in forō est?",
+     "de": "Wer ist auf dem Forum?"
+    },
+    {
+     "lat": "Quī vir in forō est?",
+     "de": "Welcher Mann ist auf dem Forum?"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "substantivischen und adjektivischen Gebrauch der Interrogativpronomina unterscheiden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Interrogativpronomina mit wer/was bzw. welcher übersetzen"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 47,
+   "schritt": "G1 F",
+   "titel": "Formen (Interrogativpronomina)",
+   "seite": 235,
+   "regel": "4. Die Interrogativpronomina haben jeweils eigene Formen für den substantivischen und den adjektivischen Gebrauch. Substantivisches Interrogativpronomen: 5. Die Formen kommen nur im Singular vor. Randhinweis (Ausrufezeichen): quōcum? – „mit wem?“; die Präposition cum wird angehängt. Adjektivisches Interrogativpronomen: 6. Die Formen entsprechen denen des Relativpronomens (Verweis T3.4). Lerntipp: quī – „der/welcher ...“; Adj. Interrogativpronomen = Relativpronomen. Randhinweis: quod – als Subjunktion „weil/dass“; als Relativpronomen Nom./Akk. Sg. n „das“; als adjektivisches Interrogativpronomen Nom./Akk. Sg. n „welches?“.",
+   "formen": [
+    {
+     "titel": "Substantivisches Interrogativpronomen (nur Singular)",
+     "spalten": [
+      "",
+      "m/f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "quis? wer?",
+       "quid? was?"
+      ],
+      [
+       "Gen.",
+       "cuius? wessen?",
+       "cuius? wessen?"
+      ],
+      [
+       "Dat.",
+       "cui? wem?",
+       "cui? wem?"
+      ],
+      [
+       "Akk.",
+       "quem? wen?",
+       "quid? was?"
+      ],
+      [
+       "Abl.",
+       "ā quō? von wem/was?",
+       "ā quō? durch wen/was?"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "quī dominus?",
+     "de": "welcher Herr?"
+    },
+    {
+     "lat": "quae domina?",
+     "de": "welche Herrin?"
+    },
+    {
+     "lat": "quod verbum?",
+     "de": "welches Wort?"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "substantivisches (quis, quid) und adjektivisches (quī, quae, quod) Interrogativpronomen erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "die Formen des substantivischen Interrogativpronomens (nur Sg.) kennen; adjektivisch wie das Relativpronomen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "quis/quid mit wer/was, quī/quae/quod mit welcher/welche/welches übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Relativpronomen (T3.4)"
+   ],
+   "unsicher": "Beim substantivischen Pronomen ist im Abl. Sg. n im Druck „durch wen/was?“ (m/f: „von wem/was?“) – wie gedruckt übernommen."
+  },
+  {
+   "lektion": 47,
+   "schritt": "G2 S",
+   "titel": "Konjunktiv im Nebensatz: Indirekte Fragesätze",
+   "seite": 236,
+   "regel": "1. Im Gegensatz zu direkten Fragen hängen indirekte Fragen von einem übergeordneten Satz ab. 2. Im Lateinischen stehen indirekte Fragesätze immer im Konjunktiv. 3. Es gibt drei Arten von indirekten Fragesätzen: (a) Wortfrage, eingeleitet mit einem Interrogativadverb (ubī, cūr, ...) oder einem Interrogativpronomen (quis, quid, ...); (b) Satzfrage, eingeleitet mit der Fragepartikel num, -ne; im Deutschen mit „ob“; (c) Wahlfrage, eingeleitet mit ... an (utrum ... an, -ne ... an, ... an), im Deutschen „ob ... oder“.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Caesar rogat, ubī Cleopatra sit.",
+     "de": "Caesar fragt, wo Cleopatra ist/sei."
+    },
+    {
+     "lat": "Mīles rogat, num Cleopatra Caesarem amet.",
+     "de": "Der Soldat fragt, ob Cleopatra Caesar liebt/liebe."
+    },
+    {
+     "lat": "Mīles rogat, utrum Caesar in Aegyptō maneat an nōn.",
+     "de": "Der Soldat fragt, ob Caesar in Ägypten bleibt/bleibe oder nicht."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "indirekte Fragesätze (Wortfrage, Satzfrage, Wahlfrage) und ihre Einleitungswörter erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "indirekte Fragesätze mit Konjunktiv im Lateinischen, mit Indikativ/Konjunktiv im Deutschen übersetzen (wo, ob, ob ... oder)"
+    }
+   ],
+   "voraussetzungen": [
+    "Interrogativpronomina (L47 G1)",
+    "Konjunktiv Präsens, Zeitenfolge (L45)"
+   ],
+   "unsicher": "Im Druck stehen die Beispiele als gemeinsamer Kasten mit dem Einleitungssatz „Mīles rogat,“ / „Der Soldat fragt,“ und mehreren Nebensätzen; hier zu vollständigen Sätzen zusammengesetzt (ubī-Beispiel: „Caesar rogat, ubī Cleopatra sit“ steht im Kopfkasten)."
+  },
+  {
+   "lektion": 48,
+   "schritt": "WH1 S",
+   "titel": "Konjunktiv im Nebensatz",
+   "seite": 237,
+   "regel": "Wiederholung: Ein Nebensatz im Lateinischen steht im Konjunktiv in zwei Fällen – in indirekten Fragesätzen und in Nebensätzen, bei denen die Subjunktion den Konjunktiv fordert. Die Übersicht ordnet zu: cum-Satz: temporal „als, nachdem“; kausal „da, weil“; konzessiv „obwohl“; adversativ „während (dagegen)“. ut-Satz: Wunsch/Aufforderung „dass“; final „damit, um ... zu“; konsekutiv „(so)dass/(so)dass nicht“ (Verneinung: ut nōn). nē-Satz: Wunsch/Aufforderung „dass nicht“; final „damit nicht, um nicht ... zu“; nach Ausdrücken des Fürchtens und Hinderns „dass“. Indirekter Fragesatz, eingeleitet mit einem Interrogativpronomen (quis, quid, ... – „wer, was, ...“), einer Fragepartikel (num, -ne – „ob“; (utrum) ... an – „ob ... oder“) oder einem Interrogativadverb (ubī, cūr, ... – „wo, warum, ...“).",
+   "formen": [
+    {
+     "titel": "Konjunktiv im Nebensatz – Übersicht",
+     "spalten": [
+      "Nebensatztyp",
+      "Sinnrichtung/Einleitung",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "cum-Satz",
+       "temporal",
+       "als, nachdem"
+      ],
+      [
+       "cum-Satz",
+       "kausal",
+       "da, weil"
+      ],
+      [
+       "cum-Satz",
+       "konzessiv",
+       "obwohl"
+      ],
+      [
+       "cum-Satz",
+       "adversativ",
+       "während (dagegen)"
+      ],
+      [
+       "ut-Satz",
+       "Wunsch/Aufforderung",
+       "dass"
+      ],
+      [
+       "ut-Satz",
+       "final",
+       "damit, um ... zu"
+      ],
+      [
+       "ut-Satz",
+       "konsekutiv (Verneinung: ut nōn)",
+       "(so)dass / (so)dass nicht"
+      ],
+      [
+       "nē-Satz",
+       "Wunsch/Aufforderung",
+       "dass nicht"
+      ],
+      [
+       "nē-Satz",
+       "final",
+       "damit nicht, um nicht ... zu"
+      ],
+      [
+       "nē-Satz",
+       "nach Ausdrücken des Fürchtens und Hinderns",
+       "dass"
+      ],
+      [
+       "indirekter Fragesatz",
+       "eingeleitet mit Interrogativpronomen: quis, quid, ...",
+       "wer, was, ..."
+      ],
+      [
+       "indirekter Fragesatz",
+       "eingeleitet mit Fragepartikel: num, -ne; (utrum) ... an",
+       "ob; ob ... oder"
+      ],
+      [
+       "indirekter Fragesatz",
+       "eingeleitet mit Interrogativadverb: ubī, cūr, ...",
+       "wo, warum, ..."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Nebensätze mit Konjunktiv (cum-, ut-, nē-Sätze, indirekte Fragesätze) erkennen und ihre Sinnrichtung bestimmen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "diese Nebensätze passend übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L38 G1/G2 S",
+    "L39 G1 S",
+    "L47 G2 S"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 48,
+   "schritt": "WH2 F",
+   "titel": "Konsonantische Konjugation",
+   "seite": 237,
+   "regel": "1. Die Verben der kons. und der kons. (ī) Konjugation bilden die Formen mit dem Präsensstamm mit folgenden Signalen (Verweis T10.1.1, T10.1.2): Präsens Indikativ – kein Signal; Präsens Konjunktiv – Moduszeichen -ā-; Imperfekt Indikativ – Tempuszeichen -ēbā-; Imperfekt Konjunktiv – Moduszeichen -rē; Futur I – Tempuszeichen -a- (1. P. Sg.)/-ē-. Randhinweis: agam / agās <-> agēs: Die 1. P. Sg. ist in der kons. Konj. und in der kons. (ī) Konj. im Konj. Präs. und Fut. I gleich; die übrigen Formen unterscheiden sich durch das Signal -ā- -> Konj. Präs., -ē- -> Fut. I. Zweiter Randhinweis: agěris <-> agēris: kurzes ĕ -> Präs.; langes ē -> Fut. I. 2. Die Verben der kons. Konjugation bilden das Perfekt und das PPP nicht einheitlich; deshalb lernt man die Stammformen dieser Verben immer mit. Daran erkennt man Konjugation, Präsensstamm, Perfektstamm und PPP: capere (Inf.), capiō (1. P. Sg. Präs.), cēpī (1. P. Sg. Perf.), captum (PPP).",
+   "formen": [
+    {
+     "titel": "kons. und kons. (ī) Konjugation – Signale der Formen mit dem Präsensstamm",
+     "spalten": [
+      "Tempus",
+      "Modus",
+      "Signal",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Präsens",
+       "Ind.",
+       "–",
+       "ag-i-t, ag-i-tur; capi-t, capi-tur"
+      ],
+      [
+       "Präsens",
+       "Konj.",
+       "Moduszeichen -ā-",
+       "ag-a-t, ag-ā-tur; capi-a-t, capi-ā-tur"
+      ],
+      [
+       "Imperfekt",
+       "Ind.",
+       "Tempuszeichen -ēbā-",
+       "ag-ēba-t, ag-ēbā-tur; capi-ēba-t, capi-ēbā-tur"
+      ],
+      [
+       "Imperfekt",
+       "Konj.",
+       "Moduszeichen -rē",
+       "ag-e-re-t, ag-e-rē-tur; cape-re-t, cape-rē-tur"
+      ],
+      [
+       "Futur I",
+       "Ind.",
+       "Tempuszeichen -a- (1. P. Sg.)/-ē-",
+       "ag-a-m, ag-e-t, ag-ē-tur; capi-a-m, capi-e-t, capi-ē-tur"
+      ]
+     ]
+    },
+    {
+     "titel": "Stammformen (Beispiel capere)",
+     "spalten": [
+      "capere",
+      "capiō",
+      "cēpī",
+      "captum"
+     ],
+     "zeilen": [
+      [
+       "Inf.",
+       "1. P. Sg. Präs.",
+       "1. P. Sg. Perf.",
+       "PPP"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zeit und Modus der Formen der kons. und kons. (ī) Konjugation am Signal erkennen; kurzes ĕ (Präs.) von langem ē (Fut. I) unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Formen des Präsensstamms (Präs., Imperf., Fut. I, Konj.) bilden; Stammformen als Grundlage für Perfektstamm und PPP verwenden"
+    }
+   ],
+   "voraussetzungen": [
+    "T10.1.1, T10.1.2 (Tempus-/Modussignale)",
+    "Stammformen"
+   ],
+   "unsicher": "Im Druck steht bei ag-i-t ein markiertes i; Randhinweis „agěris“ mit Kürzenzeichen auf dem ĕ (dort ĕ, nicht ē)."
+  },
+  {
+   "lektion": 49,
+   "schritt": "G1 F",
+   "titel": "Verb: Sonderkonjugation des Verbs ferre",
+   "seite": 238,
+   "regel": "1. ferre heißt „tragen, bringen; ertragen“. Tempora mit dem Präsensstamm: 2. Der Präsensstamm ist fer-. Die Tempora des Präsensstammes bildet ferre mit wenigen Ausnahmen wie die Verben der kons. Konjugation (Verweis T10.2.4). Lerntipp: Mit einigen Ausnahmen wird ferre wie die Verben der kons. Konj. konjugiert. 3. Nur die Formen, bei denen auf den Stamm ein r, s oder t folgt, werden ohne Bindevokal gebildet (im Druck fett: fer-s, fer-t, fer-tis, fer-ris, fer-tur; ebenso Imperfekt Konjunktiv fer-re-). Infinitiv Präsens Aktiv/Passiv: ferre, ferrī. Imperativ Sg./Pl.: fer!, ferte!. PPA: ferēns, ferentis. Tempora mit dem Perfektstamm und dem PPP: 4. Der Perfektstamm ist tul-, das PPP lautet lātus, -a, -um (Verweis T10.2.4). Inf. Perf. Akt.: tulisse; Inf. Perf. Pass.: lātum esse. Komposita (Fortsetzung S. 239): 5. Bei den meisten Komposita von ferre verändert sich das Präfix (Verweis L49 Ü2): afferre, auferre, cōnferre, īnferre, referre mit Stammformen und Bedeutungen in der Tabelle.",
+   "formen": [
+    {
+     "titel": "Indikativ Präsens Aktiv (ferre)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "fer-ō",
+       "fer-i-mus"
+      ],
+      [
+       "2. P.",
+       "fer-s",
+       "fer-tis"
+      ],
+      [
+       "3. P.",
+       "fer-t",
+       "fer-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Indikativ Präsens Passiv (ferre)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "fer-or",
+       "fer-i-mur"
+      ],
+      [
+       "2. P.",
+       "fer-ris",
+       "fer-i-minī"
+      ],
+      [
+       "3. P.",
+       "fer-tur",
+       "fer-u-ntur"
+      ]
+     ]
+    },
+    {
+     "titel": "Weitere Tempora/Modi mit dem Präsensstamm (jeweils 1. P. Sg.)",
+     "spalten": [
+      "",
+      "Ind. Imperf.",
+      "Fut. I",
+      "Konj. Präs.",
+      "Konj. Imperf."
+     ],
+     "zeilen": [
+      [
+       "Akt.",
+       "fer-ēba-m",
+       "fer-a-m",
+       "fer-a-m",
+       "fer-re-m"
+      ],
+      [
+       "Pass.",
+       "fer-ēba-r",
+       "fer-a-r",
+       "fer-a-r",
+       "fer-re-r"
+      ]
+     ]
+    },
+    {
+     "titel": "Infinitive, Imperativ, PPA von ferre",
+     "spalten": [
+      "Form",
+      "Beleg"
+     ],
+     "zeilen": [
+      [
+       "Inf. Präs. Akt., Pass.",
+       "ferre, ferrī"
+      ],
+      [
+       "Imp. Sg., Pl.",
+       "fer!, ferte!"
+      ],
+      [
+       "PPA",
+       "ferēns, ferentis"
+      ]
+     ]
+    },
+    {
+     "titel": "Tempora mit dem Perfektstamm tul- und dem PPP lātus, -a, -um (jeweils 1. P. Sg.)",
+     "spalten": [
+      "",
+      "Ind. Perf.",
+      "Ind. Plqupf.",
+      "Fut. II",
+      "Konj. Perf.",
+      "Konj. Plqupf."
+     ],
+     "zeilen": [
+      [
+       "Akt.",
+       "tul-ī",
+       "tul-era-m",
+       "tul-er-ō",
+       "tul-eri-m",
+       "tul-isse-m"
+      ],
+      [
+       "Pass.",
+       "lātus, -a, -um sum",
+       "lātus, -a, -um eram",
+       "lātus, -a, -um erō",
+       "lātus, -a, -um sim",
+       "lātus,-a, -um essem"
+      ]
+     ]
+    },
+    {
+     "titel": "Infinitive Perfekt",
+     "spalten": [
+      "Form",
+      "Beleg"
+     ],
+     "zeilen": [
+      [
+       "Inf. Perf. Akt.",
+       "tulisse"
+      ],
+      [
+       "Inf. Perf. Pass.",
+       "lātum esse"
+      ]
+     ]
+    },
+    {
+     "titel": "Komposita von ferre",
+     "spalten": [
+      "Stammformen",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "afferre, afferō, attulī, allātum",
+       "herbeibringen, bringen; melden"
+      ],
+      [
+       "auferre, auferō, abstulī, ablātum",
+       "wegtragen, wegbringen, wegnehmen"
+      ],
+      [
+       "cōnferre, cōnferō, contulī, collātum",
+       "zusammentragen, zusammenbringen; vergleichen"
+      ],
+      [
+       "īnferre, īnferō, intulī, illātum",
+       "hineintragen, einflößen"
+      ],
+      [
+       "referre, referō, rettulī, relātum",
+       "zurückbringen, berichten"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formen von ferre (fers, fert, fertis, ferre, tulī, lātus usw.) und seiner Komposita erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "ferre in den Tempora des Präsens- und Perfektstamms bilden (Formen auf r/s/t ohne Bindevokal)"
+    }
+   ],
+   "voraussetzungen": [
+    "Konsonantische Konjugation (T10.2.4; L48 WH2 F)",
+    "Konjunktiv Präsens/Imperfekt/Perfekt/Plusquamperfekt",
+    "Imperativ"
+   ],
+   "unsicher": "Im Passiv-Perfektfeld steht im Druck „lātus,-a, -um essem“ ohne Leerzeichen nach dem ersten Komma (wie gedruckt). Die Komposita-Tabelle steht auf S. 239."
+  },
+  {
+   "lektion": 49,
+   "schritt": "G2 F",
+   "titel": "Verb: Imperativ Singular von dīcere, dūcere, facere, ferre",
+   "seite": 239,
+   "regel": "1. Folgende Verben bilden einen einsilbigen Imperativ Sg. (Verweis L49 Ü7): dīcere -> dīc! – „Sprich!“; dūcere -> dūc! – „Führ(e)!“; facere -> fac! – „Mach(e)!“; ferre -> fer! – „Bring(e)!“. 2. Der Imperativ Pl. wird auf die bekannte Weise gebildet: dīcite!, dūcite!, facite!; nur bei ferre lautet er ferte!.",
+   "formen": [
+    {
+     "titel": "Imperativ Singular (einsilbig)",
+     "spalten": [
+      "Infinitiv",
+      "Imperativ Sg.",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "dīcere",
+       "dīc!",
+       "Sprich!"
+      ],
+      [
+       "dūcere",
+       "dūc!",
+       "Führ(e)!"
+      ],
+      [
+       "facere",
+       "fac!",
+       "Mach(e)!"
+      ],
+      [
+       "ferre",
+       "fer!",
+       "Bring(e)!"
+      ]
+     ]
+    },
+    {
+     "titel": "Imperativ Plural",
+     "spalten": [
+      "Imperativ Pl."
+     ],
+     "zeilen": [
+      [
+       "dīcite!"
+      ],
+      [
+       "dūcite!"
+      ],
+      [
+       "facite!"
+      ],
+      [
+       "ferte!"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "einsilbige Imperative dīc, dūc, fac, fer erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Imperativ Sg. und Pl. von dīcere, dūcere, facere, ferre bilden (Pl. ferte!)"
+    }
+   ],
+   "voraussetzungen": [
+    "Imperativ (bekannte Bildung)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH1 F",
+   "titel": "Adjektive",
+   "seite": 240,
+   "regel": "1. Es gibt lateinische Adjektive der a- und o-Deklination sowie der kons. Deklination; Deklination und Stamm erkennt man an der Lernform. Adjektive der a-/o-Deklination: 2. Sie sind immer dreiendig (Verweis T2); einige enden im Nom. Sg. m auf -er (bonus, bona, bonum; miser, misera, miserum; pulcher, pulchra, pulchrum). Adjektive der kons. Deklination: 3. Sie sind ein-, zwei- oder dreiendig; an der Lernform erkennt man die Gruppe: ingēns (Nom. Sg. m/f/n), ingentis (Gen. Sg.) -> einendig; mortālis (Nom. Sg. m/f), mortāle (Nom. Sg. n) -> zweiendig; celer (Nom. Sg. m), celeris (Nom. Sg. f), celere (Nom. Sg. n) -> dreiendig. 4. Die meisten Adjektive der kons. Deklination bilden den Abl. Sg. auf -ī (Verweis T2).",
+   "formen": [
+    {
+     "titel": "Lernformen der Adjektive",
+     "spalten": [
+      "Deklination/Gruppe",
+      "Lernform",
+      "Erläuterung"
+     ],
+     "zeilen": [
+      [
+       "a-/o-Dekl. (dreiendig)",
+       "bonus, bona, bonum",
+       "Nom. Sg. m, f, n"
+      ],
+      [
+       "a-/o-Dekl. (dreiendig, auf -er)",
+       "miser, misera, miserum",
+       "Nom. Sg. m auf -er"
+      ],
+      [
+       "a-/o-Dekl. (dreiendig, auf -er)",
+       "pulcher, pulchra, pulchrum",
+       "Nom. Sg. m auf -er"
+      ],
+      [
+       "kons. Dekl. einendig",
+       "ingēns, ingentis",
+       "Nom. Sg. m/f/n; Gen. Sg."
+      ],
+      [
+       "kons. Dekl. zweiendig",
+       "mortālis, mortāle",
+       "Nom. Sg. m/f; Nom. Sg. n"
+      ],
+      [
+       "kons. Dekl. dreiendig",
+       "celer, celeris, celere",
+       "Nom. Sg. m; f; n"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deklination (a-/o- oder kons.) und Endigkeit eines Adjektivs an der Lernform erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Abl. Sg. der kons. Adjektive meist auf -ī bilden"
+    }
+   ],
+   "voraussetzungen": [
+    "T2 (Adjektive)",
+    "a-/o-Deklination und kons. Deklination"
+   ],
+   "unsicher": "Im Druck steht bei Punkt 4 „Di meisten“ statt „Die meisten“ (Druckfehler, in der Regel übernommen)."
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH2 F",
+   "titel": "Substantive",
+   "seite": 240,
+   "regel": "1. Lateinische Substantive gehören zu diesen Deklinationen (Verweis T1): a-Dekl.: domina, dominae (f); o-Dekl.: dominus, dominī (m); verbum, verbī (n); kons. Dekl.: ōrātor, ōrātōris (m); ōrātiō, ōrātiōnis (f); nōmen, nōminis (n); e-Dekl.: rēs, reī (f); u-Dekl.: exercitus, exercitūs (m). 2. Die kons., e- und u-Dekl. erkennt man am Genitiv, daher lernt man ihn in der Lernform mit. In der kons. Dekl. lernt man außerdem immer das Genus mit.",
+   "formen": [
+    {
+     "titel": "Deklinationen – Lernformen",
+     "spalten": [
+      "Deklination",
+      "Lernform",
+      "Genus"
+     ],
+     "zeilen": [
+      [
+       "a-Dekl.",
+       "domin-a, domin-ae",
+       "f"
+      ],
+      [
+       "o-Dekl.",
+       "domin-us, domin-ī",
+       "m"
+      ],
+      [
+       "o-Dekl.",
+       "verb-um, verb-ī",
+       "n"
+      ],
+      [
+       "kons. Dekl.",
+       "ōrātor, ōrātōr-is",
+       "m"
+      ],
+      [
+       "kons. Dekl.",
+       "ōrātiō, ōrātiōn-is",
+       "f"
+      ],
+      [
+       "kons. Dekl.",
+       "nōmen, nōmin-is",
+       "n"
+      ],
+      [
+       "e-Dekl.",
+       "rēs, reī",
+       "f"
+      ],
+      [
+       "u-Dekl.",
+       "exercit-us, exercit-ūs",
+       "m"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deklination und Genus eines Substantivs an der Lernform (Nom. + Gen.) erkennen"
+    }
+   ],
+   "voraussetzungen": [
+    "T1 (Substantive, Deklinationen)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH2 S",
+   "titel": "Kongruenz von Adjektiven",
+   "seite": 240,
+   "regel": "3. Adjektive stehen immer in KNG-Kongruenz zu ihrem Bezugswort und in der Regel hinter diesem (Verweis L50 Ü3a, b). Im Beispiel gehören zum Substantiv imperātor (kons. Dekl.) die Adjektive bonus (a-/o-Dekl.) und fortis (kons. Dekl.): „der gute und tapfere Feldherr“.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "imperātor bonus et fortis",
+     "de": "der gute und tapfere Feldherr"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Bezugswort und Kongruenz (KNG) eines Adjektivs erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adjektive KNG-kongruent zum Bezugswort zuordnen und übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "KNG-Kongruenz"
+   ],
+   "unsicher": "Die Zählung der Absätze: Punkt 3 steht unter WH2 S; die Punkte 1–2 gehören zu WH2 F. Das Inhaltsverzeichnis nennt für L50 die Kennungen WH1 F, WH2 F, S; im Druck steht beim Kongruenz-Abschnitt die Kennzeichnung WH2 S."
+  }
+ ]
+}

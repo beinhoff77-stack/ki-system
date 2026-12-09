@@ -33,3 +33,10 @@ Stand: Pakete gebaut und im Nachbau getestet, **nicht eingespielt**. Belege am 9
 - `lernen.js` ~6969 und info-seite.md Z. 194: „Zwei Fehler hintereinander machen die Etappe wieder offen.“ → „Mehrere Fehler hintereinander (Zahl in den Einstellungen, heute zwei) machen die Etappe wieder offen.“
 - `lernen.js` ~2777 (Kind-Text): „Erst beim zweiten Fehler übst du sie noch einmal von vorn.“ → „Erst wenn es mehrmals hintereinander nicht stimmt, übst du sie noch einmal von vorn.“
 - `lernen.js` ~8971: „in der Wiederholung zweimal falsch“ → „in der Wiederholung mehrmals hintereinander falsch“ (Kommentar Z. 8961 entsprechend).
+
+## EINST-WDH2 Fassung 3 (relative Zählung)
+- Die Katalogzählung ist relativ: vorher n/m, nachher n+1/m+1 (Rücknahme n−1/m−1). So bricht WDH2 nicht ab, wenn EINST-NP (oder ein anderes Katalog-Paket) schon eingespielt ist.
+- Weiter exakt gebunden: karte_buchen (md5 alt 0c3226bf… oder neu 090da56f…), 8 weitere Funktionen, Trigger, Zeile wdh_rueckfall, „wdh_fehler_bis_offen“ nicht vorhanden, Erlass-Zeilen in einem der zwei bekannten Zustände.
+- „Unbekannte Änderungen ablehnen“ bleibt erfüllt, weil das Paket nur seine eigene Zeile (und den einen Satz bei wdh_rueckfall) anfasst und per Rest-md5 beweist, dass alle anderen Katalogzeilen (samt Revision), schule.regel und alle anderen Funktionen vorher = nachher sind; sonst Abbruch ohne Änderung.
+- Nicht mehr erkannt: fremde zusätzliche Katalogzeilen, die schon VOR dem Einspielen da waren (sie werden nicht angefasst).
+- karte_buchen-Text unverändert: md5 090da56fe3d62ca19dfee8716dd552ef (NP-RUNDE bindet daran).

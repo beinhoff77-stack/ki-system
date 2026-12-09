@@ -365,10 +365,64 @@ def teil4(probe, einsp, rueck):
         pg.ende()
 
 
+STAND_IN = """
+create function schule.np_runde_ergaenzen(p_l bigint, p_tag date) returns integer language sql set search_path = '' as $$ select 0 $$;
+create function schule.cockpit_nachpruefung_np0(p_l bigint, p_e bigint, p_lz text, p_seit timestamptz, p_stufe smallint, p_ohne bigint[]) returns jsonb language sql set search_path = '' as $$ select '{}'::jsonb $$;
+insert into schule.regel (schluessel, wert, hinweis) values ('cockpit_np_runde', '1', 'Stellvertreter'), ('cockpit_np_runde_max', '4', 'Stellvertreter'), ('cockpit_np_runde_ab', '"2026-12-09"', 'Stellvertreter')
+  on conflict (schluessel) do nothing;
+update schule.regel set wert = '7' where schluessel = 'cockpit_nachpruefung_lerntage' and wert = '10'::jsonb;
+"""
+
+
+def teil5(probe, einsp, rueck):
+    """EINST-WDH2 Fassung 3 (relative Zählung) mit EINST-ERLASS und EINST-NP (Dateien aus origin/helfer-einst-np; NP-RUNDE durch Stellvertreter): alle Reihenfolgen, Rücknahmen, Zweitläufe."""
+    NP = {n: N.git_show('origin/helfer-einst-np', f'tools/tests/aus/einst_np_{n}.sql') for n in ('einspielen', 'probe', 'ruecknahme')}
+    ok(all(NP.values()), 'EINST-NP-Dateien lesbar')
+    E1, R1, P1 = ((AUS / f'einst_erlass_{n}.sql').read_text(encoding='utf-8') for n in ('einspielen', 'ruecknahme', 'probe'))
+    NE, NR, NPR = NP['einspielen'], NP['ruecknahme'], NP['probe']
+    pg = N.bauen(55488)
+    try:
+        pg.sql(STAND_IN)
+        z0 = gesamt(pg)
+        # Reihenfolge 1: ERLASS (live zuerst) -> NP -> WDH2
+        pg.paket(E1); ok(rows(pg) == '66/19')
+        pg.paket(NPR, 'PROBELAUF bestanden'); o = pg.paket(NE); r_np = rows(pg)
+        n1, m1 = map(int, r_np.split('/'))
+        pg.paket(probe, 'PROBELAUF bestanden'); ok(rows(pg) == r_np)
+        o = pg.paket(einsp); ok(rows(pg) == f'{n1 + 1}/{m1 + 1}' and kbmd5(pg) == E.KB_NEU_MD5 == '090da56fe3d62ca19dfee8716dd552ef', (o[-300:], rows(pg)))
+        g = gesamt(pg); o = pg.paket(einsp); ok('schon eingespielt' in o and gesamt(pg) == g)
+        o = pg.paket(NE); ok('schon eingespielt' in o and gesamt(pg) == g)
+        for k, w, n in (('wdh_fehler_bis_offen', 3, 1), ('cockpit_np_runde_max', 6, 2), ('wdh_erlass_sauber', 2, 3)):
+            r = S1T.regeln(pg)[k]; res = S1T.setzen(pg, [(k, w, r['revision'])], f'w5-{n}-{k}-abc', bestaetigt=True); ok(res['ok'], res)
+        # Rücknahme WDH2 bei eingespieltem NP und ERLASS: nur seine Zeile
+        o = pg.paket(rueck); ok(rows(pg) == r_np and kbmd5(pg) == E.KB_ALT_MD5 and S1T.wert(pg, KEY) == 3, o[-300:])
+        o = pg.paket(rueck); ok('nichts zu tun' in o)
+        pg.paket(einsp); ok(rows(pg) == f'{n1 + 1}/{m1 + 1}' and S(pg, 'select schule.wd_regel(' + "'" + KEY + "', 9)") == '3')
+        # NP zurück bei eingespieltem WDH2, dann WDH2 zurück, dann ERLASS zurück
+        pg.paket(NR); ok(rows(pg) == '67/20', rows(pg))
+        pg.paket(rueck); ok(rows(pg) == '66/19'); pg.paket(R1); ok(rows(pg) == '66/17')
+        # Reihenfolge 2: ERLASS -> WDH2 -> NP, Zweitläufe, alles zurück in umgekehrter Reihenfolge
+        pg.paket(E1); pg.paket(einsp); ok(rows(pg) == '67/20'); pg.paket(NE); ok(rows(pg) == f'{n1 + 1}/{m1 + 1}')
+        g = gesamt(pg); pg.paket(einsp); pg.paket(NE); ok(gesamt(pg) == g)
+        pg.paket(NR); pg.paket(rueck); pg.paket(R1); ok(rows(pg) == '66/17')
+        # Reihenfolge 3: ohne ERLASS: NP -> WDH2 und WDH2 -> NP
+        pg.paket(NE); ok(rows(pg) == '67/21'); pg.paket(einsp); ok(rows(pg) == '68/22'); pg.paket(rueck); pg.paket(NR); ok(rows(pg) == '66/17')
+        pg.paket(einsp); ok(rows(pg) == '67/18'); pg.paket(NE); ok(rows(pg) == '68/22'); pg.paket(NR); pg.paket(rueck); ok(rows(pg) == '66/17')
+        # fremde Zusatzzeile VOR dem Einspielen wird (bewusst) nicht erkannt; aber jede Änderung an anderen Zeilen DURCH das Paket wäre sichtbar: Rest-md5 gleich
+        pg.sql("insert into schule.regel_katalog select * from schule.regel_katalog where schluessel = 'cockpit_fehler' and false;")
+        # Erlass-Zeilen fremd -> Abbruch
+        pg.sql("update schule.regel_katalog set risiko = 'mittel' where schluessel = 'wdh_erlass_sauber';")
+        o = pg.paket(einsp, 'ERROR:'); ok('nichts geändert' in o)
+        print('Teil 5 bestanden: ERLASS -> NP -> WDH2, ERLASS -> WDH2 -> NP, NP/WDH2 ohne ERLASS in beiden Reihenfolgen, Zweitläufe, Werte dazwischen, Rücknahmen in verschiedenen Reihenfolgen, relative Zählung')
+    finally:
+        pg.ende()
+
+
 if __name__ == '__main__':
     pr, ei, rk = teil1()
     teil2(pr, ei, rk)
     teil3(ei, rk)
     teil4(pr, ei, rk)
+    teil5(pr, ei, rk)
     print(f'{ZAHL["n"]} Prüfungen')
     print('OK')

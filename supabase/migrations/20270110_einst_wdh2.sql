@@ -1,14 +1,15 @@
 -- EINST-WDH2 (9.12.2026): „Fehler in Folge, bis eine Etappe wieder offen wird“ einstellbar (2 bis 4; heute 2). Probelauf = diese Datei mit v_probe = true (rollt alles zurück).
 -- Erzeugt von tools/tests/einst_wdh2_einspielen.py. Belegt: die Schwelle war fest in schule.karte_buchen (wdh_fehler >= 1). Ändert: schule.karte_buchen (md5 0c3226bf108a394158edb286a86e6fe6 -> 090da56fe3d62ca19dfee8716dd552ef,
 -- zwei Stellen, gleiche Attribute; bei Wert 2 gleiches Verhalten), neue Regel wdh_fehler_bis_offen (schule.regel Wert 2 + Katalogzeile, Revision 0), Erklärung von wdh_rueckfall (ein Satz, Revision + 1).
--- Zustände: A = alles wie live | B = nach Rücknahme (Funktion alt, Katalogzeile abgeschaltet) | C = eingespielt. Gemischt/abweichend: Abbruch „nichts geändert“. Eine do-Anweisung; kein DROP/DELETE.
+-- Zustände: A = alles wie live bzw. nach Rücknahme | C = eingespielt; dazu EINST-ERLASS nicht eingespielt (Fingerabdruck 14fb6315891b3019bb0cd3be0f64097a) oder eingespielt (731b991bb49042386c9d3cb69a06aef8), sonst Abbruch „nichts geändert“.
+-- Reihenfolge: ERLASS zuerst. Bekannte Grenze: ERLASS-Einspielen/-Rücknahme bleiben bei eingespieltem WDH2 wegen ihrer starren Zählung (66/17 bzw. 66/19) abgelehnt – erst WDH2 zurücknehmen.
 -- Selbstprüfung: andere Katalogzeilen, schule.regel (ohne den neuen Schlüssel), alle anderen Funktionen und die Attribute von karte_buchen unverändert; einst_setzen im Savepoint: 2, 3, 4 angenommen,
 --   1, 5, 2.5, 3.0, Text, null abgelehnt (zurückgesetzt).
 do $ew$
 declare
   v_probe boolean := false;   -- true = Probelauf: am Ende ALLES zurückrollen
   k constant text := 'wdh_fehler_bis_offen'; r record; q record; fehler text[] := '{}'; v_f text; v_z text; v_y jsonb; v_m text; v_e text := ''; v_n int; v_w text; v_i int; v_j int; v_o text;
-  v_k text; v_r text; v_c text; v_x text; v_p text; w_k text; w_r text; w_c text; w_x text; w_p text; v_q constant text := 'select coalesce((select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_fehler_bis_offen''), ''-''), (select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_rueckfall''), (select md5(string_agg(to_jsonb(c)::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel not in (''wdh_fehler_bis_offen'', ''wdh_rueckfall'')), (select md5(string_agg(to_jsonb(x)::text, ''|'' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> ''wdh_fehler_bis_offen''), (select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '''') || coalesce(p.proacl::text, '''') || p.prolang::text || p.prorettype::text || p.proargtypes::text || case when p.oid = to_regprocedure(''schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'') then '''' else md5(p.prosrc) end, chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in (''schule''::regnamespace, ''api''::regnamespace))';
+  v_k text; v_r text; v_c text; v_x text; v_p text; v_el text; w_k text; w_r text; w_c text; w_x text; w_p text; w_el text; v_ne int; v_q constant text := 'select coalesce((select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_fehler_bis_offen''), ''-''), (select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_rueckfall''), (select md5(string_agg(to_jsonb(c)::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel not in (''wdh_fehler_bis_offen'', ''wdh_rueckfall'')), (select md5(string_agg(to_jsonb(x)::text, ''|'' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> ''wdh_fehler_bis_offen''), (select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '''') || coalesce(p.proacl::text, '''') || p.prolang::text || p.prorettype::text || p.proargtypes::text || case when p.oid = to_regprocedure(''schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'') then '''' else md5(p.prosrc) end, chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in (''schule''::regnamespace, ''api''::regnamespace)), (select md5(string_agg((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel in (''wdh_erlass_direkt'', ''wdh_erlass_sauber''))';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_schreibauftrag') is null then
@@ -32,22 +33,21 @@ begin
   perform pg_advisory_xact_lock(hashtext('schule.regel_einstellungen'));   -- gleiche Sperre wie die Seite, dann Zeilen in fester Reihenfolge
   perform 1 from schule.regel x where x.schluessel in (k, 'wdh_rueckfall') order by x.schluessel for update;
   perform 1 from schule.regel_katalog c where c.schluessel in (k, 'wdh_rueckfall') order by c.schluessel for update;
-  execute v_q into v_k, v_r, v_c, v_x, v_p;
-  v_z := (case when v_k = '-' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'A' when v_k = 'fa45e75d340f0a584167258a41c30f28' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'B' when v_k = '8b2ce0a3f978e0003ef33f57d903054a' and v_r = 'c57ffd95011b929de7bc41c0b81c6af9' and v_f = 'neu' then 'C' else 'X' end);
-  if v_z = 'X' then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Zustand weder A (wie live) noch B (nach Rücknahme) noch C (eingespielt): Funktion %, neue Katalogzeile %, wdh_rueckfall %', v_f, left(v_k, 6), left(v_r, 6); end if;
+  execute v_q into v_k, v_r, v_c, v_x, v_p, v_el;
+  v_z := (case when v_k = '-' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'A' when v_k = '191fe76a9773fb2a7ca38c72cf1dd764' and v_r = 'c57ffd95011b929de7bc41c0b81c6af9' and v_f = 'neu' then 'C' else 'X' end); v_ne := case v_el when '14fb6315891b3019bb0cd3be0f64097a' then 0 when '731b991bb49042386c9d3cb69a06aef8' then 2 end;
+  if v_ne is null then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: die zwei Erlass-Zeilen sind weder wie live noch wie von EINST-ERLASS'; end if;
+  if v_z = 'X' then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Zustand weder A (wie live / nach Rücknahme) noch C (eingespielt): Funktion %, neue Katalogzeile %, wdh_rueckfall %', v_f, left(v_k, 6), left(v_r, 6); end if;
   v_w := (select x.wert #>> '{}' from schule.regel x where x.schluessel = k);
-  if (v_z <> 'A' and v_w is null) or (v_w is not null and v_w not in ('2', '3', '4')) or (v_w is not null and (select jsonb_typeof(x.wert) from schule.regel x where x.schluessel = k) <> 'number') then
+  if (v_z = 'C' and v_w is null) or (v_w is not null and v_w not in ('2', '3', '4')) or (v_w is not null and (select jsonb_typeof(x.wert) from schule.regel x where x.schluessel = k) <> 'number') then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: %: Wert fehlt oder ist keine Zahl 2 bis 4', k; end if;
-  if (select count(*) from schule.regel_katalog) <> (case when v_z = 'A' then 66 else 67 end) or (select count(*) from schule.regel_katalog where schreibbar) <> (case when v_z = 'C' then 18 else 17 end) then
+  if (select count(*) from schule.regel_katalog) <> (case when v_z = 'A' then 66 else 67 end) or (select count(*) from schule.regel_katalog where schreibbar) <> 17 + v_ne + (case when v_z = 'C' then 1 else 0 end) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Katalog hat nicht die erwartete Zeilen- und Schreibbar-Zahl'; end if;
   v_i := (select c.revision from schule.regel_katalog c where c.schluessel = k); v_j := (select c.revision from schule.regel_katalog c where c.schluessel = 'wdh_rueckfall');
   -- ändern
   if v_z = 'A' then
     if v_w is null then insert into schule.regel (schluessel, wert, hinweis) values (k, '2'::jsonb, 'EINST-WDH2: Fehler in Folge, bis eine Etappe wieder offen wird'); end if;
     insert into schule.regel_katalog (schluessel, gruppe, untergruppe, einstellbar, stufe, block, typ, json_typ, min, max, schritt, standard, aus_wert, hat_aus, risiko, wirkung_ab, bedingungen, info, schreibbar)
-    values ('wdh_fehler_bis_offen', 'wiederholung', 'Wiederholungsstufen', 'ja', 1::smallint, null, 'zahl', null, '2'::jsonb, '4'::jsonb, '1'::jsonb, '2'::jsonb, null, false, 'mittel', 'sofort', '[]'::jsonb, '{"titel": "Fehler in Folge, bis eine Etappe wieder offen wird", "einheit": "Fehler", "erklaerung": "Wie viele falsche Antworten in Folge in der Wiederholung nötig sind, bis eine gelandete Etappe wieder offen wird; das Kind muss sie dann neu landen (eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge). 2 = heute: Beim ersten Fehler kommt die Etappe am nächsten Lerntag wieder, beim zweiten wird sie offen. Bei 3 oder 4 darf sie öfter danebenliegen. Jede richtige Antwort setzt die Zählung auf null. Fehler beim Üben und im Check-in zählen; Fehler im Flugtest und bei Mischkarten zählen hier nicht. Ist „Falsche Wiederholung: eine Wiederholung zurück“ an, fällt die Etappe bei jedem Fehler vor dem Offenwerden eine Wiederholung zurück.", "risiko_grund": "Mit einem höheren Wert bleiben unsichere Etappen länger „gelandet“, ohne neu geübt zu werden.", "heutiger_wert": 2, "repo_standard": 2, "anmerkung": "Bereich 2 bis 4. Die 1 gibt es nicht (jeder erste Fehler würde die Etappe öffnen, „eine Wiederholung zurück“ hätte keine Wirkung); „nie“ gibt es nicht.", "wirkung_hinweis": "Gilt ab der nächsten Antwort. Etappen mit schon einem oder mehreren Fehlern in Folge zählen mit ihrem Stand weiter (bei niedrigerem Wert kann der nächste Fehler sie sofort öffnen). Schon wieder offene Etappen bleiben offen.", "bereich_geschaetzt": false}'::jsonb, true);
-  elsif v_z = 'B' then
-    update schule.regel_katalog c set einstellbar = 'ja', schreibbar = true, revision = c.revision + 1 where c.schluessel = k;
+    values ('wdh_fehler_bis_offen', 'wiederholung', 'Wiederholungsstufen', 'ja', 1::smallint, null, 'zahl', null, '2'::jsonb, '4'::jsonb, '1'::jsonb, '2'::jsonb, null, false, 'mittel', 'sofort', '[]'::jsonb, '{"titel": "Fehler in Folge, bis eine Etappe wieder offen wird", "einheit": "Fehler", "erklaerung": "Wie viele falsche Antworten in Folge in der Wiederholung nötig sind, bis eine gelandete Etappe wieder offen wird; das Kind muss sie dann neu landen (eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge). 2 = heute: Beim ersten Fehler kommt die Etappe am nächsten Lerntag wieder, beim zweiten wird sie offen. Bei 3 oder 4 darf sie öfter danebenliegen. Eine richtige Antwort setzt die Zählung auf null; richtig mit Tipp zählt bei einer fälligen Wiederholung nicht (Zähler bleibt, die Etappe kommt am nächsten Lerntag wieder). Fehler beim Üben und im Check-in zählen; Fehler im Flugtest und bei Mischkarten zählen hier nicht. Ist „Falsche Wiederholung: eine Wiederholung zurück“ an, fällt die Etappe bei jedem Fehler vor dem Offenwerden eine Wiederholung zurück.", "risiko_grund": "Mit einem höheren Wert bleiben unsichere Etappen länger „gelandet“, ohne neu geübt zu werden.", "heutiger_wert": 2, "repo_standard": 2, "anmerkung": "Bereich 2 bis 4. Die 1 gibt es nicht (jeder erste Fehler würde die Etappe öffnen, „eine Wiederholung zurück“ hätte keine Wirkung); „nie“ gibt es nicht.", "wirkung_hinweis": "Gilt ab der nächsten Antwort. Etappen mit schon einem oder mehreren Fehlern in Folge zählen mit ihrem Stand weiter (bei niedrigerem Wert kann der nächste Fehler sie sofort öffnen). Schon wieder offene Etappen bleiben offen.", "bereich_geschaetzt": false}'::jsonb, true);
   end if;
   if v_z <> 'C' then
     update schule.regel_katalog c set info = jsonb_set(c.info, '{erklaerung}', to_jsonb('Wert 0 = Aus (heute): Wird eine Wiederholung falsch beantwortet, bleibt die Etappe auf derselben Wiederholung (A–E) und kommt am nächsten Lerntag noch einmal. Wert 1 = An: Die Etappe fällt eine Wiederholung zurück (z. B. von C auf B) – so war es bis zum 5.12.2026. In beiden Fällen geht die Etappe wieder auf, sobald so viele Fehler in Folge gemacht wurden, wie unter „Fehler in Folge, bis eine Etappe wieder offen wird“ eingestellt ist (heute 2).'::text)), revision = c.revision + 1 where c.schluessel = 'wdh_rueckfall';
@@ -115,16 +115,16 @@ begin
    where lernender_id = p_l and einheit_id = a.einheit_id and lernziel = a.variante_gruppe;
   if v_landet then perform schule.landung_speichern(p_l, a.einheit_id, a.variante_gruppe); end if; -- AB-S
 end $function$$kb$;
-    v_m := 'Funktion ersetzt, Regel angelegt bzw. eingeschaltet, Erklärung von wdh_rueckfall angepasst';
+    v_m := 'Funktion ersetzt, Regel angelegt, Erklärung von wdh_rueckfall angepasst';
   else v_m := 'schon eingespielt, nichts geändert'; end if;
   -- Selbstprüfung (Erst- und Zweitlauf)
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if w_k is distinct from '8b2ce0a3f978e0003ef33f57d903054a' or w_r is distinct from 'c57ffd95011b929de7bc41c0b81c6af9' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if w_k is distinct from '191fe76a9773fb2a7ca38c72cf1dd764' or w_r is distinct from 'c57ffd95011b929de7bc41c0b81c6af9' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p or w_el is distinct from v_el
      or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)')) is distinct from '090da56fe3d62ca19dfee8716dd552ef' then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Selbstprüfung (Zeilen, andere Zeilen, schule.regel, andere Funktionen, Attribute, Text von karte_buchen) nicht bestanden'; end if;
-  if (select c.revision from schule.regel_katalog c where c.schluessel = k) is distinct from (case v_z when 'A' then 0 when 'B' then v_i + 1 else v_i end)
+  if (select c.revision from schule.regel_katalog c where c.schluessel = k) is distinct from (case v_z when 'A' then 0 else v_i end)
      or (select c.revision from schule.regel_katalog c where c.schluessel = 'wdh_rueckfall') is distinct from v_j + (case v_z when 'C' then 0 else 1 end) or (select count(*) from schule.regel_katalog) <> 67
-     or (select count(*) from schule.regel_katalog where schreibbar) <> 18 or schule.wd_regel(k, 9) <> (select (x.wert #>> '{}')::int from schule.regel x where x.schluessel = k) then
+     or (select count(*) from schule.regel_katalog where schreibbar) <> 18 + v_ne or schule.wd_regel(k, 9) <> (select (x.wert #>> '{}')::int from schule.regel x where x.schluessel = k) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Revision, Zeilenzahl oder Wert nicht wie erwartet'; end if;
   v_y := schule.einst_lesen();
   if (select count(*) from jsonb_array_elements(v_y->'regeln') e where e->>'schluessel' in (k, 'wdh_rueckfall') and (e->>'schreibbar')::boolean and e->>'typ' = 'zahl' and e->>'untergruppe' = 'Wiederholungsstufen'
@@ -147,10 +147,10 @@ end $function$$kb$;
   exception when others then
     if sqlerrm <> 'EE_ZURUECK' then raise; end if;
   end;
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if v_e <> '' or w_k is distinct from '8b2ce0a3f978e0003ef33f57d903054a' or w_c is distinct from v_c or w_x is distinct from v_x
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if v_e <> '' or w_el is distinct from v_el or w_k is distinct from '191fe76a9773fb2a7ca38c72cf1dd764' or w_c is distinct from v_c or w_x is distinct from v_x
      or v_n <> (select count(*) from schule.regel_protokoll) + (select count(*) from schule.regel_anfrage) + (select count(*) from schule.regel_schreibauftrag) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: einst_setzen verhält sich nicht wie erwartet oder der Savepoint hat nicht alles zurückgesetzt%', v_e; end if;
   if v_probe then raise exception 'EINST-WDH2 PROBELAUF bestanden – ALLES zurückgerollt (%; einst_setzen 9 Aufrufe geprüft)', v_m; end if;
-  raise notice 'EINST-WDH2: %; Katalog 67, schreibbar 18; Wert heute %', v_m, (select x.wert::text from schule.regel x where x.schluessel = k);
+  raise notice 'EINST-WDH2: %; Katalog 67, schreibbar %; Wert heute %', v_m, 18 + v_ne, (select x.wert::text from schule.regel x where x.schluessel = k);
 end $ew$;

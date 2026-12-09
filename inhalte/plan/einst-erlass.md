@@ -17,6 +17,15 @@ Stand: Pakete gebaut und im Nachbau getestet, **nicht eingespielt**. Belege am 9
 - Gezählt werden falsche Antworten aus Üben/Check-in auf eine gelandete Etappe (fällig oder nicht); Mischkarten-Fehler machen nur fällig (misch_buchen), Flugtest-Fehler zählen hier nicht.
 - Nicht angeboten: **1** (jeder erste Fehler öffnet, `wdh_rueckfall` wäre wirkungslos) und **„nie“** (Sonderfall im Code, Zähler wüchse ohne Grenze).
 
+## Reihenfolge und bekannte Grenze (EINST-ERLASS und EINST-WDH2)
+- EINST-ERLASS zuerst einspielen (Dateien freigegeben, unverändert). EINST-WDH2 erkennt beide Zustände der Erlass-Zeilen (nicht eingespielt / eingespielt; Fingerabdruck) und lehnt alles andere ab.
+- Bekannte Grenze: Die freigegebenen ERLASS-Dateien zählen starr (Katalog 66, schreibbar 17 bzw. 19). Bei eingespieltem WDH2 (67 Zeilen) lehnen sie Einspielen und Rücknahme ab (nichts geändert).
+  Rücknahme-Reihenfolge deshalb: erst WDH2 zurück, dann ERLASS zurück. Die WDH2-Rücknahme LÖSCHT ihre Katalogzeile (und die Regelzeile, wenn der Wert 2 ist; sonst bleibt der Wert stehen und gilt
+  beim erneuten Einspielen wieder), damit die ERLASS-Rücknahme danach möglich ist. Folge: Die Revision der Zeile beginnt beim Neueinspielen wieder bei 0.
+- Rücknahme WDH2: schon vorhandene Fehlerzähler 2 oder 3 bleiben stehen; nach der Rücknahme öffnet der nächste Fehler solche Etappen nach der alten Regel.
+- Nicht in WDH2 aufgenommen (Nacharbeit): Zusatz im Hinweistext der zwei Erlass-Zeilen („ist die erste fällige Antwort falsch oder mit Hilfe, ist der Erlass verbraucht“) – würde den Fingerabdruck der
+  freigegebenen ERLASS-Zeilen ändern und deren Rücknahme blockieren; besser als eigenes kleines Paket nach ERLASS.
+
 ## Textvorschläge (App-Dateien werden NICHT geändert; erst wenn die Schwelle live änderbar ist)
 - `lernen.js` ~6958 und `inhalte/pruefung/eltern/info-seite.md` Z. 173: „Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Die Etappe ist wieder offen.“ →
   „Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Hintereinander so viele Fehler, wie in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“ steht (heute

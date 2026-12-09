@@ -49,7 +49,9 @@ def teil1():
     for t, tag in ((einsp, 'do $ew$'), (probe, 'do $ew$'), (rueck, 'do $ez$')):
         c = ohne_kommentar(t)
         ok(c.strip().startswith(tag) and c.strip().endswith(';'))
-        ok(not re.search(r'(?i)\bdrop\s+\w+|\btruncate\s|create trigger|disable trigger|\bdelete\s+from\b|\bupdate\s+schule\.regel\s+set', c), tag)
+        ok(not re.search(r'(?i)\bdrop\s+\w+|\btruncate\s|create trigger|disable trigger|\bupdate\s+schule\.regel\s+set', c), tag)
+        dl = re.findall(r'(?i)\bdelete\s+from\s+(\S+)', c)
+        ok(dl == ([] if tag == 'do $ew$' else ['schule.regel_katalog', 'schule.regel']), (tag, dl))
         ok(not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', c))
         ok(len(re.findall(r'(?i)create or replace function', c)) == 1, tag)
     ok(E.md5(E.KB_ALT) == E.KB_ALT_MD5 and E.KB_NEU_MD5 != E.KB_ALT_MD5)
@@ -125,23 +127,25 @@ def teil2(probe, einsp, rueck):
         for nr, w in enumerate((3, 4, 2)):
             res = S1T.setzen(pg, [(KEY, w, S1T.regeln(pg)[KEY]['revision'])], f'wdh2-y-{nr}-abc')
             ok(res['ok'] and res['geaendert'] and S1T.wert(pg, KEY) == w, res)
-        # Rücknahme
-        rv = S(pg, f"select string_agg(revision::text, ',' order by schluessel) from schule.regel_katalog where schluessel in ('{KEY}', '{RF}')")
+        # Rücknahme (Wert steht auf 2: Regelzeile wird mit gelöscht)
+        rf_rev = S(pg, f"select revision from schule.regel_katalog where schluessel = '{RF}'")
         o = pg.paket(rueck)
-        ok('karte_buchen und Erklärung wie vorher' in o, o[-300:])
-        ok(kbmd5(pg) == E.KB_ALT_MD5 == N.LIVE[N.KB] and rfmd5(pg) == E.RF_LIVE_MD5 and S(pg, 'select ' + N.rowmd5(KEY)) == E.M_AUS and rows(pg) == '67/17')
-        ok(S(pg, f"select string_agg(revision::text, ',' order by schluessel) from schule.regel_katalog where schluessel in ('{KEY}', '{RF}')") == rv, 'Revision bleibt')
+        ok('karte_buchen und Erklärung wie vorher' in o and 'Katalog 66, schreibbar 17' in o, o[-300:])
+        ok(kbmd5(pg) == E.KB_ALT_MD5 == N.LIVE[N.KB] and rfmd5(pg) == E.RF_LIVE_MD5 and rows(pg) == '66/17')
+        ok(S(pg, f"select count(*) from schule.regel_katalog where schluessel = '{KEY}'") == '0' and S(pg, f"select count(*) from schule.regel where schluessel = '{KEY}'") == '0')
+        ok(S(pg, f"select revision from schule.regel_katalog where schluessel = '{RF}'") == rf_rev, 'Revision von wdh_rueckfall bleibt')
         g2 = gesamt(pg)
         o = pg.paket(rueck); ok('nichts zu tun' in o and gesamt(pg) == g2)
-        res = S1T.setzen(pg, [(KEY, 3, 9)], 'wdh2-gesperrt-1')
-        ok(not res['ok'] and S1T.code(res) == ['EINST_GESPERRT'], res)
+        res = S1T.setzen(pg, [(KEY, 3, 0)], 'wdh2-gesperrt-1')
+        ok(not res['ok'] and S1T.code(res) == ['EINST_UNBEKANNT'], res)
         o = pg.paket(einsp)
         ok(kbmd5(pg) == E.KB_NEU_MD5 and rows(pg) == '67/18' and S(pg, 'select ' + N.rowmd5(KEY)) == E.M_ROW)
-        ok(S(pg, f"select revision from schule.regel_katalog where schluessel = '{KEY}'") == str(int(rv.split(',')[0]) + 1))
+        ok(S(pg, f"select revision from schule.regel_katalog where schluessel = '{KEY}'") == '0' and S(pg, f"select revision from schule.regel_katalog where schluessel = '{RF}'") == str(int(rf_rev) + 1))
         # Rücknahme/Einspiel bei fremdem Zustand
         pg.sql("update schule.regel_katalog set risiko = 'hoch' where schluessel = '" + KEY + "';")
         o = pg.paket(rueck, 'ERROR:'); ok('RÜCKNAHME ABBRUCH – nichts geändert' in o)
         o = pg.paket(einsp, 'ERROR:'); ok('Zustand weder A' in o)
+        pg.sql("update schule.regel_katalog set risiko = 'mittel' where schluessel = '" + KEY + "';")
         print('Teil 2 bestanden')
     finally:
         pg.ende()
@@ -277,6 +281,11 @@ def teil3(einsp, rueck):
         x = lage(pg, e, 'C'); ok((x['sitzt'], x['fehler']) == (True, 2), x)
         pg.sql(antwort('C', 'f') + antwort('C', 'f'))
         x = lage(pg, e, 'C'); ok((x['sitzt'], x['fehler']) == (False, 0), x)
+        # P2-N1: richtig mit Tipp bei FÄLLIGER Wiederholung zählt nicht: Zähler und Stufe bleiben (wdh_nur_selbst); nicht fällig: Zähler wird zurückgesetzt (siehe oben)
+        pg.sql(karte(e, 'C', 2, True) + antwort('C', 'f') + faellig(e, 'C') + antwort('C', 't'))
+        x = lage(pg, e, 'C'); ok((x['fehler'], x['sitzt'], x['stufe']) == (1, True, 2), ('Tipp bei fälliger Wiederholung', x))
+        pg.sql(faellig(e, 'C') + antwort('C', 'f'))
+        x = lage(pg, e, 'C'); ok((x['fehler'], x['sitzt']) == (2, True), x)
         # Erlass-Vermerk: erste Wiederholung falsch -> später nie Erlass, auch mit höherer Schwelle
         seite(KEY, 3)
         pg.sql('delete from schule.sterne;\n' + f"delete from schule.karte_stand where lernender_id = 1 and einheit_id = 12 and lernziel = 'P';\n"
@@ -304,9 +313,62 @@ def teil3(einsp, rueck):
         pg.ende()
 
 
+def teil4(probe, einsp, rueck):
+    """EINST-ERLASS (freigegebene Dateien, unverändert) zusammen mit EINST-WDH2: erlaubte Zustände und Reihenfolgen, mit geänderten Regelwerten dazwischen."""
+    E1 = (AUS / 'einst_erlass_einspielen.sql').read_text(encoding='utf-8')
+    R1 = (AUS / 'einst_erlass_ruecknahme.sql').read_text(encoding='utf-8')
+    P1 = (AUS / 'einst_erlass_probe.sql').read_text(encoding='utf-8')
+    ok(E.EE.LIVE_MD5 in einsp and E.EE.NEU_MD5 in einsp)
+    pg = N.bauen(55487)
+    try:
+        def seite(k, w):
+            r = S1T.regeln(pg)[k]
+            res = S1T.setzen(pg, [(k, w, r['revision'])], f'k4-{k}-{w}-{r["revision"]}', bestaetigt=True)
+            ok(res['ok'], res)
+
+        def erl(pk, f=None):
+            return pg.paket(pk, f)
+        ez = lambda: S(pg, 'select ' + N.rowmd5('wdh_erlass_direkt', 'wdh_erlass_sauber'))
+        ok(ez() == E.EE.LIVE_MD5 and rows(pg) == '66/17')
+        # ERLASS nicht eingespielt: WDH2 geht (Zustand "ERLASS alt")
+        pg.paket(probe, 'PROBELAUF bestanden'); ok(rows(pg) == '66/17')
+        # ERLASS zuerst
+        erl(P1, 'PROBELAUF bestanden'); erl(E1); ok(ez() == E.EE.NEU_MD5 and rows(pg) == '66/19')
+        pg.paket(probe, 'PROBELAUF bestanden'); ok(rows(pg) == '66/19')
+        o = pg.paket(einsp); ok('schreibbar 20' in o, o[-300:]); ok(rows(pg) == '67/20' and ez() == E.EE.NEU_MD5)
+        g = gesamt(pg); o = pg.paket(einsp); ok('schon eingespielt' in o and gesamt(pg) == g)
+        pg.paket(probe, 'PROBELAUF bestanden'); ok(gesamt(pg) == g)
+        # Regelwerte dazwischen ändern
+        seite('wdh_erlass_direkt', 0); seite('wdh_erlass_sauber', 2); seite(RF, 1); seite(KEY, 4)
+        # bekannte Grenze: ERLASS-Einspielen und -Rücknahme bei eingespieltem WDH2 abgelehnt, nichts geändert
+        g = gesamt(pg)
+        o = erl(E1, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
+        o = erl(R1, 'ERROR:'); ok('RÜCKNAHME ABBRUCH' in o and gesamt(pg) == g and ez() == E.EE.NEU_MD5)
+        # WDH2 zurück (Wert 4 bleibt in schule.regel), dann ERLASS zurück
+        o = pg.paket(rueck); ok('Katalog 66, schreibbar 19' in o, o[-300:])
+        ok(rows(pg) == '66/19' and kbmd5(pg) == E.KB_ALT_MD5 and S1T.wert(pg, KEY) == 4 and S1T.wert(pg, RF) == 1 and S1T.wert(pg, 'wdh_erlass_sauber') == 2)
+        o = pg.paket(rueck); ok('nichts zu tun' in o)
+        erl(R1); ok(ez() == E.EE.LIVE_MD5 and rows(pg) == '66/17')
+        o = erl(R1); ok('nichts zu tun' in o or 'NOTICE' in o)
+        # WDH2 bei „ERLASS zurückgenommen“ (Wert 4 vorhanden und kanonisch: bleibt)
+        o = pg.paket(einsp); ok('schreibbar 18' in o, o[-300:]); ok(rows(pg) == '67/18' and S1T.wert(pg, KEY) == 4 and S(pg, 'select schule.wd_regel(' + "'" + KEY + "', 9)") == '4')
+        o = pg.paket(einsp); ok('schon eingespielt' in o)
+        o = erl(E1, 'ERROR:'); ok('nichts geändert' in o)
+        pg.paket(rueck); ok(rows(pg) == '66/17')
+        erl(E1); ok(rows(pg) == '66/19'); pg.paket(einsp); ok(rows(pg) == '67/20')
+        pg.paket(rueck); erl(R1); ok(rows(pg) == '66/17' and kbmd5(pg) == E.KB_ALT_MD5 and rfmd5(pg) == E.RF_LIVE_MD5 and ez() == E.EE.LIVE_MD5)
+        # fremder Zustand der Erlass-Zeilen: WDH2 lehnt ab
+        pg.sql("update schule.regel_katalog set risiko = 'mittel' where schluessel = 'wdh_erlass_direkt';")
+        o = pg.paket(einsp, 'ERROR:'); ok('Erlass-Zeilen' in o and 'nichts geändert' in o)
+        print('Teil 4 bestanden: ERLASS -> WDH2 -> Zweitläufe -> WDH2 zurück -> ERLASS zurück -> alles erneut, mit geänderten Regelwerten dazwischen; ERLASS-Einspielen/-Rücknahme bei eingespieltem WDH2 abgelehnt (bekannte Grenze)')
+    finally:
+        pg.ende()
+
+
 if __name__ == '__main__':
     pr, ei, rk = teil1()
     teil2(pr, ei, rk)
     teil3(ei, rk)
+    teil4(pr, ei, rk)
     print(f'{ZAHL["n"]} Prüfungen')
     print('OK')

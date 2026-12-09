@@ -14,6 +14,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import einst_erlass_einspielen as EE  # noqa: E402  (nur die zwei Fingerabdrücke der Erlass-Zeilen)
+
 WURZEL = Path(__file__).resolve().parent.parent.parent
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = WURZEL / 'supabase/migrations/20270110_einst_wdh2.sql'
@@ -67,7 +70,7 @@ RF_NEU_ROW = dict(RF_ROW, info=dict(RF_INFO, erklaerung=RF_ERKL_NEU))
 INFO = {'titel': 'Fehler in Folge, bis eine Etappe wieder offen wird', 'einheit': 'Fehler',
         'erklaerung': 'Wie viele falsche Antworten in Folge in der Wiederholung nötig sind, bis eine gelandete Etappe wieder offen wird; das Kind muss sie dann neu landen (eigene Lösungen bleiben, '
                       'es braucht wieder 3 richtige in Folge). 2 = heute: Beim ersten Fehler kommt die Etappe am nächsten Lerntag wieder, beim zweiten wird sie offen. Bei 3 oder 4 darf sie öfter '
-                      'danebenliegen. Jede richtige Antwort setzt die Zählung auf null. Fehler beim Üben und im Check-in zählen; Fehler im Flugtest und bei Mischkarten zählen hier nicht. '
+                      'danebenliegen. Eine richtige Antwort setzt die Zählung auf null; richtig mit Tipp zählt bei einer fälligen Wiederholung nicht (Zähler bleibt, die Etappe kommt am nächsten Lerntag wieder). Fehler beim Üben und im Check-in zählen; Fehler im Flugtest und bei Mischkarten zählen hier nicht. '
                       'Ist „Falsche Wiederholung: eine Wiederholung zurück“ an, fällt die Etappe bei jedem Fehler vor dem Offenwerden eine Wiederholung zurück.',
         'risiko_grund': 'Mit einem höheren Wert bleiben unsichere Etappen länger „gelandet“, ohne neu geübt zu werden.', 'heutiger_wert': 2, 'repo_standard': 2,
         'anmerkung': 'Bereich 2 bis 4. Die 1 gibt es nicht (jeder erste Fehler würde die Etappe öffnen, „eine Wiederholung zurück“ hätte keine Wirkung); „nie“ gibt es nicht.',
@@ -75,7 +78,6 @@ INFO = {'titel': 'Fehler in Folge, bis eine Etappe wieder offen wird', 'einheit'
                            'sofort öffnen). Schon wieder offene Etappen bleiben offen.', 'bereich_geschaetzt': False}
 ROW = {'schluessel': KEY, 'gruppe': 'wiederholung', 'untergruppe': 'Wiederholungsstufen', 'einstellbar': 'ja', 'stufe': 1, 'block': None, 'typ': 'zahl', 'json_typ': None,
        'min': 2, 'max': 4, 'schritt': 1, 'standard': 2, 'aus_wert': None, 'hat_aus': False, 'risiko': 'mittel', 'wirkung_ab': 'sofort', 'bedingungen': [], 'info': INFO, 'schreibbar': True}
-ROW_AUS = dict(ROW, einstellbar='nein-technisch', schreibbar=False)
 
 
 def pgj(v):
@@ -87,7 +89,7 @@ def pgj(v):
 
 
 assert md5(pgj(RF_ROW)) == RF_LIVE_MD5, 'wdh_rueckfall wie live'
-M_ROW, M_AUS, M_RF_NEU = md5(pgj(ROW)), md5(pgj(ROW_AUS)), md5(pgj(RF_NEU_ROW))
+M_ROW, M_RF_NEU = md5(pgj(ROW)), md5(pgj(RF_NEU_ROW))
 
 
 def sq(s):
@@ -111,14 +113,14 @@ ABFRAGE = ("select coalesce((select md5(" + ROWX + ") from schule.regel_katalog 
            "(select md5(string_agg(to_jsonb(x)::text, '|' order by x.schluessel collate \"C\")) from schule.regel x where x.schluessel <> '" + KEY + "'), "
            "(select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') "
            "|| p.prolang::text || p.prorettype::text || p.proargtypes::text || case when p.oid = to_regprocedure('" + KB + "') then '' else md5(p.prosrc) end, chr(10) "
-           "order by p.oid::regprocedure::text collate \"C\")) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace))").replace("'", "''")
-VARS = 'v_k, v_r, v_c, v_x, v_p'
-ZUST = ("(case when v_k = '-' and v_r = '{RFA}' and v_f = 'alt' then 'A' when v_k = '{AUS}' and v_r = '{RFA}' and v_f = 'alt' then 'B' "
+           "order by p.oid::regprocedure::text collate \"C\")) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)), "
+           "(select md5(string_agg(" + ROWX + ", '|' order by c.schluessel collate \"C\")) from schule.regel_katalog c where c.schluessel in ('wdh_erlass_direkt', 'wdh_erlass_sauber'))").replace("'", "''")
+ZUST = ("(case when v_k = '-' and v_r = '{RFA}' and v_f = 'alt' then 'A' "
         "when v_k = '{ROW}' and v_r = '{RFN}' and v_f = 'neu' then 'C' else 'X' end)")
 
 
 def zust():
-    return ZUST.replace('{RFA}', RF_LIVE_MD5).replace('{AUS}', M_AUS).replace('{ROW}', M_ROW).replace('{RFN}', M_RF_NEU)
+    return ZUST.replace('{RFA}', RF_LIVE_MD5).replace('{ROW}', M_ROW).replace('{RFN}', M_RF_NEU)
 
 
 def paket(probe):
@@ -126,14 +128,15 @@ def paket(probe):
     return f"""-- EINST-WDH2 (9.12.2026): „Fehler in Folge, bis eine Etappe wieder offen wird“ einstellbar (2 bis 4; heute 2). Probelauf = diese Datei mit v_probe = true (rollt alles zurück).
 -- Erzeugt von tools/tests/einst_wdh2_einspielen.py. Belegt: die Schwelle war fest in schule.karte_buchen (wdh_fehler >= 1). Ändert: schule.karte_buchen (md5 {KB_ALT_MD5} -> {KB_NEU_MD5},
 -- zwei Stellen, gleiche Attribute; bei Wert 2 gleiches Verhalten), neue Regel {KEY} (schule.regel Wert 2 + Katalogzeile, Revision 0), Erklärung von {RF} (ein Satz, Revision + 1).
--- Zustände: A = alles wie live | B = nach Rücknahme (Funktion alt, Katalogzeile abgeschaltet) | C = eingespielt. Gemischt/abweichend: Abbruch „nichts geändert“. Eine do-Anweisung; kein DROP/DELETE.
+-- Zustände: A = alles wie live bzw. nach Rücknahme | C = eingespielt; dazu EINST-ERLASS nicht eingespielt (Fingerabdruck {EE.LIVE_MD5}) oder eingespielt ({EE.NEU_MD5}), sonst Abbruch „nichts geändert“.
+-- Reihenfolge: ERLASS zuerst. Bekannte Grenze: ERLASS-Einspielen/-Rücknahme bleiben bei eingespieltem WDH2 wegen ihrer starren Zählung (66/17 bzw. 66/19) abgelehnt – erst WDH2 zurücknehmen.
 -- Selbstprüfung: andere Katalogzeilen, schule.regel (ohne den neuen Schlüssel), alle anderen Funktionen und die Attribute von karte_buchen unverändert; einst_setzen im Savepoint: 2, 3, 4 angenommen,
 --   1, 5, 2.5, 3.0, Text, null abgelehnt (zurückgesetzt).
 do $ew$
 declare
   v_probe boolean := {'true' if probe else 'false'};   -- true = Probelauf: am Ende ALLES zurückrollen
   k constant text := '{KEY}'; r record; q record; fehler text[] := '{{}}'; v_f text; v_z text; v_y jsonb; v_m text; v_e text := ''; v_n int; v_w text; v_i int; v_j int; v_o text;
-  v_k text; v_r text; v_c text; v_x text; v_p text; w_k text; w_r text; w_c text; w_x text; w_p text; v_q constant text := '{ABFRAGE}';
+  v_k text; v_r text; v_c text; v_x text; v_p text; v_el text; w_k text; w_r text; w_c text; w_x text; w_p text; w_el text; v_ne int; v_q constant text := '{ABFRAGE}';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_schreibauftrag') is null then
@@ -150,13 +153,14 @@ begin
   perform pg_advisory_xact_lock(hashtext('schule.regel_einstellungen'));   -- gleiche Sperre wie die Seite, dann Zeilen in fester Reihenfolge
   perform 1 from schule.regel x where x.schluessel in (k, '{RF}') order by x.schluessel for update;
   perform 1 from schule.regel_katalog c where c.schluessel in (k, '{RF}') order by c.schluessel for update;
-  execute v_q into v_k, v_r, v_c, v_x, v_p;
-  v_z := {zust()};
-  if v_z = 'X' then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Zustand weder A (wie live) noch B (nach Rücknahme) noch C (eingespielt): Funktion %, neue Katalogzeile %, wdh_rueckfall %', v_f, left(v_k, 6), left(v_r, 6); end if;
+  execute v_q into v_k, v_r, v_c, v_x, v_p, v_el;
+  v_z := {zust()}; v_ne := case v_el when '{EE.LIVE_MD5}' then 0 when '{EE.NEU_MD5}' then 2 end;
+  if v_ne is null then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: die zwei Erlass-Zeilen sind weder wie live noch wie von EINST-ERLASS'; end if;
+  if v_z = 'X' then raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Zustand weder A (wie live / nach Rücknahme) noch C (eingespielt): Funktion %, neue Katalogzeile %, wdh_rueckfall %', v_f, left(v_k, 6), left(v_r, 6); end if;
   v_w := (select x.wert #>> '{{}}' from schule.regel x where x.schluessel = k);
-  if (v_z <> 'A' and v_w is null) or (v_w is not null and v_w not in ('2', '3', '4')) or (v_w is not null and (select jsonb_typeof(x.wert) from schule.regel x where x.schluessel = k) <> 'number') then
+  if (v_z = 'C' and v_w is null) or (v_w is not null and v_w not in ('2', '3', '4')) or (v_w is not null and (select jsonb_typeof(x.wert) from schule.regel x where x.schluessel = k) <> 'number') then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: %: Wert fehlt oder ist keine Zahl 2 bis 4', k; end if;
-  if (select count(*) from schule.regel_katalog) <> (case when v_z = 'A' then 66 else 67 end) or (select count(*) from schule.regel_katalog where schreibbar) <> (case when v_z = 'C' then 18 else 17 end) then
+  if (select count(*) from schule.regel_katalog) <> (case when v_z = 'A' then 66 else 67 end) or (select count(*) from schule.regel_katalog where schreibbar) <> 17 + v_ne + (case when v_z = 'C' then 1 else 0 end) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Katalog hat nicht die erwartete Zeilen- und Schreibbar-Zahl'; end if;
   v_i := (select c.revision from schule.regel_katalog c where c.schluessel = k); v_j := (select c.revision from schule.regel_katalog c where c.schluessel = '{RF}');
   -- ändern
@@ -164,23 +168,21 @@ begin
     if v_w is null then insert into schule.regel (schluessel, wert, hinweis) values (k, '2'::jsonb, 'EINST-WDH2: Fehler in Folge, bis eine Etappe wieder offen wird'); end if;
     insert into schule.regel_katalog (schluessel, gruppe, untergruppe, einstellbar, stufe, block, typ, json_typ, min, max, schritt, standard, aus_wert, hat_aus, risiko, wirkung_ab, bedingungen, info, schreibbar)
     values {zeile_sql()};
-  elsif v_z = 'B' then
-    update schule.regel_katalog c set einstellbar = 'ja', schreibbar = true, revision = c.revision + 1 where c.schluessel = k;
   end if;
   if v_z <> 'C' then
     update schule.regel_katalog c set info = jsonb_set(c.info, '{{erklaerung}}', to_jsonb({sq(RF_ERKL_NEU)}::text)), revision = c.revision + 1 where c.schluessel = '{RF}';
     execute $kb${'create or replace function ' + KB_KOPF}
 as $function$"""+KB_NEU+f"""$function$$kb$;
-    v_m := 'Funktion ersetzt, Regel angelegt bzw. eingeschaltet, Erklärung von {RF} angepasst';
+    v_m := 'Funktion ersetzt, Regel angelegt, Erklärung von {RF} angepasst';
   else v_m := 'schon eingespielt, nichts geändert'; end if;
   -- Selbstprüfung (Erst- und Zweitlauf)
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if w_k is distinct from '{M_ROW}' or w_r is distinct from '{M_RF_NEU}' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if w_k is distinct from '{M_ROW}' or w_r is distinct from '{M_RF_NEU}' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p or w_el is distinct from v_el
      or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('{KB}')) is distinct from '{KB_NEU_MD5}' then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Selbstprüfung (Zeilen, andere Zeilen, schule.regel, andere Funktionen, Attribute, Text von karte_buchen) nicht bestanden'; end if;
-  if (select c.revision from schule.regel_katalog c where c.schluessel = k) is distinct from (case v_z when 'A' then 0 when 'B' then v_i + 1 else v_i end)
+  if (select c.revision from schule.regel_katalog c where c.schluessel = k) is distinct from (case v_z when 'A' then 0 else v_i end)
      or (select c.revision from schule.regel_katalog c where c.schluessel = '{RF}') is distinct from v_j + (case v_z when 'C' then 0 else 1 end) or (select count(*) from schule.regel_katalog) <> 67
-     or (select count(*) from schule.regel_katalog where schreibbar) <> 18 or schule.wd_regel(k, 9) <> (select (x.wert #>> '{{}}')::int from schule.regel x where x.schluessel = k) then
+     or (select count(*) from schule.regel_katalog where schreibbar) <> 18 + v_ne or schule.wd_regel(k, 9) <> (select (x.wert #>> '{{}}')::int from schule.regel x where x.schluessel = k) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: Revision, Zeilenzahl oder Wert nicht wie erwartet'; end if;
   v_y := schule.einst_lesen();
   if (select count(*) from jsonb_array_elements(v_y->'regeln') e where e->>'schluessel' in (k, '{RF}') and (e->>'schreibbar')::boolean and e->>'typ' = 'zahl' and e->>'untergruppe' = 'Wiederholungsstufen'
@@ -203,22 +205,25 @@ as $function$"""+KB_NEU+f"""$function$$kb$;
   exception when others then
     if sqlerrm <> 'EE_ZURUECK' then raise; end if;
   end;
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if v_e <> '' or w_k is distinct from '{M_ROW}' or w_c is distinct from v_c or w_x is distinct from v_x
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if v_e <> '' or w_el is distinct from v_el or w_k is distinct from '{M_ROW}' or w_c is distinct from v_c or w_x is distinct from v_x
      or v_n <> (select count(*) from schule.regel_protokoll) + (select count(*) from schule.regel_anfrage) + (select count(*) from schule.regel_schreibauftrag) then
     raise exception 'EINST-WDH2 ABBRUCH – nichts geändert: einst_setzen verhält sich nicht wie erwartet oder der Savepoint hat nicht alles zurückgesetzt%', v_e; end if;
   if v_probe then raise exception 'EINST-WDH2 PROBELAUF bestanden – ALLES zurückgerollt (%; einst_setzen 9 Aufrufe geprüft)', v_m; end if;
-  raise notice 'EINST-WDH2: %; Katalog 67, schreibbar 18; Wert heute %', v_m, (select x.wert::text from schule.regel x where x.schluessel = k);
+  raise notice 'EINST-WDH2: %; Katalog 67, schreibbar %; Wert heute %', v_m, 18 + v_ne, (select x.wert::text from schule.regel x where x.schluessel = k);
 end $ew$;
 """
 
 
 def ruecknahme():
-    return f"""-- EINST-WDH2 RÜCKNAHME – schule.karte_buchen wieder im alten Text (md5 {KB_ALT_MD5}; feste Schwelle: zweiter Fehler in Folge öffnet), Satz in der Erklärung von {RF} wieder wie vorher,
--- Katalogzeile {KEY} abgeschaltet (einstellbar nein-technisch, schreibbar false; NICHT gelöscht, Revision bleibt). schule.regel bleibt unverändert (der Wert wird danach nicht mehr gelesen).
--- Erzeugt von tools/tests/einst_wdh2_einspielen.py. Zustand A/B: nichts zu tun. Abbruch „nichts geändert“: Zustand weder C noch A/B. Eine do-Anweisung; lock_timeout 3 s; kein DELETE.
+    return f"""-- EINST-WDH2 RÜCKNAHME – schule.karte_buchen wieder im alten Text (md5 {KB_ALT_MD5}; feste Schwelle: der zweite Fehler in Folge öffnet), Satz in der Erklärung von {RF} wieder wie vorher,
+-- Katalogzeile {KEY} GELÖSCHT (nicht abgeschaltet: eine übrig bleibende Zeile würde die starre Zählung 66/17 von EINST-ERLASS-Einspielen/-Rücknahme dauerhaft blockieren). Ihr Wert in schule.regel
+-- wird gelöscht, wenn er 2 ist, sonst bleibt er stehen (wird nicht mehr gelesen; bei erneutem Einspielen gilt er wieder). Folgen: (1) schon vorhandene Fehlerzähler 2 oder 3 bleiben in karte_stand;
+-- nach der Rücknahme öffnet der nächste Fehler solche Etappen nach der alten Regel (jeder weitere Fehler bei Zähler >= 1). (2) Die Revision der gelöschten Zeile beginnt beim Neueinspielen wieder bei 0.
+-- Zustand A: nichts zu tun. EINST-ERLASS muss nicht-eingespielt oder eingespielt sein (Zustand bleibt unberührt). Eine do-Anweisung; lock_timeout 3 s.
 do $ez$
-declare k constant text := '{KEY}'; v_f text; v_z text; v_k text; v_r text; v_c text; v_x text; v_p text; w_k text; w_r text; w_c text; w_x text; w_p text; v_rv int[]; v_q constant text := '{ABFRAGE}';
+declare k constant text := '{KEY}'; v_f text; v_z text; v_k text; v_r text; v_c text; v_x text; v_p text; v_el text; w_k text; w_r text; w_c text; w_x text; w_p text; w_el text; v_j int; v_ne int;
+  v_q constant text := '{ABFRAGE}';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.regel_katalog') is null then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: EINST-S1 fehlt'; end if;
@@ -226,22 +231,23 @@ begin
   perform 1 from schule.regel x where x.schluessel in (k, '{RF}') order by x.schluessel for update;
   perform 1 from schule.regel_katalog c where c.schluessel in (k, '{RF}') order by c.schluessel for update;
   v_f := (select case md5(p.prosrc) when '{KB_ALT_MD5}' then 'alt' when '{KB_NEU_MD5}' then 'neu' else 'fremd' end from pg_proc p where p.oid = to_regprocedure('{KB}'));
-  execute v_q into v_k, v_r, v_c, v_x, v_p;
-  v_z := {zust()};
-  if v_z = 'X' then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Zustand weder eingespielt noch wie live noch nach Rücknahme (Funktion %)', v_f; end if;
-  if v_z <> 'C' then raise notice 'EINST-WDH2 RÜCKNAHME: nichts zu tun (Zustand %)', v_z; return; end if;
-  v_rv := array(select c.revision from schule.regel_katalog c where c.schluessel in (k, '{RF}') order by c.schluessel collate "C");
-  update schule.regel_katalog c set einstellbar = 'nein-technisch', schreibbar = false where c.schluessel = k;
+  execute v_q into v_k, v_r, v_c, v_x, v_p, v_el;
+  v_z := {zust()}; v_ne := case v_el when '{EE.LIVE_MD5}' then 0 when '{EE.NEU_MD5}' then 2 end;
+  if v_ne is null or v_z = 'X' then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Zustand weder eingespielt noch wie live (Funktion %, Erlass-Zeilen %)', v_f, coalesce(v_ne::text, 'fremd'); end if;
+  if v_z = 'A' then raise notice 'EINST-WDH2 RÜCKNAHME: nichts zu tun (Zustand A)'; return; end if;
+  v_j := (select c.revision from schule.regel_katalog c where c.schluessel = '{RF}');
+  delete from schule.regel_katalog c where c.schluessel = k;
+  delete from schule.regel x where x.schluessel = k and x.wert = '2'::jsonb;
   update schule.regel_katalog c set info = jsonb_set(c.info, '{{erklaerung}}', to_jsonb({sq(RF_ERKL_ALT)}::text)) where c.schluessel = '{RF}';
   execute $kb${'create or replace function ' + KB_KOPF}
 as $function$"""+KB_ALT+f"""$function$$kb$;
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if w_k is distinct from '{M_AUS}' or w_r is distinct from '{RF_LIVE_MD5}' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if w_k is distinct from '-' or w_r is distinct from '{RF_LIVE_MD5}' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p or w_el is distinct from v_el
      or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('{KB}')) is distinct from '{KB_ALT_MD5}'
-     or array(select c.revision from schule.regel_katalog c where c.schluessel in (k, '{RF}') order by c.schluessel collate "C") is distinct from v_rv
-     or (select count(*) from schule.regel_katalog) <> 67 or (select count(*) from schule.regel_katalog where schreibbar) <> 17 then
-    raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Selbstprüfung (Zeilen wie live bzw. abgeschaltet, Funktion alt, Revision, andere Zeilen, schule.regel) nicht bestanden'; end if;
-  raise notice 'EINST-WDH2 RÜCKNAHME: karte_buchen und Erklärung wie vorher; Katalogzeile % abgeschaltet; schreibbar 17; schule.regel unverändert', k;
+     or (select c.revision from schule.regel_katalog c where c.schluessel = '{RF}') is distinct from v_j
+     or (select count(*) from schule.regel_katalog) <> 66 or (select count(*) from schule.regel_katalog where schreibbar) <> 17 + v_ne then
+    raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Selbstprüfung (Zeile weg, wdh_rueckfall wie live, Funktion alt, Revision, andere Zeilen, schule.regel, 66 Zeilen) nicht bestanden'; end if;
+  raise notice 'EINST-WDH2 RÜCKNAHME: karte_buchen und Erklärung wie vorher; Katalogzeile % gelöscht; Katalog 66, schreibbar %', k, 17 + v_ne;
 end $ez$;
 """
 

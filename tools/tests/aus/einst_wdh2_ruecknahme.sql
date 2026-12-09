@@ -1,8 +1,11 @@
--- EINST-WDH2 RÜCKNAHME – schule.karte_buchen wieder im alten Text (md5 0c3226bf108a394158edb286a86e6fe6; feste Schwelle: zweiter Fehler in Folge öffnet), Satz in der Erklärung von wdh_rueckfall wieder wie vorher,
--- Katalogzeile wdh_fehler_bis_offen abgeschaltet (einstellbar nein-technisch, schreibbar false; NICHT gelöscht, Revision bleibt). schule.regel bleibt unverändert (der Wert wird danach nicht mehr gelesen).
--- Erzeugt von tools/tests/einst_wdh2_einspielen.py. Zustand A/B: nichts zu tun. Abbruch „nichts geändert“: Zustand weder C noch A/B. Eine do-Anweisung; lock_timeout 3 s; kein DELETE.
+-- EINST-WDH2 RÜCKNAHME – schule.karte_buchen wieder im alten Text (md5 0c3226bf108a394158edb286a86e6fe6; feste Schwelle: der zweite Fehler in Folge öffnet), Satz in der Erklärung von wdh_rueckfall wieder wie vorher,
+-- Katalogzeile wdh_fehler_bis_offen GELÖSCHT (nicht abgeschaltet: eine übrig bleibende Zeile würde die starre Zählung 66/17 von EINST-ERLASS-Einspielen/-Rücknahme dauerhaft blockieren). Ihr Wert in schule.regel
+-- wird gelöscht, wenn er 2 ist, sonst bleibt er stehen (wird nicht mehr gelesen; bei erneutem Einspielen gilt er wieder). Folgen: (1) schon vorhandene Fehlerzähler 2 oder 3 bleiben in karte_stand;
+-- nach der Rücknahme öffnet der nächste Fehler solche Etappen nach der alten Regel (jeder weitere Fehler bei Zähler >= 1). (2) Die Revision der gelöschten Zeile beginnt beim Neueinspielen wieder bei 0.
+-- Zustand A: nichts zu tun. EINST-ERLASS muss nicht-eingespielt oder eingespielt sein (Zustand bleibt unberührt). Eine do-Anweisung; lock_timeout 3 s.
 do $ez$
-declare k constant text := 'wdh_fehler_bis_offen'; v_f text; v_z text; v_k text; v_r text; v_c text; v_x text; v_p text; w_k text; w_r text; w_c text; w_x text; w_p text; v_rv int[]; v_q constant text := 'select coalesce((select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_fehler_bis_offen''), ''-''), (select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_rueckfall''), (select md5(string_agg(to_jsonb(c)::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel not in (''wdh_fehler_bis_offen'', ''wdh_rueckfall'')), (select md5(string_agg(to_jsonb(x)::text, ''|'' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> ''wdh_fehler_bis_offen''), (select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '''') || coalesce(p.proacl::text, '''') || p.prolang::text || p.prorettype::text || p.proargtypes::text || case when p.oid = to_regprocedure(''schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'') then '''' else md5(p.prosrc) end, chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in (''schule''::regnamespace, ''api''::regnamespace))';
+declare k constant text := 'wdh_fehler_bis_offen'; v_f text; v_z text; v_k text; v_r text; v_c text; v_x text; v_p text; v_el text; w_k text; w_r text; w_c text; w_x text; w_p text; w_el text; v_j int; v_ne int;
+  v_q constant text := 'select coalesce((select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_fehler_bis_offen''), ''-''), (select md5((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text) from schule.regel_katalog c where c.schluessel = ''wdh_rueckfall''), (select md5(string_agg(to_jsonb(c)::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel not in (''wdh_fehler_bis_offen'', ''wdh_rueckfall'')), (select md5(string_agg(to_jsonb(x)::text, ''|'' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> ''wdh_fehler_bis_offen''), (select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '''') || coalesce(p.proacl::text, '''') || p.prolang::text || p.prorettype::text || p.proargtypes::text || case when p.oid = to_regprocedure(''schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'') then '''' else md5(p.prosrc) end, chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in (''schule''::regnamespace, ''api''::regnamespace)), (select md5(string_agg((to_jsonb(c) - ''revision'' - ''geaendert_am'')::text, ''|'' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel in (''wdh_erlass_direkt'', ''wdh_erlass_sauber''))';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.regel_katalog') is null then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: EINST-S1 fehlt'; end if;
@@ -10,12 +13,13 @@ begin
   perform 1 from schule.regel x where x.schluessel in (k, 'wdh_rueckfall') order by x.schluessel for update;
   perform 1 from schule.regel_katalog c where c.schluessel in (k, 'wdh_rueckfall') order by c.schluessel for update;
   v_f := (select case md5(p.prosrc) when '0c3226bf108a394158edb286a86e6fe6' then 'alt' when '090da56fe3d62ca19dfee8716dd552ef' then 'neu' else 'fremd' end from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)'));
-  execute v_q into v_k, v_r, v_c, v_x, v_p;
-  v_z := (case when v_k = '-' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'A' when v_k = 'fa45e75d340f0a584167258a41c30f28' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'B' when v_k = '8b2ce0a3f978e0003ef33f57d903054a' and v_r = 'c57ffd95011b929de7bc41c0b81c6af9' and v_f = 'neu' then 'C' else 'X' end);
-  if v_z = 'X' then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Zustand weder eingespielt noch wie live noch nach Rücknahme (Funktion %)', v_f; end if;
-  if v_z <> 'C' then raise notice 'EINST-WDH2 RÜCKNAHME: nichts zu tun (Zustand %)', v_z; return; end if;
-  v_rv := array(select c.revision from schule.regel_katalog c where c.schluessel in (k, 'wdh_rueckfall') order by c.schluessel collate "C");
-  update schule.regel_katalog c set einstellbar = 'nein-technisch', schreibbar = false where c.schluessel = k;
+  execute v_q into v_k, v_r, v_c, v_x, v_p, v_el;
+  v_z := (case when v_k = '-' and v_r = '59d379bdb8ade83d7370f5201d230608' and v_f = 'alt' then 'A' when v_k = '191fe76a9773fb2a7ca38c72cf1dd764' and v_r = 'c57ffd95011b929de7bc41c0b81c6af9' and v_f = 'neu' then 'C' else 'X' end); v_ne := case v_el when '14fb6315891b3019bb0cd3be0f64097a' then 0 when '731b991bb49042386c9d3cb69a06aef8' then 2 end;
+  if v_ne is null or v_z = 'X' then raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Zustand weder eingespielt noch wie live (Funktion %, Erlass-Zeilen %)', v_f, coalesce(v_ne::text, 'fremd'); end if;
+  if v_z = 'A' then raise notice 'EINST-WDH2 RÜCKNAHME: nichts zu tun (Zustand A)'; return; end if;
+  v_j := (select c.revision from schule.regel_katalog c where c.schluessel = 'wdh_rueckfall');
+  delete from schule.regel_katalog c where c.schluessel = k;
+  delete from schule.regel x where x.schluessel = k and x.wert = '2'::jsonb;
   update schule.regel_katalog c set info = jsonb_set(c.info, '{erklaerung}', to_jsonb('Wert 0 = Aus (heute): Wird eine Wiederholung falsch beantwortet, bleibt die Etappe auf derselben Wiederholung (A–E) und kommt am nächsten Lerntag noch einmal. Wert 1 = An: Die Etappe fällt eine Wiederholung zurück (z. B. von C auf B) – so war es bis zum 5.12.2026. In beiden Fällen geht die Etappe beim zweiten Fehler in Folge wieder auf.'::text)) where c.schluessel = 'wdh_rueckfall';
   execute $kb$create or replace function schule.karte_buchen(p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_zeit timestamp with time zone)
  returns void language plpgsql set search_path to ''
@@ -81,11 +85,11 @@ begin
    where lernender_id = p_l and einheit_id = a.einheit_id and lernziel = a.variante_gruppe;
   if v_landet then perform schule.landung_speichern(p_l, a.einheit_id, a.variante_gruppe); end if; -- AB-S
 end $function$$kb$;
-  execute v_q into w_k, w_r, w_c, w_x, w_p;
-  if w_k is distinct from 'fa45e75d340f0a584167258a41c30f28' or w_r is distinct from '59d379bdb8ade83d7370f5201d230608' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p
+  execute v_q into w_k, w_r, w_c, w_x, w_p, w_el;
+  if w_k is distinct from '-' or w_r is distinct from '59d379bdb8ade83d7370f5201d230608' or w_c is distinct from v_c or w_x is distinct from v_x or w_p is distinct from v_p or w_el is distinct from v_el
      or (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint, bigint, boolean, smallint, timestamp with time zone)')) is distinct from '0c3226bf108a394158edb286a86e6fe6'
-     or array(select c.revision from schule.regel_katalog c where c.schluessel in (k, 'wdh_rueckfall') order by c.schluessel collate "C") is distinct from v_rv
-     or (select count(*) from schule.regel_katalog) <> 67 or (select count(*) from schule.regel_katalog where schreibbar) <> 17 then
-    raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Selbstprüfung (Zeilen wie live bzw. abgeschaltet, Funktion alt, Revision, andere Zeilen, schule.regel) nicht bestanden'; end if;
-  raise notice 'EINST-WDH2 RÜCKNAHME: karte_buchen und Erklärung wie vorher; Katalogzeile % abgeschaltet; schreibbar 17; schule.regel unverändert', k;
+     or (select c.revision from schule.regel_katalog c where c.schluessel = 'wdh_rueckfall') is distinct from v_j
+     or (select count(*) from schule.regel_katalog) <> 66 or (select count(*) from schule.regel_katalog where schreibbar) <> 17 + v_ne then
+    raise exception 'EINST-WDH2 RÜCKNAHME ABBRUCH – nichts geändert: Selbstprüfung (Zeile weg, wdh_rueckfall wie live, Funktion alt, Revision, andere Zeilen, schule.regel, 66 Zeilen) nicht bestanden'; end if;
+  raise notice 'EINST-WDH2 RÜCKNAHME: karte_buchen und Erklärung wie vorher; Katalogzeile % gelöscht; Katalog 66, schreibbar %', k, 17 + v_ne;
 end $ez$;

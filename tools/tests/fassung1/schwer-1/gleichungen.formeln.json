@@ -1,0 +1,205 @@
+{
+ "stand": "2026-12-08",
+ "flug": "SM1",
+ "titel": "Schwere Mehrschritt-Aufgaben (Stufe 3)",
+ "fuer": "Vorrat",
+ "klasse": null,
+ "themen": [
+  "gleichungen.formeln"
+ ],
+ "hinweis": "Paket 2 von mathe-profi. Stufe 3, Art mehrschritt: lange Rechnung mit mehreren Stolpersteinen, kein Knobeln. Im Live-Bestand und im ganzen Vorrat gab es davon null Aufgaben. Nichts eingespielt.",
+ "aufgaben": [
+  {
+   "kennung": "SM1-V017",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 21,
+     "rechnung": "2*52.5/5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei a + c stehen geblieben und a nicht abgezogen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -0.5,
+     "rechnung": "52.5/5 - 11",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Malnehmen mit 2 vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Für ein Trapez gilt A = (a + c) : 2 · h. Gegeben sind A = 52,5 cm², a = 11 cm und h = 5 cm. Wie lang ist c in Zentimetern?"
+    },
+    "o": {
+     "wert": 10
+    },
+    "c": "2*52.5/5 - 11",
+    "h": "Stelle die Formel zuerst nach (a + c) um, bevor du einsetzt.",
+    "w": "Aus A = (a + c) : 2 · h folgt a + c = 2A : h = 2 · 52,5 : 5 = 21. Also c = 21 − 11 = 10 cm."
+   }
+  },
+  {
+   "kennung": "SM1-V018",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 4.5,
+     "rechnung": "180/(8*5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei der Grundflaeche das Halbieren vergessen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 5,
+     "rechnung": "5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Dreieckshoehe mit der Prismenhoehe verwechselt"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Prisma hat ein Dreieck als Grundfläche: G = g · h_d : 2. Für das Prisma gilt V = G · h. Gegeben sind V = 180 cm³, g = 8 cm und h_d = 5 cm. Wie hoch ist das Prisma in Zentimetern?"
+    },
+    "o": {
+     "wert": 9
+    },
+    "c": "180/(8*5/2)",
+    "h": "Rechne zuerst die Grundfläche aus, dann die Höhe.",
+    "w": "G = 8 · 5 : 2 = 20 cm². Aus V = G · h folgt h = V : G = 180 : 20 = 9 cm."
+   }
+  },
+  {
+   "kennung": "SM1-V019",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 200.96,
+     "rechnung": "3.14*8**2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit dem Durchmesser 8 statt dem Radius 4 gerechnet"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 25.12,
+     "rechnung": "25.12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang als Flaeche abgeschrieben"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreis hat den Umfang u = 25,12 cm. Rechne mit π ≈ 3,14. Wie groß ist seine Fläche in Quadratzentimetern?"
+    },
+    "o": {
+     "wert": 50.24
+    },
+    "c": "3.14*(25.12/(2*3.14))**2",
+    "h": "Aus dem Umfang bekommst du zuerst den Radius, nicht den Durchmesser.",
+    "w": "Aus u = 2πr folgt r = 25,12 : (2 · 3,14) = 4 cm. Dann A = πr² = 3,14 · 16 = 50,24 cm²."
+   }
+  },
+  {
+   "kennung": "SM1-V020",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 10.8,
+     "rechnung": "(148/2 - 5*4)/5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Teil 4c vergessen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 2.7,
+     "rechnung": "(148/2 - 5*4)/20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "5c und 4c zu 20c zusammengefasst"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Für die Oberfläche eines Quaders gilt O = 2 · (ab + ac + bc). Gegeben sind O = 148 cm², a = 5 cm und b = 4 cm. Wie lang ist c in Zentimetern?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "(148/2 - 5*4)/(5+4)",
+    "h": "Setze a und b ein und fasse zuerst alles zusammen, was c enthält.",
+    "w": "O : 2 = 74 = 5 · 4 + 5c + 4c = 20 + 9c. Also 9c = 54 und c = 6 cm."
+   }
+  }
+ ]
+}

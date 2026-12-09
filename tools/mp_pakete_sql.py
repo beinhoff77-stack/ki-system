@@ -43,6 +43,7 @@ import regelbezug_sql as R  # noqa: E402
 import rollend_sql as RS  # noqa: E402
 
 MP = WURZEL / 'inhalte/mathe-profi'
+FASSUNG1 = WURZEL / 'tools/tests/fassung1'   # SM1/SS1 wie am 9.12.2026 eingespielt (Fassung 1, origin/mathe-profi 993caffb)
 FBR_DATEI = MP / 'fachbegriffe-rollen/ergaenzungen.json'
 # Formen: leer = Bestand (FT-S, form-takt.md Regel 1). Keine der acht Formen passt zu „Verknüpfen“/„Schulsprache“ (tools/rollend_sql.py FORM kennt beide Namen nicht).
 # Ohne Form zieht die App die Aufgaben nach Platz (hinter den Aufgaben der Runden 1–15); mit Form kämen sie über den Takt (jede dritte Aufgabe) früher dran.
@@ -62,6 +63,13 @@ PAKETE = {
                 erwartet={(59, 'struktur'): (8, 10, 10), (59, 'termwert'): (6, 15, 10), (59, 'uebersetzen'): (6, 14, 10),
                           (59, 'sachsituation'): (10, 12, 10), (59, 'muster'): (6, 12, 10), (59, 'deuten'): (6, 10, 11)}),
 }
+PAKETE['nachtrag'] = dict(
+    titel='NACHTRAG', quellen=(('sm1', ('SM1-V012', 'SM1-V013', 'SM1-V014', 'SM1-V015', 'SM1-V016')), ('ss1', ('SS1-V021', 'SS1-V023'))), ausschluss=(), runde=None,
+    migration='20270107_mp_nachtrag.sql', n=7,
+    beschreibung='7 der 9 am 9.12.2026 zurückgestellten Aufgaben in Fassung 2 (SM1-V012 bis V016, SS1-V021, V023) auf ihre freien Plätze; SM1-V005 und SS1-V015 bleiben draußen (Funde der Nachprüfung)',
+    erwartet={  # Stufenzahlen der betroffenen Lernkarten am 9.12.2026 nach dem Einspielen von SM1-A und SS1-A (SELECT an der echten Datenbank)
+        (3, 'produkte'): (5, 12, 11), (112, 'exponent_und_potenz'): (7, 12, 13), (59, 'deuten'): (6, 11, 12)})
+NOCH_NICHT = ('nachtrag',)   # C1 wird nach C2 (KORREKTUR) fertig
 FBR_MIGRATION = '20270104_fbr_fachbegriffe_rollen.sql'
 
 
@@ -70,12 +78,29 @@ def md5(s):
 
 
 # ---------------------------------------------------------------- Aufgaben-Pakete (sm1, ss1)
-def zeilen(pk):
-    """Zeilen wie tools/heft7_sql.daten(), aber aus den Dateien des Mathe-Profis (kein Ordner rollend-*): Platz, Fehlbilder (R.fehlbilder), Form aus FORM."""
+def zeilen(pk, wurzel=None):
+    """Zeilen wie tools/heft7_sql.daten(), aber aus den Dateien des Mathe-Profis (kein Ordner rollend-*): Platz, Fehlbilder (R.fehlbilder), Form aus FORM.
+    sm1/ss1 lesen die Fassung 1 (eingespielt am 9.12.2026: tools/tests/fassung1/); wurzel = anderer Ordner mit schwer-1/ und schulsprache-1/ (z. B. Fassung 2).
+    nachtrag: die Aufgaben aus cfg['quellen'] (Fassung 2, nur die ausgewählten Kennungen), Platz weiter nach der VOLLEN Datei gezählt."""
     cfg = PAKETE[pk]
+    if 'quellen' in cfg:
+        out, weg_alle = [], {}
+        for qk, behalte in cfg['quellen']:
+            q = PAKETE[qk]
+            o, w = _zeilen(wurzel or MP, q['ordner'], q['runde'], lambda k, b=behalte: k in b)
+            out += o
+            for g, c in w.items(): weg_alle[g] = weg_alle.get(g, 0) + c
+        assert len(out) == cfg['n'], (pk, len(out))
+        return out, weg_alle
+    out, weg_alle = _zeilen(wurzel or FASSUNG1, cfg['ordner'], cfg['runde'], lambda k: k not in cfg['ausschluss'])
+    assert len(out) == cfg['n'], (pk, len(out))
+    return out, weg_alle
+
+
+def _zeilen(wurzel, ordner, runde, behalte):
     plan = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))
     slots, out, weg_alle, gesehen = {}, [], {}, set()
-    for pfad in sorted((MP / cfg['ordner']).glob('*.json')):
+    for pfad in sorted((Path(wurzel) / ordner).glob('*.json')):
         d = json.loads(pfad.read_text(encoding='utf-8'))
         for e in d['aufgaben']:
             k, a, t = e['kennung'], e['aufgabe'], e['thema']
@@ -84,19 +109,18 @@ def zeilen(pk):
             ein = plan['einheiten'][t]
             assert a['l'] in ein['lz'] and a['t'] in ein['tf'] and a['p'] == 'uebung' and a['y'] in RS.ALT, k
             assert e['zaehlt'] in ('ja', 'nein') and a.get('h') and a.get('w'), k
-            slots[t] = slots.get(t, 0) + 1   # Platz-Nummer immer nach der VOLLEN Datei: zurückgestellte Aufgaben behalten ihren Platz frei
-            if k in cfg['ausschluss']: continue
+            slots[t] = slots.get(t, 0) + 1   # Platz-Nummer immer nach der VOLLEN Datei: zurückgestellte Kennungen behalten ihren Platz frei
+            if not behalte(k): continue
             max_r = ein.get('max_r', 0)
             r = {f: a[f] for f in RS.FELDER if a.get(f) is not None}
-            r['form'], r['zaehlt'] = FORM[pk], e['zaehlt']
-            r['r'] = -RS.BLOCK * cfg['runde'] + slots[t]   # NEGATIV: vor jeder Übung des Bestands (kleinster Platz dort 1); innerhalb der Stufe nach Slot der Quelldatei
+            r['form'], r['zaehlt'] = None, e['zaehlt']
+            r['r'] = -RS.BLOCK * runde + slots[t]   # NEGATIV: vor jeder Übung des Bestands (kleinster Platz dort 1); innerhalb der Stufe nach Slot der Quelldatei
             gut, weg = R.fehlbilder(e, r)
             for g, c in weg.items(): weg_alle[g] = weg_alle.get(g, 0) + c
             regel = e.get('regel') or None
             assert regel is None or R.KENNUNG.match(regel), (k, regel)
-            out.append({'k': k, 'e': ein['id'], 't': t, 'max_r': max_r, 'r': r['r'], 'lz': a['l'], 'regel': regel, 'fb': gut, 'a': r,
+            out.append({'k': k, 'e': ein['id'], 't': t, 'max_r': max_r, 'r': r['r'], 'lz': a['l'], 'regel': regel, 'fb': gut, 'a': r, 'runde': runde,
                         'block_frei': True})   # Block −1000·Runde … +999 ist in jeder Einheit zu prüfen
-    assert len(out) == cfg['n'], (pk, len(out))
     return out, weg_alle
 
 
@@ -107,8 +131,12 @@ def bindung(pk, z, erwartet=None):
     erw = erwartet if erwartet is not None else cfg['erwartet']
     karten = {(x['e'], x['lz']) for x in z}
     assert karten == set(erw), (karten ^ set(erw))
-    return {'einheiten': [{'e': e, 't': t, 'max_r': m, 'block_frei': b, 'lo': -RS.BLOCK * cfg['runde']} for e, t, m, b in ein],
-            'karten': {f'{e}:{lz}': list(v) for (e, lz), v in sorted(erw.items())}}
+    runde = {x['e']: x['runde'] for x in z}
+    out = {'einheiten': [{'e': e, 't': t, 'max_r': m, 'block_frei': b, 'lo': -RS.BLOCK * runde[e]} for e, t, m, b in ein],
+           'karten': {f'{e}:{lz}': list(v) for (e, lz), v in sorted(erw.items())}}
+    if 'quellen' in cfg:   # NACHTRAG: die 35 am 9.12.2026 eingespielten Aufgaben müssen an ihren Plätzen stehen (Fassung 1 ODER Fassung 2 der Frage)
+        out['vorhanden'] = vorhanden()
+    return out
 
 
 HILFEN = H7.HILFEN.split('create or replace function pg_temp.hk_fp()', 1)[1]
@@ -116,9 +144,26 @@ HILFEN = 'create or replace function pg_temp.hk_fp()' + HILFEN
 HILFEN = HILFEN.replace('hk_', 'mp_')
 
 
+def vorhanden():
+    """Die 35 eingespielten Aufgaben: Platz und Fragetext in Fassung 1 und Fassung 2."""
+    out = []
+    for qk in ('sm1', 'ss1'):
+        z1, _ = zeilen(qk)
+        z2, _ = zeilen(qk, MP)
+        f2 = {x['k']: x for x in z2}
+        for x in z1:
+            y = f2[x['k']]
+            assert (x['e'], x['r']) == (y['e'], y['r'])
+            out.append({'k': x['k'], 'e': x['e'], 'r': x['r'], 'f': sorted({x['a']['f']['text'], y['a']['f']['text']})})
+    assert len(out) == 35
+    return out
+
+
 def kopf(pk, modus, z, bind):
     cfg = PAKETE[pk]
     t = cfg['titel']
+    if 'quellen' in cfg:
+        return kopf_nachtrag(pk, modus, z, bind)
     titel = {'einspielen': 'Einspielen', 'probe': 'Probelauf – rollt am Ende ALLES zurück', 'ruecknahme': 'Rücknahme'}[modus]
     einh = ', '.join(f"{b['e']} ({b['t']}, max_r {b['max_r']})" for b in bind['einheiten'])
     ab = sum(1 for x in z if x['a']['y'] == 'auswahl')
@@ -146,6 +191,30 @@ def kopf(pk, modus, z, bind):
     return s
 
 
+def kopf_nachtrag(pk, modus, z, bind):
+    cfg = PAKETE[pk]
+    t = cfg['titel']
+    titel = {'einspielen': 'Einspielen', 'probe': 'Probelauf – rollt am Ende ALLES zurück', 'ruecknahme': 'Rücknahme'}[modus]
+    nfb = sum(len(x['fb']) for x in z)
+    s = f"""-- {t} Vorrats-Aufgaben des Mathe-Profis, Fassung 2 ({titel}). Erzeugt von tools/mp_pakete_sql.py – nicht von Hand ändern. Test: tools/tests/mp_nachtrag_test.py.
+-- {cfg['beschreibung']}.
+--   Aufgaben: {', '.join(x['k'] for x in z)}; {nfb} Fehlbilder, {sum(1 for x in z if x['regel'])} Regelzuordnungen. Plätze −1000·Runde + Platz (SM1 −52000, SS1 −53000), die bei SM1-A/SS1-A freigehaltenen.
+"""
+    if modus in ('einspielen', 'probe'):
+        s += f"""--   Nur INSERT: schule.aufgaben_einfuegen, schule.aufgabe_fehlbild, schule.aufgabe_regel. Kein DROP, kein UPDATE bestehender Zeilen, kein DELETE.
+-- BINDUNG (Abbruch „nichts geändert“): Einheit GENAU 'freigegeben' und zum Thema passend, Etappe genau einmal, Bestand bis max_r unverändert, die 35 am 9.12.2026 eingespielten Aufgaben stehen
+--   an ihren Plätzen (Fassung 1 ODER 2 der Frage – das Paket KORREKTUR darf vorher oder nachher laufen), die {cfg['n']} Plätze sind frei, freigegebene Übungen je Lernkarte und Stufe wie am 9.12.2026 gelesen:
+--   {', '.join(f'{k} = {v[0]}/{v[1]}/{v[2]}' for k, v in bind['karten'].items())}.
+-- PRÜFUNGEN und Zustand wie bei SM1/SS1 (alt -> einspielen, alle da -> „{t} schon eingespielt, nichts geändert“, sonst Abbruch). Eine Transaktion, lock_timeout 3 s, statement_timeout 300 s.
+-- Rücknahme: tools/tests/aus/nachtrag_ruecknahme.sql.
+"""
+    else:
+        s += f"""-- RÜCKNAHME (nur der {cfg['n']} Aufgaben dieses Pakets): löscht sie samt Fehlbildern und Regeln. Bricht ab (nichts geändert), wenn an einer Aufgabe ein Versuch, eine Wiederholung,
+--   Rückmeldung, Mischausgabe, ein Test oder „nicht schwer“ hängt oder wenn die Einheit nicht GENAU 'freigegeben' ist. Einheit kurz auf 'geprueft' und zurück (aufgabe_schutz); Einheitszeile danach unverändert.
+"""
+    return s
+
+
 def aufgaben_paket(pk, modus, erwartet=None):
     cfg = PAKETE[pk]
     t = cfg['titel']
@@ -158,6 +227,12 @@ def aufgaben_paket(pk, modus, erwartet=None):
     ruecknahme = modus == 'ruecknahme'
     probe = modus == 'probe'
     s = kopf(pk, modus, z, bind)
+    vorh_check = '''  for r in select * from jsonb_to_recordset(v_bind->'vorhanden') as y(k text, e bigint, r int, f jsonb) loop
+    if not exists (select 1 from schule.aufgabe t where t.einheit_id = r.e and t.reihenfolge = r.r and t.pool = 'uebung' and t.freigegeben
+                    and t.frage->>'text' in (select jsonb_array_elements_text(r.f))) then
+      fehler := fehler || format('%s: die eingespielte Aufgabe an Platz %s (Einheit %s) fehlt oder weicht ab', r.k, r.r, r.e); end if;
+  end loop;
+''' if 'quellen' in cfg else ''
     s += f"""do $mp$
 declare
   v_d constant jsonb := $mpj${js}$mpj$::jsonb;
@@ -194,7 +269,7 @@ begin
         fehler := fehler || format('Einheit %s: Etappe %s nicht genau einmal', r.e, q.lz); end if;
     end loop;
   end loop;
-  -- 2. Zustand
+{vorh_check}  -- 2. Zustand
   for r in select * from mp_zeile loop
     select count(*), min(t.id) into v_n, v_id from schule.aufgabe t where t.einheit_id = r.e and t.reihenfolge = r.r;
     if v_n = 0 then continue; end if;
@@ -360,6 +435,13 @@ end $mp$;
   raise notice '{t} zurückgenommen: % Aufgaben samt Fehlbildern gelöscht', cardinality(v_ids);
 end $mp$;
 """
+    if 'quellen' in cfg:   # NACHTRAG: Plätze der 35 eingespielten liegen im Block -> die Block-/Platz<=0-Prüfung entfällt; Zustand je Platz prüft die eigenen 7
+        a_ = s.find("      if exists (select 1 from schule.aufgabe a where a.einheit_id = r.e and a.reihenfolge between r.lo")
+        if a_ >= 0:
+            b_ = s.index("    end loop;", a_)
+            s = s[:a_] + s[b_:]
+        s = s.replace("'runde', None,", "'runde', '52/53',")
+        assert 'Platz <= 0' not in s and 'im Platzblock' not in s
     return s
 
 
@@ -463,6 +545,7 @@ def dateien():
         d[AUS / f'fbr_{name}.sql'] = fbr_paket(modus)
     d[MIG / FBR_MIGRATION] = d[AUS / 'fbr_einspielen.sql']
     for pk, cfg in PAKETE.items():
+        if pk in NOCH_NICHT: continue
         for modus in ('einspielen', 'probe', 'ruecknahme'):
             d[AUS / f'{pk}_{modus}.sql'] = aufgaben_paket(pk, modus)
         d[MIG / cfg['migration']] = d[AUS / f'{pk}_einspielen.sql']

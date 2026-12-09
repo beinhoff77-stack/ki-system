@@ -1,0 +1,205 @@
+{
+ "stand": "2026-12-08",
+ "flug": "SM1",
+ "titel": "Schwere Mehrschritt-Aufgaben (Stufe 3)",
+ "fuer": "Vorrat",
+ "klasse": null,
+ "themen": [
+  "terme.umformen"
+ ],
+ "hinweis": "Paket 2 von mathe-profi. Stufe 3, Art mehrschritt: lange Rechnung mit mehreren Stolpersteinen, kein Knobeln. Im Live-Bestand und im ganzen Vorrat gab es davon null Aufgaben. Nichts eingespielt.",
+ "aufgaben": [
+  {
+   "kennung": "SM1-V013",
+   "thema": "terme.umformen",
+   "lernkarte": "produkte",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 5,
+     "rechnung": "2+3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das einzelne x in 2xy³ nicht als x¹ gezaehlt"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 10,
+     "rechnung": "2+1+3+1+3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Hochzahlen von y mitgezaehlt"
+    }
+   ],
+   "aufgabe": {
+    "l": "produkte",
+    "t": "produkte",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (−3x²y) · (2xy³) · (−x³) · ½. Welche Hochzahl steht am Ende bei x?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "2+1+3",
+    "h": "Zähle für x alle Hochzahlen zusammen. Ein x ohne Hochzahl zählt als 1.",
+    "w": "Zahlen: (−3) · 2 · (−1) · ½ = 3. x: 2 + 1 + 3 = 6. y: 1 + 3 = 4. Ergebnis 3x⁶y⁴."
+   }
+  },
+  {
+   "kennung": "SM1-V014",
+   "thema": "terme.umformen",
+   "lernkarte": "produkte",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 10,
+     "rechnung": "(-2)*(-5)*1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das dritte Minus uebersehen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -8,
+     "rechnung": "(-2)+(-5)+(-1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahlen addiert statt malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "produkte",
+    "t": "produkte",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (−2a³) · (−5ab²) · (−ab). Welche Zahl steht am Ende vor der Potenz?"
+    },
+    "o": {
+     "wert": -10
+    },
+    "c": "(-2)*(-5)*(-1)",
+    "h": "Zähle, wie viele Minuszeichen es sind. Eine ungerade Zahl davon ergibt ein Minus.",
+    "w": "Zahlen: (−2) · (−5) · (−1) = −10. a: 3 + 1 + 1 = 5. b: 2 + 1 = 3. Ergebnis −10a⁵b³."
+   }
+  },
+  {
+   "kennung": "SM1-V015",
+   "thema": "terme.umformen",
+   "lernkarte": "produkte",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 5,
+     "rechnung": "1+3+1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim letzten Faktor v statt v² gelesen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 8,
+     "rechnung": "1+3+2+2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Hochzahlen von u mitgezaehlt"
+    }
+   ],
+   "aufgabe": {
+    "l": "produkte",
+    "t": "produkte",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (4u²v) · (−3uv³) · (⅔v²). Welche Hochzahl steht am Ende bei v?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "1+3+2",
+    "h": "Zähle für jede Variable die Hochzahlen zusammen. Zahlen zählen dabei nicht mit.",
+    "w": "Zahlen: 4 · (−3) · ⅔ = −8. u: 2 + 1 = 3. v: 1 + 3 + 2 = 6. Ergebnis −8u³v⁶."
+   }
+  },
+  {
+   "kennung": "SM1-V016",
+   "thema": "terme.umformen",
+   "lernkarte": "produkte",
+   "stufe": 3,
+   "typ": "Verknüpfen",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 2,
+     "rechnung": "1*(-4)*(-2)/4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minus vor p²q³ nicht mitgezaehlt"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -8,
+     "rechnung": "(-1)*(-4)*(-2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Malnehmen mit ¼ vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "produkte",
+    "t": "produkte",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Vereinfache (−p²q³) · (−4pq) · (−2p³q²) · ¼. Welche Zahl steht am Ende vor der Potenz?"
+    },
+    "o": {
+     "wert": -2
+    },
+    "c": "(-1)*(-4)*(-2)/4",
+    "h": "Erst alle Zahlen samt Vorzeichen, dann p, dann q.",
+    "w": "Zahlen: (−1) · (−4) · (−2) · ¼ = −2. p: 2 + 1 + 3 = 6. q: 3 + 1 + 2 = 6. Ergebnis −2p⁶q⁶."
+   }
+  }
+ ]
+}

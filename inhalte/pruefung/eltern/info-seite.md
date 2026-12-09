@@ -170,7 +170,7 @@ Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.
 
 Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).
 
-**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.
+**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.
 
 **Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.
 
@@ -191,7 +191,7 @@ Hier gibt es zwei verschiedene Dinge, die beide „Stufe“ heißen:
 **Stufe eines Themas im Lehrplan** (das ⓘ bei „Stufe“ führt hierher):
 
 - **Lernen:** Das Kind lernt das Thema neu.
-- **Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Zwei Fehler hintereinander machen die Etappe wieder offen.
+- **Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Mehrere Fehler hintereinander (Zahl in den Einstellungen, Standard zwei) machen die Etappe wieder offen.
 - **Kann er komplett:** abgeschlossen. „Wieder in die Wiederholung“ holt das Thema zurück.
 
 ---

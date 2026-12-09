@@ -1873,7 +1873,7 @@ test('H4/H1: Eltern – „Flug-Nachtest bestanden“ getrennt von „sicher“,
   assert.equal(await a.getByText('sicher', { exact: true }).count(), 0);
   const b = page.locator('.ls-karte', { hasText: 'Runden' });
   await b.getByText('wieder offen', { exact: true }).waitFor();
-  await b.getByText(/War schon gelandet; in der Wiederholung zweimal falsch/).waitFor();
+  await b.getByText(/War schon gelandet; in der Wiederholung mehrfach hintereinander falsch/).waitFor();
 });
 
 test('H7: Texte ohne „Serie“/„Punkte“ – Tipp „zählt nicht als eigene Lösung; unterbricht deine Folge nicht“', async (t) => {
@@ -1884,7 +1884,7 @@ test('H7: Texte ohne „Serie“/„Punkte“ – Tipp „zählt nicht als eigen
   await page.goto(origin + '/#/info'); await page.locator('#info-lernen > summary').click();
   const info = await page.locator('#main').innerText();
   assert.doesNotMatch(info, /\bSerie\b/);
-  assert.match(info, /Zwei Fehler hintereinander: Die Etappe ist wieder offen/);
+  assert.match(info, /Mehrere Fehler hintereinander \(wie viele, steht in den Einstellungen[^)]*Standard zwei\): Die Etappe ist wieder offen/);
 });
 
 test('H13: Dosierung der Mischkarten – Klasse 5 jede 6., Klasse 8 jede 4., nie mit nur 2 gelandeten, nie bei gewählter Stufe, alle 8 verbraucht, nach Neustart wieder von vorn', async (t) => {
@@ -3425,7 +3425,7 @@ test('WD: Info-Seite (Eltern) und Kindertext – Check-in, unterbrechen, abgeleg
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  for (const s of ['Die Runde am Anfang eines Lerntags heißt Check-in', 'nie die Zahl aller Fälligen', 'Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.',
+  for (const s of ['Die Runde am Anfang eines Lerntags heißt Check-in', 'nie die Zahl aller Fälligen', 'Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.',
     'Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder', 'Check-in: die Wiederholungsrunde am Anfang eines Lerntags.'])
     assert.ok(text.includes(s), 'fehlt: ' + s);
   const kind = await page.evaluate(() => lernWdhErklaert(true).textContent);

@@ -1,0 +1,1480 @@
+{
+ "band": 3,
+ "lektionen": [
+  {
+   "nr": 51,
+   "seite_einstieg": 10,
+   "einstieg": {
+    "thema": "Die Sachinformation zeigt, wie römische Kaiser in der Kaiserzeit Bauprogramme in Griechenland förderten, um das Verhältnis der Griechen zum Imperium zu verbessern und die Bindung an den Kaiser zu stärken. Am Beispiel des Olympieions in Athen wird erklärt, wie ein Bauwerk zum Symbol der Gemeinschaft wurde.",
+    "kernfakten": [
+     "Anfangs gab es Vorbehalte: Manche Römer sahen die Griechen als Feinde, viele Griechen empfanden die Herrschaft als ungerecht.",
+     "In der Kaiserzeit entspannte sich das Verhältnis; Römer reisten als Touristen zu berühmten Stätten nach Griechenland.",
+     "Kaiser wie Augustus und Hadrian betrieben ein Bauprogramm (Bibliotheken, Tempel, Theater) mit politischem Nutzen.",
+     "Der Tempel des Olympischen Zeus in Athen wurde im 6. Jh. v. Chr. von Tyrannen begonnen, wegen der Kosten nicht vollendet und erst im 2. Jh. n. Chr. unter Hadrian fertiggestellt.",
+     "Hadrian orientierte sich an den früheren griechischen Entwürfen; die Griechen dankten ihm mit besonderen Ehren.",
+     "Ein lateinischer Mini-Dialog (Pamphilos und Kallikrates) mit hervorgehobenen Vokabeln ergänzt den Sachtext."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Anhand der Informationen und des lateinischen Dialogs diskutieren, welchem der beiden Athener man sich anschließen würde.",
+     "Aufgabe 2: Diskutieren, ob Architektur als Symbol der Zugehörigkeit Gemeinschaftsgefühl stiften kann; Beispiele dafür sammeln."
+    ]
+   },
+   "seite_wg": 11,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Kompositum defero (de- + fero) mit seinen Bedeutungen",
+     "methode": "Zwei lateinische Beispielsätze mit hervorgehobener Form defertur in unterschiedlichem Kontext",
+     "erkenntnis": "Die Bedeutung des Kompositums ergibt sich aus Präfix und Grundverb, die konkrete Bedeutung aus dem Kontext (übertragen / melden).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Grundbedeutung des Kompositums und Stammformen erschließen",
+       "loesungsart": "Ableitung aus Präfix und Simplex, Formulierung"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Den beiden Sätzen die passende Bedeutung (übertragen/melden) zuordnen",
+       "loesungsart": "Zuordnung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Komparativ und Superlativ der Adjektive (a-/o- und konsonantische Deklination, Ausnahmen auf -er) sowie Bedeutungen Elativ/'zu'",
+     "methode": "Bildimpuls Türme mit Stufen (altus, altior, altissimus), Wortreihen mit markierten Endungen, Satzpaare mit Übersetzung",
+     "erkenntnis": "Der Komparativ wird mit -ior/-ius, der Superlativ mit -issimus gebildet; Adjektive auf -er bilden -rimus; Steigerungsformen können auch 'ziemlich/zu' bzw. 'sehr/überaus' bedeuten.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutungen der Steigerungsformen aus den Türmen erschließen",
+       "loesungsart": "Erschließen, Formulierung"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bildungsregel für die jeweilige Form formulieren",
+       "loesungsart": "Regelformulierung"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Regel für die Superlativbildung bei Adjektiven auf -er formulieren",
+       "loesungsart": "Regelformulierung aus Beispielen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Zusätzliche Bedeutung der markierten Formen aus der rechten Spalte beschreiben, mit linken Sätzen vergleichen",
+       "loesungsart": "Vergleich, Beschreibung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Adverbbildung aus Adjektiven und Steigerung des Adverbs",
+     "methode": "Zweispaltige Beispiele Adjektiv links, Adverb rechts mit farbiger Markierung; Satzvergleich mit humanius/humanissime",
+     "erkenntnis": "Adverbien werden mit typischen Signalen (-e, -iter) gebildet und lassen sich ebenfalls steigern.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Angeben, welches Wort sich auf die Adjektive links bezieht",
+       "loesungsart": "Zuordnung"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Bestimmen, welches Wort die rosa Formen rechts näher bestimmen, und die Wortart benennen",
+       "loesungsart": "Bestimmen, Benennen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Signale der neuen Wortart beschreiben und Bildung den Deklinationen zuordnen",
+       "loesungsart": "Beschreibung, Zuordnung"
+      },
+      {
+       "buchstabe": "j",
+       "taetigkeit": "Steigerungsformen der neuen Wortart erschließen, Bedeutung und Bildungsregel formulieren",
+       "loesungsart": "Erschließen, Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 52,
+   "seite_einstieg": 14,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt die Romanisierung des Westens, besonders Galliens: Infrastruktur, Städtebau, Bürgerrecht für gallische Adlige und der Kaiserkult als Bindeglied zum Reich. Sie zeigt auch den Widerstand (Aufstand) und das Verschmelzen keltischer und römischer Kultur.",
+    "kernfakten": [
+     "Im Westen wurde das Straßensystem ausgebaut und es entstanden Städte nach römischem Vorbild mit Wasserleitungen, Thermen, Theatern, Arenen.",
+     "Seit Kaiser Claudius erhielten viele gallische Adlige das Bürgerrecht und kamen in den Senat.",
+     "Trotz Widerstand (Aufstand im 1. Jh. n. Chr., von Tacitus berichtet) setzte sich die lateinische Sprache durch, woraus später das Französische entstand.",
+     "In Lugdunum (Lyon) fand der Kaiserkult mit Opferfeiern für Kaiser und die Göttin Roma statt (Ara trium Galliarum, von Augustus gegründet).",
+     "Religiöse Verschmelzung zeigt sich z. B. beim Gott Mars Teutates; ein lateinischer Text zeigt die Sicht eines gallischen Adligen auf das Bürgerrecht."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Die Gleichsetzung des Gottes Taranis mit Jupiter belegen, indem man die Statuette beschreibt; Abbildungen von S. 32f. helfen.",
+     "Aufgabe 2: Romanisierung Galliens durch Recherche römischer Bauwerke in Arles, Nîmes und Orange belegen.",
+     "Aufgabe 3: Mithilfe des Textes die Abkürzungen auf der Augustus-Münze entziffern und die Abbildung erläutern."
+    ]
+   },
+   "seite_wg": 15,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Kompositum bzw. Verb volvere (rollen, wälzen) mit mehreren kontextabhängigen Bedeutungen",
+     "methode": "Comicartige Bildszene (Soldaten rollen Stein, Kaiser überlegt, Buchrolle) mit Sprechblasen, in denen volvit steht",
+     "erkenntnis": "Dasselbe Verb hat je nach Kontext verschiedene treffende Übersetzungen (z. B. wälzen, erwägen, aufrollen).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Zur Grundbedeutung 'rollen, wälzen' passende Übersetzungen für die drei Sprechblasen formulieren",
+       "loesungsart": "Übersetzen, Formulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Unregelmäßige Steigerung von Adjektiven (bonus, malus, magnus, parvus, multus) und Adverbbildung dazu",
+     "methode": "Kästen mit Positiv, Komparativ, Superlativ nebeneinander samt Fremdwörtern (Optimist, Pessimist, maximal, minimal, Plural)",
+     "erkenntnis": "Manche Adjektive haben besondere Steigerungsformen; Adverbien zu diesen Formen werden wie bekannt gebildet.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Fremdwörter den Formen im rechten Kasten den im linken zuordnen",
+       "loesungsart": "Zuordnung"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Adverbien zu Superlativ und Komparativ aus den Kästen ableiten",
+       "loesungsart": "Erschließen mit Transfer aus Vorwissen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Ablativus comparationis (Vergleichsablativ)",
+     "methode": "Gallier-Zeichnung mit Sprechblase: zwei Sätze, einer mit quam, einer mit Ablativ (Romanis markiert)",
+     "erkenntnis": "Ein Vergleich kann statt mit quam auch mit dem Ablativ ausgedrückt werden.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Funktion des markierten Ablativs erschließen und übersetzen",
+       "loesungsart": "Erschließen, Übersetzung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 53,
+   "seite_einstieg": 18,
+   "einstieg": {
+    "thema": "Die Sachinformation zeigt Britannien als Eroberungsgebiet am Rand der bekannten Welt und erklärt, warum Siegespropaganda für den Kaiser als Feldherrn so wichtig war.",
+    "kernfakten": [
+     "Britannien galt als Ende der Welt; seine Eroberung war für Kaiser eine prestigeträchtige, jahrhundertelange Aufgabe.",
+     "Die Briten wehrten sich gegen römische Fremdherrschaft; die keltischen Priester (Druiden) galten als Drahtzieher des Widerstands, die Insel Mona war ein wichtiges Heiligtum.",
+     "Vom Kaiser erwartete man militärische Tüchtigkeit und Sieghaftigkeit; nach römischer Vorstellung genügte seine göttliche Macht (numen) zur Inspiration der Generäle.",
+     "Siege wurden in Rom durch Triumphzüge und Triumphbögen gefeiert, auf Münzen im ganzen Reich verbreitet.",
+     "Ein lateinischer Text (Die Insel der Druiden) schildert Römer, die auf der Insel Mona auf kämpfende Britannier treffen."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Recherchieren, welche Kaiser (Augustus, Claudius, Nero, Domitian, Hadrian) welche Etappen der Eroberung Britanniens vertraten.",
+     "Aufgabe 2: Die Worte 'De Britannis' und die Abbildung auf der Claudius-Münze erläutern.",
+     "Aufgabe 3: Die Haltung der Römer zu den Barbaren am Sarkophagrelief untersuchen und Rückschlüsse zur Bedeutung der Siegespropaganda ziehen."
+    ]
+   },
+   "seite_wg": 19,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Kompositum superesse (und Stammformen) mit mehreren Bedeutungen",
+     "methode": "Bildimpuls mit Feldherr und Sprechblase mit drei Beispielsätzen (superest, supererimus, superserit)",
+     "erkenntnis": "Die Bedeutung eines Kompositums ergibt sich aus Präfix plus Simplex; unterschiedliche Kontexte (mit Dativ usw.) führen zu unterschiedlichen Bedeutungen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Grundbedeutung von superesse erschließen und Stammformen nennen",
+       "loesungsart": "Erschließen, Nennen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Den drei Sätzen die passenden Bedeutungen (übrig sein, überleben mit Dativ, im Überfluss vorhanden sein) zuordnen",
+       "loesungsart": "Zuordnung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G",
+     "eingefuehrt": "Partizip Futur Aktiv (PFA) mit Bezeichnung der Nachzeitigkeit, Konjugationen, Bildung",
+     "methode": "Kaiser-Zitat mit Futur und Parallelsatz mit markiertem Partizipialausdruck (mox in Britanniam navigaturi) neben Schiffsbild",
+     "erkenntnis": "Das PFA drückt Nachzeitigkeit und aktive Handlung aus und wird aus dem Stamm des PPP mit -ur- gebildet.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutung des Partizipialausdrucks erschließen, Zeitverhältnis und Genus verbi angeben, Konjugationen nennen",
+       "loesungsart": "Erschließen, Bestimmen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Ganzen Satz übersetzen und passende Formulierungen für den Partizipialausdruck finden",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Bildung des neuen Partizips beschreiben",
+       "loesungsart": "Beschreibung / Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "WH",
+     "eingefuehrt": "Wiederholung: Partizipialkonstruktionen (PC, Abl. abs.) und Übersetzungsmöglichkeiten",
+     "methode": "Vier Sätze mit markierten Partizipien (subiectis, subiectos, petentes, auctum), dann ein fünfter Satz mit PFA-Bezug",
+     "erkenntnis": "Partizipien lassen sich nach Tempus, Genus verbi, Funktion (PC oder Abl. abs.) bestimmen und mit Beiordnung, Adverbialsatz oder Präpositionalausdruck wiedergeben.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Markierte Partizipien nach Tempus und Genus verbi bestimmen und PC oder Abl. abs. unterscheiden",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Inhalt jedes Partizipialausdrucks angeben",
+       "loesungsart": "Formulierung"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Übrigen Satz übersetzen und Partizipialausdruck mit den drei Möglichkeiten einfügen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Bezug des Partizipialausdrucks in Satz (5) angeben und mit (1)-(4) vergleichen, übersetzen",
+       "loesungsart": "Vergleich, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Auf S. 19 war die Aufgabe c am unteren Rand leicht abgeschnitten, aus dem Folgeabschnitt rekonstruiert."
+  },
+  {
+   "nr": 54,
+   "seite_einstieg": 22,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt Kaiser als Wächter der Sitten am Beispiel der Verbannung des Dichters Ovid ans Schwarze Meer (Tomi) und der Sittengesetzgebung des Augustus.",
+    "kernfakten": [
+     "Augustus bestrafte Ehebruch und stellte Ehelosigkeit und Kinderreichtum unter Anreize; Nachfolger setzten dies fort.",
+     "Ovid wurde nach Tomi verbannt; er nennt als Gründe ein Gedicht (carmen) und einen Fehler (error); die wahren Gründe sind unklar.",
+     "Auch Kaiser Tiberius begnadigte Ovid nicht, obwohl dieser sich brieflich bemühte.",
+     "Ovid schildert Leben und Landschaft in der Ferne als hart, rau, öde und die Menschen als barbarisch.",
+     "Spätere Kaiser (Titus, Vespasian, Domitian als Censor perpetuus) übernahmen die Sittenaufsicht und stärkten damit ihre Macht."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Herausfinden, in welchen Werken Ovids (außer den Metamorphosen) es um seine Verbannung geht.",
+     "Aufgabe 2: Beurteilen, ob Ovid mit der Abbildung (getischer Goldhelm) beweisen konnte, dass die Geten Barbaren waren, und Meinung begründen.",
+     "Aufgabe 3: Inhalt der lex Iulia recherchieren und mit Artikel 2 Absatz 1 des Grundgesetzes vergleichen."
+    ]
+   },
+   "seite_wg": 23,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Neue Vokabeln frigus und tenebrae (Substantive mit Besonderheiten)",
+     "methode": "Bildimpuls (frierender Mann) mit Gedankenblase aus lateinischen Sätzen",
+     "erkenntnis": "Bedeutungen aus Kontext erschließen; tenebrae wird nur im Plural gebraucht.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen von frigus und tenebrae erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Deklination und Genitiv angeben, Besonderheit von tenebrae nennen",
+       "loesungsart": "Bestimmen, Nennen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Partizip Futur Aktiv in der Verbindung mit esse (Infinitiv Futur, AcI nachzeitig)",
+     "methode": "Direkte Rede (Futur) wird in indirekte Rede (AcI) mit laudaturos esse / futurum esse überführt",
+     "erkenntnis": "Der Infinitiv Futur wird aus PFA und esse gebildet; fore ist eine Nebenform von futurum esse.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Form der markierten Ausdrücke in Satz (2) anhand von (1) erschließen",
+       "loesungsart": "Erschließen, Vergleich"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bildung der neuen Form angeben und übersetzen",
+       "loesungsart": "Beschreiben, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "PFA mit einer Form von esse als Ausdruck von Absicht/Plan (coniugatio periphrastica activa)",
+     "methode": "Gedankenblasen von Ovid und Geta mit Sätzen (compositurus sum)",
+     "erkenntnis": "PFA plus esse drückt aus, dass jemand etwas vorhat bzw. im Begriff ist, es zu tun.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Erschließen, was das PFA mit einer Form von esse ausdrückt, und übersetzen",
+       "loesungsart": "Erschließen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "PFA mit esse im Nebensatz (indirekte Frage) mit Konjunktiv, Nachzeitigkeit",
+     "methode": "Satzpaar mit sit und esset, Formen markiert",
+     "erkenntnis": "In der indirekten Frage drückt die Verbindung PFA plus Konjunktiv von esse die Nachzeitigkeit aus.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Art des Nebensatzes bestimmen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Übersetzung der blauen Form erschließen, Zeitverhältnis und Bezug angeben",
+       "loesungsart": "Erschließen, Bestimmen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Bestandteile der blau markierten Form bestimmen",
+       "loesungsart": "Bestimmen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Teilaufgabe d (G1) war am Rand der Zoomaufnahme nur teilweise lesbar."
+  },
+  {
+   "nr": 55,
+   "seite_einstieg": 34,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt Olympia als Kultstätte des Zeus und Austragungsort der Olympischen Spiele dar, mit religiöser und politischer Bedeutung, sowie die Entwicklung der Wettkämpfe.",
+    "kernfakten": [
+     "Die Zeusstatue in Olympia zählte zu den sieben Weltwundern; die Spiele fanden seit 776 v. Chr. alle vier Jahre zu Ehren des Zeus statt.",
+     "Teilnehmen durften nur freigeborene griechische Männer; zunächst gab es nur den Lauf, später weitere Disziplinen (Fünfkampf, Wagenrennen usw.).",
+     "Der Sieger erhielt als Preis einen Olivenzweigkranz und wurde zu Hause gefeiert, teils mit finanziellen Vorteilen.",
+     "Die Spiele waren Teil des Kultes und stifteten Gemeinschaft unter den Griechen; während der Spiele galt der Olympische Friede.",
+     "Die Römer respektierten und förderten den Kult nach der Eroberung Griechenlands.",
+     "Ein lateinischer Text erzählt den Gründungsmythos (Pelops und Wagenrennen gegen König Oinomaos)."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Die abgebildete Statue beschreiben und angeben, woran man den Gott Zeus erkennt.",
+     "Aufgabe 2: Antike und moderne Olympische Spiele vergleichen, Unterschiede und Gemeinsamkeiten erklären."
+    ]
+   },
+   "seite_wg": 35,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Adjektiv gratus (dankbar / willkommen)",
+     "methode": "Bildszene mit jubelndem Sieger und Sprechblase mit Beispielsätzen",
+     "erkenntnis": "Ein Wort kann je nach Satz zwei Bedeutungen haben (aktiv dankbar / passiv willkommen).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Den Sätzen die richtige Bedeutung von gratus (dankbar / willkommen) zuordnen",
+       "loesungsart": "Zuordnung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Gerundium (Verbalsubstantiv) im Genitiv, Dativ, Akkusativ, Ablativ",
+     "methode": "Gegenüberstellung: Infinitiv als Subjekt bzw. Substantiv links, neue Form rechts mit farbiger Markierung (cursus/cursu / currendi, currendo, currendum)",
+     "erkenntnis": "Verben können mit dem Gerundium in Kasusformen eines Substantivs auftreten; die Bildung folgt einem festen Muster (Stamm + -nd- + Endung).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Die zwei Ausdrucksweisen übersetzen und den Unterschied beschreiben",
+       "loesungsart": "Übersetzen, Beschreibung"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Sätze links und rechts übersetzen, Unterschied beschreiben, Verbalsubstantiv erkennen",
+       "loesungsart": "Übersetzen, Erklären"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bildungsregel für die neuen Formen erschließen",
+       "loesungsart": "Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Erweiterungen des Gerundiums (mit Adverb, Objekt, ad + Akkusativ)",
+     "methode": "Drei Beispielsätze mit markierten Erweiterungen",
+     "erkenntnis": "Das Gerundium kann Adverbien, Objekte u. a. bei sich haben; wörtliche Übersetzungen klingen oft sperrig, daher freie Wiedergabe mit Nebensatz oder Infinitivkonstruktion.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Erweiterung der neuen Form jeweils bestimmen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Freie Übersetzung mit Nebensatz oder Infinitivkonstruktion finden",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 56,
+   "seite_einstieg": 38,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt Epidauros als antikes Heiligtum und Kurort des Gottes Asklepios, mit Heilritualen, Tempelschlaf und kulturellem Rahmenprogramm; verbunden damit ein lateinischer Text eines klagenden Patienten.",
+    "kernfakten": [
+     "Bei Krankheit setzte man auf Ärzte und göttliche Hilfe; Epidauros war die berühmteste Heilstätte der Antike mit dem Gott Asklepios.",
+     "Heilungswillige durchliefen Vorbereitung (Reinigung, Opfer) und schliefen im Abaton, in der Hoffnung auf Erscheinung des Gottes im Traum.",
+     "Dankbare Geheilte hinterließen Votivtafeln; auch in Rom gab es das Heiligtum auf der Tiberinsel.",
+     "Epidauros war auch Kurort: Gästehaus mit 160 Zimmern, Theater mit berühmter Akustik, Wettkämpfe, Bibliothek, Badeanlagen.",
+     "Auch Reinigung bei Kult und Heilung spielte eine große Rolle."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Zum römischen Heilgott Äskulap und seinem Heiligtum auf der Tiberinsel recherchieren und angeben, was daraus heute geworden ist.",
+     "Aufgabe 2: Einen Brief des Spenders der abgebildeten Votivtafel verfassen, der seine Heilung schildert."
+    ]
+   },
+   "seite_wg": 39,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Substantiv ratio mit vielen Bedeutungen",
+     "methode": "Begriffsgrafik (Venn-artig) mit Bedeutungsfeldern (Rechnung, Vernunft, Art und Weise, Überlegung) und vier Beispielsätzen",
+     "erkenntnis": "Ein Wort mit breitem Bedeutungsspektrum muss kontextabhängig übersetzt werden.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Sätze mithilfe der Grafik übersetzen, Mehrdeutigkeit angeben",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Basisteil und Genus von ratio angeben",
+       "loesungsart": "Nennen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Irrealer Wunschsatz mit Konjunktiv Imperfekt / Plusquamperfekt (utinam, vellem)",
+     "methode": "Tabelle Wunsch / 'Aber leider ...' mit Beispielsatzpaaren und Karikatur",
+     "erkenntnis": "Unerfüllbare Wünsche stehen im Konjunktiv Imperfekt (Gegenwart) oder Plusquamperfekt (Vergangenheit) mit utinam/vellem.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Formulierungen für den Irrealis finden und übersetzen, Signalwörter nutzen",
+       "loesungsart": "Erschließen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Erfüllbarer Wunsch mit Konjunktiv Präsens (utinam, velim, optare ut)",
+     "methode": "Beispiele mit Asklepios-Bild und Klammerdarstellung der Varianten",
+     "erkenntnis": "Der Konjunktiv Präsens drückt einen erfüllbaren Wunsch aus; Unterschied zu den irrealen Wünschen in G1.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Passende Übersetzung für den Wunsch im Konj. Präs. formulieren",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Unterschied zu den Wünschen in G1 beschreiben",
+       "loesungsart": "Vergleich, Beschreibung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 57,
+   "seite_einstieg": 42,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt Delphi als religiöses und politisches Zentrum der griechischen Welt dar, mit dem Orakel Apollons und der Frage nach der Deutung der Sprüche; ein lateinischer Text zeigt den zweideutigen Orakelspruch für Krösus.",
+    "kernfakten": [
+     "Das Orakel von Delphi, wo die Priesterin Pythia Sprüche des Apollon verkündete, galt als Mittelpunkt der Welt (Omphalos-Stein).",
+     "Griechische Städte errichteten dort Schatzhäuser, um ihre Macht zu zeigen und Weihegaben zu verwahren.",
+     "Die Sprüche waren mehrdeutig und politisch nicht unparteiisch; entscheidend war die kluge Deutung durch die Priester.",
+     "Krösus verlor sein Reich, weil er den Orakelspruch falsch deutete.",
+     "Auch Römer und Kaiser befragten das Orakel; der letzte bekannte Spruch an Kaiser Julian kündet vom Ende des Heiligtums."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Erklären, wofür der Name Krösus sprichwörtlich steht.",
+     "Aufgabe 2: Erklären, inwiefern die Selbsterkenntnis (Nosce te ipsum) ein Schlüssel zur Interpretation der Orakelsprüche sein kann, auch am Beispiel des Krösus.",
+     "Aufgabe 3: Recherchieren, welche Bedeutung der Lorbeer für Delphi hatte."
+    ]
+   },
+   "seite_wg": 43,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "religio (Götterverehrung mit Scheu)",
+     "methode": "Zwei Definitionssätze mit religio",
+     "erkenntnis": "Das lateinische Wort deckt etwas anderes ab als 'Religion' und bezeichnet Scheu vor den Göttern bzw. Götterverehrung.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Erschließen, was religio für die Römer bedeutet",
+       "loesungsart": "Erschließen aus Beispielsätzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Konjunktiv Präsens als Aufforderung (Adhortativ, Jussiv) und Verbot (ne + Konjunktiv)",
+     "methode": "Kurzdialoge am Orakel mit Priester-Figur, markierte Formen (petamus, nē cessemus)",
+     "erkenntnis": "Der Konjunktiv Präsens drückt Aufforderung in 1. Pl. und 3. Person aus; Verbote kann man auch mit nē plus Konjunktiv ausdrücken.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Aufforderung an die 1. Pl. erkennen und entsprechend übersetzen",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Aufforderung an die 3. Person erkennen und übersetzen",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Beschreiben, wie Verbote mit dem Konjunktiv ausgedrückt werden (Vergleich mit noli + Infinitiv)",
+       "loesungsart": "Beschreibung / Vergleich"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Indefinitpronomen aliquis, aliqua, aliquid / aliquod",
+     "methode": "Sprechblase des Krösus mit Substantiv- und Adjektivformen (aliquis/aliqui, aliquid/aliquod), farbig markiert",
+     "erkenntnis": "Das Pronomen besteht aus ali- plus Formen von quis/qui; es gibt eine substantivische und adjektivische Verwendung.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Bedeutung der Formen von ali-quis und ali-qui erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Unterschied der Verwendung der rosa und blauen Beispiele erklären",
+       "loesungsart": "Vergleich, Erklärung"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Bausteine des neuen Pronomens nennen",
+       "loesungsart": "Nennen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 58,
+   "seite_einstieg": 46,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt Cumae mit der Sibylle als religiöses Zentrum Italiens neben Delphi dar; sie erklärt die Sibyllinischen Bücher und griechische Einflüsse auf die römische Religion.",
+    "kernfakten": [
+     "Cumae bei Neapel war für die Römer, was Delphi für die Griechen war; die Grotte galt als Eingang zur Unterwelt.",
+     "Die Sibylle sprach Weissagungen, die auf Blättern standen und durcheinanderflogen, wenn man die Grottentür öffnete.",
+     "Die Sibyllinischen Bücher gelangten angeblich nach Rom und wurden in Notlagen befragt.",
+     "Aeneas wurde von der Sibylle in die Unterwelt geführt (lateinischer Text mit Prophezeiung).",
+     "Die Sibyllinischen Bücher waren griechisch; ab dem 5. Jh. v. Chr. verbreitete sich griechische Götterwelt in Rom und wurde mit heimischen Göttern gleichgesetzt."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Wissen, was Aeneas nach der Flucht aus Troja erlebt; Zusammenhang mit dem lateinischen Text erklären.",
+     "Aufgabe 2: Die auf dem Bild dargestellte Situation erläutern, auch die Landschaft einbeziehen.",
+     "Aufgabe 3: Cumae und Delphi vergleichen; Ähnlichkeiten und Unterschiede auflisten."
+    ]
+   },
+   "seite_wg": 47,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G1",
+     "eingefuehrt": "Deponentien (Verben mit passiver Form, aktiver Bedeutung) in Präsens, Imperativ, Infinitiv",
+     "methode": "Bildimpuls Apollon und Sibylle; Gegenüberstellung aktiver Verben (colit, colere) mit Deponens (veretur, vereri) bei gleicher Bedeutung; Zuordnungsaufgabe mit Wortfeldern",
+     "erkenntnis": "Deponentien haben passive Formen, aber aktive Bedeutung; Imperativ und Infinitiv folgen dem Passivmuster.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Gleichbedeutung der Aussagen erkennen, übersetzen, Besonderheit des neuen Verbs angeben",
+       "loesungsart": "Vergleich, Formulierung"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Verben gleicher Person/Numerus/Tempus mit ähnlicher Bedeutung zuordnen; Infinitiv und Konjugation nennen",
+       "loesungsart": "Zuordnung, Nennen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Funktion der Formen von verere nennen und Bildung erklären",
+       "loesungsart": "Bestimmen, Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Deponentien in allen Zeiten (Perfekt, Futur, Plusquamperfekt)",
+     "methode": "Drei lateinische Formen als Beispiele (pollicitus eris, veritus est, precati eramus)",
+     "erkenntnis": "Die Besonderheit gilt für alle Tempora, auch für die mit dem Perfektstamm gebildeten (Partizip plus esse).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Tempus bestimmen und zeigen, dass die Besonderheit für alle Tempora gilt",
+       "loesungsart": "Bestimmen, Erklären"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Die Seite trägt die kombinierte Kennung W und G1 untereinander."
+  },
+  {
+   "nr": 59,
+   "seite_einstieg": 58,
+   "einstieg": {
+    "thema": "Die Sachinformation gibt einen Überblick über die julisch-claudische Dynastie von Augustus bis Nero: Machtstellung des Princeps, Politik und Persönlichkeit der einzelnen Kaiser sowie Cäsarenwahn.",
+    "kernfakten": [
+     "Im Prinzipat war der Kaiser Erster im Staat, die Republik bestand offiziell weiter.",
+     "Tiberius stoppte nach der Varus-Niederlage die Expansion östlich des Rheins und sorgte für Stabilität.",
+     "Caligula galt als selbstherrlich, wollte schon zu Lebzeiten als Gott verehrt werden, ließ Senatoren hinrichten und wurde ermordet.",
+     "Claudius eroberte Britannien und machte es zur Provinz.",
+     "Nero war umstritten: eher Künstler als Politiker, der Brand Roms wurde ihm angelastet, er verfolgte die Christen.",
+     "Große Machtfülle führte bei manchen Kaisern zu Allmachtsfantasien und Verfolgungswahn; die Quellen sind nicht immer objektiv."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Die Statue beschreiben und erläutern, welche Tugenden Caligulas mit dieser Darstellung propagiert werden sollten.",
+     "Aufgabe 2: Den Begriff Caesarenwahn recherchieren und die verrückteste Anekdote über die genannten Kaiser in der Lerngruppe vorstellen."
+    ]
+   },
+   "seite_wg": 59,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G1",
+     "eingefuehrt": "Weitere Deponentien (loqui, queri, proficisci, oriri, uti, consequi) und deren Konjugation",
+     "methode": "Liste von Deponentien mit Bedeutungsangaben rechts; Tabelle mit Fremdwörtern (Querulant, Orient, Utensil, Konsequenz) und Beispielsätzen",
+     "erkenntnis": "Deponentien kennt man an der Passivform bei aktiver Bedeutung; über Fremdwörter erschließt man ihre Bedeutung; man kann ihre Konjugation bestimmen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung der Deponentien anhand der rechten Spalte angeben und Konjugation erschließen",
+       "loesungsart": "Zuordnung, Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Fremdwörter den Umschreibungen zuordnen und so Bedeutung der lateinischen Wörter erschließen",
+       "loesungsart": "Zuordnung, Erschließen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Konjugation der Deponentien angeben",
+       "loesungsart": "Nennen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Partizipien der Deponentien (PFA, PPA, PPP mit aktiver Bedeutung)",
+     "methode": "Bildleiste mit drei Schiffen und Bildunterschriften (profecturus, proficiscens, profectus), dazu Sätze mit markierten Formen",
+     "erkenntnis": "Das PPP der Deponentien hat aktive Bedeutung, PPA und PFA werden wie bei normalen Verben gebildet.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Markierte Formen bestimmen, passende Übersetzung finden und erklären, warum sie bei einem Deponens unerwartet ist",
+       "loesungsart": "Bestimmen, Übersetzen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Markierte Form bestimmen, übersetzen und erklären, wie die Übersetzung den Eigenschaften eines Deponens entspricht",
+       "loesungsart": "Bestimmen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Die Seite trägt die kombinierte Kennung W und G1."
+  },
+  {
+   "nr": 60,
+   "seite_einstieg": 62,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt Kaiser Trajan als Herrscher vor neuen Herausforderungen dar: Expansion, Abgrenzung von Domitians Tyrannei, Meinungsfreiheit und Rechtssicherheit, Christen im Reich.",
+    "kernfakten": [
+     "Etwa 100 Jahre nach Augustus erreichte das Reich unter Trajan seine größte Ausdehnung; die Trajanssäule erinnert daran.",
+     "Trajan grenzte sich innenpolitisch von Domitian ab, der Göttlichkeit gefordert und kritische Autoren verfolgt hatte.",
+     "Unter Trajan galt wieder Meinungsfreiheit und jeder römische Bürger hatte Recht auf einen Prozess.",
+     "Von Nichtrömern wurde das Bekenntnis zum Kaiserkult erwartet, was die Christen in Schwierigkeiten brachte.",
+     "Christen verweigerten Kaiserkult und Staatskult und galten als fremdartig und verdächtig; sie dienten teils als Sündenbock."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Recherchieren, welche Gebiete Trajan eroberte und wofür die Trajanssäule errichtet wurde.",
+     "Aufgabe 2: Einen Brief eines christlichen Zeitgenossen an Plinius verfassen, der dessen Sicht auf Trajan kritisieren könnte.",
+     "Aufgabe 3: Erklären, inwiefern das Graffito mit der griechischen Inschrift ('Alexamenos verehrt seinen Gott') christenfeindlich ist."
+    ]
+   },
+   "seite_wg": 63,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "audere, confidere, reverti (Semideponentien und Deponens)",
+     "methode": "Drei lateinische Verben mit schwebenden deutschen Bedeutungskarten (zurückkehren, vertrauen, wagen) zum Zuordnen",
+     "erkenntnis": "Bedeutung neuer Verben lässt sich über bekannte Wörter (Präfixe, Verwandte) erschließen und begründen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen den drei Verben zuordnen und die Zuordnung begründen",
+       "loesungsart": "Zuordnung mit Begründung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Semideponentien (Halbdeponentien): im Präsensstamm aktiv, im Perfektstamm passivisch gebildet",
+     "methode": "Zwei Sätze-Spalten (Hodie ... / Iam anteā ...) mit Bildimpuls eines Christen; Formen farbig markiert (soleo / solitus sum)",
+     "erkenntnis": "Semideponentien bilden Präsens aktiv, Perfekt mit Partizip plus esse; Bedeutung bleibt aktiv.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Den Begriff Semideponentien erklären",
+       "loesungsart": "Erklärung"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Stammformen von reverti erklären und Unterschied zu Semideponentien oben erläutern",
+       "loesungsart": "Erklärung, Vergleich"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Indefinitpronomen quidam, quaedam, quoddam",
+     "methode": "Wortgruppen mit Formen von quidam im Nominativ und Genitiv",
+     "erkenntnis": "quidam besteht aus qui plus -dam; vor -dam ändert sich -m zu -n bzw. wird angepasst (quendam, quarundam).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bedeutung von quidam erklären und das bekannte Pronomen nennen",
+       "loesungsart": "Erschließen, Nennen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Abweichende Formen angeben und Regel formulieren",
+       "loesungsart": "Regelformulierung"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "quidam deklinieren",
+       "loesungsart": "Deklinationsübung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 61,
+   "seite_einstieg": 66,
+   "einstieg": {
+    "thema": "Die Sachinformation porträtiert Mark Aurel als Philosophen auf dem Kaiserthron, seine Politik, die Bedrohung durch Germanen und Seuchen sowie die Sicherung der Nordgrenze durch den Limes.",
+    "kernfakten": [
+     "Mark Aurel kam gut vierzig Jahre nach Trajan an die Macht und wollte Denken und Handeln in Einklang bringen (Stoa; Selbstbetrachtungen).",
+     "Er stärkte Gesetzgebung und Rechte von Sklaven und Frauen.",
+     "Seine Regierungszeit war von Pest, Überschwemmungen und Barbareneinfällen (Markomannenkriege) geprägt; er verbrachte viel Zeit in Militärlagern.",
+     "Die Menschen suchten Schutz bei den Göttern, manche machten die Christen für das Unheil verantwortlich.",
+     "Der Limes sicherte die Nordgrenze, zunächst mit Palisaden, später mit Mauern, Türmen und Kastellen (z. B. Castra Regina/Regensburg 179 n. Chr.), bot aber keinen vollständigen Schutz."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Beispiele sammeln, wo Mark Aurels Maxime (Selbsterkenntnis und Vorbildfunktion beim Lehren) heute noch beherzigt werden sollte.",
+     "Aufgabe 2: Beispiele recherchieren, wie das römische Rechtssystem Sklaven und Frauen benachteiligte."
+    ]
+   },
+   "seite_wg": 67,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1",
+     "eingefuehrt": "anima und ihre Bedeutungen (Lufthauch, Atem, Seele, Leben)",
+     "methode": "Bildimpuls einer liegenden Gestalt mit Atemhauch",
+     "erkenntnis": "Die Bedeutungen eines Wortes entwickeln sich aus der Grundbedeutung (Bedeutungsentwicklung).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Erklären, wie sich aus 'Lufthauch' die anderen drei Bedeutungen ergeben",
+       "loesungsart": "Erklärung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W2",
+     "eingefuehrt": "experiri, expertus sum (versuchen, erfahren, kennenlernen) und Fremdwort Experte",
+     "methode": "Zwei Karikaturen (Experte) mit Wortform",
+     "erkenntnis": "Fremdwörter helfen, lateinische Wörter und Bedeutungen zu erschließen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Fremdwort Experte mithilfe der drei Bedeutungen von experiri erklären",
+       "loesungsart": "Erklärung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "WH",
+     "eingefuehrt": "Wiederholung der Funktionen von Genitiv und Ablativ (Gen. obiectivus, Abl. instrumenti u. a.)",
+     "methode": "Zwei lateinische Sätze mit farbig markierten Kasusformen",
+     "erkenntnis": "Ein Kasus kann mehrere Funktionen haben; die Funktion ergibt sich aus dem Zusammenhang.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Sätze übersetzen und Funktion der markierten Genitive bzw. Ablative angeben",
+       "loesungsart": "Übersetzen, Bestimmen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Genitivus und Ablativus qualitatis (Kasus der Beschaffenheit)",
+     "methode": "Beispielsätze mit wörtlich und freier Übersetzung (von hervorragender Schönheit / sehr schönes Denkmal)",
+     "erkenntnis": "Genitiv und Ablativ können eine Eigenschaft ausdrücken und werden ähnlich wie Adjektive wiedergegeben.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Gleichbedeutung der beiden Wendungen erkennen, Kasus bestimmen, Satz (2) übersetzen",
+       "loesungsart": "Bestimmen, Übersetzen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Unterschied der Übersetzung beschreiben und zwei Sätze auf beide Arten übersetzen",
+       "loesungsart": "Beschreiben, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Genitivus partitivus (Teilungsgenitiv)",
+     "methode": "Bildimpulse von Mauerwerk mit Sprechblasen und zwei Sätzen mit markierten Genitiven",
+     "erkenntnis": "Der Genitiv kann den Ganzen bezeichnen, von dem ein Teil genommen wird (muri magna copia saxorum).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Kasus der markierten Formen bestimmen, übersetzen und Funktion erklären",
+       "loesungsart": "Bestimmen, Übersetzen, Erklären"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Teilaufgabe c (WH) war im Kopfbereich nur halb sichtbar, Wortlaut sinngemäß ergänzt."
+  },
+  {
+   "nr": 62,
+   "seite_einstieg": 70,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt Konstantin den Großen: Machtkampf um das Reich, Schlacht an der Milvischen Brücke, das Toleranzedikt von Mailand, Gründung Konstantinopels und das Ende des Weströmischen Reiches.",
+    "kernfakten": [
+     "Im 4. Jh. war die Macht auf vier Herrscher verteilt; Konstantin besiegte Maxentius 312 an der Milvischen Brücke.",
+     "Ein Jahr später erließ er das Toleranzedikt von Mailand: Der Staat sollte keine Religion mehr vorschreiben.",
+     "Christliche Quellen stilisieren Konstantin zum christlichen Herrscher; ob er sich taufen ließ, ist unsicher.",
+     "Er gründete Konstantinopel als neue Hauptstadt und baute auch Kirchen.",
+     "Legende: Helena fand das Heilige Kreuz in Jerusalem.",
+     "Das Reich zerfiel in West und Ost; der letzte westliche Kaiser wurde 476 von Odoaker abgesetzt, das Ostreich bestand bis 1453 (Eroberung durch die Türken)."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Den Unterschied zwischen dem Edikt von Mailand und dem des Theodosius erschließen.",
+     "Aufgabe 2: Das Bild beschreiben, Konstantin und Maxentius zeigen und erläutern, wie Konstantin hervorgehoben ist."
+    ]
+   },
+   "seite_wg": 71,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Neue Wörter (columna, exstruere, globus, radius)",
+     "methode": "Bildimpuls: Kaiser plant Denkmal mit Gedankenblasen und Sätzen mit markierten neuen Wörtern",
+     "erkenntnis": "Bedeutung neuer Wörter aus Bild und Kontext sowie Fremdwörtern erschließen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen der neuen Wörter erschließen",
+       "loesungsart": "Erschließen aus Bild und Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "WH",
+     "eingefuehrt": "Wiederholung des Gerundiums (Konstruktion mit Gerundium)",
+     "methode": "Zwei Sätze Konstantins mit markierten Formen (condendi, aedificando)",
+     "erkenntnis": "Gerundiumformen und ihre Erweiterungen angemessen übersetzen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Sätze übersetzen und auf angemessene Wiedergabe der Gerundkonstruktion achten",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G",
+     "eingefuehrt": "Gerundivum (nd-Form) als Verbaladjektiv, in Kongruenz mit dem Substantiv",
+     "methode": "Dieselben Sätze, aber mit Gerundivum (urbis novae condendae, ecclesiis aedificandis), farbig markiert",
+     "erkenntnis": "Das Gerundivum ist ein Verbaladjektiv, das mit seinem Bezugswort kongruiert und sich wie das Gerundium übersetzen lässt.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Sätze wie die WH-Sätze übersetzen und erklären, warum das Gerundivum Verbaladjektiv heißt",
+       "loesungsart": "Übersetzen, Erklären"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 63,
+   "seite_einstieg": 74,
+   "einstieg": {
+    "thema": "Die Sachinformation beschreibt, wie Karl der Große das Reich neu begründete, Kaiser wurde (800) und die Bildung und Wissenschaft förderte (Karolingische Renaissance); der Gedanke der Translatio imperii verbindet ihn mit Rom.",
+    "kernfakten": [
+     "Nach dem Untergang des Weströmischen Reiches (476) erlangte Karl als Frankenkönig die Stellung eines römischen Kaisers.",
+     "Er wollte sein Reich schützen und vergrößern; gegen die heidnischen Sachsen führte er lange Kriege und zerstörte ihr Heiligtum (Irminsul).",
+     "Er unterwarf die Sachsen und führte Kriege in Italien, Spanien und auf dem Balkan; 800 ließ er sich in Rom vom Papst zum Kaiser krönen.",
+     "Man sah darin die Übertragung des Römischen Reiches an die Franken (translatio imperii).",
+     "Karl förderte Bildung: Gelehrte an seinem Hof in Aachen, Abschreiben antiker Schriften, Schriftreform (karolingische Minuskel), Klosterschulen für alle."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Die Abbildung (Krönung/Papst) beschreiben und die dargestellte Szene erläutern.",
+     "Aufgabe 2: Angeben, welches Schriftbeispiel antik und welches mittelalterlich ist, und die Wahl begründen."
+    ]
+   },
+   "seite_wg": 75,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "praesens, pati, edicere (Fortleben in Fremdwörtern: Präsens, Patient, Edikt)",
+     "methode": "Tabelle mit lateinischem Wort, Fremdwort und Umschreibung zum Zuordnen",
+     "erkenntnis": "Fremdwörter bewahren Bedeutung lateinischer Wörter und erleichtern das Erschließen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Fremdwörter den Umschreibungen zuordnen und Bedeutung der lateinischen Wörter erschließen",
+       "loesungsart": "Zuordnung, Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Stammformen von edicere erschließen",
+       "loesungsart": "Bestimmen/Nennen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Gerundivum mit esse (Verpflichtung, passive Notwendigkeit), mit Dativ des Urhebers; Verneinung (non) als Nichtsollen",
+     "methode": "Mönchs-Bild mit Frage 'Was ist zu tun?' und Beispielsätzen mit markierter nd-Form plus est",
+     "erkenntnis": "Gerundivum plus esse drückt ein Müssen/Sollen aus; der Dativ gibt an, wer etwas tun muss; Verneinung heißt 'darf nicht'.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Erschließen, wie das Gerundivum mit esse zu übersetzen ist",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Übersetzung erschließen und Funktion des Dativs beschreiben",
+       "loesungsart": "Erschließen, Beschreiben"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Weitere Übersetzungsmöglichkeiten für Sätze (1) und (2) formulieren",
+       "loesungsart": "Formulierung"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Übersetzung des verneinten Gerundivs mit esse erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Prädikatives Gerundivum (Zweckangabe nach Verben wie accipere, dare)",
+     "methode": "Bild Lehrer und Kinder mit zwei Beispielsätzen",
+     "erkenntnis": "Das prädikative Gerundivum drückt nach manchen Verben einen Zweck aus.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Passende Übersetzung für das Gerundivum mit Zweckangabe erschließen",
+       "loesungsart": "Erschließen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 64,
+   "seite_einstieg": 86,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt die Anfänge der griechischen Philosophie vor: Naturphilosophen suchten den Ursprung der Welt durch Beobachtung und Nachdenken statt durch Mythen.",
+    "kernfakten": [
+     "Im 6. Jh. v. Chr. begannen Philosophen, die Welt rational zu erklären; als erster gilt Thales.",
+     "Die Naturphilosophen befassten sich mit Himmelskörpern, Bewegungen, Magnetsteinen und Lebewesen.",
+     "Jeder nannte ein Urprinzip: Thales Wasser, Anaximenes Luft, Pythagoras Zahlen, Heraklit Feuer, Demokrit Atome.",
+     "Ein lateinischer Text zeigt Heraklit als 'Menschenfeind', der lieber mit Kindern spielt als in der Stadt zu diskutieren.",
+     "Die Übersicht stellt die fünf Philosophen mit Gedankenblasen und Datierungen nebeneinander."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Beurteilen, ob die Behauptungen der Naturphilosophen aus heutiger Sicht haltbar sind.",
+     "Aufgabe 2: Zur Aussage aus 'Sofies Welt' (Fragen wichtiger als Antworten) Stellung nehmen (a) und Fragen formulieren, die Philosophen heute stellen könnten (b)."
+    ]
+   },
+   "seite_wg": 87,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "luna und sidus (Himmelserscheinungen)",
+     "methode": "Bildfolge von Himmelsbeobachtern mit Mond, Sternen und Beschriftung",
+     "erkenntnis": "Bedeutungen aus dem Bild erschließen; Genitiv und Genus von sidus kennen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen von luna und sidus mithilfe der Bilder erschließen",
+       "loesungsart": "Erschließen aus Bild"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Genitiv und Genus von sidus nennen",
+       "loesungsart": "Nennen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Verb fieri (werden, geschehen, gemacht werden) als Passiv zu facere",
+     "methode": "Zwei Sprechblasen (Priester, Philosoph) mit facere/fieri-Formen; Ableitung der Konjugation analog zu audire",
+     "erkenntnis": "fieri ersetzt im Präsens-, Futur- und Imperfektsystem die Passivformen von facere und hat weitere Bedeutungen (werden, geschehen).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutung der neuen Formen erschließen, Sätze übersetzen und ersetzte Verbformen angeben",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Konjugation von fieri nach dem Muster der i-Konjugation erschließen",
+       "loesungsart": "Analogiebildung"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Weitere Bedeutungen von fieri aus dem Beispielsatz erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Korrelative Pronomina und Adverbien (tam-quam, tot-quot, talis-qualis, totiens-quotiens)",
+     "methode": "Wortwolke aus Paaren mit q- und t-Wörtern; zwei Beispielsätze in Sprechblasen",
+     "erkenntnis": "Die q-Wörter bilden mit t-Wörtern Entsprechungspaare; beziehen sich aufeinander.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Begriffe der linken und rechten Spalte zu Paaren ordnen und unbekannte Wörter erschließen",
+       "loesungsart": "Zuordnung, Erschließen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Übersetzung der mit q beginnenden Wörter in Verbindung mit ihrem t-Partner erschließen",
+       "loesungsart": "Erschließen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Seite 86 lud erst im zweiten Versuch."
+  },
+  {
+   "nr": 65,
+   "seite_einstieg": 90,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt die Sophisten und Sokrates in Athen: vom nützlichen Wissen zur Frage nach Wahrheit und richtigem Handeln, die sokratische Wende und der Prozess gegen Sokrates.",
+    "kernfakten": [
+     "Mit der Demokratie in Athen entstanden die Sophisten, Wanderlehrer, die gegen Geld anwendbares Wissen (z. B. Redekunst) lehrten.",
+     "Protagoras: 'Der Mensch ist das Maß aller Dinge', es gibt keine Wahrheit, nur Meinungen.",
+     "Sokrates wollte Wahrheit finden; er führte seine Gesprächspartner durch Fragen dazu, ihr eigenes Wissen zu prüfen.",
+     "399 v. Chr. wurde Sokrates wegen Gottlosigkeit und Verführung der Jugend zum Tod verurteilt und trank den Schierlingsbecher.",
+     "Sokratische Wende: Er stellte als erster ethische Fragen (Was ist gut, was ist böse?) und führte den sokratischen Dialog."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Haltung und Mimik der Personen am Gemälde beschreiben und erläutern, wie der Satz 'Unrecht erleiden ist besser als Unrecht tun' dazu passt.",
+     "Aufgabe 2: Erläutern, inwiefern die Haltung 'Ich weiß, dass ich nichts weiß' die Bereitschaft zur Erkenntnis fördert."
+    ]
+   },
+   "seite_wg": 91,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "differre und praeferre (je zwei Bedeutungen)",
+     "methode": "Fünf Sprechblasen mit Sokrates und Schülern, neue Wörter fett",
+     "erkenntnis": "Zwei Komposita mit mehreren Bedeutungen; die Bedeutung hängt vom Kontext ab; prae- plus ferre = vorantragen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Den Bedeutungen (aufschieben, verschieben, sich unterscheiden; vorziehen, zur Schau stellen) die Sätze zuordnen und übersetzen",
+       "loesungsart": "Zuordnung, Übersetzen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Grundbedeutung von praeferre erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Perfektpräsentien (cognovi, memini, odi: Perfektform mit Präsensbedeutung)",
+     "methode": "Gegenüberstellung von Perfekt mit Präsensbedeutung (cognovi = scio, memini = memor sum, odi = amo-Gegenteil); Lernformen im Kasten",
+     "erkenntnis": "Manche Verben haben Perfektformen, die präsentisch übersetzt werden (Zustand als Ergebnis einer Handlung).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutung der fett gedruckten Wörter erschließen und erklären, warum sie Perfektpräsentien heißen",
+       "loesungsart": "Erschließen, Erklären"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Lernformen von memini und odi erklären",
+       "loesungsart": "Erklären"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "NcI (Nominativus cum Infinitivo) bei dicere, tradere, dicitur",
+     "methode": "Gegenüberstellung AcI-Satz links (Homines tradunt Socratem ...) und NcI rechts (Traditur Socrates ...)",
+     "erkenntnis": "Bei Passivformen von Verba dicendi wird das Subjekt des AcI zum Subjekt (Nominativ) des Satzes: NcI.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Sätze der linken Spalte übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Geeignete Übersetzung für die rechte Spalte finden",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Unterschied der markierten Formen rechts zu links beschreiben",
+       "loesungsart": "Vergleich"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Erklären, warum die Konstruktion NcI heißt",
+       "loesungsart": "Erklärung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "In G1 war die Wortreihe zwischen den Abschnitten halb abgeschnitten (cognovi/consuevi/memini/odi)."
+  },
+  {
+   "nr": 66,
+   "seite_einstieg": 94,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt die Stoiker vor, die Glück durch Unabhängigkeit von äußeren Umständen (stoische Ruhe) suchten, und erklärt am Beispiel der Fabel, wie Lebensweisheit literarisch vermittelt wird.",
+    "kernfakten": [
+     "Nach Sokrates' Tod entstanden in Athen mehrere Philosophenschulen; die Stoiker trafen sich in der stoa poikile.",
+     "Ziel war die stoische Ruhe: Unabhängigkeit von Schicksalsschlägen, Leidenschaften und Reichtum; zufrieden sein mit dem, was ist.",
+     "Nach stoischer Lehre hat eine göttliche Vernunft alles geschaffen; der Mensch hat Anteil an ihr, Streben nach Weisheit führt zur Erkenntnis.",
+     "In Rom waren Mark Aurel und Seneca (Briefe an Lucilius) berühmte Stoiker.",
+     "Ein lateinischer Fabeltext des Phaedrus (hungrige Hunde) und ein Infokasten zu Fabeln (Einleitung, Handlung, Ergebnis, Lehre) zeigen praktische Lebensweisheit."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Anhand von Inhalt und Struktur des lateinischen Textes zeigen, dass es sich um eine Fabel handelt, und erläutern, inwiefern ihre Lehre den Lehren der Stoiker entspricht.",
+     "Aufgabe 2: Begründen, warum der Doppelherme von Seneca und Sokrates beide gemeinsam dargestellt sind.",
+     "Aufgabe 3: Erklären, inwiefern das Zitat Mark Aurels (alles Widrige willkommen heißen) zur Stoa passt."
+    ]
+   },
+   "seite_wg": 95,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Neue Wörter saevire, iactare, gubernare, philosophia",
+     "methode": "Bildszene Schiff im Sturm mit Sprechblase und Lebensschiff-Metapher",
+     "erkenntnis": "Die Bedeutung der Wörter ergibt sich aus Bild und Satzzusammenhang (Philosophie als Steuerfrau des Lebens).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen der neuen Wörter erschließen",
+       "loesungsart": "Erschließen aus Bild und Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Verallgemeinernde Relativpronomina (quisquis, quidquid, quicumque, quaecumque, quodcumque)",
+     "methode": "Parallele Sätze mit Relativsatz und verallgemeinerndem Pronomen",
+     "erkenntnis": "quisquis wird substantivisch, quicumque meist adjektivisch gebraucht; Bedeutung 'wer auch immer / was auch immer'.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Aussage über quisquis belegen und Bedeutung des Pronomens erschließen",
+       "loesungsart": "Erschließen, Belegen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Aussage über quicumque belegen und Bedeutung erschließen",
+       "loesungsart": "Erschließen, Belegen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Konjunktivischer Relativsatz (final, kausal) mit Wendungen wie idoneus, qui",
+     "methode": "Zwei Beispielsätze (quibus ... instruerentur; qui ... instruere vellet) mit Hervorhebung",
+     "erkenntnis": "Der Konjunktiv im Relativsatz kann Sinnrichtung (final, kausal) geben; es gibt feste Wendungen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Sinnrichtung der Sätze erschließen und geeignete Übersetzung finden (kausal, final)",
+       "loesungsart": "Zuordnung, Übersetzen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Passende Übersetzung für die festen Wendungen (idoneus, qui) erschließen",
+       "loesungsart": "Erschließen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 67,
+   "seite_einstieg": 98,
+   "einstieg": {
+    "thema": "Die Sachinformation stellt die Epikureer vor, die Glück als Lust im Sinn von Schmerzfreiheit und Freiheit von Sorgen und Ängsten sahen, und zeigt den Weg über Cicero in die römische Welt.",
+    "kernfakten": [
+     "Für Epikur ist Lust das höchste Gut, verstanden als Freisein von Schmerz; nicht jedes Vergnügen ist empfehlenswert.",
+     "Man wägt Vergnügen ab und meidet solche, die später Schmerz nach sich ziehen.",
+     "Freiheit von Sorgen suchten die Epikureer im zurückgezogenen Leben mit Freunden im Garten.",
+     "Epikureer hielten die Welt für zufällig aus Atomen entstanden; Götter kümmern sich nicht um die Menschen, daher keine Angst vor Göttern und Strafen.",
+     "Cicero vermittelte griechische Philosophie nach Rom, beurteilte Epikur aber kritisch, da Rückzug ins Privatleben dem römischen Ideal des aktiven Staatsbürgers widersprach.",
+     "Der lateinische Text (Fabel von Stadtmaus und Landmaus) zeigt das Ideal bescheidenen, sicheren Lebens."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Fabula docet auf Deutsch ergänzen und erläutern, wie die Fabel die Lehre der Epikureer widerspiegelt.",
+     "Aufgabe 2: Aus der Sicht eines Epikureers argumentieren, warum es besser sein könnte, eine Party nicht zu besuchen.",
+     "Aufgabe 3: Das Bild beschreiben und erläutern, welche Glücksvorstellung hier kritisiert wird."
+    ]
+   },
+   "seite_wg": 99,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Wörter mit Familienanschluss: offerre, inscribere, sensus (Komposita und Wortfamilien)",
+     "methode": "Drei Illustrationen (Geschenk, Meißel/Inschrift, Sinnesorgane) mit lateinischem Wort",
+     "erkenntnis": "Komposita lassen sich aus Präfix und Grundverb erschließen; Wortarten und Stammformen kennen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung erschließen und erklären, wie die Wörter zusammengesetzt sind",
+       "loesungsart": "Erschließen, Erklären"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Wortart nennen und bei Verben Stammformen angeben",
+       "loesungsart": "Nennen"
+      }
+     ],
+     "verweise": "Verweis auf S. 134 (Grammatikteil)"
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Potentialis (Konjunktiv Präsens/Perfekt im Hauptsatz als vorsichtige Möglichkeit)",
+     "methode": "Lateinische Beispielsätze links, deutsche Übersetzung mit hervorgehobenen Modalwörtern (wohl, dürfte, könnte) rechts",
+     "erkenntnis": "Ein Konjunktiv im Hauptsatz kann eine Möglichkeit/Vermutung ausdrücken (Potentialis).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Beschreiben, was der Potentialis ausdrückt",
+       "loesungsart": "Beschreibung / Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Deliberativ (Konjunktiv als Frage der Überlegung, Gegenwart und Vergangenheit)",
+     "methode": "Bildszene Epikureer Petros vor einer Entscheidung mit Gedankenblase 'Quid faciam?' und später 'Quid facerem?'",
+     "erkenntnis": "Der Konjunktiv in Fragen drückt Unsicherheit über die richtige Handlung aus; Tempus bestimmt Gegenwart (Präsens) oder Vergangenheit (Imperfekt).",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Tempus der markierten Konjunktivform bestimmen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Begriff Deliberativ der Gegenwart erklären und geeignete Übersetzung erschließen",
+       "loesungsart": "Erklären, Übersetzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Tempus der Form bestimmen und Übersetzung für den Deliberativ der Vergangenheit finden",
+       "loesungsart": "Bestimmen, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 68,
+   "seite_einstieg": 102,
+   "einstieg": {
+    "thema": "Die Sachinformation behandelt die Renaissance als Wiedergeburt der Antike und den Humanismus mit dem Menschen in der Würde des Mittelpunkts, mit Pico della Mirandola, Erasmus, Petrarca und Leonardo da Vinci.",
+    "kernfakten": [
+     "Etwa 1000 Jahre nach dem Fall Westroms kam es von Italien aus zur Wiedergeburt der Antike (Renaissance).",
+     "Man grenzte sich vom 'finsteren Mittelalter' ab: dessen Menschenbild war auf Gott und das Jenseits ausgerichtet, der Mensch galt als sündhaft.",
+     "Die Renaissance sah den Menschen als großes Wunder, dessen einzigartige Begabungen sich entfalten sollen.",
+     "Programmschrift: Pico della Mirandolas Rede über die Würde des Menschen (1486).",
+     "Der Humanismus stellt den Menschen in den Vordergrund (Petrarca, Erasmus, Leonardo); er umfasst Menschenwürde und Bildungsideal, das heute noch wirkt.",
+     "Ein lateinischer Dialog zwischen altem Mönch und jungem Student zeigt beide Sichten auf den Menschen."
+    ],
+    "aufgaben": [
+     "Aufgabe 1: Recherchieren, was es mit dem Vitruvianischen Menschen auf sich hat, die Abbildung erklären und erläutern, inwiefern sie humanistische Schöpfung ist.",
+     "Aufgabe 2: In der Lerngruppe diskutieren, ob das humanistische Bildungsideal im 21. Jh. als unzeitgemäß kritisiert werden kann."
+    ]
+   },
+   "seite_wg": 103,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Wörter mit Familienanschluss: circumspicere, pulchritudo, alloqui, terrenus, caelestis",
+     "methode": "Wörterwolke aus fünf lateinischen Wörtern ohne Bild",
+     "erkenntnis": "Wortbildung (Präfix, Suffix) erschließt die Bedeutung.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Wortart bestimmen und Deklination bzw. Konjugation angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Bedeutung erschließen und erklären, wie die Wörter zusammengesetzt sind",
+       "loesungsart": "Erschließen, Erklären"
+      }
+     ],
+     "verweise": "Verweis auf S. 134 (Grammatikteil)"
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Relativsatz ohne Bezugswort im Hauptsatz (qui legit ... = wer liest) und Voranstellung des Relativsatzes",
+     "methode": "Beispielsätze (1)-(3) mit Bücherbild; Vergleich der Satzstellung",
+     "erkenntnis": "Ein Relativsatz kann auch ohne Bezugswort stehen; er lässt sich mit 'wer/die, die' wiedergeben und ist gleichbedeutend mit anders aufgebauten Sätzen.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Passende Übersetzungen für Relativsätze ohne Bezugswort erschließen",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Unterschied im Aufbau zwischen Satz (3) und (1) beschreiben",
+       "loesungsart": "Vergleich, Beschreibung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Verschränkter Relativsatz (mit AcI und mit Abl. abs. verschränkt) und relativer Satzanschluss",
+     "methode": "Vergleich zweier Sätze (Demonstrativum mit AcI / Relativpronomen), dann Abl.-abs.-Beispiele, schließlich Hauptsatz-Beispiele mit eis/quibus",
+     "erkenntnis": "Ein Relativpronomen kann zugleich Teil eines AcI oder Abl. abs. sein ('verschränkt'), man übersetzt es mit passender Umstellung.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Die beiden Sätze in Zeile (1) übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Bezeichnung 'mit AcI verschränkter Relativsatz' erklären und eine Übersetzung finden",
+       "loesungsart": "Erklären, Übersetzen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Bezeichnung 'mit Abl. abs. verschränkt' erklären und (3) und (4) übersetzen",
+       "loesungsart": "Erklären, Übersetzen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Besonderheit des Relativsatzes in (6) beschreiben und (5), (6) übersetzen",
+       "loesungsart": "Beschreiben, Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  }
+ ]
+}

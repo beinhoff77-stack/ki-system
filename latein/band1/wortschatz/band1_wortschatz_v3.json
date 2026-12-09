@@ -1,0 +1,3553 @@
+{
+ "schema_version": "1+v2",
+ "quelle": {
+  "titel": "Adeamus! 1, Ausgabe C",
+  "isbn": "978-3-637-01921-8",
+  "lernwortschatz": "S. 150–177",
+  "wortangaben_lektion_25": "S. 144–147",
+  "grammatik": "S. 178–255",
+  "hinweis": "Lernwortlisten 1–24 und ausdrücklich erläuterte Wörter in Lektion 25. Übungsbeispiele sind eigens formuliert."
+ },
+ "lektionen": [
+  {
+   "nummer": 1,
+   "wortschatz": [
+    {
+     "latein": "familia f",
+     "deutsch": "die Familie"
+    },
+    {
+     "latein": "servus m",
+     "deutsch": "der Diener, der Sklave"
+    },
+    {
+     "latein": "serva f",
+     "deutsch": "die Dienerin, die Sklavin"
+    },
+    {
+     "latein": "domina f",
+     "deutsch": "die Herrin; die Hausherrin"
+    },
+    {
+     "latein": "dominus m",
+     "deutsch": "der Herr; der Hausherr"
+    },
+    {
+     "latein": "negōtium n",
+     "deutsch": "die Aufgabe; das Geschäft"
+    },
+    {
+     "latein": "est",
+     "deutsch": "er/sie/es ist; es gibt/findet statt"
+    },
+    {
+     "latein": "amīcus m",
+     "deutsch": "der Freund"
+    },
+    {
+     "latein": "et",
+     "deutsch": "und; auch"
+    },
+    {
+     "latein": "amīca f",
+     "deutsch": "die Freundin"
+    },
+    {
+     "latein": "ubī?",
+     "deutsch": "wo?"
+    },
+    {
+     "latein": "nōn",
+     "deutsch": "nicht"
+    },
+    {
+     "latein": "hīc",
+     "deutsch": "hier"
+    },
+    {
+     "latein": "properāre",
+     "deutsch": "eilen, sich beeilen"
+    },
+    {
+     "latein": "labōrāre",
+     "deutsch": "arbeiten; leiden"
+    },
+    {
+     "latein": "clāmāre",
+     "deutsch": "(laut) rufen, schreien"
+    },
+    {
+     "latein": "sedēre",
+     "deutsch": "sitzen, dasitzen"
+    },
+    {
+     "latein": "gaudēre",
+     "deutsch": "sich freuen, froh sein"
+    },
+    {
+     "latein": "sunt",
+     "deutsch": "sie sind; es gibt/findet statt"
+    },
+    {
+     "latein": "nam",
+     "deutsch": "denn, nämlich"
+    },
+    {
+     "latein": "etiam",
+     "deutsch": "auch; sogar"
+    },
+    {
+     "latein": "ibi",
+     "deutsch": "dort"
+    },
+    {
+     "latein": "dēbēre",
+     "deutsch": "müssen; schulden"
+    },
+    {
+     "latein": "nunc",
+     "deutsch": "nun, jetzt"
+    },
+    {
+     "latein": "sed",
+     "deutsch": "aber; sondern"
+    },
+    {
+     "latein": "cūr?",
+     "deutsch": "warum?"
+    },
+    {
+     "latein": "ōtium n",
+     "deutsch": "die Freizeit, die Ruhe, die Muße"
+    }
+   ],
+   "grammatik": {
+    "themen": "Infinitiv der a- und e-Konjugation, 3. Person, Nominativ der a-/o-Deklination",
+    "lernziel": "Subjekt und Prädikat finden. An -t und -nt sowie dem Nominativ erkennen, wer handelt."
+   }
+  },
+  {
+   "nummer": 2,
+   "wortschatz": [
+    {
+     "latein": "lectus m",
+     "deutsch": "das Bett, die Liege"
+    },
+    {
+     "latein": "cibus m",
+     "deutsch": "die Speise, das Essen; die Nahrung"
+    },
+    {
+     "latein": "cēnāre",
+     "deutsch": "essen, speisen"
+    },
+    {
+     "latein": "vīnum n",
+     "deutsch": "der Wein"
+    },
+    {
+     "latein": "aqua f",
+     "deutsch": "das Wasser"
+    },
+    {
+     "latein": "vocāre",
+     "deutsch": "rufen"
+    },
+    {
+     "latein": "quid?",
+     "deutsch": "was?"
+    },
+    {
+     "latein": "rīdēre",
+     "deutsch": "lachen (über); auslachen"
+    },
+    {
+     "latein": "imperāre",
+     "deutsch": "befehlen, anordnen; herrschen (über)"
+    },
+    {
+     "latein": "pārēre",
+     "deutsch": "gehorchen, folgen"
+    },
+    {
+     "latein": "cessāre",
+     "deutsch": "zögern (zu tun), sich Zeit lassen"
+    },
+    {
+     "latein": "salūtāre",
+     "deutsch": "grüßen, begrüßen"
+    },
+    {
+     "latein": "salvē!",
+     "deutsch": "sei gegrüßt! / grüß dich!"
+    },
+    {
+     "latein": "venīre",
+     "deutsch": "kommen"
+    },
+    {
+     "latein": "audīre",
+     "deutsch": "hören, anhören"
+    },
+    {
+     "latein": "dormīre",
+     "deutsch": "schlafen"
+    },
+    {
+     "latein": "dēspērāre",
+     "deutsch": "verzweifeln, die Hoffnung aufgeben"
+    },
+    {
+     "latein": "tum",
+     "deutsch": "dann, darauf, da; damals"
+    },
+    {
+     "latein": "iam",
+     "deutsch": "schon, bereits"
+    },
+    {
+     "latein": "subitō",
+     "deutsch": "plötzlich"
+    },
+    {
+     "latein": "num?",
+     "deutsch": "etwa?"
+    },
+    {
+     "latein": "aperīre",
+     "deutsch": "öffnen; aufmachen"
+    },
+    {
+     "latein": "intrāre",
+     "deutsch": "betreten, eintreten (in)"
+    },
+    {
+     "latein": "nōn dēbēre",
+     "deutsch": "nicht müssen; nicht dürfen"
+    },
+    {
+     "latein": "salvēte!",
+     "deutsch": "seid gegrüßt! / grüßt euch!"
+    }
+   ],
+   "grammatik": {
+    "themen": "Vokativ, Imperativ, Apposition, i-Konjugation",
+    "lernziel": "Anrede, Befehl und nähere Bezeichnung erkennen. Die dritte Person und den Infinitiv der i-Konjugation bilden."
+   }
+  },
+  {
+   "nummer": 3,
+   "wortschatz": [
+    {
+     "latein": "verbum n",
+     "deutsch": "das Wort"
+    },
+    {
+     "latein": "tacēre",
+     "deutsch": "still sein, schweigen; verschweigen"
+    },
+    {
+     "latein": "rogāre",
+     "deutsch": "fragen; bitten (um)"
+    },
+    {
+     "latein": "respondēre",
+     "deutsch": "antworten"
+    },
+    {
+     "latein": "docēre",
+     "deutsch": "lehren, beibringen, unterrichten"
+    },
+    {
+     "latein": "fābula f",
+     "deutsch": "die Geschichte, die Erzählung; das Theaterstück"
+    },
+    {
+     "latein": "laudāre",
+     "deutsch": "loben"
+    },
+    {
+     "latein": "bene",
+     "deutsch": "gut"
+    },
+    {
+     "latein": "tū",
+     "deutsch": "du"
+    },
+    {
+     "latein": "amāre",
+     "deutsch": "lieben, (gerne) mögen"
+    },
+    {
+     "latein": "cūrāre",
+     "deutsch": "sich kümmern (um), sorgen (für); pflegen"
+    },
+    {
+     "latein": "ego",
+     "deutsch": "ich"
+    },
+    {
+     "latein": "spectāre",
+     "deutsch": "(an)schauen, betrachten"
+    },
+    {
+     "latein": "monēre",
+     "deutsch": "(er)mahnen, erinnern"
+    },
+    {
+     "latein": "amīcōs fābulam docēre",
+     "deutsch": "die Freunde eine Geschichte lehren"
+    },
+    {
+     "latein": "tandem",
+     "deutsch": "endlich, schließlich"
+    },
+    {
+     "latein": "puella f",
+     "deutsch": "das Mädchen"
+    },
+    {
+     "latein": "quis?",
+     "deutsch": "wer?"
+    },
+    {
+     "latein": "autem (nachgestellt)",
+     "deutsch": "aber, jedoch"
+    },
+    {
+     "latein": "semper",
+     "deutsch": "immer"
+    },
+    {
+     "latein": "nārrāre",
+     "deutsch": "erzählen, berichten"
+    },
+    {
+     "latein": "quaesō/quaesumus",
+     "deutsch": "(ich) bitte / wir bitten"
+    },
+    {
+     "latein": "enim (nachgestellt)",
+     "deutsch": "denn, nämlich"
+    }
+   ],
+   "grammatik": {
+    "themen": "1. und 2. Person, Akkusativ der a-/o-Deklination",
+    "lernziel": "Ich, du, wir und ihr aus den Endungen erschließen. Das direkte Objekt vom Subjekt unterscheiden."
+   }
+  },
+  {
+   "nummer": 4,
+   "wortschatz": [
+    {
+     "latein": "Rōmānus m",
+     "deutsch": "der Römer"
+    },
+    {
+     "latein": "dea f",
+     "deutsch": "die Göttin"
+    },
+    {
+     "latein": "deus m",
+     "deutsch": "der Gott"
+    },
+    {
+     "latein": "sacrum n",
+     "deutsch": "das Opfer(tier), Pl. die Opferhandlung"
+    },
+    {
+     "latein": "āra f",
+     "deutsch": "der Altar"
+    },
+    {
+     "latein": "templum n",
+     "deutsch": "der Tempel"
+    },
+    {
+     "latein": "īgnōrāre",
+     "deutsch": "nicht wissen, nicht kennen"
+    },
+    {
+     "latein": "nōn īgnōrāre",
+     "deutsch": "genau wissen, gut kennen"
+    },
+    {
+     "latein": "habēre",
+     "deutsch": "haben; halten"
+    },
+    {
+     "latein": "timēre",
+     "deutsch": "fürchten, sich fürchten; Angst haben"
+    },
+    {
+     "latein": "colere, colō",
+     "deutsch": "bebauen, pflegen; verehren"
+    },
+    {
+     "latein": "emere, emō",
+     "deutsch": "kaufen"
+    },
+    {
+     "latein": "vendere, vendō",
+     "deutsch": "verkaufen"
+    },
+    {
+     "latein": "dīcere, dīcō",
+     "deutsch": "sagen, sprechen, reden"
+    },
+    {
+     "latein": "facere, faciō",
+     "deutsch": "tun, machen, ausführen"
+    },
+    {
+     "latein": "sacra facere",
+     "deutsch": "opfern"
+    },
+    {
+     "latein": "cupere, cupiō (m. Inf.)",
+     "deutsch": "wünschen (zu tun), (haben) wollen, begehren"
+    },
+    {
+     "latein": "novem",
+     "deutsch": "neun"
+    },
+    {
+     "latein": "mīlle",
+     "deutsch": "tausend"
+    },
+    {
+     "latein": "pōscere, pōscō",
+     "deutsch": "fordern"
+    },
+    {
+     "latein": "trēs",
+     "deutsch": "drei"
+    },
+    {
+     "latein": "incendere, incendō",
+     "deutsch": "entflammen, in Brand setzen"
+    },
+    {
+     "latein": "sex",
+     "deutsch": "sechs"
+    },
+    {
+     "latein": "iterum",
+     "deutsch": "wiederum, ein zweites Mal"
+    },
+    {
+     "latein": "certē (Adv.)",
+     "deutsch": "sicher, gewiss"
+    },
+    {
+     "latein": "sī",
+     "deutsch": "wenn, falls"
+    }
+   ],
+   "grammatik": {
+    "themen": "Konsonantische Konjugation mit und ohne i-Erweiterung",
+    "lernziel": "colere und cupere unterscheiden. Bindevokale und Imperative bilden."
+   }
+  },
+  {
+   "nummer": 5,
+   "wortschatz": [
+    {
+     "latein": "theātrum n",
+     "deutsch": "das Theater"
+    },
+    {
+     "latein": "vidēre, videō",
+     "deutsch": "sehen"
+    },
+    {
+     "latein": "lūdus m",
+     "deutsch": "das Spiel; die Schule; Pl. die (Zirkus-)Spiele"
+    },
+    {
+     "latein": "incipere, incipiō",
+     "deutsch": "anfangen, beginnen"
+    },
+    {
+     "latein": "fīlius m",
+     "deutsch": "der Sohn"
+    },
+    {
+     "latein": "effugere, effugiō (m. Akk.)",
+     "deutsch": "(jemandem) entkommen"
+    },
+    {
+     "latein": "mercātor m",
+     "deutsch": "der Händler, der Kaufmann"
+    },
+    {
+     "latein": "senātor m",
+     "deutsch": "der Senator"
+    },
+    {
+     "latein": "gladiātor m",
+     "deutsch": "der Gladiator"
+    },
+    {
+     "latein": "fūr m/f",
+     "deutsch": "der Dieb / die Diebin"
+    },
+    {
+     "latein": "clāmor m",
+     "deutsch": "der Schrei; das Geschrei; der Lärm"
+    },
+    {
+     "latein": "esse, sum",
+     "deutsch": "sein"
+    },
+    {
+     "latein": "adesse, adsum",
+     "deutsch": "da sein; helfen"
+    },
+    {
+     "latein": "abesse, absum",
+     "deutsch": "fort sein, weg sein; fehlen"
+    },
+    {
+     "latein": "retinēre, retineō",
+     "deutsch": "zurückhalten, behalten, festhalten"
+    },
+    {
+     "latein": "turba f",
+     "deutsch": "die (Menschen-)Menge; das Durcheinander, das Gedränge"
+    },
+    {
+     "latein": "amor m",
+     "deutsch": "die Liebe"
+    },
+    {
+     "latein": "dolor m",
+     "deutsch": "der Schmerz"
+    },
+    {
+     "latein": "vīta f",
+     "deutsch": "das Leben, die Lebensweise"
+    },
+    {
+     "latein": "bestia f",
+     "deutsch": "das (wilde) Tier"
+    },
+    {
+     "latein": "līberī m (Pl.)",
+     "deutsch": "die Kinder"
+    },
+    {
+     "latein": "porta f",
+     "deutsch": "die Tür, das Tor, der Eingang"
+    },
+    {
+     "latein": "claudere, claudō",
+     "deutsch": "schließen, einschließen, versperren"
+    },
+    {
+     "latein": "nōn iam",
+     "deutsch": "nicht mehr"
+    }
+   ],
+   "grammatik": {
+    "themen": "Nominativ und Akkusativ der konsonantischen Deklination, esse",
+    "lernziel": "Subjekt und Objekt trotz Stammwechsel erkennen. Esse je nach Verwendung übersetzen."
+   }
+  },
+  {
+   "nummer": 6,
+   "wortschatz": [
+    {
+     "latein": "forum n",
+     "deutsch": "das Forum, der (Markt-)Platz, das Stadtzentrum"
+    },
+    {
+     "latein": "occurrere, occurrō",
+     "deutsch": "entgegenlaufen, -treten, begegnen"
+    },
+    {
+     "latein": "ōrātor m",
+     "deutsch": "der Redner"
+    },
+    {
+     "latein": "flamma f",
+     "deutsch": "die Flamme"
+    },
+    {
+     "latein": "mē (Akk.)",
+     "deutsch": "mich"
+    },
+    {
+     "latein": "fugere, fugiō (m. Akk.)",
+     "deutsch": "fliehen (vor); meiden"
+    },
+    {
+     "latein": "locus m",
+     "deutsch": "der Ort, der Platz, die Stelle"
+    },
+    {
+     "latein": "dare, dō",
+     "deutsch": "geben"
+    },
+    {
+     "latein": "locum dare",
+     "deutsch": "Platz machen"
+    },
+    {
+     "latein": "appropinquāre, appropinquō",
+     "deutsch": "sich nähern, näher kommen"
+    },
+    {
+     "latein": "relinquere, relinquō",
+     "deutsch": "verlassen, zurücklassen"
+    },
+    {
+     "latein": "agere, agō",
+     "deutsch": "tun; handeln, verhandeln; treiben"
+    },
+    {
+     "latein": "negōtia agere",
+     "deutsch": "Geschäfte betreiben"
+    },
+    {
+     "latein": "bestiam agere",
+     "deutsch": "ein (wildes) Tier treiben"
+    },
+    {
+     "latein": "fābulam agere",
+     "deutsch": "ein (Theater-)Stück aufführen"
+    },
+    {
+     "latein": "quid agis?",
+     "deutsch": "wie geht es dir?"
+    },
+    {
+     "latein": "vītam agere",
+     "deutsch": "sein Leben verbringen"
+    },
+    {
+     "latein": "mittere, mittō",
+     "deutsch": "schicken; loslassen, laufen lassen; werfen"
+    },
+    {
+     "latein": "posse, possum",
+     "deutsch": "können; vermögen"
+    },
+    {
+     "latein": "nōndum",
+     "deutsch": "noch nicht"
+    },
+    {
+     "latein": "exspectāre, exspectō",
+     "deutsch": "warten (auf), erwarten"
+    },
+    {
+     "latein": "statim",
+     "deutsch": "sofort, auf der Stelle"
+    },
+    {
+     "latein": "resistere, resistō",
+     "deutsch": "sich widersetzen, Widerstand leisten"
+    },
+    {
+     "latein": "adhūc",
+     "deutsch": "bis jetzt, immer noch"
+    },
+    {
+     "latein": "explicāre, explicō",
+     "deutsch": "erklären"
+    },
+    {
+     "latein": "nūper",
+     "deutsch": "neulich"
+    }
+   ],
+   "grammatik": {
+    "themen": "Dativ als Objekt, posse",
+    "lernziel": "Fragen, wem etwas gilt. Posse mit einem Infinitiv verbinden."
+   }
+  },
+  {
+   "nummer": 7,
+   "wortschatz": [
+    {
+     "latein": "sīgnum n",
+     "deutsch": "das Zeichen; das Feldzeichen"
+    },
+    {
+     "latein": "vincere, vincō",
+     "deutsch": "siegen, besiegen"
+    },
+    {
+     "latein": "praemium n",
+     "deutsch": "die Belohnung, der Lohn; der Preis"
+    },
+    {
+     "latein": "honor m",
+     "deutsch": "die Ehre; das Ehrenamt"
+    },
+    {
+     "latein": "studēre, studeō",
+     "deutsch": "sich bemühen, (tun) wollen; sich (wissenschaftlich) beschäftigen mit, studieren"
+    },
+    {
+     "latein": "vincere studēre",
+     "deutsch": "siegen wollen"
+    },
+    {
+     "latein": "amīcō studēre",
+     "deutsch": "sich um den Freund bemühen"
+    },
+    {
+     "latein": "vix",
+     "deutsch": "kaum, nur mit Mühe"
+    },
+    {
+     "latein": "equus m",
+     "deutsch": "das Pferd"
+    },
+    {
+     "latein": "frūstrā",
+     "deutsch": "vergeblich, umsonst"
+    },
+    {
+     "latein": "dēnique",
+     "deutsch": "schließlich"
+    },
+    {
+     "latein": "petere, petō",
+     "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen"
+    },
+    {
+     "latein": "senex, senis m",
+     "deutsch": "der alte Mann, der Greis"
+    },
+    {
+     "latein": "adulēscēns, adulēscentis m; Gen. Pl. adulēscentium",
+     "deutsch": "der Jugendliche, der junge Mann"
+    },
+    {
+     "latein": "vōx, vōcis f",
+     "deutsch": "die Stimme; das Wort"
+    },
+    {
+     "latein": "crēdere, crēdō",
+     "deutsch": "glauben; vertrauen"
+    },
+    {
+     "latein": "incendium, -ī n",
+     "deutsch": "der Brand, das Feuer"
+    },
+    {
+     "latein": "auctor, auctōris m",
+     "deutsch": "der Urheber, der Gründer, der Schriftsteller"
+    },
+    {
+     "latein": "taberna, -ae f",
+     "deutsch": "der Laden; das Wirtshaus"
+    },
+    {
+     "latein": "forte",
+     "deutsch": "zufällig"
+    },
+    {
+     "latein": "intellegere, intéllegō",
+     "deutsch": "erkennen, verstehen"
+    },
+    {
+     "latein": "comprehendere, comprehendō",
+     "deutsch": "ergreifen, festnehmen; erfassen"
+    },
+    {
+     "latein": "servāre, servō",
+     "deutsch": "retten (vor); bewahren, beschützen"
+    },
+    {
+     "latein": "sollicitāre, sollicitō",
+     "deutsch": "beunruhigen, erregen"
+    },
+    {
+     "latein": "convincere, convincō",
+     "deutsch": "überführen"
+    }
+   ],
+   "grammatik": {
+    "themen": "Genitiv als Attribut, Stamm der konsonantischen Deklination",
+    "lernziel": "Zugehörigkeit ausdrücken. Aus regis den Stamm reg- erschließen."
+   }
+  },
+  {
+   "nummer": 8,
+   "wortschatz": [
+    {
+     "latein": "gaudium, -ī n",
+     "deutsch": "die Freude"
+    },
+    {
+     "latein": "gladius, -ī m",
+     "deutsch": "das Schwert"
+    },
+    {
+     "latein": "arma, -ōrum n (Pl.)",
+     "deutsch": "die Waffen"
+    },
+    {
+     "latein": "supplicium, -ī n",
+     "deutsch": "die Strafe; die Todesstrafe, die Hinrichtung; das Gebet"
+    },
+    {
+     "latein": "populus, -ī m",
+     "deutsch": "das Volk"
+    },
+    {
+     "latein": "exercēre, exerceō",
+     "deutsch": "üben, trainieren"
+    },
+    {
+     "latein": "sē exercēre",
+     "deutsch": "sich üben, trainieren"
+    },
+    {
+     "latein": "carēre, careō",
+     "deutsch": "entbehren, nicht haben; frei sein (von)"
+    },
+    {
+     "latein": "ferrum, -ī n",
+     "deutsch": "das Eisen; die Waffe, das Schwert"
+    },
+    {
+     "latein": "līberāre, līberō",
+     "deutsch": "befreien"
+    },
+    {
+     "latein": "servum līberāre",
+     "deutsch": "einen Sklaven freilassen"
+    },
+    {
+     "latein": "sē",
+     "deutsch": "sich (Akk.)"
+    },
+    {
+     "latein": "afficere, afficiō (m. Abl.)",
+     "deutsch": "versehen (mit)"
+    },
+    {
+     "latein": "dolōribus afficere",
+     "deutsch": "Schmerzen zufügen"
+    },
+    {
+     "latein": "gaudiō afficere",
+     "deutsch": "erfreuen"
+    },
+    {
+     "latein": "honōre afficere",
+     "deutsch": "Ehre erweisen"
+    },
+    {
+     "latein": "suppliciō afficere",
+     "deutsch": "hinrichten"
+    },
+    {
+     "latein": "licet (m. Dat. und Inf.)",
+     "deutsch": "es ist (jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu tun)"
+    },
+    {
+     "latein": "sōlum",
+     "deutsch": "nur"
+    },
+    {
+     "latein": "nōn sōlum …, sed etiam …",
+     "deutsch": "nicht nur …, sondern auch …"
+    },
+    {
+     "latein": "quoque (nachgestellt)",
+     "deutsch": "auch"
+    },
+    {
+     "latein": "recreāre, recreō",
+     "deutsch": "erholen"
+    },
+    {
+     "latein": "sē recreāre",
+     "deutsch": "sich erholen"
+    },
+    {
+     "latein": "corpus, corporis n",
+     "deutsch": "der Körper; der Leichnam"
+    },
+    {
+     "latein": "rārō (Adv.)",
+     "deutsch": "selten"
+    },
+    {
+     "latein": "vulnus, vulneris n",
+     "deutsch": "die Wunde"
+    },
+    {
+     "latein": "vulnus cūrāre",
+     "deutsch": "eine Wunde behandeln"
+    },
+    {
+     "latein": "labor, labōris m",
+     "deutsch": "die Arbeit, die Mühe"
+    },
+    {
+     "latein": "domum",
+     "deutsch": "heim, nach Hause"
+    },
+    {
+     "latein": "dēcēdere, dēcēdō",
+     "deutsch": "(weg-)gehen; sterben"
+    }
+   ],
+   "grammatik": {
+    "themen": "Ablativ des Mittels, Grundes und der Trennung, Neutra der konsonantischen Deklination",
+    "lernziel": "Je nach Kontext mit womit, weshalb oder wovon fragen. Bei Neutra die Übereinstimmung von Nominativ und Akkusativ erkennen."
+   }
+  },
+  {
+   "nummer": 9,
+   "wortschatz": [
+    {
+     "latein": "vestis, vestis f; Gen. Pl. vestium",
+     "deutsch": "das Kleid, die Kleidung"
+    },
+    {
+     "latein": "tunica, -ae f",
+     "deutsch": "die Tunika"
+    },
+    {
+     "latein": "toga, -ae f",
+     "deutsch": "die Toga"
+    },
+    {
+     "latein": "cōnsul, -is m",
+     "deutsch": "der Konsul"
+    },
+    {
+     "latein": "currere, currō",
+     "deutsch": "laufen, rennen"
+    },
+    {
+     "latein": "habitāre, habitō",
+     "deutsch": "wohnen, bewohnen"
+    },
+    {
+     "latein": "dē (m. Abl.)",
+     "deutsch": "von … herab; von, über; um/wegen"
+    },
+    {
+     "latein": "dē amīcō nārrāre",
+     "deutsch": "vom/über den Freund erzählen"
+    },
+    {
+     "latein": "dē amīcīs timēre",
+     "deutsch": "um die Freunde Angst haben"
+    },
+    {
+     "latein": "ad (m. Akk.)",
+     "deutsch": "zu (… hin); bei, an"
+    },
+    {
+     "latein": "per (m. Akk.)",
+     "deutsch": "durch (… hindurch)"
+    },
+    {
+     "latein": "post (m. Akk.)",
+     "deutsch": "nach; hinter"
+    },
+    {
+     "latein": "ē/ex (m. Abl.)",
+     "deutsch": "aus, aus … heraus; von … her"
+    },
+    {
+     "latein": "super (m. Akk.)",
+     "deutsch": "über"
+    },
+    {
+     "latein": "cum (m. Abl.)",
+     "deutsch": "(zusammen) mit"
+    },
+    {
+     "latein": "sine (m. Abl.)",
+     "deutsch": "ohne"
+    },
+    {
+     "latein": "in",
+     "deutsch": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)"
+    },
+    {
+     "latein": "sub",
+     "deutsch": "(m. Akk.) unter (wohin?); (m. Abl.) unter (wo?)"
+    },
+    {
+     "latein": "stāre, stō",
+     "deutsch": "stehen, dastehen"
+    },
+    {
+     "latein": "sermō, sermōnis m",
+     "deutsch": "das Gespräch; die Sprache"
+    },
+    {
+     "latein": "sermōnem habēre (cum)",
+     "deutsch": "ein Gespräch führen (mit)"
+    },
+    {
+     "latein": "abdere, abdō",
+     "deutsch": "verstecken, verbergen"
+    },
+    {
+     "latein": "oculus, -ī m",
+     "deutsch": "das Auge"
+    },
+    {
+     "latein": "āmittere, āmittō",
+     "deutsch": "verlieren"
+    },
+    {
+     "latein": "vīcus, -ī m",
+     "deutsch": "die Gasse; das Dorf"
+    },
+    {
+     "latein": "plēbs, plēbis f",
+     "deutsch": "das (einfache) Volk"
+    },
+    {
+     "latein": "pecūnia, -ae f",
+     "deutsch": "das Geld"
+    },
+    {
+     "latein": "timor, timōris m",
+     "deutsch": "die Angst, die Furcht"
+    },
+    {
+     "latein": "mūtāre, mūtō",
+     "deutsch": "ändern, wechseln, verwandeln"
+    },
+    {
+     "latein": "in lectum sē abdere",
+     "deutsch": "sich im Bett verstecken"
+    }
+   ],
+   "grammatik": {
+    "themen": "Präpositionen mit Akkusativ und Ablativ, besonders in und sub",
+    "lernziel": "Den Kasus nach der Präposition erkennen. Bei in und sub zwischen Ort (Ablativ) und Richtung (Akkusativ) unterscheiden."
+   }
+  },
+  {
+   "nummer": 10,
+   "wortschatz": [
+    {
+     "latein": "possidēre, possideō",
+     "deutsch": "besitzen"
+    },
+    {
+     "latein": "dōnum, -ī n",
+     "deutsch": "das Geschenk"
+    },
+    {
+     "latein": "poena, -ae f",
+     "deutsch": "die Strafe"
+    },
+    {
+     "latein": "poenā/poenīs afficere",
+     "deutsch": "bestrafen"
+    },
+    {
+     "latein": "studium, -ī n",
+     "deutsch": "die Bemühung, das Streben; die (wissenschaftliche) Beschäftigung"
+    },
+    {
+     "latein": "ā/ab (m. Abl.)",
+     "deutsch": "von, von … her, von … weg"
+    },
+    {
+     "latein": "nihil",
+     "deutsch": "nichts"
+    },
+    {
+     "latein": "convenīre, conveniō",
+     "deutsch": "passen; zusammenkommen; treffen"
+    },
+    {
+     "latein": "amīcam convenīre",
+     "deutsch": "eine Freundin treffen"
+    },
+    {
+     "latein": "amīcae convenit",
+     "deutsch": "es passt (zu) der Freundin"
+    },
+    {
+     "latein": "in tabernam convenīre",
+     "deutsch": "im Wirtshaus zusammenkommen"
+    },
+    {
+     "latein": "parentēs, parent(i)um m (Pl.)",
+     "deutsch": "die Eltern"
+    },
+    {
+     "latein": "lībertās, lībertātis f",
+     "deutsch": "die Freiheit"
+    },
+    {
+     "latein": "fortūna, -ae f",
+     "deutsch": "das Schicksal; das Glück"
+    },
+    {
+     "latein": "nōs",
+     "deutsch": "Nom. wir; Akk. uns"
+    },
+    {
+     "latein": "vōs",
+     "deutsch": "Nom. ihr; Akk. euch"
+    },
+    {
+     "latein": "is, ea, id",
+     "deutsch": "dieser; der(jenige); er"
+    },
+    {
+     "latein": "domī",
+     "deutsch": "daheim, zu Hause"
+    },
+    {
+     "latein": "ut",
+     "deutsch": "wie"
+    },
+    {
+     "latein": "grātia, -ae f",
+     "deutsch": "der Dank; die Anmut"
+    },
+    {
+     "latein": "grātiās agere",
+     "deutsch": "danken"
+    },
+    {
+     "latein": "libenter",
+     "deutsch": "gern"
+    },
+    {
+     "latein": "dīligere, dīligō",
+     "deutsch": "lieben, (sehr) schätzen"
+    },
+    {
+     "latein": "itaque",
+     "deutsch": "daher, deshalb"
+    },
+    {
+     "latein": "prōdesse, prōsum, aber: prōdes (-d- nur vor Formen, die mit -e- beginnen)",
+     "deutsch": "nützen"
+    },
+    {
+     "latein": "tamen",
+     "deutsch": "dennoch, jedoch"
+    },
+    {
+     "latein": "haud",
+     "deutsch": "nicht"
+    },
+    {
+     "latein": "paene",
+     "deutsch": "beinahe, fast"
+    }
+   ],
+   "grammatik": {
+    "themen": "Personalpronomen der 1. und 2. Person, is, ea, id",
+    "lernziel": "Das Bezugswort erkennen und den betonten Nominativ sowie die angehängte Präposition in Formen wie mēcum verstehen."
+   }
+  },
+  {
+   "nummer": 11,
+   "wortschatz": [
+    {
+     "latein": "perīculum, -ī n",
+     "deutsch": "die Gefahr"
+    },
+    {
+     "latein": "dēsinere, dēsinō",
+     "deutsch": "ablassen, aufhören"
+    },
+    {
+     "latein": "timēre dēsinō",
+     "deutsch": "ich höre auf, mich zu fürchten"
+    },
+    {
+     "latein": "dēpōnere, dēpōnō",
+     "deutsch": "ablegen, niederlegen"
+    },
+    {
+     "latein": "māgnus, -a, -um",
+     "deutsch": "groß; wichtig"
+    },
+    {
+     "latein": "māgnā vōce",
+     "deutsch": "mit lauter Stimme"
+    },
+    {
+     "latein": "parvus, -a, -um",
+     "deutsch": "klein; gering"
+    },
+    {
+     "latein": "parvā vōce",
+     "deutsch": "mit leiser Stimme"
+    },
+    {
+     "latein": "bonus, -a, -um",
+     "deutsch": "gut"
+    },
+    {
+     "latein": "bonum, -ī n",
+     "deutsch": "das Gute"
+    },
+    {
+     "latein": "bona, -ōrum n (Pl.)",
+     "deutsch": "die Güter"
+    },
+    {
+     "latein": "malus, -a, -um",
+     "deutsch": "böse, schlecht, schlimm"
+    },
+    {
+     "latein": "malum, -ī n",
+     "deutsch": "das Böse, das Übel, das Leid"
+    },
+    {
+     "latein": "vir, virī m",
+     "deutsch": "der Mann"
+    },
+    {
+     "latein": "puer, puerī m",
+     "deutsch": "der Junge, der Bub"
+    },
+    {
+     "latein": "magister, magistrī m",
+     "deutsch": "der Lehrer"
+    },
+    {
+     "latein": "pulcher, pulchra, pulchrum",
+     "deutsch": "schön"
+    },
+    {
+     "latein": "miser, misera, miserum",
+     "deutsch": "arm, unglücklich, erbärmlich"
+    },
+    {
+     "latein": "cōgnōscere, cōgnōscō",
+     "deutsch": "kennenlernen, erkennen; erfahren"
+    },
+    {
+     "latein": "memoria, -ae f",
+     "deutsch": "die Erinnerung; das Gedächtnis"
+    },
+    {
+     "latein": "memoriā comprehendere",
+     "deutsch": "im Gedächtnis behalten"
+    },
+    {
+     "latein": "sūmere, sūmō",
+     "deutsch": "nehmen"
+    },
+    {
+     "latein": "iacēre, iaceō",
+     "deutsch": "liegen"
+    },
+    {
+     "latein": "custōs, custōdis m",
+     "deutsch": "der Wächter"
+    },
+    {
+     "latein": "tempus, temporis n",
+     "deutsch": "die Zeit"
+    },
+    {
+     "latein": "mōs, mōris m",
+     "deutsch": "die Sitte, der Brauch; Pl. auch: der Charakter"
+    },
+    {
+     "latein": "hodiē",
+     "deutsch": "heute"
+    },
+    {
+     "latein": "multī, -ae, -a",
+     "deutsch": "viele"
+    }
+   ],
+   "grammatik": {
+    "themen": "Adjektive der a-/o-Deklination, Attribut und Prädikatsnomen, Substantivierung, Formen auf -(e)r",
+    "lernziel": "Adjektiv und Bezugswort nach Kasus, Numerus und Genus verbinden."
+   }
+  },
+  {
+   "nummer": 12,
+   "wortschatz": [
+    {
+     "latein": "bibere, bibō",
+     "deutsch": "trinken"
+    },
+    {
+     "latein": "saepe",
+     "deutsch": "oft"
+    },
+    {
+     "latein": "mīrus, -a, -um",
+     "deutsch": "erstaunlich, sonderbar, wunderbar"
+    },
+    {
+     "latein": "cōpia, -ae f",
+     "deutsch": "die Menge, der Vorrat; Pl. auch: die Truppen"
+    },
+    {
+     "latein": "cōpia amīcōrum",
+     "deutsch": "eine Menge (an) Freunde(n)"
+    },
+    {
+     "latein": "scelus, sceleris n",
+     "deutsch": "das Verbrechen; der Frevel"
+    },
+    {
+     "latein": "scelus facere",
+     "deutsch": "ein Verbrechen begehen"
+    },
+    {
+     "latein": "parāre, parō",
+     "deutsch": "bereiten; vorbereiten; erwerben; (m. Inf.) vorhaben (, zu tun)"
+    },
+    {
+     "latein": "cēnāre parō",
+     "deutsch": "ich habe vor, zu essen"
+    },
+    {
+     "latein": "ita",
+     "deutsch": "so"
+    },
+    {
+     "latein": "ita est",
+     "deutsch": "so ist es, ja"
+    },
+    {
+     "latein": "dēscendere, dēscendō",
+     "deutsch": "herabsteigen, hinabsteigen"
+    },
+    {
+     "latein": "quaerere, quaerō",
+     "deutsch": "suchen; (ē/ex) (jemanden) fragen"
+    },
+    {
+     "latein": "amīcum quaerere",
+     "deutsch": "den Freund suchen"
+    },
+    {
+     "latein": "ex amīcō quaerere",
+     "deutsch": "den Freund fragen"
+    },
+    {
+     "latein": "invenīre, inveniō",
+     "deutsch": "finden, auffinden; erfinden"
+    },
+    {
+     "latein": "quī, quae, quod",
+     "deutsch": "der, die, das; welcher, welche, welches"
+    },
+    {
+     "latein": "mulier, mulieris f",
+     "deutsch": "die (erwachsene) Frau"
+    },
+    {
+     "latein": "marītus, -ī m",
+     "deutsch": "der Ehemann, der Gatte"
+    },
+    {
+     "latein": "pūgnāre, pūgnō",
+     "deutsch": "kämpfen"
+    },
+    {
+     "latein": "scīre, sciō",
+     "deutsch": "wissen, kennen"
+    },
+    {
+     "latein": "modus, -ī m",
+     "deutsch": "die Art, die Weise; das Maß"
+    },
+    {
+     "latein": "ēiusmodī",
+     "deutsch": "derartig, solche"
+    },
+    {
+     "latein": "ēiusmodī arma",
+     "deutsch": "solche Waffen"
+    },
+    {
+     "latein": "arcessere, arcessō",
+     "deutsch": "herbeirufen, holen, holen lassen"
+    },
+    {
+     "latein": "vinculum, -ī n",
+     "deutsch": "die Fessel"
+    },
+    {
+     "latein": "in vincula dare",
+     "deutsch": "fesseln, in Fesseln legen"
+    }
+   ],
+   "grammatik": {
+    "themen": "Relativsätze und Relativpronomen, substantiviertes Neutrum Plural",
+    "lernziel": "Genus und Numerus vom Bezugswort ableiten. Den Kasus im Relativsatz bestimmen."
+   }
+  },
+  {
+   "nummer": 13,
+   "wortschatz": [
+    {
+     "latein": "via, -ae f",
+     "deutsch": "der Weg, die Straße"
+    },
+    {
+     "latein": "viam facere",
+     "deutsch": "eine Reise machen"
+    },
+    {
+     "latein": "ūnus, -a, -um; Gen. ūnīus, Dat. ūnī",
+     "deutsch": "ein(er), ein einziger"
+    },
+    {
+     "latein": "ūnus ē virīs",
+     "deutsch": "einer von den Männern / der Männer"
+    },
+    {
+     "latein": "accēdere, accēdō",
+     "deutsch": "herbeikommen, herantreten, sich nähern"
+    },
+    {
+     "latein": "ōrātiō, ōrātiōnis f",
+     "deutsch": "die Rede"
+    },
+    {
+     "latein": "ergō",
+     "deutsch": "also, folglich"
+    },
+    {
+     "latein": "urbs, urbis f; Gen. Pl. urbium",
+     "deutsch": "die Stadt, die Großstadt; die Hauptstadt"
+    },
+    {
+     "latein": "compōnere, compōnō",
+     "deutsch": "zusammenstellen; verfassen; ordnen"
+    },
+    {
+     "latein": "indicium, -ī n",
+     "deutsch": "der Beweis"
+    },
+    {
+     "latein": "animus, -ī m",
+     "deutsch": "der Geist, die Gesinnung; der Sinn; der Mut"
+    },
+    {
+     "latein": "in animō habēre",
+     "deutsch": "im Sinn haben, beabsichtigen"
+    },
+    {
+     "latein": "māgnō animō",
+     "deutsch": "mit großem Mut"
+    },
+    {
+     "latein": "pergere, pergō",
+     "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen"
+    },
+    {
+     "latein": "colere, colō, coluī",
+     "deutsch": "bebauen, pflegen; verehren"
+    },
+    {
+     "latein": "arcessere, arcessō, arcessīvī",
+     "deutsch": "herbeirufen, holen, holen lassen"
+    },
+    {
+     "latein": "petere, petō, petīvī",
+     "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen"
+    },
+    {
+     "latein": "cupere, cupiō, cupīvī (m. Inf.)",
+     "deutsch": "wünschen (zu tun), (haben) wollen, begehren"
+    },
+    {
+     "latein": "posse, possum, potuī",
+     "deutsch": "können; vermögen"
+    },
+    {
+     "latein": "esse, sum, fuī",
+     "deutsch": "sein"
+    },
+    {
+     "latein": "abesse, absum, āfuī",
+     "deutsch": "fort sein, weg sein; fehlen"
+    },
+    {
+     "latein": "adesse, adsum, affuī",
+     "deutsch": "da sein; helfen"
+    },
+    {
+     "latein": "prōdesse, prōsum, prōfuī",
+     "deutsch": "nützen"
+    },
+    {
+     "latein": "pater, patris m",
+     "deutsch": "der Vater"
+    },
+    {
+     "latein": "clārus, -a, -um",
+     "deutsch": "berühmt; klar"
+    },
+    {
+     "latein": "diū",
+     "deutsch": "lange (Zeit)"
+    },
+    {
+     "latein": "reprehendere, reprehendō",
+     "deutsch": "tadeln, kritisieren"
+    },
+    {
+     "latein": "perdere, perdō",
+     "deutsch": "vernichten; verderben; verlieren"
+    },
+    {
+     "latein": "scelerātus, -a, -um",
+     "deutsch": "verbrecherisch, frevelhaft; Subst. der Verbrecher"
+    },
+    {
+     "latein": "magis",
+     "deutsch": "mehr"
+    },
+    {
+     "latein": "quam (bei Vergleichen)",
+     "deutsch": "als"
+    },
+    {
+     "latein": "magis … quam",
+     "deutsch": "mehr … als"
+    },
+    {
+     "latein": "verba facere",
+     "deutsch": "sprechen, reden"
+    }
+   ],
+   "grammatik": {
+    "themen": "v- und u-Perfekt, Perfekt von esse und posse",
+    "lernziel": "Den Perfektstamm erkennen und eine abgeschlossene Handlung wiedergeben."
+   }
+  },
+  {
+   "nummer": 14,
+   "wortschatz": [
+    {
+     "latein": "compōnere, compōnō, composuī",
+     "deutsch": "zusammenstellen; verfassen; ordnen"
+    },
+    {
+     "latein": "dēpōnere, dēpōnō, dēposuī",
+     "deutsch": "ablegen, niederlegen"
+    },
+    {
+     "latein": "dēsinere, dēsinō, dēsiī",
+     "deutsch": "ablassen, aufhören"
+    },
+    {
+     "latein": "quaerere, quaerō, quaesīvī",
+     "deutsch": "suchen; (ē/ex) (jemanden) fragen"
+    },
+    {
+     "latein": "coniūnx, coniugis m/f",
+     "deutsch": "der Ehemann / die Ehefrau, der Gatte / die Gattin"
+    },
+    {
+     "latein": "cēna, -ae f",
+     "deutsch": "die (Haupt-)Mahlzeit, das Essen; das Gastmahl"
+    },
+    {
+     "latein": "quia",
+     "deutsch": "weil"
+    },
+    {
+     "latein": "sustinēre, sustineō",
+     "deutsch": "aushalten, ertragen"
+    },
+    {
+     "latein": "nōnne?",
+     "deutsch": "etwa nicht?, denn nicht?"
+    },
+    {
+     "latein": "placēre, placeō",
+     "deutsch": "gefallen"
+    },
+    {
+     "latein": "mihī placet",
+     "deutsch": "mir gefällt / ich beschließe"
+    },
+    {
+     "latein": "hospes, hospitis m",
+     "deutsch": "der Gast; der Gastgeber"
+    },
+    {
+     "latein": "famēs, famis f",
+     "deutsch": "der Hunger"
+    },
+    {
+     "latein": "velle, volō, voluī",
+     "deutsch": "wollen"
+    },
+    {
+     "latein": "nōlle, nōlō, nōluī",
+     "deutsch": "nicht wollen"
+    },
+    {
+     "latein": "mālle, mālō, māluī",
+     "deutsch": "lieber wollen"
+    },
+    {
+     "latein": "frāter, frātris m",
+     "deutsch": "der Bruder"
+    },
+    {
+     "latein": "ecce!",
+     "deutsch": "sieh da!, schau!/seht da!, schaut!"
+    },
+    {
+     "latein": "tam (bei Adj.)",
+     "deutsch": "so"
+    },
+    {
+     "latein": "saevus, -a, -um",
+     "deutsch": "wild, wütend, grimmig"
+    },
+    {
+     "latein": "quondam",
+     "deutsch": "einmal, einst"
+    },
+    {
+     "latein": "īnstituere, īnstituō",
+     "deutsch": "unterrichten; einführen; errichten"
+    },
+    {
+     "latein": "pāx, pācis f",
+     "deutsch": "der Friede"
+    },
+    {
+     "latein": "parcere, parcō (m. Dat.)",
+     "deutsch": "(ver)schonen, sparen"
+    },
+    {
+     "latein": "īrae parcere",
+     "deutsch": "(seinen) Zorn zurückhalten"
+    },
+    {
+     "latein": "furī parcere",
+     "deutsch": "den Dieb verschonen"
+    },
+    {
+     "latein": "pecūniae parcere",
+     "deutsch": "Geld sparen"
+    },
+    {
+     "latein": "īra, -ae f",
+     "deutsch": "der Zorn, die Wut"
+    },
+    {
+     "latein": "māter, mātris f",
+     "deutsch": "die Mutter"
+    },
+    {
+     "latein": "tempus agere",
+     "deutsch": "seine Zeit verbringen"
+    }
+   ],
+   "grammatik": {
+    "themen": "velle, nōlle, mālle im Präsens und Perfekt, nōlī und nōlīte",
+    "lernziel": "Wollen, Nichtwollen und Lieberwollen unterscheiden. Ein Verbot bilden."
+   }
+  },
+  {
+   "nummer": 15,
+   "wortschatz": [
+    {
+     "latein": "condere, condō",
+     "deutsch": "gründen; bestatten"
+    },
+    {
+     "latein": "potentia, -ae f",
+     "deutsch": "die Macht"
+    },
+    {
+     "latein": "cōnspicere, cōnspiciō",
+     "deutsch": "erblicken, sehen"
+    },
+    {
+     "latein": "iter, itíneris n",
+     "deutsch": "die Reise; der Weg, der Marsch"
+    },
+    {
+     "latein": "iter facere",
+     "deutsch": "reisen"
+    },
+    {
+     "latein": "prope",
+     "deutsch": "(Adv.) nahe, in der Nähe; (Präp. m. Akk.) nahe (bei), in der Nähe von"
+    },
+    {
+     "latein": "hūc",
+     "deutsch": "hierher"
+    },
+    {
+     "latein": "dūcere, dūcō",
+     "deutsch": "führen, ziehen"
+    },
+    {
+     "latein": "caelum, -ī n",
+     "deutsch": "der Himmel"
+    },
+    {
+     "latein": "terra, -ae f",
+     "deutsch": "das Land; die Erde"
+    },
+    {
+     "latein": "mōns, montis m; Gen. Pl. montium",
+     "deutsch": "der Berg"
+    },
+    {
+     "latein": "altus, -a, -um",
+     "deutsch": "hoch; tief"
+    },
+    {
+     "latein": "currere, currō, cucurrī",
+     "deutsch": "laufen, rennen"
+    },
+    {
+     "latein": "dare, dō, dedī",
+     "deutsch": "geben"
+    },
+    {
+     "latein": "abdere, abdō, abdidī",
+     "deutsch": "verstecken, verbergen"
+    },
+    {
+     "latein": "condere, condō, condidī",
+     "deutsch": "gründen; bestatten"
+    },
+    {
+     "latein": "parcere, parcō, pepercī (m. Dat.)",
+     "deutsch": "(ver)schonen, sparen"
+    },
+    {
+     "latein": "accēdere, accēdō, accessī",
+     "deutsch": "herbeikommen, herantreten, sich nähern"
+    },
+    {
+     "latein": "cōnspicere, cōnspiciō, cōnspēxī",
+     "deutsch": "erblicken, sehen"
+    },
+    {
+     "latein": "dīcere, dīcō, dīxī",
+     "deutsch": "sagen, sprechen, reden"
+    },
+    {
+     "latein": "dūcere, dūcō, dūxī",
+     "deutsch": "führen, ziehen"
+    },
+    {
+     "latein": "rīdēre, rīdeō, rīsī",
+     "deutsch": "lachen (über); auslachen"
+    },
+    {
+     "latein": "sūmere, sūmō, sūmpsī",
+     "deutsch": "nehmen"
+    },
+    {
+     "latein": "facere, faciō, fēcī",
+     "deutsch": "tun, machen, ausführen"
+    },
+    {
+     "latein": "venīre, veniō, vēnī",
+     "deutsch": "kommen"
+    },
+    {
+     "latein": "invenīre, inveniō, invēnī",
+     "deutsch": "finden, auffinden; erfinden"
+    },
+    {
+     "latein": "vidēre, videō, vīdī",
+     "deutsch": "sehen"
+    },
+    {
+     "latein": "vincere, vincō, vīcī",
+     "deutsch": "siegen, besiegen"
+    },
+    {
+     "latein": "comprehendere, comprehendō, comprehendī",
+     "deutsch": "ergreifen, festnehmen; erfassen"
+    },
+    {
+     "latein": "reprehendere, reprehendō, reprehendī",
+     "deutsch": "tadeln, kritisieren"
+    },
+    {
+     "latein": "tangere, tangō, tétigī",
+     "deutsch": "berühren; erreichen"
+    },
+    {
+     "latein": "vīlla, -ae f",
+     "deutsch": "die Villa, das Landhaus"
+    },
+    {
+     "latein": "superāre, superō",
+     "deutsch": "überwinden; besiegen"
+    },
+    {
+     "latein": "cōnsistere, cōnsistō, cōnstitī",
+     "deutsch": "stehen bleiben; sich aufstellen"
+    },
+    {
+     "latein": "movēre, moveō, mōvī",
+     "deutsch": "bewegen; erregen"
+    },
+    {
+     "latein": "īnferī, -ōrum m",
+     "deutsch": "die (Bewohner der) Unterwelt"
+    },
+    {
+     "latein": "neglegere, néglegō, neglēxī",
+     "deutsch": "vernachlässigen, gering schätzen, nicht beachten"
+    },
+    {
+     "latein": "ut dīcunt",
+     "deutsch": "wie man sagt"
+    }
+   ],
+   "grammatik": {
+    "themen": "Weitere Perfektarten",
+    "lernziel": "s-Perfekt, Reduplikation, Dehnung und unveränderten Stamm unterscheiden."
+   }
+  },
+  {
+   "nummer": 16,
+   "wortschatz": [
+    {
+     "latein": "aperīre, aperiō, aperuī",
+     "deutsch": "öffnen; aufmachen"
+    },
+    {
+     "latein": "dēscendere, dēscendō, dēscendī",
+     "deutsch": "herabsteigen, hinabsteigen"
+    },
+    {
+     "latein": "intellegere, intéllegō, intellēxī",
+     "deutsch": "erkennen, verstehen"
+    },
+    {
+     "latein": "mittere, mittō, mīsī",
+     "deutsch": "schicken; loslassen, laufen lassen; werfen"
+    },
+    {
+     "latein": "respondēre, respondeō, respondī",
+     "deutsch": "antworten"
+    },
+    {
+     "latein": "bellum, -ī n",
+     "deutsch": "der Krieg"
+    },
+    {
+     "latein": "homō, hominis m",
+     "deutsch": "der Mensch"
+    },
+    {
+     "latein": "trādere, trādō, trādidī",
+     "deutsch": "übergeben; überliefern"
+    },
+    {
+     "latein": "fingere, fingō, fīnxī",
+     "deutsch": "formen, gestalten; sich ausdenken, erfinden"
+    },
+    {
+     "latein": "nōmen, nōminis n",
+     "deutsch": "der Name"
+    },
+    {
+     "latein": "terrēre, terreō",
+     "deutsch": "(jemanden) erschrecken"
+    },
+    {
+     "latein": "voluntās, voluntātis f",
+     "deutsch": "der Wille"
+    },
+    {
+     "latein": "nescīre, nesciō",
+     "deutsch": "nicht wissen, nicht kennen"
+    },
+    {
+     "latein": "vīvere, vīvō, vīxī",
+     "deutsch": "leben"
+    },
+    {
+     "latein": "tēctum, -ī n",
+     "deutsch": "das Haus"
+    },
+    {
+     "latein": "ager, agrī m",
+     "deutsch": "der Acker, das Feld; Pl. das Land"
+    },
+    {
+     "latein": "pecus, pecoris n",
+     "deutsch": "das Vieh; Pl. die Viehherde"
+    },
+    {
+     "latein": "alere, alō, aluī",
+     "deutsch": "aufziehen, (er)nähren"
+    },
+    {
+     "latein": "īgnis, īgnis m",
+     "deutsch": "das Feuer"
+    },
+    {
+     "latein": "rapere, rapiō, rapuī",
+     "deutsch": "rauben"
+    },
+    {
+     "latein": "anteā",
+     "deutsch": "vorher, früher"
+    },
+    {
+     "latein": "dolus, -ī m",
+     "deutsch": "die List, die Täuschung"
+    },
+    {
+     "latein": "morbus, -ī m",
+     "deutsch": "die Krankheit"
+    }
+   ],
+   "grammatik": {
+    "themen": "Imperfekt regulärer und wichtiger unregelmäßiger Verben",
+    "lernziel": "Hintergrund, Dauer und Wiederholung im Imperfekt von Ereignissen im Perfekt abgrenzen."
+   }
+  },
+  {
+   "nummer": 17,
+   "wortschatz": [
+    {
+     "latein": "afficere, afficiō, affēcī (m. Abl.)",
+     "deutsch": "versehen (mit)"
+    },
+    {
+     "latein": "crēdere, crēdō, crēdidī",
+     "deutsch": "glauben; vertrauen"
+    },
+    {
+     "latein": "perdere, perdō, perdidī",
+     "deutsch": "vernichten; verderben; verlieren"
+    },
+    {
+     "latein": "pergere, pergō, perrēxī",
+     "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen"
+    },
+    {
+     "latein": "tenēre, teneō",
+     "deutsch": "halten, festhalten"
+    },
+    {
+     "latein": "(in) memoriā tenēre",
+     "deutsch": "in Erinnerung haben, im Gedächtnis behalten"
+    },
+    {
+     "latein": "oportet, oportuit",
+     "deutsch": "es gehört sich, man muss"
+    },
+    {
+     "latein": "mors, mortis f",
+     "deutsch": "der Tod"
+    },
+    {
+     "latein": "torquēre, torqueō, torsī",
+     "deutsch": "foltern, quälen; drehen"
+    },
+    {
+     "latein": "servīre, serviō",
+     "deutsch": "dienen, Sklave sein"
+    },
+    {
+     "latein": "rēx, rēgis m",
+     "deutsch": "der König"
+    },
+    {
+     "latein": "iubēre, iubeō, iūssī (m. Akk.)",
+     "deutsch": "befehlen, anordnen"
+    },
+    {
+     "latein": "vīs, –, –, vim, vī f; Pl. vīrēs, vīrium",
+     "deutsch": "die Kraft, die Gewalt; die Menge; Pl. auch: die Streitkräfte"
+    },
+    {
+     "latein": "sīc",
+     "deutsch": "so, auf diese Weise"
+    },
+    {
+     "latein": "negāre, negō",
+     "deutsch": "leugnen; (m. AcI) sagen, dass nicht"
+    },
+    {
+     "latein": "putāre, putō",
+     "deutsch": "glauben, meinen"
+    },
+    {
+     "latein": "īnstāre, īnstō, īnstitī",
+     "deutsch": "bevorstehen, drohen, bedrängen"
+    },
+    {
+     "latein": "iuvenis, iuvenis m",
+     "deutsch": "der junge Mann"
+    },
+    {
+     "latein": "aureus, -a, -um",
+     "deutsch": "golden; vergoldet"
+    }
+   ],
+   "grammatik": {
+    "themen": "AcI, Dativ des Besitzers",
+    "lernziel": "Akkusativ und Infinitiv in einen dass-Satz übertragen. Den Besitzerdativ natürlich übersetzen."
+   }
+  },
+  {
+   "nummer": 18,
+   "wortschatz": [
+    {
+     "latein": "agere, agō, ēgī",
+     "deutsch": "tun; handeln, verhandeln; treiben"
+    },
+    {
+     "latein": "fugere, fugiō, fūgī (m. Akk.)",
+     "deutsch": "fliehen (vor); meiden"
+    },
+    {
+     "latein": "effugere, effugiō, effūgī (m. Akk.)",
+     "deutsch": "(jemandem) entkommen"
+    },
+    {
+     "latein": "relinquere, relinquō, relīquī",
+     "deutsch": "verlassen, zurücklassen"
+    },
+    {
+     "latein": "resistere, resistō, restitī",
+     "deutsch": "sich widersetzen, Widerstand leisten"
+    },
+    {
+     "latein": "stāre, stō, stetī",
+     "deutsch": "stehen, dastehen"
+    },
+    {
+     "latein": "suscipere, suscipiō, suscēpī",
+     "deutsch": "aufnehmen; auf sich nehmen; unternehmen"
+    },
+    {
+     "latein": "necāre, necō",
+     "deutsch": "töten"
+    },
+    {
+     "latein": "umerus, -ī m",
+     "deutsch": "die Schulter"
+    },
+    {
+     "latein": "socius, -ī m",
+     "deutsch": "der Gefährte, der Kamerad; der Bundesgenosse"
+    },
+    {
+     "latein": "contrā (m. Akk.)",
+     "deutsch": "gegen"
+    },
+    {
+     "latein": "nōnnūllī, -ae, -a",
+     "deutsch": "einige, manche"
+    },
+    {
+     "latein": "cōnstat, cōnstitit",
+     "deutsch": "es steht fest, es ist bekannt"
+    },
+    {
+     "latein": "poēta, -ae m",
+     "deutsch": "der Dichter"
+    },
+    {
+     "latein": "impōnere, impōnō, imposuī",
+     "deutsch": "hineinstellen, auferlegen"
+    },
+    {
+     "latein": "umerīs impōnere",
+     "deutsch": "(jemandem etwas) auf die Schulter legen, aufbürden"
+    },
+    {
+     "latein": "pōnere, pōnō, posuī (in m. Abl.)",
+     "deutsch": "setzen, stellen, legen (auf)"
+    },
+    {
+     "latein": "paucī, -ae, -a",
+     "deutsch": "wenige"
+    },
+    {
+     "latein": "hōra, -ae f",
+     "deutsch": "die Stunde"
+    },
+    {
+     "latein": "saeculum, -ī n",
+     "deutsch": "das Jahrhundert; das Zeitalter"
+    },
+    {
+     "latein": "procul",
+     "deutsch": "in die Ferne, aus der Ferne, fern"
+    },
+    {
+     "latein": "custōdīre, custōdiō",
+     "deutsch": "bewachen, behüten"
+    },
+    {
+     "latein": "intereā",
+     "deutsch": "inzwischen"
+    },
+    {
+     "latein": "profectō",
+     "deutsch": "in der Tat, tatsächlich"
+    }
+   ],
+   "grammatik": {
+    "themen": "Infinitiv Perfekt, Vorzeitigkeit im AcI, Akkusativ der Zeitdauer",
+    "lernziel": "Eine Handlung zeitlich vor dem übergeordneten Verb einordnen. Wie lange? beantworten."
+   }
+  },
+  {
+   "nummer": 19,
+   "wortschatz": [
+    {
+     "latein": "āmittere, āmittō, āmīsī",
+     "deutsch": "verlieren"
+    },
+    {
+     "latein": "bibere, bibō, bibī",
+     "deutsch": "trinken"
+    },
+    {
+     "latein": "convenīre, conveniō, convēnī",
+     "deutsch": "passen; zusammenkommen; treffen"
+    },
+    {
+     "latein": "convincere, convincō, convīcī",
+     "deutsch": "überführen"
+    },
+    {
+     "latein": "pōscere, pōscō, popōscī",
+     "deutsch": "fordern"
+    },
+    {
+     "latein": "augēre, augeō, auxī",
+     "deutsch": "vermehren, vergrößern"
+    },
+    {
+     "latein": "annus, -ī m",
+     "deutsch": "das Jahr"
+    },
+    {
+     "latein": "glōria, -ae f",
+     "deutsch": "der Ruhm, die Ehre"
+    },
+    {
+     "latein": "ingēns; Gen. ingentis",
+     "deutsch": "riesig, gewaltig"
+    },
+    {
+     "latein": "celer, celeris, celere",
+     "deutsch": "schnell"
+    },
+    {
+     "latein": "mortālis, mortāle",
+     "deutsch": "sterblich; Subst. der Sterbliche, der Mensch"
+    },
+    {
+     "latein": "ācer, ācris, ācre",
+     "deutsch": "scharf; heftig, wild"
+    },
+    {
+     "latein": "omnis, omne",
+     "deutsch": "jeder; all; ganz"
+    },
+    {
+     "latein": "incrēdibilis, incrēdibile",
+     "deutsch": "unglaublich"
+    },
+    {
+     "latein": "mēns, mentis f",
+     "deutsch": "der Geist, der Verstand"
+    },
+    {
+     "latein": "-que",
+     "deutsch": "und"
+    },
+    {
+     "latein": "quidem",
+     "deutsch": "zwar, freilich"
+    },
+    {
+     "latein": "nūllus, -a, -um; Gen. nūllīus, Dat. nūllī",
+     "deutsch": "kein"
+    },
+    {
+     "latein": "immō",
+     "deutsch": "im Gegenteil; ja sogar"
+    },
+    {
+     "latein": "nē … quidem",
+     "deutsch": "nicht einmal"
+    },
+    {
+     "latein": "tollere, tollō, sustulī",
+     "deutsch": "hochheben, aufheben; beseitigen, wegnehmen"
+    },
+    {
+     "latein": "gladiō tollere",
+     "deutsch": "mit dem Schwert töten"
+    },
+    {
+     "latein": "dēmittere, dēmittō, dēmīsī",
+     "deutsch": "hinabschicken, sinken lassen"
+    },
+    {
+     "latein": "animum dēmittere",
+     "deutsch": "den Mut sinken lassen"
+    },
+    {
+     "latein": "lūx, lūcis f",
+     "deutsch": "das Licht, das Tageslicht"
+    },
+    {
+     "latein": "caput, capitis n",
+     "deutsch": "das Haupt, der Kopf; die Hauptstadt"
+    }
+   ],
+   "grammatik": {
+    "themen": "Adjektive der konsonantischen Deklination, Zahlen 1–12",
+    "lernziel": "Adjektive trotz unterschiedlicher Endungen zuordnen. Zahlen erkennen."
+   }
+  },
+  {
+   "nummer": 20,
+   "wortschatz": [
+    {
+     "latein": "dēcēdere, dēcēdō, dēcessī",
+     "deutsch": "(weg-)gehen; sterben"
+    },
+    {
+     "latein": "incendere, incendō, incendī",
+     "deutsch": "entflammen, in Brand setzen"
+    },
+    {
+     "latein": "īnstituere, īnstituō, īnstituī",
+     "deutsch": "unterrichten; einführen; errichten"
+    },
+    {
+     "latein": "occurrere, occurrō, occurrī",
+     "deutsch": "entgegenlaufen, -treten, begegnen"
+    },
+    {
+     "latein": "vendere, vendō, vendidī",
+     "deutsch": "verkaufen"
+    },
+    {
+     "latein": "fātum, -ī n",
+     "deutsch": "das Schicksal; das Verhängnis"
+    },
+    {
+     "latein": "auxilium, -ī n",
+     "deutsch": "die Hilfe"
+    },
+    {
+     "latein": "ruere, ruō, ruī",
+     "deutsch": "(sich) stürzen, eilen, rennen"
+    },
+    {
+     "latein": "cēdere, cēdō, cessī",
+     "deutsch": "(weg-)gehen, weichen; nachgeben"
+    },
+    {
+     "latein": "valēre, valeō",
+     "deutsch": "gesund sein; vermögen; Einfluss haben"
+    },
+    {
+     "latein": "valē!/valēte!",
+     "deutsch": "lebe wohl!/lebt wohl!"
+    },
+    {
+     "latein": "nihil valēre",
+     "deutsch": "keinen Einfluss haben, nichts vermögen"
+    },
+    {
+     "latein": "violāre, violō",
+     "deutsch": "verletzen, misshandeln"
+    },
+    {
+     "latein": "dēfendere, dēfendō, dēfendī (ā/ab)",
+     "deutsch": "verteidigen (gegen)"
+    },
+    {
+     "latein": "meus, -a, -um",
+     "deutsch": "mein"
+    },
+    {
+     "latein": "vester, vestra, vestrum",
+     "deutsch": "euer"
+    },
+    {
+     "latein": "tuus, -a, -um",
+     "deutsch": "dein"
+    },
+    {
+     "latein": "noster, nostra, nostrum",
+     "deutsch": "unser"
+    },
+    {
+     "latein": "suus, -a, -um",
+     "deutsch": "sein, ihr"
+    },
+    {
+     "latein": "suī, -ōrum m (Pl.)",
+     "deutsch": "die Seinen / die Ihren"
+    },
+    {
+     "latein": "soror, sorōris f",
+     "deutsch": "die Schwester"
+    },
+    {
+     "latein": "permittere, permittō, permīsī",
+     "deutsch": "erlauben, überlassen"
+    },
+    {
+     "latein": "prohibēre, prohibeō (m. Abl.)",
+     "deutsch": "abhalten (von), hindern (an), verhindern"
+    },
+    {
+     "latein": "necesse est",
+     "deutsch": "es ist nötig"
+    },
+    {
+     "latein": "novus, -a, -um",
+     "deutsch": "neu, neuartig"
+    },
+    {
+     "latein": "mentem āmittere",
+     "deutsch": "den Verstand verlieren"
+    }
+   ],
+   "grammatik": {
+    "themen": "Possessivpronomen, Reflexivpronomen und Reflexivität im AcI",
+    "lernziel": "Das Bezugswort von sē und suus bestimmen."
+   }
+  },
+  {
+   "nummer": 21,
+   "wortschatz": [
+    {
+     "latein": "claudere, claudō, clausī",
+     "deutsch": "schließen, einschließen, versperren"
+    },
+    {
+     "latein": "emere, emō, ēmī",
+     "deutsch": "kaufen"
+    },
+    {
+     "latein": "īnsula, -ae f",
+     "deutsch": "die Insel; das (mehrstöckige) Mietshaus"
+    },
+    {
+     "latein": "praetereā",
+     "deutsch": "außerdem"
+    },
+    {
+     "latein": "ars, artis f; Gen. Pl. artium",
+     "deutsch": "die Kunst; die Fertigkeit, die Geschicklichkeit"
+    },
+    {
+     "latein": "unde?",
+     "deutsch": "woher?"
+    },
+    {
+     "latein": "quō",
+     "deutsch": "wohin?; dorthin (rel. Satzanschluss)"
+    },
+    {
+     "latein": "īre, eō, iī",
+     "deutsch": "gehen"
+    },
+    {
+     "latein": "redīre, redeō, rediī",
+     "deutsch": "zurückgehen, zurückkehren"
+    },
+    {
+     "latein": "adīre, adeō, adiī",
+     "deutsch": "herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen"
+    },
+    {
+     "latein": "abīre, abeō, abiī",
+     "deutsch": "weggehen"
+    },
+    {
+     "latein": "inīre, ineō, iniī",
+     "deutsch": "hineingehen, betreten; beginnen"
+    },
+    {
+     "latein": "praeterīre, praetereō, praeteriī (m. Akk.)",
+     "deutsch": "vorbeigehen; vergehen; übergehen"
+    },
+    {
+     "latein": "bestiās praetereō",
+     "deutsch": "ich gehe an den Tieren vorbei"
+    },
+    {
+     "latein": "fābulam praetereō",
+     "deutsch": "ich übergehe die Geschichte"
+    },
+    {
+     "latein": "subīre, subeō, subiī",
+     "deutsch": "daruntertreten; auf sich nehmen"
+    },
+    {
+     "latein": "accipere, accipiō, accēpī",
+     "deutsch": "annehmen, empfangen, erhalten; vernehmen"
+    },
+    {
+     "latein": "dēlectāre, dēlectō",
+     "deutsch": "erfreuen"
+    },
+    {
+     "latein": "praebēre, praebeō",
+     "deutsch": "geben, gewähren"
+    },
+    {
+     "latein": "nēmō",
+     "deutsch": "niemand"
+    },
+    {
+     "latein": "restituere, restituō, restituī",
+     "deutsch": "wiederherstellen"
+    },
+    {
+     "latein": "sinere, sinō, sīvī",
+     "deutsch": "lassen, zulassen, erlauben"
+    },
+    {
+     "latein": "mentem mūtāre",
+     "deutsch": "(seine) Meinung ändern"
+    }
+   ],
+   "grammatik": {
+    "themen": "īre, Genitiv der Zugehörigkeit",
+    "lernziel": "Formen von gehen erkennen. Zuständigkeit oder Zugehörigkeit ausdrücken."
+   }
+  },
+  {
+   "nummer": 22,
+   "wortschatz": [
+    {
+     "latein": "incipere, incipiō, coepī",
+     "deutsch": "anfangen, beginnen"
+    },
+    {
+     "latein": "cōgnōscere, cōgnōscō, cōgnōvī",
+     "deutsch": "kennenlernen, erkennen; erfahren; Perf. auch: wissen, kennen"
+    },
+    {
+     "latein": "nox, noctis f; Gen. Pl. noctium",
+     "deutsch": "die Nacht"
+    },
+    {
+     "latein": "ārdēre, ārdeō, ārsī",
+     "deutsch": "brennen, glühen"
+    },
+    {
+     "latein": "amōre ārdēre",
+     "deutsch": "vor Liebe brennen"
+    },
+    {
+     "latein": "īrā ārdēre",
+     "deutsch": "vor Zorn glühen"
+    },
+    {
+     "latein": "capere, capiō, cēpī",
+     "deutsch": "nehmen, fangen, ergreifen; einnehmen"
+    },
+    {
+     "latein": "patria, -ae f",
+     "deutsch": "das Vaterland, die Heimat"
+    },
+    {
+     "latein": "mare, maris n; Abl. Sg. marī, Nom./Akk. Pl. maria, Gen. Pl. marium",
+     "deutsch": "das Meer"
+    },
+    {
+     "latein": "errāre, errō",
+     "deutsch": "sich irren, (umher)irren"
+    },
+    {
+     "latein": "ante (m. Akk.)",
+     "deutsch": "vor"
+    },
+    {
+     "latein": "lacrima, -ae f",
+     "deutsch": "die Träne"
+    },
+    {
+     "latein": "cum lacrimīs",
+     "deutsch": "unter Tränen"
+    },
+    {
+     "latein": "pius, -a, -um",
+     "deutsch": "fromm; verantwortungsbewusst, pflichtbewusst"
+    },
+    {
+     "latein": "multā nocte",
+     "deutsch": "tief in der Nacht"
+    },
+    {
+     "latein": "prīmā nocte",
+     "deutsch": "zu Beginn der Nacht"
+    },
+    {
+     "latein": "prīmā lūce",
+     "deutsch": "bei Tagesanbruch"
+    },
+    {
+     "latein": "nūllo modō",
+     "deutsch": "auf keine Weise"
+    },
+    {
+     "latein": "meī, -ōrum m (Pl.)",
+     "deutsch": "die Meinen; meine Leute"
+    },
+    {
+     "latein": "et … et …",
+     "deutsch": "sowohl … als auch …"
+    },
+    {
+     "latein": "ex eō tempore",
+     "deutsch": "seit dieser Zeit"
+    },
+    {
+     "latein": "dē vītā dēcēdere",
+     "deutsch": "aus dem Leben scheiden, sterben"
+    },
+    {
+     "latein": "in mentem venīre",
+     "deutsch": "in den Sinn kommen"
+    }
+   ],
+   "grammatik": {
+    "themen": "Plusquamperfekt, relativer Satzanschluss, Ablativ der Zeit",
+    "lernziel": "Vorvergangenheit ausdrücken und einen relativen Satzanschluss natürlich übersetzen. Wann? beantworten."
+   }
+  },
+  {
+   "nummer": 23,
+   "wortschatz": [
+    {
+     "latein": "sedēre, sedeō, sēdī",
+     "deutsch": "sitzen, dasitzen"
+    },
+    {
+     "latein": "possidēre, possideō, possēdī",
+     "deutsch": "besitzen"
+    },
+    {
+     "latein": "causa, -ae f",
+     "deutsch": "der Grund, die Ursache"
+    },
+    {
+     "latein": "cēterī, -ae, -a",
+     "deutsch": "die übrigen, die anderen"
+    },
+    {
+     "latein": "īnfēlix; Gen. īnfēlīcis",
+     "deutsch": "unglücklich"
+    },
+    {
+     "latein": "superbus, -a, -um",
+     "deutsch": "hochmütig; stolz"
+    },
+    {
+     "latein": "mox",
+     "deutsch": "bald; dann"
+    },
+    {
+     "latein": "umbra, -ae f",
+     "deutsch": "der Schatten"
+    },
+    {
+     "latein": "inter (m. Akk.)",
+     "deutsch": "zwischen; während"
+    },
+    {
+     "latein": "inter sē",
+     "deutsch": "untereinander"
+    },
+    {
+     "latein": "vertere, vertō, vertī",
+     "deutsch": "drehen, (um)wenden"
+    },
+    {
+     "latein": "ferrum in sē vertere",
+     "deutsch": "das Schwert gegen sich (selbst) richten"
+    },
+    {
+     "latein": "oculōs vertere (in)",
+     "deutsch": "seinen Blick wenden, seinen Blick richten (auf)"
+    },
+    {
+     "latein": "-ne",
+     "deutsch": "– (unübersetzte Fragepartikel)"
+    },
+    {
+     "latein": "iūrāre, iūrō",
+     "deutsch": "schwören"
+    },
+    {
+     "latein": "per deōs iūrāre",
+     "deutsch": "bei den Göttern schwören"
+    },
+    {
+     "latein": "lacrimās tenēre",
+     "deutsch": "die Tränen zurückhalten"
+    }
+   ],
+   "grammatik": {
+    "themen": "Futur I der Konjugationen und von esse, Fragesätze",
+    "lernziel": "Unterschiedliche Bildung des Futurs erkennen. Entscheidungs- und Ergänzungsfragen unterscheiden."
+   }
+  },
+  {
+   "nummer": 24,
+   "wortschatz": [
+    {
+     "latein": "dīligere, dīligō, dīlēxī",
+     "deutsch": "lieben, (sehr) schätzen"
+    },
+    {
+     "latein": "rēgnum, -ī n",
+     "deutsch": "die Herrschaft, die Königsherrschaft; das Reich"
+    },
+    {
+     "latein": "rēgnum tenēre",
+     "deutsch": "die Herrschaft erlangen, innehaben"
+    },
+    {
+     "latein": "dum",
+     "deutsch": "(solange) bis; solange; (m. Ind. Präs.) während"
+    },
+    {
+     "latein": "postquam (m. Ind. Perf.)",
+     "deutsch": "nachdem"
+    },
+    {
+     "latein": "quamquam",
+     "deutsch": "obwohl"
+    },
+    {
+     "latein": "auspicium, -ī n",
+     "deutsch": "die Vogelschau"
+    },
+    {
+     "latein": "mūrus, -ī m",
+     "deutsch": "die Mauer"
+    },
+    {
+     "latein": "procul ab urbe",
+     "deutsch": "weit entfernt von der Stadt, fern der Stadt"
+    }
+   ],
+   "grammatik": {
+    "themen": "Kausale, konditionale, konzessive und temporale Nebensätze, Futur II",
+    "lernziel": "Grund, Bedingung, Gegengrund und Zeit unterscheiden. Eine künftig abgeschlossene Handlung ausdrücken."
+   }
+  },
+  {
+   "nummer": 25,
+   "wortschatz": [
+    {
+     "latein": "nūbēs, -is",
+     "deutsch": "Wolke",
+     "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+    },
+    {
+     "latein": "cinis, -eris",
+     "deutsch": "Asche",
+     "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+    },
+    {
+     "latein": "avunculus",
+     "deutsch": "Onkel (mütterlicherseits)",
+     "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+    },
+    {
+     "latein": "liber, librī",
+     "deutsch": "Buch",
+     "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+    },
+    {
+     "latein": "tempestās, -ātis f",
+     "deutsch": "Sturm"
+    },
+    {
+     "latein": "hortus, -ī m",
+     "deutsch": "Garten"
+    },
+    {
+     "latein": "operīre, -iō",
+     "deutsch": "bedecken"
+    },
+    {
+     "latein": "mediō diē",
+     "deutsch": "mitten am Tag"
+    },
+    {
+     "latein": "cōgere, -ō, coēgī",
+     "deutsch": "zwingen"
+    }
+   ],
+   "grammatik": {
+    "themen": "Vesuv-Lektüre, Wiederholung",
+    "lernziel": "Bekannte Formen und Satzstrukturen im zusammenhängenden Text anwenden. Im Inhaltsverzeichnis steht kein neuer Grammatikblock."
+   }
+  }
+ ],
+ "grammatikanhang": [
+  {
+   "thema": "Wortarten und Formen",
+   "beschreibung": "Veränderliche und unveränderliche Wörter unterscheiden. Nomina nach Kasus, Numerus und Genus, finite Verben nach Person, Numerus, Modus und Tempus bestimmen."
+  },
+  {
+   "thema": "Satzglieder",
+   "beschreibung": "Prädikat, Subjekt, Objekte, Prädikatsnomen und Adverbiale erkennen. Attribute als Teile eines Satzglieds einordnen."
+  },
+  {
+   "thema": "Substantive und Adjektive",
+   "beschreibung": "Flexionstabellen der a-, o- und konsonantischen Deklination lesen. Sonderformen und Neutra beim Bestimmen beachten."
+  },
+  {
+   "thema": "Pronomen und Zahlwörter",
+   "beschreibung": "Personal-, Reflexiv-, Possessiv-, Demonstrativ- und Relativpronomen samt Bezugswörtern bestimmen. Kardinal- und Ordinalzahlen unterscheiden."
+  },
+  {
+   "thema": "Kleine Wörter",
+   "beschreibung": "Präpositionen nach ihrem Kasus und ihrer Funktion einordnen. Adverbien, Konjunktionen und Fragewörter im Satz erkennen."
+  },
+  {
+   "thema": "Konjugationstabellen",
+   "beschreibung": "Präsens- und Perfektstamm, finite Formen, Imperativ sowie Infinitiv Präsens und Perfekt in den Tabellen finden. Regelmäßige und besondere Konjugationen vergleichen."
+  },
+  {
+   "thema": "Stammformen",
+   "beschreibung": "Infinitiv, 1. Person Präsens und 1. Person Perfekt als zusammengehörige Lernformen nutzen. Perfektarten in der Stammformensammlung vergleichen."
+  }
+ ],
+ "aufgabentypen": [
+  {
+   "typ": "Vokabel abrufen",
+   "beispiel": "Was bedeutet sedēre?",
+   "loesung_oder_kriterium": "sitzen"
+  },
+  {
+   "typ": "Wortarten sortieren",
+   "beispiel": "aqua, audīre, nunc sortieren.",
+   "loesung_oder_kriterium": "Substantiv, Verb, Adverb"
+  },
+  {
+   "typ": "Ausreißer begründen",
+   "beispiel": "clāmat, labōrat, sedent, properat. Welche Form weicht im Numerus ab?",
+   "loesung_oder_kriterium": "sedent steht im Plural."
+  },
+  {
+   "typ": "Endung ergänzen",
+   "beispiel": "Puellae clām___.",
+   "loesung_oder_kriterium": "clāmant"
+  },
+  {
+   "typ": "Form bestimmen",
+   "beispiel": "Bestimme audītis.",
+   "loesung_oder_kriterium": "2. Person Plural Präsens, i-Konjugation"
+  },
+  {
+   "typ": "Lernform erschließen",
+   "beispiel": "Auf welches Verb geht clāmāvērunt zurück?",
+   "loesung_oder_kriterium": "clāmāre"
+  },
+  {
+   "typ": "Form ändern",
+   "beispiel": "Setze servus properat in den Plural.",
+   "loesung_oder_kriterium": "servī properant"
+  },
+  {
+   "typ": "Bezugswörter verbinden",
+   "beispiel": "Was gehört in puella librum novum legit zu novum?",
+   "loesung_oder_kriterium": "librum. Beide Formen stehen im Akkusativ Singular Maskulinum."
+  },
+  {
+   "typ": "Satzbau markieren",
+   "beispiel": "Bestimme die Satzglieder in domina servō aquam dat.",
+   "loesung_oder_kriterium": "domina Subjekt, dat Prädikat, servō Dativobjekt, aquam Akkusativobjekt"
+  },
+  {
+   "typ": "Pronomen auflösen",
+   "beispiel": "Wer ist sē in Marcus dicit sē venīre?",
+   "loesung_oder_kriterium": "Marcus"
+  },
+  {
+   "typ": "Zeitverhältnis im AcI",
+   "beispiel": "Vergleiche dicit eum venīre und dicit eum vēnisse.",
+   "loesung_oder_kriterium": "Er sagt, dass er kommt / gekommen ist."
+  },
+  {
+   "typ": "Übersetzen",
+   "beispiel": "Übersetze amīca aquam portat.",
+   "loesung_oder_kriterium": "Die Freundin trägt oder bringt Wasser."
+  },
+  {
+   "typ": "Textverständnis belegen",
+   "beispiel": "Wer will gehen? Markiere danach den lateinischen Beleg im Lesetext.",
+   "loesung_oder_kriterium": "Inhaltliche Antwort und lateinischen Beleg getrennt bewerten."
+  },
+  {
+   "typ": "Wortfamilien erkennen",
+   "beispiel": "Wie hängen aqua und Aquarium zusammen?",
+   "loesung_oder_kriterium": "Beide beziehen sich auf Wasser. Aqua ist die lateinische Grundlage."
+  },
+  {
+   "typ": "Formen aus Bausteinen bilden",
+   "beispiel": "Setze nach Möglichkeit cantā- und audī- mit -mus und -tis zusammen.",
+   "loesung_oder_kriterium": "cantāmus, cantātis, audīmus, audītis"
+  },
+  {
+   "typ": "AcI aus Bausteinen bilden",
+   "beispiel": "Bilde mit sciō, puer, venīre einen AcI.",
+   "loesung_oder_kriterium": "Sciō puerum venīre."
+  },
+  {
+   "typ": "Sinnentsprechung wählen",
+   "beispiel": "Welche Aussage entspricht mihi liber est?",
+   "loesung_oder_kriterium": "Librum habeō."
+  },
+  {
+   "typ": "Sprecher zuordnen",
+   "beispiel": "Ordne eine Aussage der Figur zu, die sie im Lesetext äußert.",
+   "loesung_oder_kriterium": "Figur und passender Textbeleg."
+  },
+  {
+   "typ": "Chronologie herstellen",
+   "beispiel": "Ordne die Ereignisse eines kurzen Texts zeitlich.",
+   "loesung_oder_kriterium": "Die Abfolge aus dem Text erschließen."
+  },
+  {
+   "typ": "Lateinische Belegstelle finden",
+   "beispiel": "Finde im Text den Ausdruck für bei Tagesanbruch.",
+   "loesung_oder_kriterium": "prīmā lūce"
+  },
+  {
+   "typ": "Sachfelder bilden",
+   "beispiel": "Ordne vīnum, aqua und cibus einem gemeinsamen Themenfeld zu.",
+   "loesung_oder_kriterium": "Essen und Trinken"
+  },
+  {
+   "typ": "Synonyme und Gegenteile finden",
+   "beispiel": "Welches Wort bildet den Gegensatz zu intrāre?",
+   "loesung_oder_kriterium": "exīre"
+  },
+  {
+   "typ": "Wörterbuch verwenden",
+   "beispiel": "Schlage rēgis nach. Welche Form steht als Stichwort?",
+   "loesung_oder_kriterium": "rēx"
+  },
+  {
+   "typ": "Merkhilfe entwickeln",
+   "beispiel": "Entwirf eine Eselsbrücke zu dormīre.",
+   "loesung_oder_kriterium": "Die Merkhilfe führt zuverlässig zur Bedeutung schlafen."
+  },
+  {
+   "typ": "Einen Text fortsetzen",
+   "beispiel": "Schreibe mit aqua, currere und via einen kurzen Anschluss an die Geschichte.",
+   "loesung_oder_kriterium": "Die Wörter passen zum Sinn der Fortsetzung."
+  },
+  {
+   "typ": "Kultur und Bild erschließen",
+   "beispiel": "Erkläre anhand einer Darstellung, wozu ein Sonnensegel im Theater diente.",
+   "loesung_oder_kriterium": "Ein sichtbares Detail mit seiner Funktion verknüpfen."
+  },
+  {
+   "typ": "Recherchieren und präsentieren",
+   "beispiel": "Erkläre in drei Schritten, wie Gipsabdrücke in Pompeji entstanden.",
+   "loesung_oder_kriterium": "Vorgehen nachvollziehbar mit Quellen darstellen."
+  },
+  {
+   "typ": "Urteil mit Text begründen",
+   "beispiel": "Beurteile die Entscheidung einer Figur und beziehe dich auf ihr Verhalten.",
+   "loesung_oder_kriterium": "Urteil und Bezug zum Text."
+  },
+  {
+   "typ": "Anrede und Befehl formulieren",
+   "beispiel": "Sprich einen Diener an und fordere ihn auf zu arbeiten.",
+   "loesung_oder_kriterium": "Serve, labōrā!"
+  },
+  {
+   "typ": "Präfixe untersuchen",
+   "beispiel": "Trenne das Präfix in dēcēdere ab und erkläre die Richtungsbedeutung.",
+   "loesung_oder_kriterium": "dē-, weg oder herab, je nach Zusammenhang"
+  },
+  {
+   "typ": "Komposita bilden",
+   "beispiel": "Bilde aus ex- und cēdere ein Verb.",
+   "loesung_oder_kriterium": "excēdere, hinausgehen oder weggehen"
+  },
+  {
+   "typ": "Text unter geänderter Voraussetzung umformen",
+   "beispiel": "Ändere puella venit so, dass zwei Mädchen kommen.",
+   "loesung_oder_kriterium": "Puellae veniunt."
+  },
+  {
+   "typ": "Grammatik mit Deutsch vergleichen",
+   "beispiel": "Bilde einen Befehl zu warten und vergleiche ihn mit exspectā.",
+   "loesung_oder_kriterium": "Warte! und exspectā! sind Singularbefehle."
+  },
+  {
+   "typ": "Mit Audio wiederholen",
+   "beispiel": "Nimm Vokabeln mit einer Pause vor der Bedeutung auf und antworte in der Pause.",
+   "loesung_oder_kriterium": "Die deutsche Bedeutung vor der Auflösung nennen."
+  },
+  {
+   "typ": "Mit Bildern und Musik wiederholen",
+   "beispiel": "Zeichne eine Merkhilfe zu nūbēs oder sprich die Vokabeln rhythmisch mit.",
+   "loesung_oder_kriterium": "Das Bild oder der Rhythmus hilft beim Abruf der Bedeutung."
+  },
+  {
+   "typ": "Deutschen Artikel wählen",
+   "beispiel": "Übersetze puella est amīca in zwei unterschiedlichen Kontexten.",
+   "loesung_oder_kriterium": "Der Kontext entscheidet, ob ein bestimmter oder unbestimmter Artikel passt."
+  },
+  {
+   "typ": "Formen aus einem Text filtern",
+   "beispiel": "Markiere nur Dative und ordne sie nach Singular und Plural.",
+   "loesung_oder_kriterium": "Kasus und Numerus aus Form und Kontext erkennen."
+  },
+  {
+   "typ": "Mehrdeutigkeit auflösen",
+   "beispiel": "Welche Kasus kann puellae haben? Prüfe puellae aquam dō.",
+   "loesung_oder_kriterium": "puellae kann Genitiv Sg., Dativ Sg., Nominativ Pl. oder Vokativ Pl. sein. In puellae aquam dō ist Dativ Sg. naheliegend (Ich gebe dem Mädchen Wasser); ein Genitivattribut zu aquam (das Wasser des Mädchens) ist grammatisch ebenfalls möglich."
+  },
+  {
+   "typ": "Fehler finden und korrigieren",
+   "beispiel": "Was stimmt in puella et servus aquam portat nicht?",
+   "loesung_oder_kriterium": "Zwei Subjekte im Nominativ (puella et servus) verlangen das Prädikat im Plural: portant."
+  },
+  {
+   "typ": "Dialog spielen",
+   "beispiel": "Spielt einen kurzen Gastdialog mit Begrüßung, Frage und Antwort auf Latein.",
+   "loesung_oder_kriterium": "Die Sprachformen passen zur Situation und zur Anzahl der angesprochenen Personen."
+  },
+  {
+   "typ": "Kasus und Bedeutung vergleichen",
+   "beispiel": "Vergleiche armīs und cum amīcīs in zwei Sätzen.",
+   "loesung_oder_kriterium": "Ablativ des Mittels und Begleitung mit cum unterscheiden."
+  },
+  {
+   "typ": "Passende Bedeutung im Kontext wählen",
+   "beispiel": "Übersetze convenīre je nach Satz mit zusammenkommen oder passen.",
+   "loesung_oder_kriterium": "Die deutsche Bedeutung passt zum Satz."
+  },
+  {
+   "typ": "Wortart wechseln",
+   "beispiel": "Finde zu gaudēre ein verwandtes Substantiv.",
+   "loesung_oder_kriterium": "gaudium"
+  },
+  {
+   "typ": "Zeichencode knacken",
+   "beispiel": "Ersetze fehlende Vokale in d-rm-re und nenne die Lernform.",
+   "loesung_oder_kriterium": "dormīre"
+  },
+  {
+   "typ": "Paarbildung",
+   "beispiel": "Suche zu puellae bei Plural das passende Adjektiv aus bonae und bonī.",
+   "loesung_oder_kriterium": "bonae"
+  },
+  {
+   "typ": "Haupt- und Nebensatz verbinden",
+   "beispiel": "Verbinde puer tacet und puer timet mit quia.",
+   "loesung_oder_kriterium": "Puer tacet quia timet. Der zweite Satz erklärt den Grund."
+  },
+  {
+   "typ": "Zeitstufen sortieren",
+   "beispiel": "Ordne venit, veniēbat und vēnerat anhand der Vokallängen und Endungen ein.",
+   "loesung_oder_kriterium": "venit ist Präsens, veniēbat Imperfekt und vēnerat Plusquamperfekt. In Texten ohne Längenzeichen kann venit auch ein Perfekt wiedergeben."
+  },
+  {
+   "typ": "Person oder Gegenstand aus Hinweisen erschließen",
+   "beispiel": "Ich bin eine römische Göttin, und die Griechen nennen mich Aphrodite. Wer bin ich?",
+   "loesung_oder_kriterium": "Venus. Der Hinweis verbindet zwei Namen derselben Figur."
+  },
+  {
+   "typ": "Spielerisch wiederholen",
+   "beispiel": "Spiele sedēre vor. Eine andere Person nennt das lateinische Wort.",
+   "loesung_oder_kriterium": "Die passende Vokabel aus der dargestellten Bedeutung abrufen."
+  },
+  {
+   "nr": 50,
+   "typ": "Freie Sätze oder Texte verfassen",
+   "beispiel": "Schreibe zwei lateinische Sätze über Rufus mit den Wörtern amicus und laudare.",
+   "loesung_oder_kriterium": "Sinnvoller, formal richtiger Satz mit bekannten Wörtern; mehrere Lösungen möglich.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 51,
+   "typ": "Nach grammatischen Merkmalen gruppieren",
+   "beispiel": "Sortiere die Formen nach Singular und Plural.",
+   "loesung_oder_kriterium": "Gruppen stimmen mit den Formmerkmalen überein.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 52,
+   "typ": "Lücken sinngemäß füllen",
+   "beispiel": "Setze in den Satz ein passendes Verb in der richtigen Form ein.",
+   "loesung_oder_kriterium": "Form passt grammatisch und inhaltlich; mehrere Lösungen möglich.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 53,
+   "typ": "Rückübersetzen und vergleichen",
+   "beispiel": "Übersetze deine eigene deutsche Übersetzung zurück ins Lateinische und vergleiche mit dem Originaltext.",
+   "loesung_oder_kriterium": "Abweichungen werden benannt und begründet.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 54,
+   "typ": "Zeichnen und beschriften",
+   "beispiel": "Zeichne eine Szene aus dem Text und beschrifte sie mit lateinischen Wörtern.",
+   "loesung_oder_kriterium": "Beschriftung stimmt mit den Wortbedeutungen überein.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 55,
+   "typ": "Zahlzeichen lesen",
+   "beispiel": "Lies die römische Zahl XIV und nenne den Wert.",
+   "loesung_oder_kriterium": "14",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 56,
+   "typ": "Lateinisch auf eine Frage antworten",
+   "beispiel": "Beantworte die lateinische Frage zum Text mit einem lateinischen Satz.",
+   "loesung_oder_kriterium": "Antwort ist grammatisch richtig und passt zum Text.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 57,
+   "typ": "Grammatikbegriffe zuordnen",
+   "beispiel": "Ordne dem Satzglied den passenden Fachbegriff zu.",
+   "loesung_oder_kriterium": "Zuordnung entspricht der Satzanalyse.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 58,
+   "typ": "Wortgrenzen finden",
+   "beispiel": "Trenne einen durchgehend in Großbuchstaben geschriebenen lateinischen Text in Wörter, lies ihn laut und übersetze ihn.",
+   "loesung_oder_kriterium": "Wörter richtig getrennt, Übersetzung sinnvoll.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 59,
+   "typ": "Formenraster vervollständigen",
+   "beispiel": "Ergänze in der Tabelle die fehlenden Formen von Perfekt und Plusquamperfekt.",
+   "loesung_oder_kriterium": "Alle Felder richtig.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 60,
+   "typ": "Begriffe auf eine Sage beziehen",
+   "beispiel": "Ordne Wörter aus dem Wortschatz den Figuren und Ereignissen einer Sage zu und begründe.",
+   "loesung_oder_kriterium": "Zuordnung begründet und passend.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  },
+  {
+   "nr": 61,
+   "typ": "Vermutungen zum Text entwickeln",
+   "beispiel": "Überlege anhand der Überschrift und bekannter Formen, wie die Geschichte weitergehen könnte.",
+   "loesung_oder_kriterium": "Begründete Vermutung; wird am Text überprüft.",
+   "herkunft": "Buchform laut Prüfung 9.12. (Nr.50-60 GPT; Nr.61 Claude: S.136 Ü4, L17 S.99, L22 S.127)"
+  }
+ ],
+ "korrekturen_9_12": [
+  {
+   "lektion": 9,
+   "vorher": {
+    "latein": "sub",
+    "deutsch": "(m. Akk.) unter unter (m. Abl.)"
+   },
+   "nachher": {
+    "latein": "sub",
+    "deutsch": "(m. Akk.) unter (wohin?); (m. Abl.) unter (wo?)"
+   }
+  },
+  {
+   "lektion": 9,
+   "vorher": {
+    "latein": "in",
+    "deutsch": "(m. Akk.) in; auf; nach; gegen (wohin?) ; (m. Abl.) in, an, auf, bei"
+   },
+   "nachher": {
+    "latein": "in",
+    "deutsch": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)"
+   }
+  },
+  {
+   "lektion": 10,
+   "vorher": {
+    "latein": "nōs",
+    "deutsch": "Nom. wir; Akk."
+   },
+   "nachher": {
+    "latein": "nōs",
+    "deutsch": "Nom. wir; Akk. uns"
+   }
+  },
+  {
+   "lektion": 17,
+   "vorher": {
+    "latein": "negāre, negō",
+    "deutsch": "leugnen; (m.AcI)"
+   },
+   "nachher": {
+    "latein": "negāre, negō",
+    "deutsch": "leugnen; (m. AcI) sagen, dass ... nicht"
+   }
+  },
+  {
+   "lektion": 18,
+   "vorher": {
+    "latein": "pōnere, pōnō, posuī",
+    "deutsch": "setzen, stellen, legen (auf)"
+   },
+   "nachher": {
+    "latein": "pōnere, pōnō, posuī (in m. Abl.)",
+    "deutsch": "setzen, stellen, legen (auf)"
+   }
+  },
+  {
+   "lektion": 19,
+   "vorher": {
+    "latein": "mortālis, mortāle",
+    "deutsch": "sterblich; Subst. der Mensch"
+   },
+   "nachher": {
+    "latein": "mortālis, mortāle",
+    "deutsch": "sterblich; Subst. der Sterbliche, der Mensch"
+   }
+  },
+  {
+   "lektion": 7,
+   "vorher": {
+    "latein": "honor",
+    "deutsch": "die Ehre; das Ehrenamt"
+   },
+   "nachher": {
+    "latein": "honor, honōris m",
+    "deutsch": "die Ehre; das Ehrenamt"
+   }
+  },
+  {
+   "lektion": 9,
+   "vorher": {
+    "latein": "cōnsul, -is",
+    "deutsch": "der Konsul"
+   },
+   "nachher": {
+    "latein": "cōnsul, -is m",
+    "deutsch": "der Konsul"
+   }
+  },
+  {
+   "lektion": 22,
+   "vorher": {
+    "latein": "nūllo modō",
+    "deutsch": "auf keine Weise"
+   },
+   "nachher": {
+    "latein": "nūllō modō",
+    "deutsch": "auf keine Weise"
+   }
+  },
+  {
+   "lektion": 4,
+   "vorher": {
+    "latein": "sacrum n",
+    "deutsch": "das Opfertier; Plural auch: die Opferhandlung"
+   },
+   "nachher": {
+    "latein": "sacrum n",
+    "deutsch": "das Opfer(tier); Plural auch: die Opferhandlung"
+   }
+  },
+  {
+   "lektion": 12,
+   "neu": {
+    "latein": "ita",
+    "deutsch": "so"
+   }
+  },
+  {
+   "lektion": 17,
+   "entfernt_doppelt": {
+    "latein": "Pl. vīrēs, vīrium",
+    "deutsch": "Pl. auch: die Streitkräfte"
+   }
+  },
+  {
+   "lektion": 5,
+   "vorher": {
+    "latein": "lūdus m",
+    "deutsch": "das Spiel; die Schule; Plural auch: die Zirkusspiele"
+   },
+   "nachher": {
+    "latein": "lūdus m",
+    "deutsch": "das Spiel, die Schule; Pl. die (Zirkus-)Spiele"
+   }
+  },
+  {
+   "lektion": 23,
+   "vorher": {
+    "latein": "-ne",
+    "deutsch": "Fragepartikel für Entscheidungsfragen, bleibt im Deutschen unübersetzt"
+   },
+   "nachher": {
+    "latein": "-ne",
+    "deutsch": "– (unübersetzte Fragepartikel)"
+   }
+  },
+  {
+   "lektion": 24,
+   "vorher": {
+    "latein": "dum",
+    "deutsch": "(solange) bis; solange; mit Indikativ Präsens auch: während"
+   },
+   "nachher": {
+    "latein": "dum",
+    "deutsch": "(solange) bis; solange; (m. Ind. Präs.) während"
+   }
+  },
+  {
+   "hinweis": "Nachtrag 9.12. nach Gegenprüfung GPT (1560) und Buchsicht: vīnum n S.151, fugere (m. Akk.) S.156, honor m (ohne Genitiv) S.157, iter n S.166, dēfendere (ā/ab) S.172, mare Abl. Sg. S.175, tempestās f S.146"
+  },
+  {
+   "hinweis": "Wortlautanpassungen laut Helfer-Abgleich S.150–176 (Sonnet), noch nicht von Claude/GPT am Buch bestätigt: sacrum, cōpia, scelerātus, ager, negāre, cōgnōscere, ante, praeterīre, vīs, prōdesse, oculōs vertere. Offen: quō (rel. Satzanschluss), nūllō modō, vīlla, ut dīcunt, umerīs."
+  },
+  {
+   "hinweis": "Nach GPT 1564 bestätigt: 11 Wortlautänderungen. Zusätzlich sacrum Komma, lūdus Semikolon, vīs 'Pl. auch'; aufgabentypen in v2 auf 61 vereinheitlicht; Typ 38/39 korrigiert."
+  },
+  {
+   "hinweis": "nūllo modō nach Buchtextschicht (GPT 1560) und Claude-Ansicht ohne Makron auf erstem o; Längenzeichen bei vīlla, ut dīcunt, umerīs weiter ungeklärt."
+  }
+ ],
+ "korrekturen_9_12_fable": [
+  {
+   "lektion": 3,
+   "alt": {
+    "latein": "quaesō/quaesumus",
+    "deutsch": "(ich) bitte /wir bitten"
+   },
+   "neu": {
+    "latein": "quaesō/quaesumus",
+    "deutsch": "(ich) bitte / wir bitten"
+   }
+  },
+  {
+   "lektion": 5,
+   "alt": {
+    "latein": "effugere, effugiō (m. Akk.)",
+    "deutsch": "( jemandem) entkommen"
+   },
+   "neu": {
+    "latein": "effugere, effugiō (m. Akk.)",
+    "deutsch": "(jemandem) entkommen"
+   }
+  },
+  {
+   "lektion": 7,
+   "alt": {
+    "latein": "adulēscēns, adulēscentis m. (Gen. Pl. adulēscentium)",
+    "deutsch": "der Jugendliche, der junge Mann"
+   },
+   "neu": {
+    "latein": "adulēscēns, adulēscentis m; Gen. Pl. adulēscentium",
+    "deutsch": "der Jugendliche, der junge Mann"
+   }
+  },
+  {
+   "lektion": 8,
+   "alt": {
+    "latein": "licet (m. Dat. und Inf.)",
+    "deutsch": "es ist ( jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu tun)"
+   },
+   "neu": {
+    "latein": "licet (m. Dat. und Inf.)",
+    "deutsch": "es ist (jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu tun)"
+   }
+  },
+  {
+   "lektion": 8,
+   "alt": {
+    "latein": "nōn sōlum ..., sed etiam ...",
+    "deutsch": "nicht nur ..., sondern auch ..."
+   },
+   "neu": {
+    "latein": "nōn sōlum …, sed etiam …",
+    "deutsch": "nicht nur …, sondern auch …"
+   }
+  },
+  {
+   "lektion": 9,
+   "alt": {
+    "latein": "vestis, vestis f; Gen.Pl. vestium",
+    "deutsch": "das Kleid, die Kleidung"
+   },
+   "neu": {
+    "latein": "vestis, vestis f; Gen. Pl. vestium",
+    "deutsch": "das Kleid, die Kleidung"
+   }
+  },
+  {
+   "lektion": 10,
+   "alt": {
+    "latein": "is, ea, id",
+    "deutsch": "dieser; der( jenige); er"
+   },
+   "neu": {
+    "latein": "is, ea, id",
+    "deutsch": "dieser; der(jenige); er"
+   }
+  },
+  {
+   "lektion": 12,
+   "alt": {
+    "latein": "parāre, parō",
+    "deutsch": "bereiten; vorbereiten; erwerben; ( m. Inf.) vorhaben (, zu tun)"
+   },
+   "neu": {
+    "latein": "parāre, parō",
+    "deutsch": "bereiten; vorbereiten; erwerben; (m. Inf.) vorhaben (, zu tun)"
+   }
+  },
+  {
+   "lektion": 12,
+   "alt": {
+    "latein": "quaerere, quaerō",
+    "deutsch": "suchen; (ē/ex) ( jemanden) fragen"
+   },
+   "neu": {
+    "latein": "quaerere, quaerō",
+    "deutsch": "suchen; (ē/ex) (jemanden) fragen"
+   }
+  },
+  {
+   "lektion": 13,
+   "alt": {
+    "latein": "ūnus, -a, -um (Gen. ūnīus, Dat. ūnī)",
+    "deutsch": "ein(er), ein einziger"
+   },
+   "neu": {
+    "latein": "ūnus, -a, -um; Gen. ūnīus, Dat. ūnī",
+    "deutsch": "ein(er), ein einziger"
+   }
+  },
+  {
+   "lektion": 13,
+   "alt": {
+    "latein": "urbs, urbis f. (Gen. Pl. urbium)",
+    "deutsch": "die Stadt, die Großstadt; die Hauptstadt"
+   },
+   "neu": {
+    "latein": "urbs, urbis f; Gen. Pl. urbium",
+    "deutsch": "die Stadt, die Großstadt; die Hauptstadt"
+   }
+  },
+  {
+   "lektion": 14,
+   "alt": {
+    "latein": "quaerere, quaerō, quaesīvī",
+    "deutsch": "suchen; (ē/ex) ( jemanden) fragen"
+   },
+   "neu": {
+    "latein": "quaerere, quaerō, quaesīvī",
+    "deutsch": "suchen; (ē/ex) (jemanden) fragen"
+   }
+  },
+  {
+   "lektion": 14,
+   "alt": {
+    "latein": "tam (bei Adjektiven)",
+    "deutsch": "so"
+   },
+   "neu": {
+    "latein": "tam (bei Adj.)",
+    "deutsch": "so"
+   }
+  },
+  {
+   "lektion": 15,
+   "alt": {
+    "latein": "mōns, montis m; Gen.Pl. montium",
+    "deutsch": "der Berg"
+   },
+   "neu": {
+    "latein": "mōns, montis m; Gen. Pl. montium",
+    "deutsch": "der Berg"
+   }
+  },
+  {
+   "lektion": 16,
+   "alt": {
+    "latein": "terrēre, terreō",
+    "deutsch": "( jemanden) erschrecken"
+   },
+   "neu": {
+    "latein": "terrēre, terreō",
+    "deutsch": "(jemanden) erschrecken"
+   }
+  },
+  {
+   "lektion": 18,
+   "alt": {
+    "latein": "umerīs impōnere",
+    "deutsch": "( jemandem etwas) auf die Schulter legen, aufbürden"
+   },
+   "neu": {
+    "latein": "umerīs impōnere",
+    "deutsch": "(jemandem etwas) auf die Schulter legen, aufbürden"
+   }
+  },
+  {
+   "lektion": 19,
+   "alt": {
+    "latein": "nūllus, -a, -um (Gen. nūllīus, Dat. nūllī)",
+    "deutsch": "kein"
+   },
+   "neu": {
+    "latein": "nūllus, -a, -um; Gen. nūllīus, Dat. nūllī",
+    "deutsch": "kein"
+   }
+  },
+  {
+   "lektion": 19,
+   "alt": {
+    "latein": "nē ... quidem",
+    "deutsch": "nicht einmal"
+   },
+   "neu": {
+    "latein": "nē … quidem",
+    "deutsch": "nicht einmal"
+   }
+  },
+  {
+   "lektion": 21,
+   "alt": {
+    "latein": "ars, artis f. (Gen. Pl. artium)",
+    "deutsch": "die Kunst; die Fertigkeit, die Geschicklichkeit"
+   },
+   "neu": {
+    "latein": "ars, artis f; Gen. Pl. artium",
+    "deutsch": "die Kunst; die Fertigkeit, die Geschicklichkeit"
+   }
+  },
+  {
+   "lektion": 21,
+   "alt": {
+    "latein": "quō",
+    "deutsch": "wohin?; dorthin"
+   },
+   "neu": {
+    "latein": "quō",
+    "deutsch": "wohin?; dorthin (rel. Satzanschluss)"
+   }
+  },
+  {
+   "lektion": 23,
+   "alt": {
+    "latein": "īnfēlīx; Gen. īnfēlīcis",
+    "deutsch": "unglücklich"
+   },
+   "neu": {
+    "latein": "īnfēlix; Gen. īnfēlīcis",
+    "deutsch": "unglücklich"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "nūbēs, -is",
+    "deutsch": "Wolke"
+   },
+   "neu": {
+    "latein": "nūbēs, -is",
+    "deutsch": "Wolke",
+    "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "cinis, -eris",
+    "deutsch": "Asche"
+   },
+   "neu": {
+    "latein": "cinis, -eris",
+    "deutsch": "Asche",
+    "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "avunculus",
+    "deutsch": "Onkel (mütterlicherseits)"
+   },
+   "neu": {
+    "latein": "avunculus",
+    "deutsch": "Onkel (mütterlicherseits)",
+    "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "liber, librī",
+    "deutsch": "Buch"
+   },
+   "neu": {
+    "latein": "liber, librī",
+    "deutsch": "Buch",
+    "deutsch_herkunft": "ergänzt, steht nicht im Buch (S.144 nur lateinische Form in Klammern)"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "hortus, -ī",
+    "deutsch": "Garten"
+   },
+   "neu": {
+    "latein": "hortus, -ī m",
+    "deutsch": "Garten"
+   }
+  },
+  {
+   "lektion": 25,
+   "alt": {
+    "latein": "cōgere, cōgō, coēgī",
+    "deutsch": "zwingen"
+   },
+   "neu": {
+    "latein": "cōgere, -ō, coēgī",
+    "deutsch": "zwingen"
+   }
+  }
+ ]
+}

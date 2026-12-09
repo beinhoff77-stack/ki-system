@@ -1,0 +1,413 @@
+{
+ "quelle": "Adeamus 1 Grammatikteil S.178-239, eigene Formulierungen, keine Buchtexte; Seitenzahl nur als interne Notiz",
+ "eintraege": [
+  {
+   "lektion": 1,
+   "schritt": "G3",
+   "seite": "182",
+   "regel": "Personalformen = Stamm + Personalendung; -t 3.Sg, -nt 3.Pl; Pronomen im Dt. ergänzen. Satz = Subjekt (Nom.) + Prädikat (konjugiertes Verb); Kongruenz im Numerus; Satz kann nur aus Prädikat bestehen."
+  },
+  {
+   "lektion": 1,
+   "schritt": "G3",
+   "seite": "183",
+   "regel": "esse unregelmäßig: est/sunt (3.P.)."
+  },
+  {
+   "lektion": 1,
+   "schritt": "G4",
+   "seite": "183",
+   "regel": "Nom.Pl.: a-Dekl -ae, o-Dekl m -i, n -a."
+  },
+  {
+   "lektion": 2,
+   "schritt": "G1",
+   "seite": "184",
+   "regel": "Vokativ = Nominativ, außer o-Dekl m auf -us -> -e; auf -ius -> -i."
+  },
+  {
+   "lektion": 2,
+   "schritt": "G2",
+   "seite": "184",
+   "regel": "Imperativ a-/e-Konj: Sg = Stamm, Pl = Stamm+te. Modi Indikativ/Imperativ."
+  },
+  {
+   "lektion": 2,
+   "schritt": "G+",
+   "seite": "185",
+   "regel": "Apposition: Substantiv als Attribut, steht hinter Bezugswort, im Dt. davor."
+  },
+  {
+   "lektion": 2,
+   "schritt": "G3",
+   "seite": "185",
+   "regel": "i-Konj: Stamm auf -i; 3.Pl mit Bindevokal -u- (audiunt); Inf. audire; Imp. audi/audite (Inf. ohne -re; Pl. +te)."
+  },
+  {
+   "lektion": 3,
+   "schritt": "G1",
+   "seite": "186",
+   "regel": "1./2.Person: -o, -s, -mus, -tis. a-Konj 1.Sg: -a- fällt vor -o aus (voco). Alle Personalendungen Präs.: -o -s -t -mus -tis -nt."
+  },
+  {
+   "lektion": 3,
+   "schritt": "G2",
+   "seite": "186-187",
+   "regel": "Akkusativ: wen/was; Endungen a-Dekl -am/-as, o-Dekl m -um/-os, n -um/-a. Mehrdeutigkeit (verbum Nom/Akk); Kasus über Endung+Textzusammenhang. Akkusativobjekt; Wortstellung frei, Prädikat oft am Ende."
+  },
+  {
+   "lektion": 4,
+   "schritt": "G1",
+   "seite": "188",
+   "regel": "kons. Konjugation: Stamm auf Konsonant; Bindevokal -i- (2./3.Sg., 1./2.Pl.: colis colit colimus colitis), -u- vor -nt (3.Pl. colunt); 1.Sg. colo; Inf. mit kurzem -e- (colere); Imp. cole/colite."
+  },
+  {
+   "lektion": 4,
+   "schritt": "G2",
+   "seite": "188-189",
+   "regel": "kons. Konj. mit i-Erweiterung (capio-Typ): Stamm auf kurzes -i-; Unterschied zur normalen kons. nur 1.Sg (-io) und 3.Pl (-iunt); Inf. -ere; Imp. cape/capite. Betonung Inf.: a-,e-,i-Konj auf vorletzter Silbe, kons. auf drittletzter. Lernform = Inf. + 1.Sg bestimmt die Konjugation (monere/moneo e; colere/colo kons.; capere/capio kons.(i); audire/audio i). Alle 5 Konjugationen."
+  },
+  {
+   "lektion": 5,
+   "schritt": "G1",
+   "seite": "190",
+   "regel": "kons. Dekl.: Basisteil = Stamm (kein eigener Nom.Sg.-Ausgang); Akk.Sg -em, Nom./Akk.Pl -es (bei Maskulina und Feminina; Neutra eigene Endungen, später); alle drei Genera, Genus lernen; Substantive auf -(o)r meist maskulin (Lerntipp)."
+  },
+  {
+   "lektion": 5,
+   "schritt": "G2",
+   "seite": "190-191",
+   "regel": "esse: sum es est sumus estis sunt; Imp. es/este. Kompositum = Präfix + Verbum simplex (abesse), Formen wie Simplex. esse als Hilfsverb mit Prädikatsnomen (Nom.), als Vollverb \"es gibt/findet statt\". Attribut (weglassbar) vs. Prädikatsnomen (notwendig)."
+  },
+  {
+   "lektion": 6,
+   "schritt": "G1",
+   "seite": "192",
+   "regel": "Dativ (wem?): a -ae/-is, o -o/-is, kons -i/-ibus. Dativ als Objekt; Wortstellung frei -> Endung beachten; manche Verben mit Akk. und Dat."
+  },
+  {
+   "lektion": 6,
+   "schritt": "G2",
+   "seite": "193",
+   "regel": "posse = pot- + esse: possum potes potest possumus potestis possunt (pot->pos- vor s). Übersetzen: erst Prädikat, dann Subjekt bestimmen."
+  },
+  {
+   "lektion": 7,
+   "schritt": "G1",
+   "seite": "194-195",
+   "regel": "Genitiv (wessen?): a -ae/-arum, o -i/-orum, kons -is/-um. Substantive auf -ius (Basisteil auf -i-): Gen.Sg. mit Doppel-ī (filius -> filiī). Genitiv als Attribut (Besitzer)."
+  },
+  {
+   "lektion": 7,
+   "schritt": "G2",
+   "seite": "195",
+   "regel": "kons. Dekl.: Basisteil aus Gen.Sg. erkennen (adulescens, adulescentis; senex, senis); Lernform Nom., Gen.Sg., Genus; manche Gen.Pl. auf -ium (adulescentium). Lernform entscheidet Dekl. (senex senis m -> kons.; signum signi n -> o)."
+  },
+  {
+   "lektion": 8,
+   "schritt": "G1",
+   "seite": "196-197",
+   "regel": "Ablativ (womit/wodurch..): a -a/-is, o -o/-is, kons -e/-ibus; Länge: dominā (Abl.) vs. domina (Nom.). Dat.=Abl. im Plural. Ablativ als Adverbiale; Adverbien (statim, bene, semper) auch Adverbiale. Satzglieder: Subjekt, Prädikat, Objekt, Adverbiale, Prädikatsnomen; Satzgliedteile: Attribut, Apposition."
+  },
+  {
+   "lektion": 8,
+   "schritt": "G2",
+   "seite": "198",
+   "regel": "Ablativfunktionen: Mittel (womit/wodurch), Grund (aus welchem Grund), Trennung (wovon). Alle 6 Kasus (S.199)."
+  },
+  {
+   "lektion": 8,
+   "schritt": "G+",
+   "seite": "199",
+   "regel": "Neutra kons. Dekl.: Nom.=Akk., Pl. -a (corpus, corpora)."
+  },
+  {
+   "lektion": 9,
+   "schritt": "G1",
+   "seite": "200",
+   "regel": "Präpositionen: unveränderlich, verlangen festen Kasus (Akk. oder Abl.; Kasus kann vom Deutschen abweichen: post templum Akk.). Akk.: ad, per, post, super. Abl.: cum, de, e/ex, sine."
+  },
+  {
+   "lektion": 9,
+   "schritt": "G2",
+   "seite": "200",
+   "regel": "in, sub: mit Akk. = Richtung (wohin?), mit Abl. = Ort (wo?)."
+  },
+  {
+   "lektion": 10,
+   "schritt": "G1",
+   "seite": "201",
+   "regel": "Personalpronomina nur 1./2.Person; Nom. meist weggelassen (nur zur Betonung); Genitiv selten; cum wird angehängt (mecum). Formen ego mihi me / tu tibi te / nos nobis nos / vos vobis vos."
+  },
+  {
+   "lektion": 10,
+   "schritt": "G2",
+   "seite": "201-202",
+   "regel": "is, ea, id dekliniert (Nom.Pl m ei/ii, f eae, n ea; Gen. eius / eorum earum eorum; Dat. ei / eis(iis); Akk. eum eam id / eos eas ea; Abl. eo ea eo / eis(iis)). Drei Verwendungen: Demonstrativ (Bezugswort, KNG-Kongruenz, dieser), Personalpronomen 3.Person (er/sie/es), Possessiv der 3.Person (Genitiv eius/eorum = sein/ihr/dessen/deren)."
+  },
+  {
+   "lektion": 11,
+   "schritt": "G1",
+   "seite": "203-204",
+   "regel": "a-/o-Adjektiv bonus -a -um: dekliniert wie dominus/domina/verbum; KNG-Kongruenz mit Bezugswort, steht meist dahinter; Substantiv und Adjektiv können verschiedene Dekl. haben (gladiatores boni). Funktionen Attribut/Prädikatsnomen; mehrere Personen verschiedenen Genus -> maskuline Form; Substantivierung (bonum, bona, boni, mali)."
+  },
+  {
+   "lektion": 11,
+   "schritt": "G2",
+   "seite": "205",
+   "regel": "Substantive/Adjektive auf -(e)r: puer, puer-i (e bleibt) vs. magister, magistr-i (e fällt); Lernform Nom.Sg., Gen.Sg., Genus; Adjektive miser -a -um (e bleibt), pulcher pulchra pulchrum (e fällt)."
+  },
+  {
+   "lektion": 12,
+   "schritt": "G1",
+   "seite": "206",
+   "regel": "Relativsatz = Attribut zu Nomen (Bezugswort); eingeleitet vom Relativpronomen; Kongruenz mit dem Bezugswort in Numerus und Genus, Kasus nach Funktion im Relativsatz. Relativpronomen qui quae quod Sg: Nom qui quae quod; Gen cuius; Dat cui; Akk quem quam quod; Abl quo qua quo."
+  },
+  {
+   "lektion": 12,
+   "schritt": "G2",
+   "seite": "207",
+   "regel": "Pl: qui quae quae; quorum quarum quorum; quibus; quos quas quae; quibus. Drei Arten Attribut: Genitiv, Adjektiv/Substantiv(Apposition), Relativsatz. Substantiviertes Neutrum Plural (multa, ea) = \"viele Dinge\"; mit Relativpronomen: ea, quae = das, was."
+  },
+  {
+   "lektion": 13,
+   "schritt": "G1",
+   "seite": "208",
+   "regel": "Perfekt = Vergangenheit; Perfektstamm + eigene Perfekt-Endungen -i, -isti, -it, -imus, -istis, -erunt (immer gleich). v-Perfekt (a-/i-Konj., Stamm auf -v-: vocavi, audivi), u-Perfekt (e-Konj.: monui). Nur Abweichungen im Wortschatz angegeben."
+  },
+  {
+   "lektion": 13,
+   "schritt": "G1",
+   "seite": "209",
+   "regel": "Perfekt als Erzählzeit -> dt. Präteritum; Perfekt für abgeschlossene Handlung mit Gegenwartsbezug -> dt. Perfekt."
+  },
+  {
+   "lektion": 13,
+   "schritt": "G2",
+   "seite": "209-210",
+   "regel": "kons. Konj: Perfektstamm verschieden (v-, u-, s- ...), nur aus Stammformen (Inf., 1.Sg.Präs., 1.Sg.Perf.) erkennbar. esse -> fu-, posse -> potu-; Komposita von esse mit fu- (abesse, absum, afui; prodesse prosum profui)."
+  },
+  {
+   "lektion": 14,
+   "schritt": "G1",
+   "seite": "211",
+   "regel": "velle: volo vis vult volumus vultis volunt; nolle (nolo non vis non vult nolumus non vultis nolunt) und malle (malo mavis mavult malumus mavultis malunt) abgeleitet (ne+velle, magis+velle)."
+  },
+  {
+   "lektion": 14,
+   "schritt": "G2",
+   "seite": "211",
+   "regel": "verneinter Imperativ: noli (Sg.)/nolite (Pl.) + Infinitiv; Perfekt von velle/nolle/malle: u-Perfekt (volui, nolui, malui)."
+  },
+  {
+   "lektion": 15,
+   "schritt": "G1",
+   "seite": "212-213",
+   "regel": "Weitere Perfektarten: Reduplikation (Anfangssilbe verdoppelt: currere->cucurri, parcere->peperci), s-Perfekt (Stamm + s: ridere->risi; d/t vor s fallen weg; c/g+s -> x: dicere->dixi; sumo->sumpsi), Dehnungsperfekt (Stammvokal lang: video->vidi; facio->feci mit Vokalwechsel), Perfekt ohne Veränderung (comprehendo->comprehendi). 3.Sg/1.Pl können Präsens/Perfekt gleich lauten -> Kontext. Sechs Arten gesamt; a-/i-Konj meist v, e-Konj meist u, kons uneinheitlich -> Stammformen lernen."
+  },
+  {
+   "lektion": 16,
+   "schritt": "G1",
+   "seite": "214",
+   "regel": "Imperfekt: Präsensstamm + Tempuszeichen -ba- (a-/e-Konj) bzw. -eba- (i-/kons./kons.(i)) + Personalendungen (1.Sg -m: vocabam; sonst -s -t -mus -tis -nt). Dt. Präteritum."
+  },
+  {
+   "lektion": 16,
+   "schritt": "G1",
+   "seite": "215",
+   "regel": "Gebrauch: Imperfekt = Dauer/Wiederholung/Hintergrund; Perfekt = einmaliges Ereignis; beide dt. meist Präteritum."
+  },
+  {
+   "lektion": 16,
+   "schritt": "G2",
+   "seite": "215",
+   "regel": "Imperfekt esse: eram eras erat eramus eratis erant; posse: poteram ...; velle/nolle/malle: volebam nolebam malebam (-eba-)."
+  },
+  {
+   "lektion": 17,
+   "schritt": "G1",
+   "seite": "216",
+   "regel": "AcI (Accusativus cum Infinitivo): Akkusativ + Infinitiv; nach Verben des Sagens/Mitteilens, Wissens/Glaubens, Wahrnehmung, Fühlens, einigen unpersönlichen Ausdrücken (licet, placet). Dt. meist dass-Satz: lat. Akk. -> Subjekt, Infinitiv -> Prädikat; Subjekt kann Pronomen sein (te laborare)."
+  },
+  {
+   "lektion": 0,
+   "schritt": "",
+   "seite": "179",
+   "regel": "Geschichte: Latein Weltsprache der Antike, Mutter der romanischen Sprachen, Kirche/Wissenschaft bis 19.Jh. Aussprache: Betonung auf vorletzter Silbe wenn lang, sonst drittletzte; Längenzeichen (Makron) nur zur Unterscheidung bei Kürzen; Akzent in Sonderfällen."
+  },
+  {
+   "lektion": 1,
+   "schritt": "G1",
+   "seite": "180",
+   "regel": "Infinitiv: Stamm + -re (clamare, sedere); Konjugationen nach letztem Stammbuchstaben (a-, e-)."
+  },
+  {
+   "lektion": 1,
+   "schritt": "G2",
+   "seite": "180-181",
+   "regel": "Substantiv Nom.Sg a-/o-Dekl: Nomen = Substantive, Adjektive, Pronomina (deklinierbar); Basisteil + Endung; Endung zeigt Kasus, Numerus (Genus); kein Artikel im Lat.; a-Dekl -a meist f; o-Dekl -us m, -um n."
+  },
+  {
+   "lektion": 1,
+   "schritt": "G3",
+   "seite": "181",
+   "regel": "Verb 3.Person: Stamm + -t / -nt; konjugieren."
+  },
+  {
+   "lektion": 17,
+   "schritt": "G1",
+   "seite": "217",
+   "regel": "AcI gleichzeitig: Infinitiv Präsens zeigt, dass die Handlung zur selben Zeit läuft wie das Prädikat des übergeordneten Satzes. Im dass-Satz steht dieselbe Zeit wie im Hauptsatz (Präsens→Präsens, Vergangenheit→Präteritum)."
+  },
+  {
+   "lektion": 17,
+   "schritt": "G2",
+   "seite": "217",
+   "regel": "Dativ des Besitzers: Dativ + Form von esse zeigt, wem etwas gehört. Deutsch mit haben/besitzen: Dativ wird Subjekt, das lateinische Subjekt wird Akkusativobjekt."
+  },
+  {
+   "lektion": 18,
+   "schritt": "G1 F",
+   "seite": "218",
+   "regel": "Infinitiv Perfekt: Perfektstamm + -isse (vocav-isse); die Endung -isse erkennt man als Signal."
+  },
+  {
+   "lektion": 18,
+   "schritt": "G1 S",
+   "seite": "218",
+   "regel": "AcI vorzeitig: Infinitiv Perfekt zeigt Vorzeitigkeit. Im dass-Satz: Präsens→Perfekt, Vergangenheit→Plusquamperfekt."
+  },
+  {
+   "lektion": 18,
+   "schritt": "G2 S",
+   "seite": "219",
+   "regel": "Akkusativ der zeitlichen Ausdehnung: antwortet auf \"Wie lange?\"; im Deutschen oft mit \"lang\"."
+  },
+  {
+   "lektion": 19,
+   "schritt": "G1 F",
+   "seite": "220",
+   "regel": "Adjektive der konsonantischen Deklination: einendig (ingens), zweiendig (mortalis), dreiendig (celer). Außer im Nom. Sg. meist dieselben Endungen wie bei Substantiven der kons. Dekl. (z.B. auf -or, -oris); abweichend: Abl. Sg. -i, Gen. Pl. -ium, Nom./Akk. Pl. Neutrum -ia. KNG-Kongruenz mit dem Bezugswort."
+  },
+  {
+   "lektion": 19,
+   "schritt": "G2 F",
+   "seite": "222",
+   "regel": "Zahlwörter 1-12: Kardinalzahlen (nur unus, duo, tres werden dekliniert); Ordinalzahlen werden wie a-/o-Adjektive dekliniert und richten sich in KNG nach dem Bezugswort."
+  },
+  {
+   "lektion": 20,
+   "schritt": "G1 F",
+   "seite": "223",
+   "regel": "Possessivpronomen meus, tuus, suus, noster, vester: a-/o-Deklination, KNG-Kongruenz mit dem Bezugswort (nicht mit dem Besitzer)."
+  },
+  {
+   "lektion": 20,
+   "schritt": "G1 S",
+   "seite": "223",
+   "regel": "Verwendung: wird im Lateinischen wesentlich seltener gesetzt als im Deutschen; steht es, ist Besitz/Zugehörigkeit betont oder ein Gegensatz ausgedrückt. suus bezieht sich auf das Subjekt (reflexiv); eius/eorum/earum bei nicht-reflexiver Verwendung."
+  },
+  {
+   "lektion": 20,
+   "schritt": "G2 F",
+   "seite": "224",
+   "regel": "Reflexivpronomen der 3. Person: sibi, se, a se/secum; Singular und Plural gleich, kein Nominativ, Genitiv nur selten."
+  },
+  {
+   "lektion": 20,
+   "schritt": "G2 S",
+   "seite": "224",
+   "regel": "Verwendung: bezieht sich auf das Subjekt des Satzes; sonst is/ea/id."
+  },
+  {
+   "lektion": 20,
+   "schritt": "G3 S",
+   "seite": "225",
+   "regel": "Reflexivität im AcI: ist das Subjekt des AcI dieselbe Person wie das Subjekt des übergeordneten Satzes, steht das Reflexivpronomen se; bei anderer Person eum/eam/id."
+  },
+  {
+   "lektion": 21,
+   "schritt": "G1 F",
+   "seite": "226",
+   "regel": "ire (Präsensstamm): eo, is, it, imus, itis, eunt; Imperfekt ibam; Imperativ i, ite."
+  },
+  {
+   "lektion": 21,
+   "schritt": "G2 F",
+   "seite": "226",
+   "regel": "ire (Perfektstamm): ii, isti, iit, iimus, istis, ierunt; Infinitiv Perfekt isse; Formen mit -is- verschmelzen."
+  },
+  {
+   "lektion": 21,
+   "schritt": "G3 S",
+   "seite": "227",
+   "regel": "Genitiv der Zugehörigkeit: nennt den Besitzer; mit esse = \"es ist Aufgabe/Pflicht/Eigenschaft/Zeichen von jemandem\"."
+  },
+  {
+   "lektion": 22,
+   "schritt": "G1 F",
+   "seite": "228",
+   "regel": "Plusquamperfekt: Perfektstamm + -era- + Personalendung (-m, -s, -t, -mus, -tis, -nt). Gilt für alle Perfektbildungen; Sonderfälle esse (fueram), posse (potueram), velle/nolle/malle (volueram…), ire (ieram)."
+  },
+  {
+   "lektion": 22,
+   "schritt": "G1 S",
+   "seite": "229",
+   "regel": "Verwendung Plusquamperfekt: Vorzeitigkeit in der Vergangenheit."
+  },
+  {
+   "lektion": 22,
+   "schritt": "G2 S",
+   "seite": "229",
+   "regel": "Relativer Satzanschluss: Relativpronomen am Satzanfang, im Deutschen mit \"dieser, diese, dieses\" wiedergegeben; verbindet zwei Sätze inhaltlich eng."
+  },
+  {
+   "lektion": 22,
+   "schritt": "G3 S",
+   "seite": "230",
+   "regel": "Ablativ der Zeit: antwortet auf \"Wann?\" (nocte, secunda hora). Ablativfunktionen jetzt: Mittel, Grund, Trennung, Zeit."
+  },
+  {
+   "lektion": 23,
+   "schritt": "G1 F",
+   "seite": "231",
+   "regel": "Futur I der i-/kons. Konjugation: Tempuszeichen -e- (1. Sg. -a-) + Endungen (audiam, audies; agam, ages; capiam). Auch esse (ero), posse (potero), velle/nolle/malle wie kons. Konj."
+  },
+  {
+   "lektion": 23,
+   "schritt": "G1 S",
+   "seite": "232",
+   "regel": "Futur I im Deutschen: \"werden\" + Infinitiv, oft auch Präsens mit Signalwort (bald)."
+  },
+  {
+   "lektion": 23,
+   "schritt": "G2 F",
+   "seite": "232",
+   "regel": "Futur I der a-/e-Konjugation: Tempuszeichen -b-/-bi-/-bu- + Endungen (vocabo, vocabis, vocabunt); ire: ibo."
+  },
+  {
+   "lektion": 23,
+   "schritt": "G3 S",
+   "seite": "233",
+   "regel": "Fragesätze: Wortfragen mit Fragewort (quis, quid, ubi, cur); Satzfragen mit -ne (offen), nonne (Antwort ja erwartet), num (Antwort nein erwartet)."
+  },
+  {
+   "lektion": 24,
+   "schritt": "G1 S",
+   "seite": "234-235",
+   "regel": "Adverbialsätze: kausal (quia), konditional (si), konzessiv (quamquam), temporal (dum, postquam). Beiordnung (et, sed, nam) vs. Unterordnung durch Subjunktion. dum + Präsens = gleichzeitig, postquam + Perfekt = vorzeitig; Tempus im Deutschen richtet sich nach dem Hauptsatz."
+  },
+  {
+   "lektion": 24,
+   "schritt": "G2 F",
+   "seite": "236",
+   "regel": "Futur II: Perfektstamm + -eri- + Endungen (1. Sg. -ero): vocavero, vocaveris; esse fuero, posse potuero, ire iero."
+  },
+  {
+   "lektion": 24,
+   "schritt": "G2 S",
+   "seite": "237",
+   "regel": "Verwendung Futur II: Vorzeitigkeit zu einem Futur I; im Deutschen meist Perfekt, auch Präsens."
+  }
+ ]
+}

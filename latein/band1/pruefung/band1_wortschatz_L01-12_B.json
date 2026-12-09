@@ -1,0 +1,2665 @@
+{
+ "band": 1,
+ "erfasser": "B",
+ "buch_hinweis": "Geöffnet wurde laut Kopfzeile 'Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration' (DEMO), nicht ausdrücklich 'Ausgabe C'.",
+ "lektionen": [
+  {
+   "nr": 1,
+   "seite": 150,
+   "anzahl": 27,
+   "anzahl_ohne_eingerueckte_wendungen": 27,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "familia f",
+     "deutsch": "die Familie",
+     "zusatz": "die Familie",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.12",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "servus m",
+     "deutsch": "der Diener, der Sklave",
+     "zusatz": "servieren, Servus!",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "serva f",
+     "deutsch": "die Dienerin, die Sklavin",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "domina f",
+     "deutsch": "die Herrin; die Hausherrin",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "dominus m",
+     "deutsch": "der Herr; der Hausherr",
+     "zusatz": "dominant",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "negōtium n",
+     "deutsch": "die Aufgabe; das Geschäft",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "est",
+     "deutsch": "er/sie/es ist; es gibt/findet statt",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "amīcus m",
+     "deutsch": "der Freund",
+     "zusatz": "ital. amico",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "et",
+     "deutsch": "und; auch",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "amīca f",
+     "deutsch": "die Freundin",
+     "zusatz": "ital. amica",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "ubī?",
+     "deutsch": "wo?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "nōn",
+     "deutsch": "nicht",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "hīc",
+     "deutsch": "hier",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "properāre",
+     "deutsch": "eilen, sich beeilen",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.13",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "labōrāre",
+     "deutsch": "arbeiten; leiden",
+     "zusatz": "das Labor",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "clāmāre",
+     "deutsch": "(laut) rufen, schreien",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "sedēre",
+     "deutsch": "sitzen, dasitzen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "gaudēre",
+     "deutsch": "sich freuen, froh sein",
+     "zusatz": "die Gaudi",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "sunt",
+     "deutsch": "sie sind; es gibt/findet statt",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "nam",
+     "deutsch": "denn, nämlich",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.15",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "etiam",
+     "deutsch": "auch; sogar",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "ibi",
+     "deutsch": "dort",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "dēbēre",
+     "deutsch": "müssen; schulden",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "nunc",
+     "deutsch": "nun, jetzt",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "sed",
+     "deutsch": "aber; sondern",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "cūr?",
+     "deutsch": "warum?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "ōtium n",
+     "deutsch": "die Freizeit, die Ruhe, die Muße",
+     "zusatz": "→ negotium",
+     "markierung": "grüner Pfeil vor negotium",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "seite": 151,
+   "anzahl": 25,
+   "anzahl_ohne_eingerueckte_wendungen": 23,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "lectus m",
+     "deutsch": "das Bett, die Liege",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.16",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "cibus m",
+     "deutsch": "die Speise, das Essen; die Nahrung",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "cēnāre",
+     "deutsch": "essen, speisen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "vīnum n",
+     "deutsch": "der Wein",
+     "zusatz": "ital. vino",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "aqua f",
+     "deutsch": "das Wasser",
+     "zusatz": "das Aquarium",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "vocāre",
+     "deutsch": "rufen",
+     "zusatz": "der Vokal",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "quid?",
+     "deutsch": "was?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "rīdēre",
+     "deutsch": "lachen (über); auslachen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "imperāre",
+     "deutsch": "befehlen, anordnen; herrschen (über)",
+     "zusatz": "der Imperativ, der Imperator",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.17",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "pārēre",
+     "deutsch": "gehorchen, folgen",
+     "zusatz": "parieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "cessāre",
+     "deutsch": "zögern (zu tun), sich Zeit lassen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "salūtāre",
+     "deutsch": "grüßen, begrüßen",
+     "zusatz": "salutieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "salvē!",
+     "deutsch": "sei gegrüßt! / grüß dich!",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "venīre",
+     "deutsch": "kommen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "audīre",
+     "deutsch": "hören, anhören",
+     "zusatz": "die Audiodatei, die Audienz, Audi",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "dormīre",
+     "deutsch": "schlafen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "dēspērāre",
+     "deutsch": "verzweifeln, die Hoffnung aufgeben",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.19",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "tum",
+     "deutsch": "dann, darauf, da; damals",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "iam",
+     "deutsch": "schon, bereits",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "subitō",
+     "deutsch": "plötzlich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "num?",
+     "deutsch": "etwa?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "aperīre",
+     "deutsch": "öffnen; aufmachen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "intrāre",
+     "deutsch": "betreten, eintreten (in)",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "nōn dēbēre",
+     "deutsch": "nicht müssen; nicht dürfen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "salvēte!",
+     "deutsch": "seid gegrüßt! / grüßt euch!",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "seite": 152,
+   "anzahl": 23,
+   "anzahl_ohne_eingerueckte_wendungen": 22,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "verbum n",
+     "deutsch": "das Wort",
+     "zusatz": "verbal",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.20",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "tacēre",
+     "deutsch": "still sein, schweigen; verschweigen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "rogāre",
+     "deutsch": "fragen; bitten (um)",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "respondēre",
+     "deutsch": "antworten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "docēre",
+     "deutsch": "lehren, beibringen, unterrichten",
+     "zusatz": "der Dozent",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "fābula f",
+     "deutsch": "die Geschichte, die Erzählung; das Theaterstück",
+     "zusatz": "fabula docet, die Fabel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "laudāre",
+     "deutsch": "loben",
+     "zusatz": "die Laudatio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "bene",
+     "deutsch": "gut",
+     "zusatz": "nota bene („merke gut!“)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "tū",
+     "deutsch": "du",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "amāre",
+     "deutsch": "lieben, (gerne) mögen",
+     "zusatz": "ital. amare",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.21",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "cūrāre",
+     "deutsch": "sich kümmern (um), sorgen (für); pflegen",
+     "zusatz": "die Kur",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "ego",
+     "deutsch": "ich",
+     "zusatz": "egoistisch",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "spectāre",
+     "deutsch": "(an)schauen, betrachten",
+     "zusatz": "das Spektakel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "monēre",
+     "deutsch": "(er)mahnen, erinnern",
+     "zusatz": "das Monument",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "amīcōs fābulam docēre",
+     "deutsch": "die Freunde eine Geschichte lehren",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "tandem",
+     "deutsch": "endlich, schließlich",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.23",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "puella f",
+     "deutsch": "das Mädchen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "quis?",
+     "deutsch": "wer?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "autem (nachgestellt)",
+     "deutsch": "aber, jedoch",
+     "zusatz": "",
+     "markierung": "(nachgestellt) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "semper",
+     "deutsch": "immer",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "nārrāre",
+     "deutsch": "erzählen, berichten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "quaesō/quaesumus",
+     "deutsch": "(ich) bitte/wir bitten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "enim (nachgestellt)",
+     "deutsch": "denn, nämlich",
+     "zusatz": "",
+     "markierung": "(nachgestellt) in grau gedruckt",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "seite": 153,
+   "anzahl": 26,
+   "anzahl_ohne_eingerueckte_wendungen": 24,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "Rōmānus m",
+     "deutsch": "der Römer",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.24",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "dea f",
+     "deutsch": "die Göttin",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "deus m",
+     "deutsch": "der Gott",
+     "zusatz": "deus ex machina („Gott aus der (Theater-)Maschine“)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "sacrum n",
+     "deutsch": "das Opfer(tier), Pl. die Opferhandlung",
+     "zusatz": "das Sakrament",
+     "markierung": "Pl. kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "āra f",
+     "deutsch": "der Altar",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "templum n",
+     "deutsch": "der Tempel",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "ignōrāre",
+     "deutsch": "nicht wissen, nicht kennen",
+     "zusatz": "ignorieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "nōn ignōrāre",
+     "deutsch": "genau wissen, gut kennen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "habēre",
+     "deutsch": "haben; halten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "timēre",
+     "deutsch": "fürchten, sich fürchten; Angst haben",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "colere, colō",
+     "deutsch": "bebauen, pflegen; verehren",
+     "zusatz": "kultivieren, die Kultur",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.25",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "emere, emō",
+     "deutsch": "kaufen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "vendere, vendō",
+     "deutsch": "verkaufen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "dīcere, dīcō",
+     "deutsch": "sagen, sprechen, reden",
+     "zusatz": "dichten, diktieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "facere, faciō",
+     "deutsch": "tun, machen, ausführen",
+     "zusatz": "das Fazit, der Faktor",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "sacra facere",
+     "deutsch": "opfern",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "cupere, cupiō (m. Inf.)",
+     "deutsch": "wünschen (zu tun), (haben) wollen, begehren",
+     "zusatz": "",
+     "markierung": "(m. Inf.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "novem",
+     "deutsch": "neun",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.27",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "mīlle",
+     "deutsch": "tausend",
+     "zusatz": "das Millennium, der Millimeter",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "pōscere, pōscō",
+     "deutsch": "fordern",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "trēs",
+     "deutsch": "drei",
+     "zusatz": "das Trio, ital. tre",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "incendere, incendō",
+     "deutsch": "entflammen, in Brand setzen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "sex",
+     "deutsch": "sechs",
+     "zusatz": "das Sextett, ital. sei",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "iterum",
+     "deutsch": "wiederum, ein zweites Mal",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "certē (Adv.)",
+     "deutsch": "sicher, gewiss",
+     "zusatz": "",
+     "markierung": "(Adv.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "sī",
+     "deutsch": "wenn, falls",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "seite": 154,
+   "anzahl": 24,
+   "anzahl_ohne_eingerueckte_wendungen": 23,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "theātrum n",
+     "deutsch": "das Theater",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.28",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "vidēre, videō",
+     "deutsch": "sehen",
+     "zusatz": "das Video",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "lūdus m",
+     "deutsch": "das Spiel; die Schule; Pl. die (Zirkus-)Spiele",
+     "zusatz": "",
+     "markierung": "Pl. kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "incipere, incipiō",
+     "deutsch": "anfangen, beginnen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "filius m",
+     "deutsch": "der Sohn",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "effugere, effugiō (m. Akk.)",
+     "deutsch": "(jemandem) entkommen",
+     "zusatz": "",
+     "markierung": "(m. Akk.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "mercātor m",
+     "deutsch": "der Händler, der Kaufmann",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.29",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "senātor m",
+     "deutsch": "der Senator",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "gladiātor m",
+     "deutsch": "der Gladiator",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "fūr m/f",
+     "deutsch": "der Dieb/die Diebin",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "clāmor m",
+     "deutsch": "der Schrei; das Geschrei; der Lärm",
+     "zusatz": "→ clamare; die Reklame",
+     "markierung": "grüner Pfeil vor clamare",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "esse, sum",
+     "deutsch": "sein",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "adesse, adsum",
+     "deutsch": "da sein; helfen",
+     "zusatz": "→ esse",
+     "markierung": "grüner Pfeil vor esse",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "abesse, absum",
+     "deutsch": "fort sein, weg sein; fehlen",
+     "zusatz": "→ esse; absent, die Absenz",
+     "markierung": "grüner Pfeil vor esse",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "retinēre, retineō",
+     "deutsch": "zurückhalten, behalten, festhalten",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.31",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "turba f",
+     "deutsch": "die (Menschen-)Menge; das Durcheinander, das Gedränge",
+     "zusatz": "turbulent, engl. trouble",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "amor m",
+     "deutsch": "die Liebe",
+     "zusatz": "→ amare; ital. amore",
+     "markierung": "grüner Pfeil vor amare",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "dolor m",
+     "deutsch": "der Schmerz",
+     "zusatz": "ital. dolore",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "vīta f",
+     "deutsch": "das Leben, die Lebensweise",
+     "zusatz": "vital, das Vitamin",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "bestia f",
+     "deutsch": "das (wilde) Tier",
+     "zusatz": "die Bestie",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "līberī m (Pl.)",
+     "deutsch": "die Kinder",
+     "zusatz": "",
+     "markierung": "(Pl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "porta f",
+     "deutsch": "die Tür, das Tor, der Eingang",
+     "zusatz": "die Pforte, das Portal",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "claudere, claudō",
+     "deutsch": "schließen, einschließen, versperren",
+     "zusatz": "die Klausur, engl. to close",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "nōn iam",
+     "deutsch": "nicht mehr",
+     "zusatz": "→ non, iam",
+     "markierung": "kursiv, eingerückt (Wendung); grüner Pfeil vor non",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "seite": 156,
+   "anzahl": 26,
+   "anzahl_ohne_eingerueckte_wendungen": 20,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "forum n",
+     "deutsch": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.38",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "occurrere, occurrō",
+     "deutsch": "entgegenlaufen, -treten, begegnen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "ōrātor m",
+     "deutsch": "der Redner",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "flamma f",
+     "deutsch": "die Flamme",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "mē (Akk.)",
+     "deutsch": "mich",
+     "zusatz": "",
+     "markierung": "(Akk.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "fugere, fugiō (m. Akk.)",
+     "deutsch": "fliehen (vor); meiden",
+     "zusatz": "→ effugere",
+     "markierung": "(m. Akk.) in grau gedruckt, Zeilenumbruch; grüner Pfeil vor effugere",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "locus m",
+     "deutsch": "der Ort, der Platz, die Stelle",
+     "zusatz": "lokal, das Lokal, lokalisieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "dare, dō",
+     "deutsch": "geben",
+     "zusatz": "das Datum, die Daten, der Dativ",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "locum dare",
+     "deutsch": "Platz machen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "appropinquāre, appropinquō",
+     "deutsch": "sich nähern, näher kommen",
+     "zusatz": "",
+     "markierung": "Latein-Spalte zweizeilig umbrochen",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "relinquere, relinquō",
+     "deutsch": "verlassen, zurücklassen",
+     "zusatz": "das Relikt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "agere, agō",
+     "deutsch": "tun; handeln, verhandeln; treiben",
+     "zusatz": "aktiv, die Aktion",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.39",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "negōtia agere",
+     "deutsch": "Geschäfte betreiben",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "bestiam agere",
+     "deutsch": "ein (wildes) Tier treiben",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "fābulam agere",
+     "deutsch": "ein (Theater-)Stück aufführen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "quid agis?",
+     "deutsch": "wie geht es dir?",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "vītam agere",
+     "deutsch": "sein Leben verbringen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "mittere, mittō",
+     "deutsch": "schicken; loslassen, laufen lassen; werfen",
+     "zusatz": "die Mission",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "posse, possum",
+     "deutsch": "können; vermögen",
+     "zusatz": "→ esse; engl. possible",
+     "markierung": "grüner Pfeil vor esse",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "nōndum",
+     "deutsch": "noch nicht",
+     "zusatz": "→ non",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.41; grüner Pfeil vor non",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "exspectāre, exspectō",
+     "deutsch": "warten (auf), erwarten",
+     "zusatz": "engl. to expect",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "statim",
+     "deutsch": "sofort, auf der Stelle",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "resistere, resistō",
+     "deutsch": "sich widersetzen, Widerstand leisten",
+     "zusatz": "resistent",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "adhūc",
+     "deutsch": "bis jetzt, immer noch",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "explicāre, explicō",
+     "deutsch": "erklären",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "nūper",
+     "deutsch": "neulich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "seite": 157,
+   "anzahl": 25,
+   "anzahl_ohne_eingerueckte_wendungen": 23,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "signum n",
+     "deutsch": "das Zeichen; das Feldzeichen",
+     "zusatz": "das Signal, engl. sign",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.42",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "vincere, vincō",
+     "deutsch": "siegen, besiegen",
+     "zusatz": "Vinzenz",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "praemium n",
+     "deutsch": "die Belohnung, der Lohn; der Preis",
+     "zusatz": "die Prämie",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "honor m",
+     "deutsch": "die Ehre; das Ehrenamt",
+     "zusatz": "das Honorar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "studēre, studeō",
+     "deutsch": "sich bemühen, (tun) wollen; sich (wissenschaftlich) beschäftigen mit, studieren",
+     "zusatz": "der Student, studieren, engl. to study",
+     "markierung": "Deutsch-Spalte dreizeilig umbrochen",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "vincere studēre",
+     "deutsch": "siegen wollen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "amīcō studēre",
+     "deutsch": "sich um den Freund bemühen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "vix",
+     "deutsch": "kaum, nur mit Mühe",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "equus m",
+     "deutsch": "das Pferd",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "frūstrā",
+     "deutsch": "vergeblich, umsonst",
+     "zusatz": "frustriert, die Frustration",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "dēnique",
+     "deutsch": "schließlich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "petere, petō",
+     "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+     "zusatz": "die Petition",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.43",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "senex, senis m",
+     "deutsch": "der alte Mann, der Greis",
+     "zusatz": "der Senior, senil",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "adulēscēns, adulēscentis m; Gen. Pl. adulēscentium",
+     "deutsch": "der Jugendliche, der junge Mann",
+     "zusatz": "die Adoleszenz",
+     "markierung": "Latein-Spalte dreizeilig; 'Gen. Pl.' in grau gedruckt, adulēscentium fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "vōx, vōcis f",
+     "deutsch": "die Stimme; das Wort",
+     "zusatz": "→ vocare; der Vokativ, Vox, engl. voice",
+     "markierung": "grüner Pfeil vor vocare",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "crēdere, crēdō",
+     "deutsch": "glauben; vertrauen",
+     "zusatz": "→ dare; das Credo, der Kredit",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.45; grüner Pfeil vor dare",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "incendium, -ī n",
+     "deutsch": "der Brand, das Feuer",
+     "zusatz": "→ incendere",
+     "markierung": "grüner Pfeil vor incendere",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "auctor, auctōris m",
+     "deutsch": "der Urheber, der Gründer, der Schriftsteller",
+     "zusatz": "der Autor, engl. author, ital. autore",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "taberna, -ae f",
+     "deutsch": "der Laden; das Wirtshaus",
+     "zusatz": "die Taverne",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "forte",
+     "deutsch": "zufällig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "intellegere, intéllegō",
+     "deutsch": "erkennen, verstehen",
+     "zusatz": "die Intelligenz, intelligent",
+     "markierung": "",
+     "unsicher": "Akzent über e in intéllegō laut Druck (kleine Auflösung)"
+    },
+    {
+     "pos": 22,
+     "latein": "comprehendere, comprehendō",
+     "deutsch": "ergreifen, festnehmen; erfassen",
+     "zusatz": "",
+     "markierung": "Latein-Spalte zweizeilig umbrochen",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "servāre, servō",
+     "deutsch": "retten (vor); bewahren, beschützen",
+     "zusatz": "konservieren, konservativ",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "sollicitāre, sollicitō",
+     "deutsch": "beunruhigen, erregen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "convincere, convincō",
+     "deutsch": "überführen",
+     "zusatz": "→ vincere",
+     "markierung": "grüner Pfeil vor vincere",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "seite": 158,
+   "anzahl": 30,
+   "anzahl_ohne_eingerueckte_wendungen": 21,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "gaudium, -ī n",
+     "deutsch": "die Freude",
+     "zusatz": "→ gaudere; die Gaudi",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.46; grüner Pfeil vor gaudere",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "gladius, -ī m",
+     "deutsch": "das Schwert",
+     "zusatz": "der Gladiator",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "arma, -ōrum n (Pl.)",
+     "deutsch": "die Waffen",
+     "zusatz": "die Armee",
+     "markierung": "(Pl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "supplicium, -ī n",
+     "deutsch": "die Strafe; die Todesstrafe, die Hinrichtung; das Gebet",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "populus, -ī m",
+     "deutsch": "das Volk",
+     "zusatz": "die Population, populär",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "exercēre, exerceō",
+     "deutsch": "üben, trainieren",
+     "zusatz": "exerzieren, engl. exercise",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "sē exercēre",
+     "deutsch": "sich üben, trainieren",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "carēre, careō",
+     "deutsch": "entbehren, nicht haben; frei sein (von)",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "ferrum, -ī n",
+     "deutsch": "das Eisen; die Waffe, das Schwert",
+     "zusatz": "chem. Symbol FE",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "līberāre, līberō",
+     "deutsch": "befreien",
+     "zusatz": "liberal, engl. liberty",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "servum līberāre",
+     "deutsch": "einen Sklaven freilassen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "sē",
+     "deutsch": "sich (Akk.)",
+     "zusatz": "",
+     "markierung": "(Akk.) kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "afficere, afficiō (m. Abl.)",
+     "deutsch": "versehen (mit)",
+     "zusatz": "→ facere; der Affekt",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.47; (m. Abl.) in grau gedruckt; grüner Pfeil vor facere",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "dolōribus afficere",
+     "deutsch": "Schmerzen zufügen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "gaudiō afficere",
+     "deutsch": "erfreuen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "honōre afficere",
+     "deutsch": "Ehre erweisen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "suppliciō afficere",
+     "deutsch": "hinrichten",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "licet (m. Dat. und Inf.)",
+     "deutsch": "es ist (jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu tun)",
+     "zusatz": "die Lizenz",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.49; (m. Dat. und Inf.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "sōlum",
+     "deutsch": "nur",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "nōn sōlum ..., sed etiam ...",
+     "deutsch": "nicht nur ..., sondern auch ...",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "quoque (nachgestellt)",
+     "deutsch": "auch",
+     "zusatz": "",
+     "markierung": "(nachgestellt) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "recreāre, recreō",
+     "deutsch": "erholen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "sē recreāre",
+     "deutsch": "sich erholen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "corpus, corporis n",
+     "deutsch": "der Körper; der Leichnam",
+     "zusatz": "das Corpus Delicti, korpulent",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "rārō (Adv.)",
+     "deutsch": "selten",
+     "zusatz": "rar",
+     "markierung": "(Adv.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "vulnus, vulneris n",
+     "deutsch": "die Wunde",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "vulnus cūrāre",
+     "deutsch": "eine Wunde behandeln",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 28,
+     "latein": "labor, labōris m",
+     "deutsch": "die Arbeit, die Mühe",
+     "zusatz": "→ laborare; das Labor",
+     "markierung": "grüner Pfeil vor laborare",
+     "unsicher": ""
+    },
+    {
+     "pos": 29,
+     "latein": "domum",
+     "deutsch": "heim, nach Hause",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 30,
+     "latein": "dēcēdere, dēcēdō",
+     "deutsch": "(weg-)gehen; sterben",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "seite": 159,
+   "anzahl": 30,
+   "anzahl_ohne_eingerueckte_wendungen": 26,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "vestis, vestis f; Gen. Pl. vestium",
+     "deutsch": "das Kleid, die Kleidung",
+     "zusatz": "die Weste",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.50; 'f' und 'Gen. Pl.' in grau, vestium fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "tunica, -ae f",
+     "deutsch": "die Tunika",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "toga, -ae f",
+     "deutsch": "die Toga",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "cōnsul, -is m",
+     "deutsch": "der Konsul",
+     "zusatz": "das Konsulat",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "currere, currō",
+     "deutsch": "laufen, rennen",
+     "zusatz": "→ occurrere; curriculum vitae („Lebenslauf“), der Kurs",
+     "markierung": "grüner Pfeil vor occurrere",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "habitāre, habitō",
+     "deutsch": "wohnen, bewohnen",
+     "zusatz": "→ habere; das Habitat",
+     "markierung": "grüner Pfeil vor habere",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "dē (m. Abl.)",
+     "deutsch": "von ... herab; von, über; um/wegen",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.51; (m. Abl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "dē amīcō nārrāre",
+     "deutsch": "vom/über den Freund erzählen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "dē amīcīs timēre",
+     "deutsch": "um die Freunde Angst haben",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "ad (m. Akk.)",
+     "deutsch": "zu (... hin); bei, an",
+     "zusatz": "→ ad-esse",
+     "markierung": "(m. Akk.) in grau gedruckt; grüner Pfeil vor ad-esse",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "per (m. Akk.)",
+     "deutsch": "durch (... hindurch)",
+     "zusatz": "",
+     "markierung": "(m. Akk.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "post (m. Akk.)",
+     "deutsch": "nach; hinter",
+     "zusatz": "",
+     "markierung": "(m. Akk.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "ē/ex (m. Abl.)",
+     "deutsch": "aus, aus ... heraus; von ... her",
+     "zusatz": "→ ex-spectare; der Export",
+     "markierung": "(m. Abl.) in grau gedruckt; grüner Pfeil vor ex-spectare",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "super (m. Akk.)",
+     "deutsch": "über",
+     "zusatz": "",
+     "markierung": "(m. Akk.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "cum (m. Abl.)",
+     "deutsch": "(zusammen) mit",
+     "zusatz": "",
+     "markierung": "(m. Abl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "sine (m. Abl.)",
+     "deutsch": "ohne",
+     "zusatz": "",
+     "markierung": "(m. Abl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "in",
+     "deutsch": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+     "zusatz": "",
+     "markierung": "Klammerzusätze und Fragewörter (wohin?)/(wo?) kursiv; Deutsch-Spalte vierzeilig umbrochen",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "sub",
+     "deutsch": "(m. Akk.) unter (wohin?); (m. Abl.) unter (wo?)",
+     "zusatz": "",
+     "markierung": "Klammerzusätze und Fragewörter kursiv; zweizeilig umbrochen",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "stāre, stō",
+     "deutsch": "stehen, dastehen",
+     "zusatz": "engl. to stay",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.53",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "sermō, sermōnis m",
+     "deutsch": "das Gespräch; die Sprache",
+     "zusatz": "der Sermon",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "sermōnem habēre (cum)",
+     "deutsch": "ein Gespräch führen (mit)",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "abdere, abdō",
+     "deutsch": "verstecken, verbergen",
+     "zusatz": "→ dare",
+     "markierung": "grüner Pfeil vor dare",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "oculus, -ī m",
+     "deutsch": "das Auge",
+     "zusatz": "das Monokel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "āmittere, āmittō",
+     "deutsch": "verlieren",
+     "zusatz": "→ mittere",
+     "markierung": "grüner Pfeil vor mittere",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "vīcus, -ī m",
+     "deutsch": "die Gasse; das Dorf",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "plēbs, plēbis f",
+     "deutsch": "das (einfache) Volk",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "pecūnia, -ae f",
+     "deutsch": "das Geld",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 28,
+     "latein": "timor, timōris m",
+     "deutsch": "die Angst, die Furcht",
+     "zusatz": "→ timere",
+     "markierung": "grüner Pfeil vor timere",
+     "unsicher": ""
+    },
+    {
+     "pos": 29,
+     "latein": "mūtāre, mūtō",
+     "deutsch": "ändern, wechseln, verwandeln",
+     "zusatz": "die Mutation",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 30,
+     "latein": "in lectum sē abdere",
+     "deutsch": "sich im Bett verstecken",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "seite": 160,
+   "anzahl": 28,
+   "anzahl_ohne_eingerueckte_wendungen": 23,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "possidēre, possideō",
+     "deutsch": "besitzen",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.54",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "dōnum, -ī n",
+     "deutsch": "das Geschenk",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "poena, -ae f",
+     "deutsch": "die Strafe",
+     "zusatz": "die Pein",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "poenā/poenīs afficere",
+     "deutsch": "bestrafen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "studium, -ī n",
+     "deutsch": "die Bemühung, das Streben; die (wissenschaftliche) Beschäftigung",
+     "zusatz": "→ studere; das Studium, engl. study",
+     "markierung": "grüner Pfeil vor studere",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "ā/ab (m. Abl.)",
+     "deutsch": "von, von ... her, von ... weg",
+     "zusatz": "",
+     "markierung": "(m. Abl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "nihil",
+     "deutsch": "nichts",
+     "zusatz": "der Nihilist, der Nihilismus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "convenīre, conveniō",
+     "deutsch": "passen; zusammenkommen; treffen",
+     "zusatz": "→ venire; die Konvention",
+     "markierung": "grüner Pfeil vor venire",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "amīcam convenīre",
+     "deutsch": "eine Freundin treffen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "amīcae convenit",
+     "deutsch": "es passt (zu) der Freundin",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "in tabernam convenīre",
+     "deutsch": "im Wirtshaus zusammenkommen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "parentēs, parent(i)um m (Pl.)",
+     "deutsch": "die Eltern",
+     "zusatz": "engl. parents",
+     "markierung": "(Pl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "lībertās, lībertātis f",
+     "deutsch": "die Freiheit",
+     "zusatz": "→ liberare, liberi; engl. liberty",
+     "markierung": "grüner Pfeil vor liberare",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "fortūna, -ae f",
+     "deutsch": "das Schicksal; das Glück",
+     "zusatz": "ital. fortuna",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.55",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "nōs",
+     "deutsch": "Nom. wir; Akk. uns",
+     "zusatz": "",
+     "markierung": "Nom./Akk. kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "vōs",
+     "deutsch": "Nom. ihr; Akk. euch",
+     "zusatz": "",
+     "markierung": "Nom./Akk. kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "is, ea, id",
+     "deutsch": "dieser; der(jenige); er",
+     "zusatz": "i.e. (id est, „d. h.: das heißt“)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "domī",
+     "deutsch": "daheim, zu Hause",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.57",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "ut",
+     "deutsch": "wie",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "grātia, -ae f",
+     "deutsch": "der Dank; die Anmut",
+     "zusatz": "deo gratias!, die Grazie, graziös, ital. grazie",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "grātiās agere",
+     "deutsch": "danken",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "libenter",
+     "deutsch": "gern",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "dīligere, dīligō",
+     "deutsch": "lieben, (sehr) schätzen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "itaque",
+     "deutsch": "daher, deshalb",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "prōdesse, prōsum, aber: prōdes (-d- nur vor Formen, die mit -e- beginnen)",
+     "deutsch": "nützen",
+     "zusatz": "→ esse; Prosit!",
+     "markierung": "'aber:' in grau; Latein-Spalte dreizeilig umbrochen; grüner Pfeil vor esse",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "tamen",
+     "deutsch": "dennoch, jedoch",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "haud",
+     "deutsch": "nicht",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 28,
+     "latein": "paene",
+     "deutsch": "beinahe, fast",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "seite": 162,
+   "anzahl": 28,
+   "anzahl_ohne_eingerueckte_wendungen": 21,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "perīculum, -ī n",
+     "deutsch": "die Gefahr",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.64",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "dēsinere, dēsinō",
+     "deutsch": "ablassen, aufhören",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "timēre dēsinō",
+     "deutsch": "ich höre auf, mich zu fürchten",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "dēpōnere, dēpōnō",
+     "deutsch": "ablegen, niederlegen",
+     "zusatz": "deponieren, das Depot",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "māgnus, -a, -um",
+     "deutsch": "groß; wichtig",
+     "zusatz": "magna cum laude („mit großem Lob“)",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.65",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "māgnā vōce",
+     "deutsch": "mit lauter Stimme",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "parvus, -a, -um",
+     "deutsch": "klein; gering",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "parvā vōce",
+     "deutsch": "mit leiser Stimme",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "bonus, -a, -um",
+     "deutsch": "gut",
+     "zusatz": "der Bonus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "bonum, -ī n",
+     "deutsch": "das Gute",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "bona, -ōrum n (Pl.)",
+     "deutsch": "die Güter",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung); (Pl.) in grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "malus, -a, -um",
+     "deutsch": "böse, schlecht, schlimm",
+     "zusatz": "die Malaria („schlechte Luft“)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "malum, -ī n",
+     "deutsch": "das Böse, das Übel, das Leid",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "vir, virī m",
+     "deutsch": "der Mann",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "puer, puerī m",
+     "deutsch": "der Junge, der Bub",
+     "zusatz": "→ puella",
+     "markierung": "grüner Pfeil vor puella",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "magister, magistrī m",
+     "deutsch": "der Lehrer",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "pulcher, pulchra, pulchrum",
+     "deutsch": "schön",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "miser, misera, miserum",
+     "deutsch": "arm, unglücklich, erbärmlich",
+     "zusatz": "die Misere, miserabel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "cōgnōscere, cōgnōscō",
+     "deutsch": "kennenlernen, erkennen; erfahren",
+     "zusatz": "inkognito",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.67",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "memoria, -ae f",
+     "deutsch": "die Erinnerung; das Gedächtnis",
+     "zusatz": "in memoriam, die Memoiren, das Memory(spiel)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "memoriā comprehendere",
+     "deutsch": "im Gedächtnis behalten",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "sūmere, sūmō",
+     "deutsch": "nehmen",
+     "zusatz": "konsumieren, der Konsum",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "iacēre, iaceō",
+     "deutsch": "liegen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "custōs, custōdis m",
+     "deutsch": "der Wächter",
+     "zusatz": "der Küster",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "tempus, temporis n",
+     "deutsch": "die Zeit",
+     "zusatz": "ex tempore („unvorbereitet, aus dem Stegreif“), s.t. (sine tempore)/ c.t. (cum tempore), das Tempus, das Tempo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "mōs, mōris m",
+     "deutsch": "die Sitte, der Brauch; Pl. auch: der Charakter",
+     "zusatz": "die Moral, moralisch",
+     "markierung": "Pl. auch: kursiv/fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "hodiē",
+     "deutsch": "heute",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 28,
+     "latein": "multī, -ae, -a",
+     "deutsch": "viele",
+     "zusatz": "die Multiplikation, ital. molto",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "seite": 163,
+   "anzahl": 27,
+   "anzahl_ohne_eingerueckte_wendungen": 18,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "bibere, bibō",
+     "deutsch": "trinken",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.68",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "saepe",
+     "deutsch": "oft",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "mīrus, -a, -um",
+     "deutsch": "erstaunlich, sonderbar, wunderbar",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "cōpia, -ae f",
+     "deutsch": "die Menge, der Vorrat; Pl. auch: die Truppen",
+     "zusatz": "die Kopie, engl. copy, ital. copia",
+     "markierung": "Pl. auch: kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "cōpia amīcōrum",
+     "deutsch": "eine Menge (an) Freunde(n)",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "scelus, sceleris n",
+     "deutsch": "das Verbrechen; der Frevel",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "scelus facere",
+     "deutsch": "ein Verbrechen begehen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "parāre, parō",
+     "deutsch": "bereiten; vorbereiten; erwerben; (m. Inf.) vorhaben (, zu tun)",
+     "zusatz": "parat, präparieren",
+     "markierung": "(m. Inf.) kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "cēnāre parō",
+     "deutsch": "ich habe vor, zu essen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "ita",
+     "deutsch": "so",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "ita est",
+     "deutsch": "so ist es, ja",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "dēscendere, dēscendō",
+     "deutsch": "herabsteigen, hinabsteigen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "quaerere, quaerō",
+     "deutsch": "suchen; (ē/ex) (jemanden) fragen",
+     "zusatz": "engl. question",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.69; (ē/ex) kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "amīcum quaerere",
+     "deutsch": "den Freund suchen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "ex amīcō quaerere",
+     "deutsch": "den Freund fragen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "invenīre, inveniō",
+     "deutsch": "finden, auffinden; erfinden",
+     "zusatz": "→ venire; die Inventur, das Inventar",
+     "markierung": "grüner Pfeil vor venire",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quī, quae, quod",
+     "deutsch": "der, die, das; welcher, welche, welches",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "mulier, mulieris f",
+     "deutsch": "die (erwachsene) Frau",
+     "zusatz": "",
+     "markierung": "Gruppe beginnt mit Seitenverweis S.71",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "marītus, -ī m",
+     "deutsch": "der Ehemann, der Gatte",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "pūgnāre, pūgnō",
+     "deutsch": "kämpfen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "scīre, sciō",
+     "deutsch": "wissen, kennen",
+     "zusatz": "engl. science",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "modus, -ī m",
+     "deutsch": "die Art, die Weise; das Maß",
+     "zusatz": "das Modell, die Mode, modal",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "ēiusmodī",
+     "deutsch": "derartig, solche",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "ēiusmodī arma",
+     "deutsch": "solche Waffen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "arcessere, arcessō",
+     "deutsch": "herbeirufen, holen, holen lassen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "vinculum, -ī n",
+     "deutsch": "die Fessel",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "in vincula dare",
+     "deutsch": "fesseln, in Fesseln legen",
+     "zusatz": "",
+     "markierung": "kursiv, eingerückt (Wendung)",
+     "unsicher": ""
+    }
+   ]
+  }
+ ],
+ "sonstige_seiten": [
+  {
+   "seite": 155,
+   "art": "Üben und Behalten, Wortschatz 1–5 ('Da steckt Latein drin! – Latein und andere Sprachen'), Übungsseite, nichts abgeschrieben"
+  },
+  {
+   "seite": 161,
+   "art": "Üben und Behalten, Wortschatz 6–10 ('Wie man Vokabeln leichter lernt'), Methodenseite, nichts abgeschrieben"
+  }
+ ]
+}

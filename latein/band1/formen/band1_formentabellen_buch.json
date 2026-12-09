@@ -1,0 +1,845 @@
+{
+ "quelle": "Cornelsen E-Book 'Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration' (DEMO-Badge), Seiten 240-253 und 146; Abschrift per Sichtkontrolle (Screenshots/Zoom), 09.12.2026",
+ "tabellen": [
+  {
+   "seite": 240,
+   "titel": "1 Substantive: a-Dekl. / o-Dekl.",
+   "musterwort": "domina (f) – „Herrin“ | dominus (m) – „Herr“ | verbum (n) – „Wort“ | ager (m) – „Acker“",
+   "zeilen": [
+    "Kopf: | a-Dekl. | o-Dekl. (3 Spalten)",
+    "Nom. Sg. | domin-a | domin-us | verb-um | ager",
+    "Gen. Sg. | domin-ae | domin-ī | verb-ī | agr-ī",
+    "Dat. Sg. | domin-ae | domin-ō | verb-ō | agr-ō",
+    "Akk. Sg. | domin-am | domin-um | verb-um | agr-um",
+    "Abl. Sg. | domin-ā | domin-ō | verb-ō | agr-ō",
+    "Nom. Pl. | domin-ae | domin-ī | verb-a | agr-ī",
+    "Gen. Pl. | domin-ārum | domin-ōrum | verb-ōrum | agr-ōrum",
+    "Dat. Pl. | domin-īs | domin-īs | verb-īs | agr-īs",
+    "Akk. Pl. | domin-ās | domin-ōs | verb-a | agr-ōs",
+    "Abl. Pl. | domin-īs | domin-īs | verb-īs | agr-īs"
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "1 Substantive: kons. Dekl. (+ Ausnahme vīs)",
+   "musterwort": "homō (m) – „Mensch“ | nōmen (n) – „Name“ | vestis (f) – „Kleid“ | urbs (f) – „Stadt“ | mare (n) – „Meer“ | vīs (f) – „Kraft“ (Ausnahme)",
+   "zeilen": [
+    "Nom. Sg. | homō | nōmen | vestis | urbs | mare | vīs",
+    "Gen. Sg. | homin-is | nōmin-is | vest-is | urb-is | mar-is | –",
+    "Dat. Sg. | homin-ī | nōmin-ī | vest-ī | urb-ī | mar-ī | –",
+    "Akk. Sg. | homin-em | nōmen | vest-em | urb-em | mare | vim",
+    "Abl. Sg. | homin-e | nōmin-e | vest-e | urb-e | mar-ī | vī",
+    "Nom. Pl. | homin-ēs | nōmin-a | vest-ēs | urb-ēs | mar-ia | vīr-ēs",
+    "Gen. Pl. | homin-um | nōmin-um | vest-ium | urb-ium | mar-ium | vīr-ium",
+    "Dat. Pl. | homin-ibus | nōmin-ibus | vest-ibus | urb-ibus | mar-ibus | vīr-ibus",
+    "Akk. Pl. | homin-ēs | nōmin-a | vest-ēs | urb-ēs | mar-ia | vīr-ēs",
+    "Abl. Pl. | homin-ibus | nōmin-ibus | vest-ibus | urb-ibus | mar-ibus | vīr-ibus"
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "2 Adjektive: a-/o-Dekl.",
+   "musterwort": "bonus, -a, -um – „gut“ | pulcher, pulchra, pulchrum – „schön“",
+   "zeilen": [
+    "Kopf: bonus (m|f|n) | pulcher (m|f|n)",
+    "Nom. Sg. | bon-us | bon-a | bon-um | pulch-e-r | pulchr-a | pulchr-um",
+    "Gen. Sg. | bon-ī | bon-ae | bon-ī | pulchr-ī | pulchr-ae | pulchr-ī",
+    "Dat. Sg. | bon-ō | bon-ae | bon-ō | pulchr-ō | pulchr-ae | pulchr-ō",
+    "Akk. Sg. | bon-um | bon-am | bon-um | pulchr-um | pulchr-am | pulchr-um",
+    "Abl. Sg. | bon-ō | bon-ā | bon-ō | pulchr-ō | pulchr-ā | pulchr-ō",
+    "Nom. Pl. | bon-ī | bon-ae | bon-a | pulchr-ī | pulchr-ae | pulchr-a",
+    "Gen. Pl. | bon-ōrum | bon-ārum | bon-ōrum | pulchr-ōrum | pulchr-ārum | pulchr-ōrum",
+    "Dat. Pl. | bon-īs (verbunden m/f/n) | pulchr-īs (verbunden)",
+    "Akk. Pl. | bon-ōs | bon-ās | bon-a | pulchr-ōs | pulchr-ās | pulchr-a",
+    "Abl. Pl. | bon-īs (verbunden) | pulchr-īs (verbunden)"
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "2 Adjektive: kons. Dekl. (Seitenkopf: Tabellen: Pronomina)",
+   "musterwort": "ingēns (einendig) – „gewaltig“ | brevis, breve (zweiendig) – „kurz“ | ācer, ācris ācre (dreiendig) – „scharf“",
+   "zeilen": [
+    "Nom. Sg. | ingēns (m/f/n verbunden) | brevis (m/f verbunden) | breve (n) | ācer (m) | ācris (f) | ācre (n)",
+    "Gen. Sg. | ingent-is (verbunden) | brev-is (verbunden) | ācr-is (verbunden)",
+    "Dat. Sg. | ingent-ī | brev-ī | ācr-ī (jeweils verbunden)",
+    "Akk. Sg. | ingent-em (m/f) | ingēns (n) | brev-em (m/f) | breve (n) | ācr-em (m/f) | ācre (n)",
+    "Abl. Sg. | ingent-ī | brev-ī | ācr-ī (jeweils verbunden)",
+    "Nom. Pl. | ingent-ēs (m/f) | ingent-ia (n) | brev-ēs (m/f) | brev-ia (n) | ācr-ēs (m/f) | ācr-ia (n)",
+    "Gen. Pl. | ingent-ium | brev-ium | ācr-ium (jeweils verbunden)",
+    "Dat. Pl. | ingent-ibus | brev-ibus | ācr-ibus (jeweils verbunden)",
+    "Akk. Pl. | ingent-ēs (m/f) | ingent-ia (n) | brev-ēs (m/f) | brev-ia (n) | ācr-ēs (m/f) | ācr-ia (n)",
+    "Abl. Pl. | ingent-ibus | brev-ibus | ācr-ibus (jeweils verbunden)",
+    "Hinweis: Spaltenkopf je Gruppe m | f | n; verbundene Zellen = gleiche Form für alle Genera dieser Gruppe"
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.1 Personalpronomina",
+   "musterwort": "1. Person (ego) | 2. Person (tū) | 3. Person nicht-reflexiv (is, ea, id) | 3. Person reflexiv",
+   "zeilen": [
+    "Spalten: 1. Person | 2. Person | 3. Person nicht-reflexiv | 3. Person reflexiv (je Zelle lat. Form(en), darunter deutsch)",
+    "Nom. Sg. | ego / ich | tū / du | – | –",
+    "Dat. Sg. | mihī / mir | tibi / dir | eī / ihm, ihr, ihm | sibi / sich",
+    "Akk. Sg. | mē / mich | tē / dich | eum, eam, id / ihn, sie, es | sē / sich",
+    "Abl. Sg. | ā mē/mēcum / von mir/mit mir | ā tē/tēcum / von dir/mit dir | ab/cum eō, eā, eō / von/mit ihm, ihr, ihm | ā sē/sēcum / von sich/mit sich",
+    "Nom. Pl. | nōs / wir | vōs / ihr | – | –",
+    "Dat. Pl. | nōbīs / uns | vōbīs / euch | eīs (iīs) / ihnen | sibi / sich",
+    "Akk. Pl. | nōs / uns | vōs / euch | eōs, eās, ea / sie | sē / sich",
+    "Abl. Pl. | ā nōbīs/nōbīscum / von uns/mit uns | ā vōbīs/vōbīscum / von euch/mit euch | ab/cum eīs (iīs) / von/mit ihnen | ā sē/sēcum / von sich/mit sich"
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.2 Possessivpronomina",
+   "musterwort": "meus, tuus, noster, vester, eius/eōrum/eārum, suus",
+   "zeilen": [
+    "Spalten: 1. Person | 2. Person | 3. Person nicht-reflexiv | 3. Person reflexiv",
+    "Sg. | meus, mea, meum / mein | tuus, tua, tuum / dein | eius* / sein, ihr, sein | suus, sua, suum / sein, ihr, sein",
+    "Pl. | noster, nostra, nostrum / unser | vester, vestra, vestrum / euer | eōrum, eārum, eōrum* / ihr | suus, sua, suum / ihr",
+    "Fußnote: * Ersatzform für das Possessivpronomen"
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.3 Demonstrativpronomen is, ea, id – „dieser; der(jenige)“",
+   "musterwort": "is, ea, id",
+   "zeilen": [
+    "Nom. Sg. | is | ea | id",
+    "Gen. Sg. | eius (m/f/n verbunden)",
+    "Dat. Sg. | eī (verbunden)",
+    "Akk. Sg. | eum | eam | id",
+    "Abl. Sg. | eō | eā | eō",
+    "Nom. Pl. | eī (iī) | eae | ea",
+    "Gen. Pl. | eōrum | eārum | eōrum",
+    "Dat. Pl. | eīs (iīs) (verbunden)",
+    "Akk. Pl. | eōs | eās | ea",
+    "Abl. Pl. | eīs (iīs) (verbunden)"
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.4 Relativpronomen quī, quae, quod – „der, die, das; welcher, welche, welches“",
+   "musterwort": "quī, quae, quod",
+   "zeilen": [
+    "Nom. Sg. | quī | quae | quod",
+    "Gen. Sg. | cuius (verbunden)",
+    "Dat. Sg. | cui (verbunden)",
+    "Akk. Sg. | quem | quam | quod",
+    "Abl. Sg. | quō | quā | quō",
+    "Nom. Pl. | quī | quae | quae",
+    "Gen. Pl. | quōrum | quārum | quōrum",
+    "Dat. Pl. | quibus (verbunden)",
+    "Akk. Pl. | quōs | quās | quae",
+    "Abl. Pl. | quibus (verbunden)"
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.5 nūllus, -a, -um – „kein“",
+   "musterwort": "nūllus, -a, -um",
+   "zeilen": [
+    "Nom. Sg. | nūllus | nūlla | nūllum",
+    "Gen. Sg. | nūllīus (verbunden)",
+    "Dat. Sg. | nūllī (verbunden)",
+    "Akk. Sg. | nūllum | nūllam | nūllum",
+    "Abl. Sg. | nūllō | nūllā | nūllō",
+    "Nom. Pl. | nūllī | nūllae | nūlla",
+    "Gen. Pl. | nūllōrum | nūllārum | nūllōrum",
+    "Dat. Pl. | nūllīs (verbunden)",
+    "Akk. Pl. | nūllōs | nūllās | nūlla",
+    "Abl. Pl. | nūllīs (verbunden)",
+    "Fußnote: Wie nūllus bildet auch ūnus, -a, -um – „ein(er), ein einziger“ den Gen. Sg. auf -īus und den Dat. Sg. auf -ī."
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.1 Numeralia 1, 2, 3 (Seitenkopf: Tabellen: Numeralia)",
+   "musterwort": "ūnus | duo | trēs",
+   "zeilen": [
+    "Nom. | ūnus | ūna | ūnum | duo | duae | duo | trēs (m/f verbunden) | tria",
+    "Gen. | ūnīus (verbunden) | duōrum | duārum | duōrum | trium (verbunden)",
+    "Dat. | ūnī (verbunden) | duōbus | duābus | duōbus | tribus (verbunden)",
+    "Akk. | ūnum | ūnam | ūnum | duōs | duās | duo | trēs (m/f verbunden) | tria",
+    "Abl. | ūnō | ūnā | ūnō | duōbus | duābus | duōbus | tribus (verbunden)"
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.2 Numeralia 1–12*",
+   "musterwort": "Kardinal-/Ordinalzahlen",
+   "zeilen": [
+    "Spalten: Zahlzeichen | (arab.) | Kardinalzahlen | Ordinalzahlen",
+    "I | 1 | ūnus, -a, -um | prīmus, -a, -um",
+    "II | 2 | duo, duae, duo | secundus, -a, -um",
+    "III | 3 | trēs, trēs, tria | tertius, -a, -um",
+    "IV | 4 | quattuor | quārtus, -a, -um",
+    "V | 5 | quīnque | quīntus, -a, -um",
+    "VI | 6 | sex | sextus, -a, -um",
+    "VII | 7 | septem | septimus, -a, -um",
+    "VIII | 8 | octō | octāvus, -a, -um",
+    "IX | 9 | novem | nōnus, -a, -um",
+    "X | 10 | decem | decimus, -a, -um",
+    "XI | 11 | ūndecim | ūndecimus, -a, -um",
+    "XII | 12 | duodecim | duodecimus, -a, -um",
+    "Fußnote: * Die lateinischen Kardinalzahlen quattuor bis duodecim werden nicht dekliniert."
+   ]
+  },
+  {
+   "seite": 244,
+   "titel": "5 Präpositionen (Seitenkopf: Tabellen: Präpositionen; Überschrift Kleine Wörter)",
+   "musterwort": "Präpositionen mit Akk./Abl./Akk.+Abl.",
+   "zeilen": [
+    "Spalten: (Präposition) | örtlich | zeitlich | übertragen",
+    "[Abschnitt] Präpositionen, die im Lateinischen mit Akkusativ stehen",
+    "ad | zu (... hin) (m. Dat.); bei (m. Dat.), an (m. Dat.) | an (m. Dat.), zu (m. Dat.) | zu (m. Dat.)",
+    "contrā | – | – | gegen (m. Akk.)",
+    "inter | zwischen (m. Dat.) | während (m. Gen.) | –",
+    "per | durch (... hindurch) (m. Akk.) | durch (m. Akk.) | durch (m. Akk.)",
+    "post | hinter (m. Dat.) | nach (m. Dat.) | –",
+    "prope | nahe bei (m. Dat.), in der Nähe von (m. Dat.) | – | –",
+    "super | über (m. Dat.) | – | –",
+    "[Abschnitt] Präpositionen, die im Lateinischen mit Ablativ stehen",
+    "ā/ab | von (m. Dat.), von ... her (m. Dat.), von ... weg (m. Dat.) | von (m. Dat.) | von (m. Dat.), von ... her (m. Dat.)",
+    "cum | – | – | (zusammen) mit (m. Dat.)",
+    "dē | von ... herab (m. Dat.); von (m. Dat.) | von (m. Dat.) | von (m. Dat.), über (m. Akk.), um (m. Akk.)/wegen (m. Gen.)",
+    "ē/ex | aus (m. Dat.), aus ... heraus (m. Dat.); von ... her (m. Dat.) | von ... her (m. Dat.) | aus (m. Dat.), von (m. Dat.)",
+    "sine | – | – | ohne (m. Akk.)",
+    "[Abschnitt] Präpositionen, die im Lateinischen mit Akkusativ oder Ablativ stehen",
+    "in (m. Akk.) (Frage: Wohin?) | in (m. Akk.); auf (m. Akk.); nach (m. Dat.) | in (... hinein) (m. Akk.) | gegen (m. Akk.)",
+    "in (m. Abl.) (Frage: Wo?) | in (m. Dat.), an (m. Dat.), auf (m. Dat.), bei (m. Dat.) | in (m. Dat.) | an (m. Dat.), bei (m. Dat.)",
+    "sub (m. Akk.) (Frage: Wohin?) | unter (m. Akk.) | – | unter (m. Akk.)",
+    "sub (m. Abl.) (Frage: Wo?) | unter (m. Dat.) | – | unter (m. Dat.)"
+   ]
+  },
+  {
+   "seite": 245,
+   "titel": "6 Konjunktionen (Seitenkopf: Tabellen: Konju…)",
+   "musterwort": "Konjunktionen",
+   "zeilen": [
+    "[reihend] et | und; auch",
+    "et ... et ... | sowohl ... als auch ...",
+    "etiam | auch; sogar",
+    "nōn sōlum ..., sed etiam ... | nicht nur ..., sondern auch ...",
+    "-que (angehängt) | und",
+    "quoque (nachgestellt) | auch",
+    "[entgegensetzend] autem (nachgestellt) | aber, jedoch",
+    "sed | aber; sondern",
+    "tamen | dennoch, jedoch",
+    "[folgernd] ergō | also, folglich",
+    "itaque | daher, deshalb",
+    "[begründend] enim (nachgestellt) | denn, nämlich",
+    "nam | denn, nämlich"
+   ]
+  },
+  {
+   "seite": 245,
+   "titel": "7 Subjunktionen",
+   "musterwort": "Subjunktionen",
+   "zeilen": [
+    "[temporal] dum (m. Ind. Präs.) | während (Übs. gleichzeitig zur übergeordneten Handlung)",
+    "dum | (solange) bis; solange",
+    "postquam (m. Ind. Perf.) | nachdem (Übs. vorzeitig zur übergeordneten Handlung)",
+    "[kausal] quia | weil",
+    "[konditional] sī | wenn, falls",
+    "[konzessiv] quamquam | obwohl"
+   ]
+  },
+  {
+   "seite": 246,
+   "titel": "8 Deutsche Verben (Seitenkopf: Tabellen: Verben; Überschrift Verben)",
+   "musterwort": "schwaches Verb: hören | starkes Verb: rufen",
+   "zeilen": [
+    "Spalten links: | schwaches Verb | starkes Verb ; Spalten rechts: | schwaches Verb | starkes Verb",
+    "Inf. Präs. | hören | rufen || Inf. Perf. | gehört haben | gerufen haben",
+    "Präs. | ich höre | ich rufe || Perf. | ich habe gehört | ich habe gerufen",
+    "Präs. | du hörst | du rufst || Perf. | du hast gehört | du hast gerufen",
+    "Präs. | er/sie/es hört | er/sie/es ruft || Perf. | er/sie/es hat gehört | er/sie/es hat gerufen",
+    "Präs. | wir hören | wir rufen || Perf. | wir haben gehört | wir haben gerufen",
+    "Präs. | ihr hört | ihr ruft || Perf. | ihr habt gehört | ihr habt gerufen",
+    "Präs. | sie hören | sie rufen || Perf. | sie haben gehört | sie haben gerufen",
+    "Prät. | ich hörte | ich rief || Plqupf. | ich hatte gehört | ich hatte gerufen",
+    "Prät. | du hörtest | du riefst || Plqupf. | du hattest gehört | du hattest gerufen",
+    "Prät. | er/sie/es hörte | er/sie/es rief || Plqupf. | er/sie/es hatte gehört | er/sie/es hatte gerufen",
+    "Prät. | wir hörten | wir riefen || Plqupf. | wir hatten gehört | wir hatten gerufen",
+    "Prät. | ihr hörtet | ihr rieft || Plqupf. | ihr hattet gehört | ihr hattet gerufen",
+    "Prät. | sie hörten | sie riefen || Plqupf. | sie hatten gehört | sie hatten gerufen",
+    "Fut. I | ich werde hören | ich werde rufen || Fut. II | ich werde gehört haben | ich werde gerufen haben",
+    "Fut. I | du wirst hören | du wirst rufen || Fut. II | du wirst gehört haben | du wirst gerufen haben",
+    "Fut. I | er/sie/es wird hören | er/sie/es wird rufen || Fut. II | er/sie/es wird gehört haben | er/sie/es wird gerufen haben",
+    "Fut. I | wir werden hören | wir werden rufen || Fut. II | wir werden gehört haben | wir werden gerufen haben",
+    "Fut. I | ihr werdet hören | ihr werdet rufen || Fut. II | ihr werdet gehört haben | ihr werdet gerufen haben",
+    "Fut. I | sie werden hören | sie werden rufen || Fut. II | sie werden gehört haben | sie werden gerufen haben",
+    "Imp. Sg. | Hör(e)! | Ruf(e)! || Partizip II | gehört | gerufen",
+    "Imp. Pl. | Hört! | Ruft! || (leer)"
+   ]
+  },
+  {
+   "seite": 247,
+   "titel": "9.1 Reguläre Verben: Tempora mit dem Präsensstamm (Präsens, Imperfekt, Futur I), Tempora mit dem Perfektstamm (Perfekt, Plusquamperfekt, Futur II)",
+   "musterwort": "a-Konj.: vocāre | e-Konj.: monēre | i-Konj.: audīre | kons. Konj.: agere | kons. Konj. (ī): capere",
+   "zeilen": [
+    "Kopf: Tempora mit dem Präsensstamm: a-Konj. | e-Konj. | i-Konj. | kons. Konj. | kons. Konj. (ī) ; Tempora mit dem Perfektstamm (eine Spalte)",
+    "Inf. | vocā-re | monē-re | audī-re | ag-e-re | cape-re || Inf. | vocā-visse",
+    "Präs. | voc-ō | mone-ō | audi-ō | ag-ō | capi-ō || Perf | vocāv-ī",
+    "Präs. | vocā-s | monē-s | audī-s | ag-i-s | capi-s || Perf | vocāv-istī",
+    "Präs. | voca-t | mone-t | audi-t | ag-i-t | capi-t || Perf | vocāv-it",
+    "Präs. | vocā-mus | monē-mus | audī-mus | ag-i-mus | capi-mus || Perf | vocāv-imus",
+    "Präs. | vocā-tis | monē-tis | audī-tis | ag-i-tis | capi-tis || Perf | vocāv-istis",
+    "Präs. | voca-nt | mone-nt | audi-u-nt | ag-u-nt | capi-u-nt || Perf | vocāv-ērunt",
+    "Imperf. | vocā-ba-m | monē-ba-m | audi-ēba-m | ag-ēba-m | capi-ēba-m || Plqupf. | vocāv-era-m",
+    "Imperf. | vocā-bā-s | monē-bā-s | audi-ēbā-s | ag-ēbā-s | capi-ēbā-s || Plqupf. | vocāv-erā-s",
+    "Imperf. | vocā-ba-t | monē-ba-t | audi-ēba-t | ag-ēba-t | capi-ēba-t || Plqupf. | vocāv-era-t",
+    "Imperf. | vocā-bā-mus | monē-bā-mus | audi-ēbā-mus | ag-ēbā-mus | capi-ēbā-mus || Plqupf. | vocāv-erā-mus",
+    "Imperf. | vocā-bā-tis | monē-bā-tis | audi-ēbā-tis | ag-ēbā-tis | capi-ēbā-tis || Plqupf. | vocāv-erā-tis",
+    "Imperf. | vocā-ba-nt | monē-ba-nt | audi-ēba-nt | ag-ēba-nt | capi-ēba-nt || Plqupf. | vocāv-era-nt",
+    "Fut. I | vocā-b-ō | monē-b-ō | audi-a-m | ag-a-m | capi-a-m || Fut. II | vocāv-er-ō",
+    "Fut. I | vocā-bi-s | monē-bi-s | audi-ē-s | ag-ē-s | capi-ē-s || Fut. II | vocāv-eri-s",
+    "Fut. I | vocā-bi-t | monē-bi-t | audi-e-t | ag-e-t | capi-e-t || Fut. II | vocāv-eri-t",
+    "Fut. I | vocā-bi-mus | monē-bi-mus | audi-ē-mus | ag-ē-mus | capi-ē-mus || Fut. II | vocāv-eri-mus",
+    "Fut. I | vocā-bi-tis | monē-bi-tis | audi-ē-tis | ag-ē-tis | capi-ē-tis || Fut. II | vocāv-eri-tis",
+    "Fut. I | vocā-bu-nt | monē-bu-nt | audi-e-nt | ag-e-nt | capi-e-nt || Fut. II | vocāv-eri-nt",
+    "Imp. Sg. | vocā! | monē! | audī! | age! | cape! || (leer)",
+    "Imp. Pl. | vocā-te! | monē-te! | audī-te! | ag-i-te! | capi-te! || (leer)"
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2 Sonderkonjugationen – 9.2.1 esse – „sein“, posse – „können“",
+   "musterwort": "esse | posse",
+   "zeilen": [
+    "Kopf: (links) esse | posse ; (rechts) esse | posse",
+    "Inf. Präs. | esse | posse || Inf. Perf. | fu-isse | potu-isse",
+    "Präs. | sum | pos-sum || Perf. | fu-ī | potu-ī",
+    "Präs. | es | pot-es || Perf. | fu-istī | potu-istī",
+    "Präs. | est | pot-est || Perf. | fu-it | potu-it",
+    "Präs. | sumus | pos-sumus || Perf. | fu-imus | potu-imus",
+    "Präs. | estis | pot-estis || Perf. | fu-istis | potu-istis",
+    "Präs. | sunt | pos-sunt || Perf. | fu-ērunt | potu-ērunt",
+    "Imperf. | era-m | pot-eram || Plqupf. | fu-era-m | potu-era-m",
+    "Imperf. | erā-s | pot-erās || Plqupf. | fu-erā-s | potu-erā-s",
+    "Imperf. | era-t | pot-erat || Plqupf. | fu-era-t | potu-era-t",
+    "Imperf. | erā-mus | pot-erāmus || Plqupf. | fu-erā-mus | potu-erā-mus",
+    "Imperf. | erā-tis | pot-erātis || Plqupf. | fu-erā-tis | potu-erā-tis",
+    "Imperf. | era-nt | pot-erant || Plqupf. | fu-era-nt | potu-era-nt",
+    "Fut. I | erō | pot-erō || Fut. II | fu-er-ō | potu-er-ō",
+    "Fut. I | eris | pot-eris || Fut. II | fu-eri-s | potu-eri-s",
+    "Fut. I | erit | pot-erit || Fut. II | fu-eri-t | potu-eri-t",
+    "Fut. I | erimus | pot-erimus || Fut. II | fu-eri-mus | potu-eri-mus",
+    "Fut. I | eritis | pot-eritis || Fut. II | fu-eri-tis | potu-eri-tis",
+    "Fut. I | erunt | pot-erunt || Fut. II | fu-eri-nt | potu-eri-nt",
+    "Imp. Sg./Pl. | es!/es-te! | – || (leer)"
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2.2 velle – „wollen“, nōlle – „nicht wollen“, mālle – „lieber wollen“",
+   "musterwort": "velle | nōlle | mālle",
+   "zeilen": [
+    "Inf. Präs. | velle | nōlle | mālle || Inf. Perf. | volu-isse | nōlu-isse | mālu-isse",
+    "Präs. | volō | nōlō | mālō || Perf. | volu-ī | nōlu-ī | mālu-ī",
+    "Präs. | vīs | nōn vīs | māvīs || Perf. | volu-istī | nōlu-istī | mālu-istī",
+    "Präs. | vult | nōn vult | māvult || Perf. | volu-it | nōlu-it | mālu-it",
+    "Präs. | volumus | nōlumus | mālumus || Perf. | volu-imus | nōlu-imus | mālu-imus",
+    "Präs. | vultis | nōn vultis | māvultis || Perf. | volu-istis | nōlu-istis | mālu-istis",
+    "Präs. | volunt | nōlunt | mālunt || Perf. | volu-ērunt | nōlu-ērunt | mālu-ērunt",
+    "Imperf. | vol-ēba-m | nōl-ēba-m | māl-ēba-m || Plqupf. | volu-era-m | nōlu-era-m | mālu-era-m",
+    "Imperf. | vol-ēbā-s | nōl-ēbā-s | māl-ēbā-s || Plqupf. | volu-erā-s | nōlu-erā-s | mālu-erā-s",
+    "Imperf. | vol-ēba-t | nōl-ēba-t | māl-ēba-t || Plqupf. | volu-era-t | nōlu-era-t | mālu-era-t",
+    "Imperf. | vol-ēbā-mus | nōl-ēbā-mus | māl-ēbā-mus || Plqupf. | volu-erā-mus | nōlu-erā-mus | mālu-erā-mus",
+    "Imperf. | vol-ēbā-tis | nōl-ēbā-tis | māl-ēbā-tis || Plqupf. | volu-erā-tis | nōlu-erā-tis | mālu-erā-tis",
+    "Imperf. | vol-ēba-nt | nōl-ēba-nt | māl-ēba-nt || Plqupf. | volu-era-nt | nōlu-era-nt | mālu-era-nt",
+    "Fut. I | vol-a-m | nōl-a-m | māl-a-m || Fut. II | volu-er-ō | nōlu-er-ō | mālu-er-ō",
+    "Fut. I | vol-ē-s | nōl-ē-s | māl-ē-s || Fut. II | volu-eri-s | nōlu-eri-s | mālu-eri-s",
+    "Fut. I | vol-e-t | nōl-e-t | māl-e-t || Fut. II | volu-eri-t | nōlu-eri-t | mālu-eri-t",
+    "Fut. I | vol-ē-mus | nōl-ē-mus | māl-ē-mus || Fut. II | volu-eri-mus | nōlu-eri-mus | mālu-eri-mus",
+    "Fut. I | vol-ē-tis | nōl-ē-tis | māl-ē-tis || Fut. II | volu-eri-tis | nōlu-eri-tis | mālu-eri-tis",
+    "Fut. I | vol-e-nt | nōl-e-nt | māl-e-nt || Fut. II | volu-eri-nt | nōlu-eri-nt | mālu-eri-nt",
+    "Imp. Sg./Pl. | – | nōlī!/nōlī-te! | – || (leer)"
+   ]
+  },
+  {
+   "seite": 249,
+   "titel": "9.2.3 īre – „gehen“",
+   "musterwort": "īre",
+   "zeilen": [
+    "Inf. Präs. | ī-re || Inf. Perf. | isse",
+    "Präs. | e-ō || Perf. | i-ī",
+    "Präs. | ī-s || Perf. | istī",
+    "Präs. | i-t || Perf. | i-it",
+    "Präs. | ī-mus || Perf. | i-imus",
+    "Präs. | ī-tis || Perf. | istis",
+    "Präs. | e-u-nt || Perf. | i-ērunt",
+    "Imperf. | ī-ba-m || Plqupf. | i-era-m",
+    "Imperf. | ī-bā-s || Plqupf. | i-erā-s",
+    "Imperf. | ī-ba-t || Plqupf. | i-era-t",
+    "Imperf. | ī-bā-mus || Plqupf. | i-erā-mus",
+    "Imperf. | ī-bā-tis || Plqupf. | i-erā-tis",
+    "Imperf. | ī-ba-nt || Plqupf. | i-era-nt",
+    "Fut. I | ī-b-ō || Fut. II | i-er-ō",
+    "Fut. I | ī-bi-s || Fut. II | i-eri-s",
+    "Fut. I | ī-bi-t || Fut. II | i-eri-t",
+    "Fut. I | ī-bi-mus || Fut. II | i-eri-mus",
+    "Fut. I | ī-bi-tis || Fut. II | i-eri-tis",
+    "Fut. I | ī-bu-nt || Fut. II | i-eri-nt",
+    "Imp. Sg./Pl. | ī!/ī-te! || (leer)"
+   ]
+  }
+ ],
+ "stammformen": [
+  {
+   "seite": 250,
+   "zeile": "[a-Konjugation / v-Perfekt] 1. vocāre | vocō | vocāvī | rufen  (Hinweis: In gleicher Weise werden die Stammformen der meisten Verben der a-Konjugation gebildet.)"
+  },
+  {
+   "seite": 250,
+   "zeile": "[a-Konjugation / Reduplikationsperfekt] 2. dare | dō | dedī | geben"
+  },
+  {
+   "seite": 250,
+   "zeile": "3. stāre | stō | stetī | stehen, da stehen"
+  },
+  {
+   "seite": 250,
+   "zeile": "   īnstāre | īnstō | īnstitī | bevorstehen, drohen, bedrängen"
+  },
+  {
+   "seite": 250,
+   "zeile": "[e-Konjugation / u-Perfekt] 4. monēre | moneō | monuī | (er)mahnen, erinnern  (Hinweis: In gleicher Weise werden die Stammformen der meisten Verben der e-Konjugation gebildet.)"
+  },
+  {
+   "seite": 250,
+   "zeile": "[e-Konjugation / s-Perfekt] 5. ārdēre | ārdeō | arsī | brennen, glühen"
+  },
+  {
+   "seite": 250,
+   "zeile": "6. augēre | augeō | auxī | vermehren, vergrößern"
+  },
+  {
+   "seite": 250,
+   "zeile": "7. iubēre (m. Akk.) | iubeō | iūssī | befehlen, anordnen"
+  },
+  {
+   "seite": 250,
+   "zeile": "8. rīdēre | rīdeō | rīsī | lachen (über); auslachen"
+  },
+  {
+   "seite": 250,
+   "zeile": "9. torquēre | torqueō | torsī | foltern, quälen; drehen"
+  },
+  {
+   "seite": 250,
+   "zeile": "[e-Konjugation / Reduplikationsperfekt] 10. (spondēre | spondeō | spopondī | geloben)  [Klammer wie gedruckt; Zeile endet 'geloben)']"
+  },
+  {
+   "seite": 250,
+   "zeile": "    respondēre | respondeō | respondī | antworten"
+  },
+  {
+   "seite": 250,
+   "zeile": "[e-Konjugation / Dehnungsperfekt] 11. movēre | moveō | mōvī | bewegen; erregen"
+  },
+  {
+   "seite": 250,
+   "zeile": "12. sedēre | sedeō | sēdī | sitzen, dasitzen"
+  },
+  {
+   "seite": 250,
+   "zeile": "    possidēre | possideō | possēdī | besitzen"
+  },
+  {
+   "seite": 250,
+   "zeile": "13. vidēre | videō | vīdī | sehen"
+  },
+  {
+   "seite": 250,
+   "zeile": "[i-Konjugation / v-Perfekt] 14. audīre | audiō | audīvī | hören, anhören  (Hinweis: In gleicher Weise werden die Stammformen der meisten Verben der i-Konjugation gebildet.)"
+  },
+  {
+   "seite": 250,
+   "zeile": "[i-Konjugation / u-Perfekt] 15. aperīre | aperiō | aperuī | öffnen; aufmachen"
+  },
+  {
+   "seite": 251,
+   "zeile": "[i-Konjugation / Dehnungsperfekt] 16. venīre | veniō | vēnī | kommen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    convenīre | conveniō | convēnī | passen; zusammenkommen; treffen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    invenīre | inveniō | invēnī | finden, auffinden; erfinden"
+  },
+  {
+   "seite": 251,
+   "zeile": "[Kons. Konjugation / v-Perfekt] 17. arcessere | arcessō | arcessīvī | herbeirufen, holen, holen lassen"
+  },
+  {
+   "seite": 251,
+   "zeile": "18. cōgnōscere | cōgnōscō | cōgnōvī | kennenlernen, erkennen; erfahren: Perf. auch: wissen, kennen"
+  },
+  {
+   "seite": 251,
+   "zeile": "19. sinere | sinō | sīvī | lassen, zulassen, erlauben"
+  },
+  {
+   "seite": 251,
+   "zeile": "    dēsinere | dēsinō | dēsiī | ablassen, aufhören"
+  },
+  {
+   "seite": 251,
+   "zeile": "20. petere | petō | petīvī | (er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen"
+  },
+  {
+   "seite": 251,
+   "zeile": "21. quaerere | quaerō | quaesīvī | suchen; (ē/ex) (jemanden) fragen"
+  },
+  {
+   "seite": 251,
+   "zeile": "[Kons. Konjugation / u-Perfekt] 22. alere | alō | aluī | aufziehen, (er)nähren"
+  },
+  {
+   "seite": 251,
+   "zeile": "23. colere | colō | coluī | bebauen, pflegen; verehren"
+  },
+  {
+   "seite": 251,
+   "zeile": "24. pōnere | pōnō | posuī | setzen, stellen, legen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    compōnere | compōnō | composuī | zusammenstellen; verfassen; ordnen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    dēpōnere | dēpōnō | dēposuī | ablegen, niederlegen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    impōnere | impōnō | imposuī | hineinstellen, auferlegen"
+  },
+  {
+   "seite": 251,
+   "zeile": "[Kons. Konjugation / s-Perfekt] 25. cēdere | cēdō | cessī | (weg-)gehen, weichen; nachgeben"
+  },
+  {
+   "seite": 251,
+   "zeile": "    accēdere | accēdō | accessī | herbeikommen, herantreten, sich nähern"
+  },
+  {
+   "seite": 251,
+   "zeile": "    dēcēdere | dēcēdō | dēcessī | (weg-)gehen; sterben"
+  },
+  {
+   "seite": 251,
+   "zeile": "26. claudere | claudō | clausī | schließen, einschließen, versperren"
+  },
+  {
+   "seite": 251,
+   "zeile": "27. dīcere | dīcō | dīxī | sagen, sprechen, reden"
+  },
+  {
+   "seite": 251,
+   "zeile": "28. dīligere | dīligō | dīlēxī | lieben, (sehr) schätzen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    intellegere | intellegō | intellēxī | erkennen, verstehen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    neglegere | neglegō | neglēxī | vernachlässigen, gering schätzen, nicht beachten"
+  },
+  {
+   "seite": 251,
+   "zeile": "29. dūcere | dūcō | dūxī | führen, ziehen"
+  },
+  {
+   "seite": 251,
+   "zeile": "30. fingere | fingō | finxī | formen, gestalten; sich ausdenken, erfinden"
+  },
+  {
+   "seite": 251,
+   "zeile": "31. mittere | mittō | mīsī | schicken; loslassen, laufen lassen; werfen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    āmittere | āmittō | āmīsī | verlieren"
+  },
+  {
+   "seite": 251,
+   "zeile": "    dēmittere | dēmittō | dēmīsī | hinabschicken, sinken lassen"
+  },
+  {
+   "seite": 251,
+   "zeile": "    permittere | permittō | permīsī | erlauben, überlassen"
+  },
+  {
+   "seite": 251,
+   "zeile": "32. pergere | pergō | perrēxī | fortsetzen (zu tun), weitermachen; aufbrechen"
+  },
+  {
+   "seite": 251,
+   "zeile": "33. sūmere | sūmō | sūmpsī | nehmen"
+  },
+  {
+   "seite": 251,
+   "zeile": "34. vīvere | vīvō | vīxī | leben"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation / Reduplikationsperfekt] 35. abdere | abdō | abdidī | verstecken, verbergen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    condere | condō | condidī | gründen; bestatten"
+  },
+  {
+   "seite": 252,
+   "zeile": "    crēdere | crēdō | crēdidī | glauben; vertrauen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    perdere | perdō | perdidī | vernichten; verderben; verlieren"
+  },
+  {
+   "seite": 252,
+   "zeile": "    trādere | trādō | trādidī | übergeben; überliefern"
+  },
+  {
+   "seite": 252,
+   "zeile": "    vendere | vendō | vendidī | verkaufen"
+  },
+  {
+   "seite": 252,
+   "zeile": "36. cōnsistere | cōnsistō | cōnstitī | stehen bleiben; sich aufstellen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    resistere | resistō | restitī | sich widersetzen, Widerstand leisten"
+  },
+  {
+   "seite": 252,
+   "zeile": "37. currere | currō | cucurrī | laufen, rennen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    occurrere | occurrō | occurrī | entgegenlaufen, -treten, begegnen"
+  },
+  {
+   "seite": 252,
+   "zeile": "38. parcere (m. Dat.) | parcō | pepercī | (ver)schonen, sparen"
+  },
+  {
+   "seite": 252,
+   "zeile": "39. pōscere | pōscō | popōscī | fordern"
+  },
+  {
+   "seite": 252,
+   "zeile": "40. tangere | tangō | tetigī | berühren; erreichen"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation / Dehnungsperfekt] 41. agere | agō | ēgī | tun; handeln, verhandeln; treiben"
+  },
+  {
+   "seite": 252,
+   "zeile": "42. emere | emō | ēmī | kaufen"
+  },
+  {
+   "seite": 252,
+   "zeile": "43. relinquere | relinquō | relīquī | verlassen, zurücklassen"
+  },
+  {
+   "seite": 252,
+   "zeile": "44. vincere | vincō | vīcī | siegen, besiegen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    convincere | convincō | convīcī | überführen"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation / Perfekt ohne Veränderung] 45. bibere | bibō | bibī | trinken"
+  },
+  {
+   "seite": 252,
+   "zeile": "46. comprehendere | comprehendō | comprehendī | ergreifen, festnehmen; erfassen"
+  },
+  {
+   "seite": 252,
+   "zeile": "    reprehendere | reprehendō | reprehendī | tadeln, kritisieren"
+  },
+  {
+   "seite": 252,
+   "zeile": "47. dēfendere (ā/ab) | dēfendō | dēfendī | verteidigen (gegen)"
+  },
+  {
+   "seite": 252,
+   "zeile": "48. dēscendere | dēscendō | dēscendī | herabsteigen, hinabsteigen"
+  },
+  {
+   "seite": 252,
+   "zeile": "49. incendere | incendō | incendī | entflammen, in Brand setzen"
+  },
+  {
+   "seite": 252,
+   "zeile": "50. īnstituere | īnstituō | īnstituī | unterrichten; einführen; errichten"
+  },
+  {
+   "seite": 252,
+   "zeile": "    restituere | restituō | restituī | wiederherstellen"
+  },
+  {
+   "seite": 252,
+   "zeile": "51. ruere | ruō | ruī | (sich) stürzen, eilen, rennen"
+  },
+  {
+   "seite": 252,
+   "zeile": "52. vertere | vertō | vertī | drehen, (um)wenden"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation (ī) / v-Perfekt] 53. cupere (m. Inf.) | cupiō | cupīvī | wünschen (zu tun), (haben) wollen, begehren"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation (ī) / u-Perfekt] 54. rapere | rapiō | rapuī | rauben"
+  },
+  {
+   "seite": 252,
+   "zeile": "[Kons. Konjugation (ī) / s-Perfekt] 55. cōnspicere | cōnspiciō | cōnspēxī | erblicken, sehen"
+  },
+  {
+   "seite": 253,
+   "zeile": "[Kons. Konjugation (ī) / Dehnungsperfekt] 56. capere | capiō | cēpī | nehmen, fangen, ergreifen; einnehmen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    accipere | accipiō | accēpī | annehmen, empfangen, erhalten; vernehmen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    incipere | incipiō | coepī | anfangen, beginnen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    suscipere | suscipiō | suscēpī | aufnehmen; auf sich nehmen; unternehmen"
+  },
+  {
+   "seite": 253,
+   "zeile": "57. facere | faciō | fēcī | machen, tun, ausführen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    afficere (m. Abl.) | afficiō | affēcī | versehen (mit)"
+  },
+  {
+   "seite": 253,
+   "zeile": "58. fugere (m. Akk.) | fugiō | fūgī | fliehen (vor); meiden"
+  },
+  {
+   "seite": 253,
+   "zeile": "    effugere (m. Akk.) | effugiō | effūgī | (jemandem) entkommen"
+  },
+  {
+   "seite": 253,
+   "zeile": "[Unpersönliche Ausdrücke] 59. (cōnstāre) | cōnstat | cōnstitit | es steht fest, es ist bekannt"
+  },
+  {
+   "seite": 253,
+   "zeile": "60. (licēre) | licet | licuit | es ist möglich (, zu tun); es ist erlaubt (, zu tun)"
+  },
+  {
+   "seite": 253,
+   "zeile": "61. (oportēre) | oportet | oportuit | es gehört sich, man muss"
+  },
+  {
+   "seite": 253,
+   "zeile": "62. (placēre) | mihī placet | mihī placuit | mir gefällt; ich beschließe"
+  },
+  {
+   "seite": 253,
+   "zeile": "[Sonderkonjugationen] 63. esse | sum | fuī | sein"
+  },
+  {
+   "seite": 253,
+   "zeile": "    abesse | absum | āfuī | fort sein, weg sein; fehlen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    adesse | adsum | affuī | da sein; helfen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    posse | possum | potuī | können; vermögen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    prōdesse | prōsum | prōfuī | nützen"
+  },
+  {
+   "seite": 253,
+   "zeile": "64. īre | eō | iī | gehen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    abīre | abeō | abiī | weggehen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    adīre | adeō | adiī | herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    inīre | ineō | iniī | hineingehen, betreten; beginnen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    praeterīre (m. Akk.) | praetereō | praeteriī | vorbeigehen; vergehen; übergehen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    redīre | redeō | rediī | zurückgehen, zurückkehren"
+  },
+  {
+   "seite": 253,
+   "zeile": "    subīre | subeō | subiī | daruntertreten; auf sich nehmen"
+  },
+  {
+   "seite": 253,
+   "zeile": "65. velle | volō | voluī | wollen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    mālle | mālō | māluī | lieber wollen"
+  },
+  {
+   "seite": 253,
+   "zeile": "    nōlle | nōlō | nōluī | nicht wollen"
+  },
+  {
+   "seite": 253,
+   "zeile": "66. tollere | tollō | sustulī | hochheben, aufheben; beseitigen, wegnehmen"
+  }
+ ],
+ "s146_wortangaben": [
+  {
+   "seite": 146,
+   "position": "Fußnote unten, rechte Spalte der Seite 146 (zu Aufgabe 10c, 'Nubes et tempestates¹ mihi parent.')",
+   "zeile": "1) tempestās, -ātis f: Sturm",
+   "hinweis": "einzige Wortangabe auf S.146; linke Spalte der Seite hat keine Fußnote"
+  }
+ ],
+ "unsicher": [
+  "Ansicht ist 'Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration' mit DEMO-Badge (nicht ausdrücklich 'Ausgabe C'). Seitenzahlen 146/240-253 stimmen aber mit dem Auftrag (S.146 = Übungen L25; Anhang 240-253).",
+  "S.240: Nom. Sg. pulcher als 'pulch-e-r' abgeschrieben (Trennstriche e/r wie gedruckt gelesen; Auflösung am Bildschirm klein).",
+  "S.247: Perfektstamm-Inf. gelesen als 'vocā-visse' (Trennstrich-Position unsicher; evtl. 'vocāv-isse').",
+  "S.247: Präs. a-/e-Konj. 3. Sg./3. Pl. gedruckt ohne Längenzeichen: 'voca-t', 'voca-nt', 'mone-t', 'mone-nt', 'audi-t' (so übernommen).",
+  "S.251: 'intellegere/intellegō' und 'neglegere/neglegō' - Zeichen über dem e in den Singularformen schwer lesbar (Akut/Makron-Artefakt der Anzeige); als ohne Längenzeichen abgeschrieben.",
+  "S.250: Zeile 10 '(spondēre | spondeō | spopondī | geloben)' - Klammern wie gedruckt.",
+  "Alle Längenzeichen bei zeichenkleinen Formen per Zoom gelesen; die Anzeige liefert gelegentlich Gravis/Zirkumflex-ähnliche Artefakte bei ī/ē/ō - Stichproben stimmen mit Makron überein.",
+  "Verbundene Zellen (Dat./Abl. Pl. usw.) sind im JSON als '(verbunden)' vermerkt, nicht dupliziert.",
+  "Seite 249 (rechts im Spread 248/249) enthält nur 9.2.3 īre; weitere Tabellen (z. B. ferre, Partizipien, Passiv, Konjunktiv) kommen in 240-253 nicht vor."
+ ]
+}

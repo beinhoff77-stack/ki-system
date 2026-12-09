@@ -1,0 +1,2160 @@
+{
+ "band": 1,
+ "erfasser": "B",
+ "lektionen": [
+  {
+   "nr": 13,
+   "seite": 164,
+   "anzahl": 27,
+   "anzahl_kasten_unregelmaessige_perfektformen": 9,
+   "anzahl_ohne_kasten": 18,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "via, -ae f\n  viam facere",
+     "deutsch": "der Weg, die Straße\n  eine Reise machen",
+     "zusatz": "ital. via",
+     "markierung": "Randverweis S.72",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "ūnus, -a, -um; Gen. ūnīus, Dat. ūnī\n  ūnus ē virīs",
+     "deutsch": "ein(er), ein einziger\n  einer von den Männern / der Männer",
+     "zusatz": "ital. uno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "accēdere, accēdō",
+     "deutsch": "herbeikommen, herantreten, sich nähern",
+     "zusatz": "→ decedere; engl. access",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "ōrātiō, ōrātiōnis f",
+     "deutsch": "die Rede",
+     "zusatz": "→ orator",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "ergō",
+     "deutsch": "also, folglich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "urbs, urbis f; Gen. Pl. urbium",
+     "deutsch": "die Stadt, die Großstadt; die Hauptstadt",
+     "zusatz": "urban, die Urbanisierung",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "compōnere, compōnō",
+     "deutsch": "zusammenstellen; verfassen; ordnen",
+     "zusatz": "→ deponere; komponieren, das Kompositum",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "indicium, -ī n",
+     "deutsch": "der Beweis",
+     "zusatz": "das Indiz",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "animus, -ī m\n  in animō habēre\n  māgnō animō",
+     "deutsch": "der Geist, die Gesinnung; der Sinn; der Mut\n  im Sinn haben, beabsichtigen\n  mit großem Mut",
+     "zusatz": "reanimieren, Animation",
+     "markierung": "Randverweis S.73",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "pergere, pergō",
+     "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "colere, colō, coluī",
+     "deutsch": "bebauen, pflegen; verehren",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "arcessere, arcessō, arcessīvī",
+     "deutsch": "herbeirufen, holen, holen lassen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "petere, petō, petīvī",
+     "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "cupere, cupiō, cupīvī (m. Inf.)",
+     "deutsch": "wünschen (zu tun), (haben) wollen, begehren",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben; \"(m. Inf.)\" grau gedruckt",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "posse, possum, potuī",
+     "deutsch": "können; vermögen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "esse, sum, fuī",
+     "deutsch": "sein",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "abesse, absum, āfuī",
+     "deutsch": "fort sein, weg sein; fehlen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "adesse, adsum, affuī",
+     "deutsch": "da sein; helfen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "prōdesse, prōsum, prōfuī",
+     "deutsch": "nützen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "pater, patris m",
+     "deutsch": "der Vater",
+     "zusatz": "ital. padre",
+     "markierung": "Randverweis S.75",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "clārus, -a, -um",
+     "deutsch": "berühmt; klar",
+     "zusatz": "ital. chiaro",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "diū",
+     "deutsch": "lange (Zeit)",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "reprehendere, reprehendō",
+     "deutsch": "tadeln, kritisieren",
+     "zusatz": "→ comprehendere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "perdere, perdō",
+     "deutsch": "vernichten; verderben; verlieren",
+     "zusatz": "→ dare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "scelerātus, -a, -um",
+     "deutsch": "verbrecherisch, frevelhaft; Subst. der Verbrecher",
+     "zusatz": "→ scelus",
+     "markierung": "\"Subst.\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "magis",
+     "deutsch": "mehr",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "quam (bei Vergleichen)\n  magis … quam\n  verba facere",
+     "deutsch": "als\n  mehr … als\n  sprechen, reden",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "seite": 165,
+   "anzahl": 25,
+   "anzahl_kasten_unregelmaessige_perfektformen": 4,
+   "anzahl_ohne_kasten": 21,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "compōnere, compōnō, composuī",
+     "deutsch": "zusammenstellen; verfassen; ordnen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf S.165, vor Lektionswortschatz): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "dēpōnere, dēpōnō, dēposuī",
+     "deutsch": "ablegen, niederlegen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf S.165, vor Lektionswortschatz): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "dēsinere, dēsinō, dēsiī",
+     "deutsch": "ablassen, aufhören",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf S.165, vor Lektionswortschatz): unregelmäßige Perfektformen; letztes ī in dēsiī im Druck unterstrichen",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "quaerere, quaerō, quaesīvī",
+     "deutsch": "suchen; (ē/ex) (jemanden) fragen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf S.165, vor Lektionswortschatz): unregelmäßige Perfektformen; \"(ē/ex)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "coniūnx, coniugis m/f",
+     "deutsch": "der Ehemann / die Ehefrau,\n  der Gatte / die Gattin",
+     "zusatz": "die Konjunktion",
+     "markierung": "Randverweis S.76",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "cēna, -ae f",
+     "deutsch": "die (Haupt-)Mahlzeit, das Essen; das Gastmahl",
+     "zusatz": "→ cenare; ital. cena",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "quia",
+     "deutsch": "weil",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "sustinēre, sustineō",
+     "deutsch": "aushalten, ertragen",
+     "zusatz": "→ retinere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "nōnne?",
+     "deutsch": "etwa nicht?, denn nicht?",
+     "zusatz": "→ non",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "placēre, placeō\n  mihī placet",
+     "deutsch": "gefallen\n  mir gefällt / ich beschließe",
+     "zusatz": "das Plazet",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "hospes, hospitis m",
+     "deutsch": "der Gast; der Gastgeber",
+     "zusatz": "das Hospital, das Hospiz, das Hotel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "famēs, famis f",
+     "deutsch": "der Hunger",
+     "zusatz": "ital. fame",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "velle, volō, voluī",
+     "deutsch": "wollen",
+     "zusatz": "der Volontär, ital. volere",
+     "markierung": "Randverweis S.77",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "nōlle, nōlō, nōluī",
+     "deutsch": "nicht wollen",
+     "zusatz": "→ velle",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "mālle, mālō, māluī",
+     "deutsch": "lieber wollen",
+     "zusatz": "→ magis, velle",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "frāter, frātris m",
+     "deutsch": "der Bruder",
+     "zusatz": "ital. fratello",
+     "markierung": "Randverweis S.79",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "ecce!",
+     "deutsch": "sieh da!, schau!/seht da!, schaut!",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "tam (bei Adj.)",
+     "deutsch": "so",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "saevus, -a, -um",
+     "deutsch": "wild, wütend, grimmig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "quondam",
+     "deutsch": "einmal, einst",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "īnstituere, īnstituō",
+     "deutsch": "unterrichten; einführen; errichten",
+     "zusatz": "die Institution, das Institut",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "pāx, pācis f",
+     "deutsch": "der Friede",
+     "zusatz": "der Pazifist, engl. peace",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "parcere, parcō (m. Dat.)\n  īrae parcere\n  furī parcere\n  pecūniae parcere",
+     "deutsch": "(ver)schonen, sparen\n  (seinen) Zorn zurückhalten\n  den Dieb verschonen\n  Geld sparen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "īra, -ae f",
+     "deutsch": "der Zorn, die Wut",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "māter, mātris f\n  tempus agere",
+     "deutsch": "die Mutter\n  seine Zeit verbringen",
+     "zusatz": "ital. madre",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "seite": 166,
+   "anzahl": 36,
+   "anzahl_kasten_unregelmaessige_perfektformen": 18,
+   "anzahl_ohne_kasten": 18,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "condere, condō",
+     "deutsch": "gründen; bestatten",
+     "zusatz": "→ dare",
+     "markierung": "Randverweis S.80",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "potentia, -ae f",
+     "deutsch": "die Macht",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "cōnspicere, cōnspiciō",
+     "deutsch": "erblicken, sehen",
+     "zusatz": "→ spectare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "iter, itíneris n\n  iter facere",
+     "deutsch": "die Reise; der Weg, der Marsch\n  reisen",
+     "zusatz": "",
+     "markierung": "Akzent í in itíneris im Druck",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "prope",
+     "deutsch": "(Adv.) nahe, in der Nähe;\n(Präp. m. Akk.) nahe (bei),\nin der Nähe von",
+     "zusatz": "→ appropinquare",
+     "markierung": "\"(Adv.)\" und \"(Präp. m. Akk.)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "hūc",
+     "deutsch": "hierher",
+     "zusatz": "→ adhuc",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "dūcere, dūcō",
+     "deutsch": "führen, ziehen",
+     "zusatz": "Aquädukt (aqua + ducere)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "caelum, -ī n",
+     "deutsch": "der Himmel",
+     "zusatz": "",
+     "markierung": "Randverweis S.81",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "terra, -ae f",
+     "deutsch": "das Land; die Erde",
+     "zusatz": "das Terrarium, das Territorium",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "mōns, montis m; Gen. Pl. montium",
+     "deutsch": "der Berg",
+     "zusatz": "engl. mountain, ital. monte",
+     "markierung": "\"montium\" fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "altus, -a, -um",
+     "deutsch": "hoch; tief",
+     "zusatz": "die Altstimme",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "currere, currō, cucurrī",
+     "deutsch": "laufen, rennen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "dare, dō, dedī",
+     "deutsch": "geben",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "abdere, abdō, abdidī",
+     "deutsch": "verstecken, verbergen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "condere, condō, condidī",
+     "deutsch": "gründen; bestatten",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "parcere, parcō, pepercī (m. Dat.)",
+     "deutsch": "(ver)schonen, sparen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben; \"(m. Dat.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "accēdere, accēdō, accessī",
+     "deutsch": "herbeikommen, herantreten, sich nähern",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "cōnspicere, cōnspiciō, cōnspexī",
+     "deutsch": "erblicken, sehen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "dīcere, dīcō, dīxī",
+     "deutsch": "sagen, sprechen, reden",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "dūcere, dūcō, dūxī",
+     "deutsch": "führen, ziehen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "rīdēre, rīdeō, rīsī",
+     "deutsch": "lachen (über); auslachen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "sūmere, sūmō, sūmpsī",
+     "deutsch": "nehmen",
+     "zusatz": "",
+     "markierung": "Kasten 1 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "facere, faciō, fēcī",
+     "deutsch": "tun, machen, ausführen",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "venīre, veniō, vēnī",
+     "deutsch": "kommen",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "invenīre, inveniō, invēnī",
+     "deutsch": "finden, auffinden; erfinden",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 26,
+     "latein": "vidēre, videō, vīdī",
+     "deutsch": "sehen",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 27,
+     "latein": "vincere, vincō, vīcī",
+     "deutsch": "siegen, besiegen",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 28,
+     "latein": "comprehendere, comprehendō,\ncomprehendī",
+     "deutsch": "ergreifen, festnehmen; erfassen",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 29,
+     "latein": "reprehendere, reprehendō,\nreprehendī",
+     "deutsch": "tadeln, kritisieren",
+     "zusatz": "",
+     "markierung": "Kasten 2 (Merkkasten, umrandet): unregelmäßige Perfektformen bekannter Verben",
+     "unsicher": ""
+    },
+    {
+     "pos": 30,
+     "latein": "tangere, tangō, tétigī",
+     "deutsch": "berühren; erreichen",
+     "zusatz": "der Takt, die Tangente",
+     "markierung": "Randverweis S.83; Akzent é in tétigī im Druck",
+     "unsicher": ""
+    },
+    {
+     "pos": 31,
+     "latein": "villa, -ae f",
+     "deutsch": "die Villa, das Landhaus",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 32,
+     "latein": "superāre, superō",
+     "deutsch": "überwinden, besiegen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 33,
+     "latein": "cōnsistere, cōnsistō, cōnstitī",
+     "deutsch": "stehen bleiben; sich aufstellen",
+     "zusatz": "→ resistere; die Konsistenz",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 34,
+     "latein": "movēre, moveō, mōvī",
+     "deutsch": "bewegen; erregen",
+     "zusatz": "der Motor, engl. to move",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 35,
+     "latein": "īnferī, -ōrum m",
+     "deutsch": "die (Bewohner der) Unterwelt",
+     "zusatz": "das Inferno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 36,
+     "latein": "neglegere, néglegō, neglēxī\n  ut dīcunt",
+     "deutsch": "vernachlässigen, gering schätzen, nicht beachten\n  wie man sagt",
+     "zusatz": "",
+     "markierung": "Akzent é in néglegō im Druck; Wendung \"ut dīcunt\" kursiv in eigener Zeile",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "seite": 168,
+   "anzahl": 23,
+   "anzahl_kasten_unregelmaessige_perfektformen": 5,
+   "anzahl_ohne_kasten": 18,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "aperīre, aperiō, aperuī",
+     "deutsch": "öffnen; aufmachen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "dēscendere, dēscendō, dēscendī",
+     "deutsch": "herabsteigen, hinabsteigen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "intellegere, intéllegō, intellēxī",
+     "deutsch": "erkennen, verstehen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; Akzent é in intéllegō im Druck",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "mittere, mittō, mīsī",
+     "deutsch": "schicken; loslassen, laufen lassen; werfen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "respondēre, respondeō, respondī",
+     "deutsch": "antworten",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "bellum, -ī n",
+     "deutsch": "der Krieg",
+     "zusatz": "",
+     "markierung": "Randverweis S.92",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "homō, hominis m",
+     "deutsch": "der Mensch",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "trādere, trādō, trādidī",
+     "deutsch": "übergeben; überliefern",
+     "zusatz": "→ dare; die Tradition",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "fingere, fingō, fīnxī",
+     "deutsch": "formen, gestalten; sich ausdenken, erfinden",
+     "zusatz": "engl. (science) fiction",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "nōmen, nōminis n",
+     "deutsch": "der Name",
+     "zusatz": "das Nomen, ital. nome",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "terrēre, terreō",
+     "deutsch": "(jemanden) erschrecken",
+     "zusatz": "der Terror, der Terrorist",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "voluntās, voluntātis f",
+     "deutsch": "der Wille",
+     "zusatz": "→ velle; das Volontariat",
+     "markierung": "Randverweis S.93",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "nescīre, nesciō",
+     "deutsch": "nicht wissen, nicht kennen",
+     "zusatz": "→ scire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "vīvere, vīvō, vīxī",
+     "deutsch": "leben",
+     "zusatz": "→ vita; ital. vivere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "tēctum, -ī n",
+     "deutsch": "das Haus",
+     "zusatz": "",
+     "markierung": "Randverweis S.95",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "ager, agrī m",
+     "deutsch": "der Acker, das Feld; Pl. das Land",
+     "zusatz": "die Agrarwirtschaft",
+     "markierung": "\"Pl.\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "pecus, pecoris n",
+     "deutsch": "das Vieh; Pl. die Viehherde",
+     "zusatz": "Pecorino",
+     "markierung": "\"Pl.\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "alere, alō, aluī",
+     "deutsch": "aufziehen, (er)nähren",
+     "zusatz": "die Alimente",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "ignis, ignis m",
+     "deutsch": "das Feuer",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "rapere, rapiō, rapuī",
+     "deutsch": "rauben",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "anteā",
+     "deutsch": "vorher, früher",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "dolus, -ī m",
+     "deutsch": "die List, die Täuschung",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "morbus, -ī m",
+     "deutsch": "die Krankheit",
+     "zusatz": "morbide",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "seite": 169,
+   "anzahl": 18,
+   "anzahl_kasten_unregelmaessige_perfektformen": 4,
+   "anzahl_ohne_kasten": 14,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "afficere, afficiō, affēcī (m. Abl.)",
+     "deutsch": "versehen (mit)",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; \"(m. Abl.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "crēdere, crēdō, crēdidī",
+     "deutsch": "glauben; vertrauen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "perdere, perdō, perdidī",
+     "deutsch": "vernichten; verderben; verlieren",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "pergere, pergō, perrēxī",
+     "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "tenēre, teneō\n  (in) memoriā tenēre",
+     "deutsch": "halten, festhalten\n  in Erinnerung haben,\n  im Gedächtnis behalten",
+     "zusatz": "",
+     "markierung": "Randverweis S.96; deutsche Wendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "oportet, oportuit",
+     "deutsch": "es gehört sich, man muss",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "mors, mortis f",
+     "deutsch": "der Tod",
+     "zusatz": "ital. morte",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "torquēre, torqueō, torsī",
+     "deutsch": "foltern, quälen; drehen",
+     "zusatz": "die Tortur",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "servīre, serviō",
+     "deutsch": "dienen, Sklave sein",
+     "zusatz": "→ servus, serva; servieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "rēx, rēgis m",
+     "deutsch": "der König",
+     "zusatz": "die Regierung, ital. re",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "iubēre, iubeō, iussī (m. Akk.)",
+     "deutsch": "befehlen, anordnen",
+     "zusatz": "",
+     "markierung": "\"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "vīs, –, –, vim, vī f;\nPl. vīrēs, vīrium",
+     "deutsch": "die Kraft, die Gewalt; die Menge;\nPl. auch: die Streitkräfte",
+     "zusatz": "",
+     "markierung": "Randverweis S.97; \"Pl. auch:\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "sīc",
+     "deutsch": "so, auf diese Weise",
+     "zusatz": "",
+     "markierung": "Randverweis S.99",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "negāre, negō",
+     "deutsch": "leugnen; (m. Acl) sagen, dass nicht",
+     "zusatz": "negativ",
+     "markierung": "\"(m. Acl)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "putāre, putō",
+     "deutsch": "glauben, meinen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "īnstāre, īnstō, īnstitī",
+     "deutsch": "bevorstehen, drohen, bedrängen",
+     "zusatz": "→ stare; die Instanz",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "iuvenis, iuvenis m",
+     "deutsch": "der junge Mann",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "aureus, -a, -um",
+     "deutsch": "golden; vergoldet",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "seite": 170,
+   "anzahl": 23,
+   "anzahl_kasten_unregelmaessige_perfektformen": 6,
+   "anzahl_ohne_kasten": 17,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "agere, agō, ēgī",
+     "deutsch": "tun, handeln, verhandeln, treiben",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "fugere, fugiō, fūgī (m. Akk.)",
+     "deutsch": "fliehen (vor); meiden",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; \"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "effugere, effugiō, effūgī (m. Akk.)",
+     "deutsch": "(jemandem) entkommen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; \"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "relinquere, relinquō, relīquī",
+     "deutsch": "verlassen, zurücklassen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "resistere, resistō, restitī",
+     "deutsch": "sich widersetzen, Widerstand leisten",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "stāre, stō, stetī",
+     "deutsch": "stehen, dastehen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "suscipere, suscipiō, suscēpī",
+     "deutsch": "aufnehmen; auf sich nehmen; unternehmen",
+     "zusatz": "",
+     "markierung": "Randverweis S.100",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "necāre, necō",
+     "deutsch": "töten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "umerus, -ī m",
+     "deutsch": "die Schulter",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "socius, -ī m",
+     "deutsch": "der Gefährte, der Kamerad; der Bundesgenosse",
+     "zusatz": "die Sozialisation, sozial",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "contrā (m. Akk.)",
+     "deutsch": "gegen",
+     "zusatz": "",
+     "markierung": "\"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "nōnnūllī, -ae, -a",
+     "deutsch": "einige, manche",
+     "zusatz": "→ non",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "cōnstat, cōnstitit",
+     "deutsch": "es steht fest, es ist bekannt",
+     "zusatz": "konstant",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "poēta, -ae m",
+     "deutsch": "der Dichter",
+     "zusatz": "der Poet",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "impōnere, impōnō, imposuī\n  umerīs impōnere",
+     "deutsch": "hineinstellen, auferlegen\n  (jemandem etwas) auf die Schulter legen, aufbürden",
+     "zusatz": "→ componere, deponere; imponieren, imposant",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "pōnere, pōnō, posuī\n(in m. Abl.)",
+     "deutsch": "setzen, stellen, legen (auf)",
+     "zusatz": "→ componere, deponere, imponere; der Posten, die Position, positiv",
+     "markierung": "\"(in\" fett, \"m. Abl.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "paucī, -ae, -a",
+     "deutsch": "wenige",
+     "zusatz": "ital. un poco",
+     "markierung": "Randverweis S.101",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "hōra, -ae f",
+     "deutsch": "die Stunde",
+     "zusatz": "engl. hour, ital. ora",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "saeculum, -ī n",
+     "deutsch": "das Jahrhundert; das Zeitalter",
+     "zusatz": "säkular",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "procul",
+     "deutsch": "in die Ferne, aus der Ferne, fern",
+     "zusatz": "",
+     "markierung": "Randverweis S.103",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "custōdīre, custōdiō",
+     "deutsch": "bewachen, behüten",
+     "zusatz": "→ custos",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "interea",
+     "deutsch": "inzwischen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "profectō",
+     "deutsch": "in der Tat, tatsächlich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "seite": 171,
+   "anzahl": 24,
+   "anzahl_kasten_unregelmaessige_perfektformen": 5,
+   "anzahl_ohne_kasten": 19,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "āmittere, āmittō, āmīsī",
+     "deutsch": "verlieren",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "bibere, bibō, bibī",
+     "deutsch": "trinken",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "convenīre, conveniō, convēnī",
+     "deutsch": "passen; zusammenkommen; treffen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "convincere, convincō, convīcī",
+     "deutsch": "überführen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "pōscere, pōscō, popōscī",
+     "deutsch": "fordern",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "augēre, augeō, auxī",
+     "deutsch": "vermehren, vergrößern",
+     "zusatz": "→ auctor, die Auktion",
+     "markierung": "Randverweis S.104",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "annus, -ī m",
+     "deutsch": "das Jahr",
+     "zusatz": "a. D. (anno Domini)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "glōria, -ae f",
+     "deutsch": "der Ruhm, die Ehre",
+     "zusatz": "glorifizieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "ingēns; Gen. ingentis",
+     "deutsch": "riesig, gewaltig",
+     "zusatz": "",
+     "markierung": "Randverweis S.105; \"ingentis\" fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "celer, celeris, celere",
+     "deutsch": "schnell",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "mortālis, mortāle",
+     "deutsch": "sterblich; Subst. der Sterbliche, der Mensch",
+     "zusatz": "→ mors; Salto mortale",
+     "markierung": "\"Subst.\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "ācer, ācris, ācre",
+     "deutsch": "scharf; heftig, wild",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "omnis, omne",
+     "deutsch": "jeder; all; ganz",
+     "zusatz": "der Omnibus, omnipräsent",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "incrēdibilis, incrēdibile",
+     "deutsch": "unglaublich",
+     "zusatz": "→ credere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "mēns, mentis f",
+     "deutsch": "der Geist, der Verstand",
+     "zusatz": "die Mentalität, mental",
+     "markierung": "Randverweis S.107",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "-que",
+     "deutsch": "und",
+     "zusatz": "→ ita-que",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quidem",
+     "deutsch": "zwar, freilich",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "nūllus, -a, -um;\nGen. nūllīus, Dat. nūllī",
+     "deutsch": "kein",
+     "zusatz": "die Null",
+     "markierung": "Genitiv/Dativ-Angabe in zweiter Zeile, \"Gen./Dat.\" grau, Formen fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "immō",
+     "deutsch": "im Gegenteil; ja sogar",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "nē … quidem",
+     "deutsch": "nicht einmal",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "tollere, tollō, sustulī\n  gladiō tollere",
+     "deutsch": "hochheben, aufheben; beseitigen, wegnehmen\n  mit dem Schwert töten",
+     "zusatz": "",
+     "markierung": "\"sustulī\" im Druck unterstrichen",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "dēmittere, dēmittō, dēmīsī\n  animum dēmittere",
+     "deutsch": "hinabschicken, sinken lassen\n  den Mut sinken lassen",
+     "zusatz": "→ mittere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "lūx, lūcis f",
+     "deutsch": "das Licht, das Tageslicht",
+     "zusatz": "Luzifer, ital. luce",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "caput, capitis n",
+     "deutsch": "das Haupt, der Kopf; die Hauptstadt",
+     "zusatz": "das Kapitel, engl. capital",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "seite": 172,
+   "anzahl": 22,
+   "anzahl_kasten_unregelmaessige_perfektformen": 5,
+   "anzahl_ohne_kasten": 17,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "dēcēdere, dēcēdō, dēcessī",
+     "deutsch": "(weg-)gehen; sterben",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "incendere, incendō, incendī",
+     "deutsch": "entflammen, in Brand setzen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "īnstituere, īnstituō, īnstituī",
+     "deutsch": "unterrichten; einführen; errichten",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "occurrere, occurrō, occurrī",
+     "deutsch": "entgegenlaufen, -treten, begegnen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "vendere, vendō, vendidī",
+     "deutsch": "verkaufen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "fātum, -ī n",
+     "deutsch": "das Schicksal; das Verhängnis",
+     "zusatz": "fatal",
+     "markierung": "Randverweis S.108",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "auxilium, -ī n",
+     "deutsch": "die Hilfe",
+     "zusatz": "engl. auxiliary verb",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "ruere, ruō, ruī",
+     "deutsch": "(sich) stürzen, eilen, rennen",
+     "zusatz": "die Ruine",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "cēdere, cēdō, cessī",
+     "deutsch": "(weg-)gehen, weichen; nachgeben",
+     "zusatz": "→ accedere, decedere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "valēre, valeō\n  valē!/valēte!\n  nihil valēre",
+     "deutsch": "gesund sein; vermögen; Einfluss haben\n  lebe wohl!/lebt wohl!\n  keinen Einfluss haben, nichts vermögen",
+     "zusatz": "Valentin",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "violāre, violō",
+     "deutsch": "verletzen, misshandeln",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "dēfendere, dēfendō, dēfendī\n(ā/ab)",
+     "deutsch": "verteidigen (gegen)",
+     "zusatz": "die Defensive, defensiv",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "meus, -a, -um",
+     "deutsch": "mein",
+     "zusatz": "",
+     "markierung": "Randverweis S.109",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "vester, vestra, vestrum",
+     "deutsch": "euer",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "tuus, -a, -um",
+     "deutsch": "dein",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "noster, nostra, nostrum",
+     "deutsch": "unser",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "suus, -a, -um\n  suī, -ōrum m (Pl.)",
+     "deutsch": "sein, ihr\n  die Seinen / die Ihren",
+     "zusatz": "",
+     "markierung": "\"m (Pl.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "soror, sorōris f",
+     "deutsch": "die Schwester",
+     "zusatz": "ital. sorella",
+     "markierung": "Randverweis S.111",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "permittere, permittō, permīsī",
+     "deutsch": "erlauben, überlassen",
+     "zusatz": "→ mittere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "prohibēre, prohibeō (m. Abl.)",
+     "deutsch": "abhalten (von), hindern (an), verhindern",
+     "zusatz": "→ habere",
+     "markierung": "\"(m. Abl.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "necesse est",
+     "deutsch": "es ist nötig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "novus, -a, -um\n  mentem āmittere",
+     "deutsch": "neu, neuartig\n  den Verstand verlieren",
+     "zusatz": "renovieren",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "seite": 173,
+   "anzahl": 20,
+   "anzahl_kasten_unregelmaessige_perfektformen": 2,
+   "anzahl_ohne_kasten": 18,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "claudere, claudō, clausī",
+     "deutsch": "schließen, einschließen, versperren",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "emere, emō, ēmī",
+     "deutsch": "kaufen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "īnsula, -ae f",
+     "deutsch": "die Insel; das (mehrstöckige) Mietshaus",
+     "zusatz": "",
+     "markierung": "Randverweis S.112",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "praetereā",
+     "deutsch": "außerdem",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "ars, artis f;\nGen. Pl. artium",
+     "deutsch": "die Kunst; die Fertigkeit,\ndie Geschicklichkeit",
+     "zusatz": "artifiziell, der Artist, engl. art",
+     "markierung": "\"Gen. Pl.\" grau, \"artium\" fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "unde?",
+     "deutsch": "woher?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "quō",
+     "deutsch": "wohin?; dorthin (rel. Satzanschluss)",
+     "zusatz": "",
+     "markierung": "\"(rel. Satzanschluss)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "īre, eō, iī",
+     "deutsch": "gehen",
+     "zusatz": "",
+     "markierung": "Randverweis S.113",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "redīre, redeō, rediī",
+     "deutsch": "zurückgehen, zurückkehren",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "adīre, adeō, adiī",
+     "deutsch": "herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen",
+     "zusatz": "Adeamus!",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "abīre, abeō, abiī",
+     "deutsch": "weggehen",
+     "zusatz": "das Abitur",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "inīre, ineō, iniī",
+     "deutsch": "hineingehen, betreten; beginnen",
+     "zusatz": "die Initiative",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "praeterīre, praetereō,\npraeteriī (m. Akk.)\n  bestiās praetereō\n  fābulam praetereō",
+     "deutsch": "vorbeigehen; vergehen; übergehen\n\n  ich gehe an den Tieren vorbei\n  ich übergehe die Geschichte",
+     "zusatz": "das Präteritum",
+     "markierung": "\"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "subīre, subeō, subiī",
+     "deutsch": "daruntertreten; auf sich nehmen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "accipere, accipiō, accēpī",
+     "deutsch": "annehmen, empfangen, erhalten; vernehmen",
+     "zusatz": "→ capere; akzeptieren, engl. to accept",
+     "markierung": "Randverweis S.115",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "dēlectāre, dēlectō",
+     "deutsch": "erfreuen",
+     "zusatz": "Varietas delectat. (\"Abwechslung macht Freude.\")",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "praebēre, praebeō",
+     "deutsch": "geben, gewähren",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "nēmō",
+     "deutsch": "niemand",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "restituere, restituō, restituī",
+     "deutsch": "wiederherstellen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "sinere, sinō, sīvī\n  mentem mūtāre",
+     "deutsch": "lassen, zulassen, erlauben\n  (seine) Meinung ändern",
+     "zusatz": "→ desinere",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "seite": 175,
+   "anzahl": 17,
+   "anzahl_kasten_unregelmaessige_perfektformen": 2,
+   "anzahl_ohne_kasten": 15,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "incipere, incipiō, coepī",
+     "deutsch": "anfangen, beginnen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; \"coepī\" im Druck unterstrichen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "cōgnōscere, cōgnōscō, cōgnōvī",
+     "deutsch": "kennenlernen, erkennen; erfahren; Perf. auch: wissen, kennen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen; deutsche Spalte in dieser Zeile grau gedruckt; \"Perf. auch:\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "nox, noctis f; Gen. Pl. noctium",
+     "deutsch": "die Nacht",
+     "zusatz": "ital. notte",
+     "markierung": "Randverweis S.124; \"noctium\" fett",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "ārdēre, ārdeō, ārsī\n  amōre ārdēre\n  īrā ārdēre",
+     "deutsch": "brennen, glühen\n  vor Liebe brennen\n  vor Zorn glühen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "capere, capiō, cēpī",
+     "deutsch": "nehmen, fangen, ergreifen; einnehmen",
+     "zusatz": "kapern, kapieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "patria, -ae f",
+     "deutsch": "das Vaterland, die Heimat",
+     "zusatz": "→ pater; der Patriot",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "mare, maris n; Abl. Sg. marī,\nNom./Akk. Pl. maria,\nGen. Pl. marium",
+     "deutsch": "das Meer",
+     "zusatz": "die Marine, ital. mare",
+     "markierung": "Formen marī, maria, marium fett; Abl. Sg./Nom./Akk. Pl./Gen. Pl. grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "errāre, errō",
+     "deutsch": "sich irren, (umher)irren",
+     "zusatz": "engl. error",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "ante (m. Akk.)",
+     "deutsch": "vor",
+     "zusatz": "→ antea",
+     "markierung": "\"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "lacrima, -ae f\n  cum lacrimīs",
+     "deutsch": "die Träne\n  unter Tränen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "pius, -a, -um\n  multā nocte\n  prīmā nocte\n  prīmā lūce",
+     "deutsch": "fromm; verantwortungsbewusst, pflichtbewusst\n  tief in der Nacht\n  zu Beginn der Nacht\n  bei Tagesanbruch",
+     "zusatz": "Pius, Pia; die Pietät",
+     "markierung": "Randverweis S.125; Wendungen kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "nūllō modō",
+     "deutsch": "auf keine Weise",
+     "zusatz": "",
+     "markierung": "kursive Wendung ohne fettes Stichwort, eigene Zeile; Randverweis S.127 am Blockanfang",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "meī, -ōrum m (Pl.)",
+     "deutsch": "die Meinen; meine Leute",
+     "zusatz": "",
+     "markierung": "kursiv; \"m (Pl.)\" grau; ohne fettes Stichwort",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "et … et …",
+     "deutsch": "sowohl … als auch …",
+     "zusatz": "",
+     "markierung": "kursiv; ohne fettes Stichwort",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "ex eō tempore",
+     "deutsch": "seit dieser Zeit",
+     "zusatz": "",
+     "markierung": "kursiv; ohne fettes Stichwort",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "dē vītā dēcēdere",
+     "deutsch": "aus dem Leben scheiden, sterben",
+     "zusatz": "",
+     "markierung": "kursiv; ohne fettes Stichwort",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "in mentem venīre",
+     "deutsch": "in den Sinn kommen",
+     "zusatz": "",
+     "markierung": "kursiv; ohne fettes Stichwort",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "seite": 176,
+   "anzahl": 12,
+   "anzahl_kasten_unregelmaessige_perfektformen": 2,
+   "anzahl_ohne_kasten": 10,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "sedēre, sedeō, sēdī",
+     "deutsch": "sitzen, dasitzen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "possidēre, possideō, possēdī",
+     "deutsch": "besitzen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "causa, -ae f",
+     "deutsch": "der Grund, die Ursache",
+     "zusatz": "kausal, engl. because",
+     "markierung": "Randverweis S.128",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "cēterī, -ae, -a",
+     "deutsch": "die übrigen, die anderen",
+     "zusatz": "etc. = et cetera",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "īnfēlix; Gen. īnfēlīcis",
+     "deutsch": "unglücklich",
+     "zusatz": "",
+     "markierung": "\"īnfēlīcis\" fett; \"Gen.\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "superbus, -a, -um",
+     "deutsch": "hochmütig; stolz",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "mox",
+     "deutsch": "bald; dann",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "umbra, -ae f",
+     "deutsch": "der Schatten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "inter (m. Akk.)\n  inter sē",
+     "deutsch": "zwischen; während\n  untereinander",
+     "zusatz": "→ interea, international",
+     "markierung": "\"(m. Akk.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "vertere, vertō, vertī\n  ferrum in sē vertere\n  oculōs vertere (in)",
+     "deutsch": "drehen, (um)wenden\n  das Schwert gegen sich (selbst) richten\n  seinen Blick wenden, seinen Blick richten (auf)",
+     "zusatz": "die Version",
+     "markierung": "Randverweis S.129",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "-ne",
+     "deutsch": "– (unübersetzte Fragepartikel)",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "iūrāre, iūrō\n  per deōs iūrāre\n  lacrimās tenēre",
+     "deutsch": "schwören\n  bei den Göttern schwören\n  die Tränen zurückhalten",
+     "zusatz": "",
+     "markierung": "Randverweis S.131",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "seite": 176,
+   "anzahl": 7,
+   "anzahl_kasten_unregelmaessige_perfektformen": 1,
+   "anzahl_ohne_kasten": 6,
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "dīligere, dīligō, dīlēxī",
+     "deutsch": "lieben, (sehr) schätzen",
+     "zusatz": "",
+     "markierung": "Kasten (Merkkasten, umrandet, oben auf der Seite): unregelmäßige Perfektformen",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "rēgnum, -ī n\n  rēgnum tenēre",
+     "deutsch": "die Herrschaft, die Königsherrschaft; das Reich\n  die Herrschaft erlangen, innehaben",
+     "zusatz": "→ rex",
+     "markierung": "Randverweis S.132",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "dum",
+     "deutsch": "(solange) bis; solange; (m. Ind. Präs.) während",
+     "zusatz": "",
+     "markierung": "Randverweis S.133; \"(m. Ind. Präs.)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "postquam (m. Ind. Perf.)",
+     "deutsch": "nachdem",
+     "zusatz": "→ post",
+     "markierung": "\"(m. Ind. Perf.)\" grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "quamquam",
+     "deutsch": "obwohl",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "auspicium, -ī n",
+     "deutsch": "die Vogelschau",
+     "zusatz": "",
+     "markierung": "Randverweis S.135",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "mūrus, -ī m\n  procul ab urbe",
+     "deutsch": "die Mauer\n  weit entfernt von der Stadt, fern der Stadt",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  }
+ ],
+ "sonstige_seiten": [
+  {
+   "seite": 167,
+   "art": "Üben und Behalten, Wortschatz 11-15 (Wortfamilie, Sachfeld, Text); kein Vokabelteil"
+  },
+  {
+   "seite": 174,
+   "art": "Üben und Behalten, Wortschatz 16-21 (Methodenseite 'Fiese Wörter'); nichts abgeschrieben"
+  },
+  {
+   "seite": 177,
+   "art": "Üben und Behalten, Wortschatz 22-24 (Wort-Baukasten, Präfixe); nichts abgeschrieben"
+  }
+ ]
+}

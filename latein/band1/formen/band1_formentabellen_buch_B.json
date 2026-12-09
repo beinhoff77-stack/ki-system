@@ -1,0 +1,3124 @@
+{
+ "erfasser": "B",
+ "buch": "Adeamus (geöffnetes E-Book: 'Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration', DEMO)",
+ "tabellen": [
+  {
+   "seite": 240,
+   "titel": "1 Substantive – a-Dekl. / o-Dekl.",
+   "musterwort": "domina (f) – „Herrin“; dominus (m) – „Herr“; verbum (n) – „Wort“; ager (m) – „Acker“",
+   "spalten": [
+    "a-Dekl.: domina (f) – „Herrin“",
+    "o-Dekl.: dominus (m) – „Herr“",
+    "o-Dekl.: verbum (n) – „Wort“",
+    "o-Dekl.: ager (m) – „Acker“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "domin-a",
+      "domin-us",
+      "verb-um",
+      "ager"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "domin-ae",
+      "domin-ī",
+      "verb-ī",
+      "agr-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "domin-ae",
+      "domin-ō",
+      "verb-ō",
+      "agr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "domin-am",
+      "domin-um",
+      "verb-um",
+      "agr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "domin-ā",
+      "domin-ō",
+      "verb-ō",
+      "agr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "domin-ae",
+      "domin-ī",
+      "verb-a",
+      "agr-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "domin-ārum",
+      "domin-ōrum",
+      "verb-ōrum",
+      "agr-ōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "domin-īs",
+      "domin-īs",
+      "verb-īs",
+      "agr-īs"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "domin-ās",
+      "domin-ōs",
+      "verb-a",
+      "agr-ōs"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "domin-īs",
+      "domin-īs",
+      "verb-īs",
+      "agr-īs"
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "1 Substantive – kons. Dekl. (+ Ausnahme vīs)",
+   "musterwort": "homō (m) – „Mensch“; nōmen (n) – „Name“; vestis (f) – „Kleid“; urbs (f) – „Stadt“; mare (n) – „Meer“; Ausnahme: vīs (f) – „Kraft“",
+   "spalten": [
+    "homō (m) – „Mensch“",
+    "nōmen (n) – „Name“",
+    "vestis (f) – „Kleid“",
+    "urbs (f) – „Stadt“",
+    "mare (n) – „Meer“",
+    "Ausnahme: vīs (f) – „Kraft“"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "homō",
+      "nōmen",
+      "vestis",
+      "urbs",
+      "mare",
+      "vīs"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "homin-is",
+      "nōmin-is",
+      "vest-is",
+      "urb-is",
+      "mar-is",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "homin-ī",
+      "nōmin-ī",
+      "vest-ī",
+      "urb-ī",
+      "mar-ī",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "homin-em",
+      "nōmen",
+      "vest-em",
+      "urb-em",
+      "mare",
+      "vim"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "homin-e",
+      "nōmin-e",
+      "vest-e",
+      "urb-e",
+      "mar-ī",
+      "vī"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "homin-ēs",
+      "nōmin-a",
+      "vest-ēs",
+      "urb-ēs",
+      "mar-ia",
+      "vīr-ēs"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "homin-um",
+      "nōmin-um",
+      "vest-ium",
+      "urb-ium",
+      "mar-ium",
+      "vīr-ium"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "homin-ibus",
+      "nōmin-ibus",
+      "vest-ibus",
+      "urb-ibus",
+      "mar-ibus",
+      "vīr-ibus"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "homin-ēs",
+      "nōmin-a",
+      "vest-ēs",
+      "urb-ēs",
+      "mar-ia",
+      "vīr-ēs"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "homin-ibus",
+      "nōmin-ibus",
+      "vest-ibus",
+      "urb-ibus",
+      "mar-ibus",
+      "vīr-ibus"
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 240,
+   "titel": "2 Adjektive – a-/o-Dekl.",
+   "musterwort": "bonus, -a, -um – „gut“; pulcher, pulchra, pulchrum – „schön“",
+   "spalten": [
+    "bonus m",
+    "bonus f",
+    "bonus n",
+    "pulcher m",
+    "pulchra f",
+    "pulchrum n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "bon-us",
+      "bon-a",
+      "bon-um",
+      "pulch-e-r",
+      "pulchr-a",
+      "pulchr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "bon-ī",
+      "bon-ae",
+      "bon-ī",
+      "pulchr-ī",
+      "pulchr-ae",
+      "pulchr-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "bon-ō",
+      "bon-ae",
+      "bon-ō",
+      "pulchr-ō",
+      "pulchr-ae",
+      "pulchr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "bon-um",
+      "bon-am",
+      "bon-um",
+      "pulchr-um",
+      "pulchr-am",
+      "pulchr-um"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "bon-ō",
+      "bon-ā",
+      "bon-ō",
+      "pulchr-ō",
+      "pulchr-ā",
+      "pulchr-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "bon-ī",
+      "bon-ae",
+      "bon-a",
+      "pulchr-ī",
+      "pulchr-ae",
+      "pulchr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "bon-ōrum",
+      "bon-ārum",
+      "bon-ōrum",
+      "pulchr-ōrum",
+      "pulchr-ārum",
+      "pulchr-ōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "bon-īs (m/f/n, verbunden)",
+      "",
+      "",
+      "pulchr-īs (m/f/n, verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "bon-ōs",
+      "bon-ās",
+      "bon-a",
+      "pulchr-ōs",
+      "pulchr-ās",
+      "pulchr-a"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "bon-īs (m/f/n, verbunden)",
+      "",
+      "",
+      "pulchr-īs (m/f/n, verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "2 Adjektive – kons. Dekl. (Fortsetzung, Seite 241)",
+   "musterwort": "ingēns (einendig) – „gewaltig“; brevis, breve (zweiendig) – „kurz“; ācer, ācris ācer (dreiendig) – „scharf“",
+   "spalten": [
+    "ingēns m",
+    "ingēns f",
+    "ingēns n",
+    "brevis m",
+    "brevis f",
+    "breve n",
+    "ācer m",
+    "ācris f",
+    "ācre n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "ingēns (m/f/n verbunden)",
+      "",
+      "",
+      "brevis (m/f verbunden)",
+      "",
+      "breve",
+      "ācer",
+      "ācris",
+      "ācre"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "ingent-is (m/f/n verbunden)",
+      "",
+      "",
+      "brev-is (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-is (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "ingent-ī (m/f/n verbunden)",
+      "",
+      "",
+      "brev-ī (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-ī (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "ingent-em (m/f verbunden)",
+      "",
+      "ingēns",
+      "brev-em (m/f verbunden)",
+      "",
+      "breve",
+      "ācr-em (m/f verbunden)",
+      "",
+      "ācre"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "ingent-ī (m/f/n verbunden)",
+      "",
+      "",
+      "brev-ī (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-ī (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "ingent-ēs (m/f verbunden)",
+      "",
+      "ingent-ia",
+      "brev-ēs (m/f verbunden)",
+      "",
+      "brev-ia",
+      "ācr-ēs (m/f verbunden)",
+      "",
+      "ācr-ia"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "ingent-ium (m/f/n verbunden)",
+      "",
+      "",
+      "brev-ium (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-ium (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "ingent-ibus (m/f/n verbunden)",
+      "",
+      "",
+      "brev-ibus (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-ibus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "ingent-ēs (m/f verbunden)",
+      "",
+      "ingent-ia",
+      "brev-ēs (m/f verbunden)",
+      "",
+      "brev-ia",
+      "ācr-ēs (m/f verbunden)",
+      "",
+      "ācr-ia"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "ingent-ibus (m/f/n verbunden)",
+      "",
+      "",
+      "brev-ibus (m/f/n verbunden)",
+      "",
+      "",
+      "ācr-ibus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.1 Personalpronomina",
+   "musterwort": "ego/tū/(3. Person nicht-reflexiv, reflexiv); deutsche Bedeutung steht jeweils unter der lat. Form",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "ego / ich",
+      "tū / du",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "mihī / mir",
+      "tibi / dir",
+      "eī / ihm, ihr, ihm",
+      "sibi / sich"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "mē / mich",
+      "tē / dich",
+      "eum, eam, id / ihn, sie, es",
+      "sē / sich"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "ā mē/mēcum / von mir/mit mir",
+      "ā tē/tēcum / von dir/mit dir",
+      "ab/cum eō, eā, eō / von/mit ihm, ihr, ihm",
+      "ā sē/sēcum / von sich/mit sich"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "nōs / wir",
+      "vōs / ihr",
+      "–",
+      "–"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "nōbīs / uns",
+      "vōbīs / euch",
+      "eīs (iīs) / ihnen",
+      "sibi / sich"
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "nōs / uns",
+      "vōs / euch",
+      "eōs, eās, ea / sie",
+      "sē / sich"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "ā nōbīs/nōbīscum / von uns/mit uns",
+      "ā vōbīs/vōbīscum / von euch/mit euch",
+      "ab/cum eīs (iīs) / von/mit ihnen",
+      "ā sē/sēcum / von sich/mit sich"
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 241,
+   "titel": "3.2 Possessivpronomina (Fußnote: * Ersatzform für das Possessivpronomen)",
+   "musterwort": "meus/tuus/noster/vester/eius/suus",
+   "spalten": [
+    "1. Person",
+    "2. Person",
+    "3. Person nicht-reflexiv",
+    "3. Person reflexiv"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Sg.",
+     "formen": [
+      "meus, mea, meum / mein",
+      "tuus, tua, tuum / dein",
+      "eius* / sein, ihr, sein",
+      "suus, sua, suum / sein, ihr, sein"
+     ]
+    },
+    {
+     "bezeichnung": "Pl.",
+     "formen": [
+      "noster, nostra, nostrum / unser",
+      "vester, vestra, vestrum / euer",
+      "eōrum, eārum, eōrum* / ihr",
+      "suus, sua, suum / ihr"
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.3 Demonstrativpronomen is, ea, id – „dieser; der(jenige)“",
+   "musterwort": "is, ea, id",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "is",
+      "ea",
+      "id"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "eius (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "eī (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "eum",
+      "eam",
+      "id"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "eō",
+      "eā",
+      "eō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "eī (iī)",
+      "eae",
+      "ea"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "eōrum",
+      "eārum",
+      "eōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "eīs (iīs) (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "eōs",
+      "eās",
+      "ea"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "eīs (iīs) (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.4 Relativpronomen quī, quae, quod – „der, die, das; welcher, welche, welches“",
+   "musterwort": "quī, quae, quod",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "quī",
+      "quae",
+      "quod"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "cuius (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "cui (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "quem",
+      "quam",
+      "quod"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "quō",
+      "quā",
+      "quō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "quī",
+      "quae",
+      "quae"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "quōrum",
+      "quārum",
+      "quōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "quibus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "quōs",
+      "quās",
+      "quae"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "quibus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 242,
+   "titel": "3.5 nūllus, -a, -um – „kein“",
+   "musterwort": "nūllus, -a, -um",
+   "spalten": [
+    "m",
+    "f",
+    "n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom. Sg.",
+     "formen": [
+      "nūllus",
+      "nūlla",
+      "nūllum"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Sg.",
+     "formen": [
+      "nūllīus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Sg.",
+     "formen": [
+      "nūllī (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Sg.",
+     "formen": [
+      "nūllum",
+      "nūllam",
+      "nūllum"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Sg.",
+     "formen": [
+      "nūllō",
+      "nūllā",
+      "nūllō"
+     ]
+    },
+    {
+     "bezeichnung": "Nom. Pl.",
+     "formen": [
+      "nūllī",
+      "nūllae",
+      "nūlla"
+     ]
+    },
+    {
+     "bezeichnung": "Gen. Pl.",
+     "formen": [
+      "nūllōrum",
+      "nūllārum",
+      "nūllōrum"
+     ]
+    },
+    {
+     "bezeichnung": "Dat. Pl.",
+     "formen": [
+      "nūllīs (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk. Pl.",
+     "formen": [
+      "nūllōs",
+      "nūllās",
+      "nūlla"
+     ]
+    },
+    {
+     "bezeichnung": "Abl. Pl.",
+     "formen": [
+      "nūllīs (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.1 Numeralia 1, 2, 3",
+   "musterwort": "ūnus; duo; trēs",
+   "spalten": [
+    "ūnus m",
+    "ūnus f",
+    "ūnus n",
+    "duo m",
+    "duo f",
+    "duo n",
+    "trēs m",
+    "trēs f",
+    "trēs n"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Nom.",
+     "formen": [
+      "ūnus",
+      "ūna",
+      "ūnum",
+      "duo",
+      "duae",
+      "duo",
+      "trēs (m/f verbunden)",
+      "",
+      "tria"
+     ]
+    },
+    {
+     "bezeichnung": "Gen.",
+     "formen": [
+      "ūnīus (m/f/n verbunden)",
+      "",
+      "",
+      "duōrum",
+      "duārum",
+      "duōrum",
+      "trium (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Dat.",
+     "formen": [
+      "ūnī (m/f/n verbunden)",
+      "",
+      "",
+      "duōbus",
+      "duābus",
+      "duōbus",
+      "tribus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Akk.",
+     "formen": [
+      "ūnum",
+      "ūnam",
+      "ūnum",
+      "duōs",
+      "duās",
+      "duo",
+      "trēs (m/f verbunden)",
+      "",
+      "tria"
+     ]
+    },
+    {
+     "bezeichnung": "Abl.",
+     "formen": [
+      "ūnō",
+      "ūnā",
+      "ūnō",
+      "duōbus",
+      "duābus",
+      "duōbus",
+      "tribus (m/f/n verbunden)",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 243,
+   "titel": "4.2 Numeralia 1–12* (Fußnote: * Die lateinischen Kardinalzahlen quattuor bis duodecim werden nicht dekliniert.)",
+   "musterwort": "Zahlzeichen / Kardinalzahlen / Ordinalzahlen",
+   "spalten": [
+    "Zahlzeichen (römisch)",
+    "Zahl",
+    "Kardinalzahlen",
+    "Ordinalzahlen"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "1",
+     "formen": [
+      "I",
+      "1",
+      "ūnus, -a, -um",
+      "prīmus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "2",
+     "formen": [
+      "II",
+      "2",
+      "duo, duae, duo",
+      "secundus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "3",
+     "formen": [
+      "III",
+      "3",
+      "trēs, trēs, tria",
+      "tertius, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "4",
+     "formen": [
+      "IV",
+      "4",
+      "quattuor",
+      "quārtus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "5",
+     "formen": [
+      "V",
+      "5",
+      "quīnque",
+      "quīntus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "6",
+     "formen": [
+      "VI",
+      "6",
+      "sex",
+      "sextus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "7",
+     "formen": [
+      "VII",
+      "7",
+      "septem",
+      "septimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "8",
+     "formen": [
+      "VIII",
+      "8",
+      "octō",
+      "octāvus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "9",
+     "formen": [
+      "IX",
+      "9",
+      "novem",
+      "nōnus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "10",
+     "formen": [
+      "X",
+      "10",
+      "decem",
+      "decimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "11",
+     "formen": [
+      "XI",
+      "11",
+      "ūndecim",
+      "ūndecimus, -a, -um"
+     ]
+    },
+    {
+     "bezeichnung": "12",
+     "formen": [
+      "XII",
+      "12",
+      "duodecim",
+      "duodecimus, -a, -um"
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 247,
+   "titel": "9.1 Reguläre Verben: Tempora mit dem Präsensstamm (Präsens, Imperfekt, Futur I), Tempora mit dem Perfektstamm (Perfekt, Plusquamperfekt, Futur II)",
+   "musterwort": "vocāre, monēre, audīre, agere, capere",
+   "spalten": [
+    "a-Konj.",
+    "e-Konj.",
+    "i-Konj.",
+    "kons. Konj.",
+    "kons. Konj. (ī)",
+    "Tempora mit dem Perfektstamm (Zeile Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II; Inf. = Inf. Perf.)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf.",
+     "formen": [
+      "vocā-re",
+      "monē-re",
+      "audī-re",
+      "ag-e-re",
+      "cape-re",
+      "vocā-visse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "formen": [
+      "voc-ō",
+      "mone-ō",
+      "audi-ō",
+      "ag-ō",
+      "capi-ō",
+      "vocāv-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "formen": [
+      "vocā-s",
+      "monē-s",
+      "audī-s",
+      "ag-i-s",
+      "capi-s",
+      "vocāv-istī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "formen": [
+      "voca-t",
+      "mone-t",
+      "audi-t",
+      "ag-i-t",
+      "capi-t",
+      "vocāv-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "formen": [
+      "vocā-mus",
+      "monē-mus",
+      "audī-mus",
+      "ag-i-mus",
+      "capi-mus",
+      "vocāv-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "formen": [
+      "vocā-tis",
+      "monē-tis",
+      "audī-tis",
+      "ag-i-tis",
+      "capi-tis",
+      "vocāv-istis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "formen": [
+      "voca-nt",
+      "mone-nt",
+      "audi-u-nt",
+      "ag-u-nt",
+      "capi-u-nt",
+      "vocāv-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "formen": [
+      "vocā-ba-m",
+      "monē-ba-m",
+      "audi-ēba-m",
+      "ag-ēba-m",
+      "capi-ēba-m",
+      "vocāv-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "formen": [
+      "vocā-bā-s",
+      "monē-bā-s",
+      "audi-ēbā-s",
+      "ag-ēbā-s",
+      "capi-ēbā-s",
+      "vocāv-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "formen": [
+      "vocā-ba-t",
+      "monē-ba-t",
+      "audi-ēba-t",
+      "ag-ēba-t",
+      "capi-ēba-t",
+      "vocāv-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "formen": [
+      "vocā-bā-mus",
+      "monē-bā-mus",
+      "audi-ēbā-mus",
+      "ag-ēbā-mus",
+      "capi-ēbā-mus",
+      "vocāv-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "formen": [
+      "vocā-bā-tis",
+      "monē-bā-tis",
+      "audi-ēbā-tis",
+      "ag-ēbā-tis",
+      "capi-ēbā-tis",
+      "vocāv-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "formen": [
+      "vocā-ba-nt",
+      "monē-ba-nt",
+      "audi-ēba-nt",
+      "ag-ēba-nt",
+      "capi-ēba-nt",
+      "vocāv-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "formen": [
+      "vocā-b-ō",
+      "monē-b-ō",
+      "audi-a-m",
+      "ag-a-m",
+      "capi-a-m",
+      "vocāv-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "formen": [
+      "vocā-bi-s",
+      "monē-bi-s",
+      "audi-ē-s",
+      "ag-ē-s",
+      "capi-ē-s",
+      "vocāv-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "formen": [
+      "vocā-bi-t",
+      "monē-bi-t",
+      "audi-e-t",
+      "ag-e-t",
+      "capi-e-t",
+      "vocāv-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "formen": [
+      "vocā-bi-mus",
+      "monē-bi-mus",
+      "audi-ē-mus",
+      "ag-ē-mus",
+      "capi-ē-mus",
+      "vocāv-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "formen": [
+      "vocā-bi-tis",
+      "monē-bi-tis",
+      "audi-ē-tis",
+      "ag-ē-tis",
+      "capi-ē-tis",
+      "vocāv-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "formen": [
+      "vocā-bu-nt",
+      "monē-bu-nt",
+      "audi-e-nt",
+      "ag-e-nt",
+      "capi-e-nt",
+      "vocāv-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg.",
+     "formen": [
+      "vocā!",
+      "monē!",
+      "audī!",
+      "age!",
+      "cape!",
+      ""
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Pl.",
+     "formen": [
+      "vocā-te!",
+      "monē-te!",
+      "audī-te!",
+      "ag-i-te!",
+      "capi-te!",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2.1 esse – „sein“, posse – „können“",
+   "musterwort": "esse, posse",
+   "spalten": [
+    "esse / Tempora mit Präsensstamm",
+    "posse / Tempora mit Präsensstamm",
+    "esse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+    "posse: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "formen": [
+      "esse",
+      "posse",
+      "fu-isse",
+      "potu-isse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "formen": [
+      "sum",
+      "pos-sum",
+      "fu-ī",
+      "potu-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "formen": [
+      "es",
+      "pot-es",
+      "fu-istī",
+      "potu-istī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "formen": [
+      "est",
+      "pot-est",
+      "fu-it",
+      "potu-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "formen": [
+      "sumus",
+      "pos-sumus",
+      "fu-imus",
+      "potu-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "formen": [
+      "estis",
+      "pot-estis",
+      "fu-istis",
+      "potu-istis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "formen": [
+      "sunt",
+      "pos-sunt",
+      "fu-ērunt",
+      "potu-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "formen": [
+      "era-m",
+      "pot-eram",
+      "fu-era-m",
+      "potu-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "formen": [
+      "erā-s",
+      "pot-erās",
+      "fu-erā-s",
+      "potu-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "formen": [
+      "era-t",
+      "pot-erat",
+      "fu-era-t",
+      "potu-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "formen": [
+      "erā-mus",
+      "pot-erāmus",
+      "fu-erā-mus",
+      "potu-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "formen": [
+      "erā-tis",
+      "pot-erātis",
+      "fu-erā-tis",
+      "potu-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "formen": [
+      "era-nt",
+      "pot-erant",
+      "fu-era-nt",
+      "potu-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "formen": [
+      "erō",
+      "pot-erō",
+      "fu-er-ō",
+      "potu-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "formen": [
+      "eris",
+      "pot-eris",
+      "fu-eri-s",
+      "potu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "formen": [
+      "erit",
+      "pot-erit",
+      "fu-eri-t",
+      "potu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "formen": [
+      "erimus",
+      "pot-erimus",
+      "fu-eri-mus",
+      "potu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "formen": [
+      "eritis",
+      "pot-eritis",
+      "fu-eri-tis",
+      "potu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "formen": [
+      "erunt",
+      "pot-erunt",
+      "fu-eri-nt",
+      "potu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "formen": [
+      "es!/es-te!",
+      "–",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 248,
+   "titel": "9.2.2 velle – „wollen“, nōlle – „nicht wollen“, mālle – „lieber wollen“",
+   "musterwort": "velle, nōlle, mālle",
+   "spalten": [
+    "velle",
+    "nōlle",
+    "mālle",
+    "velle: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)",
+    "nōlle: Perfektstamm-Tempus",
+    "mālle: Perfektstamm-Tempus"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "formen": [
+      "velle",
+      "nōlle",
+      "mālle",
+      "volu-isse",
+      "nōlu-isse",
+      "mālu-isse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "formen": [
+      "volō",
+      "nōlō",
+      "mālō",
+      "volu-ī",
+      "nōlu-ī",
+      "mālu-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "formen": [
+      "vīs",
+      "nōn vīs",
+      "māvīs",
+      "volu-istī",
+      "nōlu-istī",
+      "mālu-istī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "formen": [
+      "vult",
+      "nōn vult",
+      "māvult",
+      "volu-it",
+      "nōlu-it",
+      "mālu-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "formen": [
+      "volumus",
+      "nōlumus",
+      "mālumus",
+      "volu-imus",
+      "nōlu-imus",
+      "mālu-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "formen": [
+      "vultis",
+      "nōn vultis",
+      "māvultis",
+      "volu-istis",
+      "nōlu-istis",
+      "mālu-istis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "formen": [
+      "volunt",
+      "nōlunt",
+      "mālunt",
+      "volu-ērunt",
+      "nōlu-ērunt",
+      "mālu-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "formen": [
+      "vol-ēba-m",
+      "nōl-ēba-m",
+      "māl-ēba-m",
+      "volu-era-m",
+      "nōlu-era-m",
+      "mālu-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "formen": [
+      "vol-ēbā-s",
+      "nōl-ēbā-s",
+      "māl-ēbā-s",
+      "volu-erā-s",
+      "nōlu-erā-s",
+      "mālu-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "formen": [
+      "vol-ēba-t",
+      "nōl-ēba-t",
+      "māl-ēba-t",
+      "volu-era-t",
+      "nōlu-era-t",
+      "mālu-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "formen": [
+      "vol-ēbā-mus",
+      "nōl-ēbā-mus",
+      "māl-ēbā-mus",
+      "volu-erā-mus",
+      "nōlu-erā-mus",
+      "mālu-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "formen": [
+      "vol-ēbā-tis",
+      "nōl-ēbā-tis",
+      "māl-ēbā-tis",
+      "volu-erā-tis",
+      "nōlu-erā-tis",
+      "mālu-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "formen": [
+      "vol-ēba-nt",
+      "nōl-ēba-nt",
+      "māl-ēba-nt",
+      "volu-era-nt",
+      "nōlu-era-nt",
+      "mālu-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "formen": [
+      "vol-a-m",
+      "nōl-a-m",
+      "māl-a-m",
+      "volu-er-ō",
+      "nōlu-er-ō",
+      "mālu-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "formen": [
+      "vol-ē-s",
+      "nōl-ē-s",
+      "māl-ē-s",
+      "volu-eri-s",
+      "nōlu-eri-s",
+      "mālu-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "formen": [
+      "vol-e-t",
+      "nōl-e-t",
+      "māl-e-t",
+      "volu-eri-t",
+      "nōlu-eri-t",
+      "mālu-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "formen": [
+      "vol-ē-mus",
+      "nōl-ē-mus",
+      "māl-ē-mus",
+      "volu-eri-mus",
+      "nōlu-eri-mus",
+      "mālu-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "formen": [
+      "vol-ē-tis",
+      "nōl-ē-tis",
+      "māl-ē-tis",
+      "volu-eri-tis",
+      "nōlu-eri-tis",
+      "mālu-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "formen": [
+      "vol-e-nt",
+      "nōl-e-nt",
+      "māl-e-nt",
+      "volu-eri-nt",
+      "nōlu-eri-nt",
+      "mālu-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "formen": [
+      "–",
+      "nōlī!/nōlī-te!",
+      "–",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "seite": 249,
+   "titel": "9.2.3 īre – „gehen“",
+   "musterwort": "īre",
+   "spalten": [
+    "īre: Tempora mit Präsensstamm",
+    "īre: Perfektstamm-Tempus (Perf./Plqupf./Fut. II)"
+   ],
+   "zeilen": [
+    {
+     "bezeichnung": "Inf. Präs. / Inf. Perf.",
+     "formen": [
+      "ī-re",
+      "īsse"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Sg.",
+     "formen": [
+      "e-ō",
+      "i-ī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Sg.",
+     "formen": [
+      "ī-s",
+      "īstī"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Sg.",
+     "formen": [
+      "i-t",
+      "i-it"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 1. Pl.",
+     "formen": [
+      "ī-mus",
+      "i-imus"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 2. Pl.",
+     "formen": [
+      "ī-tis",
+      "īstis"
+     ]
+    },
+    {
+     "bezeichnung": "Präs. / Perf. 3. Pl.",
+     "formen": [
+      "e-u-nt",
+      "i-ērunt"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Sg.",
+     "formen": [
+      "ī-ba-m",
+      "i-era-m"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Sg.",
+     "formen": [
+      "ī-bā-s",
+      "i-erā-s"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Sg.",
+     "formen": [
+      "ī-ba-t",
+      "i-era-t"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 1. Pl.",
+     "formen": [
+      "ī-bā-mus",
+      "i-erā-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 2. Pl.",
+     "formen": [
+      "ī-bā-tis",
+      "i-erā-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Imperf. / Plqupf. 3. Pl.",
+     "formen": [
+      "ī-ba-nt",
+      "i-era-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Sg.",
+     "formen": [
+      "ī-b-ō",
+      "i-er-ō"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Sg.",
+     "formen": [
+      "ī-bi-s",
+      "i-eri-s"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Sg.",
+     "formen": [
+      "ī-bi-t",
+      "i-eri-t"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 1. Pl.",
+     "formen": [
+      "ī-bi-mus",
+      "i-eri-mus"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 2. Pl.",
+     "formen": [
+      "ī-bi-tis",
+      "i-eri-tis"
+     ]
+    },
+    {
+     "bezeichnung": "Fut. I / Fut. II 3. Pl.",
+     "formen": [
+      "ī-bu-nt",
+      "i-eri-nt"
+     ]
+    },
+    {
+     "bezeichnung": "Imp. Sg./Pl.",
+     "formen": [
+      "ī!/ī-te!",
+      ""
+     ]
+    }
+   ]
+  }
+ ],
+ "hinweise": [
+  {
+   "seite": 250,
+   "text": "Nach 1.: In gleicher Weise werden die Stammformen der meisten Verben der a-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "text": "Nach 4.: In gleicher Weise werden die Stammformen der meisten Verben der e-Konjugation gebildet."
+  },
+  {
+   "seite": 250,
+   "text": "Nach 14.: In gleicher Weise werden die Stammformen der meisten Verben der i-Konjugation gebildet."
+  },
+  {
+   "seite": 242,
+   "text": "Fußnote unter 3.5: Wie nūllus bildet auch ūnus, -a, -um – „ein(er), ein einziger“ den Gen. Sg. auf -īus und den Dat. Sg. auf -ī."
+  }
+ ],
+ "seiten_244_246": [
+  {
+   "seite": 244,
+   "titel": "Tabellen: Präpositionen – Kleine Wörter – 5 Präpositionen",
+   "inhalt": "Tabelle mit Spalten örtlich / zeitlich / übertragen; Präpositionen mit Akkusativ (ad, contrā, inter, per, post, prope, super …) und mit Akkusativ/Ablativ (in, sub mit Frage Wohin?/Wo?) samt deutscher Bedeutung. Nur Titel/Inhalt notiert."
+  },
+  {
+   "seite": 245,
+   "titel": "Tabellen: Konjunktionen, Subjunktionen – 6 Konjunktionen (reihend, entgegensetzend …) und Subjunktionen (temporal dum/postquam, kausal quia, konditional si, konzessiv quamquam)",
+   "inhalt": "Konjunktionen- und Subjunktionen-Tabellen lateinisch-deutsch. Nur Titel/Inhalt notiert."
+  },
+  {
+   "seite": 246,
+   "titel": "Tabellen: Verben – 8 Deutsche Verben",
+   "inhalt": "Vergleichstabelle schwaches Verb (hören) und starkes Verb (rufen): Inf. Präs./Perf., Präs., Perf., Prät., Plqupf., Futur, Imperativ, Partizip II. Nur Titel/Inhalt notiert."
+  }
+ ],
+ "stammformen": [
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / v-Perfekt",
+   "nr": "1",
+   "infinitiv": "vocāre",
+   "praesens": "vocō",
+   "perfekt": "vocāvī",
+   "deutsch": "rufen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "2",
+   "infinitiv": "dare",
+   "praesens": "dō",
+   "perfekt": "dedī",
+   "deutsch": "geben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "3",
+   "infinitiv": "stāre",
+   "praesens": "stō",
+   "perfekt": "stetī",
+   "deutsch": "stehen, da stehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / a-Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "īnstāre",
+   "praesens": "īnstō",
+   "perfekt": "īnstitī",
+   "deutsch": "bevorstehen, drohen, bedrängen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / u-Perfekt",
+   "nr": "4",
+   "infinitiv": "monēre",
+   "praesens": "moneō",
+   "perfekt": "monuī",
+   "deutsch": "(er)mahnen, erinnern",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "5",
+   "infinitiv": "ārdēre",
+   "praesens": "ārdeō",
+   "perfekt": "arsī",
+   "deutsch": "brennen, glühen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "6",
+   "infinitiv": "augēre",
+   "praesens": "augeō",
+   "perfekt": "auxī",
+   "deutsch": "vermehren, vergrößern",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "7",
+   "infinitiv": "iubēre (m. Akk.)",
+   "praesens": "iubeō",
+   "perfekt": "iūssī",
+   "deutsch": "befehlen, anordnen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "8",
+   "infinitiv": "rīdēre",
+   "praesens": "rīdeō",
+   "perfekt": "rīsī",
+   "deutsch": "lachen (über); auslachen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / s-Perfekt",
+   "nr": "9",
+   "infinitiv": "torquēre",
+   "praesens": "torqueō",
+   "perfekt": "torsī",
+   "deutsch": "foltern, quälen; drehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Reduplikationsperfekt",
+   "nr": "10",
+   "infinitiv": "(spondēre",
+   "praesens": "spondeō",
+   "perfekt": "spopondī",
+   "deutsch": "geloben)",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "respondēre",
+   "praesens": "respondeō",
+   "perfekt": "respondī",
+   "deutsch": "antworten",
+   "eingerueckt": true
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "11",
+   "infinitiv": "movēre",
+   "praesens": "moveō",
+   "perfekt": "mōvī",
+   "deutsch": "bewegen; erregen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "12",
+   "infinitiv": "sedēre",
+   "praesens": "sedeō",
+   "perfekt": "sēdī",
+   "deutsch": "sitzen, dasitzen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "possidēre",
+   "praesens": "possideō",
+   "perfekt": "possēdī",
+   "deutsch": "besitzen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / e-Konjugation / Dehnungsperfekt",
+   "nr": "13",
+   "infinitiv": "vidēre",
+   "praesens": "videō",
+   "perfekt": "vīdī",
+   "deutsch": "sehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / i-Konjugation / v-Perfekt",
+   "nr": "14",
+   "infinitiv": "audīre",
+   "praesens": "audiō",
+   "perfekt": "audīvī",
+   "deutsch": "hören, anhören",
+   "eingerueckt": false
+  },
+  {
+   "seite": 250,
+   "gruppe": "9.3 Stammformen / i-Konjugation / u-Perfekt",
+   "nr": "15",
+   "infinitiv": "aperīre",
+   "praesens": "aperiō",
+   "perfekt": "aperuī",
+   "deutsch": "öffnen; aufmachen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "16",
+   "infinitiv": "venīre",
+   "praesens": "veniō",
+   "perfekt": "vēnī",
+   "deutsch": "kommen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "convenīre",
+   "praesens": "conveniō",
+   "perfekt": "convēnī",
+   "deutsch": "passen; zusammenkommen; treffen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / i-Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "invenīre",
+   "praesens": "inveniō",
+   "perfekt": "invēnī",
+   "deutsch": "finden, auffinden; erfinden",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "17",
+   "infinitiv": "arcessere",
+   "praesens": "arcessō",
+   "perfekt": "arcessīvī",
+   "deutsch": "herbeirufen, holen, holen lassen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "18",
+   "infinitiv": "cōgnōscere",
+   "praesens": "cōgnōscō",
+   "perfekt": "cōgnōvī",
+   "deutsch": "kennenlernen, erkennen; erfahren: Perf. auch: wissen, kennen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "19",
+   "infinitiv": "sinere",
+   "praesens": "sinō",
+   "perfekt": "sīvī",
+   "deutsch": "lassen, zulassen, erlauben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "",
+   "infinitiv": "dēsinere",
+   "praesens": "dēsinō",
+   "perfekt": "dēsiī",
+   "deutsch": "ablassen, aufhören",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "20",
+   "infinitiv": "petere",
+   "praesens": "petō",
+   "perfekt": "petīvī",
+   "deutsch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / v-Perfekt",
+   "nr": "21",
+   "infinitiv": "quaerere",
+   "praesens": "quaerō",
+   "perfekt": "quaesīvī",
+   "deutsch": "suchen; (ē/ex) (jemanden) fragen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "22",
+   "infinitiv": "alere",
+   "praesens": "alō",
+   "perfekt": "aluī",
+   "deutsch": "aufziehen, (er)nähren",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "23",
+   "infinitiv": "colere",
+   "praesens": "colō",
+   "perfekt": "coluī",
+   "deutsch": "bebauen, pflegen; verehren",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "24",
+   "infinitiv": "pōnere",
+   "praesens": "pōnō",
+   "perfekt": "posuī",
+   "deutsch": "setzen, stellen, legen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "compōnere",
+   "praesens": "compōnō",
+   "perfekt": "composuī",
+   "deutsch": "zusammenstellen; verfassen; ordnen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "dēpōnere",
+   "praesens": "dēpōnō",
+   "perfekt": "dēposuī",
+   "deutsch": "ablegen, niederlegen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / u-Perfekt",
+   "nr": "",
+   "infinitiv": "impōnere",
+   "praesens": "impōnō",
+   "perfekt": "imposuī",
+   "deutsch": "hineinstellen, auferlegen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "25",
+   "infinitiv": "cēdere",
+   "praesens": "cēdō",
+   "perfekt": "cessī",
+   "deutsch": "(weg-)gehen, weichen; nachgeben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "accēdere",
+   "praesens": "accēdō",
+   "perfekt": "accessī",
+   "deutsch": "herbeikommen, herantreten, sich nähern",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "dēcēdere",
+   "praesens": "dēcēdō",
+   "perfekt": "dēcessī",
+   "deutsch": "(weg-)gehen; sterben",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "26",
+   "infinitiv": "claudere",
+   "praesens": "claudō",
+   "perfekt": "clausī",
+   "deutsch": "schließen, einschließen, versperren",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "27",
+   "infinitiv": "dīcere",
+   "praesens": "dīcō",
+   "perfekt": "dīxī",
+   "deutsch": "sagen, sprechen, reden",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "28",
+   "infinitiv": "dīligere",
+   "praesens": "dīligō",
+   "perfekt": "dīlēxī",
+   "deutsch": "lieben, (sehr) schätzen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "intellegere",
+   "praesens": "intéllegō",
+   "perfekt": "intellēxī",
+   "deutsch": "erkennen, verstehen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "neglegere",
+   "praesens": "néglegō",
+   "perfekt": "neglēxī",
+   "deutsch": "vernachlässigen, gering schätzen, nicht beachten",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "29",
+   "infinitiv": "dūcere",
+   "praesens": "dūcō",
+   "perfekt": "dūxī",
+   "deutsch": "führen, ziehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "30",
+   "infinitiv": "fingere",
+   "praesens": "fingō",
+   "perfekt": "fīnxī",
+   "deutsch": "formen, gestalten; sich ausdenken, erfinden",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "31",
+   "infinitiv": "mittere",
+   "praesens": "mittō",
+   "perfekt": "mīsī",
+   "deutsch": "schicken; loslassen, laufen lassen; werfen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "āmittere",
+   "praesens": "āmittō",
+   "perfekt": "āmīsī",
+   "deutsch": "verlieren",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "dēmittere",
+   "praesens": "dēmittō",
+   "perfekt": "dēmīsī",
+   "deutsch": "hinabschicken, sinken lassen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "",
+   "infinitiv": "permittere",
+   "praesens": "permittō",
+   "perfekt": "permīsī",
+   "deutsch": "erlauben, überlassen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "32",
+   "infinitiv": "pergere",
+   "praesens": "pergō",
+   "perfekt": "perrēxī",
+   "deutsch": "fortsetzen (zu tun), weitermachen; aufbrechen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "33",
+   "infinitiv": "sūmere",
+   "praesens": "sūmō",
+   "perfekt": "sūmpsī",
+   "deutsch": "nehmen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 251,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / s-Perfekt",
+   "nr": "34",
+   "infinitiv": "vīvere",
+   "praesens": "vīvō",
+   "perfekt": "vīxī",
+   "deutsch": "leben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "35",
+   "infinitiv": "abdere",
+   "praesens": "abdō",
+   "perfekt": "abdidī",
+   "deutsch": "verstecken, verbergen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "condere",
+   "praesens": "condō",
+   "perfekt": "condidī",
+   "deutsch": "gründen; bestatten",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "crēdere",
+   "praesens": "crēdō",
+   "perfekt": "crēdidī",
+   "deutsch": "glauben; vertrauen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "perdere",
+   "praesens": "perdō",
+   "perfekt": "perdidī",
+   "deutsch": "vernichten; verderben; verlieren",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "trādere",
+   "praesens": "trādō",
+   "perfekt": "trādidī",
+   "deutsch": "übergeben; überliefern",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "vendere",
+   "praesens": "vendō",
+   "perfekt": "vendidī",
+   "deutsch": "verkaufen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "36",
+   "infinitiv": "cōnsistere",
+   "praesens": "cōnsistō",
+   "perfekt": "cōnstitī",
+   "deutsch": "stehen bleiben; sich aufstellen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "resistere",
+   "praesens": "resistō",
+   "perfekt": "restitī",
+   "deutsch": "sich widersetzen, Widerstand leisten",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "37",
+   "infinitiv": "currere",
+   "praesens": "currō",
+   "perfekt": "cucurrī",
+   "deutsch": "laufen, rennen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "",
+   "infinitiv": "occurrere",
+   "praesens": "occurrō",
+   "perfekt": "occurrī",
+   "deutsch": "entgegenlaufen, -treten, begegnen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "38",
+   "infinitiv": "parcere (m. Dat.)",
+   "praesens": "parcō",
+   "perfekt": "pepercī",
+   "deutsch": "(ver)schonen, sparen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "39",
+   "infinitiv": "pōscere",
+   "praesens": "pōscō",
+   "perfekt": "popōscī",
+   "deutsch": "fordern",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Reduplikationsperfekt",
+   "nr": "40",
+   "infinitiv": "tangere",
+   "praesens": "tangō",
+   "perfekt": "tétigī",
+   "deutsch": "berühren; erreichen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "41",
+   "infinitiv": "agere",
+   "praesens": "agō",
+   "perfekt": "ēgī",
+   "deutsch": "tun; handeln, verhandeln; treiben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "42",
+   "infinitiv": "emere",
+   "praesens": "emō",
+   "perfekt": "ēmī",
+   "deutsch": "kaufen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "43",
+   "infinitiv": "relinquere",
+   "praesens": "relinquō",
+   "perfekt": "relīquī",
+   "deutsch": "verlassen, zurücklassen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "44",
+   "infinitiv": "vincere",
+   "praesens": "vincō",
+   "perfekt": "vīcī",
+   "deutsch": "siegen, besiegen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "convincere",
+   "praesens": "convincō",
+   "perfekt": "convīcī",
+   "deutsch": "überführen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "45",
+   "infinitiv": "bibere",
+   "praesens": "bibō",
+   "perfekt": "bibī",
+   "deutsch": "trinken",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "46",
+   "infinitiv": "comprehendere",
+   "praesens": "comprehendō",
+   "perfekt": "comprehendī",
+   "deutsch": "ergreifen, festnehmen; erfassen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "",
+   "infinitiv": "reprehendere",
+   "praesens": "reprehendō",
+   "perfekt": "reprehendī",
+   "deutsch": "tadeln, kritisieren",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "47",
+   "infinitiv": "dēfendere (ā/ab)",
+   "praesens": "dēfendō",
+   "perfekt": "dēfendī",
+   "deutsch": "verteidigen (gegen)",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "48",
+   "infinitiv": "dēscendere",
+   "praesens": "dēscendō",
+   "perfekt": "dēscendī",
+   "deutsch": "herabsteigen, hinabsteigen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "49",
+   "infinitiv": "incendere",
+   "praesens": "incendō",
+   "perfekt": "incendī",
+   "deutsch": "entflammen, in Brand setzen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "50",
+   "infinitiv": "īnstituere",
+   "praesens": "īnstituō",
+   "perfekt": "īnstituī",
+   "deutsch": "unterrichten; einführen; errichten",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "",
+   "infinitiv": "restituere",
+   "praesens": "restituō",
+   "perfekt": "restituī",
+   "deutsch": "wiederherstellen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "51",
+   "infinitiv": "ruere",
+   "praesens": "ruō",
+   "perfekt": "ruī",
+   "deutsch": "(sich) stürzen, eilen, rennen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation / Perfekt ohne Veränderung",
+   "nr": "52",
+   "infinitiv": "vertere",
+   "praesens": "vertō",
+   "perfekt": "vertī",
+   "deutsch": "drehen, (um)wenden",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / v-Perfekt",
+   "nr": "53",
+   "infinitiv": "cupere (m. Inf.)",
+   "praesens": "cupiō",
+   "perfekt": "cupīvī",
+   "deutsch": "wünschen (zu tun), (haben) wollen, begehren",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / u-Perfekt",
+   "nr": "54",
+   "infinitiv": "rapere",
+   "praesens": "rapiō",
+   "perfekt": "rapuī",
+   "deutsch": "rauben",
+   "eingerueckt": false
+  },
+  {
+   "seite": 252,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / s-Perfekt",
+   "nr": "55",
+   "infinitiv": "cōnspicere",
+   "praesens": "cōnspiciō",
+   "perfekt": "cōnspēxī",
+   "deutsch": "erblicken, sehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "56",
+   "infinitiv": "capere",
+   "praesens": "capiō",
+   "perfekt": "cēpī",
+   "deutsch": "nehmen, fangen, ergreifen; einnehmen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "accipere",
+   "praesens": "accipiō",
+   "perfekt": "accēpī",
+   "deutsch": "annehmen, empfangen, erhalten; vernehmen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "incipere",
+   "praesens": "incipiō",
+   "perfekt": "coepī",
+   "deutsch": "anfangen, beginnen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "suscipere",
+   "praesens": "suscipiō",
+   "perfekt": "suscēpī",
+   "deutsch": "aufnehmen; auf sich nehmen; unternehmen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "57",
+   "infinitiv": "facere",
+   "praesens": "faciō",
+   "perfekt": "fēcī",
+   "deutsch": "machen, tun, ausführen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "afficere (m. Abl.)",
+   "praesens": "afficiō",
+   "perfekt": "affēcī",
+   "deutsch": "versehen (mit)",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "58",
+   "infinitiv": "fugere (m. Akk.)",
+   "praesens": "fugiō",
+   "perfekt": "fūgī",
+   "deutsch": "fliehen (vor); meiden",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Kons. Konjugation (ĭ) / Dehnungsperfekt",
+   "nr": "",
+   "infinitiv": "effugere (m. Akk.)",
+   "praesens": "effugiō",
+   "perfekt": "effūgī",
+   "deutsch": "(jemandem) entkommen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "59",
+   "infinitiv": "(cōnstāre)",
+   "praesens": "cōnstat",
+   "perfekt": "cōnstitit",
+   "deutsch": "es steht fest, es ist bekannt",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "60",
+   "infinitiv": "(licēre)",
+   "praesens": "licet",
+   "perfekt": "licuit",
+   "deutsch": "es ist möglich (, zu tun); es ist erlaubt (, zu tun)",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "61",
+   "infinitiv": "(oportēre)",
+   "praesens": "oportet",
+   "perfekt": "oportuit",
+   "deutsch": "es gehört sich, man muss",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Unpersönliche Ausdrücke",
+   "nr": "62",
+   "infinitiv": "(placēre)",
+   "praesens": "mihī placet",
+   "perfekt": "mihī placuit",
+   "deutsch": "mir gefällt; ich beschließe",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "63",
+   "infinitiv": "esse",
+   "praesens": "sum",
+   "perfekt": "fuī",
+   "deutsch": "sein",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "abesse",
+   "praesens": "absum",
+   "perfekt": "āfuī",
+   "deutsch": "fort sein, weg sein; fehlen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "adesse",
+   "praesens": "adsum",
+   "perfekt": "affuī",
+   "deutsch": "da sein; helfen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "posse",
+   "praesens": "possum",
+   "perfekt": "potuī",
+   "deutsch": "können; vermögen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "prōdesse",
+   "praesens": "prōsum",
+   "perfekt": "prōfuī",
+   "deutsch": "nützen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "64",
+   "infinitiv": "īre",
+   "praesens": "eō",
+   "perfekt": "iī",
+   "deutsch": "gehen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "abīre",
+   "praesens": "abeō",
+   "perfekt": "abiī",
+   "deutsch": "weggehen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "adīre",
+   "praesens": "adeō",
+   "perfekt": "adiī",
+   "deutsch": "herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "inīre",
+   "praesens": "ineō",
+   "perfekt": "iniī",
+   "deutsch": "hineingehen, betreten; beginnen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "praeterīre (m. Akk.)",
+   "praesens": "praetereō",
+   "perfekt": "praeteriī",
+   "deutsch": "vorbeigehen; vergehen; übergehen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "redīre",
+   "praesens": "redeō",
+   "perfekt": "rediī",
+   "deutsch": "zurückgehen, zurückkehren",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "subīre",
+   "praesens": "subeō",
+   "perfekt": "subiī",
+   "deutsch": "daruntertreten; auf sich nehmen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "65",
+   "infinitiv": "velle",
+   "praesens": "volō",
+   "perfekt": "voluī",
+   "deutsch": "wollen",
+   "eingerueckt": false
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "mālle",
+   "praesens": "mālō",
+   "perfekt": "māluī",
+   "deutsch": "lieber wollen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "",
+   "infinitiv": "nōlle",
+   "praesens": "nōlō",
+   "perfekt": "nōluī",
+   "deutsch": "nicht wollen",
+   "eingerueckt": true
+  },
+  {
+   "seite": 253,
+   "gruppe": "9.3 Stammformen / Sonderkonjugationen",
+   "nr": "66",
+   "infinitiv": "tollere",
+   "praesens": "tollō",
+   "perfekt": "sustulī",
+   "deutsch": "hochheben, aufheben; beseitigen, wegnehmen",
+   "eingerueckt": false
+  }
+ ],
+ "unsicher": [
+  {
+   "seite": "alle",
+   "text": "Das geöffnete Buch (URL .../220053703/ebook) trägt den Titel 'Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration' mit DEMO-Marke, nicht 'Ausgabe C'. Seitenzahlen 240-253 stimmen mit dem Auftrag überein; Inhalt wurde unverändert abgeschrieben."
+  },
+  {
+   "seite": 240,
+   "text": "Adjektiv-Tabelle bonus/pulcher: Dat. Pl. und Abl. Pl. sind im Druck über alle Genera verbunden (nur eine Zelle je Muster); hier in der ersten Spalte vermerkt, übrige Zellen leer."
+  },
+  {
+   "seite": 240,
+   "text": "Tabelle bonus/pulcher ist die untere Tabelle von '2 Adjektive' (a-/o-Dekl.); die kons. Dekl. folgt mit ingēns/brevis/ācer auf S. 241 ohne neue Überschrift."
+  },
+  {
+   "seite": "241-242",
+   "text": "Verbundene Zellen (m/f/n gemeinsam) sind in der ersten betroffenen Spalte mit Zusatz '(… verbunden)' markiert; Zusatz ist nicht gedruckt."
+  },
+  {
+   "seite": "241",
+   "text": "Personalpronomen: deutsche Bedeutung steht gedruckt unter der lat. Form; hier mit ' / ' getrennt."
+  },
+  {
+   "seite": "247",
+   "text": "Konjugationstabelle: Perfektstamm-Spalte steht rechts neben den Präsensstamm-Zeilen (Präs.=Perf., Imperf.=Plqupf., Fut. I=Fut. II). Gedruckt ohne Längezeichen: voca-t, voca-nt, mone-t, mone-nt, audi-t, audi-u-nt."
+  },
+  {
+   "seite": "248",
+   "text": "esse/posse: gedruckt nicht getrennt bei Imperf. posse (pot-eram, pot-erās …) und Präs. posse (pos-sum, pot-es …); so übernommen. Imperativ esse 'es!/es-te!', posse '–'."
+  },
+  {
+   "seite": "249",
+   "text": "Seite 249 enthält nur 9.2.3 īre; weiter unten leer. Gedruckt ohne Strich: īstī, īstis, īsse (kontrahiert)."
+  },
+  {
+   "seite": "250-253",
+   "text": "Nr. 10 spondēre steht gedruckt in Klammern '(spondēre … geloben)'. Nr. 59-62 Klammerformen (cōnstāre), (licēre), (oportēre), (placēre) wie gedruckt. Akzente intéllegō und néglegō (S. 251) sind so gedruckt."
+  },
+  {
+   "seite": "252",
+   "text": "Überschrift 'Kons. Konjugation (ĭ)' mit Breve (kurzes i) gedruckt; in der Konjugationstabelle S. 247 steht 'kons. Konj. (ī)' im Seitenkopf der Spalte (Zoom nicht gesondert geprüft, dort wirkte es wie ī)."
+  },
+  {
+   "seite": "253",
+   "text": "Nr. 60: Bedeutung gedruckt 'es ist möglich (, zu tun); es ist erlaubt (, zu tun)' mit Komma in der Klammer."
+  },
+  {
+   "seite": "244-246",
+   "text": "Nur Titel/Inhalt erfasst, keine Zeichenprüfung."
+  },
+  {
+   "seite": "240-249",
+   "text": "Nur 1 Durchlauf je Seite bei starkem Zoom; S. 240 (Substantive) und 247 gut lesbar, S. 242 nūllus-Tabelle erst nach Nachladen scharf (zweiter Blick gemacht). Keine zweite Abschrift."
+  }
+ ]
+}

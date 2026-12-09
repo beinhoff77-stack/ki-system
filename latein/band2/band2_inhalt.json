@@ -1,0 +1,809 @@
+{
+ "band": 2,
+ "impressum": {
+  "titel": "Adeamus! Ausgabe C, Lektionen 26–50 (E-Book)",
+  "auflage": "1. Auflage, 3. Druck 2024",
+  "hinweis": "Alle Drucke dieser Auflage sind inhaltlich unverändert und können im Unterricht nebeneinander verwendet werden.",
+  "copyright": "© 2019 Cornelsen Verlag GmbH, Mecklenburgische Str. 53, 14197 Berlin",
+  "druck": "Livonia Print, Riga",
+  "isbn_schuelerbuch": "978-3-637-01922-5",
+  "isbn_ebook": "978-3-637-02378-9",
+  "herausgeber": "Volker Berchtold, Prof. Dr. Markus Schauer",
+  "redaktion": "Dr. Silke Anzinger; Grammatik-Teil, Wortschatz und Anhänge: Stefanie Ohmsen",
+  "quelle_seite": 2
+ },
+ "vorspann": [
+  {
+   "titel": "Packen wir's an – ins zweite Jahr mit Adeamus!",
+   "seite": 7
+  },
+  {
+   "titel": "Zauberstabliste, Abkürzungen",
+   "seite": 9
+  }
+ ],
+ "lektionen": [
+  {
+   "nr": 26,
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "titel": "Anfang gut, alles gut?",
+   "unterthema_lektionstext": "Geht es auch ohne Krieg? Zwei Senatoren unterhalten sich.",
+   "lesetext": "Was macht Rom stark?",
+   "seite": 12,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Substantiv: e-Deklination"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Substantiv: u-Deklination"
+    }
+   ],
+   "grammatik_seite": 187
+  },
+  {
+   "nr": 27,
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "titel": "Es lebe die Republik!",
+   "unterthema_lektionstext": "Brutus – ein Dummkopf?",
+   "lesetext": "Freiheit für Rom!",
+   "seite": 16,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Präsens Passiv"
+    },
+    {
+     "kennung": "G1 S",
+     "thema": "Angabe des Urhebers"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Imperfekt Passiv und Futur I Passiv"
+    }
+   ],
+   "grammatik_seite": 188
+  },
+  {
+   "nr": 28,
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "titel": "Eine Republik mit Magenschmerzen",
+   "unterthema_lektionstext": "Der Plebejer Sicinius klagt an.",
+   "lesetext": "Coriolan – ein Verräter?",
+   "seite": 20,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Demonstrativpronomen hic, haec, hoc"
+    },
+    {
+     "kennung": "G2 F/S",
+     "thema": "Demonstrativpronomen ille, illa, illud; hic, haec, hoc"
+    },
+    {
+     "kennung": "G+ S",
+     "thema": "Reflexive Übersetzung des Passivs"
+    }
+   ],
+   "grammatik_seite": 192
+  },
+  {
+   "nr": 29,
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "titel": "Rom und Karthago – zur Feindschaft verdammt?",
+   "unterthema_lektionstext": "Der Schwur des neunjährigen Hannibal",
+   "lesetext": "Der Traum Hannibals",
+   "seite": 24,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Prädikativum"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Numeralia 11–2000"
+    }
+   ],
+   "grammatik_seite": 195
+  },
+  {
+   "nr": 30,
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "titel": "Hannibal vor den Toren! Oder doch nicht?",
+   "unterthema_lektionstext": "Der Schrecken Roms – Scipios Sohn erzählt von der ersten Schlacht gegen Hannibal.",
+   "lesetext": "Rom am Abgrund?",
+   "seite": 28,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Partizip Perfekt Passiv"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Perfekt, Plusquamperfekt, Futur II Passiv"
+    }
+   ],
+   "grammatik_seite": 198
+  },
+  {
+   "nr": 31,
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "titel": "Italien – ein Land vieler Völker",
+   "unterthema_lektionstext": "Hannibal – eine Chance für Tarent? Der Tarentiner Philemenos hält eine Rede.",
+   "lesetext": "Rom lernt Griechisch",
+   "seite": 40,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Infinitiv Perfekt Passiv"
+    },
+    {
+     "kennung": "G1 S",
+     "thema": "Infinitiv Passiv im AcI"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "dives, pauper, vetus (Kons. Dekl.)"
+    }
+   ],
+   "grammatik_seite": 200
+  },
+  {
+   "nr": 32,
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "titel": "Rom und Athen – ein Traumpaar?",
+   "unterthema_lektionstext": "Griechen und Römer – Was meint Cicero dazu?",
+   "lesetext": "Was hat Philosophie mit Schiffbruch zu tun?",
+   "seite": 44,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Verwendung des PPA als PC: Attribut"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Verwendung des PPA als PC: Adverbiale"
+    }
+   ],
+   "grammatik_seite": 202
+  },
+  {
+   "nr": 33,
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "titel": "Fast zu schön: Sizilien",
+   "unterthema_lektionstext": "Die Tränen des Marcellus",
+   "lesetext": "Ein Denkmal für Archimedes",
+   "seite": 48,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Partizip Präsens Aktiv"
+    },
+    {
+     "kennung": "G1 S",
+     "thema": "Verwendung des PPA als PC: Attribut"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Verwendung des PPA als PC: Adverbiale"
+    }
+   ],
+   "grammatik_seite": 205
+  },
+  {
+   "nr": 34,
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "titel": "Kein Zurück von Troja: Die Römer in Asien",
+   "unterthema_lektionstext": "Eine Göttin kommt nach Rom.",
+   "lesetext": "Botschaft aus Pergamon",
+   "seite": 52,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Weitere Sinnrichtungen des PC"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Verwendung des PC als Adverbiale: Übersetzungsmöglichkeiten"
+    }
+   ],
+   "grammatik_seite": 207
+  },
+  {
+   "nr": 35,
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "titel": "Die Gracchen – zwei Brüder kämpfen für die Plebs",
+   "unterthema_lektionstext": "Gaius Gracchus hält eine Wahlrede.",
+   "lesetext": "Cornelia, Mutter der Gracchen",
+   "seite": 56,
+   "grammatik": [
+    {
+     "kennung": "WH F",
+     "thema": "Verb: Konjugation"
+    },
+    {
+     "kennung": "G S",
+     "thema": "Subjekts- und Objektsgenitiv"
+    }
+   ],
+   "grammatik_seite": 209
+  },
+  {
+   "nr": 36,
+   "block": "Mythen – Geschichten, die die Welt erklären",
+   "titel": "Da steckt bestimmt ein Gott dahinter!",
+   "unterthema_lektionstext": "Wie Jupiter die Welt aufteilte",
+   "lesetext": "Ein Entführer aus der Unterwelt",
+   "seite": 68,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Irrealis der Gegenwart"
+    },
+    {
+     "kennung": "G1 F",
+     "thema": "Konjunktiv Imperfekt"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Irrealis der Vergangenheit"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Konjunktiv Plusquamperfekt"
+    }
+   ],
+   "grammatik_seite": 211
+  },
+  {
+   "nr": 37,
+   "block": "Mythen – Geschichten, die die Welt erklären",
+   "titel": "Europa, eine Prinzessin aus Asien?",
+   "unterthema_lektionstext": "Immer derselbe Trick! Juno macht Jupiter Vorwürfe.",
+   "lesetext": "Ein Entführer aus dem Olymp",
+   "seite": 72,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Adverbialsätze (temporal): cum"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Adverbialsätze mit quod"
+    }
+   ],
+   "grammatik_seite": 215
+  },
+  {
+   "nr": 38,
+   "block": "Mythen – Geschichten, die die Welt erklären",
+   "titel": "Dädalus – der geniale Erfinder",
+   "unterthema_lektionstext": "Monsterliebe – Pasiphaë setzt sich bei Minos für ihren Sohn ein.",
+   "lesetext": "Wenn alle Wege versperrt sind",
+   "seite": 76,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Konjunktiv im Nebensatz: Nebensätze mit ut/ne"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Konjunktiv im Nebensatz: Nebensätze mit ne nach Ausdrücken des Fürchtens und Hinderns"
+    }
+   ],
+   "grammatik_seite": 217
+  },
+  {
+   "nr": 39,
+   "block": "Mythen – Geschichten, die die Welt erklären",
+   "titel": "Über die Grenzen der Natur hinaus",
+   "unterthema_lektionstext": "Liebe geht durch die Ohren: Wie Orpheus Eurydike für sich gewinnt.",
+   "lesetext": "Eine Liebe, die den Tod überwindet",
+   "seite": 80,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Konjunktiv im Nebensatz: Adverbialsätze mit cum"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "cum als Präposition und Subjunktion"
+    }
+   ],
+   "grammatik_seite": 219
+  },
+  {
+   "nr": 40,
+   "block": "Mythen – Geschichten von Reisenden und Abenteurern",
+   "titel": "Die ersten Seefahrer: Jason und die Argonauten",
+   "unterthema_lektionstext": "Ein wundersames Schiff",
+   "lesetext": "Ein Blinder zeigt Jason den Weg",
+   "seite": 92,
+   "grammatik": [
+    {
+     "kennung": "G1 S/F",
+     "thema": "Demonstrativpronomen ipse, ipsa, ipsum"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Doppelter Akkusativ und doppelter Nominativ"
+    }
+   ],
+   "grammatik_seite": 220
+  },
+  {
+   "nr": 41,
+   "block": "Mythen – Geschichten von Reisenden und Abenteurern",
+   "titel": "Medea – eine Frau mit zwei Gesichtern",
+   "unterthema_lektionstext": "Rettung für Jason? Medea trifft eine Entscheidung.",
+   "lesetext": "Wird Medea sich rächen?",
+   "seite": 96,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Demonstrativpronomen idem, eadem, idem"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Ortsangaben: Ablativ und Akkusativ"
+    }
+   ],
+   "grammatik_seite": 222
+  },
+  {
+   "nr": 42,
+   "block": "Mythen – Geschichten von Reisenden und Abenteurern",
+   "titel": "Ein Held aus Athen: Theseus",
+   "unterthema_lektionstext": "Medeas letzter Coup",
+   "lesetext": "Kommt Theseus zurück?",
+   "seite": 100,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Dativ des Vorteils"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Dativ des Zwecks"
+    },
+    {
+     "kennung": "G3 S",
+     "thema": "Verben mit Dativ und Akkusativ"
+    }
+   ],
+   "grammatik_seite": 225
+  },
+  {
+   "nr": 43,
+   "block": "Erkenne dich selbst! – Der Ödipus-Mythos",
+   "titel": "Ödipus – dem Schicksal kann man nicht entrinnen",
+   "unterthema_lektionstext": "Ödipus ist ratlos.",
+   "lesetext": "Was König Ödipus aufdeckte",
+   "seite": 110,
+   "grammatik": [
+    {
+     "kennung": "WH F",
+     "thema": "Partizipien"
+    },
+    {
+     "kennung": "WH S",
+     "thema": "Partizip als PC"
+    },
+    {
+     "kennung": "G S",
+     "thema": "Ablativus absolutus (Abl. abs.)"
+    }
+   ],
+   "grammatik_seite": 227
+  },
+  {
+   "nr": 44,
+   "block": "Erkenne dich selbst! – Der Ödipus-Mythos",
+   "titel": "An welches Recht soll man sich halten?",
+   "unterthema_lektionstext": "Antigone und ihre Schwester Ismene: Zwei Meinungen prallen aufeinander.",
+   "lesetext": "Antigones Entscheidung",
+   "seite": 114,
+   "grammatik": [
+    {
+     "kennung": "G1 S",
+     "thema": "Abl. abs.: Präpositionalausdruck"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Nominaler Abl. abs."
+    }
+   ],
+   "grammatik_seite": 229
+  },
+  {
+   "nr": 45,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Alexander – der Große?",
+   "unterthema_lektionstext": "Was wünscht sich ein Philosoph von Alexander?",
+   "lesetext": "Will Alexander zu viel?",
+   "seite": 124,
+   "grammatik": [
+    {
+     "kennung": "G1 S/F",
+     "thema": "Verb: Konjunktiv Präsens"
+    },
+    {
+     "kennung": "G2 S/F",
+     "thema": "Verb: Konjunktiv Perfekt"
+    },
+    {
+     "kennung": "S",
+     "thema": "Zeitenfolge"
+    }
+   ],
+   "grammatik_seite": 231
+  },
+  {
+   "nr": 46,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Der Aufstieg des Gaius Iulius Caesar",
+   "unterthema_lektionstext": "Warum Caesar in Spanien weinte",
+   "lesetext": "Caesar im Land der Wunder",
+   "seite": 128,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Demonstrativpronomen iste, ista, istud"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Adjektive mit Genitiv"
+    }
+   ],
+   "grammatik_seite": 234
+  },
+  {
+   "nr": 47,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Caesar überschreitet Grenzen",
+   "unterthema_lektionstext": "Was ist die beste Staatsform? Für Cicero kann es nur eine Antwort geben.",
+   "lesetext": "„Brutus, schläfst du?“",
+   "seite": 132,
+   "grammatik": [
+    {
+     "kennung": "G1 S/F",
+     "thema": "Pronomen: Interrogativpronomina"
+    },
+    {
+     "kennung": "G2 S",
+     "thema": "Konjunktiv im Nebensatz: indirekte Fragesätze"
+    }
+   ],
+   "grammatik_seite": 235
+  },
+  {
+   "nr": 48,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Ein Attentat und seine Folgen",
+   "unterthema_lektionstext": "Caesars Geist erscheint seinem Mörder Brutus.",
+   "lesetext": "Cicero – der wahre Mörder Caesars?",
+   "seite": 136,
+   "grammatik": [
+    {
+     "kennung": "WH1 S",
+     "thema": "Konjunktiv im Nebensatz"
+    },
+    {
+     "kennung": "WH2 F",
+     "thema": "Konsonantische Konjugation"
+    }
+   ],
+   "grammatik_seite": 237
+  },
+  {
+   "nr": 49,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Das Ende der Bürgerkriege?",
+   "unterthema_lektionstext": "Getuschel beim Triumphzug: Was wurde aus Antonius und Kleopatra?",
+   "lesetext": "Der Triumph des Augustus",
+   "seite": 140,
+   "grammatik": [
+    {
+     "kennung": "G1 F",
+     "thema": "Verb: Sonderkonjugation des Verbs ferre"
+    },
+    {
+     "kennung": "G2 F",
+     "thema": "Verb: Imperativ Singular von dīcere, dūcere, facere, ferre"
+    }
+   ],
+   "grammatik_seite": 238
+  },
+  {
+   "nr": 50,
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "titel": "Ein Goldenes Zeitalter?",
+   "unterthema_lektionstext": "Die Taten des Augustus – in Stein gemeißelt",
+   "lesetext": "Wenn Mars das sähe!",
+   "seite": 144,
+   "grammatik": [
+    {
+     "kennung": "WH1 F",
+     "thema": "Adjektive"
+    },
+    {
+     "kennung": "WH2 F",
+     "thema": "Substantive;"
+    },
+    {
+     "kennung": "S",
+     "thema": "Kongruenz von Adjektiven"
+    }
+   ],
+   "grammatik_seite": 240
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "block": "Rom – eine Republik auf dem Weg zur Weltmacht",
+   "typ": "Einstieg",
+   "seite": 10,
+   "lektionen": "26–30"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "26–30",
+   "thema": "Rom in der mittleren Republik; Die römische Republik auf dem Weg zur Weltmacht",
+   "seite": 32
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "26–30",
+   "thema": "Der Wochenplan – selbstständig lernen mit Plan",
+   "seite": 34,
+   "grammatik": "Klein, aber unverzichtbar: Konnektoren",
+   "grammatik_seite": 159
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "26–30",
+   "thema": "Lesetext: Die letzte Schlacht gegen Hannibal",
+   "seite": 35
+  },
+  {
+   "block": "Viele Kulturen – Rom und der Mittelmeerraum",
+   "typ": "Einstieg",
+   "seite": 38,
+   "lektionen": "31–35"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "31–35",
+   "thema": "Römer und Griechen rund um das Mittelmeer; Die Griechen – die Lehrer Roms",
+   "seite": 60
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "31–35",
+   "thema": "Zwischen den Zeilen lesen: Texte auswerten",
+   "seite": 62,
+   "grammatik": "Der, die, das? Deklinationen durchschauen",
+   "grammatik_seite": 165
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "31–35",
+   "thema": "Lesetext: Wenn Römer Griechenland zu sehr lieben",
+   "seite": 63
+  },
+  {
+   "block": "Mythen – Geschichten, die die Welt erklären",
+   "typ": "Einstieg",
+   "seite": 66,
+   "lektionen": "36–39"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "36–39",
+   "thema": "Mythen, die die Welt erklären; „Nichts bleibt, wie es ist!“ – Ovid, der Meister der Verwandlungen",
+   "seite": 84
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "36–39",
+   "thema": "Übersetzungstechniken – deine Werkzeuge für alle Fälle",
+   "seite": 86,
+   "grammatik": "Das PPP entscheidet: Stammformen verstehen und behalten",
+   "grammatik_seite": 170
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "36–39",
+   "thema": "Lesetext: Narziss und Echo",
+   "seite": 87
+  },
+  {
+   "block": "Mythen – Geschichten von Reisenden und Abenteurern",
+   "typ": "Einstieg",
+   "seite": 90,
+   "lektionen": "40–42"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "40–42",
+   "thema": "Von Seefahrten und anderen Entdeckungen",
+   "seite": 104
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "40–42",
+   "thema": "Helden gesucht! So wird ein Text zum Erlebnis",
+   "seite": 105,
+   "grammatik": "Hi, hi! Hae? Pronomina erkennen und unterscheiden",
+   "grammatik_seite": 174
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "40–42",
+   "thema": "Lesetext: Theseus bei den Amazonen",
+   "seite": 106
+  },
+  {
+   "block": "Erkenne dich selbst! – Der Ödipus-Mythos",
+   "typ": "Einstieg",
+   "seite": 108,
+   "lektionen": "43–44"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "43–44",
+   "thema": "Die thebanischen Sagen; Eine Tragödie – was ist das eigentlich?",
+   "seite": 118
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "43–44",
+   "thema": "Übersetzen mit Pfiff (I): Wortbedeutungen",
+   "seite": 119,
+   "grammatik": "Fix mit Präfix: Wörter selbst erschließen",
+   "grammatik_seite": 177
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "43–44",
+   "thema": "Lesetext: Kolonos – Die letzte Zuflucht für Ödipus",
+   "seite": 120
+  },
+  {
+   "block": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus",
+   "typ": "Einstieg",
+   "seite": 122,
+   "lektionen": "45–50"
+  },
+  {
+   "typ": "Grundwissen",
+   "lektionen": "45–50",
+   "thema": "Macht macht Geschichte; Endlich Frieden!; Die Römer nördlich der Alpen",
+   "seite": 148
+  },
+  {
+   "typ": "Methoden",
+   "lektionen": "45–50",
+   "thema": "Verstehendes Lesen als Schlüssel zum Erfolg (I): Tempora und Satzverknüpfungen",
+   "seite": 151,
+   "grammatik": "Hast du den Überblick? Subjunktionen-Training",
+   "grammatik_seite": 184
+  },
+  {
+   "typ": "Übungen",
+   "lektionen": "45–50",
+   "thema": "Lesetext: Varus – das Gespenst im Teutoburger Wald",
+   "seite": 152
+  }
+ ],
+ "anhang": {
+  "lernwortschatz": {
+   "von": 154,
+   "bis": 184,
+   "je_lektion": {
+    "26": "S.154",
+    "27": "S.155",
+    "28": "S.156",
+    "29": "S.157",
+    "30": "S.158",
+    "26–30 (Überblick)": "S.159",
+    "31": "S.160",
+    "32": "S.161",
+    "33": "S.162",
+    "34": "S.163",
+    "35": "S.164",
+    "31–35 (Überblick)": "S.165",
+    "36": "S.166",
+    "37": "S.167",
+    "38": "S.168",
+    "39": "S.169",
+    "36–39 (Überblick)": "S.170",
+    "40": "S.171",
+    "41": "S.172",
+    "42": "S.173",
+    "40–42 (Überblick)": "S.174",
+    "43": "S.175",
+    "44": "S.176",
+    "43–44 (Überblick)": "S.177",
+    "45": "S.178",
+    "46": "S.179",
+    "47": "S.180",
+    "48": "S.181",
+    "49": "S.182",
+    "50": "S.183",
+    "45–50 (Überblick: Hast du den Überblick? Subjunktionen-Training)": "S.184"
+   },
+   "hinweis": "Je Lektion eine Seite 'Wortschatz N'; am Ende jedes Blocks eine Überblicksseite (Üben und Behalten)."
+  },
+  "wortbildung": {
+   "titel": "Wortbildung: Präfixe und Suffixe",
+   "von": 185,
+   "bis": 185
+  },
+  "grammatik": {
+   "aufbau_der_grammatik_lektion": 186,
+   "lektionsgrammatik": {
+    "von": 187,
+    "bis": 240
+   },
+   "hinweis": "Grammatikteil: Lektion 26 beginnt S.187, Lektion 50 endet S.240 (Beginn je Lektion siehe grammatik_seite)"
+  },
+  "grammatische_grundbegriffe": {
+   "von": 241,
+   "bis": 242
+  },
+  "formentabellen": {
+   "titel": "Tabellen und Stammformen",
+   "von": 243,
+   "bis": 267,
+   "hinweis": "Beginn S.243 (Tabellen: Substantive, Adjektive); Ende aus Folgeseitenzahl 268 abgeleitet"
+  },
+  "stammformen": {
+   "titel": "Stammformen- und Grammatikverzeichnis",
+   "stammformenverzeichnis_ab": 268,
+   "grammatikverzeichnis_ab": 269,
+   "bis": 270
+  },
+  "vokabelverzeichnis": {
+   "deutsch_lateinisch": {
+    "von": 271,
+    "bis": 271
+   },
+   "lateinisch_deutsch": {
+    "von": 272,
+    "bis": 289
+   }
+  },
+  "eigennamenverzeichnis": {
+   "von": 290,
+   "bis": 296
+  },
+  "loesungen": {
+   "von": 297,
+   "bis": 299
+  },
+  "das_wichtigste": {
+   "titel": "Das Wichtigste: Von der mittleren Republik bis zu Augustus",
+   "von": 300,
+   "bis": 301
+  },
+  "zeitstrahl": {
+   "von": 302,
+   "bis": 303
+  },
+  "bildquellenverzeichnis": {
+   "von": 304
+  }
+ },
+ "unsicher": [
+  "S.44/Lektion 32: Grammatik G1/G2 gedruckt als 'Verwendung des PPA als PC' (Attribut/Adverbiale) – in Lektion 33 identisch; evtl. Lesefehler bei PPA/PPP, nicht nachgeprüft (S.3)",
+  "Lektion 43: Kennung 'WH S' für 'Partizip als PC' – im Druck 'WH F Partizipien; S Partizip als PC', Kennung 'S' ohne WH vorangestellt (S.5)",
+  "Lektion 43: Kennung des Abl.-abs.-Schritts im Druck 'G S Ablativus absolutus (Abl. abs.)' (S.5)",
+  "Lektion 50: 'WH2 F Substantive;' Semikolon so gedruckt (S.6)",
+  "Seitenenden Anhang (Formentabellen bis 267, lat.-dt. bis 289, Eigennamen bis 296, Lösungen bis 299, Wichtigstes bis 301, Zeitstrahl bis 303, Grammatikverzeichnis 269–270) aus Folgeseiten im Inhaltsverzeichnis abgeleitet, nicht durch Blättern geprüft",
+  "Lernwortschatz-Seitenzuordnung aus Kopfzeilen 'Wortschatz N' (Seitenzahlen unten bei kleiner Zoomstufe nicht lesbar); Zuordnung aus Reihenfolge abgeleitet, Eckpunkte 159,165,170,174,177,184 stimmen mit Inhaltsverzeichnis überein",
+  "Grundwissen-Seitenzahl Lektionen 31–35 (S.60) und Titelzeilen nur aus Inhaltsverzeichnis, Fließtext nicht geprüft",
+  "Längenzeichen in Titeln nur wo gedruckt (Inhaltsverzeichnis nutzt sie im Lesetext nicht)"
+ ]
+}

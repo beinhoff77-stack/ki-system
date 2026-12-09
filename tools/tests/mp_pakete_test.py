@@ -60,7 +60,7 @@ def teil1():
     ok(sum(1 for a in ae if a['art'] == 'schritte') == 1 and sum(len(a['zusatz']) for a in ae if a['art'] == 'woerter') == 20)
     for pk, n, block in (('sm1', 14, 52000), ('ss1', 21, 53000)):
         z, weg = M.zeilen(pk)
-        ok(len(z) == n and not weg and all(block < x['r'] - x['max_r'] < block + 1000 for x in z), (pk, weg))
+        ok(len(z) == n and not weg and all(-block <= x['r'] < -block + 1000 for x in z), (pk, weg))
         ok(len({(x['e'], x['r']) for x in z}) == n)
     z, _ = M.zeilen('ss1')
     ok(sum(x['a']['y'] == 'auswahl' for x in z) == 12 and sum(x['a']['y'] == 'zahl' for x in z) == 9)
@@ -68,8 +68,8 @@ def teil1():
     zs, _ = M.zeilen('sm1')
     ok(not {x['k'] for x in zs} & set(M.PAKETE['sm1']['ausschluss']) and not {x['k'] for x in z} & set(M.PAKETE['ss1']['ausschluss']))
     ok({x['lz'] for x in zs} == {'erweitern', 'multiplizieren', 'exponent_und_potenz', 'geometrie'})
-    ok({x['k']: x['r'] for x in zs}['SM1-V006'] == 666 + 52000 + 6 and {x['k']: x['r'] for x in zs}['SM1-V010'] == 112 + 52000 + 2 and 'SM1-V012' not in {x['k'] for x in zs})
-    ok({x['k']: x['r'] for x in z}['SS1-V016'] == 534 + 53000 + 16 and not any(x['r'] - 534 - 53000 in (15, 21, 23) for x in z))
+    ok({x['k']: x['r'] for x in zs}['SM1-V006'] == -52000 + 6 and {x['k']: x['r'] for x in zs}['SM1-V010'] == -52000 + 2 and 'SM1-V012' not in {x['k'] for x in zs})
+    ok({x['k']: x['r'] for x in z}['SS1-V016'] == -53000 + 16 and not any(x['r'] + 53000 in (15, 21, 23) for x in z))
     # fremde Dateien unverändert gegenüber origin/lernen-app (EE1-Datei, alle Themen-Dateien, tools/erklaerung_sql.py, tools/rollend_sql.py)
     for pfad in ('inhalte/plan/erklaerung-ergaenzungen-vorschlag.json', 'tools/erklaerung_sql.py', 'tools/rollend_sql.py', 'tools/heft7_sql.py', 'tools/inhalt_pruefen.py'):
         ok((WURZEL / pfad).read_bytes() == git('show', f'origin/lernen-app:{pfad}'), pfad)
@@ -133,7 +133,7 @@ def aufgaben_teil2(pk):
     cfg = M.PAKETE[pk]
     t = cfg['titel']
     z, _ = M.zeilen(pk)
-    zn = [dict(x, max_r=(545 if x['block_frei'] else x['max_r'])) for x in z]   # Nachbau: Einheit ohne max_r bekommt einen Bestand weit unter dem Platzblock
+    zn = [dict(x, max_r=(545 if x['t'] in M.RS.OHNE_MAX_R else x['max_r'])) for x in z]   # Nachbau: Einheit ohne max_r bekommt einen Bestand weit unter dem Platzblock
     pg = T.PG(T.pg_bin())
     try:
         k1, k2 = zn[0], zn[-1]
@@ -162,14 +162,18 @@ def aufgaben_teil2(pk):
         ok(zaehlen(pg) == z0)
         # Bindung: fremder Ausgangszustand -> Abbruch ohne Änderung (Einspielen und Probe)
         e0 = z[0]
+        e2 = next(x for x in zn if x['t'] not in M.RS.OHNE_MAX_R)   # Einheit mit echtem max_r
         e1 = z[0]['e']
         lz0 = z[0]['lz']
         fälle = (
             (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge, pool) values ({e1}, 'x', 'zahl', '{{\"text\": \"im Weg\"}}', '{{\"wert\": 1}}', {z[0]['r']}, 'test');",
              'schon belegt'),
-            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set reihenfolge = reihenfolge + 1 where einheit_id = {e1} and reihenfolge = {z[0]['max_r'] if not z[0]['block_frei'] else 545};"
-             if not z[0]['block_frei'] else f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge) values ({e1}, 'x', 'zahl', '{{\"text\": \"zu hoch\"}}', '{{\"wert\": 1}}', 52500);",
-             'Bestand bis max_r' if not z[0]['block_frei'] else 'Platzblock'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e2['e']}; update schule.aufgabe set reihenfolge = reihenfolge + 1 where einheit_id = {e2['e']} and reihenfolge = {e2['max_r']};",
+             'Bestand bis max_r'),
+            (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge) values ({e1}, 'x', 'zahl', '{{\"text\": \"im Block\"}}', '{{\"wert\": 1}}', {-1000 * cfg['runde'] + 500});",
+             'Platzblock'),
+            (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge) values ({e1}, 'x', 'zahl', '{{\"text\": \"davor\"}}', '{{\"wert\": 1}}', 0);",
+             'Platz <= 0'),
             (f"update schule.einheit set status = 'entwurf' where id = {e1};", 'nicht freigegeben'),
             (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set stufe = 3 where id = (select min(id) from schule.aufgabe where einheit_id = {e1} and variante_gruppe = '{lz0}' and stufe = 1); update schule.einheit set status = 'freigegeben' where id = {e1};",
              'Übungen je Stufe'),
@@ -182,8 +186,8 @@ def aufgaben_teil2(pk):
         # Einspielen
         o = pg.paket(einsp)
         ok(f'{t} eingespielt' in o, o[-700:])
-        ok(w(pg, f"select count(*) from schule.aufgabe where reihenfolge between {52000 if pk == 'sm1' else 53000} and {53000 if pk == 'sm1' else 54000} + 600;") == str(cfg['n']))
-        ok(w(pg, f"select count(*) from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.reihenfolge between {52000 if pk == 'sm1' else 53000} and {53000 if pk == 'sm1' else 54000} + 600;") == str(n_fb))
+        ok(w(pg, f"select count(*) from schule.aufgabe where reihenfolge between {-1000 * cfg['runde']} and {-1000 * cfg['runde'] + 999};") == str(cfg['n']))
+        ok(w(pg, f"select count(*) from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.reihenfolge between {-1000 * cfg['runde']} and {-1000 * cfg['runde'] + 999};") == str(n_fb))
         z1 = zaehlen(pg)
         o = pg.paket(einsp)
         ok(f'{t} schon eingespielt, nichts geändert' in o and zaehlen(pg) == z1, o[-500:])
@@ -207,7 +211,7 @@ def aufgaben_teil2(pk):
         ok(f'{t} schon zurückgenommen, nichts geändert' in o and zaehlen(pg) == z0)
         o = pg.paket(einsp)
         ok(f'{t} eingespielt' in o and zaehlen(pg) == z1, o[-400:])
-        print(f'{t}: Probe, Abbruch bei fremdem Ausgangszustand (4 Fälle × 2), Einspielen ({cfg["n"]} Aufgaben, {n_fb} Fehlbilder), Zweitlauf, Teilstand, Rücknahme mit Versuch (Abbruch), Rücknahme, Zweitlauf, erneut einspielen: bestanden')
+        print(f'{t}: Probe, Abbruch bei fremdem Ausgangszustand (6 Fälle × 2), Einspielen ({cfg["n"]} Aufgaben, {n_fb} Fehlbilder), Zweitlauf, Teilstand, Rücknahme mit Versuch (Abbruch), Rücknahme, Zweitlauf, erneut einspielen: bestanden')
     finally:
         pg.ende()
 

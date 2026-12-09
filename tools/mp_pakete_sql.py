@@ -14,8 +14,9 @@ Aufruf:  python3 -I tools/mp_pakete_sql.py [--pruefen]     schreibt (bzw. prüft
                                                             späterer Abgleich die alten Erklärungen zurück; wie erklaerung_sql.py --themen)
 
 Aufgaben-Pakete (sm1, ss1) – nach dem Muster des jüngsten Vorrats-Pakets tools/heft7_sql.py, mit den Eigenschaften der Runden-Pakete (rollend_paket_sql.py):
-  - Plätze wie jede Vorrats-Runde: reihenfolge = max_r + 1000·Runde + Platz (Runde 52 bzw. 53; frei neben 1–15, formeln = 50, heft7 = 51, Verstehens-Tests ab max_r + 80000);
-    gleichungen.formeln ohne max_r (tools/rollend_sql.py OHNE_MAX_R): 0 + 1000·Runde + Platz und der ganze Tausenderblock der Einheit muss frei sein.
+  - Plätze NEGATIV, vor dem Bestand: reihenfolge = −1000·Runde + Platz (Runde 52 bzw. 53; Platz = Slot der Quelldatei, je Thema gezählt, zurückgestellte Kennungen behalten ihren Slot frei).
+    Der Server liefert die Übungen einer Einheit nach (stufe, reihenfolge) (schule.einheit_lesen_intern); der kleinste Platz im Bestand ist 1, die neuen Aufgaben kommen also je Stufe zuerst.
+    Der Tausenderblock −1000·Runde … −1000·Runde + 999 muss in der Einheit ganz frei sein, und es darf keine Übung mit Platz ≤ 0 geben.
   - Bindung an den erwarteten Ausgangszustand (gelesen am 8.12.2026): Einheit freigegeben und zum Thema passend, Etappe genau einmal, Bestand bis max_r unverändert,
     Plätze frei, Zahl freigegebener Übungen je Lernkarte und Stufe wie erwartet – sonst Abbruch „nichts geändert“.
   - Zustand: keine der Aufgaben da -> einspielen; alle da (gleicher Platz, gleiche Frage, Fehlbilder vollständig) -> „schon eingespielt, nichts geändert“; sonst Abbruch.
@@ -88,13 +89,13 @@ def zeilen(pk):
             max_r = ein.get('max_r', 0)
             r = {f: a[f] for f in RS.FELDER if a.get(f) is not None}
             r['form'], r['zaehlt'] = FORM[pk], e['zaehlt']
-            r['r'] = max_r + RS.BLOCK * cfg['runde'] + slots[t]
+            r['r'] = -RS.BLOCK * cfg['runde'] + slots[t]   # NEGATIV: vor jeder Übung des Bestands (kleinster Platz dort 1); innerhalb der Stufe nach Slot der Quelldatei
             gut, weg = R.fehlbilder(e, r)
             for g, c in weg.items(): weg_alle[g] = weg_alle.get(g, 0) + c
             regel = e.get('regel') or None
             assert regel is None or R.KENNUNG.match(regel), (k, regel)
             out.append({'k': k, 'e': ein['id'], 't': t, 'max_r': max_r, 'r': r['r'], 'lz': a['l'], 'regel': regel, 'fb': gut, 'a': r,
-                        'block_frei': t in RS.OHNE_MAX_R})
+                        'block_frei': True})   # Block −1000·Runde … +999 ist in jeder Einheit zu prüfen
     assert len(out) == cfg['n'], (pk, len(out))
     return out, weg_alle
 
@@ -106,7 +107,7 @@ def bindung(pk, z, erwartet=None):
     erw = erwartet if erwartet is not None else cfg['erwartet']
     karten = {(x['e'], x['lz']) for x in z}
     assert karten == set(erw), (karten ^ set(erw))
-    return {'einheiten': [{'e': e, 't': t, 'max_r': m, 'block_frei': b, 'lo': (m if not b else 0) + RS.BLOCK * cfg['runde'] - 0} for e, t, m, b in ein],
+    return {'einheiten': [{'e': e, 't': t, 'max_r': m, 'block_frei': b, 'lo': -RS.BLOCK * cfg['runde']} for e, t, m, b in ein],
             'karten': {f'{e}:{lz}': list(v) for (e, lz), v in sorted(erw.items())}}
 
 
@@ -125,7 +126,7 @@ def kopf(pk, modus, z, bind):
     nfb = sum(len(x['fb']) for x in z)
     s = f"""-- {t} Vorrats-Aufgaben des Mathe-Profis ({titel}). Erzeugt von tools/mp_pakete_sql.py – nicht von Hand ändern. Test: tools/tests/mp_pakete_test.py.
 -- {cfg['beschreibung']}; Quelle inhalte/mathe-profi/{cfg['ordner']}/ (Kennungen {t}-V001…V{cfg['n']+len(cfg['ausschluss']):03d} ohne zurückgestellte: {', '.join(k.split('-')[1] for k in cfg['ausschluss'])}; deren Plätze bleiben frei); Einheiten {einh}.
---   {ab} Auswahl, {zahl} Zahl, {nfb} Fehlbilder, {sum(1 for x in z if x['regel'])} Regelzuordnungen. Plätze max_r + 1000·{cfg['runde']} + Platz. form = {FORM[pk]!r} (leer = Bestand), zaehlt wie in der Datei.
+--   {ab} Auswahl, {zahl} Zahl, {nfb} Fehlbilder, {sum(1 for x in z if x['regel'])} Regelzuordnungen. Plätze −1000·{cfg['runde']} + Platz (vor dem Bestand). form = {FORM[pk]!r} (leer = Bestand), zaehlt wie in der Datei.
 """
     if modus in ('einspielen', 'probe'):
         s += f"""--   Nur INSERT: schule.aufgaben_einfuegen, schule.aufgabe_fehlbild{', schule.aufgabe_regel' if any(x['regel'] for x in z) else ''}. Kein DROP, kein UPDATE bestehender Zeilen, kein DELETE.
@@ -185,7 +186,7 @@ begin
   for r in select * from jsonb_to_recordset(v_bind->'einheiten') as y(e bigint, t text, max_r int, block_frei boolean, lo int) order by e loop
     if not exists (select 1 from schule.einheit en join schule.thema th on th.id = en.thema_id where en.id = r.e and th.schluessel = r.t and en.status in ('freigegeben', 'geprueft')) then
       fehler := fehler || format('Einheit %s gehört nicht zu %s oder ist nicht freigegeben', r.e, r.t); continue; end if;
-    if (select coalesce(max(reihenfolge), 0) from schule.aufgabe where einheit_id = r.e and pool = 'uebung' and reihenfolge <= r.max_r) <> r.max_r then
+    if (select coalesce(max(reihenfolge), 0) from schule.aufgabe where einheit_id = r.e and pool = 'uebung' and reihenfolge <= r.max_r and reihenfolge not between r.lo and r.lo + 999) <> r.max_r then
       fehler := fehler || format('Einheit %s: Bestand bis max_r %s nicht wie erwartet', r.e, r.max_r); end if;
     for q in select distinct lz from mp_zeile where e = r.e loop
       if (select count(*) from schule.einheit en, jsonb_array_elements(en.inhalt->'etappen') y where en.id = r.e and y->>'lernziel' = q.lz) <> 1 then
@@ -209,8 +210,10 @@ begin
         s += f"""  if v_zustand = 'alt' then
     -- Platzblock der Einheit ohne max_r muss ganz frei sein; Zahl freigegebener Übungen je Lernkarte und Stufe wie erwartet
     for r in select * from jsonb_to_recordset(v_bind->'einheiten') as y(e bigint, t text, max_r int, block_frei boolean, lo int) loop
-      if r.block_frei and exists (select 1 from schule.aufgabe a where a.einheit_id = r.e and a.reihenfolge between r.lo and r.lo + 999) then
-        fehler := fehler || format('Einheit %s (ohne max_r): im Platzblock %s–%s liegt schon eine Aufgabe', r.e, r.lo, r.lo + 999); end if;
+      if exists (select 1 from schule.aufgabe a where a.einheit_id = r.e and a.reihenfolge between r.lo and r.lo + 999) then
+        fehler := fehler || format('Einheit %s: im Platzblock %s–%s liegt schon eine Aufgabe', r.e, r.lo, r.lo + 999); end if;
+      if exists (select 1 from schule.aufgabe a where a.einheit_id = r.e and a.pool = 'uebung' and a.reihenfolge <= 0) then
+        fehler := fehler || format('Einheit %s: es gibt schon eine Übung mit Platz <= 0 (die neuen Plätze kämen nicht mehr vor den Bestand)', r.e); end if;
     end loop;
     for q in select key k, value v from jsonb_each(v_bind->'karten') loop
       select jsonb_build_array(count(*) filter (where a.stufe = 1), count(*) filter (where a.stufe = 2), count(*) filter (where a.stufe = 3)) into v_v

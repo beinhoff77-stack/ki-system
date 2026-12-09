@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Test für die Pakete KORREKTUR (C2) und – nach C2 – NACHTRAG (C1) des Mathe-Profis: tools/mp_korrektur_sql.py (und tools/mp_pakete_sql.py für NACHTRAG).
+
+Teil 1 (immer): Dateien auf dem Stand, ein do-Block je Datei, kein BEGIN/COMMIT/DROP/TRUNCATE schule, KORREKTUR ohne DELETE im Einspielen; Zahlen (35 Aufgaben, 7 + 2 Textänderungen,
+  18 neue Fehlbilder, 34 Regeln); die Mathe-Profi-Dateien sind gegenüber origin/mathe-profi unverändert.
+Teil 2 (lokales Postgres, NACHBAU – NICHT die echte Datenbank): Nachbau wie mp_pakete_test (RB-S, antwort_bewerten, aufgaben_einfuegen, Karten, aufgabe_schutz, einheit_schutz), darin die Pakete
+  SM1-A und SS1-A (Fassung 1, wie am 9.12.2026 eingespielt). Dann KORREKTUR: Probe, Abbruchfälle ohne Änderung, Einspielen, Zweitlauf, Status-Bindung, Rücknahme (auch mit Versuch), Zweitlauf, erneut.
+Aufruf: python3 -I tools/tests/mp_nachtrag_test.py   (endet mit OK)
+"""
+import json
+import subprocess
+import sys
+import re
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+sys.path.insert(0, str(WURZEL / 'tools'))
+import bestand_berichtigung1_test as T1  # noqa: E402
+import heft7_test as HT  # noqa: E402
+import mp_korrektur_sql as K  # noqa: E402
+import mp_pakete_sql as M  # noqa: E402
+import regelbezug_sql_test as T  # noqa: E402
+
+AUS = WURZEL / 'tools/tests/aus'
+PRUEFUNGEN = [0]
+
+
+def ok(bedingung, text=''):
+    PRUEFUNGEN[0] += 1
+    assert bedingung, text
+
+
+def git(*a):
+    return subprocess.run(['git', *a], capture_output=True, cwd=str(WURZEL), check=True).stdout
+
+
+def w(pg, sql):
+    return pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + sql).strip()
+
+
+def teil1():
+    p = subprocess.run([sys.executable, '-I', 'tools/mp_korrektur_sql.py', '--pruefen'], capture_output=True, text=True, cwd=str(WURZEL))
+    ok(p.returncode == 0, p.stdout + p.stderr)
+    einsp = (AUS / 'korrektur_einspielen.sql').read_text(encoding='utf-8')
+    ok((WURZEL / 'supabase/migrations' / K.MIGRATION).read_text(encoding='utf-8') == einsp)
+    for modus in ('einspielen', 'probe', 'ruecknahme'):
+        t = (AUS / f'korrektur_{modus}.sql').read_text(encoding='utf-8')
+        code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
+        ok(len(re.findall(r'(?m)^do \$', code)) == 1 and code.rstrip().endswith(';'), modus)
+        ok(not re.search(r'(?im)^\s*(begin|commit|rollback|savepoint)\s*;', code), modus)
+        ok(not re.search(r'(?i)\bdrop\s+(table|function|trigger|schema|column)\b|\btruncate\s+schule|\balter\s+table|\bcreate\s+table\s+schule', code), modus)
+        ok("set_config('lock_timeout', '3s', true)" in code, modus)
+        ok(len(re.findall(r'(?i)\bupdate schule\.(\w+)', code)) >= 1 and set(re.findall(r'(?i)\bupdate schule\.(\w+)', code)) <= {'einheit', 'aufgabe'}, modus)
+    es = K.eintraege()
+    z = K.zahlen(es)
+    ok(len(es) == 35 and z == {'text_frage': 7, 'text_tipp': 2, 'fehlbilder': 18, 'regeln': 34}, z)
+    ok({x['k'] for x in es if x['f1'] != x['f2']} == {'SM1-V001', 'SM1-V002', 'SM1-V003', 'SM1-V004', 'SM1-V018', 'SS1-V002', 'SS1-V003'})
+    ok({x['k'] for x in es if x['h1'] != x['h2']} == {'SS1-V004', 'SS1-V020'})
+    ok({x['k'] for x in es if x['b1'] != x['b2']} == {f'SS1-V0{n}' for n in ('05', '06', '07', '08', '14', '16', '17', '18', '19')})
+    ok(not [x for x in es if x['g2'] is None and x['k'] != 'SS1-V020'])
+    for x in es:   # Lösung, Optionen, Lösungsweg, Stufe unverändert (eintraege() prüft das je Aufgabe); Plätze liegen in den Blöcken der Pakete
+        ok((-52000 < x['r'] < -51000) if x['k'].startswith('SM1') else (-53000 < x['r'] < -52000), x['k'])
+    # Dateien des Mathe-Profis wie auf origin/mathe-profi
+    for pfad in sorted((WURZEL / 'inhalte/mathe-profi/schwer-1').glob('*.json')) + sorted((WURZEL / 'inhalte/mathe-profi/schulsprache-1').glob('*.json')):
+        rel = pfad.relative_to(WURZEL).as_posix()
+        ok(pfad.read_bytes() == git('show', f'origin/mathe-profi:{rel}'), rel)
+    print('Teil 1 bestanden: Dateien auf dem Stand, ein do-Block je Datei, 35 Aufgaben (7 Fragetexte, 2 Tipps, 18 Fehlbilder, 34 Regeln), Mathe-Profi-Dateien unverändert')
+
+
+def aufbauen():
+    """Nachbau mit SM1-A und SS1-A in Fassung 1 (wie live am 9.12.2026). Rückgabe pg, Zeilen, Pakete SM1/SS1."""
+    zs = {pk: M.zeilen(pk)[0] for pk in ('sm1', 'ss1')}
+    z = zs['sm1'] + zs['ss1']
+    zn = [dict(x, max_r=(545 if x['t'] in M.RS.OHNE_MAX_R else x['max_r'])) for x in z]
+    pg = T.PG(T.pg_bin())
+    k1, k2 = zn[0], zn[-1]
+    pg.sql(HT.nachbau(zn).replace("(1, 57, 'gleichschenklig', false, 2), (3, 58, 'thales', true, 6)",
+                                  f"(1, {k1['e']}, '{k1['lz']}', false, 2), (3, {k2['e']}, '{k2['lz']}', true, 6)"))
+    pg.paket((AUS / 'rb_s_einspielen.sql').read_text(encoding='utf-8'))
+    pg.sql("""create or replace function schule.aufgabe_schutz() returns trigger language plpgsql as $f$ begin
+  if exists (select 1 from schule.einheit e where e.id = coalesce(old.einheit_id, new.einheit_id) and e.status = 'freigegeben') then raise exception 'Aufgaben einer freigegebenen Einheit sind unveränderlich'; end if;
+  return coalesce(new, old); end $f$;
+  drop trigger if exists aufgabe_schutz on schule.aufgabe;
+  create trigger aufgabe_schutz before delete or update on schule.aufgabe for each row execute function schule.aufgabe_schutz();
+  create or replace function schule.einheit_schutz() returns trigger language plpgsql as $f$ begin
+  if old.status = 'freigegeben' and (new.inhalt is distinct from old.inhalt or new.thema_id <> old.thema_id) then raise exception 'Freigegebene Einheit ist unveränderlich'; end if;
+  return new; end $f$;
+  drop trigger if exists einheit_schutz on schule.einheit;
+  create trigger einheit_schutz before update on schule.einheit for each row execute function schule.einheit_schutz();""")
+    for pk in ('sm1', 'ss1'):
+        erw = {}
+        for (e, lz) in {(x['e'], x['lz']) for x in zs[pk]}:
+            r = json.loads(w(pg, f"select jsonb_build_array(count(*) filter (where stufe = 1), count(*) filter (where stufe = 2), count(*) filter (where stufe = 3)) "
+                                 f"from schule.aufgabe where einheit_id = {e} and variante_gruppe = '{lz}' and pool = 'uebung' and freigegeben;"))
+            erw[(e, lz)] = tuple(r)
+        o = pg.paket(M.aufgaben_paket(pk, 'einspielen', erw))
+        ok(f'{M.PAKETE[pk]["titel"]} eingespielt' in o, o[-500:])
+    return pg
+
+
+def stand(pg):
+    """Alles, was die Pakete ändern könnten: Zählung + Fingerabdrücke von Aufgabe, Fehlbild, Regel, Einheit."""
+    return '/'.join([T1.sig(pg, 'aufgabe'), T1.sig(pg, 'einheit')] + [w(pg, f"select md5(coalesce(string_agg((to_jsonb(x) - 'am')::text, '|' order by (to_jsonb(x) - 'am')::text), '')) from schule.{t} x;")
+                                                          for t in ('aufgabe_fehlbild', 'aufgabe_regel')])   # (karte_stand nicht: ein Versuch im Test verändert sie über den Karten-Trigger)
+
+
+def texte(pg):
+    return json.loads(w(pg, "select coalesce(jsonb_object_agg(a.reihenfolge || ':' || a.einheit_id, jsonb_build_array(a.frage, a.tipp)), '{}') from schule.aufgabe a where a.reihenfolge between -53999 and -51000;"))
+
+
+def korrektur_teil2():
+    es = K.eintraege()
+    probe, einsp, rueck = (K.paket(m) for m in ('probe', 'einspielen', 'ruecknahme'))
+    pg = aufbauen()
+    try:
+        s0 = stand(pg)
+        t1 = texte(pg)
+        ok(len(t1) == 35 and w(pg, "select count(*) from schule.aufgabe_regel a join schule.aufgabe b on b.id = a.aufgabe_id where b.reihenfolge < -51000;") == '0')
+        fb0 = int(w(pg, 'select count(*) from schule.aufgabe_fehlbild;'))
+        o = pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
+        ok('"text_geaendert": 9' in o and '"fehlbilder_neu": 18' in o and '"regeln_neu": 34' in o and '"geprueft": 35' in o, o[:1200])
+        ok(stand(pg) == s0)
+        o = pg.paket(rueck)
+        ok('KORREKTUR schon zurückgenommen, nichts geändert' in o and stand(pg) == s0, o[-500:])
+        # Abbruchfälle: Einspielen und Probe, danach nichts geändert
+        v1 = next(x for x in es if x['k'] == 'SM1-V001')
+        e1 = v1['e']
+        k_v1 = f"(select id from schule.aufgabe where einheit_id = {v1['e']} and reihenfolge = {v1['r']})"
+        k_v20 = next(x for x in es if x['k'] == 'SS1-V020')
+        k_v5 = next(x for x in es if x['k'] == 'SS1-V005')
+        faelle = (
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set frage = '{{\"text\": \"anders\"}}' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder genau den Zustand'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set tipp = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder genau den Zustand'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set loesungsweg = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'nicht die eingespielte'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set reihenfolge = -40000 where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'liegen 0 Aufgaben'),
+            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.kuerzen');", 'weder genau den Zustand'),   # Teil-Zustand: Regel schon da, Text noch Fassung 1
+            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.potenz');", 'weder genau den Zustand'),
+            (f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, wert, beschreibung) select id, 1, 'zahl', '12345', 'fremd' from schule.aufgabe where einheit_id = {k_v5['e']} and reihenfolge = {k_v5['r']};", 'weder genau den Zustand'),
+            (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig) select 1, id, true from schule.aufgabe where einheit_id = {v1['e']} and reihenfolge = {v1['r']};", 'Verweise auf Aufgaben mit geändertem Text'),
+            (f"update schule.einheit set status = 'entwurf' where id = {e1};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'ersetzt' where id = {e1};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'ersetzt' where id = {k_v20['e']};", 'nicht freigegeben'),
+        )
+        for vor, meldung in faelle:
+            for paket in (einsp, probe):
+                o = pg.sql(vor + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'KORREKTUR ABBRUCH')
+                ok(meldung in o, (meldung, o[-500:]))
+        ok(stand(pg) == s0)
+        # Versuch an einer Aufgabe OHNE Textänderung (SS1-V005) stört das Einspielen nicht (nur Fehlbilder/Regel kommen dazu) – er bleibt bis zur Rücknahme stehen
+        pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, richtig) select 1, id, true from schule.aufgabe where einheit_id = {k_v5['e']} and reihenfolge = {k_v5['r']};")
+        pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
+        # Einspielen
+        o = pg.paket(einsp)
+        ok('KORREKTUR korrigiert' in o and '"text_geaendert": 9' in o, o[-700:])
+        t2 = texte(pg)
+        aend = {k for k in t1 if t1[k] != t2[k]}
+        ok(len(aend) == 9, aend)
+        for x in es:
+            kk = f"{x['r']}:{x['e']}"
+            ok(t2[kk] == [x['f2'], x['h2']], x['k'])
+            ok(int(w(pg, f"select count(*) from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.einheit_id = {x['e']} and a.reihenfolge = {x['r']};")) == len(x['b2']), x['k'])
+            ok(w(pg, f"select coalesce(r.regel, '-') from schule.aufgabe a left join schule.aufgabe_regel r on r.aufgabe_id = a.id where a.einheit_id = {x['e']} and a.reihenfolge = {x['r']};") == (x['g2'] or '-'), x['k'])
+        ok(int(w(pg, 'select count(*) from schule.aufgabe_fehlbild;')) == fb0 + 18 and int(w(pg, 'select count(*) from schule.aufgabe_regel;')) == 34)
+        ok(T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
+        s1 = stand(pg)
+        ok(s1 != s0)
+        o = pg.paket(einsp)
+        ok('KORREKTUR schon korrigiert, nichts geändert' in o and stand(pg) == s1, o[-500:])
+        o = pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
+        ok('"zustand": "schon korrigiert, nichts geändert"' in o and stand(pg) == s1)
+        # Status-Bindung im Zustand „fertig“: Einspielen, Probe, Rücknahme brechen bei jedem anderen Status ab
+        for st in ('entwurf', 'geprueft', 'ersetzt'):
+            for paket in (einsp, probe, rueck):
+                o = pg.sql(f"update schule.einheit set status = '{st}' where id = {e1};\n" + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'KORREKTUR ABBRUCH – nichts geändert')
+                ok('nicht freigegeben' in o, (st, o[-300:]))
+        ok(stand(pg) == s1)
+        # Rücknahme: der Versuch an SS1-V005 hängt noch -> Abbruch
+        o = pg.paket(rueck, 'KORREKTUR ABBRUCH')
+        ok('Verweise auf die 35 Aufgaben' in o, o[-400:])
+        pg.sql("delete from schule.versuch;")
+        s1 = stand(pg)
+        o = pg.paket(rueck)
+        ok('KORREKTUR zurückgenommen' in o and '"fehlbilder_geloescht": 18' in o and '"regeln_geloescht": 34' in o, o[-600:])
+        ok(stand(pg) == s0 and texte(pg) == t1 and T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
+        o = pg.paket(rueck)
+        ok('KORREKTUR schon zurückgenommen, nichts geändert' in o and stand(pg) == s0)
+        o = pg.paket(einsp)
+        ok('KORREKTUR korrigiert' in o and stand(pg) == s1, o[-400:])
+        print('KORREKTUR: Probe, 12 Abbruchfälle × Einspielen/Probe (Text/Tipp/Lösungsweg abweichend, Platz fehlt, Teilstand Regel/Fehlbild, Versuch, Status entwurf/geprueft/ersetzt), Einspielen (9 Texte, 18 Fehlbilder, 34 Regeln), '
+              'Zweitlauf, Status-Bindung ×3 Pakete, Rücknahme mit Versuch (Abbruch), Rücknahme (Zustand wie vorher), Zweitlauf, erneut: bestanden')
+    finally:
+        pg.ende()
+
+
+def main():
+    teil1()
+    if not T.pg_bin():
+        print('Teil 2 übersprungen: kein lokales PostgreSQL'); print('OK'); return
+    korrektur_teil2()
+    print(f'{PRUEFUNGEN[0]} Prüfungen (ok()) bestanden')
+    print('OK')
+
+
+if __name__ == '__main__':
+    main()

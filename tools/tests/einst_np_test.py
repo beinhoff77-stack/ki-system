@@ -28,6 +28,8 @@ import einst_erlass_einspielen as ER  # noqa: E402
 _sp = importlib.util.spec_from_file_location('einst_np_einspielen', MEIN / 'tools/tests/einst_np_einspielen.py')
 E = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(E)
+sys.path.insert(0, str(MEIN / 'tools/tests'))
+import einst_np_werte as A  # noqa: E402  (Teil A: Werte festhalten; hier nur sein Funktionstext für den Stellvertreter)
 
 AUS = MEIN / 'tools/tests/aus'
 EEAUS = EE / 'tools/tests/aus'
@@ -71,20 +73,27 @@ def teil1():
         ok(n['info']['wirkung_hinweis'] != '' and ('laufende' in n['info']['wirkung_hinweis'] or 'Nachprüfungen' in n['info']['wirkung_hinweis']), k)
     ok([(E.N[k]['min'], E.N[k]['max'], E.N[k]['standard']) for k in (KA, KR, KL)] == [(1, 3, 3), (1, 3, 2), (7, 30, 7)])
     ok(E.N[KA]['bedingungen'] == E.ALT[KA]['bedingungen'] and E.N[KR]['bedingungen'] == E.ALT[KR]['bedingungen'] and E.N[KA]['block'] == 'nachpruefung')
+    for k in (KA, KR, KL):
+        ok('laufende Nachprüfungen behalten ihre' in E.N[k]['info']['wirkung_hinweis'] and 'ab jetzt' in E.N[k]['info']['wirkung_hinweis'], k)
+    ok('Bewertungsmaßstab' in E.NEU_MX['info']['wirkung_hinweis'] and 'laufende Nachprüfungen' in E.NEU_MX['info']['wirkung_hinweis'])
     ok((E.NEU_MX['min'], E.NEU_MX['max'], E.NEU_MX['standard'], E.NEU_MX['stufe'], E.NEU_MX['schreibbar'], E.NEU_MX['wirkung_ab']) == (3, 6, 4, 1, True, 'nächster Lerntag'))
     print('Teil 1 bestanden')
     return probe, einsp, rueck
 
 
 # ---------------- Nachbau ----------------
-STAND_IN = """
+NPRUNDE_IN = """
 create function schule.np_runde_ergaenzen(p_l bigint, p_tag date) returns integer language sql set search_path = '' as $$ select 0 $$;
 create function schule.cockpit_nachpruefung_np0(p_l bigint, p_e bigint, p_lz text, p_seit timestamptz, p_stufe smallint, p_ohne bigint[]) returns jsonb language sql set search_path = '' as $$ select '{}'::jsonb $$;
 insert into schule.regel (schluessel, wert, hinweis) values ('cockpit_np_runde', '1', 'Stellvertreter'), ('cockpit_np_runde_max', '4', 'Stellvertreter'), ('cockpit_np_runde_ab', '"2026-12-09"', 'Stellvertreter')
   on conflict (schluessel) do nothing;
 update schule.regel set wert = '7' where schluessel = 'cockpit_nachpruefung_lerntage' and wert = '10'::jsonb;
 """
+# Teil A (Werte festhalten) als Stellvertreter: die echte Funktion von Teil A (Text aus dem Generator), die Triggerfunktion nur als Hülle; geprüft wird von Teil B nur Funktions-md5 und Vorhandensein
+A_IN = "create or replace function " + A.KOPF + "\nas $function$" + A.NEU + "$function$;\ncreate function schule.np_werte_festhalten() returns trigger language plpgsql set search_path = '' as $$ begin return new; end $$;\n"
+STAND_IN = NPRUNDE_IN + A_IN
 OHNE_STAND_IN = """
+drop function schule.np_werte_festhalten(); drop function schule.cockpit_nachpruefung(bigint, bigint, text, timestamptz, smallint, bigint[]);
 drop function schule.np_runde_ergaenzen(bigint, date); drop function schule.cockpit_nachpruefung_np0(bigint, bigint, text, timestamptz, smallint, bigint[]);
 delete from schule.regel where schluessel in ('cockpit_np_runde', 'cockpit_np_runde_max', 'cockpit_np_runde_ab');
 update schule.regel set wert = '10' where schluessel = 'cockpit_nachpruefung_lerntage' and wert = '7'::jsonb;
@@ -132,7 +141,12 @@ def teil2(probe, einsp, rueck):
         for pk in (einsp, probe):
             o = pg.paket(pk, 'ERROR:'); ok('NP-RUNDE (20270111) ist nicht eingespielt' in o and 'nichts geändert' in o, o[-300:])
         ok(gesamt(pg) == g0)
-        pg.sql(STAND_IN)
+        pg.sql(NPRUNDE_IN)
+        gz = gesamt(pg)
+        for pk in (einsp, probe):
+            o = pg.paket(pk, 'ERROR:'); ok('Teil A (Werte festhalten) ist nicht eingespielt' in o and 'nichts geändert' in o, o[-300:])
+        ok(gesamt(pg) == gz)
+        pg.sql(A_IN)
         g1 = gesamt(pg)
         # Rücknahme im Zustand „wie live“: nichts zu tun
         o = pg.paket(rueck); ok('nichts zu tun' in o and gesamt(pg) == g1)
@@ -229,54 +243,50 @@ def teil2(probe, einsp, rueck):
 
 
 def teil3(probe, einsp, rueck):
-    E1, R1, P1 = ((EEAUS / f'einst_erlass_{n}.sql').read_text(encoding='utf-8') for n in ('einspielen', 'ruecknahme', 'probe'))
-    E2, R2, P2 = ((EEAUS / f'einst_wdh2_{n}.sql').read_text(encoding='utf-8') for n in ('einspielen', 'ruecknahme', 'probe'))
+    """EINST-NP (Teil B) mit EINST-ERLASS und EINST-WDH2 Fassung 3 (relative Zählung; Dateien unverändert): alle erlaubten Reihenfolgen, Zweitläufe, Rücknahmen in beiden Richtungen, Wertänderungen dazwischen.
+    Erlaubt: ERLASS immer zuerst und zuletzt (seine Zählung ist starr 66/17 bzw. 66/19 und lehnt ab, solange etwas anderes drin ist); WDH2 und EINST-NP B in beliebiger Reihenfolge."""
+    P = {n: tuple((EEAUS / f'einst_{n}_{t}.sql').read_text(encoding='utf-8') for t in ('einspielen', 'ruecknahme', 'probe')) for n in ('erlass', 'wdh2')}
+    NPB = (einsp, rueck, probe)
     pg = N.bauen(55491)
     try:
-        start = gesamt(pg, False)
-
-        def np_ein(erwartet=True):
-            o = pg.paket(einsp) if erwartet else pg.paket(einsp, 'ERROR:')
-            return o
-
         pg.sql(STAND_IN)
-        start_np = gesamt(pg, False)
-        # O1: ERLASS -> WDH2 -> EINST-NP, dann Rücknahmen: die starre Zählung von ERLASS/WDH2 lehnt ab, solange EINST-NP drin ist; umgekehrt alles zurück
-        pg.paket(P1, 'PROBELAUF bestanden'); pg.paket(E1); ok(rows(pg) == '66/19')
-        pg.paket(E2); ok(rows(pg) == '67/20')
-        pg.paket(probe, 'PROBELAUF bestanden'); ok(rows(pg) == '67/20')
-        o = pg.paket(einsp); ok('Katalog 68, schreibbar 24' in o and rows(pg) == '68/24', o[-300:])
+
+        def delta(pk, erwartet_fehler=None):
+            n0, m0 = map(int, rows(pg).split('/'))
+            o = pg.paket(pk, erwartet_fehler) if erwartet_fehler else pg.paket(pk)
+            n1, m1 = map(int, rows(pg).split('/'))
+            return (n1 - n0, m1 - m0), o
+        D = {'erlass': (0, 2), 'wdh2': (1, 1), 'np': (1, 4)}
+        PAK = {'erlass': P['erlass'], 'wdh2': P['wdh2'], 'np': NPB}
+        basis = rows(pg); g_start = gesamt(pg, False)
+        for reihe, rueck_reihe in ((('erlass', 'wdh2', 'np'), 'rueck'), (('erlass', 'np', 'wdh2'), 'rueck'), (('np', 'wdh2'), 'rueck'), (('wdh2', 'np'), 'rueck'), (('erlass', 'wdh2', 'np'), 'vor'), (('wdh2', 'np'), 'vor')):
+            inst = []
+            for k in reihe:
+                d, o = delta(PAK[k][0]); ok(d == D[k], (reihe, k, d, o[-200:])); inst.append(k)
+                for kk in [x for x in inst if x != 'erlass' or len(inst) == 1]:   # Zweitläufe aller schon eingespielten (ERLASS nur direkt nach sich selbst: starre Zählung)
+                    d, o = delta(PAK[kk][0]); ok(d == (0, 0) and ('schon eingespielt' in o or 'nichts' in o.lower()), (reihe, kk, d, o[-200:]))
+            for k, w, n in ((MX, 5, 1), (KL, 14, 2), (KR, 1, 3), (KA, 2, 4)):
+                if 'np' in reihe: ok(seite(pg, k, w, f'o{len(reihe)}{reihe[0]}{n}{rueck_reihe}')['ok'])
+            if 'erlass' in reihe and len(reihe) > 1:   # ERLASS lehnt ab, solange etwas anderes drin ist (bekannte Grenze, nichts geändert)
+                g = gesamt(pg); o = pg.paket(PAK['erlass'][1], 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g, o[-200:])
+            for k in (reversed(reihe) if rueck_reihe == 'rueck' else reihe if 'erlass' not in reihe else [x for x in reihe if x != 'erlass'] + ['erlass']):
+                d, o = delta(PAK[k][1]); ok(d == (-D[k][0], -D[k][1]), (reihe, k, d, o[-200:]))
+                d, o = delta(PAK[k][1]); ok(d == (0, 0), (reihe, k, 'zweite Rücknahme', d))
+            ok(rows(pg) == basis, (reihe, rows(pg), basis))
+        # Probe jedes Pakets mit allen anderen eingespielt ändert nichts
+        for k in ('erlass', 'wdh2', 'np'): delta(PAK[k][0])
         g = gesamt(pg)
-        o = pg.paket(einsp); ok('schon eingespielt' in o and gesamt(pg) == g)
-        o = pg.paket(P2, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
-        o = pg.paket(R2, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
-        o = pg.paket(R1, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
-        o = pg.paket(E1, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
-        for k, w, n in ((MX, 6, 1), (KL, 14, 2), (KR, 1, 3), (KA, 2, 4)):   # Werte dazwischen
-            ok(seite(pg, k, w, 'o1' + str(n))['ok'])
-        for k, w, n in (('wdh_fehler_bis_offen', 3, 5), ('wdh_erlass_sauber', 2, 6)):
-            ok(seite(pg, k, w, 'o1' + str(n))['ok'])
-        o = pg.paket(rueck); ok('Katalog 67, schreibbar 20' in o, o[-300:])
-        ok([S1T.wert(pg, k) for k in (KA, KR, KL, MX)] == [2, 1, 14, 6])
-        pg.paket(R2); ok(rows(pg) == '66/19'); pg.paket(R1); ok(rows(pg) == '66/17')
-        pg.sql(OHNE_STAND_IN)
-        # O2: EINST-NP zuerst (Stellvertreter wieder da), danach lehnen ERLASS und WDH2 ab (Zählung), nichts geändert; nach der Rücknahme gehen sie
-        pg.sql(STAND_IN); pg.paket(einsp); ok(rows(pg) == '67/21')
-        g = gesamt(pg)
-        for pk in (E1, P1, E2, P2):
-            o = pg.paket(pk, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g, o[-200:])
-        pg.paket(rueck); ok(rows(pg) == '66/17')
-        pg.paket(E1); pg.paket(E2); ok(rows(pg) == '67/20')
-        # O3: ERLASS -> EINST-NP -> WDH2 abgelehnt -> EINST-NP zurück -> WDH2 -> EINST-NP; Wert max bleibt in schule.regel
-        pg.paket(R2); pg.paket(R1); ok(rows(pg) == '66/17')
-        pg.paket(E1); pg.paket(einsp); ok(rows(pg) == '67/23')
-        g = gesamt(pg)
-        o = pg.paket(E2, 'ERROR:'); ok('nichts geändert' in o and gesamt(pg) == g)
-        pg.paket(rueck); pg.paket(E2); ok(rows(pg) == '67/20'); pg.paket(einsp); ok(rows(pg) == '68/24')
-        pg.paket(rueck); pg.paket(R2); pg.paket(R1)
-        pg.sql(OHNE_STAND_IN)
-        ok(rows(pg) == '66/17')
-        print('Teil 3 bestanden: ERLASS -> WDH2 -> EINST-NP und zurück; EINST-NP zuerst; ERLASS -> EINST-NP -> WDH2 abgelehnt; Zählung von ERLASS/WDH2 lehnt bei eingespieltem EINST-NP ab (bekannte Grenze)')
+        for k in ('wdh2', 'np'):
+            o = pg.paket(PAK[k][2], 'PROBELAUF bestanden'); ok(gesamt(pg) == g)
+        for k in ('np', 'wdh2', 'erlass'): delta(PAK[k][1])
+        ok(rows(pg) == basis)
+        # B ohne Teil A / Teil A weg: B-Rücknahme geht trotzdem (Zeilen), B-Einspielen meldet es
+        delta(NPB[0]); pg.sql("drop function schule.np_werte_festhalten();")
+        o = pg.paket(NPB[0], 'ERROR:'); ok('Teil A (Werte festhalten) ist nicht eingespielt' in o and 'nichts geändert' in o)
+        d, o = delta(NPB[1]); ok(d == (-1, -4))
+        pg.sql(OHNE_STAND_IN.replace('drop function schule.np_werte_festhalten(); ', ''))
+        ok(rows(pg) == basis)
+        print('Teil 3 bestanden: ERLASS/WDH2 (Fassung 3)/EINST-NP B in allen erlaubten Reihenfolgen, Zweitläufe, Rücknahmen vorwärts und rückwärts, Teil A fehlt')
     finally:
         pg.ende()
 

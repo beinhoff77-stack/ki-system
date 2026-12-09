@@ -24,23 +24,27 @@ def spalten(s): return json.loads(s.q("select coalesce(jsonb_agg(jsonb_build_arr
 def fehl(s, sql):
     s.q('savepoint fx'); o = s.q(sql, fail=False); s.q('rollback to savepoint fx'); return o
 def zust(s): return s.q("select md5(string_agg(p.oid::regprocedure::text || md5(p.prosrc), ',' order by p.oid::regprocedure::text)) from pg_proc p where p.pronamespace = 'schule'::regnamespace") + s.q("select count(*) from pg_trigger where tgrelid = 'schule.cockpit_besprechung_etappe'::regclass and not tgisinternal")
-WERTE = [('cockpit_nachpruefung_anzahl', 2, 0), ('cockpit_nachpruefung_richtig', 1, 1), ('cockpit_nachpruefung_lerntage', 30, 2)]
-def main():
-    X.start()
-    ref = X.lade('npwr', False, True); neu = X.lade('npwn', False, True); X.pf('npwn', AUS / 'einst_np_werte_einspielen.sql')
-    alt = X.lade('npwa', False, True)   # NP-RUNDE, Paket A kommt erst nach den Altfällen (in der Transaktion)
-    # k1 Gleichheit ohne Wertänderung, mit Antworten
+def k1(ref, neu, L):
     for s in (ref, neu): X.neu(s)
     for t in range(4):
-        zr, zn = X.zeilen(ref), X.zeilen(neu); chk('k1', f'Tag {t}: gleiche Runde', zr == zn, (zr, zn))
+        zr, zn = X.zeilen(ref), X.zeilen(neu); chk('k1', f'{L} Tag {t}: gleiche Runde', zr == zn, (zr, zn))
         for z in zn:
             if z[1] is not None:
                 for s in (ref, neu):
                     if (t + int(z[0][-1])) % 3 == 0: X.ans(s, z[1], False, 0, 1); X.ans(s, z[1], False, 0, 2)
                     else: X.ans(s, z[1], True)
-        chk('k1', f'Tag {t}: np-Stand aller Etappen gleich wie ohne A', ohne_zeit(nps(ref)) == ohne_zeit(nps(neu)), (nps(ref), nps(neu)))
+        chk('k1', f'{L} Tag {t}: np-Stand aller Etappen gleich wie ohne A', ohne_zeit(nps(ref)) == ohne_zeit(nps(neu)), (nps(ref), nps(neu)))
         for s in (ref, neu): tag(s)
     for s in (ref, neu): X.ende(s)
+WERTE = [('cockpit_nachpruefung_anzahl', 2, 0), ('cockpit_nachpruefung_richtig', 1, 1), ('cockpit_nachpruefung_lerntage', 30, 2)]
+def main():
+    X.start()
+    ref = X.lade('npwr', False, True); neu = X.lade('npwn', False, True); X.pf('npwn', AUS / 'einst_np_werte_einspielen.sql')
+    alt = X.lade('npwa', False, True)   # NP-RUNDE, Paket A kommt erst nach den Altfällen (in der Transaktion)
+    k1(ref, neu, 'kb alt')
+    for L, reih in (('kb WDH2 vor NP-RUNDE', 'vorher'), ('kb WDH2 nach NP-RUNDE', 'nachher')):
+        r2 = X.lade('npwr2', True, True, reih); n2 = X.lade('npwn2', True, True, reih); X.pf('npwn2', AUS / 'einst_np_werte_einspielen.sql')
+        k1(r2, n2, L); r2.close(); n2.close()
     # k2 Altfall: A wird erst nach den besprochenen Etappen eingespielt; danach jeden Wert einzeln ändern
     for name, w, i in WERTE:
         for s in (ref, alt): X.neu(s)

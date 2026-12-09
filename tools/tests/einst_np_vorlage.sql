@@ -1,8 +1,8 @@
--- EINST-NP (9.12.2026): Werte der Nachprüfung auf der Einstellungsseite: cockpit_nachpruefung_anzahl (1 bis 3), _richtig (1 bis 3, nie größer als anzahl: harte Bedingung im Katalog), _lerntage (Frist, 7 bis 30) und neu
--- cockpit_np_runde_max (3 bis 6, Fragen je Runde). Reine Katalogänderung: 3 Zeilen geändert (Revision + 1, jetzt schreibbar, Stufe 1, engere Bereiche, neue Texte), 1 Zeile neu (np_runde_max). cockpit_nachpruefung_je_lerntag bleibt gesperrt (wirkt nur im alten Mischkarten-Weg).
--- Verlangt NP-RUNDE (20270111) eingespielt (np_runde_ergaenzen, cockpit_nachpruefung_np0, Regeln cockpit_np_runde = 1 und cockpit_np_runde_max); unabhängig von EINST-ERLASS und EINST-WDH2 (beliebige Reihenfolge, keine Gesamtzählung).
--- Bindung (sonst Abbruch „nichts geändert“): 8 Funktionen im geprüften Stand, die 3 Zeilen exakt wie live (@@FP_ALT@@) oder wie vom Paket und die np_runde_max-Zeile fehlt oder wie vom Paket, aktuelle Werte im neuen Bereich.
--- Selbstprüfung: alle anderen Katalogzeilen (samt Revision) und schule.regel unverändert, Revision + 1; einst_setzen im Savepoint (zurückgesetzt): Grenzen, Typ, Ganzzahl, null, Abhängigkeit richtig <= anzahl. Probelauf = v_probe true.
+-- EINST-NP Teil B (9.12.2026, Fassung 2): die Werte der Nachprüfung auf der Einstellungsseite: cockpit_nachpruefung_anzahl (1 bis 3), _richtig (1 bis 3, nie größer als anzahl: harte Bedingung im Katalog), _lerntage (Frist, 7 bis 30)
+-- und neu cockpit_np_runde_max (3 bis 6, Fragen je Runde). Reine Katalogänderung: 3 Zeilen geändert (Revision + 1, jetzt schreibbar, Stufe 1, engere Bereiche, neue Texte), 1 Zeile neu. cockpit_nachpruefung_je_lerntag bleibt gesperrt.
+-- Verlangt Teil A (einst_np_werte: Werte je Besprechung festhalten; Funktion cockpit_nachpruefung im Stand von Teil A, Trigger np_werte_festhalten) und damit NP-RUNDE. Eine Änderung gilt für Besprechungen ab jetzt; laufende Nachprüfungen behalten ihre Werte.
+-- Bindung (sonst Abbruch „nichts geändert“): 8 Funktionen im geprüften Stand, Teil A (Funktion, Trigger), die 3 Zeilen exakt wie live (@@FP_ALT@@) oder wie vom Paket, die np_runde_max-Zeile fehlt oder wie vom Paket, aktuelle Werte im neuen Bereich.
+-- Selbstprüfung: alle anderen Katalogzeilen (samt Revision) und schule.regel unverändert, Revision + 1, relative Zählung (keine starren Gesamtzahlen); einst_setzen im Savepoint (zurückgesetzt). Probelauf = v_probe true.
 do $en$
 declare
   v_probe boolean := false;   -- true = Probelauf: am Ende ALLES zurückrollen
@@ -24,6 +24,8 @@ begin
      or exists (select 1 from pg_trigger t where t.tgrelid = 'schule.regel_katalog'::regclass and not t.tgisinternal) then fehler := fehler || text 'Trigger nicht wie erwartet'; end if;
   if to_regprocedure('schule.np_runde_ergaenzen(bigint, date)') is null or to_regprocedure('schule.cockpit_nachpruefung_np0(bigint, bigint, text, timestamp with time zone, smallint, bigint[])') is null
      or (select x.wert from schule.regel x where x.schluessel = 'cockpit_np_runde') is distinct from '1'::jsonb then fehler := fehler || text 'NP-RUNDE (20270111) ist nicht eingespielt'; end if;
+  if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp with time zone, smallint, bigint[])')) is distinct from '@@FN_A@@'
+     or to_regprocedure('schule.np_werte_festhalten()') is null then fehler := fehler || text 'EINST-NP Teil A (Werte festhalten) ist nicht eingespielt'; end if;
   for r in select s.k, s.lo, s.hi, x.wert from (values ('cockpit_nachpruefung_anzahl', 1, 3), ('cockpit_nachpruefung_richtig', 1, 3), ('cockpit_nachpruefung_lerntage', 7, 30), (mx, 3, 6)) s(k, lo, hi) left join schule.regel x on x.schluessel = s.k loop
     if r.wert is null or jsonb_typeof(r.wert) <> 'number' or (r.wert #>> '{}') !~ '^[0-9]+$' or (r.wert #>> '{}')::int not between r.lo and r.hi then fehler := fehler || format('%s: Wert %s liegt nicht in %s bis %s', r.k, coalesce(r.wert::text, 'fehlt'), r.lo, r.hi); end if;
   end loop;

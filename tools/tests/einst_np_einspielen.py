@@ -1,20 +1,23 @@
 """EINST-NP – die Werte der Nachprüfung auf der Einstellungsseite (reines Katalogpaket, nach dem Muster von EINST-ERLASS/-WDH2).
 
-Verlangt NP-RUNDE (20270111). Ändert NUR schule.regel_katalog: 3 Zeilen (cockpit_nachpruefung_anzahl / _richtig / _lerntage: jetzt schreibbar, Stufe 1, engere Bereiche, neue Texte,
+Teil B von EINST-NP Fassung 2; verlangt Teil A (einst_np_werte.py) und damit NP-RUNDE (20270111). Ändert NUR schule.regel_katalog: 3 Zeilen (cockpit_nachpruefung_anzahl / _richtig / _lerntage: jetzt schreibbar, Stufe 1, engere Bereiche, neue Texte,
 Revision + 1) und 1 neue Zeile (cockpit_np_runde_max, Regel steht schon durch NP-RUNDE in schule.regel). cockpit_nachpruefung_je_lerntag bleibt gesperrt (wirkt nur im alten Mischkarten-Weg,
 der mit NP-RUNDE aus ist). Keine Funktion, kein Trigger, keine Regel wird geändert.
 Erzeugt  supabase/migrations/20270112_einst_np.sql = tools/tests/aus/einst_np_einspielen.sql | einst_np_probe.sql (= Einspielen mit v_probe = true) | einst_np_ruecknahme.sql
-Aufruf: python3 -I tools/tests/einst_np_einspielen.py
+Aufruf: python3 -I tools/tests/einst_np_einspielen.py  (Teil A: einst_np_werte.py)
 """
 import copy
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import einst_np_werte as A  # noqa: E402  (nur der Funktions-md5 von Teil A)
 AUS = WURZEL / 'tools/tests/aus'
-MIGRATION = WURZEL / 'supabase/migrations/20270112_einst_np.sql'
+MIGRATION = WURZEL / 'supabase/migrations/20270113_einst_np.sql'
 VORLAGE = (WURZEL / 'tools/tests/einst_np_vorlage.sql').read_text(encoding='utf-8')
 KA, KR, KL, MX = 'cockpit_nachpruefung_anzahl', 'cockpit_nachpruefung_richtig', 'cockpit_nachpruefung_lerntage', 'cockpit_np_runde_max'
 FP_ALT_LIVE = '1e01adbbe7afd620fae3b36edc44182d'   # md5 der drei Zeilen live 9.12.2026 (ohne revision, geaendert_am; nach Schlüssel, '|')
@@ -58,28 +61,26 @@ N[KA]['info'].update(
     erklaerung='Nach „Besprochen“ prüft die App mit so vielen Aufgaben nach, ob die Etappe sitzt. Die Fragen kommen als Teil der täglichen Wiederholungsrunde, höchstens eine je Lerntag, die dritte frühestens am 5. bis 7. Lerntag '
                'nach dem Besprechungstag. Mehr: gründlicher, aber länger offen; weniger: schnelleres Urteil.',
     anmerkung='Bereich 1 bis 3, nie kleiner als „bestanden bei … richtigen Antworten“. Mehr als 3 gibt es nicht: Die Fragen kämen im Abstand von einem Lerntag, eine vierte läge hinter der kürzesten Frist (7 Lerntage).',
-    wirkung_hinweis='Gilt sofort auch für laufende Nachprüfungen: Das Ergebnis wird bei jedem Abruf neu aus den bisherigen Antworten gerechnet, gespeichert ist nichts. Weniger Aufgaben können eine offene Nachprüfung sofort auf '
-                    '„nicht bestanden“ drehen, mehr Aufgaben eine „nicht bestanden“ wieder auf „offen“ (dann kommen weitere Fragen).',
+    wirkung_hinweis='Gilt für Besprechungen ab jetzt (beim Besprechen festgehalten); laufende Nachprüfungen behalten ihre Werte.',
     repo_standard=3)
 N[KR]['info'].update(
     erklaerung='So viele richtige Antworten braucht die Nachprüfung zum Bestehen (von den Aufgaben insgesamt). Höher: strenger; niedriger: schneller bestanden. Ist es nicht mehr erreichbar, kommt die Etappe wieder nach oben.',
     anmerkung='Bereich 1 bis 3, nie größer als „Aufgaben insgesamt“ (beide zusammen in einem Schritt ändern, wenn nötig).',
-    wirkung_hinweis='Gilt sofort auch für laufende Nachprüfungen, gerechnet aus den bisherigen Antworten, nichts ist gespeichert. Höher: eine bestandene kann wieder „offen“ werden, eine offene sofort „nicht bestanden“; '
-                    'niedriger: eine offene kann sofort „bestanden“ sein, eine „nicht bestanden“ wieder „offen“.',
+    wirkung_hinweis='Gilt für Besprechungen ab jetzt (beim Besprechen festgehalten); laufende Nachprüfungen behalten ihre Werte.',
     repo_standard=2)
 N[KL]['info'].update(
     erklaerung='Nach so vielen gezählten Mathe-Lerntagen (nach dem Besprechungstag) gilt die Nachprüfung als „überfällig“ – aber erst bei MEHR als dieser Frist; sie bleibt trotzdem offen und bekommt weiter Fragen. '
                'Länger: mehr Zeit; kürzer: früher ein Hinweis an den Lehrer.',
     heutiger_wert=7, repo_standard=7,
     anmerkung='Bereich 7 bis 30. Unter 7 gibt es nicht: Die dritte Frage kommt frühestens am 7. Lerntag, die Nachprüfung wäre schon überfällig, bevor sie fertig sein kann. Im Programmtext steht 10 nur als Ersatzwert, falls die Regel fehlt.',
-    wirkung_hinweis='Ändert nur die Kennzeichnung „überfällig“, ab dem nächsten Abruf auch für laufende Nachprüfungen; Fragen und Ergebnis bleiben gleich.')
+    wirkung_hinweis='Gilt für Besprechungen ab jetzt (beim Besprechen festgehalten); laufende Nachprüfungen behalten ihre Frist.')
 NEU_MX = _zeile(MX, 'besprechen', 0, 3, 6, 4, 'mittel', 'nächster Lerntag', [], None, {
     'titel': 'Nachprüfung in der Wiederholungsrunde: höchstens … Fragen je Tag', 'einheit': 'Fragen', 'heutiger_wert': 4, 'repo_standard': 4, 'bereich_geschaetzt': False,
     'erklaerung': 'So viele Nachprüf-Fragen (aus besprochenen Etappen, je Etappe höchstens eine) kommen höchstens in die tägliche Wiederholungsrunde eines Kindes. Mehr: Nachprüfungen sind schneller durch, die Runde wird länger; '
                   'weniger: ruhiger, aber bei vielen besprochenen Etappen werden Nachprüfungen eher überfällig.',
     'risiko_grund': 'mehr Fragen verlängern die tägliche Runde; zu wenige lassen Nachprüfungen überfällig werden',
     'anmerkung': 'Bereich 3 bis 6. Mit 2 (und erst recht 0 oder 1) bekommen bei vier gleichzeitig besprochenen Etappen nicht alle rechtzeitig ihre Fragen und gelten als überfällig; ausschalten geht nur mit der Rücknahme von NP-RUNDE. Bei noch mehr gleichzeitig besprochenen Etappen kann das auch bei höheren Werten passieren.',
-    'wirkung_hinweis': 'Gilt für Runden, die ab dem nächsten Lerntag neu angelegt werden; die heutige Runde und schon eingetragene Fragen bleiben, wie sie sind.'})
+    'wirkung_hinweis': 'Gilt sofort für Runden, die ab dem nächsten Lerntag neu angelegt werden (kein Bewertungsmaßstab, nur wie viele Fragen kommen); die heutige Runde, schon eingetragene Fragen und laufende Nachprüfungen bleiben, wie sie sind.'})
 NEU_MX.update(stufe=1, schreibbar=True)
 
 
@@ -128,7 +129,7 @@ Q = re.search(r"v_q constant text := '(.*?)';\n", VORLAGE, re.S).group(1)
 
 
 def paket(probe):
-    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
+    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@FN_A@@', A.NEU_MD5).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
     t = t.replace('v_probe boolean := false;', 'v_probe boolean := %s;' % ('true' if probe else 'false'))
     assert '@@' not in t
     return t

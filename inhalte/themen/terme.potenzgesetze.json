@@ -91,6 +91,10 @@
      [
       "Exponent",
       "die kleine Zahl oben: wie oft die Basis vorkommt"
+     ],
+     [
+      "Potenzwert",
+      "das Ergebnis der Potenz: bei 2⁴ = 16 ist 16 der Potenzwert"
      ]
     ],
     "bild": {

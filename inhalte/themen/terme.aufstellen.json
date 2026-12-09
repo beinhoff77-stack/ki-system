@@ -116,6 +116,30 @@
      [
       "Produkt",
       "zuletzt wird malgenommen"
+     ],
+     [
+      "Summe",
+      "ein Term, bei dem zuletzt plus gerechnet wird"
+     ],
+     [
+      "Differenz",
+      "ein Term, bei dem zuletzt minus gerechnet wird"
+     ],
+     [
+      "Quotient",
+      "ein Term, bei dem zuletzt geteilt wird"
+     ],
+     [
+      "Subtrahend",
+      "der Teil, der abgezogen wird: in 12 − 3 · (x + 1) ist 3 · (x + 1) der Subtrahend"
+     ],
+     [
+      "Dividend",
+      "der Teil, der geteilt wird: in (x + 3) : 2 ist x + 3 der Dividend"
+     ],
+     [
+      "Divisor",
+      "der Teil, durch den geteilt wird: in (x + 3) : 2 ist 2 der Divisor"
      ]
     ],
     "bild": {

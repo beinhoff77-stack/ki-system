@@ -73,8 +73,7 @@ def teil1():
     # fremde Dateien unverändert gegenüber origin/lernen-app (EE1-Datei, alle Themen-Dateien, tools/erklaerung_sql.py, tools/rollend_sql.py)
     for pfad in ('inhalte/plan/erklaerung-ergaenzungen-vorschlag.json', 'tools/erklaerung_sql.py', 'tools/rollend_sql.py', 'tools/heft7_sql.py', 'tools/inhalt_pruefen.py'):
         ok((WURZEL / pfad).read_bytes() == git('show', f'origin/lernen-app:{pfad}'), pfad)
-    ok(M.fbr_themen(True)[0] != [], 'Themen-Dateien dürfen erst nach dem Einspielen geändert werden')
-    ok(len(M.fbr_themen(True)[0]) == 8)
+    ok(M.fbr_themen(True)[0] == [], 'FB-ROLLEN ist eingespielt (9.12.): die Themen-Dateien sind nachgezogen, kein Unterschied mehr')
     print(f'Teil 1 bestanden: Dateien auf dem Stand, je Datei ein do-Block, 8 Feldänderungen (21 Einträge), 14 + 21 Aufgaben, EE1-Datei und Werkzeuge unverändert')
 
 
@@ -89,6 +88,12 @@ def fbr_teil2():
     try:
         ET.AUSSEN['zahlen.rationale_exponenten'] = 43   # fehlt in inhalte/plan/rollend-einheiten.json (live: Einheit 43)
         ET.aufbauen(pg, ae)
+        # Die Themen-Dateien sind seit dem 9.12. nachgezogen (neuer Stand): für den Test die 8 Felder auf den Stand VOR dem Einspielen zurücksetzen
+        for a in ae:
+            alt = json.dumps(a['alt'], ensure_ascii=False)
+            pg.sql(f"update schule.einheit e set inhalt = jsonb_set(e.inhalt, array['etappen', (s.o - 1)::text, {E.q(a['feld'])}], $j${alt}$j$::jsonb) from (select e2.id, x.o from schule.einheit e2 "
+                   f"join schule.thema t on t.id = e2.thema_id, jsonb_array_elements(e2.inhalt->'etappen') with ordinality x(et, o) where t.schluessel = any(array[{', '.join(E.q(t) for t in a['themen'])}]) "
+                   f"and x.et->>'lernziel' = {E.q(a['lernziel'])}) s where e.id = s.id;")
         vor = ET.inhalt_md5(pg)
         auf_vor = T1.sig(pg, 'aufgabe')
         out = pg.paket(probe, 'FBR PROBELAUF bestanden')

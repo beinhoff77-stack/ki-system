@@ -317,6 +317,9 @@
      },
      {
       "text": "Darum ist der Term eine ⟦Summe⟧: aus 3 und dem Produkt 4 · 5."
+     },
+     {
+      "text": "Jede Rechnung hat Namen für ihre Teile. 3 + 4 = 7: 3 und 4 sind Summanden, 7 ist die Summe. 9 − 4 = 5: 9 ist der Minuend, 4 der Subtrahend, 5 die Differenz. 6 · 7 = 42: 6 und 7 sind Faktoren, 42 ist das Produkt. 12 : 4 = 3: 12 ist der Dividend, 4 der Divisor, 3 der Quotient."
      }
     ],
     "fehler": "Den Term „Produkt“ nennen, weil ein Malpunkt vorkommt, ist falsch. Am Ende kommt das Popcorn dazu: Die letzte Rechnung ist plus.",
@@ -333,6 +336,38 @@
      [
       "Produkt",
       "ein Term, bei dem zuletzt mal gerechnet wird"
+     ],
+     [
+      "Differenz",
+      "das Ergebnis von minus; auch ein Term, bei dem zuletzt minus gerechnet wird"
+     ],
+     [
+      "Quotient",
+      "das Ergebnis von geteilt; auch ein Term, bei dem zuletzt geteilt wird"
+     ],
+     [
+      "Summand",
+      "eine Zahl, die bei plus dazukommt: in 3 + 4 sind 3 und 4 Summanden"
+     ],
+     [
+      "Minuend",
+      "die Zahl, von der abgezogen wird: in 9 − 4 ist 9 der Minuend"
+     ],
+     [
+      "Subtrahend",
+      "die Zahl, die abgezogen wird: in 9 − 4 ist 4 der Subtrahend"
+     ],
+     [
+      "Faktor",
+      "eine Zahl, die malgenommen wird: in 6 · 7 sind 6 und 7 Faktoren"
+     ],
+     [
+      "Dividend",
+      "die Zahl, die geteilt wird: in 12 : 4 ist 12 der Dividend"
+     ],
+     [
+      "Divisor",
+      "die Zahl, durch die geteilt wird: in 12 : 4 ist 4 der Divisor"
      ]
     ],
     "bild": {

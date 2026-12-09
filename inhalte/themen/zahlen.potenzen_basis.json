@@ -157,6 +157,10 @@
      [
       "Exponent",
       "die kleine Zahl oben: wie oft die Basis dasteht"
+     ],
+     [
+      "Potenzwert",
+      "das Ergebnis der Potenz: bei 2³ = 8 ist 8 der Potenzwert"
      ]
     ],
     "bild": {

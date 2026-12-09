@@ -374,6 +374,18 @@ update schule.regel set wert = '7' where schluessel = 'cockpit_nachpruefung_lern
 """
 
 
+def teil_a_stellvertreter():
+    """EINST-NP Teil A (Werte festhalten): Tabelle, Triggerfunktion, Trigger und cockpit_nachpruefung mit den ECHTEN Texten aus der Einspiel-Datei von Teil A (origin/helfer-einst-np) – ohne NP-RUNDE-Kette dahinter.
+    EINST-NP Teil B prüft Funktions-md5, Triggerfunktion-md5 und die Trigger-Eigenschaften."""
+    ae = N.git_show('origin/helfer-einst-np', 'tools/tests/aus/einst_np_werte_einspielen.sql')
+    assert ae, 'Teil-A-Datei lesbar'
+    bl = re.findall(r"execute \$fn\$(.*?)\$fn\$;", ae, re.S)
+    tr = re.search(r"create trigger np_werte_festhalten[^;]*;", ae)
+    assert len(bl) == 2 and tr, 'Teil A: zwei Funktionen und der Trigger gefunden'
+    return ("create table schule.cockpit_besprechung_etappe (id bigserial primary key, lernender_id bigint, einheit_id bigint, lernziel text, besprochen_am timestamptz, entfernt_am timestamptz,\n"
+            "  np_anzahl smallint, np_richtig smallint, np_lerntage smallint);\n" + bl[0] + ";\n" + tr.group(0) + "\n" + bl[1] + ";\n")
+
+
 def teil5(probe, einsp, rueck):
     """EINST-WDH2 Fassung 3 (relative Zählung) mit EINST-ERLASS und EINST-NP (Dateien aus origin/helfer-einst-np; NP-RUNDE durch Stellvertreter): alle Reihenfolgen, Rücknahmen, Zweitläufe."""
     NP = {n: N.git_show('origin/helfer-einst-np', f'tools/tests/aus/einst_np_{n}.sql') for n in ('einspielen', 'probe', 'ruecknahme')}
@@ -382,7 +394,7 @@ def teil5(probe, einsp, rueck):
     NE, NR, NPR = NP['einspielen'], NP['ruecknahme'], NP['probe']
     pg = N.bauen(55488)
     try:
-        pg.sql(STAND_IN)
+        pg.sql(STAND_IN + teil_a_stellvertreter())
         z0 = gesamt(pg)
         # Reihenfolge 1: ERLASS (live zuerst) -> NP -> WDH2
         pg.paket(E1); ok(rows(pg) == '66/19')

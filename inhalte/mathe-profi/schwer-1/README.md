@@ -9,6 +9,14 @@ Nichts eingespielt, keine fremde Datei geändert.
 | `terme.bruchterme` | `multiplizieren` | 4 | verknuepfen | 3 | ja |
 | `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 4 | verknuepfen | 3 | ja |
 | `terme.umformen` | `produkte` | 4 | verknuepfen | 3 | ja |
+
+**Fassung 2 (9.12.), nach der Nachprüfung des Projektleiters.** Geändert: zwei Fehlbilder, deren
+Beschreibung nicht zum gespeicherten Wert passte (V012, V015); die zweideutige Frage in V005
+(„ausmultipliziert" ergänzt); „vor x" in V001, V002, V004 durch „ax² + bx + c, gib b an" ersetzt;
+g und h_d in V018 im Text erklärt; **V013 bis V016 ersetzt** – reines Monom-Multiplizieren ist der
+Tätigkeit nach `mehrschritt` und gehört damit zu Stufe 2. Die vier neuen verbinden je zwei Regeln:
+Produkt und Termwert, Produkt und Rückwärtsrechnen, zwei Produkte im Vergleich, Produkt und
+Minusklammer. Dazu Regelzuordnung für alle 20 Aufgaben aus `regeln-uebersicht/kennungen.json`.
 | `gleichungen.formeln` | `geometrie` | 4 | verknuepfen | 3 | ja |
 
 Antwortform durchgehend `zahl`. Je Aufgabe zwei Fehlbilder mit nachrechenbarer Rechnung.
@@ -49,6 +57,9 @@ fachlich zutreffend – jede Aufgabe verlangt, mehrere Regeln in einer Rechnung 
   **Code 0, alle vier OK.** Die Kopien liegen nicht im Repo.
 - Das eigene Prüfskript fand vor der Abgabe vier Mängel: zweimal stand die Antwort als Ziffer im
   Aufgabentext, zweimal war ein Fehlbild nicht sauber nachrechenbar.
+- `tools/inhalt_pruefen.py --verrat --streng`: keiner der 56 Befunde betrifft diese 20 Aufgaben.
+- **Was kein Skript prüft:** ob die Beschreibung eines Fehlbilds zu seinem Wert passt. Genau daran
+  sind V012 und V015 gescheitert. `bauen.py` gibt jetzt alle Fehlbilder zum Gegenlesen aus.
 
 ## Annahmen
 

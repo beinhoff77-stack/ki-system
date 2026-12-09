@@ -16,27 +16,27 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.vorzeichen",
+   "regel_name": "Vorzeichen bei Mal und Geteilt",
    "zaehlt": "ja",
    "fehlbilder": [
     {
      "luecke": null,
      "index": null,
-     "antwort": 5,
-     "rechnung": "2+3",
+     "antwort": 96,
+     "rechnung": "6*1*2**4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das einzelne x in 2xy³ nicht als x¹ gezaehlt"
+     "beschreibung": "das Malnehmen mit ½ vergessen"
     },
     {
      "luecke": null,
      "index": null,
-     "antwort": 10,
-     "rechnung": "2+1+3+1+3",
+     "antwort": -48,
+     "rechnung": "-3*1*2**4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Hochzahlen von y mitgezaehlt"
+     "beschreibung": "nur eines der beiden Minuszeichen beachtet"
     }
    ],
    "aufgabe": {
@@ -47,14 +47,14 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Vereinfache (−3x²y) · (2xy³) · (−x³) · ½. Welche Hochzahl steht am Ende bei x?"
+     "text": "Vereinfache (−3x²y) · (2xy³) · (−x³) · ½ und berechne den Wert des Ergebnisses für x = 1 und y = 2."
     },
     "o": {
-     "wert": 6
+     "wert": 48
     },
-    "c": "2+1+3",
-    "h": "Zähle für x alle Hochzahlen zusammen. Ein x ohne Hochzahl zählt als 1.",
-    "w": "Zahlen: (−3) · 2 · (−1) · ½ = 3. x: 2 + 1 + 3 = 6. y: 1 + 3 = 4. Ergebnis 3x⁶y⁴."
+    "c": "3*1*2**4",
+    "h": "Erst alle Zahlen und alle Hochzahlen zusammenfassen, dann einsetzen.",
+    "w": "Zahlen: (−3) · 2 · (−1) · ½ = 3. x: 2 + 1 + 3 = 6. y: 1 + 3 = 4. Der Term ist 3x⁶y⁴. Für x = 1 und y = 2: 3 · 1 · 16 = 48."
    }
   },
   {
@@ -64,27 +64,27 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
    "fehlbilder": [
     {
      "luecke": null,
      "index": null,
-     "antwort": 10,
-     "rechnung": "(-2)*(-5)*1",
+     "antwort": 1024,
+     "rechnung": "1024",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das dritte Minus uebersehen"
+     "beschreibung": "bei a⁵ = 1024 stehen geblieben und die fünfte Wurzel vergessen"
     },
     {
      "luecke": null,
      "index": null,
-     "antwort": -8,
-     "rechnung": "(-2)+(-5)+(-1)",
+     "antwort": -4,
+     "rechnung": "-4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen addiert statt malgenommen"
+     "beschreibung": "das Minus des Ergebnisses auf a übertragen"
     }
    ],
    "aufgabe": {
@@ -95,14 +95,14 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Vereinfache (−2a³) · (−5ab²) · (−ab). Welche Zahl steht am Ende vor der Potenz?"
+     "text": "Vereinfache (−2a³) · (−5ab²) · (−ab). In diesem Term ist b = 1. Bestimme a so, dass der Term den Wert −10240 hat."
     },
     "o": {
-     "wert": -10
+     "wert": 4
     },
-    "c": "(-2)*(-5)*(-1)",
-    "h": "Zähle, wie viele Minuszeichen es sind. Eine ungerade Zahl davon ergibt ein Minus.",
-    "w": "Zahlen: (−2) · (−5) · (−1) = −10. a: 3 + 1 + 1 = 5. b: 2 + 1 = 3. Ergebnis −10a⁵b³."
+    "c": "4",
+    "h": "Fasse zuerst zusammen, setze dann b ein und rechne rückwärts.",
+    "w": "Zahlen: (−2) · (−5) · (−1) = −10. a: 3 + 1 + 1 = 5. b: 2 + 1 = 3. Der Term ist −10a⁵b³. Mit b = 1 bleibt −10a⁵ = −10240, also a⁵ = 1024 und a = 4."
    }
   },
   {
@@ -112,27 +112,27 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.vorzeichen",
+   "regel_name": "Vorzeichen bei Mal und Geteilt",
    "zaehlt": "ja",
    "fehlbilder": [
     {
      "luecke": null,
      "index": null,
-     "antwort": 5,
-     "rechnung": "1+3+1",
+     "antwort": 26,
+     "rechnung": "abs(-8 - 18)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "beim letzten Faktor v statt v² gelesen"
+     "beschreibung": "bei B das Minus übersehen"
     },
     {
      "luecke": null,
      "index": null,
-     "antwort": 8,
-     "rechnung": "1+3+2+2",
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Hochzahlen von u mitgezaehlt"
+     "beschreibung": "beide Terme für gleich gehalten"
     }
    ],
    "aufgabe": {
@@ -143,14 +143,14 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Vereinfache (4u²v) · (−3uv³) · (⅔v²). Welche Hochzahl steht am Ende bei v?"
+     "text": "Vereinfache beide Terme: A = (4u²v) · (−3uv³) · (⅔v²) und B = (−2u³v³) · (9v³). Beide haben die Form z · u³v⁶. Bestimme, um wie viel sich die beiden Zahlen z unterscheiden. Gib den Unterschied als positive Zahl an."
     },
     "o": {
-     "wert": 6
+     "wert": 10
     },
-    "c": "1+3+2",
-    "h": "Zähle für jede Variable die Hochzahlen zusammen. Zahlen zählen dabei nicht mit.",
-    "w": "Zahlen: 4 · (−3) · ⅔ = −8. u: 2 + 1 = 3. v: 1 + 3 + 2 = 6. Ergebnis −8u³v⁶."
+    "c": "abs(-8 - (-18))",
+    "h": "Rechne für jeden Term die Zahl vor u³v⁶ getrennt aus.",
+    "w": "A: 4 · (−3) · ⅔ = −8, u: 2 + 1 = 3, v: 1 + 3 + 2 = 6, also −8u³v⁶. B: (−2) · 9 = −18, u: 3, v: 3 + 3 = 6, also −18u³v⁶. Unterschied: −8 − (−18) = 10."
    }
   },
   {
@@ -160,27 +160,27 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
      "luecke": null,
      "index": null,
-     "antwort": 2,
-     "rechnung": "1*(-4)*(-2)/4",
+     "antwort": 1,
+     "rechnung": "3 + (-2)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus vor p²q³ nicht mitgezaehlt"
+     "beschreibung": "das Minus vor der negativen Zahl nicht gedreht"
     },
     {
      "luecke": null,
      "index": null,
-     "antwort": -8,
-     "rechnung": "(-1)*(-4)*(-2)",
+     "antwort": -5,
+     "rechnung": "-2 - 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Malnehmen mit ¼ vergessen"
+     "beschreibung": "in der falschen Richtung abgezogen"
     }
    ],
    "aufgabe": {
@@ -191,14 +191,14 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Vereinfache (−p²q³) · (−4pq) · (−2p³q²) · ¼. Welche Zahl steht am Ende vor der Potenz?"
+     "text": "Vereinfache (−p²q³) · (−4pq) · (−2p³q²) · ¼ und ziehe das Ergebnis von 3p⁶q⁶ ab. Welche Zahl steht danach vor p⁶q⁶?"
     },
     "o": {
-     "wert": -2
+     "wert": 5
     },
-    "c": "(-1)*(-4)*(-2)/4",
-    "h": "Erst alle Zahlen samt Vorzeichen, dann p, dann q.",
-    "w": "Zahlen: (−1) · (−4) · (−2) · ¼ = −2. p: 2 + 1 + 3 = 6. q: 3 + 1 + 2 = 6. Ergebnis −2p⁶q⁶."
+    "c": "3 - (-2)",
+    "h": "Das Ergebnis des Produkts ist negativ. Was macht ein Minus vor einer negativen Zahl?",
+    "w": "Zahlen: (−1) · (−4) · (−2) · ¼ = −2. p: 2 + 1 + 3 = 6. q: 3 + 1 + 2 = 6. Das Produkt ist −2p⁶q⁶. Davon abgezogen: 3p⁶q⁶ − (−2p⁶q⁶) = 5p⁶q⁶."
    }
   }
  ]

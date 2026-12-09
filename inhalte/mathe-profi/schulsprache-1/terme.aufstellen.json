@@ -16,8 +16,8 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -50,8 +50,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -62,7 +62,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Erstelle einen Gliederungsbaum zu T(x) = (4x + 1) : 7. Bestimme die Termart des Dividenden."
+     "text": "Stelle dir den Gliederungsbaum zu T(x) = (4x + 1) : 7 vor. Bestimme die Termart des Dividenden."
     },
     "a": [
      "Produkt",
@@ -84,8 +84,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -96,7 +96,7 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Stelle einen Term auf, der eine Differenz ist und dessen Subtrahend ein Produkt ist. Welcher der Terme erfüllt das?"
+     "text": "Gib den Term an, der eine Differenz ist und dessen Subtrahend ein Produkt ist."
     },
     "a": [
      "12 − (5 + y)",
@@ -118,8 +118,8 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -141,7 +141,7 @@
     "o": {
      "index": 0
     },
-    "h": "Die Termart richtet sich nach der Rechnung, die zuletzt an der Reihe ist.",
+    "h": "Punkt vor Strich sagt dir, welche Rechnung zuerst an der Reihe ist.",
     "w": "Punkt vor Strich heißt: x · 3 wird zuerst gerechnet. Zuletzt kommt die 7 dazu – also eine Summe. Der Malpunkt allein entscheidet nichts, und der Anfang des Terms auch nicht."
    }
   },
@@ -152,10 +152,29 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 12,
+     "rechnung": "4*3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 7 nicht abgezogen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 0,
+     "rechnung": "4+3-7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4a als 4 + a gelesen"
+    }
+   ],
    "aufgabe": {
     "l": "termwert",
     "t": "termwert",
@@ -181,10 +200,29 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -5,
+     "rechnung": "5 - 2*5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Klammer 3 − 8 als +5 genommen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -15,
+     "rechnung": "(5-2)*(3-8)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "von links nach rechts gerechnet statt Punkt vor Strich"
+    }
+   ],
    "aufgabe": {
     "l": "termwert",
     "t": "termwert",
@@ -210,10 +248,29 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 292,
+     "rechnung": "(45+28)*4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zuerst addiert statt Punkt vor Strich"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 73,
+     "rechnung": "45+28",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Stundenzahl gar nicht eingesetzt"
+    }
+   ],
    "aufgabe": {
     "l": "termwert",
     "t": "termwert",
@@ -239,10 +296,29 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 36,
+     "rechnung": "3*12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal statt geteilt gerechnet"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": -4,
+     "rechnung": "-12/3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen beim Umstellen nicht gedreht"
+    }
+   ],
    "aufgabe": {
     "l": "termwert",
     "t": "termwert",
@@ -268,8 +344,8 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -302,8 +378,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -336,8 +412,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -370,8 +446,8 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.ausmultiplizieren",
+   "regel_name": "Ausmultiplizieren und Ausklammern",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -404,8 +480,8 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -438,10 +514,29 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 8160,
+     "rechnung": "(240+15)*32",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zuerst addiert statt Punkt vor Strich"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 255,
+     "rechnung": "240+15",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Mitgliederzahl gar nicht eingesetzt"
+    }
+   ],
    "aufgabe": {
     "l": "sachsituation",
     "t": "sachsituation",
@@ -467,8 +562,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -482,10 +577,10 @@
      "text": "Ein Rechteck ist x Zentimeter breit und 3 Zentimeter länger als breit. Stelle einen Term für den Umfang auf."
     },
     "a": [
-     "4 · x + 3 · 3",
+     "x · x + 3 · 2",
      "2 · (x + x + 3)",
-     "2 · (x + 3) + 3",
-     "x · (x + 3) + 2"
+     "2 · (x + 3) · x",
+     "4 · x + 3 · 1"
     ],
     "o": {
      "index": 1
@@ -501,10 +596,29 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.gleichung_loesen",
+   "regel_name": "Gleichung lösen",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 3,
+     "rechnung": "12/(3+1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Preise je Kilometer addiert statt abgezogen"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 12,
+     "rechnung": "12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Grundpreis als Antwort abgeschrieben"
+    }
+   ],
    "aufgabe": {
     "l": "sachsituation",
     "t": "sachsituation",
@@ -530,10 +644,29 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 24,
+     "rechnung": "4*6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 3 nicht addiert"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 21,
+     "rechnung": "4*6-3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 3 abgezogen statt addiert"
+    }
+   ],
    "aufgabe": {
     "l": "muster",
     "t": "muster",
@@ -559,10 +692,29 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.funktionen.wachstum",
+   "regel_name": "Wachstum",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 85,
+     "rechnung": "5+4*20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "20 Schritte statt 19 gerechnet"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 80,
+     "rechnung": "4*20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Startwert 5 vergessen"
+    }
+   ],
    "aufgabe": {
     "l": "muster",
     "t": "muster",
@@ -588,10 +740,29 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
-   "fehlbilder": [],
+   "fehlbilder": [
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 102,
+     "rechnung": "100+2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei 6n = 102 stehen geblieben"
+    },
+    {
+     "luecke": null,
+     "index": null,
+     "antwort": 598,
+     "rechnung": "6*100-2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Plaettchenzahl als Figurennummer eingesetzt"
+    }
+   ],
    "aufgabe": {
     "l": "muster",
     "t": "muster",
@@ -640,7 +811,7 @@
     "o": {
      "index": 0
     },
-    "h": "Welche Zahl müsste durch 3 teilbar sein, damit n eine ganze Zahl wird?",
+    "h": "Setze 60 in den Term ein und löse nach n auf.",
     "w": "Aus 3n + 1 = 60 folgt 3n = 59. Das ist nicht durch 3 teilbar, es gibt also keine solche Figur. Figur 20 hat 3 · 20 + 1 = 61 Plättchen."
    }
   },
@@ -651,8 +822,8 @@
    "stufe": 1,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.algebra.term",
+   "regel_name": "Term",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -668,7 +839,7 @@
     "a": [
      "für den Preis der Anfahrt",
      "für die Zahl der Stunden",
-     "für den Preis bei einer Stunde",
+     "für den Preis bei null Stunden",
      "für den Preis je Stunde"
     ],
     "o": {
@@ -685,8 +856,8 @@
    "stufe": 2,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.ausmultiplizieren",
+   "regel_name": "Ausmultiplizieren und Ausklammern",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -719,8 +890,8 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {
@@ -734,10 +905,10 @@
      "text": "Ein Term für eine Fläche lautet 12 · 9 − 2 · x · 6. Erkläre, wie dieser Term entstanden ist."
     },
     "a": [
-     "Von der Fläche 12 · 9 wird ein Streifen der Breite x und der Höhe 12 abgezogen.",
-     "Von der ganzen Fläche 12 · 9 werden zwei Streifen der Breite x und der Höhe 6 abgezogen.",
+     "Von der Fläche 12 · 9 wird ein Streifen abgezogen, x breit und 12 hoch.",
+     "Von der Fläche 12 · 9 werden zwei Streifen abgezogen, je x breit und 6 hoch.",
      "Zwei Rechtecke mit den Seiten x und 6 werden zur Fläche 12 · 9 addiert.",
-     "Die Fläche 12 · 9 wird zweimal um x verkleinert."
+     "Die Fläche 12 · 9 wird zweimal um die Breite x verkleinert."
     ],
     "o": {
      "index": 1
@@ -753,8 +924,8 @@
    "stufe": 3,
    "typ": "Schulsprache",
    "antwortform": "auswahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
    "zaehlt": "ja",
    "fehlbilder": [],
    "aufgabe": {

@@ -1,0 +1,1632 @@
+{
+ "band": 3,
+ "aufbau_der_lektion": "Jede Lektion umfasst 4 Seiten ab der Startseite laut Inhaltsverzeichnis (S+0 Sachinformation mit Zusatztext und 1-2 unnummerierten Diskussionsaufgaben; S+1 'Wortschatz und Grammatik' mit Erschliessungsaufgaben a, b, c ... unter Kennungen W/G1/G2; S+2 'Übungen' mit den nummerierten Hauptuebungen; S+3 Lesetext mit Aufgaben a, b, c ... davor/danach). Uebungsseite = Startseite + 2. Symbole: W/G1/G2/G3/Z = Kennungen im Kasten links (Wortschatz, Grammatik-Schritt, Zusatz); Zauberstab = Hinweissymbol (Bedeutung im Buch nicht geprueft); (L) = Hinweis bei Teilaufgabe.",
+ "lektionen": [
+  {
+   "nr": 51,
+   "uebungsseite": 12,
+   "hoechste_nummer": 10,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) Wörter aus zwei Listen nach KNG sinnvoll zu Wendungen kombinieren; b) Mischtext mit möglichst vielen Wendungen verfassen",
+     "thema": "Lernwortschatz der Lektion (Adjektive+Substantive)",
+     "symbole": "W; Zauberstab bei b",
+     "loesungsart": "zuordnen / frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Präfixe und Verben zu Komposita zusammensetzen (Regeln S.134) und deutsche Bedeutungen nennen",
+     "thema": "Wortbildung: Präfixe + Verben",
+     "symbole": "",
+     "loesungsart": "Form bilden / zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Wortgruppen nach Positiv, Komparativ, Superlativ sortieren und übersetzen",
+     "thema": "Steigerung der Adjektive",
+     "symbole": "G1; Zauberstab",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Superlative aus einer Liste herausfinden; b) passende Begriffe zur Beschreibung des Olympieions auswählen",
+     "thema": "Superlativ erkennen, Wortschatz Bauwerk",
+     "symbole": "",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Lateinischen Athener-Monolog übersetzen, dabei Steigerungsformen richtig wiedergeben",
+     "thema": "Komparativ/Superlativ im Satz übersetzen",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Aus Wortliste alle Adverbien auswählen (Adjektiv oder Adverb?)",
+     "thema": "Adverbien erkennen",
+     "symbole": "G2; Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Zu den Adverbien aus Ü6 Komparative und Superlative bilden",
+     "thema": "Steigerung der Adverbien",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Wortliste die Adverbien auswählen und nach Steigerungsstufen ordnen",
+     "thema": "Adverbien: Positiv/Komparativ/Superlativ",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / zuordnen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "a) Lateinischen Römer-Text (4 Sätze) bearbeiten, Aufgabenstellung nur als Titel; b) Satz umformen: sunt durch agunt, Adjektive zu Adverbien; c) übersetzen mit Steigerungsformen",
+     "thema": "Adjektiv vs. Adverb, Steigerung",
+     "symbole": "(L) bei b und c",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "a) olympisches Motto auf der Medaille übersetzen; b) eigenes Motto aus lateinischen Komparativen bilden",
+     "thema": "Komparativ im Motto, Olympia",
+     "symbole": "Z",
+     "loesungsart": "übersetzen / frei schreiben"
+    }
+   ],
+   "textaufgaben": [
+    "S.13 Lesetext 'Die Athener – Freunde oder Feinde?': a) Adjektive in Komparativ/Superlativ samt Bezugswort angeben, Vermutungen zu Pisos Vorwürfen (Z.1-15); b) zentralen wiederkehrenden Begriff (Z.20-24) angeben und erschließen; c) am Text belegen, dass Germanicus das Imperium idealisiert, sein Verhältnis zu den Griechen erläutern, aus Pisos Sicht Stellung nehmen; d) Inschriften am Hadrianstor recherchieren und erläutern; e) diskutieren, ob das Monument Symbol geglückter Integration ist",
+    "S.10 Sachinformation (unnummeriert 1-2): 1 Diskussion Pamphilos oder Kallikrates; 2 Diskussion Architektur als Symbol der Zugehörigkeit",
+    "S.11 Wortschatz und Grammatik: W a-b, G1 c-f, G2 g-j Erschließungsaufgaben (nicht als Hauptübungen gezählt)"
+   ],
+   "unklar": "Ü9a hat nur Titel als Aufgabenstellung (vermutlich übersetzen). Bedeutung des Zauberstab-Symbols im Buch nicht geprüft.",
+   "anzahl": 10
+  },
+  {
+   "nr": 52,
+   "uebungsseite": 16,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Fettgedruckte Fremdwörter durch lateinische Ursprungswörter erklären",
+     "thema": "Wortschatz: Wurzeln/Fremdwörter",
+     "symbole": "W",
+     "loesungsart": "zuordnen / erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Zu sieben lateinischen Wörtern Wörter mit ähnlicher Bedeutung nennen",
+     "thema": "Wortfeld/Synonyme",
+     "symbole": "",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "In vier Steigerungsreihen die unpassende Form finden und die richtige bilden",
+     "thema": "Unregelmäßige Komparation",
+     "symbole": "G1; Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) aus Kasten nur die Adverbien wählen; b) Lücken mit vier Adverbien füllen und übersetzen",
+     "thema": "Adverbien, unregelmäßige Steigerung",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / ergänzen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Lückentext durch Komparativ/Superlative der hervorgehobenen Formen ergänzen, dann übersetzen",
+     "thema": "Komparation im Text",
+     "symbole": "(L)",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) Senatoren-Sätze übersetzen; b) Ablative des Vergleichs in quam-Ausdrücke umformen",
+     "thema": "Ablativ des Vergleichs",
+     "symbole": "G2",
+     "loesungsart": "übersetzen / umformen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) nach Muster Slogans mit Tiernamen und Komparativ/Superlativ erstellen; b) fehlende Superlative bilden",
+     "thema": "Steigerung, Tiernamen",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben / Form bilden"
+    }
+   ],
+   "textaufgaben": [
+    "S.17 Lesetext 'Gallier in Toga?': a) Begriffe sammeln, die auf römischen Einfluss in Gallien hinweisen (Z.1-11); b) erschließen, um welchen Kulturbereich es geht, am Text belegen (Z.12-21); c) emotionale Verbindung der Kaiser zu Provinzialen mit Text und Abbildung erläutern; d) Beispiele für Kleidung als Zeichen kultureller Zugehörigkeit/Anstoß sammeln (Gruppenarbeit)"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 53,
+   "uebungsseite": 20,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zu acht Wörtern je ein Wort aus derselben Wortfamilie nennen",
+     "thema": "Wortschatz: Wortfamilien",
+     "symbole": "W",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "a) alle PFA-Formen aus Liste wählen, Infinitiv angeben; b) PFA passenden Bezugswörtern zuordnen, mit Relativsatz übersetzen",
+     "thema": "Partizip Futur Aktiv (PFA)",
+     "symbole": "G; Zauberstab",
+     "loesungsart": "auswählen / zuordnen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Deutsche Sätze mit PFA-Konstruktion (final) ins Lateinische übersetzen bzw. Sätze vervollständigen",
+     "thema": "PFA final",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) zu Verben passende PFA in KNG bilden, Ausdruck mit Relativsatz übersetzen; b) Ausdrücke den Themen Krieg/Frieden zuordnen",
+     "thema": "PFA bilden, Wortschatz Krieg/Frieden",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen / zuordnen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Zu Bezugswörtern passende Partizipien (PPP, PPA, PFA) bilden und übersetzen",
+     "thema": "Alle Partizipien im Überblick",
+     "symbole": "WH",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) lateinischen Druiden-Text: Partizipialausdrücke angeben, Bedeutung erschließen, übersetzen; b) Text mit Lesetext S.18 vergleichen",
+     "thema": "Partizipialkonstruktionen, Textvergleich",
+     "symbole": "(L) bei a",
+     "loesungsart": "übersetzen / vergleichen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Bedeutung von 'Abitur' aus der Form abiturus erschließen",
+     "thema": "Wortbildung/Fremdwort (PFA)",
+     "symbole": "Z",
+     "loesungsart": "erschließen / frei schreiben"
+    }
+   ],
+   "textaufgaben": [
+    "S.21 Lesetext 'Boudicca – eine Frau kämpft gegen Rom': a) Testament des Königs erschließen, Vermutungen zur Problematik (Z.1-2); b) Partizipien in zwei Gruppen (Abl. abs./PC) mit Bezugswort angeben, Vermutung zum weiteren Verlauf (Z.9-26); c) Vermutung aus b überprüfen; d) diskutieren, ob der Sieg über Boudicca für Kaiserpropaganda taugt"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 54,
+   "uebungsseite": 24,
+   "hoechste_nummer": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) Silben zu Wörtern zusammensetzen; b) weitere Vokabeln zum Thema Verabschiedung nennen",
+     "thema": "Wortschatz Abschied/Wortbildung",
+     "symbole": "W; Zauberstab bei a",
+     "loesungsart": "zuordnen / frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Abschiedsworte der Frau Ovids übersetzen (AcI mit Infinitiv Futur Aktiv)",
+     "thema": "Infinitiv Futur Aktiv, Nachzeitigkeit im AcI",
+     "symbole": "G1",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Bei Sätzen zu Ovids Verbannung den richtigen Infinitiv auswählen und übersetzen",
+     "thema": "Zeitverhältnis im AcI",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Sätze mit PFA + esse (Absichten) übersetzen",
+     "thema": "PFA mit esse (Futur-Umschreibung)",
+     "symbole": "G2",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Lateinischen Text über Medea übersetzen",
+     "thema": "PFA + esse, Textübersetzung",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Brief der Freunde Ovids übersetzen (Konjunktiv im Nebensatz mit Nachzeitigkeit)",
+     "thema": "Konjunktiv im Nebensatz: Nachzeitigkeit",
+     "symbole": "G3",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Mit Lernpartner über eigene Pläne auf Latein sprechen, mit Ausdrücken aus Kasten",
+     "thema": "PFA + esse für Pläne",
+     "symbole": "Z",
+     "loesungsart": "mündlich / frei schreiben"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Lateinischen Beispielsatz mit deutschem vergleichen, zwei Sätze entsprechend übersetzen",
+     "thema": "Relativsatz ohne Bezugswort (Hinweis H)",
+     "symbole": "H",
+     "loesungsart": "übersetzen / vergleichen"
+    }
+   ],
+   "textaufgaben": [
+    "S.25 Lesetext 'Ein Brief vom Ende der Welt': a) Ausdrücke zur Stimmung bei Ovids Abreise sammeln (Z.1-14); b) Ausdrücke zur Beschreibung des Exilorts sammeln (Z.15-22); c) Bild beschreiben, Atmosphäre mit zweitem Textabschnitt vergleichen; d) Begriffe barbarus und humanus aus griechisch-römischer Sicht erklären, Relativierung am letzten Satz zeigen; e) Zitat aus den Tristien (Verbannung nicht durch Richter angeordnet) mit Textstellen belegen und Rechtsauffassung erläutern"
+   ],
+   "unklar": "Symbol H (Bedeutung nicht geprüft). Ü3 Lösungsweg: Infinitiv aus drei Formen wählen.",
+   "anzahl": 8
+  },
+  {
+   "nr": 55,
+   "uebungsseite": 36,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zu zehn lateinischen Wörtern möglichst viele verwandte Wörter nennen",
+     "thema": "Wortfamilien",
+     "symbole": "W",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Aus Liste die Gerundium-Formen auswählen, Kasus und Bedeutung des Verbs angeben",
+     "thema": "Gerundium erkennen/bestimmen",
+     "symbole": "G1; (L); Zauberstab",
+     "loesungsart": "auswählen / bestimmen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Wendungen mit Gerundium passend zu Satzanfängen zuordnen und übersetzen",
+     "thema": "Gerundium im Satz",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Ausdrücke übersetzen; b) verwandte Verben zu fett gedruckten Substantiven nennen; c) Substantiv durch Gerundium ersetzen",
+     "thema": "Gerundium statt Substantiv",
+     "symbole": "",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) markierte Ausdrücke übersetzen; b) Sätze über Olympia-Besucher übersetzen",
+     "thema": "Gerundium, Erweitertes Gerundium (Gerundium mit Objekt)",
+     "symbole": "G2",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Lateinischen Ausdrücken deutsche Übersetzungen zuordnen, übrige ähnlich übersetzen",
+     "thema": "Gerundium in Wendungen (Genitiv)",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Hoffnungen der Athleten mit passenden Wendungen ergänzen und übersetzen; b) Bedeutung der olympischen Ringe recherchieren und Passung zu antiken Spielen erklären",
+     "thema": "Gerundium mit Objekt; Olympia",
+     "symbole": "Z",
+     "loesungsart": "ergänzen / übersetzen / recherchieren"
+    }
+   ],
+   "textaufgaben": [
+    "S.37 Lesetext 'Ein unerhörter Sieg in Olympia': a) alle Gerundien angeben, Inhalt erschließen, nur Sätze mit Gerundium übersetzen (Z.1-11); b) erschließen, in welcher Disziplin Nero im zweiten Teil antritt, Rolle der Richter ermitteln (Z.12-25); c) Begriff damnatio memoriae recherchieren, Bezug zu Z.10f. erklären; d) Nero anhand von Belegen charakterisieren"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 56,
+   "uebungsseite": 40,
+   "hoechste_nummer": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Fett gedruckte Fremdwörter auf lateinischen Ursprung zurückführen und Bedeutung erklären",
+     "thema": "Wortschatz: Fremdwörter",
+     "symbole": "W",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Aus Liste Wörter wählen, die zum Wirken des Asklepios passen",
+     "thema": "Wortfeld Heilung",
+     "symbole": "",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "In Vierergruppen die Verbform finden, die nicht zur Modus-Reihe passt, und begründen",
+     "thema": "Modusbestimmung (Konjunktiv/Indikativ)",
+     "symbole": "G1",
+     "loesungsart": "bestimmen / begründen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Patientenwünsche übersetzen, auf Tempus und Modus achten",
+     "thema": "Wunschsätze mit Konjunktiv (Imperfekt/Plusquamperfekt)",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Wunschsätze Votivtafel-Bildern zuordnen",
+     "thema": "Wunschsätze (Optativ), Votivgaben",
+     "symbole": "G2",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Wünsche mit passenden Wendungen aus Kasten übersetzen",
+     "thema": "Wunschsätze: utinam/velim",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Wünsche Sprechern zuordnen; b) unerfüllbare Wünsche aussortieren",
+     "thema": "Erfüllbare/unerfüllbare Wünsche",
+     "symbole": "(L)",
+     "loesungsart": "zuordnen / auswählen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Ü4 erfüllbare Wünsche auswählen und entsprechend formulieren",
+     "thema": "Wunschsätze umformulieren",
+     "symbole": "",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "a) Ausruf Apollons übersetzen; b) Situation recherchieren, in der Apollon so hilflos ist",
+     "thema": "Übersetzung, Mythos (Apollon)",
+     "symbole": "Z",
+     "loesungsart": "übersetzen / recherchieren"
+    }
+   ],
+   "textaufgaben": [
+    "S.41 Lesetext 'Ein Wunder in Epidauros?': a) aus Wünschen des Sextus und seiner Frau erschließen, wie beide zu Epidauros stehen (Z.1-12); b) Ausdrücke sammeln, ob der Schlaf im Abaton erfolgreich war (Z.13-20); c) Einstellungswandel des Sextus am Text belegen; d) zwei Sätze in Struktur und Aufbau vergleichen, Wirkung beschreiben; e) Diskussion in der Lerngruppe, Erklärungen für Heilungen"
+   ],
+   "unklar": "",
+   "anzahl": 9
+  },
+  {
+   "nr": 57,
+   "uebungsseite": 44,
+   "hoechste_nummer": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) Silben zu Wörtern zusammensetzen; b) die zum Wortfeld Weissagung passenden auswählen",
+     "thema": "Wortschatz Orakel/Weissagung",
+     "symbole": "W; Zauberstab bei b",
+     "loesungsart": "zuordnen / auswählen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "In Dreiergruppen die Form finden, die nicht zur Modus-Reihe passt, nennen und übersetzen",
+     "thema": "Modus erkennen (Konjunktiv Präsens Passiv)",
+     "symbole": "G1; Zauberstab",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Göttliche Gebote: Funktion des Konjunktivs bestimmen und Sätze übersetzen",
+     "thema": "Hortativ/Jussiv",
+     "symbole": "",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Verbote übersetzen; b) Sätze in den Prohibitiv setzen",
+     "thema": "Prohibitiv (ne + Konj. Perf., noli/nolite)",
+     "symbole": "",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Dialog über Orakelstätten (Delphi) übersetzen",
+     "thema": "Hortativ/Jussiv/Prohibitiv im Text",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) in Vierergruppen die unpassende Form von aliquis/aliqui finden; b) alle Formen von aliquis/aliqui auswählen und nach KNG bestimmen",
+     "thema": "Indefinitpronomen aliquis/aliqui",
+     "symbole": "G2; Zauberstab",
+     "loesungsart": "bestimmen / auswählen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Orakelsprüche übersetzen; b) Personen zuordnen (Empfänger, Bezug); c) nach Muster Fragen/Antworten mit aliquis bilden; d) Sätze übersetzen",
+     "thema": "aliquis, quis, Orakelsprüche",
+     "symbole": "",
+     "loesungsart": "übersetzen / zuordnen / Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Doppeldeutigen Orakelspruch an Pyrrhus je Zeile zweifach gegensätzlich übersetzen",
+     "thema": "Mehrdeutigkeit (AcI/Satzglieder)",
+     "symbole": "Z",
+     "loesungsart": "übersetzen / frei schreiben"
+    }
+   ],
+   "textaufgaben": [
+    "S.45 Lesetext 'Wo ist der Mittelpunkt der Welt?': a) Hortative und Jussive mit Subjekten und Akkusativobjekten angeben und übersetzen (Z.1-9); b) alle Prädikate mit Aufforderung angeben und übersetzen (Z.10-25); c) recherchieren, von welchem Punkt in Rom aus die Meilen gezählt wurden; d) Skizze des mythischen Weltbilds mit Mittelpunktbestimmung durch die zwei Adler; e) römische und griechische Mittelpunktsgeschichte vergleichen und zu einer Aussage Stellung nehmen"
+   ],
+   "unklar": "",
+   "anzahl": 8
+  },
+  {
+   "nr": 58,
+   "uebungsseite": 48,
+   "hoechste_nummer": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zu Wörtern aus L57/58 je ein verwandtes Wort nennen und beide Bedeutungen angeben",
+     "thema": "Wortfamilien",
+     "symbole": "W; Zauberstab",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "a) Deponentien passenden Partner-Verben zuordnen; b) Partnerformen als Deponens bilden; c) Deponensformen übersetzen",
+     "thema": "Deponentien (Wortschatz + Formen)",
+     "symbole": "W/G1",
+     "loesungsart": "zuordnen / Form bilden / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Deutschen Lückentext mit passenden Deponentien füllen",
+     "thema": "Deponentien im Kontext (Cumae)",
+     "symbole": "",
+     "loesungsart": "zuordnen / ergänzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Beschreibungen einer bekannten Kultstätte zuweisen (Orakel Delphi)",
+     "thema": "Deponentien im Text, Kultstätten",
+     "symbole": "Zauberstab",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Deponentien in Formenliste nennen, Tempus bestimmen; b) ausgewählte Formen übersetzen",
+     "thema": "Deponentien: Formen und Tempus",
+     "symbole": "G2; Zauberstab",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) Formen übersetzen und in Lückentext einfügen; b) Text übersetzen; c) Namen des Königs nennen, Verkauf erklären",
+     "thema": "Deponentien im Text (Sibylle)",
+     "symbole": "(L) bei b",
+     "loesungsart": "übersetzen / ergänzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Passende Bedeutungen von conficere zu Wortgruppen erschließen",
+     "thema": "Wortschatz: conficere",
+     "symbole": "WH",
+     "loesungsart": "erschließen / zuordnen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "a) Bedeutungen von cum in Sätzen nennen; b) weitere Bedeutungen von cum nennen",
+     "thema": "cum: viele Bedeutungen",
+     "symbole": "",
+     "loesungsart": "erschließen / frei schreiben"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Partnerarbeit: nach Muster von Ü2 eigene Aufgabe mit Deponentien entwickeln (Präsens- und Perfektstamm)",
+     "thema": "Deponentien, Aufgaben erfinden",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben / mündlich"
+    }
+   ],
+   "textaufgaben": [
+    "S.49 Lesetext 'Das Schweigen der Seherin': a) Reden von Apollon und Sibylle (Z.1-9) untersuchen, an lateinischen Begriffen zeigen, dass beide unterschiedliche Absichten verfolgen; b) zweiten Satz (Tamen ..., Z.15-16) übersetzen und Vermutungen zum Problem entwickeln; c) Aufbau beider Textteile vergleichen, Unterschiede am Inhalt erklären; d) beurteilen, ob Michelangelos Sibylle zum Text passt"
+   ],
+   "unklar": "",
+   "anzahl": 9
+  },
+  {
+   "nr": 59,
+   "uebungsseite": 60,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Lateinischen Umschreibungen passende Vokabeln zuordnen (zwei bleiben übrig)",
+     "thema": "Lernwortschatz",
+     "symbole": "W",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Aus Sprecheraussagen erschließen, welcher Kaiser jeweils spricht",
+     "thema": "Deponentien im Text, Kaiserwissen",
+     "symbole": "",
+     "loesungsart": "erschließen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "a) vier Nicht-Deponens-Formen auswählen und übersetzen; b) Konjugation der Deponentien bestimmen und Form übersetzen",
+     "thema": "Deponentien: Formen, Konjugation",
+     "symbole": "W/G1",
+     "loesungsart": "auswählen / bestimmen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Formen übersetzen und bedeutungsgleiche Formen aus Kasten zuordnen",
+     "thema": "Deponentien/Aktiv-Entsprechungen",
+     "symbole": "",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Grüne Verben im Text durch angegebene Deponentien ersetzen und übersetzen",
+     "thema": "Deponentien einsetzen",
+     "symbole": "",
+     "loesungsart": "umformen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Partizipialausdrücke im Text angeben und den Text übersetzen",
+     "thema": "Partizipialkonstruktionen (PC/Abl. abs.)",
+     "symbole": "G2; (L)",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Zitate letzter Worte zwei Kaisern zuordnen durch Recherche und Passung erklären",
+     "thema": "Kaiser, Textverständnis",
+     "symbole": "Z",
+     "loesungsart": "recherchieren / erklären"
+    }
+   ],
+   "textaufgaben": [
+    "S.61 Lesetext 'Ist der Kaiser wahnsinnig?': a) Ausdrücke zusammenstellen, die zur Charakterisierung als Halsabschneider passen (Z.1-9); b) Ausdrücke zur Charakterisierung als Versager (Z.10-19); c) Z.6-9 ungewöhnliche Wünsche erklären; d) Vermutungen, welche Äußerungen/Taten bewiesen oder Gerüchte sind, durch Recherche prüfen; e) Münzinschrift erschließen und Berechtigung des Lobs prüfen; f) im Internet nach Video über Caligulas Luxusschiffe recherchieren"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 60,
+   "uebungsseite": 64,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Bedeutung (und bei Verben Infinitiv) von Wortpaaren ähnlich aussehender Vokabeln nennen",
+     "thema": "Wortschatz: Verwechslungsgefahr",
+     "symbole": "W",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Fehlende Vokale in Verbformen ergänzen und Bedeutungen nennen",
+     "thema": "Semideponentien/Verben, Wortbildung",
+     "symbole": "G1; Zauberstab",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Aus Formenangeboten jeweils die Perfektstammform wählen und so den Namen des Kaisers ermitteln",
+     "thema": "Perfektstamm, Semideponentien",
+     "symbole": "",
+     "loesungsart": "auswählen / Rätsel"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) bei grünen Verben Deponens oder Semideponens bestimmen und Stammformen nennen; b) Text übersetzen",
+     "thema": "Semideponentien: Stammformen",
+     "symbole": "",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Rede eines Römers übersetzen, quidam passend wiedergeben (Kasten hilft); b) Formen von quidam im anderen Numerus angeben",
+     "thema": "Indefinitpronomen quidam",
+     "symbole": "G2; (L) bei a",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "In Gruppen Bauwerke Domitians recherchieren und in der Lerngruppe präsentieren",
+     "thema": "Realien: Domitians Bauten",
+     "symbole": "Z",
+     "loesungsart": "recherchieren / mündlich"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Wendungen zum Sachfeld Recht/Gericht auswählen und übersetzen; b) die auch zu heutigem Recht passenden auswählen",
+     "thema": "Wortschatz Recht, römisches Recht",
+     "symbole": "H",
+     "loesungsart": "auswählen / übersetzen"
+    }
+   ],
+   "textaufgaben": [
+    "S.65 Lesetext 'Soll ich die Christen hinrichten lassen?': a) Person, Numerus, Tempus der Hauptsatzprädikate angeben, erschließen, was Plinius dem Kaiser berichtet (Z.2-10); b) Ausdrücke zusammenstellen, die Anordnungen des Kaisers enthalten, auf Modus achten (Z.12-22); c) erklären, worauf Trajan am Schluss anspielt; d) Vorgehen des Plinius beurteilen; e) am Text zeigen, dass Plinius als Richter ein juristisches Vorgehen einhält; f) Bedeutung zweier Rechtsgrundsätze erschließen und Textstellen zuordnen; g) recherchieren, warum der Fisch ein Zeichen der Christen wurde"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 61,
+   "uebungsseite": 68,
+   "hoechste_nummer": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Fünf Wortpaare: Bedeutung jeweils einem Wort zuordnen, Bedeutung der übrigen nennen",
+     "thema": "Wortschatz: Verwechslungsgefahr",
+     "symbole": "W; Zauberstab",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Wörter auf möglichst viele bekannte Bestandteile zurückführen (Regeln S.134)",
+     "thema": "Wortbildung: Präfixe/Bestandteile",
+     "symbole": "",
+     "loesungsart": "erklären / frei schreiben"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Aus Wortliste alle Genitive und Ablative auswählen, Grundform und Bedeutung nennen",
+     "thema": "Kasus erkennen (Genitiv/Ablativ)",
+     "symbole": "WH; Zauberstab",
+     "loesungsart": "auswählen / bestimmen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Lebensregeln Mark Aurels übersetzen und Kasusfunktion der markierten Formen nennen",
+     "thema": "Genitiv: Funktionen (Gen. qualitatis etc.)",
+     "symbole": "",
+     "loesungsart": "übersetzen / bestimmen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Text übersetzen, Namen ergänzen, grüne Wendungen treffend wiedergeben; b) Zuordnung begründen",
+     "thema": "Genitiv/Ablativ der Beschaffenheit",
+     "symbole": "G1; (L) bei a und b",
+     "loesungsart": "übersetzen / ergänzen / begründen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) Soldatenfragen im Lager übersetzen; b) Aussagen nach Stimmungen ordnen (zuversichtlich/skeptisch)",
+     "thema": "Fragesätze (Fragearten)",
+     "symbole": "G2",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Ausdrücke aus Kasten in den Genitiv setzen, sinnvoll zu Sätzen zuordnen und übersetzen",
+     "thema": "Genitivus partitivus (Superlativ + Genitiv)",
+     "symbole": "",
+     "loesungsart": "Form bilden / zuordnen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Namenliste und Eigenschaftenliste sinnvolle Sätze bilden",
+     "thema": "Genitiv der Beschaffenheit, Personenmerkmale",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben / zuordnen"
+    }
+   ],
+   "textaufgaben": [
+    "S.69 Lesetext 'Rettung von oben': a) Ausdrücke sammeln, mit denen Donatus seine Soldaten charakterisiert (Z.1-12); b) wundersame Rettung auf der Abbildung mithilfe des Textes erläutern (Z.13-22); c) Mark Aurel im Text charakterisieren und mit Vorwissen vergleichen; d) Verhalten Mark Aurels zu Christenverfolgungen recherchieren, Vermutung zur Absicht der Geschichte entwickeln"
+   ],
+   "unklar": "Grammatikthemen bei L58-L61 teils aus Aufgabeninhalt abgeleitet, nicht mit Grammatikseite abgeglichen.",
+   "anzahl": 8
+  },
+  {
+   "nr": 62,
+   "uebungsseite": 72,
+   "hoechste_nummer": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Fehlende Vokale in Wörtern ergänzen und übersetzen (Vokalanzahl vorgegeben)",
+     "thema": "Lernwortschatz",
+     "symbole": "W; Zauberstab",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Lateinischen Wörtern ihre neue christliche Bedeutung zuordnen (eine bleibt übrig)",
+     "thema": "Wortschatz: Bedeutungswandel im Christentum",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Verbformen unterscheiden und bestimmen (Partizip, Gerund, Gerundiv u. a.)",
+     "thema": "nd-Formen und andere Verbformen unterscheiden",
+     "symbole": "WH",
+     "loesungsart": "bestimmen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Passende Gerund-Formen in Lücken einsetzen und übersetzen",
+     "thema": "Gerundium",
+     "symbole": "",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Wendungen entscheiden, ob Gerund oder Gerundiv, begründen und übersetzen",
+     "thema": "Gerundium vs. Gerundivum",
+     "symbole": "G; Zauberstab",
+     "loesungsart": "bestimmen / begründen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Text über Konstantin und Religionsfrieden übersetzen",
+     "thema": "Gerundiv/Gerundium im Text",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Präposition/Substantiv-Kombinationen mit nd-Formen zusammenfügen und übersetzen",
+     "thema": "Gerundiv-Verbindungen (ad/in/causa)",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Inschrift des Konstantinsbogens zusammenstellen, wer ihn weihte, welche Adjektive der Kaiser trägt, welchen Begriff Maxentius abwertet",
+     "thema": "Inschrift lesen und auswerten",
+     "symbole": "Z",
+     "loesungsart": "erschließen / auswählen"
+    }
+   ],
+   "textaufgaben": [
+    "S.73 Lesetext 'Kaiser Konstantin baut ein zweites Rom': a) graphische Analyse des Satzgefüges Z.4-8 mit passender Methode (S.80); b) alle Gerundivkonstruktionen zusammenstellen, Inhalt erschließen, Vermutungen über Konstantins Ziele (Z.13-21); c) Aussage zu Konstantins politischem Kalkül am Text erläutern, Bibelstelle einbeziehen; d) erörtern, ob Rubens christliche oder heidnische Aspekte in den Vordergrund stellt; e) Bauwerke Konstantins in Rom recherchieren"
+   ],
+   "unklar": "",
+   "anzahl": 8
+  },
+  {
+   "nr": 63,
+   "uebungsseite": 76,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zu Wortpaaren Grundform und Bedeutung nennen (ähnlich aussehende Formen)",
+     "thema": "Lernwortschatz: Verwechslungsgefahr",
+     "symbole": "W",
+     "loesungsart": "bestimmen / frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Großbuchstaben-Text ohne Worttrennung in moderne Schrift mit Wortgrenzen übertragen und Wörter übersetzen",
+     "thema": "Wortschatz, Wörter erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "umschreiben / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "a) Sätze erst ohne die grünen Wörter übersetzen (Frage nach dem Was); b) komplett übersetzen (Frage nach dem Wer)",
+     "thema": "Gerundiv: persönliche/unpersönliche Konstruktion (Passiver Nec.)",
+     "symbole": "G1",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Satz in einen mit prädikativem Gerundivum umwandeln, richtige Bausteine auswählen",
+     "thema": "Gerundivum prädikativ",
+     "symbole": "",
+     "loesungsart": "auswählen / umformen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Rede übersetzen, persönliche oder unpersönliche Gerundivkonstruktion angeben; b) weitere Sätze übersetzen",
+     "thema": "Gerundivkonstruktion persönlich/unpersönlich",
+     "symbole": "",
+     "loesungsart": "übersetzen / bestimmen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Aussagen über Karl den Großen übersetzen und durch Recherche auf Richtigkeit prüfen",
+     "thema": "Gerundivum (Attribut/Prädikativ), Karl der Große",
+     "symbole": "G2; (L)",
+     "loesungsart": "übersetzen / recherchieren"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Karls Monogramm entschlüsseln (alle Buchstaben seines lateinischen Namens)",
+     "thema": "Wortschatz/Namen, Rätsel",
+     "symbole": "Z",
+     "loesungsart": "erschließen / frei schreiben"
+    }
+   ],
+   "textaufgaben": [
+    "S.77 Lesetext 'Lässt Karl der Große den Himmel einstürzen?': a) Informationen zur Irminsul zusammenstellen, Karls Vorgehen begründen (Z.1-11); b) Begriffe aus dem Text den Sachfeldern 'Wahrer Glaube' und 'heidnischer Aberglaube' zuordnen (Z.12-20); c) in Gruppen mögliche Reaktionen der Soldaten Karls und der Sachsen formulieren; d) erläutern, inwiefern Religion politisch instrumentalisiert werden kann, weitere Beispiele sammeln"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 64,
+   "uebungsseite": 88,
+   "hoechste_nummer": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) lateinische Vokabeln zu einem Bild (Himmel, Erde, Natur) angeben; b) das entstandene Wortfeld erweitern",
+     "thema": "Wortschatz Natur/Wortfeld",
+     "symbole": "W",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Zu Wörtern mit Herz-Symbol den fehlenden Partner (Nomen/Verb vom gleichen Stamm) ergänzen",
+     "thema": "Wortbildung: Nomen und Verb",
+     "symbole": "",
+     "loesungsart": "ergänzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Zu Wörtern je ein bedeutungsähnliches Wort aus dem Wortschatz 63 nennen",
+     "thema": "Synonyme",
+     "symbole": "",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Aus Formenliste alle Formen von fieri auswählen und übersetzen",
+     "thema": "Verb fieri",
+     "symbole": "G1; Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Sätze der Philosophen übersetzen, fieri passend wiedergeben; b) Aussage Heraklits unter drei Philosophen zuordnen",
+     "thema": "fieri im Text, Philosophen",
+     "symbole": "",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Geschichte über Heraklit übersetzen",
+     "thema": "Textübersetzung (fieri, Philosophie)",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Lücken mit quanta/quali/quot füllen und übersetzen; b) Text über Pythagoras' Lehre weiter übersetzen",
+     "thema": "Korrelative Pronomina (tantus–quantus, talis–qualis, tot–quot)",
+     "symbole": "G2; (L) bei b",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Zwei lateinische Sprüche mit Lernpartner diskutieren",
+     "thema": "Sprichwörter, fieri",
+     "symbole": "Z",
+     "loesungsart": "mündlich / übersetzen"
+    }
+   ],
+   "textaufgaben": [
+    "S.89 Lesetext 'Thales und der Beginn des Denkens': a) Begriffe eines Sachfeldes in Z.1-12 nennen, Sachfeld angeben, erklären, inwiefern es zu Thales passt; b) graphische Analyse des Satzgefüges Z.14f.; c) am Text belegen, dass Philosophie und Naturwissenschaft in der Antike nicht getrennt waren; d) recherchieren, welche Antworten moderne Wissenschaften auf Fragen in Z.5-6 geben; e) Situationen sammeln, in denen 'Erkenne dich selbst' hilfreich ist; f) Thales' Aussage auf Karikatur beziehen, Vermutungen zur Beurteilung durch Naturphilosophen"
+   ],
+   "unklar": "Ü2 verwendet Herz-Symbol als Platzhalter für gemeinsamen Wortstamm.",
+   "anzahl": 8
+  },
+  {
+   "nr": 65,
+   "uebungsseite": 92,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) verwandte Vokabeln aus aktueller Lektion zuordnen; b) aus vorheriger Lektion zuordnen; c) Verwandtschaft an Bedeutungen erklären",
+     "thema": "Wortfamilien",
+     "symbole": "W",
+     "loesungsart": "zuordnen / erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Lateinischen Sprichwörtern deutsche Entsprechung zuordnen und selbst übersetzen",
+     "thema": "Korrelativ/Je-desto-Sätze, Sprichwörter",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Aus je zwei Formen die richtige Übersetzung auswählen und Form bestimmen",
+     "thema": "Perfektpräsentia (consuevi, memini, odi, novi)",
+     "symbole": "G1",
+     "loesungsart": "auswählen / bestimmen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Entsprechende Formen der Perfektpräsentien bilden und übersetzen",
+     "thema": "Perfektpräsentia: Formen",
+     "symbole": "Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Gerüchte der Athener in Sprechblasen übersetzen",
+     "thema": "Nominativus cum Infinitivo (NcI)",
+     "symbole": "G2",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Aus Formangeboten (Aktiv/Passiv) auswählen und übersetzen",
+     "thema": "dicitur/videtur: NcI, Passiv",
+     "symbole": "(L)",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Fremdwörter erschließen und 'Sokratische Wende' mit Ciceros Aussage erklären",
+     "thema": "Wortschatz, Philosophiegeschichte",
+     "symbole": "H",
+     "loesungsart": "erschließen / erklären"
+    }
+   ],
+   "textaufgaben": [
+    "S.93 Lesetext 'Sokrates und der Sophist: Kann man das Gute lernen?': a) Stellen angeben, an denen Protagoras Bildung als Investition äußert (Z.1-11); b) Spezialgebiet des Protagoras erschließen, Belegstellen angeben (Z.12-19); c) Gedanken des jungen Mannes formulieren; d) begründen, dass sophistische Ausbildung auch für Werbefachleute geeignet wäre; e) erläutern, was Sokrates und Protagoras unter virtus verstehen, in der Lerngruppe diskutieren; f) Rechtsverständnis des Sokrates erläutern und Stellung nehmen"
+   ],
+   "unklar": "Ü1c, Ü2-Teilzuordnung (a, b, c) sind Zuordnungen innerhalb einer Aufgabe, nicht als eigene Aufgaben gezählt.",
+   "anzahl": 7
+  },
+  {
+   "nr": 66,
+   "uebungsseite": 96,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zu Wörtern der Lektion das lateinische Gegenteil nennen",
+     "thema": "Wortschatz: Gegensätze",
+     "symbole": "W",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Englische Wörter auf lateinisches Ursprungswort zurückführen, Bedeutung angeben",
+     "thema": "Fremd-/Lehnwörter (Englisch)",
+     "symbole": "",
+     "loesungsart": "erklären / zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "a) Pronomina bestimmen, auf Grundform zurückführen, Bedeutung angeben; b) die zwei Nicht-Pronomina nennen",
+     "thema": "Relativ-, Indefinit- und Interrogativpronomina",
+     "symbole": "G1; Zauberstab bei a",
+     "loesungsart": "bestimmen / auswählen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Sätze Mark Aurels übersetzen; b) Sätzen stoische Aussagen zuordnen",
+     "thema": "Verallgemeinernde Relativpronomina (quicumque, quamcumque)",
+     "symbole": "",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Sätze über Geld und Glück übersetzen, Nebensinn der Relativsätze beachten",
+     "thema": "Relativsätze mit Nebensinn (Konjunktiv)",
+     "symbole": "G2; (L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) Wendungen zum Sachfeld Seefahrt auswählen und begründen; b) bildliche Wendungen nennen; c) in Gruppen weitere bildliche Ausdrücke sammeln",
+     "thema": "Wortschatz Seefahrt, übertragene Bedeutung",
+     "symbole": "H",
+     "loesungsart": "auswählen / frei schreiben"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Aus zwei Seneca-Zitaten das ansprechendere wählen und Entscheidung begründen",
+     "thema": "Zitate Senecas, Textverständnis",
+     "symbole": "Z",
+     "loesungsart": "übersetzen / begründen"
+    }
+   ],
+   "textaufgaben": [
+    "S.97 Lesetext 'Man muss philosophieren!': a) belegen, dass Seneca den ersten Abschnitt fast wie einen Dialog gestaltet (Z.1-14); b) Ausdrücke sammeln, die zu stoischer Lebensführung passen (Z.15-25); c) mittelalterliche Illustration beschreiben, Vorstellung vom Leben erklären, mit Text abgleichen; d) Stilmittel Personifikation an Bild und Text belegen; e) diskutieren, wie der Mensch in der Abbildung gestaltet sein müsste, wenn er stoisch handelte"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  },
+  {
+   "nr": 67,
+   "uebungsseite": 100,
+   "hoechste_nummer": 6,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "In Vierergruppen das Wort finden, das nicht zur Wortart passt, begründen, alle übersetzen",
+     "thema": "Wortarten unterscheiden (Verb, Konjunktion, Pronomen)",
+     "symbole": "W; Zauberstab",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Mehrdeutige Wörter je nach Satz passend übersetzen",
+     "thema": "Mehrdeutigkeit (actio, iactare, insequi)",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Argumente von Petrus und Erwiderungen Ciceros übersetzen und zuordnen; b) Konjunktiv Präsens bzw. Perfekt der grünen Verben bilden",
+     "thema": "Konjunktiv in indirekter Rede/AcI-Sätzen, Verbformen",
+     "symbole": "G1",
+     "loesungsart": "übersetzen / zuordnen / Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Ergänzte Fragen im Dilemma-Dialog übersetzen (Konjunktiv der Frage); b) Fragen übersetzen",
+     "thema": "Deliberativ/Konjunktiv in Fragesätzen",
+     "symbole": "G2",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Aus Kasten passende Ausdrücke für epikureischen Vortrag auswählen und Wahl begründen",
+     "thema": "Wortschatz Epikureismus",
+     "symbole": "H",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) Aussagen den Stoikern oder Epikureern zuordnen; b) angeben, welcher Schule man eher angehören würde",
+     "thema": "Philosophenschulen, Textverständnis",
+     "symbole": "Z",
+     "loesungsart": "zuordnen / begründen"
+    }
+   ],
+   "textaufgaben": [
+    "S.101 Lesetext 'Glück im Garten Epikurs': a) abstrakte Substantive zusammenstellen, Vermutungen zu ihrem Verhältnis (Z.1-12); b) Grundangst des Menschen erschließen durch häufigstes Sachfeld (Z.13-22); c) erläutern, inwiefern der mittelalterliche Buchmaler die Lehre Epikurs missversteht; d) zeigen, dass Stoiker und Epikureer dasselbe Ziel verfolgen, Vergleich mit Lesetext 66, Hinweise aus beiden Lektionen sammeln"
+   ],
+   "unklar": "Ü3 und Ü4: Grammatikthemen aus Aufgabeninhalt abgeleitet (Konjunktiv-Verwendungen), nicht mit Grammatikseite abgeglichen.",
+   "anzahl": 6
+  },
+  {
+   "nr": 68,
+   "uebungsseite": 104,
+   "hoechste_nummer": 7,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "a) Silben zu Wörtern kombinieren; b) Wörter auswählen, die man mit Humanismus/Renaissance verbinden kann",
+     "thema": "Wortschatz Humanismus",
+     "symbole": "W",
+     "loesungsart": "zuordnen / auswählen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Neue lateinische Wortschöpfungen (Aedes Albae u. a.) in ihrer Bedeutung erschließen",
+     "thema": "Modernes Latein, Wortbildung",
+     "symbole": "Zauberstab",
+     "loesungsart": "erschließen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "a) Sprichwörter übersetzen, auf Stellung der Relativsätze achten; b) jedes Sprichwort mit eigenen Worten umschreiben",
+     "thema": "Relativsatz: Stellung (vorangestellt)",
+     "symbole": "G1",
+     "loesungsart": "übersetzen / frei schreiben"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Text eines Humanisten übersetzen",
+     "thema": "Relativsätze, Textübersetzung",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Rede der 'Pax' (Erasmus) übersetzen, verschiedene Übersetzungsmöglichkeiten nutzen",
+     "thema": "Übersetzungsmöglichkeiten (Relativsatz/Gerundiv usw.)",
+     "symbole": "G2; Zauberstab",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Lexikoneintrag zu animus/anima übersetzen und Unterschied erläutern",
+     "thema": "Humanistische Lexika, Wortschatz",
+     "symbole": "H",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Eigenen Namen nach humanistischem Muster latinisieren",
+     "thema": "Humanistennamen",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben"
+    }
+   ],
+   "textaufgaben": [
+    "S.105 Lesetext 'Ein großes Wunder: Der Mensch': a) erschließen, womit die Teile der Welt vor Erschaffung des Menschen bevölkert sind (Z.1-8); b) erschließen, was Gott dem Menschen nicht gegeben hat und welchen Platz er ihm einräumt (Z.9-17); c) griechische und Picos Version der Menschenerschaffung (B1 L16, Genesis 1) vergleichen; d) zwei Abbildungen vergleichen und begründen, welche besser zum Text passt; e) zeigen, dass sich das Menschenbild der Menschenrechtserklärung aus Mirandolas Text ableiten lässt"
+   ],
+   "unklar": "",
+   "anzahl": 7
+  }
+ ],
+ "zwischen_uebungen": [
+  {
+   "abschnitt": "Übungen 51–54 (Üben und Vertiefen)",
+   "seite": 29,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Substantive und Komparative/Adjektive paarweise nach KNG zuordnen und im Nominativ übersetzen",
+     "thema": "Steigerung, KNG-Kongruenz",
+     "symbole": "1 Punkt",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "a) Superlative aus Liste wählen, Positiv und Komparativ angeben; b) Ämter passenden Aussagen zuordnen und übersetzen",
+     "thema": "Superlativ, cursus honorum",
+     "symbole": "a: 1 Punkt; b: 2 Punkte",
+     "loesungsart": "auswählen / Form bilden / zuordnen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Adverbien steigern und Erzählungen eines Griechen und eines Galliers übersetzen",
+     "thema": "Steigerung der Adverbien",
+     "symbole": "3 Punkte",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Zwei Sentenzen (Horaz, Ovid) übersetzen und Bedeutung erklären",
+     "thema": "Superlativ/Komparativ in Sprüchen",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) PPP-Formen in PFA umwandeln; b) in Boudiccas Schlachtplan einsetzen und übersetzen",
+     "thema": "PPP -> PFA, Partizipien",
+     "symbole": "a: 2 Punkte; b: 3 Punkte",
+     "loesungsart": "Form bilden / ergänzen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "PFA-Formen passend in Zukunftsausblick der Stämme Britanniens einsetzen und übersetzen",
+     "thema": "PFA/Infinitiv Futur, AcI",
+     "symbole": "3 Punkte",
+     "loesungsart": "ergänzen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "a) Ovids Schwarzmalerei übersetzen; b) beschwichtigende Antworten übersetzen; c) frühere Aussagen als bestätigt erkennen (Vorzeitigkeit)",
+     "thema": "Konjunktiv im Nebensatz, Zeitverhältnis",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Englische Wörter auf lateinischen Ursprung zurückführen und Bedeutung erschließen",
+     "thema": "Fremd-/Lehnwörter",
+     "symbole": "2 Punkte; Flagge",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Aus Wortreihen das grammatikalisch unpassende Wort finden und begründen",
+     "thema": "Wortarten/Formen",
+     "symbole": "2 Punkte",
+     "loesungsart": "bestimmen / begründen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "a) Gegensatzpaare aus Liste bilden; b) lateinisches Gegenteil nennen",
+     "thema": "Wortschatz: Gegensätze",
+     "symbole": "a: 2 Punkte; b: 1 Punkt",
+     "loesungsart": "zuordnen / frei schreiben"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "a) PPP/PFA-Reihen ergänzen; b) passende Form wählen und übersetzen; c) Aussagen Sprechern zuordnen; d) quam-Ausdruck durch Ablativ des Vergleichs ersetzen",
+     "thema": "Partizipien, Ablativ des Vergleichs",
+     "symbole": "a: 2; b: 3; c: 1; d: 3 Punkte",
+     "loesungsart": "Form bilden / ergänzen / zuordnen / übersetzen"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "Mehrdeutige Verben/Adjektive (inducit, effert, amplam) je passend übersetzen",
+     "thema": "Wortschatz: Mehrdeutigkeit",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "a) Tempora bestimmen; b) Verben aus (a) ergänzen, übersetzen, Sprecher an Anfangsbuchstaben erraten",
+     "thema": "Konjunktiv Tempora",
+     "symbole": "WH; a: 1 Punkt; b: 2 Punkte",
+     "loesungsart": "bestimmen / ergänzen / übersetzen"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Aus Buchstabenkette ohne Wortgrenzen alle Passivformen finden und übersetzen",
+     "thema": "Passivformen erkennen",
+     "symbole": "WH; 1 Punkt; Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "a) fett gedruckte Wörter auf lateinischen Ursprung zurückführen; b) Lösung zu Proxima Centauri recherchieren",
+     "thema": "Fremdwörter",
+     "symbole": "2 Punkte",
+     "loesungsart": "erklären / recherchieren"
+    }
+   ],
+   "textaufgaben": [
+    "S.31 Lesetext 'Zukunftsvisionen nördlich der Alpen' (Lesen und Vertiefen): a) Begriffe zusammenstellen, die Zukunftsvisionen der Römer zeigen (Z.1-11); b) Problem des Lucius herausarbeiten, Gebäude angeben (Z.12-18); c) recherchieren, welche Versprechungen in Cambodunum erfüllt wurden; d) Brief eines Kelten an seine Familie über Besuch in Stadt und Thermen schreiben"
+   ],
+   "unklar": "Abschnitt umfasst S.29-31 (nicht nur S.29): S.29-30 'Üben und Vertiefen' mit Ü1-15 (gegliedert in 'Lektionen 51-52', '53-54', '51-54'); S.31 'Lesen und Vertiefen'. Punktesymbole (1-3 Punkte) vermutlich Schwierigkeitsstufen, Bedeutung nicht geprüft."
+  },
+  {
+   "abschnitt": "Übungen 55–58 (Üben und Vertiefen)",
+   "seite": 53,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Gegensatzpaare aus einer Wörterliste bilden",
+     "thema": "Wortschatz: Gegensätze",
+     "symbole": "1 Punkt",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "a) Text über eine Frau in Olympia übersetzen; b) passende Gerundform wählen, übersetzen, Namen der Frau über gelbe Buchstaben ermitteln",
+     "thema": "Gerundium",
+     "symbole": "a: 2 Punkte; b: 3 Punkte",
+     "loesungsart": "übersetzen / auswählen / Rätsel"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Wunschanfänge mit passenden Wunschsätzen verbinden und übersetzen",
+     "thema": "Wunschsätze (Konjunktiv)",
+     "symbole": "3 Punkte",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Deponentien aus Liste auswählen und übersetzen; b) übrige Formen nach Konjugation sortieren und bestimmen",
+     "thema": "Deponentien",
+     "symbole": "a: 1 Punkt, Zauberstab",
+     "loesungsart": "auswählen / bestimmen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "a) Sprüche nach Optativ, Jussiv, Prohibitiv, Hortativ sortieren und übersetzen; b) veraltete Sprüche aussortieren; c) übrige in Rangfolge bringen",
+     "thema": "Konjunktiv-Verwendungen (Wunsch/Aufforderung)",
+     "symbole": "a: 2 Punkte, Zauberstab; b: 1; c: 2",
+     "loesungsart": "zuordnen / übersetzen / frei schreiben"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Adjektivische Pronomina mit Bezugswort angeben und Delphi-Text übersetzen",
+     "thema": "Indefinitpronomen aliqui/aliquis",
+     "symbole": "2 Punkte",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Zu spanischen Substantiven das lateinische Substantiv und Bedeutungen angeben",
+     "thema": "Fremd-/Lehnwörter (Spanisch)",
+     "symbole": "1 Punkt; Flagge",
+     "loesungsart": "erklären / zuordnen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Partizip- und Gerundformen unterscheiden und Ausdrücke übersetzen",
+     "thema": "Partizip vs. Gerund",
+     "symbole": "1 Punkt",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Mehrdeutige Verben je Satz passend übersetzen",
+     "thema": "Wortschatz: Mehrdeutigkeit (continere, excedere, convenire)",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Mehrdeutige Verben je Satz passend übersetzen (attingere, deficere, mirari, vereri)",
+     "thema": "Wortschatz: Mehrdeutigkeit",
+     "symbole": "2 Punkte; Zauberstab",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Jedem Deponens eine Form gleicher Zeit/Modus/Person im Aktiv zuordnen, Konjugation nennen, übersetzen",
+     "thema": "Deponentien <-> Aktiv",
+     "symbole": "2 Punkte; Zauberstab",
+     "loesungsart": "zuordnen / bestimmen / übersetzen"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "a) Formen übersetzen; b) in Pythonsage einfügen; c) Text übersetzen oder nacherzählen; d) mit ähnlicher Gründungssage im Buch vergleichen",
+     "thema": "Verschiedene Formen im Text (Python/Delphi)",
+     "symbole": "a: 1; b: 2; c: 3; d: 3 Punkte",
+     "loesungsart": "übersetzen / ergänzen / vergleichen"
+    }
+   ],
+   "textaufgaben": [
+    "S.55 Lesetext 'Erlöst die Göttin Isis auch Esel?' (Lesen und Vertiefen): a) Wünsche des Lucius zusammenstellen, daraus erschließen, wie er sich fühlt (Z.1-7); b) Namen der Göttin und Orte ihrer Verehrung zusammenstellen (Z.8-21); c) Widersprüche in Mythen/Märchen im Text nachweisen; d) Aussagen zusammenstellen, die den Unterschied der antiken Religion zu Christentum/Judentum/Islam zeigen"
+   ],
+   "unklar": "Abschnitt umfasst S.53-55: S.53-54 'Üben und Vertiefen' (Ü1-12, gegliedert in 'Lektionen 55-56', '57-58', '55-58'); S.55 Lesetext. Punktesymbole (1-3 Punkte) vermutlich Schwierigkeitsstufen."
+  },
+  {
+   "abschnitt": "Übungen 59–63 (Üben und Vertiefen)",
+   "seite": 81,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Ähnlich aussehende Wörter unterscheiden und übersetzen",
+     "thema": "Wortschatz: Verwechslungsgefahr",
+     "symbole": "1 Punkt",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(Semi-)Deponentien aus Liste auswählen, übersetzen und Stammformen angeben",
+     "thema": "(Semi-)Deponentien",
+     "symbole": "1 Punkt; Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "a) markierte Formen bestimmen und Text über Caligula übersetzen; b) Semideponentien nennen, weiter übersetzen; c) Spitznamen Caligulas recherchieren",
+     "thema": "Deponentien/Semideponentien",
+     "symbole": "2 Punkte je Teil",
+     "loesungsart": "bestimmen / übersetzen / recherchieren"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "a) Formen als Genitiv oder Ablativ bestimmen; b) in den jeweils anderen Kasus setzen",
+     "thema": "Genitiv vs. Ablativ",
+     "symbole": "a: 1 Punkt, Zauberstab; b: 2 Punkte",
+     "loesungsart": "bestimmen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Zu jeder Genitivfunktion einen sinnvollen Ausdruck aus zwei Wortlisten bilden",
+     "thema": "Genitivfunktionen",
+     "symbole": "3 Punkte",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "a) alle Gerund- und Gerundivformen im Text nennen; b) nd-Form bestimmen und übersetzen",
+     "thema": "Gerundium/Gerundivum",
+     "symbole": "a: 1 Punkt; b: 3 Punkte",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Aus römischen Werten die zu Mark Aurel passenden wählen und an Lektion-63-Texten belegen",
+     "thema": "Römische Werte, Textbelege",
+     "symbole": "",
+     "loesungsart": "auswählen / belegen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Liste Formen von quidam auswählen",
+     "thema": "quidam",
+     "symbole": "1 Punkt; Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Rede eines Christenverfolgers übersetzen, quidam passend wiedergeben",
+     "thema": "quidam im Text",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Lob Martials an Domitian erklären (Huldigung erkennen)",
+     "thema": "Textverständnis, Wunsch-/Jussivsätze",
+     "symbole": "3 Punkte",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Ausdrücke übersetzen, passende zu Karl dem Großen auswählen und Wahl begründen",
+     "thema": "Genitiv/Ablativ der Beschaffenheit",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen / auswählen / begründen"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "In Lückenformen -nd- oder -nt- einsetzen und bestimmen (mehrere Möglichkeiten)",
+     "thema": "Gerundium/Gerundivum vs. Partizip Präsens",
+     "symbole": "2 Punkte; Entenbild",
+     "loesungsart": "ergänzen / bestimmen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Sachfeld zum Thema Religion und Glaube erstellen",
+     "thema": "Wortschatz: Sachfeld Religion",
+     "symbole": "2 Punkte",
+     "loesungsart": "frei schreiben (Wörter sammeln)"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Zwei Versionen (P/C) von Karls Kaiserkrönung übersetzen und den Versionen zuordnen",
+     "thema": "Textübersetzung, Quellenkritik",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "Je nach Wahl a, b oder gleich c: a) Kriegsverben nennen; b) Ausdrücke übersetzen; c) Text übersetzen",
+     "thema": "Wortfeld Krieg, Gerundium/Gerundiv",
+     "symbole": "a: 1; b: 2; c: 3 Punkte",
+     "loesungsart": "frei schreiben / übersetzen"
+    }
+   ],
+   "textaufgaben": [
+    "S.83 Lesetext 'Justinian, Theodora und das römische Recht' (Lesen und Vertiefen): a) Begriffe zum Sachfeld Recht zusammenstellen (Z.1-8); b) aus Theodoras Rede Begriffe zum Durchhalten zusammenstellen (Z.9-24); c) Leben Theoras recherchieren, erklären, warum sie sich nicht vom Purpur trennen will (Z.20-22); d) Bedeutung der Kodifizierung des Rechts bis heute erläutern"
+   ],
+   "unklar": "Abschnitt umfasst S.81-83: S.81-82 'Üben und Vertiefen' (Ü1-15, gegliedert in 'Lektionen 59-60', '61-62', '59-63'); S.83 Lesetext. Ü7 trägt kein Punktesymbol."
+  },
+  {
+   "abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "seite": 109,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Möglichst viele Begriffe zum Sachfeld Erinnerung finden",
+     "thema": "Wortschatz: Sachfeld",
+     "symbole": "1 Punkt",
+     "loesungsart": "frei schreiben (Wörter sammeln)"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Fremdwörter auf lateinischen Ursprung zurückführen und erklären",
+     "thema": "Fremdwörter",
+     "symbole": "a: 1 Punkt, Zauberstab; Erklären: 3 Punkte",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Zu Verbformen die entsprechende Form von fieri bilden und übersetzen",
+     "thema": "fieri",
+     "symbole": "1 Punkt; Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Sätze über Gott und die Welt übersetzen (Korrelativa)",
+     "thema": "Korrelative Pronomina/Adverbien",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Text über Anaxagoras übersetzen",
+     "thema": "Textübersetzung (Philosophie)",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Zu Wörtern stammverwandte Wörter in Lektion 68 nennen",
+     "thema": "Wortfamilien",
+     "symbole": "1 Punkt; Zauberstab",
+     "loesungsart": "frei schreiben (Wörter nennen)"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Aus Liste alle Relativpronomina auswählen und bestimmen",
+     "thema": "Relativpronomina erkennen",
+     "symbole": "2 Punkte; Zauberstab",
+     "loesungsart": "auswählen / bestimmen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Stoische Sätze übersetzen",
+     "thema": "Relativsätze mit Nebensinn, Gerundium",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "a) Aussagen übersetzen; b) Herkules, Virtus oder Voluptas zuordnen; c) Wahl für Stoiker und Epikureer begründen",
+     "thema": "Konjunktiv in Fragen, Wortschatz Tugend/Lust",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / zuordnen / begründen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "a) Aufforderungen übersetzen; b) je einem Naturphilosophen zuordnen",
+     "thema": "Imperativ/Naturphilosophen",
+     "symbole": "2 Punkte",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "a) Doppeldeutigkeit von probare: zwei Übersetzungen, richtige wählen; b) Lösung mit zweiter Aussage prüfen",
+     "thema": "Mehrdeutigkeit: probare",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / begründen"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "a) Gedanken aus drei Jahrtausenden übersetzen; b) Sätze Denktraditionen zuordnen",
+     "thema": "Textübersetzung, Denktraditionen",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Auffassung Caligulas (oderint dum metuant) übersetzen und erklären",
+     "thema": "dum mit Konjunktiv",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Sinnspruch 'quot homines, tot sententiae' übersetzen und erklären",
+     "thema": "Korrelative tot-quot",
+     "symbole": "3 Punkte",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "Je nach Wahl a, b oder gleich c: a) Verbformen bestimmen und übersetzen; b) Übersetzungen den grünen Passagen zuordnen; c) Wendungen einfügen und übersetzen",
+     "thema": "Verbformen, nd-Formen, Erasmus",
+     "symbole": "a: 1; b: 2; c: 3 Punkte",
+     "loesungsart": "bestimmen / zuordnen / übersetzen"
+    },
+    {
+     "nr": 16,
+     "taetigkeit": "Lateinischen Spruch übersetzen und erklären",
+     "thema": "Gerundiv/Partizip in Sinnspruch",
+     "symbole": "Smiley-Symbol (statt Punkte)",
+     "loesungsart": "übersetzen / erklären"
+    }
+   ],
+   "textaufgaben": [
+    "S.111 Lesetext 'Die drei Königreiche des Carl Linné' (Lesen und Vertiefen): a) kursive Wörter aus Kontext erschließen, Wortbildung/Fremdwörter nutzen; b) Textstelle nennen, die durch die Abbildung veranschaulicht wird; c) Stelle nennen und erläutern, inwiefern Linné irrt (Darwin)"
+   ],
+   "unklar": "Abschnitt umfasst S.109-111: S.109-110 'Üben und Vertiefen' (Ü1-16, gegliedert in 'Lektionen 64-65', '66-67', '64-68'); S.111 Lesetext. Ü16 trägt Smiley statt Punkten."
+  }
+ ],
+ "summe": 195
+}

@@ -25,8 +25,8 @@ create function t.seed(due boolean default false) returns void language plpgsql 
   insert into schule.lernender (id, klasse, zeitzone) values (1, 5, 'UTC'), (2, 8, 'UTC'), (3, 8, 'UTC');
   insert into schule.block values (1, 'Stadt', 1); insert into schule.thema values (1, 'Mathematik');
   insert into schule.einheit values (1, 'freigegeben', (select jsonb_build_object('etappen', jsonb_agg(jsonb_build_object('lernziel', 'e' || i, 'titel', 'Etappe ' || i))) from generate_series(1, 12) i), 1, 1);
-  insert into schule.aufgabe select 1000 * i + j, 1, 'e' || i, 'uebung', 2 + (j % 2), 'x', true, null, null, null, null, null, null from generate_series(1, 12) i, generate_series(1, 14) j;
-  insert into schule.regel values ('wdh_sperre_lerntage', '3', 'x'), ('cockpit_nachpruefung_anzahl', '3', 'x'), ('cockpit_nachpruefung_richtig', '2', 'x'), ('cockpit_nachpruefung_lerntage', '7', 'x'), ('cockpit_nachpruefung_je_lerntag', '3', 'x');
+  insert into schule.aufgabe select 1000 * i + j, 1, 'e' || i, 'uebung', 2 + (j % 2), 'x', true, null, null, null, null, null, null, null, null from generate_series(1, 12) i, generate_series(1, 14) j;
+  insert into schule.regel values ('wdh_sperre_lerntage', '3', 'x'), ('cockpit_nachpruefung_anzahl', '3', 'x'), ('cockpit_nachpruefung_richtig', '2', 'x'), ('cockpit_nachpruefung_lerntage', '7', 'x'), ('cockpit_nachpruefung_je_lerntag', '3', 'x'), ('wdh_test_arten', '["blocktest"]', 'x');
   insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, wdh_ab, wdh_lerntage, faellig_am, zuletzt, landung_art, folge, richtig)
     select 1, 1, 'e' || i, true, now() - interval '30 days', 2, now() - interval '1 day', 30, now() + interval '29 days', now() - interval '1 day', 'sauber', 3, 5 from generate_series(1, 8) i;
   insert into schule.lerntag select 1, 'Mathematik', current_date - i, 'UTC' from generate_series(1, 4) i;

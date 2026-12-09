@@ -16,8 +16,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -47,7 +47,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Erweitere den Bruchterm (3x − 6) : (x + 4) so, dass im Nenner x² + x − 12 steht. Welche Zahl steht dann im Zähler vor x?"
+     "text": "Erweitere den Bruchterm (3x − 6) : (x + 4) so, dass im Nenner x² + x − 12 steht. Der neue Zähler hat die Form ax² + bx + c. Gib b an."
     },
     "o": {
      "wert": -15
@@ -64,8 +64,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -95,7 +95,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Erweitere den Bruchterm (5 − 2x) : (x − 3) so, dass im Nenner x² − 9 steht. Welche Zahl steht dann im Zähler vor x?"
+     "text": "Erweitere den Bruchterm (5 − 2x) : (x − 3) so, dass im Nenner x² − 9 steht. Der neue Zähler hat die Form ax² + bx + c. Gib b an."
     },
     "o": {
      "wert": -1
@@ -112,8 +112,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -143,7 +143,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Erweitere den Bruchterm (x + 2) : (3 − x) so, dass im Nenner x − 3 steht. Welche Zahl steht dann im Zähler ohne x?"
+     "text": "Erweitere den Bruchterm (x + 2) : (3 − x) so, dass im Nenner x − 3 steht. Der neue Zähler hat die Form ax + b. Gib b an."
     },
     "o": {
      "wert": -2
@@ -160,8 +160,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -191,7 +191,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Erweitere den Bruchterm (x + 1) : (2x − 6) so, dass im Nenner 2x² − 18 steht. Welche Zahl steht dann im Zähler vor x?"
+     "text": "Erweitere den Bruchterm (x + 1) : (2x − 6) so, dass im Nenner 2x² − 18 steht. Der neue Zähler hat die Form ax² + bx + c. Gib b an."
     },
     "o": {
      "wert": 4
@@ -208,8 +208,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -239,7 +239,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Vereinfache so weit wie möglich: (4x² − 16) : (3x) · (9x³) : (2x + 4). Welche Zahl steht im Ergebnis vor x²?"
+     "text": "Vereinfache so weit wie möglich: (4x² − 16) : (3x) · (9x³) : (2x + 4). Multipliziere das Ergebnis aus. Welche Zahl steht dann vor x²?"
     },
     "o": {
      "wert": -12
@@ -256,8 +256,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -304,8 +304,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -352,8 +352,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.kuerzen",
+   "regel_name": "Erweitern und Kürzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {

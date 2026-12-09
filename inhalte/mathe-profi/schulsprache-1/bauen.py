@@ -21,6 +21,23 @@ a, n, x, y = symbols('a n x y')
 THEMA = "terme.aufstellen"
 A = []
 
+# Regel je Aufgabe aus inhalte/mathe-profi/regeln-uebersicht/kennungen.json.
+# "" = bewusst ohne Zuordnung, Begruendung in OHNE_REGEL.
+KENNUNG = {
+    "SS1-V001": "rr.reihenfolge", "SS1-V002": "rr.reihenfolge", "SS1-V003": "id.algebra.term",
+    "SS1-V004": "rr.reihenfolge", "SS1-V005": "id.algebra.term", "SS1-V006": "rr.reihenfolge",
+    "SS1-V007": "id.algebra.term", "SS1-V008": "rr.gegenrechnung", "SS1-V009": "id.algebra.term",
+    "SS1-V010": "id.algebra.term", "SS1-V011": "id.algebra.term",
+    "SS1-V012": "rr.ausmultiplizieren", "SS1-V013": "id.algebra.term",
+    "SS1-V014": "id.algebra.term", "SS1-V015": "id.algebra.term",
+    "SS1-V016": "id.algebra.gleichung_loesen", "SS1-V017": "id.algebra.term",
+    "SS1-V018": "id.funktionen.wachstum", "SS1-V019": "rr.gegenrechnung", "SS1-V020": "",
+    "SS1-V021": "id.algebra.term", "SS1-V022": "rr.ausmultiplizieren",
+    "SS1-V023": "id.flaeche_raum.aus_dem_rechteck", "SS1-V024": "rr.reihenfolge",
+}
+OHNE_REGEL = {"SS1-V020": "Teilbarkeit durch 3 als Begruendung – der Katalog hat dafuer keine "
+                          "Kennung (id.zahlen.bausteine beschreibt Primfaktoren, nicht Teilbarkeitsproben)."}
+
 # Schul-Operatoren, die im Bestand fehlen oder sehr selten sind
 OPERATOREN = ("Erstelle", "Gib", "Stelle", "Bestimme", "Begründe", "Beschreibe",
               "Entscheide", "Prüfe", "Berechne", "Vereinfache", "Ergänze", "Untersuche",
@@ -31,9 +48,34 @@ STUFE_ART = {1: ("direkt", "erkennen"),
                  "parameter", "pruefung")}
 
 
+FEHLBILDER = {
+ "SS1-V005": [(12, "4*3", "die 7 nicht abgezogen"),
+              (0, "4+3-7", "4a als 4 + a gelesen")],
+ "SS1-V006": [(-5, "5 - 2*5", "die Klammer 3 − 8 als +5 genommen"),
+              (-15, "(5-2)*(3-8)", "von links nach rechts gerechnet statt Punkt vor Strich")],
+ "SS1-V007": [(292, "(45+28)*4", "zuerst addiert statt Punkt vor Strich"),
+              (73, "45+28", "die Stundenzahl gar nicht eingesetzt")],
+ "SS1-V008": [(36, "3*12", "mal statt geteilt gerechnet"),
+              (-4, "-12/3", "das Vorzeichen beim Umstellen nicht gedreht")],
+ "SS1-V014": [(8160, "(240+15)*32", "zuerst addiert statt Punkt vor Strich"),
+              (255, "240+15", "die Mitgliederzahl gar nicht eingesetzt")],
+ "SS1-V016": [(3, "12/(3+1)", "die Preise je Kilometer addiert statt abgezogen"),
+              (12, "12", "den Grundpreis als Antwort abgeschrieben")],
+ "SS1-V017": [(24, "4*6", "die 3 nicht addiert"),
+              (21, "4*6-3", "die 3 abgezogen statt addiert")],
+ "SS1-V018": [(85, "5+4*20", "20 Schritte statt 19 gerechnet"),
+              (80, "4*20", "den Startwert 5 vergessen")],
+ "SS1-V019": [(102, "100+2", "bei 6n = 102 stehen geblieben"),
+              (598, "6*100-2", "die Plaettchenzahl als Figurennummer eingesetzt")],
+}
+
+
 def zahl(kenn, karte, stufe, art, text, wert, c, h, w, pruefung):
     A.append(dict(kennung=kenn, thema=THEMA, lernkarte=karte, stufe=stufe, typ="Schulsprache",
-                  antwortform="zahl", regel=None, regel_name=None, zaehlt="ja", fehlbilder=[],
+                  antwortform="zahl", regel=None, regel_name=None, zaehlt="ja",
+                  fehlbilder=[dict(luecke=None, index=None, antwort=fb[0], rechnung=fb[1],
+                                   fehlbild=None, regel_des_fehlbilds=None, beschreibung=fb[2])
+                              for fb in FEHLBILDER.get(kenn, [])],
                   aufgabe=dict(l=karte, t=karte, p="uebung", s=stufe, g=art, y="zahl",
                                f=dict(text=text), o=dict(wert=wert), c=c, h=h, w=w),
                   _pruefung=pruefung))
@@ -61,15 +103,14 @@ wahl("SS1-V001", "struktur", 1, "erkennen",
      "Zuerst die Klammer, dann mal 3, zuletzt wird abgezogen: eine Differenz.")
 
 wahl("SS1-V002", "struktur", 2, "darstellung",
-     "Erstelle einen Gliederungsbaum zu T(x) = (4x + 1) : 7. "
+     "Stelle dir den Gliederungsbaum zu T(x) = (4x + 1) : 7 vor. "
      "Bestimme die Termart des Dividenden.",
      ["Summe", "Differenz", "Produkt", "Quotient"], 0,
      "Der Dividend ist das, was geteilt wird.",
      "Oben steht ein Quotient. Der Dividend ist 4x + 1, dort wird zuletzt addiert: eine Summe.")
 
 wahl("SS1-V003", "struktur", 2, "umkehr",
-     "Stelle einen Term auf, der eine Differenz ist und dessen Subtrahend ein Produkt ist. "
-     "Welcher der Terme erfüllt das?",
+     "Gib den Term an, der eine Differenz ist und dessen Subtrahend ein Produkt ist.",
      ["12 − 5y", "12 · 5 − y", "(12 − 5) · y", "12 − (5 + y)"], 0,
      "Der Subtrahend ist das, was abgezogen wird.",
      "Bei 12 − 5y wird zuletzt abgezogen, also eine Differenz, und der Subtrahend 5y ist ein Produkt.")
@@ -80,7 +121,7 @@ wahl("SS1-V004", "struktur", 3, "begruenden",
       "Ein Produkt, weil ein Malpunkt darin steht.",
       "Ein Produkt, weil Punkt vor Strich gilt.",
       "Eine Summe, weil der Term mit einer Zahl beginnt."], 0,
-     "Die Termart richtet sich nach der Rechnung, die zuletzt an der Reihe ist.",
+     "Punkt vor Strich sagt dir, welche Rechnung zuerst an der Reihe ist.",
      "Punkt vor Strich heißt: x · 3 wird zuerst gerechnet. Zuletzt kommt die 7 dazu – also eine Summe. "
      "Der Malpunkt allein entscheidet nichts, und der Anfang des Terms auch nicht.")
 
@@ -157,7 +198,7 @@ zahl("SS1-V014", "sachsituation", 2, "einkleidung",
 wahl("SS1-V015", "sachsituation", 2, "darstellung",
      "Ein Rechteck ist x Zentimeter breit und 3 Zentimeter länger als breit. "
      "Stelle einen Term für den Umfang auf.",
-     ["2 · (x + x + 3)", "2 · (x + 3) + 3", "x · (x + 3) + 2", "4 · x + 3 · 3"], 0,
+     ["2 · (x + x + 3)", "2 · (x + 3) · x", "4 · x + 3 · 1", "x · x + 3 · 2"], 0,
      "Der Umfang ist zweimal Länge plus zweimal Breite.",
      "Die Länge ist x + 3, die Breite x. Umfang: 2 · (x + (x + 3)) = 4x + 6.")
 
@@ -197,7 +238,7 @@ wahl("SS1-V020", "muster", 3, "begruenden",
       "Nein, denn 60 ist nicht durch 3 teilbar.",
       "Ja, denn 3 · 20 = 60 ergibt Figur 20.",
       "Ja, denn zwischen Figur 19 und 20 liegt eine Figur mit 60."], 0,
-     "Welche Zahl müsste durch 3 teilbar sein, damit n eine ganze Zahl wird?",
+     "Setze 60 in den Term ein und löse nach n auf.",
      "Aus 3n + 1 = 60 folgt 3n = 59. Das ist nicht durch 3 teilbar, es gibt also keine solche Figur. "
      "Figur 20 hat 3 · 20 + 1 = 61 Plättchen.")
 
@@ -205,7 +246,7 @@ wahl("SS1-V020", "muster", 3, "begruenden",
 wahl("SS1-V021", "deuten", 1, "erkennen",
      "Für einen Handwerker gilt der Preisterm 50 + 35h. Beschreibe, wofür die 35 steht.",
      ["für den Preis je Stunde", "für den Preis der Anfahrt",
-      "für die Zahl der Stunden", "für den Preis bei einer Stunde"], 0,
+      "für die Zahl der Stunden", "für den Preis bei null Stunden"], 0,
      "Welche Zahl steht neben dem Buchstaben?",
      "Die 35 wird mit der Stundenzahl h malgenommen, ist also der Preis je Stunde. "
      "Die 50 fällt einmal an. Bei einer Stunde wären es 85 Euro.")
@@ -222,10 +263,10 @@ wahl("SS1-V022", "deuten", 2, "darstellung",
 
 wahl("SS1-V023", "deuten", 3, "begruenden",
      "Ein Term für eine Fläche lautet 12 · 9 − 2 · x · 6. Erkläre, wie dieser Term entstanden ist.",
-     ["Von der ganzen Fläche 12 · 9 werden zwei Streifen der Breite x und der Höhe 6 abgezogen.",
+     ["Von der Fläche 12 · 9 werden zwei Streifen abgezogen, je x breit und 6 hoch.",
       "Zwei Rechtecke mit den Seiten x und 6 werden zur Fläche 12 · 9 addiert.",
-      "Die Fläche 12 · 9 wird zweimal um x verkleinert.",
-      "Von der Fläche 12 · 9 wird ein Streifen der Breite x und der Höhe 12 abgezogen."], 0,
+      "Die Fläche 12 · 9 wird zweimal um die Breite x verkleinert.",
+      "Von der Fläche 12 · 9 wird ein Streifen abgezogen, x breit und 12 hoch."], 0,
      "Was bedeutet der Faktor 2 vor x · 6?",
      "12 · 9 ist das ganze Rechteck. Abgezogen wird 2 · (x · 6), also zwei Streifen, jeder x breit "
      "und 6 hoch.")
@@ -280,6 +321,34 @@ def main():
                 fehler.append(f"{k}: die richtige Option ist deutlich laenger als die anderen")
         if not auf.get("h") or not auf.get("w"):
             fehler.append(f"{k}: Hinweis oder Loesungsweg fehlt")
+    # Regelzuordnung gegen den Katalog
+    katalog = {k["kennung"]: k["name"] for k in json.loads(
+        (HIER.parent / "regeln-uebersicht" / "kennungen.json").read_text(encoding="utf-8"))["kennungen"]}
+    for z in A:
+        k = z["kennung"]
+        r = KENNUNG.get(k)
+        if r is None:
+            fehler.append(f"{k}: keine Regelzuordnung eingetragen")
+        elif r == "":
+            if k not in OHNE_REGEL:
+                fehler.append(f"{k}: ohne Regel, aber ohne Begruendung")
+        elif r not in katalog:
+            fehler.append(f"{k}: Kennung '{r}' steht nicht im Katalog")
+        else:
+            z["regel"], z["regel_name"] = r, katalog[r]
+    # Fehlbilder: jede Zahl-Aufgabe braucht welche, jedes muss nachrechenbar sein
+    for z in A:
+        if z["aufgabe"]["y"] == "zahl" and not z["fehlbilder"]:
+            fehler.append(f"{z['kennung']}: Zahl-Aufgabe ohne Fehlbild")
+        soll = z["aufgabe"]["o"].get("wert")
+        for fb in z["fehlbilder"]:
+            w = eval(fb["rechnung"], {"__builtins__": {}}, {})
+            if abs(float(w) - float(fb["antwort"])) > 1e-9:
+                fehler.append(f"{z['kennung']}: Fehlbild '{fb['beschreibung']}' ergibt {w}, gespeichert {fb['antwort']}")
+            if soll is not None and abs(float(w) - float(soll)) < 1e-9:
+                fehler.append(f"{z['kennung']}: Fehlbild '{fb['beschreibung']}' ergibt die richtige Antwort")
+        if len({fb["antwort"] for fb in z["fehlbilder"]}) != len(z["fehlbilder"]):
+            fehler.append(f"{z['kennung']}: zwei Fehlbilder mit demselben Wert")
     richtige = [z["aufgabe"]["o"].get("index") for z in A if z["aufgabe"]["y"] == "auswahl"]
     for i in range(4):
         if richtige.count(i) > len(richtige) // 2:
@@ -287,6 +356,12 @@ def main():
     if fehler:
         print("FEHLER:"); [print("  -", f) for f in fehler]; return 1
 
+    print("Fehlbilder zum Gegenlesen (Beschreibung zum Wert prueft kein Skript):")
+    for z in A:
+        for fb in z["fehlbilder"]:
+            print(f"    {z['kennung']}  {str(fb['antwort']):>7}  = {fb['rechnung']:<16} {fb['beschreibung']}")
+    ohne = [z["kennung"] for z in A if not z.get("regel")]
+    print(f"\nOhne Regelzuordnung: {ohne or 'keine'}")
     teil = [{k: v for k, v in z.items() if k != "_pruefung"} for z in A]
     (HIER / f"{THEMA}.json").write_text(json.dumps(dict(
         stand="2026-12-08", flug="SS1", titel="Aufgaben in Schulsprache",

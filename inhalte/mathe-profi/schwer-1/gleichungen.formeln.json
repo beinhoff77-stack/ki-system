@@ -16,8 +16,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -64,8 +64,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -95,7 +95,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Ein Prisma hat ein Dreieck als Grundfläche: G = g · h_d : 2. Für das Prisma gilt V = G · h. Gegeben sind V = 180 cm³, g = 8 cm und h_d = 5 cm. Wie hoch ist das Prisma in Zentimetern?"
+     "text": "Ein Prisma hat ein Dreieck als Grundfläche: G = g · h_d : 2, dabei ist g eine Seite des Dreiecks und h_d die Höhe auf dieser Seite. Für das Prisma gilt V = G · h mit der Höhe h des Prismas. Gegeben sind V = 180 cm³, g = 8 cm und h_d = 5 cm. Bestimme h in Zentimetern."
     },
     "o": {
      "wert": 9
@@ -112,8 +112,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -160,8 +160,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
    "zaehlt": "ja",
    "fehlbilder": [
     {

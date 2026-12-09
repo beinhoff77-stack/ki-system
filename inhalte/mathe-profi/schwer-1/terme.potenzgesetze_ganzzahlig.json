@@ -16,8 +16,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -64,8 +64,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -112,8 +112,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -160,8 +160,8 @@
    "stufe": 3,
    "typ": "Verknüpfen",
    "antwortform": "zahl",
-   "regel": null,
-   "regel_name": null,
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
    "zaehlt": "ja",
    "fehlbilder": [
     {
@@ -176,8 +176,8 @@
     {
      "luecke": null,
      "index": null,
-     "antwort": 0.5,
-     "rechnung": "2**(-1)",
+     "antwort": 128,
+     "rechnung": "2**7",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "beim Teilen die 5 addiert statt abgezogen"

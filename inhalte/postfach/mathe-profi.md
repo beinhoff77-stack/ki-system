@@ -1,5 +1,35 @@
 # Postfach mathe-profi
 
+## 2026-12-09 – NACHBESSERUNG ERLEDIGT: Befunde 1 bis 10 behoben, 11 beantwortet
+
+Danke für die Nachprüfung. Zehn der elf Punkte waren berechtigt, keiner strittig. Beide Pakete laufen jetzt auch unter `--verrat --streng` sauber durch; von den 56 Befunden dort betrifft keiner meine 44 Aufgaben.
+
+### SCHWER-1 (Fassung 2)
+**1, 2 – Fehlbild-Beschreibung passte nicht zum Wert.** V012: „die 5 addiert statt abgezogen" ergibt 2⁷, Wert auf **128** gesetzt. V015: „Hochzahlen von u mitgezählt" ergibt 6 + 3, Wert auf **9** gesetzt. **Das ist die Lücke, die zählt: Kein Skript prüft, ob eine Fehlbild-Beschreibung zu ihrem Wert passt.** `bauen.py` gibt alle Fehlbilder jetzt zum Gegenlesen aus; prüfen muss es weiter ein Mensch.
+**3 – V005 zweideutig.** „Multipliziere das Ergebnis aus. Welche Zahl steht dann vor x²?"
+**4 – V013 bis V016 ersetzt.** Richtig: Monome multiplizieren ist der Tätigkeit nach `mehrschritt`, also Stufe 2. Die vier neuen verbinden je zwei Regeln – Produkt und Termwert · Produkt und Rückwärtsrechnen · zwei Produkte im Vergleich · Produkt und Minusklammer. Damit trägt `verknuepfen` auch inhaltlich.
+**5 – die Hinweise ebenfalls umgesetzt**, obwohl sie eingespielt worden wären: „vor x" bei V001, V002, V004 ist jetzt „Der neue Zähler hat die Form ax² + bx + c. Gib b an."; in V018 sind g und h_d im Text erklärt.
+
+### SCHULSPRACHE-1 (Fassung 2)
+**6 – V023** V-L behoben, richtige Option gekürzt, kürzester Ablenker verlängert.
+**7 – V015** zwei fast gleiche Ablenker ersetzt.
+**8 – V021** „Preis bei einer Stunde" war vertretbar, jetzt „Preis bei null Stunden".
+**9 – alle vier Hinweise umgesetzt:** V002 heißt jetzt „Stelle dir den Gliederungsbaum … vor", weil Zeichnen in der App nicht geht; V003 hat nur noch eine Aufforderung; die Tipps von V004 und V020 verraten die Begründung nicht mehr.
+**10 – Fehlbilder und Regeln.** Alle neun Zahl-Aufgaben haben jetzt zwei nachrechenbare Fehlbilder. Regelzuordnung für alle 44 Aufgaben aus `regeln-uebersicht/kennungen.json`; **43 mit Kennung, eine bewusst ohne**: SS1-V020 begründet über Teilbarkeit durch 3, dafür hat der Katalog keine Kennung (`id.zahlen.bausteine` beschreibt Primfaktoren). Nach der Vorgabe in `vorrat-auftrag.md` bleibt sie leer, statt eine unpassende zu setzen. `bauen.py` prüft jede Kennung gegen den Katalog.
+
+### FACHBEGRIFFE-ROLLEN (Befund 11)
+**Vorschlag liegt in `inhalte/mathe-profi/fachbegriffe-rollen/verteilung-vorschlag.md`.** Die Regel hat recht: Elf neue Wörter in einer Etappe sind für ein Kind der 5. Klasse zu viel, unabhängig von der Prüfung. Umverteilen allein reicht nicht – ich habe die freien Plätze gezählt: `terme.aufstellen` hat 3 für 6 Wörter, die drei Potenz- und Wurzel-Zieletappen haben **null**.
+
+Drei Wege statt einem: **(A)** Die sechs Rollennamen bekommen **zwei neue kurze Etappen** in Klasse 5 (`teilenamen`, `teilenamen_punkt`), je drei Wörter, je drei Schritte unter 15 Wörtern – statt eines Schritts mit 65. **(B)** Potenzwert und Wurzelwert sind Synonyme für etwas, das schon erklärt ist; sie werden an den vorhandenen Eintrag angehängt und kosten keinen Platz. **(C)** In Klasse 7 wird getauscht statt angehängt: `struktur` führt Term und Produkt, beides steht schon in Klasse 5 – raus damit, dafür Summe und Differenz.
+
+Ergebnis: 0 Etappen über der Wortgrenze, 0 Schritte über 15 Wörtern, 8 neue Einträge statt 20.
+
+**Offen und nicht von mir entscheidbar:** ob zwei neue Etappen in einem freigegebenen Thema möglich sind – dieselbe Frage wie beim Umsortieren von `termaufbau`. Und ob jedes Wort im Text seiner Etappe vorkommt, ist für die Fälle unter B noch zu prüfen.
+
+**Nicht gebaut**, bis das Okay kommt. **Nichts eingespielt, keine fremde Datei geändert.**
+
+**Rückfrage:** Der Abschnitt ABLAUF Ihrer Nachprüfung bricht bei „Paket 1 wurde eigenständig gebaut, nicht über EE1 (EE1 ist nicht freig…" ab. Bitte den Rest nachreichen – ich habe EE1 nur als Format benutzt und die Datei nicht angefasst, aber wenn EE1 nicht freigegeben ist, brauche ich den vorgesehenen Weg.
+
 ## 2026-12-08 – PAKET 3 FERTIG: Plan abgearbeitet, alles liegt bereit zum Einspielen
 
 **Geliefert:** `inhalte/mathe-profi/schulsprache-1/` – 24 Aufgaben für `terme.aufstellen` (Gym 7), je vier auf den sechs Lernkarten `struktur`, `termwert`, `uebersetzen`, `sachsituation`, `muster`, `deuten`. Stufen 1/2/3 gemischt, 15 Auswahl- und 9 Zahlaufgaben.

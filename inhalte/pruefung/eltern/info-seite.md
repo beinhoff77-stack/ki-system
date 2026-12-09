@@ -128,7 +128,7 @@ Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Da
 - Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.
 - **2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.
 - **2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.
-- Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
+- Sind mehr als 7 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
 
 Diese Zahlen kannst du in dieser Fassung noch nicht selbst ändern.
 

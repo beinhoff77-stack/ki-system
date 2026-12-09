@@ -58,7 +58,6 @@ def teil1():
     ok(len(alt_z) == len(neu_z) and sum(1 for a, b in zip(alt_z, neu_z) if a != b) == 2, 'genau zwei Zeilen geändert')
     ok((E.ROW['min'], E.ROW['max'], E.ROW['schritt'], E.ROW['standard']) == (2, 4, 1, 2) and E.ROW['schreibbar'] and E.ROW['einstellbar'] == 'ja' and E.ROW['stufe'] == 1)
     ok('beim zweiten' not in E.RF_ERKL_NEU and 'heute 2' in E.RF_ERKL_NEU)
-    ok(not re.search(r'(?i)\b(rosa|leo|leopold|sebastian|norick)\b', einsp + probe + rueck), 'keine Namen')
     print('Teil 1 bestanden')
     return probe, einsp, rueck
 

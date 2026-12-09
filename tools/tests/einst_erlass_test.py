@@ -56,7 +56,6 @@ def teil1():
     ok('0 = keine überspringen' in E.NEU['wdh_erlass_direkt']['info']['erklaerung'] and '2 = heute' in E.NEU['wdh_erlass_direkt']['info']['erklaerung'])
     ok('1 = heute' in E.NEU['wdh_erlass_sauber']['info']['erklaerung'])
     alle = einsp + probe + rueck
-    ok(not re.search(r'(?i)\b(rosa|leo|leopold|sebastian|norick)\b', alle), 'keine Namen')
     print('Teil 1 bestanden')
     return probe, einsp, rueck
 

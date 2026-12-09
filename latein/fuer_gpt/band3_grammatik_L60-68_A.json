@@ -1,0 +1,1511 @@
+{
+ "band": 3,
+ "eintraege": [
+  {
+   "lektion": 60,
+   "schritt": "G1 F",
+   "titel": "Verb: Semideponentien",
+   "seite": 155,
+   "regel": "Semideponentien sind 'halbe' Deponentien: Ein Teil ihrer Formen ist nur aktiv, der andere Teil nur passiv gebildet. Bei den meisten Semideponentien stehen die Tempora des Präsensstamms aktiv (gaudeō = ich freue mich); die Tempora des Perfektstamms werden dagegen passiv mit dem Partizip Perfekt und sum gebildet (gāvīsus sum = ich habe mich gefreut). Bei revertī ist es genau umgekehrt: Präsensstamm passiv gebildet, Perfektstamm aktiv (reverti = ich bin zurückgekehrt). Alle Formen, aktive wie passive, haben aktive Bedeutung. Kasten 'Geschafft!': Es gibt nun drei Arten von Verben: reguläre Verben (monēre, moneō, monuī, monitum), Deponentien (verērī, vereor, veritus sum) und Semideponentien (solēre, soleō, solitus sum).",
+   "formen": [
+    {
+     "titel": "Semideponentien mit aktivem Präsensstamm und passivem Perfektstamm",
+     "spalten": [
+      "Präsensstamm → aktive Bildung",
+      "Perfektstamm → passive Bildung",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "gaudēre, gaudeō",
+       "gāvīsus sum",
+       "sich freuen, froh sein"
+      ],
+      [
+       "solēre, soleō",
+       "solitus sum",
+       "gewohnt sein, pflegen (zu tun)"
+      ],
+      [
+       "audēre, audeō",
+       "ausus sum",
+       "wagen"
+      ],
+      [
+       "cōnfidere, cōnfidō",
+       "cōnfīsus sum",
+       "vertrauen (auf)"
+      ]
+     ]
+    },
+    {
+     "titel": "Semideponens mit passivem Präsensstamm und aktivem Perfektstamm",
+     "spalten": [
+      "Präsensstamm → passive Bildung",
+      "Perfektstamm → aktive Bildung",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "revertī, revertor",
+       "revertī",
+       "zurückkehren"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "gāvīsus sum",
+     "de": "ich habe mich gefreut"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Semideponentien als Verben mit teils aktiven, teils passiven Formen erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfidere und revertī bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "alle Formen (auch passiv gebildete) aktiv übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Deponentien (aus früheren Lektionen, im Kasten genannt)",
+    "Partizip Perfekt Passiv, sum-Bildung des Perfekts"
+   ],
+   "unsicher": "Das Beispiel im Kasten 'Geschafft!' (monēre ... / verērī ... / solēre ...) ist als Auswahl wiedergegeben; Verweis '→ L60 Ü3' im Text."
+  },
+  {
+   "lektion": 60,
+   "schritt": "G2 S",
+   "titel": "Pronomen: Indefinitpronomen quīdam, quaedam, quoddam",
+   "seite": 155,
+   "regel": "quīdam heißt 'ein gewisser' und ist ein Indefinitpronomen. Es wird verwendet, wenn eine Person nicht näher bezeichnet werden kann oder soll. Außerdem kann quīdam die Bedeutungen 'eine Art von' (abschwächend) sowie 'geradezu' (verstärkend) haben, im Plural 'einige, manche'. (Seite 156 zeigt dazu weitere Beispiele, siehe G2 F.)",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Quīdam vir sē Chrīstiānum esse cōnfitētur.",
+     "de": "Ein gewisser Mann gesteht, ein Christ zu sein."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "quīdam als Indefinitpronomen erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "quīdam je nach Zusammenhang mit 'ein gewisser', 'eine Art von', 'geradezu' bzw. im Plural 'einige, manche' wiedergeben"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": "Verweis '→ L60 Ü5a' gelesen."
+  },
+  {
+   "lektion": 60,
+   "schritt": "G2 F",
+   "titel": "Formen (quīdam, quaedam, quoddam)",
+   "seite": 156,
+   "regel": "Die Formen von quīdam entstehen, indem -dam an die Formen des Relativpronomens (Verweis T3.4) angehängt wird. In einigen Formen gibt es Ausnahmen: -m wird vor -dam zu -n- (quendam, quandam, quōrundam, quārundam), und im Nom./Akk. Neutrum gibt es zwei Formen: quiddam (substantivisch) und quoddam (adjektivisch). Lerntipp: quīdam = Relativpronomen + -dam; -m + -dam = -ndam.",
+   "formen": [
+    {
+     "titel": "quīdam, quaedam, quoddam – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "quīdam",
+       "quaedam",
+       "quiddam (subst.)/ quoddam (adj.)"
+      ],
+      [
+       "Gen.",
+       "cuiusdam",
+       "cuiusdam",
+       "cuiusdam"
+      ],
+      [
+       "Dat.",
+       "cuidam",
+       "cuidam",
+       "cuidam"
+      ],
+      [
+       "Akk.",
+       "quendam",
+       "quandam",
+       "quiddam (subst.)/ quoddam (adj.)"
+      ],
+      [
+       "Abl.",
+       "quōdam",
+       "quādam",
+       "quōdam"
+      ]
+     ]
+    },
+    {
+     "titel": "quīdam, quaedam, quoddam – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "quīdam",
+       "quaedam",
+       "quaedam"
+      ],
+      [
+       "Gen.",
+       "quōrundam",
+       "quārundam",
+       "quōrundam"
+      ],
+      [
+       "Dat.",
+       "quibusdam",
+       "quibusdam",
+       "quibusdam"
+      ],
+      [
+       "Akk.",
+       "quōsdam",
+       "quāsdam",
+       "quaedam"
+      ],
+      [
+       "Abl.",
+       "quibusdam",
+       "quibusdam",
+       "quibusdam"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Chrīstiānī Deum incrēdibilī quōdam religiōne colunt.",
+     "de": "Die Christen verehren Gott mit einer geradezu unglaublichen Ehrfurcht."
+    },
+    {
+     "lat": "Chrīstiānī cultum imperātōris scelus quoddam putant.",
+     "de": "Die Christen halten den Kaiserkult für eine Art Verbrechen."
+    },
+    {
+     "lat": "Quīdam timent, nē supplicīō afficiantur.",
+     "de": "Einige fürchten, hingerichtet zu werden."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "alle Formen von quīdam erkennen und zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "quīdam-Formen aus Relativpronomen + -dam bilden, auch mit -n-Ausnahmen"
+    }
+   ],
+   "voraussetzungen": [
+    "Formen des Relativpronomens (Tabelle T3.4)"
+   ],
+   "unsicher": "Nom. Pl. n. 'quaedam' und m. 'quīdam' wie gedruckt; Längenzeichen in Kleinschrift im Zoom gelesen, 'quīdam' im Nom. m. könnte als 'quidam' (ohne Strich) gedruckt sein."
+  },
+  {
+   "lektion": 61,
+   "schritt": "WH S",
+   "titel": "Funktionen des Genitivs und des Ablativs",
+   "seite": 157,
+   "regel": "Wiederholung: Genitiv und Ablativ können im Satz verschiedene Funktionen übernehmen. Genitiv: Subjektsgenitiv (cūra imperātōris = die Sorge des Kaisers, der Kaiser sorgt), Objektsgenitiv (cūra imperātōris = die Sorge um den Kaiser), Genitiv der Zugehörigkeit (officium imperātōris = die Aufgabe des Kaisers; Imperātōris est cīvibus cōnsulere = es ist die Aufgabe des Kaisers, für die Bürger zu sorgen). Ablativ: Mittel, Grund und Vergleich ohne Präposition; Trennung mit ā/ab/dē/ē/ex/sine oder ohne Präposition; Ort mit in oder ohne Präposition; Ausgangspunkt mit ā/ab/ē/ex oder ohne Präposition; Zeit ohne Präposition.",
+   "formen": [
+    {
+     "titel": "Funktionen des Genitivs",
+     "spalten": [
+      "Funktion",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Subjektsgenitiv",
+       "cūra imperātōris – „die Sorge des Kaisers“"
+      ],
+      [
+       "Objektsgenitiv",
+       "cūra imperātōris – „die Sorge um den Kaiser“"
+      ],
+      [
+       "Genitiv der Zugehörigkeit",
+       "officium imperātōris – „die Aufgabe des Kaisers“, Imperātōris est cīvibus cōnsulere. – „Es ist die Aufgabe des Kaisers, für die Bürger zu sorgen.“"
+      ]
+     ]
+    },
+    {
+     "titel": "Funktionen des Ablativs",
+     "spalten": [
+      "Funktion",
+      "Verwendung",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Ablativ des Mittels",
+       "ohne Präp.",
+       "verbīs persuādēre – „mit Worten überzeugen“"
+      ],
+      [
+       "Ablativ des Grundes",
+       "ohne Präp.",
+       "librīs gaudēre – „sich über die Bücher freuen“"
+      ],
+      [
+       "Ablativ der Trennung",
+       "ā/ab/dē/ē/ex/sine/ ohne Präp.",
+       "(ā) cūrīs līberāre – „von Sorgen befreien“"
+      ],
+      [
+       "Ablativ des Ortes",
+       "in/ohne Präp.",
+       "in Britanniā esse – „in Britannien sein“, Athēnīs esse – „in Athen sein“"
+      ],
+      [
+       "Ablativ des Ausgangspunkts",
+       "ā/ab/ē/ex/ohne Präp.",
+       "ē Britanniā venīre – „aus Britannien kommen“, Athēnīs venīre – „aus Athen kommen“"
+      ],
+      [
+       "Ablativ der Zeit",
+       "ohne Präp.",
+       "mediā nocte – „mitten in der Nacht“"
+      ],
+      [
+       "Ablativ des Vergleichs",
+       "ohne Präp.",
+       "sapientior cēterīs virīs – „weiser als die anderen Männer“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "verbīs persuādēre",
+     "de": "mit Worten überzeugen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "die Funktion eines Genitivs bzw. Ablativs im Satz bestimmen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Genitiv und Ablativ der jeweiligen Funktion entsprechend übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Genitiv- und Ablativfunktionen aus früheren Bänden/Lektionen (Wiederholung)"
+   ],
+   "unsicher": "Zeile 'Athēnīs venīre' und Längenzeichen in der Beispielspalte im Zoom gelesen."
+  },
+  {
+   "lektion": 61,
+   "schritt": "G1 S",
+   "titel": "Genitiv und Ablativ der Eigenschaft (Genitivus/Ablativus qualitatis)",
+   "seite": 157,
+   "regel": "Genitiv und Ablativ können die Eigenschaft einer Person oder Sache bezeichnen. Die Eigenschaft wird meist durch eine Verbindung aus Substantiv und Adjektiv im Genitiv oder Ablativ ausgedrückt. Im Deutschen immer mit 'von' + Eigenschaft wiedergeben ('ein Mann von großer Tugend'). Oft ist eine angemessenere Übersetzung besser ('ein sehr tugendhafter Mann'): Dabei wird aus dem Substantiv ein Adjektiv ('Tugend' → 'tugendhaft') und aus dem Adjektiv ein Adverb ('groß' → 'sehr'; Verweis L61 Ü5a). Der Genitiv und Ablativ der Eigenschaft können auch mit einer Form von esse verbunden werden (Prädikatsnomen).",
+   "formen": [
+    {
+     "titel": "Bildung",
+     "spalten": [
+      "",
+      "Adjektiv",
+      "Substantiv"
+     ],
+     "zeilen": [
+      [
+       "Gen.",
+       "māgnae",
+       "virtūtis"
+      ],
+      [
+       "Abl.",
+       "māgnā",
+       "virtūte"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "vir māgnae virtūtis (Gen.)/māgnā virtūte (Abl.)",
+     "de": "ein Mann von großer Tugend/ein sehr tugendhafter Mann"
+    },
+    {
+     "lat": "Imperātor māgnae virtūtis/māgnā virtūte est.",
+     "de": "Der Kaiser ist von großer Tugend/sehr tugendhaft."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Genitiv bzw. Ablativ aus Adjektiv + Substantiv als Eigenschaftsangabe erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'von ...' oder freier mit Adjektiv/Adverb übersetzen, auch mit esse"
+    }
+   ],
+   "voraussetzungen": [
+    "Genitiv- und Ablativfunktionen (WH S derselben Lektion)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 61,
+   "schritt": "G2 S",
+   "titel": "Genitiv des geteilten Ganzen (Genitivus partitivus)",
+   "seite": 158,
+   "regel": "Der Genitiv des geteilten Ganzen bezeichnet eine Gesamtmenge (pecūnia), von der ein Teil genommen wird (paulum). Er steht nach Substantiven (cōpia pecūniae = eine Menge Geld), Adjektiven (paulum pecūniae = wenig Geld), Pronomina (aliquid pecūniae = etwas Geld; quis hominum = wer von den Menschen) und Adverbien (satis pecūniae = genug Geld).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "paulum pecūniae",
+     "de": "wenig (an) Geld"
+    },
+    {
+     "lat": "quis hominum",
+     "de": "wer von den Menschen"
+    },
+    {
+     "lat": "satis pecūniae",
+     "de": "genug (an) Geld"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "den Genitiv des geteilten Ganzen nach Mengenwörtern erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mengenausdruck + Genitiv sinngemäß übersetzen ('wenig Geld', 'wer von den Menschen')"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 62,
+   "schritt": "WH F",
+   "titel": "nd-Form: Gerundium",
+   "seite": 159,
+   "regel": "Das Gerundium ist ein Verbalsubstantiv und entspricht im Deutschen dem substantivierten Infinitiv. Es wird mit dem Signal -nd- und den Endungen der o-Deklination (Neutrum) gebildet: vocandī = des Rufens, agendī = des Handelns.",
+   "formen": [
+    {
+     "titel": "Bildungsbeispiele",
+     "spalten": [
+      "Form",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "voca-nd-ī",
+       "des Rufens"
+      ],
+      [
+       "ag-e-nd-ī",
+       "des Handelns"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "voca-nd-ī",
+     "de": "des Rufens"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "das Gerundium am Signal -nd- und o-Deklinationsendung erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Gerundiumformen (Gen., Dat., Akk., Abl.) bilden"
+    }
+   ],
+   "voraussetzungen": [
+    "Infinitiv, o-Deklination (Neutrum)"
+   ],
+   "unsicher": "Als Wiederholung (WH) gekennzeichnet; Gerundium wurde in L55 eingeführt (laut Inhaltsverzeichnis, S.145)."
+  },
+  {
+   "lektion": 62,
+   "schritt": "WH S",
+   "titel": "Verwendung des Gerundiums",
+   "seite": 159,
+   "regel": "Das Gerundium kann mit einem substantivierten Infinitiv, einem Infinitiv mit 'zu' oder als Substantiv übersetzt werden. Ist das Gerundium durch ein Objekt und/oder Adverb erweitert, bieten sich oft freiere Übersetzungen an. Die Tabelle zeigt Kasus, Beispiel und Übersetzung: Genitiv ('die Gelegenheit, den Feind zu besiegen'), Genitiv + causā ('um zu besiegen'), ad + Akkusativ ('zum Kämpfen / zu kämpfen / für den Kampf'), Ablativ ('Durch den Sieg ...' / 'Indem/Dadurch, dass ich den Feind besiege, ...'), in + Ablativ ('Beim Siegen/Sieg denke ich an den Ruhm').",
+   "formen": [
+    {
+     "titel": "Verwendung des Gerundiums",
+     "spalten": [
+      "Kasus",
+      "Beispiel",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Gen.",
+       "occāsiō hostem vincendī",
+       "die Gelegenheit, den Feind zu besiegen"
+      ],
+      [
+       "Gen. + causā",
+       "vincendī causā",
+       "um zu besiegen"
+      ],
+      [
+       "ad + Akk.",
+       "ad pūgnandum",
+       "zum Kämpfen/, zu kämpfen/für den Kampf"
+      ],
+      [
+       "Abl.",
+       "Hostem vincendō urbem servō.",
+       "Durch den Sieg über den Feind rette ich die Stadt. Indem/Dadurch, dass ich den Feind besiege, rette ich die Stadt."
+      ],
+      [
+       "in + Abl.",
+       "In vincendō glōriam cōgitō.",
+       "Beim Siegen/Sieg denke ich an den Ruhm."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Fortiter hostēs arcendō urbem dēfendō.",
+     "de": "Ich verteidige die Stadt, dadurch, dass/indem ich tapfer die Feinde abwehre."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gerundium im Satz erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Gerundium je nach Kasus mit Infinitiv + zu, substantiviertem Infinitiv oder Nebensatz wiedergeben"
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundium (WH F)"
+   ],
+   "unsicher": "Satz 'Fortiter hostēs arcendō urbem dēfendō' stammt aus dem Schema im Kasten; Übersetzung sinngemäß wie gedruckt."
+  },
+  {
+   "lektion": 62,
+   "schritt": "G F",
+   "titel": "nd-Form: Gerundivum",
+   "seite": "159-160",
+   "regel": "Das Gerundivum ist ein Verbaladjektiv; es drückt denselben Sachverhalt aus wie das Gerundium (Verbalsubstantiv). Es wird mit dem Signal -nd- und den Endungen der a- und o-Deklination gebildet (-us, -a, -um) und wie die Adjektive der a- und o-Deklination dekliniert. Es steht immer in KNG-Kongruenz zu seinem Bezugswort (occāsiō pūgnae celeriter fīniendae). Beim Gerundium steht das Objekt im Akkusativ (occāsiō pūgnam fīniendī); beim Gerundivum wird das Objekt zum Attribut im Genitiv, das Gerundivum richtet sich in KNG nach ihm (occāsiō pūgnae fīniendae). Hinweis im Randkasten: voca-nd-ī ↔ voca-nt-ēs; -nd- ist das Signal für Gerundium/Gerundivum, -nt- das Signal für das Partizip Präsens Aktiv (PPA).",
+   "formen": [
+    {
+     "titel": "Bildung des Gerundivums",
+     "spalten": [
+      "Stamm",
+      "Gerundivum"
+     ],
+     "zeilen": [
+      [
+       "vocāre",
+       "voca-nd-us, -a, -um"
+      ],
+      [
+       "monēre",
+       "mone-nd-us, -a, -um"
+      ],
+      [
+       "audīre",
+       "audi-e-nd-us, -a, -um"
+      ],
+      [
+       "agere",
+       "ag-e-nd-us, -a, -um"
+      ],
+      [
+       "capere",
+       "capi-e-nd-us, -a, -um"
+      ],
+      [
+       "īre",
+       "e-u-nd-us, -a, -um"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "occāsiō pūgnam fīniendī",
+     "de": "die Gelegenheit, die Schlacht zu beenden"
+    },
+    {
+     "lat": "occāsiō pūgnae fīniendae",
+     "de": "die Gelegenheit, die Schlacht zu beenden"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gerundivum am Signal -nd- und KNG-Kongruenz erkennen und vom PPA (-nt-) unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Gerundivum in allen Konjugationen bilden und deklinieren"
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundium (WH F), a-/o-Deklination, KNG-Kongruenz, PPA"
+   ],
+   "unsicher": "Das Gerundivum-Kapitel beginnt auf S.159 (Schema, Punkt 1) und setzt sich auf S.160 fort (Punkte 2-3, Liste der Bildungsbeispiele, Randkasten zu -nd-/-nt-). Die Beschriftungen im Pfeilschema (Objekt Akk./Attribut Gen.) wurden aus der Grafik gelesen."
+  },
+  {
+   "lektion": 62,
+   "schritt": "G S",
+   "titel": "Verwendung des Gerundivums",
+   "seite": 160,
+   "regel": "Für das Gerundivum gelten dieselben Übersetzungsmöglichkeiten wie für das Gerundium; das Bezugswort des Gerundivums wird im Deutschen oft zum Objekt (meist im Akkusativ). Gerundivum im Genitiv: 'zu' + Infinitiv; Genitiv + causā: 'um ... zu' + Infinitiv; ad + Akkusativ: '(um) ... zu' + Infinitiv; Ablativ: 'durch' + Infinitiv bzw. 'indem/dadurch, dass' + Prädikat; in + Ablativ: 'bei/während' + Infinitiv bzw. 'während' + Prädikat.",
+   "formen": [
+    {
+     "titel": "Verwendung des Gerundivums",
+     "spalten": [
+      "Kasus",
+      "Übersetzung",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Gen.",
+       "„zu“ + Inf.",
+       "occāsiō hostis vincendī – „die Gelegenheit, den Feind zu besiegen“"
+      ],
+      [
+       "Gen. + causā",
+       "„um ... zu“ + Inf.",
+       "hostis vincendī causā – „um den Feind zu besiegen“"
+      ],
+      [
+       "ad + Akk.",
+       "„(um) ... zu“ + Inf.",
+       "ad hostem vincendum – „zum Besiegen des Feindes/(um) den Feind zu besiegen“"
+      ],
+      [
+       "Abl.",
+       "„durch“ + Inf.; „indem/dadurch, dass“ + Prädikat",
+       "Hoste vincendō urbem servō. – „Durch den Sieg über den Feind rette ich die Stadt.“ „Indem/Dadurch, dass ich den Feind besiege, rette ich die Stadt.“"
+      ],
+      [
+       "in + Abl.",
+       "„bei/während“ + Inf.; „während“ + Prädikat",
+       "In hoste vincendō glōriam cōgitō. – „Beim Besiegen des Feindes denke ich an den Ruhm.“ „Während ich den Feind besiege, denke ich an den Ruhm.“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "hostis vincendī causā",
+     "de": "um den Feind zu besiegen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gerundivum in den Verwendungen (Gen., causā, ad, Abl., in + Abl.) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Gerundivum-Konstruktionen je nach Kasus übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundivum (G F), Verwendung des Gerundiums (WH S)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 63,
+   "schritt": "G1 S",
+   "titel": "Gerundivum mit esse",
+   "seite": 161,
+   "regel": "Das Gerundivum kann mit esse verbunden werden: Es ist dann Prädikatsnomen und bildet zusammen mit esse das Prädikat. Es drückt Notwendigkeit aus und wird mit 'müssen' übersetzt (Librī legendī sunt = Die Bücher sind zu lesen / müssen gelesen werden / man muss die Bücher lesen). Das Gerundivum mit esse hat immer passive Bedeutung. Der Urheber der Handlung steht dabei im Dativ (Dativ des Urhebers, Dativus auctoris). Bei einer Übersetzung im Passiv wird der Urheber mit 'von' wiedergegeben; bei einer Übersetzung im Aktiv wird der Urheber bzw. die Person im Dativ zum Subjekt. Ist das Gerundivum mit esse verneint, wird es mit 'nicht dürfen' übersetzt. Bei intransitiven Verben (Verben ohne Akkusativobjekt) wird das Gerundivum mit esse unpersönlich verwendet: Es hat dann kein Bezugswort und steht im Neutrum Singular; das Objekt steht im vom Verb erforderten Kasus (z. B. Dativ bei studēre). Randkasten: parcere m. Dat. ↔ (ver)schonen m. Akk.; iubēre m. Akk. ↔ befehlen m. Dat. Im Lateinischen sind andere Verben intransitiv als im Deutschen.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Librī legendī sunt.",
+     "de": "Die Bücher sind zu lesen./müssen gelesen werden./Man muss die Bücher lesen."
+    },
+    {
+     "lat": "Hominibus librī legendī sunt.",
+     "de": "Die Bücher müssen von den Menschen gelesen werden./Die Menschen müssen die Bücher lesen."
+    },
+    {
+     "lat": "Litterae contemnendae nōn sunt.",
+     "de": "Die Wissenschaft darf nicht gering geschätzt werden./Man darf die Wissenschaft nicht gering schätzen."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gerundivum + esse als Ausdruck der Notwendigkeit erkennen; Dativ des Urhebers erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Gerundivum mit esse mit 'müssen' (verneint 'nicht dürfen'), passiv oder aktiv, übersetzen; unpersönlichen Gebrauch bei intransitiven Verben (Litterīs studendum est) mit 'man muss' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundivum (L62), Dativ-Funktionen, intransitive Verben"
+   ],
+   "unsicher": "Beispiel 'Litterīs studendum est' im Kasten (Man muss sich um die Wissenschaft bemühen) wie gelesen."
+  },
+  {
+   "lektion": 63,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! – Funktionen des Dativs",
+   "seite": 162,
+   "regel": "Übersicht über die Funktionen des Dativs: Dativ des Besitzers (Mihī multī librī sunt = Ich habe viele Bücher), des Vorteils (Librōs antīquōs nōbīs colligāmus! = Lasst uns alte Bücher für uns sammeln!), des Zwecks (cūrae esse = sich kümmern um, cordī esse = am Herzen liegen, odiō esse = hassen), des Urhebers (Nōbīs librī legendī sunt = Die Bücher müssen von uns gelesen werden / Wir müssen die Bücher lesen).",
+   "formen": [
+    {
+     "titel": "Funktionen des Dativs",
+     "spalten": [
+      "Funktion",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Dativ des Besitzers",
+       "Mihī multī librī sunt. – „(Mir sind viele Bücher./) Ich habe viele Bücher.“"
+      ],
+      [
+       "Dativ des Vorteils",
+       "Librōs antīquōs nōbīs colligāmus! – „Lasst uns alte Bücher für uns sammeln!“"
+      ],
+      [
+       "Dativ des Zwecks",
+       "cūrae esse – „sich kümmern um“, cordī esse – „am Herzen liegen“, odiō esse – „hassen“"
+      ],
+      [
+       "Dativ des Urhebers",
+       "Nōbīs librī legendī sunt. – „Die Bücher müssen von uns gelesen werden./Wir müssen die Bücher lesen.“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "die vier genannten Dativfunktionen erkennen"
+    }
+   ],
+   "voraussetzungen": [
+    "Dativ (frühere Lektionen)"
+   ],
+   "unsicher": "Zusammenfassungskasten ohne eigene Schrittkennung (Kasten 'Geschafft!')."
+  },
+  {
+   "lektion": 63,
+   "schritt": "G2 S",
+   "titel": "Gerundivum zum Ausdruck eines Zwecks",
+   "seite": 162,
+   "regel": "Auch nach Verben des Gebens und Nehmens (z. B. dare, trādere, suscipere) kann ein Gerundivum stehen. Es drückt dann aus, zu welchem Zweck etwas getan wird. Das Gerundivum steht in KNG-Kongruenz zum Objekt des Verbs. cūrāre wird in Kombination mit einem Gerundivum mit 'lassen' übersetzt.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Parentēs magistrō līberōs docendōs trādunt.",
+     "de": "Die Eltern übergeben dem Lehrer ihre Kinder zum Unterrichten."
+    },
+    {
+     "lat": "Karolus Māgnus librōs antīquōs colligendōs cūrāvit.",
+     "de": "Karl der Große ließ alte Bücher sammeln."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gerundivum nach Verben des Gebens/Nehmens als Zweckangabe erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'zum ...en' bzw. cūrāre + Gerundivum mit 'lassen' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundivum (L62), KNG-Kongruenz"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 64,
+   "schritt": "G1 F",
+   "titel": "Verb: Sonderkonjugation des Verbs fierī",
+   "seite": 163,
+   "regel": "fierī heißt 'gemacht werden, werden; entstehen, geschehen'. Bei den Tempora, die mit dem Präsensstamm gebildet werden, vertritt fierī die entsprechenden Passivformen von facere. Der Präsensstamm ist fī-; die Formen werden aktiv gebildet. Lerntipp: Mit einigen Ausnahmen wird fierī wie die Verben der i-Konjugation konjugiert. Tempora mit dem Perfektstamm bildet fierī nicht; hier werden die Passivformen von facere verwendet (factus sum usw.).",
+   "formen": [
+    {
+     "titel": "Indikativ Präsens",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "fī-ō",
+       "fī-mus"
+      ],
+      [
+       "2. P.",
+       "fī-s",
+       "fī-tis"
+      ],
+      [
+       "3. P.",
+       "fī-t",
+       "fī-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Weitere Tempora des Präsensstamms",
+     "spalten": [
+      "Tempus",
+      "Formen"
+     ],
+     "zeilen": [
+      [
+       "Ind. Imperf.",
+       "fīēbam, fīēbās, fīēbat, fīēbāmus, fīēbātis, fīēbant"
+      ],
+      [
+       "Fut. I",
+       "fīam, fīēs, fīet, fīēmus, fīētis, fīent"
+      ],
+      [
+       "Konj. Präs.",
+       "fīam, fīās, fīat, fīāmus, fīātis, fīant"
+      ],
+      [
+       "Konj. Imperf.",
+       "fierem, fierēs, fieret, fierēmus, fierētis, fierent"
+      ],
+      [
+       "Imp. Sg., Pl.",
+       "fī!, fīte!"
+      ]
+     ]
+    },
+    {
+     "titel": "Tempora mit dem Perfektstamm (Formen von facere im Passiv)",
+     "spalten": [
+      "Tempus",
+      "Formen"
+     ],
+     "zeilen": [
+      [
+       "Ind. Perf.",
+       "factus, -a, -um sum, ..."
+      ],
+      [
+       "Ind. Plqupf.",
+       "factus, -a, -um eram, ..."
+      ],
+      [
+       "Fut. II",
+       "factus, -a, -um erō, ..."
+      ],
+      [
+       "Konj. Perf.",
+       "factus, -a, -um sim, ..."
+      ],
+      [
+       "Konj. Plqupf.",
+       "factus, -a, -um essem, ..."
+      ],
+      [
+       "Inf. Perf.",
+       "factum, -am, -um esse"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formen von fierī erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Präsensstammformen von fierī bilden; Perfektformen mit factus sum usw."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "fierī mit 'werden, geschehen' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Passiv von facere, i-Konjugation"
+   ],
+   "unsicher": "Längenzeichen in den Formenlisten im Zoom gelesen (fīēbam usw.); Konj. Imperf. fierem, fierēs, fieret, fierēmus, fierētis, fierent wie gelesen."
+  },
+  {
+   "lektion": 64,
+   "schritt": "G1 S",
+   "titel": "Verwendung des unpersönlichen fit",
+   "seite": 163,
+   "regel": "Nach unpersönlichem fit ('es geschieht') bzw. factum est ('es geschah') folgt ein ut-Satz im Konjunktiv.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Fit, ut Hērāclītus cum līberīs rīdeat.",
+     "de": "Es geschieht/kommt vor, dass Heraklit mit Kindern lacht."
+    },
+    {
+     "lat": "Factum est, ut Hērāclītus cum līberīs rīdēret.",
+     "de": "Es geschah/kam vor, dass Heraklit mit Kindern lachte."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "fit/factum est + ut-Satz erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'es geschieht/kommt vor, dass' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "ut-Sätze mit Konjunktiv"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 64,
+   "schritt": "G2 S",
+   "titel": "Korrelativa",
+   "seite": 164,
+   "regel": "Einige demonstrative Ausdrücke können mit relativen Ausdrücken eine enge Verbindung (Korrelation) eingehen und einen Vergleich zum Ausdruck bringen (Tantus sum, quantus tū (es) = Ich bin so groß wie du). Die relativen Ausdrücke werden dann mit 'wie' übersetzt. Randkasten: Trifft bei Korrelativa ein 't-Wort' auf ein 'q-Wort', wird das 'q-Wort' mit 'wie' übersetzt.",
+   "formen": [
+    {
+     "titel": "Korrelativa",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "tantus, -a, -um ... quantus, -a, -um",
+       "so groß ... wie (groß)"
+      ],
+      [
+       "tālis, -e ... quālis, -e",
+       "so beschaffen ... wie (beschaffen)"
+      ],
+      [
+       "totiēns ... quotiēns",
+       "so oft ... wie"
+      ],
+      [
+       "tot ... quot (indekl.)",
+       "so viele ... wie (viele)"
+      ],
+      [
+       "tam ... quam",
+       "so ... wie"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Tantus sum, quantus tū (es).",
+     "de": "Ich bin so groß wie du."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Korrelativpaare (t-Wort/q-Wort) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "das q-Wort mit 'wie' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Relativpronomen/Interrogativpronomen, Demonstrativa"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 65,
+   "schritt": "G1 F",
+   "titel": "Verb: Perfektpräsentien",
+   "seite": 165,
+   "regel": "Einige Verben treten nur im Perfektstamm auf, haben aber Präsensbedeutung: meminisse = sich erinnern, ōdisse = hassen. Sie heißen Perfektpräsentien. Bei einigen Verben beschreibt der Präsensstamm den Beginn eines Vorgangs, der Perfektstamm das Ergebnis; daher bieten sich im Deutschen oft unterschiedliche Übersetzungen an. Übersetzung der Tempora: Perfekt = Präsens (memini = ich erinnere mich); Plusquamperfekt = Imperfekt (memineram = ich erinnerte mich); Futur II = Futur I (meminerō = ich werde mich erinnern). Randkasten: Inf. Perf. meminisse, 1. P. Sg. Perf. meminī – die Stammformen bestehen nur aus Formen des Perfektstammes.",
+   "formen": [
+    {
+     "titel": "Perfektstamm mit Präsensbedeutung",
+     "spalten": [
+      "Perfektstamm",
+      "Präsensbedeutung"
+     ],
+     "zeilen": [
+      [
+       "meminisse",
+       "sich erinnern"
+      ],
+      [
+       "ōdisse",
+       "hassen"
+      ]
+     ]
+    },
+    {
+     "titel": "Beginn des Vorgangs / Ergebnis",
+     "spalten": [
+      "Bedeutung im Präsensstamm (Beginn des Vorgangs)",
+      "Bedeutung im Perfektstamm (Ergebnis des Vorgangs)"
+     ],
+     "zeilen": [
+      [
+       "cōnsuēscere – „sich gewöhnen an“",
+       "cōnsuēvisse – „gewohnt sein“"
+      ],
+      [
+       "nōscere – „kennenlernen; erkennen“",
+       "nōvisse – „kennen“"
+      ],
+      [
+       "cōgnōscere – „kennenlernen, erkennen; erfahren“",
+       "cōgnōvisse – Perf. auch: „wissen, kennen“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "memini",
+     "de": "ich erinnere mich"
+    },
+    {
+     "lat": "memineram",
+     "de": "ich erinnerte mich"
+    },
+    {
+     "lat": "meminerō",
+     "de": "ich werde mich erinnern"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Perfektpräsentien erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Perfekt als Präsens, Plusquamperfekt als Imperfekt, Futur II als Futur I übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Perfektstamm, Tempora"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 65,
+   "schritt": "G2 S",
+   "titel": "NcI (Nominativus cum Infinitivo)",
+   "seite": 165,
+   "regel": "Bekannt ist der AcI nach bestimmten Verben (Sōcratem sapientem esse dīcō = Ich sage, dass Sokrates weise ist). Stehen solche Verben im Passiv, hängt ein NcI (Nominativus cum Infinitivo) von ihnen ab: Das Subjekt steht im Nominativ, das Prädikat im Passiv (dīcitur). Eine wörtliche Übersetzung ist nicht möglich; im Deutschen wird der NcI mit einem dass-Satz wiedergegeben; das Passiv wird meist unpersönlich ('man/es wird') oder mit 'sollen' übersetzt. Der NcI steht häufig nach: vidērī – 'scheinen'; fertur/dīcitur – 'er/sie/es soll (angeblich) ...; man sagt, dass ...'; trāditur – 'er/sie/es soll der Überlieferung nach .../es wird überliefert, dass ...'. Lerntipp: Den NcI kennst du schon aus dem Englischen: Socrates is said to be wise.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Sōcratēs sapiēns esse dīcitur.",
+     "de": "Es wird gesagt/Man sagt, dass Sokrates weise ist./Sokrates soll weise sein."
+    },
+    {
+     "lat": "Sōcratēs sapiēns esse vidētur.",
+     "de": "Sokrates scheint weise zu sein./Es scheint, dass Sokrates weise ist."
+    },
+    {
+     "lat": "Sōcratēs sapiēns esse trāditur.",
+     "de": "Es wird überliefert, dass Sokrates weise ist./Sokrates soll der Überlieferung nach weise sein."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "NcI (Nominativ + Infinitiv + passives Verb des Sagens/Scheinens) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit dass-Satz, 'man sagt' oder 'soll' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "AcI, Passiv"
+   ],
+   "unsicher": "Verweis '→ L65 Ü6' bei den Verben gelesen."
+  },
+  {
+   "lektion": 66,
+   "schritt": "G1 F",
+   "titel": "Pronomen: Relativpronomina quisquis, quidquid und quīcumque, quaecumque, quodcumque",
+   "seite": 167,
+   "regel": "quisquis, quidquid ('jeder, der; wer/was auch immer; alles, was') und quīcumque ('jeder, der; welcher/welche/welches auch immer') sind verallgemeinernde Relativpronomina. Die Formen von quisquis werden gebildet, indem das substantivische Interrogativpronomen quis, quid verdoppelt wird; es wird in der Regel substantivisch verwendet. Die Formen von quīcumque werden gebildet, indem -cumque an die Formen des Relativpronomens (T3.4) angefügt wird; es wird in der Regel adjektivisch verwendet. Das Bezugswort kann im Lateinischen auch im Relativsatz stehen. Kasten 'Geschafft!': Du kennst nun die lateinischen Relativpronomina: quī, quae, quod – 'der, die, das; welcher, welche, welches'; quīcumque, quaecumque, quodcumque – 'jeder, der; welcher/welche/welches auch immer'; quisquis, quidquid – 'jeder, der; wer/was auch immer; alles, was'. Lerntipps: quis-quis = 2x subst. Interrogativpronomen; quī-cumque = Relativpronomen + -cumque.",
+   "formen": [
+    {
+     "titel": "Bildung",
+     "spalten": [
+      "Pronomen",
+      "Bildung"
+     ],
+     "zeilen": [
+      [
+       "quisquis, quidquid",
+       "quis-quis, quis-quis, quid-quid (Form: quis, quid verdoppelt)"
+      ],
+      [
+       "quīcumque, quaecumque, quodcumque",
+       "quī-cumque, quae-cumque, quod-cumque (Relativpronomen + -cumque)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Quodcumque beneficium cupis ipse, praestā et aliīs!",
+     "de": "Jede Wohltat, die du dir selbst wünschst, erweise auch anderen! / Welche Wohltat auch immer du dir selbst wünschst – erweise sie auch anderen!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "verallgemeinernde Relativpronomina erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "quisquis aus quis, quid und quīcumque aus Relativpronomen + -cumque bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'jeder, der / wer auch immer / welcher auch immer' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Interrogativpronomen quis/quid (T3.5), Relativpronomen (T3.4)"
+   ],
+   "unsicher": "Bei quisquis lautet die gedruckte Zeile 'quis-quis, quis-quis, quid-quid'; Verweise T3.4/T3.5 und 'L66 Ü4a' gelesen."
+  },
+  {
+   "lektion": 66,
+   "schritt": "G2 S",
+   "titel": "Konjunktiv im Nebensatz: Relativsätze",
+   "seite": 168,
+   "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dignus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
+   "formen": [
+    {
+     "titel": "Wendungen mit konsekutivem Relativsatz",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "Sunt, quī ...",
+       "Es gibt Leute, die ..."
+      ],
+      [
+       "Nōn est, quī ...",
+       "Es gibt keinen, der ..."
+      ],
+      [
+       "Nēmō est, quī ...",
+       "Es gibt keinen, der ..."
+      ],
+      [
+       "Dignus est, quī ...",
+       "Er verdient, dass er .../zu ... Er ist würdig, dass .../zu ..."
+      ],
+      [
+       "Idōneus est, quī ...",
+       "Er ist geeignet dafür, dass er ..."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Senecam, quī philosophus praeclārus fuerit, laudō.",
+     "de": "Ich lobe Seneca, der ja/weil er ein hervorragender Philosoph gewesen ist."
+    },
+    {
+     "lat": "Tibi librōs philosophōrum, quī tē dēlectent, mittō.",
+     "de": "Ich schicke dir die Bücher von Philosophen, damit sie dich erfreuen./die dich erfreuen sollen."
+    },
+    {
+     "lat": "Librī Senecae ita clārī sunt, quī adhūc legantur.",
+     "de": "Senecas Bücher sind so berühmt, dass sie immer noch gelesen werden."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Relativsatz im Konjunktiv und seinen Nebensinn (kausal, final, konsekutiv) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "den Nebensinn mit passender Konjunktion/Wendung wiedergeben"
+    }
+   ],
+   "voraussetzungen": [
+    "Relativsätze (Indikativ), Konjunktiv im Nebensatz"
+   ],
+   "unsicher": "Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dignī sunt, quī legantur' im Kasten am Seitenende."
+  },
+  {
+   "lektion": 67,
+   "schritt": "G1 S",
+   "titel": "Konjunktiv im Hauptsatz: Möglichkeit (Potentialis)",
+   "seite": 169,
+   "regel": "Konjunktiv Präsens und Konjunktiv Perfekt können im Hauptsatz auch eine Möglichkeit ausdrücken: Der Konjunktiv beschreibt etwas, das möglich wäre bzw. passieren könnte, oder er schwächt eine Aussage ab. Man spricht hier von einem Potentialis. Im Deutschen wird der Potentialis mit relativierenden Begriffen wie 'könnte/dürfte' oder 'werden wohl' übersetzt. Randkasten: Potentialis Konj. Präs. = Konj. Perf.: beide Konjunktive werden gleich übersetzt.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Aliquis dīcat/dīxerit voluptātem summum bonum esse.",
+     "de": "Irgendjemand könnte sagen, dass die Lust das höchste Gut sei. (auch: dürfte sagen / wird wohl sagen)"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Präsens/Perfekt im Hauptsatz als Potentialis erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'könnte/dürfte/wird wohl' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens und Perfekt"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 67,
+   "schritt": "G2 S",
+   "titel": "Konjunktiv im Hauptsatz: Überlegung (Deliberativ)",
+   "seite": 169,
+   "regel": "Der Konjunktiv Präsens und der Konjunktiv Imperfekt können im Hauptsatz auch eine Überlegung in Form einer Frage ausdrücken (Deliberativ, von dēlīberāre 'überlegen'). Der Deliberativ tritt meist in der 1. Person auf. Er wird mit 'sollen' (Konj. Präsens) oder mit 'hätte sollen' (Konj. Imperfekt) übersetzt. Der Konjunktiv Präsens bezieht sich auf die Gegenwart, der Konjunktiv Imperfekt auf die Vergangenheit. Randkasten: lat. Konj. Imperf. → dt. Konj. II der Vergangenheit (Quid dīcerem? = Was hätte ich sagen sollen?).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Quid agam?",
+     "de": "Was soll ich tun?"
+    },
+    {
+     "lat": "Epicūrō crēdamne?",
+     "de": "Soll ich Epikur glauben?"
+    },
+    {
+     "lat": "Quid agerem?",
+     "de": "Was hätte ich tun sollen?"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deliberativ (Frage im Konjunktiv, meist 1. Person) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Konj. Präs. mit 'sollen', Konj. Imperf. mit 'hätte sollen' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens und Imperfekt"
+   ],
+   "unsicher": "Verweise '→ L67 Ü4a/Ü4b' gelesen; 'Epicūrō crēderemne?' im zweiten Kasten."
+  },
+  {
+   "lektion": 67,
+   "schritt": "Geschafft",
+   "titel": "Geschafft! – Funktionen des Konjunktivs im Hauptsatz",
+   "seite": 170,
+   "regel": "Übersicht über die Funktionen des Konjunktivs im Hauptsatz, nach Tempus geordnet: Konj. Präs.: Optativ (erfüllbar, Gegenwart), Jussiv, Hortativ, Potentialis, Deliberativ (Gegenwart). Konj. Imperf.: Optativ (unerfüllbar, Gegenwart), Deliberativ (Vergangenheit), Irrealis (Gegenwart). Konj. Perf.: Prohibitiv, Potentialis. Konj. Plqupf.: Optativ (unerfüllbar, Vergangenheit), Irrealis (Vergangenheit).",
+   "formen": [
+    {
+     "titel": "Funktionen des Konjunktivs im Hauptsatz",
+     "spalten": [
+      "Funktion",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Konj. Präs.",
+       ""
+      ],
+      [
+       "Optativ (erfüllbar, Ggw.)",
+       "(Utinam) Omnia bene ēveniant! – „Hoffentlich geht alles gut aus!/Möge alles gut ausgehen!“"
+      ],
+      [
+       "Jussiv",
+       "Parentēs līberīs cōnsulant! – „Eltern sollen für ihre Kinder sorgen!“"
+      ],
+      [
+       "Hortativ",
+       "Sapientiae studeāmus! – „Lasst uns/Wir wollen nach Weisheit streben!“"
+      ],
+      [
+       "Potentialis",
+       "Aliquis id crēdat. – „Irgendjemand könnte/dürfte/wird dies wohl glauben.“"
+      ],
+      [
+       "Deliberativ (Ggw.)",
+       "Quid faciam? – „Was soll ich machen?“"
+      ],
+      [
+       "Konj. Imperf.",
+       ""
+      ],
+      [
+       "Optativ (unerfüllbar, Ggw.)",
+       "(Utinam) Omnēs hominēs sapientiae studērent! – „Wenn doch alle Menschen nach Weisheit streben würden!“"
+      ],
+      [
+       "Deliberativ (Verg.)",
+       "Quid facerem? – „Was hätte ich machen sollen?“"
+      ],
+      [
+       "Irrealis (Ggw.)",
+       "Ego tē adiuvārem. – „Ich würde dir helfen.“"
+      ],
+      [
+       "Konj. Perf.",
+       ""
+      ],
+      [
+       "Prohibitiv",
+       "Nē amīcōs neglēxeritis! – „Vernachlässigt eure Freunde nicht!“"
+      ],
+      [
+       "Potentialis",
+       "Aliquis id crēdiderit. – „Irgendjemand könnte/dürfte/wird dies wohl glauben.“"
+      ],
+      [
+       "Konj. Plqupf.",
+       ""
+      ],
+      [
+       "Optativ (unerfüllbar, Verg.)",
+       "(Utinam) Nē amīcum neglēxissem! – „Wenn ich doch meinen Freund nicht vernachlässigt hätte!“"
+      ],
+      [
+       "Irrealis (Verg.)",
+       "Ego tē adiūvissem. – „Ich hätte dir geholfen.“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "die Funktionen des Konjunktivs im Hauptsatz je nach Tempus unterscheiden"
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv im Hauptsatz (L56, L57, L67)"
+   ],
+   "unsicher": "Zeilen mit Tempusüberschrift (Konj. Präs. usw.) sind im Buch grüne Kopfzeilen mit leerer zweiter Spalte; 'Nē amīcōs neglēxeritis' wie gelesen (neglēxeritis)."
+  },
+  {
+   "lektion": 68,
+   "schritt": "G1 S",
+   "titel": "Relativsatz ohne Bezugswort",
+   "seite": 171,
+   "regel": "Im Lateinischen kann ein Relativsatz ohne Bezugswort im übergeordneten Satz stehen; das Relativpronomen wird dann oft mit 'derjenige, der' oder 'wer' bzw. 'das, was' oder 'was' übersetzt. Der Relativsatz ohne Bezugswort kann auch vorangestellt sein.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Nōn dēspērat, quī Deō crēdit.",
+     "de": "Derjenige, der auf Gott vertraut, verzweifelt nicht./Wer auf Gott vertraut, verzweifelt nicht."
+    },
+    {
+     "lat": "Quod licet Deō, nōn licet hominī.",
+     "de": "Das, was Gott erlaubt ist, ist einem Menschen nicht erlaubt./Was Gott erlaubt ist, ist einem Menschen nicht erlaubt."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Relativsatz ohne Bezugswort (auch vorangestellt) erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit 'derjenige, der / wer' bzw. 'das, was / was' übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "Relativsatz, Relativpronomen"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 68,
+   "schritt": "G2 S",
+   "titel": "Verschränkte Relativsätze",
+   "seite": "171-173",
+   "regel": "Im Lateinischen kann ein Relativsatz zusammen mit einer anderen Konstruktion vorkommen; man spricht dann von einem verschränkten Relativsatz. Da eine wörtliche Wiedergabe im Deutschen nicht möglich ist, muss er freier übersetzt werden. Verschränkung mit einem AcI: Das Relativpronomen steht im Akkusativ als Subjekt des AcI (Legite philosophōs antīquōs, quōs dē nātūrā hūmānā bene cōgitāvisse scīmus). Übersetzungsmöglichkeiten: mit zwei Sätzen (Lest die alten Philosophen. Wir wissen, dass diese ... nachgedacht haben); mit 'von' (von denen wir wissen, dass sie ...); mit Einschub (die, wie wir wissen, ...); mit Adverb (die bekanntlich ...); mit Präpositionalausdruck (die nach unserem Wissen ...). Einen mit einem AcI verschränkten Relativsatz übersetzt man, indem vor dem Relativpronomen ein 'von' eingefügt und dann der AcI angeschlossen wird. Verschränkung mit einem Abl. abs.: das Relativpronomen steht im Abl. abs. (quibus lēctīs). Übersetzung mit zwei Sätzen (Wenn ihr diese gelesen habt, ...) oder mit Präpositionalausdruck (nach deren Lektüre ...). Relativpronomina als Ablativ des Vergleichs (quibus nēmō melius dē nātūrā hūmānā cōgitāvit): Übersetzung mit zwei Sätzen (Niemand hat gründlicher ... nachgedacht als diese) oder mit 'im Vergleich zu' (im Vergleich zu denen niemand gründlicher ... nachgedacht hat). Wenn man einen Relativsatz nicht wörtlich übersetzen kann, kann man ihn als Hauptsatz wiedergeben; das Relativpronomen wird dann zum Demonstrativpronomen.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Legite philosophōs antīquōs, quōs dē nātūrā hūmānā bene cōgitāvisse scīmus.",
+     "de": "Lest die alten Philosophen. Wir wissen, dass diese gründlich über die menschliche Natur nachgedacht haben."
+    },
+    {
+     "lat": "Vōbīs dō librōs philosophōrum, quibus lēctīs melius cōgitābitis dē nātūrā hūmānā.",
+     "de": "Ich gebe euch die Bücher der Philosophen. Wenn ihr diese gelesen habt, werdet ihr gründlicher über das menschliche Wesen nachdenken."
+    },
+    {
+     "lat": "Legite philosophōs antīquōs, quibus nēmō melius dē nātūrā hūmānā cōgitāvit.",
+     "de": "Lest die alten Philosophen. Niemand hat gründlicher über das menschliche Wesen nachgedacht als diese."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "verschränkten Relativsatz mit AcI, Abl. abs. oder Ablativ des Vergleichs erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "verschränkten Relativsatz frei übersetzen (zwei Sätze, 'von', Einschub, Adverb, Präpositionalausdruck)"
+    }
+   ],
+   "voraussetzungen": [
+    "AcI, Abl. abs., Ablativ des Vergleichs (L52), Relativsatz"
+   ],
+   "unsicher": "Seite 172/173: Die Zwischenüberschriften 'Verschränkung mit einem Abl. abs.' und 'Relativpronomina als Ablativ des Vergleichs' sind ohne Kennung gedruckt und hier unter G2 S gefasst; Verweis '→ L68 Ü5' gelesen. Seite 171-173."
+  }
+ ],
+ "grundbegriffe_s174_175": [
+  {
+   "begriff": "Nomen (Pl. Nomina)",
+   "erklaerung": "Wortarten, die dekliniert werden: Substantiv, Adjektiv (Positiv, Komparativ, Superlativ), Pronomina und Numerale."
+  },
+  {
+   "begriff": "Substantiv",
+   "erklaerung": "Hauptwort, z. B. dominus, -ī m. – der Herr."
+  },
+  {
+   "begriff": "Adjektiv",
+   "erklaerung": "Eigenschaftswort mit Steigerung: Positiv (clārus), Komparativ (clārior, -ōris), Superlativ (clārissimus)."
+  },
+  {
+   "begriff": "Pronomen (Pl. Pronomina)",
+   "erklaerung": "Fürwort. Arten: Personalpronomen (ego, tū, nōs, vōs), Possessivpronomen (meus, tuus), Demonstrativpronomen (is, ea, id), Relativpronomen (quī, quae, quod), Indefinitpronomen (aliquis, aliquid – substantivisch; aliquī, aliqua, aliquod – adjektivisch), Interrogativpronomen (quis? quid? – substantivisch; quī? quae? quod? – adjektivisch)."
+  },
+  {
+   "begriff": "Numerale (Pl. Numeralia)",
+   "erklaerung": "Zahlwort: Kardinalzahl (ūnus, -a, -um – eins) und Ordinalzahl (prīmus, -a, -um – der erste)."
+  },
+  {
+   "begriff": "Kasus (Pl. Kasūs)",
+   "erklaerung": "Fall; die Nomina werden bestimmt nach Nominativ (Wer/Was?), Genitiv (Wessen?), Dativ (Wem?), Akkusativ (Wen/Was?), Ablativ (Womit/Wodurch/Wovon?), Vokativ (Anrede)."
+  },
+  {
+   "begriff": "Numerus (Pl. Numerī)",
+   "erklaerung": "Zahl: Singular (Einzahl), Plural (Mehrzahl)."
+  },
+  {
+   "begriff": "Genus (Pl. Genera)",
+   "erklaerung": "Geschlecht: Maskulinum (männlich), Femininum (weiblich), Neutrum (sächlich)."
+  },
+  {
+   "begriff": "Verb, Konjugation",
+   "erklaerung": "Verben werden konjugiert; Verbformen bestimmt man durch fünf Kategorien: Person (1., 2., 3.), Numerus (Singular, Plural), Modus (Indikativ, Imperativ, Konjunktiv), Tempus (Präsens, Imperfekt, Futur I, Perfekt, Plusquamperfekt, Futur II), Genus Verbi (Aktiv, Passiv)."
+  },
+  {
+   "begriff": "Modus (Pl. Modī)",
+   "erklaerung": "Aussageweise des Verbs: Indikativ, Imperativ, Konjunktiv."
+  },
+  {
+   "begriff": "Tempus (Pl. Tempora)",
+   "erklaerung": "Zeitform: Präsens, Imperfekt, Futur I, Perfekt, Plusquamperfekt, Futur II."
+  },
+  {
+   "begriff": "Genus Verbi",
+   "erklaerung": "Handlungsart: Aktiv, Passiv."
+  },
+  {
+   "begriff": "Infinitiv",
+   "erklaerung": "Nicht konjugierte Verbform: Präsens Aktiv/Passiv (vocāre, vocārī), Perfekt Aktiv/Passiv (vocāvisse, vocātum, -am, -um esse), Futur Aktiv (vocātūrum, -am, -um esse)."
+  },
+  {
+   "begriff": "Partizip",
+   "erklaerung": "Verbform mit Eigenschaften des Adjektivs: Präsens Aktiv (vocāns, Gen. vocantis – rufend), Perfekt Passiv (vocātus, -a, -um – gerufen), Futur Aktiv (vocātūrus, -a, -um – einer, der rufen wird)."
+  },
+  {
+   "begriff": "Gerundium",
+   "erklaerung": "Verbalsubstantiv, entspricht dem substantivierten Infinitiv (vocāre, vocandī, vocandō, ad vocandum, vocandō)."
+  },
+  {
+   "begriff": "Gerundivum",
+   "erklaerung": "Verbaladjektiv auf -nd- (vocandus, -a, -um)."
+  },
+  {
+   "begriff": "Unveränderliche Wortarten",
+   "erklaerung": "Wortarten, die nicht gebeugt werden: Präposition (ad m. Akk. – zu, an; cum m. Abl. – mit), Adverb (semper – immer; iustē – gerecht; ācriter – heftig), Konjunktion (sed – aber; et – und), Subjunktion (quia – weil; quamquam – obwohl)."
+  },
+  {
+   "begriff": "Satzarten",
+   "erklaerung": "Aussagesatz (Amīcī veniunt. – Die Freunde kommen.), Aufforderungssatz (Venī, amīce! – Komm, Freund!), Fragesatz (Cūr amīcī nōn veniunt? – Warum kommen die Freunde nicht?)."
+  },
+  {
+   "begriff": "Nebensatzarten mit Indikativ",
+   "erklaerung": "Relativsatz (eingeleitet mit quī, quae, quod in NG-Kongruenz zu seinem Bezugswort); Adverbialsatz: temporal (cum, dum, postquam, priusquam, ubī, ut), kausal (quia, quod, quoniam), konditional (sī/nisī), konzessiv (etsī/quamquam)."
+  },
+  {
+   "begriff": "Nebensatzarten mit Konjunktiv",
+   "erklaerung": "ut/nē (final, Wunsch/Aufforderung, konsekutiv); quīn/quō (final); Adverbialsatz: cum (temporal, kausal, konzessiv, adversativ), etsī/quamvīs (konzessiv), priusquam (temporal), sī/nisī (konditional); indirekter Fragesatz, eingeleitet mit Interrogativadverb (cūr?, ubī?, ...), mit Interrogativpronomen (quis?, quid?, ...) oder mit Fragepartikel (num, -ne, (utrum) ... an, ...)."
+  },
+  {
+   "begriff": "Satzglieder",
+   "erklaerung": "Subjekt, Prädikat, Objekt (Dativobjekt, Akkusativobjekt), Adverbiale (Rōmānī deōs donīs colunt – mit Geschenken), Prädikatsnomen (Adjektiv: Templum māgnum est; Substantiv: Minerva dea est)."
+  },
+  {
+   "begriff": "Satzgliedteile",
+   "erklaerung": "Attribut (Adjektiv als Attribut, Genitivattribut, Relativsatz als Attribut), Apposition (Substantiv als Attribut: Rōmānī lūnōnem deam colunt), Prädikativum (Adjektiv als Prädikativum: Iuppiter ūnus Sāturnum vincit; Substantiv als Prädikativum: Iuppiter dominus deōrum ... imperat)."
+  }
+ ]
+}

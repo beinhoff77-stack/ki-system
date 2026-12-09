@@ -1,0 +1,1819 @@
+{
+ "band": 3,
+ "legende_s135": "Seite 135 'Aufbau der Grammatik-Lektion': Kennungen WH 1, 2 usw. beziehen sich auf den WH-Schritt der Lektion (Wiederholung früherer Themen, die für die neuen Themen wichtig sind). G1, G2 usw. zeigt, auf welchen G-Schritt der Lektion sich der Abschnitt bezieht. F bedeutet Formenlehre, S Satzlehre. Alles Fettgedruckte ist neu, eine Ausnahme oder beides. Der Verweis gibt an, wo man das Thema üben kann (Ü, H) oder wo es im Grammatik-Teil behandelt wird (G). Am Rand stehen Lerntipps und Hinweise auf Stolperfallen (Ausrufezeichen-Kasten). In der Rubrik 'Geschafft!' stehen Übersichten und Zusammenfassungen von Themen aus vorherigen Lektionen. (Beispiel auf der Seite zeigt Lektion 66.)",
+ "eintraege": [
+  {
+   "lektion": 51,
+   "schritt": "G1 F",
+   "titel": "Adjektiv: Steigerung (Komparation)",
+   "seite": 136,
+   "regel": "Adjektive können gesteigert werden (Komparation). Wie im Deutschen gibt es drei Steigerungsstufen: Positiv (Grundstufe, 'der lange Weg'), Komparativ (erste Steigerungsstufe, 'der längere Weg'), Superlativ (zweite Steigerungsstufe, 'der längste Weg'). KOMPARATIV: Man hängt an den Basisteil den Baustein -ior für Maskulinum und Femininum und -ius für das Neutrum. Die Komparativformen werden dekliniert wie die Substantive auf -or, -ōris (ōrātor) bzw. -us, -oris (corpus), also nach der konsonantischen Deklination. Kasten: Die Adjektive aller Deklinationen gehören im Komparativ zur kons. Deklination (longus -> longior). Kasten: Der Positiv der Adjektive der kons. Deklination hat im Abl. Sg. -ī, der Komparativ aller Adjektive hat im Abl. Sg. -e. SUPERLATIV: Man hängt an den Basisteil den Baustein -issim- an. Die Formen werden dekliniert wie die Substantive der a- und o-Deklination: -issim-us, -a, -um. Kasten: Die Adjektive aller Deklinationen gehören im Superlativ zur a-/o-Deklination (ingēns -> ingentissimus, -a, -um). Ausnahme: Bei allen Adjektiven, die im Nom. Sg. m auf -er enden, weicht die Bildung des Superlativs ab: An die Form des Nom. Sg. m wird -rim-us, -a, -um angefügt: ācer-rim-us 'der heftigste', miser-rim-us 'der ärmste'. Merkkasten am Rand: Komparativ: kons. Dekl.; Superlativ: a-/o-Dekl.",
+   "formen": [
+    {
+     "titel": "Komparativ Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "long-ior",
+       "long-ior",
+       "long-ius"
+      ],
+      [
+       "Gen.",
+       "long-iōr-is",
+       "long-iōr-is",
+       "long-iōr-is"
+      ],
+      [
+       "Dat.",
+       "long-iōr-ī",
+       "long-iōr-ī",
+       "long-iōr-ī"
+      ],
+      [
+       "Akk.",
+       "long-iōr-em",
+       "long-iōr-em",
+       "long-ius"
+      ],
+      [
+       "Abl.",
+       "long-iōr-e",
+       "long-iōr-e",
+       "long-iōr-e"
+      ]
+     ]
+    },
+    {
+     "titel": "Komparativ Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "long-iōr-ēs",
+       "long-iōr-ēs",
+       "long-iōr-a"
+      ],
+      [
+       "Gen.",
+       "long-iōr-um",
+       "long-iōr-um",
+       "long-iōr-um"
+      ],
+      [
+       "Dat.",
+       "long-iōr-ibus",
+       "long-iōr-ibus",
+       "long-iōr-ibus"
+      ],
+      [
+       "Akk.",
+       "long-iōr-ēs",
+       "long-iōr-ēs",
+       "long-iōr-a"
+      ],
+      [
+       "Abl.",
+       "long-iōr-ibus",
+       "long-iōr-ibus",
+       "long-iōr-ibus"
+      ]
+     ]
+    },
+    {
+     "titel": "Superlativ Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "long-issim-us",
+       "long-issim-a",
+       "long-issim-um"
+      ],
+      [
+       "Gen.",
+       "long-issim-ī",
+       "long-issim-ae",
+       "long-issim-ī"
+      ],
+      [
+       "Dat.",
+       "long-issim-ō",
+       "long-issim-ae",
+       "long-issim-ō"
+      ],
+      [
+       "Akk.",
+       "long-issim-um",
+       "long-issim-am",
+       "long-issim-um"
+      ],
+      [
+       "Abl.",
+       "long-issim-ō",
+       "long-issim-ā",
+       "long-issim-ō"
+      ]
+     ]
+    },
+    {
+     "titel": "Superlativ Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "long-issim-ī",
+       "long-issim-ae",
+       "long-issim-a"
+      ],
+      [
+       "Gen.",
+       "long-issim-ōrum",
+       "long-issim-ārum",
+       "long-issim-ōrum"
+      ],
+      [
+       "Dat.",
+       "long-issim-īs",
+       "long-issim-īs",
+       "long-issim-īs"
+      ],
+      [
+       "Akk.",
+       "long-issim-ōs",
+       "long-issim-ās",
+       "long-issim-a"
+      ],
+      [
+       "Abl.",
+       "long-issim-īs",
+       "long-issim-īs",
+       "long-issim-īs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "ācer-rim-us",
+     "de": "der heftigste"
+    },
+    {
+     "lat": "miser-rim-us",
+     "de": "der ärmste"
+    },
+    {
+     "lat": "longus -> longior",
+     "de": "(Komparativ gehört zur kons. Deklination)"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Positiv, Komparativ und Superlativ eines lateinischen Adjektivs an den Bausteinen -ior/-ius bzw. -issim- erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Komparativ (-ior/-ius) und Superlativ (-issim-us, -a, -um) zu Adjektiven bilden, auch den Superlativ auf -rimus bei Adjektiven auf -er."
+    },
+    {
+     "art": "bilden",
+     "text": "Komparativ nach der kons. Deklination (Nom. long-ior/long-ius, Gen. long-iōr-is, Abl. long-iōr-e) und Superlativ nach der a-/o-Deklination deklinieren."
+    }
+   ],
+   "voraussetzungen": [
+    "kons. Deklination (Substantive auf -or, -ōris und -us, -oris)",
+    "a-/o-Deklination"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 51,
+   "schritt": "G1 S",
+   "titel": "Verwendung der Komparationsformen",
+   "seite": 137,
+   "regel": "KOMPARATIV: Er dient in der Regel zum Vergleich zweier Personen oder Sachen (mit quam = 'als'). Fehlt eine zweite Person oder Sache zum Vergleich, wird der Komparativ übersetzt mit 'recht', 'ziemlich', '(all)zu' + Positiv. SUPERLATIV: Er dient in der Regel zum Ausdruck des Höchstmaßes ('der gierigste Mensch'). Der Superlativ kann aber auch ausdrücken, dass eine Eigenschaft in sehr hohem Maß vorliegt (Elativ). Man übersetzt ihn dann mit einem Adverb wie 'sehr', 'überaus' + Positiv ('ein sehr gieriger Mensch'). Oft sind freiere Übersetzungen möglich: prōvincia pulcherrima – 'eine wunderschöne Provinz', tēctum antīquissimum – 'das uralte Haus'.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Rōmānī cupidiōrēs sunt quam Graecī.",
+     "de": "Die Römer sind gieriger als die Griechen."
+    },
+    {
+     "lat": "Rōmānī cupidiōrēs sunt.",
+     "de": "Die Römer sind ziemlich/zu gierig."
+    },
+    {
+     "lat": "homō cupidissimus",
+     "de": "der gierigste Mensch / ein sehr gieriger Mensch"
+    }
+   ],
+   "kann": [
+    {
+     "art": "uebersetzen",
+     "text": "Komparativ mit 'als' (quam) beim Vergleich übersetzen und ohne Vergleichsglied mit 'recht/ziemlich/(all)zu' + Positiv."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Superlativ als Höchstmaß ('der -ste') oder als Elativ ('sehr/überaus' + Positiv) übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Bildung der Komparationsformen (L51 G1 F)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 51,
+   "schritt": "G2 F",
+   "titel": "Adverb",
+   "seite": 138,
+   "regel": "Das Adverb gibt an, wie oder unter welchen Umständen etwas geschieht (hier: 'ungerecht, grausam'). Im Gegensatz zu Adjektiven ist das Adverb unveränderlich, hat also nur eine Form. Adverbien werden aus Adjektiven gebildet, indem an den Basisteil eine Endung angefügt wird: a-/o-Deklination: Basisteil + Endung -ē (iūstus -> iūst-ē; pulcher -> pulchr-ē). Kons. Deklination: Basisteil + Endung -iter (ācer, ācris, ācre -> ācr-iter). Die Adjektive auf -ns, -ntis fügen an den Basisteil nur -er an: dīligēns -> dīligent-er. Lerntipp: Bei dīligēns, Gen. dīligent-is erkennt man den Basisteil am Genitiv. Es gibt auch Adverbien, die nicht von Adjektiven gebildet werden: Sie beschreiben z. B. Zeit, Ort oder Art und Weise einer Verbalhandlung näher. Man lernt sie über den Wortschatz, z. B. hodiē, semper, ibi, vix, rursus.",
+   "formen": [
+    {
+     "titel": "Adverbbildung a-/o-Dekl.",
+     "spalten": [
+      "Adjektiv",
+      "Basisteil",
+      "Adverb"
+     ],
+     "zeilen": [
+      [
+       "iūstus, iūsta, iūstum",
+       "iūst-",
+       "iūst-ē"
+      ],
+      [
+       "pulcher, pulchra, pulchrum",
+       "pulchr-",
+       "pulchr-ē"
+      ]
+     ]
+    },
+    {
+     "titel": "Adverbbildung kons. Dekl.",
+     "spalten": [
+      "Adjektiv",
+      "Basisteil",
+      "Adverb"
+     ],
+     "zeilen": [
+      [
+       "ācer, ācris, ācre",
+       "ācr-",
+       "ācr-iter"
+      ],
+      [
+       "dīligēns (Gen. dīligent-is)",
+       "dīligent-",
+       "dīligent-er"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Rōmānī inīquē et crūdēliter ēgērunt.",
+     "de": "Die Römer handelten ungerecht und grausam."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Adverbien erkennen und von Adjektiven unterscheiden (unveränderlich)."
+    },
+    {
+     "art": "bilden",
+     "text": "Adverbien aus Adjektiven bilden: -ē (a-/o-Dekl.), -iter (kons. Dekl.), -er bei Adjektiven auf -ns, -ntis."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adverbien wie 'ungerecht, grausam' wiedergeben."
+    }
+   ],
+   "voraussetzungen": [
+    "Adjektive der a-/o- und der kons. Deklination",
+    "Genitiv als Hilfe zum Basisteil"
+   ],
+   "unsicher": "Das Beispiel dīligēns -> dīligent-er steht im Buch nur als Fließtext, nicht als Tabellenzeile; die Tabellenzeile ist von mir daraus gebildet."
+  },
+  {
+   "lektion": 51,
+   "schritt": "G2 F",
+   "titel": "Komparation (der Adverbien)",
+   "seite": 138,
+   "regel": "Auch viele Adverbien können gesteigert werden. Der Komparativ der Adverbien entspricht dem Komparativ der Adjektive im Neutrum Singular: long-ius – 'weiter', ācr-ius – 'heftiger'. Er kann ebenso wie bei den Adjektiven auch mit 'recht', 'ziemlich', '(all)zu' + Positiv übersetzt werden. Der Superlativ wird mit der Endung -ē gebildet: long-issim-ē – 'am längsten', ācer-rim-ē – 'am heftigsten'. Er kann ebenso wie bei den Adjektiven als Elativ mit einem Adverb wie 'sehr', 'überaus' + Positiv übersetzt werden. Kasten: dīligent-ius: Komparativ Adverb = Komparativ Adjektiv Sg. n.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "long-ius",
+     "de": "weiter"
+    },
+    {
+     "lat": "long-issim-ē",
+     "de": "am längsten"
+    },
+    {
+     "lat": "ācer-rim-ē",
+     "de": "am heftigsten"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Komparativ des Adverbs (= Nom./Akk. Sg. n des Adjektivkomparativs) und Superlativ (-issim-ē, -rim-ē) bilden."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Gesteigerte Adverbien mit 'weiter/heftiger', 'am längsten/am heftigsten' oder elativisch übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Adverbbildung (L51 G2 F)",
+    "Komparation der Adjektive (L51 G1)"
+   ],
+   "unsicher": "Im Buch trägt dieser Abschnitt ebenfalls das Kürzel G2 F (Überschrift 'Komparation'); im Inhaltsverzeichnis 'G2 F Adverb; F Komparation'. Form ācer-rim-ē wie gedruckt."
+  },
+  {
+   "lektion": 52,
+   "schritt": "G1 F",
+   "titel": "Adjektiv und Adverb: Unregelmäßige Komparation",
+   "seite": 139,
+   "regel": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (magnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
+   "formen": [
+    {
+     "titel": "Adjektiv",
+     "spalten": [
+      "Positiv -> a-/o-Dekl.",
+      "",
+      "Komparativ -> kons. Dekl.",
+      "",
+      "Superlativ -> a-/o-Dekl.",
+      ""
+     ],
+     "zeilen": [
+      [
+       "bonus, -a, -um",
+       "gut",
+       "melior, melius",
+       "besser",
+       "optimus, -a, -um",
+       "der/die/das beste"
+      ],
+      [
+       "malus, -a, -um",
+       "schlecht",
+       "pēior, pēius",
+       "schlechter",
+       "pessimus, -a, -um",
+       "der/die/das schlechteste"
+      ],
+      [
+       "māgnus, -a, -um",
+       "groß",
+       "māior, māius",
+       "größer",
+       "māximus, -a, -um",
+       "der/die/das größte"
+      ],
+      [
+       "parvus, -a, -um",
+       "klein",
+       "minor, minus",
+       "kleiner",
+       "minimus, -a, -um",
+       "der/die/das kleinste"
+      ],
+      [
+       "multī, -ae, -a",
+       "viele",
+       "plūrēs, plūra, Gen. plūrium",
+       "mehr",
+       "plūrimī, -ae, -a",
+       "die meisten"
+      ]
+     ]
+    },
+    {
+     "titel": "Adverb",
+     "spalten": [
+      "Positiv",
+      "",
+      "Komparativ",
+      "",
+      "Superlativ",
+      ""
+     ],
+     "zeilen": [
+      [
+       "bene",
+       "gut",
+       "melius",
+       "besser",
+       "optimē",
+       "am besten"
+      ],
+      [
+       "male",
+       "schlecht",
+       "pēius",
+       "schlechter",
+       "pessimē",
+       "am schlechtesten"
+      ],
+      [
+       "(māgnopere*/valdē*)",
+       "sehr",
+       "magis",
+       "mehr",
+       "māximē",
+       "am meisten"
+      ],
+      [
+       "(paulum*)",
+       "wenig",
+       "minus",
+       "weniger",
+       "minimē",
+       "am wenigsten"
+      ],
+      [
+       "multum",
+       "viel",
+       "plūs",
+       "mehr",
+       "plūrimum",
+       "am meisten"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Plūrima bella gessit.",
+     "de": "Er führte sehr viele Kriege."
+    },
+    {
+     "lat": "Bella optimē gessit.",
+     "de": "Er führte die Kriege sehr gut."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Die unregelmäßigen Steigerungsformen von bonus, malus, māgnus, parvus, multus und der Adverbien bene, male, multum usw. erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Zu diesen Wörtern Komparativ und Superlativ nennen und nach kons. bzw. a-/o-Deklination deklinieren."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Unregelmäßige Formen übersetzen, auch elativisch (plūrima = sehr viele, optimē = sehr gut)."
+    }
+   ],
+   "voraussetzungen": [
+    "Regelmäßige Komparation (L51 G1)"
+   ],
+   "unsicher": "Im Buch ist Spalte 'Bedeutung' ohne Überschrift; Zeile 'plūrēs, plūra Gen. plūrium' wie gedruckt. Überschriften der Bedeutungsspalten leer."
+  },
+  {
+   "lektion": 52,
+   "schritt": "G2 S",
+   "titel": "Ablativ des Vergleichs (Ablativus comparationis)",
+   "seite": 139,
+   "regel": "Ein Vergleich kann mit Komparativ und quam (a) oder mit Ablativ ohne quam (b) ausgedrückt werden. Diesen Ablativ nennt man Ablativ des Vergleichs. Bei der Übersetzung des Ablativs des Vergleichs muss im Deutschen 'als' eingefügt werden. Rubrik 'Geschafft!' (S.140): Übersicht über die Funktionen des Ablativs (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich) mit Verwendung ohne bzw. mit Präposition.",
+   "formen": [
+    {
+     "titel": "Funktionen des Ablativs (Geschafft!)",
+     "spalten": [
+      "Funktion",
+      "Verwendung",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Ablativ des Mittels",
+       "ohne Präp.",
+       "armīs pūgnāre – „mit Waffen kämpfen“"
+      ],
+      [
+       "Ablativ des Grundes",
+       "ohne Präp.",
+       "fābulā gaudēre – „sich über die Geschichte freuen“"
+      ],
+      [
+       "Ablativ der Trennung",
+       "ā/ab/dē/ē/ex/sine/ohne Präp.",
+       "(ā) cūrīs līberāre – „von Sorgen befreien“"
+      ],
+      [
+       "Ablativ des Ortes",
+       "in/ohne Präp.",
+       "in Galliā esse – „in Gallien sein“, Athēnīs esse – „in Athen sein“"
+      ],
+      [
+       "Ablativ des Ausgangspunkts",
+       "ā/ab/ē/ex/ohne Präp.",
+       "ē Galliā venīre – „aus Gallien kommen“, Rōmā venīre – „aus Rom kommen“"
+      ],
+      [
+       "Ablativ der Zeit",
+       "ohne Präp.",
+       "mediā nocte – „mitten in der Nacht“"
+      ],
+      [
+       "Ablativ des Vergleichs",
+       "ohne Präp.",
+       "fortior cēterīs virīs – „stärker als die anderen Männer“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Rōmānus: Nōs hūmāniōrēs sumus quam Gallī. = Nōs hūmāniōrēs sumus Gallīs.",
+     "de": "Ein Römer sagt: Wir sind gebildeter als die Gallier."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Einen Ablativ ohne quam nach einem Komparativ als Ablativ des Vergleichs erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Den Ablativ des Vergleichs mit 'als' übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Komparativ (L51)",
+    "Funktionen des Ablativs (Übersicht in Geschafft!)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 53,
+   "schritt": "G S/F",
+   "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
+   "seite": 140,
+   "regel": "S: Das Partizip Futur Aktiv (PFA) hat keine Entsprechung im Deutschen. Es hat aktive Bedeutung und beschreibt etwas, das nach der übergeordneten Handlung stattfindet (Partizip der Nachzeitigkeit). Als PC kann das PFA mit einem Relativsatz oder, wenn eine Absicht vorliegt, einer Infinitivkonstruktion mit 'um ... zu' übersetzt werden. F (Bildung des PFA): Die Formen werden gebildet, indem beim PPP die Endung -us, -a, -um durch -ūrus, -ūra, -ūrum ersetzt wird; esse bildet das PFA unregelmäßig (fut-ūrus). Das PFA wird wie die Adjektive der a- und o-Deklination dekliniert und steht in KNG-Kongruenz zu seinem Bezugswort. Einige Verben, die kein PPP bilden, bilden dennoch das PFA, z. B. vīvere, vīvō, vīxī, victūrus – 'leben'; pārēre, pāreō, pāruī, pāritūrus – 'gehorchen'. Lerntipp: Beim PFA wird das -us, -a, -um des PPP durch -ūrus, -ūra, -ūrum ersetzt.",
+   "formen": [
+    {
+     "titel": "Bildung des PFA",
+     "spalten": [
+      "Infinitiv -> PFA",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "vocāre -> vocāt-ūrus, -ūra, -ūrum",
+       "einer, der rufen wird/will"
+      ],
+      [
+       "audīre -> audīt-ūrus, -ūra, -ūrum",
+       "einer, der hören wird/will"
+      ],
+      [
+       "monēre -> monit-ūrus, -ūra, -ūrum",
+       "einer, der ermahnen wird/will"
+      ],
+      [
+       "agere -> āct-ūrus, -ūra, -ūrum",
+       "einer, der handeln wird/will"
+      ],
+      [
+       "esse -> fut-ūrus, -ūra, -ūrum",
+       "einer, der sein wird/will"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Britannī oppida dēfēnsūrī cōpiās colligunt.",
+     "de": "Relativsatz: Die Britannier, die ihre Städte verteidigen werden/wollen, sammeln Truppen. Infinitivkonstruktion: Die Britannier sammeln Truppen, um ihre Städte zu verteidigen."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Das PFA an -ūrus, -ūra, -ūrum erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Das PFA aus dem PPP-Stamm bilden (-us -> -ūrus) und von esse (futūrus) sowie von Verben ohne PPP (victūrus, pāritūrus) kennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PFA als PC mit Relativsatz ('der ... wird/will') oder mit 'um ... zu' übersetzen; KNG-Kongruenz beachten."
+    }
+   ],
+   "voraussetzungen": [
+    "PPP (Bildung)",
+    "a-/o-Deklination",
+    "PC",
+    "KNG-Kongruenz"
+   ],
+   "unsicher": "Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhaltsverzeichnis. Das PPP bei vocāt-ūrus: im Buch ohne Längenzeichen bei fut-ūrus."
+  },
+  {
+   "lektion": 53,
+   "schritt": "WH F",
+   "titel": "Alle Partizipien im Überblick: Deklination und Zeitverhältnis",
+   "seite": 141,
+   "regel": "Man kennt nun drei lateinische Partizipien (Übersicht): PPA (Partizip Präsens Aktiv) – kons. Deklination – Gleichzeitigkeit; PPP (Partizip Perfekt Passiv) – a-/o-Deklination – Vorzeitigkeit; PFA (Partizip Futur Aktiv) – a-/o-Deklination – Nachzeitigkeit.",
+   "formen": [
+    {
+     "titel": "Die drei Partizipien",
+     "spalten": [
+      "Partizip",
+      "Deklination",
+      "Zeitverhältnis"
+     ],
+     "zeilen": [
+      [
+       "PPA (Partizip Präsens Aktiv): vocā-ns, voc-ant-is – „rufend/einer, der ruft/rief“",
+       "kons. Dekl.",
+       "Gleichzeitigkeit"
+      ],
+      [
+       "PPP (Partizip Perfekt Passiv): vocā-tus, -a, -um – „gerufen/einer, der gerufen worden ist/war“",
+       "a-/o-Dekl.",
+       "Vorzeitigkeit"
+      ],
+      [
+       "PFA (Partizip Futur Aktiv): vocāt-ūrus, -a, -um – „einer, der rufen wird/will/wollte“",
+       "a-/o-Dekl.",
+       "Nachzeitigkeit"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPA, PPP und PFA unterscheiden und ihr Zeitverhältnis (gleichzeitig, vorzeitig, nachzeitig) und ihre Deklination nennen."
+    }
+   ],
+   "voraussetzungen": [
+    "PPA, PPP (frühere Lektionen)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 53,
+   "schritt": "WH S",
+   "titel": "Partizipien: Funktionen und Übersetzungsmöglichkeiten",
+   "seite": 142,
+   "regel": "Tempusbildung im Passiv (Punkt 2): Das PPP dient zur Tempusbildung im Passiv (Inf. Perf., Ind. Perf., Ind. Plqupf., Fut. II, Konj. Perf., Konj. Plqupf.). PC/Abl. abs.: Übersetzungsmöglichkeiten (Punkt 3): Bei Verwendung als PC und als Abl. abs. stehen folgende Übersetzungsmöglichkeiten zur Verfügung; auf das richtige Zeitverhältnis achten: PPA gleichzeitig, aktiv; PPP vorzeitig, passiv; PFA nachzeitig, aktiv. Attribut (nur PC): wörtlich = Wiedergabe mit deutschem Partizip ('rufend, gerufen'); Relativsatz = Partizip wird zum Prädikat des Relativsatzes ('einer, der ruft/gerufen worden ist/rufen wird'). Adverbiale mit den Sinnrichtungen temporal, kausal, konzessiv, modal, (nur PFA) final (PC und Abl. abs.): Beiordnung = Hauptsatz + 'und' (+ Adverb) ('er ruft und (dabei) ... / er ist gerufen worden und (dann) ...'); Adverbialsatz = Nebensatz ('während er ruft/nachdem er gerufen worden ist'); Präpositionalausdruck = Substantiv mit Präposition ('beim Rufen'); (nur PFA, nur PC) Infinitiv-Konstruktion = 'um ... zu' ('um zu rufen'). Hinweis: Das PC kann auch ohne explizit genanntes Bezugswort im Satz vorkommen; dieses muss aus dem Zusammenhang erschlossen werden.",
+   "formen": [
+    {
+     "titel": "PPP dient zur Tempusbildung im Passiv",
+     "spalten": [
+      "Form",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Inf. Perf.",
+       "vocātum esse"
+      ],
+      [
+       "Ind. Perf.",
+       "vocātus est"
+      ],
+      [
+       "Ind. Plqupf.",
+       "vocātus erat"
+      ],
+      [
+       "Fut. II",
+       "vocātus erit"
+      ],
+      [
+       "Konj. Perf.",
+       "vocātus sit"
+      ],
+      [
+       "Konj. Plqupf.",
+       "vocātus esset"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Britannī Rōmānīs restitērunt: Fortiter pūgnantēs urbēs dēfendērunt.",
+     "de": "Die Britannier leisteten den Römern Widerstand: Indem sie tapfer kämpften, verteidigten sie die Städte."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Partizip als PC oder Abl. abs. erkennen und das Zeitverhältnis aus der Partizipform bestimmen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PC und Abl. abs. wörtlich, mit Relativsatz, Beiordnung, Adverbialsatz, Präpositionalausdruck oder (PFA) mit 'um ... zu' übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "PC",
+    "Abl. abs.",
+    "PPA/PPP/PFA"
+   ],
+   "unsicher": "Zuordnung der seitlichen Klammern: Attribut -> PC; Beiordnung/Adverbialsatz/Präpositionalausdruck -> 'PC und Abl. abs.'; Infinitiv-Konstruktion -> 'PC' (so am Seitenrand gelesen)."
+  },
+  {
+   "lektion": 54,
+   "schritt": "G1 F",
+   "titel": "Verb: Infinitiv Futur Aktiv",
+   "seite": 143,
+   "regel": "Man kennt schon den Infinitiv Präsens und den Infinitiv Perfekt. Im Deutschen wird der Infinitiv Futur Aktiv mit dem Infinitiv Präsens und 'werden' gebildet: 'rufen werden', 'hören werden'. Er wird nur selten verwendet. Der lateinische Infinitiv Futur Aktiv wird mit dem PFA und dem Infinitiv Präsens von esse gebildet: vocātūrum, -am, -um esse. Er kommt nur im AcI vor. Der Infinitiv Futur von esse lautet futūrum, -am, -um esse – 'sein werden'. Als Ersatzform wird oft fore verwendet.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "vocātūrum, -am, -um esse",
+     "de": "rufen werden"
+    },
+    {
+     "lat": "futūrum, -am, -um esse",
+     "de": "sein werden (Ersatzform: fore)"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Den Infinitiv Futur Aktiv (PFA + esse) im AcI erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Den Infinitiv Futur Aktiv bilden (PFA + esse), auch futūrum esse/fore."
+    }
+   ],
+   "voraussetzungen": [
+    "PFA (L53)",
+    "Infinitiv Präsens und Perfekt",
+    "AcI"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 54,
+   "schritt": "G1 S",
+   "titel": "Zeitverhältnis im AcI: Nachzeitigkeit",
+   "seite": 143,
+   "regel": "Der Infinitiv Futur bezeichnet im AcI immer eine Handlung, die nach der übergeordneten Handlung stattfindet. Das Zeitverhältnis nennt man daher Nachzeitigkeit. Im Deutschen kann der Infinitiv Futur im AcI mit dem Futur I wiedergegeben werden, wenn das übergeordnete Prädikat im Präsens steht, oder mit 'würde' + Infinitiv, wenn das übergeordnete Prädikat in einer Vergangenheitsform steht. Rubrik 'Geschafft!': Übersicht über die Infinitive des Lateinischen und ihre Zeitverhältnisse im AcI (Verweis L54 Ü3). Lerntipp: Inf. Präs. -> Inf. der Gleichzeitigkeit; Inf. Perf. -> Inf. der Vorzeitigkeit; Inf. Fut. -> Inf. der Nachzeitigkeit.",
+   "formen": [
+    {
+     "titel": "Infinitive und Zeitverhältnis im AcI (Geschafft!)",
+     "spalten": [
+      "Inf.",
+      "Aktiv",
+      "Passiv",
+      "Zeitverhältnis"
+     ],
+     "zeilen": [
+      [
+       "Präs.",
+       "vocā-re – „(zu) rufen“",
+       "vocā-rī – „gerufen (zu) werden“",
+       "Gleichzeitigkeit"
+      ],
+      [
+       "Perf.",
+       "vocāv-isse – „gerufen (zu) haben“",
+       "vocā-tum, -am, -um esse – „gerufen worden (zu) sein“",
+       "Vorzeitigkeit"
+      ],
+      [
+       "Fut.",
+       "vocāt-ūrum, -am, -um esse – „rufen werden“",
+       "–",
+       "Nachzeitigkeit"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Cōnstat Augustum Ovidium in exilium missūrum esse.",
+     "de": "Es steht fest, dass Augustus Ovid in die Verbannung schicken wird."
+    },
+    {
+     "lat": "Cōnstābat Augustum Ovidium in exilium missūrum esse.",
+     "de": "Es stand fest, dass Augustus Ovid in die Verbannung schicken würde."
+    }
+   ],
+   "kann": [
+    {
+     "art": "uebersetzen",
+     "text": "Infinitiv Futur im AcI mit Futur I (Präsens im Hauptsatz) bzw. 'würde' + Infinitiv (Vergangenheit im Hauptsatz) übersetzen."
+    },
+    {
+     "art": "erkennen",
+     "text": "Zeitverhältnis im AcI aus dem Infinitiv (Präs. gleich-, Perf. vor-, Fut. nachzeitig) bestimmen."
+    }
+   ],
+   "voraussetzungen": [
+    "AcI",
+    "Infinitive Präsens/Perfekt"
+   ],
+   "unsicher": "Beispielsatz 2 im Buch Cōnstābat Augustum ... (Lesart 'Cōnstābat'); Cōnstat/Cōnstābat wie gedruckt gelesen."
+  },
+  {
+   "lektion": 54,
+   "schritt": "G2 F",
+   "titel": "Verb: PFA mit einer Form von esse",
+   "seite": 144,
+   "regel": "Das PFA kann auch mit einer Personalform von esse das Prädikat bilden. Dann drückt es meist eine Absicht aus, etwas tun zu wollen. Die Verbindung von PFA und einer Personalform von esse wird mit 'etwas tun wollen/werden' oder 'beabsichtigen/vorhaben, etwas zu tun' übersetzt. Außerdem kann das PFA in Verbindung mit einer Personalform von esse auch ausdrücken, dass eine Person gerade im Begriff ist, etwas zu tun.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Augustus dīcit: „Ovidium in exilium missūrus sum.“",
+     "de": "Augustus sagt: „Ich habe vor, Ovid in die Verbannung zu schicken./Ich will/werde Ovid in die Verbannung schicken.“"
+    },
+    {
+     "lat": "Augustus Ovidium in exilium missūrus erat.",
+     "de": "Augustus hatte vor, Ovid in die Verbannung zu schicken./Augustus wollte Ovid in die Verbannung schicken."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PFA + Form von esse als Prädikat erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PFA + esse mit 'wollen/werden', 'beabsichtigen/vorhaben' oder 'im Begriff sein' übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "PFA (L53)",
+    "esse"
+   ],
+   "unsicher": "Im Beispielkasten steht deutsch 'August sagt' (wohl Druckfehler für 'Augustus sagt'); Rest wie gedruckt."
+  },
+  {
+   "lektion": 54,
+   "schritt": "G3 S",
+   "titel": "Konjunktiv im Nebensatz: Nachzeitigkeit",
+   "seite": 144,
+   "regel": "In lateinischen Nebensätzen kann Nachzeitigkeit in einigen Fällen mit dem PFA und einer Personalform von esse im Konjunktiv ausgedrückt werden. Diese Verbindung kommt vor allem im indirekten Fragesatz vor (Verweis L54 Ü6). Rubrik 'Geschafft!': Zeitverhältnisse, die der Konjunktiv im Nebensatz zum übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum): siehe Tabelle.",
+   "formen": [
+    {
+     "titel": "Consecutio temporum (Geschafft!)",
+     "spalten": [
+      "Zeitverhältnis",
+      "Übergeordneter Satz",
+      "Nebensatz im Konjunktiv"
+     ],
+     "zeilen": [
+      [
+       "Gleichzeitigkeit",
+       "Präsens/Futur I",
+       "Konj. Präsens"
+      ],
+      [
+       "",
+       "Vergangenheitstempus",
+       "Konj. Imperfekt"
+      ],
+      [
+       "Vorzeitigkeit",
+       "Präsens/Futur I",
+       "Konj. Perfekt"
+      ],
+      [
+       "",
+       "Vergangenheitstempus",
+       "Konj. Plusquamperfekt"
+      ],
+      [
+       "Nachzeitigkeit",
+       "Präsens/Futur I",
+       "PFA + Konj. Präsens"
+      ],
+      [
+       "",
+       "Vergangenheitstempus",
+       "PFA + Konj. Imperfekt"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Ovidius ignōrat, num Rōmam reditūrus sit.",
+     "de": "Ovid weiß nicht, ob er nach Rom zurückkehren wird."
+    },
+    {
+     "lat": "Ovidius ignōrāvit, num Rōmam reditūrus esset.",
+     "de": "Ovid wusste nicht, ob er nach Rom zurückkehren würde."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PFA + Konjunktiv von esse im indirekten Fragesatz als Nachzeitigkeit erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Solche Nebensätze mit Futur I (nach Präsens) bzw. 'würde' (nach Vergangenheit) übersetzen."
+    },
+    {
+     "art": "erkennen",
+     "text": "Die Zeitfolge (Consecutio temporum) der Tabelle anwenden."
+    }
+   ],
+   "voraussetzungen": [
+    "indirekter Fragesatz",
+    "Konjunktiv im Nebensatz (Gleich-/Vorzeitigkeit)",
+    "PFA"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 55,
+   "schritt": "G1 F",
+   "titel": "nd-Form: Gerundium",
+   "seite": 145,
+   "regel": "Der Infinitiv eines Verbs kann im Lateinischen und im Deutschen wie ein Substantiv die Funktion eines Subjekts (Satz a) oder Objekts im Akkusativ (Satz b) übernehmen. Im Deutschen ist es in beiden Fällen möglich, den Infinitiv durch Hinzufügung des Artikels im Neutrum Singular ('das Laufen') zu substantivieren. Das Lateinische bildet für die Substantivierung des Infinitivs eine eigene Form, außer im Nominativ und Akkusativ. Dieses Verbalsubstantiv nennt man Gerundium. Bildung: an den Präsensstamm das Signal -nd- und die Endungen der o-Deklination im Neutrum Singular: voca-nd-ī – 'des Rufens', mone-nd-ī – 'des Ermahnens'. In der i- und kons. Konjugation wird zwischen Stamm und -nd- zusätzlich der Bindevokal -e- eingefügt; īre bildet das Gerundium unregelmäßig. Kasten: voca-nd-ī -> -nd- = Signal für Gerundium; voca-nt-is -> -nt- = Signal für PPA.",
+   "formen": [
+    {
+     "titel": "Gerundium (vocāre)",
+     "spalten": [
+      "Kasus",
+      "Form"
+     ],
+     "zeilen": [
+      [
+       "(Nom.)",
+       "vocāre"
+      ],
+      [
+       "Gen.",
+       "voca-nd-ī"
+      ],
+      [
+       "Dat.",
+       "voca-nd-ō"
+      ],
+      [
+       "Akk.",
+       "(vocāre)/ad voca-nd-um"
+      ],
+      [
+       "Ablativ",
+       "voca-nd-ō"
+      ]
+     ]
+    },
+    {
+     "titel": "Gerundium i-/kons. Konjugation",
+     "spalten": [
+      "Infinitiv",
+      "Gerundium Gen."
+     ],
+     "zeilen": [
+      [
+       "audīre",
+       "audi-e-nd-ī"
+      ],
+      [
+       "agere",
+       "ag-e-nd-ī"
+      ],
+      [
+       "capere",
+       "capi-e-nd-ī"
+      ],
+      [
+       "īre",
+       "e-u-nd-ī"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Cursus iuvenibus placet. / Currere iuvenibus placet.",
+     "de": "Der Lauf / Laufen/Das Laufen macht den jungen Männern Spaß."
+    },
+    {
+     "lat": "Iuvenēs cursū sē exercent. / Iuvenēs currendō sē exercent.",
+     "de": "Die jungen Männer trainieren sich durch den Lauf / durch das Laufen."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Das Gerundium am Signal -nd- (nicht -nt-) und seiner o-Dekl.-Endung (Neutrum Sg., nur Gen., Dat., Akk. mit Präp., Abl.) erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Gerundium bilden: Präsensstamm + -nd- + Endung; Bindevokal -e- bei i-/kons. Konjugation; eundī."
+    }
+   ],
+   "voraussetzungen": [
+    "Infinitiv als Subjekt/Objekt",
+    "o-Deklination (Neutrum)",
+    "PPA (Signal -nt-)"
+   ],
+   "unsicher": "Die zwei Kopfbeispiele a-c des Buchs sind hier nur verkürzt wiedergegeben. In der Gerundium-Tabelle sind (vocāre) und (vocāre)/ad voca-ndum wie gedruckt, mit Klammern."
+  },
+  {
+   "lektion": 55,
+   "schritt": "G1 S",
+   "titel": "Verwendung des Gerundiums",
+   "seite": 146,
+   "regel": "Das Gerundium kann zunächst mit dem substantivierten Infinitiv übersetzt werden. Gerade im Genitiv bietet sich aber oft der Infinitiv mit 'zu' an. Oft kann das Gerundium auch mit einem Substantiv wiedergegeben werden: studium vincendī – 'das Streben nach dem Sieg'. Häufig sind auch freiere Übersetzungen möglich: 'der Siegeswille'. Lerntipp: Im Genitiv geht's meist mit 'zu' zu, im Ablativ kommt man mit 'durch' durch, steht 'in' dabei, probier's mit 'bei'.",
+   "formen": [
+    {
+     "titel": "Verwendung des Gerundiums",
+     "spalten": [
+      "Kasus",
+      "Beispiel",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Genitiv",
+       "gaudium currendī",
+       "die Freude am Laufen/Lauf; die Freude zu laufen"
+      ],
+      [
+       "ad + Akk.",
+       "idōneus ad currendum",
+       "geeignet zum Laufen/Lauf"
+      ],
+      [
+       "Abl.",
+       "currendō sē exercēre",
+       "sich durch das Laufen/den Lauf trainieren"
+      ],
+      [
+       "in + Abl.",
+       "in currendō dē victōriā cōgitāre",
+       "beim Laufen/Lauf an den Sieg denken"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "studium vincendī",
+     "de": "das Streben nach dem Sieg"
+    },
+    {
+     "lat": "gaudium currendī",
+     "de": "die Freude am Laufen/Lauf; die Freude zu laufen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "uebersetzen",
+     "text": "Das Gerundium je nach Kasus mit substantiviertem Infinitiv, 'zu'-Infinitiv, 'durch', 'bei' oder einem Substantiv übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundium Bildung (L55 G1 F)"
+   ],
+   "unsicher": "In der Tabelle steht bei Ablativ 'currendō sē exercēre' bzw. 'in currendō dē victōriā cōgitāre' (Infinitive, in den Beispielsätzen davor 'exercent'); vermutlich verkürzt gedruckt, übernommen wie gelesen."
+  },
+  {
+   "lektion": 55,
+   "schritt": "G2 S",
+   "titel": "nd-Form: Erweitertes Gerundium",
+   "seite": 146,
+   "regel": "Das Gerundium wird wie ein Verb durch Objekte (a) und/oder Adverbien (b) erweitert. Der deutsche substantivierte Infinitiv dagegen wird wie ein Substantiv durch Genitivattribute (a) und/oder Adjektive (b) näher bestimmt. Im Lateinischen wird immer der Kasus des zugrundeliegenden Verbs (hier: exercēre m. Akk.) beibehalten. Oft bieten sich auch beim erweiterten Gerundium freiere Übersetzungen an (Verweis L55 Ü5, Ü6).",
+   "formen": [
+    {
+     "titel": "Erweitertes Gerundium",
+     "spalten": [
+      "Kasus",
+      "Beispiel",
+      "Übersetzung"
+     ],
+     "zeilen": [
+      [
+       "Genitiv",
+       "voluntās celeriter currendī",
+       "der Wille, schnell zu laufen"
+      ],
+      [
+       "ad + Akk.",
+       "ad celeriter currendum",
+       "um schnell zu laufen"
+      ],
+      [
+       "Abl.",
+       "Celeriter currendō vincō.",
+       "Dadurch, dass/Indem ich schnell laufe, siege ich."
+      ],
+      [
+       "in + Abl.",
+       "In celeriter currendō dē victōriā cōgitō.",
+       "Während ich schnell laufe, denke ich an den Sieg."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Iuvenēs corpora exercendō vincere possunt.",
+     "de": "Die jungen Männer können durch das Trainieren ihrer Körper siegen."
+    },
+    {
+     "lat": "Iuvenēs celeriter currendō vincunt.",
+     "de": "Die jungen Männer siegen durch schnelles Laufen."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Ein Gerundium mit Objekt (Akkusativ) oder Adverb als erweitertes Gerundium erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Das erweiterte Gerundium frei übersetzen (zu-Infinitiv, 'indem/dadurch dass', 'während', 'um ... zu')."
+    }
+   ],
+   "voraussetzungen": [
+    "Gerundium (L55 G1)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 56,
+   "schritt": "G1 S",
+   "titel": "Konjunktiv im Hauptsatz: Unerfüllbarer Wunsch (Optativ)",
+   "seite": 147,
+   "regel": "Im Lateinischen kann der Konjunktiv im Hauptsatz einen Wunsch ausdrücken; man spricht dann von einem Optativ (optāre – 'wünschen'). Der Konjunktiv Imperfekt und der Konjunktiv Plusquamperfekt werden für einen Wunsch verwendet, von dem der Sprecher denkt, dass er nicht erfüllt werden kann. Man spricht deshalb oft verkürzt von einem 'unerfüllbaren Wunsch'. Der lateinische Optativ wird oft durch utinam (nē) oder vellem/nōllem eingeleitet. Im Deutschen wird der unerfüllbare Wunsch oft mit 'wenn doch (nicht)' und dem Konjunktiv II übersetzt. Der Konjunktiv Imperfekt drückt einen Wunsch in Bezug auf die Gegenwart aus. Der Konjunktiv Plusquamperfekt drückt einen Wunsch in Bezug auf die Vergangenheit aus.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Utinam omnēs hominēs valērent!",
+     "de": "Wenn doch alle Menschen gesund wären!"
+    },
+    {
+     "lat": "Utinam iam anteā auxilium ā deō petīvissem!",
+     "de": "Wenn ich doch den Gott schon früher um Hilfe gebeten hätte!"
+    },
+    {
+     "lat": "Utinam nē dolōribus torquērer!",
+     "de": "Wenn ich doch nicht von Schmerzen gequält würde!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Imperfekt/Plusquamperfekt mit utinam/vellem/nōllem als unerfüllbaren Wunsch erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Unerfüllbaren Wunsch mit 'wenn doch (nicht)' + Konjunktiv II übersetzen (Gegenwart: Imperfekt, Vergangenheit: Plusquamperfekt)."
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Imperfekt und Plusquamperfekt"
+   ],
+   "unsicher": "Beispielkasten teils mit zusammengesetzten Zeilen (utinam nē / nōllem als Einleitung); genaue Anordnung der Einleitungswörter nur grob wiedergegeben."
+  },
+  {
+   "lektion": 56,
+   "schritt": "G2 S",
+   "titel": "Konjunktiv im Hauptsatz: Erfüllbarer Wunsch (Optativ)",
+   "seite": 148,
+   "regel": "Auch der Konjunktiv Präsens kann im Hauptsatz einen Wunsch ausdrücken, der sich auf die Gegenwart bezieht; der Sprecher denkt dann, dass dieser Wunsch erfüllbar ist. Man spricht deshalb oft von einem 'erfüllbaren Wunsch'. Auch dieser Optativ wird oft durch utinam (nē) oder durch velim/nōlim eingeleitet. Im Deutschen übersetzt man ihn meist mit 'möge' und dem Infinitiv oder 'hoffentlich' und dem Indikativ. Weitere Übersetzungsmöglichkeiten sind 'sollen (bitte)' und der Infinitiv oder der Imperativ. Lerntipp: Konj. Imperf. -> 'würde'; Konj. Plqupf. -> 'hätte/wäre'; Konj. Präs. -> 'möge'.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Utinam deus mē adiuvet!",
+     "de": "Möge der Gott mir helfen!/Hoffentlich hilft mir der Gott!"
+    },
+    {
+     "lat": "Utinam deus nē sacra mea neglegat!",
+     "de": "Möge der Gott meine Opfer nicht gering schätzen!/Hoffentlich schätzt der Gott meine Opfer nicht gering!"
+    },
+    {
+     "lat": "Utinam mē adiuvēs!",
+     "de": "Du sollst mir (bitte) helfen!/Hilf mir (doch bitte)!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konjunktiv Präsens (mit utinam/velim/nōlim) als erfüllbaren Wunsch erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Erfüllbaren Wunsch mit 'möge' + Infinitiv, 'hoffentlich' + Indikativ, 'sollen (bitte)' oder Imperativ übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens",
+    "unerfüllbarer Wunsch (L56 G1)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 57,
+   "schritt": "G1 S",
+   "titel": "Konjunktiv im Hauptsatz: Aufforderungen (Hortativ, Iussiv, Prohibitiv)",
+   "seite": 149,
+   "regel": "Der Konjunktiv im Hauptsatz kann auch eine Aufforderung oder ein Verbot ausdrücken. Für die Verneinung wird auch hier nē verwendet. HORTATIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 1. P. Pl. ausdrückt, spricht man von einem Hortativ. Er wird oft mit 'Lass(t) uns ...!' oder der 1. P. Pl. mit Anfangsstellung des Verbs übersetzt. JUSSIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 3. Person ausdrückt, spricht man von einem Jussiv (iubēre – 'befehlen'). Man übersetzt ihn meist mit 'sollen'. PROHIBITIV: Zusammen mit nē drückt der Konjunktiv Perfekt eine verneinte Aufforderung, ein Verbot, aus; man spricht hier von einem Prohibitiv (prohibēre – 'verhindern'). Er entspricht dem verneinten Imperativ (Nōlī dubitāre!, Nōlīte dubitāre!) und wird wie dieser übersetzt (Verweis L57 Ü4b). Lerntipp: Adeāmus! – 'Lasst uns anfangen! Packen wir's an! Los geht's!' Hortativ = Aufforderung an die 1. P. Pl. Rubrik 'Geschafft!' (S.150): Übersicht der Funktionen des Konjunktivs im Hauptsatz.",
+   "formen": [
+    {
+     "titel": "Funktionen des Konjunktivs im Hauptsatz (Geschafft!)",
+     "spalten": [
+      "Konjunktiv/Funktion",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Konj. Präs.",
+       ""
+      ],
+      [
+       "Optativ (erfüllbar, Ggw.)",
+       "(Utinam) Omnia bene ēveniant! – „Möge alles gut ausgehen!/Hoffentlich geht alles gut aus!“"
+      ],
+      [
+       "Jussiv",
+       "Hominēs ōrāculum cōnsulant! – „Die Menschen sollen das Orakel um Rat fragen!“"
+      ],
+      [
+       "Hortativ",
+       "Deōs colāmus! – „Lass(t) uns die Götter verehren!/Verehren wir die Götter!“"
+      ],
+      [
+       "Konj. Imperf.",
+       ""
+      ],
+      [
+       "Optativ (unerfüllbar, Ggw.)",
+       "(Utinam) Omnēs hominēs deōs colerent! – „Wenn doch alle Menschen die Götter verehren würden!“"
+      ],
+      [
+       "Irrealis (Ggw.)",
+       "Ego tē adiuvārem. – „Ich würde dir helfen.“"
+      ],
+      [
+       "Konj. Perf.",
+       ""
+      ],
+      [
+       "Prohibitiv",
+       "Nē verba Pythiae dēspēxeritis! – „Verachtet Pythias Worte nicht!“"
+      ],
+      [
+       "Konj. Plqupf.",
+       ""
+      ],
+      [
+       "Optativ (unerfüllbar, Verg.)",
+       "Utinam verbīs Pythiae crēdidissem! – „Wenn ich doch den Worten Pythias geglaubt hätte!“"
+      ],
+      [
+       "Irrealis (Verg.)",
+       "Ego tē adiūvissem. – „Ich hätte dir geholfen.“"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Pythiam cōnsulāmus!",
+     "de": "Lasst uns Pythia um Rat fragen!/Fragen wir Pythia um Rat!"
+    },
+    {
+     "lat": "Sacerdōs: „Hominēs ōrāculō crēdant!“",
+     "de": "Der Priester sagt: „Die Menschen sollen dem Orakel glauben!“"
+    },
+    {
+     "lat": "Nē dubitāveris!",
+     "de": "Zweifle nicht!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Hortativ (Konj. Präs. 1. Pl.), Jussiv (Konj. Präs. 3. Pers.) und Prohibitiv (nē + Konj. Perf.) erkennen und unterscheiden."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Hortativ mit 'Lasst uns ...!', Jussiv mit 'sollen', Prohibitiv wie verneinten Imperativ ('Zweifle nicht!') übersetzen."
+    },
+    {
+     "art": "erkennen",
+     "text": "Die Konjunktiv-Funktionen der Geschafft!-Übersicht (Optativ, Jussiv, Hortativ, Prohibitiv, Irrealis) zuordnen."
+    }
+   ],
+   "voraussetzungen": [
+    "Konjunktiv Präsens und Perfekt",
+    "Optativ (L56)",
+    "verneinter Imperativ (nōlī/nōlīte)"
+   ],
+   "unsicher": "Die Geschafft!-Übersicht steht auf S.150 oben, hier dem Schritt zugeordnet. Das Beispiel '(Utinam) Omnia bene ēveniant!' wie gedruckt (Tabelle zeigt auf S.150 für Irrealis 'adiūvissem' mit Längenzeichen, 'adiuvārem' mit ā)."
+  },
+  {
+   "lektion": 57,
+   "schritt": "G2 S",
+   "titel": "Pronomen: Indefinitpronomina",
+   "seite": 150,
+   "regel": "aliquis/aliquid ('irgendjemand, irgendetwas') und aliquī, aliqua, aliquod ('irgendein, irgendeine, irgendein') sind Indefinitpronomina. Sie werden verwendet, wenn man eine Person oder Sache nicht näher benennt. aliquis/aliquid wird wie ein Substantiv gebraucht; es ist substantivisch. aliquī, aliqua, aliquod wird wie ein Adjektiv gebraucht; es ist adjektivisch.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Aliquis ā Pythiā aliquid petit.",
+     "de": "Jemand/Irgendjemand bittet Pythia um etwas/irgendetwas."
+    },
+    {
+     "lat": "Aliquī vir ā Pythiā aliquod ōrāculum petit.",
+     "de": "Ein/Irgendein Mann bittet Pythia um ein/irgendein Orakel."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Indefinitpronomina aliquis/aliquid (substantivisch) und aliquī/aliqua/aliquod (adjektivisch) erkennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "aliquis mit 'irgendjemand', aliquid mit 'irgendetwas', aliquī, -a, -od mit 'irgendein(e)' übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Interrogativpronomen quis",
+    "Relativpronomen quī"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 57,
+   "schritt": "G2 F",
+   "titel": "Formen (substantivisches und adjektivisches Indefinitpronomen)",
+   "seite": 151,
+   "regel": "SUBSTANTIVISCH: Die Formen bestehen aus der Vorsilbe ali- und dem substantivischen Interrogativpronomen quis (ali- + -quis; Verweis T3.5). Sie kommen nur im Singular vor. Lerntipp: ali-quis – 'irgend-wer'; Subst. Indefinitpronomen = ali- + Subst. Interrogativpronomen. ADJEKTIVISCH: Die Formen bestehen aus der Vorsilbe ali- und den Formen des adjektivischen Interrogativpronomens (Verweis T3.4)/Relativpronomens quī (ali- + -quī). Eine Ausnahme gibt es nur im Nom. Sg. f und im Nom. und Akk. Pl. n: Statt -quae wird -qua angefügt (ali-qua). Lerntipp: ali-quī – 'irgend-einer'; Adj. Indefinitpronomen = ali- + Adj. Interrogativpronomen/Relativpronomen. Nach sī, nē, nisī und num kann ali- wegfallen (Verweis L57 Ü7d). Lerntipp: Nach sī, nē, nisī, num fällt ali um.",
+   "formen": [
+    {
+     "titel": "Substantivisches Indefinitpronomen (nur Singular)",
+     "spalten": [
+      "",
+      "m/f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "aliquis",
+       "aliquid"
+      ],
+      [
+       "Gen.",
+       "alicuius",
+       "alicuius"
+      ],
+      [
+       "Dat.",
+       "alicui",
+       "alicui"
+      ],
+      [
+       "Akk.",
+       "aliquem",
+       "aliquid"
+      ],
+      [
+       "Abl.",
+       "ab aliquō",
+       "aliquō"
+      ]
+     ]
+    },
+    {
+     "titel": "Adjektivisches Indefinitpronomen Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "aliquī",
+       "aliqua",
+       "aliquod"
+      ],
+      [
+       "Gen.",
+       "alicuius",
+       "alicuius",
+       "alicuius"
+      ],
+      [
+       "Dat.",
+       "alicui",
+       "alicui",
+       "alicui"
+      ],
+      [
+       "Akk.",
+       "aliquem",
+       "aliquam",
+       "aliquod"
+      ],
+      [
+       "Abl.",
+       "aliquō",
+       "aliquā",
+       "aliquō"
+      ]
+     ]
+    },
+    {
+     "titel": "Adjektivisches Indefinitpronomen Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "aliquī",
+       "aliquae",
+       "aliqua"
+      ],
+      [
+       "Gen.",
+       "aliquōrum",
+       "aliquārum",
+       "aliquōrum"
+      ],
+      [
+       "Dat.",
+       "aliquibus",
+       "aliquibus",
+       "aliquibus"
+      ],
+      [
+       "Akk.",
+       "aliquōs",
+       "aliquās",
+       "aliqua"
+      ],
+      [
+       "Abl.",
+       "aliquibus",
+       "aliquibus",
+       "aliquibus"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Pythia tibi respondēbit, sī quid rogāveris.",
+     "de": "Pythia wird dir antworten, wenn du irgendetwas fragst."
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen von aliquis/aliquid und aliquī/aliqua/aliquod (ali- + quis bzw. quī) bilden bzw. deklinieren, mit Ausnahme aliqua (Nom. Sg. f; Nom./Akk. Pl. n)."
+    },
+    {
+     "art": "erkennen",
+     "text": "Erkennen, dass nach sī, nē, nisī, num ali- wegfällt (sī quid)."
+    }
+   ],
+   "voraussetzungen": [
+    "Interrogativpronomen quis/quid und quī, quae, quod",
+    "Relativpronomen quī"
+   ],
+   "unsicher": "Verweise T3.4/T3.5 sind Querverweise ins Buch (Tabellenteil). Das Beispiel 'sī quid rogāveris' zeigt Wegfall von ali-."
+  },
+  {
+   "lektion": 58,
+   "schritt": "G1 F",
+   "titel": "Verb: Deponentien der a-/e-Konjugation (Tempora mit dem Präsensstamm)",
+   "seite": 152,
+   "regel": "Deponentien sind Verben, die im Lateinischen nur passive Formen bilden, aber aktive Bedeutung haben (pollice-or – 'ich verspreche', arbitr-or – 'ich glaube'). Sie können im Deutschen nie passiv übersetzt werden. Die Deponentien werden genau wie die regulären Verben im Passiv konjugiert. Auch den Infinitiv gibt es nur im Passiv: pollicē-rī – 'versprechen'. Imperativ: Die Imperativ-Endungen der Deponentien unterscheiden sich von denen der regulären Verben. Der Imperativ Sg. wird mit dem Präsensstamm und der Endung -re gebildet: pollicē- + -re! Der Imperativ Pl. wird mit dem Präsensstamm und der Endung -minī gebildet; er entspricht der 2. P. Pl. Ind. Präs.: pollicē- + -minī! Kasten: pollicē-re! = Imp. Sg., aber monē-re = Inf. Präs. Akt. (nicht verwechseln). Lerntipp: pollicērī, polliceor, pollicitus sum – 'versprechen'. Diese Verben heißen Deponentien, weil sie ihre aktiven Formen abgelegt haben (dēpōnere – 'ablegen').",
+   "formen": [
+    {
+     "titel": "Indikativ Präsens (pollicērī)",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "pollice-or",
+       "ich verspreche",
+       "pollicē-mur",
+       "wir versprechen"
+      ],
+      [
+       "2. P.",
+       "pollicē-ris",
+       "du versprichst",
+       "pollicē-minī",
+       "ihr versprecht"
+      ],
+      [
+       "3. P.",
+       "pollicē-tur",
+       "er/sie/es verspricht",
+       "pollice-ntur",
+       "sie versprechen"
+      ]
+     ]
+    },
+    {
+     "titel": "Weitere Tempora/Modi mit Präsensstamm (jeweils 1. P. Sg.)",
+     "spalten": [
+      "Ind. Imperf.",
+      "Fut. I",
+      "Konj. Präs.",
+      "Konj. Imperf."
+     ],
+     "zeilen": [
+      [
+       "pollicē-ba-r",
+       "pollicē-b-or",
+       "pollice-a-r",
+       "pollicē-re-r"
+      ],
+      [
+       "...",
+       "...",
+       "...",
+       "..."
+      ]
+     ]
+    },
+    {
+     "titel": "Imperativ",
+     "spalten": [
+      "Form",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "pollicē-re!",
+       "versprich!"
+      ],
+      [
+       "pollicē-minī!",
+       "versprecht!"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "pollice-or",
+     "de": "ich verspreche"
+    },
+    {
+     "lat": "arbitr-or",
+     "de": "ich glaube"
+    },
+    {
+     "lat": "pollicē-re!",
+     "de": "versprich!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deponentien an passiven Formen mit aktiver Bedeutung erkennen; Infinitiv auf -rī (pollicē-rī)."
+    },
+    {
+     "art": "bilden",
+     "text": "Die Formen der Tempora des Präsensstamms (Ind. Präs., Imperf., Fut. I, Konj. Präs., Konj. Imperf.) wie das Passiv bilden; Imperativ auf -re und -minī."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Deponentienformen immer aktiv übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Passiv (Tempora mit dem Präsensstamm)",
+    "a-/e-Konjugation",
+    "Imperativ"
+   ],
+   "unsicher": "Im Buch sind die 1. P. Sg. pollice-or und 3. P. Pl. pollice-ntur ohne Längenzeichen, die übrigen mit ē gedruckt (wie in der Passiv-Vorlage). Die Tabelle der übrigen Tempora zeigt nur Formen der 1. P. Sg. und '...'."
+  },
+  {
+   "lektion": 58,
+   "schritt": "G2 F",
+   "titel": "Verb: Deponentien der a-/e-Konjugation (Tempora mit dem Perfektstamm)",
+   "seite": 152,
+   "regel": "Die Deponentien bilden die Tempora des Perfektstamms mit dem Partizip Perfekt und einer Form von esse (wie das Passiv). Dargestellt werden Ind. Perf., Ind. Plqupf., Fut. II, Konj. Perf., Konj. Plqupf. mit pollicitus, -a, -um + sum/eram/erō/sim/essem.",
+   "formen": [
+    {
+     "titel": "Tempora des Perfektstamms (pollicērī)",
+     "spalten": [
+      "Ind. Perf.",
+      "Ind. Plqupf.",
+      "Fut. II",
+      "Konj. Perf.",
+      "Konj. Plqupf."
+     ],
+     "zeilen": [
+      [
+       "pollicitus, -a, -um sum",
+       "pollicitus, -a, -um eram",
+       "pollicitus, -a, -um erō",
+       "pollicitus, -a, -um sim",
+       "pollicitus, -a, -um essem"
+      ],
+      [
+       "...",
+       "...",
+       "...",
+       "...",
+       "..."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "pollicitus, -a, -um sum",
+     "de": "ich habe versprochen (Bedeutung nicht im Kasten, aus Lerntipp: pollicitus sum 'versprechen')"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Perfektstammtempora eines Deponens aus PPP + Form von esse bilden."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Diese Formen aktiv übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "PPP",
+    "esse",
+    "Passiv Perfektstamm"
+   ],
+   "unsicher": "Buchbeispiel hat keine deutsche Wiedergabe in diesem Kasten; deutsche Zuordnung stammt aus dem Lerntipp (pollicitus sum – 'versprechen')."
+  },
+  {
+   "lektion": 59,
+   "schritt": "G1 F",
+   "titel": "Verb: Deponentien (i-/kons. Konjugation)",
+   "seite": 153,
+   "regel": "Man kennt bereits die Deponentien der a- und e-Konjugation: arbitrārī, verērī. Auch in der i- und kons. Konjugation gibt es Deponentien. Sie werden ebenso wie die regulären Verben im Passiv konjugiert: loquī, loquor, locūtus sum – 'sprechen'. Man lernt die Stammformen mit, um die Konjugation und das PPP zu kennen (Verweis L59 Ü3b): loquī, loquor, locūtus sum -> kons. Konj.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "loquī, loquor, locūtus sum",
+     "de": "sprechen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deponentien der i-/kons. Konjugation an Infinitiv auf -ī und passiven Formen erkennen."
+    },
+    {
+     "art": "bilden",
+     "text": "Formen wie im Passiv bilden; Stammformen mitlernen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Formen aktiv übersetzen."
+    }
+   ],
+   "voraussetzungen": [
+    "Deponentien der a-/e-Konjugation (L58)",
+    "Passiv der i-/kons. Konjugation"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 59,
+   "schritt": "G2 F",
+   "titel": "Verb: Partizipien der Deponentien",
+   "seite": 153,
+   "regel": "Auch die Deponentien bilden alle drei lateinischen Partizipien: PPA: querēns, querentis; PFA: questūrus, -a, -um; PPP: questus, -a, -um. PPA und PFA sind die einzigen aktiven Formen, die auch von Deponentien gebildet werden. Für sie gelten die gleichen Zeitverhältnisse und Übersetzungsmöglichkeiten wie bei den regulären Verben. Das PPP wird immer aktiv übersetzt; sonst gelten die gleichen Übersetzungsmöglichkeiten wie bei den regulären Verben. Außerdem kann das PPP in manchen Fällen auch eine Gleichzeitigkeit ausdrücken und wird dann meist als Präpositionalausdruck übersetzt. Dies ist häufig bei folgenden PPPs der Fall: arbitrātus 'im Glauben, in der Meinung'; ratus 'im Glauben, in der Meinung'; veritus 'aus Furcht'; ūsus 'unter Verwendung von/mit'.",
+   "formen": [
+    {
+     "titel": "Partizipien der Deponentien (queror)",
+     "spalten": [
+      "Partizip",
+      "Form"
+     ],
+     "zeilen": [
+      [
+       "PPA",
+       "querēns, querentis"
+      ],
+      [
+       "PFA",
+       "questūrus, -a, -um"
+      ],
+      [
+       "PPP",
+       "questus, -a, -um"
+      ]
+     ]
+    },
+    {
+     "titel": "PPP mit Gleichzeitigkeit",
+     "spalten": [
+      "PPP",
+      "Bedeutung"
+     ],
+     "zeilen": [
+      [
+       "arbitrātus, -a, -um",
+       "im Glauben, in der Meinung"
+      ],
+      [
+       "ratus, -a, -um",
+       "im Glauben, in der Meinung"
+      ],
+      [
+       "veritus, -a, -um",
+       "aus Furcht"
+      ],
+      [
+       "ūsus, -a, -um",
+       "unter Verwendung von/mit"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Claudius praedam ingentem pollicēns animōs mīlitum cōnfirmāvit.",
+     "de": "Claudius ermutigte die Soldaten, indem er gewaltige Beute versprach. (PPA, modaler Adverbialsatz, gleichzeitig)"
+    },
+    {
+     "lat": "Claudius mīlitēs convocāvit dē praedā locūtūrus.",
+     "de": "Claudius hat die Soldaten zusammengerufen, um über die Beute zu sprechen. (PFA, finale Infinitivkonstruktion, nachzeitig)"
+    },
+    {
+     "lat": "Mīlitēs Claudiō magnam praedam pollicitō libenter pāruērunt.",
+     "de": "Die Soldaten gehorchten Claudius gern, weil er ihnen große Beute versprochen hatte. (PPP, kausaler Adverbialsatz, vorzeitig)"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPA, PFA und PPP von Deponentien erkennen (querēns, questūrus, questus)."
+    },
+    {
+     "art": "bilden",
+     "text": "Die drei Partizipien eines Deponens nennen."
+    },
+    {
+     "art": "uebersetzen",
+     "text": "PPP der Deponentien aktiv übersetzen; PPA/PFA wie bei regulären Verben; arbitrātus/ratus/veritus/ūsus als Präpositionalausdruck."
+    }
+   ],
+   "voraussetzungen": [
+    "PPA, PFA, PPP (L53)",
+    "PC und Abl. abs.",
+    "Deponentien (L58, L59 G1)"
+   ],
+   "unsicher": "Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S.154 (Punkt 4), das Beispiel Claudius ratus sē Britanniam expūgnātūrum esse nāvem ascendit – 'Claudius bestieg das Schiff in dem Glauben, dass er Britannien erobern werde.'"
+  }
+ ]
+}

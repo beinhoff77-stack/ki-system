@@ -1,0 +1,3459 @@
+{
+ "band": 1,
+ "legende": "G1, G2 usw. zeigt, auf welchen G-Schritt der Lektion des Schülerbuchs sich der Abschnitt bezieht. G+ erklärt ein grammatisches Thema, das nicht verpflichtend ist. F = Formenlehre, S = Satzlehre. Fettgedrucktes ist neu, eine Ausnahme oder beides. Rubrik 'Geschafft!' = Übersichten/Zusammenfassungen früher gelernter Themen. Am Rand: Lerntipps, Übersetzungstipps (Ü), Hinweise auf Stolperfallen (!). Verweise (→) zeigen, wo man das Thema üben (Ü, H) oder in der Begleitgrammatik (G) nachlesen kann. S.179 enthält 'Einführung in die lateinische Sprache' (Geschichte, Aussprache: Betonung auf vorletzter Silbe bei langem Vokal, sonst drittletzter; Längenzeichen), keine Lektionsgrammatik.",
+ "eintraege": [
+  {
+   "lektion": 1,
+   "schritt": "G1 F",
+   "titel": "Verb: Infinitiv (a-/e-Konjugation)",
+   "seite": "180",
+   "regel": "Lateinische Verben setzen sich aus Bausteinen zusammen: Stamm (trägt die Wortbedeutung, z. B. sedē- = sitz-) und Endung (zeigt, um welche Form es sich handelt, z. B. -re = deutsch -en). Mindestens zwei Teile. Die Grundform des Verbs heißt Infinitiv; er entsteht, indem an den Stamm die Endung -re angefügt wird: clāmā-re 'rufen', sedē-re 'sitzen'. Auch der deutsche Infinitiv hat eine Endung (-en: ruf-en). Die Verben werden in Gruppen, die Konjugationen, eingeteilt; der letzte Buchstabe des Stammes verrät die Konjugation (clāmā- -> a-Konjugation, sedē- -> e-Konjugation). Randhinweis (Ü): Im Deutschen braucht der Infinitiv manchmal 'zu' (er will gehen / er überlegt, zu gehen). Lerntipp: clāmā- -> a-Konjugation, sedē- -> e-Konjugation. Verweis auf Übung L1 Üb.",
+   "formen": [
+    {
+     "titel": "Bausteine Infinitiv",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "sedē-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) sitz-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "clāmā-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) ruf-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    },
+    {
+     "titel": "e-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "sedē-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) sitz-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "clāmā-re",
+     "de": "rufen"
+    },
+    {
+     "lat": "sedē-re",
+     "de": "sitzen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Stamm und Endung eines Verbs unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Infinitiv aus Stamm + -re bilden"
+    },
+    {
+     "art": "erkennen",
+     "text": "a- und e-Konjugation am Stammauslaut erkennen"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 Üb (Verweis)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 1,
+   "schritt": "G2 F",
+   "titel": "Substantiv: Nominativ Singular (a-/o-Deklination)",
+   "seite": "180-181",
+   "regel": "Das Nomen heißt im Lateinischen Substantiv. 'Nomen' ist Oberbegriff für alle deklinierten Wortarten: Substantive, Adjektive, Pronomina. Wie im Deutschen können Substantive flektiert (gebeugt) werden; setzt man sie in verschiedene Kasus (Fälle), nennt man das deklinieren. Substantive gehören verschiedenen Gruppen an, den Deklinationen, zunächst a- und o-Deklination. Gelernt werden zunächst Nominativ (1. Fall) und Singular (Einzahl). Fortsetzung auf S.181. Auch lateinische Substantive sind nach dem Bausteinprinzip aufgebaut: Basisteil (Wortstock) + Endung (domin- + -a = die/eine Herrin). Der Basisteil ist der Teil, an den die Endungen angefügt werden, und enthält die Wortbedeutung (domin- = Herr-); bei Substantiven der a- und o-Deklination heißt der Basisteil auch Wortstock. Die Endung zeigt Kasus und Numerus (Anzahl) an: -a = Nom. Sg.; oft zeigt sie auch das Genus (Geschlecht) an. Im Deutschen erkennt man Kasus, Numerus und Genus vor allem am Artikel. a-Deklination: Nom. Sg. auf -a (domin-a), in der Regel feminin. o-Deklination: Nom. Sg. auf -us oder -um (domin-us 'der/ein Herr', negōti-um 'die/eine Aufgabe'); auf -us in der Regel maskulin, auf -um neutrum. Randhinweise: Ü: domina = 'die Herrin/eine Herrin'; im Lateinischen gibt es keinen Artikel, im Deutschen muss ein bestimmter oder unbestimmter Artikel passend ergänzt werden (L1 Ü6). Lerntipp: Auf die Endung kommt es an; im Lateinischen erkennt man Kasus, Numerus und oft das Genus. !: negōtium (n) – 'die Aufgabe' (f): das Genus kann im Deutschen und Lateinischen verschieden sein (L1 Ü2a). Bild: dominus und domina.",
+   "formen": [
+    {
+     "titel": "Basisbausteine",
+     "spalten": [
+      "Basisteil (Wortstock)",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "domin-",
+       "-a"
+      ],
+      [
+       "(Bedeutung) die/eine Herrin",
+       ""
+      ]
+     ]
+    },
+    {
+     "titel": "Nominativ Singular",
+     "spalten": [
+      "Deklination",
+      "Nominativ Singular",
+      "Übersetzung",
+      "Genus"
+     ],
+     "zeilen": [
+      [
+       "a-Deklination",
+       "domin-a",
+       "die/eine Herrin",
+       "f"
+      ],
+      [
+       "o-Deklination",
+       "domin-us",
+       "der/ein Herr",
+       "m"
+      ],
+      [
+       "o-Deklination",
+       "negōti-um",
+       "die/eine Aufgabe",
+       "n"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "domin-a",
+     "de": "die/eine Herrin"
+    },
+    {
+     "lat": "domin-us",
+     "de": "der/ein Herr"
+    },
+    {
+     "lat": "negōti-um",
+     "de": "die/eine Aufgabe"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Basisteil und Endung eines Substantivs trennen"
+    },
+    {
+     "art": "erkennen",
+     "text": "Nom. Sg. der a-/o-Deklination und Genus an der Endung erkennen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Nom. Sg. mit passendem Artikel übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 Ü6 (Artikel), L1 Ü2a (Genus) – Verweise"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 1,
+   "schritt": "G3 F",
+   "titel": "Verb: 3. Person (a-/e-Konjugation)",
+   "seite": "181-182",
+   "regel": "Verben flektieren: bildet man Personalformen im Singular und Plural, nennt man das konjugieren. Auch die Personalformen bestehen aus Bausteinen: Stamm + Personalendung (clāma- + -t). Die Personalendung zeigt Person und Numerus an; im Deutschen wird zusätzlich das Personalpronomen verwendet. -t = 3. P. Singular (clāma-t 'er/sie/es ruft'); -nt = 3. P. Plural (clāma-nt 'sie rufen'). Randhinweis (!): clāma-nt = 'sie rufen': im Lateinischen steckt die Person in der Endung, im Deutschen muss das Personalpronomen ergänzt werden. Bei sedēre: sede-t, sede-nt (der Stammvokal ē erscheint in den Tabellen kurz als sede-).",
+   "formen": [
+    {
+     "titel": "a-Konj.: clāmāre – 'rufen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "clāma-t",
+       "clāma-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "e-Konj.: sedēre – 'sitzen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "sede-t",
+       "sede-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine Singular (er/sie/es)",
+     "spalten": [
+      "Stamm",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "clāma-",
+       "-t"
+      ],
+      [
+       "",
+       "er/sie/es ruft"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine Plural (sie)",
+     "spalten": [
+      "Stamm",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "clāma-",
+       "-nt"
+      ],
+      [
+       "",
+       "sie rufen"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "clāma-t",
+     "de": "er/sie/es ruft"
+    },
+    {
+     "lat": "clāma-nt",
+     "de": "sie rufen"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "3. P. Sg. und Pl. aus Stamm + -t/-nt bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "3.-Person-Formen mit passendem Personalpronomen übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Stamm, Konjugation)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 1,
+   "schritt": "G3 S",
+   "titel": "Subjekt und Prädikat",
+   "seite": "182",
+   "regel": "Jeder Satz besteht in der Regel aus Subjekt und Prädikat. Das Subjekt steht im Nominativ. Das Prädikat ist in der Regel ein konjugiertes Verb und ist als Satzkern die Hauptrolle im Satz; es beschreibt, was das Subjekt macht oder was mit ihm geschieht. Subjekt und Prädikat sind kongruent: sie stimmen im Numerus immer überein (Subjekt Sg. -> Prädikat Sg.; Subjekt Pl. -> Prädikat Pl., z. B. bei zwei Personen Mārcus et Quīntus clāmant). Im Lateinischen kann ein vollständiger Satz auch nur aus einem Prädikat bestehen, da das Subjekt in der Personalendung steckt; im Deutschen muss das Personalpronomen ergänzt werden. Randhinweise: Ü: Im Lateinischen kann das Verb fehlen, das die wörtliche Rede einleitet (Mārcus: 'Servus labōrat.' – Marcus sagt: 'Der Sklave arbeitet.'). !: Labōra-t. kann 'Er/Sie/Es arbeitet.' heißen – -t kann im Deutschen 'er', 'sie' oder 'es' bedeuten.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Mārcus clāmat.",
+     "de": "Markus ruft."
+    },
+    {
+     "lat": "Mārcus et Quīntus clāmant.",
+     "de": "Markus und Quintus rufen."
+    },
+    {
+     "lat": "Tirō properat. Labōrat.",
+     "de": "Tiro beeilt sich. Er arbeitet."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Subjekt und Prädikat bestimmen"
+    },
+    {
+     "art": "erkennen",
+     "text": "Kongruenz in Numerus prüfen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Satz nur aus Prädikat mit ergänztem Personalpronomen übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "G3 F"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 1,
+   "schritt": "G3 F",
+   "titel": "Verb: 3. Person (esse)",
+   "seite": "183",
+   "regel": "Das lateinische Verb esse bildet wie das deutsche 'sein' seine Formen unregelmäßig. 3. P. Singular est 'er/sie/es ist', 3. P. Plural sunt 'sie sind'. Lerntipp: auch die Formen von esse haben die Personalendungen der 3. Person (est, sunt).",
+   "formen": [
+    {
+     "titel": "esse – 'sein'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "est",
+       "er/sie/es ist",
+       "sunt",
+       "sie sind"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "est",
+     "de": "er/sie/es ist"
+    },
+    {
+     "lat": "sunt",
+     "de": "sie sind"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "est/sunt"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "est/sunt"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 1,
+   "schritt": "G4 F",
+   "titel": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+   "seite": "183",
+   "regel": "Auch der Nominativ Plural wird nach dem Bausteinprinzip gebildet: Basisteil (Wortstock) + Endung (domin- + -ae = (die) Herrinnen). Die Endungen im Nom. Pl. werden an den Basisteil angefügt: a-Deklination -ae, o-Deklination (m) -ī, o-Deklination (n) -a. Die Singular-Formen stehen in der Tabelle grau zum Vergleich.",
+   "formen": [
+    {
+     "titel": "Endungen Nom. Pl.",
+     "spalten": [
+      "a-Deklination",
+      "o-Deklination (m)",
+      "o-Deklination (n)"
+     ],
+     "zeilen": [
+      [
+       "-ae",
+       "-ī",
+       "-a"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "domin-a",
+       "die/eine Herrin",
+       "domin-ae",
+       "die Herrinnen/Herrinnen"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "domin-us",
+       "der/ein Herr",
+       "domin-ī",
+       "die Herren/Herren"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "negōti-um",
+       "die/eine Aufgabe",
+       "negōti-a",
+       "die Aufgaben/Aufgaben"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "domin-ae",
+     "de": "die Herrinnen/Herrinnen"
+    },
+    {
+     "lat": "domin-ī",
+     "de": "die Herren/Herren"
+    },
+    {
+     "lat": "negōti-a",
+     "de": "die Aufgaben/Aufgaben"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Nom. Pl. der a-/o-Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "Nom. Pl. an -ae/-ī/-a"
+    }
+   ],
+   "voraussetzungen": [
+    "G2 F"
+   ],
+   "unsicher": "Ende von Lektion 1: S.183 unterer Teil leer (Lektion 2 beginnt S.184)."
+  },
+  {
+   "lektion": 2,
+   "schritt": "G1 F",
+   "titel": "Substantiv: Vokativ (a-/o-Deklination)",
+   "seite": "184",
+   "regel": "Der lateinische Vokativ ist ein eigener Kasus für die Anrede einer Person. Seine Formen entsprechen denen des Nominativs; einzige Ausnahme ist der Vok. Sg. der o-Deklination (m): Substantive auf -us bilden den Vok. Sg. auf -e (dominus -> domine); Substantive auf -ius bilden den Vok. Sg. auf -ī (Tullius -> Tullī). Randhinweis (!): Salvē, Mārce Tullī Cicerō! – die angesprochene Person steht im Vokativ.",
+   "formen": [
+    {
+     "titel": "Vokativ Singular o-Deklination (m): Ausnahme",
+     "spalten": [
+      "Nominativ",
+      "Vokativ"
+     ],
+     "zeilen": [
+      [
+       "domin-us",
+       "domin-e"
+      ],
+      [
+       "Tulli-us",
+       "Tull-ī"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Salvē, Terentia.",
+     "de": "Sei gegrüßt, Terentia."
+    },
+    {
+     "lat": "Ubī est aqua, Phila?",
+     "de": "Wo ist das Wasser, Phila?"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Vokativ als Anredekasus"
+    },
+    {
+     "art": "bilden",
+     "text": "Vok. Sg. auf -e bzw. -ī (bei -ius)"
+    }
+   ],
+   "voraussetzungen": [],
+   "unsicher": ""
+  },
+  {
+   "lektion": 2,
+   "schritt": "G2 F",
+   "titel": "Verb: Imperativ (a-/e-Konjugation)",
+   "seite": "184",
+   "regel": "Der Imperativ (Befehlsform) drückt eine Aufforderung oder einen Befehl an die 2. Person aus ('iss!', 'esst!'). In der a- und e-Konjugation entspricht der Imp. Sg. dem Stamm des Verbs: cēnā-re -> cēnā! 'iss!', rīdē-re -> rīdē! 'lach(e)!'. Im Plural wird die Endung -te an den Stamm angefügt: cēnā-te! 'esst!', rīdē-te! 'lacht!'. Kasten Geschafft!: Du kennst nun zwei Modi (Aussageformen; Sg. Modus): Indikativ (Wirklichkeitsform): Servī properant. – 'Die Sklaven eilen.'; Imperativ (Befehlsform): Properāte! – 'Beeilt euch!'.",
+   "formen": [
+    {
+     "titel": "Bausteine Imperativ",
+     "spalten": [
+      "Stamm",
+      "Singular Imperativendung",
+      "Plural Imperativendung"
+     ],
+     "zeilen": [
+      [
+       "cēnā-",
+       "– (keine Endung)",
+       "-te"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "cēnā!",
+     "de": "iss!"
+    },
+    {
+     "lat": "cēnā-te!",
+     "de": "esst!"
+    },
+    {
+     "lat": "rīdē-te!",
+     "de": "lacht!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Imp. Sg. und Pl. der a-/e-Konjugation"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Imperativ als Befehl"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Infinitiv, Stamm)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 2,
+   "schritt": "G+ S",
+   "titel": "Substantiv: Die Apposition",
+   "seite": "185",
+   "regel": "Ein Substantiv (Phila) kann durch ein Attribut, eine zusätzliche, weglassbare Information, ergänzt werden; der Satz ist auch ohne das Attribut grammatisch vollständig (Phila labōrat. – 'Phila arbeitet.'). Ein Attribut kann ein Substantiv sein (serva – 'die Sklavin'). Ein Substantiv, das als Attribut verwendet wird, heißt Apposition. Im Lateinischen steht die Apposition hinter ihrem Bezugswort; bei der Übersetzung wird sie häufig vor das Bezugswort gestellt: Tirō servus – 'der Sklave Tiro/Tiro, der Sklave'. Randhinweis (Ü): Cicerō dominus – 'der Herr Cicero' (Reihenfolge im Deutschen vertauscht). Schema: Phila (Bezugswort) serva (Apposition) labōrat – 'Die Sklavin Phila/Phila, die Sklavin, arbeitet.'",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Phila serva labōrat.",
+     "de": "Die Sklavin Phila/Phila, die Sklavin, arbeitet."
+    },
+    {
+     "lat": "Tirō servus",
+     "de": "der Sklave Tiro/Tiro, der Sklave"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Apposition und Bezugswort"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Apposition vor das Bezugswort stellen"
+    }
+   ],
+   "voraussetzungen": [
+    "G3 S (Subjekt und Prädikat, Attribut: Begriff neu)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 2,
+   "schritt": "G3 F",
+   "titel": "Verb: 3. Person, Infinitiv, Imperativ (i-Konjugation)",
+   "seite": "185",
+   "regel": "Zur i-Konjugation gehören Verben, deren Stamm auf -ī endet. Auch ihre Formen werden nach dem Bausteinprinzip Stamm + Personalendung gebildet. Nur in der 3. P. Pl. tritt bei der i-Konjugation zwischen Stamm und Endung ein weiterer Baustein auf: der Bindevokal -u-, der Stamm und Endung verbindet und die Aussprache erleichtert (audi-u-nt). Infinitiv und Imperativ werden wie bei der a-/e-Konjugation gebildet: Infinitiv audī-re 'hören'; Imp. Sg. audī! 'hör(e)!'; Imp. Pl. audī-te! 'hört!'. Lerntipp: audī-re -> audī!; audī-te!; Imp. Sg. = Infinitiv ohne Endung -re; Signal für Imp. Pl. = -te.",
+   "formen": [
+    {
+     "titel": "3. Person i-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Personalendung (Sg. er/sie/es)"
+     ],
+     "zeilen": [
+      [
+       "audi-",
+       "-t"
+      ],
+      [
+       "",
+       "er/sie/es hört"
+      ]
+     ]
+    },
+    {
+     "titel": "3. Person Plural mit Bindevokal",
+     "spalten": [
+      "Stamm",
+      "Bindevokal",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "audi-",
+       "-u-",
+       "-nt"
+      ],
+      [
+       "",
+       "",
+       "sie hören"
+      ]
+     ]
+    },
+    {
+     "titel": "i-Konj.: audīre – 'hören'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "audi-t",
+       "audi-u-nt"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "audi-t",
+     "de": "er/sie/es hört"
+    },
+    {
+     "lat": "audī-re",
+     "de": "hören"
+    },
+    {
+     "lat": "audī-te!",
+     "de": "hört!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "3. P. Sg./Pl., Infinitiv, Imperativ der i-Konjugation"
+    },
+    {
+     "art": "erkennen",
+     "text": "Bindevokal -u- in der 3. P. Pl."
+    }
+   ],
+   "voraussetzungen": [
+    "G1/G2/G3 der L1 (a-/e-Konjugation)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 3,
+   "schritt": "G1 F",
+   "titel": "Verb: 1. und 2. Person (a-/e-/i-Konjugation)",
+   "seite": "186",
+   "regel": "Die Formen der 1. und 2. Person werden – wie die der 3. Person – nach dem Bausteinprinzip Stamm + Personalendung gebildet (mone-ō 'ich ermahne'). Personalendungen Sg.: 1. P. -ō, 2. P. -s; Pl.: 1. P. -mus, 2. P. -tis. In der a-Konjugation fällt nur in der 1. P. Sg. das -ā- am Stammende weg: vocā-ō -> voc-ō 'ich rufe'. Randhinweis (!): In der a-Konjugation 'frisst' das -ō der 1. P. Sg. das -ā-. Kasten Geschafft!: Du kennst jetzt alle Personalendungen im Präsens (Gegenwart): -ō, -s, -t, -mus, -tis, -nt.",
+   "formen": [
+    {
+     "titel": "e-Konj.: monēre – 'ermahnen'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "mone-ō",
+       "ich ermahne",
+       "monē-mus",
+       "wir ermahnen"
+      ],
+      [
+       "2. P.",
+       "monē-s",
+       "du ermahnst",
+       "monē-tis",
+       "ihr ermahnt"
+      ],
+      [
+       "3. P.",
+       "mone-t",
+       "er/sie/es ermahnt",
+       "mone-nt",
+       "sie ermahnen"
+      ]
+     ]
+    },
+    {
+     "titel": "i-Konj.: audīre – 'hören'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "audi-ō",
+       "audī-mus"
+      ],
+      [
+       "2. P.",
+       "audī-s",
+       "audī-tis"
+      ],
+      [
+       "3. P.",
+       "audi-t",
+       "audi-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konj.: vocāre – 'rufen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "voc-ō",
+       "vocā-mus"
+      ],
+      [
+       "2. P.",
+       "vocā-s",
+       "vocā-tis"
+      ],
+      [
+       "3. P.",
+       "voca-t",
+       "voca-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine",
+     "spalten": [
+      "Stamm",
+      "Personalendung Sg.",
+      "Personalendung Pl."
+     ],
+     "zeilen": [
+      [
+       "monē-",
+       "-ō (1. P.), -s (2. P.)",
+       "-mus (1. P.), -tis (2. P.)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "mone-ō",
+     "de": "ich ermahne"
+    },
+    {
+     "lat": "voc-ō",
+     "de": "ich rufe"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "1. und 2. Person Sg./Pl. im Präsens in a-/e-/i-Konjugation"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit Personalpronomen ich/du/wir/ihr"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 G3 F (3. Person, Bausteinprinzip)",
+    "L2 G3 F (i-Konjugation)"
+   ],
+   "unsicher": "Verbtabellen S.186 am Buch nachgeprüft (Längenzeichen bestätigt)."
+  },
+  {
+   "lektion": 3,
+   "schritt": "G2 F",
+   "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+   "seite": "186-187",
+   "regel": "Der Akkusativ (4. Fall) antwortet auf die Frage 'Wen oder Was?'. Er wird gebildet, indem an den Basisteil die Endungen für den Akkusativ angefügt werden: domin-am 'die/eine Herrin', domin-um 'den/einen Herrn'. Endungen: a-Dekl. Sg. -am, Pl. -ās; o-Dekl. (m) Sg. -um, Pl. -ōs; o-Dekl. (n) Sg. -um, Pl. -a (Neutrum: Nom. = Akk.). Einige Endungen kommen im Lateinischen öfter vor und sind damit mehrdeutig: man kann an der Form allein nicht immer erkennen, welcher Kasus vorliegt (verb-um kann Nom. Sg. oder Akk. Sg., verb-a Nom. Pl. oder Akk. Pl. sein). Um den Kasus richtig zu erkennen, hilft der Textzusammenhang, also die übrigen Wörter und Formen im Satz sowie der Inhalt des Textes. Randhinweis (!): verb-um, verb-a – Substantive mit dem Genus Neutrum sind im Nom. und Akk. gleich; hier hilft der Textzusammenhang.",
+   "formen": [
+    {
+     "titel": "Endungen Akkusativ",
+     "spalten": [
+      "",
+      "a-Dekl.",
+      "o-Dekl. (m)",
+      "o-Dekl. (n)"
+     ],
+     "zeilen": [
+      [
+       "Sg.",
+       "-am",
+       "-um",
+       "-um"
+      ],
+      [
+       "Pl.",
+       "-ās",
+       "-ōs",
+       "-a"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-a",
+       "domin-ae"
+      ],
+      [
+       "Akk.",
+       "domin-am",
+       "domin-ās"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-us",
+       "domin-ī"
+      ],
+      [
+       "Akk.",
+       "domin-um",
+       "domin-ōs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Akk.",
+       "verb-um",
+       "verb-a"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "domin-am",
+     "de": "die/eine Herrin"
+    },
+    {
+     "lat": "domin-um",
+     "de": "den/einen Herrn"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Akk. Sg./Pl. der a-/o-Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutige Endungen am Kontext unterscheiden"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 G2 F und G4 F (Nominativ, Deklination)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 3,
+   "schritt": "G2 S",
+   "titel": "Akkusativ als Objekt",
+   "seite": "187",
+   "regel": "Ein Satz aus Subjekt und Prädikat ('Scintilla ruft.') kann durch ein weiteres Satzglied ergänzt werden ('den Freund'). Zu einem Prädikat kann z. B. ein Objekt im Akkusativ hinzutreten. Im Lateinischen steht das Prädikat oft am Ende; die Reihenfolge der übrigen Satzglieder ist – im Gegensatz zum Deutschen – nicht festgelegt. Bei der Übersetzung musst du die Wörter dem deutschen Satzbau anpassen. Randhinweise: !: Auf die Endung kommt es an – den Kasus erkennst du nicht an der Stellung des Wortes im Satz, sondern an der Endung (L3 Ü7). Ü: Scintilla amīcum vocat – statt eines bestimmten/unbestimmten Artikels kannst du oft auch ein Possessivpronomen ergänzen ('ihren Freund'). Ü: Mārcus Rūfum, Quīntum, Scintillam audit – lateinische Aufzählung ohne Bindewort, deutsche Aufzählung mit Bindewort vor dem letzten Wort ('Markus hört Rufus, Quintus und Scintilla').",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Scintilla amīcum vocat.",
+     "de": "Scintilla ruft den Freund."
+    },
+    {
+     "lat": "Mārcus Rūfum, Quīntum, Scintillam audit.",
+     "de": "Markus hört Rufus, Quintus und Scintilla."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Akkusativobjekt an der Endung"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Wortstellung ans Deutsche anpassen"
+    }
+   ],
+   "voraussetzungen": [
+    "L3 G2 F (Akkusativ)",
+    "L1 G3 S (Subjekt, Prädikat)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 4,
+   "schritt": "G1 F",
+   "titel": "Verb: Konsonantische Konjugation",
+   "seite": "188",
+   "regel": "Zur konsonantischen Konjugation gehören Verben, deren Stamm auf einen Konsonanten endet: col-ō 'ich verehre'. Um die Formen besser aussprechen zu können, wird oft ein Bindevokal eingefügt: vor -t steht -i-, vor -nt steht -u-, vor -re steht -ĕ- (kurzes e). Imperativ: cole! 'verehr(e)!', Plural col-i-te! 'verehrt!'. Lerntipp: Die Personalendungen -ō, -s, -t, -mus, -tis, -nt sind in allen Konjugationen gleich.",
+   "formen": [
+    {
+     "titel": "Bausteine kons. Konjugation",
+     "spalten": [
+      "Stamm",
+      "Bindevokal",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "col-",
+       "-i-",
+       "-t"
+      ],
+      [
+       "col-",
+       "-u-",
+       "-nt"
+      ],
+      [
+       "col-",
+       "-ĕ-",
+       "-re"
+      ]
+     ]
+    },
+    {
+     "titel": "Kons. Konj.: colĕre – 'verehren'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "col-ō",
+       "col-i-mus"
+      ],
+      [
+       "2. P.",
+       "col-i-s",
+       "col-i-tis"
+      ],
+      [
+       "3. P.",
+       "col-i-t",
+       "col-u-nt"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "col-ō",
+     "de": "ich verehre"
+    },
+    {
+     "lat": "cole!",
+     "de": "verehr(e)!"
+    },
+    {
+     "lat": "col-i-te!",
+     "de": "verehrt!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Präsens und Imperativ der kons. Konjugation mit Bindevokal"
+    },
+    {
+     "art": "erkennen",
+     "text": "kons. Konjugation am Stammauslaut"
+    }
+   ],
+   "voraussetzungen": [
+    "Personalendungen aus L3 G1 F"
+   ],
+   "unsicher": "Längenzeichen über dem Bindevokal im Infinitiv (colĕre) im Druck klein: als kurz gelesen."
+  },
+  {
+   "lektion": 4,
+   "schritt": "G2 F",
+   "titel": "Verb: Konsonantische Konjugation mit i-Erweiterung",
+   "seite": "188-189",
+   "regel": "Bei einigen Verben der konsonantischen Konjugation ist der Stamm durch ein kurzes -i- erweitert, sodass der Bindevokal -i- nicht mehr nötig ist: cupi-t 'er/sie/es wünscht'. Im Infinitiv hat der Stamm dieser Verben ein kurzes -ĕ- anstelle des -i-: cupĕ-re 'wünschen'. Die Formen mit i-Erweiterung unterscheiden sich von den übrigen Verben der kons. Konjugation nur in der 1. P. Sg. und in der 3. P. Pl. (col-ō / cupi-ō; col-u-nt / cupi-u-nt). Imperativ wie bei den Verben der kons. Konjugation: cupe! 'wünsch(e)!', cupi-te! 'wünscht!'. Betonung: Die Infinitive der a-, e- und i-Konjugation werden auf der vorletzten Silbe betont (vocāre, monēre, audīre); die Infinitive der kons. Konjugation auf der drittletzten Silbe (cólere, cúpere). Um die Konjugation eines Verbs zu kennen, lernt man die Verben immer in der Lernform: Inf., 1. P. Sg. (L4 Üb9): monēre, moneō -> e-Konj.; colĕre, colō -> kons. Konj.; cupĕre, cupiō -> kons. Konj. (ī); audīre, audiō -> i-Konj. Lerntipp: Den Imp. Sg. der kons. Konj. und der kons. Konj. (ī) erhält man, indem man vom Infinitiv die Endung -re abtrennt (cole!, cupe!); im Plural endet der Imperativ auf -ite (col-i-te!, cupi-te!). Randhinweise (!): colĕre ↔ monēre: kons. Konj. kurzes e, e-Konj. langes ē; cupiō ↔ audiō: kons. Konj. (ī): Inf. ohne -i (cupĕre), i-Konj.: Inf. mit -ī (audīre). Kasten Geschafft!: Du kennst nun alle Konjugationen: a-Konj. vocāre; e-Konj. monēre; i-Konj. audīre; kons. Konj. colĕre; kons. Konj. (ī) cupĕre.",
+   "formen": [
+    {
+     "titel": "Bausteine i-Erweiterung",
+     "spalten": [
+      "Stamm",
+      "Bindevokal",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "cupi-",
+       "",
+       "-t"
+      ],
+      [
+       "cupi-",
+       "-u-",
+       "-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Kons. Konj. (ī): cupĕre – 'wünschen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "cupi-ō",
+       "cupi-mus"
+      ],
+      [
+       "2. P.",
+       "cupi-s",
+       "cupi-tis"
+      ],
+      [
+       "3. P.",
+       "cupi-t",
+       "cupi-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Unterschied zur kons. Konj.",
+     "spalten": [
+      "kons. Konj.",
+      "kons. Konj. (ī)"
+     ],
+     "zeilen": [
+      [
+       "col-ō",
+       "cupi-ō"
+      ],
+      [
+       "col-u-nt",
+       "cupi-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Lernformen",
+     "spalten": [
+      "Lernform (Inf., 1. P. Sg.)",
+      "Zuordnung"
+     ],
+     "zeilen": [
+      [
+       "monēre, moneō",
+       "e-Konj."
+      ],
+      [
+       "colĕre, colō",
+       "kons. Konj."
+      ],
+      [
+       "cupĕre, cupiō",
+       "kons. Konj. (ī)"
+      ],
+      [
+       "audīre, audiō",
+       "i-Konj."
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "cupi-t",
+     "de": "er/sie/es wünscht"
+    },
+    {
+     "lat": "cupĕ-re",
+     "de": "wünschen"
+    },
+    {
+     "lat": "cupi-te!",
+     "de": "wünscht!"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen der kons. Konj. (ī)"
+    },
+    {
+     "art": "erkennen",
+     "text": "Konjugation aus Lernform bestimmen"
+    },
+    {
+     "art": "erkennen",
+     "text": "Betonung der Infinitive"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (kons. Konjugation)",
+    "L1-L2 (a-/e-/i-Konjugation)"
+   ],
+   "unsicher": "Kurz-/Längenzeichen bei cupĕre/colĕre im Druck sehr klein."
+  },
+  {
+   "lektion": 5,
+   "schritt": "G1 F",
+   "titel": "Substantiv: Nominativ und Akkusativ (konsonantische Deklination)",
+   "seite": "190",
+   "regel": "Die Substantive der konsonantischen Deklination sind – wie die der a- und o-Deklination (L1 G2 F) – nach dem Bausteinprinzip aufgebaut: Basisteil (Stamm) + Endung (mercātōr- + -em = Akk. Sg.). In der kons. Deklination heißt der Basisteil Stamm. Anders als in der a-/o-Deklination gibt es keine eigene Endung für den Nom. Sg.; alle anderen Kasus werden aber mit einer eigenen Endung gebildet: mercātōr-em 'den/einen Händler'. Zur kons. Deklination gehören Substantive aller drei Genera, sodass das Genus mitgelernt werden muss. Randhinweise: !: mercātōr-ēs ist mehrdeutig: Nom. Pl. 'die Händler' (Wer?) oder Akk. Pl. 'die Händler' (Wen?); es hilft der Textzusammenhang (L3 G2 F). Lerntipp: clāmor, fūr – Substantive auf -(o)r sind in der Regel maskulin.",
+   "formen": [
+    {
+     "titel": "Kons. Deklination: Nom. und Akk.",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "mercātor",
+       "mercātōr-ēs"
+      ],
+      [
+       "Akk.",
+       "mercātōr-em",
+       "mercātōr-ēs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "mercātōr-em",
+     "de": "den/einen Händler"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Nom./Akk. der kons. Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutiges -ēs am Kontext deuten"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 G2 F",
+    "L3 G2 F"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 5,
+   "schritt": "G2 F",
+   "titel": "Verb: Sonderkonjugation des Verbs esse",
+   "seite": "190-191",
+   "regel": "esse heißt 'sein'. Wie das deutsche 'sein' bildet auch esse seine Personalformen unregelmäßig. Außer in der 1. P. Sg. haben die Formen von esse die gleichen Personalendungen wie die Verben der anderen Konjugationen (Lerntipp: -s, -t, -mus, -tis, -nt). Imperativ: Imp. Sg. es! 'sei!', Imp. Pl. es-te! 'seid!' (L5 Üb7b). Unter der Überschrift 'Komposita': esse ist ein einfaches, d. h. nicht zusammengesetztes Verb, ein Verbum simplex; ab-esse ist ein zusammengesetztes Verb, ein Kompositum. Ein Kompositum besteht aus einem Präfix (Vorsilbe) und einem Verbum simplex (ab- + -esse). Mithilfe der Präfixe kann man die Bedeutung vieler Komposita erschließen, wenn man das Verbum simplex kennt: Das Präfix ab- bedeutet 'von, weg', ab-esse also wörtlich 'weg sein'. Daneben kann das Kompositum weitere, übertragene Bedeutungen haben: abesse – 'fehlen'. In der Regel bildet das Kompositum alle Formen wie das Verbum simplex: ab-sum – 'ich bin weg, fehle'.",
+   "formen": [
+    {
+     "titel": "esse – 'sein'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "sum",
+       "ich bin",
+       "sumus",
+       "wir sind"
+      ],
+      [
+       "2. P.",
+       "es",
+       "du bist",
+       "estis",
+       "ihr seid"
+      ],
+      [
+       "3. P.",
+       "est",
+       "er/sie/es ist",
+       "sunt",
+       "sie sind"
+      ]
+     ]
+    },
+    {
+     "titel": "Kompositum",
+     "spalten": [
+      "Präfix",
+      "Verbum simplex"
+     ],
+     "zeilen": [
+      [
+       "ab-",
+       "-esse"
+      ],
+      [
+       "(Bedeutung) von, weg",
+       "sein"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "es!",
+     "de": "sei!"
+    },
+    {
+     "lat": "es-te!",
+     "de": "seid!"
+    },
+    {
+     "lat": "ab-sum",
+     "de": "ich bin weg, fehle"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Präsens und Imperativ von esse"
+    },
+    {
+     "art": "erkennen",
+     "text": "Kompositum aus Präfix + Verbum simplex"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "ab-esse: weg sein / fehlen"
+    }
+   ],
+   "voraussetzungen": [
+    "L1 G3 F (esse 3. Person)",
+    "G1 F der L3 (Personalendungen)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 5,
+   "schritt": "G2 S",
+   "titel": "esse als Voll- und Hilfsverb",
+   "seite": "191",
+   "regel": "Meistens ist esse ein Hilfsverb, d. h. es kann nicht allein das Prädikat bilden. Oft steht es mit einem Substantiv im Nominativ, das Prädikatsnomen heißt (Prädikatsnomen + Form von esse = Prädikat): Mārcus amīcus est. 'Marcus ist ein Freund.' esse kann aber auch als Vollverb verwendet werden, d. h. es bildet dann allein das Prädikat und kann oft mit 'es gibt/es findet statt' übersetzt werden: Nunc lūdī sunt. – 'Jetzt finden Spiele statt.'; Lārvae nōn sunt. – 'Es gibt keine Gespenster.' Randhinweis (Ü): esse + Prädikatsnomen -> Hilfsverb ('sein'); est/sunt ohne Prädikatsnomen -> Vollverb ('es gibt/es findet statt'). Kasten Geschafft!: Du kennst nun die Verwendung eines Substantivs als Attribut und als Prädikatsnomen: Das Substantiv als Attribut ist die Apposition (Mārcus amīcus Quīntum videt. – 'Der Freund Marcus sieht Quintus.'); als Prädikatsnomen in Verbindung mit einer Form von esse gehört es zum Prädikat (Mārcus amīcus est. – 'Marcus ist ein Freund.'). Lerntipp: Attribut = weglassbare Beifügung zu einem Satzglied (L2 G+ S); Prädikatsnomen = notwendiger Bestandteil des Prädikats mit esse.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Mārcus amīcus est.",
+     "de": "Marcus ist ein Freund."
+    },
+    {
+     "lat": "Nunc lūdī sunt.",
+     "de": "Jetzt finden Spiele statt."
+    },
+    {
+     "lat": "Lārvae nōn sunt.",
+     "de": "Es gibt keine Gespenster."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Prädikatsnomen vs. Apposition"
+    },
+    {
+     "art": "erkennen",
+     "text": "esse als Hilfsverb oder Vollverb"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "est/sunt mit 'es gibt/es findet statt' bzw. 'ist/sind'"
+    }
+   ],
+   "voraussetzungen": [
+    "L2 G+ S (Apposition)",
+    "G2 F (esse)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 6,
+   "schritt": "G1 F",
+   "titel": "Substantiv: Dativ (a-/o-/kons. Deklination)",
+   "seite": "192",
+   "regel": "Der Dativ (3. Fall) antwortet auf die Frage 'Wem?'. Er wird gebildet, indem an den Basisteil die Endungen für den Dativ angefügt werden: domin-ae 'der/einer Herrin', domin-ō 'dem/einem Herrn'. Endungen: a-Dekl. Sg. -ae, Pl. -īs; o-Dekl. (m) Sg. -ō, Pl. -īs; o-Dekl. (n) Sg. -ō, Pl. -īs; kons. Dekl. Sg. -ī, Pl. -ibus. Randhinweise (!): domin-ae ist mehrdeutig: Dat. Sg. 'der Herrin' (Wem?) oder Nom. Pl. 'die Herrinnen' (Wer?); es helfen der Textzusammenhang und der Numerus des Prädikats. domin-īs ist mehrdeutig: Dat. Pl. a-Dekl. 'den Herrinnen' (Wem?) oder Dat. Pl. o-Dekl. 'den Herren' (Wem?); es hilft der Textzusammenhang.",
+   "formen": [
+    {
+     "titel": "Endungen Dativ",
+     "spalten": [
+      "",
+      "a-Dekl.",
+      "o-Dekl. (m)",
+      "o-Dekl. (n)",
+      "Kons. Dekl."
+     ],
+     "zeilen": [
+      [
+       "Sg.",
+       "-ae",
+       "-ō",
+       "-ō",
+       "-ī"
+      ],
+      [
+       "Pl.",
+       "-īs",
+       "-īs",
+       "-īs",
+       "-ibus"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-a",
+       "domin-ae"
+      ],
+      [
+       "Dat.",
+       "domin-ae",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-am",
+       "domin-ās"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-us",
+       "domin-ī"
+      ],
+      [
+       "Dat.",
+       "domin-ō",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-um",
+       "domin-ōs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Dat.",
+       "verb-ō",
+       "verb-īs"
+      ],
+      [
+       "Akk.",
+       "verb-um",
+       "verb-a"
+      ]
+     ]
+    },
+    {
+     "titel": "Kons. Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ōrātor",
+       "ōrātōr-ēs"
+      ],
+      [
+       "Dat.",
+       "ōrātōr-ī",
+       "ōrātōr-ibus"
+      ],
+      [
+       "Akk.",
+       "ōrātōr-em",
+       "ōrātōr-ēs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "domin-ae",
+     "de": "der/einer Herrin"
+    },
+    {
+     "lat": "domin-ō",
+     "de": "dem/einem Herrn"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Dativ Sg./Pl. der a-/o-/kons. Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutiges -ae/-īs am Kontext deuten"
+    }
+   ],
+   "voraussetzungen": [
+    "L3 G2 F (Akkusativ)",
+    "L5 G1 F (kons. Deklination)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 6,
+   "schritt": "G1 S",
+   "titel": "Dativ als Objekt",
+   "seite": "192-193",
+   "regel": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. narrāre: Sevērus amīcīs fābulam narrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Servus dominō pāret.",
+     "de": "Der Sklave gehorcht dem Herrn."
+    },
+    {
+     "lat": "Sevērus amīcīs fābulam narrat.",
+     "de": "Severus erzählt den Freunden eine Geschichte."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Dativobjekt an der Endung"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "erst Prädikat, dann Subjekt bestimmen"
+    }
+   ],
+   "voraussetzungen": [
+    "L6 G1 F",
+    "L3 G2 S (Akkusativ als Objekt)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 6,
+   "schritt": "G2 F",
+   "titel": "Verb: Sonderkonjugation des Verbs posse",
+   "seite": "193",
+   "regel": "posse heißt 'können'. Es ist aus der Verschmelzung von pot- ('fähig') und esse ('sein') entstanden: pot-esse -> posse. Die flektierten Formen werden gebildet, indem an das Präfix pot- die Formen von esse (L5 G2 F) angefügt werden: pot-es – 'du kannst'. Wenn die Form von esse mit s- beginnt, wird das -t- von pot- zu -s-: pot-sum -> pos-sum 'ich kann'.",
+   "formen": [
+    {
+     "titel": "posse – 'können'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "pos-sum",
+       "ich kann",
+       "pos-sumus",
+       "wir können"
+      ],
+      [
+       "2. P.",
+       "pot-es",
+       "du kannst",
+       "pot-estis",
+       "ihr könnt"
+      ],
+      [
+       "3. P.",
+       "pot-est",
+       "er/sie/es kann",
+       "pos-sunt",
+       "sie können"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "pot-es",
+     "de": "du kannst"
+    },
+    {
+     "lat": "pos-sum",
+     "de": "ich kann"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen von posse aus pot- + esse"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "posse mit 'können'"
+    }
+   ],
+   "voraussetzungen": [
+    "L5 G2 F (esse)"
+   ],
+   "unsicher": "Ende Lektion 6 auf S.193; Rest der Seite leer."
+  },
+  {
+   "lektion": 7,
+   "schritt": "G1 F",
+   "titel": "Substantiv: Genitiv (a-/o-/kons. Deklination)",
+   "seite": "194",
+   "regel": "Der Genitiv (2. Fall) antwortet auf die Frage 'Wessen?'. Er wird gebildet, indem an den Basisteil die Endungen für den Genitiv angefügt werden: domin-ae 'der/einer Herrin', domin-ī 'des/eines Herrn'. Endungen: a-Dekl. Sg. -ae, Pl. -ārum; o-Dekl. (m) Sg. -ī, Pl. -ōrum; o-Dekl. (n) Sg. -ī, Pl. -ōrum; kons. Dekl. Sg. -is, Pl. -um. Randhinweise (!): domin-ae ist mehrdeutig: Gen. Sg., Dat. Sg. oder Nom. Pl.; es helfen der Textzusammenhang und der Numerus des Prädikats. fīli-us, Gen. fīli-ī: endet der Basisteil eines Substantivs der o-Dekl. auf -i-, endet das Wort im Gen. Sg. mit Doppel-ī. domin-ī ist mehrdeutig: Gen. Sg. oder Nom. Pl.; es helfen Textzusammenhang und Numerus des Prädikats.",
+   "formen": [
+    {
+     "titel": "Endungen Genitiv",
+     "spalten": [
+      "",
+      "a-Dekl.",
+      "o-Dekl. (m)",
+      "o-Dekl. (n)",
+      "Kons. Dekl."
+     ],
+     "zeilen": [
+      [
+       "Sg.",
+       "-ae",
+       "-ī",
+       "-ī",
+       "-is"
+      ],
+      [
+       "Pl.",
+       "-ārum",
+       "-ōrum",
+       "-ōrum",
+       "-um"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-a",
+       "domin-ae"
+      ],
+      [
+       "Gen.",
+       "domin-ae",
+       "domin-ārum"
+      ],
+      [
+       "Dat.",
+       "domin-ae",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-am",
+       "domin-ās"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-us",
+       "domin-ī"
+      ],
+      [
+       "Gen.",
+       "domin-ī",
+       "domin-ōrum"
+      ],
+      [
+       "Dat.",
+       "domin-ō",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-um",
+       "domin-ōs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Gen.",
+       "verb-ī",
+       "verb-ōrum"
+      ],
+      [
+       "Dat.",
+       "verb-ō",
+       "verb-īs"
+      ],
+      [
+       "Akk.",
+       "verb-um",
+       "verb-a"
+      ]
+     ]
+    },
+    {
+     "titel": "Kons. Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ōrātor",
+       "ōrātōr-ēs"
+      ],
+      [
+       "Gen.",
+       "ōrātōr-is",
+       "ōrātōr-um"
+      ],
+      [
+       "Dat.",
+       "ōrātōr-ī",
+       "ōrātōr-ibus"
+      ],
+      [
+       "Akk.",
+       "ōrātōr-em",
+       "ōrātōr-ēs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "domin-ae",
+     "de": "der/einer Herrin"
+    },
+    {
+     "lat": "domin-ī",
+     "de": "des/eines Herrn"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Genitiv Sg./Pl. der a-/o-/kons. Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutige Genitivformen am Kontext deuten"
+    }
+   ],
+   "voraussetzungen": [
+    "L6 G1 F (Dativ)",
+    "L5 G1 F (kons. Deklination)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 7,
+   "schritt": "G1 S",
+   "titel": "Genitiv als Attribut",
+   "seite": "195",
+   "regel": "Der Genitiv steht im Satz als Attribut (Schema: Subjekt Amīcī – Prädikat audiunt – Objekt (Akk.) clāmōrem – Attribut (Gen.) Rōmānōrum). Er bestimmt als Attribut ein Substantiv näher und gibt oft den Besitzer an.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Amīcī clāmōrem Rōmānōrum audiunt.",
+     "de": "Die Freunde hören das Geschrei der Römer."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Genitivattribut"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Genitiv mit 'des/der ...' wiedergeben"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Genitiv)",
+    "L2 G+ S (Attribut)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 7,
+   "schritt": "G2 F",
+   "titel": "Substantiv: Der Basisteil in der kons. Deklination (Stamm)",
+   "seite": "195",
+   "regel": "Bei vielen Substantiven der kons. Deklination unterscheidet sich der Nom. Sg. vom Basisteil. Um zu wissen, wo man die Endungen anfügt, muss man den Basisteil (Stamm) kennen. Daher lernt man den Genitiv mit: adulēscēns, aber adulēscent-is; senex, aber sen-is. Bei einigen Substantiven der kons. Deklination findet sich im Gen. Pl. zusätzlich ein -i-: adulēscēns (Nom. Sg.) -> adulēscentium (Gen. Pl.). Dies ist im Wortschatz angegeben: adulēscēns, adulēscentis m; Gen. Pl.: adulēscentium – der Jugendliche, der junge Mann. Lerntipp: senex, sen-is, m -> kons. Dekl.; signum, signī, n -> o-Dekl. Ab jetzt immer in der Lernform lernen: Nom. Sg., Gen. Sg., Genus; damit kann man das Substantiv eindeutig einer Deklination zuordnen und weiß, wo die Endung anzufügen ist.",
+   "formen": [
+    {
+     "titel": "senex – kons. Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "senex",
+       "sen-ēs"
+      ],
+      [
+       "Gen.",
+       "sen-is",
+       "sen-um"
+      ],
+      [
+       "Dat.",
+       "sen-ī",
+       "sen-ibus"
+      ],
+      [
+       "Akk.",
+       "sen-em",
+       "sen-ēs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Tullia adulēscent-em spectat.",
+     "de": "Tullia betrachtet den jungen Mann."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Stamm der kons. Deklination über den Genitiv"
+    },
+    {
+     "art": "bilden",
+     "text": "Kasusformen mit Stamm aus Lernform"
+    }
+   ],
+   "voraussetzungen": [
+    "L5 G1 F",
+    "G1 F (Genitiv)"
+   ],
+   "unsicher": "Ende Lektion 7 auf S.195."
+  },
+  {
+   "lektion": 8,
+   "schritt": "G1 F",
+   "titel": "Substantiv: Ablativ (a-/o-/kons. Deklination)",
+   "seite": "196",
+   "regel": "Der Ablativ ist ein Kasus, den es im Deutschen nicht gibt. Er gibt oft die Umstände an, unter denen etwas geschieht. Beim Übersetzen muss man eine passende Präposition einfügen. Er wird gebildet, indem an den Basisteil die Endungen für den Ablativ angefügt werden: fābul-ā 'mit der/einer Geschichte / durch die/eine Geschichte', verb-ō 'mit dem/einem Wort / durch das/ein Wort'. Endungen: a-Dekl. Sg. -ā, Pl. -īs; o-Dekl. (m) Sg. -ō, Pl. -īs; o-Dekl. (n) Sg. -ō, Pl. -īs; kons. Dekl. Sg. -e, Pl. -ibus. Randhinweise (!): domin-a ≠ domin-ā: kurzes -a -> Nom. Sg.; langes -ā -> Abl. Sg. domin-īs, ōrātōr-ibus: Der Dativ und Ablativ Plural sind in allen Deklinationen jeweils gleich; hier hilft der Textzusammenhang.",
+   "formen": [
+    {
+     "titel": "Endungen Ablativ",
+     "spalten": [
+      "",
+      "a-Dekl.",
+      "o-Dekl. (m)",
+      "o-Dekl. (n)",
+      "Kons. Dekl."
+     ],
+     "zeilen": [
+      [
+       "Sg.",
+       "-ā",
+       "-ō",
+       "-ō",
+       "-e"
+      ],
+      [
+       "Pl.",
+       "-īs",
+       "-īs",
+       "-īs",
+       "-ibus"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-a",
+       "domin-ae"
+      ],
+      [
+       "Gen.",
+       "domin-ae",
+       "domin-ārum"
+      ],
+      [
+       "Dat.",
+       "domin-ae",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-am",
+       "domin-ās"
+      ],
+      [
+       "Abl.",
+       "domin-ā",
+       "domin-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-us",
+       "domin-ī"
+      ],
+      [
+       "Gen.",
+       "domin-ī",
+       "domin-ōrum"
+      ],
+      [
+       "Dat.",
+       "domin-ō",
+       "domin-īs"
+      ],
+      [
+       "Akk.",
+       "domin-um",
+       "domin-ōs"
+      ],
+      [
+       "Abl.",
+       "domin-ō",
+       "domin-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Gen.",
+       "verb-ī",
+       "verb-ōrum"
+      ],
+      [
+       "Dat.",
+       "verb-ō",
+       "verb-īs"
+      ],
+      [
+       "Akk.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Abl.",
+       "verb-ō",
+       "verb-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "Kons. Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ōrātor",
+       "ōrātōr-ēs"
+      ],
+      [
+       "Gen.",
+       "ōrātōr-is",
+       "ōrātōr-um"
+      ],
+      [
+       "Dat.",
+       "ōrātōr-ī",
+       "ōrātōr-ibus"
+      ],
+      [
+       "Akk.",
+       "ōrātōr-em",
+       "ōrātōr-ēs"
+      ],
+      [
+       "Abl.",
+       "ōrātōr-e",
+       "ōrātōr-ibus"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "fābul-ā",
+     "de": "mit der/einer Geschichte/durch die/eine Geschichte"
+    },
+    {
+     "lat": "verb-ō",
+     "de": "mit dem/einem Wort/durch das/ein Wort"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Ablativ Sg./Pl. der a-/o-/kons. Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "domin-a (Nom.) von domin-ā (Abl.) unterscheiden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Ablativ mit passender Präposition"
+    }
+   ],
+   "voraussetzungen": [
+    "L7 G1 F (Genitiv)",
+    "L6 G1 F (Dativ)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 8,
+   "schritt": "G1 S",
+   "titel": "Ablativ als Adverbiale",
+   "seite": "197",
+   "regel": "Der Ablativ übernimmt meist die Funktion eines Adverbiales (Schema: Subjekt Rūfus – Prädikat sollicitat – Objekt (Akk.) amīcōs – Adverbiale (Abl.) fābulā). Das Satzglied Adverbiale bestimmt das Prädikat genauer, indem es zusätzliche Informationen zum Geschehen liefert. Daneben können auch Adverbien die Funktion eines Adverbiales übernehmen; einige kennt man aus dem Wortschatz: statim – 'sofort, auf der Stelle', bene – 'gut', semper – 'immer'. Kasten Geschafft!: Bestandteile, die in einem Satz vorkommen können – Satzglieder: Subjekt, Prädikat, Objekt, Adverbiale, Prädikatsnomen; Satzgliedteile: Attribut, Apposition. Mustersatz: Rūfus amīcus fīliō Cicerōnis incendium fābulā explicat. – 'Der Freund Rufus erklärt Ciceros Sohn das Feuer mit einer Geschichte.' (Rūfus Subjekt; amīcus Apposition; explicat Prädikat; fīliō Objekt (Dat.); Cicerōnis Attribut (Gen.); incendium Objekt (Akk.); fābulā Adverbiale).",
+   "formen": [
+    {
+     "titel": "Geschafft!: Satzglieder und Satzgliedteile",
+     "spalten": [
+      "Satzglieder",
+      "Satzgliedteile"
+     ],
+     "zeilen": [
+      [
+       "Subjekt",
+       "Attribut"
+      ],
+      [
+       "Prädikat",
+       "Apposition"
+      ],
+      [
+       "Objekt",
+       ""
+      ],
+      [
+       "Adverbiale",
+       ""
+      ],
+      [
+       "Prädikatsnomen",
+       ""
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Rūfus amīcōs fābulā sollicitat.",
+     "de": "Rufus beunruhigt die Freunde mit einer Geschichte."
+    },
+    {
+     "lat": "statim",
+     "de": "sofort, auf der Stelle"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Adverbiale (Ablativ, Adverb) im Satz"
+    },
+    {
+     "art": "erkennen",
+     "text": "Satzglieder und Satzgliedteile unterscheiden"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Ablativ)",
+    "L2 G+ S (Apposition)",
+    "L7 G1 S (Attribut)",
+    "L5 G2 S (Prädikatsnomen)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 8,
+   "schritt": "G2 S",
+   "titel": "Funktionen des Ablativs",
+   "seite": "198-199",
+   "regel": "Der Ablativ kann in einem Satz als Adverbiale unterschiedliche Funktionen übernehmen. Ablativ des Mittels (Ablativus instrumenti): antwortet auf die Frage 'Womit?/Wodurch?': armīs -> 'mit Waffen/durch Waffen' (Gladiātor armīs vincit. – 'Der Gladiator siegt mit Waffen.'). Ablativ des Grundes (Ablativus causae): antwortet auf die Frage 'Aus welchem Grund?': lūdīs -> 'aufgrund der Spiele/über die Spiele' (Amīcī lūdīs gaudent. – 'Die Freunde freuen sich aufgrund der Spiele/über die Spiele.'). Ablativ der Trennung (Ablativus separativus): antwortet auf die Frage 'Wovon?': gaudiō -> 'von Freude' (Rūfus gaudiō caret. – 'Rufus ist frei von Freude/hat keine Freude.'). Randhinweis (Ü): Womit? -> mit; Wodurch? -> durch; Aus welchem Grund? -> aufgrund; Wovon? -> von. Im Fragewort steckt meist die Präposition, die man für die Übersetzung benötigt. Kasten Geschafft!: drei Funktionen des Ablativs: Womit?/Wodurch? -> Ablativ des Mittels; Aus welchem Grund? -> Ablativ des Grundes; Wovon? -> Ablativ der Trennung. Zweiter Kasten Geschafft! (S.199): alle sechs lateinischen Kasus: Nominativ ('Wer/Was?'), Genitiv ('Wessen?'), Dativ ('Wem?'), Akkusativ ('Wen/Was?'), Ablativ ('Womit/Wodurch/Wovon?'), Vokativ (Anrede).",
+   "formen": [
+    {
+     "titel": "Funktionen des Ablativs",
+     "spalten": [
+      "Frage",
+      "Funktion"
+     ],
+     "zeilen": [
+      [
+       "Womit?/Wodurch?",
+       "Ablativ des Mittels"
+      ],
+      [
+       "Aus welchem Grund?",
+       "Ablativ des Grundes"
+      ],
+      [
+       "Wovon?",
+       "Ablativ der Trennung"
+      ]
+     ]
+    },
+    {
+     "titel": "Die sechs Kasus (Geschafft!)",
+     "spalten": [
+      "Kasus",
+      "Frage"
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "Wer/Was?"
+      ],
+      [
+       "Genitiv",
+       "Wessen?"
+      ],
+      [
+       "Dativ",
+       "Wem?"
+      ],
+      [
+       "Akkusativ",
+       "Wen/Was?"
+      ],
+      [
+       "Ablativ",
+       "Womit/Wodurch/Wovon?"
+      ],
+      [
+       "Vokativ",
+       "(Anrede)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Gladiātor armīs vincit.",
+     "de": "Der Gladiator siegt mit Waffen."
+    },
+    {
+     "lat": "Amīcī lūdīs gaudent.",
+     "de": "Die Freunde freuen sich aufgrund der Spiele/über die Spiele."
+    },
+    {
+     "lat": "Rūfus gaudiō caret.",
+     "de": "Rufus ist frei von Freude/hat keine Freude."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Funktion des Ablativs (Mittel, Grund, Trennung) über die Frage"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "passende Präposition einsetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 S (Ablativ als Adverbiale)",
+    "G1 F (Ablativ)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 8,
+   "schritt": "G+ F",
+   "titel": "Substantiv: Neutra der kons. Deklination",
+   "seite": "199",
+   "regel": "Für die Neutra der kons. Deklination gelten im Nominativ und Akkusativ die gleichen Regeln wie für alle Neutra: Die Formen im Nominativ und Akkusativ sind gleich, die Endung im Nom. und Akk. Pl. lautet -a.",
+   "formen": [
+    {
+     "titel": "corpus – kons. Deklination (Neutrum)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "corpus",
+       "corpor-a"
+      ],
+      [
+       "Gen.",
+       "corpor-is",
+       "corpor-um"
+      ],
+      [
+       "Dat.",
+       "corpor-ī",
+       "corpor-ibus"
+      ],
+      [
+       "Akk.",
+       "corpus",
+       "corpor-a"
+      ],
+      [
+       "Abl.",
+       "corpor-e",
+       "corpor-ibus"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Neutra der kons. Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "Nom. = Akk. bei Neutra"
+    }
+   ],
+   "voraussetzungen": [
+    "L8 G1 F",
+    "L3 G2 F (Neutra Nom. = Akk.)"
+   ],
+   "unsicher": "Dat. Sg. im Druck 'corpor-i' (Längenzeichen nicht erkennbar; vermutlich corpor-ī). Ende L8 S.199."
+  },
+  {
+   "lektion": 9,
+   "schritt": "G1 S",
+   "titel": "Präpositionen mit Akkusativ und Ablativ",
+   "seite": "200",
+   "regel": "Präpositionen sind unveränderliche Wörter. Sie verbinden sich mit einem Nomen zu einem Präpositionalausdruck. Dieser beschreibt meist als Adverbiale die Umstände des Satzes näher, indem er z. B. die Zeit oder den Ort des Geschehens angibt ('nach der Arbeit', 'vor der Tür'). Im Lateinischen verlangen Präpositionen – wie im Deutschen – vom zugehörigen Nomen immer einen bestimmten Kasus. Im Lateinischen stehen die meisten Präpositionen entweder mit dem Akkusativ (ad, per, super) oder mit dem Ablativ (ē/ex, dē, sine); oft steht im Deutschen ein anderer Kasus als im Lateinischen: post templum: Akk. ↔ 'hinter dem Tempel': Dat. (L9 Üb1). Lerntipp: ad m. Akk. – 'zu (... hin); bei, an': Man lernt neben der Bedeutung auch den verlangten Kasus mit.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "post incendium",
+     "de": "nach dem Feuer (Präposition mit Akkusativ)"
+    },
+    {
+     "lat": "ē/ex tabernā",
+     "de": "aus dem Laden heraus (Präposition mit Ablativ)"
+    },
+    {
+     "lat": "post templum",
+     "de": "hinter dem Tempel"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Präposition + Nomen als Präpositionalausdruck"
+    },
+    {
+     "art": "erkennen",
+     "text": "Kasus nach Präposition"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Präposition + Kasus ins Deutsche übertragen"
+    }
+   ],
+   "voraussetzungen": [
+    "L8 G1 S (Adverbiale)",
+    "L3 G2 F und L8 G1 F (Akk./Abl.)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 9,
+   "schritt": "G2 S",
+   "titel": "Präposition: in und sub",
+   "seite": "200",
+   "regel": "Die Präpositionen in und sub sind Sonderfälle, da sie mit zwei Kasus stehen können: Mit Akkusativ geben sie die Bewegungsrichtung an und antworten auf die Frage 'Wohin?'. Mit Ablativ geben sie den (Aufenthalts-)Ort an und antworten auf die Frage 'Wo?'. Lerntipp: 'in den Tempel (hinein)': Richtung (Wohin?) -> Akk.; 'im Tempel': Ort (Wo?) -> Dat.; auch das Deutsche hat einen Kasus für die Richtung und einen Kasus für den Ort. Kasten Geschafft!: Du kennst nun einige lateinische Präpositionen, die in der Regel mit Akkusativ oder Ablativ stehen (siehe Tabelle).",
+   "formen": [
+    {
+     "titel": "Beispiele in/sub",
+     "spalten": [
+      "Beispiel",
+      "Deutsch",
+      "Frage"
+     ],
+     "zeilen": [
+      [
+       "in lūd-um",
+       "in die Schule (hinein)",
+       "Wohin?"
+      ],
+      [
+       "in lūd-ō",
+       "in der Schule (drinnen)",
+       "Wo?"
+      ],
+      [
+       "sub port-am",
+       "unter das Tor",
+       "Wohin?"
+      ],
+      [
+       "sub port-ā",
+       "unter dem Tor",
+       "Wo?"
+      ]
+     ]
+    },
+    {
+     "titel": "Geschafft!: Präpositionen",
+     "spalten": [
+      "mit Akkusativ",
+      "mit Ablativ",
+      "mit Akkusativ oder Ablativ"
+     ],
+     "zeilen": [
+      [
+       "ad – 'zu (... hin); bei, an'",
+       "cum – '(zusammen) mit'",
+       "in – '(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)'"
+      ],
+      [
+       "per – 'durch (... hindurch)'",
+       "dē – 'von ... herab; von, über; um/wegen'",
+       "sub – '(m. Akk.) unter (wohin?); (m. Abl.) unter (wo?)'"
+      ],
+      [
+       "post – 'nach; hinter'",
+       "ē/ex – 'aus, aus ... heraus; von ... her'",
+       ""
+      ],
+      [
+       "super – 'über'",
+       "sine – 'ohne'",
+       ""
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "in lūdum",
+     "de": "in die Schule (hinein)"
+    },
+    {
+     "lat": "in lūdō",
+     "de": "in der Schule (drinnen)"
+    },
+    {
+     "lat": "sub portā",
+     "de": "unter dem Tor"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "in/sub mit Akk. = Wohin?, mit Abl. = Wo?"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "in/sub je nach Kasus"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 S (Präpositionen)"
+   ],
+   "unsicher": "Ende Lektion 9 (nur S.200); Zeilenzuordnung der Präpositionstabelle (Geschafft!) in Spalten übernommen."
+  },
+  {
+   "lektion": 10,
+   "schritt": "G1 F",
+   "titel": "Pronomen: Personalpronomina der 1. und 2. Person",
+   "seite": "201",
+   "regel": "Im Lateinischen gibt es nur für die 1. und 2. Person eigene Personalpronomina. Das Personalpronomen im Nominativ ist im Lateinischen in der Personalendung des Prädikats enthalten (Dominus sum. -> 'Ich bin der Herr.'). Wird zusätzlich das Personalpronomen verwendet, wird das Subjekt besonders betont (Ego dominus sum, tū servus es. – 'Ich bin der Herr, du bist der Sklave.'). Der Genitiv kommt sehr selten vor (in der Tabelle nicht aufgeführt). Im Ablativ wird die Präposition cum – 'mit' den Pronomina nicht vorangestellt, sondern an diese angefügt: mē-cum – 'mit mir'.",
+   "formen": [
+    {
+     "titel": "Personalpronomina 1. und 2. Person",
+     "spalten": [
+      "",
+      "1. Person Singular",
+      "1. Person Plural",
+      "2. Person Singular",
+      "2. Person Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "ego (ich)",
+       "nōs (wir)",
+       "tū (du)",
+       "vōs (ihr)"
+      ],
+      [
+       "Dat.",
+       "mihī (mir)",
+       "nōbīs (uns)",
+       "tibi (dir)",
+       "vōbīs (euch)"
+      ],
+      [
+       "Akk.",
+       "mē (mich)",
+       "nōs (uns)",
+       "tē (dich)",
+       "vōs (euch)"
+      ],
+      [
+       "Abl.",
+       "ā mē/mēcum (von mir/mit mir)",
+       "ā nōbīs/nōbīscum (von uns/mit uns)",
+       "ā tē/tēcum (von dir/mit dir)",
+       "ā vōbīs/vōbīscum (von euch/mit euch)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Ego dominus sum, tū servus es.",
+     "de": "Ich bin der Herr, du bist der Sklave."
+    },
+    {
+     "lat": "mēcum",
+     "de": "mit mir"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Personalpronomina der 1./2. Person"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Pronomen als Betonung des Subjekts"
+    },
+    {
+     "art": "bilden",
+     "text": "cum an den Ablativ anhängen (mēcum)"
+    }
+   ],
+   "voraussetzungen": [
+    "L3 G1 F (Personalendungen)",
+    "L8 (Ablativ)"
+   ],
+   "unsicher": "tibi in der Tabelle ohne Längenzeichen gedruckt."
+  },
+  {
+   "lektion": 10,
+   "schritt": "G2 F",
+   "titel": "Pronomen: Demonstrativpronomen is, ea, id",
+   "seite": "201",
+   "regel": "Ein Demonstrativpronomen weist auf etwas besonders hin ('dieser Sklave' und kein anderer). Ein häufiges lateinisches Demonstrativpronomen ist is, ea, id – 'dieser, diese, dieses'. Es wird dekliniert (Tabelle). Randhinweise: !: ea ist mehrdeutig: Sg. f: Nom./Abl.; Pl. n: Nom./Akk. Lerntipp: Im Plural helfen die Endungen der a-/o-Deklination. !: eī (iī), eīs (iīs): die in Klammern angegebenen Formen kommen ebenfalls vor.",
+   "formen": [
+    {
+     "titel": "is, ea, id – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "is",
+       "ea",
+       "id"
+      ],
+      [
+       "Gen.",
+       "eius",
+       "eius",
+       "eius"
+      ],
+      [
+       "Dat.",
+       "eī",
+       "eī",
+       "eī"
+      ],
+      [
+       "Akk.",
+       "eum",
+       "eam",
+       "id"
+      ],
+      [
+       "Abl.",
+       "eō",
+       "eā",
+       "eō"
+      ]
+     ]
+    },
+    {
+     "titel": "is, ea, id – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "eī (ii)",
+       "eae",
+       "ea"
+      ],
+      [
+       "Gen.",
+       "eōrum",
+       "eārum",
+       "eōrum"
+      ],
+      [
+       "Dat.",
+       "eīs (iīs)",
+       "eīs (iīs)",
+       "eīs (iīs)"
+      ],
+      [
+       "Akk.",
+       "eōs",
+       "eās",
+       "ea"
+      ],
+      [
+       "Abl.",
+       "eīs (iīs)",
+       "eīs (iīs)",
+       "eīs (iīs)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "is, ea, id",
+     "de": "dieser, diese, dieses"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen von is, ea, id"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutiges ea (Nom./Abl. Sg. f; Nom./Akk. Pl. n)"
+    }
+   ],
+   "voraussetzungen": [
+    "L1-L8 (Deklinationen a-/o-)"
+   ],
+   "unsicher": "Plural-Nom. m im Druck als 'eī (ii)' gelesen; in der Randnotiz 'ii, iīs'."
+  },
+  {
+   "lektion": 10,
+   "schritt": "G2 S",
+   "titel": "Verwendung von is, ea, id",
+   "seite": "201-202",
+   "regel": "is, ea, id wird im Lateinischen auf drei unterschiedliche Weisen verwendet; die Übersetzung hängt von der Verwendungsweise ab. (1) Demonstrativpronomen: steht meist bei einem Bezugswort und stimmt mit diesem in Kasus, Numerus und Genus überein (KNG-Kongruenz); Übersetzung 'dieser, diese, dieses': ea domina – 'diese Herrin'. (2) Personalpronomen der 3. Person: Im Lateinischen gibt es kein eigenes Personalpronomen für die 3. Person; daher wird is, ea, id in allen Kasus außer dem Nominativ auch in der Funktion des Personalpronomens der 3. Person verwendet und mit den entsprechenden Formen von 'er, sie, es' übersetzt. (3) Possessivpronomen der 3. Person: Der Genitiv von is, ea, id wird auch in der Funktion des Possessivpronomens verwendet und gibt dann den Besitzer einer Sache an; er wird mit 'sein, ihr/dessen, deren' übersetzt (eius = Besitzer Sg., eōrum = Besitzer Pl.). Randhinweis (!): is, ea, id kann unterschiedlich verwendet werden (L10 Ü6): ea serva -> 'diese Sklavin'; cum eā -> 'mit ihr'; serva eius -> 'seine/ihre Sklavin'.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Is dominus servōs cūrat.",
+     "de": "Dieser Herr kümmert sich um die Sklaven."
+    },
+    {
+     "lat": "Dominus eōs vocat.",
+     "de": "Der Herr ruft sie."
+    },
+    {
+     "lat": "Dominum videō et servum eius.",
+     "de": "Ich sehe den Herrn und seinen/dessen Sklaven."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "drei Verwendungen von is, ea, id"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Demonstrativ-, Personal-, Possessivfunktion richtig übersetzen"
+    }
+   ],
+   "voraussetzungen": [
+    "G2 F (is, ea, id)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 11,
+   "schritt": "G1 F",
+   "titel": "Adjektiv (a-/o-Deklination)",
+   "seite": "203",
+   "regel": "Ein Adjektiv gibt eine Eigenschaft an und beschreibt so ein anderes Wort näher: ōrātor bonus – 'ein guter Redner'. Die Adjektive der a- und o-Deklination werden dekliniert wie Substantive dieser Deklinationen: bon-us, -a, -um – 'gut' (m wie dominus, f wie domina, n wie verbum). Das Adjektiv passt sich in Kasus, Numerus und Genus immer an sein Bezugswort an (KNG-Kongruenz) und steht meist hinter diesem: gladiātōr-ēs bon-ī – 'gute Gladiatoren', templ-um parv-um – 'ein kleiner Tempel'. Randhinweise: !: gladiātōr-ēs bon-ī: Wenn Substantiv und Adjektiv zu unterschiedlichen Deklinationen gehören, sind die Endungen trotz KNG-Kongruenz unterschiedlich (L11 Ü2, Ü3). !: māgnō cum gaudiō – 'mit großer Freude': Die Präposition steht bei manchen Adjektiven oft zwischen Adjektiv und Bezugswort (L11 Ü4c). Lerntipp: Die Endungen sind die gleichen wie bei den Substantiven der a-/o-Deklination.",
+   "formen": [
+    {
+     "titel": "bonus, -a, -um – Singular",
+     "spalten": [
+      "",
+      "m (Dekl. wie dominus)",
+      "f (Dekl. wie domina)",
+      "n (Dekl. wie verbum)"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "bon-us",
+       "bon-a",
+       "bon-um"
+      ],
+      [
+       "Gen.",
+       "bon-ī",
+       "bon-ae",
+       "bon-ī"
+      ],
+      [
+       "Dat.",
+       "bon-ō",
+       "bon-ae",
+       "bon-ō"
+      ],
+      [
+       "Akk.",
+       "bon-um",
+       "bon-am",
+       "bon-um"
+      ],
+      [
+       "Abl.",
+       "bon-ō",
+       "bon-ā",
+       "bon-ō"
+      ]
+     ]
+    },
+    {
+     "titel": "bonus, -a, -um – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "bon-ī",
+       "bon-ae",
+       "bon-a"
+      ],
+      [
+       "Gen.",
+       "bon-ōrum",
+       "bon-ārum",
+       "bon-ōrum"
+      ],
+      [
+       "Dat.",
+       "bon-īs",
+       "bon-īs",
+       "bon-īs"
+      ],
+      [
+       "Akk.",
+       "bon-ōs",
+       "bon-ās",
+       "bon-a"
+      ],
+      [
+       "Abl.",
+       "bon-īs",
+       "bon-īs",
+       "bon-īs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "ōrātor bonus",
+     "de": "ein guter Redner"
+    },
+    {
+     "lat": "gladiātōr-ēs bon-ī",
+     "de": "gute Gladiatoren"
+    },
+    {
+     "lat": "templ-um parv-um",
+     "de": "ein kleiner Tempel"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Adjektivformen der a-/o-Deklination"
+    },
+    {
+     "art": "erkennen",
+     "text": "KNG-Kongruenz Adjektiv – Bezugswort"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adjektiv mit Bezugswort"
+    }
+   ],
+   "voraussetzungen": [
+    "L1-L8 (a-/o-Deklination, Kasus)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 11,
+   "schritt": "G1 S",
+   "titel": "Funktionen des Adjektivs: Attribut und Prädikatsnomen",
+   "seite": "204",
+   "regel": "Ein Substantiv kann als Attribut oder als Prädikatsnomen verwendet werden (L5 G2 S Geschafft!). Auch ein Adjektiv kann als Attribut oder als Prädikatsnomen verwendet werden. Als Attribut bildet das Adjektiv zusammen mit einem Nomen ein Satzglied und beschreibt dieses näher (Gladiātor māgnus vincit. – 'Der große Gladiator siegt.'). Als Prädikatsnomen tritt es immer in Verbindung mit einer Form von esse auf und ist Teil des Prädikats (Gladiātor māgnus est. – 'Der Gladiator ist groß.'). Wenn sich ein Adjektiv auf mehrere Personen mit unterschiedlichem Genus bezieht, wird in der Regel die maskuline Form verwendet: Dominus et domina bonī sunt. – 'Der Herr und die Herrin sind gut.' (Adjektiv Pl. m).",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Gladiātor māgnus vincit.",
+     "de": "Der große Gladiator siegt."
+    },
+    {
+     "lat": "Gladiātor māgnus est.",
+     "de": "Der Gladiator ist groß."
+    },
+    {
+     "lat": "Dominus et domina bonī sunt.",
+     "de": "Der Herr und die Herrin sind gut."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Adjektiv als Attribut oder Prädikatsnomen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adjektiv als Attribut bzw. mit 'ist/sind'"
+    }
+   ],
+   "voraussetzungen": [
+    "L5 G2 S (Prädikatsnomen)",
+    "G1 F (Adjektiv)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 11,
+   "schritt": "G+ F",
+   "titel": "Adjektiv: Substantivierung",
+   "seite": "204",
+   "regel": "Ein Adjektiv kann auch wie ein Substantiv verwendet werden. Man spricht dann von einer Substantivierung des Adjektivs (L11 Üb5).",
+   "formen": [
+    {
+     "titel": "Substantivierung",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "bonum",
+       "das Gute"
+      ],
+      [
+       "malum",
+       "das Schlechte"
+      ],
+      [
+       "bona",
+       "die guten Dinge, der Besitz"
+      ],
+      [
+       "bonī",
+       "die Guten"
+      ],
+      [
+       "malī",
+       "die Schlechten"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "bonum",
+     "de": "das Gute"
+    },
+    {
+     "lat": "bonī",
+     "de": "die Guten"
+    },
+    {
+     "lat": "bona",
+     "de": "die guten Dinge, der Besitz"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "substantiviertes Adjektiv"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "das Gute / die Guten / die guten Dinge"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Adjektiv)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 11,
+   "schritt": "G2 F",
+   "titel": "Substantive und Adjektive auf -(e)r (o-Deklination)",
+   "seite": "205",
+   "regel": "Substantive auf -(e)r: Einige Substantive der o-Deklination enden im Nom. Sg. auf -er oder -r: puer – 'der Junge', magister – 'der Lehrer', vir – 'der Mann'. Bei den Substantiven, die im Nom. Sg. auf -er enden, haben einige das -e- im Basisteil (puer, puer-ī), andere nicht (magister, magistr-ī). In allen anderen Kasus haben diese Substantive die gleichen Endungen wie die Substantive der o-Deklination (m), z. B. domin-us. Lerntipp: puer, puer-ī, m; magist-e-r, magistr-ī, m – man lernt die Substantive in der Lernform Nom. Sg., Gen. Sg., Genus; so weiß man, ob das -e- im Basisteil vorhanden ist oder nicht. Adjektive auf -(e)r: Für die Adjektive der a- und o-Deklination, die im Nom. Sg. auf -er oder -r enden, gelten die gleichen Regeln wie bei den Substantiven auf -(e)r: miser, miser-a, miser-um – 'arm'; pulch-e-r, aber pulchr-a, pulchr-um – 'schön'. Lerntipp: miser, miser-a, miser-um; pulch-e-r, pulchr-a, pulchr-um – man lernt die Adjektive in der Lernform Nom. Sg. aller drei Genera; so kennt man den Basisteil, an den die Endungen angefügt werden.",
+   "formen": [
+    {
+     "titel": "o-Deklination (m), Basisteil puer-",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "puer",
+       "puer-ī"
+      ],
+      [
+       "Gen.",
+       "puer-ī",
+       "puer-ōrum"
+      ],
+      [
+       "Dat.",
+       "puer-ō",
+       "puer-īs"
+      ],
+      [
+       "Akk.",
+       "puer-um",
+       "puer-ōs"
+      ],
+      [
+       "Abl.",
+       "puer-ō",
+       "puer-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m), Basisteil magistr-",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "magist-e-r",
+       "magistr-ī"
+      ],
+      [
+       "Gen.",
+       "magistr-ī",
+       "magistr-ōrum"
+      ],
+      [
+       "Dat.",
+       "magistr-ō",
+       "magistr-īs"
+      ],
+      [
+       "Akk.",
+       "magistr-um",
+       "magistr-ōs"
+      ],
+      [
+       "Abl.",
+       "magistr-ō",
+       "magistr-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "miser – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "miser",
+       "miser-a",
+       "miser-um"
+      ],
+      [
+       "Gen.",
+       "miser-ī",
+       "miser-ae",
+       "miser-ī"
+      ],
+      [
+       "Dat.",
+       "miser-ō",
+       "miser-ae",
+       "miser-ō"
+      ],
+      [
+       "Akk.",
+       "miser-um",
+       "miser-am",
+       "miser-um"
+      ],
+      [
+       "Abl.",
+       "miser-ō",
+       "miser-ā",
+       "miser-ō"
+      ]
+     ]
+    },
+    {
+     "titel": "miser – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "miser-ī",
+       "miser-ae",
+       "miser-a"
+      ],
+      [
+       "Gen.",
+       "miser-ōrum",
+       "miser-ārum",
+       "miser-ōrum"
+      ],
+      [
+       "Dat.",
+       "miser-īs",
+       "miser-īs",
+       "miser-īs"
+      ],
+      [
+       "Akk.",
+       "miser-ōs",
+       "miser-ās",
+       "miser-a"
+      ],
+      [
+       "Abl.",
+       "miser-īs",
+       "miser-īs",
+       "miser-īs"
+      ]
+     ]
+    },
+    {
+     "titel": "pulcher – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "pulch-e-r",
+       "pulchr-a",
+       "pulchr-um"
+      ],
+      [
+       "Gen.",
+       "pulchr-ī",
+       "pulchr-ae",
+       "pulchr-ī"
+      ],
+      [
+       "Dat.",
+       "pulchr-ō",
+       "pulchr-ae",
+       "pulchr-ō"
+      ],
+      [
+       "Akk.",
+       "pulchr-um",
+       "pulchr-am",
+       "pulchr-um"
+      ],
+      [
+       "Abl.",
+       "pulchr-ō",
+       "pulchr-ā",
+       "pulchr-ō"
+      ]
+     ]
+    },
+    {
+     "titel": "pulcher – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "pulchr-ī",
+       "pulchr-ae",
+       "pulchr-a"
+      ],
+      [
+       "Gen.",
+       "pulchr-ōrum",
+       "pulchr-ārum",
+       "pulchr-ōrum"
+      ],
+      [
+       "Dat.",
+       "pulchr-īs",
+       "pulchr-īs",
+       "pulchr-īs"
+      ],
+      [
+       "Akk.",
+       "pulchr-ōs",
+       "pulchr-ās",
+       "pulchr-a"
+      ],
+      [
+       "Abl.",
+       "pulchr-īs",
+       "pulchr-īs",
+       "pulchr-īs"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "puer",
+     "de": "der Junge"
+    },
+    {
+     "lat": "magister",
+     "de": "der Lehrer"
+    },
+    {
+     "lat": "miser, miser-a, miser-um",
+     "de": "arm"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen der Substantive und Adjektive auf -(e)r"
+    },
+    {
+     "art": "erkennen",
+     "text": "Basisteil mit/ohne -e- über die Lernform"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Adjektiv a-/o-Deklination)",
+    "L1 G2 F (o-Deklination)"
+   ],
+   "unsicher": "Nom. Sg. magister im Druck als 'magist-e-r' getrennt gelesen; Längenzeichen nicht in jedem Fall sicher."
+  },
+  {
+   "lektion": 12,
+   "schritt": "G1 S",
+   "titel": "Relativsätze",
+   "seite": "206",
+   "regel": "Ein Relativsatz beschreibt ein Nomen näher und hat in der Regel die Funktion eines Attributs. Er wird immer mit einem Relativpronomen eingeleitet. Das Nomen, das der Relativsatz näher bestimmt, heißt Bezugswort. Das Relativpronomen stimmt mit dem Bezugswort in Numerus und Genus überein (NG-Kongruenz): Satz a: Bezugswort Rūfus (Sg. m) -> Relativpronomen quī (Sg. m); Satz b: Bezugswort Scintilla (Sg. f) -> Relativpronomen cuius (Sg. f). Der Kasus des Relativpronomens ergibt sich aus seiner Funktion im Relativsatz: In Satz a ist der Kasus des Relativpronomens der Nominativ, weil es im Relativsatz das Subjekt ist; in Satz b ist der Kasus des Relativpronomens der Genitiv, weil es im Relativsatz das Genitivattribut zu parentēs ist. Lerntipp: Die Satzglieder im Relativsatz kann man ebenso erfragen wie in anderen Sätzen.",
+   "formen": [],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Mārcus Rūfō, quī Cratīnum timet, adest.",
+     "de": "Marcus hilft Rufus, der Cratinus fürchtet."
+    },
+    {
+     "lat": "Scintilla, cuius parentēs māgnam pecūniam nōn habent, in Subūrā habitat.",
+     "de": "Scintilla, deren Eltern nicht viel Geld haben, wohnt in der Subura."
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Relativsatz, Bezugswort und Relativpronomen"
+    },
+    {
+     "art": "erkennen",
+     "text": "Kongruenz in Numerus/Genus; Kasus aus der Funktion im Relativsatz"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Relativsatz mit passendem Relativpronomen"
+    }
+   ],
+   "voraussetzungen": [
+    "L7 G1 S (Genitivattribut)",
+    "L2 G+ S, L11 G1 S (Attribut)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 12,
+   "schritt": "G1 F",
+   "titel": "Pronomen: Relativpronomen quī, quae, quod (Singular)",
+   "seite": "206",
+   "regel": "Auch das Relativpronomen wird in Kasus, Numerus und Genus dekliniert. Randhinweise: !: cuius: Gen. m/f/n; cui: Dat. m/f/n – die Formen von Gen. und Dat. Sg. sind in allen Genera gleich. Lerntipp: Das Relativpronomen im Ablativ kann auf die gleiche Weise übersetzt werden wie ein Substantiv (L8 G1 F, G2 S): 'durch den/von dem/mit dem'; die passende Bedeutung wählt man auch hier mithilfe des Textzusammenhangs.",
+   "formen": [
+    {
+     "titel": "quī, quae, quod – Singular",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "quī (der)",
+       "quae (die)",
+       "quod (das)"
+      ],
+      [
+       "Gen.",
+       "cuius (dessen)",
+       "cuius (deren)",
+       "cuius (dessen)"
+      ],
+      [
+       "Dat.",
+       "cui (dem)",
+       "cui (der)",
+       "cui (dem)"
+      ],
+      [
+       "Akk.",
+       "quem (den)",
+       "quam (die)",
+       "quod (das)"
+      ],
+      [
+       "Abl.",
+       "quō (durch den)",
+       "quā (durch die)",
+       "quō (durch das)"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "quī",
+     "de": "der"
+    },
+    {
+     "lat": "cuius",
+     "de": "dessen/deren"
+    },
+    {
+     "lat": "quem",
+     "de": "den"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen des Relativpronomens im Singular"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Relativpronomen in allen Kasus"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 S (Relativsätze)",
+    "L8 G1 F, G2 S (Ablativ)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 12,
+   "schritt": "G2 F",
+   "titel": "Pronomen: Relativpronomen quī, quae, quae (Plural)",
+   "seite": "207",
+   "regel": "Das Relativpronomen im Plural (Tabelle). Randhinweis (!): quae ist mehrdeutig (L12 Ü7): Sg./Pl. f: Nom.; Pl. n: Nom./Akk. Kasten Geschafft!: Du kennst nun drei verschiedene Arten des Attributs: Genitiv (filius Cicerōnis – 'Ciceros Sohn/der Sohn des Cicero'); Adjektiv, Substantiv (Apposition) (amīca bona – 'eine gute Freundin', Scintilla amīca – 'die Freundin Scintilla'); Relativsatz (Scintilla, quae in Subūrā habitat – 'Scintilla, die in der Subura wohnt').",
+   "formen": [
+    {
+     "titel": "quī, quae, quae – Plural",
+     "spalten": [
+      "",
+      "m",
+      "f",
+      "n"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "quī (die)",
+       "quae (die)",
+       "quae (die)"
+      ],
+      [
+       "Gen.",
+       "quōrum (deren)",
+       "quārum (deren)",
+       "quōrum (deren)"
+      ],
+      [
+       "Dat.",
+       "quibus (denen)",
+       "quibus (denen)",
+       "quibus (denen)"
+      ],
+      [
+       "Akk.",
+       "quōs (die)",
+       "quās (die)",
+       "quae (die)"
+      ],
+      [
+       "Abl.",
+       "quibus (durch die)",
+       "quibus (durch die)",
+       "quibus (durch die)"
+      ]
+     ]
+    },
+    {
+     "titel": "Geschafft!: Arten des Attributs",
+     "spalten": [
+      "Art des Attributs",
+      "Beispiel"
+     ],
+     "zeilen": [
+      [
+       "Genitiv",
+       "filius Cicerōnis – Ciceros Sohn/der Sohn des Cicero"
+      ],
+      [
+       "Adjektiv, Substantiv (Apposition)",
+       "amīca bona – eine gute Freundin; Scintilla amīca – die Freundin Scintilla"
+      ],
+      [
+       "Relativsatz",
+       "Scintilla, quae in Subūrā habitat – Scintilla, die in der Subura wohnt"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "filius Cicerōnis",
+     "de": "Ciceros Sohn/der Sohn des Cicero"
+    },
+    {
+     "lat": "Scintilla, quae in Subūrā habitat",
+     "de": "Scintilla, die in der Subura wohnt"
+    }
+   ],
+   "kann": [
+    {
+     "art": "bilden",
+     "text": "Formen des Relativpronomens im Plural"
+    },
+    {
+     "art": "erkennen",
+     "text": "mehrdeutiges quae"
+    },
+    {
+     "art": "erkennen",
+     "text": "drei Arten des Attributs"
+    }
+   ],
+   "voraussetzungen": [
+    "G1 F (Singular)",
+    "G1 S (Relativsätze)"
+   ],
+   "unsicher": ""
+  },
+  {
+   "lektion": 12,
+   "schritt": "G+ S",
+   "titel": "Das substantivierte Neutrum Plural",
+   "seite": "207",
+   "regel": "Im Lateinischen kann das Neutrum von Adjektiven und Pronomina im Plural substantiviert (L11 G+ F) verwendet werden: Videō ea. – 'Ich sehe dies.' Diese Ausdrücke können im Deutschen entweder mit dem Singular übersetzt werden oder es muss zusätzlich das Wort 'Dinge' eingefügt werden: multa – 'vieles/viele Dinge'. Oft tritt das substantivierte Neutrum Plural zusammen mit einem Relativpronomen auf: multa, quae – 'viele Dinge, die/vieles, was'; ea, quae – 'das, was' (L12 Ü7).",
+   "formen": [
+    {
+     "titel": "Beispiele",
+     "spalten": [
+      "Lateinisch",
+      "Deutsch"
+     ],
+     "zeilen": [
+      [
+       "ea",
+       "dies/diese Dinge"
+      ],
+      [
+       "multa",
+       "vieles/viele Dinge"
+      ]
+     ]
+    }
+   ],
+   "buchbeispiele_kurz": [
+    {
+     "lat": "Videō ea.",
+     "de": "Ich sehe dies."
+    },
+    {
+     "lat": "multa, quae",
+     "de": "viele Dinge, die/vieles, was"
+    },
+    {
+     "lat": "ea, quae",
+     "de": "das, was"
+    }
+   ],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "substantiviertes Neutrum Plural"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "mit Singular oder mit 'Dinge'"
+    }
+   ],
+   "voraussetzungen": [
+    "L11 G+ F (Substantivierung)",
+    "G1 S/G2 F (Relativpronomen)"
+   ],
+   "unsicher": "Ende Lektion 12 auf S.207; Lektion 13 beginnt S.208."
+  }
+ ]
+}

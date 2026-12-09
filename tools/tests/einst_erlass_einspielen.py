@@ -118,7 +118,7 @@ ANDERE = "(select md5(string_agg(to_jsonb(c)::text, '|' order by c.schluessel co
 REGEL = "(select md5(string_agg(to_jsonb(x)::text, '|' order by x.schluessel collate \"C\")) from schule.regel x)"
 
 
-ABFRAGE = ('select ' + ZEILEN + ', ' + ANDERE + ', ' + REGEL).replace("'", "''")   # eine Abfrage: Zeilen, andere Zeilen, schule.regel (als Prüfsummen)
+ABFRAGE = ('select ' + ZEILEN + ', ' + ANDERE + ', ' + REGEL).replace('(k)', "(array['wdh_erlass_direkt', 'wdh_erlass_sauber'])").replace("'", "''")   # eine Abfrage: Zeilen, andere Zeilen, schule.regel (als Prüfsummen)
 
 
 def paket(probe):
@@ -131,7 +131,7 @@ do $ee$
 declare
   v_probe boolean := {'true' if probe else 'false'};   -- true = Probelauf: am Ende ALLES zurückrollen
   k text[] := array['wdh_erlass_direkt', 'wdh_erlass_sauber']; r record; q record; fehler text[] := '{{}}'; v_z text; v_y jsonb; v_a text; v_b text; v_c text; v_rev int[]; v_n int; v_m text := ''; v_e text := '';
-  v_neu constant text := '{NEU_MD5}'; v_alt constant text := '{LIVE_MD5}'; v_q constant text := '{ABFRAGE}'; v_a text; v_b text; v_z1 text; v_a1 text; v_b1 text;
+  v_neu constant text := '{NEU_MD5}'; v_alt constant text := '{LIVE_MD5}'; v_q constant text := '{ABFRAGE}'; v_z1 text; v_a1 text; v_b1 text;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_schreibauftrag') is null then

@@ -160,8 +160,9 @@ def karte(l, e, lz, stufe, art, sprung=0, gesetzt=False, wieder=False, erlass='n
             f"gesetzt_am) select {l}, {e}, '{lz}', true, t, {stufe}, now() - interval '3 days', 1, now() - interval '2 days', {erlass}, 0, '{art}', {lg}, {sprung}, "
             f"{'now()' if gesetzt else 'null'} from (select date_trunc('second', now() - interval '40 days') t) x "
             f"on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, wdh_stufe = excluded.wdh_stufe, wdh_ab = excluded.wdh_ab, "
-            f"wdh_lerntage = 1, faellig_am = excluded.faellig_am, wdh_erlass = excluded.wdh_erlass, wdh_fehler = 0, landung_art = excluded.landung_art, landung = excluded.landung, "
-            f"wdh_sprung = excluded.wdh_sprung, gesetzt_am = excluded.gesetzt_am;\n")
+            f"wdh_lerntage = 1, faellig_am = excluded.faellig_am, wdh_erlass = null, wdh_fehler = 0, landung_art = excluded.landung_art, landung = excluded.landung, "
+            f"wdh_sprung = 0, gesetzt_am = excluded.gesetzt_am;\n"
+            f"update schule.karte_stand set wdh_sprung = {sprung}, wdh_erlass = {erlass} where lernender_id = {l} and einheit_id = {e} and lernziel = '{lz}';\n")
 
 
 def lage(pg, l, e, lz):

@@ -1,0 +1,3283 @@
+{
+ "band": 3,
+ "fassung": "v1",
+ "stand": "9.12.2026: Abschrift A, verglichen mit Abschrift B (Skript), Streitstellen am Buch mit Bildbeleg geklärt (Runde 1 und 2)",
+ "korrekturen": [
+  {
+   "lektion": 54,
+   "pos": 12,
+   "feld": "deutsch",
+   "alt": "hinaustragen, hinausbringen;\nbeerdigen\n  stolz auf den Sieg/hochmütig\n  wegen des Sieges",
+   "neu": "hinaustragen, hinausbringen;\nbeerdigen\n  stolz auf den Sieg/hochmütig\n  wegen des Siegs"
+  },
+  {
+   "lektion": 57,
+   "pos": 7,
+   "feld": "deutsch",
+   "alt": "zusammenhalten, festhalten,\nim Zaum halten; enthalten",
+   "neu": "zusammenhalten; festhalten,\nim Zaum halten; enthalten"
+  },
+  {
+   "lektion": 59,
+   "pos": 1,
+   "feld": "latein",
+   "alt": "princeps, prīncipis m",
+   "neu": "prīnceps, prīncipis m"
+  },
+  {
+   "lektion": 59,
+   "pos": 7,
+   "feld": "deutsch",
+   "alt": "aufbrechen; marschieren, reisen",
+   "neu": "aufbrechen; marschieren; reisen"
+  },
+  {
+   "lektion": 67,
+   "pos": 10,
+   "feld": "latein",
+   "alt": "īnscrībere, īnscrībō, īnscripsī, īnscrīptum",
+   "neu": "īnscrībere, īnscrībō, īnscrīpsī, īnscrīptum"
+  },
+  {
+   "lektion": 68,
+   "pos": 12,
+   "feld": "latein",
+   "alt": "inferior, inferius",
+   "neu": "īnferior, īnferius"
+  }
+ ],
+ "lektionen": [
+  {
+   "nr": 51,
+   "seite": 112,
+   "anzahl": 18,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 51“",
+    "Dreispaltige Tabelle: lateinische Spalte (Lemma fett dunkelrot, Genus/Adverb/Zusätze grau), deutsche Spalte, rechte Spalte mit Ableitungen/Fremdwörtern (grüner Pfeil → = Verwandtschaft mit lateinischem Wort, kursiv)",
+    "Marginalien links in grün: „S.10“, „S.11“, „S.13“ (Verweise auf Textseiten der Lektion)",
+    "Eingerückte kursive Zeilen unter einem Lemma sind Wendungen/Beispiele (latein. und deutsch jeweils kursiv)",
+    "Illustration unten: Windgott mit Beschriftung „ventus vehemēns“"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "nōmināre, nōminō",
+     "deutsch": "nennen; (m. dopp. Akk.) bezeichnen\n… als",
+     "zusatz": "→ nomen; der Nominativ,\nnominieren",
+     "markierung": "Marginale S.10",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "inīquus, -a, -um\n  inīque ferre",
+     "deutsch": "ungleich, ungerecht\n  missbilligen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "cupīdō, cupīdinis f",
+     "deutsch": "die Gier, die Begierde, das Verlangen,\ndie Leidenschaft",
+     "zusatz": "→ cupere, cupidus, cupiditas;\nital. cupido",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "inaudītus, -a, -um",
+     "deutsch": "unerhört, beispiellos",
+     "zusatz": "→ in + audire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "immānis, immāne",
+     "deutsch": "riesig, ungeheuerlich, entsetzlich,\nfurchtbar",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "dīligēns; Gen. dīligentis",
+     "deutsch": "sorgfältig, gewissenhaft",
+     "zusatz": "→ diligere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "ūsus, ūsūs m\n  ūsuī est (Dat. d. Zwecks)",
+     "deutsch": "der Gebrauch, der Nutzen\n  es ist nützlich",
+     "zusatz": "→ utilis; „Usus“, engl. use,\nital./span. uso",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "indūcere, indūcō, indūxī,\ninductum\n  cupīdine inductus, -a, -um",
+     "deutsch": "hineinführen; veranlassen\n\n  aus Begierde",
+     "zusatz": "→ in + ducere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "vehemēns;\nGen. vehementis",
+     "deutsch": "heftig, nachdrücklich, energisch",
+     "zusatz": "vehement",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "iūdicāre, iūdicō",
+     "deutsch": "urteilen, beurteilen, entscheiden",
+     "zusatz": "→ ius, iudex",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "dēferre, dēferō, dētulī,\ndēlātum",
+     "deutsch": "(weg)bringen; abführen; melden,\nübertragen",
+     "zusatz": "→ de + ferre",
+     "markierung": "Marginale S.11",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "repente",
+     "deutsch": "plötzlich",
+     "zusatz": "",
+     "markierung": "Marginale S.13",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "cōnscrībere, cōnscrībō,\ncōnscrīpsī, cōnscrīptum\n  mīlitēs cōnscrībere\n  cōpiās cōnscrībere",
+     "deutsch": "verfassen; anwerben, ausheben\n\n  Soldaten (für den Krieg) anwerben\n  Truppen ausheben",
+     "zusatz": "→ cum + scribere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "innocēns; Gen. innocentis",
+     "deutsch": "unschuldig",
+     "zusatz": "engl. innocent, frz. innocent,\nital. innocente, span. inocente",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "sānctus, -a, -um",
+     "deutsch": "heilig, geweiht",
+     "zusatz": "Sankt Florian",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "crux, crucis f",
+     "deutsch": "das Kreuz",
+     "zusatz": "das Kruzifix",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "immēnsus, -a, -um",
+     "deutsch": "riesig, gewaltig, ungeheuerlich",
+     "zusatz": "immens, ital. immenso",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "umquam",
+     "deutsch": "jemals",
+     "zusatz": "→ numquam",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 52,
+   "seite": 113,
+   "anzahl": 19,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 52“ (rechte Buchseite)",
+    "Marginalien: S.14, S.15, S.17",
+    "Illustration: sitzender Mann mit Schriftrolle, Beschriftung „librum volvit“"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "commodus, -a, -um",
+     "deutsch": "vorteilhaft, günstig, bequem",
+     "zusatz": "kommod, die Kommode,\nspan. cómodo",
+     "markierung": "Marginale S.14",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "imprīmīs (Adv.)",
+     "deutsch": "hauptsächlich, besonders, vor\nallem",
+     "zusatz": "→ in + primis",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "opīniō, opīniōnis f\n  meā opīniōne",
+     "deutsch": "die Meinung; die Erwartung\n  meiner Meinung nach",
+     "zusatz": "engl./frz. opinion,\nital. opinione, span. opinión",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "officium, -ī n\n  officium praestāre",
+     "deutsch": "die Pflicht, die Aufgabe\n  (seine) Pflicht erfüllen",
+     "zusatz": "offiziell, der Offizier",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "sēditiō, sēditiōnis f",
+     "deutsch": "der Aufstand",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "coërcēre, coerceō",
+     "deutsch": "bändigen, einschränken",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "pūnīre, pūniō",
+     "deutsch": "strafen, bestrafen",
+     "zusatz": "→ poena; engl. to punish,\nfrz. punir, ital. punire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "multō (m. Komparativ)\n  multō pulchrior",
+     "deutsch": "viel, um vieles\n  viel schöner",
+     "zusatz": "ital. molto",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "disputāre, disputō",
+     "deutsch": "diskutieren, sprechen über",
+     "zusatz": "der Disput, frz. disputer,\nital. disputare, span. disputar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "probus, -a, -um",
+     "deutsch": "anständig, gut; tüchtig",
+     "zusatz": "→ improbus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "volvere, volvō, volvī, volūtum\n  librum volvere\n  in animō volvere",
+     "deutsch": "wälzen, rollen\n  ein Buch lesen\n  überlegen, erwägen",
+     "zusatz": "der Revolver, span. volver",
+     "markierung": "Marginale S.15",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "decet, decuit (m. Akk.)\n\n  vestis mē decet\n  Senātōrem decet togam gerere.",
+     "deutsch": "es schickt sich (für jemanden),\nes steht (jemandem)\n  das Kleid steht mir\n  Für einen Senator schickt es sich,\n  die Toga zu tragen.",
+     "zusatz": "",
+     "markierung": "Marginale S.17",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "convīvium, -ī n",
+     "deutsch": "das Gastmahl, das Gelage",
+     "zusatz": "→ cum + vivere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "cubāre, cubō, cubuī, cubitum",
+     "deutsch": "liegen, schlafen; zu Tische liegen,\nspeisen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "aquaeductus, -ūs m",
+     "deutsch": "die Wasserleitung, der Aquädukt",
+     "zusatz": "→ aqua + ducere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "thermae, -ārum f (Pl.)",
+     "deutsch": "die Thermen, die öffentlichen\nBadeanlagen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quotiēns",
+     "deutsch": "wie oft",
+     "zusatz": "der Quotient",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "cottīdiē (Adv.)",
+     "deutsch": "täglich",
+     "zusatz": "→ dies",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "ambulāre, ambulō",
+     "deutsch": "spazieren gehen",
+     "zusatz": "ambulant",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 53,
+   "seite": 114,
+   "anzahl": 20,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 53“",
+    "Marginalien: S.18, S.19, S.21",
+    "Illustration: zwei Römer, Beschriftung „ambō Rōmānī“"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "initium, -ī n",
+     "deutsch": "der Eingang; der Anfang",
+     "zusatz": "→ inire; die Initiative,\nital. inizio, span. inicio",
+     "markierung": "Marginale S.18",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "complūrēs, complūra (Pl.);\nGen. complūrium",
+     "deutsch": "mehrere",
+     "zusatz": "→ plures",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "iniūria, -ae f",
+     "deutsch": "das Unrecht; die Beleidigung",
+     "zusatz": "→ ius, iustus; engl. injury,\nfrz. injure",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "indīgnus, -a, -um (m. Abl.)",
+     "deutsch": "unwürdig, empörend",
+     "zusatz": "→ in + dignus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "convocāre, convocō",
+     "deutsch": "herbeirufen, zusammenrufen,\nversammeln",
+     "zusatz": "→ cum + vocare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "ēicere, ēiciō, ēiēcī, ēiectum",
+     "deutsch": "hinauswerfen, vertreiben",
+     "zusatz": "→ adicere, conicere, subicere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "fīnīre, fīniō",
+     "deutsch": "beenden; begrenzen",
+     "zusatz": "→ finis; das Finale, frz. finir,\nital. finire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "incitāre, incitō",
+     "deutsch": "antreiben, anfeuern; reizen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "vāstāre, vāstō",
+     "deutsch": "verwüsten",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "superesse, supersum, superfuī, –",
+     "deutsch": "übrig sein; im Überfluss\nvorhanden sein;\nüberleben (m. Dat.)",
+     "zusatz": "→ super + esse",
+     "markierung": "Marginale S.19; „(m. Dat.)“ im Druck kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "obīre, obeō, obiī, obitum (m. Akk.)\n  mortem obīre",
+     "deutsch": "entgegengehen; sterben\n  sterben",
+     "zusatz": "→ ire; engl. obituary,\nspan. obituario",
+     "markierung": "Marginale S.21",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "post (Adv.)\n  multō post\n  duōbus annīs post",
+     "deutsch": "später\n  viel später\n  zwei Jahre später",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "paulum/paulō (Adv.)\n  paulō post",
+     "deutsch": "ein wenig, ein bisschen\n  etwas später, kurz darauf",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "ambō, ambae, ambō (Dekl. wie duō)",
+     "deutsch": "beide",
+     "zusatz": "ambivalent, ital. ambo,\nspan. ambos",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "trāns (m. Akk.)",
+     "deutsch": "über … hinüber; jenseits",
+     "zusatz": "→ trans-ire; transatlantisch",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "flūctus, flūctūs m",
+     "deutsch": "die Flut",
+     "zusatz": "→ flumen; die Fluktuation,\nfluktuieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "adiungere, adiungō, adiūnxī,\nadiūnctum\n  sē ad aliōs adiungere",
+     "deutsch": "anbinden, anfügen,\nanschließen\n  sich anderen anschließen",
+     "zusatz": "→ coniungere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "eō",
+     "deutsch": "deswegen; dorthin",
+     "zusatz": "→ quo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "sērō (Adv.)",
+     "deutsch": "spät, zu spät",
+     "zusatz": "ital. sera",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "venēnum, venēnī n\n  vim afferre",
+     "deutsch": "das Gift\n  Gewalt antun",
+     "zusatz": "frz. venin, span. veneno",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 54,
+   "seite": 115,
+   "anzahl": 19,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 54“",
+    "Marginalien: S.22, S.23, S.25",
+    "Illustration: Füllhorn, Beschriftung „plēnus“"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "regiō, regiōnis f",
+     "deutsch": "das Gebiet, die Gegend;\ndie Richtung",
+     "zusatz": "die Region, regional",
+     "markierung": "Marginale S.22",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "epistula, -ae f",
+     "deutsch": "der Brief",
+     "zusatz": "die Epistel",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "dūrus, -a, -um",
+     "deutsch": "hart, hartherzig",
+     "zusatz": "Dur, frz. dur, ital./span. duro",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "asper, aspera, asperum",
+     "deutsch": "rau, grob, hart",
+     "zusatz": "Per aspera ad astra. („Durch das\nHarte zu den Sternen.“\n→ Durch Mühsal zum Ruhm.),\nital. aspro, span. áspero",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "vāstus, -a, -um",
+     "deutsch": "wüst, öde, weit, unermesslich",
+     "zusatz": "→ vastare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "atrōx; Gen. atrōcis",
+     "deutsch": "schrecklich, wild",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "optāre, optō",
+     "deutsch": "wünschen",
+     "zusatz": "die Option, engl. to opt, frz. opter,\nital. optare, span. optar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "frīgus, frīgoris n",
+     "deutsch": "die Kälte, der Frost",
+     "zusatz": "engl. fridge, frz. froid, ital. freddo,\nspan. frío",
+     "markierung": "Marginale S.23",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "tenebrae, -ārum f (Pl.)",
+     "deutsch": "die Dunkelheit, die Finsternis",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "iussū (Adv.)",
+     "deutsch": "auf Befehl",
+     "zusatz": "→ iubere",
+     "markierung": "Marginale S.25",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "necessārius, -a, -um",
+     "deutsch": "nötig, notwendig;\nSubst. der Freund, der Verwandte",
+     "zusatz": "→ necesse est; engl. necessary,\nfrz. nécessaire, ital. necessario,\nspan. necesario",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "efferre, efferō, extulī,\nēlātum\n  victōriā ēlātus, -a, -um",
+     "deutsch": "hinaustragen, hinausbringen;\nbeerdigen\n  stolz auf den Sieg/hochmütig\n  wegen des Siegs",
+     "zusatz": "→ ex + ferre",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "spatium, -ī n",
+     "deutsch": "der Raum; der Zeitraum",
+     "zusatz": "engl. space, frz. espace, ital. spazio,\nspan. espacio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "postrēmō (Adv.)",
+     "deutsch": "schließlich, zuletzt",
+     "zusatz": "→ post, postea",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "plēnus, -a, -um (m. Gen.)\n  plēnus timōris",
+     "deutsch": "voll (von/mit)\n  voller Angst",
+     "zusatz": "das Plenum; frz. plein, ital. pieno,\nspan. pleno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "fūnus, fūneris n",
+     "deutsch": "die Bestattung",
+     "zusatz": "engl. funeral",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "proximus, -a, -um",
+     "deutsch": "der nächste",
+     "zusatz": "→ prope; frz. prochain,\nital. prossimo, span. próximo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "lupus, -ī m",
+     "deutsch": "der Wolf",
+     "zusatz": "frz. loup, ital. lupo, span. lobo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "ūllus, -a, -um; Gen. ūllīus,\nDat. ūllī (nach Verneinung)",
+     "deutsch": "irgendein",
+     "zusatz": "→ nullus",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 55,
+   "seite": 117,
+   "anzahl": 22,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 55“",
+    "Marginalien: S.34, S.35, S.37",
+    "Keine Illustration auf der Seite"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "statua, -ae f",
+     "deutsch": "die Statue",
+     "zusatz": "→ stare",
+     "markierung": "Marginale S.34",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "certāmen, certāminis n",
+     "deutsch": "der Streit, der Wettstreit,\nder Wettkampf",
+     "zusatz": "ital. certame,\nspan. certamen",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "prōdīre, prōdeō, prōdiī,\nprōditum\n  in scaenam prōdīre\n  in pūblicum prōdīre",
+     "deutsch": "vortreten, auftreten\n\n  auf der Bühne auftreten\n  in der Öffentlichkeit auftreten",
+     "zusatz": "→ pro + ire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "cursus, cursūs m",
+     "deutsch": "der Lauf; der Kurs; die Fahrt",
+     "zusatz": "→ currere; engl. course,\nfrz. cours, ital./span. corso",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "iūdicium, -ī n",
+     "deutsch": "das Urteil, die Entscheidung;\ndas Gericht",
+     "zusatz": "→ iudex; engl. judgement,\nfrz. jugement, span. juicio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "pretium, -ī n",
+     "deutsch": "der Lohn; der Preis",
+     "zusatz": "engl. price, frz. prix,\nital. prezzo, span. precio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "olīva, -ae f",
+     "deutsch": "die Olive; der Olivenbaum;\nder Olivenzweig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "iungere, iungō, iūnxī, iūnctum\n  equum ad currum iungere",
+     "deutsch": "verbinden, vereinen\n  ein Pferd vor den Wagen spannen",
+     "zusatz": "→ adiungere, coniungere;\ndie Junktur, engl. to join",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "exīstimāre, exīstimō",
+     "deutsch": "einschätzen, meinen",
+     "zusatz": "→ aestimare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "fidūcia, -ae f",
+     "deutsch": "das Vertrauen, die Zuversicht",
+     "zusatz": "→ fides; ital. fiducia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "grātus, -a, -um",
+     "deutsch": "dankbar; willkommen",
+     "zusatz": "→ gratia; engl. grateful,\nital. grato",
+     "markierung": "Marginale S.35",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "nātus, -a, -um",
+     "deutsch": "geboren; Subst. Sohn/Tochter",
+     "zusatz": "→ natura; engl. native,\nfrz. né, ital./span. nato",
+     "markierung": "Marginale S.37",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "excēdere, excēdō, excessī,\nexcessum\n  domō excēdere\n  excēdere modum",
+     "deutsch": "herausgehen, hinausgehen\n\n  aus dem Haus hinausgehen\n  das rechte Maß überschreiten",
+     "zusatz": "→ ex + cedere; der Exzess,\nexzessiv",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "taedium, -ī n",
+     "deutsch": "der Ekel, der Überdruss",
+     "zusatz": "ital./span. tedio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "prīstinus, -a, -um",
+     "deutsch": "der frühere, der ehemalige",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "vestīgium, -ī n",
+     "deutsch": "die Spur",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "nimis",
+     "deutsch": "zu, allzu",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "omittere, omittō, omīsī,\nomissum\n  spem omittere",
+     "deutsch": "aufgeben, unterlassen\n\n  die Hoffnung aufgeben",
+     "zusatz": "→ mittere; engl. to omit,\nfrz. omettre, ital. omettere,\nspan. omitir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "inde",
+     "deutsch": "von dort; von da an; daher;\ndaraufhin",
+     "zusatz": "→ unde",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "sapiēns; Gen. sapientis",
+     "deutsch": "weise; Subst. der Weise",
+     "zusatz": "der Homo sapiens,\nital. sapiente",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "sē praebēre, mē praebeō\n(m. dopp. Akk.)\n  sē fortem praebēre",
+     "deutsch": "sich erweisen (als)\n\n  sich als tapfer erweisen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "tunc (Adv.)",
+     "deutsch": "dann, darauf; da; damals",
+     "zusatz": "→ nunc",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 56,
+   "seite": 118,
+   "anzahl": 25,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 56“",
+    "Marginalien: S.38, S.39, S.41",
+    "Zeile utinam hat zwei eingerückte Unterzeilen vellem/nōllem und velim/nōlim",
+    "Keine Illustration auf der Seite"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "medicus, -ī m",
+     "deutsch": "der Arzt",
+     "zusatz": "die Medizin",
+     "markierung": "Marginale S.38",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "valētūdō, valētūdinis f",
+     "deutsch": "das Befinden; die Gesundheit,\ndie Krankheit",
+     "zusatz": "→ valere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "facilis, facile; Superlativ\nfacillimus, -a, -um",
+     "deutsch": "einfach, leicht",
+     "zusatz": "→ facere; frz./ital. facile,\nspan. fácil",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "difficilis, difficile;\nSuperlativ difficillimus,\n-a, -um",
+     "deutsch": "schwer, schwierig",
+     "zusatz": "→ facilis; engl. difficult,\nfrz./ital. difficile, span. difícil",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "appārēre, appāreō",
+     "deutsch": "erscheinen, sich zeigen",
+     "zusatz": "engl. to appear, frz. apparaître,\nital. apparire, span. aparecer",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "aspectus, aspectūs m",
+     "deutsch": "der Anblick",
+     "zusatz": "der Aspekt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "convalēscere, convalēscō,\nconvaluī, –",
+     "deutsch": "gesund werden, genesen",
+     "zusatz": "→ valere; rekonvaleszent",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "sānāre, sānō",
+     "deutsch": "heilen",
+     "zusatz": "das Sanatorium, ital. sanare,\nspan. sanar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "vulgus, -ī n",
+     "deutsch": "das Volk",
+     "zusatz": "vulgär",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "dolēre, doleō, doluī, –\n  Pēs dolet.\n  Mortem eius doleō.",
+     "deutsch": "schmerzen; Schmerz empfinden (über)\n  Der Fuß schmerzt.\n  Mich schmerzt sein Tod.",
+     "zusatz": "→ dolor; kondolieren,\nfrz. douleur, ital. dolore,\nspan. dolor",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "advenīre, adveniō,\nadvēnī, adventum",
+     "deutsch": "ankommen",
+     "zusatz": "→ ad + venire: der Advent,\nspan. avenir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "ratiō, ratiōnis f",
+     "deutsch": "die Vernunft; die Art und Weise,\ndie Methode; die Rechnung,\nBerechnung; die Überlegung",
+     "zusatz": "ultima ratio, rational,\nengl. reason, frz. raison,\nital. razione, span. razón",
+     "markierung": "Marginale S.39",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "utinam",
+     "deutsch": "(erfüllbar) hoffentlich, doch bitte;\n(unerfüllbar) wenn doch",
+     "zusatz": "",
+     "markierung": "Wunschsatz-Partikel; Hauptzeile mit zwei eingerückten Unterzeilen (nächste 2 Einträge); deutsche Klammerzusätze kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "  vellem/nōllem",
+     "deutsch": "(unerfüllbar) wenn doch/wenn doch\nnicht",
+     "zusatz": "→ velle, nolle",
+     "markierung": "eingerückte kursive Unterzeile zu utinam, eigene Tabellenzeile",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "  velim/nōlim",
+     "deutsch": "(erfüllbar) hoffentlich; doch bitte/\nhoffentlich nicht; doch bitte nicht",
+     "zusatz": "→ velle, nolle",
+     "markierung": "eingerückte kursive Unterzeile zu utinam, eigene Tabellenzeile",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "inānis, ināne",
+     "deutsch": "sinnlos, wertlos; leer",
+     "zusatz": "",
+     "markierung": "Marginale S.41",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "festīnāre, festīnō",
+     "deutsch": "eilen, sich beeilen",
+     "zusatz": "Festina lente! („Eile langsam!“\n= Eile mit Weile!)",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "citō (Adv.)",
+     "deutsch": "schnell",
+     "zusatz": "→ excitare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "vacāre, vacō (m. Abl.)\n  dolōribus vacat",
+     "deutsch": "leer sein, frei sein (von etw.);\nZeit haben\n  er hat keine Schmerzen",
+     "zusatz": "vakant; engl. vacancy,\nfrz. vacance, ital. vacanze,\nspan. vacante",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "latus, lateris n",
+     "deutsch": "die Seite; die Flanke",
+     "zusatz": "bilateral, kollateral, lateral,\nital. lato",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "attingere, attingō, attigī,\nattāctum",
+     "deutsch": "berühren; grenzen an;\ngelangen an/nach",
+     "zusatz": "→ ad + tangere, contingere;\nengl. to attain, ital. attingere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "dīvīnus, -a, -um",
+     "deutsch": "göttlich",
+     "zusatz": "→ deus, divus; engl. divine,\nfrz. divin, ital./span. divino",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "dēterrēre, dēterreō\n  tē ā/dē cōnsiliō dēterreō",
+     "deutsch": "abschrecken; abbringen\n  ich bringe dich von deinem Plan ab",
+     "zusatz": "→ de + terrere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "omnīnō (Adv.)",
+     "deutsch": "insgesamt, überhaupt, völlig",
+     "zusatz": "→ omnis",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "mercēs, mercēdis f",
+     "deutsch": "der Lohn, die Zahlung",
+     "zusatz": "Mercedes",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 57,
+   "seite": 119,
+   "anzahl": 24,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 57“",
+    "Marginalien: S.42, S.43, S.45",
+    "Illustration: Adler, Beschriftung „aquila“"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "ōrāculum, -ī n",
+     "deutsch": "das Orakel; der Orakelspruch",
+     "zusatz": "→ orare; engl./frz. oracle,\nital. oracolo, span. oráculo",
+     "markierung": "Marginale S.42",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "sacerdōs, sacerdōtis m/f",
+     "deutsch": "der Priester/die Priesterin",
+     "zusatz": "→ sacer; ital./span. sacerdote",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "mundus, -ī m",
+     "deutsch": "die Welt; das Weltall",
+     "zusatz": "→ caput mundi; frz. monde,\nital. mondo, span. mundo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "lapis, lapidis m",
+     "deutsch": "der Stein",
+     "zusatz": "der Lapislazuli",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "collocāre, collocō",
+     "deutsch": "aufstellen, errichten; ansiedeln",
+     "zusatz": "→ locus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "dēstināre, dēstinō",
+     "deutsch": "festsetzen, bestimmen",
+     "zusatz": "engl. destination",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "continēre, contineō,\ncontinuī, contentum (m.\nAbl.)",
+     "deutsch": "zusammenhalten; festhalten,\nim Zaum halten; enthalten",
+     "zusatz": "→ cum + tenere; der Container,\nengl. to contain, frz. contenir,\nital. contenere, span. contener",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "aequus, -a, -um\n  aequō animō",
+     "deutsch": "gleich, gerecht\n  mit Gelassenheit",
+     "zusatz": "→ iniquus; der Äquator,\näquivalent, ital. equo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "perītus, -a, -um (m. Gen.)\n  iūris perītus",
+     "deutsch": "erfahren, kundig (in)\n  rechtskundig",
+     "zusatz": "→ comperire",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "religiō, religiōnis f",
+     "deutsch": "die Götterverehrung, die religiöse\nScheu; die Religion, der Glaube",
+     "zusatz": "engl./frz. religion, ital. religione,\nspan. religión",
+     "markierung": "Marginale S.43",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "aliquis, aliquid (subst.)",
+     "deutsch": "irgendjemand, irgendetwas",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "aliquī, aliqua, aliquod (adj.)",
+     "deutsch": "irgendein, irgendeine, irgendein",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "cōnservāre, cōnservō",
+     "deutsch": "retten (vor); bewahren,\nbeschützen (vor)",
+     "zusatz": "→ cum + servare; konservieren,\nkonservativ, die Konserve",
+     "markierung": "Marginale S.45",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "fossa, -ae f",
+     "deutsch": "der Graben",
+     "zusatz": "ital. fosso, span. foso",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "patrius, -a, -um",
+     "deutsch": "väterlich, heimisch",
+     "zusatz": "→ patria, pater; patriotisch",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "contemnere, contemnō,\ncontempsī, contemptum",
+     "deutsch": "verachten, gering schätzen",
+     "zusatz": "engl. contempt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "falsus, -a, -um\n  falsum dīcere",
+     "deutsch": "falsch\n  die Unwahrheit sagen",
+     "zusatz": "engl. false, frz. faux",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "spernere, spernō, sprēvī,\nsprētum",
+     "deutsch": "verachten, verschmähen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "aquila, -ae f",
+     "deutsch": "der Adler; der Legionsadler",
+     "zusatz": "frz. aigle, ital. aquila, span. águila",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "extrēmus, -a, -um\n  extrēmus orbis terrārum",
+     "deutsch": "der äußerste, der entfernteste\n  das Ende der Welt",
+     "zusatz": "extrem",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "sōl (-is) oriēns (-entis) m\n\n  sōl (-is) occidēns (-entis) m",
+     "deutsch": "die aufgehende Sonne,\nder Sonnenaufgang; der Osten\n  die untergehende Sonne,\n  der Sonnenuntergang;\n  der Westen",
+     "zusatz": "der Orient\n\nder Okzident",
+     "markierung": "zwei Einträge in einer Tabellenzeile (oriēns / occidēns)",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "celeritās, celeritātis f",
+     "deutsch": "die Schnelligkeit",
+     "zusatz": "→ celer; frz. célérité, ital. celerità,\nspan. celeridad",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "certus, -a, -um",
+     "deutsch": "sicher, gewiss, bestimmt",
+     "zusatz": "→ certe; engl./frz. certain,\nital. certo, span. cierto",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "  vel etiam",
+     "deutsch": "oder sogar",
+     "zusatz": "",
+     "markierung": "eingerückte kursive Unterzeile zu certus, eigene Tabellenzeile",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 58,
+   "seite": 120,
+   "anzahl": 24,
+   "seitenhinweise": [
+    "Überschrift „Wortschatz 58“",
+    "Marginalien: S.46, S.47, S.49",
+    "Keine Illustration auf der Seite"
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "dictum, -ī n",
+     "deutsch": "der Spruch, das Wort",
+     "zusatz": "→ dicere",
+     "markierung": "Marginale S.46",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "aeternus, -a, -um\n  in aeternum",
+     "deutsch": "ewig\n  ewig, für immer",
+     "zusatz": "→ aetas; engl. eternal, eternity,\nfrz. éternel, ital./span. eterno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "superbia, -ae f",
+     "deutsch": "der Hochmut, der Stolz,\ndie Überheblichkeit",
+     "zusatz": "→ superbus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "dēficere, dēficiō, dēfēcī,\ndēfectum (m. Akk.; ā/ab m. Abl.)\n  vīrēs mē dēficiunt\n  ā duce dēficiunt",
+     "deutsch": "ausgehen; (m. Akk.) fehlen;\n(ā/ab m. Abl.) abfallen (von)\n  die Kräfte verlassen mich\n  sie fallen vom Anführer ab",
+     "zusatz": "→ de + facere; defekt,\ndas Defizit",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "conciliāre, conciliō",
+     "deutsch": "(für sich) gewinnen",
+     "zusatz": "konziliant",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "verērī, vereor, veritus sum",
+     "deutsch": "fürchten; verehren",
+     "zusatz": "Reverenz",
+     "markierung": "Marginale S.47",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "intuērī, intueor, intuitus sum",
+     "deutsch": "(genau) betrachten",
+     "zusatz": "die Intuition, intuitiv,\nital. intuire, span. intuir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "pollicērī, polliceor, pollicitus\nsum",
+     "deutsch": "versprechen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "arbitrārī, arbitror, arbitrātus\nsum",
+     "deutsch": "glauben, meinen",
+     "zusatz": "arbiträr, ital. arbitrare,\nspan. arbitrar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "precārī, precor, precātus sum",
+     "deutsch": "beten, bitten, anflehen",
+     "zusatz": "→ preces; ital. prego, pregare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "versārī, versor, versātus sum\n(in m. Abl.)\n  in Italiā versor\n\n  in artibus versor",
+     "deutsch": "sich aufhalten, sich befinden (in);\nsich beschäftigen (mit)\n  ich halte mich in Italien auf/\n  befinde mich in Italien\n  ich beschäftige mich mit den\n  Künsten",
+     "zusatz": "versiert",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "opīnārī, opīnor, opīnātus sum",
+     "deutsch": "glauben, meinen",
+     "zusatz": "→ opinio; ital. opinare,\nspan. opinar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "fatērī, fateor, fassus sum",
+     "deutsch": "gestehen, bekennen; offenbaren",
+     "zusatz": "→ fatum",
+     "markierung": "Marginale S.49",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "recūsāre, recūsō",
+     "deutsch": "zurückweisen, sich weigern",
+     "zusatz": "→ accusare; frz. récuser,\nspan. recusar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "humum (Adv.)",
+     "deutsch": "auf die Erde, auf den Boden",
+     "zusatz": "→ humus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "porrigere, porrigō, porrēxī,\nporrēctum",
+     "deutsch": "ausstrecken, hinstrecken,\ndarreichen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quot (indekl.)",
+     "deutsch": "wie viele",
+     "zusatz": "→ tot",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "ob (m. Akk.)",
+     "deutsch": "wegen; entgegen",
+     "zusatz": "→ obicere, occurrere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "cōnārī, cōnor, cōnātus sum",
+     "deutsch": "versuchen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "iuventūs, iuventūtis f",
+     "deutsch": "die Jugend",
+     "zusatz": "→ iuvenis; span. juventud",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "cōnsūmere, cōnsūmō,\ncōnsūmpsī, cōnsūmptum\n  Labōrem in religiōne cōnsūmō.\n\n  Tempus in religiōne cōnsūmō.",
+     "deutsch": "aufbrauchen, verwenden;\nverbringen\n  Ich verwende Mühe auf die\n  Götterverehrung.\n  Ich verbringe Zeit bei der\n  Götterverehrung.",
+     "zusatz": "→ cum + sumere;\nkonsumieren, der Konsument",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "minuere, minuō, minuī,\nminūtum",
+     "deutsch": "vermindern, verringern",
+     "zusatz": "minus, Minute",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "eō magis",
+     "deutsch": "umso mehr",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "mīrārī, mīror, mīrātus sum\n(m. Akk.)\n  templa mīror",
+     "deutsch": "bewundern; sich wundern\n(über), staunen\n  ich bewundere die Tempel",
+     "zusatz": "→ mirus; frz. mirer,\nital. mirare, span. mirar",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 59,
+   "seite": 122,
+   "anzahl": 21,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 59'; linke Seite (S.122) des Doppelseiten-Spreads 122/123.",
+    "Dreispaltige Tabelle: lateinische Spalte (fett, Grundformen/Genus/Zusätze grau), deutsche Spalte, dritte Spalte (kursiv, mit grünem Pfeil → = Bezugs-/Verwandtwort; ohne Pfeil = Fremd-/Lehnwort).",
+    "Grüne Randmarken links (S.58, S.59, S.61) = Verweis auf die Lehrbuchseite der zugehörigen Lektionstexte, gliedern die Tabelle in Gruppen.",
+    "Beispielwendungen stehen kursiv und eingerückt in derselben Tabellenzeile.",
+    "Unter der Tabelle: Illustration eines Prinzeps mit Beschriftung 'prīnceps'.",
+    "Zusatzzeile 'mihi persuāsum est (m. AcI)' hat eigene Zeile, kursiv."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "prīnceps, prīncipis m",
+     "deutsch": "der Erste, der führende Mann; der Kaiser",
+     "zusatz": "der Prinz, engl./frz. prince, ital. principe, span. príncipe",
+     "markierung": "Randmarke S.58 (Lehrbuchseite) beginnt Gruppe; Bild eines Prinzeps unten",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "clādēs, clādis f; Gen. Pl. clādium",
+     "deutsch": "die Niederlage; der Verlust",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "expūgnāre, expūgnō",
+     "deutsch": "erobern",
+     "zusatz": "→ ex + pugnare",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "incola, -ae m/f",
+     "deutsch": "der Einwohner/die Einwohnerin",
+     "zusatz": "→ colere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "loquī, loquor, locūtus sum",
+     "deutsch": "sprechen",
+     "zusatz": "das Kolloquium",
+     "markierung": "Randmarke S.59 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "rērī, reor, ratus sum",
+     "deutsch": "glauben, meinen",
+     "zusatz": "→ ratio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "proficīscī, proficīscor, profectus sum",
+     "deutsch": "aufbrechen; marschieren; reisen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "querī, queror, questus sum (m. Akk.)\n  fātum queritur",
+     "deutsch": "klagen (über), sich beklagen\n  er beklagt sein Schicksal",
+     "zusatz": "der Querulant",
+     "markierung": "Beispielwendung kursiv in Zeile",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "orīrī, orior, ortus sum",
+     "deutsch": "geboren werden, entstehen; aufgehen",
+     "zusatz": "→ sol oriens; der Orient",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "ūtī, ūtor, ūsus sum (m. Abl.)",
+     "deutsch": "gebrauchen, benutzen",
+     "zusatz": "→ usus; das Utensil, engl. to use, frz. utiliser, ital. usare, span. usar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "cōnsequī, cōnsequor, cōnsecūtus sum (m. Akk.)",
+     "deutsch": "(ver)folgen; erreichen",
+     "zusatz": "die Konsequenz, konsekutiv",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "superior, superius",
+     "deutsch": "der höhere; der frühere",
+     "zusatz": "→ super; engl./span. superior, frz. supérieur, ital. superiore",
+     "markierung": "Randmarke S.61 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "vērō",
+     "deutsch": "wirklich; aber",
+     "zusatz": "→ verus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "cervīx, cervīcis f",
+     "deutsch": "der Nacken, der Hals",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "secāre, secō, secuī, sectum",
+     "deutsch": "schneiden; abschneiden, abtrennen",
+     "zusatz": "sezieren, das Insekt, die Säge",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "ūsque ad (m. Akk.)",
+     "deutsch": "bis nach, bis zu",
+     "zusatz": "frz. jusque",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "ignōminia, -ae f",
+     "deutsch": "die Schande, die Schmach",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "mīlitia, -ae f",
+     "deutsch": "der Kriegsdienst",
+     "zusatz": "→ miles; das Militär",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "aes, aeris n\n  aes mīlitāre, aeris mīlitāris n",
+     "deutsch": "das Erz, die Bronze; das Geld\n  der Sold",
+     "zusatz": "",
+     "markierung": "Zweite Zeile (aes mīlitāre) eingerückt kursiv in derselben Zeile",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "captīvus, -ī m/f",
+     "deutsch": "gefangen; Subst. der/die Gefangene",
+     "zusatz": "→ capere; engl. captive, frz. captif, span. cautivo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "mihi persuāsum est (m. AcI)",
+     "deutsch": "ich bin überzeugt (davon), dass",
+     "zusatz": "",
+     "markierung": "eigene Zeile, eingerückt, kursiv (Wendung)",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 60,
+   "seite": 123,
+   "anzahl": 25,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 60' (rechte Seite S.123).",
+    "Randmarken S.62, S.63, S.65 gliedern in Gruppen.",
+    "Zwei Wörter (solēre, gaudēre) stehen in einem umrahmten Kasten (Semideponentien, Zweispalter ohne dritte Spalte); die Hervorhebung als Kasten ist im Druck sichtbar, eine Beschriftung gibt es nicht.",
+    "Keine Bilder auf der Seite."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "pōstulāre, pōstulō",
+     "deutsch": "fordern, verlangen",
+     "zusatz": "→ poscere; postulieren",
+     "markierung": "Randmarke S.62 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "venerārī, veneror",
+     "deutsch": "verehren, anbeten",
+     "zusatz": "engl. to venerate, frz. vénérer, ital. venerare, span. venerar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "minārī, minor, minātus sum",
+     "deutsch": "drohen, androhen",
+     "zusatz": "ital. minacciare, span. conminar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "morī, morior, mortuus sum\n  mortuus",
+     "deutsch": "sterben\n  tot",
+     "zusatz": "→ mors, mortalis; frz. mourir, ital. morire, span. morir",
+     "markierung": "zweite Zeile eingerückt kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "cōnfitērī, cōnfiteor, cōnfessus sum",
+     "deutsch": "gestehen, bekennen",
+     "zusatz": "→ cum + fateri; die Konfession, engl. to confess, span. confesar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "dēdūcere, dēdūcō, dēdūxī, dēductum",
+     "deutsch": "hinabführen, wegführen; geleiten",
+     "zusatz": "→ de + ducere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "satis/sat",
+     "deutsch": "genug",
+     "zusatz": "satt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "impetrāre",
+     "deutsch": "durchsetzen, erreichen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "solēre, soleō, solitus sum",
+     "deutsch": "gewohnt sein, pflegen (zu tun)",
+     "zusatz": "",
+     "markierung": "Randmarke S.63; zusammen mit gaudēre in einem umrahmten Kasten (zwei Spalten, keine dritte Spalte)",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "gaudēre, gaudeō, gāvīsus sum (m. Abl.)",
+     "deutsch": "sich freuen, froh sein",
+     "zusatz": "",
+     "markierung": "im selben Kasten",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "audēre, audeō, ausus sum",
+     "deutsch": "wagen",
+     "zusatz": "→ audacia",
+     "markierung": "unter dem Kasten",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "cōnfīdere, cōnfīdō, cōnfīsus sum (m. Dat.)\n  Deō cōnfīsus",
+     "deutsch": "vertrauen (auf)\n  im Vertrauen auf Gott",
+     "zusatz": "→ fides, fidus",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": "erstes Wort im Druck evtl. \"cōnfidere\" ohne Längenzeichen auf i (Zoom nicht eindeutig)"
+    },
+    {
+     "pos": 13,
+     "latein": "revertī, revertor, revertī",
+     "deutsch": "zurückkehren",
+     "zusatz": "→ re + vertere; engl. to revert",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "quīdam, quaedam, quoddam (adj.); quīdam, quaedam quiddam (subst.)",
+     "deutsch": "ein gewisser, Pl. einige; (abschwächend) eine Art von, (verstärkend) geradezu",
+     "zusatz": "",
+     "markierung": "\"Pl.\" und \"(abschwächend)\", \"(verstärkend)\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "Chrīstiānus, -a, -um",
+     "deutsch": "christlich; Subst. der Christ",
+     "zusatz": "Christian",
+     "markierung": "Randmarke S.65 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "beātus, -a, -um",
+     "deutsch": "glücklich",
+     "zusatz": "Beate, ital./span. beato",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "vidērī, videor, vīsus sum",
+     "deutsch": "scheinen",
+     "zusatz": "→ videre",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "dīligentia, -ae f",
+     "deutsch": "die Sorgfalt, die Gewissenhaftigkeit",
+     "zusatz": "→ diligens; engl./frz. diligent, ital./span. diligente",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "tamquam",
+     "deutsch": "wie, als ob",
+     "zusatz": "→ tam + quam",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "conquīrere, conquīrō, conquīsīvī, conquīsītum",
+     "deutsch": "suchen; fahnden (nach)",
+     "zusatz": "→ cum + quaerere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "etsī",
+     "deutsch": "auch wenn",
+     "zusatz": "→ et + si",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "supplicāre, supplicō (m. Dat.)\n  Deō supplicō",
+     "deutsch": "demütig bitten; Dankopfer darbringen\n  ich bitte Gott demütig",
+     "zusatz": "→ supplicium, supplex; engl. to supplicate, ital. supplicare, span. suplicar",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 23,
+     "latein": "libellus, -ī m",
+     "deutsch": "das Büchlein",
+     "zusatz": "→ liber",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 24,
+     "latein": "prōpōnere, prōpōnō, prōposuī, prōpositum",
+     "deutsch": "vorschlagen, vor Augen stellen, in Aussicht stellen",
+     "zusatz": "→ pro + ponere; engl. to propose, frz. proposer, ital. proporre, span. proponer",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 25,
+     "latein": "iūstitia, -ae f",
+     "deutsch": "die Gerechtigkeit",
+     "zusatz": "→ iustus; die Justiz",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 61,
+   "seite": 124,
+   "anzahl": 19,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 61' (linke Seite S.124).",
+    "Randmarken S.66, S.67, S.69.",
+    "Unten Bild von Blitzen mit Beschriftung 'fulmina'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "hortārī, hortor, hortātus sum",
+     "deutsch": "ermuntern, auffordern",
+     "zusatz": "der Hortativ",
+     "markierung": "Randmarke S.66 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "efficere, efficiō, effēcī, effectum",
+     "deutsch": "durchsetzen, bewirken, vollenden",
+     "zusatz": "→ ex + facere; der Effekt, effizient",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "crēber, crēbra, crēbrum",
+     "deutsch": "zahlreich, häufig",
+     "zusatz": "→ crescere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "succurrere, succurrō, succurrī, succursum",
+     "deutsch": "zu Hilfe eilen",
+     "zusatz": "→ sub + currere; ital. pronto soccorso",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "perniciēs, perniciēī f",
+     "deutsch": "das Verderben, der Untergang",
+     "zusatz": "→ nex",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "praesidium, -ī n",
+     "deutsch": "der Schutz, die Schutztruppe; die Besatzungstruppe",
+     "zusatz": "→ sedere, praeesse; das Präsidium",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "suādēre, suādeō, suāsī, suāsum",
+     "deutsch": "raten, empfehlen",
+     "zusatz": "→ persuadere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "sitis, -is f; Akk. Sg.: sitim; Abl. Sg.: sitī",
+     "deutsch": "der Durst",
+     "zusatz": "ital. sete, span. sed",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "anima, -ae f",
+     "deutsch": "der Lufthauch; der Atem, die Seele, das Leben",
+     "zusatz": "→ animus; frz. âme, ital. anima, span. ánima",
+     "markierung": "Randmarke S.67 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "experīrī, experior, expertus sum",
+     "deutsch": "versuchen; erfahren, kennenlernen",
+     "zusatz": "das Experiment, der Experte",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "morārī, moror, morātus sum",
+     "deutsch": "aufhalten; sich aufhalten, verweilen; zögern",
+     "zusatz": "→ mora; das Moratorium",
+     "markierung": "Randmarke S.69 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "laetitia, -ae f",
+     "deutsch": "die Freude; die Fröhlichkeit",
+     "zusatz": "→ laetus; Letizia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "captāre, captō",
+     "deutsch": "fangen, fassen",
+     "zusatz": "→ capere, captivus; engl. capture, frz. capter",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "excipere, excipiō, excēpī, exceptum",
+     "deutsch": "(her)ausnehmen, aufnehmen",
+     "zusatz": "→ ex + capere; engl./frz. exception, ital. eccezione, span. excepción",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "fulmen, fulminis n",
+     "deutsch": "der Blitz",
+     "zusatz": "fulminant",
+     "markierung": "Bild \"fulmina\" (Blitze) unter der Tabelle",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "contrōversia, -ae f",
+     "deutsch": "der Streit, die Streitfrage",
+     "zusatz": "→ contra, vertere; kontrovers",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quīn (m. Konj.)\n  nōn dubitāre, quīn",
+     "deutsch": "dass\n  nicht (daran) zweifeln, dass (nicht)",
+     "zusatz": "",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "causā (m. Gen.; nachgestellt)\n  glōriae causā",
+     "deutsch": "um ... willen, wegen\n  um der Ehre willen, wegen der Ehre",
+     "zusatz": "→ causa (Subst.)",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "bonō animō esse",
+     "deutsch": "guten Mutes sein",
+     "zusatz": "",
+     "markierung": "eigene Zeile, kursiv (Wendung)",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 62,
+   "seite": 125,
+   "anzahl": 22,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 62' (rechte Seite S.125).",
+    "Randmarken S.70, S.71, S.73.",
+    "Zeile 'opera' hat drei kursive Wendungen mit Übersetzungen in derselben Zeile."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "arcēre, arceō",
+     "deutsch": "abwehren, abhalten, fernhalten, hindern",
+     "zusatz": "→ arx",
+     "markierung": "Randmarke S.70 beginnt Gruppe; Trennstrich \"fern-/halten\" im Druck",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "praecipere, praecipiō, praecēpī, praeceptum",
+     "deutsch": "vorschreiben, lehren",
+     "zusatz": "→ prae + capere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "opera, -ae f\n  operam dare, ut\n  operam dare (m. Dat.)\n  operam pōnere (in m. Abl.)",
+     "deutsch": "die Mühe, die Arbeit\n  sich Mühe geben, dass\n  sich Mühe geben bei, sich bemühen um\n  Mühe verwenden auf etwas",
+     "zusatz": "→ opus; die Oper",
+     "markierung": "Wendungen kursiv, eingerückt, in derselben Zeile",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "sequī, sequor, secūtus sum (m. Akk.)\n  hominem sequor",
+     "deutsch": "folgen\n  ich folge einem Menschen",
+     "zusatz": "→ consequi; Rem tene, verba sequentur! („Beherrsche das Thema, die Worte werden folgen!\"), die Sequenz, frz. suivre, ital. seguire, span. seguir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "genus, generis n",
+     "deutsch": "die Art, das Geschlecht, die Abstammung",
+     "zusatz": "das Genus, das Genre, engl. gender, frz. genre, ital. genere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "ecclēsia, -ae f",
+     "deutsch": "die Kirche",
+     "zusatz": "frz. église, ital. chiesa, span. iglesia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "ōlim",
+     "deutsch": "einst; (früher/später) einmal",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "columna, -ae f",
+     "deutsch": "die Säule",
+     "zusatz": "die Kolumne, engl. column, frz. colonne, ital. colonna, span. olumna",
+     "markierung": "Randmarke S.71 beginnt Gruppe",
+     "unsicher": "im Druck steht eindeutig \"span. olumna\" (ohne c), vermutlich Druckfehler im Buch, hier wie gedruckt übernommen"
+    },
+    {
+     "pos": 9,
+     "latein": "exstruere, exstruō, exstrūxī, exstrūctum",
+     "deutsch": "errichten, bauen, erbauen",
+     "zusatz": "→ instruere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "globus, -ī m",
+     "deutsch": "die Kugel; die Erdkugel",
+     "zusatz": "der Globus, die Globalisierung, global",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "radius, -ī m",
+     "deutsch": "der Strahl",
+     "zusatz": "der Radius, das Radio, der Radar, ital. raggio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "merēre, mereō",
+     "deutsch": "verdienen, erwerben, gewinnen",
+     "zusatz": "die Meriten, engl. to merit, frz. mériter, ital. meritare",
+     "markierung": "Randmarke S.73 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "quamobrem",
+     "deutsch": "weswegen?; deswegen",
+     "zusatz": "→ qui, res",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "dēlīberāre, dēlīberō",
+     "deutsch": "überlegen; abwägen",
+     "zusatz": "engl. to deliberate, frz. délibérer, ital. deliberare, span. deliberar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "firmus, -a, -um",
+     "deutsch": "stark, fest",
+     "zusatz": "→ confirmare; firm, die Firmung, span. firme",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "inceptum, -ī n",
+     "deutsch": "das Vorhaben",
+     "zusatz": "→ incipere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "noctū (Adv.)",
+     "deutsch": "nachts",
+     "zusatz": "→ nox",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "somnium, -ī n",
+     "deutsch": "der Traum",
+     "zusatz": "→ somnus; ital. sogno, span. sueño",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "valdē",
+     "deutsch": "sehr",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "opportūnus, -a, -um",
+     "deutsch": "günstig",
+     "zusatz": "→ portus; opportun, opportunistisch",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "commercium, -ī n",
+     "deutsch": "der Handel, der Verkehr, der Austausch",
+     "zusatz": "der Kommerz",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "splendēre, splendeō",
+     "deutsch": "glänzen",
+     "zusatz": "engl. splendid, frz. splendide, ital. splendido, span. espléndido",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 63,
+   "seite": 126,
+   "anzahl": 21,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 63' (linke Seite S.126).",
+    "Randmarken S.74, S.75, S.77.",
+    "Eine Zeile (cūrāre/dare/suscipere/trādere) fasst vier Verben mit geschweifter Klammer '(m. Gerundivum im Akk.)' zusammen; deutsche Entsprechungen untereinander.",
+    "Unten Bild eines Baumes 'arbor'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "similis, simile; Superlativ simillimus, -a, -um",
+     "deutsch": "ähnlich",
+     "zusatz": "→ simulacrum; assimilieren, engl. similar, frz. similaire, ital. simile, span. similar",
+     "markierung": "Randmarke S.74 beginnt Gruppe; \"Superlativ\" grau gesetzt",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "tuērī, tueor, –",
+     "deutsch": "betrachten; bewahren; schützen",
+     "zusatz": "→ intueri, tutus; der Tutor, das Tutorium",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "ēvertere, ēvertō, ēvertī, ēversum",
+     "deutsch": "umstürzen, zerstören",
+     "zusatz": "→ ex + vertere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "foedus, foederis n",
+     "deutsch": "das Bündnis, der Vertrag",
+     "zusatz": "→ fides; die Konföderation, föderal",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "amīcitia, -ae f",
+     "deutsch": "die Freundschaft",
+     "zusatz": "→ amicus, amica; frz. amitié, ital. amicizia, span. amistad",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "dēditiō, -ōnis f\n  Saxonēs in dēditiōnem accipere",
+     "deutsch": "die Unterwerfung, die Kapitulation\n  die Sachsen unterwerfen",
+     "zusatz": "→ dedere",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "exter(us), -era, -erum",
+     "deutsch": "auswärtig, ausländisch",
+     "zusatz": "→ ex; extern, engl./span. exterior, frz. extérieur, ital. esteriore/estero",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "praesēns; Gen. praesentis",
+     "deutsch": "gegenwärtig, anwesend",
+     "zusatz": "die Präsenz, das Präsens, engl. present, frz. présent, ital./span. presente",
+     "markierung": "Randmarke S.75 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "patī, patior, passus sum",
+     "deutsch": "leiden, ertragen; zulassen",
+     "zusatz": "der Patient, die Passion, passiv",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "ēdīcere, ēdīcō, ēdīxī, ēdictum",
+     "deutsch": "bekannt machen, erlassen",
+     "zusatz": "→ ex + dicere; das Edikt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
+     "deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben",
+     "zusatz": "",
+     "markierung": "EINE Zeile mit vier lateinischen Verben (kursiv) und Klammer-Zusatz (m. Gerundivum im Akk.); deutsche Entsprechungen kursiv untereinander; eingerückt, ohne Fettdruck",
+     "unsicher": "Zeilenzählung: als 1 Zeile gezählt (4 Verben)"
+    },
+    {
+     "pos": 12,
+     "latein": "arbor, arboris f",
+     "deutsch": "der Baum",
+     "zusatz": "frz. arbre, ital. albero, span. árbol",
+     "markierung": "Randmarke S.77 beginnt Gruppe; Bild eines Baums (arbor)",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "ērigere, ērigō, ērēxī, ērēctum",
+     "deutsch": "aufrichten",
+     "zusatz": "→ ex + regere; engl. to erect, frz. ériger, ital. erigere, span. erigir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "quasi",
+     "deutsch": "wie; gleichsam als",
+     "zusatz": "→ si; quasi, ital. quasi",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "armātus, -a, -um",
+     "deutsch": "bewaffnet",
+     "zusatz": "→ arma; ital. armato",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "cingere, cingō, cīnxī, cīnctum",
+     "deutsch": "umgeben, umzingeln",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "adversus (m. Akk.)",
+     "deutsch": "gegen",
+     "zusatz": "→ ad + vertere; adversativ",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "nūllō pactō",
+     "deutsch": "auf keine Weise",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "certō (Adv.)",
+     "deutsch": "sicher, gewiss",
+     "zusatz": "→ certus, certe; engl. certainly, frz. certainement, ital. certo, span. ciertamente",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "aliter",
+     "deutsch": "auf andere Weise, sonst",
+     "zusatz": "→ alius",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "posthāc (Adv.)",
+     "deutsch": "nachher, seitdem",
+     "zusatz": "→ post",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 64,
+   "seite": 128,
+   "anzahl": 18,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 64' (linke Seite S.128).",
+    "Randmarken S.86, S.87, S.89.",
+    "Unten Bild eines gelben Sterns 'sīdus'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "philosophārī, philosophor",
+     "deutsch": "philosophieren",
+     "zusatz": "",
+     "markierung": "Randmarke S.86 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "philosophus, -ī m",
+     "deutsch": "der Philosoph",
+     "zusatz": "Barba non facit philosophum. („Ein Bart macht noch keinen Philosophen.\")",
+     "markierung": "Zusatz-Spalte enthält einen Spruch (kursiv) mit Übersetzung",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "mōtus, mōtūs m",
+     "deutsch": "die Bewegung",
+     "zusatz": "→ movere; engl./frz. motion, ital. moto, span. moción",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "animal, animālis n; Abl. Sg. animālī, Nom./Akk. Pl. animālia, Gen. Pl. animālium",
+     "deutsch": "das Lebewesen, das Tier",
+     "zusatz": "animalisch, engl./frz./span. animal, ital. animale",
+     "markierung": "Formen im Druck fett, Kasusangaben grau",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "requīrere, requīrō, requīsīvī, requīsītum",
+     "deutsch": "fragen, nachfragen",
+     "zusatz": "→ re + quaerere; engl. to require",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "lūna, -ae f",
+     "deutsch": "der Mond",
+     "zusatz": "frz. lune, ital./span. luna",
+     "markierung": "Randmarke S.87 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "sīdus, sīderis n",
+     "deutsch": "der Stern; das Sternbild",
+     "zusatz": "",
+     "markierung": "Bild eines Sterns (sīdus) unter der Tabelle",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "fierī, fīō, factus sum\n  fit, ut\n  factum est, ut",
+     "deutsch": "gemacht werden, werden; entstehen, geschehen\n  es geschieht/es kommt vor, dass\n  es geschah/es kam vor, dass",
+     "zusatz": "Fiat lux!",
+     "markierung": "Wendungen kursiv, eingerückt",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "totiēns",
+     "deutsch": "so oft",
+     "zusatz": "→ tot, quotiens",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "quālis, quāle",
+     "deutsch": "welch, von welcher Art, wie (beschaffen)",
+     "zusatz": "→ talis; die Qualität, frz. quel(le), ital. quale, span. cuál",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "īrāscī, īrāscor, īrātus sum",
+     "deutsch": "zornig werden, zürnen",
+     "zusatz": "→ ira, iratus; ital./span. ira",
+     "markierung": "Randmarke S.89 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "commodum, -ī n",
+     "deutsch": "der Vorteil, die Annehmlichkeit",
+     "zusatz": "→ commodus; die Kommode",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "facultās, facultātis f",
+     "deutsch": "die Fähigkeit; die Möglichkeit, die Gelegenheit",
+     "zusatz": "→ facere; die Fakultät, engl. faculty, frz. faculté, ital. facoltà, span. facultad",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "nocturnus, -a, -um",
+     "deutsch": "nächtlich",
+     "zusatz": "→ nox; frz. nocturne, ital. notturno, span. nocturno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "levis, leve",
+     "deutsch": "leicht; leichtsinnig, wankelmütig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "nōnnumquam",
+     "deutsch": "manchmal",
+     "zusatz": "→ non + numquam",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "quō ..., eō\n  quō facilius, eō melius",
+     "deutsch": "je ..., desto\n  je einfacher, desto besser",
+     "zusatz": "→ quo, eo",
+     "markierung": "Beispiel kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "propius",
+     "deutsch": "näher",
+     "zusatz": "→ prope",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 65,
+   "seite": 129,
+   "anzahl": 22,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 65' (rechte Seite S.129).",
+    "Randmarken S.90, S.91, S.93.",
+    "Unten Bild eines Zweigs mit Äpfeln, Beschriftung 'frūctum ferre'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "īnstruere, īnstruō, īnstrūxī, īnstrūctum",
+     "deutsch": "einrichten; unterweisen; erbauen",
+     "zusatz": "→ exstruere; instruieren, die Instruktion, das Instrument",
+     "markierung": "Randmarke S.90 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "sapere, sapiō, sapīvī, –",
+     "deutsch": "Verstand haben, weise sein",
+     "zusatz": "→ sapiens, sapientia; Sapere aude!, ital. sapere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "frūctus, frūctūs m\n  frūctum ferre",
+     "deutsch": "die Frucht; der Ertrag, der Gewinn\n  Frucht tragen; Gewinn bringen",
+     "zusatz": "engl./frz. fruit, ital. frutto, span. fruta",
+     "markierung": "Wendung kursiv; Bild (Zweig mit Früchten) \"frūctum ferre\" unter der Tabelle",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "cōnsuēscere, cōnsuēscō, cōnsuēvī, cōnsuētum",
+     "deutsch": "sich gewöhnen an; Perf. gewohnt sein",
+     "zusatz": "ital. consueto",
+     "markierung": "\"Perf.\" kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "molestus, -a, -um",
+     "deutsch": "beschwerlich, lästig",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "scīlicet",
+     "deutsch": "selbstverständlich, natürlich",
+     "zusatz": "→ scire, licet",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "differre, differō, distulī, dīlātum",
+     "deutsch": "aufschieben, verschieben; sich unterscheiden",
+     "zusatz": "→ dis + ferre; die Differenz, differieren, engl. to differ, frz. différer",
+     "markierung": "Randmarke S.91 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "praeferre, praeferō, praetulī, praelātum",
+     "deutsch": "vorantragen; vorziehen; zur Schau stellen",
+     "zusatz": "→ prae + ferre; die Präferenz, engl. to prefer, frz. préférer, ital. preferire, span. preferir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "meminisse, meminī (m. Gen./Akk.)",
+     "deutsch": "sich erinnern (an)",
+     "zusatz": "→ memorare, memoria, memor",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "ōdisse, ōdī",
+     "deutsch": "hassen",
+     "zusatz": "→ odium; ital. odiare, span. odiar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "fertur/feruntur (m. NcI)",
+     "deutsch": "er/sie/es soll (angeblich) ..., sie sollen (angeblich) ...; man sagt, dass ...",
+     "zusatz": "→ ferre",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "potestās, potestātis f\n  potestās tēcum loquendī",
+     "deutsch": "die Macht, die Amtsgewalt; die Möglichkeit\n  die Möglichkeit, mit dir zu sprechen",
+     "zusatz": "→ posse, potens, potentia",
+     "markierung": "Randmarke S.93 beginnt Gruppe; Wendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "quisque, quidque (subst.)/ quisque, quaeque, quodque (adj.); Gen. cuiusque, Dat. cuique",
+     "deutsch": "jeder (einzelne)",
+     "zusatz": "→ quis",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "invidia, -ae f",
+     "deutsch": "der Neid, die Missgunst; die Anfeindung",
+     "zusatz": "→ videre; engl. envy, frz. envie, ital. invidia, span. envidia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "exigere, exigō, exēgī, exāctum",
+     "deutsch": "vollenden; einfordern, eintreiben",
+     "zusatz": "→ ex + agere; exakt",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "an? (im Fragesatz)",
+     "deutsch": "etwa?; oder?",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "versus, -ūs m",
+     "deutsch": "die Zeile, der Vers",
+     "zusatz": "→ vertere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "recitāre, recitō",
+     "deutsch": "vorlesen, vortragen",
+     "zusatz": "rezitieren, engl. to recite, frz. réciter, ital. recitare, span. recitar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "figūra, -ae f",
+     "deutsch": "die Gestalt, die Form; die Schönheit",
+     "zusatz": "die Figur, engl./frz. figure, ital./span. figura",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "vexāre, vexō",
+     "deutsch": "quälen",
+     "zusatz": "das Vexierbild",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 21,
+     "latein": "vērē",
+     "deutsch": "echt, wahrhaftig",
+     "zusatz": "→ verus, vero",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 22,
+     "latein": "libet, libuit",
+     "deutsch": "es beliebt, es gefällt",
+     "zusatz": "→ libenter",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 66,
+   "seite": 130,
+   "anzahl": 18,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 66' (linke Seite S.130).",
+    "Randmarken S.94, S.95, S.97.",
+    "Unten Bild eines Römers, Beschriftung 'contentus'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "inopia, -ae f",
+     "deutsch": "die Armut, die Not, der Mangel",
+     "zusatz": "",
+     "markierung": "Randmarke S.94 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "iūcundus, -a, -um",
+     "deutsch": "angenehm, erfreulich",
+     "zusatz": "lucundi acti labores.",
+     "markierung": "Zusatz-Spalte: Spruch kursiv ohne Pfeil",
+     "unsicher": "Spruch beginnt im Druck mit \"lucundi\" (ohne i davor, evtl. Druckbild/Druckfehler) - so gelesen"
+    },
+    {
+     "pos": 3,
+     "latein": "contentus, -a, -um",
+     "deutsch": "zufrieden",
+     "zusatz": "engl./frz. content, ital./span. contento",
+     "markierung": "Bild \"contentus\" (lächelnder Römer) unter der Tabelle",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "sententia, -ae f",
+     "deutsch": "der Satz; der Sinnspruch; die Meinung",
+     "zusatz": "→ sentire; Quot capita, tot sententiae., die Sentenz, engl./frz. sentence",
+     "markierung": "",
+     "unsicher": "\"sententiae.,\" - Punkt vor Komma so gedruckt gelesen"
+    },
+    {
+     "pos": 5,
+     "latein": "sapientia, -ae f",
+     "deutsch": "die Weisheit",
+     "zusatz": "→ sapiens; frz. sapience, ital. sapienza, span. sapiencia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "saevīre, saeviō",
+     "deutsch": "wüten, toben",
+     "zusatz": "→ saevus",
+     "markierung": "Randmarke S.95 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "iactāre, iactō\n  auctōritātem iactāre",
+     "deutsch": "werfen; (hin und her) schleudern\n  mit seinem Einfluss prahlen",
+     "zusatz": "→ adicere, conicere, eicere, obicere, subicere",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "philosophia, -ae f",
+     "deutsch": "die Philosophie",
+     "zusatz": "→ philosophus, philosophari",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "gubernāre, gubernō",
+     "deutsch": "das Steuerruder halten; lenken, leiten",
+     "zusatz": "der Gouverneur, engl. to govern, frz. gouverner, ital. governare, span. gobernar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "quisquis, quidquid",
+     "deutsch": "jeder, der; wer/was auch immer; alles, was",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "quīcumque, quaecumque, quodcumque",
+     "deutsch": "jeder, der; welcher/welche/welches auch immer",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "fōrmāre, fōrmō",
+     "deutsch": "formen, gestalten",
+     "zusatz": "→ forma",
+     "markierung": "Randmarke S.97 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "dispōnere, dispōnō, disposuī, dispositum",
+     "deutsch": "verteilen, ordnen",
+     "zusatz": "→ dis + ponere; disponieren",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "āctiō, āctiōnis f",
+     "deutsch": "die Tätigkeit, die Handlung; die Gerichtsverhandlung",
+     "zusatz": "→ agere; die Aktion, engl./frz. action, ital. azione",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "quamvīs (m. Konj.)",
+     "deutsch": "wenn auch; wenn auch noch so",
+     "zusatz": "→ quam, velle",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "obtinēre, obtineō, obtinuī, obtentum",
+     "deutsch": "innehaben, in Besitz haben; besetzt halten",
+     "zusatz": "→ ob + tenere; engl. to obtain, frz. obtenir, ital. ottenere, span. obtener",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "sīve/seu\n  sīve ... sīve .../seu ... seu ...",
+     "deutsch": "oder, beziehungsweise\n  sei es (, dass) ... oder (dass ...)",
+     "zusatz": "",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "quippe\n  quippe quī, quae, quod\n  (im Relativsatz im Konj.)",
+     "deutsch": "freilich, ja\n  der/die/das ja",
+     "zusatz": "",
+     "markierung": "Beispielwendung kursiv; Zusatz grau",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 67,
+   "seite": 131,
+   "anzahl": 19,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 67' (rechte Seite S.131).",
+    "Randmarken S.98, S.99, S.101.",
+    "Keine Bilder."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "voluptās, voluptātis f",
+     "deutsch": "die Lust, das Vergnügen",
+     "zusatz": "→ velle",
+     "markierung": "Randmarke S.98 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "adipīscī, adipīscor, adeptus sum",
+     "deutsch": "erreichen, erlangen",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "fruī, fruor, frūctus sum (m. Abl.)\n  ōtiō fruī",
+     "deutsch": "genießen\n  die Ruhe genießen",
+     "zusatz": "→ fructus",
+     "markierung": "Beispielwendung kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "premere, premō, pressī, pressum",
+     "deutsch": "drücken, unterdrücken, bedrängen",
+     "zusatz": "→ opprimere; die Presse, pressen, engl. to press, frz. presser, ital. premere, span. presionar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "temperantia, -ae f",
+     "deutsch": "das Maßhalten, die Besonnenheit",
+     "zusatz": "→ temperare; engl. temperance, frz. tempérance, ital. temperanza, span. temperancia",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "īnsequī, īnsequor, īnsecūtus sum (m. Akk.)",
+     "deutsch": "unmittelbar folgen, verfolgen; (mit Worten) angreifen",
+     "zusatz": "→ in + sequi; ital. inseguire",
+     "markierung": "Trennstrich \"verfol-/gen\" im Druck",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "hortus, -ī m",
+     "deutsch": "der Garten",
+     "zusatz": "der Kinderhort, der Hort",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "mōnstrāre, mōnstrō",
+     "deutsch": "zeigen",
+     "zusatz": "→ demonstrare; frz. montrer, ital. mostrare, span. mostrar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "offerre, offerō, obtulī, oblātum",
+     "deutsch": "entgegenbringen, anbieten",
+     "zusatz": "→ ob + ferre; Offerte, offerieren, engl. to offer, frz. offrir, ital. offrire, span. ofrecer",
+     "markierung": "Randmarke S.99 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "īnscrībere, īnscrībō, īnscrīpsī, īnscrīptum",
+     "deutsch": "auf/in etwas schreiben; betiteln",
+     "zusatz": "→ in + scribere",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "sēnsus, sēnsūs m",
+     "deutsch": "der Sinn, das Gefühl, die Empfindung",
+     "zusatz": "→ sentire; engl. sense, frz. sens, ital. senso, span. sentido",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "pānis, -is m",
+     "deutsch": "das Brot",
+     "zusatz": "frz. pain, ital. pane, span. pan",
+     "markierung": "Randmarke S.101 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "quisquam, quicquam\n  neque quisquam\n  neque quicquam",
+     "deutsch": "irgendjemand, irgendetwas\n  und niemand\n  und nichts",
+     "zusatz": "→ quis, quid",
+     "markierung": "Beispielwendungen kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "interdum",
+     "deutsch": "manchmal",
+     "zusatz": "",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "quō (m. Konj.)\n  Oportet lēgem brevem esse,\n  quō facilius intellegātur.",
+     "deutsch": "damit umso\n  Ein Gesetz muss kurz sein,\n  damit es umso leichter verstanden wird.",
+     "zusatz": "",
+     "markierung": "Beispielsatz kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "pertinēre, pertineō\n  ad mare pertinēre\n  ad rem pūblicam pertinēre",
+     "deutsch": "sich erstrecken, sich beziehen\n  sich bis zum Meer erstrecken\n  sich auf den Staat beziehen",
+     "zusatz": "→ per + tenere",
+     "markierung": "Beispielwendungen kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "nāscī, nāscor, nātus sum",
+     "deutsch": "geboren werden, entstehen",
+     "zusatz": "→ natio, natura, natus; frz. naître, ital. nascere, span. nacer",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "haerēre, haereō, haesī, (haesūrus)\n  In latere meō haeret.",
+     "deutsch": "hängen (an), stecken bleiben\n  Er weicht mir nicht von der Seite.",
+     "zusatz": "kohärent, Kohärenz",
+     "markierung": "Beispielsatz kursiv",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "dīversus, -a, -um",
+     "deutsch": "entgegengesetzt; verschieden",
+     "zusatz": "→ vertere; divers, ital. diverso",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  },
+  {
+   "nr": 68,
+   "seite": 132,
+   "anzahl": 20,
+   "seitenhinweise": [
+    "Überschrift 'Wortschatz 68' (linke Seite S.132).",
+    "Randmarken S.102, S.103, S.105.",
+    "Unten Bild eines Götterpaars (Jupiter und Juno mit Pfau), Beschriftung 'caelestēs'."
+   ],
+   "woerter": [
+    {
+     "pos": 1,
+     "latein": "contemplārī, contemplor",
+     "deutsch": "betrachten, bedenken",
+     "zusatz": "die Kontemplation",
+     "markierung": "Randmarke S.102 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 2,
+     "latein": "admīrārī, admīror, admīrātus sum (m. Akk.)",
+     "deutsch": "bewundern; sich wundern (über)",
+     "zusatz": "→ ad + mirari, mirus; engl. to admire, frz. admirer, ital. ammirare, span. admirar",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 3,
+     "latein": "proprius, -a, -um",
+     "deutsch": "eigen, charakteristisch",
+     "zusatz": "engl. property, frz. propre, ital. proprio, span. propio",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 4,
+     "latein": "mīrāculum, -ī n",
+     "deutsch": "das Wunder",
+     "zusatz": "→ mirari, mirus; das Mirakel, engl./frz. miracle, ital. miracolo",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 5,
+     "latein": "singulāris, -e",
+     "deutsch": "einzeln; einzigartig",
+     "zusatz": "der Singular, singulär",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 6,
+     "latein": "angustiae, -ārum f Pl.",
+     "deutsch": "die Enge, die Engstelle",
+     "zusatz": "→ angustus",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 7,
+     "latein": "circumspicere, circumspiciō, circumspexī, circumspectum",
+     "deutsch": "umherblicken",
+     "zusatz": "→ circum + spectare, conspicere, despicere, perspicere, prospicere, respicere",
+     "markierung": "Randmarke S.103 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 8,
+     "latein": "alloquī, alloquor, allocūtus sum",
+     "deutsch": "ansprechen",
+     "zusatz": "→ ad + loqui",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 9,
+     "latein": "caelestis, -e",
+     "deutsch": "himmlisch",
+     "zusatz": "→ caelum; frz. céleste, ital./span. celeste",
+     "markierung": "Bild \"caelestēs\" (Götterpaar mit Pfau) unter der Tabelle",
+     "unsicher": ""
+    },
+    {
+     "pos": 10,
+     "latein": "pulchritūdō, pulchritūdinis f",
+     "deutsch": "die Schönheit",
+     "zusatz": "→ pulcher",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 11,
+     "latein": "terrēnus, -a, -um",
+     "deutsch": "irdisch",
+     "zusatz": "→ terra; ital./span. terreno",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 12,
+     "latein": "īnferior, īnferius",
+     "deutsch": "der untere; der geringere",
+     "zusatz": "→ inferi; engl. inferior, frz. inférieur, ital. inferiore, span. inferior",
+     "markierung": "Randmarke S.105 beginnt Gruppe",
+     "unsicher": ""
+    },
+    {
+     "pos": 13,
+     "latein": "hinc",
+     "deutsch": "von hier; hierauf; daher",
+     "zusatz": "→ hic, huc",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 14,
+     "latein": "prōdūcere, prōdūcō, prōdūxī, prōductum",
+     "deutsch": "hervorbringen, vorführen, ausdehnen",
+     "zusatz": "→ pro + ducere; produzieren, das Produkt, engl. to produce, frz. produire, ital. produrre, span. producir",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 15,
+     "latein": "vērum",
+     "deutsch": "aber, sondern",
+     "zusatz": "→ vero",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 16,
+     "latein": "dōs, dōtis f",
+     "deutsch": "die Gabe, die Mitgift",
+     "zusatz": "→ dare, donum",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 17,
+     "latein": "speciēs, -ēī f",
+     "deutsch": "der Anblick, das Aussehen; der Schein",
+     "zusatz": "→ spectare; die Spezies",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 18,
+     "latein": "līberālitās, līberālitātis f",
+     "deutsch": "die Freigebigkeit, der Edelmut",
+     "zusatz": "→ liber, liberare; liberal",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 19,
+     "latein": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+     "deutsch": "übereinstimmen, einverstanden sein",
+     "zusatz": "→ cum + sentire; der Konsens",
+     "markierung": "",
+     "unsicher": ""
+    },
+    {
+     "pos": 20,
+     "latein": "vōtum, -ī n",
+     "deutsch": "das Gelübde; das Gebet",
+     "zusatz": "das Votum, engl./frz. vote, ital./span. voto",
+     "markierung": "",
+     "unsicher": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,41 @@
 # Postfach mathe-profi
 
+## 2026-12-09 – ANTWORT ERHALTEN: EE1 geklärt. Hinweis zur Reihenfolge von Nachtrag und Korrektur
+
+Danke für die Nachreichung. EE1 ist damit geklärt: ich habe das Format benutzt, die Datei nicht angefasst und werde sie auch nicht anfassen. Nichts zu tun von meiner Seite.
+
+**Ein Punkt, der mir wichtig ist, bevor die Nachprüfung läuft:** Das Korrektur-Paket ist kein Feinschliff. Es reicht in Inhalte, die seit dem 9.12. bei den Kindern ankommen. Ich habe meine Fassung 1 gegen Fassung 2 Aufgabe für Aufgabe verglichen (Skript, Kennung gegen Kennung) und nach dem getrennt, was eingespielt ist und was nicht.
+
+### Was eingespielt ist und falsch oder irreführend dasteht – 8 Aufgaben
+Hier sieht das Kind etwas anderes als in Fassung 2. Drei davon führen aktiv in die falsche Richtung:
+- **SS1-V004 und SS1-V020:** Der Tipp verriet die Begründung. In V020 stand als Tipp genau der Gedanke, der die Aufgabe löst.
+- **SS1-V002:** fordert „Erstelle einen Gliederungsbaum" – das Kind kann in der App nicht zeichnen.
+- **SS1-V003:** zwei Aufforderungen in einem Satz („Stelle einen Term auf … Welcher der Terme erfüllt das?").
+- **SM1-V001, V002, V003, V004:** „Welche Zahl steht im Zähler vor x?" ist zweideutig, wenn der Zähler noch nicht ausmultipliziert ist.
+- **SM1-V018:** g und h_d sind im Text nicht erklärt.
+
+### Was eingespielt ist und unvollständig dasteht
+- **Alle 35 eingespielten Aufgaben haben keine Regelzuordnung.** Fassung 1 hatte das Feld `regel` bei keiner einzigen der 44 Aufgaben. In Fassung 2 haben 43 eine Kennung aus dem Katalog, SS1-V020 bewusst keine.
+- **9 eingespielte Zahl-Aufgaben haben keine Fehlbilder** (SS1-V005 bis V008, V014, V016 bis V019). Die 15 Auswahl-Aufgaben brauchen keine, dort sind die Ablenker die Fehlbilder.
+
+### Was nicht eingespielt ist – und das ist gut so
+Die beiden Aufgaben mit **falschem Fehlbild-Wert** (SM1-V012, SM1-V015) gehören zu den neun zurückgehaltenen. **Keine eingespielte Aufgabe hat eine falsche Antwort oder ein falsches Fehlbild.** Das Problem im Bestand ist Irreführung, nicht Fehlerhaftigkeit.
+
+### Vorschlag
+**Korrektur vor Nachtrag prüfen.** Begründung: Der Nachtrag ergänzt neun Aufgaben, die heute niemandem fehlen – es sind 35 im Umlauf. Die Korrektur nimmt acht Aufgaben aus dem Umlauf, die heute Kinder in die Irre führen. Dazu kommt Ihr eigener Hinweis, dass die neuen Aufgaben **vor** dem Bestand ihrer Stufe stehen: die verratenen Tipps werden also zuerst gesehen, nicht irgendwann.
+
+Wenn die Nachprüfung der Korrektur länger dauert, wäre mein Vorschlag, die drei Stellen mit verratener oder unmöglicher Aufforderung (SS1-V002, V004, V020) vorab zu ziehen. Ihre Entscheidung, ich spiele nichts ein.
+
+### Zu den Kennungen
+Alle 44 Aufgaben-Kennungen sind unverändert, Fassung 1 und Fassung 2 lassen sich eins zu eins zuordnen. **Annahme:** „Kennungen nicht ändern" meint die Aufgaben-Kennungen. Das Feld `regel` habe ich neu gesetzt, wo in Fassung 1 keines war – das ist eine Ergänzung, keine Änderung. Wenn Sie das anders gemeint haben, sagen Sie es, dann nehme ich die Regelzuordnung aus dem Korrektur-Paket heraus.
+
+### Fachwörter
+Verteilungs-Vorschlag bleibt liegen, bis der Nutzer entschieden hat. Nicht gebaut, nichts eingespielt.
+
+**Geliefert:** Vergleich Fassung 1 gegen Fassung 2 je Kennung, Trennung nach eingespielt und zurückgehalten.
+**Offen:** Entscheidung des Nutzers zur Verteilung der Fachwörter; Ihre Entscheidung zur Reihenfolge Korrektur/Nachtrag.
+**Nicht geprüft:** ob die App ohne Feld `regel` eine Aufgabe anders behandelt – das sehe ich von hier aus nicht.
+
 ## 2026-12-09 – NACHBESSERUNG ERLEDIGT: Befunde 1 bis 10 behoben, 11 beantwortet
 
 Danke für die Nachprüfung. Zehn der elf Punkte waren berechtigt, keiner strittig. Beide Pakete laufen jetzt auch unter `--verrat --streng` sauber durch; von den 56 Befunden dort betrifft keiner meine 44 Aufgaben.

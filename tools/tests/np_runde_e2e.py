@@ -250,6 +250,69 @@ def gruppe_g(ref, pkg, kein, L, einspielen_sql):
     chk(G, f'{L} fällige Etappen + NP-Zeilen: Runde fertig, Wdh-Sterne nur für die 2 fälligen, NP-Zeilen ohne Wdh-Stern', x['runde'][0]['fertig'] is True and len(wdh_sterne(x)) == 2 and n_np == 3, (x['runde'], x['sterne'], zl))
     ende(pkg)
 
+def ohne_id(j):
+    for a in j.get('antworten', []): a.pop('versuch_id', None)
+    for k in ('lerntage_seit', 'ueberfaellig', 'frist_lerntage'): j.pop(k, None)   # gewollt anders (Hülle: Lerntage NACH dem Besprechungstag, Frist 7)
+    return j
+def gleich_ohne_runde(a, b): return a['karte'] == b['karte'] and a['sterne'] == b['sterne'] and a['versuch'] == b['versuch']
+def gruppe_i(ref, pkg, kein, L, bis):
+    G = 'i'
+    # i1 Landung einer anderen Etappe (letzte nötige richtige Antwort, echte Landeregel) am selben Tag wie eine Nachprüf-Frage
+    for art in ('richtig', 'falsch'):
+        for reihe in ('Landung zuerst', 'Nachprüf-Frage zuerst'):
+            for s in (ref, pkg):
+                neu(s); s.q("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, richtig, folge, eigene_loesungen, typen, schwer_ok) values (1, 1, 'e9', false, 5, 2, 5, '{x}', true)")
+            aid = npaid(zeilen(pkg), '1/e1'); zeilen(ref)
+            def landen(s): ans(s, 9005, True)
+            for s in (pkg, ref):
+                if reihe.startswith('Landung'): landen(s); np_antworten(pkg, ref, aid, art) if False else None
+            if reihe.startswith('Landung'):
+                for s in (pkg, ref): np_antworten_ein(s, aid, art)
+            else:
+                for s in (pkg, ref): np_antworten_ein(s, aid, art)
+                for s in (pkg, ref): landen(s)
+            d1, r1 = dump(pkg), dump(ref)
+            chk(G, f'{L} Landung + NP {art} ({reihe}): Etappe e9 gelandet, Landungs-Bonus gebucht, in beiden gleich', kd(d1, '1/e9')['sitzt'] is True and kd(d1, '1/e9') == kd(r1, '1/e9') and [x for x in d1['sterne'] if x[0] == 'landung'] == [x for x in r1['sterne'] if x[0] == 'landung'] != [], (kd(d1, '1/e9'), kd(r1, '1/e9')))
+            chk(G, f'{L} Landung + NP {art} ({reihe}): Sterne und Versuche wie ohne Paket; e1 nur Zähler/zuletzt', d1['sterne'] == r1['sterne'] and d1['versuch'] == r1['versuch'] and (art == 'falsch' or kd(d1) == kd(r1)) and (art == 'richtig' or (kd(d1)['wdh_fehler'] == 0 and kd(d1)['sitzt'] is True)), (kd(d1), kd(r1)))
+            for s in (ref, pkg): ende(s)
+    # i3 Wiederöffnen (Schwelle bis): falsche NP-Antwort trägt nicht bei, falsche echte Wiederholung weiter
+    for s in (pkg, ref, kein):
+        neu(s); s.q("update schule.karte_stand set wdh_fehler = 1, wdh_ab = now(), wdh_lerntage = 1, faellig_am = now() + interval '1 day' where lernziel = 'e1'")
+        if bis != 2: s.q(f"insert into schule.regel values ('wdh_fehler_bis_offen', '{bis}', 'x')")
+    aid = npaid(zeilen(pkg), '1/e1'); zeilen(ref); zeilen(kein)
+    chk(G, f'{L} Schwelle {bis}: e1 mit wdh_fehler 1, heute nicht fällig, NP-Frage da', aid is not None and kd(dump(pkg))['wdh_fehler'] == 1)
+    for s in (pkg, ref): ans(s, aid, False, 0, 1); ans(s, aid, False, 0, 2)
+    p0, r0, k0 = kd(dump(pkg)), kd(dump(ref)), kd(dump(kein))
+    chk(G, f'{L} Schwelle {bis}: falsche NP-Antwort trägt nicht bei (Paket wie Lauf ganz ohne die Antwort)', {c: p0[c] for c in TAKT} == {c: k0[c] for c in TAKT}, (p0, k0))
+    chk(G, f'{L} Schwelle {bis}: ohne Paket würde die falsche NP-Antwort beitragen (Gegenprobe)', {c: r0[c] for c in TAKT} != {c: k0[c] for c in TAKT}, (r0, k0))
+    offen = False
+    for tg in range(1, 4):
+        for s in (pkg, kein): tag(s, 1); zeilen(s)
+        for s in (pkg, kein): ans(s, 1007, False, 0, 1); ans(s, 1007, False, 0, 2)
+        p1, k1 = kd(dump(pkg)), kd(dump(kein))
+        chk(G, f'{L} Schwelle {bis}: falsche echte Wiederholung Tag {tg}: Takt wie im Lauf ohne NP-Antwort (wdh_fehler {p1["wdh_fehler"]}, sitzt {p1["sitzt"]})', {c: p1[c] for c in TAKT} == {c: k1[c] for c in TAKT}, (p1, k1))
+        if p1['sitzt'] is False: offen = True; break
+    chk(G, f'{L} Schwelle {bis}: die falsche echte Wiederholung öffnet die Etappe wieder (nach {tg} Tag(en))', offen and tg == bis - 1, (tg, offen))
+    for s in (pkg, ref, kein): ende(s)
+    # i4 Flugtest über die echten Test-Trigger (versuch_test_wdh): fälliger Flugtest auf Etappe mit laufender Nachprüfung, nicht fälliger, falscher
+    for art in ('richtig, e4 fällig und e1 nicht fällig (NP offen)', 'falsch'):
+        for s in (ref, pkg):
+            neu(s, due=True); s.q("insert into schule.aufgabe values (91004, 1, 'e4', 'test', 2, 'x', true, null, null, null, null, null, null, null, null), (91001, 1, 'e1', 'test', 2, 'x', true, null, null, null, null, null, null, null, null)")
+            s.q("insert into schule.testsitzung values (1, 1, 'blocktest', 'laeuft', null)")
+        zeilen(pkg); zeilen(ref); ri = art.startswith('richtig')
+        for s in (ref, pkg):
+            for a in (91004, 91001): s.q(f"insert into schule.versuch (lernender_id, aufgabe_id, testsitzung_id, client_id, antwort, richtig, hilfe, anlauf) values (1, {a}, 1, 'tt{a}', '{{\"r\": {str(ri).lower()}}}', {str(ri).lower()}, 0, 1)")
+            s.q("update schule.testsitzung set status = 'abgeschlossen', abgeschlossen_am = now() where id = 1")
+        d1, r1 = dump(pkg), dump(ref)
+        chk(G, f'{L} Flugtest {art}: Karten, Sterne, Versuche wie ohne Paket', gleich_ohne_runde(d1, r1), [k for k in d1['karte'] if d1['karte'][k] != r1['karte'][k]])
+        if ri: chk(G, f'{L} Flugtest {art}: e4 (fällig) Stufe + 1 mit Wdh-Stern, e1 (nicht fällig) Sprung ohne Stern', kd(d1, '1/e4')['wdh_stufe'] == 3 and kd(d1)['wdh_sprung'] == 1 and len(wdh_sterne(d1)) == 1, (kd(d1, '1/e4')['wdh_stufe'], kd(d1)['wdh_sprung'], d1['sterne']))
+        npw = lambda s: s.q("select s.np::text from schule.cockpit_besprochen_stand(1) s where s.lernziel = 'e1'")
+        chk(G, f'{L} Flugtest {art}: Nachprüfungs-Zählung (cockpit_besprochen_stand e1) wie ohne Paket', ohne_id(json.loads(npw(pkg))) == ohne_id(json.loads(npw(ref))), [(k, ohne_id(json.loads(npw(pkg))).get(k), ohne_id(json.loads(npw(ref))).get(k)) for k in json.loads(npw(pkg)) if ohne_id(json.loads(npw(pkg))).get(k) != ohne_id(json.loads(npw(ref))).get(k)])
+        for s in (ref, pkg): ende(s)
+def np_antworten_ein(s, aid, art):
+    if art == 'richtig': ans(s, aid, True)
+    else: ans(s, aid, False, 0, 1); ans(s, aid, False, 0, 2)
+
 FUNKT = ['versuch_buchen(schule.versuch)', 'wdh_runde_holen(bigint,date)', 'wdh_aufgabe_waehlen(bigint,bigint,text,boolean)', 'cockpit_np_karten(bigint,bigint)', 'cockpit_nachpruefung(bigint,bigint,text,timestamptz,smallint,bigint[])', 'karte_buchen(bigint,bigint,boolean,smallint,timestamptz)']
 def zust(s):
     m = s.q("select string_agg(md5(p.prosrc), ',' order by o.n) from unnest(array[" + ','.join("'schule.%s'" % f for f in FUNKT) + "]) with ordinality o(f, n) join pg_proc p on p.oid = to_regprocedure(o.f)")
@@ -286,6 +349,7 @@ def hauptlauf():
         for fn in (gruppe_b, gruppe_c, gruppe_d, gruppe_e): fn(ref, pkg, L)
         gruppe_f(pkg, spaet, L)
         gruppe_g(ref, pkg, kein, L, einsp)
+        gruppe_i(ref, pkg, kein, L, bis)
         gruppe_h(kein, L, einsp, (T / 'aus/np_runde_probe.sql').read_text(), (T / 'aus/np_runde_ruecknahme.sql').read_text())
         for x in (ref, pkg, kein, spaet): x.close()
         # Install-Reihenfolge: Paket zuerst, danach EINST-WDH2 (karte_buchen ersetzt): Bindung des Pakets prüft karte_buchen nicht

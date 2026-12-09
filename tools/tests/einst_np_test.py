@@ -71,7 +71,7 @@ def teil1():
         ok(n['info']['wirkung_hinweis'] != '' and ('laufende' in n['info']['wirkung_hinweis'] or 'Nachprüfungen' in n['info']['wirkung_hinweis']), k)
     ok([(E.N[k]['min'], E.N[k]['max'], E.N[k]['standard']) for k in (KA, KR, KL)] == [(1, 3, 3), (1, 3, 2), (7, 30, 7)])
     ok(E.N[KA]['bedingungen'] == E.ALT[KA]['bedingungen'] and E.N[KR]['bedingungen'] == E.ALT[KR]['bedingungen'] and E.N[KA]['block'] == 'nachpruefung')
-    ok((E.NEU_MX['min'], E.NEU_MX['max'], E.NEU_MX['standard'], E.NEU_MX['stufe'], E.NEU_MX['schreibbar'], E.NEU_MX['wirkung_ab']) == (2, 6, 4, 1, True, 'nächster Lerntag'))
+    ok((E.NEU_MX['min'], E.NEU_MX['max'], E.NEU_MX['standard'], E.NEU_MX['stufe'], E.NEU_MX['schreibbar'], E.NEU_MX['wirkung_ab']) == (3, 6, 4, 1, True, 'nächster Lerntag'))
     print('Teil 1 bestanden')
     return probe, einsp, rueck
 
@@ -148,9 +148,9 @@ def teil2(probe, einsp, rueck):
                   ("update schule.regel set wert = '0' where schluessel = '%s';" % KR, 'liegt nicht in 1 bis 3'),
                   ("update schule.regel set wert = '3.0' where schluessel = '%s';" % KA, 'liegt nicht in 1 bis 3'),
                   ("update schule.regel set wert = '\"3\"' where schluessel = '%s';" % KA, 'liegt nicht in 1 bis 3'),
-                  ("update schule.regel set wert = '1' where schluessel = '%s';" % MX, 'liegt nicht in 2 bis 6'),
-                  ("update schule.regel set wert = '7' where schluessel = '%s';" % MX, 'liegt nicht in 2 bis 6'),
-                  ("delete from schule.regel where schluessel = '%s';" % MX, 'liegt nicht in 2 bis 6'),
+                  ("update schule.regel set wert = '2' where schluessel = '%s';" % MX, 'liegt nicht in 3 bis 6'),
+                  ("update schule.regel set wert = '7' where schluessel = '%s';" % MX, 'liegt nicht in 3 bis 6'),
+                  ("delete from schule.regel where schluessel = '%s';" % MX, 'liegt nicht in 3 bis 6'),
                   ("update schule.regel set wert = '0' where schluessel = '%s';" % 'cockpit_np_runde', 'NP-RUNDE (20270111) ist nicht eingespielt'),
                   ("update schule.regel set wert = '1' where schluessel = '%s';" % KA, 'richtig ist größer als anzahl'),
                   ("update schule.regel_katalog set revision = revision + 5 where schluessel = '%s';" % KJ, None),
@@ -177,15 +177,15 @@ def teil2(probe, einsp, rueck):
         pg.paket(probe, 'PROBELAUF bestanden'); ok(gesamt(pg) == g2)
         # Seiten-Schnittstelle
         r = S1T.regeln(pg)
-        for k, (mn, mx, sd) in {KA: (1, 3, 3), KR: (1, 3, 2), KL: (7, 30, 7), MX: (2, 6, 4)}.items():
+        for k, (mn, mx, sd) in {KA: (1, 3, 3), KR: (1, 3, 2), KL: (7, 30, 7), MX: (3, 6, 4)}.items():
             ok(r[k]['schreibbar'] and (r[k]['min'], r[k]['max'], r[k]['schritt']) == (mn, mx, 1) and r[k]['titel'] and r[k]['erklaerung'] and r[k].get('wirkung_hinweis') is not None, (k, r[k]))
         ok(not r[KJ]['schreibbar'], 'je_lerntag bleibt gesperrt')
         res = seite(pg, KJ, 2, 'gesperrt'); ok(not res['ok'], res); ok(S1T.wert(pg, KJ) == 3)
         ok(S1T.wert(pg, KA) == 3 and S1T.wert(pg, KR) == 2)
         faelle = [(KA, 4, 'EINST_BEREICH'), (KA, 0, 'EINST_BEREICH'), (KA, 2.5, 'EINST_GANZZAHL'), (KA, 3.0, 'EINST_GANZZAHL'), (KA, 'x', 'EINST_TYP'), (KA, None, 'EINST_NULL_NICHT_ERLAUBT'),
                   (KA, 1, 'EINST_ABHAENGIGKEIT'), (KR, 3, None), (KR, 4, 'EINST_BEREICH'), (KR, 0, 'EINST_BEREICH'), (KA, 2, 'EINST_ABHAENGIGKEIT'),
-                  (KL, 6, 'EINST_BEREICH'), (KL, 31, 'EINST_BEREICH'), (KL, 7.5, 'EINST_GANZZAHL'), (KL, 7, None), (KL, 30, None), (KL, 12, None), (MX, 1, 'EINST_BEREICH'), (MX, 7, 'EINST_BEREICH'),
-                  (MX, 2, None), (MX, 6, None), (MX, 4, None)]
+                  (KL, 6, 'EINST_BEREICH'), (KL, 31, 'EINST_BEREICH'), (KL, 7.5, 'EINST_GANZZAHL'), (KL, 7, None), (KL, 30, None), (KL, 12, None), (MX, 2, 'EINST_BEREICH'), (MX, 7, 'EINST_BEREICH'),
+                  (MX, 3, None), (MX, 6, None), (MX, 4, None)]
         for nr, (k, w, c) in enumerate(faelle):
             vor = S1T.wert(pg, k)
             res = seite(pg, k, w, f'f{nr}')

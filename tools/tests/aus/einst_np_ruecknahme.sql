@@ -12,7 +12,7 @@ begin
   perform 1 from schule.regel_katalog c where c.schluessel = any(k || mx) order by c.schluessel for update;
   execute v_q into v_f3, v_fm, v_o, v_x, v_nk, v_ns;
   if v_f3 = '1e01adbbe7afd620fae3b36edc44182d' and v_fm = '-' then raise notice 'EINST-NP RÜCKNAHME: nichts zu tun (Zeilen wie live)'; return; end if;
-  if v_f3 is distinct from '1b60d7e742e4c6068dcf3d656c0f85e0' or v_fm is distinct from 'd1b97f715f289be4e8f2726d01ec04c4' then
+  if v_f3 is distinct from '1b60d7e742e4c6068dcf3d656c0f85e0' or v_fm is distinct from '5374cfb4c219164f12fbfa99bb306829' then
     raise exception 'EINST-NP RÜCKNAHME ABBRUCH – nichts geändert: die Katalogzeilen sind weder wie eingespielt noch wie live (Zeilen %, cockpit_np_runde_max %)', left(v_f3, 8), left(v_fm, 8); end if;
   v_rev := array(select c.revision from schule.regel_katalog c where c.schluessel = any(k) order by c.schluessel collate "C");
   update schule.regel_katalog c set einstellbar = 'ja', stufe = 3, min = v.mi, max = v.ma, standard = v.sd, schreibbar = false, info = v.info from (values

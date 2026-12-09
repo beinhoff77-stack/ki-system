@@ -73,12 +73,12 @@ N[KL]['info'].update(
     heutiger_wert=7, repo_standard=7,
     anmerkung='Bereich 7 bis 30. Unter 7 gibt es nicht: Die dritte Frage kommt frühestens am 7. Lerntag, die Nachprüfung wäre schon überfällig, bevor sie fertig sein kann. Im Programmtext steht 10 nur als Ersatzwert, falls die Regel fehlt.',
     wirkung_hinweis='Ändert nur die Kennzeichnung „überfällig“, ab dem nächsten Abruf auch für laufende Nachprüfungen; Fragen und Ergebnis bleiben gleich.')
-NEU_MX = _zeile(MX, 'besprechen', 0, 2, 6, 4, 'mittel', 'nächster Lerntag', [], None, {
+NEU_MX = _zeile(MX, 'besprechen', 0, 3, 6, 4, 'mittel', 'nächster Lerntag', [], None, {
     'titel': 'Nachprüfung in der Wiederholungsrunde: höchstens … Fragen je Tag', 'einheit': 'Fragen', 'heutiger_wert': 4, 'repo_standard': 4, 'bereich_geschaetzt': False,
     'erklaerung': 'So viele Nachprüf-Fragen (aus besprochenen Etappen, je Etappe höchstens eine) kommen höchstens in die tägliche Wiederholungsrunde eines Kindes. Mehr: Nachprüfungen sind schneller durch, die Runde wird länger; '
                   'weniger: ruhiger, aber bei vielen besprochenen Etappen werden Nachprüfungen eher überfällig.',
     'risiko_grund': 'mehr Fragen verlängern die tägliche Runde; zu wenige lassen Nachprüfungen überfällig werden',
-    'anmerkung': 'Bereich 2 bis 6. 0 gibt es nicht: Nachprüfungen bekämen keine Fragen und würden alle überfällig; ausschalten geht nur mit der Rücknahme von NP-RUNDE.',
+    'anmerkung': 'Bereich 3 bis 6. Mit 2 (und erst recht 0 oder 1) bekommen bei vier gleichzeitig besprochenen Etappen nicht alle rechtzeitig ihre Fragen und gelten als überfällig; ausschalten geht nur mit der Rücknahme von NP-RUNDE. Bei noch mehr gleichzeitig besprochenen Etappen kann das auch bei höheren Werten passieren.',
     'wirkung_hinweis': 'Gilt für Runden, die ab dem nächsten Lerntag neu angelegt werden; die heutige Runde und schon eingetragene Fragen bleiben, wie sie sind.'})
 NEU_MX.update(stufe=1, schreibbar=True)
 

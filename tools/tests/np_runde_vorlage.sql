@@ -4,7 +4,7 @@
 -- Wieder-Aufgehen, Erlass, wdh_fragen); ist die Etappe an dem Tag ohnehin fällig, zählt die reguläre Frage für beides. Frist 7 Lerntage (Regel), gezählt ab dem Lerntag NACH der Besprechung, für
 -- Altfälle ab dem Einspiel-Datum (Regel cockpit_np_runde_ab). Abschalten: Regel cockpit_np_runde = 0. Entwurf und Begründung: inhalte/plan/np-in-runde.md.
 -- Ersetzt fünf Funktionen durch Hüllen (alte Funktion bleibt als *_np0 unverändert erhalten; md5(prosrc) ALT -> Hülle): wdh_runde_holen d094f6b69cc961bf885c41e6f7f73f52, wdh_aufgabe_waehlen 79812f106f135beece303734f68fe351,
--- cockpit_np_karten e8a21e173f87fe237e8e59d78d64bfbc, cockpit_nachpruefung 9bc59733d448a4bb0cc3428e1b1d7e43, versuch_buchen 0b40466274776ba2d99b2711a18b825f. Neu: Spalte wdh_runde_etappe.np_aufgabe_id, np_runde_ab/np_runde_ergaenzen, Trigger karte_np_takt, 3 Regeln. karte_buchen bleibt unberührt (läuft mit dem Stand vor und nach EINST-WDH2).
+-- cockpit_np_karten e8a21e173f87fe237e8e59d78d64bfbc, cockpit_nachpruefung 9bc59733d448a4bb0cc3428e1b1d7e43, versuch_buchen 0b40466274776ba2d99b2711a18b825f. Neu: Spalte wdh_runde_etappe.np_aufgabe_id, np_runde_ab/np_runde_ergaenzen, Trigger karte_np_takt, 3 Regeln. karte_buchen bleibt unberührt; Einspielen nur bei karte_buchen im Live-Stand 0c3226bf… oder im Stand EINST-WDH2 090da56f… (beide geprüft, Reihenfolge beliebig).
 -- Weiche je Funktion: ALT -> einbauen; Hülle -> nichts; sonst Abbruch ohne Änderung. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE. Ohne besprochene Etappen bleibt die Runde byte-gleich.
 do $npr$
 declare v_probe boolean := @@PROBE@@; fehler text[] := '{}'; r record; m text; z text[] := '{}'; v_vor jsonb; v_nach jsonb; v_ab date; v_msg text;
@@ -22,6 +22,8 @@ begin
     z := z || case when m = r.alt then 'alt' when m = r.neu then 'neu' else 'sonst' end;
     if m is distinct from r.alt and m is distinct from r.neu then fehler := fehler || (r.s || ' weder im geprüften Live-Stand noch im NP-RUNDE-Stand'); end if;
   end loop;
+  select md5(p.prosrc) into m from pg_proc p where p.oid = to_regprocedure('schule.karte_buchen(bigint,bigint,boolean,smallint,timestamptz)');
+  if m is distinct from '0c3226bf108a394158edb286a86e6fe6' and m is distinct from '090da56fe3d62ca19dfee8716dd552ef' then fehler := fehler || 'karte_buchen weder im Live-Stand noch im Stand EINST-WDH2 (geprüfte Verträglichkeit nur mit diesen beiden)'::text; end if;
   if 'alt' = any(z) and 'neu' = any(z) then fehler := fehler || 'gemischter Stand (teils Hülle, teils alt)'; end if;
   if cardinality(fehler) > 0 then raise exception 'NP-RUNDE ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
   select coalesce(jsonb_agg(jsonb_build_array(l.id, s.einheit_id, s.lernziel, s.np->'status', s.np->'gezaehlt', s.np->'richtig', s.np->'falsch', s.np->'antworten') order by l.id, s.einheit_id, s.lernziel), '[]')

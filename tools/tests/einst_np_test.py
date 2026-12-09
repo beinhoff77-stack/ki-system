@@ -90,10 +90,14 @@ insert into schule.regel (schluessel, wert, hinweis) values ('cockpit_np_runde',
 update schule.regel set wert = '7' where schluessel = 'cockpit_nachpruefung_lerntage' and wert = '10'::jsonb;
 """
 # Teil A (Werte festhalten) als Stellvertreter: die echte Funktion von Teil A (Text aus dem Generator), die Triggerfunktion nur als Hülle; geprüft wird von Teil B nur Funktions-md5 und Vorhandensein
-A_IN = "create or replace function " + A.KOPF + "\nas $function$" + A.NEU + "$function$;\ncreate function schule.np_werte_festhalten() returns trigger language plpgsql set search_path = '' as $$ begin return new; end $$;\n"
+A_IN = ("create table schule.cockpit_besprechung_etappe (id bigserial primary key, lernender_id bigint, einheit_id bigint, lernziel text, besprochen_am timestamptz, entfernt_am timestamptz,\n"
+        "  np_anzahl smallint, np_richtig smallint, np_lerntage smallint);\n"
+        "create or replace function " + A.KOPF + "\nas $function$" + A.NEU + "$function$;\n"
+        "create function schule.np_werte_festhalten() returns trigger language plpgsql set search_path = ''\nas $function$" + A.TRG + "$function$;\n"
+        "create trigger np_werte_festhalten before insert or update on schule.cockpit_besprechung_etappe for each row execute function schule.np_werte_festhalten();\n")
 STAND_IN = NPRUNDE_IN + A_IN
 OHNE_STAND_IN = """
-drop function schule.np_werte_festhalten(); drop function schule.cockpit_nachpruefung(bigint, bigint, text, timestamptz, smallint, bigint[]);
+drop table schule.cockpit_besprechung_etappe; drop function schule.np_werte_festhalten(); drop function schule.cockpit_nachpruefung(bigint, bigint, text, timestamptz, smallint, bigint[]);
 drop function schule.np_runde_ergaenzen(bigint, date); drop function schule.cockpit_nachpruefung_np0(bigint, bigint, text, timestamptz, smallint, bigint[]);
 delete from schule.regel where schluessel in ('cockpit_np_runde', 'cockpit_np_runde_max', 'cockpit_np_runde_ab');
 update schule.regel set wert = '10' where schluessel = 'cockpit_nachpruefung_lerntage' and wert = '7'::jsonb;
@@ -144,7 +148,7 @@ def teil2(probe, einsp, rueck):
         pg.sql(NPRUNDE_IN)
         gz = gesamt(pg)
         for pk in (einsp, probe):
-            o = pg.paket(pk, 'ERROR:'); ok('Teil A (Werte festhalten) ist nicht eingespielt' in o and 'nichts geändert' in o, o[-300:])
+            o = pg.paket(pk, 'ERROR:'); ok('EINST-NP Teil A' in o and 'nichts geändert' in o, o[-300:])
         ok(gesamt(pg) == gz)
         pg.sql(A_IN)
         g1 = gesamt(pg)
@@ -281,10 +285,10 @@ def teil3(probe, einsp, rueck):
         for k in ('np', 'wdh2', 'erlass'): delta(PAK[k][1])
         ok(rows(pg) == basis)
         # B ohne Teil A / Teil A weg: B-Rücknahme geht trotzdem (Zeilen), B-Einspielen meldet es
-        delta(NPB[0]); pg.sql("drop function schule.np_werte_festhalten();")
-        o = pg.paket(NPB[0], 'ERROR:'); ok('Teil A (Werte festhalten) ist nicht eingespielt' in o and 'nichts geändert' in o)
+        delta(NPB[0]); pg.sql("drop trigger np_werte_festhalten on schule.cockpit_besprechung_etappe; drop function schule.np_werte_festhalten();")
+        o = pg.paket(NPB[0], 'ERROR:'); ok('EINST-NP Teil A' in o and 'nichts geändert' in o)
         d, o = delta(NPB[1]); ok(d == (-1, -4))
-        pg.sql(OHNE_STAND_IN.replace('drop function schule.np_werte_festhalten(); ', ''))
+        pg.sql(OHNE_STAND_IN.replace('drop table schule.cockpit_besprechung_etappe; drop function schule.np_werte_festhalten(); ', 'drop table schule.cockpit_besprechung_etappe; '))
         ok(rows(pg) == basis)
         print('Teil 3 bestanden: ERLASS/WDH2 (Fassung 3)/EINST-NP B in allen erlaubten Reihenfolgen, Zweitläufe, Rücknahmen vorwärts und rückwärts, Teil A fehlt')
     finally:

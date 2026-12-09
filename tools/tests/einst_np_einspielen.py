@@ -129,7 +129,7 @@ Q = re.search(r"v_q constant text := '(.*?)';\n", VORLAGE, re.S).group(1)
 
 
 def paket(probe):
-    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@FN_A@@', A.NEU_MD5).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
+    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@FN_A@@', A.NEU_MD5).replace('@@TRG_A@@', A.TRG_MD5).replace('@@TRIGGER_A@@', A.TRIGGER_OK).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
     t = t.replace('v_probe boolean := false;', 'v_probe boolean := %s;' % ('true' if probe else 'false'))
     assert '@@' not in t
     return t

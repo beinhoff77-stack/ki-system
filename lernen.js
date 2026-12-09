@@ -6924,15 +6924,15 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
     ['kasten', 'zitat', null, [['p', () => (LERN_BESPR_NEHMEN_AN ? 'Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung, bis du sie am gefüllten Knopf „besprechen“ herausnimmst.' : 'Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung.')]]],
     ['kasten', 'hinweis', 'Die Nachprüfung', [
-      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.'],
+      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen in der täglichen Wiederholungsrunde.'],
       ['ul', [
         'Gezählt werden bis zu **3** Antworten (Standard), höchstens eine pro Lerntag.',
         '**Nur andere Aufgaben** der Etappe zählen, nicht die besprochenen Fehler-Aufgaben und nicht die „Neue Aufgabe“.',
         'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
         '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
-        '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
-        'Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
-      ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
+        '**Nicht mehr zu schaffen** (Standard: 2 falsch) heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
+        'Sind mehr als 7 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+      ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern. Sobald sie in den Einstellungen einstellbar sind, gilt: „richtig“ darf höchstens so groß sein wie die Anzahl, und jede Besprechung behält die Werte, die galten, als du sie angelegt hast; eine Änderung gilt erst für neue Besprechungen, laufende Nachprüfungen bleiben, wie sie sind.']]],
     ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
       ['ul', [
         'Pro Stunde zwei bis drei Etappen. Mehr schafft kaum jemand.',

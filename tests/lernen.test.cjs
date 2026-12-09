@@ -12634,7 +12634,7 @@ test('0.99.9 Info-Seite (Nacharbeit 1437): Fehlergrenze zählt Gewicht, Beobacht
   // (c) Neue Aufgabe
   assert.match(alles, /die das Kind meist noch nicht kennt\. Ist der Vorrat aufgebraucht, kann es auch eine schon gesehene sein \(die App zeigt dann das frühere Datum\)/);
   // (d) überfällig
-  assert.match(alles, /Sind mehr als 10 gezählte Mathe-Lerntage \(Standard\) vergangen und ist noch nichts entschieden, steht sie als „überfällig“/); assert.doesNotMatch(alles, /Ist nach 10 Lerntagen/);
+  assert.match(alles, /Sind mehr als 7 gezählte Mathe-Lerntage \(Standard\) vergangen und ist noch nichts entschieden, steht sie als „überfällig“/); assert.doesNotMatch(alles, /Ist nach 10 Lerntagen/); assert.match(alles, /Die Aufgaben kommen in der täglichen Wiederholungsrunde\./); assert.match(alles, /Nicht mehr zu schaffen \(Standard: 2 falsch\) heißt „wieder da“/); assert.doesNotMatch(alles, /ganz normale Bordkarten/); assert.match(alles, /„richtig“ darf höchstens so groß sein wie die Anzahl, und jede Besprechung behält die Werte/);
   // (e) Wieder öffnen
   assert.match(alles, /steht „Wieder öffnen“\. Es bleibt, solange du auf der Seite bleibst und das Kind in dieser Etappe noch nichts beantwortet hat, und gilt nur für die zuletzt angelegte Besprechung/); assert.doesNotMatch(alles, /steht kurz „Wieder öffnen“/);
   assert.match(alles, /Einstellungen\. Auf der Startseite unter „Verwalten“/, '0.99.14: Absatz Einstellungen steht im Text');

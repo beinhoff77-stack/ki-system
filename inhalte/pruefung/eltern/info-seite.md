@@ -121,16 +121,16 @@ Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Bes
 
 ### Kasten: Die Nachprüfung
 
-Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.
+Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen in der täglichen Wiederholungsrunde.
 
 - Gezählt werden bis zu **3** Antworten (Standard), höchstens eine pro Lerntag.
 - **Nur andere Aufgaben** der Etappe zählen, nicht die besprochenen Fehler-Aufgaben und nicht die „Neue Aufgabe“.
 - Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.
 - **2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.
-- **2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.
-- Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
+- **Nicht mehr zu schaffen** (Standard: 2 falsch) heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.
+- Sind mehr als 7 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.
 
-Diese Zahlen kannst du in dieser Fassung noch nicht selbst ändern.
+Diese Zahlen kannst du in dieser Fassung noch nicht selbst ändern. Sobald sie in den Einstellungen einstellbar sind, gilt: „richtig“ darf höchstens so groß sein wie die Anzahl, und jede Besprechung behält die Werte, die galten, als du sie angelegt hast; eine Änderung gilt erst für neue Besprechungen, laufende Nachprüfungen bleiben, wie sie sind.
 
 ### Kasten: So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)
 

@@ -1,0 +1,3870 @@
+{
+ "band": 1,
+ "lektionen": [
+  {
+   "nr": 1,
+   "seite_einstieg": 12,
+   "einstieg": {
+    "thema": "Die Familie Cicero als Beispiel für eine römische Familie: Wer gehörte dazu (auch Sklaven), wer leitete sie, und wie ein Römer zu seinem Namen kam. Ein Mini-Text 'Wer ist wer?' mit lateinischen Sätzen führt erste Wörter (dominus, domina, servus, serva, amicus, amica) ein.",
+    "kernfakten": [
+     "Zur familia gehörten auch alle Sklaven und Sklavinnen des Hauses, nicht nur Verwandte",
+     "Der Hausherr (dominus) war das Oberhaupt; Cicero war Anwalt und Politiker mit Aufgaben (negotium) auf dem Forum",
+     "Die Hausherrin (domina) Terentia leitete den Haushalt; Sklaven wie Tiro arbeiteten z. B. als Sekretär, Arzt oder Lehrer, Sklavinnen als Ammen",
+     "Reiche Familien hatten viele Sklaven, ärmere wenige oder keine; Kinder ärmerer Familien mussten oft mitarbeiten",
+     "Dreiteiliger Name (Vorname, Familienname, Beiname) am Beispiel Marcus Tullius Cicero; nur etwa 18 Vornamen, meist abgekürzt; Töchter erhielten die weibliche Form des Familiennamens"
+    ],
+    "aufgaben": [
+     "1: Am Relief typische Familienmitglieder finden, zeigen und ihr Tun beschreiben",
+     "2: Den Namen des berühmten C. Iulius Caesar erklären (Name-Bestandteile anwenden)"
+    ]
+   },
+   "seite_wg": 13,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G1",
+     "eingefuehrt": "Verben auf -re (Infinitiv) als Wortschatzeinstieg und Begriff Konjugation (a- und e-Konjugation)",
+     "methode": "Fünf Bildimpulse (Comic-Piktogramme) mit je einem lateinischen Infinitiv (properare, laborare, clamare, sedere, gaudere)",
+     "erkenntnis": "Die gemeinsame Endung -re kennzeichnet den Infinitiv; Verben lassen sich nach dem Vokal vor -re in Konjugationsgruppen sortieren",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Verben den passenden deutschen Bedeutungen zuordnen",
+       "loesungsart": "Zuordnen anhand der Bilder"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Gemeinsamen Bestandteil der Verbformen nennen und Fachbegriff dafür finden",
+       "loesungsart": "Beobachten, Fachbegriff Infinitiv benennen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Verben in a- und e-Konjugation einteilen",
+       "loesungsart": "Gruppieren/Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Genus der Substantive (Maskulinum, Femininum, Neutrum) und Endungen -us, -a, -um",
+     "methode": "Drei Beispielwörter dominus, domina, forum",
+     "erkenntnis": "Die Endung zeigt das Geschlecht des Substantivs",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Substantive dem Genus zuordnen und Endungen angeben",
+       "loesungsart": "Zuordnen, Regel formulieren"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Personalendungen -t und -nt (3. Person Singular/Plural), Subjekt und Prädikat, est/sunt",
+     "methode": "Beispielsätze mit hervorgehobenen Endungen (Cicero gaudet, Cicero et Terentia gaudent), Vergleich Latein-Deutsch, Satz mit Übersetzung",
+     "erkenntnis": "-t = ein Subjekt, -nt = mehrere; Verbstamm plus Endung; est/sunt sind Singular/Plural von sein",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Sätze übersetzen, Bedeutung von -t und -nt angeben",
+       "loesungsart": "Übersetzen, Regel erschließen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Stamm von properare angeben, Formen mit -t und -nt bilden",
+       "loesungsart": "Formen bilden"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Subjekt und Prädikat im Latein und Deutsch bestimmen, Unterschied nennen",
+       "loesungsart": "Bestimmen, vergleichen (Prädikat enthält Subjekt-Information)"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Bedeutungen von est und sunt nennen, Singular/Plural zuordnen",
+       "loesungsart": "Erschließen, zuordnen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G4",
+     "eingefuehrt": "Numerus der Substantive: Plural auf -i, -ae, -a",
+     "methode": "Beispielsätze mit hervorgehobenen Pluralendungen, Prädikat als Hinweis",
+     "erkenntnis": "Substantive haben Singular- und Pluralformen mit eigenen Endungen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Über Prädikate den Numerus der markierten Substantive ermitteln",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "j",
+       "taetigkeit": "Zu jedem Substantiv die bekannte Form (Singular) angeben",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Seitenverweise auf Grammatikteil nicht auf der Seite sichtbar."
+  },
+  {
+   "nr": 2,
+   "seite_einstieg": 16,
+   "einstieg": {
+    "thema": "Mahlzeiten der Römer: Ablauf, Speisen und Essgewohnheiten, besonders die Hauptmahlzeit cena. Ein kurzer Dialog 'Fastfood beim Gastmahl' mit der Maus (glis) führt Vokabeln zu Essen ein; ein weiterer Abschnitt behandelt Zutaten und Geschmack (Apicius, garum).",
+    "kernfakten": [
+     "Frühstück und Mittagessen waren spärlich; die cena als Hauptmahlzeit begann am späten Nachmittag und konnte lange dauern",
+     "Vornehme Römer lagen auf einer Liege (lectus) am Tisch im Speiseraum (triclinium)",
+     "Gegessen wurde mit den Fingern, Löffel und Messer gab es auch; Sklaven servierten und sorgten für Nachschub",
+     "Menü mit mindestens drei Gängen: Vorspeise (gustatio), Hauptgang, Nachtisch; Wein wurde mit Wasser verdünnt",
+     "Würzige, süßsaure Küche (Apicius-Kochbuch), Fischsoße garum, Honig als Süßungsmittel"
+    ],
+    "aufgaben": [
+     "1: Die Redewendung 'ab ovo usque ad mala' (Von Ei bis zu den Äpfeln) erklären",
+     "2: Die Bilder (Mosaike) mithilfe des Textes beschreiben und erklären"
+    ]
+   },
+   "seite_wg": 17,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Neue Verben der Hausarbeit/Anrede: imperare, parere, cessare, properare, salutare (3. Person Sg./Pl. markiert)",
+     "methode": "Kleiner Lateintext mit hervorgehobenen Verbformen in einer Szene aus dem Haus",
+     "erkenntnis": "Bedeutungen aus dem Kontext erschließen; markierte Formen auf den Infinitiv zurückführen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Verben den Bedeutungen zuordnen, Infinitive der markierten Formen nennen",
+       "loesungsart": "Zuordnen, Infinitiv bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Vokativ (Anrede) Singular, Ausnahme bei -us und -ius",
+     "methode": "Szene mit Sprechblasen (Salve, Terentia! Salve, Marce!), Vergleich mit Nominativ",
+     "erkenntnis": "Der Vokativ sieht meist wie der Nominativ aus; -us wird zu -e, -ius zu -i",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Ausnahme im Vokativ der o-Deklination beschreiben",
+       "loesungsart": "Beobachten, Regel formulieren"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Imperativ Singular und Plural der a- und e-Konjugation",
+     "methode": "Bild mit Sprechblasen: Terentia befiehlt den Sklavinnen (Labora, Phila! Pare, Delia!)",
+     "erkenntnis": "Imperativ Sg. = Stamm, Pl. = Stamm + -te",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Übersetzung der neuen Formen erschließen (Ausrufezeichen hilft)",
+       "loesungsart": "Erschließen, Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Numerus der Formen bestimmen und Konjugation nennen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Regel zur Bildung der neuen Formen formulieren",
+       "loesungsart": "Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Neue Konjugation (i-Konjugation: audire, venire, dormire) mit 3. Person Sg./Pl. und Imperativ",
+     "methode": "Mini-Dialog mit Bild (ein schlafender, ein niesender Sklave), Formen mit Trennstrichen, u-Einschub im Plural (veni-u-nt)",
+     "erkenntnis": "Vierte Konjugationsklasse hat eigene Stammvokale; Plural mit -unt, Imperativ Pl. -ite",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Die drei Verben den Bedeutungen zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Stamm der neuen Verben angeben, Konjugationsname erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Bildung der Pluralformen beschreiben, Auffälligkeit nennen",
+       "loesungsart": "Beobachten, beschreiben"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Erschließen, welche Formen (Imperative) vorliegen, Bildung beschreiben",
+       "loesungsart": "Erschließen, beschreiben"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 3,
+   "seite_einstieg": 20,
+   "einstieg": {
+    "thema": "Schule und Unterricht im alten Rom: Es gab keine staatlichen Schulen; Kinder lernten bei privat bezahlten Lehrern an öffentlichen Orten oder wurden zu Hause unterrichtet. Ein Dialog 'Griechischunterricht im Hause Cicero' (Lehrer fragt Vokabeln ab) führt Unterrichtsvokabeln ein.",
+    "kernfakten": [
+     "Keine staatlichen Schulen oder Schulgebäude; Unterricht oft auf Straßen, Plätzen, in Markthallen",
+     "Lehrer (magister) oft Sklave, von Eltern bezahlt; Lesen, Schreiben, Rechnen etwa ab 7 bis 12 Jahren",
+     "Unterricht eintönig, viel Auswendiglernen, Schweigen, Körperstrafen waren üblich",
+     "Vornehme Kinder (auch Marcus, Tullia) erhielten Hausunterricht, ältere Schüler beim grammaticus",
+     "Schreiben auf Wachstafeln mit Griffel; Bücher waren Papyrusrollen in Behältern"
+    ],
+    "aufgaben": [
+     "1: Die abgebildeten Schreibutensilien benennen",
+     "2: Die Redewendung 'stilum vertere' (den Griffel umdrehen) mit Hilfe der Seite erklären und einen bekannten Vorgang erkennen"
+    ]
+   },
+   "seite_wg": 21,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Vokabeln amare, curare, ego, spectare, monere",
+     "methode": "Lernhilfe 'Paten': lateinische Wörter werden mit deutschen/italienischen Fremd- oder Lehnwörtern (Kur, Monument, Egoist, Spektakel, amore) verknüpft; Bild mit Schriftrolle und Bildschirm",
+     "erkenntnis": "Fremdwörter und Verwandte aus anderen Sprachen als Merkhilfe nutzen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Lateinische Paten den Wörtern zuordnen, Bedeutungen zuordnen",
+       "loesungsart": "Zuordnen, Ableiten"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Personalendungen aller Personen (-o/-m, -s, -t, -mus, -tis, -nt) im Präsens",
+     "methode": "Bild: Lehrer und Schüler in Sprechblasen mit Formen von rogare, audire, respondere und hervorgehobenen Endungen",
+     "erkenntnis": "Jede Person hat eine eigene Endung; Abweichung bei rogo (kein Bindevokal)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Endungen für ich, du, wir, ihr erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bildung beschreiben, Abweichung von rogo erklären",
+       "loesungsart": "Beschreiben, erklären"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Alle drei Verben konjugieren",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Akkusativ Singular (-am, -um, -em) und Akkusativ Plural (-as, -os, -a) sowie Kasus-Frage",
+     "methode": "Sätze links und rechts im Vergleich (Singular -> Plural), markierte Endungen",
+     "erkenntnis": "Akkusativ ist Objektkasus; Neutra haben Nom. = Akk.",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Übersetzung der Formen links und rechts erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Fragewort für die Formen angeben, Kasus nennen",
+       "loesungsart": "Fragen, benennen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Neue Endungen den Deklinationen zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Erklären, warum Neutra leicht zu merken sind",
+       "loesungsart": "Begründen (Nom. = Akk.)"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 4,
+   "seite_einstieg": 24,
+   "einstieg": {
+    "thema": "Religion und Götterverehrung der Römer: das Kapitol als religiöses Zentrum, Opfer und Tempel, Orakel und Weissagung. Ein Dialog zwischen Phila und Davus über Götter und Tempel führt Vokabeln (deus, dea, templum, timere) ein.",
+    "kernfakten": [
+     "Das Kapitol war religiöses Zentrum Roms; Haupttempel für Jupiter, Juno und Minerva",
+     "Römer verehrten viele Götter mit eigenen Zuständigkeiten (z. B. Venus, Neptun)",
+     "Opfer (Tiere) am Altar vor dem Tempel; Hausgötter (Penaten) in jeder Familie",
+     "Zukunftsdeutung durch Eingeweideschau, Vogelschau (auspicium), Orakel und Sibyllinische Bücher",
+     "Eine eigene Priesterschaft verwaltete die Weissagungen"
+    ],
+    "aufgaben": [
+     "1: Am Lageplan Roms im Buch das Kapitol und die anderen sechs Hügel zeigen und benennen",
+     "2: Die abgebildete Opferszene mit lateinischen Begriffen beschreiben"
+    ]
+   },
+   "seite_wg": 25,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Konsonantische Konjugation (colere) mit Bindevokal -i-/-u-",
+     "methode": "Kurzdialog Cicero/Marcus mit Formen von colere (col-i-t, col-i-s, col-u-nt, Imperative col-e, col-i-te), Trennstriche",
+     "erkenntnis": "Zwischen Stamm und Endung steht ein Bindevokal; Konjugationsname folgt dem Stammauslaut; nur eine Form (1. Sg.) ohne Bindevokal",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung von colere und Stamm nennen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Bezeichnung 'konsonantische Konjugation' begründen, Bildung mit a-/e-Konjugation vergleichen",
+       "loesungsart": "Begründen, vergleichen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Notwendigkeit des Bindevokals zwischen Stamm und Endung erklären",
+       "loesungsart": "Begründen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Form ohne Bindevokal nennen, fehlende Formen mit -i- bilden",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W1",
+     "eingefuehrt": "Verben emere, vendere, dicere, facere, cupere",
+     "methode": "Drei Bilder (Kauf, Opfer, Wunsch an Gott) mit je einem lateinischen Satz",
+     "erkenntnis": "Bedeutungen aus Bild und Satz erschließen; alle gehören zur konsonantischen Konjugation",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Markierte Verben den Bedeutungen zuordnen",
+       "loesungsart": "Zuordnen anhand der Bilder"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Infinitive der neuen Verben nennen",
+       "loesungsart": "Infinitiv bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Konsonantische Konjugation mit i-Erweiterung (capere, facere, cupere): faciunt, cupiunt",
+     "methode": "Formenreihe cupio, facio, cupiunt, faciunt; Lernformen (Infinitiv, 1. Sg.)",
+     "erkenntnis": "Manche Verben haben einen erweiterten Stamm; deshalb muss die 1. Sg. mitgelernt werden",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Formen bestimmen, Erweiterung des Stamms erklären",
+       "loesungsart": "Bestimmen, erklären"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Drei Lernformen von Verben vorlesen",
+       "loesungsart": "Vorlesen/Anwenden"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Begründen, warum die 1. Person Sg. mitgelernt wird",
+       "loesungsart": "Begründen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Reihenfolge der Kennungen G1, W1, G2 wie gedruckt; Seitenverweis 'S. 272' nur in Aufgabe 1 der Einstiegsseite."
+  },
+  {
+   "nr": 5,
+   "seite_einstieg": 28,
+   "einstieg": {
+    "thema": "Theater in Rom: Aufführungen mit Masken und Musik, Tragödie und Komödie, Schauspieler als Sklaven; ein Dialog 'Eine Komödie' zeigt eine Theaterszene mit Gespenst (larva). Abschnitt zum griechischen Erbe, Pompeiustheater, Amphitheater und Kolosseum.",
+    "kernfakten": [
+     "Zuschauer kamen zum Sehen (videre) der Aufführungen; Händler verkauften Essen und Getränke",
+     "Schauspieler trugen Masken (persona), die Rollen waren oft von Sklaven gespielt",
+     "Tragödie (ernst, meist griechische Sagen) und Komödie (zum Lachen, Streit Vater-Sohn)",
+     "Erstes steinernes Theater Roms: Pompeiustheater zu Ciceros Zeit",
+     "Später Amphitheater, bekanntestes ist das Kolosseum; Theater war Teil der 'Spiele' (auch Wagenrennen, Gladiatoren)"
+    ],
+    "aufgaben": [
+     "1: Das Mosaik beschreiben, die Masken zeigen und die dargestellte Situation erklären",
+     "2: Anhand zweier Abbildungen den Unterschied zwischen Theater und Amphitheater erläutern"
+    ]
+   },
+   "seite_wg": 29,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G (Kennung klein gedruckt, 1. Block)",
+     "eingefuehrt": "Konsonantische Deklination (Nom. Pl. -es, Akk. Sg. -em, Akk. Pl. -es) am Beispiel mercator, senator, gladiator, fur, clamor",
+     "methode": "Bildleiste mit Händlern/Senator/Gladiator/Dieb und Beispielsätzen mit hervorgehobenen Endungen",
+     "erkenntnis": "Eine weitere Deklination mit eigenen Endungen; Basisform ('Stamm') aus Nom. und Akk. ableiten",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung des markierten Substantivs erschließen, Basisform nennen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Bezeichnung 'konsonantische Deklination' begründen",
+       "loesungsart": "Begründen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Endungen für Nom. Pl., Akk. Sg., Akk. Pl. angeben",
+       "loesungsart": "Beobachten, auflisten"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bedeutung der übrigen neuen Wörter erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W/G (2. Block, Kennung klein gedruckt)",
+     "eingefuehrt": "Verb esse (sum, es, est, sumus, estis, sunt) und Komposita ad-esse, ab-esse",
+     "methode": "Dialog Cicero ruft die Kinder (Ubi estis? Hic sumus!) mit Formen; Beispielsätze Adsunt/Abest",
+     "erkenntnis": "esse hat unregelmäßige Formen; Präfixe ad-/ab- ändern die Bedeutung",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Infinitiv von est/sunt nennen, neue Formen bestimmen und übersetzen",
+       "loesungsart": "Bestimmen, übersetzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Vollständiges Konjugationsschema von esse bilden",
+       "loesungsart": "Tabelle/Formen bilden"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Imperativformen von esse (Sei froh!) prägen sich ein",
+       "loesungsart": "Einprägen, Verweis S. 190"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Bedeutung von adesse und abesse erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Bedeutung der Vorsilben ad- und ab- erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": "S. 190 (Grammatikteil, Imperativ von esse)"
+    }
+   ],
+   "unklar": "Die Kennungen (kleine Indexzahlen neben W/G) sind klein gedruckt und nicht sicher lesbar."
+  },
+  {
+   "nr": 6,
+   "seite_einstieg": 38,
+   "einstieg": {
+    "thema": "Das Forum Romanum als Zentrum des öffentlichen Lebens und der Macht in Rom: Gebäude, Rostra, Kurie, Vesta-Tempel mit Vestalinnen und Liktoren. Ein Dialog 'Tiro auf dem Forum' (Diebstahl, Liktor schafft Platz, Vestalin kommt) führt Vokabeln und Imperative ein. Abschnitt 'Das Forum verändert sich'.",
+    "kernfakten": [
+     "Das Forum lag in der Senke zwischen Palatin, Kapitol und Esquilin und war Marktplatz, Treffpunkt und Nachrichtenbörse",
+     "Kurie als Versammlungsort des Senats; Rostra als Rednerbühne, benannt nach Schiffsschnäbeln",
+     "Basiliken (z. B. Aemilia) als säulengeschmückte Geschäftsgebäude, zudem viele Tempel (Castor und Pollux, Vesta)",
+     "Vestalinnen hüteten die ewige Flamme und waren unverheiratet; ein Liktor mit Rutenbündel begleitete sie als Leibwächter",
+     "Die meisten erhaltenen Gebäude stammen aus der Kaiserzeit, weil das Forum oft abbrannte; Kaiser ließen Triumphbögen u. a. bauen"
+    ],
+    "aufgaben": [
+     "1: Die abgebildeten Gebäude mit Text, Plan im Einband und Ziffern in beiden Abbildungen benennen",
+     "2: Erklären, warum im Stadtplan-Forum mehr Gebäude zu sehen sind als in der Rekonstruktion (Zeitstrahl S. 274)",
+     "3: Auf S. 41 Liktor und Rostra zeigen und erklären, woran man sie erkennt"
+    ]
+   },
+   "seite_wg": 39,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Verben agere und mittere (konsonantische Konjugation)",
+     "methode": "Bildleiste mit Händler, Bauer, Schauspieler (Negotia agit, Bestiam agit, Fabulam agit) und drei Kurzdialoge zu mittere (Mitte me!)",
+     "erkenntnis": "Grundbedeutung 'in Bewegung setzen, ausführen' wird je nach Zusammenhang übersetzt; Konjugationszugehörigkeit erschließen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Konjugation von agere erschließen und passende Bedeutungen zuordnen",
+       "loesungsart": "Erschließen, zuordnen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Bedeutungen von mittere zuordnen und Konjugation erschließen",
+       "loesungsart": "Zuordnen, erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Dativ (Singular/Plural) und weitere Endungen: -o, -ae, -is, -i, -ibus",
+     "methode": "Wortgruppen nach 'Marcus appropinquat ...' mit Dativformen (Quinto et Rufo, Tulliae, templo, oratori, amicis, oratoribus), Fallfrage",
+     "erkenntnis": "Ein neuer Kasus mit eigenen Endungen; Fragewort wem?; Zuordnung zu den Deklinationen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Übersetzung der neuen Formen erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Fragewort angeben und Kasus nennen",
+       "loesungsart": "Benennen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Endungen nennen und Deklinationen zuordnen",
+       "loesungsart": "Zuordnen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Verb posse (possum, potes, potest ...) als Zusammensetzung pot- + esse",
+     "methode": "Durcheinander gewürfelte Formen von posse (pos-sum, pot-estis, pot-est ...) zum Ordnen",
+     "erkenntnis": "posse = pot- (fähig) + esse; vor s wird t zu s",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Formen in richtige Reihenfolge bringen und Bedeutungen angeben",
+       "loesungsart": "Ordnen, übersetzen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Regel formulieren, wann t zu s wird",
+       "loesungsart": "Regelformulierung"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennung G2 des dritten Blocks klein gedruckt, leichte Unsicherheit."
+  },
+  {
+   "nr": 7,
+   "seite_einstieg": 42,
+   "einstieg": {
+    "thema": "Wagenrennen im Circus Maximus: Aufbau der Rennbahn, Ablauf des Rennens, Ehrgeiz der Wagenlenker. Ein Text 'Der junge Wagenlenker Eutychus will den Sieg' führt Vokabeln (vincere, praemium, petere-nahe Begriffe) ein; ein Abschnitt zu den Rennvereinen und Farben.",
+    "kernfakten": [
+     "Circus Maximus zwischen Aventin und Palatin, ca. 600 m lang; Start auf ein Zeichen des Prätors",
+     "Wagenlenker (aurigae) fuhren mit Vierspännern, sieben Runden um die Wendemarke (meta); Zählung mit Eiern und Delphinen an der Spina",
+     "Sieger erhielt Preis und Ehre",
+     "Wagenlenker trugen Schutzhelm und Tunika; in der Kaiserzeit gab es Vereine (Weiße, Rote, Grüne, Blaue)",
+     "Fanatische Anhänger, Prügeleien, sogar Verhexung der Gegner"
+    ],
+    "aufgaben": [
+     "1: Die Abbildung (Mosaik) beschreiben und dabei lateinische Begriffe verwenden",
+     "2: Heutige Sportveranstaltungen nennen, mit denen sich Wagenrennen vergleichen lassen"
+    ]
+   },
+   "seite_wg": 43,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Verb petere (etwas erreichen wollen, erstreben)",
+     "methode": "Beispielsätze mit je anderem Objekt (Auriga praemium petit, metam petit, gladiator gladiatorem petit)",
+     "erkenntnis": "Eine Grundbedeutung wird situativ unterschiedlich übersetzt",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Zu jedem Satz eine passende Übersetzung von petere erschließen",
+       "loesungsart": "Erschließen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Genitiv Singular und Plural (-i, -ae, -is, -orum, -arum, -um)",
+     "methode": "Bild des Circus mit Beschriftungen (loci Romanorum, locus senatoris, loci aurigarum ...), markierte Endungen",
+     "erkenntnis": "Der Genitiv gibt Besitz/Zugehörigkeit an; eigene Endungen je Deklination",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Übersetzung der Formen erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Fragewort angeben und Kasus nennen",
+       "loesungsart": "Benennen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Genitiv-Endungen der a-, o- und konsonantischen Deklination angeben",
+       "loesungsart": "Auflisten"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Konsonantische Deklination: vox, senex, adulescens; Genitiv Plural -um/-ium",
+     "methode": "Szene mit Bild (Tullia im Circus) und Sätzen mit neuen Substantiven",
+     "erkenntnis": "Nominativ und Basisform stimmen bei diesen Substantiven oft nicht überein; deshalb Genitiv mitlernen; Abweichung -ium",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Bedeutung der neuen Wörter erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Nachweisen, dass Nominativ und Basisteil nicht übereinstimmen",
+       "loesungsart": "Beobachten, nachweisen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Begründen, warum die Lernform den Genitiv enthält",
+       "loesungsart": "Begründen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Kasus der beiden neuen Substantive nennen",
+       "loesungsart": "Benennen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Angeben, inwiefern die Form adulescentium abweicht",
+       "loesungsart": "Beobachten"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 8,
+   "seite_einstieg": 46,
+   "einstieg": {
+    "thema": "Gladiatoren als Stars der Arena: Herkunft, Waffen, Gladiatorenschulen, Ärzte, Kampfgattungen. Ein Dialog 'Rufus im Versteck' (Rufus fürchtet sich, Freunde sind bei den Gladiatoren) führt Vokabeln ein.",
+    "kernfakten": [
+     "Gladiatoren (Name von gladius, Schwert) kämpften zur Unterhaltung des Volks; fast nur Männer, meist Sklaven, manche freiwillig",
+     "Besseres Los als verurteilte Verbrecher, die in der Arena hingerichtet wurden; Gladiatoren wurden als Stars gefeiert und erhielten Preisgelder",
+     "In speziellen Schulen trainiert und von Ärzten versorgt (auch mit glühendem Eisen)",
+     "Kampfgattungen: Hoplomachus (Schwert, Lanze, runder Schild), Retiarius (Netz, Dreizack, Dolch), Secutor (Kurzschwert, eckiger Schild)",
+     "Kolosseum als größte Arena mit bis zu 50.000 Zuschauern"
+    ],
+    "aufgaben": [
+     "1: Die Abbildungen beschreiben und angeben, welche Arten von Gladiatoren zu erkennen sind"
+    ]
+   },
+   "seite_wg": 47,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Ablativ Singular und Plural (-a, -o, -e, -is, -ibus)",
+     "methode": "Satz mit markierter Form (gladio), Bildpaar Einzelkämpfer/Kämpfergruppe mit Waffen im Ablativ",
+     "erkenntnis": "Der Ablativ gibt hier das Mittel an; seine Endungen sind teils eindeutig, teils mit anderen Kasus gleich",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Satz übersetzen, angeben, was der Ablativ ausdrückt",
+       "loesungsart": "Übersetzen, erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Frage formulieren, mit der man nach dem Ablativ fragt",
+       "loesungsart": "Fragewort bilden"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Ablativ-Endungen der a-, o- und kons. Deklination nennen",
+       "loesungsart": "Auflisten"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Endungen nennen, die nur der Ablativ hat",
+       "loesungsart": "Auswählen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Endungen nennen, die auch andere Kasus haben",
+       "loesungsart": "Auswählen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W1",
+     "eingefuehrt": "Verb afficere (jemanden mit etwas versehen)",
+     "methode": "Ergänzungssätze mit verschiedenen Objekten im Ablativ (doloribus, honore, praemio) und gemeinsamem afficit",
+     "erkenntnis": "Grundbedeutung wird je nach Ergänzung unterschiedlich übersetzt",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Passende Übersetzungen zu afficere formulieren",
+       "loesungsart": "Übersetzen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Funktionen des Ablativs: Trennung, Grund, Mittel",
+     "methode": "Drei Sätze mit markiertem Ablativ (gladio, doloribus)",
+     "erkenntnis": "Ablativ hat mehrere Funktionen, die vom Zusammenhang abhängen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Sätze übersetzen und Ablative den Funktionen zuordnen",
+       "loesungsart": "Übersetzen, zuordnen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen W1/G2 klein gedruckt."
+  },
+  {
+   "nr": 9,
+   "seite_einstieg": 50,
+   "einstieg": {
+    "thema": "Kleidung der Römer: Tunika, Toga, Stola und ihre Bedeutung für den Stand einer Person; Amulett (bulla) als Schutz für Kinder. Ein Dialog 'Schnell nach Hause!' (Phila hilft Terentia beim Ankleiden) führt Vokabeln ein.",
+    "kernfakten": [
+     "Kleidung zeigte den gesellschaftlichen Stand (Bürger, Sklave, Beamter)",
+     "Tunika als Untergewand aus zwei Stoffstücken, mit Gürtel; Purpurstreifen kennzeichnen Senatoren",
+     "Nur Bürger durften die Toga tragen (halbrund, ca. 6 m lang), mit Hilfe eines Sklaven angelegt und nur zu besonderen Anlässen; weiß, mit Purpursaum bei hohen Beamten, Jungen trugen toga praetexta",
+     "Mit Volljährigkeit toga virilis; Amtsbewerber trugen die gebleichte toga candida (Fremdwort Kandidat)",
+     "Frauen trugen über der Tunika die Stola; Kinder trugen bis etwa 14 Jahre die bulla als Amulett gegen Unglück"
+    ],
+    "aufgaben": [
+     "1: Die auf den Abbildungen gezeigten Kleidungsstücke benennen",
+     "2: Das von toga candida abgeleitete deutsche Fremdwort nennen",
+     "3: Begründen, ob 'Kleider machen Leute' auch heute gilt (Meinung)"
+    ]
+   },
+   "seite_wg": 51,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G1",
+     "eingefuehrt": "Präpositionen mit Akkusativ und Ablativ (ad, per, post, ex, de, cum, sine, super) und Wortarten",
+     "methode": "Bildergeschichte (Gladiator auf dem Weg, Schule, Haus) mit farbig markierten Präpositionen (Blau = Akk., Rosa = Abl.) und Sprechblase",
+     "erkenntnis": "Präpositionen verlangen einen bestimmten Kasus; manche Wörter haben zwei Bedeutungen/Wortarten (z. B. post, cum)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Markierte Wörter übersetzen und Wortart angeben; Doppelbedeutungen finden",
+       "loesungsart": "Erschließen, bestimmen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Kasus nennen, den alle blau markierten Wörter verlangen",
+       "loesungsart": "Benennen (Akkusativ)"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Kasus nennen, den alle rosa markierten Wörter verlangen",
+       "loesungsart": "Benennen (Ablativ)"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Präpositionen in und sub mit zwei Kasus (wo? Ablativ / wohin? Akkusativ)",
+     "methode": "Vier Bildkarten mit Maus im Wirtshaus und Sätzen (in tabernam properat, in taberna ... petit, sub mensam fugit, sub mensa cenat), Fußnote zu mensa",
+     "erkenntnis": "Der Kasus bei in/sub unterscheidet Ort (wo) und Richtung (wohin)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bedeutung von in und sub erschließen und Kasus den Fragen wo/wohin zuordnen",
+       "loesungsart": "Erschließen, zuordnen"
+      }
+     ],
+     "verweise": "Fußnote mensa -> S. 16"
+    }
+   ],
+   "unklar": "Nur zwei Abschnitte auf der Seite (kein W und G2 getrennt); Kennung des ersten Blocks als W/G1 gelesen."
+  },
+  {
+   "nr": 10,
+   "seite_einstieg": 54,
+   "einstieg": {
+    "thema": "Sklaven in Rom: Besitz, Arbeit, Rechtlosigkeit, Behandlung durch die Herren und Wege in die Freiheit. Ein Text 'Ausgebremst!' zeigt die Freilassungsfeier für Tiro; Vokabeln wie libertas, libertus, patronus.",
+    "kernfakten": [
+     "Sklaven wurden gekauft; Preise hingen von Gesundheit, Aussehen und Ausbildung ab",
+     "Arbeit auf Feldern/im Bergwerk war hart, im Haushalt besser; gebildete Sklaven oft aus Griechenland (Arzt, Koch, Lehrer ...)",
+     "Rechtlich waren Sklaven 'Sachen', Herren durften strafen oder töten; Cicero und Tiro hatten ein fast freundschaftliches Verhältnis; Tiro erfand eine Kurzschrift",
+     "Freiheit durch Freikauf oder Freilassung (Symbol Filzkappe pilleus)",
+     "Freigelassene (liberti) wurden Bürger mit vollem Namen, blieben oft ihrem patronus verbunden"
+    ],
+    "aufgaben": [
+     "1: Zur Sklavenplakette eine Vermutung zu ihrer Funktion aufstellen",
+     "2: In Partnerarbeit eine kurze Szene (Sklave/Sklavin auf der Flucht, Auskunft an den Herrn) entwerfen und vorspielen"
+    ]
+   },
+   "seite_wg": 55,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "fortuna mit zwei Bedeutungen (Glück/Schicksal)",
+     "methode": "Ich-Text der Göttin Fortuna mit Bild, Beispiele im Kontext",
+     "erkenntnis": "Ein Wort kann mehrere Bedeutungen haben (Glück, Schicksal)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Beide Bedeutungen von fortuna erschließen",
+       "loesungsart": "Erschließen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Personalpronomen ego, tu, nos, vos und Formen (mihi, tibi, nobis, me, te, tecum)",
+     "methode": "Gegenüberstellung Sätze mit/ohne Pronomen, Sprechsituation Sklave/Sklavin",
+     "erkenntnis": "Pronomina stehen nur zur Betonung, da die Person im Prädikat steckt; Pronomen werden dekliniert; -cum angehängt",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Bedeutung von nos und vos erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Kasus der Pronomina in beiden Sätzen nennen",
+       "loesungsart": "Benennen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Erklären, warum Personalpronomina trotz Endungen verwendet werden",
+       "loesungsart": "Begründen (Betonung)"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Übersicht zu ego, tu und nos in allen Kasus erstellen",
+       "loesungsart": "Tabelle erstellen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Formen von vos entsprechend denen von nos bilden",
+       "loesungsart": "Analog bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Demonstrativ-/Personalpronomen is, ea, id (als 'er, sie, es' und 'dieser')",
+     "methode": "Bild (schlafende Sklavin, Herrin) mit lateinisch-deutschen Parallelsätzen, hervorgehobene Formen (ea, eam, eius)",
+     "erkenntnis": "is/ea/id vertritt ein schon genanntes Wort; Genitiv eius = 'sein/ihr'",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Latein und Deutsch vergleichen, Funktion von is, ea, id beschreiben",
+       "loesungsart": "Vergleichen, beschreiben"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Übrige Formen in der Grammatik nachschlagen, Deklination zuordnen",
+       "loesungsart": "Nachschlagen, zuordnen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Eine geeignete Übersetzung für die Genitivform erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": "Grammatikteil (Formen von is, ea, id)"
+    }
+   ],
+   "unklar": "Kennungen G1/G2 klein gedruckt."
+  },
+  {
+   "nr": 11,
+   "seite_einstieg": 64,
+   "einstieg": {
+    "thema": "Römische Thermen als öffentliche Bäder und Freizeitorte: Aufbau, Wasserversorgung durch Aquädukte, Heizung (Hypokausten), Angebote neben dem Baden. Dialog 'Thermen – ein Ort der Entspannung?' zwischen Tiro und einem Freund (Furcht, Freiheit).",
+    "kernfakten": [
+     "Nur wenige Privathäuser hatten eigene Bäder; öffentliche Thermen waren billig und für alle Schichten da",
+     "Kaiserzeitliche Thermen (z. B. Caracalla) waren riesig und luxuriös",
+     "Wasser kam über Aquädukte; Hypokausten wärmten Becken, Böden und Wände",
+     "Räume: Umkleide, Kaltbad (frigidarium), lauwarmer Raum (tepidarium), Warmbad (caldarium), Sauna, Schwimmbecken, Sportplatz (palaestra); Männer und Frauen getrennt",
+     "Zusätzlich Sport, Essen und Trinken, Bibliotheken"
+    ],
+    "aufgaben": [
+     "1: Römische Bäder mit heutigen Freizeitbädern vergleichen, Gemeinsamkeiten und Unterschiede nennen",
+     "2: Beschreiben, was man in den Thermen alles machen konnte"
+    ]
+   },
+   "seite_wg": 65,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1/G1",
+     "eingefuehrt": "Adjektive der a-/o-Deklination (magnus, parvus, bonus, malus) und KNG-Kongruenz, Stellung",
+     "methode": "Karikaturbild: kleiner Gladiator mit kleiner Tunika und großer Gladiator, Beschriftung mit Endungen; Beispielsätze mit bonus/malus",
+     "erkenntnis": "Adjektive richten sich in Kasus, Numerus, Genus nach dem Bezugswort; Stellung im Satz kann vom Deutschen abweichen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung von magnus/parvus erschließen und Wortart bestimmen",
+       "loesungsart": "Erschließen, bestimmen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Angeben, wonach sich die Endungen der neuen Wortart richten",
+       "loesungsart": "Regel erschließen (KNG)"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutungen 'gut'/'schlecht' den neuen Wörtern zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Stellung im lateinischen Satz mit dem deutschen Satz vergleichen",
+       "loesungsart": "Vergleichen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W2/G2",
+     "eingefuehrt": "Substantive/Adjektive auf -r (puer, vir, magister, pulcher, miser) mit abweichendem Basisteil",
+     "methode": "Beispielsätze mit hervorgehobenen r-Wörtern und Bildern (Venus/Vulcanus), Vergleich verschiedener Basisteile",
+     "erkenntnis": "Bei r-Wörtern fehlt das -us im Nominativ; Basisteil ist nicht immer gleich (puer/pueri, magister/magistri, pulcher/pulchra)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Wortart und Bedeutung der markierten Wörter erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Deklination der Wörter nennen und Basisteil angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Bedeutung von magister erschließen, Basisteil nennen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Unterschied zwischen puer und vir beschreiben",
+       "loesungsart": "Vergleichen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Bedeutungen von pulcher/miser zuordnen (unglücklich, schön)",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "j",
+       "taetigkeit": "Basisteil angeben, Unterschied von pulcher und miser beschreiben",
+       "loesungsart": "Beobachten, beschreiben"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen mit Indexzahl klein gedruckt (W1/G1, W2/G2 vermutet)."
+  },
+  {
+   "nr": 12,
+   "seite_einstieg": 68,
+   "einstieg": {
+    "thema": "Wohnen im alten Rom: Mietshäuser (insulae) für die Masse, Stadthaus (domus) mit Atrium für Wohlhabende. Dialog 'Tratsch im Treppenhaus' (zwei Nachbarinnen über Cratinus, der Wein trinkt und den Streit sucht) führt Vokabeln ein.",
+    "kernfakten": [
+     "Rom war zu Ciceros Zeit Millionenstadt; die meisten wohnten in mehrstöckigen Mietshäusern (insula), eng und oft schlecht gebaut, Einsturzgefahr",
+     "Im Erdgeschoss Läden und Gaststätten (tabernae)",
+     "Stadthaus: Eingangsbereich (vestibulum), Atrium mit Lichtöffnung und Regenbecken (impluvium), Schlafzimmer, Speisezimmer, Innenhof mit Garten",
+     "Bessere und schlechtere Wohngegenden; vornehm war der Palatin (Ciceros Haus), später Kaiserpaläste (Wort 'Palast')"
+    ],
+    "aufgaben": [
+     "1: Das Bild auf S. 15 beschreiben und dabei Begriffe aus dem Sachtext verwenden"
+    ]
+   },
+   "seite_wg": 69,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Verb quaerere (suchen, fragen) mit Wortfeldbegriffen Synonym/Antonym",
+     "methode": "Kurzszene mit Bild (Marcus, Quintus fragen nach Cratinus' Wohnung) und Sprechblase 'Ubi Cratinus habitat?'",
+     "erkenntnis": "quaerere hat je nach Konstruktion verschiedene Bedeutungen; Synonyme und Antonyme erkennen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Neue Verben den Bedeutungen suchen/fragen - finden zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Synonym und Antonym anhand von quaerere/invenire/rogare erklären",
+       "loesungsart": "Begriffe erklären"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Relativpronomen qui, quae, quod und Relativsatz",
+     "methode": "Zwei Hauptsätze werden gegenüberstellt und zu Hauptsatz + Relativsatz verbunden, mit farbiger Hervorhebung und deutscher Übersetzung (Lücke beim Relativpronomen); zusätzlich Beispielkasten mit Relativpronomen in verschiedenen Kasus",
+     "erkenntnis": "Relativpronomen stimmt in Numerus und Genus mit dem Bezugswort überein, der Kasus ergibt sich aus dem Relativsatz",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Zweiten Satz mit dem ersten vergleichen, Satzart bestimmen, Übersetzung des neuen Worts erschließen",
+       "loesungsart": "Vergleichen, erschließen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Angeben, wonach sich Numerus und Genus richten",
+       "loesungsart": "Regel erschließen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Kasus des Relativpronomens übersetzen und bestimmen",
+       "loesungsart": "Übersetzen, bestimmen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Formen im Grammatikteil nachschlagen, Deklinationen zuordnen",
+       "loesungsart": "Nachschlagen, zuordnen"
+      }
+     ],
+     "verweise": "Grammatikteil (Formen des Relativpronomens)"
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Pluralformen von qui, quae, quod",
+     "methode": "Gruppe von Bausteinen (quorum, quarum, quorum / quibus / quos, quas, quae ...) zum Sortieren",
+     "erkenntnis": "Pluralformen des Relativpronomens nach Kasus ordnen und der Deklination zuordnen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Bausteine nach Kasus ordnen und Deklination zuweisen",
+       "loesungsart": "Ordnen, zuordnen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen G1/G2 klein gedruckt."
+  },
+  {
+   "nr": 13,
+   "seite_einstieg": 72,
+   "einstieg": {
+    "thema": "Cicero als Senator und das Patron-Klienten-Verhältnis: Rechte der Senatoren, morgendliche Begrüßung (salutatio), gegenseitiger Nutzen. Dialog 'Eine geheime Botschaft für den großen Redner Cicero' (ein Klient bittet um eine Rede gegen einen Gladiator-Verbrecher). Abschnitt zur römischen Stundenzählung.",
+    "kernfakten": [
+     "Senat = oberster Rat; Senator wurde, wer ein wichtiges Staatsamt innehatte; Vorrechte (Ehrensitze, Tunika mit breitem Purpurstreifen, rote Schuhe)",
+     "Klienten suchten morgens ihren Patron zur salutatio auf, warteten im Atrium und begleiteten ihn später in der Öffentlichkeit",
+     "Patron half in Anliegen, Klienten spendeten Beifall und warben bei Wahlen",
+     "Tag und Nacht waren in je 12 Stunden geteilt, die je nach Jahreszeit länger oder kürzer waren (Sonnenuhr); längster Tag etwa 15 heutige Stunden"
+    ],
+    "aufgaben": [
+     "1: Redensart 'Manus manum lavat' erklären (Patron/Klient) und mögliche Probleme für den Staat entwickeln",
+     "2: Erklären, warum ein Termin 'zur 2. Stunde' im Sommer früher lag als im Winter"
+    ]
+   },
+   "seite_wg": 73,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1",
+     "eingefuehrt": "animus mit mehreren Bedeutungen (Geist, Sinn, Gesinnung, Mut)",
+     "methode": "Sätze der Klienten über Ciceros animus, mit Herz-Symbolen als Lücke",
+     "erkenntnis": "Ein lateinisches Wort deckt mehrere deutsche Bedeutungen ab, die sich aus dem Kontext ergeben",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Zu jeder Lücke den passenden deutschen Begriff für animus ergänzen",
+       "loesungsart": "Einsetzen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "W2",
+     "eingefuehrt": "Verb pergere (weitergehen, fortsetzen)",
+     "methode": "Kurze Aufforderung an den verschlafenen Senator mit Imperativ (Perge!)",
+     "erkenntnis": "Konjugation und Bedeutung aus Form und Situation erschließen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Konjugation von pergere bestimmen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Bedeutungen weitermachen/aufbrechen/fortsetzen zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Treffende Übersetzung für 'Perge narrare!' formulieren",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Perfekt (aktiv) der a-, e-, i- und kons. Konjugation: Stamm und Perfektendungen -i, -isti, -it, -imus, -istis, -erunt",
+     "methode": "Formenlisten (1) mit v-Perfekt und (2) mit u-Perfekt, farbig Stamm/Signal/Endung; Beispielübersetzungen",
+     "erkenntnis": "Das Perfekt hat einen eigenen Stamm (Signal -v-/-u-) und besondere Endungen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Konjugation der Perfektformen angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Signal im Perfektstamm nennen, Gruppen in (1) und (2) unterscheiden",
+       "loesungsart": "Beobachten"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Endungen den Personen zuordnen, Formen ordnen und übersetzen",
+       "loesungsart": "Zuordnen, übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Weitere Perfektbildungen (Stammformen), Perfekt von posse und esse",
+     "methode": "Formenreihen colu-it, arcessiv-imus, petiv-i, cupiv-erunt; potu-it, fu-imus",
+     "erkenntnis": "Perfektstämme sind verschieden gebildet; deshalb Stammformen (petere, peto, petivi) lernen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Konjugation der Verben und Art des Perfektstamms angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Erklären, warum bei Verben die Stammformen mitgelernt werden",
+       "loesungsart": "Begründen"
+      },
+      {
+       "buchstabe": "j",
+       "taetigkeit": "Perfektstamm von posse und esse angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "k",
+       "taetigkeit": "Mit den Perfektendungen übrige Formen bilden",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen mit Indexzahl klein gedruckt (W1/W2/G1/G2 vermutet)."
+  },
+  {
+   "nr": 14,
+   "seite_einstieg": 76,
+   "einstieg": {
+    "thema": "Ehe bei den Römern: frühe, von den Eltern arrangierte Heirat; Stellung der Frau als Ehefrau und Hausherrin (matrona); Hochzeitsbräuche. Dialog 'Ciceros Geschenk für Marcus und Quintus' (Abendessen als Geschenk, quia-Sätze).",
+    "kernfakten": [
+     "Ehen wurden früh aus Macht- oder Geldinteressen der Familien gestiftet; Mädchen galt danach als erwachsene Frau",
+     "Ehefrau (coniunx) dem Vater bzw. Ehemann unterstellt, war aber Autoritätsperson im Haus: Aufsicht über Haussklaven, Gastmähler, eigenes Vermögen (matrona)",
+     "Terentia unterstützte Cicero auch bei seinen öffentlichen Aufgaben; Ehe Quintus/Pomponia war nicht harmonisch",
+     "Hochzeit: feuerfarbener Brautschleier (nubere = verhüllen, daher nur von der Frau gesagt), Prozession, Braut über die Schwelle getragen, Formel 'Ubi tu Gaius, ibi ego Gaia', Festmahl"
+    ],
+    "aufgaben": [
+     "1: Beschreiben, wie sich das Paar auf dem Bild darstellen lässt, und mit den Informationen aus dem Text vergleichen",
+     "2: Aus der Sicht eines Römers/einer Römerin zur heutigen freien Partnerwahl Stellung nehmen"
+    ]
+   },
+   "seite_wg": 77,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1",
+     "eingefuehrt": "velle, nolle, malle (wollen, nicht wollen, lieber wollen)",
+     "methode": "Dreispaltige Tabelle mit Elementen non und magis, die Bedeutung des Verbs aus dem Zusammenhang erschließen lassen",
+     "erkenntnis": "nolle = non + velle, malle = magis + velle",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Verben den Bedeutungen zuordnen mit Hilfe der Elemente rechts",
+       "loesungsart": "Zuordnen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Präsensformen von velle, nolle, malle",
+     "methode": "Streitgespräch (Bild mit sechs Sprechblasen) mit hervorgehobenen Formen (volo, vis, vult, volumus, vultis, volunt usw.)",
+     "erkenntnis": "Unregelmäßige Formen der drei Verben; Person und Numerus an der Endung erkennen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Markierte Formen dem Verb zuordnen, Person und Numerus bestimmen",
+       "loesungsart": "Zuordnen, bestimmen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Imperativ nolle (noli, nolite) und Perfekt von velle, nolle, malle",
+     "methode": "Beispielsatz mit noli clamare!, dazu Formenreihe voluimus - volui - maluerunt - noluit - noluistis - maluisti",
+     "erkenntnis": "Verbot mit noli + Infinitiv; Perfekt wird regelmäßig mit -u- gebildet",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Passende Übersetzung für noli formulieren und Sätze übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Erklären, wie das Perfekt von velle, nolle, malle gebildet wird",
+       "loesungsart": "Regel formulieren"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Fehlende Formen ergänzen",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen mit Indexzahl klein gedruckt."
+  },
+  {
+   "nr": 15,
+   "seite_einstieg": 80,
+   "einstieg": {
+    "thema": "Die Griechen in Italien (Magna Graecia) und Rom als Hauptstadt der Welt. Dialog 'Eine Reise zu Ciceros Villa bei Cumae' (Grammaticus informiert über Cumae, erste griechische Kolonie in Italien, Riesen). Abschnitt 'Rom - caput mundi' mit dem Straßennetz.",
+    "kernfakten": [
+     "Magna Graecia: Süditalien und Sizilien, seit dem 8./7. Jh. v. Chr. von Griechen besiedelt (Neapel, Tarent, Syrakus)",
+     "Kolonie hatte alles einer griechischen Stadt: Tempel, Theater, Sportstätten",
+     "Griechische Kultur beeinflusste die Römer stark; Kultur blieb dort lange griechisch, Tempel in Paestum und Agrigent noch heute zu sehen",
+     "Rom als caput mundi, Zentrum des Imperiums; gutes Straßennetz (z. B. Via Appia nach Brundisium)"
+    ],
+    "aufgaben": [
+     "1: Die Frage des Grammaticus nach den Giganten durch Recherche beantworten",
+     "2: Das Sprichwort 'Alle Wege führen nach Rom' anhand der Seite und der Straßenkarte im Einband erklären"
+    ]
+   },
+   "seite_wg": 81,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Vokabeln caelum, terra, mons altus, aqua alta, conspicere, iter",
+     "methode": "Landschaftsbild mit beschrifteten lateinischen Begriffen und Kurzsatz; Adjektiv altus (hoch/tief)",
+     "erkenntnis": "Das Adjektiv altus bedeutet je nach Bezugswort 'hoch' oder 'tief'; Genus von mons",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Auf Deutsch angeben, was Marcus und Quintus alles sehen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Basisteil und Genus von mons nennen",
+       "loesungsart": "Benennen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Besondere Bedeutung des Adjektivs altus erklären",
+       "loesungsart": "Erklären"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Perfektbildung: Reduplikationsperfekt (cucurrit) und s-Perfekt (accessit, conspexit, quaesivit)",
+     "methode": "Gegenüberstellung Präsens-Satz und Perfekt-Erzählung der Mutter (Sprechblase) zum Versteckspiel in Paestum",
+     "erkenntnis": "Perfektstämme werden auf verschiedene Weisen gebildet (Reduplikation, -s-)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Konjugation der markierten Prädikate nennen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Präsens- und Perfektstamm angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Bildungsarten mit Fachbegriffen Reduplikations- und s-Perfekt benennen und begründen",
+       "loesungsart": "Zuordnen, begründen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Perfektbildung: Dehnungsperfekt (invenit, fecit) und Perfekt ohne Veränderung (comprehendit, reprehendit)",
+     "methode": "Fortsetzung der Geschichte mit Präsens/Perfekt-Paaren in Sprechblase",
+     "erkenntnis": "Weitere Perfektbildungstypen; Stammvokal wird gelängt oder bleibt gleich",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Konjugation der markierten Prädikate nennen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Präsens- und Perfektstamm angeben",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Bildungsarten Dehnungsperfekt und Stammperfekt zuordnen und begründen",
+       "loesungsart": "Zuordnen, begründen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennung G2 des dritten Blocks klein gedruckt."
+  },
+  {
+   "nr": 16,
+   "seite_einstieg": 92,
+   "einstieg": {
+    "thema": "Die Entstehung der Welt nach griechisch-römischem Mythos: vom Chaos über Gaia, Uranos, Titanen bis zu Jupiter und seinen Geschwistern; Mythos als Erklärung der Welt. Text 'Ein Titan hilft den Menschen' (Prometheus bringt Feuer).",
+    "kernfakten": [
+     "Kosmos (Ordnung) entstand aus dem Chaos; Erdmutter Gaia bringt Meer und Himmel (Uranos) hervor, dann Giganten und Titanen",
+     "Titan Saturn stürzt Vater, verschlingt seine Kinder; Rhea rettet Jupiter, der Saturn entmachtet und die Titanen in den Tartarus verbannt",
+     "Herrschaft geteilt: Neptun Meer, Pluto Unterwelt, Jupiter Himmel/Oberherrschaft",
+     "Mythos = mündlich überlieferte Geschichten; Römer übernahmen griechische Mythen, daher oft griechischer und lateinischer Götter-Name",
+     "Stammbaum der Götter als Schaubild"
+    ],
+    "aufgaben": [
+     "1: Abstammung von Minerva, Merkur und Vulcanus im Internet recherchieren",
+     "2: Weltentstehung in der Bibel beschreiben und mit Griechen/Römern vergleichen"
+    ]
+   },
+   "seite_wg": 93,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Vokabeln generare/gignere-nahe Begriffe, nescire, vita, pax, vivere, voluntas, bellum, velle (Wortfeldübung)",
+     "methode": "Wolke aus Chaos-Steinen mit Wörtern; Kästchen mit Vorgaben (Antonym, Synonym, Wortfamilie) zur Ordnungsbildung",
+     "erkenntnis": "Wörter durch Beziehungen (Gegenteil, Gleichbedeutung, Wortfamilie) ordnen und merken",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Vier bekannte und vier neue Wörter in Kastenvorgaben einordnen",
+       "loesungsart": "Zuordnen/Ergänzen (Lückentext)"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Imperfekt (-ba-), Formen mit Signal -ba-",
+     "methode": "Prometheus-Text mit Silbentrennung der Formen (specta-ba-m, cupi-eba-m, habe-ba-nt, nesci-eba-nt), deutsche Übersetzung mit Präteritum; zweiter Satzpaarvergleich Imperfekt vs. Perfekt (diu / subito)",
+     "erkenntnis": "Imperfekt-Signal -ba-; Präteritum; Imperfekt für dauernde, Perfekt für punktuelle Handlung",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Das gemeinsame Signal der Imperfektformen nennen, Präteritum erkennen",
+       "loesungsart": "Beobachten"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Formen in Bausteine zerlegen, je nach Konjugation",
+       "loesungsart": "Analysieren"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Die einzige abweichende Personalendung nennen",
+       "loesungsart": "Beobachten"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Den Text übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "spectare und nescire im Imperfekt konjugieren",
+       "loesungsart": "Formen bilden"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Gebrauch des Imperfekts im Gegensatz zum Perfekt erschließen",
+       "loesungsart": "Erschließen (Funktionsvergleich)"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Imperfekt von esse und posse (eram, poteram)",
+     "methode": "Gespräch Prometheus-Epimetheus-Menschen in Sprechblasen mit hervorgehobenen Imperfektformen",
+     "erkenntnis": "esse/posse bilden das Imperfekt mit era-/potera-",
+     "teilaufgaben": [
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Verben der Imperfektformen bestimmen, Bildung beschreiben, Sätze übersetzen",
+       "loesungsart": "Bestimmen, beschreiben, übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Wortliste in der W-Wolke teilweise schwer lesbar (nur einige Wörter sicher: nescire, vivere, voluntas, bellum, vita, pax, velle)."
+  },
+  {
+   "nr": 17,
+   "seite_einstieg": 96,
+   "einstieg": {
+    "thema": "Verhältnis zwischen Göttern und Menschen: Götter als Teil des Alltags, Pflicht zur Anerkennung ihrer Macht, Bestrafung von Hochmut (Hybris), Unterwelt mit Cerberus, Strafen (Sisyphus, Tantalus, Prometheus). Text 'König Sisyphus und der Tod'.",
+    "kernfakten": [
+     "Götter hielten jeweils in ihrem Bereich die Macht; religiöse Feste und viele Alltagshandlungen waren mit Opfern/Gebeten verbunden",
+     "Menschen müssen die Macht der Götter anerkennen, sonst setzen sie sie zum Schaden ein (Jupiter schleudert Blitze, Neptun Seesturm)",
+     "Hochmut (Hybris) wird im Mythos bestraft; nach dem Tod gehen Frevler an die Götter der Unterwelt zur ewigen Strafe",
+     "Unterwelt: finsterer Ort, vom dreiköpfigen Hund Cerberus bewacht; Sisyphus und Tantalus erleiden ewige Strafen",
+     "Prometheus wurde als Titan zu einer ewigen Strafe auf Erden verurteilt (Adler frisst Leber)"
+    ],
+    "aufgaben": [
+     "1: Die Begriffe 'Sisyphusarbeit' und 'Tantalusqualen' erklären (Eigennamenverzeichnis)"
+    ]
+   },
+   "seite_wg": 97,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Substantiv vis (Kraft, Gewalt, Menge) mit unregelmäßiger Deklination",
+     "methode": "Cerberus-Bild mit Beschriftung der drei Singularformen (vis, vim, vi); Beispielsätze mit Fußnote saxum",
+     "erkenntnis": "Drei Buchstaben, drei Singularformen, drei Bedeutungen; im Plural vollständige Deklination",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen den Sätzen zuordnen und Kasus bestimmen",
+       "loesungsart": "Zuordnen, bestimmen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Plural von vis deklinieren (vires, virium ...)",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "AcI mit Infinitiv Präsens (Videor Sisyphum laborare) und Zeitverhältnis gleichzeitig",
+     "methode": "Satzreihe (1)-(3) mit Markierung des Akkusativs + Infinitiv; Gegenüberstellung lateinischer Sätze und deutscher Übersetzung (sehen, dass ...) in Präsens/Präteritum",
+     "erkenntnis": "Akkusativ + Infinitiv wird als dass-Satz übersetzt; Infinitiv Präsens = gleichzeitig zum Prädikat, Zeit der Übersetzung folgt dem Prädikat",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Satz (1) und (2) übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Passende Übersetzung für Satz (3) erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Beschreiben, wie sich die markierten Formen im Deutschen ändern",
+       "loesungsart": "Beschreiben"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Erklären, wie die deutsche Zeit zu wählen ist, und mit dem Latein vergleichen",
+       "loesungsart": "Erklären, vergleichen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Dativus possessivus (esse + Dativ)",
+     "methode": "Zwei gleichbedeutende Sätze (Dei magnam potentiam habent / Deis magna potentia est)",
+     "erkenntnis": "esse + Dativ drückt Besitz aus",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Unterschied der Formulierung erklären, passende Übersetzung für esse + Dativ finden",
+       "loesungsart": "Vergleichen, übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Die AcI-Bezeichnung ist auf der Seite nicht ausdrücklich gedruckt (nur Beschreibung der Konstruktion)."
+  },
+  {
+   "nr": 18,
+   "seite_einstieg": 100,
+   "einstieg": {
+    "thema": "Herkules als Held: seine Taten im Dienst des Königs Eurystheus (Löwe von Nemea, Hydra, Eber, Stymphalische Vögel, Augiasställe, Rosse des Diomedes) und seine Rolle als Vorbild und Menschenfreund. Text 'Der König im Fass' (Eurystheus versteckt sich vor dem Eber).",
+    "kernfakten": [
+     "Herkules musste für Eurystheus Arbeiten verrichten und Ungeheuer unschädlich machen",
+     "Löwenfell als Zeichen nach dem Sieg über den Nemeischen Löwen; Neffe Iolaos half gegen die Hydra",
+     "Weitere Taten: Erymanthischer Eber, stymphalische Vögel, Ställe des Augias, Rosse des Diomedes",
+     "In der Antike galt Herkules als Wohltäter der Menschen, neben Prometheus als großer Menschenfreund; heute Muster des starken Mannes"
+    ],
+    "aufgaben": [
+     "1: Erklären, was mit 'Herkulesaufgaben' gemeint ist",
+     "2: Die beiden Bilder beschreiben und erklären"
+    ]
+   },
+   "seite_wg": 101,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Zahl-/Mengenwörter unus, pauci, nonnulli, multi; hora, saeculum",
+     "methode": "Wortreihe nach Menge, Comic mit Eurystheus im Fass und Gespräch der Frau",
+     "erkenntnis": "Mengenadjektive ordnen sich auf einer Skala; hora/saeculum Zeitbegriffe",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung von pauci erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Für hora und saeculum aus vorgegebenen Bedeutungen die richtige wählen",
+       "loesungsart": "Auswählen (Multiple Choice)"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Infinitiv Perfekt Aktiv (superavisse) und Zeitverhältnis vorzeitig beim AcI",
+     "methode": "Satzpaare (1) Infinitiv Präsens vs. (2) Infinitiv Perfekt, zweite Gruppe mit audit/audivit; Denkblasen-Bild Eurystheus denkt an Hydra",
+     "erkenntnis": "Infinitiv Perfekt (-isse) drückt Vorzeitigkeit zum Prädikat aus",
+     "teilaufgaben": [
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Stamm von superavisse nennen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Satz (1) mit (2) vergleichen, Bedeutung des neuen Infinitivs erschließen",
+       "loesungsart": "Vergleichen, erschließen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Entsprechende Sätze mit vorzeitiger Handlung übersetzen",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Akkusativ der Zeitdauer (multas horas)",
+     "methode": "Ein Beispielsatz mit hervorgehobenem Zeitausdruck",
+     "erkenntnis": "Akkusativ ohne Präposition antwortet auf 'wie lange?'",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Satz zunächst ohne den markierten Ausdruck übersetzen",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Übersetzung für den markierten Akkusativ finden, Frage benennen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 19,
+   "seite_einstieg": 104,
+   "einstieg": {
+    "thema": "Herkules' Vorgeschichte: Heldentaten als Strafe/Auftragsarbeit, Junos Hass, Wahnsinnsanfall und Tötung der eigenen Familie, zwölf Jahre Dienst bei Eurystheus, spätere Aufnahme in den Olymp. Text 'Ein frostiger Empfang für Herkules'.",
+    "kernfakten": [
+     "Herkules, Sohn Jupiters und der Alkmene, wird von Juno verfolgt",
+     "Als Kleinkind überlebt er Anschläge; jähzornig, erschlägt seinen Lehrer Linus",
+     "Juno stürzt ihn in Wahnsinn, er tötet Frau und Kinder; zur Buße zwölf Jahre Dienst bei Eurystheus",
+     "Nach den zwölf Aufgaben weitere Taten; tödliches Gewand vom Kentauren Nessus, Verbrennung auf Scheiterhaufen, Aufnahme unter die Götter, Versöhnung mit Juno"
+    ],
+    "aufgaben": [
+     "1: Erläutern, was einen Helden ausmacht; Beispiel aus dem eigenen Umfeld",
+     "2: Herkules mit Helden aus Büchern oder Filmen vergleichen",
+     "3: Das Bild beschreiben und Vermutungen zur dargestellten Situation entwickeln (Lesetext gibt mehr Info)"
+    ]
+   },
+   "seite_wg": 105,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Adjektive ingens, celer, mortalis, acer, omnis, incredibilis",
+     "methode": "Erzähltext 'Der Augiasstall' mit hervorgehobenen lateinischen Adjektiven im deutschen Text",
+     "erkenntnis": "Bedeutungen aus dem Zusammenhang erschließen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutungen der lateinischen Adjektive erschließen",
+       "loesungsart": "Erschließen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Adjektive der konsonantischen Deklination (i-Stämme): ingens, mortalis, acer; Genus-Formen, Abl. -i, Gen. Pl. -ium",
+     "methode": "Beispielsätze in Gruppen (1)-(3) mit farbiger Markierung; Vergleich der Formen, Hinweis auf Wortverzeichnis",
+     "erkenntnis": "Eine Adjektivgruppe nach der kons. Deklination mit ein-, zwei- und dreiendigen Formen; Abweichung bei einzelnen Formen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Markierte Adjektive nach KNG bestimmen, Besonderheit nennen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Formen nach KNG bestimmen und Unterschied zu (1) nennen",
+       "loesungsart": "Bestimmen, vergleichen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Erklären, warum Wörter im Wortverzeichnis nach Mustern erscheinen",
+       "loesungsart": "Begründen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Deklination der neuen Adjektive und abweichende Form angeben",
+       "loesungsart": "Bestimmen"
+      }
+     ],
+     "verweise": "Wortverzeichnis (Muster ingens, ingentis / mortalis, mortale / acer, acris, acre)"
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Zahlwörter 1-12 (Kardinal- und Ordinalzahlen)",
+     "methode": "Zahlenreihe mit Flaggen (Italien: Zahlen, Frankreich: Ordnungszahlen) zum Erschließen über romanische Sprachen",
+     "erkenntnis": "Lateinische Zahlen lassen sich über Italienisch und Französisch ableiten",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Mit italienischen Zahlen alle lateinischen Zahlen 1-12 benennen",
+       "loesungsart": "Ableiten, zuordnen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Lateinische Ordnungszahlen 1.-5. mit Hilfe des Französischen ordnen",
+       "loesungsart": "Ordnen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": ""
+  },
+  {
+   "nr": 20,
+   "seite_einstieg": 108,
+   "einstieg": {
+    "thema": "Der Anlass des Trojanischen Krieges: Streit der Göttinnen um den goldenen Apfel, Urteil des Paris, Entführung Helenas. Dialog 'Wird Helena schwach?' (Paris wirbt um Helena). Abschnitt 'Das historische Troja' mit Schliemann.",
+    "kernfakten": [
+     "Trojanischer Prinz Paris soll als Schiedsrichter entscheiden, welche Göttin (Juno, Minerva, Venus) die Schönste ist",
+     "Venus verspricht ihm die schönste Frau; Paris entscheidet für Venus, Juno und Minerva schwören Troja Rache",
+     "Paris entführt Helena, die Frau des Menelaus; Agamemnon ruft Griechenland zum Krieg",
+     "Historisches Troja: Heinrich Schliemann entdeckte eine antike Stadt, 'Schatz des Priamus'",
+     "Redewendungen: Zankapfel, schön wie Helena"
+    ],
+    "aufgaben": [
+     "Redewendungen 'Das ist der Zankapfel', 'schön wie Helena' erklären"
+    ]
+   },
+   "seite_wg": 109,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1/G1",
+     "eingefuehrt": "Possessivpronomina (meus, tuus, noster, vester) und reflexives suus; eius",
+     "methode": "Zwei Sprechblasen (Menelaus, Griechen) mit hervorgehobenen Pronomina; Parallelsätze Latein/Deutsch mit Sprechsituation",
+     "erkenntnis": "suus bezieht sich auf das Subjekt (reflexiv), eius auf eine andere Person; Latein ist hier eindeutiger als Deutsch",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Neue Wörter den Bedeutungen mein, dein, unser, euer zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Zwei verschiedene deutsche Ausdrücke für suus nennen",
+       "loesungsart": "Übersetzen/Benennen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Erklären, inwiefern die Pronomina im Gegensatz zum Deutschen eindeutig sind",
+       "loesungsart": "Vergleichen, begründen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Reflexivpronomen se, sibi (3. Person)",
+     "methode": "Bild Helena mit Spiegel (speculum), Satz mit hervorgehobenem se/sibi",
+     "erkenntnis": "Reflexivpronomen bezieht sich auf das Subjekt des Satzes",
+     "teilaufgaben": [
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Richtige Übersetzungen für die hervorgehobenen Pronomina finden",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Reflexivpronomen im AcI (se vs. eum)",
+     "methode": "Deutscher Satz (1) vs. lateinische Sätze (2) mit se und (3) mit eum",
+     "erkenntnis": "Reflexiv se = Subjekt des Hauptsatzes; eum = andere Person; im Latein eindeutig",
+     "teilaufgaben": [
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Angeben, wen das markierte Personalpronomen meinen kann",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Deutschen mit lateinischen Sätzen vergleichen, Eindeutigkeit erklären",
+       "loesungsart": "Vergleichen, begründen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Auf der Einstiegsseite gibt es nur eine unnummerierte Aufgabe. Kennungen klein gedruckt."
+  },
+  {
+   "nr": 21,
+   "seite_einstieg": 112,
+   "einstieg": {
+    "thema": "Die Irrfahrt des Odysseus nach dem Fall Trojas: Abenteuer mit Kirke, Kalypso, Sirenen, Skylla und Charybdis, Polyphem; Heimkehr nach Ithaka. Text 'In der Höhle des Kyklopen' (Odysseus' List). Abschnitt zu Homers Odyssee.",
+    "kernfakten": [
+     "Nach zehn Jahren Belagerung erobern die Griechen dank der List des Odysseus Troja",
+     "Die Götter erlauben die Heimkehr nach Ithaka (zu Penelope) lange nicht; Odysseus erlebt viele Abenteuer",
+     "Begegnungen: Kirke, Nymphe Kalypso, Sirenen, Skylla und Charybdis, einäugiger Polyphem",
+     "Schiffbruch bei den Phäaken, Erzählung seiner Irrfahrten; Homers Epos Odyssee überliefert die Geschichte",
+     "In Ithaka musste sich Odysseus gegen Männer durchsetzen, die Penelope heiraten wollten"
+    ],
+    "aufgaben": [
+     "1: Redewendungen 'die Wahl zwischen Skylla und Charybdis' und 'der Weg war eine wahre Odyssee' erklären",
+     "2: Gründe sammeln, warum Odysseus am Ende des Lateintextes seinen Plan ändert; Fortsetzung recherchieren und erläutern, welche Szene das Bild zeigt"
+    ]
+   },
+   "seite_wg": 113,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W/G1",
+     "eingefuehrt": "Verb ire (gehen) und Komposita (redire, praeterire, inire, adire, abire, subire); Präsens, Imperfekt, Imperativ von ire",
+     "methode": "Inselbild mit Odysseus und Pfeilen mit Komposita (Ithaka, redire, praeterire, inire, adire, abire); drei Formengruppen zum Ordnen",
+     "erkenntnis": "ire hat unregelmäßige Formen; bekannte Präfixe erschließen Komposita; Unterschied bei 1. Sg. und 3. Pl.; Imperfekt ibam; Imperativ i, ite",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung der Komposita mithilfe bekannter Präfixe erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Zwei neue Präfixe den Bedeutungen vorbei-/zurück- zuordnen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Übertragene Bedeutung von subire in 'labores subire' erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Präsensformen von ire ordnen, Auffälligkeiten bei 1. Sg. und 3. Pl. nennen",
+       "loesungsart": "Ordnen, beobachten"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Tempus der Formen ibas/ibamus erschließen, Bildung beschreiben, Schema ergänzen",
+       "loesungsart": "Erschließen, Tabelle ergänzen"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Modus der Formen i/ite erschließen und Bildung beschreiben",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Perfekt von ire (isti, iimus, istis, ii, iit, ierunt)",
+     "methode": "Formenreihe, ungeordnet",
+     "erkenntnis": "Perfektstamm i-, Besonderheiten bei 2. Person",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Formen von ire im Perfekt ordnen, Perfektstamm angeben, Auffälligkeit bei 2. Person nennen",
+       "loesungsart": "Ordnen, beobachten"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Form des Infinitivs Perfekt von ire bilden",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Genitiv der Zugehörigkeit mit esse (Genitivus possessivus)",
+     "methode": "Drei Beispielsätze mit hervorgehobenem Genitiv (Polyphemi est, Ulixis est)",
+     "erkenntnis": "esse + Genitiv drückt Zugehörigkeit/Eigenschaft aus",
+     "teilaufgaben": [
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Kasus der markierten Substantive bestimmen",
+       "loesungsart": "Bestimmen"
+      },
+      {
+       "buchstabe": "j",
+       "taetigkeit": "Übersetzung finden: gehört etwas / Aufgabe von / Eigenschaft von",
+       "loesungsart": "Übersetzen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen klein gedruckt."
+  },
+  {
+   "nr": 22,
+   "seite_einstieg": 124,
+   "einstieg": {
+    "thema": "Aeneas' Flucht aus Troja: hölzernes Pferd, Brand der Stadt, Flucht mit Vater, Sohn und Penaten, Verlust der Frau Kreusa, Irrfahrt nach Italien. Text 'Wo ist Kreusa?'. Abschnitt zur Aeneis Vergils als Epos für Rom.",
+    "kernfakten": [
+     "Griechen täuschen Abzug vor, Trojaner ziehen das hölzerne Pferd in die Stadt, Krieger darin erobern Troja nachts",
+     "Aeneas flieht mit Vater Anchises, Sohn Ascanius und den Penaten; Kreusa bleibt zurück",
+     "Die Götter versprachen ihm neue Heimat in Italien; lange Irrfahrt über das Meer, Anchises stirbt",
+     "Aeneis von Vergil: Aeneas erreicht Latium, heiratet Lavinia und wird Stammvater der Römer; Nationalepos",
+     "Rom als 'neue Troja'"
+    ],
+    "aufgaben": [
+     "1: Personen auf dem oberen Bild benennen und die dargestellte Szene erklären",
+     "2: Erläutern, warum man Rom auch 'neue Troja' nannte",
+     "3: Am Mosaik Vergil mit den zwei Musen erkennen, warum eine für das Theater zuständig ist (L5)"
+    ]
+   },
+   "seite_wg": 125,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "Adjektiv pius (pflichtbewusst, fromm) und weitere Übersetzungen",
+     "methode": "Satz 'Aeneas pius erat' mit drei Begründungssätzen (Götter, Vater/Sohn, Heimat), Bild Aeneas mit Vater",
+     "erkenntnis": "Pflichtbewusstsein gegenüber Göttern, Familie, Heimat",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Beschreiben, wem gegenüber Aeneas pflichtbewusst ist, weitere Übersetzungen erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Plusquamperfekt Aktiv (-eram, ...)",
+     "methode": "Sätze (1) und (2) mit quam/quae ante...; Bild: Aeneas im Schiff denkt an brennendes Troja",
+     "erkenntnis": "Plusquamperfekt = Perfektstamm + Imperfekt von esse; Vorvergangenheit",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Übersetzen, das neue Tempus benennen",
+       "loesungsart": "Übersetzen, benennen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Erklären, wie die Formen zusammengesetzt sind",
+       "loesungsart": "Beschreiben"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Im neuen Tempus konjugieren (ceperam ...)",
+       "loesungsart": "Formen bilden"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Neues Tempus zu puto, prohibes, servit bilden",
+       "loesungsart": "Formen bilden"
+      },
+      {
+       "buchstabe": "f",
+       "taetigkeit": "esse, posse, velle im neuen Tempus konjugieren",
+       "loesungsart": "Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Relativer Satzanschluss (Qui ... am Satzanfang)",
+     "methode": "Gegenüberstellung Relativsatz (1) und Satz mit Relativpronomen am Anfang (2)",
+     "erkenntnis": "Relativpronomen am Satzanfang wird demonstrativ ('dieser') übersetzt",
+     "teilaufgaben": [
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Unterschied beschreiben und Übersetzung des Relativpronomens in (2) ableiten",
+       "loesungsart": "Vergleichen, ableiten"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Ablativ der Zeit (anno undecimo, prima nocte, multa nocte, prima luce)",
+     "methode": "Beispielsatz und drei Zeitangaben mit Sonnen/Mond-Grafik",
+     "erkenntnis": "Ablativ ohne Präposition antwortet auf 'wann?'",
+     "teilaufgaben": [
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Geeignete Übersetzung des Ablativs finden, Frage und Funktion beschreiben",
+       "loesungsart": "Übersetzen, beschreiben"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Bedeutung der Ausdrücke (2) und (3) erschließen",
+       "loesungsart": "Erschließen"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen klein gedruckt."
+  },
+  {
+   "nr": 23,
+   "seite_einstieg": 128,
+   "einstieg": {
+    "thema": "Aeneas in der Unterwelt: Besuch bei der Sibylle von Cumae, Schattenreich, Tartarus, Elysium, Begegnung mit dem Vater Anchises und Blick auf die Zukunft Roms. Text 'Aeneas bei der Sibylle: Eine ungewöhnliche Bitte'.",
+    "kernfakten": [
+     "Aeneas steigt mit der Sibylle in die Unterwelt, weil sein Vater ihn im Traum darum gebeten hat",
+     "Er trifft Verstorbene, auch unglückliche Freunde aus Troja; im Tartarus werden Verbrecher wie Sisyphus bestraft",
+     "Im Elysium leben die Seelen ausgewählter Helden; nach dem Trank aus der Lethe werden sie wiedergeboren",
+     "Anchises zeigt ihm die Seelen seiner Nachfahren: Alba Longa, Romulus, Reihe römischer Helden bis Augustus",
+     "Die Aeneis als Vorschau auf die glanzvolle Zukunft Roms"
+    ],
+    "aufgaben": [
+     "1: Mit Hilfe des Textes erläutern, was auf dem Bild dargestellt ist",
+     "2: Bekannte Personen oder Wesen auf der Seite sammeln und zusammenfassen, was man über sie weiß"
+    ]
+   },
+   "seite_wg": 129,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W",
+     "eingefuehrt": "vertere (wenden) in verschiedenen Bedeutungen",
+     "methode": "Zwei Bildchen (Dido wendet Eisen gegen sich, Aeneas wendet Schiff/Augen) mit Beispielsätzen",
+     "erkenntnis": "Grundbedeutung 'wenden' ergibt je nach Zusammenhang treffende Übersetzungen",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Treffende Übersetzungen finden und Ende der Beziehung Dido-Aeneas erfahren",
+       "loesungsart": "Erschließen im Kontext"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G1",
+     "eingefuehrt": "Futur I der e-, kons. und i-Konjugation (-bo-/-a-/-e-) und Futur von esse und posse",
+     "methode": "Gegenüberstellung Präsenssätze der Gefährten links, Futursätze des Aeneas rechts (nunc / mox); Formenkasten (inveniam, inveniet, quaeres ...)",
+     "erkenntnis": "Futur wird durch eigene Signale gebildet; Zeitadverb mox statt nunc",
+     "teilaufgaben": [
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Sätze links mit rechts vergleichen, Tempus nennen, übersetzen",
+       "loesungsart": "Vergleichen, übersetzen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Konjugationen nennen und Bildungsregel ableiten",
+       "loesungsart": "Regel ableiten"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "esse im Futur konjugieren (Formen im Kasten helfen)",
+       "loesungsart": "Formen bilden"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Bildung von posse im Futur beschreiben und konjugieren",
+       "loesungsart": "Beschreiben, Formen bilden"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Futur der a- und e-Konjugation (-bo, -bis ... ) und Signal -bi-/-bu-",
+     "methode": "Satzpaare (nunc / mox) mit Formenkasten (intrabitis, intrabo, habebunt ...)",
+     "erkenntnis": "Futursignal -bi- (-bo-, -bu-)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Sätze übersetzen, Konjugation angeben, Formen zuordnen und fehlende erschließen",
+       "loesungsart": "Übersetzen, ordnen"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Regel ableiten, wie die Konjugationen das neue Tempus bilden, Signal nennen",
+       "loesungsart": "Regel ableiten"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G3",
+     "eingefuehrt": "Fragepartikeln -ne, num, nonne",
+     "methode": "Dialogsätze (Socius/Aeneas) mit Fragewörtern; Beispiele (1)-(2)",
+     "erkenntnis": "Satzfragen unterscheiden sich in Erwartung der Antwort (num = nein, nonne = ja, -ne offen)",
+     "teilaufgaben": [
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Fragen übersetzen; -ne bleibt unübersetzt",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "i",
+       "taetigkeit": "Unterschied der Fragen (1) und (2) erklären (Antworterwartung)",
+       "loesungsart": "Vergleichen, erklären"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Die Seite hat vier Abschnitte W, G1, G2, G3; die Kennungen klein gedruckt (G3 evtl. G4). Beim Futur wird die i-Konjugation nur über den Kasten gezeigt."
+  },
+  {
+   "nr": 24,
+   "seite_einstieg": 132,
+   "einstieg": {
+    "thema": "Roms Vorgeschichte: von Aeneas über Numitor, Amulius und Rhea Silvia zu Romulus und Remus, die Wölfin als Retterin, Gründung der Stadt; Livius als Quelle. Text 'Rhea Silvia ist verzweifelt'.",
+    "kernfakten": [
+     "Aeneas gewinnt in Latium die Königsherrschaft; Sohn Ascanius gründet Alba Longa",
+     "Nach etwa 300 Jahren vertreibt Amulius seinen Bruder Numitor und macht dessen Tochter Rhea Silvia zur Vestalin",
+     "Rhea Silvia wird von Mars schwanger, gebiert Zwillinge Romulus und Remus; Kinder werden im Tiber ausgesetzt, die Wölfin rettet sie",
+     "Livius erzählt die Sagen in 'Ab urbe condita'; moderne Forschung: Rom entstand im 8. Jh. v. Chr. durch Zusammenschluss von Latinern und Sabinern auf den Hügeln Palatin, Kapitol, Quirinal",
+     "Weitere Hügel: Viminal, Esquilin, Caelius, Aventin"
+    ],
+    "aufgaben": [
+     "1: Erläutern, warum Amulius Rhea Silvia zur Vestalin machte (S. 38)",
+     "2: Stammbaum der Vorgeschichte Roms mit vorgegebenen Personen erstellen",
+     "3: Das Relief mit vier Szenen anhand des Textes deuten, Szenen erkennen"
+    ]
+   },
+   "seite_wg": 133,
+   "wortschatz_grammatik": [
+    {
+     "kennung": "W1/G1",
+     "eingefuehrt": "Subjunktionen dum, postquam, quamquam; Sinnrichtungen (temporal, kausal, konzessiv, konditional); Tempusgebrauch",
+     "methode": "Fünf nummerierte Sätze mit hervorgehobener Subjunktion, Bild mit Wölfin und Zwillingen",
+     "erkenntnis": "Subjunktionen leiten Gliedsätze ein; dum heißt je nach Zeitverhältnis 'während/bis/solange'; Tempusunterschiede Latein/Deutsch bei dum und postquam; quamquam = obwohl",
+     "teilaufgaben": [
+      {
+       "buchstabe": "a",
+       "taetigkeit": "Bedeutung von dum (während, bis, solange) in den Sätzen erschließen",
+       "loesungsart": "Zuordnen"
+      },
+      {
+       "buchstabe": "b",
+       "taetigkeit": "Unterschied im Tempusgebrauch bei dum zwischen Latein und Deutsch nennen",
+       "loesungsart": "Vergleichen"
+      },
+      {
+       "buchstabe": "c",
+       "taetigkeit": "Unterschied im Tempusgebrauch bei postquam nennen",
+       "loesungsart": "Vergleichen"
+      },
+      {
+       "buchstabe": "d",
+       "taetigkeit": "Bedeutung von quamquam erschließen",
+       "loesungsart": "Erschließen"
+      },
+      {
+       "buchstabe": "e",
+       "taetigkeit": "Fünf Subjunktionen den Sinnrichtungen temporal/kausal/konzessiv/konditional zuordnen",
+       "loesungsart": "Zuordnen"
+      }
+     ],
+     "verweise": ""
+    },
+    {
+     "kennung": "G2",
+     "eingefuehrt": "Futur II (Futurum exactum)",
+     "methode": "Comic mit Amulius und Rhea Silvia, Fragen und Bedingungssätze (Si Numitorem vicero, rex ero)",
+     "erkenntnis": "Futur II bezeichnet eine Handlung, die vor einer anderen Zukunftshandlung abgeschlossen ist; Bildung aus Perfektstamm + Formen von esse im Futur, 3. Pl. -erint",
+     "teilaufgaben": [
+      {
+       "buchstabe": "f",
+       "taetigkeit": "Das Zeitverhältnis (vorzeitig in der Zukunft) an den Sätzen zeigen",
+       "loesungsart": "Beobachten"
+      },
+      {
+       "buchstabe": "g",
+       "taetigkeit": "Passende deutsche Übersetzung formulieren",
+       "loesungsart": "Übersetzen"
+      },
+      {
+       "buchstabe": "h",
+       "taetigkeit": "Erklären, wie die Zusammensetzung hilft, und die Abweichung von vic-erint nennen",
+       "loesungsart": "Erklären"
+      }
+     ],
+     "verweise": ""
+    }
+   ],
+   "unklar": "Kennungen klein gedruckt (W1/G1 vermutet)."
+  },
+  {
+   "nr": 25,
+   "seite_einstieg": 144,
+   "einstieg": {
+    "thema": "Der Ausbruch des Vesuv 79 n. Chr. (Pompeji, Herculaneum, Stabiae) und der Tod des älteren Plinius; auf der zweiten Sachseite (S. 145) 'Der Vesuv - Hüter antiker Schätze': Funde, Gipsabdrücke, Wandmalereien, Graffiti aus Pompeji. Auf S. 144 Text 'Ein furchtloser Forscher - der junge Plinius stellt seinen Onkel vor' und Abschnitt 'Zeitbombe Vesuv'.",
+    "kernfakten": [
+     "Im Spätsommer 79 n. Chr. begraben Bimsstein und Asche Pompeji, Herculaneum und Stabiae innerhalb kürzester Zeit; viele Bewohner sterben",
+     "Der junge Plinius ist Augenzeuge; sein Onkel, der ältere Plinius (Flottenkommandant und Wissenschaftler), will helfen und fährt Richtung Vulkan",
+     "Niemand wusste vorher, dass der Vesuv gefährlich ist; Erdbeben kündigten die Katastrophe an; 'plinianische' Ausbrüche",
+     "Gipsabdrücke aus Hohlräumen der Asche zeigen die letzten Augenblicke der Menschen; Computertomographie erlaubt Rückschlüsse auf Ernährung",
+     "Wandmalereien, Mosaike und Graffiti vermitteln Alltagsleben der Pompejaner (Sonnensegel am Amphitheater)"
+    ],
+    "aufgaben": [
+     "1: An Ciceros Reise zurückdenken, erläutern, wie im antiken Mythos Erdbeben in der Nähe des Vesuvs erklärt wurden",
+     "2: Begründen, weshalb bestimmte Vulkanausbrüche noch heute 'plinianisch' heißen",
+     "3: Das Bild betrachten und die darin dargestellten Auswirkungen beschreiben",
+     "4 (S. 145): Haltung des menschlichen Abdrucks auf dem Bild beschreiben und Schlüsse auf die letzten Augenblicke ziehen",
+     "5 (S. 145): Recherchieren, wie Archäologen Gipsabdrücke gewannen, und in der Klasse vorstellen",
+     "6 (S. 145): Personen auf dem Graffito beschreiben und die römische Veranstaltung bestimmen",
+     "7 (S. 145): Das Gebäude auf der Wandmalerei benennen, Bild beschreiben, Sonnensegel und seinen Zweck erklären"
+    ]
+   },
+   "seite_wg": null,
+   "wortschatz_grammatik": [],
+   "unklar": "Abweichung: Lektion 25 hat KEINE Seite 'Wortschatz und Grammatik'. S. 144 und S. 145 sind beide Sachinformation (zwei Seiten, Aufgaben 1-7 durchnummeriert); S. 146 Übungen (Titel 'Übungen', Rubriken I-III), S. 147 Lesetext 'Auf der Flucht vor dem Vulkan'. Seite S+1 = 145 enthält daher Sachinformation statt W/G."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "abschnitt": "Leben in Rom (I)",
+   "art": "Grundwissen",
+   "seiten": "32",
+   "thema": "Zusammenfassung zu Lektionen 1-5: römisches Leben (Namen, Essen, Schule, Religion, Theater)",
+   "kernpunkte": [
+    "Kästchen zu Namen: dreiteiliger Name, Beiname Cicero von 'Kichererbse'",
+    "Kästchen Essen: Hauptmahlzeit am Nachmittag, Triclinium, Reiche mehrgängig, Arme Brei",
+    "Kästchen Schule und Ausbildung: öffentliche Schulen ab ca. 7, Reiche Hausunterricht bis ca. 16, Wachstafeln, Papyrus",
+    "Kästchen Religion: Kapitol, Jupiter/Juno/Minerva, Attribute der Götter, Weissagung",
+    "Kästchen Theater: Erfindung der Griechen, Tragödie/Komödie, Theater vs. Amphitheater, Pompeius-Theater"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Deutsche Nachnamen wie Müller erschließen und deren Herkunft erklären",
+     "thema": "Namen",
+     "symbole": "",
+     "loesungsart": "Erschließen, Erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Schwierigkeiten beim Essen im Liegen beschreiben",
+     "thema": "Essen",
+     "symbole": "",
+     "loesungsart": "Beschreiben (Vorstellung)"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Antike Bücher mit modernen vergleichen und den Spruch 'Schlagt das Buch auf Seite 10 auf' begründen",
+     "thema": "Schule",
+     "symbole": "",
+     "loesungsart": "Vergleichen, Begründen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Götterattributen die passende Gottheit zuordnen (Übersichten S. 90-91, S. 272)",
+     "thema": "Religion",
+     "symbole": "",
+     "loesungsart": "Zuordnen mit Nachschlagen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "In Gruppenarbeit zusammentragen, was außer Theater noch typisch griechisch in Rom war",
+     "thema": "Theater/Griechisches Erbe",
+     "symbole": "",
+     "loesungsart": "Sammeln, Gruppenarbeit"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Römer - die 'Puls-Fresser'",
+   "art": "Zusatz (Wissen und Vertiefen)",
+   "seiten": "33",
+   "thema": "Römisches Essen: der Getreidebrei puls mit Grundrezept und Zutatenliste",
+   "kernpunkte": [
+    "Plautus nannte Römer 'Puls-Fresser' (Brei-Fresser)",
+    "Brei als Grundlage der Ernährung der Armen, je nach Jahreszeit variiert",
+    "Grundrezept für vier Personen und Zettel mit möglichen Zutaten (manche den Römern unbekannt)",
+    "Hinweis auf importierte Nahrungsmittel und fremde Einflüsse im Alltag"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Eigenes puls-Rezept zusammenstellen; unbekannte Zutaten (z. B. aus Amerika) recherchieren",
+     "thema": "Essen",
+     "symbole": "",
+     "loesungsart": "Kreativ, Recherche, Partnerarbeit"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Aus den Kapiteln Personen nennen, die sich nur puls leisten konnten, und begründen",
+     "thema": "Soziale Schichten",
+     "symbole": "",
+     "loesungsart": "Begründen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Gottheiten für Nahrung und Kochen nennen (Verweis S. 272)",
+     "thema": "Götter",
+     "symbole": "",
+     "loesungsart": "Nachschlagen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Fremde Einflüsse im Alltag sammeln (z. B. beim Essen)",
+     "thema": "Kulturkontakt",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Sammeln"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Dein Lateinbuch: Dein Freund und Helfer",
+   "art": "Methoden",
+   "seiten": "34",
+   "thema": "Arbeit mit dem Lateinbuch: Vokabelverzeichnis, Grammatikteil, Eigennamenverzeichnis, Sachinformation und Übersichten",
+   "kernpunkte": [
+    "Wortschatz unklar: Vokabelverzeichnis (ab S. 257), Wortschatzübungen W, Üben und Vertiefen, Tipps zum Vokabellernen ab S. 155",
+    "Endung unklar: Grammatikteil ab S. 178, Einführungsseite 'Wortschatz und Grammatik', Tabellen ab S. 240",
+    "Name oder Begriff unklar: Eigennamenverzeichnis ab S. 266, Sachinformationen, Übersichten S. 272 f.",
+    "Veranschaulicht an einem Beispielsatz mit farbig markierten Wörtern"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Beispielsatz übersetzen und bei Schwierigkeiten Tipps anwenden",
+     "thema": "Methode Nachschlagen",
+     "symbole": "",
+     "loesungsart": "Übersetzen mit Hilfsmitteln"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Sätze mit unbekannten Vokabeln entschlüsseln und den Sprecher herausfinden",
+     "thema": "Methode Nachschlagen",
+     "symbole": "",
+     "loesungsart": "Erschließen, Nachschlagen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Lesetext S. 37 durchgehen und prüfen, welche Tipps anwendbar sind",
+     "thema": "Methode",
+     "symbole": "",
+     "loesungsart": "Anwenden, Reflektieren"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Üben und Vertiefen (Lektionen 1-2: Üb. 1-5; Lektionen 3-4: Üb. 6-9; Lektionen 1-5: Üb. 10-16)",
+   "art": "Übungen (Üben und Vertiefen)",
+   "seiten": "35-36",
+   "thema": "Wiederholung/Vertiefung zu Lektionen 1-5: Formenlehre, Wortschatz, Übersetzen",
+   "kernpunkte": [
+    "Zweispaltige Übungsseiten, gegliedert nach Lektionsgruppen",
+    "Niveau-Punkte (1-3 Punkte) und Zauberstab-Symbol an den Aufgaben"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Endungen mit Wortstämmen kombinieren, Wörter nach Genus und Numerus bestimmen",
+     "thema": "Substantivformen (Genus, Numerus)",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Kombinieren, Bestimmen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Substantive heraussuchen, nach Genus, Kasus, Numerus bestimmen, anderen Numerus bilden",
+     "thema": "Substantivformen",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Heraussuchen, Bestimmen, Formen bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Verben in die richtige Form setzen und die Sätze übersetzen",
+     "thema": "Verbformen (3. Person, esse)",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Lückensätze, Übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Befehle (Imperativ) formulieren und übersetzen",
+     "thema": "Imperativ",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Formen bilden, Übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Fragen mit passenden Antworten verbinden, Sätze in Singular/Plural umformen und übersetzen",
+     "thema": "Fragen/Antworten, Numerus",
+     "symbole": "Niveau 3 Punkte; Fragezeichen-Grafik",
+     "loesungsart": "Zuordnen, Umformen, Übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Akkusative heraussuchen und Formen markieren, die auch Nominativ sein können",
+     "thema": "Akkusativ",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Heraussuchen, Markieren"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Vorgegebene Verbformen in Ketten umformen (Person/Numerus wechseln)",
+     "thema": "Verbformen",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Formen bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Fehlende Vokale ergänzen und Bedeutung angeben; Akkusative Plural suchen; Sätze mit Händler, Priester, Lehrer bilden",
+     "thema": "Wortschatz, Akkusativ Plural",
+     "symbole": "Niveau 2 Punkte (a/b) und 3 Punkte (c); Zauberstab",
+     "loesungsart": "Ergänzen, Heraussuchen, Sätze bilden"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Prädikate (Endungen) in Lückentext ergänzen und übersetzen",
+     "thema": "Prädikat, Personalendungen",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Verben pantomimisch darstellen lassen; Substantive zeichnen und raten lassen",
+     "thema": "Wortschatz",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Spiel mit Lernpartner"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Zu vorgegebenen Wörtern Gegensatzpaare bilden",
+     "thema": "Wortschatz (Antonyme)",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Zuordnen/Paarbildung"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "Substantive den Deklinationen (Amphoren) zuordnen und Nom. Sg. mit Bedeutung angeben",
+     "thema": "Deklinationen, Wortschatz",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Sortieren, Formen bilden"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Infinitive an die Formen von esse angleichen, dann umkehren",
+     "thema": "esse, Infinitive",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Formen bilden"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Das inhaltlich nicht passende Wort in Wortreihen finden",
+     "thema": "Wortfelder",
+     "symbole": "Niveau 2 Punkte; Zauberstab",
+     "loesungsart": "Außenseiter finden"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "Lückentext mit Formen ergänzen und übersetzen (Götter, Opfer)",
+     "thema": "Substantiv- und Verbformen im Text",
+     "symbole": "Niveau 3 Punkte; Zauberstab",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 16,
+     "taetigkeit": "Differenzierte Aufgabe: (a) lateinische Wörter nennen, (b) Wörter nennen und Form bilden, (c) Sätze ins Lateinische übersetzen",
+     "thema": "Wortschatz und Formen",
+     "symbole": "(a) 1 Punkt, (b) 2 Punkte, (c) 3 Punkte",
+     "loesungsart": "Nennen, Formen bilden, Hinübersetzen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Ein Opfer für den Feuergott",
+   "art": "Zusatzlesetext",
+   "seiten": "37",
+   "thema": "Lesetext zu Lektionen 1-5: Scintillas Vater will Vulcanus ein Opfer bringen (Dialog mit Priester Livius)",
+   "kernpunkte": [
+    "Zusammenhängender lateinischer Lesetext mit Vokabelangaben und Bild (Vulcanus-Relief)",
+    "Aufgaben a-e: Lektüre, Erklärung der Verehrung, Zuständigkeit des Gottes, Meinung und Vergleich mit heutiger Religion"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Z. 1-8 aufmerksam lesen, Unklares mit Hilfe von S. 34 klären",
+     "thema": "Methodenanwendung",
+     "symbole": "",
+     "loesungsart": "Lesen, Nachschlagen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Erklären, warum die Römer Vulcanus verehrten",
+     "thema": "Religion",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Weitere Zuständigkeit des Vulcanus angeben und Abbildung beschreiben",
+     "thema": "Religion, Bildbeschreibung",
+     "symbole": "",
+     "loesungsart": "Beschreiben"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(d) Eigene Meinung: Hast du dir einen Gott so vorgestellt? Begründen",
+     "thema": "Religion",
+     "symbole": "",
+     "loesungsart": "Stellungnahme"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(e) Heutigen Umgang von Menschen mit ihrem Gott mit römischem Kult vergleichen",
+     "thema": "Religion",
+     "symbole": "",
+     "loesungsart": "Vergleichen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Leben in Rom (II)",
+   "art": "Grundwissen",
+   "seiten": "58",
+   "thema": "Zusammenfassung zu Lektionen 6-10: Forum, Kleidung, Circus Maximus, Gladiatoren, Sklaven",
+   "kernpunkte": [
+    "Forum Romanum als Mittelpunkt des öffentlichen Lebens mit Kurie, Rostra, Basiliken, Markt und Gericht",
+    "Kleidung: Tunika für alle, Toga für Bürger, Purpurstreifen für Senatoren, Stola für Frauen",
+    "Circus Maximus: größte Rennbahn, Wagenrennen mit sieben Runden",
+    "Gladiatorenkämpfe, Amphitheater, Kolosseum",
+    "Sklaven als Teil der Familie und Eigentum; Weg in Sklaverei; Freilassung (Tiro)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Ciceros Terminkalender gestalten: Orte auf dem Forum nacheinander besuchen",
+     "thema": "Forum",
+     "symbole": "",
+     "loesungsart": "Kreativ, Planen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Begründen, ob man sich wie ein Römer/eine Römerin kleiden möchte",
+     "thema": "Kleidung",
+     "symbole": "",
+     "loesungsart": "Stellungnahme"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(a) Herkunft des Namens circus recherchieren und Zusammenhang erklären (S. 139); (b) Circus mit heutigem Zirkus vergleichen",
+     "thema": "Circus",
+     "symbole": "",
+     "loesungsart": "Recherche, Vergleich"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Weitere Gladiatorentypen recherchieren (S. 139) und in der Lerngruppe vorstellen",
+     "thema": "Gladiatoren",
+     "symbole": "",
+     "loesungsart": "Recherche, Präsentation"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(a) Aussage 'Sklave = beseeltes Werkzeug' beurteilen; (b) in Gruppen Informationen zu Sklaverei in Ägypten und Griechenland zusammenstellen",
+     "thema": "Sklaven",
+     "symbole": "",
+     "loesungsart": "Stellungnahme, Gruppenarbeit"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Triumph! - Volksfeststimmung in Rom",
+   "art": "Zusatz (Wissen und Vertiefen)",
+   "seiten": "59",
+   "thema": "Triumphzug eines siegreichen Feldherrn: Weg, Ausstattung des Triumphators, Triumphbögen",
+   "kernpunkte": [
+    "Triumphzug führte vom Marsfeld über Forum Boarium, Circus Maximus und Via sacra zum Kapitol; dort Opfer an Jupiter",
+    "Gefangene und Beutestücke wurden mitgeführt",
+    "Triumphator sah aus wie Jupiter: Purpurtoga, Lorbeerkranz, Elfenbeinstab; ein Sklave mahnte 'Sieh dich um, du bist nur ein Mensch'",
+    "Triumphbögen hielten Triumphe in Erinnerung (Konstantinsbogen)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Den beschriebenen Weg auf dem Stadtplan im Einband nachvollziehen",
+     "thema": "Triumphzug",
+     "symbole": "",
+     "loesungsart": "Karte lesen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Erklären, warum das Opfer auf dem Kapitol stattfand",
+     "thema": "Triumphzug/Religion",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Vermutungen entwickeln, was mit den Kriegsgefangenen geschah",
+     "thema": "Triumphzug",
+     "symbole": "",
+     "loesungsart": "Vermuten"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Attribute des Triumphators am Becher zeigen",
+     "thema": "Bildbeschreibung",
+     "symbole": "",
+     "loesungsart": "Bildanalyse"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Aus dem Buch zusammenstellen, wer Purpur tragen durfte",
+     "thema": "Kleidung",
+     "symbole": "",
+     "loesungsart": "Zusammentragen, Nachschlagen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Eine bereits begegnete Person nennen, die zu Ciceros Zeit König war, Bildvergleich mit dem Triumphator",
+     "thema": "Bildvergleich",
+     "symbole": "",
+     "loesungsart": "Vergleichen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Brandenburger Tor und Siegestor in München recherchieren (S. 139), nachempfundenes Bauwerk benennen",
+     "thema": "Triumphbogen",
+     "symbole": "",
+     "loesungsart": "Recherche"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Satzdetektive gesucht: So knackst du jeden lateinischen Satz",
+   "art": "Methoden",
+   "seiten": "60",
+   "thema": "Methode zur Satzanalyse: Spuren sichern (Prädikat, Subjekt, Objekte, Attribut, Adverbiale), Spuren auswerten (Pinnwand), Erkenntnisse zusammenfügen",
+   "kernpunkte": [
+    "Checkliste mit Fragewörtern Wer/Was?, Wen/Was?, Wem?, Wessen?, Wo/Wann/Wie?, Womit/Warum?",
+    "Beispielsatz 'In theatro fur seni pecuniam mercatorum dat' wird auf Pinnwand-Schema (Prädikat, Subjekt, Objekte, Attribut, Adverbiale) analysiert",
+    "Übersetzung am Ende zusammengesetzt"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Die drei Schritte auf den Satz 'Statim senex cum pecunia furis e theatro properat' anwenden",
+     "thema": "Satzanalyse",
+     "symbole": "",
+     "loesungsart": "Methode anwenden, Übersetzen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Üben und Vertiefen (Lektionen 6-7: Üb. 1-4; Lektionen 8-9: Üb. 5-7; Lektionen 6-10: Üb. 8-16)",
+   "art": "Übungen (Üben und Vertiefen)",
+   "seiten": "61-62",
+   "thema": "Wiederholung/Vertiefung zu Lektionen 6-10: Kasus, Ablativ, Pronomina, Wortschatz",
+   "kernpunkte": [
+    "Zweispaltig, nach Lektionsgruppen geordnet",
+    "Niveau-Punkte 1-3 und Zauberstab; Niveau-Zuordnung beim Lesen der Symbole nicht überall sicher"
+   ],
+   "unklar": "Niveau-Punkte und Zauberstab-Symbole sind klein und wurden aus Zoomaufnahmen gelesen; Zuordnung bei einzelnen Übungen (z. B. 7, 8, 11, 16) nicht völlig sicher.",
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Dative aus einer Wortliste auswählen und die Lernform samt Bedeutung angeben",
+     "thema": "Dativ, Wortschatz",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Auswählen, Nennen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Dativ oder Genitiv? Formen unterscheiden und Lernform mit Bedeutung nennen",
+     "thema": "Dativ/Genitiv",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Unterscheiden, Nennen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Wer kann was? (a) Sinnvolle Sätze aus Bausteinen bilden und übersetzen; (b) Kasus der Substantive bestimmen",
+     "thema": "Satzbau, Kasus",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Sätze bilden, Bestimmen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Genitive, Dative und Akkusative ergänzen und übersetzen (Lückentext)",
+     "thema": "Kasusendungen",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Formen in die passende Amphore (Gen., Akk., Abl.) werfen und Form bestimmen; Lernform und Bedeutung nennen",
+     "thema": "Kasus der Deklinationen",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Sortieren, Bestimmen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Akkusativ oder Ablativ? Endungen im Singular und Plural ergänzen, sinnvolle Präpositionsverbindungen",
+     "thema": "Präpositionen mit Akkusativ/Ablativ",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Ergänzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Funktionen der Ablative in Sätzen bestimmen, Text übersetzen",
+     "thema": "Ablativ, Übersetzung",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Übersetzen, Bestimmen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Gegensatzpaare zusammenstellen und zu jedem Wort die Bedeutung nennen",
+     "thema": "Wortschatz (Antonyme)",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Zuordnen, Nennen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Außenseiter in Wortreihen finden und begründen (a-e)",
+     "thema": "Wortschatz",
+     "symbole": "Niveau 1 Punkt (a, b), 2 Punkte (c, d), 3 Punkte (e)",
+     "loesungsart": "Auswählen, Begründen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Passende Formen von is, ea, id in Sätze einsetzen",
+     "thema": "Pronomen is, ea, id",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Lückentext"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Eindeutigkeit der Wiedergabe: Sätze mit Verben mehrdeutiger Bedeutung übersetzen",
+     "thema": "Mehrdeutige Wörter",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Übersetzen"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "Satzglieder bestimmen und angeben, von welchem Wort der Genitiv abhängt",
+     "thema": "Genitivattribut",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Bestimmen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Was ist erlaubt - wer darf was? Sätze bilden und vom Lernpartner übersetzen lassen",
+     "thema": "Satzbau (licet)",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Sätze bilden, Partnerarbeit"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Rede befreite Sklaven ergänzen (Personalpronomina) und übersetzen",
+     "thema": "Personalpronomen",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "Satz angeben, in dem im Englischen 'about' stehen würde (Präposition de)",
+     "thema": "Präposition de",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Auswählen"
+    },
+    {
+     "nr": 16,
+     "taetigkeit": "Gladiatoren-Graffiti: Inschrift passend zu Üb. 8 (S. 48) wählen und begründen",
+     "thema": "Graffiti, Textverständnis",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Auswählen, Begründen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Eine Vestalin erzählt",
+   "art": "Zusatzlesetext",
+   "seiten": "63",
+   "thema": "Lesetext zu Lektionen 6-10: Scintilla und Quintus begegnen einer Vestalin auf dem Forum",
+   "kernpunkte": [
+    "Lateinischer Lesetext mit Vokabelangaben und Foto einer Vestalin",
+    "Aufgaben a-e: Textaussage, Vermutung, Überprüfung, Überschriften, Meinung"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Herausarbeiten, warum Scintilla über das Verhalten des Quintus entsetzt ist (Z. 1-14)",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Herausarbeiten"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Aus Z. 15-18 Vermutung entwickeln, was die Vestalin erzählen könnte",
+     "thema": "Vermuten",
+     "symbole": "",
+     "loesungsart": "Vermuten"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Vermutung aus (b) überprüfen",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Überprüfen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(d) Überschriften für drei Textabschnitte formulieren",
+     "thema": "Textgliederung",
+     "symbole": "",
+     "loesungsart": "Formulieren"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(e) Zur Meinung Scintillas zum Leben als Vestalin Stellung nehmen",
+     "thema": "Vestalinnen",
+     "symbole": "",
+     "loesungsart": "Stellungnahme"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Leben in Rom (III)",
+   "art": "Grundwissen",
+   "seiten": "84",
+   "thema": "Zusammenfassung zu Lektionen 11-15: Thermen, Wohnen, Ehe und Familie, Tag eines Senators, Magna Graecia",
+   "kernpunkte": [
+    "Thermen: Bade- und Saunaräume, Sportplätze, Aquädukte, Hypokausten",
+    "Wohnen: mehrstöckige Mietshäuser (insulae) vs. Atriumhaus",
+    "Ehe und Familie: Eltern wählen Ehepartner, Frau dem Ehemann untergeordnet, keine Ämter",
+    "Tag eines Senators: Morgenbesuch der Klienten, Stundenzählung nach Sonnenstand",
+    "Magna Graecia: griechische Kolonien, Straßennetz, caput mundi, Seehandel über Ostia"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Römische Thermen in Weißenburg und Kempten recherchieren, Infos zusammenstellen (S. 139)",
+     "thema": "Thermen",
+     "symbole": "",
+     "loesungsart": "Recherche"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Das eigene Atrium-Haus gestalten (Skizze oder Modell)",
+     "thema": "Wohnen",
+     "symbole": "",
+     "loesungsart": "Kreativ, Gestalten"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Gleichberechtigung nach Art. 3 Grundgesetz erläutern, gegenüber römischen Frauen, Stellung nehmen",
+     "thema": "Ehe und Familie",
+     "symbole": "",
+     "loesungsart": "Erläutern, Stellungnahme"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Erklären, warum es im Lateinischen keinen Begriff für punktlichen Menschen gibt (Zeitmessung)",
+     "thema": "Tagesablauf/Zeit",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Gruppenarbeit: Städte in Magna Graecia zusammenstellen, Sehenswürdigkeiten recherchieren, 'antiken' Reiseführer erstellen",
+     "thema": "Magna Graecia",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Recherche, Produkt"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Die Hafenstadt Ostia",
+   "art": "Zusatz (Wissen und Vertiefen)",
+   "seiten": "85",
+   "thema": "Ostia als Hafenstadt Roms: Warenumschlag, erhaltene Gebäude, Verlandung und Aufgabe des Hafens",
+   "kernpunkte": [
+    "Waren wurden auf Lastkähne umgeladen und nach Rom gebracht, besonders Getreide",
+    "Antikes Ostia gut erhalten: Mietshäuser, Atriumhäuser, Theater, Thermen, Bäckerei, Imbissbuden, Speicher, Tempel, Marktplatz, Latrinen",
+    "Hafen versandete in der Kaiserzeit, neuer Hafen nordwestlich; alte Stadt leerte sich und blieb erhalten"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Gebäudearten aus dem Text nennen, zu denen vorgegebene Begriffe passen (z. B. Komödie, Subura, Hypokausten); weitere Begriffe sammeln und Gebäude raten lassen",
+     "thema": "Gebäude in Ostia",
+     "symbole": "",
+     "loesungsart": "Zuordnen, Spiel"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Auf einem Bild den Leuchtturm erkennen und recherchieren, wie er errichtet wurde",
+     "thema": "Hafen",
+     "symbole": "",
+     "loesungsart": "Recherche"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "In Gruppen Infos zu Aquädukten (Aqua Claudia, Pont du Gard) zusammenstellen",
+     "thema": "Aquädukte",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Recherche"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Als reicher Getreidehändler/Ehefrau Haus und Tagesablauf beschreiben",
+     "thema": "Alltag in Ostia",
+     "symbole": "",
+     "loesungsart": "Kreatives Schreiben"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Vor der Prüfung: Ab ins Trainingslager!",
+   "art": "Methoden",
+   "seiten": "86",
+   "thema": "Prüfungsvorbereitung: Überblick verschaffen, Übungsbedarf feststellen, Trainingsplan, Auswertung der Prüfung",
+   "kernpunkte": [
+    "Tag 1: Stoff überblicken, Übungsbedarf feststellen, Trainingsplan mit Puffer erstellen",
+    "Tag 2-9: Trainingseinheiten (Beispieltabelle Wortschatz, Grammatik, Kultur, Übungen, Unklarheiten)",
+    "Tag 10: Entspannung; danach persönliche Fehler-Auswertung (Tabelle Wortschatz/Grammatik)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Trainingsplan zur Vorbereitung der nächsten Lateinschulaufgabe erstellen",
+     "thema": "Lernorganisation",
+     "symbole": "",
+     "loesungsart": "Planen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Mit Hilfe der Prüfungsarbeit den nächsten Trainingsplan an Stärken/Schwächen anpassen",
+     "thema": "Lernorganisation",
+     "symbole": "",
+     "loesungsart": "Auswerten, Planen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "art": "Übungen (Üben und Vertiefen)",
+   "seiten": "87-88",
+   "thema": "Wiederholung/Vertiefung zu Lektionen 11-15: Adjektive, Relativsatz, Perfekt, Wortschatz",
+   "kernpunkte": [
+    "Zweispaltig, nach Lektionsgruppen",
+    "Niveau-Punkte 1-3 und Zauberstab (an einzelnen Aufgaben)"
+   ],
+   "unklar": "Niveau-Punkte und Zauberstab sind klein; Zuordnung aus Zoomaufnahmen, bei Teilaufgaben ungefähr. Üb. 17 (Seite 88 rechts unten) nur im oberen Teil sicher gelesen.",
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Adjektive passenden Substantiven zuordnen; (b) Wortverbindungen im Nominativ bilden und übersetzen",
+     "thema": "Adjektiv-Substantiv-Kongruenz",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Zuordnen, Übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Relativ-Schlange: Relativpronomina in einer Buchstabenschlange finden und nach KNG bestimmen",
+     "thema": "Relativpronomen",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Suchen, Bestimmen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Fremdwörter in lateinische Bestandteile zerlegen und erklären",
+     "thema": "Fremdwörter",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Zerlegen, Erklären"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(a) Sätze mit Substantiven aus dem Kasten ergänzen; (b) Funktion beim Hilfsverb esse nennen; (c) Relativsätze bauen und übersetzen",
+     "thema": "Nominativ/Prädikatsnomen, Relativsatz",
+     "symbole": "(a, b) Niveau 2 Punkte, (c) Niveau 3 Punkte",
+     "loesungsart": "Ergänzen, Bestimmen, Übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(a) Perfektformen nennen und übersetzen; (b) Perfektformen ergänzen; (c) Sätze mit Perfektformen ergänzen und übersetzen",
+     "thema": "Perfekt",
+     "symbole": "(a) 1 Punkt, (b) 2 Punkte, (c) 3 Punkte",
+     "loesungsart": "Bestimmen, Lückentext, Übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Wer tanzt aus der Reihe? Außenseiter finden und begründen (a-c)",
+     "thema": "Wortschatz (velle/nolle/malle, Verben)",
+     "symbole": "(a) 1 Punkt, (c) 2 Punkte",
+     "loesungsart": "Auswählen, Begründen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Flora erzählt: (a) Perfektformen vervollständigen; (b) übersetzen, auf Wiedergabe des Perfekts achten; (c) Zusammenhang Zephyrus-Flora recherchieren",
+     "thema": "Perfekt, Übersetzung",
+     "symbole": "(a) 2 Punkte, (b) 3 Punkte, (c) 2 Punkte",
+     "loesungsart": "Ergänzen, Übersetzen, Recherche"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Mach es 'perfekt': (a) Perfektformen bilden und übersetzen; (b) Perfektbildungsart angeben; (c) zu Verben mit gleicher Bildungsart weitere Formen bilden",
+     "thema": "Perfektbildungsarten",
+     "symbole": "(a) 2 Punkte, (b) 1 Punkt, (c) 2 Punkte",
+     "loesungsart": "Formen bilden, Zuordnen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Perfekt einpacken: (a) Formen nach Präsens/Perfekt/Präsens+Perfekt ordnen; (b) Präsens-Sack öffnen, Formen einordnen; (c) übersetzen",
+     "thema": "Präsens-/Perfektstamm",
+     "symbole": "(a) 2 Punkte, (b) 1 Punkt, (c) 2 Punkte",
+     "loesungsart": "Sortieren, Übersetzen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Aufforderungen in Verbote und umgekehrt umwandeln",
+     "thema": "Imperativ, Verbot (noli)",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Umformen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Italienische Wörter mit lateinischen Ursprungswörtern verbinden; Bedeutung nennen",
+     "thema": "Wortschatz, Sprachvergleich Italienisch",
+     "symbole": "(a) 1 Punkt, (b) 2 Punkte",
+     "loesungsart": "Zuordnen, Sprachvergleich"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "(a) Bedeutung vorgegebener Vokabeln nennen; (b) Wörter den Sinnrichtungen (Zeit, Ort, Grund, Art und Weise) zuordnen",
+     "thema": "Adverbien, Konjunktionen",
+     "symbole": "(a) 2 Punkte, (b) 3 Punkte",
+     "loesungsart": "Nennen, Zuordnen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Eindeutig mehrdeutig: passende Bedeutung fettgedruckter Wörter angeben",
+     "thema": "Mehrdeutige Wörter (quaerere, petere, cognoscere)",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Übersetzen im Kontext"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Ciceros eindeutige Redetipps übersetzen, auf Bedeutung der fettgedruckten Wörter achten",
+     "thema": "Mehrdeutige Wörter im Satz",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Übersetzen"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "(a) Lateinische Formulierungen zusammenstellen, die man nicht wörtlich übersetzen kann; (b) englische Parallelen nennen",
+     "thema": "Redewendungen, Sprachvergleich",
+     "symbole": "(a) 3 Punkte, (b) 2 Punkte",
+     "loesungsart": "Sammeln, Vergleichen"
+    },
+    {
+     "nr": 16,
+     "taetigkeit": "Begründen, warum in Süditalien solche Inschriften (griechisch/lateinisch) gefunden werden",
+     "thema": "Kultur (Magna Graecia)",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Begründen"
+    },
+    {
+     "nr": 17,
+     "taetigkeit": "Auf einem Triumphbogen die Inschrift im Nominativ und Dativ analysieren, wer wem den Bogen errichtet",
+     "thema": "Inschriften, Kasus",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Analysieren"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Ein Tag am Hafen",
+   "art": "Zusatzlesetext",
+   "seiten": "89",
+   "thema": "Lesetext zu Lektionen 11-15: Marcus reist in die Hafenstadt Ostia und trifft einen Kaufmann; Piratenüberfall",
+   "kernpunkte": [
+    "Lateinischer Lesetext mit Vokabelangaben und Foto eines Sarkophagreliefs (Handelsschiffe)",
+    "Aufgaben a-d: Waren/Herkunftsländer, Prädikate im Perfekt, Zusammenfassung, Bildbeschreibung"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Waren der Hafenszene nennen (Z. 1-6), mögliche Herkunftsländer geben (S. 85)",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Heraussuchen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Prädikate im Perfekt mit Subjekt heraussuchen, Vermutungen entwickeln, was der Kaufmann erlebt hat (Z. 7-18)",
+     "thema": "Perfekt",
+     "symbole": "",
+     "loesungsart": "Heraussuchen, Vermuten"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Zusammenfassen, was der Kaufmann erlebt hat",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Zusammenfassen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(d) Bild beschreiben und weitere Gefahren auf See nennen",
+     "thema": "Bildbeschreibung",
+     "symbole": "",
+     "loesungsart": "Beschreiben"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Die Welt des Mythos",
+   "art": "Einstieg (Doppelseite zu Lektionen 16-25)",
+   "seiten": "90-91",
+   "thema": "Einführung in die Welt der Mythen: Weltbild des antiken Mythos (Himmel, Erde, Unterwelt), zwölf Götter, Helden und Ungeheuer",
+   "kernpunkte": [
+    "Bildseite mit Weltbild (Himmel, Erde, Meer, Unterwelt), Olymp mit Göttern und Herrschern der Unterwelt",
+    "Kurze Einführung: Mythen als sagenhafte Erzählungen über Götter und Welt",
+    "Vasenbilder (Hydria, Kylix) als Bildmaterial"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Antikes Weltbild mit dem eigenen vergleichen",
+     "thema": "Weltbild",
+     "symbole": "",
+     "loesungsart": "Vergleichen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Zwölf Göttern anhand der Übersicht S. 272 Namen und Zuständigkeiten zuordnen",
+     "thema": "Götter",
+     "symbole": "",
+     "loesungsart": "Zuordnen, Nachschlagen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Im Laufe der Kapitel Infos sammeln, wer auf den Vasenbildern (a) und (b) dargestellt ist",
+     "thema": "Helden/Ungeheuer",
+     "symbole": "",
+     "loesungsart": "Sammeln, Bildanalyse"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Von Göttern, Helden und Menschen",
+   "art": "Grundwissen",
+   "seiten": "116",
+   "thema": "Zusammenfassung zu Lektionen 16-21: Götter und Menschen, Prometheus, Herkules, Trojanischer Krieg, Odysseus",
+   "kernpunkte": [
+    "Götter und Menschen: Herrschaftsbereiche von Pluto, Neptun, Jupiter; Strafe für Hochmut (Sisyphus, Tantalus)",
+    "Prometheus als menschenfreundlicher Held, befreit von Herkules",
+    "Taten des Herkules, Juno-Hass, Aufnahme unter die Götter",
+    "Ursprung des Trojanischen Krieges: Parisurteil, Entführung Helenas",
+    "Irrfahrten des Odysseus und die Odyssee Homers"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Beurteilen, wer sich hochmütiger gegen die Götter verhielt (Tantalus oder Sisyphus), mit Begründung",
+     "thema": "Götter und Menschen",
+     "symbole": "",
+     "loesungsart": "Urteil begründen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Erklären, warum das Feuer für die Menschheit so wichtig ist",
+     "thema": "Prometheus",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Zitat eines römischen Dichters ('Non est ad astra mollis e terris via') auf Herkules beziehen und erklären",
+     "thema": "Herkules",
+     "symbole": "",
+     "loesungsart": "Textdeutung"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Als Paris eine Göttin für den Apfel wählen und die Wahl begründen",
+     "thema": "Trojanischer Krieg",
+     "symbole": "",
+     "loesungsart": "Stellungnahme"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Erklären, was mit der Redewendung 'jemanden bezirzen' gemeint ist",
+     "thema": "Odysseus/Kirke",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Herkules - Stationen eines Heldenlebens",
+   "art": "Zusatz (Wissen und Vertiefen)",
+   "seiten": "117",
+   "thema": "Künstlerische Darstellungen von Taten des Herkules (Statue, Vase, Teppich, Ölgemälde)",
+   "kernpunkte": [
+    "Vier Bilder (I-IV) aus verschiedenen Zeiten: Wiener Herkulesbrunnen, antike Vase, Teppich, Ölgemälde von Laurent de la Hyre",
+    "Aufgaben zur Zuordnung der Beschreibungen und Deutung der Bilder"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Beschreibungen (a-d) je einer Abbildung zuordnen und Teilaufgaben lösen (Brunnen-Passung, Gefährlichkeit des Ungeheuers, Taten auf der Vase, Haltung des Herkules, Amor erklären)",
+     "thema": "Herkules in der Kunst",
+     "symbole": "",
+     "loesungsart": "Zuordnen, Beschreiben, Erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Ein Bild oder einen Comic zu einer Herkulestat nach Wahl gestalten",
+     "thema": "Herkules",
+     "symbole": "",
+     "loesungsart": "Kreativ"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Götterversammlung nachspielen: Aufnahme des Herkules in den Olymp entscheiden",
+     "thema": "Herkules/Götter",
+     "symbole": "",
+     "loesungsart": "Rollenspiel"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Schritt für Schritt den Text verstehen",
+   "art": "Methoden",
+   "seiten": "118",
+   "thema": "Vier Schritte zum Textverständnis: Umgebung untersuchen, Inhalt entschlüsseln, Aufbau erkennen, Abschlusskontrolle (am Lesetext S. 121)",
+   "kernpunkte": [
+    "Schritt 1: Überschrift, Einleitung, Abbildung, Aufgaben auswerten",
+    "Schritt 2: Personen und Orte suchen, Eigennamenverzeichnis nutzen",
+    "Schritt 3: Absätze gliedern, direkte Rede und Sprecher erkennen",
+    "Schritt 4: Erwartungen prüfen, Übersetzung gedanklich jemandem vorlesen"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Überschrift und Einführungstext lesen, Vermutungen entwickeln",
+     "thema": "Textumgebung",
+     "symbole": "",
+     "loesungsart": "Vermuten"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Bild beschreiben, Bezug zu Überschrift und Einführungstext herstellen, Vermutungen erweitern",
+     "thema": "Textumgebung",
+     "symbole": "",
+     "loesungsart": "Beschreiben, Vermuten"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Aufgaben über dem Text bearbeiten, Vermutungen nochmals erweitern",
+     "thema": "Textumgebung",
+     "symbole": "",
+     "loesungsart": "Vermuten"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(d) Hauptpersonen und -orte ermitteln",
+     "thema": "Personen/Orte",
+     "symbole": "",
+     "loesungsart": "Heraussuchen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(e) Unbekannte Personennamen mit Eigennamenverzeichnis klären",
+     "thema": "Eigennamen",
+     "symbole": "",
+     "loesungsart": "Nachschlagen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "(f) Personen den Trojanern oder Griechen zuordnen",
+     "thema": "Personen",
+     "symbole": "",
+     "loesungsart": "Zuordnen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "(g) Person nennen, die weder zur einen noch anderen Gruppe passt, Rolle vermuten",
+     "thema": "Personen",
+     "symbole": "",
+     "loesungsart": "Vermuten"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "(h) Text durchlesen und in vier Absätze gliedern",
+     "thema": "Textaufbau",
+     "symbole": "",
+     "loesungsart": "Gliedern"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "(i) Alle direkten Reden und Sprecher angeben",
+     "thema": "Textaufbau",
+     "symbole": "",
+     "loesungsart": "Heraussuchen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "(j) Ergebnisse aus Schritt 1 anhand der Übersetzung überprüfen",
+     "thema": "Abschlusskontrolle",
+     "symbole": "",
+     "loesungsart": "Überprüfen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Üben und Vertiefen (Lektionen 16-17: Üb. 1-6; 18-19: Üb. 7-9; 16-21: Üb. 10-17)",
+   "art": "Übungen (Üben und Vertiefen)",
+   "seiten": "119-120",
+   "thema": "Wiederholung/Vertiefung zu Lektionen 16-21: Imperfekt, AcI, Adjektive, Pronomina, ire",
+   "kernpunkte": [
+    "Zweispaltig, nach Lektionsgruppen",
+    "Niveau-Punkte 1-3, Zauberstab und rosa Fragezeichen-Grafik an einzelnen Aufgaben"
+   ],
+   "unklar": "Niveau-Punkte und Zauberstab klein; Zuordnung aus Zoomaufnahmen, Teilaufgaben teils geschätzt.",
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Imperfektformen nennen und übersetzen; (b) restliche Formen ins Imperfekt bringen und übersetzen",
+     "thema": "Imperfekt",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Bestimmen, Formen bilden, Übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Wörter mit ähnlicher Bedeutung nennen (z. B. perdere, amicus, putare)",
+     "thema": "Wortschatz (Synonyme)",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Verben mit Köpfchen: Verben nennen, von denen ein AcI abhängen kann",
+     "thema": "AcI-Auslöser",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Sammeln"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "AcI-Split: Sätze links durch den passenden AcI ergänzen und übersetzen",
+     "thema": "AcI",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Zuordnen, Übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Ursprünge: Menschen haben/hatten nicht: Satzbausteine kombinieren und übersetzen",
+     "thema": "Imperfekt, Wortschatz",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Kombinieren, Übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Wer hat's? Übersetzen; wo möglich, mit Dativ des Besitzers (esse + Dativ) formulieren",
+     "thema": "Dativ des Besitzers, Perfekt/Imperfekt",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Übersetzen, Umformen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "(a) Musik mit Linus: Umfang der Tonintervalle nennen; (b) Kardinalzahl und Zahlzeichen angeben",
+     "thema": "Zahlwörter",
+     "symbole": "Niveau 1 Punkt",
+     "loesungsart": "Nennen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Sagenhaftes mit Adjektiven: (a) Aussagen übersetzen und den Sprechern zuordnen; (b) Verben mit constat abhängig machen",
+     "thema": "Adjektive, AcI, constat",
+     "symbole": "Niveau 2 Punkte (a), 3 Punkte (b); Zauberstab",
+     "loesungsart": "Übersetzen, Zuordnen, Umformen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Arbeit nach Wahl: (a) AcI-Sätze ergänzen und übersetzen; (b) Adjektive mit Lernform und Bedeutung angeben und richtig stellen",
+     "thema": "AcI, Adjektive",
+     "symbole": "Niveau 3 Punkte; Zauberstab",
+     "loesungsart": "Wahlaufgabe, Ergänzen, Übersetzen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Andersherum: Perfekt ins Präsens und umgekehrt bringen; Formen übersetzen",
+     "thema": "Perfekt/Präsens",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Umformen, Übersetzen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Deine Abenteuer sind gefragt: (a) Antworten mit lateinischer Zeitangabe; (b) ähnliche Fragen erdenken",
+     "thema": "Ablativ/Akkusativ der Zeit",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Antworten, Partnerarbeit"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "Kampfgetümmel: inhaltlich passende Pronomina wählen und übersetzen",
+     "thema": "Reflexiv-/Possessivpronomen (eius/suum)",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Auswählen, Übersetzen"
+    },
+    {
+     "nr": 13,
+     "taetigkeit": "Kampfgetümmel mit AcI: passende Pronomen auswählen und übersetzen",
+     "thema": "Reflexivpronomen im AcI",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Auswählen, Übersetzen"
+    },
+    {
+     "nr": 14,
+     "taetigkeit": "Wer tanzt aus der Reihe? Außenseiter finden und begründen (a-e)",
+     "thema": "Wortschatz",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Auswählen, Begründen"
+    },
+    {
+     "nr": 15,
+     "taetigkeit": "Mit Pronomina geht's los: (a) Possessivpronomina in die Schatzkiste werfen; (b) nach KNG ordnen; (c) Aussagen Sprechern zuordnen und ergänzen",
+     "thema": "Possessivpronomina",
+     "symbole": "(a) 1 Punkt, (b) 2 Punkte, (c) 3 Punkte",
+     "loesungsart": "Sortieren, Zuordnen, Ergänzen"
+    },
+    {
+     "nr": 16,
+     "taetigkeit": "Mit ire auf Irrfahrt: Bild aus Üb. 10 entsprechende Formen von ire bilden",
+     "thema": "ire",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Formen bilden"
+    },
+    {
+     "nr": 17,
+     "taetigkeit": "Listig kombiniert: (a) Etappen der Odysseus-Reise kombinieren; (b) in sinnvolle Reihenfolge bringen und übersetzen",
+     "thema": "ire-Komposita, Perfekt",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Kombinieren, Ordnen, Übersetzen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Ein Pferd erobert Troja",
+   "art": "Zusatzlesetext",
+   "seiten": "121",
+   "thema": "Lesetext zu Lektionen 16-21: List des Odysseus, das hölzerne Pferd und Sinon (zugleich Anwendungstext für Methode S. 118)",
+   "kernpunkte": [
+    "Lateinischer Text mit Vokabelangaben und Sammelkarte des Trojanischen Pferds",
+    "Aufgaben a-c: Bild und Überschrift, Stelle der List, Vergleich mit Büchse der Pandora"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Bild beschreiben und Vermutungen zur Überschrift entwickeln",
+     "thema": "Textumgebung",
+     "symbole": "",
+     "loesungsart": "Beschreiben, Vermuten"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Stelle im Text nennen, an der die List des Odysseus beschrieben ist",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Heraussuchen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Trojanisches Pferd mit der Büchse der Pandora vergleichen, Gemeinsamkeit erklären",
+     "thema": "Mythos",
+     "symbole": "",
+     "loesungsart": "Vergleichen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Vom Mythos zur Geschichte",
+   "art": "Einstieg (Doppelseite zu Lektionen 22-25)",
+   "seiten": "122-123",
+   "thema": "Einführung in römische Frühgeschichte: Sibylle, Aeneas, Rekonstruktion des frühen Rom, Wölfin, Augustus",
+   "kernpunkte": [
+    "Bildseite mit Zeichnung Aeneas/Sibylle und Rekonstruktion Roms in ältester Zeit (Jupitertempel)",
+    "Abbildungen: kapitolinische Wölfin, Prozession von Frauen (etruskisches Fresko), Augustus von Primaporta",
+    "Kurztext: scheinbar alles vorherbestimmt; Mythen, Sagen und Tatsachen über das frühe Rom"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Auf der Rekonstruktion Jupitertempel zeigen und Position des Forums angeben",
+     "thema": "Rom in ältester Zeit",
+     "symbole": "",
+     "loesungsart": "Bildanalyse"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Abbildungen (a) und (b) beschreiben und recherchieren, was sie mit der Gründung Roms zu tun haben",
+     "thema": "Gründung Roms",
+     "symbole": "",
+     "loesungsart": "Beschreiben, Recherche"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Mit Zeitstrahl berechnen, wie viel Zeit zwischen Trojanischem Krieg und Augustus lag",
+     "thema": "Zeitrechnung",
+     "symbole": "",
+     "loesungsart": "Rechnen mit Zeitstrahl"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Die Anfänge Roms",
+   "art": "Grundwissen",
+   "seiten": "136",
+   "thema": "Zusammenfassung zu Lektionen 22-24: Aeneas, Vergil und die Aeneis, Gründung Roms, Königszeit, Vertreibung der Könige",
+   "kernpunkte": [
+    "Aeneas flieht aus Troja, Station in Karthago, Gang in die Unterwelt, Gründung neuer Heimat in Italien",
+    "Vergil verfasst die Aeneis; mythischer Ursprung und göttlicher Wille für die Herrschaft Roms",
+    "Romulus und Remus, Wölfin, Gründung Roms, Brudermord",
+    "Königszeit: Raub der Sabinerinnen; sieben Könige, letzter Tarquinius Superbus, Vertreibung 509 v. Chr., Republik"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Begründen, warum Venus als Stammmutter der Römer galt",
+     "thema": "Aeneas",
+     "symbole": "",
+     "loesungsart": "Begründen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Jupiter-Aussage 'Herrschaft ohne Ende' aus der Aeneis erläutern",
+     "thema": "Aeneis",
+     "symbole": "",
+     "loesungsart": "Erläutern"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Erklären, warum sich Römer als 'Marsgeschlecht' bezeichneten",
+     "thema": "Gründungssage",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Vermutung entwickeln, wie es mit den Sabinerinnen weiterging, und mit Lesetext S. 141 prüfen",
+     "thema": "Königszeit",
+     "symbole": "",
+     "loesungsart": "Vermuten, Prüfen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "(a) Beinamen des letzten Königs deuten; (b) drei Abschnitte der römischen Geschichte benennen (Zeitstrahl S. 274 f.)",
+     "thema": "Königszeit/Zeitstrahl",
+     "symbole": "",
+     "loesungsart": "Erklären, Gliedern"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Die Anfänge der Republik / Die Republik - ein Erfolgsmodell?",
+   "art": "Zusatz (Wissen und Vertiefen)",
+   "seiten": "137-138",
+   "thema": "Von der Königszeit zur Republik: Erbe der Könige, Freiheit, Werte, Institutionen, Patrizier/Plebejer, Ausdehnung Roms in Italien",
+   "kernpunkte": [
+    "Erbe der Könige: Kalender, Kapitol, Ostia, Circus Maximus, Kurie",
+    "Republik: gewählte Beamte, fasces als Symbol, Jahreszählung nach Konsuln",
+    "Römische Werte: Tapferkeit, Redekunst, Pflichtbewusstsein, Ruhm, Ehre",
+    "SPQR, Volksversammlung und Senat; Patrizier und Plebejer, Volkstribunen mit Veto-Recht",
+    "Eroberung der italischen Halbinsel bis 275 v. Chr.; Karte; Projekt 'Gerechtigkeit im Staat' (Vergleich Athen, Rom, Deutschland)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Römische Monatsnamen erklären (Zahlen oder Götter)",
+     "thema": "Kalender",
+     "symbole": "",
+     "loesungsart": "Erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Gruppenarbeit: Thema (Curia, Ostia, Kapitol, Circus Maximus) aus dem Lateinbuch zusammenstellen und vorstellen",
+     "thema": "Königserbe",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Präsentation"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Liktor zeigen, die begleitete Person nennen, Rang erschließen",
+     "thema": "fasces/Liktor",
+     "symbole": "",
+     "loesungsart": "Zeigen, Erschließen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Begründen, wie die Jahreszählung ab urbe condita die Orientierung verbessert",
+     "thema": "Zeitrechnung",
+     "symbole": "",
+     "loesungsart": "Begründen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Erläutern, warum Römer lieber in der Republik als unter einem König leben wollten",
+     "thema": "Republik",
+     "symbole": "",
+     "loesungsart": "Erläutern"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Für fett gedruckte Werte die lateinischen Begriffe nennen",
+     "thema": "Römische Werte",
+     "symbole": "",
+     "loesungsart": "Nennen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Aus dem Buch Beispiele für Personen zusammenstellen, die diese Werte vertreten",
+     "thema": "Römische Werte",
+     "symbole": "",
+     "loesungsart": "Sammeln"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Mit S. 139 weitere Beispiele recherchieren",
+     "thema": "Römische Werte",
+     "symbole": "",
+     "loesungsart": "Recherche"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Stellung von Patriziern und Plebejern vergleichen, Forderungen der Plebejer formulieren",
+     "thema": "Ständekämpfe",
+     "symbole": "",
+     "loesungsart": "Vergleichen, Formulieren"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Gruppenarbeit: Sklaven, gewöhnliche Bürger und Senatoren vergleichen; Plakat erstellen",
+     "thema": "Gesellschaft",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Plakat"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Auf der Karte die im Text genannten Völker zeigen",
+     "thema": "Ausdehnung Roms",
+     "symbole": "",
+     "loesungsart": "Karte lesen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Gewusst wo - Informationen beschaffen",
+   "art": "Methoden",
+   "seiten": "139",
+   "thema": "Recherchieren: Nach Hinweisen fischen, Ergebnisflut beherrschen (Mindmap), Ankerpunkte setzen",
+   "kernpunkte": [
+    "Quellen: Sachbücher, Lexika, Internet mit eindeutigen Stichworten",
+    "Mindmap zu Marcus Furius Camillus als Beispiel",
+    "Notizen in eigenen Worten, farbige Hervorhebung, Präsentation/Plakat"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Gruppenarbeit: zu Helden und Heldinnen der frühen Republik (Horatius Cocles, Mucius Scaevola, Cloelia, Gaius Fabricius) recherchieren und Ergebnisse vorstellen",
+     "thema": "Recherchemethode",
+     "symbole": "",
+     "loesungsart": "Gruppenrecherche, Präsentation"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Üben und Vertiefen (Lektionen 22-24)",
+   "art": "Übungen (Üben und Vertiefen)",
+   "seiten": "140",
+   "thema": "Wiederholung/Vertiefung zu Lektionen 22-24: Futur I/II, Plusquamperfekt, Subjunktionen",
+   "kernpunkte": [
+    "Zweispaltige Einzelseite",
+    "Niveau-Punkte 1-3 und Zauberstab an einzelnen Aufgaben"
+   ],
+   "unklar": "Niveau-Punkte aus Zoom gelesen, Teilaufgaben teils geschätzt.",
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Futurformen nach der Art der Futurbildung sortieren und übersetzen",
+     "thema": "Futur I",
+     "symbole": "Niveau 1 Punkt; Zauberstab",
+     "loesungsart": "Sortieren, Übersetzen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Verben auf Zeitreise: (a) Plusquamperfekt-Formen ins Futur I und umgekehrt setzen; (b) übersetzen",
+     "thema": "Plusquamperfekt/Futur",
+     "symbole": "Niveau 2 Punkte; Zauberstab",
+     "loesungsart": "Umformen, Übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Was gewesen war: Verben im Plusquamperfekt in passender Person einsetzen und übersetzen",
+     "thema": "Plusquamperfekt",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Was sein wird: Verben im Futur in passender Person einsetzen und übersetzen",
+     "thema": "Futur",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Wichtige Fragen auf Latein beantworten, Fragen und Antworten übersetzen",
+     "thema": "Frage- und Antwortpartikeln",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Antworten, Übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "'O-Ton' Cicero: Spruch übersetzen und erklären",
+     "thema": "Sprichwort (ubi bene, ibi patria)",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Übersetzen, Erklären"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Schau genau: Formen bestimmen und übersetzen (Perfekt/Plusquamperfekt/Futur II)",
+     "thema": "Tempusformen",
+     "symbole": "Niveau 2 Punkte",
+     "loesungsart": "Bestimmen, Übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Fehlende Verbindung: deutschen Einleitungstext lesen, Subjunktionen ergänzen und übersetzen",
+     "thema": "Subjunktionen (dum, postquam, si, quia)",
+     "symbole": "Niveau 3 Punkte",
+     "loesungsart": "Lückentext, Übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Tarquinius gibt an: (a) übersetzen und passende Bedeutung für dum wählen; (b) Tempus bei facit erklären",
+     "thema": "dum, Tempusgebrauch",
+     "symbole": "(a) 2 Punkte, (b) 3 Punkte",
+     "loesungsart": "Übersetzen, Erklären"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Patrizier und Plebejer streiten: (a) Formen ins Futur II setzen; (b) Text mit Futur-II-Formen ergänzen und übersetzen; (c) Aussagen den Gruppen zuordnen",
+     "thema": "Futur II",
+     "symbole": "(a) 1 Punkt, (b) 3 Punkte, (c) 2 Punkte",
+     "loesungsart": "Umformen, Lückentext, Zuordnen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Der Raub der Sabinerinnen",
+   "art": "Zusatzlesetext",
+   "seiten": "141",
+   "thema": "Lesetext zu Lektionen 22-24: Romulus und die geraubten Sabinerinnen, Kampf und Versöhnung",
+   "kernpunkte": [
+    "Lateinischer Lesetext mit Anmerkungen und Gemälde von J.-L. David",
+    "Aufgaben a-d: positive Begriffe, Unerwartetes in der Schlacht, Standbild, Vergleich Mythos/Geschichtsschreibung"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "(a) Aus Romulus' Rede positive Begriffe zusammenstellen und Versprechen vermuten (Z. 1-8)",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Heraussuchen, Vermuten"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "(b) Aus Text und Bild erschließen, was bei Schlachtbeginn Unerwartetes geschieht (Z. 9-22)",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Erschließen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "(c) Szene in Z. 9-18 in einem Standbild darstellen",
+     "thema": "Textverständnis",
+     "symbole": "",
+     "loesungsart": "Szenisch darstellen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "(d) Text mit dem auf S. 127 vergleichen, Mythos oder Geschichtsschreibung begründen mit Textbelegen",
+     "thema": "Mythos/Geschichte",
+     "symbole": "",
+     "loesungsart": "Vergleichen, Begründen"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Der Vesuv - lebenspendend und zerstörerisch",
+   "art": "Einstieg (Doppelseite zu Lektion 25)",
+   "seiten": "142-143",
+   "thema": "Einführung in die Vesuvregion: Lage, griechische Gründungen, Fruchtbarkeit, Stabiae, Pompeji und Herculaneum, Archäologie-Projekt",
+   "kernpunkte": [
+    "Gebiet um den Vesuv als Teil Magna Graecias; Karte; Fresko mit Vesuv und Gott (Attribute, Schlange)",
+    "Vulkanische Fruchtbarkeit, Stabiae als Touristenort",
+    "Pompeji/Herculaneum: erhaltene Gebäude und Wandmalereien; Tipp zu vulkanischen Aktivitäten",
+    "Archäologie-Projekt 'Bewahrung durch Niedergang' (Ostia, Athen, Riace)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Mit Hilfe der Karte im Umschlag den Vesuv auf der italienischen Halbinsel zeigen",
+     "thema": "Geografie",
+     "symbole": "",
+     "loesungsart": "Karte lesen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Griechische Namen 'Neustadt' und 'Herkulesort' erklären und passende Orte auf der Karte finden",
+     "thema": "Griechische Gründungen",
+     "symbole": "",
+     "loesungsart": "Erschließen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Recherchieren, warum Stabiae in der Antike Touristenort war, Zusammenhang mit dem Vesuv erklären",
+     "thema": "Stabiae",
+     "symbole": "",
+     "loesungsart": "Recherche, Erklären"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Fruchtbarkeit der Gegend am Fresko beschreiben, Produkt der Vesuvhänge erschließen",
+     "thema": "Fresko, Wein",
+     "symbole": "",
+     "loesungsart": "Beschreiben, Erschließen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Dargestellten Gott und seine Attribute nennen (S. 272)",
+     "thema": "Götter",
+     "symbole": "",
+     "loesungsart": "Nachschlagen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Den nummerierten Gebäuden in Pompeji/Herculaneum die Bestimmung zuordnen (taberna, Tempel des Jupiter, Triumphbogen des Tiberius)",
+     "thema": "Gebäude",
+     "symbole": "",
+     "loesungsart": "Zuordnen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Gebäude beschreiben und mit bereits bekannten (L 4, L 9, S. 85) vergleichen",
+     "thema": "Gebäude",
+     "symbole": "",
+     "loesungsart": "Beschreiben, Vergleichen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Form des Vesuvs auf Fresko (S. 142) mit dem Foto vergleichen und den Befund erklären",
+     "thema": "Vulkan",
+     "symbole": "",
+     "loesungsart": "Vergleichen, Erklären"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Gruppenarbeit: Häuser in Pompeji/Herculaneum (Villa der Papyri, Haus des Fauns, des Menander, des Labyrinths) mit Bildern vorstellen",
+     "thema": "Häuser",
+     "symbole": "",
+     "loesungsart": "Gruppenarbeit, Präsentation"
+    }
+   ]
+  },
+  {
+   "abschnitt": "Was weißt du über Italien?",
+   "art": "Üben und Vertiefen (Bild-/Wiederholungsdoppelseite am Bandende)",
+   "seiten": "148-149",
+   "thema": "Kartenseite zu Italien: Orte und Wesen, denen die Lernenden schon begegnet sind (Kirkes Zauberinsel, Wölfin, Gigant, Polyphem, Skylla, Sibyllengrotte, Vesuv, Misenum, Herculaneum, Capreae, Aetna u. a.)",
+   "kernpunkte": [
+    "Doppelseite mit großer Italienkarte (Roma, Caieta, lacus Averni, Vesuvius, Misenum, Herculaneum, Capreae, Kap des Palinurus, Aetna)",
+    "Bildleiste mit beschrifteten Abbildungen (Sibyllengrotte in Cumae, Gigant, Zauberin Kirke, römische Wölfin, Odysseus und die Sirenen, Polyphem, Skylla)"
+   ],
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Orte und Wesen den Namen zuordnen und zusammenstellen, was man über sie weiß",
+     "thema": "Wiederholung Mythos/Landeskunde",
+     "symbole": "",
+     "loesungsart": "Zuordnen, Zusammenstellen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Den Helden nennen, der Herculaneum gegründet haben soll",
+     "thema": "Herkules/Herculaneum",
+     "symbole": "",
+     "loesungsart": "Nennen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Recherchieren, nach welchen Figuren aus der Aeneis Misenum, Caieta und das Kap des Palinurus benannt sind und wie die Orte heute heißen",
+     "thema": "Aeneis, Ortsnamen",
+     "symbole": "",
+     "loesungsart": "Recherche"
+    }
+   ]
+  }
+ ]
+}

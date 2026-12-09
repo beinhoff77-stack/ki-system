@@ -2327,9 +2327,7 @@
   },
   {
    "uebung_id": "U-B1-L24-10",
-   "ziele_zugeordnet": [
-    "Z-B1-L24-W"
-   ],
+   "ziele_zugeordnet": [],
    "faehigkeit": "uebersetzen_lat_de",
    "sicherheit": "niedrig",
    "quelle_zuordnung": "fachlich",
@@ -7291,10 +7289,7 @@
   },
   {
    "uebung_id": "U-B3-L64-08",
-   "ziele_zugeordnet": [
-    "Z-B3-L64-G2S-2",
-    "Z-B3-L64-G1S-2"
-   ],
+   "ziele_zugeordnet": [],
    "faehigkeit": "uebersetzen_lat_de",
    "sicherheit": "niedrig",
    "quelle_zuordnung": "fachlich",

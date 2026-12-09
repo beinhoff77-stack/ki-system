@@ -1,6 +1,6 @@
-# BERICHT Bestand Adeamus (Band 1-3)
+# BERICHT Bestand Adeamus (Band 1-3), Fassung 1
 
-Erzeugt mit /home/claude/skripte/bestand/bauen.py, uebersicht.py, bericht.py. Eingaben nur gelesen.
+Erzeugt mit /home/claude/skripte/bestand_v1/bauen.py, uebersicht.py, bericht.py (python3 -I). Eingaben nur gelesen. Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/.
 
 ## 1. Summen
 
@@ -8,55 +8,134 @@ Erzeugt mit /home/claude/skripte/bestand/bauen.py, uebersicht.py, bericht.py. Ei
 |---|---|---|---|---|
 | Lektionen | 25 | 25 | 18 | 68 |
 | Wörter/Einträge gesamt | 619 | 685 | 449 | 1753 |
-| davon lernwort | 610 | 464 | 371 | 1445 |
-| davon wendung | 0 | 124 | 78 | 202 |
-| davon kasten_stammform | 0 | 97 | 0 | 97 |
+| davon lernwort | 456 | 464 | 371 | 1291 |
+| davon wendung | 91 | 124 | 78 | 293 |
+| davon kasten_stammform | 63 | 97 | 0 | 160 |
 | davon wortangabe_lektuere | 9 | 0 | 0 | 9 |
-| Grammatikschritte | 78 | 64 | 50 | 192 |
-| Kann-Aussagen | 177 | 192 | 108 | 477 |
+| Grammatikschritte | 78 | 77 | 50 | 205 |
+| Kann-Aussagen | 177 | 211 | 108 | 496 |
+| davon quelle helfer | 177 | 156 | 108 | 441 |
+| davon quelle chatgpt | 0 | 55 | 0 | 55 |
 | Wortschatz-Ziele | 24 | 25 | 18 | 67 |
-| Übungen in Lektionen | 227 | 205 | 137 | 569 |
-| Übungen in Zwischenabschnitten | 186 | 73 | 58 | 317 |
-| Übungen gesamt | 413 | 278 | 195 | 886 |
-| Zwischenabschnitte mit Übungen | 29 | 6 | 4 | 39 |
-| Einführungsabschnitte (W/G-Kennungen) | 73 | 73 | 55 | 201 |
-| Formentabellen (nur gezählt) | 19 | 56 | 38 | 113 |
+| Übungen in Lektionen (lektionsuebung) | 227 | 205 | 137 | 569 |
+| Übungen zwischen_uebung | 79 | 73 | 58 | 210 |
+| Aufgaben sach_oder_textaufgabe | 107 | 0 | 0 | 107 |
+| Übungen/Aufgaben gesamt | 413 | 278 | 195 | 886 |
+| Zwischenabschnitte mit Aufgaben | 29 | 6 | 4 | 39 |
+| Einführungen (E-…, je W/G-Abschnitt) | 73 | 73 | 55 | 201 |
+| Einstiege (S-…, je Lektion) | 25 | 25 | 18 | 68 |
+| Formentabellen Anhang (nur gezählt) | 19 | 56 | 38 | 113 |
 | Stammformenzeilen (nur gezählt) | 109 | 232 | 335 | 676 |
-| Einträge in lernziele.json (Schritte+Kann+Wortschatz) | 279 | 281 | 176 | 736 |
+| Einträge in lernziele.json (Schritte+Kann+Wortschatz) | 279 | 313 | 176 | 768 |
+| Formentabellen an den Schritten (Feld formen) | 138 | 103 | 49 | 290 |
 
-Band 1: Wendungen und Kastenzeilen sind in der Quelle nicht markiert, daher stehen alle 610 Zeilen L1-24 als "lernwort" (Wendungen = 0, Kasten = 0 ist ein Artefakt, keine Tatsache).
+**Grammatikschritte nach art_des_schritts**
 
-### Prüfung gegen Eingaben (nach Neuladen)
+| | Band 1 | Band 2 | Band 3 | gesamt |
+|---|---|---|---|---|
+| formenlehre | 46 | 22 | 18 | 86 |
+| satzlehre | 32 | 36 | 24 | 92 |
+| wiederholung | 0 | 8 | 5 | 13 |
+| uebersicht | 0 | 11 | 2 | 13 |
+| (leer) | 0 | 0 | 1 | 1 |
 
-- B1 Vokabelzeilen: Eingabe 619 / Bestand 619 OK
-- B2 Vokabelzeilen (Eingabe) = Zeilen mit pos: Eingabe 584 / Bestand 584 OK
-- B2 Wörter = Zeilen + Wendungen aus Zeilen: Eingabe - / Bestand 685 OK
-- B3 Vokabelzeilen (Eingabe) = Zeilen mit pos: Eingabe 376 / Bestand 376 OK
-- B3 Wörter = Zeilen + Wendungen aus Zeilen: Eingabe - / Bestand 449 OK
-- Schritte band1_grammatik_L01-12_neu.json: Eingabe 41 / Bestand 41 OK
-- Kann band1_grammatik_L01-12_neu.json: Eingabe 94 / Bestand 94 OK
-- Schritte band1_grammatik_L13-24_neu.json: Eingabe 37 / Bestand 37 OK
-- Kann band1_grammatik_L13-24_neu.json: Eingabe 83 / Bestand 83 OK
-- Schritte band2_grammatik_GPT.json: Eingabe 64 / Bestand 64 OK
-- Kann band2_grammatik_GPT.json: Eingabe 192 / Bestand 192 OK
-- Schritte band3_grammatik_L51-59_A.json: Eingabe 25 / Bestand 25 OK
-- Kann band3_grammatik_L51-59_A.json: Eingabe 57 / Bestand 57 OK
-- Schritte band3_grammatik_L60-68_A.json: Eingabe 25 / Bestand 25 OK
-- Kann band3_grammatik_L60-68_A.json: Eingabe 51 / Bestand 51 OK
-- B1 Übungen Lektionen: Eingabe 227 / Bestand 227 OK
-- B1 Übungen Zwischenabschnitte: Eingabe 186 / Bestand 186 OK
-- B2 Übungen gesamt (Eingabe summe): Eingabe 278 / Bestand 278 OK
-- B3 Übungen gesamt (Eingabe summe): Eingabe 195 / Bestand 195 OK
-- B1 Summe Lektionen-Übungen aus lektionen.json: Eingabe 227 / Bestand 227 OK
+**Übungen mit Kandidaten (nur lektionsuebung)**
 
-## 2. Auffälligkeiten
+| | Band 1 | Band 2 | Band 3 | gesamt |
+|---|---|---|---|---|
+| Lektionsübungen | 227 | 205 | 137 | 569 |
+| mit mind. 1 Ziel-Kandidat | 76 | 76 | 56 | 208 |
+| mit mind. 1 Schritt-Kandidat | 55 | 52 | 38 | 145 |
+| Anteil mit Ziel-Kandidat | 33.5 % | 37.1 % | 40.9 % | 36.6 % |
+| Anteil mit Schritt-Kandidat | 24.2 % | 25.4 % | 27.7 % | 25.5 % |
+
+Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
+
+### Prüfung gegen Eingaben (nach Neuladen der geschriebenen Dateien)
+
+- B1 Wortzeilen (v4): Eingabe/erwartet 619 / Bestand 619 OK
+- B1 Wörter art=lernwort (v4): Eingabe/erwartet 456 / Bestand 456 OK
+- B1 Wörter art=wendung (v4): Eingabe/erwartet 91 / Bestand 91 OK
+- B1 Wörter art=kasten_stammform (v4): Eingabe/erwartet 63 / Bestand 63 OK
+- B1 Wörter art=wortangabe_lektuere (v4): Eingabe/erwartet 9 / Bestand 9 OK
+- B1 L25 Wörter mit Seite: Eingabe/erwartet 9 / Bestand 9 OK
+- B2 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 584 / Bestand 584 OK
+- B3 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 376 / Bestand 376 OK
+- B2/B3 Wörter unverändert gegenüber Fassung 0: Eingabe/erwartet 1134 / Bestand 1134 OK
+- B1 Wort-IDs und buch_latein/buch_deutsch gleich Fassung 0: Eingabe/erwartet 619 / Bestand 619 OK
+- Schritte Band 1: Eingabe/erwartet 78 / Bestand 78 OK
+- Kann (Helfer/Hauptquelle) Band 1: Eingabe/erwartet 177 / Bestand 177 OK
+- Formentabellen an Schritten Band 1: Eingabe/erwartet 138 / Bestand 138 OK
+- Buchbeispiele an Schritten Band 1: Eingabe/erwartet 156 / Bestand 156 OK
+- Regeltexte unverändert Band 1: Eingabe/erwartet 78 / Bestand 78 OK
+- Schritte Band 2: Eingabe/erwartet 77 / Bestand 77 OK
+- Kann (Helfer/Hauptquelle) Band 2: Eingabe/erwartet 156 / Bestand 156 OK
+- Formentabellen an Schritten Band 2: Eingabe/erwartet 103 / Bestand 103 OK
+- Buchbeispiele an Schritten Band 2: Eingabe/erwartet 98 / Bestand 98 OK
+- Regeltexte unverändert Band 2: Eingabe/erwartet 77 / Bestand 77 OK
+- Schritte Band 3: Eingabe/erwartet 50 / Bestand 50 OK
+- Kann (Helfer/Hauptquelle) Band 3: Eingabe/erwartet 108 / Bestand 108 OK
+- Formentabellen an Schritten Band 3: Eingabe/erwartet 49 / Bestand 49 OK
+- Buchbeispiele an Schritten Band 3: Eingabe/erwartet 92 / Bestand 92 OK
+- Regeltexte unverändert Band 3: Eingabe/erwartet 50 / Bestand 50 OK
+- B2 Kann aus ChatGPT ergänzt (art fehlt in Helferfassung): Eingabe/erwartet 55 / Bestand 55 OK
+- B2 Schritte mit regel_zweitfassung: Eingabe/erwartet 64 / Bestand 64 OK
+- B2 Schritte Geschafft mit ID …-GESCHAFFT(a/b): Eingabe/erwartet 11 / Bestand 11 OK
+- Anzahl_kann = Kann-Einträge je Schritt: Eingabe/erwartet 496 / Bestand 496 OK
+- B1 Lektionsübungen: Eingabe/erwartet 227 / Bestand 227 OK
+- B1 Lektionsübungen Eingabe (summe): Eingabe/erwartet 227 / Bestand 227 OK
+- B1 Zwischenabschnitt-Aufgaben (zwischen_uebung + sach_oder_textaufgabe): Eingabe/erwartet 186 / Bestand 186 OK
+- B2 Übungen gesamt: Eingabe/erwartet 278 / Bestand 278 OK
+- B3 Übungen gesamt: Eingabe/erwartet 195 / Bestand 195 OK
+- Summe Lektionsübungen aus lektionen.json (B1): Eingabe/erwartet 227 / Bestand 227 OK
+- Einführungen Band 1 (Abschnitte der Eingabe): Eingabe/erwartet 73 / Bestand 73 OK
+- Einstiege Band 1: Eingabe/erwartet 25 / Bestand 25 OK
+- Einführungen Band 2 (Abschnitte der Eingabe): Eingabe/erwartet 73 / Bestand 73 OK
+- Einstiege Band 2: Eingabe/erwartet 25 / Bestand 25 OK
+- Einführungen Band 3 (Abschnitte der Eingabe): Eingabe/erwartet 55 / Bestand 55 OK
+- Einstiege Band 3: Eingabe/erwartet 18 / Bestand 18 OK
+- Stichwort-Gruppen (neu gerechnet): Eingabe/erwartet 132 / Bestand 132 OK
+- Stichwort-Gruppen identisch in Mitgliedern: Eingabe/erwartet True / Bestand True OK
+- IDs eindeutig (woerter/lernziele/uebungen/einfuehrungen): Eingabe/erwartet True / Bestand True OK
+- gehoert_zu verweist auf vorhandene Wort-ID: Eingabe/erwartet 0 / Bestand 0 OK
+- schritt_kandidaten/ziel_kandidaten verweisen auf vorhandene IDs: Eingabe/erwartet 0 / Bestand 0 OK
+- Einführungen schritt_kandidaten vorhanden: Eingabe/erwartet 0 / Bestand 0 OK
+- Kann.schritt_id vorhanden: Eingabe/erwartet 0 / Bestand 0 OK
+
+## 2. Änderungen gegenüber Fassung 0
+
+### Neue Quellen und Zahlen
+
+- Wörter Band 1: lernwort 610 -> 456, wendung 0 -> 91, kasten_stammform 0 -> 63, wortangabe_lektuere 9 -> 9
+- Wörter Band 2: lernwort 464 -> 464, wendung 124 -> 124, kasten_stammform 97 -> 97, wortangabe_lektuere 0 -> 0
+- Wörter Band 3: lernwort 371 -> 371, wendung 78 -> 78, kasten_stammform 0 -> 0, wortangabe_lektuere 0 -> 0
+- Grammatikschritte: Band 1 78 -> 78, Band 2 64 -> 77 (Basis jetzt Helferfassung, 13 Schritte nur in Helferfassung: 11 'Geschafft' + L27 'Angabe des Urhebers' + L45 'Zeitenfolge'), Band 3 50 -> 50
+- Kann-Aussagen: Band 1 177 -> 177, Band 2 192 -> 211 (davon 156 helfer + 55 chatgpt), Band 3 108 -> 108
+- Band 1 Wortschatz: Quelle band1_wortschatz_v4.json. Neu belegt: art (lernwort/wendung/kasten_stammform/wortangabe_lektuere), gehoert_zu (aus gehoert_zu_pos), buch_zusatz (Spalte 'zusatz'), markierung, randverweis (nur Band 1, neues Feld), seite (Seite der Wortschatzliste je Lektion; Lektion 25: Seite der Wortangabe im Lesetext 144/146/147 laut Auftrag).
+- Band 1 Übungen: Quelle band1_uebungen_v2.json; thema, loesungsart, symbole sind jetzt gefüllt; dadurch erstmals Kandidaten in Band 1. Seite = uebungsseite der Quelle. Die Lesetext-Aufgaben je Lektion (Band 1) stehen nicht als Übungen, sondern als Zahl und Titel in lektionen.json (Feld lesetext), wie die unnummerierten Textaufgaben in Band 2/3.
+- Übungen: neues Feld art (lektionsuebung / zwischen_uebung / sach_oder_textaufgabe). Band 1 Zwischenabschnitte: 'Übungen (Üben und Vertiefen)' (5) und die Wiederholungsdoppelseite am Bandende 'Üben und Vertiefen' (1) = zwischen_uebung; Grundwissen, Zusatz, Methoden, Zusatzlesetext und die drei Einstiegs-Doppelseiten = sach_oder_textaufgabe. Band 2/3: alle Zwischenabschnitte sind Üben-und-Vertiefen-Seiten = zwischen_uebung. Zusätzliches Feld abschnitt_art.
+- Übungen: symbole (Text) enthält jetzt nur lernbezogene Symbole (W, W1.., G1.., G, WH..), kommagetrennt; Z, H, (L), Zauberstab, Niveau-Punkte, Flagge, Entenbild, Fragezeichen-Grafik, Rätselsymbol, Smiley und die römischen I/II/III (Band 1 L25) stehen in der Liste zusatzsymbole; der Originaltext in symbole_roh. Neu: ziel_kandidaten (nur für lektionsuebung). W/W1/W2/W3: schritt_kandidaten leer, ziel_kandidaten = Wortschatz-Ziel der Lektion; G/WH: ziel_kandidaten = alle Kann-IDs der Kandidaten-Schritte.
+- lernziele.json: neue Felder an Schritten: regel (wie bisher), formen, buchbeispiele, art_des_schritts, teil (F/S, zusätzlich), voraussetzungen_freitext, anzahl_kann_helfer/-chatgpt; Band 2 zusätzlich regel_zweitfassung und quelle_zweitfassung (64 Schritte). Feld 'quelle' (Dateiname in Fassung 0) heißt jetzt quelle_datei; 'quelle' an Kann-Einträgen ist helfer oder chatgpt.
+- Schritt-IDs 'Geschafft' lauten jetzt …-GESCHAFFT (a/b bei zwei je Lektion; Band 2: L38 a/b), auch in Band 3 (2 Schritte, vorher '…-Geschafft'); Klammerzusätze der Kennung werden für die ID weggelassen ('G2 S (Zeitenfolge)' -> G2S, bei Doppelung a/b).
+- Geänderte Schritt-IDs gegenüber Fassung 0 (Feld id_fassung0 am Schritt): G-B2-L27-G1Sa (vorher G-B2-L27-G1S); G-B2-L45-G2Sa (vorher G-B2-L45-G2S); G-B3-L63-GESCHAFFT (vorher G-B3-L63-Geschafft); G-B3-L67-GESCHAFFT (vorher G-B3-L67-Geschafft). Kann-IDs dieser Schritte ändern sich entsprechend (Z-…).
+- Neue Dateien: einfuehrungen.json (201 Einführungen + 68 Einstiege), stichwort_gruppen.json (132 Gruppen).
+- Wörter Band 2/3 sind Eintrag für Eintrag unverändert (Prüfung oben). IDs der Wörter Band 1 unverändert (gleiche Reihenfolge wie v3, Prüfung v3=v4 im Bericht der Quelle).
+- Nicht mehr aktuell aus Fassung 0 (erledigt): 'Band 1 Wendungen/Kasten = 0 ist Artefakt', 'Band 1 Übungen ohne thema/loesungsart/symbole', 'Band 2 formen_anzahl überall 0', 'Band 1 seite leer'.
+
+## 3. Auffälligkeiten
 
 ### Doppelte Kennungen (Suffix a/b vergeben)
 
-- G-B1-L01-G3Fa (Band 1 L1, gedruckt "G3 F", Verb: 3. Person (a-/e-Konjugation))
-- G-B1-L01-G3Fb (Band 1 L1, gedruckt "G3 F", Verb: 3. Person (esse))
-- G-B3-L51-G2Fa (Band 3 L51, gedruckt "G2 F", Adverb)
-- G-B3-L51-G2Fb (Band 3 L51, gedruckt "G2 F", Komparation (der Adverbien))
+- G-B1-L01-G3Fa (Band 1 L1, gedruckt "G3 F", S. 181-182, Verb: 3. Person (a-/e-Konjugation))
+- G-B1-L01-G3Fb (Band 1 L1, gedruckt "G3 F", S. 183, Verb: 3. Person (esse))
+- G-B2-L27-G1Sa (Band 2 L27, gedruckt "G1 S", S. 188, Verb: Passiv)
+- G-B2-L27-G1Sb (Band 2 L27, gedruckt "G1 S", S. 189, Angabe des Urhebers)
+- G-B2-L38-GESCHAFFTa (Band 2 L38, gedruckt "Geschafft", S. 218, Geschafft! Verwendungen von ut (gedruckt nach G1 S))
+- G-B2-L38-GESCHAFFTb (Band 2 L38, gedruckt "Geschafft", S. 218, Geschafft! Verwendungen von nē (gedruckt nach G2 S))
+- G-B2-L45-G2Sa (Band 2 L45, gedruckt "G2 S", S. 232, Verb: Konjunktiv Perfekt)
+- G-B2-L45-G2Sb (Band 2 L45, gedruckt "G2 S (Zeitenfolge)", S. 233, Zeitenfolge (Consecutio temporum))
+- G-B3-L51-G2Fa (Band 3 L51, gedruckt "G2 F", S. 138, Adverb)
+- G-B3-L51-G2Fb (Band 3 L51, gedruckt "G2 F", S. 138, Komparation (der Adverbien))
 
 ### Lektionen ohne Grammatikschritt
 
@@ -66,148 +145,39 @@ Band 1: Wendungen und Kastenzeilen sind in der Quelle nicht markiert, daher steh
 
 - keine
 
-### Übungen ohne Schritt-Kandidat (Lektionsübungen / Zwischenabschnitte)
+### Schritte ohne eindeutige art_des_schritts
 
-- Band 1: Lektionsübungen 227 von 227 ohne Kandidat; Zwischenabschnitt-Übungen 186 von 186 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
-- Band 2: Lektionsübungen 153 von 205 ohne Kandidat; Zwischenabschnitt-Übungen 73 von 73 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
-- Band 3: Lektionsübungen 99 von 137 ohne Kandidat; Zwischenabschnitt-Übungen 58 von 58 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
-- Band 2+3 Lektionsübungen ohne Kandidat nach Grund: {'mit Symbol W/WH/W1.. ohne passenden Schritt': 42, 'leer oder "-"': 92, 'nur Z/(L)/H/Zauberstab o. ä.': 118}
+- G-B3-L53-GS-F (gedruckt "G S/F": S/F in einem Schritt, nicht entschieden)
 
-### Wörter mit gleichem Stichwort in mehreren Lektionen (für Zusammenführung)
+### Einführungsabschnitte ohne Schritt-Kandidat
 
-Schlüssel = Stichwort ohne Längenzeichen/Groß-Klein; ohne art=wendung. Format: Stichwort | Band-Lektion (Art-Kürzel: l=lernwort, k=kasten, w=wortangabe). Band-1-Zeilen enthalten unmarkierte Wendungen.
+- W-/WH-Abschnitte ohne Schritt: 58 (reine Wortschatz-Einführungen W, W1, W2; erwartet, da es keine W-Schritte gibt)
+- E-B1-L05-W-Ga (Kennung "W/G (Kennung klein gedruckt, 1. Block)"): kein Schritt dieser Lektion mit dieser Kennung
+- E-B1-L05-W-Gb (Kennung "W/G (2. Block, Kennung klein gedruckt)"): kein Schritt dieser Lektion mit dieser Kennung
+- E-B2-L48-WH3 (Kennung "WH3 (so gedruckt/schwer lesbar)"): kein Schritt dieser Lektion mit dieser Kennung
 
-- abdere | B1-L9(l), B1-L15(l), B2-L30(k)
-- abesse | B1-L5(l), B1-L13(l)
-- abīre | B1-L21(l), B2-L35(k)
-- accēdere | B1-L13(l), B1-L15(l), B2-L34(k)
-- accipere | B1-L21(l), B2-L30(k)
-- adesse | B1-L5(l), B1-L13(l)
-- adīre | B1-L21(l), B2-L35(k)
-- adiuvāre | B2-L27(l), B2-L34(k)
-- afficere | B1-L8(l), B1-L17(l), B2-L31(k)
-- agere | B1-L6(l), B1-L18(l), B2-L39(k)
-- alere | B1-L16(l), B2-L46(k)
-- āmittere | B1-L9(l), B1-L19(l), B2-L30(k)
-- aperīre | B1-L2(l), B1-L16(l), B2-L46(k)
-- arcessere | B1-L12(l), B1-L13(l), B2-L33(k)
-- augēre | B1-L19(l), B2-L30(k)
-- bibere | B1-L12(l), B1-L19(l)
-- capere | B1-L22(l), B2-L30(k)
-- causa / causā | B1-L23(l), B3-L61(l)
-- cēdere | B1-L20(l), B2-L34(k)
-- claudere | B1-L5(l), B1-L21(l), B2-L30(k)
-- cōgere | B1-L25(w), B2-L39(l)
-- cōgnōscere | B1-L11(l), B1-L22(l), B2-L40(k)
-- colere | B1-L4(l), B1-L13(l), B2-L36(k)
-- colligere | B2-L29(l), B2-L32(k)
-- compōnere | B1-L13(l), B1-L14(l), B2-L36(k)
-- comprehendere | B1-L7(l), B1-L15(l), B2-L31(k)
-- condere | B1-L15(l), B1-L15(l), B2-L30(k)
-- cōnspicere | B1-L15(l), B1-L15(l), B2-L30(k)
-- convenīre | B1-L10(l), B1-L19(l), B2-L31(k)
-- convincere | B1-L7(l), B1-L19(l), B2-L31(k)
-- crēdere | B1-L7(l), B1-L17(l), B2-L32(k)
-- cum | B1-L9(l), B2-L37(l), B2-L37(l), B2-L39(l)
-- cupere | B1-L4(l), B1-L13(l), B2-L33(k)
-- currere | B1-L9(l), B1-L15(l), B2-L38(k)
-- dare | B1-L6(l), B1-L15(l), B2-L30(k)
-- dēcēdere | B1-L8(l), B1-L20(l), B2-L34(k)
-- dēfendere | B1-L20(l), B2-L37(k)
-- dēmittere | B1-L19(l), B2-L30(k)
-- dēpōnere | B1-L11(l), B1-L14(l), B2-L36(k)
-- dēscendere | B1-L12(l), B1-L16(l), B2-L37(k)
-- dēsinere | B1-L11(l), B1-L14(l), B2-L36(k)
-- dīcere | B1-L4(l), B1-L15(l), B2-L33(k)
-- dīligere | B1-L10(l), B1-L24(l), B2-L32(k)
-- docēre | B1-L3(l), B2-L31(k)
-- dūcere | B1-L15(l), B1-L15(l), B2-L33(k)
-- effugere | B1-L5(l), B1-L18(l)
-- emere | B1-L4(l), B1-L21(l), B2-L38(k)
-- esse | B1-L5(l), B1-L13(l)
-- exstinguere | B2-L28(l), B2-L37(k)
-- facere | B1-L4(l), B1-L15(l), B2-L31(k)
-- fingere | B1-L16(l), B2-L37(k)
-- flectere | B2-L28(l), B2-L35(k)
-- fugere | B1-L6(l), B1-L18(l)
-- gaudēre | B1-L1(l), B3-L60(l)
-- gerere | B2-L26(l), B2-L31(k)
-- hic / hīc | B1-L1(l), B2-L28(l)
-- hortus | B1-L25(w), B3-L67(l)
-- impōnere | B1-L18(l), B2-L36(k)
-- incendere | B1-L4(l), B1-L20(l), B2-L33(k)
-- incipere | B1-L5(l), B1-L22(l), B2-L39(k)
-- inīre | B1-L21(l), B2-L35(k)
-- īnstituere | B1-L14(l), B1-L20(l), B2-L40(k)
-- intellegere | B1-L7(l), B1-L16(l), B2-L32(k)
-- invenīre | B1-L12(l), B1-L15(l), B2-L31(k)
-- īre | B1-L21(l), B2-L35(k)
-- iubēre | B1-L17(l), B2-L34(k)
-- latus / lātus | B2-L50(l), B3-L56(l)
-- liber / līber | B1-L25(w), B2-L31(l), B2-L48(l)
-- mittere | B1-L6(l), B1-L16(l), B2-L30(k)
-- movēre | B1-L15(l), B2-L33(k)
-- neglegere | B1-L15(l), B2-L32(k)
-- occidere / occīdere | B2-L30(l), B2-L30(k), B2-L32(l)
-- occurrere | B1-L6(l), B1-L20(l), B2-L38(k)
-- opprimere | B2-L27(l), B2-L32(k)
-- parcere | B1-L14(l), B1-L15(l)
-- parere / parĕre / pārēre | B1-L2(l), B2-L28(l), B2-L37(k)
-- pellere | B2-L27(l), B2-L34(k)
-- perdere | B1-L13(l), B1-L17(l), B2-L32(k)
-- pergere | B1-L13(l), B1-L17(l)
-- permittere | B1-L20(l), B2-L30(k)
-- pervenīre | B2-L29(l), B2-L31(k)
-- petere | B1-L7(l), B1-L13(l), B2-L33(k)
-- pōnere | B1-L18(l), B2-L36(k)
-- pōscere | B1-L4(l), B1-L19(l)
-- posse | B1-L6(l), B1-L13(l)
-- possidēre | B1-L10(l), B1-L23(l), B2-L38(k)
-- post | B1-L9(l), B3-L53(l)
-- praeterīre | B1-L21(l), B2-L35(k)
-- prōdesse | B1-L10(l), B1-L13(l)
-- prōmittere | B2-L27(l), B2-L30(k)
-- quaerere | B1-L12(l), B1-L14(l), B2-L33(k)
-- quam | B1-L13(l), B2-L34(l)
-- quī | B1-L12(l), B2-L47(l)
-- quō | B1-L21(l), B3-L67(l)
-- rapere | B1-L16(l), B2-L33(k)
-- redīre | B1-L21(l), B2-L35(k)
-- regere | B2-L27(l), B2-L36(k)
-- relinquere | B1-L6(l), B1-L18(l), B2-L30(k)
-- reprehendere | B1-L13(l), B1-L15(l), B2-L31(k)
-- resistere | B1-L6(l), B1-L18(l)
-- respondēre | B1-L3(l), B1-L16(l), B2-L35(k)
-- restituere | B1-L21(l), B2-L40(k)
-- retinēre | B1-L5(l), B2-L41(k)
-- rīdēre | B1-L2(l), B1-L15(l), B2-L42(k)
-- sedēre | B1-L1(l), B1-L23(l), B2-L38(k)
-- sinere | B1-L21(l), B2-L36(k)
-- sōl | B2-L36(l), B3-L57(l)
-- solēre | B2-L37(l), B3-L60(l)
-- stāre | B1-L9(l), B1-L18(l)
-- subīre | B1-L21(l), B2-L35(k)
-- sūmere | B1-L11(l), B1-L15(l), B2-L46(k)
-- suscipere | B1-L18(l), B2-L39(k)
-- sustinēre | B1-L14(l), B2-L41(k)
-- tangere | B1-L15(l), B2-L38(k)
-- tempestās | B1-L25(w), B2-L26(l)
-- tollere | B1-L19(l), B2-L37(k)
-- torquēre | B1-L17(l), B2-L42(k)
-- trādere | B1-L16(l), B2-L32(k)
-- trānsīre | B2-L29(l), B2-L35(k)
-- ut | B1-L10(l), B2-L38(l)
-- vendere | B1-L4(l), B1-L20(l), B2-L32(k)
-- venīre | B1-L2(l), B1-L15(l), B2-L31(k)
-- vertere | B1-L23(l), B2-L37(k)
-- vidēre | B1-L5(l), B1-L15(l), B2-L42(k)
-- vincere | B1-L7(l), B1-L15(l), B2-L31(k)
+### Übungen ohne Kandidat
 
-Summe: 125 Stichworte in mehreren Lektionen. Davon über mehrere Bände: 100.
+- Band 1: Lektionsübungen ohne Schritt-Kandidat 172 von 227, ohne Ziel-Kandidat 151 von 227; Zwischenabschnitt-/Sachaufgaben 186 von 186 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
+- Band 2: Lektionsübungen ohne Schritt-Kandidat 153 von 205, ohne Ziel-Kandidat 129 von 205; Zwischenabschnitt-/Sachaufgaben 73 von 73 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
+- Band 3: Lektionsübungen ohne Schritt-Kandidat 99 von 137, ohne Ziel-Kandidat 81 von 137; Zwischenabschnitt-/Sachaufgaben 58 von 58 ohne Kandidat (nie zugeordnet, da keine einzelne Lektion)
+- Band 1, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: Symbolfeld leer oder "-": 84
+- Band 1, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: nur Zusatzsymbole (Z/H/(L)/Zauberstab/...): 67
+- Band 2, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: Symbolfeld leer oder "-": 53
+- Band 2, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: nur Zusatzsymbole (Z/H/(L)/Zauberstab/...): 76
+- Band 3, ohne Ziel-Kandidat nach Grund: G-/WH-Symbol, aber kein Schritt mit dieser Kennung in der Lektion: 1
+- Band 3, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: Symbolfeld leer oder "-": 39
+- Band 3, ohne Ziel-Kandidat nach Grund: ohne lernbezogenes Symbol: nur Zusatzsymbole (Z/H/(L)/Zauberstab/...): 41
+  - U-B3-L58-07 (Symbol WH, Thema: Wortschatz: conficere) – Lektion hat keinen passenden Schritt
+- Übungen mit Symbol G/WH und Schritt-Kandidaten in Fassung 1: 145; davon mit mehr als 1 Schritt-Kandidat: 40 (G1 F und G1 S usw.)
+- Symbolfelder, die nicht vollständig zerlegt werden konnten: 0
+- Band 1 Lektion 25: Symbole der Quelle sind römisch I, II, III statt W/G (Quelle: unklar-Vermerk); stehen in zusatzsymbole, keine Kandidaten.
 
-Stichwort mehrfach innerhalb derselben Lektion (z. B. Lernwort und Kasten): 1
+### Stichwort-Gruppen
 
-- animadvertere | B2-L30: W-B2-L30-09(lernwort), W-B2-L30-25(kasten_stammform)
+- 132 Gruppen (alle Arten; Normalisierung ohne Längenzeichen/Akzente, klein). Davon 126 mit mindestens zwei Nicht-Wendungs-Einträgen (Vergleichszahl Fassung 0: 125 mehrlektionig + 1 innerhalb einer Lektion, Wendungen damals ausgeschlossen), 8 Gruppen enthalten eine Wendung (Feld enthaelt_wendung).
+- über mehrere Bände: 102; nur eine Lektion: 4; mit 3 oder mehr Einträgen: 56
+- Gleiche Schreibweise heißt nicht gleiches Wort (Homonyme/Funktionswörter: cum, ut, quī, quam, post, sōl, liber/līber, latus/lātus, occidere/occīdere, parere/pārēre ...). Es wurde nichts zusammengeführt; Entscheidung je Gruppe offen.
 
 ### Leere Pflichtfelder
 
@@ -218,51 +188,72 @@ Stichwort mehrfach innerhalb derselben Lektion (z. B. Lernwort und Kasten): 1
 - lernziele(kann).art: 0 leer
 - lernziele(kann).titel: 0 leer
 - lernziele(kann).seite: 0 leer
+- lernziele(kann).quelle: 0 leer
 - lernziele(schritt).titel: 0 leer
 - lernziele(schritt).seite: 0 leer
 - lernziele(schritt).regel: 0 leer
+- lernziele(schritt).art_des_schritts: 1 leer (G-B3-L53-GS-F)
 - uebungen.taetigkeit: 0 leer
 - uebungen.seite: 0 leer
 - uebungen.nr: 0 leer
+- uebungen.thema: 0 leer
+- uebungen.loesungsart: 0 leer
+- einfuehrungen(einfuehrung).eingefuehrt: 0 leer
+- einfuehrungen(einfuehrung).methode: 0 leer
+- einfuehrungen(einfuehrung).erkenntnis: 0 leer
+- einfuehrungen(einfuehrung).seite: 0 leer
+- einfuehrungen(einstieg).thema leer: 0
 
 ### Leere Felder, die im Bestand strukturell leer bleiben
 
-- woerter.seite: Band 1 leer (Quelle hat keine Seite je Zeile/Lektion; nur Gesamt-Seitenbereich S. 150-177). Band 2/3: seite = Seite der Wortschatzliste der Lektion, nicht der Zeile.
-- woerter.buch_zusatz: Band 1 leer (Quelle ohne dritte Spalte); in Band 2/3 nur an Stichwortzeilen, nie an Wendungen aus Zeilenumbruch.
-- uebungen.thema/loesungsart/symbole: für alle 227 Lektionsübungen Band 1 leer (Quelle band1_uebungen_zaehlung.json hat nur nr+taetigkeit); daher 0 Schritt-Kandidaten in Band 1 Lektionen.
-- lernziele.formen_anzahl: Band 2 überall 0 (64 Schritte), da band2_grammatik_GPT.json ohne Formentabellen geliefert wurde (Hinweis in quelle). Band 2 Formentabellen liegen nur gesammelt im Anhang (56 Tabellen).
-- lernziele.voraussetzungen: leer bei 46 von 192 Schritten.
+- woerter.seite: Band 1 = Seite der Wortschatzliste der Lektion (nicht der Zeile); Lektion 25 = Seite der Wortangabe im Lesetext. Band 2/3 = Seite der Wortschatzliste der Lektion, nicht der Zeile. Band-1-Lektion 25 hat keine Wortschatzliste (seite_wortschatzliste in lektionen.json = null).
+- woerter.buch_zusatz: Band 1 jetzt aus v4 gefüllt (236 Zeilen); Band 2/3 nur an Stichwortzeilen, nie an Wendungen aus Zeilenumbruch.
+- woerter.randverweis: nur Band 1 vorhanden (76 Zeilen); Band 2/3 haben den Randverweis nur im Text von markierung (z. B. 'Randverweis S.nn'), nicht als eigenes Feld, nicht nachgezogen.
+- lernziele.voraussetzungen: leer bei 10 von 205 Schritten. voraussetzungen_freitext ist derzeit identisch mit voraussetzungen (beides unaufgelöste Freitext-Listen); Auflösung in Schritt-IDs ist nicht erfolgt.
 - Wortschatz-Ziel Lektion 25 Band 1: nicht angelegt (nur Wortangaben, keine Lernwörter).
-- stichwort leer (7): Zeile beginnt mit Klammer, mechanische Regel liefert nichts, bleibt leer (z. B. "(in) memoriā tenēre", "(utrum) ... an ...?"); Liste siehe Pflichtfelder.
+- Band 2: voraussetzungen und Titel der ChatGPT-Fassung ('voraussetzungen' als Text, abweichende titel) sind nicht übernommen; nur regel_zweitfassung und die ergänzten Kann-Aussagen.
+- stichwort leer (7): Zeile beginnt mit Klammer, mechanische Regel liefert nichts (z. B. "(in) memoriā tenēre", "(utrum) ... an ...?"); Liste siehe Pflichtfelder.
 
-### Unterschiede der Feldformen zwischen den Bänden
+### Weitere Auffälligkeiten der Eingaben
 
-- Wortschatz Band 1: lektionen[].nummer / .wortschatz[{latein,deutsch,deutsch_herkunft?}]; Band 2/3: lektionen[].nr/.seite/.anzahl/.woerter[{pos,latein,deutsch,zusatz,markierung,unsicher}] (Band 3 zusätzlich seitenhinweise).
-- Wendungen: Band 1 eigene, unmarkierte Zeilen. Band 2 "\n" (zeilengleich latein/deutsch), teils als eigene Tabellenzeile (Markierung "eigene Tabellenzeile"). Band 3 eingerückte Zeilen ("  ..."), in der Zelle auch Umbrüche innerhalb von Lemma und Übersetzung; Zeilenzahl latein/deutsch daher oft ungleich.
-- Kästen: Band 2 Markierung beginnt mit "Kasten"; Band 3 hat keine Kasten-Markierung (nur "umrahmter Kasten" gaudēre/audēre, Markierung beginnt mit "Randmarke"/"im selben Kasten"), daher in Band 3 keine kasten_stammform; Stammformen stehen dort in den Wortschatzzeilen selbst.
-- Markierung: Band 2 "Randverweis S.nn", Band 3 "Marginale S.nn"/"Randmarke S.nn".
-- Grammatik Seite: Band 1 L1-12 als String ("180"), sonst Zahl; Band 3 L60-68 2 Einträge als String. Im Bestand: reine Ziffern zu Zahl umgewandelt, sonst unverändert.
-- Grammatik voraussetzungen: Band 2 ein String (Freitext), Band 1/3 Liste von Freitexten (teils mit Verweisen wie "L13 G1 F"); im Bestand überall Liste von Freitexten, nicht in Schritt-IDs aufgelöst.
-- Grammatik Band 2: je Schritt genau 3 Kann-Aussagen (erkennen/bilden/uebersetzen), formen leer, buchbeispiele_kurz leer; Quelle ChatGPT-Fassung. Band 1/3: 1-3 Aussagen, mit Formen.
-- Kennungen der Schritte: Band 1 G1..G4, G+; Band 2 zusätzlich WH, WH1, WH2, G S; Band 3 zusätzlich "G S/F", WH, "Geschafft", "G F" ("/" wurde zu "-", ergibt z. B. GS-F).
-- Übungen: Band 1 Lektionen nur nr+taetigkeit; Band 1 Zwischenabschnitte stehen in band1_einstieg_wg.json (zwischenabschnitte, seiten als String z. B. "35-36"); Band 2/3 in band{N}_uebungen.json (zwischen_uebungen, seite Zahl). Band 2/3 zusätzlich unnummerierte textaufgaben (nicht als Übung übernommen; Anzahl je Lektion in lektionen.json).
-- Übungs-Seite: B1 "seite" = Übungsseite (Startseite+2), B2/B3 "uebungsseite".
-- symbole: Band 2 Trenner ",", Band 3 ";" und "/" ("W/G1"), leere Symbole Band 2 "-", Band 3 "".
+- Band 1 L22: 6 Wendungen ohne zugehöriges Stichwort (gehoert_zu leer, Quelle null): W-B1-L22-18, W-B1-L22-19, W-B1-L22-20, W-B1-L22-21, W-B1-L22-22, W-B1-L22-23 (nūllo modō, meī -ōrum, et … et …, ex eō tempore, dē vītā dēcēdere, in mentem venīre).
+- Band 1 v4: 'lacrimās tenēre' (L23) steht in der Quelle B unter iūrāre und ist dort zugeordnet; 'nūllo modō' (L22) ohne Makron in v3 (Hinweis aus dem Quellbericht, nicht geändert).
+- Unsicher-Vermerke der Helferfassung Band 2: 40 von 77 Schritten; Band 1: 34, Band 3: 31. Wörter mit unsicher: 23.
+- Band 2 Schritte, die in der Prüfdatei G gegen H als 'nur in H' stehen (kein regel_zweitfassung): G-B2-L26-GESCHAFFT, G-B2-L27-G1Sb, G-B2-L27-GESCHAFFT, G-B2-L30-GESCHAFFT, G-B2-L31-GESCHAFFT, G-B2-L32-GESCHAFFT, G-B2-L34-GESCHAFFT, G-B2-L37-GESCHAFFT, G-B2-L38-GESCHAFFTa, G-B2-L38-GESCHAFFTb, G-B2-L44-GESCHAFFT, G-B2-L45-GESCHAFFT, G-B2-L45-G2Sb.
+- Band 2: Kann-Aussagen von ChatGPT wurden nur bei fehlender art übernommen. Hat die Helferfassung die art bereits (auch mit anderer Aussage), bleibt nur ihre Fassung; die Unterschiede stehen in band2_grammatik_G_gegen_H.json (kann_nur_in_G/-H), nicht im Bestand.
+- Die Prüfdatei kennt 58 'kann_nur_in_G'-Texte, übernommen sind 55 nach der art-Regel des Auftrags. Die Zahlen sind nicht deckungsgleich, weil die Prüfdatei nach Aussage, der Auftrag nach art zählt; die 3 Differenzfälle wurden nicht einzeln nachgeprüft.
+- Band 2: Doppelter H-Eintrag je (Lektion, Kennung): L27 'G1 S' (Passiv / Angabe des Urhebers) und L38 'Geschafft' (ut / nē); Zuordnung zu ChatGPT über Lektion + Kennung + Titel + Seite der Prüfdatei.
+- Band 3 L53: 'G S/F' (ein Schritt für Satz- und Formenlehre): art_des_schritts leer, teil leer.
+- einfuehrungen: Kennungen mit Zusätzen werden für ID/kennung bereinigt (Klammertext), Original in kennung_roh; Band 1 L5 'W/G' kommt zweimal vor (Suffix a/b); Band 2 L48 'WH3' hat keinen Schritt WH3 in der Grammatik.
+
+### Unterschiede der Feldformen zwischen den Bänden (Eingaben)
+
+- Wortschatz Band 1 (v4): lektionen[].nr/.seite/.woerter[{pos,latein,deutsch,zusatz,art,gehoert_zu_pos,randverweis,markierung,deutsch_herkunft?}], wie Band 2/3 (die dort zusätzlich unsicher haben); Band 3 zusätzlich seitenhinweise.
+- Wendungen: Band 1 jetzt mit art und gehoert_zu_pos. Band 2 "\n" (zeilengleich latein/deutsch), teils als eigene Tabellenzeile. Band 3 eingerückte Zeilen, in der Zelle auch Umbrüche innerhalb von Lemma und Übersetzung; Zeilenzahl latein/deutsch daher oft ungleich.
+- Kästen: Band 1 und 2 haben kasten_stammform (Band 1 laut v4); Band 3 hat keine Kasten-Markierung, daher dort keine kasten_stammform; Stammformen stehen in den Wortschatzzeilen selbst.
+- Markierung: Band 1 v4 "Gruppe beginnt mit Seitenverweis S.nn"/"Randverweis S.nn", Band 2 "Randverweis S.nn", Band 3 "Marginale S.nn"/"Randmarke S.nn".
+- Grammatik Seite: teils String ("180") statt Zahl; im Bestand reine Ziffern zu Zahl.
+- Grammatik voraussetzungen: Band 2 Helferfassung und Band 1/3 Listen von Freitexten (teils mit Verweisen wie "L13 G1 F"); ChatGPT-Fassung ein String.
+- Kennungen der Schritte: Band 1 G1..G4, G+; Band 2 zusätzlich WH, WH1, WH2, G S, Geschafft, "G2 S (Zeitenfolge)"; Band 3 zusätzlich "G S/F", WH, Geschafft, "G F" ("/" wurde zu "-", ergibt z. B. GS-F).
+- Übungen: Band 1 Lektionen aus band1_uebungen_v2.json (seite = uebungsseite); Band 1 Zwischenabschnitte stehen in band1_einstieg_wg.json (seiten als String z. B. "35-36"); Band 2/3 in band{N}_uebungen.json (zwischen_uebungen, seite Zahl). Band 2/3 zusätzlich unnummerierte textaufgaben (nicht als Übung übernommen; Anzahl je Lektion in lektionen.json).
+- symbole: Band 1 ", "-getrennt, Band 2 ", " und Leerzeichen ("W1 G1"), leere Symbole Band 2 "-", Band 3 ";" und "/" ("W/G1"), Zusätze wie "bei b", "(nur Teilaufgabe b)"; Band 3 Zwischenabschnitte enthalten Punktangaben im Symbolfeld.
 
 ### Nicht mechanisch ableitbar / Entscheidungen
 
-- Band 3: 6 Stichwortzeilen mit Wendungen, bei denen lateinische und deutsche eingerückte Zeilenzahl verschieden ist: buch_deutsch der Wendungen leer, deutscher Block in 'buch_deutsch_block' der ersten Wendung, bemerkung_bestand gesetzt: W-B3-L52-17, W-B3-L54-12, W-B3-L57-25, W-B3-L58-14, W-B3-L58-26, W-B3-L66-20
-- Wendungen als eigene Tabellenzeile (Band 2: 23, Band 3: 5) werden nach Markierung/Einrückung erkannt und per gehoert_zu an die vorangehende Stichwortzeile gehängt; z. B. W-B2-L29-26 'superāre (m. Abl.)\nvī superāre' bleibt ein Eintrag, Zuordnung unsicher.
-- Band 3: Wendung 'quippe quī, quae, quod' + '(im Relativsatz im Konj.)' (L66) als zwei Wendungen getrennt, zweite ist Zusatz zur ersten (Zeilenzahl ungleich).
-- Band 3 Stichwort-Zeilen mit mehreren Umbruchzeilen: buch_latein/buch_deutsch behalten die harten Umbrüche (\n); Stichwort wird aus der zusammengesetzten Zeile gebildet. Eingerückte Wendungen sind ohne führende Leerzeichen gespeichert.
-- stichwort: Schnitt am ersten Komma, Klammer oder Semikolon (Semikolon ergänzt, da z. B. 'vehemēns;'); ein am Ende stehendes Genuszeichen (f/m/n/m/f) wird vom Stichwort abgetrennt und in genus gesetzt. Bei Wendungen/Sätzen ist stichwort die ganze Phrase.
-- wortart_grob: nur Verb wenn Komma und Stammformen folgen und Stichwort auf -re/-rī/-sse/-lle endet (Längenzeichen ignoriert); Genus hat Vorrang (substantiv). Verben ohne Stammformen (z. B. Band 1 L1 'properāre'), Deponentien auf -ī ('ūtī', 'loquī'), Adjektive, Adverbien u. a. = 'sonst'. Zahlen: B1: verb 197, substantiv 157, sonst 265, B2: verb 252, substantiv 156, sonst 277, B3: verb 129, substantiv 110, sonst 210
-- Band 1 Lernwörter mit Wortart 'sonst' sind überwiegend Verben ohne Stammformen (kein mechanisches Merkmal für Verb); Zahl: 89 Zeilen enden auf -re/-rī/-sse/-lle ohne Stammformen.
-- ergaenzt_nicht_im_buch: 4 Einträge (Band 1 Lektion 25, Herkunft 'ergänzt, steht nicht im Buch'); Text in 'deutsch_herkunft'.
-- Schritt-Kandidaten: nur exakte Übereinstimmung eines Symbol-Tokens mit der Kennung (erstes Wort von 'schritt', z. B. G1, G2, WH, WH1, G). 'W', 'W1', 'W2', 'W3' haben keinen Schritt (es gibt keine W-Schritte, nur WH) und bleiben ohne Kandidat; 'G' passt nur auf Schritte mit Kennung 'G'. Beim gleichen G1 in F und S werden beide Schritte genannt.
-- Zwischenabschnitt-Übungen: ID Band 2/3 mit Lektionsbereich aus dem Titel (Z26-30, erste Zahl-Zahl-Gruppe); Band 1 mit erster Seite des Abschnitts (U-B1-Z35-05), weil mehrere Abschnitte denselben Lektionsbereich teilen. Schritt-Kandidaten leer.
-- Lernziel-Felder: 'art' und 'text' gehören nur Kann-Einträgen; Schritt-Einträge (typ=schritt) tragen 'regel'. Kann-Einträge übernehmen titel/seite/voraussetzungen/formen_anzahl vom Schritt.
+- Band 3: 6 Stichwortzeilen mit Wendungen, bei denen lateinische und deutsche eingerückte Zeilenzahl verschieden ist: buch_deutsch der Wendungen leer, deutscher Block in 'buch_deutsch_block' der ersten Wendung: W-B3-L52-17, W-B3-L54-12, W-B3-L57-25, W-B3-L58-14, W-B3-L58-26, W-B3-L66-20
+- Wendungen als eigene Tabellenzeile (Band 2/3) werden nach Markierung/Einrückung erkannt und per gehoert_zu an die vorangehende Stichwortzeile gehängt; z. B. W-B2-L29-26 'superāre (m. Abl.)\nvī superāre' bleibt ein Eintrag, Zuordnung unsicher.
+- Band 3: Wendung 'quippe quī, quae, quod' + '(im Relativsatz im Konj.)' (L66) als zwei Wendungen getrennt, zweite ist Zusatz zur ersten.
+- stichwort: Schnitt am ersten Komma, Klammer oder Semikolon; ein am Ende stehendes Genuszeichen wird abgetrennt und in genus gesetzt. Bei Wendungen ist stichwort die Phrase bis zum ersten Komma/Klammer. Wendungen sind in stichwort_gruppen.json enthalten und über art/enthaelt_wendung filterbar.
+- wortart_grob: nur Verb wenn Komma und Stammformen folgen und Stichwort auf -re/-rī/-sse/-lle endet; Genus hat Vorrang (substantiv); sonst 'sonst'. Zahlen: B1: verb 197, substantiv 157, sonst 265, B2: verb 252, substantiv 156, sonst 277, B3: verb 129, substantiv 110, sonst 210
+- ergaenzt_nicht_im_buch: 4 Einträge (Band 1 Lektion 25: nūbēs, cinis, avunculus, liber; Herkunft 'ergänzt, steht nicht im Buch'); Text in 'deutsch_herkunft'.
+- Schritt-Kandidaten: nur exakte Übereinstimmung eines lernbezogenen Symbol-Tokens (G1, G2, G3, G4, G, WH, WH1, WH2) mit der Kennung (erstes Wort von 'schritt'). 'G' passt nur auf Schritte mit Kennung 'G'. Beim gleichen G1 in F und S werden beide Schritte genannt.
+- Einführungen: schritt_kandidaten = Schritte derselben Lektion, deren gedruckter Schritt gleich dem Token der Abschnittskennung ist oder mit 'Token ' beginnt; bei zusammengesetzten Kennungen ('W1/G1') je Token ('W1' ohne Schritt, 'G1' -> G1 F, G1 S). IDs: '/' wird zu '-' (E-B2-L26-W1-G1).
+- art_des_schritts: WH… hat Vorrang vor F/S (WH F, WH S = wiederholung); Teil F/S steht zusätzlich im Feld teil.
+- Band 1/3 Kann-Aussagen tragen quelle=helfer (Annahme: die Dateien band1_grammatik_*_neu.json und band3_grammatik_*_A.json sind Helferfassungen; der Auftrag nennt es nur für Band 2).
+- Zwischenabschnitt-Übungen: ID Band 2/3 mit Lektionsbereich aus dem Titel (Z26-30, erste Zahl-Zahl-Gruppe); Band 1 mit erster Seite des Abschnitts (U-B1-Z35-05). Kandidaten leer.
+- Lernziel-Felder: 'art' und 'text' gehören nur Kann-Einträgen; Schritt-Einträge tragen 'regel'. Kann-Einträge übernehmen titel/seite/voraussetzungen/formen_anzahl/art_des_schritts vom Schritt.
 - Lernziele-Zahl in lektionen.json = Kann-Aussagen + 1 Wortschatz-Ziel (falls vorhanden); 'lernziele_kann' zählt nur Kann.
-- startseite = seite_einstieg aus den einstieg_wg-Dateien (Lektionsstart). Nicht geprüft gegen Inhaltsverzeichnis.
-- Nur gezählt, nicht umgebaut: Formentabellen/Stammformen; Band 1 aus formen_buch_konsens, Band 2/3 aus formentabellen_buch_A. Band 2 hat zusätzlich 'grundbegriffe' (38) nicht gezählt.
-- Übernommene 'unsicher'-Vermerke der Quelle: Wörter 23, Grammatikschritte 65.
+- startseite = seite_einstieg aus den einstieg_wg-Dateien (Lektionsstart); Einführungen tragen seite_wg der Lektion (Seite des W/G-Abschnitts, nicht je Abschnitt geprüft). Nicht gegen Inhaltsverzeichnis geprüft.
+- Nur gezählt, nicht umgebaut: Formentabellen/Stammformen im Anhang (Band 1 aus formen_buch_konsens, Band 2/3 aus formentabellen_buch_A). Die Formen an den Schritten (Feld formen) sind unverändert aus den Grammatik-Dateien. Band 2 hat zusätzlich 'grundbegriffe' (38) nicht gezählt.
+- Zwischenabschnitte Grundwissen/Zusatz/Methoden/Zusatzlesetext/Einstiegs-Doppelseiten: nur ihre Aufgaben (sach_oder_textaufgabe) sind aufgenommen, nicht ihre Kernpunkte.
+- Übernommene 'unsicher'-Vermerke der Quelle: Wörter 23, Grammatikschritte 105.

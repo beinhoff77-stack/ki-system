@@ -1,0 +1,5582 @@
+[
+ {
+  "stichwort": "abdere",
+  "schreibweisen": [
+   "abdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-22",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "abdere, abdō"
+   },
+   {
+    "wort_id": "W-B1-L15-15",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "abdere, abdō, abdidī"
+   },
+   {
+    "wort_id": "W-B2-L30-19",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "abdere, abdō, abdidī, abditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "abesse",
+  "schreibweisen": [
+   "abesse"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    13
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-14",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "abesse, absum"
+   },
+   {
+    "wort_id": "W-B1-L13-21",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "abesse, absum, āfuī"
+   }
+  ]
+ },
+ {
+  "stichwort": "abire",
+  "schreibweisen": [
+   "abīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-11",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "abīre, abeō, abiī"
+   },
+   {
+    "wort_id": "W-B2-L35-03",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "abīre, abeō, abiī, abitum"
+   }
+  ]
+ },
+ {
+  "stichwort": "accedere",
+  "schreibweisen": [
+   "accēdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-05",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "accēdere, accēdō"
+   },
+   {
+    "wort_id": "W-B1-L15-18",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "accēdere, accēdō, accessī"
+   },
+   {
+    "wort_id": "W-B2-L34-02",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "accēdere, accēdō, accessī, accessum"
+   }
+  ]
+ },
+ {
+  "stichwort": "accipere",
+  "schreibweisen": [
+   "accipere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-17",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "accipere, accipiō, accēpī"
+   },
+   {
+    "wort_id": "W-B2-L30-23",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "accipere, accipiō, accēpī, acceptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "adesse",
+  "schreibweisen": [
+   "adesse"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    13
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-13",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "adesse, adsum"
+   },
+   {
+    "wort_id": "W-B1-L13-22",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "adesse, adsum, affuī"
+   }
+  ]
+ },
+ {
+  "stichwort": "adire",
+  "schreibweisen": [
+   "adīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-10",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "adīre, adeō, adiī"
+   },
+   {
+    "wort_id": "W-B2-L35-04",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "adīre, adeō, adiī, aditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "adiuvare",
+  "schreibweisen": [
+   "adiuvāre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L27-08",
+    "band": 2,
+    "lektion": 27,
+    "art": "lernwort",
+    "buch_latein": "adiuvāre, adiuvō, adiūvī (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B2-L34-06",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "adiuvāre, adiuvō, adiūvī, adiūtum (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "afficere",
+  "schreibweisen": [
+   "afficere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L08-13",
+    "band": 1,
+    "lektion": 8,
+    "art": "lernwort",
+    "buch_latein": "afficere, afficiō (m. Abl.)"
+   },
+   {
+    "wort_id": "W-B1-L17-01",
+    "band": 1,
+    "lektion": 17,
+    "art": "kasten_stammform",
+    "buch_latein": "afficere, afficiō, affēcī (m. Abl.)"
+   },
+   {
+    "wort_id": "W-B2-L31-04",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "afficere, afficiō, affēcī, affectum (m. Abl.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "agere",
+  "schreibweisen": [
+   "agere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    39
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-12",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "agere, agō"
+   },
+   {
+    "wort_id": "W-B1-L18-01",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "agere, agō, ēgī"
+   },
+   {
+    "wort_id": "W-B2-L39-01",
+    "band": 2,
+    "lektion": 39,
+    "art": "kasten_stammform",
+    "buch_latein": "agere, agō, ēgī, āctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "alere",
+  "schreibweisen": [
+   "alere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    46
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L16-18",
+    "band": 1,
+    "lektion": 16,
+    "art": "lernwort",
+    "buch_latein": "alere, alō, aluī"
+   },
+   {
+    "wort_id": "W-B2-L46-01",
+    "band": 2,
+    "lektion": 46,
+    "art": "kasten_stammform",
+    "buch_latein": "alere, alō, aluī, al(i)tum"
+   }
+  ]
+ },
+ {
+  "stichwort": "amittere",
+  "schreibweisen": [
+   "āmittere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-24",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "āmittere, āmittō"
+   },
+   {
+    "wort_id": "W-B1-L19-01",
+    "band": 1,
+    "lektion": 19,
+    "art": "kasten_stammform",
+    "buch_latein": "āmittere, āmittō, āmīsī"
+   },
+   {
+    "wort_id": "W-B2-L30-14",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "āmittere, āmittō, āmīsī, āmissum"
+   }
+  ]
+ },
+ {
+  "stichwort": "animadvertere",
+  "schreibweisen": [
+   "animadvertere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L30-09",
+    "band": 2,
+    "lektion": 30,
+    "art": "lernwort",
+    "buch_latein": "animadvertere, animadvertō, animadvertī"
+   },
+   {
+    "wort_id": "W-B2-L30-25",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "animadvertere, animadvertō, animadvertī, animadversum"
+   }
+  ]
+ },
+ {
+  "stichwort": "aperire",
+  "schreibweisen": [
+   "aperīre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    46
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L02-22",
+    "band": 1,
+    "lektion": 2,
+    "art": "lernwort",
+    "buch_latein": "aperīre"
+   },
+   {
+    "wort_id": "W-B1-L16-01",
+    "band": 1,
+    "lektion": 16,
+    "art": "kasten_stammform",
+    "buch_latein": "aperīre, aperiō, aperuī"
+   },
+   {
+    "wort_id": "W-B2-L46-02",
+    "band": 2,
+    "lektion": 46,
+    "art": "kasten_stammform",
+    "buch_latein": "aperīre, aperiō, aperuī, apertum"
+   }
+  ]
+ },
+ {
+  "stichwort": "arcessere",
+  "schreibweisen": [
+   "arcessere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-25",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "arcessere, arcessō"
+   },
+   {
+    "wort_id": "W-B1-L13-16",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "arcessere, arcessō, arcessīvī"
+   },
+   {
+    "wort_id": "W-B2-L33-01",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "arcessere, arcessō, arcessīvī, arcessītum"
+   }
+  ]
+ },
+ {
+  "stichwort": "augere",
+  "schreibweisen": [
+   "augēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L19-06",
+    "band": 1,
+    "lektion": 19,
+    "art": "lernwort",
+    "buch_latein": "augēre, augeō, auxī"
+   },
+   {
+    "wort_id": "W-B2-L30-10",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "augēre, augeō, auxī, auctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "bibere",
+  "schreibweisen": [
+   "bibere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    19
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-01",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "bibere, bibō"
+   },
+   {
+    "wort_id": "W-B1-L19-02",
+    "band": 1,
+    "lektion": 19,
+    "art": "kasten_stammform",
+    "buch_latein": "bibere, bibō, bibī"
+   }
+  ]
+ },
+ {
+  "stichwort": "capere",
+  "schreibweisen": [
+   "capere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    22
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L22-07",
+    "band": 1,
+    "lektion": 22,
+    "art": "lernwort",
+    "buch_latein": "capere, capiō, cēpī"
+   },
+   {
+    "wort_id": "W-B2-L30-22",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "capere, capiō, cēpī, captum"
+   }
+  ]
+ },
+ {
+  "stichwort": "causa",
+  "schreibweisen": [
+   "causa",
+   "causā"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   3
+  ],
+  "lektionen": [
+   [
+    1,
+    23
+   ],
+   [
+    3,
+    61
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L23-03",
+    "band": 1,
+    "lektion": 23,
+    "art": "lernwort",
+    "buch_latein": "causa, -ae f"
+   },
+   {
+    "wort_id": "W-B3-L61-19",
+    "band": 3,
+    "lektion": 61,
+    "art": "lernwort",
+    "buch_latein": "causā (m. Gen.; nachgestellt)"
+   }
+  ]
+ },
+ {
+  "stichwort": "cedere",
+  "schreibweisen": [
+   "cēdere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L20-09",
+    "band": 1,
+    "lektion": 20,
+    "art": "lernwort",
+    "buch_latein": "cēdere, cēdō, cessī"
+   },
+   {
+    "wort_id": "W-B2-L34-01",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "cēdere, cēdō, cessī, cessum"
+   }
+  ]
+ },
+ {
+  "stichwort": "claudere",
+  "schreibweisen": [
+   "claudere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-23",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "claudere, claudō"
+   },
+   {
+    "wort_id": "W-B1-L21-01",
+    "band": 1,
+    "lektion": 21,
+    "art": "kasten_stammform",
+    "buch_latein": "claudere, claudō, clausī"
+   },
+   {
+    "wort_id": "W-B2-L30-11",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "claudere, claudō, clausī, clausum"
+   }
+  ]
+ },
+ {
+  "stichwort": "cogere",
+  "schreibweisen": [
+   "cōgere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    25
+   ],
+   [
+    2,
+    39
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L25-09",
+    "band": 1,
+    "lektion": 25,
+    "art": "wortangabe_lektuere",
+    "buch_latein": "cōgere, -ō, coēgī"
+   },
+   {
+    "wort_id": "W-B2-L39-11",
+    "band": 2,
+    "lektion": 39,
+    "art": "lernwort",
+    "buch_latein": "cōgere, cōgō, coēgī, coāctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "cognoscere",
+  "schreibweisen": [
+   "cōgnōscere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    22
+   ],
+   [
+    2,
+    40
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L11-19",
+    "band": 1,
+    "lektion": 11,
+    "art": "lernwort",
+    "buch_latein": "cōgnōscere, cōgnōscō"
+   },
+   {
+    "wort_id": "W-B1-L22-02",
+    "band": 1,
+    "lektion": 22,
+    "art": "kasten_stammform",
+    "buch_latein": "cōgnōscere, cōgnōscō, cōgnōvī"
+   },
+   {
+    "wort_id": "W-B2-L40-01",
+    "band": 2,
+    "lektion": 40,
+    "art": "kasten_stammform",
+    "buch_latein": "cōgnōscere, cōgnōscō, cōgnōvī, cōgnitum"
+   }
+  ]
+ },
+ {
+  "stichwort": "colere",
+  "schreibweisen": [
+   "colere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-11",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "colere, colō"
+   },
+   {
+    "wort_id": "W-B1-L13-15",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "colere, colō, coluī"
+   },
+   {
+    "wort_id": "W-B2-L36-03",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "colere, colō, coluī, cultum"
+   }
+  ]
+ },
+ {
+  "stichwort": "colligere",
+  "schreibweisen": [
+   "colligere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    29
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L29-19",
+    "band": 2,
+    "lektion": 29,
+    "art": "lernwort",
+    "buch_latein": "colligere, colligō, collēgī"
+   },
+   {
+    "wort_id": "W-B2-L32-09",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "colligere, colligō, collēgī, collēctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "componere",
+  "schreibweisen": [
+   "compōnere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-09",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "compōnere, compōnō"
+   },
+   {
+    "wort_id": "W-B1-L14-01",
+    "band": 1,
+    "lektion": 14,
+    "art": "kasten_stammform",
+    "buch_latein": "compōnere, compōnō, composuī"
+   },
+   {
+    "wort_id": "W-B2-L36-05",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "compōnere, compōnō, composuī, compositum"
+   }
+  ]
+ },
+ {
+  "stichwort": "comprehendere",
+  "schreibweisen": [
+   "comprehendere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-22",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "comprehendere, comprehendō"
+   },
+   {
+    "wort_id": "W-B1-L15-29",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "comprehendere, comprehendō, comprehendī"
+   },
+   {
+    "wort_id": "W-B2-L31-11",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "comprehendere, comprehendō, comprehendī, comprehēnsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "condere",
+  "schreibweisen": [
+   "condere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-01",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "condere, condō"
+   },
+   {
+    "wort_id": "W-B1-L15-16",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "condere, condō, condidī"
+   },
+   {
+    "wort_id": "W-B2-L30-20",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "condere, condō, condidī, conditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "conspicere",
+  "schreibweisen": [
+   "cōnspicere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-03",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "cōnspicere, cōnspiciō"
+   },
+   {
+    "wort_id": "W-B1-L15-19",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "cōnspicere, cōnspiciō, cōnspēxī"
+   },
+   {
+    "wort_id": "W-B2-L30-12",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "cōnspicere, cōnspiciō, cōnspēxī, cōnspectum"
+   }
+  ]
+ },
+ {
+  "stichwort": "convenire",
+  "schreibweisen": [
+   "convenīre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L10-08",
+    "band": 1,
+    "lektion": 10,
+    "art": "lernwort",
+    "buch_latein": "convenīre, conveniō"
+   },
+   {
+    "wort_id": "W-B1-L19-03",
+    "band": 1,
+    "lektion": 19,
+    "art": "kasten_stammform",
+    "buch_latein": "convenīre, conveniō, convēnī"
+   },
+   {
+    "wort_id": "W-B2-L31-06",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "convenīre, conveniō, convēnī, conventum"
+   }
+  ]
+ },
+ {
+  "stichwort": "convincere",
+  "schreibweisen": [
+   "convincere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-25",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "convincere, convincō"
+   },
+   {
+    "wort_id": "W-B1-L19-04",
+    "band": 1,
+    "lektion": 19,
+    "art": "kasten_stammform",
+    "buch_latein": "convincere, convincō, convīcī"
+   },
+   {
+    "wort_id": "W-B2-L31-10",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "convincere, convincō, convīcī, convictum"
+   }
+  ]
+ },
+ {
+  "stichwort": "credere",
+  "schreibweisen": [
+   "crēdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-16",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "crēdere, crēdō"
+   },
+   {
+    "wort_id": "W-B1-L17-02",
+    "band": 1,
+    "lektion": 17,
+    "art": "kasten_stammform",
+    "buch_latein": "crēdere, crēdō, crēdidī"
+   },
+   {
+    "wort_id": "W-B2-L32-05",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "crēdere, crēdō, crēdidī, crēditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "cum",
+  "schreibweisen": [
+   "cum"
+  ],
+  "anzahl": 4,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    37
+   ],
+   [
+    2,
+    39
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-15",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "cum (m. Abl.)"
+   },
+   {
+    "wort_id": "W-B2-L37-19",
+    "band": 2,
+    "lektion": 37,
+    "art": "lernwort",
+    "buch_latein": "cum (m. Ind.)"
+   },
+   {
+    "wort_id": "W-B2-L37-20",
+    "band": 2,
+    "lektion": 37,
+    "art": "lernwort",
+    "buch_latein": "cum (prīmum) (m. Ind. Perf.)"
+   },
+   {
+    "wort_id": "W-B2-L39-12",
+    "band": 2,
+    "lektion": 39,
+    "art": "lernwort",
+    "buch_latein": "cum (m. Konj.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "cupere",
+  "schreibweisen": [
+   "cupere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-17",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "cupere, cupiō (m. Inf.)"
+   },
+   {
+    "wort_id": "W-B1-L13-18",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "cupere, cupiō, cupīvī (m. Inf.)"
+   },
+   {
+    "wort_id": "W-B2-L33-02",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "cupere, cupiō, cupīvī, cupītum (m. Inf.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "currere",
+  "schreibweisen": [
+   "currere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-05",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "currere, currō"
+   },
+   {
+    "wort_id": "W-B1-L15-13",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "currere, currō, cucurrī"
+   },
+   {
+    "wort_id": "W-B2-L38-01",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "currere, currō, cucurrī, cursum"
+   }
+  ]
+ },
+ {
+  "stichwort": "dare",
+  "schreibweisen": [
+   "dare"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-08",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "dare, dō"
+   },
+   {
+    "wort_id": "W-B1-L15-14",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "dare, dō, dedī"
+   },
+   {
+    "wort_id": "W-B2-L30-18",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "dare, dō, dedī, datum"
+   }
+  ]
+ },
+ {
+  "stichwort": "decedere",
+  "schreibweisen": [
+   "dēcēdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L08-30",
+    "band": 1,
+    "lektion": 8,
+    "art": "lernwort",
+    "buch_latein": "dēcēdere, dēcēdō"
+   },
+   {
+    "wort_id": "W-B1-L20-01",
+    "band": 1,
+    "lektion": 20,
+    "art": "kasten_stammform",
+    "buch_latein": "dēcēdere, dēcēdō, dēcessī"
+   },
+   {
+    "wort_id": "W-B2-L34-03",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "dēcēdere, dēcēdō, dēcessī, dēcessum"
+   }
+  ]
+ },
+ {
+  "stichwort": "defendere",
+  "schreibweisen": [
+   "dēfendere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L20-14",
+    "band": 1,
+    "lektion": 20,
+    "art": "lernwort",
+    "buch_latein": "dēfendere, dēfendō, dēfendī (ā/ab)"
+   },
+   {
+    "wort_id": "W-B2-L37-03",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "dēfendere, dēfendō, dēfendī, dēfēnsum (ā/ab)"
+   }
+  ]
+ },
+ {
+  "stichwort": "demittere",
+  "schreibweisen": [
+   "dēmittere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L19-23",
+    "band": 1,
+    "lektion": 19,
+    "art": "lernwort",
+    "buch_latein": "dēmittere, dēmittō, dēmīsī"
+   },
+   {
+    "wort_id": "W-B2-L30-15",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "dēmittere, dēmittō, dēmīsī, dēmissum"
+   }
+  ]
+ },
+ {
+  "stichwort": "deponere",
+  "schreibweisen": [
+   "dēpōnere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L11-04",
+    "band": 1,
+    "lektion": 11,
+    "art": "lernwort",
+    "buch_latein": "dēpōnere, dēpōnō"
+   },
+   {
+    "wort_id": "W-B1-L14-02",
+    "band": 1,
+    "lektion": 14,
+    "art": "kasten_stammform",
+    "buch_latein": "dēpōnere, dēpōnō, dēposuī"
+   },
+   {
+    "wort_id": "W-B2-L36-06",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "dēpōnere, dēpōnō, dēposuī, dēpositum"
+   }
+  ]
+ },
+ {
+  "stichwort": "descendere",
+  "schreibweisen": [
+   "dēscendere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-12",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "dēscendere, dēscendō"
+   },
+   {
+    "wort_id": "W-B1-L16-02",
+    "band": 1,
+    "lektion": 16,
+    "art": "kasten_stammform",
+    "buch_latein": "dēscendere, dēscendō, dēscendī"
+   },
+   {
+    "wort_id": "W-B2-L37-04",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "dēscendere, dēscendō, dēscendī, dēscēnsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "desinere",
+  "schreibweisen": [
+   "dēsinere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L11-02",
+    "band": 1,
+    "lektion": 11,
+    "art": "lernwort",
+    "buch_latein": "dēsinere, dēsinō"
+   },
+   {
+    "wort_id": "W-B1-L14-03",
+    "band": 1,
+    "lektion": 14,
+    "art": "kasten_stammform",
+    "buch_latein": "dēsinere, dēsinō, dēsiī"
+   },
+   {
+    "wort_id": "W-B2-L36-02",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "dēsinere, dēsinō, dēsiī, dēsitum"
+   }
+  ]
+ },
+ {
+  "stichwort": "dext",
+  "schreibweisen": [
+   "dext"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L37-32",
+    "band": 2,
+    "lektion": 37,
+    "art": "lernwort",
+    "buch_latein": "dext(e)r, dext(e)ra, dext(e)rum"
+   },
+   {
+    "wort_id": "W-B2-L37-33",
+    "band": 2,
+    "lektion": 37,
+    "art": "wendung",
+    "buch_latein": "dext(e)ra, -ae f"
+   }
+  ]
+ },
+ {
+  "stichwort": "dicere",
+  "schreibweisen": [
+   "dīcere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-14",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "dīcere, dīcō"
+   },
+   {
+    "wort_id": "W-B1-L15-20",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "dīcere, dīcō, dīxī"
+   },
+   {
+    "wort_id": "W-B2-L33-06",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "dīcere, dīcō, dīxī, dictum"
+   }
+  ]
+ },
+ {
+  "stichwort": "diligere",
+  "schreibweisen": [
+   "dīligere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    24
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L10-23",
+    "band": 1,
+    "lektion": 10,
+    "art": "lernwort",
+    "buch_latein": "dīligere, dīligō"
+   },
+   {
+    "wort_id": "W-B1-L24-01",
+    "band": 1,
+    "lektion": 24,
+    "art": "kasten_stammform",
+    "buch_latein": "dīligere, dīligō, dīlēxī"
+   },
+   {
+    "wort_id": "W-B2-L32-01",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "dīligere, dīligō, dīlēxī, dīlēctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "docere",
+  "schreibweisen": [
+   "docēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L03-05",
+    "band": 1,
+    "lektion": 3,
+    "art": "lernwort",
+    "buch_latein": "docēre"
+   },
+   {
+    "wort_id": "W-B2-L31-01",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "docēre, doceō, docuī, doctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "ducere",
+  "schreibweisen": [
+   "dūcere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-08",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "dūcere, dūcō"
+   },
+   {
+    "wort_id": "W-B1-L15-21",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "dūcere, dūcō, dūxī"
+   },
+   {
+    "wort_id": "W-B2-L33-07",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "dūcere, dūcō, dūxī, ductum"
+   }
+  ]
+ },
+ {
+  "stichwort": "effugere",
+  "schreibweisen": [
+   "effugere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    18
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-06",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "effugere, effugiō (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B1-L18-03",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "effugere, effugiō, effūgī (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "emere",
+  "schreibweisen": [
+   "emere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-12",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "emere, emō"
+   },
+   {
+    "wort_id": "W-B1-L21-02",
+    "band": 1,
+    "lektion": 21,
+    "art": "kasten_stammform",
+    "buch_latein": "emere, emō, ēmī"
+   },
+   {
+    "wort_id": "W-B2-L38-04",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "emere, emō, ēmī, ēmptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "esse",
+  "schreibweisen": [
+   "esse"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    13
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-12",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "esse, sum"
+   },
+   {
+    "wort_id": "W-B1-L13-20",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "esse, sum, fuī"
+   }
+  ]
+ },
+ {
+  "stichwort": "exstinguere",
+  "schreibweisen": [
+   "exstinguere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    28
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L28-08",
+    "band": 2,
+    "lektion": 28,
+    "art": "lernwort",
+    "buch_latein": "exstinguere, exstinguō, exstīnxī"
+   },
+   {
+    "wort_id": "W-B2-L37-01",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "exstinguere, exstinguō, exstīnxī, exstīnctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "facere",
+  "schreibweisen": [
+   "facere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-15",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "facere, faciō"
+   },
+   {
+    "wort_id": "W-B1-L15-24",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "facere, faciō, fēcī"
+   },
+   {
+    "wort_id": "W-B2-L31-03",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "facere, faciō, fēcī, factum"
+   }
+  ]
+ },
+ {
+  "stichwort": "fingere",
+  "schreibweisen": [
+   "fingere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L16-09",
+    "band": 1,
+    "lektion": 16,
+    "art": "lernwort",
+    "buch_latein": "fingere, fingō, fīnxī"
+   },
+   {
+    "wort_id": "W-B2-L37-02",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "fingere, fingō, fīnxī, fictum"
+   }
+  ]
+ },
+ {
+  "stichwort": "flectere",
+  "schreibweisen": [
+   "flectere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    28
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L28-10",
+    "band": 2,
+    "lektion": 28,
+    "art": "lernwort",
+    "buch_latein": "flectere, flectō, flexī"
+   },
+   {
+    "wort_id": "W-B2-L35-01",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "flectere, flectō, flexī, flexum"
+   }
+  ]
+ },
+ {
+  "stichwort": "fugere",
+  "schreibweisen": [
+   "fugere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    18
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-06",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "fugere, fugiō (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B1-L18-02",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "fugere, fugiō, fūgī (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "gaudere",
+  "schreibweisen": [
+   "gaudēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   3
+  ],
+  "lektionen": [
+   [
+    1,
+    1
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L01-18",
+    "band": 1,
+    "lektion": 1,
+    "art": "lernwort",
+    "buch_latein": "gaudēre"
+   },
+   {
+    "wort_id": "W-B3-L60-11",
+    "band": 3,
+    "lektion": 60,
+    "art": "lernwort",
+    "buch_latein": "gaudēre, gaudeō, gāvīsus sum (m. Abl.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "gerere",
+  "schreibweisen": [
+   "gerere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    26
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L26-03",
+    "band": 2,
+    "lektion": 26,
+    "art": "lernwort",
+    "buch_latein": "gerere, gerō, gessī"
+   },
+   {
+    "wort_id": "W-B2-L31-02",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "gerere, gerō, gessī, gestum"
+   }
+  ]
+ },
+ {
+  "stichwort": "hic",
+  "schreibweisen": [
+   "hic",
+   "hīc"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    28
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L01-13",
+    "band": 1,
+    "lektion": 1,
+    "art": "lernwort",
+    "buch_latein": "hīc"
+   },
+   {
+    "wort_id": "W-B2-L28-11",
+    "band": 2,
+    "lektion": 28,
+    "art": "lernwort",
+    "buch_latein": "hic, haec, hoc"
+   }
+  ]
+ },
+ {
+  "stichwort": "hortus",
+  "schreibweisen": [
+   "hortus"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   3
+  ],
+  "lektionen": [
+   [
+    1,
+    25
+   ],
+   [
+    3,
+    67
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L25-06",
+    "band": 1,
+    "lektion": 25,
+    "art": "wortangabe_lektuere",
+    "buch_latein": "hortus, -ī m"
+   },
+   {
+    "wort_id": "W-B3-L67-08",
+    "band": 3,
+    "lektion": 67,
+    "art": "lernwort",
+    "buch_latein": "hortus, -ī m"
+   }
+  ]
+ },
+ {
+  "stichwort": "imponere",
+  "schreibweisen": [
+   "impōnere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L18-15",
+    "band": 1,
+    "lektion": 18,
+    "art": "lernwort",
+    "buch_latein": "impōnere, impōnō, imposuī"
+   },
+   {
+    "wort_id": "W-B2-L36-07",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "impōnere, impōnō, imposuī, impositum"
+   }
+  ]
+ },
+ {
+  "stichwort": "incendere",
+  "schreibweisen": [
+   "incendere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-22",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "incendere, incendō"
+   },
+   {
+    "wort_id": "W-B1-L20-02",
+    "band": 1,
+    "lektion": 20,
+    "art": "kasten_stammform",
+    "buch_latein": "incendere, incendō, incendī"
+   },
+   {
+    "wort_id": "W-B2-L33-09",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "incendere, incendō, incendī, incēnsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "incipere",
+  "schreibweisen": [
+   "incipere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    22
+   ],
+   [
+    2,
+    39
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-04",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "incipere, incipiō"
+   },
+   {
+    "wort_id": "W-B1-L22-01",
+    "band": 1,
+    "lektion": 22,
+    "art": "kasten_stammform",
+    "buch_latein": "incipere, incipiō, coepī"
+   },
+   {
+    "wort_id": "W-B2-L39-03",
+    "band": 2,
+    "lektion": 39,
+    "art": "kasten_stammform",
+    "buch_latein": "incipere, incipiō, coepī, coeptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "inire",
+  "schreibweisen": [
+   "inīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-12",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "inīre, ineō, iniī"
+   },
+   {
+    "wort_id": "W-B2-L35-05",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "inīre, ineō, iniī, initum"
+   }
+  ]
+ },
+ {
+  "stichwort": "instituere",
+  "schreibweisen": [
+   "īnstituere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    40
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L14-22",
+    "band": 1,
+    "lektion": 14,
+    "art": "lernwort",
+    "buch_latein": "īnstituere, īnstituō"
+   },
+   {
+    "wort_id": "W-B1-L20-03",
+    "band": 1,
+    "lektion": 20,
+    "art": "kasten_stammform",
+    "buch_latein": "īnstituere, īnstituō, īnstituī"
+   },
+   {
+    "wort_id": "W-B2-L40-02",
+    "band": 2,
+    "lektion": 40,
+    "art": "kasten_stammform",
+    "buch_latein": "īnstituere, īnstituō, īnstituī, īnstitūtum"
+   }
+  ]
+ },
+ {
+  "stichwort": "intellegere",
+  "schreibweisen": [
+   "intellegere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-21",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "intellegere, intéllegō"
+   },
+   {
+    "wort_id": "W-B1-L16-03",
+    "band": 1,
+    "lektion": 16,
+    "art": "kasten_stammform",
+    "buch_latein": "intellegere, intéllegō, intellēxī"
+   },
+   {
+    "wort_id": "W-B2-L32-02",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "intellegere, intellegō, intellēxī, intellēctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "invenire",
+  "schreibweisen": [
+   "invenīre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-16",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "invenīre, inveniō"
+   },
+   {
+    "wort_id": "W-B1-L15-26",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "invenīre, inveniō, invēnī"
+   },
+   {
+    "wort_id": "W-B2-L31-07",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "invenīre, inveniō, invēnī, inventum"
+   }
+  ]
+ },
+ {
+  "stichwort": "ire",
+  "schreibweisen": [
+   "īre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-08",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "īre, eō, iī"
+   },
+   {
+    "wort_id": "W-B2-L35-02",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "īre, eō, iī, ītum"
+   }
+  ]
+ },
+ {
+  "stichwort": "iubere",
+  "schreibweisen": [
+   "iubēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L17-12",
+    "band": 1,
+    "lektion": 17,
+    "art": "lernwort",
+    "buch_latein": "iubēre, iubeō, iūssī (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B2-L34-04",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "iubēre, iubeō, iūssī, iussum (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "latus",
+  "schreibweisen": [
+   "latus",
+   "lātus"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2,
+   3
+  ],
+  "lektionen": [
+   [
+    2,
+    50
+   ],
+   [
+    3,
+    56
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L50-13",
+    "band": 2,
+    "lektion": 50,
+    "art": "lernwort",
+    "buch_latein": "lātus, -a, -um"
+   },
+   {
+    "wort_id": "W-B3-L56-23",
+    "band": 3,
+    "lektion": 56,
+    "art": "lernwort",
+    "buch_latein": "latus, lateris n"
+   }
+  ]
+ },
+ {
+  "stichwort": "liber",
+  "schreibweisen": [
+   "liber",
+   "līber"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    25
+   ],
+   [
+    2,
+    31
+   ],
+   [
+    2,
+    48
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L25-04",
+    "band": 1,
+    "lektion": 25,
+    "art": "wortangabe_lektuere",
+    "buch_latein": "liber, librī"
+   },
+   {
+    "wort_id": "W-B2-L31-17",
+    "band": 2,
+    "lektion": 31,
+    "art": "lernwort",
+    "buch_latein": "liber, librī m"
+   },
+   {
+    "wort_id": "W-B2-L48-04",
+    "band": 2,
+    "lektion": 48,
+    "art": "lernwort",
+    "buch_latein": "līber, lībera, līberum (m. Abl./ā/ab m. Abl.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "mittere",
+  "schreibweisen": [
+   "mittere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-18",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "mittere, mittō"
+   },
+   {
+    "wort_id": "W-B1-L16-04",
+    "band": 1,
+    "lektion": 16,
+    "art": "kasten_stammform",
+    "buch_latein": "mittere, mittō, mīsī"
+   },
+   {
+    "wort_id": "W-B2-L30-13",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "mittere, mittō, mīsī, missum"
+   }
+  ]
+ },
+ {
+  "stichwort": "movere",
+  "schreibweisen": [
+   "movēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-35",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "movēre, moveō, mōvī"
+   },
+   {
+    "wort_id": "W-B2-L33-08",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "movēre, moveō, mōvī, mōtum"
+   }
+  ]
+ },
+ {
+  "stichwort": "neglegere",
+  "schreibweisen": [
+   "neglegere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-37",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "neglegere, néglegō, neglēxī"
+   },
+   {
+    "wort_id": "W-B2-L32-03",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "neglegere, neglegō, neglēxī, neglēctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "occidere",
+  "schreibweisen": [
+   "occidere",
+   "occīdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    30
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L30-06",
+    "band": 2,
+    "lektion": 30,
+    "art": "lernwort",
+    "buch_latein": "occīdere, occīdō, occīdī"
+   },
+   {
+    "wort_id": "W-B2-L30-21",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "occīdere, occīdō, occīdī, occīsum"
+   },
+   {
+    "wort_id": "W-B2-L32-13",
+    "band": 2,
+    "lektion": 32,
+    "art": "lernwort",
+    "buch_latein": "occidere, óccidō, óccidī, –"
+   }
+  ]
+ },
+ {
+  "stichwort": "occurrere",
+  "schreibweisen": [
+   "occurrere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-02",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "occurrere, occurrō"
+   },
+   {
+    "wort_id": "W-B1-L20-04",
+    "band": 1,
+    "lektion": 20,
+    "art": "kasten_stammform",
+    "buch_latein": "occurrere, occurrō, occurrī"
+   },
+   {
+    "wort_id": "W-B2-L38-02",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "occurrere, occurrō, occurrī, occursum"
+   }
+  ]
+ },
+ {
+  "stichwort": "operam dare",
+  "schreibweisen": [
+   "operam dare"
+  ],
+  "anzahl": 2,
+  "baende": [
+   3
+  ],
+  "lektionen": [
+   [
+    3,
+    62
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B3-L62-04",
+    "band": 3,
+    "lektion": 62,
+    "art": "wendung",
+    "buch_latein": "operam dare, ut"
+   },
+   {
+    "wort_id": "W-B3-L62-05",
+    "band": 3,
+    "lektion": 62,
+    "art": "wendung",
+    "buch_latein": "operam dare (m. Dat.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "opprimere",
+  "schreibweisen": [
+   "opprimere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L27-04",
+    "band": 2,
+    "lektion": 27,
+    "art": "lernwort",
+    "buch_latein": "opprimere, opprimō, oppressī"
+   },
+   {
+    "wort_id": "W-B2-L32-04",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "opprimere, opprimō, oppressī, oppressum"
+   }
+  ]
+ },
+ {
+  "stichwort": "parcere",
+  "schreibweisen": [
+   "parcere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    15
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L14-24",
+    "band": 1,
+    "lektion": 14,
+    "art": "lernwort",
+    "buch_latein": "parcere, parcō (m. Dat.)"
+   },
+   {
+    "wort_id": "W-B1-L15-17",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "parcere, parcō, pepercī (m. Dat.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "parere",
+  "schreibweisen": [
+   "parere",
+   "parĕre",
+   "pārēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    28
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L02-10",
+    "band": 1,
+    "lektion": 2,
+    "art": "lernwort",
+    "buch_latein": "pārēre"
+   },
+   {
+    "wort_id": "W-B2-L28-09",
+    "band": 2,
+    "lektion": 28,
+    "art": "lernwort",
+    "buch_latein": "parĕre, pariō, peperī"
+   },
+   {
+    "wort_id": "W-B2-L37-06",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "parere, pariō, peperī, partum"
+   }
+  ]
+ },
+ {
+  "stichwort": "pellere",
+  "schreibweisen": [
+   "pellere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L27-05",
+    "band": 2,
+    "lektion": 27,
+    "art": "lernwort",
+    "buch_latein": "pellere, pellō, pepulī"
+   },
+   {
+    "wort_id": "W-B2-L34-05",
+    "band": 2,
+    "lektion": 34,
+    "art": "kasten_stammform",
+    "buch_latein": "pellere, pellō, pepulī, pulsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "perdere",
+  "schreibweisen": [
+   "perdere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-28",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "perdere, perdō"
+   },
+   {
+    "wort_id": "W-B1-L17-03",
+    "band": 1,
+    "lektion": 17,
+    "art": "kasten_stammform",
+    "buch_latein": "perdere, perdō, perdidī"
+   },
+   {
+    "wort_id": "W-B2-L32-06",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "perdere, perdō, perdidī, perditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "pergere",
+  "schreibweisen": [
+   "pergere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    17
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-14",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "pergere, pergō"
+   },
+   {
+    "wort_id": "W-B1-L17-04",
+    "band": 1,
+    "lektion": 17,
+    "art": "kasten_stammform",
+    "buch_latein": "pergere, pergō, perrēxī"
+   }
+  ]
+ },
+ {
+  "stichwort": "permittere",
+  "schreibweisen": [
+   "permittere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L20-22",
+    "band": 1,
+    "lektion": 20,
+    "art": "lernwort",
+    "buch_latein": "permittere, permittō, permīsī"
+   },
+   {
+    "wort_id": "W-B2-L30-16",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "permittere, permittō, permīsī, permissum"
+   }
+  ]
+ },
+ {
+  "stichwort": "pervenire",
+  "schreibweisen": [
+   "pervenīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    29
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L29-13",
+    "band": 2,
+    "lektion": 29,
+    "art": "lernwort",
+    "buch_latein": "pervenīre, perveniō, pervēnī"
+   },
+   {
+    "wort_id": "W-B2-L31-08",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "pervenīre, perveniō, pervēnī, perventum"
+   }
+  ]
+ },
+ {
+  "stichwort": "petere",
+  "schreibweisen": [
+   "petere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-12",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "petere, petō"
+   },
+   {
+    "wort_id": "W-B1-L13-17",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "petere, petō, petīvī"
+   },
+   {
+    "wort_id": "W-B2-L33-03",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "petere, petō, petīvī, petītum"
+   }
+  ]
+ },
+ {
+  "stichwort": "ponere",
+  "schreibweisen": [
+   "pōnere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L18-17",
+    "band": 1,
+    "lektion": 18,
+    "art": "lernwort",
+    "buch_latein": "pōnere, pōnō, posuī (in m. Abl.)"
+   },
+   {
+    "wort_id": "W-B2-L36-04",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "pōnere, pōnō, posuī, positum (in m. Abl.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "poscere",
+  "schreibweisen": [
+   "pōscere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    19
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-20",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "pōscere, pōscō"
+   },
+   {
+    "wort_id": "W-B1-L19-05",
+    "band": 1,
+    "lektion": 19,
+    "art": "kasten_stammform",
+    "buch_latein": "pōscere, pōscō, popōscī"
+   }
+  ]
+ },
+ {
+  "stichwort": "posse",
+  "schreibweisen": [
+   "posse"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    13
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-19",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "posse, possum"
+   },
+   {
+    "wort_id": "W-B1-L13-19",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "posse, possum, potuī"
+   }
+  ]
+ },
+ {
+  "stichwort": "possidere",
+  "schreibweisen": [
+   "possidēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    23
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L10-01",
+    "band": 1,
+    "lektion": 10,
+    "art": "lernwort",
+    "buch_latein": "possidēre, possideō"
+   },
+   {
+    "wort_id": "W-B1-L23-02",
+    "band": 1,
+    "lektion": 23,
+    "art": "kasten_stammform",
+    "buch_latein": "possidēre, possideō, possēdī"
+   },
+   {
+    "wort_id": "W-B2-L38-06",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "possidēre, possideō, possēdī, possessum"
+   }
+  ]
+ },
+ {
+  "stichwort": "post",
+  "schreibweisen": [
+   "post"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   3
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    3,
+    53
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-12",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "post (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B3-L53-13",
+    "band": 3,
+    "lektion": 53,
+    "art": "lernwort",
+    "buch_latein": "post (Adv.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "praeterire",
+  "schreibweisen": [
+   "praeterīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-13",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "praeterīre, praetereō, praeteriī (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B2-L35-06",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "praeterīre, praetereō, praeteriī, praeteritum (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "prodesse",
+  "schreibweisen": [
+   "prōdesse"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    13
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L10-25",
+    "band": 1,
+    "lektion": 10,
+    "art": "lernwort",
+    "buch_latein": "prōdesse, prōsum, aber: prōdes (-d- nur vor Formen, die mit -e- beginnen)"
+   },
+   {
+    "wort_id": "W-B1-L13-23",
+    "band": 1,
+    "lektion": 13,
+    "art": "kasten_stammform",
+    "buch_latein": "prōdesse, prōsum, prōfuī"
+   }
+  ]
+ },
+ {
+  "stichwort": "promittere",
+  "schreibweisen": [
+   "prōmittere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L27-17",
+    "band": 2,
+    "lektion": 27,
+    "art": "lernwort",
+    "buch_latein": "prōmittere, prōmittō, prōmīsī"
+   },
+   {
+    "wort_id": "W-B2-L30-17",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "prōmittere, prōmittō, prōmīsī, prōmissum"
+   }
+  ]
+ },
+ {
+  "stichwort": "quaerere",
+  "schreibweisen": [
+   "quaerere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-13",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "quaerere, quaerō"
+   },
+   {
+    "wort_id": "W-B1-L14-04",
+    "band": 1,
+    "lektion": 14,
+    "art": "kasten_stammform",
+    "buch_latein": "quaerere, quaerō, quaesīvī"
+   },
+   {
+    "wort_id": "W-B2-L33-04",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "quaerere, quaerō, quaesīvī, quaesītum"
+   }
+  ]
+ },
+ {
+  "stichwort": "quam",
+  "schreibweisen": [
+   "quam"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    34
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-31",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "quam (bei Vergleichen)"
+   },
+   {
+    "wort_id": "W-B2-L34-19",
+    "band": 2,
+    "lektion": 34,
+    "art": "lernwort",
+    "buch_latein": "quam"
+   }
+  ]
+ },
+ {
+  "stichwort": "qui",
+  "schreibweisen": [
+   "quī"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    12
+   ],
+   [
+    2,
+    47
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L12-17",
+    "band": 1,
+    "lektion": 12,
+    "art": "lernwort",
+    "buch_latein": "quī, quae, quod"
+   },
+   {
+    "wort_id": "W-B2-L47-11",
+    "band": 2,
+    "lektion": 47,
+    "art": "lernwort",
+    "buch_latein": "quī, quae, quod?"
+   }
+  ]
+ },
+ {
+  "stichwort": "quo",
+  "schreibweisen": [
+   "quō"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   3
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    3,
+    67
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-07",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "quō"
+   },
+   {
+    "wort_id": "W-B3-L67-18",
+    "band": 3,
+    "lektion": 67,
+    "art": "lernwort",
+    "buch_latein": "quō (m. Konj.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "rapere",
+  "schreibweisen": [
+   "rapere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    33
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L16-20",
+    "band": 1,
+    "lektion": 16,
+    "art": "lernwort",
+    "buch_latein": "rapere, rapiō, rapuī"
+   },
+   {
+    "wort_id": "W-B2-L33-05",
+    "band": 2,
+    "lektion": 33,
+    "art": "kasten_stammform",
+    "buch_latein": "rapere, rapiō, rapuī, raptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "redire",
+  "schreibweisen": [
+   "redīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-09",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "redīre, redeō, rediī"
+   },
+   {
+    "wort_id": "W-B2-L35-07",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "redīre, redeō, rediī, reditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "regere",
+  "schreibweisen": [
+   "regere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L27-01",
+    "band": 2,
+    "lektion": 27,
+    "art": "lernwort",
+    "buch_latein": "regere, regō, rēxī"
+   },
+   {
+    "wort_id": "W-B2-L36-08",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "regere, regō, rēxī, rēctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "relinquere",
+  "schreibweisen": [
+   "relinquere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    30
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-11",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "relinquere, relinquō"
+   },
+   {
+    "wort_id": "W-B1-L18-04",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "relinquere, relinquō, relīquī"
+   },
+   {
+    "wort_id": "W-B2-L30-24",
+    "band": 2,
+    "lektion": 30,
+    "art": "kasten_stammform",
+    "buch_latein": "relinquere, relinquō, relīquī, relictum"
+   }
+  ]
+ },
+ {
+  "stichwort": "reprehendere",
+  "schreibweisen": [
+   "reprehendere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L13-27",
+    "band": 1,
+    "lektion": 13,
+    "art": "lernwort",
+    "buch_latein": "reprehendere, reprehendō"
+   },
+   {
+    "wort_id": "W-B1-L15-30",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "reprehendere, reprehendō, reprehendī"
+   },
+   {
+    "wort_id": "W-B2-L31-12",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "reprehendere, reprehendō, reprehendī, reprehēnsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "resistere",
+  "schreibweisen": [
+   "resistere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    18
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L06-23",
+    "band": 1,
+    "lektion": 6,
+    "art": "lernwort",
+    "buch_latein": "resistere, resistō"
+   },
+   {
+    "wort_id": "W-B1-L18-05",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "resistere, resistō, restitī"
+   }
+  ]
+ },
+ {
+  "stichwort": "respondere",
+  "schreibweisen": [
+   "respondēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L03-04",
+    "band": 1,
+    "lektion": 3,
+    "art": "lernwort",
+    "buch_latein": "respondēre"
+   },
+   {
+    "wort_id": "W-B1-L16-05",
+    "band": 1,
+    "lektion": 16,
+    "art": "kasten_stammform",
+    "buch_latein": "respondēre, respondeō, respondī"
+   },
+   {
+    "wort_id": "W-B2-L35-10",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "respondēre, respondeō, respondī, respōnsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "restituere",
+  "schreibweisen": [
+   "restituere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    40
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-21",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "restituere, restituō, restituī"
+   },
+   {
+    "wort_id": "W-B2-L40-03",
+    "band": 2,
+    "lektion": 40,
+    "art": "kasten_stammform",
+    "buch_latein": "restituere, restituō, restituī, restitūtum"
+   }
+  ]
+ },
+ {
+  "stichwort": "retinere",
+  "schreibweisen": [
+   "retinēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    41
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-15",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "retinēre, retineō"
+   },
+   {
+    "wort_id": "W-B2-L41-01",
+    "band": 2,
+    "lektion": 41,
+    "art": "kasten_stammform",
+    "buch_latein": "retinēre, retineō, retinuī, retentum"
+   }
+  ]
+ },
+ {
+  "stichwort": "ridere",
+  "schreibweisen": [
+   "rīdēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    42
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L02-08",
+    "band": 1,
+    "lektion": 2,
+    "art": "lernwort",
+    "buch_latein": "rīdēre"
+   },
+   {
+    "wort_id": "W-B1-L15-22",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "rīdēre, rīdeō, rīsī"
+   },
+   {
+    "wort_id": "W-B2-L42-01",
+    "band": 2,
+    "lektion": 42,
+    "art": "kasten_stammform",
+    "buch_latein": "rīdēre, rīdeō, rīsī, rīsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "rogo",
+  "schreibweisen": [
+   "Rogō"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    47
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L47-14",
+    "band": 2,
+    "lektion": 47,
+    "art": "wendung",
+    "buch_latein": "Rogō, num veniat."
+   },
+   {
+    "wort_id": "W-B2-L47-16",
+    "band": 2,
+    "lektion": 47,
+    "art": "wendung",
+    "buch_latein": "Rogō, utrum veniat an nōn. / Rogō, veniat an nōn."
+   }
+  ]
+ },
+ {
+  "stichwort": "se",
+  "schreibweisen": [
+   "sē"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    40
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L08-12",
+    "band": 1,
+    "lektion": 8,
+    "art": "lernwort",
+    "buch_latein": "sē"
+   },
+   {
+    "wort_id": "W-B2-L40-20",
+    "band": 2,
+    "lektion": 40,
+    "art": "wendung",
+    "buch_latein": "sē (pārem) praestāre"
+   }
+  ]
+ },
+ {
+  "stichwort": "sedere",
+  "schreibweisen": [
+   "sedēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    23
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L01-17",
+    "band": 1,
+    "lektion": 1,
+    "art": "lernwort",
+    "buch_latein": "sedēre"
+   },
+   {
+    "wort_id": "W-B1-L23-01",
+    "band": 1,
+    "lektion": 23,
+    "art": "kasten_stammform",
+    "buch_latein": "sedēre, sedeō, sēdī"
+   },
+   {
+    "wort_id": "W-B2-L38-05",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "sedēre, sedeō, sēdī, sessum"
+   }
+  ]
+ },
+ {
+  "stichwort": "sinere",
+  "schreibweisen": [
+   "sinere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    36
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-22",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "sinere, sinō, sīvī"
+   },
+   {
+    "wort_id": "W-B2-L36-01",
+    "band": 2,
+    "lektion": 36,
+    "art": "kasten_stammform",
+    "buch_latein": "sinere, sino, sivi, situm"
+   }
+  ]
+ },
+ {
+  "stichwort": "sol",
+  "schreibweisen": [
+   "sōl"
+  ],
+  "anzahl": 3,
+  "baende": [
+   2,
+   3
+  ],
+  "lektionen": [
+   [
+    2,
+    36
+   ],
+   [
+    3,
+    57
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L36-13",
+    "band": 2,
+    "lektion": 36,
+    "art": "lernwort",
+    "buch_latein": "sōl, sōlis m"
+   },
+   {
+    "wort_id": "W-B3-L57-25",
+    "band": 3,
+    "lektion": 57,
+    "art": "lernwort",
+    "buch_latein": "sōl (-is) oriēns (-entis) m"
+   },
+   {
+    "wort_id": "W-B3-L57-26",
+    "band": 3,
+    "lektion": 57,
+    "art": "wendung",
+    "buch_latein": "sōl (-is) occidēns (-entis) m"
+   }
+  ]
+ },
+ {
+  "stichwort": "solere",
+  "schreibweisen": [
+   "solēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2,
+   3
+  ],
+  "lektionen": [
+   [
+    2,
+    37
+   ],
+   [
+    3,
+    60
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L37-12",
+    "band": 2,
+    "lektion": 37,
+    "art": "lernwort",
+    "buch_latein": "solēre, soleō"
+   },
+   {
+    "wort_id": "W-B3-L60-10",
+    "band": 3,
+    "lektion": 60,
+    "art": "lernwort",
+    "buch_latein": "solēre, soleō, solitus sum"
+   }
+  ]
+ },
+ {
+  "stichwort": "stare",
+  "schreibweisen": [
+   "stāre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1
+  ],
+  "lektionen": [
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    18
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L09-19",
+    "band": 1,
+    "lektion": 9,
+    "art": "lernwort",
+    "buch_latein": "stāre, stō"
+   },
+   {
+    "wort_id": "W-B1-L18-06",
+    "band": 1,
+    "lektion": 18,
+    "art": "kasten_stammform",
+    "buch_latein": "stāre, stō, stetī"
+   }
+  ]
+ },
+ {
+  "stichwort": "subire",
+  "schreibweisen": [
+   "subīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L21-16",
+    "band": 1,
+    "lektion": 21,
+    "art": "lernwort",
+    "buch_latein": "subīre, subeō, subiī"
+   },
+   {
+    "wort_id": "W-B2-L35-08",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "subīre, subeō, subiī, subitum"
+   }
+  ]
+ },
+ {
+  "stichwort": "sumere",
+  "schreibweisen": [
+   "sūmere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    46
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L11-22",
+    "band": 1,
+    "lektion": 11,
+    "art": "lernwort",
+    "buch_latein": "sūmere, sūmō"
+   },
+   {
+    "wort_id": "W-B1-L15-23",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "sūmere, sūmō, sūmpsī"
+   },
+   {
+    "wort_id": "W-B2-L46-03",
+    "band": 2,
+    "lektion": 46,
+    "art": "kasten_stammform",
+    "buch_latein": "sūmere, sūmō, sūmpsī, sūmptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "superare",
+  "schreibweisen": [
+   "superāre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    29
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-33",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "superāre, superō"
+   },
+   {
+    "wort_id": "W-B2-L29-26",
+    "band": 2,
+    "lektion": 29,
+    "art": "wendung",
+    "buch_latein": "superāre (m. Abl.)\nvī superāre"
+   }
+  ]
+ },
+ {
+  "stichwort": "suscipere",
+  "schreibweisen": [
+   "suscipere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    39
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L18-07",
+    "band": 1,
+    "lektion": 18,
+    "art": "lernwort",
+    "buch_latein": "suscipere, suscipiō, suscēpī"
+   },
+   {
+    "wort_id": "W-B2-L39-02",
+    "band": 2,
+    "lektion": 39,
+    "art": "kasten_stammform",
+    "buch_latein": "suscipere, suscipiō, suscēpī, susceptum"
+   }
+  ]
+ },
+ {
+  "stichwort": "sustinere",
+  "schreibweisen": [
+   "sustinēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    41
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L14-08",
+    "band": 1,
+    "lektion": 14,
+    "art": "lernwort",
+    "buch_latein": "sustinēre, sustineō"
+   },
+   {
+    "wort_id": "W-B2-L41-02",
+    "band": 2,
+    "lektion": 41,
+    "art": "kasten_stammform",
+    "buch_latein": "sustinēre, sustineō, sustinuī, sustentum"
+   }
+  ]
+ },
+ {
+  "stichwort": "tangere",
+  "schreibweisen": [
+   "tangere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L15-31",
+    "band": 1,
+    "lektion": 15,
+    "art": "lernwort",
+    "buch_latein": "tangere, tangō, tétigī"
+   },
+   {
+    "wort_id": "W-B2-L38-03",
+    "band": 2,
+    "lektion": 38,
+    "art": "kasten_stammform",
+    "buch_latein": "tangere, tangō, tetigī, tāctum"
+   }
+  ]
+ },
+ {
+  "stichwort": "tempestas",
+  "schreibweisen": [
+   "tempestās"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    25
+   ],
+   [
+    2,
+    26
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L25-05",
+    "band": 1,
+    "lektion": 25,
+    "art": "wortangabe_lektuere",
+    "buch_latein": "tempestās, -ātis f"
+   },
+   {
+    "wort_id": "W-B2-L26-28",
+    "band": 2,
+    "lektion": 26,
+    "art": "lernwort",
+    "buch_latein": "tempestās, tempestātis f"
+   }
+  ]
+ },
+ {
+  "stichwort": "tollere",
+  "schreibweisen": [
+   "tollere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L19-21",
+    "band": 1,
+    "lektion": 19,
+    "art": "lernwort",
+    "buch_latein": "tollere, tollō, sustulī"
+   },
+   {
+    "wort_id": "W-B2-L37-07",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "tollere, tollō, sustulī, sublātum"
+   }
+  ]
+ },
+ {
+  "stichwort": "torquere",
+  "schreibweisen": [
+   "torquēre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    42
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L17-09",
+    "band": 1,
+    "lektion": 17,
+    "art": "lernwort",
+    "buch_latein": "torquēre, torqueō, torsī"
+   },
+   {
+    "wort_id": "W-B2-L42-02",
+    "band": 2,
+    "lektion": 42,
+    "art": "kasten_stammform",
+    "buch_latein": "torquēre, torqueō, torsī, tortum"
+   }
+  ]
+ },
+ {
+  "stichwort": "tradere",
+  "schreibweisen": [
+   "trādere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L16-08",
+    "band": 1,
+    "lektion": 16,
+    "art": "lernwort",
+    "buch_latein": "trādere, trādō, trādidī"
+   },
+   {
+    "wort_id": "W-B2-L32-07",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "trādere, trādō, trādidī, trāditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "transire",
+  "schreibweisen": [
+   "trānsīre"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    29
+   ],
+   [
+    2,
+    35
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L29-17",
+    "band": 2,
+    "lektion": 29,
+    "art": "lernwort",
+    "buch_latein": "trānsīre, trānseō, trānsiī (m. Akk.)"
+   },
+   {
+    "wort_id": "W-B2-L35-09",
+    "band": 2,
+    "lektion": 35,
+    "art": "kasten_stammform",
+    "buch_latein": "trānsīre, trānseō, trānsiī, trānsitum (m. Akk.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "ubi",
+  "schreibweisen": [
+   "ubī"
+  ],
+  "anzahl": 2,
+  "baende": [
+   2
+  ],
+  "lektionen": [
+   [
+    2,
+    29
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B2-L29-24",
+    "band": 2,
+    "lektion": 29,
+    "art": "lernwort",
+    "buch_latein": "ubī (Subj.)"
+   },
+   {
+    "wort_id": "W-B2-L37-21",
+    "band": 2,
+    "lektion": 37,
+    "art": "wendung",
+    "buch_latein": "ubī (prīmum) (m. Ind. Perf.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "ut",
+  "schreibweisen": [
+   "ut"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    37
+   ],
+   [
+    2,
+    38
+   ]
+  ],
+  "enthaelt_wendung": true,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L10-19",
+    "band": 1,
+    "lektion": 10,
+    "art": "lernwort",
+    "buch_latein": "ut"
+   },
+   {
+    "wort_id": "W-B2-L37-22",
+    "band": 2,
+    "lektion": 37,
+    "art": "wendung",
+    "buch_latein": "ut (prīmum) (m. Ind. Perf.)"
+   },
+   {
+    "wort_id": "W-B2-L38-18",
+    "band": 2,
+    "lektion": 38,
+    "art": "lernwort",
+    "buch_latein": "ut (m. Konj.)"
+   }
+  ]
+ },
+ {
+  "stichwort": "vendere",
+  "schreibweisen": [
+   "vendere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    32
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L04-13",
+    "band": 1,
+    "lektion": 4,
+    "art": "lernwort",
+    "buch_latein": "vendere, vendō"
+   },
+   {
+    "wort_id": "W-B1-L20-05",
+    "band": 1,
+    "lektion": 20,
+    "art": "kasten_stammform",
+    "buch_latein": "vendere, vendō, vendidī"
+   },
+   {
+    "wort_id": "W-B2-L32-08",
+    "band": 2,
+    "lektion": 32,
+    "art": "kasten_stammform",
+    "buch_latein": "vendere, vendō, vendidī, venditum"
+   }
+  ]
+ },
+ {
+  "stichwort": "venire",
+  "schreibweisen": [
+   "venīre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L02-14",
+    "band": 1,
+    "lektion": 2,
+    "art": "lernwort",
+    "buch_latein": "venīre"
+   },
+   {
+    "wort_id": "W-B1-L15-25",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "venīre, veniō, vēnī"
+   },
+   {
+    "wort_id": "W-B2-L31-05",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "venīre, veniō, vēnī, ventum"
+   }
+  ]
+ },
+ {
+  "stichwort": "vertere",
+  "schreibweisen": [
+   "vertere"
+  ],
+  "anzahl": 2,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    23
+   ],
+   [
+    2,
+    37
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L23-11",
+    "band": 1,
+    "lektion": 23,
+    "art": "lernwort",
+    "buch_latein": "vertere, vertō, vertī"
+   },
+   {
+    "wort_id": "W-B2-L37-05",
+    "band": 2,
+    "lektion": 37,
+    "art": "kasten_stammform",
+    "buch_latein": "vertere, vertō, vertī, versum"
+   }
+  ]
+ },
+ {
+  "stichwort": "videre",
+  "schreibweisen": [
+   "vidēre"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    42
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L05-02",
+    "band": 1,
+    "lektion": 5,
+    "art": "lernwort",
+    "buch_latein": "vidēre, videō"
+   },
+   {
+    "wort_id": "W-B1-L15-27",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "vidēre, videō, vīdī"
+   },
+   {
+    "wort_id": "W-B2-L42-03",
+    "band": 2,
+    "lektion": 42,
+    "art": "kasten_stammform",
+    "buch_latein": "vidēre, videō, vīdī, vīsum"
+   }
+  ]
+ },
+ {
+  "stichwort": "vincere",
+  "schreibweisen": [
+   "vincere"
+  ],
+  "anzahl": 3,
+  "baende": [
+   1,
+   2
+  ],
+  "lektionen": [
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "enthaelt_wendung": false,
+  "woerter": [
+   {
+    "wort_id": "W-B1-L07-02",
+    "band": 1,
+    "lektion": 7,
+    "art": "lernwort",
+    "buch_latein": "vincere, vincō"
+   },
+   {
+    "wort_id": "W-B1-L15-28",
+    "band": 1,
+    "lektion": 15,
+    "art": "kasten_stammform",
+    "buch_latein": "vincere, vincō, vīcī"
+   },
+   {
+    "wort_id": "W-B2-L31-09",
+    "band": 2,
+    "lektion": 31,
+    "art": "kasten_stammform",
+    "buch_latein": "vincere, vincō, vīcī, victum"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1609 @@
+{
+ "erlaeuterung": "G = ChatGPT-Fassung (64 Einträge), H = Helfer-Fassung (77 Einträge). einstufung: ohne_unterschied / ergaenzungen / widerspruch. gewicht_ergaenzung: gering = Details/Beispiele/konkrete Formen zu einer in der anderen Fassung nur allgemein genannten Aussage; deutlich = eigenständiger Regelpunkt fehlt in der anderen Fassung. grenzfaelle = unterschiedliche Aussagestärke ohne logischen Widerspruch.",
+ "paare": [
+  {
+   "lektion": 26,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 187,
+   "seite_H": 187,
+   "titel_G": "e-Deklination",
+   "titel_H": "Substantiv: e-Deklination",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konkrete Mehrdeutigkeiten: rēs (Nom. Sg./Nom. Pl./Akk. Pl.), reī (Gen./Dat. Sg.), rēbus (Dat./Abl. Pl.); G sagt nur allgemein 'mehrdeutige Kasusformen'",
+    "Bedeutung/Beispiel diēs, diēī m. 'Tag'; Auflösung über 'Textzusammenhang' (G: 'Satzfunktion')"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Kasus entsprechend seiner Satzfunktion wiedergeben"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 26,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 187,
+   "seite_H": 187,
+   "titel_G": "u-Deklination",
+   "titel_H": "Substantiv: u-Deklination",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Nom. Sg. auf -us kommt auch in o-Dekl. (dominus) und kons. Dekl. (corpus, corporis) vor, daher Genitiv mitlernen (G: nur allgemein 'genügt allein nicht')",
+    "Mehrdeutigkeit der Endung -ūs (Gen. Sg./Nom. Pl./Akk. Pl.)",
+    "Lerntipp Endungen der kons. Dekl. nach Genus: m -(o)r/-ōris, -ōs/-ōdis; f -ās/-ātis, -ō/-ōnis, -x/-cis; n -men/-minis, -us/-oris",
+    "manus = 'Hand; Schar'"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Mehrdeutige Kasus im Satz auflösen",
+    "uebersetzen: Mehrdeutige Kasus im Satz auflösen (bei H nur im Randhinweis, nicht als Kann)"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 27,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 188,
+   "seite_H": 188,
+   "titel_G": "Funktion des Passivs und Urheber",
+   "titel_H": "Verb: Passiv",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [
+    "Sache als Ursache oder Mittel steht im Ablativ ohne Präposition (H/Buch: 'Sachen u. Ä. ohne Präposition'; laut H-Notiz nennt das Buch den Ablativ nicht ausdrücklich, 'Ursache/Mittel' steht in H nicht)"
+   ],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [
+    "Zuschnitt: G fasst Buchseite 188 (Passiv) und 189 (Angabe des Urhebers) in einem Eintrag zusammen; H hat zwei Einträge (G1 S S.188, G1 S S.189)"
+   ],
+   "kann_nur_in_G": [
+    "bilden: Eine Person als Urheber mit ā oder ab anschließen",
+    "uebersetzen: Passiven Vorgang und etwaigen Urheber zusammen wiedergeben"
+   ],
+   "kann_nur_in_H": [
+    "Genus Verbi benennen; Aktiv/Passiv unterscheiden (S.188)"
+   ],
+   "hinweis": "H-Eintrag G1 S S.189 'Angabe des Urhebers' hat in G keinen eigenen Eintrag; Inhalt steht hier. G verweist selbst: 'Die Urheberangabe folgt auf S. 189'."
+  },
+  {
+   "lektion": 27,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 188,
+   "seite_H": 188,
+   "titel_G": "Präsens Passiv",
+   "titel_H": "Verb: Präsens Passiv (Personalformen des Präsens Passiv; Infinitiv Präsens Passiv)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konkrete Passivendungen -(o)r/-r, -ris, -tur, -mur, -minī, -ntur (Lerntipp: immer gleich); G sagt nur 'passive Personalendung'",
+    "Deutsch: werden + Partizip II; Inf.: 'gerufen (zu) werden'"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": "G schreibt 'Die Bildung setzt sich auf S. 189 fort'. Laut H steht auf S. 189 nur der Block G1 S 'Angabe des Urhebers', keine Formenbildung. Seitenverweis in G am Buch prüfen."
+  },
+  {
+   "lektion": 27,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 190,
+   "seite_H": 190,
+   "titel_G": "Imperfekt und Futur I Passiv",
+   "titel_H": "Verb: Imperfekt Passiv und Futur I Passiv",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [
+    "[G] Formulierung 'wo die Silbenform es erhält' (e-Signal mit langem ē) ist unverständlich; fachlich nicht prüfbar, vermutlich Verweis auf die Betonung (H: 'da ē lang ist, wird es betont')"
+   ],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": "H nennt zusätzlich Tempuszeichen konkret (-b-/-bi-/-bu-, 2. Sg. -be-; -a-/-ē-), Lerntipps 'Gespenster-/Kamel-Futur', deutsche Entsprechungen und Betonung (agēris). Inhaltlich deckt G das gleiche ab, nur allgemeiner."
+  },
+  {
+   "lektion": 28,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 192,
+   "seite_H": 192,
+   "titel_G": "Formen von hic",
+   "titel_H": "Pronomen: Demonstrativpronomen hic, haec, hoc",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "haec konkret: Nom. Sg. f, Nom. Pl. n, Akk. Pl. n (G: nur 'haec ist mehrdeutig')"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Je nach Bezug mit dieser, diese oder dieses wiedergeben"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Lerntipp 'Plural wie a-/o-Dekl.' steht in H bei hic, in G bei ille (gleiche Aussage, andere Stelle)."
+  },
+  {
+   "lektion": 28,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 192,
+   "seite_H": 192,
+   "titel_G": "Formen von ille",
+   "titel_H": "Pronomen: Demonstrativpronomen ille, illa, illud",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Je nach Bezug mit jener, jene oder jenes wiedergeben"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Aussage 'Plural nach a-/o-Dekl.' bei G unter ille, bei H unter hic; sonst gleich."
+  },
+  {
+   "lektion": 28,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 193,
+   "seite_H": 193,
+   "titel_G": "Gebrauch der Demonstrativa",
+   "titel_H": "Verwendung von hic, haec, hoc und ille, illa, illud",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "erkennen: Die Verweisrichtung und den Bezug aus dem Kontext ermitteln",
+    "bilden: Für einen gegebenen Bezug das passende Pronomen einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Beide: hic nah/Folgendes, ille fern/bekannt, hic = letztgenannt, ille = erstgenannt. G formuliert enger 'bei einem Kontrast', H allgemein 'beim Wiederaufnehmen'."
+  },
+  {
+   "lektion": 28,
+   "schritt_G": "G+ S",
+   "schritt_H": "G+ S",
+   "seite_G": 194,
+   "seite_H": 194,
+   "titel_G": "Reflexive Übersetzung passiver Formen",
+   "titel_H": "Besonderheiten bei der Übersetzung des Passivs: Reflexive Übersetzung",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "erkennen: Eine sinnvolle reflexive Wiedergabe erkennen",
+    "bilden: Eine deutsche reflexive Aussage zum lateinischen Satz formulieren"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleiche Verben (fallī, movērī, vertī; terrērī = selbst erschrecken)."
+  },
+  {
+   "lektion": 29,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 195,
+   "seite_H": 195,
+   "titel_G": "Prädikativum",
+   "titel_H": "Prädikativum (Substantiv als Prädikativum; Adjektiv als Prädikativum)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Lerntipp: Tritt zu einem Eigennamen ein Substantiv mit Amt oder Altersangabe, ist es oft ein Prädikativum",
+    "Adjektiv als Prädikativum bestimmt Zustand der handelnden Person UND Handlung; als Attribut nur die Person/Sache"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Ein Prädikativum kongruent an Subjekt oder Objekt anschließen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 29,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 196,
+   "seite_H": 196,
+   "titel_G": "Grund- und Ordnungszahlen",
+   "titel_H": "Numeralia 11–2000",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konkrete Bausteine: Kardinalia -decim (11–17), -gintā (20–97, außer vīgintī), -centum (100–199), -centī/-gentī, -ae, -a (200–999); Ordinalia -decimus, -cēsimus/-gēsimus, -centēsimus/-gentēsimus",
+    "Beispiele und Regeln für mille/mīlia (duo mīlia; cum duōbus mīlibus); G gibt nur das Prinzip ('Buch erklärt weitere Bausteine')"
+   ],
+   "verdacht": [
+    "[H] 'cum duōbus mīlibus mīlitibus' – bei mīlia ist der Genitiv der Sache (mīlitum) zu erwarten; vermutlich Abschreibfehler oder Buchwortlaut prüfen",
+    "[H] Zwischenüberschrift '11–19', Text 'Zahlen 11 bis 17' – interne Unstimmigkeit"
+   ],
+   "grenzfaelle": [
+    "mille/mīlia: G 'Mīlle bleibt allein unverändert, mīlia wird bei mehreren Tausend flektiert' vs. H 'mille wird nur bei den Zahlen ab 2000 dekliniert' – gleiche Sache, H ungenauer formuliert"
+   ],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [
+    "mille/mīlia richtig deklinieren (nicht als Kann bei G)"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 30,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 198,
+   "seite_H": 198,
+   "titel_G": "Partizip Perfekt Passiv",
+   "titel_H": "Partizip Perfekt Passiv (Partizip der Vorzeitigkeit)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Kons. Konjugation sowie einige Verben der a-/e-/i-Konj. bilden das PPP uneinheitlich (prōmittere → prōmissus); G: 'bei unregelmäßiger Bildung'",
+    "Stammformen-Schema Inf., 1. Sg. Präs., 1. Sg. Perf., PPP"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 30,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 198,
+   "seite_H": 198,
+   "titel_G": "Perfekt, Plusquamperfekt und Futur II Passiv",
+   "titel_H": "Verb: Perfekt, Plusquamperfekt, Futur II Passiv (Perfekt Passiv; Plusquamperfekt Passiv; Futur II Passiv)",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H ergänzt deutsche Entsprechungen (sein + Partizip II + worden usw.)."
+  },
+  {
+   "lektion": 31,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 200,
+   "seite_H": 200,
+   "titel_G": "Infinitiv Perfekt Passiv",
+   "titel_H": "Verb: Infinitiv Perfekt Passiv",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Infinitiv Perfekt Passiv = PPP + Infinitiv Präsens von esse (G: 'esse')",
+    "Randhinweis: Inf. Präs. → Gleichzeitigkeit, Inf. Perf. → Vorzeitigkeit"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 31,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 200,
+   "seite_H": 200,
+   "titel_G": "Passiver Infinitiv im AcI",
+   "titel_H": "Der Infinitiv Passiv im AcI",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [
+    "Persönlicher Urheber kann auch hier mit ā/ab + Ablativ erscheinen (fehlt in H-Regel)"
+   ],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen mehrdeutigen aktiven AcI passiv umformen",
+    "bilden: mehrdeutigen aktiven AcI passiv umformen (H nur erkennen/übersetzen)"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 31,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 201,
+   "seite_H": 201,
+   "titel_G": "Deklination von dīves, pauper und vetus",
+   "titel_H": "Adjektiv: dīves, pauper, vetus (Kons. Deklination)",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Adjektiv und Bezugswort zusammen übersetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 32,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 202,
+   "seite_H": 202,
+   "titel_G": "PPP als attributives Participium coniunctum",
+   "titel_H": "Verwendung des PPP als Participium coniunctum (PC): Attribut",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Tempusregel für die Übersetzung: lat. Prädikat Präsens → PPP im Perfekt, lat. Vergangenheit → Plusquamperfekt",
+    "Lerntipp: PPP + Form von esse = Tempusbildung, PPP ohne esse = PC",
+    "Relativsatz-Umformung: Relativpronomen hinter Bezugswort, Partizip wird Prädikat"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Das Partizip zum Prädikat eines Relativsatzes umformen"
+   ],
+   "kann_nur_in_H": [
+    "PPP als PC (ohne esse) vom Passiv-Tempus unterscheiden"
+   ],
+   "hinweis": "H-Notiz: Inhaltsverzeichnis des Buchs nennt hier 'PPA' statt 'PPP' (Druckfehler im Buch?)."
+  },
+  {
+   "lektion": 32,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 203,
+   "seite_H": 203,
+   "titel_G": "PPP als adverbiales Participium coniunctum",
+   "titel_H": "Verwendung des PPP als Participium coniunctum (PC): Adverbiale (Sinnrichtungen; PC ohne direktes Bezugswort)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "PC ohne direktes Bezugswort übernimmt allein Subjekt- oder Objektfunktion (G: nur 'aus Kontext erschlossen')",
+    "Konkrete Subjunktionen: temporal 'nachdem/als', kausal 'weil'",
+    "PC-Bonbon: 7-Schritte-Übersetzungsverfahren (Geschafft S.204)",
+    "Randhinweis: PC als Attribut → Relativsatz; PC als Adverbiale → Adverbialsatz"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen Adverbialsatz mit passender Subjunktion formulieren"
+   ],
+   "kann_nur_in_H": [
+    "PC-Bonbon-Verfahren anwenden; PC ohne direktes Bezugswort erkennen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 33,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 205,
+   "seite_H": 205,
+   "titel_G": "Partizip Präsens Aktiv",
+   "titel_H": "Partizip Präsens Aktiv (Partizip der Gleichzeitigkeit)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "PPA entspricht dem deutschen Partizip I; Lerntipp: -nt- = Signal lat. PPA",
+    "Endungen wie ingēns-Typ: Gen. Sg. -is, Gen. Pl. -ium, Nom./Akk. Pl. n -ia; Ausnahme Abl. Sg. -e (G nennt nur 'einendiges konsonantisches Adjektivmuster' + -e)",
+    "Konkrete Sonderformen: iēns/euntis, volēns/volentis, nōlēns/nōlentis",
+    "Bindevokal -e- konkret: audi-ē-ns, ag-ē-ns, capi-ē-ns"
+   ],
+   "verdacht": [
+    "[G] 'einendiges konsonantisches Adjektivmuster' ist unscharf: In L31 beschreibt G dieses Muster mit Gen. Pl. -um und Nom./Akk. Pl. n -a (dīves-Typ), das PPA hat laut H aber -ium/-ia (ingēns-Typ). Nicht falsch, aber irreführend."
+   ],
+   "grenzfaelle": [
+    "G: Flexion 'folgt überwiegend dem einendigen konsonantischen Muster mit -e im Abl. Sg.' vs. H: 'gleiche Endungen wie ingēns (-ī, -ia, -ium), Ausnahme Abl. Sg. -e' – vereinbar, aber unterschiedlich präzise"
+   ],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [
+    "PPA aller Konjugationen inkl. Sonderkonjugationen (iēns, volēns, nōlēns) bilden"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 33,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 206,
+   "seite_H": 206,
+   "titel_G": "PPA als attributives Participium coniunctum",
+   "titel_H": "Verwendung des PPA als PC: Attribut",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Aus dem PPA einen Relativsatz bilden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 33,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 206,
+   "seite_H": 206,
+   "titel_G": "PPA als adverbiales Participium coniunctum",
+   "titel_H": "Verwendung des PPA als PC: Adverbiale (Sinnrichtungen)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Kausale Sinnrichtung konkret 'weil'",
+    "Lerntipp: PPA 'während', PPP 'nachdem'"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen passenden Adverbialsatz bilden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 34,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 207,
+   "seite_H": 207,
+   "titel_G": "Weitere Sinnrichtungen des PC",
+   "titel_H": "Weitere Sinnrichtungen des PC",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [
+    "PPP und PPA behalten ihr jeweiliges Zeitverhältnis (bei H nur als Randhinweis in G2 S: vocāns aktiv/gleichzeitig ↔ vocātus passiv/vorzeitig)"
+   ],
+   "nur_in_H": [
+    "Übersetzungen konkret: konzessiv 'obwohl', modal 'indem/dadurch dass'",
+    "temporale und kausale Sinnrichtung sind aus L32/L33 bekannt"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Eine passende deutsche Subjunktion einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 34,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 207,
+   "seite_H": 207,
+   "titel_G": "Beiordnung und Präpositionalausdruck",
+   "titel_H": "Verwendung des PC als Adverbiale: Übersetzungsmöglichkeiten (Beiordnung; Präpositionalausdruck)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Beiordnung: PC als Hauptsatz, Bezugswort wird Subjekt, 'und' + Adverb (z. B. 'dadurch')",
+    "Präpositionalausdruck: Partizip wird Substantiv, zugehörige Objekte als Attribut",
+    "Empfindungsablativ + PPP: verkürzter Präpositionalausdruck, Partizip wird NICHT übersetzt (G: nur 'genügt die kürzere Wendung')"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "erkennen: Passende deutsche Satzform aus dem Kontext ermitteln",
+    "bilden: PC als Beiordnung oder Präpositionalgruppe formulieren"
+   ],
+   "kann_nur_in_H": [
+    "Empfindungsablativ + PPP verkürzt übersetzen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 35,
+   "schritt_G": "WH F",
+   "schritt_H": "WH F",
+   "seite_G": 209,
+   "seite_H": 209,
+   "titel_G": "Wiederholung der Verbkonjugation",
+   "titel_H": "Verb: Konjugation",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "a- und i-Konj. bilden in der Regel das v-Perfekt, e-Konj. das u-Perfekt, kons. Konj. uneinheitlich",
+    "Bausteinübersicht mit konkreten Tempuszeichen (-bā-, -ēbā-, -b-/-bi-/-bu-, -a-/-ē-, -era-, -er(i)-) und Perfektendungen -ī, -istī, -it, -imus, -istis, -ērunt",
+    "Personalendungen aktiv/passiv für alle Konjugationen gleich"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 35,
+   "schritt_G": "G S",
+   "schritt_H": "G S",
+   "seite_G": 210,
+   "seite_H": 210,
+   "titel_G": "Subjekts- und Objektsgenitiv",
+   "titel_H": "Subjekts- und Objektsgenitiv (Genitivus subiectivus und obiectivus)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Beispielsubstantive odium, amor, metus, spēs",
+    "Lerntipp: Subjektsgenitive sind in der Regel nur Lebewesen",
+    "Objektsgenitiv wird mit zu/für/nach/auf/vor übersetzt (G: nur 'Präpositionalgruppe')"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Die passende deutsche Ergänzung formulieren"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 36,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 211,
+   "seite_H": 211,
+   "titel_G": "Irrealis der Gegenwart",
+   "titel_H": "Irrealis der Gegenwart",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Starke Verben: Konjunktiv II ohne 'würde' (ich riefe, er sähe)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen Bedingungssatz mit Konjunktiv Imperfekt bilden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 36,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 211,
+   "seite_H": 211,
+   "titel_G": "Konjunktiv Imperfekt",
+   "titel_H": "Verb: Konjunktiv Imperfekt",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Passivendungen konkret; Aktivendungen -m, -s, -t, -mus, -tis, -nt",
+    "Sonderkonjugationen konkret: essem, possem, vellem, nōllem, māllem, īrem",
+    "Lerntipp: Konj. Imperf. = Inf. Präs. Akt. + Personalendung (bei G als 'Bauvorlage' gleichwertig)"
+   ],
+   "verdacht": [
+    "[H] 'in der kons. Konjugation (ī) wird das -i- des Stamms zu -e-' steht neben 'in der kons. Konjugation wird vor -re der Bindevokal -e- eingefügt': unklare Doppelung (gemeint wohl capere → caperem); inhaltlich nicht falsch"
+   ],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 36,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 212,
+   "seite_H": 212,
+   "titel_G": "Irrealis der Vergangenheit",
+   "titel_H": "Irrealis der Vergangenheit",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konj. Imperfekt und Konj. Plusquamperfekt können kombiniert werden (gemischter Irrealis)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Bedingungs- und Folgesatz in der unwirklichen Vergangenheit formulieren"
+   ],
+   "kann_nur_in_H": [
+    "Kombinierte Irrealis-Sätze erkennen und wiedergeben"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 36,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 213,
+   "seite_H": 213,
+   "titel_G": "Konjunktiv Plusquamperfekt",
+   "titel_H": "Verb: Konjunktiv Plusquamperfekt (Aktiv; Sonderkonjugationen; Passiv)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konkrete Perfektarten (v-, u-, s-, Reduplikations-, Dehnungs-Perfekt, ohne Veränderung) mit Beispielen",
+    "Sonderkonjugationen: fuissem, potuissem, voluissem, nōluissem, māluissem, īssem",
+    "Geschafft (S.214): drei Modi Indikativ, Imperativ, Konjunktiv"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [
+    "Modi Indikativ, Imperativ, Konjunktiv unterscheiden"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 37,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 215,
+   "seite_H": 215,
+   "titel_G": "Temporales cum",
+   "titel_H": "Adverbialsätze (temporal): cum",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [
+    "Cum mit Indikativ (Modus ausdrücklich); ubi/ut 'häufig mit primum'"
+   ],
+   "nur_in_H": [
+    "Regel: im lateinischen Adverbialsatz steht in der Regel das Perfekt; bei Vergangenheit im Hauptsatz wird es mit Plusquamperfekt übersetzt (G: 'kann nötig sein')"
+   ],
+   "verdacht": [
+    "[H] 'Im Lateinischen steht in der Regel im Adverbialsatz das Perfekt' ist als Allgemeinregel zu weit (H-eigenes Beispiel 'cum formam mutāverō' = Futur II); vermutlich Buchwortlaut zum Beispielsatz – am Buch prüfen"
+   ],
+   "grenzfaelle": [
+    "G: Plusquamperfekt 'kann nötig sein' vs. H: Perfekt 'wird' mit Plusquamperfekt übersetzt – Modalität unterschiedlich"
+   ],
+   "kann_nur_in_G": [
+    "bilden: Passende Subjunktion und Zeitform einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 37,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 215,
+   "seite_H": 215,
+   "titel_G": "Kausales und faktisches quod",
+   "titel_H": "Adverbialsätze mit quod (kausales quod: 'weil'; faktisches quod: 'dass')",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Faktisches quod nach: bene/male ēvenit, bene/male facere, bonum/malum est (G: nur 'gut/schlecht trifft', 'wertende Wendungen')",
+    "quod als Relativpronomen Nom./Akk. Sg. n = 'das' (Abgrenzung)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Den Nebensatz als Begründung oder Sachverhalt anschließen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 38,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 217,
+   "seite_H": 217,
+   "titel_G": "Konjunktiv nach ut und nē",
+   "titel_H": "Konjunktiv im Nebensatz: Nebensätze mit ut/nē",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Wunsch-/Aufforderungssätze im Deutschen oft mit 'sollen' oder zu-Infinitiv",
+    "Konsekutives ut: Hinweiswörter adeō, tantus im übergeordneten Satz",
+    "ut/nē bedeuten mit Konjunktiv 'dass/damit', 'dass nicht/damit nicht'"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Die jeweilige affirmative oder negative Verbindung wählen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 38,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 218,
+   "seite_H": 218,
+   "titel_G": "nē nach Fürchten und Hindern",
+   "titel_H": "Konjunktiv im Nebensatz: Nebensätze mit nē nach Ausdrücken des Fürchtens und Hinderns",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Beispiele: timēre, perīculum est, cavēre; impedīre, prohibēre, resistere",
+    "Randhinweis: nē ist hier ohne Verneinung zu übersetzen (G: 'typischerweise dass')"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen abhängigen Satz mit nē und Konjunktiv anschließen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 39,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 219,
+   "seite_H": 219,
+   "titel_G": "cum mit Konjunktiv",
+   "titel_H": "Konjunktiv im Nebensatz: Adverbialsätze mit cum",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [
+    "G: 'Im Deutschen steht meist der Indikativ' vs. H: 'wird mit dem Indikativ übersetzt' – G vorsichtiger"
+   ],
+   "kann_nur_in_G": [
+    "bilden: Den passenden deutschen Nebensatz bilden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Sonst gleich (vier Sinnrichtungen, tamen als Signal)."
+  },
+  {
+   "lektion": 39,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 219,
+   "seite_H": 219,
+   "titel_G": "cum als Präposition und Subjunktion",
+   "titel_H": "cum als Präposition und Subjunktion",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Die passende Wortgruppe oder Nebensatzstruktur wählen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H gibt die deutschen Entsprechungen (Geschafft-Kästchen) vollständig."
+  },
+  {
+   "lektion": 40,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 220,
+   "seite_H": 220,
+   "titel_G": "Gebrauch von ipse",
+   "titel_H": "Pronomen: Demonstrativpronomen ipse, ipsa, ipsum",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Ipse zur Hervorhebung eines Bezugsworts einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H mit Beispielen (hīs ipsīs verbīs usw.)."
+  },
+  {
+   "lektion": 40,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 220,
+   "seite_H": 220,
+   "titel_G": "Formen von ipse",
+   "titel_H": "Formen (ipse, ipsa, ipsum)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Nom. Sg. m lautet ipse (nicht ipsus)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [
+    "G: 'folgt weitgehend ille' vs. H: 'genauso dekliniert wie ille … nur Nom./Akk. Sg. n ipsum' – G weniger streng"
+   ],
+   "kann_nur_in_G": [
+    "uebersetzen: Bezug und Hervorhebung wiedergeben",
+    "übersetzen: Bezug und Hervorhebung wiedergeben (bei H nicht als Kann)"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 40,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 221,
+   "seite_H": 221,
+   "titel_G": "Doppelter Akkusativ und Nominativ",
+   "titel_H": "Doppelter Akkusativ und doppelter Nominativ",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Verbliste: facere/reddere 'machen zu', vocāre/dīcere 'nennen/bezeichnen als', putāre/dūcere/habēre 'halten für', sē praestāre 'sich erweisen'",
+    "Bekannte Verben werden mit doppeltem Akk. anders übersetzt"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Die Konstruktion ins Passiv umformen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 41,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 222,
+   "seite_H": 222,
+   "titel_G": "Demonstrativpronomen īdem",
+   "titel_H": "Pronomen: Demonstrativpronomen īdem, eadem, idem",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H nennt zusätzlich 'trotzdem' als Wiedergabe bei Gegensatz (G: 'aber auch')."
+  },
+  {
+   "lektion": 41,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 222,
+   "seite_H": 222,
+   "titel_G": "Ortsangaben",
+   "titel_H": "Ortsangaben: Ablativ und Akkusativ",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Richtung/Ort bei Ländernamen auch mit Präposition in (in Graeciam venīre, in Graeciā esse)",
+    "Ausgangspunkt auch mit ā/ab oder ē/ex",
+    "Lerntipp: Lokativ (nur a-/o-Dekl.) entspricht dem Gen. Sg.",
+    "Bedeutungen: domum 'nach Hause', domī 'zu Hause', domō 'von zu Hause weg'"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 42,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 225,
+   "seite_H": 225,
+   "titel_G": "Dativ des Vorteils",
+   "titel_H": "Dativ des Vorteils (Dativus commodi)",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Eine solche Person oder Sache im Dativ anschließen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H nennt Frage 'Wofür?'."
+  },
+  {
+   "lektion": 42,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 225,
+   "seite_H": 225,
+   "titel_G": "Dativ des Zwecks",
+   "titel_H": "Dativ des Zwecks (Dativus finalis)",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Beide in einer passenden Wendung kombinieren"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H nennt Frage 'Wozu?', Wendungen (crīminī dare, auxiliō venīre) und Doppeldativ-Beispiel (G: 'Daneben kann ein eigener Dativ den Begünstigten nennen')."
+  },
+  {
+   "lektion": 42,
+   "schritt_G": "G3 S",
+   "schritt_H": "G3 S",
+   "seite_G": 226,
+   "seite_H": 226,
+   "titel_G": "Verben mit Dativ oder Akkusativ",
+   "titel_H": "Verben mit Dativ und Akkusativ",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Der Dativ dieser Verben ist ein Dativ des Vorteils",
+    "Intransitive Verben können ein Dativobjekt haben (Ariadna Thēseō adest); Beispielverben prōspicere, cōnsulere, temperāre"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Den passenden Kasus zur gewählten Bedeutung einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 43,
+   "schritt_G": "WH F",
+   "schritt_H": "WH F",
+   "seite_G": 227,
+   "seite_H": 227,
+   "titel_G": "Wiederholung der Partizipformen",
+   "titel_H": "Partizipien",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Aktiv und Passiv sowie Zeitverhältnis beachten"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 43,
+   "schritt_G": "WH S",
+   "schritt_H": "WH S",
+   "seite_G": 227,
+   "seite_H": 227,
+   "titel_G": "Wiederholung des adverbialen PC",
+   "titel_H": "Partizip als PC",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Vier Sinnrichtungen temporal/kausal/konzessiv/modal; beim temporalen PC PPA gleichzeitig, PPP vorzeitig",
+    "Beiordnung = Hauptsatz mit 'und' + Adverb; Präpositionalausdruck = Substantivierung mit Präposition",
+    "Vorgehen in vier Schritten (a)–(d)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Eine der drei Satzformen bilden"
+   ],
+   "kann_nur_in_H": [
+    "Sinnrichtung temporal/kausal/konzessiv/modal erkennen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 43,
+   "schritt_G": "G S",
+   "schritt_H": "G S",
+   "seite_G": 228,
+   "seite_H": 228,
+   "titel_G": "Ablativus absolutus",
+   "titel_H": "Ablativus absolutus (Abl. abs.)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Abl. abs. kann niemals wörtlich oder als Relativsatz übersetzt werden (Randhinweis)",
+    "Sinnrichtungen temporal, kausal, konzessiv, modal",
+    "Lerntipp: Partizip + Nomen im Ablativ = Abl. abs.",
+    "Abl. abs. mit PPP oft im Deutschen aktiv übersetzbar"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Ablativgruppe als Adverbialsatz auflösen"
+   ],
+   "kann_nur_in_H": [
+    "Abl. abs. nie wörtlich oder als Relativsatz übersetzen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 44,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 229,
+   "seite_H": 229,
+   "titel_G": "Ablativus absolutus als Präpositionalgruppe",
+   "titel_H": "Ablativus absolutus (Abl. abs.): Übersetzung mit Präpositionalausdruck",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Partizipialvorgang nominalisieren"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 44,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 229,
+   "seite_H": 229,
+   "titel_G": "Nominaler Ablativus absolutus",
+   "titel_H": "Nominaler Ablativus absolutus (Abl. abs.)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Wendungen: duce, rēge, auctōre, vīvā, invītō (Tabelle)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen Nebensatz mit sein oder eine Präpositionalgruppe formulieren"
+   ],
+   "kann_nur_in_H": [
+    "Wendungen des nominalen Abl. abs. kennen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 45,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 231,
+   "seite_H": 231,
+   "titel_G": "Konjunktiv Präsens im Nebensatz",
+   "titel_H": "Verb: Konjunktiv Präsens",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Konjunktiv Präsens in einem passenden Nebensatz einsetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 45,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 231,
+   "seite_H": 231,
+   "titel_G": "Bildung des Konjunktivs Präsens",
+   "titel_H": "Verb: Bildung des Konjunktiv Präsens",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Moduszeichen -ā- (a-Konj. -ē-) mit Lerntipp",
+    "Konj. Präs./Fut. I nur in der 1. Sg. der i-/kons. Konj. gleich (audiam), übrige Formen am Moduszeichen unterscheidbar (G: 'bei einigen Formen')",
+    "Sonderkonjugationen: esse, posse (pos-sim), velle, nōlle, mālle, īre"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Mehrdeutige Formen im Satz deuten"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 45,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 232,
+   "seite_H": 232,
+   "titel_G": "Konjunktiv Perfekt im Nebensatz",
+   "titel_H": "Verb: Konjunktiv Perfekt",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Das passende Nebensatztempus auswählen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Inhalt der Zeitenfolge (G: 'Übersicht S. 233') steht in H im eigenen Eintrag 'G2 S (Zeitenfolge)' S.233; aussagegleich."
+  },
+  {
+   "lektion": 45,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 232,
+   "seite_H": 232,
+   "titel_G": "Bildung des Konjunktivs Perfekt",
+   "titel_H": "Verb: Bildung des Konjunktiv Perfekt",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Alle Perfektarten (v-, u-, s-, Redupl.-, Dehnungsperfekt, ohne Veränderung) bilden das Konj. Perf. gleich; Sonderkonjugationen ebenso",
+    "Geschafft (S.233): Verbform vollständig bestimmen nach Person, Numerus, Modus, Tempus, Genus Verbi"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Tempus und Modus aus Form und Zusammenhang erschließen"
+   ],
+   "kann_nur_in_H": [
+    "Verbform vollständig bestimmen (Person, Numerus, Modus, Tempus, Genus Verbi)"
+   ],
+   "hinweis": "Konj. Perf. Akt. = Fut. II Akt.: G 'außerhalb der 1. Sg. fallen zusammen', H 'nur in der 1. Sg. verschieden' – aussagegleich."
+  },
+  {
+   "lektion": 46,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 234,
+   "seite_H": 234,
+   "titel_G": "Demonstrativpronomen iste",
+   "titel_H": "Pronomen: Demonstrativpronomen iste, ista, istud",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich. H-Notiz: Gen. Sg. 'istīus' am Buch prüfen (Längenzeichen)."
+  },
+  {
+   "lektion": 46,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 234,
+   "seite_H": 234,
+   "titel_G": "Adjektive mit Genitiv",
+   "titel_H": "Adjektive mit Genitiv",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [
+    "Im Deutschen kann statt des Genitivs eine andere Ergänzung stehen, etwa mit 'nach'"
+   ],
+   "nur_in_H": [
+    "Beispieladjektive cōnscius, cupidus, īgnārus, memor; Lerntipp: auch im Deutschen Adjektive mit Genitiv (eingedenk, bewusst)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Adjektiv und Genitivergänzung verbinden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 47,
+   "schritt_G": "G1 S",
+   "schritt_H": "G1 S",
+   "seite_G": 235,
+   "seite_H": 235,
+   "titel_G": "Gebrauch der Fragepronomen",
+   "titel_H": "Pronomen: Interrogativpronomina",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Einen Fragesatz mit oder ohne Bezugsnomen bilden"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 47,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 235,
+   "seite_H": 235,
+   "titel_G": "Formen der Fragepronomen",
+   "titel_H": "Formen (Interrogativpronomina)",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Substantivisches Interrogativpronomen 'kommt nur im Singular vor' (G: nur 'hier im Singular behandelt')",
+    "quod dreifach: Subjunktion 'weil/dass', Relativpronomen 'das', adj. Interrogativpronomen 'welches?'"
+   ],
+   "verdacht": [
+    "[H] 'Die Formen kommen nur im Singular vor' ist sachlich so nicht haltbar, wenn es um quis/quid allgemein geht (Plural wird mit Formen von quī, quae gebildet); vermutlich Buchwortlaut zur Tabelle – am Buch prüfen"
+   ],
+   "grenzfaelle": [
+    "G: 'werden hier im Singular behandelt' vs. H: 'kommen nur im Singular vor' – Aussagestärke unterschiedlich"
+   ],
+   "kann_nur_in_G": [],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 47,
+   "schritt_G": "G2 S",
+   "schritt_H": "G2 S",
+   "seite_G": 236,
+   "seite_H": 236,
+   "titel_G": "Indirekte Fragesätze",
+   "titel_H": "Konjunktiv im Nebensatz: Indirekte Fragesätze",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Konkrete Einleitungen: Interrogativadverb ubī, cūr; Fragepartikel num, -ne = 'ob'; utrum … an, -ne … an, … an = 'ob … oder'",
+    "Deutsch: Indikativ oder Konjunktiv"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Fragewort, Partikel und Konjunktiv passend kombinieren"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 48,
+   "schritt_G": "WH1 S",
+   "schritt_H": "WH1 S",
+   "seite_G": 237,
+   "seite_H": 237,
+   "titel_G": "Wiederholung des Konjunktivs im Nebensatz",
+   "titel_H": "Konjunktiv im Nebensatz",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Zuordnung konkret: cum (als/nachdem, da/weil, obwohl, während); ut (dass, damit/um zu, (so)dass, Verneinung ut nōn); nē (dass nicht, damit nicht; nach Fürchten/Hindern 'dass'); indirekte Fragen (quis, num/-ne, utrum … an, ubī/cūr)"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Passenden Nebensatzanschluss wählen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": ""
+  },
+  {
+   "lektion": 48,
+   "schritt_G": "WH2 F",
+   "schritt_H": "WH2 F",
+   "seite_G": 237,
+   "seite_H": 237,
+   "titel_G": "Wiederholung der konsonantischen Konjugation",
+   "titel_H": "Konsonantische Konjugation",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "gering",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Signaltabelle: Präs. Ind. kein Signal, Konj. Präs. -ā-, Imperf. -ēbā-, Konj. Imperf. -rē, Fut. I -a- (1. Sg.)/-ē-",
+    "Kurzes ĕ (agěris, Präs.) vs. langes ē (agēris, Fut. I)",
+    "Stammformen capere, capiō, cēpī, captum"
+   ],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Mehrdeutigkeit mithilfe des Kontexts auflösen"
+   ],
+   "kann_nur_in_H": [
+    "kurzes ĕ (Präs.) von langem ē (Fut. I) unterscheiden"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 49,
+   "schritt_G": "G1 F",
+   "schritt_H": "G1 F",
+   "seite_G": 238,
+   "seite_H": 238,
+   "titel_G": "Sonderkonjugation von ferre",
+   "titel_H": "Verb: Sonderkonjugation des Verbs ferre",
+   "einstufung": "ergaenzungen",
+   "gewicht_ergaenzung": "deutlich",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [
+    "Weitere Formen: Inf. Präs. ferre/ferrī, Imperativ fer!/ferte!, PPA ferēns/ferentis, Inf. Perf. tulisse, Inf. Perf. Pass. lātum esse",
+    "Nur Formen mit r, s, t nach dem Stamm ohne Bindevokal (fers, fert, fertis, ferris, fertur; ferre-)",
+    "Komposita afferre, auferre, cōnferre, īnferre, referre"
+   ],
+   "verdacht": [
+    "[G] 'vor r, s oder t kann der Bindevokal entfallen' – fachlich ist der Wegfall hier zwingend (fers, fert, fertis), nicht fakultativ; 'kann' ist unscharf"
+   ],
+   "grenzfaelle": [
+    "G: 'kann der Bindevokal entfallen' vs. H: 'Nur die Formen, bei denen auf den Stamm ein r, s oder t folgt, werden ohne Bindevokal gebildet'"
+   ],
+   "kann_nur_in_G": [
+    "uebersetzen: Tragen, bringen oder ertragen je nach Kontext wählen"
+   ],
+   "kann_nur_in_H": [
+    "Komposita von ferre erkennen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "lektion": 49,
+   "schritt_G": "G2 F",
+   "schritt_H": "G2 F",
+   "seite_G": 239,
+   "seite_H": 239,
+   "titel_G": "Einsilbige Imperative",
+   "titel_H": "Verb: Imperativ Singular von dīcere, dūcere, facere, ferre",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Den Befehl entsprechend dem Numerus wiedergeben"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 50,
+   "schritt_G": "WH1 F",
+   "schritt_H": "WH1 F",
+   "seite_G": 240,
+   "seite_H": 240,
+   "titel_G": "Wiederholung der Adjektivdeklination",
+   "titel_H": "Adjektive",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "uebersetzen: Adjektiv beim richtigen Bezugswort übersetzen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich; H mit Beispielen zur Endigkeit (ingēns, mortālis, celer)."
+  },
+  {
+   "lektion": 50,
+   "schritt_G": "WH2 F",
+   "schritt_H": "WH2 F",
+   "seite_G": 240,
+   "seite_H": 240,
+   "titel_G": "Wiederholung der Substantivdeklination",
+   "titel_H": "Substantive",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Aus dem Stamm die passende Kasusform bilden",
+    "uebersetzen: Die Aufgabe des Kasus im Satz wiedergeben"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  },
+  {
+   "lektion": 50,
+   "schritt_G": "WH2 S",
+   "schritt_H": "WH2 S",
+   "seite_G": 240,
+   "seite_H": 240,
+   "titel_G": "Kongruenz von Adjektiven",
+   "titel_H": "Kongruenz von Adjektiven",
+   "einstufung": "ohne_unterschied",
+   "gewicht_ergaenzung": "",
+   "widersprueche": [],
+   "nur_in_G": [],
+   "nur_in_H": [],
+   "verdacht": [],
+   "grenzfaelle": [],
+   "kann_nur_in_G": [
+    "bilden: Ein Adjektiv aus einer anderen Deklination korrekt angleichen"
+   ],
+   "kann_nur_in_H": [],
+   "hinweis": "Gleich."
+  }
+ ],
+ "schritte_nur_in_G": [],
+ "schritte_nur_in_H": [
+  {
+   "lektion": 26,
+   "schritt": "Geschafft",
+   "seite": 187,
+   "titel": "Geschafft! Du kennst nun alle fünf Deklinationen (→ L26 Ü7)"
+  },
+  {
+   "lektion": 27,
+   "schritt": "G1 S",
+   "seite": 189,
+   "titel": "Angabe des Urhebers"
+  },
+  {
+   "lektion": 27,
+   "schritt": "Geschafft",
+   "seite": 191,
+   "titel": "Geschafft! (Tempora vom Präsensstamm, Aktiv und Passiv)"
+  },
+  {
+   "lektion": 30,
+   "schritt": "Geschafft",
+   "seite": 199,
+   "titel": "Geschafft! Du kennst nun alle Tempora des Lateinischen im Passiv"
+  },
+  {
+   "lektion": 31,
+   "schritt": "Geschafft",
+   "seite": 200,
+   "titel": "Geschafft! Du kennst nun die Infinitive im Präsens und im Perfekt"
+  },
+  {
+   "lektion": 32,
+   "schritt": "Geschafft",
+   "seite": 204,
+   "titel": "Geschafft! Du kennst nun das PC und die verschiedenen Übersetzungsmöglichkeiten (PC-Bonbon)"
+  },
+  {
+   "lektion": 34,
+   "schritt": "Geschafft",
+   "seite": 208,
+   "titel": "Geschafft! Vier Sinnrichtungen und fünf Übersetzungsmöglichkeiten für das PC"
+  },
+  {
+   "lektion": 37,
+   "schritt": "Geschafft",
+   "seite": 216,
+   "titel": "Geschafft! Vier Sinnrichtungen für Adverbialsätze und die lateinischen Subjunktionen"
+  },
+  {
+   "lektion": 38,
+   "schritt": "Geschafft",
+   "seite": 218,
+   "titel": "Geschafft! Verwendungen von ut (gedruckt nach G1 S)"
+  },
+  {
+   "lektion": 38,
+   "schritt": "Geschafft",
+   "seite": 218,
+   "titel": "Geschafft! Verwendungen von nē (gedruckt nach G2 S)"
+  },
+  {
+   "lektion": 44,
+   "schritt": "Geschafft",
+   "seite": 230,
+   "titel": "Geschafft! Die beiden Partizipialkonstruktionen (PC und Abl. abs.)"
+  },
+  {
+   "lektion": 45,
+   "schritt": "Geschafft",
+   "seite": 233,
+   "titel": "Geschafft! Alle Tempora im Konjunktiv Aktiv und Passiv (gedruckt nach G2 F)"
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 S (Zeitenfolge)",
+   "seite": 233,
+   "titel": "Zeitenfolge (Consecutio temporum)"
+  }
+ ]
+}

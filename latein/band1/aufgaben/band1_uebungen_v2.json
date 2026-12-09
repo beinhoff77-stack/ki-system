@@ -1,0 +1,2073 @@
+{
+ "band": 1,
+ "lektionen": [
+  {
+   "nr": 1,
+   "uebungsseite": 14,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Farbcode-Geheimschrift entschlüsseln: Verbendungen ergänzen, Konjugation bestimmen, Tätigkeiten zu negotium auswählen",
+     "thema": "Verbendungen und Konjugation erkennen",
+     "symbole": "W, G1",
+     "loesungsart": "Form bilden / auswählen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Genus lateinischer Substantive bestimmen, mit dem Deutschen vergleichen; Hausarbeit-Helfer auswählen",
+     "thema": "Genus der Substantive",
+     "symbole": "G2",
+     "loesungsart": "zuordnen / auswählen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Kurze lateinische Sprechblasen-Sätze übersetzen und vorgegebenen Personen zuordnen",
+     "thema": "Verbformen Person/Numerus, Satzübersetzung",
+     "symbole": "G3",
+     "loesungsart": "übersetzen / zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Lückentext mit verwischten Endungen ergänzen und übersetzen",
+     "thema": "Verbendungen ergänzen",
+     "symbole": "G4, Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Unpassendes Wort einer Reihe erklären; Formen in anderen Numerus setzen, Genus bestimmen",
+     "thema": "Numerus und Genus",
+     "symbole": "",
+     "loesungsart": "Form bilden / erklären"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Bei lateinischen Sätzen im Deutschen passenden Artikel (bestimmt/unbestimmt/keiner) wählen und begründen",
+     "thema": "Artikelgebrauch beim Übersetzen",
+     "symbole": "",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Grammatische Fachbegriffe den deutschen Ausdrücken zuordnen",
+     "thema": "Grammatische Fachbegriffe",
+     "symbole": "(L)",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Erklären, warum die deutschen Sätze mehr Wörter als die lateinischen haben",
+     "thema": "Sprachvergleich Latein-Deutsch",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "erklären (schriftlich)"
+    }
+   ],
+   "lesetext": {
+    "seite": 15,
+    "titel": "Hat denn keiner Zeit für Marcus?",
+    "textaufgaben": [
+     "a: Aus dem ersten Abschnitt alle Personen heraussuchen, die zu Marcus' Familie gehören",
+     "b: Zu jeder Person angeben, was sie tut",
+     "c: Bild beschreiben: wer macht was, auf Latein sagen",
+     "d: Begriffe otium und negotium mit eigenen Tätigkeiten verbinden"
+    ],
+    "wortangaben_anzahl": 1
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 2,
+   "uebungsseite": 18,
+   "anzahl": 12,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Gemischtes Essen ergänzen: Wortbausteine zu Speisen/Geschirr vervollständigen, Bedeutung römischer Speisen erklären",
+     "thema": "Wortschatz Sachfeld Essen",
+     "symbole": "W",
+     "loesungsart": "Form bilden / erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Begrüßungen des Hausherrn lesen und ins Lateinische übersetzen",
+     "thema": "Vokativ und Begrüßung",
+     "symbole": "G1",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Gäste mit Namen auf Latein begrüßen; Vornamen mit lateinischem Ursprung sammeln und begrüßen",
+     "thema": "Vokativ, Namen",
+     "symbole": "",
+     "loesungsart": "frei schreiben / recherchieren"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Deutschen Imperativ Sg./Pl. bilden, dann ins Lateinische übersetzen",
+     "thema": "Imperativ bilden",
+     "symbole": "G2",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Imperative in einer Wortliste finden und übersetzen",
+     "thema": "Imperativ erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Befehle mit Vokativ und Imperativ aus vorgegebenen Wörtern bilden",
+     "thema": "Imperativ und Vokativ anwenden",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Küchenstreit-Text übersetzen, Textveränderung bei anderem Subjekt angeben, Lücke ergänzen",
+     "thema": "Imperativ, Textarbeit",
+     "symbole": "",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Sätze in den Plural setzen",
+     "thema": "Numerus Verb und Substantiv",
+     "symbole": "G3, Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Lücken mit passenden Verbformen der i-Konjugation ergänzen",
+     "thema": "i-Konjugation",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Sätze übersetzen und Konjugation der Prädikate angeben",
+     "thema": "Konjugationen bestimmen",
+     "symbole": "",
+     "loesungsart": "übersetzen / bestimmen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Verkürzte Endungen von Vokativ und Imperativ richtig ergänzen",
+     "thema": "Endungen Vokativ/Imperativ",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 12,
+     "taetigkeit": "Deutsche Sätze ins Lateinische übersetzen",
+     "thema": "Übersetzung ins Lateinische",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 19,
+    "titel": "Terentia hat alles im Griff",
+    "textaufgaben": [
+     "a: Namen der Sklaven aus dem Text heraussuchen, im Nominativ zusammenstellen",
+     "b: Imperative in Z. 16-26 nennen, die höfliche Einladung sind",
+     "c: Textstelle nennen, die zur Abbildung passt",
+     "d: Lateinische Anweisungen für die Sklavinnen auf dem Bild formulieren"
+    ],
+    "wortangaben_anzahl": 0
+   },
+   "unklar": "Symbol bei Aufg. 5 nur Zauberstab-Symbol ohne Buchstabencode erkennbar"
+  },
+  {
+   "nr": 3,
+   "uebungsseite": 22,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Sprechblasen-Aussagen eines Lehrers mit passenden lateinischen Verben (aus Liste) ergänzen",
+     "thema": "Wortschatz Verben Unterricht",
+     "symbole": "W",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Formen in den jeweils anderen Numerus setzen und Ergebnis übersetzen",
+     "thema": "Numerus der Verbformen",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Text mit Lehrerrede übersetzen und andere Anredeformen als im Text beschreiben",
+     "thema": "Anredeformen/Personalendungen",
+     "symbole": "",
+     "loesungsart": "übersetzen / beschreiben"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Akkusative in Wortliste finden, sinnvolle Sätze bilden, Nominativ im selben Numerus angeben",
+     "thema": "Akkusativ erkennen",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Eigenen Lieblingslehrer-Satz mit Akkusativ-Objekt aus Kasten-Wörtern bilden",
+     "thema": "Akkusativ bilden",
+     "symbole": "",
+     "loesungsart": "frei schreiben / Form bilden"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Infinitive in Text suchen und übersetzen; Auffälligkeit des deutschen Infinitivs beschreiben",
+     "thema": "Infinitiv erkennen",
+     "symbole": "",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Unsinnige Sätze erkennen und durch Korrektur des Kasus sinnvoll machen",
+     "thema": "Nominativ/Akkusativ unterscheiden",
+     "symbole": "",
+     "loesungsart": "korrigieren / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Sätze übersetzen, bei denen Verben je nach Objekt unterschiedlich übersetzt werden",
+     "thema": "Verben mit/ohne Akkusativ",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Durchgehend großgeschriebenen lateinischen Text lesen, Auffälligkeit beschreiben, vorlesen und übersetzen",
+     "thema": "Lesen ohne Wortgrenzen",
+     "symbole": "Z",
+     "loesungsart": "mündlich / übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 23,
+    "titel": "Unterricht am Straßenrand",
+    "textaufgaben": [
+     "a: Alle Imperative in Z. 1-14 heraussuchen, prüfen ob diese Tätigkeiten im eigenen Unterricht vorkommen",
+     "b: Erklären, warum Quintus normalerweise nicht mit Rufus in die Schule geht (Verweis S. 20)",
+     "c: Erklären, warum Quintus seinen Freund in den Unterricht begleiten wollte",
+     "d: Unterschiede der Abbildung zum eigenen Unterricht beschreiben, digitale Medien einbeziehen"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 4,
+   "uebungsseite": 26,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter mit fehlenden Buchstaben ergänzen, Substantive heraussuchen, römischen Götterkult beschreiben",
+     "thema": "Wortschatz Religion",
+     "symbole": "W",
+     "loesungsart": "Form bilden / auswählen / frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Passende Bedeutung von colere wählen",
+     "thema": "Mehrdeutigkeit colere",
+     "symbole": "W1, G1",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Orakelsprüche nach Konjugationen sortieren, Infinitive bilden, Regel zur Konjugationsendung der Römer-Zahl finden",
+     "thema": "Konjugationsklassen",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Unpassendes Wort in Reihen finden und begründen",
+     "thema": "Konjugationen unterscheiden",
+     "symbole": "(L), Zauberstab",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Dialog am Opferaltar mit fehlenden Endungen ergänzen und übersetzen",
+     "thema": "Verbendungen ergänzen",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Verbformen in anderen Numerus und andere Person setzen und beide Formen übersetzen",
+     "thema": "Numerus und Person",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Verbformen in vorgegebene Person/Numerus umformen",
+     "thema": "Personalendungen",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Sätze zum Verehren ins Deutsche bzw. Lateinische übersetzen",
+     "thema": "Übersetzung Sätze",
+     "symbole": "Zauberstab",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Unbekannte Verben der Konjugation zuordnen und 3. Person Sg./Pl. bilden",
+     "thema": "Konjugationen erschließen",
+     "symbole": "Z",
+     "loesungsart": "zuordnen / Form bilden"
+    }
+   ],
+   "lesetext": {
+    "seite": 27,
+    "titel": "Geheimnisvolle Bücher auf dem Kapitol",
+    "textaufgaben": [
+     "a: Mit Bild und Text beschreiben, was die Sibylle Seltsames tut (Z. 1-14)",
+     "b: Informationen des Lehrers zum Kapitol zusammenstellen (Z. 15-26)",
+     "c: Erklären, warum die Aussage der Sibylle geheimnisvoll wirkt",
+     "d: Zu Vulcanus mit Eigennamenverzeichnis und S. 272 recherchieren, wofür er zuständig war"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": "Symbol bei Aufg. 3 evtl. G2 nicht eindeutig gesehen"
+  },
+  {
+   "nr": 5,
+   "uebungsseite": 30,
+   "anzahl": 11,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Aus Buchstabenkette sieben lateinische Wörter heraussuchen",
+     "thema": "Wortschatz erkennen",
+     "symbole": "W",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Jedem Dieb passenden Freund im selben Kasus und Numerus zuordnen",
+     "thema": "Kasus und Numerus Substantive",
+     "symbole": "W1, G1",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Wörter den Deklinationen zuordnen, Nom. Sg. angeben",
+     "thema": "Deklinationsklassen",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Sätze zu Bildern bilden und dabei den Kasus beachten",
+     "thema": "Kasus anwenden",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Sätze zum Theaterbesuch übersetzen",
+     "thema": "Übersetzung Kasus",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Formen von esse und Verben mit esse-ähnlicher Endung bilden und übersetzen",
+     "thema": "Formen von esse",
+     "symbole": "W2, G2",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Lateinische Personenbezeichnungen sammeln, Sätze nach Muster mit sum bilden",
+     "thema": "Wortschatz Personen, esse",
+     "symbole": "",
+     "loesungsart": "frei schreiben / Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Verb-Paare in Singular und Plural der gleichen Person zuordnen und übersetzen",
+     "thema": "Verbformen Numerus",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Unpassende Formen in Reihen finden und begründen",
+     "thema": "Verbformen erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Lücken mit esse/adesse ergänzen, Person bestimmen, wer nie fehlt",
+     "thema": "Formen von esse/adesse",
+     "symbole": "(L)",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Kleine Szene mit vorgegebenen Wörtern lateinisch spielen",
+     "thema": "Wortschatz anwenden",
+     "symbole": "Z",
+     "loesungsart": "mündlich / frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 31,
+    "titel": "Ein Theater voller Esel",
+    "textaufgaben": [
+     "a: Substantive der konsonantischen Deklination suchen und erklären, warum sie zu einem Theaterbesuch passen (Z. 1-11)",
+     "b: Vokative nennen und erklären, warum die Personen angesprochen werden (Z. 12-18)",
+     "c: Tullias Aussage über das Theater in Z. 8 erklären",
+     "d: Veränderung der Meinung von Marcus im Textverlauf erklären, inwiefern"
+    ],
+    "wortangaben_anzahl": 2
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 6,
+   "uebungsseite": 40,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Aus Wortgruppen sinnvolle Sätze bilden und Orte passenden Sätzen zuordnen",
+     "thema": "Wortschatz Forum, Berufe",
+     "symbole": "W",
+     "loesungsart": "Form bilden / zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Dative in Wortliste finden und jeweils anderen Numerus bilden",
+     "thema": "Dativ erkennen",
+     "symbole": "G1",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Mit Lernpartner sinnvolle Sätze mit Lückenwörtern bilden und gegenseitig übersetzen",
+     "thema": "Dativ/Nominativ in Sätzen",
+     "symbole": "",
+     "loesungsart": "frei schreiben / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Dative nennen und übersetzen; zweideutige Sätze deuten und begründen",
+     "thema": "Dativ, Mehrdeutigkeit",
+     "symbole": "",
+     "loesungsart": "übersetzen / begründen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Sätze mit Dativ und Ortsangaben übersetzen",
+     "thema": "Übersetzung Dativ",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Formen von posse durch entsprechende Formen von esse ersetzen und übersetzen",
+     "thema": "Formen von posse",
+     "symbole": "G2",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Formen von posse und esse in Lücken ergänzen und Dialog übersetzen",
+     "thema": "posse und esse",
+     "symbole": "(L), Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Mit Wörtern aus Kästen erzählen, was man beim Spaziergang in Rom erlebt",
+     "thema": "Wortschatz Sachfeld Forum",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Aussagen drei Göttern zuordnen und zu ihnen recherchieren",
+     "thema": "Götter, Eigennamen",
+     "symbole": "",
+     "loesungsart": "zuordnen / recherchieren"
+    }
+   ],
+   "lesetext": {
+    "seite": 41,
+    "titel": "Feuer auf dem Forum",
+    "textaufgaben": [
+     "a: Sammeln, wem die beiden unterwegs begegnen (Z. 1-8)",
+     "b: Gott aus Z. 13-28 nennen, erklären, welches Bildelement dazu passt",
+     "c: Auf Deutsch kurze Zusammenfassung der Ereignisse Z. 13-28 schreiben",
+     "d: Mit Lernpartner inhaltliche Fragen für die nächsten Lesestücke notieren"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 7,
+   "uebungsseite": 44,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Englische Wörter auf lateinischen Ursprung zurückführen und der passenden Person zuordnen",
+     "thema": "Fremdwörter, Wortschatz",
+     "symbole": "W",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "In durchgehendem Buchstabentext Wörter finden, Wortarten bzw. häufigste Vertreter angeben",
+     "thema": "Wörter erkennen, Wortarten",
+     "symbole": "",
+     "loesungsart": "auswählen / beschreiben"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Formen nach Nominativ, Genitiv, Dativ ordnen",
+     "thema": "Kasus erkennen",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Aus Wortliste nur die Genitive auswählen",
+     "thema": "Genitiv erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Substantive in Klammern in den Genitiv setzen, Wendungen übersetzen, mit einem Wort wiedergeben",
+     "thema": "Genitiv bilden und übersetzen",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Nachricht von Rufus aus deutschen Sätzen ins Lateinische übersetzen",
+     "thema": "Genitiv im Satz übersetzen",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Personen im Genitiv retten: Nominativ im selben Numerus angeben",
+     "thema": "Genitiv, Nominativ",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Fett gedruckte Formen bestimmen und übersetzen; Wortstellung erklären",
+     "thema": "Kasus bestimmen, Wortstellung",
+     "symbole": "(L)",
+     "loesungsart": "bestimmen / übersetzen / erklären"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Lateinische Wörter zum Sport sammeln und lateinisch-deutschen Sportbericht schreiben",
+     "thema": "Wortschatz Sachfeld Sport",
+     "symbole": "Z",
+     "loesungsart": "recherchieren / frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 45,
+    "titel": "Verfolgungsjagden",
+    "textaufgaben": [
+     "a: Dem Text entnehmen, zu welchem Wagenlenker die beiden halten (Z. 1-13)",
+     "b: Bild betrachten und auf Latein angeben, wessen Geschrei man hört",
+     "c: Gruppenarbeit: Plan entwickeln, wie die Kinder den Mann überführen könnten, vorstellen",
+     "d: Beurteilen, ob Überschrift, Text und Bild zusammenpassen, mit Begründung"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 8,
+   "uebungsseite": 48,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter zum Thema Gladiator/Kämpfe sammeln",
+     "thema": "Wortschatz Sachfeld Gladiator",
+     "symbole": "W",
+     "loesungsart": "recherchieren / sammeln"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Vokale in Wörtern ergänzen und Bedeutung nennen; Rufus' Theorie zum Brand wiedergeben",
+     "thema": "Wortschatz, Textverständnis",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen / zusammenfassen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Aus Wortliste alle Ablativformen wählen",
+     "thema": "Ablativ erkennen",
+     "symbole": "W1, G1",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Nominativ finden, übrige Formen nach Genitiv und Ablativ sortieren, Lernform nennen",
+     "thema": "Kasus unterscheiden",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Bezeichnungen für Dinge in den Ablativ setzen, damit Rufus im Versteck geholfen wird",
+     "thema": "Ablativ bilden",
+     "symbole": "Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Text über den Täter übersetzen, Fragen zu den Freunden beantworten",
+     "thema": "Ablativ im Satz übersetzen",
+     "symbole": "",
+     "loesungsart": "übersetzen / beantworten"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Funktion des Ablativs in Sätzen bestimmen und übersetzen",
+     "thema": "Ablativfunktionen",
+     "symbole": "G2",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Mädchenaussagen übersetzen und Gladiatoren zuordnen; Ablativ-Unterschied erklären",
+     "thema": "Ablativ, Zuordnung",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen / zuordnen / erklären"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Vokalquiz mit bekanntem Wortschatz entwerfen; Übersetzung zurückübersetzen und vergleichen",
+     "thema": "Wortschatz Vokale, Rückübersetzung",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "frei schreiben / übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 49,
+    "titel": "Einem Gladiator auf den Fersen",
+    "textaufgaben": [
+     "a: Begriffe sammeln, die zum Sachfeld Gladiator gehören (Z. 1-13, S. 161)",
+     "b: Begriffe sammeln, die zum Sachfeld Medizin gehören (Z. 14-26, S. 161)",
+     "c: Gruppenarbeit: Szene in der Gladiatorenschule auf Latein oder Deutsch spielen, Lesestück als Spickzettel",
+     "d: Diskutieren, ob man Gladiator sein möchte",
+     "e: Diskutieren, ob man in unserer Zeit Star sein möchte"
+    ],
+    "wortangaben_anzahl": 2
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 9,
+   "uebungsseite": 52,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Präpositionen heraussuchen und angeben, mit welchem Kasus sie im Deutschen bzw. Lateinischen stehen",
+     "thema": "Präpositionen und Kasus",
+     "symbole": "W, G1, Zauberstab",
+     "loesungsart": "auswählen / zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Personen mit Kleidung zuordnen, Paare mit Ablativ-Sätzen bilden, Sklaven-Kleidung ergänzen",
+     "thema": "Wortschatz Kleidung, Ablativ",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Präpositionen den passenden Kasus-Verbindungen zuordnen und übersetzen",
+     "thema": "Präposition + Kasus",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Sätze übersetzen und auf Wiedergabe der Präpositionen achten",
+     "thema": "Präpositionen übersetzen",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Ausdrucksweisen für mit im Lateinischen: Unterschied erklären, mit oder ohne einsetzen",
+     "thema": "cum und Ablativ",
+     "symbole": "(L)",
+     "loesungsart": "erklären / auswählen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Sätze mit Präpositionen und Lücken übersetzen und ergänzen",
+     "thema": "Präpositionen in Sätzen",
+     "symbole": "",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Sätze übersetzen und auf in und sub mit Akkusativ/Ablativ achten",
+     "thema": "Präpositionen in/sub",
+     "symbole": "G2",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Würfelspiel mit Orten in Rom; Plan für Würfelspiel-Stationen erstellen",
+     "thema": "Präpositionen mündlich anwenden",
+     "symbole": "Z",
+     "loesungsart": "mündlich / frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 53,
+    "titel": "In Toga auf Verbrecherjagd",
+    "textaufgaben": [
+     "a: Alle Präpositionalausdrücke heraussuchen, Vermutungen entwickeln, warum sie vorkommen (Z. 1-13)",
+     "b: Jungen auf dem Bild mit den anderen vergleichen, erläutern, wieso sie in der Subura auffallen (Z. 14-26)",
+     "c: Auf Latein beschreiben, wo sich die Menschen auf dem Bild befinden",
+     "d: Modernen Gegenstand auf dem Bild nennen"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 10,
+   "uebungsseite": 56,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Verben in zugehörige Substantive verwandeln, deutsche Fremdwörter nennen und erklären",
+     "thema": "Wortbildung, Fremdwörter",
+     "symbole": "W",
+     "loesungsart": "Form bilden / erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Erklären, warum sich Wagenlenker Fortunatus so nennt (Rückgriff auf L7)",
+     "thema": "Wortschatz, Namenserklärung",
+     "symbole": "",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Alle Personalpronomina aus Wortliste heraussuchen",
+     "thema": "Personalpronomina erkennen",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Gespräch Herr/Sklave inhaltlich erschließen, Pronomina ergänzen, Gespräch in den Plural setzen",
+     "thema": "Personalpronomina",
+     "symbole": "Z (nur Teilaufgabe c)",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Bilde Paare aus Formen von is/ea/id im selben Kasus; Wortgruppen zuordnen",
+     "thema": "Pronomen is, ea, id",
+     "symbole": "G2",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Sätze übersetzen und passende Formen von is, ea, id einsetzen",
+     "thema": "Pronomen is, ea, id",
+     "symbole": "",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Namen in Text durch Formen von ea bzw. is ersetzen und übersetzen; erklären, warum Protus und Sita fliehen",
+     "thema": "is, ea, id statt Namen",
+     "symbole": "(L), Z (nur Teilaufgabe e)",
+     "loesungsart": "Form bilden / übersetzen / erklären"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Sätze übersetzen, Genitive von is/ea/id beachten, Frage beantworten",
+     "thema": "Genitiv von is, ea, id",
+     "symbole": "",
+     "loesungsart": "übersetzen / beantworten"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Formen von convenire (passen/treffen) in Sätzen unterscheiden und übersetzen",
+     "thema": "Mehrdeutigkeit convenire",
+     "symbole": "H",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 57,
+    "titel": "Freiheit ist nicht gleich Freiheit",
+    "textaufgaben": [
+     "a: Bild beschreiben und Vermutung formulieren, was im Text passieren könnte",
+     "b: Aus dem Text (Z. 1-13) Gründe zusammenstellen, warum Cicero Tiro freilässt",
+     "c: Formulieren, wie sich Tiro, Marcus, Quintus, Scintilla oder Philas zu dem Satz Freiheit bedeutet gut zu leben äußern könnten",
+     "d: In der Lerngruppe die bei (c) formulierte Aussage diskutieren"
+    ],
+    "wortangaben_anzahl": 0
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 11,
+   "uebungsseite": 66,
+   "anzahl": 11,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "In Wortreihen das unpassende Wort finden und begründen",
+     "thema": "Wortschatz, Wortfelder",
+     "symbole": "W, Zauberstab",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Adjektive den in Kasus, Numerus, Genus passenden Substantiven zuordnen",
+     "thema": "KNG-Kongruenz Adjektiv",
+     "symbole": "W1, G1",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Passende Eigenschaften zu Wortgruppen verteilen und auf KNG achten",
+     "thema": "Adjektiv-Substantiv-Kongruenz",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Sätze übersetzen, fett gedruckte Substantive mit Adjektiv ergänzen, Stellung des Adjektivs beschreiben",
+     "thema": "Adjektive, Stellung",
+     "symbole": "Zauberstab",
+     "loesungsart": "übersetzen / Form bilden / beschreiben"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Verwendung fett gedruckter Adjektive in Sätzen übersetzen und erklären",
+     "thema": "Substantivierte Adjektive",
+     "symbole": "",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Maskuline Substantive durch vir, puer oder magister in entsprechender Form ersetzen",
+     "thema": "Substantive der Deklination (-er)",
+     "symbole": "W2, G2",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Maskuline Pronomina durch vir, puer oder magister ersetzen",
+     "thema": "Pronomen und Substantive -er",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Adjektive Badegästen zuordnen, danach übrige Gäste mit richtigen Adjektivformen versehen",
+     "thema": "Adjektive KNG",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Aussagen übersetzen und im zweiten Teil jedes Satzes sinngemäß ergänzen",
+     "thema": "Adjektive, Personalpronomina",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Satzglieder bestimmen und Sätze übersetzen",
+     "thema": "Satzglieder, Adjektive",
+     "symbole": "",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 11,
+     "taetigkeit": "Übersetzung von Übung 9 zurück ins Lateinische übertragen und prüfen",
+     "thema": "Rückübersetzung",
+     "symbole": "Z",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 67,
+    "titel": "Ein Kraftprotz in den Thermen",
+    "textaufgaben": [
+     "a: Adjektive mit Bezugswort heraussuchen, Vermutungen, warum sie vorkommen (Z. 1-14)",
+     "b: Neue Person in Z. 15-26 nennen, Vermutung zu ihrer Rolle entwickeln",
+     "c: Deutsche Adjektive nennen, die den Charakter des Bademeisters beschreiben",
+     "d: Für den Ausspruch O tempora, o mores zeitgemäße Übersetzungen formulieren"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 12,
+   "uebungsseite": 70,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Lateinische Ursprungswörter den Bedeutungen zuordnen und englische Fremdwörter angeben",
+     "thema": "Fremdwörter, Wortschatz",
+     "symbole": "W",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Lücken mit Relativpronomina ergänzen, Relativpronomina den Sätzen zuordnen",
+     "thema": "Relativpronomen",
+     "symbole": "G1",
+     "loesungsart": "Form bilden / zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Genitiv-Verbindungen sinnvoll zusammensetzen und übersetzen",
+     "thema": "Genitiv, Relativsatz",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Beschriebenen Text zur Subura wiedergeben bzw. übersetzen",
+     "thema": "Relativsätze übersetzen",
+     "symbole": "Zauberstab",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Relativpronomina aus Aufgabe 4 mit Bezugswörtern in den Plural setzen",
+     "thema": "Relativpronomen Numerus",
+     "symbole": "G2",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Bezugswort der Relativpronomina angeben, Sätze übersetzen, Relativpronomina und Bezugswörter in den Singular setzen",
+     "thema": "Relativsatz, Numerus",
+     "symbole": "(L)",
+     "loesungsart": "bestimmen / Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Passende Relativpronomina quae in Sätze einsetzen und übersetzen",
+     "thema": "Relativpronomen quae",
+     "symbole": "Z",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Text aus Übung 2 ins Lateinische übersetzen",
+     "thema": "Übersetzung ins Lateinische",
+     "symbole": "(L)",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Fett gedruckte Wendungen der Bedeutung nach übersetzen und erschließen",
+     "thema": "Wendungen, Mehrdeutigkeit",
+     "symbole": "H",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 71,
+    "titel": "Einbrecher im Mietshaus",
+    "textaufgaben": [
+     "a: Anhand von Text und Bild Vermutung entwickeln, wie die beiden in Cratinus' Wohnung gelangt sind (Z. 1-13)",
+     "b: Informationen über Cratinus' Wohnung aus Text und Bild sammeln (Z. 14-25)",
+     "c: Beurteilen, ob die Überschrift passt, mit Begründung",
+     "d: Mit Lernpartner auf Deutsch kurze Fortsetzung schreiben und vorstellen"
+    ],
+    "wortangaben_anzahl": 7
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 13,
+   "uebungsseite": 74,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Mit den neuen Wörtern der Lektion Aktivitäten pantomimisch/spielerisch darstellen",
+     "thema": "Wortschatz Lektion",
+     "symbole": "W, Zauberstab",
+     "loesungsart": "mündlich / spielen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Sätze über Patrone übersetzen und den guten Patron auswählen",
+     "thema": "Relativsätze, Übersetzung",
+     "symbole": "",
+     "loesungsart": "übersetzen / auswählen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Perfektformen heraussuchen, Prädikate ergänzen, Substantive ordnen",
+     "thema": "Perfekt erkennen",
+     "symbole": "G1",
+     "loesungsart": "auswählen / Form bilden / zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Schlechte Anweisungen mit Verben ins Perfekt setzen und negativ übersetzen",
+     "thema": "Perfekt bilden",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Vier Kinder berichten: Text übersetzen und auf Perfektformen achten",
+     "thema": "Perfekt im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Verben ins Perfekt setzen und übersetzen",
+     "thema": "Perfekt bilden",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Cicero-Besucher nach An- und Abwesenheit sortieren, Formen von esse im Perfekt bilden",
+     "thema": "Perfekt von esse, Wortschatz",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Forderungen des Klienten an Patron ergänzen und für mehrere Klienten ändern",
+     "thema": "Perfekt, Modalverb debere",
+     "symbole": "(L)",
+     "loesungsart": "Form bilden / umformen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Partnerarbeit Doppelrolle: Sätze gegenseitig übersetzen und zurückübersetzen",
+     "thema": "Rückübersetzung",
+     "symbole": "Z",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 75,
+    "titel": "Was Rufus und Scintilla erlebt haben",
+    "textaufgaben": [
+     "a: Anhand des Tempusgebrauchs herausarbeiten, wo bisherige Erlebnisse besprochen werden (Z. 1-13)",
+     "b: Herausarbeiten, warum Cicero die Kinder schimpft und lobt (Z. 14-27)",
+     "c: Partnerarbeit: Ciceros Redeanfang überlegen und Tiro die ersten Sätze auf Latein diktieren"
+    ],
+    "wortangaben_anzahl": 5
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 14,
+   "uebungsseite": 78,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter für ein Festmahl aus Liste auswählen und Sachfeld Festmahl erweitern",
+     "thema": "Wortschatz Sachfeld Festmahl",
+     "symbole": "W, Zauberstab",
+     "loesungsart": "auswählen / sammeln"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Formen von velle ersetzen bzw. durch nolle und malle ersetzen",
+     "thema": "Formen von velle, nolle, malle",
+     "symbole": "W1, G1",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Auf Latein austauschen, was ihr wollt und lieber wollt, mit vorgegebenen Bausteinen",
+     "thema": "velle/malle anwenden",
+     "symbole": "Zauberstab",
+     "loesungsart": "mündlich / Form bilden"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Gedanken über die Zukunft nachdenken: Text übersetzen",
+     "thema": "velle, nolle, malle im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Befehle ins Gegenteil verkehren (Verbot) und übersetzen",
+     "thema": "Verbot mit noli/nolite",
+     "symbole": "G2",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Formen aus Übung 2a/b ins Perfekt setzen",
+     "thema": "Perfekt von velle, nolle, malle",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Text über verbotene Liebe übersetzen und recherchieren, wie das Mädchen heißt",
+     "thema": "Textarbeit, Recherche",
+     "symbole": "(L), Zauberstab",
+     "loesungsart": "übersetzen / recherchieren"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Lateinische Götternamen im Nominativ nennen; Götter Zuständigkeiten und Attributen zuordnen",
+     "thema": "Götter, Wortschatz",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "auswählen / zuordnen"
+    }
+   ],
+   "lesetext": {
+    "seite": 79,
+    "titel": "Tante Pomponia ist sauer",
+    "textaufgaben": [
+     "a: Herausarbeiten, was Pomponia genau nicht will und warum (Z. 1-12)",
+     "b: Informationen über das Floraliafest sammeln (Z. 13-25), Eigennamenverzeichnis nutzen",
+     "c: Pomponias Verhalten beurteilen, Terentias Erklärung (Z. 11-12) und S. 76 einbeziehen",
+     "d: Anhand von Ciceros Aussage (Z. 19-20) erklären, wie sich ein Römer Götter vorstellte"
+    ],
+    "wortangaben_anzahl": 5
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 15,
+   "uebungsseite": 82,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Aus vorgegebenem Wortmaterial ein Landschaftsbild auf Latein gestalten und beschreiben",
+     "thema": "Wortschatz Landschaft",
+     "symbole": "W, Zauberstab",
+     "loesungsart": "frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Grundform und Bedeutung nennen; Wörter zum Sachfeld Reisen notieren",
+     "thema": "Wortschatz Reisen",
+     "symbole": "",
+     "loesungsart": "zuordnen / sammeln"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Formen im s- und Reduplikationsperfekt nennen, übersetzen, Lernform angeben; Art der Perfektbildung bestimmen",
+     "thema": "Perfektbildung",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Perfekt in Präsens und umgekehrt verwandeln, danach übersetzen",
+     "thema": "Perfekt/Präsens umformen",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Zusammenfassen, was über Vulcanus bekannt ist; Sätze übersetzen; Begriff Vulkan erklären",
+     "thema": "Textarbeit, Perfekt",
+     "symbole": "",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Wortformen den Gruppen Präsens, Perfekt, Präsens+Perfekt zuordnen; Art der Perfektbildung bestimmen",
+     "thema": "Perfektformen unterscheiden",
+     "symbole": "G2",
+     "loesungsart": "zuordnen / bestimmen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Unpassende Perfektform in Reihen finden",
+     "thema": "Perfektformen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Unbekannte Verben der Konjugation zuordnen und Perfektbildung bestimmen, Stammformen nennen",
+     "thema": "Stammformen, Konjugation",
+     "symbole": "Z",
+     "loesungsart": "bestimmen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Caesar-Ausspruch übersetzen; mit drei Verben selbst ein Motto zusammenstellen",
+     "thema": "Perfektformen anwenden",
+     "symbole": "",
+     "loesungsart": "übersetzen / frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 83,
+    "titel": "Auf dem Weg in eine andere Welt",
+    "textaufgaben": [
+     "a: Begriffe Apollo, oraculum, condere: Vermutung, wie sie zusammenhängen (Z. 1-13)",
+     "b: Mit Hilfe des Bildes Vermutungen über den Inhalt von Z. 14-25 entwickeln",
+     "c: Prüfen, ob die Frau wirklich die Sibylle war, Vergleich mit der Sibylle aus Lektion 4",
+     "d: Angeben, welches Naturereignis durch die Sage erklärt werden soll; ähnliche Erklärungsversuche sammeln"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 16,
+   "uebungsseite": 94,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Buchstabenschlange in Wörter zerlegen, Lernform und Bedeutung angeben; Geschichte zur Weltschöpfung mit lateinischen Wörtern schreiben",
+     "thema": "Wortschatz, Wörter erkennen",
+     "symbole": "W",
+     "loesungsart": "auswählen / frei schreiben"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Deutsche Präterita bestimmen",
+     "thema": "Präteritum im Deutschen",
+     "symbole": "G1",
+     "loesungsart": "bestimmen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Imperfektformen heraussuchen und übersetzen",
+     "thema": "Imperfekt erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Aus Elementen sieben Imperfektformen bilden, übersetzen und vom Lernpartner korrigieren lassen",
+     "thema": "Imperfekt bilden",
+     "symbole": "Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Text über Jupiter und die Kyklopen übersetzen",
+     "thema": "Imperfekt im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Passende Imperfektformen von esse, posse und velle bilden",
+     "thema": "Imperfekt von esse, posse, velle",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Aussagen übersetzen, auf Richtigkeit prüfen und verbessern; Tempusgebrauch erklären; Rückübersetzung",
+     "thema": "Imperfekt/Perfekt, Rückübersetzung",
+     "symbole": "(L), Z (nur Teilaufgabe c)",
+     "loesungsart": "übersetzen / erklären"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Stelle im lateinischen Text zum Mythos des Blitzes nennen; eigene Geschichte zu einer Naturerscheinung entwickeln",
+     "thema": "Textverständnis, kreatives Schreiben",
+     "symbole": "",
+     "loesungsart": "frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 95,
+    "titel": "Gegen den Willen der Götter",
+    "textaufgaben": [
+     "a: Prädikate im Imperfekt und im Perfekt außerhalb der wörtlichen Rede nennen, danach gliedern (Z. 1-18)",
+     "b: Namen der Götter heraussuchen und ihre Zuständigkeiten nennen (Z. 19-30)",
+     "c: Aussage der Menschen in Z. 10-11 erklären",
+     "d: Prometheus und Menschen auf dem Bild beschreiben und mit dem Text vergleichen"
+    ],
+    "wortangaben_anzahl": 2
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 17,
+   "uebungsseite": 98,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter zu Prometheus' Schicksal heraussuchen und begründen; Synonyme und Antonyme sammeln",
+     "thema": "Wortschatz, Wortfeld",
+     "symbole": "W",
+     "loesungsart": "auswählen / sammeln"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Wörter den Welten der Götter bzw. Menschen zuordnen und weitere Wörter ergänzen",
+     "thema": "Wortschatz Sachfelder",
+     "symbole": "Zauberstab",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Formen von vis und vir (Kraft/Männer) trennen",
+     "thema": "vis/vir unterscheiden",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Im Satz AcI erkennen: Wörter des AcI angeben, AcI bilden und übersetzen",
+     "thema": "AcI erkennen und bilden",
+     "symbole": "G1, (L) (nur Teilaufgabe b)",
+     "loesungsart": "bestimmen / Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Sätze übersetzen und auf Tempora im Deutschen achten; Sisyphus' Klage zu den Göttern, Subjekt des AcI beachten",
+     "thema": "AcI übersetzen, Tempora",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Eine gerechte Strafe für Tantalus: Infinitive heraussuchen, die zu einem AcI gehören; Text übersetzen",
+     "thema": "AcI im Text",
+     "symbole": "",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Mit vorgegebenen Wörtern sinnvolle Sätze bilden und vom Lernpartner übersetzen lassen",
+     "thema": "Wortschatz, AcI",
+     "symbole": "G2",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Gruppenarbeit Göttliches Gericht: Vorwürfe gegen Tantalus sammeln und Gerichtsverhandlung spielen",
+     "thema": "Rollenspiel",
+     "symbole": "Z",
+     "loesungsart": "mündlich / spielen"
+    }
+   ],
+   "lesetext": {
+    "seite": 99,
+    "titel": "Was haben die Götter gegen die Menschen?",
+    "textaufgaben": [
+     "a: Vermutungen entwickeln, warum Prometheus sich ungerecht behandelt fühlt (Z. 1-15)",
+     "b: Herausarbeiten, von wem und warum Prometheus Besuch bekommt (Z. 16-30)",
+     "c: Diskutieren, ob man in Herkules' Lage Prometheus auch befreit hätte",
+     "d: Begründen, wie die Menschen zur Auffassung kamen, die Götter seien neidisch (Z. 24)"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 18,
+   "uebungsseite": 102,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Zerbrochene Wörter zusammensetzen und Bedeutung nennen",
+     "thema": "Wortschatz Herkules",
+     "symbole": "W",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Fremdwörter auf lateinischen Ursprung zurückführen und erklären",
+     "thema": "Fremdwörter",
+     "symbole": "",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Satzteile zu deutschen Sätzen mit dass verbinden; Gleich- oder Vorzeitigkeit entscheiden",
+     "thema": "Zeitverhältnis beim AcI",
+     "symbole": "G1",
+     "loesungsart": "zuordnen / bestimmen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Passende Infinitive (gleich- oder vorzeitig) einsetzen und übersetzen; Hauptsatz erneuern",
+     "thema": "Infinitiv Präsens/Perfekt im AcI",
+     "symbole": "Zauberstab, (L) (nur Teilaufgabe b)",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Sätze übersetzen",
+     "thema": "AcI und Zeitverhältnis",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Passende Zeitangaben einsetzen und übersetzen",
+     "thema": "Zeitangaben Ablativ/Akkusativ",
+     "symbole": "G2",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Sätze aus Übung 3 ins Lateinische übersetzen mit Vokabelhilfen",
+     "thema": "Übersetzung ins Lateinische",
+     "symbole": "Z",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Eigene Meinung bilden: Sätze aus Bausteinen zusammensetzen",
+     "thema": "AcI nach Meinungsverben",
+     "symbole": "",
+     "loesungsart": "Form bilden / frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 103,
+    "titel": "Wer hält den Himmel?",
+    "textaufgaben": [
+     "a: Ort anhand von Informationen aus Z. 1-2 vorstellen und zeichnen",
+     "b: Personen der Abbildung benennen und Szene im Text angeben (Z. 10-28)",
+     "c: Abbildung rechts auf Latein beschreiben, Lesestück als Spickzettel",
+     "d: Im Atlas das Gebirge Atlas zeigen und erschließen, was die Ortsangabe ganz im Westen über das Weltbild aussagt",
+     "e: Abbildungen (a) und (b) auf S. 91 erklären"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 19,
+   "uebungsseite": 106,
+   "anzahl": 10,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Erklären, was Wendungen wie Arbeiten tragen mit Herkules zu tun haben",
+     "thema": "Wendungen, Wortschatz",
+     "symbole": "W",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Buchstabenschlange in Adjektive zerlegen, Bedeutung angeben",
+     "thema": "Adjektive erkennen",
+     "symbole": "Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Adjektive suchen, die nach KNG zu jedem Substantiv passen; sinnvolle Verbindungen auswählen",
+     "thema": "Adjektive KNG, Deklination",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "zuordnen / auswählen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Zu jedem Substantiv passende Adjektivform wählen",
+     "thema": "Adjektiv-Substantiv-Kongruenz",
+     "symbole": "",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Unpassendes Wort in Reihen finden und begründen; passende Ergänzungen in Lücken einsetzen",
+     "thema": "Adjektive 3. Deklination",
+     "symbole": "",
+     "loesungsart": "auswählen / begründen / Form bilden"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Adjektive passend einsetzen und übersetzen; Adjektive 3. Deklination in Lücken ergänzen",
+     "thema": "Adjektive der 3. Deklination",
+     "symbole": "(L) (nur Teilaufgabe b)",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Römische Zahlen auf Latein nennen",
+     "thema": "Zahlwörter",
+     "symbole": "G2",
+     "loesungsart": "übersetzen / nennen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Spanische Zahlen nach Ordinal- und Kardinalzahlen sortieren, in richtige Reihenfolge bringen",
+     "thema": "Zahlwörter Kardinalia/Ordinalia",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Aussagen über Herkules auf wahr oder falsch prüfen und gegebenenfalls berichtigen",
+     "thema": "Textverständnis, Wahr/Falsch",
+     "symbole": "Z",
+     "loesungsart": "auswählen / berichtigen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Bedeutungen von tollere, tollo, sustuli erschließen und übersetzen",
+     "thema": "Mehrdeutigkeit tollere",
+     "symbole": "H",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 107,
+    "titel": "Junos Hass auf Herkules",
+    "textaufgaben": [
+     "a: Namen aus Z. 1-8 sammeln, Vermutung, wovon der Text handelt",
+     "b: Anhand der im Text vorkommenden Zahlen herausarbeiten, wie viele Aufgaben Herkules schon bewältigt hat und was noch bevorsteht (Z. 9-18)",
+     "c: Berühmte Gestalten zusammenstellen, denen Herkules in der Unterwelt begegnen könnte",
+     "d: Gruppenarbeit: Stationen im Leben des Herkules sammeln, gestalten, zu Lebenslauf zusammenfügen",
+     "e: Gruppenarbeit: Aus den Lesetexten 17-19 Eigenschaften des Herkules zusammenstellen und vergleichen"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 20,
+   "uebungsseite": 110,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Vier sinnvolle Wortpaare aus Liste zusammenstellen",
+     "thema": "Wortschatz Paare",
+     "symbole": "W, Zauberstab",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Possessivpronomina nach Person und Numerus auswählen, bestimmen und in Rede Hektors ergänzen",
+     "thema": "Possessivpronomina",
+     "symbole": "W1, G1",
+     "loesungsart": "auswählen / Form bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Bezugswort der Pronomina angeben und Sätze übersetzen; zwischen eius/suus-Formen wählen",
+     "thema": "Possessiv- und Reflexivpronomina",
+     "symbole": "(L) (nur Teilaufgabe b)",
+     "loesungsart": "bestimmen / auswählen / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Reflexivpronomina der 3. Person in Spiegel-Lücken ergänzen",
+     "thema": "Reflexivpronomen",
+     "symbole": "G2",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Paris vor der schweren Entscheidung: Sätze übersetzen",
+     "thema": "Pronomina im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Götter und Menschen: Sätze übersetzen und auf Pronomina achten",
+     "thema": "Pronomina se/suus",
+     "symbole": "G3",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Herkules im Olymp: richtige Pronomenformen wählen und übersetzen",
+     "thema": "Reflexiv-/Possessivpronomen",
+     "symbole": "(L)",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Besitzansprüche von Agamemnon und den Griechen nach Beispiel zurückweisen, Sätze bilden",
+     "thema": "Possessivpronomina anwenden",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 111,
+    "titel": "Die verletzte Venus",
+    "textaufgaben": [
+     "a: Teilnehmer des Gesprächs im Olymp zusammenstellen (Z. 1-9), Anwesende zeichnen mit Sprechblasen",
+     "b: Herausarbeiten, zu wem Jupiter den Gott Apoll schickt und warum (Z. 10-17)",
+     "c: Begründen, welcher Satz am besten zur Abbildung passt",
+     "d: Stellen sammeln, an denen der Charakter der Götter deutlich wird, und beschreiben, wie die Götter dargestellt sind"
+    ],
+    "wortangaben_anzahl": 0
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 21,
+   "uebungsseite": 114,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Lückentext zu Neptuns Rache mit passenden Formen von ire und Komposita ergänzen",
+     "thema": "ire und Komposita",
+     "symbole": "W, G1, Zauberstab",
+     "loesungsart": "Form bilden / zuordnen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Letzten Vokal jedes Wortes ändern, sodass neues Wort entsteht; Lernform und Bedeutung nennen",
+     "thema": "Wortschatz, Wortbildung",
+     "symbole": "",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Formen von ire und von is, ea, id sortieren",
+     "thema": "Formen von ire/is unterscheiden",
+     "symbole": "(L), Zauberstab",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Formen von ire verwandeln, Zauberkünste: Formen bilden",
+     "thema": "Formen von ire",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Formen nach Tempora sortieren und übersetzen",
+     "thema": "Tempora von ire",
+     "symbole": "G2",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Formen von ire durch die Zeiten verwandeln",
+     "thema": "Tempusformen von ire",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Gesang der Sirenen: Text übersetzen; Abbildung zur Geschichte erläutern",
+     "thema": "Textarbeit, Komposita von ire",
+     "symbole": "",
+     "loesungsart": "übersetzen / erläutern"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aus Kombinationstabelle sinnvolle Sätze bilden und übersetzen",
+     "thema": "Sätze mit ire-Komposita",
+     "symbole": "G3",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Sätze übersetzen und auf Bedeutung fett gedruckter Komposita von ire achten",
+     "thema": "Komposita von ire",
+     "symbole": "Z",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 115,
+    "titel": "Wenn Menschen Schweine werden",
+    "textaufgaben": [
+     "a: Feststellen, welche Personen in Z. 1-17 auftreten, auf dem Bild zeigen",
+     "b: Prädikate in Z. 18-28 außerhalb der wörtlichen Rede mit Subjekten übersetzen, Vermutung zur Fortsetzung",
+     "c: Odysseus, Kirke und Merkur charakterisieren mit Belegen",
+     "d: Bild mit mehreren Szenen beschreiben"
+    ],
+    "wortangaben_anzahl": 7
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 22,
+   "uebungsseite": 126,
+   "anzahl": 8,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Erklären, was Wörter wie mare, equus, incendium mit der Einnahme Trojas zu tun haben",
+     "thema": "Wortschatz Troja",
+     "symbole": "W",
+     "loesungsart": "erklären"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Weg nach Italien finden, indem man alle Plusquamperfektformen auswählt; Reise des Aeneas mit gefundenen Wörtern erzählen",
+     "thema": "Plusquamperfekt erkennen",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "auswählen / frei schreiben"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Ich war dabei: Lücken ergänzen und übersetzen, auf zeitliche Reihenfolge achten",
+     "thema": "Plusquamperfekt bilden und übersetzen",
+     "symbole": "(L), Zauberstab",
+     "loesungsart": "Form bilden / übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Gefahren schrittweise: Zu jeder Form Perfekt und Plusquamperfekt bilden",
+     "thema": "Perfekt und Plusquamperfekt",
+     "symbole": "Zauberstab",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Der Seher Laokoon hatte recht: Text eines Trojaners übersetzen",
+     "thema": "Plusquamperfekt im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Anschluss gesucht: Sätze zu Laokoon übersetzen, wie die Geschichte weitergeht",
+     "thema": "Plusquamperfekt, Relativsätze",
+     "symbole": "G2",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Das Pferd in der Stadt: Ablative heraussuchen, Zeit bestimmen und Sätze übersetzen",
+     "thema": "Ablativ der Zeit",
+     "symbole": "G3",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Flüchtige Formen: Tabelle mit Verbformen ergänzen",
+     "thema": "Verbformen bilden",
+     "symbole": "Z, Zauberstab",
+     "loesungsart": "Form bilden"
+    }
+   ],
+   "lesetext": {
+    "seite": 127,
+    "titel": "Erfüllt Aeneas den Willen der Götter?",
+    "textaufgaben": [
+     "a: Anhand der Plusquamperfektformen Vermutungen über den Inhalt von Aeneas' Rede anstellen (Z. 1-8)",
+     "b: Zeigen, wo im Text Götter eingreifen, und Vermutungen, wie die Begegnung von Dido und Aeneas weitergehen könnte (Z. 10-18)",
+     "c: Alle Stellen sammeln, an denen Didos Gefühle erkennbar werden",
+     "d: Diskutieren, ob Aeneas' Entscheidung richtig ist"
+    ],
+    "wortangaben_anzahl": 2
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 23,
+   "uebungsseite": 130,
+   "anzahl": 9,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter auswählen, die zur Unterwelt passen, und Wahl begründen",
+     "thema": "Wortschatz Unterwelt",
+     "symbole": "W",
+     "loesungsart": "auswählen / begründen"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Futurformen aus Liste auswählen",
+     "thema": "Futur erkennen",
+     "symbole": "G1, Zauberstab",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Futurformen nennen, Sätze mit Futur bilden, Sibylle-Prophezeiung mit Bausteinen verfassen",
+     "thema": "Futur I bilden",
+     "symbole": "(L) (nur Teilaufgabe c)",
+     "loesungsart": "Form bilden / frei schreiben"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Verbformen ins Futur setzen",
+     "thema": "Futur bilden",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Von Karthago nach Italien: Sätze übersetzen",
+     "thema": "Futur im Text",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Futurformen auswählen und übersetzen",
+     "thema": "Futur und Imperfekt unterscheiden",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "auswählen / übersetzen"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Verben dem richtigen Schiff zuordnen; 1. und 2. P. Sg. sowie 3. P. Pl. bilden und übersetzen",
+     "thema": "Futur der Konjugationen",
+     "symbole": "",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Offene Fragen: übersetzen und mit passenden Wendungen aus Kasten antworten",
+     "thema": "Fragen mit num/nonne, Antworten",
+     "symbole": "G3",
+     "loesungsart": "übersetzen / auswählen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Fragen aus Übung 8 mit neuen Wörtern beantworten, unbekannte Wörter nennen",
+     "thema": "Antworten auf Latein",
+     "symbole": "Z",
+     "loesungsart": "frei schreiben"
+    }
+   ],
+   "lesetext": {
+    "seite": 131,
+    "titel": "Aeneas im Reich der Schatten",
+    "textaufgaben": [
+     "a: Alle Futurformen sammeln und übersetzen (Z. 1-15)",
+     "b: Zusammenstellen, was man über Aeneas und Didos Beziehung weiß (Z. 16-24), Erwartung formulieren",
+     "c: Personen auf dem Bild benennen und zusammenstellen, was man über sie weiß",
+     "d: Gruppen suchen Überschrift für den zweiten Abschnitt, diskutieren",
+     "e: Text mit S. 127 vergleichen, begründen, warum Dido jetzt schweigt"
+    ],
+    "wortangaben_anzahl": 3
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 24,
+   "uebungsseite": 134,
+   "anzahl": 10,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Wörter aus Liste in eigenem deutschen Text zur Stadtgründung einsetzen; lateinische Personenbezeichnungen sammeln",
+     "thema": "Wortschatz Stadtgründung",
+     "symbole": "W",
+     "loesungsart": "frei schreiben / sammeln"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Nebensatzeinleitungen auswählen, Bedeutungen nennen und nach Sinnrichtung ordnen, deutsche Satzgefüge bilden",
+     "thema": "Subjunktionen",
+     "symbole": "W1, G1",
+     "loesungsart": "auswählen / zuordnen / Form bilden"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Sätze übersetzen und auf die Tempora achten",
+     "thema": "Tempora in Satzgefügen",
+     "symbole": "",
+     "loesungsart": "übersetzen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Subjunktionen in Lücken ordnen und Text übersetzen",
+     "thema": "Subjunktionen si, quamquam, quia",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Nebensätze nennen und Sätze übersetzen",
+     "thema": "Nebensätze erkennen",
+     "symbole": "",
+     "loesungsart": "bestimmen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Haupt- und Nebensätze zu sinnvollen Sätzen zusammensetzen",
+     "thema": "Satzgefüge bilden",
+     "symbole": "(L)",
+     "loesungsart": "zuordnen / Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Futur-II-Formen auswählen, Stammformen und Bedeutung angeben",
+     "thema": "Futur II",
+     "symbole": "G2, Zauberstab",
+     "loesungsart": "auswählen / bestimmen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Aussagen den Sprechern zuordnen; Sätze übersetzen und auf Tempus achten",
+     "thema": "Futur II, Sprecher zuordnen",
+     "symbole": "",
+     "loesungsart": "zuordnen / übersetzen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Vollständige Sätze mit Zeitverhältnis (Vorzeitigkeit/Futur II) ins Lateinische bilden",
+     "thema": "Futur II anwenden",
+     "symbole": "Z",
+     "loesungsart": "übersetzen / Form bilden"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Aussagen des Mars übersetzen",
+     "thema": "Mehrdeutigkeit, Textarbeit",
+     "symbole": "H",
+     "loesungsart": "übersetzen"
+    }
+   ],
+   "lesetext": {
+    "seite": 135,
+    "titel": "Warum Rom nicht Remora heißt",
+    "textaufgaben": [
+     "a: Alle Nebensätze nennen und deren Sinnrichtung bestimmen (Z. 1-14)",
+     "b: Zeitadverbien sammeln und herausarbeiten, wo etwas Neues geschieht (Z. 15-27)",
+     "c: Die Überschrift erklären",
+     "d: Recherchieren, warum Romulus und Remus wegen eines Auspiziums in Streit gerieten",
+     "e: Geschichte mit Kain und Abel vergleichen im Hinblick auf Aussageabsicht",
+     "f: Gruppen sammeln Argumente, ob Romulus und Aeneas Vorbilder sind, im Plenum diskutieren"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": ""
+  },
+  {
+   "nr": 25,
+   "uebungsseite": 146,
+   "anzahl": 10,
+   "uebungen": [
+    {
+     "nr": 1,
+     "taetigkeit": "Lateinischen Text auf S. 147 genau lesen und Inhalt erfassen, ohne ihn schriftlich zu übersetzen",
+     "thema": "Lesekompetenz, Texterfassung",
+     "symbole": "",
+     "loesungsart": "lesen / mündlich"
+    },
+    {
+     "nr": 2,
+     "taetigkeit": "Gedanken in Sprechblasen den drei genannten Personen zuordnen",
+     "thema": "Textverständnis Personen",
+     "symbole": "I",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 3,
+     "taetigkeit": "Zeitangaben aus freien Übersetzungen den passenden Textstellen zuordnen",
+     "thema": "Zeitangaben im Text",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 4,
+     "taetigkeit": "Beobachtungen des Naturforschers in richtige zeitliche Reihenfolge bringen",
+     "thema": "Textverständnis, Reihenfolge",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 5,
+     "taetigkeit": "Aus Silbenfragmenten Verbformen bilden; nach Präsens- und Perfektstamm ordnen und übersetzen",
+     "thema": "Verbformen, Stammbildung",
+     "symbole": "II",
+     "loesungsart": "Form bilden / zuordnen / übersetzen"
+    },
+    {
+     "nr": 6,
+     "taetigkeit": "Aus Bausteinen sinnvolle AcI-Kombinationen bilden",
+     "thema": "AcI bilden",
+     "symbole": "",
+     "loesungsart": "Form bilden"
+    },
+    {
+     "nr": 7,
+     "taetigkeit": "Satz den inhaltlich passenden Aussagen zuordnen",
+     "thema": "Textverständnis, Satzbedeutung",
+     "symbole": "",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 8,
+     "taetigkeit": "Form aussortieren, die nicht im Akkusativ steht",
+     "thema": "Akkusativ im AcI",
+     "symbole": "",
+     "loesungsart": "auswählen"
+    },
+    {
+     "nr": 9,
+     "taetigkeit": "Wörter in Fremdsprachen auf lateinischen Ursprung zurückführen",
+     "thema": "Wortschatz, Fremdwörter",
+     "symbole": "III",
+     "loesungsart": "zuordnen"
+    },
+    {
+     "nr": 10,
+     "taetigkeit": "Sprecher erschließen anhand lateinischer Aussagen",
+     "thema": "Textverständnis Sprecher",
+     "symbole": "",
+     "loesungsart": "erschließen / auswählen"
+    }
+   ],
+   "lesetext": {
+    "seite": 147,
+    "titel": "Auf der Flucht vor dem Vulkan",
+    "textaufgaben": [
+     "a: Verhalten des Plinius und des Freundes in Z. 2-5 beurteilen",
+     "b: Goethe-Urteil über Pompeji erläutern"
+    ],
+    "wortangaben_anzahl": 4
+   },
+   "unklar": "Symbole römisch I, II, III statt W/G; keine Zeilenangabe bei Lesetext-Aufgaben a/b außer Z. 2-5"
+  }
+ ],
+ "summe": 227
+}

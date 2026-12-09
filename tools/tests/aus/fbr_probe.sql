@@ -23,10 +23,10 @@ begin
   ) x(k, themen, lz, art, feld, alt, neu);
   for z in select * from fbr_p order by k loop
     select count(*) into cnt from (select e.id from schule.einheit e join schule.thema t on t.id = e.thema_id
-       where t.schluessel = any(z.themen) and e.status <> 'ersetzt'
+       where t.schluessel = any(z.themen) and e.status = 'freigegeben'
          and exists (select 1 from jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) x where x->>'lernziel' = z.lz)) e;
-    if cnt <> 1 then fehler := fehler || format('%s: %s Einheiten mit der Etappe %s (Themen %s), erwartet 1', z.k, cnt, z.lz, array_to_string(z.themen, ', ')); continue; end if;
-    update fbr_p p set e_id = (select e.id from schule.einheit e join schule.thema t on t.id = e.thema_id where t.schluessel = any(z.themen) and e.status <> 'ersetzt'
+    if cnt <> 1 then fehler := fehler || format('%s: %s Einheiten mit der Etappe %s (Themen %s), erwartet 1 (die Einheit muss genau den Status freigegeben haben)', z.k, cnt, z.lz, array_to_string(z.themen, ', ')); continue; end if;
+    update fbr_p p set e_id = (select e.id from schule.einheit e join schule.thema t on t.id = e.thema_id where t.schluessel = any(z.themen) and e.status = 'freigegeben'
          and exists (select 1 from jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) x where x->>'lernziel' = z.lz)) where p.k = z.k;
     select p.* into z from fbr_p p where p.k = z.k;
     select count(*) into cnt from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') x where e.id = z.e_id and x->>'lernziel' = z.lz;
@@ -56,9 +56,10 @@ begin
       soll := jsonb_set(soll, array['etappen', z.idx::text, z.feld], z.neu, true);
       n_neu := n_neu + 1;
     end loop;
-    if (v_vor->>'status') = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = r.e_id; end if;
+    if (v_vor->>'status') is distinct from 'freigegeben' then raise exception 'FBR ABBRUCH – nichts geändert: Einheit % ist nicht freigegeben (Status: %)', r.e_id, v_vor->>'status'; end if;
+    update schule.einheit set status = 'geprueft' where id = r.e_id;
     update schule.einheit set inhalt = soll where id = r.e_id;
-    if (v_vor->>'status') = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = r.e_id; end if;
+    update schule.einheit set status = 'freigegeben' where id = r.e_id;
     select to_jsonb(e) into v_nach from schule.einheit e where e.id = r.e_id;
     if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then fehler := fehler || format('Einheit %s: Zeile außer inhalt verändert', r.e_id); end if;
     if (v_nach->'inhalt') is distinct from soll then fehler := fehler || format('Einheit %s: inhalt nicht wie erwartet', r.e_id); end if;

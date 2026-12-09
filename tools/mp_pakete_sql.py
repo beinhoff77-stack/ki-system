@@ -184,8 +184,9 @@ begin
   execute $mph${HILFEN}$mph$;
   -- 1. Einheiten, Etappen, Bestand bis max_r (nur wenn noch nichts da ist: sonst stimmt der Bestand an den Karten nicht mehr)
   for r in select * from jsonb_to_recordset(v_bind->'einheiten') as y(e bigint, t text, max_r int, block_frei boolean, lo int) order by e loop
-    if not exists (select 1 from schule.einheit en join schule.thema th on th.id = en.thema_id where en.id = r.e and th.schluessel = r.t and en.status in ('freigegeben', 'geprueft')) then
-      fehler := fehler || format('Einheit %s gehört nicht zu %s oder ist nicht freigegeben', r.e, r.t); continue; end if;
+    perform 1 from schule.einheit en join schule.thema th on th.id = en.thema_id where en.id = r.e and th.schluessel = r.t and en.status = 'freigegeben' for share of en;   -- GENAU 'freigegeben' (Sperre bis zum Ende)
+    if not found then
+      fehler := fehler || format('Einheit %s gehört nicht zu %s oder ist nicht freigegeben (Status: %s)', r.e, r.t, coalesce((select en.status from schule.einheit en where en.id = r.e), 'nicht vorhanden')); continue; end if;
     if (select coalesce(max(reihenfolge), 0) from schule.aufgabe where einheit_id = r.e and pool = 'uebung' and reihenfolge <= r.max_r and reihenfolge not between r.lo and r.lo + 999) <> r.max_r then
       fehler := fehler || format('Einheit %s: Bestand bis max_r %s nicht wie erwartet', r.e, r.max_r); end if;
     for q in select distinct lz from mp_zeile where e = r.e loop
@@ -337,9 +338,10 @@ end $mp$;
   -- Löschen unter kurzer Entsperrung der Einheit (aufgabe_schutz, regelbezug_schutz), Einheitszeile danach unverändert
   for r in select distinct e from mp_zeile order by e loop
     select to_jsonb(en) into v_einheit from schule.einheit en where en.id = r.e;
-    if v_einheit->>'status' = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = r.e; end if;
+    if v_einheit->>'status' is distinct from 'freigegeben' then raise exception '{t} RÜCKNAHME ABBRUCH – nichts geändert: Einheit % ist nicht freigegeben (Status: %)', r.e, v_einheit->>'status'; end if;
+    update schule.einheit set status = 'geprueft' where id = r.e;
     delete from schule.aufgabe where id in (select n.id from mp_neu n join mp_zeile z on z.nr = n.nr where z.e = r.e);
-    if v_einheit->>'status' = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = r.e; end if;
+    update schule.einheit set status = 'freigegeben' where id = r.e;
     if (select to_jsonb(en) from schule.einheit en where en.id = r.e) is distinct from v_einheit then fehler := fehler || format('Einheit %s: Zeile nach der Rücknahme verändert', r.e); end if;
   end loop;
   truncate mp_neu;
@@ -396,6 +398,15 @@ def fbr_umbenennen(t, titel, kopf_text):
                   "do $fbr$").replace('end $ee1$;', 'end $fbr$;')
     t = t.replace("begin\n  create temp table ee1_p", "begin\n  perform set_config('lock_timeout', '3s', true); perform set_config('statement_timeout', '120s', true);\n  create temp table ee1_p", 1)
     t = t.replace('EE1 ABBRUCH, alles zurückgerollt', 'FBR ABBRUCH – nichts geändert').replace('EE1 ABBRUCH', 'FBR ABBRUCH – nichts geändert')
+    # Status-Bindung: GENAU 'freigegeben' (nicht nur „nicht ersetzt“); Statuswechsel auf 'geprueft' und zurück nur von 'freigegeben' aus
+    assert t.count("e.status <> 'ersetzt'") == 2
+    t = t.replace("e.status <> 'ersetzt'", "e.status = 'freigegeben'")
+    t = t.replace("erwartet 1'", "erwartet 1 (die Einheit muss genau den Status freigegeben haben)'")
+    a_ = "    if (v_vor->>'status') = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = r.e_id; end if;"
+    c_ = "    if (v_vor->>'status') = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = r.e_id; end if;"
+    assert t.count(a_) == 1 and t.count(c_) == 1
+    t = t.replace(a_, "    if (v_vor->>'status') is distinct from 'freigegeben' then raise exception 'FBR ABBRUCH – nichts geändert: Einheit % ist nicht freigegeben (Status: %)', r.e_id, v_vor->>'status'; end if;\n    update schule.einheit set status = 'geprueft' where id = r.e_id;")
+    t = t.replace(c_, "    update schule.einheit set status = 'freigegeben' where id = r.e_id;")
     t = t.replace('ee1_p', 'fbr_p').replace('EE1', 'FBR').replace("raise exception 'PROBELAUF bestanden", "raise exception 'FBR PROBELAUF bestanden")
     return kopf_text + t
 

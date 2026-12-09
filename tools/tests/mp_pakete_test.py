@@ -101,6 +101,13 @@ def fbr_teil2():
             o = pg.sql(satz + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'weicht von der Themen-Datei ab')
             ok('FBR ABBRUCH – nichts geändert' in o)
         ok(ET.inhalt_md5(pg) == vor)
+        # Status-Bindung: GENAU 'freigegeben' – jeder andere Status (entwurf, geprueft, ersetzt) bricht Einspielen, Probe und Rücknahme ab, nichts geändert
+        eid = "(select e.id from schule.einheit e join schule.thema t on t.id = e.thema_id where t.schluessel = 'zahlen.rechengesetze')"
+        for st in ('entwurf', 'geprueft', 'ersetzt'):
+            for paket in (einsp, probe, rueck):
+                o = pg.sql(f"update schule.einheit set status = '{st}' where id = {eid};\n" + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'FBR ABBRUCH – nichts geändert')
+                ok('genau den Status freigegeben' in o or 'ist nicht freigegeben' in o, (st, o[-300:]))
+        ok(ET.inhalt_md5(pg) == vor and T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
         # Rücknahme vor dem Einspielen: nichts zu tun
         o = pg.paket(rueck)
         ok('FBR schon zurückgenommen, nichts geändert' in o and ET.inhalt_md5(pg) == vor, o[-600:])
@@ -175,6 +182,8 @@ def aufgaben_teil2(pk):
             (f"insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, reihenfolge) values ({e1}, 'x', 'zahl', '{{\"text\": \"davor\"}}', '{{\"wert\": 1}}', 0);",
              'Platz <= 0'),
             (f"update schule.einheit set status = 'entwurf' where id = {e1};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1};", 'nicht freigegeben'),
+            (f"update schule.einheit set status = 'ersetzt' where id = {e1};", 'nicht freigegeben'),
             (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set stufe = 3 where id = (select min(id) from schule.aufgabe where einheit_id = {e1} and variante_gruppe = '{lz0}' and stufe = 1); update schule.einheit set status = 'freigegeben' where id = {e1};",
              'Übungen je Stufe'),
         )
@@ -186,6 +195,13 @@ def aufgaben_teil2(pk):
         # Einspielen
         o = pg.paket(einsp)
         ok(f'{t} eingespielt' in o, o[-700:])
+        # Status-Bindung: GENAU 'freigegeben' für Einspielen, Probe UND Rücknahme (Zustand 'neu'); jeder andere Status -> Abbruch, nichts geändert
+        zs = zaehlen(pg)
+        for st in ('entwurf', 'geprueft', 'ersetzt'):
+            for paket in (einsp, probe, rueck):
+                o = pg.sql(f"update schule.einheit set status = '{st}' where id = {e1};\n" + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", f'{t} ')
+                ok('ABBRUCH – nichts geändert' in o and 'nicht freigegeben' in o, (st, o[-300:]))
+        ok(zaehlen(pg) == zs and T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
         ok(w(pg, f"select count(*) from schule.aufgabe where reihenfolge between {-1000 * cfg['runde']} and {-1000 * cfg['runde'] + 999};") == str(cfg['n']))
         ok(w(pg, f"select count(*) from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.reihenfolge between {-1000 * cfg['runde']} and {-1000 * cfg['runde'] + 999};") == str(n_fb))
         z1 = zaehlen(pg)
@@ -211,7 +227,7 @@ def aufgaben_teil2(pk):
         ok(f'{t} schon zurückgenommen, nichts geändert' in o and zaehlen(pg) == z0)
         o = pg.paket(einsp)
         ok(f'{t} eingespielt' in o and zaehlen(pg) == z1, o[-400:])
-        print(f'{t}: Probe, Abbruch bei fremdem Ausgangszustand (6 Fälle × 2), Einspielen ({cfg["n"]} Aufgaben, {n_fb} Fehlbilder), Zweitlauf, Teilstand, Rücknahme mit Versuch (Abbruch), Rücknahme, Zweitlauf, erneut einspielen: bestanden')
+        print(f'{t}: Probe, Abbruch bei fremdem Ausgangszustand (8 Fälle × 2 und Status-Bindung ×3 Pakete), Einspielen ({cfg["n"]} Aufgaben, {n_fb} Fehlbilder), Zweitlauf, Teilstand, Rücknahme mit Versuch (Abbruch), Rücknahme, Zweitlauf, erneut einspielen: bestanden')
     finally:
         pg.ende()
 

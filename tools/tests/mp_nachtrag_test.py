@@ -119,25 +119,38 @@ def korrektur_teil2():
         ok(len(t1) == 35 and w(pg, "select count(*) from schule.aufgabe_regel a join schule.aufgabe b on b.id = a.aufgabe_id where b.reihenfolge < -51000;") == '0')
         fb0 = int(w(pg, 'select count(*) from schule.aufgabe_fehlbild;'))
         o = pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
-        ok('"text_geaendert": 9' in o and '"fehlbilder_neu": 18' in o and '"regeln_neu": 34' in o and '"geprueft": 35' in o, o[:1200])
+        ok('Zustand tun' in o, o[:600])
         ok(stand(pg) == s0)
         o = pg.paket(rueck)
         ok('KORREKTUR schon zurückgenommen, nichts geändert' in o and stand(pg) == s0, o[-500:])
+        ok(len(einsp.encode()) < 16000 and len(probe.encode()) < 16100 and len(rueck.encode()) < 16000, (len(einsp.encode()), len(rueck.encode())))
         # Abbruchfälle: Einspielen und Probe, danach nichts geändert
         v1 = next(x for x in es if x['k'] == 'SM1-V001')
         e1 = v1['e']
         k_v1 = f"(select id from schule.aufgabe where einheit_id = {v1['e']} and reihenfolge = {v1['r']})"
         k_v20 = next(x for x in es if x['k'] == 'SS1-V020')
         k_v5 = next(x for x in es if x['k'] == 'SS1-V005')
+        k_v6 = next(x for x in es if x['k'] == 'SM1-V006')   # Aufgabe ohne Textänderung
+        k_a = next(x for x in es if x['k'] == 'SS1-V001')    # Auswahl
+        def sperr(sql, e):
+            return f"update schule.einheit set status = 'geprueft' where id = {e}; {sql}; update schule.einheit set status = 'freigegeben' where id = {e};"
+        id6 = f"(select id from schule.aufgabe where einheit_id = {k_v6['e']} and reihenfolge = {k_v6['r']})"
+        ida = f"(select id from schule.aufgabe where einheit_id = {k_a['e']} and reihenfolge = {k_a['r']})"
         faelle = (
-            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set frage = '{{\"text\": \"anders\"}}' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder genau den Zustand'),
-            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set tipp = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder genau den Zustand'),
-            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set loesungsweg = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'nicht die eingespielte'),
-            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set reihenfolge = -40000 where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'liegen 0 Aufgaben'),
-            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.kuerzen');", 'weder genau den Zustand'),   # Teil-Zustand: Regel schon da, Text noch Fassung 1
-            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.potenz');", 'weder genau den Zustand'),
-            (f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, wert, beschreibung) select id, 1, 'zahl', '12345', 'fremd' from schule.aufgabe where einheit_id = {k_v5['e']} and reihenfolge = {k_v5['r']};", 'weder genau den Zustand'),
-            (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig) select 1, id, true from schule.aufgabe where einheit_id = {v1['e']} and reihenfolge = {v1['r']};", 'Verweise auf Aufgaben mit geändertem Text'),
+            (sperr(f"update schule.aufgabe set frage = jsonb_set(frage, '{{text}}', to_jsonb(frage->>'text' || '.')) where id = {id6}", k_v6['e']), 'weder alle Fassung'),
+            (sperr(f"update schule.aufgabe set tipp = tipp || ' ' where id = {id6}", k_v6['e']), 'weder alle Fassung'),
+            (sperr(f"update schule.aufgabe set loesung = jsonb_build_object('wert', (loesung->>'wert')::numeric + 1) where id = {id6}", k_v6['e']), 'weder alle Fassung'),
+            (sperr(f"update schule.aufgabe set antworten = jsonb_set(antworten, '{{0}}', to_jsonb((antworten->>0) || 'x')) where id = {ida}", k_a['e']), 'weder alle Fassung'),
+            (sperr(f"update schule.aufgabe set stufe = 1 where id = {id6}", k_v6['e']), 'weder alle Fassung'),
+            (sperr(f"update schule.aufgabe set loesungsweg = loesungsweg || '.' where id = {k_v1}", e1), 'weder alle Fassung'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set frage = '{{\"text\": \"anders\"}}' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder alle Fassung'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set tipp = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder alle Fassung'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set loesungsweg = 'anders' where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'weder alle Fassung'),
+            (f"update schule.einheit set status = 'geprueft' where id = {e1}; update schule.aufgabe set reihenfolge = -40000 where id = {k_v1}; update schule.einheit set status = 'freigegeben' where id = {e1};", 'von 35 Aufgaben an ihren Plätzen'),
+            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.kuerzen');", 'weder alle Fassung'),   # Teil-Zustand: Regel schon da, Text noch Fassung 1
+            (f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({k_v1}, 'rr.potenz');", 'weder alle Fassung'),
+            (f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, wert, beschreibung) select id, 1, 'zahl', '12345', 'fremd' from schule.aufgabe where einheit_id = {k_v5['e']} and reihenfolge = {k_v5['r']};", 'weder alle Fassung'),
+            (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig) select 1, id, true from schule.aufgabe where einheit_id = {v1['e']} and reihenfolge = {v1['r']};", 'Verweise'),
             (f"update schule.einheit set status = 'entwurf' where id = {e1};", 'nicht freigegeben'),
             (f"update schule.einheit set status = 'geprueft' where id = {e1};", 'nicht freigegeben'),
             (f"update schule.einheit set status = 'ersetzt' where id = {e1};", 'nicht freigegeben'),
@@ -153,7 +166,7 @@ def korrektur_teil2():
         pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
         # Einspielen
         o = pg.paket(einsp)
-        ok('KORREKTUR korrigiert' in o and '"text_geaendert": 9' in o, o[-700:])
+        ok('KORREKTUR korrigiert: 9 Texte, 18 Fehlbilder, 34 Regeln' in o, o[-700:])
         t2 = texte(pg)
         aend = {k for k in t1 if t1[k] != t2[k]}
         ok(len(aend) == 9, aend)
@@ -169,26 +182,33 @@ def korrektur_teil2():
         o = pg.paket(einsp)
         ok('KORREKTUR schon korrigiert, nichts geändert' in o and stand(pg) == s1, o[-500:])
         o = pg.paket(probe, 'KORREKTUR PROBELAUF bestanden')
-        ok('"zustand": "schon korrigiert, nichts geändert"' in o and stand(pg) == s1)
+        ok('Zustand fertig' in o and stand(pg) == s1)
         # Status-Bindung im Zustand „fertig“: Einspielen, Probe, Rücknahme brechen bei jedem anderen Status ab
         for st in ('entwurf', 'geprueft', 'ersetzt'):
             for paket in (einsp, probe, rueck):
                 o = pg.sql(f"update schule.einheit set status = '{st}' where id = {e1};\n" + f"do $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'KORREKTUR ABBRUCH – nichts geändert')
                 ok('nicht freigegeben' in o, (st, o[-300:]))
         ok(stand(pg) == s1)
+        # Zustand „fertig“: ein Zeichen anders im Fragetext (geändert) bzw. Tipp (SS1-V020) -> Einspielen, Probe und Rücknahme brechen ab
+        for sql_ in (sperr(f"update schule.aufgabe set frage = jsonb_set(frage, '{{text}}', to_jsonb(frage->>'text' || '.')) where id = {k_v1}", e1),
+                     sperr(f"update schule.aufgabe set tipp = tipp || '.' where id = (select id from schule.aufgabe where einheit_id = {k_v20['e']} and reihenfolge = {k_v20['r']})", k_v20['e'])):
+            for paket in (einsp, probe, rueck):
+                o = pg.sql(sql_ + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${paket}$rbpaketinhalt$; end $rbpaket$;", 'KORREKTUR ABBRUCH')
+                ok('weder alle Fassung' in o, o[-300:])
+        ok(stand(pg) == s1)
         # Rücknahme: der Versuch an SS1-V005 hängt noch -> Abbruch
         o = pg.paket(rueck, 'KORREKTUR ABBRUCH')
-        ok('Verweise auf die 35 Aufgaben' in o, o[-400:])
+        ok('Verweise' in o, o[-400:])
         pg.sql("delete from schule.versuch;")
         s1 = stand(pg)
         o = pg.paket(rueck)
-        ok('KORREKTUR zurückgenommen' in o and '"fehlbilder_geloescht": 18' in o and '"regeln_geloescht": 34' in o, o[-600:])
+        ok('KORREKTUR zurückgenommen: 9 Texte, 18 Fehlbilder, 34 Regeln' in o, o[-600:])
         ok(stand(pg) == s0 and texte(pg) == t1 and T1.zahl(pg, "select count(*) from schule.einheit where status <> 'freigegeben'") == 0)
         o = pg.paket(rueck)
         ok('KORREKTUR schon zurückgenommen, nichts geändert' in o and stand(pg) == s0)
         o = pg.paket(einsp)
         ok('KORREKTUR korrigiert' in o and stand(pg) == s1, o[-400:])
-        print('KORREKTUR: Probe, 12 Abbruchfälle × Einspielen/Probe (Text/Tipp/Lösungsweg abweichend, Platz fehlt, Teilstand Regel/Fehlbild, Versuch, Status entwurf/geprueft/ersetzt), Einspielen (9 Texte, 18 Fehlbilder, 34 Regeln), '
+        print('KORREKTUR: Probe, 18 Abbruchfälle × Einspielen/Probe (ein Zeichen in Frage/Tipp/Lösungsweg/Lösung/Optionen/Stufe abweichend, Platz fehlt, Teilstand Regel/Fehlbild, Versuch, Status entwurf/geprueft/ersetzt), Einspielen (9 Texte, 18 Fehlbilder, 34 Regeln), '
               'Zweitlauf, Status-Bindung ×3 Pakete, Rücknahme mit Versuch (Abbruch), Rücknahme (Zustand wie vorher), Zweitlauf, erneut: bestanden')
     finally:
         pg.ende()

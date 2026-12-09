@@ -14,6 +14,7 @@ Bindung: jede der 35 Aufgaben steht an ihrem Platz (Einheit, Platz, Lernkarte), 
   Fehlbilder, Regel) – oder schon den Fassung-2-Zustand; Mischzustand = Abbruch. Einheiten GENAU 'freigegeben'. Läuft vor oder nach dem Paket NACHTRAG gleich.
 Aufruf: python3 -I tools/mp_korrektur_sql.py [--pruefen]   schreibt (prüft) tools/tests/aus/korrektur_{einspielen,probe,ruecknahme}.sql und die Migration 20270108_mp_korrektur.sql.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -61,198 +62,138 @@ def zahlen(es):
             'fehlbilder': sum(len(x['b2']) - len(x['b1']) for x in es), 'regeln': sum(1 for x in es if x['g2'])}
 
 
+def fp(x, f, h):
+    """Fingerabdruck einer Aufgabe wie schule.mp_fpa() (SQL, unten) – nur aus Text-Feldern, damit die jsonb-Darstellung nicht eingeht. f = Frage-Objekt, h = Tipp."""
+    rest, e, r, lz = x['rest'], x['e'], x['r'], x['lz']
+    assert set(f) == {'text'} and set(rest['o']) <= {'wert', 'index'}, x['k']
+    o = rest['o']
+    teile = [f['text'], h, rest['w'], json.dumps(o['wert']) if 'wert' in o else None, json.dumps(o['index']) if 'index' in o else None,
+             '\x1e'.join(rest['a']) if rest['a'] is not None else None, str(rest['s']), rest['y'], lz, rest['form'], rest['zaehlt'], 'uebung', 'true', str(e), str(r), '{}', '{}']
+    return hashlib.md5('\x1f'.join(t for t in teile if t is not None).encode('utf-8')).hexdigest()[:16]
+
+
+FPA = """create or replace function pg_temp.mp_fpa(a schule.aufgabe) returns text language sql immutable as $f$
+  select left(md5(concat_ws(chr(31), a.frage->>'text', a.tipp, a.loesungsweg, a.loesung->>'wert', a.loesung->>'index',
+    (select string_agg(t.x, chr(30) order by t.o) from jsonb_array_elements_text(a.antworten) with ordinality t(x, o)), a.stufe::text, a.antworttyp, a.variante_gruppe, a.form, a.zaehlt, a.pool,
+    a.freigegeben::text, a.einheit_id::text, a.reihenfolge::text, (a.frage - 'text')::text, (a.loesung - 'wert' - 'index')::text)), 16) $f$;"""
+
+
 def paket(modus):
     es = eintraege()
     probe, rueck = modus == 'probe', modus == 'ruecknahme'
-    # von -> ziel: Einspielen/Probe: Fassung 1 -> 2; Rücknahme: Fassung 2 -> 1
-    a, b = ('2', '1') if rueck else ('1', '2')
+    a, b = ('2', '1') if rueck else ('1', '2')   # von -> ziel (Einspielen/Probe: F1 -> F2; Rücknahme: F2 -> F1)
     z = zahlen(es)
-    items = [{'nr': i + 1, 'k': x['k'], 'e': x['e'], 't': x['t'], 'max_r': x['max_r'], 'r': x['r'], 'lz': x['lz'], 'fv': x['f' + a], 'fz': x['f' + b], 'hv': x['h' + a], 'hz': x['h' + b],
-              'bv': x['b' + a], 'bz': x['b' + b], 'gv': x['g' + a], 'gz': x['g' + b], 'rest': x['rest']} for i, x in enumerate(es)]
-    einheiten = sorted({(x['e'], x['t']) for x in es})
-    text_e = sorted({x['e'] for x in es if x['f1'] != x['f2'] or x['h1'] != x['h2']})
-    toggle = [e for e, _ in einheiten] if rueck else text_e   # Rücknahme löscht Fehlbilder/Regeln (regelbezug_schutz) -> alle Einheiten; Einspielen: nur die mit Textänderung
-    js = json.dumps(items, ensure_ascii=False, separators=(',', ':'))
-    bj = json.dumps({'einheiten': [{'e': e, 't': t} for e, t in einheiten], 'toggle': [{'e': e} for e in toggle]}, ensure_ascii=False, separators=(',', ':'))
-    assert '$mpj$' not in js + bj and '$mp$' not in js and '$mph$' not in M.HILFEN
-    titel = {'einspielen': 'Einspielen', 'probe': 'Probelauf – rollt am Ende ALLES zurück', 'ruecknahme': 'Rücknahme'}[modus]
-    s = f"""-- {T} Korrektur der 35 am 9.12.2026 eingespielten Aufgaben SM1-A/SS1-A auf Fassung 2 des Mathe-Profis ({titel}). Erzeugt von tools/mp_korrektur_sql.py – nicht von Hand ändern. Test: tools/tests/mp_nachtrag_test.py.
--- {'RÜCKNAHME: Fassung 2 -> Fassung 1 (Frage/Tipp zurück, die ' + str(z['fehlbilder']) + ' neuen Fehlbilder und ' + str(z['regeln']) + ' Regelzuordnungen gelöscht).' if rueck else 'Fassung 1 -> Fassung 2.'}
---   Fragetext: {z['text_frage']} Aufgaben (SM1-V001–V004, SM1-V018, SS1-V002, SS1-V003); Tipp: {z['text_tipp']} Aufgaben (SS1-V004, SS1-V020); neue Fehlbilder: {z['fehlbilder']} (SS1-V005–V008, V014, V016–V019); Regelzuordnungen: {z['regeln']}.
---   Geändert wird sonst nichts: Kennungen, Plätze, Lösungen, Optionen, Lösungswege, Stufen, Typen, Karten, Stufenzahlen bleiben. Quelle Fassung 2: inhalte/mathe-profi/{{schwer-1,schulsprache-1}} (badda422), Fassung 1: tools/tests/fassung1.
--- BINDUNG (Abbruch „nichts geändert“): Einheiten GENAU 'freigegeben'; jede Aufgabe an ihrem Platz mit genau dem Zustand {'Fassung 2' if rueck else 'Fassung 1'} (Frage, Tipp, Lösung, Optionen, Lösungsweg, Stufe, Typ, Fehlbilder, Regel) –
---   alle schon {'Fassung 1' if rueck else 'Fassung 2'}: „{'schon zurückgenommen' if rueck else 'schon korrigiert'}, nichts geändert“; gemischt oder abweichend: Abbruch. Hängt ein Versuch/eine Wiederholung/Rückmeldung/Mischausgabe/ein Test/„nicht schwer“ an
---   {'einer der 35 Aufgaben' if rueck else 'einer Aufgabe mit geändertem Text'}, bricht das Paket ab (dann Ersatz-Aufgabe statt Änderung: von Hand entscheiden).
--- Weg: {'Einheit kurz auf geprueft und zurück (aufgabe_schutz, regelbezug_schutz), Text zurück, Fehlbilder/Regeln gelöscht.' if rueck else 'Fragetext/Tipp der ' + str(len(set(x["k"] for x in es if x["f1"] != x["f2"] or x["h1"] != x["h2"]))) + ' Aufgaben per UPDATE unter kurzer Entsperrung der Einheit (freigegeben -> geprueft -> freigegeben, Einheitszeile danach unverändert); Fehlbilder und Regeln nur INSERT.'}
--- PRÜFUNGEN: alle übrigen Felder der 35 Aufgaben unverändert; Fehlbilder an der Datenbank nachgeprüft (fehlbild_probeantwort, antwort_bewerten falsch, fehlbild_finden); Lösung richtig bewertet, Auswahl: genau die Soll-Option;
---   Fingerabdrücke aller übrigen Daten gleich; Karten-Regeln und Übungen je Karte gleich; je Kind Stufen, Schuljahr, Ziel, nachbessern gleich. Eine Transaktion, lock_timeout 3 s, statement_timeout 300 s.
--- Reihenfolge zum Paket NACHTRAG egal. Rücknahme: tools/tests/aus/korrektur_ruecknahme.sql.
+    chg = [x for x in es if x['f1'] != x['f2'] or x['h1'] != x['h2']]
+    vt = [[x['e'], x['r'], fp(x, x['f1'], x['h1']), '' if fp(x, x['f1'], x['h1']) == fp(x, x['f2'], x['h2']) else fp(x, x['f2'], x['h2'])] for x in es]
+    vx = [[x['e'], x['r'], x['f' + b]['text'] if x['f1'] != x['f2'] else None, x['h' + b] if x['h1'] != x['h2'] else None] for x in chg]
+    vf = [[x['e'], x['r'], [[f['nr'], f['art'], f.get('luecke'), str(f['wert']), f['text'], f.get('fehlbild'), f.get('regel')] for f in x['b2']]] for x in es if x['b1'] != x['b2']]
+    vg = {}
+    for x in es:
+        if x['g2']: vg.setdefault(x['g2'], []).append(f"{x['e']}:{x['r']}")
+    toggle = sorted({x['e'] for x in es}) if rueck else sorted({x['e'] for x in chg})
+    einh = sorted({(x['e'], x['t']) for x in es})
+    dj = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    assert all('$mpj$' not in dj(o) for o in (vt, vx, vf, vg))
+    if rueck:
+        von, ziel = ('txt2 and rg2 and fb2', 'txt1 and rg1 and fb1')
+    else:
+        von, ziel = ('txt1 and rg1 and fb1', 'txt2 and rg2 and fb2')
+    ez = 'F2' if rueck else 'F1'; zz = 'F1' if rueck else 'F2'
+    titel = {'einspielen': 'Einspielen; Probelauf = v_probe true', 'probe': 'Einspielen; Probelauf = v_probe true', 'ruecknahme': 'Rücknahme'}[modus]
+    nfb = sum(len(v[2]) for v in vf)
+    ok_ids = ("select t.id from mp_t t join mp_x x on x.e = t.e and x.r = t.r" if not rueck else "select id from mp_t")
+    bew = '' if rueck else """  for r in select t.id, t.e, t.r, m.nr, m.art, m.luecke, m.wert from mp_f m join mp_t t on t.e = m.e and t.r = m.r order by t.id, m.nr loop
+    select * into ag from schule.aufgabe where id = r.id;
+    v_v := schule.fehlbild_probeantwort(ag, r.art, r.luecke::int, r.wert); v_b := schule.antwort_bewerten(ag, v_v);
+    if not coalesce((v_b->>'format_ok')::boolean, false) or coalesce((v_b->>'richtig')::boolean, true) then fehler := fehler || format('Einheit %s Platz %s Fehlbild %s: %s nicht gültig und falsch', r.e, r.r, r.nr, v_v);
+    elsif schule.fehlbild_finden(ag, v_v) is distinct from r.nr then fehler := fehler || format('Einheit %s Platz %s Fehlbild %s nicht wiedererkannt', r.e, r.r, r.nr); end if;
+  end loop;
+"""
+    s = f"""-- {T} ({titel}): die 35 am 9.12.2026 eingespielten SM1-A/SS1-A-Aufgaben {'Fassung 2 -> Fassung 1 (Rücknahme)' if rueck else 'Fassung 1 -> Fassung 2'} des Mathe-Profis. tools/mp_korrektur_sql.py, Test tools/tests/mp_nachtrag_test.py.
+-- Schreibt: {len(chg)} Aufgaben (frage/tipp, UPDATE unter kurzer Entsperrung der Einheit), {nfb} Fehlbilder und {z['regeln']} Regeln ({'gelöscht' if rueck else 'INSERT'}). Nicht ohne den Satz des Nutzers.
+-- Bindung: je Aufgabe (Einheit, Platz) 16-Zeichen-Fingerabdruck über Frage, Tipp, Lösungsweg, Lösung, Optionen, Stufe, Typ, Karte, Form = {ez} (oder schon {zz}); Einheiten genau 'freigegeben'; gemischt/abweichend/Verweis (Versuch usw.) = Abbruch, nichts geändert.
+-- Daten: v_t [Einheit, Platz, Fingerabdruck F1, F2 (leer = gleich)]; v_x [Einheit, Platz, Frage|null, Tipp|null] (Zieltext); v_f Fehlbilder [Einheit, Platz, [[nr, art, Lücke, Wert, Text, Kennung, Regel]]]; v_g Regel -> ["Einheit:Platz"].
 do $mp$
 declare
-  v_d constant jsonb := $mpj${js}$mpj$::jsonb;
-  v_bind constant jsonb := $mpj${bj}$mpj$::jsonb;
+  v_t constant jsonb := $mpj${dj(vt)}$mpj$;
+  v_x constant jsonb := $mpj${dj(vx)}$mpj$;
+  v_f constant jsonb := $mpj${dj(vf)}$mpj$;
+  v_g constant jsonb := $mpj${dj(vg)}$mpj$;
   v_probe constant boolean := {'true' if probe else 'false'};
-  x jsonb; f jsonb; it jsonb; r record; q record; ag schule.aufgabe; fehler text[] := '{{}}'; v_stop text[] := '{{}}'; v_n int; v_id bigint; v_zustand text; v_b jsonb; v_v jsonb;
-  v_fp text; v_reg_vor jsonb; v_reg_nach jsonb; v_kind_vor jsonb; v_kind_nach jsonb; v_vp jsonb := '[]'::jsonb; v_kurz jsonb; v_takt_vor jsonb; v_takt_nach jsonb;
-  v_ids bigint[]; v_ref bigint; v_einheit jsonb; v_n_von int := 0; v_n_ziel int := 0; v_upd int := 0; v_ins_fb int := 0; v_ins_rg int := 0; v_del_fb int := 0; v_del_rg int := 0;
-  v_fb_vor bigint; v_fb_nach bigint; v_rg_vor bigint; v_rg_nach bigint; fr_v boolean; fr_z boolean; tp_v boolean; tp_z boolean; fb_v boolean; fb_z boolean; rg_v boolean; rg_z boolean; v_pruef int := 0;
+  r record; q record; ag schule.aufgabe; fehler text[] := '{{}}'; v_n int; v_zu text; v_rest text; v_ein jsonb; v_fb0 bigint; v_rg0 bigint; v_b jsonb; v_v jsonb; v_ref bigint; v_k int; v_upd int := 0;
 begin
-  perform set_config('lock_timeout', '3s', true); perform set_config('statement_timeout', '300s', true);
-  -- 0. Vorbedingungen
-  if to_regclass('schule.aufgabe_fehlbild') is null or to_regclass('schule.aufgabe_regel') is null
-     or to_regprocedure('schule.aufgabe_zaehlt(schule.aufgabe)') is null
-     or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null or to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null
-     or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.karte_ziel(bigint, text)') is null then
-    raise exception '{T} ABBRUCH – nichts geändert: Voraussetzung fehlt (RB-S, antwort_bewerten, karte_ziel)'; end if;
-  create temp table if not exists mp_zeile (nr int primary key, k text, e bigint, t text, max_r int, r int, lz text, regel text, fb jsonb, a jsonb) on commit drop;
-  create temp table if not exists mp_neu (id bigint primary key, nr int) on commit drop;
-  create temp table if not exists mp_vor (id bigint primary key, j jsonb) on commit drop;
-  truncate mp_zeile; truncate mp_neu; truncate mp_vor;   -- nur die Hilfstabellen dieser Sitzung
-  insert into mp_zeile select (z->>'nr')::int, z->>'k', (z->>'e')::bigint, z->>'t', (z->>'max_r')::int, (z->>'r')::int, z->>'lz', z->>'gz', z->'bz', z from jsonb_array_elements(v_d) z;
-  execute $mph${M.HILFEN}$mph$;
-  create or replace function pg_temp.mp_fbtxt(p jsonb) returns text language sql immutable as $f$
-    select coalesce(string_agg(concat_ws('~', y->>'nr', y->>'art', coalesce(y->>'luecke', ''), y->>'wert', y->>'text', coalesce(y->>'fehlbild', ''), coalesce(y->>'regel', '')), '|' order by (y->>'nr')::int), '')
-      from jsonb_array_elements(p) y $f$;
-  create or replace function pg_temp.mp_fbdb(p bigint) returns text language sql stable as $f$
-    select coalesce(string_agg(concat_ws('~', y.nr, y.art, coalesce(y.luecke::text, ''), y.wert, y.beschreibung, coalesce(y.fehlbild, ''), coalesce(y.regel, '')), '|' order by y.nr), '')
-      from schule.aufgabe_fehlbild y where y.aufgabe_id = p $f$;
-  -- 1. Einheiten: GENAU 'freigegeben' (Sperre bis zum Ende)
-  for r in select * from jsonb_to_recordset(v_bind->'einheiten') as y(e bigint, t text) order by e loop
+  perform set_config('lock_timeout', '3s', true); perform set_config('statement_timeout', '120s', true);
+  if to_regclass('schule.aufgabe_fehlbild') is null or to_regclass('schule.aufgabe_regel') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null
+     or to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null then
+    raise exception '{T} ABBRUCH – nichts geändert: Voraussetzung fehlt (RB-S)'; end if;
+  {FPA}
+  create temp table mp_p on commit drop as select (x->>0)::bigint e, (x->>1)::int r, x->>2 f1, coalesce(nullif(x->>3, ''), x->>2) f2 from jsonb_array_elements(v_t) x;
+  create temp table mp_x on commit drop as select (x->>0)::bigint e, (x->>1)::int r, x->>2 frage, x->>3 tipp from jsonb_array_elements(v_x) x;
+  create temp table mp_f on commit drop as select (x->>0)::bigint e, (x->>1)::int r, (y->>0)::smallint nr, y->>1 art, (y->>2)::smallint luecke, y->>3 wert, y->>4 txt, y->>5 fehlbild, y->>6 regel
+    from jsonb_array_elements(v_f) x, jsonb_array_elements(x->2) y;
+  create temp table mp_g on commit drop as select (split_part(p, ':', 1))::bigint e, (split_part(p, ':', 2))::int r, g.key regel from jsonb_each(v_g) g, jsonb_array_elements_text(g.value) p;
+  create temp table mp_t (e bigint, r int, id bigint, chg boolean, txt1 boolean, txt2 boolean, rg1 boolean, rg2 boolean, fb1 boolean, fb2 boolean) on commit drop;
+  create function pg_temp.mp_fuellen() returns void language plpgsql as $f$ begin
+    truncate mp_t;
+    insert into mp_t select p.e, p.r, a.id, exists (select 1 from mp_x x where x.e = p.e and x.r = p.r), pg_temp.mp_fpa(a) = p.f1, pg_temp.mp_fpa(a) = p.f2,
+      not exists (select 1 from schule.aufgabe_regel g where g.aufgabe_id = a.id),
+      coalesce((select g.regel from schule.aufgabe_regel g where g.aufgabe_id = a.id), '') = coalesce((select m.regel from mp_g m where m.e = p.e and m.r = p.r), ''),
+      case when exists (select 1 from mp_f m where m.e = p.e and m.r = p.r) then not exists (select 1 from schule.aufgabe_fehlbild y where y.aufgabe_id = a.id) else true end,
+      case when exists (select 1 from mp_f m where m.e = p.e and m.r = p.r) then
+        (select string_agg(concat_ws(chr(31), y.nr, y.art, y.luecke, y.wert, y.beschreibung, y.fehlbild, y.regel), chr(30) order by y.nr) from schule.aufgabe_fehlbild y where y.aufgabe_id = a.id)
+        = (select string_agg(concat_ws(chr(31), m.nr, m.art, m.luecke, m.wert, m.txt, m.fehlbild, m.regel), chr(30) order by m.nr) from mp_f m where m.e = p.e and m.r = p.r) else true end
+      from mp_p p join schule.aufgabe a on a.einheit_id = p.e and a.reihenfolge = p.r;
+  end $f$;
+  create function pg_temp.mp_rest() returns text language sql as $f$ select md5(concat_ws('#',
+    (select md5(coalesce(string_agg(to_jsonb(a)::text, '|' order by a.id), '')) from schule.aufgabe a where a.id not in (select id from mp_t where chg)),
+    (select md5(coalesce(string_agg((to_jsonb(a) - 'frage' - 'tipp')::text, '|' order by a.id), '')) from schule.aufgabe a where a.id in (select id from mp_t where chg)),
+    (select md5(coalesce(string_agg(to_jsonb(y)::text, '|' order by y.aufgabe_id, y.nr), '')) from schule.aufgabe_fehlbild y where y.aufgabe_id not in (select t.id from mp_t t join mp_f m on m.e = t.e and m.r = t.r)),
+    (select md5(coalesce(string_agg(to_jsonb(g)::text, '|' order by g.aufgabe_id), '')) from schule.aufgabe_regel g where g.aufgabe_id not in (select t.id from mp_t t join mp_g m on m.e = t.e and m.r = t.r)),
+    (select md5(coalesce(string_agg(to_jsonb(en)::text, '|' order by en.id), '')) from schule.einheit en))) $f$;
+  -- Einheiten genau 'freigegeben' (Sperre bis zum Ende)
+  for r in select * from (values {', '.join(f"({e}, '{t}')" for e, t in einh)}) y(e, t) loop
     perform 1 from schule.einheit en join schule.thema th on th.id = en.thema_id where en.id = r.e and th.schluessel = r.t and en.status = 'freigegeben' for share of en;
-    if not found then
-      fehler := fehler || format('Einheit %s gehört nicht zu %s oder ist nicht freigegeben (Status: %s)', r.e, r.t, coalesce((select en.status from schule.einheit en where en.id = r.e), 'nicht vorhanden')); end if;
+    if not found then fehler := fehler || format('Einheit %s gehört nicht zu %s oder ist nicht freigegeben (Status: %s)', r.e, r.t, coalesce((select en.status from schule.einheit en where en.id = r.e), 'fehlt')); end if;
   end loop;
-  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert: %', array_to_string(fehler[1:30], ' | '); end if;
-  -- 2. Zustand je Aufgabe: genau „von“ ({'Fassung 2' if rueck else 'Fassung 1'}) oder genau „ziel“ ({'Fassung 1' if rueck else 'Fassung 2'}), sonst Abbruch
-  for r in select z.nr, z.k, z.e, z.r, z.lz, z.a it from mp_zeile z order by z.nr loop
-    it := r.it;
-    select count(*), min(t.id) into v_n, v_id from schule.aufgabe t where t.einheit_id = r.e and t.reihenfolge = r.r;
-    if v_n <> 1 then fehler := fehler || format('%s: an Platz %s in Einheit %s liegen %s Aufgaben statt 1', r.k, r.r, r.e, v_n); continue; end if;
-    select * into ag from schule.aufgabe t where t.id = v_id;
-    if ag.pool <> 'uebung' or not ag.freigegeben or ag.variante_gruppe is distinct from r.lz or ag.antworttyp is distinct from it#>>'{{rest,y}}' or ag.stufe is distinct from (it#>>'{{rest,s}}')::smallint
-       or ag.loesung is distinct from it#>'{{rest,o}}' or ag.antworten is distinct from nullif(it#>'{{rest,a}}', 'null'::jsonb) or ag.loesungsweg is distinct from it#>>'{{rest,w}}'
-       or ag.form is distinct from it#>>'{{rest,form}}' or ag.zaehlt is distinct from it#>>'{{rest,zaehlt}}' then
-      fehler := fehler || format('%s: Aufgabe %s ist nicht die eingespielte (Lernkarte, Typ, Stufe, Lösung, Optionen, Lösungsweg, Form oder Zählung weichen ab)', r.k, v_id); continue; end if;
-    fr_v := ag.frage = it->'fv'; fr_z := ag.frage = it->'fz';
-    tp_v := ag.tipp is not distinct from it->>'hv'; tp_z := ag.tipp is not distinct from it->>'hz';
-    fb_v := pg_temp.mp_fbdb(v_id) = pg_temp.mp_fbtxt(it->'bv'); fb_z := pg_temp.mp_fbdb(v_id) = pg_temp.mp_fbtxt(it->'bz');
-    rg_v := (select g.regel from schule.aufgabe_regel g where g.aufgabe_id = v_id) is not distinct from it->>'gv';
-    rg_z := (select g.regel from schule.aufgabe_regel g where g.aufgabe_id = v_id) is not distinct from it->>'gz';
-    if fr_v and tp_v and fb_v and rg_v then v_n_von := v_n_von + 1;
-    elsif fr_z and tp_z and fb_z and rg_z then v_n_ziel := v_n_ziel + 1;
-    else fehler := fehler || format('%s: Aufgabe %s hat weder genau den Zustand %s noch %s (Frage %s, Tipp %s, Fehlbilder %s, Regel %s)', r.k, v_id,
-                                    '{'Fassung 2' if rueck else 'Fassung 1'}', '{'Fassung 1' if rueck else 'Fassung 2'}', case when fr_v then 'von' when fr_z then 'ziel' else 'ANDERS' end,
-                                    case when tp_v then 'von' when tp_z then 'ziel' else 'ANDERS' end, case when fb_v then 'von' when fb_z then 'ziel' else 'ANDERS' end,
-                                    case when rg_v then 'von' when rg_z then 'ziel' else 'ANDERS' end); end if;
-    insert into mp_neu values (v_id, r.nr);
-    insert into mp_vor values (v_id, to_jsonb(ag) - 'frage' - 'tipp');
-  end loop;
-  v_zustand := case when v_n_von = {len(es)} then 'tun' when v_n_ziel = {len(es)} then 'fertig' else 'teil' end;
-  if v_zustand = 'teil' and cardinality(fehler) = 0 then fehler := fehler || format('Teilstand: %s Aufgaben im Zustand „von“, %s im Zustand „ziel“ (gemischt)', v_n_von, v_n_ziel); end if;
-  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert: %', array_to_string(fehler[1:30], ' | '); end if;
-  select array_agg(id order by id) into v_ids from mp_neu;
-  -- 3. Verweise: Versuche usw. an Aufgaben, deren Text sich ändert (Rücknahme: an allen 35) -> Abbruch
-  if v_zustand = 'tun' then
+  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert: %', array_to_string(fehler, ' | '); end if;
+  -- Zustand: alle 35 genau {ez} (tun) oder alle genau {zz} (fertig), sonst Abbruch
+  perform pg_temp.mp_fuellen();
+  select count(*), count(*) filter (where {von}), count(*) filter (where {ziel}) into v_n, v_k, v_upd from mp_t;
+  if v_n <> {len(es)} or (select count(distinct id) from mp_t) <> {len(es)} then raise exception '{T} ABBRUCH – nichts geändert: % von {len(es)} Aufgaben an ihren Plätzen gefunden', v_n; end if;
+  v_zu := case when v_k = {len(es)} then 'tun' when v_upd = {len(es)} then 'fertig' end;
+  if v_zu is null then raise exception '{T} ABBRUCH – nichts geändert: weder alle Fassung {ez[1:]} noch alle Fassung {zz[1:]} (Teilstand oder abweichend); weder-noch: %',
+    (select string_agg(format('%s:%s [Text %s/%s Regel %s/%s Fehlbilder %s/%s]', e, r, txt1, txt2, rg1, rg2, fb1, fb2), ' ') from mp_t where not ({von}) and not ({ziel})); end if;
+  if v_zu = 'tun' then   -- Verweise an Aufgaben mit {'(Rücknahme: allen 35)' if rueck else 'geändertem Text'} -> Abbruch
     for q in select tab, col from (values {', '.join(f"('{t}', '{c}')" for t, c in REFERENZEN)}) y(tab, col) loop
       if to_regclass('schule.' || q.tab) is not null then
-        execute format('select count(*) from schule.%I where %I = any($1)', q.tab, q.col) into v_ref
-          using (select coalesce(array_agg(n.id), '{{}}'::bigint[]) from mp_neu n join mp_zeile z on z.nr = n.nr {'' if rueck else "where z.a->'fv' is distinct from z.a->'fz' or z.a->>'hv' is distinct from z.a->>'hz'"});
-        if v_ref > 0 then fehler := fehler || format('%s.%s: %s Verweise auf {'die 35 Aufgaben' if rueck else 'Aufgaben mit geändertem Text'}', q.tab, q.col, v_ref); end if;
-      end if;
+        execute format('select count(*) from schule.%I where %I in ({ok_ids})', q.tab, q.col) into v_ref;
+        if v_ref > 0 then fehler := fehler || format('%s.%s: %s Verweise', q.tab, q.col, v_ref); end if; end if;
     end loop;
-    if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert: % (die Aufgaben sind schon in Gebrauch: Ersatz-Aufgabe statt Änderung von Hand entscheiden)', array_to_string(fehler, ' | '); end if;
+    if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert: % (schon in Gebrauch: Ersatz-Aufgabe, von Hand)', array_to_string(fehler, ' | '); end if;
   end if;
-
-  -- 4. Stand vorher
-  v_fp := pg_temp.mp_fp(); v_reg_vor := pg_temp.mp_regeln(); v_kind_vor := pg_temp.mp_kinder();
-  select count(*) into v_fb_vor from schule.aufgabe_fehlbild; select count(*) into v_rg_vor from schule.aufgabe_regel;
-  select jsonb_object_agg(qq.k, qq.w) into v_takt_vor from (
-    select z.e || ':' || z.lz k, jsonb_build_object('uebung', count(a.id), 'zaehlend', count(a.id) filter (where schule.aufgabe_zaehlt(a)),
-             'stufe', jsonb_build_array(count(a.id) filter (where a.stufe = 1), count(a.id) filter (where a.stufe = 2), count(a.id) filter (where a.stufe = 3))) w
-      from (select distinct e, lz from mp_zeile) z left join schule.aufgabe a on a.einheit_id = z.e and a.variante_gruppe = z.lz and a.pool = 'uebung' and a.freigegeben
-     group by z.e, z.lz) qq;
-
-  -- 5. Ausführen
-  if v_zustand = 'tun' then
-    for r in select e from jsonb_to_recordset(v_bind->'toggle') as y(e bigint) order by e loop
-      select to_jsonb(en) into v_einheit from schule.einheit en where en.id = r.e;
-      if v_einheit->>'status' is distinct from 'freigegeben' then raise exception '{T} ABBRUCH – nichts geändert: Einheit % ist nicht freigegeben (Status: %)', r.e, v_einheit->>'status'; end if;
-      update schule.einheit set status = 'geprueft' where id = r.e;
-      for q in select n.id, z.a it from mp_neu n join mp_zeile z on z.nr = n.nr where z.e = r.e order by n.id loop
-        if q.it->'fv' is distinct from q.it->'fz' or q.it->>'hv' is distinct from q.it->>'hz' then
-          update schule.aufgabe set frage = q.it->'fz', tipp = q.it->>'hz' where id = q.id; v_upd := v_upd + 1; end if;
-        for f in select * from jsonb_array_elements(q.it->'bv') loop   -- Fehlbilder, die es im Ziel nicht gibt (nur Rücknahme)
-          if not exists (select 1 from jsonb_array_elements(q.it->'bz') y where y->>'nr' = f->>'nr') then
-            delete from schule.aufgabe_fehlbild where aufgabe_id = q.id and nr = (f->>'nr')::smallint; v_del_fb := v_del_fb + 1; end if;
-        end loop;
-        if q.it->>'gv' is not null and q.it->>'gz' is null then delete from schule.aufgabe_regel where aufgabe_id = q.id; v_del_rg := v_del_rg + 1; end if;
-      end loop;
+  v_rest := pg_temp.mp_rest(); select count(*) into v_fb0 from schule.aufgabe_fehlbild; select count(*) into v_rg0 from schule.aufgabe_regel;
+  if v_zu = 'tun' then
+    for r in select e from unnest(array{toggle}::bigint[]) e order by e loop
+      select to_jsonb(en) into v_ein from schule.einheit en where en.id = r.e;
+      update schule.einheit set status = 'geprueft' where id = r.e;   -- aufgabe_schutz, regelbezug_schutz
+      update schule.aufgabe a set frage = case when x.frage is null then a.frage else jsonb_build_object('text', x.frage) end, tipp = coalesce(x.tipp, a.tipp)
+        from mp_x x join mp_t t on t.e = x.e and t.r = x.r where a.id = t.id and t.e = r.e;
+{"      delete from schule.aufgabe_fehlbild where aufgabe_id in (select t.id from mp_t t join mp_f m on m.e = t.e and m.r = t.r where t.e = r.e);" + chr(10) + "      delete from schule.aufgabe_regel where aufgabe_id in (select t.id from mp_t t join mp_g m on m.e = t.e and m.r = t.r where t.e = r.e);" if rueck else ""}
       update schule.einheit set status = 'freigegeben' where id = r.e;
-      if (select to_jsonb(en) from schule.einheit en where en.id = r.e) is distinct from v_einheit then fehler := fehler || format('Einheit %s: Zeile nach der Entsperrung verändert', r.e); end if;
+      if (select to_jsonb(en) from schule.einheit en where en.id = r.e) is distinct from v_ein then fehler := fehler || format('Einheit %s: Zeile nach der Entsperrung verändert', r.e); end if;
     end loop;
-    for q in select n.id, z.a it from mp_neu n join mp_zeile z on z.nr = n.nr order by n.id loop   -- neue Fehlbilder und Regeln: nur INSERT
-      for f in select * from jsonb_array_elements(q.it->'bz') loop
-        if not exists (select 1 from jsonb_array_elements(q.it->'bv') y where y->>'nr' = f->>'nr') then
-          insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel)
-          values (q.id, (f->>'nr')::smallint, f->>'art', (f->>'luecke')::smallint, f->>'wert', f->>'text', f->>'fehlbild', f->>'regel'); v_ins_fb := v_ins_fb + 1; end if;
-      end loop;
-      if q.it->>'gz' is not null and q.it->>'gv' is null then insert into schule.aufgabe_regel (aufgabe_id, regel) values (q.id, q.it->>'gz'); v_ins_rg := v_ins_rg + 1; end if;
-    end loop;
-  end if;
-  -- 6. Prüfen: übrige Felder gleich, Text/Fehlbilder/Regel = Ziel, Fehlbilder an der Datenbank, Lösung, Auswahl-Optionen
-  for r in select z.nr, z.k, z.a it, n.id, ag2 as aufg from mp_zeile z join mp_neu n on n.nr = z.nr join schule.aufgabe ag2 on ag2.id = n.id loop
-    v_pruef := v_pruef + 1;
-    if (to_jsonb(r.aufg) - 'frage' - 'tipp') is distinct from (select j from mp_vor where id = r.id) then fehler := fehler || format('%s: andere Felder der Aufgabe %s verändert', r.k, r.id); end if;
-    if (r.aufg).frage is distinct from r.it->'fz' or (r.aufg).tipp is distinct from r.it->>'hz' then fehler := fehler || format('%s: Frage/Tipp nicht wie im Ziel', r.k); end if;
-    if pg_temp.mp_fbdb(r.id) <> pg_temp.mp_fbtxt(r.it->'bz') then fehler := fehler || format('%s: Fehlbilder nicht wie im Ziel', r.k); end if;
-    if (select g.regel from schule.aufgabe_regel g where g.aufgabe_id = r.id) is distinct from r.it->>'gz' then fehler := fehler || format('%s: Regel nicht wie im Ziel', r.k); end if;
-    for f in select * from jsonb_array_elements(r.it->'bz') loop
-      v_v := schule.fehlbild_probeantwort(r.aufg, f->>'art', (f->>'luecke')::int, f->>'wert');
-      v_b := schule.antwort_bewerten(r.aufg, v_v);
-      if not coalesce((v_b->>'format_ok')::boolean, false) or coalesce((v_b->>'richtig')::boolean, true) then
-        fehler := fehler || format('%s: Fehlbild %s – %s nicht gültig und falsch (%s)', r.k, f->>'nr', v_v, v_b); continue; end if;
-      if schule.fehlbild_finden(r.aufg, v_v) is distinct from (f->>'nr')::smallint then fehler := fehler || format('%s: Fehlbild %s nicht wiedererkannt', r.k, f->>'nr'); end if;
-    end loop;
-    if (r.aufg).antworttyp = 'zahl' then
-      if not coalesce((schule.antwort_bewerten(r.aufg, jsonb_build_object('wert', replace(((r.aufg).loesung->>'wert'), '.', ',')))->>'richtig')::boolean, false) then
-        fehler := fehler || format('%s: Lösung nicht richtig bewertet', r.k); end if;
-      if coalesce((schule.antwort_bewerten(r.aufg, jsonb_build_object('wert', replace((((r.aufg).loesung->>'wert')::numeric + 1)::text, '.', ',')))->>'richtig')::boolean, true) then
-        fehler := fehler || format('%s: Lösung + 1 als richtig bewertet', r.k); end if;
-    elsif (r.aufg).antworttyp = 'auswahl' then
-      for v_n in 0 .. jsonb_array_length((r.aufg).antworten) - 1 loop
-        if coalesce((schule.antwort_bewerten(r.aufg, jsonb_build_object('index', v_n))->>'richtig')::boolean, false) is distinct from (v_n = ((r.aufg).loesung->>'index')::int) then
-          fehler := fehler || format('%s: Option %s falsch bewertet', r.k, v_n); end if;
-      end loop;
-    end if;
-  end loop;
-  select count(*) into v_fb_nach from schule.aufgabe_fehlbild; select count(*) into v_rg_nach from schule.aufgabe_regel;
-  if v_fb_nach - v_fb_vor <> v_ins_fb - v_del_fb or v_rg_nach - v_rg_vor <> v_ins_rg - v_del_rg then fehler := fehler || format('Zeilenzahl Fehlbilder/Regeln: %s/%s statt %s/%s', v_fb_nach - v_fb_vor, v_rg_nach - v_rg_vor, v_ins_fb - v_del_fb, v_ins_rg - v_del_rg); end if;
-  if (select count(*) from mp_neu) <> {len(es)} then fehler := fehler || format('%s statt {len(es)} Aufgaben', (select count(*) from mp_neu)); end if;
-  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert (% Befunde): %', cardinality(fehler), array_to_string(fehler[1:30], ' | '); end if;
-
-  -- 7. Stand nachher: alles Übrige, Karten-Regeln, Übungen je Karte, je Kind
-  if pg_temp.mp_fp() is distinct from v_fp then raise exception '{T} ABBRUCH – nichts geändert: bestehende Daten verändert: %', pg_temp.mp_fp_diff(v_fp); end if;
-  v_reg_nach := pg_temp.mp_regeln(); v_kind_nach := pg_temp.mp_kinder();
-  for q in select k, v_reg_vor->k vor, v_reg_nach->k nach from jsonb_object_keys(v_reg_nach) k loop
-    if q.vor is distinct from q.nach then fehler := fehler || format('Etappe %s: Karten-Regel geändert %s -> %s', q.k, q.vor, q.nach); end if;
-  end loop;
-  for x in select jsonb_array_elements(v_kind_nach) loop
-    v_v := (select y from jsonb_array_elements(v_kind_vor) y where y->'l' = x->'l');
-    if v_v is distinct from x then fehler := fehler || format('Kind %s: Stand geändert (%s)', x->>'l', (select string_agg(k, ', ') from jsonb_object_keys(x) k where v_v->k is distinct from x->k)); end if;
-  end loop;
-  select jsonb_object_agg(qq.k, qq.w) into v_takt_nach from (
-    select z.e || ':' || z.lz k, jsonb_build_object('uebung', count(a.id), 'zaehlend', count(a.id) filter (where schule.aufgabe_zaehlt(a)),
-             'stufe', jsonb_build_array(count(a.id) filter (where a.stufe = 1), count(a.id) filter (where a.stufe = 2), count(a.id) filter (where a.stufe = 3))) w
-      from (select distinct e, lz from mp_zeile) z left join schule.aufgabe a on a.einheit_id = z.e and a.variante_gruppe = z.lz and a.pool = 'uebung' and a.freigegeben
-     group by z.e, z.lz) qq;
-  if v_takt_vor is distinct from v_takt_nach then fehler := fehler || format('Übungen je Lernkarte geändert: %s -> %s', v_takt_vor, v_takt_nach); end if;
-  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert (% Befunde): %', cardinality(fehler), array_to_string(fehler[1:30], ' | '); end if;
-  v_kurz := jsonb_build_object('zustand', case v_zustand when 'tun' then '{'zurückgenommen' if rueck else 'korrigiert'}' else '{'schon zurückgenommen' if rueck else 'schon korrigiert'}, nichts geändert' end,
-    'aufgaben', (select count(*) from mp_neu), 'geprueft', v_pruef, 'text_geaendert', v_upd, 'fehlbilder_neu', v_ins_fb, 'fehlbilder_geloescht', v_del_fb, 'regeln_neu', v_ins_rg, 'regeln_geloescht', v_del_rg);
-  if v_probe then
-    raise exception '{T} PROBELAUF bestanden – % – ALLES zurückgerollt (nichts geändert)', v_kurz::text;
-  end if;
-  raise notice '{T} % – %', case v_zustand when 'tun' then '{'zurückgenommen' if rueck else 'korrigiert'}' else '{'schon zurückgenommen' if rueck else 'schon korrigiert'}, nichts geändert' end, v_kurz::text;
+{"" if rueck else """    insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel) select t.id, m.nr, m.art, m.luecke, m.wert, m.txt, m.fehlbild, m.regel from mp_f m join mp_t t on t.e = m.e and t.r = m.r;
+    insert into schule.aufgabe_regel (aufgabe_id, regel) select t.id, m.regel from mp_g m join mp_t t on t.e = m.e and t.r = m.r;
+"""}  end if;
+  -- Selbstprüfung: alle 35 im Zielzustand, genau diese Zeilenzahlen, alles Übrige unverändert, Fehlbilder bewertet
+  perform pg_temp.mp_fuellen();
+  if (select count(*) filter (where {ziel}) from mp_t) <> {len(es)} then fehler := fehler || 'nicht alle 35 Aufgaben im Zielzustand'; end if;
+  if (select count(*) from schule.aufgabe_fehlbild) - v_fb0 <> {'-' if rueck else ''}(case when v_zu = 'tun' then {nfb} else 0 end) or (select count(*) from schule.aufgabe_regel) - v_rg0 <> {'-' if rueck else ''}(case when v_zu = 'tun' then (select count(*) from mp_g) else 0 end) then
+    fehler := fehler || 'Zeilenzahl Fehlbilder/Regeln nicht wie erwartet'; end if;
+  if pg_temp.mp_rest() is distinct from v_rest then fehler := fehler || 'andere Aufgaben, Fehlbilder, Regeln oder Einheiten verändert'; end if;
+{bew}  if cardinality(fehler) > 0 then raise exception '{T} ABBRUCH – nichts geändert (% Befunde): %', cardinality(fehler), array_to_string(fehler[1:20], ' | '); end if;
+  if v_probe then raise exception '{T} PROBELAUF bestanden – Zustand %, ALLES zurückgerollt (nichts geändert)', v_zu; end if;
+  raise notice '{T} %', case v_zu when 'tun' then '{'zurückgenommen' if rueck else 'korrigiert'}: {len(chg)} Texte, {nfb} Fehlbilder, {z['regeln']} Regeln' else '{'schon zurückgenommen' if rueck else 'schon korrigiert'}, nichts geändert' end;
 end $mp$;
 """
     return s

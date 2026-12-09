@@ -3,8 +3,8 @@
 -- nächsten Lerntag wieder (kein Kontingent, nichts verfällt). Höchstens cockpit_np_runde_max Fragen je Runde. Eine Nachprüf-Frage ändert den Wiederholungs-Takt NICHT (Stufe, Fälligkeit, wdh_fehler,
 -- Wieder-Aufgehen, Erlass, wdh_fragen); ist die Etappe an dem Tag ohnehin fällig, zählt die reguläre Frage für beides. Frist 7 Lerntage (Regel), gezählt ab dem Lerntag NACH der Besprechung, für
 -- Altfälle ab dem Einspiel-Datum (Regel cockpit_np_runde_ab). Abschalten: Regel cockpit_np_runde = 0. Entwurf und Begründung: inhalte/plan/np-in-runde.md.
--- Ersetzt vier Funktionen durch Hüllen (alte Funktion bleibt als *_np0 unverändert erhalten; md5(prosrc) ALT -> Hülle): wdh_runde_holen d094f6b69cc961bf885c41e6f7f73f52, wdh_aufgabe_waehlen 79812f106f135beece303734f68fe351,
--- cockpit_np_karten e8a21e173f87fe237e8e59d78d64bfbc, cockpit_nachpruefung 9bc59733d448a4bb0cc3428e1b1d7e43. Neu: Spalte wdh_runde_etappe.np_aufgabe_id, np_runde_ab/np_runde_ergaenzen, 3 Trigger, 3 Regeln.
+-- Ersetzt fünf Funktionen durch Hüllen (alte Funktion bleibt als *_np0 unverändert erhalten; md5(prosrc) ALT -> Hülle): wdh_runde_holen d094f6b69cc961bf885c41e6f7f73f52, wdh_aufgabe_waehlen 79812f106f135beece303734f68fe351,
+-- cockpit_np_karten e8a21e173f87fe237e8e59d78d64bfbc, cockpit_nachpruefung 9bc59733d448a4bb0cc3428e1b1d7e43, versuch_buchen 0b40466274776ba2d99b2711a18b825f. Neu: Spalte wdh_runde_etappe.np_aufgabe_id, np_runde_ab/np_runde_ergaenzen, Trigger karte_np_takt, 3 Regeln. karte_buchen bleibt unberührt (läuft mit dem Stand vor und nach EINST-WDH2).
 -- Weiche je Funktion: ALT -> einbauen; Hülle -> nichts; sonst Abbruch ohne Änderung. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s. Kein DROP, kein DELETE. Ohne besprochene Etappen bleibt die Runde byte-gleich.
 do $npr$
 declare v_probe boolean := true; fehler text[] := '{}'; r record; m text; z text[] := '{}'; v_vor jsonb; v_nach jsonb; v_ab date; v_msg text;
@@ -16,7 +16,7 @@ begin
     if to_regprocedure(r.s) is null then fehler := fehler || ('Voraussetzung fehlt: ' || r.s); end if;
   end loop;
   if to_regclass('schule.wdh_runde_etappe') is null or to_regclass('schule.cockpit_besprechung_etappe') is null or to_regclass('schule.regel') is null then fehler := fehler || 'Tabelle fehlt'; end if;
-  for r in select * from (values ('schule.wdh_runde_holen(bigint,date)', 'd094f6b69cc961bf885c41e6f7f73f52', 'ecd5becda7eac6ab4293d06b4dfd10ca'), ('schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)', '79812f106f135beece303734f68fe351', 'ef5b98323d495c1da9e28b0b30d561a5'),
+  for r in select * from (values ('schule.versuch_buchen(schule.versuch)', '0b40466274776ba2d99b2711a18b825f', '2ca579689b6fb904b5c1c9df6e472bc6'), ('schule.wdh_runde_holen(bigint,date)', 'd094f6b69cc961bf885c41e6f7f73f52', 'ecd5becda7eac6ab4293d06b4dfd10ca'), ('schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)', '79812f106f135beece303734f68fe351', 'ef5b98323d495c1da9e28b0b30d561a5'),
       ('schule.cockpit_np_karten(bigint,bigint)', 'e8a21e173f87fe237e8e59d78d64bfbc', '7f9446ee80a150c4d882f7a826dbf8cf'), ('schule.cockpit_nachpruefung(bigint,bigint,text,timestamptz,smallint,bigint[])', '9bc59733d448a4bb0cc3428e1b1d7e43', 'd4d8d985103b850c9d64efe22a39db78')) v(s, alt, neu) loop
     select md5(p.prosrc) into m from pg_proc p where p.oid = to_regprocedure(r.s);
     z := z || case when m = r.alt then 'alt' when m = r.neu then 'neu' else 'sonst' end;
@@ -29,6 +29,7 @@ begin
   if z[1] = 'neu' then v_msg := 'schon eingespielt, nichts geändert';
   else
     alter table schule.wdh_runde_etappe add column if not exists np_aufgabe_id bigint;
+    alter function schule.versuch_buchen(schule.versuch) rename to versuch_buchen_np0;
     alter function schule.wdh_runde_holen(bigint, date) rename to wdh_runde_holen_np0;
     alter function schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean) rename to wdh_aufgabe_waehlen_np0;
     alter function schule.cockpit_np_karten(bigint, bigint) rename to cockpit_np_karten_np0;
@@ -49,10 +50,10 @@ begin
      and r.lernender_id = p_l and r.tag = schule.heute_tag(p_l) and r.einheit_id = p_e and r.lernziel = p_lz;
   return coalesce(v, schule.wdh_aufgabe_waehlen_np0(p_l, p_e, p_lz, p_misch));
 end $w2$;
-    create or replace function schule.cockpit_np_karten(p_l bigint, p_einheit bigint) returns jsonb language sql stable set search_path = '' as $w3$
+    create or replace function schule.cockpit_np_karten(p_l bigint, p_einheit bigint) returns jsonb language sql stable set search_path = '' set jit = off as $w3$
   select case when schule.wd_regel('cockpit_np_runde', 0) = 1 then '[]'::jsonb else schule.cockpit_np_karten_np0(p_l, p_einheit) end;
 $w3$;
-    create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamptz, p_stufe smallint, p_ohne bigint[]) returns jsonb language plpgsql stable set search_path = '' as $w4$
+    create or replace function schule.cockpit_nachpruefung(p_l bigint, p_e bigint, p_lz text, p_seit timestamptz, p_stufe smallint, p_ohne bigint[]) returns jsonb language plpgsql stable set search_path = '' set jit = off as $w4$
 declare v jsonb := schule.cockpit_nachpruefung_np0(p_l, p_e, p_lz, p_seit, p_stufe, p_ohne); v_lt int; v_f int := schule.wd_regel('cockpit_nachpruefung_lerntage', 10); v_ab date := schule.np_runde_ab();
 begin
   if v_ab is null then return v; end if;   -- NP-RUNDE: Lerntage NACH dem Besprechungstag (Altfälle: nach dem Einspiel-Datum)
@@ -86,28 +87,32 @@ begin
   if v_n > 0 then update schule.wdh_runde set ziel = ziel + v_n, fertig_am = null where lernender_id = p_l and tag = p_tag; end if;
   return v_n;
 end $f$;
-    create or replace function schule.versuch_np_frage() returns trigger language plpgsql set search_path = '' as $f$
+    create or replace function schule.versuch_buchen(v schule.versuch) returns void language plpgsql set search_path = '' as $w5$
+declare v_alt text := coalesce(current_setting('schule.np_frage', true), ''); v_np text;
 begin
-  if not coalesce(new.misch, false) and new.testsitzung_id is null
-     and exists (select 1 from schule.wdh_runde_etappe r where r.lernender_id = new.lernender_id and r.tag = schule.heute_tag(new.lernender_id) and r.np_aufgabe_id = new.aufgabe_id and r.bearbeitet_am is null
-                   and not exists (select 1 from schule.karte_stand k where k.lernender_id = r.lernender_id and k.einheit_id = r.einheit_id and k.lernziel = r.lernziel and schule.karte_faellig(k)))
-  then perform set_config('schule.np_frage', '1', true); end if;
-  return new;
-end $f$;
-    create or replace function schule.versuch_np_ende() returns trigger language plpgsql set search_path = '' as $f$
-begin perform set_config('schule.np_frage', '', true); return null; end $f$;
+  select r.einheit_id || '/' || r.lernziel into v_np from schule.wdh_runde_etappe r where r.lernender_id = v.lernender_id and r.np_aufgabe_id = v.aufgabe_id and r.bearbeitet_am is null
+     and r.tag = schule.lern_datum(v.lernender_id, v.am) and not coalesce(v.misch, false) and v.testsitzung_id is null
+     and not exists (select 1 from schule.karte_stand k where k.lernender_id = r.lernender_id and k.einheit_id = r.einheit_id and k.lernziel = r.lernziel and schule.karte_faellig(k));
+  perform set_config('schule.np_frage', coalesce(v_np, ''), true);   -- NP-RUNDE: gilt nur für diese Buchung (auch eine später nachgebuchte erste Antwort)
+  perform schule.versuch_buchen_np0(v);
+  perform set_config('schule.np_frage', v_alt, true);
+end $w5$;
     create or replace function schule.karte_np_takt() returns trigger language plpgsql set search_path = '' as $f$
+declare v_zu boolean := new.sitzt is distinct from old.sitzt;
 begin
-  if coalesce(current_setting('schule.np_frage', true), '') = '1' and old.sitzt and (new.richtig > old.richtig or new.falsch > old.falsch) and not coalesce(schule.karte_faellig(old), false) then
-    new.sitzt := old.sitzt; new.sitzt_am := old.sitzt_am; new.wdh_stufe := old.wdh_stufe; new.faellig_am := old.faellig_am; new.wdh_ab := old.wdh_ab;
-    new.wdh_lerntage := old.wdh_lerntage; new.wdh_fehler := old.wdh_fehler; new.geoeffnet_am := old.geoeffnet_am;   -- NP-Frage auf nicht fälliger Etappe: Takt unverändert
+  if coalesce(current_setting('schule.np_frage', true), '') = old.einheit_id || '/' || old.lernziel and old.sitzt and (new.richtig > old.richtig or new.falsch > old.falsch) and not coalesce(schule.karte_faellig(old), false) then
+    new.sitzt := old.sitzt; new.sitzt_am := old.sitzt_am; new.wdh_stufe := old.wdh_stufe; new.faellig_am := old.faellig_am; new.wdh_ab := old.wdh_ab; new.wdh_lerntage := old.wdh_lerntage;
+    new.wdh_fehler := old.wdh_fehler; new.geoeffnet_am := old.geoeffnet_am; new.wdh_erlass := old.wdh_erlass; new.wdh_sprung := old.wdh_sprung;   -- NP-Frage auf nicht fälliger Etappe: Takt unverändert
+    if v_zu then   -- Wiederöffnen (2. Fehler) hat beide genullt: auf den Stand nach der Buchung ohne Wiederöffnen
+      new.folge := case when old.gesetzt_am is null then old.folge else 0 end; new.fehler_folge := case when old.gesetzt_am is null then old.fehler_folge else old.fehler_folge + (new.falsch - old.falsch) end;
+    end if;
   end if;
   return new;
 end $f$;
-    drop trigger if exists versuch_np_frage on schule.versuch; drop trigger if exists versuch_np_ende on schule.versuch; drop trigger if exists karte_np_takt on schule.karte_stand;
-    create trigger versuch_np_frage before insert on schule.versuch for each row execute function schule.versuch_np_frage();
-    create trigger versuch_np_ende after insert on schule.versuch for each row execute function schule.versuch_np_ende();
+    drop trigger if exists karte_np_takt on schule.karte_stand;
     create trigger karte_np_takt before update on schule.karte_stand for each row execute function schule.karte_np_takt();
+    revoke all on function schule.wdh_runde_holen(bigint, date), schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean), schule.cockpit_np_karten(bigint, bigint), schule.cockpit_nachpruefung(bigint, bigint, text, timestamptz, smallint, bigint[]),
+       schule.np_runde_ab(), schule.np_runde_ergaenzen(bigint, date), schule.karte_np_takt() from public, anon, authenticated, service_role;   -- wie die Live-Rechte (nur Eigentümer)
     insert into schule.regel (schluessel, wert, hinweis) values
       ('cockpit_np_runde', '1', 'NP-RUNDE: 1 = Nachprüf-Fragen kommen in die tägliche Wiederholungs-Runde (Mischkarten-Nachprüfung aus); 0 = alter Weg'),
       ('cockpit_np_runde_max', '4', 'NP-RUNDE: höchstens so viele Nachprüf-Fragen je Kind und Runde'),

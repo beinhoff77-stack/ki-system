@@ -3,7 +3,7 @@
 import hashlib, re, pathlib
 t = pathlib.Path('tools/tests'); vor = (t / 'np_runde_vorlage.sql').read_text(); rue = (t / 'np_runde_rueck.sql').read_text()
 md5 = {}
-for k, tag in (('h', 'w1'), ('w', 'w2'), ('k', 'w3'), ('n', 'w4')):
+for k, tag in (('h', 'w1'), ('w', 'w2'), ('k', 'w3'), ('n', 'w4'), ('v', 'w5')):
     m = re.search(r'\$%s\$(.*?)\$%s\$' % (tag, tag), vor, re.S); md5[k] = hashlib.md5(m.group(1).encode()).hexdigest()
 def fill(s, probe=None):
     for k, v in md5.items(): s = s.replace('@@MD5_%s@@' % k, v)

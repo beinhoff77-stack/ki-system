@@ -4,6 +4,8 @@ do $nprr$
 declare r record; m text; z text[] := '{}';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+  if to_regclass('schule.regel_katalog') is not null and exists (select 1 from schule.regel_katalog c where c.schluessel = 'cockpit_np_runde_max') then   -- EINST-NP (Katalogzeile der Regel) zuerst zurücknehmen
+    raise exception 'NP-RUNDE RÜCKNAHME ABBRUCH – nichts geändert: EINST-NP ist eingespielt (Katalogzeile cockpit_np_runde_max); zuerst EINST-NP zurücknehmen'; end if;
   for r in select * from (values ('schule.versuch_buchen(schule.versuch)', '@@MD5_v@@', 'schule.versuch_buchen_np0(schule.versuch)'), ('schule.wdh_runde_holen(bigint,date)', '@@MD5_h@@', 'schule.wdh_runde_holen_np0(bigint,date)'), ('schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)', '@@MD5_w@@', 'schule.wdh_aufgabe_waehlen_np0(bigint,bigint,text,boolean)'),
       ('schule.cockpit_np_karten(bigint,bigint)', '@@MD5_k@@', 'schule.cockpit_np_karten_np0(bigint,bigint)'), ('schule.cockpit_nachpruefung(bigint,bigint,text,timestamptz,smallint,bigint[])', '@@MD5_n@@', 'schule.cockpit_nachpruefung_np0(bigint,bigint,text,timestamptz,smallint,bigint[])')) v(s, neu, np0) loop
     select md5(p.prosrc) into m from pg_proc p where p.oid = to_regprocedure(r.s);

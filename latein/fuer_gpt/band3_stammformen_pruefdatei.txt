@@ -289,7 +289,7 @@ S.206 | 152 | (accidere) | áccidit | áccidit |  | es geschieht, es ereignet si
 S.206 | 153 | (cōnstāre) | cōnstat | cōnstitit |  | es steht fest, es ist bekannt
 S.206 | 154 | (decēre) | decet (m. Akk.) | decuit |  | es schickt sich (für jemanden), es steht (jemandem)
 S.206 | 155 | (ēvenīre) | ēvenit | ēvēnit |  | es geschieht, es ereignet sich
-S.206 | 156 | (ferre) | fertur/feruntur (m. Ncl) | latum est |  | er/sie/es soll (angeblich) ..., sie sollen (angeblich) ...; man sagt, dass ...
+S.206 | 156 | (ferre) | fertur/feruntur (m. NcI) | latum est |  | er/sie/es soll (angeblich) ..., sie sollen (angeblich) ...; man sagt, dass ...
 S.206 | 157 | (interesse) | interest | interfuit |  | es ist wichtig (für) (m. Gen.); es besteht ein Unterschied
 S.206 | 158 | (libēre) | libet | libuit |  | es beliebt, es gefällt
 S.206 | 159 | (licēre) | licet | licuit |  | es ist möglich (, zu tun); es ist erlaubt (, zu tun)

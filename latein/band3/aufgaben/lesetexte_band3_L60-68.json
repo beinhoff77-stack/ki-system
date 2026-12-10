@@ -1,0 +1,1466 @@
+{
+ "band": 3,
+ "bereich": "Lektionen 60-68, Buchseiten 62-111",
+ "lektionen": [
+  {
+   "band": 3,
+   "lektion": 60,
+   "seiten": "62-65",
+   "aufbau": [
+    "S. 62 Einstieg/Sachinformation 'Trajan - ein Kaiser vor neuen Herausforderungen' mit Fotos, kurzem lateinischen Lesestück (Plinius über Domitian) und Recherche-/Schreibaufträgen",
+    "S. 63 Wortschatz und Grammatik (schon erfasst)",
+    "S. 64 Übungen (schon erfasst)",
+    "S. 65 Lesetext 'Soll ich die Christen hinrichten lassen?' (Briefwechsel Plinius-Trajan)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Plinius berichtet einem Freund von Domitians Terror",
+     "seite": 62,
+     "textsorte": "Kurzer lateinischer Briefauszug (Einstiegsstück, Wörter fett markiert)",
+     "inhalt": "Der Briefschreiber gesteht ein, sich über den Tod Domitians zu freuen. Er schildert, wie der Kaiser aus verschiedenen Gründen viele Menschen hinrichten ließ, Redner, Philosophen und Senatoren unterdrückte und adlige Frauen verbannte. Eine Anzeige genügte, um jemanden zu vernichten. Nun schöpfe man wieder Mut, denn Trajan beanspruche die Herrschaft, aber nicht ohne die Freiheit der Bürger.",
+     "personen": [
+      "Plinius (Sprecher)",
+      "Domitian",
+      "Trajan"
+     ],
+     "ort_zeit": "Rom, um 98 n. Chr. (Regierungswechsel von Domitian zu Trajan)",
+     "zeilen": 7,
+     "woerter_latein": 70,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "AcI nach Gefühlsverb (gaudeo ... esse): 1",
+      "Ablativus absolutus: 1 (oppressis ... sublata)",
+      "Konjunktivische ut-Sätze/Nebensätze: 2 (ut ... timeretur, impetravit)",
+      "PPP/Perfekt Passiv: ca. 6",
+      "Deponens/Passiv mit -batur: 1 (minabatur)"
+     ],
+     "neu_in_diesem_text": [
+      "Fachvokabular der Lektion (postulare, venerari, minari, mori, confiteri) als fett gesetzte Vorentlastung"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nunc demum redit animus"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Wörter der Lektion fett, Kästchen-Hinweise (Stammformen) im Sachtext",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, aber dichter Satzbau mit Abl. abs., AcI und Konjunktiv; Vokabeln durch Fettdruck vorbereitet."
+    },
+    {
+     "titel": "Soll ich die Christen hinrichten lassen?",
+     "seite": 65,
+     "textsorte": "Brief/Briefwechsel (Plinius an Trajan, Antwort Trajans), Originaltext in Auswahl",
+     "inhalt": "Plinius, Statthalter von Bithynien und Pontus, schreibt an Kaiser Trajan, wie er mit angezeigten Christen verfährt. Wer leugnet, Christ zu sein, und den Göttern und dem Kaiserbild opfert, wird freigelassen. Wer sich zum Christentum bekennt, wird zur Hinrichtung abgeführt. Auffällig: Manche Christen scheinen sogar froh über das Verfahren. Trajan lobt das Vorgehen: Man solle Christen nicht aufspüren, aber bestrafen, wenn sie angezeigt und überführt werden; wer abschwört, bekommt Verzeihung. Anonyme Anzeigen soll man ignorieren, sie passten nicht zum Zeitalter.",
+     "personen": [
+      "C. Plinius Secundus (Statthalter)",
+      "Kaiser Trajan",
+      "Christen (nur erwähnt)"
+     ],
+     "ort_zeit": "Provinz Bithynien und Pontus, um 112 n. Chr.",
+     "zeilen": 22,
+     "woerter_latein": 192,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 15,
+     "laengster_satz_woerter": 31,
+     "grammatik_im_text": [
+      "Konjunktiv (Nebensätze, Indirekte Frage, Wunsch/Aufforderung): ca. 10 (animadverterim, essent, appellarent, venerarentur, negaverint, fecerint, impetrent, conquirantur, neglegas)",
+      "Semideponentien/Deponentien: ca. 8 (ausi sunt, gavisi sunt, confisi, questi sunt, minatus, mirabar, confiteri, reverti)",
+      "Indefinitpronomen quidam: 5 Formen (quadam, quidam, quendam, quoddam, quibusdam)",
+      "PPP als Partizip/Abl. abs. bzw. Participium coniunctum: ca. 8",
+      "AcI: ca. 6",
+      "Gerundiv/Gerundium: 0 (nur Passivformen mit oportet)",
+      "Relativsätze: ca. 10 (qui, quae, quod, quem)"
+     ],
+     "neu_in_diesem_text": [
+      "Semideponentien ausi sunt, gavisi sunt, confisi",
+      "Indefinitpronomen quidam, quaedam, quoddam"
+     ],
+     "vorgriffe": [
+      "Perfektkonjunktiv in 'negaverint', 'fecerint' (Konjunktiv Perfekt als Nebensatz-Konjunktiv)",
+      "Vokativ 'mi' (Fußnote)"
+     ],
+     "belegstellen_kurz": [
+      "Quem neglegas!",
+      "Tālia nōn sunt iūstitiae"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben/Übersetzungs- und Formhilfen (recte, mi=Vokativ, venia)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "192 Wörter, Satz mit 31 Wörtern, viele Konjunktive, Deponentien und Partizipien; echter Originaltext (Plinius) leicht gekürzt, aber inhaltlich zugänglich."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Trajan - ein Kaiser vor neuen Herausforderungen",
+     "seite": 62,
+     "themen": [
+      "Trajan als 'der bessere Kaiser'",
+      "Kaiserkult",
+      "Christen im Römischen Reich"
+     ],
+     "kernfakten": [
+      "Trajan folgt etwa 100 Jahre nach Augustus auf Domitian und erweitert das Reich auf seine größte Ausdehnung.",
+      "Er verzichtet auf Terror gegen Kritiker; jeder Bürger hat wieder das Recht auf einen Prozess.",
+      "Von Nichtrömern wird Teilnahme am Kaiserkult gefordert; das bringt Christen in Schwierigkeiten.",
+      "Christen lehnten den Kaiserkult und die römischen Staatskulte ab, galten als fremdartig und wurden teils zum Sündenbock gemacht (Nero).",
+      "Abbildungen: Trajanssäule, Graffito von Alexamenos, 3. Jh."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (Seite 65): Personen, Numerus und Tempus der Hauptsatzprädikate bestimmen, um zu erschließen, wo Plinius berichtet.",
+    "Prädikate mit Befehlen des Kaisers heraussuchen und Modus beachten.",
+    "Nach dem Lesen: Anspielung Trajans auf Domitian erklären; Vorgehen des Plinius beurteilen; römisches Rechtssystem am Text zeigen; lateinische Rechtsgrundsätze (ius est ars boni et aequi) Textstellen zuordnen; Recherche, warum der Fisch ein Christenzeichen wurde.",
+    "Seite 62: Recherche zu Trajans Eroberungen, Brief eines Christen an Plinius schreiben, Graffito deuten."
+   ],
+   "fortsetzungsgeschichte": "Keine durchgehende Figurengeschichte; Band 3 ist eine Folge thematischer Originaltexte/Adaptionen. L60 knüpft über die Kaiserzeit an die Vorlektionen an; Plinius ist bereits aus dem Vesuvausbruch bekannt (Hinweis auf S. 62).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Semideponentien (audere, confidere, gaudere) im Perfekt richtig übersetzen",
+    "quidam, quaedam, quoddam deklinieren und übersetzen",
+    "Einen lateinischen Brief mit Konjunktiv-Nebensätzen und AcI inhaltlich erfassen",
+    "Erklären, wie Plinius und Trajan mit Christen umgehen wollten",
+    "Domitian und Trajan als Gegenbilder beschreiben"
+   ],
+   "gelesene_seiten": [
+    62,
+    65
+   ],
+   "unsicher": "Satzzahlen sind je nach Segmentierung (Doppelpunkte) geschätzt; Zeilenwörter gezählt."
+  },
+  {
+   "band": 3,
+   "lektion": 61,
+   "seiten": "66-69",
+   "aufbau": [
+    "S. 66 Einstieg/Sachinformation 'Ein Philosoph auf dem Kaiserthron' (Mark Aurel, Limes) mit Reiterstatue, lateinischem Lesestück und Aufträgen",
+    "S. 67 Wortschatz und Grammatik (schon erfasst)",
+    "S. 68 Übungen (schon erfasst)",
+    "S. 69 Lesetext 'Rettung von oben' (Regenwunder im Markomannenkrieg)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Mark Aurel - der junge Philosoph",
+     "seite": 66,
+     "textsorte": "Kurzer lateinischer Informationstext (Porträt)",
+     "inhalt": "Schon als Junge beschäftigt sich Marc Aurel mit Philosophie und lebt freiwillig bescheiden: Er verzichtet auf bequemes Leben, erträgt Hunger und Durst und schläft auf dem Boden, obwohl seine Mutter ihn vergeblich zum Bett ermahnt. Als Kaiser bemüht er sich sehr, den Staat und sich selbst besser zu machen, und rät in seinem Buch den Menschen zu rechtem Leben.",
+     "personen": [
+      "Marcus Aurelius",
+      "seine Mutter"
+     ],
+     "ort_zeit": "Rom, 2. Jh. n. Chr.",
+     "zeilen": 8,
+     "woerter_latein": 85,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 7,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "ut-Sätze (final/konsekutiv/Inhalt): 6",
+      "cum-Satz mit Konjunktiv Plusquamperfekt: 1",
+      "Deponentien: ca. 3 (hortata est, uteretur, solitus est)",
+      "Quidam: 1 (quadam)"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung der neuen Vokabeln (philosophia, hortari, sitis) durch Fettdruck"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Vītam commodam sprēvit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (saltem)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Viele ut-Sätze mit Konjunktiv; kurze Sätze, aber hohe Konjunktivdichte."
+    },
+    {
+     "titel": "Rettung von oben",
+     "seite": 69,
+     "textsorte": "Erzählung mit direkter Rede (Wunderbericht)",
+     "inhalt": "Das römische Heer unter Mark Aurel ist an der Germanengrenze eingeschlossen und leidet an Durst. Der Legionskommandant Donatus bittet den Kaiser um Erlaubnis, dass die christlichen Soldaten beten; die Hilfe der Götter scheine auszubleiben. Kurz darauf bricht ein Unwetter los: Die Römer fangen das Wasser auf und tränken sogar die Pferde, die Germanen fliehen vor Blitz und Donner. Danach streiten die Soldaten, ob Christus oder Jupiter geholfen hat; der Kaiser lässt es offen und nennt Donatus' Legion die 'Fulminata'.",
+     "personen": [
+      "Donatus (Kommandant der XII. Legion)",
+      "Kaiser Mark Aurel (imperator)",
+      "Römische Soldaten",
+      "Christliche Soldaten",
+      "Germanen"
+     ],
+     "ort_zeit": "Grenze zu Germanien, Markomannenkrieg, 2. Jh. n. Chr.",
+     "zeilen": 22,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 20,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "Konjunktiv Plusquamperfekt in Nebensätzen: 4 (exstinxissent, servavisset, misisset u. a.)",
+      "quin-Satz: 1",
+      "AcI inkl. Infinitiv Futur (cognituram esse): ca. 6",
+      "Ablativus absolutus: 2",
+      "Gerundium: 2 (pugnando, precando)",
+      "Imperative (sis, iube, sine, age): 4",
+      "Genitivus partitivus: 3 (copia aquarum, plurimi militum, quis deorum)",
+      "Genitiv/Ablativ der Beschaffenheit: 2 (magni animi, aequo animo)",
+      "Deponentien/Semideponentien: ca. 5",
+      "Indirekte Frage: 1 (quis ... misisset)"
+     ],
+     "neu_in_diesem_text": [
+      "Genitivus qualitatis/Ablativus qualitatis (magni animi, aequo animo)",
+      "Genitivus partitivus (copia aquarum, plurimi militum)"
+     ],
+     "vorgriffe": [
+      "Gerundium (pugnando, precando) wird erst in L62 wiederholt, ist aber aus früherem Stoff bekannt",
+      "Futur-Infinitiv cognituram esse"
+     ],
+     "belegstellen_kurz": [
+      "Iupiter, ut videtur, moratur",
+      "Fulminatam nominavit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (fortasse, scutum, cassis, tonitrus)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "179 Wörter in 20 Sätzen, abwechslungsreich mit direkter Rede; viele Nebensatzkonstruktionen, aber gute Handlung und 4 Hilfen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Ein Philosoph auf dem Kaiserthron",
+     "seite": 66,
+     "themen": [
+      "Mark Aurel",
+      "Philosophie und Herrschaft",
+      "Limes und Nordgrenze"
+     ],
+     "kernfakten": [
+      "Mark Aurel kommt gut 40 Jahre nach Trajan an die Macht und verbindet Philosophie und Politik.",
+      "Er stärkt Rechte von Sklaven und Frauen und schreibt die 'Selbstbetrachtungen'.",
+      "Seine Regierungszeit ist von Pest, Überschwemmung und Barbareneinfällen (Markomannen) geprägt; er verbringt viele Jahre im Feldlager.",
+      "Wegen der Not suchen Menschen Schutz bei den Göttern; Christen werden teils verantwortlich gemacht.",
+      "Der Limes sichert die Nordgrenze, besteht erst aus Palisaden, später aus Mauern und Kastellen (Castra Regina = Regensburg, 179 n. Chr.); er hält großen Angriffen nicht stand."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Ausdrücke sammeln, mit denen Donatus seine Soldaten charakterisiert (Z. 1-12); Relief der Mark-Aurel-Säule mit dem Text vergleichen (Z. 13-22).",
+    "Nach dem Lesen: Mark Aurel charakterisieren und mit dem Vorwissen vergleichen; Recherche zu Mark Aurel und den Christenverfolgungen; Vermutung über die Absicht der Geschichte entwickeln.",
+    "S. 66: Maxime über Lehren/Tun auf heutige Situationen anwenden; Beispiele zur Benachteiligung von Sklaven und Frauen recherchieren."
+   ],
+   "fortsetzungsgeschichte": "Thematische Fortsetzung der Kaiserzeit (Trajan -> Mark Aurel); keine feste Figurengeschichte. Christen aus L60 tauchen wieder auf, hier als Soldaten.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Genitiv und Ablativ der Beschaffenheit (magni animi, aequo animo) erkennen und übersetzen",
+    "Genitivus partitivus erkennen und übersetzen",
+    "Ein Wunderbericht mit direkter Rede inhaltlich nacherzählen",
+    "Plusquamperfekt-Konjunktiv in cum-/quin-Sätzen übersetzen",
+    "Mark Aurel als Philosophen und Kaiser charakterisieren"
+   ],
+   "gelesene_seiten": [
+    66,
+    69
+   ],
+   "unsicher": "Satzzahl in Einstiegstext 66 nach Punkten gezählt."
+  },
+  {
+   "band": 3,
+   "lektion": 62,
+   "seiten": "70-73",
+   "aufbau": [
+    "S. 70 Einstieg/Sachinformation 'Konstantin - eine neue Religion wird anerkannt' mit Fresko, lateinischer Legende von Helena und dem Heiligen Kreuz, Abschnitt 'Das Ende des Reiches' und Aufträgen",
+    "S. 71 Wortschatz und Grammatik (schon erfasst)",
+    "S. 72 Übungen (schon erfasst)",
+    "S. 73 Lesetext 'Kaiser Konstantin baut ein zweites Rom'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die Legende von Konstantins Mutter Helena und dem Heiligen Kreuz",
+     "seite": 70,
+     "textsorte": "Kurze lateinische Legende (Einstiegsstück)",
+     "inhalt": "Helena reist nach Jerusalem und sucht das heilige Kreuz Jesu. Man findet drei Kreuze, und niemand weiß, welches das echte ist. Helena ist überzeugt, das heilige Kreuz könne Böses abwehren und Tote lebendig machen. Man legt einen Toten nacheinander auf die Kreuze; beim echten Kreuz wird er sofort lebendig.",
+     "personen": [
+      "Helena (Mutter Konstantins)",
+      "ein Toter"
+     ],
+     "ort_zeit": "Jerusalem, Anfang 4. Jh. n. Chr.",
+     "zeilen": 8,
+     "woerter_latein": 78,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "quin-Satz mit Konjunktiv: 1",
+      "Indirekte Frage (quae ... crux esset): 1",
+      "ut-Satz: 1",
+      "AcI nach iubere: 1",
+      "Deponens/Semideponens: 3 (versata est, secuti erant, mortuus)",
+      "Ablativ der Trennung/Abl. abs.-ähnlich: cum primum ... tactus est (Temporal)"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung neuer Wörter (opera, secuti erant, arceat) fett"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nēmō eōrum scīvit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernvokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, überschaubare Sätze, aber mehrere Konjunktive und ein quin-Satz."
+    },
+    {
+     "titel": "Kaiser Konstantin baut ein zweites Rom",
+     "seite": 73,
+     "textsorte": "Erzählung/Bericht mit göttlichem Traum, in Teilen direkte Rede",
+     "inhalt": "Konstantin meint, ein Herrscher könne mehr Ruhm durch Städtegründung als durch Zerstörung erwerben. Nach langem Überlegen reist er zur Stätte Trojas, doch ein Gott erscheint ihm im Traum und zeigt Byzanz am Bosporus als Ort für eine zweite Hauptstadt. Konstantin gibt den Plan auf, erkennt die gute Lage für Handel und Verteidigung, baut Kirchen, schont aber auch alte Tempel, um die Heiden zu gewinnen, und lässt in der Mitte des Forums eine Säule mit einer Sonnenstatue errichten.",
+     "personen": [
+      "Konstantin",
+      "ein Gott (im Traum)",
+      "Aeneas (erwähnt)",
+      "Christen und Heiden (erwähnt)"
+     ],
+     "ort_zeit": "Troja/Byzanz am Bosporus, 4. Jh. n. Chr.",
+     "zeilen": 21,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 37,
+     "grammatik_im_text": [
+      "nd-Formen (Gerundium und Gerundiv): ca. 12 (condendo, delendo, deliberando, exstruendi, perficiendi, relinquendae, faciendum, arcendos, celebrandi, aedificandis, conservandis, perficiendum)",
+      "Konjunktiv in Nebensätzen (cum-, ut-, indirekter Fragesatz): ca. 8 (consumpsisset, esset, conderet, faceret, venisset)",
+      "AcI: 2",
+      "Passive Infinitive (exstrui, collocari): 2",
+      "Relativsätze: 5",
+      "Ablativ der Hinsicht/Mittel: mehrfach"
+     ],
+     "neu_in_diesem_text": [
+      "Gerundivum als Verbaladjektiv in Kongruenz (z. B. templis conservandis, ecclesiis aedificandis, urbes condendo)",
+      "Gerundivkonstruktionen mit ad und causa (ad commercium faciendum, Dei celebrandi causa)"
+     ],
+     "vorgriffe": [
+      "Gerundivum prädikativ (relinquendae) wird erst in L63 vertieft"
+     ],
+     "belegstellen_kurz": [
+      "spatium incepta perficiendi non erat",
+      "Constantino Solis more splendenti"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (situs, forma, celebrare)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "182 Wörter in nur 11 Sätzen; ein Satz mit 37 Wörtern; zwölf nd-Formen, die in diesem Text konzentriert auftreten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Konstantin - eine neue Religion wird anerkannt",
+     "seite": 70,
+     "themen": [
+      "Tetrarchie",
+      "Schlacht an der Milvischen Brücke",
+      "Toleranzedikt von Mailand",
+      "Konstantinopel"
+     ],
+     "kernfakten": [
+      "Im 4. Jh. ist die Macht unter vier Regenten aufgeteilt (zwei im Osten, zwei im Westen).",
+      "Konstantin besiegt Maxentius 312 an der Milvischen Brücke und erlässt ein Jahr später das Toleranzedikt von Mailand: Der Staat soll keine Religion mehr vorschreiben.",
+      "Christliche Quellen stilisieren den Sieg zu einem christlichen; ob Konstantin selbst getauft wurde, ist unsicher.",
+      "Er gründet Konstantinopel als neue Hauptstadt im Osten.",
+      "'Das Ende des Reiches': nach Konstantin Teilung in West und Ost; Romulus Augustulus wird 476 von Odoaker abgesetzt; das Ostreich besteht bis 1453."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: graphische Analyse eines Satzgefüges (Z. 4-8) mit einer passenden Methode (S. 80); alle Gerundivkonstruktionen sammeln, Inhalt erschließen, Vermutungen zu Konstantins Zielen entwickeln (Z. 13-21).",
+    "Nach dem Lesen: Aussage zum politischen Kalkül Konstantins mit dem Text und einer Bibelstelle erläutern; Rubens-Gemälde erörtern (christlich oder heidnisch?); Recherche zu Konstantins Bauwerken in Rom.",
+    "S. 70: Theodosius' Staatsreligion mit dem Mailänder Edikt vergleichen; das Bild beschreiben."
+   ],
+   "fortsetzungsgeschichte": "Chronologischer Fortgang der Kaiserzeit (Trajan, Mark Aurel, jetzt Konstantin); das Christentum bleibt durchgehendes Thema, kein fester Figurenkreis.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Gerundiv (nd-Form) als Verbaladjektiv erkennen und mit dem Beziehungswort zusammen übersetzen",
+    "Gerundium und Gerundiv unterscheiden",
+    "Satzgefüge mit mehreren Nebensätzen graphisch analysieren",
+    "Den Weg von Konstantin zur Gründung Konstantinopels erzählen",
+    "Die Bedeutung der Toleranz-Politik Konstantins erklären"
+   ],
+   "gelesene_seiten": [
+    70,
+    73
+   ],
+   "unsicher": "Sachtext auf S. 70 nur inhaltlich aufgenommen; Satzzählung bei Doppelpunkten geschätzt."
+  },
+  {
+   "band": 3,
+   "lektion": 63,
+   "seiten": "74-77",
+   "aufbau": [
+    "S. 74 Einstieg/Sachinformation 'Karl der Große und die Translatio imperii' mit Miniatur, lateinischem Lesestück 'Karl und die Bildung', Abschnitt 'Karolingische Renaissance' und Schriftvergleich",
+    "S. 75 Wortschatz und Grammatik (schon erfasst)",
+    "S. 76 Übungen (schon erfasst)",
+    "S. 77 Lesetext 'Lässt Karl der Große den Himmel einstürzen?' (Irminsul)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Karl und die Bildung",
+     "seite": 74,
+     "textsorte": "Kurzer lateinischer Informationstext (Porträt)",
+     "inhalt": "Karl sorgt dafür, sein Reich nicht nur durch Abwehr der Feinde und Bündnisse, sondern auch durch Förderung der Literatur zu stärken. Da viele Adlige seiner Zeit nicht einmal lesen konnten, übte er das Schreiben. Er legte nachts Wachstafeln ins Bett, um zu lernen, und erhielt viel Lob dafür, dass er antike Bücher sammeln ließ.",
+     "personen": [
+      "Karolus (Karl der Große)",
+      "Adlige seiner Zeit"
+     ],
+     "ort_zeit": "Frankenreich, um 800 n. Chr.",
+     "zeilen": 5,
+     "woerter_latein": 56,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 4,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "nd-Formen (Gerundium/Gerundiv): 6 (arcendis, faciendis, augendis, legendi, scribendis, discendum)",
+      "cum-Satz mit Konjunktiv: 2",
+      "AcI/PPP-Konstruktion (ratus ... esse): 1",
+      "iubere + AcI: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Gerundiv als Attribut (hostibus arcendis, litteris scribendis) als Vorentlastung der Lektion"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Maximam laudem meruit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernvokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, aber mit sechs nd-Formen sofort in die Lektionsgrammatik eingebunden."
+    },
+    {
+     "titel": "Lässt Karl der Große den Himmel einstürzen?",
+     "seite": 77,
+     "textsorte": "Erzählung mit direkter Rede (Sachsenkrieg, Irminsul)",
+     "inhalt": "Karl motiviert seine Soldaten: Die Sachsen müssten mit Waffen zu Bildung und christlichem Glauben geführt werden, bevor ihre Dämonen besiegt seien. Er zieht mit dem Heer zur Irminsul, einer hölzernen Säule, die die Sachsen verehren, und lässt sie fällen. Ein sächsischer Priester warnt, die Säule trage den Himmel. Karl antwortet, sie trage nur den Himmel erfundener Dämonen, er werde Gottes Ruhm vermehren und die Sachsen unterwerfen, falls sie nicht dem Christentum folgen. Nach seiner Rede lässt er die Säule im Beisein der Sachsen fällen.",
+     "personen": [
+      "Karl der Große",
+      "Soldaten Karls",
+      "Sachsen",
+      "sächsischer Priester"
+     ],
+     "ort_zeit": "Sachsen, Ende 8. Jh. n. Chr. (Sachsenkriege)",
+     "zeilen": 20,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 20,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "nd-Formen insgesamt: 13",
+      "Gerundivum mit esse (Verpflichtung/Notwendigkeit): 9 (ducendi sunt, convertendi sunt, superandi sunt, caedendam esse, pugnandum esse, vastandos esse, evertenda est, omittendus est, colenda erit)",
+      "Dativ des Urhebers (nobis, tibi, vobis): 3",
+      "Prädikatives Gerundiv (suscepi gloriam tuendam, caedendam curavit, tradam ... delendam): 3",
+      "AcI: ca. 4",
+      "Konjunktiv (Nebensätze, pugnes/vastes als Aufforderung): ca. 6",
+      "Relativsätze: ca. 5",
+      "Verneinung des Gerundivs (nullo pacto est evertenda): 1"
+     ],
+     "neu_in_diesem_text": [
+      "Gerundivum mit esse (Verpflichtung) und Dativ des Urhebers",
+      "Prädikatives Gerundivum (Zweckangabe/Zustandsangabe)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Sustinet caelum!",
+      "Non patiar."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (humanitas, daemon, ligneus, caedere, pietas)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "190 Wörter, 20 Sätze mit kurzen Redeteilen; die Lektionsgrammatik (Gerundivum) ist extrem dicht (13 nd-Formen), dazu 5 Fußnoten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Karl der Große und die 'Translatio imperii'",
+     "seite": 74,
+     "themen": [
+      "Neugründung des Reiches",
+      "Sachsenkriege",
+      "Kaiserkrönung 800",
+      "Karolingische Renaissance"
+     ],
+     "kernfakten": [
+      "Karl der Große erlangt nach dem Untergang des Westreichs eine Stellung ähnlich der eines römischen Kaisers.",
+      "Er unterwirft die heidnischen Sachsen und zerstört die Irminsul; Verträge sind danach unmöglich, es folgen lange blutige Kriege.",
+      "Er führt auch Kriege in Italien, Spanien und auf dem Balkan und wird 800 in Rom zum Kaiser gekrönt, dem ersten seit 476.",
+      "Im Mittelalter sah man darin die Übertragung des Römischen Reiches an die Franken (Translatio imperii).",
+      "Karolingische Renaissance: Hof in Aachen, Förderung des Lateins als Wissenschafts- und Handelssprache, Sammeln und Abschreiben antiker Schriften, Schriftreform (Minuskel), Klosterschulen."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Informationen zur Irminsul zusammenstellen (Z. 1-11); Begriffe 'wahrer Glaube' und 'heidnischer Aberglaube' den Sachfeldern zuordnen (Z. 12-20).",
+    "Nach dem Lesen: mögliche Reaktionen von Karls Soldaten und Sachsen in Gruppen formulieren; erklären, wie Religion politisch instrumentalisiert wird, weitere Beispiele aus der Geschichte sammeln.",
+    "S. 74: Miniatur beschreiben, Schriftbeispiele antik oder mittelalterlich zuordnen."
+   ],
+   "fortsetzungsgeschichte": "Sprung vom spätantiken Rom (Konstantin) ins frühe Mittelalter (Karl der Große); das Thema 'Römisches Erbe/Translatio imperii' verbindet L62 und L63. Kein fester Figurenkreis.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Gerundivum mit esse als Notwendigkeit ('muss ... werden') übersetzen",
+    "Dativ des Urhebers erkennen",
+    "Prädikatives Gerundiv als Zweck/Zustand übersetzen",
+    "Karls Vorgehen gegen die Sachsen schildern und bewerten",
+    "Erklären, was 'Translatio imperii' bedeutet"
+   ],
+   "gelesene_seiten": [
+    74,
+    77
+   ],
+   "unsicher": "Satzzahlen nach Satzzeichen, bei Redeeinleitungen geschätzt."
+  },
+  {
+   "band": 3,
+   "lektion": 64,
+   "seiten": "86-89",
+   "aufbau": [
+    "S. 86 Einstieg/Sachinformation 'Was ist der Ursprung von allem?' (Naturphilosophen) mit lateinischem Lesestück 'Heraklit - ein Menschenfeind?' und Bildleiste der fünf Naturphilosophen",
+    "S. 87 Wortschatz und Grammatik (schon erfasst)",
+    "S. 88 Übungen (schon erfasst)",
+    "S. 89 Lesetext 'Thales und der Beginn des Denkens'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Heraklit - ein Menschenfeind?",
+     "seite": 86,
+     "textsorte": "Kurze lateinische Anekdote (Einstiegsstück)",
+     "inhalt": "Der Philosoph Heraklit denkt Tag und Nacht darüber nach, was die Ursache aller Dinge ist und ob die Welt von Göttern oder von der Natur geschaffen wurde. Die Menschen und andere Weise beachtet er nicht. Als Weise ihn lachend und spielend mit Kindern sehen, fragen sie, warum er so fröhlich ist. Er antwortet, er sei lieber bei Kindern im Spiel als bei ihnen auf dem Forum.",
+     "personen": [
+      "Heraklit",
+      "andere Weise",
+      "Kinder"
+     ],
+     "ort_zeit": "Ephesos, um 500 v. Chr.",
+     "zeilen": 8,
+     "woerter_latein": 79,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Konjunktiv: ca. 5 (esset, esset, ambularent, factus esset, esset)",
+      "indirekte Frage mit utrum ... an: 1; mit cur: 1",
+      "cum-Satz: 1",
+      "Deponentien: ca. 5 (philosophabatur, loqui, versari, mirantes)",
+      "AcI (rīdēre vīdērunt)/Ac-Konstruktion: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung neuer Wörter (philosophus, philosophari, requirere) fett"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Diēs noctēsque philosophābātur"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernvokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurze Anekdote mit Konjunktiv und Deponentien; Handlung leicht zu verfolgen."
+    },
+    {
+     "titel": "Thales und der Beginn des Denkens",
+     "seite": 89,
+     "textsorte": "Philosophisches Porträt mit Anekdote und direkter Rede",
+     "inhalt": "Menschen unterscheiden sich von den Tieren durch ihr Staunen: Sie fragen, wie Sonne und Mond auf- und untergehen und warum Beben entstehen. Früher führte man alles auf Götter zurück, Thales erkennt als Erster die Natur als Ursache. Weil er aus reiner Wissbegierde denkt, nennen die Griechen solche Leute Philosophen. In einer Anekdote fällt Thales beim Sternebeobachten in einen Brunnen, seine Dienerin lacht ihn aus, er antwortet, nichts sei so schwer wie sich selbst zu erkennen.",
+     "personen": [
+      "Thales",
+      "seine Dienerin (serva)",
+      "Griechen (erwähnt)"
+     ],
+     "ort_zeit": "Milet, um 600 v. Chr.",
+     "zeilen": 22,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 16,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "nd-Formen: 6 (mirando, cogitando x2, cognoscendi, philosophandi, sciendi, causa-Wendungen)",
+      "Verb fieri (fiant, fieri, fit, factum est): 4",
+      "Korrelative: 5 Paare (tot ... quot, tam ... quam, quotiens ... totiens, talis ... qualis, quo ... eo)",
+      "AcI: ca. 5",
+      "Konjunktiv (indirekte Fragen, ut-Sätze): ca. 6 (fiant, sint, spectaret, caderet, videamus)",
+      "Relativsätze: ca. 8",
+      "Deponentien: ca. 3"
+     ],
+     "neu_in_diesem_text": [
+      "fieri (werden, geschehen) als Passiv zu facere",
+      "Korrelative Pronomina und Adverbien (tot-quot, tam-quam, quotiens-totiens, talis-qualis, quo-eo)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Quid tam difficile est quam se ipsum noscere?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (concha, puteus)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "182 Wörter, Satz mit 20 Wörtern, mehrere Korrelativ-Konstruktionen; inhaltlich anspruchsvoll (philosophische Frage), aber durch die Brunnen-Anekdote aufgelockert."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Was ist der Ursprung von allem?",
+     "seite": 86,
+     "themen": [
+      "Beginn der Philosophie",
+      "Naturphilosophen: Thales, Anaximenes, Pythagoras, Heraklit, Demokrit"
+     ],
+     "kernfakten": [
+      "Im 6. Jh. v. Chr. suchen griechische Philosophen Antworten nicht mehr im Mythos, sondern in Beobachtung und Denken.",
+      "Thales gilt als erster Philosoph, er beobachtete Himmelskörper und Magnetsteine.",
+      "Die Naturphilosophen fragen nach dem Urstoff: Wasser (Thales), Luft (Anaximenes), Zahlen (Pythagoras), Feuer (Heraklit), Atome (Demokrit).",
+      "Zum Kapitel 'Die Welt und sich selbst entdecken' (S. 84-85): Bildseiten mit Thales, Sokrates, Epikur, Seneca, Pico della Mirandola und leitende Fragen der antiken Philosophie."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (S. 89): Begriffe zu einem Sachfeld (Z. 1-12) sammeln und erklären, warum sie zu Thales passen; graphische Analyse des Satzgefüges Z. 14f.",
+    "Nach dem Lesen: Trennung von Philosophie und Naturwissenschaft am Text belegen; Antworten der modernen Wissenschaften auf die Fragen in Z. 5-6 recherchieren; 'Erkenne dich selbst' Situationen sammeln; Thales-Aussage auf Karikatur beziehen.",
+    "S. 86: Behauptungen der Naturphilosophen aus heutiger Sicht beurteilen; Fragen formulieren, die Philosophen heute stellen könnten."
+   ],
+   "fortsetzungsgeschichte": "Neuer Themenblock 'Die Welt und sich selbst entdecken' (Philosophie), thematischer Neuanfang nach der Kaiserzeit; keine Figurenfortsetzung. Thales ist Einzelfigur.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "fieri als Passiv zu facere erkennen und richtig übersetzen",
+    "Korrelative Wortpaare (tot-quot, tam-quam, tālis-quālis) übersetzen",
+    "Mit nd-Formen (Gerundium) Formen wie 'cogitando' erkennen",
+    "Thales und die Naturphilosophen mit ihren Lehren nennen",
+    "Eine Anekdote mit direkter Rede nacherzählen"
+   ],
+   "gelesene_seiten": [
+    84,
+    85,
+    86,
+    89
+   ],
+   "unsicher": "Zeilenzählung in der E-Book-Ansicht weicht vom Druck ab; Wörter nach Sätzen gezählt."
+  },
+  {
+   "band": 3,
+   "lektion": 65,
+   "seiten": "90-93",
+   "aufbau": [
+    "S. 90 Einstieg/Sachinformation 'Sokrates revolutioniert die Philosophie' mit lateinischem Dialog 'Sokrates im Gespräch: Welcher Mensch lebt richtig?' und Abschnitt 'Die sokratische Wende'",
+    "S. 91 Wortschatz und Grammatik (schon erfasst)",
+    "S. 92 Übungen (schon erfasst)",
+    "S. 93 Lesetext 'Sokrates und der Sophist: Kann man das Gute lernen?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Sokrates im Gespräch: Welcher Mensch lebt richtig?",
+     "seite": 90,
+     "textsorte": "Kurzer lateinischer Dialog (Frage-Antwort)",
+     "inhalt": "Sokrates fragt, ob ein reicher König glücklich sei. Der Gesprächspartner antwortet, er wisse es nicht, weil er nie mit ihm gesprochen habe; man erkenne Glück nur im Gespräch. Daraus folgt: Er könne nicht sagen, ob der reiche Mann gut oder schlecht ist. Am Ende wird festgestellt, ein schlechter Mensch sei elend, auch wenn er sehr reich ist.",
+     "personen": [
+      "Sokrates",
+      "Gesprächspartner"
+     ],
+     "ort_zeit": "Athen, 5. Jh. v. Chr.",
+     "zeilen": 8,
+     "woerter_latein": 77,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "AcI: 3",
+      "Indirekte Frage (num, utrum ... an): 3",
+      "Deponens: 2 (locutus sum, opinaris)",
+      "Kurze Ellipsen/Dialog-Antworten: 4",
+      "Komparativ/Superlativ: 1 (divitissimus)"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung neuer Vokabeln (scilicet, sapere)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Miser ergō est Archelāus dīvitissimus?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurze Frage-Antwort-Sätze, aber logische Abfolge und indirekte Fragen."
+    },
+    {
+     "titel": "Sokrates und der Sophist: Kann man das Gute lernen?",
+     "seite": 93,
+     "textsorte": "Dialog (Sprecher P. und S.)",
+     "inhalt": "Ein junger Freund von Sokrates möchte beim Sophisten Protagoras lernen. Protagoras bietet ein Gespräch an und lobt, dass Sophisten den Jugendlichen nützliches Wissen vermitteln; Sokrates wendet ein, manche hassen Sophisten. Protagoras erklärt den Hass mit Neid und dem Geld, das sie für ihren Unterricht verlangen. Sokrates fragt, welche Fächer er lehrt, und bittet schließlich um eine Erklärung, was 'virtus' ist.",
+     "personen": [
+      "Protagoras (P.)",
+      "Sokrates (S.)",
+      "junger Freund des Sokrates (erwähnt)"
+     ],
+     "ort_zeit": "Athen, 5. Jh. v. Chr.",
+     "zeilen": 19,
+     "woerter_latein": 184,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 26,
+     "laengster_satz_woerter": 30,
+     "grammatik_im_text": [
+      "Perfektpräsentien (memini, meministi, odērunt, consuevimus): 4",
+      "NcI (docere dicuntur, vexare feruntur): 2",
+      "nd-Formen: 6 (loquendi, docendis, recitandi, scribendi, habendis, agendis)",
+      "Futur II (adiunxerit): 1; Futur I: ca. 4",
+      "Konjunktiv (appetatis, doceas, indirekte Fragen): ca. 4",
+      "Genitivus pretii/qualitatis (tanti pretii, maximi pretii): 2",
+      "AcI mit Infinitiv Futur: 1",
+      "Imperative: 3 (dicite, explica)"
+     ],
+     "neu_in_diesem_text": [
+      "Perfektpräsentien (memini, odi, consuevi)",
+      "NcI bei dicuntur/feruntur"
+     ],
+     "vorgriffe": [
+      "Futur II (adiunxerit) - Zeitpunkt der Einführung ungeprüft"
+     ],
+     "belegstellen_kurz": [
+      "Libenter potestātem vōbīs dō",
+      "Quid est illa 'virtūs'?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "keine Fußnoten; Sprecherwechsel P./S.",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "184 Wörter, dialogisch, Sätze mit bis zu 30 Wörtern; Perfektpräsentien und NcI neu; keine Fußnoten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Sokrates revolutioniert die Philosophie",
+     "seite": 90,
+     "themen": [
+      "Sophisten in Athen",
+      "Sokrates' Methode und Tod",
+      "sokratische Wende"
+     ],
+     "kernfakten": [
+      "Mit der Demokratie entsteht in Athen im 5. Jh. v. Chr. eine neue Epoche: die Sophisten lehren gegen Geld anwendbares Wissen und Redekunst.",
+      "Protagoras: 'Der Mensch ist das Maß aller Dinge' (Relativismus).",
+      "Sokrates will durch Fragen zur Wahrheit finden und regt zum Hinterfragen des eigenen Wissens an.",
+      "399 v. Chr. wird er wegen angeblicher Gottlosigkeit und Verführung der Jugend zum Tod verurteilt und trinkt den Schierlingsbecher.",
+      "Sokratische Wende: Fragen nach dem richtigen Handeln stehen im Zentrum; die sokratische Methode ist der Dialog."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Stellen suchen, an denen Protagoras Bildung als lohnende Investition darstellt (Z. 1-11); Spezialgebiet des Protagoras erschließen (Z. 12-19).",
+    "Nach dem Lesen: Gedanken des jungen Mannes formulieren; Eignung sophistischer Ausbildung für Werbefachleute begründen; Vorstellungen von 'virtus' bei Sokrates und Protagoras diskutieren; Rechtsverständnis des Sokrates erläutern.",
+    "S. 90: Haltung und Mimik auf dem Gemälde beschreiben, Aussage zu Unrecht erleiden/tun einordnen."
+   ],
+   "fortsetzungsgeschichte": "Fortsetzung des Philosophie-Blocks: von den Naturphilosophen (L64) zu Sokrates und den Sophisten; keine Figurenkontinuität, aber thematischer Aufbau (Natur -> Mensch/Ethik).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Perfektpräsentien (memini, odi) mit Präsensbedeutung übersetzen",
+    "NcI bei dicitur/dicuntur übersetzen",
+    "Futur II und Futur I im Dialog unterscheiden",
+    "Sophisten und Sokrates gegenüberstellen",
+    "Einen Dialog mit Sprecherwechsel inhaltlich erfassen"
+   ],
+   "gelesene_seiten": [
+    90,
+    93
+   ],
+   "unsicher": "Satzzählung im Dialog nach Satzzeichen (inkl. Fragesätze); Fußnoten keine auf S. 93 erkennbar."
+  },
+  {
+   "band": 3,
+   "lektion": 66,
+   "seiten": "94-97",
+   "aufbau": [
+    "S. 94 Einstieg/Sachinformation 'Philosophen suchen das Glück: Die Stoiker' mit lateinischer Fabel 'Die Fabel von den hungrigen Hunden' und Abschnitt 'Tipps zur Alltagsbewältigung' (Fabel als Gattung)",
+    "S. 95 Wortschatz und Grammatik (schon erfasst)",
+    "S. 96 Übungen (schon erfasst)",
+    "S. 97 Lesetext 'Man muss philosophieren!' (Seneca an Lucilius)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die Fabel von den hungrigen Hunden",
+     "seite": 94,
+     "textsorte": "Lateinische Fabel (nach Phaedrus)",
+     "inhalt": "Phaedrus erzählt: Niemand kann wirklich glücklich sein, wenn er mit dem Seinen nicht zufrieden ist und aus Gier Dummes tut. Hunde sehen ein Stück Fleisch eines Rindes im Wasser eines Flusses und beschließen, den ganzen Fluss auszutrinken. Sie trinken so viel, dass sie platzen, noch bevor sie das Fressen erreichen.",
+     "personen": [
+      "Phaedrus (Dichter)",
+      "Hunde"
+     ],
+     "ort_zeit": "Fluss, ohne Zeitangabe (Phaedrus, 1. Jh. n. Chr.)",
+     "zeilen": 5,
+     "woerter_latein": 59,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 6,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "NcI (traduntur ... vidisse): 1",
+      "fieri: 1",
+      "Konjunktiv: 2 (rumperentur, contingerent)",
+      "Perfekt/Plusquamperfekt-Formen: 4",
+      "PPP mit Abl. abs.-ähnlicher Verwendung (adductus, contentus): 2",
+      "priusquam-Satz mit Konjunktiv: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung neuer Wörter (contentus) fett"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nēmō vērē beātus fierī potest"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (rumpi)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Klassische kurze Fabel mit Lehre am Anfang; Wortschatz überschaubar, aber priusquam mit Konjunktiv."
+    },
+    {
+     "titel": "Man muss philosophieren!",
+     "seite": 97,
+     "textsorte": "Brief (Seneca an Lucilius), gedankliche Argumentation mit fiktivem Einwand",
+     "inhalt": "Seneca erklärt Lucilius, dass kein Mensch ohne Philosophie glücklich leben kann, weil sie den Geist formt und durch die Stürme des Lebens führt. Gegen den Einwand, Philosophie nütze nichts, wenn alles Schicksal oder Gott oder Zufall bestimme, argumentiert er: In jedem Fall muss man philosophieren. Philosophie lehrt, das Schicksal gelassen zu ertragen, Gott gehorsam zu folgen und Not und Krankheit ohne Zorn und Hass zu tragen. Wer sie kennt, ist glücklich; der Brief endet mit einem Gruß.",
+     "personen": [
+      "Seneca (Briefschreiber)",
+      "Lucilius (Adressat)"
+     ],
+     "ort_zeit": "Rom, 1. Jh. n. Chr.",
+     "zeilen": 25,
+     "woerter_latein": 188,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 16,
+     "laengster_satz_woerter": 35,
+     "grammatik_im_text": [
+      "Verallgemeinernde Relativpronomina/-adverbien (quisquis, quidquid, quaecumque x2, quoquo modo): 5",
+      "Konjunktivischer Relativsatz (quae repetatur, quippe quae ... formet, sunt qui videant): 3",
+      "Konjunktiv in ut-/indirekten/Fragesätzen: ca. 9 (consumamus, feramus, pareamus, patiamur, philosophemur, studuerim)",
+      "Gerundiv/Gerundium (philosophandum est, philosophando): 2",
+      "Futur II (decreverit, cognoveris): 2",
+      "Futur I: ca. 5 (converties x2, saeviet, agemus, potero)",
+      "Deponentien: ca. 4",
+      "Passiv: ca. 5 (tenentur, regitur, repetatur)"
+     ],
+     "neu_in_diesem_text": [
+      "Verallgemeinernde Relativpronomina (quisquis, quidquid, quicumque)",
+      "Konjunktivischer Relativsatz (final/konsekutiv/kausal)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Quidquid id est",
+      "Philosophandum est!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "keine Fußnoten auf der Seite; zwei-teilige Aufgabenstellung vorab",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 5,
+     "begruendung": "188 Wörter, ein Satz mit 35 Wörtern, sehr viele Konjunktive, Futur II und fiktiver Einwand; abstrakte Argumentation ohne Handlung."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Philosophen suchen das Glück: Die Stoiker",
+     "seite": 94,
+     "themen": [
+      "Stoa",
+      "stoische Ruhe",
+      "Seneca",
+      "Fabel (Phaedrus)"
+     ],
+     "kernfakten": [
+      "Nach Sokrates' Tod entstehen in Athen mehrere Philosophenschulen mit eigenen Antworten auf die Frage nach dem glücklichen Leben.",
+      "Die Stoiker (benannt nach der 'bunten Säulenhalle') machen sich von äußeren Umständen und Schicksalsschlägen unabhängig; Ziel ist die stoische Ruhe.",
+      "Nach stoischer Meinung durchdringt göttliche Vernunft alles; wer nach 'virtus' strebt, kann durch ständige Selbstvervollkommnung Glück erreichen.",
+      "Bekannte Stoiker: Kaiser Mark Aurel, vor allem Seneca (Lehrer Neros, Briefe an Lucilius).",
+      "Die Fabel will unterhalten und belehren; typisch sind Einleitung, Handlung, Ergebnis und Lehre; antike Fabeldichter: Aesop (griechisch), Phaedrus (lateinisch)."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (S. 97): Dialogartige Gestaltung des ersten Briefabschnitts am Text belegen (Z. 1-14); stoische Ausdrücke im zweiten Teil sammeln (Z. 15-25).",
+    "Nach dem Lesen: Mittelalterliche Illustration (Glücksrad) beschreiben und mit dem Text vergleichen; Stilmittel 'Personifikation' in Bild und Text belegen; diskutieren, wie der Mensch im Bild gestaltet sein müsste, wenn er ein stoischer Weiser wäre.",
+    "S. 94: nachweisen, dass der lateinische Text eine Fabel ist; Bezug zu Stoikern; Medaille mit Seneca und Sokrates erklären; Mark-Aurel-Zitat erklären."
+   ],
+   "fortsetzungsgeschichte": "Philosophie-Block wird fortgesetzt (L64 Naturphilosophen, L65 Sokrates, L66 Stoa/Seneca); Römer und Griechen wechseln. Keine Figurenkontinuität.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Verallgemeinernde Relativpronomina (quisquis, quidquid, quicumque) übersetzen",
+    "Konjunktivische Relativsätze (finale, konsekutive, kausale Funktion) erkennen",
+    "Futur II erkennen",
+    "Eine Fabel an ihren Merkmalen erkennen",
+    "Die stoische Lehre in eigenen Worten wiedergeben"
+   ],
+   "gelesene_seiten": [
+    94,
+    97
+   ],
+   "unsicher": "Satzzählung nach Satzzeichen; Zeilen entsprechen der Druckzählung (25 Zeilen)."
+  },
+  {
+   "band": 3,
+   "lektion": 67,
+   "seiten": "98-101",
+   "aufbau": [
+    "S. 98 Einstieg/Sachinformation 'Das Glück im Garten: Die Epikureer' mit lateinischer Fabel 'Die Fabel von der Stadtmaus und der Landmaus', Abschnitt 'Griechische Philosophie in Rom' und Aufträgen",
+    "S. 99 Wortschatz und Grammatik (schon erfasst)",
+    "S. 100 Übungen (schon erfasst)",
+    "S. 101 Lesetext 'Glück im Garten Epikurs' (Dialog Cicero - Petros)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die Fabel von der Stadtmaus und der Landmaus",
+     "seite": 98,
+     "textsorte": "Lateinische Fabel (Einstiegsstück mit Illustration)",
+     "inhalt": "Die Landmaus hat die Stadtmaus zum Essen eingeladen, doch die Stadtmaus ist mit dem Essen unzufrieden und lädt sie in die Stadt ein, wo das Essen köstlicher sei. In einem reichen Haus bedrohen Hunde die Mäuse, die Landmaus erschrickt und kehrt zu ihrem einfachen, aber sicheren Landleben zurück: Ein glückliches Leben sei ein sicheres.",
+     "personen": [
+      "Landmaus (mūs rūsticus)",
+      "Stadtmaus (mūs urbānus)"
+     ],
+     "ort_zeit": "Land und Stadt, zeitlos (nach Horaz)",
+     "zeilen": 7,
+     "woerter_latein": 74,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 25,
+     "grammatik_im_text": [
+      "Konjunktivischer Relativsatz (quippe qui dulcissimi sint; quae tuta sit): 2",
+      "Deponentia (fruere, fruar, insecuti sunt): 3",
+      "Imperative: 2 (fruere, veni)",
+      "Futur I: 1 (monstrabo)",
+      "PPP mit aktiver Bedeutung (perterritus, contentus): 2"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung der Lernwörter (monstrabo, insecuti sunt, temperantia, voluptas) durch Fettdruck"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Fruere tū vītā urbānā!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Bildhilfe, Fettdruck, Unterstreichung Stadt/Land",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Bekannter Stoff, kurze Sätze, aber konjunktivische Relativsätze; Hilfe durch Illustration."
+    },
+    {
+     "titel": "Glück im Garten Epikurs",
+     "seite": 101,
+     "textsorte": "Dialog (Cicero C. und Petros P.)",
+     "inhalt": "Der junge Cicero besucht den Garten Epikurs in Athen und fragt Petros, was die Inschrift über dem Tor bedeutet: Gäste bekommen dort Brot und Wasser, so viel sie wollen. Petros erklärt, dass auch der Weise die Lust sucht, aber vernünftig: Manchmal verzichtet er auf Vergnügen, um größere Lust zu gewinnen, so wie Sportler freiwillig Anstrengung auf sich nehmen. Cicero wendet ein, Sorgen und Furcht hindern am Genuss. Petros antwortet, Epikur befreie von der Todesangst: Solange wir leben, ist der Tod nicht da, und wenn er da ist, fühlen wir nichts mehr, weil alles nur aus Atomen besteht.",
+     "personen": [
+      "Cicero (C.)",
+      "Petros (P., Student im Garten Epikurs)",
+      "Epikur (erwähnt)"
+     ],
+     "ort_zeit": "Athen, Garten Epikurs, 1. Jh. v. Chr.",
+     "zeilen": 22,
+     "woerter_latein": 192,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 23,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Potentialis (Konjunktiv Präsens/Perfekt als vorsichtige Möglichkeit): ca. 6 (velim, credat, insequatur, negaveris, intellexeris, dixeris)",
+      "Deliberativ (Frage der Überlegung): 2 (quid dicam? quomodo liberemus?)",
+      "Konjunktiv in ut-/nē-/cum-Sätzen: ca. 6 (adipiscatur, consequantur, sentiat, premamur)",
+      "Deponentia: ca. 8 (utens, insequatur, adipiscatur, consequantur, frui, confitear, intrans)",
+      "Gerundiv (timendum est): 1",
+      "Verallgemeinernd quantumcumque: 1",
+      "AcI: ca. 6",
+      "Futur I Passiv: praebebuntur 1"
+     ],
+     "neu_in_diesem_text": [
+      "Potentialis (vorsichtige Behauptung mit Konjunktiv)",
+      "Deliberativ (Frage der Überlegung)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Hoc libenter cōnfitear!",
+      "Quid dīcam?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 6,
+      "art": "Wortangaben (significare, supra, quantumcumque, recte, spirare, quomodo)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "192 Wörter, 23 Sätze, kürzere Satzlänge (längster 17), aber viele Konjunktive im Hauptsatz (Potentialis, Deliberativ) – eine ungewohnte Verwendung; 6 Fußnoten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Das Glück im Garten: Die Epikureer",
+     "seite": 98,
+     "themen": [
+      "Epikur und die Lust",
+      "Ataraxie",
+      "Götter und Zufall",
+      "Cicero als Vermittler griechischer Philosophie"
+     ],
+     "kernfakten": [
+      "Für Epikur ist die Lust das höchste Gut, aber definiert als Freisein von Schmerz, nicht als möglichst viel Genuss.",
+      "Ziel: weder Sorgen noch Ängste; man wägt Vergnügungen ab, um spätere Schmerzen zu vermeiden.",
+      "Epikureer leben zurückgezogen, fern von Politik, im Garten Epikurs mit Freunden.",
+      "Die Welt entsteht laut Epikur durch Zufall aus Atomen; Götter sind vorhanden, kümmern sich aber nicht um die Welt, daher keine Angst vor göttlichen Strafen.",
+      "Cicero vermittelt griechische Philosophie in lateinischen Schriften und beurteilt Epikurs Lehre eher kritisch, weil sie dem römischen Ideal des aktiven Lebens widerspricht."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: abstrakte Substantive zusammenstellen und deren Verhältnis zueinander vermuten (Z. 1-12); in Z. 13-22 die Grundangst des Menschen erschließen, indem das häufigste Sachfeld bestimmt wird.",
+    "Nach dem Lesen: erläutern, wie der mittelalterliche Buchmaler Epikurs Lehre missversteht; Gemeinsamkeiten von Stoikern und Epikureern herausarbeiten (Vergleich mit Lesetext 66).",
+    "S. 98: 'fabula docet' ergänzen; als Epikureer gegen den Partybesuch argumentieren; Bild und kritisierte Glücksvorstellung beschreiben."
+   ],
+   "fortsetzungsgeschichte": "Philosophie-Block: Stoiker (L66) und jetzt Epikureer (L67) werden direkt verglichen (Aufgabe d); Cicero tritt auf (kommt aus früheren Bänden/Lektionen). Keine feste Figurenkontinuität, aber mit Cicero eine Rückkehr bekannter Person.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Potentialis erkennen und mit 'könnte/dürfte' wiedergeben",
+    "Deliberativ ('Was soll ich sagen?') übersetzen",
+    "Wörter wie offerre, inscribere, sensus über Wortfamilien erschließen",
+    "Epikurs Lehre in eigenen Worten wiedergeben und mit der Stoa vergleichen",
+    "Einen Dialog mit Sprecherwechsel (C./P.) lesen"
+   ],
+   "gelesene_seiten": [
+    98,
+    101
+   ],
+   "unsicher": "Satzzählung nach Satzzeichen; Inschrift im Kasten mitgezählt (11 Wörter)."
+  },
+  {
+   "band": 3,
+   "lektion": 68,
+   "seiten": "102-105",
+   "aufbau": [
+    "S. 102 Einstieg/Sachinformation 'Renaissance - mit der Antike in die Neuzeit' mit Vitruvianischem Menschen, lateinischem Dialog 'Was ist der Mensch?' (Mönch und Student) und Abschnitt 'Humanismus - eine unsterbliche Idee?'",
+    "S. 103 Wortschatz und Grammatik (schon erfasst)",
+    "S. 104 Übungen (schon erfasst)",
+    "S. 105 Lesetext 'Ein großes Wunder: Der Mensch' (Pico della Mirandola, Rede über die Würde des Menschen)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Was ist der Mensch? Ein alter Mönch (M) und ein junger Student (S) unterhalten sich.",
+     "seite": 102,
+     "textsorte": "Kurzer lateinischer Dialog (M./S.)",
+     "inhalt": "Ein Mönch klagt: Der Mensch sei aus Erde gemacht, zu Schuld, Strafe, Mühe und Tod geschaffen und lebe in Armut und Not; nach dem Tod drohe das ewige Feuer. Der Student widerspricht: Gott habe dem Menschen eine einzigartige Würde geschenkt, Seele zum Fühlen und Lieben, Vernunft zum Erkennen der Natur und Menschlichkeit.",
+     "personen": [
+      "Mönch (M.)",
+      "Student (S.)"
+     ],
+     "ort_zeit": "Renaissance (fiktiver Dialog)",
+     "zeilen": 7,
+     "woerter_latein": 76,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "Konjunktiv (dubitaverit, sit, faciamus, sentiamus, amemus, contemplemur, intellegamus): 7",
+      "Konjunktivischer Relativsatz (qua sentiamus, qua contemplemur): 2",
+      "Gerundiv mit esse (timendus est): 1",
+      "Passiv/PPP: ca. 5",
+      "Deliberativ (Quid faciamus?): 1"
+     ],
+     "neu_in_diesem_text": [
+      "Vorentlastung der neuen Wörter (angustiae, singularis, contemplari) durch Fettdruck"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Quid faciāmus?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (spirare)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Gegenüberstellung zweier Haltungen; viele Konjunktive, aber kurze Gedankenschritte."
+    },
+    {
+     "titel": "Ein großes Wunder: Der Mensch",
+     "seite": 105,
+     "textsorte": "Erzählung/Rede (Schöpfungsgeschichte aus Sicht eines Humanisten, mit direkter Rede Gottes)",
+     "inhalt": "Gott hat die Welt schon mit Geistern im oberen und Tieren im unteren Teil bevölkert und möchte ein Wesen, das sein Werk bewundert. Für den Menschen gibt es keinen festen Platz, keine eigene Gestalt und keine besondere Gabe mehr. Deshalb stellt Gott den Menschen in die Mitte der Welt und sagt zu Adam: Er habe keine festgelegte Natur, sondern solle sie nach eigenem Willen innerhalb der Grenzen bestimmen, die für andere Lebewesen gelten. Der Mensch sei weder himmlisch noch irdisch erschaffen, damit er sein eigener Gestalter sei und sich in jede Form bilden könne.",
+     "personen": [
+      "Gott (Deus/pater summus)",
+      "Adam"
+     ],
+     "ort_zeit": "Schöpfung, Erzählung aus Renaissance-Perspektive (Pico della Mirandola, 1486)",
+     "zeilen": 17,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 13,
+     "laengster_satz_woerter": 36,
+     "grammatik_im_text": [
+      "Konjunktivischer Relativsatz (qui ... perspiciat, quae nondum tributa esset x3, quod ... contemplaretur): ca. 5",
+      "Relativer Satzanschluss und Abl. abs. (Quo opere confecto, Qua re): 2",
+      "Vorangestellter Relativsatz (Quam sedem, quas dotes, quam speciem ... habeas): 1",
+      "Verschränkter Relativsatz (mit AcI): 2 (quem magnum miraculum esse ... consentiunt; quae intra fines ... coerceri vides)",
+      "Gerundiv (faciendus est, producendo): 2",
+      "Konjunktiv (circumspiceres, sis, fingas, habeas, possideas, optaveris, malueris): ca. 8",
+      "AcI: ca. 4",
+      "Deponentia: ca. 5 (admiretur, contemplaretur, allocutus est)",
+      "Verallgemeinernd: quicquid 1"
+     ],
+     "neu_in_diesem_text": [
+      "Relativsatz ohne Bezugswort/Voranstellung des Relativsatzes",
+      "Verschränkter Relativsatz (mit AcI bzw. Abl. abs.) und relativer Satzanschluss"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nec te caelestem neque terrenum feci",
+      "tuī ipsīus fictor sīs"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (immortalis, pro)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 5,
+     "begruendung": "190 Wörter, Satz mit 36 Wörtern, mehrfach verschränkte und vorangestellte Relativsätze, abstrakter humanistischer Gedankengang; höchster Schwierigkeitsgrad der Lektionsreihe 60-68."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Renaissance - mit der Antike in die Neuzeit",
+     "seite": 102,
+     "themen": [
+      "Renaissance",
+      "Humanismus",
+      "Pico della Mirandola",
+      "Vitruvianischer Mensch"
+     ],
+     "kernfakten": [
+      "Etwa 1000 Jahre nach dem Fall Westroms kommt es von Italien aus zu einer 'Wiedergeburt' der Antike.",
+      "Das Mittelalter sah den Menschen als sündhaft und erlösungsbedürftig; die Renaissance will ihm seine eigene Würde zurückgeben.",
+      "Programmschrift ist Picos Rede 'Oratio de dignitate hominis' (1486).",
+      "Humanismus: Würde des Menschen im Vordergrund; wichtige Vertreter Petrarca, Erasmus von Rotterdam, Leonardo da Vinci.",
+      "Das neuzeitliche Denken (Menschenwürde, Bildungsideal) fußt bis heute darauf."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (S. 105): erschließen, womit die Welt-Teile vor der Erschaffung des Menschen bevölkert sind (Z. 1-8); erschließen, was Gott dem Menschen nicht gegeben hat und welchen Platz er ihm zuweist (Z. 9-17).",
+    "Nach dem Lesen: griechische und biblische Erschaffung des Menschen mit Picos Version vergleichen; zwei Abbildungen vergleichen; Text als Wegbereiter der Menschenrechte begründen.",
+    "S. 102: Vitruvianischen Menschen recherchieren und als humanistische Schöpfung erklären; Kritik am humanistischen Bildungsideal diskutieren."
+   ],
+   "fortsetzungsgeschichte": "Abschluss des Philosophie-Blocks (Naturphilosophen, Sokrates, Stoa, Epikur, Humanismus); L68 führt von der Antike in die Neuzeit. Keine Figurenfortsetzung; Adam und Gott als biblische Figuren (Bezug zu Band 1, L16).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Relativsatz ohne Bezugswort (qui ... = wer) übersetzen",
+    "Vorangestellten Relativsatz erkennen und mit seinem Bezugswort verbinden",
+    "Verschränkten Relativsatz (mit AcI oder Abl. abs.) analysieren",
+    "Relativen Satzanschluss mit 'Dies/Darauf' übersetzen",
+    "Humanismus und Menschenwürde in eigenen Worten erklären"
+   ],
+   "gelesene_seiten": [
+    102,
+    105
+   ],
+   "unsicher": "Zeilenzahl 17 nach Druckzählung (Zeilen-Markierungen 5, 10, 15)."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 3,
+   "abschnitt": "Die römische Kaiserzeit",
+   "seiten": "78",
+   "art": "Grundwissen",
+   "inhalt": "Überblicksseite zu den Lektionen 59-63 in Kästen: Frühe Kaiserzeit (Julier-Claudier), Mittlere Kaiserzeit (Trajan, Christen; Mark Aurel), Späte Kaiserzeit (Konstantin) und 'Fortleben der Antike - die Karolingische Renaissance'. Reiner Sachtext mit fünf Aufträgen, kein lateinischer Text.",
+   "kernpunkte": [
+    "Prinzipat bleibt unter den Nachfolgern des Augustus bestehen; Kaiser lassen sich vergöttlichen (Caesarenwahn).",
+    "Unter Trajan größte Ausdehnung des Reiches; Christentum breitet sich aus und wird oft verfolgt.",
+    "Mark Aurel: Philosoph auf dem Thron, 'Selbstbetrachtungen', Kriege im Norden, Limes mit Kastellen (Regensburg).",
+    "Konstantin: Toleranzedikt Mailand 313, Staatsreligion unter Theodosius 380, Konstantinopel; Ostreich bis 1453.",
+    "Karl der Große knüpft bewusst an römische Kaiser an: Latein, Bibliothek, Karolingische Minuskel.",
+    "Aufträge: bebilderte Übersicht Julier-Claudier, Warum Christentum bekämpft wurde, Mark-Aurel-Zitat, Theodosius und Olympische Spiele, Aachener Dom."
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Alle Wege führen nach Rom - kein Weg führt an Rom vorbei! (1)",
+   "seiten": "79",
+   "art": "Zusatztext",
+   "inhalt": "Wissen und Vertiefen zu Lektionen 59-63: Schaubild mit Rom in der Mitte und drei Säulen (Kirche, Recht, Sprache). Sachtext, kein lateinischer Lesetext, drei Aufträge, darunter ein lateinischer Rechtsgrundsatz.",
+   "kernpunkte": [
+    "Kirche: Papst in Rom, Latein als Sprache der Kirche, Vatikan veröffentlicht amtliche Texte noch heute auf Latein.",
+    "Recht: Kaiser Justinian ließ im 6. Jh. das römische Recht im Codex Iuris Civilis sammeln; Basis des Bürgerlichen Gesetzbuchs; lateinische Rechtsgrundsätze werden bis heute zitiert.",
+    "Sprache: Latein als einigende Sprache Europas, Grundlage der romanischen Sprachen, Fachbegriffe in Biologie und Medizin.",
+    "Aufträge: Titel päpstlicher Rundschreiben zuordnen, Rechtsgrundsätze (audiatur et altera pars, nulla poena sine lege, ne bis in idem) erschließen, römisches Gesetz über Sachbeschädigung mit heutigem Recht vergleichen."
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Methoden der Satzanalyse: die Einrückmethode",
+   "seiten": "80",
+   "art": "Methode",
+   "inhalt": "Dreistufige Methode zur Analyse langer lateinischer Satzgefüge: Hauptsatz/Nebensätze unterscheiden, Abhängigkeitsgrade (NS 1. und 2. Ordnung) erkennen, Teilsätze durch Einrückung graphisch darstellen. Beispiel ist ein einzelner lateinischer Satz (21 Wörter) aus dem Konstantin-Text. Vier Aufträge, davon zwei auf Lesetext 62 und 63 bezogen.",
+   "kernpunkte": [
+    "Stufe 1: Haupt- und Nebensätze an Einleitungswörtern, Prädikaten erkennen; Teilsätze können durch Nebensätze unterbrochen sein.",
+    "Stufe 2: NS 1. Ordnung hängt vom Hauptsatz ab, NS 2. Ordnung von einem NS 1.",
+    "Stufe 3: HS ganz links, NS jeweils weiter nach rechts eingerückt; Kommata helfen.",
+    "Aufträge: zehn NS-Einleitungen nennen, Satz Z. 15-17 auf S. 83 analysieren, übersetzen, Satzbau vergleichen."
+   ],
+   "lesetext": {
+    "titel": "Beispielsatz zur Einrückmethode (Konstantin)",
+    "seite": 80,
+    "textsorte": "Einzelsatz (Methodenbeispiel)",
+    "inhalt": "Ein langer Satz: Konstantin zieht zur Küste von Troja, um dort eine Stadt zu gründen, von wo Aeneas, der Urheber des römischen Geschlechts, nach Latium geflohen war.",
+    "personen": [
+     "Konstantin",
+     "Aeneas"
+    ],
+    "ort_zeit": "Troja, 4. Jh. n. Chr.",
+    "zeilen": 1,
+    "woerter_latein": 21,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 1,
+    "laengster_satz_woerter": 21,
+    "grammatik_im_text": [
+     "ut-Satz (final), unde-Relativsatz, qui-Relativsatz: 3 Nebensätze"
+    ],
+    "neu_in_diesem_text": [],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Cōnstantīnus profectus est ad lītus Trōiae"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 0,
+     "art": "keine",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 2,
+    "begruendung": "Ein einziger, aber vierfach gegliederter Satz mit drei Nebensätzen verschiedener Ordnung."
+   }
+  },
+  {
+   "band": 3,
+   "abschnitt": "Üben und Vertiefen Lektionen 59-63",
+   "seiten": "81-82",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zwei Seiten mit 15 Aufgaben zu L59-63 in drei Schwierigkeitsstufen (Punkte): Verwechselbares unterscheiden, (Semi-)Deponentien, Genitiv/Ablativ, quidam, Gerund/Gerundiv, nd-Formen, Sachfeld Religion, Karls Kaiserkrönung in zwei Versionen, Konstantin-Sätze. Enthalten sind kurze lateinische Übungstexte (Caligula-Geschichte in 9 Sätzen, Christenverfolger-Rede, 2 Versionen Karl, 6 Sätze Konstantin), aber kein Lesetext.",
+   "kernpunkte": [
+    "Aufgabenarten: Unterscheiden und Übersetzen, Formen bestimmen, Sachfeld, Wortbildung, Sätze analysieren und übersetzen",
+    "Zauberstab-Symbol: Aufgaben zur Wiederholung des Grundwissens; drei Punkte = anspruchsvoll",
+    "Sachbezug: Caligula im Militärlager, Karl der Große als Kaiser, Konstantin und Maxentius"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Justinian, Theodora und das römische Recht",
+   "seiten": "83",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext (Lesen und Vertiefen) über Kaiser Justinian, der das römische Recht zum Corpus Iuris Civilis zusammenfasste, und Kaiserin Theodora, die ihn bei einem Aufstand zum Durchhalten überredet. Vorspann auf Deutsch, vier Aufträge, vier Fußnoten.",
+   "kernpunkte": [
+    "Justinian sammelt Gesetze und erklärt Recht und Gerechtigkeit; Definition: beständiger und dauernder Wille, jedem sein Recht zu geben",
+    "Bei einem Aufstand will Justinian fliehen, Theodora rät zu bleiben: lieber im Purpur sterben",
+    "Aufstand wird niedergeschlagen",
+    "Auftrag: Sachfeld Recht, Theodoras Argumente, Recherche zu Theodora und zur Bedeutung der Kodifizierung"
+   ],
+   "lesetext": {
+    "titel": "Justinian, Theodora und das römische Recht",
+    "seite": 83,
+    "textsorte": "Erzählung mit direkter Rede (Zusatztext)",
+    "inhalt": "Justinian ließ das römische Recht in einem Buch festhalten und erklärte, was Recht und Gerechtigkeit sind. Bei einem Aufstand wollte er fliehen, doch seine Frau Theodora hielt ihn mit einer Rede zurück: Man solle alle Fluchtpläne verwerfen, ein Kaiser dürfe nicht fliehen; sie bleibe, denn der Purpur sei das schönste Leichentuch. Daraufhin blieben sie, das Heer schlug den Aufstand nieder, und Justinian konnte sein Werk vollenden.",
+    "personen": [
+     "Kaiser Justinian",
+     "Kaiserin Theodora",
+     "ein Gefolgsmann"
+    ],
+    "ort_zeit": "Konstantinopel, 6. Jh. n. Chr. (532)",
+    "zeilen": 24,
+    "woerter_latein": 189,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 22,
+    "laengster_satz_woerter": 20,
+    "grammatik_im_text": [
+     "nd-Formen: ca. 7 (tradendum, perficiendi, excipiendos, patienda, servandae, morandum est, fugiendum est)",
+     "Gerundiv mit esse (Notwendigkeit): 2",
+     "Konjunktiv (indirekte Fragen, cum-Sätze, Plusquamperfekt): ca. 8",
+     "Semideponentien/Deponentien: ca. 5",
+     "quidam/cuique: 2",
+     "Imperative: 3",
+     "Prohibitiv (ne cessaveritis): 1"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholung der Gerundivkonstruktionen und des Konjunktivs"
+    ],
+    "vorgriffe": [
+     "Konjunktiv Perfekt als Verbot (ne cessaveritis)"
+    ],
+    "belegstellen_kurz": [
+     "Iūstitia est cōnstāns voluntās"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 4,
+     "art": "Wortangaben (constans, cuique, purpura, vestis ferialis)",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "189 Wörter, 24 Zeilen, Satz mit 20 Wörtern; viele nd-Formen und Konjunktive, aber klare Handlung und Hilfen."
+   }
+  },
+  {
+   "band": 3,
+   "abschnitt": "Die Welt und sich selbst entdecken (Kapiteleinstieg)",
+   "seiten": "84-85",
+   "art": "Einstieg",
+   "inhalt": "Zwei Bildseiten als Einstieg in den neuen Block Lektionen 64-68 (Philosophie): Köpfe und Zitate zu Thales ('Was ist der Ursprung?'), Sokrates ('Ich weiß, dass ich nichts weiß'), Epikur ('Strebe nach Lust - aber vermeide ein böses Erwachen'), Seneca ('Das Glück liegt in der Gelassenheit', 'Philosophie ist dein Kompass') und Pico della Mirandola ('Gott hat den Menschen in die Mitte der Welt gestellt'). Dazu Bildlegende, Einleitungstext und zwei Aufträge.",
+   "kernpunkte": [
+    "Antike Philosophen stellen Fragen: Woraus ist die Welt gemacht? Was ist der Mensch? Was ist das Gute? Wie wird man glücklich?",
+    "Aufträge: Begriffe 'Ethik' und 'Physik' recherchieren und den Philosophen zuordnen; Mindmap zu jedem Philosophen während der Lektüre erstellen",
+    "Bildlegende: Thales, Sokrates, Epikur, Seneca, Pico della Mirandola, Holzschnitt 'Mensch lässt Weltbild hinter sich'"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Die Anfänge des Denkens",
+   "seiten": "106",
+   "art": "Grundwissen",
+   "inhalt": "Zusammenfassende Kastenseite zu den Lektionen 64-68: Naturphilosophen, Sokrates, Stoa, Epikur, Humanismus und Renaissance. Reiner Sachtext mit fünf Aufträgen, kein lateinischer Text.",
+   "kernpunkte": [
+    "Naturphilosophen suchen den Urstoff (Wasser, Luft, Zahlen, Atome, vier Elemente); Aristoteles: Philosophie entsteht aus dem Sich-Wundern.",
+    "Sokrates stellt den Menschen und die Frage nach dem Guten ins Zentrum; Todesurteil, Delphisches Orakel.",
+    "Stoa: Glück durch Unabhängigkeit von äußeren Bedingungen, Schicksal annehmen; Epikur: Lust als Freisein von Schmerz, Götter ohne Einfluss, keine Angst vor dem Tod.",
+    "Humanismus/Renaissance: Wiedergeburt der Antike im 15. Jh., Würde des Menschen; Thomas-Morus-Zitat.",
+    "Aufträge: Sich-Wundern erläutern, Sokrates-Orakel, stoische Gelassenheit im Alltag, 'do ut des' vs. Epikur, Thomas Morus."
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Alle Wege führen nach Rom - kein Weg führt an Rom vorbei! (2)",
+   "seiten": "107",
+   "art": "Zusatztext",
+   "inhalt": "Wissen und Vertiefen zu Lektionen 64-68: Rom als Mitte mit vier Säulen (Kunst, Philosophie, Literatur, Wissenschaft). Sachtext, kein lateinischer Text; vier Aufträge, u. a. zur Fabel 'Wolf und Lamm' und zur Menschenwürde im Grundgesetz.",
+   "kernpunkte": [
+    "Kunst/Architektur orientieren sich über Jahrhunderte an antiken Vorbildern (Renaissance, Barock, Klassik).",
+    "Philosophie: Fragen nach Glück, richtigem Leben, bestem Staat prägen das europäische Denken, besonders in der Ethik.",
+    "Literatur: antike Gattungen (Lyrik, Drama, Fabel) werden fortgeführt.",
+    "Wissenschaft: Naturwissenschaften und Medizin fußen auf griechischen Grundlagen.",
+    "Auftrag: Fabel Wolf und Lamm bei Aesop, Luther, Lessing, Arntzen vergleichen; Würde des Menschen im Grundgesetz ableiten."
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Internetrecherche für Profis",
+   "seiten": "108",
+   "art": "Methode",
+   "inhalt": "Methodenseite mit Tipps zur Internetrecherche: Informationsquellen prüfen (Checkliste) und Urheberrechte beachten (Lizenzen, Creative Commons). Zwei Aufträge. Kein lateinischer Text.",
+   "kernpunkte": [
+    "Zuverlässigkeit prüfen: Redaktion, Quellenangaben, Abgleich mit anderen Quellen.",
+    "Urheberrechte: freie Verfügbarkeit heißt nicht freie Nutzung; Lizenzinformationen, 'public domain', Creative Commons mit Namensnennung des Urhebers.",
+    "Aufträge: Tipps auf S. 107 anwenden, eigene Tricks austauschen."
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Üben und Vertiefen Lektionen 64-68",
+   "seiten": "109-110",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zwei Seiten mit 16 Aufgaben zu L64-68: Sachfeld Erinnerung, Fremdwörter, fieri-Formen, korrelative Sätze, Anaxagoras-Anekdote, Wortfamilien, Relativpronomina, stoische Sätze, 'Herkules am Scheideweg', 'Schaut hin' (Naturphilosophen), Doppeldeutigkeit (probare), Sinnsprüche, Erasmus, abschließend Rätsel (Quidquid agis, prudenter agas). Kurze lateinische Übungstexte, aber kein Lesetext.",
+   "kernpunkte": [
+    "Aufgabenarten: Formen bestimmen, Wortbildung, Übersetzen, Zuordnen von Sätzen zu Denkschulen, Interpretieren",
+    "Inhaltsbezug: Anaxagoras und die Sonne, Herkules zwischen Voluptas und Virtus, Naturphilosophen-Zitate",
+    "Dreistufige Punktesystematik (1-3 Punkte), Zauberstab für Wiederholung"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Die drei Königreiche des Carl Linné",
+   "seiten": "111",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext (Lesen und Vertiefen) aus Linnés 'Systema naturae': Die Natur wird in drei Reiche eingeteilt (Steine, Pflanzen, Tiere), mit Fragen nach Ursprung und Fortpflanzung. Der Text zieht am Ende eine aus heutiger Sicht überraschende Folgerung (alle Lebewesen wurden zugleich von einem Schöpfer geformt). Vorspann deutsch, drei Aufgaben, drei Fußnoten, Lehnwörter kursiv.",
+   "kernpunkte": [
+    "Linné teilt die Natur in regnum lapideum, vegetabile, animale",
+    "Pflanzen und Tiere haben Geschlecht; Nachkommen gleichen den Eltern",
+    "Folgerung: Alles wurde zugleich von einem Schöpfer geschaffen (später von Darwin korrigiert)",
+    "Aufträge: kursive Wörter erschließen, Textstelle zur Abbildung nennen, Linnés Irrtum erläutern"
+   ],
+   "lesetext": {
+    "titel": "Die drei Königreiche des Carl Linné",
+    "seite": 111,
+    "textsorte": "Wissenschaftlicher Sachtext (Naturforschung)",
+    "inhalt": "Der Text beschreibt die unüberschaubare Vielfalt der Natur und die Versuche gelehrter Männer, sie zu ordnen. Die Welt wird in drei Reiche geteilt: Steine wachsen, Pflanzen wachsen und leben, Tiere wachsen, leben und empfinden. Alles Lebendige hat ein Geschlecht und bekommt Nachkommen, die den Eltern ähneln. Daraus schließt der Autor, dass alle Lebewesen von Anfang an gleich waren und zugleich von einem Schöpfer geformt wurden.",
+    "personen": [
+     "Carl von Linné (Autor)",
+     "gelehrte Männer (erwähnt)"
+    ],
+    "ort_zeit": "18. Jh. (Systema naturae)",
+    "zeilen": 26,
+    "woerter_latein": 182,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 20,
+    "laengster_satz_woerter": 18,
+    "grammatik_im_text": [
+     "nd-Formen: 4 (ordinandi, negandum est, putandum est, credendum est)",
+     "Verallgemeinernde Relativpronomina: 3 (quamcumque, quidquid, quaecumque)",
+     "NcI (feruntur): 1",
+     "fieri/fiunt: 3",
+     "Korrelatives ut ... : Vergleichssätze, mehrere",
+     "Gerundiv mit esse (Notwendigkeit): 3",
+     "Fremdwörter/ Lehnwörter kursiv: ca. 10"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholung von Gerundiv mit esse, fieri, verallgemeinernden Relativpronomina"
+    ],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Mundus totus est divisus in regna tria"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 3,
+     "art": "Wortangaben (dividere, quomodo, leo); kursive Lehnwörter",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "182 Wörter; viele Wiederholungsphänomene, fachsprachlich, aber mit kursiven Fremdwörtern gestützt."
+   }
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Hauptlesetexte (S+3) Wortzahlen L60-68: 192, 179, 182, 190, 182, 184, 188, 192, 190; Mittel ca. 187; Spanne nur 179-192 (alle gezählt).",
+   "Längster Satz je Hauptlesetext: 31, 16, 37, 16, 20, 30, 35, 17, 36 Wörter; die Maxima liegen in L60, L62, L66 und L68 (31-37), in L61, L63, L67 ist es 16-17.",
+   "Satzzahlen der Hauptlesetexte: ca. 15, 20, 11, 20, 16, 26, 16, 23, 13. Die Wortzahl bleibt gleich, die Satzlänge schwankt stark (Dialoge und Handlung kurze Sätze, Briefe/Abhandlung lange).",
+   "Fußnoten je Hauptlesetext: 3, 4, 3, 5, 2, 0, 0, 6, 2 (Summe 25, Mittel 2,8); L65 und L66 haben keine Fußnoten.",
+   "Lateinische Einstiegsstücke (S): 70, 85, 78, 56, 79, 77, 59, 74, 76 Wörter; hinzu kommen Zusatzlesetexte S. 83 (189 Wörter) und S. 111 (182 Wörter).",
+   "Textsorten: Briefwechsel (L60), Wunderbericht (L61), Gründungserzählung (L62), Sachsenkrieg-Erzählung (L63), Philosophen-Porträt mit Anekdote (L64), Dialog (L65), Brief (L66), Dialog (L67), Schöpfungsrede (L68). Mehrere Hauptlesetexte sind Dialoge oder Briefe (L60, L65, L66, L67).",
+   "Grammatiklast: nd-Formen kommen ab L62 in jedem Lesetext vor (12, 13, 6, 6, 2, 1, 2; L67 nur 1 Gerundivum). Konjunktiv ist durchgehend dicht (L60 ca. 10, L61 ca. 5, L62 ca. 8, L63 ca. 6, L64 ca. 6, L65 ca. 4, L66 ca. 9, L67 ca. 6, L68 ca. 8).",
+   "Hilfen: Alle Lesetexte haben deutsche Einleitung und Aufgaben (a-e) vor/nach dem Text; die Fußnoten sind Wortangaben, keine Übersetzungen."
+  ],
+  "spruenge": [
+   "L62: Satz mit 37 Wörtern und 12 nd-Formen (Gerundium/Gerundiv) bei 182 Wörtern in nur 11 Sätzen.",
+   "L66: Seneca-Brief ohne Fußnoten, 35-Wörter-Satz, viele Konjunktive und Futur II; abstrakte Argumentation.",
+   "L68: Schöpfungsrede mit 36-Wörter-Satz, vorangestellten und verschränkten Relativsätzen; höchste Satz- und Gedankendichte der Reihe.",
+   "L67 bleibt formal leichter (längster Satz 17, kurze Dialogsätze), weicht aber durch Potentialis/Deliberativ ungewohnt von den Hauptsatzformen ab."
+  ],
+  "meinung": [
+   "Als Meinung: Die Wortzahl ist über L60-68 konstant, der Schwierigkeitsanstieg entsteht über Satzlänge, Konjunktiv-Gebrauch und Abstraktion, nicht über die Textlänge.",
+   "Als Meinung: Die Reihe ist für ein Kind (Klasse 8/9) anspruchsvoll: L62, L66 und L68 sind die härtesten, L61, L63 und L67 relativ zugänglich.",
+   "Als Meinung: Die Zusatztexte (S. 83 Justinian, S. 111 Linné) wiederholen die Lektionsgrammatik und eignen sich als Übungs- oder Prüfstoff.",
+   "Als Meinung: Die Fußnotendichte sinkt in der Philosophiereihe (L64-L68: 2, 0, 0, 6, 2), obwohl die Texte abstrakter werden; für selbständiges Lernen fehlen Hilfen in L65 und L66."
+  ]
+ }
+}

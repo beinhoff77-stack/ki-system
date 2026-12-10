@@ -1,0 +1,1894 @@
+{
+ "band": 2,
+ "bereich": "Lektionen 26-37, Buchseiten 8-75",
+ "lektionen": [
+  {
+   "band": 2,
+   "lektion": 26,
+   "seiten": "12-15",
+   "aufbau": [
+    "S. 12 Sachinformation 'Anfang gut, alles gut?' mit kurzem lateinischem Dialog und Bild (Samnitische Krieger, Janus-Münze)",
+    "S. 13 Wortschatz und Grammatik (schon erfasst)",
+    "S. 14 Übungen (schon erfasst)",
+    "S. 15 Lesetext 'Was macht Rom stark?' mit Einleitung, Auftraegen a-e und Bild (Hochzeit Mars und Venus)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Zwei Senatoren unterhalten sich (Einstiegsstück)",
+     "seite": 12,
+     "textsorte": "Kurzer Dialog zweier Senatoren",
+     "inhalt": "Ein Senator lobt, dass die Römer lange durch Kriege Ansehen gewonnen und viele Feinde besiegt haben. Der andere hält dagegen, dass Kriege auch Ehre und Ruhm, aber ebenso grosse Muehen gebracht haben, und fragt, warum man nicht eher den Frieden pflegt und den Janustempel schliesst.",
+     "personen": [
+      "zwei Senatoren"
+     ],
+     "ort_zeit": "Rom, Republik",
+     "zeilen": 4,
+     "woerter_latein": 48,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 6,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "Perfekt: 4 Formen (auximus, gessērunt, vīcērunt, dedērunt)",
+      "Praesens/Fragesaetze mit cur: 2 Fragen"
+     ],
+     "neu_in_diesem_text": [
+      "Vokabeln der Lektion fett hervorgehoben (auctoritas, miles, hostis, gerere, alius u.a.) - keine neue Grammatik"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der neuen Woerter, deutsche Einleitung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Sehr kurz, nur Perfekt und Praesens, Vokabeln im Fettdruck."
+    },
+    {
+     "titel": "Was macht Rom stark?",
+     "seite": 15,
+     "textsorte": "Gespraech/Dialog zweier Roemer mit eingebetteter Erzaehlung (Romulus, Numa)",
+     "inhalt": "Cornelius meint, Rom habe seine Macht von den Vorfahren: Aeneas war fromm, Romulus gruendete die Stadt, kaempfte viel und wurde im Sturm entrueckt, die Goetter nahmen ihn auf; also lieben die Goetter den kriegerischen Geist. Fabius widerspricht mit anderer Sage: Senatoren toeteten Romulus, danach kam Numa, der Frieden, Gottesdienst und gute Sitten lehrte und den Janustempel schloss. Cornelius schliesst, Rom bestehe, wenn man solche Sitten pflegt.",
+     "personen": [
+      "Cornelius",
+      "Fabius",
+      "Romulus",
+      "Aeneas",
+      "Numa"
+     ],
+     "ort_zeit": "Roemische Fruehzeit (Sagenzeit) in der Erzaehlung; Gespraech in der Republik",
+     "zeilen": 24,
+     "woerter_latein": 184,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 19,
+     "laengster_satz_woerter": 36,
+     "grammatik_im_text": [
+      "Perfekt: ca. 20 Formen (fuerunt, condidit, auxit, gessit, dixerunt, sustulerunt ...)",
+      "Futur I: 3 (claudemus, colemus, stabit)",
+      "Futur II: 2 (fecerimus, redierint)",
+      "Infinitiv: ca. 7 (gerere, parere, colere, diligere, gaudere, posse ...), AcI ca. 3",
+      "e-Deklination: res, fides, acie, die (ca. 8 Formen)",
+      "u-Deklination: exercitus, manus, vultu (ca. 4 Formen)",
+      "Relativsatz/Relativpronomen: cui 3x, qui 1x"
+     ],
+     "neu_in_diesem_text": [
+      "e-Deklination (res, fides, acie, die)",
+      "u-Deklination (exercitus, manus, vultu, cultum)"
+     ],
+     "vorgriffe": [
+      "Futur II in Si-Satz (fecerimus, redierint) - falls laut Bestand fuer Band 2 nicht frueher gelernt, Vorgriff; nicht geprueft"
+     ],
+     "belegstellen_kurz": [
+      "Si pacem cum omnibus hostibus fecerimus",
+      "Numa ... severo vultu ad populum dixit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (ab initio, bellicus, ipse, severus), Zeilenzaehlung, Einleitung, Bild",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "184 Woerter in 24 Zeilen mit sehr langem Schlusssatz (Numa-Rede), Futur II und AcI, aber Sprechernamen und kurze Saetze am Anfang tragen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Anfang gut, alles gut?",
+     "seite": 12,
+     "themen": [
+      "Roms Staerken",
+      "Militaer und Krieg",
+      "Janustempel",
+      "Numa Pompilius"
+     ],
+     "kernfakten": [
+      "Roemische Autoren fuehren Roms Weltmacht auf die Tugend der Vorfahren zurueck.",
+      "Neben Kriegsfaehigkeit war Zusammenleben durch Gesetze, Religion und Verlaesslichkeit wichtig.",
+      "Numa Pompilius, zweiter Koenig, soll Religion gefoerdert und den Janustempel errichtet haben.",
+      "Tueren des Tempels offen = Krieg, geschlossen = Frieden; Nero-Muenze zeigt ihn geschlossen.",
+      "Fresko samnitischer Krieger, 3. Jh. v. Chr."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Begriffe aus dem Sachfeld Militaer/Krieg sammeln (Z. 1-16)",
+    "Friedliche Werte aus Z. 17-23 sammeln",
+    "Nachweisen, dass Cornelius und Fabius dieselbe Auffassung vertreten wie Ennius (Verweis Ue 10)",
+    "Abbildung (Mars und Venus) deuten",
+    "Gruppenarbeit: Eigenschaften guter Buerger heute diskutieren"
+   ],
+   "fortsetzungsgeschichte": "Kein Fortsetzungsfaden aus Band 1; Dialog zweier Roemer. Cornelius ist aus der Einleitung bekannt; nicht offen, aber mit Frage nach dem Staat, die L27 aufgreift.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Substantive der e-Deklination (res, dies, fides) in allen Kasus bestimmen und uebersetzen",
+    "Substantive der u-Deklination (exercitus, manus, domus) deklinieren",
+    "Einen Dialog mit Perfekt, Futur und Infinitiven uebersetzen",
+    "Zwei Sagenversionen (Romulus) inhaltlich vergleichen"
+   ],
+   "gelesene_seiten": [
+    12,
+    15
+   ],
+   "unsicher": "Satzzahl ca. (Zitate unterschiedlich segmentierbar); Vorgriffe nicht gegen Band-1-Bestand geprueft."
+  },
+  {
+   "band": 2,
+   "lektion": 27,
+   "seiten": "16-19",
+   "aufbau": [
+    "S. 16 Sachinformation 'Es lebe die Republik!' mit Muenzbild, kurzem lateinischem Stueck, Lictor-Statue, 3 Auftraegen",
+    "S. 17 Wortschatz und Grammatik (schon erfasst)",
+    "S. 18 Uebungen (schon erfasst)",
+    "S. 19 Lesetext 'Freiheit fuer Rom!' mit Einleitung, Auftraegen a-e, Bueste des Brutus"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Brutus - ein Dummkopf?",
+     "seite": 16,
+     "textsorte": "Kurze Erzaehlung mit Rede",
+     "inhalt": "Lucius Iunius, Neffe des Koenigs Tarquinius, wird von den Buergern fuer dumm gehalten und deshalb Brutus genannt. Auch der Koenig lacht ueber ihn und meint, Brutus werde ihn nie aus der Herrschaft vertreiben. Doch der Koenig hatte uebersehen, dass Brutus Buerger und Koenig laengst taeuschte.",
+     "personen": [
+      "Lucius Iunius Brutus",
+      "Tarquinius (Koenig)",
+      "Buerger"
+     ],
+     "ort_zeit": "Rom, Ende der Koenigszeit",
+     "zeilen": 6,
+     "woerter_latein": 68,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Imperfekt: ca. 7 (ridebant, putabant, ridebat, dicebat, fallebat, erat ...)",
+      "Futur I: 3 (poteris, pelles, adiuvabunt)",
+      "AcI: 3 (eum ... scire/intellegere; te ... intellegere)",
+      "Plusquamperfekt: 1 (intellexerat)"
+     ],
+     "neu_in_diesem_text": [
+      "Fett markierte Lernwoerter der Lektion (civis, pellere, numquam, adiuvare, fallere, publicus ...)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nihil intellegis, Brute"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter, deutscher Sachtext daneben",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz, bekannte Tempora, AcI und Futur."
+    },
+    {
+     "titel": "Freiheit fuer Rom!",
+     "seite": 19,
+     "textsorte": "Rede (Brutus) mit Zwischenruf und Antwort",
+     "inhalt": "Brutus erklaert dem Volk, er habe sich bisher dumm gestellt, um vor dem Koenig sicher zu sein; in Wahrheit seien die Roemer die Dummen, weil sie sich von einem Tyrannen beherrschen lassen, waehrend Gesetze und Sitten untergehen. Er erinnert an eine Prophezeiung der Goetter, dass die Roemer Herren der Welt sein sollen. Ein Zuhoerer fragt, wie man sich befreien koenne; Brutus antwortet, der Staat sei Sache des Volkes, mit gemeinsamer Hilfe wuerden sie den Koenig und seine Soehne vertreiben und dann Gesetze und Sitten wiederherstellen.",
+     "personen": [
+      "Lucius Iunius Brutus",
+      "ein Zuhoerer",
+      "roemische Buerger",
+      "Koenig Tarquinius Superbus (erwaehnt)"
+     ],
+     "ort_zeit": "Rom, Versammlung, 509 v. Chr. (Ende der Koenigszeit)",
+     "zeilen": 20,
+     "woerter_latein": 196,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 29,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "Passiv Praesens: ca. 8 (reprehendor, ridear, tolluntur, perduntur, regeris, regitur, opprimimur, claudimini u.a.)",
+      "Passiv Imperfekt: ca. 4 (reprehendebaris, ridebaris, fallebamur, regebatur)",
+      "Passiv Futur: ca. 5 (ridebiris, liberabimur, liberabimini, adiuvabor, regetur ...)",
+      "Imperativ Passiv: 3 (claudimini, torquemini, necamini)",
+      "AcI: ca. 5",
+      "Perfekt: ca. 8"
+     ],
+     "neu_in_diesem_text": [
+      "Passiv Praesens, Imperfekt, Futur (a-/e-/kons. Konjugation) - gesamte Passiv-Lektionsgrammatik",
+      "Handelnder mit a/ab + Ablativ (a vobis, a rege)"
+     ],
+     "vorgriffe": [
+      "Infinitiv Praesens Passiv (servari, regi) im AcI",
+      "Priusquam + dicam (Konjunktiv/Futur) - nicht sicher",
+      "Imperativ Passiv (claudimini u.a.)",
+      "Infinitiv Perfekt Aktiv (promisisse, dixisse)"
+     ],
+     "belegstellen_kurz": [
+      "Res publica res populi",
+      "Lex tolluntur, mores perduntur"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (quomodo, ipsi), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "196 Woerter, viele Passivformen in allen Zeiten dicht gedraengt, Redestil mit Fragen und Imperativen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Es lebe die Republik!",
+     "seite": 16,
+     "themen": [
+      "Brutus und Vertreibung der Koenige",
+      "Republik",
+      "Prinzipien der Republik"
+     ],
+     "kernfakten": [
+      "rex/regnum galten als Schimpfwoerter",
+      "Brutus vertrieb Tarquinius Superbus und wurde erster Konsul",
+      "Prinzipien: Kollegialitaet (zwei Amtstraeger) und Annuitaet (ein Jahr)",
+      "Konsuln begleitet von Liktoren mit fasces",
+      "Diktator nur in Notlage und hoechstens ein halbes Jahr"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Begriffe Staat/Herrschaft sammeln (Z. 1-12)",
+    "Passivformen mit Negationswoertern aus Z. 13-20 heraussuchen und Tempus bestimmen",
+    "Prophezeiung aus Vers 9-11 einem Helden der Unterwelt zuordnen",
+    "Aussage res publica res populi erklaeren",
+    "Charakterisierung des Brutus herausarbeiten und mit der Bueste vergleichen"
+   ],
+   "fortsetzungsgeschichte": "Springt von Roms Staerken (L26) zum Beginn der Republik; Brutus ist neue Hauptfigur. Text endet mit Aussicht auf Wiederherstellung von Gesetzen (offen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Passivformen im Praesens, Imperfekt und Futur erkennen und uebersetzen",
+    "Aktiv- und Passivsaetze ineinander umformen",
+    "Handelnden mit a/ab + Ablativ erkennen",
+    "Die Bedeutung von res publica erklaeren"
+   ],
+   "gelesene_seiten": [
+    16,
+    19
+   ],
+   "unsicher": "Satzzahl ca.; Vorgriffe nicht gegen Bestand abgeglichen."
+  },
+  {
+   "band": 2,
+   "lektion": 28,
+   "seiten": "20-23",
+   "aufbau": [
+    "S. 20 Sachinformation 'Eine Republik mit Magenschmerzen' (Staendekaempfe, Fabel des Menenius) mit Mosaik, lateinischem Klagetext des Sicinius, 4 Auftraegen",
+    "S. 21 Wortschatz und Grammatik (schon erfasst)",
+    "S. 22 Uebungen (schon erfasst)",
+    "S. 23 Lesetext 'Coriolan - ein Verraeter?' mit Einleitung, Auftraegen a-f, Gemaelde"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der Plebejer Sicinius klagt an",
+     "seite": 20,
+     "textsorte": "Klagerede in Ich-Form",
+     "inhalt": "Ein plebejischer Soldat zeigt seine Wunden: Er hat tapfer gekaempft, den Patriziern gehorcht und sein Versprechen gehalten, doch waehrend er im Feld stand, wurde sein Acker nicht bestellt und sein Besitz aufgebraucht. Jetzt leidet er mit den Seinen Hunger und hat keine Freiheit, nur Knechtschaft.",
+     "personen": [
+      "Sicinius (plebejischer Soldat)"
+     ],
+     "ort_zeit": "Rom, fruehe Republik, Zeit der Staendekaempfe",
+     "zeilen": 7,
+     "woerter_latein": 66,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Perfekt: ca. 7 (pugnavi, fui x2, timui, tenui, parui, defendi, potui)",
+      "Passiv Imperfekt: 2 (colebantur, perdebantur), Passiv Praesens: 1 (opprimimur)",
+      "Plusquamperfekt: 1 (promiseram)",
+      "Lernwoerter fett: fortis, honestus, neque ... neque, nobilis, patricius"
+     ],
+     "neu_in_diesem_text": [
+      "fortis und honestus als neue Adjektive (Fettdruck)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Spectate vulnera mea!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze, parallele Saetze, bekannte Tempora."
+    },
+    {
+     "titel": "Coriolan - ein Verraeter?",
+     "seite": 23,
+     "textsorte": "Erzaehlung mit zwei Reden (Coriolan, Mutter)",
+     "inhalt": "Coriolan steht mit dem Volskerheer vor Rom und droht, die Stadt zu zerstoeren und die Roemer mit seinem Schwert zu bestrafen. Als Soldaten melden, die roemischen Frauen seien ins Lager gekommen, erkennt er unter ihnen seine Mutter. Sie verlangt, er solle erst sagen, ob er als Feind oder Sohn kommt, und erinnert ihn an seine Heimat; ihre Worte und die Traenen bewegen ihn zum Abzug.",
+     "personen": [
+      "Coriolan",
+      "seine Mutter",
+      "roemische Frauen",
+      "Volsker",
+      "ein Begleiter"
+     ],
+     "ort_zeit": "Vor den Mauern Roms, fruehe Republik (5. Jh. v. Chr.)",
+     "zeilen": 27,
+     "woerter_latein": 189,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 31,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Demonstrativpronomen hic: ca. 12 Formen (haec, hos, hanc, hoc, hac, his ...)",
+      "Demonstrativpronomen ille: ca. 6 Formen (illa, illae, illam, ille, illis)",
+      "Passiv: 3 (vincemini, necabuntur, ducuntur), Infinitiv Passiv movēri 1",
+      "Futur I: ca. 5 (poteritis, necabuntur, exstinguam, erit)",
+      "Imperativ: 4 (spectate x2, consiste, verte)",
+      "Perfekt: ca. 10"
+     ],
+     "neu_in_diesem_text": [
+      "hic, haec, hoc",
+      "ille, illa, illud",
+      "Possessivpronomen vester/vestri (Aufgabe c)"
+     ],
+     "vorgriffe": [
+      "AcI mit Infinitiv Perfekt Aktiv (feminas ... invasisse) - Inf. Perf. Aktiv ggf. frueher gelernt",
+      "Priusquam + Indikativ",
+      "Infinitiv Praesens Passiv moveri"
+     ],
+     "belegstellen_kurz": [
+      "Tum Roma erit profecto altera Troia!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (invadere), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "189 Woerter, ueberwiegend kurze Saetze in direkter Rede; Demonstrativa gehaeuft."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Eine Republik mit Magenschmerzen",
+     "seite": 20,
+     "themen": [
+      "Staendekaempfe",
+      "Patrizier und Plebejer",
+      "Fabel des Menenius Agrippa",
+      "Volkstribunen"
+     ],
+     "kernfakten": [
+      "Zuerst hatten nur Patrizier Aemter und Senat",
+      "Plebejer leisteten Kriegsdienst, verschuldeten sich und verweigerten sich schliesslich (Auszug auf den Heiligen Berg)",
+      "Menenius Agrippa soll sie mit der Fabel vom Magen und den Gliedern zur Rueckkehr bewegt haben",
+      "Zugestaendnis: Plebejer durften Volkstribunen waehlen",
+      "Staendekonflikt flammte spaeter wieder auf"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Warum will Coriolan Rache? (Z. 2-5)",
+    "Satz Z. 15-17 uebersetzen, Vermutung zum Fortgang",
+    "vester statt noster erklaeren",
+    "Anspielung auf Troja erklaeren",
+    "Umstimmung Coriolans erklaeren",
+    "Diskussion: War die Entscheidung richtig?"
+   ],
+   "fortsetzungsgeschichte": "Neue Figur (Coriolan) aus der fruehen Republik; kein Rueckgriff auf Brutus, aber Fortsetzung der Spannungen innerhalb Roms (Staendekampf). Text endet mit Abzug des Heeres (geschlossen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "hic und ille in allen Kasus erkennen und uebersetzen",
+    "Wortschatz mit uebertragener Bedeutung unterscheiden",
+    "Die Staendekaempfe in drei Saetzen erklaeren",
+    "Einen Dialog mit Demonstrativpronomen uebersetzen"
+   ],
+   "gelesene_seiten": [
+    20,
+    23
+   ],
+   "unsicher": "Z. 23: erstes Wort nach 'scire volo:' vom Mauszeiger verdeckt, als 'Ad' angenommen; Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 29,
+   "seiten": "24-27",
+   "aufbau": [
+    "S. 24 Sachinformation 'Rom und Karthago - zur Feindschaft verdammt?' mit Gemaelde (Hannibals Schwur), lateinischem Stueck 'Der Schwur des neunjaehrigen Hannibal', Dido-Zitat, 3 Auftraegen",
+    "S. 25 Wortschatz und Grammatik (schon erfasst)",
+    "S. 26 Uebungen (schon erfasst)",
+    "S. 27 Lesetext 'Der Traum Hannibals' mit Einleitung, Auftraegen a-e, Bild (Rhone-Ueberquerung)"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der Schwur des neunjaehrigen Hannibal",
+     "seite": 24,
+     "textsorte": "Kurzdialog Vater-Sohn mit Schwur",
+     "inhalt": "Hamilcar erzaehlt seinem Sohn, die Roemer haetten viele Karthager getoetet und wollten nun Spanien und Sizilien besitzen. Er fragt, ob Hannibal mit nach Spanien kommen will. Der Junge sagt sofort ja, der Vater verlangt aber einen Schwur: niemals Freund der Roemer zu sein und sie zu bekaempfen.",
+     "personen": [
+      "Hamilcar",
+      "Hannibal (als Kind)"
+     ],
+     "ort_zeit": "Karthago, um 237 v. Chr.",
+     "zeilen": 6,
+     "woerter_latein": 69,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Perfekt: 2",
+      "Futur I: 4 (ducam, ero, exstinguetur, fugient, vertam)",
+      "Futur II: 1 (iuraveris)",
+      "Passiv Praesens: 1 (augetur)",
+      "Fragesaetze mit -ne: 2 (visne)"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (numerus, magnitudo, fuga u.a.)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck, deutscher Sachtext daneben",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz, Dialog, bekannte Tempora."
+    },
+    {
+     "titel": "Der Traum Hannibals",
+     "seite": 27,
+     "textsorte": "Feldherrnrede mit Erzaehlung",
+     "inhalt": "Hannibal erklaert seinen Soldaten, er habe schon als Kind Feindschaft gegen Rom geschworen; der Krieg stehe bevor, und sie muessten ueber die Alpen nach Italien. Er berichtet von einem Traum, in dem Jupiter ihm die Nachfolge des Herkules auf dem Weg ueber die Alpen versprach. Die Soldaten sind begeistert. Dann beschreibt der Text Hannibals Heer von ueber 90.000 Mann und 37 Elefanten, darunter der besonders starke Surus, dem Hannibal verspricht, ihn in zwanzig Tagen nach Italien zu fuehren.",
+     "personen": [
+      "Hannibal",
+      "Soldaten",
+      "Jupiter (im Traum)",
+      "Hercules (erwaehnt)",
+      "Surus (Elefant)"
+     ],
+     "ort_zeit": "Spanien, 218 v. Chr. (Beginn des Zweiten Punischen Krieges)",
+     "zeilen": 20,
+     "woerter_latein": 192,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 22,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Zahlwoerter (Kardinalzahlen): ca. 12 (centum, nonaginta, octingenti, viginti, duodecim, trecenti, septuaginta, triginta septem u.a.)",
+      "Futur I: ca. 9 (negabunt, adiuvabimus, parebimus, transibimus, exstinguemus, pervenient, videbimus, eris, succedes)",
+      "Futur II: 2 (fecerimus, oppresserimus)",
+      "Perfekt: ca. 10; Plusquamperfekt: 2 (audiverant, cognoverant)",
+      "Praedikativum: ca. 5 (puer, adulescens, laeti, taciti, salvus)",
+      "Passiv Praesens: 2 (portantur, vertuntur)",
+      "Relativsatz: ca. 6"
+     ],
+     "neu_in_diesem_text": [
+      "Praedikativum (puer, adulescens, laeti, taciti, salvus)",
+      "Zahlwoerter und roemische Zahlen (vgl. Auftrag d)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Intra viginti dies Italiam videbimus!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (succedere), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "192 Woerter, lange Zahlwortketten, viele Futurformen, Relativsaetze."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Rom und Karthago - zur Feindschaft verdammt?",
+     "seite": 24,
+     "themen": [
+      "Punische Kriege",
+      "Hamilkar und Hannibal",
+      "Vergils Dido"
+     ],
+     "kernfakten": [
+      "Rom hatte um 270 v. Chr. Italien (ohne Sizilien) unterworfen",
+      "Karthago beherrschte Nordafrika, Spanien und Teile Siziliens",
+      "Erster Punischer Krieg 264-241 v. Chr., Rom siegt",
+      "Zweiter Punischer Krieg 218-201 v. Chr., Hannibal zieht mit 37 Elefanten ueber die Alpen",
+      "Bei Vergil verflucht Dido die Troer und prophezeit einen Raecher"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Rolle der Goetter in Hannibals Rede herausarbeiten (Z. 1-9)",
+    "Heer nach Zahlenangaben beschreiben (Z. 10-20)",
+    "Rede gliedern und Zweck des Traums erklaeren",
+    "Alle Kardinalzahlen bis 2000 sammeln und mit roemischen Ziffern schreiben",
+    "Bedeutung der Elefanten erschliessen",
+    "Gebiete auf Karte zuordnen, Abbildung beschreiben, Dido-Anspielung erklaeren (Seite 24)"
+   ],
+   "fortsetzungsgeschichte": "Neue Hauptfigur Hannibal; Rueckgriff auf Karthago/Dido aus Band 1. Text zeigt Beginn des Zuges ueber die Alpen (offen, Fortsetzung durch Sachtext).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Praedikativum erkennen und uebersetzen",
+    "Zahlwoerter bis 2000 lesen und roemische Zahlen schreiben",
+    "Einen Text mit vielen Futurformen uebersetzen",
+    "Hannibals Weg und Heer beschreiben"
+   ],
+   "gelesene_seiten": [
+    24,
+    27
+   ],
+   "unsicher": "Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 30,
+   "seiten": "28-31",
+   "aufbau": [
+    "S. 28 Sachinformation 'Hannibal vor den Toren! Oder doch nicht?' mit Elefantenbild, lateinischem Stueck 'Der Schrecken Roms - Scipios Sohn erzaehlt', Abschlusstext 'Hannibal ad portas', 2 Auftraegen",
+    "S. 29 Wortschatz und Grammatik (schon erfasst)",
+    "S. 30 Uebungen (schon erfasst)",
+    "S. 31 Lesetext 'Rom am Abgrund?' mit Einleitung, Auftraegen a-e, Karte Trasimenischer See"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der Schrecken Roms - Scipios Sohn erzaehlt von der ersten Schlacht gegen Hannibal",
+     "seite": 28,
+     "textsorte": "Ich-Erzaehlung (Augenzeugenbericht) mit direkter Rede",
+     "inhalt": "Der junge Scipio berichtet, wie Hannibal mit den Alpenuebergaengern in Italien ankam, waehrend sein Vater als Konsul das roemische Heer fuehrte. Er sah, wie karthagische Reiter die roemischen Soldaten ueberrannten, viele erschlagen wurden und die anderen flohen, sah seinen Vater in Gefahr und eilte ihm zu Hilfe. Er schwoert, diese Szene nie zu vergessen und Hannibal eines Tages zu besiegen.",
+     "personen": [
+      "Scipio der Juengere (Sohn)",
+      "Scipio der Aeltere (Vater, Konsul)",
+      "Hannibal",
+      "karthagische Reiter"
+     ],
+     "ort_zeit": "Norditalien, 218 v. Chr. (Po-Ebene)",
+     "zeilen": 7,
+     "woerter_latein": 68,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "Passiv Praesens: 3 (perterrentur, occiduntur, violari)",
+      "Plusquamperfekt: 1 (transierat); Perfekt: 3",
+      "Futur I: 2 (tenebo, vincam)",
+      "Ich-Erzaehler, Praesens historicum: ca. 6"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (fines, praeesse, perterrere, occidere ...)"
+     ],
+     "vorgriffe": [
+      "Infinitiv Praesens Passiv violari (AcI) - ggf. frueher bekannt"
+     ],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter, deutscher Sachtext",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz, Praesens-Erzaehlung, bekannte Formen."
+    },
+    {
+     "titel": "Rom am Abgrund?",
+     "seite": 31,
+     "textsorte": "Szene mit Geruechten (Reden von Menschen und Magistrat)",
+     "inhalt": "Nach der Niederlage am Trasimenischen See tritt ein Magistrat vor das Volk und verkuendet nur knapp, Hannibal habe in einer grossen Schlacht gesiegt. Danach verbreiten sich auf dem Forum Geruechte: Hannibal habe den Konsul in eine Falle gelockt, die Soldaten getoetet und Flaminius gefangen. Die Furcht waechst, die Menge klagt den Konsul an und glaubt, Rom sei bald zerstoert und von den Goettern verlassen.",
+     "personen": [
+      "ein Magistrat",
+      "Menschen auf dem Forum",
+      "Konsul Flaminius (erwaehnt)",
+      "Hannibal (erwaehnt)"
+     ],
+     "ort_zeit": "Forum Romanum, 217 v. Chr. (nach Trasimenischem See)",
+     "zeilen": 17,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 26,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "PPP als Attribut/PC: ca. 8 (excitatos, paratas, clausum, superatis, violatos, occisos, comprehensum, perterritis)",
+      "Perfekt Passiv: 5 (accusatus est, superatus est, aucta est, capta est, relicta est, aedificata sunt)",
+      "Plusquamperfekt Passiv: 2 (superati erant, promissum erat)",
+      "Futur II Passiv: 1 (deleta erunt)",
+      "Perfekt Aktiv: ca. 12",
+      "Rhetorische Fragen mit nonne: 3"
+     ],
+     "neu_in_diesem_text": [
+      "PPP als Attribut",
+      "Perfekt Passiv, Plusquamperfekt Passiv, Futur II Passiv (vocatus est / erat / erit)"
+     ],
+     "vorgriffe": [
+      "Participium coniunctum (comprehensum occiderunt, militibus superatis) - formal erst in L32 eingefuehrt"
+     ],
+     "belegstellen_kurz": [
+      "Fama timorem auxit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (temeritas, humanitas), Karte, Einleitung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "179 Woerter, viele PPP und Perfekt-Passiv-Formen sowie PC-Vorlaeufer, lange rhetorische Reihen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Hannibal vor den Toren! Oder doch nicht?",
+     "seite": 28,
+     "themen": [
+      "Hannibals Siegeszug",
+      "Cannae",
+      "Scipio Africanus",
+      "Zerstoerung Karthagos"
+     ],
+     "kernfakten": [
+      "218 v. Chr. Alpenueberquerung, nur Surus ueberlebte von den Elefanten",
+      "Sieg am Trasimenischen See (Konsul Flaminius gefallen, ca. 15.000 Soldaten)",
+      "216 v. Chr. Schlacht bei Cannae: rund 50.000 Roemer gefallen",
+      "Fabius Maximus Cunctator stabilisiert die Lage, Scipio besiegt Hannibal bei Zama",
+      "Cato forderte die Zerstoerung Karthagos, 146 v. Chr. geschieht sie"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "PPP und Bezugswort angeben, Vermutung zum Geschehen (Z. 1-9)",
+    "Formen des Perfektstamms im Passiv bestimmen und uebersetzen (Z. 10-17)",
+    "Aussagen der Menschen mit S. 28 pruefen",
+    "Geruechtekueche nachspielen (Rollen verteilen)",
+    "Chiasmus-Wendung fama timorem auxit / fama timore aucta est beschreiben und Alltagsbeispiele suchen",
+    "Karte zu Hannibals Weg beschriften (Seite 28)"
+   ],
+   "fortsetzungsgeschichte": "Knuepft an Hannibals Zug (L29) und Sachinfo an; Perspektive wechselt nach Rom. Text endet in Panik ohne Aufloesung (offen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "PPP als Attribut erkennen und uebersetzen",
+    "Perfekt-, Plusquamperfekt- und Futur-II-Passiv bilden und uebersetzen",
+    "Eine Gerüchtegeschichte aus der Zeit des Zweiten Punischen Krieges nacherzaehlen",
+    "Die Stammformen der konsonantischen Konjugation (PPP) nennen"
+   ],
+   "gelesene_seiten": [
+    28,
+    31
+   ],
+   "unsicher": "Satzzahl ca.; Vorgriffe nicht gegen Bestand geprueft."
+  },
+  {
+   "band": 2,
+   "lektion": 31,
+   "seiten": "40-43",
+   "aufbau": [
+    "S. 40 Sachinformation 'Italien - ein Land vieler Voelker' (griechische Kultur in Rom, Cato, Ennius) mit zwei Portraets, lateinischer Rede des Philemenos, 3 Auftraegen",
+    "S. 41 Wortschatz und Grammatik (schon erfasst)",
+    "S. 42 Uebungen (schon erfasst)",
+    "S. 43 Lesetext 'Rom lernt Griechisch' mit Einleitung, Auftraegen a-e, Papyrus-Foto"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Hannibal - eine Chance fuer Tarent? Der Tarentiner Philemenus haelt eine Rede",
+     "seite": 40,
+     "textsorte": "Rede",
+     "inhalt": "Philemenus ruft die Tarentiner auf, sich Hannibal anzuschliessen: Karthager stuenden vor den Toren, die Tarentiner seien Griechen mit griechischer Sprache und Sitte, die Roemer haetten ihre Stadt erobert. Er wolle lieber von Hannibal besiegt als von den Roemern unterdrueckt werden und verspricht Befreiung von roemischer Knechtschaft.",
+     "personen": [
+      "Philemenus",
+      "Tarentiner"
+     ],
+     "ort_zeit": "Tarent, Unteritalien, 212 v. Chr. (Zweiter Punischer Krieg)",
+     "zeilen": 8,
+     "woerter_latein": 74,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "PPP als Attribut/Praedikatsteil: ca. 5 (aedificatum est, amatum, captum est, victi erimus)",
+      "Infinitiv Praesens Passiv: 2 (vinci, opprimi)",
+      "Futur II Passiv: 1 (victi erimus); Futur I Passiv: 1 (liberabimur)",
+      "Ablative: linguā, moribus, servitute"
+     ],
+     "neu_in_diesem_text": [
+      "PPP als Attribut (oppidum amatum)"
+     ],
+     "vorgriffe": [
+      "Infinitiv Praesens Passiv vinci / opprimi (maelo)"
+     ],
+     "belegstellen_kurz": [
+      "Hannibal ante portas oppidi nostri est!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter, deutsche Sachtexte daneben",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, aber PPP und Passiv gebuendelt."
+    },
+    {
+     "titel": "Rom lernt Griechisch",
+     "seite": 43,
+     "textsorte": "Dialog (Cato und Ennius)",
+     "inhalt": "Der roemische Quaestor Cato lernt auf einem Feldzug den Soldaten Ennius kennen, der aus Tarent stammt, drei Sprachen spricht und Gedichte schreibt. Die beiden sprechen ueber Griechenland, griechische Aerzte und Lehrer in Rom; Cato schaetzt, was Griechen erfunden haben, laedt Ennius nach Rom ein und verspricht ihm Wohnung und Foerderer. Ennius zoegert wegen seiner Armut, Cato verspricht ein Dach und grosse Gedichte auf Latein.",
+     "personen": [
+      "Ennius",
+      "Cato"
+     ],
+     "ort_zeit": "Feldzug im Hannibalkrieg, Italien/Sardinien, um 204 v. Chr.",
+     "zeilen": 25,
+     "woerter_latein": 187,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 33,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "AcI mit Vorzeitigkeit (Infinitiv Perfekt Passiv/Aktiv): 4 (scriptos esse, inventas esse, captam esse, abisse)",
+      "Passiv Praesens/Futur: 3 (curantur, docentur, capietur)",
+      "Einendige Adjektive: ca. 8 Formen (pauper, pauperum, dives, divite, vetus ...)",
+      "Futur I: ca. 4 (placebit, convenies, donabimus, scribes)",
+      "Perfekt: ca. 4",
+      "Fragen mit -ne: 1 (Tune ...)",
+      "Imperativ: 2 (age, audi)"
+     ],
+     "neu_in_diesem_text": [
+      "Infinitiv Perfekt Passiv und AcI mit Vorzeitigkeit",
+      "Einendige Adjektive der kons. Deklination (pauper, dives, vetus)"
+     ],
+     "vorgriffe": [
+      "PC-aehnliche Wendung ex illis oppidis captis (formell erst L32)"
+     ],
+     "belegstellen_kurz": [
+      "Ego pauper sum",
+      "Urbs vetus et dives est"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (commilito, medicus, modicus), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "187 Woerter (davon 8 Sprecherangaben), kurze Wechselreden, AcI-Vorzeitigkeit neu."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Italien - ein Land vieler Voelker",
+     "seite": 40,
+     "themen": [
+      "Griechische Kultur in Rom",
+      "Cato der Aeltere",
+      "Ennius",
+      "Tarent im Zweiten Punischen Krieg"
+     ],
+     "kernfakten": [
+      "Nach dem Zweiten Punischen Krieg kamen Luxus, Medizin, Rhetorik, Philosophie und Literatur aus Griechenland nach Rom",
+      "Fuer Bildung musste man Griechisch lernen",
+      "Cato lehnte griechischen Einfluss ab, war aber selbst griechisch gebildet",
+      "Ennius aus Tarent sprach Griechisch, Oskisch und Latein und kaempfte auf roemischer Seite",
+      "Dichtungen des Ennius beeinflussten Vergils Aeneis"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachfeld der Substantive/Verben in Z. 1-17 benennen und Vermutung zu Ennius' Antwort",
+    "Adjektive sammeln und Bezug angeben (Z. 18-25)",
+    "Catos Einstellung zu den Griechen herausarbeiten",
+    "Gespraech ueber 'mehrere Herzen' (Mehrsprachigkeit)",
+    "Begriff 'Wirtschaftsmigrant' recherchieren und auf Ennius anwenden",
+    "Seite 40: Haette Ennius dem Philemenos recht gegeben? Cato recherchieren (Zeitstrahl)"
+   ],
+   "fortsetzungsgeschichte": "Neue Sequenz (Kulturen im Mittelmeerraum); Cato bereits in L26-30 angedeutet (Ue/Abschnitt), Figuren wechseln (Cato, Ennius, Philemenus). Ende offen (Ennius' Entscheidung).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "AcI mit Vorzeitigkeit (Infinitiv Perfekt Passiv) erkennen und uebersetzen",
+    "Einendige Adjektive (pauper, dives, vetus) deklinieren",
+    "PPP als Attribut in Saetzen erkennen",
+    "Griechischen Einfluss auf Rom mit eigenen Beispielen beschreiben"
+   ],
+   "gelesene_seiten": [
+    40,
+    43
+   ],
+   "unsicher": "Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 32,
+   "seiten": "44-47",
+   "aufbau": [
+    "S. 44 Sachinformation 'Rom und Athen - ein Traumpaar?' mit Akropolis-Foto, lateinischem Stueck 'Griechen und Roemer - Was meint Cicero dazu?', Abschnitt 'Athen und sein Einfluss auf Europa' mit Eulenmuenze, 1 Auftrag",
+    "S. 45 Wortschatz und Grammatik (schon erfasst)",
+    "S. 46 Uebungen (schon erfasst)",
+    "S. 47 Lesetext 'Was hat Philosophie mit Schiffbruch zu tun?' mit Einleitung, Auftraegen a-e, Schiffbruch-Gemaelde"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Griechen und Roemer - Was meint Cicero dazu?",
+     "seite": 44,
+     "textsorte": "Kurzer Redeabschnitt in Ich-Form (Cicero)",
+     "inhalt": "Ein Roemer (Cicero) lobt, dass die Roemer durch Sitten, Gesetze und Krieg die Griechen uebertreffen, raeumt aber ein, dass die Griechen in Literatur und Philosophie ueberlegen sind. Er erzaehlt, schon vor Roms Gruendung habe es griechische Dichtung gegeben, und die Griechen haetten Ursachen der Dinge erforscht und gefragt, warum alle sterben muessen. Roemer uebertreffen die Griechen an Tugend, Griechen die Roemer an Kunst.",
+     "personen": [
+      "Cicero (als Sprecher)",
+      "Griechen",
+      "Roemer"
+     ],
+     "ort_zeit": "Rom, 1. Jh. v. Chr.",
+     "zeilen": 7,
+     "woerter_latein": 67,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 10,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "AcI: 2 (nos a Graecis superari, philosophiam inventam esse)",
+      "Passiv Praesens/Imperfekt: 2 (superari, componebantur)",
+      "PPP: 2 (condita est, inventam)",
+      "Fragesaetze mit cur: 2"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (censere, summus, philosophia, occidere, virtus)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck, deutscher Sachtext",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, AcI und Passiv ohne grosse Verschachtelung."
+    },
+    {
+     "titel": "Was hat Philosophie mit Schiffbruch zu tun?",
+     "seite": 47,
+     "textsorte": "Bericht mit zwei Reden (Karneades) und Senatsrede (Cato)",
+     "inhalt": "Der Philosoph Karneades haelt in Rom eine Rede fuer die Gerechtigkeit und begeistert die Zuhoerer. Am naechsten Tag haelt er auf Bitte junger Leute die Gegenrede und behauptet, Gerechtigkeit sei Dummheit: Bei einem Schiffbruch muesse der, der ein rettendes Brett hat, es dem anderen entreissen, sonst sei er zwar gerecht, aber dumm. Die jungen Roemer loben auch diese Rede; der erschrockene Cato fordert im Senat die sofortige Abschiebung der Gesandten.",
+     "personen": [
+      "Karneades",
+      "junge Roemer",
+      "Cato",
+      "athenische Gesandte"
+     ],
+     "ort_zeit": "Rom, Forum Romanum und Senat, 155 v. Chr.",
+     "zeilen": 17,
+     "woerter_latein": 184,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 26,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "PPP als Participium coniunctum/Attribut: ca. 9 (missos, habitae, relictam x2, rogatus, convictus, perterritus, perturbati, inventa)",
+      "Perfekt Passiv: 3 (fracta est, data est, inventa est)",
+      "Futur I (Aktiv/Passiv): ca. 8 (eripiet, servabit, perderis, eripies, servabis, damnaberis, rapies, eris)",
+      "Infinitiv Praesens Passiv: 2 (servari, dimitti)",
+      "Imperativ: 2 (fingite x2)",
+      "Relativsatz: 3",
+      "Fragen mit nonne/quid: 4"
+     ],
+     "neu_in_diesem_text": [
+      "Participium coniunctum (PC) mit PPP - zentral in Z. 1, 5, 6, 12-16",
+      "Sinnrichtungen des PC (temporal/kausal): perterritus, perturbati"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Fingite enim haec: Navis tempestate fracta est"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (iustitia, tabula, stultitia), Einleitung, Zeilenzaehlung, Bild",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "184 Woerter, Argumentation mit Gedankenexperiment, viele PC und Futurformen, abstraktes Thema."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Rom und Athen - ein Traumpaar?",
+     "seite": 44,
+     "themen": [
+      "Roemische Eroberung Griechenlands",
+      "Gesandtschaft athenischer Philosophen 155 v. Chr.",
+      "Athen und die Demokratie"
+     ],
+     "kernfakten": [
+      "Rom bringt Griechenland nach Konflikten unter seine Herrschaft (roemische Provinz)",
+      "Roemer respektieren griechische Kultur, pluendern aber griechische Staedte",
+      "Philosoph Karneades redet in Rom fuer und gegen Gerechtigkeit; manche fordern seine Abschiebung",
+      "Philosophie verbreitet sich trotzdem, Rom wird Zentrum griechischer Kultur",
+      "Athen fuehrt als erster Staat die Demokratie ein, Bluetezeit im 5. Jh. v. Chr., Parthenon; Eule als Muenzsymbol"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vermutung zu moralischer Frage aus Abbildung und Begriffen (iustitia, navis fracta, una tabula relicta) (Z. 1-8)",
+    "Vermutung zum 'Gegenteil' am naechsten Tag (Z. 9-17)",
+    "Aufbau der beiden Reden vergleichen",
+    "Begruenden, warum Cato die Ausweisung beantragt",
+    "Diskussion: Wie sollten sich Schiffbruechige verhalten (Brett des Karneades)",
+    "Seite 44: Eulenmuenze und Euro deuten"
+   ],
+   "fortsetzungsgeschichte": "Cato (aus L31) kehrt wieder, hier als aelterer Senator; kein Ennius mehr. Das Thema griechische Bildung wird weitergefuehrt (Ablehnung). Text endet mit Catos Forderung (offen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Participium coniunctum erkennen und auf verschiedene Weisen uebersetzen (Relativsatz, temporal, kausal)",
+    "PPP und Bezugswort bestimmen",
+    "Eine Rede mit Futurformen und Imperativen uebersetzen",
+    "Die Gegenrede des Karneades in eigenen Worten wiedergeben"
+   ],
+   "gelesene_seiten": [
+    44,
+    47
+   ],
+   "unsicher": "Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 33,
+   "seiten": "48-51",
+   "aufbau": [
+    "S. 48 Sachinformation 'Fast zu schoen: Sizilien' (Sizilien, Syrakus, Archimedes, Tyrann Dionysios) mit Theaterfoto, lateinischem Stueck 'Die Traenen des Marcellus', Archimedes-Bildern, 1 Auftrag",
+    "S. 49 Wortschatz und Grammatik (schon erfasst)",
+    "S. 50 Uebungen (schon erfasst)",
+    "S. 51 Lesetext 'Ein Denkmal fuer Archimedes' mit Einleitung, Auftraegen a-d, Mosaik 'Tod des Archimedes'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die Traenen des Marcellus",
+     "seite": 48,
+     "textsorte": "Rede des Feldherrn in Ich-Form mit Erzaehlerkommentar",
+     "inhalt": "Marcellus beklagt vor der Eroberung von Syrakus, dass nur die Kunst des Archimedes noch den Sieg verhindert. Er weiss, dass seine Soldaten nach Beute gieren, alles rauben und weder Menschen noch Tempel schonen werden, sodass Kunst und Wissenschaft untergehen. Er weint bei diesen Worten.",
+     "personen": [
+      "Marcellus",
+      "Archimedes (erwaehnt)",
+      "roemische Soldaten",
+      "Syrakusaner"
+     ],
+     "ort_zeit": "Syrakus, Sizilien, 212 v. Chr.",
+     "zeilen": 6,
+     "woerter_latein": 70,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 10,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Futur I (Aktiv/Passiv): 5 (capientur, rapient, parcent?, perdentur, erit)",
+      "PPP: 2 (captam, relictum)",
+      "Praesens Passiv: 1 (prohibemur)",
+      "AcI: 0"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (ops/opes, praeda, victoria, libido)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck, Sachtext daneben",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz, bekannte Formen."
+    },
+    {
+     "titel": "Ein Denkmal fuer Archimedes",
+     "seite": 51,
+     "textsorte": "Erzaehlung mit Rede (Marcellus) und Dialog",
+     "inhalt": "Marcellus ermahnt nach dem Sieg seine Soldaten, Besiegte zu schonen und zu zeigen, dass Roemer auch im Sieg tugendhaft sind. Die Soldaten pluendern trotzdem. Ein Soldat, der Beute sucht, stoesst auf Archimedes, der geometrische Figuren in den Staub zeichnet; als der Gelehrte um Ruhe bittet, toetet ihn der Soldat. Marcellus ist traurig und schreibt der Familie, er werde dem Archimedes ein Grabmal mit geometrischen Figuren errichten.",
+     "personen": [
+      "Marcellus",
+      "Archimedes",
+      "ein roemischer Soldat",
+      "Syrakusaner"
+     ],
+     "ort_zeit": "Syrakus, 212 v. Chr.",
+     "zeilen": 25,
+     "woerter_latein": 191,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "PPA als Participium coniunctum/Attribut: ca. 14 (gaudentes, sciens, temperans, petentibus, occupantes, cupiens, scribens, ignorans, protegens, tolerans, dicens u.a.)",
+      "PPP als PC: ca. 4 (captam, superatis, nuntiata, victis)",
+      "Futur I: ca. 6 (occupabimus, spoliabimus, temperabimus, incendemus, eripiemus, faciam)",
+      "Imperativ: ca. 5 (desine, noli turbare, decede, sine, trade)",
+      "Perfekt: ca. 12; Plusquamperfekt: 1 (ruerat)"
+     ],
+     "neu_in_diesem_text": [
+      "Partizip Praesens Aktiv (PPA) als Attribut und PC",
+      "PPA als Adverbiale (kausal/temporal)"
+     ],
+     "vorgriffe": [
+      "Verbot mit noli + Infinitiv (noli turbare)"
+     ],
+     "belegstellen_kurz": [
+      "Victor vincere sciens"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (geometricus, pulvis, protegere, tolerare, sepulcrum), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "191 Woerter, PPA-Haeufung (14 Formen) bei dichter Handlung, 5 Fussnoten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Fast zu schoen: Sizilien",
+     "seite": 48,
+     "themen": [
+      "Sizilien in der Antike",
+      "Syrakus und Archimedes",
+      "Tyrann Dionysios I.",
+      "Damon und Phintias (Buergschaft)"
+     ],
+     "kernfakten": [
+      "Sizilien war ein von Griechen, Karthagern und anderen besiedelter Stuetzpunkt im Mittelmeer",
+      "Im Zweiten Punischen Krieg belagerten die Roemer unter Marcellus Syrakus",
+      "Archimedes verzoegerte den Sieg durch Kriegsmaschinen, entdeckte u.a. die Hebelgesetze",
+      "Tyrannis bedeutete urspruenglich nur 'Herrscher'",
+      "Auftrag: Archimedes' Badewannen-Entdeckung recherchieren (Heureka)"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Begriffe zur Einnahme einer besiegten Stadt sammeln (Z. 1-8)",
+    "Partizipialausdruecke herausschreiben und als Hauptsatz uebersetzen, Vermutung zum Verlauf (Z. 9-25)",
+    "Marcellus' Auffassung zum Verhalten gegenueber Besiegten erklaeren und mit dem bisherigen Roemerbild vergleichen",
+    "Szene: Marcellus macht dem Soldaten Vorwuerfe, dieser rechtfertigt sich (Rollenspiel)",
+    "Seite 48: Heureka-Entdeckung recherchieren"
+   ],
+   "fortsetzungsgeschichte": "Neuer Schauplatz (Sizilien); Marcellus ist neue Figur, im Stueck auf S. 48 als Redner eingefuehrt, im Lesetext wieder. Text endet mit Marcellus' Versprechen (geschlossen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Partizip Praesens Aktiv bilden und erkennen",
+    "PPA als Attribut und Participium coniunctum uebersetzen",
+    "PC auf Sinnrichtungen (zeitlich/kausal) pruefen",
+    "Eine kurze Erzaehlung mit mehreren PC in eigenen Worten wiedergeben"
+   ],
+   "gelesene_seiten": [
+    48,
+    51
+   ],
+   "unsicher": "Satzzahl ca.; Satz Z. 5 'parcent' als Praesens-/Futurform nicht eindeutig."
+  },
+  {
+   "band": 2,
+   "lektion": 34,
+   "seiten": "52-55",
+   "aufbau": [
+    "S. 52 Sachinformation 'Kein Zurueck nach Troja: Die Roemer in Asien' (Pergamon, Kybele, griechischer Osten) mit Kybele-Statue, lateinischem Stueck 'Eine Goettin kommt nach Rom', Muenze, Verweis auf Pergamonaltar S. 55",
+    "S. 53 Wortschatz und Grammatik (schon erfasst)",
+    "S. 54 Uebungen (schon erfasst)",
+    "S. 55 Lesetext 'Botschaft aus Pergamon' mit Einleitung, Auftraegen a-d, Rekonstruktionsbild der Akropolis von Pergamon"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Eine Goettin kommt nach Rom",
+     "seite": 52,
+     "textsorte": "Kurze Erzaehlung mit Orakel und Goettinnenrede",
+     "inhalt": "Nach vielen Niederlagen gegen Hannibal lesen die Roemer in den sibyllinischen Buechern, sie sollten die Magna Mater aus Phrygien holen, um zu siegen. Sie schicken Boten zu Koenig Attalus, der die Goettin nicht hergeben will; da erschuettert die zornige Goettin die Erde und sagt, er solle sie ziehen lassen. Der Koenig gibt nach, weil die Roemer ihre Vorfahren in Phrygien haben.",
+     "personen": [
+      "Roemer",
+      "Koenig Attalus",
+      "Magna Mater (Kybele)",
+      "Boten"
+     ],
+     "ort_zeit": "Rom und Phrygien, Ende des 3. Jh. v. Chr.",
+     "zeilen": 6,
+     "woerter_latein": 66,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 10,
+     "grammatik_im_text": [
+      "PPP als Attribut/PC: 2 (victi, ardens ist PPA)",
+      "PPA: 2 (potentem, ardens)",
+      "Futur I: 2 (mittam, eris)",
+      "Infinitiv Praesens Passiv: 1 (portari)"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (proelium, potens, dubitare, impellere, adicere)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz, wenige Partizipien."
+    },
+    {
+     "titel": "Botschaft aus Pergamon",
+     "seite": 55,
+     "textsorte": "Szene (Gesandter, Senatsdebatte)",
+     "inhalt": "Ein Gesandter aus Pergamon meldet dem Senat, Koenig Attalus habe sterbend sein Reich dem Senat und Volk von Rom vermacht und nicht seinem schlechten Bruder, und die Senatoren zweifeln zunaechst. Er beteuert, nur Rom sei maechtig genug, das Reich zu verteidigen. Im Senat entsteht Streit: Manche fuerchten eine Falle, andere sind gierig auf die Reichtuemer, ein Volkstribun verlangt, dass das Erbe unter die Armen verteilt wird, die Adligen wollen das Reich zur Provinz machen.",
+     "personen": [
+      "Gesandter aus Pergamon",
+      "Senatoren",
+      "Koenig Attalus III. (erwaehnt)",
+      "ein Volkstribun",
+      "Adlige"
+     ],
+     "ort_zeit": "Rom, Senat, 133 v. Chr.",
+     "zeilen": 17,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 28,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "PPA im PC: ca. 6 (decedens, dubitantes, adiciens, timentes, cupiens, augentes)",
+      "PPP im PC/Attribut: ca. 6 (impulsi, incensus, ornatam, relictas, relictum, expulsus)",
+      "Futur I: ca. 4 (poterit, augebimus, redigemus, vindicat ist Praesens)",
+      "Perfekt: ca. 10",
+      "AcI: 3",
+      "Konzessiver PC: dubitantes tamen"
+     ],
+     "neu_in_diesem_text": [
+      "Sinnrichtungen des PC: konzessiv (dubitantes tamen), modal",
+      "Weitere Uebersetzungsmoeglichkeiten des PC (Beiordnung, Praepositionalausdruck)"
+     ],
+     "vorgriffe": [
+      "oportet + AcI (tribui oportet)",
+      "Genitivus subiectivus/obiectivus (L35)"
+     ],
+     "belegstellen_kurz": [
+      "Quis autem, patres, his temporibus tam potens est"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (testamentum, dictare, ornamentum, redigere), Einleitung, Zeilenzaehlung, Bild",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "182 Woerter, mehrere Redner, viele PC (konzessiv/modal), laengster Satz 16 Woerter."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Kein Zurueck nach Troja: Die Roemer in Asien",
+     "seite": 52,
+     "themen": [
+      "Pergamon und seine Bibliothek",
+      "Kybele/Magna Mater",
+      "Griechischer Osten",
+      "Pergamonaltar"
+     ],
+     "kernfakten": [
+      "Das Koenigreich Pergamon unter den Attaliden foerderte Kunst und Kultur, Bibliothek konkurrierte mit Alexandria",
+      "Pergament entstand, weil Aegypten Papyrus-Ausfuhr verbot",
+      "Pergamon war mit Rom verbuendet, Aeneas als mythischer Vorfahr",
+      "Kybele kam als Meteorit nach Rom und wurde als Magna Mater verehrt",
+      "Griechische Koenigreiche herrschten im 3./2. Jh. v. Chr. ueber weite Teile des Ostens"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Zusammenhang der Begriffe testamentum, frater, senatus populusque Romanus erschliessen (Z. 1-3)",
+    "Partizipialausdruecke, die eine Gefuehlsregung beschreiben, angeben und mit Praepositionalausdruck uebersetzen (Z. 9-17)",
+    "Herausarbeiten, welche Ansichten es damals im Senat gab",
+    "Diskutieren, welche Ansicht den Bewohnern Pergamons am besten und am wenigsten zusagte"
+   ],
+   "fortsetzungsgeschichte": "Thematisch an S. 52 (Pergamon/Attalus) angeknuepft, aber anderer Koenig (Attalus III. gegenueber Attalus I.). Keine wiederkehrenden Figuren aus L33. Text endet offen (Senat uneins).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "PC nach konzessiver, modaler und anderer Bedeutung uebersetzen",
+    "PPA und PPP als PC unterscheiden",
+    "Eine Senatsdebatte mit verschiedenen Argumenten zusammenfassen",
+    "Erklaeren, wie Pergamon roemisch wurde"
+   ],
+   "gelesene_seiten": [
+    52,
+    55
+   ],
+   "unsicher": "Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 35,
+   "seiten": "56-59",
+   "aufbau": [
+    "S. 56 Sachinformation 'Die Gracchen - zwei Brueder kaempfen fuer die Plebs' (soziale Konflikte, Beginn der Buergerkriege) mit lateinischer Wahlrede des Gaius, Gemaelde 'Tod des C. Gracchus', 2 Auftraegen",
+    "S. 57 Wortschatz und Grammatik (schon erfasst)",
+    "S. 58 Uebungen (schon erfasst)",
+    "S. 59 Lesetext 'Cornelia, Mutter der Gracchen' mit Einleitung, Auftraegen a-d, Gemaelde 'Die Mutter der Gracchen'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Gaius Gracchus haelt eine Wahlrede",
+     "seite": 56,
+     "textsorte": "Wahlrede (Ich-Form, rhetorische Fragen)",
+     "inhalt": "Gaius erinnert die Zuhoerer an das bittere Schicksal seines Bruders Tiberius, den die Senatoren aus Zorn und ohne Gerichtsverfahren erschlugen, und fragt, welches Verbrechen Tiberius mit seiner Forderung nach Staatsland begangen habe. Er sei seinem Bruder gewachsen, die Senatoren, die den Bruder fuerchteten, fuerchteten nun ihn; er werde den Bruder raechen.",
+     "personen": [
+      "Gaius Gracchus",
+      "Tiberius Gracchus (erwaehnt)",
+      "Senatoren",
+      "Zuhoerer"
+     ],
+     "ort_zeit": "Rom, 124/123 v. Chr.",
+     "zeilen": 6,
+     "woerter_latein": 72,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 14,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "Rhetorische Fragen: 7 (nonne, num, quid, cur)",
+      "Perfekt: 6; Plusquamperfekt: 1 (fecerat)",
+      "PPP als PC: 1 (commoti)",
+      "Futur I: 1 (vindicabo)",
+      "Genitiv: frater meus, odio u.a."
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (acerbus, sors, furor, commovere, par, metuere)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Fratrem meum vindicabo!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, rhetorischer Stil, ein 20-Woerter-Satz."
+    },
+    {
+     "titel": "Cornelia, Mutter der Gracchen",
+     "seite": 59,
+     "textsorte": "Briefwechsel/Dialog (Cornelia - Gaius)",
+     "inhalt": "Cornelia versucht ihren Sohn Gaius mit einer Kette rhetorischer Fragen davon abzubringen, das Volkstribunat zu uebernehmen: Er werde wie sein Bruder enden, niemand werde ihn retten, sie selbst werde sterben. Gaius antwortet respektvoll, er liebe sie, aber er muesse fuer die Plebs eintreten, wie Vater und Bruder es taten, und sie solle die Furcht vor den Maechtigen ablegen und sich auf seinen Sieg freuen.",
+     "personen": [
+      "Cornelia",
+      "Gaius Gracchus",
+      "Tiberius (erwaehnt)",
+      "der Vater (erwaehnt)"
+     ],
+     "ort_zeit": "Rom, 124 v. Chr.",
+     "zeilen": 15,
+     "woerter_latein": 175,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 28,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Genitivus subiectivus/obiectivus: ca. 8 (furor familiae, terror nominis, fama nominis, odium Hannibalis, amore patriae, libidines divitum, timorem potentium)",
+      "Futur I: ca. 10 (pellent, occident, servabunt, eris, fugies, ero, videbis, reddam, desinet, desinemus)",
+      "Rhetorische Fragen: ca. 14",
+      "Imperativ/Verbote: 4 (depone x2, pete, noli metuere)",
+      "PPP: ca. 5 (necatus est, mortua, commota, raptum)",
+      "Infinitive/AcI: 3"
+     ],
+     "neu_in_diesem_text": [
+      "Genitivus subiectivus und obiectivus",
+      "Verbformen-Wiederholung (Praesens, Futur I, Imperfekt)"
+     ],
+     "vorgriffe": [
+      "ut in Vergleichssatz mit Indikativ (Te ut eum ... pellent) - nicht eingefuehrt"
+     ],
+     "belegstellen_kurz": [
+      "Depone consilium tuum!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (tribunatus, mortuus, pietas, patricius, reddere), Einleitung, Zeilenzaehlung, Gemaelde",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "175 Woerter, Fragekette mit Genitiven, emotionale Rede, 5 Fussnoten."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Gracchen - zwei Brueder kaempfen fuer die Plebs",
+     "seite": 56,
+     "themen": [
+      "Soziale Konflikte",
+      "Tiberius und Gaius Gracchus",
+      "Anfang der Buergerkriege"
+     ],
+     "kernfakten": [
+      "Bauern verarmten durch Kriege, Hoefe wurden verkauft, viele zogen in die Stadt",
+      "133 v. Chr. will Tiberius Gracchus Staatsland (ager publicus) an Arme verteilen; er und 200 Anhaenger werden erschlagen",
+      "Gaius Gracchus verfolgt aehnliche Ziele und stirbt ebenfalls bei einer Strassenschlacht",
+      "Gewalt dieser Art gab es seit den Staendekaempfen nicht mehr; Beginn der Buergerkriege",
+      "Ende der Republik erst hundert Jahre spaeter unter Augustus"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Negative Ausdruecke Cornelias zusammenstellen (Z. 1-8)",
+    "Ausdruecke mit Subjekts-/Objektsgenitiv zusammenstellen und Vermutung zur Argumentation des Gaius (Z. 9-15)",
+    "Zeigen, dass beide emotional sprechen, und Satzarten untersuchen",
+    "Cornelia: 'Das ist mein Schmuck!' - Bild beschreiben und Vermutungen recherchieren",
+    "Seite 56: Anspielung in Lesetext 34 benennen; Gemaelde beschreiben und Haltung des Kuenstlers diskutieren"
+   ],
+   "fortsetzungsgeschichte": "Thema schliesst an L34 an (Senat gegen Volkstribun Tiberius Gracchus, Pergamon-Erbe). Neue Figuren Cornelia und Gaius; Lesetext endet offen mit Gaius' Siegeszuversicht.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Genitivus subiectivus und obiectivus unterscheiden und uebersetzen",
+    "Verbformen (Praesens, Futur I, Imperfekt) sicher bilden",
+    "Eine emotionale Rede mit Fragen und Imperativen uebersetzen",
+    "Den Konflikt der Gracchen zusammenfassen"
+   ],
+   "gelesene_seiten": [
+    56,
+    59
+   ],
+   "unsicher": "Satzzahl ca."
+  },
+  {
+   "band": 2,
+   "lektion": 36,
+   "seiten": "68-71",
+   "aufbau": [
+    "S. 68 Sachinformation 'Da steckt bestimmt ein Gott dahinter!' (Mythen als Welterklaerung, Ovid, Apollon und Daphne) mit Sonnenwagen-Gemaelde, lateinischem Stueck 'Wie Jupiter die Welt aufteilte', 2 Auftraegen",
+    "S. 69 Wortschatz und Grammatik (schon erfasst)",
+    "S. 70 Uebungen (schon erfasst)",
+    "S. 71 Lesetext 'Ein Entfuehrer aus der Unterwelt' mit Einleitung, Auftraegen a-f, Gemaelde 'Der Raub der Proserpina'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wie Jupiter die Welt aufteilte",
+     "seite": 68,
+     "textsorte": "Mythos (kurze Erzaehlung)",
+     "inhalt": "Nachdem Jupiter seinen Vater Saturn besiegt und vertrieben hat, teilt er die Welt unter sich und seinen Bruedern auf: Neptun bekommt das Meer, Pluto die Unterwelt, in die die Seelen der Toten hinabsteigen, Jupiter selbst nimmt sich Luft und Himmel. Seine Macht ist so gross, dass er mit Recht Vater der Goetter heisst.",
+     "personen": [
+      "Jupiter",
+      "Saturn",
+      "Neptun",
+      "Pluto"
+     ],
+     "ort_zeit": "Mythische Urzeit",
+     "zeilen": 5,
+     "woerter_latein": 53,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 5,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "Perfekt: 5 (vicit, expulit, tribuit, dedit x2, vindicavit)",
+      "Praesens: 4 (descendunt, ascendunt, est x2)",
+      "Relativsatz/Adverbialsatz mit quo, unde, postquam: 3"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (pars, mundus, aer, tantus, ascendere)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Lernwoerter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Nur Indikativ, kurze Satzreihen."
+    },
+    {
+     "titel": "Ein Entfuehrer aus der Unterwelt",
+     "seite": 71,
+     "textsorte": "Mythos mit Dialog (Pluto-Jupiter) und Erzaehlung",
+     "inhalt": "Pluto, in Proserpina verliebt, bittet Jupiter um Hilfe; Jupiter erklaert, Ceres werde nie zustimmen, weil Proserpina dann in der Unterwelt ohne Sonne und Luft leben muesste. Pluto entfuehrt Proserpina mit seinem Wagen. Ceres sucht Tag und Nacht, erfaehrt den Raub von Sol und bittet Jupiter weinend um Hilfe. Jupiter tut so, als haette er das nie erlaubt, und schlaegt vor, Proserpina verbringe ein halbes Jahr bei ihrem Mann, das andere bei ihrer Mutter, da sie bereits von einem Granatapfel gegessen hat.",
+     "personen": [
+      "Pluto",
+      "Jupiter",
+      "Ceres",
+      "Proserpina",
+      "Sol (Sonnengott)"
+     ],
+     "ort_zeit": "Mythische Zeit; Unterwelt und Erde",
+     "zeilen": 18,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 25,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Konjunktiv Imperfekt (Irrealis der Gegenwart): ca. 17 (peterem, torquerer, darem, possem, permitteret, esses, deberet, esset, videret, sentiret, ignosceret, repellerem, essemus, abduceretur, eriperem ...)",
+      "Konjunktiv Plusquamperfekt (Irrealis der Vergangenheit): ca. 7 (dixisset, timuisset, comperisset, scivissem, retinuissem, gustavisset, confecta esset)",
+      "PPA im PC: ca. 6 (colligentem, quaerens, fundens, simulans ...)",
+      "PPP/AcI: abductam esse, confecta",
+      "Futur I: 1 (erit)",
+      "Perfekt: ca. 10"
+     ],
+     "neu_in_diesem_text": [
+      "Konjunktiv Imperfekt (Irrealis der Gegenwart)",
+      "Konjunktiv Plusquamperfekt (Irrealis der Vergangenheit)"
+     ],
+     "vorgriffe": [
+      "Konjunktiv in indirekter Frage (comperisset ... esse) - nicht eingefuehrt",
+      "Konjunktiv in Nebensatz nach nisi (formell irreale Bedingung - Kern der Lektion, kein Vorgriff)"
+     ],
+     "belegstellen_kurz": [
+      "Si scivissem, ... fratrem scelus parare"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (clam, flos, simulare, malum granatum, gustare), Einleitung, Zeilenzaehlung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 5,
+     "begruendung": "190 Woerter, praktisch jeder Satz enthaelt eine neue Konjunktivform in Bedingungsgefuegen; Mythos selbst ist leicht zu verstehen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Da steckt bestimmt ein Gott dahinter!",
+     "seite": 68,
+     "themen": [
+      "Mythen als Erklaerung der Welt",
+      "Ovid und die Metamorphosen",
+      "Apollon und Daphne"
+     ],
+     "kernfakten": [
+      "Menschen der Antike erklaerten Naturphaenomene durch Goetter: Gewitter durch Jupiter, Sonne durch den Sonnengott, Regenbogen durch Iris",
+      "Ursprungsmythen erklaeren Anfaenge, Ovid fasst viele in den Metamorphosen zusammen",
+      "Daphne wird auf der Flucht vor Apollon in einen Lorbeerbaum verwandelt",
+      "Das Werk diente Malern und Bildhauern als Vorlage (Berninis Skulptur)"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Goetter im Text mit Zustaendigkeiten und Attributen nennen und Verwandtschaft grafisch darstellen (Z. 1-7)",
+    "Vermutungen zum Fortgang entwickeln (Z. 8-18, mit Abbildung)",
+    "Abbildung zur passenden Textstelle zuordnen",
+    "Erklaeren, warum Proserpina immer wieder in die Unterwelt zurueck muss",
+    "Erlaeutern, wie der Mythos die Jahreszeiten erklaert",
+    "Brief der Proserpina an ihre Mutter verfassen",
+    "Seite 68: Wirkungsbereiche Apollons und Lorbeer recherchieren; Iris/Regenbogen recherchieren"
+   ],
+   "fortsetzungsgeschichte": "Neuer Themenbereich 'Mythen' (Sequenz-Opener S. 66-67); keine Figuren aus L31-35. Erste Mythen-Erzaehlung in Band 2. Text endet mit Jupiters Kompromiss (geschlossen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Den Konjunktiv Imperfekt und Plusquamperfekt in irrealen Bedingungssaetzen erkennen",
+    "Irreale Bedingungssaetze der Gegenwart und Vergangenheit uebersetzen",
+    "Eine mythologische Erzaehlung mit Dialogen nacherzaehlen",
+    "Den Raub der Proserpina als Erklaerung fuer die Jahreszeiten deuten"
+   ],
+   "gelesene_seiten": [
+    68,
+    71
+   ],
+   "unsicher": "Satzzahl ca.; Konjunktivformen teilweise ca. gezaehlt."
+  },
+  {
+   "band": 2,
+   "lektion": 37,
+   "seiten": "72-75",
+   "aufbau": [
+    "S. 72 Sachinformation 'Europa, eine Prinzessin aus Asien?' (Mythos und Wahrheit, phoenizische Schrift) mit Schrifttabelle, lateinischem Stueck 'Immer derselbe Trick! Juno macht Jupiter Vorwuerfe', Abschnitt 'Vom Atlas bis zum Bosporus', Io-Gemaelde, 2 Auftraegen",
+    "S. 73 Wortschatz und Grammatik (schon erfasst)",
+    "S. 74 Uebungen (schon erfasst)",
+    "S. 75 Lesetext 'Ein Entfuehrer aus dem Olymp' mit Einleitung, Auftraegen a-e, Gemaelde von Serov, Skulptur vor dem Europaparlament"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Immer derselbe Trick! Juno macht Jupiter Vorwuerfe",
+     "seite": 72,
+     "textsorte": "Vorwurfsrede (Juno an Jupiter)",
+     "inhalt": "Juno wirft ihrem Mann vor, ein treuloser Verbrecher zu sein: Sobald er ein schoenes Maedchen sieht, verwandelt er sich, etwa in einen Schwan, einen goldenen Regen oder einen Ehemann, und taeuscht sterbliche Frauen. Sie fragt, warum er sich staendig verwandelt und was passieren wuerde, wenn er das nicht taete, und warnt ihn vor ihrem Zorn.",
+     "personen": [
+      "Juno",
+      "Jupiter",
+      "Leda, Danae, Alkmene (erwaehnt)"
+     ],
+     "ort_zeit": "Olymp, mythische Zeit",
+     "zeilen": 6,
+     "woerter_latein": 63,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Rhetorische Fragen: 4",
+      "PC mit PPP: 2 (incensus, mutata forma)",
+      "PPA im PC: 1 (accedens)",
+      "Konjunktiv Imperfekt: 2 (eveniret, faceres)",
+      "Perfekt: 1 (fefellisti)"
+     ],
+     "neu_in_diesem_text": [
+      "Lernwoerter fett (solere, evenire u.a.)"
+     ],
+     "vorgriffe": [
+      "Konjunktiv-Irrealis-artiger Satz Quid eveniret, nisi hoc faceres? (Gegenwart, in L36 eingefuehrt)"
+     ],
+     "belegstellen_kurz": [
+      "Ego tibi dico: Time iram meam!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (cycnus, imber)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, Fragenreihe, PC und Konjunktiv bekannt."
+    },
+    {
+     "titel": "Ein Entfuehrer aus dem Olymp",
+     "seite": 75,
+     "textsorte": "Mythos (Erzaehlung mit direkter Rede)",
+     "inhalt": "Als Merkur sich auf dem Olymp ausruht, schickt Jupiter ihn nach Tyrus, die Rinder des Koenigs Agenor ans Ufer zu treiben; Merkur ahnt, dass Liebe der Grund ist, und gehorcht. Jupiter verwandelt sich in einen Stier und mischt sich unter die Rinder. Europa, die Koenigstochter, bemerkt den schoensten Stier, fuettert ihn mit Blumen und setzt sich ihm auf den Ruecken; die Freundinnen warnen vergeblich. Der Stier springt ins Meer und traegt Europa ueber die Wellen davon, waehrend sie den Freundinnen nachruft und sich festhaelt.",
+     "personen": [
+      "Merkur",
+      "Jupiter (als Stier)",
+      "Europa",
+      "Koenig Agenor (erwaehnt)",
+      "Europas Freundinnen"
+     ],
+     "ort_zeit": "Olymp, dann Tyrus an der Kueste",
+     "zeilen": 23,
+     "woerter_latein": 192,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Subjunktionen: cum (ca. 3), dum (3), quod kausal (4), quia (2), quoniam (1), quamquam (1), ubi (2), ut (2)",
+      "PPA als PC/Praedikativ: ca. 6 (abdens, gaudens x3, clamantes u.a.)",
+      "Passiv Praesens/Imperfekt: 3 (geruntur, portatur, movebantur)",
+      "Futur II: 1 (perveneris); Futur I: 1 (praebebo)",
+      "Perfekt/Plusquamperfekt: ca. 14",
+      "Imperativ: 2 (age, pete)"
+     ],
+     "neu_in_diesem_text": [
+      "Subjunktion cum (temporal) mit Indikativ",
+      "Subjunktion quod (kausal) mit Indikativ",
+      "Uebersicht aller Subjunktionen (dum, quia, quoniam, quamquam, ubi, ut)"
+     ],
+     "vorgriffe": [
+      "Konjunktiv nach cum fehlt (nur cum + Indikativ), kein Vorgriff"
+     ],
+     "belegstellen_kurz": [
+      "Taurus ... in mare properavit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (taurus, ludere, flos), Einleitung, Zeilenzaehlung, zwei Bilder",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "192 Woerter, Haeufung von Subjunktionen und PPA, laengster Satz 17 Woerter, aber vertrauter Mythos."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Europa, eine Prinzessin aus Asien?",
+     "seite": 72,
+     "themen": [
+      "Mythos und historischer Kern",
+      "Phoenizische Schrift",
+      "Namensherkunft (Atlas, Vulkan, Tiber)"
+     ],
+     "kernfakten": [
+      "Europa soll Tochter eines phoenizischen Koenigs aus Tyros gewesen sein, von Jupiter nach Kreta gebracht",
+      "Name Europa soll vom Mythos stammen; wahrer Kern: Phoenizier brachten ueber Kreta ihre Schrift nach Griechenland",
+      "Phoenizische Schrift wurde Grundlage des griechischen und lateinischen Alphabets",
+      "Weitere Namen aus Mythen: Atlas, Vulkane (Vulcanus), Tiber"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Personen und Orte (Z. 1-14) sammeln und in Beziehung setzen (auch mit Eigennamenverzeichnis)",
+    "Bild beschreiben und Erwartung formulieren (Z. 15-23)",
+    "Inhalt beider Abschnitte in je einem Satz zusammenfassen",
+    "Gefuehle Europas in sich hineinversetzen und formulieren",
+    "Beide Abbildungen (Serov und Strassburger Skulptur) vergleichen und Wahl der Darstellung vor dem EU-Parlament erklaeren",
+    "Seite 72: Io-Gemaelde beschreiben, Namen 'Ionisches Meer' und 'Bosporus' recherchieren"
+   ],
+   "fortsetzungsgeschichte": "Zweiter Mythos der Sequenz; Jupiter taucht wieder auf (L36: Jupiter teilt die Welt auf, hier: als Entfuehrer). Neu: Merkur und Europa. Stueck auf S. 72 zeigt Junos Vorwurf. Ende offen (Europa wird weggetragen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Subjunktionen cum und quod und die uebrigen Subjunktionen (dum, quia, quamquam, ubi, ut) unterscheiden und uebersetzen",
+    "Eine mythologische Erzaehlung mit mehreren Nebensaetzen gliedern",
+    "Die Entfuehrung der Europa nacherzaehlen",
+    "Den Zusammenhang Europa-Name-Schrift erklaeren"
+   ],
+   "gelesene_seiten": [
+    72,
+    75
+   ],
+   "unsicher": "Satzzahl ca.; 'abdens' in Z. 9 nicht sicher als abdens/abdens gelesen."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 2,
+   "abschnitt": "Benutzerhinweise und Zeichenerklaerung (Seite 8) / Liste der Zauberstab-Uebungen und Abkuerzungen (Seite 9)",
+   "seiten": "8-9",
+   "art": "Sonstiges",
+   "inhalt": "Vorspann des Buches: Wie die vier Seiten einer Lektion aufgebaut sind, was die Kennzeichen W, G, WH, Z, H sowie Zauberstab, Klammern und Pfeile bedeuten, wie Sequenzen und Wiederholungslektionen aufgebaut sind und wo der Lernwortschatz mit Tippseite steht. Seite 9 bringt eine Liste von dreizehn Zauberstab-Uebungen (Ordnen, Verwandeln, Wortschatz-Gedaechtnis, Zauber zu zweit) und ein Abkuerzungsverzeichnis.",
+   "kernpunkte": [
+    "Dritte Lektionsseite: Uebungen; vierte Seite: Lesetext als Ziel jeder Lektion",
+    "Lesetexte enthalten manchmal kursiv gedruckte Woerter, die nicht gelernt wurden, aber erschliessbar sind (mit Tabelle S. 185)",
+    "Eine Sequenz umfasst zwei bis sechs Lektionen mit Wiederholungslektion und sechs Seiten Grundwissen, Methoden, Uebungen und Wiederholungstext",
+    "Uebungen sind in drei Stufen gekennzeichnet (leicht, mittel, knifflig)",
+    "Wiederholungstext soll wie ein zusammenhaengender Text im Unterricht behandelt werden, statarisch oder kursorisch"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Rom - eine Republik auf dem Weg zur Weltmacht (Sequenz-Opener, Doppelseite)",
+   "seiten": "10-11",
+   "art": "Einstieg",
+   "inhalt": "Bildliche Doppelseite zum Beginn der ersten Sequenz in Band 2 (Lektionen 26-30): Karte mit Rom und Karthago, roemische und karthagische Muenzen, Kriegsschiff, Elefantenreiter. Ein kurzer deutscher Text erinnert an Cicero, Senat und Dido und stellt drei Auftraege.",
+   "kernpunkte": [
+    "Leitfragen: Wie wurde aus der Republik ein Weltreich, welche Rolle spielte Karthago?",
+    "Auftrag 1: Wiederholung Dido und Aeneas aus Band 1",
+    "Auftrag 2: Muenzen als 'Werbeflaeche' (Rom links, Karthago rechts) beschreiben und Bildunterschriften zuordnen",
+    "Auftrag 3: Symbole auf einer Muenze deuten (werden in den folgenden Lektionen erklaert)",
+    "Kein lateinischer Lesetext"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Rom in der mittleren Republik (Lektionen 26-30, Grundwissen)",
+   "seiten": "32",
+   "art": "Grundwissen",
+   "inhalt": "Eine Seite mit fuenf Kastentexten fasst die Sachthemen der Lektionen 26-30 zusammen: mos maiorum, Verfassung der Republik, Staendekaempfe, Kriege gegen Karthago und Karthagos Ende. Jeder Kasten endet mit einem Auftrag zum Weiterforschen oder Diskutieren.",
+   "kernpunkte": [
+    "mos maiorum (Sitte der Vorfahren) als Grundlage roemischer Groesse",
+    "Verfassung: zwei Konsuln, Annuitaet und Kollegialitaet, Diktator nur in Not und hoechstens ein halbes Jahr",
+    "Staendekaempfe: Plebejer erreichen Volkstribunen und spaeter Zugang zum Konsulat",
+    "Drei Punische Kriege; Cannae 216 v. Chr. schwerste Niederlage, Zama, Zerstoerung Karthagos 146 v. Chr.",
+    "5 Auftraege: Vorbilder, Vor- und Nachteile zweier Konsuln, Interessenvertreter heute, digitale Praesentation zu den Punischen Kriegen, Hannibal-Zitat deuten"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Die roemische Republik auf dem Weg zur Weltmacht (Wissen und Vertiefen, Lektionen 26-30)",
+   "seiten": "33",
+   "art": "Zusatztext",
+   "inhalt": "Deutscher Sachtext ueber die Pyrrhuskriege: Pyrrhus von Epirus kommt den Tarentinern zu Hilfe, bringt Kriegselefanten nach Italien und siegt zweimal mit hohen Verlusten, bevor er 275 v. Chr. geschlagen wird. Fabricius gilt als exemplum, weil er Bestechung und Giftmord ablehnt.",
+   "kernpunkte": [
+    "Pyrrhus siegt zweimal (Pyrrhussieg), unterliegt in der dritten Schlacht",
+    "Erstmals Kriegselefanten in einer Schlacht gegen Rom",
+    "Fabricius Luscinus als Vorbild (exemplum): lehnt Gold, Einschuechterung und Giftmord ab",
+    "Sprichwort Verba docent, exempla trahunt",
+    "4 Auftraege: Pyrrhussieg erklaeren, Fabricius mit anderen exempla vergleichen, Hannibal/Pyrrhus vergleichen, Sprichwort erklaeren"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Der Wochenplan - selbststaendig lernen mit Plan (Lektionen 26-30, Methoden)",
+   "seiten": "34",
+   "art": "Methode",
+   "inhalt": "Die Seite erklaert, wie man mit einem schriftlichen Wochenplan eine Lektion (hier Lektion 31) selbststaendig erarbeitet. Ein Beispielplan mit Farbbereichen (Kulturwissen, Wortschatz, Grammatik, Lesetext), Pflicht- und Zusatzaufgaben, Stundenverteilung und Haeckchen-Spalte wird mit Randkommentaren erlaeutert.",
+   "kernpunkte": [
+    "Pflichtaufgaben muessen, Zusatzaufgaben sind freiwillig",
+    "Der Lesetext ist das Ziel jeder Lektion und wird zuletzt uebersetzt",
+    "Reihenfolge Grammatik: Grammatikschritt, Ergebnisse mit Grammatikteil pruefen, dann Uebungen",
+    "Ergebnisse selbst mit Kontrollblatt oder mit der Lehrkraft pruefen, Loesungen nicht abschreiben",
+    "Abschlussauftrag: Wochenplan anwenden und Lektion 31 selbststaendig erarbeiten"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Ueben und Vertiefen, Lektionen 26-30 (Seite 1)",
+   "seiten": "35",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Uebungsseite mit neun Aufgaben (mit Zauberstab-Zusatzauftraegen) zu e- und u-Deklination, Passivzeiten, hic/ille, Praedikativum und Zahlwoertern, mit Wiederholungsaufgaben aus Band 1. Eingebunden sind eine Klosterregel (Ora et labora!) und Zahlen als Jahreszahlen.",
+   "kernpunkte": [
+    "Aufgaben sind nach Schwierigkeitsstufen markiert (ein/zwei Punkte, Zauberstab, WH)",
+    "Kurze lateinische Saetze nur als Uebungsmaterial; keine eigenen Lesetexte",
+    "Roemische Zahlzeichen werden auch ueber Jahreszahlen und Ereignisse geuebt"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Ueben und Vertiefen, Lektionen 26-30 (Seite 2)",
+   "seiten": "36",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zweite Uebungsseite (Aufgaben 10-19) mit Wortbedeutung (animus), Lehnwoertern, PPP-Ableitungen, Perfekt-/Praesensstamm-Wechsel, Perfekt-Umformung, Satzergaenzung (Tarquinius, Mucius Scaevola), Wortverbindungen mit Personenzuordnung, hic/ille mit Zahlzeichen und dem Spruch Fortes fortuna adiuvat.",
+   "kernpunkte": [
+    "Uebungen mit WH-Markierung wiederholen Stoff aus Band 1",
+    "Nur kurze Einzelsaetze und Wortreihen, kein zusammenhaengender Lesetext",
+    "Ein Recherche-Auftrag zu Mucius Scaevola, Rechenaufgabe mit roemischen Zahlzeichen"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Die letzte Schlacht gegen Hannibal (Lesen und Vertiefen, Lektionen 26-30)",
+   "seiten": "37",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext ohne Laengenstriche: Vor der Schlacht bei Zama haelt Scipio eine Rede an seine Soldaten und kuendigt eine List gegen die Elefanten an; die Truppen sollen Gassen oeffnen. Danach berichtet der Text, dass die Elefanten durch die Gassen laufen, die Roemer siegen und Hannibal nach Karthago flieht, wo er dem Senat die Niederlage erklaert und Knechtschaft voraussagt.",
+   "kernpunkte": [
+    "Rede Scipios (Z. 1-9) und Bericht mit Hannibals Senatsrede (Z. 10-17)",
+    "Taktik: Elefanten durch freigegebene Gassen laufen lassen",
+    "Hannibals Resuemee: Das Glueck hilft den Tapferen nicht (Bezug zu Ue 19 Fortes fortuna adiuvat)",
+    "Auftraege a-f: Praedikate/Gliederung, Taktik pruefen, Vergleich mit Ue 19, Parallelen der Feldherrnreden, Recherche zu Zama, Hannibals Prophezeiung"
+   ],
+   "lesetext": {
+    "titel": "Die letzte Schlacht gegen Hannibal",
+    "seite": 37,
+    "textsorte": "Feldherrnrede mit Bericht und Rede im Senat",
+    "inhalt": "Scipio ruft seine Soldaten auf, sich nicht von Hannibal und den Elefanten einschuechtern zu lassen, und gibt den Plan aus, den Elefanten Gassen zu oeffnen. Der Bericht zeigt, dass die Elefanten durch die Gassen laufen und die Karthager geschlagen werden. Hannibal flieht nach Karthago und erklaert dem Senat, dass der Krieg verloren ist und Knechtschaft droht.",
+    "personen": [
+     "Scipio",
+     "Hannibal",
+     "roemische Soldaten",
+     "karthagischer Senat"
+    ],
+    "ort_zeit": "Zama, 202 v. Chr.",
+    "zeilen": 17,
+    "woerter_latein": 178,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 35,
+    "laengster_satz_woerter": 17,
+    "grammatik_im_text": [
+     "Perfekt Aktiv: ca. 15",
+     "Perfekt/Plusquamperfekt Passiv: ca. 12 (occisi sunt, capti et necati sunt, superata est, missi sunt, superati sunt ...)",
+     "Futur I: ca. 6 (opprimemus, vincemus, poterit, instabit)",
+     "Imperativ: ca. 7, davon Verbote mit nolite + Infinitiv: 2",
+     "Passiv Praesens 2. Pers. Pl.: 2 (sollicitamini, perturbamini)",
+     "Praedikativ/PC-artige Formen: 3"
+    ],
+    "neu_in_diesem_text": [],
+    "vorgriffe": [
+     "nolite + Infinitiv (Prohibitiv) - falls laut Bestand erst spaeter eingefuehrt"
+    ],
+    "belegstellen_kurz": [
+     "Fortuna fortes non adiuvat"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 2,
+     "art": "Wortangaben (fortitudo, senatus), Einleitung, Zeilenzaehlung, Kursivdruck von elephantus",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "178 Woerter ohne Laengenstriche, sehr viele Passivformen und lange Satzgefuege; Vokabelhilfe nur zweifach."
+   }
+  },
+  {
+   "band": 2,
+   "abschnitt": "Viele Kulturen - Rom und der Mittelmeerraum (Sequenz-Opener, Doppelseite)",
+   "seiten": "38-39",
+   "art": "Einstieg",
+   "inhalt": "Bildliche Doppelseite als Auftakt der naechsten Sequenz (ab Lektion 31): Griechische Vase aus Magna Graecia, Bronzekopf eines Philosophen, Artemis von Ephesos, Wagenlenker von Mozia, ein griechischer Homer-Anfang auf einem Stein und Froesche am Teich. Ein kurzer deutscher Text erinnert an Platons Bild von den Griechen wie Froeschen um einen Teich und stellt vier Beobachtungsauftraege.",
+   "kernpunkte": [
+    "In der mittleren Republik kamen die Roemer mit vielen, meist griechisch gepraegten Kulturen in Kontakt",
+    "Platon-Vergleich: Griechen sitzen rund ums Mittelmeer wie Froesche um einen Teich",
+    "Auftraege: Gegenstaende der Vase benennen; Detailtreue griechischer Bildhauer; fremdartige Zuege der Artemis; Vermutung zur roemischen Haltung gegenueber griechischer Kultur",
+    "Kein lateinischer Lesetext"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Roemer und Griechen rund um das Mittelmeer (Lektionen 31-35, Grundwissen)",
+   "seiten": "60",
+   "art": "Grundwissen",
+   "inhalt": "Eine Seite mit fuenf Kastentexten fasst die Sachthemen der Lektionen 31-35 zusammen: griechische Kultur in Rom (Cato), Rom und Athen (Karneades, Cicero), Sizilien mit Archimedes, die Roemer in Kleinasien (Pergamon) und das Wirken der Gracchen. Jeder Kasten endet mit einem Auftrag.",
+   "kernpunkte": [
+    "Ab dem 3. Jh. v. Chr. ist der Mittelmeerraum griechisch gepraegt; Roemer uebernehmen Literatur, Theater, Kunst, Philosophie, Architektur, Medizin",
+    "Cato mit zwiespaeltiger Haltung zu den Griechen; Cicero wird groesster Foerderer griechischer Literatur in Rom",
+    "Sizilien als umkaempfte Insel; Archimedes",
+    "Roemer dringen nach Kleinasien vor; Pergamon (Pergament)",
+    "Gracchen versuchen Agrarreform, scheitern; Auftakt der Buergerkriege",
+    "5 Auftraege: Tagebucheintrag des Sohnes von Cato, Errungenschaften der Griechen, Archimedische Schraube, Aeneas-Mythos und Asien, Biografie Cornelias"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Die Griechen - die Lehrer Roms (Wissen und Vertiefen, Lektionen 31-35)",
+   "seiten": "61",
+   "art": "Zusatztext",
+   "inhalt": "Bildseite mit zwei Zitaten (Cato der Aeltere und Horaz) zu Roms Verhaeltnis zu den Griechen, Bildern von Homer, Vergil, Kolosseum, griechischen Saeulen und Statuen. Auftraege fragen nach Deutung der Zitate, Catos Aeusserung und Ennius, roemischen Werten, Horaz' Aussage und dem wichtigsten griechischen Erbe.",
+   "kernpunkte": [
+    "Cato lehnt griechische Schriften zum Auswendiglernen ab; Horaz sagt, das eroberte Griechenland habe den Sieger erobert",
+    "Beispiele fuer griechisches Erbe: Epos (Homer/Vergil), Saeulenordnungen (dorisch, ionisch, korinthisch), Statuen (Artemis/Diana)",
+    "Werte zum Zuordnen: fides, libertas, virtus, gloria, honor, auctoritas",
+    "6 Auftraege (Zitate erklaeren, Gruppenarbeit, Diskussion, Saeulen im Buch finden); kein lateinischer Lesetext, nur kurzes lateinisches Epos-Zitat (Vergil-Anfang) als Beispiel"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Zwischen den Zeilen lesen: Texte auswerten (Lektionen 31-35, Methoden)",
+   "seiten": "62",
+   "art": "Methode",
+   "inhalt": "Methodenseite zur Textauswertung: Textsorte einordnen (Erzaehlung, Dialog, Rede), Aufbau erkennen (Sprecherwechsel, Abschnitte mit Ueberschriften), Sprache untersuchen (Wortwahl/Leitbegriffe, Satzarten, Wortstellung, Genera Verbi). Drei Auftraege wenden die Schritte auf den Wiederholungstext auf S. 65 an.",
+   "kernpunkte": [
+    "Textsorte: Erzaehlung, Dialog oder Rede an Beispielen aus L27, 29, 31, 33, 34",
+    "Aufbau: Druckbild, Sprecherwechsel, Abschnittsueberschriften",
+    "Sprache: Sachfeld/Leitbegriffe, Ausrufe/Aufforderungen/Fragen, ungewoehnliche Wortstellung als Betonung, Aktiv/Passiv als Mittel der Personencharakterisierung",
+    "Auftraege a-c beziehen sich auf den Wiederholungstext S. 65"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Ueben und Vertiefen, Lektionen 31-35 (Seite 1)",
+   "seiten": "63",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Uebungsseite (Aufgaben 1-8) zu den Lektionen 31-35: Adjektive in KNG, Sachfelder (Kunst, Sieg), Partizipien (PPP, PPA, PC) mit kurzen Saetzen, Rangfolge roemischer Personen, ein kurzer Aufsatz-Auftrag zu Catos Leben und das Testament des Attalos mit Partizipialausdruecken in eckigen Klammern; letzter Auftrag Noli turbare circulos meos.",
+   "kernpunkte": [
+    "Aufgaben nach drei Stufen (ein bis drei Punkte)",
+    "PC-Uebersetzungen in Beiordnung/Praepositionalausdruck werden geuebt",
+    "Aufgabe 7 ist ein zusammenhaengender, aber stark bearbeiteter Uebungstext zum Testament des Attalos (Satzreihe 1-7); kein eigener Lesetext"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Ueben und Vertiefen, Lektionen 31-35 (Seite 2)",
+   "seiten": "64",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zweite Uebungsseite (Aufgaben 9-16) zu PPP-Bildung, Wortbedeutung (occidere/occidere), Quiz, Genitive (Objekts-/Subjektsgenitiv), Passivformen im AcI mit Vorzeitigkeit und Wortschatz-Wiederholung (WH). Enthaelt kurze lateinische Einzelsaetze zu Sibyllinischen Buechern, Attalos und Magna Mater.",
+   "kernpunkte": [
+    "Aufgaben in zwei bis drei Stufen mit Zauberstab- und WH-Kennzeichnung",
+    "Nur Einzelsaetze und Wortreihen, kein Lesetext",
+    "Wiederholung PPP, Genitiv, AcI-Vorzeitigkeit"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Wenn Roemer Griechenland zu sehr lieben (Lesen und Vertiefen, Lektionen 31-35)",
+   "seiten": "65",
+   "art": "Zusatztext",
+   "inhalt": "Wiederholungstext der ersten Sequenz im zweiten Band (Dialog ohne Laengenstriche): Aulus besucht Lucius, der sein Haus griechisch ausgestattet hat, und bewundert Statuen, Gefaesse und Bibliothek. Am naechsten Tag fragt er den Griechen Nicias nach dessen Schweigen; Nicias beschreibt die Pluenderung Korinths und kritisiert, dass die Roemer Griechenland ausrauben und sich damit schmuecken.",
+   "kernpunkte": [
+    "Wiederholungstext zu den Themen aus L31-35 (Kunstraub, griechische Bildung, Bibliotheken)",
+    "Auftraege a-d: Sachfeld Kunst/Bildung (Z. 1-9), Frage des Aulus (Z. 11-12), Schriften von Homer und Karneades, Vergleich Korinth und Syrakus",
+    "Verknuepft mit Methodenseite S. 62 (Textsorte, Aufbau, Sprache)"
+   ],
+   "lesetext": {
+    "titel": "Wenn Roemer Griechenland zu sehr lieben",
+    "seite": 65,
+    "textsorte": "Dialog (zwei Szenen) mit eingebetteter Schilderung",
+    "inhalt": "Aulus lobt Lucius' griechisch eingerichtetes Haus mit Statuen, Gefaessen und Bibliothek; Lucius will die Bibliothek allen Studierenden oeffnen und so die roemische Bildung foerdern. Am naechsten Tag fragt Aulus seinen griechischen Freund Nicias, warum er traurig geschwiegen hat. Nicias berichtet, wie roemische Soldaten Korinth pluenderten, Kunstwerke raubten und Saeulen auf Schiffe luden, und meint, Lucius pluendere nun griechische Bibliotheken, um Bildung zu lehren.",
+    "personen": [
+     "Aulus",
+     "Lucius",
+     "Nicias (Grieche)"
+    ],
+    "ort_zeit": "Roemisches Landhaus, nach der Zerstoerung Korinths (146 v. Chr.)",
+    "zeilen": 22,
+    "woerter_latein": 177,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 36,
+    "laengster_satz_woerter": 12,
+    "grammatik_im_text": [
+     "PPP als PC/Attribut: ca. 12 (ornata, scriptos, completa, raptas, fracta, spoliata, ornatam, tractas, raptis, impulsi ...)",
+     "PPA: ca. 5 (spectans, cupiens, carentes, complens, studentibus)",
+     "Infinitiv Perfekt Passiv im AcI: 1 (deletam esse)",
+     "Futur I: ca. 4 (erunt, aperiam, augebo)",
+     "Rhetorische Fragen: ca. 4",
+     "Perfekt: ca. 8"
+    ],
+    "neu_in_diesem_text": [],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Libris raptis docere vult humanitatem"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 8,
+     "art": "Wortangaben (statua, vas, bibliotheca, communicare, humanitas, heri, ornamentum, columna), Einleitung, Zeilenzaehlung; Text ohne Laengenstriche",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "177 Woerter, 8 Fussnoten, dichte PC-/PPA-Haeufung als Wiederholungs- und Pruefstein der Sequenz."
+   }
+  },
+  {
+   "band": 2,
+   "abschnitt": "Mythen - Geschichten, die die Welt erklaeren (Sequenz-Opener, Doppelseite)",
+   "seiten": "66-67",
+   "art": "Einstieg",
+   "inhalt": "Bildliche Doppelseite zum Beginn der naechsten Sequenz (ab Lektion 36): Regenbogen, Gewitter, Sternenhimmel, Weinstock, Ikarus mit Fluegeln, Orpheus am Boden. Kurze deutsche Texte fragen, wie die Menschen der Antike Naturphaenomene und die Grenzen des Menschen mit Mythen erklaerten, und stellen drei Auftraege.",
+   "kernpunkte": [
+    "Leitfragen: Woher kommen Tiere, Pflanzen, Gestirne? Wer lenkt das Wetter? Wie weit darf der Mensch gehen?",
+    "Auftrag 1: Naturphaenomene den goettlichen Wesen zuordnen (Jupiter, Iris, Bacchus, Apollon)",
+    "Auftrag 2: Warum hat der Mythos heute einen anderen Stellenwert als in der Antike?",
+    "Auftrag 3: Abbildungen (Ikarus, Orpheus u.a.) beschreiben und erklaeren, wie die Grenzen des Menschen im Mythos gezeigt werden",
+    "Kein lateinischer Lesetext"
+   ]
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Wortzahl der Hauptlesetexte (S+3, gezaehlt): L26 184, L27 196, L28 189, L29 192, L30 179, L31 187 (davon 8 Sprechernamen), L32 184, L33 191, L34 182, L35 175, L36 190, L37 192; Schwankung 175-196, Mittel ca. 187. Die Zeilenzahl liegt bei 15-27.",
+   "Wortzahl der kurzen lateinischen Stuecke auf der Sachinformationsseite (S): L26 48, L27 68, L28 66, L29 69, L30 68, L31 74, L32 67, L33 70, L34 66, L35 72, L36 53, L37 63; Mittel ca. 65.",
+   "Laengste Saetze in den Hauptlesetexten: 36 (L26, unterteilt in 15/9), 16 (L27), 13 (L28), 15 (L29), 12 (L30), 13 (L31), 13 (L32), 14 (L33), 16 (L34), 13 (L35), 15 (L36), 17 (L37). Satzzahl 19-31, Mittel ca. 27; durchschnittliche Satzlaenge ca. 6-9 Woerter.",
+   "Fussnoten (Vokabelhilfen) in Hauptlesetexten: L26 4, L27 2, L28 1, L29 1, L30 2, L31 3, L32 3, L33 5, L34 4, L35 5, L36 5, L37 3; Zusatztexte S. 37 (2) und S. 65 (8). Die Hilfe steigt von 1-4 auf 3-5 Fussnoten, bleibt aber stets Wortangaben ohne Uebersetzungshilfen fuer Konstruktionen. Alle Texte haben deutsche Einleitung und Auftraege vor dem Lesen.",
+   "Zusatzlesetexte ohne Laengenstriche: S. 37 'Die letzte Schlacht gegen Hannibal' (178 Woerter), S. 65 'Wenn Roemer Griechenland zu sehr lieben' (177 Woerter); lange Saetze bis 17 bzw. 12 Woerter, Fussnoten 2 bzw. 8.",
+   "Grammatiklast der Lesetexte: L26 e-/u-Deklination (ca. 12 Formen); L27 Passiv Praesens/Imperfekt/Futur (ca. 23 Passivformen); L28 hic/ille (ca. 18 Formen); L29 Praedikativum und Zahlwoerter (ca. 12 Zahlwoerter, 5 Praedikativa); L30 PPP und Perfekt-Passiv (ca. 17 PPP-Formen, 9 Perfekt-/Plusquam-/Futur-II-Passivformen); L31 AcI-Vorzeitigkeit und einendige Adjektive; L32 PC (ca. 9); L33 PPA (ca. 14); L34 PC-Sinnrichtungen (ca. 12 Partizipien); L35 Gen. subiectivus/obiectivus (ca. 8); L36 Konjunktiv Imperfekt/Plusquamperfekt (ca. 24 Konjunktivformen); L37 Subjunktionen cum/quod u.a. (ca. 18 Subjunktionen)."
+  ],
+  "spruenge": [
+   "L27 (Passiv gleich dreifach: Praesens, Imperfekt, Futur in einem Text; ca. 23 Passivformen) - erster grosser Sprung nach L26.",
+   "L30 (PPP/Perfekt-Passiv, Futur II Passiv) und L32-L34 (PC) - Partizipien werden ab L30 zur dauernden Hauptschwierigkeit; die Haeufung steigt von ca. 8 PPP in L30 auf ca. 14 PPA in L33 und ca. 12 Partizipien in L34.",
+   "L36 ist der staerkste Sprung: Konjunktiv Imperfekt und Plusquamperfekt erscheinen erstmals und praktisch in jedem Satz (ca. 24 Konjunktivformen auf 190 Woerter) - neu fuer den Leser auch in Verbindung mit nisi-Bedingungssaetzen.",
+   "L37 faellt wieder ab (nur Indikativ mit vielen Subjunktionen), obwohl die Wortzahl gleich bleibt."
+  ],
+  "meinung": [
+   "Meinung: Der Wortumfang bleibt ueber alle zwoelf Lektionen praktisch konstant (ca. 175-196); Schwierigkeit entsteht nicht ueber die Laenge, sondern ueber die Dichte neuer Formen pro Satz.",
+   "Meinung: Aufbau lehrbuchtypisch: erst kurze Stuecke mit Fettdruck (leicht), dann ein laengerer Text mit der neuen Grammatik; die Wiederholungstexte S. 37 und S. 65 sind aehnlich schwer wie die Hauptlesetexte, aber ohne Laengenstriche und mit weniger Hilfen.",
+   "Meinung: Ein Kind, das L26-30 solide kann, schafft L31-35 mit Hilfe der Fussnoten; L36 (Konjunktiv) ist ohne gesicherte Grundlagen der Imperfekt-/Plusquamperfektformen sehr anspruchsvoll."
+  ]
+ }
+}

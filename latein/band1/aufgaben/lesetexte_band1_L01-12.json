@@ -1,0 +1,1972 @@
+{
+ "band": 1,
+ "bereich": "Lektionen 1-12, Buchseiten 8-71",
+ "lektionen": [
+  {
+   "band": 1,
+   "lektion": 1,
+   "seiten": "12-15",
+   "aufbau": [
+    "S. 12 Sachinformation 'Die Ciceros – eine römische Familie und ihre Namen' mit Relief, Fließtext, Kasten 'Wer ist wer?' (kurzes lateinisches Lesestück), Namenskunde und 2 Aufträgen",
+    "S. 13 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 14 Übungen (nicht neu erfasst)",
+    "S. 15 Hauptlektüre 'Hat denn keiner Zeit für Marcus?' mit Illustration (Atrium mit Wasserbecken), 2 Aufträgen vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wer ist wer? (Kasten auf S. 12)",
+     "seite": 12,
+     "textsorte": "Mini-Text aus Aussagesätzen und einem Kurzdialog",
+     "inhalt": "Sieben Mini-Sätze stellen vor, wer im Haus Cicero welche Rolle hat: Cicero ist der Hausherr, Terentia die Hausherrin, Tiro und Phila gehören zu den Sklaven, Rufus und Scintilla sind Freunde. Am Ende fragt Quintus nach Scintilla und bekommt die Antwort, sie sei nicht hier.",
+     "personen": [
+      "Cicero",
+      "Terentia",
+      "Tiro",
+      "Phila",
+      "Rufus",
+      "Scintilla",
+      "Quintus",
+      "Marcus"
+     ],
+     "ort_zeit": "Haus der Ciceros, römische Zeit, ohne nähere Angabe",
+     "zeilen": 4,
+     "woerter_latein": 30,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 7,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "est: 8 Formen, ausschließlich Einzahl",
+      "Nominativ -us/-a bei Personen (dominus, domina, servus, serva, amicus, amica): 6",
+      "Fragewort ubi: 1",
+      "Negation non: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Genus der Substantive an den Endungen -us/-a",
+      "est als Verbindung von Subjekt und Aussage"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Terentia domina est"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fett gesetzte Schlüsselwörter, Sachtext darüber erklärt die Bedeutung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Nur Hauptsätze aus drei bis fünf Wörtern, jeweils mit est. Die Wörter sind im Sachtext davor bereits deutsch erklärt."
+    },
+    {
+     "titel": "Hat denn keiner Zeit für Marcus?",
+     "seite": 15,
+     "textsorte": "Szenische Erzählung mit direkter Rede",
+     "inhalt": "Marcus langweilt sich und sitzt untätig am Wasserbecken, weil im Haus alle beschäftigt sind. Cicero diktiert, Terentia treibt die Sklaven Davus und Phila zur Arbeit an. Marcus findet es unfair, dass sogar die Herrschaft arbeitet, und fragt nach Muße. Dann ruft er, dass Quintus, Rufus und Scintilla da sind, und alle Kinder freuen sich.",
+     "personen": [
+      "Marcus",
+      "Cicero",
+      "Terentia",
+      "Davus",
+      "Phila",
+      "Quintus",
+      "Rufus",
+      "Scintilla"
+     ],
+     "ort_zeit": "Haus Ciceros (Atrium mit Wasserbecken), römische Zeit, ohne Tagesangabe",
+     "zeilen": 17,
+     "woerter_latein": 96,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 18,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Formen von esse: 14 (est 9, sunt 5)",
+      "andere finite Verben in der 3. Person: 14 (Singular 7, Plural 7)",
+      "Infinitiv mit debent: 2 (laborare debent)",
+      "Nominativ Plural auf -i/-ae/-a: ca. 6 (servi, servae, amici 2x, negotia 2x)",
+      "Adverbien/Ortsangaben hic, ibi, nunc: ca. 10"
+     ],
+     "neu_in_diesem_text": [
+      "Personalendungen -t/-nt (3. Person Singular und Plural)",
+      "est/sunt",
+      "Plural der Substantive",
+      "Genus"
+     ],
+     "vorgriffe": [
+      "Infinitiv labor-are mit debent als Verbindung (nur als Wortangabe, Konstruktion noch nicht erklärt)"
+     ],
+     "belegstellen_kurz": [
+      "Hic Marcus sedet. Marcus non gaudet."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Eine Wortangabe (dictare = diktieren); Zeilenzählung alle 5 Zeilen; deutsche Einleitung in Kursivschrift",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Sehr kurze Hauptsätze, wenige Wörter, viele Wiederholungen (Ort- und Zeitadverbien, immer dasselbe Verb). Gleiche Satzmuster wiederholen sich, nur die Subjekte wechseln."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Ciceros – eine römische Familie und ihre Namen",
+     "seite": 12,
+     "themen": [
+      "Römische Familie (familia) mit Sklaven",
+      "Aufgaben von Hausherr und Hausherrin",
+      "Dreiteiliger römischer Name"
+     ],
+     "kernfakten": [
+      "Zur familia zählten auch alle Sklavinnen und Sklaven, die im Haus lebten.",
+      "Das Familienoberhaupt (dominus) führte Aufgaben (negotium) auf dem Forum; sein Sklave Tiro begleitete Cicero dabei und arbeitete als Sekretär.",
+      "Die Hausherrin (domina) leitete den Haushalt; manche Sklaven waren gebildet und arbeiteten als Arzt oder Lehrer, Sklavinnen als Ammen.",
+      "Ein Römer hatte meist drei Namen: Vorname, Familienname, Beiname. Es gab nur etwa 18 Vornamen, meist abgekürzt.",
+      "Töchter trugen die weibliche Form des Familiennamens (Tullia)."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Personen aus dem ersten Abschnitt (Z. 1-10) heraussuchen, die zur Familie gehören, und ihre Tätigkeit nennen (Informationsentnahme)",
+    "Nach dem Lesen: Auf der Abbildung zeigen, wer was tut, und das lateinisch benennen",
+    "Nach dem Lesen: zu otium und negotium eigene Tätigkeiten aus dem Alltag zuordnen (Transfer)"
+   ],
+   "fortsetzungsgeschichte": "Erste Lektion der Rahmenhandlung nach der Vorlektion. Marcus, Quintus, Rufus und Scintilla sind bereits aus S. 9-11 bekannt; Cicero, Terentia und die Sklaven treten neu in den Text. Der Text endet geschlossen und heiter, die Freunde sind da.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Einfache lateinische Aussagesätze mit est und sunt lesen und übersetzen",
+    "Am Wortende erkennen, ob ein Substantiv männlich, weiblich oder sächlich ist (-us, -a, -um)",
+    "Bei Verben die 3. Person Singular (-t) von der Mehrzahl (-nt) unterscheiden",
+    "Singular und Plural von Substantiven (-us/-i, -a/-ae, -um/-a) erkennen",
+    "Den dreiteiligen römischen Namen beschreiben und auf Cicero anwenden"
+   ],
+   "gelesene_seiten": [
+    12,
+    15
+   ],
+   "unsicher": "Satzzählung nach Satzschlusszeichen; Redeeinleitung mit Doppelpunkt zählt zum folgenden Satz. 'Marcus:' vor der Rede als Wort mitgezählt."
+  },
+  {
+   "band": 1,
+   "lektion": 2,
+   "seiten": "16-19",
+   "aufbau": [
+    "S. 16 Sachinformation 'Mehr als nur Essen - Mahlzeiten bei den Römern' mit Mosaikfotos, Fließtext, Kasten 'Fastfood beim Gastmahl?' (lateinisches Lesestück) und Rezept-/Redewendungs-Teil mit 2 Aufträgen",
+    "S. 17 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 18 Übungen (nicht neu erfasst)",
+    "S. 19 Hauptlektüre 'Terentia hat alles im Griff' mit Illustration, 2 Aufträgen vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Fastfood beim Gastmahl? Eine sonderbare Vorspeise (Kasten auf S. 16)",
+     "seite": 16,
+     "textsorte": "Humorvolle Kurzszene aus Aussagesätzen und Zurufen",
+     "inhalt": "Phila freut sich, weil Wasser, Wein, Speisen, Liegen und Tische bereit sind, bemerkt aber, dass die Vorspeise (gustus) fehlt. Davus ruft, der gustus sei dort, dann hier, er laufe herum. Der Witz löst sich auf: Der gustus ist eine Haselmaus (glis), die flitzt. Phila lacht.",
+     "personen": [
+      "Phila",
+      "Davus",
+      "Haselmaus (gustus)"
+     ],
+     "ort_zeit": "Haus der Ciceros beim Gastmahl, römische Zeit",
+     "zeilen": 4,
+     "woerter_latein": 52,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 10,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Präsens 3. Person (ohne esse): 6 Formen",
+      "est/sunt: 9 Formen (est 7, sunt 2)",
+      "Fragesätze: 4"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Essen (aqua, vinum, cibus, lectus, mensa, gustus)"
+     ],
+     "vorgriffe": [
+      "Ein Rätselwitz: gustus doppeldeutig (Vorspeise/Haselmaus) ohne deutsche Erklärung im Text"
+     ],
+     "belegstellen_kurz": [
+      "Gustus glis est."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Schlüsselwörter fett markiert, Sachtext und Bild liefern die Bedeutungen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Nur Wörter aus L1 plus Essenswörter, die im Sachtext direkt vorher erklärt sind; die Pointe liegt in der Wortbedeutung, nicht in der Grammatik."
+    },
+    {
+     "titel": "Terentia hat alles im Griff",
+     "seite": 19,
+     "textsorte": "Szenische Erzählung mit viel direkter Rede",
+     "inhalt": "Terentia bereitet ein Essen vor, weil Onkel Tullius, Tante Pomponia und Quintus kommen. Die Sklaven trödeln, Terentia befiehlt, und Phila und Lydia melden, dass das Essen fertig ist, nur der Wein fehlt. Dionysius kündigt die Gäste an, Cicero lässt ihn öffnen und begrüßt sie. Terentia lädt ein, zu essen, und Phila meldet, dass nun auch der Wein da ist.",
+     "personen": [
+      "Terentia",
+      "Dionysius",
+      "Davus",
+      "Phila",
+      "Lydia",
+      "Cicero",
+      "Tullius",
+      "Pomponia",
+      "Quintus"
+     ],
+     "ort_zeit": "Haus der Ciceros, später Nachmittag (laut Einleitung), römische Zeit",
+     "zeilen": 26,
+     "woerter_latein": 153,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 37,
+     "laengster_satz_woerter": 10,
+     "grammatik_im_text": [
+      "Imperativ Singular: 5 (propera, pare, audi, aperi, intra), dazu salve",
+      "Imperativ Plural: 9 (properate 2x, parete, salvete 2x, intrate, venite, cenate, gaudete)",
+      "Vokativ auf -e/-i: 5 (Dave, Dionysi 2x, Tulli, Quinte)",
+      "i-Konjugation (venire, audire, aperire, dormire): ca. 10 Formen",
+      "Präsens 3. Person der a-/e-Konjugation (ohne i-Konjugation): ca. 19 Formen",
+      "est/sunt: 11 Formen (sunt 6, est 5)",
+      "debent + Infinitiv: 2"
+     ],
+     "neu_in_diesem_text": [
+      "Vokativ",
+      "Imperativ Singular und Plural",
+      "i-Konjugation"
+     ],
+     "vorgriffe": [
+      "Fragepartikel num (zweimal) und das Fragewort cur/quid sind im Bestand nicht als eigene Grammatik eingeführt"
+     ],
+     "belegstellen_kurz": [
+      "Properate, servi!",
+      "Aperi, Dionysi!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "keine Fußnoten; deutsche Einleitung; Arbeitsaufträge vor und nach dem Text, Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Mehr als eineinhalb Mal so lang wie der Text von L1, mit vielen Sprecherwechseln und neuen Formen (Imperativ, Vokativ, i-Konjugation). Die Sätze bleiben aber kurz und stark wiederholend."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Mehr als nur Essen - Mahlzeiten bei den Römern",
+     "seite": 16,
+     "themen": [
+      "Mahlzeiten und Tischkultur",
+      "Speisenfolge",
+      "Rezepte und Gewürze"
+     ],
+     "kernfakten": [
+      "Frühstück und Mittagessen waren sparsam; die cena war die Hauptmahlzeit, begann am späten Nachmittag und konnte bis in die Nacht dauern.",
+      "Vornehme Römer aßen auf einer Liege (lectus) am Tisch (mensa) im Speiseraum (triclinium).",
+      "Gegessen wurde mit den Fingern, Messer und Löffel gab es nur für manche Speisen; Sklaven sorgten für Nachschub.",
+      "Wein (vinum) wurde mit Wasser (aqua) verdünnt getrunken.",
+      "Das Menü bestand aus mindestens drei Gängen: Vorspeise (gustus), Hauptgang, Nachtisch aus Obst und Gebäck.",
+      "Die Fischsoße garum war ein beliebtes Gewürz; Süßes entstand mit Honig, weil es keinen Zucker gab."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: alle Namen der Sklaven aus dem Text sammeln und im Nominativ zusammenstellen",
+    "Vor dem Lesen: Imperative in Z. 16-26 finden und zwischen Befehl und höflicher Einladung unterscheiden",
+    "Nach dem Lesen: Textstelle zur Abbildung nennen",
+    "Nach dem Lesen: lateinische Anweisungen für die Sklavinnen im Bild formulieren (kurze Produktionsaufgabe)"
+   ],
+   "fortsetzungsgeschichte": "Fortsetzung ohne Rückblick auf L1: neue Szene im selben Haus, Sklaven (Davus, Phila) kehren wieder, neu sind Dionysius, Lydia, Tullius, Pomponia. Quintus kommt zu Besuch, was an die Vorlektion anschließt. Der Text endet offen-heiter mit dem Hinweis auf den Wein.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Eine Person im Vokativ anreden und Vokativ von Nominativ unterscheiden",
+    "Befehle im Singular und Plural der a-, e- und i-Konjugation bilden und erkennen",
+    "Verben der i-Konjugation (venire, audire, dormire) in der 3. Person erkennen",
+    "Zu Essen und Mahlzeiten in Rom drei Fakten nennen (cena, Liege, Weinmischung)",
+    "Den Handlungsablauf eines Dialogtexts auf Deutsch wiedergeben"
+   ],
+   "gelesene_seiten": [
+    16,
+    19
+   ],
+   "unsicher": "Satzzählung nach Satzschlusszeichen (Redeeinleitung mit Doppelpunkt zum folgenden Satz). Zählung der Formen in Gruppen ('ca.') nur grob."
+  },
+  {
+   "band": 1,
+   "lektion": 3,
+   "seiten": "20-23",
+   "aufbau": [
+    "S. 20 Sachinformation 'Schule ohne Schulhaus: Bildung in Rom' mit Sarkophagrelief, Fließtext, Kasten 'Griechischunterricht im Hause Cicero' (lateinisches Lesestück), Abschnitt Schreibmaterial und 2 Aufträgen",
+    "S. 21 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 22 Übungen (nicht neu erfasst)",
+    "S. 23 Hauptlektüre 'Unterricht am Straßenrand' mit Illustration, 2 Aufträgen vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Griechischunterricht im Hause Cicero: Der Hauslehrer fragt Vokabeln ab (Kasten auf S. 20)",
+     "seite": 20,
+     "textsorte": "Kurzer Dialog im Unterrichtsmuster",
+     "inhalt": "Ein griechischer Lehrer fragt Marcus nach der Bedeutung des griechischen Wortes mythos, und Marcus antwortet richtig mit fabula. Dann ist Quintus mit philos dran, der aber nicht aufpasst und schweigt. Marcus antwortet an seiner Stelle, dass philos Freund heißt.",
+     "personen": [
+      "Grammaticus (Hauslehrer)",
+      "Marcus",
+      "Quintus"
+     ],
+     "ort_zeit": "Haus Ciceros, römische Zeit",
+     "zeilen": 6,
+     "woerter_latein": 39,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "Verbformen 3. Person: 6",
+      "Imperativ Singular: 2 (responde)",
+      "Vokativ: 3 (Marce 2x, grammatice, Quinte)",
+      "Personalpronomen tu: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Lehrer-Schüler-Dialog mit Imperativ und Vokativ aus L2",
+      "Verben rogare/respondere in der 3. Person"
+     ],
+     "vorgriffe": [
+      "Die Pointe (tacet, philos = amicus) ist durch die Wortbedeutung statt durch die Form bestimmt"
+     ],
+     "belegstellen_kurz": [
+      "Responde, Marce!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Verben, Sachtext erklärt die Schulsituation",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Kurze Sätze aus der Frage-Antwort-Struktur; nur bekannte Verbformen und Vokative."
+    },
+    {
+     "titel": "Unterricht am Straßenrand",
+     "seite": 23,
+     "textsorte": "Szenische Erzählung mit viel direkter Rede",
+     "inhalt": "Rufus kommt zu spät in den Unterricht seines Lehrers Severus und bringt Quintus mit. Severus lässt die Schüler Verben beugen, wobei Rufus und Scintilla Formen aufsagen. Severus tadelt Scintilla, weil sie ständig Quintus ansieht, und Quintus ihrerseits Scintilla; beide werden rot, die Mädchen lachen und alle sind abgelenkt. Severus ruft alle zur Ordnung, und am Ende bitten die Kinder ihn, eine Geschichte zu erzählen, was er gern tut.",
+     "personen": [
+      "Severus (Lehrer)",
+      "Rufus",
+      "Quintus",
+      "Scintilla",
+      "Mitschülerinnen und Mitschüler (pueri, puellae)"
+     ],
+     "ort_zeit": "Straßenrand in Rom, römische Zeit, Unterricht, am Tag der Lektion",
+     "zeilen": 27,
+     "woerter_latein": 174,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 43,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "1. Person Singular: 8 (rogo 2x, doceo, laboro, despero, curo, quaeso, amo)",
+      "2. Person Singular: 8 (venis, taces, respondes, audis, laboras, flectitas, spectas 2x)",
+      "1. Person Plural: 4 (sedemus, audimus, laboramus, amamus)",
+      "2. Person Plural: 7 (ridetis 2x, properatis, sedetis, debetis 2x, laboratis)",
+      "Imperativ: 10 (Singular 6, Plural 4)",
+      "Akkusativ: 12 (Singular und Plural)",
+      "Infinitiv: 4 (flectitare, curare, audire, narrare)",
+      "Vokativ: ca. 12"
+     ],
+     "neu_in_diesem_text": [
+      "Personalendungen aller sechs Personen",
+      "Akkusativ Singular und Plural",
+      "Satzglied Objekt",
+      "Fragen mit rogare/respondere"
+     ],
+     "vorgriffe": [
+      "Interrogativpronomen quis (1x, im Satz mit Auslassungspunkten)",
+      "Konjunktionen enim, autem (je 1x), tandem, semper, quaeso",
+      "Infinitiv als Objekt (amo fabulas narrare, amamus audire) ohne Einführung"
+     ],
+     "belegstellen_kurz": [
+      "Cur non properatis?",
+      "Ego rogo, tu respondes."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (flectitare - beugen, rubere - erröten, pueri - Jungen) mit hochgestellten Ziffern; flectita erscheint mehrfach",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Der Text hat fast doppelt so viele Wörter wie L2 (174 statt 153) und führt erstmals alle Personen und den Akkusativ ein. Die Sätze bleiben kurz, aber es gibt viele Sprecherwechsel und Auslassungen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Schule ohne Schulhaus: Bildung in Rom",
+     "seite": 20,
+     "themen": [
+      "Römische Schule",
+      "Lehrer und Lehrerinnen",
+      "Schreibmaterial"
+     ],
+     "kernfakten": [
+      "Es gab keine staatlichen Schulen; der Lehrer (magister), oft ein Sklave, wurde von den Eltern bezahlt, Unterricht fand auf Plätzen, in Markthallen oder auf der Straße statt.",
+      "Kinder lernten etwa von 7 bis 12 Jahren Lesen, Schreiben und Rechnen, meist durch Auswendiglernen; der Unterricht war eintönig, Prügelstrafe üblich.",
+      "Ältere Schüler lernten bei einem Sprachlehrer (grammaticus) Grammatik und Literatur, vornehme Kinder (Marcus, Tullia) wurden zu Hause unterrichtet.",
+      "Geschrieben wurde mit Griffel auf Wachstafeln (tabula), Bücher waren Schriftrollen aus Papyrus.",
+      "Die Redewendung stilum vertere (den Griffel umdrehen) wird als Aufgabe gestellt: Gemeint ist das Glätten des Wachses mit der flachen Griffelseite, um Fehler zu beseitigen."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: alle Imperative in Z. 1-14 heraussuchen und prüfen, ob diese Tätigkeiten im eigenen Unterricht vorkommen",
+    "Vor dem Lesen: erklären, warum Quintus normalerweise nicht mit Rufus in die Schule geht (Rückgriff auf S. 20)",
+    "Nach dem Lesen: erklären, warum Quintus den Freund in den Unterricht begleiten wollte",
+    "Nach dem Lesen: Abbildung mit dem eigenen Unterricht vergleichen, auch digitale Medien einbeziehen"
+   ],
+   "fortsetzungsgeschichte": "Neuer Schauplatz (Schule), neuer Lehrer Severus. Rufus, Quintus und Scintilla kehren wieder, Marcus fehlt in dieser Szene. Neu ist die verlegene Annäherung zwischen Quintus und Scintilla. Der Text endet freundlich geschlossen mit einem Erzählwunsch.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Verbformen aller sechs Personen im Präsens erkennen und zuordnen",
+    "Akkusativ Singular (-am, -um, -em) und Plural (-as, -os, -a) erkennen",
+    "Das Objekt eines Satzes im Akkusativ finden und die Frage 'wen oder was' stellen",
+    "Einen Unterrichtsdialog mit direkter Rede lesen und auf Deutsch zusammenfassen",
+    "Drei Fakten zur römischen Schule und zum Schreibmaterial nennen"
+   ],
+   "gelesene_seiten": [
+    20,
+    23
+   ],
+   "unsicher": "Der Satz mit 'Quis est ...?' ist abgebrochen gedruckt und zählt als ein Satz. Satzzahl und Formenzahlen sind nach Satzzeichen bzw. Einzelzählung ermittelt."
+  },
+  {
+   "band": 1,
+   "lektion": 4,
+   "seiten": "24-27",
+   "aufbau": [
+    "S. 24 Sachinformation 'Die Römer und ihre Götter - ein Geben und Nehmen' mit Rekonstruktion des Kapitols, Fließtext, Kasten 'Sklaven auf dem Kapitol' (lateinisches Lesestück), Abschnitt 'Orakel und Weissagung' und 2 Aufträgen",
+    "S. 25 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 26 Übungen (nicht neu erfasst)",
+    "S. 27 Hauptlektüre 'Geheimnisvolle Bücher auf dem Kapitol' mit Illustration (Sibylle bei Tarquinius), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Sklaven auf dem Kapitol - Davus macht sich über die fromme Phila lustig (Kasten auf S. 24)",
+     "seite": 24,
+     "textsorte": "Kurzer Dialog",
+     "inhalt": "Phila erklärt, dass Jupiter, Juno und Minerva Götter sind, die Rom beschützen. Davus fragt spöttisch, wo diese Götter sind. Phila verweist auf Tempel und Altäre und sagt, man müsse die Götter fürchten. Davus kontert, Sklaven fürchteten nicht die Götter, sondern ihre Herren.",
+     "personen": [
+      "Phila",
+      "Davus",
+      "Götter Iuppiter, Iuno, Minerva (genannt)"
+     ],
+     "ort_zeit": "Kapitol in Rom, römische Zeit",
+     "zeilen": 6,
+     "woerter_latein": 56,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "Akkusativ Plural: 4 (deos 2x, aras, templa)",
+      "Infinitiv mit debemus/debent: 3",
+      "Vokativ: 1 (Dave)",
+      "Imperativ: 1 (specta)"
+     ],
+     "neu_in_diesem_text": [
+      "Götterwortschatz (deus, dea, templum, ara)",
+      "Infinitiv als Ergänzung von debere (timere debent)"
+     ],
+     "vorgriffe": [
+      "dei als Nominativ Plural von deus (unregelmäßig); Nebensatzeinleiter 'ubi' ohne Frage"
+     ],
+     "belegstellen_kurz": [
+      "Deos timere debemus."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fett markierte Schlüsselwörter, Sachtext vorher",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Die Sätze sind kurz; leichte Mehrdeutigkeiten durch die irreguläre Form dei/deos und den Spott, der den Sinn verschiebt."
+    },
+    {
+     "titel": "Geheimnisvolle Bücher auf dem Kapitol",
+     "seite": 27,
+     "textsorte": "Erzählung in der Erzählung: Sage (Sibylle) mit Rahmengespräch",
+     "inhalt": "Der Lehrer erzählt von einer Wahrsagerin, die dem König Tarquinius neun Bücher anbietet. Er lehnt ab, sie verbrennt je drei Bücher und fordert denselben Preis für die übrigen. Auf den Rat eines Freundes kauft Tarquinius die letzten drei. Dann fragt Rufus nach dem Ort der Bücher, Severus verweist auf das Kapitol mit Tempeln und Altären. Rufus will weiterhören; Severus nennt Vulcanus, und Rufus fällt ein Gedanke, den Quintus aber unterbricht.",
+     "personen": [
+      "Sibylla",
+      "König Tarquinius",
+      "Freund des Tarquinius",
+      "Severus (Lehrer)",
+      "Rufus",
+      "Quintus",
+      "Mitschüler"
+     ],
+     "ort_zeit": "Binnenerzählung: Rom in uralter Zeit unter König Tarquinius; Rahmen: Unterricht und Kapitol in Ciceros Zeit",
+     "zeilen": 26,
+     "woerter_latein": 175,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 34,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Konsonantische Konjugation inkl. i-Erweiterung: ca. 24 Formen (vendo 3, posco 3, emo 2, eme 3, emere, emimus, emunt, incendit 2, incendis, dicit 2, dicis, colunt, faciunt, facis, cupio, cupitis, cupimus)",
+      "Akkusativ Plural auf -os: ca. 19 (libros 13, nummos 3, deos 2, amicos)",
+      "Akkusativ Singular: ca. 7 (amicum 2, Capitolium 2, fabulam 2, Vulcanum)",
+      "Imperativ: 6 (eme 3x, audite, audi, tace)",
+      "Infinitiv: ca. 4 (emere, audire 2x)"
+     ],
+     "neu_in_diesem_text": [
+      "Konsonantische Konjugation (emere, vendere, dicere, facere, cupere)",
+      "i-Erweiterung bei capere/facere/cupere",
+      "Verben im Erzählzusammenhang mit Binnenerzählung"
+     ],
+     "vorgriffe": [
+      "Bedingungssatz mit 'si' (1x: 'Si libros emimus, ...')",
+      "Nebensatz mit ubi (ubi Romani deos ... colunt)",
+      "Adjektiv mit Substantiv in 'libri Sibyllini' (Kongruenz erst in L11)",
+      "Neutrum-Plural futura als Objekt",
+      "Fragepartikel num"
+     ],
+     "belegstellen_kurz": [
+      "Mille nummos posco.",
+      "Eme libros!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben mit hochgestellten Ziffern (libri/libros, nummus, futura, libri Sibyllini); die erste Fußnote erscheint ca. 14 Mal; deutsche Einleitung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Gleich lang wie L3 (175 Wörter), aber mit neuer Konjugation, einem Satzgefüge mit si und ubi und einer Verschachtelung (Rahmen und Binnenerzählung). Wiederholung des Angebots entlastet beim Lesen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Römer und ihre Götter - ein Geben und Nehmen",
+     "seite": 24,
+     "themen": [
+      "Götterverehrung",
+      "Opfer und Altäre",
+      "Orakel und Weissagung",
+      "Sibyllinische Bücher"
+     ],
+     "kernfakten": [
+      "Das Kapitol war der religiöse Mittelpunkt Roms; der wichtigste Tempel war Jupiter, Juno und Minerva geweiht.",
+      "Die Römer verehrten viele Götter mit verschiedenen Zuständigkeiten (Venus Liebe, Neptun Meer) und brachten Opfer (sacrum) dar, um ihren Beistand zu sichern.",
+      "Geopfert wurden meist Schweine, Hühner oder Schafe; der Altar (ara) stand vor dem Tempel; zu Hause verehrte man Hausgötter (Penaten).",
+      "Die Zukunft erkundete man durch Eingeweideschau (Leber), Vogelschau (auspicium) oder Orakel (oraculum).",
+      "Auf dem Kapitol wurden die Sibyllinischen Bücher aufbewahrt, die man nur befragen durfte, wenn Rom in Gefahr war."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: mit Bild und Text erarbeiten, was die Sibylle Seltsames tut (Z. 1-14)",
+    "Vor dem Lesen: Informationen zum Kapitol aus dem Gespräch zusammenstellen (Z. 15-26)",
+    "Nach dem Lesen: erklären, warum die Sibylle geheimnisvoll wirkt",
+    "Nach dem Lesen: zum Namen Vulcanus recherchieren, wofür dieser Gott zuständig war"
+   ],
+   "fortsetzungsgeschichte": "Der Unterricht bei Severus aus L3 geht weiter: Rufus, Quintus und der Lehrer kehren wieder, die Scintilla-Szene fehlt. Am Ende deutet Rufus auf Vulcanus hin und wird von Quintus unterbrochen. Das öffnet die Handlung zur Rahmengeschichte (Brandstifter, Feuer).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Verben der konsonantischen Konjugation bilden und in allen Personen erkennen",
+    "Wissen, dass bei capere, facere und cupere ein i vor der Endung steht (faciunt, cupiunt)",
+    "Eine Erzählung in der Erzählung auf Deutsch nacherzählen",
+    "Drei Fakten zu Göttern, Opfern und Orakeln in Rom nennen",
+    "Die Fußnoten nutzen, um unbekannte Wörter zu erschließen"
+   ],
+   "gelesene_seiten": [
+    24,
+    27
+   ],
+   "unsicher": "Der Satz mit ... am Ende ist abgebrochen und als je ein Satz gezählt. Zählung der Formen nach Gruppen ('ca.') nur grob."
+  },
+  {
+   "band": 1,
+   "lektion": 5,
+   "seiten": "28-31",
+   "aufbau": [
+    "S. 28 Sachinformation 'Was für ein Theater!' mit Mosaik, Fließtext, Kasten 'Eine Komödie: Wer kommt denn da auf die Bühne?' (lateinisches Lesestück), Abschnitt 'Ein griechisches Erbe in Rom', Fotos Theater/Kolosseum und 2 Aufträge",
+    "S. 29 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 30 Übungen (nicht neu erfasst)",
+    "S. 31 Hauptlektüre 'Ein Theater voller Esel' mit Illustration (Pompeiustheater), 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Eine Komödie: Wer kommt denn da auf die Bühne? (Kasten auf S. 28)",
+     "seite": 28,
+     "textsorte": "Kurze Szenenerzählung (Handlung einer Komödie)",
+     "inhalt": "Das Publikum sitzt und wartet ungeduldig auf den Beginn. Dann treten ein Herr und sein Sohn auf, der Vater ermahnt den Sohn, der fliehen will. Plötzlich erscheint ein Gespenst (larva), und nun hat auch der Herr Angst. Die Zuschauer lachen.",
+     "personen": [
+      "Römische Zuschauer",
+      "Herr (dominus)",
+      "Sohn (filius)",
+      "Gespenst (larva)"
+     ],
+     "ort_zeit": "Theater, römische Zeit",
+     "zeilen": 5,
+     "woerter_latein": 47,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "Verben der Konsonantischen und i-Konjugation (incipit, effugere, cupit): 5",
+      "Akkusativ Singular: 4 (fabulam, scaenam, filium, dominum, scaenam)",
+      "Infinitiv mit cupere: 3",
+      "Präsens 3. Person Plural: 4"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Theater (theatrum, scaena, persona, fabula, ludus, larva)",
+      "Verben incipere und effugere"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Subito larva scaenam intrat."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext vorher",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Sätze aus bekannten Mustern, Schlüsselwörter fett; Handlung ist über den Sachtext vorbereitet."
+    },
+    {
+     "titel": "Ein Theater voller Esel",
+     "seite": 31,
+     "textsorte": "Szenische Erzählung mit direkter Rede (Humoreske)",
+     "inhalt": "Menschenmassen strömen ins Pompeiustheater, auch die Ciceros und ihr Gast Quintus sitzen drin, Tullia freut sich, Marcus langweilt sich lieber und wünscht sich Tiere und Gladiatoren. Als die Tore schließen, sind Marcus und Quintus verschwunden; die anderen suchen sie, bis die beiden auftauchen. Dann fängt das Stück an, aber es erscheinen Esel auf der Bühne, die beiden Jungen rufen mit, und Tullia nennt sie Esel. Marcus zieht seine Meinung zurück und will nun doch das Stück sehen.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Tullia",
+      "Cicero",
+      "Terentia",
+      "Pomponia",
+      "ein Kaufmann",
+      "Senatoren",
+      "Esel (muli)"
+     ],
+     "ort_zeit": "Pompeiustheater in Rom, ein Tag der Spiele zur Zeit Ciceros",
+     "zeilen": 25,
+     "woerter_latein": 162,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 35,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Konsonantische Deklination: 13 Formen (mercator, clamorem, furem 2x, fur, fures, senatores 2x, amor, dolor, gladiatores, amorem, dolorem)",
+      "Formen von esse und Komposita (adesse, abesse): 12 (est 2, es, estis 2, sumus, adsum, adest 2, adsunt, abest)",
+      "Imperativ Plural: 5 (retinete 2x, tacete 2x, tace)",
+      "Infinitiv: 5 (spectare 2x, videre, audire 2x)",
+      "cupio + Infinitiv: 3"
+     ],
+     "neu_in_diesem_text": [
+      "Konsonantische Deklination (Nominativ Singular ohne Endung wie mercator, fur; Akkusativ -em, Plural -es)",
+      "esse (sum, es, est, sumus, estis, sunt) und adesse/abesse"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Retinete furem!",
+      "Muli estis!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (intus - innen, mulus - der Esel); deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "162 Wörter, etwas kürzer als L3 und L4, aber mit neuer Deklination und neuem Verb esse im Dialog. Viele kurze Ausrufe und Wiederholungen, dafür häufiger Sprecherwechsel."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Was für ein Theater!",
+     "seite": 28,
+     "themen": [
+      "Theater, Masken, Musik",
+      "Tragödie und Komödie",
+      "Pompeiustheater",
+      "Spiele, Amphitheater"
+     ],
+     "kernfakten": [
+      "Im Theater gab es lebhaften Betrieb mit Händlern, Musik und Masken (persona); die Darsteller waren oft Sklaven.",
+      "Tragödien erzählten meist griechische Sagen, Komödien sollten zum Lachen bringen (Streit zwischen Vater und Sohn, auch Gespenster).",
+      "Das erste Steintheater in Rom, das Pompeiustheater, wurde zur Zeit Ciceros gebaut.",
+      "Zu den 'Spielen' (ludi) zählten auch Wagenrennen und Gladiatorenkämpfe, später in Amphitheatern wie dem Kolosseum."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Substantive der konsonantischen Deklination im Text suchen und überlegen, wo sie in einem Text über einen Theaterbesuch vorkommen könnten (Z. 1-11)",
+    "Vor dem Lesen: Vokative finden und erklären, warum Personen angesprochen werden (Z. 12-18)",
+    "Nach dem Lesen: Tullias Aussage über das Theater in Z. 8 erklären",
+    "Nach dem Lesen: erklären, wie und warum Marcus seine Meinung im Verlauf ändert"
+   ],
+   "fortsetzungsgeschichte": "Ein Ausflug der Familie Cicero ohne Bezug zur Vorlektion, mit Marcus und Quintus als Hauptpersonen und wiederkehrenden Familienfiguren. Das Ende ist heiter geschlossen. Das Thema Spiele schließt an das Wissen der Sachseite an.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Substantive der konsonantischen Deklination (mercator, fur, senator) im Nominativ und Akkusativ erkennen und übersetzen",
+    "Das Verb esse in allen sechs Formen bilden und in adesse/abesse erkennen",
+    "Mit Fußnote und Kontext ein ungewohntes Wort (mulus) erschließen",
+    "Drei Fakten zum römischen Theater nennen (Maske, Komödie/Tragödie, Pompeiustheater)",
+    "Den Verlauf einer humorvollen Szene auf Deutsch nacherzählen"
+   ],
+   "gelesene_seiten": [
+    28,
+    31
+   ],
+   "unsicher": "Der Kasten auf S. 28 ist klein gedruckt und wurde nur in der Gesamtansicht gelesen (47 Wörter, Wertung gezählt, aber leicht unsicher). Interjektionen (I-aaa, I-ooo, Huuuu) nicht mitgezählt."
+  },
+  {
+   "band": 1,
+   "lektion": 6,
+   "seiten": "38-41",
+   "aufbau": [
+    "S. 38 Sachinformation 'Im Zentrum der Macht: Das Forum Romanum' mit Rekonstruktionszeichnung, Fließtext, Kasten 'Tiro auf dem Forum: Buntes Treiben und heiliges Schweigen' (lateinisches Lesestück), Abschnitt 'Das Forum verändert sich' und 3 Aufträge",
+    "S. 39 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 40 Übungen (nicht neu erfasst)",
+    "S. 41 Hauptlektüre 'Feuer auf dem Forum' mit Illustration (Liktor, Vestalin, brennende Kurie), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Tiro auf dem Forum: Buntes Treiben und heiliges Schweigen (Kasten auf S. 38)",
+     "seite": 38,
+     "textsorte": "Szenische Kurzerzählung",
+     "inhalt": "Tiro beobachtet auf dem Forum Redner, Händler und Käufer. Ein Händler ruft, man solle einen Dieb festhalten, der flieht. Ein Liktor ruft die Menge zur Ruhe und zum Platzmachen, denn eine Vestalin kommt. Die Römer verstummen und machen Platz, die Vestalin grüßt, verlässt das Forum und betritt den Tempel.",
+     "personen": [
+      "Tiro",
+      "Händler",
+      "Dieb",
+      "Liktor",
+      "Vestalin",
+      "römische Menge"
+     ],
+     "ort_zeit": "Forum Romanum, römische Zeit",
+     "zeilen": 6,
+     "woerter_latein": 51,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Präsens 3. Person: ca. 17 Formen",
+      "Imperativ Plural: 4 (audite, retinete, tacete, date)",
+      "Akkusativ: 6 (turbam, furem, locum 2x, Romanos, forum, templum)",
+      "Pronomen me (Objekt): 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Forum (orator, mercator, lictor, Vestalis)",
+      "Wendung locum dare"
+     ],
+     "vorgriffe": [
+      "Personalpronomen 'me' (Akk.) in 'Audite me!' (Pronomen erst in L10)"
+     ],
+     "belegstellen_kurz": [
+      "Vestalis appropinquat."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext erklärt Forum und Personen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Hauptsätze aus bekannten Mustern, der Sachtext liefert die Wortbedeutungen, nur das Pronomen me ist neu."
+    },
+    {
+     "titel": "Feuer auf dem Forum",
+     "seite": 41,
+     "textsorte": "Szenische Erzählung mit direkter Rede",
+     "inhalt": "Marcus und Quintus gehen zum Forum, sehen Tempel und Basiliken und warten am Saturntempel auf Rufus und Scintilla. Ein Liktor lässt sie einer Vestalin Platz machen. Nach dem Wiedersehen ertönen Rufe: Die Kurie brennt. Ein Senator rät zur Flucht. Rufus ruft 'Vulcanus' und will etwas erklären, entdeckt dann aber einen Mann mit Narben, sagt, er müsse fliehen, und läuft davon.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Rufus",
+      "Scintilla",
+      "Liktor",
+      "Vestalin",
+      "Senator",
+      "Mann mit Narben (cicatricosus)"
+     ],
+     "ort_zeit": "Forum Romanum, beim Saturntempel, am Tag des Kurienbrands, römische Zeit",
+     "zeilen": 28,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 44,
+     "laengster_satz_woerter": 10,
+     "grammatik_im_text": [
+      "Dativ: 14 Formen (servis, dominis, senatoribus 2x, amicis 3x, dominae 2x, lictori, amico, flammis, basilicae, senatori)",
+      "posse: 6 (possumus, potestis, possunt, possum, potes, potest) jeweils mit Infinitiv",
+      "Imperativ: 12 (Singular 2, Plural 10)",
+      "Infinitiv: ca. 7",
+      "Verben mit Dativ: appropinquare, occurrere, parere, resistere"
+     ],
+     "neu_in_diesem_text": [
+      "Dativ Singular und Plural der a-, o- und konsonantischen Deklination",
+      "posse mit Infinitiv"
+     ],
+     "vorgriffe": [
+      "Personalpronomen 'me' (Akk.) in 'Me videre potest' (erst in L10 eingeführt)",
+      "Adverbien nondum, adhuc, nuper, statim ohne Einführung"
+     ],
+     "belegstellen_kurz": [
+      "Date locum dominae!",
+      "Flammas fugere debemus!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (veniam dare - verzeihen, ardere - brennen, cicatricosus - Mann mit Narben); deutsche Einleitung; Zeilenzählung; Angaben zu Konstruktionen wie 'veniam dare' stehen als Fußnote",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Etwas länger als L5 (179 gegenüber 162 Wörtern), mit zwei neuen Bausteinen (Dativ, posse). Sehr viele Imperative und Ausrufe geben dem Text Tempo; Rufus' abgebrochene Sätze erschweren das Verstehen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Im Zentrum der Macht: Das Forum Romanum",
+     "seite": 38,
+     "themen": [
+      "Forum als Mittelpunkt",
+      "Gebäude (Kurie, Rostra, Basiliken, Tempel)",
+      "Vestalinnen und Liktoren",
+      "Veränderung des Forums"
+     ],
+     "kernfakten": [
+      "Das Forum zwischen den Hügeln Palatin, Kapitol und Esquilin war Zentrum des öffentlichen Lebens, Ort für Einkauf und Begegnung.",
+      "In der Kurie tagte der Senat, von den Rostra (Schiffsschnäbel erbeuteter Schiffe) sprachen Redner zum Volk.",
+      "Basiliken (Aemilia) dienten Geschäften; Tempel für die Zwillinge Castor und Pollux und der runde Tempel der Vesta.",
+      "Vestalinnen hüteten die ewige Flamme, waren unverheiratet und wurden von einem Liktor mit Rutenbündel begleitet.",
+      "Die meisten heute sichtbaren Gebäude stammen aus der Kaiserzeit; häufige Brände führten zu Wiederaufbau, Kaiser errichteten neue Bauwerke wie den Severusbogen."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: sammeln, wem die beiden unterwegs begegnen (Z. 1-8)",
+    "Vor dem Lesen: den Gott nennen, der in Z. 13-28 häufig erwähnt wird, und mit der Illustration verbinden",
+    "Nach dem Lesen: Z. 13-28 auf Deutsch kurz zusammenfassen",
+    "Nach dem Lesen: mit einem Lernpartner inhaltliche Fragen für die folgenden Lesestücke notieren"
+   ],
+   "fortsetzungsgeschichte": "Zum ersten Mal knüpft ein Text deutlich an die Rahmenhandlung an, die in der Vorlektion angekündigt war: Brand und Verfolgungsjagd. Marcus, Quintus, Rufus und Scintilla treffen sich auf dem Forum; Rufus erkennt etwas, entdeckt den Mann mit Narben und flieht, die Geschichte bleibt offen.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Dativformen (-o, -ae, -is, -i, -ibus) im Satz erkennen und als Ergänzung zu Verben wie parere, resistere übersetzen",
+    "Die Formen von posse zuordnen und mit Infinitiv übersetzen",
+    "Bei mehrdeutigen Endungen (-ae, -is) mehrere Deutungen prüfen",
+    "Eine Szene mit mehreren Sprechern auf Deutsch zusammenfassen",
+    "Kurie, Rostra, Basilika und Vestalin anhand ihrer Funktion erklären"
+   ],
+   "gelesene_seiten": [
+    38,
+    41
+   ],
+   "unsicher": "Satzzahl nach Satzzeichen (Redeeinleitungen zählen zum folgenden Satz); der Satz mit Auslassungspunkten ('Nuper ...') wurde als eigener Satz gezählt. Die Dative wurden einzeln gezählt (14), mehrdeutige Formen wie 'flammis' (Dativ oder Ablativ) als Dativ."
+  },
+  {
+   "band": 1,
+   "lektion": 7,
+   "seiten": "42-45",
+   "aufbau": [
+    "S. 42 Sachinformation 'Was für ein Zirkus! Wagenrennen in Rom' mit Mosaik, Fließtext, Kasten 'Der junge Wagenlenker Eutychus will den Sieg' (lateinisches Lesestück), Abschnitt 'Welche Farbe gewinnt?' mit Foto und 2 Aufträgen",
+    "S. 43 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 44 Übungen (nicht neu erfasst)",
+    "S. 45 Hauptlektüre 'Verfolgungsjagden' mit Illustration (Circus, Herkulesaltar, Wagenlenker), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der junge Wagenlenker Eutychus will den Sieg (Kasten auf S. 42)",
+     "seite": 42,
+     "textsorte": "Monolog (Ich-Rede)",
+     "inhalt": "Der junge Wagenlenker Eutychus wünscht sich den Siegespreis und gibt alles, kann aber den berühmten Fortunatus nicht schlagen. Er treibt die Pferde an, doch Fortunatus siegt und erhält den Preis. Das Publikum liebt Fortunatus und beachtet Eutychus nicht, auch jetzt nicht.",
+     "personen": [
+      "Eutychus (Ich-Sprecher)",
+      "Fortunatus (Wagenlenker)",
+      "römisches Publikum"
+     ],
+     "ort_zeit": "Circus Maximus, römische Zeit",
+     "zeilen": 4,
+     "woerter_latein": 41,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "1. Person Singular: 6 (cupio, studeo, timeo, possum, ago, mitto)",
+      "Akkusativ: ca. 7 (praemium 2x, Fortunatum 3x, aurigam, equos 2x)",
+      "posse + Infinitiv: 1",
+      "Personalpronomen me: 3"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Rennen (praemium, vincere, auriga, equus)",
+      "Verben petere/vincere in der 3. Person"
+     ],
+     "vorgriffe": [
+      "Personalpronomen me (3x, Akk.): in L10 eingeführt"
+     ],
+     "belegstellen_kurz": [
+      "Equos ago, equos mitto."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Sätze in der Ich-Perspektive; me (Pronomen) und der Aufbau mit Doppelpunkt sind Stolpersteine."
+    },
+    {
+     "titel": "Verfolgungsjagden",
+     "seite": 45,
+     "textsorte": "Szenische Erzählung mit Dialog und Bericht in Ich-Form (Binnenerzählung)",
+     "inhalt": "Marcus und Quintus sitzen im Circus Maximus und wetten auf unterschiedliche Wagenlenker; beim Start siegt überraschend Eutychus. Weil Rufus und Scintilla warten, laufen die beiden zum Herkulesaltar. Rufus berichtet im Ich-Stil: Er sah in einer Taverne einen Alten und den Mann mit Narben und hörte, wie jemand befahl, den Senatoren Feuer zu melden. Der Mann entdeckt ihn und will ihn ergreifen; Rufus flieht. Die Freunde wollen den Senatoren berichten und Rufus helfen.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Rufus",
+      "Scintilla",
+      "Praetor",
+      "Wagenlenker Fortunatus, Castor, Eutychus",
+      "Cicatricosus (Mann mit Narben)",
+      "ein Alter (senex)"
+     ],
+     "ort_zeit": "Circus Maximus und Herkulesaltar, römische Zeit, am selben Tag wie in L6",
+     "zeilen": 27,
+     "woerter_latein": 185,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 37,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Genitiv: 12 Formen (praetoris, Fortunati, Castoris, deorum, turbae, Herculis, curiae, flammarum, senis, Rufi 2x, adulescentium)",
+      "Dativ: 5 (equis, senatoribus 2x, verbis, Rufo)",
+      "Imperativ: 7 (specta, mitte 2x, propera, age, audite, comprehende)",
+      "Infinitiv: 9",
+      "posse: 2 Formen (possunt, possum)",
+      "Konsonantische Deklination (senex, vox, adulescens): 6 Formen"
+     ],
+     "neu_in_diesem_text": [
+      "Genitiv Singular und Plural",
+      "Substantive der konsonantischen Deklination mit Genitiv Plural -um/-ium",
+      "Verb petere"
+     ],
+     "vorgriffe": [
+      "Personalpronomen me (3x, Akk.): in L10 eingeführt",
+      "Eigener Ich-Bericht (Rufus) in direkter Rede ohne Redeeinleitung"
+     ],
+     "belegstellen_kurz": [
+      "Cicatricosus auctor flammarum est!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (praetor, age = hier: los!, intus = innen); deutsche Einleitung mit Verlauf der Vorgeschichte; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "185 Wörter, zwei Zeitebenen (Circus und Bericht), neuer Kasus Genitiv in dichter Folge. Der Bericht von Rufus enthält zusätzlich viele ich-Formen. Die Sätze selbst bleiben kurz."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Was für ein Zirkus! Wagenrennen in Rom",
+     "seite": 42,
+     "themen": [
+      "Circus Maximus",
+      "Wagenlenker und Gespanne",
+      "Rennvereine und Farben"
+     ],
+     "kernfakten": [
+      "Der Circus Maximus lag zwischen Aventin und Palatin, die Bahn war etwa 600 m lang.",
+      "Das Rennen begann auf ein Zeichen des Prätors; Wagenlenker fuhren Gespanne, meist Vierspänner (quadriga).",
+      "Der gemauerte Mittelstreifen (spina) wurde siebenmal umrundet; sieben bewegliche Eier und Delphine zählten die Runden.",
+      "Sieger bekamen einen Preis (praemium) und Ehre; die Wagenlenker waren durch Helm und Lederriemen geschützt.",
+      "Die Vereine unterschieden sich durch Farben (Weiß, Rot, Grün, Blau); Fans prügelten sich teils und verhexten Gegner."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: dem Text entnehmen, zu welchem Wagenlenker die beiden halten (Z. 1-13)",
+    "Vor dem Lesen: auf dem Bild Geräusche beschreiben und lateinisch sagen, wessen Geschrei zu hören ist (clamorem audire)",
+    "Nach dem Lesen: Gruppenarbeit, wie man den Mann überführen könnte; Plan vorstellen",
+    "Nach dem Lesen: Überschrift, Text und Bild einander zuordnen und begründen"
+   ],
+   "fortsetzungsgeschichte": "Direkter Anschluss an L6: Rufus erzählt, was ihm in der Taverne vor dem Feuer begegnet ist (das 'nuper ...' aus L6). Marcus und Quintus sind jetzt auf dem Weg zu den Freunden am Herkulesaltar. Der Text endet offen mit dem Plan, den Senatoren zu berichten.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Genitivformen im Singular und Plural erkennen und mit 'von ...' oder 'des ...' übersetzen",
+    "Substantive wie vox, senex, adulescens im Nominativ, Genitiv und Akkusativ erkennen",
+    "Den Genitiv als Attribut vom Substantiv her zuordnen (verba Rufi)",
+    "Einen Bericht in der Ich-Form auf Deutsch in der Reihenfolge wiedergeben",
+    "Drei Fakten zu Wagenrennen nennen (Strecke, Spina, Farben)"
+   ],
+   "gelesene_seiten": [
+    42,
+    45
+   ],
+   "unsicher": "Satzzählung nach Satzzeichen (Kommasätze wie 'Ego fugio, Cicatricosus me ...' als einer gezählt). Zählung 'Genitiv' lässt Formen mit anderer Deutung (z. B. 'curiae') unter Genitiv zu."
+  },
+  {
+   "band": 1,
+   "lektion": 8,
+   "seiten": "46-49",
+   "aufbau": [
+    "S. 46 Sachinformation 'Gladiatoren - die Stars der Arena' mit Mosaikfotos, Fließtext, Kasten 'Rufus im Versteck - können die Freunde ihm helfen?' (lateinisches Lesestück), Abschnitt 'Arten von Gladiatoren' und 1 Auftrag",
+    "S. 47 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 48 Übungen (nicht neu erfasst)",
+    "S. 49 Hauptlektüre 'Einem Gladiator auf den Fersen' mit Illustration (Gladiatorenschule), deutsche Einleitung, 2 Aufträge vor und 3 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Rufus im Versteck - können die Freunde ihm helfen? (Kasten auf S. 46)",
+     "seite": 46,
+     "textsorte": "Dialog",
+     "inhalt": "Rufus versteckt sich, weil der Mann mit den Narben ihn ergreifen will, und fragt, wer ihn befreien kann. Scintilla beruhigt ihn, der Mann könne ihn hier nicht fassen. Rufus fragt nach Marcus und Quintus. Scintilla sagt, sie suchten die Gladiatorenschule, und rät ihm, den Freunden zu vertrauen.",
+     "personen": [
+      "Rufus",
+      "Scintilla",
+      "Cicatricosus (genannt)",
+      "Marcus, Quintus (genannt)"
+     ],
+     "ort_zeit": "Versteck, römische Zeit, im Anschluss an L7",
+     "zeilen": 6,
+     "woerter_latein": 49,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 10,
+     "laengster_satz_woerter": 8,
+     "grammatik_im_text": [
+      "Personalpronomen me/te (Akk.): 4",
+      "posse + Infinitiv: 2 (potest, potest)",
+      "Genitiv Plural: 2 (gladiatorum 2x)",
+      "Ablativ: keine, se exercent: Reflexivpronomen 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Gladiatoren",
+      "Zwischenstand der Rahmenhandlung (Rufus im Versteck)"
+     ],
+     "vorgriffe": [
+      "Personalpronomen me, te (Akk.) mit Fußnote (te: dich) erst in L10 eingeführt",
+      "Reflexivpronomen se exercent"
+     ],
+     "belegstellen_kurz": [
+      "Rufe, amicis crede!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (te (Akk.): dich); Fettdruck der Schlüsselwörter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Dialogsätze, aber vier Pronomenformen, die noch nicht eingeführt sind (nur eine Fußnote)."
+    },
+    {
+     "titel": "Einem Gladiator auf den Fersen",
+     "seite": 49,
+     "textsorte": "Szenische Erzählung mit Dialog",
+     "inhalt": "Marcus und Quintus gehen zur Gladiatorenschule, weil sie vermuten, dass der Mann mit den Narben ein Gladiator ist. Ein freundlicher Herr, Philippus, öffnet, der gar nicht wie ein Gladiator aussieht. Die Jungen wollen Gladiatoren sehen, doch Philippus ist Arzt und kümmert sich um die Wunden der Kämpfer. Plötzlich tritt der Mann mit den Narben ein, die Jungen erschrecken. Philippus begrüßt ihn als Cratinus; der Mann geht weg. Philippus verrät, Cratinus sei Gladiator und bei den Mädchen beliebt.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Philippus (Arzt)",
+      "Cratinus (Mann mit Narben, jetzt Gladiator)",
+      "Gladiatoren"
+     ],
+     "ort_zeit": "Gladiatorenschule in Rom, römische Zeit, am selben Tag",
+     "zeilen": 26,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 41,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Ablativ: 14 Formen (gladiis 2x, fuscinis, cibis, gaudio, praemiis, honoribus, supplicio, verbis, doloribus 2x, vulnere, medicamentis, ferro)",
+      "Ablativ als Mittel: 5, Grund: 1, Trennung: 1 (vulnere caret), afficere mit Ablativ: 4",
+      "Reflexivpronomen se: 4 (se exercent 2x, se recreant)",
+      "Imperativ: 6",
+      "Dativ Plural: 1 (adulescentibus)",
+      "Akkusativ Singular und Plural: ca. 16"
+     ],
+     "neu_in_diesem_text": [
+      "Ablativ Singular und Plural (Mittel, Grund, Trennung)",
+      "afficere mit Ablativ"
+     ],
+     "vorgriffe": [
+      "Reflexivpronomen se (4x) ohne Einführung",
+      "Unpersönliches licet ('Si licet', 'Certe licet') ohne Einführung",
+      "Fragepartikel num ... quoque, Adverbien raro, minime, solum"
+     ],
+     "belegstellen_kurz": [
+      "Populus gladiatores praemiis et honoribus afficit!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (hem = hm!, minime = keineswegs); deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Gleiche Länge wie L6 (179 Wörter), der neue Ablativ steht in jedem zweiten Satz, außerdem treten se und licet ohne Einführung auf. Die vielen kurzen Frage-Antwort-Sätze erleichtern das Lesen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Gladiatoren - die Stars der Arena",
+     "seite": 46,
+     "themen": [
+      "Gladiatoren als Berufsgruppe",
+      "Gladiatorenschulen und medizinische Versorgung",
+      "Arten von Gladiatoren",
+      "Kolosseum"
+     ],
+     "kernfakten": [
+      "Gladiatoren waren überwiegend Männer und meist Sklaven; manche kämpften zur Unterhaltung des Publikums; ihr Name kommt vom Schwert (gladius).",
+      "Verurteilte Verbrecher wurden in der Arena hingerichtet oder wilden Tieren vorgeworfen.",
+      "In Gladiatorenschulen wurden Waffengebrauch geübt und Ärzte versorgten Wunden, teils durch Ausbrennen mit glühendem Eisen.",
+      "Es gab Kampfgattungen: Hoplomachus (Schwert, Lanze, Schild), Retiarius (Netz, Dreizack, Dolch) und Secutor (Kurzschwert, großer Schild).",
+      "Das Kolosseum war die größte Arena und fasste bis zu 50.000 Zuschauer."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Begriffe zum Sachfeld 'Gladiator' aus Z. 1-13 sammeln",
+    "Vor dem Lesen: Begriffe zum Sachfeld 'Medizin' aus Z. 14-26 sammeln",
+    "Nach dem Lesen: Szene in der Gladiatorenschule auf Latein oder Deutsch nachspielen (als 'Spickzettel' ist der Lesetext nutzbar)",
+    "Nach dem Lesen: diskutieren, ob man selbst Gladiator sein möchte",
+    "Nach dem Lesen: diskutieren, ob man heute ein Star sein möchte"
+   ],
+   "fortsetzungsgeschichte": "Fortsetzung der Verfolgung: Marcus und Quintus suchen auf eigene Faust den Mann mit den Narben (Cicatricosus), der in L7 Rufus bedroht hat. Der Mann erscheint jetzt unter dem Namen Cratinus und entpuppt sich als Gladiator. Der Text schließt mit einer Auflösung, aber der Hintergrund (Brandstifter) bleibt offen.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Ablativformen (-o, -a, -e, -is, -ibus) erkennen und die Funktion (Mittel, Grund, Trennung) bestimmen",
+    "Nominativ, Genitiv, Dativ, Akkusativ und Ablativ der a- und o-Deklination unterscheiden",
+    "Das Verb afficere mit Ablativ übersetzen",
+    "Auf Deutsch zusammenfassen, wie die Jungen den Mann mit Narben aufspüren",
+    "Drei Arten von Gladiatoren mit Waffen benennen"
+   ],
+   "gelesene_seiten": [
+    46,
+    49
+   ],
+   "unsicher": "Satzzahl nach Satzzeichen ('Ha, ha!' als ein Satz); Funktion der Ablative teils mehrdeutig (gaudio, doloribus). Ob 'Hem!' als Wort mitgezählt wird, ist Konvention (hier ja)."
+  },
+  {
+   "band": 1,
+   "lektion": 9,
+   "seiten": "50-53",
+   "aufbau": [
+    "S. 50 Sachinformation 'Toga, Tunika und Stola: Die Kleidung der Römer' mit Wandmalerei, Fließtext, Kasten 'Schnell nach Hause! - Phila muss ihrer Herrin beim Ankleiden helfen' (lateinisches Lesestück), Abschnitt 'Magischer Schutz' (Amulett bulla) und 3 Aufträge",
+    "S. 51 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 52 Übungen (nicht neu erfasst)",
+    "S. 53 Hauptlektüre 'In Toga auf Verbrecherjagd' mit Illustration (Subura), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Schnell nach Hause! - Phila muss ihrer Herrin beim Ankleiden helfen (Kasten auf S. 50)",
+     "seite": 50,
+     "textsorte": "Szenische Kurzerzählung mit Dialog",
+     "inhalt": "Phila läuft nach Hause, weil Terentia schon wartet. Auf dem Palatin kann sie sich nicht erholen: Terentia ruft sie, verlangt ein Kleid und die Stola. Phila meldet, sie sei da und die Stola hier. Cicero ruft Terentia zur Eile.",
+     "personen": [
+      "Phila",
+      "Terentia",
+      "Cicero"
+     ],
+     "ort_zeit": "Palatin, Haus Ciceros, römische Zeit",
+     "zeilen": 5,
+     "woerter_latein": 55,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "Präsens 3. Person: ca. 12 Formen",
+      "Akkusativ: 6 (domum, servam, Palatium, Philam, vestem, ...)",
+      "Genitiv: 1 (Ciceronis)",
+      "Imperativ: 2 (curre, ades)",
+      "Reflexivpronomen se: 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Kleidung (vestis, stola)"
+     ],
+     "vorgriffe": [
+      "Reflexivpronomen se (1x)"
+     ],
+     "belegstellen_kurz": [
+      "Ubi est stola?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext vorher",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 1,
+     "begruendung": "Kurze, wiederholende Sätze, keine neue Grammatik, Wortfeld durch den Sachtext vorbereitet."
+    },
+    {
+     "titel": "In Toga auf Verbrecherjagd",
+     "seite": 53,
+     "textsorte": "Szenische Erzählung mit Dialog",
+     "inhalt": "Marcus und Quintus verstecken sich vor der Gladiatorenschule und folgen Cratinus durch die Gassen in die Subura, wo er über einer Taverne wohnt. Alte Männer aus der Taverne lachen über die Jungen in ihren Togen und rufen spöttisch, das müssten Konsuln sein, und fragen, warum sie keine Liktoren haben. Einer sagt Marcus, wer so eine Toga trage, habe sicher Geld darunter. Die Jungen fliehen zum Forum und beschließen, ihre Kleidung zu wechseln, um Cratinus überführen zu können.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Cratinus",
+      "Männer aus der Taverne (senes)"
+     ],
+     "ort_zeit": "Subura (Wohngegend der einfachen Leute), danach Forum, römische Zeit, am selben Tag",
+     "zeilen": 26,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 33,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Präpositionalausdrücke: 21 (e/ex 5, ad 3, in 4, per 2, sub 2, post, cum, super, de, sine je 1)",
+      "Präposition in mit Akkusativ (in tabernam, in forum) 2 und mit Ablativ (in taberna, in foro) 2",
+      "Präposition sub mit Akkusativ 1 und Ablativ 1",
+      "Imperativ: 6",
+      "Reflexivpronomen se: 2",
+      "Konjunktionen enim/autem/sed/cur: ca. 8",
+      "Infinitiv: ca. 4 (amittere, narrare, convincere, mutare)"
+     ],
+     "neu_in_diesem_text": [
+      "Präpositionen mit Akkusativ (ad, per, post, super) und Ablativ (e/ex, de, cum, sine)",
+      "in und sub mit zwei Kasus (wo?/wohin?)"
+     ],
+     "vorgriffe": [
+      "Reflexivpronomen se (2x)",
+      "Zahlwort unus mit Fußnote (einer)"
+     ],
+     "belegstellen_kurz": [
+      "Cratinus super tabernam habitat!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (fenestra, lictor, unus, basilica) mit Seitenverweis auf S. 38; deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Dichte Folge neuer Präpositionen (21 Ausdrücke in 179 Wörtern); keine Pronomenhäufung. Die Handlung ist klar, der Ortswechsel erklärt sich über das Bild."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Toga, Tunika und Stola: Die Kleidung der Römer",
+     "seite": 50,
+     "themen": [
+      "Kleidung und Stand",
+      "Tunika, Toga, Stola",
+      "Amulett bulla"
+     ],
+     "kernfakten": [
+      "Die Kleidung zeigte den Stand: Sklaven, Bürger, Beamte.",
+      "Die Tunika war das Untergewand aus zwei zusammengenähten Stoffteilen mit Gürtel; Senatoren trugen einen Purpurstreifen.",
+      "Die Toga durften nur römische Bürger tragen: ein großes halbkreisförmiges Tuch (ca. 6 x 2 m), das mit Hilfe eines Sklaven angelegt wurde; sie war weiß, bei hohen Beamten mit Purpursaum.",
+      "Jungen trugen die toga praetexta, bei Volljährigkeit die weiße toga virilis; vornehme Frauen trugen über der Tunika die Stola.",
+      "Neugeborene erhielten bei einer Zeremonie ein Amulett (bulla), das sie vor Unglück schützen sollte."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Präpositionalausdrücke aus Z. 1-13 herausschreiben und Vermutungen anstellen, warum sie in der Geschichte vorkommen",
+    "Vor dem Lesen: Jungen im Bild mit den anderen Personen vergleichen und erläutern, wieso sie in der Subura auffallen (Z. 14-26)",
+    "Nach dem Lesen: auf Latein beschreiben, wo sich die Menschen im Bild befinden",
+    "Nach dem Lesen: einen modernen Gegenstand auf dem Bild nennen"
+   ],
+   "fortsetzungsgeschichte": "Direkter Anschluss an L8: Cratinus verlässt die Gladiatorenschule und Marcus und Quintus folgen ihm. Der Plan, Beweise für seine Beteiligung am Kurienbrand zu finden, führt die Jungen in die Subura. Das Ende ist offen: Kleiderwechsel, um den Mann zu überführen.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Präpositionen mit Akkusativ von Präpositionen mit Ablativ unterscheiden (ad, per, post, ex, de, cum, sine)",
+    "in und sub mit Akkusativ (wohin?) und Ablativ (wo?) unterscheiden und übersetzen",
+    "Präpositionalausdrücke als Ortsangaben im Satz erkennen",
+    "Die Handlung einer Verfolgung mit Ortswechseln auf Deutsch wiedergeben",
+    "Toga, Tunika, Stola und bulla beschreiben"
+   ],
+   "gelesene_seiten": [
+    50,
+    53
+   ],
+   "unsicher": "Der abgebrochene Satz 'Certe de Cratino narrare possunt ...' zählt als ein Satz. Zählung der Präpositionen nach einzelnem Vorkommen."
+  },
+  {
+   "band": 1,
+   "lektion": 10,
+   "seiten": "54-57",
+   "aufbau": [
+    "S. 54 Sachinformation 'Sklaven in Rom - ein Leben als Sache' mit Sklavenplakette und Freilassungsszene, Fließtext, Kasten 'Ausgebremst! Marcus, Quintus und die Freilassungsfeier für Tiro' (lateinisches Lesestück), Abschnitt 'Schluss mit dem Sklavendasein' und 2 Aufträge",
+    "S. 55 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 56 Übungen (nicht neu erfasst)",
+    "S. 57 Hauptlektüre 'Freiheit ist nicht gleich Freiheit' mit Illustration (Freilassung des Tiro), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ausgebremst! Marcus, Quintus und die Freilassungsfeier für Tiro (Kasten auf S. 54)",
+     "seite": 54,
+     "textsorte": "Kurze szenische Erzählung mit Dialog",
+     "inhalt": "Marcus und Quintus kommen vom Forum nach Hause, wo Terentia sie ungeduldig erwartet. Marcus fordert, sich schnell umzuziehen, weil man zur Feier keine Tunika, sondern die Toga trägt. Terentia erklärt, dass die ganze Familie beim Hausherrn zusammenkommen muss, denn Cicero schenkt Tiro die Freiheit.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Terentia",
+      "Cicero",
+      "Tiro (genannt)"
+     ],
+     "ort_zeit": "Haus Ciceros, am Tag der Freilassung Tiros, römische Zeit",
+     "zeilen": 4,
+     "woerter_latein": 50,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 7,
+     "grammatik_im_text": [
+      "Präposition + Ablativ: 2 (a foro, ad dominum)",
+      "Imperativ: 1 (venite)",
+      "debere + Infinitiv: 4",
+      "Dativ: 2 (Quinto, Tironi)"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Freilassung und Familie (libertas, libertus, parentes)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nunc enim Cicero Tironi libertatem dat."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext vorher",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Sätze, bekannte Strukturen, Dativ und debere mit Infinitiv wiederholt."
+    },
+    {
+     "titel": "Freiheit ist nicht gleich Freiheit",
+     "seite": 57,
+     "textsorte": "Szenische Erzählung mit Dialog und Gesellschaftsdiskussion",
+     "inhalt": "Bei einer Feier im Haus Ciceros schenkt Cicero seinem Sklaven Tiro die Freiheit, weil Tiro ihm treu und als Freund zur Seite steht. Tiro bedankt sich und will weiter bei der Familie bleiben, und die Kinder laden ihn zum Essen ein. Marcus fragt, was ihm die Freiheit dann bringt. Tiro antwortet, andere Sklaven liefen oft davon, weil sie nichts besäßen und ihr Herr sie bestrafen dürfe, und er schätze die Freiheit auch, wenn er bleibt. Quintus meint, selbst Scintillas ärmere Familie habe fast nichts.",
+     "personen": [
+      "Cicero",
+      "Tiro",
+      "Marcus",
+      "Quintus",
+      "Scintilla (erwähnt)",
+      "Terentia und Gäste (Bild)"
+     ],
+     "ort_zeit": "Haus Ciceros, Feier zur Freilassung, römische Zeit",
+     "zeilen": 26,
+     "woerter_latein": 184,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 22,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Personalpronomen (ego, tu, nos, vos und Formen tibi, te, tecum, mihi, me, vobis, nobiscum): ca. 20 Formen",
+      "Demonstrativ-/Personalpronomen is, ea, id (ei, eo, eum, ii, eius, eorum): 7 Formen",
+      "Infinitiv: ca. 11",
+      "licet mit Dativ: 3",
+      "Genitiv: 3 (servi, servorum, eorum)",
+      "Ablativ und Präposition cum: 4"
+     ],
+     "neu_in_diesem_text": [
+      "Personalpronomen ego, tu, nos, vos und deren Kasus",
+      "Pronomen is, ea, id",
+      "fortuna (hier als Stand/Los des Sklaven: 'Fortuna servi') im ersten Satz"
+     ],
+     "vorgriffe": [
+      "Vergleichspartikel ut (non ut servus, sed ut amicus)",
+      "prodesse (tibi prodest)",
+      "Adverbien haud, paene, libenter"
+     ],
+     "belegstellen_kurz": [
+      "Ego tibi libertatem do!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "keine Fußnoten; deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Zum ersten Mal wird ein Gedankengang in längeren Sätzen geführt (längster Satz 17 Wörter) und es stehen etwa zwanzig Pronomenformen in 184 Wörtern. Die Aussage ist abstrakt (Freiheit und Besitz)."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Sklaven in Rom - ein Leben als 'Sache'",
+     "seite": 54,
+     "themen": [
+      "Sklavenhandel",
+      "Arbeit der Sklaven",
+      "Rechtlose Stellung",
+      "Freilassung"
+     ],
+     "kernfakten": [
+      "Sklaven wurden auf Märkten gekauft, die Preise hingen von Gesundheit, Aussehen und Ausbildung ab.",
+      "Sie arbeiteten auf Feldern, im Bergwerk oder im Haushalt; ausgebildete Sklaven waren Ärzte, Bäcker, Köche, Handwerker, Schauspieler oder Lehrer.",
+      "Sklaven galten rechtlich als 'Sachen' und konnten bestraft oder getötet werden; nicht alle Herren waren grausam, Cicero und Tiro hatten ein fast freundschaftliches Verhältnis.",
+      "Tiro war Sekretär Ciceros und erfand eine Kurzschrift.",
+      "Bei der Freilassung wurde dem Sklaven eine Filzkappe (pilleus) aufgesetzt; der Freigelassene (libertus) wurde römischer Bürger und blieb oft in Diensten seines Patrons."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: das Bild beschreiben und eine Vermutung formulieren, was passiert",
+    "Vor dem Lesen: aus dem Text (Z. 1-13) Gründe zusammenstellen, warum Cicero Tiro freilässt",
+    "Nach dem Lesen: den Satz 'Freiheit bedeutet, gut zu leben!' formulieren, wie Tiro, Marcus, Quintus, Scintilla oder Phila ihn äußern könnten",
+    "Nach dem Lesen: in der Lerngruppe zur Aussage diskutieren"
+   ],
+   "fortsetzungsgeschichte": "Unterbrechung der Verfolgungsjagd: Die Handlung kehrt ins Haus Ciceros zurück, Marcus und Quintus müssen ihre Jagd aufschieben. Tiro erhält die Freiheit; der Text hat keinen direkten Bezug zum Brandstifter. Offenes Ende mit Diskussionsfrage zur Freiheit.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Die Personalpronomen ego, tu, nos, vos in allen Kasus erkennen",
+    "is, ea, id als 'er, sie, es' und als 'dieser' übersetzen",
+    "Zwei Bedeutungen von fortuna (Glück, Schicksal) unterscheiden",
+    "Den Gedankengang eines Gesprächs über Freiheit und Besitz auf Deutsch wiedergeben",
+    "Drei Fakten über Sklaven in Rom und die Freilassung nennen"
+   ],
+   "gelesene_seiten": [
+    54,
+    57
+   ],
+   "unsicher": "Der Kasten auf S. 54 ist klein gedruckt (50 Wörter, in der Zoom-Ansicht gelesen). Pronomenzahlen sind Einzelzählungen (ca.)."
+  },
+  {
+   "band": 1,
+   "lektion": 11,
+   "seiten": "64-67",
+   "aufbau": [
+    "S. 64 Sachinformation 'Auf ins Bad! - Die römischen Thermen' mit Grundriss-Rekonstruktion der Stabianer Thermen, Fließtext, Kasten 'Thermen - ein Ort der Entspannung?' (lateinisches Lesestück), Legende der Badebereiche und 2 Aufträge",
+    "S. 65 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 66 Übungen (nicht neu erfasst)",
+    "S. 67 Hauptlektüre 'Ein Kraftprotz in den Thermen' mit Illustration (Gladiator Cratinus im Bad), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Thermen - ein Ort der Entspannung? (Kasten auf S. 64)",
+     "seite": 64,
+     "textsorte": "Kurzdialog",
+     "inhalt": "Tiro trifft in den Thermen einen Freund, der ihn nach seinem Befinden fragt. Tiro antwortet nicht gut: Marcus sei in Gefahr, und er könne nicht aufhören, sich zu fürchten. Der Freund rät, die Angst abzulegen, Tiro habe nun die Freiheit; hier sei Muße.",
+     "personen": [
+      "Tiro",
+      "Freund",
+      "Marcus (genannt)"
+     ],
+     "ort_zeit": "Thermen in Rom, römische Zeit, nach der Freilassung Tiros",
+     "zeilen": 5,
+     "woerter_latein": 56,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 14,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Imperativ Singular: 3 (salve, desine, depone)",
+      "Dativ: 3 (tibi, ei, ...)",
+      "Infinitiv: 3 (timere, desinere, timere)",
+      "Genitiv: 1 (domini)"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Thermen (thermae, balneum, frigidarium usw. im Sachtext)"
+     ],
+     "vorgriffe": [
+      "Infinitiv als Objekt (desinere timere) ohne Einführung",
+      "Vergleichspartikel ut (ut servus)"
+     ],
+     "belegstellen_kurz": [
+      "Hic thermae sunt! Hic otium est!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext vorher",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurzer Dialog mit bekannten Mustern; einige Formen aus L10 (Pronomen) und neue Verben (desinere, deponere)."
+    },
+    {
+     "titel": "Ein Kraftprotz in den Thermen",
+     "seite": 67,
+     "textsorte": "Szenische Erzählung mit Dialog",
+     "inhalt": "Marcus und Quintus folgen Cratinus in die Thermen und legen die Toga ab, damit er sie nicht erkennt. Er hält den Jungen einen Vortrag über Kraft und Training mit Gewichten, klagt dann aber über eine alte Wunde und will heimgehen. Weil Scintilla und Rufus in Gefahr sind, nehmen die Jungen seine Tunika, versteckt am Wasser, doch ein Aufseher erwischt sie und hält sie für Diebe. Cratinus nimmt seine Tunika und verlässt die Thermen; die Jungen entkommen dem Aufseher und rennen los.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Cratinus (Gladiator)",
+      "Aufseher (custos)",
+      "Rufus und Scintilla (erwähnt)"
+     ],
+     "ort_zeit": "Römische Thermen, römische Zeit, am selben Tag",
+     "zeilen": 26,
+     "woerter_latein": 186,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Adjektive der a-/o-Deklination: 13 Formen (bonam, magna, parvi, parvis, magni, magnis, magnum, malo, magno, pulchra, multi, mali, miseri)",
+      "Substantive/Adjektive auf -r (puer, vir, magister, miser): 7 Formen",
+      "KNG-Kongruenz als Wortgruppe: ca. 10 (z. B. memoriam bonam, magna voce, magno in periculo, parvis plumbis)",
+      "Pronomen (nos, eum, eius, eos, me): ca. 9",
+      "posse: 2 (possum, possunt), debere: 2",
+      "Imperativ: 3 (specta, mitte, vide)",
+      "Infinitiv: 5"
+     ],
+     "neu_in_diesem_text": [
+      "Adjektive der a-/o-Deklination und KNG-Kongruenz (Stellung vor oder nach dem Substantiv)",
+      "Substantive und Adjektive auf -r mit abweichendem Basisteil (puer, vir, magister, miser)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Adulescentes parvi parvis plumbis corpora exercent",
+      "O tempora, o mores!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (intus, ei = aua!, minime); deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "186 Wörter und ein neues Konzept (KNG-Kongruenz), die Kongruenzgruppen sind aber oft doppelt gesetzt (parvi parvis, magni magnis) und damit einübend. Typische Sätze bleiben 5 bis 10 Wörter, ein Bildungszitat (Ciceros 'O tempora, o mores') ist eingebaut."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Auf ins Bad! - Die römischen Thermen",
+     "seite": 64,
+     "themen": [
+      "Öffentliche Bäder",
+      "Badeanlage und Technik",
+      "Sport und Freizeit in den Thermen"
+     ],
+     "kernfakten": [
+      "Nur wenige reiche Römer hatten private Bäder; öffentliche Thermen waren für alle Schichten dank niedriger Eintrittspreise zugänglich.",
+      "Wasser kam über Aquädukte; eine Bodenheizung (Hypokaustensystem) erwärmte Becken, Fußboden und Wände.",
+      "Zu den Räumen gehörten Umkleide, Kaltbad (frigidarium), Warmwasserraum (tepidarium), Warmbad (caldarium), Sauna, Schwimmbecken und Sportplatz (palaestra).",
+      "In der Palästra spielte man Ball oder trainierte mit Bleihanteln; es gab Essen und Getränke und sogar Bibliotheken.",
+      "Männer und Frauen hatten getrennte Bereiche in den Badebereichen a-d."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: alle Adjektive mit Bezugswort heraussuchen und Vermutungen anstellen, warum diese Ausdrücke im Text vorkommen (Z. 1-14)",
+    "Vor dem Lesen: in Z. 15-26 kommt eine neue Person hinzu; nennen und Vermutung zur Rolle in der Geschichte",
+    "Nach dem Lesen: deutsche Adjektive nennen, die den Charakter des 'Bademeisters' beschreiben",
+    "Nach dem Lesen: Ciceros Ausspruch 'O tempora, o mores!' in zeitgemäße Übersetzungen formulieren"
+   ],
+   "fortsetzungsgeschichte": "Fortsetzung der Verfolgungsjagd aus L8-L9: Cratinus wird in den Thermen beobachtet. Marcus und Quintus tragen ihre Togen nicht mehr, wie in L9 geplant. Rufus und Scintilla sind nur erwähnt. Der Text endet offen mit dem Hinweis, dass Cratinus zu Hause ist.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Adjektive der a-/o-Deklination mit ihrem Bezugswort in Kasus, Numerus und Genus zusammenführen (KNG)",
+    "Adjektive als Attribut vor oder nach dem Substantiv erkennen und übersetzen",
+    "Substantive und Adjektive auf -r (puer, vir, magister, pulcher, miser) in Nominativ und Genitiv erkennen",
+    "Mehrere Adjektive im Satz sachgerecht übersetzen (parvus, magnus, bonus, malus)",
+    "Eine Szene mit Missverständnis (Aufseher hält Jungen für Diebe) auf Deutsch wiedergeben"
+   ],
+   "gelesene_seiten": [
+    64,
+    67
+   ],
+   "unsicher": "Satzzählung nach Satzzeichen. 'Ei!' (Interjektion mit Fußnote 'aua!') als Wort mitgezählt. Die Zählung der Adjektive nach Form (13), 'malum' (Substantiv) nicht mitgezählt."
+  },
+  {
+   "band": 1,
+   "lektion": 12,
+   "seiten": "68-71",
+   "aufbau": [
+    "S. 68 Sachinformation 'Mietshaus oder Stadthaus? Wohnen im alten Rom' mit Modell der Insula und Rekonstruktion eines Stadthauses, Fließtext, Kasten 'Tratsch im Treppenhaus: Zwei Nachbarinnen reden über Cratinus' (lateinisches Lesestück), Abschnitt 'Das römische Stadthaus' und 1 Auftrag",
+    "S. 69 Wortschatz und Grammatik (nicht neu erfasst)",
+    "S. 70 Übungen (nicht neu erfasst)",
+    "S. 71 Hauptlektüre 'Einbrecher im Mietshaus' mit Illustration (Treppenhaus der Insula), deutsche Einleitung, 2 Aufträge vor und 2 nach dem Text"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Tratsch im Treppenhaus: Zwei Nachbarinnen reden über Cratinus (Kasten auf S. 68)",
+     "seite": 68,
+     "textsorte": "Kurzdialog zweier Nachbarinnen (Tratsch)",
+     "inhalt": "Zwei Nachbarinnen, Annia und Fannia, reden über den Gladiator Cratinus. Annia findet ihn merkwürdig, weil er trinkt, wenig spricht und nicht grüßt, und vermutet Böses. Fannia entgegnet, viele mögen ihn, er habe viele Freunde, und sie solle nicht so über ihn reden. Als Cratinus kommt, bricht Annia das Gespräch ab; er steige zur Taverne hinunter und trinke immer.",
+     "personen": [
+      "Annia",
+      "Fannia",
+      "Cratinus (genannt)"
+     ],
+     "ort_zeit": "Treppenhaus eines Mietshauses (insula) in Rom, römische Zeit",
+     "zeilen": 5,
+     "woerter_latein": 68,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 16,
+     "laengster_satz_woerter": 8,
+     "grammatik_im_text": [
+      "Präsens 3. Person: ca. 14 Formen",
+      "Genitiv Plural: 1 (amicorum)",
+      "Adjektive: 6 (mirus 2x, magnam, multi, malum, malo)",
+      "Infinitiv: 2 (facere 2x)"
+     ],
+     "neu_in_diesem_text": [
+      "Wortfeld Wohnen und Tratsch (habitatio, descendere, scelus, copia)"
+     ],
+     "vorgriffe": [
+      "Vergleichspartikel ut (ut de viro malo)",
+      "haud"
+     ],
+     "belegstellen_kurz": [
+      "Cratinus semper in taberna sedet."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck der Schlüsselwörter, Sachtext erklärt Insula",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurze Hauptsätze, Bekanntes aus L1-L11; Neuer Wortschatz wird durch Fettdruck markiert."
+    },
+    {
+     "titel": "Einbrecher im Mietshaus",
+     "seite": 71,
+     "textsorte": "Szenische Erzählung mit Dialog und Plan",
+     "inhalt": "Scintilla und Rufus stehen vor Cratinus' Wohnung, als eine Nachbarin sie anspricht und für Verwandte hält, weil Rufus als Neffe von Cratinus gilt. Die Frau öffnet die Wohnung mit ihrem Schlüssel und geht ihrem Mann entgegen, den sie hört. In der Kammer finden die Kinder eine Truhe mit vielen Waffen, die keine Gladiatorenwaffen sind. Rufus und Scintilla folgern, dass Cratinus Verbrechen vorbereitet; sie wollen zuverlässige Männer holen, um ihn festzusetzen. Da hört Rufus Cratinus' Stimme.",
+     "personen": [
+      "Scintilla",
+      "Rufus",
+      "Mulier (Nachbarin)",
+      "Cratinus (nur Stimme)",
+      "Ehemann der Nachbarin (nur Stimme)"
+     ],
+     "ort_zeit": "Mietshaus (insula), Cratinus' Wohnung, römische Zeit, am selben Tag",
+     "zeilen": 25,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 27,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "Relativpronomen qui, quae, quod: 17 Formen (Singular 8: qui, quo, quem, quae, cui, quod, qua, cuius; Plural 9: quae 3x, quas, quibus 2x, quos, qui 2x)",
+      "Relativsätze: 17 (alle mit Kommasetzung)",
+      "is, ea, id: ca. 10 Formen (eum 2x, eius, eas, ea, ii, id, is, eiusmodi 2x)",
+      "Personalpronomen: 6 (ego 3x, vos, tu, ...)",
+      "Genitiv: 5 (Cratini 4x, armorum)",
+      "Imperativ: 3 (audite, exspectate, specta)",
+      "posse: 2 (possum, possunt), debere: 2",
+      "Infinitiv: 6"
+     ],
+     "neu_in_diesem_text": [
+      "Relativpronomen qui, quae, quod in Singular und Plural",
+      "Relativsatz (Haupt- und Nebensatz mit Komma und Relativpronomen)",
+      "quaerere"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Ego clavem habeo, qua cubiculum Cratini aperire possum!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 7,
+      "art": "Wortangaben (avunculus, propinqui, nepos, infra, clavis, mensa, cista); deutsche Einleitung; Zeilenzählung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Mit 190 Wörtern der längste Text bisher; 17 Relativsätze in 27 Sätzen. Die Sätze werden länger und verschachtelter (längster Satz 14 Wörter), 7 Fußnoten sind nötig. Inhalt: Schlussfolgerung auf Verbrechen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Mietshaus oder Stadthaus? Wohnen im alten Rom",
+     "seite": 68,
+     "themen": [
+      "Insula (Mietshaus)",
+      "Wohnen in der Subura",
+      "Römisches Stadthaus (domus)",
+      "Aufbau des Hauses"
+     ],
+     "kernfakten": [
+      "Rom war zu Ciceros Zeit eine Millionenstadt; die meisten wohnten in mehrstöckigen Mietshäusern (insulae), oft nur in einem Zimmer, das man mit anderen teilte.",
+      "Im Erdgeschoss lagen Läden und Gaststätten (tabernae); die Häuser waren oft schlecht gebaut und stürzten teils ein.",
+      "Wohlhabende wie Cicero wohnten in ein- bis zweistöckigen Stadthäusern: Eingang (vestibulum), Hauptraum (atrium) mit Dachöffnung und Regenbecken (impluvium), Wohnräume (cubiculum, triclinium), Innenhof mit Garten.",
+      "Die beste Lage hatte der Palatin; dort bauten später die Kaiser ihre Häuser, daher das Wort 'Palast'."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: anhand von Text und Bild vermuten, wie die beiden in Cratinus' Wohnung gelangt sind (Z. 1-13)",
+    "Vor dem Lesen: aus Text und Bild Informationen über Cratinus' Wohnung sammeln (Z. 14-25)",
+    "Nach dem Lesen: prüfen, ob die Überschrift zum Text passt und begründen",
+    "Nach dem Lesen: mit einem Lernpartner auf Deutsch eine kurze Fortsetzung schreiben und vorstellen"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung der Verfolgungsjagd: Scintilla und Rufus (L10-L11 abwesend, nur erwähnt) kommen zu Cratinus' Wohnung, während Marcus und Quintus (L11) die Thermen verlassen. Der Text endet offen: Rufus hört Cratinus' Stimme, die Kinder sind in der Wohnung des Verdächtigen.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Relativpronomen qui, quae, quod in Singular und Plural erkennen und bestimmen",
+    "Einen Relativsatz vom Hauptsatz abgrenzen (Komma, Relativpronomen) und mit 'der, die, das, welcher' übersetzen",
+    "Genus und Numerus des Relativpronomens aus dem Bezugswort ableiten (Kasus aus dem Relativsatz)",
+    "Eine Szene mit Schlussfolgerung (Waffen, die keine Gladiatorenwaffen sind) auf Deutsch zusammenfassen",
+    "Mietshaus (insula) und Stadthaus (domus) in drei Punkten unterscheiden"
+   ],
+   "gelesene_seiten": [
+    68,
+    71
+   ],
+   "unsicher": "Die Pluralformen von qui/quae/quod sind teils mehrdeutig (quae Nom. Pl. n. / Nom. Sg. f.), Zählung nach Singular/Plural ist daher ein Näherungswert. Satzzählung nach Satzzeichen."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 1,
+   "abschnitt": "Cicero und seine Familie (Kapitelauftakt)",
+   "seiten": "8-9",
+   "art": "Einstieg",
+   "inhalt": "S. 8 ist ein ganzseitiges Titelbild zum Kapitel. S. 9 zeigt die Familie Cicero in einem Garten und stellt in einem kurzen deutschen Text Tiro, Marcus, Terentia, Tullia und Quintus vor. Die Schüler sollen Namen den Personen zuordnen, sie beschreiben und zwei Personen finden, die nicht zur Familie gehören.",
+   "kernpunkte": [
+    "Rein deutscher Einstieg ohne lateinischen Text",
+    "Bildbeschreibung und Zuordnung der Namen als Aufgaben",
+    "Römische Besonderheiten im Aussehen (Kleidung) sollen auffallen",
+    "Verweis auf nächste Seite, wo Rufus und Scintilla erscheinen"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Vorlektion: Erste Schritte mit Rufus und Scintilla / Was bedeuten diese Wörter?",
+   "seiten": "10-11",
+   "art": "Methode",
+   "inhalt": "Eine vierteilige Bildgeschichte führt mit Sprechblasen erste lateinische Sätze ein (Begrüßung, sich vorstellen, nach Quintus fragen). Auf S. 11 erschließen die Kinder an Wörtern wie servus/serva/forum, dass Endungen -us, -a, -um das Genus anzeigen, und lösen eine Wiederholungsaufgabe. Ein deutscher Ausblick kündigt eine Rahmenhandlung mit Brandstifter und Verfolgungsjagd in den ersten 15 Lektionen an.",
+   "kernpunkte": [
+    "Latein wird zuerst über Dialog-Bilder erschlossen, ohne Grammatikbegriffe",
+    "Vergleich lateinischer mit deutschen Sätzen: Unterschiede beschreiben",
+    "Erste Regelableitung selbst: Endungen -us/-a/-um zeigen männlich/weiblich/sächlich",
+    "Rollenspiel in der Lerngruppe",
+    "Ausblick auf die Rahmenhandlung"
+   ],
+   "lesetext": {
+    "titel": "Comic: Rufus und Scintilla treffen sich",
+    "seite": 10,
+    "textsorte": "Bildgeschichte mit Sprechblasen-Dialog",
+    "inhalt": "Rufus und Scintilla begrüßen sich und stellen sich vor. Dann suchen sie ihren Freund Quintus, der nicht da ist. Plötzlich kommt Quintus, die beiden freuen sich über seine Ankunft.",
+    "personen": [
+     "Rufus",
+     "Scintilla",
+     "Quintus"
+    ],
+    "ort_zeit": "Garten, römische Zeit",
+    "zeilen": 10,
+    "woerter_latein": 30,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 11,
+    "laengster_satz_woerter": 6,
+    "grammatik_im_text": [
+     "est/sum/es: 7 Formen",
+     "Fragewörter ubi, quis: 3",
+     "nunc, hic, ibi als Ortsangaben"
+    ],
+    "neu_in_diesem_text": [
+     "Alle Formen sind nur über Bild und deutsche Übersetzungsvorlage erschlossen"
+    ],
+    "vorgriffe": [
+     "sum/es (1./2. Person von esse) im Comic, in L1 nur est/sunt"
+    ],
+    "belegstellen_kurz": [
+     "Ubi Quintus est, ibi gaudium est."
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 0,
+     "art": "Bild und Zuordnung zu sechs deutschen Aussagen, Arbeitsaufträge auf der Seite",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 1,
+    "begruendung": "Dreißig Wörter, Ein- bis Fünfwortsätze, jeder Satz durch das Bild gestützt, Übersetzung per Zuordnung."
+   }
+  },
+  {
+   "band": 1,
+   "abschnitt": "Leben in Rom (I)",
+   "seiten": "32",
+   "art": "Grundwissen",
+   "inhalt": "Eine Übersichtsseite fasst die Sachthemen der Lektionen 1-5 in fünf Kästen zusammen: Namen, Essen, Schule und Ausbildung, Religion, Theater. Zu jedem Kasten gibt es einen Auftrag, der Alltagsvergleiche, Bildbeschreibung oder Zuordnung verlangt.",
+   "kernpunkte": [
+    "Namen: dreiteilig, Beinamen oft nach einer Eigenschaft (Cicero von 'Kichererbse')",
+    "Essen: Hauptmahlzeit mit mehreren Gängen bei Reichen, Getreidebrei bei Armen, Speisezimmer triclinium",
+    "Schule: ärmere Kinder 7 bis 12 Jahre in öffentlichen Schulen, reiche zu Hause bis 16, danach Rhetorik, Recht, Philosophie",
+    "Religion: Kapitol, Jupiter, Juno, Minerva; Attribute der Götter; Auspizien, Leberschau, Orakel",
+    "Theater: Tragödie und Komödie, Halbrund beim Theater, Rund beim Amphitheater, erstes steinernes Theater von Pompeius"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Römer - die 'Puls-Fresser'",
+   "seiten": "33",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Eine Kulturseite (Wissen und Vertiefen) zum Eintopf puls, der Grundnahrung der Römer. Ein Grundrezept für vier Personen und eine Liste möglicher Zutaten (teils erst seit der Entdeckung Amerikas bekannt) dienen als Material für vier Aufträge zu Rezepten, Zutaten, Göttern der Nahrung und fremden Einflüssen auf den Alltag.",
+   "kernpunkte": [
+    "Rein deutscher Sachtext und Rezept, keine lateinischen Sätze",
+    "Plautus nannte die Römer 'Puls-Fresser'",
+    "Aufträge: eigenes Rezept entwerfen, anachronistische Zutaten erkennen, Götter der Nahrung zuordnen, Fremdeinflüsse auf den Alltag sammeln"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Dein Lateinbuch: Dein Freund und Helfer",
+   "seiten": "34",
+   "art": "Methode",
+   "inhalt": "Die Seite zeigt an einem lateinischen Beispielsatz drei Fragen (Wortschatz unklar? Endung unklar? Name oder Begriff unklar?) und weist zu den jeweiligen Buchteilen: Vokabelverzeichnis, Grammatikteil, Tabellen, Eigennamenverzeichnis, Sachinformationen und Übersichten. Drei Aufträge lassen die Kinder diese Hilfen an kurzen lateinischen Sätzen anwenden.",
+   "kernpunkte": [
+    "Lernstrategie: Hilfsmittel im Buch gezielt nutzen statt raten",
+    "Eigennamen erkennt man an der Großschreibung",
+    "Übungsaufträge mit mehreren kurzen Sätzen, davon zwei mit absichtlich unbekannten Wörtern (Vokabel erschließen mit Tipps)",
+    "Verweis auf den Lesetext S. 37 als Anwendung"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Lektionen 1-5: Üben und Vertiefen",
+   "seiten": "35-36",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zwei Übungsseiten mit 16 Aufgaben zu Substantiven (Genus, Numerus, Kasus), Verbformen, Imperativ, Akkusativ, esse und Wortschatz. Sie schließen mit einer Lückentext-Aufgabe zu Personalendungen und einer Übersetzungsaufgabe ins Lateinische.",
+   "kernpunkte": [
+    "Aufgaben in drei Anspruchsstufen (Symbole)",
+    "Binnendifferenzierung mit Hilfen bei Aufgabe 16",
+    "Übersetzung ins Lateinische ist Teil der Wiederholung",
+    "Kein neuer Lesetext"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Ein Opfer für den Feuergott",
+   "seiten": "37",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext 'Lesen und Vertiefen' zu den Lektionen 1-5 über ein Opfer für Vulcanus. Scintillas Vater möchte mit seinen Kindern den Priester Livius am Tempel besuchen, um ein Opfer zu besprechen. Die Kinder werden ungeduldig und stellen freche Fragen, Scintilla äußert zum Schluss den Wunsch nach Essen, und Händler tauchen auf.",
+   "kernpunkte": [
+    "Wiederholt alle Grammatikbereiche der Lektionen 1-5 mit etwa 7 Fußnoten",
+    "Anwendung der Methodenseite S. 34 als Auftrag",
+    "Fünf Aufträge nach dem Text, auch zur eigenen Religion und Gottesvorstellung"
+   ],
+   "lesetext": {
+    "titel": "Ein Opfer für den Feuergott",
+    "seite": 37,
+    "textsorte": "Szenische Erzählung mit Dialog",
+    "inhalt": "Scintillas Vater (pater) kommt mit seinen Kindern Scintilla und Publius zum Priester Livius, um ein Opfer für Vulcanus zu besprechen. Er ermahnt die Kinder, still zu sein; der Priester erklärt den Kindern, dass man den Göttern dienen müsse, damit Vulcanus Rom nicht in Brand setzt. Als der Priester kurz im Tempel verschwindet, fragen die Kinder nach Vulcanus, und der Vater erklärt ihm Opfer und Flammen. Scintilla äußert den Wunsch zu essen und der Vater verweist auf die herannahenden Händler.",
+    "personen": [
+     "Pater (Scintillas Vater)",
+     "Scintilla",
+     "Publius",
+     "Livius (Priester)",
+     "Vulcanus (Gott, erwähnt)"
+    ],
+    "ort_zeit": "Tempel des Vulcanus auf dem Marsfeld, römische Zeit",
+    "zeilen": 24,
+    "woerter_latein": 158,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 31,
+    "laengster_satz_woerter": 12,
+    "grammatik_im_text": [
+     "debere + Infinitiv: 7",
+     "cupere + Infinitiv: 2",
+     "si-Sätze: 3",
+     "Imperativ: 6 (videte, parete, tace, audi, audite, gaudete)",
+     "Vokativ: ca. 8 (Publi 2x, Livi, liberi 2x, pater 2x, ...)",
+     "Akkusativ: ca. 20"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholungstext, keine neue Grammatik"
+    ],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Si enim sacra facimus"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 7,
+     "art": "Wortangaben (pater, sacerdos, petere, flamma, tectum, custodire, nummus), deutsche Einleitung, Zeilenzählung",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Etwas längerer Wiederholungstext (158 Wörter) mit si-Sätzen und vielen Modalverben; setzt die Grammatik aus L1 bis L5 voraus und hat mehr Fußnoten als jeder Lektionstext zuvor."
+   }
+  },
+  {
+   "band": 1,
+   "abschnitt": "Leben in Rom (II)",
+   "seiten": "58",
+   "art": "Grundwissen",
+   "inhalt": "Grundwissensseite zu den Lektionen 6-10 mit fünf Kästen: Forum Romanum, Kleidung, Circus Maximus, Gladiatoren, Sklaven. Jeder Kasten fasst die Sachinformation der Lektionen zusammen und hat 1-2 Aufträge (Terminkalender gestalten, Kleiderwahl begründen, Wortherkunft recherchieren, Gladiatorentypen vergleichen, Aussagen zur Sklaverei bewerten).",
+   "kernpunkte": [
+    "Forum: Kurie, Rostra, Basiliken, Markt und Gericht",
+    "Kleidung: Tunika für alle, Toga für Bürger, Purpurstreifen für Senatoren",
+    "Circus Maximus: Wagenrennen, siebenmal zwei Wendepunkte",
+    "Gladiatoren: Kolosseum, Amphitheater, Seeschlachten angeblich nachgestellt",
+    "Sklaven: Eigentum, Freilassung möglich, Wege in die Sklaverei (Geburt, Krieg, Armut)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Triumph! - Volksfeststimmung in Rom",
+   "seiten": "59",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Wissen-und-Vertiefen-Seite zum Triumphzug: Weg des Triumphators, Ausstattung (purpurne Toga, Lorbeerkranz, Zepter), Sklave mit Eichenlaubkrone, Triumphbögen. Zwei Silberbecher aus Boscoreale dienen als Bildquelle. Sieben Aufträge verbinden Textbeschreibung, Stadtplan, Recherche und Vergleich mit heutigen Siegerehrungen.",
+   "kernpunkte": [
+    "Rein deutscher Sachtext, kein lateinischer Text",
+    "Triumphzug als religiöser und politischer Ritus bis zum Kapitol (Opfer für Jupiter)",
+    "Triumphator ähnelt dem Gott Jupiter, ein Sklave mahnt ihn, dass er ein Mensch ist",
+    "Triumphbögen als dauerhafte Erinnerung (Konstantinsbogen)",
+    "Bildquelle Silberbecher mit nummerierten Szenen"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Satzdetektive gesucht: So knackst du jeden lateinischen Satz",
+   "seiten": "60",
+   "art": "Methode",
+   "inhalt": "Methodenseite zur Satzerschließung. Anhand eines Beispielsatzes (Dieb gibt einem alten Mann das Geld der Händler im Theater) wird ein Dreischritt gezeigt: Spuren sichern (Prädikat, Subjekt, Objekte im Akkusativ/Dativ, Attribut im Genitiv, Adverbiale), Spuren auswerten (Satzbild mit Prädikat in der Mitte), Erkenntnisse zusammenfügen (deutsche Übersetzung). Eine Übungsaufgabe lässt die Kinder die Schritte an einem weiteren Satz anwenden.",
+   "kernpunkte": [
+    "Prädikat zuerst, dann Subjekt im Nominativ",
+    "Objekte erfragen: Wen/Was? (Akkusativ), Wem? (Dativ)",
+    "Attribut im Genitiv (Wessen?), Adverbiale im Ablativ (Womit/Woraus?)",
+    "Satzbild als Hilfe, das Prädikat steht in der Mitte",
+    "Anknüpfung an die Rahmenhandlung (Theater aus L5, Beute)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Lektionen 6-10: Üben und Vertiefen",
+   "seiten": "61-62",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zwei Seiten mit 16 Aufgaben zu Dativ, Genitiv, Akkusativ/Ablativ, Präpositionen, Pronomen (ego, tu, is), Wortschatz und Gegensatzpaaren. Dazu gehören ein Satzglied-Zuordnungsspiel, ein Lückentext mit Pronomen, Übersetzungen und Gladiatoren-Graffiti. Hinweis: Enthält kleine lateinische Kurzsätze, aber keinen zusammenhängenden Lesetext.",
+   "kernpunkte": [
+    "Aufgaben auf drei Anspruchsstufen",
+    "Kasusbestimmung mit Amphoren-Bild (Zuordnung)",
+    "Mehrdeutige Formen sollen mit Kontext aufgelöst werden",
+    "Ein Mini-Satz-Lesetext 'Verus, ein Gladiator für alle Ablative' mit Übersetzungsauftrag (ca. 9 Sätze, mit Funktionsbestimmung der Ablative)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Eine Vestalin erzählt",
+   "seiten": "63",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext 'Lesen und Vertiefen' zu den Lektionen 6-10. Scintilla und Quintus sehen auf dem Forum eine Vestalin; Quintus grüßt sie, und sie erweist sich als Verwandte Fabia. Sie erklärt ihr Leben in Verehrung und Strafe, Scintilla zieht ein negatives Fazit und verzichtet.",
+   "kernpunkte": [
+    "Wiederholt Grammatik aus L6-L10 (Pronomen, Dativ, Ablativ, Präpositionen) mit 7 Fußnoten",
+    "Neuer Figurentyp, eine Vestalin, die Rahmenhandlung (Brandstifter) wird nicht fortgeführt",
+    "Aufträge zu Verhalten, Überschriften, Meinung zum Leben als Vestalin"
+   ],
+   "lesetext": {
+    "titel": "Eine Vestalin erzählt",
+    "seite": 63,
+    "textsorte": "Szenische Erzählung mit Dialog",
+    "inhalt": "Quintus und Scintilla laufen über das Forum und sehen eine Vestalin mit Liktor. Quintus grüßt sie, Scintilla ist entsetzt, doch die Vestalin Fabia erkennt Quintus als Tullius' Sohn. Fabia erklärt, dass die Vestalinnen die Flamme der Vesta hüten und bei Erlöschen vom Oberpriester bestraft werden, aber auch vom Volk geehrt werden und ohne Ehemann leben. Auf Quintus' Frage verneint Scintilla: Eine Vestalin müsse stets gehorchen und habe keine Freiheit; sie selbst schätze die Freiheit.",
+    "personen": [
+     "Quintus",
+     "Scintilla",
+     "Fabia (Vestalin)",
+     "Liktor"
+    ],
+    "ort_zeit": "Forum Romanum beim Haus der Vestalinnen, römische Zeit",
+    "zeilen": 22,
+    "woerter_latein": 162,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 33,
+    "laengster_satz_woerter": 15,
+    "grammatik_im_text": [
+     "Personalpronomen (te, tu, ego, nos 3x, nobis, mihi): 8 Formen",
+     "is, ea, id (ea 4x, ei 1x): 5 Formen",
+     "Imperativ: 4 (specta, tace, audi, da)",
+     "Genitiv: 5 (Vestalium 2x, Vestae, Tullii, deae)",
+     "Dativ: ca. 4",
+     "Ablativ mit Präposition: 6",
+     "licet mit Dativ und Infinitiv: 3"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholungstext, keine neue Grammatik"
+    ],
+    "vorgriffe": [
+     "Adjektiv maximus in 'pontifex maximus' (Adjektive erst ab L11)"
+    ],
+    "belegstellen_kurz": [
+     "Libertate caret. Ego libertate gaudeo."
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 7,
+     "art": "Wortangaben (lictor, consistere, veniam dare, deficere, pontifex maximus, circus, maritus); deutsche Einleitung; Zeilenzählung",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Der Text hat 162 Wörter und viele Wiederholungen aus L6-L10; der längste Satz hat 15 Wörter, die Aussage ist abstrakt. Sieben Fußnoten helfen."
+   }
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Wortzahl der Hauptlesetexte (S+3, selbst gezählt, ohne Überschrift und Fußnotenziffern, Sprecherangaben mitgezählt): L1 96, L2 153, L3 174, L4 175, L5 162, L6 179, L7 185, L8 179, L9 179, L10 184, L11 186, L12 190. Ab L3 liegt die Länge bei 162-190 Wörtern, der einzige deutliche Anstieg ist L1 zu L2 (+57 Wörter, +59 Prozent).",
+   "Sätze je Hauptlesetext (nach Satzzeichen): 18, 37, 43, 34, 35, 44, 37, 41, 33, 22, 30, 27. Durchschnitt Wörter je Satz: 5,3 / 4,1 / 4,0 / 5,1 / 4,6 / 4,1 / 5,0 / 4,4 / 5,4 / 8,4 / 6,2 / 7,0. Die Sätze sind bis L9 im Mittel unter 5,5 Wörter lang.",
+   "Längster Satz in Wörtern: L1 12, L2 10, L3 15, L4 15, L5 11, L6 10, L7 11, L8 9, L9 12, L10 17, L11 11, L12 14.",
+   "Fußnoten im Hauptlesetext: L1 1, L2 0, L3 3, L4 4, L5 2, L6 3, L7 3, L8 2, L9 4, L10 0, L11 3, L12 7. Jeder Hauptlesetext hat eine deutsche Einleitung und Aufträge vor und nach dem Text.",
+   "Zusatzlesetexte in den Zwischenabschnitten: S. 37 'Ein Opfer für den Feuergott' 158 Wörter, 31 Sätze, längster Satz 12, 7 Fußnoten; S. 63 'Eine Vestalin erzählt' 162 Wörter, 33 Sätze, längster Satz 15, 7 Fußnoten. Beide sind Wiederholungstexte ohne neue Grammatik. Dazu 12 Lesestücke in den Kästen der Sachseiten (je Lektion eines) mit 39 bis 68 Wörtern (L1 30) und ein Comic-Dialog auf S. 10 mit 30 Wörtern.",
+   "Grammatiklast je Lektion laut Bestand: L1 6 Schritte, L2 4, L3 3, L4 2, L5 3, L6 3, L7 3, L8 4, L9 2, L10 3, L11 4, L12 4. Dichte im Text: L6 Dative 14 Formen und posse 6; L7 Genitive 12; L8 Ablative 14; L9 Präpositionalausdrücke 21; L10 Personalpronomen ca. 20 plus is-Formen 7; L11 Adjektive 13 plus -r-Wörter 7; L12 Relativpronomen 17 Formen in 17 Relativsätzen.",
+   "Vorgriffe im Text (selbst festgestellt): Personalpronomen me/te in L6, L7 und L8 vor Einführung in L10; Reflexivpronomen se in L8 und L9 ohne Einführung; Bedingungssätze mit si ab L4; licet ab L8; ut als Vergleichspartikel ab L10; Adjektiv maximus in der Fußnote von S. 63."
+  ],
+  "spruenge": [
+   "L1 zu L2: Wortzahl +59 Prozent (96 auf 153), Sätze von 18 auf 37, erstmals Imperative, Vokative, neue Konjugation.",
+   "L2 zu L3: Alle sechs Personen und der Akkusativ in einem Text; die Wortzahl steigt noch einmal um 21 auf 174; drei Fußnoten.",
+   "L9 zu L10: Der Satzbau ändert sich deutlich: Wörter je Satz von 5,4 auf 8,4, längster Satz 17 Wörter, etwa 20 Pronomenformen und die abstrakte Freiheitsdebatte; Schwierigkeit 4 von 5 nach eigener Einschätzung.",
+   "L11 zu L12: längster Text (190 Wörter), 17 Relativsätze, 7 Fußnoten, Schwierigkeit 4."
+  ],
+  "meinung": [
+   "Meinung: Der Anstieg ist insgesamt flach und gut dosiert. Bis L9 bleibt der Text bei 160-185 Wörtern mit kurzen Sätzen, die Last kommt über Grammatik (neue Kasus) und nicht über Länge. Das passt zu einem Einstieg für Kinder mit wenig Vorerfahrung.",
+   "Meinung: Die Hauptlesetexte sind trotz gleicher Länge unterschiedlich schwer; L10 (Pronomenhäufung, abstrakte Gedanken) und L12 (Relativsätze, Fußnoten) sind aus meiner Sicht die ersten echten Hürden. Hier wären Vorentlastung und mehr Zeit ratsam.",
+   "Meinung: Die Lektionen L3 und L4 (je mehr als 170 Wörter mit neuer Konjugation) sind für Kinder ohne Erfahrung der Moment, in dem das Lesen ermüden kann; die vielen Wiederholungen und kurzen Sätze mildern das.",
+   "Meinung: Die Zusatztexte (S. 37 und S. 63) sind als Wiederholung etwa gleich schwer wie ein Lektionstext, aber mit sieben Fußnoten, also hilfsbedürftiger; sie eignen sich als Übungsmaterial nach einem Block."
+  ]
+ }
+}

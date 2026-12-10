@@ -1,0 +1,1291 @@
+{
+ "band": 3,
+ "bereich": "Lektionen 51–59, Seiten 6–61",
+ "lektionen": [
+  {
+   "band": 3,
+   "lektion": 51,
+   "seiten": "10-13",
+   "aufbau": [
+    "S. 10 Sachinfo 'Der Kaiser als Stifter – Griechenland' mit lat. Lesestück und 2 Aufträgen",
+    "S. 11 Wortschatz und Grammatik (nicht erfasst)",
+    "S. 12 Übungen (nicht erfasst)",
+    "S. 13 Lesetext 'Die Athener – Freunde oder Feinde?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Das Olympieion – eine kaiserliche Schenkung",
+     "seite": 10,
+     "textsorte": "Dialog (Pamphilos/Kallikrates, mit P:/K: gekennzeichnet)",
+     "inhalt": "Zwei Athener sprechen über die Römer. Der eine freut sich über Frieden und neue Zeiten, die Vorfahren hätten Rom wegen geraubter Kunstwerke gescholten. Nun gibt Rom die Kunst zurück und lässt den Zeustempel vollenden, was die Freiheit überwiegend ersetzen soll; der andere antwortet knapp skeptisch.",
+     "personen": [
+      "Pamphilos",
+      "Kallikrates"
+     ],
+     "ort_zeit": "Athen, 2. Jh. n. Chr. (Hadrian)",
+     "zeilen": 0,
+     "woerter_latein": 69,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 7,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "Komparativ/Superlativ ca. 3",
+      "Futur (reddent, perficietur) 2",
+      "AcI/Partizipien (ablatam, amissa) ca. 3",
+      "Relativsätze 2"
+     ],
+     "neu_in_diesem_text": [
+      "Komparativ/Superlativ"
+     ],
+     "vorgriffe": [
+      "Ablativus absolutus (Libertāte āmissā)",
+      "Futur Passiv"
+     ],
+     "belegstellen_kurz": [
+      "fett gedruckte Lernwörter im Lesestück"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Hervorhebung der Lernwörter",
+      "einleitung_deutsch": "Nein, nur kurze Überschrift"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurzer Text, aber schon Futur und Abl. abs. mit Wortschatz-Fettdruck."
+    },
+    {
+     "titel": "Die Athener – Freunde oder Feinde?",
+     "seite": 13,
+     "textsorte": "Streitgespräch / Rede-Dialog",
+     "inhalt": "Zwei römische Magistrate sind auf dem Weg nach Athen. Piso nennt die Griechen Feinde: Sie hätten sich einst mit Mithridates gegen Rom verbündet und seien listiger als alle anderen. Germanicus hält dagegen: Rom habe Griechenland als Zierde des Reiches gepflegt, im ganzen Reich herrsche Frieden, und die Griechen hätten die Römer Menschlichkeit gelehrt; alle seien Bürger einer gemeinsamen Stadt.",
+     "personen": [
+      "Piso",
+      "Germanicus"
+     ],
+     "ort_zeit": "Auf dem Weg nach Athen, Kaiserzeit (Hadrianstor im Bild)",
+     "zeilen": 0,
+     "woerter_latein": 183,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 15,
+     "laengster_satz_woerter": 28,
+     "grammatik_im_text": [
+      "Komparativ/Superlativ ca. 12 (z.B. altissimis, amplissimis, hūmānissimam)",
+      "Relativsätze ca. 5",
+      "Ablativ comparationis/quam-Vergleich 2",
+      "Ablativ absolutus/PPP ca. 3",
+      "AcI 2",
+      "Konjunktiv in ut-/Wunsch-Sätzen ca. 3"
+     ],
+     "neu_in_diesem_text": [
+      "Komparativ und Superlativ der Adjektive und Adverbien"
+     ],
+     "vorgriffe": [
+      "Konjunktiv (inferrent, faciāmus)",
+      "Abl. abs. (vinctīs)",
+      "Plusquamperfekt (fuerant) bekannt"
+     ],
+     "belegstellen_kurz": [
+      "quam nōn sōlum…immō",
+      "tamquam sānctissimōs magistrōs"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben, Hinweis auf Bedeutungen",
+      "einleitung_deutsch": "Ja, 4 Zeilen"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Rhetorisch, viele lange Perioden und Steigerungsformen; hoher Wortschatz."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Der Kaiser als Stifter – Griechenland",
+     "seite": 10,
+     "themen": [
+      "Verhältnis Rom–Griechen",
+      "Bauprogramm der Kaiser",
+      "Olympieion"
+     ],
+     "kernfakten": [
+      "Viele Römer sahen in Griechen Feinde, andere bewunderten sie.",
+      "In der Kaiserzeit entspannte sich das Verhältnis.",
+      "Augustus und Hadrian schmückten besonders Athen aus.",
+      "Das Olympieion wurde unter Hadrian fertiggestellt.",
+      "Bauten sollten Römische Präsenz und Zugehörigkeitsgefühl stärken."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor dem Lesen: Adjektive im Komp./Superl. mit Bezugswort suchen, Haltung des Sprechers erschließen",
+    "nach dem Lesen: Idealisierung Germanicus belegen, Hadrianstor recherchieren, Monument als Integrationssymbol diskutieren",
+    "S. 10: Diskussion zu Pamphilos/Kallikrates und Architektur als Gemeinschaftsstifter"
+   ],
+   "fortsetzungsgeschichte": "Neue Sequenz (Lektionen 51–54) 'Römisches Reich in der Kaiserzeit' – keine feste Figurenreihe; Personen wechseln je Lektion (Piso, Germanicus, Pamphilos). Der Text endet mit einer Haltung statt offenem Ausgang.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Komparativ und Superlativ bilden und übersetzen",
+    "Piso und Germanicus argumentativ gegenüberstellen",
+    "Hadrian als Stifter in Athen erklären",
+    "einfache Konjunktivformen im Text wiedererkennen"
+   ],
+   "gelesene_seiten": [
+    10,
+    13
+   ],
+   "unsicher": "Zeilenzahl des Lesetexts nicht ermittelbar (Rand 5er-Zählung bis 20+); Sätze ca.; Wörter 13: ohne Sprechernamen gezählt aus Abschrift (±3)."
+  },
+  {
+   "band": 3,
+   "lektion": 52,
+   "seiten": "14-17",
+   "aufbau": [
+    "S. 14 Sachinfo 'Der Kaiser als Kulturbringer – Gallien' mit Lesestück",
+    "S. 15 Wortschatz und Grammatik",
+    "S. 16 Übungen",
+    "S. 17 Lesetext 'Gallier in Toga?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Das römische Bürgerrecht – ein gallischer Adeliger sieht nur Vorteile",
+     "seite": 14,
+     "textsorte": "Monolog / Rede",
+     "inhalt": "Ein gallischer Adeliger lobt das römische Bürgerrecht: Es verschaffe Ansehen und Sicherheit, ein Römer dürfe nicht ans Kreuz, könne Senator werden, handle selbst und wolle keinen Aufstand mehr.",
+     "personen": [
+      "gallischer Adeliger"
+     ],
+     "ort_zeit": "römisches Gallien",
+     "zeilen": 0,
+     "woerter_latein": 60,
+     "woerter_gezaehlt_oder_geschaetzt": "geschaetzt",
+     "saetze": 8,
+     "laengster_satz_woerter": 18,
+     "grammatik_im_text": [
+      "Komparativ ca. 3",
+      "Ablativ comparationis 1",
+      "Relativsätze 2"
+     ],
+     "neu_in_diesem_text": [
+      "Komparativ",
+      "Abl. comparationis"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "fett: opīniōnem, multō, commoda"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz, aber schon mit Steigerungsformen und Bürgerrechtsvokabular."
+    },
+    {
+     "titel": "Gallier in Toga?",
+     "seite": 17,
+     "textsorte": "Dialog (Andobrocix/Flavos)",
+     "inhalt": "Zwei Gallier treffen sich in einer Stadt. Andobrocix klagt über Toga, Gelage und römische Sitten; Flavos entgegnet, früher hätten sie viel schlechter gelebt, ohne Städte, Theater, Wein. Dann geht es um den Lehrer, der Andobrocix' Sohn für ein gallisches Wort bestraft hat, und um die Verehrung des Kaisers.",
+     "personen": [
+      "Andobrocix",
+      "Flavos"
+     ],
+     "ort_zeit": "gallische Stadt (Nîmes) nach Caesars Sieg",
+     "zeilen": 0,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 19,
+     "laengster_satz_woerter": 18,
+     "grammatik_im_text": [
+      "Komparativ ca. 11 (pēius, multō pulchrior)",
+      "Partizip Präsens ca. 2 (gerēns, cubantēs)",
+      "Irrealis/Konj. Plqpf (sī vīcissent…vīverēmus) 2",
+      "Ablativ comparationis 3",
+      "AcI ca. 2"
+     ],
+     "neu_in_diesem_text": [
+      "Irrealis? (sī-Satz) – vermutlich neu",
+      "Komparativ Adverb pēius/melius"
+     ],
+     "vorgriffe": [
+      "Konjunktiv Plusquamperfekt und Irrealis"
+     ],
+     "belegstellen_kurz": [
+      "Cui sī nōs praestāmus honōrēs",
+      "Tam pulchra? multō pulchrior"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben, Hinweis zu Wörtern",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Dialog; moderate Länge, aber Konj.-Irrealis und viele Komparative."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Der Kaiser als Kulturbringer – Gallien",
+     "seite": 14,
+     "themen": [
+      "Romanisierung",
+      "Städte",
+      "Kaiserkult",
+      "Bürgerrecht"
+     ],
+     "kernfakten": [
+      "Im Westen entstanden Städte nach römischem Vorbild.",
+      "Gallische Adelige erhielten unter Claudius das Bürgerrecht.",
+      "Die Ara trium Galliarum in Lugdunum war Zentrum des Kaiserkults.",
+      "Römische Götter wurden mit gallischen gleichgesetzt (z. B. Mars Teutates).",
+      "Tacitus berichtet vom Aufstand des Sacrovir."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor/nach: Statue des Taranis beschreiben und Zusammenhang mit Jupiter",
+    "Romanisierung in Arles, Nîmes, Orange recherchieren",
+    "Münze des Augustus beschreiben",
+    "nach dem Lesen: emotionale Verbindung zu Provinzialen, Kleidung als Zeichen kultureller Zugehörigkeit"
+   ],
+   "fortsetzungsgeschichte": "Neue Szene: erstmals Gallien. Keine direkte Fortsetzung der Figuren. Dialog endet mit Pointe, nicht offen.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Komparativ-Formen bilden",
+    "Irrealis-Satzgefüge mit sī erkennen",
+    "Romanisierung Galliens an Beispielen darlegen",
+    "Rolle der gallischen Eliten erklären"
+   ],
+   "gelesene_seiten": [
+    14,
+    17
+   ],
+   "unsicher": "Zeilenzahl; Wörter 17 aus Abschrift (±3); Ende von Z. 21 unklar."
+  },
+  {
+   "band": 3,
+   "lektion": 53,
+   "seiten": "18-21",
+   "aufbau": [
+    "S. 18 Sachinfo 'Der Kaiser als Sieger – Britannien' mit Lesestück 'Die Insel der Druiden'",
+    "S. 19 Wortschatz/Grammatik",
+    "S. 20 Übungen",
+    "S. 21 Lesetext 'Boudicca – eine Frau kämpft gegen Rom'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die Insel der Druiden",
+     "seite": 18,
+     "textsorte": "Erzählung / Heeresrede",
+     "inhalt": "Römische Truppen setzen auf die Insel Mona über und finden Britannier mit schwarzen Gewändern und Fackeln. Druiden flehen die Götter an; die Soldaten erstarren. Der Anführer treibt sie mit Fragen an, dann wird die Insel erobert und verwüstet.",
+     "personen": [
+      "Römer",
+      "Druiden",
+      "Dux"
+     ],
+     "ort_zeit": "Insel Mona (Anglesey), 1. Jh. n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 76,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 22,
+     "grammatik_im_text": [
+      "Partizip Präsens ca. 4",
+      "Ablativ absolutus ca. 3 (manibus sublatis, Britannis victis)",
+      "Perfekt ca. 6"
+     ],
+     "neu_in_diesem_text": [
+      "Partizip Futur ?"
+     ],
+     "vorgriffe": [
+      "Abl. abs. (PPP)"
+     ],
+     "belegstellen_kurz": [
+      "manibus ad caelum sublātīs"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Erzählung mit Abl. abs.; kurze Sätze."
+    },
+    {
+     "titel": "Boudicca – eine Frau kämpft gegen Rom",
+     "seite": 21,
+     "textsorte": "Erzählung",
+     "inhalt": "Der König der Iceni will sein Reich den Töchtern und dem Kaiser vererben. Nach seinem Tod plündern römische Soldaten, misshandeln Boudicca und ihre Töchter. Boudicca ruft zum Aufstand, zerstört Londinium; Paulinus besiegt sie nach einer Schlacht, sie vergiftet sich.",
+     "personen": [
+      "Boudicca",
+      "König der Icener",
+      "Paulinus",
+      "römische Soldaten"
+     ],
+     "ort_zeit": "Britannien, 60/61 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 194,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 16,
+     "laengster_satz_woerter": 27,
+     "grammatik_im_text": [
+      "Partizip Futur Aktiv 6 (dēcessūrus, vindicātūra, servātūrus, repulsūrus, perditūrus, auctūrus)",
+      "Ablativus absolutus ca. 5 (rēge mortem obisset gehört nicht dazu; collēctō, cognitīs, duce)",
+      "Konjunktiv ca. 8",
+      "Relativsätze ca. 3"
+     ],
+     "neu_in_diesem_text": [
+      "Participium Coniunctum PPA/PFA (Futur)",
+      "Abl. abs. mit PPP/Nomen"
+     ],
+     "vorgriffe": [
+      "Konj. im cum-Satz",
+      "ut-Sätze mit Konj."
+     ],
+     "belegstellen_kurz": [
+      "Boudiccā duce Londīnium"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (invadere, concurrere)",
+      "einleitung_deutsch": "Ja, 3 Zeilen"
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Längster Satz 27; PFA in Serie; Abl. abs.; wenige Hilfen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Der Kaiser als Sieger – Britannien",
+     "seite": 18,
+     "themen": [
+      "Eroberung Britanniens",
+      "Druiden",
+      "Kaiser als Feldherr",
+      "Siegespropaganda"
+     ],
+     "kernfakten": [
+      "Britannien galt Römern als Ende der Welt.",
+      "Die Eroberung begann unter Claudius.",
+      "Die Druiden waren keltische Priester; Mona war ihr Heiligtum.",
+      "Der Kaiser sollte Sieghaftigkeit verkörpern; Triumphzüge, Münzen, Bögen.",
+      "Sarkophagrelief Hostilianus, Goldmünze Claudius."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Zeilenspezifische Fragen (Testament, Problematik)",
+    "vor: Partizipien mit Bezugswort sammeln, Abl. abs. vs. PC unterscheiden",
+    "nach: Vermutung prüfen, Siegespropaganda diskutieren"
+   ],
+   "fortsetzungsgeschichte": "Britannien-Thema; keine feste Figurenreihe. Boudicca-Text endet mit Tod der Königin (geschlossen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Partizip Futur Aktiv bilden/erkennen",
+    "Abl. abs. und Participium Coniunctum unterscheiden",
+    "Boudicca-Aufstand zusammenfassen"
+   ],
+   "gelesene_seiten": [
+    18,
+    21
+   ],
+   "unsicher": "Zeilenzahl; Wörter aus Abschrift (±3)."
+  },
+  {
+   "band": 3,
+   "lektion": 54,
+   "seiten": "22-25",
+   "aufbau": [
+    "S. 22 Sachinfo 'Der Kaiser als Wahrer der Sitten' + Lesestück",
+    "S. 23 Wortschatz/Grammatik",
+    "S. 24 Übungen",
+    "S. 25 Lesetext 'Ein Brief vom Ende der Welt'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Allein unter Barbaren – Ovid schreibt an einen Freund",
+     "seite": 22,
+     "textsorte": "Brief",
+     "inhalt": "Ovid klagt, dass er in Tomi lieber in Rom wäre: Das Land sei öde, die Menschen hart, sie verstünden weder Latein noch Griechisch; er lerne schon Getisch.",
+     "personen": [
+      "Ovid"
+     ],
+     "ort_zeit": "Tomi, ca. 8 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 72,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "PPA/PPP wenige",
+      "Konj. in indirekter Frage 2"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Rōmae esse cupiō"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz; einfache Syntax."
+    },
+    {
+     "titel": "Ein Brief vom Ende der Welt",
+     "seite": 25,
+     "textsorte": "Brief (Tristia-Stil)",
+     "inhalt": "Ovid erinnert sich an die letzte Nacht in Rom vor der Abreise in die Verbannung: Weinen, Abschied von der Frau, trauernde Familie. Dann beschreibt er Tomi als Ende der Welt mit Kälte, Dunkelheit und rauen Menschen und schreibt, er sei hier ein Barbar, weil ihn niemand verstehe.",
+     "personen": [
+      "Ovid",
+      "Ovids Frau",
+      "Familiares"
+     ],
+     "ort_zeit": "Rom (Abschiedsnacht) und Tomi am Schwarzen Meer, 8 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 194,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 19,
+     "laengster_satz_woerter": 35,
+     "grammatik_im_text": [
+      "Partizip Futur ca. 8 (discessūrus, abitūrus, reditūrus, ēlātūrī, perventūra, flexūrōs)",
+      "PPA ca. 3",
+      "Infinitiv Futur 3 (reditūrus esse, fore, flexūrōs esse)",
+      "Komparativ ca. 5",
+      "Konjunktiv ca. 5"
+     ],
+     "neu_in_diesem_text": [
+      "Infinitiv Futur im AcI",
+      "PFA mit esse"
+     ],
+     "vorgriffe": [
+      "Konj. (quaerērent, essem), indirekte Fragen mit num"
+     ],
+     "belegstellen_kurz": [
+      "Tōtō orbe nūllus locus trīstior"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Längster Satz 35 Wörter; lange Perioden, viele Partizipialkonstruktionen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Der Kaiser als Wahrer der Sitten",
+     "seite": 22,
+     "themen": [
+      "Sittengesetze des Augustus",
+      "Ovids Verbannung",
+      "Censor"
+     ],
+     "kernfakten": [
+      "Augustus stellte Ehebruch unter Strafe.",
+      "Ovid wurde nach Tomi verbannt; Gründe unklar (carmen et error).",
+      "Domitian führte den Titel Censor perpetuus.",
+      "Die Sittenwacht diente politischer Kontrolle."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Ausdrücke zur Stimmung des Abschieds sammeln (Z. 1–14)",
+    "Wörter zur Beschreibung des Exils (Z. 15–22)",
+    "nach: Bild vergleichen, barbarus/humanus erklären, Rechtsauffassung aus Zitat"
+   ],
+   "fortsetzungsgeschichte": "Ovid-Thema; Brief als Fortsetzung der Sitten-Sachinfo. Text endet mit Pointe (barbarus hic ego sum).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Infinitiv Futur Aktiv bilden",
+    "PFA erkennen",
+    "Ovid und das Exil in einem Satz erklären"
+   ],
+   "gelesene_seiten": [
+    22,
+    25
+   ],
+   "unsicher": "Zeilenzahl; Wörter aus Abschrift (±3)."
+  },
+  {
+   "band": 3,
+   "lektion": 55,
+   "seiten": "34-37",
+   "aufbau": [
+    "S. 34 Sachinfo 'Die Olympischen Spiele' + Lesestück 'Der Betrug des Pelops'",
+    "S. 35 Wortschatz/Grammatik",
+    "S. 36 Übungen",
+    "S. 37 Lesetext 'Ein unerhörter Sieg in Olympia'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der Betrug des Pelops – ein Gründungsmythos von Olympia",
+     "seite": 34,
+     "textsorte": "Mythos",
+     "inhalt": "Pelops will Hippodameia heiraten; ihr Vater fordert ein Wagenrennen. Pelops besiegt ihn durch List, heiratet die Tochter und gründet Olympia.",
+     "personen": [
+      "Pelops",
+      "König",
+      "Tochter"
+     ],
+     "ort_zeit": "Griechenland, mythische Zeit",
+     "zeilen": 0,
+     "woerter_latein": 80,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Perfekt ca. 8",
+      "Futur 1"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Sī cursū equōrum"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (auriga)",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz; einfach."
+    },
+    {
+     "titel": "Ein unerhörter Sieg in Olympia",
+     "seite": 37,
+     "textsorte": "Erzählung (Anekdote)",
+     "inhalt": "Kaiser Nero tritt bei den Olympischen Spielen als Sänger an. Er singt schlecht, aber niemand darf das Theater verlassen, einige stellen sich tot. Die Richter erklären ihn trotzdem zum Sieger. Beim Wagenrennen mit zehn Pferden stürzt er und gewinnt dennoch; zum Dank schenkt er der Provinz die Freiheit.",
+     "personen": [
+      "Nero",
+      "Richter",
+      "Zuschauer"
+     ],
+     "ort_zeit": "Olympia, 67 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 187,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 18,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "Gerundium 9 (cantandō, audiendī, iūdicandō, dandō, vincendī)",
+      "Infinitiv Futur 1",
+      "Abl. abs. ca. 3",
+      "Konjunktiv ca. 4"
+     ],
+     "neu_in_diesem_text": [
+      "Gerundium"
+     ],
+     "vorgriffe": [
+      "Konjunktiv (adesset, efferrentur, restāret)"
+     ],
+     "belegstellen_kurz": [
+      "cantandō praestitisse",
+      "Sapientēr iūdicandō"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Anekdote, flüssig; Gerundien gehäuft."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Olympischen Spiele – Götterkult und Sportspektakel",
+     "seite": 34,
+     "themen": [
+      "Olympia",
+      "Zeusstatue",
+      "Wettkämpfe",
+      "Siegerpreis"
+     ],
+     "kernfakten": [
+      "Olympia ist eine der heiligsten Stätten Griechenlands.",
+      "Die Spiele fanden seit 776 v. Chr. alle vier Jahre statt.",
+      "Es durften nur freie Männer teilnehmen.",
+      "Sieger erhielten Olivenzweige; Zeusstatue als Weltwunder."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Gerundien finden, Inhalt erschließen",
+    "Disziplin und Richterrolle erschließen",
+    "nach: damnatio memoriae, Nero charakterisieren"
+   ],
+   "fortsetzungsgeschichte": "Sequenz 55–58 'Religiöse Zentren' beginnt. Nero kennt man aus L53–54-Umfeld; keine feste Figurenfolge.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Gerundium bilden/übersetzen",
+    "Olympia-Gründungsmythos erzählen",
+    "Nero-Anekdote wiedergeben"
+   ],
+   "gelesene_seiten": [
+    34,
+    37
+   ],
+   "unsicher": "Zeilenzahl, Wörter aus Abschrift (±3)."
+  },
+  {
+   "band": 3,
+   "lektion": 56,
+   "seiten": "38-41",
+   "aufbau": [
+    "S. 38 Sachinfo 'Epidauros' + Lesestück 'Ach, mir geht's ja so schlecht!'",
+    "S. 39 Wortschatz/Grammatik",
+    "S. 40 Übungen",
+    "S. 41 Lesetext 'Ein Wunder in Epidauros?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ach, mir geht's ja so schlecht! – Ein Patient klagt dem Arzt sein Leid",
+     "seite": 38,
+     "textsorte": "Monolog",
+     "inhalt": "Ein Patient berichtet, er habe Kopf- und Schlafprobleme, sei aus der Stadt geflohen und erwarte nach Ruhe und leichter Kost Heilung im Abaton.",
+     "personen": [
+      "Patient"
+     ],
+     "ort_zeit": "Epidauros",
+     "zeilen": 0,
+     "woerter_latein": 74,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Futur 2",
+      "Gerundium 2"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz."
+    },
+    {
+     "titel": "Ein Wunder in Epidauros?",
+     "seite": 41,
+     "textsorte": "Dialog (Sextus/Sempronia)",
+     "inhalt": "Der kranke Senator Sextus verflucht seine Reise, aber seine Frau Sempronia überzeugt ihn, ins Abaton zu gehen. Am nächsten Morgen kommt er ohne Stock zurück und berichtet von der Erscheinung des Gottes, der den Stock zerbrach; die Frau mahnt zum Dank.",
+     "personen": [
+      "Sextus Trebatius",
+      "Sempronia",
+      "Asklepios"
+     ],
+     "ort_zeit": "Epidauros, Kaiserzeit",
+     "zeilen": 0,
+     "woerter_latein": 189,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 24,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "Wunschsätze (utinam, velim, vellem) 7",
+      "Konjunktiv Impf/Plqpf ca. 10",
+      "Gerundivum? (crēdendum est) 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wunschsätze mit Konjunktiv"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Utinam nē umquam hūc vēnissem"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (tabula, baculum)",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Hoher Konj.-Anteil; viele kurze Sätze."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Epidauros – Heiligtum und Sanatorium",
+     "seite": 38,
+     "themen": [
+      "Asklepios",
+      "Heilung",
+      "Votivgaben",
+      "Kurort"
+     ],
+     "kernfakten": [
+      "Heilstätten sind Epidauros und andere.",
+      "Heilung im Abaton im Traum.",
+      "Votivgaben aus Ton und Metall.",
+      "Ausgrabung: Theater, Gästehaus."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Wünsche von Sextus/Frau erschließen",
+    "Ausdrücke zum Erfolg des Schlafs sammeln",
+    "nach: Einstellung Sextus, Satzvergleich, Heilungen diskutieren"
+   ],
+   "fortsetzungsgeschichte": "Epidauros; knüpft an Sequenz-Thema an. Offener Ausgang (ein Wunder?).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Wunschsätze bilden",
+    "Epidauros als Heilstätte beschreiben"
+   ],
+   "gelesene_seiten": [
+    38,
+    41
+   ],
+   "unsicher": "Zeilenzahl; Wörter aus Abschrift (±3)."
+  },
+  {
+   "band": 3,
+   "lektion": 57,
+   "seiten": "42-45",
+   "aufbau": [
+    "S. 42 Sachinfo 'Delphi – der Nabel der Welt' + Lesestück",
+    "S. 43 Wortschatz",
+    "S. 44 Übungen",
+    "S. 45 Lesetext 'Wo ist der Mittelpunkt der Welt?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ein zweideutiger Orakelspruch",
+     "seite": 42,
+     "textsorte": "Erzählung",
+     "inhalt": "Krösus will die Perser besiegen, fragt Delphi. Das Orakel sagt, er werde ein großes Reich zerstören, wenn er den Halys überschreite. Er greift an und verliert sein eigenes Reich.",
+     "personen": [
+      "Krösus",
+      "Pythia"
+     ],
+     "ort_zeit": "Lydien/Delphi, 6. Jh. v. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 77,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "Futur II 1",
+      "Konjunktiv 3"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Sī Halyn flūmen trānsieris"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz."
+    },
+    {
+     "titel": "Wo ist der Mittelpunkt der Welt?",
+     "seite": 45,
+     "textsorte": "Streitgespräch (Römer/Delpher)",
+     "inhalt": "Ein Römer und ein Delpher streiten, ob Rom oder Delphi der Nabel der Welt ist. Der Römer verweist auf Romulus' Grube mit Erde aus allen Völkern; der Delpher auf Jupiters Adler.",
+     "personen": [
+      "Römer",
+      "Delpher",
+      "Romulus",
+      "Jupiter"
+     ],
+     "ort_zeit": "Rom/Delphi, mythisch",
+     "zeilen": 0,
+     "woerter_latein": 177,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 22,
+     "laengster_satz_woerter": 18,
+     "grammatik_im_text": [
+      "Hortativ 2",
+      "Prohibitiv (nē+Perf) ca. 4",
+      "Konj. Präs ca. 8",
+      "Futur ca. 4"
+     ],
+     "neu_in_diesem_text": [
+      "Hortativ, Iussiv, Prohibitiv"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Faciāmus fossam",
+      "Nē negāveris"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "quomodo, revolare, neget",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Konj. in Aufforderungen gehäuft."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Delphi – der Nabel der Welt",
+     "seite": 42,
+     "themen": [
+      "Orakel",
+      "Pythia",
+      "Omphalos"
+     ],
+     "kernfakten": [
+      "Delphi als Orakelort",
+      "Schatzhäuser",
+      "Letzter Spruch 4. Jh."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Aufforderungen und Prädikate",
+    "nach: Wege nach Rom, Skizze Mittelpunkt der Welt"
+   ],
+   "fortsetzungsgeschichte": "Delphi; keine Fortsetzung.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Hortativ/Prohibitiv erkennen",
+    "Orakelspruch Krösus erklären"
+   ],
+   "gelesene_seiten": [
+    42,
+    45
+   ],
+   "unsicher": "Zeilenzahl; Wörter ±3."
+  },
+  {
+   "band": 3,
+   "lektion": 58,
+   "seiten": "46-49",
+   "aufbau": [
+    "S. 46 Sachinfo 'Cumae' + Lesestück",
+    "S. 47 Wortschatz",
+    "S. 48 Übungen",
+    "S. 49 Lesetext 'Das Schweigen der Seherin'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die berühmteste Prophezeiung der Sibylle von Cumae",
+     "seite": 46,
+     "textsorte": "Dialog Aeneas/Sibylle",
+     "inhalt": "Aeneas kommt nach Cumae, die Sibylle sagt ihm ein ewiges Reich voraus, mahnt zu Mut. Er bittet, seinen Vater in der Unterwelt sehen zu dürfen.",
+     "personen": [
+      "Aeneas",
+      "Sibylla"
+     ],
+     "ort_zeit": "Cumae",
+     "zeilen": 0,
+     "woerter_latein": 69,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 7,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Imperativ-Ersatz nē+Konj. 2",
+      "Konjunktiv 2"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Fettdruck",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurz."
+    },
+    {
+     "titel": "Das Schweigen der Seherin",
+     "seite": 49,
+     "textsorte": "Mythos",
+     "inhalt": "Apollo wirbt um die Sibylle und verspricht ihr einen Wunsch; sie wünscht so viele Jahre, wie ein Haufen Staub Körner hat, vergisst aber ewige Jugend. Sie altert, verschwindet und bleibt nur noch eine Stimme, die schließlich verstummt.",
+     "personen": [
+      "Apollo",
+      "Sibylle"
+     ],
+     "ort_zeit": "Cumae, mythisch",
+     "zeilen": 0,
+     "woerter_latein": 188,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 21,
+     "laengster_satz_woerter": 31,
+     "grammatik_im_text": [
+      "Perfekt ca. 15",
+      "Konj. ca. 4",
+      "PPP ca. 5"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "quot haec humus habet corpora"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Mythos, flüssig."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Cumae – ein religiöses Zentrum in Italien",
+     "seite": 46,
+     "themen": [
+      "Sibylle",
+      "Sibyllinische Bücher"
+     ],
+     "kernfakten": [
+      "Cumae Orakel",
+      "Aeneas",
+      "Sibyllinische Bücher"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Interessenkonflikt untersuchen",
+    "nach: Aufbau, Michelangelo"
+   ],
+   "fortsetzungsgeschichte": "Cumae; Mythos.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Prohibitiv erkennen",
+    "Sibyllen-Mythos nacherzählen"
+   ],
+   "gelesene_seiten": [
+    46,
+    49
+   ],
+   "unsicher": "Zeilenzahl; Wörter ±3."
+  },
+  {
+   "band": 3,
+   "lektion": 59,
+   "seiten": "58-61",
+   "aufbau": [
+    "S. 58 Sachinfo 'Die Kaiserzeit – von Augustus bis Nero' + Lesestück 'Die spinnen, die Römer!'",
+    "S. 59 Wortschatz",
+    "S. 60 Übungen",
+    "S. 61 Lesetext 'Ist der Kaiser wahnsinnig?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Die spinnen, die Römer! (Zwei Germanen unterhalten sich)",
+     "seite": 58,
+     "textsorte": "Dialog",
+     "inhalt": "Zwei Germanen sprechen über Caligulas Truppen am Strand: Die Soldaten sollten Muscheln sammeln, nachdem Caligula Neptun besiegt zu haben glaubt.",
+     "personen": [
+      "zwei Germanen",
+      "Caligula"
+     ],
+     "ort_zeit": "Nordsee-Küste, 40 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 77,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 13,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Konjunktiv 3",
+      "Komparativ 2"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (concha)",
+      "einleitung_deutsch": "Nein"
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz."
+    },
+    {
+     "titel": "Ist der Kaiser wahnsinnig?",
+     "seite": 61,
+     "textsorte": "Erzählung (Anekdoten)",
+     "inhalt": "Caligula hält sich für gottgleich, lässt Götterstatuen köpfen und droht seiner Frau mit dem Köpfen. Er beklagt, dass keine Katastrophen geschehen. In Germanien lässt er Soldaten entlassen und täuscht einen Triumph vor.",
+     "personen": [
+      "Caligula",
+      "Soldaten"
+     ],
+     "ort_zeit": "Rom und Germanien, 37–41 n. Chr.",
+     "zeilen": 0,
+     "woerter_latein": 188,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 18,
+     "laengster_satz_woerter": 24,
+     "grammatik_im_text": [
+      "Abl. abs. ca. 4",
+      "Konj. ca. 6",
+      "Infinitiv/AcI ca. 6"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Tam pulchra cervix!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben",
+      "einleitung_deutsch": "Ja"
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Anekdotensammlung, lange Sätze."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Kaiserzeit – von Augustus bis Nero",
+     "seite": 58,
+     "themen": [
+      "Prinzipat",
+      "julisch-claudische Dynastie",
+      "Machtwahn"
+     ],
+     "kernfakten": [
+      "Der Kaiser galt als Erster im Staat.",
+      "Tiberius, Caligula, Claudius, Nero.",
+      "Caligula wollte als Gott verehrt werden.",
+      "Schriftsteller sind nicht objektiv."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "vor: Ausdrücke zu Caligula sammeln",
+    "nach: Wünsche erklären, Gerüchte prüfen, Münze Inschrift"
+   ],
+   "fortsetzungsgeschichte": "Neue Sequenz Kaiserzeit; offenes Ende.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Caligula-Anekdoten erzählen",
+    "Abl. abs. erkennen"
+   ],
+   "gelesene_seiten": [
+    58,
+    61
+   ],
+   "unsicher": "Zeilenzahl; Wörter ±3."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 3,
+   "abschnitt": "Packen wir's an – ins dritte Jahr mit Adeamus!",
+   "seiten": "6-7",
+   "art": "Einstieg",
+   "inhalt": "Rückblick auf Band 1 und 2, Überblick Band 3 mit Lernzielen und Symbolerklärung (Wortschatz, Grammatik, Zusatzübungen).",
+   "kernpunkte": [
+    "Band 3 hat 18 Lektionen",
+    "Lektionen 51–54 Römisches Reich, 55–58 Kulte, 59-63 Kaiser",
+    "Seitenaufbau: 1 Wortschatz, 2 Grammatik, 3 Übungen, 4 Lesetext"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Das Imperium Romanum in der Kaiserzeit",
+   "seiten": "8-9",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite mit Karte und Bildern (Hadrianswall, Pont du Gard, Ovid, Odeon) zum Auftakt der Reichsreise.",
+   "kernpunkte": [
+    "Karte mit Reichsausdehnung",
+    "Aufgaben: Abbildungen zuordnen; Steckbriefe der Kaiser"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Grundwissen: Das Römische Reich in der Kaiserzeit",
+   "seiten": "26",
+   "art": "Grundwissen",
+   "inhalt": "Zusammenfassung der Lektionen 51–54 in vier Spalten mit 4 Aufgaben.",
+   "kernpunkte": [
+    "Griechenland, Gallien, Britannien, Sittenwahrung"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Kein Reich ohne Grenze: Der Limes",
+   "seiten": "27",
+   "art": "Zusatztext",
+   "inhalt": "Sachtext zu Limes und Grenzsicherung (Trajan, Hadrian) mit Karte.",
+   "kernpunkte": [
+    "ORL-Limes",
+    "UNESCO"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Übersetzen mit Pfiff (II): Satzbau und Wortverbindungen",
+   "seiten": "28",
+   "art": "Methode",
+   "inhalt": "Zwei Stellschrauben (Subjekt fehlt/man; Wortstellung in Nebensätzen).",
+   "kernpunkte": [
+    "Abl. abs. aktiv auflösen"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Üben und Vertiefen 51–54",
+   "seiten": "29-30",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungen zu Wortschatz, Superlativ, PFA, Konjunktiv.",
+   "kernpunkte": [
+    "Fremdwörter",
+    "Zeitfolge"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Zukunftsvisionen nördlich der Alpen",
+   "seiten": "31",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext zu Cambodunum (Kempten): Rede eines Senators und Gespräch zweier Legionäre.",
+   "kernpunkte": [
+    "Bilder: Tempelbezirk Kempten"
+   ],
+   "lesetext": {
+    "titel": "Zukunftsvisionen nördlich der Alpen",
+    "seite": 31,
+    "textsorte": "Rede + Dialog",
+    "inhalt": "Senator verspricht Tempel und Brücken; zwei Legionäre sind skeptisch und wünschen sich lieber Thermen.",
+    "personen": [
+     "Senator",
+     "Lucius",
+     "Titus"
+    ],
+    "ort_zeit": "Cambodunum (Kempten)",
+    "zeilen": 0,
+    "woerter_latein": 184,
+    "woerter_gezaehlt_oder_geschaetzt": "geschaetzt",
+    "saetze": 17,
+    "laengster_satz_woerter": 18,
+    "grammatik_im_text": [
+     "PFA ca. 6",
+     "Komparativ ca. 6",
+     "Irrealis 1"
+    ],
+    "neu_in_diesem_text": [],
+    "vorgriffe": [],
+    "belegstellen_kurz": [],
+    "hilfen": {
+     "fussnoten_anzahl": 5,
+     "art": "Wortangaben",
+     "einleitung_deutsch": "Ja"
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "Zusatztext, gut anspruchsvoll."
+   }
+  },
+  {
+   "band": 3,
+   "abschnitt": "Religiöse Zentren im Römischen Reich",
+   "seiten": "32-33",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite zur Sequenz 55–58 mit Bildern von Asklepios, Epidauros, Zeus, Apollon.",
+   "kernpunkte": [
+    "Aufgaben: Attribute den Göttern zuordnen"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Grundwissen: Heilige Orte – Zentren der antiken Religion",
+   "seiten": "50",
+   "art": "Grundwissen",
+   "inhalt": "Kurzfassung der Lektionen 55–58.",
+   "kernpunkte": [
+    "Olympia, Epidauros, Delphi, Cumae"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Heilige Stätten – überall und für jeden!",
+   "seiten": "51",
+   "art": "Zusatztext",
+   "inhalt": "Bildseite zu Mysterienkulten, Hausgöttern, Mithras.",
+   "kernpunkte": [
+    "Apuleius-Zitat auf Deutsch"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Verstehendes Lesen als Schlüssel zum Erfolg (II): Satzarten und Modus",
+   "seiten": "52",
+   "art": "Methode",
+   "inhalt": "Schlüssel 3 (Satzarten) und 4 (Modi), Aufgabe: vier Schlüssel auf Lesetext S. 55 anwenden.",
+   "kernpunkte": [
+    "Satzarten: Aussage, Frage, Aufforderung"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Üben und Vertiefen 55–58",
+   "seiten": "53-54",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungen zu Gerundium, Konjunktiv, Wunschsätze.",
+   "kernpunkte": [
+    "Hortativ, Prohibitiv"
+   ]
+  },
+  {
+   "band": 3,
+   "abschnitt": "Erlöst die Göttin Isis auch Esel?",
+   "seiten": "55",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext aus Apuleius: Lucius als Esel bittet Isis um Rettung.",
+   "kernpunkte": [
+    "Wunschsätze"
+   ],
+   "lesetext": {
+    "titel": "Erlöst die Göttin Isis auch Esel?",
+    "seite": 55,
+    "textsorte": "Erzählung / Gebet",
+    "inhalt": "Lucius, in einen Esel verwandelt, wünscht sich Rettung, ruft die Göttin Isis an und bekommt die Zusage, erlöst zu werden.",
+    "personen": [
+     "Lucius",
+     "Isis"
+    ],
+    "ort_zeit": "Antike, Roman",
+    "zeilen": 0,
+    "woerter_latein": 181,
+    "woerter_gezaehlt_oder_geschaetzt": "geschaetzt",
+    "saetze": 20,
+    "laengster_satz_woerter": 27,
+    "grammatik_im_text": [
+     "Wunschsätze Konj. ca. 10",
+     "Futur-Infinitiv 1"
+    ],
+    "neu_in_diesem_text": [],
+    "vorgriffe": [],
+    "belegstellen_kurz": [],
+    "hilfen": {
+     "fussnoten_anzahl": 7,
+     "art": "Wortangaben",
+     "einleitung_deutsch": "Ja"
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "Lange Wunschsätze."
+   }
+  },
+  {
+   "band": 3,
+   "abschnitt": "Zeichen der Macht – Kaiser und ihre Bilder",
+   "seiten": "56-57",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite mit Kaiserstatuen a–f und Begriffen Frömmigkeit, Tapferkeit, Weisheit, Gottähnlichkeit, Größe.",
+   "kernpunkte": [
+    "Karl der Große Reiterstatue",
+    "Begriffe: magnitudo, sapientia, divinitas, virtus, pietas"
+   ]
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Lesetext-Wortzahlen (gezählt aus Abschrift, ±3): L51 183, L52 182, L53 194, L54 194, L55 187, L56 189, L57 177, L58 188, L59 188",
+   "Kurze Lesestücke auf Sachinfo-Seiten: 60–82 Wörter",
+   "Längste Sätze: L51 28, L53 27, L54 35, L58 31 (Abschrift, ca.)",
+   "Fußnoten je Lesetext 2–5; deutsche Einleitung in jeder Lektion"
+  ],
+  "spruenge": [
+   "L53 erstmals PFA gehäuft, L54 Infinitiv Futur",
+   "L56–57 Konjunktiv (Wunsch, Hortativ, Prohibitiv)"
+  ],
+  "meinung": [
+   "Meinung: Wortzahl bleibt über 177–194 stabil, Schwierigkeit steigt durch Konjunktivlast",
+   "Meinung: Die Texte sind eher Dialoge/Anekdoten, dadurch gut lesbar."
+  ]
+ }
+}

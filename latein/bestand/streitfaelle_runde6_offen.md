@@ -113,3 +113,6 @@ Verfahren: alle 8 Punkte unter „auffaelligkeiten“ in lemmata.json wurden geg
 | Nr | Wort | Fundstellen | Befund (lemmata.json, art bedeutung_geaendert) | Einschätzung | früher entschieden |
 |---|---|---|---|---|---|
 | 1 | redīre (Bedeutung) | W-B1-L21-09: „zurückgehen, zurückkehren“; W-B2-L35-07: „zurückgehen“ | Im zweiten Auftreten (B2 S.164) fehlt „zurückkehren“ gegenüber dem ersten (B1) | am Buch prüfen: Steht die Bedeutung „zurückkehren“ in Band 2 nicht, oder ist die Zeile verkürzt gelesen? (W-B2-L35-07 Quelle band2_wortschatz_v1.json) | nein |
+
+## Nachtrag 11.12.: Lesefehler „Ncl/Acl“ (kleines L) statt „NcI/AcI“ (großes i)
+Gefunden durch ChatGPT (Nachricht 1628, Band 3 S.206 Nr.156 „fertur / feruntur (m. NcI)“). In allen maßgeblichen Dateien per Skript auf NcI/AcI gestellt (Abkürzung für Nominativus/Accusativus cum Infinitivo; die Schreibung mit kleinem L ist ein Lesefehler der Helfer am Seitenbild). Die Abschriften in bestand/alt_* bleiben unverändert. Am Druckbild in Runde 6 an einer Stelle gegenprüfen (Band 3 S.206 Nr.156).

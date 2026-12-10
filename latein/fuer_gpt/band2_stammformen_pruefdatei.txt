@@ -23,7 +23,7 @@ S.261 |  13 | augēre | augeō | auxī | auctum | vermehren, vergrößern; förd
 S.261 |  14 | iubēre (m. Akk.) | iubeō | iūssī | iussum | befehlen, anordnen
 S.261 |  15 | manēre | maneō | mānsī | – | bleiben; warten (auf), erwarten
 S.261 |     |     remanēre | remaneō | remānsī | – | zurückbleiben
-S.261 |  16 | persuādēre (m. Dat.) | persuādeō | persuāsī | persuāsum | (m. ut) überreden; (m. Acl) überzeugen
+S.261 |  16 | persuādēre (m. Dat.) | persuādeō | persuāsī | persuāsum | (m. ut) überreden; (m. AcI) überzeugen
 S.261 |  17 | rīdēre | rīdeō | rīsī | rīsum | lachen (über); auslachen
 S.261 |  18 | torquēre | torqueō | torsī | tortum | foltern, quälen; drehen
 S.262 |  19 | (spondēre | spondeō | spopondī | spōnsum | geloben )
@@ -137,7 +137,7 @@ S.265 |  72 | pōscere | pōscō | popōscī | – | fordern
 S.265 |  73 | tangere | tangō | tétigī | tāctum | berühren; erreichen
 S.265 |     |     contingere | contingō | contigī | contāctum | berühren; gelingen
 S.265 |  74 | tendere | tendō | tetendī | tentum | spannen; (aus)strecken, richten; streben
-S.265 |     |     contendere | contendō | contendī | contentum | sich anstrengen; kämpfen; eilen; (m. Acl) behaupten
+S.265 |     |     contendere | contendō | contendī | contentum | sich anstrengen; kämpfen; eilen; (m. AcI) behaupten
 S.265 |     |     ostendere | ostendō | ostendī | ostentum | zeigen, erklären, offenbaren
 S.265 |  75 | agere | agō | ēgī | āctum | tun; handeln, verhandeln; treiben
 S.265 |     |     cōgere | cōgō | coēgī | coāctum | versammeln; zwingen

@@ -1,0 +1,1825 @@
+{
+ "quelle": "ChatGPT (drittes Modell), las die Textebene des Readers (Cornelsen-E-Book Band 1), Wortzahlen und Satzzahlen geschätzt. Objekte unverändert aus den Dateien /home/claude/ergebnisse/gpt/<Nachricht>.txt übernommen.",
+ "stand": "11.12.2026",
+ "nachrichten_nummer": "Dateiname = Nachrichtennummer der Unterhaltung; \"vorspann\" ist der Begleittext vor den JSON-Objekten der Nachricht.",
+ "eintraege": [
+  {
+   "nachricht": 1605,
+   "datei": "1605.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591. Band 1, Fortsetzung mit L6. Tatsächlich gelesen: S. 38–41 im Cornelsen-Reader. Wortzahlen zählen lateinische Wortformen ohne Anmerkungsziffern. Satzzahlen und Maximallängen sind Schätzwerte, da sich Redeeinleitungen und Zitate unterschiedlich segmentieren lassen. Schwierigkeitsnoten sind didaktische Einschätzungen. L7–68 und Bandvergleiche noch offen.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 6,
+     "seiten": "38–41",
+     "aufbau": [
+      "S. 38 Sachinformation mit Rekonstruktion, Karten- und Bildaufträgen sowie kurzem lateinischem Lesestück",
+      "S. 39 Wortbedeutung erschließen, Dativ entdecken und posse systematisieren",
+      "S. 40 Wortschatz-, Dativ- und posse-Übungen",
+      "S. 41 Hauptlektüre mit Illustration, Einstiegsfragen, Fußnoten und Anschlussaufträgen"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Tiro auf dem Forum: Buntes Treiben und heiliges Schweigen",
+       "seite": 38,
+       "textsorte": "Szenische Erzählung mit direkter Rede",
+       "inhalt": "Tiro sieht auf dem Forum eine Menschenmenge, die redet, verkauft und einkauft. Ein Händler fordert die Umstehenden auf, einen fliehenden Dieb festzuhalten. Als ein Liktor eine Vestalin ankündigt, wird es still, und die Menge macht ihr Platz. Die Priesterin grüßt und geht in den Tempel.",
+       "personen": [
+        "Tiro",
+        "Händler",
+        "Dieb",
+        "Liktor",
+        "Vestalin",
+        "römische Menge"
+       ],
+       "ort_zeit": "Forum Romanum, römische Zeit. Die benachbarte Rekonstruktion stellt die Zeit Ciceros dar.",
+       "woerter_latein_ca": 51,
+       "saetze_ca": 11,
+       "laengster_satz_woerter_ca": 9,
+       "grammatik_im_text": [
+        "Präsens durchgehend",
+        "vier Imperative im Plural"
+       ],
+       "neu_in_diesem_text": [
+        "Forumwortschatz",
+        "Formelhafter Befehl, Platz zu machen"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "Keine nummerierten Fußnoten. Sachtext und Bild bereiten mehrere Personen und Gegenstände vor.",
+       "schwierigkeit_1_5": 2,
+       "begruendung": "Kurze Sätze und wiederholte Handlungen. Der Wechsel von Erzählerbericht zu Zurufen verlangt Aufmerksamkeit."
+      },
+      {
+       "titel": "Feuer auf dem Forum",
+       "seite": 41,
+       "textsorte": "Erzählung mit Dialog und einer offenen Spur",
+       "inhalt": "Marcus und Quintus warten am Saturntempel auf Rufus und Scintilla und machen auf Anweisung eines Liktors einer Vestalin Platz. Nach dem Wiedersehen melden Rufe einen Brand in der Kurie. Ein Senator drängt die Freunde zur Flucht. Rufus glaubt, nun einen früheren rätselhaften Satz zu verstehen, entdeckt aber einen Mann mit Narben und läuft davon.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Rufus",
+        "Scintilla",
+        "Liktor",
+        "Vestalin",
+        "Senator",
+        "Mann mit Narben"
+       ],
+       "ort_zeit": "Forum Romanum beim Saturntempel, in der erzählten römischen Zeit.",
+       "woerter_latein_ca": 179,
+       "saetze_ca": 41,
+       "laengster_satz_woerter_ca": 11,
+       "grammatik_im_text": [
+        "rund 17 Dativformen, mehrfach als Verbergänzung",
+        "sechs finite Formen von posse mit Infinitiv, teils aus dem Kontext ergänzt",
+        "mehrere Imperative im Singular und Plural"
+       ],
+       "neu_in_diesem_text": [
+        "Dativ der a-, o- und dritten Deklination im Satz",
+        "posse mit Infinitiv"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "Drei nummerierte Fußnoten erklären eine Wendung, ein Verb und die Bezeichnung des Mannes. Ein deutscher Einstieg und Zeilenaufträge lenken das Vorverständnis.",
+       "schwierigkeit_1_5": 3,
+       "begruendung": "Die grammatische Last wächst durch Dativ und posse. Viele kurze Ausrufe erleichtern das Lesen, während Sprecherwechsel und Vulcanus als Umschreibung für das Feuer die Deutung erschweren."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Das Forum Romanum als Zentrum des öffentlichen Lebens",
+       "seite": 38,
+       "themen": [
+        "Politik",
+        "Handel",
+        "Religion",
+        "Baugeschichte"
+       ],
+       "kernfakten": [
+        "In der Kurie tagte der Senat, von den Rostra sprach man zum Volk.",
+        "Basiliken dienten unter anderem dem Handel. Tempel und öffentliche Gebäude standen dicht beieinander.",
+        "Vestalinnen hüteten das Herdfeuer der Vesta. Ein Liktor konnte eine Vestalin in der Öffentlichkeit begleiten.",
+        "Brände und kaiserliche Bauvorhaben veränderten den Platz, weshalb die Rekonstruktion aus Ciceros Zeit und ein späterer Plan voneinander abweichen."
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Begegnungen aus Z. 1–8 sammeln",
+      "Ein Motiv der Illustration mit der Gottesnennung im Text abgleichen",
+      "Das Brandgeschehen auf Deutsch zusammenfassen",
+      "Offene Fragen für folgende Lesestücke aufschreiben"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Dativformen in einem Wortfeld und einem einfachen Satz erkennen und Singular und Plural tauschen.",
+      "Die Präsensformen von posse einer Person zuordnen und mit Infinitiv übersetzen.",
+      "Bei mehrdeutigen Endungen zwei sinnvolle Satzanalysen begründen.",
+      "Eine kurze Szene mit Sprecherwechseln auf Deutsch zusammenfassen.",
+      "Kurie, Rostra und Vestalin anhand ihrer Funktion auf dem Forum erklären."
+     ],
+     "unsicher": "Die Satzsegmentierung richtet sich näherungsweise nach Satzschlusszeichen. Die Zählung der Dative ist eine Schätzung."
+    },
+    {
+     "band": 1,
+     "abschnitt": "Kurzer Zusatztext zum Forum",
+     "seiten": "38",
+     "art": "Zusatztext",
+     "inhalt": "Eine kurze Szene führt vom Handel auf dem Forum zum feierlichen Auftritt einer Vestalin.",
+     "kernpunkte": [
+      "Kulturwissen im narrativen Kontext anwenden",
+      "Sprecher, Berufsrollen und Handlungen über kurze Präsenssätze und Imperative unterscheiden"
+     ]
+    }
+   ]
+  },
+  {
+   "nachricht": 1617,
+   "datei": "1617.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591, Fortsetzung von 1605. Band 1, L7–8. Reader-Textebene S. 42–49 gelesen. Prüfsumme: 2 Lektionen und 2 Hauptlesetexte. Textmaße sind Schätzwerte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 7,
+     "seiten": "42–45",
+     "aufbau": [
+      "Sachinformation und Einstiegsbezug S.42",
+      "Wortschatz und Grammatik S.43",
+      "Übungen S.44",
+      "Lesetext und Textaufgaben S.45"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Verfolgungsjagden",
+       "seite": 45,
+       "textsorte": "Erzählung mit Dialog und Rückblende",
+       "inhalt": "Marcus und Quintus feuern unterschiedliche Favoriten an. Der Außenseiter Eutychus gewinnt. Am Herkulesaltar berichtet Rufus, wie er in einer Schenke ein verdächtiges Gespräch belauschte und verfolgt wurde. Die Kinder wollen ihm helfen und den Verdächtigen überführen.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Rufus",
+        "Scintilla",
+        "Eutychus",
+        "Fortunatus",
+        "Castor"
+       ],
+       "ort_zeit": "Circus Maximus, Herkulesaltar und Schenke im republikanischen Rom",
+       "woerter_latein_ca": 177,
+       "saetze_ca": 30,
+       "laengster_satz_woerter_ca": 13,
+       "grammatik_im_text": [
+        "Genitiv als Attribut mehrfach",
+        "Dativ bei glauben, erzählen und beistehen mehrfach",
+        "Imperative und Präsens in wörtlicher Rede"
+       ],
+       "neu_in_diesem_text": [
+        "Genitiv Singular und Plural in drei Deklinationen",
+        "abweichender Wortstamm bei konsonantischer Deklination"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "3 nummerierte Erläuterungen, eine davon zweimal referenziert",
+       "schwierigkeit_1_5": 3,
+       "begruendung": "Zwei Schauplätze und eine Rückblende in Präsensdialogen. Die Genitive erschließen Beziehungen und Zugehörigkeit."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Wagenrennen im Circus Maximus",
+       "seite": 42,
+       "themen": [
+        "Strecke und Ablauf",
+        "Rennvereine und Zuschauer"
+       ],
+       "kernfakten": [
+        "Rennen über sieben Runden um den Mittelstreifen",
+        "Vier Rennfarben mit eigenen Anhängern",
+        "Der Prätor gab das Startsignal"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Fan-Zuordnung im ersten Abschnitt",
+      "Geräusche mit Genitiv benennen",
+      "Plan zur Überführung entwickeln",
+      "Bild, Titel und Text vergleichen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Genitivformen in drei Deklinationen bestimmen",
+      "Bei einem konsonantisch deklinierten Nomen vom Genitiv auf den Stamm schließen",
+      "Rennen und Rufus' Bericht in der richtigen Reihenfolge wiedergeben"
+     ],
+     "unsicher": "Textmaße geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 8,
+     "seiten": "46–49",
+     "aufbau": [
+      "Sachinformation und Einstiegsbezug S.46",
+      "Wortschatz und Grammatik S.47",
+      "Übungen S.48",
+      "Lesetext und Textaufgaben S.49"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Einem Gladiator auf den Fersen",
+       "seite": 49,
+       "textsorte": "Dialogische Erzählung",
+       "inhalt": "Marcus und Quintus suchen den Mann mit den Narben in einer Gladiatorenschule. Philippus erklärt ihnen das Training und seine Arbeit als Arzt. Der Gesuchte erscheint und Philippus spricht ihn als Cratinus an. Damit erfahren die Jungen seinen Namen.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Philippus",
+        "Cratinus"
+       ],
+       "ort_zeit": "Gladiatorenschule in Rom",
+       "woerter_latein_ca": 175,
+       "saetze_ca": 31,
+       "laengster_satz_woerter_ca": 13,
+       "grammatik_im_text": [
+        "Ablative des Mittels, Grundes und der Trennung wiederholt",
+        "Genitive für Beziehungen",
+        "Imperative und Präsens in Gesprächswechseln"
+       ],
+       "neu_in_diesem_text": [
+        "Ablativformen in drei Deklinationen",
+        "Ablativ ohne Präposition nach Funktion unterscheiden"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "2 nummerierte Kurzerklärungen am Lesetext",
+       "schwierigkeit_1_5": 3,
+       "begruendung": "Viele kurze Repliken, aber ähnliche Ablativendungen müssen nach Bedeutung und Verb unterschieden werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Gladiatoren und ihre Ausrüstung",
+       "seite": 46,
+       "themen": [
+        "Stellung der Kämpfer",
+        "Training, Medizin und Kampfgattungen"
+       ],
+       "kernfakten": [
+        "Viele Gladiatoren waren versklavt",
+        "Waffen und Schutz unterschieden die Kampfklassen",
+        "Spezielle Schulen verbanden Training und medizinische Versorgung"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Wortfelder Kampf und Medizin aus unterschiedlichen Textabschnitten sammeln"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Ablative bilden und bestimmen",
+      "Mittel, Grund und Trennung an Satzbeispielen erklären",
+      "Die Rolle von Philippus und die Wiedererkennung des Verdächtigen erklären"
+     ],
+     "unsicher": "Textmaße geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1618,
+   "datei": "1618.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591, Fortsetzung von 1605. Band 1, L9–10. Reader-Textebene S. 50–57 gelesen. Prüfsumme: 2 Lektionen und 2 Hauptlesetexte. Textmaße sind Schätzwerte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 9,
+     "seiten": "50–53",
+     "aufbau": [
+      "Sachinformation und Einstiegsbezug S.50",
+      "Wortschatz und Grammatik S.51",
+      "Übungen S.52",
+      "Lesetext und Textaufgaben S.53"
+     ],
+     "lesetexte": [
+      {
+       "titel": "In Toga auf Verbrecherjagd",
+       "seite": 53,
+       "textsorte": "Erzählung mit Dialog",
+       "inhalt": "Marcus und Quintus folgen Cratinus ins Wohnviertel und entdecken ihn in einer Wohnung über einer Schenke. Ihre Togas fallen den Leuten dort auf. Als einer der Männer auf Marcus zukommt und Geld unter der Toga vermutet, fliehen die Jungen zum Forum. Sie beschließen, für die weitere Suche ihre Kleidung zu wechseln.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Cratinus",
+        "Männer vor der Schenke"
+       ],
+       "ort_zeit": "Gladiatorenschule, Subura und Forum in Rom",
+       "woerter_latein_ca": 181,
+       "saetze_ca": 31,
+       "laengster_satz_woerter_ca": 11,
+       "grammatik_im_text": [
+        "Präpositionalgruppen durchgehend, sowohl mit Akkusativ als auch Ablativ",
+        "Genitiv und Dativ in einzelnen Verbindungen",
+        "Präsens und mehrere Imperative"
+       ],
+       "neu_in_diesem_text": [
+        "Kasusrektion der Präpositionen",
+        "Ort und Richtung mit in und sub"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Angaben, davon zwei Rückverweise",
+       "schwierigkeit_1_5": 3,
+       "begruendung": "Die Route hilft beim Verstehen. Orts- und Richtungsangaben verlangen trotzdem eine genaue Kasusbestimmung."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Kleidung und Amulette in Rom",
+       "seite": 50,
+       "themen": [
+        "Tunika, Toga und Stola",
+        "Kleidung als Zeichen für Status",
+        "Schutzamulett"
+       ],
+       "kernfakten": [
+        "Die Tunika war ein verbreitetes Grundgewand",
+        "Kleidungsstücke und Purpur konnten Rechtsstatus, Alter oder Rang anzeigen",
+        "Die Bulla sollte Kinder schützen"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Präpositionalgruppen herausarbeiten und inhaltlich deuten",
+      "Kleidung auf der Abbildung vergleichen",
+      "Auf Latein Ortsangaben formulieren",
+      "Modernes Detail erkennen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Akkusativ- und Ablativpräpositionen zuordnen",
+      "Bei in und sub Ort und Richtung unterscheiden",
+      "Die Verfolgungsroute beschreiben",
+      "Das Auffallen der Jungen mit ihrer Kleidung erklären"
+     ],
+     "unsicher": "Textmaße geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 10,
+     "seiten": "54–57",
+     "aufbau": [
+      "Sachinformation und Einstiegsbezug S.54",
+      "Wortschatz und Grammatik S.55",
+      "Übungen S.56",
+      "Lesetext und Textaufgaben S.57"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Freiheit ist nicht gleich Freiheit",
+       "seite": 57,
+       "textsorte": "Dialog mit kurzem Erzählrahmen",
+       "inhalt": "Cicero lässt Tiro frei und begründet den Schritt mit dessen Hilfe und ihrer Nähe. Tiro entscheidet sich, freiwillig bei der Familie zu bleiben. Beim Essen fragt Marcus nach dem Unterschied zwischen Tiros altem und neuem Leben. Das Gespräch unterscheidet rechtliche Freiheit von Wohlstand und Arbeitsbelastung.",
+       "personen": [
+        "Cicero",
+        "Tiro",
+        "Marcus",
+        "Quintus",
+        "Scintilla wird erwähnt"
+       ],
+       "ort_zeit": "Haus Ciceros in Rom, bei Tiros Freilassung",
+       "woerter_latein_ca": 168,
+       "saetze_ca": 24,
+       "laengster_satz_woerter_ca": 12,
+       "grammatik_im_text": [
+        "Personalpronomen der ersten und zweiten Person sehr häufig",
+        "is, ea, id sowohl selbstständig als auch bei einem Nomen",
+        "Ablativ und Dativ aus den Vorlektionen wiederholt"
+       ],
+       "neu_in_diesem_text": [
+        "Flexion der Personalpronomen",
+        "Formen auf -cum",
+        "Verwendung und Kongruenz von is, ea, id"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "Deutscher Szenenrahmen und Leitfragen. Keine nummerierten Worterläuterungen im Lesetext.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Pronomenbezüge wechseln mit den Sprechern. Zusätzlich muss die Diskussion über eine abstrakte Unterscheidung nachvollzogen werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Sklaverei und Freilassung in Rom",
+       "seite": 54,
+       "themen": [
+        "Rechtsstellung und Arbeitsfelder",
+        "Cicero und Tiro",
+        "Wege zur Freilassung"
+       ],
+       "kernfakten": [
+        "Versklavte Menschen galten rechtlich als Eigentum",
+        "Ihre Tätigkeiten reichten von schwerer körperlicher Arbeit bis zu spezialisierten Berufen",
+        "Freilassung konnte durch den Besitzer oder Freikauf erfolgen"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Bild beschreiben und Erwartung formulieren",
+      "Ciceros Beweggründe aus dem Text entnehmen",
+      "Aus Figurenperspektive antworten",
+      "Über Freiheit diskutieren"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Personalpronomen identifizieren und ihre Referenz angeben",
+      "is, ea, id selbstständig und attributiv übersetzen",
+      "Die Freilassung begründen",
+      "Rechtliche Freiheit und wirtschaftliche Lage unterscheiden"
+     ],
+     "unsicher": "Textmaße geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1619,
+   "datei": "1619.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591. Band 1, Zwischenabschnitte nach L10. Reader-Textebene S.58–61 eingesehen. Prüfsumme: 4 Abschnitte. Die Beschreibung von S.61 bezieht sich auf die eingesehenen Aufgaben zu L6–9.",
+   "objekte": [
+    {
+     "band": 1,
+     "abschnitt": "Grundwissen 6–10",
+     "seiten": "58",
+     "art": "Grundwissen",
+     "inhalt": "Thematische Wiederholung des öffentlichen und privaten Lebens in Rom.",
+     "kernpunkte": [
+      "Forum und Kurie als öffentliche Orte",
+      "Circus und Amphitheater nach Veranstaltungsart unterscheiden",
+      "Tunika als Alltagsgewand einordnen",
+      "Sklaverei und Freilassung erklären und mit anderen antiken Gesellschaften vergleichen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Triumphzug",
+     "seiten": "59",
+     "art": "Grundwissen",
+     "inhalt": "Vertiefung zum Triumph als öffentlicher Siegesfeier mit religiöser und politischer Funktion.",
+     "kernpunkte": [
+      "Weg vom Marsfeld bis zum Kapitol am Plan nachvollziehen",
+      "Gefangene, Beute und Publikum einordnen",
+      "Kleidung und Insignien auf einer Abbildung erkennen",
+      "Triumphbögen als dauerhaftes Erinnerungszeichen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Satzerschließung",
+     "seiten": "60",
+     "art": "Methode",
+     "inhalt": "Ein Satz wird über seine Endungen und Satzglieder erschlossen, vor der Übersetzung werden die Beziehungen der Glieder sichtbar gemacht.",
+     "kernpunkte": [
+      "Prädikat und Subjekt finden",
+      "Akkusativ- und Dativobjekt bestimmen",
+      "Genitivattribut und adverbiale Ergänzungen erkennen",
+      "Satzglieder zu einer deutschen Aussage verbinden und Methode übertragen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Üben und Vertiefen 6–10",
+     "seiten": "61",
+     "art": "Grundwissen",
+     "inhalt": "Kumulative Formen- und Satzübungen zum Brand der Kurie und zur Kasuswahl.",
+     "kernpunkte": [
+      "Dativ und Genitiv unterscheiden, einschließlich mehrdeutiger Formen",
+      "Kasusendungen ergänzen und im Kontext übersetzen",
+      "Formen nach Kasus sortieren",
+      "Bei Präpositionen zwischen Akkusativ und Ablativ wählen"
+     ]
+    }
+   ]
+  },
+  {
+   "nachricht": 1621,
+   "datei": "1621.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591. Band 1, L11–12, Reader-Textebene S.64–71. Prüfsumme: 2 Lektionen und 2 Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 11,
+     "seiten": "64–67",
+     "aufbau": [
+      "Sachinformation S.64",
+      "Wortschatz und Grammatik S.65",
+      "Übungen S.66",
+      "Lesetext und Textaufgaben S.67"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Ein Kraftprotz in den Thermen",
+       "seite": 67,
+       "textsorte": "Erzählung mit direkter Rede",
+       "inhalt": "Marcus und Quintus folgen Cratinus in die Thermen. Als er wegen seiner Verletzung früher nach Hause will, versuchen die Jungen, ihn durch Verstecken seiner Tunika aufzuhalten. Ein Aufseher erwischt sie, Cratinus geht weg und die Jungen fürchten um ihre Freunde.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Cratinus",
+        "Aufseher"
+       ],
+       "ort_zeit": "Thermen in Rom",
+       "woerter_latein_ca": 186,
+       "saetze_ca": 30,
+       "laengster_satz_woerter_ca": 14,
+       "grammatik_im_text": [
+        "Adjektiv-Nomen-Kongruenz häufig",
+        "r-Stämme bei Nomen und Adjektiven",
+        "Präsens und Imperative"
+       ],
+       "neu_in_diesem_text": [
+        "Adjektive der a-/o-Deklination",
+        "o-Deklination auf -r"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "3 nummerierte Hilfen, darunter Ausrufe",
+       "schwierigkeit_1_5": 3,
+       "begruendung": "Die Handlung ist gut verfolgbar. Kongruenz muss auch über Wortabstand erkannt werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Die römischen Thermen",
+       "seite": 64,
+       "themen": [
+        "Die römischen Thermen"
+       ],
+       "kernfakten": [
+        "Öffentliche Bäder",
+        "Wasserversorgung und Hypokausten",
+        "Sport und Begegnung"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Adjektive mit Bezugswort sammeln",
+      "Rolle des Aufsehers erschließen",
+      "Seinen Charakter beschreiben und seinen Ausspruch zeitgemäß übertragen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Zu einem Adjektiv das Bezugsnomen bestimmen",
+      "Adjektive passend flektieren",
+      "Stämme von puer, vir und magister unterscheiden"
+     ],
+     "unsicher": "Wörter per Textebene gezählt. Satzwerte sind Näherungen nach Satzzeichen. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 12,
+     "seiten": "68–71",
+     "aufbau": [
+      "Sachinformation S.68",
+      "Wortschatz und Grammatik S.69",
+      "Übungen S.70",
+      "Lesetext und Textaufgaben S.71"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Einbrecher im Mietshaus",
+       "seite": 71,
+       "textsorte": "Erzählung mit direkter Rede",
+       "inhalt": "Fannia hält Rufus und Scintilla für Verwandte von Cratinus und schließt ihnen seine Wohnung auf. In Kisten hinter dem Bett entdecken sie Waffen, die sie für untypisch für Gladiatoren halten. Rufus hört Cratinus zurückkommen, bevor sie Hilfe holen können.",
+       "personen": [
+        "Rufus",
+        "Scintilla",
+        "Fannia",
+        "Cratinus"
+       ],
+       "ort_zeit": "Mietshaus in der Subura",
+       "woerter_latein_ca": 189,
+       "saetze_ca": 27,
+       "laengster_satz_woerter_ca": 15,
+       "grammatik_im_text": [
+        "Relativsätze sehr häufig",
+        "Relativpronomen in mehreren Kasus und mit Präposition",
+        "Rückverweise mit is, ea, id"
+       ],
+       "neu_in_diesem_text": [
+        "Relativsatz und Relativpronomen",
+        "Genus und Numerus vom Bezugswort, Kasus aus dem Relativsatz"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "7 nummerierte Hilfen, darunter Verwandtschaftsbegriffe und ein Rückverweis",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die vielen Relativsätze verlangen, Bezug und Satzfunktion getrennt zu bestimmen."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Wohnen im alten Rom",
+       "seite": 68,
+       "themen": [
+        "Wohnen im alten Rom"
+       ],
+       "kernfakten": [
+        "Mehrgeschossige Mietshäuser mit Läden im Erdgeschoss",
+        "Enge und bauliche Risiken in der Subura",
+        "Atrium und Regenbecken im Stadthaus"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Zutritt anhand von Bild und Text erschließen",
+      "Wohnungsdetails sammeln",
+      "Überschrift beurteilen und eine Fortsetzung schreiben"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Relativsatz abgrenzen",
+      "Bezugswort und Kasus des Relativpronomens begründen",
+      "Den Waffenfund und seine Bedeutung erklären"
+     ],
+     "unsicher": "Wörter per Textebene gezählt. Satzwerte sind Näherungen nach Satzzeichen. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1622,
+   "datei": "1622.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603 und 1591. Band 1, L13–15, Reader-Textebene S.72–83. Prüfsumme: 3 Lektionen und 3 Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 13,
+     "seiten": "72–75",
+     "aufbau": [
+      "Sachinformation S.72",
+      "Wortschatz und Grammatik S.73",
+      "Übungen S.74",
+      "Lesetext und Textaufgaben S.75"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Was Rufus und Scintilla erlebt haben",
+       "seite": 75,
+       "textsorte": "Erzählung mit direkter Rede",
+       "inhalt": "Rufus und Scintilla berichten, wie sie rechtzeitig aus der Wohnung entkamen. Die vier warten, bis Ciceros Klienten gegangen sind, und erzählen ihm vom Fund. Cicero tadelt das Risiko, lobt den Beitrag zur Aufklärung und will mit Tiro eine Rede vorbereiten.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Rufus",
+        "Scintilla",
+        "Cicero",
+        "Tiro"
+       ],
+       "ort_zeit": "Bei Marcus in Rom, am Folgemorgen",
+       "woerter_latein_ca": 183,
+       "saetze_ca": 30,
+       "laengster_satz_woerter_ca": 17,
+       "grammatik_im_text": [
+        "Perfekt häufig in Bericht und Rückblick",
+        "Präsens in laufender Handlung und Bewertung",
+        "Relativsätze aus der Vorlektion"
+       ],
+       "neu_in_diesem_text": [
+        "v- und u-Perfekt",
+        "Perfekt von esse und posse",
+        "Tempuswechsel beim Erzählen"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "5 nummerierte Hilfen, darunter zwei Seitenverweise",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die Tempuswechsel markieren die Ebenen des Berichts. Die Rede setzt den Waffenfund in einen größeren Zusammenhang."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Senator, Klienten und Tageszeit",
+       "seite": 72,
+       "themen": [
+        "Senator, Klienten und Tageszeit"
+       ],
+       "kernfakten": [
+        "Patron und Klient unterstützen sich gegenseitig",
+        "Die morgendliche Begrüßung war Teil der Beziehung",
+        "Die zwölf Tagesstunden waren jahreszeitlich unterschiedlich lang"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Rückblicke anhand der Tempora lokalisieren",
+      "Lob und Tadel begründen",
+      "Eine mögliche Redeeröffnung formulieren"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Perfektstamm und Personalendung trennen",
+      "Rückblick und laufendes Geschehen unterscheiden",
+      "Ciceros doppelte Reaktion erklären"
+     ],
+     "unsicher": "Wörter per Textebene gezählt. Satzwerte sind Näherungen nach Satzzeichen. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 14,
+     "seiten": "76–79",
+     "aufbau": [
+      "Sachinformation S.76",
+      "Wortschatz und Grammatik S.77",
+      "Übungen S.78",
+      "Lesetext und Textaufgaben S.79"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Tante Pomponia ist sauer",
+       "seite": 79,
+       "textsorte": "Erzählung mit direkter Rede",
+       "inhalt": "Die Familie kommt zum Floraliafest auf dem Landgut an. Pomponia ist verärgert, weil Tullius den Sklaven die Vorbereitung des Essens ohne sie übertragen hat. Terentia erklärt Pomponias Sicht. Cicero versucht zu vermitteln und Marcus' Zwischenruf löst Gelächter aus.",
+       "personen": [
+        "Pomponia",
+        "Tullius",
+        "Cicero",
+        "Terentia",
+        "Marcus"
+       ],
+       "ort_zeit": "Landgut im Umfeld von Arpinum, Floraliafest",
+       "woerter_latein_ca": 182,
+       "saetze_ca": 31,
+       "laengster_satz_woerter_ca": 15,
+       "grammatik_im_text": [
+        "velle, nōlle und mālle wiederholt im Präsens und Perfekt",
+        "Infinitivergänzungen häufig",
+        "Verneinte Imperative"
+       ],
+       "neu_in_diesem_text": [
+        "Präsens und Perfekt von velle, nōlle und mālle",
+        "nōlī/nōlīte mit Infinitiv"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "5 nummerierte Hilfen, darunter kontextbezogene Übersetzungen",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Schnelle Sprecherwechsel und ähnliche unregelmäßige Formen erschweren die Zuordnung."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Ehe und Hochzeit in Rom",
+       "seite": 76,
+       "themen": [
+        "Ehe und Hochzeit in Rom"
+       ],
+       "kernfakten": [
+        "Familieninteressen beeinflussten die Partnerwahl",
+        "Matronen konnten Haushalt und Vermögen führen",
+        "Pomponia und Tullius sind aus Ciceros Briefen bekannt"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Pomponias Beweggrund finden",
+      "Floralia mit dem Eigennamenverzeichnis erschließen",
+      "Verhalten beurteilen und Göttervorstellung erklären"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Formen der drei Verben unterscheiden",
+      "Verneinte Aufforderungen übersetzen",
+      "Den Konflikt aus zwei Perspektiven wiedergeben"
+     ],
+     "unsicher": "Wörter per Textebene gezählt. Satzwerte sind Näherungen nach Satzzeichen. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 15,
+     "seiten": "80–83",
+     "aufbau": [
+      "Sachinformation S.80",
+      "Wortschatz und Grammatik S.81",
+      "Übungen S.82",
+      "Lesetext und Textaufgaben S.83"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Auf dem Weg in eine andere Welt",
+       "seite": 83,
+       "textsorte": "Erzählung mit direkter Rede",
+       "inhalt": "Auf dem Weg zum Vesuv sprechen die Reisenden über griechische Stadtgründungen in Italien und die Rolle von Orakeln. Eine Frau versperrt den Weg und berichtet von Flammen und Stimmen. Cicero fährt weiter und erwägt später scherzhaft, sie könnten die Sibylle gesehen haben.",
+       "personen": [
+        "Marcus",
+        "Quintus",
+        "Cicero",
+        "unbekannte Frau"
+       ],
+       "ort_zeit": "Auf dem Weg in die Vesuvregion, Rückblick auf die griechischen Gründungen",
+       "woerter_latein_ca": 180,
+       "saetze_ca": 31,
+       "laengster_satz_woerter_ca": 18,
+       "grammatik_im_text": [
+        "Perfektformen verschiedener Stammtypen häufig",
+        "Präsens in Dialog und Szenenrahmen",
+        "Relativsätze und Dativrektion wiederholt"
+       ],
+       "neu_in_diesem_text": [
+        "Reduplikations- und s-Perfekt",
+        "Dehnungs- und Stammperfekt"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Hilfen, darunter ein Verb mit Perfektform",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Der Wechsel zwischen historischem Rückblick und Reisehandlung kommt zu mehreren Perfektstammtypen hinzu."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Magna Graecia",
+       "seite": 80,
+       "themen": [
+        "Magna Graecia"
+       ],
+       "kernfakten": [
+        "Griechische Gründungen in Süditalien und Sizilien seit dem 8. und 7. Jahrhundert v. Chr.",
+        "Tempel und Theater als Zeugnisse",
+        "Griechischer Einfluss auf das römisch beherrschte Italien"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Orakel und Stadtgründung in Beziehung setzen",
+      "Die Frau mit der Sibylle aus L4 vergleichen",
+      "Naturereignis hinter der Gigantensage erschließen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Perfektstämme erkennen und nach Typ zuordnen",
+      "Gründungsrückblick und Reiseepisode trennen",
+      "Historische und mythologische Deutung unterscheiden"
+     ],
+     "unsicher": "Wörter per Textebene gezählt. Satzwerte sind Näherungen nach Satzzeichen. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1623,
+   "datei": "1623.txt",
+   "vorspann": "OFFEN 1 · Ergänzung zu 1619 und Antwort zu 1591. Band 1, Reader-Textebene S.62–63, 2 Abschnitte.",
+   "objekte": [
+    {
+     "band": 1,
+     "abschnitt": "Üben und Vertiefen 6–10, Fortsetzung",
+     "seiten": "62",
+     "art": "Grundwissen",
+     "inhalt": "Kumulative Übungen zu Formen und Wortbedeutungen.",
+     "kernpunkte": [
+      "Gegensatzpaare bilden",
+      "Ausreißer anhand der Formen bestimmen",
+      "is, ea, id einsetzen",
+      "Verbübersetzung nach Kontext wählen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Eine Vestalin erzählt",
+     "seiten": "63",
+     "art": "Zusatztext",
+     "inhalt": "Quintus spricht seine Verwandte, die Vestalin Fabia, an. Fabia erklärt die Aufgabe und die gesellschaftliche Achtung ihres Amtes. Scintilla zieht ihre persönliche Freiheit den Privilegien vor.",
+     "kernpunkte": [
+      "Wachpflicht am Tempelfeuer",
+      "Aufgaben und Privilegien der Vestalinnen",
+      "Vermutungen prüfen und Text gliedern",
+      "Scintillas Wertung begründen"
+     ]
+    }
+   ]
+  },
+  {
+   "nachricht": 1625,
+   "datei": "1625.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Band 1, L16–17, Reader-Textebene S.92–99 gelesen. Prüfsumme: 2 Lektionen, 2 Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 16,
+     "seiten": "92–95",
+     "aufbau": [
+      "Sachinformation S.92",
+      "Wortschatz und Grammatik S.93",
+      "Übungen S.94",
+      "Lesetext und Textaufgaben S.95"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Gegen den Willen der Götter",
+       "seite": 95,
+       "textsorte": "Mythische Erzählung mit Dialog",
+       "inhalt": "Prometheus bringt den Menschen das Feuer und zeigt ihnen, wie sie es bewahren. Jupiter lässt ihn dafür fesseln. Die Götter schicken Pandora mit einem Gefäß voll Übel, das Epimetheus öffnet.",
+       "personen": [
+        "Prometheus",
+        "Jupiter",
+        "Vulkan",
+        "Minerva",
+        "Venus",
+        "Merkur",
+        "Pandora",
+        "Epimetheus"
+       ],
+       "ort_zeit": "Mythische Vorzeit, Erde und Olymp",
+       "woerter_latein_ca": 184,
+       "saetze_ca": 22,
+       "laengster_satz_woerter_ca": 20,
+       "grammatik_im_text": [
+        "Imperfekt für Zustände und Hintergrund",
+        "Perfekt für die Handlungsschritte",
+        "Imperfekt von esse und posse"
+       ],
+       "neu_in_diesem_text": [
+        "Imperfekt für Zustände und Hintergrund",
+        "Perfekt für die Handlungsschritte"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "2 nummerierte Worterläuterungen, zusätzlich deutscher Szenenrahmen und Leitfragen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die Tempora strukturieren den Wechsel vom Alltag zur Handlung. Mehrere Götter wirken an der Strafe mit."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Die Entstehung der Welt",
+       "seite": 92,
+       "themen": [
+        "Die Entstehung der Welt"
+       ],
+       "kernfakten": [
+        "Aus dem Chaos entsteht im Mythos eine Weltordnung",
+        "Jupiter, Neptun und Pluto teilen die Herrschaft",
+        "Die Römer übernehmen und übertragen griechische Göttermythen"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Tempora sammeln und Text gliedern",
+      "Götter ihren Zuständigkeiten zuordnen",
+      "Aussage der Menschen erklären und Bild vergleichen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Imperfekt bilden",
+      "Hintergrund und Ereignisfolge am Tempus unterscheiden",
+      "Die beiden Folgen des Feuerraubs erklären"
+     ],
+     "unsicher": "Satzmaße nach Satzzeichen geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 17,
+     "seiten": "96–99",
+     "aufbau": [
+      "Sachinformation S.96",
+      "Wortschatz und Grammatik S.97",
+      "Übungen S.98",
+      "Lesetext und Textaufgaben S.99"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Was haben die Götter gegen die Menschen?",
+       "seite": 99,
+       "textsorte": "Mythische Erzählung mit Dialog",
+       "inhalt": "Der gefesselte Prometheus wirft Jupiter vor, die Menschen ungerecht zu behandeln. Herkules sucht die goldenen Äpfel und erfährt, dass Prometheus den Ort kennt. Er befreit ihn.",
+       "personen": [
+        "Prometheus",
+        "Jupiter",
+        "Herkules",
+        "Eurystheus"
+       ],
+       "ort_zeit": "Kaukasus, mythische Zeit",
+       "woerter_latein_ca": 186,
+       "saetze_ca": 32,
+       "laengster_satz_woerter_ca": 15,
+       "grammatik_im_text": [
+        "AcI mit Infinitiv Präsens mehrfach",
+        "Dativ des Besitzers im Gespräch",
+        "vīs als unregelmäßiges Substantiv"
+       ],
+       "neu_in_diesem_text": [
+        "AcI mit Infinitiv Präsens mehrfach",
+        "Dativ des Besitzers im Gespräch"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Worterläuterungen, zusätzlich deutscher Szenenrahmen und Leitfragen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die rhetorischen Fragen und die eingebetteten Aussagen verlangen klare Sprecher- und Satzzuordnung."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Götter und Menschen",
+       "seite": 96,
+       "themen": [
+        "Götter und Menschen"
+       ],
+       "kernfakten": [
+        "Gebete und Opfer begleiteten Alltag und öffentliche Feste",
+        "Mythische Strafen ahnden Hybris",
+        "Cerberus bewacht die Unterwelt"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Prometheus’ Vorwurf erklären",
+      "Besucher und Motiv identifizieren",
+      "Entscheidung zur Befreiung diskutieren"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "AcI mit gleichzeitigem Geschehen erkennen",
+      "esse mit Dativ als Besitz ausdrücken",
+      "Prometheus’ Argumentation wiedergeben"
+     ],
+     "unsicher": "Druckbefund zur Textebene: Aufgabe d schreibt die Aussage über den Neid der Götter Herkules zu. Im Dialog spricht Prometheus. Satzmaße nach Satzzeichen geschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1626,
+   "datei": "1626.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Band 1, L18–20, Reader-Textebene S.100–111 gelesen. Prüfsumme: 3 Lektionen, 3 Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 18,
+     "seiten": "100–103",
+     "aufbau": [
+      "Sachinformation S.100",
+      "Wortschatz und Grammatik S.101",
+      "Übungen S.102",
+      "Lesetext und Textaufgaben S.103"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Wer hält den Himmel?",
+       "seite": 103,
+       "textsorte": "Mythische Erzählung mit Dialog",
+       "inhalt": "Atlas holt für Herkules die Äpfel und überlässt ihm solange den Himmel. Bei seiner Rückkehr will Atlas die Last dauerhaft abgeben. Unter dem Vorwand, ein Kissen zu holen, gibt Herkules ihm den Himmel zurück und nimmt die Äpfel.",
+       "personen": [
+        "Herkules",
+        "Atlas",
+        "Prometheus",
+        "Minerva"
+       ],
+       "ort_zeit": "Mythischer Westen bei den Hesperiden",
+       "woerter_latein_ca": 179,
+       "saetze_ca": 24,
+       "laengster_satz_woerter_ca": 14,
+       "grammatik_im_text": [
+        "AcI mit Infinitiv Perfekt mehrfach",
+        "Infinitiv Präsens im AcI als Vergleich",
+        "Akkusativ der zeitlichen Ausdehnung"
+       ],
+       "neu_in_diesem_text": [
+        "AcI mit Infinitiv Perfekt mehrfach",
+        "Infinitiv Präsens im AcI als Vergleich"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "3 nummerierte Worterläuterungen, zusätzlich deutscher Szenenrahmen und Leitfragen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die zeitliche Beziehung eingebetteter Aussagen muss vom Erzähltempus getrennt werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Herkules und seine Taten",
+       "seite": 100,
+       "themen": [
+        "Herkules und seine Taten"
+       ],
+       "kernfakten": [
+        "Eurystheus stellt Herkules Aufgaben",
+        "Beim Kampf mit der Hydra hilft Iolaus",
+        "Herkules wird auch als Wohltäter dargestellt"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Schauplatz zeichnen",
+      "Abbildung einer Textszene zuordnen und lateinisch beschreiben",
+      "Mythischen Westen mit dem Atlasgebirge verbinden"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Infinitiv Perfekt bilden",
+      "Vorzeitigkeit im AcI übersetzen",
+      "Zeitdauer als Akkusativ erkennen"
+     ],
+     "unsicher": "Satzmaße nach Satzzeichen geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 19,
+     "seiten": "104–107",
+     "aufbau": [
+      "Sachinformation S.104",
+      "Wortschatz und Grammatik S.105",
+      "Übungen S.106",
+      "Lesetext und Textaufgaben S.107"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Junos Hass auf Herkules",
+       "seite": 107,
+       "textsorte": "Mythische Erzählung mit Dialog",
+       "inhalt": "Juno schickt dem jungen Herkules Schlangen, die er tötet. Später lässt sie ihm Eurystheus gefährliche Aufgaben auferlegen. Nach elf bestandenen Prüfungen setzt sie auf den Abstieg zu Cerberus.",
+       "personen": [
+        "Juno",
+        "Herkules",
+        "Jupiter",
+        "Alkmene",
+        "Eurystheus",
+        "Cerberus"
+       ],
+       "ort_zeit": "Mythische Kindheit und Taten des Herkules",
+       "woerter_latein_ca": 181,
+       "saetze_ca": 18,
+       "laengster_satz_woerter_ca": 20,
+       "grammatik_im_text": [
+        "Adjektive der dritten Deklination mehrfach",
+        "Kardinal- und Ordinalzahlen gehäuft",
+        "AcI und Tempuswechsel aus Vorlektionen"
+       ],
+       "neu_in_diesem_text": [
+        "Adjektive der dritten Deklination mehrfach",
+        "Kardinal- und Ordinalzahlen gehäuft"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Worterläuterungen, zusätzlich deutscher Szenenrahmen und Leitfragen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Der Rückblick und die dichte Zahlenreihe müssen zeitlich eingeordnet werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Herkules’ Herkunft und Aufgaben",
+       "seite": 104,
+       "themen": [
+        "Herkules’ Herkunft und Aufgaben"
+       ],
+       "kernfakten": [
+        "Juno verfolgt den Sohn von Jupiter und Alkmene",
+        "Die Aufgaben dienen als Buße",
+        "Herkules besteht die Prüfungen und wird später durch Nessus’ vergiftetes Gewand zugrunde gerichtet"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Figuren und Handlung aus Namen erschließen",
+      "Erledigte und verbleibende Aufgaben zählen",
+      "Lebensstationen und Charaktermerkmale zusammentragen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Ein-, zwei- und dreiendige Adjektive unterscheiden",
+      "Grund- und Ordnungszahlen zuordnen",
+      "Junos Plan und Herkules’ Lebensstationen erläutern"
+     ],
+     "unsicher": "Satzmaße nach Satzzeichen geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 20,
+     "seiten": "108–111",
+     "aufbau": [
+      "Sachinformation S.108",
+      "Wortschatz und Grammatik S.109",
+      "Übungen S.110",
+      "Lesetext und Textaufgaben S.111"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Die verletzte Venus",
+       "seite": 111,
+       "textsorte": "Mythische Erzählung mit Dialog",
+       "inhalt": "Venus berichtet, Diomedes habe sie angegriffen, als sie ihren Sohn Aeneas schützen wollte. Minerva und Mars reagieren spöttisch oder mahnend. Jupiter hat Apollo zu Aeneas geschickt und erinnert daran, dass Aeneas in Italien eine neue Heimat gründen soll.",
+       "personen": [
+        "Venus",
+        "Herkules",
+        "Minerva",
+        "Mars",
+        "Jupiter",
+        "Apollo",
+        "Aeneas",
+        "Diomedes"
+       ],
+       "ort_zeit": "Olymp, während des mythischen Trojanischen Kriegs",
+       "woerter_latein_ca": 175,
+       "saetze_ca": 21,
+       "laengster_satz_woerter_ca": 15,
+       "grammatik_im_text": [
+        "Possessivpronomen mehrfach",
+        "Reflexiva und suus bei Rückbezug",
+        "AcI mit reflexivem oder nichtreflexivem Bezug"
+       ],
+       "neu_in_diesem_text": [
+        "Possessivpronomen mehrfach",
+        "Reflexiva und suus bei Rückbezug"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "0 nummerierte Worterläuterungen, zusätzlich deutscher Szenenrahmen und Leitfragen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Viele Sprecherwechsel und Pronomenbezüge verbinden die Szene auf dem Olymp mit der Handlung in Troja."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Ursprung des Trojanischen Kriegs",
+       "seite": 108,
+       "themen": [
+        "Ursprung des Trojanischen Kriegs"
+       ],
+       "kernfakten": [
+        "Eris entfacht den Streit der Göttinnen",
+        "Paris entscheidet zugunsten der Venus",
+        "Die Entführung Helenas führt zum Krieg"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Gesprächsteilnehmer und Sprechfolge visualisieren",
+      "Apollos Auftrag ermitteln",
+      "Abbildung zuordnen und Charakter der Götter beschreiben"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Possessiva und Reflexiva zuordnen",
+      "suus und eius nach Bezug unterscheiden",
+      "Im AcI bestimmen, auf wen sich das Akkusativsubjekt bezieht"
+     ],
+     "unsicher": "Satzmaße nach Satzzeichen geschätzt. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1627,
+   "datei": "1627.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Zwischenabschnitte S.84–91 in der Reader-Textebene. Prüfsumme: 6 Abschnitte.",
+   "objekte": [
+    {
+     "band": 1,
+     "abschnitt": "Leben in Rom III",
+     "seiten": "84",
+     "art": "Grundwissen",
+     "inhalt": "Thermen, Wohnen, Familie und Alltag im Überblick.",
+     "kernpunkte": [
+      "Aquädukte und Hypokausten",
+      "Atriumhaus und Mietshaus",
+      "Familienrollen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Die Hafenstadt Ostia",
+     "seiten": "85",
+     "art": "Grundwissen",
+     "inhalt": "Ostia als Umschlagplatz für Rom und archäologisches Zeugnis des Stadtlebens.",
+     "kernpunkte": [
+      "Getreideversorgung",
+      "Umladen auf Flussschiffe",
+      "Gebäudetypen und Erhalt"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Vor der Prüfung",
+     "seiten": "86",
+     "art": "Methode",
+     "inhalt": "Lernbedarf feststellen und Übungsphasen vor einer Prüfung planen.",
+     "kernpunkte": [
+      "Unsicheren Stoff identifizieren",
+      "Kleine Einheiten und Puffer planen",
+      "Alte Themen einbeziehen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Üben und Vertiefen L11–15",
+     "seiten": "87–88",
+     "art": "Grundwissen",
+     "inhalt": "Kumulative Übungsseiten zu Adjektiven, Relativsätzen und Perfekt.",
+     "kernpunkte": [
+      "KNG zuordnen",
+      "Relativpronomen untersuchen",
+      "Perfektstämme bilden"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Ein Tag am Hafen",
+     "seiten": "89",
+     "art": "Zusatztext",
+     "inhalt": "Marcus beobachtet mit Cicero den Warenumschlag in Ostia. Ein aufgebrachter Kaufmann erzählt, was er erlebt hat.",
+     "kernpunkte": [
+      "Waren und mögliche Herkunft mit S.85 erschließen",
+      "Perfektformen und Subjekte im Bericht finden"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Die Welt des Mythos",
+     "seiten": "90–91",
+     "art": "Einstieg",
+     "inhalt": "Illustration von Himmel, Erde und Unterwelt als Rahmen für die folgenden Erzählungen.",
+     "kernpunkte": [
+      "Gottheiten, Aufgaben und Herrschaftsbereiche zuordnen",
+      "Figuren auf antiken Gefäßen im Fortgang des Kapitels identifizieren"
+     ]
+    }
+   ]
+  },
+  {
+   "nachricht": 1629,
+   "datei": "1629.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Band 1, L21–22. Reader-Textebene direkt gelesen: S.112–115 und 124–127. Prüfsumme: 2 Lektionen und Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 21,
+     "seiten": "112–115",
+     "aufbau": [
+      "Sachinformation S.112",
+      "Wortschatz und Grammatik S.113",
+      "Übungen S.114",
+      "Lesetext und Textaufgaben S.115"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Wenn Menschen Schweine werden",
+       "seite": 115,
+       "textsorte": "Mythische Erzählung mit direkter Rede",
+       "inhalt": "Odysseus berichtet, wie Merkur ihm auf dem Weg zu Kirke ein Schutzmittel gab. Ihr Trank wirkt deshalb bei ihm nicht. Er verlangt, dass sie seine verwandelten Gefährten freigibt, und sie fügt sich.",
+       "personen": [
+        "Odysseus",
+        "Merkur",
+        "Kirke",
+        "Gefährten"
+       ],
+       "ort_zeit": "Insel der Kirke auf der Heimreise nach Ithaka",
+       "woerter_latein_ca": 189,
+       "saetze_ca": 30,
+       "laengster_satz_woerter_ca": 19,
+       "grammatik_im_text": [
+        "īre und Komposita häufig in mehreren Tempora und im Imperativ",
+        "Genitiv bei esse bezeichnet Pflicht oder Zugehörigkeit",
+        "AcI und Relativsätze wiederholt"
+       ],
+       "neu_in_diesem_text": [
+        "Präsens, Imperfekt, Perfekt und Imperativ von īre",
+        "Genitiv der Zugehörigkeit bei esse"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "7 nummerierte Erläuterungen sowie ein deutscher Szenenrahmen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Die Formen des Bewegungsverbs wechseln mit dem Sprecher und der Zeitstufe."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Odysseus auf Irrfahrt",
+       "seite": 112,
+       "themen": [
+        "Odysseus auf Irrfahrt"
+       ],
+       "kernfakten": [
+        "Odysseus ist lange von Ithaka getrennt",
+        "Die Heimreise führt durch Begegnungen mit mythischen Figuren",
+        "Göttliches Eingreifen beeinflusst die Reise"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Figuren im Bild zuordnen",
+      "Subjekte und Prädikate außerhalb der Rede verbinden",
+      "Figuren anhand des Texts charakterisieren",
+      "Mehrere Bildszenen unterscheiden"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Formen von īre und seinen Komposita erkennen",
+      "Genitiv mit esse kontextgerecht übersetzen",
+      "Merkurs Hilfe und Kirkes Reaktion in Reihenfolge erklären"
+     ],
+     "unsicher": "Wortformen nach Reader-Textebene gezählt. Satzzahlen und Maximallängen näherungsweise nach Interpunktion. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 22,
+     "seiten": "124–127",
+     "aufbau": [
+      "Sachinformation S.124",
+      "Wortschatz und Grammatik S.125",
+      "Übungen S.126",
+      "Lesetext und Textaufgaben S.127"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Erfüllt Aeneas den Willen der Götter?",
+       "seite": 127,
+       "textsorte": "Mythische Erzählung mit direkter Rede",
+       "inhalt": "Aeneas erzählt Dido von der Zerstörung Trojas und seiner Flucht mit der Familie. Beide verlieben sich, und Aeneas vernachlässigt seinen Auftrag. Nach Merkurs Mahnung verlässt er Karthago trotz Didos Bitte.",
+       "personen": [
+        "Aeneas",
+        "Dido",
+        "Jupiter",
+        "Merkur",
+        "Anchises"
+       ],
+       "ort_zeit": "Karthago, mit Rückblick auf Trojas Untergang",
+       "woerter_latein_ca": 193,
+       "saetze_ca": 22,
+       "laengster_satz_woerter_ca": 19,
+       "grammatik_im_text": [
+        "Plusquamperfekt häufig bei Rückblicken",
+        "Relativischer Satzanschluss mehrfach",
+        "Ablative der Zeit, besonders zur Nacht und Abreise"
+       ],
+       "neu_in_diesem_text": [
+        "Plusquamperfekt",
+        "Relativischer Satzanschluss",
+        "Ablativ der Zeit"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "2 nummerierte Erläuterungen sowie ein deutscher Szenenrahmen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Rahmenhandlung und Rückblick verlangen unterschiedliche Vergangenheitsstufen."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Flucht aus Troja",
+       "seite": 124,
+       "themen": [
+        "Flucht aus Troja"
+       ],
+       "kernfakten": [
+        "Aeneas entkommt aus dem eroberten Troja",
+        "Seine Flucht verbindet Familie, Heimat und göttlichen Auftrag",
+        "Die Reise führt in Richtung einer neuen Heimat"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Plusquamperfektformen zur Erwartungsbildung verwenden",
+      "Eingreifen der Götter lokalisieren",
+      "Didos Gefühle belegen und Aeneas’ Entscheidung diskutieren"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Plusquamperfekt bilden und Vorvergangenheit erklären",
+      "Relativischen Satzanschluss auflösen",
+      "Pflichtkonflikt aus beiden Figurenperspektiven erklären"
+     ],
+     "unsicher": "Wortformen nach Reader-Textebene gezählt. Satzzahlen und Maximallängen näherungsweise nach Interpunktion. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1630,
+   "datei": "1630.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Band 1, L23–25. Reader-Textebene direkt gelesen: S.128–135 und 144–147. Prüfsumme: 3 Lektionen und Hauptlesetexte.",
+   "objekte": [
+    {
+     "band": 1,
+     "lektion": 23,
+     "seiten": "128–131",
+     "aufbau": [
+      "Sachinformation S.128",
+      "Wortschatz und Grammatik S.129",
+      "Übungen S.130",
+      "Lesetext und Textaufgaben S.131"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Aeneas im Reich der Schatten",
+       "seite": 131,
+       "textsorte": "Mythische Erzählung mit direkter Rede",
+       "inhalt": "Aeneas trifft Anchises, kann ihn als Schatten aber nicht umarmen. Anchises sagt die Gründung Roms und die Macht seiner Nachfahren voraus. Als Aeneas Dido trifft, versucht er sein Verhalten zu erklären, doch sie wendet sich ab.",
+       "personen": [
+        "Aeneas",
+        "Anchises",
+        "Dido"
+       ],
+       "ort_zeit": "Unterwelt, mit Ausblick auf Roms Zukunft",
+       "woerter_latein_ca": 172,
+       "saetze_ca": 28,
+       "laengster_satz_woerter_ca": 15,
+       "grammatik_im_text": [
+        "Futur I gehäuft in Prophezeiung und Fragen",
+        "Fragepartikeln in der Rede an Dido",
+        "Relativischer Anschluss und AcI wiederholt"
+       ],
+       "neu_in_diesem_text": [
+        "Futur I in verschiedenen Konjugationen",
+        "Entscheidungsfragen und erwartete Antwort"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "3 nummerierte Erläuterungen sowie ein deutscher Szenenrahmen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Prophezeiung und persönliches Gespräch verlangen unterschiedliche Lesestrategien."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Aeneas in der Unterwelt",
+       "seite": 128,
+       "themen": [
+        "Aeneas in der Unterwelt"
+       ],
+       "kernfakten": [
+        "Aeneas sucht Rat über sein Schicksal",
+        "Die Unterweltsfahrt setzt die Irrfahrt nach Karthago fort",
+        "Die Sibylle vermittelt zwischen den Welten"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Futurformen sammeln und übersetzen",
+      "Didos Reaktion aus L22 erschließen",
+      "Bild zuordnen und den zweiten Abschnitt betiteln",
+      "Beide Dido-Texte vergleichen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Futurformen nach Bildung unterscheiden",
+      "Fragepartikeln sinngemäß übertragen",
+      "Prophezeiung und Wiedersehen als zwei Erzählabschnitte darstellen"
+     ],
+     "unsicher": "Wortformen nach Reader-Textebene gezählt. Satzzahlen und Maximallängen näherungsweise nach Interpunktion. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 24,
+     "seiten": "132–135",
+     "aufbau": [
+      "Sachinformation S.132",
+      "Wortschatz und Grammatik S.133",
+      "Übungen S.134",
+      "Lesetext und Textaufgaben S.135"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Warum Rom nicht Remora heißt",
+       "seite": 135,
+       "textsorte": "Mythische Erzählung mit direkter Rede",
+       "inhalt": "Faustulus findet die von einer Wölfin versorgten Zwillinge und nimmt sie auf. Jahre später setzen sie ihren Großvater Numitor wieder ein und planen eine Stadtgründung. Der Streit eskaliert, als Remus die Mauer überspringt. Romulus tötet ihn und gibt der Stadt seinen Namen.",
+       "personen": [
+        "Faustulus",
+        "seine Frau",
+        "Romulus",
+        "Remus",
+        "Numitor",
+        "Amulius"
+       ],
+       "ort_zeit": "Am Tiber, mythische Vorgeschichte Roms",
+       "woerter_latein_ca": 194,
+       "saetze_ca": 20,
+       "laengster_satz_woerter_ca": 32,
+       "grammatik_im_text": [
+        "Temporale, kausale, konzessive und konditionale Nebensätze",
+        "Futur II in Drohung, Bedingung und Namensgebung",
+        "Plusquamperfekt und AcI wiederholt"
+       ],
+       "neu_in_diesem_text": [
+        "dum, postquam und quamquam nach Sinnrichtung",
+        "Futur II und Vorzeitigkeit in der Zukunft"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Erläuterungen sowie ein deutscher Szenenrahmen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Satzgefüge mit mehreren Sinnrichtungen und Zukunftsbezügen erhöhen die syntaktische Last."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Von Aeneas zu Romulus",
+       "seite": 132,
+       "themen": [
+        "Von Aeneas zu Romulus"
+       ],
+       "kernfakten": [
+        "Die Sage verbindet Roms Herkunft mit Aeneas",
+        "Die Zwillinge werden ausgesetzt und von einer Wölfin gerettet",
+        "Sage erklärt die Namensgebung durch Romulus"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Nebensätze nach Sinnrichtung bestimmen",
+      "Zeitadverbien und Wendepunkte sammeln",
+      "Auspizien recherchieren und mit Kain und Abel vergleichen",
+      "Vorbildfrage diskutieren"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Die Sinnrichtung eines Nebensatzes begründen",
+      "Futur II aus dem Perfektstamm bilden und im Kontext übertragen",
+      "Den Streit von der Rettung der Zwillinge bis zur Gründung chronologisch erzählen"
+     ],
+     "unsicher": "Wortformen nach Reader-Textebene gezählt. Satzzahlen und Maximallängen näherungsweise nach Interpunktion. Schwierigkeit didaktisch eingeschätzt."
+    },
+    {
+     "band": 1,
+     "lektion": 25,
+     "seiten": "144–147",
+     "aufbau": [
+      "Sachinformationen S.144–145",
+      "Selbsttest und Übungen S.146",
+      "Lesetext und Textaufgaben S.147"
+     ],
+     "lesetexte": [
+      {
+       "titel": "Auf der Flucht vor dem Vulkan",
+       "seite": 147,
+       "textsorte": "Rückblickender Erlebnisbericht",
+       "inhalt": "Der junge Plinius wartet trotz Erdstößen mit seiner Mutter auf seinen Onkel. Als Mauern einstürzen und ein Aschenhimmel herabsinkt, fliehen beide. Seine Mutter will zurückbleiben, doch er drängt sie, mit ihm weiterzugehen.",
+       "personen": [
+        "Plinius der Jüngere",
+        "seine Mutter",
+        "Freund seines Onkels",
+        "sein Onkel wird erwartet"
+       ],
+       "ort_zeit": "Misenum während des Vesuvausbruchs 79 n. Chr.",
+       "woerter_latein_ca": 185,
+       "saetze_ca": 28,
+       "laengster_satz_woerter_ca": 22,
+       "grammatik_im_text": [
+        "Imperfekt und Perfekt im erzählten Geschehen",
+        "Plusquamperfekt zur Vorzeitigkeit",
+        "AcI, Futurformen, relativer Anschluss und Genitiv mit esse"
+       ],
+       "neu_in_diesem_text": [
+        "Kumulative Anwendung bekannter Grammatik"
+       ],
+       "belegstellen_kurz": [],
+       "hilfen": "4 nummerierte Erläuterungen sowie ein deutscher Szenenrahmen.",
+       "schwierigkeit_1_5": 4,
+       "begruendung": "Bekannte Konstruktionen müssen bei einem neuen historischen Stoff ohne einzelne Grammatiklektion zusammen angewendet werden."
+      }
+     ],
+     "sachinfo": [
+      {
+       "titel": "Vesuvausbruch und archäologische Zeugnisse",
+       "seite": 144,
+       "themen": [
+        "Vesuvausbruch und archäologische Zeugnisse"
+       ],
+       "kernfakten": [
+        "79 n. Chr. wurden Orte in der Vesuvregion verschüttet",
+        "Asche und Bimsstein prägen die Darstellung des Ausbruchs",
+        "Aus Hohlräumen in der verfestigten Asche wurden bei Ausgrabungen Abdrücke gewonnen"
+       ]
+      }
+     ],
+     "aufgaben_zum_text": [
+      "Sprecher und Gedanken zuordnen",
+      "Lateinische Entsprechungen zu Zeitangaben finden",
+      "Verhalten der Figuren beurteilen",
+      "Plinius’ Erlebnis und spätere Funde in Beziehung setzen"
+     ],
+     "was_ein_kind_nach_der_lektion_kann": [
+      "Einen lateinischen Bericht ohne vollständige schriftliche Übersetzung erschließen",
+      "Vorzeitigkeit und laufenden Hintergrund im Bericht unterscheiden",
+      "Aus Textbelegen das Verhalten von Plinius und seiner Mutter erklären"
+     ],
+     "unsicher": "Wortformen nach Reader-Textebene gezählt. Satzzahlen und Maximallängen näherungsweise nach Interpunktion. Schwierigkeit didaktisch eingeschätzt."
+    }
+   ]
+  },
+  {
+   "nachricht": 1631,
+   "datei": "1631.txt",
+   "vorspann": "OFFEN 1 · Antwort zu 1603/1591. Band 1, Zwischenabschnitte. Reader-Textebene gelesen: S.116–123, 136–143 und 148–149. Prüfsumme: 13 Abschnitte.",
+   "objekte": [
+    {
+     "band": 1,
+     "abschnitt": "Von Göttern, Helden und Menschen",
+     "seiten": "116",
+     "art": "Grundwissen",
+     "inhalt": "Überblick über die mythischen Figuren und Odysseus’ Heimfahrt.",
+     "kernpunkte": [
+      "Abfolge der Irrfahrten",
+      "Handlungen und Rollen von Göttern und Helden"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Herkules – Stationen eines Heldenlebens",
+     "seiten": "117",
+     "art": "Grundwissen",
+     "inhalt": "Künstlerische Darstellungen aus dem Herkulesstoff werden mithilfe der Erzählungen zugeordnet.",
+     "kernpunkte": [
+      "Bilddetails als Hinweise nutzen",
+      "Taten im Lebenslauf verorten"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Schritt für Schritt den Text verstehen",
+     "seiten": "118",
+     "art": "Methode",
+     "inhalt": "Vier Stufen der Texterschließung mit Anwendung auf den Wiederholungstext.",
+     "kernpunkte": [
+      "Titel, Hinführung und Abbildung auswerten",
+      "Namen und Orte erkennen",
+      "Absätze und Sprecher bestimmen",
+      "Erwartungen und Übersetzung auf Verständlichkeit prüfen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Üben und Vertiefen 16–21",
+     "seiten": "119–120",
+     "art": "Grundwissen",
+     "inhalt": "Kumulative Übungen zu Tempora, Satzkonstruktionen und Formen.",
+     "kernpunkte": [
+      "Imperfekt und Perfekt unterscheiden und umformen",
+      "Bekannte Formen im Zusammenhang zuordnen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Ein Pferd erobert Troja",
+     "seiten": "121",
+     "art": "Zusatztext",
+     "inhalt": "Die Griechen überwinden die lange erfolglose Belagerung Trojas mithilfe des hölzernen Pferds.",
+     "kernpunkte": [
+      "Griechen und Trojaner unterscheiden",
+      "Handlung und direkte Rede gliedern"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Einführung in Roms Vorgeschichte",
+     "seiten": "122–123",
+     "art": "Einstieg",
+     "inhalt": "Bilder und Hinweise führen von der Aeneassage zu Roms politischer Vorgeschichte.",
+     "kernpunkte": [
+      "Sibylle und Aeneas als Übergang",
+      "Wölfin, Etrusker und Augustus als Anknüpfungspunkte"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Aeneas und Roms Gründung",
+     "seiten": "136",
+     "art": "Grundwissen",
+     "inhalt": "Wiederholung der Flucht aus Troja, der Weissagung und der Gründungssage.",
+     "kernpunkte": [
+      "Aeneas und Venus",
+      "Romulus, Remus und die Wölfin"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Von den Königen zur Republik",
+     "seiten": "137–138",
+     "art": "Grundwissen",
+     "inhalt": "Vertiefung zum Erbe der Könige und zur politischen Ordnung der frühen Republik.",
+     "kernpunkte": [
+      "Kalender und Bauten",
+      "Senat und Volksversammlung",
+      "Patrizier, Plebejer und ihre Konflikte"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Gewusst wo – Informationen beschaffen",
+     "seiten": "139",
+     "art": "Methode",
+     "inhalt": "Eine Recherche zur frühen Republik wird anhand von Camillus eingeübt.",
+     "kernpunkte": [
+      "Ausgangsfrage festlegen",
+      "Nachschlagewerke und weitere Quellen auswerten",
+      "Informationen für die Aufgabe zusammenführen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Üben und Vertiefen 22–24",
+     "seiten": "140",
+     "art": "Grundwissen",
+     "inhalt": "Formen und Zeitverhältnisse aus den Lektionen werden kombiniert.",
+     "kernpunkte": [
+      "Arten der Futurbildung",
+      "Plusquamperfekt und Futur I umformen und übersetzen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Der Raub der Sabinerinnen",
+     "seiten": "141",
+     "art": "Zusatztext",
+     "inhalt": "Romulus versucht die Entführung der Frauen zu rechtfertigen, bevor sich der Konflikt in der Schlacht wendet.",
+     "kernpunkte": [
+      "Versprechen aus einer Rede erschließen",
+      "Wendung in der Schlacht erklären"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Der Vesuv – lebenspendend und zerstörerisch",
+     "seiten": "142–143",
+     "art": "Einstieg",
+     "inhalt": "Die Doppelseite verbindet Geografie und antike Siedlungen mit archäologischen Ansichten.",
+     "kernpunkte": [
+      "Vesuv auf der Karte lokalisieren",
+      "Bauten und Straßenbilder zuordnen",
+      "Griechische Spuren in Ortsnamen erkennen"
+     ]
+    },
+    {
+     "band": 1,
+     "abschnitt": "Was weißt du über Italien?",
+     "seiten": "148–149",
+     "art": "Grundwissen",
+     "inhalt": "Karten- und Bildaufgaben verbinden Landschaft und mythische Stoffe aus dem Band.",
+     "kernpunkte": [
+      "Orte und Figuren wiedererkennen",
+      "Antike und heutige Namen recherchieren"
+     ]
+    }
+   ]
+  },
+  {
+   "nachricht": 1632,
+   "datei": "1632.txt",
+   "vorspann": "OFFEN 1 · Band 1, Niveaueinschätzung zu 1591. Zählwerte der Reader-Textebene aus diesem und den vorigen Durchgängen: L11–25 liegen bei 172–194 lateinischen Wortformen je Hauptlesetext. Die vergleichbaren Werte L11–20 liegen bei 175–189. L21–25 einzeln: 189, 193, 172, 194, 185. Die maximale Satzspanne nach Interpunktion steigt von 15 Wörtern in L23 auf 32 in L24 und liegt in L25 bei 22. Nummerierte Hilfen schwanken in L21–25 zwischen 2 und 7, ohne gleichmäßige Abnahme. Ein systematischer Vergleich der frühen Lektionen erfordert dieselbe Zählmethode für L1–10, da ein Teil der älteren Werte geschätzt ist. Didaktische Einordnung: Die Länge allein erklärt den Anspruch kaum. Relativsatzketten in L12, Tempuskontraste in L13–16, der AcI in L17–18 und die Verbindung mehrerer Nebensatztypen mit Futur II in L24 sind deutlichere Sprünge. L25 bündelt bekannte Grammatik in einem historischen Bericht mit Verständnisfragen.",
+   "objekte": []
+  }
+ ]
+}

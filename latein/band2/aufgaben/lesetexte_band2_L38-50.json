@@ -1,0 +1,1630 @@
+{
+ "band": 2,
+ "bereich": "Lektionen 38-50, Seiten 76-153",
+ "lektionen": [
+  {
+   "band": 2,
+   "lektion": 38,
+   "seiten": "76-79",
+   "aufbau": [
+    "S.76 Sachinformation 'Dädalus – der geniale Erfinder' mit kurzem lat. Dialog-Kasten 'Monsterliebe' und 3 Aufträgen",
+    "S.77 Wortschatz und Grammatik (nicht erfasst)",
+    "S.78 Übungen (nicht erfasst)",
+    "S.79 Lesetext 'Wenn alle Wege versperrt sind'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wenn alle Wege versperrt sind",
+     "seite": 79,
+     "textsorte": "Erzählung (mythologisch)",
+     "inhalt": "Dädalus will mit Sohn Ikarus Kreta verlassen, doch Minos lässt Häfen bewachen. Dädalus baut aus Wachs und Federn Flügel und ermahnt Ikarus, die mittlere Flugbahn einzuhalten. Ikarus wird übermütig, fliegt zu hoch, das Wachs schmilzt und er stürzt ins Meer; der Vater findet nur noch die Federn.",
+     "personen": [
+      "Dädalus",
+      "Ikarus",
+      "Minos"
+     ],
+     "ort_zeit": "Kreta/Mittelmeer, Mythos",
+     "zeilen": 22,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 19,
+     "laengster_satz_woerter": 21,
+     "grammatik_im_text": [
+      "ut-Sätze (final/konsekutiv) ca. 9",
+      "nē-Sätze ca. 5",
+      "Konjunktiv Imperfekt in fast jedem Nebensatz",
+      "postquam + Perfekt 1",
+      "Futur I (effugiēmus, ībimus) 2",
+      "Imperativ/Prohibitiv 1"
+     ],
+     "neu_in_diesem_text": [
+      "ut/nē mit Konjunktiv (final, konsekutiv mit adeō)",
+      "Konjunktiv Imperfekt Aktiv/Passiv"
+     ],
+     "vorgriffe": [
+      "Passiv-Konjunktiv (dēlērentur, solverētur) laut Bestand ggf. erst L38/39",
+      "Perfekt-/Plusquamperfekt-Passiv (cōnstrūctae erant)"
+     ],
+     "belegstellen_kurz": [
+      "Neque terrā neque marī",
+      "Frūstrā puer ālās movēbat"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 6,
+      "art": "Wortangaben (clam, cēra, penna, āla, aura, altius)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Erster langer Konjunktiv-Text; Satzgefüge mit ut/nē stehen dicht, aber Handlung ist einfach, Bild hilft und viele Wörter sind gesicherte Mythos-Wörter."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Dädalus – der geniale Erfinder",
+     "seite": 76,
+     "themen": [
+      "Minos, Pasiphaë, Minotaurus, Labyrinth",
+      "Technik zwischen Segen und Fluch"
+     ],
+     "kernfakten": [
+      "Dädalus aus Athen gilt als größter Erfinder der Sagenwelt",
+      "Auf Wunsch der Pasiphaë baut er die Kuh-Konstruktion; der Minotaurus entsteht",
+      "Dädalus erfindet das Labyrinth als Gefängnis",
+      "Technik löst Probleme und schafft neue (Lehre des Mythos)"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (a): Bild deuten und Belege im Text für den Fluchtweg (Z.1–14) nennen",
+    "Wortbildung/Begriff audācia (Z.17) für Vermutung zum Verhalten nutzen (Z.15–22)",
+    "Nach dem Lesen: Ikarus als Firmenname beurteilen; eine Person des öffentlichen Lebens als warnendes Beispiel benennen"
+   ],
+   "fortsetzungsgeschichte": "Neuer Stoffkreis (Mythen); Dädalus ist schon in der Sachinfo eingeführt (Labyrinth). Der Text endet offen-tragisch mit dem Verlust des Sohnes; keine Figur der vorigen Lektion kehrt wieder (neuer Mythenzyklus ab L36).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Final- und Konsekutivsätze mit ut/nē erkennen und übersetzen",
+    "Konjunktiv-Imperfekt-Formen (auch Passiv) erkennen",
+    "Dädalus-Ikarus-Mythos auf Deutsch nacherzählen",
+    "Aus der Sachinfo Chancen und Gefahren der Technik benennen"
+   ],
+   "gelesene_seiten": [
+    76,
+    79
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt. Bestandsabgleich der Vorgriffe nur nach Augenschein."
+  },
+  {
+   "band": 2,
+   "lektion": 39,
+   "seiten": "80-83",
+   "aufbau": [
+    "S.80 Sachinformation 'Über die Grenzen der Natur hinaus' mit Dialog-Kasten Orpheus/Eurydike",
+    "S.81 Wortschatz und Grammatik (nicht erfasst)",
+    "S.82 Übungen (nicht erfasst)",
+    "S.83 Lesetext 'Eine Liebe, die den Tod überwindet'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Eine Liebe, die den Tod überwindet",
+     "seite": 83,
+     "textsorte": "Erzählung mit Rede",
+     "inhalt": "Orpheus steigt in die Unterwelt, um Eurydike zurückzuholen, und singt vor Proserpina und Pluto von seiner Liebe. Die Götter gewähren ihm die Rückkehr der Frau unter der Bedingung, sich nicht umzudrehen. Aus Sorge und Liebe schaut er doch zurück und verliert sie endgültig.",
+     "personen": [
+      "Orpheus",
+      "Eurydike",
+      "Pluto",
+      "Proserpina"
+     ],
+     "ort_zeit": "Unterwelt/Styx, Mythos",
+     "zeilen": 16,
+     "woerter_latein": 186,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 26,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "cum-Sätze (Plqpf./Impf. Konjunktiv) ca. 11",
+      "ut/nē-Sätze ca. 5",
+      "Prohibitiv nōlī + Infinitiv 1",
+      "Futur II (pervēneritis) 1",
+      "Partizipialkonstruktionen (coāctus, tendēns) 3"
+     ],
+     "neu_in_diesem_text": [
+      "cum-Sätze mit Konjunktiv (cum historicum, Plusquamperfekt)",
+      "Konjunktiv Plusquamperfekt"
+     ],
+     "vorgriffe": [
+      "Futur II (pervēneritis) vermutlich Vorgriff",
+      "PC/Partizip (amōre coāctus, tendēns)"
+     ],
+     "belegstellen_kurz": [
+      "Cum Stygem trānsisset",
+      "nōlī ad eam respicere"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (lyram pellere, antecēdere, retrō)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Gleiche Länge wie L38, aber cum-Sätze mit Plusquamperfekt-Konjunktiv und eingeschobene Rede machen die Satzstruktur anspruchsvoller."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Über die Grenzen der Natur hinaus",
+     "seite": 80,
+     "themen": [
+      "Orpheus und die Macht der Musik",
+      "Weiterleben des Mythos in Oper und Literatur"
+     ],
+     "kernfakten": [
+      "Orpheus, Sohn einer Muse, erhält von Apollon die Lyra",
+      "Sein Gesang bezwingt wilde Tiere und Naturgrenzen",
+      "Monteverdis Oper Orfeo und Funkes Romane greifen den Stoff auf"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Prädikate aus Z.1–4 zusammenstellen und Vermutung zum Plan des Orpheus",
+    "Modus des Prädikats in jedem cum-Satz bestimmen (Z.10–16)",
+    "Orpheus' Aussage über Amor/Unterwelt erklären (Z.6–7)",
+    "Diskussion: Warum lässt man die Geschichte so enden?",
+    "Bild (Corot) der passenden Textstelle zuordnen"
+   ],
+   "fortsetzungsgeschichte": "Knüpft thematisch an Dädalus an (Mythen über Grenzen); der Dialog-Kasten auf S.80 bereitet den Text vor. Orpheus war in L40 als Argonaut erwähnt; Ende offen-tragisch.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "cum-Sätze mit Konjunktiv Plusquamperfekt/Imperfekt erkennen und übersetzen",
+    "Den Modus in cum-Sätzen bestimmen",
+    "Prohibitiv nōlī + Infinitiv übersetzen",
+    "Mythos von Orpheus und Eurydike nacherzählen"
+   ],
+   "gelesene_seiten": [
+    80,
+    83
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 40,
+   "seiten": "92-95",
+   "aufbau": [
+    "S.92 Sachinformation 'Die ersten Seefahrer: Jason und die Argonauten' mit Dialog-Kasten 'Ein wundersames Schiff'",
+    "S.93 Wortschatz und Grammatik (nicht erfasst)",
+    "S.94 Übungen (nicht erfasst)",
+    "S.95 Lesetext 'Ein Blinder zeigt Jason den Weg'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ein Blinder zeigt Jason den Weg",
+     "seite": 95,
+     "textsorte": "Erzählung mit langer Rede",
+     "inhalt": "Die Argonauten treffen den blinden Seher Phineus, den die Götter für Verrat von Geheimnissen strafen und den Harpyien quälen. Jason lässt zwei Gefährten die Harpyien vertreiben. Zum Dank warnt Phineus vor den Symplegaden und rät, zuerst eine Taube vorauszuschicken.",
+     "personen": [
+      "Phineus",
+      "Jason",
+      "Argonauten",
+      "Harpyien"
+     ],
+     "ort_zeit": "Thrakische Küste/Bosporus, Mythos",
+     "zeilen": 28,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 23,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Relativsätze (quī, quae, quōs) ca. 7",
+      "cum-Sätze ca. 4",
+      "ut/nē-Sätze 2",
+      "Futur I (vidēbitis, praeterībitis)",
+      "Imperativ Plural (praemittite, impellite)",
+      "Ablativ der Mittel/Beraubung mehrfach"
+     ],
+     "neu_in_diesem_text": [
+      "Futur I (nach Bestand ggf. schon bekannt)",
+      "Relativsätze mit Kasuswechsel"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Etiam fātum cernō",
+      "Ita salvī saxa praeterībitis"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (avis, nūbēs, quis, concurrere, columba)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Zwei lange Reden hintereinander, viele Relativsätze; Sachverhalt klar."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die ersten Seefahrer: Jason und die Argonauten",
+     "seite": 92,
+     "themen": [
+      "Goldenes Vlies, Pelias, Jason",
+      "Argo-Schiff",
+      "Seefahrt in der Antike"
+     ],
+     "kernfakten": [
+      "Pelias verspricht Jason den Thron, wenn er das Goldene Vlies aus Kolchis holt",
+      "Jason sammelt berühmte Helden (Herkules, Theseus, Orpheus, Peleus)",
+      "Athene/Minerva hilft beim Bau der Argo (Kasten)",
+      "Argonautensage erinnert an die Erschließung des Schwarzen Meeres; Bosporus gilt als Gefahr (Klappfelsen)"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Belege aus Z.1–18, dass Phineus ein Seher ist",
+    "Zusammenstellung von Informationen zu den Symplegaden (Z.19–28)",
+    "Überschriften für jeden Abschnitt",
+    "Perspektivwechsel: als Argonaut die Durchfahrt erzählen"
+   ],
+   "fortsetzungsgeschichte": "Neuer Mythos (Argonauten); Orpheus aus L39 gehört zur Mannschaft (S.92). Text endet mit dem Rat zur Durchfahrt (offen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Relativsätze erkennen und ihrem Bezugswort zuordnen",
+    "Futur I übersetzen",
+    "Kernstationen der Argonautensage auf Deutsch erzählen",
+    "Aus Sachinfo die Bedeutung der Argonautensage für die Seefahrt erklären"
+   ],
+   "gelesene_seiten": [
+    92,
+    95
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 41,
+   "seiten": "96-99",
+   "aufbau": [
+    "S.96 Sachinformation 'Medea – eine Frau mit zwei Gesichtern' mit Monolog-Kasten",
+    "S.97 Wortschatz und Grammatik (nicht erfasst)",
+    "S.98 Übungen (nicht erfasst)",
+    "S.99 Lesetext 'Wird Medea sich rächen?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wird Medea sich rächen?",
+     "seite": 99,
+     "textsorte": "Streitdialog (Rollenverteilung)",
+     "inhalt": "Medea wirft Jason vor, sie nach allen Hilfen und Verbrechen zu verlassen. Jason verteidigt sich mit dem Hinweis auf die Gefahr, der Mord an Pelias und dem Bruder sei ihr Werk. Medea klagt, sie könne nirgends hin; Jason will bei den Kindern bleiben. Medea erkennt daran seine Liebe zu den Söhnen.",
+     "personen": [
+      "Medea",
+      "Jason"
+     ],
+     "ort_zeit": "Korinth, Mythos",
+     "zeilen": 26,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 47,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Dialog mit Sprecherangaben",
+      "Perfekt durchgängig (fēcī, persuāsī, commīsistī)",
+      "Fragesätze (Quō? Num …? An …?) ca. 8",
+      "Konjunktiv Imperfekt/Plqpf. (licēret, fugerem, occīderent) 5",
+      "Prohibitiv/Imperativ (fuge, respondē)"
+     ],
+     "neu_in_diesem_text": [
+      "Perfekt-Formen aller Personen",
+      "Irrealis/Potentialis (Sī … fugerem, … occīderent)"
+     ],
+     "vorgriffe": [
+      "Irreale Bedingungssätze (Sī … prīvārētur?)"
+     ],
+     "belegstellen_kurz": [
+      "Mihi licet fugere!",
+      "Quantus dolor esset"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (pellis, coniugium)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Sehr kurze Sätze und viele Perfektformen; Dialog; emotionale Handlung, aber Perfektformen in 1./2. Person dicht."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Medea – eine Frau mit zwei Gesichtern",
+     "seite": 96,
+     "themen": [
+      "Aietes und die Aufgaben",
+      "Medeas Hilfe",
+      "Flucht, Pelias, Korinth"
+     ],
+     "kernfakten": [
+      "Aietes verspricht das Vlies gegen unlösbare Aufgaben (Stiere, Drachenzähne)",
+      "Medea verliebt sich und hilft mit Zauber",
+      "Sie tötet auf der Flucht den Bruder Absyrtos",
+      "In Korinth droht Jason Medea zu verstoßen"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Taten Medeas im Text mit Leitbegriffen (S.62.3) benennen (Z.1–14)",
+    "Verb in Z.15–26 und Jasons Vorschlag",
+    "Recherche zum Ende der Tragödie (Jason, Medea, Kreon, Aigeus), Episode als Brief",
+    "Bildbeschreibung",
+    "Szenisches Lesen mit verteilten Rollen"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung des Argonautenmythos (L40→L41: Kolchis); Medea tritt in L42 (Aegeus-Szene) wieder auf. Offen: Medea überlegt, wie sie Jason treffen kann.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Perfektformen in direkter Rede erkennen",
+    "Frage- und Wunschsätze unterscheiden",
+    "Konflikt Medea–Jason auf Deutsch darstellen",
+    "Rollenlesen eines lateinischen Dialogs"
+   ],
+   "gelesene_seiten": [
+    96,
+    99
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt. Die Satzzahl 47 zählt Rede- und Fragesätze einzeln."
+  },
+  {
+   "band": 2,
+   "lektion": 42,
+   "seiten": "100-103",
+   "aufbau": [
+    "S.100 Sachinformation 'Ein Held aus Athen: Theseus' mit Kasten 'Medeas letzter Coup'",
+    "S.101 Wortschatz und Grammatik (nicht erfasst)",
+    "S.102 Übungen (nicht erfasst)",
+    "S.103 Lesetext 'Kommt Theseus zurück?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Kommt Theseus zurück?",
+     "seite": 103,
+     "textsorte": "Dialog und Erzählung",
+     "inhalt": "Aegeus macht sich Vorwürfe, den Sohn nach Kreta geschickt zu haben; sein Gefährte tröstet ihn. Als das Schiff mit schwarzen Segeln erscheint, glaubt er an den Tod des Sohnes und stürzt sich ins Meer, obwohl der Gefährte ihn zurückhalten will.",
+     "personen": [
+      "Aegeus",
+      "Thēseus",
+      "Socius (Gefährte)"
+     ],
+     "ort_zeit": "Athen/Kap Sunion, Mythos",
+     "zeilen": 25,
+     "woerter_latein": 185,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 17,
+     "grammatik_im_text": [
+      "Doppelter Dativ (honōrī erit, cūrae erat, odiō est, vitiō dedistis, auxiliō veniet)",
+      "AcI ca. 3",
+      "Futur II (ēvēnerit)",
+      "cum-/quamquam-Sätze ca. 6",
+      "Abl.-Formen (lūctuī nōn temperāns)"
+     ],
+     "neu_in_diesem_text": [
+      "Doppelter Dativ (Dativ des Zwecks + Person)"
+     ],
+     "vorgriffe": [
+      "Futur II (ēvēnerit) falls erst später eingeführt"
+     ],
+     "belegstellen_kurz": [
+      "Mihi odiō est mea vīta",
+      "Quisnam eī auxiliō veniet?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (exitus, vēlum, albus, male, invidēre)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Ähnliche Länge, aber doppelter Dativ und Konzessivsätze neu."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Ein Held aus Athen: Theseus",
+     "seite": 100,
+     "themen": [
+      "Jugend und Heldentaten (Prokrustes)",
+      "Medeas Giftbecher",
+      "Minotaurus und Ariadne"
+     ],
+     "kernfakten": [
+      "Theseus wächst bei seiner Mutter auf, erfährt, dass Aigeus sein Vater ist",
+      "Auf dem Weg nach Athen besiegt er Räuber wie Prokrustes",
+      "Medea versucht, ihn zu vergiften; Aigeus erkennt ihn rechtzeitig",
+      "Ariadne gibt Theseus das Wollknäuel für das Labyrinth"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vermutungen, warum sich Aigeus Vorwürfe macht (Z.1–10)",
+    "Ausdrücke sammeln, die Aigeus' Befürchtungen bestätigen (Z.11–25)",
+    "Frage in Z.10 anhand S.100 beantworten",
+    "Namensherkunft Ägäis (S.72)"
+   ],
+   "fortsetzungsgeschichte": "Medea (L41) kehrt in der Sachinfo-Szene (Kasten) wieder; Theseus war in L40 Argonaut (S.92); Minotaurus/Labyrinth verbinden zu L38. Text endet tragisch (Tod des Aegeus).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Doppelten Dativ erkennen und übersetzen",
+    "Futur-II-Sätze (ēvēnerit) verstehen",
+    "Mythos Theseus/Aegeus erzählen",
+    "Zusammenhang Ägäis–Aigeus erklären"
+   ],
+   "gelesene_seiten": [
+    100,
+    103
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 43,
+   "seiten": "110-113",
+   "aufbau": [
+    "S.110 Sachinformation 'Ödipus – dem Schicksal kann man nicht entrinnen' mit Kasten 'Ödipus ist ratlos' und Abschnitt Orakel von Delphi",
+    "S.111 Wortschatz und Grammatik (nicht erfasst)",
+    "S.112 Übungen (nicht erfasst)",
+    "S.113 Lesetext 'Was König Ödipus aufdeckte'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Was König Ödipus aufdeckte",
+     "seite": 113,
+     "textsorte": "Erzählung (Mythos, zusammenfassend)",
+     "inhalt": "Ödipus flieht vor dem Orakel nach Theben, erschlägt unterwegs im Streit unwissentlich seinen Vater Laios und befreit Theben von der Sphinx. Er wird König und heiratet Iokaste. Eine Seuche zwingt ihn, das Orakel zu befragen; er entdeckt seine Schuld. Iokaste erhängt sich, Ödipus blendet sich und verlässt mit Antigone die Stadt.",
+     "personen": [
+      "Ödipus",
+      "Laios",
+      "Iokaste",
+      "Kreon",
+      "Sphinx",
+      "Antigone"
+     ],
+     "ort_zeit": "Theben, Mythos",
+     "zeilen": 21,
+     "woerter_latein": 195,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 18,
+     "laengster_satz_woerter": 24,
+     "grammatik_im_text": [
+      "Ablativus absolutus/Partizipialausdrücke ca. 8 (Iocastā audiente, Lāiō occīsō, quibus rēbus cōgnitīs, Oedipode regente, Antigonā dūcente …)",
+      "PPA/PPP-Attribute",
+      "ut-Sätze 3",
+      "cum-Sätze 3",
+      "AcI 4"
+     ],
+     "neu_in_diesem_text": [
+      "Partizipialkonstruktionen (PC, Abl. abs.)"
+     ],
+     "vorgriffe": [
+      "Abl. abs. ist Kernthema des Textes (ab L43)"
+     ],
+     "belegstellen_kurz": [
+      "Iocastā audiente",
+      "Antigonā fīliā dūcente"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 6,
+      "art": "Wortangaben (praedīcere, rota, vexāre, pestis, perēmptor, migrāre)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Dichte Partizipialkonstruktionen (ca. 8 auf 21 Zeilen), lange Satzgefüge, aber Handlung bekannt."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Ödipus – dem Schicksal kann man nicht entrinnen",
+     "seite": 110,
+     "themen": [
+      "Warnendes Orakel",
+      "Aussetzung des Kindes",
+      "Orakel von Delphi"
+     ],
+     "kernfakten": [
+      "Orakel warnt Laios vor dem Sohn, der ihn töten werde",
+      "Ödipus wächst in Korinth auf und wird vom Orakel erschüttert (Kasten)",
+      "Pythia spricht im Trancezustand zweideutige Sprüche",
+      "Aufgaben: Kindesaussetzung bei Ödipus, Paris, Romulus, Moses vergleichen"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Partizipialausdrücke finden und Verhältnis der Personen erschließen",
+    "Zweiten Orakelspruch (Z.15–16) übersetzen und erklären",
+    "ut final oder konsekutiv in Z.6 entscheiden",
+    "Bild beschreiben, ggf. Änderungsvorschläge"
+   ],
+   "fortsetzungsgeschichte": "Ablösung vom Argonauten-/Theseus-Kreis: neuer Stoffkreis (Ödipus/Theben); Kapiteleinstieg S.108–109 bereitet vor; Theben/Antigone setzen sich in L44 fort.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Partizipialkonstruktionen (Abl. abs.) erkennen und sinnvoll übersetzen",
+    "Ödipus-Mythos in Hauptzügen erzählen",
+    "Orakel/Delphi erklären"
+   ],
+   "gelesene_seiten": [
+    110,
+    113
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 44,
+   "seiten": "114-117",
+   "aufbau": [
+    "S.114 Sachinformation 'An welches Recht soll man sich halten?' mit Kasten Antigone/Ismene",
+    "S.115 Wortschatz und Grammatik (nicht erfasst)",
+    "S.116 Übungen (nicht erfasst)",
+    "S.117 Lesetext 'Antigones Entscheidung'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Antigones Entscheidung",
+     "seite": 117,
+     "textsorte": "Dialog (Verhör)",
+     "inhalt": "Ein Wächter bringt Antigone zu Kreon, weil sie den verbotenen Bruder bestattet hat. Sie gesteht offen, beruft sich auf göttliches Recht, Kreon beharrt auf Staatsgesetz und kündigt Strafe an.",
+     "personen": [
+      "Kreon",
+      "Antigone",
+      "Wächter"
+     ],
+     "ort_zeit": "Theben, Mythos",
+     "zeilen": 21,
+     "woerter_latein": 195,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 42,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "Ablativus absolutus ca. 10 (Tē vetante, proeliō factō, Nōbīs spectantibus, mē invītō, Polynīce auctōre …)",
+      "AcI ca. 3",
+      "Fragesätze ca. 6",
+      "Plusquamperfekt (cōgnōveram, ēdideram)",
+      "Futur Passiv (servābuntur)"
+     ],
+     "neu_in_diesem_text": [
+      "Ablativus absolutus (Vertiefung, auch ohne Partizip: nominaler Abl. abs.)"
+     ],
+     "vorgriffe": [
+      "nominaler Abl. abs. (Polynīce auctōre, Eteocle duce)"
+     ],
+     "belegstellen_kurz": [
+      "Mē vīvō",
+      "Hostēs nōn cernō"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (quōmodo, vetāre, lacerāre)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Gleiche Länge wie L43, aber Dialog mit sehr kurzen Sätzen; Abl. abs. gehäuft."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "An welches Recht soll man sich halten?",
+     "seite": 114,
+     "themen": [
+      "Bruderzwist in Theben",
+      "Kreons Verbot",
+      "Antigone als Tragödie"
+     ],
+     "kernfakten": [
+      "Eteokles und Polyneikes streiten um die Herrschaft und töten sich",
+      "Kreon verbietet die Bestattung des Polyneikes",
+      "Antigone steht zwischen göttlichem Recht und Gesetz des Staates",
+      "Sophokles' Tragödie 'Antigone' als literarische Fassung"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Passende Ausdrücke aus dem Wächterbericht zum Bild (Z.4–8)",
+    "Vermutung zu Antigones Verteidigung (Z.11–21)",
+    "Aussage 'Dem Gesetz ist bedingungslos zu gehorchen' bewerten",
+    "Recherche, wie sich Antigone dem Urteil entzieht"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung von L43 (Familie des Ödipus); Antigone kehrt aus L43 wieder; Text endet offen (Strafe angekündigt).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Ablativus absolutus (auch nominal) erkennen und übersetzen",
+    "Einen Dialog mit Rollenwechsel erfassen",
+    "Den Konflikt Antigone–Kreon (Recht vs. Staat) darstellen"
+   ],
+   "gelesene_seiten": [
+    114,
+    117
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 45,
+   "seiten": "124-127",
+   "aufbau": [
+    "S.124 Sachinformation 'Alexander – der Große?' mit Kasten 'Was wünscht sich ein Philosoph von Alexander?' und Abschnitt Hellenismus",
+    "S.125 Wortschatz und Grammatik (nicht erfasst)",
+    "S.126 Übungen (nicht erfasst)",
+    "S.127 Lesetext 'Will Alexander zu viel?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Will Alexander zu viel?",
+     "seite": 127,
+     "textsorte": "Rede mit Erzählung",
+     "inhalt": "Am Hyphasis-Fluss in Indien hält der General Koinos vor dem Heer eine Rede: Die Soldaten haben Erstaunliches vollbracht, sind aber erschöpft, und bitten den König um Rückkehr. Das Heer jubelt, Koinos fürchtet den Zorn des Königs. Alexander schweigt, zieht sich zurück, gibt nach zwei Tagen nach, will aber zwölf Altäre als Denkmal errichten und den Rückweg per Schiff zum Ozean antreten.",
+     "personen": [
+      "Alexander",
+      "Koinos",
+      "Soldaten"
+     ],
+     "ort_zeit": "Indien/Hyphasis, 326 v. Chr.",
+     "zeilen": 20,
+     "woerter_latein": 188,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 22,
+     "laengster_satz_woerter": 19,
+     "grammatik_im_text": [
+      "ut-/nē-Sätze ca. 9",
+      "cum-Sätze (Konjunktiv) ca. 3",
+      "Ablativus absolutus (cunctīs mīlitibus coāctīs, classe aedificātā, nihil dīcēns)",
+      "Irrealis/Potentialis (pergerēmus, sī possēmus)",
+      "Konj. Perfekt (incenderim, vēnerimus)",
+      "Futur I (pergēmus, nāvigātis)"
+     ],
+     "neu_in_diesem_text": [
+      "Wiederholung/Vertiefung Konjunktiv + Abl. abs."
+     ],
+     "vorgriffe": [
+      "Irreale Bedingung (Wunsch/Möglichkeit) vgl. Bestand"
+     ],
+     "belegstellen_kurz": [
+      "Ōrō tē, rēx",
+      "Imperō, ut ad Indum"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (rēgia, bīduum, vetāre, ūsque ad)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Rede mit dichten ut/nē-Sätzen und Abl. abs.; Satzgefüge länger als in L43/L44."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Alexander – der Große?",
+     "seite": 124,
+     "themen": [
+      "Eroberungszug bis Indien",
+      "Diogenes und Alexander",
+      "Hellenismus"
+     ],
+     "kernfakten": [
+      "Alexander folgt mit 20 Jahren seinem Vater Philipp II. auf den Thron",
+      "Er besiegt die Perser unter Dareios und dringt bis Indien vor",
+      "Am Hyphasis zwingen ihn seine Truppen zur Umkehr; er stirbt 323 v. Chr. mit 33 in Babylon",
+      "Griechische Kultur wird Weltsprache (Hellenismus; Alexandria)",
+      "Diogenes und die Kyniker leben bedürfnislos"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Leistungen der Soldaten als Begriffe sammeln (Z.1–10)",
+    "Prädikate zum Thema Fortbewegung nach Modus und Tempus bestimmen (Z.11–20)",
+    "virtūs bei Alexander",
+    "Belege, dass Alexander nachgibt, aber Herr der Lage bleibt (Z.17–20)",
+    "Iskander-Miniatur deuten"
+   ],
+   "fortsetzungsgeschichte": "Neuer Stoffkreis (Weltgeschichte: Alexander bis Augustus) – Kapiteleinstieg S.122–123 bereitet vor; keine Figur aus L44 kehrt wieder.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Alexanders Feldzug in Etappen schildern",
+    "ut- und nē-Nebensätze in einer Rede übersetzen",
+    "Abl. abs. in Reden erkennen"
+   ],
+   "gelesene_seiten": [
+    124,
+    127
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 46,
+   "seiten": "128-131",
+   "aufbau": [
+    "S.128 Sachinformation 'Der Aufstieg des Gaius Iulius Caesar' mit Kasten 'Warum Caesar in Spanien weinte'",
+    "S.129 Wortschatz und Grammatik (nicht erfasst)",
+    "S.130 Übungen (nicht erfasst)",
+    "S.131 Lesetext 'Caesar im Land der Wunder'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Caesar im Land der Wunder",
+     "seite": 131,
+     "textsorte": "Dialog (Szene)",
+     "inhalt": "Kleopatra lässt sich im Sack zu Caesar tragen, um den Streit mit ihrem Bruder zu entscheiden. Caesar staunt über ihre Schönheit, Kleopatra schildert den Machtkampf und bittet um Hilfe. Caesar fragt nach der Gegenleistung; Kleopatra verspricht, ihm die Wunder Ägyptens, vor allem die Pyramiden, zu zeigen.",
+     "personen": [
+      "Caesar",
+      "Kleopatra",
+      "Apollodor"
+     ],
+     "ort_zeit": "Alexandria, 48 v. Chr.",
+     "zeilen": 20,
+     "woerter_latein": 186,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 34,
+     "laengster_satz_woerter": 16,
+     "grammatik_im_text": [
+      "Ablativus absolutus ca. 7 (Apollodōrō dēpōnente, imperātōre spectante, Pompēiō occīsō, deīs testibus, mē auctōre, mē duce, rēgnō restitūta)",
+      "Futur II (reddituum erit, restitūta erō)",
+      "ut-Sätze ca. 4",
+      "cum-Sätze ca. 3",
+      "Genitiv bei Adjektiven (memor, cōnscius, ignārus, cupidus)",
+      "AcI 2"
+     ],
+     "neu_in_diesem_text": [
+      "Futur II",
+      "Genitiv bei Adjektiven (memor, cupidus, ignārus)"
+     ],
+     "vorgriffe": [
+      "Abl. abs. mit Substantiv + Substantiv (mē duce) vorher eingeführt?"
+     ],
+     "belegstellen_kurz": [
+      "Per Venerem!",
+      "mīrācula Aegyptī"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (saccus, rēctē, mīrāculum, simulācrum)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Szene mit hoher Dichte an Abl.-abs.-Formen und neuem Genitiv bei Adjektiven; Handlung gut vorstellbar."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Der Aufstieg des Gaius Iulius Caesar",
+     "seite": 128,
+     "themen": [
+      "Karriere, Triumvirat, Gallien",
+      "Spanien und Alexander-Statue",
+      "Rubikon und Bürgerkrieg"
+     ],
+     "kernfakten": [
+      "Caesar stammt aus patrizischer Familie und ist 59 v. Chr. Konsul",
+      "Mit Pompeius und Crassus bildet er ein Bündnis",
+      "In acht/zehn Jahren erobert er Gallien; sein Buch 'De bello Gallico' ist auch Werbung in eigener Sache",
+      "Er überschreitet den Rubikon; Bürgerkrieg, Sieg bei Pharsalos, Verfolgung des Pompeius nach Ägypten"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Ausdrücke gewinnen, warum Caesar Per Venerem ruft (Z.1–11)",
+    "Ausdrücke zu Ägypten als Land der Wunder (Z.12–20)",
+    "Kleopatras falsche Einschätzung Caesars (Z.10–11)",
+    "Weltwunder auf Karte S.122f"
+   ],
+   "fortsetzungsgeschichte": "Springt von Alexander zu Caesar (neuer Held); Kleopatra wird in L47 (Caesar als Diktator) und L49 (Tod) erwähnt; Weltwunder verbinden mit Kapiteleinstieg. Ende offen (Caesar: Interesse an der Zukunft).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Abl. abs. mit Substantiv/Partizip übersetzen",
+    "Genitiv bei Adjektiven erkennen",
+    "Futur II übersetzen",
+    "Caesars Aufstieg bis Ägypten schildern"
+   ],
+   "gelesene_seiten": [
+    128,
+    131
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 47,
+   "seiten": "132-135",
+   "aufbau": [
+    "S.132 Sachinformation 'Caesar überschreitet Grenzen' mit Kasten 'Was ist die beste Staatsform? (Cicero)' und 'Caesar als Diktator'",
+    "S.133 Wortschatz und Grammatik (nicht erfasst)",
+    "S.134 Übungen (nicht erfasst)",
+    "S.135 Lesetext '„Brutus, schläfst du?“'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "„Brutus, schläfst du?“",
+     "seite": 135,
+     "textsorte": "Brief (Appell)",
+     "inhalt": "Lucius Pontius Aquila schreibt dem Brutus und wirft ihm vor zu schlafen, während Caesar als Diktator auf Lebenszeit mit Krone und Purpurtoga wie ein König auftritt. Er listet die drohenden Ehren, die Beziehung zu Kleopatra und Caesars Streben nach Königtum auf und beschwört Brutus, Rom von dem Tyrannen zu befreien.",
+     "personen": [
+      "Lucius Pontius Aquila (Briefschreiber)",
+      "Marcus Iunius Brutus",
+      "Caesar",
+      "Kleopatra"
+     ],
+     "ort_zeit": "Rom, Frühjahr 44 v. Chr.",
+     "zeilen": 24,
+     "woerter_latein": 191,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 26,
+     "laengster_satz_woerter": 20,
+     "grammatik_im_text": [
+      "Fragesätze ca. 9 (Fragepronomina, Quō nōmine…?)",
+      "indirekte Fragesätze (num tē fugiat, quid Caesar habeat, utrum … an, quantā cupiditāte … incēnsus sit) ca. 6",
+      "Irrealis der Gegenwart (sī vērus essēs … dubitārēs)",
+      "ut-Sätze 2",
+      "Futur I (afficient, ōrnābunt)",
+      "unpersönlich Caesarem pudet"
+     ],
+     "neu_in_diesem_text": [
+      "indirekte Fragesätze mit Konjunktiv",
+      "Irrealis der Gegenwart"
+     ],
+     "vorgriffe": [
+      "unpersönliches Verb pudet"
+     ],
+     "belegstellen_kurz": [
+      "Tū autem dormīs!",
+      "Līberā nōs ā tyrannō!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (tyrannus, umquam, lūxuria)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Rhetorisch aufgebauter Brief mit Wiederholung (Tū autem dormīs); indirekte Fragen und Irrealis machen ihn syntaktisch schwer."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Caesar überschreitet Grenzen",
+     "seite": 132,
+     "themen": [
+      "Bürgerkrieg",
+      "Staatsform der Republik nach Cicero",
+      "Caesar als Diktator"
+     ],
+     "kernfakten": [
+      "Caesar verletzt als Konsul und Prokonsul Regeln",
+      "Überschreitung des Rubikon löst Bürgerkrieg aus",
+      "Cicero beschreibt die Republik als Mischverfassung",
+      "Caesar trägt goldenen Kranz und Purpurtoga, holt Kleopatra nach Rom – Eindruck eines Monarchen"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Begriffe, die Caesar beschreiben (S.132 und Abbildung) Z.1–16",
+    "Positive/negative Begriffe, Gefahr aus Sicht des Pontius (Z.17–24)",
+    "Sprachliche Mittel des innerlich aufgewühlten Briefschreibers",
+    "Überzeugungskraft der Argumente",
+    "Caesar als Populist",
+    "Gefahren starker Männer (Gruppengespräch)"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung von L46 (Caesar und Kleopatra, Kranz/Toga); L48 greift Brutus/Attentat auf; Kapitel Weltgeschichte.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Indirekte Fragesätze erkennen und übersetzen",
+    "Irrealis der Gegenwart",
+    "Argumentation eines Briefes zusammenfassen",
+    "Caesars Weg zum Diktator beschreiben"
+   ],
+   "gelesene_seiten": [
+    132,
+    135
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 48,
+   "seiten": "136-139",
+   "aufbau": [
+    "S.136 Sachinformation 'Ein Attentat und seine Folgen' mit Kasten 'Caesars Geist erscheint seinem Mörder Brutus' und 'Cicero, ein geistiger Brandstifter?'",
+    "S.137 Wortschatz und Grammatik (nicht erfasst)",
+    "S.138 Übungen (nicht erfasst)",
+    "S.139 Lesetext 'Cicero – der wahre Mörder Caesars?'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Cicero – der wahre Mörder Caesars?",
+     "seite": 139,
+     "textsorte": "Rede (Verteidigung/Angriff)",
+     "inhalt": "Cicero weist im Senat Antonius' Vorwurf zurück, er habe das Attentat angestiftet: Brutus habe nur seinen Namen gerufen. Er gesteht moralische Teilnahme ein, wendet sich aber gegen Antonius, der das Diadem am Luperkalienfest Caesar angeboten habe; Caesar lehnte es ab, das Volk jubelte, Antonius habe Caesar dienen wollen.",
+     "personen": [
+      "Cicero",
+      "Antonius",
+      "Brutus",
+      "Caesar"
+     ],
+     "ort_zeit": "Rom, nach 44 v. Chr.",
+     "zeilen": 24,
+     "woerter_latein": 184,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 23,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "indirekte Fragen/utrum…an ca. 3",
+      "Ablativus absolutus ca. 5 (Caesare occīsō, populō spectante, auctōre)",
+      "cum-Sätze (Konjunktiv) ca. 4",
+      "ut-Sätze 4",
+      "Konjunktiv Perfekt (fuerim, errēs)",
+      "Tempuswechsel Imperfekt/Perfekt (Z.14–21)"
+     ],
+     "neu_in_diesem_text": [
+      "Tempus als Gliederungsmittel (Methode S.151 nimmt später Bezug)",
+      "rhetorische Stilmittel (Wortstellung Aliīs…nēminī)"
+     ],
+     "vorgriffe": [
+      "Tempusgliederung wird erst auf S.151 methodisch aufgegriffen"
+     ],
+     "belegstellen_kurz": [
+      "Ō tempora, ō mōrēs (Aufgabe)",
+      "Tū servus esse vīs"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (tyrannus, rōstra, diadēma)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Rede mit rhetorischer Gestaltung; Satzlängen mäßig, aber starke inhaltliche Anforderung."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Ein Attentat und seine Folgen",
+     "seite": 136,
+     "themen": [
+      "Iden des März",
+      "Antonius' Leichenrede",
+      "Cicero und die Verschwörer"
+     ],
+     "kernfakten": [
+      "Brutus u. a. töten Caesar am 15. März 44 v. Chr. im Senat",
+      "Antonius wiegelt das Volk mit der Leichenrede auf",
+      "Cicero distanziert sich, wird aber verdächtigt",
+      "Kasten: Caesars Geist kündigt Brutus Philippi an"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Wer sagte was (Z.1–13)",
+    "Königsdiadem bei Caesar und Antonius (Z.14–24)",
+    "Wirkung der Wortstellung Aliīs … nēminī",
+    "Gegensatz im letzten Satz",
+    "Tempora als Gliederung Z.14–21",
+    "Ō tempora, ō mōrēs übersetzen/Recherche"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung von L47 (Brutus, Caesar als König); führt in L49 (Philippi, Antonius, Octavian); Ciceros Rede zeigt Antonius als Gegenspieler.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Eine politische Rede gliedern",
+    "Tempora als Gliederungssignale deuten",
+    "Das Attentat und Ciceros Rolle erzählen"
+   ],
+   "gelesene_seiten": [
+    136,
+    139
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 49,
+   "seiten": "140-143",
+   "aufbau": [
+    "S.140 Sachinformation 'Das Ende der Bürgerkriege' mit Kasten 'Getuschel beim Triumphzug' und 'Der Beginn der Kaiserzeit'",
+    "S.141 Wortschatz und Grammatik (nicht erfasst)",
+    "S.142 Übungen (nicht erfasst)",
+    "S.143 Lesetext 'Der Triumph des Augustus'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der Triumph des Augustus",
+     "seite": 143,
+     "textsorte": "Dialog (zwei Zuschauerinnen)",
+     "inhalt": "Zwei Freundinnen sehen Octavians Triumphzug: Bilder des Kriegsgottes, Beute wie Nashorn, Löwen, Krokodil, Gefangene und ein Bild der toten Kleopatra. Sie bewundern am Ende Caesar Octavian auf dem Vierergespann, den Friedensbringer.",
+     "personen": [
+      "Fannia",
+      "Annia",
+      "Octavian/Augustus",
+      "Kleopatra"
+     ],
+     "ort_zeit": "Rom, 29 v. Chr.",
+     "zeilen": 24,
+     "woerter_latein": 174,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 41,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Ablativus absolutus ca. 4 (Bellō sublātō, classe perditā, potentiā ablātā, marītō victō)",
+      "cum + Konj. (rettulerit)",
+      "indirekte Frage (quis sit)",
+      "Relativsätze ca. 5",
+      "PPA/PPP-Attribute (afferentis, allātum)",
+      "Internationalismen (rhīnocerōs, obeliscus, crocodīlus, vīpera)"
+     ],
+     "neu_in_diesem_text": [
+      "Konsolidierung Abl. abs./Konj."
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Iō, triumphe!",
+      "Est pulcher ut Sōl!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (leō, iō triumphe, toga purpurea, corōna/laurea)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kürzester Text im Abschnitt: sehr kurze Dialogsätze, viele Internationalismen, entlastende Hilfen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Das Ende der Bürgerkriege",
+     "seite": 140,
+     "themen": [
+      "Philippi, Actium",
+      "Triumph Octavians",
+      "Beginn der Kaiserzeit"
+     ],
+     "kernfakten": [
+      "Brutus verliert bei Philippi; Antonius und Octavian teilen die Macht",
+      "Octavian siegt bei Actium (31 v. Chr.); Kleopatra und Antonius begehen Selbstmord",
+      "Triumph mit Beute und Schaubildern; Janustempel wird geschlossen",
+      "27 v. Chr. erhält er den Titel Augustus; er nennt sich princeps"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Abfolge der Schaustücke zusammenstellen (Z.1–24)",
+    "Caesar im Text meint Octavian (Z.20–24)",
+    "Annias unterbrochener Satz zu den Ianus-Toren",
+    "Tagebucheintrag eines Ägypters",
+    "Bildvergleich Kupferstich/Text"
+   ],
+   "fortsetzungsgeschichte": "Schließt L48 (Attentat, Philippi) ab; Kleopatra aus L46/L47 stirbt hier; leitet zu L50 (Augustus und Frieden) über.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Den Verlauf der Bürgerkriege bis Actium skizzieren",
+    "Abl. abs. in einfachen Dialogsätzen erkennen",
+    "Rolle des Augustus als princeps erklären"
+   ],
+   "gelesene_seiten": [
+    140,
+    143
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  },
+  {
+   "band": 2,
+   "lektion": 50,
+   "seiten": "144-147",
+   "aufbau": [
+    "S.144 Sachinformation 'Ein Goldenes Zeitalter?' mit Kasten 'Die Taten des Augustus – in Stein gemeißelt' und 'Die Augustusstatue von Primaporta'",
+    "S.145 Wortschatz und Grammatik (nicht erfasst)",
+    "S.146 Übungen (nicht erfasst)",
+    "S.147 Lesetext 'Wenn Mars das sähe!'"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wenn Mars das sähe!",
+     "seite": 147,
+     "textsorte": "Beschreibung (Bauwerk) mit Erzählung",
+     "inhalt": "Ein Besucher beschreibt den Mars-Ultor-Tempel auf dem Augustusforum: Giebelfiguren, Statuen großer Römer, das Viergespann mit der Aufschrift pater patriae. Augustus soll den Tempel im Bürgerkrieg gelobt haben; Mars würde im Inneren Schwert Caesars, Feldzeichen und eine Gruppe aus Mars, Venus und Amor sehen und über die Pax Augusta lächeln.",
+     "personen": [
+      "Mars",
+      "Augustus",
+      "Aeneas",
+      "Romulus",
+      "Numa"
+     ],
+     "ort_zeit": "Rom, Augustusforum, 2 v. Chr.",
+     "zeilen": 22,
+     "woerter_latein": 190,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 20,
+     "laengster_satz_woerter": 25,
+     "grammatik_im_text": [
+      "irreale Bedingungssätze (Mārs sī dēscenderet … probāret) ca. 4",
+      "Partizipien (positae, factus, scrīptum, ferēns, dūcēns, auferentis)",
+      "Relativsätze ca. 5",
+      "AcI",
+      "Futur II (ēvēnerit)",
+      "Ablativ der Beschreibung/Ort"
+     ],
+     "neu_in_diesem_text": [
+      "Irrealis der Gegenwart (Konj. Impf. in Bedingungssatz)",
+      "Zusammenfassung der Partizipien"
+     ],
+     "vorgriffe": [
+      "Irrealis (schon in L47 gesehen)"
+     ],
+     "belegstellen_kurz": [
+      "Mārs, sī ipse dēscenderet",
+      "pater patriae"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 6,
+      "art": "Wortangaben (globus, īnfirmus, quadrīgae, marmor, dīvus, clam)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Längster Satz des Bandabschnitts (Eingangsperiode mit Irrealis); Beschreibungstext, wenig Dialog, viele Eigennamen/Sachwörter."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Ein Goldenes Zeitalter?",
+     "seite": 144,
+     "themen": [
+      "Pax Augusta",
+      "Forum Augustum, Bauprogramm",
+      "Augustus von Primaporta"
+     ],
+     "kernfakten": [
+      "Friedenszeit unter Augustus gilt als glücklich, obwohl die Republik nur dem Namen nach bestand",
+      "Rückgabe der Feldzeichen durch die Parther als politischer Erfolg",
+      "Augustus 'fand eine Stadt aus Ziegeln vor und hinterließ eine aus Marmor'",
+      "Statue von Primaporta: Panzerrelief mit Göttern und Feldzeichenrückgabe"
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Ortsangaben zusammenstellen und Tempelteile benennen (Z.1–9)",
+    "Teile des Textes, die das Relief beschreiben (Z.10–22)",
+    "Gegenstände auf den Abbildungen zeigen",
+    "Kultbildgruppe interpretieren",
+    "Rolle des Kriegsgottes unter der pax Augusta"
+   ],
+   "fortsetzungsgeschichte": "Abschluss des Kapitels Alexander–Augustus: Octavian aus L49 ist nun Augustus; Caesars Schwert/Rache (L47/L48) wird als Anlass des Tempels genannt.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Irreale Bedingungssätze der Gegenwart erkennen und übersetzen",
+    "Ein Bauwerk anhand eines lateinischen Beschreibungstextes verorten",
+    "Pax Augusta und Machtsicherung des Augustus erklären"
+   ],
+   "gelesene_seiten": [
+    144,
+    147
+   ],
+   "unsicher": "Satzzahlen und Maximallängen sind Schätzwerte (Segmentierung von Doppelpunkten/Reden ist Auslegungssache); Wortzahlen gezählt aus vergrößerten Ausschnitten, Fußnotenziffern und Überschrift nicht mitgezählt."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 2,
+   "abschnitt": "Mythen, die die Welt erklären",
+   "seiten": "84",
+   "art": "Grundwissen",
+   "inhalt": "Vier Kästen fassen die Mythen von Pluto/Proserpina (Ursprungsmythen), Europa, Dädalus und Orpheus auf Deutsch zusammen. Jeder Kasten endet mit einem Rechercheauftrag.",
+   "kernpunkte": [
+    "Ursprungsmythen erklären Naturerscheinungen",
+    "Europa-Mythos spiegelt Kulturtransfer (Alphabet über Phönizier)",
+    "Dädalus: Grenzen des Erfindergeistes",
+    "Orpheus: Kann Musik Grenzen überwinden? (Orphiker, Seelenwanderung)"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "„Nichts bleibt, wie es ist!“ – Ovid, der Meister der Verwandlungen",
+   "seiten": "85",
+   "art": "Sonstiges",
+   "inhalt": "Wissen und Vertiefen: Quizfragen (warum Krähen schwarz sind, warum Spinnen spinnen) zu Ovids Metamorphosen; Gruppenrecherche zu sechs Verwandlungsfiguren mit Bildzuordnung und Quizerstellung. Kein lateinischer Text.",
+   "kernpunkte": [
+    "Ovid als Erzähler von Verwandlungsmythen",
+    "Mythen als Erklärungen für Naturphänomene",
+    "Aufgaben 1–4: Recherche, Quiz, Perdix, eigene Ursprungssage"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Übersetzungstechniken – deine Werkzeuge für alle Fälle",
+   "seiten": "86",
+   "art": "Methode",
+   "inhalt": "Stellt drei Übersetzungstechniken vor: Konstruktionsmethode, Wortblock-Methode und Wort-für-Wort-Methode, jeweils mit Einsatzbedingung und Beispielsatz aus dem Orpheus-Stoff.",
+   "kernpunkte": [
+    "Konstruktionsmethode: vom Prädikat her Satzglieder abfragen",
+    "Wortblock-Methode: zusammengehörige Wortblöcke bilden (Subjekte, PC, Wendungen)",
+    "Wort-für-Wort: provisorische Übersetzung in lat. Reihenfolge mit Artikeln",
+    "Anwendungsauftrag am Wiederholungstext S.89 Z.1–6"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Lektionen 36–39 Üben und Vertiefen",
+   "seiten": "87-88",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungsseiten zu L36–39 (ut/nē/cum, PPP, Dativ, Fremdwörter, Wörterheim, quod-Sätze). Übungsnummern nicht einzeln erfasst; kein Lesetext.",
+   "kernpunkte": [
+    "Wiederholung von Konjunktiv-Nebensätzen (ut, nē, cum)",
+    "Wortschatz: Wortfelder, Präfix re-, Fremdwörter",
+    "Üb. 13 Wörterheim: Kasus-Zuordnung"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Narziss und Echo",
+   "seiten": "89",
+   "art": "Zusatztext",
+   "inhalt": "Lesen und Vertiefen zu L36–39: Die Nymphe Echo, der Jupiter diente, verliert durch Juno ihre Redefähigkeit bis auf das Nachsprechen letzter Wörter und verliebt sich in Narziss, der sie abweist; sie zerfällt bis auf ihre Stimme.",
+   "kernpunkte": [
+    "Metamorphose-Erzählung (Ursprung des Echos)",
+    "Aufgaben a–f: Vermutungen, Missverständnis Z.18–20, wörtliche Rede, Überschriften, Narzissus-Verwandlung (S.85)"
+   ],
+   "lesetext": {
+    "titel": "Narziss und Echo",
+    "seite": 89,
+    "textsorte": "Erzählung mit Rede",
+    "inhalt": "Echo hält Juno durch Schwatzen auf, damit Jupiter entkommen kann. Zur Strafe kann sie nur noch letzte Wörter wiederholen. Sie verliebt sich in Narziss, antwortet mit seinen Rufen, wird aber zurückgestoßen und vergeht vor Kummer.",
+    "personen": [
+     "Echo",
+     "Juno",
+     "Jupiter",
+     "Narziss"
+    ],
+    "ort_zeit": "Wald, Mythos",
+    "zeilen": 23,
+    "woerter_latein": 182,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 25,
+    "laengster_satz_woerter": 18,
+    "grammatik_im_text": [
+     "cum-Sätze ca. 6",
+     "ut/nē-Sätze ca. 5",
+     "Passiv-Konjunktiv (retineretur, afficeretur)",
+     "irrealer Bedingungssatz (nisi Iovem adiuvissem … carerem) 1"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholungstext zu L36–39 (keine neue Grammatik)"
+    ],
+    "vorgriffe": [
+     "Irrealis der Vergangenheit/Gegenwart"
+    ],
+    "belegstellen_kurz": [
+     "Fuit quondam Echo nympha",
+     "Vae mihi!"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 7,
+     "art": "Wortangaben (nympha, silva, amor, iussū, novissimus, lūdere, vae mihi)",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Wiederholungs-/Zusatztext auf dem Niveau von L38/39 mit mehr direkter Rede."
+   }
+  },
+  {
+   "band": 2,
+   "abschnitt": "Mythen – Geschichten von Reisenden und Abenteurern (Kapiteleinstieg)",
+   "seiten": "90-91",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite mit Karte von Ägäis und Schwarzem Meer, auf der Routen der Argonauten (Hin- und Rückfahrt), des Odysseus, Agamemnons und Iphigenies eingezeichnet sind; Bilder a–e zu Achill, Löwentor Mykene, Iphigenie, Phrixos, Goldenem Vlies. Kurzer deutscher Einführungstext und Aufgaben 1–3 (Mindmap im Verlauf der Kapitel).",
+   "kernpunkte": [
+    "Mythen handeln von ersten Seefahrern, Entdeckungen, Reichtümern, Kriegen",
+    "Mythen sind erfunden, haben aber oft wahren Kern",
+    "Aufgaben: Trojanischer Krieg wiederholen, Argonauten-/Iphigenie-Routen, Schaubild Personenverbindungen"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Von Seefahrten und anderen Entdeckungen",
+   "seiten": "104",
+   "art": "Grundwissen",
+   "inhalt": "Zwei Kästen (Jason und Medea; Theseus – der Held Athens) und ein Text zum Weiterwirken antiker Mythen mit Motiv-Blasen (Retter, Seher, Monster, Zauberwesen, Irrfahrten, Aufgaben). Fünf Aufgaben, davon Gruppenarbeit zu modernen Vorbildern.",
+   "kernpunkte": [
+    "Argonauten: Jason, Medea, Goldenes Vlies",
+    "Theseus: Heldentaten und Königtum",
+    "Antike Motive in Märchen, Romanen, Filmen, Spielen"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Helden gesucht! So wird ein Text zum Erlebnis",
+   "seiten": "105",
+   "art": "Methode",
+   "inhalt": "Anleitung zur szenischen Interpretation lateinischer Texte in vier Schritten (Text erschließen, Rollen verteilen und vorbereiten, spielen, auswerten), angewandt auf L41.",
+   "kernpunkte": [
+    "Rollenfragen: Wo lebt die Figur, was sagt/wie spricht sie, Kleidung, Haltung, Gefühle",
+    "Spiel auf Deutsch oder Latein, eigene Ideen erlaubt",
+    "Evaluation im Gespräch"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Lektionen 40–42 Üben und Vertiefen",
+   "seiten": "106",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungen 1–10 (Wortfeld Wissen/Erkennen, ipse, doppelter Akkusativ, Dativ des Zwecks, Ortsangaben, PPP-Reihen). Kein Lesetext.",
+   "kernpunkte": [
+    "Wiederholung ipse, doppelter Akk., Dativ des Zwecks"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Theseus bei den Amazonen",
+   "seiten": "107",
+   "art": "Zusatztext",
+   "inhalt": "Theseus ist König von Athen, folgt Herkules gegen die Amazonen, verliebt sich in Antiope und raubt sie nach Athen, weil sie ihm nicht freiwillig folgt; ihre Mutter führt ein Heer gegen Athen.",
+   "kernpunkte": [
+    "Zusatztext zu L40–42, Aufgaben a–e (Eigenschaften, Vase, Richtungsangaben, Eigenschaften des Helden)"
+   ],
+   "lesetext": {
+    "titel": "Theseus bei den Amazonen",
+    "seite": 107,
+    "textsorte": "Erzählung mit kurzer Rede",
+    "inhalt": "Theseus gilt als guter König, sucht aber Abenteuer und kämpft mit Herkules gegen die Amazonen. Er verschont die Amazonenprinzessin Antiope, die er schön findet, bietet ihr die Ehe an, wird abgewiesen und entführt sie. Die Amazonenkönigin zieht mit Heer gegen Athen.",
+    "personen": [
+     "Theseus",
+     "Antiope",
+     "Herkules",
+     "Amazonenkönigin"
+    ],
+    "ort_zeit": "Athen/Asien, Mythos",
+    "zeilen": 24,
+    "woerter_latein": 178,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 18,
+    "laengster_satz_woerter": 26,
+    "grammatik_im_text": [
+     "cum-Sätze ca. 5",
+     "Ortsangaben ohne Präposition (Athenis, Athenas)",
+     "Partizipien (commōtus, captus)",
+     "Futur I (faciam)"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholung zu L40–42"
+    ],
+    "vorgriffe": [
+     "PPP als Prädikativ/Attribut (amōre commōtus, captus)"
+    ],
+    "belegstellen_kurz": [
+     "Veni uxor mecum!",
+     "Abi ex oculis meis"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 2,
+     "art": "Wortangaben (ferus, rēgīna)",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Auf dem Niveau der Lektionstexte, etwas weniger dicht."
+   }
+  },
+  {
+   "band": 2,
+   "abschnitt": "Erkenne dich selbst! – Der Ödipus-Mythos (Kapiteleinstieg)",
+   "seiten": "108-109",
+   "art": "Einstieg",
+   "inhalt": "Bilderdoppelseite mit sechs Stationen des Ödipus-Lebenswegs (Sphinx-Rätsel, toter König, Wanderer, Paar mit Baby, Orakel, Frau und Kinder) und Fragen 'Wer ist dieser Mann?'. Aufträge vor und nach der Bearbeitung von L43–44.",
+   "kernpunkte": [
+    "Rätsel der Sphinx",
+    "Orakel von Delphi, Selbsterkenntnis",
+    "Vermutungen vor, Überarbeitung nach L43–44"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Die thebanischen Sagen",
+   "seiten": "118",
+   "art": "Grundwissen",
+   "inhalt": "Zwei Kästen zu Ödipus und Antigone sowie ein Abschnitt 'Eine Tragödie – was ist das eigentlich?' mit Schaubild (Hochgestellte Person, Fehler/Irrtum, Wende vom Glück ins Unglück, Katastrophe, Mitleid und Schrecken; Epidauros, Sophokles, Aristoteles).",
+   "kernpunkte": [
+    "Ödipus bestraft sich selbst",
+    "Antigone gegen Kreons Verbot",
+    "Merkmale der antiken Tragödie nach Aristoteles"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Übersetzen mit Pfiff (I): Wortbedeutungen",
+   "seiten": "119",
+   "art": "Methode",
+   "inhalt": "Zwei Filter für gute Übersetzungen: Grundbedeutung aus dem Lernwortschatz abrufen, dann treffende Bedeutung im Kontext finden. Aufgaben zu 'machen'/'sein' und freier Wiedergabe.",
+   "kernpunkte": [
+    "Filter 1: Grundbedeutung",
+    "Filter 2: Synonyme im Kontext",
+    "Anwendung auf L43 und den Text S.121"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Lektionen 43–44 Üben und Vertiefen",
+   "seiten": "120",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungen 1–6 zu Abl. abs. (Sinnrichtungen kausal/temporal/konzessiv in der 'Ablabs'-Sphinx), PPA/PPP, Wortschatz. Kein Lesetext.",
+   "kernpunkte": [
+    "Ablativus absolutus: Sinnrichtungen",
+    "PPP-Fremdwörter"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Kolonos – Die letzte Zuflucht für Ödipus",
+   "seiten": "121",
+   "art": "Zusatztext",
+   "inhalt": "Ödipus findet mit Antigone im Hain von Kolonos Zuflucht, Theseus gewährt Schutz; Polyneikes bittet seinen Vater vergeblich um Hilfe gegen Eteokles.",
+   "kernpunkte": [
+    "Lesen und Vertiefen zu L43–44, Aufgaben a–d (Personen, Aristoteles-Kriterien, Gedicht von Treitschke)"
+   ],
+   "lesetext": {
+    "titel": "Kolonos – Die letzte Zuflucht für Ödipus",
+    "seite": 121,
+    "textsorte": "Erzählung mit Reden (zwei Abschnitte mit deutscher Zwischenüberleitung)",
+    "inhalt": "Der blinde Ödipus erreicht den heiligen Hain, bekennt sich vor Theseus zu seinen Taten und bittet um Ruhe. Polyneikes bittet um Hilfe, Ödipus lehnt ab; Antigone bittet vergeblich. Polyneikes bittet Antigone, ihn zu bestatten.",
+    "personen": [
+     "Ödipus",
+     "Antigone",
+     "Theseus",
+     "Polyneikes"
+    ],
+    "ort_zeit": "Kolonos bei Athen, Mythos",
+    "zeilen": 21,
+    "woerter_latein": 188,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 27,
+    "laengster_satz_woerter": 16,
+    "grammatik_im_text": [
+     "Ablativus absolutus ca. 6",
+     "PPA",
+     "AcI",
+     "Futur I"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholung L43–44"
+    ],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Hic est locus sacer",
+     "Concede precibus filii"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 6,
+     "art": "Wortangaben (nemus, collis, situs, sacer, migrāre, cōnspectus)",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Wiederholungstext, Niveau wie L43/L44."
+   }
+  },
+  {
+   "band": 2,
+   "abschnitt": "Ehrgeiz, Macht, Weltruhm – Von Alexander bis Augustus (Kapiteleinstieg)",
+   "seiten": "122-123",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite mit antiker Weltkarte (Europa, Libya, Asia, Indien) und Bildern: Caesar-Büste, Brutus-Denar, Antonius-Aureus, Kleopatra-Kopf, Issos-Schlacht-Mosaik; die sieben Weltwunder als rote Punkte. Vier Aufgaben (Karte vergleichen, Alexanders Route, Zeitstrahl, Weltwunder-Übersicht).",
+   "kernpunkte": [
+    "Weltbild der Antike",
+    "Neues Kapitel: Alexander bis Augustus",
+    "Personen: Caesar, Brutus, Antonius, Kleopatra, Alexander"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Macht macht Geschichte",
+   "seiten": "148",
+   "art": "Grundwissen",
+   "inhalt": "Fünf Kästen fassen Alexander, Caesar, Caesars Ermordung, Ende der Bürgerkriege und Pax Augusta auf Deutsch zusammen; Aufgaben 1–5 mit Vergleichs-, Recherche- und Präsentationsaufträgen.",
+   "kernpunkte": [
+    "Alexander: Hellenismus; Diogenes",
+    "Caesar: Gallien, Rubikon, Diktator",
+    "Ermordung und Folgen für die Republik",
+    "Actium, Kaiserzeit, Pax Augusta",
+    "Aufg. 5: digitale Präsentation zur Kunst der augusteischen Zeit"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Endlich Frieden!",
+   "seiten": "149",
+   "art": "Sonstiges",
+   "inhalt": "Wissen und Vertiefen zur Ara Pacis (Tellus-Relief) und zur Säkularfeier unter Augustus mit der Horaz-Strophe 'Iam Fides et Pax …' samt Übersetzung; Aufgaben zu Wertbegriffen und zu Maecenas.",
+   "kernpunkte": [
+    "Ara Pacis feiert Wohlstand und Ruhe",
+    "Säkularfeier, Horaz' Säkularlied",
+    "Ein lateinisches Vierzeilen-Zitat (ca. 14 Wörter) mit deutscher Übersetzung, kein Lesetext"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Die Römer nördlich der Alpen",
+   "seiten": "150",
+   "art": "Sonstiges",
+   "inhalt": "Wissen und Vertiefen: Drusus und Tiberius erobern 15 v. Chr. das Alpenvorland; Kempten (Cambodunum) und Augsburg; Fotos kleiner Thermen und Epona-Relief; Gruppenarbeit zu Römermuseen (Glyptothek München).",
+   "kernpunkte": [
+    "Cambodunum/Kempten: Provinzstadt",
+    "Römische Götter und keltische Götter gleichgesetzt (Epona, Visucius, Cissonius)",
+    "Gruppenarbeit: Museumsbesuch vorbereiten"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Verstehendes Lesen als Schlüssel zum Erfolg (I): Tempora und Satzverknüpfungen",
+   "seiten": "151",
+   "art": "Methode",
+   "inhalt": "Zwei Lesetechniken: Schlüssel 1 Tempora (Plusquamperfekt/Futur II als Hinweise auf Vorgeschichte/Zukunft) und Schlüssel 2 Satzverknüpfungen (Konjunktionen, nōn modo … sed etiam). Anwendung auf S.153 Z.11–21.",
+   "kernpunkte": [
+    "Tempuswechsel deutet Handlungsebenen an",
+    "Satzverknüpfer strukturieren den Text",
+    "Beispiele aus L50"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Lektionen 45–50 Üben und Vertiefen",
+   "seiten": "152",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungen 1–9: Moduspaare, Fragepronomina, Übersetzungen (Alexander, Caesar), ferre-Geheimcodes, Graffiti auf Caesarstatue, Obelisk-Inschrift. Kein Lesetext.",
+   "kernpunkte": [
+    "Wiederholung Fragepronomina, cum-Sätze, ferre"
+   ]
+  },
+  {
+   "band": 2,
+   "abschnitt": "Varus – das Gespenst im Teutoburger Wald",
+   "seiten": "153",
+   "art": "Zusatztext",
+   "inhalt": "Der Legat Caecina sieht sich mit seinem Heer im Sumpf von Germanen eingeschlossen; im Traum erscheint ihm der tote Varus als Gespenst und warnt. Caecina fasst Mut, hält eine Rede und führt das Heer zum Rhein zurück.",
+   "kernpunkte": [
+    "Lesen und Vertiefen zu L45–50, Aufgaben a–e (Varusschlacht, Rollen der Redenden, Funktion der Geistererscheinung, Augustus' Ausspruch 'Quintili Vare, legiones redde!', Grabstein Caelius)"
+   ],
+   "lesetext": {
+    "titel": "Varus – das Gespenst im Teutoburger Wald",
+    "seite": 153,
+    "textsorte": "Erzählung mit Reden",
+    "inhalt": "Caecina und sein Heer sind im Sumpf von Arminius' Germanen umzingelt. Im Traum erscheint ihm Varus' Gespenst und warnt ihn vor dem gleichen Ende. Caecina schüttelt die Angst ab und erklärt im Heer, er fürchte nur die Erinnerung an Varus; das Heer überwindet das Sumpfgelände und kehrt zum Rhein zurück.",
+    "personen": [
+     "Caecina",
+     "Arminius",
+     "Varus (Gespenst)",
+     "Soldaten"
+    ],
+    "ort_zeit": "Germanien, ca. 15 n. Chr.",
+    "zeilen": 21,
+    "woerter_latein": 181,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 28,
+    "laengster_satz_woerter": 15,
+    "grammatik_im_text": [
+     "cum-Sätze ca. 5",
+     "ut-/nē-Sätze ca. 4",
+     "Konj. Perfekt (fuerim, metuam)",
+     "Abl. abs. (statim militibus coactis, impetu facto)",
+     "Futur I ca. 6 (volabis, redibimus, peribimus)",
+     "Irrealis nein",
+     "Indirekte Fragen (quis sim, quid metuam, quid iubeam)"
+    ],
+    "neu_in_diesem_text": [
+     "Wiederholung L45–50"
+    ],
+    "vorgriffe": [
+     "Konj. Perfekt in indirekter Frage (fuerim)"
+    ],
+    "belegstellen_kurz": [
+     "Vae tibi!",
+     "Non desperabo ante pugnam"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 7,
+     "art": "Wortangaben (palūs, lārva, appārēre, potius, vae, singulī, perīre)",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "Spannender Erzähltext auf Niveau der Lektionstexte, viele Futurformen und indirekte Fragen."
+   }
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Lateinische Wörter der gezählten Lesetexte L38–L50: 182, 186, 190, 190, 185, 195, 195, 188, 186, 191, 184, 174, 190 (Mittel ca. 187; Spanne 174–195). Zusatztexte: 182 (Narziss S.89), 178 (S.107), 188 (S.121), 181 (S.153).",
+   "Zeilenzahl: 22, 16, 28, 26, 25, 21, 21, 20, 20, 24, 24, 24, 22 – die Wortzahl bleibt trotz unterschiedlicher Zeilenzahl fast konstant (Layout, Dialogzeilen kürzer).",
+   "Satzlänge: gezählter längster Satz meist 11–26 Wörter; Dialogtexte (L41, L44, L49) haben die meisten, aber kürzesten Sätze (Schätzung 41–47 Sätze/Text, max. 11–16 Wörter), Erzähl-/Redetexte (L38, L40, L43, L45) weniger, längere Perioden (17–24 Wörter).",
+   "Hilfen: 2–7 Fußnoten je Lesetext (L41: 2, L44/L47/L48: 3, L49: 4, L50: 6, L38: 6, L39: 3), jeweils Wortangaben; jede Lektion hat eine deutsche Einleitung (kursiv) und 2–5 Arbeitsaufträge.",
+   "Grammatikschwerpunkte: L38–42 Konjunktiv-Nebensätze (ut/nē/cum), Dativ- und Akkusativ-Doppelungen, Futur; L43–44 Partizipialkonstruktionen/Abl. abs.; L45–50 Abl. abs. vertieft, indirekte Fragen, Irrealis, Genitiv bei Adjektiven.",
+   "Lesetexttypen: Erzählung, Dialog (L41, L44, L49), Rede (L45, L48), Brief (L47), Beschreibung (L50)."
+  ],
+  "spruenge": [
+   "L43: Abl. abs./Partizipialkonstruktionen mit ca. 8 Fällen auf 21 Zeilen – erster starker Anstieg der syntaktischen Dichte.",
+   "L45–L47: Rede-/Briefform mit langen ut/nē-Satzgefügen und indirekten Fragen (L47 hat mit 191 Wörtern und 24 Zeilen den dichtesten Satzbau).",
+   "L50: längste Satzperiode (Irrealis am Textanfang, Wortzahl der Anfangsperiode 25+).",
+   "Sachlich: Bruch bei L45 (Wechsel zu Weltgeschichte); inhaltlich viele Namen und Fachwörter."
+  ],
+  "meinung": [
+   "Meinung: Die Wortzahl pro Lesetext ist konstant bei ca. 185, die Schwierigkeit steigt deshalb vor allem über Syntax (Abl. abs., indirekte Fragen) und über Fachwortschatz, nicht über die Textlänge.",
+   "Meinung: L49 ist der leichteste Text (kurze Dialogsätze, Internationalismen), L43 und L47 sind die schwersten (Dichte Partizipien bzw. indirekte Fragen/Irrealis).",
+   "Meinung: Die Zusatztexte S.89, S.107, S.121, S.153 sind als Wiederholungstexte in der Länge gleich den Lektionstexten und machen die Lernlast je Lektion fast doppelt so hoch, wenn man sie mitliest."
+  ]
+ }
+}

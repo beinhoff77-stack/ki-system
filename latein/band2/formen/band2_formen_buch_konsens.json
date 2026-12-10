@@ -13220,7 +13220,7 @@
    "praesens": "persuādeō",
    "perfekt": "persuāsī",
    "ppp": "persuāsum",
-   "deutsch": "(m. ut) überreden; (m. Acl) überzeugen",
+   "deutsch": "(m. ut) überreden; (m. AcI) überzeugen",
    "eingerueckt": false,
    "status": "beide_gleich"
   },
@@ -14606,7 +14606,7 @@
    "praesens": "contendō",
    "perfekt": "contendī",
    "ppp": "contentum",
-   "deutsch": "sich anstrengen; kämpfen; eilen; (m. Acl) behaupten",
+   "deutsch": "sich anstrengen; kämpfen; eilen; (m. AcI) behaupten",
    "eingerueckt": true,
    "status": "beide_gleich"
   },

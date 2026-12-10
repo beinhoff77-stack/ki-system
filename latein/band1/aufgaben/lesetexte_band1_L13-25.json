@@ -1,0 +1,2260 @@
+{
+ "band": 1,
+ "bereich": "Lektionen 13-25, Buchseiten 72-149 (Lektionsseiten S und S+3 gelesen, alle Zwischenabschnitte 84-91, 116-123, 136-143 sowie 148-149 gesichtet; S+1/S+2 nicht ausgewertet)",
+ "lektionen": [
+  {
+   "band": 1,
+   "lektion": 13,
+   "seiten": "72-75",
+   "aufbau": [
+    "S. 72 Einstieg/Sachinformation 'Sei gegrüßt, Senator!' mit Relief, Tageszeit-Kasten und kurzem lateinischem Lesestück 'Eine geheime Botschaft für den großen Redner Cicero'",
+    "S. 73 Wortschatz und Grammatik (schon erfasst)",
+    "S. 74 Übungen (schon erfasst)",
+    "S. 75 Lesetext 'Was Rufus und Scintilla erlebt haben' mit Illustration, Fußnoten und drei Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Eine geheime Botschaft für den großen Redner Cicero",
+     "seite": 72,
+     "textsorte": "Kurzer Dialog / Brief-ähnliche Botschaft eines Klienten",
+     "inhalt": "Ein Klient meldet Cicero, Rom sei nach einem Brand auf dem Forum in großer Gefahr, ein Gladiator plane mit Freunden ein Verbrechen. Cicero soll mit einer Rede helfen. Cicero antwortet, er kenne das Verbrechen und die Täter, könne sie aber ohne Beweise nicht überführen; ohne Beweise sei seine Rede nur ein Märchen.",
+     "personen": [
+      "Klient",
+      "Cicero",
+      "Gladiator (erwähnt)"
+     ],
+     "ort_zeit": "Rom, Haus Ciceros bzw. Forum, nach einem Brand; Zeit Ciceros",
+     "zeilen": 5,
+     "woerter_latein": 62,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 11,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Präsens durchgehend",
+      "2 Imperative (Imperativ Sg.)",
+      "mehrere Ablative (periculo, scelere, indiciis) und Akkusative",
+      "posse mit Infinitiv (potes servare, possum convincere) ca. 3",
+      "Relativsatz (quae facio) 1"
+     ],
+     "neu_in_diesem_text": [
+      "keine Perfektformen; der Kurztext bereitet vor allem Wortschatz (indicium, oratio, convincere, componere) vor"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Sine indiciis verba ... non sunt oratio"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Wichtige Vokabeln im Text fett gedruckt, deutsche Überschrift",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Nur 62 Wörter, kurze Sätze im Präsens; Wortschatz ist gefettet. Nur die Gedankenführung (kein Beweis, keine Rede) verlangt Textverständnis."
+    },
+    {
+     "titel": "Was Rufus und Scintilla erlebt haben",
+     "seite": 75,
+     "textsorte": "Szenischer Dialog mit Rede und Gegenrede, dann Erzählung",
+     "inhalt": "Marcus und Quintus fragen Rufus und Scintilla, wie sie Cratinus entkommen sind. Die beiden berichten, Cratinus sei sofort aus den Thermen nach Hause geeilt, eine Frau habe Rufus aufgehalten und so sei die Flucht geglückt. Marcus will dem Vater alles erzählen; Quintus mahnt zu warten, weil noch viele Klienten da sind. Als diese gegangen sind, berichten die Freunde Cicero. Er lobt ihre Hilfe für Rom, kann Cratinus aber mangels Beweisen noch nicht überführen, und nimmt Tiro mit, um eine Rede vorzubereiten.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Rufus",
+      "Scintilla",
+      "Cicero",
+      "Tiro",
+      "Cratinus (erwähnt)",
+      "Klienten",
+      "Frau im Haus (erwähnt)"
+     ],
+     "ort_zeit": "Haus Ciceros (Atrium), am Morgen nach den Ereignissen der Vorlektionen",
+     "zeilen": 27,
+     "woerter_latein": 187,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 36,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Perfektformen ca. 22 (v-Perfekt servavistis, properavit, salutavit, cupivi; u-Perfekt potui, debuimus; Perfekt esse/posse/prodesse: fuistis, fuit, affuistis, profuistis 2x, afuerunt, potuistis)",
+      "Präsens ca. 25",
+      "Imperative 3 (perge, Expectate, veni)",
+      "Relativsätze 4 (quae..., qui...)",
+      "Personalpronomina nos/vos/ego/mihi/tu ca. 8",
+      "posse/debere mit Infinitiv ca. 6",
+      "Fragen 4"
+     ],
+     "neu_in_diesem_text": [
+      "Perfekt aktiv (v-Perfekt, u-Perfekt)",
+      "Perfekt von esse und posse (fuistis, fuit, potui, potuistis)"
+     ],
+     "vorgriffe": [
+      "ut mit Indikativ im Sinn 'wie' (Z. 20) – nicht eigens im Bestand erfasst",
+      "quomodo 'wie' als Fragewort (Fußnote erklärt)"
+     ],
+     "belegstellen_kurz": [
+      "Ergo: Mulier eum salutavit",
+      "Eos sceleratos convincere cupivi"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (quomodo, thermae, cubiculum, infra, clam) mit Verweisen auf Seiten; Einleitungstext auf Deutsch; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "187 Wörter, kurze Sätze, aber erster Text mit gehäuftem Perfekt (22 Formen) und mehreren Sprecherwechseln; Mischung Perfekt/Präsens; Relativsätze ergänzen die Last."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Sei gegrüßt, Senator!",
+     "seite": 72,
+     "themen": [
+      "Senatoren",
+      "Klientel/Patron",
+      "salutatio",
+      "Tageseinteilung der Römer"
+     ],
+     "kernfakten": [
+      "Senatoren bildeten den obersten Rat; man musste ein wichtiges Staatsamt innegehabt haben und hatte Vorrechte (Ehrensitze, Tunika mit Purpurstreifen, rote Schuhe).",
+      "Jeden Morgen kamen Klienten zur Begrüßung (salutatio) ins Atrium des Patrons und warteten, bis sie nacheinander dran waren.",
+      "Klienten begleiteten den Patron aufs Forum, spendeten Beifall und halfen bei Wahlwerbung; beide Seiten profitierten.",
+      "Die Römer teilten den Tag in 12 Stunden, die je nach Jahreszeit unterschiedlich lang waren (längster Tag etwa 15 Std., kürzester etwa 9 Std.)."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Tempusgebrauch in den ersten 13 Zeilen herausarbeiten und zeigen, wo bisherige Erlebnisse besprochen werden",
+    "Warum Cicero die Kinder tadelt und lobt (Z. 14-27) begründen",
+    "Partnerarbeit: Cicero-Rede lateinisch beginnen und in der Lerngruppe vortragen",
+    "Sachseite: Redensart 'Manus manum lavat' erklären, Probleme der Patron-Klient-Beziehung entwickeln, Zeitangabe 'zur 2. Stunde' erklären"
+   ],
+   "fortsetzungsgeschichte": "Direkter Anschluss an die Vorlektion: Marcus, Quintus, Rufus und Scintilla sind Kinder und Freunde, die dem Verbrecher Cratinus entkommen sind (Handlungsstrang um Brand auf dem Forum). Cicero und Tiro treten wieder auf. Das Ende ist halboffen: Cicero will eine Rede vorbereiten, Cratinus ist noch nicht überführt.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Perfektformen der a-, e-, i- und konsonantischen Konjugation an Stamm, Signal und Endung erkennen und übersetzen (z. B. servavit, audivistis).",
+    "Das Perfekt von esse und posse bilden und übersetzen (fuimus, potuit).",
+    "Präsens und Perfekt in einem Text auseinanderhalten und mit Präteritum/Perfekt übersetzen.",
+    "Erklären, was ein Senator, Patron und Klient war und wie die salutatio ablief.",
+    "Einen etwa 190 Wörter langen Dialog mit Perfekt und Fußnoten zusammenfassen."
+   ],
+   "gelesene_seiten": [
+    72,
+    75
+   ],
+   "unsicher": "Satzzahlen und Maximallänge geschätzt (Redeeinleitungen/Auslassungspunkte). Zählung der Wörter gilt inkl. Sprecherangaben. Perfektzahl ca."
+  },
+  {
+   "band": 1,
+   "lektion": 14,
+   "seiten": "76-79",
+   "aufbau": [
+    "S. 76 Einstieg/Sachinformation 'Nicht immer aus Liebe. Die Ehe bei den Römern' mit Fresko, Kasten 'Ciceros Geschenk für Marcus und Quintus' (lat. Lesestück) und Abschnitt 'Die Hochzeit'",
+    "S. 77 Wortschatz und Grammatik (schon erfasst)",
+    "S. 78 Übungen (schon erfasst)",
+    "S. 79 Lesetext 'Tante Pomponia ist sauer' mit Illustration, Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ciceros Geschenk für Marcus und Quintus",
+     "seite": 76,
+     "textsorte": "Kurzer Dialog",
+     "inhalt": "Cicero will den Jungen zum Dank für die Rettung Roms ein Geschenk machen. Als Marcus fragt, was es ist, sagt er: ein Essen. Quintus freut sich, denn er hat großen Hunger. Cicero bremst ihn, denn gegessen wird nicht in der Stadt, sondern im Haus von Pomponia und Tullius.",
+     "personen": [
+      "Cicero",
+      "Marcus",
+      "Quintus"
+     ],
+     "ort_zeit": "Rom, Haus Ciceros, im Anschluss an die Rettung vor dem Verbrecher",
+     "zeilen": 8,
+     "woerter_latein": 68,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 14,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Perfekt servavistis, timuistis, sustinuistis (3)",
+      "Präsens ca. 10",
+      "posse/debere/cupere mit Infinitiv",
+      "Dativ (vobis, nobis, hospitibus) ca. 4",
+      "nonne-Frage 1"
+     ],
+     "neu_in_diesem_text": [
+      "Perfekt in der 2. Person Plural (zur Wiederholung aus L13)"
+     ],
+     "vorgriffe": [
+      "Fragepartikel nonne (laut Bestand erst L23)"
+     ],
+     "belegstellen_kurz": [
+      "Nonne cenam amatis?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Vokabeln im Text fett; Fragen im Anschluss",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "68 Wörter inklusive Sprecherkürzel (61 ohne), kurze Rede und Gegenrede; wenig Neues."
+    },
+    {
+     "titel": "Tante Pomponia ist sauer",
+     "seite": 79,
+     "textsorte": "Dialog / szenische Erzählung",
+     "inhalt": "Marcus und seine Eltern kommen auf das Landgut von Quintus' Vater Tullius, wo das Floralienfest vorbereitet wird. Pomponia, Tullius' Frau, lehnt es ab, mit den Gästen zu essen, und erklärt, sie fühle sich als Gast, nicht als Hausherrin. Tullius erklärt, er habe den Sklaven das Essen anbefohlen, doch es habe ihr nicht gepasst. Cicero versucht zu vermitteln und erinnert daran, dass auch Götter streiten, was Marcus zu einem peinlichen Versprecher bringt. Tullius ermahnt zum Schweigen und zum Feiern.",
+     "personen": [
+      "Pomponia (Tante)",
+      "Tullius (Onkel)",
+      "Marcus",
+      "Terentia",
+      "Cicero",
+      "Sklaven (erwähnt)"
+     ],
+     "ort_zeit": "Landgut des Tullius, Floralienfest; Römische Zeit",
+     "zeilen": 25,
+     "woerter_latein": 187,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 40,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Formen von velle/nolle/malle ca. 20 (volo, vis, vult, volumus, vultis, volunt, nolumus, malo, mavult, noli, nolite 3x, Perfekt volui-/malui/nolui/voluisti/voluerunt)",
+      "Perfekt ca. 9 außer velle (imperavi, placuit 2x, ...)",
+      "Imperative ca. 10 (Roga, Venite, Salvete, sumite, Narra, Noli, Nolite)",
+      "Dativ ca. 8 (servis, Pomponiae, hospitibus, Romanis, nobis ...)",
+      "Infinitive abhängig von velle ca. 12",
+      "Fragen ca. 9 (Cur..., Quid..., nonne 3x, num 1x)"
+     ],
+     "neu_in_diesem_text": [
+      "Präsensformen von velle, nolle, malle",
+      "Imperativ von nolle (noli, nolite)",
+      "Perfekt von velle, nolle, malle"
+     ],
+     "vorgriffe": [
+      "nonne (Z. 15, 18, 19) und num (Z. 10) als Fragepartikeln – laut Bestand erst in L23",
+      "ut credo (Z. 3) mit Indikativ 'wie ich glaube' – nicht eigens im Bestand"
+     ],
+     "belegstellen_kurz": [
+      "Nolo, Tulli!",
+      "Nolite multa verba facere!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 5,
+      "art": "Wortangaben (vae, agere, certare, celebrare, interdum) und Einleitung auf Deutsch; Zeilenzählung in 5ern; Eigennamenverzeichnis wird für Aufgabe b verwiesen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Gleiche Länge wie L13 (187 Wörter); viele Formen unregelmäßiger Verben und eine lebhafte Rede-Gegenrede-Struktur. Die Satzlängen bleiben kurz, der Humor am Ende hilft beim Verstehen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Nicht immer aus Liebe. Die Ehe bei den Römern",
+     "seite": 76,
+     "themen": [
+      "Ehe",
+      "Stellung der Frau",
+      "Hochzeit",
+      "Brautschleier und Hochzeitsbräuche"
+     ],
+     "kernfakten": [
+      "Römische Mädchen heirateten früh; der Ehepartner wurde von den Eltern nach Macht und Besitz der Familie bestimmt.",
+      "Die Ehefrau war rechtlich dem Mann untergeordnet, hatte aber im Haus eine starke Stellung als 'Hausfrau' mit Aufsicht über die Hausklaven und das Gastmahl.",
+      "Eine verheiratete vornehme Frau (matrona) wie Terentia konnte eigenes Vermögen haben und unterstützte ihren Mann auch in öffentlichen Aufgaben.",
+      "Hochzeit: feuerfarbener Brautschleier, Prozession ins neue Heim, Braut wird über die Schwelle getragen, Formel 'Ubi tu Gaius, ibi ego Gaia', anschließend Festmahl; nubere heißt eigentlich 'sich verhüllen'."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Das Paar auf dem Fresko beschreiben und mit den Textinformationen vergleichen; aus Sicht eines Römers bzw. einer Römerin zur freien Partnerwahl in Deutschland Stellung nehmen",
+    "Vor dem Lesen: herausarbeiten, was Pomponia genau nicht will und warum (Z. 1-12)",
+    "Informationen über das Floraliafest sammeln (Z. 13-25) und das Eigennamenverzeichnis nutzen",
+    "Pomponias Verhalten beurteilen und dabei Terentias Erklärung einbeziehen",
+    "Anhand von Ciceros Aussage erklären, wie sich ein Römer das Verhältnis der Götter zueinander vorstellt"
+   ],
+   "fortsetzungsgeschichte": "Marcus und seine Eltern verlassen nach den Ereignissen in der Stadt Rom für einen Landausflug zu Quintus' Vater Tullius. Neue Figuren sind Tullius und Pomponia; Rufus und Scintilla treten nicht auf. Der Text endet als geschlossene Szene mit Tullius' Mahnung, das Fest zu feiern, der Verbrecher-Strang ruht.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Präsensformen von velle, nolle und malle bilden und übersetzen (volo, vis, vult, ...).",
+    "Verneinten Imperativ mit noli/nolite bilden und übersetzen.",
+    "Perfekt von velle/nolle/malle (voluit, noluimus) erkennen.",
+    "Einen Text mit unregelmäßigen Verben und wiederholten Sprecherwechseln auf Deutsch zusammenfassen.",
+    "Wichtiges zur römischen Ehe und Hochzeit nennen."
+   ],
+   "gelesene_seiten": [
+    76,
+    79
+   ],
+   "unsicher": "Sätze und längster Satz geschätzt; Zählung inkl. Sprecherkürzel (S.76: 68, ohne 61). Formen von velle/nolle/malle ca. gezählt (±2). 'Landgut Tullius' Vater von Quintus: laut Einleitungstext des Buches."
+  },
+  {
+   "band": 1,
+   "lektion": 15,
+   "seiten": "80-83",
+   "aufbau": [
+    "S. 80 Einstieg/Sachinformation 'Eine Reise in das griechische Italien' mit Tempelfoto, Kasten 'Eine Reise zu Ciceros Villa bei Cumae' (lat. Lesestück) und Abschnitt 'Rom - caput mundi'",
+    "S. 81 Wortschatz und Grammatik (schon erfasst)",
+    "S. 82 Übungen (schon erfasst)",
+    "S. 83 Lesetext 'Auf dem Weg in eine andere Welt' mit Illustration, 4 Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Eine Reise zu Ciceros Villa bei Cumae - der Grammaticus gibt Informationen",
+     "seite": 80,
+     "textsorte": "Lehrerdialog / Frage-Antwort-Szene",
+     "inhalt": "Der Grammaticus (Lehrer) erklärt den Kindern, dass sie nahe Cumae an den Vesuv reisen. Marcus weiß, dass Cumae die erste griechische Kolonie in Italien war. Der Lehrer erzählt, ein berühmter Mann habe einst Griechen nach Italien geführt, wo sie eine Stadt gründeten und ihre Bräuche pflegen. Zuletzt weist er darauf hin, dass der Sage nach unter dem Vesuv Giganten wohnen, und fragt, was die Kinder darüber wissen.",
+     "personen": [
+      "Grammaticus",
+      "Marcus",
+      "Quintus",
+      "Giganten (erwähnt)"
+     ],
+     "ort_zeit": "Unterwegs/Haus in Rom, Zeit Ciceros",
+     "zeilen": 8,
+     "woerter_latein": 72,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 13,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Präsens ca. 10",
+      "Perfekt: fuit, placuit (2)",
+      "Infinitive ca. 5 (facere, ducere, condere)",
+      "Relativ/Fragesätze ca. 3"
+     ],
+     "neu_in_diesem_text": [
+      "Perfekt zur Wiederholung; Erzählung einer Vorgeschichte (Gründung von Cumae)"
+     ],
+     "vorgriffe": [
+      "placuit mit Infinitiv ('es gefiel, zu führen') – im Bestand nicht eigens erfasst",
+      "ut narrant Graeci (ut = wie)"
+     ],
+     "belegstellen_kurz": [
+      "Iter ad Vesuvium facere paratis"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (primus) und fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "72 Wörter, aber Satzbau mit Infinitiven und Perfekt; kurze Dialogteile."
+    },
+    {
+     "titel": "Auf dem Weg in eine andere Welt",
+     "seite": 83,
+     "textsorte": "Dialog und Erzählung (Reise)",
+     "inhalt": "Marcus, seine Eltern und Quintus fahren im Pferdewagen zu Ciceros Villa am Vesuv. Marcus fragt, warum Griechen in Italien siedelten; Cicero erklärt, Apollo habe die Griechen nach Orakelsprüchen hergeführt, und sie hätten Städte, Theater und Tempel gebaut, bis die Römer sie unterwarfen. Plötzlich bleibt der Wagen stehen, weil eine seltsame Frau in der Straße steht und warnt, Giganten hätten sich bewegt und sie habe Flammen und Stimmen aus der Unterwelt gesehen und gehört. Cicero geht weiter, Marcus fragt, wer die Frau war; Cicero lacht und vermutet, es sei die Sibylle.",
+     "personen": [
+      "Marcus",
+      "Quintus",
+      "Cicero",
+      "Terentia (Eltern erwähnt)",
+      "unbekannte Frau (Sibylle)",
+      "Griechen (erwähnt)",
+      "Apollo"
+     ],
+     "ort_zeit": "Straße zwischen Rom und Cumae in Richtung Vesuv, römische Zeit (Cicero)",
+     "zeilen": 25,
+     "woerter_latein": 181,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 38,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Perfekt ca. 24 (s-Perfekt sumpserunt/dixit/duxit, v-Perfekt invaserunt/audivi, Dehnungsperfekt venistis/vidi, Reduplikation condiderunt, ohne Veränderung comprehendi, Perfekt von esse fuit)",
+      "Präsens ca. 25",
+      "Imperative ca. 2 (da, ...)",
+      "Dativ ca. 5 (eis, oraculis, nobis, potentiae)",
+      "Relativsätze ca. 2 (quos colere potuerunt)",
+      "Fragen ca. 9"
+     ],
+     "neu_in_diesem_text": [
+      "Reduplikationsperfekt und s-Perfekt",
+      "Dehnungsperfekt und Perfekt ohne Veränderung (zum Beispiel fecit, comprehendit)"
+     ],
+     "vorgriffe": [
+      "Reflexivpronomen se (Z. 18) – laut Bestand erst L20",
+      "nonne (Z. 15) und num (Z. 5) – erst L23",
+      "quis als Interrogativ (Z. 23)"
+     ],
+     "belegstellen_kurz": [
+      "Graeci oraculis dei paruerunt",
+      "Gigantes se moverunt!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (procul, invadere, oraculum, fortasse); deutscher Einleitungstext; Zeilenzählung in 5ern; Begriffsaufgabe a vor dem Lesen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Etwas kürzer als L13/L14 (181 Wörter), aber die Perfektbildungen sind jetzt vielfältig (s-, Reduplikations-, Dehnungsperfekt) und viele Plurale. Die Handlung ist durch Gegenreden und Zeilenaufträge gut gestützt."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Eine Reise in das griechische Italien",
+     "seite": 80,
+     "themen": [
+      "Magna Graecia",
+      "Kolonien",
+      "griechischer Einfluss",
+      "Straßennetz",
+      "Rom als Hauptstadt der Welt"
+     ],
+     "kernfakten": [
+      "Magna Graecia nannten die Römer Süditalien samt Sizilien; dort gründeten Griechen seit dem 8./7. Jh. v. Chr. Kolonien wie Neapel, Tarent und Syrakus.",
+      "Eine Kolonie hatte alles einer griechischen Stadt: Tempel, Theater, Sportstätten.",
+      "Durch diese Kolonien kamen die Römer mit der griechischen Kultur in Kontakt; sie beeinflusste Rom stark, umgekehrt weniger.",
+      "Noch heute beeindrucken die Tempel von Paestum und Agrigent.",
+      "Rom hieß 'caput mundi'; ein ausgebautes Straßennetz (z. B. Via Appia nach Brundisium) verband es mit dem Reich."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Frage des Grammaticus beantworten, indem man nach den Giganten recherchiert",
+    "Das Sprichwort 'Alle Wege führen nach Rom' anhand der Seite und der Straßenkarte erklären",
+    "Vor dem Lesen: Begriffe Apollo, oraculum, condere aufnehmen und eine Vermutung zum Zusammenhang formulieren (Z. 1-13)",
+    "Mit Hilfe des Bildes Vermutungen über den Inhalt von Z. 14-25 entwickeln",
+    "Prüfen, ob die Frau wirklich die Sibylle war, und mit der Sibylle aus Lektion 4 vergleichen",
+    "Das Naturereignis benennen, das die Sage von den Giganten erklärt, und ähnliche Erklärungsversuche sammeln"
+   ],
+   "fortsetzungsgeschichte": "Die Familie Cicero mit Marcus und Quintus ist nun auf einer Fahrt zu Ciceros Villa am Vesuv, die Rahmenhandlung (Reise ins Süditalien) knüpft an den Landgut-Besuch in L14 an. Die Sibylle als Figur erinnert an Lektion 4. Offenes Ende: Cicero lacht, aber ein Vulkan-Motiv ist gelegt (Giganten, Flammen, Stimmen).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Verschiedene Perfektbildungen erkennen (s-Perfekt, Reduplikation, Dehnung, unverändert) und die Grundform zuordnen.",
+    "Perfekt- und Präsensformen in einem Dialog sicher auseinanderhalten.",
+    "Erklären, was Magna Graecia war und welchen Einfluss griechische Kolonien hatten.",
+    "Das Sprichwort 'Alle Wege führen nach Rom' mit der Straßenbaupolitik erklären.",
+    "Einen Text mit Orakel- und Sagenmotiven auf Deutsch zusammenfassen."
+   ],
+   "gelesene_seiten": [
+    80,
+    83
+   ],
+   "unsicher": "Satzzahlen und Maximallängen geschätzt; Zählung inkl. Sprecherangaben; Perfektzahl ca. Wortlaut der Quintus-Zeile S.80 (Fabulae ... colunt) nicht ganz sicher."
+  },
+  {
+   "band": 1,
+   "lektion": 16,
+   "seiten": "92-95",
+   "aufbau": [
+    "S. 92 Einstieg/Sachinformation 'Die Entstehung der Welt' mit Stammbaum der Götter, Kasten 'Ein Titan hilft den Menschen' (lat. Lesestück) und Abschnitt 'Woher kommt alles?'",
+    "S. 93 Wortschatz und Grammatik (schon erfasst)",
+    "S. 94 Übungen (schon erfasst)",
+    "S. 95 Lesetext 'Gegen den Willen der Götter' mit Gemälde, 2 Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ein Titan hilft den Menschen",
+     "seite": 92,
+     "textsorte": "Mythos-Erzählung mit kurzer direkter Rede",
+     "inhalt": "Die Götter schufen die Menschen aus Erde, kümmerten sich aber nicht um sie und lehrten sie nicht, Gefahren zu bewältigen. Der Titan Prometheus, ein Freund der Menschen, sieht, dass sie sich vor Flammen des Himmels und Wasser des Ozeans fürchten. Er beschließt, ihnen ein Geschenk aus dem Himmel zu bringen, mit dem sie ohne Angst leben können.",
+     "personen": [
+      "Prometheus",
+      "Götter",
+      "Menschen"
+     ],
+     "ort_zeit": "Urzeit des Mythos",
+     "zeilen": 7,
+     "woerter_latein": 67,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Perfekt ca. 8 (fecerunt, finxerunt, curaverunt, neglexerunt, docuerunt, fuit, dixit)",
+      "Präsens ca. 8",
+      "Infinitive ca. 4",
+      "Relativ/quia-Satz 1"
+     ],
+     "neu_in_diesem_text": [
+      "Mythos-Wortschatz (Titan, Prometheus, donum, timor)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Prometheus dixit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fette Vokabeln, deutsche Überschrift",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "67 Wörter, überwiegend Perfekt und Präsens; bereitet die Prometheus-Gestalt vor."
+    },
+    {
+     "titel": "Gegen den Willen der Götter",
+     "seite": 95,
+     "textsorte": "Mythenerzählung mit Rede und Gegenrede",
+     "inhalt": "Menschen hatten schon Kleidung, Häuser, Felder und Vieh, aber lebten elend und ohne Feuer, das Jupiter ihnen verweigerte. Prometheus raubte das Feuer vom Himmel und lehrte die Menschen, es zu bewahren. Jupiter ruft ihn zur Rede und lässt sich vom Sohn Vulcanus helfen. Die Götter wollen die Menschen bestrafen, Vulcanus formt aus Erde eine Frau, Minerva, Venus und Merkur geben ihr Gaben, sie heißt Pandora und trägt ein Gefäß voller Übel. Epimetheus durchschaut die List nicht, das Gefäß wird geöffnet.",
+     "personen": [
+      "Menschen",
+      "Prometheus",
+      "Jupiter",
+      "Vulcanus",
+      "Minerva",
+      "Venus",
+      "Mercurius",
+      "Pandora",
+      "Epimetheus"
+     ],
+     "ort_zeit": "Mythische Urzeit; Olymp und Erde",
+     "zeilen": 30,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 38,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Imperfekt ca. 22 (habebant, colebant, alebant, vivebamus, videbatis, eramus, poteramus, aderas, erat, erant, volebant)",
+      "Perfekt ca. 15 (rapuit, tradidit, docuit, arcessivit, reprehendit, finxit, dedit, duxit, intellexit, aperuit)",
+      "Relativsätze 4",
+      "Imperative 1 (Comprehende, da)",
+      "Dativ ca. 8"
+     ],
+     "neu_in_diesem_text": [
+      "Imperfekt (-ba-)",
+      "Imperfekt von esse und posse (eram, poteram)"
+     ],
+     "vorgriffe": [
+      "Num als Fragepartikel (Z. 14) und nonne (Z. 16) – laut Bestand erst L23",
+      "ut ... aderam 'wie' (Z. 23)"
+     ],
+     "belegstellen_kurz": [
+      "Homines iam vestes et tecta habebant",
+      "Comprehende Prometheum et da eum in vincula!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (negare, vas); Einleitung auf Deutsch; Zeilenzählung in 5ern; Zeilenaufträge",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "182 Wörter, 30 Zeilen; die Mischung aus Imperfekt (Zustandsbeschreibung) und Perfekt (Handlung) fordert Tempusbewusstsein; viele Götternamen; erster Text des Mythos-Kapitels."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Die Entstehung der Welt",
+     "seite": 92,
+     "themen": [
+      "Chaos, Gaia, Uranos",
+      "Titanen und Götter",
+      "Saturn, Rhea, Jupiter",
+      "Mythos als mündliche Überlieferung",
+      "Römische und griechische Götternamen"
+     ],
+     "kernfakten": [
+      "Nach dem griechischen Mythos entstand der Kosmos aus dem Chaos; Gaia (Erde) brachte Meer und Himmel (Uranos) hervor und mit Uranos die Giganten und Titanen.",
+      "Der Titan Saturn stürzte seinen Vater und verschlang aus Angst seine Kinder; Rhea rettete Jupiter, der den Vater stürzte und die Titanen in den Tartarus verbannte.",
+      "Die drei Brüder teilten die Herrschaft: Neptun Meer, Pluto Unterwelt, Jupiter Himmel und Oberherrschaft; die Erde gehörte gemeinsam.",
+      "Streit und Krieg gehörte unter Göttern dazu; sie waren unsterblich, aber sonst nicht besser als Menschen.",
+      "Der Mythos ist mündlich überlieferte Geschichte; Römer setzten griechische Götter mit eigenen gleich, viele haben griechische und lateinische Namen."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen: Prädikate im Imperfekt und im Perfekt außerhalb der wörtlichen Reden nennen und danach gliedern (Z. 1-18)",
+    "Namen der Götter und ihre Zuständigkeiten heraussuchen (Z. 19-30)",
+    "Aussage der Menschen in Z. 10-11 erklären",
+    "Prometheus und Menschen auf dem Gemälde beschreiben und mit dem Text vergleichen",
+    "Sachseite: Abstammung von Minerva, Merkur und Vulcanus recherchieren; die biblische Weltentstehung mit der griechisch-römischen vergleichen"
+   ],
+   "fortsetzungsgeschichte": "Neuer Erzählstrang: Marcus, Quintus und Cicero treten nicht mehr auf; es beginnt die Reihe von Mythen. Prometheus, Jupiter und Vulcanus tauchen auf; der Text endet offen (Pandoras Gefäß wird geöffnet) und leitet zu L17 (Götter gegen Menschen) über.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Imperfektformen an -ba- erkennen und mit Präteritum übersetzen.",
+    "Imperfekt von esse und posse bilden (eram, poteram).",
+    "Imperfekt (Zustand/Dauer) und Perfekt (Handlung) in einer Erzählung unterscheiden.",
+    "Den Prometheus-Mythos mit der Pandora-Episode in eigenen Worten nacherzählen.",
+    "Zuständigkeiten der Götter (Neptun, Pluto, Jupiter, Vulcanus, Minerva, Venus, Mercurius) nennen."
+   ],
+   "gelesene_seiten": [
+    92,
+    95
+   ],
+   "unsicher": "Wortlaut Z.30 (Pandora vas aperuit) wegen kleinem Druck nicht ganz sicher. Satzzahlen und Maximallängen geschätzt; Zählung inklusive aller Wörter, keine Sprecherangaben im Text."
+  },
+  {
+   "band": 1,
+   "lektion": 17,
+   "seiten": "96-99",
+   "aufbau": [
+    "S. 96 Einstieg/Sachinformation 'Götter und Menschen - ein schwieriges Verhältnis' mit Amphora, Kasten 'König Sisyphus und der Tod' (lat. Lesestück) und Abschnitt 'Strafen für Frevler'",
+    "S. 97 Wortschatz und Grammatik (schon erfasst)",
+    "S. 98 Übungen (schon erfasst)",
+    "S. 99 Lesetext 'Was haben die Götter gegen die Menschen?' mit Gemälde, 4 Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "König Sisyphus und der Tod",
+     "seite": 96,
+     "textsorte": "Mythos-Erzählung mit Rede",
+     "inhalt": "Sisyphus sagt, Götter lebten ewig, Menschen fürchteten den Tod und dienten ihm; er aber sei König und wolle weder dem Tod dienen noch den Göttern gehorchen. Als der Tod zu ihm kommt, überlistet er ihn und fesselt ihn. Dafür bestrafen die Götter ihn und quälen ihn bis heute im Tartarus.",
+     "personen": [
+      "Sisyphus",
+      "Mors (Tod)",
+      "Götter"
+     ],
+     "ort_zeit": "Mythische Zeit; Erde und Tartarus",
+     "zeilen": 6,
+     "woerter_latein": 56,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Präsens ca. 10 (vivunt, timent, debent, volo)",
+      "Perfekt 3 (superavit, tenuit, afficerunt)",
+      "Infinitive abhängig von debere/nolle/velle 5",
+      "Dativ (Morti) 3"
+     ],
+     "neu_in_diesem_text": [
+      "Dativ bei servire; Verknüpfung ut/autem; Kernwortschatz Götter und Menschen"
+     ],
+     "vorgriffe": [
+      "ut deos imperare ... volo: Konstruktion nicht eindeutig lesbar, kann AcI mit velle sein"
+     ],
+     "belegstellen_kurz": [
+      "Ego Morti servire nolo"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Wörter",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kurz (56 Wörter), Präsens und wenige Perfekte; Inhalt klar."
+    },
+    {
+     "titel": "Was haben die Götter gegen die Menschen?",
+     "seite": 99,
+     "textsorte": "Mythos-Dialog mit Rede und Gegenrede",
+     "inhalt": "Prometheus hängt zu Unrecht angeschmiedet am Kaukasus und klagt Jupiter an: Er habe den Menschen das Feuer gegeben, doch das sei kein Verbrechen; die Götter missgönnten den Menschen alles. Herkules kommt vorbei, er sucht die goldenen Äpfel der Hesperiden im Auftrag des Königs Eurystheus. Prometheus erklärt, Jupiter quäle ihn, und bittet Herkules um Befreiung, dafür könne er ihm den Ort der Äpfel verraten. Herkules lacht und befreit ihn.",
+     "personen": [
+      "Prometheus",
+      "Jupiter (angesprochen)",
+      "Hercules",
+      "Eurystheus (erwähnt)"
+     ],
+     "ort_zeit": "Kaukasus, mythische Zeit",
+     "zeilen": 28,
+     "woerter_latein": 186,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 38,
+     "laengster_satz_woerter": 10,
+     "grammatik_im_text": [
+      "AcI mit Infinitiv Präsens ca. 11 (z. B. me sceleratum esse, homines Olympum incendere velle, deos hominibus invidere, te amicum esse)",
+      "Dativ ca. 14",
+      "Dativus possessivus 2 (cui mores mali sunt, tibi magnam vim corporis esse)",
+      "Perfekt ca. 8",
+      "Imperative 4",
+      "Relativsätze 3",
+      "Fragen ca. 12"
+     ],
+     "neu_in_diesem_text": [
+      "AcI mit Infinitiv Präsens (Zeitverhältnis gleichzeitig)",
+      "Dativus possessivus (esse + Dativ)"
+     ],
+     "vorgriffe": [
+      "num (Z. 7, 12) und nonne (Z. 8, 14) als Fragepartikeln – laut Bestand erst L23",
+      "oportet mit AcI (Z. 11) – nicht im Bestand erfasst"
+     ],
+     "belegstellen_kurz": [
+      "Hercules sum, Iovis filius",
+      "Libera me a vinculis, amice!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (invidere, Vokativ Prometheu, malum, pendere); Einleitung auf Deutsch; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "186 Wörter; der AcI tritt gehäuft auf (jede dritte bis vierte Zeile) und verlangt neue Übersetzungstechnik; die Dialogform und die Fragen erleichtern aber den Gang."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Götter und Menschen - ein schwieriges Verhältnis",
+     "seite": 96,
+     "themen": [
+      "Götter im Alltag",
+      "Opfer und Gebet",
+      "Hochmut (Hybris)",
+      "Strafen in der Unterwelt"
+     ],
+     "kernfakten": [
+      "Griechen und Römer glaubten an viele Götter mit jeweils eigenem Zuständigkeitsbereich; Opfer und Gebete begleiteten viele Tätigkeiten des Alltags.",
+      "Man glaubte, dass man die Macht der Götter anerkennen und zeigen muss, sonst würden sie ihre Macht zum Schaden einsetzen (Jupiter Blitze, Neptun Seesturm).",
+      "Hochmut gegenüber den Göttern (Hybris) wurde bestraft; nach dem Tod konnten Strafen in der Unterwelt folgen.",
+      "Die Unterwelt wurde vom dreiköpfigen Hund Cerberus bewacht; berühmte Büßer waren Sisyphus, Tantalus und Prometheus (am Kaukasus, Adler frisst seine Leber)."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: 'Sisyphusarbeit' und 'Tantalusqualen' mit Hilfe des Eigennamenverzeichnisses erklären",
+    "Vor dem Lesen: Vermutungen, warum Prometheus sich ungerecht behandelt fühlt (Z. 1-15)",
+    "Herausarbeiten, von wem und warum Prometheus Besuch bekommt (Z. 16-30)",
+    "Diskussion: Hättet ihr in Herkules' Lage Prometheus auch befreit?",
+    "Aussage 'Deos autem hominibus invidere puto' begründen: Warum war diese Meinung in der Antike verbreitet?"
+   ],
+   "fortsetzungsgeschichte": "Fortführung des Prometheus-Mythos aus L16: Prometheus ist nun bestraft und an den Kaukasus geschmiedet. Neue Figur Herkules, der in L18/L19 weiterwirkt (Herkules-Zyklus, später Junos Hass). Die Szene endet mit der Befreiung, also abgeschlossen, aber mit offenem Strang zu Herkules' Aufgaben.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Einen AcI mit Infinitiv Präsens erkennen und mit dass-Satz übersetzen.",
+    "Den Dativus possessivus (esse + Dativ) mit 'haben' übersetzen.",
+    "Prometheus' Geschichte und Strafe in eigenen Worten erzählen.",
+    "Erklären, wie Griechen und Römer das Verhältnis zu den Göttern sahen (Hybris, Strafe).",
+    "Fragen-Wörter und Imperative in einem Dialog erkennen."
+   ],
+   "gelesene_seiten": [
+    96,
+    99
+   ],
+   "unsicher": "Z. 16-30 im Auftrag b, gedruckt aber nur 28 Zeilen sichtbar (Zählung 28). Satzzahlen/Maximallängen geschätzt. Lesestück S.96 'Ego ut deos imperare' leicht unsicher gelesen."
+  },
+  {
+   "band": 1,
+   "lektion": 18,
+   "seiten": "100-103",
+   "aufbau": [
+    "S. 100 Einstieg/Sachinformation 'Herkules - mehr als nur ein Muskelprotz?' mit Amphora, Kasten 'Der König im Fass' (lat. Lesestück) und Abschnitt 'Herkules damals und heute'",
+    "S. 101 Wortschatz und Grammatik (schon erfasst)",
+    "S. 102 Übungen (schon erfasst)",
+    "S. 103 Lesetext 'Wer hält den Himmel?' mit Reliefbild (Atlas-Metope), 3 Fußnoten und fünf Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Der König im Fass",
+     "seite": 100,
+     "textsorte": "Mythos-Erzählung (Zusammenfassung der Heldentaten)",
+     "inhalt": "König Eurystheus legt Herkules viele Arbeiten auf, er soll gegen wilde Ungeheuer kämpfen. Herkules löst sie furchtlos und bringt einige Tiere zu Eurystheus. Als er den erymanthischen Eber auf der Schulter heranträgt, springt der König vor Schreck in ein Fass.",
+     "personen": [
+      "Eurystheus",
+      "Hercules",
+      "Erymanthischer Eber"
+     ],
+     "ort_zeit": "Mythische Zeit, Hof des Eurystheus",
+     "zeilen": 7,
+     "woerter_latein": 68,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 9,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Perfekt ca. 11 (imposuit, suscepit, superavit, necavit, duxit, voluit, posuit, properavit, conspexit, abdidit, fugit)",
+      "Präsens: keine",
+      "Dativ (Herculi, Eurystheo) 2",
+      "Relativsatz (quae) 1",
+      "Reflexivpronomen se 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wortschatz der Heldentaten (labor, monstrum, necare)"
+     ],
+     "vorgriffe": [
+      "se abdidit (Reflexivpronomen laut Bestand L20)"
+     ],
+     "belegstellen_kurz": [
+      "Rex monstrum conspexit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln, deutscher Titel",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "68 Wörter, überwiegend Perfekt in kurzen Sätzen; bildhafter Schluss."
+    },
+    {
+     "titel": "Wer hält den Himmel?",
+     "seite": 103,
+     "textsorte": "Mythenerzählung mit Dialog",
+     "inhalt": "Herkules sucht die goldenen Äpfel der Hesperiden und trifft den Titan Atlas, der den Himmel auf den Schultern trägt, weil er einst gegen Jupiter kämpfte. Atlas sagt, er könne die Äpfel holen, wenn Herkules inzwischen den Himmel trägt. Herkules hält zunächst durch, doch Atlas will den Himmel nicht mehr nehmen und bittet Herkules, ihn weiter zu tragen. Herkules täuscht Bereitschaft vor, bittet um ein Kissen und legt Atlas den Himmel wieder auf, nimmt die Äpfel und geht.",
+     "personen": [
+      "Hercules",
+      "Atlas",
+      "Iuppiter (erwähnt)",
+      "Prometheus (erwähnt)",
+      "Minerva (erwähnt)",
+      "Drache (erwähnt)"
+     ],
+     "ort_zeit": "Weit im Westen, Garten der Hesperiden; mythische Zeit",
+     "zeilen": 28,
+     "woerter_latein": 179,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 34,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "AcI mit Infinitiv Perfekt (vorzeitig) 8 (fuisse, pugnavisse, necavisse, credidisse, suscepisse, affuisse, tenuisse, intellexisse)",
+      "AcI mit Infinitiv Präsens ca. 4",
+      "Akkusativ der Zeitdauer 2 (multa saecula, paucas horas)",
+      "Perfekt finit ca. 14",
+      "Imperfekt ca. 6",
+      "Imperative 4",
+      "Dativus possessivus 1 (Herculi magna vis corporis erat)"
+     ],
+     "neu_in_diesem_text": [
+      "Infinitiv Perfekt Aktiv und AcI mit vorzeitigem Geschehen",
+      "Akkusativ der Zeitdauer"
+     ],
+     "vorgriffe": [
+      "constat mit AcI und oportet mit AcI (Z. 10, 21) – nicht im Bestand erfasst",
+      "si-Satz (Z. 9)"
+     ],
+     "belegstellen_kurz": [
+      "Constat Herculem Atlanti credidisse",
+      "Nunc te eum laborem suscipere oportet!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (malum, draco, pulvinus); Einleitung auf Deutsch; Zeilenzählung in 5ern; Bild als Zusatzmaterial",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "AcI mit Perfekt in nahezu jeder zweiten Zeile, lange Satzgefüge (längster Satz 14 Wörter), Mischung vieler Tempora."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Herkules - mehr als nur ein Muskelprotz?",
+     "seite": 100,
+     "themen": [
+      "Heldentaten des Herkules",
+      "Eurystheus",
+      "Hydra",
+      "Herkules als Vorbild"
+     ],
+     "kernfakten": [
+      "Herkules musste dem König Eurystheus viele Arbeiten ausführen, zuerst den Nemeischen Löwen töten, dessen Fell er trug.",
+      "Sein Neffe Iolaos half ihm gegen die Lernäische Hydra, deren Köpfe nachwuchsen, wenn man sie abschlug; man musste die Hälse ausbrennen.",
+      "Weitere Taten: Erymanthischer Eber, Hirschkuh der Diana, stymphalische Vögel, Augiasställe, menschenfressende Rosse des Diomedes.",
+      "In der Antike galt er als Wohltäter der Menschheit, später auch als Vorbild für Herrscher; als Held war er der Befreier des Prometheus.",
+      "Heute spricht man von 'Herkulesaufgaben' für schwere Aufgaben."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Begriff 'Herkulesaufgabe' erklären; die beiden Bilder beschreiben und erklären",
+    "Vor dem Lesen: Ort nach den Informationen aus Z. 1-2 vorstellen und zeichnen",
+    "Personen auf der Abbildung benennen und die Szene im Text finden (Z. 10-28)",
+    "Das Bild rechts auf Latein beschreiben, mit dem Lesestück als Spickzettel",
+    "Im Atlas das Gebirge Atlas zeigen und erschließen, was 'ganz im Westen' über das antike Weltbild aussagt; die Abbildungen von S. 91 erklären"
+   ],
+   "fortsetzungsgeschichte": "Fortsetzung der Herkules-Handlung: Er hat in L17 Prometheus befreit und erfährt von diesem den Ort der goldenen Äpfel (Einleitung). Der Text knüpft also direkt an den Schluss von L17 an. Das Ende ist abgeschlossen (Herkules geht mit den Äpfeln), aber Herkules bleibt Hauptfigur für L19.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Infinitiv Perfekt Aktiv erkennen und bilden (-isse) und im AcI mit Vorzeitigkeit mit Nebensatz übersetzen.",
+    "Zeitverhältnis beim AcI (gleichzeitig/vorzeitig) unterscheiden.",
+    "Den Akkusativ der Zeitdauer erkennen und mit 'lange/Stunden lang' übersetzen.",
+    "Den Mythos von Herkules und Atlas nacherzählen.",
+    "Einige Heldentaten des Herkules nennen."
+   ],
+   "gelesene_seiten": [
+    100,
+    103
+   ],
+   "unsicher": "Satzzahl und Maximallänge geschätzt; Wortlaut Z. 13/14 leicht unsicher (Minervam deam ... affuisse); Zählung ohne Sprecherangaben (keine im Text)."
+  },
+  {
+   "band": 1,
+   "lektion": 19,
+   "seiten": "104-107",
+   "aufbau": [
+    "S. 104 Einstieg/Sachinformation 'Herkules - wie alles begann' mit Fresko, Kasten 'Ein frostiger Empfang für Herkules' (lat. Lesestück) und Abschnitt 'Lohn für die Mühen'",
+    "S. 105 Wortschatz und Grammatik (schon erfasst)",
+    "S. 106 Übungen (schon erfasst)",
+    "S. 107 Lesetext 'Junos Hass auf Herkules' mit Vasenbild, 4 Fußnoten und fünf Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ein frostiger Empfang für Herkules",
+     "seite": 104,
+     "textsorte": "Rede (Monolog) in Mythos-Rahmen",
+     "inhalt": "Eurystheus begrüßt den eintreffenden Herkules abweisend. Er meint, die Götter hätten Herkules mit einer geringen Strafe belegt, verglichen mit Tantalus, der viele Jahrhunderte leidet. Dass Herkules Frau und Kinder verloren hat, hält er für wenig; er soll nur einige Jahre arbeiten und bekommt schwere Aufgaben. Der Erzähler stellt fest, dass nicht die Arbeiten Herkules besiegten, sondern er sie, und dass er so seine Ehre und seinen Ruhm mehrte.",
+     "personen": [
+      "Eurystheus",
+      "Hercules",
+      "Tantalus (erwähnt)"
+     ],
+     "ort_zeit": "Mykene, mythische Zeit",
+     "zeilen": 7,
+     "woerter_latein": 63,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Präsens ca. 12",
+      "Perfekt ca. 6 (afficerunt, necavit, superaverunt, auxit, perdidisse)",
+      "AcI: deos te amare, te filios perdidisse (Perfekt)",
+      "Relativsätze 3",
+      "Ablative der Zeit: multa saecula, paucos annos (Zeitdauer)"
+     ],
+     "neu_in_diesem_text": [
+      "Wiederholung von AcI und Akkusativ der Zeitdauer (L18)"
+     ],
+     "vorgriffe": [
+      "constat mit AcI (nicht im Bestand erfasst)"
+     ],
+     "belegstellen_kurz": [
+      "Tandem venis, scelerate!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "63 Wörter, jedoch dicht mit AcI (Präsens und Perfekt), Relativsätzen und Ellipse."
+    },
+    {
+     "titel": "Junos Hass auf Herkules",
+     "seite": 107,
+     "textsorte": "Erzählung mit Rede",
+     "inhalt": "Herkules ist Sohn Jupiters und der sterblichen Alkmene, deshalb hasst ihn Juno schon als Kind und schickt Schlangen, die der kluge Junge erwürgt. Alle erkennen, dass er Jupiters Sohn ist. Juno lässt Eurystheus ihm schwere Arbeiten auferlegen, doch Herkules besteht sie alle. Juno wütet, auch elf Arbeiten hätten ihn nicht vernichtet, aber der Gott Jupiter wolle ihn in den Olymp holen. Für die zwölfte Arbeit soll er Kerberos aus der Unterwelt holen; selbst der Sohn Jupiters könne gegen drei Köpfe nichts ausrichten.",
+     "personen": [
+      "Hercules",
+      "Alcumena",
+      "Iuppiter",
+      "Iuno",
+      "Eurystheus",
+      "Cerberus",
+      "Drache (erwähnt)"
+     ],
+     "ort_zeit": "Mythische Zeit: Geburt, Kindheit und Arbeiten des Herkules",
+     "zeilen": 18,
+     "woerter_latein": 177,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 24,
+     "laengster_satz_woerter": 9,
+     "grammatik_im_text": [
+      "Perfekt ca. 20 (misit, intellexit, comprehendit, necavit, viderunt, desiit, iussit, imposuit, superavit 3x, perdidit 2x, auxit 2x, liberavit, arcessivit, demisi, invenit)",
+      "Adjektive der konsonantischen Deklination ca. 10 (mortalis, acris/acri, ingens, ingenti, ingentes, incredibili, celeri, omnes, omnia)",
+      "Zahlwörter ca. 14 (Kardinal- und Ordinalzahlen, z. B. undecim, tertium bis decimum, duodecimum)",
+      "AcI ca. 3",
+      "Imperfekt 3 (erat, studebat, custodiebat)",
+      "Dativ ca. 6"
+     ],
+     "neu_in_diesem_text": [
+      "Adjektive der konsonantischen Deklination (ingens, mortalis, acer)",
+      "Zahlwörter 1-12 (Kardinalzahlen und Ordnungszahlen)"
+     ],
+     "vorgriffe": [
+      "ut deum eum colunt (ut 'als') und ne ... quidem (Z. 13, 15, 18) – nicht im Bestand erfasst"
+     ],
+     "belegstellen_kurz": [
+      "Hercules fuit filius Alcumenae",
+      "Duodecimum enim laborem Eurystheus invenit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (draco, mortifer, celebrare, malum); Einleitung auf Deutsch; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "177 Wörter in 18 Zeilen: dichter gesetzt als Texte aus L16-L18; viele Perfekte und eine Aufzählung der Ordnungszahlen; Satzbau jedoch überwiegend kurz (längster Satz 9 Wörter)."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Herkules - wie alles begann",
+     "seite": 104,
+     "themen": [
+      "Herkunft des Herkules",
+      "Junos Hass",
+      "Heldentaten als Strafe",
+      "Tod und Aufnahme in den Olymp"
+     ],
+     "kernfakten": [
+      "Herkules war Sohn Jupiters und der Königin Alkmene von Theben; Juno, die Frau Jupiters, hasste ihn von Anfang an.",
+      "Schon als Kleinkind besiegte er ihre Anschläge; später stürzte sie ihn in einen Wahnsinnsanfall, in dem er Frau und Kinder erschlug.",
+      "Zur Buße diente er zwölf Jahre dem König Eurystheus von Mykene (Nemeischer Löwe usw.).",
+      "Eigentlich war Junos Plan, dass er bei zwölf Aufgaben ums Leben kommt; er bewältigte sie aber und erledigte danach viele weitere Taten.",
+      "Der Kentaur Nessus gab ihm ein vergiftetes Gewand, das ihn so quälte, dass er sich auf einem Scheiterhaufen verbrennen ließ; die Götter nahmen ihn in den Olymp auf, Juno versöhnte sich."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Erläutern, was für einen Helden Herkules ausmacht, mit eigenen Beispielen; Vergleich mit Helden aus Büchern oder Filmen; Bild beschreiben und Vermutungen zur Situation entwickeln",
+    "Vor dem Lesen: Namen aus Z. 1-8 sammeln und Vermutung über den Inhalt aufstellen",
+    "Zahlen im Text herausarbeiten: wie viele Aufgaben Herkules schon bewältigt hat und was ihm noch bevorsteht (Z. 9-18)",
+    "Alle berühmten Gestalten der Unterwelt zusammenstellen, denen Herkules sonst begegnete",
+    "Gruppenarbeit: Stationen im Leben des Herkules sammeln und zu einem Lebenslauf zusammenfügen; Eigenschaften des Herkules aus den Lesetexten L17-19 zusammenstellen"
+   ],
+   "fortsetzungsgeschichte": "Rückblick auf die Anfänge des Herkules (Geburt, Kindheit, die zwölf Arbeiten) nach den Episoden L17 und L18, in denen er schon erwachsen auftrat. Es ist der dritte Herkules-Text in Folge (Prometheus-Befreiung, Atlas, Junos Hass). Der Schluss führt auf die zwölfte Arbeit (Kerberos) zu und bleibt offen; der Mythos-Block geht in L20 mit anderen Figuren (Venus) weiter.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Adjektive der konsonantischen Deklination (ingens, mortalis, acer) erkennen und im Satz zuordnen.",
+    "Lateinische Zahlwörter 1-12 (Kardinal- und Ordnungszahlen) lesen und übersetzen.",
+    "Die Herkunft des Herkules und Junos Hass auf Deutsch erzählen.",
+    "Einen Text mit AcI und Perfekt in Zeitform und Zahlen strukturieren.",
+    "Eine Reihe von Heldentaten des Herkules aufzählen."
+   ],
+   "gelesene_seiten": [
+    104,
+    107
+   ],
+   "unsicher": "Satzzahl/Maximalsatzlänge geschätzt; Z. 1-8 Wortzahl bei Elisionen (-que) als ein Wort gezählt. Aus Zeile 6/7 leicht unsicher in der Zeilentrennung."
+  },
+  {
+   "band": 1,
+   "lektion": 20,
+   "seiten": "108-111",
+   "aufbau": [
+    "S. 108 Einstieg/Sachinformation 'Wie ein Apfel den Trojanischen Krieg auslöste' mit Urne, Kasten 'Wird Helena schwach?' (lat. Lesestück) und Abschnitt 'Das historische Troja'",
+    "S. 109 Wortschatz und Grammatik (schon erfasst)",
+    "S. 110 Übungen (schon erfasst)",
+    "S. 111 Lesetext 'Die verletzte Venus' mit Gemälde, ohne Fußnoten, vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wird Helena schwach?",
+     "seite": 108,
+     "textsorte": "Dialog (Zwiegespräch)",
+     "inhalt": "Paris wirbt um Helena und bittet sie, mit ihm aus Griechenland nach Asien zu kommen. Helena erwidert, sie sei mit Menelaos verheiratet und dürfe nicht nachgeben. Paris sagt, der Wille des Menelaos zähle nichts, nur der der Liebesgöttin, und er fürchte Menelaos' Waffen nicht. Helena gesteht, dass sie ihm kaum noch widerstehen kann.",
+     "personen": [
+      "Paris",
+      "Helena",
+      "Menelaos (erwähnt)",
+      "Amor/Liebesgöttin (erwähnt)"
+     ],
+     "ort_zeit": "Sparta, mythische Zeit vor dem Trojanischen Krieg",
+     "zeilen": 7,
+     "woerter_latein": 75,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 14,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "Präsens ca. 18",
+      "Perfekt 2 (fecisti)",
+      "Imperative 2 (Cede, veni)",
+      "posse mit Infinitiv 4",
+      "Dativ ca. 5 (mihi, tibi, ei)",
+      "Personalpronomina ca. 8"
+     ],
+     "neu_in_diesem_text": [
+      "Wortschatz Liebe/Krieg; Reflexivpronomen te/me noch nicht"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Sine te vivere non possum"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "75 Wörter mit hohem Dialoganteil und bekannten Formen; Genitiv und Dativ bekannt."
+    },
+    {
+     "titel": "Die verletzte Venus",
+     "seite": 111,
+     "textsorte": "Götterszene (Dialog), Erzählung in Reden",
+     "inhalt": "Im Olymp klagt Venus über eine Verletzung, die ihr der sterbliche Diomedes im Kampf um Troja zugefügt hat, als sie ihrem Sohn Aeneas helfen wollte. Minerva und Mars spotten, Kämpfen sei nicht Sache der Venus. Jupiter wundert sich, dass Sterbliche gegen Götter kämpfen, tröstet Venus und sagt, er habe Apollo zu Aeneas geschickt. Aeneas' Schicksal sei, sich zu retten und in Italien ein neues Troja zu gründen.",
+     "personen": [
+      "Venus",
+      "Hercules (Fragender)",
+      "Minerva",
+      "Mars",
+      "Iuppiter",
+      "Diomedes (erwähnt)",
+      "Aeneas (erwähnt)",
+      "Apollo (erwähnt)"
+     ],
+     "ort_zeit": "Olymp; Zeit des Trojanischen Krieges",
+     "zeilen": 17,
+     "woerter_latein": 175,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 28,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Reflexivpronomen se/suus ca. 9 (z. B. se immortalibus resistere posse, se deum esse, se suosque servare)",
+      "AcI ca. 8 (mit Reflexiv und Perfekt amisisse)",
+      "Perfekt ca. 12",
+      "Imperative ca. 6",
+      "Dativ ca. 10",
+      "Fragepartikeln num 3, nonne 1"
+     ],
+     "neu_in_diesem_text": [
+      "Reflexivpronomen se, sibi",
+      "Reflexivpronomen im AcI (se vs. eum)"
+     ],
+     "vorgriffe": [
+      "num (Z. 10, 12, 15) und nonne (Z. 5) – laut Bestand erst L23",
+      "necesse est mit AcI (Z. 15) – nicht eigens im Bestand"
+     ],
+     "belegstellen_kurz": [
+      "Num Diomedes putat se deum esse?",
+      "Noli timere, Venus"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "keine Wortangaben; deutsche Einleitung; Zeilenzählung in 5ern; Aufträge zum Sprechblasenzeichnen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Keine Fußnoten trotz 175 Wörtern; viele Reflexivformen in AcI-Konstruktionen sind die schwierigste Stelle; Sprecherwechsel ohne Marker."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Wie ein Apfel den Trojanischen Krieg auslöste",
+     "seite": 108,
+     "themen": [
+      "Parisurteil",
+      "Raub der Helena",
+      "Trojanischer Krieg",
+      "Troja und Schliemann"
+     ],
+     "kernfakten": [
+      "König Priamus und Hekuba von Troja bekamen den Sohn Paris, dem geweissagt war, er werde den Untergang Trojas verursachen.",
+      "Die Göttin Eris schickte einen goldenen Apfel 'Für die Schönste'; Juno, Minerva und Venus stritten und Paris sollte entscheiden.",
+      "Juno versprach Macht, Minerva Ruhm im Krieg, Venus die schönste Frau; Paris wählte Venus, Juno und Minerva schworen Rache.",
+      "Paris entführte Helena, die Frau des Menelaos von Sparta; Menelaos rief seinen Bruder Agamemnon zu Hilfe, und ganz Griechenland zog gegen Troja.",
+      "Archäologe Heinrich Schliemann entdeckte eine antike Stadt, die vermutlich Troja ist, samt 'Schatz des Priamus'; Redensarten: 'Das ist der Zankapfel', 'schön wie Helena'."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Bedeutung der Redewendungen 'Das ist der Zankapfel' und 'schön wie Helena' erklären",
+    "Vor dem Lesen: Zusammenstellen, wer am Gespräch im Olymp teilnimmt (Z. 1-9), die Anwesenden nach der Reihe nachzeichnen mit Sprechblasen",
+    "Herausarbeiten, zu wem Jupiter den Gott Apoll schickt und warum (Z. 10-17)",
+    "Begründen, welcher Satz im Text am besten zur Abbildung passt",
+    "Alle Stellen sammeln, an denen der Charakter der Götter deutlich wird, und beschreiben, wie die Götter hier dargestellt sind"
+   ],
+   "fortsetzungsgeschichte": "Wechsel des Mythenkreises: von Herkules (L17-19) zum Trojanischen Krieg. Herkules ist als Zuhörer im Olymp noch einmal präsent (Einleitung: 'Im Olymp erlebt Herkules ...'). Aeneas wird als Figur eingeführt, deren Schicksal (Italien, neues Troja) Thema der folgenden Lektionen ist.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Reflexivpronomen se/sibi erkennen und dem Subjekt zuordnen.",
+    "Im AcI se (Subjekt des Hauptsatzes) von eum/eam (andere Person) unterscheiden.",
+    "Das Parisurteil und die Entstehung des Trojanischen Krieges erzählen.",
+    "Einen Dialog mit mehreren Götterfiguren in Sprecherrollen gliedern.",
+    "Erklären, was das historische Troja ist und wer Schliemann war."
+   ],
+   "gelesene_seiten": [
+    108,
+    111
+   ],
+   "unsicher": "Satzzahlen geschätzt; Zählung S.108 inkl. 6 Sprecherangaben (69 ohne). Zeilenzuordnung einzelner Zeilen (Z. 5/6) leicht unsicher."
+  },
+  {
+   "band": 1,
+   "lektion": 21,
+   "seiten": "112-115",
+   "aufbau": [
+    "S. 112 Einstieg/Sachinformation 'Odysseus auf Irrfahrt' mit Vasenbild, Kasten 'In der Höhle des Kyklopen - Odysseus ändert seinen Plan' (lat. Lesestück) und Abschnitt 'Die Heimkehr des Odysseus'",
+    "S. 113 Wortschatz und Grammatik (schon erfasst)",
+    "S. 114 Übungen (schon erfasst)",
+    "S. 115 Lesetext 'Wenn Menschen Schweine werden' mit Gemälde, 7 Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "In der Höhle des Kyklopen - Odysseus ändert seinen Plan",
+     "seite": 112,
+     "textsorte": "Erzählung mit direkter Rede",
+     "inhalt": "Odysseus und seine Gefährten landen auf der Kyklopeninsel, betreten eine Höhle und finden Vorräte. Der Besitzer, der Kyklop Polyphem, kommt und schließt den Eingang mit einem großen Felsen. Er fragt die Griechen aus, Odysseus antwortet, sie kämen von Troja und seien Gäste. Polyphem packt zwei Gefährten und frisst sie. Odysseus will ihn töten, ändert aber plötzlich seinen Plan.",
+     "personen": [
+      "Ulixes",
+      "Gefährten",
+      "Polyphemus"
+     ],
+     "ort_zeit": "Insel der Kyklopen, Höhle; mythische Heimreise",
+     "zeilen": 9,
+     "woerter_latein": 84,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 14,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Perfekt ca. 14 (venerunt, intraverunt, invenerunt, clausit, conspexit, rogavit, vicimus, respondit, comprehendit, necavit, cenavit, sumpsit, mutavit)",
+      "Imperfekt 3 (erat, laborabant, volebat)",
+      "Fragen 4",
+      "Relativsätze 3",
+      "Ablativ (arte, saxo, fame) ca. 4"
+     ],
+     "neu_in_diesem_text": [
+      "Wiederholung von Perfekt und Imperfekt in Erzählung; Wortschatz Odyssee"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Polyphemus autem nihil respondit"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (antrum, saxum) am Seitenende des Kastens",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "84 Wörter, aber dichte Mischung aus Perfekt und Imperfekt; Handlung klar."
+    },
+    {
+     "titel": "Wenn Menschen Schweine werden",
+     "seite": 115,
+     "textsorte": "Erzählung in der Ich-Form (Odysseus) mit Dialog",
+     "inhalt": "Odysseus berichtet, wie er auf dem Weg zum Haus der Zauberin Kirke dem Gott Merkur begegnete, der als Jüngling auftrat. Merkur warnt ihn, Kirke habe seine Gefährten in Schweine verwandelt, und gibt ihm eine Blume zum Schutz. Odysseus findet im Haus Löwen und Wölfe, die eigentlich verwandelte Menschen sind, und geht furchtlos weiter. Kirke reicht ihm einen Becher und berührt ihn mit einer Rute, Odysseus aber bleibt ungerührt und fordert die Gefährten zurück. Kirke gibt nach, weil sie versteht, dass ihm ein Gott geholfen hat.",
+     "personen": [
+      "Ulixes (Ich-Erzähler)",
+      "Mercurius",
+      "Circe",
+      "Gefährten (in Schweine verwandelt)",
+      "Löwen und Wölfe"
+     ],
+     "ort_zeit": "Insel der Kirke; mythische Irrfahrt",
+     "zeilen": 27,
+     "woerter_latein": 189,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 34,
+     "laengster_satz_woerter": 15,
+     "grammatik_im_text": [
+      "Perfekt ca. 20, davon Perfekt von ire 4 (adii, inii, abiit, adisti)",
+      "Formen von ire im Präsens ca. 6 (is, eo, ineunt, redeo, redire, abire)",
+      "AcI ca. 6 (davon Perfekt: me multos labores subisse, mihi deum affuisse)",
+      "Genitiv bei esse: 1 (Non est dominae bonae)",
+      "Relativsätze ca. 6",
+      "Imperative ca. 7",
+      "Dativ ca. 8"
+     ],
+     "neu_in_diesem_text": [
+      "Perfekt von ire (isti, iimus, ii ...)",
+      "Genitivus possessivus mit esse"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Quo is, Ulixes?",
+      "Non est dominae bonae hospites ad sues mittere!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 7,
+      "art": "Wortangaben (rectus, sus, flos, leo, lupus, poculum, virga); deutsche Einleitung; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Mit 189 Wörtern der bisher längste Text des Bandes bis hierhin; Ich-Erzählung ohne Erzählerkommentar, viele Rederwechsel, mehrere unregelmäßige Verben (ire) und mehrfach verschachtelter Satzbau (längster Satz 15 Wörter); 7 Fußnoten helfen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Odysseus auf Irrfahrt",
+     "seite": 112,
+     "themen": [
+      "Heimreise des Odysseus",
+      "Kirke",
+      "Sirenen",
+      "Skylla und Charybdis",
+      "Homers Odyssee"
+     ],
+     "kernfakten": [
+      "Nach zehn Jahren Belagerung eroberten die Griechen Troja durch die List des Odysseus (Trojanisches Pferd).",
+      "Auf der Heimreise nach Ithaka erlebte er viele Abenteuer: Kirke verwandelte Gefährten in Schweine, Kalypso hielt ihn fest, die Sirenen lockten mit ihrem Gesang, er musste an Skylla und Charybdis vorbei.",
+      "Mit List, Kunst und Geschick überwand er die Gefahren, auch den einäugigen Kyklopen Polyphem.",
+      "Schiffbrüchig kam er zu den Phäaken, erzählte dort seine Irrfahrten; zu Hause musste er sich gegen Männer durchsetzen, die seine Frau Penelope heiraten wollten.",
+      "Die Geschichte der Heimkehr erzählt Homer in seinem Epos Odyssee."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Redewendungen 'die Wahl zwischen Skylla und Charybdis haben' und 'der Weg war eine wahre Odyssee' erschließen",
+    "Gründe zusammenstellen, warum Odysseus am Ende des lateinischen Textes seinen Plan ändert; Fortsetzung der Geschichte recherchieren und die Szene auf dem Bild benennen",
+    "Vor dem Lesen: Personen in Z. 1-17 feststellen und am Bild zeigen",
+    "Prädikate in Z. 18-28 mit Subjekten außerhalb der wörtlichen Rede übersetzen und Vermutung zum Fortgang entwickeln",
+    "Odysseus, Kirke und Merkur charakterisieren und Belege aus dem Text führen",
+    "Das Bild als gleichzeitige Darstellung mehrerer Szenen beschreiben"
+   ],
+   "fortsetzungsgeschichte": "Neuer Mythenkreis (Odyssee) nach Herkules und Parisurteil. Odysseus erzählt als Ich-Erzähler; keine Figur kehrt aus L17-L20 wieder, außer dass der Trojanische Krieg (L20) den Hintergrund liefert. Offene Anknüpfung: Auf S. 112 bleibt offen, was Odysseus bei Polyphem plant, und auf S. 115 bleibt der Ausgang mit Kirke offen ('Praeterea ei placui ...').",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Perfekt von ire (isti, ii, iit ...) und seine Komposita erkennen und übersetzen.",
+    "Den Genitivus possessivus mit esse ('gehört', 'Aufgabe von') übersetzen.",
+    "Eine Ich-Erzählung mit Dialog und mehreren Figuren auf Deutsch zusammenfassen.",
+    "Wichtige Stationen der Odyssee nennen und die Redewendungen erklären.",
+    "Fußnoten und Bildhinweise als Verständnishilfe nutzen."
+   ],
+   "gelesene_seiten": [
+    112,
+    115
+   ],
+   "unsicher": "Satzzahl/Maximallänge geschätzt; Wortlaut der letzten Zeile (Praeterea ei placui ...) und einzelner Elisionen unsicher. Zeilenreferenz in Aufgabe b (Z. 18-28) weicht von 27 sichtbaren Druckzeilen ab. Zählung -que als ein Wort."
+  },
+  {
+   "band": 1,
+   "lektion": 22,
+   "seiten": "124-127",
+   "aufbau": [
+    "S. 124 Einstieg/Sachinformation 'Flucht aus Troja - Aeneas gibt nicht auf' mit Gemälde, Kasten 'Wo ist Kreusa?' (lat. Lesestück) und Abschnitt 'Die Aeneis - ein Epos für Rom'",
+    "S. 125 Wortschatz und Grammatik (schon erfasst)",
+    "S. 126 Übungen (schon erfasst)",
+    "S. 127 Lesetext 'Erfüllt Aeneas den Willen der Götter?' mit Gemälde, 2 Fußnoten und vier Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Wo ist Kreusa?",
+     "seite": 124,
+     "textsorte": "Erzählung mit direkter Rede",
+     "inhalt": "Die Griechen haben Troja erobert, die Stadt brennt. Aeneas flieht mit den Penaten, seinem Vater, Sohn und seiner Frau durch Nacht und Flammen. Vor der Stadt bemerkt er, dass seine Frau Kreusa fehlt, lässt Vater und Sohn zurück und sucht sie in der Stadt. Er findet nur ihren Schatten. Kreusa tröstet ihn, die Götter wollten, dass er ein neues Land und eine neue Frau bekommt.",
+     "personen": [
+      "Aeneas",
+      "Creusa",
+      "Anchises (Vater, erwähnt)",
+      "Ascanius (Sohn, erwähnt)",
+      "Götter (erwähnt)"
+     ],
+     "ort_zeit": "Troja bei Nacht, brennende Stadt, letzte Nacht des Krieges",
+     "zeilen": 9,
+     "woerter_latein": 84,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 17,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Präsens ca. 18",
+      "Perfekt 3 (ceperunt, prohibuerunt, invenit)",
+      "AcI 1 (eam ... umbram Creusae esse)",
+      "Imperative 1 (Noli demittere)",
+      "Reflexiv se/suos 1"
+     ],
+     "neu_in_diesem_text": [
+      "Wortschatz Flucht (patria, errare, umbra)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Urbs ardet"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe (umbra)",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "84 Wörter, kurze Sätze, überwiegend Präsens; spannende Handlung."
+    },
+    {
+     "titel": "Erfüllt Aeneas den Willen der Götter?",
+     "seite": 127,
+     "textsorte": "Erzählung mit Rede (Bericht des Aeneas, danach Erzählerbericht)",
+     "inhalt": "Aeneas erzählt Dido, wie er aus dem zerstörten Troja floh: Die Griechen hatten die Stadt erobert, die Götter befahlen ihm, mit seinen Leuten ein neues Land zu suchen. Auf dem Meer verlor er seinen Vater. Dido hat sich in ihn verliebt, sie isst und schläft nicht mehr. Auch Aeneas verfällt der Liebe und vergisst seinen Auftrag. Jupiter schickt Merkur, der Aeneas mahnt, Karthago zu verlassen. Aeneas gehorcht, Dido erfährt es und bittet vergeblich, ihn zu bleiben, er verlässt Karthago bei Tagesanbruch.",
+     "personen": [
+      "Aeneas",
+      "Dido",
+      "Iuppiter",
+      "Mercurius",
+      "Penaten/Götter (erwähnt)",
+      "Anchises (erwähnt)"
+     ],
+     "ort_zeit": "Karthago in Libyen; Festessen am Hof; Zeit nach der Flucht aus Troja",
+     "zeilen": 18,
+     "woerter_latein": 192,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 28,
+     "laengster_satz_woerter": 14,
+     "grammatik_im_text": [
+      "Plusquamperfekt ca. 9 (ceperant, necaverant, comprehenderant, incenderant, imposueram, iusserant, cognoverat, ceperat 2x)",
+      "Perfekt ca. 16",
+      "Imperfekt 8",
+      "Relativsätze ca. 6",
+      "Relativer Satzanschluss 4 (Quae, Qui, Qui, Quibus verbis)",
+      "Ablativ der Zeit 3 (nocte, ex eo tempore, prima luce)",
+      "AcI 3",
+      "Imperative 2"
+     ],
+     "neu_in_diesem_text": [
+      "Plusquamperfekt Aktiv",
+      "Relativer Satzanschluss",
+      "Ablativ der Zeit"
+     ],
+     "vorgriffe": [
+      "coepit (Perfekt von coepi) – im Bestand nicht eigens erfasst"
+     ],
+     "belegstellen_kurz": [
+      "Graeci urbem ceperant",
+      "Sine te vivere non possum!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 2,
+      "art": "Wortangaben (forma, clam); Einleitung auf Deutsch; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "192 Wörter, drei neue Phänomene gleichzeitig, davon Plusquamperfekt gehäuft in den ersten Zeilen; Wechsel zwischen wörtlicher Rede, Bericht und Erzähler; lange Sätze bis 14 Wörter."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Flucht aus Troja - Aeneas gibt nicht auf",
+     "seite": 124,
+     "themen": [
+      "Trojanisches Pferd",
+      "Aeneas",
+      "Aeneis",
+      "Vergil"
+     ],
+     "kernfakten": [
+      "Nach zehn Jahren Krieg täuschten die Griechen den Abzug vor und ließen ein großes hölzernes Pferd zurück, in dem sich Soldaten verbargen; die Trojaner zogen es in die Stadt, Troja wurde in einer Nacht erobert.",
+      "Aeneas, ein trojanischer Held, floh mit Penaten, Vater Anchises und Sohn Ascanius; seine Frau Kreusa kam um.",
+      "Die Götter versprachen ihm eine neue Heimat in Italien; sieben Jahre lang irrte er mit Gefährten übers Meer, sein Vater starb.",
+      "Die Aeneis ist ein Epos des römischen Dichters Vergil: Aeneas erreicht Latium, heiratet Lavinia und wird Stammvater der Römer; das Werk wurde zum 'Nationalepos' Roms.",
+      "Ein Mosaik zeigt Vergil zwischen zwei Musen (3. Jh. n. Chr.)."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Personen auf dem oberen Bild benennen; erläutern, warum man Rom das 'neue Troja' nannte; am Mosaik die für das Theater zuständige Muse erkennen",
+    "Vor dem Lesen: anhand der Plusquamperfektformen Vermutungen über den Inhalt der Rede des Aeneas anstellen (Z. 1-8)",
+    "Zeigen, wo im Text Götter eingreifen, und Vermutungen entwickeln, wie die Begegnung zwischen Dido und Aeneas weitergeht (Z. 10-18)",
+    "Alle Stellen sammeln, an denen Didos Gefühle erkennbar werden",
+    "Diskussion: Ist Aeneas' Entscheidung richtig?"
+   ],
+   "fortsetzungsgeschichte": "Neuer Mythenkreis (Aeneas) schließt an den Trojanischen Krieg aus L20/L21 an (Trojanisches Pferd steht im Wiederholungstext S. 121). Aeneas war in L20 schon als Sohn der Venus erwähnt. Die Dido-Episode führt ihn nach Karthago; ein offenes Ende: er verlässt Karthago, wohin er weitergeht, bleibt für L23 (Unterwelt).",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Plusquamperfekt aktiv bilden und mit 'hatte ...' übersetzen.",
+    "Den relativen Satzanschluss erkennen und mit Demonstrativpronomen übersetzen.",
+    "Den Ablativ der Zeit ('wann?') von anderen Ablativfunktionen unterscheiden.",
+    "Die Flucht des Aeneas und die Dido-Episode nacherzählen.",
+    "Erklären, warum Rom auch das 'neue Troja' genannt wurde und was die Aeneis ist."
+   ],
+   "gelesene_seiten": [
+    124,
+    127
+   ],
+   "unsicher": "Satzzahl/Maximallänge geschätzt; S.124 Wortlaut der ersten Zeile am Rand der Ausschnitte (Graeci Troiam ceperunt) ergänzt. Z. 5 (quem umeris meis imposueram) leicht unsicher."
+  },
+  {
+   "band": 1,
+   "lektion": 23,
+   "seiten": "128-131",
+   "aufbau": [
+    "S. 128 Einstieg/Sachinformation 'Aeneas - ein Lebender will in die Unterwelt' mit Gemälde, Kasten 'Aeneas bei der Sibylle: Eine ungewöhnliche Bitte' (lat. Lesestück) und Abschnitt 'Die Aeneis - eine Vorschau auf die Zukunft'",
+    "S. 129 Wortschatz und Grammatik (schon erfasst)",
+    "S. 130 Übungen (schon erfasst)",
+    "S. 131 Lesetext 'Aeneas im Reich der Schatten' mit Gemälde, 3 Fußnoten und fünf Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Aeneas bei der Sibylle: Eine ungewöhnliche Bitte",
+     "seite": 128,
+     "textsorte": "Dialog",
+     "inhalt": "Aeneas bittet die Sibylle, ihm den Weg in die Unterwelt zu zeigen. Sie warnt ihn, denn Lebende dürften nicht hinab, dort drohten große Gefahren wie Cerberus. Aeneas antwortet, selbst Herkules habe Cerberus besiegt; er suche seinen toten Vater, das sei der Wille der Götter. Die Sibylle erklärt sich bereit, ihn zu führen.",
+     "personen": [
+      "Aeneas",
+      "Sibylla",
+      "Cerberus (erwähnt)",
+      "Hercules (erwähnt)",
+      "Anchises (erwähnt)"
+     ],
+     "ort_zeit": "Eingang zur Unterwelt bei Cumae, mythische Zeit",
+     "zeilen": 8,
+     "woerter_latein": 79,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 15,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Präsens ca. 15",
+      "Perfekt 3 (superavit, amisi, ducit?)",
+      "Fragen mit nonne 2",
+      "Relativsätze 3",
+      "Imperativ 1 (Desine)"
+     ],
+     "neu_in_diesem_text": [
+      "nonne als Fragepartikel"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Nonne Cerberum times?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "79 Wörter, Dialog mit bekannten Formen; Sinn der ungewöhnlichen Bitte muss erschlossen werden."
+    },
+    {
+     "titel": "Aeneas im Reich der Schatten",
+     "seite": 131,
+     "textsorte": "Erzählung mit Rede",
+     "inhalt": "In der Unterwelt sieht Aeneas seinen Vater Anchises, der ihn tröstet und ihm die Zukunft zeigt: Seine Nachkommen werden Rom gründen, Kriege führen, die Besiegten schonen und die Stolzen bezwingen und Herren der ganzen Welt werden. Danach sieht Aeneas unter den Schatten Dido und redet sie unter Tränen an, er habe sie nicht freiwillig verlassen, die Götter hätten es befohlen. Dido antwortet nicht und flieht zwischen die anderen Schatten.",
+     "personen": [
+      "Aeneas",
+      "Anchises",
+      "Dido",
+      "Schatten/Seelen der Nachkommen"
+     ],
+     "ort_zeit": "Unterwelt (Reich der Schatten), mythische Zeit",
+     "zeilen": 24,
+     "woerter_latein": 171,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 27,
+     "laengster_satz_woerter": 10,
+     "grammatik_im_text": [
+      "Futur I ca. 14 (11 in Z. 1-15: dicam, audies, vivent, erit, venient, condent, suscipient, parcent, vincent, erunt; dazu respondebis, dabis, videbo)",
+      "Fragepartikeln ca. 7 (nonne 3, num 1, -ne 2)",
+      "Perfekt ca. 9",
+      "Imperfekt 3",
+      "AcI ca. 4 (auch Perfekt: me reliquisse, deos me iussisse)",
+      "Plusquamperfekt 1 (decesserat)",
+      "Dativ ca. 8"
+     ],
+     "neu_in_diesem_text": [
+      "Futur I (alle Konjugationen, esse/posse)",
+      "Fragepartikeln -ne, num, nonne"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Urbem condent, cuius nomen erit Roma",
+      "Nonne mihi veniam dabis?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 3,
+      "art": "Wortangaben (futura, nepos, veniam dare); Einleitung auf Deutsch; Zeilenzählung in 5ern; Aufgabe a fordert das Sammeln aller Futurformen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "171 Wörter, etwas kürzer als L22; Futur gehäuft in den ersten 15 Zeilen (Prophezeiung), Dialog der Dido-Szene ist emotional und leicht zu verfolgen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Aeneas - ein Lebender will in die Unterwelt",
+     "seite": 128,
+     "themen": [
+      "Totenreich",
+      "Sibylle von Cumae",
+      "Schattenreich, Tartarus, Elysium",
+      "Aeneis als Vorschau auf Roms Zukunft"
+     ],
+     "kernfakten": [
+      "Nach seinem Aufenthalt in Karthago landet Aeneas in Italien, befragt die Seherin Sibylle und steigt mit ihr in die Unterwelt hinab, weil sein Vater Anchises ihm im Traum darum gebeten hat.",
+      "In der Unterwelt sieht er unglückliche Verstorbene, hört die Schreie aus dem Tartarus, gelangt zum Elysium, dem Ort der erwählten Helden.",
+      "Anchises erklärt ihm das Schicksal der Seelen: Nach langem Aufenthalt im Elysium trinken sie aus dem Strom Lethe (Vergessen) und werden wiedergeboren.",
+      "Anchises zeigt ihm die Seelen seiner Nachkommen: Könige von Alba Longa, Ascanius, Romulus, bis zu Kaiser Augustus, zur Zeit Vergils.",
+      "Vergil lässt so die glanzvolle Zukunft Roms schon in der Vorzeit sichtbar werden."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Dargestelltes auf dem Bild erläutern; Personen oder Wesen sammeln, die man schon kennt, und zusammenfassen, was man über sie weiß",
+    "Vor dem Lesen: Futurformen sammeln und übersetzen (Z. 1-15)",
+    "Aeneas begegnet Dido wieder: zusammenstellen, was man über ihre Beziehung weiß, Erwartung formulieren, wie Aeneas reagiert (Z. 16-24)",
+    "Personen auf dem Bild benennen und zusammenstellen, was man über sie weiß",
+    "Gruppenarbeit: Überschrift für den zweiten Abschnitt überlegen und diskutieren; Text mit S. 127 vergleichen und begründen, warum Dido jetzt schweigt"
+   ],
+   "fortsetzungsgeschichte": "Direkte Fortsetzung der Aeneas-Handlung aus L22: Nach dem Abschied von Dido in Karthago kommt Aeneas nach Italien und steigt in die Unterwelt hinab, wo er Anchises und Dido wiedersieht. Kreusa, Dido, Anchises und Mercurius kehren als Bezugspunkte wieder. Das Ende ist offen: Aeneas bleibt ohne Antwort Didos, der Weg der Römer ist aber prophezeit.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Futur I aller Konjugationen sowie von esse und posse bilden und mit 'werden' übersetzen.",
+    "Die Fragepartikeln -ne, num und nonne unterscheiden und die erwartete Antwort angeben.",
+    "Eine Prophezeiung im Futur lesen und Futurformen aus dem Text sammeln.",
+    "Aeneas' Gang in die Unterwelt und die Begegnungen mit Anchises und Dido nacherzählen.",
+    "Erklären, was die Aeneis über die Zukunft Roms zeigt."
+   ],
+   "gelesene_seiten": [
+    128,
+    131
+   ],
+   "unsicher": "Satzzahl und Maximallänge geschätzt; Z. 23 (Quae ne vertit oculos) im Wortlaut leicht unsicher. Perfektzahl ca."
+  },
+  {
+   "band": 1,
+   "lektion": 24,
+   "seiten": "132-135",
+   "aufbau": [
+    "S. 132 Einstieg/Sachinformation 'Von Aeneas zu Romulus - eine Wölfin verändert die Welt' mit Casali-Altar, Kasten 'Rhea Silvia ist verzweifelt' (lat. Lesestück) und Abschnitt über Livius und die Gründung Roms",
+    "S. 133 Wortschatz und Grammatik (schon erfasst)",
+    "S. 134 Übungen (schon erfasst)",
+    "S. 135 Lesetext 'Warum Rom nicht Remora heißt' mit Gemälde, 4 Fußnoten und sechs Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Rhea Silvia ist verzweifelt",
+     "seite": 132,
+     "textsorte": "Klagerede (Monolog)",
+     "inhalt": "Rhea Silvia klagt, dass Amulius ihr frühmorgens ihre Söhne weggenommen hat und sie seitdem ihre Tränen nicht mehr zurückhalten kann. Sie fragt, warum er sie so hart bestraft: Sie habe weder ein Verbrechen begangen noch den Tempel der Vesta entweiht, sie sei zwar Vestalin und Mutter, aber nicht aus eigenem Willen, sondern nach dem Willen eines Gottes. Warum habe Amulius sie nicht verschont und wo seien die Kinder jetzt?",
+     "personen": [
+      "Rhea Silvia",
+      "Amulius (erwähnt)",
+      "ein Diener (erwähnt)",
+      "ein Gott (erwähnt)"
+     ],
+     "ort_zeit": "Alba Longa, Sagenzeit der Gründung Roms",
+     "zeilen": 8,
+     "woerter_latein": 75,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 12,
+     "laengster_satz_woerter": 11,
+     "grammatik_im_text": [
+      "Perfekt ca. 8 (sustulit, rapuit 2x, feci, violavi, pepercit)",
+      "Präsens ca. 6",
+      "Imperfekt 1 (dormiebam)",
+      "AcI 1 (me ... Vestalem et matrem esse)",
+      "Fragen mit num/cur 6"
+     ],
+     "neu_in_diesem_text": [
+      "Wiederholung; Vestalin-Motiv"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Cur ergo Amulius irae non pepercit?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "75 Wörter, überwiegend Fragen und emotionale Wendungen; ein AcI und viele Perfekte."
+    },
+    {
+     "titel": "Warum Rom nicht Remora heißt",
+     "seite": 135,
+     "textsorte": "Sagenerzählung (Ursprung Roms)",
+     "inhalt": "Der Hirte Faustulus sieht, wie eine Wölfin zwei ausgesetzte Jungen am Tiber säugt, und nimmt sie mit nach Hause, wo seine Frau sie wie eigene Söhne aufzieht. Romulus und Remus erfahren später, dass sie Enkel des Numitor sind, töten Amulius und geben Numitor die Herrschaft zurück. Dann wollen sie eine neue Stadt gründen, streiten über den Namen, und als Remus über die Mauer springt und spottet, erschlägt Romulus ihn im Zorn. Er will der Stadt seinen Namen geben.",
+     "personen": [
+      "Faustulus",
+      "Faustulus' Frau (Coniunx)",
+      "Romulus",
+      "Remus",
+      "Wölfin",
+      "Numitor (erwähnt)",
+      "Amulius (erwähnt)"
+     ],
+     "ort_zeit": "Am Tiber und Palatin, Sagenzeit der Gründung Roms (ca. 753 v. Chr. nach der Überlieferung)",
+     "zeilen": 24,
+     "woerter_latein": 193,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 13,
+     "grammatik_im_text": [
+      "Futur II 3 (viderint, tetigeris, condidero)",
+      "Futur I ca. 5 (ridebunt, necabo, dabo, ero, alam)",
+      "Plusquamperfekt 2 (aluerat, rapuerat)",
+      "Perfekt finit ca. 24",
+      "Imperfekt 4",
+      "Nebensätze ca. 15 (dum, postquam 3x, quamquam, quia, ubi, si 3x, Relativsätze)",
+      "AcI ca. 5 (mit se, Perfekt vidisse)",
+      "Zeitadverbien ca. 8 (tandem, tum, diu, denique, statim, subito ...)"
+     ],
+     "neu_in_diesem_text": [
+      "Futur II (Futurum exactum)",
+      "Konjunktionen und Zeitverhältnisse in Nebensätzen (postquam, dum, si)"
+     ],
+     "vorgriffe": [
+      "coepit (Perfekt von coepi)",
+      "ut ... alam als Vergleichssatz 'wie' mit Futur"
+     ],
+     "belegstellen_kurz": [
+      "Si tu murum meum tetigeris, te necabo!",
+      "Urbi, quam condidero, dabo nomen meum!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (lambere, nepos, certare, transsilire); Einleitung auf Deutsch; Zeilenzählung in 5ern; Aufgabe a fordert die Bestimmung von Nebensatz-Sinnrichtungen",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "193 Wörter in 24 Zeilen, längster Satz 13 Wörter; viele Nebensätze und mehrere Zeitstufen in einem Text (Plusquamperfekt, Perfekt, Futur I und II); erste Anforderungen an Satzanalyse."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Von Aeneas zu Romulus - eine Wölfin verändert die Welt",
+     "seite": 132,
+     "themen": [
+      "Sagen zur Vorgeschichte Roms",
+      "Alba Longa",
+      "Romulus und Remus",
+      "Livius",
+      "Siedlung auf den Hügeln"
+     ],
+     "kernfakten": [
+      "Aeneas setzte sich in Italien gegen die Latiner durch, heiratete Lavinia, Tochter des Königs, und erlangte so die Königsherrschaft; sein Sohn Ascanius gründete Alba Longa.",
+      "Etwa 300 Jahre später herrschte dort Numitor; sein Bruder Amulius vertrieb ihn und machte seine Tochter Rhea Silvia zur Vestalin, damit sie keine Rächer gebäre.",
+      "Rhea Silvia bekam vom Gott Mars die Zwillinge Romulus und Remus; sie wurden im Tiber ausgesetzt und von einer Wölfin gerettet.",
+      "Livius erzählt diese Sagen in seinem Werk 'Ab urbe condita' ohne Unterschied zwischen Sage und Geschichte; nach moderner Forschung entstand Rom im 8. Jh. v. Chr. durch den Zusammenschluss der Latiner und Sabiner auf Palatin, Kapitol und Quirinal, später kamen Viminal, Esquilin, Caelius und Aventin hinzu."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Sachseite: Erläutern, warum Amulius Rhea Silvia zur Vestalin machte; Stammbaum mit Aeneas, Amulius, Anchises, Ascanius, Numitor, Remus, Rhea Silvia, Romulus, Venus erstellen; Relief als vier Szenen der Vorgeschichte Roms den Textstellen zuordnen",
+    "Vor dem Lesen: Nebensätze nennen und Sinnrichtung bestimmen (Z. 1-14)",
+    "Zeitadverbien sammeln und herausarbeiten, an welchen Stellen etwas Neues geschieht (Z. 15-24)",
+    "Überschrift erklären",
+    "Recherchieren, warum Romulus und Remus wegen eines Auspiziums in Streit gerieten",
+    "Geschichte mit der von Kain und Abel im Hinblick auf die Aussageabsicht vergleichen; Gruppendiskussion, ob Romulus und Remus bzw. Aeneas Vorbilder sind"
+   ],
+   "fortsetzungsgeschichte": "Folgt der Aeneas-Linie von L22/L23: Nach Aeneas' Landung in Italien führt die Geschichte über Ascanius und Alba Longa zu den Zwillingen Romulus und Remus. Neue Figuren sind Rhea Silvia, Amulius, Faustulus, Romulus und Remus; Aeneas als Stammvater wird auf S. 132 erwähnt. Der Text endet mit der Stadtgründung (Romulus nennt die Stadt nach sich), also abgeschlossen, und leitet zum Rombild des nächsten Kapitels über.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Das Futur II bilden und als Vorzeitigkeit in der Zukunft ('wird ... haben') übersetzen.",
+    "Nebensätze (postquam, dum, si, quamquam, ubi) erkennen und Zeitverhältnis/Sinnrichtung bestimmen.",
+    "Futur I, Futur II und Plusquamperfekt im selben Text auseinanderhalten.",
+    "Die Gründungssage Roms (Rhea Silvia, Wölfin, Romulus und Remus) nacherzählen.",
+    "Erklären, wie die Sage von der geschichtlichen Entstehung Roms zu unterscheiden ist."
+   ],
+   "gelesene_seiten": [
+    132,
+    135
+   ],
+   "unsicher": "Satzzahl und Maximallänge geschätzt; Wortlaut von Z. 12-14 und Z. 20 leicht unsicher (kleine Schrift). Anzahl Nebensätze ca."
+  },
+  {
+   "band": 1,
+   "lektion": 25,
+   "seiten": "144-147",
+   "aufbau": [
+    "S. 144 Sachinformation 'Tod aus dem Berg' (Ausbruch des Vesuv 79 n. Chr., Plinius) mit Aquarell, Kasten 'Ein furchtloser Forscher - der junge Plinius stellt seinen Onkel vor' (lat. Lesestück) und Abschnitt 'Zeitbombe Vesuv'",
+    "S. 145 zweite Sachseite 'Der Vesuv - Hüter antiker Schätze' (Gipsabdrücke, Graffiti, Wandmalerei, Sonnensegel) mit Aufträgen 4-7",
+    "S. 146 Übungen (Zehn Aufgaben, bereits erfasst; hier nur gesichtet: Verständnis des Lesetexts, ACI, Genitivus possessivus, Fremdwörter)",
+    "S. 147 Lesetext 'Auf der Flucht vor dem Vulkan' mit Gemälde von Volaire, 4 Fußnoten und zwei Aufträgen"
+   ],
+   "lesetexte": [
+    {
+     "titel": "Ein furchtloser Forscher - der junge Plinius stellt seinen Onkel vor",
+     "seite": 144,
+     "textsorte": "Ich-Bericht (Personenbeschreibung)",
+     "inhalt": "Der junge Plinius berichtet, sein Onkel sei vor dem Vulkan nicht geflohen, sondern habe sich der Wolke genähert, die über Pompeji und Herculaneum aufstieg, um zu retten und die Ursachen zu erforschen. Er habe immer alles verstehen wollen, nachts studiert und viele Bücher über Himmel, Erde und Berge verfasst. Gerade als er Menschen vor dem Tod retten wollte, konnte er dem Tod selbst nicht entkommen.",
+     "personen": [
+      "Plinius der Jüngere (Ich-Erzähler)",
+      "Plinius der Ältere (Onkel)"
+     ],
+     "ort_zeit": "Vesuvausbruch 79 n. Chr., Misenum, Pompeji, Herculaneum",
+     "zeilen": 8,
+     "woerter_latein": 67,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 8,
+     "laengster_satz_woerter": 18,
+     "grammatik_im_text": [
+      "Perfekt ca. 6 (fugit, petivit, cupivit, voluit, potuit, studuisse)",
+      "Imperfekt ca. 4 (tollebat, volebat, amabat, timebat)",
+      "Plusquamperfekt 1 (composuerat)",
+      "AcI 1 (eum studuisse)",
+      "Relativsätze 2"
+     ],
+     "neu_in_diesem_text": [
+      "keine neuen Phänomene (Lektüre-Lektion)"
+     ],
+     "vorgriffe": [],
+     "belegstellen_kurz": [
+      "Studia amabat, pericula non timebat"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "fett gedruckte Vokabeln",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "67 Wörter, aber ein sehr langer Satz (18 Wörter) und gemischte Zeitstufen."
+    },
+    {
+     "titel": "Auf der Flucht vor dem Vulkan",
+     "seite": 147,
+     "textsorte": "Ich-Erzählung (Augenzeugenbericht)",
+     "inhalt": "Der junge Plinius sitzt nachts mit seiner Mutter im Garten, als die Erde bebt und sie auf den Onkel warten. Ein Freund des Onkels rät zur Flucht; Plinius will bleiben, bis der Onkel kommt. Beim Morgengrauen stürzen Mauern ein, die beiden fliehen aus dem Haus und sehen die Aschewolke. Es herrscht Panik, viele rufen die Götter an oder glauben, die Götter hätten die Menschen verlassen. Mittags wird es dunkel wie Nacht. Die Mutter drängt ihn zu fliehen, sie sei zu schwach, doch Plinius zwingt sie, mit ihm weiterzugehen.",
+     "personen": [
+      "Gaius Plinius (junger Plinius, Ich-Erzähler)",
+      "Mutter",
+      "Freund des Onkels",
+      "Plinius der Ältere (Onkel, erwartet)",
+      "Menschenmenge"
+     ],
+     "ort_zeit": "Misenum am Golf von Neapel, 79 n. Chr., Nacht und folgender Tag",
+     "zeilen": 17,
+     "woerter_latein": 182,
+     "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+     "saetze": 30,
+     "laengster_satz_woerter": 12,
+     "grammatik_im_text": [
+      "Imperfekt ca. 17 (movebat, sedebamus, expectabamus, tollebat, mittebat, errabat, audiebamus, quaerebant, petebant, clamabant, putabant)",
+      "Perfekt ca. 14 (respondi, reprehendit, reliquit, coeperunt, reliquimus, constitimus, spectavimus, coepit, fuit, monuit, comprehendi, coegi)",
+      "Plusquamperfekt 2 (descenderam, ruerant)",
+      "Futur I 4 (expectabimus, poteris, fugiam, fugies)",
+      "Genitivus possessivus mit esse 2 (matris est, filii est)",
+      "AcI ca. 3 (z. B. deos reliquisse homines, sibi malum fatum instare)",
+      "Ablativ der Zeit 3 (nocte, prima luce, medio die)",
+      "Akkusativ der Zeitdauer 1 (multas horas)",
+      "Reflexiv se/sibi 2",
+      "Relativer Satzanschluss 1 (Quae ...)",
+      "nonne-Fragen 2"
+     ],
+     "neu_in_diesem_text": [
+      "keine neuen Phänomene: Wiederholung des gesamten Grammatikstoffs von Band 1 in einem Lektüretext"
+     ],
+     "vorgriffe": [
+      "coepit/coeperunt (Perfekt von coepi, im Bestand nicht eigens als Grammatik erfasst)"
+     ],
+     "belegstellen_kurz": [
+      "Nonne matris est filium servare?",
+      "Mihi vires iuvenis non sunt."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 4,
+      "art": "Wortangaben (hortus, operire, medio die, cogere); Einleitung auf Deutsch; Zeilenzählung in 5ern",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "182 Wörter, kurze bis mittlere Sätze (längster 12), alle Zeitstufen von Plusquamperfekt bis Futur und viele Konstruktionen (Genitivus possessivus, AcI mit Reflexiv, Ablativ der Zeit) gleichzeitig; die Handlung ist dagegen sehr bekannt aus dem Sachtext und leicht zu verfolgen."
+    }
+   ],
+   "sachinfo": [
+    {
+     "titel": "Tod aus dem Berg",
+     "seite": 144,
+     "themen": [
+      "Vesuvausbruch 79 n. Chr.",
+      "Plinius der Jüngere und der Ältere",
+      "plinianische Eruption"
+     ],
+     "kernfakten": [
+      "Im Spätsommer 79 n. Chr. verdunkelte eine riesige Wolke aus Bimsstein und Asche den Himmel über Pompeji; Herculaneum und Stabiae wurden unter Asche begraben.",
+      "Schon Tage vorher hatten Erdbeben die Stadt erschüttert und Schwefelgeruch hing in der Luft.",
+      "Der junge Plinius erlebte die Katastrophe im Haus seines Onkels in Misenum; der ältere Plinius, Flottenkommandant und Gelehrter, fuhr mit Schiffen nach Stabiae, um Bewohner zu retten, und kam dabei ums Leben.",
+      "Der Vesuv galt als friedlicher Berg; Forscher wussten nicht, dass er gefährlich ist.",
+      "Eine Eruption dieser Art heißt noch heute 'plinianisch'."
+     ]
+    },
+    {
+     "titel": "Der Vesuv - Hüter antiker Schätze",
+     "seite": 145,
+     "themen": [
+      "Gipsabdrücke der Opfer",
+      "Graffiti",
+      "Wandmalerei",
+      "Sonnensegel im Amphitheater"
+     ],
+     "kernfakten": [
+      "Ganze Städte wurden samt Bewohnern innerhalb weniger Stunden verschüttet; Archäologen fanden später Häuser, Gegenstände und die Überreste der Opfer.",
+      "Hohlräume in der Asche wurden mit Gips ausgegossen und zeigen die Menschen in ihren letzten Augenblicken; moderne Computertomographie ermöglicht Rückschlüsse auf die Ernährung.",
+      "Graffiti, Wandkritzeleien und Wandmalereien lassen den Alltag der Pompejaner erkennen.",
+      "Die Wandmalerei eines Amphitheaters zeigt ein typisch römisches Gebäude mit Sonnensegel."
+     ]
+    }
+   ],
+   "aufgaben_zum_text": [
+    "Vor dem Lesen (S. 144): Erdbeben im antiken Mythos des Vesuv-Gebiets (Erinnerung an Ciceros Reise) erläutern; erklären, warum Ausbrüche 'plinianisch' heißen; das Bild beschreiben",
+    "Auf S. 145: Haltung des Gipsabdrucks deuten, die Gewinnung der Abdrücke recherchieren, Graffito und Wandmalerei beschreiben",
+    "Nach dem Lesen: Verhalten des Plinius und des Freundes beurteilen (Z. 2-5)",
+    "Goethes Urteil über Pompeji (1787) erläutern",
+    "S. 146: Übungen mit Selbsttest zum Textverständnis, Sprecherzuordnung, Zeitangaben, Chronik des Ausbruchs, Verbformen, ACI, Fremdwörter"
+   ],
+   "fortsetzungsgeschichte": "Eigenständige Lektüre-Lektion ohne neue Grammatik und ohne Figuren aus L1-L24; der Text knüpft an den Kapiteleinstieg 'Der Vesuv' (S. 142-143) an. Der junge Plinius berichtet als Augenzeuge; der Onkel wird nur erwartet, das Ende ist offen (Flucht geht weiter). Thematisch schließt sich die Reise-Rahmenhandlung aus L14/L15 (Ciceros Villa am Vesuv, Giganten und Flammen) an.",
+   "was_ein_kind_nach_der_lektion_kann": [
+    "Einen etwa 180 Wörter langen Lateintext mit allen Zeitstufen (Imperfekt, Perfekt, Plusquamperfekt, Futur) zusammenfassen.",
+    "Die Konstruktionen Genitivus possessivus, ACI mit Reflexiv und Ablativ der Zeit im Text erkennen und übersetzen.",
+    "Den Vesuvausbruch 79 n. Chr. in der richtigen Reihenfolge schildern.",
+    "Erklären, wie und warum Gipsabdrücke und Wandmalereien Wissen über Pompeji liefern.",
+    "Erste Fragen zu einem Quellentext aus der Antike (Plinius) beantworten."
+   ],
+   "gelesene_seiten": [
+    144,
+    145,
+    146,
+    147
+   ],
+   "unsicher": "Satzzahl und Maximallängen geschätzt (S.144: längster Satz 'Avunculus meus ... petivit' = 18 Wörter). S.146 nur gesichtet, nicht ausgewertet (bereits erfasst). Zählung 'coeperunt' als ein Wort."
+  }
+ ],
+ "zwischenabschnitte": [
+  {
+   "band": 1,
+   "abschnitt": "Leben in Rom (III) (Lektionen 11-15)",
+   "seiten": "84",
+   "art": "Grundwissen",
+   "inhalt": "Kurze Sachkästen zu Thermen, Mietshäusern (insulae), Ehe und Familie, Tag eines Senators und Magna Graecia. Jeder Kasten endet mit einem Auftrag.",
+   "kernpunkte": [
+    "Thermen: Bade- und Saunaräume, Sportplätze, Aquädukte, Hypokausten",
+    "Insulae: mehrstöckige Mietshäuser mit engen Wohnungen, reiche Familien in Atriumhäusern",
+    "Frauen unterstanden dem Ehemann bzw. Vater und hatten keine Ämter",
+    "Patron/Klientel: Tag begann mit dem Morgenbesuch (salutatio), Tag in 12 Stunden eingeteilt",
+    "Magna Graecia: griechische Kolonien in Süditalien, Bedeutung für Rom"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Die Hafenstadt Ostia",
+   "seiten": "85",
+   "art": "Zusatztext",
+   "inhalt": "Deutschsprachige Sachseite zu Ostia: Warenumschlag aus Syrien, Griechenland und Afrika, Getreideversorgung Roms, gut erhaltene Ruinen, Versandung des Hafens. Es folgen vier Aufträge und eine Gruppenarbeit.",
+   "kernpunkte": [
+    "Ostia lag an der Tibermündung, Waren wurden dort auf Lastkähne umgeladen",
+    "Getreide war für Rom lebenswichtig",
+    "Ostia ist als Ruinenstadt gut erhalten (Mietshäuser, Theater, Thermen, Bäckerei, Imbissbuden, Marktplatz)",
+    "Aufträge: Gebäudearten benennen, Leuchtturm recherchieren, Aquädukt, Brief eines Getreidehändlers",
+    "Kein lateinischer Lesetext"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Vor der Prüfung: Ab ins Trainingslager!",
+   "seiten": "86",
+   "art": "Methode",
+   "inhalt": "Anleitung zur Vorbereitung auf eine Lateinarbeit über 10 Tage: Überblick über den Stoff verschaffen, Übungsbedarf feststellen, Trainingsplan erstellen und danach eine Fehler-Übersicht anlegen.",
+   "kernpunkte": [
+    "Tag 1: Stoff überblicken, Übungsbedarf notieren, Plan in kleinen Portionen erstellen (mit Puffer)",
+    "Tage 2-9: Trainingseinheiten, Beispielplan mit Wortschatz, Grammatik, Kultur, Übungen",
+    "Tag 10: Entspannung",
+    "Persönliche Auswertung der Arbeit mit Tabelle Wortschatz/Grammatik",
+    "Zwei Aufträge zum eigenen Trainingsplan"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Üben und Vertiefen: Lektionen 11-15",
+   "seiten": "87-88",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Übungsseiten zu den Lektionen 11-15 (Relativsätze, Perfekt, velle/nolle/malle, Wortschatz, Fremdwörter, Sinnrichtungen, Inschriften), in Anspruchsstufen markiert. Enthält kurze lateinische Satzübungen mit Perfektformen wie die Zephyrus-Flora-Aufgabe, aber keinen eigenen Lesetext.",
+   "kernpunkte": [
+    "Perfekt: Bildung erkennen, einpacken/auspacken (Präsens/Perfekt/Beides)",
+    "Relativpronomen herausfinden, KNG",
+    "Wortschatz: Fremdwörter, italienische Wörter, Adverbien und Sinnrichtungen",
+    "Texte: Zephyrus und Flora als Übungstext (Aufgabe 7), Redewendungen zu Ciceros Reden (Aufgabe 14), Inschriften (16, 17)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Ein Tag am Hafen",
+   "seiten": "89",
+   "art": "Zusatztext",
+   "inhalt": "Marcus und Cicero besuchen den Hafen von Ostia. Marcus freut sich über Schiffe und Waren. Ein Kaufmann berichtet, Piraten hätten sein Schiff überfallen und seine Waren geraubt, aber sein Leben verschont. Cicero erinnert auf Marcus' Frage daran, dass Pompeius die Piraten besiegt hat, dennoch seien Seeleute stets in Gefahr.",
+   "kernpunkte": [
+    "Zusatzlesetext 'Wissen und Vertiefen' zu Ostia",
+    "Perfekt in mehreren Bildungsweisen, kurze Rede/Gegenrede",
+    "Fragen: Herkunftsländer der Waren, Prädikate im Perfekt, Zusammenfassung, Abbildung",
+    "5 Fußnoten (navis, nauta, frumentum, portare, pirata)"
+   ],
+   "lesetext": {
+    "titel": "Ein Tag am Hafen",
+    "seite": 89,
+    "textsorte": "Szenische Erzählung mit direkter Rede",
+    "inhalt": "Marcus und Cicero besuchen den Hafen von Ostia. Marcus freut sich über Schiffe und Waren. Ein Kaufmann klagt, Piraten hätten sein Schiff überfallen und die Waren geraubt, aber sein Leben verschont. Cicero erinnert an den Sieg des Pompeius über die Piraten; Seeleute seien dennoch immer in Gefahr.",
+    "personen": [
+     "Marcus",
+     "Cicero",
+     "Kaufmann",
+     "Piraten (erwähnt)",
+     "Pompeius (erwähnt)"
+    ],
+    "ort_zeit": "Hafen von Ostia, zur Zeit Ciceros",
+    "zeilen": 18,
+    "woerter_latein": 172,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 28,
+    "laengster_satz_woerter": 11,
+    "grammatik_im_text": [
+     "Perfekt ca. 18 (fecisti, feci, conspeximus, studuimus, accesserunt, petiverunt, clamavi, dederunt, sumpserunt, pepercerunt ...)",
+     "Relativsätze 4",
+     "Imperative 3 (Pugnate, Noli desperare)",
+     "Dativ ca. 4 (tibi, mihi, piratae)"
+    ],
+    "neu_in_diesem_text": [
+     "Perfekt mit allen bisherigen Bildungen im Zusammenhang (Wiederholung L13-15)"
+    ],
+    "vorgriffe": [
+     "nonne (Z. 16) – laut Bestand erst L23"
+    ],
+    "belegstellen_kurz": [
+     "Ecce, tam multae naves"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 5,
+     "art": "Wortangaben, Einleitung auf Deutsch",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 3,
+    "begruendung": "172 Wörter ähnlich wie die Lektionstexte; viel Perfekt, aber bekannte Wortfelder."
+   }
+  },
+  {
+   "band": 1,
+   "abschnitt": "Die Welt des Mythos (Kapiteleinstieg)",
+   "seiten": "90-91",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite als Einstieg ins Kapitel mit einer Gesamtillustration der Götter (Jupiter und Juno, Neptun, Pluto, Vulkan, Minerva, Merkur u. a.) und Himmel, Erde, Unterwelt. Ein kurzer deutscher Text und drei Aufträge führen in den Mythos ein.",
+   "kernpunkte": [
+    "Mythen sind sagenhafte Erzählungen über Götter und die Welt",
+    "Weltbild: Himmel, Erde, Unterwelt vergleichen",
+    "Zwölf Götter und Herrscher der Unterwelt mit Hilfe der Übersicht S. 272 zuordnen",
+    "Neben Göttern spielen Ungeheuer, Helden und Halbgötter Rollen; Informationen sammeln",
+    "Zwei Vasenbilder (Hydria um 525 v. Chr., Kylix aus Sparta, Mitte 6. Jh.) als Material"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Von Göttern, Helden und Menschen (Lektionen 16-21)",
+   "seiten": "116",
+   "art": "Grundwissen",
+   "inhalt": "Zusammenfassende Sachkästen zu den Mythen-Lektionen: Verhältnis von Göttern und Menschen, Prometheus als Menschenfreund, Taten des Herkules, Ursprung des Trojanischen Krieges und Irrfahrten des Odysseus. Jeder Kasten endet mit einem Auftrag.",
+   "kernpunkte": [
+    "Götter: Pluto Unterwelt, Neptun Meer, Jupiter Himmel; Menschen opferten, Hochmut (Hybris) wurde bestraft (Sisyphus, Tantalus, Prometheus)",
+    "Prometheus brachte den Menschen das Feuer und wurde hart bestraft; Herkules befreite ihn",
+    "Herkules: Junos Hass, zwölf Taten für Eurystheus, Aufnahme in den Olymp",
+    "Trojanischer Krieg: Parisurteil, Raub der Helena, zehn Jahre Belagerung",
+    "Irrfahrten des Odysseus: List, Gefahren (Polyphem, Sirenen, Kirke), Epos Odyssee von Homer"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Herkules - Stationen eines Heldenlebens",
+   "seiten": "117",
+   "art": "Zusatztext",
+   "inhalt": "Bildseite 'Wissen und Vertiefen' mit vier künstlerischen Darstellungen des Herkules (Marmorstatue, griechische Vase, Teppich, Ölgemälde). Die Aufträge verlangen, Beschreibungen den Abbildungen zuzuordnen, ein eigenes Bild oder einen Comic zu gestalten und eine Götterversammlung zu spielen. Kein lateinischer Lesetext.",
+   "kernpunkte": [
+    "Ordnen von Beschreibungen zu den Bildern I-IV",
+    "Bezug zu Taten, die im Buch schon vorkamen (Hydra, Geryon, Atlas)",
+    "Gestaltungsauftrag: Bild oder Comic zu einer Herkulestat",
+    "Rollenspiel: Götter diskutieren über die Aufnahme des Herkules in den Olymp"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Schritt für Schritt den Text verstehen",
+   "seiten": "118",
+   "art": "Methode",
+   "inhalt": "Anleitung in vier Schritten zum Texterschließen: Umgebung des Textes (Überschrift, Einleitung, Bild, Aufgaben), Inhalt (Personen und Orte), Aufbau und Struktur (Absätze, direkte Rede) und Abschlusskontrolle nach der Übersetzung. Die Methode wird sofort auf den Wiederholungstext von S. 121 angewendet.",
+   "kernpunkte": [
+    "1 Umgebung des Textes untersuchen und Vermutungen formulieren",
+    "2 Inhalt entschlüsseln: Personen und Orte suchen, Eigennamenverzeichnis nutzen",
+    "3 Aufbau und Struktur: Absätze und direkte Reden erkennen",
+    "4 Abschlusskontrolle: Erwartungen prüfen, Übersetzung einer Person erklären",
+    "Aufgaben a-j zum Text auf S. 121"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Üben und Vertiefen: Lektionen 16-21",
+   "seiten": "119-120",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Zwei Übungsseiten zu den Lektionen 16-21 (Imperfekt, AcI, Dativus possessivus, Adjektive der konsonantischen Deklination, Zahlwörter, Reflexivpronomen, Perfekt von ire, Zeitangaben). Lateinische Einzelsätze, aber kein zusammenhängender Lesetext.",
+   "kernpunkte": [
+    "Imperfekt/Perfekt erkennen, Verben mit Köpfchen für AcI",
+    "AcI-Split, Dativus possessivus übersetzen",
+    "Zahlwörter, Adjektive, Pronomina, Reflexiv in Sätzen",
+    "Mit Kombinieren-Aufgabe zu Odysseus' Reise (Aufgabe 17)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Ein Pferd erobert Troja",
+   "seiten": "121",
+   "art": "Zusatztext",
+   "inhalt": "Wiederholungstext (Lesen und Vertiefen) zum Trojanischen Pferd. Die Griechen kommen mit Gewalt nicht weiter, Odysseus rät zu einer List nach dem Vorbild der Pandora, sie bauen ein hölzernes Pferd und tun, als ob sie abziehen. Der Grieche Sinon überredet die misstrauischen Trojaner, das Pferd in die Stadt zu ziehen.",
+   "kernpunkte": [
+    "Anwendung der Methode von S. 118",
+    "Vergleich Trojanisches Pferd und Büchse der Pandora (Aufgabe c)",
+    "Text enthält alle bisher gelernten Grammatikphänomene (Perfekt, Imperfekt, AcI, Reflexiv)"
+   ],
+   "lesetext": {
+    "titel": "Ein Pferd erobert Troja",
+    "seite": 121,
+    "textsorte": "Erzählung (Mythos)",
+    "inhalt": "Nach zehn Jahren glauben die Griechen, Troja nicht erobern zu können. Odysseus schlägt vor, ein großes hölzernes Pferd zu bauen, in dem sich Soldaten verstecken, und so zu tun, als segelten die Griechen heim. Die Trojaner trauen dem Pferd nicht, doch der Grieche Sinon erzählt eine erfundene Geschichte: Die Griechen hätten das Pferd den Göttern geweiht, um deren Zorn zu besänftigen. Die Trojaner glauben ihm und ziehen das Pferd in die Stadt.",
+    "personen": [
+     "Graeci",
+     "Ulixes",
+     "Troiani",
+     "Priamus",
+     "Sinon"
+    ],
+    "ort_zeit": "Vor Troja, Ende des Trojanischen Krieges",
+    "zeilen": 26,
+    "woerter_latein": 197,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 30,
+    "laengster_satz_woerter": 12,
+    "grammatik_im_text": [
+     "Perfekt finit ca. 20 (clamaverunt, fecerunt, posuerunt, duxerunt, finxerunt, adierunt, crediderunt, noluerunt, affuit, fuit, iussit, narravit ...)",
+     "Imperfekt 3 (subibant, poterant, erant)",
+     "AcI ca. 6 (auch mit Reflexiv se und Infinitiv Perfekt voluisse)",
+     "Relativsätze ca. 6",
+     "Imperative 5",
+     "Dativus possessivus/Genitiv bei esse: 1-2"
+    ],
+    "neu_in_diesem_text": [
+     "keine neuen Phänomene; Wiederholungs-Lesetext (L16-21)"
+    ],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Facite magnum equum ligneum",
+     "Verba Sinonis animum Priami moverunt"
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 5,
+     "art": "Wortangaben (vas, ligneus, miles, heu, placare); Einleitung auf Deutsch; Zeilenzählung in 5ern; Aufgaben a-c",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "197 Wörter, 26 Zeilen, höchste Dichte an Grammatik des Kapitels; kurze, klare Sätze, aber viele Perfekte und AcI-Konstruktionen mit Reflexivpronomen."
+   }
+  },
+  {
+   "band": 1,
+   "abschnitt": "Vom Mythos zur Geschichte (Kapiteleinstieg)",
+   "seiten": "122-123",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite als Kapiteleinstieg zu Mythen, Sagen und früher Geschichte Roms mit Rekonstruktion des frühen Rom, Wölfin, Frauenprozession und Statue des Augustus. Kurzer deutscher Text: Die Sibylle von Cumae soll Aeneas lange vor der Gründung Roms den Weg in die Unterwelt gewiesen haben, wo ihm das Schicksal der Stadt geweissagt wurde. Drei Aufträge.",
+   "kernpunkte": [
+    "Rekonstruktion des frühen Rom: Jupitertempel auf einem Hügel, Position des Forums",
+    "Abbildungen a (kapitolinische Wölfin, Bronzeguss aus dem Mittelalter), b (Prozession von Frauen, etruskisches Fresko) und c (Augustus von Primaporta)",
+    "Kaiser Augustus kommt in der Weissagung des Aeneas vor, lebte aber viel später",
+    "Zeitstrahl: Zeit zwischen Trojanischem Krieg und Augustus"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Die Anfänge Roms (Lektionen 22-24)",
+   "seiten": "136",
+   "art": "Grundwissen",
+   "inhalt": "Sachkästen zur Gründungsgeschichte Roms: Aeneas als Stammvater, Vergil und die Aeneis, Romulus und Remus, Beginn der Königszeit und Vertreibung der Könige. Jeder Kasten schließt mit Aufträgen.",
+   "kernpunkte": [
+    "Aeneas floh aus Troja, kam über Karthago nach Italien und galt als Stammvater der Römer",
+    "Vergil verfasste die Aeneis als Nationalepos; Roms Herrschaft nach dem Willen der Götter",
+    "Romulus als Gründer Roms, die Zwillinge und die Wölfin; Römer als 'Marsgeschlecht'",
+    "Erster König Romulus; Raub der Sabinerinnen (Verweis auf S. 141); Tarquinius Superbus 509 v. Chr. vertrieben",
+    "Aufträge: Beiname des letzten Königs erklären, Geschichte Roms in drei Abschnitte gliedern"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Die Anfänge der Republik",
+   "seiten": "137",
+   "art": "Zusatztext",
+   "inhalt": "Sachseite 'Wissen und Vertiefen' zur frühen Republik: Erbe der Könige (Kalender, Kapitol, Circus Maximus, Kurie), Liktoren und die Jahreszählung a. u. c. nach Konsuln, Römische Werte. Mit Aufträgen und Abbildung der Curia.",
+   "kernpunkte": [
+    "Königsfreiheit: Republik als Staat der gewählten Beamten; Symbol der Liktoren (fasces)",
+    "Konsuln zählten die Jahre; erst im Mittelalter setzte sich die Zählung 'ab urbe condita' durch",
+    "Römische Werte: pflichtbewusstes Handeln, gute Redner, Ruhm und Ehre, Freiheit",
+    "Aufträge: Monatsnamen erklären, Gruppenarbeit zu Lateinwörtern wie Curia, Ostia, Kapitol, Circus Maximus"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Die Republik - ein Erfolgsmodell?",
+   "seiten": "138",
+   "art": "Zusatztext",
+   "inhalt": "Sachseite zur römischen Republik: Inschrift SPQR, Volksversammlung und Senat, Patrizier und Plebejer, Ständekämpfe, Volkstribunen, Ausdehnung der Herrschaft über Italien bis etwa 275 v. Chr. Mit Karte und Projektauftrag 'Gerechtigkeit im Staat'.",
+   "kernpunkte": [
+    "SPQR (senatus populusque Romanus) als Logo des Staates",
+    "Patrizier (Adel) und Plebejer: Plebejer erkämpften schrittweise die Gleichberechtigung, Volkstribunen mit Vetorecht",
+    "Rom unterwarf zuerst Latium, Sabiner, Etrusker, Samniten und die griechischen Städte in Italien, etwa 250 Jahre nach Vertreibung der Könige",
+    "Projekt: athenische, römische und heutige Verfassung vergleichen",
+    "Kein lateinischer Lesetext"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Gewusst wo - Informationen beschaffen",
+   "seiten": "139",
+   "art": "Methode",
+   "inhalt": "Methodenseite zur Recherche: Nach Hinweisen zum Thema fischen (Sachbücher, Internet), Ergebnisflut bändigen (Mindmap, widersprüchliche Angaben), Ankerpunkte setzen (eigene Worte, Hervorhebungen, Präsentation). Beispiel Marcus Furius Camillus, Gruppenarbeit zu frühen Heldinnen und Helden der Republik.",
+   "kernpunkte": [
+    "Nach Hinweisen zum Thema fischen: Sachbücher, Lexika, Internet mit Stichworten",
+    "Ergebnisflut bändigen: Mindmap anlegen, widersprüchliche Angaben in der Gruppe diskutieren",
+    "Ankerpunkte setzen: Notizen in eigenen Worten, wichtige Punkte hervorheben, Plakat oder Präsentation",
+    "Gruppenarbeit: Horatius Cocles, Mucius Scaevola, Cloelia, Gaius Fabricius"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Üben und Vertiefen: Lektionen 22-24",
+   "seiten": "140",
+   "art": "Ueben_und_Vertiefen",
+   "inhalt": "Eine Übungsseite zu den Lektionen 22-24 (Futur, Plusquamperfekt, Zeitverhältnisse, Fragen mit -ne/num/nonne, Ablativ, Futur II, Patrizier und Plebejer). Lateinische Einzelsätze, aber kein Lesetext.",
+   "kernpunkte": [
+    "Futur sortieren nach Bildungsart, Plusquamperfekt in Futur I umsetzen",
+    "Verben im Plusquamperfekt/Futur in Sätzen ('Was gewesen war', 'Was sein wird')",
+    "Fragen mit nonne/num beantworten; Cicero-Ausruf 'O-Ton'",
+    "Futur II im Streit der Patrizier und Plebejer (Aufgabe 10)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Der Raub der Sabinerinnen",
+   "seiten": "141",
+   "art": "Zusatztext",
+   "inhalt": "Zusatzlesetext (Lesen und Vertiefen) zur Gründungszeit Roms. Weil es in Rom zu wenige Frauen gibt, rauben die Römer die Sabinerinnen. Romulus beschwichtigt sie mit einer Rede und verspricht ihnen Ehre und gute Behandlung. Als die Sabiner Krieg führen, laufen die Frauen zwischen die Heere und bitten Väter und Männer aufzuhören. Beide Seiten legen die Waffen nieder und werden zu einem Volk.",
+   "kernpunkte": [
+    "Zusatztext mit Futur II und Futur I (Rede des Romulus: Zukunftsversprechen)",
+    "Aufträge: Rede auswerten, Standbild der Szene, Vergleich Mythos/Geschichtsschreibung (Verweis auf S. 127)",
+    "Gemälde von Jacques-Louis David (1799)",
+    "4 Fußnoten (placare, filia, adversi, campus)"
+   ],
+   "lesetext": {
+    "titel": "Der Raub der Sabinerinnen",
+    "seite": 141,
+    "textsorte": "Sagenerzählung mit Rede",
+    "inhalt": "Die geraubten Sabinerinnen sind zornig und traurig. Romulus verspricht ihnen, sie würden keine Sklavinnen, sondern Frauen guter Männer, mit Ehre und Wohlstand, und sie würden von den Männern wie Göttinnen verehrt, wenn sie ihren Zorn ablegten. Während er sie beruhigt, rüsten die Sabiner zum Krieg. Beim Aufeinandertreffen der Heere rennen die Frauen zwischen die Fronten und flehen Väter und Ehemänner an, nicht zu kämpfen, denn sie seien sonst Ursache des Unheils. Beide Seiten legen die Waffen nieder, die Könige beschließen, aus zwei Völkern ein Volk zu machen.",
+    "personen": [
+     "Sabinerinnen",
+     "Romulus",
+     "Rex Sabinorum (Sabinerkönig)",
+     "Römer",
+     "Sabiner"
+    ],
+    "ort_zeit": "Frühes Rom, Beginn der Königszeit (Sagenzeit)",
+    "zeilen": 17,
+    "woerter_latein": 173,
+    "woerter_gezaehlt_oder_geschaetzt": "gezaehlt",
+    "saetze": 22,
+    "laengster_satz_woerter": 17,
+    "grammatik_im_text": [
+     "Futur I ca. 11 (eritis, afficient, erit, carebitis, diligent, amabunt, colent, carebit, faciemus)",
+     "Futur II 3 (deposueritis, mutaveritis, amiserimus)",
+     "Plusquamperfekt 2 (egerant, duxerant)",
+     "Perfekt ca. 12",
+     "Imperfekt 2",
+     "Nebensätze ca. 12 (si 4x, dum 2x, quamquam, quia, postquam, ut, quas)",
+     "AcI ca. 2"
+    ],
+    "neu_in_diesem_text": [
+     "Futur II zusammen mit Futur I in Bedingungssätzen (Wiederholung L23/L24)"
+    ],
+    "vorgriffe": [],
+    "belegstellen_kurz": [
+     "Nolite desperare!",
+     "Semper pax inter nos erit."
+    ],
+    "hilfen": {
+     "fussnoten_anzahl": 4,
+     "art": "Wortangaben (placare, filia, adversi, campus); deutsche Einleitung; Zeilenzählung in 5ern",
+     "einleitung_deutsch": true
+    },
+    "schwierigkeit_1_5": 4,
+    "begruendung": "173 Wörter, aber 17-Wörter-Satz und viele si-Gefüge mit Futur I/II; wörtliche Reden von Romulus und den Frauen, klare Handlung."
+   }
+  },
+  {
+   "band": 1,
+   "abschnitt": "Der Vesuv - lebenspendend und zerstörerisch (Kapiteleinstieg)",
+   "seiten": "142-143",
+   "art": "Einstieg",
+   "inhalt": "Doppelseite als Einstieg ins Vesuv-Kapitel: Römer dehnten ihre Macht über Italien aus und gelangten in die Gegend um den Vesuv (Teil der Magna Graecia). Mit Karte, Fresko (Vesuv und Bacchus) und Fotos von Pompeji und Herculaneum, mit neun Aufträgen und einem Archäologie-Projekt.",
+   "kernpunkte": [
+    "Lage des Vesuv und der Orte Cumae, Neapolis, Herculaneum, Pompeji, Stabiae, Surrentum auf der Karte",
+    "'Neustadt' (Neapolis) und 'Herkulesort' (Herculaneum) als übersetzte Namen griechischer Gründungen",
+    "Fruchtbarer Vulkanboden: Wein und Nutzpflanzen, Fresko mit Bacchus (Gott und Attribute siehe S. 272)",
+    "Ruinenstädte Pompeji und Herculaneum zeigen Straßen, Mauern, Wandmalereien in ihrer Pracht",
+    "Projekt: 'Bewahrung durch Niedergang' (Ostia, Athen, Bronzen von Riace)"
+   ]
+  },
+  {
+   "band": 1,
+   "abschnitt": "Was weißt du über Italien? (Kapitelrückblick)",
+   "seiten": "148-149",
+   "art": "Sonstiges",
+   "inhalt": "Wiederholungs-Doppelseite am Ende von Band-1-Kapitel: Karte von Italien mit Abbildungen von Orten und Gestalten der Lektionen (Kirkes Zauberinsel, Giganten, Wölfin, Odysseus und Sirenen, Polyphem, Skylla, Sibyllengrotte, Vesuv, Aetna, Misenum, Caieta, Herculaneum, Palinurus-Kap). Drei Aufträge verlangen, Orte und Wesen zuzuordnen, Städtegründer zu nennen und Orte der Aeneis zu recherchieren.",
+   "kernpunkte": [
+    "Karte mit Ortsnamen Caieta, Misenum, Herculaneum, Capreae, lacus Averni (Eingang zur Unterwelt), Vesuvius, Kap des Palinurus, Aetna",
+    "Abbildungen a-g als Gedächtnisstützen: Kirke, Gigant, Wölfin, Sirenen, Polyphem, Skylla, Sibyllengrotte",
+    "Auftrag 1: Orte und Wesen den Namen zuordnen und Wissen zusammenstellen",
+    "Auftrag 2: Helden nennen, die Herculaneum gegründet haben sollen",
+    "Auftrag 3: Orte Misenum, Caieta, Kap Palinurus Figuren der Aeneis zuordnen und heutige Namen recherchieren",
+    "Kein lateinischer Lesetext"
+   ]
+  }
+ ],
+ "niveau_einschaetzung": {
+  "fakten": [
+   "Wortzahl der Hauptlesetexte (gezählt, inkl. Sprecherangaben wo vorhanden) L13-L25: 187, 187, 181, 182, 186, 179, 177, 175, 189, 192, 171, 193, 182 - praktisch konstant bei 171-193 Wörtern (L6 laut Mustereintrag: 179).",
+   "Zeilenzahl der Hauptlesetexte: L13 27, L14 25, L15 25, L16 30, L17 28, L18 28, L19 18, L20 17, L21 27, L22 18, L23 24, L24 24, L25 17. Ab L19 stehen mehr Wörter je Zeile (ca. 10 statt ca. 7), die Texte werden also dichter gesetzt.",
+   "Geschätzte Wörter je Satz: L13-L17 ca. 4,7-5,2; L18-L25 ca. 5,3-7,4 (Maximum L19 und L22). Längster Satz im Hauptlesetext: 13, 13, 11, 11, 10, 14, 9, 12, 15, 14, 10, 13, 12 Wörter (L13-L25); im Einstiegslesestück S.144 sogar 18.",
+   "Länge der kurzen Einstiegslesestücke auf der Sachseite S: 62, 68, 72, 67, 56, 68, 63, 75, 84, 84, 79, 75, 67 Wörter (Anstieg von ca. 60 auf 75-85 Wörter ab L20-L22).",
+   "Fußnoten im Hauptlesetext: 5, 5, 4, 2, 4, 3, 4, 0, 7, 2, 3, 4, 4. Alle Lektionstexte haben einen deutschen Einleitungstext und Aufgaben vor dem Lesen; L20 hat keine Wortangaben, L21 die meisten (7).",
+   "Neue Grammatik je Lektion laut Bestand: L13 Perfekt (v-/u-Perfekt, esse/posse), L14 velle/nolle/malle, L15 weitere Perfektbildungen, L16 Imperfekt, L17 AcI Präsens und Dativus possessivus, L18 Infinitiv Perfekt (AcI vorzeitig) und Akkusativ der Zeitdauer, L19 Adjektive konsonantischer Deklination und Zahlwörter, L20 Reflexivpronomen, L21 Perfekt von ire und Genitivus possessivus, L22 Plusquamperfekt, relativer Satzanschluss, Ablativ der Zeit, L23 Futur I und Fragepartikeln, L24 Futur II. L25 ohne neue Grammatik (Lektüre).",
+   "Verbformen mit hoher Dichte im Text: Perfekt ca. 22 Formen in L13 (187 Wörter), ca. 24 in L15; Imperfekt ca. 22 in L16; AcI ca. 11 in L17; AcI-Perfekt 8 in L18; Plusquamperfekt ca. 9 in L22; Futur ca. 14 in L23; Futur II 3 und ca. 15 Nebensätze in L24.",
+   "Drei Zusatzlesetexte in Zwischenabschnitten: 'Ein Tag am Hafen' S.89 (172 Wörter, 18 Zeilen), 'Ein Pferd erobert Troja' S.121 (197 Wörter, 26 Zeilen, Wiederholungstext) und 'Der Raub der Sabinerinnen' S.141 (173 Wörter, 17 Zeilen, längster Satz 17 Wörter).",
+   "Vorgriffe auf später eingeführte Dinge: nonne/num (in S.76, S.79, S.83, S.89, S.95, S.99, S.111, S.128 bereits vor L23), Reflexivpronomen se (L15 und L18 vor L20), ut mit Indikativ im Sinn 'wie' (L13, L16, L19), oportet/constat/necesse est mit AcI (L17-L19, L20), coepit (L22, L24, L25).",
+   "Fragen mit Kontrollwörtern wie 'Num' und 'Nonne' erscheinen bereits ab L14 (S.76) vor der offiziellen Einführung in L23."
+  ],
+  "spruenge": [
+   "L13: erster Text mit gehäuftem Perfekt (ca. 22 Formen in 187 Wörtern) - sprunghafter Einstieg ins Erzähltempus.",
+   "L16: Imperfekt als neues Erzähltempus; erstmals Mythos-Text mit Imperfekt-Perfekt-Mischung und 30 Zeilen.",
+   "L17: AcI tritt erstmals gehäuft auf (ca. 11 in 186 Wörtern); Satz- und Gedankenstruktur wird anspruchsvoller.",
+   "L18: AcI mit Perfekt im Text in fast jeder zweiten Zeile und Längstsatz 14 Wörter - Schwierigkeit 4 von 5.",
+   "L20/L21: Reflexivpronomen im AcI ohne Fußnoten (L20) und der längste Satz mit 15 Wörtern, 7 Fußnoten und Ich-Erzählung (L21).",
+   "L22: drei neue Phänomene gleichzeitig (Plusquamperfekt, relativer Satzanschluss, Ablativ der Zeit), Text mit 192 Wörtern.",
+   "L24: Futur II und Nebensatzgefüge (ca. 15 Nebensätze); erste Aufgabe zur Bestimmung von Nebensatz-Sinnrichtungen.",
+   "L25: Lektüre-Lektion ohne neue Grammatik, aber alle Zeitstufen in einem Text (Imperfekt, Perfekt, Plusquamperfekt, Futur, Genitivus possessivus, Ablativ der Zeit); 182 Wörter."
+  ],
+  "meinung": [
+   "Meinung: Die Textlänge bleibt von L13 bis L25 praktisch gleich; die Steigerung des Niveaus liegt in der Grammatikdichte, den Nebensätzen und weniger Hilfen, nicht in der Wortzahl.",
+   "Meinung: Die höchsten Anforderungen im Bereich sind L18, L22 und L24 (Schwierigkeit 4 bzw. 4/5 im Sinne von mehreren neuen Phänomenen gleichzeitig).",
+   "Meinung: Die Texte L16-L19 (Prometheus, Herkules) sind inhaltlich sehr bildhaft und dialogreich, was das Verstehen trotz der Grammatiklast erleichtert.",
+   "Meinung: Für ein Kind, das L1-L12 beherrscht, ist L13-L15 ein spürbarer, aber gut gestützter Sprung (Perfekt in allen Bildungsweisen, Texte jedoch mit kurzen Sätzen); die Lektüre-Lektion L25 ist ein guter Prüfstein für das Gesamtverständnis."
+  ]
+ }
+}

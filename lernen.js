@@ -2774,7 +2774,7 @@ function lernWdhErklaert(neu = false) {
   return el('details', { class: 'lr-mehr lr-wdh-erklaert' }, el('summary', {}, 'Was kommt wann wieder?'),
     el('p', {}, 'Sitzt eine Etappe, kommt sie später zum Wiederholen zurück – jedes Mal mit einer Bordkarte.'),
     el('p', {}, 'Die Abstände werden größer: nach 1, 3, 7, 14 und 30 Lerntagen. Ein Lerntag ist ein Tag, an dem du übst. Machst du Pause, wartet die Etappe.'),
-    el('p', {}, 'Stimmt die Bordkarte nicht, kommt die Etappe am nächsten Lerntag wieder. Erst beim zweiten Fehler übst du sie noch einmal von vorn.'),
+    el('p', {}, 'Stimmt die Bordkarte nicht, kommt die Etappe am nächsten Lerntag wieder. Erst wenn es mehrmals hintereinander nicht stimmt, übst du sie noch einmal von vorn.'),
     neu ? el('p', {}, 'Am Anfang eines Lerntags checkst du kurz ein: ein paar Bordkarten von früher. Du kannst zwischendurch aufhören und später weitermachen. Extra-Bordkarten kannst du machen, wenn du magst.')
       : el('p', {}, 'Vor einem Flug kommen höchstens ' + LERN_WDH_RUNDE + ' Wiederholungen.'),
     neu ? el('p', {}, 'Jede richtige Bordkarte bringt Sterne. Schaffst du eine Etappe auch beim fünften Mal (nach 30 Lerntagen), ist sie abgelegt: Sie ist raus aus der regelmäßigen Wiederholung und kommt nur noch, wenn sie aufgefrischt werden muss – 30 Sterne. Sind alle Etappen eines Flugs abgelegt: 100 Sterne, und der Flug wird im Reisepass golden.') : null,
@@ -6924,15 +6924,16 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', 'Etappen, die du nicht als „Besprochen“ markierst, bleiben in der offenen Besprechung. Du kannst jederzeit weitermachen: In „Was wackelt“ steht dann „Besprechung fortsetzen (2 von 3)“, also so viele besprochen, wie Etappen darin sind. Kommen neue Etappen dazu, wählst du sie aus und tippst „Zur Besprechung hinzufügen“. Sie landen in derselben Besprechung.'],
     ['kasten', 'zitat', null, [['p', () => (LERN_BESPR_NEHMEN_AN ? 'Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung, bis du sie am gefüllten Knopf „besprechen“ herausnimmst.' : 'Eine Etappe wieder aus der Besprechung nehmen kann die App in dieser Fassung noch nicht. Bleibt eine Etappe unbesprochen, steht sie beim nächsten Mal weiter in der Besprechung.')]]],
     ['kasten', 'hinweis', 'Die Nachprüfung', [
-      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen als ganz normale Bordkarten.'],
+      ['p', 'Nach „Besprochen“ prüft die App von selbst, ob es hängen geblieben ist. Das Kind merkt davon nichts Besonderes: Die Aufgaben kommen in der täglichen Wiederholungsrunde.'],
       ['ul', [
         'Gezählt werden bis zu **3** Antworten (Standard), höchstens eine pro Lerntag.',
         '**Nur andere Aufgaben** der Etappe zählen, nicht die besprochenen Fehler-Aufgaben und nicht die „Neue Aufgabe“.',
         'Eine Antwort mit Tipp zählt nicht. Gezählt wird nur der erste Versuch.',
         '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
-        '**2 falsch** heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
-        'Sind mehr als 10 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
-      ['p', 'Diese Zahlen kannst du in dieser Fassung nicht selbst ändern.']]],
+        '**Nicht mehr zu schaffen** (Standard: 2 falsch) heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
+        'Sind mehr als 7 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
+      ['p', 'Wenn du diese Zahlen unter Einstellungen → Besprechen ändern kannst, gilt Folgendes:'],
+      ['ul', ['„richtig“ darf höchstens so groß sein wie die Anzahl.', 'Festgehalten werden die Zahlen in dem Moment, in dem du eine Etappe als „Besprochen“ markierst, auch beim erneuten Markieren.', 'Eine Änderung gilt erst für Etappen, die du danach als „Besprochen“ markierst; laufende Nachprüfungen behalten ihre Werte.']]]],
     ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
       ['ul', [
         'Pro Stunde zwei bis drei Etappen. Mehr schafft kaum jemand.',
@@ -6955,7 +6956,7 @@ const LERN_INFO_ABSCHNITTE = [
       'die letzten 3 Bordkarten in Folge richtig.']],
     ['p', 'Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.'],
     ['p', 'Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).'],
-    ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
+    ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
     ['p', '**Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.'],
     ['p', '**Mischkarten.** Sind im Flug mindestens 3 Etappen gelandet, kommt beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) aus einer anderen, schon gelandeten Etappe. Sie ist gekennzeichnet.'],
     ['p', '**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung.'],
@@ -6966,7 +6967,7 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', '**Stufe eines Themas im Lehrplan** (das ⓘ bei „Stufe“ führt hierher):'],
     ['ul', [
       '**Lernen:** Das Kind lernt das Thema neu.',
-      '**Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Zwei Fehler hintereinander machen die Etappe wieder offen.',
+      '**Kann er – wiederholen:** keine Übung, nur Wiederholungen. Es gibt keinen Flug-Test. Mehrere Fehler hintereinander (Zahl in den Einstellungen, Standard zwei) machen die Etappe wieder offen.',
       '**Kann er komplett:** abgeschlossen. „Wieder in die Wiederholung“ holt das Thema zurück.']]]],
   ['sterne', 'Sterne, Belohnungen, Adventskalender', false, [
     ['p', '**Sterne.** Jede Übungsaufgabe bringt einmal Sterne: 10, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5. Bei jeder Landung kommt ein Bonus. Gebuchte Sterne werden nie abgezogen. Die Werte sind für alle Kinder gleich.'],
@@ -8958,7 +8959,7 @@ async function viewWackelt(arg) {
   lernWackeltZahl = wk ? { kind: kindId, n: Number(wk.zu_besprechen) || 0 } : null; if (lernWackeltZahl) lernZbSetzen(lernWackeltZahl.n);
   $('#title').textContent = 'Was wackelt? · ' + d.kind.name;
   const zustand = (k) => k.faellig ? ['wiederholen', 'wdh'] : k.sicher ? ['sicher', 'ok'] : k.sitzt ? [k.eigene_loesungen !== undefined ? 'gelandet' : 'sitzt', 'ok']
-    : k.wieder_offen ? ['wieder offen', 'wackelt'] // H1: zwei Fehler in der Wiederholung – es fehlen 3 eigene Lösungen in Folge
+    : k.wieder_offen ? ['wieder offen', 'wackelt'] // H1: mehrere Fehler in Folge in der Wiederholung (Zahl einstellbar, Standard 2) – es fehlen 3 eigene Lösungen in Folge
     : k.falsch >= 3 && k.falsch > k.richtig ? ['wackelt', 'wackelt'] : k.richtig + k.falsch ? ['am Üben', 'ueben'] : ['noch nicht geübt', 'neu'];
   const karte = (k) => {
     const [text, kl] = zustand(k);
@@ -8968,7 +8969,7 @@ async function viewWackelt(arg) {
       k.sitzt && k.bis_sitzt ? el('small', { class: 'muted ls-bis-sitzt' }, `${k.eigene_loesungen !== undefined ? 'gelandet' : 'sitzt'} nach ${k.bis_sitzt} ${k.bis_sitzt === 1 ? 'Bordkarte' : 'Bordkarten'}`) : null,
       k.misch_ok ? el('small', { class: 'muted ls-misch' }, 'in einer Mischkarte erkannt ✓') : null, // W176 Teil 3
       k.sitzt && !k.sicher && k.flug_nachtest ? el('small', { class: 'muted ls-flugnachtest' }, 'Flug-Nachtest bestanden') : null, // H4: nicht dasselbe wie „sicher“
-      k.wieder_offen ? el('small', { class: 'muted ls-wiederoffen' }, 'War schon gelandet; in der Wiederholung zweimal falsch – wieder offen, bis 3 eigene Lösungen in Folge gelingen.') : null, // H1
+      k.wieder_offen ? el('small', { class: 'muted ls-wiederoffen' }, 'War schon gelandet; in der Wiederholung mehrfach hintereinander falsch – wieder offen, bis 3 eigene Lösungen in Folge gelingen.') : null, // H1
       !k.sitzt && k.eigene_loesungen !== undefined && k.richtig + k.falsch ? el('small', { class: 'muted ls-regel' }, `${k.eigene_loesungen} eigene Lösungen · ${k.folge || 0} in Folge · ${k.typen_anzahl || 0} ${k.typen_anzahl === 1 ? 'Art' : 'Arten'} von Bordkarten`) : null, // W176
       k.knobel_gesamt ? el('small', { class: 'muted ls-knobel' }, `Knobel: ${k.knobel_geloest || 0} von ${k.knobel_gesamt}`) : null); // F
   };

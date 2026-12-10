@@ -6932,7 +6932,8 @@ const LERN_INFO_ABSCHNITTE = [
         '**2 richtig** (Standard) heißt bestanden: Die Etappe verschwindet aus der Liste.',
         '**Nicht mehr zu schaffen** (Standard: 2 falsch) heißt „wieder da“: Die Etappe steht wieder oben bei „Zu besprechen“.',
         'Sind mehr als 7 gezählte Mathe-Lerntage (Standard) vergangen und ist noch nichts entschieden, steht sie als „überfällig“ unter Beobachtung. Die Nachprüfung bleibt offen.']],
-      ['p', 'Sind diese Zahlen bei dir unter „Einstellungen“ in der Gruppe „Besprechen“ einstellbar, gilt: „richtig“ darf höchstens so groß sein wie die Anzahl. Festgehalten werden die Zahlen in dem Moment, in dem du eine Etappe als „Besprochen“ markierst (auch beim erneuten Markieren). Eine Änderung gilt erst für Etappen, die du danach als „Besprochen“ markierst; laufende Nachprüfungen behalten ihre Werte.']]],
+      ['p', 'Wenn du diese Zahlen unter Einstellungen → Besprechen ändern kannst, gilt Folgendes:'],
+      ['ul', ['„richtig“ darf höchstens so groß sein wie die Anzahl.', 'Festgehalten werden die Zahlen in dem Moment, in dem du eine Etappe als „Besprochen“ markierst, auch beim erneuten Markieren.', 'Eine Änderung gilt erst für Etappen, die du danach als „Besprochen“ markierst; laufende Nachprüfungen behalten ihre Werte.']]]],
     ['kasten', 'tipp', 'So planst du eine Besprechungsstunde (Empfehlung, keine Funktion der App)', [
       ['ul', [
         'Pro Stunde zwei bis drei Etappen. Mehr schafft kaum jemand.',

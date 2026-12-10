@@ -1,0 +1,39 @@
+# Restliste: Stellen aus Runde 6, die am Druckbild nicht entschieden oder nicht geprüft wurden (Stand 11.12.2026)
+
+Quellen: band3/pruefung/streitfaelle_runde6_band3.md (Band 3) und band1/pruefung/streitfaelle_runde6_band1_2.md (Band 1 und 2). Fakten und Vermutungen sind getrennt. Band 1 wurde in Runde 6 nur an der Allgemeinen Ausgabe geprüft, nicht an Ausgabe C.
+
+## 1. Urteil „nicht entscheidbar“ oder „nicht geprüft“ (15 Stellen)
+
+| Nr | Band | Seite | Stelle (Kennung) | Wert in unserer Datei | Urteil Runde 6 | was fehlt |
+|---|---|---|---|---|---|---|
+| R1 | 3 | 114 | Wortschatz L53, trāns (m. Akk.), W-B3-L53-19 | „über … hinüber; jenseits“ (Ellipse) | nicht entscheidbar (unsicher) | Zeichenart des Auslassungszeichens (Ellipse oder drei Punkte); im Druck steht jedenfalls ein Auslassungszeichen mit Leerzeichen davor und danach; rein typografisch, Bild mit höherer Auflösung nötig |
+| R2 | 3 | 206 | Anhang Stammformen Nr.156 ferre, fertur/feruntur (m. NcI) | NcI (großes i) | nicht entscheidbar (unsicher) | ob im Druck großes I oder kleines l steht (Tendenz laut Prüfer: kleines l, „Ncl“); bräuchte Vergleich der Zeichenhöhe in der Druckschrift; inhaltlich ist NcI gemeint, kein Eingriff empfohlen |
+| R3 | 1 | 173 | Wortschatz L21, sinere, W-B1-L21-22 | sinere, sinō, sīvī | nicht entscheidbar (unsicher) | Zeile wurde auf S.172/173 nicht gefunden (S.173 zwischen praebēre und „mentem mutare“ nicht lückenlos gesehen); Anhang S.251 Nr.19 ist gelesen und stimmt (sinō / sīvī) |
+| R4 | 1 | 150 | Wortschatz L1, hīc, W-B1-L01-13 | hīc | nicht geprüft | Seite nicht angesteuert (Zeitbudget); Länge des ī prüfen |
+| R5 | 1 | 157 | Wortschatz L7, intellegere, W-B1-L07-21 | intellegere, intéllegō | nicht geprüft | Seite nicht angesteuert; Akut in intéllegō prüfen (Runde 1 Nr.16 hatte ihn am Druck gesehen, aber für L7 Allgemeine Ausgabe) |
+| R6 | 2 | 155 | Wortschatz L27, īgnōscere, W-B2-L27-22 | īgnōscere, īgnōscō, īgnōvī | nicht geprüft | Seitenlage der Wortschatzzeile nicht ermittelt; erstes ī mit Strich? (Anhang S.263 ist gelesen und stimmt) |
+| R7 | 2 | 158 | Wortschatz L30, cōnspicere, W-B2-L30-12 | cōnspēxī (mit Strich) | nicht geprüft | ē in cōnspēxī (Anhang S.266 druckt cōnspexī) |
+| R8 | 2 | 161 | Wortschatz L32, intellegere, W-B2-L32-02 | intellegō (ohne Akut) | nicht geprüft | Akut oder nicht (Anhang S.263 druckt intéllegō) |
+| R9 | 2 | 161 | Wortschatz L32, neglegere, W-B2-L32-03 | neglegō (ohne Akut) | nicht geprüft | Akut oder nicht (Anhang S.263 druckt néglegō) |
+| R10 | 2 | 164 | Wortschatz L35, īre, W-B2-L35-02 | īre, eō, iī, ītum | nicht geprüft | ī in ītum? (Anhang S.267 druckt itum ohne Strich) |
+| R11 | 2 | 164 | Wortschatz L35, redīre, W-B2-L35-07 | zurückgehen | nicht geprüft | ob die Bedeutung „zurückkehren“ in Band 2 fehlt oder verkürzt gelesen wurde (Band 1 W-B1-L21-09: „zurückgehen, zurückkehren“; dort Ende des Wortes „zurückke…“ gesehen) |
+| R12 | 2 | 166 | Wortschatz L36, sinere, W-B2-L36-01 | sinere, sino, sivi, situm | nicht geprüft | Längenzeichen ō und ī? (Anhang S.263 druckt sinō, sīvī) |
+| R13 | 2 | 167 | Wortschatz L37, fingere, W-B2-L37-02 | fīnxī | nicht geprüft | ī in fīnxī (Anhang S.263 ist gelesen: fīnxī) |
+| R14 | 2 | 168 | Wortschatz L38, tangere, W-B2-L38-03 | tetigī (ohne Akut) | nicht geprüft | Akut oder nicht (Anhang S.265 druckt tétigī) |
+| R15 | 2 | 183 | Wortschatz L50, visere, W-B2-L50-07 | vīsere, vīsō, vīsī, – | nicht geprüft | erstes ī mit Strich (Anhang S.266 Nr.95 ist gelesen und stimmt) |
+
+## 2. Entschieden, aber mit Restunsicherheit (Urteil „ziemlich sicher“ oder „unsicher“, keine Änderung vorgenommen)
+
+| Nr | Band | Seite | Stelle (Kennung) | Befund Runde 6 | Restunsicherheit |
+|---|---|---|---|---|---|
+| S1 | 3 | 114 | Wortschatz L53, complūrēs, W-B3-L53-02 | Datei richtig: kein Leerzeichen vor „;“ (ziemlich sicher) | Leerzeichenfrage nur bei Bildschirmauflösung beurteilt |
+| S2 | 1 | 173 | Wortschatz L21, redīre, W-B1-L21-09 | Datei richtig (Anfang „zurückkehren“ erkennbar; ziemlich sicher) | Ende des Wortes im Ausschnitt abgeschnitten |
+| S3 | 2 | 156 | Wortschatz L28, parĕre, W-B2-L28-09 | Datei richtig mit Kürzezeichen (ziemlich sicher) | ob rund (Breve) oder spitz (Caron); jedenfalls kein Makron (Runde 3 Nr.3: Breve, sicher) |
+
+## 3. Weiter offen aus früheren Runden (nicht Gegenstand von Runde 6, nur zur Übersicht)
+
+- Band 1, L15 Kasten cōnspicere (W-B1-L15-19): Runde 6 bestätigt cōnspēxī nur für die Allgemeine Ausgabe; ob Ausgabe C dasselbe druckt, ist offen (Runde 1 Nr.4).
+- Band 3, Wortschatz L65 ōdisse, ōdī (W-B3-L65-11, S.129): Seite in Runde 6 nicht geprüft; Anhang S.206 druckt odī (kurzes o).
+- Band 2/3, Spaltenkopf „kons. Konj. (ī)“ in den Formentabellen: Runde 2 Nr.6 gilt nur für Band 1 (dort ĭ mit Breve); für Band 2/3 am Druck offen (Feinarbeit 5, „Offen“).
+- Band 3, Stammformen: zwei Ellipsen-Zeilen im Status strittig („…“ gegen „...“), Wert aus Abschrift A (Feinarbeit 5, „Offen“).
+- Band 3 Wortschatz L66 (W-B3-L66-22, „(im Relativsatz im Konj.)“): bleibt bewusst ohne eigene Bedeutung (Zusatz zu W-B3-L66-21, Runde 6 T4-10); kein offener Punkt, nur zur Klarheit.

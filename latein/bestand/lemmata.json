@@ -59307,7 +59307,7 @@
   },
   {
    "lemma_id": "L-fiducia",
-   "grundform": "fidūcia",
+   "grundform": "fīdūcia",
    "wortart": "substantiv",
    "genus": [
     "f"
@@ -59323,7 +59323,7 @@
      "band": 3,
      "lektion": 55,
      "art": "lernwort",
-     "buch_latein": "fidūcia, -ae f",
+     "buch_latein": "fīdūcia, -ae f",
      "buch_deutsch": "das Vertrauen, die Zuversicht",
      "was_neu": [
       "erstes_auftreten"
@@ -59342,7 +59342,7 @@
     }
    ],
    "stammformen_voll": {
-    "angabe": "fidūcia, -ae f",
+    "angabe": "fīdūcia, -ae f",
     "stufe": "nicht_verb",
     "ab": {
      "band": 3,
@@ -64890,7 +64890,7 @@
   },
   {
    "lemma_id": "L-ignominia",
-   "grundform": "ignōminia",
+   "grundform": "īgnōminia",
    "wortart": "substantiv",
    "genus": [
     "f"
@@ -64906,7 +64906,7 @@
      "band": 3,
      "lektion": 59,
      "art": "lernwort",
-     "buch_latein": "ignōminia, -ae f",
+     "buch_latein": "īgnōminia, -ae f",
      "buch_deutsch": "die Schande, die Schmach",
      "was_neu": [
       "erstes_auftreten"
@@ -64925,7 +64925,7 @@
     }
    ],
    "stammformen_voll": {
-    "angabe": "ignōminia, -ae f",
+    "angabe": "īgnōminia, -ae f",
     "stufe": "nicht_verb",
     "ab": {
      "band": 3,
@@ -75168,7 +75168,7 @@
      "band": 3,
      "lektion": 68,
      "art": "lernwort",
-     "buch_latein": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+     "buch_latein": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum",
      "buch_deutsch": "übereinstimmen, einverstanden sein",
      "was_neu": [
       "erstes_auftreten"
@@ -75187,7 +75187,7 @@
     }
    ],
    "stammformen_voll": {
-    "angabe": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+    "angabe": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum",
     "stufe": "ppp",
     "ab": {
      "band": 3,
@@ -78740,7 +78740,7 @@
    "band": 3,
    "lektion": 52,
    "buch_latein": "vestis mē decet",
-   "buch_deutsch": "",
+   "buch_deutsch": "das Kleid steht mir",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-decet"
@@ -78755,7 +78755,7 @@
    "band": 3,
    "lektion": 52,
    "buch_latein": "Senātōrem decet togam gerere.",
-   "buch_deutsch": "",
+   "buch_deutsch": "Für einen Senator schickt es sich, die Toga zu tragen.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-decet"
@@ -78860,7 +78860,7 @@
    "band": 3,
    "lektion": 54,
    "buch_latein": "victōriā ēlātus, -a, -um",
-   "buch_deutsch": "",
+   "buch_deutsch": "stolz auf den Sieg/hochmütig wegen des Siegs",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-efferre"
@@ -79145,7 +79145,7 @@
    "band": 3,
    "lektion": 57,
    "buch_latein": "sōl (-is) occidēns (-entis) m",
-   "buch_deutsch": "",
+   "buch_deutsch": "die untergehende Sonne, der Sonnenuntergang; der Westen",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-sol"
@@ -79218,7 +79218,7 @@
    "band": 3,
    "lektion": 58,
    "buch_latein": "in Italiā versor",
-   "buch_deutsch": "",
+   "buch_deutsch": "ich halte mich in Italien auf/befinde mich in Italien",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-versari"
@@ -79233,7 +79233,7 @@
    "band": 3,
    "lektion": 58,
    "buch_latein": "in artibus versor",
-   "buch_deutsch": "",
+   "buch_deutsch": "ich beschäftige mich mit den Künsten",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-versari"
@@ -79248,7 +79248,7 @@
    "band": 3,
    "lektion": 58,
    "buch_latein": "Labōrem in religiōne cōnsūmō.",
-   "buch_deutsch": "",
+   "buch_deutsch": "Ich verwende Mühe auf die Götterverehrung.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-consumere"
@@ -79263,7 +79263,7 @@
    "band": 3,
    "lektion": 58,
    "buch_latein": "Tempus in religiōne cōnsūmō.",
-   "buch_deutsch": "",
+   "buch_deutsch": "Ich verbringe Zeit bei der Götterverehrung.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-consumere"
@@ -79608,7 +79608,7 @@
    "band": 3,
    "lektion": 66,
    "buch_latein": "quippe quī, quae, quod",
-   "buch_deutsch": "",
+   "buch_deutsch": "der/die/das ja",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
     "L-quippe"

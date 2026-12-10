@@ -1,5 +1,8 @@
 # Streitfälle Runde 6 (offen) – Befunde der ChatGPT-Textebene, nicht eingearbeitet
 
+**Stand 11.12.: abgearbeitet.** Ergebnis der Prüfung am Druckbild siehe band3/pruefung/streitfaelle_runde6_band3.md und band1/pruefung/streitfaelle_runde6_band1_2.md; eingearbeitet in Fassung 4, Einzelheiten und Belege in feinarbeit6_protokoll.md; Auffälligkeiten des Buchs in buch_auffaelligkeiten.md/.json. Rest (nicht entscheidbar / nicht geprüft) siehe streitfaelle_rest.md. Die Tabellen unten sind die Ausgangsliste und bleiben unverändert.
+
+
 Stand 11.12.2026. Quelle: /home/claude/ergebnisse/gpt/1606.txt bis 1614.txt (1604 = Voraussetzungen, in band2_grammatik_GPT.json eingetragen; 1605 = Lektüre-Analyse Band 1 L6, kein Streitfall, hier nicht aufgeführt). ChatGPT hat in der **Textebene des E-Book-Readers** gelesen, das ist NICHT das Druckbild. Nichts davon wurde in die Dateien übernommen. „Ist-Wert“ = tatsächlich in den Quelldateien nachgesehen (Dateinamen relativ zu /home/claude/latein/).
 
 Hinweis zu den Positionen: „55.10“ = Lektion.Position in der Wortschatzdatei (Feld pos); die Kennung im Bestand zählt Wendungszeilen mit und weicht deshalb ab (55.10 = W-B3-L55-13).

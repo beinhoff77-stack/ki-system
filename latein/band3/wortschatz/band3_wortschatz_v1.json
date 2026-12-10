@@ -1,7 +1,7 @@
 {
  "band": 3,
  "fassung": "v1",
- "stand": "9.12.2026: Abschrift A, verglichen mit Abschrift B (Skript), Streitstellen am Buch mit Bildbeleg geklärt (Runde 1 und 2)",
+ "stand": "9.12.2026: Abschrift A, verglichen mit Abschrift B (Skript), Streitstellen am Buch mit Bildbeleg geklärt (Runde 1 und 2) | 11.12.2026 Feinarbeit 6: 3 Längenzeichen am Druckbild (Runde 6) und Zuordnung deutscher Zeilen zu Wendungen (Feld deutsch_zuordnung)",
  "korrekturen": [
   {
    "lektion": 54,
@@ -44,6 +44,94 @@
    "feld": "latein",
    "alt": "inferior, inferius",
    "neu": "īnferior, īnferius"
+  },
+  {
+   "lektion": 55,
+   "pos": 10,
+   "feld": "latein",
+   "alt": "fidūcia, -ae f",
+   "neu": "fīdūcia, -ae f",
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeile T1-1 (S.117, sicher)"
+  },
+  {
+   "lektion": 59,
+   "pos": 17,
+   "feld": "latein",
+   "alt": "ignōminia, -ae f",
+   "neu": "īgnōminia, -ae f",
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeile T2-2 (S.122, sicher)"
+  },
+  {
+   "lektion": 68,
+   "pos": 19,
+   "feld": "latein",
+   "alt": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+   "neu": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum",
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeile T1-3 (S.132, sicher); nur Präsensform"
+  },
+  {
+   "lektion": 52,
+   "pos": 12,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "das Kleid steht mir",
+    "Für einen Senator schickt es sich, die Toga zu tragen."
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-1, T4-2"
+  },
+  {
+   "lektion": 54,
+   "pos": 12,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "stolz auf den Sieg/hochmütig wegen des Siegs"
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-3"
+  },
+  {
+   "lektion": 57,
+   "pos": 21,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "die untergehende Sonne, der Sonnenuntergang; der Westen"
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-4"
+  },
+  {
+   "lektion": 58,
+   "pos": 11,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "ich halte mich in Italien auf/befinde mich in Italien",
+    "ich beschäftige mich mit den Künsten"
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-5, T4-6"
+  },
+  {
+   "lektion": 58,
+   "pos": 21,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "Ich verwende Mühe auf die Götterverehrung.",
+    "Ich verbringe Zeit bei der Götterverehrung."
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-7, T4-8"
+  },
+  {
+   "lektion": 66,
+   "pos": 18,
+   "feld": "deutsch_zuordnung",
+   "alt": null,
+   "neu": [
+    "der/die/das ja",
+    ""
+   ],
+   "beleg": "Runde 6 Band 3 (band3/pruefung/streitfaelle_runde6_band3.md), Zeilen T4-9, T4-10"
   }
  ],
  "lektionen": [
@@ -309,7 +397,19 @@
      "deutsch": "es schickt sich (für jemanden),\nes steht (jemandem)\n  das Kleid steht mir\n  Für einen Senator schickt es sich,\n  die Toga zu tragen.",
      "zusatz": "",
      "markierung": "Marginale S.17",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "das Kleid steht mir",
+      "Für einen Senator schickt es sich, die Toga zu tragen."
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false,
+      false
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-1",
+      "Runde 6 Band 3, Zeile T4-2"
+     ]
     },
     {
      "pos": 13,
@@ -645,7 +745,16 @@
      "deutsch": "hinaustragen, hinausbringen;\nbeerdigen\n  stolz auf den Sieg/hochmütig\n  wegen des Siegs",
      "zusatz": "→ ex + ferre",
      "markierung": "",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "stolz auf den Sieg/hochmütig wegen des Siegs"
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-3"
+     ]
     },
     {
      "pos": 13,
@@ -789,7 +898,7 @@
     },
     {
      "pos": 10,
-     "latein": "fidūcia, -ae f",
+     "latein": "fīdūcia, -ae f",
      "deutsch": "das Vertrauen, die Zuversicht",
      "zusatz": "→ fides; ital. fiducia",
      "markierung": "",
@@ -1282,7 +1391,16 @@
      "deutsch": "die aufgehende Sonne,\nder Sonnenaufgang; der Osten\n  die untergehende Sonne,\n  der Sonnenuntergang;\n  der Westen",
      "zusatz": "der Orient\n\nder Okzident",
      "markierung": "zwei Einträge in einer Tabellenzeile (oriēns / occidēns)",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "die untergehende Sonne, der Sonnenuntergang; der Westen"
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-4"
+     ]
     },
     {
      "pos": 22,
@@ -1406,7 +1524,19 @@
      "deutsch": "sich aufhalten, sich befinden (in);\nsich beschäftigen (mit)\n  ich halte mich in Italien auf/\n  befinde mich in Italien\n  ich beschäftige mich mit den\n  Künsten",
      "zusatz": "versiert",
      "markierung": "",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "ich halte mich in Italien auf/befinde mich in Italien",
+      "ich beschäftige mich mit den Künsten"
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false,
+      false
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-5",
+      "Runde 6 Band 3, Zeile T4-6"
+     ]
     },
     {
      "pos": 12,
@@ -1486,7 +1616,19 @@
      "deutsch": "aufbrauchen, verwenden;\nverbringen\n  Ich verwende Mühe auf die\n  Götterverehrung.\n  Ich verbringe Zeit bei der\n  Götterverehrung.",
      "zusatz": "→ cum + sumere;\nkonsumieren, der Konsument",
      "markierung": "",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "Ich verwende Mühe auf die Götterverehrung.",
+      "Ich verbringe Zeit bei der Götterverehrung."
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false,
+      false
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-7",
+      "Runde 6 Band 3, Zeile T4-8"
+     ]
     },
     {
      "pos": 22,
@@ -1657,7 +1799,7 @@
     },
     {
      "pos": 17,
-     "latein": "ignōminia, -ae f",
+     "latein": "īgnōminia, -ae f",
      "deutsch": "die Schande, die Schmach",
      "zusatz": "",
      "markierung": "",
@@ -2939,7 +3081,19 @@
      "deutsch": "freilich, ja\n  der/die/das ja",
      "zusatz": "",
      "markierung": "Beispielwendung kursiv; Zusatz grau",
-     "unsicher": ""
+     "unsicher": "",
+     "deutsch_zuordnung": [
+      "der/die/das ja",
+      ""
+     ],
+     "deutsch_zuordnung_fortsetzung": [
+      false,
+      true
+     ],
+     "deutsch_zuordnung_beleg": [
+      "Runde 6 Band 3, Zeile T4-9",
+      "Runde 6 Band 3, Zeile T4-10"
+     ]
     }
    ]
   },
@@ -3263,7 +3417,7 @@
     },
     {
      "pos": 19,
-     "latein": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+     "latein": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum",
      "deutsch": "übereinstimmen, einverstanden sein",
      "zusatz": "→ cum + sentire; der Konsens",
      "markierung": "",

@@ -1,6 +1,6 @@
-# BERICHT Bestand Adeamus (Band 1-3), Fassung 3 (10.12.2026)
+# BERICHT Bestand Adeamus (Band 1-3), Fassung 4 (11.12.2026)
 
-Erzeugt mit /home/claude/skripte/bestand_v3/bauen.py, uebersicht.py, bericht.py (Fassung 3, Feinarbeit 5; Fassung 2 liegt gesichert in bestand/alt_v2/) und /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v2/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
+Erzeugt mit /home/claude/skripte/bestand_v4/bauen.py, uebersicht.py, bericht.py (Fassung 4, Feinarbeit 6; Fassung 3 liegt gesichert in bestand/alt_v3/, Fassung 2 in bestand/alt_v2/) und /home/claude/skripte/feinarbeit6/diff_v3_v4.py, /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v4/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
 
 ## 1. Summen
 
@@ -61,7 +61,7 @@ Stichwort-Gruppen (stichwort_gruppen.json): 131 Gruppen.
 - B1 L25 Wörter mit Seite: Eingabe/erwartet 9 / Bestand 9 OK
 - B2 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 584 / Bestand 584 OK
 - B3 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 376 / Bestand 376 OK
-- B2/B3 Wörter unverändert gegenüber Fassung 0 (ohne die Felder, die Fassung 3 ändert/ergänzt: gehoert_zu, gehoert_zu_positionell, gehoert_zu_weitere, gehoert_zu_sicherheit, stichwort, formangaben, wortart_grob, lemma_id, kernwort_lemma_ids, entspricht_lemma_id): Eingabe/erwartet 1134 / Bestand 1134 OK
+- B2/B3 Wörter unverändert gegenüber Fassung 0 (ohne die Felder, die Fassung 3 ändert/ergänzt: gehoert_zu, gehoert_zu_positionell, gehoert_zu_weitere, gehoert_zu_sicherheit, stichwort, formangaben, wortart_grob, lemma_id, kernwort_lemma_ids, entspricht_lemma_id; ohne buch_latein/buch_deutsch/bemerkung_bestand der 13 Einträge von Fassung 4): Eingabe/erwartet 1134 / Bestand 1134 OK
 - B1 Wort-IDs und buch_latein/buch_deutsch gleich Fassung 0: Eingabe/erwartet 619 / Bestand 619 OK
 - Schritte Band 1: Eingabe/erwartet 78 / Bestand 78 OK
 - Kann (Helfer/Hauptquelle) Band 1: Eingabe/erwartet 177 / Bestand 177 OK
@@ -122,6 +122,17 @@ Feld-für-Feld-Vergleich Fassung 2 (bestand/alt_v2) gegen Fassung 3 (Skript diff
 - uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - einfuehrungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - lektionen.json: 2 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- Kennungen verschwunden: keine; neu: keine
+
+## 1c. Änderungen gegenüber Fassung 3 (Feinarbeit 6, 11.12.2026)
+
+Feld-für-Feld-Vergleich Fassung 3 (bestand/alt_v3) gegen Fassung 4 (Skript diff_v3_v4.py; Einzelliste und Belege im Protokoll feinarbeit6_protokoll.md). Inhalt: 3 Längenzeichen im Wortschatz Band 3 (fīdūcia, īgnōminia, cōnsēntiō) und 2 Grammatikstellen Band 3 (quādam L60 G2 F, fi-t L64 G1 F) nach Runde 6 am Druckbild; 9 deutsche Bedeutungen von Wendungen in Band 3 (Zuordnung am Druckbild), dazu die zugehörigen Hinweise in bemerkung_bestand. Neue Felder gibt es nicht. Geschützte Bestandsdateien (lesetexte.json, niveau_je_lektion.*, vorgriffe_pruefung.md, lesetexte_bericht.md, uebung_ziel_*, stichwort_gruppen.json) wurden nicht angefasst; lemmata.json nur an 17 protokollierten Einzelfeldern.
+
+- woerter.json: 25 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lernziele.json: 2 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- einfuehrungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lektionen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - Kennungen verschwunden: keine; neu: keine
 
 ## 2. Änderungen gegenüber Fassung 0
@@ -203,7 +214,7 @@ Feld-für-Feld-Vergleich Fassung 2 (bestand/alt_v2) gegen Fassung 3 (Skript diff
 ### Leere Pflichtfelder
 
 - woerter.buch_latein: 0 leer
-- woerter.buch_deutsch: 10 leer (W-B3-L52-18, W-B3-L52-19, W-B3-L54-13, W-B3-L57-26, W-B3-L58-15, W-B3-L58-16, W-B3-L58-27, W-B3-L58-28, W-B3-L66-21, W-B3-L66-22)
+- woerter.buch_deutsch: 1 leer (W-B3-L66-22)
 - woerter.stichwort: 1 leer (W-B3-L66-22)
 - lernziele(kann).text: 0 leer
 - lernziele(kann).art: 0 leer
@@ -261,7 +272,7 @@ Feld-für-Feld-Vergleich Fassung 2 (bestand/alt_v2) gegen Fassung 3 (Skript diff
 
 ### Nicht mechanisch ableitbar / Entscheidungen
 
-- Band 3: 6 Stichwortzeilen mit Wendungen, bei denen lateinische und deutsche eingerückte Zeilenzahl verschieden ist: buch_deutsch der Wendungen leer, deutscher Block in 'buch_deutsch_block' der ersten Wendung: W-B3-L52-17, W-B3-L54-12, W-B3-L57-25, W-B3-L58-14, W-B3-L58-26, W-B3-L66-20
+- Band 3: 6 Stichwortzeilen mit Wendungen, bei denen lateinische und deutsche eingerückte Zeilenzahl verschieden ist (Rohblock der deutschen Zeilen in 'buch_deutsch_block' der ersten Wendung). Seit Fassung 4 ist die Zuordnung am Druckbild geklärt (Runde 6) und in buch_deutsch eingetragen; leer bleibt nur W-B3-L66-22 (Zusatzzeile, keine eigene Bedeutung, 'gehört im Druck zur Zeile W-B3-L66-21'): W-B3-L52-17, W-B3-L54-12, W-B3-L57-25, W-B3-L58-14, W-B3-L58-26, W-B3-L66-20
 - Wendungen als eigene Tabellenzeile (Band 2/3) werden nach Markierung/Einrückung erkannt und per gehoert_zu an die vorangehende Stichwortzeile gehängt; z. B. W-B2-L29-26 'superāre (m. Abl.)\nvī superāre' bleibt ein Eintrag, Zuordnung unsicher.
 - Band 3: Wendung 'quippe quī, quae, quod' + '(im Relativsatz im Konj.)' (L66) als zwei Wendungen getrennt, zweite ist Zusatz zur ersten.
 - stichwort: Schnitt am ersten Komma, Klammer oder Semikolon; ein am Ende stehendes Genuszeichen wird abgetrennt und in genus gesetzt. Bei Wendungen ist stichwort die Phrase bis zum ersten Komma/Klammer. Wendungen sind in stichwort_gruppen.json enthalten und über art/enthaelt_wendung filterbar.

@@ -90,7 +90,7 @@ Adeamus Band 3, Lernwortschatz Lektionen 51-68 (S.112-132), Fassung v1. Format: 
 55.7 | olīva, -ae f | die Olive; der Olivenbaum; // der Olivenzweig
 55.8 | iungere, iungō, iūnxī, iūnctum //   equum ad currum iungere | verbinden, vereinen //   ein Pferd vor den Wagen spannen
 55.9 | exīstimāre, exīstimō | einschätzen, meinen
-55.10 | fidūcia, -ae f | das Vertrauen, die Zuversicht
+55.10 | fīdūcia, -ae f | das Vertrauen, die Zuversicht
 55.11 | grātus, -a, -um | dankbar; willkommen
 55.12 | nātus, -a, -um | geboren; Subst. Sohn/Tochter
 55.13 | excēdere, excēdō, excessī, // excessum //   domō excēdere //   excēdere modum | herausgehen, hinausgehen //  //   aus dem Haus hinausgehen //   das rechte Maß überschreiten
@@ -196,7 +196,7 @@ Adeamus Band 3, Lernwortschatz Lektionen 51-68 (S.112-132), Fassung v1. Format: 
 59.14 | cervīx, cervīcis f | der Nacken, der Hals
 59.15 | secāre, secō, secuī, sectum | schneiden; abschneiden, abtrennen
 59.16 | ūsque ad (m. Akk.) | bis nach, bis zu
-59.17 | ignōminia, -ae f | die Schande, die Schmach
+59.17 | īgnōminia, -ae f | die Schande, die Schmach
 59.18 | mīlitia, -ae f | der Kriegsdienst
 59.19 | aes, aeris n //   aes mīlitāre, aeris mīlitāris n | das Erz, die Bronze; das Geld //   der Sold
 59.20 | captīvus, -ī m/f | gefangen; Subst. der/die Gefangene
@@ -392,5 +392,5 @@ Adeamus Band 3, Lernwortschatz Lektionen 51-68 (S.112-132), Fassung v1. Format: 
 68.16 | dōs, dōtis f | die Gabe, die Mitgift
 68.17 | speciēs, -ēī f | der Anblick, das Aussehen; der Schein
 68.18 | līberālitās, līberālitātis f | die Freigebigkeit, der Edelmut
-68.19 | cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum | übereinstimmen, einverstanden sein
+68.19 | cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum | übereinstimmen, einverstanden sein
 68.20 | vōtum, -ī n | das Gelübde; das Gebet

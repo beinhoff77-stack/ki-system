@@ -30035,7 +30035,7 @@
   "seite": 113,
   "art": "wendung",
   "buch_latein": "vestis mē decet",
-  "buch_deutsch": "",
+  "buch_deutsch": "das Kleid steht mir",
   "buch_zusatz": "",
   "stichwort": "vestis mē decet",
   "formangaben": "",
@@ -30047,7 +30047,8 @@
   "unsicher": "",
   "pos_im_buch": 12,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-1)"
   ],
   "buch_deutsch_block": "das Kleid steht mir\nFür einen Senator schickt es sich,\ndie Toga zu tragen.",
   "kernwort_lemma_ids": [
@@ -30061,7 +30062,7 @@
   "seite": 113,
   "art": "wendung",
   "buch_latein": "Senātōrem decet togam gerere.",
-  "buch_deutsch": "",
+  "buch_deutsch": "Für einen Senator schickt es sich, die Toga zu tragen.",
   "buch_zusatz": "",
   "stichwort": "Senātōrem decet togam gerere.",
   "formangaben": "",
@@ -30073,7 +30074,8 @@
   "unsicher": "",
   "pos_im_buch": 12,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-2)"
   ],
   "kernwort_lemma_ids": [
    "L-decet"
@@ -31044,7 +31046,7 @@
   "seite": 115,
   "art": "wendung",
   "buch_latein": "victōriā ēlātus, -a, -um",
-  "buch_deutsch": "",
+  "buch_deutsch": "stolz auf den Sieg/hochmütig wegen des Siegs",
   "buch_zusatz": "",
   "stichwort": "victōriā ēlātus",
   "formangaben": "-a, -um",
@@ -31056,7 +31058,8 @@
   "unsicher": "",
   "pos_im_buch": 12,
   "bemerkung_bestand": [
-   "Wendungen: 1 lateinische vs 2 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 1 lateinische vs 2 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-3)"
   ],
   "buch_deutsch_block": "stolz auf den Sieg/hochmütig\nwegen des Siegs",
   "kernwort_lemma_ids": [
@@ -31497,10 +31500,10 @@
   "lektion": 55,
   "seite": 117,
   "art": "lernwort",
-  "buch_latein": "fidūcia, -ae f",
+  "buch_latein": "fīdūcia, -ae f",
   "buch_deutsch": "das Vertrauen, die Zuversicht",
   "buch_zusatz": "→ fides; ital. fiducia",
-  "stichwort": "fidūcia",
+  "stichwort": "fīdūcia",
   "formangaben": "-ae f",
   "genus": "f",
   "wortart_grob": "substantiv",
@@ -33017,7 +33020,7 @@
   "seite": 119,
   "art": "wendung",
   "buch_latein": "sōl (-is) occidēns (-entis) m",
-  "buch_deutsch": "",
+  "buch_deutsch": "die untergehende Sonne, der Sonnenuntergang; der Westen",
   "buch_zusatz": "",
   "stichwort": "sōl occidēns",
   "formangaben": "(-is) (-entis) m",
@@ -33029,7 +33032,8 @@
   "unsicher": "",
   "pos_im_buch": 21,
   "bemerkung_bestand": [
-   "Wendungen: 1 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 1 lateinische vs 3 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-4)"
   ],
   "buch_deutsch_block": "die untergehende Sonne,\nder Sonnenuntergang;\nder Westen",
   "kernwort_lemma_ids": [
@@ -33413,7 +33417,7 @@
   "seite": 120,
   "art": "wendung",
   "buch_latein": "in Italiā versor",
-  "buch_deutsch": "",
+  "buch_deutsch": "ich halte mich in Italien auf/befinde mich in Italien",
   "buch_zusatz": "",
   "stichwort": "in Italiā versor",
   "formangaben": "",
@@ -33425,7 +33429,8 @@
   "unsicher": "",
   "pos_im_buch": 11,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-5)"
   ],
   "buch_deutsch_block": "ich halte mich in Italien auf/\nbefinde mich in Italien\nich beschäftige mich mit den\nKünsten",
   "kernwort_lemma_ids": [
@@ -33439,7 +33444,7 @@
   "seite": 120,
   "art": "wendung",
   "buch_latein": "in artibus versor",
-  "buch_deutsch": "",
+  "buch_deutsch": "ich beschäftige mich mit den Künsten",
   "buch_zusatz": "",
   "stichwort": "in artibus versor",
   "formangaben": "",
@@ -33451,7 +33456,8 @@
   "unsicher": "",
   "pos_im_buch": 11,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-6)"
   ],
   "kernwort_lemma_ids": [
    "L-versari"
@@ -33674,7 +33680,7 @@
   "seite": 120,
   "art": "wendung",
   "buch_latein": "Labōrem in religiōne cōnsūmō.",
-  "buch_deutsch": "",
+  "buch_deutsch": "Ich verwende Mühe auf die Götterverehrung.",
   "buch_zusatz": "",
   "stichwort": "Labōrem in religiōne cōnsūmō.",
   "formangaben": "",
@@ -33686,7 +33692,8 @@
   "unsicher": "",
   "pos_im_buch": 21,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-7)"
   ],
   "buch_deutsch_block": "Ich verwende Mühe auf die\nGötterverehrung.\nIch verbringe Zeit bei der\nGötterverehrung.",
   "kernwort_lemma_ids": [
@@ -33700,7 +33707,7 @@
   "seite": 120,
   "art": "wendung",
   "buch_latein": "Tempus in religiōne cōnsūmō.",
-  "buch_deutsch": "",
+  "buch_deutsch": "Ich verbringe Zeit bei der Götterverehrung.",
   "buch_zusatz": "",
   "stichwort": "Tempus in religiōne cōnsūmō.",
   "formangaben": "",
@@ -33712,7 +33719,8 @@
   "unsicher": "",
   "pos_im_buch": 21,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 4 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-8)"
   ],
   "kernwort_lemma_ids": [
    "L-consumere"
@@ -34169,10 +34177,10 @@
   "lektion": 59,
   "seite": 122,
   "art": "lernwort",
-  "buch_latein": "ignōminia, -ae f",
+  "buch_latein": "īgnōminia, -ae f",
   "buch_deutsch": "die Schande, die Schmach",
   "buch_zusatz": "",
-  "stichwort": "ignōminia",
+  "stichwort": "īgnōminia",
   "formangaben": "-ae f",
   "genus": "f",
   "wortart_grob": "substantiv",
@@ -37741,7 +37749,7 @@
   "seite": 130,
   "art": "wendung",
   "buch_latein": "quippe quī, quae, quod",
-  "buch_deutsch": "",
+  "buch_deutsch": "der/die/das ja",
   "buch_zusatz": "",
   "stichwort": "quippe quī",
   "formangaben": "quae, quod",
@@ -37753,7 +37761,8 @@
   "unsicher": "",
   "pos_im_buch": 18,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 1 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 1 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-9)"
   ],
   "buch_deutsch_block": "der/die/das ja",
   "kernwort_lemma_ids": [
@@ -37779,7 +37788,9 @@
   "unsicher": "",
   "pos_im_buch": 18,
   "bemerkung_bestand": [
-   "Wendungen: 2 lateinische vs 1 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung"
+   "Wendungen: 2 lateinische vs 1 deutsche eingerückte Zeilen, Zuordnung nicht eindeutig; deutscher Block in erster Wendung",
+   "Zuordnung der deutschen Zeile am Druckbild geklärt (Runde 6 Band 3, Zeile T4-10)",
+   "gehört im Druck zur Zeile W-B3-L66-21"
   ],
   "kernwort_lemma_ids": [
    "L-quippe"
@@ -38752,11 +38763,11 @@
   "lektion": 68,
   "seite": 132,
   "art": "lernwort",
-  "buch_latein": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum",
+  "buch_latein": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum",
   "buch_deutsch": "übereinstimmen, einverstanden sein",
   "buch_zusatz": "→ cum + sentire; der Konsens",
   "stichwort": "cōnsentīre",
-  "formangaben": "cōnsentiō, cōnsēnsī, cōnsēnsum",
+  "formangaben": "cōnsēntiō, cōnsēnsī, cōnsēnsum",
   "genus": "",
   "wortart_grob": "verb",
   "gehoert_zu": "",

@@ -1,6 +1,6 @@
-# BERICHT Bestand Adeamus (Band 1-3), Fassung 2 (11.12.2026)
+# BERICHT Bestand Adeamus (Band 1-3), Fassung 3 (10.12.2026)
 
-Erzeugt mit /home/claude/skripte/bestand_v2/bauen.py, uebersicht.py, bericht.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v2/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
+Erzeugt mit /home/claude/skripte/bestand_v3/bauen.py, uebersicht.py, bericht.py (Fassung 3, Feinarbeit 5; Fassung 2 liegt gesichert in bestand/alt_v2/) und /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v2/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
 
 ## 1. Summen
 
@@ -49,7 +49,7 @@ Erzeugt mit /home/claude/skripte/bestand_v2/bauen.py, uebersicht.py, bericht.py 
 | Anteil mit Ziel-Kandidat | 33.5 % | 37.1 % | 40.9 % | 36.6 % |
 | Anteil mit Schritt-Kandidat | 24.2 % | 25.4 % | 27.7 % | 25.5 % |
 
-Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
+Stichwort-Gruppen (stichwort_gruppen.json): 131 Gruppen.
 
 ### Prüfung gegen Eingaben (nach Neuladen der geschriebenen Dateien)
 
@@ -61,7 +61,7 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 - B1 L25 Wörter mit Seite: Eingabe/erwartet 9 / Bestand 9 OK
 - B2 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 584 / Bestand 584 OK
 - B3 Wortzeilen (Eingabe) = Zeilen mit pos: Eingabe/erwartet 376 / Bestand 376 OK
-- B2/B3 Wörter unverändert gegenüber Fassung 0: Eingabe/erwartet 1134 / Bestand 1134 OK
+- B2/B3 Wörter unverändert gegenüber Fassung 0 (ohne die Felder, die Fassung 3 ändert/ergänzt: gehoert_zu, gehoert_zu_positionell, gehoert_zu_weitere, gehoert_zu_sicherheit, stichwort, formangaben, wortart_grob, lemma_id, kernwort_lemma_ids, entspricht_lemma_id): Eingabe/erwartet 1134 / Bestand 1134 OK
 - B1 Wort-IDs und buch_latein/buch_deutsch gleich Fassung 0: Eingabe/erwartet 619 / Bestand 619 OK
 - Schritte Band 1: Eingabe/erwartet 78 / Bestand 78 OK
 - Kann (Helfer/Hauptquelle) Band 1: Eingabe/erwartet 177 / Bestand 177 OK
@@ -94,7 +94,7 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 - Einstiege Band 2: Eingabe/erwartet 25 / Bestand 25 OK
 - Einführungen Band 3 (Abschnitte der Eingabe): Eingabe/erwartet 55 / Bestand 55 OK
 - Einstiege Band 3: Eingabe/erwartet 18 / Bestand 18 OK
-- Stichwort-Gruppen (neu gerechnet): Eingabe/erwartet 132 / Bestand 132 OK
+- Stichwort-Gruppen (neu gerechnet): Eingabe/erwartet 131 / Bestand 131 OK
 - Stichwort-Gruppen identisch in Mitgliedern: Eingabe/erwartet True / Bestand True OK
 - IDs eindeutig (woerter/lernziele/uebungen/einfuehrungen): Eingabe/erwartet True / Bestand True OK
 - gehoert_zu verweist auf vorhandene Wort-ID: Eingabe/erwartet 0 / Bestand 0 OK
@@ -113,6 +113,17 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 - lektionen.json: 4 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - Kennungen (W-, G-, Z-, U-, E-, S-) verschwunden: E-B2-L48-WH3; neu: E-B2-L48-WH1
 
+## 1b. Änderungen gegenüber Fassung 2 (Feinarbeit 5, 10.12.2026)
+
+Feld-für-Feld-Vergleich Fassung 2 (bestand/alt_v2) gegen Fassung 3 (Skript diff_v2_v3.py; Einzelliste im Protokoll feinarbeit5_protokoll.md). Neue Felder in woerter.json: lemma_id (lernwort/kasten_stammform), kernwort_lemma_ids (Wendungen), entspricht_lemma_id (Wortangaben), gehoert_zu_positionell (alter Wert), gehoert_zu_weitere, gehoert_zu_sicherheit.
+
+- woerter.json: 139 geänderte Felder, 1824 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lernziele.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- einfuehrungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lektionen.json: 2 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- Kennungen verschwunden: keine; neu: keine
+
 ## 2. Änderungen gegenüber Fassung 0
 
 ### Neue Quellen und Zahlen
@@ -129,7 +140,7 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 - lernziele.json: neue Felder an Schritten: regel (wie bisher), formen, buchbeispiele, art_des_schritts, teil (F/S, zusätzlich), voraussetzungen_freitext, anzahl_kann_helfer/-chatgpt; Band 2 zusätzlich regel_zweitfassung und quelle_zweitfassung (64 Schritte). Feld 'quelle' (Dateiname in Fassung 0) heißt jetzt quelle_datei; 'quelle' an Kann-Einträgen ist helfer oder chatgpt.
 - Schritt-IDs 'Geschafft' lauten jetzt …-GESCHAFFT (a/b bei zwei je Lektion; Band 2: L38 a/b), auch in Band 3 (2 Schritte, vorher '…-Geschafft'); Klammerzusätze der Kennung werden für die ID weggelassen ('G2 S (Zeitenfolge)' -> G2S, bei Doppelung a/b).
 - Geänderte Schritt-IDs gegenüber Fassung 0 (Feld id_fassung0 am Schritt): G-B2-L27-G1Sa (vorher G-B2-L27-G1S); G-B2-L45-G2Sa (vorher G-B2-L45-G2S); G-B3-L63-GESCHAFFT (vorher G-B3-L63-Geschafft); G-B3-L67-GESCHAFFT (vorher G-B3-L67-Geschafft). Kann-IDs dieser Schritte ändern sich entsprechend (Z-…).
-- Neue Dateien: einfuehrungen.json (201 Einführungen + 68 Einstiege), stichwort_gruppen.json (132 Gruppen).
+- Neue Dateien: einfuehrungen.json (201 Einführungen + 68 Einstiege), stichwort_gruppen.json (131 Gruppen).
 - Wörter Band 2/3 sind Eintrag für Eintrag unverändert (Prüfung oben). IDs der Wörter Band 1 unverändert (gleiche Reihenfolge wie v3, Prüfung v3=v4 im Bericht der Quelle).
 - Nicht mehr aktuell aus Fassung 0 (erledigt): 'Band 1 Wendungen/Kasten = 0 ist Artefakt', 'Band 1 Übungen ohne thema/loesungsart/symbole', 'Band 2 formen_anzahl überall 0', 'Band 1 seite leer'.
 
@@ -185,15 +196,15 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 
 ### Stichwort-Gruppen
 
-- 132 Gruppen (alle Arten; Normalisierung ohne Längenzeichen/Akzente, klein). Davon 126 mit mindestens zwei Nicht-Wendungs-Einträgen (Vergleichszahl Fassung 0: 125 mehrlektionig + 1 innerhalb einer Lektion, Wendungen damals ausgeschlossen), 8 Gruppen enthalten eine Wendung (Feld enthaelt_wendung).
-- über mehrere Bände: 102; nur eine Lektion: 4; mit 3 oder mehr Einträgen: 56
+- 131 Gruppen (alle Arten; Normalisierung ohne Längenzeichen/Akzente, klein). Davon 126 mit mindestens zwei Nicht-Wendungs-Einträgen (Vergleichszahl Fassung 0: 125 mehrlektionig + 1 innerhalb einer Lektion, Wendungen damals ausgeschlossen), 6 Gruppen enthalten eine Wendung (Feld enthaelt_wendung).
+- über mehrere Bände: 101; nur eine Lektion: 4; mit 3 oder mehr Einträgen: 55
 - Gleiche Schreibweise heißt nicht gleiches Wort (Homonyme/Funktionswörter: cum, ut, quī, quam, post, sōl, liber/līber, latus/lātus, occidere/occīdere, parere/pārēre ...). Es wurde nichts zusammengeführt; Entscheidung je Gruppe offen.
 
 ### Leere Pflichtfelder
 
 - woerter.buch_latein: 0 leer
 - woerter.buch_deutsch: 10 leer (W-B3-L52-18, W-B3-L52-19, W-B3-L54-13, W-B3-L57-26, W-B3-L58-15, W-B3-L58-16, W-B3-L58-27, W-B3-L58-28, W-B3-L66-21, W-B3-L66-22)
-- woerter.stichwort: 7 leer (W-B1-L17-06, W-B2-L43-10, W-B2-L43-11, W-B2-L47-06, W-B2-L47-12, W-B2-L47-15, W-B3-L66-22)
+- woerter.stichwort: 1 leer (W-B3-L66-22)
 - lernziele(kann).text: 0 leer
 - lernziele(kann).art: 0 leer
 - lernziele(kann).titel: 0 leer
@@ -222,11 +233,11 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 - lernziele.voraussetzungen: leer bei 10 von 205 Schritten. voraussetzungen_freitext ist derzeit identisch mit voraussetzungen (beides unaufgelöste Freitext-Listen); Auflösung in Schritt-IDs ist nicht erfolgt.
 - Wortschatz-Ziel Lektion 25 Band 1: nicht angelegt (nur Wortangaben, keine Lernwörter).
 - Band 2: Die ChatGPT-Voraussetzungen (Text) stehen ab Fassung 2 im neuen Feld voraussetzungen_zweitfassung (64 von 77 Schritten); das Feld voraussetzungen (Freitext-Liste der Helferfassung) bleibt unverändert. Die abweichenden Titel der ChatGPT-Fassung sind nicht übernommen; ebenso regel_zweitfassung und die ergänzten Kann-Aussagen wie in Fassung 1.
-- stichwort leer (7): Zeile beginnt mit Klammer, mechanische Regel liefert nichts (z. B. "(in) memoriā tenēre", "(utrum) ... an ...?"); Liste siehe Pflichtfelder.
+- stichwort leer (1): W-B3-L66-22 (bewusst leer: reiner Zusatz im Relativsatz; die übrigen Klammerfälle wurden in Fassung 3 korrigiert).
 
 ### Weitere Auffälligkeiten der Eingaben
 
-- Band 1 L22: 6 Wendungen ohne zugehöriges Stichwort (gehoert_zu leer, Quelle null): W-B1-L22-18, W-B1-L22-19, W-B1-L22-20, W-B1-L22-21, W-B1-L22-22, W-B1-L22-23 (nūllo modō, meī -ōrum, et … et …, ex eō tempore, dē vītā dēcēdere, in mentem venīre).
+- Band 1 L22: 0 Wendungen ohne zugehöriges Stichwort (gehoert_zu leer, Quelle null):  (nūllo modō, meī -ōrum, et … et …, ex eō tempore, dē vītā dēcēdere, in mentem venīre).
 - Band 1 v4: 'lacrimās tenēre' (L23) steht in der Quelle B unter iūrāre und ist dort zugeordnet; 'nūllo modō' (L22) ohne Makron in v3 (Hinweis aus dem Quellbericht, nicht geändert).
 - Unsicher-Vermerke der Helferfassung Band 2: 39 von 77 Schritten; Band 1: 34, Band 3: 31. Wörter mit unsicher: 23.
 - Band 2 Schritte, die in der Prüfdatei G gegen H als 'nur in H' stehen (kein regel_zweitfassung): G-B2-L26-GESCHAFFT, G-B2-L27-G1Sb, G-B2-L27-GESCHAFFT, G-B2-L30-GESCHAFFT, G-B2-L31-GESCHAFFT, G-B2-L32-GESCHAFFT, G-B2-L34-GESCHAFFT, G-B2-L37-GESCHAFFT, G-B2-L38-GESCHAFFTa, G-B2-L38-GESCHAFFTb, G-B2-L44-GESCHAFFT, G-B2-L45-GESCHAFFT, G-B2-L45-G2Sb.
@@ -254,7 +265,7 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 - Wendungen als eigene Tabellenzeile (Band 2/3) werden nach Markierung/Einrückung erkannt und per gehoert_zu an die vorangehende Stichwortzeile gehängt; z. B. W-B2-L29-26 'superāre (m. Abl.)\nvī superāre' bleibt ein Eintrag, Zuordnung unsicher.
 - Band 3: Wendung 'quippe quī, quae, quod' + '(im Relativsatz im Konj.)' (L66) als zwei Wendungen getrennt, zweite ist Zusatz zur ersten.
 - stichwort: Schnitt am ersten Komma, Klammer oder Semikolon; ein am Ende stehendes Genuszeichen wird abgetrennt und in genus gesetzt. Bei Wendungen ist stichwort die Phrase bis zum ersten Komma/Klammer. Wendungen sind in stichwort_gruppen.json enthalten und über art/enthaelt_wendung filterbar.
-- wortart_grob: nur Verb wenn Komma und Stammformen folgen und Stichwort auf -re/-rī/-sse/-lle endet; Genus hat Vorrang (substantiv); sonst 'sonst'. Zahlen: B1: verb 197, substantiv 157, sonst 265, B2: verb 252, substantiv 156, sonst 277, B3: verb 129, substantiv 110, sonst 210
+- wortart_grob: nur Verb wenn Komma und Stammformen folgen und Stichwort auf -re/-rī/-sse/-lle endet; Genus hat Vorrang (substantiv); sonst 'sonst'. Zahlen: B1: verb 234, substantiv 157, sonst 228, B2: verb 259, substantiv 156, sonst 270, B3: verb 147, substantiv 110, sonst 192
 - ergaenzt_nicht_im_buch: 4 Einträge (Band 1 Lektion 25: nūbēs, cinis, avunculus, liber; Herkunft 'ergänzt, steht nicht im Buch'); Text in 'deutsch_herkunft'.
 - Schritt-Kandidaten: nur exakte Übereinstimmung eines lernbezogenen Symbol-Tokens (G1, G2, G3, G4, G, WH, WH1, WH2) mit der Kennung (erstes Wort von 'schritt'). 'G' passt nur auf Schritte mit Kennung 'G'. Beim gleichen G1 in F und S werden beide Schritte genannt.
 - Einführungen: schritt_kandidaten = Schritte derselben Lektion, deren gedruckter Schritt gleich dem Token der Abschnittskennung ist oder mit 'Token ' beginnt; bei zusammengesetzten Kennungen ('W1/G1') je Token ('W1' ohne Schritt, 'G1' -> G1 F, G1 S). IDs: '/' wird zu '-' (E-B2-L26-W1-G1).
@@ -264,6 +275,6 @@ Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.p
 - Lernziel-Felder: 'art' und 'text' gehören nur Kann-Einträgen; Schritt-Einträge tragen 'regel'. Kann-Einträge übernehmen titel/seite/voraussetzungen/formen_anzahl/art_des_schritts vom Schritt.
 - Lernziele-Zahl in lektionen.json = Kann-Aussagen + 1 Wortschatz-Ziel (falls vorhanden); 'lernziele_kann' zählt nur Kann.
 - startseite = seite_einstieg aus den einstieg_wg-Dateien (Lektionsstart); Einführungen tragen seite_wg der Lektion (Seite des W/G-Abschnitts, nicht je Abschnitt geprüft). Nicht gegen Inhaltsverzeichnis geprüft.
-- Nur gezählt, nicht umgebaut: Formentabellen/Stammformen im Anhang (Band 1 aus formen_buch_konsens, Band 2/3 aus formentabellen_buch_A). Die Formen an den Schritten (Feld formen) sind unverändert aus den Grammatik-Dateien. Band 2 hat zusätzlich 'grundbegriffe' (38) nicht gezählt.
+- Nur gezählt, nicht umgebaut: Formentabellen/Stammformen im Anhang (ab Fassung 3 für alle drei Bände aus band{N}_formen_buch_konsens.json, der maßgeblichen Fassung mit den entschiedenen Streitfällen). Die Formen an den Schritten (Feld formen) sind unverändert aus den Grammatik-Dateien. Band 2 hat zusätzlich 'grundbegriffe' (38) nicht gezählt.
 - Zwischenabschnitte Grundwissen/Zusatz/Methoden/Zusatzlesetext/Einstiegs-Doppelseiten: nur ihre Aufgaben (sach_oder_textaufgabe) sind aufgenommen, nicht ihre Kernpunkte.
 - Übernommene 'unsicher'-Vermerke der Quelle: Wörter 23, Grammatikschritte 104.

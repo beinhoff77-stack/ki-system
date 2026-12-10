@@ -109,3 +109,9 @@ S.253 |  65 | velle | volō | voluī |  | wollen
 S.253 |     |     mālle | mālō | māluī |  | lieber wollen
 S.253 |     |     nōlle | nōlō | nōluī |  | nicht wollen
 S.253 |  66 | tollere | tollō | sustulī |  | hochheben, aufheben; beseitigen, wegnehmen
+
+Am Buch entschiedene Stellen (Streitfall-Runden 1-4); bitte nicht angleichen, nur melden, wenn das Buch anders aussieht:
+S.251 Nr.- intellegere: Runde 2 Nr.2 (sicher): intéllegō; Abschrift A „intellegō“ ohne Zeichen weicht ab
+S.251 Nr.- neglegere: Runde 2 Nr.3 (sicher): néglegō; Abschrift A „neglegō“ ohne Zeichen weicht ab
+S.251 Nr.30 fingere: Runde 2 Nr.4 (sicher): fīnxī; Abschrift A „finxī“ ohne Zeichen weicht ab
+S.252 Nr.40 tangere: Runde 2 Nr.5 (sicher): tétigī; Abschrift A „tetigī“ ohne Zeichen weicht ab

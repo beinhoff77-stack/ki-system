@@ -170,7 +170,7 @@ S.265 |  94 | vertere | vertō | vertī | versum | drehen, (um)wenden
 S.266 |     |     animadvertere | animadvertō | animadvertī | animadversum | wahrnehmen, bemerken; (in m. Akk.) vorgehen gegen, einschreiten
 S.266 |     |     āvertere | āvertō | āvertī | āversum | abwenden, fernhalten
 S.266 |     |     convertere | convertō | convertī | conversum | wenden; verwandeln, (ver)ändern
-S.266 |  95 | visere | vīsō | vīsī | – | besuchen, besichtigen
+S.266 |  95 | vīsere | vīsō | vīsī | – | besuchen, besichtigen
 S.266 |  96 | cupere (m. Inf.) | cupiō | cupīvī | cupītum | wünschen (zu tun), (haben) wollen, begehren
 S.266 |  97 | rapere | rapiō | rapuī | raptum | rauben
 S.266 |     |     corripere | corripiō | corripuī | correptum | packen, (gewaltsam) ergreifen
@@ -232,3 +232,7 @@ S.267 |     |     trānsīre (m. Akk.) | trānseō | trānsiī | trānsitum | hi
 S.267 | 115 | velle | volō | voluī | – | wollen
 S.267 |     |     mālle | mālō | māluī | – | lieber wollen
 S.267 |     |     nōlle | nōlō | nōluī | – | nicht wollen
+
+Am Buch entschiedene Stellen (Streitfall-Runden 1-4); bitte nicht angleichen, nur melden, wenn das Buch anders aussieht:
+S.263 Nr.50 fingere: Runde 3 Nr.1 (sicher): „fingere, fingō, fīnxī, fictum“, i im Perfekt lang (wie exstīnxī Nr.49); Abschrift B „finxī“ weicht ab
+S.266 Nr.95 vīsere: Runde 3 Nr.2 (sicher): „vīsere, vīsō, vīsī, –“, erstes i lang (Makron); Abschrift A „visere“ weicht ab

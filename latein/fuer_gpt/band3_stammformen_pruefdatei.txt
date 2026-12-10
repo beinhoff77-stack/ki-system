@@ -62,7 +62,7 @@ S.200 |  35 | cōnsuēscere | cōnsuēscō | cōnsuēvī | cōnsuētum | sich ge
 S.200 |  36 | crēscere | crēscō | crēvī | – | wachsen; zunehmen
 S.200 |  37 | nōscere | nōscō | nōvī | nōtum | kennenlernen; erkennen; Perf. kennen
 S.200 |     |     cōgnōscere | cōgnōscō | cōgnōvī | cōgnitum | kennenlernen, erkennen; erfahren; Perf. auch: wissen, kennen
-S.200 |     |     ignōscere | ignōscō | ignōvī | – | verzeihen
+S.200 |     |     īgnōscere | īgnōscō | īgnōvī | – | verzeihen
 S.200 |  38 | petere | petō | petīvī | petītum | (er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen
 S.200 |     |     appetere | appetō | appetīvī | appetītum | begehren, anstreben, streben nach
 S.200 |     |     repetere | repetō | repetīvī | repetītum | zurückverlangen; wieder aufsuchen; wiederholen
@@ -232,7 +232,7 @@ S.204 | 113 | capere | capiō | cēpī | captum | nehmen, fangen, ergreifen; ein
 S.204 |     |     accipere | accipiō | accēpī | acceptum | annehmen, empfangen, erhalten; vernehmen
 S.204 |     |     excipere | excipiō | excēpī | exceptum | (her)ausnehmen, aufnehmen
 S.204 |     |     incipere | incipiō | coepī | coeptum | anfangen, beginnen
-S.204 |     |     praecipere | praecipiō | praecēpī | praeceptum | vorschreiben, lehren
+S.204 |     |     praecipere | praecipiō | praecēpi | praeceptum | vorschreiben, lehren
 S.204 |     |     recipere | recipiō | recēpī | receptum | zurücknehmen, aufnehmen (in etwas)
 S.204 |     |     suscipere | suscipiō | suscēpī | susceptum | aufnehmen; auf sich nehmen; unternehmen
 S.204 | 114 | facere | faciō | fēcī | factum | machen, tun, ausführen
@@ -297,7 +297,7 @@ S.206 | 160 | (oportēre) | oportet | oportuit |  | es gehört sich, man muss
 S.206 | 161 | (placēre) | mihi placet | mihi placuit |  | mir gefällt; ich beschließe
 S.206 | 162 | (pudēre) | pudet (m. Akk.) | puduit |  | es beschämt (jdn.)
 S.206 | 163 | meminisse (m. Gen./Akk.) | – | meminī |  | sich erinnern (an)
-S.206 | 164 | ōdisse | – | ōdī |  | hassen
+S.206 | 164 | ōdisse | – | odī |  | hassen
 S.206 | 165 | esse | sum | fuī | (futūrus) | sein
 S.206 |     |     abesse | absum | āfuī | – | fort sein, weg sein; fehlen
 S.207 |     |     adesse | adsum | affuī | – | da sein; helfen
@@ -335,3 +335,8 @@ S.207 |     |     trānsīre (m. Akk.) | trānseō | trānsiī | trānsitum | hi
 S.207 | 169 | velle | volō | voluī | – | wollen
 S.207 |     |     mālle | mālō | māluī | – | lieber wollen
 S.207 |     |     nōlle | nōlō | nōluī | – | nicht wollen
+
+Am Buch entschiedene Stellen (Streitfall-Runden 1-4); bitte nicht angleichen, nur melden, wenn das Buch anders aussieht:
+S.200 Nr.- īgnōscere: Runde 3 Nr.4 (sicher): „īgnōscere, īgnōscō, īgnōvī, –“, erstes i lang; Abschrift A ohne Makron weicht ab
+S.204 Nr.- praecipere: Runde 3 Nr.5 (sicher): Schluss-i im Druck OHNE Makron (praecēpi), vermutlicher Druckfehler im Buch (recēpī, accēpī, coepī in Nachbarzeilen mit Makron); wie gedruckt geführt, nicht verbessert
+S.206 Nr.164 ōdisse: Runde 3 Nr.6 (sicher): Perfektfeld im Druck „odī“ mit KURZEM o (kein Makron), Schluss-ī lang; Infinitiv ōdisse mit ō; vermutlicher Druckfehler im Buch; wie gedruckt geführt; Abschrift A „ōdī“ weicht ab

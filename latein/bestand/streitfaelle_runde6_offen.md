@@ -77,3 +77,39 @@ Alle Zellen der Formen-Tabellen (band1_formen_buch_konsens.json, band2_formentab
 | 3 | ūndecimus, -a, -um | ūndecimus: band1_formen_buch_konsens.json S.243 | undecimus: band2 S.247; band3 S.182 | wie Zeile 2 | nein |
 
 (Zeilen: Tabelle 1 = 26, Tabelle 2 = 24, Tabelle 3 = 3; zusammen 53.)
+
+## Tabelle 4 (neu, Feinarbeit 5, 10.12.2026): Wendungen mit leerem buch_deutsch in woerter.json
+
+Fakt: Der Auftrag nannte drei solche Wendungen; in woerter.json (Fassung 2) sind es zehn, alle in Band 3 (vgl. BERICHT.md Fassung 2, leere Pflichtfelder). In keiner Quelldatei (band3_wortschatz_v1.json, A- und B-Lesungen) ist die deutsche Zeile leer; unklar ist nur die Zuordnung der deutschen Zeilen zu den lateinischen Wendungen. In 5 Einträgen steht der deutsche Block in buch_deutsch_block, in 5 nichts. Nichts wurde ergänzt oder zugeordnet.
+
+| Nr | Band | Seite | Stelle (Lektion.Position) | in unserer Datei (Ist-Wert) | in den Quelldateien | Art | was am Buch zu prüfen ist | früher entschieden |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | S.113 (L52) | 52.12 = W-B3-L52-18 (Wortschatz) | buch_latein „vestis mē decet“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „das Kleid steht mir
+Für einen Senator schickt es sich,
+die Toga zu tragen.“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 3 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 2 | 3 | S.113 (L52) | 52.12 = W-B3-L52-19 (Wortschatz) | buch_latein „Senātōrem decet togam gerere.“; buch_deutsch leer; kein eigener deutscher Text (Block der Gruppe steht bei W-B3-L52-18) | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 3 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 3 | 3 | S.115 (L54) | 54.12 = W-B3-L54-13 (Wortschatz) | buch_latein „victōriā ēlātus, -a, -um“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „stolz auf den Sieg/hochmütig
+wegen des Siegs“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (1 lateinische vs 2 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 4 | 3 | S.119 (L57) | 57.21 = W-B3-L57-26 (Wortschatz) | buch_latein „sōl (-is) occidēns (-entis) m“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „die untergehende Sonne,
+der Sonnenuntergang;
+der Westen“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (1 lateinische vs 3 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 5 | 3 | S.120 (L58) | 58.11 = W-B3-L58-15 (Wortschatz) | buch_latein „in Italiā versor“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „ich halte mich in Italien auf/
+befinde mich in Italien
+ich beschäftige mich mit den
+Künsten“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 4 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 6 | 3 | S.120 (L58) | 58.11 = W-B3-L58-16 (Wortschatz) | buch_latein „in artibus versor“; buch_deutsch leer; kein eigener deutscher Text (Block der Gruppe steht bei W-B3-L58-15) | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 4 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 7 | 3 | S.120 (L58) | 58.21 = W-B3-L58-27 (Wortschatz) | buch_latein „Labōrem in religiōne cōnsūmō.“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „Ich verwende Mühe auf die
+Götterverehrung.
+Ich verbringe Zeit bei der
+Götterverehrung.“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 4 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 8 | 3 | S.120 (L58) | 58.21 = W-B3-L58-28 (Wortschatz) | buch_latein „Tempus in religiōne cōnsūmō.“; buch_deutsch leer; kein eigener deutscher Text (Block der Gruppe steht bei W-B3-L58-27) | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 4 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 9 | 3 | S.130 (L66) | 66.18 = W-B3-L66-21 (Wortschatz) | buch_latein „quippe quī, quae, quod“; buch_deutsch leer; deutscher Block steht hier in buch_deutsch_block: „der/die/das ja“ | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 1 deutsche eingerückte Zeilen Zeilen) | Bedeutung/Zuordnung | am Buch prüfen: Bedeutung vorhanden? Welche deutsche Zeile gehört zu welcher lateinischen Wendung? | nein |
+| 10 | 3 | S.130 (L66) | 66.18 = W-B3-L66-22 (Wortschatz) | buch_latein „(im Relativsatz im Konj.)“; buch_deutsch leer; kein eigener deutscher Text (Block der Gruppe steht bei W-B3-L66-21) | in band3_wortschatz_v1.json, den A-Lesungen und den B-Lesungen steht die deutsche Zeile NICHT leer; sie ist nur nicht eindeutig einer Wendung zugeordnet (2 lateinische vs 1 deutsche eingerückte Zeilen Zeilen) | Grammatikhinweis statt Wendung | am Buch prüfen: Ist „(im Relativsatz im Konj.)“ ein Zusatz zu quippe quī, quae, quod (so liest die B-Lesung: eine Zeile) oder eine eigene Zeile ohne Bedeutung? | nein |
+
+## Tabelle 5 (neu, Feinarbeit 5): Auffälligkeit aus lemmata.json, die in Tabelle 1–3 noch fehlte
+
+Verfahren: alle 8 Punkte unter „auffaelligkeiten“ in lemmata.json wurden gegen dieses Dokument geprüft (Suche nach den wort_ids); 7 stehen bereits (intellegere, tangere, neglegere, sinere ×2, parere ×2 in Tabelle 2), 1 fehlte:
+
+| Nr | Wort | Fundstellen | Befund (lemmata.json, art bedeutung_geaendert) | Einschätzung | früher entschieden |
+|---|---|---|---|---|---|
+| 1 | redīre (Bedeutung) | W-B1-L21-09: „zurückgehen, zurückkehren“; W-B2-L35-07: „zurückgehen“ | Im zweiten Auftreten (B2 S.164) fehlt „zurückkehren“ gegenüber dem ersten (B1) | am Buch prüfen: Steht die Bedeutung „zurückkehren“ in Band 2 nicht, oder ist die Zeile verkürzt gelesen? (W-B2-L35-07 Quelle band2_wortschatz_v1.json) | nein |

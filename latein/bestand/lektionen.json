@@ -2513,7 +2513,7 @@
    "einstiege": 25,
    "formentabellen": 56,
    "stammformenzeilen": 232,
-   "formen_quelle": "band2/formen/band2_formentabellen_buch_A.json"
+   "formen_quelle": "band2/formen/band2_formen_buch_konsens.json"
   },
   "3": {
    "lektionen": 18,
@@ -2540,7 +2540,7 @@
    "einstiege": 18,
    "formentabellen": 38,
    "stammformenzeilen": 335,
-   "formen_quelle": "band3/formen/band3_formentabellen_buch_A.json"
+   "formen_quelle": "band3/formen/band3_formen_buch_konsens.json"
   }
  }
 }

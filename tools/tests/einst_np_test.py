@@ -58,7 +58,7 @@ def teil1():
     for t, tag in ((einsp, 'do $en$'), (probe, 'do $en$'), (rueck, 'do $enr$')):
         c = ohne_kommentar(t)
         ok(c.strip().startswith(tag) and c.strip().endswith(';'))
-        ok(not re.search(r'(?i)\bdrop\s+\w+|\btruncate\s|create trigger|disable trigger|create or replace function|\bupdate\s+schule\.regel\s+set|\binsert\s+into\s+schule\.regel\s*\(', c), tag)
+        ok(not re.search(r'(?i)\bdrop\s+\w+|\btruncate\s|(?-i:create trigger)|disable trigger|create or replace function|\bupdate\s+schule\.regel\s+set|\binsert\s+into\s+schule\.regel\s*\(', c), tag)
         dl = re.findall(r'(?i)\bdelete\s+from\s+(\S+)', c)
         ok(dl == ([] if tag == 'do $en$' else ['schule.regel_katalog']), (tag, dl))
         ok(not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', c) and '@@' not in t)

@@ -125,11 +125,15 @@ def ins_zeile(r):
                             'false', sq(r['risiko']), sq(r['wirkung_ab']), "'[]'::jsonb", jl(r['info']), 'true']) + ')')
 
 
+# Trigger von Teil A: die VOLLE Definition wird verglichen (deckt WHEN, UPDATE OF <Spalte>, Argumente, Zeitpunkt, Ereignisse, je Zeile, Funktion ab; ein Einzelvergleich von tgtype ließe WHEN (false) und UPDATE OF durch)
+TRIGGER_DEF = 'CREATE TRIGGER np_werte_festhalten BEFORE INSERT OR UPDATE ON schule.cockpit_besprechung_etappe FOR EACH ROW EXECUTE FUNCTION schule.np_werte_festhalten()'
+TRIGGER_B = ("exists (select 1 from pg_trigger t where t.tgrelid = 'schule.cockpit_besprechung_etappe'::regclass and t.tgname = 'np_werte_festhalten' and t.tgenabled = 'O' and not t.tgisinternal "
+             "and t.tgfoid = to_regprocedure('schule.np_werte_festhalten()') and pg_get_triggerdef(t.oid) = '" + TRIGGER_DEF + "')")
 Q = re.search(r"v_q constant text := '(.*?)';\n", VORLAGE, re.S).group(1)
 
 
 def paket(probe):
-    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@FN_A@@', A.NEU_MD5).replace('@@TRG_A@@', A.TRG_MD5).replace('@@TRIGGER_A@@', A.TRIGGER_OK).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
+    t = VORLAGE.replace('@@FP_ALT@@', FP_ALT).replace('@@FP_NEU@@', FP_NEU).replace('@@FP_MAX@@', FP_MAX).replace('@@FN_A@@', A.NEU_MD5).replace('@@TRG_A@@', A.TRG_MD5).replace('@@TRIGGER_A@@', TRIGGER_B).replace('@@UPD@@', upd(N)).replace('@@INS@@', ins_zeile(NEU_MX))
     t = t.replace('v_probe boolean := false;', 'v_probe boolean := %s;' % ('true' if probe else 'false'))
     assert '@@' not in t
     return t

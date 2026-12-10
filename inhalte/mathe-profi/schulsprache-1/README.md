@@ -14,6 +14,14 @@ Formulierungen einer echten Schulaufgabe. Nichts eingespielt, keine fremde Datei
 
 Zusammen: Stufe 1 sechsmal, Stufe 2 zehnmal, Stufe 3 achtmal · auswahl 15, zahl 9.
 
+**Fassung 2 (9.12.), nach der Nachprüfung des Projektleiters.** Geändert: V023 (richtige Option war
+1,33-mal so lang), V015 (zwei fast gleiche falsche Optionen), V021 (Ablenker „Preis bei einer
+Stunde" war vertretbar, jetzt „bei null Stunden"), V002 („Erstelle einen Gliederungsbaum" ist in der
+App nicht ausführbar, jetzt „Stelle dir … vor"), V003 (doppelte Aufforderung), V004 und V020 (Tipp
+nannte die Begründung fast wörtlich). Neu: **Fehlbilder für alle neun Zahl-Aufgaben** und
+**Regelzuordnung für alle 24** – 23 mit Kennung, V020 bewusst ohne, weil der Katalog für
+Teilbarkeitsproben keine hat.
+
 ## Was anders ist
 
 Keine Aufgabe beginnt mit **Welche**, **Was** oder **Wie viele**. Stattdessen: *Erstelle einen

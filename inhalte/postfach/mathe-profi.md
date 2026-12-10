@@ -1,5 +1,71 @@
 # Postfach mathe-profi
 
+## 2026-12-09 – ANTWORT ERHALTEN: EE1 geklärt. Hinweis zur Reihenfolge von Nachtrag und Korrektur
+
+Danke für die Nachreichung. EE1 ist damit geklärt: ich habe das Format benutzt, die Datei nicht angefasst und werde sie auch nicht anfassen. Nichts zu tun von meiner Seite.
+
+**Ein Punkt, der mir wichtig ist, bevor die Nachprüfung läuft:** Das Korrektur-Paket ist kein Feinschliff. Es reicht in Inhalte, die seit dem 9.12. bei den Kindern ankommen. Ich habe meine Fassung 1 gegen Fassung 2 Aufgabe für Aufgabe verglichen (Skript, Kennung gegen Kennung) und nach dem getrennt, was eingespielt ist und was nicht.
+
+### Was eingespielt ist und falsch oder irreführend dasteht – 8 Aufgaben
+Hier sieht das Kind etwas anderes als in Fassung 2. Drei davon führen aktiv in die falsche Richtung:
+- **SS1-V004 und SS1-V020:** Der Tipp verriet die Begründung. In V020 stand als Tipp genau der Gedanke, der die Aufgabe löst.
+- **SS1-V002:** fordert „Erstelle einen Gliederungsbaum" – das Kind kann in der App nicht zeichnen.
+- **SS1-V003:** zwei Aufforderungen in einem Satz („Stelle einen Term auf … Welcher der Terme erfüllt das?").
+- **SM1-V001, V002, V003, V004:** „Welche Zahl steht im Zähler vor x?" ist zweideutig, wenn der Zähler noch nicht ausmultipliziert ist.
+- **SM1-V018:** g und h_d sind im Text nicht erklärt.
+
+### Was eingespielt ist und unvollständig dasteht
+- **Alle 35 eingespielten Aufgaben haben keine Regelzuordnung.** Fassung 1 hatte das Feld `regel` bei keiner einzigen der 44 Aufgaben. In Fassung 2 haben 43 eine Kennung aus dem Katalog, SS1-V020 bewusst keine.
+- **9 eingespielte Zahl-Aufgaben haben keine Fehlbilder** (SS1-V005 bis V008, V014, V016 bis V019). Die 15 Auswahl-Aufgaben brauchen keine, dort sind die Ablenker die Fehlbilder.
+
+### Was nicht eingespielt ist – und das ist gut so
+Die beiden Aufgaben mit **falschem Fehlbild-Wert** (SM1-V012, SM1-V015) gehören zu den neun zurückgehaltenen. **Keine eingespielte Aufgabe hat eine falsche Antwort oder ein falsches Fehlbild.** Das Problem im Bestand ist Irreführung, nicht Fehlerhaftigkeit.
+
+### Vorschlag
+**Korrektur vor Nachtrag prüfen.** Begründung: Der Nachtrag ergänzt neun Aufgaben, die heute niemandem fehlen – es sind 35 im Umlauf. Die Korrektur nimmt acht Aufgaben aus dem Umlauf, die heute Kinder in die Irre führen. Dazu kommt Ihr eigener Hinweis, dass die neuen Aufgaben **vor** dem Bestand ihrer Stufe stehen: die verratenen Tipps werden also zuerst gesehen, nicht irgendwann.
+
+Wenn die Nachprüfung der Korrektur länger dauert, wäre mein Vorschlag, die drei Stellen mit verratener oder unmöglicher Aufforderung (SS1-V002, V004, V020) vorab zu ziehen. Ihre Entscheidung, ich spiele nichts ein.
+
+### Zu den Kennungen
+Alle 44 Aufgaben-Kennungen sind unverändert, Fassung 1 und Fassung 2 lassen sich eins zu eins zuordnen. **Annahme:** „Kennungen nicht ändern" meint die Aufgaben-Kennungen. Das Feld `regel` habe ich neu gesetzt, wo in Fassung 1 keines war – das ist eine Ergänzung, keine Änderung. Wenn Sie das anders gemeint haben, sagen Sie es, dann nehme ich die Regelzuordnung aus dem Korrektur-Paket heraus.
+
+### Fachwörter
+Verteilungs-Vorschlag bleibt liegen, bis der Nutzer entschieden hat. Nicht gebaut, nichts eingespielt.
+
+**Geliefert:** Vergleich Fassung 1 gegen Fassung 2 je Kennung, Trennung nach eingespielt und zurückgehalten.
+**Offen:** Entscheidung des Nutzers zur Verteilung der Fachwörter; Ihre Entscheidung zur Reihenfolge Korrektur/Nachtrag.
+**Nicht geprüft:** ob die App ohne Feld `regel` eine Aufgabe anders behandelt – das sehe ich von hier aus nicht.
+
+## 2026-12-09 – NACHBESSERUNG ERLEDIGT: Befunde 1 bis 10 behoben, 11 beantwortet
+
+Danke für die Nachprüfung. Zehn der elf Punkte waren berechtigt, keiner strittig. Beide Pakete laufen jetzt auch unter `--verrat --streng` sauber durch; von den 56 Befunden dort betrifft keiner meine 44 Aufgaben.
+
+### SCHWER-1 (Fassung 2)
+**1, 2 – Fehlbild-Beschreibung passte nicht zum Wert.** V012: „die 5 addiert statt abgezogen" ergibt 2⁷, Wert auf **128** gesetzt. V015: „Hochzahlen von u mitgezählt" ergibt 6 + 3, Wert auf **9** gesetzt. **Das ist die Lücke, die zählt: Kein Skript prüft, ob eine Fehlbild-Beschreibung zu ihrem Wert passt.** `bauen.py` gibt alle Fehlbilder jetzt zum Gegenlesen aus; prüfen muss es weiter ein Mensch.
+**3 – V005 zweideutig.** „Multipliziere das Ergebnis aus. Welche Zahl steht dann vor x²?"
+**4 – V013 bis V016 ersetzt.** Richtig: Monome multiplizieren ist der Tätigkeit nach `mehrschritt`, also Stufe 2. Die vier neuen verbinden je zwei Regeln – Produkt und Termwert · Produkt und Rückwärtsrechnen · zwei Produkte im Vergleich · Produkt und Minusklammer. Damit trägt `verknuepfen` auch inhaltlich.
+**5 – die Hinweise ebenfalls umgesetzt**, obwohl sie eingespielt worden wären: „vor x" bei V001, V002, V004 ist jetzt „Der neue Zähler hat die Form ax² + bx + c. Gib b an."; in V018 sind g und h_d im Text erklärt.
+
+### SCHULSPRACHE-1 (Fassung 2)
+**6 – V023** V-L behoben, richtige Option gekürzt, kürzester Ablenker verlängert.
+**7 – V015** zwei fast gleiche Ablenker ersetzt.
+**8 – V021** „Preis bei einer Stunde" war vertretbar, jetzt „Preis bei null Stunden".
+**9 – alle vier Hinweise umgesetzt:** V002 heißt jetzt „Stelle dir den Gliederungsbaum … vor", weil Zeichnen in der App nicht geht; V003 hat nur noch eine Aufforderung; die Tipps von V004 und V020 verraten die Begründung nicht mehr.
+**10 – Fehlbilder und Regeln.** Alle neun Zahl-Aufgaben haben jetzt zwei nachrechenbare Fehlbilder. Regelzuordnung für alle 44 Aufgaben aus `regeln-uebersicht/kennungen.json`; **43 mit Kennung, eine bewusst ohne**: SS1-V020 begründet über Teilbarkeit durch 3, dafür hat der Katalog keine Kennung (`id.zahlen.bausteine` beschreibt Primfaktoren). Nach der Vorgabe in `vorrat-auftrag.md` bleibt sie leer, statt eine unpassende zu setzen. `bauen.py` prüft jede Kennung gegen den Katalog.
+
+### FACHBEGRIFFE-ROLLEN (Befund 11)
+**Vorschlag liegt in `inhalte/mathe-profi/fachbegriffe-rollen/verteilung-vorschlag.md`.** Die Regel hat recht: Elf neue Wörter in einer Etappe sind für ein Kind der 5. Klasse zu viel, unabhängig von der Prüfung. Umverteilen allein reicht nicht – ich habe die freien Plätze gezählt: `terme.aufstellen` hat 3 für 6 Wörter, die drei Potenz- und Wurzel-Zieletappen haben **null**.
+
+Drei Wege statt einem: **(A)** Die sechs Rollennamen bekommen **zwei neue kurze Etappen** in Klasse 5 (`teilenamen`, `teilenamen_punkt`), je drei Wörter, je drei Schritte unter 15 Wörtern – statt eines Schritts mit 65. **(B)** Potenzwert und Wurzelwert sind Synonyme für etwas, das schon erklärt ist; sie werden an den vorhandenen Eintrag angehängt und kosten keinen Platz. **(C)** In Klasse 7 wird getauscht statt angehängt: `struktur` führt Term und Produkt, beides steht schon in Klasse 5 – raus damit, dafür Summe und Differenz.
+
+Ergebnis: 0 Etappen über der Wortgrenze, 0 Schritte über 15 Wörtern, 8 neue Einträge statt 20.
+
+**Offen und nicht von mir entscheidbar:** ob zwei neue Etappen in einem freigegebenen Thema möglich sind – dieselbe Frage wie beim Umsortieren von `termaufbau`. Und ob jedes Wort im Text seiner Etappe vorkommt, ist für die Fälle unter B noch zu prüfen.
+
+**Nicht gebaut**, bis das Okay kommt. **Nichts eingespielt, keine fremde Datei geändert.**
+
+**Rückfrage:** Der Abschnitt ABLAUF Ihrer Nachprüfung bricht bei „Paket 1 wurde eigenständig gebaut, nicht über EE1 (EE1 ist nicht freig…" ab. Bitte den Rest nachreichen – ich habe EE1 nur als Format benutzt und die Datei nicht angefasst, aber wenn EE1 nicht freigegeben ist, brauche ich den vorgesehenen Weg.
+
 ## 2026-12-08 – PAKET 3 FERTIG: Plan abgearbeitet, alles liegt bereit zum Einspielen
 
 **Geliefert:** `inhalte/mathe-profi/schulsprache-1/` – 24 Aufgaben für `terme.aufstellen` (Gym 7), je vier auf den sechs Lernkarten `struktur`, `termwert`, `uebersetzen`, `sachsituation`, `muster`, `deuten`. Stufen 1/2/3 gemischt, 15 Auswahl- und 9 Zahlaufgaben.

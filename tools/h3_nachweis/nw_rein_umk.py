@@ -1,0 +1,28 @@
+import sys, math; sys.path.insert(0,'/home/claude/h3/w')
+from nw_basis import *
+def rd(x,n): return round(x+1e-12,n)
+U='rein'
+zahl(20867,U+'/gerundet S2','x^2=233, negative Loesung','-sqrt(233) = %.4f'%math.sqrt(233),F(str(-rd(math.sqrt(233),2))),-15.26)
+zahl(20877,U+'/sachaufgabe S2','a^2=136','sqrt(136) = %.4f'%math.sqrt(136),F(str(rd(math.sqrt(136),1))),11.7)
+r=math.sqrt(250/math.pi)
+auswahl(20941,U+'/sachaufgabe S3','Kreisbeet 250 m2: r=sqrt(250)?',[('Falsch: durch pi teilen, r=8,9',abs(r-8.9)<0.05,'r=sqrt(250/pi)=%.3f'%r),('Richtig (15,8)',abs(math.sqrt(250)-r)<0.05,'sqrt(250)=%.3f ist nicht r'%math.sqrt(250)),('Falsch: r=79,6',abs(r-79.6)<0.05,'79,6 = 250/pi = r^2'),('Falsch: r=7,9',abs(r-7.9)<0.05,'')],0)
+zahl(30205,U+'/gerundet S2','Quadrat gleich Rechteck 6x15','sqrt(90)=%.4f'%math.sqrt(90),F(str(rd(math.sqrt(90),2))),9.49)
+zahl(35706,U+'/umformen S3','x^2+4*9=100','x^2=64',F(int(math.sqrt(100-36))),8)
+zahl(35710,U+'/klammer S2','(x+2)^2=25','x+2=5 (positiv)',F(int(math.sqrt(25))-2),3)
+zahl(35716,U+'/grundform S2','x=-0,7 -> a=(-0,7)^2','0,49',F(-7,10)**2,0.49)
+auswahl(35732,U+'/grundform S2','x^2=0,09',[('-0,03;0,03',F(3,100)**2==F(9,100),'0,03^2=%s'%float(F(3,100)**2)),('x=0,3 (unvollstaendig)',False,'0,3^2=0,09 stimmt, aber -0,3 fehlt: Loesungsmenge unvollstaendig'),('-0,3;0,3',F(3,10)**2==F(9,100),'0,3^2=0,09'),('keine Loesung',False,'a>0')],2)
+auswahl(35740,U+'/schaetzen S3','sqrt(0,25)>0,25?',[('Ja: 0,5>0,25',math.sqrt(0.25)>0.25,'sqrt(0,25)=0,5'),('Nein, Wurzel immer kleiner',False,'Gegenbeispiel 0,25'),('Nein, gleich',math.sqrt(0.25)==0.25,''),('kann man nicht sagen',False,'laesst sich ausrechnen')],0)
+befund(35740,U+'/schaetzen S3','Die Aufgabe (Wurzel einer Zahl zwischen 0 und 1 ist größer als die Zahl) wird in der Erklärung der Etappe „Wurzeln einschätzen“ nicht vorbereitet (dort nur 49 < 55 < 64). Hausregel A.1: Wissen muss in der Aufgabe oder Erklärung stehen. Grenzfall, kein Rechenfehler.')
+U='umk'
+g=lambda x:-4*x-F(7,4); f=lambda x:-F(1,4)*x-F(7,4)
+auswahl(21347,U+'/linear S3','f=-0,25x-1,75, g=-4x-1,75, Probe x=-4',[('Falsch: richtig g=4x+1,75',False,'echte Umkehrfunktion ist y=-4x-7, nicht 4x+1,75'),('Falsch: f(-4)=-0,75, g(-0,75)=1,25 != -4',(f(-4)==F(-3,4) and g(F(-3,4))==F(5,4) and g(F(-3,4))!=-4),'f(-4)=%s, g(-0,75)=%s'%(float(f(-4)),float(g(F(-3,4))))),('Richtig',False,'Probe misslingt'),('nicht pruefbar',False,'Probe moeglich')],1)
+auswahl(21386,U+'/spiegeln S2','P(1|5),Q(5|2) auf f: Punkt auf f^-1',[('(5|2)',False,'Q selbst; f^-1 hat (2|5) und (5|1)'),('(2|5)',True,'Koordinaten von Q vertauscht'),('(1|5)',False,'P selbst'),('(-1|-5)',False,'Punktspiegelung am Ursprung')],1)
+auswahl(21402,U+'/exp_log S3','Umkehrfunktion von 10^x+3',[('lg x - 3',False,'f(lg x -3)... x=10^y+3 -> y=lg(x-3)'),('lg(x-3)',True,'10^lg(x-3)+3 = x'),('lg(x+3)',False,''),('lg x + 3',False,'')],1)
+auswahl(21492,U+'/quadratisch S1','Umkehrfunktion x^2 (x>=0)',[('1/x^2',False,''),('-x^2',False,''),('sqrt(x)',True,'sqrt(x)^2=x'),('x:2',False,'')],2)
+zahl(21494,U+'/exp_log S1','log_3 3','3^1=3',1,1)
+zahl(30183,U+'/werte S3','f=3x-5, f^-1(x)=(x+5)/3; f(x)=f^-1(x): 9x-15=x+5','8x=20 -> x=2,5; Probe f(2,5)=2,5',F(20,8),2.5)
+auswahl(30186,U+'/werte S3','f=0,5x+2: f^-1(x)=2x-4 = 2x?',[('x=4',(2*4-4)==2*4,'f^-1(4)=4 != 8'),('x=2',(2*2-4)==2*2,'f^-1(2)=0 != 4'),('kein x',True,'2x-4=2x -> -4=0 unmoeglich'),('jedes x',False,'')],2)
+zahl(35857,U+'/linear S2','f=4x+8, f^-1(x)=(x-8)/4, f^-1(0)','(0-8)/4',F(0-8,4),-2)
+auswahl(35876,U+'/umkehrbar S1','x^2: y=9 zweimal, umkehrbar?',[('haengt vom x-Wert ab',False,'Frage der Funktion'),('Nein',(3**2==9 and (-3)**2==9),'x=3 und x=-3 geben 9'),('Ja',False,'')],1)
+if __name__=='__main__':
+    print(ausgabe('')); print('ABWEICHUNGEN:',FEHLER)

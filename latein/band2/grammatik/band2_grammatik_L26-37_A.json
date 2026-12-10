@@ -1100,7 +1100,7 @@
     "Zahlen 1–12",
     "a-/o-Deklination"
    ],
-   "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...)"
+   "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...) [Runde 5 (9.12.2026): so gedruckt, vermutlicher Druckfehler: „cum duōbus mīlibus mīlitibus“ (in der Regel unverändert übernommen). Außerdem so gedruckt: Überschrift „11–19“, Text „11 bis 17“.]"
   },
   {
    "lektion": 30,
@@ -2706,11 +2706,11 @@
    "formen": [],
    "buchbeispiele_kurz": [
     {
-     "lat": "Iūppiter förmam mūtābat, cum ad puellam accēdēbat.",
+     "lat": "Iūppiter fōrmam mūtābat, cum ad puellam accēdēbat.",
      "de": "Jupiter änderte seine Gestalt, (immer) wenn er sich einem Mädchen näherte."
     },
     {
-     "lat": "Iūppiter tum, cum ad Alcumēnam accessit, förmam mūtāvit.",
+     "lat": "Iūppiter tum, cum ad Alcumēnam accessit, fōrmam mūtāvit.",
      "de": "Jupiter änderte damals, als er sich Alkmene näherte, seine Gestalt."
     },
     {
@@ -2732,7 +2732,7 @@
     "Adverbialsätze, Subjunktionen",
     "Perfekt, Plusquamperfekt"
    ],
-   "unsicher": "Im Buch sind Beispielsätze teils mit Längenzeichen gedruckt (z. B. 'förmam' wie gedruckt, vermutlich 'fōrmam'); Beispiel 'Iūppiter: Cum förmam mūtāverō, Alcumēna mē marītum esse putābit.' ('(Dann,) wenn ich meine Gestalt verändert habe, wird Alkmene glauben, dass ich ihr Mann bin.') und 'Iūppiter nōn iam dē uxōre cōgitāvit, cum (prīmum) Alcumēnam cōnspēxit.' ('Jupiter dachte nicht mehr an seine Frau, sobald er Alkmene gesehen hatte.') nicht unter buchbeispiele_kurz (max. 3)."
+   "unsicher": "Im Buch sind Beispielsätze teils mit Längenzeichen gedruckt (z. B. 'fōrmam'); Beispiel 'Iūppiter: Cum fōrmam mūtāverō, Alcumēna mē marītum esse putābit.' ('(Dann,) wenn ich meine Gestalt verändert habe, wird Alkmene glauben, dass ich ihr Mann bin.') und 'Iūppiter nōn iam dē uxōre cōgitāvit, cum (prīmum) Alcumēnam cōnspēxit.' ('Jupiter dachte nicht mehr an seine Frau, sobald er Alkmene gesehen hatte.') nicht unter buchbeispiele_kurz (max. 3). [Runde 5 (9.12.2026): fōrmam mit Makron, nicht mit zwei Punkten, sicher; ‚förmam‘ in buchbeispiele_kurz war Lesefehler und wurde am 11.12. zu fōrmam geändert.]"
   },
   {
    "lektion": 37,

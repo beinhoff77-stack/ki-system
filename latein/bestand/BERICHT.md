@@ -1,6 +1,6 @@
-# BERICHT Bestand Adeamus (Band 1-3), Fassung 1
+# BERICHT Bestand Adeamus (Band 1-3), Fassung 2 (11.12.2026)
 
-Erzeugt mit /home/claude/skripte/bestand_v1/bauen.py, uebersicht.py, bericht.py (python3 -I). Eingaben nur gelesen. Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/.
+Erzeugt mit /home/claude/skripte/bestand_v2/bauen.py, uebersicht.py, bericht.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v2/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
 
 ## 1. Summen
 
@@ -102,6 +102,17 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 - Einführungen schritt_kandidaten vorhanden: Eingabe/erwartet 0 / Bestand 0 OK
 - Kann.schritt_id vorhanden: Eingabe/erwartet 0 / Bestand 0 OK
 
+## 1a. Änderungen gegenüber Fassung 1 (Feinarbeit 1, 11.12.2026)
+
+Feld-für-Feld-Vergleich Fassung 1 (alt_v1) gegen Fassung 2 (Skript diff_v1_v2.py; vollständige Liste im Protokoll feinarbeit1_protokoll.md):
+
+- woerter.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lernziele.json: 24 geänderte Felder, 67 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- einfuehrungen.json: 7 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 1 neue Einträge, 1 entfallene Einträge
+- lektionen.json: 4 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- Kennungen (W-, G-, Z-, U-, E-, S-) verschwunden: E-B2-L48-WH3; neu: E-B2-L48-WH1
+
 ## 2. Änderungen gegenüber Fassung 0
 
 ### Neue Quellen und Zahlen
@@ -151,10 +162,9 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 
 ### Einführungsabschnitte ohne Schritt-Kandidat
 
-- W-/WH-Abschnitte ohne Schritt: 58 (reine Wortschatz-Einführungen W, W1, W2; erwartet, da es keine W-Schritte gibt)
+- W-/WH-Abschnitte ohne Schritt: 57 (reine Wortschatz-Einführungen W, W1, W2; erwartet, da es keine W-Schritte gibt)
 - E-B1-L05-W-Ga (Kennung "W/G (Kennung klein gedruckt, 1. Block)"): kein Schritt dieser Lektion mit dieser Kennung
 - E-B1-L05-W-Gb (Kennung "W/G (2. Block, Kennung klein gedruckt)"): kein Schritt dieser Lektion mit dieser Kennung
-- E-B2-L48-WH3 (Kennung "WH3 (so gedruckt/schwer lesbar)"): kein Schritt dieser Lektion mit dieser Kennung
 
 ### Übungen ohne Kandidat
 
@@ -211,20 +221,20 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 - woerter.randverweis: nur Band 1 vorhanden (76 Zeilen); Band 2/3 haben den Randverweis nur im Text von markierung (z. B. 'Randverweis S.nn'), nicht als eigenes Feld, nicht nachgezogen.
 - lernziele.voraussetzungen: leer bei 10 von 205 Schritten. voraussetzungen_freitext ist derzeit identisch mit voraussetzungen (beides unaufgelöste Freitext-Listen); Auflösung in Schritt-IDs ist nicht erfolgt.
 - Wortschatz-Ziel Lektion 25 Band 1: nicht angelegt (nur Wortangaben, keine Lernwörter).
-- Band 2: voraussetzungen und Titel der ChatGPT-Fassung ('voraussetzungen' als Text, abweichende titel) sind nicht übernommen; nur regel_zweitfassung und die ergänzten Kann-Aussagen.
+- Band 2: Die ChatGPT-Voraussetzungen (Text) stehen ab Fassung 2 im neuen Feld voraussetzungen_zweitfassung (64 von 77 Schritten); das Feld voraussetzungen (Freitext-Liste der Helferfassung) bleibt unverändert. Die abweichenden Titel der ChatGPT-Fassung sind nicht übernommen; ebenso regel_zweitfassung und die ergänzten Kann-Aussagen wie in Fassung 1.
 - stichwort leer (7): Zeile beginnt mit Klammer, mechanische Regel liefert nichts (z. B. "(in) memoriā tenēre", "(utrum) ... an ...?"); Liste siehe Pflichtfelder.
 
 ### Weitere Auffälligkeiten der Eingaben
 
 - Band 1 L22: 6 Wendungen ohne zugehöriges Stichwort (gehoert_zu leer, Quelle null): W-B1-L22-18, W-B1-L22-19, W-B1-L22-20, W-B1-L22-21, W-B1-L22-22, W-B1-L22-23 (nūllo modō, meī -ōrum, et … et …, ex eō tempore, dē vītā dēcēdere, in mentem venīre).
 - Band 1 v4: 'lacrimās tenēre' (L23) steht in der Quelle B unter iūrāre und ist dort zugeordnet; 'nūllo modō' (L22) ohne Makron in v3 (Hinweis aus dem Quellbericht, nicht geändert).
-- Unsicher-Vermerke der Helferfassung Band 2: 40 von 77 Schritten; Band 1: 34, Band 3: 31. Wörter mit unsicher: 23.
+- Unsicher-Vermerke der Helferfassung Band 2: 39 von 77 Schritten; Band 1: 34, Band 3: 31. Wörter mit unsicher: 23.
 - Band 2 Schritte, die in der Prüfdatei G gegen H als 'nur in H' stehen (kein regel_zweitfassung): G-B2-L26-GESCHAFFT, G-B2-L27-G1Sb, G-B2-L27-GESCHAFFT, G-B2-L30-GESCHAFFT, G-B2-L31-GESCHAFFT, G-B2-L32-GESCHAFFT, G-B2-L34-GESCHAFFT, G-B2-L37-GESCHAFFT, G-B2-L38-GESCHAFFTa, G-B2-L38-GESCHAFFTb, G-B2-L44-GESCHAFFT, G-B2-L45-GESCHAFFT, G-B2-L45-G2Sb.
 - Band 2: Kann-Aussagen von ChatGPT wurden nur bei fehlender art übernommen. Hat die Helferfassung die art bereits (auch mit anderer Aussage), bleibt nur ihre Fassung; die Unterschiede stehen in band2_grammatik_G_gegen_H.json (kann_nur_in_G/-H), nicht im Bestand.
 - Die Prüfdatei kennt 58 'kann_nur_in_G'-Texte, übernommen sind 55 nach der art-Regel des Auftrags. Die Zahlen sind nicht deckungsgleich, weil die Prüfdatei nach Aussage, der Auftrag nach art zählt; die 3 Differenzfälle wurden nicht einzeln nachgeprüft.
 - Band 2: Doppelter H-Eintrag je (Lektion, Kennung): L27 'G1 S' (Passiv / Angabe des Urhebers) und L38 'Geschafft' (ut / nē); Zuordnung zu ChatGPT über Lektion + Kennung + Titel + Seite der Prüfdatei.
 - Band 3 L53: 'G S/F' (ein Schritt für Satz- und Formenlehre): art_des_schritts leer, teil leer.
-- einfuehrungen: Kennungen mit Zusätzen werden für ID/kennung bereinigt (Klammertext), Original in kennung_roh; Band 1 L5 'W/G' kommt zweimal vor (Suffix a/b); Band 2 L48 'WH3' hat keinen Schritt WH3 in der Grammatik.
+- einfuehrungen: Kennungen mit Zusätzen werden für ID/kennung bereinigt (Klammertext), Original in kennung_roh; Band 1 L5 'W/G' kommt zweimal vor (Suffix a/b); Band 2 L48: seit Fassung 2 WH1 und WH2 (vorher WH2 und WH3 gelesen, Runde 5 am Buch bestätigt), beide mit Schritt-Kandidat.
 
 ### Unterschiede der Feldformen zwischen den Bänden (Eingaben)
 
@@ -256,4 +266,4 @@ Stichwort-Gruppen (stichwort_gruppen.json): 132 Gruppen.
 - startseite = seite_einstieg aus den einstieg_wg-Dateien (Lektionsstart); Einführungen tragen seite_wg der Lektion (Seite des W/G-Abschnitts, nicht je Abschnitt geprüft). Nicht gegen Inhaltsverzeichnis geprüft.
 - Nur gezählt, nicht umgebaut: Formentabellen/Stammformen im Anhang (Band 1 aus formen_buch_konsens, Band 2/3 aus formentabellen_buch_A). Die Formen an den Schritten (Feld formen) sind unverändert aus den Grammatik-Dateien. Band 2 hat zusätzlich 'grundbegriffe' (38) nicht gezählt.
 - Zwischenabschnitte Grundwissen/Zusatz/Methoden/Zusatzlesetext/Einstiegs-Doppelseiten: nur ihre Aufgaben (sach_oder_textaufgabe) sind aufgenommen, nicht ihre Kernpunkte.
-- Übernommene 'unsicher'-Vermerke der Quelle: Wörter 23, Grammatikschritte 105.
+- Übernommene 'unsicher'-Vermerke der Quelle: Wörter 23, Grammatikschritte 104.

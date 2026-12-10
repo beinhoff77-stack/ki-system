@@ -5102,7 +5102,7 @@
    "2: Beschreiben, wie Brutus auf dem Bild auf die Erscheinung reagiert; mit der Reaktion im lateinischen Text vergleichen.",
    "3: Personen um Caesars Ermordung digital im Schaubild zusammenstellen."
   ],
-  "unklar_lektion": "Kennungen der beiden Wiederholungsabschnitte (WH mit tiefgestellter Ziffer) auf dem Screenshot klein; hier WH2 und WH3 gelesen, evtl. WH1/WH2."
+  "unklar_lektion": "Kennungen der beiden Wiederholungsabschnitte (WH mit tiefgestellter Ziffer) auf dem Screenshot klein; hier WH2 und WH3 gelesen, evtl. WH1/WH2. [Runde 5 (9.12.2026): WH1 und WH2 gedruckt, sicher; Kennungen am 11.12. von WH2/WH3 auf WH1/WH2 geändert.]"
  },
  {
   "id": "E-B2-L48-W",
@@ -5131,13 +5131,13 @@
   "schritt_kandidaten": []
  },
  {
-  "id": "E-B2-L48-WH2",
+  "id": "E-B2-L48-WH1",
   "typ": "einfuehrung",
   "band": 2,
   "lektion": 48,
   "seite": 137,
-  "kennung": "WH2",
-  "kennung_roh": "WH2 (so gedruckt/schwer lesbar)",
+  "kennung": "WH1",
+  "kennung_roh": "WH1 (am Buch bestätigt, Runde 5; vorher WH2 gelesen)",
   "eingefuehrt": "Wiederholung: Konjunktiv im Nebensatz (cum-, ut-, ne-Satz, indirekte Frage)",
   "methode": "Übersichtsschema mit Lücken zu cum-Satz, ut-Satz, ne-Satz, indirekter Frage",
   "erkenntnis": "Kind systematisiert die Konjunktivverwendung im Nebensatz",
@@ -5150,17 +5150,17 @@
   ],
   "verweise": "keine",
   "schritt_kandidaten": [
-   "G-B2-L48-WH2F"
+   "G-B2-L48-WH1S"
   ]
  },
  {
-  "id": "E-B2-L48-WH3",
+  "id": "E-B2-L48-WH2",
   "typ": "einfuehrung",
   "band": 2,
   "lektion": 48,
   "seite": 137,
-  "kennung": "WH3",
-  "kennung_roh": "WH3 (so gedruckt/schwer lesbar)",
+  "kennung": "WH2",
+  "kennung_roh": "WH2 (am Buch bestätigt, Runde 5; vorher WH3 gelesen)",
   "eingefuehrt": "Wiederholung: Konsonantische Konjugation im Präsensstamm; Stammformen",
   "methode": "Kästchen mit Tempus-/Moduszeichen (Futur I, Ind. Impf., Konj. Präs., Konj. Impf.) zum Zuordnen",
   "erkenntnis": "Kind erkennt Bausteine der Verbformen und die Bedeutung der Stammformen",
@@ -5182,7 +5182,9 @@
    }
   ],
   "verweise": "keine",
-  "schritt_kandidaten": []
+  "schritt_kandidaten": [
+   "G-B2-L48-WH2F"
+  ]
  },
  {
   "id": "S-B2-L49",
@@ -5285,7 +5287,7 @@
   "aufgaben": [
    "1: Die im Text genannten Figuren auf der Statue zeigen und erläutern, wofür die Götter zuständig sind."
   ],
-  "unklar_lektion": "Kennungen WH mit Ziffer klein gedruckt; evtl. WH1/WH2."
+  "unklar_lektion": "Kennungen WH mit Ziffer klein gedruckt; evtl. WH1/WH2. [Runde 5 (9.12.2026): S.145 W, WH1, WH2 bestätigt, keine Änderung nötig.]"
  },
  {
   "id": "E-B2-L50-W",

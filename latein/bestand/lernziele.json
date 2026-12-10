@@ -2498,7 +2498,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Dat. Sg. im Druck 'corpor-i' (Längenzeichen nicht erkennbar; vermutlich corpor-ī). Ende L8 S.199.",
+  "unsicher": "Dat. Sg. im Druck 'corpor-i' (Längenzeichen nicht erkennbar; vermutlich corpor-ī). Ende L8 S.199. [Runde 5 (9.12.2026, Buch S.199): Dat. Sg. corpor-ī MIT Längenzeichen, sicher; Tabelle in formen steht bereits so, Vermerk damit erledigt. Ergänzt 11.12.]",
   "doppelte_kennung": false
  },
  {
@@ -2801,7 +2801,7 @@
     "zeilen": [
      [
       "Nom.",
-      "eī (ii)",
+      "eī (iī)",
       "eae",
       "ea"
      ],
@@ -2847,7 +2847,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Plural-Nom. m im Druck als 'eī (ii)' gelesen; in der Randnotiz 'ii, iīs'.",
+  "unsicher": "Plural-Nom. m im Druck als 'eī (ii)' gelesen; in der Randnotiz 'ii, iīs'. [Runde 5 (9.12.2026, Buch S.201): Nom. Pl. m „eī (iī)“, Dat./Abl. Pl. „eīs (iīs)“, sicher; ‚ii‘ war Lesefehler, am 11.12. zu iī geändert.]",
   "doppelte_kennung": false
  },
  {
@@ -3725,7 +3725,7 @@
   "formen_anzahl": 5,
   "art": "",
   "text": "",
-  "regel": "Das lateinische Perfekt ist wie im Deutschen ein Tempus (Zeitform) der Vergangenheit. Im Deutschen wird das Perfekt aus einer Form von 'haben' oder 'sein' plus Partizip II gebildet (ich habe gerufen, ich bin gelaufen). Im Lateinischen wird das Perfekt mit einem eigenen Stamm gebildet, dem Perfektstamm (z. B. vocav- zu vocare). An den Perfektstamm treten eigene Personalendungen fuer das Perfekt: -i, -isti, -it, -imus, -istis, -erunt (vocav-i = 'ich habe gerufen'). Schema: Perfektstamm + Personalendung (Sg. -i, -isti, -it; Pl. -imus, -istis, -erunt). Es gibt verschiedene Arten der Perfektbildung je nach Perfektstamm: Beim v-Perfekt endet der Perfektstamm auf -v- (Praesensstamm voca- -> Perfektstamm vocav-; audi- -> audiv-). Beim u-Perfekt endet der Perfektstamm auf -u- (mone- -> monu-). Die Verben der a- und i-Konjugation bilden den Perfektstamm in der Regel mit v, die der e-Konjugation in der Regel mit u. Nur wenn die Perfektbildung davon abweicht, werden die Formen im Wortschatz angegeben. Lerntipp: Die Personalendungen fuer das Perfekt sind immer gleich. Lerntipp: a-/i-Konj.: v-Perfekt; e-Konj.: u-Perfekt. Kasten 'Beachte die Betonung': Betonungsbeispiele vocavimus audivimus monuimus vocaverunt audiverunt monuerunt (Betonung durch Akzente markiert; in -erunt liegt der Akzent auf dem langen e).",
+  "regel": "Das Perfekt ist im Lateinischen wie im Deutschen eine Vergangenheitsform. Im Deutschen entsteht es aus einer Form von „haben“ oder „sein“ und dem Partizip II (ich habe gerufen, ich bin gelaufen). Das Lateinische bildet das Perfekt auf einem eigenen Stamm, dem Perfektstamm (z. B. vocāv- zu vocāre), und hängt besondere Perfektendungen an: Sg. -ī, -istī, -it; Pl. -imus, -istis, -ērunt (vocāv-ī = „ich habe gerufen“). Aufbau: Perfektstamm + Personalendung. Die Endungen sind für alle Verben gleich; der Perfektstamm wird aber auf verschiedene Weise gebildet. Beim v-Perfekt endet der Stamm auf -v- (Präsensstamm vocā- → vocāv-; audī- → audīv-), beim u-Perfekt auf -u- (monē- → monu-). Meist haben die a- und i-Konjugation das v-Perfekt und die e-Konjugation das u-Perfekt; nur bei Abweichungen stehen die Perfektformen im Wortschatz. Lerntipp: Die Perfektendungen sind immer dieselben. Lerntipp: a-/i-Konj. → v-Perfekt; e-Konj. → u-Perfekt. Kasten „Beachte die Betonung“: vocāvimus, audīvimus, monuimus, vocāvērunt, audīvērunt, monuērunt (im Buch mit Akzenten markiert; in -ērunt trägt das lange ē den Akzent).",
   "formen": [
    {
     "titel": "v-Perfekt: vocāre (a-Konj.)",
@@ -3784,7 +3784,7 @@
     ]
    },
    {
-    "titel": "Praesensstamm -> Perfektstamm",
+    "titel": "Präsensstamm -> Perfektstamm",
     "spalten": [
      "Präsensstamm",
      "Perfektstamm"
@@ -3845,7 +3845,8 @@
   "anzahl_kann_helfer": 3,
   "anzahl_kann_chatgpt": 0,
   "unsicher": "Akzentzeichen im Betonungskasten nur teilweise sicher lesbar; dort Betonung nur beschrieben.",
-  "doppelte_kennung": false
+  "doppelte_kennung": false,
+  "regel_alt": "Das lateinische Perfekt ist wie im Deutschen ein Tempus (Zeitform) der Vergangenheit. Im Deutschen wird das Perfekt aus einer Form von 'haben' oder 'sein' plus Partizip II gebildet (ich habe gerufen, ich bin gelaufen). Im Lateinischen wird das Perfekt mit einem eigenen Stamm gebildet, dem Perfektstamm (z. B. vocav- zu vocare). An den Perfektstamm treten eigene Personalendungen fuer das Perfekt: -i, -isti, -it, -imus, -istis, -erunt (vocav-i = 'ich habe gerufen'). Schema: Perfektstamm + Personalendung (Sg. -i, -isti, -it; Pl. -imus, -istis, -erunt). Es gibt verschiedene Arten der Perfektbildung je nach Perfektstamm: Beim v-Perfekt endet der Perfektstamm auf -v- (Praesensstamm voca- -> Perfektstamm vocav-; audi- -> audiv-). Beim u-Perfekt endet der Perfektstamm auf -u- (mone- -> monu-). Die Verben der a- und i-Konjugation bilden den Perfektstamm in der Regel mit v, die der e-Konjugation in der Regel mit u. Nur wenn die Perfektbildung davon abweicht, werden die Formen im Wortschatz angegeben. Lerntipp: Die Personalendungen fuer das Perfekt sind immer gleich. Lerntipp: a-/i-Konj.: v-Perfekt; e-Konj.: u-Perfekt. Kasten 'Beachte die Betonung': Betonungsbeispiele vocavimus audivimus monuimus vocaverunt audiverunt monuerunt (Betonung durch Akzente markiert; in -erunt liegt der Akzent auf dem langen e)."
  },
  {
   "typ": "schritt",
@@ -3857,36 +3858,37 @@
   "seite": 209,
   "voraussetzungen": [
    "L13 G1 F (Perfekt)",
-   "Verweis L13 Ue5b"
+   "Verweis L13 Ü5b"
   ],
   "quelle_datei": "band1_grammatik_L13-24_neu.json",
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Das Tempus, das fuer Erzaehlungen bzw. erzaehlende Texte benutzt wird, heisst Erzaehltempus. Im Lateinischen ist das Perfekt das Erzaehltempus, im Deutschen dagegen das Praeteritum. Wird das lateinische Perfekt als Erzaehltempus verwendet, uebersetzt man es in der Regel mit dem Praeteritum (Verweis L13 Ue5b). Randhinweis: lat. Erzaehlung -> Perfekt; dt. Erzaehlung -> Praeteritum. Ausserdem wird das Perfekt fuer Handlungen gebraucht, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen. Dann uebersetzt man das lateinische Perfekt mit dem deutschen Perfekt.",
+  "regel": "Das Erzähltempus ist die Zeitform, in der erzählende Texte stehen. Im Lateinischen ist das Perfekt das Erzähltempus, im Deutschen das Präteritum. Steht das lateinische Perfekt als Erzähltempus, wird es deshalb in der Regel mit dem deutschen Präteritum übersetzt (Verweis L13 Ü5b). Randhinweis: lat. Erzählung → Perfekt; dt. Erzählung → Präteritum. Außerdem steht das Perfekt für Handlungen, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen; dann wird es mit dem deutschen Perfekt übersetzt.",
   "formen": [],
   "buchbeispiele": [
    {
     "lat": "Cliēns intrāvit et Cicerōnem salūtāvit.",
-    "de": "Der Klient trat ein und gruesste Cicero."
+    "de": "Der Klient trat ein und grüßte Cicero."
    },
    {
     "lat": "Cicerō dē incendiō audīvit; itaque ōrātiōnem compōnit.",
-    "de": "Cicero hat vom Brand gehoert; deshalb verfasst er eine Rede."
+    "de": "Cicero hat vom Brand gehört; deshalb verfasst er eine Rede."
    }
   ],
   "art_des_schritts": "satzlehre",
   "teil": "S",
   "voraussetzungen_freitext": [
    "L13 G1 F (Perfekt)",
-   "Verweis L13 Ue5b"
+   "Verweis L13 Ü5b"
   ],
   "kennung": "G1",
   "anzahl_kann": 1,
   "anzahl_kann_helfer": 1,
   "anzahl_kann_chatgpt": 0,
   "unsicher": "",
-  "doppelte_kennung": false
+  "doppelte_kennung": false,
+  "regel_alt": "Das Tempus, das fuer Erzaehlungen bzw. erzaehlende Texte benutzt wird, heisst Erzaehltempus. Im Lateinischen ist das Perfekt das Erzaehltempus, im Deutschen dagegen das Praeteritum. Wird das lateinische Perfekt als Erzaehltempus verwendet, uebersetzt man es in der Regel mit dem Praeteritum (Verweis L13 Ue5b). Randhinweis: lat. Erzaehlung -> Perfekt; dt. Erzaehlung -> Praeteritum. Ausserdem wird das Perfekt fuer Handlungen gebraucht, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen. Dann uebersetzt man das lateinische Perfekt mit dem deutschen Perfekt."
  },
  {
   "typ": "schritt",
@@ -3905,7 +3907,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Teil 'Kons. Konjugation' (S.209): Die Verben der konsonantischen Konjugation bilden den Perfektstamm auf verschiedene Arten, z. B. v-Perfekt: cupiv-i 'ich habe gewuenscht'; u-Perfekt: colu-i 'ich habe verehrt'. Um zu wissen, welchen Perfektstamm ein Verb hat, lernt man die Stammformen: Infinitiv, 1. P. Sg. Praes., 1. P. Sg. Perf. Die Stammformen stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colo, colui = bebauen, pflegen; verehren. Lerntipp: An den Stammformen erkennt man Konjugation und Perfektstamm: colere, colo, colui -> kons. Konj., Perfektstamm colu-; cupere, cupio, cupivi -> kons. Konj. (i), Perfektstamm cupiv-. Teil 'esse und posse' (S.210): Der Perfektstamm von esse und posse wird jeweils unregelmaessig gebildet und endet auf u-: esse -> fu-, posse -> potu-. An diese Staemme treten die Personalendungen fuer das Perfekt. Auch die Komposita von esse (Verweis L5 G2 F) werden mit dem Perfektstamm fu- gebildet; dabei kann sich die Form des Praefixes aendern, sodass man auch hier die Stammformen mitlernen muss: abesse, absum, afui = fort sein, weg sein; fehlen; adesse, adsum, affui = da sein; helfen; prodesse, prosum, profui = nuetzen.",
+  "regel": "Teil „Konsonantische Konjugation“ (S.209): Die Verben der kons. Konjugation bilden den Perfektstamm auf unterschiedliche Weise, z. B. v-Perfekt: cupīv-ī „ich habe gewünscht“; u-Perfekt: colu-ī „ich habe verehrt“. Welchen Perfektstamm ein Verb hat, erfährt man aus den Stammformen (Infinitiv, 1. P. Sg. Präsens, 1. P. Sg. Perfekt); sie stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colō, coluī = bebauen, pflegen; verehren. Lerntipp: Aus den Stammformen liest man Konjugation und Perfektstamm ab: colere, colō, coluī → kons. Konj., Perfektstamm colu-; cupere, cupiō, cupīvī → kons. Konj. mit i-Erweiterung, Perfektstamm cupīv-. Teil „esse und posse“ (S.210): Esse und posse bilden den Perfektstamm unregelmäßig, und zwar auf -u-: esse → fu-, posse → potu-. Daran treten die Personalendungen des Perfekts. Auch die Komposita von esse (Verweis L5 G2 F) haben den Perfektstamm fu-; das Präfix kann sich dabei verändern, daher müssen auch hier die Stammformen gelernt werden: abesse, absum, āfuī = fort sein, weg sein; fehlen; adesse, adsum, affuī = da sein; helfen; prōdesse, prōsum, prōfuī = nützen.",
   "formen": [
    {
     "titel": "esse – „sein“ (Perfekt)",
@@ -3991,8 +3993,9 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Langzeichen in Fließtext der Seite 209/210 teils klein gedruckt; in 'regel' für L13 ohne Längenzeichen und mit ae/ue geschrieben.",
-  "doppelte_kennung": false
+  "unsicher": "Langzeichen in Fließtext der Seite 209/210 teils klein gedruckt. [11.12.: Regeltext neu formuliert, Umlaute/ß wiederhergestellt, Längenzeichen nur nach Beleg; früherer Wortlaut in regel_alt. Hinweis: colere im Buch (L4) mit Breve gedruckt (colĕre), hier wie im Eintrag buchbeispiele_kurz ohne Zeichen.]",
+  "doppelte_kennung": false,
+  "regel_alt": "Teil 'Kons. Konjugation' (S.209): Die Verben der konsonantischen Konjugation bilden den Perfektstamm auf verschiedene Arten, z. B. v-Perfekt: cupiv-i 'ich habe gewuenscht'; u-Perfekt: colu-i 'ich habe verehrt'. Um zu wissen, welchen Perfektstamm ein Verb hat, lernt man die Stammformen: Infinitiv, 1. P. Sg. Praes., 1. P. Sg. Perf. Die Stammformen stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colo, colui = bebauen, pflegen; verehren. Lerntipp: An den Stammformen erkennt man Konjugation und Perfektstamm: colere, colo, colui -> kons. Konj., Perfektstamm colu-; cupere, cupio, cupivi -> kons. Konj. (i), Perfektstamm cupiv-. Teil 'esse und posse' (S.210): Der Perfektstamm von esse und posse wird jeweils unregelmaessig gebildet und endet auf u-: esse -> fu-, posse -> potu-. An diese Staemme treten die Personalendungen fuer das Perfekt. Auch die Komposita von esse (Verweis L5 G2 F) werden mit dem Perfektstamm fu- gebildet; dabei kann sich die Form des Praefixes aendern, sodass man auch hier die Stammformen mitlernen muss: abesse, absum, afui = fort sein, weg sein; fehlen; adesse, adsum, affui = da sein; helfen; prodesse, prosum, profui = nuetzen."
  },
  {
   "typ": "schritt",
@@ -5840,8 +5843,8 @@
      ],
      [
       "2. P.",
-      "īstī",
-      "īstis"
+      "istī",
+      "istis"
      ],
      [
       "3. P.",
@@ -5874,7 +5877,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī.",
+  "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Abweichung zwischen Buchstellen: Grammatikteil S.226 hat istī / istis (Runde 5, 9.12.2026, sicher); der Anhang S.249 (9.2.3 īre) hat īstī / īstis und bleibt unverändert, siehe band1/formen/band1_formen_buch_konsens.json, Tabelle 9.2.3.]",
   "doppelte_kennung": false
  },
  {
@@ -6948,7 +6951,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Nominativ Singular endet auf -ēs, der Genitiv Singular auf -eī. Die Wörter sind meistens feminin. Diēs ist hier die maskuline Ausnahme. Mehrdeutige Kasusformen werden mit Satzfunktion und Numerus des Prädikats aufgelöst.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Deklination und Kongruenz"
  },
  {
   "typ": "schritt",
@@ -7016,7 +7020,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Nominativ Singular auf -us allein genügt zur Einordnung nicht. Der Genitiv Singular auf -ūs identifiziert die u-Deklination. Meist ist das Genus maskulin. Manus und domus sind feminin. Domus hat im Ablativ Singular sowie im Genitiv und Akkusativ Plural auch die im Buch behandelten o-Formen domō, domōrum, domōs.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Nominativ und Genitiv als Wörterbuchformen"
  },
  {
   "typ": "schritt",
@@ -7084,6 +7089,7 @@
   "doppelte_kennung": true,
   "regel_zweitfassung": "Das passive Subjekt erfährt die Handlung. Aktiv und Passiv sind die beiden hier behandelten Genera Verbi. Der persönliche Urheber steht mit ā oder ab und Ablativ. Eine Sache als Ursache oder Mittel steht im Ablativ ohne Präposition. Die Urheberangabe folgt auf S. 189.",
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Subjekt, Prädikat, Ablativ",
   "id_fassung0": "G-B2-L27-G1S"
  },
  {
@@ -7215,7 +7221,8 @@
   "unsicher": "Betonung/Längenzeichen: im Buch 'mone-or' und 'mone-ntur' ohne Längenstrich über e, 'monē-mur' mit; wie gedruckt übernommen",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Finite Formen bestehen aus Präsensstamm und passiver Personalendung. Konsonantische Verben verwenden die bekannten Bindevokale, mit e in der 2. Person Singular. Der passive Präsensinfinitiv hat in der a-, e- und i-Konjugation -rī, in beiden konsonantischen Gruppen -ī. Die Bildung setzt sich auf S. 189 fort.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensstamm und Konjugationsklassen"
  },
  {
   "typ": "schritt",
@@ -7405,7 +7412,8 @@
   "unsicher": "Akzente/Längenzeichen in den i-/kons.-Futurformen im Buch teils als Akzent (á, é) gedruckt zur Betonung; hier als Längenzeichen wiedergegeben; 'ágēris ↔ agēris'-Randhinweis in der Quelle als 'ágēris ↔ agēris' mit Betonungszeichen. Futur 1. P. Sg. Passiv monē-b-or ohne Bindevokal wie gedruckt.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Im Imperfekt stehen -bā- in der a- und e-Konjugation oder -ēbā- in der i- und konsonantischen Konjugation vor der Passivendung. Die erste Person Singular endet auf -r. Das Futur I der a- und e-Verben hat das b-Signal mit personenabhängigem Vokal, in der zweiten Person Singular -be-. Bei i- und konsonantischen Verben steht in der ersten Person Singular -a-, sonst das e-Signal mit langem ē, wo die Silbenform es erhält. Langes ē kann im Vergleich zum kurzen Präsens-e die Zeitform anzeigen. Fortsetzung S. 191.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsens Passiv und Futur I Aktiv"
  },
  {
   "typ": "schritt",
@@ -7552,7 +7560,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Hic, haec, hoc richten sich nach Kasus, Numerus und Genus ihres Bezugsworts. Im Neutrum fallen Nominativ und Akkusativ zusammen. Haec ist mehrdeutig. Hoc mit kurzem o ist vom Ablativ hōc zu unterscheiden.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Kasus, Numerus und Genus"
  },
  {
   "typ": "schritt",
@@ -7669,7 +7678,8 @@
   "unsicher": "Randhinweis im Buch nennt 'hoc/illud' und 'haec/illa' (hic-Form als Beispiel); wie gedruckt. Die Inhaltsdatei nennt G2 als 'F/S'; die Formenlehre steht auf S.192, die Verwendung als eigener Block 'G2 S' auf S.193.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ille, illa, illud stimmen in Kasus, Numerus und Genus mit ihrem Bezugswort überein. Im Neutrum sind Nominativ und Akkusativ jeweils gleich. Im Plural helfen die bekannten Muster der a- und o-Deklination.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Kasus, Numerus und Genus"
  },
  {
   "typ": "schritt",
@@ -7714,7 +7724,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Hic verweist auf räumlich oder zeitlich Nahes oder kündigt Folgendes an. Ille verweist auf Entfernteres und kann Bekanntheit hervorheben. Bei einem Kontrast zwischen zwei vorher genannten Bezugsgrößen greift hic die zuletzt genannte auf und ille die zuerst genannte.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Formen von hic und ille"
  },
  {
   "typ": "schritt",
@@ -7804,7 +7815,8 @@
   "unsicher": "Kennung im Buch 'G+ S'; 'Geschafft' in L28 nicht vorhanden",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ein lateinisches Passiv lässt sich je nach Verb und Kontext im Deutschen mit sich wiedergeben, etwa bei Verben des Täuschens, Bewegens oder Wendens. Beim Passiv von terrēre erschrickt das Subjekt selbst.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Lateinische Passivformen"
  },
  {
   "typ": "schritt",
@@ -7853,7 +7865,8 @@
   "unsicher": "Der Beispielsatz 'Hannibal prīmus cōpiās per Alpēs in Ītaliam dūxit – Hannibal führte als Erster Truppen über die Alpen nach Italien' steht ebenfalls im Kasten (Kontextbeleg zu Punkt 7). Die Formulierung im Buch zu Punkt 2 nennt nur 'Kasus und Numerus' (KN).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ein Prädikativum bezeichnet die Rolle oder den Zustand während der Handlung und bestimmt zugleich das Prädikat näher. Ein substantivisches Prädikativum stimmt mit Subjekt oder Objekt in Kasus und Numerus überein und wird oft mit als wiedergegeben. Ein adjektivisches stimmt zusätzlich im Genus überein und lässt sich häufig adverbial übersetzen. Der Kontext entscheidet bei möglichem Attributgebrauch. Prīmus und ūnus werden prädikativ mit als übersetzt.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Kasus, Kongruenz, Attribut"
  },
  {
   "typ": "schritt",
@@ -8111,10 +8124,11 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 3,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...)",
+  "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...) [Runde 5 (9.12.2026): so gedruckt, vermutlicher Druckfehler: „cum duōbus mīlibus mīlitibus“ (in der Regel unverändert übernommen). Außerdem so gedruckt: Überschrift „11–19“, Text „11 bis 17“.]",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Die Zahlen 11–17 verwenden Zehnerbausteine, die an decem erinnern. Endziffern 8 und 9 können durch Abzug vom folgenden Zehner ausgedrückt werden. Das Buch erklärt weitere Bausteine für Zehner und Hunderter und unterscheidet Grund- und Ordnungszahlen. Außer centum sind die vollen Hunderter in der Grundzahl flektierbar. Mīlle bleibt allein unverändert, mīlia wird bei mehreren Tausend flektiert. Fortsetzung S. 197.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Grundzahlen bis zwölf"
  },
  {
   "typ": "schritt",
@@ -8187,7 +8201,8 @@
   "unsicher": "Randhinweis zu occīdere – occīdō, occīdī, occīsum im Buch als Beispielzeile 'occidere, occidō, occidī, occisum' ohne Längenzeichen gedruckt; Rest der Buchzeile teils klein gedruckt.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das PPP ist ein vom Verb abgeleitetes, adjektivisch flektiertes Partizip der Vorzeitigkeit. Häufig wird -tus, -ta, -tum an den Präsensstamm angefügt. In der e-Konjugation wechselt das Stamm-ē dabei zu i. Bei unregelmäßiger Bildung wird das PPP als vierte Stammform im Neutrum gelernt. Als Adjektiv der a- und o-Deklination kongruiert es mit dem Bezugswort.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Konjugationsklassen, Stammformen, a- und o-Deklination"
  },
  {
   "typ": "schritt",
@@ -8321,7 +8336,8 @@
   "unsicher": "Im Buch steht das Perfekt Passiv auf S.198, Plusquamperfekt und Futur II Passiv auf S.199 (alle zu G2 F gehörig).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Alle drei Zeiten verbinden das PPP mit esse. Präsens von esse ergibt Perfekt, Imperfekt ergibt Plusquamperfekt und Futur I ergibt Futur II. Die Form des PPP richtet sich nach dem Subjekt. Die beiden letzten Zeiten stehen auf S. 199.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPP und Präsens, Imperfekt, Futur I von esse"
  },
  {
   "typ": "schritt",
@@ -8441,7 +8457,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "PPP und esse bilden den Infinitiv Perfekt Passiv. Das PPP richtet sich in Kasus, Numerus und Genus nach seinem Bezugswort. Im AcI bezeichnet die Form eine Handlung vor der des übergeordneten Verbs.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPP und AcI"
  },
  {
   "typ": "schritt",
@@ -8486,7 +8503,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Wenn ein aktiver AcI zwei Akkusative enthält, kann ihre Zuordnung mehrdeutig sein. Die passive Konstruktion macht den Betroffenen zum Akkusativsubjekt. Ein persönlicher Urheber kann mit ā oder ab und Ablativ erscheinen. Die deutsche Fassung darf den Vorgang aktiv ausdrücken.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "AcI und persönlicher Urheber"
  },
  {
   "typ": "schritt",
@@ -8674,7 +8692,8 @@
   "unsicher": "Die drei Beispiele im Buch haben keine deutsche Wiedergabe; Einträge 'de' leer. Im Singular-Plural-Tabellenkopf der Quelle lauten Zeilen wie gedruckt (Bindestriche zwischen Stamm und Endung).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Die drei einendigen Adjektive folgen dem konsonantischen Substantivmuster. Auffällig sind -e im Ablativ Singular, -a im Neutrum Nominativ und Akkusativ Plural sowie -um im Genitiv Plural. Die Kongruenz mit dem Bezugswort bleibt bestehen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Konsonantische Deklination und KNG-Kongruenz"
  },
  {
   "typ": "schritt",
@@ -8743,7 +8762,8 @@
   "unsicher": "Inhaltsverzeichnis nennt für G1 S 'Verwendung des PPA als PC: Attribut', im Buch steht jedoch 'Verwendung des PPP als Participium coniunctum (PC): Attribut' (PPP, nicht PPA).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ein mit einem Satzglied kongruentes PPP kann dieses attributiv beschreiben. Es trägt passive Bedeutung und drückt normalerweise Vorzeitigkeit aus. Ergänzungen können zwischen Bezugswort und Partizip stehen. Im Deutschen ist eine attributive Übersetzung oder ein Relativsatz möglich.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPP, KNG-Kongruenz, Relativsatz"
  },
  {
   "typ": "schritt",
@@ -8792,7 +8812,8 @@
   "unsicher": "Das 'Geschafft!'-PC-Bonbon (S.204) und 'PC ohne direktes Bezugswort' sind hier im Eintrag G2 S zusammengefasst; Beispiel zu PC ohne Bezugswort: 'Cicerō in Graeciā ā philosophīs docēbātur. Ā magistrīs Graecīs excitātus philosophiae studuit.' – 'Cicero wurde in Griechenland von Philosophen unterrichtet. Weil er von den griechischen Lehrern ermuntert worden war, studierte er die Philosophie.' Inhaltsverzeichnis nennt 'PPA' statt PPP.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das PPP kann die Umstände des Hauptgeschehens angeben, etwa einen früheren Zeitpunkt oder einen Grund. Im Adverbialsatz wird sein Bezugswort zum Subjekt und das PPP zum Prädikat. Fehlt das Bezugswort im Satz, wird es aus dem Kontext erschlossen. Fortsetzung S. 204.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPP und attributives PC"
  },
  {
   "typ": "schritt",
@@ -8988,7 +9009,8 @@
   "unsicher": "Im Buch teils ohne Längenzeichen über a in 'voca-nt-…' gedruckt (nur 'vocā-ns' mit Makron); wie gedruckt übernommen. Die Beispiele 'cum ōrātōre vocante' und 'dominī vocantēs' stehen im Rand ohne eigene Übersetzung (nur 'rufende Herren').",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das PPA wird am Präsensstamm gebildet. Im Nominativ Singular erscheint -ns, sonst ist -nt- das Erkennungssignal. Die Flexion folgt überwiegend dem einendigen konsonantischen Adjektivmuster mit -e im Ablativ Singular. i- und konsonantische Konjugation fügen einen e-Bindevokal ein. Die Sonderformen von īre, velle und nōlle sind gesondert zu lernen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensstamm und einendige Adjektive"
  },
  {
   "typ": "schritt",
@@ -9029,7 +9051,8 @@
   "unsicher": "Nummerierung im Buch beginnt hier bei 6 (Fortsetzung der Zählung von G1 F).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das attributive PPA beschreibt sein Bezugswort durch einen gleichzeitig ablaufenden aktiven Vorgang. Es lässt sich als deutsches Partizip I oder als Relativsatz auflösen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPA und attributives PPP"
  },
  {
   "typ": "schritt",
@@ -9072,7 +9095,8 @@
   "unsicher": "Inhaltsdatei nennt für L33 G1 S und G2 S 'PPA'; stimmt mit dem Buch überein. Das Inhaltsverzeichnis für L32 nennt dagegen ebenfalls 'PPA' (Abweichung dort, siehe L32).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das adverbiale PPA kann die Zeit oder den Grund des Hauptgeschehens angeben. Eine temporale Wiedergabe mit während oder als bringt den gleichzeitigen Ablauf zum Ausdruck. Der Kontext kann einen kausalen Anschluss verlangen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPA und adverbiales PPP"
  },
  {
   "typ": "schritt",
@@ -9119,7 +9143,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ein konzessives PC benennt einen Umstand, trotz dessen das Hauptgeschehen eintritt. Tamen ist ein möglicher Hinweis. Ein modales PC beschreibt die Art und Weise, etwa durch eine Wiedergabe mit indem. PPP und PPA behalten dabei ihr jeweiliges Zeitverhältnis.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Temporales und kausales PC"
  },
  {
   "typ": "schritt",
@@ -9190,7 +9215,8 @@
   "unsicher": "Im Buch beginnt der Abschnitt Präpositionalausdruck auf S.208 (Beispiel 'Mīlitēs urbem dēfendentēs ...', Punkte 4-6) – hier mit zu G2 S zusammengefasst.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Neben dem Nebensatz kann ein adverbiales PC als eigener Hauptsatz mit Verbindung und gegebenenfalls einem Sinnadverb wiedergegeben werden. Alternativ wird der Vorgang nominalisiert und mit einer passenden Präposition angeschlossen. Bei bestimmten Ablativen für Empfindungen genügt im Deutschen die kürzere Wendung. Fortsetzung S. 208.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Adverbiales PC und vier Sinnrichtungen"
  },
  {
   "typ": "schritt",
@@ -9361,7 +9387,8 @@
   "unsicher": "Bausteinübersicht ist grafisch (Würfel/Bausteine); Spaltenzuordnung der Personalendungen (Perf. vs. übrige Tempora) aus dem Layout erschlossen. Auf S.209 steht der Aktiv-Teil, der Passiv-Kasten beginnt oben auf S.210.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bei Präsensstammformen helfen Konjugation, Tempussignal und Personalendung. Die aktiven Perfektstammzeiten verwenden konjugationsübergreifende Bildungsmuster. Im Passiv werden die entsprechenden Zeiten aus PPP und einer Form von esse gebildet. Fortsetzung S. 210.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensstamm, Perfektstamm, PPP"
  },
  {
   "typ": "schritt",
@@ -9400,7 +9427,8 @@
   "unsicher": "Kennung im Buch 'G S' (ohne Ziffer) – so übernommen.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bei Substantiven für Gefühle kann der Genitiv den Empfindenden oder das Ziel der Empfindung angeben. Die Satzumgebung entscheidet. Im Deutschen passt zum Empfindenden oft ein Genitivattribut und zum Ziel meist eine Präpositionalgruppe.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Genitivattribut"
  },
  {
   "typ": "schritt",
@@ -9439,7 +9467,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Konjunktiv Imperfekt kann eine gegenwärtige unwirkliche Situation oder Bedingung ausdrücken. Im Deutschen passt der Konjunktiv II, oft mit würde.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Bedingungs- und Folgesatz unterscheiden, deutschen Konjunktiv II der Gegenwart verstehen."
  },
  {
   "typ": "schritt",
@@ -9658,7 +9687,8 @@
   "unsicher": "Keine sicheren Lesefehler; Formen wie gedruckt (esse: essē-mus).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Bildung dient der Präsensstamm mit re-Signal und aktiver oder passiver Personalendung. In der konsonantischen Gruppe steht davor e. Der Präsensinfinitiv hilft als Bauvorlage auch bei Sonderverben. Fortsetzung S. 212.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensinfinitiv und Präsensstamm erkennen, aktive und passive Personalendungen unterscheiden."
  },
  {
   "typ": "schritt",
@@ -9701,7 +9731,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Konjunktiv Plusquamperfekt bezeichnet eine vergangene Situation, die nicht eingetreten ist. Der deutsche Konjunktiv II der Vergangenheit drückt dies mit hätte oder wäre und Partizip aus.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Bedingungsgefüge und Irrealis der Gegenwart erkennen, deutschen Konjunktiv II der Vergangenheit bilden."
  },
  {
   "typ": "schritt",
@@ -9927,7 +9958,8 @@
   "unsicher": "Passiv-Tabelle 2. P. Sg. im Buch mit unklarem Längenzeichen gedruckt ('essēs' bzw. 'essës'); als 'essēs' übernommen. Die Perfektarten-Tabelle zeigt je Spalte nur ein Beispiel plus '...'. 'Geschafft!' (Modi, S.214) ist hier in G2 F eingebettet.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Aktiv stehen Perfektstamm, isse-Signal und Personalendung. Passiv stehen PPP und Konjunktiv Imperfekt von esse. Fortsetzung S. 214.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Perfektstamm und Perfektinfinitiv Aktiv, PPP-Kongruenz und Konjunktiv Imperfekt von esse beherrschen."
  },
  {
   "typ": "schritt",
@@ -9949,11 +9981,11 @@
   "formen": [],
   "buchbeispiele": [
    {
-    "lat": "Iūppiter förmam mūtābat, cum ad puellam accēdēbat.",
+    "lat": "Iūppiter fōrmam mūtābat, cum ad puellam accēdēbat.",
     "de": "Jupiter änderte seine Gestalt, (immer) wenn er sich einem Mädchen näherte."
    },
    {
-    "lat": "Iūppiter tum, cum ad Alcumēnam accessit, förmam mūtāvit.",
+    "lat": "Iūppiter tum, cum ad Alcumēnam accessit, fōrmam mūtāvit.",
     "de": "Jupiter änderte damals, als er sich Alkmene näherte, seine Gestalt."
    },
    {
@@ -9971,10 +10003,11 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 1,
-  "unsicher": "Im Buch sind Beispielsätze teils mit Längenzeichen gedruckt (z. B. 'förmam' wie gedruckt, vermutlich 'fōrmam'); Beispiel 'Iūppiter: Cum förmam mūtāverō, Alcumēna mē marītum esse putābit.' ('(Dann,) wenn ich meine Gestalt verändert habe, wird Alkmene glauben, dass ich ihr Mann bin.') und 'Iūppiter nōn iam dē uxōre cōgitāvit, cum (prīmum) Alcumēnam cōnspēxit.' ('Jupiter dachte nicht mehr an seine Frau, sobald er Alkmene gesehen hatte.') nicht unter buchbeispiele_kurz (max. 3).",
+  "unsicher": "Im Buch sind Beispielsätze teils mit Längenzeichen gedruckt (z. B. 'fōrmam'); Beispiel 'Iūppiter: Cum fōrmam mūtāverō, Alcumēna mē marītum esse putābit.' ('(Dann,) wenn ich meine Gestalt verändert habe, wird Alkmene glauben, dass ich ihr Mann bin.') und 'Iūppiter nōn iam dē uxōre cōgitāvit, cum (prīmum) Alcumēnam cōnspēxit.' ('Jupiter dachte nicht mehr an seine Frau, sobald er Alkmene gesehen hatte.') nicht unter buchbeispiele_kurz (max. 3). [Runde 5 (9.12.2026): fōrmam mit Makron, nicht mit zwei Punkten, sicher; ‚förmam‘ in buchbeispiele_kurz war Lesefehler und wurde am 11.12. zu fōrmam geändert.]",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Cum mit Indikativ kann Wiederholung, einen bestimmten Zeitpunkt, einen plötzlichen Eintritt oder unmittelbare Abfolge ausdrücken. Für sobald stehen auch ubi oder ut, häufig mit primum und Indikativ Perfekt. Nach vergangenem Hauptgeschehen kann dafür im Deutschen Plusquamperfekt nötig sein.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Haupt- und Nebensatz abgrenzen, Indikativ Perfekt und Plusquamperfekt unterscheiden, Ereignisse zeitlich ordnen."
  },
  {
   "typ": "schritt",
@@ -10041,7 +10074,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Quod kann eine Begründung oder nach wertenden Wendungen einen Sachverhalt angeben. Das faktische quod steht etwa nach Ausdrücken dafür, dass sich etwas gut oder schlecht trifft. Fortsetzung S. 216.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Finite Verben und Satzgrenzen erkennen, Relativpronomen am Bezugswort erkennen, Grundbedeutung des übergeordneten Ausdrucks verstehen."
  },
  {
   "typ": "schritt",
@@ -10144,7 +10178,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ut und nē leiten Wunsch-, Aufforderungs- und Zwecksätze ein. Folgen werden mit ut und bei Verneinung mit ut nōn ausgedrückt. Ut mit Indikativ kann temporal sein.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Konjunktiv Imperfekt und Plusquamperfekt erkennen, Wunsch, Aufforderung, Absicht und Folge im Satz unterscheiden."
  },
  {
   "typ": "schritt",
@@ -10243,7 +10278,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bei Ausdrücken des Fürchtens, Achtgebens, Hinderns und Abhaltens leitet nē den befürchteten oder verhinderten Sachverhalt ein. In der deutschen Fassung steht typischerweise dass.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Untergeordnete Konjunktivsätze nach ut und nē erkennen, übergeordnetes Fürchten oder Hindern und dessen Gegenstand identifizieren."
  },
  {
   "typ": "schritt",
@@ -10346,7 +10382,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Cum mit Konjunktiv kann temporal, kausal, konzessiv oder adversativ sein. Tamen im Hauptsatz kann auf einen Gegengrund hinweisen. Im Deutschen steht meist der Indikativ.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Temporales cum mit Indikativ aus L37 und Konjunktivformen aus L36 erkennen, Haupt- und Nebensatz in Beziehung setzen."
  },
  {
   "typ": "schritt",
@@ -10402,7 +10439,8 @@
   "unsicher": "Das Geschafft!-Kästchen steht in G2 S und wurde diesem Schritt zugeordnet.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Cum mit Ablativ kann begleiten, cum mit Indikativ kann temporal unterordnen und cum mit Konjunktiv hat mehrere Sinnrichtungen. Kasusanschluss und Verbmodus zeigen die Konstruktion.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Ablativformen und finite Verben erkennen, Indikativ von Konjunktiv unterscheiden, einzelne cum-Sinnrichtungen aus G1 S zuordnen."
  },
  {
   "typ": "schritt",
@@ -10439,7 +10477,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ipse hebt sein Bezugswort hervor. Je nach Kontext ist eine Wiedergabe mit selbst, persönlich, genau oder unmittelbar sinnvoll.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Pronomen und hervorgehobenes Bezugswort zuordnen, Kongruenz nach Kasus, Numerus und Genus erkennen."
  },
  {
   "typ": "schritt",
@@ -10554,7 +10593,8 @@
   "unsicher": "Der Satz „Im Nom. Sg. m steht ipse“ stammt nicht aus dem Buchtext, sondern aus der Tabelle; im Lerntipp steht nur der Hinweis zu Nom./Akk. Sg. n.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Die Flexion folgt weitgehend ille. Im Nominativ und Akkusativ Singular Neutrum steht ipsum.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Deklination von ille kennen, Kasus, Numerus und Genus bestimmen, neutrale Formen in Nominativ und Akkusativ erkennen."
  },
  {
   "typ": "schritt",
@@ -10625,7 +10665,8 @@
   "unsicher": "Voraussetzung L29 G1 S ist nicht im Buchtext genannt, nur sachlich nahe (Prädikativum); ggf. streichen.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bei bestimmten Verben steht neben dem Akkusativobjekt ein zweiter Akkusativ als Prädikatsnomen. Im Passiv werden daraus Subjekt und Prädikatsnomen im Nominativ.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Subjekt, Akkusativobjekt und Prädikatsnomen unterscheiden, Aktiv und Passiv zuordnen."
  },
  {
   "typ": "schritt",
@@ -10749,7 +10790,8 @@
   "unsicher": "Nom. Sg. m „ī-dem“ mit Längenzeichen, Nom. Sg. n und Akk. Sg. n „i-dem“ kurz, wie gedruckt.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das Pronomen gibt Identität an und wird aus Formen von is mit dem Zusatz -dem gebildet. Vor -dem kann m zu n werden. Īdem ac drückt dieselbe Identität im Vergleich aus. In einem Gegensatz kann eine deutsche Wiedergabe mit aber auch passen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Formen von is, ea, id und ihre Funktion als Pronomen kennen, Kasus, Numerus und Genus erkennen."
  },
  {
   "typ": "schritt",
@@ -10851,7 +10893,8 @@
   "unsicher": "Die Nummerierung im Druck springt von 6 zu 7 (domus: „7. domus, -ūs (f)“ auf S. 224); Nummer 3–4 sind zusätzlich unter Unterüberschriften gedruckt (Richtung/Aufenthaltsort/Ausgangspunkt) und Lokativ-Unterüberschrift ohne Nummer. G2 S ist auf S. 222 begonnen; Fortsetzung S. 223–224.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Richtung steht im Akkusativ, Ort und Ausgangspunkt stehen im Ablativ. Städtenamen ohne Attribut brauchen dabei keine Präposition. Singuläre Städtenamen der a- und o-Deklination verwenden für den Ort den Lokativ auf -ae oder -ī. Domus unterscheidet domum, domī und domō. Fortsetzung S. 223–224.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Akkusativ und Ablativ sicher erkennen, Orts- von Richtungs- und Herkunftsangaben unterscheiden, gängige Ortspräpositionen kennen."
  },
  {
   "typ": "schritt",
@@ -10884,7 +10927,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Dativ nennt, zu wessen Vorteil oder Nachteil etwas geschieht.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Dativformen sowie Subjekt und Objekt erkennen, betroffene Person vom direkten Objekt unterscheiden."
  },
  {
   "typ": "schritt",
@@ -10987,7 +11031,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bestimmte Dativwendungen drücken Zweck, Wirkung oder Folge aus. Häufig steht der Dativ mit esse oder in festen Verbindungen. Daneben kann ein eigener Dativ den Begünstigten nennen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Dativformen und Prädikat erkennen, Zweck einer Handlung sprachlich ausdrücken, Dativ des Vorteils aus G1 S zuordnen."
  },
  {
   "typ": "schritt",
@@ -11070,7 +11115,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bei manchen Verben ändert der Kasus die Bedeutung. Prōvidēre etwa bedeutet mit Dativ für jemanden sorgen und mit Akkusativ etwas vorhersehen. Verben mit Akkusativobjekt sind transitiv. Intransitive Verben können andere Ergänzungen haben.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Dativ und Akkusativ erkennen, Verb und seine Ergänzungen identifizieren, unterschiedliche Kasusrektion im Lateinischen und Deutschen berücksichtigen."
  },
  {
   "typ": "schritt",
@@ -11113,7 +11159,8 @@
   "unsicher": "Die Formenbeispiele im Druck haben keine deutsche Wiedergabe; „de“ in buchbeispiele_kurz ist ein Hinweis, keine Übersetzung.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "PPA hat das Signal -ns oder -nt-, folgt dem konsonantischen Muster und ist aktiv sowie gleichzeitig. Das PPP flektiert nach der a- und o-Deklination und ist passiv sowie vorzeitig. Unregelmäßige PPP werden über die Stammformen gelernt.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensstamm und PPP aus den Stammformen ermitteln, Deklinationsmuster der Partizipien anwenden."
  },
  {
   "typ": "schritt",
@@ -11188,7 +11235,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Nach Bestimmung von Partizip, Bezugswort und Erweiterungen wird die Sinnrichtung ermittelt. Je nach Kontext passt ein Adverbialsatz, eine Beiordnung oder eine Präpositionalgruppe.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "PPA und PPP in Zeitverhältnis und Genus verbi unterscheiden, Bezugswort über Kongruenz finden und adverbiale Sinnrichtung bestimmen."
  },
  {
   "typ": "schritt",
@@ -11231,7 +11279,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Ein Nomen oder Pronomen und ein kongruentes Partizip im Ablativ bilden eine eigenständige adverbiale Einheit. Ihr Bezugswort hat keine weitere Satzgliedfunktion im Hauptsatz. Die Sinnrichtung ergibt sich aus dem Kontext und das Zeitverhältnis aus PPA oder PPP.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Ablativformen und Partizipien erkennen, Kasus-Numerus-Genus-Kongruenz prüfen, adverbiales PC vom Satzkern abgrenzen."
  },
  {
   "typ": "schritt",
@@ -11270,7 +11319,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Vorgang eines Ablativus absolutus lässt sich häufig nominalisieren und mit einer Präposition entsprechend der Sinnrichtung ausdrücken.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Partizipialen Ablativus absolutus aus L43 abgrenzen und sein Zeitverhältnis bestimmen, deutsche Präpositionalgruppen bilden."
  },
  {
   "typ": "schritt",
@@ -11341,7 +11391,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Als zweiter Bestandteil kann statt eines Partizips ein Nomen oder Adjektiv im Ablativ stehen. Die Konstruktion setzt gedanklich eine Form von esse voraus. Häufig passt eine deutsche Präpositionalgruppe. Übersicht S. 230.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Ablativformen bei Substantiven und Adjektiven erkennen, Satzkern abgrenzen und eine nominale Aussage mit gedachtem sein verstehen."
  },
  {
   "typ": "schritt",
@@ -11442,7 +11493,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Konjunktiv Präsens drückt im Nebensatz Gleichzeitigkeit aus. Die deutsche Wiedergabe verwendet meistens den Indikativ.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Abhängige Konjunktivsätze erkennen, Gegenwart und Vergangenheit des übergeordneten Verbs sowie Gleichzeitigkeit unterscheiden."
  },
  {
   "typ": "schritt",
@@ -11689,7 +11741,8 @@
   "unsicher": "Beim Stammformen-Schema ist in der e-Konj. 3. P. Sg. „mone-a-t“ und 3. P. Pl. „mone-a-nt“ kurz gedruckt (wie gedruckt).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "e-, i- und konsonantische Konjugation fügen ein a-Modussignal ein. Bei a-Verben ersetzt e den Stammauslaut. Danach folgt die aktive oder passive Personalendung. Bei einigen Formen entscheidet der Kontext zwischen Konjunktiv und Futur. Sonderformen auf S. 232.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Präsensstamm, Konjugationsklasse und aktive/passive Personalendungen bestimmen."
  },
  {
   "typ": "schritt",
@@ -11722,6 +11775,7 @@
   "doppelte_kennung": true,
   "regel_zweitfassung": "Der Konjunktiv Perfekt drückt Vorzeitigkeit aus. Die Zeitenfolge unterscheidet bei übergeordnetem Präsens oder Futur Präsens und Perfekt im Nebensatz, bei übergeordneter Vergangenheit Imperfekt und Plusquamperfekt. Übersicht S. 233.",
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Übergeordnetes Verb und dessen Tempus bestimmen, Gleichzeitigkeit und Vorzeitigkeit unterscheiden, Konjunktiv Präsens im Nebensatz erkennen.",
   "id_fassung0": "G-B2-L45-G2S"
  },
  {
@@ -11935,7 +11989,8 @@
   "unsicher": "Die Sonderkonjugationen esse/posse/velle/nōlle/mālle/īre stehen im Druck auf S. 233 (Punkt 4).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Aktiv folgen auf den Perfektstamm eri und die Personalendung. Passiv verbindet man das PPP mit Konjunktiv Präsens von esse. Aktive Formen können außerhalb der ersten Person Singular mit Futur II zusammenfallen. Fortsetzung S. 233.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Perfektstamm und PPP bestimmen, PPP-Kongruenz und Konjunktiv Präsens von esse anwenden."
  },
  {
   "typ": "schritt",
@@ -12186,10 +12241,11 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 3,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Beim ersten Laden war die Tabelle teilweise unscharf; Gen. Sg. als „istīus“ gelesen (analog ipsīus, illīus) – Längenzeichen nicht eindeutig; bitte am Buch prüfen.",
+  "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Iste wird nach dem Muster von ille dekliniert. Es verweist auf unmittelbare Nähe und kann je nach Haltung des Sprechers auch abwertende Wirkung haben.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Deklination von ille kennen, deiktische Pronomen interpretieren und Flexionsmerkmale zuordnen."
  },
  {
   "typ": "schritt",
@@ -12247,7 +12303,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Bestimmte Adjektive regieren im Lateinischen einen Genitiv. Im Deutschen kann je nach Adjektiv ein Genitiv oder eine andere Ergänzung, etwa mit nach, passen.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Genitivformen und Adjektive erkennen, Ergänzung eines Adjektivs vom Bezugsnomen eines Adjektivattributs unterscheiden."
  },
  {
   "typ": "schritt",
@@ -12284,7 +12341,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Substantivische Fragepronomen vertreten ein Nomen. Adjektivische Fragepronomen bestimmen ein Nomen näher.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Direkte Fragen erkennen, selbstständig verwendete Pronomen und Attribute unterscheiden."
  },
  {
   "typ": "schritt",
@@ -12365,7 +12423,8 @@
   "unsicher": "Beim substantivischen Pronomen ist im Abl. Sg. n im Druck „durch wen/was?“ (m/f: „von wem/was?“) – wie gedruckt übernommen.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Die substantivischen Formen werden hier im Singular behandelt. Adjektivische Formen entsprechen dem Relativpronomen. Bei quōcum steht die Präposition nach dem Pronomen. Fortsetzung S. 236.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Relativpronomen quī, quae, quod deklinieren, substantivische und adjektivische Verwendung aus G1 S unterscheiden, cum mit Ablativ kennen."
  },
  {
   "typ": "schritt",
@@ -12412,7 +12471,8 @@
   "unsicher": "Im Druck stehen die Beispiele als gemeinsamer Kasten mit dem Einleitungssatz „Mīles rogat,“ / „Der Soldat fragt,“ und mehreren Nebensätzen; hier zu vollständigen Sätzen zusammengesetzt (ubī-Beispiel: „Caesar rogat, ubī Cleopatra sit“ steht im Kopfkasten).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Abhängige Fragen stehen im Lateinischen im Konjunktiv. Wortfragen nutzen Fragewörter, Satzfragen eine Fragepartikel und Wahlfragen eine Verbindung mit an.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Direkte Wort-, Satz- und Wahlfragen unterscheiden, Fragewörter und Partikeln erkennen, Konjunktivformen und Satzgefüge bestimmen."
  },
  {
   "typ": "schritt",
@@ -12524,7 +12584,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Der Konjunktiv steht in indirekten Fragen und nach bestimmten Subjunktionen. Cum, ut und nē haben je nach Satzfunktion verschiedene deutsche Entsprechungen. Die Frageeinleitung und der Hauptsatz helfen bei der Einordnung.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Konjunktivformen, wichtige Konjunktiv-Subjunktionen, indirekte Fragen und relative Zeitverhältnisse aus L36–47 erkennen."
  },
  {
   "typ": "schritt",
@@ -12617,7 +12678,8 @@
   "unsicher": "Im Druck steht bei ag-i-t ein markiertes i; Randhinweis „agěris“ mit Kürzenzeichen auf dem ĕ (dort ĕ, nicht ē).",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Konsonantische und kurz-i-Verben unterscheiden Präsensstammformen anhand der Zeit- und Modussignale. Die erste Person Singular im Konjunktiv Präsens und Futur I kann gleich aussehen. Perfektstamm und PPP werden über die Stammformen gelernt.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Konsonantische Konjugation am Infinitiv erkennen, Präsens- und Perfektstamm unterscheiden, Tempus- und Personalmerkmale zuordnen."
  },
  {
   "typ": "schritt",
@@ -12826,7 +12888,8 @@
   "unsicher": "Im Passiv-Perfektfeld steht im Druck „lātus,-a, -um essem“ ohne Leerzeichen nach dem ersten Komma (wie gedruckt). Die Komposita-Tabelle steht auf S. 239.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Präsensstamm fer-, Perfektstamm tul- und PPP lātus gehören zu verschiedenen Formengruppen. Im Präsenssystem folgt ferre meist dem konsonantischen Muster, vor r, s oder t kann der Bindevokal entfallen. Bei Komposita verändert sich oft das Präfix, siehe S. 239.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Formen der konsonantischen Konjugation analysieren, Präsens- und Perfektsystem, Personalendungen und Stammformen unterscheiden."
  },
  {
   "typ": "schritt",
@@ -12909,7 +12972,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Dīcere, dūcere, facere und ferre haben einsilbige Imperative im Singular. Die Pluralbildung folgt dem gewohnten Muster, bei ferre steht ferte.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Imperativ Singular und Plural erkennen und vom Infinitiv unterscheiden, Präsensformen der betreffenden Verben kennen."
  },
  {
   "typ": "schritt",
@@ -12927,7 +12991,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "1. Es gibt lateinische Adjektive der a- und o-Deklination sowie der kons. Deklination; Deklination und Stamm erkennt man an der Lernform. Adjektive der a-/o-Deklination: 2. Sie sind immer dreiendig (Verweis T2); einige enden im Nom. Sg. m auf -er (bonus, bona, bonum; miser, misera, miserum; pulcher, pulchra, pulchrum). Adjektive der kons. Deklination: 3. Sie sind ein-, zwei- oder dreiendig; an der Lernform erkennt man die Gruppe: ingēns (Nom. Sg. m/f/n), ingentis (Gen. Sg.) -> einendig; mortālis (Nom. Sg. m/f), mortāle (Nom. Sg. n) -> zweiendig; celer (Nom. Sg. m), celeris (Nom. Sg. f), celere (Nom. Sg. n) -> dreiendig. 4. Die meisten Adjektive der kons. Deklination bilden den Abl. Sg. auf -ī (Verweis T2).",
+  "regel": "1. Es gibt lateinische Adjektive der a- und o-Deklination sowie der kons. Deklination; Deklination und Stamm erkennt man an der Lernform. Adjektive der a-/o-Deklination: 2. Sie sind immer dreiendig (Verweis T2); einige enden im Nom. Sg. m auf -er (bonus, bona, bonum; miser, misera, miserum; pulcher, pulchra, pulchrum). Adjektive der kons. Deklination: 3. Sie sind ein-, zwei- oder dreiendig; an der Lernform erkennt man die Gruppe: ingēns (Nom. Sg. m/f/n), ingentis (Gen. Sg.) -> einendig; mortālis (Nom. Sg. m/f), mortāle (Nom. Sg. n) -> zweiendig; celer (Nom. Sg. m), celeris (Nom. Sg. f), celere (Nom. Sg. n) -> dreiendig. 4. Di meisten Adjektive der kons. Deklination bilden den Abl. Sg. auf -ī (Verweis T2).",
   "formen": [
    {
     "titel": "Lernformen der Adjektive",
@@ -12981,10 +13045,11 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 1,
-  "unsicher": "Im Druck steht bei Punkt 4 „Di meisten“ statt „Die meisten“ (Druckfehler, in der Regel übernommen).",
+  "unsicher": "so gedruckt, vermutlicher Druckfehler: Punkt 4 „Di meisten“ statt „Die meisten“ (Runde 5, 9.12.2026); in der Regel wie gedruckt belassen.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Die Lernform verrät Deklination und Stamm. a- und o-Adjektive sind dreiendig, auch bei maskulinem Nominativ auf -er. Konsonantische Adjektive sind ein-, zwei- oder dreiendig und haben meist Ablativ Singular auf -ī.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Kasus, Numerus und Genus erkennen, Adjektive der a-/o- und der dritten Deklination zuordnen."
  },
  {
   "typ": "schritt",
@@ -13067,7 +13132,8 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Das Buch bündelt a-, o-, konsonantische, e- und u-Deklination. Gerade für die letzten drei ist der Genitiv der Lernform entscheidend. Bei der konsonantischen Deklination wird außerdem das Genus mitgelernt.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Substantivstamm aus dem Genitiv ermitteln, Deklinationsklasse sowie Kasus, Numerus und Genus bestimmen."
  },
  {
   "typ": "schritt",
@@ -13104,7 +13170,8 @@
   "unsicher": "Die Zählung der Absätze: Punkt 3 steht unter WH2 S; die Punkte 1–2 gehören zu WH2 F. Das Inhaltsverzeichnis nennt für L50 die Kennungen WH1 F, WH2 F, S; im Druck steht beim Kongruenz-Abschnitt die Kennzeichnung WH2 S.",
   "doppelte_kennung": false,
   "regel_zweitfassung": "Adjektive stimmen mit ihrem Bezugswort nach Kasus, Numerus und Genus überein. Im Lateinischen stehen sie in der Regel dahinter. Unterschiedliche Deklinationsklassen können verschiedene sichtbare Endungen haben.",
-  "quelle_zweitfassung": "band2_grammatik_GPT.json"
+  "quelle_zweitfassung": "band2_grammatik_GPT.json",
+  "voraussetzungen_zweitfassung": "Substantiv und Adjektiv getrennt bestimmen, Kongruenz auch bei unterschiedlichen Deklinationsklassen prüfen."
  },
  {
   "typ": "schritt",
@@ -18579,12 +18646,12 @@
   "seite": 209,
   "voraussetzungen": [
    "L13 G1 F (Perfekt)",
-   "Verweis L13 Ue5b"
+   "Verweis L13 Ü5b"
   ],
   "quelle_datei": "band1_grammatik_L13-24_neu.json",
   "formen_anzahl": 0,
   "art": "uebersetzen",
-  "text": "Perfekt als Erzaehltempus mit Praeteritum, als Tempus mit Gegenwartsbezug mit Perfekt uebersetzen",
+  "text": "Perfekt als Erzähltempus mit Präteritum, als Tempus mit Gegenwartsbezug mit Perfekt übersetzen",
   "quelle": "helfer",
   "art_des_schritts": "satzlehre"
  },

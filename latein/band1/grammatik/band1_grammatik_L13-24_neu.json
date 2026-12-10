@@ -6,7 +6,7 @@
    "schritt": "G1 F",
    "titel": "Verb: v- und u-Perfekt (a-/e-/i-Konjugation)",
    "seite": 208,
-   "regel": "Das lateinische Perfekt ist wie im Deutschen ein Tempus (Zeitform) der Vergangenheit. Im Deutschen wird das Perfekt aus einer Form von 'haben' oder 'sein' plus Partizip II gebildet (ich habe gerufen, ich bin gelaufen). Im Lateinischen wird das Perfekt mit einem eigenen Stamm gebildet, dem Perfektstamm (z. B. vocav- zu vocare). An den Perfektstamm treten eigene Personalendungen fuer das Perfekt: -i, -isti, -it, -imus, -istis, -erunt (vocav-i = 'ich habe gerufen'). Schema: Perfektstamm + Personalendung (Sg. -i, -isti, -it; Pl. -imus, -istis, -erunt). Es gibt verschiedene Arten der Perfektbildung je nach Perfektstamm: Beim v-Perfekt endet der Perfektstamm auf -v- (Praesensstamm voca- -> Perfektstamm vocav-; audi- -> audiv-). Beim u-Perfekt endet der Perfektstamm auf -u- (mone- -> monu-). Die Verben der a- und i-Konjugation bilden den Perfektstamm in der Regel mit v, die der e-Konjugation in der Regel mit u. Nur wenn die Perfektbildung davon abweicht, werden die Formen im Wortschatz angegeben. Lerntipp: Die Personalendungen fuer das Perfekt sind immer gleich. Lerntipp: a-/i-Konj.: v-Perfekt; e-Konj.: u-Perfekt. Kasten 'Beachte die Betonung': Betonungsbeispiele vocavimus audivimus monuimus vocaverunt audiverunt monuerunt (Betonung durch Akzente markiert; in -erunt liegt der Akzent auf dem langen e).",
+   "regel": "Das Perfekt ist im Lateinischen wie im Deutschen eine Vergangenheitsform. Im Deutschen entsteht es aus einer Form von „haben“ oder „sein“ und dem Partizip II (ich habe gerufen, ich bin gelaufen). Das Lateinische bildet das Perfekt auf einem eigenen Stamm, dem Perfektstamm (z. B. vocāv- zu vocāre), und hängt besondere Perfektendungen an: Sg. -ī, -istī, -it; Pl. -imus, -istis, -ērunt (vocāv-ī = „ich habe gerufen“). Aufbau: Perfektstamm + Personalendung. Die Endungen sind für alle Verben gleich; der Perfektstamm wird aber auf verschiedene Weise gebildet. Beim v-Perfekt endet der Stamm auf -v- (Präsensstamm vocā- → vocāv-; audī- → audīv-), beim u-Perfekt auf -u- (monē- → monu-). Meist haben die a- und i-Konjugation das v-Perfekt und die e-Konjugation das u-Perfekt; nur bei Abweichungen stehen die Perfektformen im Wortschatz. Lerntipp: Die Perfektendungen sind immer dieselben. Lerntipp: a-/i-Konj. → v-Perfekt; e-Konj. → u-Perfekt. Kasten „Beachte die Betonung“: vocāvimus, audīvimus, monuimus, vocāvērunt, audīvērunt, monuērunt (im Buch mit Akzenten markiert; in -ērunt trägt das lange ē den Akzent).",
    "formen": [
     {
      "titel": "v-Perfekt: vocāre (a-Konj.)",
@@ -65,7 +65,7 @@
      ]
     },
     {
-     "titel": "Praesensstamm -> Perfektstamm",
+     "titel": "Präsensstamm -> Perfektstamm",
      "spalten": [
       "Präsensstamm",
       "Perfektstamm"
@@ -133,43 +133,45 @@
     }
    ],
    "voraussetzungen": [],
-   "unsicher": "Akzentzeichen im Betonungskasten nur teilweise sicher lesbar; dort Betonung nur beschrieben."
+   "unsicher": "Akzentzeichen im Betonungskasten nur teilweise sicher lesbar; dort Betonung nur beschrieben.",
+   "regel_alt": "Das lateinische Perfekt ist wie im Deutschen ein Tempus (Zeitform) der Vergangenheit. Im Deutschen wird das Perfekt aus einer Form von 'haben' oder 'sein' plus Partizip II gebildet (ich habe gerufen, ich bin gelaufen). Im Lateinischen wird das Perfekt mit einem eigenen Stamm gebildet, dem Perfektstamm (z. B. vocav- zu vocare). An den Perfektstamm treten eigene Personalendungen fuer das Perfekt: -i, -isti, -it, -imus, -istis, -erunt (vocav-i = 'ich habe gerufen'). Schema: Perfektstamm + Personalendung (Sg. -i, -isti, -it; Pl. -imus, -istis, -erunt). Es gibt verschiedene Arten der Perfektbildung je nach Perfektstamm: Beim v-Perfekt endet der Perfektstamm auf -v- (Praesensstamm voca- -> Perfektstamm vocav-; audi- -> audiv-). Beim u-Perfekt endet der Perfektstamm auf -u- (mone- -> monu-). Die Verben der a- und i-Konjugation bilden den Perfektstamm in der Regel mit v, die der e-Konjugation in der Regel mit u. Nur wenn die Perfektbildung davon abweicht, werden die Formen im Wortschatz angegeben. Lerntipp: Die Personalendungen fuer das Perfekt sind immer gleich. Lerntipp: a-/i-Konj.: v-Perfekt; e-Konj.: u-Perfekt. Kasten 'Beachte die Betonung': Betonungsbeispiele vocavimus audivimus monuimus vocaverunt audiverunt monuerunt (Betonung durch Akzente markiert; in -erunt liegt der Akzent auf dem langen e)."
   },
   {
    "lektion": 13,
    "schritt": "G1 S",
    "titel": "Verwendung des Perfekts",
    "seite": 209,
-   "regel": "Das Tempus, das fuer Erzaehlungen bzw. erzaehlende Texte benutzt wird, heisst Erzaehltempus. Im Lateinischen ist das Perfekt das Erzaehltempus, im Deutschen dagegen das Praeteritum. Wird das lateinische Perfekt als Erzaehltempus verwendet, uebersetzt man es in der Regel mit dem Praeteritum (Verweis L13 Ue5b). Randhinweis: lat. Erzaehlung -> Perfekt; dt. Erzaehlung -> Praeteritum. Ausserdem wird das Perfekt fuer Handlungen gebraucht, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen. Dann uebersetzt man das lateinische Perfekt mit dem deutschen Perfekt.",
+   "regel": "Das Erzähltempus ist die Zeitform, in der erzählende Texte stehen. Im Lateinischen ist das Perfekt das Erzähltempus, im Deutschen das Präteritum. Steht das lateinische Perfekt als Erzähltempus, wird es deshalb in der Regel mit dem deutschen Präteritum übersetzt (Verweis L13 Ü5b). Randhinweis: lat. Erzählung → Perfekt; dt. Erzählung → Präteritum. Außerdem steht das Perfekt für Handlungen, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen; dann wird es mit dem deutschen Perfekt übersetzt.",
    "formen": [],
    "buchbeispiele_kurz": [
     {
      "lat": "Cliēns intrāvit et Cicerōnem salūtāvit.",
-     "de": "Der Klient trat ein und gruesste Cicero."
+     "de": "Der Klient trat ein und grüßte Cicero."
     },
     {
      "lat": "Cicerō dē incendiō audīvit; itaque ōrātiōnem compōnit.",
-     "de": "Cicero hat vom Brand gehoert; deshalb verfasst er eine Rede."
+     "de": "Cicero hat vom Brand gehört; deshalb verfasst er eine Rede."
     }
    ],
    "kann": [
     {
      "art": "uebersetzen",
-     "text": "Perfekt als Erzaehltempus mit Praeteritum, als Tempus mit Gegenwartsbezug mit Perfekt uebersetzen"
+     "text": "Perfekt als Erzähltempus mit Präteritum, als Tempus mit Gegenwartsbezug mit Perfekt übersetzen"
     }
    ],
    "voraussetzungen": [
     "L13 G1 F (Perfekt)",
-    "Verweis L13 Ue5b"
+    "Verweis L13 Ü5b"
    ],
-   "unsicher": ""
+   "unsicher": "",
+   "regel_alt": "Das Tempus, das fuer Erzaehlungen bzw. erzaehlende Texte benutzt wird, heisst Erzaehltempus. Im Lateinischen ist das Perfekt das Erzaehltempus, im Deutschen dagegen das Praeteritum. Wird das lateinische Perfekt als Erzaehltempus verwendet, uebersetzt man es in der Regel mit dem Praeteritum (Verweis L13 Ue5b). Randhinweis: lat. Erzaehlung -> Perfekt; dt. Erzaehlung -> Praeteritum. Ausserdem wird das Perfekt fuer Handlungen gebraucht, die in der Vergangenheit abgeschlossen sind, aber bis in die Gegenwart hineinreichen. Dann uebersetzt man das lateinische Perfekt mit dem deutschen Perfekt."
   },
   {
    "lektion": 13,
    "schritt": "G2 F",
    "titel": "Verb: v- und u-Perfekt (kons. Konjugation), Perfekt der Verben esse und posse",
    "seite": 209,
-   "regel": "Teil 'Kons. Konjugation' (S.209): Die Verben der konsonantischen Konjugation bilden den Perfektstamm auf verschiedene Arten, z. B. v-Perfekt: cupiv-i 'ich habe gewuenscht'; u-Perfekt: colu-i 'ich habe verehrt'. Um zu wissen, welchen Perfektstamm ein Verb hat, lernt man die Stammformen: Infinitiv, 1. P. Sg. Praes., 1. P. Sg. Perf. Die Stammformen stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colo, colui = bebauen, pflegen; verehren. Lerntipp: An den Stammformen erkennt man Konjugation und Perfektstamm: colere, colo, colui -> kons. Konj., Perfektstamm colu-; cupere, cupio, cupivi -> kons. Konj. (i), Perfektstamm cupiv-. Teil 'esse und posse' (S.210): Der Perfektstamm von esse und posse wird jeweils unregelmaessig gebildet und endet auf u-: esse -> fu-, posse -> potu-. An diese Staemme treten die Personalendungen fuer das Perfekt. Auch die Komposita von esse (Verweis L5 G2 F) werden mit dem Perfektstamm fu- gebildet; dabei kann sich die Form des Praefixes aendern, sodass man auch hier die Stammformen mitlernen muss: abesse, absum, afui = fort sein, weg sein; fehlen; adesse, adsum, affui = da sein; helfen; prodesse, prosum, profui = nuetzen.",
+   "regel": "Teil „Konsonantische Konjugation“ (S.209): Die Verben der kons. Konjugation bilden den Perfektstamm auf unterschiedliche Weise, z. B. v-Perfekt: cupīv-ī „ich habe gewünscht“; u-Perfekt: colu-ī „ich habe verehrt“. Welchen Perfektstamm ein Verb hat, erfährt man aus den Stammformen (Infinitiv, 1. P. Sg. Präsens, 1. P. Sg. Perfekt); sie stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colō, coluī = bebauen, pflegen; verehren. Lerntipp: Aus den Stammformen liest man Konjugation und Perfektstamm ab: colere, colō, coluī → kons. Konj., Perfektstamm colu-; cupere, cupiō, cupīvī → kons. Konj. mit i-Erweiterung, Perfektstamm cupīv-. Teil „esse und posse“ (S.210): Esse und posse bilden den Perfektstamm unregelmäßig, und zwar auf -u-: esse → fu-, posse → potu-. Daran treten die Personalendungen des Perfekts. Auch die Komposita von esse (Verweis L5 G2 F) haben den Perfektstamm fu-; das Präfix kann sich dabei verändern, daher müssen auch hier die Stammformen gelernt werden: abesse, absum, āfuī = fort sein, weg sein; fehlen; adesse, adsum, affuī = da sein; helfen; prōdesse, prōsum, prōfuī = nützen.",
    "formen": [
     {
      "titel": "esse – „sein“ (Perfekt)",
@@ -259,7 +261,8 @@
     "L5 G2 F (Komposita von esse)",
     "T9.3 Stammformentabelle"
    ],
-   "unsicher": "Langzeichen in Fließtext der Seite 209/210 teils klein gedruckt; in 'regel' für L13 ohne Längenzeichen und mit ae/ue geschrieben."
+   "unsicher": "Langzeichen in Fließtext der Seite 209/210 teils klein gedruckt. [11.12.: Regeltext neu formuliert, Umlaute/ß wiederhergestellt, Längenzeichen nur nach Beleg; früherer Wortlaut in regel_alt. Hinweis: colere im Buch (L4) mit Breve gedruckt (colĕre), hier wie im Eintrag buchbeispiele_kurz ohne Zeichen.]",
+   "regel_alt": "Teil 'Kons. Konjugation' (S.209): Die Verben der konsonantischen Konjugation bilden den Perfektstamm auf verschiedene Arten, z. B. v-Perfekt: cupiv-i 'ich habe gewuenscht'; u-Perfekt: colu-i 'ich habe verehrt'. Um zu wissen, welchen Perfektstamm ein Verb hat, lernt man die Stammformen: Infinitiv, 1. P. Sg. Praes., 1. P. Sg. Perf. Die Stammformen stehen im Wortschatz und in der Stammformentabelle (Verweis T9.3). Beispiel: colere, colo, colui = bebauen, pflegen; verehren. Lerntipp: An den Stammformen erkennt man Konjugation und Perfektstamm: colere, colo, colui -> kons. Konj., Perfektstamm colu-; cupere, cupio, cupivi -> kons. Konj. (i), Perfektstamm cupiv-. Teil 'esse und posse' (S.210): Der Perfektstamm von esse und posse wird jeweils unregelmaessig gebildet und endet auf u-: esse -> fu-, posse -> potu-. An diese Staemme treten die Personalendungen fuer das Perfekt. Auch die Komposita von esse (Verweis L5 G2 F) werden mit dem Perfektstamm fu- gebildet; dabei kann sich die Form des Praefixes aendern, sodass man auch hier die Stammformen mitlernen muss: abesse, absum, afui = fort sein, weg sein; fehlen; adesse, adsum, affui = da sein; helfen; prodesse, prosum, profui = nuetzen."
   },
   {
    "lektion": 14,
@@ -1953,8 +1956,8 @@
       ],
       [
        "2. P.",
-       "īstī",
-       "īstis"
+       "istī",
+       "istis"
       ],
       [
        "3. P.",
@@ -1991,7 +1994,7 @@
     "L18 G1 F (Inf. Perf.)",
     "L10 G2 S (is, ea, id)"
    ],
-   "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī."
+   "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Abweichung zwischen Buchstellen: Grammatikteil S.226 hat istī / istis (Runde 5, 9.12.2026, sicher); der Anhang S.249 (9.2.3 īre) hat īstī / īstis und bleibt unverändert, siehe band1/formen/band1_formen_buch_konsens.json, Tabelle 9.2.3.]"
   },
   {
    "lektion": 21,

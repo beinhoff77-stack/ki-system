@@ -1,0 +1,1606 @@
+{
+ "band": 2,
+ "quelle": "ChatGPT, Werkstatt 1578-1588 (9.12.2026), eigene Worte, ohne Formentabellen und Buchbeispiele; noch nicht am Buch gegengeprüft",
+ "eintraege": [
+  {
+   "lektion": 26,
+   "schritt": "G1 F",
+   "titel": "e-Deklination",
+   "seite": 187,
+   "regel": "Der Nominativ Singular endet auf -ēs, der Genitiv Singular auf -eī. Die Wörter sind meistens feminin. Diēs ist hier die maskuline Ausnahme. Mehrdeutige Kasusformen werden mit Satzfunktion und Numerus des Prädikats aufgelöst.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Genitiv und mögliche Kasus von reī bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Singular und Plural flektieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Kasus entsprechend seiner Satzfunktion wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Deklination und Kongruenz",
+   "unsicher": ""
+  },
+  {
+   "lektion": 26,
+   "schritt": "G2 F",
+   "titel": "u-Deklination",
+   "seite": 187,
+   "regel": "Der Nominativ Singular auf -us allein genügt zur Einordnung nicht. Der Genitiv Singular auf -ūs identifiziert die u-Deklination. Meist ist das Genus maskulin. Manus und domus sind feminin. Domus hat im Ablativ Singular sowie im Genitiv und Akkusativ Plural auch die im Buch behandelten o-Formen domō, domōrum, domōs.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "u-Stämme von anderen Substantiven auf -us unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "u-Stämme und die Sonderformen von domus flektieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mehrdeutige Kasus im Satz auflösen"
+    }
+   ],
+   "voraussetzungen": "Nominativ und Genitiv als Wörterbuchformen",
+   "unsicher": ""
+  },
+  {
+   "lektion": 27,
+   "schritt": "G1 S",
+   "titel": "Funktion des Passivs und Urheber",
+   "seite": 188,
+   "regel": "Das passive Subjekt erfährt die Handlung. Aktiv und Passiv sind die beiden hier behandelten Genera Verbi. Der persönliche Urheber steht mit ā oder ab und Ablativ. Eine Sache als Ursache oder Mittel steht im Ablativ ohne Präposition. Die Urheberangabe folgt auf S. 189.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Das passive Subjekt und eine Urheberangabe unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine Person als Urheber mit ā oder ab anschließen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Passiven Vorgang und etwaigen Urheber zusammen wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Subjekt, Prädikat, Ablativ",
+   "unsicher": ""
+  },
+  {
+   "lektion": 27,
+   "schritt": "G1 F",
+   "titel": "Präsens Passiv",
+   "seite": 188,
+   "regel": "Finite Formen bestehen aus Präsensstamm und passiver Personalendung. Konsonantische Verben verwenden die bekannten Bindevokale, mit e in der 2. Person Singular. Der passive Präsensinfinitiv hat in der a-, e- und i-Konjugation -rī, in beiden konsonantischen Gruppen -ī. Die Bildung setzt sich auf S. 189 fort.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Passive Endungen von aktiven unterscheiden und Infinitiv auf -ī vom Perfekt abgrenzen"
+    },
+    {
+     "art": "bilden",
+     "text": "Finite Formen und Infinitiv bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Deutsches Präsens Passiv beziehungsweise Partizip II mit werden verwenden"
+    }
+   ],
+   "voraussetzungen": "Präsensstamm und Konjugationsklassen",
+   "unsicher": ""
+  },
+  {
+   "lektion": 27,
+   "schritt": "G2 F",
+   "titel": "Imperfekt und Futur I Passiv",
+   "seite": 190,
+   "regel": "Im Imperfekt stehen -bā- in der a- und e-Konjugation oder -ēbā- in der i- und konsonantischen Konjugation vor der Passivendung. Die erste Person Singular endet auf -r. Das Futur I der a- und e-Verben hat das b-Signal mit personenabhängigem Vokal, in der zweiten Person Singular -be-. Bei i- und konsonantischen Verben steht in der ersten Person Singular -a-, sonst das e-Signal mit langem ē, wo die Silbenform es erhält. Langes ē kann im Vergleich zum kurzen Präsens-e die Zeitform anzeigen. Fortsetzung S. 191.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Imperfekt- und Futursignale identifizieren"
+    },
+    {
+     "art": "bilden",
+     "text": "Beide Zeiten in den Konjugationsklassen bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit wurde oder wird … werden passend zum Tempus übersetzen"
+    }
+   ],
+   "voraussetzungen": "Präsens Passiv und Futur I Aktiv",
+   "unsicher": ""
+  },
+  {
+   "lektion": 28,
+   "schritt": "G1 F",
+   "titel": "Formen von hic",
+   "seite": 192,
+   "regel": "Hic, haec, hoc richten sich nach Kasus, Numerus und Genus ihres Bezugsworts. Im Neutrum fallen Nominativ und Akkusativ zusammen. Haec ist mehrdeutig. Hoc mit kurzem o ist vom Ablativ hōc zu unterscheiden.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Mögliche Merkmale einer Form angeben"
+    },
+    {
+     "art": "bilden",
+     "text": "Die zum Bezugswort passende Form wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Je nach Bezug mit dieser, diese oder dieses wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Kasus, Numerus und Genus",
+   "unsicher": ""
+  },
+  {
+   "lektion": 28,
+   "schritt": "G2 F",
+   "titel": "Formen von ille",
+   "seite": 192,
+   "regel": "Ille, illa, illud stimmen in Kasus, Numerus und Genus mit ihrem Bezugswort überein. Im Neutrum sind Nominativ und Akkusativ jeweils gleich. Im Plural helfen die bekannten Muster der a- und o-Deklination.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Form und Bezugswort zusammenführen"
+    },
+    {
+     "art": "bilden",
+     "text": "Die passende Form des Pronomens wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Je nach Bezug mit jener, jene oder jenes wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Kasus, Numerus und Genus",
+   "unsicher": ""
+  },
+  {
+   "lektion": 28,
+   "schritt": "G2 S",
+   "titel": "Gebrauch der Demonstrativa",
+   "seite": 193,
+   "regel": "Hic verweist auf räumlich oder zeitlich Nahes oder kündigt Folgendes an. Ille verweist auf Entfernteres und kann Bekanntheit hervorheben. Bei einem Kontrast zwischen zwei vorher genannten Bezugsgrößen greift hic die zuletzt genannte auf und ille die zuerst genannte.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Die Verweisrichtung und den Bezug aus dem Kontext ermitteln"
+    },
+    {
+     "art": "bilden",
+     "text": "Für einen gegebenen Bezug das passende Pronomen einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit dieser, jener, der Letztere oder der Erstere sinngerecht übersetzen"
+    }
+   ],
+   "voraussetzungen": "Formen von hic und ille",
+   "unsicher": ""
+  },
+  {
+   "lektion": 28,
+   "schritt": "G+ S",
+   "titel": "Reflexive Übersetzung passiver Formen",
+   "seite": 194,
+   "regel": "Ein lateinisches Passiv lässt sich je nach Verb und Kontext im Deutschen mit sich wiedergeben, etwa bei Verben des Täuschens, Bewegens oder Wendens. Beim Passiv von terrēre erschrickt das Subjekt selbst.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Eine sinnvolle reflexive Wiedergabe erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine deutsche reflexive Aussage zum lateinischen Satz formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Zwischen wörtlichem Passiv und natürlicher Wiedergabe wählen"
+    }
+   ],
+   "voraussetzungen": "Lateinische Passivformen",
+   "unsicher": ""
+  },
+  {
+   "lektion": 29,
+   "schritt": "G1 S",
+   "titel": "Prädikativum",
+   "seite": 195,
+   "regel": "Ein Prädikativum bezeichnet die Rolle oder den Zustand während der Handlung und bestimmt zugleich das Prädikat näher. Ein substantivisches Prädikativum stimmt mit Subjekt oder Objekt in Kasus und Numerus überein und wird oft mit als wiedergegeben. Ein adjektivisches stimmt zusätzlich im Genus überein und lässt sich häufig adverbial übersetzen. Der Kontext entscheidet bei möglichem Attributgebrauch. Prīmus und ūnus werden prädikativ mit als übersetzt.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Prädikativum und Attribut unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Ein Prädikativum kongruent an Subjekt oder Objekt anschließen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Ein Substantiv meist mit als und ein Adjektiv häufig adverbial wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Kasus, Kongruenz, Attribut",
+   "unsicher": ""
+  },
+  {
+   "lektion": 29,
+   "schritt": "G2 F",
+   "titel": "Grund- und Ordnungszahlen",
+   "seite": 196,
+   "regel": "Die Zahlen 11–17 verwenden Zehnerbausteine, die an decem erinnern. Endziffern 8 und 9 können durch Abzug vom folgenden Zehner ausgedrückt werden. Das Buch erklärt weitere Bausteine für Zehner und Hunderter und unterscheidet Grund- und Ordnungszahlen. Außer centum sind die vollen Hunderter in der Grundzahl flektierbar. Mīlle bleibt allein unverändert, mīlia wird bei mehreren Tausend flektiert. Fortsetzung S. 197.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zahlwort, Zahlzeichen und Zahltyp zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "Zehner, Hunderter und Tausender nach ihren Mustern zusammensetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Den Zahlenwert oder die Rangfolge korrekt wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Grundzahlen bis zwölf",
+   "unsicher": ""
+  },
+  {
+   "lektion": 30,
+   "schritt": "G1 F",
+   "titel": "Partizip Perfekt Passiv",
+   "seite": 198,
+   "regel": "Das PPP ist ein vom Verb abgeleitetes, adjektivisch flektiertes Partizip der Vorzeitigkeit. Häufig wird -tus, -ta, -tum an den Präsensstamm angefügt. In der e-Konjugation wechselt das Stamm-ē dabei zu i. Bei unregelmäßiger Bildung wird das PPP als vierte Stammform im Neutrum gelernt. Als Adjektiv der a- und o-Deklination kongruiert es mit dem Bezugswort.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPP und Bezugswort bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Regelmäßiges PPP bilden und in Kasus, Numerus und Genus anpassen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Das PPP als deutsches Partizip II wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Konjugationsklassen, Stammformen, a- und o-Deklination",
+   "unsicher": ""
+  },
+  {
+   "lektion": 30,
+   "schritt": "G2 F",
+   "titel": "Perfekt, Plusquamperfekt und Futur II Passiv",
+   "seite": 198,
+   "regel": "Alle drei Zeiten verbinden das PPP mit esse. Präsens von esse ergibt Perfekt, Imperfekt ergibt Plusquamperfekt und Futur I ergibt Futur II. Die Form des PPP richtet sich nach dem Subjekt. Die beiden letzten Zeiten stehen auf S. 199.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Das Gesamttempus aus der Form von esse bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "PPP mit der passenden Form von esse kombinieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die Zeiten mit ist … worden, war … worden oder wird … worden sein unterscheiden"
+    }
+   ],
+   "voraussetzungen": "PPP und Präsens, Imperfekt, Futur I von esse",
+   "unsicher": ""
+  },
+  {
+   "lektion": 31,
+   "schritt": "G1 F",
+   "titel": "Infinitiv Perfekt Passiv",
+   "seite": 200,
+   "regel": "PPP und esse bilden den Infinitiv Perfekt Passiv. Das PPP richtet sich in Kasus, Numerus und Genus nach seinem Bezugswort. Im AcI bezeichnet die Form eine Handlung vor der des übergeordneten Verbs.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPP mit esse als Infinitiv bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "PPP an das Akkusativsubjekt angleichen und esse ergänzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Vorzeitigkeit und Passiv in der deutschen Fassung ausdrücken"
+    }
+   ],
+   "voraussetzungen": "PPP und AcI",
+   "unsicher": ""
+  },
+  {
+   "lektion": 31,
+   "schritt": "G1 S",
+   "titel": "Passiver Infinitiv im AcI",
+   "seite": 200,
+   "regel": "Wenn ein aktiver AcI zwei Akkusative enthält, kann ihre Zuordnung mehrdeutig sein. Die passive Konstruktion macht den Betroffenen zum Akkusativsubjekt. Ein persönlicher Urheber kann mit ā oder ab und Ablativ erscheinen. Die deutsche Fassung darf den Vorgang aktiv ausdrücken.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Akkusativsubjekt und Urheber unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen mehrdeutigen aktiven AcI passiv umformen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die Rollen auch bei aktiver deutscher Wiedergabe eindeutig erhalten"
+    }
+   ],
+   "voraussetzungen": "AcI und persönlicher Urheber",
+   "unsicher": ""
+  },
+  {
+   "lektion": 31,
+   "schritt": "G2 F",
+   "titel": "Deklination von dīves, pauper und vetus",
+   "seite": 201,
+   "regel": "Die drei einendigen Adjektive folgen dem konsonantischen Substantivmuster. Auffällig sind -e im Ablativ Singular, -a im Neutrum Nominativ und Akkusativ Plural sowie -um im Genitiv Plural. Die Kongruenz mit dem Bezugswort bleibt bestehen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Abweichende Formen identifizieren"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine kongruente Adjektivform wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adjektiv und Bezugswort zusammen übersetzen"
+    }
+   ],
+   "voraussetzungen": "Konsonantische Deklination und KNG-Kongruenz",
+   "unsicher": ""
+  },
+  {
+   "lektion": 32,
+   "schritt": "G1 S",
+   "titel": "PPP als attributives Participium coniunctum",
+   "seite": 202,
+   "regel": "Ein mit einem Satzglied kongruentes PPP kann dieses attributiv beschreiben. Es trägt passive Bedeutung und drückt normalerweise Vorzeitigkeit aus. Ergänzungen können zwischen Bezugswort und Partizip stehen. Im Deutschen ist eine attributive Übersetzung oder ein Relativsatz möglich.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPP, Bezugswort und Erweiterungen finden"
+    },
+    {
+     "art": "bilden",
+     "text": "Das Partizip zum Prädikat eines Relativsatzes umformen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Passiv und Vorzeitigkeit passend zur Hauptsatzzeit wiedergeben"
+    }
+   ],
+   "voraussetzungen": "PPP, KNG-Kongruenz, Relativsatz",
+   "unsicher": ""
+  },
+  {
+   "lektion": 32,
+   "schritt": "G2 S",
+   "titel": "PPP als adverbiales Participium coniunctum",
+   "seite": 203,
+   "regel": "Das PPP kann die Umstände des Hauptgeschehens angeben, etwa einen früheren Zeitpunkt oder einen Grund. Im Adverbialsatz wird sein Bezugswort zum Subjekt und das PPP zum Prädikat. Fehlt das Bezugswort im Satz, wird es aus dem Kontext erschlossen. Fortsetzung S. 204.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Temporal, kausal und attributiv im Kontext unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen Adverbialsatz mit passender Subjunktion formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Vorzeitigkeit und passive Bedeutung erhalten"
+    }
+   ],
+   "voraussetzungen": "PPP und attributives PC",
+   "unsicher": ""
+  },
+  {
+   "lektion": 33,
+   "schritt": "G1 F",
+   "titel": "Partizip Präsens Aktiv",
+   "seite": 205,
+   "regel": "Das PPA wird am Präsensstamm gebildet. Im Nominativ Singular erscheint -ns, sonst ist -nt- das Erkennungssignal. Die Flexion folgt überwiegend dem einendigen konsonantischen Adjektivmuster mit -e im Ablativ Singular. i- und konsonantische Konjugation fügen einen e-Bindevokal ein. Die Sonderformen von īre, velle und nōlle sind gesondert zu lernen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPA an -ns oder -nt- erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Aktive Partizipien bilden und an das Bezugswort angleichen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Eine gleichzeitige aktive Handlung wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Präsensstamm und einendige Adjektive",
+   "unsicher": ""
+  },
+  {
+   "lektion": 33,
+   "schritt": "G1 S",
+   "titel": "PPA als attributives Participium coniunctum",
+   "seite": 206,
+   "regel": "Das attributive PPA beschreibt sein Bezugswort durch einen gleichzeitig ablaufenden aktiven Vorgang. Es lässt sich als deutsches Partizip I oder als Relativsatz auflösen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Bezugswort und attributive Funktion bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Aus dem PPA einen Relativsatz bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die Gleichzeitigkeit wahren"
+    }
+   ],
+   "voraussetzungen": "PPA und attributives PPP",
+   "unsicher": ""
+  },
+  {
+   "lektion": 33,
+   "schritt": "G2 S",
+   "titel": "PPA als adverbiales Participium coniunctum",
+   "seite": 206,
+   "regel": "Das adverbiale PPA kann die Zeit oder den Grund des Hauptgeschehens angeben. Eine temporale Wiedergabe mit während oder als bringt den gleichzeitigen Ablauf zum Ausdruck. Der Kontext kann einen kausalen Anschluss verlangen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zeitangabe und Begründung unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen passenden Adverbialsatz bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Aktive Bedeutung und Gleichzeitigkeit beibehalten"
+    }
+   ],
+   "voraussetzungen": "PPA und adverbiales PPP",
+   "unsicher": ""
+  },
+  {
+   "lektion": 34,
+   "schritt": "G1 S",
+   "titel": "Weitere Sinnrichtungen des PC",
+   "seite": 207,
+   "regel": "Ein konzessives PC benennt einen Umstand, trotz dessen das Hauptgeschehen eintritt. Tamen ist ein möglicher Hinweis. Ein modales PC beschreibt die Art und Weise, etwa durch eine Wiedergabe mit indem. PPP und PPA behalten dabei ihr jeweiliges Zeitverhältnis.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Konzessiven und modalen Sinn im Kontext erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine passende deutsche Subjunktion einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Sinnrichtung und Zeitverhältnis zugleich wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Temporales und kausales PC",
+   "unsicher": ""
+  },
+  {
+   "lektion": 34,
+   "schritt": "G2 S",
+   "titel": "Beiordnung und Präpositionalausdruck",
+   "seite": 207,
+   "regel": "Neben dem Nebensatz kann ein adverbiales PC als eigener Hauptsatz mit Verbindung und gegebenenfalls einem Sinnadverb wiedergegeben werden. Alternativ wird der Vorgang nominalisiert und mit einer passenden Präposition angeschlossen. Bei bestimmten Ablativen für Empfindungen genügt im Deutschen die kürzere Wendung. Fortsetzung S. 208.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Passende deutsche Satzform aus dem Kontext ermitteln"
+    },
+    {
+     "art": "bilden",
+     "text": "PC als Beiordnung oder Präpositionalgruppe formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Sinnrichtung mit Adverb oder Präposition ausdrücken"
+    }
+   ],
+   "voraussetzungen": "Adverbiales PC und vier Sinnrichtungen",
+   "unsicher": ""
+  },
+  {
+   "lektion": 35,
+   "schritt": "WH F",
+   "titel": "Wiederholung der Verbkonjugation",
+   "seite": 209,
+   "regel": "Bei Präsensstammformen helfen Konjugation, Tempussignal und Personalendung. Die aktiven Perfektstammzeiten verwenden konjugationsübergreifende Bildungsmuster. Im Passiv werden die entsprechenden Zeiten aus PPP und einer Form von esse gebildet. Fortsetzung S. 210.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Stamm, Tempus und Genus Verbi identifizieren"
+    },
+    {
+     "art": "bilden",
+     "text": "Aus den passenden Bausteinen eine Verbform bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die Zeitform aktiv oder passiv wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Präsensstamm, Perfektstamm, PPP",
+   "unsicher": ""
+  },
+  {
+   "lektion": 35,
+   "schritt": "G S",
+   "titel": "Subjekts- und Objektsgenitiv",
+   "seite": 210,
+   "regel": "Bei Substantiven für Gefühle kann der Genitiv den Empfindenden oder das Ziel der Empfindung angeben. Die Satzumgebung entscheidet. Im Deutschen passt zum Empfindenden oft ein Genitivattribut und zum Ziel meist eine Präpositionalgruppe.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Empfindenden und Ziel durch Fragen unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Die passende deutsche Ergänzung formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Den Genitiv kontextabhängig wiedergeben"
+    }
+   ],
+   "voraussetzungen": "Genitivattribut",
+   "unsicher": ""
+  },
+  {
+   "lektion": 36,
+   "schritt": "G1 S",
+   "seite": 211,
+   "titel": "Irrealis der Gegenwart",
+   "regel": "Der Konjunktiv Imperfekt kann eine gegenwärtige unwirkliche Situation oder Bedingung ausdrücken. Im Deutschen passt der Konjunktiv II, oft mit würde.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Unwirkliche Gegenwartsbedingung bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen Bedingungssatz mit Konjunktiv Imperfekt bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit Konjunktiv II wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 36,
+   "schritt": "G1 F",
+   "seite": 211,
+   "titel": "Konjunktiv Imperfekt",
+   "regel": "Der Bildung dient der Präsensstamm mit re-Signal und aktiver oder passiver Personalendung. In der konsonantischen Gruppe steht davor e. Der Präsensinfinitiv hilft als Bauvorlage auch bei Sonderverben. Fortsetzung S. 212.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "re-Signal und Person erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Infinitivgrundlage und passende Endung verbinden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Aktiv und Passiv unterscheiden"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 36,
+   "schritt": "G2 S",
+   "seite": 212,
+   "titel": "Irrealis der Vergangenheit",
+   "regel": "Der Konjunktiv Plusquamperfekt bezeichnet eine vergangene Situation, die nicht eingetreten ist. Der deutsche Konjunktiv II der Vergangenheit drückt dies mit hätte oder wäre und Partizip aus.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Vergangenen Irrealis erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Bedingungs- und Folgesatz in der unwirklichen Vergangenheit formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit hätte oder wäre übersetzen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 36,
+   "schritt": "G2 F",
+   "seite": 213,
+   "titel": "Konjunktiv Plusquamperfekt",
+   "regel": "Aktiv stehen Perfektstamm, isse-Signal und Personalendung. Passiv stehen PPP und Konjunktiv Imperfekt von esse. Fortsetzung S. 214.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Aktive und passive Bildung erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Perfektinfinitivbasis oder PPP mit der jeweils passenden Form kombinieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Vergangene aktive oder passive Handlung wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 37,
+   "schritt": "G1 S",
+   "seite": 215,
+   "titel": "Temporales cum",
+   "regel": "Cum mit Indikativ kann Wiederholung, einen bestimmten Zeitpunkt, einen plötzlichen Eintritt oder unmittelbare Abfolge ausdrücken. Für sobald stehen auch ubi oder ut, häufig mit primum und Indikativ Perfekt. Nach vergangenem Hauptgeschehen kann dafür im Deutschen Plusquamperfekt nötig sein.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zeitbeziehung bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Passende Subjunktion und Zeitform einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Wenn, als oder sobald nach Kontext wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 37,
+   "schritt": "G2 S",
+   "seite": 215,
+   "titel": "Kausales und faktisches quod",
+   "regel": "Quod kann eine Begründung oder nach wertenden Wendungen einen Sachverhalt angeben. Das faktische quod steht etwa nach Ausdrücken dafür, dass sich etwas gut oder schlecht trifft. Fortsetzung S. 216.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Subjunktion von Relativpronomen unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Den Nebensatz als Begründung oder Sachverhalt anschließen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Weil oder dass nach Funktion wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 38,
+   "schritt": "G1 S",
+   "seite": 217,
+   "titel": "Konjunktiv nach ut und nē",
+   "regel": "Ut und nē leiten Wunsch-, Aufforderungs- und Zwecksätze ein. Folgen werden mit ut und bei Verneinung mit ut nōn ausgedrückt. Ut mit Indikativ kann temporal sein.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Wunsch, Zweck und Folge unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Die jeweilige affirmative oder negative Verbindung wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Dass, damit, um zu oder sodass passend einsetzen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 38,
+   "schritt": "G2 S",
+   "seite": 218,
+   "titel": "nē nach Fürchten und Hindern",
+   "regel": "Bei Ausdrücken des Fürchtens, Achtgebens, Hinderns und Abhaltens leitet nē den befürchteten oder verhinderten Sachverhalt ein. In der deutschen Fassung steht typischerweise dass.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Auslösendes Verb oder Wendung erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen abhängigen Satz mit nē und Konjunktiv anschließen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Den befürchteten oder verhinderten Vorgang korrekt wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 39,
+   "schritt": "G1 S",
+   "seite": 219,
+   "titel": "cum mit Konjunktiv",
+   "regel": "Cum mit Konjunktiv kann temporal, kausal, konzessiv oder adversativ sein. Tamen im Hauptsatz kann auf einen Gegengrund hinweisen. Im Deutschen steht meist der Indikativ.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Sinnrichtung im Kontext bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Den passenden deutschen Nebensatz bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Als, nachdem, weil, obwohl oder während passend wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 39,
+   "schritt": "G2 S",
+   "seite": 219,
+   "titel": "cum als Präposition und Subjunktion",
+   "regel": "Cum mit Ablativ kann begleiten, cum mit Indikativ kann temporal unterordnen und cum mit Konjunktiv hat mehrere Sinnrichtungen. Kasusanschluss und Verbmodus zeigen die Konstruktion.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Ablativgruppe und Nebensatz unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Die passende Wortgruppe oder Nebensatzstruktur wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit oder einen passenden Nebensatzanschluss verwenden"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 40,
+   "schritt": "G1 S",
+   "seite": 220,
+   "titel": "Gebrauch von ipse",
+   "regel": "Ipse hebt sein Bezugswort hervor. Je nach Kontext ist eine Wiedergabe mit selbst, persönlich, genau oder unmittelbar sinnvoll.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Die Hervorhebung zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "Ipse zur Hervorhebung eines Bezugsworts einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die gemeinte Betonung natürlich wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 40,
+   "schritt": "G1 F",
+   "seite": 220,
+   "titel": "Formen von ipse",
+   "regel": "Die Flexion folgt weitgehend ille. Im Nominativ und Akkusativ Singular Neutrum steht ipsum.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Formmerkmale erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Ipse in Kasus, Numerus und Genus anpassen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Bezug und Hervorhebung wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 40,
+   "schritt": "G2 S",
+   "seite": 221,
+   "titel": "Doppelter Akkusativ und Nominativ",
+   "regel": "Bei bestimmten Verben steht neben dem Akkusativobjekt ein zweiter Akkusativ als Prädikatsnomen. Im Passiv werden daraus Subjekt und Prädikatsnomen im Nominativ.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Objekt und Prädikatsnomen unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Die Konstruktion ins Passiv umformen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Je nach Verb mit als, für oder zu wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 41,
+   "schritt": "G1 F",
+   "seite": 222,
+   "titel": "Demonstrativpronomen īdem",
+   "regel": "Das Pronomen gibt Identität an und wird aus Formen von is mit dem Zusatz -dem gebildet. Vor -dem kann m zu n werden. Īdem ac drückt dieselbe Identität im Vergleich aus. In einem Gegensatz kann eine deutsche Wiedergabe mit aber auch passen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Identitätsbezug und Sonderformen erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Passende Form aus is und -dem bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Derselbe, derselbe wie oder kontextgerecht aber auch verwenden"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 41,
+   "schritt": "G2 S",
+   "seite": 222,
+   "titel": "Ortsangaben",
+   "regel": "Richtung steht im Akkusativ, Ort und Ausgangspunkt stehen im Ablativ. Städtenamen ohne Attribut brauchen dabei keine Präposition. Singuläre Städtenamen der a- und o-Deklination verwenden für den Ort den Lokativ auf -ae oder -ī. Domus unterscheidet domum, domī und domō. Fortsetzung S. 223–224.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Wohin, wo und woher unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Akkusativ, Ablativ oder Lokativ wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Nach, in oder aus entsprechend der Ortsbeziehung wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 42,
+   "schritt": "G1 S",
+   "seite": 225,
+   "titel": "Dativ des Vorteils",
+   "regel": "Der Dativ nennt, zu wessen Vorteil oder Nachteil etwas geschieht.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Den Begünstigten oder Betroffenen identifizieren"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine solche Person oder Sache im Dativ anschließen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Häufig mit für wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 42,
+   "schritt": "G2 S",
+   "seite": 225,
+   "titel": "Dativ des Zwecks",
+   "regel": "Bestimmte Dativwendungen drücken Zweck, Wirkung oder Folge aus. Häufig steht der Dativ mit esse oder in festen Verbindungen. Daneben kann ein eigener Dativ den Begünstigten nennen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zweckdativ und Vorteilsdativ unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Beide in einer passenden Wendung kombinieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die feste Wendung idiomatisch wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 42,
+   "schritt": "G3 S",
+   "seite": 226,
+   "titel": "Verben mit Dativ oder Akkusativ",
+   "regel": "Bei manchen Verben ändert der Kasus die Bedeutung. Prōvidēre etwa bedeutet mit Dativ für jemanden sorgen und mit Akkusativ etwas vorhersehen. Verben mit Akkusativobjekt sind transitiv. Intransitive Verben können andere Ergänzungen haben.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Kasus und mögliche Verbbedeutung zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "Den passenden Kasus zur gewählten Bedeutung einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Prädikat und Ergänzung gemeinsam übersetzen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 43,
+   "schritt": "WH F",
+   "seite": 227,
+   "titel": "Wiederholung der Partizipformen",
+   "regel": "PPA hat das Signal -ns oder -nt-, folgt dem konsonantischen Muster und ist aktiv sowie gleichzeitig. Das PPP flektiert nach der a- und o-Deklination und ist passiv sowie vorzeitig. Unregelmäßige PPP werden über die Stammformen gelernt.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "PPA und PPP unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Partizipform an das Bezugswort angleichen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Aktiv und Passiv sowie Zeitverhältnis beachten"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 43,
+   "schritt": "WH S",
+   "seite": 227,
+   "titel": "Wiederholung des adverbialen PC",
+   "regel": "Nach Bestimmung von Partizip, Bezugswort und Erweiterungen wird die Sinnrichtung ermittelt. Je nach Kontext passt ein Adverbialsatz, eine Beiordnung oder eine Präpositionalgruppe.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Grenzen und Sinnrichtung des PC erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine der drei Satzformen bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Partizipial- und Hauptgeschehen verständlich verbinden"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 43,
+   "schritt": "G S",
+   "seite": 228,
+   "titel": "Ablativus absolutus",
+   "regel": "Ein Nomen oder Pronomen und ein kongruentes Partizip im Ablativ bilden eine eigenständige adverbiale Einheit. Ihr Bezugswort hat keine weitere Satzgliedfunktion im Hauptsatz. Die Sinnrichtung ergibt sich aus dem Kontext und das Zeitverhältnis aus PPA oder PPP.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Vom PC anhand der Satzgliedfunktion abgrenzen"
+    },
+    {
+     "art": "bilden",
+     "text": "Ablativgruppe als Adverbialsatz auflösen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Sinnrichtung, Zeitverhältnis und gegebenenfalls deutschen Aktivsatz passend wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 44,
+   "schritt": "G1 S",
+   "seite": 229,
+   "titel": "Ablativus absolutus als Präpositionalgruppe",
+   "regel": "Der Vorgang eines Ablativus absolutus lässt sich häufig nominalisieren und mit einer Präposition entsprechend der Sinnrichtung ausdrücken.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Adverbiale Einheit und Sinnrichtung bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Partizipialvorgang nominalisieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die passende Präposition wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 44,
+   "schritt": "G2 S",
+   "seite": 229,
+   "titel": "Nominaler Ablativus absolutus",
+   "regel": "Als zweiter Bestandteil kann statt eines Partizips ein Nomen oder Adjektiv im Ablativ stehen. Die Konstruktion setzt gedanklich eine Form von esse voraus. Häufig passt eine deutsche Präpositionalgruppe. Übersicht S. 230.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Zwei zusammengehörende Ablative ohne Partizip erkennen"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen Nebensatz mit sein oder eine Präpositionalgruppe formulieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Amt, Zustand oder Umstand passend wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G1 S",
+   "seite": 231,
+   "titel": "Konjunktiv Präsens im Nebensatz",
+   "regel": "Der Konjunktiv Präsens drückt im Nebensatz Gleichzeitigkeit aus. Die deutsche Wiedergabe verwendet meistens den Indikativ.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Gleichzeitigkeit zum übergeordneten Geschehen bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Konjunktiv Präsens in einem passenden Nebensatz einsetzen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Das Zeitverhältnis im Deutschen wahren"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G1 F",
+   "seite": 231,
+   "titel": "Bildung des Konjunktivs Präsens",
+   "regel": "e-, i- und konsonantische Konjugation fügen ein a-Modussignal ein. Bei a-Verben ersetzt e den Stammauslaut. Danach folgt die aktive oder passive Personalendung. Bei einigen Formen entscheidet der Kontext zwischen Konjunktiv und Futur. Sonderformen auf S. 232.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Modussignal und Konjugation zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "Aktive und passive Form bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mehrdeutige Formen im Satz deuten"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 S",
+   "seite": 232,
+   "titel": "Konjunktiv Perfekt im Nebensatz",
+   "regel": "Der Konjunktiv Perfekt drückt Vorzeitigkeit aus. Die Zeitenfolge unterscheidet bei übergeordnetem Präsens oder Futur Präsens und Perfekt im Nebensatz, bei übergeordneter Vergangenheit Imperfekt und Plusquamperfekt. Übersicht S. 233.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Bezugszeit und Zeitverhältnis unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Das passende Nebensatztempus auswählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Vorzeitigkeit normalerweise mit deutschem Indikativ wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 45,
+   "schritt": "G2 F",
+   "seite": 232,
+   "titel": "Bildung des Konjunktivs Perfekt",
+   "regel": "Aktiv folgen auf den Perfektstamm eri und die Personalendung. Passiv verbindet man das PPP mit Konjunktiv Präsens von esse. Aktive Formen können außerhalb der ersten Person Singular mit Futur II zusammenfallen. Fortsetzung S. 233.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Stamm, Signal sowie zusammengesetzte Form bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Aktive und passive Formen bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Tempus und Modus aus Form und Zusammenhang erschließen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 46,
+   "schritt": "G1 F",
+   "seite": 234,
+   "titel": "Demonstrativpronomen iste",
+   "regel": "Iste wird nach dem Muster von ille dekliniert. Es verweist auf unmittelbare Nähe und kann je nach Haltung des Sprechers auch abwertende Wirkung haben.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Form und Ton aus dem Kontext erschließen"
+    },
+    {
+     "art": "bilden",
+     "text": "Pronomen passend zum Bezugswort flektieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Neutral oder mit abwertender Nuance wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 46,
+   "schritt": "G2 S",
+   "seite": 234,
+   "titel": "Adjektive mit Genitiv",
+   "regel": "Bestimmte Adjektive regieren im Lateinischen einen Genitiv. Im Deutschen kann je nach Adjektiv ein Genitiv oder eine andere Ergänzung, etwa mit nach, passen.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Genitiv als Adjektivergänzung bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Adjektiv und Genitivergänzung verbinden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die deutsche Ergänzung nach Bedeutung wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 47,
+   "schritt": "G1 S",
+   "seite": 235,
+   "titel": "Gebrauch der Fragepronomen",
+   "regel": "Substantivische Fragepronomen vertreten ein Nomen. Adjektivische Fragepronomen bestimmen ein Nomen näher.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Selbstständige und attributive Verwendung unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Einen Fragesatz mit oder ohne Bezugsnomen bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Wer, was oder welcher nach Verwendung wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 47,
+   "schritt": "G1 F",
+   "seite": 235,
+   "titel": "Formen der Fragepronomen",
+   "regel": "Die substantivischen Formen werden hier im Singular behandelt. Adjektivische Formen entsprechen dem Relativpronomen. Bei quōcum steht die Präposition nach dem Pronomen. Fortsetzung S. 236.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Kasus und Gebrauch bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Die Form zum Frageziel oder Bezugswort wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Das passende deutsche Fragewort einsetzen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 47,
+   "schritt": "G2 S",
+   "seite": 236,
+   "titel": "Indirekte Fragesätze",
+   "regel": "Abhängige Fragen stehen im Lateinischen im Konjunktiv. Wortfragen nutzen Fragewörter, Satzfragen eine Fragepartikel und Wahlfragen eine Verbindung mit an.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Wort-, Satz- und Wahlfrage unterscheiden"
+    },
+    {
+     "art": "bilden",
+     "text": "Fragewort, Partikel und Konjunktiv passend kombinieren"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mit Fragewort, ob oder ob … oder anschließen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 48,
+   "schritt": "WH1 S",
+   "seite": 237,
+   "titel": "Wiederholung des Konjunktivs im Nebensatz",
+   "regel": "Der Konjunktiv steht in indirekten Fragen und nach bestimmten Subjunktionen. Cum, ut und nē haben je nach Satzfunktion verschiedene deutsche Entsprechungen. Die Frageeinleitung und der Hauptsatz helfen bei der Einordnung.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Auslöser und Sinnrichtung identifizieren"
+    },
+    {
+     "art": "bilden",
+     "text": "Passenden Nebensatzanschluss wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Aufforderung, Zweck, Folge, Zeit, Begründung und Frage unterscheiden"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 48,
+   "schritt": "WH2 F",
+   "seite": 237,
+   "titel": "Wiederholung der konsonantischen Konjugation",
+   "regel": "Konsonantische und kurz-i-Verben unterscheiden Präsensstammformen anhand der Zeit- und Modussignale. Die erste Person Singular im Konjunktiv Präsens und Futur I kann gleich aussehen. Perfektstamm und PPP werden über die Stammformen gelernt.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Stammklasse, Modus und Tempus bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Präsensstammformen mit den passenden Signalen bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Mehrdeutigkeit mithilfe des Kontexts auflösen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 49,
+   "schritt": "G1 F",
+   "seite": 238,
+   "titel": "Sonderkonjugation von ferre",
+   "regel": "Präsensstamm fer-, Perfektstamm tul- und PPP lātus gehören zu verschiedenen Formengruppen. Im Präsenssystem folgt ferre meist dem konsonantischen Muster, vor r, s oder t kann der Bindevokal entfallen. Bei Komposita verändert sich oft das Präfix, siehe S. 239.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Präsens-, Perfekt- und PPP-Stamm auf ferre zurückführen"
+    },
+    {
+     "art": "bilden",
+     "text": "Formen aus dem jeweils passenden Stamm bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Tragen, bringen oder ertragen je nach Kontext wählen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 49,
+   "schritt": "G2 F",
+   "seite": 239,
+   "titel": "Einsilbige Imperative",
+   "regel": "Dīcere, dūcere, facere und ferre haben einsilbige Imperative im Singular. Die Pluralbildung folgt dem gewohnten Muster, bei ferre steht ferte.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Einsilbigen Befehl dem Infinitiv zuordnen"
+    },
+    {
+     "art": "bilden",
+     "text": "Die Singular- oder Pluralform für die angesprochene Person wählen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Den Befehl entsprechend dem Numerus wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH1 F",
+   "seite": 240,
+   "titel": "Wiederholung der Adjektivdeklination",
+   "regel": "Die Lernform verrät Deklination und Stamm. a- und o-Adjektive sind dreiendig, auch bei maskulinem Nominativ auf -er. Konsonantische Adjektive sind ein-, zwei- oder dreiendig und haben meist Ablativ Singular auf -ī.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deklination und Endungszahl aus der Lernform erschließen"
+    },
+    {
+     "art": "bilden",
+     "text": "Eine zur Wortgruppe passende Form bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Adjektiv beim richtigen Bezugswort übersetzen"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH2 F",
+   "seite": 240,
+   "titel": "Wiederholung der Substantivdeklination",
+   "regel": "Das Buch bündelt a-, o-, konsonantische, e- und u-Deklination. Gerade für die letzten drei ist der Genitiv der Lernform entscheidend. Bei der konsonantischen Deklination wird außerdem das Genus mitgelernt.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Deklination aus Nominativ und Genitiv bestimmen"
+    },
+    {
+     "art": "bilden",
+     "text": "Aus dem Stamm die passende Kasusform bilden"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Die Aufgabe des Kasus im Satz wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  },
+  {
+   "lektion": 50,
+   "schritt": "WH2 S",
+   "seite": 240,
+   "titel": "Kongruenz von Adjektiven",
+   "regel": "Adjektive stimmen mit ihrem Bezugswort nach Kasus, Numerus und Genus überein. Im Lateinischen stehen sie in der Regel dahinter. Unterschiedliche Deklinationsklassen können verschiedene sichtbare Endungen haben.",
+   "formen": [],
+   "buchbeispiele_kurz": [],
+   "kann": [
+    {
+     "art": "erkennen",
+     "text": "Kongruente Wörter trotz unterschiedlicher Endungen verbinden"
+    },
+    {
+     "art": "bilden",
+     "text": "Ein Adjektiv aus einer anderen Deklination korrekt angleichen"
+    },
+    {
+     "art": "uebersetzen",
+     "text": "Substantiv und zugehörige Eigenschaften zusammen wiedergeben"
+    }
+   ],
+   "voraussetzungen": "",
+   "unsicher": ""
+  }
+ ]
+}

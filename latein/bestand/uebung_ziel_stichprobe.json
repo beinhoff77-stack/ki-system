@@ -1,0 +1,4488 @@
+{
+ "stand": "2026-12-10",
+ "seed": 1112,
+ "n": 120,
+ "stichprobe": [
+  {
+   "uebung_id": "U-B1-L13-06",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 13,
+   "taetigkeit": "Verben ins Perfekt setzen und übersetzen",
+   "thema": "Perfekt bilden",
+   "symbole": "G2, Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L13-G2F-1",
+     "Z-B1-L13-G2F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Perfekt kons. Konjugation."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L13-G1F-2",
+     "Z-B1-L13-G1F-3",
+     "Z-B1-L13-G2F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "begruendung": "Perfekt bilden und übersetzen; Verbtyp nicht festgelegt, daher beide Perfektschritte der L13 plus Übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "meine falsch",
+    "begruendung": "Randkennung G2 (kons. Perfekt) lag vor; meine zusätzlichen G1-Ziele widersprechen ihr, die vorhandene Zuordnung folgt der Randkennung."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L03-07",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 3,
+   "taetigkeit": "Unsinnige Sätze erkennen und durch Korrektur des Kasus sinnvoll machen",
+   "thema": "Nominativ/Akkusativ unterscheiden",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L03-G2F-2",
+     "Z-B1-L03-G2S-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Nominativ/Akkusativ unterscheiden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L03-G2F-1",
+     "Z-B1-L03-G2S-1",
+     "Z-B1-L03-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Kasusfehler (Nom./Akk.) in Unsinnssätzen erkennen und korrigieren: Akkusativobjekt, Akkusativformen, Wortstellung."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide treffen G2S-1; V ergänzt mehrdeutige Endungen (G2F-2, eher gestreckt), ich Akkusativbildung und Wortstellung."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B1-L12-05",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 12,
+   "taetigkeit": "Relativpronomina aus Aufgabe 4 mit Bezugswörtern in den Plural setzen",
+   "thema": "Relativpronomen Numerus",
+   "symbole": "G2",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L12-G2F-1",
+     "Z-B1-L12-G2F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Relativpronomen im Plural."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L12-G2F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Relativpronomina in den Plural setzen = Pluralformen des Relativpronomens bilden."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide haben G2F-1 (Plural des Relativpronomens); V zusätzlich mehrdeutiges quae (G2F-2), das die Übung nur am Rand berührt."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B1-L24-08",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 24,
+   "taetigkeit": "Aussagen den Sprechern zuordnen; Sätze übersetzen und auf Tempus achten",
+   "thema": "Futur II, Sprecher zuordnen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L24-G2S-1",
+     "Z-B1-L24-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Futur II übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L24-G2F-3",
+     "Z-B1-L24-G2S-1",
+     "Z-B1-L24-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Futur II in Sätzen den Sprechern zuordnen und mit Tempusbeachtung übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G2S-1/G2S-2; ich nehme das Übersetzungsziel G2F-3 dazu, nichts davon falsch."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L02-05",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 2,
+   "taetigkeit": "Imperative in einer Wortliste finden und übersetzen",
+   "thema": "Imperativ erkennen",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L02-G2F-2"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Imperative finden und übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L02-G2F-1",
+     "Z-B1-L02-G2F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Imperative in Wortliste finden und übersetzen: Imperativform und Befehl."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "V nennt nur Imperativ-übersetzen, ich zusätzlich Imperativbildung; Übung ist reine Erkennen-Aufgabe, V knapper aber richtig."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L20-06",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 20,
+   "taetigkeit": "Götter und Menschen: Sätze übersetzen und auf Pronomina achten",
+   "thema": "Pronomina se/suus",
+   "symbole": "G3",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L20-G3S-1",
+     "Z-B1-L20-G3S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Reflexivität im AcI."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L20-G1S-2",
+     "Z-B1-L20-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Sätze übersetzen mit Achtung auf Pronomina se/suus: Reflexiv-/Possessivgebrauch."
+   },
+   "vergleich": {
+    "zielmengen": "disjunkt",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "meine falsch",
+    "begruendung": "Randkennung G3 verweist auf G3S (Reflexivität im AcI); ich habe nach dem Thema Possessiv/Reflexiv geraten und die Randkennung nicht ausgewertet."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L03-05",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 3,
+   "taetigkeit": "Eigenen Lieblingslehrer-Satz mit Akkusativ-Objekt aus Kasten-Wörtern bilden",
+   "thema": "Akkusativ bilden",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L03-G2F-1",
+     "Z-B1-L03-G2S-1"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Akkusativ-Objekt bilden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L03-G2F-1",
+     "Z-B1-L03-G2S-1",
+     "Z-B1-L03-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "begruendung": "Eigene Sätze mit Akkusativobjekt aus Kastenwörtern bilden: Akkusativformen, Objekt, Wortstellung."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Gleiche zwei Kernziele; ich nenne zusätzlich Wortstellung (G2S-2)."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z119-16",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 16-17: Üb. 1-6; 18-19: Üb. 7-9; 16-21: Üb. 10-17)",
+   "taetigkeit": "Mit ire auf Irrfahrt: Bild aus Üb. 10 entsprechende Formen von ire bilden",
+   "thema": "ire",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L21-G1F-2",
+     "Z-B1-L21-G2F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Formen von ire."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L21-G1F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Formen von ire bilden (Irrfahrt)."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-2 (ire bilden); V nimmt zusätzlich die Perfektformen von ire, was die Beschreibung offen lässt."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L16-02",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 16,
+   "taetigkeit": "Deutsche Präterita bestimmen",
+   "thema": "Präteritum im Deutschen",
+   "symbole": "G1",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L16-G1F-3",
+     "Z-B1-L16-G1S-2"
+    ],
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Deutsche Präterita bestimmen als Vorbereitung."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L16-G1F-3",
+     "Z-B1-L16-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "mittel",
+    "begruendung": "Deutsche Präterita bestimmen: Vorbereitung der Wiedergabe von Imperfekt/Perfekt mit Präteritum."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L08-05",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 8,
+   "taetigkeit": "Bezeichnungen für Dinge in den Ablativ setzen, damit Rufus im Versteck geholfen wird",
+   "thema": "Ablativ bilden",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L08-G1F-1",
+     "Z-B1-L08-G2S-1"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Ablativ bilden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L08-G1F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Dinge in den Ablativ setzen = Ablativ bilden."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1; V ergänzt Funktion des Ablativs über die Frage (G2S-1), das die reine Bildeübung kaum trainiert."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B1-L17-06",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 17,
+   "taetigkeit": "Eine gerechte Strafe für Tantalus: Infinitive heraussuchen, die zu einem AcI gehören; Text übersetzen",
+   "thema": "AcI im Text",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L17-G1S-1",
+     "Z-B1-L17-G1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "AcI im Text."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L17-G1S-1",
+     "Z-B1-L17-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "AcI-Infinitive heraussuchen, Text mit AcI übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L24-04",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 24,
+   "taetigkeit": "Subjunktionen in Lücken ordnen und Text übersetzen",
+   "thema": "Subjunktionen si, quamquam, quia",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L24-G1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Subjunktionen si, quamquam, quia."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L24-G1S-1",
+     "Z-B1-L24-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Subjunktionen (si, quamquam, quia) einordnen und Text übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-2; ich nehme die Sinnrichtungs-Erkennung G1S-1 dazu, V lässt sie weg."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L05-02",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 5,
+   "taetigkeit": "Jedem Dieb passenden Freund im selben Kasus und Numerus zuordnen",
+   "thema": "Kasus und Numerus Substantive",
+   "symbole": "W1, G1",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L05-G1F-1",
+     "Z-B1-L05-W"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Kasus und Numerus der kons. Deklination."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L05-G1F-1",
+     "Z-B1-L05-G1F-2",
+     "Z-B1-L05-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Nom./Akk. der kons. Deklination in Kasus/Numerus zuordnen; W1 verweist auf Wortschatz."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1 und W; ich zusätzlich G1F-2 (mehrdeutiges -ēs), das bei Kasus/Numerus-Zuordnung mitgeübt wird."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z87-08",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "taetigkeit": "Mach es 'perfekt': (a) Perfektformen bilden und übersetzen; (b) Perfektbildungsart angeben; (c) zu Verben mit gleicher Bildungsart weitere Formen bilden",
+   "thema": "Perfektbildungsarten",
+   "symbole": "(a) 2 Punkte, (b) 1 Punkt, (c) 2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L15-G1F-1",
+     "Z-B1-L15-G2F-1",
+     "Z-B1-L15-G2F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Perfektbildungsarten."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L15-G1F-1",
+     "Z-B1-L15-G1F-2",
+     "Z-B1-L15-G2F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Perfektformen bilden, Perfektbildungsart angeben: die Perfektarten der L15."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Alle sechs Perfektarten betroffen; V und ich wählen unterschiedliche Teilmengen der gleichen drei Perfektziele."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L07-01",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 7,
+   "taetigkeit": "Englische Wörter auf lateinischen Ursprung zurückführen und der passenden Person zuordnen",
+   "thema": "Fremdwörter, Wortschatz",
+   "symbole": "W",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L07-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Fremdwörter, Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L07-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "mittel",
+    "begruendung": "Englische Wörter auf lateinischen Ursprung zurückführen; Wortschatzrand W der L7."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L02-09",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 2,
+   "taetigkeit": "Lücken mit passenden Verbformen der i-Konjugation ergänzen",
+   "thema": "i-Konjugation",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L02-G3F-1"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "i-Konjugation-Formen ergänzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L02-G3F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Lücken mit Verbformen der i-Konjugation füllen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z35-13",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 1-2: Üb. 1-5; Lektionen 3-4: Üb. 6-9; Lektionen 1-5: Üb. 10-16)",
+   "taetigkeit": "Infinitive an die Formen von esse angleichen, dann umkehren",
+   "thema": "esse, Infinitive",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L01-G1F-2",
+     "Z-B1-L05-G2F-1"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "esse und Infinitive."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L01-G1F-2",
+     "Z-B1-L02-G3F-1",
+     "Z-B1-L05-G2F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "niedrig",
+    "begruendung": "Infinitive an esse-Formen angleichen: Beschreibung dünn, daher unsichere Wahl von esse und Infinitivbildung."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "Beschreibung („Infinitive an Formen von esse angleichen“) lässt offen, welche Ziele gemeint sind; beide teilen G1F-2 und G2F-1 von esse."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L08-06",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 8,
+   "taetigkeit": "Text über den Täter übersetzen, Fragen zu den Freunden beantworten",
+   "thema": "Ablativ im Satz übersetzen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L08-G1F-3",
+     "Z-B1-L08-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Ablativ im Text übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L08-G1F-3",
+     "Z-B1-L08-G1S-1",
+     "Z-B1-L08-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Text mit Ablativ im Satz übersetzen: Präposition/Funktion des Ablativs."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-3/G2S-2; ich nehme G1S-1 (Adverbiale) dazu."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L02-07",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 2,
+   "taetigkeit": "Küchenstreit-Text übersetzen, Textveränderung bei anderem Subjekt angeben, Lücke ergänzen",
+   "thema": "Imperativ, Textarbeit",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L02-G1F-1",
+     "Z-B1-L02-G2F-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Text mit Imperativen und Vokativ."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L02-G2F-1",
+     "Z-B1-L02-G2F-2",
+     "Z-B1-L02-G3F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Küchenstreit-Text mit Imperativen übersetzen und Formen anpassen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G2F-2; V nennt Vokativ (G1F-1), ich Imperativbildung und i-Konjugation, Text nicht bekannt."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B1-L14-08",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 14,
+   "taetigkeit": "Lateinische Götternamen im Nominativ nennen; Götter Zuständigkeiten und Attributen zuordnen",
+   "thema": "Götter, Wortschatz",
+   "symbole": "Z, Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L14-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Götternamen Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L14-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "mittel",
+    "begruendung": "Götternamen und Zuständigkeiten: Wortschatz (Z, W) der Lektion, Sachwissen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L11-10",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 11,
+   "taetigkeit": "Satzglieder bestimmen und Sätze übersetzen",
+   "thema": "Satzglieder, Adjektive",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L11-G1S-1",
+     "Z-B1-L11-G1S-2"
+    ],
+    "faehigkeit": "satz_analysieren",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Satzglieder und Prädikatsnomen/Attribut."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L11-G1F-2",
+     "Z-B1-L11-G1S-1",
+     "Z-B1-L11-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "satz_analysieren",
+    "sicherheit": "mittel",
+    "begruendung": "Satzglieder bestimmen und Sätze mit Adjektiven übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-1/G1S-2; ich ergänze Kongruenz G1F-2."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L18-08",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 18,
+   "taetigkeit": "Eigene Meinung bilden: Sätze aus Bausteinen zusammensetzen",
+   "thema": "AcI nach Meinungsverben",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L17-G1S-1",
+     "Z-B1-L17-G1S-2"
+    ],
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "AcI nach Meinungsverben bilden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L17-G1S-1",
+     "Z-B1-L17-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "begruendung": "Eigene Meinungssätze mit AcI nach Meinungsverben bilden."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L11-09",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 11,
+   "taetigkeit": "Aussagen übersetzen und im zweiten Teil jedes Satzes sinngemäß ergänzen",
+   "thema": "Adjektive, Personalpronomina",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L11-G1F-3",
+     "Z-B1-L11-G1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Adjektive in Aussagen übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L10-G1F-1",
+     "Z-B1-L11-G1F-2",
+     "Z-B1-L11-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Aussagen mit Adjektiven und Personalpronomina übersetzen und ergänzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-3; V G1S-2, ich G1F-2 und L10-G1F-1, Text nicht bekannt."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z61-13",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 6-7: Üb. 1-4; Lektionen 8-9: Üb. 5-7; Lektionen 6-10: Üb. 8-16)",
+   "taetigkeit": "Was ist erlaubt - wer darf was? Sätze bilden und vom Lernpartner übersetzen lassen",
+   "thema": "Satzbau (licet)",
+   "symbole": "Niveau 3 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L06-G1S-1",
+     "Z-B1-L06-W"
+    ],
+    "faehigkeit": "uebersetzen_de_lat",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "licet mit Dativ."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L06-G1S-1",
+     "Z-B1-L08-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "niedrig",
+    "begruendung": "Sätze mit licet (Wortschatz L8, Dativ) bilden, Partner übersetzt; Beschreibung knapp."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "vorhandene Zuordnung falsch",
+    "begruendung": "licet gehört zum Wortschatz der L8 (woerter.json); V ordnet L06-W zu, das Wort steht dort nicht."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L19-02",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 19,
+   "taetigkeit": "Buchstabenschlange in Adjektive zerlegen, Bedeutung angeben",
+   "thema": "Adjektive erkennen",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L19-G1F-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Adjektive erkennen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L19-G1F-1",
+     "Z-B1-L19-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Adjektive in Buchstabenschlange erkennen, Bedeutung nennen; kons. Adjektive und Wortschatz."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1; ich nehme den Wortschatz L19 dazu, V lässt ihn weg."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L05-11",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 5,
+   "taetigkeit": "Kleine Szene mit vorgegebenen Wörtern lateinisch spielen",
+   "thema": "Wortschatz anwenden",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L05-G2F-1",
+     "Z-B1-L05-W"
+    ],
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Szene mit Wortschatz spielen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L05-G1F-1",
+     "Z-B1-L05-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "begruendung": "Lateinische Szene mit vorgegebenen Wörtern spielen: Wortschatz der L5, Nom./Akk."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "Szene mit vorgegebenen Wörtern: außer W lässt sich kein bestimmtes Grammatikziel ableiten; V und ich raten unterschiedlich."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B1-L07-08",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 7,
+   "taetigkeit": "Fett gedruckte Formen bestimmen und übersetzen; Wortstellung erklären",
+   "thema": "Kasus bestimmen, Wortstellung",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L07-G1F-2",
+     "Z-B1-L07-G1S-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Formen bestimmen, Wortstellung."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L07-G1F-2",
+     "Z-B1-L07-G1S-1",
+     "Z-B1-L07-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "satz_analysieren",
+    "sicherheit": "mittel",
+    "begruendung": "Fett gedruckte Formen bestimmen, übersetzen, Wortstellung erklären: Genitiv und Kasusformen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-2/G1S-1; ich ergänze Genitiv wiedergeben (G1S-2)."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z61-03",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 6-7: Üb. 1-4; Lektionen 8-9: Üb. 5-7; Lektionen 6-10: Üb. 8-16)",
+   "taetigkeit": "Wer kann was? (a) Sinnvolle Sätze aus Bausteinen bilden und übersetzen; (b) Kasus der Substantive bestimmen",
+   "thema": "Satzbau, Kasus",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B1-L06-G1S-1",
+     "Z-B1-L06-G2F-1"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Wer kann was: posse und Dativ."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L06-G1S-1",
+     "Z-B1-L06-G2F-2",
+     "Z-B1-L07-G1S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_de_lat",
+    "sicherheit": "niedrig",
+    "begruendung": "Wer kann was? (posse) Sätze aus Bausteinen, Kasus bestimmen (Dativ/Genitiv); Auswahl unsicher."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-1 plus posse-Ziel (V: G2F-1 Formen, ich: G2F-2 können); beides plausibel."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L25-10",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 25,
+   "taetigkeit": "Sprecher erschließen anhand lateinischer Aussagen",
+   "thema": "Textverständnis Sprecher",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sprecher erschließen."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Sprecher aus Aussagen erschließen: reine Textverständnisaufgabe, kein grammatisches Ziel im Bestand."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L01-07",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 1,
+   "taetigkeit": "Grammatische Fachbegriffe den deutschen Ausdrücken zuordnen",
+   "thema": "Grammatische Fachbegriffe",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "methode_lernen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Fachbegriffe allgemein, kein einzelnes Ziel."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L01-G1F-1",
+     "Z-B1-L01-G2F-1",
+     "Z-B1-L01-G3S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "sonstiges",
+    "sicherheit": "niedrig",
+    "begruendung": "Grammatische Fachbegriffe zuordnen; nächstliegend sind Subjekt/Prädikat, Verb-, Substantivbausteine."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "meine falsch",
+    "begruendung": "Fachbegriffe-Zuordnung hat kein einzelnes Grammatikziel; V mit „kein Ziel“ trifft es besser, meine drei Ziele sind erfunden."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z87-11",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "taetigkeit": "Italienische Wörter mit lateinischen Ursprungswörtern verbinden; Bedeutung nennen",
+   "thema": "Wortschatz, Sprachvergleich Italienisch",
+   "symbole": "(a) 1 Punkt, (b) 2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sprachvergleich Italienisch, Wortschatz allgemein."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "niedrig",
+    "begruendung": "Italienische Wörter lateinischen Ursprungswörtern zuordnen; Wörter der Lektionen 11-15 nicht festgelegt."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z87-15",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "taetigkeit": "(a) Lateinische Formulierungen zusammenstellen, die man nicht wörtlich übersetzen kann; (b) englische Parallelen nennen",
+   "thema": "Redewendungen, Sprachvergleich",
+   "symbole": "(a) 3 Punkte, (b) 2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Redewendungen, Sprachvergleich."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "mittel",
+    "begruendung": "Nicht wörtlich übersetzbare Formulierungen sammeln, englische Parallelen: Sprachvergleich ohne Katalogziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z140-06",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 22-24)",
+   "taetigkeit": "'O-Ton' Cicero: Spruch übersetzen und erklären",
+   "thema": "Sprichwort (ubi bene, ibi patria)",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sprichwort, kein klares Ziel."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "Cicero-Spruch übersetzen und erklären: Einzelsatz ohne zugehöriges Grammatikziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z148-01",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Was weißt du über Italien?",
+   "taetigkeit": "Orte und Wesen den Namen zuordnen und zusammenstellen, was man über sie weiß",
+   "thema": "Wiederholung Mythos/Landeskunde",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Landeskunde Italien, kein Ziel."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "hoch",
+    "begruendung": "Mythos/Landeskunde Italien: reines Sachwissen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L25-02",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 25,
+   "taetigkeit": "Gedanken in Sprechblasen den drei genannten Personen zuordnen",
+   "thema": "Textverständnis Personen",
+   "symbole": "I",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Textverständnis Personen, kein Ziel vorhanden."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Gedanken Personen zuordnen: Textverständnis, kein Katalogziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z87-12",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "taetigkeit": "(a) Bedeutung vorgegebener Vokabeln nennen; (b) Wörter den Sinnrichtungen (Zeit, Ort, Grund, Art und Weise) zuordnen",
+   "thema": "Adverbien, Konjunktionen",
+   "symbole": "(a) 2 Punkte, (b) 3 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Adverbien/Konjunktionen, Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L08-G1S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Adverbien/Konjunktionen nach Sinnrichtung (Zeit, Ort, Grund, Art) ordnen; nur lose Anknüpfung an Adverbiale."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Ziel fehlt im Bestand",
+    "begruendung": "Sinnrichtungen von Adverbien/Konjunktionen (Zeit, Ort, Grund) sind erst in L24 Ziel; im Abschnitt L11-15 gibt es dafür kein Ziel, V bleibt zu Recht leer."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-L06-09",
+   "band": 1,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 6,
+   "taetigkeit": "Aussagen drei Göttern zuordnen und zu ihnen recherchieren",
+   "thema": "Götter, Eigennamen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Götter recherchieren, kein Grammatik-Ziel."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "mittel",
+    "begruendung": "Aussagen Göttern zuordnen und recherchieren: Sachwissen, kein Wortschatzrand."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z35-11",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 1-2: Üb. 1-5; Lektionen 3-4: Üb. 6-9; Lektionen 1-5: Üb. 10-16)",
+   "taetigkeit": "Zu vorgegebenen Wörtern Gegensatzpaare bilden",
+   "thema": "Wortschatz (Antonyme)",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Antonyme, Wortschatz allgemein."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B1-L01-W",
+     "Z-B1-L03-W",
+     "Z-B1-L05-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Gegensatzpaare aus Wörtern der Lektionen 1-5; genaue Lektionen nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "Antonyme zu Wörtern der Lektionen 1-5, die Lektionen sind nicht erkennbar; „kein Ziel“ (V) und W-Ziele (ich) sind beide nur Näherung."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z87-14",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 11-12: Üb. 1-4; 13-14: Üb. 5-7; 11-15: Üb. 8-17)",
+   "taetigkeit": "Ciceros eindeutige Redetipps übersetzen, auf Bedeutung der fettgedruckten Wörter achten",
+   "thema": "Mehrdeutige Wörter im Satz",
+   "symbole": "Niveau 3 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Mehrdeutige Wörter im Satz."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "Mehrdeutige Wörter in Sätzen übersetzen; Wörter und Lektion nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B1-Z61-16",
+   "band": 1,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen (Lektionen 6-7: Üb. 1-4; Lektionen 8-9: Üb. 5-7; Lektionen 6-10: Üb. 8-16)",
+   "taetigkeit": "Gladiatoren-Graffiti: Inschrift passend zu Üb. 8 (S. 48) wählen und begründen",
+   "thema": "Graffiti, Textverständnis",
+   "symbole": "Niveau 2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Graffiti, Textverständnis."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Inschrift passend wählen und begründen: Textverständnis/Kultur."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L42-04",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 42,
+   "taetigkeit": "a) Dative des Zwecks angeben; b) Sätze übersetzen",
+   "thema": "Dativus finalis (Dativ des Zwecks)",
+   "symbole": "G2",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L42-G2S-1",
+     "Z-B2-L42-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Dativus finalis."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L42-G2S-1",
+     "Z-B2-L42-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Dativ des Zwecks erkennen und Sätze übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L38-04",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 38,
+   "taetigkeit": "Sätze übersetzen und begründen, warum ut bzw. ne steht",
+   "thema": "ut/ne: Finalsatz oder Konsekutivsatz unterscheiden",
+   "symbole": "G2",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L38-G2S-1",
+     "Z-B2-L38-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "ut oder ne begründen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L38-G1S-1",
+     "Z-B2-L38-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "ut/ne final oder konsekutiv unterscheiden und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "disjunkt",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Randkennung G2 (nē nach Fürchten) widerspricht dem Thema (final/konsekutiv, G1); V folgt der Randkennung, ich dem Thema."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z26-30-12",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 26-30 (Doppelseite)",
+   "taetigkeit": "Zugrunde liegendes PPP nennen, Wort erklären (Relikt, Klausur, Mission)",
+   "thema": "PPP erkennen, Fremdwörter",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L30-G1F-1",
+     "Z-B2-L30-G1F-2"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "PPP erkennen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L30-G1F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "begruendung": "Fremdwörter auf zugrundeliegendes PPP zurückführen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1; V ergänzt PPP bilden (G1F-2), das die Übung nicht verlangt."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B2-L41-01",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 41,
+   "taetigkeit": "a) Wörter der guten oder bösen Seite Medeas zuordnen; b) Wahl begründen",
+   "thema": "Wortschatz: Wertungen (beneficium, nefarius ...)",
+   "symbole": "W, Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L41-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Wertende Wörter."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L41-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Wortschatz Wertungen (beneficium, nefarius), Zuordnung und Begründung."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L43-03",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 43,
+   "taetigkeit": "Pythisches Kauderwelsch: Übersetzungen ins angemessene Deutsch bringen",
+   "thema": "Übersetzung PC, Sinnrichtungen",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L43-WHS-1",
+     "Z-B2-L43-WHS-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "PC-Übersetzung Sinnrichtungen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L32-G2S-2",
+     "Z-B2-L34-G2S-1",
+     "Z-B2-L43-WHS-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Übersetzung PC in gutes Deutsch bringen (Sinnrichtungen, Satzformen)."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide WHS-2; V zusätzlich WHS-1, ich frühere PC-Ziele (L32/L34), Text nicht bekannt."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L47-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 47,
+   "taetigkeit": "Caesar am Rubikon: Fragewörter auswählen und Sätze übersetzen",
+   "thema": "Fragewörter quid, quae, utrum, an, num",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L47-G2S-1",
+     "Z-B2-L47-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Fragewörter und indirekte Fragen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L47-G1F-3",
+     "Z-B2-L47-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Fragewörter (quid, quae, utrum, an, num) auswählen, Sätze übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "disjunkt",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "utrum/an/num sind Einleitungswörter indirekter Fragen (V: G2S), quid/quae Interrogativpronomen (ich: G1); beide Lesarten passen, V ist treffender."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L31-03",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 31,
+   "taetigkeit": "Text über Baukunst in Poseidonia: Infinitive bestimmen und übersetzen",
+   "thema": "Infinitiv Perfekt Passiv im AcI",
+   "symbole": "G1",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L31-G1F-1",
+     "Z-B2-L31-G1F-3"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Infinitive bestimmen und übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L31-G1F-1",
+     "Z-B2-L31-G1F-3",
+     "Z-B2-L31-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Infinitiv Perfekt Passiv im AcI bestimmen und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1/G1F-3; ich ergänze G1S-2."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L49-03",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 49,
+   "taetigkeit": "a) Formen zum Tragen: Formen bestimmen und übersetzen; b) weitere Formen bestimmen und übersetzen",
+   "thema": "Verb ferre: Formen bestimmen",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L49-G1F-1",
+     "Z-B2-L49-G1F-3"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Formen von ferre bestimmen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L49-G1F-1",
+     "Z-B2-L49-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Formen von ferre bestimmen und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L39-04",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 39,
+   "taetigkeit": "a) cum-Sätze übersetzen und Sinnrichtung entscheiden; b) cum durch quamquam/postquam/quia ersetzen",
+   "thema": "cum mit Sinnrichtung, Ersatz durch andere Subjunktionen",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L39-G1S-2",
+     "Z-B2-L39-G1S-3"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Sinnrichtung von cum."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L39-G1S-2",
+     "Z-B2-L39-G1S-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "cum-Sätze übersetzen, Sinnrichtung entscheiden, durch andere Subjunktionen ersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L33-05",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 33,
+   "taetigkeit": "Angeben, welche Sätze aus Ü4 das PC als Adverbialsatz übersetzen lassen, und Wahl begründen",
+   "thema": "PC als Adverbiale (Übersetzungsmöglichkeiten)",
+   "symbole": "G2",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L33-G2S-1",
+     "Z-B2-L33-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "PC als Adverbialsatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L33-G2S-1",
+     "Z-B2-L33-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "satz_analysieren",
+    "sicherheit": "mittel",
+    "begruendung": "Entscheiden, welche PC als Adverbialsatz zu übersetzen sind, und begründen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L27-08",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 27,
+   "taetigkeit": "Sätze mit Passiv und Urheberangabe übersetzen",
+   "thema": "Ablativ der Urheber (a/ab + Abl.), Präsens Passiv",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L27-G1Sb-1",
+     "Z-B2-L27-G1Sb-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Urheber a/ab."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L27-G1F-3",
+     "Z-B2-L27-G1Sa-3",
+     "Z-B2-L27-G1Sb-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Passivsätze mit Urheberangabe (a/ab + Abl.) übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1Sb-2; V nimmt Urheber erkennen (G1Sb-1), ich Passiv wiedergeben; beides inhaltlich nah."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z45-50-03",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 45-50",
+   "taetigkeit": "Alexander im Eroberungsrausch: Sätze übersetzen",
+   "thema": "Subjunktionen, ut/ne, Satzverknüpfung",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L45-G1S-2",
+     "Z-B2-L48-WH1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "ut/ne."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L37-GESCHAFFT-2",
+     "Z-B2-L38-G1S-2",
+     "Z-B2-L45-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Sätze mit Subjunktionen und ut/ne-Sätzen übersetzen; genaue Konstruktionen nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide L45-G1S-2; ut/ne-Sätze, Rest nur Vermutung, Beschreibung dünn."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L26-01",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 26,
+   "taetigkeit": "Lücken in Sätzen mit Wendungen zu gerere ergänzen und übersetzen",
+   "thema": "Wortschatz: Verb gerere mit verschiedenen Bedeutungen",
+   "symbole": "W",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L26-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Wendungen zu gerere."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L26-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Wendungen zu gerere (Lektion-26-Wortschatz)."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L30-04",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 30,
+   "taetigkeit": "Stammformen und Bedeutung zu Partizipien angeben",
+   "thema": "PPP auf Stammformen zurückführen",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L30-G1F-1",
+     "Z-B2-L30-G1F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "PPP auf Stammformen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L30-G1F-1",
+     "Z-B2-L30-G1F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "PPP auf Stammformen zurückführen und Bedeutung angeben."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z26-30-14",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 26-30 (Doppelseite)",
+   "taetigkeit": "Tarquinius im Exil: Sätze aus Ü3 ins Perfekt setzen",
+   "thema": "Perfekt Passiv/Aktiv bilden",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L30-G2F-2",
+     "Z-B2-L30-G2F-3"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Perfekt Passiv bilden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L30-G1F-2",
+     "Z-B2-L30-G2F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Sätze ins Perfekt Passiv setzen (PPP + esse)."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G2F-2 (Perfekt Passiv bilden); V G2F-3, ich G1F-2 (PPP)."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L33-10",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 33,
+   "taetigkeit": "Zu Doppelwörtern beide Wörter in Lernform nennen",
+   "thema": "Wortschatz: Homonyme (forte, modo, hic, vis, sine)",
+   "symbole": "H",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L33-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Homonyme Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L33-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Homonyme in Lernform nennen: Wortschatz L33."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L41-02",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 41,
+   "taetigkeit": "Mischtext über Jason und Medea schreiben, mit möglichst vielen Komposita von mittere",
+   "thema": "Wortschatz: Komposita (Präfix + mittere)",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L41-W"
+    ],
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Komposita von mittere."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L41-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "mittel",
+    "begruendung": "Mischtext mit Komposita von mittere: Wortschatz L41 anwenden."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L36-02",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 36,
+   "taetigkeit": "Fett gedruckte Wortteile in Fachwörtern auf lateinischen Ursprung zurückführen, Bedeutung beschreiben",
+   "thema": "Wortschatz: Fremdwörter/Lehnwörter",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L36-W"
+    ],
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Fremdwörter, Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L36-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "begruendung": "Fremdwörter auf lateinische Wurzeln zurückführen (Wortschatzrand)."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L50-03",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 50,
+   "taetigkeit": "Nicht Augustus alleine: a) Formen wählen und übersetzen; b) Formen bilden und übersetzen; c) Wertbegriffe als Götter erläutern und weitere nennen",
+   "thema": "Adjektive der kons. Deklination, KNG",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L50-WH1F-2",
+     "Z-B2-L50-WH1F-3",
+     "Z-B2-L50-WH2S-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Adjektive kons. Deklination, KNG."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L50-WH1F-2",
+     "Z-B2-L50-WH1F-3",
+     "Z-B2-L50-WH2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "begruendung": "Adjektive der kons. Deklination wählen, bilden, übersetzen, KNG."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L46-03",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 46,
+   "taetigkeit": "Formen von ire, iste und weiteren Pronomina sortieren",
+   "thema": "Formen von ire/is/iste unterscheiden",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L41-G1F-1",
+     "Z-B2-L46-G1F-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Formen von ire, iste, idem unterscheiden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L28-G2F-1",
+     "Z-B2-L46-G1F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Formen von ire, iste und anderen Pronomina unterscheiden/sortieren."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "„weitere Pronomina“ nicht benannt: V nimmt idem (L41), ich ille (L28); beide teilen L46-G1F-1."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L34-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 34,
+   "taetigkeit": "Claudia packt an: Text übersetzen",
+   "thema": "PC im Text, Wortschatz",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L34-G1S-2",
+     "Z-B2-L34-G2S-1"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "PC im Text."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L32-G2S-2",
+     "Z-B2-L34-G1S-2",
+     "Z-B2-L34-G2S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Text mit PC übersetzen (Sinnrichtungen)."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-2/G2S-1; ich ergänze G2S-2 aus L32."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L45-04",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 45,
+   "taetigkeit": "a) Gespräch der Soldaten übersetzen; b) ut-Sätze mit (um ... zu) wiedergeben",
+   "thema": "ut-Sätze, Übersetzung, Konj. Präs.",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L38-G1S-2",
+     "Z-B2-L45-G1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "ut-Sätze übersetzen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L38-G1S-2",
+     "Z-B2-L45-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "ut-Sätze mit Konj. Präs. übersetzen, final mit um ... zu."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L33-08",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 33,
+   "taetigkeit": "Cicero und das Grab des Archimedes: Text übersetzen",
+   "thema": "Partizipien im Text, Übersetzung",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L33-G1S-2",
+     "Z-B2-L33-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Partizipien im Text."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L32-G2S-2",
+     "Z-B2-L33-G1S-2",
+     "Z-B2-L33-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Text mit Partizipien (PPA, PPP als PC) übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-2/G2S-2; ich zusätzlich PC aus L32."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L30-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 30,
+   "taetigkeit": "Schlagzeilen (Zeitungsseite) zu Hannibal ins Deutsche übersetzen",
+   "thema": "PPP / Perfekt Passiv in Schlagzeilen",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L30-G1F-3",
+     "Z-B2-L30-G2F-3"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Perfekt Passiv in Schlagzeilen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L30-G1F-3",
+     "Z-B2-L30-G2F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Schlagzeilen mit PPP/Perfekt Passiv übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z45-50-08",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 45-50",
+   "taetigkeit": "Auf die Plätze! Caesarmörder machen sich bereit: Lücken sinnvoll ergänzen",
+   "thema": "Wortschatz: Komposita von ferre/ducere/facere, Imperativ, ut-Sätze",
+   "symbole": "Niveau-Punkte (3)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L49-G2F-2",
+     "Z-B2-L49-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Komposita von ferre, Imperativ."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L45-G1S-3",
+     "Z-B2-L49-G1F-3",
+     "Z-B2-L49-G2F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "begruendung": "Lücken mit Komposita von ferre/ducere/facere, Imperativ und ut-Sätzen füllen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.25
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G2F-2 (Imperativ von ferre, Komposita); V Wortschatz L49, ich ut-Satz und Übersetzen."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L42-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 42,
+   "taetigkeit": "Alles falsch! Übersetzung der Dative im Deutschen korrigieren",
+   "thema": "Dativ-Übersetzung, Fehlerkorrektur",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L42-G1S-2",
+     "Z-B2-L42-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Dativ-Übersetzung korrigieren."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L42-G1S-2",
+     "Z-B2-L42-G2S-2",
+     "Z-B2-L42-G3S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Fehlerhafte Übersetzungen der Dative korrigieren."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1S-2/G2S-2; ich zusätzlich G3S-2."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z26-30-01",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 26-30 (Doppelseite)",
+   "taetigkeit": "Wer tanzt aus der Reihe? Außenseiter begründen (a-c)",
+   "thema": "Wortschatz: Wortfeld/Deklination (Wiederholung L26-27)",
+   "symbole": "Niveau-Punkte, Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L26-GESCHAFFT-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Außenseiter nach Deklination, Wiederholung L26-27."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L26-G1F-1",
+     "Z-B2-L26-G2F-1",
+     "Z-B2-L26-GESCHAFFT-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "niedrig",
+    "begruendung": "Außenseiter in Wortreihen (Deklinationen, Wortfeld) begründen; Beschreibung knapp."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide GESCHAFFT-1 (Wiederholung L26-27); ich zusätzlich zwei Deklinationsziele."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L27-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 27,
+   "taetigkeit": "Mit nolo/volo Passivsätze bilden und übersetzen",
+   "thema": "Passiv, Verben Wortschatz",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [
+     "Z-B2-L27-G1F-2",
+     "Z-B2-L27-G1F-3"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Passivsätze mit nolo/volo."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L27-G1F-2",
+     "Z-B2-L27-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Passivsätze mit nolo/volo bilden und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z45-50-05",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 45-50",
+   "taetigkeit": "Politische Graffiti: a) Zitat übersetzen; b) erklären, was der Schreiber befürchtet",
+   "thema": "Übersetzen, Textverständnis (Brutus, Caesar)",
+   "symbole": "Niveau-Punkte (3)",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Graffiti."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "begruendung": "Graffiti-Zitat übersetzen und Befürchtung erklären; Konstruktion nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z31-35-04",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 31-35 (Doppelseite)",
+   "taetigkeit": "Catos Leben als Zeitstrahl darstellen und Namen/Ereignisse darauf ordnen",
+   "thema": "Geschichtswissen, Sachwissen aus L31-35",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Geschichtswissen."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "hoch",
+    "begruendung": "Cato-Zeitstrahl: Sachwissen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z31-35-06",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 31-35 (Doppelseite)",
+   "taetigkeit": "Personen in eine Rangfolge bringen",
+   "thema": "Wortschatz Stand/Ämter",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Stand/Ämter."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "niedrig",
+    "begruendung": "Personen in Rangfolge (Stand/Ämter): welche Wörter, nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L26-11",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 26,
+   "taetigkeit": "Scherzfrage (Rom rückwärts gelesen) erklären",
+   "thema": "Wortspiel, Lesen von Wörtern",
+   "symbole": "-",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "sonstiges",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Wortspiel ohne Zielbezug."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "sonstiges",
+    "sicherheit": "mittel",
+    "begruendung": "Wortspiel Rom rückwärts (Amor): kein Ziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z26-30-10",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 26-30 (Doppelseite)",
+   "taetigkeit": "Doppelsinn: Sätze mit animus übersetzen und auf passende Wiedergabe achten",
+   "thema": "Wortschatz: animus (Bedeutungen)",
+   "symbole": "WH",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "animus Mehrdeutigkeit, Lektion unklar."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "animus ist Wort aus Band 1, L13; in Band 2 kein passendes Wortschatzziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L30-11",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 30,
+   "taetigkeit": "Zitat von Ennius verstehen, Feldherrn nennen und Satz erklären",
+   "thema": "Textverständnis, Bezug zu Fabius Cunctator",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Textverständnis Ennius."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Ennius-Zitat, Fabius Cunctator: Sachwissen/Textverständnis."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-L50-06",
+   "band": 2,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 50,
+   "taetigkeit": "In Bronze graviert (Res gestae): a) Originalzitat des Augustus lesen/übersetzen; b) zeigen, dass Augustus die Schonung der Unterworfenen reklamiert (Aeneis)",
+   "thema": "Textverständnis, Quellenarbeit, Übersetzung",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Quellenarbeit."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Res gestae Originalzitat und Quellenarbeit."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z31-35-13",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 31-35 (Doppelseite)",
+   "taetigkeit": "Erklären, womit Fernsehapparate oder Kommunikationsmittel antike Parallelen haben",
+   "thema": "Sachwissen, Wortschatz Kommunikation",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sachwissen."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "kultur_sachwissen",
+    "sicherheit": "hoch",
+    "begruendung": "Antike Parallelen zu Kommunikationsmitteln: Sachwissen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z36-39-12",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 36-39 (Doppelseite)",
+   "taetigkeit": "a) Latein drin: fett gedruckte Elemente auf lateinischen Ursprung zurückführen; b) Wörter, die von einem PPP abgeleitet sind, angeben; c) Inhalt von Satz (12) anhand der Abbildung erläutern",
+   "thema": "Fremdwörter, PPP",
+   "symbole": "Niveau-Punkte, Zauberstab",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortbildung",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Fremdwörter."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L30-G1F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "begruendung": "Fremdwörter, von PPP abgeleitete Wörter angeben."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Ziel fehlt im Bestand",
+    "begruendung": "Fremdwörter/Wortbildung hat im Band 2 kein eigenes Ziel; mein L30-G1F-1 (PPP) ist eine Näherung, V bleibt leer."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z31-35-12",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 31-35 (Doppelseite)",
+   "taetigkeit": "Quiz: Lücken mit Wörtern aus Kasten ordnen; b) selbst Wörter umschreiben",
+   "thema": "Wortschatz, Selbstgestellte Aufgaben",
+   "symbole": "Niveau-Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Quiz Wortschatz."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Quiz mit Wörtern aus Kasten; Lektion der Wörter nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z36-39-01",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 36-39 (Doppelseite)",
+   "taetigkeit": "Alles der Reihe nach: Lücken in Sätzen mit passenden Wörtern ergänzen",
+   "thema": "Wortschatz: nondum, unde, denique, tum, magis ...",
+   "symbole": "Niveau-Punkte, Zauberstab",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Wortschatz Adverbien."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "begruendung": "nondum, denique, tum, magis sind Band-1-Wörter (L2-L13); in Band 2 kein Wortschatzziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B2-Z40-42-01",
+   "band": 2,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Üben und Vertiefen Lektionen 40-42 (S.106)",
+   "taetigkeit": "Wahrheit statt Mythos: Wörter aus dem Wortfeld Wissen/Erkennen auswählen",
+   "thema": "Wortschatz: Wortfeld Wissen/Erkennen",
+   "symbole": "Niveau-Punkte, Zauberstab",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Wortfeld Wissen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B2-L39-W",
+     "Z-B2-L40-W",
+     "Z-B2-L42-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "begruendung": "Wortfeld Wissen/Erkennen (noscere L39, cernere L40, reperire L42)."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "vorhandene Zuordnung falsch",
+    "begruendung": "Wortfeld Wissen/Erkennen besteht aus Lernwörtern (noscere L39, cernere L40, reperire L42); passende Wortschatzziele fehlen in V."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L65-04",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 65,
+   "taetigkeit": "Entsprechende Formen der Perfektpräsentien bilden und übersetzen",
+   "thema": "Perfektpräsentia: Formen",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L65-G1F-1",
+     "Z-B3-L65-G1F-2"
+    ],
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Perfektpräsentien bilden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L65-G1F-1",
+     "Z-B3-L65-G1F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_bilden",
+    "sicherheit": "hoch",
+    "begruendung": "Perfektpräsentien-Formen bilden und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z55-58-08",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 55–58 (Üben und Vertiefen)",
+   "taetigkeit": "Partizip- und Gerundformen unterscheiden und Ausdrücke übersetzen",
+   "thema": "Partizip vs. Gerund",
+   "symbole": "1 Punkt",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L53-WHF-1",
+     "Z-B3-L55-G1F-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Partizip vs. Gerund."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L55-G1F-1",
+     "Z-B3-L55-G1S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Partizip (-nt-) und Gerund (-nd-) unterscheiden, übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1 (Gerund -nd-); V nennt Partizipienüberblick L53, ich Gerundium übersetzen."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z59-63-06",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 59–63 (Üben und Vertiefen)",
+   "taetigkeit": "a) alle Gerund- und Gerundivformen im Text nennen; b) nd-Form bestimmen und übersetzen",
+   "thema": "Gerundium/Gerundivum",
+   "symbole": "a: 1 Punkt; b: 3 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L62-GF-1",
+     "Z-B3-L62-GS-1",
+     "Z-B3-L62-WHS-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Gerundium/Gerundivum."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L62-GF-1",
+     "Z-B3-L62-WHF-1",
+     "Z-B3-L62-WHS-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Gerund- und Gerundivformen im Text finden, nd-Form bestimmen und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.2
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide GF-1; V GS-1/WHS-1, ich WHF-1/WHS-2, alle aus dem Gerund/Gerundiv-Block."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L64-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 64,
+   "taetigkeit": "a) Lücken mit quanta/quali/quot füllen und übersetzen; b) Text über Pythagoras' Lehre weiter übersetzen",
+   "thema": "Korrelative Pronomina (tantus–quantus, talis–qualis, tot–quot)",
+   "symbole": "G2; (L) bei b",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L64-G2S-1",
+     "Z-B3-L64-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Korrelativa."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L64-G2S-1",
+     "Z-B3-L64-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Korrelativa quantus/qualis/quot ergänzen und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L52-01",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 52,
+   "taetigkeit": "Fettgedruckte Fremdwörter durch lateinische Ursprungswörter erklären",
+   "thema": "Wortschatz: Wurzeln/Fremdwörter",
+   "symbole": "W",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L52-W"
+    ],
+    "faehigkeit": "wortbildung",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Fremdwörter."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L52-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "hoch",
+    "begruendung": "Fremdwörter auf lateinische Ursprungswörter zurückführen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L60-04",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 60,
+   "taetigkeit": "a) bei grünen Verben Deponens oder Semideponens bestimmen und Stammformen nennen; b) Text übersetzen",
+   "thema": "Semideponentien: Stammformen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L60-G1F-1",
+     "Z-B3-L60-G1F-3"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Semideponentien."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L60-G1F-1",
+     "Z-B3-L60-G1F-2",
+     "Z-B3-L60-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Semideponentien bestimmen, Stammformen nennen, Text aktiv übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1/G1F-3; ich ergänze Stammformen (G1F-2), die die Aufgabe ausdrücklich verlangt, V lässt das aus."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L65-06",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 65,
+   "taetigkeit": "Aus Formangeboten (Aktiv/Passiv) auswählen und übersetzen",
+   "thema": "dicitur/videtur: NcI, Passiv",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L65-G2S-1",
+     "Z-B3-L65-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "NcI mit dicitur/videtur."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L65-G2S-1",
+     "Z-B3-L65-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "NcI (dicitur/videtur) erkennen und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L62-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 62,
+   "taetigkeit": "Präposition/Substantiv-Kombinationen mit nd-Formen zusammenfügen und übersetzen",
+   "thema": "Gerundiv-Verbindungen (ad/in/causa)",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L62-GS-1",
+     "Z-B3-L62-GS-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Gerundiv-Verbindungen ad/in/causa."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L62-GS-1",
+     "Z-B3-L62-GS-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Gerundivum mit ad/in/causa kombinieren und übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L57-01",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 57,
+   "taetigkeit": "a) Silben zu Wörtern zusammensetzen; b) die zum Wortfeld Weissagung passenden auswählen",
+   "thema": "Wortschatz Orakel/Weissagung",
+   "symbole": "W; Zauberstab bei b",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L57-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Wortfeld Weissagung."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L57-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Wortfeld Orakel/Weissagung."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L56-05",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 56,
+   "taetigkeit": "Wunschsätze Votivtafel-Bildern zuordnen",
+   "thema": "Wunschsätze (Optativ), Votivgaben",
+   "symbole": "G2",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L56-G2S-1",
+     "Z-B3-L56-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Erfüllbare Wünsche."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L56-G1S-1",
+     "Z-B3-L56-G2S-1",
+     "Z-B3-L56-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Wunschsätze (Optativ) Bildern zuordnen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "meine falsch",
+    "begruendung": "Randkennung G2 (erfüllbare Wünsche) liegt vor; mein zusätzliches G1S-1 (unerfüllbar) widerspricht ihr."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L64-02",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 64,
+   "taetigkeit": "Zu Wörtern mit Herz-Symbol den fehlenden Partner (Nomen/Verb vom gleichen Stamm) ergänzen",
+   "thema": "Wortbildung: Nomen und Verb",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L64-W"
+    ],
+    "faehigkeit": "wortbildung",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Nomen und Verb vom gleichen Stamm."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L64-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortbildung",
+    "sicherheit": "mittel",
+    "begruendung": "Zu Nomen/Verb vom gleichen Stamm Partner ergänzen (Wortbildung, Lektionswortschatz)."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-04",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Sätze über Gott und die Welt übersetzen (Korrelativa)",
+   "thema": "Korrelative Pronomina/Adverbien",
+   "symbole": "2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L64-G2S-1",
+     "Z-B3-L64-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Korrelativa."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L64-G2S-1",
+     "Z-B3-L64-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Korrelativsätze übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L56-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 56,
+   "taetigkeit": "a) Wünsche Sprechern zuordnen; b) unerfüllbare Wünsche aussortieren",
+   "thema": "Erfüllbare/unerfüllbare Wünsche",
+   "symbole": "(L)",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L56-G1S-1",
+     "Z-B3-L56-G2S-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Erfüllbare/unerfüllbare Wünsche unterscheiden."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L56-G1S-1",
+     "Z-B3-L56-G2S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "satz_analysieren",
+    "sicherheit": "hoch",
+    "begruendung": "Erfüllbare und unerfüllbare Wünsche unterscheiden."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": false,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-08",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Stoische Sätze übersetzen",
+   "thema": "Relativsätze mit Nebensinn, Gerundium",
+   "symbole": "2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L66-G2S-1",
+     "Z-B3-L66-G2S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Relativsätze mit Nebensinn."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L62-WHS-2",
+     "Z-B3-L66-G2S-1",
+     "Z-B3-L66-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Relativsätze mit Nebensinn und Gerundium übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.667
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide L66-G2S-1/-2; ich ergänze Gerundium."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-07",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Aus Liste alle Relativpronomina auswählen und bestimmen",
+   "thema": "Relativpronomina erkennen",
+   "symbole": "2 Punkte; Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L66-G1F-1",
+     "Z-B3-L66-G1F-2"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "fachlich",
+    "begruendung": "Relativpronomina."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L66-G1F-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Relativpronomina in Liste erkennen und bestimmen; im Band 3 neu: verallgemeinernde Relativpronomina."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-1; V nimmt zusätzlich Relativpronomen bilden (G1F-2), das die Aufgabe nicht verlangt."
+   },
+   "vorhandenes_zusatzziel_fraglich": true
+  },
+  {
+   "uebung_id": "U-B3-L65-03",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 65,
+   "taetigkeit": "Aus je zwei Formen die richtige Übersetzung auswählen und Form bestimmen",
+   "thema": "Perfektpräsentia (consuevi, memini, odi, novi)",
+   "symbole": "G1",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L65-G1F-1",
+     "Z-B3-L65-G1F-2"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "quelle": "randkennung",
+    "begruendung": "Perfektpräsentien."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L65-G1F-1",
+     "Z-B3-L65-G1F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Perfektpräsentien: richtige Übersetzung wählen, Form bestimmen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L58-04",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 58,
+   "taetigkeit": "Beschreibungen einer bekannten Kultstätte zuweisen (Orakel Delphi)",
+   "thema": "Deponentien im Text, Kultstätten",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L58-G1F-3",
+     "Z-B3-L58-G2F-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Deponentien im Text."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L58-G1F-1",
+     "Z-B3-L58-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Deponentien in Beschreibungstexten (Delphi) aktiv verstehen und zuordnen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-3; V G2F-2, ich G1F-1."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L51-10",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 51,
+   "taetigkeit": "a) olympisches Motto auf der Medaille übersetzen; b) eigenes Motto aus lateinischen Komparativen bilden",
+   "thema": "Komparativ im Motto, Olympia",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L51-G1F-2",
+     "Z-B3-L51-G1S-1"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Komparativ im Motto."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L51-G1F-2",
+     "Z-B3-L51-G1S-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Motto mit Komparativen übersetzen, eigenes aus Komparativen bilden."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L64-05",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 64,
+   "taetigkeit": "a) Sätze der Philosophen übersetzen, fieri passend wiedergeben; b) Aussage Heraklits unter drei Philosophen zuordnen",
+   "thema": "fieri im Text, Philosophen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L64-G1F-3",
+     "Z-B3-L64-G1S-2"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "fieri im Text."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L64-G1F-3",
+     "Z-B3-L64-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "fieri im Text passend wiedergeben."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L58-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 58,
+   "taetigkeit": "Passende Bedeutungen von conficere zu Wortgruppen erschließen",
+   "thema": "Wortschatz: conficere",
+   "symbole": "WH",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L58-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "conficere Bedeutungen, Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L58-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Bedeutungen von conficere erschließen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L57-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 57,
+   "taetigkeit": "a) Orakelsprüche übersetzen; b) Personen zuordnen (Empfänger, Bezug); c) nach Muster Fragen/Antworten mit aliquis bilden; d) Sätze übersetzen",
+   "thema": "aliquis, quis, Orakelsprüche",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L57-G2F-1",
+     "Z-B3-L57-G2S-2",
+     "Z-B3-L57-W"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "aliquis in Orakelsprüchen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L57-G2F-1",
+     "Z-B3-L57-G2S-1",
+     "Z-B3-L57-G2S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Orakelsprüche mit aliquis übersetzen, Fragen/Antworten bilden."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.5
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G2F-1/G2S-2; V Wortschatz L57, ich G2S-1."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z51-54-13",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 51–54 (Üben und Vertiefen)",
+   "taetigkeit": "a) Tempora bestimmen; b) Verben aus (a) ergänzen, übersetzen, Sprecher an Anfangsbuchstaben erraten",
+   "thema": "Konjunktiv Tempora",
+   "symbole": "WH; a: 1 Punkt; b: 2 Punkte",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L54-G3S-3"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Konjunktiv Tempora bestimmen."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "begruendung": "Konjunktiv-Tempora bestimmen und ergänzen: Stoff aus Band 2 (L45), in Band 3 kein Ziel."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Ziel fehlt im Bestand",
+    "begruendung": "Gemeint ist die Wiederholung der Konjunktivformen aus Band 2 (L45); V weicht auf L54-G3S-3 aus, ich lasse es leer, im Band 3 gibt es dafür kein Ziel."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L51-08",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 51,
+   "taetigkeit": "Aus Wortliste die Adverbien auswählen und nach Steigerungsstufen ordnen",
+   "thema": "Adverbien: Positiv/Komparativ/Superlativ",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L51-G2Fa-1",
+     "Z-B3-L51-G2Fb-1"
+    ],
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Adverbien und Steigerungsstufen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L51-G2Fa-1",
+     "Z-B3-L51-G2Fb-1"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "form_erkennen",
+    "sicherheit": "hoch",
+    "begruendung": "Adverbien auswählen, nach Steigerungsstufen ordnen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L68-06",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 68,
+   "taetigkeit": "Lexikoneintrag zu animus/anima übersetzen und Unterschied erläutern",
+   "thema": "Humanistische Lexika, Wortschatz",
+   "symbole": "H",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L68-W"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Lexikoneintrag, Wortschatz."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Lexikoneintrag animus/anima übersetzen; animus gehört zu Band 1."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "vorhandene Zuordnung falsch",
+    "begruendung": "V nimmt L68-W, aber animus gehört zu Band 1 und anima zu L61, im Wortschatz der L68 stehen beide nicht."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L66-06",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 66,
+   "taetigkeit": "a) Wendungen zum Sachfeld Seefahrt auswählen und begründen; b) bildliche Wendungen nennen; c) in Gruppen weitere bildliche Ausdrücke sammeln",
+   "thema": "Wortschatz Seefahrt, übertragene Bedeutung",
+   "symbole": "H",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L66-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Wortschatz Seefahrt."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L66-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "begruendung": "Wortschatz Seefahrt, übertragene Bedeutung."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L59-04",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 59,
+   "taetigkeit": "Formen übersetzen und bedeutungsgleiche Formen aus Kasten zuordnen",
+   "thema": "Deponentien/Aktiv-Entsprechungen",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L59-G1F-3",
+     "Z-B3-L59-G2F-3"
+    ],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Aktiv-Entsprechungen der Deponentien."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L59-G1F-1",
+     "Z-B3-L59-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "hoch",
+    "begruendung": "Deponentienformen übersetzen und aktiven Formen zuordnen."
+   },
+   "vergleich": {
+    "zielmengen": "ueberlappend",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.333
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Beide G1F-3; V G2F-3, ich G1F-1."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L64-03",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 64,
+   "taetigkeit": "Zu Wörtern je ein bedeutungsähnliches Wort aus dem Wortschatz 63 nennen",
+   "thema": "Synonyme",
+   "symbole": "",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L64-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Synonyme aus Wortschatz."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L63-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "hoch",
+    "begruendung": "Synonyme aus dem Wortschatz 63 nennen."
+   },
+   "vergleich": {
+    "zielmengen": "disjunkt",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "beides vertretbar",
+    "begruendung": "Aufgabe nennt „Wortschatz 63“ (V: L64-W, ich: L63-W); ideal wären beide."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L63-02",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 63,
+   "taetigkeit": "Großbuchstaben-Text ohne Worttrennung in moderne Schrift mit Wortgrenzen übertragen und Wörter übersetzen",
+   "thema": "Wortschatz, Wörter erkennen",
+   "symbole": "Zauberstab",
+   "vorhanden": {
+    "ziele": [
+     "Z-B3-L63-W"
+    ],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "quelle": "fachlich",
+    "begruendung": "Wörter erkennen."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L63-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "mittel",
+    "begruendung": "Wörter in Großbuchstaben-Text erkennen und übersetzen (Wortschatz)."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z55-58-01",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 55–58 (Üben und Vertiefen)",
+   "taetigkeit": "Gegensatzpaare aus einer Wörterliste bilden",
+   "thema": "Wortschatz: Gegensätze",
+   "symbole": "1 Punkt",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Gegensätze."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Gegensatzpaare aus Wörterliste; Lektion nicht erkennbar (L55-58)."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L66-07",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 66,
+   "taetigkeit": "Aus zwei Seneca-Zitaten das ansprechendere wählen und Entscheidung begründen",
+   "thema": "Zitate Senecas, Textverständnis",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Zitate, Textverständnis."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Seneca-Zitate wählen und begründen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L64-08",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 64,
+   "taetigkeit": "Zwei lateinische Sprüche mit Lernpartner diskutieren",
+   "thema": "Sprichwörter, fieri",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sprüche diskutieren, Ziel unklar."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L64-G1F-3"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "frei_schreiben_sprechen",
+    "sicherheit": "niedrig",
+    "begruendung": "Sprüche mit fieri diskutieren; Beschreibung knapp."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "„Zwei Sprüche diskutieren“, Sprüche nicht bekannt; V lässt leer, ich nehme fieri."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z55-58-09",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 55–58 (Üben und Vertiefen)",
+   "taetigkeit": "Mehrdeutige Verben je Satz passend übersetzen",
+   "thema": "Wortschatz: Mehrdeutigkeit (continere, excedere, convenire)",
+   "symbole": "3 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Mehrdeutigkeit."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L55-W",
+     "Z-B3-L57-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "Mehrdeutige Verben continere (L57), excedere (L55) passend übersetzen."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": false,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "vorhandene Zuordnung falsch",
+    "begruendung": "continere (L57) und excedere (L55) sind Lernwörter; die passenden Wortschatzziele fehlen in V, das leer bleibt."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-13",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Auffassung Caligulas (oderint dum metuant) übersetzen und erklären",
+   "thema": "dum mit Konjunktiv",
+   "symbole": "3 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "dum mit Konjunktiv, kein Ziel."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L65-G1F-1",
+     "Z-B3-L65-G1F-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "mittel",
+    "begruendung": "oderint ist Perfektpräsens (odi); dum mit Konjunktiv ohne eigenes Ziel."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Ziel fehlt im Bestand",
+    "begruendung": "dum mit Konjunktiv hat kein Ziel; ich nehme über oderint (Perfektpräsens von odi, L65) zwei Ziele, V bleibt leer."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-16",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Lateinischen Spruch übersetzen und erklären",
+   "thema": "Gerundiv/Partizip in Sinnspruch",
+   "symbole": "Smiley-Symbol (statt Punkte)",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Spruch mit Gerundiv, nicht in Lektionen 64-68."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L62-GF-1",
+     "Z-B3-L63-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "Gerundiv/Partizip im Sinnspruch übersetzen; Spruch nicht bekannt."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "Spruch nicht bekannt; V schließt Ziele aus, ich nehme zwei frühere Gerundiv-Ziele an."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L54-08",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 54,
+   "taetigkeit": "Lateinischen Beispielsatz mit deutschem vergleichen, zwei Sätze entsprechend übersetzen",
+   "thema": "Relativsatz ohne Bezugswort (Hinweis H)",
+   "symbole": "H",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Relativsatz ohne Bezugswort, kein Ziel."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "sprachvergleich",
+    "sicherheit": "mittel",
+    "begruendung": "Relativsatz ohne Bezugswort ist erst Thema der L68; bis L54 kein Ziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-10",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "a) Aufforderungen übersetzen; b) je einem Naturphilosophen zuordnen",
+   "thema": "Imperativ/Naturphilosophen",
+   "symbole": "2 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Imperativ, kein Ziel."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L57-G1S-1",
+     "Z-B3-L57-G1S-2"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "Aufforderungen übersetzen; vermutlich Jussiv/Hortativ, Beschreibung knapp."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "„Aufforderungen“ ohne Text; ob Imperativ oder Jussiv, ist offen."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-L67-06",
+   "band": 3,
+   "art": "lektionsuebung",
+   "lektion_oder_abschnitt": 67,
+   "taetigkeit": "a) Aussagen den Stoikern oder Epikureern zuordnen; b) angeben, welcher Schule man eher angehören würde",
+   "thema": "Philosophenschulen, Textverständnis",
+   "symbole": "Z",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Philosophenschulen."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "textverstaendnis",
+    "sicherheit": "mittel",
+    "begruendung": "Aussagen Philosophenschulen zuordnen: Sachwissen."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z59-63-14",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 59–63 (Üben und Vertiefen)",
+   "taetigkeit": "Zwei Versionen (P/C) von Karls Kaiserkrönung übersetzen und den Versionen zuordnen",
+   "thema": "Textübersetzung, Quellenkritik",
+   "symbole": "3 Punkte",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Quellenkritik."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "uebersetzen_lat_de",
+    "sicherheit": "niedrig",
+    "begruendung": "Zwei Textversionen übersetzen, Quellenkritik; kein erkennbares Grammatikziel."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z59-63-01",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 59–63 (Üben und Vertiefen)",
+   "taetigkeit": "Ähnlich aussehende Wörter unterscheiden und übersetzen",
+   "thema": "Wortschatz: Verwechslungsgefahr",
+   "symbole": "1 Punkt",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Verwechslungsgefahr."
+   },
+   "meine": {
+    "ziele": [],
+    "kein_ziel_passt": true,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Ähnliche Wörter unterscheiden; Wörter nicht erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "identisch",
+    "faehigkeit_gleich": true,
+    "jaccard": 1.0
+   },
+   "einordnung": {
+    "kategorie": "identisch",
+    "begruendung": ""
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  },
+  {
+   "uebung_id": "U-B3-Z64-68-01",
+   "band": 3,
+   "art": "zwischen_uebung",
+   "lektion_oder_abschnitt": "Übungen 64–68 (Üben und Vertiefen)",
+   "taetigkeit": "Möglichst viele Begriffe zum Sachfeld Erinnerung finden",
+   "thema": "Wortschatz: Sachfeld",
+   "symbole": "1 Punkt",
+   "vorhanden": {
+    "ziele": [],
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "quelle": "fachlich",
+    "begruendung": "Sachfeld."
+   },
+   "meine": {
+    "ziele": [
+     "Z-B3-L65-W"
+    ],
+    "kein_ziel_passt": false,
+    "faehigkeit": "wortschatz_abrufen",
+    "sicherheit": "niedrig",
+    "begruendung": "Sachfeld Erinnerung; nur meminisse (L65) ist erkennbar."
+   },
+   "vergleich": {
+    "zielmengen": "einer ohne Ziel",
+    "faehigkeit_gleich": true,
+    "jaccard": 0.0
+   },
+   "einordnung": {
+    "kategorie": "Übungsbeschreibung zu dünn",
+    "begruendung": "Freies Sachfeld Erinnerung ohne Wörterliste; nur meminisse (L65) erkennbar."
+   },
+   "vorhandenes_zusatzziel_fraglich": false
+  }
+ ]
+}

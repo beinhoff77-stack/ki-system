@@ -1774,13 +1774,13 @@
    "einfuehrungsabschnitte": 3,
    "einfuehrung_kennungen": [
     "W",
-    "WH2",
-    "WH3"
+    "WH1",
+    "WH2"
    ],
    "einfuehrung_ids": [
     "E-B2-L48-W",
-    "E-B2-L48-WH2",
-    "E-B2-L48-WH3"
+    "E-B2-L48-WH1",
+    "E-B2-L48-WH2"
    ],
    "einstiegsseite_vorhanden": true
   },

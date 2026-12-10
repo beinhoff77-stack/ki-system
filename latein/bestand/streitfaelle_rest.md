@@ -37,3 +37,8 @@ Quellen: band3/pruefung/streitfaelle_runde6_band3.md (Band 3) und band1/pruefung
 - Band 2/3, Spaltenkopf „kons. Konj. (ī)“ in den Formentabellen: Runde 2 Nr.6 gilt nur für Band 1 (dort ĭ mit Breve); für Band 2/3 am Druck offen (Feinarbeit 5, „Offen“).
 - Band 3, Stammformen: zwei Ellipsen-Zeilen im Status strittig („…“ gegen „...“), Wert aus Abschrift A (Feinarbeit 5, „Offen“).
 - Band 3 Wortschatz L66 (W-B3-L66-22, „(im Relativsatz im Konj.)“): bleibt bewusst ohne eigene Bedeutung (Zusatz zu W-B3-L66-21, Runde 6 T4-10); kein offener Punkt, nur zur Klarheit.
+
+## Nachtrag 11.12., Runde 6b (band2/pruefung/streitfaelle_runde6b_band2.md)
+Die 12 "nicht geprüften" Wortschatzstellen (Band 2 L27, L30, L32 ×2, L35 ×2, L36, L37, L38, L50; Band 1 L1 hīc, L7 intéllegō) und Band 1 L21 sinere sind am Druckbild zweimal gelesen: überall "Datei richtig". parĕre (Band 2 S.156) trägt ein Breve. Offen bleiben nur: trāns-Ellipse Band 3 S.114 (rein typografisch) und NcI/Ncl Band 3 S.206 (geführt als NcI laut Textebene).
+Impressum Band 1: Titelseite "Adeamus! 1 – Ausgabe C", ISBN 978-3-637-01921-8, 1. Auflage, 4. Druck 2026. "Allgemeine Ausgabe" ist nur der Name des Eintrags im Reader. Band 1 ist Ausgabe C.
+Hinweis des Prüfers, redīre gehöre zu Lektion 20: trifft nicht zu. Randverweis S.113 liegt in Lektion 21 (Seiten 112–115); Kennung W-B1-L21-09 stimmt.

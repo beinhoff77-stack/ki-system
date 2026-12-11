@@ -1,7 +1,7 @@
 # Test des Text-Pakets EINST-TEXTE-B5 im Nachbau am echten Stand (ruecknahme_kette.py): Einspielen, Probe, Zweitlauf, Rücknahme, Abbrüche, Seiten-Lesefunktion, Wechselwirkung mit den anderen Rücknahmen.
 # Aufruf: python3 -I tools/tests/einst_texte_b5_test.py (vom Repo-Wurzelverzeichnis)
 import sys, os, json
-os.environ['RUE'] = 'v2'
+os.environ['RUE'] = 'v3'
 sys.path.insert(0, 'tools/tests')
 import ruecknahme_kette as K
 import einst_texte_b5 as T
@@ -35,10 +35,33 @@ def main():
         for pk in (F['t_e'], F['t_p']):
             o, fehler, z = lauf(s, pk); chk(f'Abbruch ({n})', fehler and 'ABBRUCH' in o and 'nichts geändert' in o and K.zust(s) == z, o[-300:])
         s.q('rollback to savepoint a')
+    # Abbrüche im Alt-Zustand: fremde Texte (auch gleich lang), geänderte Erklärung, fehlende Funktion/Auslöser
+    SATZ_LEN = len(T.SATZ)
+    for sql, n in (("update schule.regel_katalog set info = jsonb_set(info, '{wirkung_hinweis}', to_jsonb(info->>'wirkung_hinweis' || ' ' || repeat('x', %d))) where schluessel = 'wdh_erlass_direkt'" % SATZ_LEN, 'fremder gleich langer Anhang (Alt-Zustand)'),
+                   ("update schule.regel_katalog set info = jsonb_set(info, '{erklaerung}', to_jsonb('Anders: ' || (info->>'erklaerung'))) where schluessel = 'cockpit_nachpruefung_je_lerntag'", 'abweichende Erklärung (Alt-Zustand)'),
+                   ("drop function schule.einst_lesen()", 'Funktion einst_lesen fehlt'),
+                   ("drop function schule.einst_regel_geaendert() cascade", 'Auslöserfunktion fehlt (Auslöser mit weg)'),
+                   ("drop trigger regel_einst_revision on schule.regel", 'Auslöser regel_einst_revision fehlt')):
+        s.q('savepoint a'); s.q(sql)
+        for pk, pn in ((F['t_e'], 'Einspielen'), (F['t_p'], 'Probe'), (F['t_r'], 'Rücknahme')):
+            if pn == 'Rücknahme' and 'fehlt' in n: continue   # Rücknahme braucht Funktionen/Auslöser nicht (ändert nur Katalogzeilen); im exakten Alt-Zustand: nichts zu tun
+            o, fehler, z = lauf(s, pk); chk(f'Abbruch {pn} ({n})', fehler and 'ABBRUCH' in o and 'nichts geändert' in o and K.zust(s) == z, o[-300:])
+        s.q('rollback to savepoint a')
     # Einspielen, Zweitlauf
     o = s.q(F['t_e'], fail=False); chk('Einspielen läuft', 'Texte gesetzt' in o, o[-300:])
     z1 = K.zust(s); chk('Revisionen unverändert', s.q("select string_agg(revision::text, ',' order by schluessel) from schule.regel_katalog") == rev0)
     o = s.q(F['t_e'], fail=False); chk('Zweitlauf: schon eingespielt, nichts geändert', 'schon eingespielt' in o and K.zust(s) == z1, o[-300:])
+    chk('Neu-Zustand: exakter Neu-Fingerabdruck', kz(s) == T.FP_NEU, kz(s))
+    # Abbrüche im Neu-Zustand (Zweitlauf und Rücknahme): spätere Änderungen, fremde gleich lange Anhänge, geänderte Erklärung
+    for sql, n in (("update schule.regel_katalog set info = jsonb_set(info, '{wirkung_hinweis}', to_jsonb(left(info->>'wirkung_hinweis', length(info->>'wirkung_hinweis') - %d) || repeat('x', %d))) where schluessel = 'wdh_erlass_sauber'" % (len(T.SATZ), len(T.SATZ)), 'Satz durch fremden gleich langen Text ersetzt'),
+                   ("update schule.regel_katalog set info = jsonb_set(info, '{erklaerung}', to_jsonb('Später geändert: ' || (info->>'erklaerung'))) where schluessel = 'cockpit_nachpruefung_je_lerntag'", 'Erklärung nachträglich geändert'),
+                   ("update schule.regel_katalog set info = jsonb_set(jsonb_set(info, '{wirkung_hinweis}', to_jsonb(left(info->>'wirkung_hinweis', length(info->>'wirkung_hinweis') - %d) || repeat('y', %d))), '{titel}', to_jsonb('Fremd'::text)) where schluessel = 'wdh_erlass_direkt'" % (len(T.SATZ), len(T.SATZ)), 'zugleich fremder Anhang und Titel'),
+                   ("update schule.regel_katalog set max = '99'::jsonb where schluessel = 'wdh_erlass_direkt'", 'Spalte max geändert'),
+                   ("update schule.regel_katalog set info = jsonb_set(info, '{wirkung_hinweis}', to_jsonb(info->>'wirkung_hinweis' || ' Nachtrag.')) where schluessel = 'wdh_erlass_direkt'", 'Nachtrag hinter dem Satz')):
+        s.q('savepoint a'); s.q(sql)
+        for pk, pn in ((F['t_e'], 'Zweitlauf Einspielen'), (F['t_r'], 'Rücknahme')):
+            o, fehler, z = lauf(s, pk); chk(f'Abbruch {pn} ({n})', fehler and 'ABBRUCH' in o and 'nichts geändert' in o and K.zust(s) == z, o[-300:])
+        s.q('rollback to savepoint a')
     e = seite(s)
     chk('Seite: Erlass-Hinweise enden mit dem Zusatz', all(e[k]['wirkung_hinweis'].endswith(T.SATZ) and e[k]['wirkung_hinweis'].startswith('Gilt ab der nächsten bestandenen ersten Wiederholung') for k in T.ERL), [e[k]['wirkung_hinweis'][-120:] for k in T.ERL])
     j = e[T.JE]; chk('Seite: je_lerntag neu, gesperrt, Risiko niedrig', j['erklaerung'] == T.JE_NEU['erklaerung'] and not j['schreibbar'] and j['risiko'] == 'niedrig' and j['wirkung_hinweis'] == 'Keine Wirkung mehr.', j)
@@ -50,7 +73,7 @@ def main():
         o, fehler, z = lauf(s, F[d]); chk(f'Wechselwirkung: {n}-Rücknahme bricht ab, solange das Text-Paket drin ist (nichts geändert)', fehler and 'nichts geändert' in o and K.zust(s) == z, o[-300:])
     # Rücknahme, Zweitlauf
     o = s.q(F['t_r'], fail=False); chk('Rücknahme läuft', 'drei Zeilen wie live' in o and kz(s) == T.FP_ALT, o[-300:])
-    o = s.q(F['t_r'], fail=False); chk('Rücknahme Zweitlauf: nichts zu tun', 'nichts zu tun' in o, o[-300:])
+    o = s.q(F['t_r'], fail=False); chk('Rücknahme Zweitlauf: nichts zu tun', 'nichts zu tun' in o and kz(s) == T.FP_ALT, o[-300:])
     o = s.q(F['t_e'], fail=False); chk('wieder einspielen', 'Texte gesetzt' in o, o[-300:]); s.q(F['t_r'])
     # volle Kette mit dem Paket zuerst
     s.q(F['t_e'])

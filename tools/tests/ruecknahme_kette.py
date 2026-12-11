@@ -12,8 +12,8 @@ LIVE = json.loads(pathlib.Path('tools/tests/ruecknahme_live_stand.json').read_te
 F = {k: lies(v) for k, v in dict(erl_e='einst_erlass_einspielen.sql', erl_p='einst_erlass_probe.sql', erl_r='einst_erlass_ruecknahme.sql', w2_e='einst_wdh2_einspielen.sql', w2_p='einst_wdh2_probe.sql', w2_r='einst_wdh2_ruecknahme.sql',
      np_e='np_runde_einspielen.sql', np_p='np_runde_probe.sql', np_r='np_runde_ruecknahme.sql', a_e='einst_np_werte_einspielen.sql', a_p='einst_np_werte_probe.sql', a_r='einst_np_werte_ruecknahme.sql',
      b_e='einst_np_einspielen.sql', b_p='einst_np_probe.sql', b_r='einst_np_ruecknahme.sql').items()}
-RUE2 = os.environ.get('RUE') == 'v2'
-if RUE2: F['erl_r'] = lies('einst_erlass_ruecknahme_v2.sql'); F['a_r'] = lies('einst_np_werte_ruecknahme_v2.sql'); F['np_r'] = lies('np_runde_ruecknahme_v2.sql')
+RUE2 = os.environ.get('RUE') in ('v2', 'v3')   # v2: ERLASS/A/NP-RUNDE jeweils v2; v3: ERLASS v2, A und NP-RUNDE v3 (Nacharbeit nach Gegenprüfung 1712)
+if RUE2: V = os.environ['RUE']; F['erl_r'] = lies('einst_erlass_ruecknahme_v2.sql'); F['a_r'] = lies(f'einst_np_werte_ruecknahme_{V}.sql'); F['np_r'] = lies(f'np_runde_ruecknahme_{V}.sql')
 chk = I.chk
 def lauf(s, d, name):
     o = s.q(F[d], fail=False); s.q('commit') if False else None; return o

@@ -8,6 +8,7 @@ Bindungen (Live 12.12.2026, nur gelesen): karte_buchen md5 090da56f... (EINST-WD
 stufe3_uebungen_markieren; zwei Helfer-md5; Tabelle 380 Zeilen; Auslöser regel_einst_revision (volle Definition) und seine zwei Funktionen; Katalogzeile wie live (alt) bzw. wie vom Paket (neu).
 Aufruf: python3 -I tools/tests/stufe3_einschalten_v2.py [--pruefen]
 """
+import re
 import sys
 from pathlib import Path
 
@@ -40,7 +41,19 @@ REV = f"(select c.revision from schule.regel_katalog c where c.schluessel = '{KE
 PROT = f"(select count(*) from schule.regel_protokoll p where p.schluessel = '{KEY}')"
 GELB = ("(select count(*) from schule.aufgabe_nicht_schwer x join schule.aufgabe a on a.id = x.aufgabe_id where " + E.SCHWER_A +
         " and not schule.aufgabe_schwer_zaehlt(a))")
-FEHLT_EINST = "to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_protokoll') is null or to_regprocedure('schule.einst_lesen()') is null"
+OBJEKTE = [('aufgabe', "to_regclass('schule.aufgabe')::oid"), ('einheit', "to_regclass('schule.einheit')::oid"), ('karte_stand', "to_regclass('schule.karte_stand')::oid"),
+           ('aufgabe_nicht_schwer', "to_regclass('schule.aufgabe_nicht_schwer')::oid"), ('regel', "to_regclass('schule.regel')::oid"),
+           ('regel_katalog', "to_regclass('schule.regel_katalog')::oid"), ('regel_protokoll', "to_regclass('schule.regel_protokoll')::oid"),
+           ('karte_buchen', "to_regprocedure('schule.karte_buchen(bigint,bigint,boolean,smallint,timestamptz)')::oid"), ('einheit_lesen_intern', "to_regprocedure('schule.einheit_lesen_intern(bigint,bigint)')::oid"),
+           ('aufgabe_schwer_zaehlt', "to_regprocedure('schule.aufgabe_schwer_zaehlt(schule.aufgabe)')::oid"), ('stufe3_uebungen_markieren', "to_regprocedure('schule.stufe3_uebungen_markieren(jsonb)')::oid"),
+           ('aufgabe_zaehlt', "to_regprocedure('schule.aufgabe_zaehlt(schule.aufgabe)')::oid"), ('wd_regel', "to_regprocedure('schule.wd_regel(text, integer)')::oid"),
+           ('einst_lesen', "to_regprocedure('schule.einst_lesen()')::oid"), ('einst_regel_geaendert', "to_regprocedure('schule.einst_regel_geaendert()')::oid")]
+
+
+def fehlt_pruefung(titel):
+    w = ', '.join(f"({sq(n)}, {o})" for n, o in OBJEKTE)
+    return (f"  v_fehlt := (select string_agg(b.n, ', ') from (values {w}) b(n, o) where b.o is null);\n"
+            f"  if v_fehlt is not null then raise exception '{titel} ABBRUCH – nichts geändert: fehlt: %', v_fehlt; end if;\n")
 BIND_EINST = f"""  if exists (select 1 from (values ('schule.einst_lesen()', '{EINST_LESEN_MD5}'), ('schule.einst_regel_geaendert()', '{EINST_TRG_MD5}')) b(f, m) where (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(b.f)) is distinct from b.m)
      or (select count(*) from pg_trigger t where t.tgrelid = 'schule.regel'::regclass and t.tgname = 'regel_einst_revision' and t.tgenabled = 'O' and not t.tgisinternal and t.tgfoid = to_regprocedure('schule.einst_regel_geaendert()')
          and pg_get_triggerdef(t.oid) = '{TRIGGERDEF}') <> 1
@@ -50,11 +63,23 @@ BIND_EINST = f"""  if exists (select 1 from (values ('schule.einst_lesen()', '{E
   perform 1 from schule.regel_katalog c where c.schluessel = '{KEY}' for update;
   if (select count(*) from schule.regel_katalog c where c.schluessel = '{KEY}' and not c.schreibbar and c.einstellbar = 'nein-gesperrt') <> 1 then
     raise exception '@@T@@ ABBRUCH – nichts geändert: Katalogzeile {KEY} fehlt oder ist nicht gesperrt'; end if;
-  v_w := (select r.wert from schule.regel r where r.schluessel = '{KEY}');
   v_z := case {ROW} when '{ZEILE_ALT}' then 'alt' when '{ZEILE_NEU}' then 'neu' else 'abweichend' end;
-  if v_z = 'abweichend' then raise exception '@@T@@ ABBRUCH – nichts geändert: Katalogzeile {KEY} weder wie live (12.12.2026) noch wie vom Paket'; end if;
+  if v_z is distinct from 'alt' and v_z is distinct from 'neu' then raise exception '@@T@@ ABBRUCH – nichts geändert: Katalogzeile {KEY} weder wie live (12.12.2026) noch wie vom Paket'; end if;
   v_rev0 := {REV}; v_kat0 := (select count(*) from schule.regel_katalog); v_rest0 := {REST}; v_reg0 := {REG}; v_prot0 := {PROT};
 """
+
+
+def wirkung_probe(st):
+    """Wirkungsprobe des Erzeugers der Fassung 1, aber ohne 'nicht geprüft': jede Lücke ist ein Abbruch (nichts geändert), NULL zählt als Fehler."""
+    w = E.wirkung(st).replace('STUFE3-REGEL PROBELAUF ABBRUCH', 'STUFE3-REGEL EINSCHALTEN PROBELAUF ABBRUCH – nichts geändert')
+    ab = "raise exception 'STUFE3-REGEL EINSCHALTEN PROBELAUF ABBRUCH – nichts geändert: Wirkungsprobe nicht möglich (%)', "
+    w = w.replace("if v_a is null then v_nicht := 'Wirkung (kein Testkind oder keine passende Aufgabe)';", "if v_a is null or v_b is null then " + ab + "'kein Testkind oder keine passende Aufgabe';")
+    w = re.sub(r"elsif sqlerrm = 'S3_OK\|nein' then v_nicht := '[^']*';", "elsif sqlerrm = 'S3_OK|nein' then " + ab + "'verbleibende schwere Aufgabe setzte schwer_ok nicht';", w)
+    w = re.sub(r"elsif sqlerrm like 'S3_NICHT\|%' then v_nicht := substr\(sqlerrm, 10, 100\);", "elsif sqlerrm like 'S3_NICHT|%' then " + ab + "substr(sqlerrm, 10, 100);", w)
+    w = w.replace("else v_nicht := 'Wirkung: ' || left(sqlerrm, 100); end if;", "else " + ab + "left(sqlerrm, 100); end if;")
+    w, k = re.subn(r"if (\(select k\.schwer_ok .*?\)) then raise exception 'S3_FALSCH\|Schalter 1", r"if \1 is distinct from false then raise exception 'S3_FALSCH|Schalter 1", w, flags=re.S)
+    assert k == 1 and 'v_nicht' not in w, (k, w[-900:])
+    return w
 
 
 def sql_einschalten(probe, n=None):
@@ -64,33 +89,30 @@ def sql_einschalten(probe, n=None):
         st['n'] = n
     f, fm = E.FUNKTION[0], E.MARKIEREN[0]
     kopf = f"""-- STUFE3-REGEL EINSCHALTEN v2 – Schalter {KEY} 0 -> 1 und Textkorrektur dieser EINEN Katalogzeile (Stand 12.12.2026). {'PROBELAUF: Datei mit v_probe := true, rollt am Ende ALLES zurück.' if probe else 'EINSPIELEN (v_probe := false). Der Probelauf ist dieselbe Datei mit v_probe := true.'}
--- Erzeugt von tools/tests/stufe3_einschalten_v2.py. Ersetzt stufe3_regel_einschalten.sql (dessen Bindung an karte_buchen 28265ece... bricht seit EINST-WDH2). NUR NACH: App mit schwer_zaehlt live; Entscheidung des Nutzers 11.12.
--- Bindung hart: karte_buchen md5 {KB_MD5} mit der STUFE3-Zeile genau einmal; einheit_lesen_intern md5 {EL_MD5} mit genau einem Aufruf von stufe3_uebungen_markieren; {f} md5 {st['funktion']};
---   {fm} md5 {st['markieren']}; Tabelle {st['n']} Zeilen; Auslöser regel_einst_revision (volle Definition) und seine zwei Funktionen; Katalogzeile wie live oder schon wie vom Paket; Sperre pg_advisory_xact_lock(hashtext('schule.regel_einstellungen')).
--- Weiche: Wert 0 -> 1 (Revision +1 durch den Auslöser, Katalogtext korrigiert); Wert 1 und Text neu -> nichts geändert; sonst Abbruch. Keine starre Gesamtzählung des Katalogs (relativ + md5 über den unveränderten Rest). Rücknahme: stufe3_regel_zuruecksetzen_v2.sql.
+-- Erzeugt von tools/tests/stufe3_einschalten_v2.py. Ersetzt stufe3_regel_einschalten.sql (Bindung karte_buchen 28265ece... bricht seit EINST-WDH2). NUR NACH: App mit schwer_zaehlt live.
+-- Bindungen und Ablauf: inhalte/plan/stufe3-einschalten-v2.md. Kern: karte_buchen {KB_MD5[:8]}..., einheit_lesen_intern {EL_MD5[:8]}... (Stelle genau einmal), Helfer, Tabelle {st['n']} Zeilen, Auslöser regel_einst_revision, Katalogzeile wie live.
+-- Weiche: Wert 0 -> 1 (Revision +1, Katalogtext korrigiert); Wert 1 und Text neu -> nichts geändert; sonst Abbruch. Rücknahme: stufe3_regel_zuruecksetzen_v2.sql.
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
 """
     s = kopf + f"""do $s3e$
 declare
   v_probe boolean := {'true' if probe else 'false'};
-  fehler text[] := '{{}}'; d_kb text; d_el text; v_w jsonb; v_z text; n int; n_neu int; v_kurz text; v_l bigint; v_a bigint; v_b bigint; v_j jsonb; v_nicht text := '';
+  fehler text[] := '{{}}'; v_fehlt text; d_kb text; d_el text; v_w jsonb; v_z text; n int; n_neu int; v_kurz text; v_l bigint; v_a bigint; v_b bigint; v_j jsonb;
   v_rev0 int; v_kat0 int; v_rest0 text; v_reg0 text; v_prot0 int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  if to_regclass('schule.aufgabe_nicht_schwer') is null or to_regprocedure({sq(f)}) is null or to_regprocedure({sq(fm)}) is null or {FEHLT_EINST} then
-    raise exception 'STUFE3-REGEL EINSCHALTEN ABBRUCH – nichts geändert: STUFE3-REGEL oder die Einstellungsseite (EINST-S1) ist nicht eingespielt'; end if;
+{fehlt_pruefung('STUFE3-REGEL EINSCHALTEN')}  v_w := (select r.wert from schule.regel r where r.schluessel = '{KEY}');
   d_kb := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('{E.KB}'));
   d_el := (select p.prosrc from pg_proc p where p.oid = to_regprocedure('{E.EL}'));
   if (select count(*) from schule.aufgabe_nicht_schwer) <> {st['n']} then fehler := fehler || text 'Tabelle nicht mit {st['n']} Einträgen'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(f)})) <> {sq(st['funktion'])} then fehler := fehler || text '{f} nicht im geprüften Stand'; end if;
   if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure({sq(fm)})) <> {sq(st['markieren'])} then fehler := fehler || text '{fm} nicht im geprüften Stand'; end if;
   if md5(d_kb) <> '{KB_MD5}' or {E.zahl('d_kb', E.NEU)} <> 1 then fehler := fehler || format('karte_buchen nicht im Stand EINST-WDH2 (md5 %s)', md5(d_kb)); end if;
-  if md5(d_el) <> '{EL_MD5}' or {E.zahl('d_el', E.EL_NEU)} <> 1 or position({sq(E.EL_ANKER)} in d_el) > 0 then fehler := fehler || format('einheit_lesen_intern nicht im geprüften Stand (md5 %s)', md5(d_el)); end if;
-  if (select r.wert from schule.regel r where r.schluessel = '{KEY}') is null or (select r.wert from schule.regel r where r.schluessel = '{KEY}') not in ('0'::jsonb, '1'::jsonb) then
-    fehler := fehler || format('Regel {KEY} fehlt oder unerwarteter Wert %s', (select r.wert from schule.regel r where r.schluessel = '{KEY}')); end if;
+  if md5(d_el) <> '{EL_MD5}' or {E.zahl('d_el', E.EL_NEU)} <> 1 or coalesce(position({sq(E.EL_ANKER)} in d_el), 1) > 0 then fehler := fehler || format('einheit_lesen_intern nicht im geprüften Stand (md5 %s)', md5(d_el)); end if;
+  if v_w is null or v_w not in ('0'::jsonb, '1'::jsonb) then fehler := fehler || format('Regel {KEY} fehlt oder unerwarteter Wert %s', v_w); end if;
   if cardinality(fehler) > 0 then raise exception 'STUFE3-REGEL EINSCHALTEN ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
-""".replace('@@T@@', 'STUFE3-REGEL EINSCHALTEN') + BIND_EINST.replace('@@T@@', 'STUFE3-REGEL EINSCHALTEN') + f"""  if v_w = '1'::jsonb and v_z = 'neu' then v_kurz := 'schon eingeschaltet, nichts geändert';
-  elsif v_w = '1'::jsonb or v_z = 'neu' then raise exception 'STUFE3-REGEL EINSCHALTEN ABBRUCH – nichts geändert: Schalter und Katalogtext passen nicht zusammen (Schalter %, Text %)', v_w, v_z;
+""".replace('@@T@@', 'STUFE3-REGEL EINSCHALTEN') + BIND_EINST.replace('@@T@@', 'STUFE3-REGEL EINSCHALTEN') + f"""  if v_w is not distinct from '1'::jsonb and v_z is not distinct from 'neu' then v_kurz := 'schon eingeschaltet, nichts geändert';
+  elsif v_w is not distinct from '1'::jsonb or v_z is not distinct from 'neu' then raise exception 'STUFE3-REGEL EINSCHALTEN ABBRUCH – nichts geändert: Schalter und Katalogtext passen nicht zusammen (Schalter %, Text %)', v_w, v_z;
   else
     update schule.regel set wert = '1'::jsonb where schluessel = '{KEY}' and wert = '0'::jsonb;
     get diagnostics n = row_count;
@@ -115,14 +137,12 @@ begin
                    v_kurz, schule.wd_regel('{KEY}', 0), (select count(*) from schule.aufgabe_nicht_schwer), n, n_neu);
   if v_probe then
 """
-    w = E.wirkung(st).replace('STUFE3-REGEL PROBELAUF ABBRUCH', 'STUFE3-REGEL EINSCHALTEN PROBELAUF ABBRUCH – nichts geändert')
-    s += w + """  raise exception '%', left(format('STUFE3-REGEL EINSCHALTEN PROBELAUF %s – %s – ALLES zurückgerollt (nichts eingespielt)',
-    case when v_nicht = '' then 'bestanden' else 'NICHT vollständig (nicht geprüft: ' || v_nicht || ')' end, v_kurz), 590);
+    s += wirkung_probe(st) + """  raise exception 'STUFE3-REGEL EINSCHALTEN PROBELAUF bestanden – % – ALLES zurückgerollt (nichts eingespielt)', left(v_kurz, 400);
   end if;
   raise notice 'STUFE3-REGEL EINSCHALTEN %', v_kurz;
 end $s3e$;
 """
-    return s
+    return s.replace(' <> ', ' is distinct from ')
 
 
 def sql_zurueck(probe):
@@ -134,15 +154,13 @@ def sql_zurueck(probe):
     s = kopf + f"""do $s3z$
 declare
   v_probe boolean := {'true' if probe else 'false'};
-  v_w jsonb; v_z text; n int; v_kurz text; v_rev0 int; v_kat0 int; v_rest0 text; v_reg0 text; v_prot0 int;
+  v_w jsonb; v_z text; v_fehlt text; n int; v_kurz text; v_rev0 int; v_kat0 int; v_rest0 text; v_reg0 text; v_prot0 int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  if to_regclass('schule.aufgabe_nicht_schwer') is null or {FEHLT_EINST} then
-    raise exception 'STUFE3-REGEL RÜCKNAHME ABBRUCH – nichts geändert: STUFE3-REGEL oder die Einstellungsseite (EINST-S1) ist nicht eingespielt'; end if;
-  if (select r.wert from schule.regel r where r.schluessel = '{KEY}') is null or (select r.wert from schule.regel r where r.schluessel = '{KEY}') not in ('0'::jsonb, '1'::jsonb) then
-    raise exception 'STUFE3-REGEL RÜCKNAHME ABBRUCH – nichts geändert: Regel {KEY} fehlt oder unerwarteter Wert'; end if;
-""" + BIND_EINST.replace('@@T@@', 'STUFE3-REGEL RÜCKNAHME') + f"""  if v_w = '0'::jsonb and v_z = 'alt' then v_kurz := 'schon ausgeschaltet, nichts geändert';
-  elsif v_w = '0'::jsonb or v_z = 'alt' then raise exception 'STUFE3-REGEL RÜCKNAHME ABBRUCH – nichts geändert: Schalter und Katalogtext passen nicht zusammen (Schalter %, Text %)', v_w, v_z;
+{fehlt_pruefung('STUFE3-REGEL RÜCKNAHME')}  v_w := (select r.wert from schule.regel r where r.schluessel = '{KEY}');
+  if v_w is null or v_w not in ('0'::jsonb, '1'::jsonb) then raise exception 'STUFE3-REGEL RÜCKNAHME ABBRUCH – nichts geändert: Regel {KEY} fehlt oder unerwarteter Wert'; end if;
+""" + BIND_EINST.replace('@@T@@', 'STUFE3-REGEL RÜCKNAHME') + f"""  if v_w is not distinct from '0'::jsonb and v_z is not distinct from 'alt' then v_kurz := 'schon ausgeschaltet, nichts geändert';
+  elsif v_w is not distinct from '0'::jsonb or v_z is not distinct from 'alt' then raise exception 'STUFE3-REGEL RÜCKNAHME ABBRUCH – nichts geändert: Schalter und Katalogtext passen nicht zusammen (Schalter %, Text %)', v_w, v_z;
   else
     update schule.regel set wert = '0'::jsonb where schluessel = '{KEY}' and wert = '1'::jsonb;
     get diagnostics n = row_count;
@@ -163,7 +181,7 @@ begin
   raise notice 'STUFE3-REGEL RÜCKNAHME %', v_kurz;
 end $s3z$;
 """
-    return s
+    return s.replace(' <> ', ' is distinct from ')
 
 
 def dateien():

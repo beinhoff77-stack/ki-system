@@ -43,6 +43,8 @@ def teil1():
         ok('t1', len(re.findall(r'(?m)^do \$', c)) == 1 and c.strip().startswith('do $') and c.strip().endswith(';'), name)
         ok('t1', not re.search(r'(?i)\b(drop|delete|truncate)\b|create trigger', c.replace(V.TRIGGERDEF, '')), name)
         ok('t1', "set_config('lock_timeout', '3s', true)" in c, name)
+        ok('t1', 'NICHT vollständig' not in t and 'v_nicht' not in t, f'{name}: Probe darf nie "nicht vollständig" melden')
+        ok('t1', not re.search(r"[^<!=]<>|[^<>!:]=\s*(null|any\b)|(?<![a-z_.>:'])(v_w|v_z) (=|<>) ", c), f'{name}: nicht NULL-sichere Vergleiche mit v_w/v_z')
         ok('t1', f"v_probe boolean := {'true' if probe else 'false'};" in c, name)
         ok('t1', 'pg_advisory_xact_lock(hashtext(\'schule.regel_einstellungen\'))' in c and 'pg_get_triggerdef' in c, name)
         for m in re.findall(r"raise exception '([^']*ABBRUCH[^']*)'", c):
@@ -53,7 +55,7 @@ def teil1():
         x, y = a.split('\n'), b.split('\n')
         d = [(i, p, q) for i, (p, q) in enumerate(zip(x, y)) if p != q]
         ok('t1', len(x) == len(y) and [i for i, _, _ in d if not x[i].startswith('--')] == [i for i, _, _ in d if 'v_probe boolean' in x[i]] and len([1 for i, p, q in d if 'v_probe boolean' in p]) == 1, d[:3])
-    ok('t1', einp.rstrip().split('\n')[-12:-1] and 'PROBELAUF %s' in einp and 'ALLES zurückgerollt' in einp and 'ALLES zurückgerollt' in zurp)
+    ok('t1', 'PROBELAUF bestanden – ' in einp and 'PROBELAUF bestanden – ' in zurp and 'ALLES zurückgerollt' in einp and 'ALLES zurückgerollt' in zurp)
     # alte Bindung: karte_buchen 28265ece... passt zum heutigen Stand nicht mehr
     ok('t1', E.KB_LIVE_MD5 == '28265ece5fe8745fd0d985a1a4312488' and E.KB_LIVE_MD5 in lies('stufe3_regel_einschalten.sql') and V.KB_MD5 != E.KB_LIVE_MD5)
     print('Teil 1 bestanden:', ZAHL['t1'], 'Prüfungen')
@@ -107,6 +109,7 @@ def bauen():
     try:
         mig = (WURZEL / 'supabase/migrations/20261223_stufe3_regel.sql').read_text(encoding='utf-8')
         pg.sql(STUBS + DATEN)
+        pg.sql("create function public.zz_n() returns text language plpgsql as $$ begin return (select count(*)::text from schule.aufgabe_nicht_schwer); exception when others then return 'fehlt'; end $$;")
         # echte Helfer und Tabelle aus der Migration (Texte wörtlich), Schalter 0
         bloecke = re.findall(r'execute \$s3x\$(.*?)\$s3x\$;', mig, re.S)
         for b in bloecke:
@@ -133,8 +136,8 @@ def bauen():
 
 
 SNAP = ("select md5((select md5(string_agg(r::text, '|' order by r.schluessel)) from schule.regel r) || (select md5(string_agg(to_jsonb(k)::text, '|' order by k.schluessel)) from schule.regel_katalog k) "
-        "|| (select count(*)::text from schule.regel_protokoll) || (select count(*)::text from schule.aufgabe_nicht_schwer) || (select md5(string_agg(to_jsonb(s)::text, '|' order by s.lernender_id, s.einheit_id, s.lernziel)) from schule.karte_stand s)"
-        "|| (select md5(prosrc) from pg_proc where oid = to_regprocedure('%s')) || (select md5(prosrc) from pg_proc where oid = to_regprocedure('%s')))" % (E.KB, E.EL))
+        "|| (select count(*)::text from schule.regel_protokoll) || public.zz_n() || (select md5(string_agg(to_jsonb(s)::text, '|' order by s.lernender_id, s.einheit_id, s.lernziel)) from schule.karte_stand s)"
+        "|| coalesce((select md5(prosrc) from pg_proc where oid = to_regprocedure('%s')), '-') || coalesce((select md5(prosrc) from pg_proc where oid = to_regprocedure('%s')), '-'))" % (E.KB, E.EL))
 
 
 def szenario(pg, name, vorher, paket, erwartet):
@@ -202,6 +205,26 @@ def teil2():
         szenario(pg, 'Schalter 1, Text alt', "update schule.regel set wert = '1'::jsonb where schluessel = 'stufe3_nicht_schwer_an';", ein, 'Schalter und Katalogtext passen nicht zusammen')
         szenario(pg, 'Katalogzeile entsperrt', "update schule.regel_katalog set schreibbar = true where schluessel = 'stufe3_nicht_schwer_an';", ein, 'fehlt oder ist nicht gesperrt')
         szenario(pg, 'Rücknahme bei Schalter 0 + Text alt: nichts zu tun', '', zur, 'KEIN FEHLER')
+
+        # 3b. NULL-Sicherheit: fehlende Objekte -> eindeutiger Abbruch vor jeder Änderung, für Einspielen, Probe, Rücknahme und deren Probe
+        alle = (('Einspielen', ein), ('Probe', einp), ('Rücknahme', zur), ('Rücknahme-Probe', zurp))
+        negativ = [
+            ('karte_buchen fehlt', f"execute 'drop function ' || '{E.KB}' || ' cascade';", 'fehlt: karte_buchen'),
+            ('einheit_lesen_intern fehlt', f"execute 'drop function ' || '{E.EL}' || ' cascade';", 'fehlt: einheit_lesen_intern'),
+            ('Helfer aufgabe_schwer_zaehlt fehlt', "drop function schule.aufgabe_schwer_zaehlt(schule.aufgabe) cascade;", 'fehlt: aufgabe_schwer_zaehlt'),
+            ('Helfer stufe3_uebungen_markieren fehlt', "drop function schule.stufe3_uebungen_markieren(jsonb) cascade;", 'fehlt: stufe3_uebungen_markieren'),
+            ('Tabelle aufgabe_nicht_schwer fehlt', "drop table schule.aufgabe_nicht_schwer cascade;", 'fehlt: aufgabe_nicht_schwer'),
+            ('Regelzeile fehlt', "delete from schule.regel where schluessel = 'stufe3_nicht_schwer_an';", 'fehlt oder unerwarteter Wert'),
+            ('Katalogzeile fehlt', "delete from schule.regel_katalog where schluessel = 'stufe3_nicht_schwer_an';", 'fehlt oder ist nicht gesperrt'),
+            ('Auslöser fehlt', 'drop trigger regel_einst_revision on schule.regel;', 'Auslöser regel_einst_revision nicht im geprüften Stand'),
+        ]
+        for dname, d in alle:
+            for nname, vor, erw in negativ:
+                szenario(pg, f'{dname}: {nname}', vor, d, erw)
+        szenario(pg, 'Probe: kein Testkind -> Abbruch statt "nicht vollständig"', 'update schule.lernender set ist_test = false;', einp, 'Wirkungsprobe nicht möglich')
+        szenario(pg, 'Probe: Etappe ohne passende Aufgabe -> Abbruch', "update schule.aufgabe set freigegeben = false where id in (9002, 9021);", einp, 'Wirkungsprobe nicht möglich')
+        szenario(pg, 'Tabelle leer', 'delete from schule.aufgabe_nicht_schwer;', ein, 'Tabelle nicht mit 4 Einträgen')
+        ZAHL['negativ_dateien'] = len(alle)
         ZAHL['aus3'] = 1
         # 4. Einschalten
         rev0 = int(S(pg, "select revision from schule.regel_katalog where schluessel = 'stufe3_nicht_schwer_an'"))

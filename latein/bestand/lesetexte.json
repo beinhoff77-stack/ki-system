@@ -1,13 +1,16 @@
 {
  "stand": "11.12.2026",
- "hinweise": {
-  "kennungen": "Hauptlesetext T-B<Band>-L<LL>-H, Lesestück der Einstiegsseite T-B<Band>-L<LL>-E, Zusatzlesetext in Zwischenabschnitten T-B<Band>-S<Seite>; Abschnitte A-B<Band>-S<erste Seite>.",
-  "status_felder": "woerter_latein_status stammt vom Helfer (gezaehlt/geschaetzt). Für zeilen, saetze, laengster_satz_woerter und fussnoten_anzahl gab der Helfer keine eigene Angabe: Status = nicht_angegeben. Wo der Helfer 0 eintrug und 0 nicht plausibel ist (zeilen in Band 3 L51-59), steht null.",
-  "inhalt": "Texte der Helfer nur umsortiert, nicht umgeschrieben. Titel und Belegstellen (je höchstens 8 Wörter) sind die einzigen lateinischen Passagen.",
-  "einleitung_deutsch": "Bei Freitext-Antworten (Band 3 L51-59) steht True/False plus einleitung_deutsch_original.",
-  "schwierigkeit": "Schwierigkeitsnoten stammen von sechs verschiedenen Helfern und sind zwischen den Bereichen nicht geeicht.",
-  "vorgriffe_geprueft": "Urteile: Wort schon Lernwort, Grammatikschritt später (formal Vorgriff auf die Grammatik) | als Fußnote oder Wortangabe gestützt? unbekannt | echter Vorgriff | nicht prüfbar | schon eingeführt – Helfer irrt"
- },
+ "hinweise": [
+  {
+   "kennungen": "Hauptlesetext T-B<Band>-L<LL>-H, Lesestück der Einstiegsseite T-B<Band>-L<LL>-E, Zusatzlesetext in Zwischenabschnitten T-B<Band>-S<Seite>; Abschnitte A-B<Band>-S<erste Seite>.",
+   "status_felder": "woerter_latein_status stammt vom Helfer (gezaehlt/geschaetzt). Für zeilen, saetze, laengster_satz_woerter und fussnoten_anzahl gab der Helfer keine eigene Angabe: Status = nicht_angegeben. Wo der Helfer 0 eintrug und 0 nicht plausibel ist (zeilen in Band 3 L51-59), steht null.",
+   "inhalt": "Texte der Helfer nur umsortiert, nicht umgeschrieben. Titel und Belegstellen (je höchstens 8 Wörter) sind die einzigen lateinischen Passagen.",
+   "einleitung_deutsch": "Bei Freitext-Antworten (Band 3 L51-59) steht True/False plus einleitung_deutsch_original.",
+   "schwierigkeit": "Schwierigkeitsnoten stammen von sechs verschiedenen Helfern und sind zwischen den Bereichen nicht geeicht.",
+   "vorgriffe_geprueft": "Urteile: Wort schon Lernwort, Grammatikschritt später (formal Vorgriff auf die Grammatik) | als Fußnote oder Wortangabe gestützt? unbekannt | echter Vorgriff | nicht prüfbar | schon eingeführt – Helfer irrt"
+  },
+  "12.12.2026: 13 Einstiegslesestuecke Band 2 L38-50 nachgetragen (T-B2-L38-E bis L50-E)."
+ ],
  "lektionen": [
   {
    "band": 1,
@@ -6648,9 +6651,64 @@
     "S.79 Lesetext 'Wenn alle Wege versperrt sind'"
    ],
    "lesetext_ids": [
+    "T-B2-L38-E",
     "T-B2-L38-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L38-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 38,
+     "abschnitt_id": null,
+     "titel": "Monsterliebe – Pasiphaë setzt sich bei Minos für ihren Sohn ein",
+     "seite": 76,
+     "textsorte": "Dialog (Streitgespräch, Sprecherkürzel M. und P.)",
+     "inhalt": "Minos spricht mit seiner Frau Pasiphaë über den immer größer werdenden Minotaurus und will ihn einsperren lassen. Sie widerspricht empört, doch er hält dagegen: Das Ungeheuer werde sonst von den Kretern getötet oder müsse weggesperrt werden. Zum Glück sei Dädalus da, der ein Gebäude bauen könne. Pasiphaë willigt ein, weil sie dem Sohn ein Leben in einem großen, schönen Haus wünscht und nicht wie ein Rind.",
+     "personen": [
+      "Minos",
+      "Pasiphaë",
+      "Minotaurus (erwähnt)",
+      "Dädalus (erwähnt)"
+     ],
+     "ort_zeit": "Kreta, mythische Vorzeit",
+     "zeilen": 6,
+     "zeilen_status": "helfer",
+     "woerter_latein": 74,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 10,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 18,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "AcI mit Passiv-Infinitiv (Eum claudī necesse est), 1x",
+      "Futur I Passiv (claudētur, occīdētur), 2x; Futur I Aktiv (impediet), 1x",
+      "aut ... aut, 1x",
+      "Verneinte Frage mit Nōnne, 1x",
+      "Imperativ Cavē, 1x",
+      "Relativsatz/quod-Anschluss und kausales-erklärendes quod (quod adest, quod Mīnōtaurum ... impediet), 2x",
+      "nōlō/volō + AcI bzw. Infinitiv, 2x",
+      "ā + Ablativ (ā nōbīs, ā Crētēnsibus, ā fugā, ā vī), 4x",
+      "Komparativ-Adverb magis magisque, 1x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [
+      "Dativ bei esse (eī esse, Dativus possessivus/AcI mit Dativ) wird erst in L42 eingeführt; hier nur im AcI und kaum auffällig"
+     ],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "magis magisque crēscit",
+      "Cavē odium Crētēnsium!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Wortangaben fehlen; Schlüsselwörter fett im Text, Überschrift als Deutsch-Einleitung, dazu Sachinformation auf derselben Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurzer Dialog mit überschaubaren Sätzen, aber ein langer Satz (18 Wörter) mit Relativ-/quod-Anschluss und viele Futurformen. Der neue ut/ne-Konjunktiv (Lektionsgrammatik) kommt im Text noch gar nicht vor; der Text bereitet nur den Stoff inhaltlich vor. Das Dialogformat erleichtert das Verstehen.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L38-H",
      "rolle": "haupt",
@@ -6767,9 +6825,63 @@
     "S.83 Lesetext 'Eine Liebe, die den Tod überwindet'"
    ],
    "lesetext_ids": [
+    "T-B2-L39-E",
     "T-B2-L39-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L39-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 39,
+     "abschnitt_id": null,
+     "titel": "Liebe geht durch die Ohren: Wie Orpheus Eurydike für sich gewinnt",
+     "seite": 80,
+     "textsorte": "Werbende Rede im Dialog (Orpheus spricht, Eurydike antwortet kurz)",
+     "inhalt": "Orpheus wirbt um die schöne Eurydike und stellt sich vor: Seine Mutter ist eine Muse, sein Vater Apollo, der ihm die Lyra geschenkt hat. Wenn er singe, rührten sich sogar grausame Tiere, Sorgen verschwänden, Streit werde beigelegt. Eurydike ist überzeugt und bittet ihn, weiterzusingen und ihr Herz zu bewegen.",
+     "personen": [
+      "Orpheus",
+      "Eurydike",
+      "Mūsa (Mutter)",
+      "Apollo (Vater)"
+     ],
+     "ort_zeit": "Mythische Vorzeit, kein Ort genannt",
+     "zeilen": 5,
+     "zeilen_status": "helfer",
+     "woerter_latein": 59,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 5,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 26,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Ablativ der Mittel/Trennung (vōce meā, ex animīs, pāce), 3x",
+      "Relativsatz (ā quā, quī mihi dōnāvit), 2x",
+      "cum + Indikativ Präsens (Cum cantō), 1x",
+      "Passiv Präsens (moventur, pelluntur, solvuntur, coniunguntur), 4x",
+      "Vokativ (cāra Eurydicē, Cāre Orpheu), 2x",
+      "Imperativ (Cantā, movē), 2x",
+      "Perfekt (accēpī, dōnāvit), 2x",
+      "Genitiv Plural (Mūsārum, bestiārum crūdēlium), 2x"
+     ],
+     "neu_in_diesem_text": [
+      "cum mit Indikativ (Cum cantō) ist wiederholter Stoff; der neue Konjunktiv-cum kommt im Text nicht vor"
+     ],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Cum cantō, moventur animī",
+      "Cantā et movē cor meum!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Wortangaben nicht als Fußnoten; Schlüsselwörter fett oder grau hervorgehoben (z. B. cāra, dulcem, cantō, crūdēlium, lyram, mūsicam), Deutsch-Überschrift als Einleitung",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Nur 59 Wörter, einfache Einzelsätze, viele Passivformen im Präsens und ein sehr langer Satz (26 Wörter) mit Aufzählung per Asyndeton. Der neue cum-Konjunktiv wird nicht gebraucht, daher Vorbereitung statt Übung.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L39-H",
      "rolle": "haupt",
@@ -6887,9 +6999,62 @@
     "S.95 Lesetext 'Ein Blinder zeigt Jason den Weg'"
    ],
    "lesetext_ids": [
+    "T-B2-L40-E",
     "T-B2-L40-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L40-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 40,
+     "abschnitt_id": null,
+     "titel": "Ein wundersames Schiff",
+     "seite": 92,
+     "textsorte": "Erzählung mit Selbstgespräch und wörtlicher Rede der Göttin",
+     "inhalt": "Iason verlässt den König betrübt, denn er weiß, dass er ohne ein geeignetes Schiff die Aufgabe nicht schaffen kann. Er überlegt, dass Waffen gegen die Gefahren des Meeres nichts nützen und er ein schnelles neues Schiff braucht. Da hört er die Göttin Minerva, die ihm Mut zuspricht und ein wunderbares Schiff verspricht, das Winde, Stürme und verborgene Gefahren erkennen und ihm sogar berichten kann.",
+     "personen": [
+      "Iason",
+      "König (Pelias, nicht genannt)",
+      "Minerva"
+     ],
+     "ort_zeit": "Griechenland, mythische Vorzeit, vor der Fahrt der Argonauten",
+     "zeilen": 6,
+     "zeilen_status": "helfer",
+     "woerter_latein": 80,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 7,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 20,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Futur I (poterō, aedificābō, sciet, cernet, nōscet, poterit), 6x",
+      "Futur II (viderit), 1x",
+      "AcI mit Passiv-Infinitiv (illum labōrem ... cōnficī nōn posse), 1x",
+      "opus est mit Ablativ (nāve opus est), 2x",
+      "Plusquamperfekt (nōverat), 1x",
+      "cum + Indikativ Imperfekt/Perfekt (cum vōcem audīvit), 1x",
+      "Prohibitiv Nōlī + Infinitiv, 1x",
+      "nec ... nec, 1x",
+      "Relativsatz (quae viderit), 1x",
+      "ā/sine + Ablativ (ā rēge, sine nāve), 2x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Nāve mihi opus est",
+      "Nōlī dēspērāre!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett im Text (turpī, idōneā, tēlīs, opus est, cernet, occulta), Deutsch-Überschrift, Sachinformation auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "80 Wörter, aber Sätze bis 20 Wörter, viele Futurformen und die Konstruktion opus est + Ablativ. Die neuen Stoffe der Lektion (ipse, doppelter Akkusativ) kommen im Text nicht vor, daher inhaltlich-lexikalische Vorbereitung. Fett markierte Hilfen erleichtern das Lesen.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L40-H",
      "rolle": "haupt",
@@ -6993,9 +7158,62 @@
     "S.99 Lesetext 'Wird Medea sich rächen?'"
    ],
    "lesetext_ids": [
+    "T-B2-L41-E",
     "T-B2-L41-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L41-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 41,
+     "abschnitt_id": null,
+     "titel": "Rettung für Jason? Medea trifft eine Entscheidung",
+     "seite": 96,
+     "textsorte": "Monolog (innere Zwiegespräch) mit Ausrufen und rhetorischen Fragen",
+     "inhalt": "Medea, die Königstochter, kann den fremden Griechen Iason nicht aus dem Kopf bekommen und schwärmt von seiner Stärke und seinen bestandenen Gefahren. Ihr Vater sei ihm feindlich gesinnt, doch sie weiß, dass Iason ohne ihre Hilfe sterben wird. Sie fragt sich, ob es nicht ein Verbrechen gegen den Vater wäre, ihn zu unterstützen, und denkt zugleich, es wäre ebenso frevelhaft, den schönen jungen Mann sterben zu lassen.",
+     "personen": [
+      "Medea",
+      "Iason",
+      "Aietes (Vater, als pater meus)"
+     ],
+     "ort_zeit": "Kolchis, mythische Vorzeit",
+     "zeilen": 6,
+     "zeilen_status": "helfer",
+     "woerter_latein": 77,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 11,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 15,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Irrealis/Konjunktiv Imperfekt (esset, sinerem), 2x",
+      "AcI (sciō nēminem mortālem eōs superāre posse), 1x",
+      "Ausrufe/Fragen mit Quam/Quanta/Cūr/Nōnne, ca. 9x",
+      "Partizip Perfekt Passiv (impositōs, adiūtus erit), 2x",
+      "Dativ (mihi, eī), 2x",
+      "Ablativ der Art und Weise bzw. Mittel (fortī animō, beneficiō meō), 2x",
+      "Futur I (occidet, 2x) und Futur II Passiv (adiūtus erit), 1x",
+      "Perfekt (superāvit, fuit), 2x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [
+      "Quam/Quanta als Ausrufe und Cūr-Fragen: im Bestand kein Hinweis auf frühere Einführung, Vorgriff nicht sicher belegbar"
+     ],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Cūr illum Graecum semper cōgitō?",
+      "Iāsōn occidet!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Wortangaben nicht als Fußnoten; fett markiert (Quanta, inimīcus, beneficiō, Facinus nefārium), Deutsch-Überschrift",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Viele kurze Sätze (11 in 77 Wörtern), längster 15 Wörter; emotionaler Ton mit Ausrufen und Fragen ist gut lesbar. Anspruch durch Irrealis, AcI und Futur II Passiv. Die Grammatik der Lektion (idem, Ortsangaben) kommt nicht vor.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L41-H",
      "rolle": "haupt",
@@ -7106,9 +7324,62 @@
     "S.103 Lesetext 'Kommt Theseus zurück?'"
    ],
    "lesetext_ids": [
+    "T-B2-L42-E",
     "T-B2-L42-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L42-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 42,
+     "abschnitt_id": null,
+     "titel": "Medeas letzter Coup",
+     "seite": 100,
+     "textsorte": "Erzählung mit wörtlicher Rede (Comic-Sprechblase „plopp“ am Schluss)",
+     "inhalt": "König Aegeus nimmt den ihm unbekannten jungen Theseus, seinen eigenen Sohn, als Gast auf. Medea, voller Hass, überredet den König, Theseus mit vergiftetem Wein zu beseitigen. Als Theseus den Wein trinken will, erkennt Aegeus am Schwert, wer er ist, und verhindert es im letzten Moment. Er dankt den Göttern für die Rettung des Sohnes und fragt nach Medea, die sich inzwischen in Luft aufgelöst hat.",
+     "personen": [
+      "Aegeus",
+      "Theseus",
+      "Medea"
+     ],
+     "ort_zeit": "Athen, mythische Vorzeit",
+     "zeilen": 9,
+     "zeilen_status": "helfer",
+     "woerter_latein": 78,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 9,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 25,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "ut-Satz mit Konjunktiv Imperfekt (ut ... tolleret), 1x",
+      "nē-Satz mit Konjunktiv Imperfekt nach prohibuit (nē biberet), 1x",
+      "Irrealis der Vergangenheit/Konjunktiv Plusquamperfekt (occidissēs), 1x",
+      "quod kausal, 2x",
+      "cum inversum (cum ... cōgnōvit), 1x",
+      "persuādēre mit Dativ + ut (rēgī persuāsit, ut ...), 1x",
+      "Participium coniunctum (odiō mōta), 1x",
+      "Ablativ (vīnō venēnātō, odiō, vitiō meō), 3x",
+      "Plusquamperfekt (nōverat, solverat), 2x",
+      "Dativ bei grātiās agere (Deīs), 1x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "ut Thēseum vīnō venēnātō tolleret",
+      "tē repperī, fīlī!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Wortangabe als Fußnote (venēnātus, -a, -um: vergiftet); sechs Schlüsselwörter fett (ignōtum, repperī, Vitiō, incolumis, Salūtem, crīmen); Deutsch-Überschrift; Bild von Aegeus, Theseus und Medea",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Erster längerer Satz (25 Wörter) mit eingeschobenem Nebensatz und Partizipialkonstruktion, dazu Konjunktiv Imperfekt/Plusquamperfekt und cum inversum. Die neuen Dativ-Verwendungen der Lektion kommen kaum vor. Gemildert durch Fußnote, Fettdruck und eine spannende, komische Handlung.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L42-H",
      "rolle": "haupt",
@@ -7218,9 +7489,63 @@
     "S.113 Lesetext 'Was König Ödipus aufdeckte'"
    ],
    "lesetext_ids": [
+    "T-B2-L43-E",
     "T-B2-L43-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L43-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 43,
+     "abschnitt_id": null,
+     "titel": "Ödipus ist ratlos",
+     "seite": 110,
+     "textsorte": "Monolog (Selbstgespräch mit eingebettetem Orakelspruch)",
+     "inhalt": "Ödipus denkt verzweifelt über den Orakelspruch von Delphi nach, er werde seinen Vater töten und seine Mutter heiraten. Der Spruch hat ihn erschüttert und er verlässt den Tempel. Er will weder das eine noch das andere tun und fürchtet um seine vermeintlichen Eltern in Korinth. Darum beschließt er, dem Schicksal nicht nachzugeben, sondern aus Korinth zu fliehen, um ihm zu entgehen.",
+     "personen": [
+      "Ödipus",
+      "Apollo (als Gott des Orakels)",
+      "Eltern in Korinth (erwähnt)"
+     ],
+     "ort_zeit": "Delphi, vor dem Tempel; mythische Vorzeit",
+     "zeilen": 5,
+     "zeilen_status": "helfer",
+     "woerter_latein": 62,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 7,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 18,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Futur I (occīdēs, dūcēs, fugiam, effugiam), 4x",
+      "Participium coniunctum (perturbātus ac perterritus), 1x",
+      "Perfekt Passiv (ēdita sunt), 1x",
+      "volō/nōlō + Infinitiv, 3x; cōnstituī + Infinitiv, 1x",
+      "Relativsätze (quī mihi cōnsuluit, quae mē ēdidit), 2x",
+      "neque ... neque, 1x",
+      "Dativ bei Verben (mihi cōnsuluit, fātō concēdere), 2x",
+      "Ablativ der Trennung (ē templō, Corinthō), 2x",
+      "Orakelspruch als Zitat im Zitat, 1x"
+     ],
+     "neu_in_diesem_text": [
+      "Participium coniunctum (Wiederholungsstoff dieser Lektion): perturbātus ac perterritus, 1x"
+     ],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Tū patrem occīdēs",
+      "Neque patrem occīdere neque mātrem"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett oder grau (ōrāculō, ēdita, deinde, ēdidit, laedere, flāgitium, Cōnstituī, concēdere); Deutsch-Überschrift; Sachinformation zum Orakel von Delphi auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurzer, klar gegliederter Monolog mit überwiegend einfachen Hauptsätzen und Futur; nur der erste Satz ist mit 18 Wörtern lang (Orakelspruch im Zitat). Die neue Grammatik der Lektion (Ablativus absolutus) kommt nicht vor, das Participium coniunctum nur einmal.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L43-H",
      "rolle": "haupt",
@@ -7332,9 +7657,68 @@
     "S.117 Lesetext 'Antigones Entscheidung'"
    ],
    "lesetext_ids": [
+    "T-B2-L44-E",
     "T-B2-L44-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L44-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 44,
+     "abschnitt_id": null,
+     "titel": "Antigone und ihre Schwester Ismene: Zwei Meinungen prallen aufeinander",
+     "seite": 114,
+     "textsorte": "Streitgespräch (Dialog mit Sprecherkürzeln Ismēna/Antigona)",
+     "inhalt": "Ismene und Antigone streiten über das Verbot Kreons, den toten Polyneikes zu begraben. Ismene verweist darauf, dass der neue König die Gesetze macht und man ihm gehorchen muss; ihr Bruder habe die Heimatstadt angegriffen und sich wie ein wildes Tier verhalten. Antigone hält dagegen, dass sie das göttliche Gesetz höher achtet und seine Strafe nicht fürchtet: Sie werde den Göttern gehorchen.",
+     "personen": [
+      "Ismene",
+      "Antigone",
+      "Kreon (erwähnt)",
+      "Polyneikes (erwähnt als frāter)"
+     ],
+     "ort_zeit": "Theben, nach dem Tod der Brüder; mythische Vorzeit",
+     "zeilen": 6,
+     "zeilen_status": "helfer",
+     "woerter_latein": 69,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 11,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 13,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Ablativus absolutus (Frātribus nostrīs occīsīs), 1x",
+      "oportet/dēbēmus + Infinitiv bzw. AcI, 4x",
+      "AcI (Scīs frātrem ... commīsisse), 1x",
+      "Dativ bei pārēre (lēgī, Lēgibus; 2x) und Dativ Creontis/tibi (est)",
+      "Fragen mit Nōnne/Num, 3x",
+      "Futur I (vītābō, pārēbō), 2x",
+      "Relativsatz (quem vīvum amāvimus), 1x",
+      "Ablativ bei carēre (sepulcrō), 1x",
+      "Genitivus pretii (māgnī aestimās), 1x",
+      "doppelter Akkusativ (bestiam ferām sē praestitit), 1x"
+     ],
+     "neu_in_diesem_text": [
+      "Ablativus absolutus mit Nomen und Partizip (Frātribus ... occīsīs), 1x"
+     ],
+     "vorgriffe": [
+      "Num in direkter Frage (Num vīs ... carēre?): Direkte/indirekte Fragen laut Bestand erst L47-G2",
+      "Genitivus pretii (māgnī aestimās): im Bestand nicht ausdrücklich verzeichnet, Vorgriff nicht sicher"
+     ],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Lēgibus deōrum pārēbō.",
+      "Nōnne pudor tibi est?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett oder grau (statuere, vīvum, sepulcrō, sepelīre, oppūgnāvit, ferām); Deutsch-Überschrift; Gemälde und Sachinformation auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Dialog mit vielen kurzen Sätzen (11 in 69 Wörtern, längster 13), dadurch gut lesbar. Anspruch durch Ablativus absolutus, mehrere Konstruktionen mit oportet/AcI und Dativ bei pārēre. Die Hilfen sind gering, aber der Inhalt wird durch die Sachinformation vorbereitet.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L44-H",
      "rolle": "haupt",
@@ -7443,9 +7827,62 @@
     "S.127 Lesetext 'Will Alexander zu viel?'"
    ],
    "lesetext_ids": [
+    "T-B2-L45-E",
     "T-B2-L45-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L45-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 45,
+     "abschnitt_id": null,
+     "titel": "Was wünscht sich ein Philosoph von Alexander?",
+     "seite": 124,
+     "textsorte": "Anekdote (kurze Erzählung mit wörtlicher Rede)",
+     "inhalt": "Alexander will den berühmten Philosophen Diogenes kennenlernen, den alle wegen seines bedürfnislosen Lebens „Hund“ nennen. Er tritt an den in der Sonne Liegenden heran und prahlt mit seiner Macht: Unter seiner Führung werde Dareios besiegt und würden die Völker bis ans Ende der Welt unterworfen. Er bietet Diogenes jeden Wunsch an, doch dieser bittet nur darum, ihm aus der Sonne zu gehen.",
+     "personen": [
+      "Alexander der Große",
+      "Diogenes",
+      "Dareios (erwähnt)"
+     ],
+     "ort_zeit": "Nicht genannt (Griechenland); um 330 v. Chr.",
+     "zeilen": 11,
+     "zeilen_status": "helfer",
+     "woerter_latein": 66,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 6,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 17,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Ablativus absolutus (Mē imperante, mē duce), 2x",
+      "Futur I (vincētur, subicient, prōcēdent, praebēbō), 4x",
+      "Futur II (cupīveris), 1x",
+      "Imperfekt Passiv (appellābātur), 1x",
+      "Participium coniunctum/Partizip Präsens (in sōle iacentem), 1x",
+      "kausales quia, 1x",
+      "Vergleich mit ut (vītam ... ēgit ut canis), 1x",
+      "Relativsatz (quae cupīveris), 1x",
+      "Imperativ (Dēcēde), 1x",
+      "Ablativ (māgnā vōce, in sōle, ā sōle), 3x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Mē imperante Dārīus vincētur",
+      "Dēcēde, quaesō, ā sōle!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 1,
+      "art": "Eine Fußnote (philosophus, -ī m: der Philosoph, zweimal markiert); vier Wörter fett (infēstās subicient, ultimās, prōcēdent); Deutsch-Überschrift; Gemälde und Sachinformation auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Kurze Anekdote mit nur 6 Sätzen, einer davon 17 Wörter lang mit Ablativus absolutus (Mē imperante / mē duce) und Futur. Die Lektionsgrammatik (Konjunktiv Präsens und Perfekt) kommt noch nicht vor. Gute Hilfen (Fußnote, Fettdruck), klare Handlung und bekannte Figuren.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L45-H",
      "rolle": "haupt",
@@ -7557,9 +7994,64 @@
     "S.131 Lesetext 'Caesar im Land der Wunder'"
    ],
    "lesetext_ids": [
+    "T-B2-L46-E",
     "T-B2-L46-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L46-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 46,
+     "abschnitt_id": null,
+     "titel": "Warum Caesar in Spanien weinte",
+     "seite": 128,
+     "textsorte": "Anekdote (Erzählung mit wörtlicher Rede)",
+     "inhalt": "Als junger Quästor steht Caesar in Spanien vor einem Denkmal Alexanders des Großen und bricht in Tränen aus. Einer der Umstehenden fragt ihn nach dem Grund. Caesar antwortet, Alexander sei ein überragender Feldherr gewesen, der Flüsse überquerte, Völker unterwarf und fast die Enden der Welt erreichte. Er selbst habe in seinem Alter noch keinen Ruhm vorzuweisen, obwohl er Alexander an Tüchtigkeit und Begabung gleichkomme.",
+     "personen": [
+      "Caesar",
+      "Alexander der Große",
+      "ein Umstehender (ūnus ē virīs)"
+     ],
+     "ort_zeit": "Spanien (Hispānia), Caesar als Quästor, um 69 v. Chr.",
+     "zeilen": 15,
+     "zeilen_status": "helfer",
+     "woerter_latein": 78,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 8,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 16,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Konjunktiv Plusquamperfekt (cōnspēxisset, trānsīsset, sīvisset), 3x",
+      "Konjunktiv Perfekt im cum-Satz (cum ... praestiterit), 1x",
+      "cum + Konjunktiv (zeitlich bzw. entgegensetzend), 2x",
+      "Irrealis der Vergangenheit (sī fātum sīvisset), 1x",
+      "Fragen mit Cūr und Quis (rhetorisch), 3x",
+      "Relativsatz (quī aderant), 1x",
+      "Ablativ der Beziehung/Mittel (virtūte ingeniōque, laude, glōriā perpetuā, memoriā), 4x",
+      "Dativ (mihi, eī), 2x",
+      "cum als Präposition (cum mīlitibus), 1x",
+      "Perfekt (cōnstitit, fūdit, interrogāvit, respondit, trānsiit, subiēcit, pervēnit), ca. 7x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [
+      "Quis als Interrogativpronomen (Quis nōn memoriā tenet ...?): laut Bestand erst L47-G1 eingeführt"
+     ],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "cūr nōn sum pār laude?",
+      "Cūr flēs, Caesar?"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett (interrogāvit, rēs gestās, ēgregius, ingeniō-) und grau (quaestor); Deutsch-Überschrift; Gemälde und Sachinformation zu Caesar auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Mit 78 Wörtern kurz, aber mit zwei Konjunktiv-cum-Sätzen (Plqpf, Perfekt), Irrealis und einem 16-Wörter-Satz; viele Verschachtelungen in den ersten beiden Sätzen. Gemildert durch rhetorische Fragen, Fettdruck und eine bekannte historische Anekdote.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L46-H",
      "rolle": "haupt",
@@ -7671,9 +8163,59 @@
     "S.135 Lesetext '„Brutus, schläfst du?“'"
    ],
    "lesetext_ids": [
+    "T-B2-L47-E",
     "T-B2-L47-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L47-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 47,
+     "abschnitt_id": null,
+     "titel": "Was ist die beste Staatsform? Für Cicero kann es nur eine Antwort geben",
+     "seite": 132,
+     "textsorte": "Staatstheoretischer Sachtext (Cicero-Gedanke in schulgerechter Fassung, ohne Sprecher)",
+     "inhalt": "Der Text vergleicht Staatsformen: Herrscht einer, sind die Bürger fast wie Sklaven ohne Freiheit. Herrschen wenige Adlige, dürfen die meisten Bürger an den öffentlichen Beratungen nicht teilnehmen. Entscheidet das ganze Volk offen, droht der Staat, von den Leidenschaften vieler erschüttert zu werden. Am besten sei der Staat, in dem Macht des Königs, Ansehen der Adligen und Wille des Volkes zusammenwirken – die res pública nostra.",
+     "personen": [
+      "keine handelnden Personen (Cicero als Gedankengeber, im Titel genannt)"
+     ],
+     "ort_zeit": "Rom, späte Republik (Ciceros Zeit)",
+     "zeilen": 6,
+     "zeilen_status": "helfer",
+     "woerter_latein": 73,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 4,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 28,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "cum + Indikativ Präsens (Cum ūnī est ..., Cum paucī ... regunt, Cum omnia ... capiuntur), 3x",
+      "ut-Konsekutivsatz mit Konjunktiv Präsens (ut cīvēs nūllam lībertātem habeant), 1x",
+      "nē-Satz mit Konjunktiv Präsens nach perīculum (nē cīvitās ... perturbētur), 1x",
+      "aut ... aut ... aut, 1x",
+      "Passiv Präsens (capiuntur, perturbētur), 2x",
+      "Dativ bei Verben (interesse cōnsiliīs, licet cīvibus, praestat cēteris), 3x",
+      "Relativsatz mit Präposition (in quā valet), 1x",
+      "Genitiv Plural (multōrum, nōbilium), 2x",
+      "Ablativ (cupiditātibus), 1x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Rem pūblicam aut ūnus aut paucī",
+      "rēs pūblica nostra"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett (Pariter ac, palam, cupiditātibus); Deutsch-Überschrift mit der Leitfrage; Sachinformation und Gemälde auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 4,
+     "begruendung": "Abstrakter, staatstheoretischer Inhalt ohne Handlung und Figuren; nur 4 Sätze nach Punkt gezählt, der erste mit Doppelpunktreihe 28 Wörter (zerlegt in Kolon-Einheiten von 9 bis 13 Wörtern). Viele Nebensätze mit Konjunktiv (ut, nē) und cum. Fettdruck hilft wenig; die neue Lektionsgrammatik (Fragepronomen, indirekte Fragen) kommt im Text nicht vor.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L47-H",
      "rolle": "haupt",
@@ -7788,9 +8330,64 @@
     "S.139 Lesetext 'Cicero – der wahre Mörder Caesars?'"
    ],
    "lesetext_ids": [
+    "T-B2-L48-E",
     "T-B2-L48-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L48-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 48,
+     "abschnitt_id": null,
+     "titel": "Caesars Geist erscheint seinem Mörder Brutus",
+     "seite": 136,
+     "textsorte": "Geistererscheinung mit Dialog (Wechselrede Geist/Brutus)",
+     "inhalt": "Mitten in der Nacht, als alle schlafen, hört Brutus eine Stimme: Der Geist Caesars fragt, warum er ihn nicht gerettet, sondern mit dem Schwert angegriffen habe, und warum er ihm so feindlich sei. Brutus fragt, wer da sei. Der Geist gibt sich als der zu erkennen, den er ermordet hat, und bestellt ihn zur letzten Schlacht nach Philippi. Brutus sagt zu und weist ihn an zu verschwinden; weder Caesar noch das Schicksal fürchte er.",
+     "personen": [
+      "Brutus",
+      "Geist Caesars (vōx)"
+     ],
+     "ort_zeit": "Nachts im Lager vor der Schlacht, 42 v. Chr. (Philippi)",
+     "zeilen": 9,
+     "zeilen_status": "helfer",
+     "woerter_latein": 73,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 14,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 11,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "Direkte Fragen mit Quārē/Cūr/Quis/Unde/Quid/Nōnne, 9x",
+      "Konjunktiv Imperfekt im cum-Satz (cum omnēs dormīrent), 1x",
+      "cum + Indikativ Perfekt (cum inimīcī ... circumdēdērunt), 1x",
+      "indirekte Frage mit Konjunktiv (quis sim), 1x",
+      "Perfekt (audīvit, servāvistī, petīvistī, occīdistī, circumdēdērunt), 5x",
+      "Futur I (Conveniēmus), 2x",
+      "Relativsatz (quem ... occīdistī), 1x",
+      "Imperativ (dēcēde), 1x",
+      "neque ... neque, 1x",
+      "Dativ (mihi, mihi), 2x",
+      "Ablativ (mediā nocte, gladiō, caede nefāriā), 3x"
+     ],
+     "neu_in_diesem_text": [
+      "Wiederholungsstoff der Lektion: Konjunktiv im cum-Satz und in der indirekten Frage (je 1x)"
+     ],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Quārē tum ... tū mē nōn servāvistī?",
+      "Conveniēmus apud Philippōs."
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; drei Wörter fett (manifestum, perspicis, obicis); Deutsch-Überschrift als Einleitung; Illustration der Szene",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Sehr kurze Sätze (14 Sätze in 73 Wörtern, längster 11), viele Fragen und Wiederholungen, dramatisch und gut lesbar. Gering belastet durch Konjunktiv (nur zwei Stellen) und Perfekt. Eine der leichtesten Einstiegsseiten dieser Lektionen.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L48-H",
      "rolle": "haupt",
@@ -7904,9 +8501,62 @@
     "S.143 Lesetext 'Der Triumph des Augustus'"
    ],
    "lesetext_ids": [
+    "T-B2-L49-E",
     "T-B2-L49-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L49-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 49,
+     "abschnitt_id": null,
+     "titel": "Getuschel beim Triumphzug: Was wurde aus Antonius und Kleopatra?",
+     "seite": 140,
+     "textsorte": "Dialog (Zuschauergespräch ohne Sprecherangaben, durch Gedankenstriche getrennt)",
+     "inhalt": "Zwei Zuschauer unterhalten sich beim Triumphzug Octavians. Der eine freut sich über den Anblick der Legionen und zeigt auf ein Bild, in dem eine Frau dargestellt wird. Der andere erklärt, es sei Kleopatra, die sich selbst getötet habe, wie auch Antonius. Beide freuen sich über das Ende des Krieges, das Schließen des Janustempels und hoffen auf dauerhaften Frieden.",
+     "personen": [
+      "zwei Zuschauer (anonym)",
+      "Kleopatra (erwähnt)",
+      "Antonius (erwähnt)"
+     ],
+     "ort_zeit": "Rom, Triumphzug Octavians, 29 v. Chr.",
+     "zeilen": 8,
+     "zeilen_status": "helfer",
+     "woerter_latein": 61,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 13,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 9,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "AcI mit Infinitiv Perfekt Passiv (eum victum esse, bellī furōrem sublātum esse, Iānī portam clausam esse), 3x",
+      "cum + Konjunktiv Perfekt (cum ... occiderit), 1x",
+      "Passiv Präsens (ostenditur), 2x",
+      "Pronomen ipse (ipsa, ipsum), 2x",
+      "Futur I (erit), 1x",
+      "Fragen mit Quis/Nōnne, 2x",
+      "Relativsatz mit Ablativ (quō), 1x",
+      "Imperativ (vide), 1x",
+      "Perfekt (fēcit, fuit), 2x",
+      "Genitiv (Cleopatrae, Iānī, bellī, legiōnum, Aegyptiōrum), 5x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Nunc pāx perpetua erit!",
+      "Gaudeō eum victum esse!"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett (Cōnspectus, simulācrum, Simulācrum); zweizeilige deutsche Überschrift als Einleitung; Porträt der Kleopatra und Sachinformation zum Triumph auf der Seite",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 2,
+     "begruendung": "Kürzester Text dieser Reihe (61 Wörter) mit sehr kurzen Sätzen (13 Sätze, längster 9). Einzig der AcI mit Infinitiv Perfekt Passiv (3x) und der Konjunktiv Perfekt sind anspruchsvoller. Die neue Lektionsgrammatik (ferre, Imperative) kommt nicht vor.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L49-H",
      "rolle": "haupt",
@@ -8009,9 +8659,67 @@
     "S.147 Lesetext 'Wenn Mars das sähe!'"
    ],
    "lesetext_ids": [
+    "T-B2-L50-E",
     "T-B2-L50-H"
    ],
    "lesetexte": [
+    {
+     "id": "T-B2-L50-E",
+     "rolle": "einstieg",
+     "band": 2,
+     "lektion": 50,
+     "abschnitt_id": null,
+     "titel": "Die Taten des Augustus – in Stein gemeißelt",
+     "seite": 144,
+     "textsorte": "Beschreibung eines Kunstwerks (Statue) mit Erzählanfang",
+     "inhalt": "Nachdem die Parther die Feldzeichen zurückgegeben haben, lässt Livia, die Frau des Augustus, eine Statue anfertigen, die seiner Tüchtigkeit würdig ist. In der Mitte des Brustpanzers übergibt der Partherkönig dem Gott Mars die zurückerhaltenen Feldzeichen. Frauengestalten links und rechts stehen für unterworfene Völker. Darüber sieht man Sonnengott, Morgenröte und Himmelsgott, außerdem Apollo, Diana und Ceres mit Füllhorn.",
+     "personen": [
+      "Livia",
+      "Augustus",
+      "Partherkönig",
+      "Mars",
+      "Sol",
+      "Aurora",
+      "Apollo",
+      "Diana",
+      "Ceres"
+     ],
+     "ort_zeit": "Rom, nach der Rückgabe der Feldzeichen durch die Parther, 20 v. Chr.",
+     "zeilen": 8,
+     "zeilen_status": "helfer",
+     "woerter_latein": 65,
+     "woerter_latein_status": "gezaehlt",
+     "saetze": 6,
+     "saetze_status": "geschaetzt",
+     "laengster_satz_woerter": 18,
+     "laengster_satz_status": "geschaetzt",
+     "grammatik_im_text": [
+      "cum + Konjunktiv Plusquamperfekt (cum Parthī sīgna reddidissent), 1x",
+      "Infinitiv Passiv nach iubēre (fingī iūssit), 1x",
+      "Partizip Perfekt Passiv als Attribut/Participium coniunctum (āmissa, subiectae), 2x",
+      "Relativsatz (quae ... sedent), 1x",
+      "dīgnus + Ablativ (virtūte Augustī dīgnum), 1x",
+      "Aufzählung ohne Prädikat (Sōlem ... Aurōram ... deum caelī), 3 Glieder",
+      "Ablativ (dextrā et sinistrā parte, cum currū, cum cornū, equīs, imāgine), ca. 5x",
+      "Genitiv (Augustī 2x, Parthōrum, caelī), 4x",
+      "Dativ (Mārtī deō), 1x"
+     ],
+     "neu_in_diesem_text": [],
+     "vorgriffe": [],
+     "vorgriffe_geprueft": "nicht geprueft (Nachtrag 12.12.)",
+     "belegstellen_kurz": [
+      "Cum Parthī sīgna reddidissent",
+      "Sōlem cum currū et quattuor equīs"
+     ],
+     "hilfen": {
+      "fussnoten_anzahl": 0,
+      "art": "Keine Fußnoten; Schlüsselwörter fett (opus, dīgnum, nātiōnēs) oder grau (statuam); Deutsch-Überschrift; Foto der Augustusstatue von Primaporta mit nummerierten Figuren als Bildhilfe",
+      "einleitung_deutsch": true
+     },
+     "schwierigkeit_1_5": 3,
+     "begruendung": "Nur 6 Sätze mit einem langen Aufzählungssatz (18 Wörter, überwiegend ohne Verb), geringe Handlung und vielen Götternamen. Die Grammatik ist moderat (cum-Konjunktiv Plusquamperfekt, PPP); die Wiederholungsgrammatik der Lektion kommt nicht ausdrücklich vor. Das Statuenfoto mit Nummern ist eine große Verständnishilfe.",
+     "quelle_datei": "band2_L38-50_einstieg.json"
+    },
     {
      "id": "T-B2-L50-H",
      "rolle": "haupt",

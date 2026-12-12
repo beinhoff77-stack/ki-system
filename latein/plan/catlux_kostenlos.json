@@ -1,0 +1,346 @@
+{
+ "liste_alle_dokumente": {
+  "anzahl": 101,
+  "seiten": 6,
+  "kostenlos": 12,
+  "anzahl_je_art_nach_kartenueberschrift": {
+   "Schulaufgabe": 29,
+   "Extemporale/Stegreifaufgabe": 25,
+   "Fragen zu Lesetexten": 11,
+   "Kostenlos (Übungs-/Arbeitsblatt)": 12,
+   "Grammatikübungen": 7,
+   "Schulaufgabenvorbereitung": 4,
+   "Angesagter Leistungsnachweis": 3,
+   "Übungsblatt": 3,
+   "Vokabeltest": 1,
+   "Übungs-Extemporale": 1,
+   "Übungsschulaufgabe": 1,
+   "Übungsaufgabe/Extemporale": 1,
+   "Sonstiges (Weihnachtsgeschichte)": 1,
+   "Nachprüfung": 1,
+   "ohne Typangabe (Übersetzungstext bis L18)": 1
+  },
+  "hinweis": "Die Seite nennt 4./3./2. Schulaufgaben zur Lektion 1-25, Detailseiten unter https://www.catlux.de/probe/<slug>; Gesamtliste nur teilweise als Titel gesichert (siehe md)",
+  "detailseiten_kostenlos": "nicht einzeln geoeffnet; Vorschau-Bilder direkt unter /files/documents_processed/previews/kostenlos/"
+ },
+ "ausgewertet": [
+  {
+   "listen_index": 3,
+   "seite": 1,
+   "titel": "Kostenloses Arbeitsblatt zur Schulaufgaben-Vorbereitung (Lektion 1)",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L1",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Irrläufer finden; Numerus ändern+übersetzen (5 Wörter); Fachbegriffe zuordnen; 3 kurze lat. Sätze ins Deutsche (ca. 7 Wörter gesamt)",
+   "grammatik_stichworte": [
+    "Irrläufer/Wortschatz",
+    "Numerus",
+    "Fachbegriffe",
+    "Übersetzen lat->dt"
+   ],
+   "latein_schreiben_bilden": "Nein (nur Formen/Wörter ändern)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 32,
+   "seite": 2,
+   "titel": "Kostenloses Übungsblatt: Funktionswörter Lektion 1 bis 11",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L1-11",
+   "gesamtseiten": 6,
+   "vorschau_sichtbar": "1 von 6",
+   "aufgaben_selbst_gesehen": "Vokabeltabelle Funktionswörter lat->dt, Seite 1 ca. 27 Zeilen",
+   "grammatik_stichworte": [
+    "Wortschatz lat->dt (Funktionswörter)"
+   ],
+   "latein_schreiben_bilden": "Nein",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 37,
+   "seite": 2,
+   "titel": "Kostenloses Arbeitsblatt Lektion 12",
+   "art": "Übungsblatt/Stegreifaufgabe-Format",
+   "lektionen_laut_titel": "L12",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Relativpronomen in Lücken (3); qui/quae/quod im Plural deklinieren; 3 Fremdwörter auf lat. Wurzel zurückführen",
+   "grammatik_stichworte": [
+    "Relativpronomen",
+    "Deklination",
+    "Fremdwörter"
+   ],
+   "latein_schreiben_bilden": "Ja, teilweise (Pronomen ergänzen/deklinieren; Wurzeln nennen)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 41,
+   "seite": 3,
+   "titel": "Kostenloses Arbeitsblatt Lektion 13",
+   "art": "Übungsblatt/Stegreifaufgabe-Format",
+   "lektionen_laut_titel": "L13",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Perfekt bilden (5 Formen); esse-Komposita unterscheiden+übersetzen (3); Infinitive v-/u-Perfekt zuordnen",
+   "grammatik_stichworte": [
+    "Perfekt",
+    "esse-Komposita",
+    "Konjugationsklassen"
+   ],
+   "latein_schreiben_bilden": "Ja (Formen bilden)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 45,
+   "seite": 3,
+   "titel": "Kostenloses Übungsblatt Lektion 14",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L14",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2 (Zuordnung Fußzeile leicht unsicher)",
+   "aufgaben_selbst_gesehen": "Tabelle velle/nolle/malle ergänzen; Prohibitiv bilden+übersetzen (3); 2 Irrläufer begründen; Wendungen mit parcere/pecunia zuordnen",
+   "grammatik_stichworte": [
+    "velle/nolle/malle",
+    "Prohibitiv",
+    "Wortschatz"
+   ],
+   "latein_schreiben_bilden": "Ja (Formen bilden)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 49,
+   "seite": 3,
+   "titel": "Kostenloses Arbeitsblatt: Funktionswörter Kapitel 12-15",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L12-15",
+   "gesamtseiten": 3,
+   "vorschau_sichtbar": "1 von 3 (unsicher)",
+   "aufgaben_selbst_gesehen": "Vokabeltabelle lat->dt ca. 18 Zeilen auf S.1",
+   "grammatik_stichworte": [
+    "Wortschatz lat->dt"
+   ],
+   "latein_schreiben_bilden": "Nein",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 55,
+   "seite": 3,
+   "titel": "Kostenloses Übungsblatt über das Perfekt: Kapitel 13-15",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L13-15",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Hin und her: 20 Präsens/Perfekt-Formen ins jeweils andere umsetzen und übersetzen",
+   "grammatik_stichworte": [
+    "Perfektbildung",
+    "Formen übersetzen"
+   ],
+   "latein_schreiben_bilden": "Ja (Formen bilden)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 69,
+   "seite": 4,
+   "titel": "Gratisarbeitsblatt Adjektive der 3. Deklination",
+   "art": "Arbeitsblatt",
+   "lektionen_laut_titel": "L(3. Dekl.-Adj., ca. L16-17)",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2 (unsicher)",
+   "aufgaben_selbst_gesehen": "Tabelle: Kasus/Numerus/Genus des Substantivs bestimmen und passende Adjektivform bilden (ca. 17+ Zeilen)",
+   "grammatik_stichworte": [
+    "Adjektive 3. Dekl.",
+    "KNG-Kongruenz"
+   ],
+   "latein_schreiben_bilden": "Ja (Formen bilden)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 72,
+   "seite": 4,
+   "titel": "Kostenloses Lerndokument Vorbereitung zur Schulaufgabe bis Lektion 20",
+   "art": "Lerndokument (Übersetzung)",
+   "lektionen_laut_titel": "bis L20",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Übersetzung lat->dt, 7 Sätze, 52 lat. Wörter (Angabe 'LW' im Dokument, selbst nachgezählt: 52), 5 Namens-Angaben; laengster Satz 17 Woerter; keine Punkte/Zeit sichtbar",
+   "grammatik_stichworte": [
+    "Übersetzen"
+   ],
+   "latein_schreiben_bilden": "Nein",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 77,
+   "seite": 4,
+   "titel": "Kostenloses Arbeitsblatt: Funktionswörter Kapitel 16-20",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L16-20",
+   "gesamtseiten": 3,
+   "vorschau_sichtbar": "1 von 3",
+   "aufgaben_selbst_gesehen": "Vokabeltabelle lat->dt ca. 24 Zeilen auf S.1",
+   "grammatik_stichworte": [
+    "Wortschatz lat->dt"
+   ],
+   "latein_schreiben_bilden": "Nein",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 90,
+   "seite": 5,
+   "titel": "Kostenloses Übungsblatt Lektion 21 bis 24: Funktionswörter",
+   "art": "Übungsblatt",
+   "lektionen_laut_titel": "L21-24",
+   "gesamtseiten": 2,
+   "vorschau_sichtbar": "1 von 2",
+   "aufgaben_selbst_gesehen": "Vokabeltabelle lat->dt ca. 28 Zeilen auf S.1",
+   "grammatik_stichworte": [
+    "Wortschatz lat->dt"
+   ],
+   "latein_schreiben_bilden": "Nein",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  },
+  {
+   "listen_index": 100,
+   "seite": 6,
+   "titel": "Gratisarbeitsblatt: Stammformen unregelmäßiger Verben",
+   "art": "Arbeitsblatt",
+   "lektionen_laut_titel": "Adeamus 1 B/C (Kopf: Klasse 5/6)",
+   "gesamtseiten": 6,
+   "vorschau_sichtbar": "1 von 6",
+   "aufgaben_selbst_gesehen": "Stammformen/Bedeutung lat->dt: Infinitivliste (abdere... desinere...) mit Beispielzeile",
+   "grammatik_stichworte": [
+    "Stammformen/Verbbedeutung"
+   ],
+   "latein_schreiben_bilden": "Nein (nur Bedeutung nennen)",
+   "loesung_vorschau": "nur verdeckte/abgeschnittene Teaser-Grafik mit Wasserzeichen, nicht lesbar",
+   "arbeitszeit": "nicht angegeben",
+   "punkte_notenschluessel": "nicht angegeben",
+   "quelle": "selbst gesehen (Vorschau Seite 1)"
+  }
+ ],
+ "vorschau_bezahldokumente": [
+  {
+   "listen_index": 10,
+   "titel": "1. Schulaufgabe nach LehrplanPlus ... Lektion 1 bis 4",
+   "sichtbar": "Teil: Seite 1 nur linkes Drittel, Wasserzeichen; Loesung ebenso",
+   "gesehen": "Übersetzung, 8 Sätze, 2 Fußnoten-Angaben; Beschreibung der Seite nennt 63 lat. Wörter",
+   "quelle": "selbst gesehen + Seitenbeschreibung"
+  },
+  {
+   "listen_index": 36,
+   "titel": "2. Schulaufgabe nach LehrplanPlus über Lektionen 8 bis 11",
+   "sichtbar": "Teil: linkes Drittel von S.1, Wasserzeichen",
+   "gesehen": "Übersetzung 8 Sätze mit Textrahmen; Lösungs-Vorschau lesbar: 69 lat. Wörter inkl. Angaben, Verhältnis A:B=3:1, Zeit 45 Min., Notenschlüssel 14-12 BE=1, 11,5-9,5=2, 9-7,5=3, 7-5,5=4, 5-2,5=5, 2,5-0=6 (Gesamt also 14 BE); Zeile 'Stoff: Adeamus 1, Ausgabe B' teilweise lesbar (Ausgabe-B/C-Mischung moeglich)",
+   "quelle": "selbst gesehen"
+  },
+  {
+   "listen_index": 61,
+   "titel": "4. Schulaufgabe bis Lektion 17 mit LehrplanPlus",
+   "sichtbar": "Teil: linkes Drittel, Wasserzeichen",
+   "gesehen": "Übersetzung 6 Sätze (Kopf: 'Klasse 5 (L1) / ...', Thema Adeamus Grammatik + Wortschatz); Loesung mit dt. Übersetzung in Bruchstuecken",
+   "quelle": "selbst gesehen"
+  }
+ ],
+ "anbieter": {
+  "firma": "Catlux GmbH",
+  "sitz": "Bachstraße 4, 91785 Pleinfeld",
+  "handelsregister": "AG Ansbach HRB 7424",
+  "geschaeftsfuehrer": [
+   "Christine Meier-Reichel",
+   "Dr. Florian J. Meier"
+  ],
+  "autor_der_dokumente": "FAQ: 'alle Dokumente werden von mir selbst erstellt' (Autor namentlich nicht genannt); Seite sagt: Lehrerin bzw. Lehrkraft-Anmerkungen; eigene Seite zu den Erstellern nicht gefunden",
+  "quelle": "selbst gesehen (Impressum, FAQ)"
+ },
+ "preise": {
+  "6_monate_eur": 59,
+  "12_monate_eur": 89,
+  "inkl_mwst": true,
+  "automatische_verlaengerung": "nein - Mitgliedschaft endet automatisch nach 6 bzw. 12 Monaten (FAQ)",
+  "umfang": "alle Schularten, Klassen und Fächer; Mitgliederbereich identisch mit öffentlichem Bereich",
+  "downloadkontingent": "100 Dokumente/Monat",
+  "nur_privat_nicht_kommerziell": true,
+  "nichtmitglieder": "Vorschau mit Bildschutz",
+  "quelle": "selbst gesehen (/mitglied-werden, /preise leitet dorthin)"
+ },
+ "mathe_und_weitere_faecher": {
+  "klasse6": {
+   "docs": 83,
+   "kostenlos": 0,
+   "lehrbuecher": "Lambacher Schweizer 5, mathe.delta 6 (1), Fokus/Fokus Mathematik (3)",
+   "arten": "Schulaufgabe ca. 45, Stegreifaufgabe/Extemporale ca. 35, Übungen, Jahrgangsstufentest 2, Nachprüfung 1",
+   "unterseiten": [
+    "schulaufgaben",
+    "stegreifaufgabe-uebung",
+    "nachpruefung",
+    "sonstiges",
+    "jahrgangsstufentest"
+   ]
+  },
+  "klasse7": {
+   "docs": 87,
+   "kostenlos": 4,
+   "lehrbuecher": "Lambacher Schweizer (5)",
+   "arten": "Schulaufgabe ca. 44, Extemporale/Stegreif 33, Jahrgangsstufentest 9"
+  },
+  "klasse8": {
+   "docs": 84,
+   "kostenlos": 1,
+   "lehrbuecher": "Lambacher Schweizer (2)",
+   "arten": "Schulaufgabe ca. 34 (davon 8 Übungs-SA), Extemporale/Übung ca. 47, Jahrgangsstufentest 4"
+  },
+  "loesungen": "auf allen Karten 'Lösung' mit Vorschau/PDF-Knopf ausgewiesen (aus Beschreibung/Anzeige; Lösungsinhalt nicht geprüft)",
+  "uebersichtsseiten": [
+   "https://www.catlux.de/proben/gymnasium/klasse-6/mathematik",
+   "https://www.catlux.de/proben/gymnasium/klasse-7/mathematik",
+   "https://www.catlux.de/proben/gymnasium/klasse-8/mathematik"
+  ],
+  "faecher_gymnasium": {
+   "klasse6": "deutsch, mathematik, englisch, latein, franzoesisch, natur-und-technik, geschichte, biologie, musik, informatik, religion, sonstiges",
+   "klasse7": "deutsch, mathematik, englisch, latein, franzoesisch, physik, natur-und-technik, erdkunde-geographie, geschichte, informatik, sonstiges, religion, musik, ethik",
+   "klasse8": "deutsch, mathematik, englisch, latein, franzoesisch, physik, chemie (1. LJ NTG), wirtschaft-u-rechtslehre, biologie, religion ev/kath, geschichte, erdkunde, sozialkunde, musik, italienisch 1.LJ, spanisch 1.LJ, griechisch 1.LJ, wirtschaftsinformatik, sonstiges"
+  }
+ },
+ "unsicherheiten": [
+  "Gesamtliste: vollstaendige Titel nur fuer Teil gesichert, Typen/Zahlen aus Kartenueberschriften",
+  "Lektionszuordnung der kostenlosen Blaetter teils aus Titel/Kopf",
+  "Fußzeilen-Seitenzahl bei Nr. 45, 49, 69 leicht unsicher (Zuordnung Bild-Reihenfolge)",
+  "Mathe-Zahlen aus Kartenzaehlung der Uebersichtsseiten (Klassen 6-8), nicht je Dokument geprueft",
+  "Es gibt KEINE einsehbare Loesung ohne Anmeldung; Schulaufgaben-Vorschau nur linkes Drittel von Seite 1; Punkte/Arbeitszeit nur bei SA 2 sichtbar",
+  "Detailseiten (/probe/<slug>) konnten nicht geoeffnet werden (Navigation fehlgeschlagen); Auswertung ueber Vorschau-Bilder"
+ ]
+}

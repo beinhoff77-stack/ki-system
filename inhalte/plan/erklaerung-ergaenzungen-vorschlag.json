@@ -2,6 +2,7 @@
  "stand": "2026-12-02",
  "auftrag": "EE1",
  "fassung": 2,
+ "vermerk_12_12": "ZURÜCKGESTELLT (Entscheidung des Nutzers, Stand 12.12.2026): Nr. 26, 29, 32 und 33 werden nicht eingespielt. Eingespielt wird das Paket EE1-29 (29 Ergänzungen, tools/erklaerung_ee1_29.py). Die Tabelle unten bleibt unverändert.",
  "hinweis": "VORSCHLAG – keine Themen-Datei geändert. Der Nutzer entscheidet je Wortlaut. Erzeugt von tools/erklaerung_vorschlag.py.",
  "zahlen": {
   "etappen": 33,

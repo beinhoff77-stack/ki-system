@@ -1,5 +1,7 @@
 # Erklärungs-Ergänzungen – Vorschlag (EE1, zweite Fassung, Stand 2026-12-02)
 
+> **Vermerk 12.12.2026:** Nr. 26, 29, 32 und 33 sind zurückgestellt (Entscheidung des Nutzers) und werden nicht eingespielt. Eingespielt wird EE1-29 (29 Ergänzungen, `tools/erklaerung_ee1_29.py`, Beschreibung `ee1-29-paket.md`). Die Tabelle unten ist unverändert.
+
 VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer entscheidet je Wortlaut. Maschinenlesbar: `erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`). Einspiel-Paket (Datenbank, schule.einheit.inhalt): `tools/tests/aus/erklaerung_ee1_{probe,einspielen}.sql` aus `tools/erklaerung_sql.py`; danach dieselben Ergänzungen in die Themen-Dateien (`python3 -I tools/erklaerung_sql.py --themen`).
 
 **Zahlen:** 33 Etappen. Auswahl der Lesung: 100 Vorlagen (132 Aufgaben). Damit erledigt: 40 Vorlagen (58 Aufgaben); teilweise (Rest einzeln): 9 (20 Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: 51 Vorlagen. Im Bestand stützen die Ergänzungen zusätzlich 224 freigegebene Aufgaben, die das Wort/Zeichen enthalten.

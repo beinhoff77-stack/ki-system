@@ -1,12 +1,12 @@
--- Erklärungs-Ergänzungen EE1-30 (RÜCKNAHME): 30 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_30.py.
+-- Erklärungs-Ergänzungen EE1-29 (RÜCKNAHME): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_29.py.
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Bindung am Inhalt: md5 des Feldes (m_alt/m_neu).
--- Stellt den Vorzustand her (md5-gleich). Vorher: alle 30 Felder müssen im eingespielten Zustand sein (m_neu); schon im Vorzustand = nichts zu tun; gemischt oder
+-- Stellt den Vorzustand her (md5-gleich). Vorher: alle 29 Felder müssen im eingespielten Zustand sein (m_neu); schon im Vorzustand = nichts zu tun; gemischt oder
 -- anders = Abbruch ohne Änderung. Probelauf gibt es für die Rücknahme nicht; Rest-Fingerabdrücke, Schreibprüfung und Endzustand wie beim Einspielen.
 do $ee1$
 declare
   v_probe boolean := false;
   z record; r record; tab text; cnt bigint; v_f text[] := '{}'; v_xid xid; v_cur jsonb; v_neu jsonb; v_pa jsonb; v_vor jsonb; v_nach jsonb; v_soll jsonb;
-  v_sql text; v_fp_vor text[]; v_fp_nach text[]; v_audit jsonb := '{}'; v_n int := 0; v_fertig int := 0; v_bericht jsonb;
+  v_sql text; v_ids bigint[]; v_fp_vor text[]; v_fp_nach text[]; v_audit jsonb := '{}'; v_n int := 0; v_fertig int := 0; v_bericht jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
@@ -39,12 +39,14 @@ begin
     ('27', 'messen.prisma_zylinder', 'cavalieri', 'woerter', false, $ej$["h_D", "die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h"]$ej$::jsonb, '560eea4d1b33ed6314fc2d68610f14a3', '0004374196b71c4e3415840b2bc424c0', null::jsonb),
     ('28', 'gleichungen.ungleichungen', 'umdrehen', 'woerter', true, $ej$["Zeichen umdrehen", "aus < wird >, aus > wird <, aus ≤ wird ≥, aus ≥ wird ≤"]$ej$::jsonb, 'd9390cd7aa21cceac5ec9d33ab500a88', '5afba65f2de676cceb288b7378b1ac1d', $ej$["Zeichen umdrehen", "aus < wird >, aus ≤ wird ≥"]$ej$::jsonb),
     ('30', 'raum.pyramide_kegel_kugel', 'kugel', 'woerter', false, $ej$["π", "die Kreiszahl. Rechne mit der π-Taste oder mit 3,14."]$ej$::jsonb, '4187fe9947d7a6a34d8e3f9637b84e4f', '30584fd7456bea14bd27193725b45b30', null::jsonb),
-    ('31', 'raum.pyramide_kegel_kugel', 'kegel_mantel', 'regel', false, $ej$"Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel."$ej$::jsonb, 'd1ca839bf0dfa61f62b73f65eabc8b18', '73db959331a6819242438b4c50c76435', null::jsonb),
-    ('33', 'zahlen.schranken', 'produkt', 'regel', false, $ej$"Kleinster Quotient: untere : obere."$ej$::jsonb, '09b9cec25fae016c61eb72a9fe943f5b', '3037987da813ab5e38ef5a38b27f7805', null::jsonb)
+    ('31', 'raum.pyramide_kegel_kugel', 'kegel_mantel', 'regel', false, $ej$"Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel."$ej$::jsonb, 'd1ca839bf0dfa61f62b73f65eabc8b18', '73db959331a6819242438b4c50c76435', null::jsonb)
   ) x(k, th, lz, feld, ers, zus, m_alt, m_neu, alt_paar);
   v_sql := $q$select array[
     (select md5(coalesce(string_agg(md5((to_jsonb(e) - 'inhalt')::text), '|' order by e.id), '')) from schule.einheit e),
     (select md5(coalesce(string_agg(md5(e.inhalt::text), '|' order by e.id), '')) from schule.einheit e where e.id not in (select e_id from ee1_p)),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.id), '')) from schule.aufgabe x),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
     (select md5(coalesce(string_agg(md5((e.inhalt - 'etappen')::text), '|' order by e.id), '')) from schule.einheit e where e.id in (select e_id from ee1_p)),
     (select md5(coalesce(string_agg(md5(case when p.k is null then x.et::text else (x.et - p.feld)::text end), '|' order by e.id, x.o), ''))
        from schule.einheit e cross join lateral jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality x(et, o)
@@ -53,10 +55,13 @@ begin
     update ee1_p p set (n, e_id, idx) = (select count(*), min(e.id), min(x.o - 1) from schule.thema t join schule.einheit e on e.thema_id = t.id and e.status <> 'ersetzt'
        cross join lateral jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality x(et, o)
        where t.schluessel in (p.th, p.th || '_teil2', p.th || '_teil3') and x.et->>'lernziel' = p.lz);
-    if i = 1 then perform 1 from schule.einheit where id in (select e_id from ee1_p where e_id is not null) order by id for no key update; end if;
+    if i = 1 then perform 1 from schule.einheit where id in (select e_id from ee1_p where e_id is not null) order by id for no key update;
+      v_ids := array(select distinct e_id from ee1_p order by 1);
+    elsif v_ids is distinct from array(select distinct e_id from ee1_p order by 1) then
+      raise exception 'EE1-29 ABBRUCH, nichts geändert: Ziel-Einheiten nach dem Sperren andere als vorher (vorher %, jetzt %)', v_ids, array(select distinct e_id from ee1_p order by 1); end if;
   end loop;
   select array_agg(format('%s: %s Treffer für Etappe %s in %s, erwartet genau 1', k, n, lz, th) order by k) into v_f from ee1_p where n is distinct from 1;
-  if v_f is not null then raise exception 'EE1-30 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if v_f is not null then raise exception 'EE1-29 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_f := '{}';
   for z in select * from ee1_p order by k loop
     select e.inhalt->'etappen'->z.idx->z.feld into v_cur from schule.einheit e where e.id = z.e_id;
@@ -71,8 +76,8 @@ begin
     else v_f := v_f || format('%s: Einheit %s, Etappe %s, Feld %s ist weder im Vorzustand noch im eingespielten Zustand (md5 %s, erwartet %s oder %s): %s', z.k, z.e_id, z.lz, z.feld,
          coalesce(md5(v_cur::text), 'NULL'), z.m_alt, z.m_neu, left(coalesce(v_cur::text, 'NULL'), 200)); end if;
   end loop;
-  if array_length(v_f, 1) > 0 then raise exception 'EE1-30 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  if v_fertig > 0 and v_fertig < 30 then raise exception 'EE1-30 RÜCKNAHME ABBRUCH, nichts geändert: % Felder schon im Vorzustand, % im eingespielten Zustand (gemischt)', v_fertig, 30 - v_fertig; end if;
+  if array_length(v_f, 1) > 0 then raise exception 'EE1-29 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if v_fertig > 0 and v_fertig < (select count(*) from ee1_p) then raise exception 'EE1-29 RÜCKNAHME ABBRUCH, nichts geändert: % Felder schon im Vorzustand, % im eingespielten Zustand (gemischt)', v_fertig, (select count(*) from ee1_p) - v_fertig; end if;
   execute v_sql into v_fp_vor;
   for r in select distinct e_id from ee1_p where zustand = 'zurueck' order by e_id loop
     select to_jsonb(e) into v_vor from schule.einheit e where e.id = r.e_id;
@@ -89,7 +94,7 @@ begin
     if (v_nach->'inhalt') is distinct from v_soll then v_f := v_f || format('Einheit %s: inhalt nicht wie erwartet', r.e_id); end if;
   end loop;
   execute v_sql into v_fp_nach;
-  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || 'Rest-Fingerabdruck verändert (Einheitszeilen, übrige Einheiten oder übriger Karteninhalt)'::text; end if;
+  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert: %s', (select string_agg((array['Einheitszeilen', 'übrige Einheiten', 'aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel', 'Einheit ohne Etappen', 'Etappen-Rest'])[i], ', ') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for z in select * from ee1_p order by k loop
     select e.inhalt->'etappen'->z.idx->z.feld into v_cur from schule.einheit e where e.id = z.e_id;
     if md5(v_cur::text) is distinct from z.m_alt then v_f := v_f || format('%s: Endzustand md5 ist nicht der Vorzustand', z.k); end if;
@@ -100,8 +105,8 @@ begin
   end loop;
   if v_audit is distinct from (case when v_n = 0 then '{}'::jsonb else jsonb_build_object('einheit', (select count(distinct e_id) from ee1_p where zustand = 'zurueck')) end) then
     v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
-  if array_length(v_f, 1) > 0 then raise exception 'EE1-30 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if array_length(v_f, 1) > 0 then raise exception 'EE1-29 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('ergaenzungen', (select count(*) from ee1_p), 'zurueckgenommen', v_n, 'schon_im_vorzustand', v_fertig,
     'einheiten_geaendert', (select count(distinct e_id) from ee1_p where zustand = 'zurueck'), 'schreibzeilen_je_tabelle', v_audit, 'fehler', 0);
-  raise notice 'EE1-30 zurückgenommen: %', v_bericht::text;
+  raise notice 'EE1-29 zurückgenommen: %', v_bericht::text;
 end $ee1$;

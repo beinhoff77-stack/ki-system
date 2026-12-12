@@ -324,7 +324,7 @@
    {
     "lernziel": "produkt",
     "titel": "Schranken bei Produkten und Quotienten",
-    "regel": "Größtes Produkt: ⟦obere · obere⟧. Größter Quotient: obere : untere. Kleinster Quotient: untere : obere.",
+    "regel": "Größtes Produkt: ⟦obere · obere⟧. Größter Quotient: obere : untere.",
     "schritte": [
      {
       "text": "Größte Fläche: obere mal obere, 8,5 cm · 5,5 cm.",

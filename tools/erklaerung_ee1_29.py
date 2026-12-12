@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paket EE1-30: die 30 Erklärungs-Ergänzungen (Vorschlag Nr. 1-25, 27, 28, 30, 31, 33; ohne 26, 29, 32) für schule.einheit.inhalt.
+"""Paket EE1-29: die 29 Erklärungs-Ergänzungen (Vorschlag Nr. 1-25, 27, 28, 30, 31; zurückgestellt: 26, 29, 32, 33) für schule.einheit.inhalt.
 
 Nutzt die Daten und Wortlaute von tools/erklaerung_sql.py (unverändert, Vorschlag-JSON zweite Fassung). Unterschiede zum alten Paket (33):
   - Ausgangszustand wird am INHALT gebunden: md5 des jsonb-Textes des betroffenen Feldes (Wörterbuch bzw. Regel) vor (m_alt) und nach (m_neu) der Ergänzung,
@@ -7,9 +7,9 @@ Nutzt die Daten und Wortlaute von tools/erklaerung_sql.py (unverändert, Vorschl
   - Zweitlauf erkennt „schon eingespielt" per md5 (m_neu). Alle Vergleiche NULL-sicher.
   - Rest-Fingerabdrücke (Einheitszeilen außer inhalt, übrige Einheiten, übriger Inhalt der betroffenen Einheiten) vorher/nachher; keine Gesamtzählungen fremder Tabellen.
   - Eigene Rücknahme (stellt den Vorzustand md5-gleich her, prüft vorher den eingespielten Zustand).
-Aufruf:  python3 -I tools/erklaerung_ee1_30.py                      -> Übersicht
-         python3 -I tools/erklaerung_ee1_30.py --pakete [--pruefen]  -> schreibt/prüft tools/tests/aus/erklaerung_ee1_30_{probe,einspielen,ruecknahme}.sql
-         python3 -I tools/erklaerung_ee1_30.py --themen [--pruefen]  -> Ergänzungen in inhalte/themen/*.json (Quelle für einheit_abgleichen; NACH dem Einspielen)
+Aufruf:  python3 -I tools/erklaerung_ee1_29.py                      -> Übersicht
+         python3 -I tools/erklaerung_ee1_29.py --pakete [--pruefen]  -> schreibt/prüft tools/tests/aus/erklaerung_ee1_29_{probe,einspielen,ruecknahme}.sql
+         python3 -I tools/erklaerung_ee1_29.py --themen [--pruefen]  -> Ergänzungen in inhalte/themen/*.json (Quelle für einheit_abgleichen; NACH dem Einspielen)
 """
 import hashlib
 import json
@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import erklaerung_sql as E
 
 AUS = E.AUS
-OHNE = {'EE1-26', 'EE1-29', 'EE1-32'}      # Entscheidung des Nutzers: ohne diese drei
+OHNE = {'EE1-26', 'EE1-29', 'EE1-32', 'EE1-33'}      # Entscheidung des Nutzers: zurückgestellt
+N = 29
 PRUEF = {'woerter': 'woerter', 'woerter_ersetzen': 'woerter', 'regel': 'regel'}
 
 
@@ -39,8 +40,8 @@ def daten():
         if a['k'] in OHNE: continue
         assert a['art'] in PRUEF, a['k']
         out.append(a)
-    assert len(out) == 30
-    assert len({(a['thema'], a['lernziel']) for a in out}) == 30
+    assert len(out) == N
+    assert len({(a['thema'], a['lernziel']) for a in out}) == N
     return out
 
 
@@ -55,14 +56,14 @@ def zeile(a):
             f"{E.j(a['zusatz'])}, '{md5(jtext(a['alt']))}', '{md5(jtext(a['neu']))}', {E.j(alt_paar) if ers else 'null::jsonb'})")
 
 
-KOPF = """-- Erklärungs-Ergänzungen EE1-30 ({modus}): 30 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_30.py.
+KOPF = """-- Erklärungs-Ergänzungen EE1-29 ({modus}): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_29.py.
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Bindung am Inhalt: md5 des Feldes (m_alt/m_neu).
 {kopf2}
 do $ee1$
 declare
   v_probe boolean := {probe};
   z record; r record; tab text; cnt bigint; v_f text[] := '{{}}'; v_xid xid; v_cur jsonb; v_neu jsonb; v_pa jsonb; v_vor jsonb; v_nach jsonb; v_soll jsonb;
-  v_sql text; v_fp_vor text[]; v_fp_nach text[]; v_audit jsonb := '{{}}'; v_n int := 0; v_fertig int := 0; v_bericht jsonb;
+  v_sql text; v_ids bigint[]; v_fp_vor text[]; v_fp_nach text[]; v_audit jsonb := '{{}}'; v_n int := 0; v_fertig int := 0; v_bericht jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
@@ -72,6 +73,9 @@ begin
   v_sql := $q$select array[
     (select md5(coalesce(string_agg(md5((to_jsonb(e) - 'inhalt')::text), '|' order by e.id), '')) from schule.einheit e),
     (select md5(coalesce(string_agg(md5(e.inhalt::text), '|' order by e.id), '')) from schule.einheit e where e.id not in (select e_id from ee1_p)),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.id), '')) from schule.aufgabe x),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+    (select md5(coalesce(string_agg(md5(x::text), '' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
     (select md5(coalesce(string_agg(md5((e.inhalt - 'etappen')::text), '|' order by e.id), '')) from schule.einheit e where e.id in (select e_id from ee1_p)),
     (select md5(coalesce(string_agg(md5(case when p.k is null then x.et::text else (x.et - p.feld)::text end), '|' order by e.id, x.o), ''))
        from schule.einheit e cross join lateral jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality x(et, o)
@@ -80,13 +84,16 @@ begin
     update ee1_p p set (n, e_id, idx) = (select count(*), min(e.id), min(x.o - 1) from schule.thema t join schule.einheit e on e.thema_id = t.id and e.status <> 'ersetzt'
        cross join lateral jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality x(et, o)
        where t.schluessel in (p.th, p.th || '_teil2', p.th || '_teil3') and x.et->>'lernziel' = p.lz);
-    if i = 1 then perform 1 from schule.einheit where id in (select e_id from ee1_p where e_id is not null) order by id for no key update; end if;
+    if i = 1 then perform 1 from schule.einheit where id in (select e_id from ee1_p where e_id is not null) order by id for no key update;
+      v_ids := array(select distinct e_id from ee1_p order by 1);
+    elsif v_ids is distinct from array(select distinct e_id from ee1_p order by 1) then
+      raise exception 'EE1-29 ABBRUCH, nichts geändert: Ziel-Einheiten nach dem Sperren andere als vorher (vorher %, jetzt %)', v_ids, array(select distinct e_id from ee1_p order by 1); end if;
   end loop;
   select array_agg(format('%s: %s Treffer für Etappe %s in %s, erwartet genau 1', k, n, lz, th) order by k) into v_f from ee1_p where n is distinct from 1;
-  if v_f is not null then raise exception 'EE1-30 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if v_f is not null then raise exception 'EE1-29 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_f := '{{}}';
 {zustand}
-  if array_length(v_f, 1) > 0 then raise exception 'EE1-30 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if array_length(v_f, 1) > 0 then raise exception 'EE1-29 ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
 {vorspann}
   execute v_sql into v_fp_vor;
   for r in select distinct e_id from ee1_p where zustand = '{arbeit}' order by e_id loop
@@ -104,7 +111,7 @@ begin
     if (v_nach->'inhalt') is distinct from v_soll then v_f := v_f || format('Einheit %s: inhalt nicht wie erwartet', r.e_id); end if;
   end loop;
   execute v_sql into v_fp_nach;
-  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || 'Rest-Fingerabdruck verändert (Einheitszeilen, übrige Einheiten oder übriger Karteninhalt)'::text; end if;
+  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert: %s', (select string_agg((array['Einheitszeilen', 'übrige Einheiten', 'aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel', 'Einheit ohne Etappen', 'Etappen-Rest'])[i], ', ') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {ende}
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
@@ -112,7 +119,7 @@ begin
   end loop;
   if v_audit is distinct from (case when v_n = 0 then '{{}}'::jsonb else jsonb_build_object('einheit', (select count(distinct e_id) from ee1_p where zustand = '{arbeit}')) end) then
     v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
-  if array_length(v_f, 1) > 0 then raise exception 'EE1-30 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  if array_length(v_f, 1) > 0 then raise exception 'EE1-29 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('ergaenzungen', (select count(*) from ee1_p), '{zaehl}', v_n, '{fertig}', v_fertig,
     'einheiten_geaendert', (select count(distinct e_id) from ee1_p where zustand = '{arbeit}'), 'schreibzeilen_je_tabelle', v_audit, 'fehler', 0);
 {schluss}end $ee1$;
@@ -143,7 +150,7 @@ ENDE_EIN = """  for z in select * from ee1_p order by k loop
          is distinct from (case when z.feld = 'regel' then 1 else jsonb_array_length(v_pa) end) then v_f := v_f || format('%s: Ergänzung nicht genau einmal enthalten', z.k); end if;
   end loop;"""
 
-# ---- Rücknahme: alle 30 müssen im eingespielten Zustand (m_neu) sein; alt wird aus Ist-Wert zurückgebaut und gegen m_alt geprüft
+# ---- Rücknahme: alle 29 müssen im eingespielten Zustand (m_neu) sein; alt wird aus Ist-Wert zurückgebaut und gegen m_alt geprüft
 ZUSTAND_RUECK = """  for z in select * from ee1_p order by k loop
     select e.inhalt->'etappen'->z.idx->z.feld into v_cur from schule.einheit e where e.id = z.e_id;
     if md5(v_cur::text) is not distinct from z.m_alt then update ee1_p set zustand = 'vorher' where k = z.k; v_fertig := v_fertig + 1;
@@ -157,7 +164,7 @@ ZUSTAND_RUECK = """  for z in select * from ee1_p order by k loop
     else v_f := v_f || format('%s: Einheit %s, Etappe %s, Feld %s ist weder im Vorzustand noch im eingespielten Zustand (md5 %s, erwartet %s oder %s): %s', z.k, z.e_id, z.lz, z.feld,
          coalesce(md5(v_cur::text), 'NULL'), z.m_alt, z.m_neu, left(coalesce(v_cur::text, 'NULL'), 200)); end if;
   end loop;"""
-VORSPANN_RUECK = """  if v_fertig > 0 and v_fertig < 30 then raise exception 'EE1-30 RÜCKNAHME ABBRUCH, nichts geändert: % Felder schon im Vorzustand, % im eingespielten Zustand (gemischt)', v_fertig, 30 - v_fertig; end if;"""
+VORSPANN_RUECK = """  if v_fertig > 0 and v_fertig < (select count(*) from ee1_p) then raise exception 'EE1-29 RÜCKNAHME ABBRUCH, nichts geändert: % Felder schon im Vorzustand, % im eingespielten Zustand (gemischt)', v_fertig, (select count(*) from ee1_p) - v_fertig; end if;"""
 ENDE_RUECK = """  for z in select * from ee1_p order by k loop
     select e.inhalt->'etappen'->z.idx->z.feld into v_cur from schule.einheit e where e.id = z.e_id;
     if md5(v_cur::text) is distinct from z.m_alt then v_f := v_f || format('%s: Endzustand md5 ist nicht der Vorzustand', z.k); end if;
@@ -167,23 +174,23 @@ ENDE_RUECK = """  for z in select * from ee1_p order by k loop
 def paket(ae, art):
     werte = ',\n'.join(zeile(a) for a in ae)
     if art == 'ruecknahme':
-        kw = dict(modus='RÜCKNAHME', kopf2="-- Stellt den Vorzustand her (md5-gleich). Vorher: alle 30 Felder müssen im eingespielten Zustand sein (m_neu); schon im Vorzustand = nichts zu tun; gemischt oder\n-- anders = Abbruch ohne Änderung. Probelauf gibt es für die Rücknahme nicht; Rest-Fingerabdrücke, Schreibprüfung und Endzustand wie beim Einspielen.",
+        kw = dict(modus='RÜCKNAHME', kopf2="-- Stellt den Vorzustand her (md5-gleich). Vorher: alle 29 Felder müssen im eingespielten Zustand sein (m_neu); schon im Vorzustand = nichts zu tun; gemischt oder\n-- anders = Abbruch ohne Änderung. Probelauf gibt es für die Rücknahme nicht; Rest-Fingerabdrücke, Schreibprüfung und Endzustand wie beim Einspielen.",
                   probe='false', zustand=ZUSTAND_RUECK, vorspann=VORSPANN_RUECK, ende=ENDE_RUECK, arbeit='zurueck', zaehl='zurueckgenommen', fertig='schon_im_vorzustand',
-                  schluss="  raise notice 'EE1-30 zurückgenommen: %', v_bericht::text;\n")
+                  schluss="  raise notice 'EE1-29 zurückgenommen: %', v_bericht::text;\n")
     else:
         probe = art == 'probe'
         kw = dict(modus='Probelauf (v_probe = true, rollt ALLES zurück) oder Einspielen (v_probe = false)',
-                  kopf2="-- Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe (false/true). Zweiter Lauf: schon eingespielt (md5 m_neu) = nichts schreiben.\n-- Reihenfolge: Probe -> Einspielen -> danach python3 -I tools/erklaerung_ee1_30.py --themen (Themen-Dateien nachziehen).",
+                  kopf2="-- Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe (false/true). Zweiter Lauf: schon eingespielt (md5 m_neu) = nichts schreiben.\n-- Reihenfolge: Probe -> Einspielen -> danach python3 -I tools/erklaerung_ee1_29.py --themen (Themen-Dateien nachziehen).",
                   probe='true' if probe else 'false', zustand=ZUSTAND_EIN, vorspann='', ende=ENDE_EIN, arbeit='neu', zaehl='neu', fertig='schon_ergaenzt',
-                  schluss="  if v_probe then raise exception 'PROBELAUF bestanden (EE1-30): alles zurückgerollt, nichts eingespielt. Bericht: %', v_bericht::text; end if;\n  raise notice 'EE1-30 eingespielt: %', v_bericht::text;\n")
+                  schluss="  if v_probe then raise exception 'PROBELAUF bestanden (EE1-29): alles zurückgerollt, nichts eingespielt. Bericht: %', v_bericht::text; end if;\n  raise notice 'EE1-29 eingespielt: %', v_bericht::text;\n")
     t = KOPF.format(werte=werte, **kw)
     if art == 'probe': pass
     return t
 
 
 def pakete(ae):
-    return [('erklaerung_ee1_30_probe.sql', paket(ae, 'probe')), ('erklaerung_ee1_30_einspielen.sql', paket(ae, 'einspielen')),
-            ('erklaerung_ee1_30_ruecknahme.sql', paket(ae, 'ruecknahme'))]
+    return [('erklaerung_ee1_29_probe.sql', paket(ae, 'probe')), ('erklaerung_ee1_29_einspielen.sql', paket(ae, 'einspielen')),
+            ('erklaerung_ee1_29_ruecknahme.sql', paket(ae, 'ruecknahme'))]
 
 
 def themen(ae, pruefen):

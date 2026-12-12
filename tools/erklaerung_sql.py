@@ -259,6 +259,9 @@ def schreiben(dateien, pruefen):
 
 
 def main():
+    if '--themen' in sys.argv or '--pakete' in sys.argv:       # 33er-Schreibwege gesperrt: EE1 gilt nur noch als EE1-29 (Nr. 26, 29, 32, 33 zurückgestellt)
+        raise SystemExit('GESPERRT: Dieser Generator schreibt die alte 33er-Fassung von EE1 nicht mehr. Verwende python3 -I tools/erklaerung_ee1_29.py '
+                         '(--pakete bzw. --themen, je mit --pruefen möglich); Beschreibung: inhalte/plan/ee1-29-paket.md.')
     ae = aenderungen()
     if '--themen' in sys.argv:
         offen, geschrieben = themen(ae, '--pruefen' in sys.argv)

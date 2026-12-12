@@ -1,0 +1,36 @@
+{
+ "datum": "2026-12-12",
+ "frei_vollstaendig": {
+  "lj1": "ISB JT L6 2011-2025 (kein Uebersetzen)",
+  "lj2": 0,
+  "lj3": 0
+ },
+ "learnattack": {
+  "eintraege": 88,
+  "seiten": "?page=0..7",
+  "sichtbar": "Aufgabe 1 Uebersetzung, Rest verdeckt",
+  "loesung": "Paywall",
+  "preis_basis_eur_monat": 9.97
+ },
+ "funde": [
+  {
+   "url": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Aufgaben.pdf",
+   "loesung_url": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Loesungen.pdf",
+   "lj": 1,
+   "frei": true,
+   "loesung": true,
+   "bewertung": "45 BE, Note1 45-40, 2 39-34, 3 33-29, 4 28-23, 5 22-17, 6 16-0",
+   "zeit_min": 45
+  },
+  {
+   "url": "https://www.isb.bayern.de/schularten/gymnasium/leistungserhebungen/freiwillige-lernstandserhebungen/latein/",
+   "frei": false,
+   "grund": "PDFs passwortgeschuetzt"
+  },
+  {
+   "url": "schulentwicklung.nrw.de/materialdatenbank/material/download/10635|10636|10637|11553",
+   "frei": null,
+   "grund": "302 auf Startseite"
+  }
+ ]
+}

@@ -48,3 +48,5 @@ Gestrichen wird erst nach Lesen der Zielaufgaben. Kein Eintrag wird hier ohne Be
 5. zinseszins (2 Etappen): zuletzt, weil Kind 2 die Zielthemen schon gelandet hat. Neue Etappe in gelandetem Thema verändert seinen Weg (neue Vertiefungskarte, Landkarte). Nur mit ausdrücklicher Entscheidung.
 
 Für neue Übungen mit frühem Platz gelten die Blöcke -52000 (Stufe 1) und -53000 (Stufe 3) anderer Pakete. Tranche 1 verwendet die Plätze der Entwurfs-Aufgaben (37 bis 387) und kollidiert damit nicht. Spätere Pakete müssen die Plätze 37 bis 387 in Einheit 9 für `aufteilen` als belegt behandeln.
+
+Stand Tranche 1 (13.12., nach Gegenprüfung): atomare Einspielung in fünf Paketen (auf_a, auf_b, auf_c, rf, etappe), Details und Tests in `h3-luecken-t1.md`. Flugtest der Einheit 9 geht von 14 auf 15 Fragen (nicht 12 auf 13). Die Plätze 379 bis 387 sind in Einheit 9 auch von neun Aufgaben der variante_gruppe anteil_bestimmen belegt (unschädlich).

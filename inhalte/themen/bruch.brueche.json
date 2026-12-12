@@ -464,11 +464,12 @@
     "regel": "Teile zusammenzählen, ⟦einen Teil berechnen⟧, dann mit a und mit b malnehmen.",
     "schritte": [
      {
-      "text": "3 + 5 = 8 Teile."
+      "text": "Ist die Summe gegeben (hier 120 €): 3 + 5 = 8 Teile."
      },
      {
       "text": "Ein Teil: 120 € : 8 = 15 €.",
       "bild": {
+       "gefaerbt": 1,
        "teil_text": "1 Teil = 15 €"
       }
      },
@@ -485,9 +486,24 @@
        "zeilen": [
         {
          "teile": 8,
-         "gefaerbt": 5
+         "gefaerbt": 5,
+         "teil_text": "75 €"
         }
        ]
+      }
+     },
+     {
+      "text": "Unterschied gegeben (30 € mehr)? Er gehört zu 5 − 3 = 2 Teilen: 30 € : 2 = ⟦15 €⟧ ein Teil.",
+      "bild": {
+       "gefaerbt": 2,
+       "teil_text": "30 €"
+      }
+     },
+     {
+      "text": "Ein Anteil gegeben (45 € für 3 Teile)? 45 € : 3 = ⟦15 €⟧ ein Teil, alle 8 Teile: 8 · 15 € = ⟦120 €⟧.",
+      "bild": {
+       "gefaerbt": 3,
+       "teil_text": "45 €"
       }
      }
     ],
@@ -15062,28 +15078,10 @@
    "l": "aufteilen",
    "t": "aufteilen",
    "p": "uebung",
-   "s": 2,
-   "y": "zahl",
-   "f": {
-    "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 1 gemischt, zusammen 450 g. Wie viel Gramm Zucker sind es?"
-   },
-   "o": {
-    "wert": 75,
-    "einheit": "g"
-   },
-   "c": "450 // 6 * 1",
-   "w": "6 Teile; ein Teil = 450 g : 6 = 75 g. Zucker: 1 · 75 g = 75 g.",
-   "h": "Zucker ist der zweite Teil des Verhältnisses.",
-   "g": "einkleidung"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
    "s": 1,
    "y": "luecken",
    "f": {
-    "text": "Teile 110 im Verhältnis 7 : 4 auf.",
+    "text": "Teile 110 im Verhältnis 7 : 4 auf. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ und □",
     "hinweis": "beide Anteile"
    },
@@ -15105,10 +15103,53 @@
    "l": "aufteilen",
    "t": "aufteilen",
    "p": "uebung",
+   "s": 1,
+   "y": "luecken",
+   "f": {
+    "text": "Teile 228 im Verhältnis 5 : 1 auf. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
+    "schablone": "□ und □",
+    "hinweis": "beide Anteile"
+   },
+   "o": {
+    "werte": [
+     190,
+     38
+    ]
+   },
+   "w": "5 + 1 = 6 Teile. Ein Teil: 228 : 6 = 38. Anteile: 5 · 38 = 190 und 1 · 38 = 38.",
+   "h": "Zähle die Teile zusammen und berechne zuerst, wie viel ein Teil ist.",
+   "c": [
+    "228 // 6 * 5",
+    "228 // 6 * 1"
+   ],
+   "g": "direkt"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 1 gemischt, zusammen 450 g. Wie viel Gramm Zucker sind es?"
+   },
+   "o": {
+    "wert": 75,
+    "einheit": "g"
+   },
+   "c": "450 // 6 * 1",
+   "w": "6 Teile; ein Teil = 450 g : 6 = 75 g. Zucker: 1 · 75 g = 75 g.",
+   "h": "Zucker ist der zweite Teil des Verhältnisses.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 500 € Gewinn im Verhältnis 7 : 3. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 500 € Gewinn im Verhältnis 7 : 3. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15124,6 +15165,85 @@
     "500 // 10 * 7",
     "500 // 10 * 3"
    ],
+   "g": "einkleidung"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 4 gemischt, zusammen 945 g. Wie viel Gramm Zucker sind es?"
+   },
+   "o": {
+    "wert": 420,
+    "einheit": "g"
+   },
+   "c": "945 // 9 * 4",
+   "w": "9 Teile; ein Teil = 945 g : 9 = 105 g. Zucker: 4 · 105 g = 420 g.",
+   "h": "Zucker ist der zweite Teil des Verhältnisses.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Zwei Geschwister teilen sich 300 € Gewinn im Verhältnis 1 : 3. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
+    "schablone": "□ € und □ €",
+    "hinweis": "Beträge in €"
+   },
+   "o": {
+    "werte": [
+     75,
+     225
+    ]
+   },
+   "w": "4 Teile, ein Teil = 300 € : 4 = 75 €. 1 · 75 € = 75 €, 3 · 75 € = 225 €.",
+   "h": "Erst die Anzahl der Teile, dann den Wert eines Teils.",
+   "c": [
+    "300 // 4 * 1",
+    "300 // 4 * 3"
+   ],
+   "g": "einkleidung"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein 150 m langes Seil wird im Verhältnis 3 : 7 zerschnitten. Wie lang ist das kürzere Stück?"
+   },
+   "o": {
+    "wert": 45,
+    "einheit": "m"
+   },
+   "c": "150.0 / 10 * 3",
+   "w": "10 Teile; ein Teil = 150 m : 10 = 15 m. Kürzeres Stück: 3 · 15 m = 45 m.",
+   "h": "Das kürzere Stück gehört zur kleineren Zahl im Verhältnis.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein 104,5 m langes Seil wird im Verhältnis 5 : 6 zerschnitten. Wie lang ist das kürzere Stück?"
+   },
+   "o": {
+    "wert": 47.5,
+    "einheit": "m"
+   },
+   "c": "104.5 / 11 * 5",
+   "w": "11 Teile; ein Teil = 104,5 m : 11 = 9,5 m. Kürzeres Stück: 5 · 9,5 m = 47,5 m.",
+   "h": "Das kürzere Stück gehört zur kleineren Zahl im Verhältnis.",
    "g": "einkleidung"
   },
   {
@@ -15150,74 +15270,6 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 4 gemischt, zusammen 945 g. Wie viel Gramm Zucker sind es?"
-   },
-   "o": {
-    "wert": 420,
-    "einheit": "g"
-   },
-   "c": "945 // 9 * 4",
-   "w": "9 Teile; ein Teil = 945 g : 9 = 105 g. Zucker: 4 · 105 g = 420 g.",
-   "h": "Zucker ist der zweite Teil des Verhältnisses.",
-   "g": "einkleidung"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 1,
-   "y": "luecken",
-   "f": {
-    "text": "Teile 228 im Verhältnis 5 : 1 auf.",
-    "schablone": "□ und □",
-    "hinweis": "beide Anteile"
-   },
-   "o": {
-    "werte": [
-     190,
-     38
-    ]
-   },
-   "w": "5 + 1 = 6 Teile. Ein Teil: 228 : 6 = 38. Anteile: 5 · 38 = 190 und 1 · 38 = 38.",
-   "h": "Zähle die Teile zusammen und berechne zuerst, wie viel ein Teil ist.",
-   "c": [
-    "228 // 6 * 5",
-    "228 // 6 * 1"
-   ],
-   "g": "direkt"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 2,
-   "y": "luecken",
-   "f": {
-    "text": "Zwei Geschwister teilen sich 300 € Gewinn im Verhältnis 1 : 3. Wie viel bekommt jedes?",
-    "schablone": "□ € und □ €",
-    "hinweis": "Beträge in €"
-   },
-   "o": {
-    "werte": [
-     75,
-     225
-    ]
-   },
-   "w": "4 Teile, ein Teil = 300 € : 4 = 75 €. 1 · 75 € = 75 €, 3 · 75 € = 225 €.",
-   "h": "Erst die Anzahl der Teile, dann den Wert eines Teils.",
-   "c": [
-    "300 // 4 * 1",
-    "300 // 4 * 3"
-   ],
-   "g": "einkleidung"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 2,
-   "y": "zahl",
-   "f": {
     "text": "Wasser und Saft werden im Verhältnis 2 : 1 gemischt. Es werden 200 ml Wasser verwendet. Wie viel ml Getränk entstehen insgesamt?"
    },
    "o": {
@@ -15228,106 +15280,6 @@
    "w": "2 Teile = 200 ml, also ein Teil = 100 ml. Insgesamt 3 · 100 ml = 300 ml.",
    "h": "Wie viel ist ein Teil, wenn du das Wasser kennst?",
    "g": "umkehr"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 2,
-   "y": "zahl",
-   "f": {
-    "text": "Ein 150 m langes Seil wird im Verhältnis 3 : 7 zerschnitten. Wie lang ist das kürzere Stück?"
-   },
-   "o": {
-    "wert": 45,
-    "einheit": "m"
-   },
-   "c": "150.0 / 10 * 3",
-   "w": "10 Teile; ein Teil = 150 m : 10 = 15 m. Kürzeres Stück: 3 · 15 m = 45 m.",
-   "h": "Das kürzere Stück gehört zur kleineren Zahl im Verhältnis.",
-   "g": "einkleidung"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 3,
-   "y": "zahl",
-   "f": {
-    "text": "Zwei Freunde teilen Sammelkarten im Verhältnis 5 : 3. Der eine hat 300 Karten mehr als der andere. Wie viele Karten sind es insgesamt?"
-   },
-   "o": {
-    "wert": 1200
-   },
-   "c": "300 // 2 * 8",
-   "w": "Der Unterschied sind 5 − 3 = 2 Teile = 300 Karten. Ein Teil = 150 Karten. Insgesamt 8 · 150 = 1200.",
-   "h": "Der Unterschied entspricht der Differenz der Teile.",
-   "g": "rueckwaerts"
-  },
-  {
-   "y": "auswahl",
-   "f": {
-    "text": "110 € sollen im Verhältnis 7 : 4 aufgeteilt werden. In wie viele gleiche Teile teilt man zuerst?"
-   },
-   "a": [
-    "in 4 Teile",
-    "in 11 Teile",
-    "in 7 Teile",
-    "in 28 Teile"
-   ],
-   "o": {
-    "index": 1
-   },
-   "w": "7 + 4 = 11 Teile. Ein Teil ist 110 € : 11 = 10 €.",
-   "h": "Zähle die Teile zusammen.",
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 1,
-   "g": "erkennen"
-  },
-  {
-   "y": "luecken",
-   "f": {
-    "text": "Verteile 60 Murmeln im Verhältnis 1 : 2.",
-    "schablone": "□ und □",
-    "hinweis": "Je Lücke eine ganze Zahl."
-   },
-   "o": {
-    "werte": [
-     20,
-     40
-    ]
-   },
-   "c": [
-    "60 // 3",
-    "2 * 20"
-   ],
-   "w": "1 + 2 = 3 Teile, ein Teil 60 : 3 = 20. Also 20 und 40 Murmeln.",
-   "h": "Wie viele Teile gibt es?",
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 1,
-   "g": "direkt"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 2,
-   "y": "zahl",
-   "f": {
-    "text": "Ein 104,5 m langes Seil wird im Verhältnis 5 : 6 zerschnitten. Wie lang ist das kürzere Stück?"
-   },
-   "o": {
-    "wert": 47.5,
-    "einheit": "m"
-   },
-   "c": "104.5 / 11 * 5",
-   "w": "11 Teile; ein Teil = 104,5 m : 11 = 9,5 m. Kürzeres Stück: 5 · 9,5 m = 47,5 m.",
-   "h": "Das kürzere Stück gehört zur kleineren Zahl im Verhältnis.",
-   "g": "einkleidung"
   },
   {
    "l": "aufteilen",
@@ -15351,10 +15303,27 @@
    "l": "aufteilen",
    "t": "aufteilen",
    "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Zwei Freunde teilen Sammelkarten im Verhältnis 5 : 3. Der eine hat 300 Karten mehr als der andere. Wie viele Karten sind es insgesamt?"
+   },
+   "o": {
+    "wert": 1200
+   },
+   "c": "300 // 2 * 8",
+   "w": "Der Unterschied sind 5 − 3 = 2 Teile = 300 Karten. Ein Teil = 150 Karten. Insgesamt 8 · 150 = 1200.",
+   "h": "Der Unterschied entspricht der Differenz der Teile.",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "240 € werden im Verhältnis 6 : 1 : 5 auf drei Personen verteilt. Wie viel bekommt jede?",
+    "text": "240 € werden im Verhältnis 6 : 1 : 5 auf drei Personen verteilt. Wie viel bekommt jede? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ €, □ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15373,24 +15342,6 @@
     "240 // 12 * 5"
    ],
    "g": "mehrschritt"
-  },
-  {
-   "l": "aufteilen",
-   "t": "aufteilen",
-   "p": "uebung",
-   "s": 3,
-   "y": "zahl",
-   "f": {
-    "text": "Ein Erbe wird im Verhältnis 2 : 3 : 5 verteilt. Der kleinste Anteil beträgt 4 000 €. Wie groß ist das Erbe insgesamt?"
-   },
-   "o": {
-    "wert": 20000,
-    "einheit": "€"
-   },
-   "c": "4000/2*10",
-   "w": "2 Teile = 4 000 € ⇒ 1 Teil = 2 000 €. 2 + 3 + 5 = 10 Teile = 20 000 €.",
-   "h": "Welcher Anteil ist der kleinste?",
-   "g": "rueckwaerts"
   },
   {
    "l": "aufteilen",
@@ -15415,7 +15366,7 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 180 € Gewinn im Verhältnis 3 : 1. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 180 € Gewinn im Verhältnis 3 : 1. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15454,7 +15405,7 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 390 € Gewinn im Verhältnis 7 : 6. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 390 € Gewinn im Verhältnis 7 : 6. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15477,7 +15428,7 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 690 € Gewinn im Verhältnis 1 : 5. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 690 € Gewinn im Verhältnis 1 : 5. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15532,7 +15483,7 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 2 035 € Gewinn im Verhältnis 4 : 7. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 2 035 € Gewinn im Verhältnis 4 : 7. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15555,7 +15506,7 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zwei Geschwister teilen sich 805 € Gewinn im Verhältnis 2 : 5. Wie viel bekommt jedes?",
+    "text": "Zwei Geschwister teilen sich 805 € Gewinn im Verhältnis 2 : 5. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
     "schablone": "□ € und □ €",
     "hinweis": "Beträge in €"
    },
@@ -15594,6 +15545,24 @@
    "s": 3,
    "y": "zahl",
    "f": {
+    "text": "Ein Erbe wird im Verhältnis 2 : 3 : 5 verteilt. Der kleinste Anteil beträgt 4 000 €. Wie groß ist das Erbe insgesamt?"
+   },
+   "o": {
+    "wert": 20000,
+    "einheit": "€"
+   },
+   "c": "4000/2*10",
+   "w": "2 Teile = 4 000 € ⇒ 1 Teil = 2 000 €. 2 + 3 + 5 = 10 Teile = 20 000 €.",
+   "h": "Welcher Anteil ist der kleinste?",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
     "text": "Ein Rechteck hat 64 cm Umfang. Länge und Breite stehen im Verhältnis 5 : 3. Wie lang ist das Rechteck?"
    },
    "o": {
@@ -15604,6 +15573,53 @@
    "w": "Länge + Breite = 32 cm. 5 + 3 = 8 Teile ⇒ 1 Teil = 4 cm. Länge 5 · 4 = 20 cm.",
    "h": "Der Umfang enthält Länge und Breite je zweimal.",
    "g": "verknuepfen"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "110 € sollen im Verhältnis 7 : 4 aufgeteilt werden. In wie viele gleiche Teile teilt man zuerst?"
+   },
+   "a": [
+    "in 4 Teile",
+    "in 11 Teile",
+    "in 7 Teile",
+    "in 28 Teile"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "7 + 4 = 11 Teile. Ein Teil ist 110 € : 11 = 10 €.",
+   "h": "Zähle die Teile zusammen.",
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Verteile 60 Murmeln im Verhältnis 1 : 2. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
+    "schablone": "□ und □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     20,
+     40
+    ]
+   },
+   "c": [
+    "60 // 3",
+    "2 * 20"
+   ],
+   "w": "1 + 2 = 3 Teile, ein Teil 60 : 3 = 20. Also 20 und 40 Murmeln.",
+   "h": "Wie viele Teile gibt es?",
+   "l": "aufteilen",
+   "t": "aufteilen",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt"
   },
   {
    "y": "auswahl",
@@ -15630,7 +15646,7 @@
   {
    "y": "auswahl",
    "f": {
-    "text": "Stimmt: Teilt man im Verhältnis 1 : 1 : 2, bekommt der Größte genau die Hälfte?"
+    "text": "Stimmt: Teilt man einen Betrag im Verhältnis 1 : 1 : 2, ist der größte Anteil genau die Hälfte des Betrags?"
    },
    "a": [
     "Das hängt vom Betrag ab.",
@@ -15687,7 +15703,7 @@
   {
    "y": "luecken",
    "f": {
-    "text": "Ein Gewinn von 1 800 € wird im Verhältnis 2 : 3 : 4 verteilt. a) Wie viel Euro ist ein Teil? b) Wie viel bekommt der Größte? c) Wie viel mehr bekommt der Größte als der Kleinste?",
+    "text": "Ein Gewinn von 1 800 € wird im Verhältnis 2 : 3 : 4 verteilt. a) Wie viel Euro ist ein Teil? b) Wie groß ist der größte Anteil? c) Um wie viel Euro ist der größte Anteil größer als der kleinste?",
     "schablone": "a) □ €; b) □ €; c) □ €",
     "hinweis": "Je Lücke eine ganze Zahl."
    },
@@ -15714,7 +15730,7 @@
   {
    "y": "zahl",
    "f": {
-    "text": "Drei Geschwister teilen Bonbons im Verhältnis 2 : 3 : 4. Das jüngste bekommt 12 Bonbons weniger als das älteste. Wie viele Bonbons sind es insgesamt?"
+    "text": "Drei Geschwister teilen Bonbons. Vom jüngsten zum ältesten Kind sind die Anteile 2 : 3 : 4. Das jüngste bekommt 12 Bonbons weniger als das älteste. Wie viele Bonbons sind es insgesamt?"
    },
    "o": {
     "wert": 54

@@ -71,10 +71,12 @@ def loese(a):
         e = [F(5), F(10), F(15)]; g = z[3]
         return zahl(g * e[1] / sum(e))
     if 'a) Wie viel Euro ist ein Teil' in t:
-        g = z[0]; teil = g / 9
-        return [zahl(teil), zahl(4 * teil), zahl((4 - 2) * teil)]
-    if 'Bonbons' in t:   # 2 : 3 : 4, jüngstes = 2 Teile = 12 weniger als ältestes (4 Teile): 2 Teile = 12
-        teil = F(12) / (4 - 2); return zahl(teil * 9)
+        vv = [F(x) for x in v]; g = z[0]; teil = g / sum(vv)
+        return [zahl(teil), zahl(max(vv) * teil), zahl((max(vv) - min(vv)) * teil)]
+    if 'Bonbons' in t:   # Verhältnis vom jüngsten zum ältesten Kind (erste = jüngstes, letzte = ältestes), Unterschied aus dem Text
+        assert 'Vom jüngsten zum ältesten' in t, 'Reihenfolge im Text fehlt'
+        vv = [F(x) for x in v]; d = z[-1] if 'weniger als das älteste' not in t else [x for x in z if x not in vv][0]
+        return zahl(F(d) / (vv[-1] - vv[0]) * sum(vv))
     if 'Bei einer Teilung im Verhältnis 1 : 1' in t:   # x*(1/2 - 3/8) = 30
         return zahl(F(30) / (F(1, 2) - F(3, 8)))
     raise ValueError('unbekannt: ' + t)
@@ -93,9 +95,15 @@ def gleich(x, y):
 
 
 def main():
-    pfad = Path(sys.argv[1]) if len(sys.argv) > 1 else W / 'inhalte/themen/groessen.verhaeltnisse.json'
-    d = json.loads(pfad.read_text(encoding='utf-8'))
-    au = [a for a in d['aufgaben'] if a['l'] == 'aufteilen']
+    if len(sys.argv) > 1:
+        d = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+        au = [a for a in d['aufgaben'] if a['l'] == 'aufteilen']
+    else:   # Standard: die Aufgaben, wie sie in die Pakete gehen (mit allen Nacharbeiten), aus dem Generator
+        sys.path.insert(0, str(W / 'tools')); import h3_luecken_t1 as G
+        au = []
+        for pl, a in G.roh()[0]:
+            a = dict(a); a['r'] = pl; au.append(a)
+        SPERR.clear()
     if all('r' in a for a in au):
         au.sort(key=lambda a: a['r'])
     bad = 0
@@ -103,6 +111,8 @@ def main():
         if 'r' in a and a['r'] in SPERR: 
             continue
         e = loese(a); s = soll(a); ok = gleich(e, s)
+        if a['y'] == 'luecken' and isinstance(s, list) and len(s) > 1 and 'Reihenfolge' not in a['f']['text'] and 'a) ' not in a['f']['text']:
+            ok = False; print('   Eingabereihenfolge im Text nicht benannt')
         bad += not ok
         print(f"{a.get('r', i):>4} {a['p']:<9} S{a['s']} {str(a.get('g')):<11} eigene Rechnung={e!s:<22} Aufgabe={s!s:<22} {'OK' if ok else 'ABWEICHUNG'}")
     print(f"{sum(1 for a in au if a.get('r') not in SPERR)} Aufgaben, Abweichungen: {bad}")

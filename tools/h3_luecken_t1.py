@@ -95,8 +95,8 @@ def karte_neu(et):
     s[0]['text'] = 'Ist die Summe gegeben (hier 120 €): 3 + 5 = 8 Teile.'
     s[1]['bild'] = {'gefaerbt': 1, 'teil_text': '1 Teil = 15 €'}
     s[3]['bild'] = {'teil_text': '45 €', 'zeilen': [{'teile': 8, 'gefaerbt': 5, 'teil_text': '75 €'}]}
-    s.append({'text': 'Ist der Unterschied gegeben (der zweite bekommt 30 € mehr)? Er gehört zu 5 − 3 = 2 Teilen. Also ist 30 € : 2 = ⟦15 €⟧ ein Teil.', 'bild': {'gefaerbt': 2, 'teil_text': '30 €'}})
-    s.append({'text': 'Ist ein Anteil gegeben (der erste bekommt 45 €)? Er gehört zu 3 Teilen. Also ist 45 € : 3 = ⟦15 €⟧ ein Teil, und alle 8 Teile sind 8 · 15 € = ⟦120 €⟧.', 'bild': {'gefaerbt': 3, 'teil_text': '45 €'}})
+    s.append({'text': 'Unterschied gegeben (30 € mehr)? Er gehört zu 5 − 3 = 2 Teilen: 30 € : 2 = ⟦15 €⟧ ein Teil.', 'bild': {'gefaerbt': 2, 'teil_text': '30 €'}})
+    s.append({'text': 'Ein Anteil gegeben (45 € für 3 Teile)? 45 € : 3 = ⟦15 €⟧ ein Teil, alle 8 Teile: 8 · 15 € = ⟦120 €⟧.', 'bild': {'gefaerbt': 3, 'teil_text': '45 €'}})
     return et
 
 

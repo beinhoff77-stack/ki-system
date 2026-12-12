@@ -5,26 +5,26 @@
  "aufgaben": [
   {
    "platz": 37,
-   "frage": "Teile 110 im Verhältnis 7 : 4 auf.",
+   "frage": "Teile 110 im Verhältnis 7 : 4 auf. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 40,
      "c": "110//11*4",
-     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "beschreibung": "Prüfe die Reihenfolge: Die erste Lücke gehört zur ersten Zahl des Verhältnisses, die zweite zur zweiten.",
      "fehlfall": "swap",
      "luecke": 1
     },
     {
      "antwort": 10,
      "c": "110//11",
-     "beschreibung": "Du hast nur den Wert eines Teils (110 : 11) eingetragen. Ein Anteil besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (110 : 11) angegeben hast? Ein Anteil besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil",
      "luecke": 1
     },
     {
      "antwort": 55,
      "c": "110//2",
-     "beschreibung": "Du hast 110 einfach halbiert. Im Verhältnis 7 : 4 bekommen die beiden nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 110 halbiert hast? Bei 7 : 4 sind die beiden Anteile nicht gleich groß.",
      "fehlfall": "halb",
      "luecke": 1
     }
@@ -32,12 +32,12 @@
   },
   {
    "platz": 38,
-   "frage": "Teile 228 im Verhältnis 5 : 1 auf.",
+   "frage": "Teile 228 im Verhältnis 5 : 1 auf. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 114,
      "c": "228//2",
-     "beschreibung": "Du hast 228 einfach halbiert. Im Verhältnis 5 : 1 bekommen die beiden nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 228 halbiert hast? Bei 5 : 1 sind die beiden Anteile nicht gleich groß.",
      "fehlfall": "halb",
      "luecke": 1
     }
@@ -50,45 +50,45 @@
     {
      "antwort": 375,
      "c": "450//6*5",
-     "beschreibung": "Du hast die Menge Mehl ausgerechnet. Gefragt ist aber der Zucker.",
+     "beschreibung": "Kann es sein, dass du die Menge Mehl ausgerechnet hast? Gefragt ist der Zucker.",
      "fehlfall": "anderer"
     },
     {
      "antwort": 90,
      "c": "450//5",
-     "beschreibung": "Du hast durch 5 geteilt. Du musst aber durch die Summe aller Zahlen des Verhältnisses teilen.",
+     "beschreibung": "Kann es sein, dass du durch 5 geteilt hast? Geteilt wird durch die Summe aller Zahlen des Verhältnisses.",
      "fehlfall": "durch_erste"
     },
     {
      "antwort": 112.5,
      "c": "450/(5-1)*1",
-     "beschreibung": "Du hast die Zahlen des Verhältnisses voneinander abgezogen (5 − 1). Du musst sie aber zusammenzählen.",
+     "beschreibung": "Kann es sein, dass du die Zahlen des Verhältnisses voneinander abgezogen hast (5 − 1)? Sie werden zusammengezählt.",
      "fehlfall": "diff"
     }
    ]
   },
   {
    "platz": 44,
-   "frage": "Zwei Geschwister teilen sich 500 € Gewinn im Verhältnis 7 : 3. Wie viel bekommt jedes?",
+   "frage": "Zwei Geschwister teilen sich 500 € Gewinn im Verhältnis 7 : 3. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 150,
      "c": "500//10*3",
-     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "beschreibung": "Prüfe die Reihenfolge: Die erste Lücke gehört zur ersten Zahl des Verhältnisses, die zweite zur zweiten.",
      "fehlfall": "swap",
      "luecke": 1
     },
     {
      "antwort": 50,
      "c": "500//10",
-     "beschreibung": "Du hast nur den Wert eines Teils (500 : 10) eingetragen. Ein Anteil besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (500 : 10) angegeben hast? Ein Anteil besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil",
      "luecke": 1
     },
     {
      "antwort": 250,
      "c": "500//2",
-     "beschreibung": "Du hast 500 einfach halbiert. Im Verhältnis 7 : 3 bekommen die beiden nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 500 halbiert hast? Bei 7 : 3 sind die beiden Anteile nicht gleich groß.",
      "fehlfall": "halb",
      "luecke": 1
     }
@@ -101,38 +101,38 @@
     {
      "antwort": 105,
      "c": "945//9",
-     "beschreibung": "Du hast nur den Wert eines Teils (945 : 9) angegeben. Der Zucker besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (945 : 9) angegeben hast? Der Zucker besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 525,
      "c": "945//9*5",
-     "beschreibung": "Du hast die Menge Mehl ausgerechnet. Gefragt ist aber der Zucker.",
+     "beschreibung": "Kann es sein, dass du die Menge Mehl ausgerechnet hast? Gefragt ist der Zucker.",
      "fehlfall": "anderer"
     },
     {
      "antwort": 472.5,
      "c": "945/2",
-     "beschreibung": "Du hast 945 einfach halbiert. Im Verhältnis 5 : 4 sind Mehl und Zucker nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 945 halbiert hast? Bei 5 : 4 sind Mehl und Zucker nicht gleich groß.",
      "fehlfall": "halb"
     }
    ]
   },
   {
    "platz": 46,
-   "frage": "Zwei Geschwister teilen sich 300 € Gewinn im Verhältnis 1 : 3. Wie viel bekommt jedes?",
+   "frage": "Zwei Geschwister teilen sich 300 € Gewinn im Verhältnis 1 : 3. Wie viel bekommt jedes? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 225,
      "c": "300//4*3",
-     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "beschreibung": "Prüfe die Reihenfolge: Die erste Lücke gehört zur ersten Zahl des Verhältnisses, die zweite zur zweiten.",
      "fehlfall": "swap",
      "luecke": 1
     },
     {
      "antwort": 150,
      "c": "300//2",
-     "beschreibung": "Du hast 300 einfach halbiert. Im Verhältnis 1 : 3 bekommen die beiden nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 300 halbiert hast? Bei 1 : 3 sind die beiden Anteile nicht gleich groß.",
      "fehlfall": "halb",
      "luecke": 1
     }
@@ -145,19 +145,19 @@
     {
      "antwort": 105,
      "c": "150//10*7",
-     "beschreibung": "Du hast das längere Stück ausgerechnet. Gefragt ist das kürzere.",
+     "beschreibung": "Kann es sein, dass du das längere Stück ausgerechnet hast? Gefragt ist das kürzere.",
      "fehlfall": "laenger"
     },
     {
      "antwort": 15,
      "c": "150//10",
-     "beschreibung": "Du hast nur den Wert eines Teils (150 : 10) angegeben. Das Stück besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (150 : 10) angegeben hast? Das Stück besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 75,
      "c": "150/2",
-     "beschreibung": "Du hast das Seil in der Mitte geteilt. Im Verhältnis 3 : 7 sind die beiden Stücke nicht gleich lang.",
+     "beschreibung": "Kann es sein, dass du das Seil in der Mitte geteilt hast? Bei 3 : 7 sind die Stücke nicht gleich lang.",
      "fehlfall": "halb"
     }
    ]
@@ -169,19 +169,19 @@
     {
      "antwort": 57,
      "c": "104.5/11*6",
-     "beschreibung": "Du hast das längere Stück ausgerechnet. Gefragt ist das kürzere.",
+     "beschreibung": "Kann es sein, dass du das längere Stück ausgerechnet hast? Gefragt ist das kürzere.",
      "fehlfall": "laenger"
     },
     {
      "antwort": 9.5,
      "c": "104.5/11",
-     "beschreibung": "Du hast nur den Wert eines Teils (104,5 : 11) angegeben. Das Stück besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (104,5 : 11) angegeben hast? Das Stück besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 52.25,
      "c": "104.5/2",
-     "beschreibung": "Du hast das Seil in der Mitte geteilt. Im Verhältnis 5 : 6 sind die beiden Stücke nicht gleich lang.",
+     "beschreibung": "Kann es sein, dass du das Seil in der Mitte geteilt hast? Bei 5 : 6 sind die Stücke nicht gleich lang.",
      "fehlfall": "halb"
     }
    ]
@@ -193,19 +193,19 @@
     {
      "antwort": 945,
      "c": "810//6*7",
-     "beschreibung": "Du hast nur den größeren Anteil ausgerechnet. Gefragt sind alle Karten zusammen.",
+     "beschreibung": "Kann es sein, dass du nur den größeren Anteil berechnet hast? Gefragt sind alle Karten zusammen.",
      "fehlfall": "groesserer"
     },
     {
      "antwort": 135,
      "c": "810//6",
-     "beschreibung": "Du hast nur den Wert eines Teils (810 : 6) angegeben. Gefragt sind alle Karten zusammen.",
+     "beschreibung": "Kann es sein, dass du nur einen Anteil oder den Wert eines Teils angegeben hast? Gefragt sind alle Karten zusammen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 810,
      "c": "810",
-     "beschreibung": "Du hast den Unterschied aus der Aufgabe als Ergebnis genommen. Er ist aber nur ein Schritt der Rechnung.",
+     "beschreibung": "Kann es sein, dass du den Unterschied aus der Aufgabe als Ergebnis übernommen hast? Er ist nur ein Zwischenschritt.",
      "fehlfall": "differenz"
     }
    ]
@@ -217,7 +217,7 @@
     {
      "antwort": 100,
      "c": "200//2",
-     "beschreibung": "Du hast nur die Saftmenge ausgerechnet. Gefragt ist das ganze Getränk, also Wasser und Saft zusammen.",
+     "beschreibung": "Kann es sein, dass du nur die Saftmenge (oder nur den Wert eines Teils) angegeben hast? Gefragt ist das ganze Getränk.",
      "fehlfall": "nur_saft"
     }
    ]
@@ -229,13 +229,13 @@
     {
      "antwort": 1020,
      "c": "1190//7*6",
-     "beschreibung": "Du hast nur die Saftmenge ausgerechnet. Gefragt ist das ganze Getränk, also Wasser und Saft zusammen.",
+     "beschreibung": "Kann es sein, dass du nur die Saftmenge angegeben hast? Gefragt ist das ganze Getränk, also Wasser und Saft.",
      "fehlfall": "nur_saft"
     },
     {
      "antwort": 1360,
      "c": "1190+1190//7",
-     "beschreibung": "Du hast zum Wasser nur den Wert eines Teils dazugezählt. Der Saft besteht aber aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du zum Wasser nur den Wert eines Teils addiert hast? Der Saft besteht aus mehreren Teilen.",
      "fehlfall": "teil_dazu"
     }
    ]
@@ -247,38 +247,38 @@
     {
      "antwort": 750,
      "c": "300//2*5",
-     "beschreibung": "Du hast nur den größeren Anteil ausgerechnet. Gefragt sind alle Karten zusammen.",
+     "beschreibung": "Kann es sein, dass du nur den größeren Anteil berechnet hast? Gefragt sind alle Karten zusammen.",
      "fehlfall": "groesserer"
     },
     {
      "antwort": 150,
      "c": "300//2",
-     "beschreibung": "Du hast nur den Wert eines Teils (300 : 2) angegeben. Gefragt sind alle Karten zusammen.",
+     "beschreibung": "Kann es sein, dass du nur einen Anteil oder den Wert eines Teils angegeben hast? Gefragt sind alle Karten zusammen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 300,
      "c": "300",
-     "beschreibung": "Du hast den Unterschied aus der Aufgabe als Ergebnis genommen. Er ist aber nur ein Schritt der Rechnung.",
+     "beschreibung": "Kann es sein, dass du den Unterschied aus der Aufgabe als Ergebnis übernommen hast? Er ist nur ein Zwischenschritt.",
      "fehlfall": "differenz"
     }
    ]
   },
   {
    "platz": 53,
-   "frage": "240 € werden im Verhältnis 6 : 1 : 5 auf drei Personen verteilt. Wie viel bekommt jede?",
+   "frage": "240 € werden im Verhältnis 6 : 1 : 5 auf drei Personen verteilt. Wie viel bekommt jede? Trage die Beträge in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 80,
      "c": "240//3",
-     "beschreibung": "Du hast 240 gleichmäßig auf die drei Personen verteilt. Im Verhältnis 6 : 1 : 5 sind die Anteile aber verschieden groß.",
+     "beschreibung": "Kann es sein, dass du 240 gleichmäßig auf drei Personen verteilt hast? Bei 6 : 1 : 5 sind die Anteile verschieden groß.",
      "fehlfall": "gleich_n",
      "luecke": 1
     },
     {
      "antwort": 100,
      "c": "240//12*5",
-     "beschreibung": "Du hast den zweiten und den dritten Anteil vertauscht.",
+     "beschreibung": "Prüfe die Reihenfolge der Anteile: Die zweite Lücke gehört zur zweiten Zahl des Verhältnisses.",
      "fehlfall": "tausch23",
      "luecke": 2
     }
@@ -291,19 +291,19 @@
     {
      "antwort": 10000,
      "c": "4000//2*5",
-     "beschreibung": "Du hast den größten Anteil ausgerechnet. Gefragt ist das ganze Erbe.",
+     "beschreibung": "Kann es sein, dass du den größten Anteil berechnet hast? Gefragt ist das ganze Erbe.",
      "fehlfall": "groesster"
     },
     {
      "antwort": 2000,
      "c": "4000//2",
-     "beschreibung": "Du hast nur den Wert eines Teils (4 000 : 2) angegeben. Gefragt ist das ganze Erbe.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (4 000 : 2) angegeben hast? Das ganze Erbe besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil"
     },
     {
      "antwort": 40000,
      "c": "4000*10",
-     "beschreibung": "Du hast den kleinsten Anteil (4 000 €) mit 10 malgenommen. Die 4 000 € gehören aber nur zu 2 der 10 Teile.",
+     "beschreibung": "Kann es sein, dass du 4 000 € mit 10 malgenommen hast? Die 4 000 € gehören nur zu 2 der 10 Teile.",
      "fehlfall": "mal_summe"
     }
    ]
@@ -315,19 +315,19 @@
     {
      "antwort": 40,
      "c": "64//8*5",
-     "beschreibung": "Du hast den ganzen Umfang aufgeteilt. Länge und Breite zusammen sind aber nur der halbe Umfang.",
+     "beschreibung": "Kann es sein, dass du den ganzen Umfang aufgeteilt hast? Länge und Breite zusammen sind nur der halbe Umfang.",
      "fehlfall": "umfang_ganz"
     },
     {
      "antwort": 12,
      "c": "64//16*3",
-     "beschreibung": "Du hast die Breite ausgerechnet. Gefragt ist die Länge.",
+     "beschreibung": "Kann es sein, dass du die Breite berechnet hast? Gefragt ist die Länge.",
      "fehlfall": "breite"
     },
     {
      "antwort": 4,
      "c": "64//16",
-     "beschreibung": "Du hast nur den Wert eines Teils angegeben. Die Länge besteht aus mehreren Teilen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils angegeben hast? Die Länge besteht aus mehreren Teilen.",
      "fehlfall": "ein_teil"
     }
    ]
@@ -339,21 +339,21 @@
     {
      "antwort": "in 4 Teile",
      "c": "4",
-     "beschreibung": "Du hast nur die zweite Zahl (4) des Verhältnisses genommen. Die Zahlen müssen zusammengezählt werden.",
+     "beschreibung": "Kann es sein, dass du nur die zweite Zahl des Verhältnisses genommen hast? Die Zahlen werden zusammengezählt.",
      "fehlfall": "nur_zweite",
      "index": 0
     },
     {
      "antwort": "in 7 Teile",
      "c": "7",
-     "beschreibung": "Du hast nur die erste Zahl (7) des Verhältnisses genommen. Die Zahlen müssen zusammengezählt werden.",
+     "beschreibung": "Kann es sein, dass du nur die erste Zahl des Verhältnisses genommen hast? Die Zahlen werden zusammengezählt.",
      "fehlfall": "nur_erste",
      "index": 2
     },
     {
      "antwort": "in 28 Teile",
      "c": "7*4",
-     "beschreibung": "Du hast die Zahlen des Verhältnisses malgenommen (7 · 4). Sie müssen aber zusammengezählt werden.",
+     "beschreibung": "Kann es sein, dass du die Zahlen des Verhältnisses malgenommen hast (7 · 4)? Sie werden zusammengezählt.",
      "fehlfall": "mal",
      "index": 3
     }
@@ -361,19 +361,19 @@
   },
   {
    "platz": 380,
-   "frage": "Verteile 60 Murmeln im Verhältnis 1 : 2.",
+   "frage": "Verteile 60 Murmeln im Verhältnis 1 : 2. Trage die Anteile in der Reihenfolge des Verhältnisses ein.",
    "fehlbilder": [
     {
      "antwort": 40,
      "c": "60//3*2",
-     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "beschreibung": "Prüfe die Reihenfolge: Die erste Lücke gehört zur ersten Zahl des Verhältnisses, die zweite zur zweiten.",
      "fehlfall": "swap",
      "luecke": 1
     },
     {
      "antwort": 30,
      "c": "60//2",
-     "beschreibung": "Du hast 60 einfach halbiert. Im Verhältnis 1 : 2 bekommen die beiden nicht gleich viel.",
+     "beschreibung": "Kann es sein, dass du 60 halbiert hast? Bei 1 : 2 sind die beiden Anteile nicht gleich groß.",
      "fehlfall": "halb",
      "luecke": 1
     }
@@ -386,7 +386,7 @@
     {
      "antwort": "Richtig.",
      "c": "90//2+90//1",
-     "beschreibung": "Du hast die Zahlen des Verhältnisses als Teiler benutzt. Zusammen ergibt das mehr als die 90 €, die verteilt werden.",
+     "beschreibung": "Prüfe: Ergeben die beiden Beträge der Rechnung zusammen die 90 €, die verteilt werden?",
      "fehlfall": "summe_zu_gross",
      "index": 1
     }
@@ -394,19 +394,19 @@
   },
   {
    "platz": 382,
-   "frage": "Stimmt: Teilt man im Verhältnis 1 : 1 : 2, bekommt der Größte genau die Hälfte?",
+   "frage": "Stimmt: Teilt man einen Betrag im Verhältnis 1 : 1 : 2, ist der größte Anteil genau die Hälfte des Betrags?",
    "fehlbilder": [
     {
      "antwort": "Das hängt vom Betrag ab.",
      "c": "0",
-     "beschreibung": "Du hast gedacht, der Anteil hänge vom Betrag ab. Ein Verhältnis legt den Bruchteil aber immer fest.",
+     "beschreibung": "Kann es sein, dass du meinst, der Anteil hänge vom Betrag ab? Ein Verhältnis legt den Bruchteil fest.",
      "fehlfall": "betrag",
      "index": 0
     },
     {
      "antwort": "Nein, ein Drittel.",
      "c": "1/3",
-     "beschreibung": "Du hast alle drei Anteile für gleich groß gehalten. Der Größte bekommt aber mehr Teile als die anderen.",
+     "beschreibung": "Kann es sein, dass du alle drei Anteile für gleich groß hältst? Zähle, wie viele Teile der größte Anteil hat.",
      "fehlfall": "gleich_n_teil",
      "index": 3
     }
@@ -419,13 +419,13 @@
     {
      "antwort": 40,
      "c": "120//3",
-     "beschreibung": "Du hast gerechnet, wie viel ein Teil ist, und das als k genommen. k ist aber eine Zahl im Verhältnis.",
+     "beschreibung": "Kann es sein, dass du den Wert eines Teils als k genommen hast? k ist eine Zahl im Verhältnis, kein Betrag.",
      "fehlfall": "teil_als_k"
     },
     {
      "antwort": 10,
      "c": "400//40",
-     "beschreibung": "Du hast gerechnet, wie viele Teile es insgesamt gibt. k ist aber nur der Rest ohne die 3 Teile des ersten Anteils.",
+     "beschreibung": "Kann es sein, dass du die Zahl aller Teile berechnet hast? k ist nur die zweite Zahl im Verhältnis 3 : k.",
      "fehlfall": "alle_teile"
     }
    ]
@@ -437,45 +437,45 @@
     {
      "antwort": 40,
      "c": "240//6",
-     "beschreibung": "Du hast den Anteil des Kleinsten ausgerechnet. Gefragt ist, was der mit 10 € bekommt.",
+     "beschreibung": "Kann es sein, dass du den Anteil des Kleinsten berechnet hast? Gefragt ist der Spieler mit 10 € Einsatz.",
      "fehlfall": "kleinster"
     },
     {
      "antwort": 120,
      "c": "240//6*3",
-     "beschreibung": "Du hast den Anteil des größten Zahlers ausgerechnet. Gefragt ist, was der mit 10 € bekommt.",
+     "beschreibung": "Kann es sein, dass du den Anteil des größten Einsatzes (15 €) berechnet hast? Gefragt ist der mit 10 €.",
      "fehlfall": "groesster"
     },
     {
      "antwort": 8,
      "c": "240//30",
-     "beschreibung": "Du hast ausgerechnet, wie viel Gewinn auf einen Euro Einsatz kommt. Der Spieler hat aber 10 € gezahlt.",
+     "beschreibung": "Kann es sein, dass du berechnet hast, was auf einen Euro Einsatz kommt? Der Spieler hat mehr als einen Euro gezahlt.",
      "fehlfall": "je_euro"
     }
    ]
   },
   {
    "platz": 385,
-   "frage": "Ein Gewinn von 1 800 € wird im Verhältnis 2 : 3 : 4 verteilt. a) Wie viel Euro ist ein Teil? b) Wie viel bekommt der Größte? c) Wie viel mehr bekommt der Größte als der Kleinste?",
+   "frage": "Ein Gewinn von 1 800 € wird im Verhältnis 2 : 3 : 4 verteilt. a) Wie viel Euro ist ein Teil? b) Wie groß ist der größte Anteil? c) Um wie viel Euro ist der größte Anteil größer als der kleinste?",
    "fehlbilder": [
     {
      "antwort": 600,
      "c": "1800//3",
-     "beschreibung": "Du hast durch 3 geteilt, weil drei Zahlen im Verhältnis stehen. Du musst aber durch die Summe der Zahlen teilen.",
+     "beschreibung": "Kann es sein, dass du durch 3 geteilt hast, weil drei Zahlen im Verhältnis stehen? Geteilt wird durch die Summe.",
      "fehlfall": "anzahl",
      "luecke": 1
     },
     {
      "antwort": 400,
      "c": "1800//9*2",
-     "beschreibung": "Du hast den Anteil des Kleinsten ausgerechnet statt den des Größten.",
+     "beschreibung": "Kann es sein, dass du den kleinsten Anteil berechnet hast? Gefragt ist der größte Anteil.",
      "fehlfall": "kleinster",
      "luecke": 2
     },
     {
      "antwort": 1200,
      "c": "1800//9*4+1800//9*2",
-     "beschreibung": "Du hast die beiden Anteile addiert. Gefragt ist aber, wie viel mehr der eine bekommt als der andere.",
+     "beschreibung": "Kann es sein, dass du die beiden Anteile addiert hast? Gefragt ist, um wie viel Euro der eine größer ist als der andere.",
      "fehlfall": "summe_statt_diff",
      "luecke": 3
     }

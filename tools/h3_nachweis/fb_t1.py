@@ -59,7 +59,7 @@ SPEC = {
     379: [I(0, 'in 4 Teile', '4', 'nur_zweite', 'Kann es sein, dass du nur die zweite Zahl des Verhältnisses genommen hast? Die Zahlen werden zusammengezählt.'),
           I(2, 'in 7 Teile', '7', 'nur_erste', 'Kann es sein, dass du nur die erste Zahl des Verhältnisses genommen hast? Die Zahlen werden zusammengezählt.'),
           I(3, 'in 28 Teile', '7*4', 'mal', 'Kann es sein, dass du die Zahlen des Verhältnisses malgenommen hast (7 · 4)? Sie werden zusammengezählt.')],
-    381: [I(1, 'Richtig.', '90//2+90//1', 'summe_zu_gross', 'Rechne nach: Ergeben die beiden Beträge der Rechnung zusammen die 90 €, die verteilt werden?')],
+    381: [I(1, 'Richtig.', '90//2+90//1', 'summe_zu_gross', 'Prüfe: Ergeben die beiden Beträge der Rechnung zusammen die 90 €, die verteilt werden?')],
     382: [I(0, 'Das hängt vom Betrag ab.', '0', 'betrag', 'Kann es sein, dass du meinst, der Anteil hänge vom Betrag ab? Ein Verhältnis legt den Bruchteil fest.'),
           I(3, 'Nein, ein Drittel.', '1/3', 'gleich_n_teil', 'Kann es sein, dass du alle drei Anteile für gleich groß hältst? Zähle, wie viele Teile der größte Anteil hat.')],
     383: [Z(40, '120//3', 'teil_als_k', 'Kann es sein, dass du den Wert eines Teils als k genommen hast? k ist eine Zahl im Verhältnis, kein Betrag.'),

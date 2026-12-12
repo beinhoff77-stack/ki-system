@@ -1,0 +1,1490 @@
+[
+ {
+  "name": "Buchner Lernstandserhebung Latein Ausgabe C nach 2. Lernjahr",
+  "link": "https://www.ccbuchner.de/_files_media/mediathek/downloads/9569.pdf",
+  "herausgeber": "C.C. Buchner, Bamberg",
+  "land": "Bayern-Verlag, Lehrwerk Ausgabe C = Latein als 2. FS",
+  "lehrwerk_stand": "Buchner Ausgabe C, nach Lernjahr 2 (kein Adeamus)",
+  "lernjahr": 2,
+  "klasse": "7",
+  "art": "Lernstandserhebung (Diagnose)",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": 40,
+  "notenschluessel": "40-35, 34-29, 28-23, 22-17, 16-11, 10-0 (6 Bereiche, aber nur 5 Stufen benannt, daher unklar)",
+  "loesung": "ja, mit Bewertungshinweisen",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 51,
+   "saetze": 4,
+   "laengster_satz": 18,
+   "vokabelangaben": 1,
+   "punkte": 11,
+   "fehlerbewertung": "1 BE Abzug je Fehler, kleine Fehler (Numerus/Tempus) 1/2 BE, max. 11 BE",
+   "thema": "Strafen/Hinrichtung im Amphitheater, Abschreckung",
+   "grammatik": "ut final, ne final, Partizip, Passiv, Ablativ, Konjunktiv im Nebensatz, Futur"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortschatz lat-dt",
+    "format": "frei",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Stammformen",
+    "format": "Tabelle/Lücke",
+    "punkte": 4,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Formen bilden",
+    "format": "Lücke",
+    "punkte": 3,
+    "latein": "bilden"
+   },
+   {
+    "nr": 4,
+    "typ": "sonstiges (Pronomen übersetzen)",
+    "format": "Lücke",
+    "punkte": 3,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bestimmen (10 Verbformen)",
+    "format": "frei",
+    "punkte": 5,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "Formen bestimmen (PPA oder PPP)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 7,
+    "typ": "sonstiges (Abl. abs. übersetzen, 2 Varianten)",
+    "format": "frei",
+    "punkte": 4,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 29,
+  "verhaeltnis": "Ü 11 : übriges 29 = 0,4:1 (mit Abl.-abs.-Sätzen 15:25)",
+  "status": "gelesen (Zusammenfassung des Werkzeugs)"
+ },
+ {
+  "name": "Buchner Lernstandserhebung Latein Ausgabe B nach 2. Lernjahr (Latein als 1. FS)",
+  "link": "https://www.ccbuchner.de/_files_media/mediathek/downloads/9561.pdf",
+  "herausgeber": "C.C. Buchner, Bamberg",
+  "land": "Bayern-Verlag; Ausgabe B = L1",
+  "lehrwerk_stand": "Buchner Ausgabe B, nach Lj 2",
+  "lernjahr": 2,
+  "klasse": "6/7 (L1)",
+  "art": "Lernstandserhebung",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": 40,
+  "notenschluessel": "40-35, 34-29, 28-23, 22-17, 16-0",
+  "loesung": "ja",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 52,
+   "saetze": 4,
+   "laengster_satz": 17,
+   "vokabelangaben": 0,
+   "punkte": 11,
+   "fehlerbewertung": "1 BE je Fehler, kleine Fehler 1/2, max. 11",
+   "thema": "Strafen im alten Rom (wie Ausgabe C)",
+   "grammatik": "ut (konsekutiv/final), Furchtsatz ne, cum+Konjunktiv, PPA, Passiv, Plusquamperfekt"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortschatz lat-dt",
+    "format": "frei",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Stammformen",
+    "format": "Tabelle",
+    "punkte": 8,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Formen bilden",
+    "format": "Lücke",
+    "punkte": 3,
+    "latein": "bilden"
+   },
+   {
+    "nr": 4,
+    "typ": "sonstiges (Pronomen übersetzen)",
+    "format": "Lücke",
+    "punkte": 3,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bestimmen",
+    "format": "frei",
+    "punkte": 5,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "Formen bestimmen (PPA/PPP)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 29,
+  "verhaeltnis": "Ü 11 : übriges 29",
+  "status": "gelesen; L1-Ausgabe, nur zum Vergleich (Wortzahl 50-55 geschätzt)"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Narcissus",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L21; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 71,
+   "saetze": 9,
+   "laengster_satz": 12,
+   "vokabelangaben": 7,
+   "punkte": 36,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Narziss und der Schicksalsspruch",
+   "grammatik": "Partizip Präsens (PPA), Participium coniunctum"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortfamilien/Fremdwörter (Lehnwörter zuordnen)",
+    "format": "Tabelle",
+    "punkte": 6,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Wortschatz (Gegenbegriffe)",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 3,
+    "typ": "Wortschatz (Wortfeld Familie)",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Kongruenz (Wörter zuordnen)",
+    "format": "Zuordnen",
+    "punkte": 4,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bilden (PPA Nom/Gen)",
+    "format": "Liste",
+    "punkte": 4,
+    "latein": "bilden"
+   },
+   {
+    "nr": 6,
+    "typ": "sonstiges (PC mit 3 Varianten übersetzen)",
+    "format": "Freitext dt",
+    "punkte": 4,
+    "latein": "zitieren"
+   }
+  ],
+  "punkte_zusatz": 24,
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Ü-Daten aus Übungsbuch (VITAE 6, https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3076-5_M.pdf bzw. VITAE 4), Teil B aus Lösungs-Musterseiten (https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf); Abruf nur als Zusammenfassung des Werkzeugs"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Triptolemus",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L22; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 67,
+   "saetze": 7,
+   "laengster_satz": 15,
+   "vokabelangaben": 4,
+   "punkte": 36,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Ceres trifft Triptolemus' Familie",
+   "grammatik": "Passiv Präsensstamm"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Formen bestimmen (Passivbelege zitieren)",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Textverständnis (Satzteile zu dt. Satz ergänzen)",
+    "format": "Freitext dt",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Wortschatz (Sachfeld Gastfreundschaft)",
+    "format": "Tabelle",
+    "punkte": 6,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Wortschatz (lat. Synonyme)",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bilden (Passiv)",
+    "format": "Liste",
+    "punkte": 6,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": 24,
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Ü-Daten aus Übungsbuch (VITAE 6, https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3076-5_M.pdf bzw. VITAE 4), Teil B aus Lösungs-Musterseiten (https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf); Abruf nur als Zusammenfassung des Werkzeugs"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Orpheus",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L23; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 65,
+   "saetze": 7,
+   "laengster_satz": 13,
+   "vokabelangaben": 4,
+   "punkte": 36,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Orpheus' Klage in der Unterwelt",
+   "grammatik": "AcI, Infinitiv Perfekt"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Formen bestimmen/Belege (Verben mit AcI)",
+    "format": "Tabelle",
+    "punkte": 6,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Wortschatz (Synonyme)",
+    "format": "Tabelle",
+    "punkte": 6,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 3,
+    "typ": "Wortfamilien",
+    "format": "Tabelle",
+    "punkte": 6,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Formen bilden (Lücken + Zeitverhältnis)",
+    "format": "Lückentext",
+    "punkte": 6,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": 24,
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Ü-Daten aus Übungsbuch (VITAE 6, https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3076-5_M.pdf bzw. VITAE 4), Teil B aus Lösungs-Musterseiten (https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf); Abruf nur als Zusammenfassung des Werkzeugs"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Danae",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L24; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 63,
+   "saetze": 10,
+   "laengster_satz": 9,
+   "vokabelangaben": 8,
+   "punkte": 36,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Akrisius will sein Schicksal abwenden",
+   "grammatik": "NcI, Infinitiv Perfekt"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortfamilien/Fremdwörter (Lehnwörter)",
+    "format": "Tabelle",
+    "punkte": 4,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Textverständnis (falsche Übersetzung ankreuzen)",
+    "format": "Ankreuzen",
+    "punkte": 1,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Textverständnis (Satzteile ergänzen)",
+    "format": "Freitext dt",
+    "punkte": 5,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Wortschatz (unpassendes Wort markieren)",
+    "format": "Markieren",
+    "punkte": 4,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bilden (NcI ergänzen + Zeitverhältnis)",
+    "format": "Lückentext",
+    "punkte": 10,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": 24,
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Ü-Daten aus Übungsbuch (VITAE 6, https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3076-5_M.pdf bzw. VITAE 4), Teil B aus Lösungs-Musterseiten (https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf); Abruf nur als Zusammenfassung des Werkzeugs"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Fabel (Frösche wollen König)",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L25; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 66,
+   "saetze": 9,
+   "laengster_satz": 9,
+   "vokabelangaben": 3,
+   "punkte": 36,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Fabel Frösche wollen einen König",
+   "grammatik": "Partizip Futur Aktiv, Infinitiv Futur, Indefinitpronomen"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortschatz (Synonyme)",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Formen bilden (PFA)",
+    "format": "Liste",
+    "punkte": 6,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Satzglieder/Zeitverhältnis",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Satzglieder/Zeitverhältnis",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 5,
+    "typ": "Satzglieder/Zeitverhältnis",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 6,
+    "typ": "Kongruenz/Bezüge angeben",
+    "format": "Freitext dt",
+    "punkte": 6,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 24,
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Ü-Daten aus VITAE 4 (https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2978-3_M.pdf), Teil B aus Lösungs-Musterseiten; Teil B-Summe 24 stimmt; Abruf nur Zusammenfassung"
+ },
+ {
+  "name": "Lemberger VITAE 6 Probeschularbeit Augustus (Volksnähe)",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger (Verlags-Musterseiten)",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 6 (Kurzform) L26; gleiche Texte auch in VITAE 4 (Nummerierung teils um 1 verschoben)",
+  "lernjahr": 2,
+  "klasse": "AHS Lernjahr 2 (A: nicht Bayern)",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": 60,
+  "gesamtpunkte": 60,
+  "notenschluessel": "nicht angegeben",
+  "loesung": "ja (Teil B Musterantworten); Übersetzung: n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": null,
+   "saetze": null,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": null,
+   "fehlerbewertung": "nicht angegeben",
+   "thema": "Augustus und die Volksnähe",
+   "grammatik": "Ablativus absolutus, Deponentien"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortfamilien (Wortbildung zerlegen)",
+    "format": "Tabelle",
+    "punkte": 5,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Wortfamilien",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 3,
+    "typ": "Satzglieder",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Satzglieder",
+    "format": "Tabelle",
+    "punkte": 5,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 5,
+    "typ": "Wortfamilien",
+    "format": "Tabelle",
+    "punkte": 3,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 6,
+    "typ": "Wortschatz (Sachfeld)",
+    "format": "Tabelle",
+    "punkte": 4,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 7,
+    "typ": "Formen bilden (maskuline Deponens-Formen)",
+    "format": "Liste",
+    "punkte": 6,
+    "latein": "bilden"
+   },
+   {
+    "nr": 8,
+    "typ": "Satzglieder (Abl. abs.)",
+    "format": "Tabelle",
+    "punkte": 2,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 9,
+    "typ": "Textverständnis (Überschriften zuordnen)",
+    "format": "Zuordnen",
+    "punkte": 3,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": "24 laut Kopf, ca. 34 laut Aufgaben (unklar)",
+  "verhaeltnis": "Ü 36 : Zusatz 24 = 1,5:1",
+  "status": "Nur Teil B gesehen; Aufgabensumme ca. 34 statt 24 P, doppelte Nummern, daher unsicher; Übersetzungstext nicht gesehen"
+ },
+ {
+  "name": "Lemberger VITAE 4 Probeschularbeit Pelops",
+  "link": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2978-3_M.pdf",
+  "herausgeber": "Bildungsverlag Lemberger",
+  "land": "Österreich",
+  "lehrwerk_stand": "VITAE 4, Lektion n.g.",
+  "lernjahr": 2,
+  "klasse": "n.g.",
+  "art": "Probeschularbeit (Muster)",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "n.g.",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": null,
+   "saetze": null,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Wagenrennen des Pelops",
+   "grammatik": "n.g."
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Textverständnis (Belege durch Zitate)",
+    "format": "Tabelle",
+    "punkte": 2,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 2,
+    "typ": "Textverständnis (Überschriften zuordnen)",
+    "format": "Zuordnen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Textverständnis (Bezug Zitate-Personen)",
+    "format": "Freitext",
+    "punkte": 4,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 4,
+    "typ": "Textverständnis (richtig/falsch + korrigieren)",
+    "format": "Ankreuzen/frei",
+    "punkte": 5,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 15,
+  "verhaeltnis": "n.g.",
+  "status": "nur Teil B, unvollständig"
+ },
+ {
+  "name": "klassenarbeiten.de Nr. 3175 Lateintest Klasse 7",
+  "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3175.pdf",
+  "herausgeber": "klassenarbeiten.de (Lehrerin K. Lokka)",
+  "land": "D, Bundesland n.g.",
+  "lehrwerk_stand": "n.g.",
+  "lernjahr": "1-2 (unklar, Stoff Perfekt/Stammformen)",
+  "klasse": "7",
+  "art": "Klassenarbeit mit Lösungsvorschlag",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "ja",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 98,
+   "saetze": 19,
+   "laengster_satz": 13,
+   "vokabelangaben": 0,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Suche nach entflohenem Sklaven, Winterkonflikt",
+   "grammatik": "n.g. (einfache Sätze, Dialog)"
+  },
+  "zusatz": [
+   {
+    "nr": 2,
+    "typ": "Formen bilden (Endungen ergänzen, 11 Lücken)",
+    "format": "Lücke",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Stammformen (5 Verben + Perfekttyp)",
+    "format": "Tabelle",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 4,
+    "typ": "Formen bilden (6 Sätze ins Präteritum)",
+    "format": "Umformen",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 5,
+    "typ": "Sachwissen-Kultur (Götterattribute, 2 Fragen)",
+    "format": "frei dt",
+    "punkte": null,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen (Zusammenfassung); Zählungen gerundet vom Werkzeug"
+ },
+ {
+  "name": "klassenarbeiten.de Nr. 3423 Klassenarbeit Nr. 5 Kl. 7d 'Frauen an die Macht' (nur Lösung)",
+  "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3423.pdf",
+  "herausgeber": "klassenarbeiten.de",
+  "land": "D",
+  "lehrwerk_stand": "n.g.",
+  "lernjahr": "1-2 (unklar, 3. Deklination)",
+  "klasse": "7",
+  "art": "Klassenarbeit, nur Lösungsseite",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "ja (nur Lösung)",
+  "uebersetzung": {
+   "richtung": "lat-dt (vermutet)",
+   "woerter": null,
+   "saetze": 4,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Dialog Staatsform",
+   "grammatik": "n.g."
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Satzglieder (Satzmodell)",
+    "format": "frei",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Formen bilden (Nominativ aus Stamm: dux, libertas, lex)",
+    "format": "frei",
+    "punkte": null,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "nur Lösung, Aufgabentext fehlt"
+ },
+ {
+  "name": "klassenarbeiten.de Nr. 3421 (nur Lösung)",
+  "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3421.pdf",
+  "herausgeber": "klassenarbeiten.de",
+  "land": "D",
+  "lehrwerk_stand": "n.g.",
+  "lernjahr": "1 (vermutet)",
+  "klasse": "7 (Seitenliste)",
+  "art": "Klassenarbeit, nur Lösung",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "ja (nur Lösung)",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": null,
+   "saetze": 7,
+   "laengster_satz": null,
+   "vokabelangaben": 0,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Familienausflug, Romulus-Sage",
+   "grammatik": "Genitivus possessoris, direkte Rede"
+  },
+  "zusatz": [
+   {
+    "nr": 2,
+    "typ": "Formen bilden (Numerus umformen, 5 Wortgruppen)",
+    "format": "Umformen",
+    "punkte": null,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "nur Lösung"
+ },
+ {
+  "name": "Buchner Lernstandserhebung Latein Ausgabe B nach 3. Lernjahr (Latein als 1. FS)",
+  "link": "https://www.ccbuchner.de/_files_media/mediathek/downloads/9563.pdf",
+  "herausgeber": "C.C. Buchner, Bamberg",
+  "land": "Bayern-Verlag; Ausgabe B = L1",
+  "lehrwerk_stand": "Buchner Ausgabe B, nach Lj 3",
+  "lernjahr": 3,
+  "klasse": "8 (L1)",
+  "art": "Lernstandserhebung",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": 40,
+  "notenschluessel": "40-35 ... 10-0 (6 Stufen)",
+  "loesung": "ja",
+  "uebersetzung": {
+   "richtung": "lat-dt (in Aufgaben 3,5,6,7,8 als Satzgruppen)",
+   "woerter": null,
+   "saetze": 19,
+   "laengster_satz": 10,
+   "vokabelangaben": 0,
+   "punkte": 32,
+   "fehlerbewertung": "Aufg. 6-8: 1 BE je Fehler; Aufg. 5: 2 BE je Teilaufgabe; Aufg. 3: 1/2 BE je Teilaufgabe",
+   "thema": "Augustuskult, Caesar und Frau, Alexander und Freund",
+   "grammatik": "aliquis, Komparation, Jussiv/Hortativ/Prohibitiv/Optativ, Inf. Futur, Gerundium, Deponentien, PFA, Abl. abs."
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Formen bestimmen (aliquis)",
+    "format": "Bestimmen",
+    "punkte": 2,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Kongruenz (Komparativ/Superlativ zuordnen)",
+    "format": "Zuordnen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Formen bestimmen+Übersetzen (Modi, 4 Sätze)",
+    "format": "frei",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Formen bilden (Inf. Futur)",
+    "format": "Lücke",
+    "punkte": 2,
+    "latein": "bilden"
+   },
+   {
+    "nr": 5,
+    "typ": "Übersetzung Grammatikphänomen (Gerundium, 3 Ausdrücke)",
+    "format": "frei",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "Übersetzung Grammatikphänomen (Deponentien, 3 Sätze)",
+    "format": "frei",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 7,
+    "typ": "Übersetzung (PFA, 4 Sätze)",
+    "format": "frei",
+    "punkte": 8,
+    "latein": "nein"
+   },
+   {
+    "nr": 8,
+    "typ": "Übersetzung (Abl. abs., 5 Sätze)",
+    "format": "frei",
+    "punkte": 8,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 8,
+  "verhaeltnis": "Satzübersetzungen (Aufg. 3,5-8) 32 : übrige 8 = 4:1; kein zusammenhängender Text",
+  "status": "gelesen; L1-Ausgabe, deckt sich thematisch mit Adeamus-Lj3-Stoff"
+ },
+ {
+  "name": "Landesbildungsserver BW Klassenarbeit Ablativus absolutus",
+  "link": "https://www.lehrerfortbildung-bw.de/u_sprachlit/latein/gym/bp2004/fb1/absolutus/9_ka/12_ka/klassenarbeit.pdf",
+  "herausgeber": "Landesbildungsserver BW (lehrerfortbildung-bw.de)",
+  "land": "Baden-Württemberg",
+  "lehrwerk_stand": "n.g.",
+  "lernjahr": "3 (vermutet)",
+  "klasse": "n.g.",
+  "art": "Klassenarbeit (ohne Lösung)",
+  "jahr": "BP 2004",
+  "zeit_min": null,
+  "gesamtpunkte": "30 Pflicht ohne Ü-Teil 2",
+  "notenschluessel": "n.g.",
+  "loesung": "nein",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 65,
+   "saetze": 8,
+   "laengster_satz": 10,
+   "vokabelangaben": 0,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Horatius Cocles verteidigt die Brücke",
+   "grammatik": "PFA, AcI, Abl. abs., Perfekt"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Satzglieder/Formen bestimmen (Abl. abs. markieren, Zeitverhältnis)",
+    "format": "Markieren",
+    "punkte": 9,
+    "latein": "nein"
+   },
+   {
+    "nr": "3a",
+    "typ": "Formen bilden (Ablativ aus Wortgruppen)",
+    "format": "Lücke",
+    "punkte": 8,
+    "latein": "bilden"
+   },
+   {
+    "nr": "3b",
+    "typ": "Übersetzung Satzverknüpfung (3 Sätze)",
+    "format": "frei",
+    "punkte": 9,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Textverständnis (Wahl: Notizen/Stellungnahme)",
+    "format": "frei dt",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": "Z",
+    "typ": "sonstiges (freiwillig: Endungen Lückentext)",
+    "format": "Lücke",
+    "punkte": 0,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": 30,
+  "verhaeltnis": "Ü-Teil 2 ohne Punkte; Zusatz 30 P (+3b als Ü-nah)",
+  "status": "gelesen; Zahl Pflichtpunkte 30 (frühere Auswertung nannte 39, nicht bestätigt)"
+ },
+ {
+  "name": "Landesbildungsserver BW Lernstandserhebung Satzlehre (nach Lehrbuchabschluss)",
+  "link": "https://lehrerfortbildung-bw.de/u_sprachlit/latein/gym/bp2004/fb3/1_diag/2_mittel/3_diag_satz/3_lernstandserhebung_abschluss_lb_satzlehre.pdf",
+  "herausgeber": "LS BW",
+  "land": "Baden-Württemberg",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": "n.g. (Ende Lehrbuchphase)",
+  "klasse": "n.g.",
+  "art": "Diagnose",
+  "jahr": "BP 2004",
+  "zeit_min": null,
+  "gesamtpunkte": 30,
+  "notenschluessel": "n.g.",
+  "loesung": "nein",
+  "uebersetzung": null,
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Formen bestimmen (PC oder Abl. abs.)",
+    "format": "Markieren+Ankreuzen",
+    "punkte": 5,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Formen bestimmen (Zeitverhältnis Abl. abs.)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Wortschatz/Grammatik (ut oder ne einsetzen)",
+    "format": "Lücke",
+    "punkte": 3,
+    "latein": "bilden (1 Wort)"
+   },
+   {
+    "nr": 4,
+    "typ": "Satzglieder (Kasusfunktion, 2 Übersetzungen)",
+    "format": "frei dt",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Satzglieder (Gliedsatz bestimmen, übersetzen)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "sonstiges (nd-Formen übersetzen, 5 Wendungen)",
+    "format": "frei",
+    "punkte": 10,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 30,
+  "verhaeltnis": "kein Übersetzungsteil",
+  "status": "gelesen"
+ },
+ {
+  "name": "Landesbildungsserver BW Lernstandserhebung Wortschatz (nach Lehrbuchabschluss)",
+  "link": "https://lehrerfortbildung-bw.de/u_sprachlit/latein/gym/bp2004/fb3/1_diag/2_mittel/2_diag_wort/2_lernstandserhebung_abschluss_lb_wortschatz.pdf",
+  "herausgeber": "LS BW",
+  "land": "Baden-Württemberg",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": "n.g. (Ende Lehrbuchphase)",
+  "klasse": "n.g.",
+  "art": "Diagnose",
+  "jahr": "BP 2004",
+  "zeit_min": null,
+  "gesamtpunkte": 60,
+  "notenschluessel": "n.g.",
+  "loesung": "nein",
+  "uebersetzung": null,
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Wortschatz lat-dt (Wendungen übersetzen)",
+    "format": "Lücke",
+    "punkte": 12,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Wortfamilien (Komposita aus Präfix+Verb bilden)",
+    "format": "frei",
+    "punkte": 9,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Wortschatz lat-dt (6 Sätze, polyseme Verben)",
+    "format": "frei",
+    "punkte": 12,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Wortfamilien-Fremdwörter (lat. Ursprung zu Fr/En/Sp)",
+    "format": "Lücke",
+    "punkte": 6,
+    "latein": "bilden"
+   },
+   {
+    "nr": 5,
+    "typ": "Wortfamilien-Fremdwörter (beide Richtungen)",
+    "format": "Zuordnen",
+    "punkte": 12,
+    "latein": "teils"
+   },
+   {
+    "nr": 6,
+    "typ": "Wortschatz (Sachfelder zuordnen)",
+    "format": "Zuordnen",
+    "punkte": 9,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 60,
+  "verhaeltnis": "kein Übersetzungsteil",
+  "status": "gelesen"
+ },
+ {
+  "name": "learnattack Klassenarbeit 'Konjunktive und Kasus' (Lj 3-4)",
+  "link": "https://learnattack.de/latein/klassenarbeiten/konjunktive-und-kasus",
+  "herausgeber": "Duden Learnattack (kommerziell)",
+  "land": "D, n.g.",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": "3-4",
+  "klasse": "n.g.",
+  "art": "Klassenarbeit (Aufgaben sichtbar, Lösung hinter Anmeldung)",
+  "jahr": "n.g.",
+  "zeit_min": 45,
+  "gesamtpunkte": 54,
+  "notenschluessel": "n.g.",
+  "loesung": "nein (verdeckt)",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 61,
+   "saetze": 6,
+   "laengster_satz": null,
+   "vokabelangaben": 5,
+   "punkte": 36,
+   "fehlerbewertung": "nicht sichtbar",
+   "thema": "Freizeit/Spiele im alten Rom (Theater, Gladiatoren)",
+   "grammatik": "ut-Sätze, Konjunktiv, Genitiv"
+  },
+  "zusatz": [
+   {
+    "nr": 2,
+    "typ": "Satzglieder (Genitivus obiectivus herausfinden)",
+    "format": "frei",
+    "punkte": 1,
+    "latein": "zitieren"
+   },
+   {
+    "nr": 3,
+    "typ": "Satzglieder (Genitivarten wählen)",
+    "format": "Auswahl",
+    "punkte": 3,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Formen bestimmen (Wortarten + Genitiv)",
+    "format": "Auswahl",
+    "punkte": 3,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Formen bestimmen (12 Konjunktivformen markieren)",
+    "format": "Markieren",
+    "punkte": 5,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "Formen bilden (6 Verben in Konjunktiv)",
+    "format": "Lücke",
+    "punkte": 6,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": 18,
+  "verhaeltnis": "Ü 36 : Zusatz 18 = 2:1 (Zeitansatz Ü 30 Min von 45)",
+  "status": "gelesen"
+ },
+ {
+  "name": "learnattack Klassenarbeit 'Passiv' (Lj 2-3) NICHT SELBST GELESEN",
+  "link": "https://learnattack.de/latein/klassenarbeiten/passiv",
+  "herausgeber": "Duden Learnattack",
+  "land": "D",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": "2-3",
+  "klasse": "n.g.",
+  "art": "Klassenarbeit",
+  "jahr": "n.g.",
+  "zeit_min": 45,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "nein",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 70,
+   "saetze": null,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": 36,
+   "fehlerbewertung": "n.g.",
+   "thema": "n.g.",
+   "grammatik": "Passiv"
+  },
+  "zusatz": [
+   {
+    "nr": "2-4",
+    "typ": "n.g.",
+    "format": "n.g.",
+    "punkte": "4/9/8",
+    "latein": "n.g."
+   }
+  ],
+  "punkte_zusatz": 21,
+  "verhaeltnis": "Ü 36 : Zusatz 21 (aus früherer Auswertung v4 übernommen)",
+  "status": "Abruf scheiterte (Freigabe nicht erteilt); Zahlen nur aus v4 übernommen"
+ },
+ {
+  "name": "ISB Grundwissensaufgabe Jgst 9 Latein",
+  "link": "https://www.gym8-lehrplan.bayern.de/contentserv/3.1.neu/g8.de/data/media/26675/Grundwissensaufgabe_fuer_die_Jahrgangsstufe_9_Latein.pdf",
+  "herausgeber": "ISB",
+  "land": "Bayern",
+  "lehrwerk_stand": "unabhängig",
+  "lernjahr": "ab Kl. 9 (nur kurz)",
+  "klasse": "9",
+  "art": "Grundwissensaufgabe",
+  "jahr": 2006,
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "ja",
+  "uebersetzung": null,
+  "zusatz": [
+   {
+    "nr": "1-11",
+    "typ": "gemischt: Syntaxfragen, Auswahl, Ergänzen, Zuordnen, Fremdwörter, Unterstreichen",
+    "format": "gemischt",
+    "punkte": null,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen (kurz, 11 Aufgaben, Punkte fehlen)"
+ },
+ {
+  "name": "klassenarbeiten.de Nr. 3998 Klasse 9 Paris-Text",
+  "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3998.pdf",
+  "herausgeber": "klassenarbeiten.de",
+  "land": "D",
+  "lehrwerk_stand": "n.g.",
+  "lernjahr": "ab Kl. 9 (nur kurz)",
+  "klasse": "9",
+  "art": "Klassenarbeit Nr. 1",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "ja",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": null,
+   "saetze": 7,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Paris, Trojanischer Krieg",
+   "grammatik": "Partizipialkonstruktionen, Futur I/II"
+  },
+  "zusatz": [
+   {
+    "nr": "II",
+    "typ": "Formen bestimmen + Formen bilden (Futur)",
+    "format": "frei",
+    "punkte": null,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen (kurz)"
+ },
+ {
+  "name": "Stark 'Klassenarbeiten Latein' Leseprobe: Übungsaufgabe 13 Ovid II (Kl. 10)",
+  "link": "https://www.lehmanns.ch/media/88672973",
+  "herausgeber": "STARK Verlag (M.-L. Bothe)",
+  "land": "Bayern-Verlag",
+  "lehrwerk_stand": "Lektüre Ovid",
+  "lernjahr": "ab Kl. 9 (Kl. 10)",
+  "klasse": "10",
+  "art": "Übungsklassenarbeit mit Lösung",
+  "jahr": "n.g.",
+  "zeit_min": null,
+  "gesamtpunkte": "32 Zusatz + Ü n.g.",
+  "notenschluessel": "nur Grenze: 6 Fehlerpunkte = ausreichend",
+  "loesung": "ja",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 63,
+   "saetze": 6,
+   "laengster_satz": 15,
+   "vokabelangaben": "Kasten (V. 1-9)",
+   "punkte": null,
+   "fehlerbewertung": "Fehlerpunkte, 10 % der Wortzahl = 6 FP für ausreichend",
+   "thema": "Echo, Verwandlung",
+   "grammatik": "AcI, poetischer Plural, Hyperbaton"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Textverständnis (Gliederung/Zusammenfassung)",
+    "format": "frei dt",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Textverständnis (Metamorphose mit Belegen)",
+    "format": "frei dt",
+    "punkte": 10,
+    "latein": "zitieren"
+   },
+   {
+    "nr": "3a",
+    "typ": "Stilmittel (Metrik)",
+    "format": "Markieren",
+    "punkte": 2,
+    "latein": "nein"
+   },
+   {
+    "nr": "3b",
+    "typ": "Stilmittel (Wirkung)",
+    "format": "frei dt",
+    "punkte": 6,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Textverständnis (Stellungnahme)",
+    "format": "frei dt",
+    "punkte": 8,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 32,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen (nur diese Arbeit vollständig; früher fälschlich als Kl. 8/9 geführt)"
+ },
+ {
+  "name": "Klett Pontes Klassenarbeit zu Lektion 5 (Lehrerfassung)",
+  "link": "https://www.klett.de/inhalt/media_fast_path/145/Probeseiten_Digital_SB_Lehrerfassung.pdf",
+  "herausgeber": "Klett",
+  "land": "D",
+  "lehrwerk_stand": "Pontes L5",
+  "lernjahr": 1,
+  "klasse": "6/7",
+  "art": "Klassenarbeit mit Erwartungshorizont",
+  "jahr": 2020,
+  "zeit_min": null,
+  "gesamtpunkte": "15 ohne Ü",
+  "notenschluessel": "n.g.",
+  "loesung": "ja (Erwartungshorizont)",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": 62,
+   "saetze": 8,
+   "laengster_satz": null,
+   "vokabelangaben": 3,
+   "punkte": null,
+   "fehlerbewertung": "n.g.; gute Varianten positiv",
+   "thema": "Forum Romanum, Geschenk, Ring",
+   "grammatik": "Adjektive a/o-Dekl., Attribut, Prädikatsnomen"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Satzglieder (Attribut/Prädikatsnomen)",
+    "format": "kurz dt",
+    "punkte": 3,
+    "latein": "nein"
+   },
+   {
+    "nr": 3,
+    "typ": "Textverständnis",
+    "format": "frei dt",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 4,
+    "typ": "Sachwissen-Kultur (richtig/falsch)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Kongruenz (Adjektivform wählen)",
+    "format": "Ankreuzen",
+    "punkte": 4,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": 15,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen; Lj1, nur zur Vollständigkeit"
+ },
+ {
+  "name": "Duden 'Wissen, Üben, Testen Latein 1. Lernjahr' Leseprobe Klassenarbeit 1",
+  "link": "https://lesejury.de/media/samples/230/9783411727230_leseprobe.pdf",
+  "herausgeber": "Duden",
+  "land": "D",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": 1,
+  "klasse": "5/6",
+  "art": "Übungsklassenarbeit (ohne Lösung in Leseprobe)",
+  "jahr": "n.g.",
+  "zeit_min": 45,
+  "gesamtpunkte": null,
+  "notenschluessel": "n.g.",
+  "loesung": "nein (Heft separat)",
+  "uebersetzung": {
+   "richtung": "lat-dt",
+   "woerter": null,
+   "saetze": 5,
+   "laengster_satz": null,
+   "vokabelangaben": null,
+   "punkte": null,
+   "fehlerbewertung": "n.g.",
+   "thema": "Grundbegriffe",
+   "grammatik": "Subjekt/Prädikat"
+  },
+  "zusatz": [
+   {
+    "nr": 1,
+    "typ": "Formen bestimmen (Wortarten zuordnen)",
+    "format": "Zuordnen",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 2,
+    "typ": "Formen bestimmen (7 Verbformen + Infinitiv)",
+    "format": "Lücke",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 3,
+    "typ": "Formen bilden (6 Substantivformen)",
+    "format": "Lücke",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 4,
+    "typ": "sonstiges (Grammatik-Lückentext)",
+    "format": "Lücke",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 5,
+    "typ": "Satzglieder/Übersetzung (Subjekt wählen, 5 Sätze)",
+    "format": "Ankreuzen+frei",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 6,
+    "typ": "Satzglieder (4 dt. Sätze)",
+    "format": "frei",
+    "punkte": null,
+    "latein": "nein"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "gelesen; Lj1"
+ },
+ {
+  "name": "Klett '380 Kurztests Latein' Leseprobe, Stichprobe Tests 24-28 (Adjektive)",
+  "link": "https://content.e-bookshelf.de/media/reading/L-14100763-dc75494034.pdf",
+  "herausgeber": "Klett Lerntraining (PONS), R. Nickel",
+  "land": "D",
+  "lehrwerk_stand": "allgemein",
+  "lernjahr": "1 (Grammatik für Anfänger)",
+  "klasse": "n.g.",
+  "art": "Kurztests (je 3-5 Teilaufgaben)",
+  "jahr": 2018,
+  "zeit_min": null,
+  "gesamtpunkte": null,
+  "notenschluessel": "Selbsteinschätzung",
+  "loesung": "ja (kopfstehend)",
+  "uebersetzung": null,
+  "zusatz": [
+   {
+    "nr": 24,
+    "typ": "Formen bilden (Deklinationstabelle)",
+    "format": "Tabelle",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 25,
+    "typ": "Formen bestimmen + übersetzen",
+    "format": "Tabelle",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 26,
+    "typ": "Kongruenz (Prädikatsnomen, 4 Sätze übersetzen)",
+    "format": "frei",
+    "punkte": null,
+    "latein": "nein"
+   },
+   {
+    "nr": 27,
+    "typ": "Formen bilden (Deklination)",
+    "format": "Tabelle",
+    "punkte": null,
+    "latein": "bilden"
+   },
+   {
+    "nr": 28,
+    "typ": "Formen bilden (Sg->Pl)",
+    "format": "Lücke",
+    "punkte": null,
+    "latein": "bilden"
+   }
+  ],
+  "punkte_zusatz": null,
+  "verhaeltnis": "n.g.",
+  "status": "Stichprobe 5 Tests, Lj1"
+ }
+]

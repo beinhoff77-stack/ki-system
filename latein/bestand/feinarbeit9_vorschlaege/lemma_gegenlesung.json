@@ -1,0 +1,1495 @@
+{
+ "meta": {
+  "stand": "12.12.2026",
+  "status": "VORSCHLAG, nichts geändert",
+  "quelle_urteile": "eigene Fachkenntnis (Lewis & Short, Wiktionary-Gebrauch, Schulwörterbuch-Praxis); online nicht nachgeprüft (Wörterbuch-Hosts gesperrt)",
+  "skripte": "/home/claude/skripte/feinarbeit9/ (homonym_scan.py, homonym_scan2.py, wendungen_scan.py, build_teil2.py)",
+  "zahlen": {
+   "homonym_paare": 12,
+   "trennung_richtig": 7,
+   "zusammenlegen_empfohlen": 5,
+   "skript_treffer_uebersehene_homonyme": 9,
+   "davon_echter_befund": 1,
+   "wendungen_gesamt": 293,
+   "wendungen_ohne_kernwort": 10,
+   "wendungen_mit_mehr_als_3": 0,
+   "wendungen_mit_2_oder_3": 3,
+   "stichprobe_80_ok": 69,
+   "stichprobe_80_befunde": 11,
+   "stichprobe_80_fehlendes_kernwort": 9,
+   "stichprobe_80_falsch_zugeordnet": 0,
+   "weitere_befunde_ausserhalb_stichprobe": 4
+  },
+  "seed": 1212
+ },
+ "homonym_paare": [
+  {
+   "basis": "ubi",
+   "lemma_ids": [
+    "L-ubi-1",
+    "L-ubi-2"
+   ],
+   "urteil": "zusammenlegen",
+   "sicherheit": "mittel",
+   "begruendung": "Ein Wort: ubī ist Interrogativ- und Relativadverb (\"wo?\", \"wo, als, sobald\") und Subjunktion (\"sobald\"). Wörterbücher führen einen Eintrag ubi (adv. und conj.). Die Trennung beruht nur auf dem Kriterium \"gleiche Wortart\"; Bedeutungen sind verwandt (Ort -> Zeit)."
+  },
+  {
+   "basis": "hic",
+   "lemma_ids": [
+    "L-hic-1",
+    "L-hic-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "mittel",
+   "begruendung": "hīc (Adverb, \"hier\", lange Silbe) und hic, haec, hoc (Demonstrativpronomen) werden in Wörterbüchern als eigene Einträge geführt; historisch Lokativ des Pronomens, aber heute eigene Lernwörter mit anderer Flexion. Für Schüler Trennung sinnvoll."
+  },
+  {
+   "basis": "parere",
+   "lemma_ids": [
+    "L-parere-1",
+    "L-parere-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "pārēre (2. Konj., gehorchen) und parere/pariō (3. Konj., gebären) sind verschiedene Wörter mit verschiedenen Stammformen."
+  },
+  {
+   "basis": "post",
+   "lemma_ids": [
+    "L-post-1",
+    "L-post-2"
+   ],
+   "urteil": "zusammenlegen",
+   "sicherheit": "mittel",
+   "begruendung": "Ein Wort mit zwei Verwendungen (Präposition m. Akk. und Adverb, \"danach, später\"); Wörterbücher: post, adv. und praep. Gleiche Herkunft, gleiche Form; nur die Funktion unterscheidet sich. Wortart-Kriterium trennt hier ein Wort künstlich."
+  },
+  {
+   "basis": "cum",
+   "lemma_ids": [
+    "L-cum-1",
+    "L-cum-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "Präposition cum (m. Abl., \"mit\") und Subjunktion cum (früher quom) sind verschiedene Wörter (verschiedene Herkunft). Zusammenfassung der drei Subjunktions-Zeilen unter cum-2 ist richtig."
+  },
+  {
+   "basis": "ut",
+   "lemma_ids": [
+    "L-ut-1",
+    "L-ut-2"
+   ],
+   "urteil": "zusammenlegen",
+   "sicherheit": "mittel",
+   "begruendung": "ut ist ein Wort: Adverb/Subjunktion \"wie\" (m. Ind.) und \"dass, damit, sodass\" (m. Konj.) werden in Wörterbüchern unter einem Eintrag geführt. Inkonsequent zu cum-2, wo modusabhängige Bedeutungen in einem Lemma stehen. Als Lernkarte sind zwei Einträge vertretbar."
+  },
+  {
+   "basis": "quo",
+   "lemma_ids": [
+    "L-quo-1",
+    "L-quo-2"
+   ],
+   "urteil": "zusammenlegen (vertretbar getrennt)",
+   "sicherheit": "niedrig",
+   "begruendung": "quō = Ablativ des Relativ-/Interrogativpronomens: \"wohin?\" und \"damit umso (m. Komparativ)\" sind Verwendungen desselben Wortes; Wörterbücher führen quo adv. und conj. in einem Eintrag. Wegen sehr verschiedener Funktion für Schüler getrennt noch vertretbar."
+  },
+  {
+   "basis": "causa",
+   "lemma_ids": [
+    "L-causa-1",
+    "L-causa-2"
+   ],
+   "urteil": "zusammenlegen (als Verwendung)",
+   "sicherheit": "mittel",
+   "begruendung": "causā ist der erstarrte Ablativ von causa; ein Wort, nur grammatikalisiert (Postposition m. Gen., \"wegen\"). Besser als Unterpunkt von causa-1 oder als Wendung; als eigene Lernkarte vertretbar."
+  },
+  {
+   "basis": "ne",
+   "lemma_ids": [
+    "L-ne-1",
+    "L-ne-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "-ne (enklitische Fragepartikel) und nē (Verneinung/Subjunktion) sind verschiedene Wörter; Schreibung \"ne\" ist nur ohne Bindestrich/Längenzeichen gleich."
+  },
+  {
+   "basis": "occidere",
+   "lemma_ids": [
+    "L-occidere-1",
+    "L-occidere-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "occīdere (ob+caedere, töten, PPP occīsum) und occidere (ob+cadere, untergehen, kein PPP) sind verschiedene Verben; nur die Perfektform occidī ist gleich."
+  },
+  {
+   "basis": "liber",
+   "lemma_ids": [
+    "L-liber-1",
+    "L-liber-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "liber, librī (Buch) und līber, -a, -um (frei) sind verschiedene Wörter."
+  },
+  {
+   "basis": "latus",
+   "lemma_ids": [
+    "L-latus-1",
+    "L-latus-2"
+   ],
+   "urteil": "Trennung richtig",
+   "sicherheit": "hoch",
+   "begruendung": "lātus (breit, Adjektiv) und latus, lateris n (Seite) sind verschiedene Wörter; zugleich ist lātus PPP von ferre (anderes, eigenes Thema, nicht Lemma)."
+  }
+ ],
+ "uebersehene_homonyme_skript": {
+  "beschreibung": "Skript homonym_scan2.py: Gleiche (akzentfreie) Schreibung der Grundform bei getrennten Lemmata kommt nur in den 12 bekannten Paaren vor; keine weitere Lemma-ID mit Suffix -1/-2. Skript homonym_scan.py (Zeilen eines Lemmas mit abweichender Wortart, Genus, Stammform, Infinitiv oder ohne gemeinsame Bedeutungswörter): 9 Treffer, nur 1 echter Befund (curare). Grenze: Gleichklang einer Verbform mit einem Substantiv anderer Lemmata (z. B. Verbform = anderes Lemma) wird so nicht erfasst.",
+  "treffer": [
+   {
+    "lemma_id": "L-esse",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "est/sunt (Formeinträge) und esse/sum gehören zum selben Verb; Zusammenfassung richtig."
+   },
+   {
+    "lemma_id": "L-curare",
+    "urteil": "falsch zusammengefasst (Bedeutungen)",
+    "sicherheit": "mittel",
+    "begruendung": "W-B3-L63-12 \"cūrāre/dare/suscipere/trādere (m. Gerundiv) = lassen/geben/auf sich nehmen/übergeben\" ist eine Sammelzeile aus vier Verben. Dem Lemma cūrāre sollte nur \"lassen\" (cūrāre + Gerundiv) zugeschrieben werden; \"geben\", \"auf sich nehmen\", \"übergeben\" gehören zu dare, suscipere, trādere und stehen derzeit als Bedeutungen von cūrāre. Kein Homonym, aber Bedeutungsfehler im Lemma."
+   },
+   {
+    "lemma_id": "L-prodesse",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "Zusatz \"aber: prōdes (-d- nur vor Formen mit e)\" ist Formhinweis, kein anderes Wort."
+   },
+   {
+    "lemma_id": "L-praebere",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "sē praebēre = reflexive Verwendung desselben Verbs."
+   },
+   {
+    "lemma_id": "L-sol",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "sōl oriēns ist Wendungs-Kasten zum selben Wort."
+   },
+   {
+    "lemma_id": "L-cum-2",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "Subjunktion mit modusabhängiger Bedeutung, ein Wort."
+   },
+   {
+    "lemma_id": "L-interesse",
+    "urteil": "kein Homonym (optional Untergruppe)",
+    "sicherheit": "mittel",
+    "begruendung": "interesse (dazwischen sein) und unpersönliches interest (es liegt daran, m. Gen.) sind dasselbe Verb; Bedeutung weicht stark ab, eigene Untergruppe \"unpersönlich\" möglich."
+   },
+   {
+    "lemma_id": "L-ferre",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "fertur/feruntur (m. NcI) = Passiv von ferre, Sonderbedeutung \"man sagt\"."
+   },
+   {
+    "lemma_id": "L-aliquis",
+    "urteil": "kein Homonym",
+    "sicherheit": "hoch",
+    "begruendung": "aliquis (subst.) und aliquī (adj.) = ein Pronomen mit zwei Gebrauchsweisen."
+   }
+  ]
+ },
+ "wendungen_stichprobe_80": [
+  {
+   "wort_id": "W-B2-L38-16",
+   "latein": "aut ... aut ...",
+   "deutsch": "entweder ... oder ...",
+   "kernwort_ist": [
+    "L-aut"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L37-24",
+   "latein": "bene ēvenit, quod",
+   "deutsch": "es trifft sich gut, dass",
+   "kernwort_ist": [
+    "L-quod"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-evenire"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "\"bene ēvenit, quod\": das Verb ist ēvenīre (lemma vorhanden, dessen Wendungsliste enthält die Zeile nicht); quod bleibt als Konjunktion richtig."
+  },
+  {
+   "wort_id": "W-B2-L49-13",
+   "latein": "gaudium afferre",
+   "deutsch": "Freude bereiten",
+   "kernwort_ist": [
+    "L-afferre"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L22-17",
+   "latein": "prīmā lūce",
+   "deutsch": "bei Tagesanbruch",
+   "kernwort_ist": [
+    "L-lux"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L59-09",
+   "latein": "fātum queritur",
+   "deutsch": "er beklagt sein Schicksal",
+   "kernwort_ist": [
+    "L-queri"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L64-10",
+   "latein": "factum est, ut",
+   "deutsch": "es geschah/es kam vor, dass",
+   "kernwort_ist": [
+    "L-fieri"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "pruefen",
+   "vorschlag_zusatz": [
+    "L-ut-2"
+   ],
+   "sicherheit": "niedrig",
+   "begruendung": "\"factum est, ut\": fieri als Zuordnung vertretbar (Passiv von facere), die Konstruktion mit ut-2 fehlt; Hinweis, kein Fehler."
+  },
+  {
+   "wort_id": "W-B1-L22-05",
+   "latein": "amōre ārdēre",
+   "deutsch": "vor Liebe brennen",
+   "kernwort_ist": [
+    "L-ardere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L41-12",
+   "latein": "scelus committere",
+   "deutsch": "ein Verbrechen begehen",
+   "kernwort_ist": [
+    "L-committere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L51-11",
+   "latein": "cupīdine inductus, -a, -um",
+   "deutsch": "aus Begierde",
+   "kernwort_ist": [
+    "L-inducere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-cupido"
+   ],
+   "sicherheit": "mittel",
+   "begruendung": "\"cupīdine inductus\": cupīdine ist Form von cupīdō (Lemma vorhanden, ohne Wendung); inducere bleibt richtig."
+  },
+  {
+   "wort_id": "W-B2-L37-18",
+   "latein": "sē convertere",
+   "deutsch": "sich verwandeln",
+   "kernwort_ist": [
+    "L-convertere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L09-30",
+   "latein": "in lectum sē abdere",
+   "deutsch": "sich im Bett verstecken",
+   "kernwort_ist": [
+    "L-abdere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L04-08",
+   "latein": "nōn īgnōrāre",
+   "deutsch": "genau wissen, gut kennen",
+   "kernwort_ist": [
+    "L-ignorare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L43-06",
+   "latein": "Patrem quaerere cōnstituī.",
+   "deutsch": "Ich habe beschlossen, (meinen) Vater zu suchen.",
+   "kernwort_ist": [
+    "L-constituere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L47-25",
+   "latein": "sē dēdere",
+   "deutsch": "sich hingeben, sich widmen",
+   "kernwort_ist": [
+    "L-dedere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L67-16",
+   "latein": "neque quicquam",
+   "deutsch": "und nichts",
+   "kernwort_ist": [
+    "L-quisquam"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-neque-nec"
+   ],
+   "sicherheit": "niedrig",
+   "begruendung": "\"neque quicquam\": wie W-B3-L67-15."
+  },
+  {
+   "wort_id": "W-B3-L67-23",
+   "latein": "ad rem pūblicam pertinēre",
+   "deutsch": "sich auf den Staat beziehen",
+   "kernwort_ist": [
+    "L-pertinere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L17-06",
+   "latein": "(in) memoriā tenēre",
+   "deutsch": "in Erinnerung haben, im Gedächtnis behalten",
+   "kernwort_ist": [
+    "L-tenere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L09-08",
+   "latein": "dē amīcō nārrāre",
+   "deutsch": "vom/über den Freund erzählen",
+   "kernwort_ist": [
+    "L-de"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L47-07",
+   "latein": "Id restat, ut Caesar rēgnum teneat.",
+   "deutsch": "Es fehlt noch, dass Caesar die Königsherrschaft erlangt.",
+   "kernwort_ist": [
+    "L-restare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L41-18",
+   "latein": "īdem ... ac ...",
+   "deutsch": "derselbe ... wie ...",
+   "kernwort_ist": [
+    "L-idem"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L02-25",
+   "latein": "salvēte!",
+   "deutsch": "seid gegrüßt! / grüßt euch!",
+   "kernwort_ist": [
+    "L-salve"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L53-26",
+   "latein": "vim afferre",
+   "deutsch": "Gewalt antun",
+   "kernwort_ist": [
+    "L-afferre"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L32-25",
+   "latein": "posterī, posterōrum m (Pl.)",
+   "deutsch": "die Nachfahren, die Nachkommen",
+   "kernwort_ist": [
+    "L-posterus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L12-14",
+   "latein": "amīcum quaerere",
+   "deutsch": "den Freund suchen",
+   "kernwort_ist": [
+    "L-quaerere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L15-38",
+   "latein": "ut dīcunt",
+   "deutsch": "wie man sagt",
+   "kernwort_ist": [
+    "L-dicere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L54-17",
+   "latein": "plēnus timōris",
+   "deutsch": "voller Angst",
+   "kernwort_ist": [
+    "L-plenus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L58-27",
+   "latein": "Labōrem in religiōne cōnsūmō.",
+   "deutsch": "Ich verwende Mühe auf die Götterverehrung.",
+   "kernwort_ist": [
+    "L-consumere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L23-13",
+   "latein": "oculōs vertere (in)",
+   "deutsch": "seinen Blick wenden, seinen Blick richten (auf)",
+   "kernwort_ist": [
+    "L-vertere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L55-05",
+   "latein": "in pūblicum prōdīre",
+   "deutsch": "in der Öffentlichkeit auftreten",
+   "kernwort_ist": [
+    "L-prodire"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L61-20",
+   "latein": "glōriae causā",
+   "deutsch": "um der Ehre willen, wegen der Ehre",
+   "kernwort_ist": [
+    "L-causa-2"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L58-32",
+   "latein": "templa mīror",
+   "deutsch": "ich bewundere die Tempel",
+   "kernwort_ist": [
+    "L-mirari"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L08-11",
+   "latein": "servum līberāre",
+   "deutsch": "einen Sklaven freilassen",
+   "kernwort_ist": [
+    "L-liberare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L06-15",
+   "latein": "fābulam agere",
+   "deutsch": "ein (Theater-)Stück aufführen",
+   "kernwort_ist": [
+    "L-agere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L49-05",
+   "latein": "bellum īnferre (m. Dat.)",
+   "deutsch": "Krieg anfangen (mit)",
+   "kernwort_ist": [
+    "L-inferre"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L52-11",
+   "latein": "multō pulchrior",
+   "deutsch": "viel schöner",
+   "kernwort_ist": [
+    "L-multo"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L62-05",
+   "latein": "operam dare (m. Dat.)",
+   "deutsch": "sich Mühe geben bei, sich bemühen um",
+   "kernwort_ist": [
+    "L-opera"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-dare"
+   ],
+   "sicherheit": "niedrig",
+   "begruendung": "\"operam dare\": opera ist richtig, die Wendung ist zugleich eine Konstruktion von dare."
+  },
+  {
+   "wort_id": "W-B1-L14-30",
+   "latein": "tempus agere",
+   "deutsch": "seine Zeit verbringen",
+   "kernwort_ist": [
+    "L-agere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L26-04",
+   "latein": "negōtia gerere",
+   "deutsch": "seinen Geschäften nachgehen",
+   "kernwort_ist": [
+    "L-gerere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L40-13",
+   "latein": "mihi opus est + Abl.",
+   "deutsch": "für mich ist etwas nötig, ich brauche etwas",
+   "kernwort_ist": [
+    "L-opus-est"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L07-07",
+   "latein": "amīcō studēre",
+   "deutsch": "sich um den Freund bemühen",
+   "kernwort_ist": [
+    "L-studere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L47-06",
+   "latein": "(id/hoc) restat, ut ...",
+   "deutsch": "es fehlt noch, dass ...",
+   "kernwort_ist": [
+    "L-restare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L37-21",
+   "latein": "ubī (prīmum) (m. Ind. Perf.)",
+   "deutsch": "sobald",
+   "kernwort_ist": [
+    "L-ubi-2"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L12-11",
+   "latein": "ita est",
+   "deutsch": "so ist es, ja",
+   "kernwort_ist": [
+    "L-ita"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L47-31",
+   "latein": "mē fugit",
+   "deutsch": "es entgeht mir",
+   "kernwort_ist": [
+    "L-fugere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L06-13",
+   "latein": "negōtia agere",
+   "deutsch": "Geschäfte betreiben",
+   "kernwort_ist": [
+    "L-agere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L27-26",
+   "latein": "ōrātiōnem habēre",
+   "deutsch": "eine Rede halten",
+   "kernwort_ist": [
+    "L-habere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L22-19",
+   "latein": "meī, -ōrum m (Pl.)",
+   "deutsch": "die Meinen; meine Leute",
+   "kernwort_ist": [
+    "L-meus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L48-09",
+   "latein": "contingit, ut",
+   "deutsch": "es gelingt/es glückt, dass",
+   "kernwort_ist": [
+    "L-contingere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L67-22",
+   "latein": "ad mare pertinēre",
+   "deutsch": "sich bis zum Meer erstrecken",
+   "kernwort_ist": [
+    "L-pertinere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L42-22",
+   "latein": "rēs bene ēvenit",
+   "deutsch": "die Sache geht gut aus",
+   "kernwort_ist": [
+    "L-evenire"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L10-04",
+   "latein": "poenā/poenīs afficere",
+   "deutsch": "bestrafen",
+   "kernwort_ist": [
+    "L-poena"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-afficere"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "\"poenā/poenīs afficere = bestrafen\": die Wendung gehört zu afficere (Wendungsliste von afficere enthält nur W-B1-L08-14..17); poena bleibt zweites Kernwort."
+  },
+  {
+   "wort_id": "W-B2-L44-10",
+   "latein": "Frātrem sepelīre statuī.",
+   "deutsch": "Ich habe beschlossen, (meinen) Bruder zu bestatten.",
+   "kernwort_ist": [
+    "L-statuere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L06-16",
+   "latein": "quid agis?",
+   "deutsch": "wie geht es dir?",
+   "kernwort_ist": [
+    "L-agere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L29-18",
+   "latein": "Alpēs trānseō",
+   "deutsch": "ich überquere die Alpen",
+   "kernwort_ist": [
+    "L-transire"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L46-06",
+   "latein": "futūra, futūrōrum n (Pl.)",
+   "deutsch": "die Zukunft",
+   "kernwort_ist": [
+    "L-futurus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L56-11",
+   "latein": "Pēs dolet.",
+   "deutsch": "Der Fuß schmerzt.",
+   "kernwort_ist": [
+    "L-dolere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L06-17",
+   "latein": "vītam agere",
+   "deutsch": "sein Leben verbringen",
+   "kernwort_ist": [
+    "L-agere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L07-06",
+   "latein": "vincere studēre",
+   "deutsch": "siegen wollen",
+   "kernwort_ist": [
+    "L-studere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L62-08",
+   "latein": "hominem sequor",
+   "deutsch": "ich folge einem Menschen",
+   "kernwort_ist": [
+    "L-sequi"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L14-26",
+   "latein": "furī parcere",
+   "deutsch": "den Dieb verschonen",
+   "kernwort_ist": [
+    "L-parcere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L10-11",
+   "latein": "in tabernam convenīre",
+   "deutsch": "im Wirtshaus zusammenkommen",
+   "kernwort_ist": [
+    "L-convenire"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L22-16",
+   "latein": "prīmā nocte",
+   "deutsch": "zu Beginn der Nacht",
+   "kernwort_ist": [
+    "L-nox"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L36-19",
+   "latein": "uxōrem dūcere",
+   "deutsch": "(eine Frau) heiraten",
+   "kernwort_ist": [
+    "L-uxor"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-ducere"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "\"uxōrem dūcere = heiraten\": die Redewendungs-Bedeutung hängt an dūcere; bisher nur uxor zugeordnet, ducere hat die Wendung nicht."
+  },
+  {
+   "wort_id": "W-B1-L11-11",
+   "latein": "bona, -ōrum n (Pl.)",
+   "deutsch": "die Güter",
+   "kernwort_ist": [
+    "L-bonus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L40-29",
+   "latein": "bellō interest",
+   "deutsch": "er nimmt am Krieg teil",
+   "kernwort_ist": [
+    "L-interesse"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L51-18",
+   "latein": "cōpiās cōnscrībere",
+   "deutsch": "Truppen ausheben",
+   "kernwort_ist": [
+    "L-conscribere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L67-26",
+   "latein": "In latere meō haeret.",
+   "deutsch": "Er weicht mir nicht von der Seite.",
+   "kernwort_ist": [
+    "L-haerere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-latus-2"
+   ],
+   "sicherheit": "mittel",
+   "begruendung": "\"In latere meō haeret\": latere = Form von latus, lateris (latus-2, ohne Wendung); haerere bleibt."
+  },
+  {
+   "wort_id": "W-B2-L37-33",
+   "latein": "dext(e)ra, -ae f",
+   "deutsch": "die rechte Hand",
+   "kernwort_ist": [
+    "L-dexter"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L44-13",
+   "latein": "tē iuvō",
+   "deutsch": "ich helfe dir/unterstütze dich",
+   "kernwort_ist": [
+    "L-iuvare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L47-19",
+   "latein": "Rōmānī Caesarī ultrō honōribus afficiunt.",
+   "deutsch": "Die Römer erweisen Caesar freiwillig Ehren.",
+   "kernwort_ist": [
+    "L-ultro"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-afficere",
+    "L-honor"
+   ],
+   "sicherheit": "mittel",
+   "begruendung": "\"honōribus afficiunt\": Kernwort ultrō passt zur Beispielfunktion, die Form afficiunt (Lemma afficere) und honōribus (honor) fehlen."
+  },
+  {
+   "wort_id": "W-B2-L26-14",
+   "latein": "aciēs mentis",
+   "deutsch": "der Scharfsinn, die Aufmerksamkeit",
+   "kernwort_ist": [
+    "L-acies"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L12-09",
+   "latein": "cēnāre parō",
+   "deutsch": "ich habe vor, zu essen",
+   "kernwort_ist": [
+    "L-parare"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L49-14",
+   "latein": "timōrem afferre",
+   "deutsch": "Angst machen",
+   "kernwort_ist": [
+    "L-afferre"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L49-10",
+   "latein": "sē cōnferre",
+   "deutsch": "sich begeben",
+   "kernwort_ist": [
+    "L-conferre"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L11-03",
+   "latein": "timēre dēsinō",
+   "deutsch": "ich höre auf, mich zu fürchten",
+   "kernwort_ist": [
+    "L-desinere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L55-28",
+   "latein": "sē fortem praebēre",
+   "deutsch": "sich als tapfer erweisen",
+   "kernwort_ist": [
+    "L-praebere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B3-L67-15",
+   "latein": "neque quisquam",
+   "deutsch": "und niemand",
+   "kernwort_ist": [
+    "L-quisquam"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-neque-nec"
+   ],
+   "sicherheit": "niedrig",
+   "begruendung": "\"neque quisquam\": Kernwort ist die Verbindung neque + quisquam; neque fehlt als Kernwort."
+  },
+  {
+   "wort_id": "W-B3-L52-15",
+   "latein": "librum volvere",
+   "deutsch": "ein Buch lesen",
+   "kernwort_ist": [
+    "L-volvere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B2-L41-13",
+   "latein": "proelium committere",
+   "deutsch": "eine Schlacht beginnen",
+   "kernwort_ist": [
+    "L-committere"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "ok",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Alle zugeordneten Kernwörter sind als Form in der Wendung enthalten, wichtigstes Kernwort vorhanden."
+  },
+  {
+   "wort_id": "W-B1-L12-24",
+   "latein": "ēiusmodī arma",
+   "deutsch": "solche Waffen",
+   "kernwort_ist": [
+    "L-modus"
+   ],
+   "kernwort_in_wendung_enthalten": "ja",
+   "urteil": "pruefen",
+   "vorschlag_zusatz": [
+    "L-is"
+   ],
+   "sicherheit": "niedrig",
+   "begruendung": "\"ēiusmodī arma\": ēiusmodī = ēius + modī; modus als Kernwort richtig, is optional."
+  }
+ ],
+ "wendungen_ohne_kernwort": [
+  {
+   "wort_id": "W-B1-L22-18",
+   "latein": "nūllo modō",
+   "deutsch": "auf keine Weise",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-nullus",
+    "L-modus"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "nūllō modō = Abl. von nullus + modus; beide Kernwörter.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B1-L22-21",
+   "latein": "ex eō tempore",
+   "deutsch": "seit dieser Zeit",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-tempus",
+    "L-is"
+   ],
+   "sicherheit": "mittel",
+   "begruendung": "ex eō tempore: Kernwort tempus; is (eō) mit; ē/ex nur als Funktionswort, optional.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L27-11",
+   "latein": "rēs pūblica, reī pūblicae f",
+   "deutsch": "der Staat, die Republik",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-res",
+    "L-publicus"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "rēs pūblica = feste Verbindung; beide Kernwörter. Alternative: als eigenes Lemma/Mehrwortausdruck führen (mittel).",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L29-25",
+   "latein": "Amīcus mihi auxilium negat.",
+   "deutsch": "Der Freund verweigert mir Hilfe.",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-negare",
+    "L-auxilium"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "Beispielsatz zu negāre (+ Dat. + Akk.) \"verweigern\"; auxilium zweites Kernwort; ubi-2 war falsch.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L34-32",
+   "latein": "homō dē plēbe",
+   "deutsch": "ein Mensch aus dem Volk",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-homo",
+    "L-plebs"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "homō dē plēbe; dē optional.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L36-29",
+   "latein": "diēs noctēsque",
+   "deutsch": "Tag und Nacht",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-dies",
+    "L-nox"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "diēs noctēsque, beide Kernwörter.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L36-30",
+   "latein": "sub monte",
+   "deutsch": "am Fuß des Berges",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-sub",
+    "L-mons"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "sub monte = Bedeutung \"am Fuß des Berges\"; beide Kernwörter.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L49-26",
+   "latein": "terrā marīque",
+   "deutsch": "zu Wasser und zu Lande",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-terra",
+    "L-mare"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "terrā marīque, beide Kernwörter.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B2-L50-18",
+   "latein": "in summō templō",
+   "deutsch": "oben auf dem Tempel; am höchsten Punkt des Tempels",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-summus",
+    "L-templum"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "in summō templō; summus trägt die Bedeutung \"oben/am höchsten\".",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  },
+  {
+   "wort_id": "W-B3-L57-29",
+   "latein": "vel etiam",
+   "deutsch": "oder sogar",
+   "kernwort_ist": [],
+   "kernwort_soll": [
+    "L-vel",
+    "L-etiam"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "vel etiam, beide Kernwörter.",
+   "hinweis": "Bestand führt sie als zuordnung=unklar (Kandidaten genannt)"
+  }
+ ],
+ "wendungen_mit_mehr_als_3_kernwoertern": [],
+ "wendungen_mit_2_oder_3_kernwoertern": [
+  {
+   "wort_id": "W-B2-L40-17",
+   "latein": "vocāre/dīcere (m. dopp. Akk.)",
+   "kernwort_ist": [
+    "L-vocare",
+    "L-dicere"
+   ],
+   "urteil": "ok",
+   "begruendung": "Sammelzeile aus zwei Verben, beide enthalten; Konstruktion doppelter Akkusativ.",
+   "sicherheit": "hoch"
+  },
+  {
+   "wort_id": "W-B2-L40-18",
+   "latein": "putāre/dūcere/habēre (m. dopp. Akk.)",
+   "kernwort_ist": [
+    "L-putare",
+    "L-ducere",
+    "L-habere"
+   ],
+   "urteil": "ok",
+   "begruendung": "drei Verben, alle enthalten; Bedeutung \"halten für\" gilt für jedes Verb in dieser Konstruktion.",
+   "sicherheit": "hoch"
+  },
+  {
+   "wort_id": "W-B2-L40-19",
+   "latein": "facere/reddere (m. dopp. Akk.)",
+   "kernwort_ist": [
+    "L-facere",
+    "L-reddere"
+   ],
+   "urteil": "ok",
+   "begruendung": "zwei Verben, beide enthalten.",
+   "sicherheit": "hoch"
+  }
+ ],
+ "weitere_befunde_per_formpruefung_alle_wendungen": [
+  {
+   "wort_id": "W-B2-L38-08",
+   "latein": "spem dēpōnere = die Hoffnung aufgeben",
+   "kernwort_ist": [
+    "L-spes"
+   ],
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-deponere"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "Das Verb dēpōnere trägt die Wendungsbedeutung \"aufgeben\"; Lemma deponere hat keine Wendung."
+  },
+  {
+   "wort_id": "W-B3-L56-16",
+   "latein": "vellem/nōllem",
+   "kernwort_ist": [
+    "L-utinam"
+   ],
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-velle",
+    "L-nolle"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "vellem/nōllem sind Formen von velle/nōlle; Kernwort utinam nur als Funktionsbezug (Wunsch). velle/nolle haben keine Wendung."
+  },
+  {
+   "wort_id": "W-B3-L56-17",
+   "latein": "velim/nōlim",
+   "kernwort_ist": [
+    "L-utinam"
+   ],
+   "urteil": "ergaenzen",
+   "vorschlag_zusatz": [
+    "L-velle",
+    "L-nolle"
+   ],
+   "sicherheit": "hoch",
+   "begruendung": "wie W-B3-L56-16."
+  },
+  {
+   "wort_id": "W-B3-L66-22",
+   "latein": "(im Relativsatz im Konj.)",
+   "kernwort_ist": [
+    "L-quippe"
+   ],
+   "urteil": "kein_lateinischer_text",
+   "vorschlag_zusatz": [],
+   "sicherheit": "hoch",
+   "begruendung": "Eintrag hat keinen lateinischen Text und keine deutsche Bedeutung, nur einen Grammatikhinweis zu quippe quī; sollte als Anmerkung zu W-B3-L66-21 geführt werden, nicht als Wendung."
+  }
+ ],
+ "hinweis_formpruefung": "wendungen_scan.py prüft für alle 280 Wendungen mit Kernwort, ob ein Wort der Wendung zum Stamm des Lemmas passt: 21 Treffer ohne Passung, davon 4 echte Befunde (s. oben), der Rest Formunterschiede (suī/suus, iūre/ius, dī/deus, domō/domus, mōre/mos, ūsuī/usus, ut āiunt/aio, ēlātus/efferre, fit/fieri, ēiusmodī/modus, lūce/lux, dīcunt/dicere ...), alle richtig zugeordnet."
+}

@@ -1,0 +1,1835 @@
+{
+ "meta": {
+  "stand": "12.12.2026",
+  "status": "VORSCHLAG",
+  "hinweis_quellen": "Wörterbuch-Hosts per WebFetch/curl gesperrt (403/Freigabe fehlt); nur WebSearch erreichbar, aus Zeit-/Umfangsgründen nur 5 Fälle online belegt. Urteil nach eigener Kenntnis von Lewis & Short, Wiktionary und Schulwörterbüchern; nicht online nachgeprüft.",
+  "anzahl": 101,
+  "online_geprueft": 5,
+  "sicherheit": {
+   "hoch": 87,
+   "mittel": 14,
+   "niedrig": 0
+  },
+  "geaendert_gegenueber_englisch_v2": 67
+ },
+ "eintraege": [
+  {
+   "lemma_id": "L-serva",
+   "latein": "serva",
+   "deutsch_buch": "die Dienerin, die Sklavin",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "female servant, slave",
+    "helfer3_v2": "maidservant, female slave"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "maidservant, female slave",
+   "bruecke_en": "servant (servus)",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Beide DE-Werte sind weiblich; 'female' muss für beide gelten, daher Parallelbau. GPT-Fassung lässt das offen.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-domina",
+   "latein": "domina",
+   "deutsch_buch": "die Herrin; die Hausherrin",
+   "kandidaten_alt": {
+    "dcc": "household master, lord; mistress",
+    "chatgpt": "mistress of household",
+    "helfer3_v2": "mistress; lady of the house"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "mistress; lady of the house",
+   "bruecke_en": "dame (OF dame < domina)",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "'mistress of household' (GPT) ist kein idiomatisches Englisch; zwei DE-Bedeutungen getrennt. DCC mischt Maskulinum bei.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-dominus",
+   "latein": "dominus",
+   "deutsch_buch": "der Herr; der Hausherr",
+   "kandidaten_alt": {
+    "dcc": "household master, lord; mistress",
+    "chatgpt": "master of household",
+    "helfer3_v2": "master; master of the house"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "master; master of the house",
+   "bruecke_en": "dominate, domineer, dominion",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Wie domina; DCC-Eintrag 'household master, lord; mistress' enthält fremde Bedeutung (mistress).",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-laborare",
+   "latein": "labōrāre",
+   "deutsch_buch": "arbeiten; leiden",
+   "kandidaten_alt": {
+    "dcc": "toil, work; be in trouble or distress",
+    "chatgpt": null,
+    "helfer3_v2": "to work, toil; to suffer"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to work, toil; to suffer, be in distress",
+   "bruecke_en": "labor, laboratory, elaborate",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE arbeiten; leiden. 'suffer' trifft 'leiden' besser als 'be in trouble'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-debere",
+   "latein": "dēbēre",
+   "deutsch_buch": "müssen; schulden",
+   "kandidaten_alt": {
+    "dcc": "owe, be obliged",
+    "chatgpt": "must, owe",
+    "helfer3_v2": "to have to; to owe"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to have to, must; to owe",
+   "bruecke_en": "debt, debit",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE müssen; schulden. DCC 'be obliged' deckt 'müssen' nur indirekt, GPT 'must, owe' ohne 'to'-Form (Formverstoß).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-iam",
+   "latein": "iam",
+   "deutsch_buch": "schon, bereits",
+   "kandidaten_alt": {
+    "dcc": "now; already",
+    "chatgpt": null,
+    "helfer3_v2": "already; now"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "already, by now",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE 'schon, bereits' sind Synonyme (Komma). 'now' allein trifft 'bereits' nicht; 'by now' deckt den Sinn 'inzwischen schon'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-monere",
+   "latein": "monēre",
+   "deutsch_buch": "(er)mahnen, erinnern",
+   "kandidaten_alt": {
+    "dcc": "warn, advise",
+    "chatgpt": "admonish, remind",
+    "helfer3_v2": "to warn, admonish; to remind"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to warn, admonish; to remind",
+   "bruecke_en": "monitor, admonish, admonition",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE (er)mahnen; erinnern. 'advise' (DCC) ist schwächer.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-templum",
+   "latein": "templum",
+   "deutsch_buch": "der Tempel",
+   "kandidaten_alt": {
+    "dcc": "consecrated ground; temple",
+    "chatgpt": null,
+    "helfer3_v2": "temple; consecrated ground"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "temple",
+   "bruecke_en": "temple",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE nennt nur 'Tempel'; 'consecrated ground' ist eine weitere lateinische Bedeutung, die das Buch nicht lehrt.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-poscere",
+   "latein": "pōscere",
+   "deutsch_buch": "fordern",
+   "kandidaten_alt": {
+    "dcc": "demand, claim; inquire into",
+    "chatgpt": null,
+    "helfer3_v2": "to demand, claim"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to demand, claim",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE nur 'fordern'. 'inquire into' (DCC) gehört zu anderen Stellen/quaerere und passt nicht.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-ludus",
+   "latein": "lūdus",
+   "deutsch_buch": "das Spiel; die Schule; Pl. die (Zirkus-)Spiele",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "game, school",
+    "helfer3_v2": "game; school; (pl.) public games"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "game; school; (pl.) public games",
+   "bruecke_en": "ludicrous, prelude, interlude",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Drei DE-Bedeutungen in DE-Reihenfolge; Plural-Hinweis wie im Buch.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-porta",
+   "latein": "porta",
+   "deutsch_buch": "die Tür, das Tor, der Eingang",
+   "kandidaten_alt": {
+    "dcc": "gate",
+    "chatgpt": null,
+    "helfer3_v2": "door, gate; entrance"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "door, gate, entrance",
+   "bruecke_en": "portal, porter",
+   "quelle": "Lewis & Short (lsj.gr/Treffer), Wiktionary-Eintrag porta; etymonline portal",
+   "online_geprueft": true,
+   "sicherheit": "hoch",
+   "begruendung": "DE 'Tür, das Tor, der Eingang' (alles Komma = eine Gruppe). 'gate' allein (DCC) lässt Tür/Eingang aus. L&S: city-gate, gate, door, entrance.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-occurrere",
+   "latein": "occurrere",
+   "deutsch_buch": "entgegenlaufen, -treten, begegnen",
+   "kandidaten_alt": {
+    "dcc": "run to meet; come into one’s mind",
+    "chatgpt": null,
+    "helfer3_v2": "to run to meet; to encounter"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to run to meet; to meet, encounter",
+   "bruecke_en": "occur",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE entgegenlaufen/begegnen. 'come into one's mind' (DCC) ist eine andere Bedeutung. Brücke 'occur' nur über 'sich einstellen', Bedeutung weicht ab: Hinweis geben.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-petere",
+   "latein": "petere",
+   "deutsch_buch": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+   "kandidaten_alt": {
+    "dcc": "seek, aim at",
+    "chatgpt": "request, seek, attack",
+    "helfer3_v2": "to request; to seek; to attack"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to ask for, request; to seek, strive for, make for; to attack",
+   "bruecke_en": "petition",
+   "quelle": "Lewis & Short (cld.bbaw.de, alatius.com), latin-dictionary.net peto, Perseus Elementary Latin",
+   "online_geprueft": true,
+   "sicherheit": "hoch",
+   "begruendung": "Vier DE-Gruppen: erbitten; verlangen/streben/erreichen wollen; aufsuchen; angreifen. 'aufsuchen' in 'make for/seek out' mitgedeckt. L&S/latin-dictionary.net: aim at, attack, beg/ask, desire, make for. Brücke nur 'petition' (peto = bitten, hier sicher).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-sollicitare",
+   "latein": "sollicitāre",
+   "deutsch_buch": "beunruhigen, erregen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "disturb, excite",
+    "helfer3_v2": "to disturb, worry; to stir up"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to disturb, worry, stir up",
+   "bruecke_en": "solicit, solicitous",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE beunruhigen, erregen = eine Gruppe; GPT 'excite' ist im heutigen Englisch irreführend (nicht 'aufregend'), 'stir up/agitate' besser.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-convincere",
+   "latein": "convincere",
+   "deutsch_buch": "überführen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "prove guilty",
+    "helfer3_v2": "to convict, prove guilty"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to convict, prove guilty",
+   "bruecke_en": "convict (Achtung: nicht 'convince')",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Falscher Freund: DE 'überführen' = jemandem Schuld nachweisen. Brücke convict ist wirklich verwandt (convictus).",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-convenire",
+   "latein": "convenīre",
+   "deutsch_buch": "passen; zusammenkommen; treffen",
+   "kandidaten_alt": {
+    "dcc": "assemble, meet; agree",
+    "chatgpt": "fit, meet",
+    "helfer3_v2": "to fit; to come together, meet"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to fit, suit; to come together, assemble; to meet",
+   "bruecke_en": "convene, convention, convenient",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE passen; zusammenkommen; treffen: drei Gruppen. 'agree' (DCC) gehört zur Konstruktion convenit, steht nicht im DE.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-is",
+   "latein": "is",
+   "deutsch_buch": "dieser; der(jenige); er",
+   "kandidaten_alt": {
+    "dcc": "he, she, it",
+    "chatgpt": "this one, he",
+    "helfer3_v2": "this one, that one; he, she, it"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "this, that; he, she, it",
+   "bruecke_en": "id (id est = that is)",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE dieser; der(jenige); er. Im Englischen entspricht 'is' meist 'that, this' bzw. Personalpronomen. H3-Formulierung 'this one, that one' ist unüblich; Schuldrill: 'this/that (one); he, she, it'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-deponere",
+   "latein": "dēpōnere",
+   "deutsch_buch": "ablegen, niederlegen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "put down",
+    "helfer3_v2": "to put down, lay aside"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to put down, lay aside",
+   "bruecke_en": "deposit, deposition",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE ablegen, niederlegen: beide 'put down/lay aside'.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-cognoscere",
+   "latein": "cōgnōscere",
+   "deutsch_buch": "kennenlernen, erkennen; erfahren; kennenlernen, erkennen; erfahren; Perf. auch: wissen, kennen",
+   "kandidaten_alt": {
+    "dcc": "learn, understand",
+    "chatgpt": "recognize, learn, know",
+    "helfer3_v2": "to get to know, recognize; to learn; (perf.) to know"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to get to know, recognize; to learn, find out; (perf.) to know",
+   "bruecke_en": "cognition, recognize",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE kennenlernen/erkennen; erfahren; Perf. wissen. 'find out' trifft 'erfahren' besser als doppeltes 'learn'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-hospes",
+   "latein": "hospes",
+   "deutsch_buch": "der Gast; der Gastgeber",
+   "kandidaten_alt": {
+    "dcc": "guest, guest-friend; stranger; host",
+    "chatgpt": null,
+    "helfer3_v2": "guest; host"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "guest; host",
+   "bruecke_en": "host, hospitable, hospital",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Gast; Gastgeber. DCC 'stranger' fehlt im DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-ducere",
+   "latein": "dūcere",
+   "deutsch_buch": "führen, ziehen",
+   "kandidaten_alt": {
+    "dcc": "lead; uxōrem dūcere, marry",
+    "chatgpt": null,
+    "helfer3_v2": "to lead, draw"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to lead, draw, pull",
+   "bruecke_en": "duct, conduct, deduce",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE führen, ziehen. 'marry' (uxōrem dūcere) ist Wendung W-B2-L36-19, nicht Lemma-Bedeutung.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-inferi",
+   "latein": "īnferī",
+   "deutsch_buch": "die (Bewohner der) Unterwelt",
+   "kandidaten_alt": {
+    "dcc": "low; īnferior: lower; īnfimus or īmus: lowest",
+    "chatgpt": "underworld inhabitants",
+    "helfer3_v2": "the underworld, its inhabitants"
+   },
+   "status_vorher": "unklar",
+   "entscheidung_en": "the dead, the underworld",
+   "bruecke_en": "inferior, infernal, inferno",
+   "quelle": "Perseus Elementary Latin (inferi: inhabitants of the underworld, the dead), latin-dictionary.net inferus, Wiktionary inferus",
+   "online_geprueft": true,
+   "sicherheit": "mittel",
+   "begruendung": "Plural-Substantiv, nicht Adjektiv (DCC beschreibt īnferus). Perseus: 'the inhabitants of the underworld, the dead'; latin-dictionary.net: 'those below (pl.), the dead'. DE 'die (Bewohner der) Unterwelt' ist beides; Entscheidung: 'the dead, the underworld' (Pluralverb beachten: inferi sunt = the dead are).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-rapere",
+   "latein": "rapere",
+   "deutsch_buch": "rauben",
+   "kandidaten_alt": {
+    "dcc": "seize, tear away",
+    "chatgpt": "steal, snatch",
+    "helfer3_v2": "to rob; to snatch"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to rob, snatch, carry off",
+   "bruecke_en": "rapid, rapine, rapacious, rapt",
+   "quelle": "Lewis & Short rapio (cld.bbaw.de), latin-dictionary.net rapere, Perseus",
+   "online_geprueft": true,
+   "sicherheit": "hoch",
+   "begruendung": "DE 'rauben'. L&S: to seize and carry off, snatch, plunder. 'steal' (GPT) ist falsch (heimlich), 'seize' (DCC) zu schwach für 'rauben'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-negare",
+   "latein": "negāre",
+   "deutsch_buch": "leugnen; (m. AcI) sagen, dass nicht",
+   "kandidaten_alt": {
+    "dcc": "deny, refuse",
+    "chatgpt": "deny, say not",
+    "helfer3_v2": "to deny; to say that ... not"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to deny; to say that ... not",
+   "bruecke_en": "negate, negation",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE leugnen; (AcI) sagen, dass nicht. 'refuse' (DCC) gehört nur zu bestimmten Konstruktionen, nicht im DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-aureus",
+   "latein": "aureus",
+   "deutsch_buch": "golden; vergoldet",
+   "kandidaten_alt": {
+    "dcc": "golden; splendid",
+    "chatgpt": null,
+    "helfer3_v2": "golden; gilded"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "golden; gilded",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE golden; vergoldet. 'splendid' (DCC) ist übertragen und nicht im DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-mortalis",
+   "latein": "mortālis",
+   "deutsch_buch": "sterblich; Subst. der Sterbliche, der Mensch",
+   "kandidaten_alt": {
+    "dcc": "liable to death, mortal; (as subst.) a mortal",
+    "chatgpt": null,
+    "helfer3_v2": "mortal; (noun) mortal being"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "mortal; (noun) mortal, human being",
+   "bruecke_en": "mortal",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE sterblich; Subst. Sterblicher, Mensch.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-immo",
+   "latein": "immō",
+   "deutsch_buch": "im Gegenteil; ja sogar",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "on the contrary",
+    "helfer3_v2": "on the contrary; even"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "on the contrary; indeed, even",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE im Gegenteil; ja sogar. Wörterbuch: 'nay rather, on the contrary, indeed'. 'even' allein ist zu schwach, 'indeed' trägt die Steigerung.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-valere",
+   "latein": "valēre",
+   "deutsch_buch": "gesund sein; vermögen; Einfluss haben",
+   "kandidaten_alt": {
+    "dcc": "be strong, excel, be valid, prevail; valē: farewell!",
+    "chatgpt": "be well, can",
+    "helfer3_v2": "to be well; to be able; to have influence"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to be well, be strong; to be able; to have influence",
+   "bruecke_en": "valid, value, prevail, valiant",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE gesund sein; vermögen; Einfluss haben. 'farewell' (valē) gehört nicht ins Lemma.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-quo-1",
+   "latein": "quō",
+   "deutsch_buch": "wohin?; dorthin (rel. Satzanschluss)",
+   "kandidaten_alt": {
+    "dcc": "for which reason; to or in what place; to what end, for what purpose?",
+    "chatgpt": "where to?",
+    "helfer3_v2": "where to?; to that place"
+   },
+   "status_vorher": "unklar",
+   "entscheidung_en": "where to?, whither; (rel.) to that place",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "Interrogativ 'wohin?' sicher; 'dorthin (rel. Satzanschluss)' = relativer Anschluss 'to which place/thither'. DCC 'for which reason' ist falsch zugeordnet (gehört zu quō-2/quō=deshalb), GPT zu knapp. Ohne Beispielsatz im Buch: mittel.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-praeterire",
+   "latein": "praeterīre",
+   "deutsch_buch": "vorbeigehen; vergehen; übergehen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "pass, skip",
+    "helfer3_v2": "to go past; to pass away; to pass over"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to go past; to pass away, elapse; to pass over, omit",
+   "bruecke_en": "preterite",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Drei DE-Gruppen: vorbeigehen; vergehen (Zeit); übergehen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-sinere",
+   "latein": "sinere",
+   "deutsch_buch": "lassen, zulassen, erlauben",
+   "kandidaten_alt": {
+    "dcc": "allow, let go",
+    "chatgpt": null,
+    "helfer3_v2": "to allow, let"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to let, allow, permit",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE lassen, zulassen, erlauben: eine Gruppe. 'let go' (DCC) ist andere Nuance.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-ardere",
+   "latein": "ārdēre",
+   "deutsch_buch": "brennen, glühen",
+   "kandidaten_alt": {
+    "dcc": "blaze, glow; be eager",
+    "chatgpt": null,
+    "helfer3_v2": "to burn, glow"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to burn, glow",
+   "bruecke_en": "ardent, ardour",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE brennen, glühen. 'be eager' (DCC) ist übertragen, nicht im DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-errare",
+   "latein": "errāre",
+   "deutsch_buch": "sich irren, (umher)irren",
+   "kandidaten_alt": {
+    "dcc": "go astray, wander",
+    "chatgpt": "err, wander",
+    "helfer3_v2": "to be mistaken; to wander"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to be mistaken, err; to wander",
+   "bruecke_en": "err, error, errant",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE sich irren; (umher)irren. Zwei Gruppen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-dum",
+   "latein": "dum",
+   "deutsch_buch": "(solange) bis; solange; (m. Ind. Präs.) während",
+   "kandidaten_alt": {
+    "dcc": "while (+ indic.); until (+ subj.); provided that (+ subj.)",
+    "chatgpt": null,
+    "helfer3_v2": "until; as long as; while"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "until; as long as; while",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE (solange) bis; solange; (m. Ind. Präs.) während. 'provided that' (DCC) steht nicht im DE (dum + Konj. = wenn nur, nicht im Buch).",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-acies",
+   "latein": "aciēs",
+   "deutsch_buch": "die Schärfe; der Scharfsinn; die Schlachtreihe",
+   "kandidaten_alt": {
+    "dcc": "edge; line of battle",
+    "chatgpt": null,
+    "helfer3_v2": "sharpness; acuteness; battle line"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "sharpness, edge; acuteness, keenness; battle line",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Schärfe; Scharfsinn; Schlachtreihe. 'acuteness' ist selten, daher 'keenness' ergänzt.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-creare",
+   "latein": "creāre",
+   "deutsch_buch": "wählen; erschaffen",
+   "kandidaten_alt": {
+    "dcc": "produce, create; elect, choose",
+    "chatgpt": null,
+    "helfer3_v2": "to elect, choose; to create"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to elect, choose; to create",
+   "bruecke_en": "create, creation",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE wählen; erschaffen. Reihenfolge nach DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-parere-2",
+   "latein": "parĕre",
+   "deutsch_buch": "zur Welt bringen, erzeugen; erwerben",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "give birth, produce",
+    "helfer3_v2": "to give birth to; to produce; to acquire"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to give birth to, bring forth; to acquire",
+   "bruecke_en": "parent, repertoire",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE zur Welt bringen/erzeugen; erwerben. Brücke 'parent' sicher; 'repertoire' weggelassen. Nicht mit pārēre (gehorchen, parere-1) verwechseln.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-mandare",
+   "latein": "mandāre",
+   "deutsch_buch": "übergeben, anvertrauen; auftragen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "entrust, instruct",
+    "helfer3_v2": "to entrust; to charge, order"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to entrust, hand over; to charge, order",
+   "bruecke_en": "mandate, command, commend",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE übergeben/anvertrauen; auftragen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-alter",
+   "latein": "alter",
+   "deutsch_buch": "der eine (von beiden); der andere",
+   "kandidaten_alt": {
+    "dcc": "other of two",
+    "chatgpt": "one / the other",
+    "helfer3_v2": "the one (of two); the other"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "the one (of two), the other (of two)",
+   "bruecke_en": "alter, alternate, alternative",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE der eine (von beiden); der andere.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-castra",
+   "latein": "castra",
+   "deutsch_buch": "das Lager, das Kriegslager",
+   "kandidaten_alt": {
+    "dcc": "fortress, (regularly plural, castra camp)",
+    "chatgpt": "military camp",
+    "helfer3_v2": "camp, military camp"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "camp, military camp",
+   "bruecke_en": "Chester, Lancaster (Ortsnamen -chester/-caster)",
+   "quelle": "Wiktionary castra/castrum, Perseus Elementary Latin castra, Wikipedia Castra",
+   "online_geprueft": true,
+   "sicherheit": "hoch",
+   "begruendung": "castra = Neutrum Plural, übersetzt singular 'camp'. DCC 'fortress' gehört zu castrum (Singular). Wiktionary: castra 'an encampment, camp'; castrum 'fort'.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-tacitus",
+   "latein": "tacitus",
+   "deutsch_buch": "schweigend; still",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "silent",
+    "helfer3_v2": "silent; quiet"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "silent, quiet",
+   "bruecke_en": "tacit",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE schweigend; still.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-praeesse",
+   "latein": "praeesse",
+   "deutsch_buch": "an der Spitze stehen, leiten",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "lead",
+    "helfer3_v2": "to be in charge of, lead"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to be in charge of, lead (+dat.)",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE an der Spitze stehen, leiten.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-animadvertere",
+   "latein": "animadvertere",
+   "deutsch_buch": "wahrnehmen, bemerken; (in m. Akk.) vorgehen gegen, einschreiten",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "notice, intervene",
+    "helfer3_v2": "to notice; to take action (against)"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to notice, observe; to take action (against), punish",
+   "bruecke_en": "animadversion",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE wahrnehmen/bemerken; (in + Akk.) vorgehen gegen. 'punish' als Zusatz gebräuchlich.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-agmen",
+   "latein": "agmen",
+   "deutsch_buch": "der Heereszug; die Schar",
+   "kandidaten_alt": {
+    "dcc": "line of march",
+    "chatgpt": "marching column",
+    "helfer3_v2": "marching column; throng"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "marching column; troop, crowd",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE Heereszug; Schar. 'throng' (H3) ist für Schüler selten.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-plerique",
+   "latein": "plērīque",
+   "deutsch_buch": "die meisten, sehr viele",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "most",
+    "helfer3_v2": "most; very many"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "most, very many",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE die meisten, sehr viele (Plural).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-grandis",
+   "latein": "grandis",
+   "deutsch_buch": "groß; großartig; wichtig",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "great, important",
+    "helfer3_v2": "large; magnificent; important"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "large, big; grand, impressive; important",
+   "bruecke_en": "grand, grandeur",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE groß; großartig; wichtig: drei Gruppen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-occidere-2",
+   "latein": "occidere",
+   "deutsch_buch": "untergehen; umkommen, sterben",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "set, perish",
+    "helfer3_v2": "to set (sun); to perish, die"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to set (sun), go down; to perish, die",
+   "bruecke_en": "Occident (the west)",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE untergehen; umkommen/sterben. Brücke: Occident = Land des Sonnenuntergangs.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-censere",
+   "latein": "cēnsēre",
+   "deutsch_buch": "meinen; schätzen, einschätzen",
+   "kandidaten_alt": {
+    "dcc": "assess, rate; think, decide",
+    "chatgpt": null,
+    "helfer3_v2": "to think; to assess"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to think, be of the opinion; to assess, estimate",
+   "bruecke_en": "census, censor, censure",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE meinen; schätzen/einschätzen. 'decide' (DCC) passt nur zu Senatsbeschlüssen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-temperare",
+   "latein": "temperāre",
+   "deutsch_buch": "(m. Dat.) mäßigen; schonen; (m. Akk.) mischen; ordnen; (ā/ab) sich fernhalten (von)",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "moderate, spare, mix",
+    "helfer3_v2": "to moderate, spare; to mix; to refrain from"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "(+dat.) to moderate, spare; (+acc.) to mix, regulate; (+ab) to refrain from",
+   "bruecke_en": "temper, temperate, temperature",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Drei Konstruktionen wie im DE.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-impellere",
+   "latein": "impellere",
+   "deutsch_buch": "in Bewegung setzen; antreiben, veranlassen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "drive, prompt",
+    "helfer3_v2": "to set in motion, drive; to prompt"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to set in motion; to drive on, induce",
+   "bruecke_en": "impel, impulse",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE in Bewegung setzen; antreiben/veranlassen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-praestare",
+   "latein": "praestāre",
+   "deutsch_buch": "(m. Dat.) übertreffen (m. Abl. an); (m. Akk.) erweisen, geben",
+   "kandidaten_alt": {
+    "dcc": "excel, exhibit",
+    "chatgpt": "surpass, provide",
+    "helfer3_v2": "to surpass; to show, provide"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "(+dat.) to surpass, excel; (+acc.) to show, provide",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE (m. Dat.) übertreffen; (m. Akk.) erweisen/geben. Konstruktionshinweise im EN übernommen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-cuncti",
+   "latein": "cunctī",
+   "deutsch_buch": "alle",
+   "kandidaten_alt": {
+    "dcc": "entire all together",
+    "chatgpt": "all together",
+    "helfer3_v2": "all, all together"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "all, all together",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Plural-Adjektiv 'alle'; 'all together' betont die Gesamtheit (Lemma meist im Plural).",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-conficere",
+   "latein": "cōnficere",
+   "deutsch_buch": "anfertigen, vollenden; aufbrauchen; erschöpfen",
+   "kandidaten_alt": {
+    "dcc": "complete, accomplish; destroy, kill, consume",
+    "chatgpt": "make, finish, exhaust",
+    "helfer3_v2": "to make, complete; to use up; to exhaust"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to make, complete; to use up; to exhaust, wear out",
+   "bruecke_en": "confection",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE anfertigen/vollenden; aufbrauchen; erschöpfen. 'kill' (DCC) nicht im DE.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-repellere",
+   "latein": "repellere",
+   "deutsch_buch": "zurückstoßen, abwehren, zurückweisen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "repel, reject",
+    "helfer3_v2": "to push back, repel; to reject"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to push back, repel; to reject",
+   "bruecke_en": "repel, repulse",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE zurückstoßen/abwehren; zurückweisen.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-ut-2",
+   "latein": "ut",
+   "deutsch_buch": "dass; sodass; damit, um ... zu",
+   "kandidaten_alt": {
+    "dcc": "as (+ indic.); so that, with the result that (+ subj.); (in questions) in what manner, how; (exclam.) to what an extent! how!",
+    "chatgpt": "that, so that",
+    "helfer3_v2": "that; so that; in order to"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "that; so that (result); in order to, so that (purpose)",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE dass; sodass; damit/um zu. DCC-Formen mit 'as', 'how' gehören zu ut-1 bzw. Fragen, nicht ins DE.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-ne-2",
+   "latein": "nē",
+   "deutsch_buch": "dass nicht; damit nicht, um nicht ... zu; (nach Ausdrücken des Fürchtens und Hinderns) dass",
+   "kandidaten_alt": {
+    "dcc": "lest, that not",
+    "chatgpt": "lest / that (fear)",
+    "helfer3_v2": "that not; so that not; (after fear) that"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "that ... not; so that ... not, lest; (after fear) that",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE dass nicht; damit nicht; nach Furcht/Hindern 'dass'. 'lest' ist altertümlich, daher 'so that ... not' voran.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-cogere",
+   "latein": "cōgere",
+   "deutsch_buch": "versammeln; zwingen",
+   "kandidaten_alt": {
+    "dcc": "drive together; compel",
+    "chatgpt": null,
+    "helfer3_v2": "to gather; to compel"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to gather, collect; to force, compel",
+   "bruecke_en": "cogent",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE versammeln; zwingen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-barbarus",
+   "latein": "barbarus",
+   "deutsch_buch": "fremd; barbarisch; Subst. der Barbar",
+   "kandidaten_alt": {
+    "dcc": "foreigner, barbarian",
+    "chatgpt": "foreign, barbaric",
+    "helfer3_v2": "foreign; barbaric; (noun) barbarian"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "foreign; barbaric, uncivilized; (noun) barbarian",
+   "bruecke_en": "barbarian, barbaric",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE fremd; barbarisch; Barbar.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-opus-est",
+   "latein": "opus est",
+   "deutsch_buch": "(m. Dat.) es ist nötig (für jemanden); (m. Abl.) jemand braucht, benötigt (etwas)",
+   "kandidaten_alt": {
+    "dcc": "work",
+    "chatgpt": "it is necessary",
+    "helfer3_v2": "it is necessary; to need (something)"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "it is necessary (for sb.); (+abl.) sb. needs sth.",
+   "bruecke_en": "opus, operate",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE (m. Dat.) es ist nötig; (m. Abl.) jemand braucht etwas. DCC 'work' ist nur das Substantiv opus. Konstruktion im EN: 'there is need (of)'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-ipse",
+   "latein": "ipse",
+   "deutsch_buch": "selbst; gerade; persönlich",
+   "kandidaten_alt": {
+    "dcc": "him- her- itself",
+    "chatgpt": "oneself (emphatic)",
+    "helfer3_v2": "-self (emphatic); just; in person"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "-self (emphatic); just, precisely; in person",
+   "bruecke_en": "ipso facto",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE selbst; gerade; persönlich.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-sponte-mea",
+   "latein": "sponte meā",
+   "deutsch_buch": "von selbst, freiwillig, auf eigenen Entschluss",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "voluntarily",
+    "helfer3_v2": "of my own accord, voluntarily"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "of my own accord, voluntarily",
+   "bruecke_en": "spontaneous",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE von selbst, freiwillig, auf eigenen Entschluss.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-crimen",
+   "latein": "crīmen",
+   "deutsch_buch": "das Verbrechen; der Vorwurf; die Anklage",
+   "kandidaten_alt": {
+    "dcc": "verdict, accusation",
+    "chatgpt": "crime, accusation",
+    "helfer3_v2": "crime; reproach, accusation"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "crime; reproach, accusation",
+   "bruecke_en": "crime, criminal (Achtung: urspr. 'Anklage')",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Verbrechen; Vorwurf; Anklage. Falscher-Freund-Hinweis: lateinisch oft 'Anschuldigung'.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-consulere",
+   "latein": "cōnsulere",
+   "deutsch_buch": "(m. Dat.) sorgen für; (m. Akk.) um Rat fragen; (dē) beraten (über)",
+   "kandidaten_alt": {
+    "dcc": "consult, plan (+ acc.); consider the interests of (+dat)",
+    "chatgpt": null,
+    "helfer3_v2": "to look after; to consult; to deliberate"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "(+dat.) to look after; (+acc.) to consult; to deliberate (about)",
+   "bruecke_en": "consult, counsel",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE sorgen für; um Rat fragen; beraten (über).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-prospicere",
+   "latein": "prōspicere",
+   "deutsch_buch": "(m. Dat.) sorgen für; (m. Akk.) vor sich erblicken; vorhersehen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "provide for, foresee",
+    "helfer3_v2": "to provide for; to catch sight of; to foresee"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "(+dat.) to provide for; (+acc.) to catch sight of; to foresee",
+   "bruecke_en": "prospect, prospective",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Drei DE-Gruppen wie H3.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-familiaris",
+   "latein": "familiāris",
+   "deutsch_buch": "freundschaftlich, verwandt; Subst. der Freund, der Verwandte",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "friendly, related",
+    "helfer3_v2": "friendly, related; (noun) friend, relative"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "friendly, related; (noun) friend, relative",
+   "bruecke_en": "familiar",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE freundschaftlich/verwandt; Subst. Freund/Verwandter.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-contendere",
+   "latein": "contendere",
+   "deutsch_buch": "sich anstrengen; kämpfen; eilen; (m. AcI) behaupten",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "strive, fight, claim",
+    "helfer3_v2": "to strive; to fight, hurry; to claim"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to strive, exert oneself; to fight; to hurry; (+AcI) to claim",
+   "bruecke_en": "contend, contention",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Vier DE-Gruppen; H3-Gruppierung 'fight, hurry' fasst Verschiedenes zusammen und wird getrennt.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-infestus",
+   "latein": "īnfēstus",
+   "deutsch_buch": "feindselig; kampfbereit",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "hostile",
+    "helfer3_v2": "hostile; ready to fight"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "hostile; ready to fight",
+   "bruecke_en": "infest",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE feindselig; kampfbereit.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-memor",
+   "latein": "memor",
+   "deutsch_buch": "eingedenk, in Erinnerung (an), (sich einer Sache) bewusst",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "mindful of",
+    "helfer3_v2": "mindful (of), remembering"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "mindful (of), remembering; aware (of)",
+   "bruecke_en": "memory, memorial, remember",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE eingedenk/in Erinnerung; sich bewusst.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-conscius",
+   "latein": "cōnscius",
+   "deutsch_buch": "mitwissend, eingeweiht; sich bewusst; Subst. der Mitwisser",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "aware, privy",
+    "helfer3_v2": "privy to; conscious (of); (noun) accomplice"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "privy to, in the secret; conscious (of), aware; (noun) accomplice, confidant",
+   "bruecke_en": "conscious, conscience",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE mitwissend/eingeweiht; sich bewusst; Mitwisser. 'accomplice' trägt Schuldnuance; 'confidant' neutraler, beides möglich.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-corrumpere",
+   "latein": "corrumpere",
+   "deutsch_buch": "verderben; bestechen",
+   "kandidaten_alt": {
+    "dcc": "break up, destroy, ruin",
+    "chatgpt": "corrupt, bribe",
+    "helfer3_v2": "to spoil, corrupt; to bribe"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to spoil, ruin; to corrupt, bribe",
+   "bruecke_en": "corrupt, corruption",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE verderben; bestechen. Zwei Gruppen: spoil/ruin; bribe.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-despicere",
+   "latein": "dēspicere",
+   "deutsch_buch": "herabsehen (auf), verachten",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "look down on",
+    "helfer3_v2": "to look down on, despise"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to look down on, despise",
+   "bruecke_en": "despise, despicable",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE herabsehen (auf), verachten.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-equidem",
+   "latein": "equidem",
+   "deutsch_buch": "(ich) allerdings, freilich",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "indeed",
+    "helfer3_v2": "for my part, indeed"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "for my part, indeed; to be sure",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE (ich) allerdings, freilich. Wörterbuch: 'indeed, truly, for my part (mostly 1. Person)'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-perspicere",
+   "latein": "perspicere",
+   "deutsch_buch": "durchschauen; untersuchen; erkennen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "see through, examine",
+    "helfer3_v2": "to see through; to examine; to perceive"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to see through, see clearly; to examine; to perceive",
+   "bruecke_en": "perspicacious, perspective",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE durchschauen; untersuchen; erkennen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-simulacrum",
+   "latein": "simulācrum",
+   "deutsch_buch": "das Bild; das Götterbild, die Götterstatue",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "image, idol",
+    "helfer3_v2": "image; statue of a god"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "image, likeness; statue of a god, idol",
+   "bruecke_en": "simulacrum, simulate",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Bild; Götterbild/Götterstatue.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-felix",
+   "latein": "fēlīx",
+   "deutsch_buch": "glücklich; erfolgreich",
+   "kandidaten_alt": {
+    "dcc": "lucky",
+    "chatgpt": "happy, successful",
+    "helfer3_v2": "happy, lucky; successful"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "happy, lucky; successful",
+   "bruecke_en": "felicity, felicitous",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE glücklich; erfolgreich.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-frons",
+   "latein": "frōns",
+   "deutsch_buch": "die Vorderseite, die Stirn",
+   "kandidaten_alt": {
+    "dcc": "forehead, brow; front",
+    "chatgpt": null,
+    "helfer3_v2": "front; forehead"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "front, forehead",
+   "bruecke_en": "front, frontal, confront, affront",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Vorderseite, Stirn. 'brow' (DCC) ist Synonym.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-multo",
+   "latein": "multō",
+   "deutsch_buch": "viel, um vieles",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "much, far",
+    "helfer3_v2": "much, by far"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "much, by far",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE viel, um vieles (bei Komparativen: 'by far/much').",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-ambulare",
+   "latein": "ambulāre",
+   "deutsch_buch": "spazieren gehen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "stroll",
+    "helfer3_v2": "to go for a walk, stroll"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to go for a walk, stroll",
+   "bruecke_en": "ambulance, amble",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE spazieren gehen.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-obire",
+   "latein": "obīre",
+   "deutsch_buch": "entgegengehen; sterben",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "meet, die",
+    "helfer3_v2": "to go to meet; to die"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to go to meet; to die",
+   "bruecke_en": "obituary",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE entgegengehen; sterben (obīre mortem).",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-necessarius",
+   "latein": "necessārius",
+   "deutsch_buch": "nötig, notwendig; Subst. der Freund, der Verwandte",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "necessary, friend, relative",
+    "helfer3_v2": "necessary; (noun) friend, relative"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "necessary; (noun) close friend, relative",
+   "bruecke_en": "necessary",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE nötig/notwendig; Subst. Freund/Verwandter. 'close friend' trifft den lateinischen Sinn (enge Bindung) besser als 'friend'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-pretium",
+   "latein": "pretium",
+   "deutsch_buch": "der Lohn; der Preis",
+   "kandidaten_alt": {
+    "dcc": "price, worth, reward; pretium operae: a reward for trouble",
+    "chatgpt": null,
+    "helfer3_v2": "reward; price"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "reward; price",
+   "bruecke_en": "price, precious, appreciate",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Lohn; Preis.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-oliva",
+   "latein": "olīva",
+   "deutsch_buch": "die Olive; der Olivenbaum; der Olivenzweig",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "olive, olive tree",
+    "helfer3_v2": "olive; olive tree; olive branch"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "olive; olive tree; olive branch",
+   "bruecke_en": "olive",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Olive; Olivenbaum; Olivenzweig.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-gratus",
+   "latein": "grātus",
+   "deutsch_buch": "dankbar; willkommen",
+   "kandidaten_alt": {
+    "dcc": "pleasant; grateful",
+    "chatgpt": null,
+    "helfer3_v2": "grateful; welcome, pleasant"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "grateful, thankful; welcome, pleasing",
+   "bruecke_en": "grateful, gratitude, gratify",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE dankbar; willkommen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-valetudo",
+   "latein": "valētūdō",
+   "deutsch_buch": "das Befinden; die Gesundheit, die Krankheit",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "health, illness",
+    "helfer3_v2": "state of health; health, illness"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "state of health; health, illness",
+   "bruecke_en": "valetudinarian",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE Befinden; Gesundheit/Krankheit.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-continere",
+   "latein": "continēre",
+   "deutsch_buch": "zusammenhalten; festhalten, im Zaum halten; enthalten",
+   "kandidaten_alt": {
+    "dcc": "contain, restrain",
+    "chatgpt": "hold together, contain",
+    "helfer3_v2": "to hold together; to hold back, restrain; to contain"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to hold together; to hold back, restrain; to contain",
+   "bruecke_en": "contain, continence",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE zusammenhalten; festhalten/im Zaum halten; enthalten.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-ob",
+   "latein": "ob",
+   "deutsch_buch": "wegen; entgegen",
+   "kandidaten_alt": {
+    "dcc": "against, on account of (+acc)",
+    "chatgpt": null,
+    "helfer3_v2": "on account of; against"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "because of, on account of; against",
+   "bruecke_en": "ob- (obstacle, object)",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE wegen; entgegen. 'against' (Bewegung/Lage vor etwas: 'in the way of, towards') ist die seltene Nebenbedeutung.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-mirari",
+   "latein": "mīrārī",
+   "deutsch_buch": "bewundern; sich wundern (über), staunen",
+   "kandidaten_alt": {
+    "dcc": "wonder at, marvel at (+ acc.)",
+    "chatgpt": "admire, marvel at",
+    "helfer3_v2": "to admire; to be surprised (at), marvel"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to admire; to be surprised (at), marvel (at)",
+   "bruecke_en": "admire, miracle",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE bewundern; sich wundern/staunen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-princeps",
+   "latein": "prīnceps",
+   "deutsch_buch": "der Erste, der führende Mann; der Kaiser",
+   "kandidaten_alt": {
+    "dcc": "first, chief; (as subst.) leader, person in charge",
+    "chatgpt": null,
+    "helfer3_v2": "first man, leader; emperor"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "first man, leader; emperor",
+   "bruecke_en": "prince, principal, principle",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE der Erste/führende Mann; Kaiser.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-oriri",
+   "latein": "orīrī",
+   "deutsch_buch": "geboren werden, entstehen; aufgehen",
+   "kandidaten_alt": {
+    "dcc": "arise, begin",
+    "chatgpt": "be born, arise",
+    "helfer3_v2": "to be born; to arise; to rise"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to be born; to arise, originate; to rise (sun)",
+   "bruecke_en": "origin, orient",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE geboren werden; entstehen; aufgehen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-deducere",
+   "latein": "dēdūcere",
+   "deutsch_buch": "hinabführen, wegführen; geleiten",
+   "kandidaten_alt": {
+    "dcc": "launch, lead away",
+    "chatgpt": "lead down/away",
+    "helfer3_v2": "to lead down, lead away; to escort"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to lead down, lead away; to escort",
+   "bruecke_en": "deduce, deduct",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE hinab-/wegführen; geleiten. 'launch (a ship)' ist Fachbedeutung, nicht im DE.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-supplicare",
+   "latein": "supplicāre",
+   "deutsch_buch": "demütig bitten; Dankopfer darbringen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "beg humbly",
+    "helfer3_v2": "to beg humbly; to offer thanksgiving"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to beg humbly, supplicate; to offer thanks (sacrifice)",
+   "bruecke_en": "supplicate, supplication",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE demütig bitten; Dankopfer darbringen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-causa-2",
+   "latein": "causā",
+   "deutsch_buch": "um ... willen, wegen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "for …’s sake",
+    "helfer3_v2": "for the sake of; because of"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "for the sake of; because of (+gen., after the noun)",
+   "bruecke_en": "cause, because",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "Postposition mit Genitiv (glōriae causā).",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-praecipere",
+   "latein": "praecipere",
+   "deutsch_buch": "vorschreiben, lehren",
+   "kandidaten_alt": {
+    "dcc": "anticipate, advise, warn",
+    "chatgpt": "instruct, prescribe",
+    "helfer3_v2": "to prescribe; to teach"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to instruct, prescribe; to teach",
+   "bruecke_en": "precept, preceptor",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE vorschreiben; lehren. 'anticipate' (DCC) ist andere Bedeutung.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-nocturnus",
+   "latein": "nocturnus",
+   "deutsch_buch": "nächtlich",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "nocturnal",
+    "helfer3_v2": "nightly, nocturnal"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "nightly, of the night",
+   "bruecke_en": "nocturnal, nocturne",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE nächtlich.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-consuescere",
+   "latein": "cōnsuēscere",
+   "deutsch_buch": "sich gewöhnen an; Perf. gewohnt sein",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "get used to",
+    "helfer3_v2": "to get used to; (perf.) to be accustomed"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to get used to; (perf.) to be accustomed",
+   "bruecke_en": "custom, accustom",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE sich gewöhnen; Perf. gewohnt sein.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-praeferre",
+   "latein": "praeferre",
+   "deutsch_buch": "vorantragen; vorziehen; zur Schau stellen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "carry ahead, prefer",
+    "helfer3_v2": "to carry before; to prefer; to display"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to carry in front; to prefer; to display, show off",
+   "bruecke_en": "prefer, preference",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE vorantragen; vorziehen; zur Schau stellen.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-insequi",
+   "latein": "īnsequī",
+   "deutsch_buch": "unmittelbar folgen, verfolgen; (mit Worten) angreifen",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "follow, pursue, attack",
+    "helfer3_v2": "to follow closely; to pursue; to attack (verbally)"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to follow closely; to pursue; to attack (verbally)",
+   "bruecke_en": "sequel, sequence",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE unmittelbar folgen/verfolgen; mit Worten angreifen.",
+   "unveraendert_gegenueber_v2": true
+  },
+  {
+   "lemma_id": "L-inscribere",
+   "latein": "īnscrībere",
+   "deutsch_buch": "auf/in etwas schreiben; betiteln",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "inscribe, title",
+    "helfer3_v2": "to write on; to entitle"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "to write on, inscribe; to entitle",
+   "bruecke_en": "inscribe, inscription",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE auf/in etwas schreiben; betiteln.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-quo-2",
+   "latein": "quō",
+   "deutsch_buch": "damit umso",
+   "kandidaten_alt": {
+    "dcc": "for which reason; to or in what place; to what end, for what purpose?",
+    "chatgpt": "so that … more",
+    "helfer3_v2": "so that ... the more"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "so that ... the more (+comparative)",
+   "bruecke_en": null,
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "mittel",
+   "begruendung": "DE damit umso. Finale Subjunktion quō mit Komparativ ('um so mehr/umso eher').",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-angustiae",
+   "latein": "angustiae",
+   "deutsch_buch": "die Enge, die Engstelle",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "narrow passage",
+    "helfer3_v2": "narrow pass; narrowness"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "narrowness, narrow pass",
+   "bruecke_en": "anguish",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE die Enge, die Engstelle. Brücke anguish: 'Enge, Beklemmung'.",
+   "unveraendert_gegenueber_v2": false
+  },
+  {
+   "lemma_id": "L-hinc",
+   "latein": "hinc",
+   "deutsch_buch": "von hier; hierauf; daher",
+   "kandidaten_alt": {
+    "dcc": null,
+    "chatgpt": "from here, hence",
+    "helfer3_v2": "from here; thereupon; hence"
+   },
+   "status_vorher": "strittig",
+   "entscheidung_en": "from here, hence; thereupon; therefore",
+   "bruecke_en": "hence",
+   "quelle": "Eigene Kenntnis (Lewis & Short / Wiktionary-Gebrauch), online nicht nachgeprüft",
+   "online_geprueft": false,
+   "sicherheit": "hoch",
+   "begruendung": "DE von hier; hierauf; daher.",
+   "unveraendert_gegenueber_v2": false
+  }
+ ]
+}

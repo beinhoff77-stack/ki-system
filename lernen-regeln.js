@@ -756,9 +756,14 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
       griechisch: [['Buchstabe', 'Name', 'Wofür'], (e) => ({ kopf: `<b class="ru-tafel-zeichen">${esc(e.buchstabe)}</b>`, zellen: [esc(e.name), nb(e.verwendung)], detail: `<p class="ru-rechnung">${nb(e.beispiel)}</p>${e.schreibung ? `<p class="ru-tafel-hinweis">${esc(e.schreibung === 'klein' ? 'Kleinbuchstabe' : e.schreibung === 'groß' ? 'Großbuchstabe' : e.schreibung)}</p>` : ''}` })],
       fachwort: [['Wort', 'Bedeutung'], (e) => ({ kopf: `<b>${esc(e.begriff)}</b>`, zellen: [nb(e.satz)], detail: `<p class="ru-rechnung">${nb(e.beispiel)}</p>${(e.rolle_im_beispiel || []).length ? `<p class="ru-tafel-rollen">${e.rolle_im_beispiel.map((r) => `<span>${nb(r)}</span>`).join('')}</p>` : ''}` })],
     };
-    return (t.abschnitte || []).map((a, i) => { const [kopf, fn] = ARTEN[a.art] || ARTEN.fachwort;
+    // Schaubild „Wie die Teile heißen“: erste Karte; Fachwörter und Beispielzahlen kommen aus t.schaubild (Daten), Ergebnis steht immer rechts vom „=“
+    const sb = t.schaubild, kasten = (g, k) => `<span class="ru-sb-k ru-sb-${k}"><b>${esc(g.wort)}</b><span class="ru-sb-z">${esc(g.zahl)}</span></span>`;
+    const sbZeile = (z) => `<li class="ru-sb-zeile"><div class="ru-sb-kopf"><h3 class="ru-sb-art">${esc(z.art)}</h3>${z.kurz ? `<span class="ru-sb-kurz">${esc(z.kurz)}</span>` : ''}</div>
+      <div class="ru-sb-reihe">${z.teile.map((g) => (g.wort ? kasten(g, 'teil') : g.verbinder ? `<span class="ru-sb-wort">${esc(g.verbinder)}</span>` : `<span class="ru-sb-op">${esc(g.zeichen)}</span>`)).join('')}<span class="ru-sb-op">=</span>${kasten(z.ergebnis, 'erg')}</div></li>`;
+    const schaubild = sb ? tfKarte(t, 'schaubild', esc(sb.titel), `<ul class="ru-sb">${sb.zeilen.map(sbZeile).join('')}</ul><p class="ru-sb-legende"><span><i class="ru-sb-pkt ru-sb-teil" aria-hidden="true"></i>${esc(sb.legende.teile)}</span><span><i class="ru-sb-pkt ru-sb-erg" aria-hidden="true"></i>${esc(sb.legende.ergebnis)}</span></p>`, { klasse: 'ru-tafel-erste ru-sb-karte' }) : '';
+    return schaubild + (t.abschnitte || []).map((a, i) => { const [kopf, fn] = ARTEN[a.art] || ARTEN.fachwort;
       let liste = a.kennungen.map((k) => E[k]).filter(Boolean); if (a.art === 'fachwort') liste = [...liste].sort((x, y) => x.begriff.localeCompare(y.begriff, 'de'));
-      return tfKarte(t, 'ab-' + a.art, esc(a.name), `${matrix(kopf, liste.map((e) => { const z = fn(e); return { ...z, anker: e.kennung, kl: e.kl, detail: z.detail + tfRegeln(kennVonT(e.regeln)) + tfErw(e.ab_klasse_hinweis) + aeZeile(tfAe(t, e.kennung, e.titel, 'Zeile')) }; }), { titel: a.name, klasse: 'ru-tafel-m-' + a.art })}`, { klasse: i ? '' : 'ru-tafel-erste' });
+      return tfKarte(t, 'ab-' + a.art, esc(a.name), `${matrix(kopf, liste.map((e) => { const z = fn(e); return { ...z, anker: e.kennung, kl: e.kl, detail: z.detail + tfRegeln(kennVonT(e.regeln)) + tfErw(e.ab_klasse_hinweis) + aeZeile(tfAe(t, e.kennung, e.titel, 'Zeile')) }; }), { titel: a.name, klasse: 'ru-tafel-m-' + a.art })}`, { klasse: i || sb ? '' : 'ru-tafel-erste' });
     }).join('') + '<p class="ru-tafel-hinweis">Tippe auf eine Zeile für Beispiele.</p>';
   }
 

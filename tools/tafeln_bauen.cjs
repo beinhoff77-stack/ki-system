@@ -140,6 +140,20 @@ const SONST_MEHR = {
 };
 const ID_ART = { 'Länge': 'laenge', 'Fläche': 'flaeche', 'Volumen und Hohlmaße': 'volumen', 'Masse': 'masse', 'Zeit': 'zeit', 'Geld': 'geld', 'Geschwindigkeit': 'tempo', 'Dichte': 'dichte' };
 
+// Schaubild „Wie die Teile heißen“ (Tafel Zeichen und Wörter, erste Karte): je Rechenart die Teile der Rechnung mit Fachwort und Beispielzahl, rechts das Ergebnis.
+// Glieder: { wort, zahl } = Kästchen; { zeichen } = Rechenzeichen; { verbinder } = kleines Wort statt Rechenzeichen (Potenz: „hoch“). Das „=“ setzt die App zwischen Teile und Ergebnis.
+const SCHAUBILD = {
+  titel: 'Wie die Teile heißen', legende: { teile: 'Teile der Rechnung', ergebnis: 'Ergebnis' },
+  zeilen: [
+    { art: 'Addieren', teile: [{ wort: 'Summand', zahl: '3' }, { zeichen: '+' }, { wort: 'Summand', zahl: '4' }], ergebnis: { wort: 'Summe', zahl: '7' } },
+    { art: 'Subtrahieren', teile: [{ wort: 'Minuend', zahl: '9' }, { zeichen: '−' }, { wort: 'Subtrahend', zahl: '4' }], ergebnis: { wort: 'Differenz', zahl: '5' } },
+    { art: 'Multiplizieren', teile: [{ wort: 'Faktor', zahl: '3' }, { zeichen: '·' }, { wort: 'Faktor', zahl: '4' }], ergebnis: { wort: 'Produkt', zahl: '12' } },
+    { art: 'Dividieren', teile: [{ wort: 'Dividend', zahl: '12' }, { zeichen: ':' }, { wort: 'Divisor', zahl: '4' }], ergebnis: { wort: 'Quotient', zahl: '3' } },
+    { art: 'Potenzieren', kurz: '2³ = 8', teile: [{ wort: 'Basis', zahl: '2' }, { verbinder: 'hoch' }, { wort: 'Exponent', zahl: '3' }], ergebnis: { wort: 'Potenzwert', zahl: '8' } },
+    { art: 'Wurzel ziehen', kurz: '√9 = 3', teile: [{ zeichen: '√' }, { wort: 'Radikand', zahl: '9' }], ergebnis: { wort: 'Wurzelwert', zahl: '3' } },
+  ],
+};
+
 function tafelnBauen(json) {
   const MP = ['inhalte', 'mathe-profi', 'regeln-uebersicht'];
   const quellen = { einheiten: json(...MP, 'einheiten', 'einheiten.json') };
@@ -166,6 +180,7 @@ function tafelnBauen(json) {
       assert.deepEqual([...benutzt].sort(), Object.keys(E).sort(), t.id + ': jede Formel steht auf einer Karte');
     } else {
       if (q.abschnitte) aus.abschnitte = q.abschnitte;
+      if (t.id === 'zeichen-woerter') aus.schaubild = SCHAUBILD;
       aus.eintraege = q.eintraege.map((e) => {
         const x = { ...schlank(e), kl: klasse(e), stich: [...new Set([e.titel, ...(e.stichwoerter || [])])] };
         if (e.art === 'winkelart') x.bild = winkelBild(e.beispiel_winkel, e.titel);

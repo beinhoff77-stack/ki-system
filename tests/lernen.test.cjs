@@ -6446,6 +6446,32 @@ test('RU Tafeln: Einstieg im Universum, alle Tafeln erreichbar (Kind und Erwachs
   assert.equal(await page.locator('.ru-l-abschnitt', { hasText: 'Tafeln zum Nachschlagen' }).locator('.ru-lz').count(), 9);
 });
 
+test('RU Tafel „Zeichen und Wörter“: Schaubild „Wie die Teile heißen“ bei 360 px hell und dunkel – kein waagrechtes Überlaufen, kein abgeschnittenes Fachwort', async (t) => {
+  for (const [g, hd] of [['tag', 'hell'], ['nacht', 'dunkel']]) {
+    const { page } = await setup(t, { gestaltung: g, lernSeite: true, rolle: 'kind' });
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/regeln/1-tafel-zeichen-woerter'); await page.locator('.ru-tafel-seite[data-tafel="zeichen-woerter"]').waitFor();
+    assert.equal(await page.locator('.ru-tafel-seite .ru-tafel-karte').first().getAttribute('id'), 'ru-tf-schaubild', hd + ': erste Karte');
+    await ruPruefen(page, `360 Schaubild ${hd}`);
+    const m = await page.evaluate(() => {
+      const k = document.querySelector('#ru-tf-schaubild'), kr = k.getBoundingClientRect();
+      const kasten = [...k.querySelectorAll('.ru-sb-k')].map((x) => { const b = x.querySelector('b'), z = x.querySelector('.ru-sb-z'), r = x.getBoundingClientRect();
+        return { w: b.textContent, abgeschnitten: b.scrollWidth > x.clientWidth || z.scrollWidth > x.clientWidth || b.getBoundingClientRect().height > 20, rechts: r.right - kr.right, h: Math.round(b.getBoundingClientRect().height) }; });
+      const reihen = [...k.querySelectorAll('.ru-sb-reihe')].map((x) => ({ ueber: x.scrollWidth > x.clientWidth + 1, rechts: x.lastElementChild.getBoundingClientRect().right - kr.right }));
+      return { quer: document.documentElement.scrollWidth > innerWidth + 1, kasten, reihen, w: Math.round(kr.width) };
+    });
+    assert.equal(m.quer, false, hd + ': Seite rollt nicht waagrecht'); assert.equal(m.kasten.length, 17);
+    for (const x of m.kasten) { assert.equal(x.abgeschnitten, false, `${hd}: ${x.w} abgeschnitten (Höhe ${x.h})`); assert.ok(x.rechts <= 0.5, `${hd}: ${x.w} ragt aus der Karte`); }
+    for (const r of m.reihen) { assert.equal(r.ueber, false, hd + ': Reihe läuft über'); assert.ok(r.rechts <= 0.5, hd + ': Reihe ragt aus der Karte'); }
+    // Farbe ist nie das einzige Merkmal: Ergebnis-Kästchen hat dickeren Rahmen als die Teile
+    const rahmen = await page.evaluate(() => [document.querySelector('.ru-sb-teil'), document.querySelector('.ru-sb-erg')].map((x) => parseFloat(getComputedStyle(x).borderTopWidth)));
+    assert.ok(rahmen[1] > rahmen[0], hd + ': Rahmen Ergebnis dicker');
+    if (process.env.TAFEL_BILDER) { fs.mkdirSync(process.env.TAFEL_BILDER, { recursive: true }); await page.locator('#ru-tf-schaubild').screenshot({ path: path.join(process.env.TAFEL_BILDER, `schaubild-360-${hd}.png`) }); }
+    await page.close();
+  }
+});
+
 test('RU Nachbesserung: Daten laden nicht – kindgerechte Meldung mit „Noch einmal versuchen“, danach das Universum', async (t) => {
   const { page } = await setup(t, { gestaltung: 'nacht' });
   await page.setViewportSize({ width: 400, height: 860 });

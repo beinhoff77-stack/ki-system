@@ -430,6 +430,32 @@ test('Tafeln: Auflagen aus Werkstatt 1152 (Dezimalkomma, Kreisausschnitt, Kreisr
   assert.ok(hilfe && !hilfe.includes('des Tages'), 'Hilfe (Info-Seite, Text vom 4.12.) ohne „Knobeln des Tages“');
 });
 
+test('Tafel „Zeichen und Wörter“: Schaubild „Wie die Teile heißen“ ist die erste Karte, sechs Rechenarten, alle 15 Fachwörter, Ergebnis rechts vom „=“', () => {
+  const S = L.ruSichten(I, (h) => '#/regeln/1-' + h, { klasse: 5, frage: '' }, 'kind'), html = S.seite('tafel-zeichen-woerter');
+  const karten = [...html.matchAll(/<section class="ru-tafel-karte([^"]*)" id="ru-tf-([^"]+)"/g)];
+  assert.equal(karten[0][2], 'schaubild', 'erste Karte'); assert.match(karten[0][1], /ru-tafel-erste/); assert.ok(karten.slice(1).every((k) => !/ru-tafel-erste/.test(k[1])), 'nur die erste Karte hat den Kopfstrich');
+  assert.deepEqual(karten.slice(1).map((k) => k[2]), ['ab-zeichen', 'ab-griechisch', 'ab-fachwort'], 'übrige Karten unverändert');
+  const sb = html.slice(html.indexOf('id="ru-tf-schaubild"'), html.indexOf('id="ru-tf-ab-zeichen"'));
+  assert.match(sb, /Wie die Teile heißen/); assert.equal((sb.match(/class="ru-sb-zeile"/g) || []).length, 6);
+  assert.deepEqual([...sb.matchAll(/<h3 class="ru-sb-art">([^<]+)</g)].map((m) => m[1]), ['Addieren', 'Subtrahieren', 'Multiplizieren', 'Dividieren', 'Potenzieren', 'Wurzel ziehen']);
+  const woerter = ['Summand', 'Summe', 'Minuend', 'Subtrahend', 'Differenz', 'Faktor', 'Produkt', 'Dividend', 'Divisor', 'Quotient', 'Basis', 'Exponent', 'Potenzwert', 'Radikand', 'Wurzelwert'];
+  assert.equal(new Set(woerter).size, 15);
+  const gezeigt = [...sb.matchAll(/<b>([^<]+)<\/b><span class="ru-sb-z">/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(gezeigt)].sort(), [...woerter].sort(), 'genau diese 15 Fachwörter'); assert.equal(gezeigt.length, 17, '17 Kästchen (Summand und Faktor je zweimal)');
+  // je Zeile: Ergebnis-Kästchen steht nach dem „=“, davor nur Teile; Zahlen wie im Entwurf
+  const erwartet = [['3 + 4 = 7'], ['9 − 4 = 5'], ['3 · 4 = 12'], ['12 : 4 = 3'], ['2 hoch 3 = 8'], ['√ 9 = 3']];
+  const zeilen = sb.slice(0, sb.indexOf('</ul>')).split('<li class="ru-sb-zeile">').slice(1);
+  for (const [i, z] of zeilen.entries()) {
+    const [vor, nach] = z.split('<span class="ru-sb-op">=</span>'); assert.ok(nach, 'Gleichheitszeichen in Zeile ' + i);
+    assert.equal((vor.match(/ru-sb-erg/g) || []).length, 0, 'Ergebnis nicht vor dem „=“'); assert.equal((nach.match(/ru-sb-erg/g) || []).length, 1); assert.equal((nach.match(/ru-sb-teil/g) || []).length, 0);
+    const text = z.replace(/<div class="ru-sb-kopf">.*?<\/div>/s, '').replace(/<b>[^<]*<\/b>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    assert.equal(text, erwartet[i][0], 'Zeile ' + i);
+  }
+  assert.match(sb, /2³ = 8/); assert.match(sb, /√9 = 3/); assert.match(sb, /Teile der Rechnung/); assert.match(sb, /Ergebnis<\/span>/);
+  assert.doesNotMatch(zeilen[4].split('=')[0], /ru-sb-op">[^=]/, 'zwischen Basis und Exponent kein Rechenzeichen');
+  assert.ok(!/undefined|NaN/.test(sb));
+});
+
 // ---------- Auflagen aus Werkstatt 1156 a: Wort-Aliasse der Tafel „Zeichen und Wörter“ ----------
 test('Suche: jedes Stichwort jeder Zeile der Tafel „Zeichen und Wörter“ erreicht die eigene Zeile (Sammelbegriff: das ganze Verzeichnis)', () => {
   const Q = TQ('tafeln/zeichen-woerter/zeichen-woerter.json').eintraege, S = L.ruSichten(I, (h) => '#/regeln/1-' + h, { klasse: 5, frage: '' }, 'kind'), seite = S.seite('tafel-zeichen-woerter');

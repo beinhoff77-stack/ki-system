@@ -1,0 +1,48 @@
+{
+  "stand": "2026-12-12",
+  "kennzahlen": {
+    "suchanfragen": 33,
+    "geoeffnete_seiten": 36,
+    "fehlgeschlagene_abrufe": 7,
+    "adeamus_c_schulaufgaben_frei_ohne_anmeldung": 0,
+    "adeamus_c_schulaufgaben_kostenpflichtig_gelistet": {"LJ1": 3, "LJ2": 4, "LJ3": 2, "hinweis": "Mindestzahlen, Listen abgeschnitten; Extemporalen zusaetzlich ca. 6 / 8 / 4"},
+    "frei_einsehbare_vollstaendige_arbeiten_andere_lehrwerke": {"LJ1": 12, "LJ2": 7, "LJ3": 2, "hinweis": "Untergrenzen, teils Snippet; Oesterreich/NRW/Klett/Buchner/klassenarbeiten.de/BW"},
+    "isb_l1_tests_kl6": 16
+  },
+  "kernbefund": "Adeamus-C-Schulaufgaben mit Musterloesung existieren bei catlux.de (Kl. 6/7/8), aber kostenpflichtig: 59 EUR/6 Monate oder 89 EUR/12 Monate; Nicht-Mitglieder koennen laut Preisseite mit Bildschutz 'Anzeigen'. Einzelarbeiten inhaltlich nicht gesehen.",
+  "funde": [
+    {"rang": 1, "name": "catlux.de Adeamus 1 C", "url": "https://www.catlux.de/proben/gymnasium/klasse-6/latein/adeamus-1-ausgabe-c", "land": "Bayern", "klasse": "6", "lernjahr": 1, "lehrwerk": "Adeamus 1 C", "lektionen": "L1-5", "anzahl": "3 SA + ca. 6 Extemporalen gelistet", "loesung": true, "format": "PDF/Word, Vorschaubild", "zugang": "kostenpflichtig 59/89 EUR", "woerter": [63, 64], "dauer_min": 45, "eignung": "hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 1, "name": "catlux.de Adeamus 2 C", "url": "https://www.catlux.de/proben/gymnasium/klasse-7/latein/adeamus-2-ausgabe-c", "land": "Bayern", "klasse": "7", "lernjahr": 2, "lehrwerk": "Adeamus 2 C", "lektionen": "L21-30", "anzahl": "4 SA + 8 Extemporalen gelistet", "loesung": true, "format": "PDF/Word, Vorschaubild", "zugang": "kostenpflichtig 59/89 EUR", "woerter": [75, 77, 78], "dauer_min": 45, "eignung": "hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 1, "name": "catlux.de Adeamus 3 C", "url": "https://www.catlux.de/proben/gymnasium/klasse-8/latein/adeamus-3-ausgabe-c", "land": "Bayern", "klasse": "8", "lernjahr": 3, "lehrwerk": "Adeamus 3 C", "lektionen": "L47-54", "anzahl": "2 SA + 4 Extemporalen gelistet", "loesung": true, "format": "PDF/Word, Vorschaubild", "zugang": "kostenpflichtig 59/89 EUR", "woerter": [72, 76], "dauer_min": 45, "eignung": "hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 2, "name": "Buchner Lernstandserhebung Ausgabe C nach 2. LJ", "url": "https://www.ccbuchner.de/_files_media/mediathek/downloads/9569.pdf", "land": "Deutschland", "lernjahr": 2, "lehrwerk": "Buchner Ausgabe C (L2)", "anzahl": 1, "loesung": true, "format": "PDF", "zugang": "frei", "punkte": 40, "aufbau": "Vokabeln 6, Stammformen 4, Formen bilden 3, Pronomen 3, Formen bestimmen 5, PPA/PPP 4, Abl. abs. 4, Uebersetzung 11", "eignung": "hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 3, "name": "Lemberger VITAE 6 Probeschularbeiten L22-26", "url": "https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3077-2_M.pdf", "land": "Oesterreich", "lernjahr": 2, "anzahl": 5, "loesung": true, "format": "PDF", "zugang": "frei", "punkte": 60, "teil_b_punkte": 24, "dauer_min": 60, "eignung": "mittel-hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 4, "name": "Lemberger VITAE 5 Probeschularbeiten L1-7", "url": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf", "land": "Oesterreich", "lernjahr": 1, "anzahl": 7, "loesung": "Auszug L1-5 (SNIPPET): https://bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf", "format": "PDF", "zugang": "frei", "punkte": 60, "uebersetzung_punkte": 36, "teil_b_punkte": 24, "woerter": [45, 77, 71, 77, 83, 83, 80], "eignung": "mittel-hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 5, "name": "Klett Pontes Klassenarbeit L5 mit Erwartungshorizont", "url": "https://www.klett.de/inhalt/media_fast_path/145/Probeseiten_Digital_SB_Lehrerfassung.pdf", "land": "Deutschland", "lernjahr": 1, "anzahl": 1, "loesung": true, "format": "PDF", "zugang": "frei", "woerter": [62], "punkte_ohne_uebersetzung": 15, "eignung": "mittel-hoch", "status": "ABGERUFEN-Z"},
+    {"rang": 6, "name": "schulportal.de Latein Kl. 8 (406 Dokumente)", "url": "https://schulportal.de/2/04219900908999/Latein/Klasse_8/Klassenarbeiten_Schulaufgaben.html", "land": "BY/NRW/NI", "klasse": "8", "format": "Word", "zugang": "als frei gelistet, Login nicht geprueft", "loesung": "nicht angegeben", "beispiele": "Roma III 70 Woerter 45 Min A:B 3:1; Campus C III 45-50 Min", "eignung": "mittel-hoch", "status": "ABGERUFEN-Z", "warnung": "Abrufe Klasse_6/Klasse_7 lieferten dieselbe Klasse-8-Liste"},
+    {"rang": 7, "name": "klassenarbeiten.de Lateinarbeit Nr. 1", "url": "https://www.klassenarbeiten.de/data/dynamic/pdf/3414.pdf", "land": "Deutschland", "lernjahr": 1, "anzahl": 1, "loesung": true, "format": "PDF", "zugang": "frei", "woerter": [50], "eignung": "mittel", "status": "ABGERUFEN-V"},
+    {"rang": 8, "name": "klassenarbeiten.de Lateintest Klasse 7", "url": "https://www.klassenarbeiten.de/data/dynamic/pdf/3175.pdf", "land": "Deutschland", "klasse": "7", "anzahl": 1, "loesung": true, "format": "PDF", "zugang": "frei", "eignung": "mittel", "status": "ABGERUFEN-V"},
+    {"rang": 9, "name": "lernwolf.de Adeamus 1 C", "url": "https://www.lernwolf.de/latein/adeamus-1c", "land": "Bayern", "lernjahr": 1, "lehrwerk": "Adeamus 1 C", "lektionen": "L1-21", "anzahl": "24 Uebungsblaetter, 0 Arbeiten", "loesung": true, "format": "PDF", "zugang": "frei, ohne Anmeldung", "eignung": "mittel", "status": "ABGERUFEN-Z"},
+    {"rang": 10, "name": "QUA-LiS NRW Klassenarbeiten Jg. 7", "url": "https://schulentwicklung.nrw.de/materialdatenbank/material/download/10637", "land": "NRW", "lernjahr": 1, "anzahl": "2-3", "loesung": "Erwartungshorizont", "format": "PDF/Word", "zugang": "frei (CC BY-SA, Snippet)", "punkte": 42, "woerter": [37], "eignung": "hoch als Muster", "status": "SNIPPET (Abruf Weiterleitung)"},
+    {"rang": 11, "name": "ISB Zentraler Lateintest Kl. 6 (L1)", "url": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Aufgaben.pdf", "land": "Bayern", "anzahl": 16, "loesung": true, "zugang": "frei", "punkte": 45, "dauer_min": 45, "eignung": "mittel", "status": "v1"},
+    {"rang": 12, "name": "mathegym.de Adeamus C Uebungen", "url": "https://mathegym.de/latein", "zugang": "kostenlos testen, dann Abo", "eignung": "gering als Arbeitsmassstab", "status": "ABGERUFEN-Z"},
+    {"rang": 13, "name": "Landesbildungsserver BW Klassenarbeit Abl. abs.", "url": "https://www.lehrerfortbildung-bw.de/u_sprachlit/latein/gym/bp2004/fb1/absolutus/9_ka/12_ka/klassenarbeit.pdf", "land": "BW", "anzahl": 1, "loesung": false, "format": "PDF", "zugang": "frei", "woerter": [65], "eignung": "mittel", "status": "ABGERUFEN-Z"},
+    {"rang": 14, "name": "school-scout.de Klassenarbeiten und Uebungen (Roma, Campus C neu, Cursus, Pontes)", "url": "https://www.school-scout.de:443/vorschau/76162/auf-dem-forum-klassenarbeit-und-uebungen-passend-zum-lehrbuch-campus-ausgabe-c-neu-1.pdf", "zugang": "nur Teaser frei, Kauf noetig", "eignung": "mittel", "status": "SNIPPET"},
+    {"rang": 15, "name": "Cornelsen Adeamus C Schulaufgabentrainer 1-3 (Print)", "url": "https://www.ebay.de/p/10044652568", "land": "Bayern", "zugang": "kostenpflichtig, ca. 14,75 EUR", "eignung": "hoch", "status": "v1"}
+  ],
+  "ohne_brauchbaren_fund": [
+    "klassenarbeiten.de Uebersichten Kl. 6/7/8 und /latein/ (Abruf Fehler)",
+    "lernwolf.de/latein/adeamus-2c (Abruf Fehler)",
+    "navigium.de", "unterrichten.zum.de Latein", "lateinlehrer.net",
+    "meinunterricht.de (robots disallowed)",
+    "4teachers.de, lehrer-online.de, lehrerfreund (keine Treffer)",
+    "lateinforum.at, schule.at (keine Treffer)",
+    "schule-bw.de Lateinportal (nur Curricula)",
+    "Schulhomepages/Fachschaften Bayern (nichts gefunden)",
+    "school-scout 75084 Persen LJ2 (Abruf Fehler)"
+  ],
+  "typischer_aufbau": {
+    "LJ1": {"woerter_uebersetzung": "45-83 (Lemberger), 62 (Pontes), 63-64 (catlux AdC), ca. 50 (klassenarbeiten.de), 37 (NRW)", "punkte": "Lemberger 36+24=60; Pontes B 15; NRW 28/42", "dauer": "45 Min (catlux/schulportal); Stegreifaufgabe 20 Min", "formenanteil": "hoch", "deutsch_latein": "nein, nur Einzelformen/Endungen"},
+    "LJ2": {"woerter_uebersetzung": "ca. 71 (Lemberger), 75-78 (catlux AdC)", "punkte": "Lemberger 60; Buchner C 40 BE (Uebersetzung 11, Formen/Stammformen 12)", "dauer": "Lemberger 1 Std; 45 Min", "formenanteil": "ca. 30 Prozent (Buchner C)", "deutsch_latein": "nein"},
+    "LJ3": {"woerter_uebersetzung": "72-78 (catlux), 70 (Roma III), 65 (BW)", "punkte": "BW ohne Uebersetzung 39", "dauer": "45-50 Min", "formenanteil": "nicht belegt", "deutsch_latein": "nicht belegt"}
+  }
+}

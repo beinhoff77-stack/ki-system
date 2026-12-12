@@ -1,0 +1,31 @@
+{
+ "stand": "2026-12-12",
+ "hinweis": "Status: ABGERUFEN (meist nur Zusammenfassung des Abrufwerkzeugs), SNIPPET, NICHT_GEFUNDEN",
+ "funde": [
+  {"id":"isb-jt-2025","typ":"amtlicher_test","klasse":6,"fremdsprache":"L1","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Loesungen.pdf","preis":"0","format":"PDF","loesung":true,"aufbau":"45 Min, 45 BE: Text 20, Sprachl. Basis 15, Kultur 10; Notenschluessel 45-40=1 ... 16-0=6; ca. 103 Woerter","status":"ABGERUFEN"},
+  {"id":"isb-jt-2024","typ":"amtlicher_test","klasse":6,"fremdsprache":"L1","url":"https://isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2024/JT_2024_L6_Aufgaben.pdf","loesung_url":"https://isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2024/JT_2024_L6_Loesungen.pdf","preis":"0","format":"PDF","status":"SNIPPET"},
+  {"id":"isb-jt-2023","typ":"amtlicher_test","klasse":6,"fremdsprache":"L1","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2023/JT_2023_L6_Aufgaben.pdf","preis":"0","format":"PDF","status":"SNIPPET"},
+  {"id":"isb-jt-2022","typ":"amtlicher_test","klasse":6,"fremdsprache":"L1","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Deutsch/Schreiben/KMS_Schreiben_2016/2022_6_L_AUFGABEN.pdf","loesung_url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Deutsch/Schreiben/KMS_Schreiben_2016/2022_6_L_LOESUNGEN.pdf","preis":"0","format":"PDF","status":"SNIPPET"},
+  {"id":"isb-jt-ergebnisse-2025","typ":"auswertung","klasse":6,"url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Ergebnisse.pdf","status":"SNIPPET","notiz":"80 Schulen, 3377 Schueler, Schnitt 2,93"},
+  {"id":"isb-elterninfo","typ":"regel","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Elterninformation/elterninformation_jahrgangsstufentests.pdf","aussage":"Latein-Test 45 Min, nur L1 Jgst 6; Aufgaben/Loesungen Vorjahre online; Lehrerkonferenz legt kleinen LN oder Schulaufgabenersatz fest","status":"ABGERUFEN"},
+  {"id":"isb-kontaktbrief-2024","typ":"regel","url":"https://isb.bayern.de/fileadmin/user_upload/Gymnasium/Kontaktbriefe/Latein/kontaktbrief_latein_2024.pdf","aussage":"Zentraler Test Jgst 6 L1; L2 nicht erwaehnt; illustrierende Schulaufgaben nur Jgst 12/13","status":"ABGERUFEN"},
+  {"id":"kms-gewichtung","typ":"regel","url":"https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/Jgst_11_Latein_G9_mit_Anlage.pdf","aussage":"Gewichtung Uebersetzung:Aufgabenteil 3:1 (Spracherwerb Jgst 5/6-8), 2:1 spaeter, 1:1 ab Jgst 11","status":"SNIPPET"},
+  {"id":"kms-weiterentwicklung-lpplus","typ":"regel","url":"https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/WeiterentwicklungAltsprachenLPPlus.pdf","aussage":"Schulaufgaben zweigeteilt A/B, Sperrklausel, mind. 2/3 der BE in B auf Textarbeit, Variante bekannter Text ohne dt. Uebersetzung fuer Spracherwerbsphase","status":"SNIPPET"},
+  {"id":"kms-richtlinien-anlage","typ":"regel","url":"https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/KMS_Abitur_L_Gr_G9_mit_Anlagen%20%281%29.pdf","aussage":"Anlage 3 Richtlinien Latein Schulaufgaben Jg. 5-13 (Anzahl, Dauer, Woerter) - Inhalt nicht lesbar","status":"NICHT_GEFUNDEN"},
+  {"id":"km-pruefungskultur-2026","typ":"regel","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Moderne_Fremdsprachen/KMBek_und_KMS/weiterentwicklung_pruefungskultur_gymnasium_kms_06_26.pdf","aussage":"Reduktion auf 3 Schulaufgaben Jgst 5-8 nur Deutsch; Schreiben vom 18.06.2026","status":"ABGERUFEN"},
+  {"id":"cornelsen-sat-1","typ":"kommerziell","titel":"Adeamus! Schulaufgabentrainer Bd. 1 (Ausgabe C, Lektionen 1-24)","isbn":"978-3-637-02413-7","seiten":88,"preis":null,"digital":null,"url":"https://www.deutsche-digitale-bibliothek.de/item/UYG33NTW6E6AP3JNFLQ2EJQILXH5WTXX","status":"SNIPPET"},
+  {"id":"cornelsen-sat-2","typ":"kommerziell","titel":"Adeamus! Schulaufgabentrainer Bd. 2 mit Loesungsbeileger","isbn":"978-3-637-02414-4","seiten":"80 (DNB) / 96 (eBay)","preis":"14,75 EUR (eBay-Haendler, Datum n. ersichtlich)","digital":null,"url":"https://www.ebay.de/p/10044652568","status":"SNIPPET"},
+  {"id":"cornelsen-sat-3","typ":"kommerziell","titel":"Adeamus! Schulaufgabentrainer Bd. 3 mit Loesungsbeileger","isbn":"978-3-637-02626-1","seiten":"88 / 112 (widerspruechlich)","preis":"14,75 EUR + 2,79 EUR Versand (eBay-Haendler, Datum n. ersichtlich)","digital":null,"url":"https://www.ebay.de/p/4054108168","status":"SNIPPET"},
+  {"id":"bauer-gym6","typ":"kommerziell","titel":"Bauer-Verlag GYM 6 Schulaufgaben/Stegreifaufgaben","preis":"14 EUR","format":"Print","lehrwerk":"Auspicia, Prima, Cursus","url":"https://www.school-scout.de:443/vorschau/55351/fuer-das-gymnasium-gym-6-gymnasium-6-klasse-lehrplan-bayern.pdf","status":"ABGERUFEN"},
+  {"id":"isb-kompetenzaufgaben","typ":"frei","url":"https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Latein/Grundkenntnisse/kompetenzorientierte_aufgabenbeispiele_latein.pdf","status":"SNIPPET"}
+ ],
+ "nicht_gefunden": [
+  "Cornelsen-Produktseite und Leseprobe zum Schulaufgabentrainer Ausgabe C",
+  "Preis Schulaufgabentrainer Bd. 1; digitale Ausgabe der Schulaufgabentrainer",
+  "Freie komplette L2-Schulaufgaben Kl. 6, 7, 8 auf Schulseiten",
+  "ISB-Uebersichtsseite Jahrgangsstufentests (direkte URL)",
+  "Anzahl/Dauer/Woerter Jgst 6-8 aus Primaertext (KMS-Anlage nicht lesbar)",
+  "Aussage zu Deutsch-Latein in Schulaufgaben/Stegreif/Vokabeltests",
+  "Catlux, schulaufgaben.de, klassenarbeiten.de, Lernwolf, Durchblicker, Hauschka, Navigium Latein-Bayern-Schulaufgaben"
+ ]
+}

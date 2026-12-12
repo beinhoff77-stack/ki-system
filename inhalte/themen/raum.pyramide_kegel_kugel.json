@@ -1105,7 +1105,7 @@
    {
     "lernziel": "kegel_mantel",
     "titel": "Mantel und Oberfläche des Kegels",
-    "regel": "Der Mantel ist ein Kreissektor mit Radius s. ⟦M = π · r · s⟧. Winkel: φ = 360° · r : s.",
+    "regel": "Der Mantel ist ein Kreissektor mit Radius s. ⟦M = π · r · s⟧. Winkel: φ = 360° · r : s. Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel.",
     "schritte": [
      {
       "text": "Bei r = 3 und h = 4 suchen wir die Mantellinie s.",
@@ -1956,6 +1956,10 @@
      [
       "Volumen V",
       "wie viel hineinpasst, in cm³"
+     ],
+     [
+      "π",
+      "die Kreiszahl. Rechne mit der π-Taste oder mit 3,14."
      ]
     ]
    },

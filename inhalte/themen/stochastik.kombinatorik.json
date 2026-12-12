@@ -99,6 +99,10 @@
      [
       "Outfit",
       "eine Hose mit einem T-Shirt"
+     ],
+     [
+      "Quersumme",
+      "alle Ziffern einer Zahl zusammengezählt: 352 hat die Quersumme 3 + 5 + 2 = 10"
      ]
     ],
     "bild": {
@@ -460,6 +464,10 @@
      [
       "Pfad",
       "ein ganzer Weg vom Start bis zum Ende, zum Beispiel K → Z → K"
+     ],
+     [
+      "mit Zurücklegen",
+      "die gezogene Kugel kommt zurück. Ohne Zurücklegen bleibt sie draußen: Beim nächsten Zug ist eine Kugel weniger da."
      ]
     ],
     "bild": {
@@ -531,6 +539,10 @@
      [
       "dreistellige Zahl",
       "eine Zahl von 100 bis 999"
+     ],
+     [
+      "Quersumme",
+      "alle Ziffern einer Zahl zusammengezählt: 352 hat die Quersumme 3 + 5 + 2 = 10"
      ]
     ],
     "bild": {
@@ -644,6 +656,10 @@
      [
       "doppelt gezählt",
       "dieselbe Möglichkeit wurde zweimal mitgezählt"
+     ],
+     [
+      "Diagonale",
+      "eine Strecke von einer Ecke zu einer anderen, die nicht direkt daneben liegt"
      ]
     ],
     "bild": {

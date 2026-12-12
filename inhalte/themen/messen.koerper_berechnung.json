@@ -291,6 +291,10 @@
      [
       "Flächenpaar",
       "zwei gegenüberliegende, gleich große Flächen"
+     ],
+     [
+      "a, b, c",
+      "Länge, Breite und Höhe des Quaders. Damit ist O = 2 · a · b + 2 · a · c + 2 · b · c."
      ]
     ],
     "bild": {
@@ -479,7 +483,7 @@
    {
     "lernziel": "zusammengesetzt",
     "titel": "Zusammengesetzte Körper",
-    "regel": "Einzeloberflächen addieren, dann ⟦jede Berührfläche zweimal⟧ abziehen.",
+    "regel": "Einzeloberflächen addieren, dann ⟦jede Berührfläche zweimal⟧ abziehen. Wird etwas herausgesägt oder durchgebohrt, fallen außen Flächen weg und innen kommen neue dazu: Zähle beide.",
     "schritte": [
      {
       "text": "Jeder Würfel hat 6 Quadrate zu 1 cm²: zusammen 18."

@@ -276,6 +276,10 @@
      [
       "Produkt",
       "das Ergebnis einer Malrechnung"
+     ],
+     [
+      "=120/A2",
+      "eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht"
      ]
     ],
     "fehler_bild": {
@@ -516,6 +520,10 @@
      [
       "y = 12 : x",
       "die Länge, wenn die Breite x ist"
+     ],
+     [
+      "FE",
+      "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
      ]
     ]
    },

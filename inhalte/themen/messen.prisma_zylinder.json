@@ -63,6 +63,14 @@
      [
       "Körperhöhe h",
       "Abstand der beiden Grundflächen"
+     ],
+     [
+      "Querschnitt",
+      "die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G"
+     ],
+     [
+      "Katheten",
+      "die beiden Seiten am rechten Winkel eines Dreiecks"
      ]
     ],
     "bild": {
@@ -1430,6 +1438,10 @@
      [
       "Höhe h",
       "senkrechter Abstand von Grund- und Deckfläche, nicht die schräge Kante"
+     ],
+     [
+      "h_D",
+      "die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h"
      ]
     ],
     "regel": "Auch für schiefe Prismen und Zylinder gilt ⟦V = G · h⟧. h ist der senkrechte Abstand der beiden Grundflächen, nicht die Länge der schrägen Kante.",

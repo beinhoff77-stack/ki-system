@@ -1956,8 +1956,8 @@
       ],
       [
        "2. P.",
-       "istī",
-       "istis"
+       "īstī",
+       "īstis"
       ],
       [
        "3. P.",
@@ -1994,7 +1994,7 @@
     "L18 G1 F (Inf. Perf.)",
     "L10 G2 S (is, ea, id)"
    ],
-   "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Abweichung zwischen Buchstellen: Grammatikteil S.226 hat istī / istis (Runde 5, 9.12.2026, sicher); der Anhang S.249 (9.2.3 īre) hat īstī / īstis und bleibt unverändert, siehe band1/formen/band1_formen_buch_konsens.json, Tabelle 9.2.3.]"
+   "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Runde 8 (12.12.2026, Druckbild S.226, zwei Lesungen, hoch): Grammatikteil S.226 druckt īstī / īstis (Tabelle īre - Perfekt, 2. P.); der Anhang S.249 (9.2.3 īre) druckt ebenso īstī / īstis: Grammatikteil und Anhang drucken gleich, keine Abweichung. Der frühere Vermerk (Runde 5), S.226 habe istī / istis, beruhte auf einer Lesung ohne Bildbeleg und ist berichtigt. Randkasten 'eo, is, ii': Runde 8 las ihn als Zusatzfund ohne Längenzeichen (eo, is, ii); Datei-Regel führt weiter eō, is, iī, da keine Zwei-Lesungen-Entscheidung vorliegt (Restliste).]"
   },
   {
    "lektion": 21,
@@ -2705,7 +2705,7 @@
      "de": "Aeneas kam nach Italien, weil er ein neues Troja gründen wollte."
     },
     {
-     "lat": "Aenēās, dum umbrās spectat, Didōnem cōnspexit.",
+     "lat": "Aenēās, dum umbrās spectat, Didōnem cōnspēxit.",
      "de": "Während Aeneas die Schatten betrachtete, erblickte er Dido."
     },
     {
@@ -2728,7 +2728,8 @@
     "Subjunktionen (Verweis T7)",
     "Verweis L24 Ü3"
    ],
-   "unsicher": "Kleine Kästen am Rand teilweise nur grob gelesen; Beispiel dum umbrās spectat… sinngemäß korrekt."
+   "unsicher": "Kleine Kästen am Rand teilweise nur grob gelesen; Beispiel dum umbrās spectat… sinngemäß korrekt. Runde 8 (S.235, Druckbild, zwei Lesungen): Der Satz mit cōnspēxit steht auf S.235 (seite_bis); cōnspēxit am Druck bestätigt. Dīdōnem im Satz: Datei Didōnem, vom Prüfer nicht entschieden (Restliste).",
+   "seite_bis": 235
   },
   {
    "lektion": 24,

@@ -1539,7 +1539,7 @@
    "schritt": "G1 S",
    "titel": "Dativ als Objekt",
    "seite": "192-193",
-   "regel": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. narrāre: Sevērus amīcīs fābulam narrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
+   "regel": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. nārrāre: Sevērus amīcīs fābulam nārrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
    "formen": [],
    "buchbeispiele_kurz": [
     {
@@ -1547,7 +1547,7 @@
      "de": "Der Sklave gehorcht dem Herrn."
     },
     {
-     "lat": "Sevērus amīcīs fābulam narrat.",
+     "lat": "Sevērus amīcīs fābulam nārrat.",
      "de": "Severus erzählt den Freunden eine Geschichte."
     }
    ],
@@ -1847,7 +1847,7 @@
    "schritt": "G2 F",
    "titel": "Substantiv: Der Basisteil in der kons. Deklination (Stamm)",
    "seite": "195",
-   "regel": "Bei vielen Substantiven der kons. Deklination unterscheidet sich der Nom. Sg. vom Basisteil. Um zu wissen, wo man die Endungen anfügt, muss man den Basisteil (Stamm) kennen. Daher lernt man den Genitiv mit: adulēscēns, aber adulēscent-is; senex, aber sen-is. Bei einigen Substantiven der kons. Deklination findet sich im Gen. Pl. zusätzlich ein -i-: adulēscēns (Nom. Sg.) -> adulēscentium (Gen. Pl.). Dies ist im Wortschatz angegeben: adulēscēns, adulēscentis m; Gen. Pl.: adulēscentium – der Jugendliche, der junge Mann. Lerntipp: senex, sen-is, m -> kons. Dekl.; signum, signī, n -> o-Dekl. Ab jetzt immer in der Lernform lernen: Nom. Sg., Gen. Sg., Genus; damit kann man das Substantiv eindeutig einer Deklination zuordnen und weiß, wo die Endung anzufügen ist.",
+   "regel": "Bei vielen Substantiven der kons. Deklination unterscheidet sich der Nom. Sg. vom Basisteil. Um zu wissen, wo man die Endungen anfügt, muss man den Basisteil (Stamm) kennen. Daher lernt man den Genitiv mit: adulēscēns, aber adulēscent-is; senex, aber sen-is. Bei einigen Substantiven der kons. Deklination findet sich im Gen. Pl. zusätzlich ein -i-: adulēscēns (Nom. Sg.) -> adulēscentium (Gen. Pl.). Dies ist im Wortschatz angegeben: adulēscēns, adulēscentis m; Gen. Pl.: adulēscentium – der Jugendliche, der junge Mann. Lerntipp: senex, sen-is, m -> kons. Dekl.; sīgnum, sīgnī, n -> o-Dekl. Ab jetzt immer in der Lernform lernen: Nom. Sg., Gen. Sg., Genus; damit kann man das Substantiv eindeutig einer Deklination zuordnen und weiß, wo die Endung anzufügen ist.",
    "formen": [
     {
      "titel": "senex – kons. Deklination",

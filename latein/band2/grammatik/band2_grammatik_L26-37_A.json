@@ -852,7 +852,7 @@
    "schritt": "G2 F",
    "titel": "Numeralia 11–2000",
    "seite": 196,
-   "regel": "Die Zahlen von eins bis zwölf sind schon bekannt; die übrigen werden wie elf und zwölf durch Zusammensetzungen gebildet. 11–19: Zahlen 11 bis 17 mit dem Baustein -decim (Kardinalzahlen) bzw. -decimus, -a, -um (Ordinalzahlen): quattuor-decim '14', quīntus decimus, -a, -um 'der 15.'. Alle Zahlen mit Endziffer 8 und 9 werden gebildet, indem vom nächsthöheren Zehner abgezogen wird: duo-dē-vīgintī ('zwei weg von 20') '18'. Lerntipp: -decim – Baustein für die Zehner von decem '10' abgeleitet. 20–99: Zahlen von 20 bis 97 enden außer vīgintī '20' mit dem Baustein -gintā (Kardinalzahlen) bzw. -cēsimus/-gēsimus, -a, -um (Ordinalzahlen): trī-gintā '30', octō-gēsimus, -a, -um 'der 80.'. 100–2000: Kardinalzahlen 100 bis 199 mit dem Baustein -centum; 200 bis 999 mit -centī/-gentī, -ae, -a; Ordinalzahlen 100 bis 999 mit -centēsimus/-gentēsimus, -a, -um: ses-centī, -ae, -a '600'; nōn-gentēsimus, -a, -um 'der 900.'. Randhinweis (!): bei den Hundertern werden außer centum '100' auch die Kardinalzahlen dekliniert. Lerntipp: -centī/-gentī, -ae, -a: Baustein für die Hunderter von centum '100' abgeleitet. mille '1000' wird nur bei den Zahlen ab 2000 dekliniert: duo mīlia '2000', cum mille mīlitibus, aber cum duōbus mīlibus mīlitibus; duo mīlia trecentī undēsexāgintā mīlitēs '2359 Soldaten'.",
+   "regel": "Die Zahlen von eins bis zwölf sind schon bekannt; die übrigen werden wie elf und zwölf durch Zusammensetzungen gebildet. 11–19: Zahlen 11 bis 17 mit dem Baustein -decim (Kardinalzahlen) bzw. -decimus, -a, -um (Ordinalzahlen): quattuor-decim '14', quīntus decimus, -a, -um 'der 15.'. Alle Zahlen mit Endziffer 8 und 9 werden gebildet, indem vom nächsthöheren Zehner abgezogen wird: duo-dē-vīgintī ('zwei weg von 20') '18'. Lerntipp: -decim – Baustein für die Zehner von decem '10' abgeleitet. 20–99: Zahlen von 20 bis 97 enden außer vīgintī '20' mit dem Baustein -gintā (Kardinalzahlen) bzw. -cēsimus/-gēsimus, -a, -um (Ordinalzahlen): trī-gintā '30', octō-gēsimus, -a, -um 'der 80.'. 100–2000: Kardinalzahlen 100 bis 199 mit dem Baustein -centum; 200 bis 999 mit -centī/-gentī, -ae, -a; Ordinalzahlen 100 bis 999 mit -centēsimus/-gentēsimus, -a, -um: ses-centī, -ae, -a '600'; nōn-gentēsimus, -a, -um 'der 900.'. Randhinweis (!): bei den Hundertern werden außer centum '100' auch die Kardinalzahlen dekliniert. Lerntipp: -centī/-gentī, -ae, -a: Baustein für die Hunderter von centum '100' abgeleitet. mīlle '1000' wird nur bei den Zahlen ab 2000 dekliniert: duo mīlia '2000', cum mīlle mīlitibus, aber cum duōbus mīlibus mīlitibus; duo mīlia trecentī undēsexāgintā mīlitēs '2359 Soldaten'.",
    "formen": [
     {
      "titel": "Zahlen 11–19",
@@ -1056,7 +1056,7 @@
       [
        "M",
        "1000",
-       "mille",
+       "mīlle",
        "mīllēsimus, -a, -um"
       ],
       [
@@ -1093,14 +1093,15 @@
     },
     {
      "art": "uebersetzen",
-     "text": "Zahlen übersetzen; mille/mīlia richtig deklinieren"
+     "text": "Zahlen übersetzen; mīlle/mīlia richtig deklinieren"
     }
    ],
    "voraussetzungen": [
     "Zahlen 1–12",
     "a-/o-Deklination"
    ],
-   "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...) [Runde 5 (9.12.2026): so gedruckt, vermutlicher Druckfehler: „cum duōbus mīlibus mīlitibus“ (in der Regel unverändert übernommen). Außerdem so gedruckt: Überschrift „11–19“, Text „11 bis 17“.]"
+   "unsicher": "Tabellenzeile 'XVII 17 septendecim' im Buch (n hervorgehoben); undēvīgintī/duodēvīgintī wie gedruckt; Tabellenzeile 'XX–XXI' wie gedruckt. Zeile 'XIII' im Buch 'trēdecim' mit Längenzeichen; Zeilen XXX und folgende teils vereinzelt – nur ausgewählte Zeilen im Buch (XXI, XXIX, XXX, XL...) [Runde 5 (9.12.2026): so gedruckt, vermutlicher Druckfehler: „cum duōbus mīlibus mīlitibus“ (in der Regel unverändert übernommen). Außerdem so gedruckt: Überschrift „11–19“, Text „11 bis 17“.]",
+   "seite_bis": 197
   },
   {
    "lektion": 30,
@@ -1365,11 +1366,11 @@
    "formen": [],
    "buchbeispiele_kurz": [
     {
-     "lat": "Scīmus urbēs ā Graecīs in Ītaliā aedificātās esse.",
+     "lat": "Scīmus urbēs ā Graecīs in Italiā aedificātās esse.",
      "de": "Wir wissen, dass Städte von den Griechen in Italien erbaut worden sind."
     },
     {
-     "lat": "Iam Rōmānī scīvērunt urbēs ā Graecīs in Ītaliā aedificātās esse.",
+     "lat": "Iam Rōmānī scīvērunt urbēs ā Graecīs in Italiā aedificātās esse.",
      "de": "Schon die Römer wussten, dass Städte von den Griechen in Italien erbaut worden waren."
     }
    ],
@@ -2213,7 +2214,7 @@
    "formen": [],
    "buchbeispiele_kurz": [
     {
-     "lat": "Īnferī Tartarum relinquerent, nisi Plūtō eōs retinēret.",
+     "lat": "Īnferī Tartarum relinquerent, nisī Plūtō eōs retinēret.",
      "de": "Die Bewohner der Unterwelt würden den Tartaros verlassen, wenn Pluto sie nicht festhielte."
     }
    ],
@@ -2454,11 +2455,11 @@
    "formen": [],
    "buchbeispiele_kurz": [
     {
-     "lat": "Iūppiter partēs mundī nōn sibi et duōbus frātribus tribuisset, nisi Sāturnum vīcisset.",
+     "lat": "Iūppiter partēs mundī nōn sibi et duōbus frātribus tribuisset, nisī Sāturnum vīcisset.",
      "de": "Jupiter hätte die Teile der Welt nicht sich und seinen zwei Brüdern zugeteilt, wenn er nicht Saturn besiegt hätte."
     },
     {
-     "lat": "Plūtō īnferōs nōn regeret, nisi Iūppiter Sāturnum vīcisset.",
+     "lat": "Plūtō īnferōs nōn regeret, nisī Iūppiter Sāturnum vīcisset.",
      "de": "Pluto würde nicht die Unterwelt beherrschen, wenn Jupiter nicht Saturn besiegt hätte."
     }
    ],
@@ -2483,7 +2484,7 @@
    "schritt": "G2 F",
    "titel": "Verb: Konjunktiv Plusquamperfekt (Aktiv; Sonderkonjugationen; Passiv)",
    "seite": 213,
-   "regel": "Konjunktiv Plusquamperfekt Aktiv: wird gebildet, indem an den Perfektstamm das Moduszeichen -isse- und die Personalendungen -m, -s, -t, -mus, -tis, -nt angefügt werden (vocāv- + -isse- + -t). Gilt für alle Perfektbildungen (v-Perfekt, u-Perfekt, s-Perfekt, Reduplikationsperfekt, Dehnungsperfekt, Perfekt ohne Veränderung: monu-isse-m, mis-isse-m, cucurr-isse-m, ēg-isse-m, dēfend-isse-m). Auch die Sonderkonjugationen bilden den Konjunktiv Plusquamperfekt so (esse: fu-isse-m; posse: potu-isse-m; velle: voluissem; nōlle: nōluissem; mālle: māluissem; īre: īssem). Lerntipp: audīvisse-m, fuisse-m – immer gilt: Konjunktiv Plusquamperfekt = Inf. Perf. Akt. + Personalendung. Konjunktiv Plusquamperfekt Passiv (S.214): wird mit dem PPP und einer Form von esse im Konjunktiv Imperfekt gebildet. Lerntipp: vocātus esset – Konjunktiv Plusquamperfekt Passiv = PPP + Konj. Imperf. von esse. Geschafft! (S.214): Die drei Modi (Aussageformen; Sg. Modus): Indikativ (Wirklichkeitsform): Neptūnus marī imperat. – 'Neptun herrscht über das Meer.'; Imperativ (Befehlsform): Neptūnum colite! – 'Verehrt Neptun!'; Konjunktiv (Möglichkeitsform): Sī Neptūnus homō esset, marī nōn imperāret. – 'Wenn Neptun ein Mensch wäre, herrschte/würde er nicht über das Meer herrschen.'",
+   "regel": "Konjunktiv Plusquamperfekt Aktiv: wird gebildet, indem an den Perfektstamm das Moduszeichen -isse- und die Personalendungen -m, -s, -t, -mus, -tis, -nt angefügt werden (vocāv- + -isse- + -t). Gilt für alle Perfektbildungen (v-Perfekt, u-Perfekt, s-Perfekt, Reduplikationsperfekt, Dehnungsperfekt, Perfekt ohne Veränderung: monu-isse-m, mīs-isse-m, cucurr-isse-m, ēg-isse-m, dēfend-isse-m). Auch die Sonderkonjugationen bilden den Konjunktiv Plusquamperfekt so (esse: fu-isse-m; posse: potu-isse-m; velle: voluissem; nōlle: nōluissem; mālle: māluissem; īre: īssem). Lerntipp: audīvisse-m, fuisse-m – immer gilt: Konjunktiv Plusquamperfekt = Inf. Perf. Akt. + Personalendung. Konjunktiv Plusquamperfekt Passiv (S.214): wird mit dem PPP und einer Form von esse im Konjunktiv Imperfekt gebildet. Lerntipp: vocātus esset – Konjunktiv Plusquamperfekt Passiv = PPP + Konj. Imperf. von esse. Geschafft! (S.214): Die drei Modi (Aussageformen; Sg. Modus): Indikativ (Wirklichkeitsform): Neptūnus marī imperat. – 'Neptun herrscht über das Meer.'; Imperativ (Befehlsform): Neptūnum colite! – 'Verehrt Neptun!'; Konjunktiv (Möglichkeitsform): Sī Neptūnus homō esset, marī nōn imperāret. – 'Wenn Neptun ein Mensch wäre, herrschte/würde er nicht über das Meer herrschen.'",
    "formen": [
     {
      "titel": "Konjunktiv Plusquamperfekt Aktiv, v-Perfekt (vocāre)",
@@ -2530,7 +2531,7 @@
      "zeilen": [
       [
        "monu-isse-m",
-       "mis-isse-m",
+       "mīs-isse-m",
        "cucurr-isse-m",
        "ēg-isse-m",
        "dēfend-isse-m"

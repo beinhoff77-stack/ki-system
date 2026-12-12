@@ -970,7 +970,7 @@
    "schritt": "G1 F",
    "titel": "Verb: Perfektpräsentien",
    "seite": 165,
-   "regel": "Einige Verben treten nur im Perfektstamm auf, haben aber Präsensbedeutung: meminisse = sich erinnern, ōdisse = hassen. Sie heißen Perfektpräsentien. Bei einigen Verben beschreibt der Präsensstamm den Beginn eines Vorgangs, der Perfektstamm das Ergebnis; daher bieten sich im Deutschen oft unterschiedliche Übersetzungen an. Übersetzung der Tempora: Perfekt = Präsens (memini = ich erinnere mich); Plusquamperfekt = Imperfekt (memineram = ich erinnerte mich); Futur II = Futur I (meminerō = ich werde mich erinnern). Randkasten: Inf. Perf. meminisse, 1. P. Sg. Perf. meminī – die Stammformen bestehen nur aus Formen des Perfektstammes.",
+   "regel": "Einige Verben treten nur im Perfektstamm auf, haben aber Präsensbedeutung: meminisse = sich erinnern, ōdisse = hassen. Sie heißen Perfektpräsentien. Bei einigen Verben beschreibt der Präsensstamm den Beginn eines Vorgangs, der Perfektstamm das Ergebnis; daher bieten sich im Deutschen oft unterschiedliche Übersetzungen an. Übersetzung der Tempora: Perfekt = Präsens (meminī = ich erinnere mich); Plusquamperfekt = Imperfekt (memineram = ich erinnerte mich); Futur II = Futur I (meminerō = ich werde mich erinnern). Randkasten: Inf. Perf. meminisse, 1. P. Sg. Perf. meminī – die Stammformen bestehen nur aus Formen des Perfektstammes.",
    "formen": [
     {
      "titel": "Perfektstamm mit Präsensbedeutung",
@@ -1013,7 +1013,7 @@
    ],
    "buchbeispiele_kurz": [
     {
-     "lat": "memini",
+     "lat": "meminī",
      "de": "ich erinnere mich"
     },
     {
@@ -1131,7 +1131,7 @@
    "schritt": "G2 S",
    "titel": "Konjunktiv im Nebensatz: Relativsätze",
    "seite": 168,
-   "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
+   "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeo, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
    "formen": [
     {
      "titel": "Wendungen mit konsekutivem Relativsatz",

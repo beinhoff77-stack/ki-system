@@ -1,8 +1,8 @@
-# Auffälligkeiten des Buchs (Adeamus! Ausgabe C, Band 1–3) – Stand 11.12.2026
+# Auffälligkeiten des Buchs (Adeamus! Ausgabe C, Band 1–3) – Stand 12.12.2026
 
-Fakten (was am Druckbild gelesen wurde) stehen in „stellen“ mit Beleg-Runde und dem Vermerk am_druck_geprueft (true = am Druckbild belegt; false = nur in unserer Datei, am Druck nicht geprüft; null = nur Helferlesung, keine Streitfall-Runde). Vermutungen stehen im Feld „vermutung“. empfehlung_fuer_app bleibt leer (entscheidet der Projektleiter). sprachlich_ueblich ist nur gefüllt, wo es sicher ist, sonst „unbekannt“. Band 1 wurde am Druckbild nur in der Allgemeinen Ausgabe geprüft (Runde 1 und 6), nicht in Ausgabe C.
+Fakten (was am Druckbild gelesen wurde) stehen in „stellen“ mit Beleg-Runde und dem Vermerk am_druck_geprueft (true = am Druckbild belegt; false = nur in unserer Datei, am Druck nicht geprüft; null = nur Helferlesung, keine Streitfall-Runde). Vermutungen stehen im Feld „vermutung“. empfehlung_fuer_app bleibt leer (entscheidet der Projektleiter). sprachlich_ueblich ist nur gefüllt, wo es sicher ist, sonst „unbekannt“. Band 1 wurde am Druckbild nur in der Allgemeinen Ausgabe geprüft (Runde 1 und 6), nicht in Ausgabe C. Neu in Fassung 12.12.2026: Gruppe E „uneinheitliche Schreibung innerhalb des Buchs: Grammatikteil gegen Wortschatz/Anhang“ (am Druckbild in Runde 8 gelesen: die Grammatikstelle; die Vergleichsstelle in Wortschatz/Anhang stammt aus dem als geprüft geführten Material und ist mit „nein (Referenzmaterial, nicht eigens gelesen)“ gekennzeichnet). Das Feld status gibt es nur an erledigten Einträgen (AUF-B05).
 
-Zählung: 13 vermutete Druckfehler, 10 Stellen mit bandabweichender Schreibung, 4 Darstellungsfragen unserer Dateien, 5 Gruppen verschiedener Wörter (kein Befund); zusammen 32 Einträge. Maschinenlesbar: buch_auffaelligkeiten.json.
+Zählung: 13 vermutete Druckfehler, 10 Stellen mit bandabweichender Schreibung (davon 1 erledigt: AUF-B05), 4 Darstellungsfragen unserer Dateien, 5 Gruppen verschiedener Wörter (kein Befund), 10 Fälle uneinheitlicher Schreibung innerhalb des Buchs (Grammatikteil gegen Wortschatz/Anhang, Gruppe E); zusammen 42 Einträge. Maschinenlesbar: buch_auffaelligkeiten.json.
 
 
 ## A. Vermutete Druckfehler
@@ -242,18 +242,19 @@ Zählung: 13 vermutete Druckfehler, 10 Stellen mit bandabweichender Schreibung, 
 - sprachlich üblich: unbekannt
 - empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
 
-### AUF-B05 – īre: Perfekt 2. P. īstī/īstis gegen istī/istis
+### AUF-B05 – īre: Perfekt 2. P. īstī/īstis – Grammatikteil S.226 und Anhang S.249 drucken gleich (erledigt)
 
 | Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
 |---|---|---|---|---|---|---|
-| 1 | 226 | L21 G2 F, Sonderkonjugation īre, Perfekt | G-B1-L21-G2F | istī / istis (istī mit Strich auf ī, istis ohne) | ja | Runde 5 Nr.6 (sicher) |
+| 1 | 226 | L21 G2 F, Sonderkonjugation īre, Perfekt | G-B1-L21-G2F | īstī / īstis (Strich über erstem ī, zweites i mit Punkt) | ja | streitfaelle_runde8_band1_2.md Nr.6 und Zusatzfund a (zwei Lesungen, hoch); die frühere Lesung "istī / istis" (Runde 5 Nr.6) ist damit berichtigt |
 | 1 | 249 | Anhang 9.2.3 īre, Perfekt | band1_formen_buch_konsens.json, Tabelle 9.2.3 | īstī / īstis; Inf. Perf. īsse | ja | Runde 2 Nr.1a–c (sicher) |
 
-- unsere Führung: beide wie gedruckt; Vermerk an beiden Stellen
-- Vermutung: Beide Schreibungen stehen im selben Band 1 (Allgemeine Ausgabe).
+- unsere Führung: beide wie gedruckt (īstī / īstis); Datei an S.226 in Feinarbeit 8 berichtigt, Vermerk (unsicher) an L21 G2 F angepasst
+- Vermutung: Früher als Abweichung geführt; mit Runde 8 erledigt: Grammatikteil und Anhang drucken gleich.
 - Sicherheit am Druck: sicher
 - sprachlich üblich: unbekannt
 - empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+- Status: erledigt (12.12.2026, Runde 8)
 
 ### AUF-B06 – tangere: Perfekt tétigī gegen tetigī
 
@@ -452,5 +453,148 @@ Zählung: 13 vermutete Druckfehler, 10 Stellen mit bandabweichender Schreibung, 
 - unsere Führung: wie gedruckt
 - Vermutung: zwei verschiedene Verben
 - Sicherheit am Druck: sicher (B3)
+- sprachlich üblich: unbekannt
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+
+## E. Uneinheitliche Schreibung innerhalb des Buchs: Grammatikteil gegen Wortschatz/Anhang
+
+### AUF-E01 – Genus Verbi: Grammatikteil ohne Strich auf ī, Anhang verbī mit Strich
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 2 | 188 | Grammatik L27 G1 S, Punkt 2 (fett) | G-B2-L27-G1S (kann[0].text, regel) | Genus Verbi (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.8-9 (zwei Lesungen, hoch) |
+| 2 | 233 | Geschafft-Kasten L45 | G-B2-L45-Geschafft (kann[0].text, regel) | Genus Verbi: Aktiv, Passiv (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.32-33 (zwei Lesungen, hoch) |
+| 1 | 240 | Anhang 1 Substantive, o-Dekl., Gen. Sg. | band1_formen_buch_konsens.json S.240 | verbī | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie Grammatikteil gedruckt (Verbi)
+- Vermutung: Fachbegriff im Grammatikteil ohne Längenzeichen; der Anhang markiert die Form (Gen. Sg. verbī). Vermutung: Fachbegriffe werden im Grammatikteil nicht mit Längenzeichen gesetzt.
+- Sicherheit am Druck: sicher (Grammatikstellen); Anhang-Beleg nicht eigens gelesen
+- sprachlich üblich: Genus verbī (Gen. Sg. von verbum, ī lang)
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E02 – Participium coniunctum: Grammatikteil ohne Strich auf ū, Wortschatz coniūnctum
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 2 | 202 | Grammatik L32 G1 S, Überschrift und Fließtext | G-B2-L32-G1S (titel, regel, kann[0].text) | Participium coniunctum (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.19-21 (zwei Lesungen, hoch) |
+| 2 | 203 | Grammatik L32 G2 S, Überschrift | G-B2-L32-G2S (titel) | Participium coniunctum (PC): Adverbiale (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.22 (zwei Lesungen, hoch) |
+| 2 | 227 | Grammatik L43 WH S | G-B2-L43-WHS (regel) | Participium coniunctum (PC) (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.30 (zwei Lesungen, hoch) |
+| 2 | 230 | Grammatik L44 Geschafft | G-B2-L44-Geschafft (regel) | Participium coniunctum (PC) (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.31 (zwei Lesungen, hoch) |
+| 2 | 168 | Wortschatz L38, coniungere | W-B2-L38-28 | coniungere, coniungō, coniūnxī, coniūnctum | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle (Wortschatz); der Prüfer von Runde 8 hat sie nicht nachgesehen ("ob das Buch dort so druckt, wurde nicht nachgesehen") |
+
+- unsere Führung: Datei wie gedruckt (Grammatik coniunctum, Wortschatz coniūnctum)
+- Vermutung: Das PPP im Wortschatz trägt ū, der Fachbegriff in der Grammatik nicht; ob der Wortschatz-Druck selbst so lautet, ist offen (Restliste).
+- Sicherheit am Druck: sicher (Grammatikstellen, 6 Zeilen); Wortschatz nicht nachgesehen
+- sprachlich üblich: coniūnctum (ū lang, PPP von coniungere)
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E03 – nōn-gentēsimus (Grammatik, Punkt 5) gegen nongentēsimus (Tabelle und Anhang)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 2 | 197 | Grammatik L29 G2 F, Punkt 5 (Beispiel "der 900.") | G-B2-L29-G2F (regel) | nōn-gentēsimus (ō und ē mit Strich) | ja | streitfaelle_runde8_band1_2.md Nr.16 (zwei Lesungen, hoch; Datei war S.196) |
+| 2 | 197 | Grammatik L29 G2 F, Tabelle 100–2000, darunter | G-B2-L29-G2F (formen[2]) | nongentī / nongentēsimus (ohne Strich) | ja | streitfaelle_runde8_band1_2.md Nr.16 (Bemerkung: Tabelle darunter ohne Strich) |
+| 2 | 247 | Anhang 4.2 Numeralia 1–2000, DCCCC | band2_formen_buch_konsens.json S.247 | nongentēsimus | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie gedruckt (Regel nōn-gentēsimus, Tabelle nongentēsimus)
+- Vermutung: Innerhalb derselben Grammatikseite zwei Schreibungen; Anhang wie die Tabelle.
+- Sicherheit am Druck: sicher (Grammatikseite); Anhang nicht eigens gelesen
+- sprachlich üblich: unbekannt
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E04 – cōnspēxit/cōnspēxisset (Grammatikteil) gegen cōnspexī (Anhang)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 1 | 235 | Grammatik L24 G1 S, Kasten oben: "Dīdōnem cōnspēxit." | G-B1-L24-G1S (buchbeispiele_kurz[1].lat) | cōnspēxit (ē und ō mit Strich) | ja | streitfaelle_runde8_band1_2.md Nr.7 (zwei Lesungen, hoch); Datei war cōnspexit und S.234, geändert in Feinarbeit 8 |
+| 2 | 215 | Grammatik L37 G1 S, Beispielsatz und Erklärtext Punkt 2 | G-B2-L37-G1S (regel) | cōnspēxit (ē mit Strich), zweimal | ja | streitfaelle_runde8_band1_2.md Nr.28 (zwei Lesungen, hoch) |
+| 2 | 219 | Grammatik L39 G1 S, Beispielsatz | G-B2-L39-G1S (buchbeispiele_kurz[0].lat) | cōnspēxisset (ē mit Strich) | ja | streitfaelle_runde8_band1_2.md Nr.29 (zwei Lesungen, hoch) |
+| 2 | 266 | Anhang Stammformen Nr.98 | band2_formen_buch_konsens.json, Stammformen S.266 | cōnspexī (e ohne Strich) | ja | Runde 6 Band 1/2, T2-4 (sicher); siehe AUF-B01 |
+| 3 | 204 | Anhang Stammformen cōnspicere | band3_formen_buch_konsens.json, Stammformen S.204 | cōnspexī (ebenso dēspexī, perspexī, prōspexī, respexī) | ja | Runde 6 Band 3, T1-9/17 (sicher); siehe AUF-B01 |
+| 1 | 166 | Wortschatz L15, Kasten | W-B1-L15-19 | cōnspicere, cōnspiciō, cōnspēxī | ja | Runde 6 Band 1/2, T1-9 (sicher); siehe AUF-B01 |
+
+- unsere Führung: Datei wie gedruckt (Grammatik cōnspēxit/cōnspēxisset, Anhang cōnspexī)
+- Vermutung: Grammatikteil (Band 1 und 2) und Wortschatz Band 1 drucken ē, der Anhang (Band 2 und 3) e. Verwandt mit AUF-B01.
+- Sicherheit am Druck: sicher
+- sprachlich üblich: unbekannt
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E05 – māximus, māximē (Grammatik Band 3) gegen maximus/maximē (Anhang, Wortschatz)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 139 | Grammatik L52 G1 F, Tabelle Superlativ und Adverbien | G-B3-L52-G1F (formen[0].zeilen[2][4] māximus; formen[1].zeilen[2][4] māximē) | māximus (ā), māximē (ā, ē) | ja | streitfaelle_runde8_band3.md Nr.3-4 (zwei Lesungen, hoch) |
+| 3 | 177 | Anhang 2.4 Unregelmäßige Komparation | band3_formen_buch_konsens.json S.177 | maximus (ohne ā) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+| 2 | 160 | Wortschatz L31, māximē | W-B2-L31-24 | maximē (ohne ā) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie Grammatikteil gedruckt (māximus, māximē)
+- Vermutung: Grammatikteil setzt ā als Lernhilfe, Anhang und Wortschatz nicht. Vermutung, nicht bewiesen.
+- Sicherheit am Druck: sicher (Grammatikstellen)
+- sprachlich üblich: unbekannt
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E06 – magnam (Grammatik Band 3, ohne ā) gegen māgnā/māgnus sonst
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 153 | Grammatik L59 G2 F, Beispielsatz 3 "Mīlitēs Claudiō magnam praedam pollicitō libenter pāruērunt." | G-B3-L59-G2F (buchbeispiele_kurz[2].lat) | magnam (kein Zeichen) | ja | streitfaelle_runde8_band3.md Nr.8 (zwei Lesungen, hoch) |
+| 1 | 162 | Wortschatz L11, Wendung māgnā vōce | W-B1-L11-06 | māgnā (ā) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie gedruckt (magnam)
+- Vermutung: Im selben Grammatikteil steht māgnam sonst vier Mal mit ā; hier ohne. Vermutung: Auslassung im Druck.
+- Sicherheit am Druck: sicher (Grammatikstelle)
+- sprachlich üblich: unbekannt
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E07 – auctoris (Dativus auctoris, Grammatik Band 3, ohne ō) gegen auctōris (Wortschatz)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 161 | Grammatik L63 G1 S, "Dativ des Urhebers (Dativus auctoris)" | G-B3-L63-G1S (regel) | auctoris (kein Zeichen) | ja | streitfaelle_runde8_band3.md Nr.9 (zwei Lesungen, hoch) |
+| 1 | 157 | Wortschatz L7, auctor, auctōris m | W-B1-L07-18 | auctōris (ō) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie gedruckt (auctoris)
+- Vermutung: Fachbegriff im Grammatikteil ohne Zeichen; der Wortschatz markiert den Gen. Sg.
+- Sicherheit am Druck: sicher (Grammatikstelle)
+- sprachlich üblich: auctōris (ō lang)
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E08 – sic (Lerntipp Grammatik Band 3, ohne Zeichen) gegen sīc (Wortschatz)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 168 | Grammatik L66 G2 S, Lerntipp rechts "adeo, ita, sic, talis, tam, tantus" | G-B3-L66-G2S (regel) | adeo, ita, sic, … (alle ohne Zeichen) | ja | streitfaelle_runde8_band3.md Nr.12 und Zusatzbefund (zwei Lesungen, hoch); adeō in der Datei in Feinarbeit 8 zu adeo geändert |
+| 1 | 169 | Wortschatz L17, sīc | W-B1-L17-14 | sīc | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie gedruckt (sic, adeo)
+- Vermutung: Lerntipp-Kasten setzt keine Längenzeichen; der Wortschatz markiert sīc.
+- Sicherheit am Druck: sicher (Grammatikstelle)
+- sprachlich üblich: sīc (ī lang)
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E09 – inīquē (Grammatik Band 3) gegen inīque (Wortschatz)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 138 | Grammatik L51 G2 F, Beispielsatz im Kasten "Rōmānī inīquē et crūdēliter ēgērunt." | G-B3-L51-G2Fa (buchbeispiele_kurz[0].lat) | inīquē (ī, ē) | ja | streitfaelle_runde8_band3.md Nr.1 (zwei Lesungen, hoch) |
+| 3 | 112 | Wortschatz L51, Wendung inīque ferre | W-B3-L51-03 | inīque ferre (e ohne Strich) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen; der Prüfer nennt den Wortschatz-Eintrag den Ausreißer |
+
+- unsere Führung: beide wie Datei; Wortschatz-Eintrag am Druck zu prüfen (Restliste)
+- Vermutung: Adverbien auf -ē tragen sonst den Strich; der Wortschatz weicht ab.
+- Sicherheit am Druck: sicher (Grammatikstelle); Wortschatz offen
+- sprachlich üblich: inīquē (Adverb auf -ē)
+- empfehlung_fuer_app: (leer, entscheidet der Projektleiter)
+
+### AUF-E10 – dēspēxeritis (Grammatik Band 3, ē) gegen dēspexī (Wortschatz, e)
+
+| Band | Seite | Stelle | Kennung | gedruckt / Datei | am Druck geprüft | Beleg |
+|---|---|---|---|---|---|---|
+| 3 | 150 | Grammatik L57 G1 S, Geschafft-Tabelle, Prohibitiv-Zeile | G-B3-L57-G1S (formen[0].zeilen[8][1]) | dēspēxeritis (ē, ē) | ja | streitfaelle_runde8_band3.md Nr.6 (zwei Lesungen, hoch; Datei S.149) |
+| 2 | 180 | Wortschatz L47, dēspicere | W-B2-L47-21 | dēspicere, dēspiciō, dēspexī, dēspectum (e ohne Strich) | nein (Referenzmaterial, nicht eigens gelesen) | Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen |
+
+- unsere Führung: Datei wie gedruckt (dēspēxeritis)
+- Vermutung: Gleiches Muster wie AUF-B01/E04: Grammatikteil mit ē, Wortschatz und Anhang mit e.
+- Sicherheit am Druck: sicher (Grammatikstelle)
 - sprachlich üblich: unbekannt
 - empfehlung_fuer_app: (leer, entscheidet der Projektleiter)

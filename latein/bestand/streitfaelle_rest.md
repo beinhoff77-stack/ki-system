@@ -42,3 +42,18 @@ Quellen: band3/pruefung/streitfaelle_runde6_band3.md (Band 3) und band1/pruefung
 Die 12 "nicht geprüften" Wortschatzstellen (Band 2 L27, L30, L32 ×2, L35 ×2, L36, L37, L38, L50; Band 1 L1 hīc, L7 intéllegō) und Band 1 L21 sinere sind am Druckbild zweimal gelesen: überall "Datei richtig". parĕre (Band 2 S.156) trägt ein Breve. Offen bleiben nur: trāns-Ellipse Band 3 S.114 (rein typografisch) und NcI/Ncl Band 3 S.206 (geführt als NcI laut Textebene).
 Impressum Band 1: Titelseite "Adeamus! 1 – Ausgabe C", ISBN 978-3-637-01921-8, 1. Auflage, 4. Druck 2026. "Allgemeine Ausgabe" ist nur der Name des Eintrags im Reader. Band 1 ist Ausgabe C.
 Hinweis des Prüfers, redīre gehöre zu Lektion 20: trifft nicht zu. Randverweis S.113 liegt in Lektion 21 (Seiten 112–115); Kennung W-B1-L21-09 stimmt.
+
+## Nachtrag 12.12., Runde 8 / Feinarbeit 8 (streitfaelle_runde8_band1_2.md, streitfaelle_runde8_band3.md)
+Offene Punkte nach der Einarbeitung der Runde 8. Fakten und Vermutungen getrennt.
+
+| Nr | Band | Seite | Stelle (Kennung) | Wert in unserer Datei | was fehlt |
+|---|---|---|---|---|---|
+| R16 | 3 | 112 | Wortschatz L51, inīque ferre, W-B3-L51-03 | inīque ferre (e ohne Strich) | Fakt: Grammatik S.138 druckt inīquē (zwei Lesungen, hoch). Offen: ob der Wortschatz am Druck inīque oder inīquē druckt (der Prüfer nennt den Wortschatz-Eintrag „den Ausreißer“, hat ihn aber nicht gelesen). |
+| R17 | 2 | 168 | Wortschatz L38, coniungere, W-B2-L38-28 | coniungere, coniungō, coniūnxī, coniūnctum | Fakt: Grammatik druckt „Participium coniunctum“ ohne ū (sechs Stellen, hoch). Offen: ob der Wortschatz coniūnctum mit ū druckt (vom Prüfer nicht nachgesehen). |
+| R18 | 1 | 226 | Grammatik L21 G2 F, Randkasten „eo, is, ii“ (Kennung G-B1-L21-G2F, Feld regel) | regel: „eō, is, iī“ (unverändert) | Fakt: Der Prüfer von Runde 8 vermerkt als Zusatzfund, das Buch drucke den Randkasten ohne Längenzeichen (eo, is, ii); keine Zwei-Lesungen-Tabelle, keine Sicherheitsangabe, Kasten klein gedruckt. Deshalb nicht geändert. Zu prüfen: zwei Lesungen am Druck. |
+| R19 | 1 | 235 | Grammatik L24 G1 S, Satz „Aenēās, dum umbrās spectat, Dīdōnem cōnspēxit.“ | Didōnem (ohne Strich auf ī) | Fakt: Der Prüfer zitiert den Satz mit Dīdōnem; im Befund steht aber nur der Strich auf ō und ē. Entschieden wurde nur cōnspēxit. Zu prüfen: ī in Dīdōnem. |
+| R20 | 1/2/3 | 235; 197; 140; 150 | Seitenangaben G-B1-L24-G1S, G-B2-L29-G2F, G-B3-L52-G2S, G-B3-L57-G1S | seite unverändert (234; 196; 139; 149), neues Feld seite_bis (235; 197; 140; 150) | Fakt: Satz/Abschnitt/Tabelle stehen am Druck auf der späteren Seite. Offen: auf welcher Seite der Schritt als Ganzes beginnt (nicht geprüft); seite kann bleiben oder auf die spätere Seite gesetzt werden. |
+| R21 | 3 | 153 | Grammatik L59 G2 F, cōnfīrmāvit | cōnfīrmāvit (geändert) | Sicherheit nur „mittel-hoch“ (fī-Ligatur; bei Reader-Zoom 8 ein Strich über dem i); Nachprüfung bei Gelegenheit. |
+| R22 | 1/2/3 | – | 298 Fälle „wahrscheinlich echte Formvariante“ (streitfaelle_runde8_offen.md, Abschnitt 4) | unverändert | nicht einzeln am Druck geprüft; Stichprobe der Prüfer auf den geöffneten Seiten: alle richtig. |
+| R23 | 2 | 197 | Grammatik L29 G2 F, undēsexāgintā | undēsexāgintā | Fakt: Buch druckt so (zwei Lesungen, hoch). Im geprüften Material (Wortschatz/Anhang) gibt es kein Gegenstück, daher keine Gruppe-E-Eintragung; kein Datei-Fehler. |
+

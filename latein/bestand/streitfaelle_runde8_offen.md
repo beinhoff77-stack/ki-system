@@ -1,5 +1,7 @@
 # Streitfälle Runde 8 (offen) – Längenzeichen-Abgleich der Grammatik gegen den geprüften Wortschatz (Teil B)
 
+**Stand 12.12.: Klassen „sehr wahrscheinlich“ und „möglich“ am Druckbild geprüft, Ergebnis siehe streitfaelle_runde8_band1_2.md und streitfaelle_runde8_band3.md (Einarbeitung: feinarbeit8_protokoll.md); die 298 Fälle „wahrscheinlich echte Formvariante“ sind NICHT einzeln geprüft (Stichprobe der Prüfer auf den geöffneten Seiten: alle richtig).** Ergebnis der Prüfung: von 44 Zeilen der Klassen „sehr wahrscheinlich Fehler“ (17) und „möglich“ (27) waren 22 Zeilen Fehler der Datei (berichtigt), 22 Zeilen sind Eigenheiten des Buchs (Datei richtig, Buch druckt so; erfasst in buch_auffaelligkeiten.json, Gruppe E). Der Satz „Nichts davon ist eingearbeitet“ unten gilt für den Stand vom Morgen des 12.12.; die Tabellen in Abschnitt 3 und 4 sind unverändert der damalige Stand (Zählung der Zeilen nach Einarbeitung: siehe feinarbeit8_protokoll.md, Abschnitt D).
+
 Stand 12.12.2026. Skripte: /home/claude/skripte/feinarbeit7/laengen_lib.py, laengen_pruefen.py, laengen_bericht.py, handurteile.py, laengen_ausgabe.py (python3 -I). Maschinenlesbar: streitfaelle_runde8_offen.json (alle Verdachtsfälle, Prüfumfang, Recall-Test).
 
 **Nichts davon ist eingearbeitet.** Alle Einträge sind Hinweise für die Prüfung am Druckbild; die Grammatikdateien stehen nach Teil A (Runde 7). Einschätzung = Urteil nach Handsortierung der Trefferliste, kein Beleg.

@@ -250,7 +250,7 @@
    "schritt": "G2 F",
    "titel": "Adverb",
    "seite": 138,
-   "regel": "Das Adverb gibt an, wie oder unter welchen Umständen etwas geschieht (hier: 'ungerecht, grausam'). Im Gegensatz zu Adjektiven ist das Adverb unveränderlich, hat also nur eine Form. Adverbien werden aus Adjektiven gebildet, indem an den Basisteil eine Endung angefügt wird: a-/o-Deklination: Basisteil + Endung -ē (iūstus -> iūst-ē; pulcher -> pulchr-ē). Kons. Deklination: Basisteil + Endung -iter (ācer, ācris, ācre -> ācr-iter). Die Adjektive auf -ns, -ntis fügen an den Basisteil nur -er an: dīligēns -> dīligent-er. Lerntipp: Bei dīligēns, Gen. dīligent-is erkennt man den Basisteil am Genitiv. Es gibt auch Adverbien, die nicht von Adjektiven gebildet werden: Sie beschreiben z. B. Zeit, Ort oder Art und Weise einer Verbalhandlung näher. Man lernt sie über den Wortschatz, z. B. hodiē, semper, ibi, vix, rursus.",
+   "regel": "Das Adverb gibt an, wie oder unter welchen Umständen etwas geschieht (hier: 'ungerecht, grausam'). Im Gegensatz zu Adjektiven ist das Adverb unveränderlich, hat also nur eine Form. Adverbien werden aus Adjektiven gebildet, indem an den Basisteil eine Endung angefügt wird: a-/o-Deklination: Basisteil + Endung -ē (iūstus -> iūst-ē; pulcher -> pulchr-ē). Kons. Deklination: Basisteil + Endung -iter (ācer, ācris, ācre -> ācr-iter). Die Adjektive auf -ns, -ntis fügen an den Basisteil nur -er an: dīligēns -> dīligent-er. Lerntipp: Bei dīligēns, Gen. dīligent-is erkennt man den Basisteil am Genitiv. Es gibt auch Adverbien, die nicht von Adjektiven gebildet werden: Sie beschreiben z. B. Zeit, Ort oder Art und Weise einer Verbalhandlung näher. Man lernt sie über den Wortschatz, z. B. hodiē, semper, ibi, vix, rūrsus.",
    "formen": [
     {
      "titel": "Adverbbildung a-/o-Dekl.",
@@ -361,7 +361,7 @@
    "schritt": "G1 F",
    "titel": "Adjektiv und Adverb: Unregelmäßige Komparation",
    "seite": 139,
-   "regel": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (magnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
+   "regel": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (māgnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
    "formen": [
     {
      "titel": "Adjektiv",
@@ -572,7 +572,8 @@
     "Komparativ (L51)",
     "Funktionen des Ablativs (Übersicht in Geschafft!)"
    ],
-   "unsicher": ""
+   "unsicher": "",
+   "seite_bis": 140
   },
   {
    "lektion": 53,
@@ -1339,7 +1340,8 @@
     "Optativ (L56)",
     "verneinter Imperativ (nōlī/nōlīte)"
    ],
-   "unsicher": "Die Geschafft!-Übersicht steht auf S.150 oben, hier dem Schritt zugeordnet. Das Beispiel '(Utinam) Omnia bene ēveniant!' wie gedruckt (Tabelle zeigt auf S.150 für Irrealis 'adiūvissem' mit Längenzeichen, 'adiuvārem' mit ā)."
+   "unsicher": "Die Geschafft!-Übersicht steht auf S.150 oben, hier dem Schritt zugeordnet. Das Beispiel '(Utinam) Omnia bene ēveniant!' wie gedruckt (Tabelle zeigt auf S.150 für Irrealis 'adiūvissem' mit Längenzeichen, 'adiuvārem' mit ā).",
+   "seite_bis": 150
   },
   {
    "lektion": 57,
@@ -1783,7 +1785,7 @@
    ],
    "buchbeispiele_kurz": [
     {
-     "lat": "Claudius praedam ingentem pollicēns animōs mīlitum cōnfirmāvit.",
+     "lat": "Claudius praedam ingentem pollicēns animōs mīlitum cōnfīrmāvit.",
      "de": "Claudius ermutigte die Soldaten, indem er gewaltige Beute versprach. (PPA, modaler Adverbialsatz, gleichzeitig)"
     },
     {
@@ -1814,7 +1816,7 @@
     "PC und Abl. abs.",
     "Deponentien (L58, L59 G1)"
    ],
-   "unsicher": "Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S.154 (Punkt 4), das Beispiel Claudius ratus sē Britanniam expūgnātūrum esse nāvem ascendit – 'Claudius bestieg das Schiff in dem Glauben, dass er Britannien erobern werde.'"
+   "unsicher": "Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S.154 (Punkt 4), das Beispiel Claudius ratus sē Britanniam expūgnātūrum esse nāvem ascendit – 'Claudius bestieg das Schiff in dem Glauben, dass er Britannien erobern werde.' Runde 8 (S.153, Druckbild, zwei Lesungen): cōnfīrmāvit mit ī gelesen; Sicherheit mittel-hoch (fī-Ligatur erschwert die Lesung; bei Reader-Zoom 8 liegt über dem i ein Strich, kein Punkt)."
   }
  ]
 }

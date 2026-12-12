@@ -1,6 +1,6 @@
 {
- "stand": "11.12.2026 (Feinarbeit 6)",
- "lesehinweis": "Fakten (was am Druckbild gelesen wurde) stehen in „stellen“ mit Beleg-Runde und dem Vermerk am_druck_geprueft (true = am Druckbild belegt; false = nur in unserer Datei, am Druck nicht geprüft; null = nur Helferlesung, keine Streitfall-Runde). Vermutungen stehen im Feld „vermutung“. empfehlung_fuer_app bleibt leer (entscheidet der Projektleiter). sprachlich_ueblich ist nur gefüllt, wo es sicher ist, sonst „unbekannt“. Band 1 wurde am Druckbild nur in der Allgemeinen Ausgabe geprüft (Runde 1 und 6), nicht in Ausgabe C.",
+ "stand": "12.12.2026 (Feinarbeit 8)",
+ "lesehinweis": "Fakten (was am Druckbild gelesen wurde) stehen in „stellen“ mit Beleg-Runde und dem Vermerk am_druck_geprueft (true = am Druckbild belegt; false = nur in unserer Datei, am Druck nicht geprüft; null = nur Helferlesung, keine Streitfall-Runde). Vermutungen stehen im Feld „vermutung“. empfehlung_fuer_app bleibt leer (entscheidet der Projektleiter). sprachlich_ueblich ist nur gefüllt, wo es sicher ist, sonst „unbekannt“. Band 1 wurde am Druckbild nur in der Allgemeinen Ausgabe geprüft (Runde 1 und 6), nicht in Ausgabe C. Neu in Fassung 12.12.2026: Gruppe E „uneinheitliche Schreibung innerhalb des Buchs: Grammatikteil gegen Wortschatz/Anhang“ (am Druckbild in Runde 8 gelesen: die Grammatikstelle; die Vergleichsstelle in Wortschatz/Anhang stammt aus dem als geprüft geführten Material und ist mit „nein (Referenzmaterial, nicht eigens gelesen)“ gekennzeichnet). Das Feld status gibt es nur an erledigten Einträgen (AUF-B05).",
  "quellen": [
   "band3/pruefung/streitfaelle_runde6_band3.md",
   "band1/pruefung/streitfaelle_runde6_band1_2.md",
@@ -10,14 +10,18 @@
   "band1/pruefung/streitfaelle_runde2.md",
   "band3/pruefung/streitfaelle_runde3.md",
   "band3/pruefung/streitfaelle_runde4.md",
-  "band1/pruefung/streitfaelle_runde5.md"
+  "band1/pruefung/streitfaelle_runde5.md",
+  "bestand/streitfaelle_runde8_band1_2.md",
+  "bestand/streitfaelle_runde8_band3.md"
  ],
  "zaehlung": {
   "vermutete_druckfehler": 13,
   "bandabweichungen": 10,
   "darstellung_unserer_dateien": 4,
   "verschiedene_woerter_kein_befund": 5,
-  "gesamt": 32
+  "gesamt": 42,
+  "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang": 10,
+  "davon_erledigt": 1
  },
  "eintraege": [
   {
@@ -639,7 +643,7 @@
   },
   {
    "id": "AUF-B05",
-   "titel": "īre: Perfekt 2. P. īstī/īstis gegen istī/istis",
+   "titel": "īre: Perfekt 2. P. īstī/īstis – Grammatikteil S.226 und Anhang S.249 drucken gleich (erledigt)",
    "art": "bandabweichung",
    "stellen": [
     {
@@ -647,9 +651,9 @@
      "seite": 226,
      "stelle": "L21 G2 F, Sonderkonjugation īre, Perfekt",
      "kennung": "G-B1-L21-G2F",
-     "gedruckt": "istī / istis (istī mit Strich auf ī, istis ohne)",
+     "gedruckt": "īstī / īstis (Strich über erstem ī, zweites i mit Punkt)",
      "am_druck_geprueft": true,
-     "beleg_runde": "Runde 5 Nr.6 (sicher)"
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.6 und Zusatzfund a (zwei Lesungen, hoch); die frühere Lesung \"istī / istis\" (Runde 5 Nr.6) ist damit berichtigt"
     },
     {
      "band": 1,
@@ -661,12 +665,13 @@
      "beleg_runde": "Runde 2 Nr.1a–c (sicher)"
     }
    ],
-   "unsere_fuehrung": "beide wie gedruckt; Vermerk an beiden Stellen",
-   "vermutung": "Beide Schreibungen stehen im selben Band 1 (Allgemeine Ausgabe).",
+   "unsere_fuehrung": "beide wie gedruckt (īstī / īstis); Datei an S.226 in Feinarbeit 8 berichtigt, Vermerk (unsicher) an L21 G2 F angepasst",
+   "vermutung": "Früher als Abweichung geführt; mit Runde 8 erledigt: Grammatikteil und Anhang drucken gleich.",
    "sicherheit_am_druck": "sicher",
    "empfehlung_fuer_app": "",
    "sprachlich_ueblich": "unbekannt",
-   "notiz": ""
+   "notiz": "",
+   "status": "erledigt (12.12.2026, Runde 8)"
   },
   {
    "id": "AUF-B06",
@@ -1188,6 +1193,416 @@
    "unsere_fuehrung": "wie gedruckt",
    "vermutung": "zwei verschiedene Verben",
    "sicherheit_am_druck": "sicher (B3)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E01",
+   "titel": "Genus Verbi: Grammatikteil ohne Strich auf ī, Anhang verbī mit Strich",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 188,
+     "stelle": "Grammatik L27 G1 S, Punkt 2 (fett)",
+     "kennung": "G-B2-L27-G1S (kann[0].text, regel)",
+     "gedruckt": "Genus Verbi (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.8-9 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 233,
+     "stelle": "Geschafft-Kasten L45",
+     "kennung": "G-B2-L45-Geschafft (kann[0].text, regel)",
+     "gedruckt": "Genus Verbi: Aktiv, Passiv (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.32-33 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 1,
+     "seite": 240,
+     "stelle": "Anhang 1 Substantive, o-Dekl., Gen. Sg.",
+     "kennung": "band1_formen_buch_konsens.json S.240",
+     "gedruckt": "verbī",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie Grammatikteil gedruckt (Verbi)",
+   "vermutung": "Fachbegriff im Grammatikteil ohne Längenzeichen; der Anhang markiert die Form (Gen. Sg. verbī). Vermutung: Fachbegriffe werden im Grammatikteil nicht mit Längenzeichen gesetzt.",
+   "sicherheit_am_druck": "sicher (Grammatikstellen); Anhang-Beleg nicht eigens gelesen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Genus verbī (Gen. Sg. von verbum, ī lang)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E02",
+   "titel": "Participium coniunctum: Grammatikteil ohne Strich auf ū, Wortschatz coniūnctum",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 202,
+     "stelle": "Grammatik L32 G1 S, Überschrift und Fließtext",
+     "kennung": "G-B2-L32-G1S (titel, regel, kann[0].text)",
+     "gedruckt": "Participium coniunctum (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.19-21 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 203,
+     "stelle": "Grammatik L32 G2 S, Überschrift",
+     "kennung": "G-B2-L32-G2S (titel)",
+     "gedruckt": "Participium coniunctum (PC): Adverbiale (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.22 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 227,
+     "stelle": "Grammatik L43 WH S",
+     "kennung": "G-B2-L43-WHS (regel)",
+     "gedruckt": "Participium coniunctum (PC) (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.30 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 230,
+     "stelle": "Grammatik L44 Geschafft",
+     "kennung": "G-B2-L44-Geschafft (regel)",
+     "gedruckt": "Participium coniunctum (PC) (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.31 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 168,
+     "stelle": "Wortschatz L38, coniungere",
+     "kennung": "W-B2-L38-28",
+     "gedruckt": "coniungere, coniungō, coniūnxī, coniūnctum",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle (Wortschatz); der Prüfer von Runde 8 hat sie nicht nachgesehen (\"ob das Buch dort so druckt, wurde nicht nachgesehen\")",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (Grammatik coniunctum, Wortschatz coniūnctum)",
+   "vermutung": "Das PPP im Wortschatz trägt ū, der Fachbegriff in der Grammatik nicht; ob der Wortschatz-Druck selbst so lautet, ist offen (Restliste).",
+   "sicherheit_am_druck": "sicher (Grammatikstellen, 6 Zeilen); Wortschatz nicht nachgesehen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "coniūnctum (ū lang, PPP von coniungere)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E03",
+   "titel": "nōn-gentēsimus (Grammatik, Punkt 5) gegen nongentēsimus (Tabelle und Anhang)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 197,
+     "stelle": "Grammatik L29 G2 F, Punkt 5 (Beispiel \"der 900.\")",
+     "kennung": "G-B2-L29-G2F (regel)",
+     "gedruckt": "nōn-gentēsimus (ō und ē mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.16 (zwei Lesungen, hoch; Datei war S.196)"
+    },
+    {
+     "band": 2,
+     "seite": 197,
+     "stelle": "Grammatik L29 G2 F, Tabelle 100–2000, darunter",
+     "kennung": "G-B2-L29-G2F (formen[2])",
+     "gedruckt": "nongentī / nongentēsimus (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.16 (Bemerkung: Tabelle darunter ohne Strich)"
+    },
+    {
+     "band": 2,
+     "seite": 247,
+     "stelle": "Anhang 4.2 Numeralia 1–2000, DCCCC",
+     "kennung": "band2_formen_buch_konsens.json S.247",
+     "gedruckt": "nongentēsimus",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (Regel nōn-gentēsimus, Tabelle nongentēsimus)",
+   "vermutung": "Innerhalb derselben Grammatikseite zwei Schreibungen; Anhang wie die Tabelle.",
+   "sicherheit_am_druck": "sicher (Grammatikseite); Anhang nicht eigens gelesen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E04",
+   "titel": "cōnspēxit/cōnspēxisset (Grammatikteil) gegen cōnspexī (Anhang)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 235,
+     "stelle": "Grammatik L24 G1 S, Kasten oben: \"Dīdōnem cōnspēxit.\"",
+     "kennung": "G-B1-L24-G1S (buchbeispiele_kurz[1].lat)",
+     "gedruckt": "cōnspēxit (ē und ō mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.7 (zwei Lesungen, hoch); Datei war cōnspexit und S.234, geändert in Feinarbeit 8"
+    },
+    {
+     "band": 2,
+     "seite": 215,
+     "stelle": "Grammatik L37 G1 S, Beispielsatz und Erklärtext Punkt 2",
+     "kennung": "G-B2-L37-G1S (regel)",
+     "gedruckt": "cōnspēxit (ē mit Strich), zweimal",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.28 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 219,
+     "stelle": "Grammatik L39 G1 S, Beispielsatz",
+     "kennung": "G-B2-L39-G1S (buchbeispiele_kurz[0].lat)",
+     "gedruckt": "cōnspēxisset (ē mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band1_2.md Nr.29 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 2,
+     "seite": 266,
+     "stelle": "Anhang Stammformen Nr.98",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.266",
+     "gedruckt": "cōnspexī (e ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-4 (sicher); siehe AUF-B01"
+    },
+    {
+     "band": 3,
+     "seite": 204,
+     "stelle": "Anhang Stammformen cōnspicere",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.204",
+     "gedruckt": "cōnspexī (ebenso dēspexī, perspexī, prōspexī, respexī)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-9/17 (sicher); siehe AUF-B01"
+    },
+    {
+     "band": 1,
+     "seite": 166,
+     "stelle": "Wortschatz L15, Kasten",
+     "kennung": "W-B1-L15-19",
+     "gedruckt": "cōnspicere, cōnspiciō, cōnspēxī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T1-9 (sicher); siehe AUF-B01"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (Grammatik cōnspēxit/cōnspēxisset, Anhang cōnspexī)",
+   "vermutung": "Grammatikteil (Band 1 und 2) und Wortschatz Band 1 drucken ē, der Anhang (Band 2 und 3) e. Verwandt mit AUF-B01.",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E05",
+   "titel": "māximus, māximē (Grammatik Band 3) gegen maximus/maximē (Anhang, Wortschatz)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 139,
+     "stelle": "Grammatik L52 G1 F, Tabelle Superlativ und Adverbien",
+     "kennung": "G-B3-L52-G1F (formen[0].zeilen[2][4] māximus; formen[1].zeilen[2][4] māximē)",
+     "gedruckt": "māximus (ā), māximē (ā, ē)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.3-4 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 3,
+     "seite": 177,
+     "stelle": "Anhang 2.4 Unregelmäßige Komparation",
+     "kennung": "band3_formen_buch_konsens.json S.177",
+     "gedruckt": "maximus (ohne ā)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    },
+    {
+     "band": 2,
+     "seite": 160,
+     "stelle": "Wortschatz L31, māximē",
+     "kennung": "W-B2-L31-24",
+     "gedruckt": "maximē (ohne ā)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie Grammatikteil gedruckt (māximus, māximē)",
+   "vermutung": "Grammatikteil setzt ā als Lernhilfe, Anhang und Wortschatz nicht. Vermutung, nicht bewiesen.",
+   "sicherheit_am_druck": "sicher (Grammatikstellen)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E06",
+   "titel": "magnam (Grammatik Band 3, ohne ā) gegen māgnā/māgnus sonst",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 153,
+     "stelle": "Grammatik L59 G2 F, Beispielsatz 3 \"Mīlitēs Claudiō magnam praedam pollicitō libenter pāruērunt.\"",
+     "kennung": "G-B3-L59-G2F (buchbeispiele_kurz[2].lat)",
+     "gedruckt": "magnam (kein Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.8 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 1,
+     "seite": 162,
+     "stelle": "Wortschatz L11, Wendung māgnā vōce",
+     "kennung": "W-B1-L11-06",
+     "gedruckt": "māgnā (ā)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (magnam)",
+   "vermutung": "Im selben Grammatikteil steht māgnam sonst vier Mal mit ā; hier ohne. Vermutung: Auslassung im Druck.",
+   "sicherheit_am_druck": "sicher (Grammatikstelle)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E07",
+   "titel": "auctoris (Dativus auctoris, Grammatik Band 3, ohne ō) gegen auctōris (Wortschatz)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 161,
+     "stelle": "Grammatik L63 G1 S, \"Dativ des Urhebers (Dativus auctoris)\"",
+     "kennung": "G-B3-L63-G1S (regel)",
+     "gedruckt": "auctoris (kein Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.9 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 1,
+     "seite": 157,
+     "stelle": "Wortschatz L7, auctor, auctōris m",
+     "kennung": "W-B1-L07-18",
+     "gedruckt": "auctōris (ō)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (auctoris)",
+   "vermutung": "Fachbegriff im Grammatikteil ohne Zeichen; der Wortschatz markiert den Gen. Sg.",
+   "sicherheit_am_druck": "sicher (Grammatikstelle)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "auctōris (ō lang)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E08",
+   "titel": "sic (Lerntipp Grammatik Band 3, ohne Zeichen) gegen sīc (Wortschatz)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 168,
+     "stelle": "Grammatik L66 G2 S, Lerntipp rechts \"adeo, ita, sic, talis, tam, tantus\"",
+     "kennung": "G-B3-L66-G2S (regel)",
+     "gedruckt": "adeo, ita, sic, … (alle ohne Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.12 und Zusatzbefund (zwei Lesungen, hoch); adeō in der Datei in Feinarbeit 8 zu adeo geändert"
+    },
+    {
+     "band": 1,
+     "seite": 169,
+     "stelle": "Wortschatz L17, sīc",
+     "kennung": "W-B1-L17-14",
+     "gedruckt": "sīc",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (sic, adeo)",
+   "vermutung": "Lerntipp-Kasten setzt keine Längenzeichen; der Wortschatz markiert sīc.",
+   "sicherheit_am_druck": "sicher (Grammatikstelle)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "sīc (ī lang)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E09",
+   "titel": "inīquē (Grammatik Band 3) gegen inīque (Wortschatz)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 138,
+     "stelle": "Grammatik L51 G2 F, Beispielsatz im Kasten \"Rōmānī inīquē et crūdēliter ēgērunt.\"",
+     "kennung": "G-B3-L51-G2Fa (buchbeispiele_kurz[0].lat)",
+     "gedruckt": "inīquē (ī, ē)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.1 (zwei Lesungen, hoch)"
+    },
+    {
+     "band": 3,
+     "seite": 112,
+     "stelle": "Wortschatz L51, Wendung inīque ferre",
+     "kennung": "W-B3-L51-03",
+     "gedruckt": "inīque ferre (e ohne Strich)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen; der Prüfer nennt den Wortschatz-Eintrag den Ausreißer",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "beide wie Datei; Wortschatz-Eintrag am Druck zu prüfen (Restliste)",
+   "vermutung": "Adverbien auf -ē tragen sonst den Strich; der Wortschatz weicht ab.",
+   "sicherheit_am_druck": "sicher (Grammatikstelle); Wortschatz offen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "inīquē (Adverb auf -ē)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-E10",
+   "titel": "dēspēxeritis (Grammatik Band 3, ē) gegen dēspexī (Wortschatz, e)",
+   "art": "uneinheitliche_schreibung_grammatik_gegen_wortschatz_anhang",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 150,
+     "stelle": "Grammatik L57 G1 S, Geschafft-Tabelle, Prohibitiv-Zeile",
+     "kennung": "G-B3-L57-G1S (formen[0].zeilen[8][1])",
+     "gedruckt": "dēspēxeritis (ē, ē)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "streitfaelle_runde8_band3.md Nr.6 (zwei Lesungen, hoch; Datei S.149)"
+    },
+    {
+     "band": 2,
+     "seite": 180,
+     "stelle": "Wortschatz L47, dēspicere",
+     "kennung": "W-B2-L47-21",
+     "gedruckt": "dēspicere, dēspiciō, dēspexī, dēspectum (e ohne Strich)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "Referenzstelle aus dem als geprüft geführten Material (Wortschatz/Anhang); in Runde 8 nicht eigens am Druck gelesen",
+     "geprueft_text": "nein (Referenzmaterial, nicht eigens gelesen)"
+    }
+   ],
+   "unsere_fuehrung": "Datei wie gedruckt (dēspēxeritis)",
+   "vermutung": "Gleiches Muster wie AUF-B01/E04: Grammatikteil mit ē, Wortschatz und Anhang mit e.",
+   "sicherheit_am_druck": "sicher (Grammatikstelle)",
    "empfehlung_fuer_app": "",
    "sprachlich_ueblich": "unbekannt",
    "notiz": ""

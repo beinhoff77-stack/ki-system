@@ -1659,7 +1659,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. narrāre: Sevērus amīcīs fābulam narrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
+  "regel": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. nārrāre: Sevērus amīcīs fābulam nārrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
   "formen": [],
   "buchbeispiele": [
    {
@@ -1667,7 +1667,7 @@
     "de": "Der Sklave gehorcht dem Herrn."
    },
    {
-    "lat": "Sevērus amīcīs fābulam narrat.",
+    "lat": "Sevērus amīcīs fābulam nārrat.",
     "de": "Severus erzählt den Freunden eine Geschichte."
    }
   ],
@@ -1998,7 +1998,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Bei vielen Substantiven der kons. Deklination unterscheidet sich der Nom. Sg. vom Basisteil. Um zu wissen, wo man die Endungen anfügt, muss man den Basisteil (Stamm) kennen. Daher lernt man den Genitiv mit: adulēscēns, aber adulēscent-is; senex, aber sen-is. Bei einigen Substantiven der kons. Deklination findet sich im Gen. Pl. zusätzlich ein -i-: adulēscēns (Nom. Sg.) -> adulēscentium (Gen. Pl.). Dies ist im Wortschatz angegeben: adulēscēns, adulēscentis m; Gen. Pl.: adulēscentium – der Jugendliche, der junge Mann. Lerntipp: senex, sen-is, m -> kons. Dekl.; signum, signī, n -> o-Dekl. Ab jetzt immer in der Lernform lernen: Nom. Sg., Gen. Sg., Genus; damit kann man das Substantiv eindeutig einer Deklination zuordnen und weiß, wo die Endung anzufügen ist.",
+  "regel": "Bei vielen Substantiven der kons. Deklination unterscheidet sich der Nom. Sg. vom Basisteil. Um zu wissen, wo man die Endungen anfügt, muss man den Basisteil (Stamm) kennen. Daher lernt man den Genitiv mit: adulēscēns, aber adulēscent-is; senex, aber sen-is. Bei einigen Substantiven der kons. Deklination findet sich im Gen. Pl. zusätzlich ein -i-: adulēscēns (Nom. Sg.) -> adulēscentium (Gen. Pl.). Dies ist im Wortschatz angegeben: adulēscēns, adulēscentis m; Gen. Pl.: adulēscentium – der Jugendliche, der junge Mann. Lerntipp: senex, sen-is, m -> kons. Dekl.; sīgnum, sīgnī, n -> o-Dekl. Ab jetzt immer in der Lernform lernen: Nom. Sg., Gen. Sg., Genus; damit kann man das Substantiv eindeutig einer Deklination zuordnen und weiß, wo die Endung anzufügen ist.",
   "formen": [
    {
     "titel": "senex – kons. Deklination",
@@ -5843,8 +5843,8 @@
      ],
      [
       "2. P.",
-      "istī",
-      "istis"
+      "īstī",
+      "īstis"
      ],
      [
       "3. P.",
@@ -5877,7 +5877,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Abweichung zwischen Buchstellen: Grammatikteil S.226 hat istī / istis (Runde 5, 9.12.2026, sicher); der Anhang S.249 (9.2.3 īre) hat īstī / īstis und bleibt unverändert, siehe band1/formen/band1_formen_buch_konsens.json, Tabelle 9.2.3.]",
+  "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Runde 8 (12.12.2026, Druckbild S.226, zwei Lesungen, hoch): Grammatikteil S.226 druckt īstī / īstis (Tabelle īre - Perfekt, 2. P.); der Anhang S.249 (9.2.3 īre) druckt ebenso īstī / īstis: Grammatikteil und Anhang drucken gleich, keine Abweichung. Der frühere Vermerk (Runde 5), S.226 habe istī / istis, beruhte auf einer Lesung ohne Bildbeleg und ist berichtigt. Randkasten 'eo, is, ii': Runde 8 las ihn als Zusatzfund ohne Längenzeichen (eo, is, ii); Datei-Regel führt weiter eō, is, iī, da keine Zwei-Lesungen-Entscheidung vorliegt (Restliste).]",
   "doppelte_kennung": false
  },
  {
@@ -6592,6 +6592,7 @@
   ],
   "quelle_datei": "band1_grammatik_L13-24_neu.json",
   "formen_anzahl": 2,
+  "seite_bis": 235,
   "art": "",
   "text": "",
   "regel": "Beiordnung (Parataxe): Wenn zwei oder mehrere gleichrangige Sätze mit einer Konjunktion (et – „und“, autem – „aber“, sed – „aber, sondern“) oder mit Kommata verbunden werden, spricht man von einer Beiordnung. Unterordnung (Hypotaxe): Wenn zwei Sätze mit einer Subjunktion (quia – „weil“, sī – „wenn“) verbunden werden, spricht man von einer Unterordnung; es gibt dann einen übergeordneten Satz, eine Subjunktion und einen Nebensatz. Lerntipp: So unterscheidest du im Deutschen einen Nebensatz von einem Hauptsatz: Im Nebensatz steht das Prädikat an letzter Stelle. Randhinweis (Ü): Weil Aeneas ein neues Troja gründen wollte, kam er nach Italien – wenn das Subjekt vor dem lat. Nebensatz steht, wird es bei der Übersetzung in den dt. Nebensatz gezogen. Ein Adverbialsatz ist ein Nebensatz, der Angaben zu den Umständen der Handlung im übergeordneten Satz macht, z. B. indem er den Grund einer Handlung aufzeigt. Unterabschnitt dum und postquam: Die Subjunktionen dum – „während“ (nur in dieser Bedeutung!) und postquam – „nachdem“ stehen im Lateinischen immer mit dem gleichen Tempus (absoluter Tempusgebrauch) und drücken ein Zeitverhältnis zur übergeordneten Handlung aus: dum mit Präsens → Gleichzeitigkeit zur übergeordneten Handlung; postquam mit Perfekt → Vorzeitigkeit zur übergeordneten Handlung (S.235). Im Deutschen bestimmt dagegen das Tempus des übergeordneten Satzes, welches Tempus im Adverbialsatz steht (Verweis L24 Ü3). Lerntipp: Die Übersetzung der Zeitverhältnisse kennt man schon vom AcI (Verweis L18 G1 S Geschafft!). Unterabschnitt Sinnrichtungen der Adverbialsätze: Je nachdem, welche Art von Umständen der Adverbialsatz angibt, unterscheidet man verschiedene Sinnrichtungen: kausal (Grund/Ursache) – quia „weil“; konditional (Bedingung) – sī „wenn, falls“; konzessiv (Einschränkung) – quamquam „obwohl“; temporal (Zeit) – dum „(solange) bis; solange; (m. Präs.) während“, postquam (m. Perf.) „nachdem“. Kasten „Geschafft!“: Du kennst nun zwei Arten von Nebensätzen, die jeweils mit unterschiedlichen Wörtern eingeleitet werden: Relativsatz (eingeleitet mit Relativpronomen) und Adverbialsatz (eingeleitet mit Subjunktion, Verweis T7). Beim Übersetzen ist es oft hilfreich, den Nebensatz zuerst zu bestimmen: Nebensatz-Einleitung unterstreichen und den Nebensatz einklammern. Kasten (!): Ein Nebensatz wird von einem Relativpronomen oder einer Subjunktion eingeleitet und kann nicht allein stehen.",
@@ -6658,7 +6659,7 @@
     "de": "Aeneas kam nach Italien, weil er ein neues Troja gründen wollte."
    },
    {
-    "lat": "Aenēās, dum umbrās spectat, Didōnem cōnspexit.",
+    "lat": "Aenēās, dum umbrās spectat, Didōnem cōnspēxit.",
     "de": "Während Aeneas die Schatten betrachtete, erblickte er Dido."
    },
    {
@@ -6677,7 +6678,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Kleine Kästen am Rand teilweise nur grob gelesen; Beispiel dum umbrās spectat… sinngemäß korrekt.",
+  "unsicher": "Kleine Kästen am Rand teilweise nur grob gelesen; Beispiel dum umbrās spectat… sinngemäß korrekt. Runde 8 (S.235, Druckbild, zwei Lesungen): Der Satz mit cōnspēxit steht auf S.235 (seite_bis); cōnspēxit am Druck bestätigt. Dīdōnem im Satz: Datei Didōnem, vom Prüfer nicht entschieden (Restliste).",
   "doppelte_kennung": false
  },
  {
@@ -7882,9 +7883,10 @@
   ],
   "quelle_datei": "band2_grammatik_L26-37_A.json",
   "formen_anzahl": 3,
+  "seite_bis": 197,
   "art": "",
   "text": "",
-  "regel": "Die Zahlen von eins bis zwölf sind schon bekannt; die übrigen werden wie elf und zwölf durch Zusammensetzungen gebildet. 11–19: Zahlen 11 bis 17 mit dem Baustein -decim (Kardinalzahlen) bzw. -decimus, -a, -um (Ordinalzahlen): quattuor-decim '14', quīntus decimus, -a, -um 'der 15.'. Alle Zahlen mit Endziffer 8 und 9 werden gebildet, indem vom nächsthöheren Zehner abgezogen wird: duo-dē-vīgintī ('zwei weg von 20') '18'. Lerntipp: -decim – Baustein für die Zehner von decem '10' abgeleitet. 20–99: Zahlen von 20 bis 97 enden außer vīgintī '20' mit dem Baustein -gintā (Kardinalzahlen) bzw. -cēsimus/-gēsimus, -a, -um (Ordinalzahlen): trī-gintā '30', octō-gēsimus, -a, -um 'der 80.'. 100–2000: Kardinalzahlen 100 bis 199 mit dem Baustein -centum; 200 bis 999 mit -centī/-gentī, -ae, -a; Ordinalzahlen 100 bis 999 mit -centēsimus/-gentēsimus, -a, -um: ses-centī, -ae, -a '600'; nōn-gentēsimus, -a, -um 'der 900.'. Randhinweis (!): bei den Hundertern werden außer centum '100' auch die Kardinalzahlen dekliniert. Lerntipp: -centī/-gentī, -ae, -a: Baustein für die Hunderter von centum '100' abgeleitet. mille '1000' wird nur bei den Zahlen ab 2000 dekliniert: duo mīlia '2000', cum mille mīlitibus, aber cum duōbus mīlibus mīlitibus; duo mīlia trecentī undēsexāgintā mīlitēs '2359 Soldaten'.",
+  "regel": "Die Zahlen von eins bis zwölf sind schon bekannt; die übrigen werden wie elf und zwölf durch Zusammensetzungen gebildet. 11–19: Zahlen 11 bis 17 mit dem Baustein -decim (Kardinalzahlen) bzw. -decimus, -a, -um (Ordinalzahlen): quattuor-decim '14', quīntus decimus, -a, -um 'der 15.'. Alle Zahlen mit Endziffer 8 und 9 werden gebildet, indem vom nächsthöheren Zehner abgezogen wird: duo-dē-vīgintī ('zwei weg von 20') '18'. Lerntipp: -decim – Baustein für die Zehner von decem '10' abgeleitet. 20–99: Zahlen von 20 bis 97 enden außer vīgintī '20' mit dem Baustein -gintā (Kardinalzahlen) bzw. -cēsimus/-gēsimus, -a, -um (Ordinalzahlen): trī-gintā '30', octō-gēsimus, -a, -um 'der 80.'. 100–2000: Kardinalzahlen 100 bis 199 mit dem Baustein -centum; 200 bis 999 mit -centī/-gentī, -ae, -a; Ordinalzahlen 100 bis 999 mit -centēsimus/-gentēsimus, -a, -um: ses-centī, -ae, -a '600'; nōn-gentēsimus, -a, -um 'der 900.'. Randhinweis (!): bei den Hundertern werden außer centum '100' auch die Kardinalzahlen dekliniert. Lerntipp: -centī/-gentī, -ae, -a: Baustein für die Hunderter von centum '100' abgeleitet. mīlle '1000' wird nur bei den Zahlen ab 2000 dekliniert: duo mīlia '2000', cum mīlle mīlitibus, aber cum duōbus mīlibus mīlitibus; duo mīlia trecentī undēsexāgintā mīlitēs '2359 Soldaten'.",
   "formen": [
    {
     "titel": "Zahlen 11–19",
@@ -8088,7 +8090,7 @@
      [
       "M",
       "1000",
-      "mille",
+      "mīlle",
       "mīllēsimus, -a, -um"
      ],
      [
@@ -8434,11 +8436,11 @@
   "formen": [],
   "buchbeispiele": [
    {
-    "lat": "Scīmus urbēs ā Graecīs in Ītaliā aedificātās esse.",
+    "lat": "Scīmus urbēs ā Graecīs in Italiā aedificātās esse.",
     "de": "Wir wissen, dass Städte von den Griechen in Italien erbaut worden sind."
    },
    {
-    "lat": "Iam Rōmānī scīvērunt urbēs ā Graecīs in Ītaliā aedificātās esse.",
+    "lat": "Iam Rōmānī scīvērunt urbēs ā Graecīs in Italiā aedificātās esse.",
     "de": "Schon die Römer wussten, dass Städte von den Griechen in Italien erbaut worden waren."
    }
   ],
@@ -9450,7 +9452,7 @@
   "formen": [],
   "buchbeispiele": [
    {
-    "lat": "Īnferī Tartarum relinquerent, nisi Plūtō eōs retinēret.",
+    "lat": "Īnferī Tartarum relinquerent, nisī Plūtō eōs retinēret.",
     "de": "Die Bewohner der Unterwelt würden den Tartaros verlassen, wenn Pluto sie nicht festhielte."
    }
   ],
@@ -9710,11 +9712,11 @@
   "formen": [],
   "buchbeispiele": [
    {
-    "lat": "Iūppiter partēs mundī nōn sibi et duōbus frātribus tribuisset, nisi Sāturnum vīcisset.",
+    "lat": "Iūppiter partēs mundī nōn sibi et duōbus frātribus tribuisset, nisī Sāturnum vīcisset.",
     "de": "Jupiter hätte die Teile der Welt nicht sich und seinen zwei Brüdern zugeteilt, wenn er nicht Saturn besiegt hätte."
    },
    {
-    "lat": "Plūtō īnferōs nōn regeret, nisi Iūppiter Sāturnum vīcisset.",
+    "lat": "Plūtō īnferōs nōn regeret, nisī Iūppiter Sāturnum vīcisset.",
     "de": "Pluto würde nicht die Unterwelt beherrschen, wenn Jupiter nicht Saturn besiegt hätte."
    }
   ],
@@ -9751,7 +9753,7 @@
   "formen_anzahl": 6,
   "art": "",
   "text": "",
-  "regel": "Konjunktiv Plusquamperfekt Aktiv: wird gebildet, indem an den Perfektstamm das Moduszeichen -isse- und die Personalendungen -m, -s, -t, -mus, -tis, -nt angefügt werden (vocāv- + -isse- + -t). Gilt für alle Perfektbildungen (v-Perfekt, u-Perfekt, s-Perfekt, Reduplikationsperfekt, Dehnungsperfekt, Perfekt ohne Veränderung: monu-isse-m, mis-isse-m, cucurr-isse-m, ēg-isse-m, dēfend-isse-m). Auch die Sonderkonjugationen bilden den Konjunktiv Plusquamperfekt so (esse: fu-isse-m; posse: potu-isse-m; velle: voluissem; nōlle: nōluissem; mālle: māluissem; īre: īssem). Lerntipp: audīvisse-m, fuisse-m – immer gilt: Konjunktiv Plusquamperfekt = Inf. Perf. Akt. + Personalendung. Konjunktiv Plusquamperfekt Passiv (S.214): wird mit dem PPP und einer Form von esse im Konjunktiv Imperfekt gebildet. Lerntipp: vocātus esset – Konjunktiv Plusquamperfekt Passiv = PPP + Konj. Imperf. von esse. Geschafft! (S.214): Die drei Modi (Aussageformen; Sg. Modus): Indikativ (Wirklichkeitsform): Neptūnus marī imperat. – 'Neptun herrscht über das Meer.'; Imperativ (Befehlsform): Neptūnum colite! – 'Verehrt Neptun!'; Konjunktiv (Möglichkeitsform): Sī Neptūnus homō esset, marī nōn imperāret. – 'Wenn Neptun ein Mensch wäre, herrschte/würde er nicht über das Meer herrschen.'",
+  "regel": "Konjunktiv Plusquamperfekt Aktiv: wird gebildet, indem an den Perfektstamm das Moduszeichen -isse- und die Personalendungen -m, -s, -t, -mus, -tis, -nt angefügt werden (vocāv- + -isse- + -t). Gilt für alle Perfektbildungen (v-Perfekt, u-Perfekt, s-Perfekt, Reduplikationsperfekt, Dehnungsperfekt, Perfekt ohne Veränderung: monu-isse-m, mīs-isse-m, cucurr-isse-m, ēg-isse-m, dēfend-isse-m). Auch die Sonderkonjugationen bilden den Konjunktiv Plusquamperfekt so (esse: fu-isse-m; posse: potu-isse-m; velle: voluissem; nōlle: nōluissem; mālle: māluissem; īre: īssem). Lerntipp: audīvisse-m, fuisse-m – immer gilt: Konjunktiv Plusquamperfekt = Inf. Perf. Akt. + Personalendung. Konjunktiv Plusquamperfekt Passiv (S.214): wird mit dem PPP und einer Form von esse im Konjunktiv Imperfekt gebildet. Lerntipp: vocātus esset – Konjunktiv Plusquamperfekt Passiv = PPP + Konj. Imperf. von esse. Geschafft! (S.214): Die drei Modi (Aussageformen; Sg. Modus): Indikativ (Wirklichkeitsform): Neptūnus marī imperat. – 'Neptun herrscht über das Meer.'; Imperativ (Befehlsform): Neptūnum colite! – 'Verehrt Neptun!'; Konjunktiv (Möglichkeitsform): Sī Neptūnus homō esset, marī nōn imperāret. – 'Wenn Neptun ein Mensch wäre, herrschte/würde er nicht über das Meer herrschen.'",
   "formen": [
    {
     "titel": "Konjunktiv Plusquamperfekt Aktiv, v-Perfekt (vocāre)",
@@ -9798,7 +9800,7 @@
     "zeilen": [
      [
       "monu-isse-m",
-      "mis-isse-m",
+      "mīs-isse-m",
       "cucurr-isse-m",
       "ēg-isse-m",
       "dēfend-isse-m"
@@ -13443,7 +13445,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Das Adverb gibt an, wie oder unter welchen Umständen etwas geschieht (hier: 'ungerecht, grausam'). Im Gegensatz zu Adjektiven ist das Adverb unveränderlich, hat also nur eine Form. Adverbien werden aus Adjektiven gebildet, indem an den Basisteil eine Endung angefügt wird: a-/o-Deklination: Basisteil + Endung -ē (iūstus -> iūst-ē; pulcher -> pulchr-ē). Kons. Deklination: Basisteil + Endung -iter (ācer, ācris, ācre -> ācr-iter). Die Adjektive auf -ns, -ntis fügen an den Basisteil nur -er an: dīligēns -> dīligent-er. Lerntipp: Bei dīligēns, Gen. dīligent-is erkennt man den Basisteil am Genitiv. Es gibt auch Adverbien, die nicht von Adjektiven gebildet werden: Sie beschreiben z. B. Zeit, Ort oder Art und Weise einer Verbalhandlung näher. Man lernt sie über den Wortschatz, z. B. hodiē, semper, ibi, vix, rursus.",
+  "regel": "Das Adverb gibt an, wie oder unter welchen Umständen etwas geschieht (hier: 'ungerecht, grausam'). Im Gegensatz zu Adjektiven ist das Adverb unveränderlich, hat also nur eine Form. Adverbien werden aus Adjektiven gebildet, indem an den Basisteil eine Endung angefügt wird: a-/o-Deklination: Basisteil + Endung -ē (iūstus -> iūst-ē; pulcher -> pulchr-ē). Kons. Deklination: Basisteil + Endung -iter (ācer, ācris, ācre -> ācr-iter). Die Adjektive auf -ns, -ntis fügen an den Basisteil nur -er an: dīligēns -> dīligent-er. Lerntipp: Bei dīligēns, Gen. dīligent-is erkennt man den Basisteil am Genitiv. Es gibt auch Adverbien, die nicht von Adjektiven gebildet werden: Sie beschreiben z. B. Zeit, Ort oder Art und Weise einer Verbalhandlung näher. Man lernt sie über den Wortschatz, z. B. hodiē, semper, ibi, vix, rūrsus.",
   "formen": [
    {
     "titel": "Adverbbildung a-/o-Dekl.",
@@ -13565,7 +13567,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (magnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
+  "regel": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (māgnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
   "formen": [
    {
     "titel": "Adjektiv",
@@ -13710,6 +13712,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 140,
   "art": "",
   "text": "",
   "regel": "Ein Vergleich kann mit Komparativ und quam (a) oder mit Ablativ ohne quam (b) ausgedrückt werden. Diesen Ablativ nennt man Ablativ des Vergleichs. Bei der Übersetzung des Ablativs des Vergleichs muss im Deutschen 'als' eingefügt werden. Rubrik 'Geschafft!' (S.140): Übersicht über die Funktionen des Ablativs (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich) mit Verwendung ohne bzw. mit Präposition.",
@@ -14559,6 +14562,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 150,
   "art": "",
   "text": "",
   "regel": "Der Konjunktiv im Hauptsatz kann auch eine Aufforderung oder ein Verbot ausdrücken. Für die Verneinung wird auch hier nē verwendet. HORTATIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 1. P. Pl. ausdrückt, spricht man von einem Hortativ. Er wird oft mit 'Lass(t) uns ...!' oder der 1. P. Pl. mit Anfangsstellung des Verbs übersetzt. JUSSIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 3. Person ausdrückt, spricht man von einem Jussiv (iubēre – 'befehlen'). Man übersetzt ihn meist mit 'sollen'. PROHIBITIV: Zusammen mit nē drückt der Konjunktiv Perfekt eine verneinte Aufforderung, ein Verbot, aus; man spricht hier von einem Prohibitiv (prohibēre – 'verhindern'). Er entspricht dem verneinten Imperativ (Nōlī dubitāre!, Nōlīte dubitāre!) und wird wie dieser übersetzt (Verweis L57 Ü4b). Lerntipp: Adeāmus! – 'Lasst uns anfangen! Packen wir's an! Los geht's!' Hortativ = Aufforderung an die 1. P. Pl. Rubrik 'Geschafft!' (S.150): Übersicht der Funktionen des Konjunktivs im Hauptsatz.",
@@ -15137,7 +15141,7 @@
   ],
   "buchbeispiele": [
    {
-    "lat": "Claudius praedam ingentem pollicēns animōs mīlitum cōnfirmāvit.",
+    "lat": "Claudius praedam ingentem pollicēns animōs mīlitum cōnfīrmāvit.",
     "de": "Claudius ermutigte die Soldaten, indem er gewaltige Beute versprach. (PPA, modaler Adverbialsatz, gleichzeitig)"
    },
    {
@@ -15160,7 +15164,7 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 3,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S.154 (Punkt 4), das Beispiel Claudius ratus sē Britanniam expūgnātūrum esse nāvem ascendit – 'Claudius bestieg das Schiff in dem Glauben, dass er Britannien erobern werde.'",
+  "unsicher": "Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S.154 (Punkt 4), das Beispiel Claudius ratus sē Britanniam expūgnātūrum esse nāvem ascendit – 'Claudius bestieg das Schiff in dem Glauben, dass er Britannien erobern werde.' Runde 8 (S.153, Druckbild, zwei Lesungen): cōnfīrmāvit mit ī gelesen; Sicherheit mittel-hoch (fī-Ligatur erschwert die Lesung; bei Reader-Zoom 8 liegt über dem i ein Strich, kein Punkt).",
   "doppelte_kennung": false
  },
  {
@@ -16248,7 +16252,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Einige Verben treten nur im Perfektstamm auf, haben aber Präsensbedeutung: meminisse = sich erinnern, ōdisse = hassen. Sie heißen Perfektpräsentien. Bei einigen Verben beschreibt der Präsensstamm den Beginn eines Vorgangs, der Perfektstamm das Ergebnis; daher bieten sich im Deutschen oft unterschiedliche Übersetzungen an. Übersetzung der Tempora: Perfekt = Präsens (memini = ich erinnere mich); Plusquamperfekt = Imperfekt (memineram = ich erinnerte mich); Futur II = Futur I (meminerō = ich werde mich erinnern). Randkasten: Inf. Perf. meminisse, 1. P. Sg. Perf. meminī – die Stammformen bestehen nur aus Formen des Perfektstammes.",
+  "regel": "Einige Verben treten nur im Perfektstamm auf, haben aber Präsensbedeutung: meminisse = sich erinnern, ōdisse = hassen. Sie heißen Perfektpräsentien. Bei einigen Verben beschreibt der Präsensstamm den Beginn eines Vorgangs, der Perfektstamm das Ergebnis; daher bieten sich im Deutschen oft unterschiedliche Übersetzungen an. Übersetzung der Tempora: Perfekt = Präsens (meminī = ich erinnere mich); Plusquamperfekt = Imperfekt (memineram = ich erinnerte mich); Futur II = Futur I (meminerō = ich werde mich erinnern). Randkasten: Inf. Perf. meminisse, 1. P. Sg. Perf. meminī – die Stammformen bestehen nur aus Formen des Perfektstammes.",
   "formen": [
    {
     "titel": "Perfektstamm mit Präsensbedeutung",
@@ -16291,7 +16295,7 @@
   ],
   "buchbeispiele": [
    {
-    "lat": "memini",
+    "lat": "meminī",
     "de": "ich erinnere mich"
    },
    {
@@ -16426,7 +16430,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
+  "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeo, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
   "formen": [
    {
     "titel": "Wendungen mit konsekutivem Relativsatz",
@@ -20096,6 +20100,7 @@
   ],
   "quelle_datei": "band1_grammatik_L13-24_neu.json",
   "formen_anzahl": 2,
+  "seite_bis": 235,
   "art": "erkennen",
   "text": "Beiordnung und Unterordnung, Adverbialsätze und ihre Sinnrichtungen erkennen",
   "quelle": "helfer",
@@ -20117,6 +20122,7 @@
   ],
   "quelle_datei": "band1_grammatik_L13-24_neu.json",
   "formen_anzahl": 2,
+  "seite_bis": 235,
   "art": "uebersetzen",
   "text": "Adverbialsätze mit quia, sī, quamquam, dum, postquam übersetzen; Tempus im dt. Nebensatz nach dem übergeordneten Satz wählen",
   "quelle": "helfer",
@@ -20935,6 +20941,7 @@
   ],
   "quelle_datei": "band2_grammatik_L26-37_A.json",
   "formen_anzahl": 3,
+  "seite_bis": 197,
   "art": "erkennen",
   "text": "zusammengesetzte Zahlwörter 11–2000 an den Bausteinen -decim, -gintā, -centī/-gentī erkennen",
   "quelle": "helfer",
@@ -20955,6 +20962,7 @@
   ],
   "quelle_datei": "band2_grammatik_L26-37_A.json",
   "formen_anzahl": 3,
+  "seite_bis": 197,
   "art": "bilden",
   "text": "Kardinal- und Ordinalzahlen 11–2000 bilden",
   "quelle": "helfer",
@@ -20975,8 +20983,9 @@
   ],
   "quelle_datei": "band2_grammatik_L26-37_A.json",
   "formen_anzahl": 3,
+  "seite_bis": 197,
   "art": "uebersetzen",
-  "text": "Zahlen übersetzen; mille/mīlia richtig deklinieren",
+  "text": "Zahlen übersetzen; mīlle/mīlia richtig deklinieren",
   "quelle": "helfer",
   "art_des_schritts": "formenlehre"
  },
@@ -24691,6 +24700,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 140,
   "art": "erkennen",
   "text": "Einen Ablativ ohne quam nach einem Komparativ als Ablativ des Vergleichs erkennen.",
   "quelle": "helfer",
@@ -24711,6 +24721,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 140,
   "art": "uebersetzen",
   "text": "Den Ablativ des Vergleichs mit 'als' übersetzen.",
   "quelle": "helfer",
@@ -25221,6 +25232,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 150,
   "art": "erkennen",
   "text": "Hortativ (Konj. Präs. 1. Pl.), Jussiv (Konj. Präs. 3. Pers.) und Prohibitiv (nē + Konj. Perf.) erkennen und unterscheiden.",
   "quelle": "helfer",
@@ -25242,6 +25254,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 150,
   "art": "uebersetzen",
   "text": "Hortativ mit 'Lasst uns ...!', Jussiv mit 'sollen', Prohibitiv wie verneinten Imperativ ('Zweifle nicht!') übersetzen.",
   "quelle": "helfer",
@@ -25263,6 +25276,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 1,
+  "seite_bis": 150,
   "art": "erkennen",
   "text": "Die Konjunktiv-Funktionen der Geschafft!-Übersicht (Optativ, Jussiv, Hortativ, Prohibitiv, Irrealis) zuordnen.",
   "quelle": "helfer",

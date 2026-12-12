@@ -1,0 +1,1196 @@
+{
+ "stand": "11.12.2026 (Feinarbeit 6)",
+ "lesehinweis": "Fakten (was am Druckbild gelesen wurde) stehen in „stellen“ mit Beleg-Runde und dem Vermerk am_druck_geprueft (true = am Druckbild belegt; false = nur in unserer Datei, am Druck nicht geprüft; null = nur Helferlesung, keine Streitfall-Runde). Vermutungen stehen im Feld „vermutung“. empfehlung_fuer_app bleibt leer (entscheidet der Projektleiter). sprachlich_ueblich ist nur gefüllt, wo es sicher ist, sonst „unbekannt“. Band 1 wurde am Druckbild nur in der Allgemeinen Ausgabe geprüft (Runde 1 und 6), nicht in Ausgabe C.",
+ "quellen": [
+  "band3/pruefung/streitfaelle_runde6_band3.md",
+  "band1/pruefung/streitfaelle_runde6_band1_2.md",
+  "bestand/streitfaelle_runde6_offen.md",
+  "bestand/korrekturen_offen.md",
+  "band1/pruefung/streitfaelle_runde1.md",
+  "band1/pruefung/streitfaelle_runde2.md",
+  "band3/pruefung/streitfaelle_runde3.md",
+  "band3/pruefung/streitfaelle_runde4.md",
+  "band1/pruefung/streitfaelle_runde5.md"
+ ],
+ "zaehlung": {
+  "vermutete_druckfehler": 13,
+  "bandabweichungen": 10,
+  "darstellung_unserer_dateien": 4,
+  "verschiedene_woerter_kein_befund": 5,
+  "gesamt": 32
+ },
+ "eintraege": [
+  {
+   "id": "AUF-A01",
+   "titel": "Deutsche Verben, starkes Verb Passiv: Perfekt steht im Präteritum",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 253,
+     "stelle": "Anhang Tabelle 9 Deutsche Verben (Fortsetzung): Perf. 1. Sg. (ich), alle sechs Personen",
+     "kennung": "band2_formen_buch_konsens.json, Tabelle S.253",
+     "gedruckt": "ich wurde gerufen / du wurdest gerufen / er/sie/es wurde gerufen / wir wurden gerufen / ihr wurdet gerufen / sie wurden gerufen",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, Nr.22 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 189,
+     "stelle": "Anhang Tabelle 10 Deutsche Verben (Fortsetzung): Perf. – ich",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle S.189",
+     "gedruckt": "ich wurde gerufen (alle sechs Personen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-22 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt (ich wurde gerufen)",
+   "vermutung": "Erwartet wäre das Perfekt Passiv „ich bin gerufen worden“; das schwache Verb daneben hat „ich bin gehört worden“, die Plusquamperfekt-Zeile ist korrekt. Alle sechs Personen betroffen, also kein Einzelfehler.",
+   "sicherheit_am_druck": "sicher (Wortlaut gedruckt); Fehlerdeutung ist Vermutung",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Perfekt Passiv: „ich bin gerufen worden“ (gedruckt ist die Präteritum-Form)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A02",
+   "titel": "praecipere: Perfekt im Anhang ohne Längenstrich",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 204,
+     "stelle": "Anhang Stammformen Nr.113 praecipere",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.204",
+     "gedruckt": "praecēpi (Schluss-i ohne Strich; Nachbarformen recēpī, accēpī, coepī mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 3 Nr.5; Runde 6 Band 3, T1-14 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 125,
+     "stelle": "Wortschatz L62, praecipere",
+     "kennung": "W-B3-L62-02",
+     "gedruckt": "praecēpī (Schluss-ī mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-23b (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "Anhang wie gedruckt (praecēpi), Wortschatz wie gedruckt (praecēpī)",
+   "vermutung": "vermuteter Druckfehler des Buchs (Vermutung, nicht bewiesen)",
+   "sicherheit_am_druck": "sicher (beide Schreibungen gedruckt)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "praecēpī (Schluss-ī lang)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A03",
+   "titel": "ōdisse: Perfekt im Anhang mit kurzem o",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 206,
+     "stelle": "Anhang Stammformen Nr.164 ōdisse",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.206",
+     "gedruckt": "ōdisse, –, odī (o ohne Strich, Schluss-ī mit Strich; Nachbar meminī mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 3 Nr.6; Runde 6 Band 3, T1-15 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 129,
+     "stelle": "Wortschatz L65, ōdisse",
+     "kennung": "W-B3-L65-11",
+     "gedruckt": "ōdisse, ōdī",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Wortschatz-Seite in Runde 6 nicht geprüft (siehe streitfaelle_rest.md)"
+    }
+   ],
+   "unsere_fuehrung": "Anhang wie gedruckt (odī); Wortschatz wie in der Datei (ōdī, am Druck nicht geprüft)",
+   "vermutung": "Ob odī Druckfehler ist oder bewusst kurz gedruckt, ist offen (Vermutung).",
+   "sicherheit_am_druck": "sicher (Anhang gedruckt); Wortschatz ungeprüft",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A04",
+   "titel": "cōnsentīre: Präsensform im Wortschatz mit langem e, im Anhang mit kurzem",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 132,
+     "stelle": "Wortschatz L68, cōnsentīre",
+     "kennung": "W-B3-L68-19",
+     "gedruckt": "cōnsentīre, cōnsēntiō, cōnsēnsī, cōnsēnsum (ē in cōnsēntiō mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-3 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 199,
+     "stelle": "Anhang Stammformen (eingerückt unter sentīre), cōnsentīre",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.199",
+     "gedruckt": "cōnsentīre, cōnsentiō, cōnsēnsī, cōnsēnsum (e in cōnsentiō ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-x1 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "beides wie gedruckt (Wortschatz cōnsēntiō seit Fassung 4, Anhang cōnsentiō)",
+   "vermutung": "Vermutlich Druckfehler im Wortschatz S.132 (Präsens hat kurzes e, wie sentiō).",
+   "sicherheit_am_druck": "sicher (beide Schreibungen gedruckt)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "cōnsentiō mit kurzem e (wie sentiō); ē erst im Perfekt cōnsēnsī",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A05",
+   "titel": "„Di meisten“ statt „Die meisten“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 240,
+     "stelle": "L50, Wiederholung WH1 F, Regel Punkt 4 („Di meisten Adjektive der kons. Deklination bilden den Abl. Sg. auf -ī (→ T2).“)",
+     "kennung": "G-B2-L50-WH1F",
+     "gedruckt": "Di meisten",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.12 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt (Di meisten); Vermerk im Feld unsicher",
+   "vermutung": "Tippfehler im Druck (Vermutung).",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Die meisten",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A06",
+   "titel": "„enstehen“ statt „entstehen“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 197,
+     "stelle": "Anhang Überschrift 11.3.5 fierī – „gemacht werden, werden; enstehen, geschehen“",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle fierī (Titel) und Hinweis",
+     "gedruckt": "enstehen (ohne t)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 4 d (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt (enstehen)",
+   "vermutung": "Tippfehler im Druck (Vermutung).",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "entstehen",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A07",
+   "titel": "„cum duōbus mīlibus mīlitibus“; Überschrift „11–19“ gegen Text „11 bis 17“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 197,
+     "stelle": "L29 G2 F, Nr.6: „mīlle … wird nur bei den Zahlen ab 2000 dekliniert: duo mīlia – „2000“, cum mīlle mīlitibus, aber: cum duōbus mīlibus mīlitibus.“",
+     "kennung": "G-B2-L29-G2F",
+     "gedruckt": "cum duōbus mīlibus mīlitibus (nicht mīlitum)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.9 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 196,
+     "stelle": "L29 G2 F, Überschrift „11–19“ und Text Nr.2 „Die Zahlen 11 bis 17 werden mit dem Baustein -decim …“",
+     "kennung": "G-B2-L29-G2F",
+     "gedruckt": "Überschrift 11–19, Text 11 bis 17",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.9 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt, Regeltext unverändert; Vermerk im Feld unsicher",
+   "vermutung": "Genitiv mīlitum wäre zu erwarten (mīlia mit partitivem Genitiv); „11 bis 17“ gegen „11–19“ ist eine Unstimmigkeit im Buch (Vermutung).",
+   "sicherheit_am_druck": "sicher (Wortlaut gedruckt)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "cum duōbus mīlibus mīlitum (Genitiv nach mīlia)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A08",
+   "titel": "„August sagt“ (Beispielkasten) statt „Augustus sagt“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 144,
+     "stelle": "L54 G2 F, Beispielkasten, deutscher Satz",
+     "kennung": "G-B3-L54-G2F",
+     "gedruckt": "August sagt",
+     "am_druck_geprueft": null,
+     "beleg_runde": "band3_grammatik_L51-59_A.json, Feld unsicher (Helferlesung, in keiner Streitfall-Runde am Druck geprüft)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt (August sagt); Vermerk im Feld unsicher",
+   "vermutung": "Vermutlich Druckfehler (Vermutung der Helfer).",
+   "sicherheit_am_druck": "offen (nicht am Druck gegengeprüft)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "üblich: Augustus (Kaiser Augustus)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A09",
+   "titel": "„span. olumna“ (ohne c) im Zusatz",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 125,
+     "stelle": "L62, columna, -ae f; Zusatzspalte",
+     "kennung": "W-B3-L62-12",
+     "gedruckt": "span. olumna",
+     "am_druck_geprueft": null,
+     "beleg_runde": "band3_wortschatz_v1.json, Feld unsicher (Abschrift A/B; keine Streitfall-Runde)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt; Vermerk im Feld unsicher",
+   "vermutung": "Fehlendes c (Vermutung).",
+   "sicherheit_am_druck": "offen (Abschrift A und B, nicht in Runde 6)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "span. columna",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A10",
+   "titel": "„lucundi acti labores.“ statt „iūcundī …“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 130,
+     "stelle": "L66, iūcundus, Spruch",
+     "kennung": "W-B3-L66-02",
+     "gedruckt": "lucundi acti labores.",
+     "am_druck_geprueft": null,
+     "beleg_runde": "band3_wortschatz_v1.json, Feld unsicher (keine Streitfall-Runde)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt; Vermerk im Feld unsicher",
+   "vermutung": "Druckbild oder Druckfehler (Vermutung).",
+   "sicherheit_am_druck": "offen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Das Wort ist iūcundus (Spruchanfang vermutlich „Iūcundī …“)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A11",
+   "titel": "accidere: Akut statt Längenstrich über a",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 179,
+     "stelle": "L46, accidere, áccidit",
+     "kennung": "W-B2-L46-18",
+     "gedruckt": "áccidit (Akut)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "band2_wortschatz_L38-50_B.json, Feld unsicher (keine Streitfall-Runde)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt; Vermerk im Feld unsicher",
+   "vermutung": "Helfer vermuteten Druckfehler; der Akut kann auch das Betonungszeichen des Buchs sein (wie intéllegō, néglegō, óccidō).",
+   "sicherheit_am_druck": "offen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Betonung stimmt: áccidit (Betonung auf der drittletzten Silbe); Akut im Buch sonst Betonungszeichen",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-A12",
+   "titel": "Inhaltsverzeichnis Band 2 nennt „PPA“ statt „PPP“",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 202,
+     "stelle": "L32 G1 S: Thema im Inhaltsverzeichnis",
+     "kennung": "G-B2-L32-G1S",
+     "gedruckt": "PPA (Inhaltsverzeichnis) gegen PPP (Seite 202)",
+     "am_druck_geprueft": null,
+     "beleg_runde": "band2_grammatik_G_gegen_H.json, Hinweis der Helferfassung (kein Streitfall am Druck)"
+    }
+   ],
+   "unsere_fuehrung": "Datei führt den Seitentitel (PPP)",
+   "vermutung": "Druckfehler im Inhaltsverzeichnis (Vermutung der Helfer).",
+   "sicherheit_am_druck": "offen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "PPP (laut Thema der Seite)",
+   "notiz": "Zuordnung der Notiz zu L32 G1 S aus der Stellung im Vergleichsdokument erschlossen."
+  },
+  {
+   "id": "AUF-A13",
+   "titel": "Gruppenüberschrift „ne“ ohne Längenstrich (Einleitende Wörter mit mehreren Bedeutungen)",
+   "art": "vermuteter_druckfehler",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 251,
+     "stelle": "Anhang 8 Einleitende Wörter, Überschrift ne",
+     "kennung": "band2_formen_buch_konsens.json, Tabelle S.251",
+     "gedruckt": "ne (ohne Strich); in derselben Gruppe „nē … quidem“ mit Strich",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.14; Runde 6 Band 1/2, T-ne (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 187,
+     "stelle": "Anhang 9 Einleitende Wörter, Überschrift ne (im Druck eine Überschriftszeile über fünf Bedeutungszeilen)",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle S.187",
+     "gedruckt": "ne (ohne Strich); nē … quidem mit Strich",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-21 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt (ne ohne Strich)",
+   "vermutung": "Die Überschrift fasst Subjunktion nē und Fragepartikel -ne zusammen; Schreibung ohne Strich kann Absicht oder Versehen sein (Vermutung offen).",
+   "sicherheit_am_druck": "sicher (Wortlaut gedruckt)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Subjunktion nē mit langem ē; Fragepartikel -ne kurz",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B01",
+   "titel": "cōnspicere: Perfekt cōnspēxī gegen cōnspexī",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 166,
+     "stelle": "Wortschatz L15, Kasten",
+     "kennung": "W-B1-L15-19",
+     "gedruckt": "cōnspicere, cōnspiciō, cōnspēxī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T1-9 (sicher; Allgemeine Ausgabe)"
+    },
+    {
+     "band": 1,
+     "seite": 252,
+     "stelle": "Anhang Stammformen Nr.55",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.252",
+     "gedruckt": "cōnspēxī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T1-17 (sicher; Allgemeine Ausgabe)"
+    },
+    {
+     "band": 2,
+     "seite": 158,
+     "stelle": "Wortschatz L30",
+     "kennung": "W-B2-L30-12",
+     "gedruckt": "cōnspēxī",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest)"
+    },
+    {
+     "band": 2,
+     "seite": 266,
+     "stelle": "Anhang Stammformen Nr.98",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.266",
+     "gedruckt": "cōnspexī (e ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-4 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 204,
+     "stelle": "Anhang Stammformen (eingerückt), cōnspicere",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.204",
+     "gedruckt": "cōnspexī (ebenso dēspexī, perspexī, prōspexī, respexī ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-9/17 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei (Wortschatz B2 L30 ungeprüft)",
+   "vermutung": "Band 1 druckt ē, Band 2 und 3 (Anhang) e; ob der Wortschatz B2 L30 dem Band-1-Muster oder dem eigenen Anhang folgt, ist offen.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B02",
+   "titel": "mihī gegen mihi",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 241,
+     "stelle": "Anhang Tabelle 3.1 Personalpronomina, Dat. Sg. 1. P.",
+     "kennung": "band1_formen_buch_konsens.json, Tabelle S.241",
+     "gedruckt": "mihī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T3-1 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 253,
+     "stelle": "Anhang Stammformen Nr.62 placēre",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.253",
+     "gedruckt": "mihī placet / mihī placuit",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T1-18 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 201,
+     "stelle": "L10 G1 F, Personalpronomina",
+     "kennung": "G-B1-L10-G1F",
+     "gedruckt": "mihī (mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.4a (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 165,
+     "stelle": "Wortschatz L14",
+     "kennung": "W-B1-L14-11",
+     "gedruckt": "mihī placet",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 1,
+     "seite": 233,
+     "stelle": "L23 G3 S Beispielsätze",
+     "kennung": "G-B1-L23-G3S",
+     "gedruckt": "Mihī crēditis. / Crēdite mihī!",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 2,
+     "seite": 244,
+     "stelle": "Anhang Tabelle 3.1 Personalpronomina",
+     "kennung": "band2_formen_buch_konsens.json, Tabelle S.244",
+     "gedruckt": "mihi (ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T-mihi2 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 267,
+     "stelle": "Anhang Stammformen Nr.110 placēre",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.267",
+     "gedruckt": "mihi placet / mihi placuit",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T1-18 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 171,
+     "stelle": "Wortschatz L40",
+     "kennung": "W-B2-L40-13",
+     "gedruckt": "mihi opus est + Abl.",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 3,
+     "seite": 178,
+     "stelle": "Anhang Tabelle 3.1 Personalpronomina",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle S.178",
+     "gedruckt": "mihi",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T3-1 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 206,
+     "stelle": "Anhang Stammformen Nr.161 placēre",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.206",
+     "gedruckt": "mihi placet / mihi placuit",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-18 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 122,
+     "stelle": "Wortschatz L59",
+     "kennung": "W-B3-L59-23",
+     "gedruckt": "mihi persuāsum est",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei",
+   "vermutung": "Band 1 (Allgemeine Ausgabe) druckt mihī, Band 2 und 3 mihi; in Band 2/3 tragen mē, tē, tū, nōs, vōs in derselben Tabelle Striche, es wird also nichts verschluckt.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Schluss-i von mihi (ebenso tibi, sibi) kann lang oder kurz gemessen werden; beide Schreibungen sind vertretbar",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B03",
+   "titel": "ūndecim gegen undecim",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 243,
+     "stelle": "Anhang Tabelle 4.2 Numeralia, Nr.11",
+     "kennung": "band1_formen_buch_konsens.json, Tabelle S.243",
+     "gedruckt": "ūndecim, ūndecimus, -a, -um",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T3-2/3 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 222,
+     "stelle": "L19 G2 F, Numeralia 1–12",
+     "kennung": "G-B1-L19-G2F",
+     "gedruckt": "ūndecim, ūndecimus",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 2,
+     "seite": 247,
+     "stelle": "Anhang Tabelle 4.2, XI",
+     "kennung": "band2_formen_buch_konsens.json, Tabelle S.247",
+     "gedruckt": "undecim, undecimus, -a, -um",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T-undecim (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 196,
+     "stelle": "L29 G2 F Numeralia 11–2000",
+     "kennung": "G-B2-L29-G2F",
+     "gedruckt": "undecim",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 3,
+     "seite": 182,
+     "stelle": "Anhang Tabelle 4.2, Nr.11",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle S.182",
+     "gedruckt": "undecim, undecimus, -a, -um (trēdecim, quīndecim mit Strich in derselben Tabelle)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T3-2/3 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei",
+   "vermutung": "Band 1 druckt ū, Band 2/3 u.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B04",
+   "titel": "ārdēre: Perfekt ārsī gegen arsī",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 175,
+     "stelle": "Wortschatz L22",
+     "kennung": "W-B1-L22-04",
+     "gedruckt": "ārdēre, ārdeō, ārsī (ā mit Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-10 W (sicher; Allgemeine Ausgabe)"
+    },
+    {
+     "band": 1,
+     "seite": 250,
+     "stelle": "Anhang Stammformen Nr.5",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.250",
+     "gedruckt": "ārdēre, ārdeō, arsī (a in arsī ohne Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-10 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 261,
+     "stelle": "Anhang Stammformen Nr.12",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.261",
+     "gedruckt": "ārdēre, ārdeō, arsī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-10 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 198,
+     "stelle": "Anhang Stammformen Nr.14",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.198",
+     "gedruckt": "ārdēre, ārdeō, arsī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-10 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt",
+   "vermutung": "Im Anhang aller drei Bände steht in derselben Zeile ā in ārdēre/ārdeō, aber a in arsī; nur der Wortschatz Band 1 druckt ārsī (echte Abweichung im Buch).",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B05",
+   "titel": "īre: Perfekt 2. P. īstī/īstis gegen istī/istis",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 226,
+     "stelle": "L21 G2 F, Sonderkonjugation īre, Perfekt",
+     "kennung": "G-B1-L21-G2F",
+     "gedruckt": "istī / istis (istī mit Strich auf ī, istis ohne)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 5 Nr.6 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 249,
+     "stelle": "Anhang 9.2.3 īre, Perfekt",
+     "kennung": "band1_formen_buch_konsens.json, Tabelle 9.2.3",
+     "gedruckt": "īstī / īstis; Inf. Perf. īsse",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 2 Nr.1a–c (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "beide wie gedruckt; Vermerk an beiden Stellen",
+   "vermutung": "Beide Schreibungen stehen im selben Band 1 (Allgemeine Ausgabe).",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B06",
+   "titel": "tangere: Perfekt tétigī gegen tetigī",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 166,
+     "stelle": "Wortschatz L15",
+     "kennung": "W-B1-L15-31",
+     "gedruckt": "tangere, tangō, tétigī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, W-L15-31 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 252,
+     "stelle": "Anhang Nr.40",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.252",
+     "gedruckt": "tétigī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 2 Nr.5; Runde 6 Band 1/2, T2-5 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 265,
+     "stelle": "Anhang Nr.73",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.265",
+     "gedruckt": "tétigī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-5 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 202,
+     "stelle": "Anhang Nr.82",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.202",
+     "gedruckt": "tétigī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-5 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 168,
+     "stelle": "Wortschatz L38",
+     "kennung": "W-B2-L38-03",
+     "gedruckt": "tangere, tangō, tetigī, tāctum",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei",
+   "vermutung": "Anhang und Wortschatz B1 mit Akut; Wortschatz B2 L38 ohne (am Druck offen).",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Akut ist im Buch das Betonungszeichen, keine Quantität",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B07",
+   "titel": "intellegere / neglegere: Präsens mit Akut gegen ohne",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 157,
+     "stelle": "Wortschatz L7",
+     "kennung": "W-B1-L07-21",
+     "gedruckt": "intellegere, intéllegō",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest); Runde 1 Nr.16 sicher am Druck"
+    },
+    {
+     "band": 1,
+     "seite": 168,
+     "stelle": "Wortschatz L16",
+     "kennung": "W-B1-L16-03",
+     "gedruckt": "intéllegō, intellēxī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, W-L16-03 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 166,
+     "stelle": "Wortschatz L15",
+     "kennung": "W-B1-L15-37",
+     "gedruckt": "neglegere, néglegō, neglēxī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, W-L15-37 (sicher)"
+    },
+    {
+     "band": 1,
+     "seite": 251,
+     "stelle": "Anhang Nr.28",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.251",
+     "gedruckt": "intéllegō, néglegō",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 2 Nr.2/3; Runde 6 Band 1/2 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 263,
+     "stelle": "Anhang",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.263",
+     "gedruckt": "intéllegō, néglegō",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-2/6 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 201,
+     "stelle": "Anhang Nr.54",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.201",
+     "gedruckt": "intéllegō, néglegō",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-2, T2-6 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 161,
+     "stelle": "Wortschatz L32",
+     "kennung": "W-B2-L32-02 / W-B2-L32-03",
+     "gedruckt": "intellegō / neglegō (ohne Akut)",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei",
+   "vermutung": "Offen ist nur der Wortschatz B2 L32.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "Akut ist Betonungszeichen des Buchs (Betonung intéllegō, néglegō stimmt)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B08",
+   "titel": "sinere: sinō, sīvī gegen sino, sivi",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 173,
+     "stelle": "Wortschatz L21",
+     "kennung": "W-B1-L21-22",
+     "gedruckt": "sinere, sinō, sīvī",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Zeile in Runde 6 am Druck nicht gefunden (Rest)"
+    },
+    {
+     "band": 1,
+     "seite": 251,
+     "stelle": "Anhang Nr.19",
+     "kennung": "band1_formen_buch_konsens.json, Stammformen S.251",
+     "gedruckt": "sinō, sīvī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-8/9 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 263,
+     "stelle": "Anhang Nr.37",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.263",
+     "gedruckt": "sinō, sīvī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-9 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 200,
+     "stelle": "Anhang Nr.41",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.200",
+     "gedruckt": "sinō, sīvī",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-8/9 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 166,
+     "stelle": "Wortschatz L36",
+     "kennung": "W-B2-L36-01",
+     "gedruckt": "sinere, sino, sivi, situm (ohne Zeichen)",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie Datei bzw. wie gedruckt",
+   "vermutung": "Im Anhang aller Bände mit Zeichen; Wortschatz B2 L36 ohne – am Druck offen.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "sinō, sīvī (so üblich in Lehrbüchern)",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B09",
+   "titel": "īre: PPP itum gegen ītum",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 267,
+     "stelle": "Anhang Nr.114 īre",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.267",
+     "gedruckt": "īre, eō, iī, itum (kein Strich)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T2-20 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 207,
+     "stelle": "Anhang Nr.168 īre",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.207",
+     "gedruckt": "itum (ebenso abitum, aditum, exitum …)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-20 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 164,
+     "stelle": "Wortschatz L35",
+     "kennung": "W-B2-L35-02",
+     "gedruckt": "īre, eō, iī, ītum",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht geprüft (Rest)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie Datei bzw. wie gedruckt",
+   "vermutung": "Offen ist nur der Wortschatz B2 L35.",
+   "sicherheit_am_druck": "sicher für die geprüften Stellen",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-B10",
+   "titel": "parere (gebären): parĕre mit Breve gegen parere ohne Zeichen",
+   "art": "bandabweichung",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 156,
+     "stelle": "Wortschatz L28",
+     "kennung": "W-B2-L28-09",
+     "gedruckt": "parĕre, pariō, peperī (Breve; Breve oder Caron am Bild nicht eindeutig, kein Makron)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 3 Nr.3 (sicher); Runde 6 Band 1/2, T-parere (ziemlich sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 167,
+     "stelle": "Wortschatz L37",
+     "kennung": "W-B2-L37-06",
+     "gedruckt": "parere, pariō, peperī, partum",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    },
+    {
+     "band": 2,
+     "seite": 266,
+     "stelle": "Anhang Nr.99",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.266",
+     "gedruckt": "parere (ohne Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 3 Zusatz; Runde 6 Band 1/2, T1-20/T2-15 (sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 204,
+     "stelle": "Anhang Nr.111",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.204",
+     "gedruckt": "parere (ohne Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-15 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "jede Stelle wie gedruckt bzw. wie Datei",
+   "vermutung": "Nur Wortschatz B2 L28 trägt das Kürzezeichen.",
+   "sicherheit_am_druck": "sicher / ziemlich sicher (Breve gegen Caron)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "parĕre „gebären“ hat kurzes e; parēre „gehorchen“ hat langes e",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-C01",
+   "titel": "Klammer über vier Verben (L63): redaktionelle Beschreibung im Eintrag",
+   "art": "darstellung_unserer_datei",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 126,
+     "stelle": "Wortschatz L63, cūrāre / dare / suscipere / trādere",
+     "kennung": "W-B3-L63-12",
+     "gedruckt": "im Druck: vier kursive Verben untereinander, rechts geschweifte Klammer, daneben grau „(m. Gerundivum im Akk.)“; Datei: „trādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))“",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-7 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "unverändert (Beschreibung steht in buch_latein)",
+   "vermutung": "Buchtext ist identisch; nur die Beschreibung der Klammer ist redaktioneller Zusatz.",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": "Entscheidung, ob die Beschreibung aus buch_latein in ein eigenes Feld wandert, liegt beim Projektleiter."
+  },
+  {
+   "id": "AUF-C02",
+   "titel": "Überschrift „ne“ je Zeile wiederholt",
+   "art": "darstellung_unserer_datei",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 187,
+     "stelle": "Anhang 9 Einleitende Wörter, Gruppe ne",
+     "kennung": "band3_formen_buch_konsens.json, Tabelle S.187",
+     "gedruckt": "im Druck eine Überschriftszeile über fünf Bedeutungszeilen; Datei wiederholt „ne“ je Zeile",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-21"
+    }
+   ],
+   "unsere_fuehrung": "unverändert",
+   "vermutung": "Darstellungsfrage, kein Inhaltsfehler.",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-C03",
+   "titel": "Auslassungszeichen: Ellipse oder drei Punkte",
+   "art": "darstellung_unserer_datei",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 114,
+     "stelle": "Wortschatz L53, trāns (m. Akk.)",
+     "kennung": "W-B3-L53-19",
+     "gedruckt": "„über … hinüber; jenseits“ – im Druck ein Auslassungszeichen mit Leerzeichen davor und danach; Zeichenart (Ellipse oder drei Punkte) am Bildschirmbild nicht entscheidbar",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-6 (unsicher)"
+    }
+   ],
+   "unsere_fuehrung": "Ellipse „…“ (Abschrift A), B-Lesung drei Punkte",
+   "vermutung": "Rein typografisch.",
+   "sicherheit_am_druck": "unsicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-C04",
+   "titel": "Schriftbild „NcI“ oder „Ncl“",
+   "art": "darstellung_unserer_datei",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 206,
+     "stelle": "Anhang Stammformen Nr.156 ferre, fertur/feruntur (m. NcI)",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.206",
+     "gedruckt": "im Druck letztes Zeichen ein glatter Strich, Tendenz kleines l; I und l in dieser Schrift fast gleich",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T1-28 (unsicher)"
+    }
+   ],
+   "unsere_fuehrung": "NcI (Abkürzung Nominativus cum Infinitivo)",
+   "vermutung": "Inhaltlich ist NcI gemeint; die Schreibung im Druck ist nicht entscheidbar.",
+   "sicherheit_am_druck": "unsicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": "Kein Eingriff empfohlen."
+  },
+  {
+   "id": "AUF-D01",
+   "titel": "hīc „hier“ gegen hic „dieser“ (zwei Wörter, kein Befund)",
+   "art": "verschiedene_woerter",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 150,
+     "stelle": "Wortschatz L1",
+     "kennung": "W-B1-L01-13",
+     "gedruckt": "hīc (Rest: Seite in Runde 6 nicht geprüft)",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Runde 6 Band 1/2: nicht geprüft"
+    },
+    {
+     "band": 2,
+     "seite": 156,
+     "stelle": "Wortschatz L28",
+     "kennung": "W-B2-L28-11",
+     "gedruckt": "hic, haec, hoc (ohne Zeichen)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 1/2, T-hic28 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie Datei",
+   "vermutung": "zwei verschiedene Wörter",
+   "sicherheit_am_druck": "sicher (B2)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-D02",
+   "titel": "causa „Grund“ gegen causā „wegen“ (kein Befund)",
+   "art": "verschiedene_woerter",
+   "stellen": [
+    {
+     "band": 1,
+     "seite": 176,
+     "stelle": "Wortschatz L23",
+     "kennung": "W-B1-L23-03",
+     "gedruckt": "causa",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Skriptsuche Runde 6 offen, Tabelle 2 Nr.11"
+    },
+    {
+     "band": 3,
+     "seite": 124,
+     "stelle": "Wortschatz L61",
+     "kennung": "W-B3-L61-19",
+     "gedruckt": "causā (m. Gen.; nachgestellt)",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-11 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie Datei",
+   "vermutung": "Nominativ gegen Ablativ (Präposition)",
+   "sicherheit_am_druck": "sicher",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-D03",
+   "titel": "liber „Buch“ gegen līber „frei“ (kein Befund)",
+   "art": "verschiedene_woerter",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 160,
+     "stelle": "Wortschatz L31",
+     "kennung": "W-B2-L31-17",
+     "gedruckt": "liber",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Skriptsuche Runde 6 offen, Tabelle 2 Nr.19"
+    },
+    {
+     "band": 2,
+     "seite": 181,
+     "stelle": "Wortschatz L48",
+     "kennung": "W-B2-L48-04",
+     "gedruckt": "līber",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Skriptsuche Runde 6 offen, Tabelle 2 Nr.19"
+    }
+   ],
+   "unsere_fuehrung": "wie Datei",
+   "vermutung": "zwei verschiedene Wörter",
+   "sicherheit_am_druck": "nicht am Druck geprüft",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "liber „Buch“ kurz, līber „frei“ lang",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-D04",
+   "titel": "latus „Seite“ gegen lātus „breit“ (kein Befund)",
+   "art": "verschiedene_woerter",
+   "stellen": [
+    {
+     "band": 3,
+     "seite": 118,
+     "stelle": "Wortschatz L56",
+     "kennung": "W-B3-L56-23",
+     "gedruckt": "latus, lateris n",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-22 (sicher)"
+    },
+    {
+     "band": 2,
+     "seite": 183,
+     "stelle": "Wortschatz L50",
+     "kennung": "W-B2-L50-13",
+     "gedruckt": "lātus",
+     "am_druck_geprueft": false,
+     "beleg_runde": "nicht am Druck geprüft"
+    }
+   ],
+   "unsere_fuehrung": "wie Datei",
+   "vermutung": "zwei verschiedene Wörter",
+   "sicherheit_am_druck": "sicher (B3)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "latus „Seite“ kurz, lātus „breit“ lang",
+   "notiz": ""
+  },
+  {
+   "id": "AUF-D05",
+   "titel": "occidere „untergehen“ (óccidō, óccidī) gegen occīdere „töten“ (kein Befund)",
+   "art": "verschiedene_woerter",
+   "stellen": [
+    {
+     "band": 2,
+     "seite": 264,
+     "stelle": "Anhang Nr.64/69",
+     "kennung": "band2_formen_buch_konsens.json, Stammformen S.264",
+     "gedruckt": "occidere, óccidō, óccidī – occīdere, occīdō, occīdī, occīsum",
+     "am_druck_geprueft": false,
+     "beleg_runde": "Runde 6 Band 3 prüft S.202 (T2-16/17/18, sicher)"
+    },
+    {
+     "band": 3,
+     "seite": 202,
+     "stelle": "Anhang Nr.73/78",
+     "kennung": "band3_formen_buch_konsens.json, Stammformen S.202",
+     "gedruckt": "occidere, óccidō, óccidī (Akut = Betonung) – occīdere, occīdō, occīdī, occīsum",
+     "am_druck_geprueft": true,
+     "beleg_runde": "Runde 6 Band 3, T2-16/17/18 (sicher)"
+    }
+   ],
+   "unsere_fuehrung": "wie gedruckt",
+   "vermutung": "zwei verschiedene Verben",
+   "sicherheit_am_druck": "sicher (B3)",
+   "empfehlung_fuer_app": "",
+   "sprachlich_ueblich": "unbekannt",
+   "notiz": ""
+  }
+ ]
+}

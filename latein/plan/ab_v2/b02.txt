@@ -1,0 +1,86 @@
+151|T=Autor,author|g=Autor = Urheber
+152|T=Taverne|g=Taverne Kl. 8
+153|K=E|g=forte = zufällig, nicht musikalisch laut
+154|T=intelligent,Intelligenz,intelligence|g=intelligent trägt knapp (klug/verstehen)
+156|T=preserve,konservieren|g=preserve Kl. 8
+158|g=convince/convict nur Merkhilfe; Bedeutung überführen weicht ab
+159|T=Gaudi|a=d|ae=gaudēre+-ium|g=gaudēre früher, gleicher Stamm
+160|g=Gladiator nur Merkhilfe (kommt früher)
+161|T=arms,army|g=arms Kl. 8; Armee nur Merkhilfe
+163|T=people|g=people (Lautähnlichkeit) trägt knapp
+164|T=exercise|g=exercise
+166|e=Ferrum@de@E@T|g=Ferrum = Eisen (Chemie)
+167|T=liberty|g=liberty Kl. 8
+169|g=affect nur Merkhilfe; Bedeutung versehen weicht ab
+170|T=licence,Lizenz|g=licence Kl. 8
+171|T=solo,Solo|g=Solo = allein
+173|g=kreativ nur Merkhilfe; Basis später
+174|g=corpse/Korpus nur Merkhilfe
+175|T=rar,rare|g=rar/rare tragen, aber Kl. 8
+177|a=d|g=Warnung gestrichen: labōrāre früher, labor = Arbeit; Labor-Verwechslung unwahrscheinlich
+180|T=Weste,vest|g=Weste = Kleidungsstück
+181|T=Tunika|g=Tunika
+182|T=Toga|g=Toga
+183|T=Konsul|g=Konsul
+184|g=Kurs/Kurier/course nur Merkhilfe
+185|T=Habitat|g=Habitat Kl. 8
+188|T=per|g=per = durch
+189|K=E|g=Post (Briefpost) vs post = nach; P.S. rettet
+190|T=Exit,Export|g=exit/Export = aus
+191|T=super|g=super
+194|T=in,into|g=in
+195|T=subtitle,submarine|g=submarine Kl. 8
+196|g=stand/Station nur Merkhilfe
+198|a=u|g=ab+dare = wegtun, undurchsichtig
+199|g=binoculars nur Merkhilfe
+200|K=E|g=āmittere = verlieren, nicht admit
+204|a=d|g=timēre früher, -or
+205|T=Mutation,mutieren|g=Mutation = Veränderung
+207|T=donate|g=donate Kl. 8
+208|T=Penalty,penalty,punish|g=Penalty = Strafe
+209|a=d|g=studēre früher + -ium
+212|a=d|g=venīre + con-; Nebenbedeutung passen beachten
+213|T=parent,parents|g=parent
+214|T=liberty|a=u|g=liberty Kl. 8
+215|T=fortune|g=fortune Kl. 8
+221|T=grateful|g=grateful Kl. 8
+225|a=e|g=esse + prō- nur mit Erklärung
+231|T=Deponie,Depot,deposit|g=deposit Kl. 8
+232|g=Magnum nur Merkhilfe
+234|T=Bonus|g=Bonus
+235|T=Malus|g=Malus Kl. 8
+236|K=E|g=vir nicht dt. wir; Werwolf nur Merkhilfe
+238|T=master,headmaster|g=headmaster Kl. 8
+240|T=miserable,miserabel|g=miserable Kl. 8
+241|T=recognize|g=recognize Kl. 8
+242|T=memory,memorize,memorieren|g=memory Kl. 8
+243|g=consume/Konsum nur Merkhilfe
+246|T=Tempus,tense|g=Tempus = Zeitform
+247|T=Moral,moral|g=Moral = Sitten
+249|T=Multimedia,multi-,multiply|g=multi- = viele; Kl. 8
+252|T=miracle,admire|g=miracle Kl. 8
+253|K=E|g=Kopie vs cōpia (Menge)
+255|T=prepare|g=prepare
+258|T=Quest,question|g=Quest = Suche
+259|T=invent,inventor|g=invent Kl. 8
+264|T=science,conscious|g=science = Wissenschaft (Wissen)
+265|T=Modus|g=Modus Kl. 8
+268|T=via,Viadukt|g=via Kl. 8
+269|T=unit|g=unit = Einheit, knapp
+270|T=access|g=access Kl. 8
+271|a=d|g=ōrātor früher + -tiō
+272|T=ergo|g=ergo Kl. 8
+273|T=urban,suburb|g=urban Kl. 8
+274|T=compose,composition,Komposition|g=compose Kl. 8
+275|g=Warnung gestrichen (Indiz nur schwächer); Indiz/indicate nur Merkhilfe
+276|g=animal/animieren nur Merkhilfe (anima/animus)
+278|T=Pater,Paternoster|g=Pater Kl. 8; father nur Merkhilfe
+279|T=klar,clear|g=klar/clear (Nebenbedeutung berühmt)
+283|a=d|g=scelus früher + -ātus
+290|F=y|g=nōn + -ne
+291|T=please,pleasure|g=please/pleasure
+292|T=host|g=host Kl. 8; Hotel nur Merkhilfe
+294|T=volunteer|g=volunteer Kl. 8; will nur Merkhilfe
+295|F=y|g=velle + nōn
+296|F=y|g=velle + magis
+297|g=brother nur Merkhilfe (f wird b)

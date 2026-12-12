@@ -57,3 +57,9 @@ Offene Punkte nach der Einarbeitung der Runde 8. Fakten und Vermutungen getrennt
 | R22 | 1/2/3 | – | 298 Fälle „wahrscheinlich echte Formvariante“ (streitfaelle_runde8_offen.md, Abschnitt 4) | unverändert | nicht einzeln am Druck geprüft; Stichprobe der Prüfer auf den geöffneten Seiten: alle richtig. |
 | R23 | 2 | 197 | Grammatik L29 G2 F, undēsexāgintā | undēsexāgintā | Fakt: Buch druckt so (zwei Lesungen, hoch). Im geprüften Material (Wortschatz/Anhang) gibt es kein Gegenstück, daher keine Gruppe-E-Eintragung; kein Datei-Fehler. |
 
+
+## Nachtrag 12.12., Runde 8b (bestand/streitfaelle_runde8b.md, Druckbild, je zwei Lesungen)
+- Band 1 S.226, īre: Perfekt īstī / īstis wie im Anhang S.249 (bestätigt). Randkasten gedruckt "eo, is, ii" ohne Längenzeichen: im Regeltext von G-B1-L21-G2F so eingetragen (R18 erledigt).
+- Band 3 S.112: Wendung "inīque ferre" ohne Strich auf dem End-e; Grammatik S.138 druckt "inīquē". Beide Dateien stimmen mit dem Druck; uneinheitliche Schreibung des Buchs (steht als AUF-E09 in den Auffälligkeiten).
+- Band 2: "Participium coniunctum" und "Genus Verbi" im Grammatikteil ohne Längenzeichen (bestätigt). Wortschatz W-B2-L38-28 coniūnctum nicht nachgesehen (offen, geringe Bedeutung).
+- Band 3 S.153: cōnfīrmāvit mit Strich bestätigt (dritte und vierte Lesung); Wortschatz Band 2 S.163 cōnfīrmāre ebenso.

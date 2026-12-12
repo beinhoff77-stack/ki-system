@@ -378,6 +378,14 @@
      "quelle": "redaktion",
      "begruendung": "Beide Zahlen mit derselben Zahl malnehmen oder teilen ist Erweitern und Kürzen; das Ergebnis dient der Verhältnisgleichung."
     },
+    "aufteilen": {
+     "regel": "rr.verhaeltnis",
+     "weitere": [
+      "id.verhaeltnisse.wert_fuer_eins"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Aufteilen im Verhältnis: erst auf einen Teil (Wert für eins), dann auf viele; passt zur Regel „Erst auf eins, dann auf viele“."
+    },
     "gemischte_zahlen": {
      "regel": "id.zahlen.schreibweisen",
      "weitere": [],

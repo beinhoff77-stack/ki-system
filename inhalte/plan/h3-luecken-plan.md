@@ -41,7 +41,7 @@ Methode: Stichwortabfrage (grob, nur Hinweis) auf freigegebene Aufgaben der Ziel
 Gestrichen wird erst nach Lesen der Zielaufgaben. Kein Eintrag wird hier ohne Beleg gestrichen.
 
 ## Tranchen
-1. **aufteilen** (fehlende Etappe, kein Kind betroffen, klarer Fall, fertig als Paket: `inhalte/plan/h3-luecken-t1.md`).
+1. **aufteilen** (fehlende Etappe nach bruch.brueche, Pflicht, mit Fehlbildern und Regel; fertig als Paket, noch nicht eingespielt: `inhalte/plan/h3-luecken-t1.md`).
 2. einheitsrate, strecken: Zieleinheiten unberührt, mittlerer Aufwand, Lücke vermutlich echt.
 3. folgen (2 Etappen), vektoren/eigenschaften: eindeutig echte Lücken, noch kein Kind betroffen.
 4. Umkehr, Scharen, bedingt, reinquadratisch: erst nach Stichprobenprüfung der "wahrscheinlich keine Lücke"-Fälle.

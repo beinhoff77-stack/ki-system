@@ -1,15 +1,15 @@
--- H3-Lücken Tranche 1 (ETAPPE) – Probe oder Einspielen oder Rücknahme (Zeile v_probe / Dateiname): Etappe aufteilen (nach gleichwertig, nur Vertiefung) in Einheit 9, Kann-Satz, Stadt; Bindung am Inhalt (md5)
+-- H3-Lücken Tranche 1 (ETAPPE) – Probe oder Einspielen oder Rücknahme (Zeile v_probe / Dateiname): Etappe aufteilen (nach gleichwertig, Pflicht) in Einheit 9, Kann-Satz, Stadt; Bindung am Inhalt (md5)
 -- Erzeugt von tools/h3_luecken_t1.py (nicht von Hand ändern). Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Nur mit ausdrücklichem Satz des Projektleiters/Nutzers einspielen.
 -- Probe (v_probe = true, rollt ALLES zurück) und Einspielen sind byte-gleich bis auf die Zeile v_probe. Zweiter Lauf: nichts schreiben. Nicht schreiben, solange ein Kind lernt (Fingerabdrücke -> sonst Abbruch, einfach wiederholen).
--- Reihenfolge: AUFG -> ETAPPE; Rücknahme: ETAPPE -> AUFG. Danach: python3 -I tools/h3_luecken_t1.py --themen (Themen-Dateien nachziehen).
+-- Reihenfolge: AUFG (A, B) -> RF -> ETAPPE; Rücknahme: ETAPPE -> RF -> AUFG. Danach: python3 -I tools/h3_luecken_t1.py --themen (Themen-Dateien nachziehen).
 do $h3e$
 declare
   v_probe boolean := true;
-  v_x constant jsonb := $h3j${"et":{"lernziel":"aufteilen","titel":"Im Verhältnis aufteilen","regel":"Teile zusammenzählen, ⟦einen Teil berechnen⟧, dann mit a und mit b malnehmen.","schritte":[{"text":"3 + 5 = 8 Teile."},{"text":"Ein Teil: 120 € : 8 = 15 €.","bild":{"teil_text":"1 Teil = 15 €"}},{"text":"3 Teile: 3 · 15 € = ⟦45 €⟧.","bild":{"teil_text":"45 €"}},{"text":"5 Teile: 5 · 15 € = ⟦75 €⟧.","bild":{"teil_text":"45 €","zeilen":[{"teile":8,"gefaerbt":5}]}}],"bild":{"typ":"bruchstreifen","teile":8,"gefaerbt":3,"ganzes":"120 €"},"fehler":"120 € : 3 und 120 € : 5 ist falsch. Zusammen wären das nur 64 €. Teile durch die ⟦Summe der Teile⟧.","einstieg":"Zwei Geschwister gewinnen 120 €. Eines hat 3 € Einsatz gezahlt, das andere 5 €. Sie verteilen im Verhältnis 3 : 5. Dafür zählt man die ⟦Teile⟧.","woerter":[["Teile","gleich große Stücke; bei 3 : 5 sind es zusammen 8"]]},"tf":{"k":"aufteilen","text":"Im Verhältnis aufteilen","lernziele":["aufteilen"]},"kann":"eine Gesamtmenge im Verhältnis aufteilen, zum Beispiel 110 im Verhältnis 7 : 4","stadt":{"name":"Oldenburg","b":53.14118,"l":8.21467,"g":2858732,"gn":"Oldenburg"}}$h3j$::jsonb;
-  v_agg constant jsonb := '{"f": "50a0cc2c0db23e78227a8b88a606faaf", "a": "fcc82bba9ae36e8970ed819034842b3e", "o": "bcde4d104136256ae292762511d0924e", "h": "febdd0263c9b23eaad951bed4a156f39", "w": "261e672282803d59b9d8ffae8c06a64e"}'::jsonb; v_m_alt constant text := '2a405ba7eec76c4086f27b3c3e8f5037'; v_m_neu constant text := 'f145819668d51adcbbe43793848d695f'; v_n_auf constant int := 34;
+  v_x constant jsonb := $h3j${"et":{"lernziel":"aufteilen","titel":"Im Verhältnis aufteilen","regel":"Teile zusammenzählen, ⟦einen Teil berechnen⟧, dann mit a und mit b malnehmen.","schritte":[{"text":"3 + 5 = 8 Teile."},{"text":"Ein Teil: 120 € : 8 = 15 €.","bild":{"teil_text":"1 Teil = 15 €"}},{"text":"3 Teile: 3 · 15 € = ⟦45 €⟧.","bild":{"teil_text":"45 €"}},{"text":"5 Teile: 5 · 15 € = ⟦75 €⟧.","bild":{"teil_text":"45 €","zeilen":[{"teile":8,"gefaerbt":5}]}}],"bild":{"typ":"bruchstreifen","teile":8,"gefaerbt":3,"ganzes":"120 €"},"fehler":"120 € : 3 und 120 € : 5 ist falsch. Zusammen wären das nur 64 €. Teile durch die ⟦Summe der Teile⟧.","einstieg":"Zwei Geschwister gewinnen 120 €. Eines hat 3 € Einsatz gezahlt, das andere 5 €. Sie verteilen im Verhältnis 3 : 5. Dafür zählt man die ⟦Teile⟧.","woerter":[["Teile","gleich große Stücke; bei 3 : 5 sind es zusammen 8"]]},"tf":{"k":"aufteilen","text":"Im Verhältnis aufteilen","lernziele":["aufteilen"]},"kann":"eine Gesamtmenge im Verhältnis aufteilen, zum Beispiel 110 im Verhältnis 7 : 4","stadt":{"name":"Oldenburg","b":53.14118,"l":8.21467,"g":2857458,"gn":"Oldenburg"}}$h3j$::jsonb;
+  v_agg constant jsonb := '{"f": "50a0cc2c0db23e78227a8b88a606faaf", "a": "fcc82bba9ae36e8970ed819034842b3e", "o": "bcde4d104136256ae292762511d0924e", "h": "febdd0263c9b23eaad951bed4a156f39", "w": "261e672282803d59b9d8ffae8c06a64e"}'::jsonb; v_m_alt constant text := '2a405ba7eec76c4086f27b3c3e8f5037'; v_m_neu constant text := '5e53e1d6ad55a3794370d3978b21b022'; v_n_auf constant int := 34;
   v_tabs constant text[] := array['aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_vtest', 'aufgabe_nicht_schwer', 'einheit', 'thema', 'etappe_text', 'reise_stadt', 'reise_land', 'zuordnung', 'voraussetzung', 'block', 'block_thema', 'karte_stand', 'lernziel_stand', 'versuch', 'misch_ausgabe', 'sterne', 'route', 'testsitzung', 'rueckmeldung', 'wiederholung', 'lernender', 'regel', 'abgelegt', 'besprochen', 'flug_erstabschluss', 'wdh_runde', 'wdh_runde_etappe', 'wdh_staffel_sicherung', 'cockpit_besprechung_etappe', 'cockpit_np_erstwert', 'cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_sql text; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_audit jsonb := '{}'; r record;
-  tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist jsonb; v_b jsonb; v_a schule.aufgabe; v_inh jsonb; v_pos int; v_land bigint[]; v_st_ids bigint[]; v_st_id bigint; v_nst bigint; v_nsh int;
+  tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist jsonb; v_b jsonb; v_a schule.aufgabe; v_inh jsonb; v_ist_h text; v_pos int; v_land bigint[]; v_st_ids bigint[]; v_st_id bigint; v_nst bigint; v_nsh int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
@@ -31,6 +31,13 @@ begin
          'w', md5(string_agg(md5(coalesce(a.loesungsweg, '~')), ',' order by md5(coalesce(a.loesungsweg, '~'))))) into v_n, v_ist
     from schule.aufgabe a where a.einheit_id = 9 and a.variante_gruppe = 'aufteilen' and a.freigegeben;
   if v_n <> v_n_auf or v_ist is distinct from v_agg then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: die 34 Aufgaben des Pakets AUFG fehlen oder weichen ab (% da)', v_n; end if;
+  -- Regel und Fehlbilder da? (Paket RF: Regel bei allen 34 Aufgaben, 54 Fehlbilder)
+  select count(*) into v_n from schule.aufgabe_regel rg join schule.aufgabe a on a.id = rg.aufgabe_id where a.einheit_id = 9 and a.variante_gruppe = 'aufteilen' and rg.regel = 'rr.verhaeltnis';
+  if v_n <> v_n_auf or (select count(*) from schule.aufgabe_regel rg join schule.aufgabe a on a.id = rg.aufgabe_id where a.einheit_id = 9 and a.variante_gruppe = 'aufteilen') <> v_n_auf then
+    raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Regel der Aufgaben (Paket RF) fehlt oder weicht ab (% von 34)', v_n; end if;
+  select count(*), md5(string_agg(a.reihenfolge || '|' || f.nr || '|' || f.art || '|' || coalesce(f.luecke::text, '~') || '|' || f.wert || '|' || f.beschreibung || '|' || coalesce(f.fehlbild, '~') || '|' || coalesce(f.regel, '~'), ';' order by a.reihenfolge, f.nr))
+    into v_n, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.einheit_id = 9 and a.variante_gruppe = 'aufteilen';
+  if v_n <> 54 or v_ist_h is distinct from 'ea5ecfc952ef6ac43bda10c7ae77ea2e' then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Fehlbilder der Aufgaben (Paket RF) fehlen oder weichen ab (% da)', v_n; end if;
   v_land := array(select l.id from schule.reise_land l where l.thema_id = 21 and l.art = 'flug' order by l.id);
   if v_land is distinct from array[6]::bigint[] then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Reise-Land von Thema 21 nicht eindeutig (%)', v_land; end if;
   perform 1 from schule.reise_stadt s where s.land_id = 6 order by s.id for update;   -- Städte des Landes sperren
@@ -61,7 +68,7 @@ begin
         then jsonb_set(ab, '{lernziele}', (select jsonb_agg(l order by k) from (select l, o * 2 k from jsonb_array_elements(ab->'lernziele') with ordinality q2(l, o) union all select to_jsonb('aufteilen'::text), (select o * 2 + 1 from jsonb_array_elements_text(ab->'lernziele') with ordinality q3(l, o) where l = 'gleichwertig')) z)) else ab end order by o)
         from jsonb_array_elements(v_inh->'abschnitte') with ordinality q(ab, o)));
     v_inh := jsonb_set(v_inh, '{teilfaehigkeiten}', (v_inh->'teilfaehigkeiten') || jsonb_build_array(v_x->'tf'));
-    v_inh := jsonb_set(v_inh, '{bewertung,lernziele_vertiefung}', (v_inh#>'{bewertung,lernziele_vertiefung}') || to_jsonb('aufteilen'::text));
+    v_inh := jsonb_set(v_inh, '{bewertung,lernziele_pflicht}', (v_inh#>'{bewertung,lernziele_pflicht}') || to_jsonb('aufteilen'::text));
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = 9; end if;   -- einheit_schutz: nur für diesen Schritt
     update schule.einheit set inhalt = v_inh where id = 9;
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = 9; end if;
@@ -95,8 +102,8 @@ begin
   if (select array_agg(s.lernziel order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe')
      is distinct from (select array_agg(x->>'lernziel' order by o) from jsonb_array_elements(v_nach->'inhalt'->'etappen') with ordinality q(x, o)) then v_f := v_f || 'Städte-Reihenfolge ungleich Etappen-Reihenfolge'; end if;
   if (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := v_f || 'Reihenfolge der Städte nicht 1..15'; end if;
-  if not exists (select 1 from jsonb_array_elements(v_nach->'inhalt'->'bewertung'->'lernziele_vertiefung') l where l#>>'{}' = 'aufteilen') or exists (select 1 from jsonb_array_elements(v_nach->'inhalt'->'bewertung'->'lernziele_pflicht') l where l#>>'{}' = 'aufteilen') then
-    v_f := v_f || 'aufteilen muss Vertiefung, nicht Pflicht sein'; end if;
+  if exists (select 1 from jsonb_array_elements(v_nach->'inhalt'->'bewertung'->'lernziele_vertiefung') l where l#>>'{}' = 'aufteilen') or (select count(*) from jsonb_array_elements(v_nach->'inhalt'->'bewertung'->'lernziele_pflicht') l where l#>>'{}' = 'aufteilen') <> 1 then
+    v_f := v_f || 'aufteilen muss genau einmal Pflicht und nicht Vertiefung sein'; end if;
   if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := v_f || 'Kann-Satz fehlt'; end if;
   execute v_sql into v_fp_nach using '{}'::bigint[], array[v_st_id];
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
@@ -106,7 +113,10 @@ begin
   end loop;
   if v_audit is distinct from (case when v_z = 'alt' then jsonb_build_object('einheit', 1, 'etappe_text', 1, 'reise_stadt', 1 + v_nsh) else '{}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T1-ETAPPE ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'etappen_nachher', jsonb_array_length(v_nach->'inhalt'->'etappen'), 'stadt_platz', v_pos, 'staedte_nachgerueckt', v_nsh, 'schreibzeilen_je_tabelle', v_audit, 'fehler', 0);
+  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'etappen_nachher', jsonb_array_length(v_nach->'inhalt'->'etappen'), 'stadt_platz', v_pos, 'staedte_nachgerueckt', v_nsh, 'schreibzeilen_je_tabelle', v_audit, 'fehler', 0,
+    'pflicht_etappen_jetzt', jsonb_array_length(v_nach->'inhalt'->'bewertung'->'lernziele_pflicht'),
+    'kinder_mit_lernziel_stand_in_einheit_9', (select count(distinct s.lernender_id) from schule.lernziel_stand s where s.einheit_id = 9),
+    'abgeschlossene_flugtests_einheit_9', (select count(*) from schule.testsitzung t where t.einheit_id = 9 and t.art = 'blocktest' and t.status = 'abgeschlossen'));
   if v_probe then raise exception 'PROBELAUF bestanden (H3-T1-ETAPPE): alles zurückgerollt, nichts eingespielt. Bericht: %', v_bericht::text; end if;
   raise notice 'H3-T1-ETAPPE eingespielt: %', v_bericht::text;
 end $h3e$;

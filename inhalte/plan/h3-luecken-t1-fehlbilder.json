@@ -1,0 +1,496 @@
+{
+ "stand": "2026-12-12",
+ "auftrag": "helfer-h3-luecken",
+ "hinweis": "Fehlbilder der Übungen der Etappe aufteilen (Tranche 1). Jeder Eintrag: antwort und Rechnung c, von zwei unabhängigen Rechnern geprüft (tools/h3_nachweis/nw_fehlbilder.py). Quelle: tools/h3_nachweis/fb_t1.py",
+ "aufgaben": [
+  {
+   "platz": 37,
+   "frage": "Teile 110 im Verhältnis 7 : 4 auf.",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "110//11*4",
+     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "fehlfall": "swap",
+     "luecke": 1
+    },
+    {
+     "antwort": 10,
+     "c": "110//11",
+     "beschreibung": "Du hast nur den Wert eines Teils (110 : 11) eingetragen. Ein Anteil besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil",
+     "luecke": 1
+    },
+    {
+     "antwort": 55,
+     "c": "110//2",
+     "beschreibung": "Du hast 110 einfach halbiert. Im Verhältnis 7 : 4 bekommen die beiden nicht gleich viel.",
+     "fehlfall": "halb",
+     "luecke": 1
+    }
+   ]
+  },
+  {
+   "platz": 38,
+   "frage": "Teile 228 im Verhältnis 5 : 1 auf.",
+   "fehlbilder": [
+    {
+     "antwort": 114,
+     "c": "228//2",
+     "beschreibung": "Du hast 228 einfach halbiert. Im Verhältnis 5 : 1 bekommen die beiden nicht gleich viel.",
+     "fehlfall": "halb",
+     "luecke": 1
+    }
+   ]
+  },
+  {
+   "platz": 43,
+   "frage": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 1 gemischt, zusammen 450 g. Wie viel Gramm Zucker sind es?",
+   "fehlbilder": [
+    {
+     "antwort": 375,
+     "c": "450//6*5",
+     "beschreibung": "Du hast die Menge Mehl ausgerechnet. Gefragt ist aber der Zucker.",
+     "fehlfall": "anderer"
+    },
+    {
+     "antwort": 90,
+     "c": "450//5",
+     "beschreibung": "Du hast durch 5 geteilt. Du musst aber durch die Summe aller Zahlen des Verhältnisses teilen.",
+     "fehlfall": "durch_erste"
+    },
+    {
+     "antwort": 112.5,
+     "c": "450/(5-1)*1",
+     "beschreibung": "Du hast die Zahlen des Verhältnisses voneinander abgezogen (5 − 1). Du musst sie aber zusammenzählen.",
+     "fehlfall": "diff"
+    }
+   ]
+  },
+  {
+   "platz": 44,
+   "frage": "Zwei Geschwister teilen sich 500 € Gewinn im Verhältnis 7 : 3. Wie viel bekommt jedes?",
+   "fehlbilder": [
+    {
+     "antwort": 150,
+     "c": "500//10*3",
+     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "fehlfall": "swap",
+     "luecke": 1
+    },
+    {
+     "antwort": 50,
+     "c": "500//10",
+     "beschreibung": "Du hast nur den Wert eines Teils (500 : 10) eingetragen. Ein Anteil besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil",
+     "luecke": 1
+    },
+    {
+     "antwort": 250,
+     "c": "500//2",
+     "beschreibung": "Du hast 500 einfach halbiert. Im Verhältnis 7 : 3 bekommen die beiden nicht gleich viel.",
+     "fehlfall": "halb",
+     "luecke": 1
+    }
+   ]
+  },
+  {
+   "platz": 45,
+   "frage": "Für einen Teig werden Mehl und Zucker im Verhältnis 5 : 4 gemischt, zusammen 945 g. Wie viel Gramm Zucker sind es?",
+   "fehlbilder": [
+    {
+     "antwort": 105,
+     "c": "945//9",
+     "beschreibung": "Du hast nur den Wert eines Teils (945 : 9) angegeben. Der Zucker besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 525,
+     "c": "945//9*5",
+     "beschreibung": "Du hast die Menge Mehl ausgerechnet. Gefragt ist aber der Zucker.",
+     "fehlfall": "anderer"
+    },
+    {
+     "antwort": 472.5,
+     "c": "945/2",
+     "beschreibung": "Du hast 945 einfach halbiert. Im Verhältnis 5 : 4 sind Mehl und Zucker nicht gleich viel.",
+     "fehlfall": "halb"
+    }
+   ]
+  },
+  {
+   "platz": 46,
+   "frage": "Zwei Geschwister teilen sich 300 € Gewinn im Verhältnis 1 : 3. Wie viel bekommt jedes?",
+   "fehlbilder": [
+    {
+     "antwort": 225,
+     "c": "300//4*3",
+     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "fehlfall": "swap",
+     "luecke": 1
+    },
+    {
+     "antwort": 150,
+     "c": "300//2",
+     "beschreibung": "Du hast 300 einfach halbiert. Im Verhältnis 1 : 3 bekommen die beiden nicht gleich viel.",
+     "fehlfall": "halb",
+     "luecke": 1
+    }
+   ]
+  },
+  {
+   "platz": 47,
+   "frage": "Ein 150 m langes Seil wird im Verhältnis 3 : 7 zerschnitten. Wie lang ist das kürzere Stück?",
+   "fehlbilder": [
+    {
+     "antwort": 105,
+     "c": "150//10*7",
+     "beschreibung": "Du hast das längere Stück ausgerechnet. Gefragt ist das kürzere.",
+     "fehlfall": "laenger"
+    },
+    {
+     "antwort": 15,
+     "c": "150//10",
+     "beschreibung": "Du hast nur den Wert eines Teils (150 : 10) angegeben. Das Stück besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 75,
+     "c": "150/2",
+     "beschreibung": "Du hast das Seil in der Mitte geteilt. Im Verhältnis 3 : 7 sind die beiden Stücke nicht gleich lang.",
+     "fehlfall": "halb"
+    }
+   ]
+  },
+  {
+   "platz": 48,
+   "frage": "Ein 104,5 m langes Seil wird im Verhältnis 5 : 6 zerschnitten. Wie lang ist das kürzere Stück?",
+   "fehlbilder": [
+    {
+     "antwort": 57,
+     "c": "104.5/11*6",
+     "beschreibung": "Du hast das längere Stück ausgerechnet. Gefragt ist das kürzere.",
+     "fehlfall": "laenger"
+    },
+    {
+     "antwort": 9.5,
+     "c": "104.5/11",
+     "beschreibung": "Du hast nur den Wert eines Teils (104,5 : 11) angegeben. Das Stück besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 52.25,
+     "c": "104.5/2",
+     "beschreibung": "Du hast das Seil in der Mitte geteilt. Im Verhältnis 5 : 6 sind die beiden Stücke nicht gleich lang.",
+     "fehlfall": "halb"
+    }
+   ]
+  },
+  {
+   "platz": 49,
+   "frage": "Zwei Freunde teilen Sammelkarten im Verhältnis 7 : 1. Der eine hat 810 Karten mehr als der andere. Wie viele Karten sind es insgesamt?",
+   "fehlbilder": [
+    {
+     "antwort": 945,
+     "c": "810//6*7",
+     "beschreibung": "Du hast nur den größeren Anteil ausgerechnet. Gefragt sind alle Karten zusammen.",
+     "fehlfall": "groesserer"
+    },
+    {
+     "antwort": 135,
+     "c": "810//6",
+     "beschreibung": "Du hast nur den Wert eines Teils (810 : 6) angegeben. Gefragt sind alle Karten zusammen.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 810,
+     "c": "810",
+     "beschreibung": "Du hast den Unterschied aus der Aufgabe als Ergebnis genommen. Er ist aber nur ein Schritt der Rechnung.",
+     "fehlfall": "differenz"
+    }
+   ]
+  },
+  {
+   "platz": 50,
+   "frage": "Wasser und Saft werden im Verhältnis 2 : 1 gemischt. Es werden 200 ml Wasser verwendet. Wie viel ml Getränk entstehen insgesamt?",
+   "fehlbilder": [
+    {
+     "antwort": 100,
+     "c": "200//2",
+     "beschreibung": "Du hast nur die Saftmenge ausgerechnet. Gefragt ist das ganze Getränk, also Wasser und Saft zusammen.",
+     "fehlfall": "nur_saft"
+    }
+   ]
+  },
+  {
+   "platz": 51,
+   "frage": "Wasser und Saft werden im Verhältnis 7 : 6 gemischt. Es werden 1190 ml Wasser verwendet. Wie viel ml Getränk entstehen insgesamt?",
+   "fehlbilder": [
+    {
+     "antwort": 1020,
+     "c": "1190//7*6",
+     "beschreibung": "Du hast nur die Saftmenge ausgerechnet. Gefragt ist das ganze Getränk, also Wasser und Saft zusammen.",
+     "fehlfall": "nur_saft"
+    },
+    {
+     "antwort": 1360,
+     "c": "1190+1190//7",
+     "beschreibung": "Du hast zum Wasser nur den Wert eines Teils dazugezählt. Der Saft besteht aber aus mehreren Teilen.",
+     "fehlfall": "teil_dazu"
+    }
+   ]
+  },
+  {
+   "platz": 52,
+   "frage": "Zwei Freunde teilen Sammelkarten im Verhältnis 5 : 3. Der eine hat 300 Karten mehr als der andere. Wie viele Karten sind es insgesamt?",
+   "fehlbilder": [
+    {
+     "antwort": 750,
+     "c": "300//2*5",
+     "beschreibung": "Du hast nur den größeren Anteil ausgerechnet. Gefragt sind alle Karten zusammen.",
+     "fehlfall": "groesserer"
+    },
+    {
+     "antwort": 150,
+     "c": "300//2",
+     "beschreibung": "Du hast nur den Wert eines Teils (300 : 2) angegeben. Gefragt sind alle Karten zusammen.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 300,
+     "c": "300",
+     "beschreibung": "Du hast den Unterschied aus der Aufgabe als Ergebnis genommen. Er ist aber nur ein Schritt der Rechnung.",
+     "fehlfall": "differenz"
+    }
+   ]
+  },
+  {
+   "platz": 53,
+   "frage": "240 € werden im Verhältnis 6 : 1 : 5 auf drei Personen verteilt. Wie viel bekommt jede?",
+   "fehlbilder": [
+    {
+     "antwort": 80,
+     "c": "240//3",
+     "beschreibung": "Du hast 240 gleichmäßig auf die drei Personen verteilt. Im Verhältnis 6 : 1 : 5 sind die Anteile aber verschieden groß.",
+     "fehlfall": "gleich_n",
+     "luecke": 1
+    },
+    {
+     "antwort": 100,
+     "c": "240//12*5",
+     "beschreibung": "Du hast den zweiten und den dritten Anteil vertauscht.",
+     "fehlfall": "tausch23",
+     "luecke": 2
+    }
+   ]
+  },
+  {
+   "platz": 344,
+   "frage": "Ein Erbe wird im Verhältnis 2 : 3 : 5 verteilt. Der kleinste Anteil beträgt 4 000 €. Wie groß ist das Erbe insgesamt?",
+   "fehlbilder": [
+    {
+     "antwort": 10000,
+     "c": "4000//2*5",
+     "beschreibung": "Du hast den größten Anteil ausgerechnet. Gefragt ist das ganze Erbe.",
+     "fehlfall": "groesster"
+    },
+    {
+     "antwort": 2000,
+     "c": "4000//2",
+     "beschreibung": "Du hast nur den Wert eines Teils (4 000 : 2) angegeben. Gefragt ist das ganze Erbe.",
+     "fehlfall": "ein_teil"
+    },
+    {
+     "antwort": 40000,
+     "c": "4000*10",
+     "beschreibung": "Du hast den kleinsten Anteil (4 000 €) mit 10 malgenommen. Die 4 000 € gehören aber nur zu 2 der 10 Teile.",
+     "fehlfall": "mal_summe"
+    }
+   ]
+  },
+  {
+   "platz": 345,
+   "frage": "Ein Rechteck hat 64 cm Umfang. Länge und Breite stehen im Verhältnis 5 : 3. Wie lang ist das Rechteck?",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "64//8*5",
+     "beschreibung": "Du hast den ganzen Umfang aufgeteilt. Länge und Breite zusammen sind aber nur der halbe Umfang.",
+     "fehlfall": "umfang_ganz"
+    },
+    {
+     "antwort": 12,
+     "c": "64//16*3",
+     "beschreibung": "Du hast die Breite ausgerechnet. Gefragt ist die Länge.",
+     "fehlfall": "breite"
+    },
+    {
+     "antwort": 4,
+     "c": "64//16",
+     "beschreibung": "Du hast nur den Wert eines Teils angegeben. Die Länge besteht aus mehreren Teilen.",
+     "fehlfall": "ein_teil"
+    }
+   ]
+  },
+  {
+   "platz": 379,
+   "frage": "110 € sollen im Verhältnis 7 : 4 aufgeteilt werden. In wie viele gleiche Teile teilt man zuerst?",
+   "fehlbilder": [
+    {
+     "antwort": "in 4 Teile",
+     "c": "4",
+     "beschreibung": "Du hast nur die zweite Zahl (4) des Verhältnisses genommen. Die Zahlen müssen zusammengezählt werden.",
+     "fehlfall": "nur_zweite",
+     "index": 0
+    },
+    {
+     "antwort": "in 7 Teile",
+     "c": "7",
+     "beschreibung": "Du hast nur die erste Zahl (7) des Verhältnisses genommen. Die Zahlen müssen zusammengezählt werden.",
+     "fehlfall": "nur_erste",
+     "index": 2
+    },
+    {
+     "antwort": "in 28 Teile",
+     "c": "7*4",
+     "beschreibung": "Du hast die Zahlen des Verhältnisses malgenommen (7 · 4). Sie müssen aber zusammengezählt werden.",
+     "fehlfall": "mal",
+     "index": 3
+    }
+   ]
+  },
+  {
+   "platz": 380,
+   "frage": "Verteile 60 Murmeln im Verhältnis 1 : 2.",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "60//3*2",
+     "beschreibung": "Du hast die beiden Anteile vertauscht: Der erste Anteil gehört zur ersten Zahl des Verhältnisses.",
+     "fehlfall": "swap",
+     "luecke": 1
+    },
+    {
+     "antwort": 30,
+     "c": "60//2",
+     "beschreibung": "Du hast 60 einfach halbiert. Im Verhältnis 1 : 2 bekommen die beiden nicht gleich viel.",
+     "fehlfall": "halb",
+     "luecke": 1
+    }
+   ]
+  },
+  {
+   "platz": 381,
+   "frage": "Jemand teilt 90 € im Verhältnis 2 : 1 so auf: 90 : 2 = 45 € und 90 : 1 = 90 €. Was stimmt?",
+   "fehlbilder": [
+    {
+     "antwort": "Richtig.",
+     "c": "90//2+90//1",
+     "beschreibung": "Du hast die Zahlen des Verhältnisses als Teiler benutzt. Zusammen ergibt das mehr als die 90 €, die verteilt werden.",
+     "fehlfall": "summe_zu_gross",
+     "index": 1
+    }
+   ]
+  },
+  {
+   "platz": 382,
+   "frage": "Stimmt: Teilt man im Verhältnis 1 : 1 : 2, bekommt der Größte genau die Hälfte?",
+   "fehlbilder": [
+    {
+     "antwort": "Das hängt vom Betrag ab.",
+     "c": "0",
+     "beschreibung": "Du hast gedacht, der Anteil hänge vom Betrag ab. Ein Verhältnis legt den Bruchteil aber immer fest.",
+     "fehlfall": "betrag",
+     "index": 0
+    },
+    {
+     "antwort": "Nein, ein Drittel.",
+     "c": "1/3",
+     "beschreibung": "Du hast alle drei Anteile für gleich groß gehalten. Der Größte bekommt aber mehr Teile als die anderen.",
+     "fehlfall": "gleich_n_teil",
+     "index": 3
+    }
+   ]
+  },
+  {
+   "platz": 383,
+   "frage": "400 € werden im Verhältnis 3 : k aufgeteilt. Der erste Anteil ist 120 €. Wie groß ist k?",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "120//3",
+     "beschreibung": "Du hast gerechnet, wie viel ein Teil ist, und das als k genommen. k ist aber eine Zahl im Verhältnis.",
+     "fehlfall": "teil_als_k"
+    },
+    {
+     "antwort": 10,
+     "c": "400//40",
+     "beschreibung": "Du hast gerechnet, wie viele Teile es insgesamt gibt. k ist aber nur der Rest ohne die 3 Teile des ersten Anteils.",
+     "fehlfall": "alle_teile"
+    }
+   ]
+  },
+  {
+   "platz": 384,
+   "frage": "Drei Freunde zahlen für ein Los 5 €, 10 € und 15 €. Sie gewinnen 240 € und teilen gerecht nach ihren Einsätzen. Wie viel bekommt der, der 10 € gezahlt hat?",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "240//6",
+     "beschreibung": "Du hast den Anteil des Kleinsten ausgerechnet. Gefragt ist, was der mit 10 € bekommt.",
+     "fehlfall": "kleinster"
+    },
+    {
+     "antwort": 120,
+     "c": "240//6*3",
+     "beschreibung": "Du hast den Anteil des größten Zahlers ausgerechnet. Gefragt ist, was der mit 10 € bekommt.",
+     "fehlfall": "groesster"
+    },
+    {
+     "antwort": 8,
+     "c": "240//30",
+     "beschreibung": "Du hast ausgerechnet, wie viel Gewinn auf einen Euro Einsatz kommt. Der Spieler hat aber 10 € gezahlt.",
+     "fehlfall": "je_euro"
+    }
+   ]
+  },
+  {
+   "platz": 385,
+   "frage": "Ein Gewinn von 1 800 € wird im Verhältnis 2 : 3 : 4 verteilt. a) Wie viel Euro ist ein Teil? b) Wie viel bekommt der Größte? c) Wie viel mehr bekommt der Größte als der Kleinste?",
+   "fehlbilder": [
+    {
+     "antwort": 600,
+     "c": "1800//3",
+     "beschreibung": "Du hast durch 3 geteilt, weil drei Zahlen im Verhältnis stehen. Du musst aber durch die Summe der Zahlen teilen.",
+     "fehlfall": "anzahl",
+     "luecke": 1
+    },
+    {
+     "antwort": 400,
+     "c": "1800//9*2",
+     "beschreibung": "Du hast den Anteil des Kleinsten ausgerechnet statt den des Größten.",
+     "fehlfall": "kleinster",
+     "luecke": 2
+    },
+    {
+     "antwort": 1200,
+     "c": "1800//9*4+1800//9*2",
+     "beschreibung": "Du hast die beiden Anteile addiert. Gefragt ist aber, wie viel mehr der eine bekommt als der andere.",
+     "fehlfall": "summe_statt_diff",
+     "luecke": 3
+    }
+   ]
+  }
+ ],
+ "weggelassen": {
+  "38": "Anteil 38 in Lücke 1: zugleich \"vertauscht\" und \"ein Teil\" (gleiche Antwort bei zwei Denkfehlern)",
+  "43": "\"ein Teil\" (75) ist die richtige Antwort (Verhältniszahl 1)",
+  "46": "\"ein Teil\" (75) ist die richtige Antwort (Verhältniszahl 1)",
+  "53": "Lücke 1 = 20: zugleich \"ein Teil\" und \"ersten zwei Anteile vertauscht\"",
+  "380": "Lücke 1 = 20 ist die richtige Antwort (\"ein Teil\" gleich Anteil, da Verhältniszahl 1)",
+  "381": "Optionen \"45 € und 45 €\" und \"80 € und 10 €\": Entstehung nicht eindeutig (mehrere Wege)",
+  "382": "Option \"zwei Drittel\": gleiche Ursache wie \"ein Drittel\" (Nenner 3), nicht trennbar",
+  "383": "weitere Fehler (z. B. 400 : 120) ergeben keine ganze Zahl",
+  "384": "\"gleich viel\" (240 : 3 = 80) ist zufällig die richtige Antwort; Fehler nicht erkennbar"
+ }
+}

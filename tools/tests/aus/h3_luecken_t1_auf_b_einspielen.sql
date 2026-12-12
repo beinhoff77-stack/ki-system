@@ -1,7 +1,7 @@
 -- H3-Lücken Tranche 1 (AUFG) – Probe oder Einspielen oder Rücknahme (Zeile v_probe / Dateiname): 12 freigegebene Aufgaben der Entwurfs-Etappe aufteilen in Einheit 9 (bruch.brueche); Plätze wie im Entwurf
 -- Erzeugt von tools/h3_luecken_t1.py (nicht von Hand ändern). Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Nur mit ausdrücklichem Satz des Projektleiters/Nutzers einspielen.
 -- Probe (v_probe = true, rollt ALLES zurück) und Einspielen sind byte-gleich bis auf die Zeile v_probe. Zweiter Lauf: nichts schreiben. Nicht schreiben, solange ein Kind lernt (Fingerabdrücke -> sonst Abbruch, einfach wiederholen).
--- Reihenfolge: AUFG -> ETAPPE; Rücknahme: ETAPPE -> AUFG. Danach: python3 -I tools/h3_luecken_t1.py --themen (Themen-Dateien nachziehen).
+-- Reihenfolge: AUFG (A, B) -> RF -> ETAPPE; Rücknahme: ETAPPE -> RF -> AUFG. Danach: python3 -I tools/h3_luecken_t1.py --themen (Themen-Dateien nachziehen).
 do $h3a$
 declare
   v_probe boolean := false;

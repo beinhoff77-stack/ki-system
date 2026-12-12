@@ -40,6 +40,7 @@ begin
   v_pos := (select o from jsonb_array_elements(v_row.inhalt->'etappen') with ordinality q(x, o) where x->>'lernziel' = 'gleichwertig') + 1;
   v_z := case when v_i = 4 then 'neu' else 'alt' end;
   if v_i = 3 and md5(coalesce(v_row.inhalt::text, '')) is distinct from v_m_alt then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Inhalt von Einheit 9 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
+  if v_i = 0 and v_nst is null and not exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') then if v_probe then raise exception 'PROBELAUF bestanden (H3-T1-ETAPPE Rücknahme): schon zurückgenommen, nichts zu tun'; end if; raise notice 'H3-T1-ETAPPE Rücknahme: schon zurückgenommen, nichts zu tun'; return; end if;
   if v_i < 3 then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Zustand % (Aufgaben unvollständig); die Rücknahme der Aufgaben-Pakete steht an', v_i; end if;
   if v_z = 'alt' and (v_nst is not null or exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') or exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = any(v_ids))) then
     raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Etappe nicht aktiv, aber Stadt, Kann-Satz oder Kennzeichnung noch da (Teilstand)'; end if;
@@ -49,7 +50,7 @@ begin
     execute format('select count(*) from schule.%I where %I = any($1)', r.table_name, r.column_name) into cnt using v_ids;
     if cnt > 0 then v_f := v_f || format('%s.%s: %s Verweise auf die Aufgaben (Rücknahme gesperrt, von Hand entscheiden)', r.table_name, r.column_name, cnt); end if;
   end loop;
-  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\m(' || array_to_string(v_ids, '|') || ')\M')) then v_f := v_f || 'testsitzung: Aufgaben-IDs in einer Sitzung'; end if;
+  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\m(' || array_to_string(v_ids, '|') || ')\M')) then v_f := array_append(v_f, 'testsitzung: Aufgaben-IDs in einer Sitzung'); end if;
   for r in select c.table_name from information_schema.columns c join pg_class cl on cl.relname = c.table_name and cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r'
             where c.table_schema = 'schule' and c.column_name = 'lernziel' and c.table_name not in ('etappe_text', 'reise_stadt', 'lernziel_stand') loop
     if exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = r.table_name and c.column_name = 'einheit_id') then
@@ -94,9 +95,9 @@ begin
   select count(*), coalesce(md5(string_agg(md5((to_jsonb(a) - 'id')::text), ',' order by md5((to_jsonb(a) - 'id')::text))), '') into v_n, v_h from schule.aufgabe a where a.einheit_id = 9 and (a.variante_gruppe = 'aufteilen' or a.teilfaehigkeit = 'aufteilen');
   if (v_n::text, v_h) is distinct from (v_hz->3->>0, v_hz->3->>1) then v_f := v_f || format('Aufgaben nicht im Zustand 3 (% Zeilen)', v_n); end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := v_f || 'Einheit 9 nicht im Vorzustand'; end if;
-  if v_z = 'alt' and v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
-  if (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst) is distinct from v_st_alt then v_f := v_f || 'Städte 1 bis 14 nicht wie vorher'; end if;
+  if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := array_append(v_f, 'Einheit 9 nicht im Vorzustand'); end if;
+  if v_z = 'alt' and v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
+  if (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst) is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
   execute v_sql into v_fp_nach using v_ids, '{}'::bigint[], 2147483647;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop

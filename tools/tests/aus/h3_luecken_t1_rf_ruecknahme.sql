@@ -32,23 +32,25 @@ begin
   if v_i is null then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Aufgaben der Etappe aufteilen (alle, auch gesperrte) in keinem erwarteten Zustand (% Zeilen, md5 %)', v_n, v_h; end if;
   if (v_i = 4) is distinct from exists (select 1 from jsonb_array_elements(v_row.inhalt->'etappen') q where q->>'lernziel' = 'aufteilen') then
     raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Etappe im Inhalt und Sichtbarkeit der Aufgaben passen nicht zusammen (Zustand %)', v_i; end if;
+  if v_i = 0 then if v_probe then raise exception 'PROBELAUF bestanden (H3-T1-RF Rücknahme): schon zurückgenommen, nichts zu tun'; end if; raise notice 'H3-T1-RF Rücknahme: schon zurückgenommen, nichts zu tun'; return; end if;
   if v_i < 3 then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: erst die Pakete AUF_A, AUF_B und AUF_C (Zustand %)', v_i; end if;
-  select count(*) into v_nrg from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids) and r.regel = 'rr.verhaeltnis';
+  if v_i < 3 then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: erst die Pakete AUF_A, AUF_B und AUF_C (Zustand %)', v_i; end if;
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
-  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids)) then v_z := 'alt';
+  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids)) then v_z := 'alt';
   elsif v_nrg = 34 and v_nfb = v_n_fb and v_ist_h = v_fbh then v_z := 'neu';
   else raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Regel/Fehlbilder der Aufgaben weder leer noch wie im Paket (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;
-  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', case t.n else 'x::text' end, '|', case t.n else 'x::text' end, '', t.n, case t.n when 'aufgabe_fehlbild' then ' where x.aufgabe_id <> all($1)' when 'aufgabe_regel' then ' where x.aufgabe_id <> all($1)' else '' end), ', ' order by t.o)
+  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', 'x::text', '|', 'x::text', '', t.n, case t.n when 'aufgabe_fehlbild' then ' where x.aufgabe_id <> all($1)' when 'aufgabe_regel' then ' where x.aufgabe_id <> all($1)' else '' end), ', ' order by t.o)
             from unnest(v_tabs) with ordinality t(n, o) where to_regclass('schule.' || t.n) is not null) || ']';
   execute v_sql into v_fp_vor using v_ids;
   if v_i = 4 then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Etappe aufteilen ist sichtbar (erst Rücknahme H3-T1-ETAPPE)'; end if;
-  if exists (select 1 from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids) and f.regel is not null) then v_f := v_f || 'Fehlbild mit eigener Regel'; end if;
+  if exists (select 1 from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids) and f.regel is not null) then v_f := array_append(v_f, 'Fehlbild mit eigener Regel'); end if;
   for r in select c.table_name, c.column_name from information_schema.columns c join pg_class cl on cl.relname = c.table_name and cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r'
             where c.table_schema = 'schule' and c.column_name in ('aufgabe_id', 'np_aufgabe_id', 'neue_aufgabe_id', 'ersetzt_test') and c.table_name not in ('aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild') loop
     execute format('select count(*) from schule.%I where %I = any($1)', r.table_name, r.column_name) into cnt using v_ids;
     if cnt > 0 then v_f := v_f || format('%s.%s: %s Verweise auf die Aufgaben (Rücknahme gesperrt, von Hand entscheiden)', r.table_name, r.column_name, cnt); end if;
   end loop;
-  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\m(' || array_to_string(v_ids, '|') || ')\M')) then v_f := v_f || 'testsitzung: Aufgaben-IDs in einer Sitzung'; end if;
+  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\m(' || array_to_string(v_ids, '|') || ')\M')) then v_f := array_append(v_f, 'testsitzung: Aufgaben-IDs in einer Sitzung'); end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: %', array_to_string(v_f, ' | '); end if;
   if v_z = 'neu' then
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = 9; end if;   -- regelbezug_schutz: freigegebene Einheit nur kurz
@@ -57,10 +59,10 @@ begin
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = 9; end if;
   end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
-  if (select count(*) from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids)) > 0 or (select count(*) from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids)) > 0 then v_f := v_f || 'Regel/Fehlbilder noch da'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
+  if (select count(*) from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids)) > 0 or (select count(*) from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids)) > 0 then v_f := array_append(v_f, 'Regel/Fehlbilder noch da'); end if;
   execute v_sql into v_fp_nach using v_ids;
-  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur Regel und Fehlbilder des Pakets entfernen)'; end if;
+  if v_fp_vor is distinct from v_fp_nach then v_f := array_append(v_f, 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur Regel und Fehlbilder des Pakets entfernen)'); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;

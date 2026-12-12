@@ -38,7 +38,7 @@ begin
   v_z := case when v_i = 3 then 'alt' else 'neu' end;
   if md5(coalesce(v_row.inhalt::text, '')) is distinct from (case v_z when 'alt' then v_m_alt else v_m_neu end) then
     raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Inhalt von Einheit 9 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
-  select count(*) into v_nrg from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids) and r.regel = 'rr.verhaeltnis';
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
   if v_nrg <> v_n_auf or v_nfb <> 54 or v_ist_h is distinct from v_fbh then
     raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Regel/Fehlbilder der Aufgaben (Paket RF) fehlen oder weichen ab (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;
@@ -83,17 +83,17 @@ begin
   select count(*), coalesce(md5(string_agg(md5((to_jsonb(a) - 'id')::text), ',' order by md5((to_jsonb(a) - 'id')::text))), '') into v_n, v_h from schule.aufgabe a where a.einheit_id = 9 and (a.variante_gruppe = 'aufteilen' or a.teilfaehigkeit = 'aufteilen');
   if (v_n::text, v_h) is distinct from (v_hz->4->>0, v_hz->4->>1) then v_f := v_f || format('Aufgaben nicht im Zustand 4 (% Zeilen)', v_n); end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then v_f := v_f || 'Einheitszeile 9 außer inhalt verändert'; end if;
+  if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then v_f := array_append(v_f, 'Einheitszeile 9 außer inhalt verändert'); end if;
   if md5((v_nach->'inhalt')::text) is distinct from v_m_neu then v_f := v_f || format('Inhalt nicht wie erwartet (md5 %s)', md5((v_nach->'inhalt')::text)); end if;
   v_h := (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst);
   if (select to_jsonb(s) - 'id' from schule.reise_stadt s where s.id = v_nst) is distinct from v_x->'stadt' or v_h is distinct from v_st_neu
-     or (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := v_f || 'Stadt (alle Felder), Städte 1 bis 14 oder Reihenfolge 1..15 nicht wie erwartet'; end if;
-  if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := v_f || 'Kann-Satz fehlt'; end if;
-  if not ((select md5(string_agg(a.reihenfolge || '|' || n.schluessel || '|' || n.grund || '|' || n.quelle, ';' order by a.reihenfolge)) from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where n.aufgabe_id = any(v_ids)) is not distinct from v_nsx) then v_f := v_f || 'Kennzeichnung nicht schwer nicht wie im Paket'; end if;
+     or (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := array_append(v_f, 'Stadt (alle Felder), Städte 1 bis 14 oder Reihenfolge 1..15 nicht wie erwartet'); end if;
+  if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := array_append(v_f, 'Kann-Satz fehlt'); end if;
+  if not ((select md5(string_agg(a.reihenfolge || '|' || n.schluessel || '|' || n.grund || '|' || n.quelle, ';' order by a.reihenfolge)) from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where n.aufgabe_id = any(v_ids)) is not distinct from v_nsx) then v_f := array_append(v_f, 'Kennzeichnung nicht schwer nicht wie im Paket'); end if;
   -- landbar: Ziel, Typen, schwere Übung, und mindestens 5 echte schwere Übungen (so wie aufgabe_schwer_zaehlt sie heute zählt)
   if schule.karte_ziel(9, 'aufteilen') is distinct from 6 or schule.karte_typen_noetig(9, 'aufteilen') is distinct from 2 or not schule.karte_schwer_noetig(9, 'aufteilen')
      or (select count(*) from schule.aufgabe a where a.id = any(v_ids) and a.pool = 'uebung' and a.stufe = 3 and a.freigegeben and a.typ in ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung') and schule.aufgabe_schwer_zaehlt(a)) < 5 then
-    v_f := v_f || 'Etappe nicht landbar (Ziel/Typen/schwere Übungen)'; end if;
+    v_f := array_append(v_f, 'Etappe nicht landbar (Ziel/Typen/schwere Übungen)'); end if;
   execute v_sql into v_fp_nach using v_ids, array[v_st_id], v_pos;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop

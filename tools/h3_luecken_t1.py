@@ -222,7 +222,9 @@ def FP(excl=None, einheit=False, stadt=False):
     if stadt: txt += """ when 'reise_stadt' then '(to_jsonb(x) - ''reihenfolge'' || jsonb_build_object(''rf'', x.reihenfolge - (case when x.land_id = 6 and x.art = ''etappe'' and x.reihenfolge > $3 then 1 else 0 end)))::text'"""
     if einheit: txt += """ when 'einheit' then '(case when x.id = 9 then to_jsonb(x) - ''inhalt'' else to_jsonb(x) end)::text'"""
     txt += " else 'x::text' end"
+    if txt == "case t.n else 'x::text' end": txt = "'x::text'"
     wh = "case t.n" + ''.join(f" when '{t}' then ' {w}'" for t, w in (excl or {}).items()) + " else '' end"
+    if not excl: wh = "''"
     return ("  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', " + txt + ", '|', " + txt + ", '', t.n, " + wh + "), ', ' order by t.o)\n"
             "            from unnest(v_tabs) with ordinality t(n, o) where to_regclass('schule.' || t.n) is not null) || ']';")
 
@@ -233,7 +235,7 @@ REFS = """  for r in select c.table_name, c.column_name from information_schema.
     execute format('select count(*) from schule.%I where %I = any($1)', r.table_name, r.column_name) into cnt using v_ids;
     if cnt > 0 then v_f := v_f || format('%s.%s: %s Verweise auf die Aufgaben (Rücknahme gesperrt, von Hand entscheiden)', r.table_name, r.column_name, cnt); end if;
   end loop;
-  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\\m(' || array_to_string(v_ids, '|') || ')\\M')) then v_f := v_f || 'testsitzung: Aufgaben-IDs in einer Sitzung'; end if;"""
+  if cardinality(v_ids) > 0 and exists (select 1 from schule.testsitzung t where t.aufgaben::text ~ ('\\m(' || array_to_string(v_ids, '|') || ')\\M')) then v_f := array_append(v_f, 'testsitzung: Aufgaben-IDs in einer Sitzung'); end if;"""
 
 
 def kopf_decl(name, probe, daten_sql, hz, extra_decl=''):
@@ -267,20 +269,20 @@ def aufg(mode, rows, hz, k):
   if v_i = {P} then
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = 9; end if;   -- aufgabe_schutz: freigegebene Einheit nur kurz (Vorbild: ee1-29, bestand_berichtigung)
     delete from schule.aufgabe where id = any(v_pre) and einheit_id = 9;
-    get diagnostics v_n = row_count;
+    get diagnostics v_nrg = row_count;
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = 9; end if;
-    if v_n <> jsonb_array_length(v_d) then v_f := v_f || format('%s statt {len(mine)} Aufgaben gelöscht', v_n); end if;
+    if v_nrg <> jsonb_array_length(v_d) then v_f := v_f || format('%s statt {len(mine)} Aufgaben gelöscht', v_nrg); end if;
   end if;
 {zu('v_j')}
   if v_j is distinct from least(v_i, {k}) then v_f := v_f || format('Zustand nach der Rücknahme % statt %', v_j, least(v_i, {k})); end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using '{{}}'::bigint[];
-  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur die Aufgaben des Pakets entfernen)'; end if;
+  if v_fp_vor is distinct from v_fp_nach then v_f := array_append(v_f, 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur die Aufgaben des Pakets entfernen)'); end if;
 {AUDIT}
   if v_audit is distinct from (case when v_i = {P} then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zustand_vorher', case when v_i = {P} then 'neu' else 'alt' end, 'geloescht', case when v_i = {P} then v_n else 0 end, 'schreibzeilen_je_tabelle', v_audit);
+  v_bericht := jsonb_build_object('zustand_vorher', case when v_i = {P} then 'neu' else 'alt' end, 'geloescht', case when v_i = {P} then v_nrg else 0 end, 'schreibzeilen_je_tabelle', v_audit);
   if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): alles zurückgerollt, nichts geändert. Bericht: %', v_bericht::text; end if;
   raise notice '{T} Rücknahme fertig: %', v_bericht::text;
 end $h3a$;
@@ -299,10 +301,10 @@ end $h3a$;
   end if;
 {zu('v_j')}
   if v_j is distinct from greatest(v_i, {P}) then v_f := v_f || format('Zustand nach dem Einspielen % statt %', v_j, greatest(v_i, {P})); end if;
-  if exists (select 1 from schule.aufgabe a where a.id = any(v_ids) and a.freigegeben) and v_j < 4 then v_f := v_f || 'sichtbare Aufgabe vor der Etappe'; end if;
+  if exists (select 1 from schule.aufgabe a where a.id = any(v_ids) and a.freigegeben) and v_j < 4 then v_f := array_append(v_f, 'sichtbare Aufgabe vor der Etappe'); end if;
   v_new := array(select a.id from schule.aufgabe a where a.id = any(v_ids) and {part} order by a.id);
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using v_new;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von {len(TABS)})', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
@@ -318,7 +320,7 @@ end $h3a$;
 
 
 def rf_pruefung(T, rows, fbz, ids='v_ids'):
-    return f"""  select count(*) into v_nrg from schule.aufgabe_regel r where r.aufgabe_id = any({ids}) and r.regel = '{REGEL}';
+    return f"""  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any({ids}) and q0.regel = '{REGEL}';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any({ids});"""
 
 
@@ -334,15 +336,19 @@ def rf(mode, rows, hz):
 {zu}
   if v_i < 3 then raise exception '{T} ABBRUCH – nichts geändert: erst die Pakete AUF_A, AUF_B und AUF_C (Zustand %)', v_i; end if;
 {rf_pruefung(T, rows, fbz)}
-  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids)) then v_z := 'alt';
+  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids)) then v_z := 'alt';
   elsif v_nrg = {len(rows)} and v_nfb = v_n_fb and v_ist_h = v_fbh then v_z := 'neu';
   else raise exception '{T} ABBRUCH – nichts geändert: Regel/Fehlbilder der Aufgaben weder leer noch wie im Paket (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;
 {FP({'aufgabe_fehlbild': 'where x.aufgabe_id <> all($1)', 'aufgabe_regel': 'where x.aufgabe_id <> all($1)'})}
   execute v_sql into v_fp_vor using v_ids;
 """
     if mode == 'ruecknahme':
-        body = grund + f"""  if v_i = 4 then raise exception '{T} ABBRUCH – nichts geändert: Etappe aufteilen ist sichtbar (erst Rücknahme H3-T1-ETAPPE)'; end if;
-  if exists (select 1 from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids) and f.regel is not null) then v_f := v_f || 'Fehlbild mit eigener Regel'; end if;
+        body = f"""
+{zu}
+  if v_i = 0 then if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): schon zurückgenommen, nichts zu tun'; end if; raise notice '{T} Rücknahme: schon zurückgenommen, nichts zu tun'; return; end if;
+  if v_i < 3 then raise exception '{T} ABBRUCH – nichts geändert: erst die Pakete AUF_A, AUF_B und AUF_C (Zustand %)', v_i; end if;
+""" + grund.split("(Zustand %)', v_i; end if;\n",1)[1] + f"""  if v_i = 4 then raise exception '{T} ABBRUCH – nichts geändert: Etappe aufteilen ist sichtbar (erst Rücknahme H3-T1-ETAPPE)'; end if;
+  if exists (select 1 from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids) and f.regel is not null) then v_f := array_append(v_f, 'Fehlbild mit eigener Regel'); end if;
 {fill(REFS, EIGENE=", 'aufgabe_regel', 'aufgabe_fehlbild'")}
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH – nichts geändert: %', array_to_string(v_f, ' | '); end if;
   if v_z = 'neu' then
@@ -352,10 +358,10 @@ def rf(mode, rows, hz):
     if v_row.status = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = 9; end if;
   end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
-  if (select count(*) from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids)) > 0 or (select count(*) from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids)) > 0 then v_f := v_f || 'Regel/Fehlbilder noch da'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
+  if (select count(*) from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids)) > 0 or (select count(*) from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids)) > 0 then v_f := array_append(v_f, 'Regel/Fehlbilder noch da'); end if;
   execute v_sql into v_fp_nach using v_ids;
-  if v_fp_vor is distinct from v_fp_nach then v_f := v_f || 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur Regel und Fehlbilder des Pakets entfernen)'; end if;
+  if v_fp_vor is distinct from v_fp_nach then v_f := array_append(v_f, 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur Regel und Fehlbilder des Pakets entfernen)'); end if;
 {AUDIT}
   if v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
@@ -376,9 +382,9 @@ end $h3r$;
 {rf_pruefung(T, rows, fbz)}
   if v_nrg <> {len(rows)} then v_f := v_f || format('Regel: % statt {len(rows)}', v_nrg); end if;
   if v_nfb <> v_n_fb or v_ist_h is distinct from v_fbh then v_f := v_f || format('Fehlbilder: % statt {len(fbz)} oder Inhalt weicht ab', v_nfb); end if;
-  if (select count(*) from schule.aufgabe_regel x) < v_nrg then v_f := v_f || 'Regelzeilen verschwunden'; end if;
+  if (select count(*) from schule.aufgabe_regel x) < v_nrg then v_f := array_append(v_f, 'Regelzeilen verschwunden'); end if;
   if to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null then
-    v_f := v_f || 'Funktion fehlbild_finden, fehlbild_probeantwort oder antwort_bewerten fehlt (nicht prüfbar)';
+    v_f := array_append(v_f, 'Funktion fehlbild_finden, fehlbild_probeantwort oder antwort_bewerten fehlt (nicht prüfbar)');
   else
     -- jede gespeicherte Fehlantwort: als Antwort falsch UND von fehlbild_finden genau diesem Fehlbild zugeordnet; jede Lösung wird als richtig gewertet
     for v_g in select f.* from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids) order by a.reihenfolge, f.nr loop
@@ -393,7 +399,7 @@ end $h3r$;
     end loop;
   end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using v_ids;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von {len(TABS)})', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
@@ -438,6 +444,7 @@ def etappe(mode, rows, et, hz):
 {land}
   v_z := case when v_i = 4 then 'neu' else 'alt' end;
   if v_i = 3 and md5(coalesce(v_row.inhalt::text, '')) is distinct from v_m_alt then raise exception '{T} ABBRUCH – nichts geändert: Inhalt von Einheit 9 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
+  if v_i = 0 and v_nst is null and not exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') then if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): schon zurückgenommen, nichts zu tun'; end if; raise notice '{T} Rücknahme: schon zurückgenommen, nichts zu tun'; return; end if;
   if v_i < 3 then raise exception '{T} ABBRUCH – nichts geändert: Zustand % (Aufgaben unvollständig); die Rücknahme der Aufgaben-Pakete steht an', v_i; end if;
   if v_z = 'alt' and (v_nst is not null or exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') or exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = any(v_ids))) then
     raise exception '{T} ABBRUCH – nichts geändert: Etappe nicht aktiv, aber Stadt, Kann-Satz oder Kennzeichnung noch da (Teilstand)'; end if;
@@ -485,9 +492,9 @@ def etappe(mode, rows, et, hz):
   get diagnostics cnt = row_count;
 {fill(ZUSTAND2, S=3)}
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := v_f || 'Einheit 9 nicht im Vorzustand'; end if;
-  if v_z = 'alt' and v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
-  if {stm} is distinct from v_st_alt then v_f := v_f || 'Städte 1 bis 14 nicht wie vorher'; end if;
+  if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := array_append(v_f, 'Einheit 9 nicht im Vorzustand'); end if;
+  if v_z = 'alt' and v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
+  if {stm} is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
   execute v_sql into v_fp_nach using v_ids, '{{}}'::bigint[], 2147483647;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
@@ -545,17 +552,17 @@ end $h3e$;
   -- Selbstprüfung
 {fill(ZUSTAND2, S=4)}
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then v_f := v_f || 'Einheitszeile 9 außer inhalt verändert'; end if;
+  if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then v_f := array_append(v_f, 'Einheitszeile 9 außer inhalt verändert'); end if;
   if md5((v_nach->'inhalt')::text) is distinct from v_m_neu then v_f := v_f || format('Inhalt nicht wie erwartet (md5 %s)', md5((v_nach->'inhalt')::text)); end if;
   v_h := {stm};
   if {stfull} is distinct from v_x->'stadt' or v_h is distinct from v_st_neu
-     or (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := v_f || 'Stadt (alle Felder), Städte 1 bis 14 oder Reihenfolge 1..15 nicht wie erwartet'; end if;
-  if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := v_f || 'Kann-Satz fehlt'; end if;
-  if not ({ns_ok}) then v_f := v_f || 'Kennzeichnung nicht schwer nicht wie im Paket'; end if;
+     or (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := array_append(v_f, 'Stadt (alle Felder), Städte 1 bis 14 oder Reihenfolge 1..15 nicht wie erwartet'); end if;
+  if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := array_append(v_f, 'Kann-Satz fehlt'); end if;
+  if not ({ns_ok}) then v_f := array_append(v_f, 'Kennzeichnung nicht schwer nicht wie im Paket'); end if;
   -- landbar: Ziel, Typen, schwere Übung, und mindestens 5 echte schwere Übungen (so wie aufgabe_schwer_zaehlt sie heute zählt)
   if schule.karte_ziel(9, 'aufteilen') is distinct from 6 or schule.karte_typen_noetig(9, 'aufteilen') is distinct from 2 or not schule.karte_schwer_noetig(9, 'aufteilen')
      or (select count(*) from schule.aufgabe a where a.id = any(v_ids) and a.pool = 'uebung' and a.stufe = 3 and a.freigegeben and a.typ in ({', '.join("'" + t + "'" for t in SCHWER)}) and schule.aufgabe_schwer_zaehlt(a)) < 5 then
-    v_f := v_f || 'Etappe nicht landbar (Ziel/Typen/schwere Übungen)'; end if;
+    v_f := array_append(v_f, 'Etappe nicht landbar (Ziel/Typen/schwere Übungen)'); end if;
   execute v_sql into v_fp_nach using v_ids, array[v_st_id], v_pos;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}

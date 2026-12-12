@@ -33,12 +33,12 @@ begin
   if (v_i = 4) is distinct from exists (select 1 from jsonb_array_elements(v_row.inhalt->'etappen') q where q->>'lernziel' = 'aufteilen') then
     raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Etappe im Inhalt und Sichtbarkeit der Aufgaben passen nicht zusammen (Zustand %)', v_i; end if;
   if v_i < 3 then raise exception 'H3-T1-RF ABBRUCH – nichts geändert: erst die Pakete AUF_A, AUF_B und AUF_C (Zustand %)', v_i; end if;
-  select count(*) into v_nrg from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids) and r.regel = 'rr.verhaeltnis';
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
-  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids)) then v_z := 'alt';
+  if v_nrg = 0 and v_nfb = 0 and not exists (select 1 from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids)) then v_z := 'alt';
   elsif v_nrg = 34 and v_nfb = v_n_fb and v_ist_h = v_fbh then v_z := 'neu';
   else raise exception 'H3-T1-RF ABBRUCH – nichts geändert: Regel/Fehlbilder der Aufgaben weder leer noch wie im Paket (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;
-  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', case t.n else 'x::text' end, '|', case t.n else 'x::text' end, '', t.n, case t.n when 'aufgabe_fehlbild' then ' where x.aufgabe_id <> all($1)' when 'aufgabe_regel' then ' where x.aufgabe_id <> all($1)' else '' end), ', ' order by t.o)
+  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', 'x::text', '|', 'x::text', '', t.n, case t.n when 'aufgabe_fehlbild' then ' where x.aufgabe_id <> all($1)' when 'aufgabe_regel' then ' where x.aufgabe_id <> all($1)' else '' end), ', ' order by t.o)
             from unnest(v_tabs) with ordinality t(n, o) where to_regclass('schule.' || t.n) is not null) || ']';
   execute v_sql into v_fp_vor using v_ids;
   -- Einspielen: reine Einfügungen an den UNSICHTBAREN Aufgaben (aufgabe_regel_schutz/aufgabe_fehlbild_schutz sperren nur Ändern und Löschen)
@@ -49,13 +49,13 @@ begin
       select a.id, (x->>1)::smallint, x->>2, (x->>3)::smallint, x->>4, x->>5 from jsonb_array_elements(v_d) x join schule.aufgabe a on a.id = any(v_ids) and a.pool = 'uebung' and a.reihenfolge = (x->>0)::int;
   end if;
   -- Selbstprüfung
-  select count(*) into v_nrg from schule.aufgabe_regel r where r.aufgabe_id = any(v_ids) and r.regel = 'rr.verhaeltnis';
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
   if v_nrg <> 34 then v_f := v_f || format('Regel: % statt 34', v_nrg); end if;
   if v_nfb <> v_n_fb or v_ist_h is distinct from v_fbh then v_f := v_f || format('Fehlbilder: % statt 54 oder Inhalt weicht ab', v_nfb); end if;
-  if (select count(*) from schule.aufgabe_regel x) < v_nrg then v_f := v_f || 'Regelzeilen verschwunden'; end if;
+  if (select count(*) from schule.aufgabe_regel x) < v_nrg then v_f := array_append(v_f, 'Regelzeilen verschwunden'); end if;
   if to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null then
-    v_f := v_f || 'Funktion fehlbild_finden, fehlbild_probeantwort oder antwort_bewerten fehlt (nicht prüfbar)';
+    v_f := array_append(v_f, 'Funktion fehlbild_finden, fehlbild_probeantwort oder antwort_bewerten fehlt (nicht prüfbar)');
   else
     -- jede gespeicherte Fehlantwort: als Antwort falsch UND von fehlbild_finden genau diesem Fehlbild zugeordnet; jede Lösung wird als richtig gewertet
     for v_g in select f.* from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids) order by a.reihenfolge, f.nr loop
@@ -70,7 +70,7 @@ begin
     end loop;
   end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using v_ids;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von 34)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop

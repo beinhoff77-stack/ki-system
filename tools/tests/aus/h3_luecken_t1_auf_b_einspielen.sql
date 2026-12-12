@@ -33,7 +33,7 @@ begin
     raise exception 'H3-T1-AUF_B ABBRUCH – nichts geändert: Etappe im Inhalt und Sichtbarkeit der Aufgaben passen nicht zusammen (Zustand %)', v_i; end if;
   if v_i < 1 then raise exception 'H3-T1-AUF_B ABBRUCH – nichts geändert: Reihenfolge verletzt, erst die Pakete davor einspielen (Zustand %)', v_i; end if;
   v_pre := case when v_i >= 2 then array(select a.id from schule.aufgabe a where a.einheit_id = 9 and (a.variante_gruppe = 'aufteilen' or a.teilfaehigkeit = 'aufteilen') and a.pool = 'uebung' and a.stufe = 3 order by a.id) else '{}' end;
-  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', case t.n else 'x::text' end, '|', case t.n else 'x::text' end, '', t.n, case t.n when 'aufgabe' then ' where x.id <> all($1)' else '' end), ', ' order by t.o)
+  v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', 'x::text', '|', 'x::text', '', t.n, case t.n when 'aufgabe' then ' where x.id <> all($1)' else '' end), ', ' order by t.o)
             from unnest(v_tabs) with ordinality t(n, o) where to_regclass('schule.' || t.n) is not null) || ']';
   execute v_sql into v_fp_vor using v_pre;
   if v_i = 1 then   -- Einspielen: UNSICHTBAR (freigegeben = false), nichts davon liefert eine Funktion der App aus
@@ -48,10 +48,10 @@ begin
   if (v_j = 4) is distinct from exists (select 1 from jsonb_array_elements(v_row.inhalt->'etappen') q where q->>'lernziel' = 'aufteilen') then
     raise exception 'H3-T1-AUF_B ABBRUCH – nichts geändert: Etappe im Inhalt und Sichtbarkeit der Aufgaben passen nicht zusammen (Zustand %)', v_j; end if;
   if v_j is distinct from greatest(v_i, 2) then v_f := v_f || format('Zustand nach dem Einspielen % statt %', v_j, greatest(v_i, 2)); end if;
-  if exists (select 1 from schule.aufgabe a where a.id = any(v_ids) and a.freigegeben) and v_j < 4 then v_f := v_f || 'sichtbare Aufgabe vor der Etappe'; end if;
+  if exists (select 1 from schule.aufgabe a where a.id = any(v_ids) and a.freigegeben) and v_j < 4 then v_f := array_append(v_f, 'sichtbare Aufgabe vor der Etappe'); end if;
   v_new := array(select a.id from schule.aufgabe a where a.id = any(v_ids) and a.pool = 'uebung' and a.stufe = 3 order by a.id);
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
-  if v_nach is distinct from v_vor then v_f := v_f || 'Einheitszeile 9 verändert'; end if;
+  if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using v_new;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von 34)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop

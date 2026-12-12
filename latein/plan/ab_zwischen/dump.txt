@@ -1,0 +1,1309 @@
+0|L-familia|familia|subs|1.1|die Familie|household, family|S2
+1|L-servus|servus|subs|1.1|der Diener, der Sklave|servant, slave|S1
+2|L-serva|serva|subs|1.1|die Dienerin, die Sklavin|maidservant, female slave|S3
+3|L-domina|domina|subs|1.1|die Herrin; die Hausherrin|mistress; lady of the house|S2
+4|L-dominus|dominus|subs|1.1|der Herr; der Hausherr|master; master of the house|S1
+5|L-negotium|negōtium|subs|1.1|die Aufgabe; das Geschäft|task; business|S2
+6|L-esse|esse|verb|1.1|er/sie/es ist; es gibt/findet statt; sie sind; es gibt/findet statt; s|to be, exist|S1
+7|L-amicus|amīcus|subs|1.1|der Freund|friend|S1
+8|L-et|et|konj|1.1|und; auch|and|S1
+9|L-amica|amīca|subs|1.1|die Freundin|female friend|S2
+10|L-ubi-1|ubī|adve|1.1|wo?|where?|S1
+11|L-non|nōn|part|1.1|nicht|not|S1
+12|L-hic-1|hīc|adve|1.1|hier|here|S1
+13|L-properare|properāre|verb|1.1|eilen, sich beeilen|to hasten, speed|S2
+14|L-laborare|labōrāre|verb|1.1|arbeiten; leiden|to work, toil; to suffer|S2
+15|L-clamare|clāmāre|verb|1.1|(laut) rufen, schreien|to shout|S2
+16|L-sedere|sedēre|verb|1.1|sitzen, dasitzen|to sit|S2
+17|L-gaudere|gaudēre|verb|1.1|sich freuen, froh sein|to rejoice|S1
+18|L-nam|nam|konj|1.1|denn, nämlich|for, indeed, really|S1
+19|L-etiam|etiam|adve|1.1|auch; sogar|also, even|S1
+20|L-ibi|ibi|adve|1.1|dort|there|S2
+21|L-debere|dēbēre|verb|1.1|müssen; schulden|to have to; to owe|S1
+22|L-nunc|nunc|adve|1.1|nun, jetzt|now|S1
+23|L-sed|sed|konj|1.1|aber; sondern|but|S1
+24|L-cur|cūr|adve|1.1|warum?|why?|S1
+25|L-otium|ōtium|subs|1.1|die Freizeit, die Ruhe, die Muße|leisure|S2
+26|L-lectus|lectus|subs|1.2|das Bett, die Liege|bed, couch|S3
+27|L-cibus|cibus|subs|1.2|die Speise, das Essen; die Nahrung|food|S2
+28|L-cenare|cēnāre|verb|1.2|essen, speisen|to dine|S3
+29|L-vinum|vīnum|subs|1.2|der Wein|wine|S2
+30|L-aqua|aqua|subs|1.2|das Wasser|water|S1
+31|L-vocare|vocāre|verb|1.2|rufen|to call|S1
+32|L-quis|quis, quid|pron|1.2|was?; wer?; welcher, welche, welches?|who? what? which?|S1
+33|L-ridere|rīdēre|verb|1.2|lachen (über); auslachen|to laugh, laugh at|S2
+34|L-imperare|imperāre|verb|1.2|befehlen, anordnen; herrschen (über)|to command, control|S2
+35|L-parere-1|pārēre|verb|1.2|gehorchen, folgen|to obey|S2
+36|L-cessare|cessāre|verb|1.2|zögern (zu tun), sich Zeit lassen|to hesitate, delay|S3
+37|L-salutare|salūtāre|verb|1.2|grüßen, begrüßen|to greet|S2
+38|L-salve|salvē|inte|1.2|sei gegrüßt! / grüß dich!|hello!|S2
+39|L-venire|venīre|verb|1.2|kommen|to come|S1
+40|L-audire|audīre|verb|1.2|hören, anhören|to hear, listen to|S1
+41|L-dormire|dormīre|verb|1.2|schlafen|to sleep|S2
+42|L-desperare|dēspērāre|verb|1.2|verzweifeln, die Hoffnung aufgeben|to despair|S2
+43|L-tum|tum|adve|1.2|dann, darauf, da; damals|then|S1
+44|L-iam|iam|adve|1.2|schon, bereits|already; now|S1
+45|L-subito|subitō|adve|1.2|plötzlich|suddenly, unexpectedly|S2
+46|L-num|num|part|1.2|etwa?; ob|surely not?; whether|S2
+47|L-aperire|aperīre|verb|1.2|öffnen; aufmachen|to open|S2
+48|L-intrare|intrāre|verb|1.2|betreten, eintreten (in)|to enter|S2
+49|L-verbum|verbum|subs|1.3|das Wort|word|S1
+50|L-tacere|tacēre|verb|1.3|still sein, schweigen; verschweigen|to be silent; to keep quiet about|S2
+51|L-rogare|rogāre|verb|1.3|fragen; bitten (um)|to ask|S2
+52|L-respondere|respondēre|verb|1.3|antworten|to answer|S2
+53|L-docere|docēre|verb|1.3|lehren, beibringen, unterrichten|to teach|S1
+54|L-fabula|fābula|subs|1.3|die Geschichte, die Erzählung; das Theaterstück|account, tale, story|S2
+55|L-laudare|laudāre|verb|1.3|loben|to praise|S1
+56|L-bene|bene|adve|1.3|gut|well|S1
+57|L-tu|tū|pron|1.3|du|you (sing.)|S1
+58|L-amare|amāre|verb|1.3|lieben, (gerne) mögen|to love, like|S1
+59|L-curare|cūrāre|verb|1.3|sich kümmern (um), sorgen (für); pflegen; lassen
+geben
+auf sich nehmen|to look after, care for|S2
+60|L-ego|ego|pron|1.3|ich; mich|I, me|S1
+61|L-spectare|spectāre|verb|1.3|(an)schauen, betrachten|to look at, consider|S1
+62|L-monere|monēre|verb|1.3|(er)mahnen, erinnern|to warn, admonish; to remind|S2
+63|L-tandem|tandem|adve|1.3|endlich, schließlich|finally|S1
+64|L-puella|puella|subs|1.3|das Mädchen|girl|S1
+65|L-autem|autem|konj|1.3|aber, jedoch|moreover, but, however|S1
+66|L-semper|semper|adve|1.3|immer|always, ever|S1
+67|L-narrare|nārrāre|verb|1.3|erzählen, berichten|to relate, recount|S2
+68|L-quaeso|quaesō/quaesumus|verb|1.3|(ich) bitte / wir bitten|to please|S3
+69|L-enim|enim|konj|1.3|denn, nämlich|for, indeed|S1
+70|L-romanus|Rōmānus|subs|1.4|der Römer|Roman|S2
+71|L-dea|dea|subs|1.4|die Göttin|goddess|S2
+72|L-deus|deus|subs|1.4|der Gott|god|S1
+73|L-sacrum|sacrum|subs|1.4|das Opfer(tier), Pl. die Opferhandlung|sacrificial offering|S2
+74|L-ara|āra|subs|1.4|der Altar|altar|S2
+75|L-templum|templum|subs|1.4|der Tempel|temple; consecrated ground|S1
+76|L-ignorare|īgnōrāre|verb|1.4|nicht wissen, nicht kennen|to not know|S2
+77|L-habere|habēre|verb|1.4|haben; halten|to have, hold|S1
+78|L-timere|timēre|verb|1.4|fürchten, sich fürchten; Angst haben|to fear, to dread|S1
+79|L-colere|colere|verb|1.4|bebauen, pflegen; verehren|to cultivate, tend; to worship|S1
+80|L-emere|emere|verb|1.4|kaufen|to buy|S2
+81|L-vendere|vendere|verb|1.4|verkaufen|to sell|S3
+82|L-dicere|dīcere|verb|1.4|sagen, sprechen, reden|to say, speak|S1
+83|L-facere|facere|verb|1.4|tun, machen, ausführen|to do, make|S1
+84|L-cupere|cupere|verb|1.4|wünschen (zu tun), (haben) wollen, begehren|to desire|S1
+85|L-novem|novem|nume|1.4|neun|nine|S2
+86|L-mille|mīlle|nume|1.4|tausend|thousand|S1
+87|L-poscere|pōscere|verb|1.4|fordern|to demand, claim|S1
+88|L-tres|trēs|nume|1.4|drei|three|S2
+89|L-incendere|incendere|verb|1.4|entflammen, in Brand setzen|to set on fire|S2
+90|L-sex|sex|nume|1.4|sechs|six|S2
+91|L-iterum|iterum|adve|1.4|wiederum, ein zweites Mal|again|S2
+92|L-certe|certē|adve|1.4|sicher, gewiss|certainly, surely|S2
+93|L-si|sī|subj|1.4|wenn, falls|if|S1
+94|L-theatrum|theātrum|subs|1.5|das Theater|theater|S3
+95|L-videre|vidēre|verb|1.5|sehen|to see|S1
+96|L-ludus|lūdus|subs|1.5|das Spiel; die Schule; Pl. die (Zirkus-)Spiele|game; school; (pl.) public games|S2
+97|L-incipere|incipere|verb|1.5|anfangen, beginnen|to begin|S1
+98|L-filius|fīlius|subs|1.5|der Sohn|son|S1
+99|L-effugere|effugere|verb|1.5|(jemandem) entkommen|to escape|S2
+100|L-mercator|mercātor|subs|1.5|der Händler, der Kaufmann|merchant|S2
+101|L-senator|senātor|subs|1.5|der Senator|senator|S2
+102|L-gladiator|gladiātor|subs|1.5|der Gladiator|gladiator|S3
+103|L-fur|fūr|subs|1.5|der Dieb / die Diebin|thief|S3
+104|L-clamor|clāmor|subs|1.5|der Schrei; das Geschrei; der Lärm|outcry, shout|S2
+105|L-adesse|adesse|verb|1.5|da sein; helfen|to be present|S1
+106|L-abesse|abesse|verb|1.5|fort sein, weg sein; fehlen|to be away, absent|S1
+107|L-retinere|retinēre|verb|1.5|zurückhalten, behalten, festhalten|to hold back, keep|S2
+108|L-turba|turba|subs|1.5|die (Menschen-)Menge; das Durcheinander, das Gedränge|crowd, uproar|S1
+109|L-amor|amor|subs|1.5|die Liebe|love|S1
+110|L-dolor|dolor|subs|1.5|der Schmerz|pain, grief|S1
+111|L-vita|vīta|subs|1.5|das Leben, die Lebensweise|life|S1
+112|L-bestia|bestia|subs|1.5|das (wilde) Tier|wild animal|S3
+113|L-liberi|līberī|subs|1.5|die Kinder|children|S1
+114|L-porta|porta|subs|1.5|die Tür, das Tor, der Eingang|door, gate; entrance|S2
+115|L-claudere|claudere|verb|1.5|schließen, einschließen, versperren|to close, shut|S2
+116|L-forum|forum|subs|1.6|das Forum, der (Markt-)Platz, das Stadtzentrum|market-place, forum|S2
+117|L-occurrere|occurrere|verb|1.6|entgegenlaufen, -treten, begegnen|to run to meet; to encounter|S2
+118|L-orator|ōrātor|subs|1.6|der Redner|orator|S3
+119|L-flamma|flamma|subs|1.6|die Flamme|flame, fire|S1
+120|L-fugere|fugere|verb|1.6|fliehen (vor); meiden|to flee, escape|S1
+121|L-locus|locus|subs|1.6|der Ort, der Platz, die Stelle|place; (pl.) region|S1
+122|L-dare|dare|verb|1.6|geben|to give|S1
+123|L-appropinquare|appropinquāre|verb|1.6|sich nähern, näher kommen|to approach|S2
+124|L-relinquere|relinquere|verb|1.6|verlassen, zurücklassen|to abandon|S1
+125|L-agere|agere|verb|1.6|tun; handeln, verhandeln; treiben|to drive, do, act|S1
+126|L-mittere|mittere|verb|1.6|schicken; loslassen, laufen lassen; werfen|to send, let go|S1
+127|L-posse|posse|verb|1.6|können; vermögen|to be able|S1
+128|L-nondum|nōndum|adve|1.6|noch nicht|not yet|S1
+129|L-exspectare|exspectāre|verb|1.6|warten (auf), erwarten|to watch, wait, expect|S1
+130|L-statim|statim|adve|1.6|sofort, auf der Stelle|immediately|S2
+131|L-resistere|resistere|verb|1.6|sich widersetzen, Widerstand leisten|to resist|S2
+132|L-adhuc|adhūc|adve|1.6|bis jetzt, immer noch|thus far, to this point|S1
+133|L-explicare|explicāre|verb|1.6|erklären|to explain|S3
+134|L-nuper|nūper|adve|1.6|neulich|recently|S3
+135|L-signum|sīgnum|subs|1.7|das Zeichen; das Feldzeichen|sign, standard, mark|S1
+136|L-vincere|vincere|verb|1.7|siegen, besiegen|to conquer|S1
+137|L-praemium|praemium|subs|1.7|die Belohnung, der Lohn; der Preis|bounty, reward|S2
+138|L-honor|honor|subs|1.7|die Ehre; das Ehrenamt|honor; office|S1
+139|L-studere|studēre|verb|1.7|sich bemühen, (tun) wollen; sich (wissenschaftlich) beschäftigen mit, |to strive; to study|S2
+140|L-vix|vix|adve|1.7|kaum, nur mit Mühe|scarcely|S1
+141|L-equus|equus|subs|1.7|das Pferd|horse|S1
+142|L-frustra|frūstrā|adve|1.7|vergeblich, umsonst|in vain|S2
+143|L-denique|dēnique|adve|1.7|schließlich|finally|S2
+144|L-petere|petere|verb|1.7|(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angr|to request; to seek; to attack|S1
+145|L-senex|senex|subs|1.7|der alte Mann, der Greis|old man, elder|S2
+146|L-adulescens|adulēscēns|subs|1.7|der Jugendliche, der junge Mann|young man|S2
+147|L-vox|vōx|subs|1.7|die Stimme; das Wort|voice, utterance|S1
+148|L-credere|crēdere|verb|1.7|glauben; vertrauen|to believe|S1
+149|L-incendium|incendium|subs|1.7|der Brand, das Feuer|fire|S2
+150|L-auctor|auctor|subs|1.7|der Urheber, der Gründer, der Schriftsteller|originator, founder|S2
+151|L-taberna|taberna|subs|1.7|der Laden; das Wirtshaus|shop, tavern|S2
+152|L-forte|forte|adve|1.7|zufällig|by chance|S2
+153|L-intellegere|intellegere|verb|1.7|erkennen, verstehen|to understand|S2
+154|L-comprehendere|comprehendere|verb|1.7|ergreifen, festnehmen; erfassen|to seize, arrest, grasp|S2
+155|L-servare|servāre|verb|1.7|retten (vor); bewahren, beschützen|to save, watch over|S1
+156|L-sollicitare|sollicitāre|verb|1.7|beunruhigen, erregen|to disturb, worry; to stir up|S3
+157|L-convincere|convincere|verb|1.7|überführen|to convict, prove guilty|S3
+158|L-gaudium|gaudium|subs|1.8|die Freude|delight, joy, pleasure|S2
+159|L-gladius|gladius|subs|1.8|das Schwert|sword|S2
+160|L-arma|arma|subs|1.8|die Waffen|arms, weapons|S1
+161|L-supplicium|supplicium|subs|1.8|die Strafe; die Todesstrafe, die Hinrichtung; das Gebet|punishment, penalty|S2
+162|L-populus|populus|subs|1.8|das Volk|people|S1
+163|L-exercere|exercēre|verb|1.8|üben, trainieren|to train, exercise, carry on|S2
+164|L-carere|carēre|verb|1.8|entbehren, nicht haben; frei sein (von)|to lack, be without|S2
+165|L-ferrum|ferrum|subs|1.8|das Eisen; die Waffe, das Schwert|iron, iron weapon or implement|S1
+166|L-liberare|līberāre|verb|1.8|befreien|to free|S2
+167|L-se|sē|pron|1.8|sich (Akk.)|him- her- itself, themselves|S1
+168|L-afficere|afficere|verb|1.8|versehen (mit); versehen mit|to provide with|S2
+169|L-licet|licet|verb|1.8|es ist (jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu |it is permitted|S1
+170|L-solum|sōlum|adve|1.8|nur|only, merely|S2
+171|L-quoque|quoque|adve|1.8|auch|also, too|S1
+172|L-recreare|recreāre|verb|1.8|erholen|to refresh|S3
+173|L-corpus|corpus|subs|1.8|der Körper; der Leichnam|body|S1
+174|L-raro|rārō|adve|1.8|selten|rarely|S3
+175|L-vulnus|vulnus|subs|1.8|die Wunde|wound|S1
+176|L-labor|labor|subs|1.8|die Arbeit, die Mühe|toil, exertion|S1
+177|L-domum|domum|adve|1.8|heim, nach Hause|homeward|S2
+178|L-decedere|dēcēdere|verb|1.8|(weg-)gehen; sterben|to depart, die|S2
+179|L-vestis|vestis|subs|1.9|das Kleid, die Kleidung|garment, robe, clothing|S1
+180|L-tunica|tunica|subs|1.9|die Tunika|tunic|S3
+181|L-toga|toga|subs|1.9|die Toga|toga|S3
+182|L-consul|cōnsul|subs|1.9|der Konsul|consul|S1
+183|L-currere|currere|verb|1.9|laufen, rennen|to run|S2
+184|L-habitare|habitāre|verb|1.9|wohnen, bewohnen|to live, inhabit|S2
+185|L-de|dē|prae|1.9|von … herab; von, über; um/wegen|down from; about, concerning|S1
+186|L-ad|ad|prae|1.9|zu (… hin); bei, an|to, up to, towards|S1
+187|L-per|per|prae|1.9|durch (… hindurch)|through|S1
+188|L-post-1|post|prae|1.9|nach; hinter|after; behind|S1
+189|L-e-ex|ē/ex|prae|1.9|aus, aus … heraus; von … her|out of, from|S1
+190|L-super|super|prae|1.9|über|over, above|S1
+191|L-cum-1|cum|prae|1.9|(zusammen) mit|with|S1
+192|L-sine|sine|prae|1.9|ohne|without|S1
+193|L-in|in|prae|1.9|(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (w|in, on; into, onto|S1
+194|L-sub|sub|prae|1.9|(m. Akk.) unter (wohin?); (m. Abl.) unter (wo?)|under, close to|S1
+195|L-stare|stāre|verb|1.9|stehen, dastehen|to stand|S1
+196|L-sermo|sermō|subs|1.9|das Gespräch; die Sprache|conversation, discourse|S2
+197|L-abdere|abdere|verb|1.9|verstecken, verbergen|to hide|S3
+198|L-oculus|oculus|subs|1.9|das Auge|eye|S1
+199|L-amittere|āmittere|verb|1.9|verlieren|to lose|S1
+200|L-vicus|vīcus|subs|1.9|die Gasse; das Dorf|lane, village|S3
+201|L-plebs|plēbs|subs|1.9|das (einfache) Volk|the common people|S2
+202|L-pecunia|pecūnia|subs|1.9|das Geld|money|S2
+203|L-timor|timor|subs|1.9|die Angst, die Furcht|fear|S2
+204|L-mutare|mūtāre|verb|1.9|ändern, wechseln, verwandeln|to change|S1
+205|L-possidere|possidēre|verb|1.10|besitzen|to possess|S2
+206|L-donum|dōnum|subs|1.10|das Geschenk|gift, present|S1
+207|L-poena|poena|subs|1.10|die Strafe|penalty, punishment|S1
+208|L-studium|studium|subs|1.10|die Bemühung, das Streben; die (wissenschaftliche) Beschäftigung|effort; study|S1
+209|L-a-ab|ā/ab|prae|1.10|von, von … her, von … weg|from, by; away from|S1
+210|L-nihil|nihil|pron|1.10|nichts|nothing; not at all|S1
+211|L-convenire|convenīre|verb|1.10|passen; zusammenkommen; treffen|to fit; to come together, meet|S2
+212|L-parentes|parentēs|subs|1.10|die Eltern|parents|S2
+213|L-libertas|lībertās|subs|1.10|die Freiheit|freedom|S1
+214|L-fortuna|fortūna|subs|1.10|das Schicksal; das Glück|fortune|S1
+215|L-nos|nōs|pron|1.10|Nom. wir; Akk. uns|we; us|S1
+216|L-vos|vōs|pron|1.10|Nom. ihr; Akk. euch|you (pl.)|S1
+217|L-is|is|pron|1.10|dieser; der(jenige); er|this one, that one; he, she, it|S1
+218|L-domi|domī|adve|1.10|daheim, zu Hause|at home|S2
+219|L-ut-1|ut|adve|1.10|wie|as, like|S1
+220|L-gratia|grātia|subs|1.10|der Dank; die Anmut|gratitude; grace|S1
+221|L-libenter|libenter|adve|1.10|gern|gladly|S2
+222|L-diligere|dīligere|verb|1.10|lieben, (sehr) schätzen|to love, cherish|S2
+223|L-itaque|itaque|adve|1.10|daher, deshalb|and so, therefore|S1
+224|L-prodesse|prōdesse|verb|1.10|nützen|to be of use, benefit|S2
+225|L-tamen|tamen|adve|1.10|dennoch, jedoch|nevertheless, still|S1
+226|L-haud|haud|part|1.10|nicht|not|S1
+227|L-paene|paene|adve|1.10|beinahe, fast|almost|S2
+228|L-periculum|perīculum|subs|1.11|die Gefahr|danger|S1
+229|L-desinere|dēsinere|verb|1.11|ablassen, aufhören|to leave off, cease|S2
+230|L-deponere|dēpōnere|verb|1.11|ablegen, niederlegen|to put down, lay aside|S2
+231|L-magnus|māgnus|adje|1.11|groß; wichtig|great|S1
+232|L-parvus|parvus|adje|1.11|klein; gering|small|S1
+233|L-bonus|bonus|adje|1.11|gut|good|S1
+234|L-malus|malus|adje|1.11|böse, schlecht, schlimm|bad, evil|S1
+235|L-vir|vir|subs|1.11|der Mann|man|S1
+236|L-puer|puer|subs|1.11|der Junge, der Bub|boy|S1
+237|L-magister|magister|subs|1.11|der Lehrer|teacher|S2
+238|L-pulcher|pulcher|adje|1.11|schön|beautiful|S2
+239|L-miser|miser|adje|1.11|arm, unglücklich, erbärmlich|wretched, pitiable|S1
+240|L-cognoscere|cōgnōscere|verb|1.11|kennenlernen, erkennen; erfahren; kennenlernen, erkennen; erfahren; Pe|to get to know, recognize; to learn; (perf.) to know|S1
+241|L-memoria|memoria|subs|1.11|die Erinnerung; das Gedächtnis|recollection, memory|S2
+242|L-sumere|sūmere|verb|1.11|nehmen|to take up|S1
+243|L-iacere|iacēre|verb|1.11|liegen|to lie|S1
+244|L-custos|custōs|subs|1.11|der Wächter|guardian|S2
+245|L-tempus|tempus|subs|1.11|die Zeit|time|S1
+246|L-mos|mōs|subs|1.11|die Sitte, der Brauch; Pl. auch: der Charakter|custom, habit; (pl.) character|S1
+247|L-hodie|hodiē|adve|1.11|heute|today|S2
+248|L-multi|multī|adje|1.11|viele|many|S1
+249|L-bibere|bibere|verb|1.12|trinken|to drink|S2
+250|L-saepe|saepe|adve|1.12|oft|often|S1
+251|L-mirus|mīrus|adje|1.12|erstaunlich, sonderbar, wunderbar|amazing, strange, wonderful|S3
+252|L-copia|cōpia|subs|1.12|die Menge, der Vorrat; Pl. auch: die Truppen|abundance, supply; (pl.) troops|S1
+253|L-scelus|scelus|subs|1.12|das Verbrechen; der Frevel|crime, sin|S1
+254|L-parare|parāre|verb|1.12|bereiten; vorbereiten; erwerben; (m. Inf.) vorhaben (, zu tun)|to prepare; to acquire; to intend|S1
+255|L-ita|ita|adve|1.12|so|thus, so|S1
+256|L-descendere|dēscendere|verb|1.12|herabsteigen, hinabsteigen|to climb down, descend|S2
+257|L-quaerere|quaerere|verb|1.12|suchen; (ē/ex) (jemanden) fragen|to seek, inquire|S1
+258|L-invenire|invenīre|verb|1.12|finden, auffinden; erfinden|to find; to discover|S1
+259|L-qui|quī|pron|1.12|der, die, das; welcher, welche, welches|who, which, what|S1
+260|L-mulier|mulier|subs|1.12|die (erwachsene) Frau|woman|S2
+261|L-maritus|marītus|subs|1.12|der Ehemann, der Gatte|husband|S2
+262|L-pugnare|pūgnāre|verb|1.12|kämpfen|to fight|S2
+263|L-scire|scīre|verb|1.12|wissen, kennen|to know|S1
+264|L-modus|modus|subs|1.12|die Art, die Weise; das Maß|measure, manner, kind|S1
+265|L-arcessere|arcessere|verb|1.12|herbeirufen, holen, holen lassen|to summon, fetch|S2
+266|L-vinculum|vinculum|subs|1.12|die Fessel|bond, fetter, tie|S2
+267|L-via|via|subs|1.13|der Weg, die Straße|way, street|S1
+268|L-unus|ūnus|nume|1.13|ein(er), ein einziger|one|S1
+269|L-accedere|accēdere|verb|1.13|herbeikommen, herantreten, sich nähern|to approach|S2
+270|L-oratio|ōrātiō|subs|1.13|die Rede|speech, address|S2
+271|L-ergo|ergō|adve|1.13|also, folglich|therefore|S1
+272|L-urbs|urbs|subs|1.13|die Stadt, die Großstadt; die Hauptstadt|city|S1
+273|L-componere|compōnere|verb|1.13|zusammenstellen; verfassen; ordnen|to assemble; to compose; to arrange|S2
+274|L-indicium|indicium|subs|1.13|der Beweis|proof|S3
+275|L-animus|animus|subs|1.13|der Geist, die Gesinnung; der Sinn; der Mut|spirit, mind|S1
+276|L-pergere|pergere|verb|1.13|fortsetzen (zu tun), weitermachen; aufbrechen|to continue; to set off|S2
+277|L-pater|pater|subs|1.13|der Vater|father, ancestor|S1
+278|L-clarus|clārus|adje|1.13|berühmt; klar|clear, distinguished|S1
+279|L-diu|diū|adve|1.13|lange (Zeit)|for a long time|S1
+280|L-reprehendere|reprehendere|verb|1.13|tadeln, kritisieren|to criticize|S3
+281|L-perdere|perdere|verb|1.13|vernichten; verderben; verlieren|to destroy|S1
+282|L-sceleratus|scelerātus|adje|1.13|verbrecherisch, frevelhaft; Subst. der Verbrecher|wicked, criminal|S3
+283|L-magis|magis|adve|1.13|mehr|more|S1
+284|L-quam|quam|part|1.13|als; wie, als (bei Vergleichen)|than; as|S1
+285|L-coniunx|coniūnx|subs|1.14|der Ehemann / die Ehefrau, der Gatte / die Gattin|spouse, husband, wife|S1
+286|L-cena|cēna|subs|1.14|die (Haupt-)Mahlzeit, das Essen; das Gastmahl|dinner, banquet|S2
+287|L-quia|quia|subj|1.14|weil|because|S1
+288|L-sustinere|sustinēre|verb|1.14|aushalten, ertragen|to endure, withstand|S2
+289|L-nonne|nōnne|part|1.14|etwa nicht?, denn nicht?|isn't it?|S2
+290|L-placere|placēre|verb|1.14|gefallen|to please|S1
+291|L-hospes|hospes|subs|1.14|der Gast; der Gastgeber|guest; host|S2
+292|L-fames|famēs|subs|1.14|der Hunger|hunger, famine|S2
+293|L-velle|velle|verb|1.14|wollen|to wish, be willing|S1
+294|L-nolle|nōlle|verb|1.14|nicht wollen|to be unwilling|S1
+295|L-malle|mālle|verb|1.14|lieber wollen|to prefer|S1
+296|L-frater|frāter|subs|1.14|der Bruder|brother|S1
+297|L-ecce|ecce|part|1.14|sieh da!, schau!/seht da!, schaut!|behold!|S2
+298|L-tam|tam|adve|1.14|so|so, so much|S1
+299|L-saevus|saevus|adje|1.14|wild, wütend, grimmig|fierce, raging, wrathful|S1
+300|L-quondam|quondam|adve|1.14|einmal, einst|formerly, once|S2
+301|L-instituere|īnstituere|verb|1.14|unterrichten; einführen; errichten|to teach; to introduce; to establish|S2
+302|L-pax|pāx|subs|1.14|der Friede|peace|S1
+303|L-parcere|parcere|verb|1.14|(ver)schonen, sparen|to spare, be sparing of|S1
+304|L-ira|īra|subs|1.14|der Zorn, die Wut|wrath, anger|S1
+305|L-mater|māter|subs|1.14|die Mutter|mother|S1
+306|L-condere|condere|verb|1.15|gründen; bestatten|to found; to bury|S2
+307|L-potentia|potentia|subs|1.15|die Macht|power|S2
+308|L-conspicere|cōnspicere|verb|1.15|erblicken, sehen|to catch sight of|S2
+309|L-iter|iter|subs|1.15|die Reise; der Weg, der Marsch|journey, route|S1
+310|L-prope|prope|adve|1.15|(Adv.) nahe, in der Nähe; (Präp. m. Akk.) nahe (bei), in der Nähe von|near, close by|S1
+311|L-huc|hūc|adve|1.15|hierher|to this place|S2
+312|L-ducere|dūcere|verb|1.15|führen, ziehen|to lead, draw|S1
+313|L-caelum|caelum|subs|1.15|der Himmel|sky, heavens|S1
+314|L-terra|terra|subs|1.15|das Land; die Erde|land|S1
+315|L-mons|mōns|subs|1.15|der Berg|mountain|S1
+316|L-altus|altus|adje|1.15|hoch; tief|high; deep|S1
+317|L-tangere|tangere|verb|1.15|berühren; erreichen|to touch|S2
+318|L-villa|vīlla|subs|1.15|die Villa, das Landhaus|country house|S2
+319|L-superare|superāre|verb|1.15|überwinden; besiegen|to overcome, surpass, defeat|S2
+320|L-consistere|cōnsistere|verb|1.15|stehen bleiben; sich aufstellen|to stop; to take position|S2
+321|L-movere|movēre|verb|1.15|bewegen; erregen|to move|S1
+322|L-inferi|īnferī|subs|1.15|die (Bewohner der) Unterwelt|the underworld, its inhabitants|S2
+323|L-neglegere|neglegere|verb|1.15|vernachlässigen, gering schätzen, nicht beachten|to neglect, disregard|S2
+324|L-bellum|bellum|subs|1.16|der Krieg|war|S1
+325|L-homo|homō|subs|1.16|der Mensch|human being|S1
+326|L-tradere|trādere|verb|1.16|übergeben; überliefern|to hand over, yield|S1
+327|L-fingere|fingere|verb|1.16|formen, gestalten; sich ausdenken, erfinden|to shape; to invent|S2
+328|L-nomen|nōmen|subs|1.16|der Name|name|S1
+329|L-terrere|terrēre|verb|1.16|(jemanden) erschrecken|to terrify, frighten|S2
+330|L-voluntas|voluntās|subs|1.16|der Wille|will, intention|S2
+331|L-nescire|nescīre|verb|1.16|nicht wissen, nicht kennen|to not know, be ignorant|S2
+332|L-vivere|vīvere|verb|1.16|leben|to live|S1
+333|L-tectum|tēctum|subs|1.16|das Haus|house|S2
+334|L-ager|ager|subs|1.16|der Acker, das Feld; Pl. das Land|field|S1
+335|L-pecus|pecus|subs|1.16|das Vieh; Pl. die Viehherde|cattle, sheep|S2
+336|L-alere|alere|verb|1.16|aufziehen, (er)nähren|to raise; to feed|S2
+337|L-ignis|īgnis|subs|1.16|das Feuer|fire|S1
+338|L-rapere|rapere|verb|1.16|rauben|to rob; to snatch|S1
+339|L-antea|anteā|adve|1.16|vorher, früher|before, earlier|S2
+340|L-dolus|dolus|subs|1.16|die List, die Täuschung|artifice, device, trick|S2
+341|L-morbus|morbus|subs|1.16|die Krankheit|sickness, disease|S2
+342|L-tenere|tenēre|verb|1.17|halten, festhalten|to hold, keep|S1
+343|L-oportet|oportet|verb|1.17|es gehört sich, man muss|it is proper, one must|S2
+344|L-mors|mors|subs|1.17|der Tod|death|S1
+345|L-torquere|torquēre|verb|1.17|foltern, quälen; drehen|to torture, twist|S3
+346|L-servire|servīre|verb|1.17|dienen, Sklave sein|to be a slave, serve|S2
+347|L-rex|rēx|subs|1.17|der König|king|S1
+348|L-iubere|iubēre|verb|1.17|befehlen, anordnen|to bid, order|S1
+349|L-vis|vīs|subs|1.17|die Kraft, die Gewalt; die Menge; Pl. auch: die Streitkräfte|force, strength; (pl.) troops|S1
+350|L-sic|sīc|adve|1.17|so, auf diese Weise|so, in this manner|S1
+351|L-negare|negāre|verb|1.17|leugnen; (m. AcI) sagen, dass nicht|to deny; to say that ... not|S1
+352|L-putare|putāre|verb|1.17|glauben, meinen|to think, suppose|S1
+353|L-instare|īnstāre|verb|1.17|bevorstehen, drohen, bedrängen|to loom, threaten, press|S3
+354|L-iuvenis|iuvenis|subs|1.17|der junge Mann|young man|S1
+355|L-aureus|aureus|adje|1.17|golden; vergoldet|golden; gilded|S2
+356|L-suscipere|suscipere|verb|1.18|aufnehmen; auf sich nehmen; unternehmen|to take up|S2
+357|L-necare|necāre|verb|1.18|töten|to kill|S2
+358|L-umerus|umerus|subs|1.18|die Schulter|shoulder|S3
+359|L-socius|socius|subs|1.18|der Gefährte, der Kamerad; der Bundesgenosse|companion; ally|S1
+360|L-contra|contrā|prae|1.18|gegen|against; opposite|S1
+361|L-nonnulli|nōnnūllī|adje|1.18|einige, manche|some|S2
+362|L-constat|cōnstat|verb|1.18|es steht fest, es ist bekannt|it is established|S2
+363|L-poeta|poēta|subs|1.18|der Dichter|poet|S2
+364|L-imponere|impōnere|verb|1.18|hineinstellen, auferlegen|to put in, put on, impose, levy upon|S2
+365|L-ponere|pōnere|verb|1.18|setzen, stellen, legen (auf)|to put, place, lay|S1
+366|L-pauci|paucī|adje|1.18|wenige|few, a few|S2
+367|L-hora|hōra|subs|1.18|die Stunde|hour|S2
+368|L-saeculum|saeculum|subs|1.18|das Jahrhundert; das Zeitalter|century; age|S2
+369|L-procul|procul|adve|1.18|in die Ferne, aus der Ferne, fern|at a distance|S1
+370|L-custodire|custōdīre|verb|1.18|bewachen, behüten|to guard|S2
+371|L-interea|intereā|adve|1.18|inzwischen|meanwhile|S2
+372|L-profecto|profectō|adve|1.18|in der Tat, tatsächlich|indeed|S2
+373|L-augere|augēre|verb|1.19|vermehren, vergrößern; vermehren, vergrößern; fördern|to increase|S2
+374|L-annus|annus|subs|1.19|das Jahr|year|S1
+375|L-gloria|glōria|subs|1.19|der Ruhm, die Ehre|glory, fame|S2
+376|L-ingens|ingēns|adje|1.19|riesig, gewaltig|huge, enormous|S1
+377|L-celer|celer|adje|1.19|schnell|swift|S2
+378|L-mortalis|mortālis|adje|1.19|sterblich; Subst. der Sterbliche, der Mensch|mortal; (noun) mortal being|S2
+379|L-acer|ācer|adje|1.19|scharf; heftig, wild|sharp, piercing|S2
+380|L-omnis|omnis|adje|1.19|jeder; all; ganz|all, every, as a whole|S1
+381|L-incredibilis|incrēdibilis|adje|1.19|unglaublich|incredible|S2
+382|L-mens|mēns|subs|1.19|der Geist, der Verstand|mind|S1
+383|L-que|-que|konj|1.19|und|and (attached to the word)|S1
+384|L-quidem|quidem|part|1.19|zwar, freilich|admittedly; indeed|S1
+385|L-nullus|nūllus|adje|1.19|kein|not any, no one|S1
+386|L-immo|immō|part|1.19|im Gegenteil; ja sogar|on the contrary; even|S2
+387|L-ne-quidem|nē … quidem|mehr|1.19|nicht einmal|not even|S1
+388|L-tollere|tollere|verb|1.19|hochheben, aufheben; beseitigen, wegnehmen|to raise; to remove|S1
+389|L-demittere|dēmittere|verb|1.19|hinabschicken, sinken lassen|to send down, lower|S2
+390|L-lux|lūx|subs|1.19|das Licht, das Tageslicht|light of day|S1
+391|L-caput|caput|subs|1.19|das Haupt, der Kopf; die Hauptstadt|head|S1
+392|L-fatum|fātum|subs|1.20|das Schicksal; das Verhängnis|fate; doom|S2
+393|L-auxilium|auxilium|subs|1.20|die Hilfe|help, assistance; (pl.) auxiliary forces|S2
+394|L-ruere|ruere|verb|1.20|(sich) stürzen, eilen, rennen|to rush|S3
+395|L-cedere|cēdere|verb|1.20|(weg-)gehen, weichen; nachgeben|to go away, withdraw; to yield|S1
+396|L-valere|valēre|verb|1.20|gesund sein; vermögen; Einfluss haben|to be well; to be able; to have influence|S2
+397|L-violare|violāre|verb|1.20|verletzen, misshandeln|to injure, mistreat|S2
+398|L-defendere|dēfendere|verb|1.20|verteidigen (gegen)|to defend, ward off|S2
+399|L-meus|meus|pron|1.20|mein|my|S1
+400|L-vester|vester|pron|1.20|euer|your|S1
+401|L-tuus|tuus|pron|1.20|dein|your|S1
+402|L-noster|noster|pron|1.20|unser|our|S1
+403|L-suus|suus|pron|1.20|sein, ihr|his own, her own, its own|S1
+404|L-soror|soror|subs|1.20|die Schwester|sister|S1
+405|L-permittere|permittere|verb|1.20|erlauben, überlassen|to yield, allow, permit|S2
+406|L-prohibere|prohibēre|verb|1.20|abhalten (von), hindern (an), verhindern|to restrain, keep away|S2
+407|L-necesse-est|necesse est|mehr|1.20|es ist nötig|it is necessary|S1
+408|L-novus|novus|adje|1.20|neu, neuartig|new|S1
+409|L-insula|īnsula|subs|1.21|die Insel; das (mehrstöckige) Mietshaus|island|S2
+410|L-praeterea|praetereā|adve|1.21|außerdem|besides, moreover|S2
+411|L-ars|ars|subs|1.21|die Kunst; die Fertigkeit, die Geschicklichkeit|art; skill|S1
+412|L-unde|unde|adve|1.21|woher?|from where|S1
+413|L-quo-1|quō|adve|1.21|wohin?; dorthin (rel. Satzanschluss)|where to?; to that place|S1
+414|L-ire|īre|verb|1.21|gehen|to go|S1
+415|L-redire|redīre|verb|1.21|zurückgehen, zurückkehren; zurückgehen|to go back, return|S1
+416|L-adire|adīre|verb|1.21|herangehen (an), aufsuchen; auf sich nehmen; in Angriff nehmen, angehe|to go to|S2
+417|L-abire|abīre|verb|1.21|weggehen|to go away|S2
+418|L-inire|inīre|verb|1.21|hineingehen, betreten; beginnen|to enter, begin|S2
+419|L-praeterire|praeterīre|verb|1.21|vorbeigehen; vergehen; übergehen|to go past; to pass away; to pass over|S2
+420|L-subire|subīre|verb|1.21|daruntertreten; auf sich nehmen|to go under; to undergo|S2
+421|L-accipere|accipere|verb|1.21|annehmen, empfangen, erhalten; vernehmen|to receive|S1
+422|L-delectare|dēlectāre|verb|1.21|erfreuen|to delight|S2
+423|L-praebere|praebēre|verb|1.21|geben, gewähren; sich erweisen (als)|to furnish, supply, render|S2
+424|L-nemo|nēmō|pron|1.21|niemand|no one|S1
+425|L-restituere|restituere|verb|1.21|wiederherstellen|to restore|S2
+426|L-sinere|sinere|verb|1.21|lassen, zulassen, erlauben|to allow, let|S2
+427|L-nox|nox|subs|1.22|die Nacht|night|S1
+428|L-ardere|ārdēre|verb|1.22|brennen, glühen|to burn, glow|S2
+429|L-capere|capere|verb|1.22|nehmen, fangen, ergreifen; einnehmen|to seize|S1
+430|L-patria|patria|subs|1.22|das Vaterland, die Heimat|fatherland, country|S1
+431|L-mare|mare|subs|1.22|das Meer|sea|S1
+432|L-errare|errāre|verb|1.22|sich irren, (umher)irren|to be mistaken; to wander|S1
+433|L-ante|ante|prae|1.22|vor|before, in front of|S1
+434|L-lacrima|lacrima|subs|1.22|die Träne|tear|S2
+435|L-pius|pius|adje|1.22|fromm; verantwortungsbewusst, pflichtbewusst|dutiful, devoted, just, pious|S2
+436|L-causa-1|causa|subs|1.23|der Grund, die Ursache|cause, reason|S1
+437|L-ceteri|cēterī|adje|1.23|die übrigen, die anderen|the other, the others, the rest|S2
+438|L-infelix|īnfēlix|adje|1.23|unglücklich|unhappy|S2
+439|L-superbus|superbus|adje|1.23|hochmütig; stolz|overbearing, proud, haughty|S2
+440|L-mox|mox|adve|1.23|bald; dann|soon|S1
+441|L-umbra|umbra|subs|1.23|der Schatten|shade, shadow|S2
+442|L-inter|inter|prae|1.23|zwischen; während|between, among; during|S1
+443|L-vertere|vertere|verb|1.23|drehen, (um)wenden|to turn|S1
+444|L-ne-1|-ne|part|1.23|– (unübersetzte Fragepartikel)|question particle (not translated)|S1
+445|L-iurare|iūrāre|verb|1.23|schwören|to swear, take an oath|S2
+446|L-regnum|rēgnum|subs|1.24|die Herrschaft, die Königsherrschaft; das Reich|kingship, kingdom|S1
+447|L-dum|dum|subj|1.24|(solange) bis; solange; (m. Ind. Präs.) während|until; as long as; while|S1
+448|L-postquam|postquam|subj|1.24|nachdem|after|S1
+449|L-quamquam|quamquam|subj|1.24|obwohl|although|S1
+450|L-auspicium|auspicium|subs|1.24|die Vogelschau|bird augury|S3
+451|L-murus|mūrus|subs|1.24|die Mauer|wall|S2
+452|L-auctoritas|auctōritās|subs|2.26|das Ansehen, der Einfluss|influence, clout, authority|S2
+453|L-hostis|hostis|subs|2.26|der (Landes-)Feind, die (Landes-)Feindin|enemy|S1
+454|L-gerere|gerere|verb|2.26|tragen; führen, ausführen|to carry, bear; to conduct, carry out|S1
+455|L-alius|alius|adje|2.26|ein anderer, eine andere, ein anderes|other, another|S1
+456|L-miles|mīles|subs|2.26|der Soldat|soldier|S1
+457|L-res|rēs|subs|2.26|die Sache, das Ding; die Angelegenheit|thing; matter, affair|S1
+458|L-dies|diēs|subs|2.26|der Tag|day|S1
+459|L-acies|aciēs|subs|2.26|die Schärfe; der Scharfsinn; die Schlachtreihe|sharpness; acuteness; battle line|S1
+460|L-fides|fidēs|subs|2.26|das Vertrauen; die Treue, die Zuverlässigkeit|trust, faith|S1
+461|L-exercitus|exercitus|subs|2.26|das Heer|army|S1
+462|L-manus|manus|subs|2.26|die Hand; die Schar|hand; band of men|S1
+463|L-domus|domus|subs|2.26|das Haus|house, home|S1
+464|L-vultus|vultus|subs|2.26|das Gesicht; die Miene, der Gesichtsausdruck; Pl. die Gesichtszüge|look, expression, face|S1
+465|L-cultus|cultus|subs|2.26|die Pflege; die Verehrung|care, worship|S2
+466|L-brevis|brevis|adje|2.26|kurz|short, brief|S2
+467|L-fama|fāma|subs|2.26|das Gerücht; der (gute oder schlechte) Ruf|rumor; reputation|S1
+468|L-tempestas|tempestās|subs|2.26|das Unwetter, das Gewitter|storm, thunderstorm|S2
+469|L-orare|ōrāre|verb|2.26|beten (zu), bitten|to pray|S2
+470|L-indicare|indicāre|verb|2.26|anzeigen, melden, verraten|to point out, show, make known|S2
+471|L-creare|creāre|verb|2.26|wählen; erschaffen|to elect, choose; to create|S2
+472|L-lex|lēx|subs|2.26|das Gesetz|law|S1
+473|L-filia|fīlia|subs|2.26|die Tochter|daughter|S2
+474|L-sperare|spērāre|verb|2.26|hoffen, erhoffen|to hope|S2
+475|L-regere|regere|verb|2.27|lenken, leiten; beherrschen|to guide, rule|S2
+476|L-publicus|pūblicus|adje|2.27|öffentlich, staatlich|public, belonging to the state|S2
+477|L-civis|cīvis|subs|2.27|der Bürger/die Bürgerin|citizen|S1
+478|L-opprimere|opprimere|verb|2.27|überfallen; überwältigen; unterdrücken|to ambush, overwhelm, oppress|S2
+479|L-pellere|pellere|verb|2.27|schlagen, stoßen; treiben, vertreiben|to strike, beat, push, drive|S2
+480|L-postea|posteā|adve|2.27|nachher, später|afterwards|S2
+481|L-numquam|numquam|adve|2.27|niemals|never|S1
+482|L-adiuvare|adiuvāre|verb|2.27|helfen, unterstützen|to help, support|S2
+483|L-fallere|fallere|verb|2.27|täuschen; unbemerkt bleiben|to deceive|S2
+484|L-priusquam|priusquam|subj|2.27|ehe, bevor|before|S1
+485|L-vel|vel|konj|2.27|oder|or; even|S1
+486|L-stultus|stultus|adje|2.27|dumm|foolish|S2
+487|L-insidiae|īnsidiae|subs|2.27|der Hinterhalt, die Falle|ambush, trap|S2
+488|L-promittere|prōmittere|verb|2.27|versprechen|to promise|S2
+489|L-fere|ferē|adve|2.27|fast, ungefähr|almost|S2
+490|L-orbis|orbis|subs|2.27|der Kreis, die Scheibe|circle, disk|S2
+491|L-velut|velut|subj|2.27|wie, wie zum Beispiel|even as, just as|S1
+492|L-ignoscere|īgnōscere|verb|2.27|verzeihen|to forgive|S3
+493|L-modo|modo|adve|2.27|nur; eben noch, gerade|only; just now|S1
+494|L-servitus|servitūs|subs|2.27|die Sklaverei, die Knechtschaft|slavery|S2
+495|L-exilium|exilium|subs|2.27|die Verbannung, das Exil|exile|S2
+496|L-magistratus|magistrātus|subs|2.28|der Beamte; das Amt|magistrate, office|S2
+497|L-moenia|moenia|subs|2.28|die Mauer(n), die Stadtmauer(n)|walls, fortifications|S2
+498|L-fortis|fortis|adje|2.28|tapfer; stark; tatkräftig|brave|S1
+499|L-honestus|honestus|adje|2.28|ehrenhaft, angesehen|honorable|S2
+500|L-neque-nec|neque/nec|konj|2.28|und nicht, auch nicht|and not, nor; neither ... nor|S1
+501|L-nobilis|nōbilis|adje|2.28|vornehm, adelig; berühmt|distinguished, noble; (noun) nobleman|S1
+502|L-exstinguere|exstinguere|verb|2.28|löschen, auslöschen; vernichten|to extinguish, destroy|S3
+503|L-parere-2|parĕre|verb|2.28|zur Welt bringen, erzeugen; erwerben|to give birth to; to produce; to acquire|S2
+504|L-flectere|flectere|verb|2.28|biegen, beugen; umstimmen|to bend, sway|S3
+505|L-hic-2|hic|pron|2.28|dieser (hier), diese (hier), dieses (hier)|this, these|S1
+506|L-ille|ille|pron|2.28|jener, jene, jenes; dieser (dort), diese (dort), dieses (dort)|that|S1
+507|L-mandare|mandāre|verb|2.28|übergeben, anvertrauen; auftragen|to entrust; to charge, order|S2
+508|L-dux|dux|subs|2.28|der Anführer/die Anführerin|leader, general|S1
+509|L-alter|alter|adje|2.28|der eine (von beiden); der andere|the one (of two); the other|S1
+510|L-nuntiare|nūntiāre|verb|2.28|melden, mitteilen|to report, announce|S2
+511|L-femina|fēmina|subs|2.28|die Frau|woman|S2
+512|L-castra|castra|subs|2.28|das Lager, das Kriegslager|camp, military camp|S1
+513|L-comes|comes|subs|2.28|der Gefährte/die Gefährtin; der Begleiter/die Begleiterin|companion; attendant|S1
+514|L-nisi|nisī|subj|2.28|wenn nicht; außer|if not, unless|S1
+515|L-an|an|part|2.28|oder; etwa?; oder?|or (in questions)|S1
+516|L-intra|intrā|prae|2.28|innerhalb|within, inside|S1
+517|L-odium|odium|subs|2.28|der Hass|hatred|S2
+518|L-numerus|numerus|subs|2.29|die Zahl, die Anzahl|number, amount|S1
+519|L-pugna|pūgna|subs|2.29|der Kampf, die Schlacht|fight, battle|S2
+520|L-magnitudo|māgnitūdō|subs|2.29|die Größe; die Erhabenheit|greatness, size|S2
+521|L-tacitus|tacitus|adje|2.29|schweigend; still|silent; quiet|S2
+522|L-fuga|fuga|subs|2.29|die Flucht|flight, escape|S1
+523|L-litus|lītus|subs|2.29|die Küste, der Strand|shore|S1
+524|L-salvus|salvus|adje|2.29|heil, unversehrt|safe, unharmed|S3
+525|L-laetus|laetus|adje|2.29|froh, fröhlich|glad, joyful|S1
+526|L-navis|nāvis|subs|2.29|das Schiff|ship|S1
+527|L-centum|centum|nume|2.29|hundert|one hundred|S2
+528|L-pervenire|pervenīre|verb|2.29|kommen zu/nach, gelangen|to arrive, reach|S1
+529|L-somnus|somnus|subs|2.29|der Schlaf|sleep|S1
+530|L-consilium|cōnsilium|subs|2.29|der Rat, der Ratschlag; der Plan; der Beschluss|advice; plan; decision|S1
+531|L-transire|trānsīre|verb|2.29|hinübergehen, überqueren, überschreiten|to go across|S2
+532|L-colligere|colligere|verb|2.29|sammeln|to gather together, collect|S2
+533|L-eques|eques|subs|2.29|der Reiter; der Ritter|horseman, knight|S1
+534|L-utilis|ūtilis|adje|2.29|nützlich|useful|S2
+535|L-onus|onus|subs|2.29|die Last|load, burden|S2
+536|L-portare|portāre|verb|2.29|tragen; bringen|to carry; to bring|S2
+537|L-ubi-2|ubī|subj|2.29|sobald|as soon as|S1
+538|L-imperator|imperātor|subs|2.30|der Feldherr; der Kaiser|commander|S2
+539|L-excitare|excitāre|verb|2.30|antreiben, erregen, ermuntern, aufwecken|to rouse, encourage, awaken|S2
+540|L-imperium|imperium|subs|2.30|der Befehl; die Herrschaft; das Reich|command, power|S1
+541|L-finis|fīnis|subs|2.30|das Ende; die Grenze; das Ziel; Pl. das Gebiet|end, boundary|S1
+542|L-perterrere|perterrēre|verb|2.30|(jemanden) heftig erschrecken; einschüchtern|to terrify, intimidate|S3
+543|L-occidere-1|occīdere|verb|2.30|niederschlagen, töten|to kill, cut down|S2
+544|L-praeesse|praeesse|verb|2.30|an der Spitze stehen, leiten|to be in charge of, lead|S2
+545|L-animadvertere|animadvertere|verb|2.30|wahrnehmen, bemerken; (in m. Akk.) vorgehen gegen, einschreiten|to notice; to take action (against)|S2
+546|L-inquam|inquam/inquīs/inquit/inquiunt|verb|2.30|sag(t)e ich / sag(te)st du / sagt(e) er, sie, es/sag(t)en sie|to say (with direct speech)|S1
+547|L-agmen|agmen|subs|2.30|der Heereszug; die Schar|marching column; throng|S1
+548|L-plerique|plērīque|adje|2.30|die meisten, sehr viele|most; very many|S2
+549|L-accusare|accūsāre|verb|2.30|anklagen, beschuldigen|to accuse|S2
+550|L-exemplum|exemplum|subs|2.30|das Beispiel; das Vorbild|example; model|S2
+551|L-culpa|culpa|subs|2.30|die Schuld|guilt, fault, blame|S2
+552|L-maiores|māiōrēs|subs|2.30|die Vorfahren|ancestors|S2
+553|L-aedificare|aedificāre|verb|2.30|bauen, erbauen|to build|S2
+554|L-delere|dēlēre|verb|2.30|zerstören, vernichten|to destroy|S2
+555|L-atque-ac|atque/ac|konj|2.30|und, und auch|and, and also|S1
+556|L-scribere|scrībere|verb|2.31|schreiben|to write|S2
+557|L-lingua|lingua|subs|2.31|die Zunge; die Sprache|tongue; language|S2
+558|L-discere|discere|verb|2.31|lernen|to learn|S1
+559|L-oppidum|oppidum|subs|2.31|die Stadt; die Befestigung|town|S2
+560|L-liber-1|liber|subs|2.31|das Buch|book|S2
+561|L-aedificium|aedificium|subs|2.31|das Gebäude, das Bauwerk|building|S2
+562|L-littera|littera|subs|2.31|der Buchstabe; Pl. der Brief; die Literatur; die Wissenschaft(en)|letter (of the alphabet); (pl.) epistle, literature|S2
+563|L-pauper|pauper|adje|2.31|arm; armselig|poor, lowly|S2
+564|L-vetus|vetus|adje|2.31|alt|old|S1
+565|L-dives|dīves|adje|2.31|reich; kostbar|rich; costly|S2
+566|L-cor|cor|subs|2.31|das Herz|heart|S2
+567|L-maxime|maximē|adve|2.31|am meisten; ganz besonders|most, especially|S2
+568|L-legere|legere|verb|2.31|lesen|to read|S1
+569|L-praeclarus|praeclārus|adje|2.31|vortrefflich, ausgezeichnet|excellent|S3
+570|L-totus|tōtus|adje|2.31|ganz|whole, entire|S1
+571|L-donare|dōnāre|verb|2.31|schenken; beschenken|to give, present with a gift|S2
+572|L-grandis|grandis|adje|2.31|groß; großartig; wichtig|large; magnificent; important|S3
+573|L-carmen|carmen|subs|2.31|das Lied; das Gedicht|song; poem|S2
+574|L-summus|summus|adje|2.32|der höchste, der oberste; der letzte|highest, last|S2
+575|L-spoliare|spoliāre|verb|2.32|(einer Sache) berauben, (aus)rauben|to rob, deprive|S3
+576|L-occidere-2|occidere|verb|2.32|untergehen; umkommen, sterben|to set (sun); to perish, die|S2
+577|L-senatus|senātus|subs|2.32|der Senat|senate|S1
+578|L-perturbare|perturbāre|verb|2.32|durcheinanderbringen, verwirren|to confuse|S3
+579|L-dimittere|dīmittere|verb|2.32|entsenden, wegschicken, entlassen|to send away|S2
+580|L-iustus|iūstus|adje|2.32|gerecht, rechtschaffen|right, just, fair|S2
+581|L-censere|cēnsēre|verb|2.32|meinen; schätzen, einschätzen|to think; to assess|S2
+582|L-virtus|virtūs|subs|2.32|die Tugend; die Tapferkeit; die Tüchtigkeit; Pl. die guten Taten, die |valor, manliness, virtue|S1
+583|L-pro|prō|prae|2.32|vor; für; statt, an Stelle von|before; for; instead of|S1
+584|L-frangere|frangere|verb|2.32|brechen, (etwas) zerbrechen|to break, shatter|S1
+585|L-praeter|praeter|prae|2.32|an … vorbei; außer, gegen|past, by; except|S1
+586|L-eripere|ēripere|verb|2.32|entreißen|to snatch away, rescue, save|S2
+587|L-posterus|posterus|adje|2.32|der nachfolgende, der nächste|next, later|S2
+588|L-testis|testis|subs|2.32|der Zeuge|witness|S2
+589|L-iudex|iūdex|subs|2.32|der Richter|judge, juror|S2
+590|L-damnare|damnāre|verb|2.32|verurteilen|to condemn|S2
+591|L-legatus|lēgātus|subs|2.32|der Gesandte; der Offizier, der Unterfeldherr|lieutenant, envoy|S1
+592|L-audacia|audācia|subs|2.33|der Wagemut, die Kühnheit; die Frechheit|boldness, insolence|S2
+593|L-gens|gēns|subs|2.33|das Geschlecht; der Stamm, das Volk|family, clan|S1
+594|L-praeda|praeda|subs|2.33|die Beute, die Kriegsbeute|booty, prey|S2
+595|L-ops|ops|subs|2.33|die Hilfe; die Kraft, die Macht; Pl. der Reichtum|assistance, resources|S1
+596|L-forma|fōrma|subs|2.33|die Form, die Gestalt; die Schönheit|shape; beauty|S2
+597|L-victoria|victōria|subs|2.33|der Sieg|victory|S2
+598|L-ostendere|ostendere|verb|2.33|zeigen, erklären, offenbaren|to show, hold out|S1
+599|L-libido|libīdō|subs|2.33|die Begierde; die Hemmungslosigkeit|passion, lust|S2
+600|L-flere|flēre|verb|2.33|weinen (über); beweinen; beklagen|to weep|S2
+601|L-temperare|temperāre|verb|2.33|(m. Dat.) mäßigen; schonen; (m. Akk.) mischen; ordnen; (ā/ab) sich fer|to moderate, spare; to mix; to refrain from|S3
+602|L-antiquus|antīquus|adje|2.33|alt|ancient, old-time, former|S2
+603|L-occupare|occupāre|verb|2.33|einnehmen, besetzen; beschäftigen|to seize, occupy; to keep busy|S1
+604|L-victor|victor|subs|2.33|der Sieger|winner, victor|S1
+605|L-obsecrare|obsecrāre|verb|2.33|anflehen, beschwören|to implore|S3
+606|L-turbare|turbāre|verb|2.33|durcheinanderbringen, verwirren, stören|to disturb, confuse|S2
+607|L-tristis|trīstis|adje|2.33|traurig, düster|sad, solemn, grim|S1
+608|L-nuntius|nūntius|subs|2.33|der Bote; die Nachricht|messenger; news|S2
+609|L-ornare|ōrnāre|verb|2.33|schmücken; auszeichnen, ausstatten|to decorate, equip|S2
+610|L-adicere|adicere|verb|2.34|hinzufügen|to add|S2
+611|L-avaritia|avāritia|subs|2.34|die Habgier; der Geiz|greed, stinginess|S3
+612|L-calamitas|calamitās|subs|2.34|das Unglück, das Unheil; der Schaden|disaster, damage|S3
+613|L-potens|potēns|adje|2.34|mächtig, stark|able, powerful|S2
+614|L-proelium|proelium|subs|2.34|die Schlacht, das Gefecht|battle|S1
+615|L-dubitare|dubitāre|verb|2.34|zweifeln, unschlüssig sein; (m. Inf.) zögern (zu tun)|to hesitate, doubt|S2
+616|L-impellere|impellere|verb|2.34|in Bewegung setzen; antreiben, veranlassen|to set in motion, drive; to prompt|S2
+617|L-vindicare|vindicāre|verb|2.34|in Anspruch nehmen; befreien, retten; bestrafen, rächen|to claim, rescue, avenge|S3
+618|L-confirmare|cōnfīrmāre|verb|2.34|(be)kräftigen, verstärken; ermutigen|to strengthen, encourage|S2
+619|L-patres|patrēs|subs|2.34|die Senatoren|senators|S3
+620|L-igitur|igitur|adve|2.34|also|therefore|S1
+621|L-expellere|expellere|verb|2.34|vertreiben, verjagen, verbannen|to drive out, banish|S2
+622|L-trahere|trahere|verb|2.34|ziehen, schleppen|to drag, draw|S1
+623|L-aurum|aurum|subs|2.34|das Gold|gold|S2
+624|L-argentum|argentum|subs|2.34|das Silber; das Geld|silver, money|S2
+625|L-complere|complēre|verb|2.34|ausfüllen, anfüllen (mit); erfüllen|to fill, fulfill|S3
+626|L-tribunus|tribūnus|subs|2.34|der Tribun|tribune|S2
+627|L-tribuere|tribuere|verb|2.34|zuteilen|to assign|S3
+628|L-provincia|prōvincia|subs|2.34|die Provinz|province; official duty|S2
+629|L-sors|sors|subs|2.35|das Los, das Schicksal|lot; fate|S2
+630|L-acerbus|acerbus|adje|2.35|bitter; schmerzlich; rücksichtslos|bitter, painful, harsh|S3
+631|L-tutus|tūtus|adje|2.35|sicher (vor), geschützt (vor/gegen)|safe, protected|S1
+632|L-commovere|commovēre|verb|2.35|bewegen; beunruhigen; veranlassen|to move, disturb, prompt|S2
+633|L-furor|furor|subs|2.35|der Wahnsinn, das Wüten, die Wut|madness, rage|S1
+634|L-par|pār|adje|2.35|gleich; ebenbürtig|equal|S1
+635|L-metuere|metuere|verb|2.35|fürchten, sich fürchten|to fear, to dread|S2
+636|L-praestare|praestāre|verb|2.35|(m. Dat.) übertreffen (m. Abl. an); (m. Akk.) erweisen, geben|to surpass; to show, provide|S2
+637|L-tantus|tantus|adje|2.35|so groß|so great, so much|S1
+638|L-quando|quandō|adve|2.35|wann?|when?|S2
+639|L-terror|terror|subs|2.35|der Schrecken, die Angst|terror, fear|S2
+640|L-circum|circum|prae|2.35|rings um, um … herum|around|S1
+641|L-arx|arx|subs|2.35|die Burg|citadel, castle; summit|S2
+642|L-recipere|recipere|verb|2.35|zurücknehmen, aufnehmen (in etwas)|to take back, receive|S1
+643|L-supplex|supplex|adje|2.35|demütig, flehentlich|humble, pleading|S3
+644|L-aestimare|aestimāre|verb|2.35|schätzen, einschätzen; meinen|to estimate, consider|S2
+645|L-cuncti|cunctī|adje|2.35|alle|all, all together|S1
+646|L-laus|laus|subs|2.35|das Lob; der Ruhm|praise, glory|S1
+647|L-universus|ūniversus|adje|2.35|all, ganz, sämtlich|all, whole|S2
+648|L-comperire|comperīre|verb|2.36|erfahren, in Erfahrung bringen|to find out|S3
+649|L-sentire|sentīre|verb|2.36|fühlen, spüren; meinen|to perceive, feel, hear, see|S1
+650|L-metus|metus|subs|2.36|die Angst, die Furcht|fear, dread|S1
+651|L-pars|pars|subs|2.36|der Teil, die Seite; die Richtung|part|S1
+652|L-sol|sōl|subs|2.36|die Sonne; die aufgehende Sonne,
+der Sonnenaufgang; der Osten|sun|S1
+653|L-currus|currus|subs|2.36|der Wagen|chariot|S2
+654|L-aer|āēr|subs|2.36|die Luft|air|S2
+655|L-ascendere|ascendere|verb|2.36|hinaufsteigen, besteigen|to climb up, ascend|S2
+656|L-conficere|cōnficere|verb|2.36|anfertigen, vollenden; aufbrauchen; erschöpfen|to make, complete; to use up; to exhaust|S2
+657|L-uxor|uxor|subs|2.36|die Ehefrau|wife|S2
+658|L-preces|precēs|subs|2.36|die Bitten|pleas|S3
+659|L-repellere|repellere|verb|2.36|zurückstoßen, abwehren, zurückweisen|to push back, repel; to reject|S2
+660|L-abducere|abdūcere|verb|2.36|wegführen, wegbringen, entführen|to lead away, abduct|S2
+661|L-cura|cūra|subs|2.36|die Sorge; die Pflege|care, concern|S1
+662|L-mora|mora|subs|2.36|die Verzögerung; der Aufenthalt|delay; stay|S1
+663|L-iratus|īrātus|adje|2.36|zornig, erzürnt|angry|S2
+664|L-fundere|fundere|verb|2.36|(ver)gießen, ausschütten|to pour, scatter|S2
+665|L-apud|apud|prae|2.36|bei|at, with, in the presence of|S1
+666|L-evenire|ēvenīre|verb|2.37|geschehen, sich ereignen|to happen|S2
+667|L-unda|unda|subs|2.37|die Welle, die Woge|wave, flowing water, water|S1
+668|L-primum|prīmum|adve|2.37|zuerst, zum ersten Mal, erstmals|at first, firstly|S2
+669|L-solere|solēre|verb|2.37|gewohnt sein, pflegen (zu tun)|to be accustomed|S1
+670|L-cogitare|cōgitāre|verb|2.37|(nach)denken; beabsichtigen (zu tun)|to think, reflect|S2
+671|L-respicere|respicere|verb|2.37|zurückblicken auf; berücksichtigen|to look back, regard, consider|S2
+672|L-convertere|convertere|verb|2.37|wenden; verwandeln, (ver)ändern|to turn about, turn, change|S2
+673|L-cum-2|cum|subj|2.37|(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); sobald; sob|when, since, although|S1
+674|L-quod|quod|subj|2.37|weil; dass|because, that|S1
+675|L-quiescere|quiēscere|verb|2.37|ruhen, sich ausruhen|to rest|S2
+676|L-bos|bōs|subs|2.37|das Rind; der Ochse, die Kuh|ox, cow|S2
+677|L-quoniam|quoniam|subj|2.37|weil ja, da ja|since, seeing that|S1
+678|L-considere|cōnsīdere|verb|2.37|sich setzen, sich niederlassen|to sit down, settle|S2
+679|L-tergum|tergum|subs|2.37|der Rücken|back, rear|S2
+680|L-surgere|surgere|verb|2.37|aufstehen, sich erheben|to rise|S2
+681|L-dexter|dext(e)r|adje|2.37|rechts|right|S2
+682|L-cornu|cornū|subs|2.37|das Horn; der Heeresflügel|horn|S2
+683|L-sinister|sinister|adje|2.37|links|left|S2
+684|L-ventus|ventus|subs|2.37|der Wind|wind|S1
+685|L-spes|spēs|subs|2.38|die Hoffnung, die Erwartung|hope|S1
+686|L-cavere|cavēre|verb|2.38|sich hüten (vor), sich in Acht nehmen (vor)|to be on guard, beware|S2
+687|L-crescere|crēscere|verb|2.38|wachsen; zunehmen|to grow, increase|S2
+688|L-adeo|adeō|adve|2.38|so sehr|to such a degree, so|S2
+689|L-impedire|impedīre|verb|2.38|hindern (an), verhindern|to hinder, prevent|S1
+690|L-at|at|konj|2.38|aber, jedoch|but, but yet|S1
+691|L-aut|aut|konj|2.38|oder|or|S1
+692|L-medius|medius|adje|2.38|der mittlere; mitten in ...|middle, central|S1
+693|L-ut-2|ut|subj|2.38|dass; sodass; damit, um ... zu|that; so that; in order to|S1
+694|L-ne-2|nē|subj|2.38|dass nicht; damit nicht, um nicht ... zu; (nach Ausdrücken des Fürchte|that not; so that not; (after fear) that|S1
+695|L-desiderare|dēsīderāre|verb|2.38|sich sehnen nach, vermissen; (m. Inf.) ersehnen (zu tun)|to long for, desire greatly|S2
+696|L-decernere|dēcernere|verb|2.38|beschließen, entscheiden|to determine, decide|S2
+697|L-portus|portus|subs|2.38|der Hafen|harbor|S2
+698|L-volare|volāre|verb|2.38|fliegen; eilen|to fly, hurry|S2
+699|L-gravis|gravis|adje|2.38|schwer; gewichtig; ernst, bedeutend|heavy, serious|S1
+700|L-primo|prīmō|adve|2.38|zuerst|at first|S2
+701|L-deserere|dēserere|verb|2.38|verlassen, im Stich lassen|to leave, desert, abandon|S2
+702|L-paulatim|paulātim|adve|2.38|allmählich|gradually|S2
+703|L-coniungere|coniungere|verb|2.38|verbinden, vereinigen|to join, unite|S2
+704|L-aestus|aestus|subs|2.38|die Hitze|heat|S3
+705|L-solvere|solvere|verb|2.38|lösen, auflösen|to loosen; to dissolve|S1
+706|L-cadere|cadere|verb|2.38|fallen|to fall, be killed|S1
+707|L-cantare|cantāre|verb|2.39|singen|to sing|S3
+708|L-dulcis|dulcis|adje|2.39|süß, lieblich|sweet|S2
+709|L-crudelis|crūdēlis|adje|2.39|grausam, hartherzig|cruel|S2
+710|L-rursus|rūrsus|adve|2.39|wieder; zurück|back, again|S2
+711|L-numen|nūmen|subs|2.39|die Gottheit; der göttliche Wille, die göttliche Macht|divine will, deity|S2
+712|L-carus|cārus|adje|2.39|lieb, teuer, wertvoll|dear|S1
+713|L-tendere|tendere|verb|2.39|spannen; (aus)strecken, richten; streben|to stretch; to extend, direct; to strive|S2
+714|L-cogere|cōgere|verb|2.39|versammeln; zwingen|to gather; to compel|S1
+715|L-repetere|repetere|verb|2.39|zurückverlangen; wieder aufsuchen; wiederholen|to demand back; to revisit; to repeat|S2
+716|L-temptare|temptāre|verb|2.39|(m. Inf.) versuchen (zu tun); (m. Akk.) angreifen; betasten|to try, test|S2
+717|L-superi|superī|subs|2.39|die (Götter der) Oberwelt|the gods above|S2
+718|L-notus|nōtus|adje|2.39|bekannt|well-known|S1
+719|L-noscere|nōscere|verb|2.39|kennenlernen; erkennen; Perf. kennen|to learn, know|S2
+720|L-reddere|reddere|verb|2.39|zurückgeben|to return, give back|S1
+721|L-condicio|condiciō|subs|2.39|die Bedingung, die Lage|agreement, condition|S2
+722|L-remanere|remanēre|verb|2.39|zurückbleiben|to stay behind|S2
+723|L-supremus|suprēmus|adje|2.39|der oberste; der letzte, der äußerste|highest, last, utmost|S3
+724|L-barbarus|barbarus|adje|2.40|fremd; barbarisch; Subst. der Barbar|foreign; barbaric; (noun) barbarian|S2
+725|L-occultus|occultus|adje|2.40|verborgen, geheim, versteckt|hidden, secret|S3
+726|L-idoneus|idōneus|adje|2.40|geeignet|suitable|S2
+727|L-turpis|turpis|adje|2.40|hässlich; schändlich|ugly; disgraceful|S2
+728|L-cernere|cernere|verb|2.40|sehen, erkennen|to discern, separate|S2
+729|L-privare|prīvāre|verb|2.40|(einer Sache) berauben|to deprive|S3
+730|L-telum|tēlum|subs|2.40|das Geschoss; das Wurfgeschoss, der Pfeil|missile, weapon, spear|S1
+731|L-opus-est|opus est|mehr|2.40|(m. Dat.) es ist nötig (für jemanden); (m. Abl.) jemand braucht, benöt|it is necessary; to need (something)|S1
+732|L-uterque|uterque|pron|2.40|jeder von beiden, beide|each of two|S1
+733|L-saxum|saxum|subs|2.40|der Fels(brocken), der Stein|rock, cliff, crag|S2
+734|L-ipse|ipse|pron|2.40|selbst; gerade; persönlich|-self (emphatic); just; in person|S1
+735|L-prodere|prōdere|verb|2.40|verraten, preisgeben; überliefern|to betray; to hand down|S2
+736|L-lumen|lūmen|subs|2.40|das Licht; das Augenlicht, das Auge|light|S2
+737|L-os|ōs|subs|2.40|der Mund; das Gesicht|mouth, face|S1
+738|L-proinde|proinde|adve|2.40|deshalb|therefore|S3
+739|L-conicere|conicere|verb|2.40|werfen; vermuten|to throw, conjecture|S3
+740|L-navigare|nāvigāre|verb|2.40|(mit dem Schiff) fahren, segeln|to sail|S2
+741|L-impetus|impetus|subs|2.40|der Schwung; der Angriff, der Ansturm|momentum; attack|S1
+742|L-interesse|interesse|verb|2.40|dazwischen sein; teilnehmen (an); es ist wichtig (für) (m. Gen.); es b|to be between; to take part in; it is important|S2
+743|L-praemittere|praemittere|verb|2.40|vorausschicken|to send ahead|S2
+744|L-discedere|discēdere|verb|2.40|auseinandergehen; weggehen|to go away, depart|S2
+745|L-inimicus|inimīcus|adje|2.41|feindlich; Subst. der (persönliche) Feind|unfriendly; (noun) enemy|S2
+746|L-beneficium|beneficium|subs|2.41|die Wohltat, die Gefälligkeit|service, kindness|S1
+747|L-appellare|appellāre|verb|2.41|ansprechen; benennen; (m. dopp. Akk.) nennen/bezeichnen ... als|to call, address, name|S2
+748|L-facinus|facinus|subs|2.41|die Tat; die Untat|deed, crime|S2
+749|L-nefarius|nefārius|adje|2.41|frevelhaft; verbrecherisch|wicked, criminal|S3
+750|L-manere|manēre|verb|2.41|bleiben; warten (auf), erwarten|to remain|S1
+751|L-quantus|quantus|adje|2.41|wie groß, wie viel|how great, how much|S1
+752|L-committere|committere|verb|2.41|zusammenbringen; begehen; beginnen; anvertrauen|to bring together; to commit; to entrust|S2
+753|L-persuadere|persuādēre|verb|2.41|(m. ut) überreden; (m. AcI) überzeugen|to persuade, convince|S2
+754|L-idem|īdem|pron|2.41|derselbe, dieselbe, dasselbe|the same|S1
+755|L-reducere|redūcere|verb|2.41|zurückführen|to lead back|S2
+756|L-addere|addere|verb|2.41|hinzufügen|to add|S1
+757|L-sponte-mea|sponte meā|mehr|2.41|von selbst, freiwillig, auf eigenen Entschluss|of my own accord, voluntarily|S3
+758|L-natura|nātūra|subs|2.41|die Natur; das Wesen|nature|S1
+759|L-namque|namque|konj|2.41|denn, nämlich|for, indeed, really|S2
+760|L-illuc|illūc|adve|2.41|dorthin|to that place|S2
+761|L-una|ūnā|adve|2.41|zusammen|together|S2
+762|L-tantum|tantum|adve|2.41|nur|only|S1
+763|L-spiritus|spīritus|subs|2.41|der Atem; das Leben, der Lebensgeist|breath, life, spirit|S2
+764|L-membrum|membrum|subs|2.41|das (Körper-)Glied; Pl. die Gliedmaßen|limb, member of the body|S2
+765|L-salus|salūs|subs|2.42|die Rettung; das Wohl(ergehen); der Gruß|rescue; welfare; greeting|S2
+766|L-reperire|reperīre|verb|2.42|finden, wiederfinden, entdecken|to find, find out|S2
+767|L-crimen|crīmen|subs|2.42|das Verbrechen; der Vorwurf; die Anklage|crime; reproach, accusation|S1
+768|L-vitium|vitium|subs|2.42|der Fehler, das Laster, die schlechte Eigenschaft|fault, vice|S2
+769|L-incolumis|incolumis|adje|2.42|heil, unversehrt|safe, unharmed|S3
+770|L-ignotus|īgnōtus|adje|2.42|unbekannt|unknown|S2
+771|L-consulere|cōnsulere|verb|2.42|(m. Dat.) sorgen für; (m. Akk.) um Rat fragen; (dē) beraten (über)|to look after; to consult; to deliberate|S2
+772|L-prospicere|prōspicere|verb|2.42|(m. Dat.) sorgen für; (m. Akk.) vor sich erblicken; vorhersehen|to provide for; to catch sight of; to foresee|S3
+773|L-providere|prōvidēre|verb|2.42|(m. Dat.) sorgen für; (m. Akk.) vorhersehen|to provide for, foresee|S2
+774|L-communis|commūnis|adje|2.42|allgemein, gemeinsam|common, general|S2
+775|L-impius|impius|adje|2.42|gottlos, frevelhaft|impious, wicked|S3
+776|L-quisnam|quisnam|pron|2.42|wer denn, was denn|who/what exactly?|S2
+777|L-ater|āter|adje|2.42|schwarz, finster|black, dark|S3
+778|L-luctus|lūctus|subs|2.42|die Trauer|grief|S3
+779|L-quare|quārē|adve|2.42|weswegen?; deswegen (rel. Satzanschluss)|why?; therefore|S2
+780|L-praeceps|praeceps|adje|2.42|Hals über Kopf, kopfüber, überstürzt|headlong|S3
+781|L-concedere|concēdere|verb|2.43|weichen, nachgeben; erlauben, zugestehen|to yield, withdraw|S2
+782|L-flagitium|flāgitium|subs|2.43|die Schandtat, die Gemeinheit|disgraceful act|S3
+783|L-propter|propter|prae|2.43|wegen|because of|S1
+784|L-constituere|cōnstituere|verb|2.43|aufstellen; festsetzen, einrichten; (m. Inf.) beschließen (zu tun)|to establish, put together|S2
+785|L-pes|pēs|subs|2.43|der Fuß|foot|S1
+786|L-laedere|laedere|verb|2.43|verletzen; beschädigen|to injure by striking, hurt|S2
+787|L-edere|ēdere|verb|2.43|herausgeben; äußern; gebären|to put forth, state, explain|S2
+788|L-deinde|deinde|adve|2.43|hierauf, dann|then, next|S1
+789|L-civitas|cīvitās|subs|2.43|der Staat; die Bürgerschaft; das Bürgerrecht|citizenship, state|S1
+790|L-vitare|vītāre|verb|2.43|meiden, vermeiden|to avoid, shun|S2
+791|L-angustus|angustus|adje|2.43|eng|narrow|S2
+792|L-casus|cāsus|subs|2.43|der Fall; der Zufall; der Unglücksfall|fall; chance; accident|S2
+793|L-alienus|aliēnus|adje|2.43|fremd|foreign, strange|S2
+794|L-regina|rēgīna|subs|2.43|die Königin|queen|S2
+795|L-terribilis|terribilis|adje|2.43|schrecklich|terrible|S3
+796|L-familiaris|familiāris|adje|2.43|freundschaftlich, verwandt; Subst. der Freund, der Verwandte|friendly, related; (noun) friend, relative|S2
+797|L-demum|dēmum|adve|2.43|endlich, erst|finally, only then|S3
+798|L-pudor|pudor|subs|2.43|die Scham, das Ehrgefühl; der Anstand|sense of shame, modesty, propriety|S2
+799|L-solus|sōlus|adje|2.44|einzig, allein|only, alone|S1
+800|L-oppugnare|oppūgnāre|verb|2.44|angreifen|to attack|S2
+801|L-sepelire|sepelīre|verb|2.44|bestatten|to bury|S3
+802|L-corripere|corripere|verb|2.44|packen, (gewaltsam) ergreifen|to seize|S2
+803|L-vivus|vīvus|adje|2.44|lebend, lebendig; zu Lebzeiten|alive|S2
+804|L-invitus|invītus|adje|2.44|unwillig, gegen den Willen|unwilling|S2
+805|L-ferus|ferus|adje|2.44|wild|wild, fierce|S2
+806|L-statuere|statuere|verb|2.44|aufstellen; festsetzen; beschließen|to set up, determine|S2
+807|L-contendere|contendere|verb|2.44|sich anstrengen; kämpfen; eilen; (m. AcI) behaupten|to strive; to fight, hurry; to claim|S2
+808|L-iuvare|iuvāre|verb|2.44|helfen, unterstützen; erfreuen|to help, support; to delight|S1
+809|L-humus|humus|subs|2.44|die Erde, der (Erd-)Boden|ground, earth|S2
+810|L-tegere|tegere|verb|2.44|bedecken, schützen; verbergen|to cover, conceal|S1
+811|L-praedicare|praedicāre|verb|2.44|rühmen, verkünden; predigen|to praise, proclaim, preach|S3
+812|L-campus|campus|subs|2.44|das Feld|plain, field|S1
+813|L-canis|canis|subs|2.44|der Hund/die Hündin|dog|S2
+814|L-classis|classis|subs|2.45|die Flotte; die Abteilung|fleet; division|S2
+815|L-subicere|subicere|verb|2.45|unterwerfen|to subdue|S3
+816|L-perficere|perficere|verb|2.45|durchsetzen, vollenden|to accomplish, complete|S2
+817|L-ultimus|ultimus|adje|2.45|der letzte, der entfernteste, der äußerste|farthest, final, last, ultimate|S1
+818|L-procedere|prōcēdere|verb|2.45|vorwärtsschreiten, vorrücken; Fortschritte machen|to go forth, advance|S2
+819|L-infestus|īnfēstus|adje|2.45|feindselig; kampfbereit|hostile; ready to fight|S3
+820|L-humanus|hūmānus|adje|2.45|menschlich; gebildet|human|S2
+821|L-auris|auris|subs|2.45|das Ohr|ear|S2
+822|L-flumen|flūmen|subs|2.45|der Fluss|stream, river|S1
+823|L-perpetuus|perpetuus|adje|2.45|ununterbrochen, dauerhaft, ewig|unbroken, perpetual|S2
+824|L-undique|undique|adve|2.45|von überall her, von allen Seiten|from all sides, on all sides|S2
+825|L-exire|exīre|verb|2.45|herausgehen, verlassen|to go forth|S2
+826|L-monumentum|monumentum|subs|2.45|das Denkmal; das Grabmal|monument, tomb|S2
+827|L-ingenium|ingenium|subs|2.46|die Begabung; der Geist; der Charakter|disposition, ability, talent|S1
+828|L-futurus|futūrus|adje|2.46|künftig, zukünftig|future|S2
+829|L-egregius|ēgregius|adje|2.46|hervorragend, ausgezeichnet|distinguished, uncommon|S2
+830|L-res-gestae|rēs gestae|mehr|2.46|die Taten; die Geschichte|deeds; history|S2
+831|L-interrogare|interrogāre|verb|2.46|fragen|to ask|S2
+832|L-iste|iste|pron|2.46|dieser, dieser da|that (of yours), that one|S1
+833|L-cupidus|cupidus|adje|2.46|gierig, begierig (nach)|greedy, eager|S2
+834|L-memor|memor|adje|2.46|eingedenk, in Erinnerung (an), (sich einer Sache) bewusst|mindful (of), remembering|S3
+835|L-conscius|cōnscius|adje|2.46|mitwissend, eingeweiht; sich bewusst; Subst. der Mitwisser|privy to; conscious (of); (noun) accomplice|S3
+836|L-ignarus|īgnārus|adje|2.46|unwissend, ohne Wissen|unaware|S3
+837|L-virgo|virgō|subs|2.46|die Jungfrau; die junge Frau, das Mädchen|maiden, virgin, girl|S2
+838|L-verus|vērus|adje|2.46|echt, richtig, wahr|true|S1
+839|L-accidere|accidere|verb|2.46|geschehen, sich ereignen; zustoßen|to happen; to befall|S2
+840|L-corrumpere|corrumpere|verb|2.46|verderben; bestechen|to spoil, corrupt; to bribe|S2
+841|L-caedes|caēdes|subs|2.46|der Mord; das Blutbad|killing, slaughter|S1
+842|L-nex|nex|subs|2.46|der Mord; der (gewaltsame) Tod|murder, violent death|S3
+843|L-appetere|appetere|verb|2.46|begehren, anstreben, streben nach|to desire, pursue|S2
+844|L-adducere|addūcere|verb|2.46|heranführen; veranlassen|to lead to, induce|S2
+845|L-aedis|aedis|subs|2.46|der Tempel; Pl. das Haus|temple; (pl.) house|S2
+846|L-facile|facile|adve|2.46|einfach, leicht, mühelos|easily|S3
+847|L-tot|tot|adje|2.46|so viele|so many|S1
+848|L-cupiditas|cupiditās|subs|2.47|die Begierde, das Verlangen, die Leidenschaft|desire, passion|S2
+849|L-incedere|incēdere|verb|2.47|einherschreiten; eintreten|to stride, enter|S2
+850|L-palam|palam|adve|2.47|offen, öffentlich; offenkundig|openly, publicly|S2
+851|L-restare|restāre|verb|2.47|übrig bleiben; widerstehen|to remain, resist|S3
+852|L-pariter|pariter|adve|2.47|in gleicher Weise|equally|S3
+853|L-dignitas|dīgnitās|subs|2.47|die Würde, das Ansehen|worth, reputation, honor|S2
+854|L-utrum-an|(utrum) … an …|mehr|2.47|... oder ...?; ob ... oder ...|whether ... or|S2
+855|L-circumdare|circumdare|verb|2.47|umgeben, umzingeln, umschließen|to surround|S2
+856|L-ultro|ultrō|adve|2.47|freiwillig; darüber hinaus|voluntarily, moreover|S3
+857|L-despicere|dēspicere|verb|2.47|herabsehen (auf), verachten|to look down on, despise|S3
+858|L-pudet|pudet|verb|2.47|es beschämt (jemanden)|it shames|S3
+859|L-dedere|dēdere|verb|2.47|ausliefern, übergeben|to hand over|S2
+860|L-equidem|equidem|part|2.47|(ich) allerdings, freilich|for my part, indeed|S2
+861|L-demonstrare|dēmōnstrāre|verb|2.47|zeigen, darlegen, beweisen|to show, explain, prove|S2
+862|L-perspicere|perspicere|verb|2.48|durchschauen; untersuchen; erkennen|to see through; to examine; to perceive|S3
+863|L-manifestus|manifestus|adje|2.48|offenbar, offenkundig|obvious|S2
+864|L-occasio|occāsiō|subs|2.48|die Gelegenheit, die Möglichkeit|opportunity|S2
+865|L-liber-2|līber|adje|2.48|frei (von)|free|S1
+866|L-multitudo|multitūdō|subs|2.48|die Vielzahl, die Menge|multitude, number|S2
+867|L-memorare|memorāre|verb|2.48|erinnern; erwähnen, erzählen|to remind, mention, recount|S2
+868|L-obicere|obicere|verb|2.48|entgegenwerfen, vorwerfen|to throw at, reproach|S3
+869|L-contingere|contingere|verb|2.48|berühren; gelingen|to touch; to succeed|S2
+870|L-ius|iūs|subs|2.48|das Recht|right, justice, law|S1
+871|L-improbus|improbus|adje|2.48|schlecht, unanständig, niederträchtig|bad, wicked|S3
+872|L-deesse|dēesse|verb|2.48|fehlen|to be lacking|S2
+873|L-sedes|sēdēs|subs|2.48|der Sitz; der Wohnsitz|seat, abode, habitation|S1
+874|L-gemitus|gemitus|subs|2.48|das Seufzen, das Stöhnen|sighing, groaning|S3
+875|L-regius|rēgius|adje|2.48|königlich|kingly, royal|S2
+876|L-avertere|āvertere|verb|2.48|abwenden, fernhalten|to turn away, avert|S2
+877|L-conspectus|cōnspectus|subs|2.49|der Anblick; das Blickfeld|sight, view|S3
+878|L-simulacrum|simulācrum|subs|2.49|das Bild; das Götterbild, die Götterstatue|image; statue of a god|S3
+879|L-legio|legiō|subs|2.49|die Legion|legion|S1
+880|L-inferre|īnferre|verb|2.49|hineintragen; einflößen|to carry in; to instill|S2
+881|L-ferre|ferre|verb|2.49|tragen, bringen; ertragen; er/sie/es soll (angeblich) ..., sie sollen |to bear, carry, endure|S1
+882|L-conferre|cōnferre|verb|2.49|zusammentragen, zusammenbringen; vergleichen|to collect, bring to|S2
+883|L-auferre|auferre|verb|2.49|wegtragen, wegbringen, wegnehmen|to take away|S2
+884|L-afferre|afferre|verb|2.49|herbeibringen, bringen; melden|to bring to|S2
+885|L-referre|referre|verb|2.49|zurückbringen; berichten|to bring back; to report|S1
+886|L-imago|imāgō|subs|2.49|das Bild, das Gemälde|image, form, figure|S2
+887|L-sanguis|sanguis|subs|2.49|das Blut|blood|S1
+888|L-spargere|spargere|verb|2.49|streuen, ausstreuen; bespritzen|to scatter|S2
+889|L-varius|varius|adje|2.49|vielfältig, verschieden; bunt|changing, varied, various|S2
+890|L-perferre|perferre|verb|2.49|überbringen; ertragen|to deliver, endure|S3
+891|L-longus|longus|adje|2.49|lang, lang anhaltend|long, far|S1
+892|L-ordo|ōrdō|subs|2.49|die Ordnung, die Reihe; der (gesellschaftliche) Stand|order, rank|S1
+893|L-sinus|sinus|subs|2.49|der Bogen; die Bucht; die Brust|curve; bay; chest|S2
+894|L-felix|fēlīx|adje|2.50|glücklich; erfolgreich|happy, lucky; successful|S1
+895|L-probare|probāre|verb|2.50|billigen, gutheißen; prüfen|to approve; to test|S2
+896|L-dignus|dīgnus|adje|2.50|würdig, wert (einer Sache)|worthy|S1
+897|L-amplus|amplus|adje|2.50|weit, geräumig; bedeutend|large, spacious|S2
+898|L-opus|opus|subs|2.50|das Werk, die Arbeit, die Tätigkeit|work|S1
+899|L-visere|vīsere|verb|2.50|besuchen, besichtigen|to visit, inspect|S3
+900|L-natio|nātiō|subs|2.50|das Volk, der Volksstamm|people, tribe|S2
+901|L-aetas|aetās|subs|2.50|das Lebensalter; das Zeitalter; die Zeit|age, time of life|S2
+902|L-frons|frōns|subs|2.50|die Vorderseite, die Stirn|front; forehead|S2
+903|L-placidus|placidus|adje|2.50|sanft, ruhig; friedlich|gentle, calm, peaceful|S2
+904|L-sacer|sacer|adje|2.50|heilig|holy, sacred|S2
+905|L-latus-1|lātus|adje|2.50|breit, weit, ausgedehnt|broad, wide|S2
+906|L-aio|āiō|verb|2.50|ich sage, ich behaupte|to say, affirm|S2
+907|L-talis|tālis|adje|2.50|solch, von solcher Art, so (beschaffen)|such|S1
+908|L-cella|cella|subs|2.50|die Kammer; das Tempelinnere|chamber, inner sanctuary|S3
+909|L-nominare|nōmināre|verb|3.51|nennen; (m. dopp. Akk.) bezeichnen
+… als|to name, call|S2
+910|L-iniquus|inīquus|adje|3.51|ungleich, ungerecht|unequal, unjust|S2
+911|L-cupido|cupīdō|subs|3.51|die Gier, die Begierde, das Verlangen,
+die Leidenschaft|desire, eagerness, craving|S2
+912|L-inauditus|inaudītus|adje|3.51|unerhört, beispiellos|unheard-of, unprecedented|S3
+913|L-immanis|immānis|adje|3.51|riesig, ungeheuerlich, entsetzlich,
+furchtbar|huge, monstrous, dreadful|S3
+914|L-diligens|dīligēns|adje|3.51|sorgfältig, gewissenhaft|careful, conscientious|S2
+915|L-usus|ūsus|subs|3.51|der Gebrauch, der Nutzen|use, benefit|S1
+916|L-inducere|indūcere|verb|3.51|hineinführen; veranlassen|to lead in, induce|S2
+917|L-vehemens|vehemēns|adje|3.51|heftig, nachdrücklich, energisch|violent, forceful, energetic|S3
+918|L-iudicare|iūdicāre|verb|3.51|urteilen, beurteilen, entscheiden|to judge, decide|S2
+919|L-deferre|dēferre|verb|3.51|(weg)bringen; abführen; melden,
+übertragen|to carry away, report|S2
+920|L-repente|repente|adve|3.51|plötzlich|suddenly|S2
+921|L-conscribere|cōnscrībere|verb|3.51|verfassen; anwerben, ausheben|to compose, recruit|S3
+922|L-innocens|innocēns|adje|3.51|unschuldig|innocent|S3
+923|L-sanctus|sānctus|adje|3.51|heilig, geweiht|sacred, inviolable|S2
+924|L-crux|crux|subs|3.51|das Kreuz|cross|S3
+925|L-immensus|immēnsus|adje|3.51|riesig, gewaltig, ungeheuerlich|immense|S3
+926|L-umquam|umquam|adve|3.51|jemals|ever|S1
+927|L-commodus|commodus|adje|3.52|vorteilhaft, günstig, bequem|advantageous, convenient|S3
+928|L-imprimis|imprīmīs|adve|3.52|hauptsächlich, besonders, vor
+allem|chiefly, especially|S3
+929|L-opinio|opīniō|subs|3.52|die Meinung; die Erwartung|opinion, expectation|S2
+930|L-officium|officium|subs|3.52|die Pflicht, die Aufgabe|service, duty|S2
+931|L-seditio|sēditiō|subs|3.52|der Aufstand|uprising|S3
+932|L-coercere|coërcēre|verb|3.52|bändigen, einschränken|to restrain, restrict|S3
+933|L-punire|pūnīre|verb|3.52|strafen, bestrafen|to punish|S2
+934|L-multo|multō|adve|3.52|viel, um vieles|much, by far|S2
+935|L-disputare|disputāre|verb|3.52|diskutieren, sprechen über|to discuss|S3
+936|L-probus|probus|adje|3.52|anständig, gut; tüchtig|decent, good, capable|S3
+937|L-volvere|volvere|verb|3.52|wälzen, rollen|to roll|S2
+938|L-decet|decet|verb|3.52|es schickt sich (für jemanden),
+es steht (jemandem)|it is fitting, proper|S2
+939|L-convivium|convīvium|subs|3.52|das Gastmahl, das Gelage|banquet, feast|S2
+940|L-cubare|cubāre|verb|3.52|liegen, schlafen; zu Tische liegen,
+speisen|to lie, sleep, recline|S3
+941|L-aquaeductus|aquaeductus|subs|3.52|die Wasserleitung, der Aquädukt|aqueduct|S3
+942|L-thermae|thermae|subs|3.52|die Thermen, die öffentlichen
+Badeanlagen|public baths|S3
+943|L-quotiens|quotiēns|adve|3.52|wie oft|how often|S2
+944|L-cottidie|cottīdiē|adve|3.52|täglich|daily|S3
+945|L-ambulare|ambulāre|verb|3.52|spazieren gehen|to go for a walk, stroll|S2
+946|L-initium|initium|subs|3.53|der Eingang; der Anfang|entrance; beginning|S2
+947|L-complures|complūrēs|adje|3.53|mehrere|several|S3
+948|L-iniuria|iniūria|subs|3.53|das Unrecht; die Beleidigung|injustice, wrong, affront|S1
+949|L-indignus|indīgnus|adje|3.53|unwürdig, empörend|unworthy, outrageous|S3
+950|L-convocare|convocāre|verb|3.53|herbeirufen, zusammenrufen,
+versammeln|to summon, assemble|S2
+951|L-eicere|ēicere|verb|3.53|hinauswerfen, vertreiben|to throw out, expel|S3
+952|L-finire|fīnīre|verb|3.53|beenden; begrenzen|to end, limit|S3
+953|L-incitare|incitāre|verb|3.53|antreiben, anfeuern; reizen|to urge, provoke|S2
+954|L-vastare|vāstāre|verb|3.53|verwüsten|to devastate|S3
+955|L-superesse|superesse|verb|3.53|übrig sein; im Überfluss
+vorhanden sein;
+überleben (m. Dat.)|to be left over; to be abundant; to survive|S2
+956|L-obire|obīre|verb|3.53|entgegengehen; sterben|to go to meet; to die|S2
+957|L-post-2|post|adve|3.53|später|later, afterwards|S1
+958|L-paulum-paulo|paulum/paulō|adve|3.53|ein wenig, ein bisschen|a little, slightly|S2
+959|L-ambo|ambō|nume|3.53|beide|both|S3
+960|L-trans|trāns|prae|3.53|über … hinüber; jenseits|across, beyond|S1
+961|L-fluctus|flūctus|subs|3.53|die Flut|flood, billow, surf|S2
+962|L-adiungere|adiungere|verb|3.53|anbinden, anfügen,
+anschließen|to attach, join|S2
+963|L-eo|eō|adve|3.53|deswegen; dorthin|therefore; there|S1
+964|L-sero|sērō|adve|3.53|spät, zu spät|late, too late|S3
+965|L-venenum|venēnum|subs|3.53|das Gift|poison|S3
+966|L-regio|regiō|subs|3.54|das Gebiet, die Gegend;
+die Richtung|region; direction|S2
+967|L-epistula|epistula|subs|3.54|der Brief|letter|S2
+968|L-durus|dūrus|adje|3.54|hart, hartherzig|hard, tough, harsh|S1
+969|L-asper|asper|adje|3.54|rau, grob, hart|rough, harsh|S3
+970|L-vastus|vāstus|adje|3.54|wüst, öde, weit, unermesslich|desolate, vast|S3
+971|L-atrox|atrōx|adje|3.54|schrecklich, wild|terrible, fierce|S3
+972|L-optare|optāre|verb|3.54|wünschen|to wish|S2
+973|L-frigus|frīgus|subs|3.54|die Kälte, der Frost|cold, frost|S2
+974|L-tenebrae|tenebrae|subs|3.54|die Dunkelheit, die Finsternis|darkness, the shadows|S2
+975|L-iussu|iussū|adve|3.54|auf Befehl|by order|S3
+976|L-necessarius|necessārius|adje|3.54|nötig, notwendig;
+Subst. der Freund, der Verwandte|necessary; (noun) friend, relative|S2
+977|L-efferre|efferre|verb|3.54|hinaustragen, hinausbringen;
+beerdigen|to carry out, bury|S2
+978|L-spatium|spatium|subs|3.54|der Raum; der Zeitraum|space|S1
+979|L-postremo|postrēmō|adve|3.54|schließlich, zuletzt|finally, lastly|S3
+980|L-plenus|plēnus|adje|3.54|voll (von/mit)|full|S1
+981|L-funus|fūnus|subs|3.54|die Bestattung|funeral|S2
+982|L-proximus|proximus|adje|3.54|der nächste|next, nearest|S2
+983|L-lupus|lupus|subs|3.54|der Wolf|wolf|S3
+984|L-ullus|ūllus|adje|3.54|irgendein|any, anyone|S1
+985|L-statua|statua|subs|3.55|die Statue|statue|S3
+986|L-certamen|certāmen|subs|3.55|der Streit, der Wettstreit,
+der Wettkampf|dispute, competition|S2
+987|L-prodire|prōdīre|verb|3.55|vortreten, auftreten|to step forward, appear|S2
+988|L-cursus|cursus|subs|3.55|der Lauf; der Kurs; die Fahrt|course, advance|S2
+989|L-iudicium|iūdicium|subs|3.55|das Urteil, die Entscheidung;
+das Gericht|judgment, decision, trial|S2
+990|L-pretium|pretium|subs|3.55|der Lohn; der Preis|reward; price|S2
+991|L-oliva|olīva|subs|3.55|die Olive; der Olivenbaum;
+der Olivenzweig|olive; olive tree; olive branch|S3
+992|L-iungere|iungere|verb|3.55|verbinden, vereinen|to join|S2
+993|L-existimare|exīstimāre|verb|3.55|einschätzen, meinen|to assess; to believe|S2
+994|L-fiducia|fīdūcia|subs|3.55|das Vertrauen, die Zuversicht|trust, confidence|S3
+995|L-gratus|grātus|adje|3.55|dankbar; willkommen|grateful; welcome, pleasant|S2
+996|L-natus|nātus|adje|3.55|geboren; Subst. Sohn/Tochter|born; (noun) child|S2
+997|L-excedere|excēdere|verb|3.55|herausgehen, hinausgehen|to go out|S2
+998|L-taedium|taedium|subs|3.55|der Ekel, der Überdruss|disgust, weariness|S3
+999|L-pristinus|prīstinus|adje|3.55|der frühere, der ehemalige|former|S3
+1000|L-vestigium|vestīgium|subs|3.55|die Spur|footstep, footprint, track|S2
+1001|L-nimis|nimis|adve|3.55|zu, allzu|excessively|S2
+1002|L-omittere|omittere|verb|3.55|aufgeben, unterlassen|to abandon, omit|S2
+1003|L-inde|inde|adve|3.55|von dort; von da an; daher;
+daraufhin|from there, from then|S1
+1004|L-sapiens|sapiēns|adje|3.55|weise; Subst. der Weise|wise; (noun) sage|S2
+1005|L-tunc|tunc|adve|3.55|dann, darauf; da; damals|then|S2
+1006|L-medicus|medicus|subs|3.56|der Arzt|doctor|S2
+1007|L-valetudo|valētūdō|subs|3.56|das Befinden; die Gesundheit,
+die Krankheit|state of health; health, illness|S3
+1008|L-facilis|facilis|adje|3.56|einfach, leicht|easy|S1
+1009|L-difficilis|difficilis|adje|3.56|schwer, schwierig|not easy, hard, difficult|S2
+1010|L-apparere|appārēre|verb|3.56|erscheinen, sich zeigen|to appear, become visible|S2
+1011|L-aspectus|aspectus|subs|3.56|der Anblick|sight|S3
+1012|L-convalescere|convalēscere|verb|3.56|gesund werden, genesen|to recover|S3
+1013|L-sanare|sānāre|verb|3.56|heilen|to heal|S3
+1014|L-vulgus|vulgus|subs|3.56|das Volk|the common people|S2
+1015|L-dolere|dolēre|verb|3.56|schmerzen; Schmerz empfinden (über)|to feel pain or grief, grieve|S2
+1016|L-advenire|advenīre|verb|3.56|ankommen|to come to, arrive at|S2
+1017|L-ratio|ratiō|subs|3.56|die Vernunft; die Art und Weise,
+die Methode; die Rechnung,
+Berechnung|method, plan, reason|S1
+1018|L-utinam|utinam|part|3.56|(erfüllbar) hoffentlich, doch bitte;
+(unerfüllbar) wenn doch|hopefully, if only|S2
+1019|L-inanis|inānis|adje|3.56|sinnlos, wertlos; leer|pointless, worthless, empty|S3
+1020|L-festinare|festīnāre|verb|3.56|eilen, sich beeilen|to hurry|S2
+1021|L-cito|citō|adve|3.56|schnell|quickly|S3
+1022|L-vacare|vacāre|verb|3.56|leer sein, frei sein (von etw.);
+Zeit haben|to be empty, open, unoccupied|S2
+1023|L-latus-2|latus|subs|3.56|die Seite; die Flanke|side, flank|S2
+1024|L-attingere|attingere|verb|3.56|berühren; grenzen an;
+gelangen an/nach|to touch, border, reach|S2
+1025|L-divinus|dīvīnus|adje|3.56|göttlich|divine|S2
+1026|L-deterrere|dēterrēre|verb|3.56|abschrecken; abbringen|to deter, discourage|S2
+1027|L-omnino|omnīnō|adve|3.56|insgesamt, überhaupt, völlig|altogether, completely|S2
+1028|L-merces|mercēs|subs|3.56|der Lohn, die Zahlung|wages, payment|S3
+1029|L-oraculum|ōrāculum|subs|3.57|das Orakel; der Orakelspruch|oracle, prophecy|S3
+1030|L-sacerdos|sacerdōs|subs|3.57|der Priester/die Priesterin|priest, priestess|S2
+1031|L-mundus|mundus|subs|3.57|die Welt; das Weltall|world, universe, heavens|S2
+1032|L-lapis|lapis|subs|3.57|der Stein|stone|S2
+1033|L-collocare|collocāre|verb|3.57|aufstellen, errichten; ansiedeln|to place, erect, settle|S3
+1034|L-destinare|dēstināre|verb|3.57|festsetzen, bestimmen|to fix, determine|S3
+1035|L-continere|continēre|verb|3.57|zusammenhalten; festhalten,
+im Zaum halten; enthalten|to hold together; to hold back, restrain; to contain|S2
+1036|L-aequus|aequus|adje|3.57|gleich, gerecht|equal|S2
+1037|L-peritus|perītus|adje|3.57|erfahren, kundig (in)|experienced, skilled|S2
+1038|L-religio|religiō|subs|3.57|die Götterverehrung, die religiöse
+Scheu; die Religion, der Glaube|worship, awe, religion|S2
+1039|L-aliquis|aliquis, aliquid|pron|3.57|irgendjemand, irgendetwas; irgendein, irgendeine, irgendein|someone, something; some|S1
+1040|L-conservare|cōnservāre|verb|3.57|retten (vor); bewahren,
+beschützen (vor)|to save, preserve, protect|S2
+1041|L-fossa|fossa|subs|3.57|der Graben|ditch|S3
+1042|L-patrius|patrius|adje|3.57|väterlich, heimisch|paternal, native|S3
+1043|L-contemnere|contemnere|verb|3.57|verachten, gering schätzen|to despise, scorn, disdain|S2
+1044|L-falsus|falsus|adje|3.57|falsch|deceptive, false|S2
+1045|L-spernere|spernere|verb|3.57|verachten, verschmähen|to despise, reject|S2
+1046|L-aquila|aquila|subs|3.57|der Adler; der Legionsadler|eagle, legionary standard|S2
+1047|L-extremus|extrēmus|adje|3.57|der äußerste, der entfernteste|outermost, farthest; extreme|S2
+1048|L-celeritas|celeritās|subs|3.57|die Schnelligkeit|speed|S3
+1049|L-certus|certus|adje|3.57|sicher, gewiss, bestimmt|sure, fixed|S1
+1050|L-dictum|dictum|subs|3.58|der Spruch, das Wort|saying, word|S3
+1051|L-aeternus|aeternus|adje|3.58|ewig|everlasting, eternal|S2
+1052|L-superbia|superbia|subs|3.58|der Hochmut, der Stolz,
+die Überheblichkeit|arrogance, pride|S2
+1053|L-deficere|dēficere|verb|3.58|ausgehen; (m. Akk.) fehlen;
+(ā/ab m. Abl.) abfallen (von)|to run out, fail; to revolt (from)|S2
+1054|L-conciliare|conciliāre|verb|3.58|(für sich) gewinnen|to win over|S3
+1055|L-vereri|verērī|verb|3.58|fürchten; verehren|to fear, stand in awe of|S2
+1056|L-intueri|intuērī|verb|3.58|(genau) betrachten|to observe closely|S3
+1057|L-polliceri|pollicērī|verb|3.58|versprechen|to promise|S2
+1058|L-arbitrari|arbitrārī|verb|3.58|glauben, meinen|to consider, think|S2
+1059|L-precari|precārī|verb|3.58|beten, bitten, anflehen|to pray, invoke|S2
+1060|L-versari|versārī|verb|3.58|sich aufhalten, sich befinden (in);
+sich beschäftigen (mit)|to stay, be occupied|S3
+1061|L-opinari|opīnārī|verb|3.58|glauben, meinen|to think, believe|S3
+1062|L-fateri|fatērī|verb|3.58|gestehen, bekennen; offenbaren|to admit, confess; to reveal|S2
+1063|L-recusare|recūsāre|verb|3.58|zurückweisen, sich weigern|to reject, refuse|S3
+1064|L-humum|humum|adve|3.58|auf die Erde, auf den Boden|to the ground|S3
+1065|L-porrigere|porrigere|verb|3.58|ausstrecken, hinstrecken,
+darreichen|to extend, offer|S3
+1066|L-quot|quot|adje|3.58|wie viele|how many|S2
+1067|L-ob|ob|prae|3.58|wegen; entgegen|on account of; against|S1
+1068|L-conari|cōnārī|verb|3.58|versuchen|to try, attempt|S2
+1069|L-iuventus|iuventūs|subs|3.58|die Jugend|youth|S3
+1070|L-consumere|cōnsūmere|verb|3.58|aufbrauchen, verwenden;
+verbringen|to use up, consume|S2
+1071|L-minuere|minuere|verb|3.58|vermindern, verringern|to reduce|S3
+1072|L-eo-magis|eō magis|mehr|3.58|umso mehr|all the more|S2
+1073|L-mirari|mīrārī|verb|3.58|bewundern; sich wundern
+(über), staunen|to admire; to be surprised (at), marvel|S2
+1074|L-princeps|prīnceps|subs|3.59|der Erste, der führende Mann; der Kaiser|first man, leader; emperor|S1
+1075|L-clades|clādēs|subs|3.59|die Niederlage; der Verlust|defeat, loss|S2
+1076|L-expugnare|expūgnāre|verb|3.59|erobern|to conquer|S3
+1077|L-incola|incola|subs|3.59|der Einwohner/die Einwohnerin|inhabitant|S3
+1078|L-loqui|loquī|verb|3.59|sprechen|to speak, talk|S1
+1079|L-reri|rērī|verb|3.59|glauben, meinen|to think, imagine, suppose, deem|S2
+1080|L-proficisci|proficīscī|verb|3.59|aufbrechen; marschieren; reisen|to set forth, go|S2
+1081|L-queri|querī|verb|3.59|klagen (über), sich beklagen|to complain of, lament|S2
+1082|L-oriri|orīrī|verb|3.59|geboren werden, entstehen; aufgehen|to be born; to arise; to rise|S2
+1083|L-uti|ūtī|verb|3.59|gebrauchen, benutzen|to use, make use of|S1
+1084|L-consequi|cōnsequī|verb|3.59|(ver)folgen; erreichen|to follow up, overtake, attain|S2
+1085|L-superior|superior|adje|3.59|der höhere; der frühere|higher, earlier|S2
+1086|L-vero|vērō|adve|3.59|wirklich; aber|indeed; but|S1
+1087|L-cervix|cervīx|subs|3.59|der Nacken, der Hals|neck|S3
+1088|L-secare|secāre|verb|3.59|schneiden; abschneiden, abtrennen|to cut, sever|S3
+1089|L-usque-ad|ūsque ad|mehr|3.59|bis nach, bis zu|up to|S2
+1090|L-ignominia|īgnōminia|subs|3.59|die Schande, die Schmach|disgrace|S3
+1091|L-militia|mīlitia|subs|3.59|der Kriegsdienst|military service|S3
+1092|L-aes|aes|subs|3.59|das Erz, die Bronze; das Geld|copper, bronze|S2
+1093|L-captivus|captīvus|subs|3.59|gefangen; Subst. der/die Gefangene|captive, prisoner|S2
+1094|L-postulare|pōstulāre|verb|3.60|fordern, verlangen|to demand|S2
+1095|L-venerari|venerārī|verb|3.60|verehren, anbeten|to revere, worship|S3
+1096|L-minari|minārī|verb|3.60|drohen, androhen|to threaten|S2
+1097|L-mori|morī|verb|3.60|sterben|to die|S1
+1098|L-confiteri|cōnfitērī|verb|3.60|gestehen, bekennen|to admit, confess|S2
+1099|L-deducere|dēdūcere|verb|3.60|hinabführen, wegführen; geleiten|to lead down, lead away; to escort|S2
+1100|L-satis|satis/sat|adve|3.60|genug|enough, sufficient, sufficiently|S1
+1101|L-impetrare|impetrāre|verb|3.60|durchsetzen, erreichen|to obtain, achieve|S3
+1102|L-audere|audēre|verb|3.60|wagen|to dare|S1
+1103|L-confidere|cōnfīdere|verb|3.60|vertrauen (auf)|to trust|S2
+1104|L-reverti|revertī|verb|3.60|zurückkehren|to turn back|S2
+1105|L-quidam|quīdam|pron|3.60|ein gewisser, Pl. einige; (abschwächend) eine Art von, (verstärkend) g|a certain one, someone|S1
+1106|L-christianus|Chrīstiānus|adje|3.60|christlich; Subst. der Christ|Christian|S3
+1107|L-beatus|beātus|adje|3.60|glücklich|happy, blessed, prosperous, fortunate|S2
+1108|L-videri|vidērī|verb|3.60|scheinen|to seem|S2
+1109|L-diligentia|dīligentia|subs|3.60|die Sorgfalt, die Gewissenhaftigkeit|care, diligence|S3
+1110|L-tamquam|tamquam|subj|3.60|wie, als ob|like; as if|S1
+1111|L-conquirere|conquīrere|verb|3.60|suchen; fahnden (nach)|to search for|S3
+1112|L-etsi|etsī|subj|3.60|auch wenn|even if|S1
+1113|L-supplicare|supplicāre|verb|3.60|demütig bitten; Dankopfer darbringen|to beg humbly; to offer thanksgiving|S3
+1114|L-libellus|libellus|subs|3.60|das Büchlein|booklet|S3
+1115|L-proponere|prōpōnere|verb|3.60|vorschlagen, vor Augen stellen, in Aussicht stellen|to put forth, propose, present|S2
+1116|L-iustitia|iūstitia|subs|3.60|die Gerechtigkeit|justice|S3
+1117|L-hortari|hortārī|verb|3.61|ermuntern, auffordern|to urge strongly, advise, exhort|S2
+1118|L-efficere|efficere|verb|3.61|durchsetzen, bewirken, vollenden|to bring about; to accomplish, complete|S2
+1119|L-creber|crēber|adje|3.61|zahlreich, häufig|numerous, frequent|S3
+1120|L-succurrere|succurrere|verb|3.61|zu Hilfe eilen|to rush to help|S3
+1121|L-pernicies|perniciēs|subs|3.61|das Verderben, der Untergang|ruin, destruction|S3
+1122|L-praesidium|praesidium|subs|3.61|der Schutz, die Schutztruppe; die Besatzungstruppe|garrison, protection|S2
+1123|L-suadere|suādēre|verb|3.61|raten, empfehlen|to advise, recommend|S3
+1124|L-sitis|sitis|subs|3.61|der Durst|thirst|S3
+1125|L-anima|anima|subs|3.61|der Lufthauch; der Atem, die Seele, das Leben|breath, spirit|S2
+1126|L-experiri|experīrī|verb|3.61|versuchen; erfahren, kennenlernen|to try thoroughly, test, experience|S2
+1127|L-morari|morārī|verb|3.61|aufhalten; sich aufhalten, verweilen; zögern|to delay; to linger; to hesitate|S2
+1128|L-laetitia|laetitia|subs|3.61|die Freude; die Fröhlichkeit|joy, happiness|S2
+1129|L-captare|captāre|verb|3.61|fangen, fassen|to catch, seize|S3
+1130|L-excipere|excipere|verb|3.61|(her)ausnehmen, aufnehmen|to take out|S2
+1131|L-fulmen|fulmen|subs|3.61|der Blitz|lightning bolt|S3
+1132|L-controversia|contrōversia|subs|3.61|der Streit, die Streitfrage|dispute, controversy|S3
+1133|L-quin|quīn|subj|3.61|dass|that|S1
+1134|L-causa-2|causā|prae|3.61|um ... willen, wegen|for the sake of; because of|S1
+1135|L-arcere|arcēre|verb|3.62|abwehren, abhalten, fernhalten, hindern|to repel, prevent|S3
+1136|L-praecipere|praecipere|verb|3.62|vorschreiben, lehren|to prescribe; to teach|S2
+1137|L-opera|opera|subs|3.62|die Mühe, die Arbeit|labor, activity, work|S2
+1138|L-sequi|sequī|verb|3.62|folgen|to follow|S1
+1139|L-genus|genus|subs|3.62|die Art, das Geschlecht, die Abstammung|origin, lineage, kind|S1
+1140|L-ecclesia|ecclēsia|subs|3.62|die Kirche|church|S3
+1141|L-olim|ōlim|adve|3.62|einst; (früher/später) einmal|formerly, at that time|S2
+1142|L-columna|columna|subs|3.62|die Säule|column|S3
+1143|L-exstruere|exstruere|verb|3.62|errichten, bauen, erbauen|to build, erect|S3
+1144|L-globus|globus|subs|3.62|die Kugel; die Erdkugel|sphere, globe|S3
+1145|L-radius|radius|subs|3.62|der Strahl|ray|S3
+1146|L-merere|merēre|verb|3.62|verdienen, erwerben, gewinnen|to earn, deserve|S2
+1147|L-quamobrem|quamobrem|adve|3.62|weswegen?; deswegen|why? / therefore|S3
+1148|L-deliberare|dēlīberāre|verb|3.62|überlegen; abwägen|to consider, weigh|S3
+1149|L-firmus|firmus|adje|3.62|stark, fest|strong, firm|S3
+1150|L-inceptum|inceptum|subs|3.62|das Vorhaben|undertaking|S3
+1151|L-noctu|noctū|adve|3.62|nachts|at night|S2
+1152|L-somnium|somnium|subs|3.62|der Traum|dream|S3
+1153|L-valde|valdē|adve|3.62|sehr|very|S3
+1154|L-opportunus|opportūnus|adje|3.62|günstig|favorable|S3
+1155|L-commercium|commercium|subs|3.62|der Handel, der Verkehr, der Austausch|trade, exchange|S3
+1156|L-splendere|splendēre|verb|3.62|glänzen|to shine|S3
+1157|L-similis|similis|adje|3.63|ähnlich|like, similar|S1
+1158|L-tueri|tuērī|verb|3.63|betrachten; bewahren; schützen|to observe, guard, protect|S3
+1159|L-evertere|ēvertere|verb|3.63|umstürzen, zerstören|to overturn, destroy|S3
+1160|L-foedus|foedus|subs|3.63|das Bündnis, der Vertrag|alliance, treaty|S2
+1161|L-amicitia|amīcitia|subs|3.63|die Freundschaft|friendship|S2
+1162|L-deditio|dēditiō|subs|3.63|die Unterwerfung, die Kapitulation|submission, surrender|S3
+1163|L-exter|exter|adje|3.63|auswärtig, ausländisch|foreign|S3
+1164|L-praesens|praesēns|adje|3.63|gegenwärtig, anwesend|present, in person, ready|S2
+1165|L-pati|patī|verb|3.63|leiden, ertragen; zulassen|to permit, endure|S1
+1166|L-edicere|ēdīcere|verb|3.63|bekannt machen, erlassen|to declare|S2
+1167|L-arbor|arbor|subs|3.63|der Baum|tree|S1
+1168|L-erigere|ērigere|verb|3.63|aufrichten|to raise|S3
+1169|L-quasi|quasi|subj|3.63|wie; gleichsam als|as if|S1
+1170|L-armatus|armātus|adje|3.63|bewaffnet|armed|S3
+1171|L-cingere|cingere|verb|3.63|umgeben, umzingeln|to encircle, surround, gird|S2
+1172|L-adversus|adversus|prae|3.63|gegen|against, facing|S1
+1173|L-nullo-pacto|nūllō pactō|mehr|3.63|auf keine Weise|by no means|S3
+1174|L-certo|certō|adve|3.63|sicher, gewiss|certainly|S2
+1175|L-aliter|aliter|adve|3.63|auf andere Weise, sonst|otherwise, differently|S2
+1176|L-posthac|posthāc|adve|3.63|nachher, seitdem|afterwards, since then|S3
+1177|L-philosophari|philosophārī|verb|3.64|philosophieren|to philosophize|S3
+1178|L-philosophus|philosophus|subs|3.64|der Philosoph|philosopher|S3
+1179|L-motus|mōtus|subs|3.64|die Bewegung|movement|S3
+1180|L-animal|animal|subs|3.64|das Lebewesen, das Tier|a living being, an animal|S2
+1181|L-requirere|requīrere|verb|3.64|fragen, nachfragen|to ask, inquire|S3
+1182|L-luna|lūna|subs|3.64|der Mond|moon|S2
+1183|L-sidus|sīdus|subs|3.64|der Stern; das Sternbild|star, constellation|S2
+1184|L-fieri|fierī|verb|3.64|gemacht werden, werden; entstehen, geschehen|to become, happen, be done|S1
+1185|L-totiens|totiēns|adve|3.64|so oft|so often|S3
+1186|L-qualis|quālis|adje|3.64|welch, von welcher Art, wie (beschaffen)|of what kind? what?|S1
+1187|L-irasci|īrāscī|verb|3.64|zornig werden, zürnen|to become angry|S2
+1188|L-commodum|commodum|subs|3.64|der Vorteil, die Annehmlichkeit|advantage, convenience|S3
+1189|L-facultas|facultās|subs|3.64|die Fähigkeit; die Möglichkeit, die Gelegenheit|ability, opportunity|S3
+1190|L-nocturnus|nocturnus|adje|3.64|nächtlich|nightly, nocturnal|S3
+1191|L-levis|levis|adje|3.64|leicht; leichtsinnig, wankelmütig|light, trivial|S1
+1192|L-nonnumquam|nōnnumquam|adve|3.64|manchmal|sometimes|S3
+1193|L-quo-eo|quō … eō|mehr|3.64|je ..., desto|the more ..., the more ...|S1
+1194|L-propius|propius|adve|3.64|näher|closer|S3
+1195|L-instruere|īnstruere|verb|3.65|einrichten; unterweisen; erbauen|to arrange, instruct, build|S2
+1196|L-sapere|sapere|verb|3.65|Verstand haben, weise sein|to be wise|S3
+1197|L-fructus|frūctus|subs|3.65|die Frucht; der Ertrag, der Gewinn|fruit; yield, profit|S2
+1198|L-consuescere|cōnsuēscere|verb|3.65|sich gewöhnen an; Perf. gewohnt sein|to get used to; (perf.) to be accustomed|S3
+1199|L-molestus|molestus|adje|3.65|beschwerlich, lästig|troublesome, annoying|S3
+1200|L-scilicet|scīlicet|part|3.65|selbstverständlich, natürlich|certainly, of course|S2
+1201|L-differre|differre|verb|3.65|aufschieben, verschieben; sich unterscheiden|to postpone; to differ|S2
+1202|L-praeferre|praeferre|verb|3.65|vorantragen; vorziehen; zur Schau stellen|to carry before; to prefer; to display|S2
+1203|L-meminisse|meminisse|verb|3.65|sich erinnern (an)|to remember, recollect|S2
+1204|L-odisse|ōdisse|verb|3.65|hassen|to hate|S2
+1205|L-potestas|potestās|subs|3.65|die Macht, die Amtsgewalt; die Möglichkeit|power|S2
+1206|L-quisque|quisque|pron|3.65|jeder (einzelne)|each one, everyone|S1
+1207|L-invidia|invidia|subs|3.65|der Neid, die Missgunst; die Anfeindung|envy, jealousy, hatred|S2
+1208|L-exigere|exigere|verb|3.65|vollenden; einfordern, eintreiben|to complete; to collect|S2
+1209|L-versus|versus|subs|3.65|die Zeile, der Vers|line, verse|S3
+1210|L-recitare|recitāre|verb|3.65|vorlesen, vortragen|to read aloud, recite|S2
+1211|L-figura|figūra|subs|3.65|die Gestalt, die Form; die Schönheit|shape, form, beauty|S3
+1212|L-vexare|vexāre|verb|3.65|quälen|to torment|S3
+1213|L-vere|vērē|adve|3.65|echt, wahrhaftig|truly|S2
+1214|L-libet|libet|verb|3.65|es beliebt, es gefällt|it is pleasing|S2
+1215|L-inopia|inopia|subs|3.66|die Armut, die Not, der Mangel|poverty, need, shortage|S2
+1216|L-iucundus|iūcundus|adje|3.66|angenehm, erfreulich|pleasant, delightful|S2
+1217|L-contentus|contentus|adje|3.66|zufrieden|satisfied|S2
+1218|L-sententia|sententia|subs|3.66|der Satz; der Sinnspruch; die Meinung|sentence; maxim; opinion|S2
+1219|L-sapientia|sapientia|subs|3.66|die Weisheit|wisdom|S2
+1220|L-saevire|saevīre|verb|3.66|wüten, toben|to rage|S3
+1221|L-iactare|iactāre|verb|3.66|werfen; (hin und her) schleudern|to throw, hurl|S3
+1222|L-philosophia|philosophia|subs|3.66|die Philosophie|philosophy|S3
+1223|L-gubernare|gubernāre|verb|3.66|das Steuerruder halten; lenken, leiten|to steer, guide|S3
+1224|L-quisquis|quisquis|pron|3.66|jeder, der; wer/was auch immer; alles, was|whoever, whichever|S1
+1225|L-quicumque|quīcumque|pron|3.66|jeder, der; welcher/welche/welches auch immer|who-, whatever|S1
+1226|L-formare|fōrmāre|verb|3.66|formen, gestalten|to shape|S3
+1227|L-disponere|dispōnere|verb|3.66|verteilen, ordnen|to distribute, arrange|S2
+1228|L-actio|āctiō|subs|3.66|die Tätigkeit, die Handlung; die Gerichtsverhandlung|activity, action, trial|S2
+1229|L-quamvis|quamvīs|subj|3.66|wenn auch; wenn auch noch so|although; however much|S1
+1230|L-obtinere|obtinēre|verb|3.66|innehaben, in Besitz haben; besetzt halten|to hold, occupy|S3
+1231|L-sive-seu|sīve/seu|konj|3.66|oder, beziehungsweise|or; alternatively|S1
+1232|L-quippe|quippe|part|3.66|freilich, ja|indeed, surely|S2
+1233|L-voluptas|voluptās|subs|3.67|die Lust, das Vergnügen|pleasure, enjoyment|S2
+1234|L-adipisci|adipīscī|verb|3.67|erreichen, erlangen|to attain, obtain|S2
+1235|L-frui|fruī|verb|3.67|genießen|to enjoy|S2
+1236|L-premere|premere|verb|3.67|drücken, unterdrücken, bedrängen|to press, pursue, overwhelm|S1
+1237|L-temperantia|temperantia|subs|3.67|das Maßhalten, die Besonnenheit|moderation, self-control|S3
+1238|L-insequi|īnsequī|verb|3.67|unmittelbar folgen, verfolgen; (mit Worten) angreifen|to follow closely; to pursue; to attack (verbally)|S2
+1239|L-hortus|hortus|subs|3.67|der Garten|garden|S2
+1240|L-monstrare|mōnstrāre|verb|3.67|zeigen|to show|S2
+1241|L-offerre|offerre|verb|3.67|entgegenbringen, anbieten|to present, offer, expose|S2
+1242|L-inscribere|īnscrībere|verb|3.67|auf/in etwas schreiben; betiteln|to write on; to entitle|S2
+1243|L-sensus|sēnsus|subs|3.67|der Sinn, das Gefühl, die Empfindung|feeling, emotion, sense|S2
+1244|L-panis|pānis|subs|3.67|das Brot|bread|S3
+1245|L-quisquam|quisquam|pron|3.67|irgendjemand, irgendetwas|anyone, anything|S1
+1246|L-interdum|interdum|adve|3.67|manchmal|sometimes|S3
+1247|L-quo-2|quō|subj|3.67|damit umso|so that ... the more|S1
+1248|L-pertinere|pertinēre|verb|3.67|sich erstrecken, sich beziehen|to extend, reach; to concern, relate to|S2
+1249|L-nasci|nāscī|verb|3.67|geboren werden, entstehen|to be born|S1
+1250|L-haerere|haerēre|verb|3.67|hängen (an), stecken bleiben|to cling, get stuck|S3
+1251|L-diversus|dīversus|adje|3.67|entgegengesetzt; verschieden|opposite; different|S2
+1252|L-contemplari|contemplārī|verb|3.68|betrachten, bedenken|to observe, consider|S3
+1253|L-admirari|admīrārī|verb|3.68|bewundern; sich wundern (über)|to admire, marvel at|S3
+1254|L-proprius|proprius|adje|3.68|eigen, charakteristisch|one's own, peculiar|S2
+1255|L-miraculum|mīrāculum|subs|3.68|das Wunder|wonder, miracle|S3
+1256|L-singularis|singulāris|adje|3.68|einzeln; einzigartig|single, unique|S3
+1257|L-angustiae|angustiae|subs|3.68|die Enge, die Engstelle|narrow pass; narrowness|S3
+1258|L-circumspicere|circumspicere|verb|3.68|umherblicken|to look around|S3
+1259|L-alloqui|alloquī|verb|3.68|ansprechen|to address|S2
+1260|L-caelestis|caelestis|adje|3.68|himmlisch|heavenly|S2
+1261|L-pulchritudo|pulchritūdō|subs|3.68|die Schönheit|beauty|S3
+1262|L-terrenus|terrēnus|adje|3.68|irdisch|earthly|S3
+1263|L-inferior|īnferior|adje|3.68|der untere; der geringere|lower, lesser|S3
+1264|L-hinc|hinc|adve|3.68|von hier; hierauf; daher|from here; thereupon; hence|S1
+1265|L-producere|prōdūcere|verb|3.68|hervorbringen, vorführen, ausdehnen|to produce, present, extend|S2
+1266|L-verum|vērum|konj|3.68|aber, sondern|but, rather|S2
+1267|L-dos|dōs|subs|3.68|die Gabe, die Mitgift|gift, dowry|S3
+1268|L-species|speciēs|subs|3.68|der Anblick, das Aussehen; der Schein|aspect, appearance|S2
+1269|L-liberalitas|līberālitās|subs|3.68|die Freigebigkeit, der Edelmut|generosity, nobility|S3
+1270|L-consentire|cōnsentīre|verb|3.68|übereinstimmen, einverstanden sein|to agree|S2
+1271|L-votum|vōtum|subs|3.68|das Gelübde; das Gebet|vow; prayer|S2

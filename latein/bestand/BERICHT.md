@@ -1,6 +1,6 @@
-# BERICHT Bestand Adeamus (Band 1-3), Fassung 4 (11.12.2026)
+# BERICHT Bestand Adeamus (Band 1-3), Fassung 5 (12.12.2026)
 
-Erzeugt mit /home/claude/skripte/bestand_v4/bauen.py, uebersicht.py, bericht.py (Fassung 4, Feinarbeit 6; Fassung 3 liegt gesichert in bestand/alt_v3/, Fassung 2 in bestand/alt_v2/) und /home/claude/skripte/feinarbeit6/diff_v3_v4.py, /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v4/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
+Erzeugt mit /home/claude/skripte/bestand_v5/bauen.py, uebersicht.py, bericht.py (Fassung 5, Feinarbeit 7; Fassung 4 liegt gesichert in bestand/alt_v4/, Fassung 3 in bestand/alt_v3/, Fassung 2 in bestand/alt_v2/) und /home/claude/skripte/feinarbeit7/diff_v4_v5.py, /home/claude/skripte/feinarbeit6/diff_v3_v4.py, /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v5/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
 
 ## 1. Summen
 
@@ -130,6 +130,17 @@ Feld-für-Feld-Vergleich Fassung 3 (bestand/alt_v3) gegen Fassung 4 (Skript diff
 
 - woerter.json: 25 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - lernziele.json: 2 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- einfuehrungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lektionen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- Kennungen verschwunden: keine; neu: keine
+
+## 1d. Änderungen gegenüber Fassung 4 (Feinarbeit 7, 12.12.2026)
+
+Feld-für-Feld-Vergleich Fassung 4 (bestand/alt_v4) gegen Fassung 5 (Skript diff_v4_v5.py; Einzelliste mit Belegen im Protokoll feinarbeit7_protokoll.md). Inhalt: Streitfall-Runde 7 am Druckbild (streitfaelle_runde7.md), nur Grammatik-Quelldateien und davon abgeleitete Felder in lernziele.json: Längenzeichen (fīlius, videō, māgnus, ūnīus, īgnōrat/īgnōrāvit, cōnfīdere/cōnfīdō, revertī, suppliciō, Dīgnus/dīgnī), Seite L53 PFA 140 -> 141, neues Zusatzfeld seite_bis (L51 G1 F Superlativtabelle, S.136-137) an dem Schritt und seinen 3 Kann-Zielen, Vermerke (unsicher) bei L17 G2 S, L53, L66 G2 S. Ferner Ergänzungen in lesetexte.json (T-B1-L12-H, -L13-H, -L14-H, -L16-H; nicht von bauen.py erzeugt, vorher in alt_v4 gesichert). Wörter, Übungen, Einführungen, Lektionen: byte-gleich zu Fassung 4.
+
+- woerter.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
+- lernziele.json: 23 geänderte Felder, 4 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - uebungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - einfuehrungen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge
 - lektionen.json: 0 geänderte Felder, 0 neue Felder, 0 entfallene Felder, 0 neue Einträge, 0 entfallene Einträge

@@ -3561,7 +3561,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Das Relativpronomen im Plural (Tabelle). Randhinweis (!): quae ist mehrdeutig (L12 Ü7): Sg./Pl. f: Nom.; Pl. n: Nom./Akk. Kasten Geschafft!: Du kennst nun drei verschiedene Arten des Attributs: Genitiv (filius Cicerōnis – 'Ciceros Sohn/der Sohn des Cicero'); Adjektiv, Substantiv (Apposition) (amīca bona – 'eine gute Freundin', Scintilla amīca – 'die Freundin Scintilla'); Relativsatz (Scintilla, quae in Subūrā habitat – 'Scintilla, die in der Subura wohnt').",
+  "regel": "Das Relativpronomen im Plural (Tabelle). Randhinweis (!): quae ist mehrdeutig (L12 Ü7): Sg./Pl. f: Nom.; Pl. n: Nom./Akk. Kasten Geschafft!: Du kennst nun drei verschiedene Arten des Attributs: Genitiv (fīlius Cicerōnis – 'Ciceros Sohn/der Sohn des Cicero'); Adjektiv, Substantiv (Apposition) (amīca bona – 'eine gute Freundin', Scintilla amīca – 'die Freundin Scintilla'); Relativsatz (Scintilla, quae in Subūrā habitat – 'Scintilla, die in der Subura wohnt').",
   "formen": [
    {
     "titel": "quī, quae, quae – Plural",
@@ -3613,7 +3613,7 @@
     "zeilen": [
      [
       "Genitiv",
-      "filius Cicerōnis – Ciceros Sohn/der Sohn des Cicero"
+      "fīlius Cicerōnis – Ciceros Sohn/der Sohn des Cicero"
      ],
      [
       "Adjektiv, Substantiv (Apposition)",
@@ -3628,7 +3628,7 @@
   ],
   "buchbeispiele": [
    {
-    "lat": "filius Cicerōnis",
+    "lat": "fīlius Cicerōnis",
     "de": "Ciceros Sohn/der Sohn des Cicero"
    },
    {
@@ -4348,7 +4348,7 @@
   ],
   "buchbeispiele": [
    {
-    "lat": "vidēō → vīdī",
+    "lat": "videō → vīdī",
     "de": "ich habe gesehen"
    },
    {
@@ -4739,7 +4739,7 @@
     "de": "(Den Menschen ist Angst.) Die Menschen haben Angst."
    },
    {
-    "lat": "Prōmētheō magnus animus est.",
+    "lat": "Prōmētheō māgnus animus est.",
     "de": "Prometheus hat/besitzt großen Mut."
    }
   ],
@@ -4753,7 +4753,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Beispiel im Buch: 'Promētheō māgnus animus est.'; Längenzeichen von 'magnus' in der Vorlage nicht sicher.",
+  "unsicher": "Beispiel im Buch: 'Promētheō māgnus animus est.'; Längenzeichen von 'magnus' in der Vorlage nicht sicher. Runde 7 (S.217, Druckbild, zwei Anläufe): māgnus bestätigt, Längenzeichen sicher.",
   "doppelte_kennung": false
  },
  {
@@ -5336,9 +5336,9 @@
      ],
      [
       "Gen.",
-      "ūnius",
-      "ūnius",
-      "ūnius",
+      "ūnīus",
+      "ūnīus",
+      "ūnīus",
       "duōrum",
       "duārum",
       "duōrum",
@@ -13187,6 +13187,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 4,
+  "seite_bis": 137,
   "art": "",
   "text": "",
   "regel": "Adjektive können gesteigert werden (Komparation). Wie im Deutschen gibt es drei Steigerungsstufen: Positiv (Grundstufe, 'der lange Weg'), Komparativ (erste Steigerungsstufe, 'der längere Weg'), Superlativ (zweite Steigerungsstufe, 'der längste Weg'). KOMPARATIV: Man hängt an den Basisteil den Baustein -ior für Maskulinum und Femininum und -ius für das Neutrum. Die Komparativformen werden dekliniert wie die Substantive auf -or, -ōris (ōrātor) bzw. -us, -oris (corpus), also nach der konsonantischen Deklination. Kasten: Die Adjektive aller Deklinationen gehören im Komparativ zur kons. Deklination (longus -> longior). Kasten: Der Positiv der Adjektive der kons. Deklination hat im Abl. Sg. -ī, der Komparativ aller Adjektive hat im Abl. Sg. -e. SUPERLATIV: Man hängt an den Basisteil den Baustein -issim- an. Die Formen werden dekliniert wie die Substantive der a- und o-Deklination: -issim-us, -a, -um. Kasten: Die Adjektive aller Deklinationen gehören im Superlativ zur a-/o-Deklination (ingēns -> ingentissimus, -a, -um). Ausnahme: Bei allen Adjektiven, die im Nom. Sg. m auf -er enden, weicht die Bildung des Superlativs ab: An die Form des Nom. Sg. m wird -rim-us, -a, -um angefügt: ācer-rim-us 'der heftigste', miser-rim-us 'der ärmste'. Merkkasten am Rand: Komparativ: kons. Dekl.; Superlativ: a-/o-Dekl.",
@@ -13785,7 +13786,7 @@
   "lektion": 53,
   "schritt": "G S/F",
   "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
-  "seite": 140,
+  "seite": 141,
   "voraussetzungen": [
    "PPP (Bildung)",
    "a-/o-Deklination",
@@ -13846,7 +13847,7 @@
   "anzahl_kann": 3,
   "anzahl_kann_helfer": 3,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhaltsverzeichnis. Das PPP bei vocāt-ūrus: im Buch ohne Längenzeichen bei fut-ūrus.",
+  "unsicher": "Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhaltsverzeichnis. Das PPP bei vocāt-ūrus: im Buch ohne Längenzeichen bei fut-ūrus. Runde 7 (Druckbild S.141, zwei Anläufe): Kennungen im Druck \"G S\" (Partizip Futur Aktiv) und \"G F\" (Bildung des PFA), ohne Ziffer; hier weiter ein Eintrag \"G S/F\" (Kennung G-B3-L53-GS-F unverändert). Seite war 140, richtig 141.",
   "doppelte_kennung": false
  },
  {
@@ -14195,11 +14196,11 @@
   ],
   "buchbeispiele": [
    {
-    "lat": "Ovidius ignōrat, num Rōmam reditūrus sit.",
+    "lat": "Ovidius īgnōrat, num Rōmam reditūrus sit.",
     "de": "Ovid weiß nicht, ob er nach Rom zurückkehren wird."
    },
    {
-    "lat": "Ovidius ignōrāvit, num Rōmam reditūrus esset.",
+    "lat": "Ovidius īgnōrāvit, num Rōmam reditūrus esset.",
     "de": "Ovid wusste nicht, ob er nach Rom zurückkehren würde."
    }
   ],
@@ -15178,7 +15179,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Semideponentien sind 'halbe' Deponentien: Ein Teil ihrer Formen ist nur aktiv, der andere Teil nur passiv gebildet. Bei den meisten Semideponentien stehen die Tempora des Präsensstamms aktiv (gaudeō = ich freue mich); die Tempora des Perfektstamms werden dagegen passiv mit dem Partizip Perfekt und sum gebildet (gāvīsus sum = ich habe mich gefreut). Bei revertī ist es genau umgekehrt: Präsensstamm passiv gebildet, Perfektstamm aktiv (reverti = ich bin zurückgekehrt). Alle Formen, aktive wie passive, haben aktive Bedeutung. Kasten 'Geschafft!': Es gibt nun drei Arten von Verben: reguläre Verben (monēre, moneō, monuī, monitum), Deponentien (verērī, vereor, veritus sum) und Semideponentien (solēre, soleō, solitus sum).",
+  "regel": "Semideponentien sind 'halbe' Deponentien: Ein Teil ihrer Formen ist nur aktiv, der andere Teil nur passiv gebildet. Bei den meisten Semideponentien stehen die Tempora des Präsensstamms aktiv (gaudeō = ich freue mich); die Tempora des Perfektstamms werden dagegen passiv mit dem Partizip Perfekt und sum gebildet (gāvīsus sum = ich habe mich gefreut). Bei revertī ist es genau umgekehrt: Präsensstamm passiv gebildet, Perfektstamm aktiv (revertī = ich bin zurückgekehrt). Alle Formen, aktive wie passive, haben aktive Bedeutung. Kasten 'Geschafft!': Es gibt nun drei Arten von Verben: reguläre Verben (monēre, moneō, monuī, monitum), Deponentien (verērī, vereor, veritus sum) und Semideponentien (solēre, soleō, solitus sum).",
   "formen": [
    {
     "titel": "Semideponentien mit aktivem Präsensstamm und passivem Perfektstamm",
@@ -15204,7 +15205,7 @@
       "wagen"
      ],
      [
-      "cōnfidere, cōnfidō",
+      "cōnfīdere, cōnfīdō",
       "cōnfīsus sum",
       "vertrauen (auf)"
      ]
@@ -15386,7 +15387,7 @@
     "de": "Die Christen halten den Kaiserkult für eine Art Verbrechen."
    },
    {
-    "lat": "Quīdam timent, nē supplicīō afficiantur.",
+    "lat": "Quīdam timent, nē suppliciō afficiantur.",
     "de": "Einige fürchten, hingerichtet zu werden."
    }
   ],
@@ -16425,7 +16426,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dignus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
+  "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
   "formen": [
    {
     "titel": "Wendungen mit konsekutivem Relativsatz",
@@ -16447,7 +16448,7 @@
       "Es gibt keinen, der ..."
      ],
      [
-      "Dignus est, quī ...",
+      "Dīgnus est, quī ...",
       "Er verdient, dass er .../zu ... Er ist würdig, dass .../zu ..."
      ],
      [
@@ -16480,7 +16481,7 @@
   "anzahl_kann": 2,
   "anzahl_kann_helfer": 2,
   "anzahl_kann_chatgpt": 0,
-  "unsicher": "Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dignī sunt, quī legantur' im Kasten am Seitenende.",
+  "unsicher": "Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dīgnī sunt, quī legantur' im Kasten am Seitenende.",
   "doppelte_kennung": false
  },
  {
@@ -24432,6 +24433,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 4,
+  "seite_bis": 137,
   "art": "erkennen",
   "text": "Positiv, Komparativ und Superlativ eines lateinischen Adjektivs an den Bausteinen -ior/-ius bzw. -issim- erkennen.",
   "quelle": "helfer",
@@ -24452,6 +24454,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 4,
+  "seite_bis": 137,
   "art": "bilden",
   "text": "Komparativ (-ior/-ius) und Superlativ (-issim-us, -a, -um) zu Adjektiven bilden, auch den Superlativ auf -rimus bei Adjektiven auf -er.",
   "quelle": "helfer",
@@ -24472,6 +24475,7 @@
   ],
   "quelle_datei": "band3_grammatik_L51-59_A.json",
   "formen_anzahl": 4,
+  "seite_bis": 137,
   "art": "bilden",
   "text": "Komparativ nach der kons. Deklination (Nom. long-ior/long-ius, Gen. long-iōr-is, Abl. long-iōr-e) und Superlativ nach der a-/o-Deklination deklinieren.",
   "quelle": "helfer",
@@ -24720,7 +24724,7 @@
   "lektion": 53,
   "schritt": "G S/F",
   "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
-  "seite": 140,
+  "seite": 141,
   "voraussetzungen": [
    "PPP (Bildung)",
    "a-/o-Deklination",
@@ -24742,7 +24746,7 @@
   "lektion": 53,
   "schritt": "G S/F",
   "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
-  "seite": 140,
+  "seite": 141,
   "voraussetzungen": [
    "PPP (Bildung)",
    "a-/o-Deklination",
@@ -24764,7 +24768,7 @@
   "lektion": 53,
   "schritt": "G S/F",
   "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
-  "seite": 140,
+  "seite": 141,
   "voraussetzungen": [
    "PPP (Bildung)",
    "a-/o-Deklination",
@@ -25608,7 +25612,7 @@
   "quelle_datei": "band3_grammatik_L60-68_A.json",
   "formen_anzahl": 2,
   "art": "bilden",
-  "text": "Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfidere und revertī bilden",
+  "text": "Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfīdere und revertī bilden",
   "quelle": "helfer",
   "art_des_schritts": "formenlehre"
  },

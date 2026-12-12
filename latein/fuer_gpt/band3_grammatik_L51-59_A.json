@@ -206,7 +206,8 @@
     "kons. Deklination (Substantive auf -or, -ōris und -us, -oris)",
     "a-/o-Deklination"
    ],
-   "unsicher": ""
+   "unsicher": "",
+   "seite_bis": 137
   },
   {
    "lektion": 51,
@@ -577,7 +578,7 @@
    "lektion": 53,
    "schritt": "G S/F",
    "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
-   "seite": 140,
+   "seite": 141,
    "regel": "S: Das Partizip Futur Aktiv (PFA) hat keine Entsprechung im Deutschen. Es hat aktive Bedeutung und beschreibt etwas, das nach der übergeordneten Handlung stattfindet (Partizip der Nachzeitigkeit). Als PC kann das PFA mit einem Relativsatz oder, wenn eine Absicht vorliegt, einer Infinitivkonstruktion mit 'um ... zu' übersetzt werden. F (Bildung des PFA): Die Formen werden gebildet, indem beim PPP die Endung -us, -a, -um durch -ūrus, -ūra, -ūrum ersetzt wird; esse bildet das PFA unregelmäßig (fut-ūrus). Das PFA wird wie die Adjektive der a- und o-Deklination dekliniert und steht in KNG-Kongruenz zu seinem Bezugswort. Einige Verben, die kein PPP bilden, bilden dennoch das PFA, z. B. vīvere, vīvō, vīxī, victūrus – 'leben'; pārēre, pāreō, pāruī, pāritūrus – 'gehorchen'. Lerntipp: Beim PFA wird das -us, -a, -um des PPP durch -ūrus, -ūra, -ūrum ersetzt.",
    "formen": [
     {
@@ -636,7 +637,7 @@
     "PC",
     "KNG-Kongruenz"
    ],
-   "unsicher": "Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhaltsverzeichnis. Das PPP bei vocāt-ūrus: im Buch ohne Längenzeichen bei fut-ūrus."
+   "unsicher": "Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhaltsverzeichnis. Das PPP bei vocāt-ūrus: im Buch ohne Längenzeichen bei fut-ūrus. Runde 7 (Druckbild S.141, zwei Anläufe): Kennungen im Druck \"G S\" (Partizip Futur Aktiv) und \"G F\" (Bildung des PFA), ohne Ziffer; hier weiter ein Eintrag \"G S/F\" (Kennung G-B3-L53-GS-F unverändert). Seite war 140, richtig 141."
   },
   {
    "lektion": 53,
@@ -927,11 +928,11 @@
    ],
    "buchbeispiele_kurz": [
     {
-     "lat": "Ovidius ignōrat, num Rōmam reditūrus sit.",
+     "lat": "Ovidius īgnōrat, num Rōmam reditūrus sit.",
      "de": "Ovid weiß nicht, ob er nach Rom zurückkehren wird."
     },
     {
-     "lat": "Ovidius ignōrāvit, num Rōmam reditūrus esset.",
+     "lat": "Ovidius īgnōrāvit, num Rōmam reditūrus esset.",
      "de": "Ovid wusste nicht, ob er nach Rom zurückkehren würde."
     }
    ],

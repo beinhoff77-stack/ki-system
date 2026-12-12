@@ -1,0 +1,117 @@
+921|m||conscription=Wehrpflicht
+922|s|Innozenz|innocent=unschuldig;innocence=Unschuld
+923|s|Sankt,Sanktion|saint=Heiliger;sanctuary=Heiligtum
+924|s|Kreuz (Lehnwort),Kruzifix|cross=Kreuz;crucial=entscheidend;crucifix=Kruzifix
+925|s|immens|immense=riesig
+927|m|Kommode|accommodation=Unterkunft;accommodate=unterbringen
+929|s|Opinion Leader|opinion=Meinung
+930|m|offiziell,Offizier,Office|office=Büro, Amt;official=offiziell;officer=Beamter
+933|s|Pönale,Pein|punish=bestrafen;punishment=Strafe
+935|s|disputieren,Disput|dispute=Streit;disputation=Streitgespräch
+937|m|Revolution,Revolver,Evolution|revolve=sich drehen;revolution=Umwälzung;evolve=sich entwickeln;involve=einbeziehen
+938|s|dezent,Dekor|decent=anständig;decorate=schmücken|dt. dezent heißt unauffällig, engl. decent heißt anständig
+940|m|Inkubator,Inkubationszeit|incubator=Brutkasten
+941|s|Aquädukt|aqueduct=Aquädukt
+942|s|Thermen,Thermometer,Thermoskanne|thermal=Wärme-;thermos=Thermoskanne
+945|m|ambulant,Ambulanz|ambulance=Krankenwagen;amble=schlendern
+946|s|Initiale,Initiative,initial|initial=anfänglich;initiate=einleiten
+948|m|Injurie|injure=verletzen|engl. injury heißt Verletzung, lat. iniūria heißt Unrecht oder Beleidigung
+949|m|indigniert|indignant=empört
+951|s||eject=auswerfen, hinauswerfen
+952|s|Finish,definieren|finish=beenden;define=bestimmen;finite=begrenzt
+954|m|devastieren|devastate=verwüsten;devastating=verheerend
+959|m|ambivalent|both=beide (verwandt)
+960|m|Transit,Transfer,Transport|trans-=hinüber (transport, translate=übersetzen)
+965|m||venom=Schlangengift
+966|s|Region,regional|region=Region;regional=regional
+968|m|Dur (Tonart),Duroplast|durable=haltbar;endure=aushalten
+970|m||vast=riesig, weit
+971|m||atrocious=scheußlich;atrocity=Gräueltat
+972|m|Option,optional|option=Wahl;opt for=wählen
+973|m|Frigidaire|fridge=Kühlschrank (von refrigerator)
+976|s||necessary=nötig;necessity=Notwendigkeit
+978|s|Spatium|space=Raum;spacious=geräumig
+980|m|Plenum,Plenarsitzung|plenty=Fülle, viel
+981|s||funeral=Beerdigung
+982|m|Proximität|approximately=ungefähr;proximity=Nähe
+985|s|Statue|statue=Statue
+986|m|Konzert|concert=Konzert
+988|s|Kurs,Cursor|course=Kurs, Lauf;cursor=Cursor
+989|m|Judikatur|judgement=Urteil
+990|s|Preis (Lehnwort)|price=Preis;precious=kostbar
+991|s|Olive|olive=Olive
+992|s|Junktim,Konjunktion|join=verbinden;junction=Kreuzung
+993|m||estimate=schätzen
+994|m|Konfidenz|confidence=Selbstvertrauen;confident=zuversichtlich
+995|s|gratis,gratulieren|grateful=dankbar;gratitude=Dankbarkeit
+996|m|Natal,Nativ|native=einheimisch;nativity=Geburt
+997|m|Exzess|exceed=übertreffen;excess=Übermaß
+1000|m||investigate=untersuchen;vestige=Spur
+1002|s||omit=weglassen;omission=Auslassung
+1004|s|Homo sapiens|
+1006|s|Medikament,Mediziner,Medizin|medicine=Medizin;medical=medizinisch
+1008|m||facilitate=erleichtern;facility=Einrichtung
+1009|s|diffizil|difficult=schwierig;difficulty=Schwierigkeit
+1010|s||appear=erscheinen;apparently=offenbar;appearance=Aussehen
+1011|m|Aspekt|aspect=Gesichtspunkt
+1013|m|Sanatorium,sanieren,sanitär|sane=geistig gesund;sanitary=hygienisch
+1014|m|vulgär|vulgar=vulgär, gewöhnlich
+1015|m|kondolieren|condolence=Beileid
+1016|s|Advent|advent=Ankunft;adventure=Abenteuer
+1017|s|Ration,rational|rational=vernünftig;reason=Vernunft
+1020|-|||festīnāre (eilen) hat nichts mit Fest (festus) zu tun
+1022|s|Vakuum,Vakanz|vacant=frei, leer;vacation=Ferien;vacuum=Vakuum
+1023|m|lateral|lateral=seitlich;bilateral=zweiseitig|latus (Seite, kurzes a) und lātus (breit, langes a) schreiben sich fast gleich
+1025|s||divine=göttlich;divinity=Göttlichkeit
+1029|s|Orakel|oracle=Orakel
+1030|m|Sakrament|sacred=heilig
+1031|m|mundan|mundane=alltäglich
+1032|m|Lapislazuli|
+1033|m||allocate=zuteilen;location=Ort
+1034|s|Destination|destination=Ziel;destiny=Schicksal
+1035|s|Kontinent,Container|contain=enthalten;container=Behälter;continent=Kontinent
+1036|s|Äquator,äquivalent|equal=gleich;equation=Gleichung;equator=Äquator
+1037|m|Experte,Experiment,Expertise|expert=Experte;experience=Erfahrung
+1038|s|Religion,religiös|religion=Religion;religious=religiös
+1040|s|konservieren,Konserve|preserve=bewahren;conserve=erhalten;conservation=Naturschutz
+1041|m|Fossil|fossil=Fossil
+1042|m||paternal=väterlich
+1043|m||contempt=Verachtung
+1044|s|falsch|false=falsch;falsify=fälschen
+1046|m|Aquila (Sternbild)|aquiline=adlerartig
+1047|s|extrem,Extremist|extreme=extrem;extremely=äußerst
+1048|m||celerity=Schnelligkeit;accelerate=beschleunigen
+1049|s|Zertifikat|certain=sicher;certainly=bestimmt;certificate=Urkunde
+1050|m|Diktum,Diktat|dictate=diktieren;dictionary=Wörterbuch
+1051|s||eternal=ewig;eternity=Ewigkeit
+1053|s|Defizit,defizitär,Defekt|deficit=Fehlbetrag;deficient=mangelhaft
+1054|m|Konzil|council=Rat;conciliate=beschwichtigen
+1055|m|Reverenz|revere=verehren;reverence=Ehrfurcht
+1056|m|Intuition,intuitiv|intuition=Intuition
+1058|m|Arbiter,Arbitrage|arbitrary=willkürlich;arbitrate=schlichten
+1059|m|prekär|pray=beten
+1061|m|Opinion|opinion=Meinung
+1066|m|Quote,Quotient|quote=zitieren;quota=Anteil
+1069|m|Junior,juvenil|juvenile=jugendlich;young=jung
+1070|s|konsumieren,Konsum|consume=verbrauchen;consumer=Verbraucher
+1071|s|minus,Minute,Minimum|minus=weniger;minor=geringer;diminish=verringern
+1073|s|Mirakel|admire=bewundern;miracle=Wunder
+1074|s|Prinz,Prinzip,Prinzessin|prince=Prinz;principle=Grundsatz;principal=Schulleiter
+1078|m|Eloquenz|eloquent=redegewandt
+1079|m|Ratio,rational|rational=vernünftig;reason=Vernunft
+1082|m|Orient,Orientierung|orient=Osten;origin=Ursprung;orientation=Orientierung
+1083|s|Usus|use=benutzen;usual=üblich;utility=Nutzen
+1084|m|Konsequenz,konsequent,Sequenz|consequence=Folge;consequently=folglich;sequence=Reihenfolge
+1085|s|Superiorität|superior=überlegen, höher
+1086|m|verifizieren|very=sehr;verify=überprüfen
+1087|m|zervikal|cervical=Hals-
+1088|s|Sektion,Sektor,Segment,Insekt|section=Abschnitt;sector=Bereich;insect=Insekt;dissect=sezieren
+1091|m|Miliz|military=Militär
+1093|s|Kaptiv,Captive|captive=gefangen;capture=fangen
+1094|m|Postulat,postulieren|postulate=voraussetzen
+1095|m|Veneration|venerate=verehren
+1096|m||menace=Bedrohung;menacing=bedrohlich
+1097|m|mortal|mortal=sterblich;mortality=Sterblichkeit
+1098|s|Konfession|confess=gestehen;confession=Geständnis
+1099|s|deduzieren,Deduktion|deduce=ableiten;deduction=Schlussfolgerung
+1100|m|satt (verwandt)|satisfy=zufriedenstellen;satisfied=zufrieden

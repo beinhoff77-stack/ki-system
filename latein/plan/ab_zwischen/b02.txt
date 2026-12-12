@@ -1,0 +1,92 @@
+301|s|Institut,Institution|institute=Institut;institution=Einrichtung
+302|s|Pazifik,Pazifist|peace=Frieden;pacify=beruhigen
+305|s|Mater,mütterlich,Maternität|mother=Mutter (verwandt);maternal=mütterlich
+307|s|Potenz,potent,Potenzial|potential=Möglichkeit;potent=mächtig
+310|m||approximately=ungefähr
+312|m|Produkt,Reduktion|produce=herstellen;introduce=vorstellen;reduce=verringern
+314|s|Terrasse,Terrarium,Territorium|terrain=Gelände;territory=Gebiet;terrace=Terrasse
+315|s|Montblanc,Montag? Monte Carlo|mountain=Berg;mount=Berg
+316|m|Altitude|altitude=Höhe|altus (hoch, tief) ist nicht dt. alt und nicht engl. old
+317|m|Kontakt,Tangente|contact=Kontakt
+318|s|Villa|villa=Villa;village=Dorf (kommt von villa)
+320|m|Konsistenz|consist=bestehen aus
+321|s|mobil,Motor,Motiv,Emotion|move=bewegen;movie=Film;motion=Bewegung
+322|m|Inferno|inferior=unterlegen
+323|s|Negligé|neglect=vernachlässigen;negligent=nachlässig
+324|m|Rebell,Rebellion|rebel=Rebell;rebellion=Aufstand
+325|m|Homo sapiens|human=menschlich (verwandt)|homō (Mensch) ist nicht griech. homo- (gleich)
+326|s|Tradition,traditionell|tradition=Überlieferung
+327|s|Fiktion,fiktiv,fingiert|fiction=erfundene Geschichte
+328|s|Nomen,Nominativ,nominieren|name=Name (verwandt);noun=Substantiv;nominate=nominieren|nōmen (Name) ist nicht dt. nehmen
+329|s|Terror,terrorisieren|terror=Schrecken;terrify=erschrecken;terrible=schrecklich
+330|m||voluntary=freiwillig;volunteer=Freiwilliger
+332|m|Vivarium|survive=überleben;vivid=lebhaft
+337|m||ignite=anzünden
+338|m|Velociraptor|
+341|m|Morbus|morbid=krankhaft, makaber
+342|m|Tenor|contain=enthalten;continue=fortfahren;retain=behalten
+344|m|Mortalität,Mord (verwandt)|murder=Mord (verwandt);mortal=sterblich
+345|s|Tortur|torture=Folter
+346|s|servieren,Service|serve=dienen;service=Dienst;servant=Diener
+347|s|Rex (T-Rex)|royal=königlich (verwandt);regal=königlich
+349|m||violence=Gewalt;violent=gewalttätig
+350|m|sic|
+351|s|negieren,negativ|negative=negativ;deny=leugnen
+352|m|Computer,Disput|compute=berechnen;dispute=Streit;reputation=Ruf
+354|s|Junior,juvenil|young=jung (verwandt);junior=jünger;juvenile=jugendlich
+355|m|Aurum (Au)|
+358|m|Humerus (Oberarmknochen)|
+359|s|sozial,Sozius,Sozietät|social=gesellschaftlich;society=Gesellschaft;associate=Partner
+360|s|Kontra,Kontrast,konträr|contrary=gegenteilig;contrast=Gegensatz
+362|m|konstant|constant=ständig
+363|s|Poet,Poesie,poetisch|poet=Dichter;poem=Gedicht;poetry=Dichtung
+364|m|imponieren,imposant|impose=auferlegen
+365|s|Position,Posten|position=Stellung;positive=positiv
+367|s|Horoskop|hour=Stunde
+373|m|Auktion|auction=Auktion
+374|s|Anno,Annalen|annual=jährlich;anniversary=Jahrestag
+375|s|Gloria,glorreich|glory=Ruhm;glorious=ruhmreich
+377|m||accelerate=beschleunigen
+378|s|Mortalität|mortal=sterblich;immortal=unsterblich
+380|m|Omnibus|omni-=all (omnivore=Allesfresser)
+381|s||incredible=unglaublich
+382|s|mental,Mentalität|mental=geistig;mind=Geist (verwandt)
+385|s|null,annullieren|null=ungültig
+390|m|Lux|light=Licht (verwandt)
+391|s|Kapitän,Kapitel,Kapital|captain=Kapitän;chapter=Kapitel;capital=Hauptstadt
+392|s|fatal,Fatum|fate=Schicksal;fatal=tödlich
+394|m|Ruine,ruinieren|ruin=ruinieren
+395|m|Prozess,Exzess|process=Vorgang;proceed=fortfahren;succeed=Erfolg haben
+396|m|Valenz,Valentin|value=Wert;valid=gültig
+397|m||violate=verletzen
+398|s|defensiv,Defensive|defend=verteidigen;defence=Verteidigung;defender=Verteidiger
+399|m||my=mein (ähnlicher Anfangslaut)
+402|m|Paternoster (Vaterunser)|
+404|s||sister=Schwester (verwandt)
+405|s||permit=erlauben;permission=Erlaubnis
+406|s|Prohibition|prohibit=verbieten
+407|s||necessary=nötig;necessity=Notwendigkeit
+408|s|Novum,Novelle,Innovation,renovieren|new=neu (verwandt);novel=Roman;renovate=erneuern
+409|s|Insel (verwandt),Isolation,isolieren|island=Insel;isle=Insel;isolate=isolieren
+411|s|Artist,Artefakt|art=Kunst;artist=Künstler;artificial=künstlich
+414|m|Transit,Exit|exit=Ausgang
+418|m|Initiale,Initiative|initial=anfänglich;initiate=einleiten
+419|s|Präteritum|
+421|s|akzeptieren,Akzeptanz|accept=annehmen
+422|s||delight=Freude;delighted=entzückt
+427|s|Nocturne|night=Nacht (verwandt);nocturnal=nachtaktiv
+429|s|Kapazität,Kaptivi? kapern|capture=fangen;captive=gefangen;capacity=Fassungsvermögen
+430|s|Patriot,Patriotismus|patriot=Patriot;patriotic=vaterlandsliebend
+431|s|Marine,maritim|marine=Meeres-;mermaid=Meerjungfrau
+432|s|Error? Irrtum|error=Fehler
+433|-|||ante (vor) nicht mit anti (gegen) verwechseln
+435|m||pious=fromm
+436|s|kausal|cause=Ursache;because=weil
+437|s|et cetera (etc.)|etc.=und so weiter
+438|m|Felix (der Glückliche)|
+439|m|superb|superb=großartig|superb ist positiv (großartig), superbus meist negativ (hochmütig)
+441|m|Umbra|umbrella=Regenschirm
+442|s|international,Interaktion,Intervall|inter-=zwischen
+443|m|Version,konvertieren,Revers|convert=umwandeln;reverse=umkehren;version=Fassung
+445|m|Jury,Jurist|jury=Jury
+446|m|Regent,Regime,regieren|reign=herrschen

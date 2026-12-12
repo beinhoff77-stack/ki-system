@@ -6,7 +6,7 @@
    "schritt": "G1 F",
    "titel": "Verb: Semideponentien",
    "seite": 155,
-   "regel": "Semideponentien sind 'halbe' Deponentien: Ein Teil ihrer Formen ist nur aktiv, der andere Teil nur passiv gebildet. Bei den meisten Semideponentien stehen die Tempora des Präsensstamms aktiv (gaudeō = ich freue mich); die Tempora des Perfektstamms werden dagegen passiv mit dem Partizip Perfekt und sum gebildet (gāvīsus sum = ich habe mich gefreut). Bei revertī ist es genau umgekehrt: Präsensstamm passiv gebildet, Perfektstamm aktiv (reverti = ich bin zurückgekehrt). Alle Formen, aktive wie passive, haben aktive Bedeutung. Kasten 'Geschafft!': Es gibt nun drei Arten von Verben: reguläre Verben (monēre, moneō, monuī, monitum), Deponentien (verērī, vereor, veritus sum) und Semideponentien (solēre, soleō, solitus sum).",
+   "regel": "Semideponentien sind 'halbe' Deponentien: Ein Teil ihrer Formen ist nur aktiv, der andere Teil nur passiv gebildet. Bei den meisten Semideponentien stehen die Tempora des Präsensstamms aktiv (gaudeō = ich freue mich); die Tempora des Perfektstamms werden dagegen passiv mit dem Partizip Perfekt und sum gebildet (gāvīsus sum = ich habe mich gefreut). Bei revertī ist es genau umgekehrt: Präsensstamm passiv gebildet, Perfektstamm aktiv (revertī = ich bin zurückgekehrt). Alle Formen, aktive wie passive, haben aktive Bedeutung. Kasten 'Geschafft!': Es gibt nun drei Arten von Verben: reguläre Verben (monēre, moneō, monuī, monitum), Deponentien (verērī, vereor, veritus sum) und Semideponentien (solēre, soleō, solitus sum).",
    "formen": [
     {
      "titel": "Semideponentien mit aktivem Präsensstamm und passivem Perfektstamm",
@@ -32,7 +32,7 @@
        "wagen"
       ],
       [
-       "cōnfidere, cōnfidō",
+       "cōnfīdere, cōnfīdō",
        "cōnfīsus sum",
        "vertrauen (auf)"
       ]
@@ -67,7 +67,7 @@
     },
     {
      "art": "bilden",
-     "text": "Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfidere und revertī bilden"
+     "text": "Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfīdere und revertī bilden"
     },
     {
      "art": "uebersetzen",
@@ -206,7 +206,7 @@
      "de": "Die Christen halten den Kaiserkult für eine Art Verbrechen."
     },
     {
-     "lat": "Quīdam timent, nē supplicīō afficiantur.",
+     "lat": "Quīdam timent, nē suppliciō afficiantur.",
      "de": "Einige fürchten, hingerichtet zu werden."
     }
    ],
@@ -1131,7 +1131,7 @@
    "schritt": "G2 S",
    "titel": "Konjunktiv im Nebensatz: Relativsätze",
    "seite": 168,
-   "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dignus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
+   "regel": "Relativsätze können im Lateinischen im Konjunktiv stehen und dann einen Nebensinn ausdrücken: kausal ('der ja/weil'), final ('damit/sollen'), konsekutiv ('(so)dass/zu ...'). Ein Relativsatz mit konsekutivem Nebensinn steht außerdem nach den Wendungen Sunt, quī ... (Es gibt Leute, die ...), Nōn est, quī ... / Nēmō est, quī ... (Es gibt keinen, der ...), Dīgnus est, quī ... (Er verdient, dass er .../zu ...; Er ist würdig, dass .../zu ...), Idōneus est, quī ... (Er ist geeignet dafür, dass er ...). Lerntipps: quippe ist ein Signal für einen kausalen Nebensinn; adeō, ita, sic, tālis, tam, tantus sind Signale für einen konsekutiven Nebensinn.",
    "formen": [
     {
      "titel": "Wendungen mit konsekutivem Relativsatz",
@@ -1153,7 +1153,7 @@
        "Es gibt keinen, der ..."
       ],
       [
-       "Dignus est, quī ...",
+       "Dīgnus est, quī ...",
        "Er verdient, dass er .../zu ... Er ist würdig, dass .../zu ..."
       ],
       [
@@ -1190,7 +1190,7 @@
    "voraussetzungen": [
     "Relativsätze (Indikativ), Konjunktiv im Nebensatz"
    ],
-   "unsicher": "Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dignī sunt, quī legantur' im Kasten am Seitenende."
+   "unsicher": "Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dīgnī sunt, quī legantur' im Kasten am Seitenende."
   },
   {
    "lektion": 67,

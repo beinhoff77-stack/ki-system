@@ -1,0 +1,101 @@
+601|m|Temperatur,Temperament|temperature=Temperatur;temper=Laune
+602|s|antik,Antike,Antiquariat|antique=antik;ancient=uralt
+603|s|okkupieren,Okkupation|occupy=besetzen;occupation=Beruf
+604|s|Viktor|victor=Sieger;victory=Sieg
+606|m|Turbulenz,Turbine|disturb=stören;turbulent=unruhig
+607|m|Tristesse|
+608|m|Nuntius|
+609|s|Ornament|ornament=Verzierung;adorn=schmücken
+610|m|Adjektiv|adjective=Adjektiv
+612|m|Kalamität|calamity=Katastrophe
+613|s|potent,Potenz,Potentat|potent=mächtig;potential=Möglichkeit
+615|s|dubios|doubt=zweifeln;doubtful=zweifelhaft;dubious=zweifelhaft
+616|m|Impuls|impulse=Impuls
+617|m||revenge=Rache;avenge=rächen
+618|s|Konfirmation,konfirmieren|confirm=bestätigen
+619|m|Patrizier|patrician=Patrizier
+621|m||expel=ausweisen
+622|s|Traktor,Attraktion,abstrakt,Extrakt|tractor=Traktor;attract=anziehen;extract=herausziehen;distract=ablenken
+623|m|Aurum (Au)|
+624|m|Argentinien (Silberland),Argentum (Ag)|
+625|s|komplett|complete=vollständig
+626|m|Tribüne|tribunal=Gericht
+627|m|Tribut|distribute=verteilen;contribute=beitragen;attribute=zuschreiben
+628|s|Provinz,provinziell|province=Provinz
+629|m|Sorte,sortieren,Sortiment|sort=Art, sortieren
+631|m|Tutor|tutor=Privatlehrer
+633|s|Furor,Furie,furios|fury=Wut;furious=wütend
+634|m|Paar,Parität|pair=Paar;compare=vergleichen
+639|s|Terror|terror=Schrecken
+640|s|Zirkus,Zirkel,zirka (ca.)|circle=Kreis;circus=Zirkus;circuit=Rundlauf
+642|s|Rezept,Rezeption|receive=empfangen;recipe=Rezept;receipt=Quittung
+644|s||estimate=schätzen;estimation=Schätzung
+646|m|Laudatio|
+647|s|Universum,Universität,universell|universe=Universum;university=Universität;universal=allgemein
+649|s|Sensor,sensibel,Sensation|sense=Sinn;sensitive=empfindlich|engl. sensible heißt vernünftig, nicht sensibel
+651|s|Partei,Partie,Partner,Partizip|part=Teil;party=Gruppe, Partei;partner=Partner
+652|s|solar,Solarium|solar=Sonnen-
+653|m|Karren,Karriere|car=Auto;chariot=Streitwagen
+654|s|Aerobic,aerodynamisch|air=Luft;aerial=Luft-
+655|m|Aszendent|ascend=hinaufsteigen;ascent=Aufstieg
+658|m|prekär|pray=beten;prayer=Gebet
+659|m|Repellent|repel=abwehren
+660|m||abduct=entführen
+661|m|Kur,Kurator|cure=Heilmittel;curious=neugierig;accurate=genau|engl. care (Sorge) ist nicht von cūra abgeleitet
+664|m|Fusion,konfus|fusion=Verschmelzung;confuse=verwirren;refund=zurückzahlen
+666|s|Event,eventuell|event=Ereignis;eventually=schließlich|dt. eventuell heißt vielleicht, engl. eventually heißt schließlich
+668|s|primär,Primzahl|primary=Haupt-;prime=erst, Haupt-
+670|m|Cogito (ich denke)|
+671|m|Respekt|respect=Achtung, Rücksicht
+672|s|konvertieren,Konverter|convert=umwandeln;conversion=Umwandlung
+674|m|q.e.d.|
+675|s|Requiem|quiet=ruhig, still;quit=aufhören
+676|m|Bovine|beef=Rindfleisch
+680|m||source=Quelle;surge=Welle
+682|s|Horn (verwandt),Kornett|horn=Horn (verwandt);unicorn=Einhorn;corner=Ecke
+683|m||sinister=unheimlich|engl. sinister heißt unheimlich, lat. sinister heißt links
+684|s|Ventilator,Ventil|ventilate=lüften;ventilation=Belüftung
+686|s|Kaution,Caveat|caution=Vorsicht;cautious=vorsichtig
+687|s|Crescendo|increase=zunehmen;decrease=abnehmen;crescent=Mondsichel
+692|s|Medium,Medien,Median,Mediterran|middle=Mitte (verwandt);media=Medien;medium=mittel
+695|s|Desiderat|desire=Wunsch, begehren
+696|m|Dekret|decree=Erlass
+697|s|Port|port=Hafen;airport=Flughafen
+698|m|Volleyball,Voliere|volatile=flüchtig;volley=Flugball
+699|s|Gravitation,gravierend|gravity=Schwerkraft;grave=ernst
+701|s|desertieren,Deserteur|desert=im Stich lassen;deserted=verlassen
+703|s|Konjunktion,Konjunktiv|join=verbinden;conjunction=Bindewort
+705|s|Solvenz,Resolution,absolut|solve=lösen;solution=Lösung;dissolve=auflösen
+706|m|Kadenz,Kaskade|accident=Unfall;incident=Vorfall;decay=Verfall
+707|m|Kantor,Kantate|chant=Gesang;enchant=verzaubern
+708|m|dolce (Musik),Dolce Vita|
+709|s||cruel=grausam;cruelty=Grausamkeit
+712|m|Caritas,Charity|charity=Wohltätigkeit;cherish=hegen
+713|s|Tendenz,tendieren|extend=ausdehnen;intend=beabsichtigen;tent=Zelt;tension=Spannung
+715|s|repetieren,Repetition|repeat=wiederholen;repetition=Wiederholung
+716|s||attempt=Versuch;tempt=in Versuchung führen;temptation=Versuchung
+718|m|Notiz,notorisch|notice=bemerken;note=Notiz;notorious=berüchtigt
+719|m||know=wissen, kennen (verwandt)
+720|m|Rente,Rendite|render=machen;rent=Miete
+721|s|Kondition,konditionell|condition=Zustand, Bedingung
+722|s||remain=bleiben;remainder=Rest
+723|s|Supremat|supreme=höchste, oberste
+724|s|Barbar,barbarisch|barbarian=Barbar;barbaric=barbarisch
+725|s|okkult|occult=übernatürlich, geheim
+729|m|privat,Privileg|private=privat;deprive=berauben;privacy=Privatsphäre
+736|m|Lumen,Illumination|luminous=leuchtend;illuminate=beleuchten
+737|s|oral|oral=mündlich
+740|s|navigieren,Navigation,Navi|navigate=navigieren;navigation=Navigation
+742|s|Interesse,interessant|interest=Interesse;interesting=interessant
+745|s||enemy=Feind (kommt von inimīcus)
+746|s|Benefiz,Benefizkonzert|benefit=Vorteil;beneficial=nützlich
+747|m|Appell,appellieren|appeal=Aufruf, Berufung
+750|m|permanent|permanent=dauerhaft;mansion=Villa;remain=bleiben
+751|s|Quantum,Quantität|quantity=Menge
+752|s|Komitee,Kommission|commit=begehen;committee=Komitee
+753|s|persuasiv|persuade=überreden;persuasion=Überredung
+754|s|identisch,Identität|identical=identisch;identity=Identität
+755|m|reduzieren,Reduktion|reduce=verringern
+756|s|addieren,Addition|add=hinzufügen;addition=Zusatz
+757|s|spontan|spontaneous=spontan
+758|s|Natur,natürlich|nature=Natur;natural=natürlich

@@ -1,0 +1,2546 @@
+{
+ "lektionen": [
+  {
+   "band": 1,
+   "lektion": 1,
+   "startseite": 12,
+   "seite_wortschatz_grammatik": 13,
+   "seite_wortschatzliste": 150,
+   "lernwoerter": 27,
+   "wendungen": 0,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L01-G1F",
+    "G-B1-L01-G2F",
+    "G-B1-L01-G3Fa",
+    "G-B1-L01-G3S",
+    "G-B1-L01-G3Fb",
+    "G-B1-L01-G4F"
+   ],
+   "anzahl_grammatikschritte": 6,
+   "lernziele": 16,
+   "lernziele_kann": 15,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L01-W-G1",
+    "E-B1-L01-G2",
+    "E-B1-L01-G3",
+    "E-B1-L01-G4"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 15,
+    "titel": "Hat denn keiner Zeit für Marcus?",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 1
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 2,
+   "startseite": 16,
+   "seite_wortschatz_grammatik": 17,
+   "seite_wortschatzliste": 151,
+   "lernwoerter": 23,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L02-G1F",
+    "G-B1-L02-G2F",
+    "G-B1-L02-G+S",
+    "G-B1-L02-G3F"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 12,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L02-W",
+    "E-B1-L02-G1",
+    "E-B1-L02-G2",
+    "E-B1-L02-G3"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 19,
+    "titel": "Terentia hat alles im Griff",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 0
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 3,
+   "startseite": 20,
+   "seite_wortschatz_grammatik": 21,
+   "seite_wortschatzliste": 152,
+   "lernwoerter": 22,
+   "wendungen": 1,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L03-G1F",
+    "G-B1-L03-G2F",
+    "G-B1-L03-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L03-W",
+    "E-B1-L03-G1",
+    "E-B1-L03-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 23,
+    "titel": "Unterricht am Straßenrand",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 4,
+   "startseite": 24,
+   "seite_wortschatz_grammatik": 25,
+   "seite_wortschatzliste": 153,
+   "lernwoerter": 24,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L04-G1F",
+    "G-B1-L04-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "G1",
+    "W1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L04-G1",
+    "E-B1-L04-W1",
+    "E-B1-L04-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 27,
+    "titel": "Geheimnisvolle Bücher auf dem Kapitol",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 5,
+   "startseite": 28,
+   "seite_wortschatz_grammatik": 29,
+   "seite_wortschatzliste": 154,
+   "lernwoerter": 23,
+   "wendungen": 1,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L05-G1F",
+    "G-B1-L05-G2F",
+    "G-B1-L05-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 11,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W/G",
+    "W/G"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L05-W-Ga",
+    "E-B1-L05-W-Gb"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 31,
+    "titel": "Ein Theater voller Esel",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 2
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 6,
+   "startseite": 38,
+   "seite_wortschatz_grammatik": 39,
+   "seite_wortschatzliste": 156,
+   "lernwoerter": 20,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L06-G1F",
+    "G-B1-L06-G1S",
+    "G-B1-L06-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L06-W",
+    "E-B1-L06-G1",
+    "E-B1-L06-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 41,
+    "titel": "Feuer auf dem Forum",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 7,
+   "startseite": 42,
+   "seite_wortschatz_grammatik": 43,
+   "seite_wortschatzliste": 157,
+   "lernwoerter": 23,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L07-G1F",
+    "G-B1-L07-G1S",
+    "G-B1-L07-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L07-W",
+    "E-B1-L07-G1",
+    "E-B1-L07-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 45,
+    "titel": "Verfolgungsjagden",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 8,
+   "startseite": 46,
+   "seite_wortschatz_grammatik": 47,
+   "seite_wortschatzliste": 158,
+   "lernwoerter": 21,
+   "wendungen": 9,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L08-G1F",
+    "G-B1-L08-G1S",
+    "G-B1-L08-G2S",
+    "G-B1-L08-G+F"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "G1",
+    "W1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L08-G1",
+    "E-B1-L08-W1",
+    "E-B1-L08-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 49,
+    "titel": "Einem Gladiator auf den Fersen",
+    "textaufgaben": 5,
+    "wortangaben_anzahl": 2
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 9,
+   "startseite": 50,
+   "seite_wortschatz_grammatik": 51,
+   "seite_wortschatzliste": 159,
+   "lernwoerter": 26,
+   "wendungen": 4,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L09-G1S",
+    "G-B1-L09-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 2,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L09-W-G1",
+    "E-B1-L09-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 53,
+    "titel": "In Toga auf Verbrecherjagd",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 10,
+   "startseite": 54,
+   "seite_wortschatz_grammatik": 55,
+   "seite_wortschatzliste": 160,
+   "lernwoerter": 23,
+   "wendungen": 5,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L10-G1F",
+    "G-B1-L10-G2F",
+    "G-B1-L10-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L10-W",
+    "E-B1-L10-G1",
+    "E-B1-L10-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 57,
+    "titel": "Freiheit ist nicht gleich Freiheit",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 0
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 11,
+   "startseite": 64,
+   "seite_wortschatz_grammatik": 65,
+   "seite_wortschatzliste": 162,
+   "lernwoerter": 21,
+   "wendungen": 7,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L11-G1F",
+    "G-B1-L11-G1S",
+    "G-B1-L11-G+F",
+    "G-B1-L11-G2F"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 11,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W1/G1",
+    "W2/G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L11-W1-G1",
+    "E-B1-L11-W2-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 67,
+    "titel": "Ein Kraftprotz in den Thermen",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 12,
+   "startseite": 68,
+   "seite_wortschatz_grammatik": 69,
+   "seite_wortschatzliste": 163,
+   "lernwoerter": 18,
+   "wendungen": 9,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L12-G1S",
+    "G-B1-L12-G1F",
+    "G-B1-L12-G2F",
+    "G-B1-L12-G+S"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 11,
+   "lernziele_kann": 10,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L12-W",
+    "E-B1-L12-G1",
+    "E-B1-L12-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 71,
+    "titel": "Einbrecher im Mietshaus",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 7
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 13,
+   "startseite": 72,
+   "seite_wortschatz_grammatik": 73,
+   "seite_wortschatzliste": 164,
+   "lernwoerter": 18,
+   "wendungen": 6,
+   "kastenzeilen": 9,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L13-G1F",
+    "G-B1-L13-G1S",
+    "G-B1-L13-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 3,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W1",
+    "W2",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L13-W1",
+    "E-B1-L13-W2",
+    "E-B1-L13-G1",
+    "E-B1-L13-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 75,
+    "titel": "Was Rufus und Scintilla erlebt haben",
+    "textaufgaben": 3,
+    "wortangaben_anzahl": 5
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 14,
+   "startseite": 76,
+   "seite_wortschatz_grammatik": 77,
+   "seite_wortschatzliste": 165,
+   "lernwoerter": 21,
+   "wendungen": 5,
+   "kastenzeilen": 4,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L14-G1F",
+    "G-B1-L14-G2S",
+    "G-B1-L14-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W1",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L14-W1",
+    "E-B1-L14-G1",
+    "E-B1-L14-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 79,
+    "titel": "Tante Pomponia ist sauer",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 5
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 15,
+   "startseite": 80,
+   "seite_wortschatz_grammatik": 81,
+   "seite_wortschatzliste": 166,
+   "lernwoerter": 18,
+   "wendungen": 2,
+   "kastenzeilen": 18,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L15-G1F",
+    "G-B1-L15-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 5,
+   "lernziele_kann": 4,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L15-W",
+    "E-B1-L15-G1",
+    "E-B1-L15-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 83,
+    "titel": "Auf dem Weg in eine andere Welt",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 16,
+   "startseite": 92,
+   "seite_wortschatz_grammatik": 93,
+   "seite_wortschatzliste": 168,
+   "lernwoerter": 18,
+   "wendungen": 0,
+   "kastenzeilen": 5,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L16-G1F",
+    "G-B1-L16-G1S",
+    "G-B1-L16-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L16-W",
+    "E-B1-L16-G1",
+    "E-B1-L16-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 95,
+    "titel": "Gegen den Willen der Götter",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 2
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 17,
+   "startseite": 96,
+   "seite_wortschatz_grammatik": 97,
+   "seite_wortschatzliste": 169,
+   "lernwoerter": 14,
+   "wendungen": 1,
+   "kastenzeilen": 4,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L17-G1S",
+    "G-B1-L17-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 5,
+   "lernziele_kann": 4,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L17-W",
+    "E-B1-L17-G1",
+    "E-B1-L17-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 99,
+    "titel": "Was haben die Götter gegen die Menschen?",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 18,
+   "startseite": 100,
+   "seite_wortschatz_grammatik": 101,
+   "seite_wortschatzliste": 170,
+   "lernwoerter": 17,
+   "wendungen": 1,
+   "kastenzeilen": 6,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L18-G1F",
+    "G-B1-L18-G1S",
+    "G-B1-L18-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L18-W",
+    "E-B1-L18-G1",
+    "E-B1-L18-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 103,
+    "titel": "Wer hält den Himmel?",
+    "textaufgaben": 5,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 19,
+   "startseite": 104,
+   "seite_wortschatz_grammatik": 105,
+   "seite_wortschatzliste": 171,
+   "lernwoerter": 19,
+   "wendungen": 2,
+   "kastenzeilen": 5,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L19-G1F",
+    "G-B1-L19-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L19-W",
+    "E-B1-L19-G1",
+    "E-B1-L19-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 107,
+    "titel": "Junos Hass auf Herkules",
+    "textaufgaben": 5,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 20,
+   "startseite": 108,
+   "seite_wortschatz_grammatik": 109,
+   "seite_wortschatzliste": 172,
+   "lernwoerter": 17,
+   "wendungen": 4,
+   "kastenzeilen": 5,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L20-G1F",
+    "G-B1-L20-G1S",
+    "G-B1-L20-G2F",
+    "G-B1-L20-G2S",
+    "G-B1-L20-G3S"
+   ],
+   "anzahl_grammatikschritte": 5,
+   "lernziele": 12,
+   "lernziele_kann": 11,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W1/G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L20-W1-G1",
+    "E-B1-L20-G2",
+    "E-B1-L20-G3"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 111,
+    "titel": "Die verletzte Venus",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 0
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 21,
+   "startseite": 112,
+   "seite_wortschatz_grammatik": 113,
+   "seite_wortschatzliste": 173,
+   "lernwoerter": 18,
+   "wendungen": 3,
+   "kastenzeilen": 2,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L21-G1F",
+    "G-B1-L21-G2F",
+    "G-B1-L21-G3S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L21-W-G1",
+    "E-B1-L21-G2",
+    "E-B1-L21-G3"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 115,
+    "titel": "Wenn Menschen Schweine werden",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 7
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 22,
+   "startseite": 124,
+   "seite_wortschatz_grammatik": 125,
+   "seite_wortschatzliste": 175,
+   "lernwoerter": 9,
+   "wendungen": 12,
+   "kastenzeilen": 2,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L22-G1F",
+    "G-B1-L22-G1S",
+    "G-B1-L22-G2S",
+    "G-B1-L22-G3S"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L22-W",
+    "E-B1-L22-G1",
+    "E-B1-L22-G2",
+    "E-B1-L22-G3"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 127,
+    "titel": "Erfüllt Aeneas den Willen der Götter?",
+    "textaufgaben": 4,
+    "wortangaben_anzahl": 2
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 23,
+   "startseite": 128,
+   "seite_wortschatz_grammatik": 129,
+   "seite_wortschatzliste": 176,
+   "lernwoerter": 10,
+   "wendungen": 5,
+   "kastenzeilen": 2,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L23-G1F",
+    "G-B1-L23-G1S",
+    "G-B1-L23-G2F",
+    "G-B1-L23-G3S"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L23-W",
+    "E-B1-L23-G1",
+    "E-B1-L23-G2",
+    "E-B1-L23-G3"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 131,
+    "titel": "Aeneas im Reich der Schatten",
+    "textaufgaben": 5,
+    "wortangaben_anzahl": 3
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 24,
+   "startseite": 132,
+   "seite_wortschatz_grammatik": 133,
+   "seite_wortschatzliste": 176,
+   "lernwoerter": 6,
+   "wendungen": 2,
+   "kastenzeilen": 1,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B1-L24-G1S",
+    "G-B1-L24-G2F",
+    "G-B1-L24-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 6,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W1/G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B1-L24-W1-G1",
+    "E-B1-L24-G2"
+   ],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 135,
+    "titel": "Warum Rom nicht Remora heißt",
+    "textaufgaben": 6,
+    "wortangaben_anzahl": 4
+   }
+  },
+  {
+   "band": 1,
+   "lektion": 25,
+   "startseite": 144,
+   "seite_wortschatz_grammatik": null,
+   "seite_wortschatzliste": null,
+   "lernwoerter": 0,
+   "wendungen": 0,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 9,
+   "grammatikschritte": [],
+   "anzahl_grammatikschritte": 0,
+   "lernziele": 0,
+   "lernziele_kann": 0,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 0,
+   "textaufgaben_unnummeriert": 2,
+   "einfuehrungsabschnitte": 0,
+   "einfuehrung_kennungen": [],
+   "einfuehrung_ids": [],
+   "einstiegsseite_vorhanden": true,
+   "lesetext": {
+    "seite": 147,
+    "titel": "Auf der Flucht vor dem Vulkan",
+    "textaufgaben": 2,
+    "wortangaben_anzahl": 4
+   },
+   "seiten_wortangaben": [
+    144,
+    146,
+    147
+   ]
+  },
+  {
+   "band": 2,
+   "lektion": 26,
+   "startseite": 12,
+   "seite_wortschatz_grammatik": 13,
+   "seite_wortschatzliste": 154,
+   "lernwoerter": 23,
+   "wendungen": 12,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L26-G1F",
+    "G-B2-L26-G2F",
+    "G-B2-L26-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 12,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 7,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W1/G1",
+    "W2/G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L26-W1-G1",
+    "E-B2-L26-W2-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 27,
+   "startseite": 16,
+   "seite_wortschatz_grammatik": 17,
+   "seite_wortschatzliste": 155,
+   "lernwoerter": 21,
+   "wendungen": 5,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L27-G1Sa",
+    "G-B2-L27-G1F",
+    "G-B2-L27-G1Sb",
+    "G-B2-L27-G2F",
+    "G-B2-L27-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 5,
+   "lernziele": 13,
+   "lernziele_kann": 12,
+   "uebungen": 12,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L27-W",
+    "E-B2-L27-G1",
+    "E-B2-L27-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 28,
+   "startseite": 20,
+   "seite_wortschatz_grammatik": 21,
+   "seite_wortschatzliste": 156,
+   "lernwoerter": 22,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L28-G1F",
+    "G-B2-L28-G2F",
+    "G-B2-L28-G2S",
+    "G-B2-L28-G+S"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 13,
+   "lernziele_kann": 12,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 6,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L28-W",
+    "E-B2-L28-G1",
+    "E-B2-L28-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 29,
+   "startseite": 24,
+   "seite_wortschatz_grammatik": 25,
+   "seite_wortschatzliste": 157,
+   "lernwoerter": 20,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L29-G1S",
+    "G-B2-L29-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L29-W",
+    "E-B2-L29-G1",
+    "E-B2-L29-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 30,
+   "startseite": 28,
+   "seite_wortschatz_grammatik": 29,
+   "seite_wortschatzliste": 158,
+   "lernwoerter": 18,
+   "wendungen": 1,
+   "kastenzeilen": 16,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L30-G1F",
+    "G-B2-L30-G2F",
+    "G-B2-L30-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 11,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L30-W",
+    "E-B2-L30-G1",
+    "E-B2-L30-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 31,
+   "startseite": 40,
+   "seite_wortschatz_grammatik": 41,
+   "seite_wortschatzliste": 160,
+   "lernwoerter": 18,
+   "wendungen": 1,
+   "kastenzeilen": 12,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L31-G1F",
+    "G-B2-L31-G1S",
+    "G-B2-L31-GESCHAFFT",
+    "G-B2-L31-G2F"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 11,
+   "lernziele_kann": 10,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W1",
+    "G1",
+    "W2/G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L31-W1",
+    "E-B2-L31-G1",
+    "E-B2-L31-W2-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 32,
+   "startseite": 44,
+   "seite_wortschatz_grammatik": 45,
+   "seite_wortschatzliste": 161,
+   "lernwoerter": 18,
+   "wendungen": 2,
+   "kastenzeilen": 9,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L32-G1S",
+    "G-B2-L32-G2S",
+    "G-B2-L32-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L32-W",
+    "E-B2-L32-G1",
+    "E-B2-L32-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 33,
+   "startseite": 48,
+   "seite_wortschatz_grammatik": 49,
+   "seite_wortschatzliste": 162,
+   "lernwoerter": 18,
+   "wendungen": 3,
+   "kastenzeilen": 9,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L33-G1F",
+    "G-B2-L33-G1S",
+    "G-B2-L33-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L33-W",
+    "E-B2-L33-G1",
+    "E-B2-L33-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 34,
+   "startseite": 52,
+   "seite_wortschatz_grammatik": 53,
+   "seite_wortschatzliste": 163,
+   "lernwoerter": 20,
+   "wendungen": 6,
+   "kastenzeilen": 6,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L34-G1S",
+    "G-B2-L34-G2S",
+    "G-B2-L34-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L34-W",
+    "E-B2-L34-G1",
+    "E-B2-L34-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 35,
+   "startseite": 56,
+   "seite_wortschatz_grammatik": 57,
+   "seite_wortschatzliste": 164,
+   "lernwoerter": 19,
+   "wendungen": 4,
+   "kastenzeilen": 10,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L35-WHF",
+    "G-B2-L35-GS"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "WH",
+    "G"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L35-W",
+    "E-B2-L35-WH",
+    "E-B2-L35-G"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 36,
+   "startseite": 68,
+   "seite_wortschatz_grammatik": 69,
+   "seite_wortschatzliste": 166,
+   "lernwoerter": 18,
+   "wendungen": 4,
+   "kastenzeilen": 8,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L36-G1S",
+    "G-B2-L36-G1F",
+    "G-B2-L36-G2S",
+    "G-B2-L36-G2F"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 13,
+   "lernziele_kann": 12,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L36-W",
+    "E-B2-L36-G1",
+    "E-B2-L36-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 37,
+   "startseite": 72,
+   "seite_wortschatz_grammatik": 73,
+   "seite_wortschatzliste": 167,
+   "lernwoerter": 20,
+   "wendungen": 10,
+   "kastenzeilen": 7,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L37-G1S",
+    "G-B2-L37-G2S",
+    "G-B2-L37-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 6,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L37-W",
+    "E-B2-L37-G1",
+    "E-B2-L37-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 38,
+   "startseite": 76,
+   "seite_wortschatz_grammatik": 77,
+   "seite_wortschatzliste": 168,
+   "lernwoerter": 22,
+   "wendungen": 3,
+   "kastenzeilen": 6,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L38-G1S",
+    "G-B2-L38-GESCHAFFTa",
+    "G-B2-L38-G2S",
+    "G-B2-L38-GESCHAFFTb"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 6,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L38-W",
+    "E-B2-L38-G1",
+    "E-B2-L38-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 39,
+   "startseite": 80,
+   "seite_wortschatz_grammatik": 81,
+   "seite_wortschatzliste": 169,
+   "lernwoerter": 18,
+   "wendungen": 4,
+   "kastenzeilen": 3,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L39-G1S",
+    "G-B2-L39-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L39-W",
+    "E-B2-L39-G1",
+    "E-B2-L39-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 40,
+   "startseite": 92,
+   "seite_wortschatz_grammatik": 93,
+   "seite_wortschatzliste": 171,
+   "lernwoerter": 22,
+   "wendungen": 9,
+   "kastenzeilen": 3,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L40-G1S",
+    "G-B2-L40-G1F",
+    "G-B2-L40-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L40-W",
+    "E-B2-L40-G1",
+    "E-B2-L40-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 41,
+   "startseite": 96,
+   "seite_wortschatz_grammatik": 97,
+   "seite_wortschatzliste": 172,
+   "lernwoerter": 20,
+   "wendungen": 7,
+   "kastenzeilen": 2,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L41-G1F",
+    "G-B2-L41-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W1",
+    "W2",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L41-W1",
+    "E-B2-L41-W2",
+    "E-B2-L41-G1",
+    "E-B2-L41-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 42,
+   "startseite": 100,
+   "seite_wortschatz_grammatik": 101,
+   "seite_wortschatzliste": 173,
+   "lernwoerter": 16,
+   "wendungen": 3,
+   "kastenzeilen": 3,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L42-G1S",
+    "G-B2-L42-G2S",
+    "G-B2-L42-G3S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "G1",
+    "G2",
+    "W/G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L42-G1",
+    "E-B2-L42-G2",
+    "E-B2-L42-W-G3"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 43,
+   "startseite": 110,
+   "seite_wortschatz_grammatik": 111,
+   "seite_wortschatzliste": 175,
+   "lernwoerter": 18,
+   "wendungen": 4,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L43-WHF",
+    "G-B2-L43-WHS",
+    "G-B2-L43-GS"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "WH",
+    "G"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L43-W",
+    "E-B2-L43-WH",
+    "E-B2-L43-G"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 44,
+   "startseite": 114,
+   "seite_wortschatz_grammatik": 115,
+   "seite_wortschatzliste": 176,
+   "lernwoerter": 15,
+   "wendungen": 3,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L44-G1S",
+    "G-B2-L44-G2S",
+    "G-B2-L44-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L44-W",
+    "E-B2-L44-G1",
+    "E-B2-L44-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 45,
+   "startseite": 124,
+   "seite_wortschatz_grammatik": 125,
+   "seite_wortschatzliste": 178,
+   "lernwoerter": 13,
+   "wendungen": 0,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L45-G1S",
+    "G-B2-L45-G1F",
+    "G-B2-L45-G2Sa",
+    "G-B2-L45-G2F",
+    "G-B2-L45-GESCHAFFT",
+    "G-B2-L45-G2Sb"
+   ],
+   "anzahl_grammatikschritte": 6,
+   "lernziele": 16,
+   "lernziele_kann": 15,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L45-W",
+    "E-B2-L45-G1",
+    "E-B2-L45-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 46,
+   "startseite": 128,
+   "seite_wortschatz_grammatik": 129,
+   "seite_wortschatzliste": 179,
+   "lernwoerter": 21,
+   "wendungen": 2,
+   "kastenzeilen": 3,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L46-G1F",
+    "G-B2-L46-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 4,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W1/G1",
+    "W2/G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L46-W1-G1",
+    "E-B2-L46-W2-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 47,
+   "startseite": 132,
+   "seite_wortschatz_grammatik": 133,
+   "seite_wortschatzliste": 180,
+   "lernwoerter": 17,
+   "wendungen": 14,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L47-G1S",
+    "G-B2-L47-G1F",
+    "G-B2-L47-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 6,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L47-W",
+    "E-B2-L47-G1",
+    "E-B2-L47-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 48,
+   "startseite": 136,
+   "seite_wortschatz_grammatik": 137,
+   "seite_wortschatzliste": 181,
+   "lernwoerter": 15,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L48-WH1S",
+    "G-B2-L48-WH2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 6,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "WH1",
+    "WH2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L48-W",
+    "E-B2-L48-WH1",
+    "E-B2-L48-WH2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 49,
+   "startseite": 140,
+   "seite_wortschatz_grammatik": 141,
+   "seite_wortschatzliste": 182,
+   "lernwoerter": 17,
+   "wendungen": 9,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L49-G1F",
+    "G-B2-L49-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 2,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L49-W-G1",
+    "E-B2-L49-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 2,
+   "lektion": 50,
+   "startseite": 144,
+   "seite_wortschatz_grammatik": 145,
+   "seite_wortschatzliste": 183,
+   "lernwoerter": 15,
+   "wendungen": 4,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B2-L50-WH1F",
+    "G-B2-L50-WH2F",
+    "G-B2-L50-WH2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 6,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 5,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "WH1",
+    "WH2"
+   ],
+   "einfuehrung_ids": [
+    "E-B2-L50-W",
+    "E-B2-L50-WH1",
+    "E-B2-L50-WH2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 51,
+   "startseite": 10,
+   "seite_wortschatz_grammatik": 11,
+   "seite_wortschatzliste": 112,
+   "lernwoerter": 18,
+   "wendungen": 5,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L51-G1F",
+    "G-B3-L51-G1S",
+    "G-B3-L51-G2Fa",
+    "G-B3-L51-G2Fb"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 11,
+   "lernziele_kann": 10,
+   "uebungen": 10,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 3,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L51-W",
+    "E-B3-L51-G1",
+    "E-B3-L51-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 52,
+   "startseite": 14,
+   "seite_wortschatz_grammatik": 15,
+   "seite_wortschatzliste": 113,
+   "lernwoerter": 19,
+   "wendungen": 7,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L52-G1F",
+    "G-B3-L52-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L52-W",
+    "E-B3-L52-G1",
+    "E-B3-L52-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 53,
+   "startseite": 18,
+   "seite_wortschatz_grammatik": 19,
+   "seite_wortschatzliste": 114,
+   "lernwoerter": 20,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L53-GS-F",
+    "G-B3-L53-WHF",
+    "G-B3-L53-WHS"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G",
+    "WH"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L53-W",
+    "E-B3-L53-G",
+    "E-B3-L53-WH"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 54,
+   "startseite": 22,
+   "seite_wortschatz_grammatik": 23,
+   "seite_wortschatzliste": 115,
+   "lernwoerter": 19,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L54-G1F",
+    "G-B3-L54-G1S",
+    "G-B3-L54-G2F",
+    "G-B3-L54-G3S"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 10,
+   "lernziele_kann": 9,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 4,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L54-W",
+    "E-B3-L54-G1",
+    "E-B3-L54-G2",
+    "E-B3-L54-G3"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 55,
+   "startseite": 34,
+   "seite_wortschatz_grammatik": 35,
+   "seite_wortschatzliste": 117,
+   "lernwoerter": 22,
+   "wendungen": 7,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L55-G1F",
+    "G-B3-L55-G1S",
+    "G-B3-L55-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L55-W",
+    "E-B3-L55-G1",
+    "E-B3-L55-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 56,
+   "startseite": 38,
+   "seite_wortschatz_grammatik": 39,
+   "seite_wortschatzliste": 118,
+   "lernwoerter": 23,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L56-G1S",
+    "G-B3-L56-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 5,
+   "lernziele_kann": 4,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L56-W",
+    "E-B3-L56-G1",
+    "E-B3-L56-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 57,
+   "startseite": 42,
+   "seite_wortschatz_grammatik": 43,
+   "seite_wortschatzliste": 119,
+   "lernwoerter": 23,
+   "wendungen": 6,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L57-G1S",
+    "G-B3-L57-G2S",
+    "G-B3-L57-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L57-W",
+    "E-B3-L57-G1",
+    "E-B3-L57-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 58,
+   "startseite": 46,
+   "seite_wortschatz_grammatik": 47,
+   "seite_wortschatzliste": 120,
+   "lernwoerter": 24,
+   "wendungen": 8,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L58-G1F",
+    "G-B3-L58-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 9,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L58-W-G1",
+    "E-B3-L58-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 59,
+   "startseite": 58,
+   "seite_wortschatz_grammatik": 59,
+   "seite_wortschatzliste": 122,
+   "lernwoerter": 20,
+   "wendungen": 3,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L59-G1F",
+    "G-B3-L59-G2F"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 2,
+   "einfuehrung_kennungen": [
+    "W/G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L59-W-G1",
+    "E-B3-L59-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 60,
+   "startseite": 62,
+   "seite_wortschatz_grammatik": 63,
+   "seite_wortschatzliste": 123,
+   "lernwoerter": 25,
+   "wendungen": 3,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L60-G1F",
+    "G-B3-L60-G2S",
+    "G-B3-L60-G2F"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L60-W",
+    "E-B3-L60-G1",
+    "E-B3-L60-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 61,
+   "startseite": 66,
+   "seite_wortschatz_grammatik": 67,
+   "seite_wortschatzliste": 124,
+   "lernwoerter": 18,
+   "wendungen": 3,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L61-WHS",
+    "G-B3-L61-G1S",
+    "G-B3-L61-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 7,
+   "lernziele_kann": 6,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 4,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 5,
+   "einfuehrung_kennungen": [
+    "W1",
+    "W2",
+    "WH",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L61-W1",
+    "E-B3-L61-W2",
+    "E-B3-L61-WH",
+    "E-B3-L61-G1",
+    "E-B3-L61-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 62,
+   "startseite": 70,
+   "seite_wortschatz_grammatik": 71,
+   "seite_wortschatzliste": 125,
+   "lernwoerter": 22,
+   "wendungen": 4,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L62-WHF",
+    "G-B3-L62-WHS",
+    "G-B3-L62-GF",
+    "G-B3-L62-GS"
+   ],
+   "anzahl_grammatikschritte": 4,
+   "lernziele": 9,
+   "lernziele_kann": 8,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "WH",
+    "G"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L62-W",
+    "E-B3-L62-WH",
+    "E-B3-L62-G"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 63,
+   "startseite": 74,
+   "seite_wortschatz_grammatik": 75,
+   "seite_wortschatzliste": 126,
+   "lernwoerter": 21,
+   "wendungen": 1,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L63-G1S",
+    "G-B3-L63-GESCHAFFT",
+    "G-B3-L63-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L63-W",
+    "E-B3-L63-G1",
+    "E-B3-L63-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 64,
+   "startseite": 86,
+   "seite_wortschatz_grammatik": 87,
+   "seite_wortschatzliste": 128,
+   "lernwoerter": 18,
+   "wendungen": 3,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L64-G1F",
+    "G-B3-L64-G1S",
+    "G-B3-L64-G2S"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 8,
+   "lernziele_kann": 7,
+   "uebungen": 8,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L64-W",
+    "E-B3-L64-G1",
+    "E-B3-L64-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 65,
+   "startseite": 90,
+   "seite_wortschatz_grammatik": 91,
+   "seite_wortschatzliste": 129,
+   "lernwoerter": 22,
+   "wendungen": 2,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L65-G1F",
+    "G-B3-L65-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 5,
+   "lernziele_kann": 4,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L65-W",
+    "E-B3-L65-G1",
+    "E-B3-L65-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 66,
+   "startseite": 94,
+   "seite_wortschatz_grammatik": 95,
+   "seite_wortschatzliste": 130,
+   "lernwoerter": 18,
+   "wendungen": 4,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L66-G1F",
+    "G-B3-L66-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L66-W",
+    "E-B3-L66-G1",
+    "E-B3-L66-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 67,
+   "startseite": 98,
+   "seite_wortschatz_grammatik": 99,
+   "seite_wortschatzliste": 131,
+   "lernwoerter": 19,
+   "wendungen": 8,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L67-G1S",
+    "G-B3-L67-G2S",
+    "G-B3-L67-GESCHAFFT"
+   ],
+   "anzahl_grammatikschritte": 3,
+   "lernziele": 6,
+   "lernziele_kann": 5,
+   "uebungen": 6,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L67-W",
+    "E-B3-L67-G1",
+    "E-B3-L67-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  },
+  {
+   "band": 3,
+   "lektion": 68,
+   "startseite": 102,
+   "seite_wortschatz_grammatik": 103,
+   "seite_wortschatzliste": 132,
+   "lernwoerter": 20,
+   "wendungen": 0,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "grammatikschritte": [
+    "G-B3-L68-G1S",
+    "G-B3-L68-G2S"
+   ],
+   "anzahl_grammatikschritte": 2,
+   "lernziele": 5,
+   "lernziele_kann": 4,
+   "uebungen": 7,
+   "uebungen_mit_ziel_kandidat": 3,
+   "textaufgaben_unnummeriert": 1,
+   "einfuehrungsabschnitte": 3,
+   "einfuehrung_kennungen": [
+    "W",
+    "G1",
+    "G2"
+   ],
+   "einfuehrung_ids": [
+    "E-B3-L68-W",
+    "E-B3-L68-G1",
+    "E-B3-L68-G2"
+   ],
+   "einstiegsseite_vorhanden": true
+  }
+ ],
+ "baende": {
+  "1": {
+   "lektionen": 25,
+   "lernwoerter": 456,
+   "wendungen": 91,
+   "kastenzeilen": 63,
+   "wortangaben_lektuere": 9,
+   "woerter_gesamt": 619,
+   "grammatikschritte": 78,
+   "lernziele_kann": 177,
+   "kann_helfer": 177,
+   "kann_chatgpt": 0,
+   "wortschatz_ziele": 24,
+   "uebungen_lektionen": 227,
+   "uebungen_zwischenabschnitte": 186,
+   "uebungen_gesamt": 413,
+   "uebungen_lektionsuebung": 227,
+   "uebungen_zwischen_uebung": 79,
+   "uebungen_sach_oder_textaufgabe": 107,
+   "lektionsuebungen_mit_ziel_kandidat": 76,
+   "lektionsuebungen_mit_schritt_kandidat": 55,
+   "zwischenabschnitte": 29,
+   "einfuehrungen": 73,
+   "einstiege": 25,
+   "formentabellen": 19,
+   "stammformenzeilen": 109,
+   "formen_quelle": "band1/formen/band1_formen_buch_konsens.json"
+  },
+  "2": {
+   "lektionen": 25,
+   "lernwoerter": 464,
+   "wendungen": 124,
+   "kastenzeilen": 97,
+   "wortangaben_lektuere": 0,
+   "woerter_gesamt": 685,
+   "grammatikschritte": 77,
+   "lernziele_kann": 211,
+   "kann_helfer": 156,
+   "kann_chatgpt": 55,
+   "wortschatz_ziele": 25,
+   "uebungen_lektionen": 205,
+   "uebungen_zwischenabschnitte": 73,
+   "uebungen_gesamt": 278,
+   "uebungen_lektionsuebung": 205,
+   "uebungen_zwischen_uebung": 73,
+   "uebungen_sach_oder_textaufgabe": 0,
+   "lektionsuebungen_mit_ziel_kandidat": 76,
+   "lektionsuebungen_mit_schritt_kandidat": 52,
+   "zwischenabschnitte": 6,
+   "einfuehrungen": 73,
+   "einstiege": 25,
+   "formentabellen": 56,
+   "stammformenzeilen": 232,
+   "formen_quelle": "band2/formen/band2_formen_buch_konsens.json"
+  },
+  "3": {
+   "lektionen": 18,
+   "lernwoerter": 371,
+   "wendungen": 78,
+   "kastenzeilen": 0,
+   "wortangaben_lektuere": 0,
+   "woerter_gesamt": 449,
+   "grammatikschritte": 50,
+   "lernziele_kann": 108,
+   "kann_helfer": 108,
+   "kann_chatgpt": 0,
+   "wortschatz_ziele": 18,
+   "uebungen_lektionen": 137,
+   "uebungen_zwischenabschnitte": 58,
+   "uebungen_gesamt": 195,
+   "uebungen_lektionsuebung": 137,
+   "uebungen_zwischen_uebung": 58,
+   "uebungen_sach_oder_textaufgabe": 0,
+   "lektionsuebungen_mit_ziel_kandidat": 56,
+   "lektionsuebungen_mit_schritt_kandidat": 38,
+   "zwischenabschnitte": 4,
+   "einfuehrungen": 55,
+   "einstiege": 18,
+   "formentabellen": 38,
+   "stammformenzeilen": 335,
+   "formen_quelle": "band3/formen/band3_formen_buch_konsens.json"
+  }
+ }
+}

@@ -2144,11 +2144,11 @@
      "titel": "Einbrecher im Mietshaus",
      "seite": 71,
      "textsorte": "Szenische Erzählung mit Dialog und Plan",
-     "inhalt": "Scintilla und Rufus stehen vor Cratinus' Wohnung, als eine Nachbarin sie anspricht und für Verwandte hält, weil Rufus als Neffe von Cratinus gilt. Die Frau öffnet die Wohnung mit ihrem Schlüssel und geht ihrem Mann entgegen, den sie hört. In der Kammer finden die Kinder eine Truhe mit vielen Waffen, die keine Gladiatorenwaffen sind. Rufus und Scintilla folgern, dass Cratinus Verbrechen vorbereitet; sie wollen zuverlässige Männer holen, um ihn festzusetzen. Da hört Rufus Cratinus' Stimme.",
+     "inhalt": "Scintilla und Rufus stehen vor Cratinus' Wohnung, als die Nachbarin Fannia sie anspricht und für Verwandte hält, weil Rufus als Neffe von Cratinus gilt. Die Frau öffnet die Wohnung mit ihrem Schlüssel und geht ihrem Mann entgegen, den sie hört. In der Kammer finden die Kinder eine Truhe mit vielen Waffen, die keine Gladiatorenwaffen sind. Rufus und Scintilla folgern, dass Cratinus Verbrechen vorbereitet; sie wollen zuverlässige Männer holen, um ihn festzusetzen. Da hört Rufus Cratinus' Stimme.",
      "personen": [
       "Scintilla",
       "Rufus",
-      "Mulier (Nachbarin)",
+      "Mulier (Nachbarin, laut Vorspann Fannia)",
       "Cratinus (nur Stimme)",
       "Ehemann der Nachbarin (nur Stimme)"
      ],
@@ -2305,7 +2305,7 @@
      "titel": "Was Rufus und Scintilla erlebt haben",
      "seite": 75,
      "textsorte": "Szenischer Dialog mit Rede und Gegenrede, dann Erzählung",
-     "inhalt": "Marcus und Quintus fragen Rufus und Scintilla, wie sie Cratinus entkommen sind. Die beiden berichten, Cratinus sei sofort aus den Thermen nach Hause geeilt, eine Frau habe Rufus aufgehalten und so sei die Flucht geglückt. Marcus will dem Vater alles erzählen; Quintus mahnt zu warten, weil noch viele Klienten da sind. Als diese gegangen sind, berichten die Freunde Cicero. Er lobt ihre Hilfe für Rom, kann Cratinus aber mangels Beweisen noch nicht überführen, und nimmt Tiro mit, um eine Rede vorzubereiten.",
+     "inhalt": "Marcus und Quintus fragen Rufus und Scintilla, wie sie Cratinus entkommen sind. Die beiden berichten, Cratinus sei sofort aus den Thermen nach Hause geeilt, eine Frau habe Rufus aufgehalten und so sei die Flucht geglückt. Marcus will dem Vater alles erzählen; Quintus mahnt zu warten, weil noch viele Klienten da sind. Als diese gegangen sind, berichten die Freunde Cicero. Er tadelt zuerst, dass sie sich in Gefahr gebracht haben, lobt dann aber ihre Hilfe für Rom, kann Cratinus mangels Beweisen aber noch nicht überführen, und nimmt Tiro mit, um eine Rede vorzubereiten.",
      "personen": [
       "Marcus",
       "Quintus",
@@ -2494,12 +2494,12 @@
      "titel": "Tante Pomponia ist sauer",
      "seite": 79,
      "textsorte": "Dialog / szenische Erzählung",
-     "inhalt": "Marcus und seine Eltern kommen auf das Landgut von Quintus' Vater Tullius, wo das Floralienfest vorbereitet wird. Pomponia, Tullius' Frau, lehnt es ab, mit den Gästen zu essen, und erklärt, sie fühle sich als Gast, nicht als Hausherrin. Tullius erklärt, er habe den Sklaven das Essen anbefohlen, doch es habe ihr nicht gepasst. Cicero versucht zu vermitteln und erinnert daran, dass auch Götter streiten, was Marcus zu einem peinlichen Versprecher bringt. Tullius ermahnt zum Schweigen und zum Feiern.",
+     "inhalt": "Marcus und seine Eltern kommen auf das Landgut von Quintus' Vater Tullius, wo das Floralienfest vorbereitet wird. Pomponia, Tullius' Frau, lehnt es ab, mit den Gästen zu essen, und erklärt, sie fühle sich als Gast, nicht als Hausherrin. Die Stelle „Nōs mātrōnae domī dominae esse volumus, nōn hospitēs!“ spricht nicht Pomponia, sondern Terentia; sie redet damit für die Matronen. Tullius erklärt, er habe den Sklaven das Essen anbefohlen, doch es habe ihr nicht gepasst. Cicero versucht zu vermitteln und erinnert daran, dass auch Götter streiten, was Marcus zu einem peinlichen Versprecher bringt. Tullius ermahnt zum Schweigen und zum Feiern.",
      "personen": [
       "Pomponia (Tante)",
       "Tullius (Onkel)",
       "Marcus",
-      "Terentia",
+      "Terentia (spricht für die Matronen, Z. 11-12)",
       "Cicero",
       "Sklaven (erwähnt)"
      ],
@@ -2875,7 +2875,7 @@
      "titel": "Gegen den Willen der Götter",
      "seite": 95,
      "textsorte": "Mythenerzählung mit Rede und Gegenrede",
-     "inhalt": "Menschen hatten schon Kleidung, Häuser, Felder und Vieh, aber lebten elend und ohne Feuer, das Jupiter ihnen verweigerte. Prometheus raubte das Feuer vom Himmel und lehrte die Menschen, es zu bewahren. Jupiter ruft ihn zur Rede und lässt sich vom Sohn Vulcanus helfen. Die Götter wollen die Menschen bestrafen, Vulcanus formt aus Erde eine Frau, Minerva, Venus und Merkur geben ihr Gaben, sie heißt Pandora und trägt ein Gefäß voller Übel. Epimetheus durchschaut die List nicht, das Gefäß wird geöffnet.",
+     "inhalt": "Menschen hatten schon Kleidung, Häuser, Felder und Vieh, aber lebten elend und ohne Feuer, das Jupiter ihnen verweigerte. Prometheus raubte das Feuer vom Himmel und lehrte die Menschen, es zu bewahren. Jupiter ruft ihn zur Rede und befiehlt dem Sohn Vulcanus, Prometheus zu fesseln. Die Götter wollen die Menschen bestrafen, Vulcanus formt aus Erde eine Frau, Minerva, Venus und Merkur geben ihr Gaben, sie heißt Pandora und trägt ein Gefäß voller Übel. Epimetheus durchschaut die List nicht und öffnet das Gefäß.",
      "personen": [
       "Menschen",
       "Prometheus",

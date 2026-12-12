@@ -1,0 +1,96 @@
+{
+ "stand": "2026-12-12",
+ "methode": "WebSearch+WebFetch (Zusammenfassungen); Chrome nicht benutzt; keine Aufgabentexte",
+ "abschnitt1_muster_illustrierend": {
+  "status": "nicht bearbeitet (technische Sperre)",
+  "gruende": [
+   "lehrplanplus sixcms/media.php: WebFetch robots_disallowed",
+   "keine Suchtreffer fuer Musterschulaufgabe/Illustrierende Aufgaben Jgst 6-8 L2",
+   "Fachlehrplan-Seiten zeigen nur Anzahl Servicematerialien: L5 [3,7,1,5,10,4]; L6 L2 [4,7,5,11,1,4]; L7 L2 [4,6,2,9,4]"
+  ],
+  "nicht_jgst_6_8_gefunden": [
+   "IlluPA Abitur",
+   "ILV-Repetitorien Jgst 11",
+   "ISB Kompetenzorientierte Aufgabenbeispiele 2010/11"
+  ]
+ },
+ "abschnitt2_quellen": [
+  {
+   "name": "KMS Weiterentwicklung altsprachl. Unterricht + Schulaufgabenrichtlinien",
+   "datum": "2017-02-09",
+   "az": "V.3-BS5402.7/31/5",
+   "link": "https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/WeiterentwicklungAltsprachenLPPlus.pdf",
+   "amtlich": true,
+   "zugriff": "nur Suchausschnitt",
+   "inhalt": "zweigeteilt A/B; Uebersetzung 3- bzw. 2-fach; Sperrklausel Anlage 4; B mit zusaetzlichem Text (ne bis in idem), mind. 2/3 der BE in B auf Text (Bezug unsicher); moderate gestaffelte Zeitverlaengerung fuer B; Operatorenliste; Beispiele im mebis-Fachforum"
+  },
+  {
+   "name": "KMS Jgst 11 Latein G9 mit Anlage Richtlinien LPPLUS",
+   "datum": "nicht gesehen",
+   "az": "verweist auf V.3-BS5402.7/31/5",
+   "link": "https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/Jgst_11_Latein_G9_mit_Anlage.pdf",
+   "amtlich": true,
+   "zugriff": "nur Suchausschnitt",
+   "inhalt": "3:1 (Spracherwerb), 2:1 (9/10), 1:1 (ab 11); Regelungen Jgst 5/6-10 unveraendert"
+  },
+  {
+   "name": "KMS Abitur/Schulaufgaben Qualifikationsphase, Anlage 3 Richtlinien Jg. 5-13",
+   "datum": "2023-07-31",
+   "az": "V.3-BS5402.7/135/1",
+   "link": "https://www.gymnasiale-oberstufe.bayern.de/download/4-23-12/KMS_Abitur_L_Gr_G9_mit_Anlagen%20%281%29.pdf",
+   "amtlich": true,
+   "zugriff": "nur Suchausschnitt; Tabelle Jgst 6-8 nicht lesbar"
+  },
+  {
+   "name": "ISB Kontaktbrief Latein 2025",
+   "datum": "2025-07",
+   "link": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Kontaktbriefe/Latein/kontaktbrief_latein_2025.pdf",
+   "amtlich": true,
+   "zugriff": "gelesen",
+   "inhalt": "nennt KMS 2023-07-31, 2025-07-08 (VI.3-BS5402.7/159/1), 2025-04-02 (VI.5-BS5402.0/57/1 Jahrgangsstufentest); keine Angaben Jgst 5-10 Schulaufgaben"
+  },
+  {
+   "name": "Schulseiten (Selb, Prien, Hans-Sachs, Herzogenaurach, Descartes ND)",
+   "amtlich": false,
+   "inhalt": "Tabelle 6: 4 SA, 40-45 Min, ca. 60 LW; 7/8: 4 SA, 45-55 Min, ca. 70 LW; 3:1; 9/10: 3 SA, 2:1 Sperrklausel; B: Sprache max 1/3; B-Text bekannt ohne Uebersetzung (Jgst 6-8); Selb: B 12 BE, 2er-Buendelung, 10,5 BE = Note 1; Prien: Fehlersprung 2,5-4,5, Note 4 ab 40-50 % BE, Anfangsjahr 60 %"
+  }
+ ],
+ "fehlerbewertung_bayern_6_8": "nicht belegt (Fehlerarten, ganze/halbe, Wiederholungsfehler, Auslassungen)",
+ "begriffe": {
+  "Sperrklausel": "ab Jgst 9: Gesamtnote ausreichend nur wenn Uebersetzung mind. mangelhaft (Schulseiten)",
+  "2er_Buendelung": "keine Quelle erklaert; eigene Ableitung: 12 BE / 6 Noten = 2 BE je Notenstufe (Selb: 10,5 BE = Note 1)"
+ },
+ "abschnitt3_gegenpruefung_JT2025": {
+  "45_Minuten": "bestaetigt",
+  "45_BE_20_15_10": "bestaetigt",
+  "20_Aufgaben": "bestaetigt",
+  "Notenschluessel": "bestaetigt (45-40/39-34/33-29/28-23/22-17/16-0)",
+  "keine_Uebersetzungsaufgabe": "bestaetigt mit Einschraenkung: keine Textuebersetzung, aber Aufgabe 4 (3 BE) Wortuebersetzung in Lueckensatz",
+  "textlaenge_ca_100": "bestaetigt (103 Woerter)",
+  "bereiche": {
+   "I": "Aufg. 1-9 = 20",
+   "II": "Aufg. 10-16 = 15",
+   "III": "Aufg. 17-20 = 10"
+  },
+  "latein_schreiben": "nur Aufgabe 7, 2 BE, Einzelwoerter",
+  "bewertung": "keine halben BE, nie negativ, Mehrfachkreuz 0 BE bzw. -1 BE je ueberzaehliger Angabe"
+ },
+ "abschnitt4_bauplan_vorschlag": {
+  "kennzeichnung": "Vorschlag, nicht amtlich",
+  "B_umfang_BE": 12,
+  "sprache_max_BE": 4,
+  "text_BE": "5-6",
+  "kultur_BE": "2-3",
+  "text_B": "bekannter uebersetzter Lesetext ohne dt. Uebersetzung, nicht der A-Text",
+  "formate": "ueberwiegend Ankreuzen/Unterstreichen/Zuordnen, ca. 20 % Luecke, wenige frei",
+  "latein_schreiben": "hoechstens 1 Aufgabe, nur Einzelwoerter/-formen",
+  "notenschluessel": "2 BE je Stufe (Selb), 10,5 BE = Note 1"
+ },
+ "abschnitt5_offen": [
+  "Musterschulaufgaben/Illustrierende Aufgaben Jgst 6-8 nicht geoeffnet (robots_disallowed)",
+  "KMS-Volltext/Richtlinien-Tabellen nicht lesbar (binary data)",
+  "amtliche Fehlerbewertung Jgst 6-8 nicht belegt",
+  "Az.-Widerspruch Selb 25/1 vs amtlich 31/5",
+  "Kontaktbriefe 2017-2024 und ISB-Seite Leistungserhebungen nicht einzeln geprueft"
+ ]
+}

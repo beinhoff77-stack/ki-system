@@ -640,6 +640,24 @@
 .ru .ru-tafel-eig dd { margin: 0; }
 .ru .ru-tafel-rollen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .ru .ru-tafel-rollen span { font-family: var(--mono); font-size: 14px; border-radius: 8px; padding: 1px 7px; background: var(--ru-tafel-tint); }
+/* Schaubild „Wie die Teile heißen“: je Rechenart eine Reihe aus Kästchen (Teile) und Rechenzeichen, rechts vom „=“ das Ergebnis-Kästchen */
+.ru .ru-sb { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ru .ru-sb-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.ru .ru-sb-art { font-size: 16px; font-weight: 700; margin: 0; }
+.ru .ru-sb-kurz { font-family: var(--mono); font-size: 14px; color: var(--ru-leise); white-space: nowrap; }
+.ru .ru-sb-reihe { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
+.ru .ru-sb-k { flex: 1 1 auto; min-width: min-content; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; box-sizing: border-box; text-align: center; border-radius: 10px; padding: 6px 6px; color: var(--ru-text); hyphens: none; overflow-wrap: normal; }
+.ru .ru-sb-k b { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.ru .ru-sb-z { font-family: var(--mono); font-size: 18px; font-weight: 700; line-height: 1.2; }
+.ru .ru-sb-teil { background: color-mix(in srgb, var(--ru-tafel-f) 30%, var(--ru-flaeche)); border: 1.5px solid var(--ru-tafel-f); }
+.ru .ru-sb-erg { background: color-mix(in srgb, #3AD6C5 30%, var(--ru-flaeche)); border: 2.5px solid #1AA394; }
+.ru[data-ru-g="nacht"] .ru-sb-erg { border-color: #3AD6C5; }
+.ru .ru-sb-op, .ru .ru-sb-wort { flex: none; align-self: center; font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--ru-text); }
+.ru .ru-sb-wort { font-family: var(--grotesk); font-size: 12px; font-weight: 600; color: var(--ru-leise); }
+.ru .ru-sb-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 4px; font-size: 14px; color: var(--ru-leise); }
+.ru .ru-sb-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.ru .ru-sb-pkt { display: inline-block; width: 18px; height: 14px; border-radius: 5px; }
+@media (max-width: 420px) { .ru .ru-sb-reihe { gap: 3px; } .ru .ru-sb-k { padding: 5px 3px; } .ru .ru-sb-k b { font-size: 12.5px; } .ru .ru-sb-z { font-size: 17px; } .ru .ru-sb-op { font-size: 19px; } .ru .ru-sb-wort { font-size: 11px; } }
 /* Maßeinheiten: Kette (klein → groß) und Kreuztabelle */
 .ru .ru-tafel-kette { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
 .ru .ru-tafel-paar { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }

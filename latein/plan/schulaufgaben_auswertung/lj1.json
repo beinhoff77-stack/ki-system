@@ -1,0 +1,1304 @@
+{
+ "stand": "2026-12-12",
+ "arbeiten": [
+  {
+   "id": "ISB-JT-2025",
+   "link": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Aufgaben.pdf",
+   "link_loesung": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2025/JT_2025_L6_Loesungen.pdf",
+   "herausgeber": "ISB Bayern (Zentraler Jahrgangsstufentest Latein Jgst 6)",
+   "land": "Bayern",
+   "lehrwerk": "keins (Latein als 1. Fremdsprache, L1; kein L2-Test)",
+   "lernjahr": 1,
+   "art": "amtlicher Jahrgangsstufentest",
+   "jahr": 2025,
+   "zeit_min": 45,
+   "gesamtpunkte": 45,
+   "aufteilung": {
+    "I Text": 20,
+    "II Sprachliche Basis": 15,
+    "III Kultureller Kontext": 10
+   },
+   "notenschluessel": "45-40=1; 39-34=2; 33-29=3; 28-23=4; 22-17=5; 16-0=6",
+   "loesung": true,
+   "uebersetzung": {
+    "vorhanden": false,
+    "text_woerter": 103,
+    "saetze_schaetzung": "ca. 15 (Schaetzung)",
+    "laengster_satz_woerter": null,
+    "vokabelangaben": "nicht ermittelt",
+    "thema": "Kampf zwischen Camilla und Aunus",
+    "grammatik": "Perfekt (v-Perfekt/ohne Stammaenderung), Imperfekt, Plusquamperfekt, Imperativ, Subjunktionen quia/postquam/si/nam, Abl. instrumenti, Relativpronomen, Praepositionen",
+    "fehlerbewertung": "entfaellt (kein Uebersetzen); BE ganz, keine halben, nie negativ; Mehrfachkreuz meist 0 BE; ueberzaehlige Kreuze -1 BE"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "0:45 (keine Uebersetzung; Text dient nur dem Verstehen)",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 2,
+     "typ": "Textverstaendnis (Handlungsfolge)",
+     "format": "Zuordnen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 3,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz lat-dt (unterstrichene Woerter)",
+     "format": "Luecke",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 5,
+     "typ": "Syntax (Subjunktion Sinnrichtung)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 6,
+     "typ": "Wortschatz lat-dt im Kontext (Praedikate)",
+     "format": "Unterstreichen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 7,
+     "typ": "Wortschatz lat (Gegenteil-Praepositionen)",
+     "format": "Luecke",
+     "be": 2,
+     "latein_schreiben": "ja (1 lat. Wort je Luecke)"
+    },
+    {
+     "nr": 8,
+     "typ": "Formen bestimmen (Perfekt)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 9,
+     "typ": "Formen bestimmen (KNG)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 10,
+     "typ": "Syntax (Kasusgebrauch)",
+     "format": "Unterstreichen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 11,
+     "typ": "Formen bestimmen (Imperativ)",
+     "format": "Unterstreichen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 12,
+     "typ": "Formen bestimmen (Tempus)",
+     "format": "Unterstreichen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 13,
+     "typ": "Textverstaendnis (Nebensatz deuten)",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 14,
+     "typ": "Wortfamilie (-tio-Substantive)",
+     "format": "Luecke (dt.)",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 15,
+     "typ": "Syntax (AcI-Bausteine)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 16,
+     "typ": "Kongruenz (Relativpronomen)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 17,
+     "typ": "Sachwissen Kultur (Rom-Sehenswuerdigkeiten)",
+     "format": "Zuordnen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 18,
+     "typ": "Fremdwoerter (Sportbegriffe)",
+     "format": "Luecke (dt.)",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 19,
+     "typ": "Sachwissen/Fremdwoerter (Elemente nach Goettern)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 20,
+     "typ": "Sachwissen Kultur (Fruehzeit Roms)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "latein_schreiben_aufgaben": [
+    7
+   ],
+   "notiz": "Latein-Schreiben nur Aufg. 7 (2 BE) laut Aufgaben-Auswertung; die Loesungs-Auswertung nennt widerspruechlich auch 4 und 15 -> unsicher",
+   "gelesen": "Aufgaben+Loesungen als WebFetch-Auswertung (Werkzeugzusammenfassung, nicht Volltext); Woerter-/Satzzahlen vom Werkzeug geschaetzt"
+  },
+  {
+   "id": "ISB-JT-2024",
+   "link": "https://isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2024/JT_2024_L6_Aufgaben.pdf",
+   "link_loesung": "https://isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2024/JT_2024_L6_Loesungen.pdf",
+   "herausgeber": "ISB Bayern (Zentraler Jahrgangsstufentest Latein Jgst 6)",
+   "land": "Bayern",
+   "lehrwerk": "keins (Latein als 1. Fremdsprache, L1; kein L2-Test)",
+   "lernjahr": 1,
+   "art": "amtlicher Jahrgangsstufentest",
+   "jahr": 2024,
+   "zeit_min": 45,
+   "gesamtpunkte": 45,
+   "aufteilung": {
+    "I Text": 20,
+    "II Sprachliche Basis": 15,
+    "III Kultureller Kontext": 10
+   },
+   "notenschluessel": "45-40=1; 39-34=2; 33-29=3; 28-23=4; 22-17=5; 16-0=6",
+   "loesung": true,
+   "uebersetzung": {
+    "vorhanden": false,
+    "text_woerter": 99,
+    "saetze_schaetzung": "ca. 9 (Schaetzung)",
+    "laengster_satz_woerter": 24,
+    "vokabelangaben": 3,
+    "thema": "Jupiter und Juno ueber Aeneas",
+    "grammatik": "Perfekt, Praesens, Futur I, AcI mit debere/constat, quamquam, si, Relativsatz, Dativ, Abl., Akk. der Ausdehnung",
+    "fehlerbewertung": "entfaellt (kein Uebersetzen); BE ganz, keine halben, nie negativ; Mehrfachkreuz meist 0 BE; ueberzaehlige Kreuze -1 BE"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "0:45 (keine Uebersetzung; Text dient nur dem Verstehen)",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 2,
+     "typ": "Textverstaendnis (Handlungsfolge)",
+     "format": "Zuordnen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 3,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz lat-dt (unterstrichene Woerter)",
+     "format": "Luecke",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 5,
+     "typ": "Wortschatz lat (Infinitive nennen)",
+     "format": "Luecke",
+     "be": 2,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 6,
+     "typ": "Wortschatz lat-dt (rogare)",
+     "format": "Luecke",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 7,
+     "typ": "Fragen zum Text (lat. Wortlaut herausschreiben)",
+     "format": "frei",
+     "be": 2,
+     "latein_schreiben": "ja (abschreiben)"
+    },
+    {
+     "nr": 8,
+     "typ": "Formen bestimmen (Tempus)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 9,
+     "typ": "Formen bestimmen (KNG)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 10,
+     "typ": "Satzglieder (Fachbegriffe)",
+     "format": "Zuordnen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 11,
+     "typ": "Formen bestimmen (Akk. Pl.)",
+     "format": "Markieren",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 12,
+     "typ": "Stammformen/Perfektbildung",
+     "format": "Markieren",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 13,
+     "typ": "Textverstaendnis (Satz gleicher Bedeutung)",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 14,
+     "typ": "Wortfamilie (-bilis)",
+     "format": "Luecke (dt.)",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 15,
+     "typ": "Kongruenz (Pronomina uebersetzen)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 16,
+     "typ": "Kongruenz (Relativpronomen)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 17,
+     "typ": "Fremdwoerter (Speisekarte)",
+     "format": "Luecke (dt.)",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 18,
+     "typ": "Sachwissen (Goetternamen)",
+     "format": "Luecke",
+     "be": 3,
+     "latein_schreiben": "ja oder dt. Form zulaessig"
+    },
+    {
+     "nr": 19,
+     "typ": "Fremdwoerter",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 20,
+     "typ": "Sachwissen Kultur (Gladiatoren)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "latein_schreiben_aufgaben": [
+    5,
+    7,
+    18
+   ],
+   "notiz": "Latein: Aufg. 5 (Infinitive), 7 (Wortlaut abschreiben), 18 (Gott lat. ODER dt. zulaessig)",
+   "gelesen": "Aufgaben+Loesungen als WebFetch-Auswertung (Werkzeugzusammenfassung, nicht Volltext); Woerter-/Satzzahlen vom Werkzeug geschaetzt"
+  },
+  {
+   "id": "ISB-JT-2023",
+   "link": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2023/JT_2023_L6_Aufgaben.pdf",
+   "link_loesung": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Jahrgangsstufenarbeiten/Latein/2023/JT_2023_L6_Loesungen.pdf",
+   "herausgeber": "ISB Bayern (Zentraler Jahrgangsstufentest Latein Jgst 6)",
+   "land": "Bayern",
+   "lehrwerk": "keins (Latein als 1. Fremdsprache, L1; kein L2-Test)",
+   "lernjahr": 1,
+   "art": "amtlicher Jahrgangsstufentest",
+   "jahr": 2023,
+   "zeit_min": 45,
+   "gesamtpunkte": 45,
+   "aufteilung": {
+    "I Text": 20,
+    "II Sprachliche Basis": 15,
+    "III Kultureller Kontext": 10
+   },
+   "notenschluessel": "45-40=1; 39-34=2; 33-29=3; 28-23=4; 22-17=5; 16-0=6",
+   "loesung": true,
+   "uebersetzung": {
+    "vorhanden": false,
+    "text_woerter": 102,
+    "saetze_schaetzung": "ca. 11 (Schaetzung)",
+    "laengster_satz_woerter": 20,
+    "vokabelangaben": 7,
+    "thema": "Wettlauf, Sieg und gerechter Preis",
+    "grammatik": "Praesens, Perfekt, Imperfekt, Infinitive, quia/quamquam/postquam/dum, Relativpronomen, se, Abl., Akk., Dativus possessivus",
+    "fehlerbewertung": "entfaellt (kein Uebersetzen); BE ganz, keine halben, nie negativ; Mehrfachkreuz meist 0 BE; ueberzaehlige Kreuze -1 BE"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "0:45 (keine Uebersetzung; Text dient nur dem Verstehen)",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 2,
+     "typ": "Textverstaendnis (Gedanken zuordnen)",
+     "format": "Zuordnen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 3,
+     "typ": "Textverstaendnis",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz lat-dt (unterstrichene Woerter)",
+     "format": "Luecke",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 5,
+     "typ": "Syntax (Subjunktion Sinnrichtung)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 6,
+     "typ": "Wortschatz lat-dt im Kontext",
+     "format": "Unterstreichen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 7,
+     "typ": "Wortschatz lat (Wortfeld, Infinitive)",
+     "format": "frei",
+     "be": 2,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 8,
+     "typ": "Formen bilden/finden (Verbform gleicher PNT aus Text)",
+     "format": "frei",
+     "be": 2,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 9,
+     "typ": "Formen bestimmen (KNG)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 10,
+     "typ": "Satzglieder (Fachbegriffe)",
+     "format": "Zuordnen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 11,
+     "typ": "Formen bestimmen (Ablativ)",
+     "format": "Unterstreichen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 12,
+     "typ": "Formen bestimmen (Konjugation)",
+     "format": "Unterstreichen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 13,
+     "typ": "Textverstaendnis (Satz gleicher Bedeutung)",
+     "format": "Ankreuzen",
+     "be": 1,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 14,
+     "typ": "Wortfamilie (-ax)",
+     "format": "Luecke (dt.)",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 15,
+     "typ": "Kongruenz (Pronomina uebersetzen)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 16,
+     "typ": "Kongruenz (Relativpronomen)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 17,
+     "typ": "Sachwissen Kultur (Bauwerke)",
+     "format": "Zuordnen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 18,
+     "typ": "Sachwissen (Goetter gr.-roem.)",
+     "format": "Zuordnen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 19,
+     "typ": "Fremdwoerter (Pilznamen)",
+     "format": "Ankreuzen",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 20,
+     "typ": "Sachwissen Kultur (Herkules)",
+     "format": "Ankreuzen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "latein_schreiben_aufgaben": [
+    7,
+    8
+   ],
+   "notiz": "Latein: Aufg. 7 und 8 (Verbformen nennen/aus Text)",
+   "gelesen": "Aufgaben+Loesungen als WebFetch-Auswertung (Werkzeugzusammenfassung, nicht Volltext); Woerter-/Satzzahlen vom Werkzeug geschaetzt"
+  },
+  {
+   "id": "ISB-AUFGABENBEISPIELE",
+   "link": "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Latein/Grundkenntnisse/kompetenzorientierte_aufgabenbeispiele_latein.pdf",
+   "herausgeber": "ISB Bayern",
+   "land": "Bayern",
+   "lehrwerk": "keins",
+   "lernjahr": "Jgst 5/6 (15 von 115 Aufgaben)",
+   "art": "Aufgabenbank, ausdruecklich keine Musterschulaufgabe",
+   "jahr": "ca. 2010/11 (laut v1)",
+   "zeit_min": null,
+   "gesamtpunkte": null,
+   "notenschluessel": null,
+   "loesung": "Erwartungshorizonte separat (nicht geoeffnet)",
+   "uebersetzung": {
+    "vorhanden": false
+   },
+   "verhaeltnis_uebersetzung_zusatz": "n/a",
+   "aufgaben": [
+    {
+     "nr": "1.1/1",
+     "typ": "Wortschatz (Sprachverwandtschaft)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "1.1/2",
+     "typ": "Wortschatz (Lautwandel lat.-it./span.)",
+     "format": "Luecke/Tabelle",
+     "be": null,
+     "latein_schreiben": "ja (lat. Woerter in Tabelle)"
+    },
+    {
+     "nr": "1.3/1",
+     "typ": "Sachwissen (SPQR)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "1.4/1",
+     "typ": "Wortfamilie/Wortbildung",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/1",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/2",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/3",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/4",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/5",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.1/6",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.2/1",
+     "typ": "Textproduktion (Brief aus Pompeji, >=100 Woerter dt.)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "ja (einige Saetze ins Lat.)"
+    },
+    {
+     "nr": "2.4/1",
+     "typ": "Sachwissen Kultur",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "2.4/2",
+     "typ": "Sachwissen Kultur (Recherche)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "6.1/1",
+     "typ": "Sachwissen Religion",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "6.1/2",
+     "typ": "Sachwissen Religion",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Keine Punkte angegeben. Alle 15 Aufgaben Jgst 5/6 frei formuliert, 11 Kultur, 3 Wortschatz/Wortbildung, 1 Textproduktion; 2 von 15 verlangen Latein. 100 hoehere Aufgaben nur gezaehlt (nicht Lj 1).",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "KLASSENARBEITEN-3414",
+   "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3414.pdf",
+   "herausgeber": "klassenarbeiten.de",
+   "land": "D (unklar)",
+   "lehrwerk": "nicht genannt",
+   "lernjahr": 1,
+   "art": "Klassenarbeit (Lateinarbeit Nr. 1)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": null,
+   "notenschluessel": null,
+   "loesung": true,
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 50,
+    "saetze": 6,
+    "laengster_satz_woerter": 14,
+    "vokabelangaben": 0,
+    "punkte": null,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Einzelsaetze ohne Zusammenhang (Satzglieder, Numerus)",
+    "grammatik": "Satzglieder (Subjekt, Praedikat, Objekt, Adverbiale, Apposition), Numerus, Adjektivkongruenz, Akkusativ"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "nicht ermittelbar (keine Punkte)",
+   "aufgaben": [
+    {
+     "nr": "I",
+     "typ": "Uebersetzung",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "II",
+     "typ": "Satzglieder",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "III",
+     "typ": "Formen bilden (Plural)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": "IV",
+     "typ": "Formen bilden (Singular)",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": "V",
+     "typ": "Kongruenz (Adjektivendungen, 5 Teile)",
+     "format": "Luecke",
+     "be": null,
+     "latein_schreiben": "ja"
+    }
+   ],
+   "notiz": "sehr kurz, nur Formenlehre; Wertung nicht erkennbar",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L1",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L1 Claudias zweiter Schultag",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 45,
+    "saetze_schaetzung": 14,
+    "laengster_satz_woerter_schaetzung": 5,
+    "vokabelangaben": 0,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Ein verspaeteter Schueler im Unterricht",
+    "grammatik": "Praesens, Vokativ, Imperativ, Infinitiv, esse"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bilden (Numerus wechseln + uebersetzen)",
+     "format": "Umformen",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Formen bilden (Verbform in Lueckensatz)",
+     "format": "Luecke",
+     "be": 4,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 3,
+     "typ": "Formen bestimmen (Konjugation zuordnen)",
+     "format": "Zuordnen",
+     "be": 6,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz (falsche Grusswoerter streichen)",
+     "format": "Streichen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L2",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L2 Rabe und Elster",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 77,
+    "saetze_schaetzung": 20,
+    "laengster_satz_woerter_schaetzung": 6,
+    "vokabelangaben": 3,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Rabe und Elster beobachten Kinderspiel",
+    "grammatik": "-ne/cur-Fragen, Imperativ, Infinitive, Praesens"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Stammformen (Inf. + 1. Sg.)",
+     "format": "Umformen",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Formen bilden (Imperativ in Luecke)",
+     "format": "Luecke",
+     "be": 4,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 3,
+     "typ": "Formen bestimmen (Person/Numerus, Konjugation)",
+     "format": "Zuordnen",
+     "be": 6,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz (passende Woerter waehlen)",
+     "format": "Auswaehlen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L3",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L3 Die Wahrsagerin Fortunata",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 71,
+    "saetze_schaetzung": 19,
+    "laengster_satz_woerter_schaetzung": 7,
+    "vokabelangaben": 4,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Fortunata bietet Gluecksbringer an",
+    "grammatik": "Imperativ, Adjektive, Praesens, Adverbien"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bestimmen (Verben den Konjugationen zuordnen, Tabelle)",
+     "format": "Tabelle",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Kongruenz (Adjektiv ergaenzen)",
+     "format": "Luecke",
+     "be": 4,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 3,
+     "typ": "Wortschatz (Wortgruppen)",
+     "format": "Auswaehlen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Wortschatz (Satz aus 3 Woertern)",
+     "format": "Auswaehlen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L4",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L4 Romulus und Remus",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 77,
+    "saetze_schaetzung": 14,
+    "laengster_satz_woerter_schaetzung": 8,
+    "vokabelangaben": 7,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Vogelschau entscheidet ueber den Thron",
+    "grammatik": "Akk. Pl., Abl. mit de, possum+Inf., -ne"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bestimmen (gleiche Formen zuordnen)",
+     "format": "Zuordnen/Tabelle",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Formen bestimmen (Kasus/Numerus/Genus)",
+     "format": "Bestimmen",
+     "be": 6,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 3,
+     "typ": "Formen bilden (Numerus wechseln)",
+     "format": "Umformen",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 4,
+     "typ": "Textverstaendnis (Luecken-Uebersetzung ergaenzen)",
+     "format": "Luecke (dt.)",
+     "be": 2,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L5",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L5 Im Zirkus",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 83,
+    "saetze_schaetzung": 19,
+    "laengster_satz_woerter_schaetzung": 10,
+    "vokabelangaben": 6,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Wagenrennen im Zirkus: Rote siegen",
+    "grammatik": "Akk./Nom. Pl., Abl., Partizip (amatos), Fragewoerter"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bilden (Faelle zu Praepositionen + uebersetzen)",
+     "format": "Umformen",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Satzglieder (richtige Frage zum Satzglied)",
+     "format": "Luecke",
+     "be": 4,
+     "latein_schreiben": "ja (Fragewort)"
+    },
+    {
+     "nr": 3,
+     "typ": "Syntax (WO/WOHIN)",
+     "format": "Zuordnen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Textverstaendnis (richtig/falsch + korrigieren)",
+     "format": "Ankreuzen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 5,
+     "typ": "Satzglieder (Appositionen zuordnen)",
+     "format": "Zuordnen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 6,
+     "typ": "Wortschatz (unpassendes Wort markieren)",
+     "format": "Markieren",
+     "be": 2,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L6",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L6 Das Gastmahl",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 83,
+    "saetze_schaetzung": 16,
+    "laengster_satz_woerter_schaetzung": 12,
+    "vokabelangaben": 3,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Einladung zum Gastmahl mit Ausrede",
+    "grammatik": "Perfekt, possum, quando, cum"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bilden (1. Sg. Perfekt)",
+     "format": "Tabelle",
+     "be": 8,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Formen bilden (Perfekt + uebersetzen)",
+     "format": "Umformen",
+     "be": 8,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 3,
+     "typ": "Formen bestimmen (Perfektform zuordnen)",
+     "format": "Zuordnen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "VITAE5-L7",
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2884-7_M.pdf",
+   "link_loesung": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-2885-4_M.pdf",
+   "herausgeber": "Bildungsverlag Lemberger",
+   "land": "Oesterreich",
+   "lehrwerk": "VITAE 5 (Kurzform), L7 Das Opfer fuer Diana",
+   "lernjahr": 1,
+   "art": "Probeschularbeit (Verlags-Musterseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": 60,
+   "notenschluessel": "nicht angegeben",
+   "loesung": "Auszug (nur ansatzweise gesehen)",
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 80,
+    "saetze_schaetzung": 16,
+    "laengster_satz_woerter_schaetzung": 13,
+    "vokabelangaben": 5,
+    "punkte": 36,
+    "fehlerbewertung": "nicht angegeben",
+    "thema": "Sabiner opfert Kuh der Diana",
+    "grammatik": "Perfekt, PPP, Infinitive, quod, Quis-potest-Frage"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "36:24 (3:2); Summe der gelisteten B-Items oft nur 18-20 statt 24",
+   "aufgaben": [
+    {
+     "nr": 1,
+     "typ": "Formen bilden (1. Sg. Perf., PPP)",
+     "format": "Umformen",
+     "be": 6,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 2,
+     "typ": "Kongruenz/Formen bilden (PPP + uebersetzen)",
+     "format": "Umformen",
+     "be": 8,
+     "latein_schreiben": "ja"
+    },
+    {
+     "nr": 3,
+     "typ": "Stammformen (abweichende Perfektbildung markieren)",
+     "format": "Markieren",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Satz-/Laengster-Satz-/Vokabelzahlen sind Schaetzungen des Abrufwerkzeugs; Teil-B-Punkte nicht konsistent",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "PONTES-L5",
+   "link": "https://www.klett.de/inhalt/media_fast_path/145/Probeseiten_Digital_SB_Lehrerfassung.pdf",
+   "herausgeber": "Klett",
+   "land": "Deutschland",
+   "lehrwerk": "Pontes, Lektion 5 (Auf dem Forum)",
+   "lernjahr": 1,
+   "art": "Klassenarbeit mit Erwartungshorizont (Probeseite)",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": "nicht angegeben (Aufgaben ohne Ue: 15 laut Summe der Einzelwerte, Werkzeug nannte 19)",
+   "notenschluessel": null,
+   "loesung": true,
+   "uebersetzung": {
+    "vorhanden": true,
+    "richtung": "lat-dt",
+    "text_woerter": 62,
+    "saetze_schaetzung": 8,
+    "laengster_satz_woerter_schaetzung": 12,
+    "vokabelangaben": 3,
+    "punkte": null,
+    "fehlerbewertung": "nicht angegeben; Erwartungshorizont: gute Varianten positiv, Texttendenz",
+    "thema": "Kinder und Erwachsene auf dem Forum",
+    "grammatik": "o-/a-Deklination, Adjektiv- und Substantivattribut, Praedikatsnomen"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "nicht ermittelbar",
+   "aufgaben": [
+    {
+     "nr": "Vorb.1",
+     "typ": "Satzglieder (Attribut/Praedikatsnomen)",
+     "format": "Zuordnen",
+     "be": 3,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 2,
+     "typ": "Uebersetzung",
+     "format": "frei",
+     "be": null,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "3a",
+     "typ": "Textverstaendnis",
+     "format": "frei",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": "3b",
+     "typ": "Textverstaendnis",
+     "format": "frei",
+     "be": 2,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 4,
+     "typ": "Sachwissen Kultur",
+     "format": "richtig/falsch",
+     "be": 4,
+     "latein_schreiben": "nein"
+    },
+    {
+     "nr": 5,
+     "typ": "Kongruenz (Adjektivform waehlen)",
+     "format": "Ankreuzen",
+     "be": 4,
+     "latein_schreiben": "nein"
+    }
+   ],
+   "notiz": "Punktsumme der Werkzeugantwort widerspruechlich",
+   "gelesen": "WebFetch-Auswertung"
+  },
+  {
+   "id": "LERNWOLF-ADEAMUS-1C",
+   "link": "https://www.lernwolf.de/latein/adeamus-1c",
+   "herausgeber": "lernwolf.de",
+   "land": "Bayern",
+   "lehrwerk": "Adeamus 1 C, L1-21",
+   "lernjahr": 1,
+   "art": "24 Uebungsblaetter (keine vollstaendige Arbeit); 15 als Schulaufgaben-Vorbereitung/-trainer betitelt",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": null,
+   "notenschluessel": null,
+   "loesung": "ja (Musterloesung, laut v2)",
+   "uebersetzung": {
+    "vorhanden": false
+   },
+   "verhaeltnis_uebersetzung_zusatz": "n/a",
+   "aufgaben": [],
+   "notiz": "Diesmal nur die Dokumentliste gesehen; Inhalte dreier Blaetter (569, 587, 619) stammen aus v2, nicht von mir: Formen bilden, Relativpronomen, Etymologie, 3 Einzelsaetze uebersetzen, kein Deutsch->Latein-Satz. Nicht ausgewertet.",
+   "gelesen": "nur Liste"
+  },
+  {
+   "id": "CATLUX-GRATIS",
+   "link": "https://www.catlux.de/proben/gymnasium/klasse-6/latein/adeamus-1-ausgabe-c",
+   "herausgeber": "catlux.de",
+   "land": "Bayern",
+   "lehrwerk": "Adeamus 1 C",
+   "lernjahr": 1,
+   "art": "12 kostenlose Blaetter (Uebungen, keine Schulaufgabe); bezahlte Schulaufgaben nur als Vorschau",
+   "jahr": null,
+   "zeit_min": null,
+   "gesamtpunkte": null,
+   "notenschluessel": null,
+   "loesung": "nicht lesbar",
+   "uebersetzung": {
+    "vorhanden": "nur Blatt Nr. 72",
+    "text_woerter": 52,
+    "saetze": 7,
+    "laengster_satz_woerter": 17,
+    "fehlerbewertung": "nicht angegeben"
+   },
+   "verhaeltnis_uebersetzung_zusatz": "bezahlte SA Nr.36: 3:1 (aus catlux_kostenlos.md)",
+   "aufgaben": [],
+   "notiz": "Aus catlux_kostenlos.md uebernommen, nicht neu von mir geoeffnet. Bezahlte SA: ca. 63-69 Woerter, 45 Min, Notenschluessel max. 14 BE (nur eine SA-Vorschau).",
+   "gelesen": "aus Vorlauf uebernommen"
+  }
+ ],
+ "nicht_abrufbar": [
+  {
+   "link": "https://learnattack.de/latein/klassenarbeiten/praesens-und-imperfekt",
+   "grund": "WebFetch PROVENANCE_REQUIRED (Freigabe nicht erteilt); Vorlauf v4: Ue 61 Woerter, 32 P, 30 Min; Rest Paywall"
+  },
+  {
+   "link": "https://learnattack.de/latein/klassenarbeiten/aci-1",
+   "grund": "WebFetch PROVENANCE_REQUIRED; Vorlauf v4: Ue 49 Woerter, 36 P, 30 Min; Rest Paywall"
+  },
+  {
+   "link": "https://schulentwicklung.nrw.de/materialdatenbank/material/download/10635 (+10636/10637/11553)",
+   "grund": "302 auf Startseite, Weiterleitung nicht gefolgt; keine Datei lesbar"
+  },
+  {
+   "link": "https://www.bildungsverlag-lemberger.at/assets/bsp_musterseiten/978-3-7098-3159-5_M.pdf (VITAE 3)",
+   "grund": "nach dem Freigabe-Stopp nicht mehr versucht"
+  },
+  {
+   "link": "catlux bezahlte Schulaufgaben Adeamus 1 C (29 SA, 25 Extemporalen)",
+   "grund": "kostenpflichtig, nur Vorschau im Vorlauf"
+  },
+  {
+   "link": "ISB-Lernstandserhebung Latein 2022",
+   "grund": "Passwort, nach Vorlauf v4; zudem vermutlich Jgst 8/9"
+  },
+  {
+   "link": "Chrome-Notausweg",
+   "grund": "nicht eingesetzt, da nach PROVENANCE_REQUIRED keine weiteren genehmigungspflichtigen Aufrufe erlaubt"
+  }
+ ]
+}

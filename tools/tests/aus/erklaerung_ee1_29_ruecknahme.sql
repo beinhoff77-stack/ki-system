@@ -1,4 +1,4 @@
--- Erklärungs-Ergänzungen EE1-29 (RÜCKNAHME): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_29.py.
+-- Erklärungs-Ergänzungen EE1-29 (RÜCKNAHME): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32, 33. Erzeugt von tools/erklaerung_ee1_29.py.
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Bindung am Inhalt: md5 des Feldes (m_alt/m_neu).
 -- Stellt den Vorzustand her (md5-gleich). Vorher: alle 29 Felder müssen im eingespielten Zustand sein (m_neu); schon im Vorzustand = nichts zu tun; gemischt oder
 -- anders = Abbruch ohne Änderung. Probelauf gibt es für die Rücknahme nicht; Rest-Fingerabdrücke, Schreibprüfung und Endzustand wie beim Einspielen.

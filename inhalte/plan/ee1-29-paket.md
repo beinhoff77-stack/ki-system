@@ -8,10 +8,10 @@ Ergänzt in `schule.einheit.inhalt` (Erklärkarten je Etappe) 29 Wörterbuch- bz
 ## Dateien (Generator: `python3 -I tools/erklaerung_ee1_29.py --pakete [--pruefen]`)
 | Datei | Bytes | md5 |
 |---|---|---|
-| `tools/erklaerung_ee1_29.py` | 17103 | `0a22570955871cc9c3581cf32b5081c2` |
-| `tools/tests/aus/erklaerung_ee1_29_probe.sql` | 17278 | `1b19a577d0992d8c1a568326bfd72465` |
-| `tools/tests/aus/erklaerung_ee1_29_einspielen.sql` | 17279 | `643453c7208b68416974f6452273cff6` |
-| `tools/tests/aus/erklaerung_ee1_29_ruecknahme.sql` | 16813 | `06c430fa2df6ee428c4361a99bdedbb6` |
+| `tools/erklaerung_ee1_29.py` | 17107 | `b67bde092e9c633724c26ff79b63e0ec` |
+| `tools/tests/aus/erklaerung_ee1_29_probe.sql` | 17282 | `6daa1097ae458aabd2b136a850853ffd` |
+| `tools/tests/aus/erklaerung_ee1_29_einspielen.sql` | 17283 | `61623434f4c2410157a55c59be9dd431` |
+| `tools/tests/aus/erklaerung_ee1_29_ruecknahme.sql` | 16817 | `71b55924ba0051861e108a5d90c3760d` |
 
 Probe und Einspielen sind byte-gleich bis auf die Zeile `v_probe`. Je Datei ein `do`-Block, kein BEGIN/COMMIT, unter 20 KB. Die Daten und Wortlaute kommen aus `tools/erklaerung_sql.py`; dessen Schreibwege `--pakete` und `--themen` (33er-Fassung) sind gesperrt und verweisen auf den neuen Generator. Das alte Paket `erklaerung_ee1_*.sql` (33) darf nicht mehr eingespielt werden.
 

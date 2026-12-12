@@ -56,7 +56,7 @@ def zeile(a):
             f"{E.j(a['zusatz'])}, '{md5(jtext(a['alt']))}', '{md5(jtext(a['neu']))}', {E.j(alt_paar) if ers else 'null::jsonb'})")
 
 
-KOPF = """-- Erklärungs-Ergänzungen EE1-29 ({modus}): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_29.py.
+KOPF = """-- Erklärungs-Ergänzungen EE1-29 ({modus}): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32, 33. Erzeugt von tools/erklaerung_ee1_29.py.
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Bindung am Inhalt: md5 des Feldes (m_alt/m_neu).
 {kopf2}
 do $ee1$

@@ -1,4 +1,4 @@
--- Erklärungs-Ergänzungen EE1-29 (Probelauf (v_probe = true, rollt ALLES zurück) oder Einspielen (v_probe = false)): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32. Erzeugt von tools/erklaerung_ee1_29.py.
+-- Erklärungs-Ergänzungen EE1-29 (Probelauf (v_probe = true, rollt ALLES zurück) oder Einspielen (v_probe = false)): 29 Etappen in schule.einheit.inhalt (Wörterbuch bzw. Regel); ohne Nr. 26, 29, 32, 33. Erzeugt von tools/erklaerung_ee1_29.py.
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Bindung am Inhalt: md5 des Feldes (m_alt/m_neu).
 -- Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe (false/true). Zweiter Lauf: schon eingespielt (md5 m_neu) = nichts schreiben.
 -- Reihenfolge: Probe -> Einspielen -> danach python3 -I tools/erklaerung_ee1_29.py --themen (Themen-Dateien nachziehen).

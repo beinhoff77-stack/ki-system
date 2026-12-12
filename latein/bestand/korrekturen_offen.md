@@ -20,3 +20,33 @@ Quelle: latein/band1/pruefung/streitfaelle_runde5.md (Helfer am Buch, ohne gespe
 | 2 | L48 S.137, L50 S.145 | Einführungsabschnitte W, WH1, WH2 | E-B2-L48-WH3 → WH2, WH2 → WH1 | eingearbeitet am 11.12. für L48 (Einführungs-Kennungen WH2/WH3 → WH1/WH2, Bestand: E-B2-L48-WH3 entfällt, E-B2-L48-WH1 neu, Inhalt der Kennung E-B2-L48-WH2 getauscht); L50 nur bestätigt (war schon W, WH1, WH2) |
 | 2 | Anhang S.251 | Überschrift „ne" ohne Längenzeichen | wie gedruckt | eingearbeitet am 11.12. (Gruppenüberschrift „nē“ → „ne“ in band2_formentabellen_buch_A.json und band2_formen_buch_konsens.json, hinweis: vermutlicher Druckfehler; B-Datei hatte schon „ne“) |
 | 2 | L27 G1 F, S.188 | mone-or, mone-ntur ohne; monē-ris usw. mit | Datei stimmt | nur bestätigt (mone-or, mone-ntur ohne; monē-ris usw. mit Strich) |
+
+## Feinarbeit 9 (Fassung 7, 13.12.2026)
+
+Quelle: ChatGPT-Zweitprüfung 1757-1777; Einzelheiten und Begründungen in feinarbeit9_protokoll.md. In lernziele.json stehen die Stichworte je Schritt im Feld `regel_offen` (Begründung in `regel_offen_hinweis`).
+
+### Am Druck zu prüfen
+
+| Stelle | Frage | Stand in Fassung 7 |
+|---|---|---|
+| B1 L04 G2 F (G-B1-L04-G2F), S.188/189 | cupĕre, cupiō: Bezeichnung „kons. Konj. (ī)“ und Infinitiv cupĕre vs. kurzes i im Stamm (ChatGPT 1766: Fehler schon in der Vorlage) | Formen unverändert; Erklärsatz nennt kurzes i; regel_offen „am_druck_pruefen“ |
+| B1 L23 G1 F (G-B1-L23-G1F) | capere, capiam: Bezeichnung „kons. Konj. mit ī“ vs. kurzes i im Stamm | Formen unverändert; Satz „capere bildet das Futur mit kurzem i im Stamm, etwa capiam“ ergänzt; „am_druck_pruefen“ |
+| B1 L07 G1 F (G-B1-L07-G1F) | fīli-us, Gen. fīli-ī: „Doppel-ī“ der Vorlage (ChatGPT 1766: kurzes i + langes ī) | Formen unverändert; Erklärsatz geändert; „am_druck_pruefen“ |
+| B2 L47 (W-B2-L47-19) | „Rōmānī Caesarī ultrō honōribus afficiunt.“: Kasus Caesarī/Caesarem (afficere verlangt Person im Akkusativ, Sache im Ablativ) | Quellzeile unverändert; woerter.json: am_druck_pruefen + keine_kasusaufgabe = true; bis zum Abgleich keine Kasusaufgabe daraus |
+| B1 L21 G2 F | eo, is, ii stehen im Druck ohne Längenzeichen (ChatGPT 1758: ok) | unverändert, im Text gekennzeichnet |
+
+### Zu lange Regelkarten (in kurze Teilkarten teilen, Feld regel_offen „zu_lang_teilen“)
+
+G-B1-L24-G1S (296 Wörter; drei Karten: Satzbau, Zeiten, Sinnrichtungen; Futur II gehört zu G2 F/G2 S), G-B1-L19-G1F (300), G-B1-L17-G1S (274), G-B1-L23-G1F (239), G-B1-L01-G2F (234), G-B1-L04-G2F (231), G-B3-L68-G2S (203), G-B3-L53-WHS (192), G-B1-L20-G1S (182), G-B3-L51-G1F (178).
+
+### Nicht oder nur teilweise umgesetzte ChatGPT-Korrekturen
+
+- G-B3-L52-G1F: Sternchenwörter (māgnopere, valdē, paulum) verweisen auf die Buchtabelle; eigene Steigerungstabelle einbetten und die drei Adverbien ihren Grundformen zuordnen, sonst Sternchenhinweis entfernen (regel_offen „braucht_tabelle_oder_beispiel“).
+- G-B3-L61-WHS: Beispiele zu den Ablativfunktionen fehlen (nur nach Kasus gegliedert).
+- G-B3-L54-G3S: Zeitfolge-Tabelle neben der Karte anzeigen (App).
+- 1766: Bezeichnungen „(ī)“ bei cupĕre/capere nicht korrigiert (Auftrag: Formen unverändert, am Druck prüfen).
+- 26 Regeltexte verweisen noch auf Tabelle, Seite, Kasten oder T-Nummer; die App muss die Formen (Feld formen) mitzeigen, sonst Verweise entfernen (1766).
+- G-B3-L51-G1F u. a.: von ChatGPT mit „ändern“ markiert, aber ohne konkreten Ersatz außer dem Teilen.
+- Englisch: 289 Zeilen mit weniger englischen als deutschen Bedeutungsgruppen (Semikolon-Screen, 1760) nicht einzeln belegt; nur die von ChatGPT genannten 212 + 101 Lemmata geändert. Englisch bleibt Lernhilfe, kein Lösungsschlüssel.
+- 1775: Normalform nūllō modō (W-B1-L22-18) und Rolle der Kernwörter (evenire „Prädikat“, ut-2 „Inhaltssatz“, cupido „Ablativ“ usw.) nicht gespeichert; L-e-ex bei W-B1-L22-21 aus Fassung 6 nicht entfernt.
+- 1777: Bedeutungen an Konstruktion, Numerus und Einführungslektion binden; Migrationstest alter IDs und Lernstände (App-Aufgabe).

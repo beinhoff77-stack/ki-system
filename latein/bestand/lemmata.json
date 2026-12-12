@@ -666,7 +666,11 @@
    "begruendung": "ubī? \"wo?\" (Interrogativadverb, B1-L01-11); im Bestand-Stichwort \"ubī?\" (nicht in der mechanischen Gruppe).",
    "verwandt_mit_lemma_ids": [
     "L-ubi-2"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-ubi-2"
+   ],
+   "verwendung": "Ort: ubī? – „wo?“ (Interrogativadverb)"
   },
   {
    "lemma_id": "L-non",
@@ -768,7 +772,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "hīc \"hier\" (Adverb, B1-L01-13): eigenes Wort (lange Silbe), nicht das Demonstrativpronomen."
+   "begruendung": "hīc \"hier\" (Adverb, B1-L01-13): eigenes Wort (lange Silbe), nicht das Demonstrativpronomen.",
+   "homonym_getrennt_weil": "Flexion: hīc ist ein unveränderliches Adverb („hier“), hic, haec, hoc ein flektiertes Demonstrativpronomen (Partner: L-hic-2)"
   },
   {
    "lemma_id": "L-properare",
@@ -1202,8 +1207,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L57-29"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L57-29": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -2160,7 +2169,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "pārēre \"gehorchen\" (2. Konj., B1-L02-10): anderes Verb als parere \"gebären\"."
+   "begruendung": "pārēre \"gehorchen\" (2. Konj., B1-L02-10): anderes Verb als parere \"gebären\".",
+   "homonym_getrennt_weil": "Flexion und Stammformen: pārēre (e-Konjugation, „gehorchen“) und parĕre, pariō, peperī (kons. Konjugation, „gebären; erwerben“) sind verschiedene Verben (Partner: L-parere-2)"
   },
   {
    "lemma_id": "L-cessare",
@@ -3612,22 +3622,27 @@
      "band": 3,
      "lektion": 63,
      "art": "lernwort",
-     "buch_latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
-     "buch_deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben",
+     "buch_latein": "cūrāre",
+     "buch_deutsch": "lassen",
      "was_neu": [
       "formangabe_neu",
       "bedeutung_neu"
      ],
      "bedeutung_diff": {
       "neu": [
-       "lassen geben auf sich nehmen übergeben"
+       "lassen"
       ],
       "entfallen": [
        "pflegen",
        "sich kümmern",
        "sorgen"
       ]
-     }
+     },
+     "quellzeile": {
+      "buch_latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
+      "buch_deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben"
+     },
+     "gemeinsamer_hinweis": "mit Gerundivum im Akkusativ"
     }
    ],
    "bedeutungen_gesamt": [
@@ -3641,13 +3656,14 @@
      "wiederholt_in": []
     },
     {
-     "deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben",
+     "deutsch": "lassen",
      "erste_nennung": {
       "band": 3,
       "lektion": 63,
       "wort_id": "W-B3-L63-12"
      },
-     "wiederholt_in": []
+     "wiederholt_in": [],
+     "zusatz": "mit Gerundivum im Akkusativ"
     }
    ],
    "stammformen_voll": {
@@ -3669,7 +3685,7 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "mittel",
-   "begruendung": "Sammeleintrag B3-L63-12 (cūrāre/dare/suscipere/trādere + Gerundivum, Klammer) ist im Bestand ein einziger Eintrag und kann nur einem Lemma zugeordnet werden; Hauptlemma cūrāre, die anderen drei Lemmata verweisen über \"verweise_sammeleintrag\"."
+   "begruendung": "Buchzeile W-B3-L63-12 ist EINE Klammerzeile mit vier Verben (cūrāre/dare/suscipere/trādere, m. Gerundivum im Akk.); in Fassung 7 ist sie vier Lemmata zugeordnet (weitere_lemma_ids), bei cūrāre gilt nur „lassen“ (ChatGPT 1762/1776)."
   },
   {
    "lemma_id": "L-ego",
@@ -4544,8 +4560,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L50-18"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L50-18": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -7638,6 +7658,20 @@
      "was_neu": [
       "stammform_ppp_neu"
      ]
+    },
+    {
+     "wort_id": "W-B3-L63-12",
+     "band": 3,
+     "lektion": 63,
+     "art": "lernwort",
+     "buch_latein": "dare",
+     "buch_deutsch": "geben",
+     "was_neu": [],
+     "quellzeile": {
+      "buch_latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
+      "buch_deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben"
+     },
+     "gemeinsamer_hinweis": "mit Gerundivum im Akkusativ"
     }
    ],
    "bedeutungen_gesamt": [
@@ -7650,7 +7684,8 @@
      },
      "wiederholt_in": [
       "W-B1-L15-14",
-      "W-B2-L30-18"
+      "W-B2-L30-18",
+      "W-B3-L63-12"
      ]
     }
    ],
@@ -7684,18 +7719,20 @@
    },
    "wendungen": [
     "W-B1-L06-09",
-    "W-B2-L42-10"
+    "W-B2-L42-10",
+    "W-B3-L62-05"
    ],
    "wendungen_zuordnung": {
     "W-B1-L06-09": "gehoert_zu",
-    "W-B2-L42-10": "fachlich_zugeordnet"
+    "W-B2-L42-10": "fachlich_zugeordnet",
+    "W-B3-L62-05": "gehoert_zu"
    },
    "sicherheit": "hoch",
    "begruendung": "3 Auftreten (1x Lernwort, 2x Stammformenkasten): gleiche Grundform, Wortart und Konjugation.",
    "verweise_sammeleintrag": [
     {
      "wort_id": "W-B3-L63-12",
-     "hinweis": "Klammer-Sammeleintrag (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere \"lassen/geben/auf sich nehmen/übergeben\"; ist im Lemma L-curare gezählt, hier nur Verweis"
+     "hinweis": "Klammer-Sammelzeile (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere „lassen/geben/auf sich nehmen/übergeben“; Buchzeile unverändert, hier als Auftreten L63 mit der Bedeutung „geben“ gezählt"
     }
    ]
   },
@@ -8768,8 +8805,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L47-19"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L47-19": "gehoert_zu"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -10659,13 +10700,17 @@
     "W-B1-L08-14",
     "W-B1-L08-15",
     "W-B1-L08-16",
-    "W-B1-L08-17"
+    "W-B1-L08-17",
+    "W-B1-L10-04",
+    "W-B2-L47-19"
    ],
    "wendungen_zuordnung": {
     "W-B1-L08-14": "gehoert_zu",
     "W-B1-L08-15": "gehoert_zu",
     "W-B1-L08-16": "gehoert_zu",
-    "W-B1-L08-17": "gehoert_zu"
+    "W-B1-L08-17": "gehoert_zu",
+    "W-B1-L10-04": "gehoert_zu",
+    "W-B2-L47-19": "gehoert_zu"
    },
    "sicherheit": "hoch",
    "begruendung": "3 Auftreten (1x Lernwort, 2x Stammformenkasten): gleiche Grundform, Wortart und Konjugation."
@@ -11828,7 +11873,11 @@
    "begruendung": "post (m. Akk.) \"nach; hinter\" (B1-L09-12): Präposition; getrennt vom Adverb wegen Kriterium \"gleiche Wortart\" (im Wörterbuch üblich ein Eintrag; Alternative: zusammenlegen).",
    "verwandt_mit_lemma_ids": [
     "L-post-2"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-post-2"
+   ],
+   "verwendung": "mit Akkusativ (Präposition): post + Akk. – „nach; hinter“"
   },
   {
    "lemma_id": "L-e-ex",
@@ -11876,8 +11925,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B1-L22-21"
+   ],
+   "wendungen_zuordnung": {
+    "W-B1-L22-21": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -11981,7 +12034,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "Präposition cum (m. Abl.) \"mit\" (B1-L09-15): andere Wortart als die Subjunktion cum."
+   "begruendung": "Präposition cum (m. Abl.) \"mit\" (B1-L09-15): andere Wortart als die Subjunktion cum.",
+   "homonym_getrennt_weil": "Herkunft und Konstruktion: cum + Abl. (Präposition „mit“) und cum als Subjunktion (älter quom) sind historisch verschiedene Wörter (Partner: L-cum-2)"
   },
   {
    "lemma_id": "L-sine",
@@ -12131,8 +12185,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L36-30"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L36-30": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -12615,8 +12673,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L34-32"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L34-32": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -13553,8 +13615,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B1-L22-21"
+   ],
+   "wendungen_zuordnung": {
+    "W-B1-L22-21": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -13668,7 +13734,11 @@
    "begruendung": "ut \"wie\" (B1-L10-19; Vergleichs-/Modaladverb m. Ind.); Wendung ut (prīmum) m. Ind. Perf. \"sobald\" (B2-L37-22) hierher. Getrennt von ut (m. Konj.) wegen Wortart/Konstruktion; Alternative: ein Lemma ut.",
    "verwandt_mit_lemma_ids": [
     "L-ut-2"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-ut-2"
+   ],
+   "verwendung": "nach Modus: ut mit Indikativ, Adverb – „wie“"
   },
   {
    "lemma_id": "L-gratia",
@@ -14386,8 +14456,12 @@
     "ppp_im_buch": true,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L38-08"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L38-08": "gehoert_zu"
+   },
    "sicherheit": "hoch",
    "begruendung": "3 Auftreten (1x Lernwort, 2x Stammformenkasten): gleiche Grundform, Wortart und Konjugation."
   },
@@ -15291,8 +15365,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B1-L22-21"
+   ],
+   "wendungen_zuordnung": {
+    "W-B1-L22-21": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": "",
    "verwandt_mit_lemma_ids": []
@@ -16479,11 +16557,13 @@
    },
    "wendungen": [
     "W-B1-L12-23",
-    "W-B1-L12-24"
+    "W-B1-L12-24",
+    "W-B1-L22-18"
    ],
    "wendungen_zuordnung": {
     "W-B1-L12-23": "gehoert_zu",
-    "W-B1-L12-24": "gehoert_zu"
+    "W-B1-L12-24": "gehoert_zu",
+    "W-B1-L22-18": "fachlich_zugeordnet"
    },
    "sicherheit": "hoch",
    "begruendung": ""
@@ -18320,8 +18400,14 @@
     "ppp_im_buch": false,
     "hinweis": "kein PPP im Buch angegeben"
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L56-16",
+    "W-B3-L56-17"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L56-16": "fachlich_zugeordnet",
+    "W-B3-L56-17": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -18383,8 +18469,14 @@
     "ppp_im_buch": false,
     "hinweis": "kein PPP im Buch angegeben"
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L56-16",
+    "W-B3-L56-17"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L56-16": "fachlich_zugeordnet",
+    "W-B3-L56-17": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -19527,10 +19619,12 @@
     "hinweis": ""
    },
    "wendungen": [
+    "W-B2-L36-19",
     "W-B2-L40-18"
    ],
    "wendungen_zuordnung": {
-    "W-B2-L40-18": "fachlich_zugeordnet"
+    "W-B2-L40-18": "fachlich_zugeordnet",
+    "W-B2-L36-19": "gehoert_zu"
    },
    "sicherheit": "hoch",
    "begruendung": "3 Auftreten (1x Lernwort, 2x Stammformenkasten): gleiche Grundform, Wortart und Konjugation."
@@ -19636,8 +19730,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L49-26"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L49-26": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -19689,8 +19787,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L36-30"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L36-30": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -20342,8 +20444,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L34-32"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L34-32": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -20379,6 +20485,20 @@
      "was_neu": [
       "stammform_ppp_neu"
      ]
+    },
+    {
+     "wort_id": "W-B3-L63-12",
+     "band": 3,
+     "lektion": 63,
+     "art": "lernwort",
+     "buch_latein": "trādere",
+     "buch_deutsch": "übergeben",
+     "was_neu": [],
+     "quellzeile": {
+      "buch_latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
+      "buch_deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben"
+     },
+     "gemeinsamer_hinweis": "mit Gerundivum im Akkusativ"
     }
    ],
    "bedeutungen_gesamt": [
@@ -20390,7 +20510,8 @@
       "wort_id": "W-B1-L16-08"
      },
      "wiederholt_in": [
-      "W-B2-L32-07"
+      "W-B2-L32-07",
+      "W-B3-L63-12"
      ]
     }
    ],
@@ -20429,7 +20550,7 @@
    "verweise_sammeleintrag": [
     {
      "wort_id": "W-B3-L63-12",
-     "hinweis": "Klammer-Sammeleintrag (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere \"lassen/geben/auf sich nehmen/übergeben\"; ist im Lemma L-curare gezählt, hier nur Verweis"
+     "hinweis": "Klammer-Sammelzeile (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere „lassen/geben/auf sich nehmen/übergeben“; Buchzeile unverändert, hier als Auftreten L63 mit der Bedeutung „übergeben“ gezählt"
     }
    ]
   },
@@ -21929,8 +22050,12 @@
     "ppp_im_buch": false,
     "hinweis": "kein PPP im Buch angegeben"
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L29-25"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L29-25": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -22196,6 +22321,20 @@
      "was_neu": [
       "stammform_ppp_neu"
      ]
+    },
+    {
+     "wort_id": "W-B3-L63-12",
+     "band": 3,
+     "lektion": 63,
+     "art": "lernwort",
+     "buch_latein": "suscipere",
+     "buch_deutsch": "auf sich nehmen",
+     "was_neu": [],
+     "quellzeile": {
+      "buch_latein": "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))",
+      "buch_deutsch": "lassen\ngeben\nauf sich nehmen\nübergeben"
+     },
+     "gemeinsamer_hinweis": "mit Gerundivum im Akkusativ"
     }
    ],
    "bedeutungen_gesamt": [
@@ -22207,7 +22346,8 @@
       "wort_id": "W-B1-L18-07"
      },
      "wiederholt_in": [
-      "W-B2-L39-02"
+      "W-B2-L39-02",
+      "W-B3-L63-12"
      ]
     }
    ],
@@ -22246,7 +22386,7 @@
    "verweise_sammeleintrag": [
     {
      "wort_id": "W-B3-L63-12",
-     "hinweis": "Klammer-Sammeleintrag (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere \"lassen/geben/auf sich nehmen/übergeben\"; ist im Lemma L-curare gezählt, hier nur Verweis"
+     "hinweis": "Klammer-Sammelzeile (m. Gerundivum im Akk.): cūrāre/dare/suscipere/trādere „lassen/geben/auf sich nehmen/übergeben“; Buchzeile unverändert, hier als Auftreten L63 mit der Bedeutung „auf sich nehmen“ gezählt"
     }
    ]
   },
@@ -23865,8 +24005,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B1-L22-18"
+   ],
+   "wendungen_zuordnung": {
+    "W-B1-L22-18": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -24355,8 +24499,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L29-25"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L29-25": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -25525,7 +25673,11 @@
    "verwandt_mit_lemma_ids": [
     "L-quo-2",
     "L-quo-eo"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-quo-2"
+   ],
+   "verwendung": "Richtung: quō – „wohin?“"
   },
   {
    "lemma_id": "L-ire",
@@ -26629,11 +26781,13 @@
    },
    "wendungen": [
     "W-B1-L22-15",
-    "W-B1-L22-16"
+    "W-B1-L22-16",
+    "W-B2-L36-29"
    ],
    "wendungen_zuordnung": {
     "W-B1-L22-15": "fachlich_zugeordnet",
-    "W-B1-L22-16": "fachlich_zugeordnet"
+    "W-B1-L22-16": "fachlich_zugeordnet",
+    "W-B2-L36-29": "fachlich_zugeordnet"
    },
    "sicherheit": "hoch",
    "begruendung": ""
@@ -26888,8 +27042,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L49-26"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L49-26": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -27165,7 +27323,11 @@
    "begruendung": "causa, -ae f \"Grund, Ursache\" (B1-L23-03).",
    "verwandt_mit_lemma_ids": [
     "L-causa-2"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-causa-2"
+   ],
+   "verwendung": "als Nomen: causa, -ae f – „der Grund, die Ursache“"
   },
   {
    "lemma_id": "L-ceteri",
@@ -27614,7 +27776,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "-ne (enklitische Fragepartikel, B1-L23-14)."
+   "begruendung": "-ne (enklitische Fragepartikel, B1-L23-14).",
+   "homonym_getrennt_weil": "Vokallänge und Funktion: -ne ist die angehängte Fragepartikel, nē (langes ē) die Verneinung bzw. der Einleiter von Nebensätzen (Partner: L-ne-2)"
   },
   {
    "lemma_id": "L-iurare",
@@ -28351,8 +28514,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L27-11"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L27-11": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -28404,8 +28571,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L36-29"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L36-29": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -29420,8 +29591,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L27-11"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L27-11": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -29985,10 +30160,12 @@
     "hinweis": ""
    },
    "wendungen": [
-    "W-B2-L27-14"
+    "W-B2-L27-14",
+    "W-B3-L57-29"
    ],
    "wendungen_zuordnung": {
-    "W-B2-L27-14": "gehoert_zu"
+    "W-B2-L27-14": "gehoert_zu",
+    "W-B3-L57-29": "fachlich_zugeordnet"
    },
    "sicherheit": "hoch",
    "begruendung": ""
@@ -30811,10 +30988,14 @@
     "hinweis": ""
    },
    "wendungen": [
-    "W-B2-L28-06"
+    "W-B2-L28-06",
+    "W-B3-L67-15",
+    "W-B3-L67-16"
    ],
    "wendungen_zuordnung": {
-    "W-B2-L28-06": "gehoert_zu"
+    "W-B2-L28-06": "gehoert_zu",
+    "W-B3-L67-15": "gehoert_zu",
+    "W-B3-L67-16": "gehoert_zu"
    },
    "sicherheit": "hoch",
    "begruendung": ""
@@ -31048,7 +31229,8 @@
      ],
      "text": "Infinitiv: nur Längenzeichen/Akzent abweichend: parere / parĕre"
     }
-   ]
+   ],
+   "homonym_getrennt_weil": "Flexion und Stammformen: pārēre (e-Konjugation, „gehorchen“) und parĕre, pariō, peperī (kons. Konjugation, „gebären; erwerben“) sind verschiedene Verben (Partner: L-parere-1)"
   },
   {
    "lemma_id": "L-flectere",
@@ -31179,7 +31361,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "hic, haec, hoc (Demonstrativpronomen, B2-L28-11)."
+   "begruendung": "hic, haec, hoc (Demonstrativpronomen, B2-L28-11).",
+   "homonym_getrennt_weil": "Flexion: hīc ist ein unveränderliches Adverb („hier“), hic, haec, hoc ein flektiertes Demonstrativpronomen (Partner: L-hic-1)"
   },
   {
    "lemma_id": "L-ille",
@@ -33022,7 +33205,11 @@
    "begruendung": "ubī (Subj.) \"sobald\" (B2-L29-24): Subjunktion; Wendung ubī (prīmum) (B2-L37-21) hängt hier.",
    "verwandt_mit_lemma_ids": [
     "L-ubi-1"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-ubi-1"
+   ],
+   "verwendung": "Zeit: ubī (Subj.) – „sobald“"
   },
   {
    "lemma_id": "L-imperator",
@@ -33379,7 +33566,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "occīdere, occīdō, occīdī, occīsum \"niederschlagen, töten\" (Kompositum von caedere, 3. Konj.)."
+   "begruendung": "occīdere, occīdō, occīdī, occīsum \"niederschlagen, töten\" (Kompositum von caedere, 3. Konj.).",
+   "homonym_getrennt_weil": "Vokallänge und Funktion: occīdere (von caedere, „töten“) und occidere (von cadere, „untergehen; sterben“); die Perfektformen occīdī und occidī sind nur ohne Längenzeichen gleich (ChatGPT 1775) (Partner: L-occidere-2)"
   },
   {
    "lemma_id": "L-praeesse",
@@ -34368,7 +34556,8 @@
    "begruendung": "liber, librī m \"Buch\" (B2-L31-17); Lektüre-Wortangabe B1-L25-04 gehört hierher (Verweis). Homonym zu līber (frei).",
    "vorher_als_lektuere_wortangabe": [
     "W-B1-L25-04"
-   ]
+   ],
+   "homonym_getrennt_weil": "Flexion: liber, librī m („Buch“) und līber, lībera, līberum („frei“) sind verschiedene Wörter (Partner: L-liber-2)"
   },
   {
    "lemma_id": "L-aedificium",
@@ -35111,8 +35300,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B2-L50-18"
+   ],
+   "wendungen_zuordnung": {
+    "W-B2-L50-18": "fachlich_zugeordnet"
+   },
    "sicherheit": "hoch",
    "begruendung": ""
   },
@@ -35240,7 +35433,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "occidere, óccidō, óccidī, – \"untergehen; umkommen\" (Kompositum von cadere); anderes Verb, Perfektform homograph occidī, kein PPP."
+   "begruendung": "occidere, óccidō, óccidī, – \"untergehen; umkommen\" (Kompositum von cadere); anderes Verb, Perfektform homograph occidī, kein PPP.",
+   "homonym_getrennt_weil": "Vokallänge und Funktion: occīdere (von caedere, „töten“) und occidere (von cadere, „untergehen; sterben“); die Perfektformen occīdī und occidī sind nur ohne Längenzeichen gleich (ChatGPT 1775) (Partner: L-occidere-1)"
   },
   {
    "lemma_id": "L-senatus",
@@ -40446,11 +40640,13 @@
    },
    "wendungen": [
     "W-B2-L37-09",
+    "W-B2-L37-24",
     "W-B2-L42-22"
    ],
    "wendungen_zuordnung": {
     "W-B2-L37-09": "gehoert_zu",
-    "W-B2-L42-22": "fachlich_zugeordnet"
+    "W-B2-L42-22": "fachlich_zugeordnet",
+    "W-B2-L37-24": "gehoert_zu"
    },
    "sicherheit": "hoch",
    "begruendung": ""
@@ -40951,7 +41147,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "Subjunktion cum: m. Ind. (B2-L37-19), cum prīmum (B2-L37-20), m. Konj. (B2-L39-12) = ein Lemma mit modusabhängigen Bedeutungen."
+   "begruendung": "Subjunktion cum: m. Ind. (B2-L37-19), cum prīmum (B2-L37-20), m. Konj. (B2-L39-12) = ein Lemma mit modusabhängigen Bedeutungen.",
+   "homonym_getrennt_weil": "Herkunft und Konstruktion: cum + Abl. (Präposition „mit“) und cum als Subjunktion (älter quom) sind historisch verschiedene Wörter (Partner: L-cum-1)"
   },
   {
    "lemma_id": "L-quod",
@@ -42083,13 +42280,21 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L64-10"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L64-10": "gehoert_zu"
+   },
    "sicherheit": "mittel",
    "begruendung": "ut (m. Konj.) \"dass; sodass; damit, um … zu\" (Subjunktion, B2-L38-18).",
    "verwandt_mit_lemma_ids": [
     "L-ut-1"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-ut-1"
+   ],
+   "verwendung": "nach Modus: ut mit Konjunktiv – „dass; sodass; damit, um ... zu“"
   },
   {
    "lemma_id": "L-ne-2",
@@ -42140,7 +42345,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "nē (m. Konj.) (Subjunktion/Verneinung, B2-L38-19): anderes Wort als -ne."
+   "begruendung": "nē (m. Konj.) (Subjunktion/Verneinung, B2-L38-19): anderes Wort als -ne.",
+   "homonym_getrennt_weil": "Vokallänge und Funktion: -ne ist die angehängte Fragepartikel, nē (langes ē) die Verneinung bzw. der Einleiter von Nebensätzen (Partner: L-ne-1)"
   },
   {
    "lemma_id": "L-desiderare",
@@ -52016,7 +52222,8 @@
    "begruendung": "līber, lībera, līberum \"frei\" (B2-L48-04): Adjektiv, lange erste Silbe; Homonym zu liber (Buch). līberī (Pl.) bleibt eigenes Lemma.",
    "verwandt_mit_lemma_ids": [
     "L-liberi"
-   ]
+   ],
+   "homonym_getrennt_weil": "Flexion: liber, librī m („Buch“) und līber, lībera, līberum („frei“) sind verschiedene Wörter (Partner: L-liber-1)"
   },
   {
    "lemma_id": "L-multitudo",
@@ -54378,7 +54585,8 @@
    "wendungen": [],
    "wendungen_zuordnung": {},
    "sicherheit": "hoch",
-   "begruendung": "lātus, -a, -um \"breit\" (B2-L50-13): Adjektiv."
+   "begruendung": "lātus, -a, -um \"breit\" (B2-L50-13): Adjektiv.",
+   "homonym_getrennt_weil": "Flexion: lātus, -a, -um (Adjektiv „breit“) und latus, lateris n (Substantiv „Seite“); lātus als PPP von ferre ist eine dritte Form, aber kein Lemma (Partner: L-latus-2)"
   },
   {
    "lemma_id": "L-aio",
@@ -54701,8 +54909,12 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L51-11"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L51-11": "gehoert_zu"
+   },
    "sicherheit": "hoch",
    "begruendung": "",
    "verwandt_mit_lemma_ids": [
@@ -57324,7 +57536,11 @@
    "begruendung": "post (Adv.) \"später\" (B3-L53-13): Adverb; Alternative: mit post#praep zusammenlegen.",
    "verwandt_mit_lemma_ids": [
     "L-post-1"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-post-1"
+   ],
+   "verwendung": "ohne Akkusativ (Adverb): post – „später“"
   },
   {
    "lemma_id": "L-paulum-paulo",
@@ -60701,16 +60917,14 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [
+   "wendungen": [],
+   "wendungen_zuordnung": {},
+   "sicherheit": "hoch",
+   "begruendung": "",
+   "querverweis_wendungen": [
     "W-B3-L56-16",
     "W-B3-L56-17"
-   ],
-   "wendungen_zuordnung": {
-    "W-B3-L56-16": "fachlich_zugeordnet",
-    "W-B3-L56-17": "fachlich_zugeordnet"
-   },
-   "sicherheit": "hoch",
-   "begruendung": ""
+   ]
   },
   {
    "lemma_id": "L-inanis",
@@ -60984,10 +61198,15 @@
     "ppp_im_buch": null,
     "hinweis": ""
    },
-   "wendungen": [],
-   "wendungen_zuordnung": {},
+   "wendungen": [
+    "W-B3-L67-26"
+   ],
+   "wendungen_zuordnung": {
+    "W-B3-L67-26": "gehoert_zu"
+   },
    "sicherheit": "hoch",
-   "begruendung": "latus, lateris n \"Seite, Flanke\" (B3-L56-23): Substantiv n., kurze erste Silbe."
+   "begruendung": "latus, lateris n \"Seite, Flanke\" (B3-L56-23): Substantiv n., kurze erste Silbe.",
+   "homonym_getrennt_weil": "Flexion: lātus, -a, -um (Adjektiv „breit“) und latus, lateris n (Substantiv „Seite“); lātus als PPP von ferre ist eine dritte Form, aber kein Lemma (Partner: L-latus-1)"
   },
   {
    "lemma_id": "L-attingere",
@@ -67504,7 +67723,11 @@
    "begruendung": "causā (m. Gen.; nachgestellt) \"wegen\" (B3-L61-19): erstarrter Ablativ als Postposition, eigenes Lernwort; Alternative: unter causa-1.",
    "verwandt_mit_lemma_ids": [
     "L-causa-1"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-causa-1"
+   ],
+   "verwendung": "causā nachgestellt nach einem Genitiv – „um ... willen, wegen“"
   },
   {
    "lemma_id": "L-arcere",
@@ -73910,7 +74133,11 @@
    "verwandt_mit_lemma_ids": [
     "L-quo-1",
     "L-quo-eo"
-   ]
+   ],
+   "gleiches_wort_wie": [
+    "L-quo-1"
+   ],
+   "verwendung": "Zweck mit Komparativ: quō (m. Konj.) – „damit umso“"
   },
   {
    "lemma_id": "L-pertinere",
@@ -75688,10 +75915,11 @@
    "buch_deutsch": "bestrafen",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-poena"
+    "L-poena",
+    "L-afficere"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-afficere (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B1-L10-03"
   },
   {
@@ -75977,7 +76205,11 @@
    ],
    "zuordnung": "gehoert_zu",
    "zuordnung_hinweis": "",
-   "gehoert_zu_im_bestand": "W-B1-L12-22"
+   "gehoert_zu_im_bestand": "W-B1-L12-22",
+   "notiz_lemma_ids": [
+    "L-is"
+   ],
+   "notiz": "ēiusmodī = ēius + modī; is nur als Bildungsnotiz, kein eigenes Abrufziel; Kernwort bleibt modus"
   },
   {
    "wort_id": "W-B1-L12-27",
@@ -76452,9 +76684,12 @@
    "buch_latein": "nūllo modō",
    "buch_deutsch": "auf keine Weise",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "nūllō modō: Kandidaten nullus / modus (Wendung ohne gehört_zu)",
+   "kernwort_lemma_ids": [
+    "L-modus",
+    "L-nullus"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": ""
   },
   {
@@ -76495,9 +76730,13 @@
    "buch_latein": "ex eō tempore",
    "buch_deutsch": "seit dieser Zeit",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "ex eō tempore: Kandidaten tempus / is / ē-ex (Wendung ohne gehört_zu)",
+   "kernwort_lemma_ids": [
+    "L-tempus",
+    "L-e-ex",
+    "L-is"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme); e-ex nur Funktionswort, optional (ChatGPT 1761)",
    "gehoert_zu_im_bestand": ""
   },
   {
@@ -76937,9 +77176,12 @@
    "buch_latein": "rēs pūblica, reī pūblicae f",
    "buch_deutsch": "der Staat, die Republik",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "rēs pūblica: Kandidaten res / publicus (gehört_zu war fallere, falsch)",
+   "kernwort_lemma_ids": [
+    "L-res",
+    "L-publicus"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L27-10"
   },
   {
@@ -77145,9 +77387,12 @@
    "buch_latein": "Amīcus mihi auxilium negat.",
    "buch_deutsch": "Der Freund verweigert mir Hilfe.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "Beispielsatz \"Amīcus mihi auxilium negat.\": gehört_zu war ubī, passt nicht erkennbar; Kandidaten negare / auxilium / ubi#konj",
+   "kernwort_lemma_ids": [
+    "L-negare",
+    "L-auxilium"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L29-24"
   },
   {
@@ -77353,9 +77598,12 @@
    "buch_latein": "homō dē plēbe",
    "buch_deutsch": "ein Mensch aus dem Volk",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "homō dē plēbe: Kandidaten homo / plebs (gehört_zu war prōvincia, falsch)",
+   "kernwort_lemma_ids": [
+    "L-homo",
+    "L-plebs"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L34-30"
   },
   {
@@ -77427,10 +77675,11 @@
    "buch_deutsch": "(eine Frau) heiraten",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-uxor"
+    "L-uxor",
+    "L-ducere"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-ducere (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B2-L36-18"
   },
   {
@@ -77456,9 +77705,12 @@
    "buch_latein": "diēs noctēsque",
    "buch_deutsch": "Tag und Nacht",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "diēs noctēsque: Kandidaten dies / nox (gehört_zu war apud, falsch)",
+   "kernwort_lemma_ids": [
+    "L-dies",
+    "L-nox"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L36-28"
   },
   {
@@ -77469,9 +77721,12 @@
    "buch_latein": "sub monte",
    "buch_deutsch": "am Fuß des Berges",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "sub monte: Kandidaten sub / mons (gehört_zu war apud, falsch)",
+   "kernwort_lemma_ids": [
+    "L-mons",
+    "L-sub"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L36-28"
   },
   {
@@ -77573,10 +77828,11 @@
    "buch_deutsch": "es trifft sich gut, dass",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-quod"
+    "L-quod",
+    "L-evenire"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-evenire (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B2-L37-23"
   },
   {
@@ -77633,10 +77889,11 @@
    "buch_deutsch": "die Hoffnung aufgeben",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-spes"
+    "L-spes",
+    "L-deponere"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-deponere (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B2-L38-07"
   },
   {
@@ -78252,11 +78509,15 @@
    "buch_deutsch": "Die Römer erweisen Caesar freiwillig Ehren.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-ultro"
+    "L-ultro",
+    "L-afficere",
+    "L-honor"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
-   "gehoert_zu_im_bestand": "W-B2-L47-18"
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-afficere, L-honor (ChatGPT 1761/1775)",
+   "gehoert_zu_im_bestand": "W-B2-L47-18",
+   "am_druck_pruefen": "Kasus Caesarī/Caesarem",
+   "keine_kasusaufgabe": true
   },
   {
    "wort_id": "W-B2-L47-20",
@@ -78521,9 +78782,12 @@
    "buch_latein": "terrā marīque",
    "buch_deutsch": "zu Wasser und zu Lande",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "terrā marīque: Kandidaten terra / mare (gehört_zu war sinus, falsch)",
+   "kernwort_lemma_ids": [
+    "L-terra",
+    "L-mare"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L49-25"
   },
   {
@@ -78564,9 +78828,12 @@
    "buch_latein": "in summō templō",
    "buch_deutsch": "oben auf dem Tempel; am höchsten Punkt des Tempels",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "in summō templō: Kandidaten summus / templum (gehört_zu war cella, falsch)",
+   "kernwort_lemma_ids": [
+    "L-templum",
+    "L-summus"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B2-L50-17"
   },
   {
@@ -78623,10 +78890,11 @@
    "buch_deutsch": "aus Begierde",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-inducere"
+    "L-inducere",
+    "L-cupido"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-cupido (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L51-10"
   },
   {
@@ -79028,11 +79296,15 @@
    "buch_deutsch": "(unerfüllbar) wenn doch/wenn doch\nnicht",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-utinam"
+    "L-velle",
+    "L-nolle"
    ],
    "zuordnung": "fachlich_zugeordnet",
-   "zuordnung_hinweis": "gehört_zu utinam beibehalten; enthaelt zugleich velle/nolle (Konj. vellem/nōllem)",
-   "gehoert_zu_im_bestand": "W-B3-L56-15"
+   "zuordnung_hinweis": "gehört_zu utinam beibehalten; enthaelt zugleich velle/nolle (Konj. vellem/nōllem); F7: Kernwort ergänzt: L-velle, L-nolle (ChatGPT 1761/1775); F7: utinam nur Querverweis (steht nicht im Text), Kernwörter velle + nolle",
+   "gehoert_zu_im_bestand": "W-B3-L56-15",
+   "querverweis_lemma_ids": [
+    "L-utinam"
+   ]
   },
   {
    "wort_id": "W-B3-L56-17",
@@ -79043,11 +79315,15 @@
    "buch_deutsch": "(erfüllbar) hoffentlich; doch bitte/\nhoffentlich nicht; doch bitte nicht",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-utinam"
+    "L-velle",
+    "L-nolle"
    ],
    "zuordnung": "fachlich_zugeordnet",
-   "zuordnung_hinweis": "gehört_zu utinam beibehalten; enthaelt zugleich velle/nolle (Konj. velim/nōlim)",
-   "gehoert_zu_im_bestand": "W-B3-L56-15"
+   "zuordnung_hinweis": "gehört_zu utinam beibehalten; enthaelt zugleich velle/nolle (Konj. velim/nōlim); F7: Kernwort ergänzt: L-velle, L-nolle (ChatGPT 1761/1775); F7: utinam nur Querverweis (steht nicht im Text), Kernwörter velle + nolle",
+   "gehoert_zu_im_bestand": "W-B3-L56-15",
+   "querverweis_lemma_ids": [
+    "L-utinam"
+   ]
   },
   {
    "wort_id": "W-B3-L56-22",
@@ -79162,9 +79438,12 @@
    "buch_latein": "vel etiam",
    "buch_deutsch": "oder sogar",
    "grund": "Wendung/Beispiel: kein eigenes Lemma; Kernwort unklar (siehe unklar)",
-   "kernwort_lemma_ids": [],
-   "zuordnung": "unklar",
-   "zuordnung_hinweis": "vel etiam: Kandidaten vel / etiam (gehört_zu war certus, falsch)",
+   "kernwort_lemma_ids": [
+    "L-vel",
+    "L-etiam"
+   ],
+   "zuordnung": "fachlich_zugeordnet",
+   "zuordnung_hinweis": "F7: zuvor „unklar“; Kernwörter nach ChatGPT 1775 (Einzelabnahme)",
    "gehoert_zu_im_bestand": "W-B3-L57-28"
   },
   {
@@ -79446,10 +79725,11 @@
    "buch_deutsch": "sich Mühe geben bei, sich bemühen um",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-opera"
+    "L-opera",
+    "L-dare"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-dare (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L62-03"
   },
   {
@@ -79521,10 +79801,11 @@
    "buch_deutsch": "es geschah/es kam vor, dass",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-fieri"
+    "L-fieri",
+    "L-ut-2"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-ut-2 (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L64-08"
   },
   {
@@ -79630,7 +79911,8 @@
    ],
    "zuordnung": "gehoert_zu",
    "zuordnung_hinweis": "",
-   "gehoert_zu_im_bestand": "W-B3-L66-20"
+   "gehoert_zu_im_bestand": "W-B3-L66-20",
+   "ist_notiz_zu": "W-B3-L66-21"
   },
   {
    "wort_id": "W-B3-L67-04",
@@ -79656,10 +79938,11 @@
    "buch_deutsch": "und niemand",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-quisquam"
+    "L-quisquam",
+    "L-neque-nec"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-neque-nec (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L67-14"
   },
   {
@@ -79671,10 +79954,11 @@
    "buch_deutsch": "und nichts",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-quisquam"
+    "L-quisquam",
+    "L-neque-nec"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-neque-nec (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L67-14"
   },
   {
@@ -79746,10 +80030,11 @@
    "buch_deutsch": "Er weicht mir nicht von der Seite.",
    "grund": "Wendung/Beispiel: kein eigenes Lemma (Auftrag); dem Kernwort-Lemma als Verweis zugeordnet",
    "kernwort_lemma_ids": [
-    "L-haerere"
+    "L-haerere",
+    "L-latus-2"
    ],
    "zuordnung": "gehoert_zu",
-   "zuordnung_hinweis": "",
+   "zuordnung_hinweis": "F7: Kernwort ergänzt: L-latus-2 (ChatGPT 1761/1775)",
    "gehoert_zu_im_bestand": "W-B3-L67-25"
   }
  ],
@@ -79763,7 +80048,8 @@
    "kandidaten_lemma_ids": [
     "L-nullus",
     "L-modus"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-modus, L-nullus (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B1-L22-21",
@@ -79775,7 +80061,8 @@
     "L-tempus",
     "L-is",
     "L-e-ex"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-tempus, L-e-ex, L-is (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L27-11",
@@ -79786,7 +80073,8 @@
    "kandidaten_lemma_ids": [
     "L-res",
     "L-publicus"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-res, L-publicus (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L29-25",
@@ -79798,7 +80086,8 @@
     "L-negare",
     "L-auxilium",
     "L-ubi-2"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-negare, L-auxilium (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L34-32",
@@ -79809,7 +80098,8 @@
    "kandidaten_lemma_ids": [
     "L-homo",
     "L-plebs"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-homo, L-plebs (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L36-29",
@@ -79820,7 +80110,8 @@
    "kandidaten_lemma_ids": [
     "L-dies",
     "L-nox"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-dies, L-nox (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L36-30",
@@ -79831,7 +80122,8 @@
    "kandidaten_lemma_ids": [
     "L-sub",
     "L-mons"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-mons, L-sub (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L49-26",
@@ -79842,7 +80134,8 @@
    "kandidaten_lemma_ids": [
     "L-terra",
     "L-mare"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-terra, L-mare (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B2-L50-18",
@@ -79853,7 +80146,8 @@
    "kandidaten_lemma_ids": [
     "L-summus",
     "L-templum"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-templum, L-summus (ChatGPT 1775)"
   },
   {
    "wort_id": "W-B3-L57-29",
@@ -79864,7 +80158,8 @@
    "kandidaten_lemma_ids": [
     "L-vel",
     "L-etiam"
-   ]
+   ],
+   "aufgeloest_f7": "Kernwörter gesetzt: L-vel, L-etiam (ChatGPT 1775)"
   }
  ],
  "auffaelligkeiten": [
@@ -82979,9 +83274,9 @@
   "lemmata_mit_mehreren_auftreten": 125,
   "auftreten_verteilung": {
    "1": 1147,
-   "2": 72,
-   "3": 52,
-   "4": 1
+   "2": 70,
+   "3": 53,
+   "4": 2
   },
   "homonym_gruppen": 12,
   "homonym_paare": 12,
@@ -83025,9 +83320,9 @@
    "praesens": 112
   },
   "wendungen_zuordnung": {
-   "fachlich_zugeordnet": 43,
+   "fachlich_zugeordnet": 53,
    "gehoert_zu": 240,
-   "unklar": 10
+   "unklar": 0
   },
   "wendungen_gehoert_zu_korrigiert": {
    "anzahl": 37,

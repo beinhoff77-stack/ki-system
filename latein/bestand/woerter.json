@@ -5578,7 +5578,8 @@
   "deutsch_herkunft": "",
   "randverweis": "",
   "kernwort_lemma_ids": [
-   "L-poena"
+   "L-poena",
+   "L-afficere"
   ]
  },
  {
@@ -7365,7 +7366,11 @@
   "randverweis": "",
   "kernwort_lemma_ids": [
    "L-modus"
-  ]
+  ],
+  "notiz_lemma_ids": [
+   "L-is"
+  ],
+  "notiz": "ēiusmodī = ēius + modī; is nur als Bildungsnotiz, kein eigenes Abrufziel; Kernwort bleibt modus"
  },
  {
   "id": "W-B1-L12-25",
@@ -21380,7 +21385,8 @@
   "pos_im_buch": 18,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-uxor"
+   "L-uxor",
+   "L-ducere"
   ]
  },
  {
@@ -22148,7 +22154,8 @@
   "pos_im_buch": 17,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-quod"
+   "L-quod",
+   "L-evenire"
   ]
  },
  {
@@ -22598,7 +22605,8 @@
   "pos_im_buch": 7,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-spes"
+   "L-spes",
+   "L-deponere"
   ]
  },
  {
@@ -27553,8 +27561,12 @@
   "pos_im_buch": 12,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-ultro"
-  ]
+   "L-ultro",
+   "L-afficere",
+   "L-honor"
+  ],
+  "am_druck_pruefen": "Kasus Caesarī/Caesarem",
+  "keine_kasusaufgabe": true
  },
  {
   "id": "W-B2-L47-20",
@@ -29402,7 +29414,8 @@
   "pos_im_buch": 8,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-inducere"
+   "L-inducere",
+   "L-cupido"
   ]
  },
  {
@@ -32198,6 +32211,10 @@
   "pos_im_buch": 14,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
+   "L-velle",
+   "L-nolle"
+  ],
+  "querverweis_lemma_ids": [
    "L-utinam"
   ]
  },
@@ -32221,6 +32238,10 @@
   "pos_im_buch": 15,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
+   "L-velle",
+   "L-nolle"
+  ],
+  "querverweis_lemma_ids": [
    "L-utinam"
   ]
  },
@@ -35451,7 +35472,8 @@
   "pos_im_buch": 3,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-opera"
+   "L-opera",
+   "L-dare"
   ]
  },
  {
@@ -36151,7 +36173,19 @@
   "unsicher": "Zeilenzählung: als 1 Zeile gezählt (4 Verben)",
   "pos_im_buch": 11,
   "bemerkung_bestand": [],
-  "lemma_id": "L-curare"
+  "lemma_id": "L-curare",
+  "weitere_lemma_ids": [
+   "L-dare",
+   "L-suscipere",
+   "L-tradere"
+  ],
+  "gemeinsamer_hinweis": "mit Gerundivum im Akkusativ",
+  "bedeutung_je_lemma": {
+   "L-curare": "lassen",
+   "L-dare": "geben",
+   "L-suscipere": "auf sich nehmen",
+   "L-tradere": "übergeben"
+  }
  },
  {
   "id": "W-B3-L63-13",
@@ -36574,7 +36608,8 @@
   "pos_im_buch": 8,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-fieri"
+   "L-fieri",
+   "L-ut-2"
   ]
  },
  {
@@ -37794,7 +37829,8 @@
   ],
   "kernwort_lemma_ids": [
    "L-quippe"
-  ]
+  ],
+  "ist_notiz_zu": "W-B3-L66-21"
  },
  {
   "id": "W-B3-L67-01",
@@ -38112,7 +38148,8 @@
   "pos_im_buch": 13,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-quisquam"
+   "L-quisquam",
+   "L-neque-nec"
   ]
  },
  {
@@ -38135,7 +38172,8 @@
   "pos_im_buch": 13,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-quisquam"
+   "L-quisquam",
+   "L-neque-nec"
   ]
  },
  {
@@ -38355,7 +38393,8 @@
   "pos_im_buch": 18,
   "bemerkung_bestand": [],
   "kernwort_lemma_ids": [
-   "L-haerere"
+   "L-haerere",
+   "L-latus-2"
   ]
  },
  {

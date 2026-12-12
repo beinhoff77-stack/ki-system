@@ -1,5 +1,14 @@
 # BERICHT Bestand Adeamus (Band 1-3), Fassung 6 (12.12.2026)
 
+## Fassung 7 (13.12.2026, Feinarbeit 9)
+
+Fassung 6 liegt unverändert in bestand/alt_v6/ (lernziele, lemmata, woerter); englisch_v2.json unverändert, neu plan/englisch_v3.json. Skripte: /home/claude/skripte/feinarbeit9/f7/. Protokoll: feinarbeit9_protokoll.md, offene Punkte: korrekturen_offen.md (Abschnitt „Feinarbeit 9“). Summen unverändert (1753 Buchzeilen, 1272 Lemmata, 205 Grammatikschritte, 496 Kann-Ziele, 67 Wortschatz-Ziele), Kennungen unverändert.
+
+- **Regeltexte:** 125 Schritte (Band 1: 75, Band 3: 50) in lernziele.json neu gefasst (`regel`; alter Text in `regel_alt`), eingearbeitet sind die Fachkorrekturen aus ChatGPT 1766/1758/1768; die 20 Texte mit Abstand „nah“ wurden neu strukturiert (jetzt alle unter 55, Höchstwert aller 125: 54). Neue Felder `regel_stand`, `regel_abstand`, `regel_offen`. Offen markiert: 10 zu lange Karten, 3 mit Tabellen-/Beispielbedarf, 3 am Druck zu prüfen (Vokallängen cupĕre/capere, fīli-ī; Formen unverändert).
+- **Englisch (englisch_v3.json):** 229 Lemmata von ChatGPT (17 Streitfälle + 212 Buchabgleich), 51 Streitfälle nach Helfer, 992 unverändert; 83 Brücken nach Positivliste 1770 (68 behalten, 15 weggelassen). Englisch ist Lernhilfe, kein Lösungsschlüssel.
+- **Lemmata/Wörter:** 5 Homonym-Paare (ubi, post, ut, causa, quo) bleiben getrennt, aber mit `gleiches_wort_wie`/`verwendung`; die 7 anderen mit `homonym_getrennt_weil`. 13 Wendungen bekamen zusätzliche Kernwörter, die 10 Wendungen ohne Kernwort sind in lemmata.json nachgezogen, W-B3-L66-22 ist Notiz zu -21, B2-L47-19 am Druck zu prüfen. Sammelzeile W-B3-L63-12 bleibt eine Buchzeile, ist aber vier Lemmata zugeordnet (`weitere_lemma_ids`); cūrāre behält nur „lassen“.
+- Alle Prüfungen bestanden (Summen, Kennungen, Feld-Diff, Längenzeichen, Abstand, Englisch, curare-Regressionstest).
+
 Erzeugt mit /home/claude/skripte/bestand_v6/bauen.py, uebersicht.py, bericht.py (Fassung 6, Feinarbeit 8; Fassung 5 liegt gesichert in bestand/alt_v5/, Fassung 4 in bestand/alt_v4/, Fassung 3 in bestand/alt_v3/, Fassung 2 in bestand/alt_v2/) und /home/claude/skripte/feinarbeit8/diff_v5_v6.py, /home/claude/skripte/feinarbeit7/diff_v4_v5.py, /home/claude/skripte/feinarbeit6/diff_v3_v4.py, /home/claude/skripte/feinarbeit5/diff_v2_v3.py und /home/claude/skripte/feinarbeit1/diff_v1_v2.py (python3 -I). Eingaben nur gelesen (Quelldateien mit Endung .vor_feinarbeit = Stand vor der Feinarbeit 1). Fassung 0 liegt unverändert in /home/claude/latein/bestand/alt_v0/, Fassung 1 in /home/claude/latein/bestand/alt_v1/. stichwort_gruppen.json und uebung_ziel_zuordnung* im Bestand wurden von diesem Bau weder gelesen noch geschrieben (Gruppen werden zur Prüfung in skripte/bestand_v6/stichwort_gruppen_neu_gerechnet.json neu gerechnet).
 
 ## 1. Summen

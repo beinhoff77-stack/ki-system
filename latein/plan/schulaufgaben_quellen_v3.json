@@ -1,0 +1,38 @@
+{
+  "stand": "2026-12-12",
+  "version": "v3",
+  "suchumfang": {"suchanfragen_ca": 36, "geoeffnete_seiten_ca": 14, "hinweis": "unter den geforderten 40 Anfragen, Index gesaettigt; mehrere WebFetch ohne Freigabe (PROVENANCE_REQUIRED)"},
+  "kernbefund": "Keine freie, vollstaendige Adeamus-C-Schulaufgabe mit Loesung und Notenschluessel gefunden. Neue freie vollstaendige Werke fuer Lernjahr 1/2/3: 0/0/0.",
+  "neu_frei_vollstaendig_je_lernjahr": {"lj1": 0, "lj2": 0, "lj3": 0, "sonstige": ["ISB Grundwissensaufgabe Jgst 9", "klassenarbeiten.de 3998 (Kl. 9)"]},
+  "funde": [
+    {"id": "a", "link": "https://www.gym8-lehrplan.bayern.de/contentserv/3.1.neu/g8.de/data/media/26675/Grundwissensaufgabe_fuer_die_Jahrgangsstufe_9_Latein.pdf", "herausgeber": "ISB", "bundesland": "Bayern", "lernjahr": "Jgst 9", "lehrwerk": "unabhaengig", "typ": "Grundwissenstest", "loesung": true, "bewertung": false, "struktur": "Hoertext ca. 8 Saetze, 11 Aufgaben, ca. 20 Teilaufgaben, keine Zeit", "jahr": 2006, "selbst_geoeffnet": true, "status": "frei und vollstaendig (kein Lj 1-3)"},
+    {"id": "b", "link": "https://lesejury.de/media/samples/230/9783411727230_leseprobe.pdf", "herausgeber": "Duden", "bundesland": null, "lernjahr": "Lj 1", "lehrwerk": "unabhaengig", "typ": "Klassenarbeit in Leseprobe", "loesung": false, "bewertung": false, "struktur": "6 Aufgaben Grundbegriffe, 45 Min, keine Punkte", "jahr": null, "selbst_geoeffnet": true, "status": "nur Vorschau"},
+    {"id": "c", "link": "https://www.lehmanns.ch/media/88672973", "herausgeber": "Stark, Bothe", "bundesland": null, "lernjahr": "Kl. 8/9 Ovid", "lehrwerk": "unabhaengig", "typ": "Klassenarbeit in Leseprobe", "loesung": true, "bewertung": true, "struktur": "Ue 63 Woerter, Zusatz 32 P (6/10/2+6/8), keine Zeit", "jahr": null, "selbst_geoeffnet": true, "status": "Leseprobe vollstaendig, nur eine Arbeit"},
+    {"id": "d", "link": "https://content.e-bookshelf.de/media/reading/L-14100763-dc75494034.pdf", "herausgeber": "Klett, Nickel", "bundesland": null, "lernjahr": "Lj 1", "lehrwerk": "unabhaengig", "typ": "Kurztests 1-40", "loesung": true, "bewertung": false, "struktur": "Vokabelkasten, 3 Schwierigkeitsstufen", "jahr": 2018, "selbst_geoeffnet": true, "status": "nur Vorschau"},
+    {"id": "e", "link": "https://uni-paderborn.de/fileadmin/zfs/Formulare_und_Flyer/Altsprachen/abschlusstest_latein_1.pdf", "herausgeber": "Uni Paderborn", "bundesland": "NRW", "lernjahr": "Erwachsene", "lehrwerk": "Kurs", "typ": "Abschlusstest", "loesung": false, "bewertung": true, "struktur": "30 Min, 66 P, 5 Aufgaben, Deutsch-Latein fuer Wendungen", "jahr": null, "selbst_geoeffnet": true, "status": "nicht geeignet"},
+    {"id": "f", "link": "https://lehrerfortbildung-bw.de/u_sprachlit/latein/gym/bp2004/fb3/1_diag/2_mittel/2_diag_wort/2_lernstandserhebung_abschluss_lb_wortschatz.pdf", "herausgeber": "LS Baden-Wuerttemberg", "bundesland": "BW", "lernjahr": "nach Lehrbuch", "lehrwerk": "unabhaengig", "typ": "Wortschatz-Diagnose", "loesung": false, "bewertung": true, "struktur": "60 BE, 6 Aufgaben", "jahr": null, "selbst_geoeffnet": true, "status": "frei, ohne Loesung"},
+    {"id": "g", "link": "https://schulportal.berlin.de/get-data/a72ffaf7-0133-4459-89cf-686f215ac6ac/Fachbrief_Alte_Sprachen_03.pdf", "herausgeber": "Berlin-Brandenburg", "bundesland": "BE/BB", "lernjahr": "Lj 1 bis Q2", "lehrwerk": "unabhaengig", "typ": "Aufgabenbank", "loesung": false, "bewertung": false, "struktur": "32 Beispielaufgaben, ohne BE", "jahr": 2020, "selbst_geoeffnet": true, "status": "nur Aufgabenbank"},
+    {"id": "h", "link": "https://www.klassenarbeiten.de/data/dynamic/pdf/3998.pdf", "herausgeber": "klassenarbeiten.de", "bundesland": null, "lernjahr": "Kl. 9", "lehrwerk": null, "typ": "Klassenarbeit", "loesung": true, "bewertung": false, "struktur": "Ue ca. 84 Woerter, Partizip + Futur", "jahr": null, "selbst_geoeffnet": true, "status": "frei und vollstaendig, Kl. 9"},
+    {"id": "i", "link": "https://learnattack.de/latein/klassenarbeiten/konjunktive-und-kasus", "herausgeber": "learnattack", "bundesland": null, "lernjahr": "Lj 3-4", "lehrwerk": null, "typ": "Klassenarbeit", "loesung": "unklar (Button, evtl. Anmeldung)", "bewertung": true, "struktur": "45 Min, 54 P, Ue 36 P/30 Min, 5 Aufgaben 1/3/3/5/6 P", "jahr": null, "selbst_geoeffnet": true, "status": "Aufgaben frei, Loesung unklar"},
+    {"id": "j", "link": "https://www.qua-lis.nrw.de/schulentwicklung-nrw", "herausgeber": "QUA-LiS NRW", "bundesland": "NRW", "lernjahr": "Jg. 7", "lehrwerk": null, "typ": "Klassenarbeiten 10635/10636/10637/11553", "loesung": true, "bewertung": true, "struktur": "28 bzw. 42 P, Ue 37-45 Woerter, Gewichtung 1:1 bzw. 2:1, 45 Min bei 11553", "jahr": null, "selbst_geoeffnet": false, "status": "unverifiziert (Download leitete um)"}
+  ],
+  "erfolglose_spuren": [
+    "ISB weitere-informationen Latein und freiwillige Lernstandserhebungen: Abruf nicht freigegeben",
+    "learnattack Listen 1/2/3-lernjahr: Abruf nicht freigegeben",
+    "mebis Fachforum Latein Kurs 227035: Zugang noetig",
+    "Sachsen-Anhalt NbA Stadtrundgang 7/8: Anmeldung erforderlich",
+    "LehrplanPLUS Latein 6 Serviceteil: nur Zaehlungen",
+    "Schulhomepages: nur Grundwissen und Lerntipps",
+    "Schweiz, Hessen, Thueringen, Sachsen, Brandenburg, Hamburg, Bremen: nur Lehrplaene",
+    "zum.de, 4teachers, lehrerfreund, meinunterricht.de: nichts brauchbar",
+    "Oesterreich: nur Richtlinien und Oberstufe-Modellschularbeiten"
+  ],
+  "unsicherheiten": [
+    "Suchumfang rund 36 statt 40 Anfragen",
+    "QUA-LiS-Daten nur aus Snippets",
+    "learnattack-Loesungen und Lj-1/2/3-Listen ungeprueft",
+    "Zeitangaben 45/20 Min aus catlux, nicht amtlich",
+    "Jahr bei den meisten Funden unbekannt",
+    "Berlin Fachbrief ohne Lizenzangabe"
+  ]
+}

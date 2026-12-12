@@ -89,6 +89,10 @@
      [
       "Umkehrrechnung",
       "die Rechnung, die etwas rückgängig macht: mal ↔ geteilt"
+     ],
+     [
+      "Probe",
+      "die gefundene Zahl einsetzen und nachrechnen, ob die Formel dann stimmt"
      ]
     ],
     "bild": {
@@ -524,6 +528,10 @@
      [
       "Grundseite g",
       "die Seite, auf der die Höhe steht – hier am Zaun"
+     ],
+     [
+      "Trapez",
+      "ein Viereck mit zwei parallelen Seiten a und c. Fläche: A = (a + c) · h : 2"
      ]
     ],
     "bild": {

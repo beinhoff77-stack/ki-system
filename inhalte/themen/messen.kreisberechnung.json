@@ -248,6 +248,10 @@
      [
       "≈",
       "„ungefähr gleich“"
+     ],
+     [
+      "36π",
+      "heißt 36 · π. So schreibt man das genaue Ergebnis, ohne π auszurechnen."
      ]
     ],
     "bild": {
@@ -534,6 +538,14 @@
      [
       "Bogen b",
       "der gebogene Rand außen"
+     ],
+     [
+      "Kreissektor",
+      "ein anderes Wort für Kreisausschnitt"
+     ],
+     [
+      "Kreisdiagramm",
+      "ein Kreis, der in Ausschnitte geteilt ist; jeder Ausschnitt zeigt einen Anteil"
      ]
     ]
    },
@@ -601,6 +613,10 @@
      [
       "R",
       "der äußere Radius; r ist der innere"
+     ],
+     [
+      "Sehne",
+      "eine Strecke zwischen zwei Punkten auf dem Kreisrand"
      ]
     ]
    }

@@ -216,6 +216,10 @@
      [
       "nach y umstellen",
       "so umformen, dass y allein links steht"
+     ],
+     [
+      "FE",
+      "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
      ]
     ]
    },

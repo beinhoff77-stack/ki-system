@@ -330,6 +330,10 @@
      [
       "Umrechnungszahl",
       "die Zahl, mit der man beim Umrechnen malnimmt oder teilt"
+     ],
+     [
+      "mg",
+      "Milligramm: 1 g = 1 000 mg. So wiegt man sehr Leichtes, etwa eine Tablette."
      ]
     ],
     "bild": {
@@ -644,6 +648,10 @@
      [
       "1 : 25 000",
       "gelesen „eins zu fünfundzwanzigtausend“"
+     ],
+     [
+      "Grundriss",
+      "die Zeichnung eines Zimmers oder Hauses von oben, wie ein Bauplan"
      ]
     ],
     "bild": {

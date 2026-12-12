@@ -669,6 +669,10 @@
      [
       "Probe",
       "Kontrolle: Lösung einsetzen und beide Seiten vergleichen"
+     ],
+     [
+      "a",
+      "ein Buchstabe wie x: Er steht für eine Zahl, die du erst herausfindest"
      ]
     ],
     "bild": {

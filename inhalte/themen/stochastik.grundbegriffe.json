@@ -111,6 +111,10 @@
      [
       "Ereignis",
       "eine Auswahl von Ergebnissen, z. B. „mehr als 4“"
+     ],
+     [
+      "ohne Zurücklegen",
+      "was gezogen ist, bleibt draußen. Beim zweiten Zug ist eins weniger da: aus 7 Kugeln erst 7, dann 6 Möglichkeiten."
      ]
     ],
     "fehler_bild": {

@@ -105,7 +105,7 @@
    {
     "lernziel": "asymptoten",
     "titel": "Asymptoten bestimmen",
-    "regel": "Asymptoten: ⟦x = −b⟧ und ⟦y = c⟧. Das gilt für f(x) = a/(x + b) + c.",
+    "regel": "Asymptoten: ⟦x = −b⟧ und ⟦y = c⟧. Das gilt für f(x) = a/(x + b) + c. Steht im Nenner x − 3, liegt die senkrechte Asymptote bei x = 3.",
     "schritte": [
      {
       "text": "f(x) = 2/(x + 4) − 3."
@@ -254,6 +254,14 @@
      [
       "Nullstelle",
       "ein x-Wert, bei dem f(x) = 0 ist"
+     ],
+     [
+      "FE",
+      "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
+     ],
+     [
+      "hl",
+      "Hektoliter: 1 hl = 100 l"
      ]
     ],
     "fehler_bild": {
@@ -360,6 +368,14 @@
      [
       "Lücke",
       "die Stelle, an der der Graph nicht definiert ist"
+     ],
+     [
+      "1. bis 4. Feld",
+      "die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten"
+     ],
+     [
+      "punktsymmetrisch",
+      "nach einer halben Drehung um einen Punkt sieht der Graph gleich aus. Dieser Punkt heißt Symmetriezentrum; hier ist es der Schnittpunkt der Asymptoten."
      ]
     ],
     "fehler_bild": {
@@ -408,6 +424,10 @@
      [
       "Asymptote",
       "eine Linie, der sich der Graph nähert, ohne sie zu erreichen"
+     ],
+     [
+      "1. bis 4. Feld",
+      "die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten"
      ]
     ],
     "bild": {

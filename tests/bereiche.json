@@ -355,6 +355,7 @@
     "LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“",
     "RU „Ändern lassen“: Erwachsene an jedem Feld (Idee, Einzelregel, Suche), Formular unter dem Feld, Bestätigung; das Kind sieht keinen Knopf",
     "RU Tafeln: Einstieg im Universum, alle Tafeln erreichbar (Kind und Erwachsene), Matrix klappt auf, Suche springt an die Stelle, kein Querscrollen (390 und 1280 px)",
+    "RU Tafel „Zeichen und Wörter“: Schaubild „Wie die Teile heißen“ bei 360 px hell und dunkel – kein waagrechtes Überlaufen, kein abgeschnittenes Fachwort",
     "Tabelle 400 px: breite Tabelle – Seite rollt nicht, eigener Rollbereich (Tastatur, aria), Zahlen einzeilig, letzte Spalte erreichbar; schmale Tabelle unverändert",
     "Menü verkürzt: vier Einträge; Merkheft als Reiter im Regel-Universum, Reisepass als Reiter in „Mein Weg“; alte Routen landen richtig; Reiter per Tastatur (400 hell)",
     "App-13 (Flaggen, Service Worker aktiv): Zoomen, Ziehen und Ortsblatt holen keine Flagge erneut beim Server; danach 429 vom Webhoster → alle Flaggen bleiben sichtbar, Regel-Universum kommt aus dem Cache",

@@ -442,17 +442,17 @@ test('Tafel „Zeichen und Wörter“: Schaubild „Wie die Teile heißen“ ist
   assert.equal(new Set(woerter).size, 15);
   const gezeigt = [...sb.matchAll(/<b>([^<]+)<\/b><span class="ru-sb-z">/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(gezeigt)].sort(), [...woerter].sort(), 'genau diese 15 Fachwörter'); assert.equal(gezeigt.length, 17, '17 Kästchen (Summand und Faktor je zweimal)');
-  // je Zeile: Ergebnis-Kästchen steht nach dem „=“, davor nur Teile; Zahlen wie im Entwurf
-  const erwartet = [['3 + 4 = 7'], ['9 − 4 = 5'], ['3 · 4 = 12'], ['12 : 4 = 3'], ['2 hoch 3 = 8'], ['√ 9 = 3']];
-  const zeilen = sb.slice(0, sb.indexOf('</ul>')).split('<li class="ru-sb-zeile">').slice(1);
-  for (const [i, z] of zeilen.entries()) {
-    const [vor, nach] = z.split('<span class="ru-sb-op">=</span>'); assert.ok(nach, 'Gleichheitszeichen in Zeile ' + i);
-    assert.equal((vor.match(/ru-sb-erg/g) || []).length, 0, 'Ergebnis nicht vor dem „=“'); assert.equal((nach.match(/ru-sb-erg/g) || []).length, 1); assert.equal((nach.match(/ru-sb-teil/g) || []).length, 0);
-    const text = z.replace(/<div class="ru-sb-kopf">.*?<\/div>/s, '').replace(/<b>[^<]*<\/b>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    assert.equal(text, erwartet[i][0], 'Zeile ' + i);
-  }
+  // je Zeile die Elemente der Reihe in ihrer Reihenfolge: Teile links, dann „=“, dann das Ergebnis-Kästchen; Operatoren und „hoch“ einzeln gezählt
+  const erwartet = [
+    ['teil:Summand:3', 'op:+', 'teil:Summand:4', 'op:=', 'erg:Summe:7'], ['teil:Minuend:9', 'op:−', 'teil:Subtrahend:4', 'op:=', 'erg:Differenz:5'],
+    ['teil:Faktor:3', 'op:·', 'teil:Faktor:4', 'op:=', 'erg:Produkt:12'], ['teil:Dividend:12', 'op::', 'teil:Divisor:4', 'op:=', 'erg:Quotient:3'],
+    ['teil:Basis:2', 'wort:hoch', 'teil:Exponent:3', 'op:=', 'erg:Potenzwert:8'], ['op:√', 'teil:Radikand:9', 'op:=', 'erg:Wurzelwert:3']];
+  const zeilen = sb.slice(0, sb.indexOf('</ul>')).split('<li class="ru-sb-zeile">').slice(1); assert.equal(zeilen.length, 6);
+  const reihe = (z) => [...z.slice(z.indexOf('<div class="ru-sb-reihe">')).matchAll(/<span class="ru-sb-k ru-sb-(teil|erg)"><b>([^<]+)<\/b><span class="ru-sb-z">([^<]+)<\/span><\/span>|<span class="ru-sb-(op|wort)">([^<]+)<\/span>/g)]
+    .map((m) => (m[1] ? `${m[1]}:${m[2]}:${m[3]}` : `${m[4]}:${m[5]}`));
+  zeilen.forEach((z, i) => assert.deepEqual(reihe(z), erwartet[i], 'Zeile ' + (i + 1)));
+  const potenz = reihe(zeilen[4]); assert.equal(potenz.filter((x) => x.startsWith('op:')).length, 1, 'Potenzzeile: nur das „=“ als Operator'); assert.deepEqual(potenz.slice(0, 3), ['teil:Basis:2', 'wort:hoch', 'teil:Exponent:3'], 'zwischen Basis und Exponent nur „hoch“');
   assert.match(sb, /2³ = 8/); assert.match(sb, /√9 = 3/); assert.match(sb, /Teile der Rechnung/); assert.match(sb, /Ergebnis<\/span>/);
-  assert.doesNotMatch(zeilen[4].split('=')[0], /ru-sb-op">[^=]/, 'zwischen Basis und Exponent kein Rechenzeichen');
   assert.ok(!/undefined|NaN/.test(sb));
 });
 

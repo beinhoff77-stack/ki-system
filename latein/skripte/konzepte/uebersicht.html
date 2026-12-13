@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fünf Konzepte Latein-App</title>
+<meta name="claude:search" content="Fünf unabhängige Gesamtkonzepte für eine Latein-Lern-App, mit der Kinder sich Latein selbst beibringen. Oben ein Vergleich mit Leitidee, Stärken und Schwächen je Konzept, darunter jedes Konzept im Volltext mit Bildschirm-Skizzen, Übungen, Tests und Lernlogik. Leseseite mit Sprungmarken, auch Konzeptvergleich oder Entscheidungsvorlage genannt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Leseseite: eine Spalte, oben Vergleich, darunter fünf Volltexte; jede Konzeptfarbe markiert nur die Zugehörigkeit */
+:root{--grund:#f4f6f7;--flaeche:#ffffff;--text:#16242b;--leise:#56676f;--linie:#d5dde1;--akzent:#0f5c6e;--skizze:#eef2f4;
+--k1:#b4571f;--k2:#1f6fb4;--k3:#8a3fa0;--k4:#2f7d4f;--k5:#a3294a;
+--f-kopf:"IBM Plex Serif",Georgia,serif;--f-text:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--grund:#10181c;--flaeche:#182329;--text:#e4ecef;--leise:#9db0b8;--linie:#2c3b43;--akzent:#6fc3d6;--skizze:#121b20;--k1:#e89a66;--k2:#7fb6ea;--k3:#c894dc;--k4:#7fca9c;--k5:#ee8aa5}}
+:root[data-theme="dark"]{color-scheme:dark;--grund:#10181c;--flaeche:#182329;--text:#e4ecef;--leise:#9db0b8;--linie:#2c3b43;--akzent:#6fc3d6;--skizze:#121b20;--k1:#e89a66;--k2:#7fb6ea;--k3:#c894dc;--k4:#7fca9c;--k5:#ee8aa5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--grund);color:var(--text);font-family:var(--f-text);font-size:17px;line-height:1.6}
+main{max-width:46rem;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:var(--f-kopf);text-wrap:balance;line-height:1.25}
+a{color:var(--akzent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.leiste{position:sticky;top:0;z-index:5;background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.leiste nav{max-width:46rem;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
+.leiste a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--linie);color:var(--text);white-space:nowrap}
+.leiste a.n1{border-color:var(--k1)}.leiste a.n2{border-color:var(--k2)}.leiste a.n3{border-color:var(--k3)}.leiste a.n4{border-color:var(--k4)}.leiste a.n5{border-color:var(--k5)}
+</style>
+<div class="leiste"><nav aria-label="Sprungmarken">
+<a href="#vergleich">Vergleich</a>
+<a class="n1" href="#konzept-1">1 Forum</a>
+<a class="n2" href="#konzept-2">2 Getriebe</a>
+<a class="n3" href="#konzept-3">3 Premiere</a>
+<a class="n4" href="#konzept-4">4 Officina</a>
+<a class="n5" href="#konzept-5">5 Clavis</a>
+</nav></div>
+
+<main>
+
+<style>
+.kopf{padding:32px 0 8px}
+.kopf h1{font-size:1.9rem;margin:0 0 12px}
+.kopf p{margin:0 0 12px;color:var(--leise)}
+.so{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;padding:16px 18px;margin:16px 0 0}
+.so h2{font-size:1.05rem;margin:0 0 8px}
+.so ol{margin:0;padding-left:1.2em}
+</style>
+<header class="kopf">
+<h1>Fünf Konzepte: Wie bringt sich ein Kind mit der App selbst Latein bei?</h1>
+<p>Stand 13.12.2026. Fünf Verfasser haben denselben Auftrag bekommen und unabhängig voneinander gearbeitet. Die Reihenfolge ist gemischt, die Herkunft ist nicht angegeben.</p>
+<div class="so">
+<h2>So liest du die Seite</h2>
+<ol>
+<li>Zuerst der Vergleich: jedes Konzept in wenigen Zeilen.</li>
+<li>Dann, was alle fünf gleich lösen, und die Punkte, an denen sie sich wirklich unterscheiden.</li>
+<li>Darunter jedes Konzept im Volltext mit Skizzen. Die Leiste oben springt direkt hin.</li>
+</ol>
+</div>
+</header>
+
+<style>
+#vergleich{padding-top:24px}
+#vergleich>h2,.gemein>h2,.fragen>h2{font-size:1.4rem;margin:32px 0 12px}
+.karten{display:grid;gap:14px}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-left:6px solid var(--kf);border-radius:10px;padding:16px 18px}
+.karte.c1{--kf:var(--k1)}.karte.c2{--kf:var(--k2)}.karte.c3{--kf:var(--k3)}.karte.c4{--kf:var(--k4)}.karte.c5{--kf:var(--k5)}
+.karte .nr{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--kf)}
+.karte h3{margin:2px 0 6px;font-size:1.2rem}
+.karte p{margin:0 0 10px}
+.karte dl{margin:0;display:grid;gap:8px}
+.karte dt{font-weight:600;font-size:14px;color:var(--leise)}
+.karte dd{margin:0}
+.karte .mehr{display:inline-block;margin-top:12px;font-weight:600}
+</style>
+<section id="vergleich">
+<h2>Die fünf Konzepte in Kürze</h2>
+<div class="karten">
+
+<article class="karte c1">
+<span class="nr">Konzept 1</span>
+<h3>Forum: eine römische Stadt bauen</h3>
+<p>Jede verstandene Regel wird ein Stein, jede gekonnte Form ein Gebäude. Das Kind löst kleine Fälle an der Sprache („Wer hat wen gebissen?“) und muss sagen können, woran es das erkennt.</p>
+<dl>
+<div><dt>So wird erklärt</dt><dd>Stolpern, anfassen, Regel in einem Satz, selbst beweisen. Eine gezeichnete Werkmeisterin spricht höchstens zwei Sätze. Dazu ein aufklappbarer Warum-Zettel.</dd></div>
+<div><dt>Aufbau</dt><dd>Vier Orte: Werkstatt, Übungsplatz, Forum mit Stadtplan, Rucksack. Sieben Etappen als Stadtviertel, je Lektion drei Runden: schauen, bauen, beweisen.</dd></div>
+<div><dt>Besonders</dt><dd>Hör-Übung mit Mitschreiben. Liste „Meine Baustellen“ mit erkannten Fehlermustern. Bürgerprüfung mit Abstimmung, welches Viertel als Nächstes kommt.</dd></div>
+<div><dt>Eigene Sätze nötig</dt><dd>900 bis 1.100, jeder Satz wird vierfach genutzt.</dd></div>
+<div><dt>Nennt selbst als Schwäche</dt><dd>Wiederverwendete Sätze können langweilen. Die KI kann zu großzügig bewerten. Für den Stoff der 10. Klasse empfiehlt es zusätzlich einen Menschen.</dd></div>
+</dl>
+<a class="mehr" href="#konzept-1">Volltext Konzept 1</a>
+</article>
+
+<article class="karte c2">
+<span class="nr">Konzept 2</span>
+<h3>Das gläserne Getriebe: Latein als durchsichtige Maschine</h3>
+<p>Jedes Wort ist ein Bauteil, jede Endung ein Stecker, das Verb der Motor mit Buchsen. Das Kind dreht an einer Endung und sieht, wie das Bild kippt. Gefragt wird, ob es vorhersagen kann, was beim Umstecken passiert.</p>
+<dl>
+<div><dt>So wird erklärt</dt><dd>Sechs feste Schritte: Rätsel, Zeitlupe, selber umstecken, Regel in einem Satz, Warum, Gegenprobe. Ein selbst gebauter Fehler lässt die Maschine sichtbar klemmen.</dd></div>
+<div><dt>Aufbau</dt><dd>Werkhalle, Werkbank, Labor zum freien Bauen, Bauplan-Heft als eigenes Regelbuch, Lesesaal. Jede Etappe ist eine Maschine, die am Ende läuft.</dd></div>
+<div><dt>Besonders</dt><dd>Übersetzen mit „Röntgenblick“ in drei Hilfestufen. Übung „Warum-Wahl“ mit typischen falschen Begründungen. Echte Inschriften von Orten der Reise als Fundstücke.</dd></div>
+<div><dt>Eigene Sätze nötig</dt><dd>1.200 bis 1.800 als Satzgerüste, aus jedem entstehen 4 bis 8 geprüfte Varianten.</dd></div>
+<div><dt>Nennt selbst als Schwäche</dt><dd>Das Maschinenbild passt gut zu Fällen und Satzbau, bei Konjunktiv und Partizipien wird es künstlich. 205 Erklärungen mit Bewegung sind der teuerste Teil.</dd></div>
+</dl>
+<a class="mehr" href="#konzept-2">Volltext Konzept 2</a>
+</article>
+
+<article class="karte c3">
+<span class="nr">Konzept 3</span>
+<h3>Die falsche Premiere: ein Theater mit verfälschten Regieanweisungen</h3>
+<p>Das Kind bekommt das lateinische Original, lässt zwei mögliche Inszenierungen vorspielen und zeigt auf die Stelle, die den Unterschied macht. Über die Jahre verschwinden Bühne und Hilfen, bis es einen unbekannten Text selbst übersetzt.</p>
+<dl>
+<div><dt>So wird erklärt</dt><dd>Über Szenen, die sich nach der Wahl des Kindes abspielen. Es trennt sorgfältig „Kennen wir die Person schon?“ von „Welche Rolle hat sie?“ und warnt vor zu einfachen Merkregeln.</dd></div>
+<div><dt>Aufbau</dt><dd>Vier Türen: Foyer, Bühne, Kostümraum zum Untersuchen, Schreibraum ohne Hilfen. Zwölf Akte, jeder endet mit einer Schulaufgaben-Probe.</dd></div>
+<div><dt>Besonders</dt><dd>Zu jeder Antwort gehört ein Beleg im Text. Zwei Wege durch eine Szene mit gleichem Pflichtziel. Nach einer Pause nur drei Stichproben statt Wiederholungsberg.</dd></div>
+<div><dt>Eigene Sätze nötig</dt><dd>Rund 1.150, als Planungsannahme gekennzeichnet.</dd></div>
+<div><dt>Nennt selbst als Schwäche</dt><dd>Bilder lassen sich erraten. Der Vorrat an gleich schweren Prüfungstexten kann zu klein sein. Es schlägt den kleinsten ersten Bauversuch vor: zwei Szenen mit Papierfiguren.</dd></div>
+</dl>
+<a class="mehr" href="#konzept-3">Volltext Konzept 3</a>
+</article>
+
+<article class="karte c4">
+<span class="nr">Konzept 4</span>
+<h3>Die Officina: eine Werkstatt, die Aufträge löst</h3>
+<p>Das Kind führt eine römische Werkstatt für Botschaften. Jede Lektion ist ein Auftrag mit einem echten Problem: ein Brief, eine Warnung, ein Schloss. Mit jeder Antwort ändert sich etwas in der Szene.</p>
+<dl>
+<div><dt>So wird erklärt</dt><dd>Versuch, Werkzeug, Probe. Das Kind darf zuerst scheitern, dann kommt die Regel in dem Moment, in dem es sie braucht. Jede wichtige Regel bekommt zwei verschiedene Erklärwege.</dd></div>
+<div><dt>Aufbau</dt><dd>Sechs Räume um einen Hof: Auftragstafel, Werkbank, Wortkammer, Archiv, Prüfstube, dazu ein Notizbuch. Der Weg ist eine Stadtkarte mit Vierteln.</dd></div>
+<div><dt>Besonders</dt><dd>Die Geschwister schicken sich lateinische Botschaften mit Siegel. Lateinische Anweisungen werden direkt auf der Bühne ausgeführt. Frageknopf, der notfalls KI nutzt.</dd></div>
+<div><dt>Eigene Sätze nötig</dt><dd>Einige hundert Satzmuster mit austauschbaren Wörtern, dazu einige hundert Lesetexte.</dd></div>
+<div><dt>Nennt selbst als Schwäche</dt><dd>Die Geschichte kann ablenken, das Kind klickt sich durch. Zu viel Spiel und zu wenig langer Text für die Schulaufgabe. Die Bühne ist am teuersten.</dd></div>
+</dl>
+<a class="mehr" href="#konzept-4">Volltext Konzept 4</a>
+</article>
+
+<article class="karte c5">
+<span class="nr">Konzept 5</span>
+<h3>Clavis: ein Arbeitszimmer und eine Geheimchronik</h3>
+<p>Das Kind entschlüsselt eine fortlaufende Chronik in zwölf Bänden. Erst die Mechanik verstehen, dann Formen und Wörter trainieren, dann echte Dokumente knacken. Der Ton ist sachlich, ohne Figur und ohne Dauerlob.</p>
+<dl>
+<div><dt>So wird erklärt</dt><dd>Beobachten, verstehen mit Mitmach-Hebel, prüfen. Endungen als Klammern, die an Wortstämme gesteckt werden. Knopf „Warum eigentlich?“ und für das jüngere Kind „Ich verstehe das nicht“ mit zweiter, einfacherer Erklärung.</dd></div>
+<div><dt>Aufbau</dt><dd>Vier Bereiche: Chronik, Werkstatt, Archiv, Prüfkammer. Bewusst keine Karte, sondern ein Inhaltsverzeichnis mit Siegeln. Die Bände folgen deiner Geschichtenidee: Klosterschule, Ritter, König und Mordfall, Grusel, Liebe.</dd></div>
+<div><dt>Besonders</dt><dd>Formen-Maschine mit frei wählbarem Thema. Fehler-Korb für hartnäckige Wörter. Schulaufgaben-Probe auch zum Ausdrucken auf Papier.</dd></div>
+<div><dt>Eigene Sätze nötig</dt><dd>800 bis 1.000, eingebettet in die Chronik und mehrfach genutzt.</dd></div>
+<div><dt>Nennt selbst als Schwäche</dt><dd>Abhängigkeit von der KI bei freien Übersetzungen. Ohne feste Zeiten kann Latein wochenlang liegen bleiben. Am nächsten an einer klassischen Lern-App.</dd></div>
+</dl>
+<a class="mehr" href="#konzept-5">Volltext Konzept 5</a>
+</article>
+
+</div>
+</section>
+
+<style>
+.gemein ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.hinweis{color:var(--leise);margin:0 0 12px}
+</style>
+<section class="gemein">
+<h2>Was alle fünf gleich lösen</h2>
+<p class="hinweis">Diese Punkte kannst du als gesetzt ansehen, egal welches Konzept dir gefällt. Die Zusammenfassung stammt von mir, sie steht so in keinem der Texte.</p>
+<ul>
+<li><strong>Erster Aha-Moment:</strong> Die Wörter werden vertauscht, das Bild bleibt gleich. Erst eine geänderte Endung dreht die Handlung um.</li>
+<li><strong>Die Regel wird ausgesprochen.</strong> Keines lässt das Kind nur raten. Erst kommt ein Problem oder ein Versuch, dann die Regel in einem Satz, dann die eigene Anwendung.</li>
+<li><strong>Warum-Knopf</strong> mit Hintergrund aus Sprachgeschichte und Vergleich zu Deutsch und Englisch, für das ältere Kind aufgeklappt.</li>
+<li><strong>Fehler mit Diagnose:</strong> „Das ist Akkusativ, gefragt war Dativ“ statt „falsch“, dazu eine Hilfe in Stufen von Hinweis bis vorgemachter Lösung.</li>
+<li><strong>Sätze mehrfach nutzen.</strong> Alle kommen mit 800 bis 1.800 eigenen Sätzen aus statt 4.000 bis 6.000. Formenaufgaben erzeugt die App selbst.</li>
+<li><strong>KI nur für frei getippte Übersetzungen.</strong> Ohne Netz wird die Antwort gespeichert und später bewertet. Dazu ein Einspruchsknopf.</li>
+<li><strong>Keine Strafe für Pausen:</strong> gedeckelte Wiederholung, kurzer Wiedereinstieg, keine Tagesserien. „Gekonnt“ geht nie verloren.</li>
+<li><strong>Etappenprüfung nach bayerischem Muster.</strong> Nicht bestanden heißt: kurze Reparaturliste, dann eine neue Prüfung mit anderem Text.</li>
+<li><strong>Ein Inhalt, zwei Einstellungen</strong> für das jüngere und das ältere Kind.</li>
+</ul>
+</section>
+
+<style>
+.fragen ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
+.fragen li strong{display:block}
+</style>
+<section class="fragen">
+<h2>Wo sie sich wirklich unterscheiden</h2>
+<p class="hinweis">An diesen acht Punkten ändert deine Meinung den Weg.</p>
+<ol>
+<li><strong>Welches Bild trägt die App?</strong> Stadt bauen (1), Maschine durchschauen (2), Theater (3), Werkstatt mit Aufträgen (4) oder Arbeitszimmer mit Chronik (5).</li>
+<li><strong>Was steht im Mittelpunkt?</strong> Das Verstehen der Mechanik (2, 5), das Lösen einer Aufgabe in einer Szene (3, 4) oder das Aufbauen von etwas Eigenem (1).</li>
+<li><strong>Wie viel Geschichte?</strong> Viel und tragend (4, 5), vorhanden und überspringbar (1, 3), Nebensache (2).</li>
+<li><strong>Welcher Ton?</strong> Mit einer Figur, die spricht (1), oder ganz nüchtern ohne Figur (5). Die anderen liegen dazwischen.</li>
+<li><strong>Wie streng ist „gekonnt“?</strong> Zweimal an verschiedenen Tagen (1), dreimal an verschiedenen Tagen (4, 5), dreimal und einmal davon im Text (2), oder mit Nachweis an einer unbekannten Stelle (3).</li>
+<li><strong>Haben die Geschwister Kontakt in der App?</strong> Botschaften schicken (4), Sätze füreinander bauen (2), gleiche Geschichte zum gemeinsamen Raten (1) oder bewusst getrennt (3).</li>
+<li><strong>Darf das Kind eine eigene Frage an eine KI stellen?</strong> Ja, als Notlösung (4). Nein, nur vorbereitete Antworten und ein Fragezettel (2). Die anderen sehen es nicht vor.</li>
+<li><strong>Wie groß ist der erste Bauversuch?</strong> Zwei Szenen mit Papierfiguren (3) oder eine ganze Etappe mit Prüfung (4).</li>
+</ol>
+</section>
+
+<style>
+.konzept{margin-top:56px;padding-top:8px;border-top:6px solid var(--kf)}
+.konzept.k1{--kf:var(--k1)}.konzept.k2{--kf:var(--k2)}.konzept.k3{--kf:var(--k3)}.konzept.k4{--kf:var(--k4)}.konzept.k5{--kf:var(--k5)}
+.kkopf .knr{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--kf)}
+.kkopf h2{font-size:1.7rem;margin:2px 0 4px}
+.kmeta{margin:0;color:var(--leise);font-size:14px}
+.konzept h3{font-size:1.25rem;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--linie)}
+.konzept h4{font-family:var(--f-text);font-size:1.05rem;font-weight:600;margin:24px 0 8px}
+.konzept p{margin:0 0 14px}
+.konzept ul,.konzept ol{margin:0 0 14px;padding-left:1.3em}
+.konzept li{margin-bottom:6px}
+.konzept code{font-family:var(--f-mono);font-size:.92em;background:var(--skizze);padding:1px 5px;border-radius:4px}
+.konzept blockquote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--kf);background:var(--flaeche);border-radius:0 8px 8px 0}
+.konzept blockquote p:last-child{margin-bottom:0}
+.skizze{overflow-x:auto;margin:0 0 16px;background:var(--skizze);border:1px solid var(--linie);border-radius:8px}
+.skizze pre{margin:0;padding:12px 14px;font-family:var(--f-mono);font-size:12.5px;line-height:1.35;color:var(--text);width:max-content}
+.hoch{margin-top:24px;font-weight:600}
+</style>
+<!--KONZEPTE-->
+
+</main>
+</body>
+</html>

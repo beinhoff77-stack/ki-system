@@ -422,7 +422,23 @@ def teil_d():
 
 
 # ======================================================================================================= Hauptteil
+def rot():
+    """Negativkontrolle: eine WARTENDE Kind-Sperre statt der nie wartenden muss Teil A rot machen (A3)."""
+    vorlage(); race_vorlage_bauen()
+    alt = "pg_try_advisory_xact_lock(hashtext('schule.expedition_staffel'), (p_l % 2000000000)::int)"
+    mut = "(select true from (select pg_advisory_xact_lock(hashtext('schule.expedition_staffel'), (p_l % 2000000000)::int)) z)"
+    psql(db_race(), "update pg_proc set prosrc = replace(prosrc, %s, %s) where proname = 'expedition_staffel_nachziehen'" % (q(alt), q(mut)))
+    ok(int(sc(db_race(), "select count(*) from pg_proc where proname = 'expedition_staffel_nachziehen' and prosrc like '%pg_advisory_xact_lock(%'")) == 1, 'Mutation angewendet')
+    try:
+        teil_a()
+    except AssertionError as e:
+        print('ROT wie erwartet:', str(e)[:200]); return 0
+    print('FEHLER: Mutation blieb unbemerkt'); return 1
+
+
 if __name__ == '__main__':
+    if '--rot' in sys.argv:
+        sys.exit(rot())
     teile = [a for a in sys.argv[1:] if a in 'ABCD'] or list('ABCD')
     t0 = time.time()
     vorlage()

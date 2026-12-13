@@ -104,8 +104,8 @@ Merkmal: "Nach Akkusativ steht ein Infinitiv: dann bedeutet es 'dass ...'."
 
 Hier wird der deutsche dass-Satz gebaut (das Kann-Ziel -2). Lateinisch wird nur aus Bausteinen geordnet, kein freies Latein-Schreiben (Dt→Lat fehlt im Buch fast ganz: 13 von 886 Übungen).
 1. "Videō hominēs dēspērāre." [B] → "Ich sehe, dass ___ ___." Bausteine: die Menschen / verzweifeln / verzweifelt / der Mensch. Richtig: "die Menschen" und "verzweifeln" (Akkusativ-Plural → Subjekt Plural; Prädikat Plural).
-2. "Sciō deōs adesse." [E] → "Ich weiß, dass die Götter ___." Eingabe. Akzeptiert (Variantenliste, aus lemmata "da sein; helfen"): da sind; anwesend sind; helfen (mit Hinweis "adesse heißt auch helfen").
-3. "Audiō servum clāmāre." [E] → freie Eingabe des dass-Satzes. Variantenliste: "dass der Sklave schreit/ruft/Lärm macht" [B-Wortliste: clāmāre = (laut) rufen, schreien; servus = Diener, Sklave].
+2. "Sciō deōs adesse." [E] → "Ich weiß, dass die Götter ___." Eingabe. Akzeptiert (zulässige Fassungen, aus lemmata "da sein; helfen"): da sind; anwesend sind; helfen (mit Hinweis "adesse heißt auch helfen").
+3. "Audiō servum clāmāre." [E] → freie Eingabe des dass-Satzes. Zulässige Fassungen: "dass der Sklave schreit/ruft/Lärm macht" [B-Wortliste: clāmāre = (laut) rufen, schreien; servus = Diener, Sklave].
 4. **Latein aus Bausteinen:** "Ich sehe, dass Sisyphus arbeitet." → Bausteine: Videō / Sisyphum / Sisyphus / labōrāre / labōrat. Richtig: Videō Sisyphum labōrāre [B] (Reihenfolge Sisyphum/labōrāre fest; Videō am Anfang oder Ende gültig).
 
 **Prüfregel (Setzung):** 3 von 4 ohne "Lösung zeigen". Sonst Station 3 neu mit anderem Satz.
@@ -116,7 +116,7 @@ Hier wird der deutsche dass-Satz gebaut (das Kann-Ziel -2). Lateinisch wird nur 
 
 1. **Übersetzung wählen:** "Videō hominēs dēspērāre." [B] a) "Ich sehe die Menschen verzweifeln." b) "Ich sehe, dass die Menschen verzweifeln." c) "Ich sehe, dass ich verzweifle." Richtig: a und b (beide aus Buch und Regel). Das System erklärt: "Beides geht; bei 'sehen' und 'hören' ist im Deutschen auch 'Akkusativ + Infinitiv' möglich."
 2. **Lückenübersetzung:** "Putō servum dormīre." [E] → "Ich glaube, dass der Sklave ___." Eingabe. Akzeptiert: schläft.
-3. **Freie Übersetzung** eines Satzes: "Audiō hominēs clāmāre." [E] Prüfung durch Variantenliste (dass-Satz und Akkusativ-Infinitiv-Fassung, "schreien/rufen") und nur bei Nichterkennen durch die Prüfinstanz mit festen Fehlerarten.
+3. **Freie Übersetzung** eines Satzes: "Audiō hominēs clāmāre." [E] Prüfung direkt durch die Prüfinstanz mit festen Fehlerarten (zulässige Fassungen: dass-Satz und Akkusativ-Infinitiv-Fassung, "schreien/rufen").
 
 **Regel (Setzung):** 2 von 3, freier Satz ohne Rollenfehler. Sonst Fehlerdiagnose (unten).
 

@@ -6,7 +6,7 @@ Stand 13.12.2026. **[gezählt]** = aus Daten und Versuchen, **[Urteil]** = meine
 
 1. Das **Üben** kann die App fast ganz selbst prüfen: Formen erkennen und bilden, Wortschatz, Satzbau erkennen, Fragen zum Text. [Urteil, gestützt durch die Zählung in Punkt 2]
 2. Auch **Teil B der Schulaufgabe** (ein Viertel der Note) geht ohne Sprachmodell: Beim amtlichen Test für Klasse 6 sind 37 von 45 Punkten mit reinen System-Aufgaben und 8 mit Aufgaben mit kleiner Lösungsliste abgedeckt, keiner braucht ein Modell. [gezählt nach der Aufgabenliste, Zuordnung von mir]
-3. Das Modell braucht man **nur für die freie Übersetzung** von Sätzen und Texten (Teil A, drei Viertel der Note) und für freie Begründungen. Die App prüft zuerst selbst und fragt das Modell nur, wenn sie die Antwort nicht kennt. [Urteil]
+3. Das Modell braucht man **nur für die freie Übersetzung** von Sätzen und Texten (Teil A, drei Viertel der Note) und für freie Begründungen. Freie Übersetzungen gehen direkt an das Modell zur Bewertung; eine Variantenliste davor entfällt (verworfen). [Urteil]
 4. Ohne Modell erkennt die App nur, was sie vorher kennt: Die Variantenliste nahm nur 51 von 120 richtigen Übersetzungen an. Die Baustein-Übersetzung (deutsche Bausteine anklicken, darunter gezielte Fehlerbausteine) nahm 24 von 24 wortnahen, aber nur 2 von 24 freien Formulierungen an und winkte keinen falschen Satz durch. [gezählt]
 5. Das Modell wird je Kind und Tag im Schnitt etwa 3 bis 4 Mal gefragt (0 bis 10), Kosten weit unter einem Cent am Tag. [Annahme, Punkt 3]
 
@@ -17,7 +17,7 @@ Stand 13.12.2026. **[gezählt]** = aus Daten und Versuchen, **[Urteil]** = meine
 | 1 Neu lernen | Regelkarte lesen, Beispiele; Wörter als Karteikarte | A19, dazu eine Verständnisfrage A01 | System |
 | 2 Einüben | Erst erkennen: Form antippen, Konstruktion markieren (A06, A08, A03). Dann bilden: Lücke mit Auswahl, später selbst tippen (A05, A07). Dann übersetzen: Wort für Wort (A10), danach Bausteine (A09) oder kurze deutsche Wörter (A11) | je nach Stufe des Ziels | System |
 | 3 Festigen | Nach zwei Lektionen und nach einigen Tagen gemischte Wiederholung in neuer Verpackung, neue Störantworten; Fehler in fertiger Übersetzung finden (A17) | A09, A07, A17 | System |
-| 4 Anwenden im Text | Kurzer bekannter Lesetext: erst Fragen ohne Übersetzung (A15), dann Satz für Satz selbst übersetzen | A15, dann A12/A13 | System; bei Übersetzung zuerst System, dann Modell |
+| 4 Anwenden im Text | Kurzer bekannter Lesetext: erst Fragen ohne Übersetzung (A15), dann Satz für Satz selbst übersetzen | A15, dann A12/A13 | System; bei Übersetzung direkt Modell |
 | 5 Probe-Schulaufgabe | Wie in der Schule: Teil A Text von 60–70 Wörtern frei übersetzen (3/4), Teil B zwölf Punkte im Stil des amtlichen Tests (1/4). Rückmeldung je Satz, keine amtliche Note | A13; A15, A06, A08, A03, A04, A07, A11 | Teil A System + Modell; Teil B System |
 
 Die Form je Ziel steht für alle 496 Kann-Ziele in `zuordnung.json`. Ziele „erkennen“ (203) und „bilden“ (127) sind bis auf vier ganz mit System-Aufgaben messbar. Bei den 166 Übersetzungszielen messen die System-Formen die Entscheidung (Zeit, Kasus, Konstruktion), nicht die eigene Formulierung; dafür braucht es in Stufe 4 und 5 das Modell (102 Ziele „teilweise“, 5 Ziele ausdrücklich „frei übersetzen“). [gezählt, Zuordnung = Urteil]
@@ -51,3 +51,5 @@ Nur für **(a)** freie Übersetzung, wenn die App die Antwort nicht selbst erken
 1. **Baustein-Übersetzung ja oder nein?** Brauchbar für Stufe 1–2 (exakt, kein Modell), 14 bis 23 Minuten Handarbeit je Satz (13 mit einem Erzeuger, Annahme), ersetzt freie Übersetzung nicht.
 2. **Fehlerbausteine automatisch erzeugen?** Für Fälle, Zeiten, Zahlen ja, wenn einmal eine Liste deutscher Wortformen für die 1 300 Lernwörter angelegt wird; Vokabelverwechslungen und Gegenbegriffe nur von Hand oder mit Modell-Vorschlag beim Erstellen.
 3. **Erst echte Kinderantworten sammeln**, bevor Stufen und Schwellen feststehen. Alle Versuchszahlen beruhen auf künstlichen Antworten.
+
+Vermerk 14.12.: Die Schätzung der Modell-Anfragen je Kind und Tag (Zeilen 5, 33, 35) beruht auf der Annahme, dass die verworfene Variantenliste rund 43 % selbst erledigt. Zahl ist neu zu rechnen.

@@ -38,7 +38,7 @@ Stand 13.12.2026. Fünf Entscheidungen, jede in einfachen Worten, mit meiner Emp
 **Was bekannt ist.**
 - *Fakt:* 86 Formenlehre-Schritte, 92 Satzlehre-Schritte, 26 Wiederholung/Überblick, 134 Schritte mit Formentabellen (lernziele.json).
 - *Abgeleitet:* Bei Formen kann das System die Aufgaben selbst erzeugen und prüfen (aus den geprüften Tabellen). Bei Sätzen muss jeder lateinische Satz richtig und mit der Wortliste bis zur Lektion verträglich sein.
-- *Beleg für den Wert einer billigen Prüfung:* Im Modelltest hat die Variantenliste allein 118 von 120 falschen Antworten abgelehnt und nur 51 von 120 richtigen angenommen (modelltest_ergebnis.md).
+- *Messung zur Variantenliste (als Prüfverfahren verworfen):* Im Modelltest hat die Variantenliste allein 118 von 120 falschen Antworten abgelehnt und nur 51 von 120 richtigen angenommen (modelltest_ergebnis.md).
 
 **Empfehlung.** (1) Formenaufgaben automatisch aus den Tabellen. (2) Sätze von einem Sprachmodell vorschlagen, von einer zweiten Instanz gegen die Wortliste bis zur Lektion prüfen lassen, danach Stichprobe durch Sie. (3) Beginnen mit den 82 Kernschritten (Stufe 1), davon zuerst die rund 20 Fundamentschritte aus L1 bis L15. (4) Jeder Satz trägt eine Freigabekennung "geprüft" oder "ungeprüft"; ungeprüfte Sätze kommen nicht zu den Kindern.
 
@@ -52,13 +52,13 @@ Stand 13.12.2026. Fünf Entscheidungen, jede in einfachen Worten, mit meiner Emp
 - *Belegt (eigener Test, 240 Antworten):* Variantenliste: 51 von 120 richtigen angenommen, 118 von 120 falschen abgelehnt, 2 durchgewinkt. GPT-6 Luna, Denken "low": 112 richtig angenommen, 120 falsche abgelehnt, 0 durchgewinkt, 0,022 Dollar für 240 Antworten. Claude Haiku 5.5 "low": 113 / 118 / 2 durchgewinkt. Ohne Denken oder mit kleinen Modellen: bis 24 von 120 falschen durchgewinkt. Getestet wurde nur richtig/falsch, nicht, ob Fehlerart und Hinweis stimmen; die Testantworten waren künstlich.
 - *Belegt:* Rückmeldung mit Erklärung wirkt stärker als nur richtig/falsch (Q20).
 
-**Empfehlung.** Zweistufig: Zuerst die Variantenliste (kostet nichts). Nur wenn sie "unbekannt" sagt, fragt das System das Modell, das ausschließlich aus einer festen Liste "richtig / falsch / Fehlerart X" wählen darf. Den Hinweistext für das Kind liefert der feste Katalog (Fehlerkatalog plus Regelkarte), nicht das Modell, bis der Versuch gezeigt hat, dass ein Modelltext zuverlässig und verständlich ist. Jede vom Modell als "richtig" bewertete neue Antwort wandert in die Variantenliste, nachdem Sie oder die Prüfinstanz sie bestätigt haben.
+**Empfehlung.** Direkt: Das Modell bewertet jede freie Übersetzung und darf ausschließlich aus einer festen Liste "richtig / falsch / Fehlerart X" wählen. Den Hinweistext für das Kind liefert der feste Katalog (Fehlerkatalog plus Regelkarte), nicht das Modell, bis der Versuch gezeigt hat, dass ein Modelltext zuverlässig und verständlich ist.
 
 ---
 
 ## Entscheidung 5: Was kann das Kind ohne Internet?
 
-**Worum es geht.** Die Kinder lernen teils ohne Internet. Station 0 bis 6 und die Bausteinaufgaben in Station 7 prüft das System selbst und brauchen kein Netz. Nur die freie Übersetzung, die die Variantenliste nicht erkennt, braucht ein Modell.
+**Worum es geht.** Die Kinder lernen teils ohne Internet. Station 0 bis 6 und die Bausteinaufgaben in Station 7 prüft das System selbst und brauchen kein Netz. Nur die freie Übersetzung braucht ein Modell.
 
 **Was bekannt ist.**
 - *Fakt:* Der Modelltest lief über OpenRouter (Netz nötig).
@@ -82,7 +82,7 @@ Zwei Kinder sind keine Studie. Es geht darum, Fehler im Entwurf zu finden, nicht
 6. **Selbsterklärungs-Frage:** Wird die Warum-Frage (Station 3) gern beantwortet oder als störend empfunden? (Q07 spricht dafür, dass sie eher schadet als nützt; Q08 spricht dafür.)
 7. **Ermüdung:** Gesamtdauer eines Tages in einem Schritt (Planung ca. 25 bis 30 Minuten). Wann lässt die Konzentration nach? Gehört Runde B oder C auf einen anderen Tag?
 8. **Offline-Fall (Entscheidung 5):** Probelauf ohne Internet mit gespeicherter freier Übersetzung und Selbsteinschätzung. Passt die Selbsteinschätzung des Kindes zur Bewertung der Prüfinstanz?
-9. **Echte Kinderantworten sammeln:** Die freien Übersetzungen beider Kinder zu 10 bis 15 Sätzen als Testdaten für Variantenliste und Modell (der Modelltest benutzte künstliche Antworten).
+9. **Echte Kinderantworten sammeln:** Die freien Übersetzungen beider Kinder zu 10 bis 15 Sätzen als Testdaten für das Modell (der Modelltest benutzte künstliche Antworten).
 10. **Vorarbeit ohne Kinder:** Voraussetzungen jedes Schritts auf feste Schritt-Nummern bringen (nur 12 von 205 haben das heute); alle [E]-Sätze der beiden Muster durch die Prüfinstanz freigeben.
 
 **Was die Versuche nicht klären:** Ob die Methode auf Dauer besser lehrt als das Buch allein; das zeigt nur ein längerer Vergleich (z. B. Leistung in der echten Schulaufgabe nach dem Wiedereinstieg).

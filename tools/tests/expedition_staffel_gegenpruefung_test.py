@@ -285,6 +285,16 @@ def regelpruefung_nachruesten(text):
     return text.replace(anker, pre + anker)
 
 
+def regelpruefung_schmal(text):
+    """VORSCHLAG 2 (nicht Teil der Pakete): nur die Lesbarkeit der Regel im Zustand C prüfen (genau die Bedingung, unter der der erste Fingerabdruck ohnehin mit einem rohen Typfehler scheitert);
+    alle Fälle, in denen die Rücknahme heute klaglos durchläuft, bleiben möglich."""
+    pre = ("  if v_z = 'C' then begin perform schule.wd_regel('expedition_abstand_lerntage', 15); exception when others then\n"
+           "    raise exception 'EX-STAFFEL-F-RUECKNAHME ABBRUCH – nichts geändert: Wert der Regel expedition_abstand_lerntage nicht lesbar (%): erst auf eine Zahl 0 bis 40 setzen (update schule.regel), dann erneut ausführen', sqlerrm; end; end if;\n")
+    anker = '  v_rows0 := array(select x::text from schule.expedition_angebot x'
+    assert text.count(anker) == 1
+    return text.replace(anker, pre + anker)
+
+
 def teil_c():
     print('Teil C: defekte Regel', flush=True)
     rk = lies('funktionen', 'ruecknahme'); ein = lies('funktionen', 'einspielen'); pr = lies('funktionen', 'probe')
@@ -332,6 +342,17 @@ def teil_c():
         p = lauf_datei(d, 'funktionen', 'ruecknahme', text=neu)
         merke('C3 nachgerüstet bei %s: %s' % (was, kurz(p)))
         if p.returncode != 0 and f is not None: gleich(fp(d, ()), f, 'nachgerüstet: Abbruch ändert nichts (%s)' % was)
+    schmal = regelpruefung_schmal(rk); b2 = len(schmal.encode())
+    merke('C4 Paketgröße Rücknahme mit schmaler Prüfung (nur "Wert lesbar", Zustand C): %d Bytes (+%d)' % (b2, b2 - b0)); ok(b2 < 20000)
+    for was, mut in DEFEKTE + [('JSON true', "update schule.regel set wert = 'true' where schluessel = 'expedition_abstand_lerntage'"), ('Wert 1e10', "update schule.regel set wert = '10000000000' where schluessel = 'expedition_abstand_lerntage'")]:
+        d = szenario('gp_c4'); psql(d, mut); f = fp(d, ())
+        p = lauf_datei(d, 'funktionen', 'ruecknahme', text=schmal); pass
+        merke('C4 schmal bei %s: %s' % (was, kurz(p)))
+        if p.returncode != 0:
+            gleich(fp(d, ()), f, 'schmal: Abbruch ändert nichts (%s)' % was); ok('nicht lesbar' in p.stderr, ('klare Meldung', was))
+            psql(d, "update schule.regel set wert = '15' where schluessel = 'expedition_abstand_lerntage'"); p2 = lauf_datei(d, 'funktionen', 'ruecknahme', text=schmal); ok(p2.returncode == 0, ('schmal: nach Reparatur geht die Rücknahme', was, kurz(p2)))
+        else:
+            ok(was in ('Textwert "7" (castbar)', 'JSON-null', 'Wert 99 (außerhalb)', 'Wert -1', 'Regelzeile fehlt', 'Katalog: max geändert'), ('schmal blockiert nur, wo das Original roh scheitert', was))
     d = szenario('gp_c3'); lauf_datei(d, 'funktionen', 'ruecknahme', text=neu); paket(d, 'regel', 'ruecknahme')
     p = lauf_datei(d, 'funktionen', 'ruecknahme', text=neu); ok(p.returncode == 0 and 'schon zurückgenommen' in p.stderr, ('Zustand A ohne Regel: nachgerüstete Fassung bleibt idempotent', kurz(p)))
     p = lauf_datei(d, 'funktionen', 'ruecknahme'); ok(p.returncode == 0 and 'schon zurückgenommen' in p.stderr, 'Zustand A ohne Regel: bestehendes Paket idempotent')

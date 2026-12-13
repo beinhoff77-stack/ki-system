@@ -9,7 +9,7 @@ declare
   v_nm constant text[] := array['sichtbar', 'stand', 'angebot', 'funktionen', 'attribute', 'lernender', 'lerntag', 'expedition', 'karte_stand', 'aufgabe', 'versuch', 'thema', 'einheit', 'regel', 'regel_katalog', 'sterne'];
   v_q text := $vq$select array[
     coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(schule.expedition_zustand(l.id, x), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
-    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage')::text, '|' order by l.id)) from schule.lernender l), '-'),
+    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage' - 'angebote')::text, '|' order by l.id)) from schule.lernender l), '-'),
     coalesce((select md5(string_agg(md5(x::text), '|' order by x::text collate "C")) from schule.expedition_angebot x), '-'),
     coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C"))
        from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace) and p.proname not in ('expedition_wartend', 'expedition_staffel_nachziehen', 'expedition_staffel', 'expedition_lerntag_ausloesen', 'expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-'),
@@ -39,7 +39,7 @@ begin
   lock table schule.expedition_angebot in share row exclusive mode;   -- keine Angebote und keine Landungen währenddessen
   v_z := case when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', 'b800c7da5e544086902cfd868d81c950'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '1c943952b7914d98e4793458d36c1f71'), ('schule.expedition_stand(bigint)', 'b8886865b581823641bb173af4cd52bf')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 3
                 and (select count(*) from unnest(array['schule.expedition_wartend(bigint)', 'schule.expedition_staffel_nachziehen(bigint)', 'schule.expedition_staffel(bigint)', 'schule.expedition_lerntag_ausloesen()']) f where to_regprocedure(f) is not null) = 0 and not exists (select 1 from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) then 'A'
-              when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', '94747a3bcaf2a15a17f81bd81369e155'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '8a6f418383f1c0a8ed05da70feed6d4e'), ('schule.expedition_stand(bigint)', '97224b7ca3e7b0f66832be5f20559f3b'), ('schule.expedition_wartend(bigint)', '5e02d9456a7fa073660f462a7b248811'), ('schule.expedition_staffel_nachziehen(bigint)', '2f33522062b6f43aef3ba0178f7a0d13'), ('schule.expedition_staffel(bigint)', '39bd99c4afeb41da7cee06553cd5205b'), ('schule.expedition_lerntag_ausloesen()', 'd7e48f2f44c2dc1c7165c89fd7a6a5aa')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 7
+              when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', '94747a3bcaf2a15a17f81bd81369e155'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '8a6f418383f1c0a8ed05da70feed6d4e'), ('schule.expedition_stand(bigint)', '97224b7ca3e7b0f66832be5f20559f3b'), ('schule.expedition_wartend(bigint)', '5e02d9456a7fa073660f462a7b248811'), ('schule.expedition_staffel_nachziehen(bigint)', '16e276d2003b0ee12de12659c9274d32'), ('schule.expedition_staffel(bigint)', '39bd99c4afeb41da7cee06553cd5205b'), ('schule.expedition_lerntag_ausloesen()', 'd7e48f2f44c2dc1c7165c89fd7a6a5aa')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 7
                 and (select count(*) from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal and t.tgname = 'expedition_lerntag_angebot' and t.tgenabled = 'O'
                        and t.tgfoid = to_regprocedure('schule.expedition_lerntag_ausloesen()') and pg_get_triggerdef(t.oid) = 'CREATE TRIGGER expedition_lerntag_angebot AFTER INSERT ON schule.lerntag FOR EACH ROW EXECUTE FUNCTION schule.expedition_lerntag_ausloesen()') = 1
                 and (select count(*) from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) = 1 then 'C' else 'X' end;
@@ -78,7 +78,7 @@ begin
     if v_letzte is not null and schule.lerntage_seit(p_l, v_letzte) < v_abst then return 0; end if;
   end if;
   insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)
-  select p_l, w.id, case when v_abst > 0 then now() else coalesce(nullif(w.bereit, 'infinity'), now()) end
+  select p_l, w.id, now()
     from schule.expedition_wartend(p_l) w order by w.bereit, w.id limit case when v_abst > 0 then 1 else 2147483647 end
   on conflict (lernender_id, expedition_id) do nothing;
   get diagnostics v_n = row_count;
@@ -171,7 +171,7 @@ AS $function$
 $function$$kb$)) t(d) loop execute r.d; end loop;
     foreach v_m in array array['schule.expedition_wartend(bigint)', 'schule.expedition_staffel_nachziehen(bigint)', 'schule.expedition_staffel(bigint)', 'schule.expedition_lerntag_ausloesen()'] loop execute format('revoke all on function %s from public', v_m); end loop;
     insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)   -- Bestand: schon sichtbare, aber zeilenlose Expeditionen bekommen ihre Zeile (bleiben sichtbar)
-    select l.id, w.id, coalesce(nullif(w.bereit, 'infinity'), now()) from schule.lernender l cross join lateral schule.expedition_wartend(l.id) w;
+    select l.id, w.id, now() from schule.lernender l cross join lateral schule.expedition_wartend(l.id) w;   -- now(): Reihenfolge in der App bleibt (zeilenlose standen zuletzt)
     get diagnostics v_bf = row_count;
     execute $kb$CREATE TRIGGER expedition_lerntag_angebot AFTER INSERT ON schule.lerntag FOR EACH ROW EXECUTE FUNCTION schule.expedition_lerntag_ausloesen()$kb$;
     v_m := 'eingespielt: 4 Funktionen neu, 3 geändert, Trigger auf schule.lerntag, ' || v_bf || ' Bestandsangebote';

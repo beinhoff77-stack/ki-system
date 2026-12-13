@@ -67,7 +67,7 @@ NF['expedition_staffel_nachziehen'] = ("CREATE OR REPLACE FUNCTION schule.expedi
     "    if v_letzte is not null and schule.lerntage_seit(p_l, v_letzte) < v_abst then return 0; end if;\n"
     "  end if;\n"
     "  insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)\n"
-    "  select p_l, w.id, case when v_abst > 0 then now() else coalesce(nullif(w.bereit, 'infinity'), now()) end\n"
+    "  select p_l, w.id, now()\n"
     "    from schule.expedition_wartend(p_l) w order by w.bereit, w.id limit case when v_abst > 0 then 1 else 2147483647 end\n"
     "  on conflict (lernender_id, expedition_id) do nothing;\n"
     "  get diagnostics v_n = row_count;\n  return v_n;\nend $function$\n")
@@ -262,7 +262,7 @@ F_TAB = FP_TABELLEN
 F_NAMEN = ['sichtbar', 'stand', 'angebot', 'funktionen', 'attribute'] + F_TAB
 F_VQ = """select array[
     coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(schule.expedition_zustand(l.id, x), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
-    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage')::text, '|' order by l.id)) from schule.lernender l), '-'),
+    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage' - 'angebote')::text, '|' order by l.id)) from schule.lernender l), '-'),
     coalesce((select md5(string_agg(md5(x::text), '|' order by x::text collate "C")) from schule.expedition_angebot x), '-'),
     coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C"))
        from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace) and p.proname not in (@@NAMEN@@)), '-'),
@@ -316,7 +316,7 @@ F_EIN = F_KOPF + """  if v_z = 'A' then
     for r in select * from (values @@NEUDDL@@) t(d) loop execute r.d; end loop;
     foreach v_m in array array[@@NEUFN@@] loop execute format('revoke all on function %s from public', v_m); end loop;
     insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)   -- Bestand: schon sichtbare, aber zeilenlose Expeditionen bekommen ihre Zeile (bleiben sichtbar)
-    select l.id, w.id, coalesce(nullif(w.bereit, 'infinity'), now()) from schule.lernender l cross join lateral schule.expedition_wartend(l.id) w;
+    select l.id, w.id, now() from schule.lernender l cross join lateral schule.expedition_wartend(l.id) w;   -- now(): Reihenfolge in der App bleibt (zeilenlose standen zuletzt)
     get diagnostics v_bf = row_count;
     execute $kb$@@TRG@@$kb$;
     v_m := 'eingespielt: 4 Funktionen neu, 3 geändert, Trigger auf schule.lerntag, ' || v_bf || ' Bestandsangebote';

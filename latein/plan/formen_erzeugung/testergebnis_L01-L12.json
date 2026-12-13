@@ -1,0 +1,2038 @@
+{
+ "hinweis": "Alle erzeugten Formen: erzeugt, nur gegen Bestandstabellen getestet.",
+ "je_lektion": {
+  "1": {
+   "formen": 38,
+   "lemmata": 26,
+   "a": {
+    "tabellen_gesamt": 14,
+    "tabellen_reproduziert": 13,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 31,
+    "davon_nach_breve_normierung": 0,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 29,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 14,
+    "gleich": 13,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 1,
+    "noch_nicht_eingefuehrt_bei_m": 53,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 17,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [],
+    "ausgenommen_lemmata": [],
+    "nicht_lesbar": []
+   }
+  },
+  "2": {
+   "formen": 136,
+   "lemmata": 49,
+   "a": {
+    "tabellen_gesamt": 19,
+    "tabellen_reproduziert": 18,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 45,
+    "davon_nach_breve_normierung": 0,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 35,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 23,
+    "gleich": 22,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 1,
+    "noch_nicht_eingefuehrt_bei_m": 44,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 34,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-quis"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "3": {
+   "formen": 343,
+   "lemmata": 70,
+   "a": {
+    "tabellen_gesamt": 27,
+    "tabellen_reproduziert": 26,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 84,
+    "davon_nach_breve_normierung": 0,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 58,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 43,
+    "gleich": 42,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 1,
+    "noch_nicht_eingefuehrt_bei_m": 24,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 47,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "4": {
+   "formen": 469,
+   "lemmata": 94,
+   "a": {
+    "tabellen_gesamt": 33,
+    "tabellen_reproduziert": 32,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 123,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 64,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 64,
+    "gleich": 62,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 24,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 72,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "5": {
+   "formen": 596,
+   "lemmata": 116,
+   "a": {
+    "tabellen_gesamt": 36,
+    "tabellen_reproduziert": 35,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 135,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 77,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 86,
+    "gleich": 84,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 50,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 102,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-fur",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "6": {
+   "formen": 784,
+   "lemmata": 135,
+   "a": {
+    "tabellen_gesamt": 42,
+    "tabellen_reproduziert": 41,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 173,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 100,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 110,
+    "gleich": 108,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 34,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 128,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L06-05",
+      "lemma_id": "L-ego",
+      "token": "mē",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-fur",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "7": {
+   "formen": 1029,
+   "lemmata": 158,
+   "a": {
+    "tabellen_gesamt": 48,
+    "tabellen_reproduziert": 47,
+    "tabellen_nur_deutsch_oder_etikett": 0,
+    "zellen_gleich": 221,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 122,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 126,
+    "gleich": 124,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 18,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 163,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L06-05",
+      "lemma_id": "L-ego",
+      "token": "mē",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-fur",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "8": {
+   "formen": 1273,
+   "lemmata": 179,
+   "a": {
+    "tabellen_gesamt": 57,
+    "tabellen_reproduziert": 56,
+    "tabellen_nur_deutsch_oder_etikett": 3,
+    "zellen_gleich": 279,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 177,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 144,
+    "gleich": 142,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 0,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 194,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L06-05",
+      "lemma_id": "L-ego",
+      "token": "mē",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L08-18",
+      "lemma_id": "L-licet",
+      "token": "licet",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-fur",
+     "L-licet",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "9": {
+   "formen": 1432,
+   "lemmata": 205,
+   "a": {
+    "tabellen_gesamt": 59,
+    "tabellen_reproduziert": 58,
+    "tabellen_nur_deutsch_oder_etikett": 3,
+    "zellen_gleich": 293,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 185,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 144,
+    "gleich": 142,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 0,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 227,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-09",
+      "lemma_id": "L-tu",
+      "token": "tū",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-12",
+      "lemma_id": "L-ego",
+      "token": "ego",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L06-05",
+      "lemma_id": "L-ego",
+      "token": "mē",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L08-18",
+      "lemma_id": "L-licet",
+      "token": "licet",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-ego",
+     "L-fur",
+     "L-licet",
+     "L-quaeso",
+     "L-quis",
+     "L-tu"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "10": {
+   "formen": 1594,
+   "lemmata": 228,
+   "a": {
+    "tabellen_gesamt": 62,
+    "tabellen_reproduziert": 61,
+    "tabellen_nur_deutsch_oder_etikett": 3,
+    "zellen_gleich": 339,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 199,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 190,
+    "gleich": 188,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 0,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.241 3.1 reflexiv (sē): Formenlehre erst L20, nur Wortschatzform sē erzeugt (nicht verglichen); 3. Person nicht-reflexiv = is, ea, id (S.242 verglichen)",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 259,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L08-18",
+      "lemma_id": "L-licet",
+      "token": "licet",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L10-07",
+      "lemma_id": "L-nihil",
+      "token": "nihil",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-fur",
+     "L-licet",
+     "L-nihil",
+     "L-quaeso",
+     "L-quis"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "11": {
+   "formen": 1919,
+   "lemmata": 249,
+   "a": {
+    "tabellen_gesamt": 71,
+    "tabellen_reproduziert": 70,
+    "tabellen_nur_deutsch_oder_etikett": 3,
+    "zellen_gleich": 454,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 244,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 250,
+    "gleich": 248,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 0,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.241 Adjektive kons. Dekl. (ingēns, brevis, ācer): kein Wortschatz L1-12",
+     "S.241 3.1 reflexiv (sē): Formenlehre erst L20, nur Wortschatzform sē erzeugt (nicht verglichen); 3. Person nicht-reflexiv = is, ea, id (S.242 verglichen)",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 306,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L08-18",
+      "lemma_id": "L-licet",
+      "token": "licet",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L10-07",
+      "lemma_id": "L-nihil",
+      "token": "nihil",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-fur",
+     "L-licet",
+     "L-nihil",
+     "L-quaeso",
+     "L-quis"
+    ],
+    "nicht_lesbar": []
+   }
+  },
+  "12": {
+   "formen": 2115,
+   "lemmata": 267,
+   "a": {
+    "tabellen_gesamt": 75,
+    "tabellen_reproduziert": 74,
+    "tabellen_nur_deutsch_oder_etikett": 4,
+    "zellen_gleich": 486,
+    "davon_nach_breve_normierung": 3,
+    "zellen_abweichend": 0,
+    "zellen_nicht_lateinisch_uebersprungen": 262,
+    "zellen_ungedeckt": 0,
+    "tabellen_ohne_generator_handler": [
+     [
+      "G-B1-L01-G3Fb",
+      0,
+      "esse – 'sein'"
+     ]
+    ],
+    "abweichungen": []
+   },
+   "b": {
+    "zellen_verglichen": 280,
+    "gleich": 278,
+    "abweichend": 0,
+    "nur_trennstrich_abweichend": 2,
+    "noch_nicht_eingefuehrt_bei_m": 0,
+    "abweichungen": [],
+    "trennstrich_abweichungen": [
+     {
+      "tabelle": "S.240 (1) a-/o-Dekl.",
+      "muster": "ager, agrī m",
+      "kat": "nom_sg",
+      "soll": "ager",
+      "ist": "ag-e-r",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     },
+     {
+      "tabelle": "S.247 (9.1)",
+      "muster": "capere",
+      "kat": "inf",
+      "soll": "cape-re",
+      "ist": "cap-e-re",
+      "grund": "nur Trennstrich-Setzung; Anhang druckt hier ohne/mit Strich anders als Lernzieltabellen bzw. andere Spalten desselben Anhangs"
+     }
+    ],
+    "nicht_verglichen": [
+     "S.240 kons. Dekl.: mare (i-Stamm-Neutrum) und vīs (Ausnahme): kein Wortschatz L1-12, Regel für Abl. -ī/Nom. Pl. -ia nicht im Bestand ≤ L12",
+     "S.241 Adjektive kons. Dekl. (ingēns, brevis, ācer): kein Wortschatz L1-12",
+     "S.241 3.1 reflexiv (sē): Formenlehre erst L20, nur Wortschatzform sē erzeugt (nicht verglichen); 3. Person nicht-reflexiv = is, ea, id (S.242 verglichen)",
+     "S.247 Imperfekt/Futur/Perfekt-Zeilen und Perfektstamm-Spalte: Stoff erst nach L12",
+     "S.248 velle/nōlle/mālle, S.249 īre, S.241 Possessiv, S.242 nūllus: kein Wortschatz L1-12",
+     "S.243 (4.2): Wortschatz-Numerale \"mīlle\" steht nicht in der Tabelle 1-12 (nicht verglichen)",
+     "S.243 (4.1) trēs: Deklination erst L19, nur Wortschatzform trēs erzeugt (nicht verglichen)"
+    ]
+   },
+   "c": {
+    "nennformen_stammformen_geprueft": 340,
+    "fehlend": 0,
+    "fehlende": [],
+    "ausgenommen": [
+     {
+      "wort_id": "W-B1-L02-07",
+      "lemma_id": "L-quis",
+      "token": "quid?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-18",
+      "lemma_id": "L-quis",
+      "token": "quis?",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesō",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L03-22",
+      "lemma_id": "L-quaeso",
+      "token": "quaesumus",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L05-10",
+      "lemma_id": "L-fur",
+      "token": "fūr",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L08-18",
+      "lemma_id": "L-licet",
+      "token": "licet",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     },
+     {
+      "wort_id": "W-B1-L10-07",
+      "lemma_id": "L-nihil",
+      "token": "nihil",
+      "grund": "nicht erzeugbar (siehe Liste)"
+     }
+    ],
+    "ausgenommen_lemmata": [
+     "L-fur",
+     "L-licet",
+     "L-nihil",
+     "L-quaeso",
+     "L-quis"
+    ],
+    "nicht_lesbar": []
+   }
+  }
+ },
+ "d_kontrolle_mit_eingebautem_fehler": [
+  {
+   "mutation": "Akk. Pl. o-Dekl. m: -os statt -ōs",
+   "tabellen_reproduziert": 64,
+   "tabellen_gesamt": 75,
+   "abweichungen_test_a": 10,
+   "abweichungen_test_b": 4,
+   "bemerkt": true
+  },
+  {
+   "mutation": "Gen. Sg. kons. Dekl.: -es statt -is",
+   "tabellen_reproduziert": 69,
+   "tabellen_gesamt": 75,
+   "abweichungen_test_a": 5,
+   "abweichungen_test_b": 4,
+   "bemerkt": true
+  },
+  {
+   "mutation": "Abl. Sg. a-Dekl.: -a statt -ā",
+   "tabellen_reproduziert": 68,
+   "tabellen_gesamt": 75,
+   "abweichungen_test_a": 6,
+   "abweichungen_test_b": 3,
+   "bemerkt": true
+  },
+  {
+   "mutation": "kons. Konj. 3. Pl.: -i-nt statt -u-nt",
+   "tabellen_reproduziert": 71,
+   "tabellen_gesamt": 75,
+   "abweichungen_test_a": 3,
+   "abweichungen_test_b": 1,
+   "bemerkt": true
+  }
+ ],
+ "e_regression_L1_L3": {
+  "formen_alt": 343,
+  "formen_neu_maxl3": 343,
+  "identisch_bei_maxl3": true,
+  "aus_L12_lauf_gefiltert_ab_lektion_le3": 343,
+  "identisch_im_L12_lauf": true,
+  "fehlend_im_L12_lauf": [],
+  "zusaetzlich_im_L12_lauf": [],
+  "nicht_erzeugbar_alt": [
+   "L-ego",
+   "L-quaeso",
+   "L-quis",
+   "L-tu"
+  ],
+  "nicht_erzeugbar_neu_maxl3": [
+   "L-ego",
+   "L-quaeso",
+   "L-quis",
+   "L-tu"
+  ],
+  "nicht_erzeugbar_L12_lauf_Lemmata_L1_3": [
+   "L-quaeso",
+   "L-quis"
+  ],
+  "lemmaliste_identisch": true,
+  "unveraenderlich_identisch": true
+ },
+ "f_rueckwaerts_suche": {
+  "seed": 20261214,
+  "stichprobe_30": [
+   {
+    "form": "fābulīs",
+    "lemma_id": "L-fabula",
+    "bestimmung": "Dat. Pl.",
+    "grenze_lektion": 6,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "corporī",
+    "lemma_id": "L-corpus",
+    "bestimmung": "Dat. Sg.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "vīcīs",
+    "lemma_id": "L-vicus",
+    "bestimmung": "Abl. Pl.",
+    "grenze_lektion": 9,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "dēspērāre",
+    "lemma_id": "L-desperare",
+    "bestimmung": "Inf. Präs. Akt.",
+    "grenze_lektion": 2,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "ōtium",
+    "lemma_id": "L-otium",
+    "bestimmung": "Vok. Sg.",
+    "grenze_lektion": 2,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 3,
+    "anzahl_bestimmungen_ohne": 3
+   },
+   {
+    "form": "praemiō",
+    "lemma_id": "L-praemium",
+    "bestimmung": "Dat. Sg.",
+    "grenze_lektion": 7,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "effugitis",
+    "lemma_id": "L-effugere",
+    "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 5,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "verbīs",
+    "lemma_id": "L-verbum",
+    "bestimmung": "Abl. Pl.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "afficere",
+    "lemma_id": "L-afficere",
+    "bestimmung": "Inf. Präs. Akt.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "pārē",
+    "lemma_id": "L-parere-1",
+    "bestimmung": "Imp. Präs. Akt. Sg.",
+    "grenze_lektion": 2,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "properāmus",
+    "lemma_id": "L-properare",
+    "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 3,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "deōs",
+    "lemma_id": "L-deus",
+    "bestimmung": "Akk. Pl.",
+    "grenze_lektion": 4,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "dea",
+    "lemma_id": "L-dea",
+    "bestimmung": "Nom. Sg.",
+    "grenze_lektion": 4,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 3,
+    "anzahl_bestimmungen_ohne": 3
+   },
+   {
+    "form": "gaudeō",
+    "lemma_id": "L-gaudere",
+    "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+    "grenze_lektion": 3,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "parvās",
+    "lemma_id": "L-parvus",
+    "bestimmung": "Akk. Pl. f",
+    "grenze_lektion": 11,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "amōrem",
+    "lemma_id": "L-amor",
+    "bestimmung": "Akk. Sg.",
+    "grenze_lektion": 5,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "venit",
+    "lemma_id": "L-venire",
+    "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+    "grenze_lektion": 2,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "senātōribus",
+    "lemma_id": "L-senator",
+    "bestimmung": "Abl. Pl.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "monēmus",
+    "lemma_id": "L-monere",
+    "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 3,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "dolōrēs",
+    "lemma_id": "L-dolor",
+    "bestimmung": "Akk. Pl.",
+    "grenze_lektion": 5,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "sedet",
+    "lemma_id": "L-sedere",
+    "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+    "grenze_lektion": 1,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "cessant",
+    "lemma_id": "L-cessare",
+    "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 2,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "appropinquant",
+    "lemma_id": "L-appropinquare",
+    "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 6,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "clauditis",
+    "lemma_id": "L-claudere",
+    "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 5,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "nārrās",
+    "lemma_id": "L-narrare",
+    "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+    "grenze_lektion": 3,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "vestēs",
+    "lemma_id": "L-vestis",
+    "bestimmung": "Akk. Pl.",
+    "grenze_lektion": 9,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "memoriīs",
+    "lemma_id": "L-memoria",
+    "bestimmung": "Abl. Pl.",
+    "grenze_lektion": 11,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 2,
+    "anzahl_bestimmungen_ohne": 2
+   },
+   {
+    "form": "dare",
+    "lemma_id": "L-dare",
+    "bestimmung": "Inf. Präs. Akt.",
+    "grenze_lektion": 6,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "amōre",
+    "lemma_id": "L-amor",
+    "bestimmung": "Abl. Sg.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   },
+   {
+    "form": "carētis",
+    "lemma_id": "L-carere",
+    "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+    "grenze_lektion": 8,
+    "mit_laenge": true,
+    "ohne_laenge": true,
+    "mit_lektionsgrenze": true,
+    "eine_lektion_darunter_nicht_mehr_gefunden": true,
+    "anzahl_bestimmungen_mit": 1,
+    "anzahl_bestimmungen_ohne": 1
+   }
+  ],
+  "stichprobe_fehler": [],
+  "stichprobe_ok": 30,
+  "alle_formen": {
+   "gesamt": 2115,
+   "mit_laenge_ok": 2115,
+   "ohne_laenge_ok": 2115,
+   "grenze_ok": 2115,
+   "darunter_nicht_gefunden_ok": 2115
+  },
+  "alle_formen_fehler": [],
+  "mehrdeutigkeit": {
+   "L3": {
+    "mit_laengenzeichen": {
+     "schreibungen": 326,
+     "bestimmungen_je_schreibung": {
+      "1": 311,
+      "2": 11,
+      "3": 4,
+      "4 und mehr": 0
+     },
+     "mehrdeutig_gesamt": 15,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 326
+     },
+     "maximum": 3
+    },
+    "ohne_laengenzeichen": {
+     "schreibungen": 326,
+     "bestimmungen_je_schreibung": {
+      "1": 311,
+      "2": 11,
+      "3": 4,
+      "4 und mehr": 0
+     },
+     "mehrdeutig_gesamt": 15,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 326
+     },
+     "maximum": 3
+    },
+    "beispiele_maximum_mit": [
+     [
+      3,
+      "ōtium"
+     ],
+     [
+      3,
+      "vīnum"
+     ],
+     [
+      3,
+      "verbum"
+     ],
+     [
+      3,
+      "negōtium"
+     ],
+     [
+      2,
+      "ōtia"
+     ],
+     [
+      2,
+      "vīna"
+     ]
+    ],
+    "beispiele_maximum_ohne": [
+     [
+      3,
+      "vinum"
+     ],
+     [
+      3,
+      "verbum"
+     ],
+     [
+      3,
+      "otium"
+     ],
+     [
+      3,
+      "negotium"
+     ],
+     [
+      2,
+      "vina"
+     ],
+     [
+      2,
+      "verba"
+     ]
+    ]
+   },
+   "L6": {
+    "mit_laengenzeichen": {
+     "schreibungen": 722,
+     "bestimmungen_je_schreibung": {
+      "1": 665,
+      "2": 49,
+      "3": 8,
+      "4 und mehr": 0
+     },
+     "mehrdeutig_gesamt": 57,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 718,
+      "2 Lemmata": 4
+     },
+     "maximum": 3
+    },
+    "ohne_laengenzeichen": {
+     "schreibungen": 722,
+     "bestimmungen_je_schreibung": {
+      "1": 665,
+      "2": 49,
+      "3": 8,
+      "4 und mehr": 0
+     },
+     "mehrdeutig_gesamt": 57,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 718,
+      "2 Lemmata": 4
+     },
+     "maximum": 3
+    },
+    "beispiele_maximum_mit": [
+     [
+      3,
+      "ōtium"
+     ],
+     [
+      3,
+      "vīnum"
+     ],
+     [
+      3,
+      "verbum"
+     ],
+     [
+      3,
+      "theātrum"
+     ],
+     [
+      3,
+      "templum"
+     ],
+     [
+      3,
+      "sacrum"
+     ]
+    ],
+    "beispiele_maximum_ohne": [
+     [
+      3,
+      "vinum"
+     ],
+     [
+      3,
+      "verbum"
+     ],
+     [
+      3,
+      "theatrum"
+     ],
+     [
+      3,
+      "templum"
+     ],
+     [
+      3,
+      "sacrum"
+     ],
+     [
+      3,
+      "otium"
+     ]
+    ]
+   },
+   "L9": {
+    "mit_laengenzeichen": {
+     "schreibungen": 1193,
+     "bestimmungen_je_schreibung": {
+      "1": 992,
+      "2": 164,
+      "3": 33,
+      "4 und mehr": 4
+     },
+     "mehrdeutig_gesamt": 201,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 1186,
+      "2 Lemmata": 7
+     },
+     "maximum": 4
+    },
+    "ohne_laengenzeichen": {
+     "schreibungen": 1175,
+     "bestimmungen_je_schreibung": {
+      "1": 975,
+      "2": 145,
+      "3": 50,
+      "4 und mehr": 5
+     },
+     "mehrdeutig_gesamt": 200,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 1168,
+      "2 Lemmata": 7
+     },
+     "maximum": 4
+    },
+    "beispiele_maximum_mit": [
+     [
+      4,
+      "servīs"
+     ],
+     [
+      4,
+      "dominīs"
+     ],
+     [
+      4,
+      "deīs"
+     ],
+     [
+      4,
+      "amīcīs"
+     ],
+     [
+      3,
+      "ōtium"
+     ],
+     [
+      3,
+      "ārae"
+     ]
+    ],
+    "beispiele_maximum_ohne": [
+     [
+      4,
+      "servis"
+     ],
+     [
+      4,
+      "serva"
+     ],
+     [
+      4,
+      "dominis"
+     ],
+     [
+      4,
+      "deis"
+     ],
+     [
+      4,
+      "amicis"
+     ],
+     [
+      3,
+      "vitae"
+     ]
+    ]
+   },
+   "L12": {
+    "mit_laengenzeichen": {
+     "schreibungen": 1631,
+     "bestimmungen_je_schreibung": {
+      "1": 1291,
+      "2": 242,
+      "3": 74,
+      "4 und mehr": 24
+     },
+     "mehrdeutig_gesamt": 340,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 1624,
+      "2 Lemmata": 7
+     },
+     "maximum": 6
+    },
+    "ohne_laengenzeichen": {
+     "schreibungen": 1600,
+     "bestimmungen_je_schreibung": {
+      "1": 1261,
+      "2": 218,
+      "3": 88,
+      "4 und mehr": 33
+     },
+     "mehrdeutig_gesamt": 339,
+     "lemmata_je_schreibung": {
+      "1 Lemma": 1593,
+      "2 Lemmata": 7
+     },
+     "maximum": 6
+    },
+    "beispiele_maximum_mit": [
+     [
+      6,
+      "quibus"
+     ],
+     [
+      6,
+      "pulchrīs"
+     ],
+     [
+      6,
+      "parvīs"
+     ],
+     [
+      6,
+      "mīrīs"
+     ],
+     [
+      6,
+      "māgnīs"
+     ],
+     [
+      6,
+      "multīs"
+     ]
+    ],
+    "beispiele_maximum_ohne": [
+     [
+      6,
+      "quibus"
+     ],
+     [
+      6,
+      "pulchris"
+     ],
+     [
+      6,
+      "parvis"
+     ],
+     [
+      6,
+      "multis"
+     ],
+     [
+      6,
+      "miseris"
+     ],
+     [
+      6,
+      "miris"
+     ]
+    ]
+   }
+  },
+  "zusatz": {
+   "Grossbuchstabe_Trennstrich": [
+    "Dat. Sg.",
+    "Gen. Sg.",
+    "Nom. Pl."
+   ]
+  }
+ }
+}

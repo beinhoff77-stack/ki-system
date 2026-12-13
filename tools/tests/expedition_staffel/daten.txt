@@ -1,0 +1,167 @@
+# Statische Zeilen des Nachbaus (Inhalte und Regeln, KEINE Kinderdaten). Stand 13.12.2026, per SELECT aus der echten Datenbank.
+[EXPEDITION] id|schluessel|status|thema:lernziel;...
+4|5-aquarium|freigegeben|53:quader;53:sachaufgaben;1:aufstellen;26:einheit
+5|5-flug_toronto|freigegeben|25:zeit;16:sach;60:zaehlprinzip;26:dreisatz;25:masse
+6|5-kettennachricht|freigegeben|67:schreibweise;67:berechnen;15:ziffern_zu_zahlwort;25:zeit;15:vergleichen
+7|5-oase|freigegeben|42:koordinaten;25:massstab;43:drehungen;73:kreislinie;73:zwei_kreise
+8|5-pyramide|freigegeben|67:quadrat;18:vorteil;15:runden_regel;67:zehner;18:schriftlich
+9|5-roemerstrasse|freigegeben|15:roemisch_system;25:laenge;15:strahl_ablesen;17:vielfache
+10|5-schatzsuche|freigegeben|42:koordinaten;43:drehungen;60:reihenfolgen;17:neunerregel;25:zeit
+11|5-uhrturm|freigegeben|43:uhr;25:zeit;17:vielfache
+12|5-wetterstation|freigegeben|16:ordnen;16:sach;18:geteilt_ganz;25:zeit
+13|5-zeltplatz|freigegeben|42:koordinaten;50:rechteck;26:dreisatz;73:kreislinie;73:parallelen
+14|8-garten|freigegeben|99:trapez;93:produkt;32:funktionswert;3:sachaufgabe
+15|8-handytarif|freigegeben|33:aufstellen;33:graph_ablesen;3:sachaufgabe;94:vermehrt
+16|8-kerzen|freigegeben|100:quader;32:funktionswert;3:sachaufgabe;33:schnittpunkte
+17|8-klassenfahrt|freigegeben|93:sach;33:aufstellen;3:sachaufgabe;94:vermindert
+18|8-pool|freigegeben|51:umfang;101:zylinder_volumen;93:sach;51:flaeche
+19|8-radtour|freigegeben|25:massstab;93:sach;33:zwei_punkte;3:sachaufgabe
+20|8-roller|freigegeben|32:wertetabelle;33:schnittpunkte;24:rabatt_aufschlag;3:sachaufgabe
+21|8-saftbar|freigegeben|5:verhaeltnis;5:ein_bruch;6:sachaufgabe;26:sach
+22|8-schuelerzeitung|freigegeben|31:termwert;5:ein_bruch;34:asymptoten;33:schnittpunkte
+23|8-schulfest|freigegeben|281:laplace;281:grosse_zahlen;6:sachaufgabe;3:sachaufgabe
+24|8-zelt|freigegeben|52:prisma;101:prisma_volumen;101:prisma_oberflaeche;3:sachaufgabe
+[THEMA] id|teil_stamm
+1|,3|,5|,6|,15|,16|,17|,18|,24|,25|,26|26,31|,32|,33|,34|,42|,43|,50|,51|,52|,53|,60|,61|61,67|,73|,93|,94|,99|,100|,101|101,276|26,281|61,283|101
+[EINHEIT] id|thema_id
+1|15,4|17,6|1,7|93,11|24,15|34,16|32,17|33,20|5,22|6,27|3,28|52,29|51,31|61,34|31,39|16,41|67,44|18,47|42,48|73,49|43,50|25,51|50,52|53,53|60,55|94,67|26,93|99,94|101,95|100,304|276,309|281,311|283
+[REGEL]
+advent_aktiv|1
+advent_max_pro_tag|3
+advent_nachholen_bis|"2027-01-06"
+advent_sichtbar_bis|"2027-01-06"
+advent_start|"2026-12-01"
+advent_tausch|1
+anwenden_pflicht|0
+cockpit_fehler|2
+cockpit_lerntage|20
+cockpit_nachpruefung_anzahl|3
+cockpit_nachpruefung_je_lerntag|3
+cockpit_nachpruefung_lerntage|7
+cockpit_nachpruefung_richtig|2
+cockpit_np_runde|1
+cockpit_np_runde_ab|"2026-12-11"
+cockpit_np_runde_max|4
+fehlerkarten_an|1
+fehlerkarten_max|3
+fehlerkarten_pause_lerntage|2
+form_jede|3
+landung_sauber_fehler_max|2
+landung_sauber_lerntage_max|null
+landung_sauber_mehr_max|4
+landung_sauber_stufe_gesenkt_max|0
+landung_wenig_fehler_max|2
+leitplanke|{"modus": "pflicht", "regel": "offener Pflicht-Ort mit Klassenmarker < aktuelle Klasse"}
+misch_ab_gelandet|3
+misch_ab_stau|0
+misch_jede|4
+misch_jede_bis_kl6|6
+misch_jede_stau|3
+misch_stau_ab|0
+nachtest_abstaende_lerntage|[9999]
+nachtest_folgerunden|"letzter_abstand"
+nachtest_min_aufgaben|5
+nachtest_wiederholung_lerntage|3
+regel_version|1
+schwelle_gesichert|0.8
+schwelle_rueckreise|0.6
+sterne_bonus_richtig|30
+sterne_etappe_abgelegt|30
+sterne_expedition_fehlerfrei|300
+sterne_expedition_geschafft|200
+sterne_flug_abgelegt|100
+sterne_landung_ohne_fehler|80
+sterne_landung_sonst|10
+sterne_landung_wenig_fehler|40
+sterne_ort_geschafft|100
+sterne_test_richtig|20
+sterne_uebung_mit_hilfe|5
+sterne_uebung_richtig|10
+sterne_wdh_richtig|10
+stufe3_nicht_schwer_an|1
+verstehen_landung_an|0
+verstehen_test_an|1
+wdh_erlass_direkt|1
+wdh_erlass_sauber|0
+wdh_erlass_sterne|1
+wdh_fehler_bis_offen|2
+wdh_fragen_zaehlen|1
+wdh_gesetzt_je_lerntag|3
+wdh_nur_selbst|true
+wdh_rueckfall|0
+wdh_runde_max|12
+wdh_runde_max_bis_kl6|10
+wdh_runde_min|6
+wdh_runde_teiler|1
+wdh_sperre_lerntage|3
+wdh_spruenge_max|2
+wdh_test_arten|["blocktest"]
+[KATALOG] schluessel|gruppe|untergruppe|einstellbar|stufe|typ|min|max|schritt|standard|risiko|wirkung_ab|schreibbar|hat_aus|revision
+advent_aktiv|advent|~|ja|3|schalter3|0|2|1|1|mittel|sofort|false|false|0
+advent_max_pro_tag|advent|~|ja|3|zahl|1|5|1|2|niedrig|sofort|false|false|1
+advent_nachholen_bis|advent|~|ja|3|datum|"2027-01-06"|"2027-01-30"|1|"2027-01-06"|hoch|sofort|false|false|0
+advent_sichtbar_bis|advent|~|ja|3|datum|"2027-01-06"|"2027-03-31"|1|"2027-01-06"|niedrig|sofort|false|false|0
+advent_start|advent|~|nein-gesperrt|~|datum|null|null|1|"2026-12-01"|mittel|sofort|false|false|0
+advent_tausch|advent|~|ja|3|schalter|0|1|1|1|mittel|sofort|false|false|0
+anwenden_pflicht|ueben|~|ja|2|schalter|0|1|1|0|hoch|sofort|false|false|0
+cockpit_fehler|besprechen|~|ja|1|zahl|1|10|1|2|niedrig|sofort|true|false|0
+cockpit_lerntage|besprechen|~|ja|1|zahl|3|60|1|20|niedrig|sofort|true|false|0
+cockpit_nachpruefung_anzahl|besprechen|~|ja|1|zahl|1|3|1|3|mittel|sofort|true|false|1
+cockpit_nachpruefung_je_lerntag|besprechen|~|ja|3|zahl|1|5|1|3|niedrig|sofort|false|false|0
+cockpit_nachpruefung_lerntage|besprechen|~|ja|1|zahl|7|30|1|7|niedrig|sofort|true|false|2
+cockpit_nachpruefung_richtig|besprechen|~|ja|1|zahl|1|3|1|2|mittel|sofort|true|false|1
+cockpit_np_runde_max|besprechen|~|ja|1|zahl|3|6|1|4|mittel|nächster Lerntag|true|false|0
+fehlerkarten_an|wiederholung|Fehlerkarten|ja|2|schalter3|0|2|1|1|mittel|sofort|false|false|0
+fehlerkarten_max|wiederholung|Fehlerkarten|ja|2|zahl|0|6|1|3|mittel|sofort|false|false|0
+fehlerkarten_pause_lerntage|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|2|mittel|sofort|false|false|0
+form_jede|ueben|~|ja|2|zahl_oder_aus|2|10|1|3|niedrig|sofort|false|true|0
+landung_sauber_fehler_max|ueben|~|ja|2|zahl|0|4|1|2|mittel|sofort|false|false|0
+landung_sauber_lerntage_max|ueben|~|ja|2|zahl_oder_aus|1|30|1|null|mittel|sofort|false|true|0
+landung_sauber_mehr_max|ueben|~|ja|2|zahl|0|10|1|4|mittel|sofort|false|false|0
+landung_sauber_stufe_gesenkt_max|ueben|~|ja|2|zahl|0|2|1|0|mittel|sofort|false|false|0
+landung_wenig_fehler_max|ueben|~|ja|2|zahl|1|5|1|2|niedrig|sofort|false|false|0
+leitplanke|ueben|~|nein-technisch|~|objekt|null|null|null|{"modus": "pflicht"}|hoch|unklar|false|false|0
+misch_ab_gelandet|wiederholung|Mischkarten|ja|2|zahl|1|10|1|3|niedrig|sofort|false|false|0
+misch_ab_stau|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|0|mittel|sofort|false|false|0
+misch_jede|wiederholung|Mischkarten|ja|2|zahl|2|10|1|4|niedrig|sofort|false|false|0
+misch_jede_bis_kl6|wiederholung|Mischkarten|ja|2|zahl|2|10|1|6|niedrig|sofort|false|false|0
+misch_jede_stau|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|3|mittel|sofort|false|false|0
+misch_stau_ab|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|0|mittel|sofort|false|false|0
+nachtest_abstaende_lerntage|tests|~|spaeter|~|zahlenliste|1|365|1|[9999]|hoch|sofort|false|true|0
+nachtest_folgerunden|tests|~|nein-technisch|~|text|null|null|null|"letzter_abstand"|niedrig|unklar|false|false|0
+nachtest_min_aufgaben|tests|~|ja|2|zahl|3|10|1|5|mittel|nur neue Fälle|false|false|0
+nachtest_wiederholung_lerntage|tests|~|ja|2|zahl|1|14|1|3|mittel|sofort|false|false|0
+regel_version|tests|~|nein-technisch|~|zahl|null|null|null|1|mittel|nur neue Fälle|false|false|0
+schwelle_gesichert|tests|~|spaeter|~|anteil|0.5|1.0|0.05|0.8|hoch|unklar|false|false|0
+schwelle_rueckreise|tests|~|spaeter|~|anteil|0.1|0.95|0.05|0.6|hoch|unklar|false|false|0
+sterne_bonus_richtig|sterne|Tests und Knobeln|ja|1|zahl|0|100|5|30|niedrig|nur neue Fälle|true|false|0
+sterne_etappe_abgelegt|sterne|Ablegen und Abschließen|ja|1|zahl|0|100|5|30|niedrig|nur neue Fälle|true|false|0
+sterne_expedition_fehlerfrei|sterne|Expedition|ja|1|zahl|0|300|5|200|niedrig|nur neue Fälle|true|false|1
+sterne_expedition_geschafft|sterne|Expedition|ja|1|zahl|0|300|5|150|niedrig|nur neue Fälle|true|false|1
+sterne_flug_abgelegt|sterne|Ablegen und Abschließen|ja|1|zahl|0|250|5|100|niedrig|nur neue Fälle|true|false|0
+sterne_landung_ohne_fehler|sterne|Landung einer Etappe|ja|1|zahl|0|200|5|80|niedrig|nur neue Fälle|true|false|0
+sterne_landung_sonst|sterne|Landung einer Etappe|ja|1|zahl|0|100|5|10|niedrig|nur neue Fälle|true|false|0
+sterne_landung_wenig_fehler|sterne|Landung einer Etappe|ja|1|zahl|0|150|5|40|niedrig|nur neue Fälle|true|false|0
+sterne_ort_geschafft|sterne|Ablegen und Abschließen|ja|1|zahl|0|250|5|100|niedrig|nur neue Fälle|true|false|0
+sterne_test_richtig|sterne|Tests und Knobeln|ja|1|zahl|0|50|5|20|niedrig|sofort|true|false|0
+sterne_uebung_mit_hilfe|sterne|Üben und Wiederholen|ja|1|zahl|0|50|5|5|niedrig|nur neue Fälle|true|false|0
+sterne_uebung_richtig|sterne|Üben und Wiederholen|ja|1|zahl|0|50|5|10|niedrig|nur neue Fälle|true|false|0
+sterne_wdh_richtig|sterne|Üben und Wiederholen|ja|1|zahl|0|50|5|10|niedrig|nur neue Fälle|true|false|0
+stufe3_nicht_schwer_an|ueben|~|nein-gesperrt|~|schalter|0|1|1|0|mittel|nur neue Fälle|false|false|1
+verstehen_landung_an|ueben|~|spaeter|~|schalter3|0|2|1|0|hoch|nur neue Fälle|false|false|0
+verstehen_test_an|tests|~|ja|2|schalter3|0|2|1|1|mittel|nur neue Fälle|false|false|0
+wdh_erlass_direkt|wiederholung|Wiederholungsstufen|ja|1|zahl|0|2|1|2|hoch|nur neue Fälle|true|false|2
+wdh_erlass_sauber|wiederholung|Wiederholungsstufen|ja|1|zahl|0|2|1|1|hoch|nur neue Fälle|true|false|2
+wdh_erlass_sterne|wiederholung|Innere Regeln|nein-innere-Regel|~|schalter|null|null|null|1|mittel|nur neue Fälle|false|false|0
+wdh_fehler_bis_offen|wiederholung|Wiederholungsstufen|ja|1|zahl|2|4|1|2|mittel|sofort|true|false|0
+wdh_fragen_zaehlen|wiederholung|Wiederholungsstufen|ja|1|zahl|0|1|1|1|niedrig|sofort|true|false|0
+wdh_gesetzt_je_lerntag|wiederholung|Tägliche Runde|ja|2|zahl|1|6|1|3|mittel|nur neue Fälle|false|false|0
+wdh_nur_selbst|wiederholung|Wiederholungsstufen|ja|2|schalter|0|1|1|true|mittel|sofort|false|false|0
+wdh_rueckfall|wiederholung|Wiederholungsstufen|ja|1|zahl|0|1|1|0|mittel|sofort|true|false|1
+wdh_runde_max|wiederholung|Tägliche Runde|ja|2|zahl|4|20|1|12|mittel|nächster Lerntag|false|false|0
+wdh_runde_max_bis_kl6|wiederholung|Tägliche Runde|ja|2|zahl|3|15|1|10|mittel|nächster Lerntag|false|false|0
+wdh_runde_min|wiederholung|Tägliche Runde|ja|2|zahl|0|10|1|6|niedrig|nächster Lerntag|false|false|0
+wdh_runde_teiler|wiederholung|Tägliche Runde|ja|2|zahl|1|5|1|1|mittel|nächster Lerntag|false|false|0
+wdh_sperre_lerntage|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|3|hoch|sofort|false|false|0
+wdh_spruenge_max|wiederholung|Innere Regeln|nein-innere-Regel|~|zahl|null|null|null|2|hoch|nur neue Fälle|false|false|0
+wdh_test_arten|wiederholung|Wiederholungsstufen|ja|2|liste_auswahl|null|null|null|["blocktest"]|mittel|sofort|false|false|0

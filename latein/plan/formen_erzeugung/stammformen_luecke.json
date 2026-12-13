@@ -1,0 +1,7841 @@
+{
+ "stand": "2026-12-13",
+ "eingaben": {
+  "lemmata": 1272,
+  "woerter": 1753,
+  "anhang": {
+   "1": 109,
+   "2": 232,
+   "3": 335
+  },
+  "kasten_stammform": 160,
+  "kasten_je_band": {
+   "1": 63,
+   "2": 97
+  },
+  "anhang_dateien": {
+   "1": "band1/formen/band1_formen_buch_konsens.json",
+   "2": "band2/formen/band2_stammformen_B.json",
+   "3": "band3/formen/band3_stammformen_B.json"
+  }
+ },
+ "verben": {
+  "klassen": {
+   "NICHT_klasse": 31,
+   "TEIL_nur_infinitiv": 30,
+   "LESBAR": 205,
+   "TEIL_perfekt_ohne_ppp": 70,
+   "TEIL_nur_praesensstamm": 110,
+   "NICHT_ire_komposita": 11
+  },
+  "unvollstaendig": 252,
+  "pass1_treffer": 118,
+  "kasten_lemma_id_fehl": [],
+  "unpersoenlich_anhang_zeilen_ausgeschlossen": 23,
+  "status": {
+   "geschlossen": 33,
+   "offen_beide": 135,
+   "offen_PPP": 84
+  },
+  "pass_zaehl": {
+   "pass_1_treffer": 118,
+   "pass_1_kein_treffer": 133,
+   "pass_2_treffer": 1
+  },
+  "widerspruch_lemma_eigen": [
+   [
+    "L-ardere",
+    "ārdēre",
+    "Perfekt",
+    "ārsī",
+    [
+     "arsī"
+    ],
+    [
+     "nur_Laenge_oder_Akzent"
+    ]
+   ]
+  ],
+  "widerspruch_wortschatz_anhang_kasten": [
+   [
+    "L-tangere",
+    "tangere",
+    "Perfekt",
+    "Wortschatz=tétigī",
+    "Kasten=tetigī",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-fingere",
+    "fingere",
+    "Perfekt",
+    "Wortschatz=fīnxī",
+    "Anhang B2=finxī",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-sinere",
+    "sinere",
+    "Perfekt",
+    "Wortschatz=sīvī",
+    "Kasten=sivi",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-ardere",
+    "ārdēre",
+    "Perfekt",
+    "Wortschatz=ārsī",
+    "Anhang B1=arsī",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-ardere",
+    "ārdēre",
+    "Perfekt",
+    "Wortschatz=ārsī",
+    "Anhang B2=arsī",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-ardere",
+    "ārdēre",
+    "Perfekt",
+    "Wortschatz=ārsī",
+    "Anhang B3=arsī",
+    "nur_Laenge_oder_Akzent"
+   ],
+   [
+    "L-praecipere",
+    "praecipere",
+    "Perfekt",
+    "Wortschatz=praecēpī",
+    "Anhang B3=praecēpi",
+    "nur_Laenge_oder_Akzent"
+   ]
+  ],
+  "wortschatzzeilen_unklar_nicht_verglichen": 2,
+  "einzelfaelle": [
+   {
+    "lemma_id": "L-esse",
+    "nennform": "esse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "esse, sum, fuī",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "fuī"
+     ],
+     [
+      "Anhang B2",
+      "fuī"
+     ],
+     [
+      "Anhang B3",
+      "fuī"
+     ],
+     [
+      "Kasten B1",
+      "fuī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "futūrus"
+     ],
+     [
+      "Anhang B3",
+      "futūrus"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "sum"
+     ],
+     [
+      "Anhang B2",
+      "sum"
+     ],
+     [
+      "Anhang B3",
+      "sum"
+     ],
+     [
+      "Kasten B1",
+      "sum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "esse, sum"
+    ],
+    "kasten_ids": [
+     "W-B1-L13-20"
+    ]
+   },
+   {
+    "lemma_id": "L-properare",
+    "nennform": "properāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "properāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "properāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-laborare",
+    "nennform": "labōrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "labōrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "labōrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-clamare",
+    "nennform": "clāmāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "clāmāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "clāmāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-gaudere",
+    "nennform": "gaudēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "gaudēre, gaudeō, gāvīsus sum (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "gāvīsus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "gaudeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "gaudēre",
+     "gaudēre, gaudeō, gāvīsus sum (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-debere",
+    "nennform": "dēbēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "dēbēre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēbēre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-cenare",
+    "nennform": "cēnāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "cēnāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cēnāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vocare",
+    "nennform": "vocāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "vocāre",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "vocāvī"
+     ],
+     [
+      "Anhang B2",
+      "vocāvī"
+     ],
+     [
+      "Anhang B3",
+      "vocāvī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "vocātum"
+     ],
+     [
+      "Anhang B3",
+      "vocātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "vocō"
+     ],
+     [
+      "Anhang B2",
+      "vocō"
+     ],
+     [
+      "Anhang B3",
+      "vocō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "vocāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-imperare",
+    "nennform": "imperāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "imperāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "imperāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-parere-1",
+    "nennform": "pārēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "pārēre",
+    "pass_": 2,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "peperī"
+     ],
+     [
+      "Anhang B3",
+      "peperī"
+     ],
+     [
+      "Kasten B2",
+      "peperī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "partum"
+     ],
+     [
+      "Anhang B3",
+      "partum"
+     ],
+     [
+      "Kasten B2",
+      "partum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "pariō"
+     ],
+     [
+      "Anhang B3",
+      "pariō"
+     ],
+     [
+      "Kasten B2",
+      "pariō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "pārēre"
+    ],
+    "kasten_ids": [
+     "W-B2-L37-06"
+    ]
+   },
+   {
+    "lemma_id": "L-cessare",
+    "nennform": "cessāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "cessāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cessāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-salutare",
+    "nennform": "salūtāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "salūtāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "salūtāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-audire",
+    "nennform": "audīre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "audīre",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "audīvī"
+     ],
+     [
+      "Anhang B2",
+      "audīvī"
+     ],
+     [
+      "Anhang B3",
+      "audīvī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "audītum"
+     ],
+     [
+      "Anhang B3",
+      "audītum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "audiō"
+     ],
+     [
+      "Anhang B2",
+      "audiō"
+     ],
+     [
+      "Anhang B3",
+      "audiō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "audīre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-dormire",
+    "nennform": "dormīre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "dormīre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dormīre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-desperare",
+    "nennform": "dēspērāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "dēspērāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēspērāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-intrare",
+    "nennform": "intrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "intrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "intrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-tacere",
+    "nennform": "tacēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "tacēre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "tacēre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-rogare",
+    "nennform": "rogāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "rogāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "rogāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-laudare",
+    "nennform": "laudāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "laudāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "laudāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-amare",
+    "nennform": "amāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "amāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "amāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-curare",
+    "nennform": "cūrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "cūrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cūrāre",
+     "cūrāre\ndare\nsuscipere\ntrādere (zusammengefasst durch geschweifte Klammer: (m. Gerundivum im Akk.))"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-spectare",
+    "nennform": "spectāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "spectāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "spectāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-monere",
+    "nennform": "monēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "monēre",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "monuī"
+     ],
+     [
+      "Anhang B2",
+      "monuī"
+     ],
+     [
+      "Anhang B3",
+      "monuī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "monitum"
+     ],
+     [
+      "Anhang B3",
+      "monitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "moneō"
+     ],
+     [
+      "Anhang B2",
+      "moneō"
+     ],
+     [
+      "Anhang B3",
+      "moneō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "monēre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-narrare",
+    "nennform": "nārrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "nārrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "nārrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ignorare",
+    "nennform": "īgnōrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "īgnōrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "īgnōrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-habere",
+    "nennform": "habēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "habēre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "habēre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-timere",
+    "nennform": "timēre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "timēre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "timēre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-poscere",
+    "nennform": "pōscere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "pōscere, pōscō, popōscī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "popōscī"
+     ],
+     [
+      "Anhang B2",
+      "popōscī"
+     ],
+     [
+      "Anhang B3",
+      "popōscī"
+     ],
+     [
+      "Kasten B1",
+      "popōscī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "pōscō"
+     ],
+     [
+      "Anhang B2",
+      "pōscō"
+     ],
+     [
+      "Anhang B3",
+      "pōscō"
+     ],
+     [
+      "Kasten B1",
+      "pōscō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "pōscere, pōscō"
+    ],
+    "kasten_ids": [
+     "W-B1-L19-05"
+    ]
+   },
+   {
+    "lemma_id": "L-effugere",
+    "nennform": "effugere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "effugere, effugiō, effūgī (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "effūgī"
+     ],
+     [
+      "Anhang B2",
+      "effūgī"
+     ],
+     [
+      "Anhang B3",
+      "effūgī"
+     ],
+     [
+      "Kasten B1",
+      "effūgī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "effugiō"
+     ],
+     [
+      "Anhang B2",
+      "effugiō"
+     ],
+     [
+      "Anhang B3",
+      "effugiō"
+     ],
+     [
+      "Kasten B1",
+      "effugiō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "effugere, effugiō (m. Akk.)"
+    ],
+    "kasten_ids": [
+     "W-B1-L18-03"
+    ]
+   },
+   {
+    "lemma_id": "L-adesse",
+    "nennform": "adesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "adesse, adsum, affuī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "affuī"
+     ],
+     [
+      "Anhang B2",
+      "affuī"
+     ],
+     [
+      "Anhang B3",
+      "affuī"
+     ],
+     [
+      "Kasten B1",
+      "affuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "adsum"
+     ],
+     [
+      "Anhang B2",
+      "adsum"
+     ],
+     [
+      "Anhang B3",
+      "adsum"
+     ],
+     [
+      "Kasten B1",
+      "adsum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "adesse, adsum"
+    ],
+    "kasten_ids": [
+     "W-B1-L13-22"
+    ]
+   },
+   {
+    "lemma_id": "L-abesse",
+    "nennform": "abesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "abesse, absum, āfuī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "āfuī"
+     ],
+     [
+      "Anhang B2",
+      "āfuī"
+     ],
+     [
+      "Anhang B3",
+      "āfuī"
+     ],
+     [
+      "Kasten B1",
+      "āfuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "absum"
+     ],
+     [
+      "Anhang B2",
+      "absum"
+     ],
+     [
+      "Anhang B3",
+      "absum"
+     ],
+     [
+      "Kasten B1",
+      "absum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "abesse, absum"
+    ],
+    "kasten_ids": [
+     "W-B1-L13-21"
+    ]
+   },
+   {
+    "lemma_id": "L-fugere",
+    "nennform": "fugere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "fugere, fugiō, fūgī (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "fūgī"
+     ],
+     [
+      "Anhang B2",
+      "fūgī"
+     ],
+     [
+      "Anhang B3",
+      "fūgī"
+     ],
+     [
+      "Kasten B1",
+      "fūgī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "fugiō"
+     ],
+     [
+      "Anhang B2",
+      "fugiō"
+     ],
+     [
+      "Anhang B3",
+      "fugiō"
+     ],
+     [
+      "Kasten B1",
+      "fugiō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "fugere, fugiō (m. Akk.)"
+    ],
+    "kasten_ids": [
+     "W-B1-L18-02"
+    ]
+   },
+   {
+    "lemma_id": "L-dare",
+    "nennform": "dare",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "dare, dō, dedī, datum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "dedī"
+     ],
+     [
+      "Anhang B2",
+      "dedī"
+     ],
+     [
+      "Anhang B3",
+      "dedī"
+     ],
+     [
+      "Kasten B1",
+      "dedī"
+     ],
+     [
+      "Kasten B2",
+      "dedī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "datum"
+     ],
+     [
+      "Anhang B3",
+      "datum"
+     ],
+     [
+      "Kasten B2",
+      "datum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "dō"
+     ],
+     [
+      "Anhang B2",
+      "dō"
+     ],
+     [
+      "Anhang B3",
+      "dō"
+     ],
+     [
+      "Kasten B1",
+      "dō"
+     ],
+     [
+      "Kasten B2",
+      "dō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "dare, dō"
+    ],
+    "kasten_ids": [
+     "W-B1-L15-14",
+     "W-B2-L30-18"
+    ]
+   },
+   {
+    "lemma_id": "L-appropinquare",
+    "nennform": "appropinquāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "appropinquāre, appropinquō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "appropinquāre, appropinquō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-posse",
+    "nennform": "posse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "posse, possum, potuī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "potuī"
+     ],
+     [
+      "Anhang B2",
+      "potuī"
+     ],
+     [
+      "Anhang B3",
+      "potuī"
+     ],
+     [
+      "Kasten B1",
+      "potuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "possum"
+     ],
+     [
+      "Anhang B2",
+      "possum"
+     ],
+     [
+      "Anhang B3",
+      "possum"
+     ],
+     [
+      "Kasten B1",
+      "possum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "posse, possum"
+    ],
+    "kasten_ids": [
+     "W-B1-L13-19"
+    ]
+   },
+   {
+    "lemma_id": "L-exspectare",
+    "nennform": "exspectāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "exspectāre, exspectō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "exspectāre, exspectō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-resistere",
+    "nennform": "resistere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "resistere, resistō, restitī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "restitī"
+     ],
+     [
+      "Anhang B2",
+      "restitī"
+     ],
+     [
+      "Anhang B3",
+      "restitī"
+     ],
+     [
+      "Kasten B1",
+      "restitī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "resistō"
+     ],
+     [
+      "Anhang B2",
+      "resistō"
+     ],
+     [
+      "Anhang B3",
+      "resistō"
+     ],
+     [
+      "Kasten B1",
+      "resistō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "resistere, resistō"
+    ],
+    "kasten_ids": [
+     "W-B1-L18-05"
+    ]
+   },
+   {
+    "lemma_id": "L-explicare",
+    "nennform": "explicāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "explicāre, explicō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "explicāre, explicō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-studere",
+    "nennform": "studēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "studēre, studeō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "studēre, studeō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-servare",
+    "nennform": "servāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "servāre, servō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "servāre, servō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sollicitare",
+    "nennform": "sollicitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "sollicitāre, sollicitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "sollicitāre, sollicitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-exercere",
+    "nennform": "exercēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "exercēre, exerceō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "exercēre, exerceō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-carere",
+    "nennform": "carēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "carēre, careō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "carēre, careō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-liberare",
+    "nennform": "līberāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "līberāre, līberō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "līberāre, līberō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-recreare",
+    "nennform": "recreāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "recreāre, recreō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "recreāre, recreō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-habitare",
+    "nennform": "habitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "habitāre, habitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "habitāre, habitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-stare",
+    "nennform": "stāre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "stāre, stō, stetī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "stetī"
+     ],
+     [
+      "Anhang B2",
+      "stetī"
+     ],
+     [
+      "Anhang B3",
+      "stetī"
+     ],
+     [
+      "Kasten B1",
+      "stetī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "stō"
+     ],
+     [
+      "Anhang B2",
+      "stō"
+     ],
+     [
+      "Anhang B3",
+      "stō"
+     ],
+     [
+      "Kasten B1",
+      "stō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "stāre, stō"
+    ],
+    "kasten_ids": [
+     "W-B1-L18-06"
+    ]
+   },
+   {
+    "lemma_id": "L-mutare",
+    "nennform": "mūtāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "mūtāre, mūtō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "mūtāre, mūtō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-prodesse",
+    "nennform": "prōdesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "prōdesse, prōsum, prōfuī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "prōfuī"
+     ],
+     [
+      "Anhang B2",
+      "prōfuī"
+     ],
+     [
+      "Anhang B3",
+      "prōfuī"
+     ],
+     [
+      "Kasten B1",
+      "prōfuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "prōsum"
+     ],
+     [
+      "Anhang B2",
+      "prōsum"
+     ],
+     [
+      "Anhang B3",
+      "prōsum"
+     ],
+     [
+      "Kasten B1",
+      "prōsum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "prōdesse, prōsum, aber: prōdes (-d- nur vor Formen, die mit -e- beginnen)"
+    ],
+    "kasten_ids": [
+     "W-B1-L13-23"
+    ]
+   },
+   {
+    "lemma_id": "L-iacere",
+    "nennform": "iacēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "iacēre, iaceō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "iacēre, iaceō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-bibere",
+    "nennform": "bibere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "bibere, bibō, bibī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "bibī"
+     ],
+     [
+      "Anhang B2",
+      "bibī"
+     ],
+     [
+      "Anhang B3",
+      "bibī"
+     ],
+     [
+      "Kasten B1",
+      "bibī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "bibō"
+     ],
+     [
+      "Anhang B2",
+      "bibō"
+     ],
+     [
+      "Anhang B3",
+      "bibō"
+     ],
+     [
+      "Kasten B1",
+      "bibō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "bibere, bibō"
+    ],
+    "kasten_ids": [
+     "W-B1-L19-02"
+    ]
+   },
+   {
+    "lemma_id": "L-parare",
+    "nennform": "parāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "parāre, parō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "parāre, parō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-pugnare",
+    "nennform": "pūgnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "pūgnāre, pūgnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "pūgnāre, pūgnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-scire",
+    "nennform": "scīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "scīre, sciō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "scīre, sciō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-pergere",
+    "nennform": "pergere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "pergere, pergō, perrēxī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "perrēxī"
+     ],
+     [
+      "Anhang B2",
+      "perrēxī"
+     ],
+     [
+      "Anhang B3",
+      "perrēxī"
+     ],
+     [
+      "Kasten B1",
+      "perrēxī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "pergō"
+     ],
+     [
+      "Anhang B2",
+      "pergō"
+     ],
+     [
+      "Anhang B3",
+      "pergō"
+     ],
+     [
+      "Kasten B1",
+      "pergō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "pergere, pergō"
+    ],
+    "kasten_ids": [
+     "W-B1-L17-04"
+    ]
+   },
+   {
+    "lemma_id": "L-placere",
+    "nennform": "placēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "placēre, placeō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "placēre, placeō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-velle",
+    "nennform": "velle",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "velle, volō, voluī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "voluī"
+     ],
+     [
+      "Anhang B2",
+      "voluī"
+     ],
+     [
+      "Anhang B3",
+      "voluī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "volō"
+     ],
+     [
+      "Anhang B2",
+      "volō"
+     ],
+     [
+      "Anhang B3",
+      "volō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "velle, volō, voluī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-nolle",
+    "nennform": "nōlle",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "nōlle, nōlō, nōluī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "nōluī"
+     ],
+     [
+      "Anhang B2",
+      "nōluī"
+     ],
+     [
+      "Anhang B3",
+      "nōluī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "nōlō"
+     ],
+     [
+      "Anhang B2",
+      "nōlō"
+     ],
+     [
+      "Anhang B3",
+      "nōlō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "nōlle, nōlō, nōluī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-malle",
+    "nennform": "mālle",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "mālle, mālō, māluī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "māluī"
+     ],
+     [
+      "Anhang B2",
+      "māluī"
+     ],
+     [
+      "Anhang B3",
+      "māluī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "mālō"
+     ],
+     [
+      "Anhang B2",
+      "mālō"
+     ],
+     [
+      "Anhang B3",
+      "mālō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "mālle, mālō, māluī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-parcere",
+    "nennform": "parcere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "parcere, parcō, pepercī (m. Dat.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "pepercī"
+     ],
+     [
+      "Anhang B2",
+      "pepercī"
+     ],
+     [
+      "Anhang B3",
+      "pepercī"
+     ],
+     [
+      "Kasten B1",
+      "pepercī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "parcō"
+     ],
+     [
+      "Anhang B2",
+      "parcō"
+     ],
+     [
+      "Anhang B3",
+      "parcō"
+     ],
+     [
+      "Kasten B1",
+      "parcō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "parcere, parcō (m. Dat.)"
+    ],
+    "kasten_ids": [
+     "W-B1-L15-17"
+    ]
+   },
+   {
+    "lemma_id": "L-superare",
+    "nennform": "superāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "superāre, superō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "superāre, superō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-consistere",
+    "nennform": "cōnsistere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cōnsistere, cōnsistō, cōnstitī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "cōnstitī"
+     ],
+     [
+      "Anhang B2",
+      "cōnstitī"
+     ],
+     [
+      "Anhang B3",
+      "cōnstitī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "cōnsistō"
+     ],
+     [
+      "Anhang B2",
+      "cōnsistō"
+     ],
+     [
+      "Anhang B3",
+      "cōnsistō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnsistere, cōnsistō, cōnstitī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-terrere",
+    "nennform": "terrēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "terrēre, terreō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "terrēre, terreō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-nescire",
+    "nennform": "nescīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "nescīre, nesciō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "nescīre, nesciō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vivere",
+    "nennform": "vīvere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "vīvere, vīvō, vīxī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "vīxī"
+     ],
+     [
+      "Anhang B2",
+      "vīxī"
+     ],
+     [
+      "Anhang B3",
+      "vīxī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "vīvō"
+     ],
+     [
+      "Anhang B2",
+      "vīvō"
+     ],
+     [
+      "Anhang B3",
+      "vīvō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "vīvere, vīvō, vīxī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-tenere",
+    "nennform": "tenēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "tenēre, teneō",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "tenuī"
+     ],
+     [
+      "Anhang B3",
+      "tenuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "teneō"
+     ],
+     [
+      "Anhang B3",
+      "teneō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "tenēre, teneō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-servire",
+    "nennform": "servīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "servīre, serviō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "servīre, serviō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-negare",
+    "nennform": "negāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "negāre, negō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "negāre, negō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-putare",
+    "nennform": "putāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "putāre, putō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "putāre, putō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-instare",
+    "nennform": "īnstāre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "īnstāre, īnstō, īnstitī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "īnstitī"
+     ],
+     [
+      "Anhang B2",
+      "īnstitī"
+     ],
+     [
+      "Anhang B3",
+      "īnstitī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "īnstō"
+     ],
+     [
+      "Anhang B2",
+      "īnstō"
+     ],
+     [
+      "Anhang B3",
+      "īnstō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īnstāre, īnstō, īnstitī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-necare",
+    "nennform": "necāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "necāre, necō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "necāre, necō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-custodire",
+    "nennform": "custōdīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "custōdīre, custōdiō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "custōdīre, custōdiō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ruere",
+    "nennform": "ruere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "ruere, ruō, ruī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "ruī"
+     ],
+     [
+      "Anhang B2",
+      "ruī"
+     ],
+     [
+      "Anhang B3",
+      "ruī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "ruō"
+     ],
+     [
+      "Anhang B2",
+      "ruō"
+     ],
+     [
+      "Anhang B3",
+      "ruō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "ruere, ruō, ruī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-valere",
+    "nennform": "valēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "valēre, valeō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "valēre, valeō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-violare",
+    "nennform": "violāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "violāre, violō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "violāre, violō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-prohibere",
+    "nennform": "prohibēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "prohibēre, prohibeō (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "prohibēre, prohibeō (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ire",
+    "nennform": "īre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "īre, eō, iī, ītum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "iī"
+     ],
+     [
+      "Anhang B2",
+      "iī"
+     ],
+     [
+      "Anhang B3",
+      "iī"
+     ],
+     [
+      "Kasten B2",
+      "iī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "itum"
+     ],
+     [
+      "Anhang B3",
+      "itum"
+     ],
+     [
+      "Kasten B2",
+      "ītum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "eō"
+     ],
+     [
+      "Anhang B2",
+      "eō"
+     ],
+     [
+      "Anhang B3",
+      "eō"
+     ],
+     [
+      "Kasten B2",
+      "eō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īre, eō, iī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-02"
+    ]
+   },
+   {
+    "lemma_id": "L-redire",
+    "nennform": "redīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "redīre, redeō, rediī, reditum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "rediī"
+     ],
+     [
+      "Anhang B2",
+      "rediī"
+     ],
+     [
+      "Anhang B3",
+      "rediī"
+     ],
+     [
+      "Kasten B2",
+      "rediī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "reditum"
+     ],
+     [
+      "Anhang B3",
+      "reditum"
+     ],
+     [
+      "Kasten B2",
+      "reditum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "redeō"
+     ],
+     [
+      "Anhang B2",
+      "redeō"
+     ],
+     [
+      "Anhang B3",
+      "redeō"
+     ],
+     [
+      "Kasten B2",
+      "redeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "redīre, redeō, rediī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-07"
+    ]
+   },
+   {
+    "lemma_id": "L-adire",
+    "nennform": "adīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "adīre, adeō, adiī, aditum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "adiī"
+     ],
+     [
+      "Anhang B2",
+      "adiī"
+     ],
+     [
+      "Anhang B3",
+      "adiī"
+     ],
+     [
+      "Kasten B2",
+      "adiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "aditum"
+     ],
+     [
+      "Anhang B3",
+      "aditum"
+     ],
+     [
+      "Kasten B2",
+      "aditum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "adeō"
+     ],
+     [
+      "Anhang B2",
+      "adeō"
+     ],
+     [
+      "Anhang B3",
+      "adeō"
+     ],
+     [
+      "Kasten B2",
+      "adeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "adīre, adeō, adiī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-04"
+    ]
+   },
+   {
+    "lemma_id": "L-abire",
+    "nennform": "abīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "abīre, abeō, abiī, abitum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "abiī"
+     ],
+     [
+      "Anhang B2",
+      "abiī"
+     ],
+     [
+      "Anhang B3",
+      "abiī"
+     ],
+     [
+      "Kasten B2",
+      "abiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "abitum"
+     ],
+     [
+      "Anhang B3",
+      "abitum"
+     ],
+     [
+      "Kasten B2",
+      "abitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "abeō"
+     ],
+     [
+      "Anhang B2",
+      "abeō"
+     ],
+     [
+      "Anhang B3",
+      "abeō"
+     ],
+     [
+      "Kasten B2",
+      "abeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "abīre, abeō, abiī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-03"
+    ]
+   },
+   {
+    "lemma_id": "L-inire",
+    "nennform": "inīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "inīre, ineō, iniī, initum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "iniī"
+     ],
+     [
+      "Anhang B2",
+      "iniī"
+     ],
+     [
+      "Anhang B3",
+      "iniī"
+     ],
+     [
+      "Kasten B2",
+      "iniī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "initum"
+     ],
+     [
+      "Anhang B3",
+      "initum"
+     ],
+     [
+      "Kasten B2",
+      "initum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "ineō"
+     ],
+     [
+      "Anhang B2",
+      "ineō"
+     ],
+     [
+      "Anhang B3",
+      "ineō"
+     ],
+     [
+      "Kasten B2",
+      "ineō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "inīre, ineō, iniī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-05"
+    ]
+   },
+   {
+    "lemma_id": "L-praeterire",
+    "nennform": "praeterīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "praeterīre, praetereō, praeteriī, praeteritum (m. Akk.)",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "praeteriī"
+     ],
+     [
+      "Anhang B2",
+      "praeteriī"
+     ],
+     [
+      "Anhang B3",
+      "praeteriī"
+     ],
+     [
+      "Kasten B2",
+      "praeteriī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "praeteritum"
+     ],
+     [
+      "Anhang B3",
+      "praeteritum"
+     ],
+     [
+      "Kasten B2",
+      "praeteritum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "praetereō"
+     ],
+     [
+      "Anhang B2",
+      "praetereō"
+     ],
+     [
+      "Anhang B3",
+      "praetereō"
+     ],
+     [
+      "Kasten B2",
+      "praetereō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "praeterīre, praetereō, praeteriī (m. Akk.)"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-06"
+    ]
+   },
+   {
+    "lemma_id": "L-subire",
+    "nennform": "subīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "subīre, subeō, subiī, subitum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "subiī"
+     ],
+     [
+      "Anhang B2",
+      "subiī"
+     ],
+     [
+      "Anhang B3",
+      "subiī"
+     ],
+     [
+      "Kasten B2",
+      "subiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "subitum"
+     ],
+     [
+      "Anhang B3",
+      "subitum"
+     ],
+     [
+      "Kasten B2",
+      "subitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "subeō"
+     ],
+     [
+      "Anhang B2",
+      "subeō"
+     ],
+     [
+      "Anhang B3",
+      "subeō"
+     ],
+     [
+      "Kasten B2",
+      "subeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "subīre, subeō, subiī"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-08"
+    ]
+   },
+   {
+    "lemma_id": "L-delectare",
+    "nennform": "dēlectāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēlectāre, dēlectō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēlectāre, dēlectō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-praebere",
+    "nennform": "praebēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "praebēre, praebeō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "praebēre, praebeō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sinere",
+    "nennform": "sinere",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "sinere, sino, sivi, situm",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "sīvī"
+     ],
+     [
+      "Anhang B2",
+      "sīvī"
+     ],
+     [
+      "Anhang B3",
+      "sīvī"
+     ],
+     [
+      "Kasten B2",
+      "sivi"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "situm"
+     ],
+     [
+      "Anhang B3",
+      "situm"
+     ],
+     [
+      "Kasten B2",
+      "situm"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "sinō"
+     ],
+     [
+      "Anhang B2",
+      "sinō"
+     ],
+     [
+      "Anhang B3",
+      "sinō"
+     ],
+     [
+      "Kasten B2",
+      "sino"
+     ]
+    ],
+    "wortschatzzeile": [
+     "sinere, sinō, sīvī"
+    ],
+    "kasten_ids": [
+     "W-B2-L36-01"
+    ]
+   },
+   {
+    "lemma_id": "L-ardere",
+    "nennform": "ārdēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "ārdēre, ārdeō, ārsī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B1",
+      "arsī"
+     ],
+     [
+      "Anhang B2",
+      "arsī"
+     ],
+     [
+      "Anhang B3",
+      "arsī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B1",
+      "ārdeō"
+     ],
+     [
+      "Anhang B2",
+      "ārdeō"
+     ],
+     [
+      "Anhang B3",
+      "ārdeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "ārdēre, ārdeō, ārsī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-errare",
+    "nennform": "errāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "errāre, errō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "errāre, errō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-iurare",
+    "nennform": "iūrāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "iūrāre, iūrō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "iūrāre, iūrō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-orare",
+    "nennform": "ōrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "ōrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "ōrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-indicare",
+    "nennform": "indicāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "indicāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "indicāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-creare",
+    "nennform": "creāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "creāre, creō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "creāre, creō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sperare",
+    "nennform": "spērāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "spērāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "spērāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-fallere",
+    "nennform": "fallere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "fallere, fallō, fefellī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "fefellī"
+     ],
+     [
+      "Anhang B3",
+      "fefellī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "fallō"
+     ],
+     [
+      "Anhang B3",
+      "fallō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "fallere, fallō, fefellī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ignoscere",
+    "nennform": "īgnōscere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "īgnōscere, īgnōscō, īgnōvī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "īgnōvī"
+     ],
+     [
+      "Anhang B3",
+      "īgnōvī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "īgnōscō"
+     ],
+     [
+      "Anhang B3",
+      "īgnōscō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īgnōscere, īgnōscō, īgnōvī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-mandare",
+    "nennform": "mandāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "mandāre, mandō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "mandāre, mandō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-nuntiare",
+    "nennform": "nūntiāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "nūntiāre, nūntiō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "nūntiāre, nūntiō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-transire",
+    "nennform": "trānsīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "trānsīre, trānseō, trānsiī, trānsitum (m. Akk.)",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "trānsiī"
+     ],
+     [
+      "Anhang B3",
+      "trānsiī"
+     ],
+     [
+      "Kasten B2",
+      "trānsiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "trānsitum"
+     ],
+     [
+      "Anhang B3",
+      "trānsitum"
+     ],
+     [
+      "Kasten B2",
+      "trānsitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "trānseō"
+     ],
+     [
+      "Anhang B3",
+      "trānseō"
+     ],
+     [
+      "Kasten B2",
+      "trānseō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "trānsīre, trānseō, trānsiī (m. Akk.)"
+    ],
+    "kasten_ids": [
+     "W-B2-L35-09"
+    ]
+   },
+   {
+    "lemma_id": "L-portare",
+    "nennform": "portāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "portāre, portō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "portāre, portō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-excitare",
+    "nennform": "excitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "excitāre, excitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "excitāre, excitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-perterrere",
+    "nennform": "perterrēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "perterrēre, perterreō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "perterrēre, perterreō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-praeesse",
+    "nennform": "praeesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "praeesse, praesum, praefuī, – (m. Dat.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "praefuī"
+     ],
+     [
+      "Anhang B3",
+      "praefuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "praesum"
+     ],
+     [
+      "Anhang B3",
+      "praesum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "praeesse, praesum, praefuī, – (m. Dat.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-accusare",
+    "nennform": "accūsāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "accūsāre, accūsō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "accūsāre, accūsō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-aedificare",
+    "nennform": "aedificāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "aedificāre, aedificō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "aedificāre, aedificō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-discere",
+    "nennform": "discere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "discere, discō, didicī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "didicī"
+     ],
+     [
+      "Anhang B3",
+      "didicī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "discō"
+     ],
+     [
+      "Anhang B3",
+      "discō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "discere, discō, didicī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-donare",
+    "nennform": "dōnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dōnāre, dōnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dōnāre, dōnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-spoliare",
+    "nennform": "spoliāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "spoliāre, spoliō (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "spoliāre, spoliō (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-occidere-2",
+    "nennform": "occidere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "occidere, óccidō, óccidī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "óccidī"
+     ],
+     [
+      "Anhang B3",
+      "óccidī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "óccidō"
+     ],
+     [
+      "Anhang B3",
+      "óccidō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "occidere, óccidō, óccidī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-perturbare",
+    "nennform": "perturbāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "perturbāre, perturbō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "perturbāre, perturbō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-damnare",
+    "nennform": "damnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "damnāre, damnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "damnāre, damnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-temperare",
+    "nennform": "temperāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "temperāre, temperō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "temperāre, temperō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-occupare",
+    "nennform": "occupāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "occupāre, occupō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "occupāre, occupō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-obsecrare",
+    "nennform": "obsecrāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "obsecrāre, obsecrō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "obsecrāre, obsecrō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-turbare",
+    "nennform": "turbāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "turbāre, turbō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "turbāre, turbō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ornare",
+    "nennform": "ōrnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "ōrnāre, ōrnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "ōrnāre, ōrnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-dubitare",
+    "nennform": "dubitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dubitāre, dubitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dubitāre, dubitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vindicare",
+    "nennform": "vindicāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "vindicāre, vindicō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "vindicāre, vindicō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-confirmare",
+    "nennform": "cōnfīrmāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "cōnfīrmāre, cōnfīrmō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cōnfīrmāre, cōnfīrmō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-metuere",
+    "nennform": "metuere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "metuere, metuō, metuī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "metuī"
+     ],
+     [
+      "Anhang B3",
+      "metuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "metuō"
+     ],
+     [
+      "Anhang B3",
+      "metuō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "metuere, metuō, metuī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-praestare",
+    "nennform": "praestāre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "praestāre, praestō, praestitī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "praestitī"
+     ],
+     [
+      "Anhang B3",
+      "praestitī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "praestō"
+     ],
+     [
+      "Anhang B3",
+      "praestō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "praestāre, praestō, praestitī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-aestimare",
+    "nennform": "aestimāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "aestimāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "aestimāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-solere",
+    "nennform": "solēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "solēre, soleō, solitus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "solitus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "soleō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "solēre, soleō",
+     "solēre, soleō, solitus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-cogitare",
+    "nennform": "cōgitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "cōgitāre, cōgitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cōgitāre, cōgitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-quiescere",
+    "nennform": "quiēscere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "quiēscere, quiēscō, quiēvī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "quiēvī"
+     ],
+     [
+      "Anhang B3",
+      "quiēvī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "quiēscō"
+     ],
+     [
+      "Anhang B3",
+      "quiēscō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "quiēscere, quiēscō, quiēvī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-crescere",
+    "nennform": "crēscere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "crēscere, crēscō, crēvī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "crēvī"
+     ],
+     [
+      "Anhang B3",
+      "crēvī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "crēscō"
+     ],
+     [
+      "Anhang B3",
+      "crēscō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "crēscere, crēscō, crēvī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-impedire",
+    "nennform": "impedīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "impedīre, impediō (ā/ab)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "impedīre, impediō (ā/ab)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-desiderare",
+    "nennform": "dēsīderāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēsīderāre, dēsīderō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēsīderāre, dēsīderō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-volare",
+    "nennform": "volāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "volāre, volō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "volāre, volō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-cadere",
+    "nennform": "cadere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cadere, cadō, cécidī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "cécidī"
+     ],
+     [
+      "Anhang B3",
+      "cécidī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "cadō"
+     ],
+     [
+      "Anhang B3",
+      "cadō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cadere, cadō, cécidī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-cantare",
+    "nennform": "cantāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "cantāre, cantō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cantāre, cantō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-temptare",
+    "nennform": "temptāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "temptāre, temptō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "temptāre, temptō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-remanere",
+    "nennform": "remanēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "remanēre, remaneō, remānsī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "remānsī"
+     ],
+     [
+      "Anhang B3",
+      "remānsī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "remaneō"
+     ],
+     [
+      "Anhang B3",
+      "remaneō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "remanēre, remaneō, remānsī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-cernere",
+    "nennform": "cernere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cernere, cernō, –",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "cernō"
+     ],
+     [
+      "Anhang B3",
+      "cernō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cernere, cernō, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-privare",
+    "nennform": "prīvāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "prīvāre, prīvō (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "prīvāre, prīvō (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-navigare",
+    "nennform": "nāvigāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "nāvigāre, nāvigō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "nāvigāre, nāvigō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-interesse",
+    "nennform": "interesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "interesse, intersum, interfuī (m. Dat.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "interfuī"
+     ],
+     [
+      "Anhang B3",
+      "interfuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "intersum"
+     ],
+     [
+      "Anhang B3",
+      "intersum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "interesse, intersum, interfuī (m. Dat.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-appellare",
+    "nennform": "appellāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "appellāre, appellō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "appellāre, appellō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-manere",
+    "nennform": "manēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "manēre, maneō, mānsī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "mānsī"
+     ],
+     [
+      "Anhang B3",
+      "mānsī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "maneō"
+     ],
+     [
+      "Anhang B3",
+      "maneō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "manēre, maneō, mānsī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vitare",
+    "nennform": "vītāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "vītāre, vītō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "vītāre, vītō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-oppugnare",
+    "nennform": "oppūgnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "oppūgnāre, oppūgnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "oppūgnāre, oppūgnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-praedicare",
+    "nennform": "praedicāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "praedicāre, praedicō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "praedicāre, praedicō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-exire",
+    "nennform": "exīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "exīre, exeō, exiī, exitum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "exiī"
+     ],
+     [
+      "Anhang B3",
+      "exiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "exitum"
+     ],
+     [
+      "Anhang B3",
+      "exitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "exeō"
+     ],
+     [
+      "Anhang B3",
+      "exeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "exīre, exeō, exiī, exitum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-interrogare",
+    "nennform": "interrogāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "interrogāre, interrogō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "interrogāre, interrogō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-accidere",
+    "nennform": "accidere",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "accidere, áccidit, áccidit",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "accidere, áccidit, áccidit"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-restare",
+    "nennform": "restāre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "restāre, restō, restitī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "restitī"
+     ],
+     [
+      "Anhang B3",
+      "restitī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "restō"
+     ],
+     [
+      "Anhang B3",
+      "restō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "restāre, restō, restitī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-circumdare",
+    "nennform": "circumdare",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "circumdare, circumdō, circumdedī, circumdatum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "circumdedī"
+     ],
+     [
+      "Anhang B3",
+      "circumdedī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "circumdatum"
+     ],
+     [
+      "Anhang B3",
+      "circumdatum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "circumdō"
+     ],
+     [
+      "Anhang B3",
+      "circumdō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "circumdare, circumdō, circumdedī, circumdatum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-demonstrare",
+    "nennform": "dēmōnstrāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēmōnstrāre, dēmōnstrō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēmōnstrāre, dēmōnstrō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-memorare",
+    "nennform": "memorāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "memorāre, memorō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "memorāre, memorō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-deesse",
+    "nennform": "dēesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "dēesse, dēsum, dēfuī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "dēfuī"
+     ],
+     [
+      "Anhang B3",
+      "dēfuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "dēsum"
+     ],
+     [
+      "Anhang B3",
+      "dēsum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "dēesse, dēsum, dēfuī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-inferre",
+    "nennform": "īnferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "īnferre, īnferō, intulī, illātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "intulī"
+     ],
+     [
+      "Anhang B3",
+      "intulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "illātum"
+     ],
+     [
+      "Anhang B3",
+      "illātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "īnferō"
+     ],
+     [
+      "Anhang B3",
+      "īnferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īnferre, īnferō, intulī, illātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ferre",
+    "nennform": "ferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "ferre, ferō, tulī, lātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "tulī"
+     ],
+     [
+      "Anhang B3",
+      "tulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "lātum"
+     ],
+     [
+      "Anhang B3",
+      "lātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "ferō"
+     ],
+     [
+      "Anhang B3",
+      "ferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "ferre, ferō, tulī, lātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-conferre",
+    "nennform": "cōnferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "cōnferre, cōnferō, contulī, collātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "contulī"
+     ],
+     [
+      "Anhang B3",
+      "contulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "collātum"
+     ],
+     [
+      "Anhang B3",
+      "collātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "cōnferō"
+     ],
+     [
+      "Anhang B3",
+      "cōnferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnferre, cōnferō, contulī, collātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-auferre",
+    "nennform": "auferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "auferre, auferō, abstulī, ablātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "abstulī"
+     ],
+     [
+      "Anhang B3",
+      "abstulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "ablātum"
+     ],
+     [
+      "Anhang B3",
+      "ablātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "auferō"
+     ],
+     [
+      "Anhang B3",
+      "auferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "auferre, auferō, abstulī, ablātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-afferre",
+    "nennform": "afferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "afferre, afferō, attulī, allātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "attulī"
+     ],
+     [
+      "Anhang B3",
+      "attulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "allātum"
+     ],
+     [
+      "Anhang B3",
+      "allātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "afferō"
+     ],
+     [
+      "Anhang B3",
+      "afferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "afferre, afferō, attulī, allātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-referre",
+    "nennform": "referre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "referre, referō, rettulī, relātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "rettulī"
+     ],
+     [
+      "Anhang B3",
+      "rettulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "relātum"
+     ],
+     [
+      "Anhang B3",
+      "relātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "referō"
+     ],
+     [
+      "Anhang B3",
+      "referō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "referre, referō, rettulī, relātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-perferre",
+    "nennform": "perferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "perferre, perferō, pertulī, perlātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "pertulī"
+     ],
+     [
+      "Anhang B3",
+      "pertulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B2",
+      "perlātum"
+     ],
+     [
+      "Anhang B3",
+      "perlātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "perferō"
+     ],
+     [
+      "Anhang B3",
+      "perferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "perferre, perferō, pertulī, perlātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-probare",
+    "nennform": "probāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "probāre, probō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "probāre, probō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-visere",
+    "nennform": "vīsere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "vīsere, vīsō, vīsī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B2",
+      "vīsī"
+     ],
+     [
+      "Anhang B3",
+      "vīsī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B2",
+      "vīsō"
+     ],
+     [
+      "Anhang B3",
+      "vīsō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "vīsere, vīsō, vīsī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-nominare",
+    "nennform": "nōmināre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "nōmināre, nōminō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "nōmināre, nōminō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-iudicare",
+    "nennform": "iūdicāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "iūdicāre, iūdicō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "iūdicāre, iūdicō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-deferre",
+    "nennform": "dēferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "dēferre, dēferō, dētulī,\ndēlātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "dētulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "dēlātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "dēferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "dēferre, dēferō, dētulī,\ndēlātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-coercere",
+    "nennform": "coërcēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "coërcēre, coerceō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "coërcēre, coerceō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-punire",
+    "nennform": "pūnīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "pūnīre, pūniō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "pūnīre, pūniō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-disputare",
+    "nennform": "disputāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "disputāre, disputō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "disputāre, disputō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-ambulare",
+    "nennform": "ambulāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "ambulāre, ambulō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "ambulāre, ambulō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-convocare",
+    "nennform": "convocāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "convocāre, convocō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "convocāre, convocō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-finire",
+    "nennform": "fīnīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "fīnīre, fīniō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "fīnīre, fīniō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-incitare",
+    "nennform": "incitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "incitāre, incitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "incitāre, incitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vastare",
+    "nennform": "vāstāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "vāstāre, vāstō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "vāstāre, vāstō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-superesse",
+    "nennform": "superesse",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "superesse, supersum, superfuī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "superfuī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "supersum"
+     ]
+    ],
+    "wortschatzzeile": [
+     "superesse, supersum, superfuī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-obire",
+    "nennform": "obīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "obīre, obeō, obiī, obitum (m. Akk.)",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "obiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "obitum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "obeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "obīre, obeō, obiī, obitum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-optare",
+    "nennform": "optāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "optāre, optō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "optāre, optō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-efferre",
+    "nennform": "efferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "efferre, efferō, extulī,\nēlātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "extulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "ēlātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "efferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "efferre, efferō, extulī,\nēlātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-prodire",
+    "nennform": "prōdīre",
+    "klasse": "NICHT_ire_komposita",
+    "stufe": "ppp",
+    "angabe_bestand": "prōdīre, prōdeō, prōdiī,\nprōditum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "prōdiī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "prōditum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "prōdeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "prōdīre, prōdeō, prōdiī,\nprōditum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-existimare",
+    "nennform": "exīstimāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "exīstimāre, exīstimō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "exīstimāre, exīstimō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-apparere",
+    "nennform": "appārēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "appārēre, appāreō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "appārēre, appāreō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-convalescere",
+    "nennform": "convalēscere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "convalēscere, convalēscō,\nconvaluī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "convaluī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "convalēscō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "convalēscere, convalēscō,\nconvaluī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sanare",
+    "nennform": "sānāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "sānāre, sānō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "sānāre, sānō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-dolere",
+    "nennform": "dolēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "dolēre, doleō, doluī, –",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dolēre, doleō, doluī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-festinare",
+    "nennform": "festīnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "festīnāre, festīnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "festīnāre, festīnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vacare",
+    "nennform": "vacāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "vacāre, vacō (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "vacāre, vacō (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-deterrere",
+    "nennform": "dēterrēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēterrēre, dēterreō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēterrēre, dēterreō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-collocare",
+    "nennform": "collocāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "collocāre, collocō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "collocāre, collocō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-destinare",
+    "nennform": "dēstināre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēstināre, dēstinō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēstināre, dēstinō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-conservare",
+    "nennform": "cōnservāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "cōnservāre, cōnservō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "cōnservāre, cōnservō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-conciliare",
+    "nennform": "conciliāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "conciliāre, conciliō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "conciliāre, conciliō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vereri",
+    "nennform": "verērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "verērī, vereor, veritus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "veritus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "vereor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "verērī, vereor, veritus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-intueri",
+    "nennform": "intuērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "intuērī, intueor, intuitus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "intuitus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "intueor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "intuērī, intueor, intuitus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-polliceri",
+    "nennform": "pollicērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "pollicērī, polliceor, pollicitus\nsum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "pollicitus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "polliceor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "pollicērī, polliceor, pollicitus\nsum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-arbitrari",
+    "nennform": "arbitrārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "arbitrārī, arbitror, arbitrātus\nsum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "arbitrātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "arbitror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "arbitrārī, arbitror, arbitrātus\nsum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-precari",
+    "nennform": "precārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "precārī, precor, precātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "precātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "precor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "precārī, precor, precātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-versari",
+    "nennform": "versārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "versārī, versor, versātus sum\n(in m. Abl.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "versātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "versor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "versārī, versor, versātus sum\n(in m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-opinari",
+    "nennform": "opīnārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "opīnārī, opīnor, opīnātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "opīnātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "opīnor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "opīnārī, opīnor, opīnātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-fateri",
+    "nennform": "fatērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "fatērī, fateor, fassus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "fassus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "fateor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "fatērī, fateor, fassus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-recusare",
+    "nennform": "recūsāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "recūsāre, recūsō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "recūsāre, recūsō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-conari",
+    "nennform": "cōnārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cōnārī, cōnor, cōnātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "cōnātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "cōnor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnārī, cōnor, cōnātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-mirari",
+    "nennform": "mīrārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "mīrārī, mīror, mīrātus sum\n(m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "mīrātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "mīror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "mīrārī, mīror, mīrātus sum\n(m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-expugnare",
+    "nennform": "expūgnāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "expūgnāre, expūgnō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "expūgnāre, expūgnō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-loqui",
+    "nennform": "loquī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "loquī, loquor, locūtus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "locūtus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "loquor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "loquī, loquor, locūtus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-reri",
+    "nennform": "rērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "rērī, reor, ratus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "ratus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "reor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "rērī, reor, ratus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-proficisci",
+    "nennform": "proficīscī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "proficīscī, proficīscor, profectus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "profectus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "proficīscor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "proficīscī, proficīscor, profectus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-queri",
+    "nennform": "querī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "querī, queror, questus sum (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "questus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "queror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "querī, queror, questus sum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-oriri",
+    "nennform": "orīrī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "orīrī, orior, ortus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "ortus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "orior"
+     ]
+    ],
+    "wortschatzzeile": [
+     "orīrī, orior, ortus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-uti",
+    "nennform": "ūtī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "ūtī, ūtor, ūsus sum (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "ūsus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "ūtor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "ūtī, ūtor, ūsus sum (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-consequi",
+    "nennform": "cōnsequī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cōnsequī, cōnsequor, cōnsecūtus sum (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "cōnsecūtus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "cōnsequor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnsequī, cōnsequor, cōnsecūtus sum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-postulare",
+    "nennform": "pōstulāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "pōstulāre, pōstulō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "pōstulāre, pōstulō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-venerari",
+    "nennform": "venerārī",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "venerārī, veneror",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "venerātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "veneror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "venerārī, veneror"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-minari",
+    "nennform": "minārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "minārī, minor, minātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "minātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "minor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "minārī, minor, minātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-mori",
+    "nennform": "morī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "morī, morior, mortuus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "mortuus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "morior"
+     ]
+    ],
+    "wortschatzzeile": [
+     "morī, morior, mortuus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-confiteri",
+    "nennform": "cōnfitērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cōnfitērī, cōnfiteor, cōnfessus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "cōnfessus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "cōnfiteor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnfitērī, cōnfiteor, cōnfessus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-impetrare",
+    "nennform": "impetrāre",
+    "klasse": "TEIL_nur_infinitiv",
+    "stufe": "nur_infinitiv",
+    "angabe_bestand": "impetrāre",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "impetrāre"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-audere",
+    "nennform": "audēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "audēre, audeō, ausus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "ausus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "audeō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "audēre, audeō, ausus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-confidere",
+    "nennform": "cōnfīdere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "cōnfīdere, cōnfīdō, cōnfīsus sum (m. Dat.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "cōnfīsus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "cōnfīdō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "cōnfīdere, cōnfīdō, cōnfīsus sum (m. Dat.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-reverti",
+    "nennform": "revertī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "revertī, revertor, revertī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "revertī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "revertor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "revertī, revertor, revertī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-videri",
+    "nennform": "vidērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "vidērī, videor, vīsus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "vīsus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "videor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "vidērī, videor, vīsus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-supplicare",
+    "nennform": "supplicāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "supplicāre, supplicō (m. Dat.)",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "supplicāre, supplicō (m. Dat.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-hortari",
+    "nennform": "hortārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "hortārī, hortor, hortātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "hortātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "hortor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "hortārī, hortor, hortātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-experiri",
+    "nennform": "experīrī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "experīrī, experior, expertus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "expertus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "experior"
+     ]
+    ],
+    "wortschatzzeile": [
+     "experīrī, experior, expertus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-morari",
+    "nennform": "morārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "morārī, moror, morātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "morātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "moror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "morārī, moror, morātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-captare",
+    "nennform": "captāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "captāre, captō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "captāre, captō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-arcere",
+    "nennform": "arcēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "arcēre, arceō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "arcēre, arceō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sequi",
+    "nennform": "sequī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "sequī, sequor, secūtus sum (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "secūtus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "sequor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "sequī, sequor, secūtus sum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-merere",
+    "nennform": "merēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "merēre, mereō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "merēre, mereō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-deliberare",
+    "nennform": "dēlīberāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "dēlīberāre, dēlīberō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "dēlīberāre, dēlīberō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-splendere",
+    "nennform": "splendēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "splendēre, splendeō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "splendēre, splendeō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-tueri",
+    "nennform": "tuērī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "tuērī, tueor, –",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "tueor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "tuērī, tueor, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-pati",
+    "nennform": "patī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "patī, patior, passus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "passus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "patior"
+     ]
+    ],
+    "wortschatzzeile": [
+     "patī, patior, passus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-philosophari",
+    "nennform": "philosophārī",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "philosophārī, philosophor",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "philosophātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "philosophor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "philosophārī, philosophor"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-fieri",
+    "nennform": "fierī",
+    "klasse": "NICHT_klasse",
+    "stufe": "perfekt",
+    "angabe_bestand": "fierī, fīō, factus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "factus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "fīō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "fierī, fīō, factus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-irasci",
+    "nennform": "īrāscī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "īrāscī, īrāscor, īrātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "īrātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "īrāscor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īrāscī, īrāscor, īrātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-sapere",
+    "nennform": "sapere",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "sapere, sapiō, sapīvī, –",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "sapīvī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "sapiō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "sapere, sapiō, sapīvī, –"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-differre",
+    "nennform": "differre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "differre, differō, distulī, dīlātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "distulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "dīlātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "differō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "differre, differō, distulī, dīlātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-praeferre",
+    "nennform": "praeferre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "praeferre, praeferō, praetulī, praelātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "praetulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "praelātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "praeferō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "praeferre, praeferō, praetulī, praelātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-meminisse",
+    "nennform": "meminisse",
+    "klasse": "NICHT_klasse",
+    "stufe": "praesens",
+    "angabe_bestand": "meminisse, meminī (m. Gen./Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "meminī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "meminisse, meminī (m. Gen./Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-odisse",
+    "nennform": "ōdisse",
+    "klasse": "NICHT_klasse",
+    "stufe": "praesens",
+    "angabe_bestand": "ōdisse, ōdī",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "odī"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "ōdisse, ōdī"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-recitare",
+    "nennform": "recitāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "recitāre, recitō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "recitāre, recitō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-vexare",
+    "nennform": "vexāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "vexāre, vexō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "vexāre, vexō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-saevire",
+    "nennform": "saevīre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "saevīre, saeviō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "saevīre, saeviō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-iactare",
+    "nennform": "iactāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "iactāre, iactō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "iactāre, iactō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-gubernare",
+    "nennform": "gubernāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "gubernāre, gubernō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "gubernāre, gubernō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-formare",
+    "nennform": "fōrmāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "fōrmāre, fōrmō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "fōrmāre, fōrmō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-adipisci",
+    "nennform": "adipīscī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "adipīscī, adipīscor, adeptus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "adeptus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "adipīscor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "adipīscī, adipīscor, adeptus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-frui",
+    "nennform": "fruī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "fruī, fruor, frūctus sum (m. Abl.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "frūctus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "fruor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "fruī, fruor, frūctus sum (m. Abl.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-insequi",
+    "nennform": "īnsequī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "īnsequī, īnsequor, īnsecūtus sum (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "īnsecūtus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "īnsequor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "īnsequī, īnsequor, īnsecūtus sum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-monstrare",
+    "nennform": "mōnstrāre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "mōnstrāre, mōnstrō",
+    "pass_": 1,
+    "status": "offen_beide",
+    "perfekt_quellen": [],
+    "ppp_quellen": [],
+    "praesens_quellen": [],
+    "wortschatzzeile": [
+     "mōnstrāre, mōnstrō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-offerre",
+    "nennform": "offerre",
+    "klasse": "NICHT_klasse",
+    "stufe": "ppp",
+    "angabe_bestand": "offerre, offerō, obtulī, oblātum",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "obtulī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "oblātum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "offerō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "offerre, offerō, obtulī, oblātum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-pertinere",
+    "nennform": "pertinēre",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "pertinēre, pertineō",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "pertinuī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "pertentum"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "pertineō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "pertinēre, pertineō"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-nasci",
+    "nennform": "nāscī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "nāscī, nāscor, nātus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "nātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "nāscor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "nāscī, nāscor, nātus sum"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-haerere",
+    "nennform": "haerēre",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "haerēre, haereō, haesī, (haesūrus)",
+    "pass_": 1,
+    "status": "geschlossen",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "haesī"
+     ]
+    ],
+    "ppp_quellen": [
+     [
+      "Anhang B3",
+      "haesūrus"
+     ]
+    ],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "haereō"
+     ]
+    ],
+    "wortschatzzeile": [
+     "haerēre, haereō, haesī, (haesūrus)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-contemplari",
+    "nennform": "contemplārī",
+    "klasse": "TEIL_nur_praesensstamm",
+    "stufe": "praesens",
+    "angabe_bestand": "contemplārī, contemplor",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "contemplātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "contemplor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "contemplārī, contemplor"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-admirari",
+    "nennform": "admīrārī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "admīrārī, admīror, admīrātus sum (m. Akk.)",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "admīrātus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "admīror"
+     ]
+    ],
+    "wortschatzzeile": [
+     "admīrārī, admīror, admīrātus sum (m. Akk.)"
+    ],
+    "kasten_ids": []
+   },
+   {
+    "lemma_id": "L-alloqui",
+    "nennform": "alloquī",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "stufe": "perfekt",
+    "angabe_bestand": "alloquī, alloquor, allocūtus sum",
+    "pass_": 1,
+    "status": "offen_PPP",
+    "perfekt_quellen": [
+     [
+      "Anhang B3",
+      "allocūtus"
+     ]
+    ],
+    "ppp_quellen": [],
+    "praesens_quellen": [
+     [
+      "Anhang B3",
+      "alloquor"
+     ]
+    ],
+    "wortschatzzeile": [
+     "alloquī, alloquor, allocūtus sum"
+    ],
+    "kasten_ids": []
+   }
+  ]
+ },
+ "substantive_ohne_genitiv": [
+  {
+   "lemma_id": "L-mercator",
+   "nominativ": "mercātor",
+   "angabe_bestand": "mercātor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_grammatik_L01-12_neu.json",
+     1
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-07",
+     "mercātor m"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-senator",
+   "nominativ": "senātor",
+   "angabe_bestand": "senātor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-08",
+     "senātor m"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-gladiator",
+   "nominativ": "gladiātor",
+   "angabe_bestand": "gladiātor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-09",
+     "gladiātor m"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-fur",
+   "nominativ": "fūr",
+   "angabe_bestand": "fūr m/f",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_grammatik_L01-12_neu.json",
+     1
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-10",
+     "fūr m/f"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-clamor",
+   "nominativ": "clāmor",
+   "angabe_bestand": "clāmor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_grammatik_L01-12_neu.json",
+     1
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ],
+    [
+     "band2/grammatik/band2_grammatik_L26-37_A.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-11",
+     "clāmor m"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-amor",
+   "nominativ": "amor",
+   "angabe_bestand": "amor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/aufgaben/band1_einstieg_wg.json",
+     2
+    ],
+    [
+     "band1/aufgaben/lesetexte_band1_L01-12.json",
+     4
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     2
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     2
+    ],
+    [
+     "band2/aufgaben/band2_einstieg_wg.json",
+     5
+    ],
+    [
+     "band2/aufgaben/band2_uebungen.json",
+     1
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L26-37.json",
+     3
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L38-50.json",
+     3
+    ],
+    [
+     "band2/grammatik/band2_grammatik_L26-37_A.json",
+     2
+    ],
+    [
+     "band2/pruefung/band2_grammatik_G_gegen_H.json",
+     1
+    ],
+    [
+     "band3/aufgaben/band3_einstieg_wg.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-17",
+     "amor m"
+    ]
+   ],
+   "bewertung": "nur Beispielsatz",
+   "beleg": "amōris nur in Buchbeispiel \"Venus dea amōris est\" (band2/formen/band2_formen_buch_konsens.json, Feld beispiel_im_buch), keine Tabelle; Zweifel"
+  },
+  {
+   "lemma_id": "L-dolor",
+   "nominativ": "dolor",
+   "angabe_bestand": "dolor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/aufgaben/band1_einstieg_wg.json",
+     2
+    ],
+    [
+     "band1/aufgaben/lesetexte_band1_L01-12.json",
+     4
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     2
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     2
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L38-50.json",
+     1
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_L51-58_A.json",
+     3
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_L51-58_B.json",
+     3
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_v1.json",
+     3
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-18",
+     "dolor m"
+    ]
+   ],
+   "bewertung": "offen",
+   "beleg": "keine Genitivform in Tabellen, Wortschatz oder Schritten gefunden (Suche Stamm + Gen.-Endung)"
+  },
+  {
+   "lemma_id": "L-liberi",
+   "nominativ": "līberī",
+   "angabe_bestand": "līberī m (Pl.)",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ],
+    [
+     "band3/grammatik/band3_grammatik_L60-68_A.json",
+     3
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L05-21",
+     "līberī m (Pl.)"
+    ]
+   ],
+   "bewertung": "Pluraletantum",
+   "beleg": "līberī m (Pl.) im Bestand; Gen. Pl. nicht gefunden; kein Gen. Sg. nötig"
+  },
+  {
+   "lemma_id": "L-orator",
+   "nominativ": "ōrātor",
+   "angabe_bestand": "ōrātor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/grammatik/band1_grammatik_L01-12_neu.json",
+     5
+    ],
+    [
+     "band1/grammatik/band1_grammatik_L13-24_neu.json",
+     1
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ],
+    [
+     "band2/grammatik/band2_grammatik_L26-37_A.json",
+     1
+    ],
+    [
+     "band2/grammatik/band2_grammatik_L38-50_A.json",
+     2
+    ],
+    [
+     "band3/grammatik/band3_grammatik_L51-59_A.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L06-03",
+     "ōrātor m"
+    ]
+   ],
+   "bewertung": "geschlossen",
+   "beleg": "Gen. Sg. ōrātōris in Tabelle band1/grammatik/band1_grammatik_L01-12_neu.json (Musterwort ōrātor, Zeile Gen. ōrātōr-is); Schritt band2/grammatik/band2_grammatik_L38-50_A.json nennt ōrātor, ōrātōris (m)"
+  },
+  {
+   "lemma_id": "L-honor",
+   "nominativ": "honor",
+   "angabe_bestand": "honor m",
+   "grund": "NICHT_kein_genitiv",
+   "dateien_treffer": [
+    [
+     "band1/aufgaben/band1_einstieg_wg.json",
+     1
+    ],
+    [
+     "band1/aufgaben/lesetexte_band1_L01-12.json",
+     2
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L01-12_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     4
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ],
+    [
+     "band2/aufgaben/band2_einstieg_wg.json",
+     1
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L26-37.json",
+     1
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_L26-37_A.json",
+     1
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_L26-37_B.json",
+     1
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_v1.json",
+     1
+    ],
+    [
+     "band3/aufgaben/band3_uebungen.json",
+     1
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L07-04",
+     "honor m"
+    ]
+   ],
+   "bewertung": "offen, Hinweis",
+   "beleg": "honōris nur in band1/wortschatz/band1_wortschatz_v3.json (Feld nachher, Vorstufe); in v4 und Bestand nicht; Herkunft klären"
+  },
+  {
+   "lemma_id": "L-vis",
+   "nominativ": "vīs",
+   "angabe_bestand": "vīs, –, –, vim, vī f; Pl. vīrēs, vīrium",
+   "grund": "NICHT_genitiv_feld_unlesbar",
+   "dateien_treffer": [
+    [
+     "band1/aufgaben/band1_buchanalyse_GPT.json",
+     1
+    ],
+    [
+     "band1/formen/band1_formen_buch_konsens.json",
+     17
+    ],
+    [
+     "band1/formen/band1_formentabellen_buch.json",
+     6
+    ],
+    [
+     "band1/formen/band1_formentabellen_buch_B.json",
+     7
+    ],
+    [
+     "band1/grammatik/band1_grammatik_L13-24_neu.json",
+     3
+    ],
+    [
+     "band1/grammatik/band1_lektionsdaten_kann_v3.json",
+     1
+    ],
+    [
+     "band1/pruefung/band1_wortschatz_L13-24_B.json",
+     1
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v3.json",
+     3
+    ],
+    [
+     "band1/wortschatz/band1_wortschatz_v4.json",
+     1
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L38-50.json",
+     1
+    ],
+    [
+     "band2/aufgaben/lesetexte_band2_L38-50_einstieg.json",
+     1
+    ],
+    [
+     "band2/formen/band2_formen_buch_konsens.json",
+     15
+    ],
+    [
+     "band2/formen/band2_formentabellen_buch_A.json",
+     10
+    ],
+    [
+     "band2/formen/band2_formentabellen_buch_B.json",
+     6
+    ],
+    [
+     "band2/formen/band2_stammformen_B.json",
+     5
+    ],
+    [
+     "band2/grammatik/band2_grammatik_L38-50_A.json",
+     1
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_L38-50_A.json",
+     5
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_L38-50_B.json",
+     5
+    ],
+    [
+     "band2/wortschatz/band2_wortschatz_v1.json",
+     5
+    ],
+    [
+     "band3/formen/band3_formen_buch_konsens.json",
+     14
+    ],
+    [
+     "band3/formen/band3_formentabellen_buch_A.json",
+     14
+    ],
+    [
+     "band3/formen/band3_formentabellen_buch_B.json",
+     8
+    ],
+    [
+     "band3/formen/band3_stammformen_B.json",
+     7
+    ],
+    [
+     "band3/grammatik/band3_grammatik_L60-68_A.json",
+     4
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_L59-68_A.json",
+     3
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_L59-68_B.json",
+     3
+    ],
+    [
+     "band3/wortschatz/band3_wortschatz_v1.json",
+     3
+    ]
+   ],
+   "wortschatz_zeilen": [
+    [
+     "W-B1-L17-13",
+     "vīs, –, –, vim, vī f; Pl. vīrēs, vīrium"
+    ],
+    [
+     "W-B2-L42-03",
+     "vidēre, videō, vīdī, vīsum"
+    ],
+    [
+     "W-B2-L42-13",
+     "prōvidēre, prōvideō, prōvīdī, prōvīsum"
+    ],
+    [
+     "W-B2-L50-07",
+     "vīsere, vīsō, vīsī, –"
+    ],
+    [
+     "W-B3-L60-11",
+     "gaudēre, gaudeō, gāvīsus sum (m. Abl.)"
+    ],
+    [
+     "W-B3-L60-19",
+     "vidērī, videor, vīsus sum"
+    ],
+    [
+     "W-B3-L66-16",
+     "quamvīs (m. Konj.)"
+    ]
+   ],
+   "bewertung": "Buch-Lücke",
+   "beleg": "Tabelle band1/formen/band1_formen_buch_konsens.json: Gen. Sg. und Dat. Sg. stehen als \"–\"; Gen. Pl. vīr-ium vorhanden"
+  }
+ ],
+ "verbangaben_sonderzeichen": {
+  "gesamt": 49,
+  "muster": {
+   "Klammer": 30,
+   "Zeilenumbruch": 19
+  },
+  "in_252": 24,
+  "abgleich": {
+   "mit_quelle": 43,
+   "perf_und_ppp_aus_quelle": 26,
+   "ohne_quelle": 6
+  },
+  "einzelfaelle": [
+   {
+    "lemma_id": "L-gaudere",
+    "nennform": "gaudēre",
+    "angabe": "gaudēre, gaudeō, gāvīsus sum (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-cupere",
+    "nennform": "cupere",
+    "angabe": "cupere, cupiō, cupīvī, cupītum (m. Inf.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-effugere",
+    "nennform": "effugere",
+    "angabe": "effugere, effugiō, effūgī (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-fugere",
+    "nennform": "fugere",
+    "angabe": "fugere, fugiō, fūgī (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-afficere",
+    "nennform": "afficere",
+    "angabe": "afficere, afficiō, affēcī, affectum (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-parcere",
+    "nennform": "parcere",
+    "angabe": "parcere, parcō, pepercī (m. Dat.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-alere",
+    "nennform": "alere",
+    "angabe": "alere, alō, aluī, al(i)tum",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Klammer im Formteil"
+   },
+   {
+    "lemma_id": "L-iubere",
+    "nennform": "iubēre",
+    "angabe": "iubēre, iubeō, iūssī, iussum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-ponere",
+    "nennform": "pōnere",
+    "angabe": "pōnere, pōnō, posuī, positum (in m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-defendere",
+    "nennform": "dēfendere",
+    "angabe": "dēfendere, dēfendō, dēfendī, dēfēnsum (ā/ab)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-prohibere",
+    "nennform": "prohibēre",
+    "angabe": "prohibēre, prohibeō (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-adiuvare",
+    "nennform": "adiuvāre",
+    "angabe": "adiuvāre, adiuvō, adiūvī, adiūtum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-spoliare",
+    "nennform": "spoliāre",
+    "angabe": "spoliāre, spoliō (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-complere",
+    "nennform": "complēre",
+    "angabe": "complēre, compleō, complēvī, complētum (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-cavere",
+    "nennform": "cavēre",
+    "angabe": "cavēre, caveō, cāvī, cautum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-impedire",
+    "nennform": "impedīre",
+    "angabe": "impedīre, impediō (ā/ab)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-privare",
+    "nennform": "prīvāre",
+    "angabe": "prīvāre, prīvō (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-persuadere",
+    "nennform": "persuādēre",
+    "angabe": "persuādēre, persuādeō, persuāsī, persuāsum (m. Dat.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-iuvare",
+    "nennform": "iuvāre",
+    "angabe": "iuvāre, iuvō, iūvī, iūtum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-inducere",
+    "nennform": "indūcere",
+    "angabe": "indūcere, indūcō, indūxī,\ninductum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-conscribere",
+    "nennform": "cōnscrībere",
+    "angabe": "cōnscrībere, cōnscrībō,\ncōnscrīpsī, cōnscrīptum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-adiungere",
+    "nennform": "adiungere",
+    "angabe": "adiungere, adiungō, adiūnxī,\nadiūnctum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-excedere",
+    "nennform": "excēdere",
+    "angabe": "excēdere, excēdō, excessī,\nexcessum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-omittere",
+    "nennform": "omittere",
+    "angabe": "omittere, omittō, omīsī,\nomissum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-convalescere",
+    "nennform": "convalēscere",
+    "angabe": "convalēscere, convalēscō,\nconvaluī, –",
+    "muster": "Zeilenumbruch",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-advenire",
+    "nennform": "advenīre",
+    "angabe": "advenīre, adveniō,\nadvēnī, adventum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-vacare",
+    "nennform": "vacāre",
+    "angabe": "vacāre, vacō (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-attingere",
+    "nennform": "attingere",
+    "angabe": "attingere, attingō, attigī,\nattāctum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-continere",
+    "nennform": "continēre",
+    "angabe": "continēre, contineō,\ncontinuī, contentum (m.\nAbl.)",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-contemnere",
+    "nennform": "contemnere",
+    "angabe": "contemnere, contemnō,\ncontempsī, contemptum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-spernere",
+    "nennform": "spernere",
+    "angabe": "spernere, spernō, sprēvī,\nsprētum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-deficere",
+    "nennform": "dēficere",
+    "angabe": "dēficere, dēficiō, dēfēcī,\ndēfectum (m. Akk.; ā/ab m. Abl.)",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-polliceri",
+    "nennform": "pollicērī",
+    "angabe": "pollicērī, polliceor, pollicitus\nsum",
+    "muster": "Zeilenumbruch",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-arbitrari",
+    "nennform": "arbitrārī",
+    "angabe": "arbitrārī, arbitror, arbitrātus\nsum",
+    "muster": "Zeilenumbruch",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-versari",
+    "nennform": "versārī",
+    "angabe": "versārī, versor, versātus sum\n(in m. Abl.)",
+    "muster": "Zeilenumbruch",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-porrigere",
+    "nennform": "porrigere",
+    "angabe": "porrigere, porrigō, porrēxī,\nporrēctum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-consumere",
+    "nennform": "cōnsūmere",
+    "angabe": "cōnsūmere, cōnsūmō,\ncōnsūmpsī, cōnsūmptum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-minuere",
+    "nennform": "minuere",
+    "angabe": "minuere, minuō, minuī,\nminūtum",
+    "muster": "Zeilenumbruch",
+    "klasse": "LESBAR",
+    "in_252": false,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-mirari",
+    "nennform": "mīrārī",
+    "angabe": "mīrārī, mīror, mīrātus sum\n(m. Akk.)",
+    "muster": "Zeilenumbruch",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Zeilenumbruch in der Reihe"
+   },
+   {
+    "lemma_id": "L-queri",
+    "nennform": "querī",
+    "angabe": "querī, queror, questus sum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-uti",
+    "nennform": "ūtī",
+    "angabe": "ūtī, ūtor, ūsus sum (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-consequi",
+    "nennform": "cōnsequī",
+    "angabe": "cōnsequī, cōnsequor, cōnsecūtus sum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-confidere",
+    "nennform": "cōnfīdere",
+    "angabe": "cōnfīdere, cōnfīdō, cōnfīsus sum (m. Dat.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-supplicare",
+    "nennform": "supplicāre",
+    "angabe": "supplicāre, supplicō (m. Dat.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_nur_praesensstamm",
+    "in_252": true,
+    "quelle_gefunden": false,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-sequi",
+    "nennform": "sequī",
+    "angabe": "sequī, sequor, secūtus sum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-frui",
+    "nennform": "fruī",
+    "angabe": "fruī, fruor, frūctus sum (m. Abl.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-insequi",
+    "nennform": "īnsequī",
+    "angabe": "īnsequī, īnsequor, īnsecūtus sum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   },
+   {
+    "lemma_id": "L-haerere",
+    "nennform": "haerēre",
+    "angabe": "haerēre, haereō, haesī, (haesūrus)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": true,
+    "muster_3": "Klammer im Formteil"
+   },
+   {
+    "lemma_id": "L-admirari",
+    "nennform": "admīrārī",
+    "angabe": "admīrārī, admīror, admīrātus sum (m. Akk.)",
+    "muster": "Klammer",
+    "klasse": "TEIL_perfekt_ohne_ppp",
+    "in_252": true,
+    "quelle_gefunden": true,
+    "perf_ppp_aus_quelle": false,
+    "muster_3": "Rektionshinweis in Klammer"
+   }
+  ]
+ },
+ "zusammenfassung": {
+  "verben_unvollstaendig": 252,
+  "geschlossen": 33,
+  "geschlossen_davon_nur_ohne_laenge": 1,
+  "offen": 219,
+  "offen_nur_PPP_fehlt": 84,
+  "offen_Perfekt_und_PPP_fehlen": 135,
+  "offen_PPP_nur_Band1_Perfekt": 0,
+  "klassen_gesamt": {
+   "NICHT_klasse": 31,
+   "TEIL_nur_infinitiv": 30,
+   "TEIL_perfekt_ohne_ppp": 70,
+   "TEIL_nur_praesensstamm": 110,
+   "NICHT_ire_komposita": 11
+  },
+  "klassen_geschlossen": {
+   "NICHT_klasse": 16,
+   "TEIL_nur_infinitiv": 4,
+   "NICHT_ire_komposita": 11,
+   "TEIL_nur_praesensstamm": 1,
+   "TEIL_perfekt_ohne_ppp": 1
+  },
+  "klassen_offen": {
+   "TEIL_nur_infinitiv": 26,
+   "TEIL_perfekt_ohne_ppp": 69,
+   "NICHT_klasse": 15,
+   "TEIL_nur_praesensstamm": 109
+  },
+  "nur_infinitiv_mit_praesens_aus_quelle": 4,
+  "nur_infinitiv_gesamt": 30,
+  "wortschatz_anhang_widersprueche": 7,
+  "wortschatz_anhang_widersprueche_inhaltlich": 0,
+  "wortschatz_unklar": 2,
+  "substantive": {
+   "offen": 6,
+   "nur Beispielsatz": 1,
+   "Pluraletantum": 1,
+   "geschlossen": 1,
+   "offen, Hinweis": 1,
+   "Buch-Lücke": 1
+  },
+  "sonderzeichen_muster": {
+   "Rektionshinweis in Klammer": 28,
+   "Klammer im Formteil": 2,
+   "Zeilenumbruch in der Reihe": 19
+  },
+  "sonderzeichen_in252": 24,
+  "sonderzeichen_in252_geschlossen": 1
+ }
+}

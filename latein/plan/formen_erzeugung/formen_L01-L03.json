@@ -1,0 +1,7759 @@
+{
+ "beschreibung": "Formen-Erzeugung Machbarkeitsprobe Band 1, L1-L3. Formen: erzeugt, nur gegen Buchtabellen L1-L3 getestet. Kein eigenes Latein ergänzt; Endungen aus Bestandstabellen abgelesen.",
+ "erzeugt_mit": "/home/claude/skripte/formen/erzeuge_formen.py",
+ "quelle_bestand": "bestand/lernziele.json, woerter.json, lemmata.json (Fassung 9)",
+ "lemmata": [
+  {
+   "lemma_id": "L-familia",
+   "nennform": "familia",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "familia f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-01",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-servus",
+   "nennform": "servus",
+   "wortart": "substantiv",
+   "genus": "m",
+   "formangaben": "",
+   "stammformen_angabe": "servus m",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-02",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (m)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-serva",
+   "nennform": "serva",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "serva f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-03",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-domina",
+   "nennform": "domina",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "domina f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-04",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-dominus",
+   "nennform": "dominus",
+   "wortart": "substantiv",
+   "genus": "m",
+   "formangaben": "",
+   "stammformen_angabe": "dominus m",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-05",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (m)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-negotium",
+   "nennform": "negōtium",
+   "wortart": "substantiv",
+   "genus": "n",
+   "formangaben": "",
+   "stammformen_angabe": "negōtium n",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-06",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (n)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-esse",
+   "nennform": "est",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "esse, sum, fuī",
+   "stammformen_stufe": "perfekt",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-07",
+   "genitiv_im_bestand": false,
+   "klasse": "esse (unregelmäßig)",
+   "klasse_quelle": "Formen nur aus Bestandstabelle L1-G3Fb"
+  },
+  {
+   "lemma_id": "L-amicus",
+   "nennform": "amīcus",
+   "wortart": "substantiv",
+   "genus": "m",
+   "formangaben": "",
+   "stammformen_angabe": "amīcus m",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-08",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (m)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-et",
+   "nennform": "et",
+   "wortart": "konjunktion",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "et",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-09",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-amica",
+   "nennform": "amīca",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "amīca f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-10",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-ubi-1",
+   "nennform": "ubī?",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "ubī?",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-11",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-non",
+   "nennform": "nōn",
+   "wortart": "partikel",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "nōn",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-12",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-hic-1",
+   "nennform": "hīc",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "hīc",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-13",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-properare",
+   "nennform": "properāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "properāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-14",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-laborare",
+   "nennform": "labōrāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "labōrāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-15",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-clamare",
+   "nennform": "clāmāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "clāmāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-16",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-sedere",
+   "nennform": "sedēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "sedēre, sedeō, sēdī, sessum",
+   "stammformen_stufe": "ppp",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-17",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "nennform": "gaudēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "gaudēre, gaudeō, gāvīsus sum (m. Abl.)",
+   "stammformen_stufe": "perfekt",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-18",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-nam",
+   "nennform": "nam",
+   "wortart": "konjunktion",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "nam",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-20",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-etiam",
+   "nennform": "etiam",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "etiam",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-21",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-ibi",
+   "nennform": "ibi",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "ibi",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-22",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-debere",
+   "nennform": "dēbēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "dēbēre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-23",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-nunc",
+   "nennform": "nunc",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "nunc",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-24",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-sed",
+   "nennform": "sed",
+   "wortart": "konjunktion",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "sed",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-25",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-cur",
+   "nennform": "cūr?",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "cūr?",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-26",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-otium",
+   "nennform": "ōtium",
+   "wortart": "substantiv",
+   "genus": "n",
+   "formangaben": "",
+   "stammformen_angabe": "ōtium n",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 1,
+   "wort_id": "W-B1-L01-27",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (n)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-lectus",
+   "nennform": "lectus",
+   "wortart": "substantiv",
+   "genus": "m",
+   "formangaben": "",
+   "stammformen_angabe": "lectus m",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-01",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (m)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-cibus",
+   "nennform": "cibus",
+   "wortart": "substantiv",
+   "genus": "m",
+   "formangaben": "",
+   "stammformen_angabe": "cibus m",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-02",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (m)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-cenare",
+   "nennform": "cēnāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "cēnāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-03",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-vinum",
+   "nennform": "vīnum",
+   "wortart": "substantiv",
+   "genus": "n",
+   "formangaben": "",
+   "stammformen_angabe": "vīnum n",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-04",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (n)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-aqua",
+   "nennform": "aqua",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "aqua f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-05",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-vocare",
+   "nennform": "vocāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "vocāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-06",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-quis",
+   "nennform": "quid?",
+   "wortart": "pronomen",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "quī, quae, quod?",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-07",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-ridere",
+   "nennform": "rīdēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "rīdēre, rīdeō, rīsī, rīsum",
+   "stammformen_stufe": "ppp",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-08",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-imperare",
+   "nennform": "imperāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "imperāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-09",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "nennform": "pārēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "pārēre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-10",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-cessare",
+   "nennform": "cessāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "cessāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-11",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-salutare",
+   "nennform": "salūtāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "salūtāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-12",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-salve",
+   "nennform": "salvē!",
+   "wortart": "interjektion",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "salvē!",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-13",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-venire",
+   "nennform": "venīre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "venīre, veniō, vēnī, ventum",
+   "stammformen_stufe": "ppp",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-14",
+   "genitiv_im_bestand": false,
+   "klasse": "i-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-audire",
+   "nennform": "audīre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "audīre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-15",
+   "genitiv_im_bestand": false,
+   "klasse": "i-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-dormire",
+   "nennform": "dormīre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "dormīre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-16",
+   "genitiv_im_bestand": false,
+   "klasse": "i-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-desperare",
+   "nennform": "dēspērāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "dēspērāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-17",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-tum",
+   "nennform": "tum",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "tum",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-18",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-iam",
+   "nennform": "iam",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "iam",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-19",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-subito",
+   "nennform": "subitō",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "subitō",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-20",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-num",
+   "nennform": "num?",
+   "wortart": "partikel",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "num (indirekte Frage)",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-21",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-aperire",
+   "nennform": "aperīre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "aperīre, aperiō, aperuī, apertum",
+   "stammformen_stufe": "ppp",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-22",
+   "genitiv_im_bestand": false,
+   "klasse": "i-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-intrare",
+   "nennform": "intrāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "intrāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 2,
+   "wort_id": "W-B1-L02-23",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-verbum",
+   "nennform": "verbum",
+   "wortart": "substantiv",
+   "genus": "n",
+   "formangaben": "",
+   "stammformen_angabe": "verbum n",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-01",
+   "genitiv_im_bestand": false,
+   "klasse": "o-Deklination (n)",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-tacere",
+   "nennform": "tacēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "tacēre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-02",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-rogare",
+   "nennform": "rogāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "rogāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-03",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-respondere",
+   "nennform": "respondēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "respondēre, respondeō, respondī, respōnsum",
+   "stammformen_stufe": "ppp",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-04",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-docere",
+   "nennform": "docēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "docēre, doceō, docuī, doctum",
+   "stammformen_stufe": "ppp",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-05",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-fabula",
+   "nennform": "fābula",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "fābula f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-06",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-laudare",
+   "nennform": "laudāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "laudāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-07",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-bene",
+   "nennform": "bene",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "bene",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-08",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-tu",
+   "nennform": "tū",
+   "wortart": "pronomen",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "tū",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-09",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-amare",
+   "nennform": "amāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "amāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-10",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-curare",
+   "nennform": "cūrāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "cūrāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-11",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-ego",
+   "nennform": "ego",
+   "wortart": "pronomen",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "mē (Akk.)",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-12",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-spectare",
+   "nennform": "spectāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "spectāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-13",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-monere",
+   "nennform": "monēre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "monēre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-14",
+   "genitiv_im_bestand": false,
+   "klasse": "e-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-tandem",
+   "nennform": "tandem",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "tandem",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-16",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-puella",
+   "nennform": "puella",
+   "wortart": "substantiv",
+   "genus": "f",
+   "formangaben": "",
+   "stammformen_angabe": "puella f",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-17",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Deklination",
+   "klasse_quelle": "abgeleitet aus Nennform+Genus (Bestand nennt weder Klasse noch Genitiv)"
+  },
+  {
+   "lemma_id": "L-autem",
+   "nennform": "autem (nachgestellt)",
+   "wortart": "konjunktion",
+   "genus": null,
+   "formangaben": "(nachgestellt)",
+   "stammformen_angabe": "autem (nachgestellt)",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-19",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-semper",
+   "nennform": "semper",
+   "wortart": "adverb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "semper",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-20",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-narrare",
+   "nennform": "nārrāre",
+   "wortart": "verb",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "nārrāre",
+   "stammformen_stufe": "nur_infinitiv",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-21",
+   "genitiv_im_bestand": false,
+   "klasse": "a-Konjugation",
+   "klasse_quelle": "abgeleitet aus Infinitiv-Ausgang (Bestand nennt keine Klasse in den Wortangaben)"
+  },
+  {
+   "lemma_id": "L-quaeso",
+   "nennform": "quaesō/quaesumus",
+   "wortart": "verb (defektiv)",
+   "genus": null,
+   "formangaben": "",
+   "stammformen_angabe": "quaesō/quaesumus",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-22",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  },
+  {
+   "lemma_id": "L-enim",
+   "nennform": "enim (nachgestellt)",
+   "wortart": "konjunktion",
+   "genus": null,
+   "formangaben": "(nachgestellt)",
+   "stammformen_angabe": "enim (nachgestellt)",
+   "stammformen_stufe": "nicht_verb",
+   "lektion": 3,
+   "wort_id": "W-B1-L03-23",
+   "genitiv_im_bestand": false,
+   "klasse": null,
+   "klasse_quelle": null
+  }
+ ],
+ "formen": [
+  {
+   "lemma_id": "L-familia",
+   "form": "familia",
+   "segmentiert": "famili-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-familia",
+   "form": "familiae",
+   "segmentiert": "famili-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-familia",
+   "form": "familiam",
+   "segmentiert": "famili-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-familia",
+   "form": "familiās",
+   "segmentiert": "famili-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-familia",
+   "form": "familia",
+   "segmentiert": "famili-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-servus",
+   "form": "servus",
+   "segmentiert": "serv-us",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-servus",
+   "form": "servī",
+   "segmentiert": "serv-ī",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-servus",
+   "form": "servum",
+   "segmentiert": "serv-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-servus",
+   "form": "servōs",
+   "segmentiert": "serv-ōs",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-servus",
+   "form": "serve",
+   "segmentiert": "serv-e",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-serva",
+   "form": "serva",
+   "segmentiert": "serv-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-serva",
+   "form": "servae",
+   "segmentiert": "serv-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-serva",
+   "form": "servam",
+   "segmentiert": "serv-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-serva",
+   "form": "servās",
+   "segmentiert": "serv-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-serva",
+   "form": "serva",
+   "segmentiert": "serv-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-domina",
+   "form": "domina",
+   "segmentiert": "domin-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-domina",
+   "form": "dominae",
+   "segmentiert": "domin-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-domina",
+   "form": "dominam",
+   "segmentiert": "domin-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-domina",
+   "form": "dominās",
+   "segmentiert": "domin-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-domina",
+   "form": "domina",
+   "segmentiert": "domin-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-dominus",
+   "form": "dominus",
+   "segmentiert": "domin-us",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-dominus",
+   "form": "dominī",
+   "segmentiert": "domin-ī",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-dominus",
+   "form": "dominum",
+   "segmentiert": "domin-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-dominus",
+   "form": "dominōs",
+   "segmentiert": "domin-ōs",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-dominus",
+   "form": "domine",
+   "segmentiert": "domin-e",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-negotium",
+   "form": "negōtium",
+   "segmentiert": "negōti-um",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-negotium",
+   "form": "negōtia",
+   "segmentiert": "negōti-a",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-negotium",
+   "form": "negōtium",
+   "segmentiert": "negōti-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-negotium",
+   "form": "negōtia",
+   "segmentiert": "negōti-a",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-negotium",
+   "form": "negōtium",
+   "segmentiert": "negōti-um",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-esse",
+   "form": "est",
+   "segmentiert": "est",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fb",
+   "herkunft": "buchtabelle",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-esse",
+   "form": "sunt",
+   "segmentiert": "sunt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fb",
+   "herkunft": "buchtabelle",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amicus",
+   "form": "amīcus",
+   "segmentiert": "amīc-us",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amicus",
+   "form": "amīcī",
+   "segmentiert": "amīc-ī",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amicus",
+   "form": "amīcum",
+   "segmentiert": "amīc-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amicus",
+   "form": "amīcōs",
+   "segmentiert": "amīc-ōs",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amicus",
+   "form": "amīce",
+   "segmentiert": "amīc-e",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amica",
+   "form": "amīca",
+   "segmentiert": "amīc-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amica",
+   "form": "amīcae",
+   "segmentiert": "amīc-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amica",
+   "form": "amīcam",
+   "segmentiert": "amīc-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amica",
+   "form": "amīcās",
+   "segmentiert": "amīc-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-amica",
+   "form": "amīca",
+   "segmentiert": "amīc-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properāre",
+   "segmentiert": "properā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properat",
+   "segmentiert": "propera-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properant",
+   "segmentiert": "propera-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properō",
+   "segmentiert": "proper-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properās",
+   "segmentiert": "properā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properāmus",
+   "segmentiert": "properā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properātis",
+   "segmentiert": "properā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properā",
+   "segmentiert": "properā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-properare",
+   "form": "properāte",
+   "segmentiert": "properā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrāre",
+   "segmentiert": "labōrā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrat",
+   "segmentiert": "labōra-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrant",
+   "segmentiert": "labōra-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrō",
+   "segmentiert": "labōr-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrās",
+   "segmentiert": "labōrā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrāmus",
+   "segmentiert": "labōrā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrātis",
+   "segmentiert": "labōrā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrā",
+   "segmentiert": "labōrā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-laborare",
+   "form": "labōrāte",
+   "segmentiert": "labōrā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmāre",
+   "segmentiert": "clāmā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmat",
+   "segmentiert": "clāma-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmant",
+   "segmentiert": "clāma-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmō",
+   "segmentiert": "clām-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmās",
+   "segmentiert": "clāmā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmāmus",
+   "segmentiert": "clāmā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmātis",
+   "segmentiert": "clāmā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmā",
+   "segmentiert": "clāmā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-clamare",
+   "form": "clāmāte",
+   "segmentiert": "clāmā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedēre",
+   "segmentiert": "sedē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedet",
+   "segmentiert": "sede-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedent",
+   "segmentiert": "sede-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedeō",
+   "segmentiert": "sede-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedēs",
+   "segmentiert": "sedē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedēmus",
+   "segmentiert": "sedē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedētis",
+   "segmentiert": "sedē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedē",
+   "segmentiert": "sedē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-sedere",
+   "form": "sedēte",
+   "segmentiert": "sedē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudēre",
+   "segmentiert": "gaudē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudet",
+   "segmentiert": "gaude-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudent",
+   "segmentiert": "gaude-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudeō",
+   "segmentiert": "gaude-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudēs",
+   "segmentiert": "gaudē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudēmus",
+   "segmentiert": "gaudē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudētis",
+   "segmentiert": "gaudē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudē",
+   "segmentiert": "gaudē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-gaudere",
+   "form": "gaudēte",
+   "segmentiert": "gaudē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbēre",
+   "segmentiert": "dēbē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbet",
+   "segmentiert": "dēbe-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbent",
+   "segmentiert": "dēbe-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbeō",
+   "segmentiert": "dēbe-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbēs",
+   "segmentiert": "dēbē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbēmus",
+   "segmentiert": "dēbē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbētis",
+   "segmentiert": "dēbē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbē",
+   "segmentiert": "dēbē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-debere",
+   "form": "dēbēte",
+   "segmentiert": "dēbē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-otium",
+   "form": "ōtium",
+   "segmentiert": "ōti-um",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-otium",
+   "form": "ōtia",
+   "segmentiert": "ōti-a",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-otium",
+   "form": "ōtium",
+   "segmentiert": "ōti-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-otium",
+   "form": "ōtia",
+   "segmentiert": "ōti-a",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-otium",
+   "form": "ōtium",
+   "segmentiert": "ōti-um",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 1
+  },
+  {
+   "lemma_id": "L-lectus",
+   "form": "lectus",
+   "segmentiert": "lect-us",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-lectus",
+   "form": "lectī",
+   "segmentiert": "lect-ī",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-lectus",
+   "form": "lectum",
+   "segmentiert": "lect-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-lectus",
+   "form": "lectōs",
+   "segmentiert": "lect-ōs",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-lectus",
+   "form": "lecte",
+   "segmentiert": "lect-e",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cibus",
+   "form": "cibus",
+   "segmentiert": "cib-us",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cibus",
+   "form": "cibī",
+   "segmentiert": "cib-ī",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cibus",
+   "form": "cibum",
+   "segmentiert": "cib-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cibus",
+   "form": "cibōs",
+   "segmentiert": "cib-ōs",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "m"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cibus",
+   "form": "cibe",
+   "segmentiert": "cib-e",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "m"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnāre",
+   "segmentiert": "cēnā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnat",
+   "segmentiert": "cēna-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnant",
+   "segmentiert": "cēna-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnō",
+   "segmentiert": "cēn-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnās",
+   "segmentiert": "cēnā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnāmus",
+   "segmentiert": "cēnā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnātis",
+   "segmentiert": "cēnā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnā",
+   "segmentiert": "cēnā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cenare",
+   "form": "cēnāte",
+   "segmentiert": "cēnā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vinum",
+   "form": "vīnum",
+   "segmentiert": "vīn-um",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vinum",
+   "form": "vīna",
+   "segmentiert": "vīn-a",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vinum",
+   "form": "vīnum",
+   "segmentiert": "vīn-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vinum",
+   "form": "vīna",
+   "segmentiert": "vīn-a",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vinum",
+   "form": "vīnum",
+   "segmentiert": "vīn-um",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aqua",
+   "form": "aqua",
+   "segmentiert": "aqu-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aqua",
+   "form": "aquae",
+   "segmentiert": "aqu-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aqua",
+   "form": "aquam",
+   "segmentiert": "aqu-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aqua",
+   "form": "aquās",
+   "segmentiert": "aqu-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aqua",
+   "form": "aqua",
+   "segmentiert": "aqu-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocāre",
+   "segmentiert": "vocā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocat",
+   "segmentiert": "voca-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocant",
+   "segmentiert": "voca-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocō",
+   "segmentiert": "voc-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocās",
+   "segmentiert": "vocā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocāmus",
+   "segmentiert": "vocā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocātis",
+   "segmentiert": "vocā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocā",
+   "segmentiert": "vocā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-vocare",
+   "form": "vocāte",
+   "segmentiert": "vocā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdēre",
+   "segmentiert": "rīdē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdet",
+   "segmentiert": "rīde-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdent",
+   "segmentiert": "rīde-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdeō",
+   "segmentiert": "rīde-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdēs",
+   "segmentiert": "rīdē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdēmus",
+   "segmentiert": "rīdē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdētis",
+   "segmentiert": "rīdē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdē",
+   "segmentiert": "rīdē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-ridere",
+   "form": "rīdēte",
+   "segmentiert": "rīdē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperāre",
+   "segmentiert": "imperā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperat",
+   "segmentiert": "impera-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperant",
+   "segmentiert": "impera-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperō",
+   "segmentiert": "imper-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperās",
+   "segmentiert": "imperā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperāmus",
+   "segmentiert": "imperā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperātis",
+   "segmentiert": "imperā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperā",
+   "segmentiert": "imperā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-imperare",
+   "form": "imperāte",
+   "segmentiert": "imperā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārēre",
+   "segmentiert": "pārē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pāret",
+   "segmentiert": "pāre-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārent",
+   "segmentiert": "pāre-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pāreō",
+   "segmentiert": "pāre-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārēs",
+   "segmentiert": "pārē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārēmus",
+   "segmentiert": "pārē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārētis",
+   "segmentiert": "pārē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārē",
+   "segmentiert": "pārē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-parere-1",
+   "form": "pārēte",
+   "segmentiert": "pārē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessāre",
+   "segmentiert": "cessā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessat",
+   "segmentiert": "cessa-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessant",
+   "segmentiert": "cessa-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessō",
+   "segmentiert": "cess-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessās",
+   "segmentiert": "cessā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessāmus",
+   "segmentiert": "cessā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessātis",
+   "segmentiert": "cessā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessā",
+   "segmentiert": "cessā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-cessare",
+   "form": "cessāte",
+   "segmentiert": "cessā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtāre",
+   "segmentiert": "salūtā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtat",
+   "segmentiert": "salūta-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtant",
+   "segmentiert": "salūta-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtō",
+   "segmentiert": "salūt-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtās",
+   "segmentiert": "salūtā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtāmus",
+   "segmentiert": "salūtā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtātis",
+   "segmentiert": "salūtā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtā",
+   "segmentiert": "salūtā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-salutare",
+   "form": "salūtāte",
+   "segmentiert": "salūtā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venīre",
+   "segmentiert": "venī-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venit",
+   "segmentiert": "veni-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "veniunt",
+   "segmentiert": "veni-u-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "veniō",
+   "segmentiert": "veni-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venīs",
+   "segmentiert": "venī-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venīmus",
+   "segmentiert": "venī-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venītis",
+   "segmentiert": "venī-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venī",
+   "segmentiert": "venī",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-venire",
+   "form": "venīte",
+   "segmentiert": "venī-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audīre",
+   "segmentiert": "audī-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audit",
+   "segmentiert": "audi-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audiunt",
+   "segmentiert": "audi-u-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audiō",
+   "segmentiert": "audi-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audīs",
+   "segmentiert": "audī-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audīmus",
+   "segmentiert": "audī-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audītis",
+   "segmentiert": "audī-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audī",
+   "segmentiert": "audī",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-audire",
+   "form": "audīte",
+   "segmentiert": "audī-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormīre",
+   "segmentiert": "dormī-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormit",
+   "segmentiert": "dormi-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormiunt",
+   "segmentiert": "dormi-u-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormiō",
+   "segmentiert": "dormi-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormīs",
+   "segmentiert": "dormī-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormīmus",
+   "segmentiert": "dormī-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormītis",
+   "segmentiert": "dormī-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormī",
+   "segmentiert": "dormī",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-dormire",
+   "form": "dormīte",
+   "segmentiert": "dormī-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērāre",
+   "segmentiert": "dēspērā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērat",
+   "segmentiert": "dēspēra-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērant",
+   "segmentiert": "dēspēra-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērō",
+   "segmentiert": "dēspēr-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērās",
+   "segmentiert": "dēspērā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērāmus",
+   "segmentiert": "dēspērā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērātis",
+   "segmentiert": "dēspērā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērā",
+   "segmentiert": "dēspērā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-desperare",
+   "form": "dēspērāte",
+   "segmentiert": "dēspērā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperīre",
+   "segmentiert": "aperī-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperit",
+   "segmentiert": "aperi-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperiunt",
+   "segmentiert": "aperi-u-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperiō",
+   "segmentiert": "aperi-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperīs",
+   "segmentiert": "aperī-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperīmus",
+   "segmentiert": "aperī-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperītis",
+   "segmentiert": "aperī-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperī",
+   "segmentiert": "aperī",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-aperire",
+   "form": "aperīte",
+   "segmentiert": "aperī-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G3F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrāre",
+   "segmentiert": "intrā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrat",
+   "segmentiert": "intra-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrant",
+   "segmentiert": "intra-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrō",
+   "segmentiert": "intr-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrās",
+   "segmentiert": "intrā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrāmus",
+   "segmentiert": "intrā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrātis",
+   "segmentiert": "intrā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrā",
+   "segmentiert": "intrā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-intrare",
+   "form": "intrāte",
+   "segmentiert": "intrā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 2
+  },
+  {
+   "lemma_id": "L-verbum",
+   "form": "verbum",
+   "segmentiert": "verb-um",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-verbum",
+   "form": "verba",
+   "segmentiert": "verb-a",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-verbum",
+   "form": "verbum",
+   "segmentiert": "verb-um",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-verbum",
+   "form": "verba",
+   "segmentiert": "verb-a",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "n"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-verbum",
+   "form": "verbum",
+   "segmentiert": "verb-um",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "n"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacēre",
+   "segmentiert": "tacē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacet",
+   "segmentiert": "tace-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacent",
+   "segmentiert": "tace-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "taceō",
+   "segmentiert": "tace-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacēs",
+   "segmentiert": "tacē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacēmus",
+   "segmentiert": "tacē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacētis",
+   "segmentiert": "tacē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacē",
+   "segmentiert": "tacē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-tacere",
+   "form": "tacēte",
+   "segmentiert": "tacē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogāre",
+   "segmentiert": "rogā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogat",
+   "segmentiert": "roga-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogant",
+   "segmentiert": "roga-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogō",
+   "segmentiert": "rog-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogās",
+   "segmentiert": "rogā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogāmus",
+   "segmentiert": "rogā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogātis",
+   "segmentiert": "rogā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogā",
+   "segmentiert": "rogā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-rogare",
+   "form": "rogāte",
+   "segmentiert": "rogā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondēre",
+   "segmentiert": "respondē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondet",
+   "segmentiert": "responde-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondent",
+   "segmentiert": "responde-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondeō",
+   "segmentiert": "responde-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondēs",
+   "segmentiert": "respondē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondēmus",
+   "segmentiert": "respondē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondētis",
+   "segmentiert": "respondē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondē",
+   "segmentiert": "respondē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-respondere",
+   "form": "respondēte",
+   "segmentiert": "respondē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docēre",
+   "segmentiert": "docē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docet",
+   "segmentiert": "doce-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docent",
+   "segmentiert": "doce-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "doceō",
+   "segmentiert": "doce-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docēs",
+   "segmentiert": "docē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docēmus",
+   "segmentiert": "docē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docētis",
+   "segmentiert": "docē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docē",
+   "segmentiert": "docē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-docere",
+   "form": "docēte",
+   "segmentiert": "docē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-fabula",
+   "form": "fābula",
+   "segmentiert": "fābul-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-fabula",
+   "form": "fābulae",
+   "segmentiert": "fābul-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-fabula",
+   "form": "fābulam",
+   "segmentiert": "fābul-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-fabula",
+   "form": "fābulās",
+   "segmentiert": "fābul-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-fabula",
+   "form": "fābula",
+   "segmentiert": "fābul-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudāre",
+   "segmentiert": "laudā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudat",
+   "segmentiert": "lauda-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudant",
+   "segmentiert": "lauda-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudō",
+   "segmentiert": "laud-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudās",
+   "segmentiert": "laudā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudāmus",
+   "segmentiert": "laudā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudātis",
+   "segmentiert": "laudā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudā",
+   "segmentiert": "laudā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-laudare",
+   "form": "laudāte",
+   "segmentiert": "laudā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amāre",
+   "segmentiert": "amā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amat",
+   "segmentiert": "ama-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amant",
+   "segmentiert": "ama-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amō",
+   "segmentiert": "am-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amās",
+   "segmentiert": "amā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amāmus",
+   "segmentiert": "amā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amātis",
+   "segmentiert": "amā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amā",
+   "segmentiert": "amā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-amare",
+   "form": "amāte",
+   "segmentiert": "amā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrāre",
+   "segmentiert": "cūrā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrat",
+   "segmentiert": "cūra-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrant",
+   "segmentiert": "cūra-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrō",
+   "segmentiert": "cūr-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrās",
+   "segmentiert": "cūrā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrāmus",
+   "segmentiert": "cūrā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrātis",
+   "segmentiert": "cūrā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrā",
+   "segmentiert": "cūrā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-curare",
+   "form": "cūrāte",
+   "segmentiert": "cūrā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectāre",
+   "segmentiert": "spectā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectat",
+   "segmentiert": "specta-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectant",
+   "segmentiert": "specta-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectō",
+   "segmentiert": "spect-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectās",
+   "segmentiert": "spectā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectāmus",
+   "segmentiert": "spectā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectātis",
+   "segmentiert": "spectā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectā",
+   "segmentiert": "spectā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-spectare",
+   "form": "spectāte",
+   "segmentiert": "spectā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monēre",
+   "segmentiert": "monē-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monet",
+   "segmentiert": "mone-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monent",
+   "segmentiert": "mone-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "moneō",
+   "segmentiert": "mone-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monēs",
+   "segmentiert": "monē-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monēmus",
+   "segmentiert": "monē-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monētis",
+   "segmentiert": "monē-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monē",
+   "segmentiert": "monē",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-monere",
+   "form": "monēte",
+   "segmentiert": "monē-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-puella",
+   "form": "puella",
+   "segmentiert": "puell-a",
+   "bestimmung": "Nom. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-puella",
+   "form": "puellae",
+   "segmentiert": "puell-ae",
+   "bestimmung": "Nom. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "nom",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G4F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-puella",
+   "form": "puellam",
+   "segmentiert": "puell-am",
+   "bestimmung": "Akk. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-puella",
+   "form": "puellās",
+   "segmentiert": "puell-ās",
+   "bestimmung": "Akk. Pl.",
+   "bestimmung_struktur": {
+    "kasus": "akk",
+    "numerus": "pl",
+    "genus": "f"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-puella",
+   "form": "puella",
+   "segmentiert": "puell-a",
+   "bestimmung": "Vok. Sg.",
+   "bestimmung_struktur": {
+    "kasus": "vok",
+    "numerus": "sg",
+    "genus": "f"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrāre",
+   "segmentiert": "nārrā-re",
+   "bestimmung": "Inf. Präs. Akt.",
+   "bestimmung_struktur": {
+    "modus": "Infinitiv",
+    "tempus": "Präsens",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrat",
+   "segmentiert": "nārra-t",
+   "bestimmung": "3. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrant",
+   "segmentiert": "nārra-nt",
+   "bestimmung": "3. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 3,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 1,
+   "ab_schritt": "G-B1-L01-G3Fa",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrō",
+   "segmentiert": "nārr-ō",
+   "bestimmung": "1. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrās",
+   "segmentiert": "nārrā-s",
+   "bestimmung": "2. P. Sg. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrāmus",
+   "segmentiert": "nārrā-mus",
+   "bestimmung": "1. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 1,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrātis",
+   "segmentiert": "nārrā-tis",
+   "bestimmung": "2. P. Pl. Präs. Ind. Akt.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Indikativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 3,
+   "ab_schritt": "G-B1-L03-G1F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrā",
+   "segmentiert": "nārrā",
+   "bestimmung": "Imp. Präs. Akt. Sg.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "sg",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  },
+  {
+   "lemma_id": "L-narrare",
+   "form": "nārrāte",
+   "segmentiert": "nārrā-te",
+   "bestimmung": "Imp. Präs. Akt. Pl.",
+   "bestimmung_struktur": {
+    "person": 2,
+    "numerus": "pl",
+    "tempus": "Präsens",
+    "modus": "Imperativ",
+    "genus_verbi": "Aktiv"
+   },
+   "ab_lektion": 2,
+   "ab_schritt": "G-B1-L02-G2F",
+   "herkunft": "regel",
+   "status": "erzeugt, nur gegen Buchtabellen L1-L3 getestet",
+   "lemma_lektion": 3
+  }
+ ],
+ "nicht_erzeugbar": [
+  {
+   "lemma_id": "L-quis",
+   "nennform": "quid?",
+   "grund": "Pronomen: Kasusformen in L1-L3 nicht eingeführt (Buchtabelle S.241 existiert, Schritt später); nur Nennform"
+  },
+  {
+   "lemma_id": "L-tu",
+   "nennform": "tū",
+   "grund": "Pronomen: Kasusformen in L1-L3 nicht eingeführt (Buchtabelle S.241 existiert, Schritt später); nur Nennform"
+  },
+  {
+   "lemma_id": "L-ego",
+   "nennform": "ego",
+   "grund": "Pronomen: Kasusformen in L1-L3 nicht eingeführt (Buchtabelle S.241 existiert, Schritt später); nur Nennform"
+  },
+  {
+   "lemma_id": "L-quaeso",
+   "nennform": "quaesō/quaesumus",
+   "grund": "Nennform ohne Infinitiv (defektives Verb quaesō/quaesumus); Bestand gibt weder Stammformen noch Klasse her"
+  }
+ ],
+ "unveraenderlich": [
+  {
+   "lemma_id": "L-et",
+   "nennform": "et",
+   "wortart": "konjunktion"
+  },
+  {
+   "lemma_id": "L-ubi-1",
+   "nennform": "ubī?",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-non",
+   "nennform": "nōn",
+   "wortart": "partikel"
+  },
+  {
+   "lemma_id": "L-hic-1",
+   "nennform": "hīc",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-nam",
+   "nennform": "nam",
+   "wortart": "konjunktion"
+  },
+  {
+   "lemma_id": "L-etiam",
+   "nennform": "etiam",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-ibi",
+   "nennform": "ibi",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-nunc",
+   "nennform": "nunc",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-sed",
+   "nennform": "sed",
+   "wortart": "konjunktion"
+  },
+  {
+   "lemma_id": "L-cur",
+   "nennform": "cūr?",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-salve",
+   "nennform": "salvē!",
+   "wortart": "interjektion"
+  },
+  {
+   "lemma_id": "L-tum",
+   "nennform": "tum",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-iam",
+   "nennform": "iam",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-subito",
+   "nennform": "subitō",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-num",
+   "nennform": "num?",
+   "wortart": "partikel"
+  },
+  {
+   "lemma_id": "L-bene",
+   "nennform": "bene",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-tandem",
+   "nennform": "tandem",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-autem",
+   "nennform": "autem (nachgestellt)",
+   "wortart": "konjunktion"
+  },
+  {
+   "lemma_id": "L-semper",
+   "nennform": "semper",
+   "wortart": "adverb"
+  },
+  {
+   "lemma_id": "L-enim",
+   "nennform": "enim (nachgestellt)",
+   "wortart": "konjunktion"
+  }
+ ],
+ "grammatikschritte_L1_L3": [
+  {
+   "id": "G-B1-L01-G1F",
+   "lektion": 1,
+   "titel": "Verb: Infinitiv (a-/e-Konjugation)",
+   "art": "formenlehre",
+   "seite": 180,
+   "tabellen": [
+    {
+     "titel": "Bausteine Infinitiv",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "sedē-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) sitz-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "clāmā-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) ruf-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    },
+    {
+     "titel": "e-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "sedē-",
+       "-re"
+      ],
+      [
+       "(Bedeutung) sitz-",
+       "(Bedeutung) -en"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L01-G2F",
+   "lektion": 1,
+   "titel": "Substantiv: Nominativ Singular (a-/o-Deklination)",
+   "art": "formenlehre",
+   "seite": "180-181",
+   "tabellen": [
+    {
+     "titel": "Basisbausteine",
+     "spalten": [
+      "Basisteil (Wortstock)",
+      "Endung"
+     ],
+     "zeilen": [
+      [
+       "domin-",
+       "-a"
+      ],
+      [
+       "(Bedeutung) die/eine Herrin",
+       ""
+      ]
+     ]
+    },
+    {
+     "titel": "Nominativ Singular",
+     "spalten": [
+      "Deklination",
+      "Nominativ Singular",
+      "Übersetzung",
+      "Genus"
+     ],
+     "zeilen": [
+      [
+       "a-Deklination",
+       "domin-a",
+       "die/eine Herrin",
+       "f"
+      ],
+      [
+       "o-Deklination",
+       "domin-us",
+       "der/ein Herr",
+       "m"
+      ],
+      [
+       "o-Deklination",
+       "negōti-um",
+       "die/eine Aufgabe",
+       "n"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L01-G3Fa",
+   "lektion": 1,
+   "titel": "Verb: 3. Person (a-/e-Konjugation)",
+   "art": "formenlehre",
+   "seite": "181-182",
+   "tabellen": [
+    {
+     "titel": "a-Konj.: clāmāre – 'rufen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "clāma-t",
+       "clāma-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "e-Konj.: sedēre – 'sitzen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "sede-t",
+       "sede-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine Singular (er/sie/es)",
+     "spalten": [
+      "Stamm",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "clāma-",
+       "-t"
+      ],
+      [
+       "",
+       "er/sie/es ruft"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine Plural (sie)",
+     "spalten": [
+      "Stamm",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "clāma-",
+       "-nt"
+      ],
+      [
+       "",
+       "sie rufen"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L01-G3S",
+   "lektion": 1,
+   "titel": "Subjekt und Prädikat",
+   "art": "satzlehre",
+   "seite": 182,
+   "tabellen": []
+  },
+  {
+   "id": "G-B1-L01-G3Fb",
+   "lektion": 1,
+   "titel": "Verb: 3. Person (esse)",
+   "art": "formenlehre",
+   "seite": 183,
+   "tabellen": [
+    {
+     "titel": "esse – 'sein'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "est",
+       "er/sie/es ist",
+       "sunt",
+       "sie sind"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L01-G4F",
+   "lektion": 1,
+   "titel": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+   "art": "formenlehre",
+   "seite": 183,
+   "tabellen": [
+    {
+     "titel": "Endungen Nom. Pl.",
+     "spalten": [
+      "a-Deklination",
+      "o-Deklination (m)",
+      "o-Deklination (n)"
+     ],
+     "zeilen": [
+      [
+       "-ae",
+       "-ī",
+       "-a"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "domin-a",
+       "die/eine Herrin",
+       "domin-ae",
+       "die Herrinnen/Herrinnen"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "domin-us",
+       "der/ein Herr",
+       "domin-ī",
+       "die Herren/Herren"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "Nominativ",
+       "negōti-um",
+       "die/eine Aufgabe",
+       "negōti-a",
+       "die Aufgaben/Aufgaben"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L02-G1F",
+   "lektion": 2,
+   "titel": "Substantiv: Vokativ (a-/o-Deklination)",
+   "art": "formenlehre",
+   "seite": 184,
+   "tabellen": [
+    {
+     "titel": "Vokativ Singular o-Deklination (m): Ausnahme",
+     "spalten": [
+      "Nominativ",
+      "Vokativ"
+     ],
+     "zeilen": [
+      [
+       "domin-us",
+       "domin-e"
+      ],
+      [
+       "Tulli-us",
+       "Tull-ī"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L02-G2F",
+   "lektion": 2,
+   "titel": "Verb: Imperativ (a-/e-Konjugation)",
+   "art": "formenlehre",
+   "seite": 184,
+   "tabellen": [
+    {
+     "titel": "Bausteine Imperativ",
+     "spalten": [
+      "Stamm",
+      "Singular Imperativendung",
+      "Plural Imperativendung"
+     ],
+     "zeilen": [
+      [
+       "cēnā-",
+       "– (keine Endung)",
+       "-te"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L02-G+S",
+   "lektion": 2,
+   "titel": "Substantiv: Die Apposition",
+   "art": "satzlehre",
+   "seite": 185,
+   "tabellen": []
+  },
+  {
+   "id": "G-B1-L02-G3F",
+   "lektion": 2,
+   "titel": "Verb: 3. Person, Infinitiv, Imperativ (i-Konjugation)",
+   "art": "formenlehre",
+   "seite": 185,
+   "tabellen": [
+    {
+     "titel": "3. Person i-Konjugation",
+     "spalten": [
+      "Stamm",
+      "Personalendung (Sg. er/sie/es)"
+     ],
+     "zeilen": [
+      [
+       "audi-",
+       "-t"
+      ],
+      [
+       "",
+       "er/sie/es hört"
+      ]
+     ]
+    },
+    {
+     "titel": "3. Person Plural mit Bindevokal",
+     "spalten": [
+      "Stamm",
+      "Bindevokal",
+      "Personalendung"
+     ],
+     "zeilen": [
+      [
+       "audi-",
+       "-u-",
+       "-nt"
+      ],
+      [
+       "",
+       "",
+       "sie hören"
+      ]
+     ]
+    },
+    {
+     "titel": "i-Konj.: audīre – 'hören'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "3. P.",
+       "audi-t",
+       "audi-u-nt"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L03-G1F",
+   "lektion": 3,
+   "titel": "Verb: 1. und 2. Person (a-/e-/i-Konjugation)",
+   "art": "formenlehre",
+   "seite": 186,
+   "tabellen": [
+    {
+     "titel": "e-Konj.: monēre – 'ermahnen'",
+     "spalten": [
+      "",
+      "Singular",
+      "",
+      "Plural",
+      ""
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "mone-ō",
+       "ich ermahne",
+       "monē-mus",
+       "wir ermahnen"
+      ],
+      [
+       "2. P.",
+       "monē-s",
+       "du ermahnst",
+       "monē-tis",
+       "ihr ermahnt"
+      ],
+      [
+       "3. P.",
+       "mone-t",
+       "er/sie/es ermahnt",
+       "mone-nt",
+       "sie ermahnen"
+      ]
+     ]
+    },
+    {
+     "titel": "i-Konj.: audīre – 'hören'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "audi-ō",
+       "audī-mus"
+      ],
+      [
+       "2. P.",
+       "audī-s",
+       "audī-tis"
+      ],
+      [
+       "3. P.",
+       "audi-t",
+       "audi-u-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Konj.: vocāre – 'rufen'",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "1. P.",
+       "voc-ō",
+       "vocā-mus"
+      ],
+      [
+       "2. P.",
+       "vocā-s",
+       "vocā-tis"
+      ],
+      [
+       "3. P.",
+       "voca-t",
+       "voca-nt"
+      ]
+     ]
+    },
+    {
+     "titel": "Bausteine",
+     "spalten": [
+      "Stamm",
+      "Personalendung Sg.",
+      "Personalendung Pl."
+     ],
+     "zeilen": [
+      [
+       "monē-",
+       "-ō (1. P.), -s (2. P.)",
+       "-mus (1. P.), -tis (2. P.)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L03-G2F",
+   "lektion": 3,
+   "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+   "art": "formenlehre",
+   "seite": "186-187",
+   "tabellen": [
+    {
+     "titel": "Endungen Akkusativ",
+     "spalten": [
+      "",
+      "a-Dekl.",
+      "o-Dekl. (m)",
+      "o-Dekl. (n)"
+     ],
+     "zeilen": [
+      [
+       "Sg.",
+       "-am",
+       "-um",
+       "-um"
+      ],
+      [
+       "Pl.",
+       "-ās",
+       "-ōs",
+       "-a"
+      ]
+     ]
+    },
+    {
+     "titel": "a-Deklination",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-a",
+       "domin-ae"
+      ],
+      [
+       "Akk.",
+       "domin-am",
+       "domin-ās"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (m)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "domin-us",
+       "domin-ī"
+      ],
+      [
+       "Akk.",
+       "domin-um",
+       "domin-ōs"
+      ]
+     ]
+    },
+    {
+     "titel": "o-Deklination (n)",
+     "spalten": [
+      "",
+      "Singular",
+      "Plural"
+     ],
+     "zeilen": [
+      [
+       "Nom.",
+       "verb-um",
+       "verb-a"
+      ],
+      [
+       "Akk.",
+       "verb-um",
+       "verb-a"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G-B1-L03-G2S",
+   "lektion": 3,
+   "titel": "Akkusativ als Objekt",
+   "art": "satzlehre",
+   "seite": 187,
+   "tabellen": []
+  }
+ ],
+ "tests": {
+  "hinweis": "Alle erzeugten Formen: erzeugt, nur gegen Buchtabellen L1-L3 getestet.",
+  "test1_lernziele_tabellen": {
+   "tabellen_gesamt": 27,
+   "tabellen_reproduziert": 26,
+   "zellen_gleich": 84,
+   "zellen_abweichend": 0,
+   "zellen_nicht_lateinisch_uebersprungen": 58,
+   "zellen_ungedeckt": 0,
+   "tabellen_ohne_generator_handler": [
+    [
+     "G-B1-L01-G3Fb",
+     0,
+     "esse – 'sein'"
+    ]
+   ],
+   "abweichungen": []
+  },
+  "test2_buchtabellen": {
+   "zellen_verglichen": 41,
+   "gleich": 41,
+   "abweichend": 0,
+   "abweichungen": []
+  },
+  "test3_wortschatz": {
+   "nennformen_geprueft": 47,
+   "fehlend": 0,
+   "fehlende": [],
+   "ausgenommen": [
+    {
+     "lemma_id": "L-quis",
+     "nennform": "quid?",
+     "grund": "nicht erzeugbar (siehe Liste)"
+    },
+    {
+     "lemma_id": "L-tu",
+     "nennform": "tū",
+     "grund": "nicht erzeugbar (siehe Liste)"
+    },
+    {
+     "lemma_id": "L-ego",
+     "nennform": "ego",
+     "grund": "nicht erzeugbar (siehe Liste)"
+    },
+    {
+     "lemma_id": "L-quis",
+     "nennform": "quis?",
+     "grund": "nicht erzeugbar (siehe Liste)"
+    },
+    {
+     "lemma_id": "L-quaeso",
+     "nennform": "quaesō/quaesumus",
+     "grund": "nicht erzeugbar (siehe Liste)"
+    }
+   ]
+  }
+ }
+}

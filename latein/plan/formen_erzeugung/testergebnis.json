@@ -1,0 +1,57 @@
+{
+ "hinweis": "Alle erzeugten Formen: erzeugt, nur gegen Buchtabellen L1-L3 getestet.",
+ "test1_lernziele_tabellen": {
+  "tabellen_gesamt": 27,
+  "tabellen_reproduziert": 26,
+  "zellen_gleich": 84,
+  "zellen_abweichend": 0,
+  "zellen_nicht_lateinisch_uebersprungen": 58,
+  "zellen_ungedeckt": 0,
+  "tabellen_ohne_generator_handler": [
+   [
+    "G-B1-L01-G3Fb",
+    0,
+    "esse – 'sein'"
+   ]
+  ],
+  "abweichungen": []
+ },
+ "test2_buchtabellen": {
+  "zellen_verglichen": 41,
+  "gleich": 41,
+  "abweichend": 0,
+  "abweichungen": []
+ },
+ "test3_wortschatz": {
+  "nennformen_geprueft": 47,
+  "fehlend": 0,
+  "fehlende": [],
+  "ausgenommen": [
+   {
+    "lemma_id": "L-quis",
+    "nennform": "quid?",
+    "grund": "nicht erzeugbar (siehe Liste)"
+   },
+   {
+    "lemma_id": "L-tu",
+    "nennform": "tū",
+    "grund": "nicht erzeugbar (siehe Liste)"
+   },
+   {
+    "lemma_id": "L-ego",
+    "nennform": "ego",
+    "grund": "nicht erzeugbar (siehe Liste)"
+   },
+   {
+    "lemma_id": "L-quis",
+    "nennform": "quis?",
+    "grund": "nicht erzeugbar (siehe Liste)"
+   },
+   {
+    "lemma_id": "L-quaeso",
+    "nennform": "quaesō/quaesumus",
+    "grund": "nicht erzeugbar (siehe Liste)"
+   }
+  ]
+ }
+}

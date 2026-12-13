@@ -1,0 +1,366 @@
+{
+ "lemmata_gesamt": 1272,
+ "je_wortart": {
+  "substantiv": {
+   "kategorien": {
+    "LESBAR: ohne Genitiv, Klasse aus Nennform+Genus (a-/o-Dekl.)": 35,
+    "NICHT: kein Genitiv, Klasse nicht aus Nennform ableitbar": 10,
+    "Zusatz: Sonderhinweis in Angabe (Pl./Gen. Pl./Klammer)": 38,
+    "LESBAR: Genitiv voll angegeben": 188,
+    "LESBAR: Genitivendung angegeben": 173,
+    "LAENGE: Druckakzent statt Laengenzeichen (zusaetzlich)": 1,
+    "NICHT: Genitiv-Feld unlesbar": 1
+   },
+   "beispiele": {
+    "LESBAR: ohne Genitiv, Klasse aus Nennform+Genus (a-/o-Dekl.)": [
+     "L-familia",
+     "L-servus",
+     "L-serva",
+     "L-domina"
+    ],
+    "NICHT: kein Genitiv, Klasse nicht aus Nennform ableitbar": [
+     "L-mercator",
+     "L-senator",
+     "L-gladiator",
+     "L-fur"
+    ],
+    "Zusatz: Sonderhinweis in Angabe (Pl./Gen. Pl./Klammer)": [
+     "L-liberi",
+     "L-adulescens",
+     "L-arma",
+     "L-vestis"
+    ],
+    "LESBAR: Genitiv voll angegeben": [
+     "L-senex",
+     "L-adulescens",
+     "L-vox",
+     "L-auctor"
+    ],
+    "LESBAR: Genitivendung angegeben": [
+     "L-incendium",
+     "L-taberna",
+     "L-gaudium",
+     "L-gladius"
+    ],
+    "LAENGE: Druckakzent statt Laengenzeichen (zusaetzlich)": [
+     "L-iter"
+    ],
+    "NICHT: Genitiv-Feld unlesbar": [
+     "L-vis"
+    ]
+   }
+  },
+  "verb": {
+   "kategorien": {
+    "Zusatz: unregelmaessig (esse/posse/velle/nolle/malle/ferre/fieri + Komposita)": 25,
+    "NICHT: Klasse nicht ableitbar (Infinitiv/1. Sg. unklar)": 31,
+    "TEIL: nur Infinitiv - Praesensformen ja, Perfekt/PPP fehlen": 30,
+    "LESBAR: komplett (Inf., 1. Sg., Perfekt, PPP)": 205,
+    "TEIL: Perfekt ja, PPP fehlt (\"–\" oder nicht angegeben)": 70,
+    "Zusatz: Sonderzeichen in Angabe (Zeilenumbruch/Klammer/Schraegstrich)": 49,
+    "TEIL: Praesensstamm (Inf.+1. Sg.), Perfekt/PPP fehlen": 110,
+    "NICHT: Klasse nicht ableitbar (ire und Komposita, 1. Sg. auf -eo)": 11,
+    "LAENGE: Kurzzeichen im Stamm (zusaetzlich, z. B. capĕre)": 1,
+    "LAENGE: Druckakzent statt Laengenzeichen (zusaetzlich)": 6,
+    "Zusatz: Deponens (Infinitiv auf -ī)": 39
+   },
+   "beispiele": {
+    "Zusatz: unregelmaessig (esse/posse/velle/nolle/malle/ferre/fieri + Komposita)": [
+     "L-esse",
+     "L-adesse",
+     "L-abesse",
+     "L-posse"
+    ],
+    "NICHT: Klasse nicht ableitbar (Infinitiv/1. Sg. unklar)": [
+     "L-esse",
+     "L-adesse",
+     "L-abesse",
+     "L-dare"
+    ],
+    "TEIL: nur Infinitiv - Praesensformen ja, Perfekt/PPP fehlen": [
+     "L-properare",
+     "L-laborare",
+     "L-clamare",
+     "L-debere"
+    ],
+    "LESBAR: komplett (Inf., 1. Sg., Perfekt, PPP)": [
+     "L-sedere",
+     "L-ridere",
+     "L-venire",
+     "L-aperire"
+    ],
+    "TEIL: Perfekt ja, PPP fehlt (\"–\" oder nicht angegeben)": [
+     "L-gaudere",
+     "L-poscere",
+     "L-effugere",
+     "L-fugere"
+    ],
+    "Zusatz: Sonderzeichen in Angabe (Zeilenumbruch/Klammer/Schraegstrich)": [
+     "L-gaudere",
+     "L-cupere",
+     "L-effugere",
+     "L-fugere"
+    ],
+    "TEIL: Praesensstamm (Inf.+1. Sg.), Perfekt/PPP fehlen": [
+     "L-appropinquare",
+     "L-exspectare",
+     "L-explicare",
+     "L-studere"
+    ],
+    "NICHT: Klasse nicht ableitbar (ire und Komposita, 1. Sg. auf -eo)": [
+     "L-ire",
+     "L-redire",
+     "L-adire",
+     "L-abire"
+    ],
+    "LAENGE: Kurzzeichen im Stamm (zusaetzlich, z. B. capĕre)": [
+     "L-parere-2"
+    ],
+    "LAENGE: Druckakzent statt Laengenzeichen (zusaetzlich)": [
+     "L-occidere-2",
+     "L-comperire",
+     "L-cadere",
+     "L-reperire"
+    ],
+    "Zusatz: Deponens (Infinitiv auf -ī)": [
+     "L-vereri",
+     "L-intueri",
+     "L-polliceri",
+     "L-arbitrari"
+    ]
+   }
+  },
+  "konjunktion": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich)": 14
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich)": [
+     "L-et",
+     "L-nam",
+     "L-sed",
+     "L-autem"
+    ]
+   }
+  },
+  "adverb": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich; Komparation/Adverbbildung braucht Verknuepfung zum Adjektiv)": 107
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich; Komparation/Adverbbildung braucht Verknuepfung zum Adjektiv)": [
+     "L-ubi-1",
+     "L-hic-1",
+     "L-etiam",
+     "L-ibi"
+    ]
+   }
+  },
+  "partikel": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich)": 14
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich)": [
+     "L-non",
+     "L-num",
+     "L-haud",
+     "L-quam"
+    ]
+   }
+  },
+  "pronomen": {
+   "kategorien": {
+    "TABELLE: Einzeltabelle noetig (Buchtabelle pruefen)": 28
+   },
+   "beispiele": {
+    "TABELLE: Einzeltabelle noetig (Buchtabelle pruefen)": [
+     "L-quis",
+     "L-tu",
+     "L-ego",
+     "L-se"
+    ]
+   }
+  },
+  "interjektion": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich)": 1
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich)": [
+     "L-salve"
+    ]
+   }
+  },
+  "verb (defektiv)": {
+   "kategorien": {
+    "NICHT: defektiv/unpersoenlich - Einzelfall-Tabelle noetig": 3
+   },
+   "beispiele": {
+    "NICHT: defektiv/unpersoenlich - Einzelfall-Tabelle noetig": [
+     "L-quaeso",
+     "L-inquam",
+     "L-aio"
+    ]
+   }
+  },
+  "numerale": {
+   "kategorien": {
+    "TABELLE: Einzeltabelle noetig (Buchtabelle pruefen)": 7
+   },
+   "beispiele": {
+    "TABELLE: Einzeltabelle noetig (Buchtabelle pruefen)": [
+     "L-novem",
+     "L-mille",
+     "L-tres",
+     "L-sex"
+    ]
+   }
+  },
+  "subjunktion": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich)": 20
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich)": [
+     "L-si",
+     "L-quia",
+     "L-dum",
+     "L-postquam"
+    ]
+   }
+  },
+  "verb (unpersoenlich)": {
+   "kategorien": {
+    "NICHT: defektiv/unpersoenlich - Einzelfall-Tabelle noetig": 6
+   },
+   "beispiele": {
+    "NICHT: defektiv/unpersoenlich - Einzelfall-Tabelle noetig": [
+     "L-licet",
+     "L-oportet",
+     "L-constat",
+     "L-pudet"
+    ]
+   }
+  },
+  "praeposition": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich)": 24
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich)": [
+     "L-de",
+     "L-ad",
+     "L-per",
+     "L-post-1"
+    ]
+   }
+  },
+  "adjektiv": {
+   "kategorien": {
+    "LESBAR: 3 Endungen (a/o-Typ, auch -er-Typ)": 124,
+    "LESBAR: einendig mit Genitiv": 17,
+    "LESBAR: 2 Endungen (zweiendig, i-Dekl.)": 30,
+    "Zusatz: Sonderzeichen in Angabe": 19,
+    "NICHT: Muster nicht erkennbar": 2
+   },
+   "beispiele": {
+    "LESBAR: 3 Endungen (a/o-Typ, auch -er-Typ)": [
+     "L-magnus",
+     "L-parvus",
+     "L-bonus",
+     "L-malus"
+    ],
+    "LESBAR: einendig mit Genitiv": [
+     "L-ingens",
+     "L-infelix",
+     "L-pauper",
+     "L-vetus"
+    ],
+    "LESBAR: 2 Endungen (zweiendig, i-Dekl.)": [
+     "L-mortalis",
+     "L-omnis",
+     "L-incredibilis",
+     "L-brevis"
+    ],
+    "Zusatz: Sonderzeichen in Angabe": [
+     "L-tutus",
+     "L-dexter",
+     "L-cupidus",
+     "L-memor"
+    ],
+    "NICHT: Muster nicht erkennbar": [
+     "L-tot",
+     "L-quot"
+    ]
+   }
+  },
+  "adverb/praeposition": {
+   "kategorien": {
+    "KEINE FORMEN (unveraenderlich; Komparation/Adverbbildung braucht Verknuepfung zum Adjektiv)": 1
+   },
+   "beispiele": {
+    "KEINE FORMEN (unveraenderlich; Komparation/Adverbbildung braucht Verknuepfung zum Adjektiv)": [
+     "L-prope"
+    ]
+   }
+  },
+  "mehrwortausdruck": {
+   "kategorien": {
+    "NICHT: Mehrwortausdruck - Einzelfall": 10
+   },
+   "beispiele": {
+    "NICHT: Mehrwortausdruck - Einzelfall": [
+     "L-ne-quidem",
+     "L-necesse-est",
+     "L-opus-est",
+     "L-sponte-mea"
+    ]
+   }
+  }
+ },
+ "pronomen_numerale_grundform_in_buchtabellen": {
+  "gesamt": 35,
+  "gefunden": 30,
+  "nicht_gefunden": [
+   "L-quisnam",
+   "L-ambo",
+   "L-quisque",
+   "L-quisquis",
+   "L-quisquam"
+  ]
+ },
+ "grammatik": {
+  "1": {
+   "schritte": 78,
+   "formenlehre": 46,
+   "formenlehre_mit_tabelle": 46,
+   "formenlehre_ohne_tabelle": [],
+   "tabellen_gesamt": 138,
+   "schritte_tabellenwunsch": []
+  },
+  "2": {
+   "schritte": 77,
+   "formenlehre": 22,
+   "formenlehre_mit_tabelle": 21,
+   "formenlehre_ohne_tabelle": [
+    "G-B2-L31-G1F"
+   ],
+   "tabellen_gesamt": 103,
+   "schritte_tabellenwunsch": []
+  },
+  "3": {
+   "schritte": 50,
+   "formenlehre": 18,
+   "formenlehre_mit_tabelle": 14,
+   "formenlehre_ohne_tabelle": [
+    "G-B3-L51-G2Fb",
+    "G-B3-L54-G1F",
+    "G-B3-L54-G2F",
+    "G-B3-L59-G1F"
+   ],
+   "tabellen_gesamt": 49,
+   "schritte_tabellenwunsch": []
+  }
+ }
+}

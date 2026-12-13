@@ -1,0 +1,4005 @@
+{
+ "S1-01": {
+  "stufe": 1,
+  "latein": "Domina servō vīnum dat.",
+  "muster": "Die Herrin gibt dem Sklaven Wein.",
+  "anzahl_bausteine": 17,
+  "richtige_bausteine": 6,
+  "stoerbausteine": 11,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "DOM",
+    "text": "die Herrin",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "dem Sklaven",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "dem Diener",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VIN",
+    "text": "Wein",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VIN",
+    "text": "den Wein",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "gibt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DOM",
+    "text": "der Herrin",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "DOM",
+    "text": "die Herrinnen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "DOM",
+    "text": "der Herr",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "der Sklave",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "den Sklaven",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "die Sklaven",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "VIN",
+    "text": "der Wein",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "geben",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "gab",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "gibst",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "DOM VERB SERV VIN",
+   "DOM VERB VIN SERV",
+   "SERV VERB DOM VIN",
+   "VIN VERB DOM SERV"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Herrin",
+     "gibt",
+     "dem Sklaven",
+     "Wein"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Die Herrin gibt dem Sklaven Wein.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "bekommt",
+     "von"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Der Sklave bekommt von der Herrin Wein.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Herrin",
+     "gibt",
+     "dem Sklaven",
+     "Wein"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "die herrin gibt dem sklaven wein",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Herrin",
+     "gibt",
+     "dem Sklaven",
+     "den Wein"
+    ],
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Die Herrin gibt dem Sklaven den Wein.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "K"
+    ],
+    "falsche_bausteine": [
+     "der Sklave",
+     "der Herrin"
+    ],
+    "baustein_folge": [
+     "der Sklave",
+     "gibt",
+     "der Herrin",
+     "Wein"
+    ],
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Sklave gibt der Herrin Wein.",
+    "fehlerart": "Subjekt und Dativobjekt vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "T"
+    ],
+    "falsche_bausteine": [
+     "gab"
+    ],
+    "baustein_folge": [
+     "die Herrin",
+     "gab",
+     "dem Sklaven",
+     "Wein"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Die Herrin gab dem Sklaven Wein.",
+    "fehlerart": "Tempus: Praeteritum statt Praesens"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "wasser"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Die Herrin gibt dem Sklaven Wasser.",
+    "fehlerart": "Vokabel falsch: vinum = Wasser"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "K"
+    ],
+    "falsche_bausteine": [
+     "den Sklaven"
+    ],
+    "baustein_folge": [
+     "die Herrin",
+     "gibt",
+     "den Sklaven",
+     "Wein"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Die Herrin gibt den Sklaven Wein.",
+    "fehlerart": "Dativ dem/den: Plural statt Singular"
+   }
+  ]
+ },
+ "S1-04": {
+  "stufe": 1,
+  "latein": "Servī cum dominō ad forum properant.",
+  "muster": "Die Sklaven eilen mit dem Herrn zum Forum.",
+  "anzahl_bausteine": 13,
+  "richtige_bausteine": 5,
+  "stoerbausteine": 8,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "SERV",
+    "text": "die Sklaven",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "die Diener",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "eilen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CUM",
+    "text": "mit dem Herrn",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "zum Forum",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "der Sklave",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "den Sklaven",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "eilt",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "eilte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "CUM",
+    "text": "mit den Herren",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "CUM",
+    "text": "mit der Herrin",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "zu den Foren",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "AD VERB SERV CUM",
+   "CUM VERB SERV AD",
+   "SERV VERB AD CUM",
+   "SERV VERB CUM AD"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Sklaven",
+     "eilen",
+     "mit dem Herrn",
+     "zum Forum"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Die Sklaven eilen mit dem Herrn zum Forum.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "zusammen",
+     "ihrem",
+     "laufen",
+     "schnell"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Zusammen mit ihrem Herrn laufen die Sklaven schnell zum Forum.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Sklaven",
+     "eilen",
+     "mit dem Herrn",
+     "zum Forum"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "die sklaven eilen mit dem herrn zum forum",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "rennen",
+     "zusammen",
+     "ihrem",
+     "hin"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Die Sklaven rennen zusammen mit ihrem Herrn zu dem Forum hin.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "herr"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Herr eilt mit den Sklaven zum Forum.",
+    "fehlerart": "Subjekt und Ablativ vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "N"
+    ],
+    "falsche_bausteine": [
+     "der Sklave",
+     "eilt"
+    ],
+    "baustein_folge": [
+     "der Sklave",
+     "eilt",
+     "mit dem Herrn",
+     "zum Forum"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Der Sklave eilt mit dem Herrn zum Forum.",
+    "fehlerart": "Numerus: Singular statt Plural"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "theater"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Die Sklaven eilen mit dem Herrn zum Theater.",
+    "fehlerart": "Vokabel falsch: forum = Theater"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "ohne"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Die Sklaven eilen ohne den Herrn zum Forum.",
+    "fehlerart": "cum als ohne"
+   }
+  ]
+ },
+ "S1-05": {
+  "stufe": 1,
+  "latein": "Fūr per portam in tabernam currit.",
+  "muster": "Der Dieb rennt durch die Tür in den Laden.",
+  "anzahl_bausteine": 16,
+  "richtige_bausteine": 8,
+  "stoerbausteine": 8,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "FUR",
+    "text": "der Dieb",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "rennt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "läuft",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PORT",
+    "text": "durch die Tür",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PORT",
+    "text": "durch das Tor",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TAB",
+    "text": "in den Laden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TAB",
+    "text": "ins Wirtshaus",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "HIN",
+    "text": "hinein",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FUR",
+    "text": "die Diebe",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "FUR",
+    "text": "den Dieb",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "rennen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VERB",
+    "text": "rannte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "PORT",
+    "text": "durch die Türen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "TAB",
+    "text": "in dem Laden",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "TAB",
+    "text": "in die Läden",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "FUR VERB PORT TAB",
+   "FUR VERB PORT TAB HIN",
+   "PORT VERB FUR TAB",
+   "TAB VERB FUR PORT"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "der Dieb",
+     "läuft",
+     "durch die Tür",
+     "in den Laden"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Der Dieb läuft durch die Tür in den Laden.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "taverne"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Durch die Tür rennt der Dieb in die Taverne.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "der Dieb",
+     "läuft",
+     "durch die Tür",
+     "in den Laden"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "der dieb laeuft durch die tuer in den laden",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "ganz",
+     "schnell"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Der Dieb läuft ganz schnell durch das Tor in den Laden hinein.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "des",
+     "ladens"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Dieb läuft durch die Tür des Ladens.",
+    "fehlerart": "Kasus: in tabernam als Genitiv"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "lief"
+    ],
+    "typo": false,
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Der Dieb lief durch die Tür in den Laden.",
+    "fehlerart": "Tempus: Praeteritum statt Praesens"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "hafen"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Der Dieb läuft durch den Hafen in den Laden.",
+    "fehlerart": "Vokabel: porta/portus verwechselt"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "N"
+    ],
+    "falsche_bausteine": [
+     "durch die Türen"
+    ],
+    "baustein_folge": [
+     "der Dieb",
+     "läuft",
+     "durch die Türen",
+     "in den Laden"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Der Dieb läuft durch die Türen in den Laden.",
+    "fehlerart": "Singular/Plural: portam als Plural"
+   }
+  ]
+ },
+ "S1-09": {
+  "stufe": 1,
+  "latein": "Nōs tē audīmus, sed vōs tacētis.",
+  "muster": "Wir hören dich, aber ihr schweigt.",
+  "anzahl_bausteine": 17,
+  "richtige_bausteine": 7,
+  "stoerbausteine": 10,
+  "anzahl_reihenfolgen": 9,
+  "bausteine": [
+   {
+    "rolle": "WIR",
+    "text": "wir",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "HOER",
+    "text": "hören",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DICH",
+    "text": "dich",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ABER",
+    "text": "aber",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ABER",
+    "text": "jedoch",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "IHR",
+    "text": "ihr",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SCHW",
+    "text": "schweigt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "WIR",
+    "text": "uns",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "WIR",
+    "text": "ich",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "HOER",
+    "text": "hörst",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "HOER",
+    "text": "hörte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "DICH",
+    "text": "dir",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "DICH",
+    "text": "du",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "IHR",
+    "text": "euch",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "SCHW",
+    "text": "schweigen",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "SCHW",
+    "text": "schwieg",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "DICH HOER WIR ABER IHR SCHW",
+   "DICH HOER WIR ABER SCHW IHR",
+   "IHR SCHW ABER DICH HOER WIR",
+   "IHR SCHW ABER WIR HOER DICH",
+   "SCHW IHR ABER DICH HOER WIR",
+   "SCHW IHR ABER WIR HOER DICH",
+   "WIR HOER DICH ABER IHR SCHW",
+   "WIR HOER DICH ABER SCHW IHR",
+   "WIR HOER DICH IHR ABER SCHW"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "wir",
+     "hören",
+     "dich",
+     "aber",
+     "ihr",
+     "schweigt"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Wir hören dich, aber ihr schweigt.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "W"
+    ],
+    "falsche_bausteine": [],
+    "baustein_folge": [
+     "ihr",
+     "schweigt",
+     "wir",
+     "aber",
+     "hören",
+     "dich"
+    ],
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Ihr schweigt, wir aber hören dich.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "wir",
+     "hören",
+     "dich",
+     "aber",
+     "ihr",
+     "schweigt"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "wir hoeren dich aber ihr schweigt",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "ganz",
+     "gut",
+     "einfach"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Wir hören dich ganz gut, aber ihr schweigt einfach.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "K",
+     "P"
+    ],
+    "falsche_bausteine": [
+     "du",
+     "hörst",
+     "uns"
+    ],
+    "baustein_folge": [
+     "du",
+     "hörst",
+     "uns",
+     "aber",
+     "ihr",
+     "schweigt"
+    ],
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Du hörst uns, aber ihr schweigt.",
+    "fehlerart": "Subjekt/Objekt (nos/te) vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": true,
+    "fehlercodes": [
+     "P",
+     "T"
+    ],
+    "falsche_bausteine": [
+     "ich",
+     "hörte"
+    ],
+    "baustein_folge": [
+     "ich",
+     "hörte",
+     "dich",
+     "aber",
+     "ihr",
+     "schweigt"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Ich höre dich, aber ihr schweigt.",
+    "fehlerart": "Person: 1. Sg statt 1. Pl"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "sehen"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Wir sehen dich, aber ihr schweigt.",
+    "fehlerart": "Vokabel: audire/videre"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "K"
+    ],
+    "falsche_bausteine": [
+     "euch"
+    ],
+    "baustein_folge": [
+     "wir",
+     "hören",
+     "euch",
+     "aber",
+     "ihr",
+     "schweigt"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Wir hören euch, aber ihr schweigt.",
+    "fehlerart": "dich/euch"
+   }
+  ]
+ },
+ "S2-01": {
+  "stufe": 2,
+  "latein": "Ōrātiō cōnsulis ā multīs cīvibus in forō libenter audītur.",
+  "muster": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gehört.",
+  "anzahl_bausteine": 19,
+  "richtige_bausteine": 9,
+  "stoerbausteine": 10,
+  "anzahl_reihenfolgen": 8,
+  "bausteine": [
+   {
+    "rolle": "RED",
+    "text": "die Rede des Konsuls",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "von vielen Bürgern",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ORT",
+    "text": "auf dem Forum",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ORT",
+    "text": "auf dem Marktplatz",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ADV",
+    "text": "gern",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ADV",
+    "text": "gerne",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "wird",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "gehört",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "angehört",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "RED",
+    "text": "die Reden des Konsuls",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "RED",
+    "text": "die Rede der Konsuln",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "viele Bürger",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "von dem Bürger",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "ORT",
+    "text": "auf das Forum",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "ORT",
+    "text": "auf den Foren",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "wurde",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "werden",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "hörte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "ORT AUX RED ADV VON PP",
+   "ORT AUX RED VON ADV PP",
+   "RED AUX ADV ORT VON PP",
+   "RED AUX ADV VON ORT PP",
+   "RED AUX ORT ADV VON PP",
+   "RED AUX ORT VON ADV PP",
+   "RED AUX VON ADV ORT PP",
+   "RED AUX VON ORT ADV PP"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Rede des Konsuls",
+     "wird",
+     "von vielen Bürgern",
+     "auf dem Forum",
+     "gern",
+     "gehört"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gehört.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "hören",
+     "an"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Viele Bürger hören die Rede des Konsuls auf dem Forum gern an.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Rede des Konsuls",
+     "wird",
+     "von vielen Bürgern",
+     "auf dem Forum",
+     "gerne",
+     "gehört"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "die rede des konsuls wird von vielen buergern auf dem forum gerne gehoert",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "konsul",
+     "ganz",
+     "sehr"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Die Rede von dem Konsul wird auf dem Forum von ganz vielen Bürgern sehr gern angehört.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "konsul",
+     "hört",
+     "vieler"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Konsul hört die Rede vieler Bürger auf dem Forum gern.",
+    "fehlerart": "Subjekt/Objekt vertauscht, Passiv nicht erkannt"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "T"
+    ],
+    "falsche_bausteine": [
+     "wurde"
+    ],
+    "baustein_folge": [
+     "die Rede des Konsuls",
+     "wurde",
+     "von vielen Bürgern",
+     "auf dem Forum",
+     "gern",
+     "gehört"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Die Rede des Konsuls wurde von vielen Bürgern auf dem Forum gern gehört.",
+    "fehlerart": "Tempus: Praeteritum statt Praesens"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "gelobt"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gelobt.",
+    "fehlerart": "Vokabel: audire/laudare"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "einem"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Die Rede des Konsuls wird von einem Bürger auf dem Forum gern gehört.",
+    "fehlerart": "Numerus: multis als Singular"
+   }
+  ]
+ },
+ "S2-02": {
+  "stufe": 2,
+  "latein": "Nūntius clāmāvit hostēs iam ad portās urbis appropinquāre.",
+  "muster": "Der Bote rief, dass die Feinde sich schon den Toren der Stadt näherten.",
+  "anzahl_bausteine": 22,
+  "richtige_bausteine": 11,
+  "stoerbausteine": 11,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "NUN",
+    "text": "der Bote",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "RIEF",
+    "text": "rief",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DASS",
+    "text": "dass",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "die Feinde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SICH",
+    "text": "sich",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ISCH",
+    "text": "schon",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ISCH",
+    "text": "bereits",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "den Toren der Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "den Stadttoren",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NAH",
+    "text": "näherten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NAH",
+    "text": "nähern",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NUN",
+    "text": "die Boten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NUN",
+    "text": "den Boten",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "RIEF",
+    "text": "ruft",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "RIEF",
+    "text": "riefen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "der Feind",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "den Feinden",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "dem Tor der Stadt",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "den Toren der Städte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NAH",
+    "text": "näherte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NAH",
+    "text": "nähert",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "NUN RIEF DASS FEI SICH ISCH TOR NAH",
+   "NUN RIEF DASS FEI SICH TOR ISCH NAH",
+   "NUN RIEF DASS SICH FEI ISCH TOR NAH",
+   "NUN RIEF DASS SICH FEI TOR ISCH NAH"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "der Bote",
+     "rief",
+     "dass",
+     "sich",
+     "die Feinde",
+     "schon",
+     "den Toren der Stadt",
+     "nähern"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Der Bote rief, dass sich die Feinde schon den Toren der Stadt nähern.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "hat",
+     "gerufen"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Der Bote hat gerufen, die Feinde nähern sich schon den Stadttoren.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": true,
+    "baustein_folge": [
+     "der Bote",
+     "rief",
+     "dass",
+     "sich",
+     "die Feinde",
+     "schon",
+     "den Toren der Stadt",
+     "nähern"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "der bote rief das sich die feinde schon den toren der stadt naehern",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "laut"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Der Bote rief laut, dass die Feinde sich schon den Toren der Stadt nähern.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "tore"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Bote rief, die Tore der Stadt nähern sich schon den Feinden.",
+    "fehlerart": "Subjekt/Dativ vertauscht"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "genähert",
+     "haben"
+    ],
+    "typo": false,
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Der Bote rief, dass die Feinde sich schon den Toren der Stadt genähert haben.",
+    "fehlerart": "Zeitverhaeltnis: Vorzeitigkeit statt Gleichzeitigkeit"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "und",
+     "sie"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Der Bote rief die Feinde und sie nähern sich schon den Toren der Stadt.",
+    "fehlerart": "AcI nicht erkannt"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "N"
+    ],
+    "falsche_bausteine": [
+     "dem Tor der Stadt"
+    ],
+    "baustein_folge": [
+     "der Bote",
+     "rief",
+     "dass",
+     "die Feinde",
+     "sich",
+     "schon",
+     "dem Tor der Stadt",
+     "nähern"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Der Bote rief, dass die Feinde sich schon dem Tor der Stadt nähern.",
+    "fehlerart": "Plural/Singular: portas"
+   }
+  ]
+ },
+ "S2-06": {
+  "stufe": 2,
+  "latein": "Urbs ab hostibus oppressa est, sed cīvēs nōn dēspērāvērunt.",
+  "muster": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten nicht.",
+  "anzahl_bausteine": 26,
+  "richtige_bausteine": 14,
+  "stoerbausteine": 12,
+  "anzahl_reihenfolgen": 16,
+  "bausteine": [
+   {
+    "rolle": "STADT",
+    "text": "die Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "wurde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "von den Feinden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "überwältigt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "überfallen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ABER",
+    "text": "aber",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ABER",
+    "text": "jedoch",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "die Bürger",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERZ",
+    "text": "verzweifelten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NICHT",
+    "text": "nicht",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AUXI",
+    "text": "ist",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "WORD",
+    "text": "worden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "HAB",
+    "text": "haben",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VERZP",
+    "text": "verzweifelt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "STADT",
+    "text": "die Städte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "STADT",
+    "text": "der Stadt",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "wird",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "AUX",
+    "text": "wurden",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "von dem Feind",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "VON",
+    "text": "die Feinde",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "PP",
+    "text": "überwältigte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "der Bürger",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "den Bürgern",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "VERZ",
+    "text": "verzweifeln",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VERZ",
+    "text": "verzweifelte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NICHT",
+    "text": "denn",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "STADT AUX VON PP ABER CIV HAB NICHT VERZP",
+   "STADT AUX VON PP ABER CIV VERZ NICHT",
+   "STADT AUX VON PP CIV ABER HAB NICHT VERZP",
+   "STADT AUX VON PP CIV ABER VERZ NICHT",
+   "STADT AUX VON PP CIV HAB NICHT VERZP",
+   "STADT AUX VON PP CIV VERZ ABER NICHT",
+   "STADT AUX VON PP CIV VERZ NICHT",
+   "STADT AUX VON PP CIV VERZ NICHT ABER",
+   "STADT AUXI VON PP WORD ABER CIV HAB NICHT VERZP",
+   "STADT AUXI VON PP WORD ABER CIV VERZ NICHT",
+   "STADT AUXI VON PP WORD CIV ABER HAB NICHT VERZP",
+   "STADT AUXI VON PP WORD CIV ABER VERZ NICHT",
+   "STADT AUXI VON PP WORD CIV HAB NICHT VERZP",
+   "STADT AUXI VON PP WORD CIV VERZ ABER NICHT",
+   "STADT AUXI VON PP WORD CIV VERZ NICHT",
+   "STADT AUXI VON PP WORD CIV VERZ NICHT ABER"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Stadt",
+     "wurde",
+     "von den Feinden",
+     "überwältigt",
+     "aber",
+     "die Bürger",
+     "verzweifelten",
+     "nicht"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten nicht.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "doch",
+     "gaben",
+     "hoffnung",
+     "auf"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Die Feinde haben die Stadt überwältigt, doch die Bürger gaben die Hoffnung nicht auf.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "die Stadt",
+     "wurde",
+     "von den Feinden",
+     "überwältigt",
+     "aber",
+     "die Bürger",
+     "verzweifelten",
+     "nicht"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "die stadt wurde von den feinden ueberwaeltigt aber die buerger verzweifelten nicht",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "unterworfen",
+     "trotzdem"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Die Stadt wurde von den Feinden unterworfen, aber die Bürger haben trotzdem nicht verzweifelt.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Die Feinde wurden von der Stadt überwältigt, aber die Bürger verzweifelten nicht.",
+    "fehlerart": "Subjekt/Agens vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "T"
+    ],
+    "falsche_bausteine": [
+     "wird",
+     "verzweifeln"
+    ],
+    "baustein_folge": [
+     "die Stadt",
+     "wird",
+     "von den Feinden",
+     "überwältigt",
+     "aber",
+     "die Bürger",
+     "verzweifeln",
+     "nicht"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Die Stadt wird von den Feinden überwältigt, aber die Bürger verzweifeln nicht.",
+    "fehlerart": "Tempus: Praesens statt Perfekt/Praeteritum"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "bereiteten",
+     "sich",
+     "vor"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger bereiteten sich nicht vor.",
+    "fehlerart": "Vokabel: desperare/parare"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "W"
+    ],
+    "falsche_bausteine": [],
+    "baustein_folge": [
+     "die Stadt",
+     "wurde",
+     "von den Feinden",
+     "überwältigt",
+     "aber",
+     "die Bürger",
+     "verzweifelten"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten.",
+    "fehlerart": "nicht weggelassen"
+   }
+  ]
+ },
+ "S2-08": {
+  "stufe": 2,
+  "latein": "Postquam nūntius dē victōriā nārrāvit, cīvēs laetī ad templum cucurrērunt.",
+  "muster": "Nachdem der Bote vom Sieg erzählt hatte, rannten die Bürger froh zum Tempel.",
+  "anzahl_bausteine": 24,
+  "richtige_bausteine": 12,
+  "stoerbausteine": 12,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "KONJ",
+    "text": "nachdem",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KONJ",
+    "text": "als",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NUN",
+    "text": "der Bote",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DEV",
+    "text": "vom Sieg",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NARR",
+    "text": "erzählt hatte",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NARR",
+    "text": "berichtet hatte",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "die Bürger",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FROH",
+    "text": "froh",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FROH",
+    "text": "fröhlich",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUM",
+    "text": "zum Tempel",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VPR",
+    "text": "rannten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "VPR",
+    "text": "liefen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NUN",
+    "text": "die Boten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NUN",
+    "text": "den Boten",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "DEV",
+    "text": "vom Sieger",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "DEV",
+    "text": "von den Siegen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "NARR",
+    "text": "erzählte",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NARR",
+    "text": "erzählen",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "der Bürger",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "den Bürgern",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUM",
+    "text": "zur Zeit",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUM",
+    "text": "zu den Tempeln",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "VPR",
+    "text": "rannte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "VPR",
+    "text": "rennen",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "CIV VPR FROH ZUM KONJ NUN DEV NARR",
+   "CIV VPR ZUM FROH KONJ NUN DEV NARR",
+   "KONJ NUN DEV NARR VPR CIV FROH ZUM",
+   "KONJ NUN DEV NARR VPR CIV ZUM FROH"
+  ],
+  "antworten": [
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über"
+    ],
+    "typo": false,
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Nachdem der Bote über den Sieg berichtet hatte, liefen die Bürger froh zum Tempel.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "danach",
+     "glücklichen"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Der Bote erzählte vom Sieg, danach rannten die glücklichen Bürger zum Tempel.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über",
+     "sig",
+     "hat"
+    ],
+    "typo": false,
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "nachdem der bote ueber den sig berichtet hat liefen die buerger froh zum tempel",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über",
+     "etwas",
+     "sind",
+     "voller",
+     "freude",
+     "dem",
+     "gelaufen"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Nachdem der Bote über den Sieg etwas erzählt hatte, sind die Bürger voller Freude zu dem Tempel gelaufen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "dem"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Nachdem der Sieg dem Boten erzählt hatte, liefen die Bürger froh zum Tempel.",
+    "fehlerart": "Subjekt/Objekt vertauscht"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über",
+     "hat",
+     "laufen"
+    ],
+    "typo": false,
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Nachdem der Bote über den Sieg berichtet hat, laufen die Bürger froh zum Tempel.",
+    "fehlerart": "Tempus: Praesens im Hauptsatz"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über",
+     "das",
+     "leben"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Nachdem der Bote über das Leben berichtet hatte, liefen die Bürger froh zum Tempel.",
+    "fehlerart": "Vokabel: victoria/vita"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "über",
+     "lief"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Nachdem der Bote über den Sieg berichtet hatte, lief der Bürger froh zum Tempel.",
+    "fehlerart": "Numerus: Singular statt Plural"
+   }
+  ]
+ },
+ "S3-01": {
+  "stufe": 3,
+  "latein": "Hostibus victīs imperātor cum mīlitibus ad urbem rediit, ut praemium ā senātū peteret.",
+  "muster": "Nachdem die Feinde besiegt worden waren, kehrte der Feldherr mit den Soldaten zur Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "anzahl_bausteine": 34,
+  "richtige_bausteine": 19,
+  "stoerbausteine": 15,
+  "anzahl_reihenfolgen": 12,
+  "bausteine": [
+   {
+    "rolle": "KONJ",
+    "text": "nachdem",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KONJ",
+    "text": "als",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "die Feinde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BES",
+    "text": "besiegt worden waren",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BES",
+    "text": "besiegt wurden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PRP",
+    "text": "nach dem Sieg über die Feinde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "IMP",
+    "text": "der Feldherr",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KEHR",
+    "text": "kehrte",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KEHR",
+    "text": "ging",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CUM",
+    "text": "mit den Soldaten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "zur Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "in die Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUR",
+    "text": "zurück",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "UM",
+    "text": "um",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SEN",
+    "text": "vom Senat",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PRA",
+    "text": "eine Belohnung",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PRA",
+    "text": "die Belohnung",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PET",
+    "text": "zu fordern",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PET",
+    "text": "zu verlangen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "den Feinden",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "BES",
+    "text": "besiegt werden",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "BES",
+    "text": "gesehen worden waren",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "BES",
+    "text": "besiegt hatten",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "IMP",
+    "text": "die Feldherren",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "KEHR",
+    "text": "kehrten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "KEHR",
+    "text": "gab",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "CUM",
+    "text": "mit dem Soldaten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "in der Stadt",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "AD",
+    "text": "zu den Städten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "SEN",
+    "text": "vom Senator",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "SEN",
+    "text": "dem Senat",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "PRA",
+    "text": "die Belohnungen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "PET",
+    "text": "zurückzuverlangen",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "IMP KEHR AD CUM ZUR KONJ FEI BES UM PRA SEN PET",
+   "IMP KEHR AD CUM ZUR KONJ FEI BES UM SEN PRA PET",
+   "IMP KEHR CUM AD ZUR KONJ FEI BES UM PRA SEN PET",
+   "IMP KEHR CUM AD ZUR KONJ FEI BES UM SEN PRA PET",
+   "KONJ FEI BES KEHR IMP AD CUM ZUR UM PRA SEN PET",
+   "KONJ FEI BES KEHR IMP AD CUM ZUR UM SEN PRA PET",
+   "KONJ FEI BES KEHR IMP CUM AD ZUR UM PRA SEN PET",
+   "KONJ FEI BES KEHR IMP CUM AD ZUR UM SEN PRA PET",
+   "PRP KEHR IMP AD CUM ZUR UM PRA SEN PET",
+   "PRP KEHR IMP AD CUM ZUR UM SEN PRA PET",
+   "PRP KEHR IMP CUM AD ZUR UM PRA SEN PET",
+   "PRP KEHR IMP CUM AD ZUR UM SEN PRA PET"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "nach dem Sieg über die Feinde",
+     "kehrte",
+     "der Feldherr",
+     "mit den Soldaten",
+     "in die Stadt",
+     "zurück",
+     "um",
+     "vom Senat",
+     "eine Belohnung",
+     "zu fordern"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Nach dem Sieg über die Feinde kehrte der Feldherr mit den Soldaten in die Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "ist",
+     "seinen",
+     "zurückgekehrt"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Als die Feinde besiegt waren, ist der Feldherr mit seinen Soldaten zur Stadt zurückgekehrt, um vom Senat eine Belohnung zu verlangen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "belohnug"
+    ],
+    "typo": false,
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "nachdem die feinde besiegt waren kehrte der feldherr mit den soldaten in die stadt zurueck um vom senat eine belohnug zu fordern",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "weil",
+     "seinen",
+     "ganzen",
+     "wieder",
+     "dort",
+     "von",
+     "erbitten"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Weil die Feinde besiegt worden waren, kehrte der Feldherr mit seinen ganzen Soldaten wieder zur Stadt zurück, um dort von dem Senat eine Belohnung zu erbitten.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "feldherrn"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Nachdem die Feinde besiegt waren, kehrte der Senat mit den Soldaten zur Stadt zurück, um vom Feldherrn eine Belohnung zu fordern.",
+    "fehlerart": "Subjekt und Agens vertauscht"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [],
+    "typo": false,
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Nachdem die Feinde besiegt waren, kehrten die Feldherren mit den Soldaten in die Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+    "fehlerart": "Numerus: Plural statt Singular"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "besiegten"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Mit den besiegten Feinden kehrte der Feldherr mit den Soldaten zur Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+    "fehlerart": "Abl. abs. nicht erkannt"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "aus"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Nachdem die Feinde besiegt waren, kehrte der Feldherr mit den Soldaten aus der Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+    "fehlerart": "ad/ex: in die/aus der Stadt"
+   }
+  ]
+ },
+ "S3-03": {
+  "stufe": 3,
+  "latein": "Sī nūntius nōn tam sērō ad portās urbis pervēnisset, cīvēs patriam suam servāre potuissent.",
+  "muster": "Wenn der Bote nicht so spät zu den Toren der Stadt gekommen wäre, hätten die Bürger ihre Heimat retten können.",
+  "anzahl_bausteine": 31,
+  "richtige_bausteine": 15,
+  "stoerbausteine": 16,
+  "anzahl_reihenfolgen": 4,
+  "bausteine": [
+   {
+    "rolle": "WENN",
+    "text": "wenn",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "WENN",
+    "text": "falls",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BOTE",
+    "text": "der Bote",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NICHT",
+    "text": "nicht",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SOSP",
+    "text": "so spät",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SOSP",
+    "text": "zu spät",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "zu den Toren der Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "zu den Stadttoren",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "GEK",
+    "text": "gekommen wäre",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "HAET",
+    "text": "hätten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "die Bürger",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PAT",
+    "text": "ihre Heimat",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "PAT",
+    "text": "ihr Vaterland",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "retten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KOENN",
+    "text": "können",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BOTE",
+    "text": "die Boten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "BOTE",
+    "text": "den Boten",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "GEK",
+    "text": "gekommen ist",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "GEK",
+    "text": "gekommen war",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "GEK",
+    "text": "käme",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "HAET",
+    "text": "haben",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "HAET",
+    "text": "hatten",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "CIV",
+    "text": "der Bürger",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "PAT",
+    "text": "seine Heimat",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "PAT",
+    "text": "deine Heimat",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "SERV",
+    "text": "dienen",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "KOENN",
+    "text": "konnten",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "KOENN",
+    "text": "stellen",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "SOSP",
+    "text": "dann",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "zum Tor der Stadt",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "TOR",
+    "text": "zu den Dichtern der Stadt",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "HAET CIV PAT SERV KOENN WENN BOTE NICHT SOSP TOR GEK",
+   "HAET CIV PAT SERV KOENN WENN BOTE TOR NICHT SOSP GEK",
+   "WENN BOTE NICHT SOSP TOR GEK HAET CIV PAT SERV KOENN",
+   "WENN BOTE TOR NICHT SOSP GEK HAET CIV PAT SERV KOENN"
+  ],
+  "antworten": [
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "an",
+     "angekommen"
+    ],
+    "typo": false,
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt angekommen wäre, hätten die Bürger ihr Vaterland retten können.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "bei",
+     "eingetroffen"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Wäre der Bote nicht so spät bei den Stadttoren eingetroffen, hätten die Bürger ihre Heimat retten können.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "an",
+     "angekommen"
+    ],
+    "typo": false,
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "wenn der bote nicht so spaet an den toren der stadt angekommen waere haetten die buerger ihr vaterland retten koennen",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "unglaublich",
+     "an",
+     "angekommen",
+     "eigenes"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Falls der Bote nicht so unglaublich spät an den Toren der Stadt angekommen wäre, dann hätten die Bürger ihr eigenes Vaterland retten können.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "an",
+     "angekommen",
+     "wären",
+     "hätte",
+     "das"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Wenn die Bürger nicht so spät an den Toren der Stadt angekommen wären, hätte der Bote das Vaterland retten können.",
+    "fehlerart": "Subjekt vertauscht"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "an",
+     "ankäme",
+     "könnten"
+    ],
+    "typo": false,
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt ankäme, könnten die Bürger ihr Vaterland retten.",
+    "fehlerart": "Zeitstufe: Irrealis der Gegenwart statt Vergangenheit"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "an",
+     "ankam"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt ankam, konnten die Bürger ihr Vaterland retten.",
+    "fehlerart": "Konjunktiv woertlich als Indikativ"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "früh",
+     "an",
+     "angekommen"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Wenn der Bote nicht so früh an den Toren der Stadt angekommen wäre, hätten die Bürger ihr Vaterland retten können.",
+    "fehlerart": "spaet/frueh"
+   }
+  ]
+ },
+ "S3-08": {
+  "stufe": 3,
+  "latein": "Cōnsul timēbat, nē hostēs urbem ante lūcem expūgnārent, itaque mīlitēs mūrōs custōdīre iūssit.",
+  "muster": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befahl daher den Soldaten, die Mauern zu bewachen.",
+  "anzahl_bausteine": 33,
+  "richtige_bausteine": 17,
+  "stoerbausteine": 16,
+  "anzahl_reihenfolgen": 16,
+  "bausteine": [
+   {
+    "rolle": "CONS",
+    "text": "der Konsul",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FUE",
+    "text": "fürchtete",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DASS",
+    "text": "dass",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "die Feinde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ST",
+    "text": "die Stadt",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "TAG",
+    "text": "vor Tagesanbruch",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KON",
+    "text": "erobern würden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KON",
+    "text": "erobern könnten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KON",
+    "text": "eroberten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "UND",
+    "text": "und",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BEF",
+    "text": "befahl",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DAHER",
+    "text": "daher",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DAHER",
+    "text": "deshalb",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ER",
+    "text": "er",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "SOLD",
+    "text": "den Soldaten",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "MAU",
+    "text": "die Mauern",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "BEW",
+    "text": "zu bewachen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "CONS",
+    "text": "die Konsuln",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "FUE",
+    "text": "fürchtet",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "FUE",
+    "text": "fürchteten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "der Feind",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "ST",
+    "text": "der Stadt",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "ST",
+    "text": "die Städte",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "TAG",
+    "text": "vor dem Gesetz",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "KON",
+    "text": "erobert",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "BEF",
+    "text": "befiehlt",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "BEF",
+    "text": "befahlen",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "ER",
+    "text": "sie",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "SOLD",
+    "text": "die Soldaten",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "SOLD",
+    "text": "dem Soldaten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "MAU",
+    "text": "die Mauer",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "BEW",
+    "text": "bewacht",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "NEGT",
+    "text": "nicht",
+    "ok": false,
+    "fehler": "NEG",
+    "quelle": "auto:NEG",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "CONS FUE DASS FEI ST TAG KON BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON BEF ER DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON DAHER BEF ER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON ER BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON UND BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON UND BEF ER DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON UND DAHER BEF ER SOLD MAU BEW",
+   "CONS FUE DASS FEI ST TAG KON UND ER BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON BEF ER DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON DAHER BEF ER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON ER BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON UND BEF DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON UND BEF ER DAHER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON UND DAHER BEF ER SOLD MAU BEW",
+   "CONS FUE DASS FEI TAG ST KON UND ER BEF DAHER SOLD MAU BEW"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "der Konsul",
+     "fürchtete",
+     "dass",
+     "die Feinde",
+     "die Stadt",
+     "vor Tagesanbruch",
+     "erobern würden",
+     "und",
+     "befahl",
+     "deshalb",
+     "den Soldaten",
+     "die Mauern",
+     "zu bewachen"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "hatte",
+     "angst",
+     "noch",
+     "morgengraün",
+     "einnehmen",
+     "darum"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Der Konsul hatte Angst, dass die Feinde die Stadt noch vor dem Morgengrauen einnehmen könnten, darum befahl er den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "angenommen",
+    "typo": true,
+    "baustein_folge": [
+     "der Konsul",
+     "fürchtete",
+     "dass",
+     "die Feinde",
+     "die Stadt",
+     "vor Tagesanbruch",
+     "erobern würden",
+     "und",
+     "befahl",
+     "deshalb",
+     "den Soldaten",
+     "die Mauern",
+     "zu bewachen"
+    ],
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "der konsul fuerchtete das die feinde die stadt vor tagesanbruch erobern wuerden und befahl deshalb den soldaten die mauern zu bewachen",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "hatte",
+     "ganz",
+     "grosse",
+     "angst",
+     "noch",
+     "licht",
+     "des",
+     "tages",
+     "deswegen"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Der Konsul hatte ganz große Angst, dass die Feinde die Stadt noch vor dem Licht des Tages erobern würden, und deswegen befahl er den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": true,
+    "fehlercodes": [
+     "W"
+    ],
+    "falsche_bausteine": [],
+    "baustein_folge": [
+     "der Konsul",
+     "fürchtete",
+     "dass",
+     "die Stadt",
+     "die Feinde",
+     "vor Tagesanbruch",
+     "erobern würden",
+     "und",
+     "befahl",
+     "deshalb",
+     "den Soldaten",
+     "die Mauern",
+     "zu bewachen"
+    ],
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Konsul fürchtete, dass die Stadt die Feinde vor Tagesanbruch erobern würde, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "Subjekt/Objekt vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "T"
+    ],
+    "falsche_bausteine": [
+     "befiehlt"
+    ],
+    "baustein_folge": [
+     "der Konsul",
+     "fürchtete",
+     "dass",
+     "die Feinde",
+     "die Stadt",
+     "vor Tagesanbruch",
+     "erobern würden",
+     "und",
+     "befiehlt",
+     "deshalb",
+     "den Soldaten",
+     "die Mauern",
+     "zu bewachen"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befiehlt deshalb den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "Tempus: Praesens statt Praeteritum"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "NEG"
+    ],
+    "falsche_bausteine": [
+     "nicht"
+    ],
+    "baustein_folge": [
+     "der Konsul",
+     "fürchtete",
+     "dass",
+     "die Feinde",
+     "die Stadt",
+     "vor Tagesanbruch",
+     "nicht",
+     "erobern würden",
+     "und",
+     "befahl",
+     "deshalb",
+     "den Soldaten",
+     "die Mauern",
+     "zu bewachen"
+    ],
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch nicht erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "ne nach timere als 'dass nicht'"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "nach"
+    ],
+    "typo": false,
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt nach Tagesanbruch erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+    "fehlerart": "vor/nach"
+   }
+  ]
+ },
+ "S3-09": {
+  "stufe": 3,
+  "latein": "Dux sciēbat hostēs mox ad castra ventūrōs esse, itaque quiēscere nōlēbat.",
+  "muster": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte daher nicht ruhen.",
+  "anzahl_bausteine": 29,
+  "richtige_bausteine": 16,
+  "stoerbausteine": 13,
+  "anzahl_reihenfolgen": 16,
+  "bausteine": [
+   {
+    "rolle": "DUX",
+    "text": "der Anführer",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "WUSSTE",
+    "text": "wusste",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DASS",
+    "text": "dass",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "die Feinde",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "MOX",
+    "text": "bald",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUM",
+    "text": "zum Lager",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KOM",
+    "text": "kommen würden",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "KOM",
+    "text": "kämen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "UND",
+    "text": "und",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "WOLLTE",
+    "text": "wollte",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DAHER",
+    "text": "daher",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DAHER",
+    "text": "deshalb",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "ER",
+    "text": "er",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "NICHT",
+    "text": "nicht",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "RUH",
+    "text": "ruhen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "RUH",
+    "text": "ausruhen",
+    "ok": true,
+    "fehler": null,
+    "quelle": "bestand:vorlage",
+    "phase": 1
+   },
+   {
+    "rolle": "DUX",
+    "text": "die Anführer",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "DUX",
+    "text": "den Anführer",
+    "ok": false,
+    "fehler": "K",
+    "quelle": "auto:K",
+    "phase": 1
+   },
+   {
+    "rolle": "DUX",
+    "text": "das Licht",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "WUSSTE",
+    "text": "weiß",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "WUSSTE",
+    "text": "wusste nicht",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "FEI",
+    "text": "der Feind",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "ZUM",
+    "text": "zu den Lagern",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:N",
+    "phase": 1
+   },
+   {
+    "rolle": "KOM",
+    "text": "kamen",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "KOM",
+    "text": "geschehen würden",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "KOM",
+    "text": "finden würden",
+    "ok": false,
+    "fehler": "V",
+    "quelle": "auto:VW",
+    "phase": 1
+   },
+   {
+    "rolle": "WOLLTE",
+    "text": "will",
+    "ok": false,
+    "fehler": "T",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "WOLLTE",
+    "text": "wollten",
+    "ok": false,
+    "fehler": "N",
+    "quelle": "auto:T",
+    "phase": 1
+   },
+   {
+    "rolle": "ER",
+    "text": "sie",
+    "ok": false,
+    "fehler": "P",
+    "quelle": "auto:T",
+    "phase": 1
+   }
+  ],
+  "muster_rollen": [
+   "DUX WUSSTE DASS FEI MOX ZUM KOM DAHER WOLLTE ER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM ER WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM UND DAHER WOLLTE ER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM UND ER WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM UND WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM UND WOLLTE ER DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI MOX ZUM KOM WOLLTE ER DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM DAHER WOLLTE ER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM ER WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM UND DAHER WOLLTE ER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM UND ER WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM UND WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM UND WOLLTE ER DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM WOLLTE DAHER NICHT RUH",
+   "DUX WUSSTE DASS FEI ZUM MOX KOM WOLLTE ER DAHER NICHT RUH"
+  ],
+  "antworten": [
+   {
+    "status": "angenommen",
+    "typo": false,
+    "baustein_folge": [
+     "der Anführer",
+     "wusste",
+     "dass",
+     "die Feinde",
+     "bald",
+     "zum Lager",
+     "kommen würden",
+     "und",
+     "wollte",
+     "deshalb",
+     "nicht",
+     "ruhen"
+    ],
+    "typ": "r1",
+    "soll": "richtig",
+    "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte deshalb nicht ruhen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "weil",
+     "ins",
+     "sich"
+    ],
+    "typo": false,
+    "typ": "r2",
+    "soll": "richtig",
+    "antwort": "Weil der Anführer wusste, dass bald die Feinde ins Lager kommen, wollte er sich nicht ausruhen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [],
+    "typo": false,
+    "typ": "r3",
+    "soll": "richtig",
+    "antwort": "der anfuehrer wusste das die feinde bald zum lager kommen wuerden und wollte deshalb nicht ruhen",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "ganz",
+     "genau",
+     "in",
+     "kürze",
+     "werden",
+     "deswegen",
+     "einfach"
+    ],
+    "typo": false,
+    "typ": "r4",
+    "soll": "richtig",
+    "antwort": "Der Anführer wusste ganz genau, dass die Feinde in Kürze zum Lager kommen werden, deswegen wollte er einfach nicht ausruhen.",
+    "fehlerart": "-"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "feinden",
+     "würde"
+    ],
+    "typo": false,
+    "typ": "f1",
+    "soll": "falsch",
+    "antwort": "Der Anführer wusste, dass das Lager bald zu den Feinden kommen würde, und wollte deshalb nicht ruhen.",
+    "fehlerart": "Subjekt/Ziel vertauscht"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "T"
+    ],
+    "falsche_bausteine": [
+     "will"
+    ],
+    "baustein_folge": [
+     "der Anführer",
+     "wusste",
+     "dass",
+     "die Feinde",
+     "bald",
+     "zum Lager",
+     "kommen würden",
+     "und",
+     "will",
+     "deshalb",
+     "nicht",
+     "ruhen"
+    ],
+    "typ": "f2",
+    "soll": "falsch",
+    "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und will deshalb nicht ruhen.",
+    "fehlerart": "Tempus: Praesens statt Imperfekt"
+   },
+   {
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "gekommen",
+     "waren"
+    ],
+    "typo": false,
+    "typ": "f3",
+    "soll": "falsch",
+    "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager gekommen waren, und wollte deshalb nicht ruhen.",
+    "fehlerart": "Part. Futur im AcI nicht erkannt (Vorzeitigkeit)"
+   },
+   {
+    "status": "abgelehnt",
+    "typo": false,
+    "fehlercodes": [
+     "W"
+    ],
+    "falsche_bausteine": [],
+    "baustein_folge": [
+     "der Anführer",
+     "wusste",
+     "dass",
+     "die Feinde",
+     "bald",
+     "zum Lager",
+     "kommen würden",
+     "und",
+     "wollte",
+     "deshalb",
+     "ruhen"
+    ],
+    "typ": "f4",
+    "soll": "falsch",
+    "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte deshalb ruhen.",
+    "fehlerart": "nicht weggelassen"
+   }
+  ]
+ }
+}

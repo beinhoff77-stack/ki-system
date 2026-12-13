@@ -1,0 +1,236 @@
+L26-G1F-1 [erk] Substantive der e-Deklination an Nom. Sg. -ēs / Gen. Sg. -eī erkennen und ihr (meist feminines) Genus kennen
+L26-G1F-2 [bil] alle Kasusformen von rēs bilden
+L26-G1F-3 [erk] mehrdeutige Formen (rēs, reī, rēbus) über Kontext und Prädikat bestimmen
+L26-G1F-4 [ueb] Kasus entsprechend seiner Satzfunktion wiedergeben
+L26-G2F-1 [erk] u-Deklination an Nom. -us / Gen. -ūs erkennen, auch von o- und kons. Deklination mit -us unterscheiden (Genitiv lernen)
+L26-G2F-2 [bil] alle Formen von vultus bilden; Sonderformen von domus
+L26-G2F-3 [ueb] Mehrdeutige Kasus im Satz auflösen
+L26-GESCHAFFT-1 [erk] die fünf Deklinationen an Nominativ- und Genitivendung unterscheiden
+L27-G1Sa-1 [erk] Aktiv und Passiv unterscheiden; Genus Verbi benennen
+L27-G1Sa-2 [bil] Eine Person als Urheber mit ā oder ab anschließen
+L27-G1Sa-3 [ueb] Passiven Vorgang und etwaigen Urheber zusammen wiedergeben
+L27-G1F-1 [erk] Präsens-Passiv-Formen an den Personalendungen -(o)r, -ris, -tur, -mur, -minī, -ntur erkennen
+L27-G1F-2 [bil] Präsens Passiv und Infinitiv Präsens Passiv in allen Konjugationen bilden
+L27-G1F-3 [ueb] Präsens Passiv mit 'werden' + Partizip II wiedergeben
+L27-G1Sb-1 [erk] Urheber beim Passiv an ā/ab + Abl. erkennen
+L27-G1Sb-2 [ueb] Passivsätze mit Urheber mit 'von' wiedergeben
+L27-G2F-1 [erk] Imperfekt Passiv (-bā-/-ēbā-) und Futur I Passiv (-b-/-bi-/-bu-, -a-/-ē-) an den Tempuszeichen erkennen und von Präsens Passiv unt
+L27-G2F-2 [bil] Imperfekt Passiv und Futur I Passiv in allen Konjugationen bilden
+L27-G2F-3 [ueb] Passivformen mit 'wurde' bzw. 'werde ... werden' übersetzen
+L27-GESCHAFFT-1 [erk] Aktiv- von Passivformen an den Personalendungen unterscheiden
+L28-G1F-1 [erk] Formen von hic, haec, hoc erkennen, mehrdeutige Formen (hoc/hōc, haec) über Kontext klären
+L28-G1F-2 [bil] alle Formen von hic, haec, hoc bilden
+L28-G1F-3 [ueb] Je nach Bezug mit dieser, diese oder dieses wiedergeben
+L28-G2F-1 [erk] Formen von ille, illa, illud erkennen
+L28-G2F-2 [bil] alle Formen von ille, illa, illud bilden
+L28-G2F-3 [ueb] Je nach Bezug mit jener, jene oder jenes wiedergeben
+L28-G2S-1 [ueb] hic mit 'dieser/folgender' (nah oder vorausweisend), ille mit 'jener' (fern, bekannt/berühmt) wiedergeben; bei Wiederaufnahme hic 
+L28-G2S-2 [erk] Die Verweisrichtung und den Bezug aus dem Kontext ermitteln
+L28-G2S-3 [bil] Für einen gegebenen Bezug das passende Pronomen einsetzen
+L28-G+S-1 [ueb] Passivformen bei passenden Verben reflexiv mit 'sich' übersetzen (fallī, movērī, vertī, terrērī)
+L28-G+S-2 [erk] Eine sinnvolle reflexive Wiedergabe erkennen
+L28-G+S-3 [bil] Eine deutsche reflexive Aussage zum lateinischen Satz formulieren
+L29-G1S-1 [erk] Prädikativum (Substantiv oder Adjektiv) erkennen und vom Attribut unterscheiden
+L29-G1S-2 [ueb] Prädikativum mit 'als' (Substantiv) bzw. adverbial (Adjektiv) wiedergeben
+L29-G1S-3 [bil] Ein Prädikativum kongruent an Subjekt oder Objekt anschließen
+L29-G2F-1 [erk] zusammengesetzte Zahlwörter 11–2000 an den Bausteinen -decim, -gintā, -centī/-gentī erkennen
+L29-G2F-2 [bil] Kardinal- und Ordinalzahlen 11–2000 bilden
+L29-G2F-3 [ueb] Zahlen übersetzen; mille/mīlia richtig deklinieren
+L30-G1F-1 [erk] das PPP an -tus/-ta/-tum erkennen und auf Stammformen zurückführen
+L30-G1F-2 [bil] das PPP regelmäßiger Verben bilden; unregelmäßige PPP aus den Stammformen lernen
+L30-G1F-3 [ueb] das PPP mit deutschem Partizip II wiedergeben
+L30-G2F-1 [erk] Perfekt, Plusquamperfekt und Futur II Passiv an PPP + Form von esse erkennen; Tempus über das Tempus von esse bestimmen
+L30-G2F-2 [bil] Perfekt, Plusquamperfekt und Futur II Passiv bilden
+L30-G2F-3 [ueb] mit 'bin/wurde ... worden', 'war ... worden', 'werde ... worden sein' wiedergeben
+L30-GESCHAFFT-1 [erk] Passivtempora nach Bildung mit Präsensstamm bzw. PPP einordnen
+L31-G1F-1 [erk] Infinitiv Perfekt Passiv (PPP + esse) erkennen
+L31-G1F-2 [bil] Infinitiv Perfekt Passiv bilden
+L31-G1F-3 [ueb] mit 'gerufen worden sein' wiedergeben; Vorzeitigkeit beachten
+L31-G1S-1 [erk] Mehrdeutigkeit von Subjekts- und Objektsakkusativ im AcI erkennen und über den Infinitiv Passiv eindeutig machen
+L31-G1S-2 [ueb] AcI mit Infinitiv Passiv passivisch oder aktivisch übersetzen
+L31-G1S-3 [bil] Einen mehrdeutigen aktiven AcI passiv umformen
+L31-GESCHAFFT-1 [erk] Infinitiv-Formen und ihr Zeitverhältnis im AcI zuordnen
+L31-G2F-1 [erk] einendige Adjektive dīves, pauper, vetus und die drei abweichenden Formen (Abl. Sg. -e, Nom. Pl. n -a, Gen. Pl. -um) erkennen
+L31-G2F-2 [bil] Formen von dīves bilden
+L31-G2F-3 [ueb] Adjektiv und Bezugswort zusammen übersetzen
+L32-G1S-1 [erk] PPP als Participium coniunctum (ohne esse) erkennen und vom Passiv-Tempus unterscheiden; Bezugswort bestimmen
+L32-G1S-2 [ueb] attributives PC wörtlich oder als Relativsatz wiedergeben, Vorzeitigkeit beachten
+L32-G1S-3 [bil] Das Partizip zum Prädikat eines Relativsatzes umformen
+L32-G2S-1 [erk] PC als Adverbiale erkennen; temporale und kausale Sinnrichtung bestimmen; PC ohne direktes Bezugswort erkennen
+L32-G2S-2 [ueb] PC als Adverbialsatz mit passender Subjunktion (nachdem/als, weil) übersetzen; PC-Bonbon-Verfahren anwenden
+L32-G2S-3 [bil] Einen Adverbialsatz mit passender Subjunktion formulieren
+L32-GESCHAFFT-1 [ueb] PC in sieben Schritten (PC-Bonbon) übersetzen
+L33-G1F-1 [erk] PPA am Signal -nt- (Nom. Sg. -ns) erkennen
+L33-G1F-2 [bil] PPA aller Konjugationen inkl. Bindevokal -e- und Sonderkonjugationen bilden
+L33-G1F-3 [ueb] PPA mit deutschem Partizip I wiedergeben
+L33-G1S-1 [erk] PPA als attributives PC erkennen
+L33-G1S-2 [ueb] wörtlich oder mit Relativsatz übersetzen; Gleichzeitigkeit ausdrücken
+L33-G1S-3 [bil] Aus dem PPA einen Relativsatz bilden
+L33-G2S-1 [erk] PPA als adverbiales PC erkennen; temporale und kausale Sinnrichtung unterscheiden
+L33-G2S-2 [ueb] PPA als Adverbialsatz mit 'während/als' (temporal) bzw. 'weil' (kausal) übersetzen
+L33-G2S-3 [bil] Einen passenden Adverbialsatz bilden
+L34-G1S-1 [erk] konzessive und modale Sinnrichtung eines adverbialen PC erkennen (tamen als Signal)
+L34-G1S-2 [ueb] PC konzessiv mit 'obwohl' bzw. modal mit 'indem/dadurch dass' übersetzen
+L34-G1S-3 [bil] Eine passende deutsche Subjunktion einsetzen
+L34-G2S-1 [ueb] adverbiales PC außer als Adverbialsatz auch als Beiordnung (Hauptsatz + 'und' + Adverb) und als Präpositionalausdruck übersetzen; 
+L34-G2S-2 [erk] Passende deutsche Satzform aus dem Kontext ermitteln
+L34-G2S-3 [bil] PC als Beiordnung oder Präpositionalgruppe formulieren
+L34-GESCHAFFT-1 [ueb] für jede Sinnrichtung die passende Subjunktion, das passende Adverb und die passende Präposition wählen
+L35-WHF-1 [erk] Tempus und Genus einer Verbform an Tempuszeichen und Personalendung erkennen
+L35-WHF-2 [bil] Verbformen nach dem Bausteinprinzip in allen Tempora bilden
+L35-WHF-3 [ueb] Verbformen mit der passenden deutschen Form übersetzen
+L35-GS-1 [erk] Subjekts- und Objektsgenitiv bei Substantiven der Empfindung unterscheiden
+L35-GS-2 [ueb] Subjektsgenitiv mit Genitivattribut, Objektsgenitiv mit Präpositionalausdruck übersetzen
+L35-GS-3 [bil] Die passende deutsche Ergänzung formulieren
+L36-G1S-1 [erk] Irrealis der Gegenwart (Konjunktiv Imperfekt im Bedingungsgefüge) erkennen
+L36-G1S-2 [ueb] mit 'würde' bzw. Konjunktiv II der Gegenwart übersetzen
+L36-G1S-3 [bil] Einen Bedingungssatz mit Konjunktiv Imperfekt bilden
+L36-G1F-1 [erk] Konjunktiv Imperfekt am Moduszeichen -re- erkennen
+L36-G1F-2 [bil] Konjunktiv Imperfekt aller Konjugationen und Sonderkonjugationen (Inf. Präs. Akt. + Personalendung) bilden
+L36-G1F-3 [ueb] mit 'würde' oder Konjunktiv II übersetzen
+L36-G2S-1 [erk] Irrealis der Vergangenheit (Konj. Plqupf.) und kombinierte Irrealis-Sätze erkennen
+L36-G2S-2 [ueb] mit Konjunktiv II der Vergangenheit ('hätte/wäre') übersetzen; Kombination Konj. Imperf./Plqupf. wiedergeben
+L36-G2S-3 [bil] Bedingungs- und Folgesatz in der unwirklichen Vergangenheit formulieren
+L36-G2F-1 [erk] Konjunktiv Plusquamperfekt Aktiv/Passiv am Moduszeichen -isse- bzw. PPP + essem erkennen; Modi Indikativ, Imperativ, Konjunktiv un
+L36-G2F-2 [bil] Konjunktiv Plusquamperfekt Aktiv (Inf. Perf. Akt. + Personalendung) und Passiv (PPP + Konj. Imperf. von esse) bilden
+L36-G2F-3 [ueb] mit 'hätte/wäre (... worden)' übersetzen
+L37-G1S-1 [erk] temporale cum-Sätze und ihre Bedeutungen (immer wenn, als, als plötzlich, sobald) erkennen; ubī/ut (prīmum) als 'sobald' erkennen
+L37-G1S-2 [ueb] cum temporal je nach Kontext übersetzen; lat. Perfekt im Nebensatz bei Vergangenheit im Hauptsatz mit Plusquamperfekt wiedergeben
+L37-G1S-3 [bil] Passende Subjunktion und Zeitform einsetzen
+L37-G2S-1 [erk] quod kausal ('weil') und faktisch ('dass') unterscheiden, auch vom Relativpronomen
+L37-G2S-2 [ueb] quod je nach Funktion mit 'weil' oder 'dass' übersetzen
+L37-G2S-3 [bil] Den Nebensatz als Begründung oder Sachverhalt anschließen
+L37-GESCHAFFT-1 [erk] Subjunktionen den vier Sinnrichtungen zuordnen
+L37-GESCHAFFT-2 [ueb] Subjunktionen richtig übersetzen
+L38-G1S-1 [erk] ut und nē mit Konjunktiv im Nebensatz erkennen und die Sinnrichtung (Wunsch/Aufforderung, final, konsekutiv) bestimmen
+L38-G1S-2 [ueb] ut-/nē-Sätze mit dass, damit, um ... zu, sollen bzw. (so)dass (nicht) übersetzen; konsekutives „nicht“ als ut nōn
+L38-G1S-3 [bil] Die jeweilige affirmative oder negative Verbindung wählen
+L38-GESCHAFFTa-1 [erk] die unterschiedlichen Verwendungen von ut unterscheiden
+L38-G2S-1 [erk] nē nach Verben des Fürchtens, Achtgebens, Hinderns und Abhaltens als „dass“ erkennen
+L38-G2S-2 [ueb] solche nē-Sätze ohne Verneinung mit „dass“ übersetzen
+L38-G2S-3 [bil] Einen abhängigen Satz mit nē und Konjunktiv anschließen
+L38-GESCHAFFTb-1 [erk] die Verwendungen von ne/nē unterscheiden
+L39-G1S-1 [erk] cum mit Konjunktiv vom cum mit Indikativ unterscheiden (Modus beachten)
+L39-G1S-2 [erk] die Sinnrichtung (temporal, kausal, konzessiv, adversativ) bestimmen
+L39-G1S-3 [ueb] cum-Sätze mit Konjunktiv passend mit Indikativ im Deutschen übersetzen
+L39-G1S-4 [bil] Den passenden deutschen Nebensatz bilden
+L39-G2S-1 [erk] cum als Präposition (mit Ablativ) oder Subjunktion (mit Indikativ/Konjunktiv) erkennen
+L39-G2S-2 [ueb] cum je nach Funktion und Modus richtig übersetzen
+L39-G2S-3 [bil] Die passende Wortgruppe oder Nebensatzstruktur wählen
+L40-G1S-1 [erk] ipse, ipsa, ipsum als hervorhebendes Demonstrativpronomen erkennen
+L40-G1S-2 [ueb] ipse je nach Zusammenhang mit selbst, genau/gerade dieser, unmittelbar, persönlich wiedergeben
+L40-G1S-3 [bil] Ipse zur Hervorhebung eines Bezugsworts einsetzen
+L40-G1F-1 [erk] Formen von ipse bestimmen
+L40-G1F-2 [bil] ipse, ipsa, ipsum in allen Kasus und Genera deklinieren (wie ille, illa, illud; Nom./Akk. Sg. n auf -um)
+L40-G1F-3 [ueb] Bezug und Hervorhebung wiedergeben
+L40-G2S-1 [erk] doppelten Akkusativ (Objekt + Prädikatsnomen) und doppelten Nominativ im Passiv erkennen
+L40-G2S-2 [ueb] Verben mit doppeltem Akkusativ passend (machen zu, nennen als, halten für, sich erweisen) übersetzen
+L40-G2S-3 [bil] Die Konstruktion ins Passiv umformen
+L41-G1F-1 [erk] Formen von īdem, eadem, idem erkennen; īdem ac = derselbe wie
+L41-G1F-2 [bil] īdem aus is, ea, id + -dem bilden (m vor -dem zu n)
+L41-G1F-3 [ueb] īdem als „derselbe“ bzw. bei Gegensatz als „aber auch, trotzdem“ übersetzen
+L41-G2S-1 [erk] Akkusativ der Richtung, Ablativ des Ortes, Lokativ und Ablativ des Ausgangspunktes erkennen
+L41-G2S-2 [bil] Ortsangaben bei Städtenamen und Ländernamen mit/ohne Präposition bilden; Lokativ der a-/o-Deklination (-ae/-ī)
+L41-G2S-3 [ueb] Ortsangaben mit Wohin/Wo/Woher übersetzen
+L42-G1S-1 [erk] Dativ des Vorteils/Nachteils erkennen (Frage „Wofür?“)
+L42-G1S-2 [ueb] Dativ des Vorteils in der Regel mit „für“ übersetzen
+L42-G1S-3 [bil] Eine solche Person oder Sache im Dativ anschließen
+L42-G2S-1 [erk] Dativ des Zwecks (Frage „Wozu?“) erkennen, auch zusammen mit Dativ des Vorteils
+L42-G2S-2 [ueb] Wendungen wie gaudiō/honōrī/auxiliō/odiō/cūrae/cordī esse, crīminī/vitiō dare, auxiliō venīre usw. frei übersetzen
+L42-G2S-3 [bil] Beide in einer passenden Wendung kombinieren
+L42-G3S-1 [erk] transitive und intransitive Verben unterscheiden; Verben mit Dativ erkennen
+L42-G3S-2 [ueb] prōspicere, prōvidēre, cōnsulere, temperāre je nach Kasus richtig übersetzen
+L42-G3S-3 [bil] Den passenden Kasus zur gewählten Bedeutung einsetzen
+L43-WHF-1 [erk] PPA (Signal -ns/-nt-, Gleichzeitigkeit) und PPP (Endung -tus/-ta/-tum bzw. -sus, Vorzeitigkeit) erkennen
+L43-WHF-2 [bil] PPP aus Präsensstamm + -tus (e-Konj.: ē -> i) bzw. aus den Stammformen bilden
+L43-WHF-3 [ueb] Aktiv und Passiv sowie Zeitverhältnis beachten
+L43-WHS-1 [erk] Partizip und Bezugswort eines PC (KNG) bestimmen; Sinnrichtung temporal/kausal/konzessiv/modal erkennen
+L43-WHS-2 [ueb] PC als Adverbialsatz, Beiordnung oder Präpositionalausdruck übersetzen und dabei Zeitverhältnis (PPA gleichzeitig, PPP vorzeitig) 
+L43-WHS-3 [bil] Eine der drei Satzformen bilden
+L43-GS-1 [erk] Abl. abs. (Substantiv/Pronomen + Partizip im Ablativ, nicht Satzteil) erkennen und vom PC abgrenzen
+L43-GS-2 [ueb] Abl. abs. als Adverbialsatz mit passender Sinnrichtung und richtigem Zeitverhältnis übersetzen (nie wörtlich oder als Relativsatz)
+L43-GS-3 [bil] Ablativgruppe als Adverbialsatz auflösen
+L44-G1S-1 [erk] Abl. abs. als Präpositionalausdruck wiedergebbar erkennen
+L44-G1S-2 [ueb] Abl. abs. mit passender Präposition und Sinnrichtung als Präpositionalausdruck übersetzen
+L44-G1S-3 [bil] Partizipialvorgang nominalisieren
+L44-G2S-1 [erk] nominalen Abl. abs. (Substantiv + Substantiv/Adjektiv im Ablativ, esse-Partizip gedacht) erkennen
+L44-G2S-2 [ueb] nominalen Abl. abs. meist als Präpositionalausdruck übersetzen; Wendungen wie duce, rēge, auctōre, vīvā, invītō kennen
+L44-G2S-3 [bil] Einen Nebensatz mit sein oder eine Präpositionalgruppe formulieren
+L44-GESCHAFFT-1 [erk] PC (Attribut/Adverbiale) und Abl. abs. unterscheiden
+L44-GESCHAFFT-2 [ueb] PC und Abl. abs. mit den passenden Übersetzungsmöglichkeiten wiedergeben
+L45-G1S-1 [erk] Konjunktiv Präsens im Nebensatz erkennen
+L45-G1S-2 [ueb] Konjunktiv Präsens im Nebensatz meist mit Indikativ übersetzen; Gleichzeitigkeit beachten
+L45-G1S-3 [bil] Konjunktiv Präsens in einem passenden Nebensatz einsetzen
+L45-G1F-1 [erk] Konjunktiv Präsens am Moduszeichen -ā- (a-Konj.: -ē-) erkennen und vom Futur I abgrenzen
+L45-G1F-2 [bil] Konjunktiv Präsens Aktiv und Passiv aller Konjugationen sowie von esse, posse, velle, nōlle, mālle, īre bilden
+L45-G1F-3 [ueb] Mehrdeutige Formen im Satz deuten
+L45-G2Sa-1 [erk] Konjunktiv Perfekt im Nebensatz erkennen
+L45-G2Sa-2 [ueb] Konjunktiv Perfekt im Nebensatz meist mit Indikativ übersetzen; Vorzeitigkeit beachten
+L45-G2Sa-3 [bil] Das passende Nebensatztempus auswählen
+L45-G2F-1 [erk] Konjunktiv Perfekt Aktiv am Moduszeichen -eri- erkennen; Abgrenzung zum Futur II (nur 1. P. Sg. verschieden)
+L45-G2F-2 [bil] Konjunktiv Perfekt Aktiv (Perfektstamm + -eri- + Endung) und Passiv (PPP + Konj. Präs. von esse) bilden, auch von Sonderkonjugatio
+L45-G2F-3 [ueb] Tempus und Modus aus Form und Zusammenhang erschließen
+L45-GESCHAFFT-1 [erk] alle Konjunktiv-Tempora Aktiv und Passiv erkennen und eine Verbform nach Person, Numerus, Modus, Tempus, Genus Verbi vollständig b
+L45-G2Sb-1 [erk] Zeitverhältnis (gleichzeitig/vorzeitig) des Konjunktivs im Nebensatz aus der Zeitenfolge bestimmen
+L45-G2Sb-2 [ueb] Konjunktiv im Nebensatz mit richtigem Zeitverhältnis wiedergeben
+L46-G1F-1 [erk] Formen von iste, ista, istud erkennen
+L46-G1F-2 [bil] iste wie ille, illa, illud deklinieren
+L46-G1F-3 [ueb] iste als „dieser (hier)“ oder abwertend als „dieser (Kerl) da“ übersetzen
+L46-G2S-1 [erk] Adjektive mit Genitiv (cōnscius, cupidus, īgnārus, memor) erkennen
+L46-G2S-2 [ueb] diese Adjektive samt Genitiv richtig übersetzen
+L46-G2S-3 [bil] Adjektiv und Genitivergänzung verbinden
+L47-G1S-1 [erk] substantivischen und adjektivischen Gebrauch der Interrogativpronomina unterscheiden
+L47-G1S-2 [ueb] Interrogativpronomina mit wer/was bzw. welcher übersetzen
+L47-G1S-3 [bil] Einen Fragesatz mit oder ohne Bezugsnomen bilden
+L47-G1F-1 [erk] substantivisches (quis, quid) und adjektivisches (quī, quae, quod) Interrogativpronomen erkennen
+L47-G1F-2 [bil] die Formen des substantivischen Interrogativpronomens (nur Sg.) kennen; adjektivisch wie das Relativpronomen
+L47-G1F-3 [ueb] quis/quid mit wer/was, quī/quae/quod mit welcher/welche/welches übersetzen
+L47-G2S-1 [erk] indirekte Fragesätze (Wortfrage, Satzfrage, Wahlfrage) und ihre Einleitungswörter erkennen
+L47-G2S-2 [ueb] indirekte Fragesätze mit Konjunktiv im Lateinischen, mit Indikativ/Konjunktiv im Deutschen übersetzen (wo, ob, ob ... oder)
+L47-G2S-3 [bil] Fragewort, Partikel und Konjunktiv passend kombinieren
+L48-WH1S-1 [erk] Nebensätze mit Konjunktiv (cum-, ut-, nē-Sätze, indirekte Fragesätze) erkennen und ihre Sinnrichtung bestimmen
+L48-WH1S-2 [ueb] diese Nebensätze passend übersetzen
+L48-WH1S-3 [bil] Passenden Nebensatzanschluss wählen
+L48-WH2F-1 [erk] Zeit und Modus der Formen der kons. und kons. (ī) Konjugation am Signal erkennen; kurzes ĕ (Präs.) von langem ē (Fut. I) untersche
+L48-WH2F-2 [bil] Formen des Präsensstamms (Präs., Imperf., Fut. I, Konj.) bilden; Stammformen als Grundlage für Perfektstamm und PPP verwenden
+L48-WH2F-3 [ueb] Mehrdeutigkeit mithilfe des Kontexts auflösen
+L49-G1F-1 [erk] Formen von ferre (fers, fert, fertis, ferre, tulī, lātus usw.) und seiner Komposita erkennen
+L49-G1F-2 [bil] ferre in den Tempora des Präsens- und Perfektstamms bilden (Formen auf r/s/t ohne Bindevokal)
+L49-G1F-3 [ueb] Tragen, bringen oder ertragen je nach Kontext wählen
+L49-G2F-1 [erk] einsilbige Imperative dīc, dūc, fac, fer erkennen
+L49-G2F-2 [bil] Imperativ Sg. und Pl. von dīcere, dūcere, facere, ferre bilden (Pl. ferte!)
+L49-G2F-3 [ueb] Den Befehl entsprechend dem Numerus wiedergeben
+L50-WH1F-1 [erk] Deklination (a-/o- oder kons.) und Endigkeit eines Adjektivs an der Lernform erkennen
+L50-WH1F-2 [bil] Abl. Sg. der kons. Adjektive meist auf -ī bilden
+L50-WH1F-3 [ueb] Adjektiv beim richtigen Bezugswort übersetzen
+L50-WH2F-1 [erk] Deklination und Genus eines Substantivs an der Lernform (Nom. + Gen.) erkennen
+L50-WH2F-2 [bil] Aus dem Stamm die passende Kasusform bilden
+L50-WH2F-3 [ueb] Die Aufgabe des Kasus im Satz wiedergeben
+L50-WH2S-1 [erk] Bezugswort und Kongruenz (KNG) eines Adjektivs erkennen
+L50-WH2S-2 [ueb] Adjektive KNG-kongruent zum Bezugswort zuordnen und übersetzen
+L50-WH2S-3 [bil] Ein Adjektiv aus einer anderen Deklination korrekt angleichen
+L26-W [W] Lernwörter und Wendungen der Lektion n=35
+L27-W [W] Lernwörter und Wendungen der Lektion n=26
+L28-W [W] Lernwörter und Wendungen der Lektion n=28
+L29-W [W] Lernwörter und Wendungen der Lektion n=26
+L30-W [W] Lernwörter und Wendungen der Lektion n=19
+L31-W [W] Lernwörter und Wendungen der Lektion n=19
+L32-W [W] Lernwörter und Wendungen der Lektion n=20
+L33-W [W] Lernwörter und Wendungen der Lektion n=21
+L34-W [W] Lernwörter und Wendungen der Lektion n=26
+L35-W [W] Lernwörter und Wendungen der Lektion n=23
+L36-W [W] Lernwörter und Wendungen der Lektion n=22
+L37-W [W] Lernwörter und Wendungen der Lektion n=30
+L38-W [W] Lernwörter und Wendungen der Lektion n=25
+L39-W [W] Lernwörter und Wendungen der Lektion n=22
+L40-W [W] Lernwörter und Wendungen der Lektion n=31
+L41-W [W] Lernwörter und Wendungen der Lektion n=27
+L42-W [W] Lernwörter und Wendungen der Lektion n=19
+L43-W [W] Lernwörter und Wendungen der Lektion n=22
+L44-W [W] Lernwörter und Wendungen der Lektion n=18
+L45-W [W] Lernwörter und Wendungen der Lektion n=13
+L46-W [W] Lernwörter und Wendungen der Lektion n=23
+L47-W [W] Lernwörter und Wendungen der Lektion n=31
+L48-W [W] Lernwörter und Wendungen der Lektion n=17
+L49-W [W] Lernwörter und Wendungen der Lektion n=26
+L50-W [W] Lernwörter und Wendungen der Lektion n=19

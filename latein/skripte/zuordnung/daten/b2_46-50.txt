@@ -1,0 +1,37 @@
+L46-01|W|wbi|h|Fremdwörter, Wortschatz.
+L46-02|W,G1F-2|fb|h|Formen von iste bilden.
+L46-03|G1F-1,@41:G1F-1|fe|m|Formen von ire, iste, idem unterscheiden.
+L46-04|G1F-3,G1F-1|ul|h|iste abwertend übersetzen.
+L46-05|W,G2S-2|ul|h|Wendungen mit Genitiv.
+L46-06|G1F-3,G2S-2|ul|m|Text mit iste und Genitiv.
+L46-07||ks|n|Sachwissen Caesar.
+L47-01|W|wa|h|Synonyme und Antonyme.
+L47-02|G1F-1,G1S-1|fe|h|Fragepronomina bestimmen.
+L47-03|G1F-3,G1S-2|ul|h|Fragesätze mit quis.
+L47-04|G1S-1,@B1L12:G1S-1|sa|m|Relativ-/Interrogativpronomen unterscheiden.
+L47-05|G2S-1,G2S-2|ul|h|Indirekte Fragesätze.
+L47-06|G2S-1,G2S-2|ul|h|Fragewörter und indirekte Fragen.
+L47-07|G2S-3,G2S-2|fb|h|Indirekte Fragesätze bilden.
+L47-08||tv|n|Charakterisierung, Textverständnis.
+L48-01|W|wbi|h|Komposita.
+L48-02|WH2F-1,WH2F-3|ul|h|ne/ut übersetzen.
+L48-03|WH1S-1,WH1S-2|sa|h|cum-Sätze, Modus bestimmen.
+L48-04|WH2F-1,WH2F-2|fe|h|kons. Konjugation Formen.
+L48-05|WH1S-2,WH2F-1|ul|m|Konjunktiv im Text.
+L48-06|WH1S-2|tv|m|Textverständnis mit Konjunktivsätzen.
+L48-07|W|wbi|h|Komposita von iacere erschließen.
+L49-01|W,G1F-1|wbi|h|Fremdwörter aus ferre-Komposita.
+L49-02|W,G1F-3|ul|h|Komposita von ferre.
+L49-03|G1F-1,G1F-3|fe|h|Formen von ferre bestimmen.
+L49-04|G1F-1|fe|h|ferre-Formen unterscheiden.
+L49-05|G1F-2|fb|h|portare/ferre Formen.
+L49-06|G1F-3,W|ul|m|Konjunktiv in ut/ne-Sätzen, ferre-Komposita.
+L49-07|G2F-2,G2F-3|fb|h|Imperative von facere, ducere, dicere, ferre.
+L49-08|G2F-1,G2F-3|ul|h|Imperative im Text.
+L49-09|W|wa|m|tollere/ferre Wortschatz.
+L50-01|W|wbi|h|Worttausch Wortbildung.
+L50-02|WH1F-1,WH1F-2|fe|h|Kasus und Slogans mit Adjektiven.
+L50-03|WH1F-2,WH1F-3,WH2S-2|fb|m|Adjektive kons. Deklination, KNG.
+L50-04|WH2F-1,WH2S-2|fe|h|Deklinationen ordnen, KNG.
+L50-05||ul|n|Text mit Zeiten und Modi gemischt.
+L50-06||tv|n|Quellenarbeit.

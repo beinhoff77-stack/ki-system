@@ -1,0 +1,126 @@
+L51-G1F-1 [erk] Positiv, Komparativ und Superlativ eines lateinischen Adjektivs an den Bausteinen -ior/-ius bzw. -issim- erkennen.
+L51-G1F-2 [bil] Komparativ (-ior/-ius) und Superlativ (-issim-us, -a, -um) zu Adjektiven bilden, auch den Superlativ auf -rimus bei Adjektiven auf
+L51-G1F-3 [bil] Komparativ nach der kons. Deklination (Nom. long-ior/long-ius, Gen. long-iōr-is, Abl. long-iōr-e) und Superlativ nach der a-/o-Dek
+L51-G1S-1 [ueb] Komparativ mit 'als' (quam) beim Vergleich übersetzen und ohne Vergleichsglied mit 'recht/ziemlich/(all)zu' + Positiv.
+L51-G1S-2 [ueb] Superlativ als Höchstmaß ('der -ste') oder als Elativ ('sehr/überaus' + Positiv) übersetzen.
+L51-G2Fa-1 [erk] Adverbien erkennen und von Adjektiven unterscheiden (unveränderlich).
+L51-G2Fa-2 [bil] Adverbien aus Adjektiven bilden: -ē (a-/o-Dekl.), -iter (kons. Dekl.), -er bei Adjektiven auf -ns, -ntis.
+L51-G2Fa-3 [ueb] Adverbien wie 'ungerecht, grausam' wiedergeben.
+L51-G2Fb-1 [bil] Komparativ des Adverbs (= Nom./Akk. Sg. n des Adjektivkomparativs) und Superlativ (-issim-ē, -rim-ē) bilden.
+L51-G2Fb-2 [ueb] Gesteigerte Adverbien mit 'weiter/heftiger', 'am längsten/am heftigsten' oder elativisch übersetzen.
+L52-G1F-1 [erk] Die unregelmäßigen Steigerungsformen von bonus, malus, māgnus, parvus, multus und der Adverbien bene, male, multum usw. erkennen.
+L52-G1F-2 [bil] Zu diesen Wörtern Komparativ und Superlativ nennen und nach kons. bzw. a-/o-Deklination deklinieren.
+L52-G1F-3 [ueb] Unregelmäßige Formen übersetzen, auch elativisch (plūrima = sehr viele, optimē = sehr gut).
+L52-G2S-1 [erk] Einen Ablativ ohne quam nach einem Komparativ als Ablativ des Vergleichs erkennen.
+L52-G2S-2 [ueb] Den Ablativ des Vergleichs mit 'als' übersetzen.
+L53-GS-F-1 [erk] Das PFA an -ūrus, -ūra, -ūrum erkennen.
+L53-GS-F-2 [bil] Das PFA aus dem PPP-Stamm bilden (-us -> -ūrus) und von esse (futūrus) sowie von Verben ohne PPP (victūrus, pāritūrus) kennen.
+L53-GS-F-3 [ueb] PFA als PC mit Relativsatz ('der ... wird/will') oder mit 'um ... zu' übersetzen; KNG-Kongruenz beachten.
+L53-WHF-1 [erk] PPA, PPP und PFA unterscheiden und ihr Zeitverhältnis (gleichzeitig, vorzeitig, nachzeitig) und ihre Deklination nennen.
+L53-WHS-1 [erk] Partizip als PC oder Abl. abs. erkennen und das Zeitverhältnis aus der Partizipform bestimmen.
+L53-WHS-2 [ueb] PC und Abl. abs. wörtlich, mit Relativsatz, Beiordnung, Adverbialsatz, Präpositionalausdruck oder (PFA) mit 'um ... zu' übersetzen
+L54-G1F-1 [erk] Den Infinitiv Futur Aktiv (PFA + esse) im AcI erkennen.
+L54-G1F-2 [bil] Den Infinitiv Futur Aktiv bilden (PFA + esse), auch futūrum esse/fore.
+L54-G1S-1 [ueb] Infinitiv Futur im AcI mit Futur I (Präsens im Hauptsatz) bzw. 'würde' + Infinitiv (Vergangenheit im Hauptsatz) übersetzen.
+L54-G1S-2 [erk] Zeitverhältnis im AcI aus dem Infinitiv (Präs. gleich-, Perf. vor-, Fut. nachzeitig) bestimmen.
+L54-G2F-1 [erk] PFA + Form von esse als Prädikat erkennen.
+L54-G2F-2 [ueb] PFA + esse mit 'wollen/werden', 'beabsichtigen/vorhaben' oder 'im Begriff sein' übersetzen.
+L54-G3S-1 [erk] PFA + Konjunktiv von esse im indirekten Fragesatz als Nachzeitigkeit erkennen.
+L54-G3S-2 [ueb] Solche Nebensätze mit Futur I (nach Präsens) bzw. 'würde' (nach Vergangenheit) übersetzen.
+L54-G3S-3 [erk] Die Zeitfolge (Consecutio temporum) der Tabelle anwenden.
+L55-G1F-1 [erk] Das Gerundium am Signal -nd- (nicht -nt-) und seiner o-Dekl.-Endung (Neutrum Sg., nur Gen., Dat., Akk. mit Präp., Abl.) erkennen.
+L55-G1F-2 [bil] Gerundium bilden: Präsensstamm + -nd- + Endung; Bindevokal -e- bei i-/kons. Konjugation; eundī.
+L55-G1S-1 [ueb] Das Gerundium je nach Kasus mit substantiviertem Infinitiv, 'zu'-Infinitiv, 'durch', 'bei' oder einem Substantiv übersetzen.
+L55-G2S-1 [erk] Ein Gerundium mit Objekt (Akkusativ) oder Adverb als erweitertes Gerundium erkennen.
+L55-G2S-2 [ueb] Das erweiterte Gerundium frei übersetzen (zu-Infinitiv, 'indem/dadurch dass', 'während', 'um ... zu').
+L56-G1S-1 [erk] Konjunktiv Imperfekt/Plusquamperfekt mit utinam/vellem/nōllem als unerfüllbaren Wunsch erkennen.
+L56-G1S-2 [ueb] Unerfüllbaren Wunsch mit 'wenn doch (nicht)' + Konjunktiv II übersetzen (Gegenwart: Imperfekt, Vergangenheit: Plusquamperfekt).
+L56-G2S-1 [erk] Konjunktiv Präsens (mit utinam/velim/nōlim) als erfüllbaren Wunsch erkennen.
+L56-G2S-2 [ueb] Erfüllbaren Wunsch mit 'möge' + Infinitiv, 'hoffentlich' + Indikativ, 'sollen (bitte)' oder Imperativ übersetzen.
+L57-G1S-1 [erk] Hortativ (Konj. Präs. 1. Pl.), Jussiv (Konj. Präs. 3. Pers.) und Prohibitiv (nē + Konj. Perf.) erkennen und unterscheiden.
+L57-G1S-2 [ueb] Hortativ mit 'Lasst uns ...!', Jussiv mit 'sollen', Prohibitiv wie verneinten Imperativ ('Zweifle nicht!') übersetzen.
+L57-G1S-3 [erk] Die Konjunktiv-Funktionen der Geschafft!-Übersicht (Optativ, Jussiv, Hortativ, Prohibitiv, Irrealis) zuordnen.
+L57-G2S-1 [erk] Indefinitpronomina aliquis/aliquid (substantivisch) und aliquī/aliqua/aliquod (adjektivisch) erkennen.
+L57-G2S-2 [ueb] aliquis mit 'irgendjemand', aliquid mit 'irgendetwas', aliquī, -a, -od mit 'irgendein(e)' übersetzen.
+L57-G2F-1 [bil] Formen von aliquis/aliquid und aliquī/aliqua/aliquod (ali- + quis bzw. quī) bilden bzw. deklinieren, mit Ausnahme aliqua (Nom. Sg.
+L57-G2F-2 [erk] Erkennen, dass nach sī, nē, nisī, num ali- wegfällt (sī quid).
+L58-G1F-1 [erk] Deponentien an passiven Formen mit aktiver Bedeutung erkennen; Infinitiv auf -rī (pollicē-rī).
+L58-G1F-2 [bil] Die Formen der Tempora des Präsensstamms (Ind. Präs., Imperf., Fut. I, Konj. Präs., Konj. Imperf.) wie das Passiv bilden; Imperati
+L58-G1F-3 [ueb] Deponentienformen immer aktiv übersetzen.
+L58-G2F-1 [bil] Perfektstammtempora eines Deponens aus PPP + Form von esse bilden.
+L58-G2F-2 [ueb] Diese Formen aktiv übersetzen.
+L59-G1F-1 [erk] Deponentien der i-/kons. Konjugation an Infinitiv auf -ī und passiven Formen erkennen.
+L59-G1F-2 [bil] Formen wie im Passiv bilden; Stammformen mitlernen.
+L59-G1F-3 [ueb] Formen aktiv übersetzen.
+L59-G2F-1 [erk] PPA, PFA und PPP von Deponentien erkennen (querēns, questūrus, questus).
+L59-G2F-2 [bil] Die drei Partizipien eines Deponens nennen.
+L59-G2F-3 [ueb] PPP der Deponentien aktiv übersetzen; PPA/PFA wie bei regulären Verben; arbitrātus/ratus/veritus/ūsus als Präpositionalausdruck.
+L60-G1F-1 [erk] Semideponentien als Verben mit teils aktiven, teils passiven Formen erkennen
+L60-G1F-2 [bil] Präsens-/Perfektformen der Semideponentien gaudēre, solēre, audēre, cōnfidere und revertī bilden
+L60-G1F-3 [ueb] alle Formen (auch passiv gebildete) aktiv übersetzen
+L60-G2S-1 [erk] quīdam als Indefinitpronomen erkennen
+L60-G2S-2 [ueb] quīdam je nach Zusammenhang mit 'ein gewisser', 'eine Art von', 'geradezu' bzw. im Plural 'einige, manche' wiedergeben
+L60-G2F-1 [erk] alle Formen von quīdam erkennen und zuordnen
+L60-G2F-2 [bil] quīdam-Formen aus Relativpronomen + -dam bilden, auch mit -n-Ausnahmen
+L61-WHS-1 [erk] die Funktion eines Genitivs bzw. Ablativs im Satz bestimmen
+L61-WHS-2 [ueb] Genitiv und Ablativ der jeweiligen Funktion entsprechend übersetzen
+L61-G1S-1 [erk] Genitiv bzw. Ablativ aus Adjektiv + Substantiv als Eigenschaftsangabe erkennen
+L61-G1S-2 [ueb] mit 'von ...' oder freier mit Adjektiv/Adverb übersetzen, auch mit esse
+L61-G2S-1 [erk] den Genitiv des geteilten Ganzen nach Mengenwörtern erkennen
+L61-G2S-2 [ueb] Mengenausdruck + Genitiv sinngemäß übersetzen ('wenig Geld', 'wer von den Menschen')
+L62-WHF-1 [erk] das Gerundium am Signal -nd- und o-Deklinationsendung erkennen
+L62-WHF-2 [bil] Gerundiumformen (Gen., Dat., Akk., Abl.) bilden
+L62-WHS-1 [erk] Gerundium im Satz erkennen
+L62-WHS-2 [ueb] Gerundium je nach Kasus mit Infinitiv + zu, substantiviertem Infinitiv oder Nebensatz wiedergeben
+L62-GF-1 [erk] Gerundivum am Signal -nd- und KNG-Kongruenz erkennen und vom PPA (-nt-) unterscheiden
+L62-GF-2 [bil] Gerundivum in allen Konjugationen bilden und deklinieren
+L62-GS-1 [erk] Gerundivum in den Verwendungen (Gen., causā, ad, Abl., in + Abl.) erkennen
+L62-GS-2 [ueb] Gerundivum-Konstruktionen je nach Kasus übersetzen
+L63-G1S-1 [erk] Gerundivum + esse als Ausdruck der Notwendigkeit erkennen; Dativ des Urhebers erkennen
+L63-G1S-2 [ueb] Gerundivum mit esse mit 'müssen' (verneint 'nicht dürfen'), passiv oder aktiv, übersetzen; unpersönlichen Gebrauch bei intransitiv
+L63-GESCHAFFT-1 [erk] die vier genannten Dativfunktionen erkennen
+L63-G2S-1 [erk] Gerundivum nach Verben des Gebens/Nehmens als Zweckangabe erkennen
+L63-G2S-2 [ueb] mit 'zum ...en' bzw. cūrāre + Gerundivum mit 'lassen' übersetzen
+L64-G1F-1 [erk] Formen von fierī erkennen
+L64-G1F-2 [bil] Präsensstammformen von fierī bilden; Perfektformen mit factus sum usw.
+L64-G1F-3 [ueb] fierī mit 'werden, geschehen' übersetzen
+L64-G1S-1 [erk] fit/factum est + ut-Satz erkennen
+L64-G1S-2 [ueb] mit 'es geschieht/kommt vor, dass' übersetzen
+L64-G2S-1 [erk] Korrelativpaare (t-Wort/q-Wort) erkennen
+L64-G2S-2 [ueb] das q-Wort mit 'wie' übersetzen
+L65-G1F-1 [erk] Perfektpräsentien erkennen
+L65-G1F-2 [ueb] Perfekt als Präsens, Plusquamperfekt als Imperfekt, Futur II als Futur I übersetzen
+L65-G2S-1 [erk] NcI (Nominativ + Infinitiv + passives Verb des Sagens/Scheinens) erkennen
+L65-G2S-2 [ueb] mit dass-Satz, 'man sagt' oder 'soll' übersetzen
+L66-G1F-1 [erk] verallgemeinernde Relativpronomina erkennen
+L66-G1F-2 [bil] quisquis aus quis, quid und quīcumque aus Relativpronomen + -cumque bilden
+L66-G1F-3 [ueb] mit 'jeder, der / wer auch immer / welcher auch immer' übersetzen
+L66-G2S-1 [erk] Relativsatz im Konjunktiv und seinen Nebensinn (kausal, final, konsekutiv) erkennen
+L66-G2S-2 [ueb] den Nebensinn mit passender Konjunktion/Wendung wiedergeben
+L67-G1S-1 [erk] Konjunktiv Präsens/Perfekt im Hauptsatz als Potentialis erkennen
+L67-G1S-2 [ueb] mit 'könnte/dürfte/wird wohl' übersetzen
+L67-G2S-1 [erk] Deliberativ (Frage im Konjunktiv, meist 1. Person) erkennen
+L67-G2S-2 [ueb] Konj. Präs. mit 'sollen', Konj. Imperf. mit 'hätte sollen' übersetzen
+L67-GESCHAFFT-1 [erk] die Funktionen des Konjunktivs im Hauptsatz je nach Tempus unterscheiden
+L68-G1S-1 [erk] Relativsatz ohne Bezugswort (auch vorangestellt) erkennen
+L68-G1S-2 [ueb] mit 'derjenige, der / wer' bzw. 'das, was / was' übersetzen
+L68-G2S-1 [erk] verschränkten Relativsatz mit AcI, Abl. abs. oder Ablativ des Vergleichs erkennen
+L68-G2S-2 [ueb] verschränkten Relativsatz frei übersetzen (zwei Sätze, 'von', Einschub, Adverb, Präpositionalausdruck)
+L51-W [W] Lernwörter und Wendungen der Lektion n=23
+L52-W [W] Lernwörter und Wendungen der Lektion n=26
+L53-W [W] Lernwörter und Wendungen der Lektion n=26
+L54-W [W] Lernwörter und Wendungen der Lektion n=21
+L55-W [W] Lernwörter und Wendungen der Lektion n=29
+L56-W [W] Lernwörter und Wendungen der Lektion n=29
+L57-W [W] Lernwörter und Wendungen der Lektion n=29
+L58-W [W] Lernwörter und Wendungen der Lektion n=32
+L59-W [W] Lernwörter und Wendungen der Lektion n=23
+L60-W [W] Lernwörter und Wendungen der Lektion n=28
+L61-W [W] Lernwörter und Wendungen der Lektion n=21
+L62-W [W] Lernwörter und Wendungen der Lektion n=26
+L63-W [W] Lernwörter und Wendungen der Lektion n=22
+L64-W [W] Lernwörter und Wendungen der Lektion n=21
+L65-W [W] Lernwörter und Wendungen der Lektion n=24
+L66-W [W] Lernwörter und Wendungen der Lektion n=22
+L67-W [W] Lernwörter und Wendungen der Lektion n=27
+L68-W [W] Lernwörter und Wendungen der Lektion n=20

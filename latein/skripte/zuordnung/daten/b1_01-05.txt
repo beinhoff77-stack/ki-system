@@ -1,0 +1,49 @@
+L01-01|W,G1F-1,G1F-3|fe|h|Verbendungen und Konjugation am Stammauslaut bestimmen, Wortschatz negotium.
+L01-02|G2F-2,G2F-3|fe|h|Genus an der Endung erkennen, mit Deutsch vergleichen.
+L01-03|G3Fa-2,G3S-3,G3Fb-2|ul|h|Sätze aus Prädikat mit Personalpronomen übersetzen.
+L01-04|G4F-1,G4F-2|fb|h|Plural-Endungen ergänzen.
+L01-05|G4F-1,G2F-2|fb|m|Numerus ändern und Genus bestimmen.
+L01-06|G2F-3|sv|h|Artikel beim Übersetzen des Nominativs.
+L01-07||ml|n|Fachbegriffe allgemein, kein einzelnes Ziel.
+L01-08|G3S-3|sv|m|Personalpronomen im Deutschen ergänzt, daher mehr Wörter.
+L02-01|W|wa|h|Wortschatz Sachfeld Essen.
+L02-02|G1F-1,G1F-2|ud|h|Vokativ in Begrüßungen.
+L02-03|G1F-1,G1F-2|fs|m|Vokativ bei Namen.
+L02-04|G2F-1,G2F-2|fb|h|Imperativ bilden und übersetzen.
+L02-05|G2F-2|fe|h|Imperative finden und übersetzen.
+L02-06|G1F-2,G2F-1|fb|h|Vokativ und Imperativ anwenden.
+L02-07|G2F-2,G1F-1|ul|m|Text mit Imperativen und Vokativ.
+L02-08|G3F-1|fb|h|Plural der i-Konjugation und Substantive.
+L02-09|G3F-1|fb|h|i-Konjugation-Formen ergänzen.
+L02-10|G3F-1,@1:G1F-3|fe|m|Konjugation der Prädikate angeben.
+L02-11|G1F-2,G2F-1|fb|h|Endungen von Vokativ und Imperativ.
+L02-12|G1F-2,G2F-1,G3F-1|ud|m|Übersetzung ins Lateinische, gemischter Stoff.
+L03-01|W|wa|h|Verben des Unterrichts ergänzen.
+L03-02|G1F-1,G1F-2|fb|h|Numerus der Verbformen 1./2. Person.
+L03-03|G1F-2|ul|h|Anredeformen mit Personalendungen.
+L03-04|G2F-1,G2S-1|fe|h|Akkusativ erkennen und bilden.
+L03-05|G2F-1,G2S-1|fb|h|Akkusativ-Objekt bilden.
+L03-06|@1:G1F-2,@2:G3F-1|ul|m|Infinitive finden, Infinitiv bildet sich mit -re.
+L03-07|G2F-2,G2S-1|fe|h|Nominativ/Akkusativ unterscheiden.
+L03-08|G2S-2,W|ul|m|Verben je nach Objekt übersetzen.
+L03-09||ml|n|Lesen ohne Wortgrenzen, kein Ziel.
+L04-01|W|wa|h|Wortschatz Religion.
+L04-02|W,G1F-1|wa|h|Bedeutung von colere wählen.
+L04-03|G1F-2,G2F-2|fe|h|Konjugationsklassen zuordnen.
+L04-04|G1F-2,G2F-2|fe|m|Konjugationen unterscheiden.
+L04-05|G1F-1,G2F-1|fb|m|Endungen kons. Konjugation ergänzen.
+L04-06|G2F-1,G2F-2|fb|h|Formen der kons. Konjugation in Numerus/Person.
+L04-07|G1F-1,G2F-1|fb|m|Personalendungen umformen.
+L04-08|W,G1F-1|ul|m|Sätze mit Verehren übersetzen.
+L04-09|G2F-2,G1F-2|fe|h|Konjugation unbekannter Verben bestimmen.
+L05-01|W|wa|h|Wörter erkennen.
+L05-02|W,G1F-1|fb|h|Kasus und Numerus der kons. Deklination.
+L05-03|G1F-1|fe|m|Deklinationsklassen zuordnen.
+L05-04|G1F-1|fb|m|Kasus beim Bilden von Sätzen.
+L05-05|G1F-1,G1F-2|ul|m|Sätze mit kons. Deklination übersetzen.
+L05-06|W,G2F-1,G2F-2|fb|h|Formen von esse und Komposita.
+L05-07|W,G2F-1|fs|m|Personenbezeichnungen und sum.
+L05-08|G2F-1|fe|m|Singular/Plural der Verbformen.
+L05-09|G2F-1|fe|m|Verbformen erkennen.
+L05-10|G2F-1,G2F-3|fb|h|esse/adesse ergänzen.
+L05-11|W,G2F-1|fs|m|Szene mit Wortschatz spielen.

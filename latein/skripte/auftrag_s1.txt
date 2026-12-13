@@ -1,0 +1,15 @@
+Du bist ein Helfer in einem Datenerfassungsprojekt (Latein-Lehrbuch "Adeamus! Ausgabe C", Band BAND, Lektionen LEKT). Sprache: Deutsch. Du liest im Buch und schreibst eine Ergebnisdatei. Nichts kaufen, senden, herunterladen, keine Formulare, keine Zugangsdaten. Hilfsdateien nach /home/claude/work_eBAND/.
+
+WERKZEUG: Browser "Claude in Chrome" (mcp__claude-in-chrome__*). Lade mit EINEM ToolSearch-Aufruf: "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp". tabs_context_mcp aufrufen, mit tabs_create_mcp einen EIGENEN Tab erzeugen, nur in diesem arbeiten, fremde Tabs nie anfassen (auch ChatGPT arbeitet in Tabs), eigenen Tab am Ende schließen.
+
+BUCH: URL (Nutzer ist angemeldet; nach dem Laden 8 Sekunden warten; Seiten brauchen teils 8–9 Sekunden). Seitenwechsel: Seitenfeld unten Mitte dreifach anklicken, Seitenzahl tippen, Return, warten. Ansicht Einzelseite und Vergrößern über die Werkzeugleiste unten (ggf. Menü "ooo" unten rechts). Nach Seitenwechsel erst auf den Seitenhintergrund klicken, dann scrollen. Mit "zoom" Teilbereiche lesen. browser_batch zum Bündeln. Tab friert ein: schließen, neu öffnen, höchstens 3 Neuversuche.
+
+AUFBAU: Jede Lektion hat 4 Seiten ab ihrer Startseite S: S = Einstieg/Sachinformation mit Aufgaben; S+1 = "Wortschatz und Grammatik" (Erschließungsaufgaben a, b, c … mit Kennungen W, G1, G2 …); S+2 = Übungen (schon erfasst, NICHT nochmal); S+3 = Lesetext (wird anderweitig ausgewertet, NICHT erfassen). Startseiten: STARTS. Prüfe am Buch.
+
+AUFGABE: Für jede Lektion die Seiten S und S+1 auswerten, alles in EIGENEN Worten (keine Texte abschreiben; einzelne lateinische Beispielwörter/-formen als Beleg sind in Ordnung):
+- "einstieg": Thema der Sachinformation in 2–3 Sätzen, 3–6 Kernfakten, die Aufgaben dazu (je Aufgabe: Tätigkeit in eigenen Worten).
+- "wortschatz_grammatik": für JEDEN Abschnitt der Seite S+1 (Kennung W, G1, G2, WH … wie gedruckt): was wird eingeführt, WIE führt das Buch es ein (z. B. Bildimpuls, Mini-Dialog, Beispielsätze mit Hervorhebung, Vergleich mit Deutsch/Englisch, Tabelle zum Ergänzen), welche Erkenntnis soll das Kind selbst gewinnen; je Teilaufgabe (a, b, c …) die Tätigkeit in 5–12 eigenen Wörtern und die Lösungsart; Verweise auf Grammatikteil/Übungen wie gedruckt.
+- "unklar": was nicht sicher lesbar war.
+ZUSATZ
+ERGEBNIS: gültiges JSON nach /home/claude/ergebnisse/bandBAND_einstieg_wg.json: {"band":BAND,"lektionen":[{"nr":..,"seite_einstieg":..,"einstieg":{"thema":"...","kernfakten":[...],"aufgaben":[...]},"seite_wg":..,"wortschatz_grammatik":[{"kennung":"G1","eingefuehrt":"...","methode":"...","erkenntnis":"...","teilaufgaben":[{"buchstabe":"a","taetigkeit":"...","loesungsart":"..."}],"verweise":"..."}],"unklar":""}]ZUSATZFELD}. Nach jeder Lektion zwischenspeichern. Mit python3 -I auf Ladbarkeit prüfen.
+BERICHT an mich (kurz): Zahl der Lektionen, typische Einführungsmethoden (Häufigkeit), Auffälligkeiten, Unklarheiten, technische Probleme.

@@ -1,0 +1,52 @@
+L26-01|W|wa|h|Wendungen zu gerere.
+L26-02|W,G1F-1,G1F-3|fe|h|Substantive mit Pronomen kombinieren, e-Deklination.
+L26-03|W,G1F-4|ul|m|acies, Mehrdeutigkeit.
+L26-04|W,G1F-4|ul|m|fides, zwei Bedeutungen.
+L26-05|G1F-2,G1F-1|fb|m|KNG bei e-Deklination.
+L26-06|W,G2F-1|fe|h|Außenseiter, e-/u-Deklination.
+L26-07|GESCHAFFT-1,G1F-1|fe|h|Deklinationszugehörigkeit bestimmen.
+L26-08|G2F-2,G2F-1,GESCHAFFT-1|fb|h|Formen von vultus, dies bilden, Deklinationen unterscheiden.
+L26-09|G1F-4,G2F-3|ul|m|Dialog mit Deklinationen und Pronomen.
+L26-10||ks|n|Mos maiorum, kein Ziel.
+L26-11||so|n|Wortspiel ohne Zielbezug.
+L26-12|G2F-3,G2F-1|sv|m|Sprichwort mit domus.
+L27-01|W|wa|h|Verben Tarquinius.
+L27-02|W|wa|m|Antonyme Wortschatz.
+L27-03|G1Sa-1,G1Sa-3,G1Sb-2|ud|h|Passiv und Urheber.
+L27-04|G1F-1,G1F-2,G1F-3|fe|h|Präsens Passiv erkennen und bilden.
+L27-05|G1F-1,GESCHAFFT-1|fe|h|Aktiv-/Passivendungen unterscheiden.
+L27-06|G1F-2,G1F-3|fb|m|Passivsätze mit nolo/volo.
+L27-07|G1F-2,G1Sb-1|ud|h|Passiv ins Lateinische.
+L27-08|G1Sb-1,G1Sb-2|ul|h|Urheber a/ab.
+L27-09|G2F-2,G2F-3|fb|h|Imperfekt und Futur Passiv.
+L27-10|G2F-1,G2F-3|fe|h|Imperfekt/Futur Passiv erkennen.
+L27-11|G1F-3,G2F-3|ul|m|Passivformen im Text.
+L27-12|G1Sa-1,G1F-3|sv|h|Passiv im Deutschen ersetzen.
+L28-01|W|wa|h|parere.
+L28-02|W|fs|m|Wortschatz Politik.
+L28-03|G1F-2,G1F-3|fb|h|hic, haec, hoc.
+L28-04|G1F-1,G1F-3|ul|h|hic im Satz.
+L28-05|G2F-1,G2F-2|fe|h|ille zuordnen.
+L28-06|G2S-1,G1F-3|ul|h|hic/ille im Text.
+L28-07|G2S-3,G2F-2|fs|m|Formulieren mit ille/hic.
+L28-08|G2S-1,G2S-2|ul|h|Übersetzungsmöglichkeiten hic/ille.
+L28-09|G+S-1,G+S-2|ul|h|Reflexive Übersetzung des Passivs.
+L29-01|W|wbi|h|Wortfamilien.
+L29-02|W|wa|h|Wortschatz Krieg.
+L29-03|W|wa|h|Lückentext Wortschatz.
+L29-04|G1S-1,G1S-2|ul|h|Prädikativum übersetzen.
+L29-05|G1S-2,G1S-3|ul|m|Prädikativum ergänzen.
+L29-06|G2F-3,G2F-2|fb|h|Zahlwörter einsetzen.
+L29-07|G2F-2,G2F-3|fs|h|Rechnen mit römischen Zahlen.
+L29-08||ks|n|Sachwissen Hannibal.
+L30-01|W|wbi|h|Komposita.
+L30-02|G1F-1,G1F-2|fb|h|PPP-Formen.
+L30-03|G1F-2,G1F-3|fb|h|PPP bilden.
+L30-04|G1F-1,G1F-2|fb|h|PPP auf Stammformen.
+L30-05|G1F-2,G1F-3|ul|m|PPP in Sätzen.
+L30-06|G2F-3,G1F-3|ul|m|Perfekt Passiv in Schlagzeilen.
+L30-07|G2F-2,G2F-3|ul|h|Perfekt Passiv.
+L30-08|G2F-1,GESCHAFFT-1|fe|h|Präsens-/Perfektstamm Passiv.
+L30-09|G2F-2,GESCHAFFT-1|fb|h|Passiv umformen.
+L30-10|G2F-3,G2F-1|ul|h|Passivtempora im Text.
+L30-11||tv|n|Textverständnis Ennius.

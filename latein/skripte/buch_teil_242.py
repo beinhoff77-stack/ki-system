@@ -1,0 +1,61 @@
+from buch_teil_241 import T
+T.append({"seite":242,"titel":"3.3 Demonstrativpronomen is, ea, id – „dieser; der(jenige)“","musterwort":"is, ea, id",
+"zeilen":[
+"Nom. Sg. | is | ea | id",
+"Gen. Sg. | eius (m/f/n verbunden)",
+"Dat. Sg. | eī (verbunden)",
+"Akk. Sg. | eum | eam | id",
+"Abl. Sg. | eō | eā | eō",
+"Nom. Pl. | eī (iī) | eae | ea",
+"Gen. Pl. | eōrum | eārum | eōrum",
+"Dat. Pl. | eīs (iīs) (verbunden)",
+"Akk. Pl. | eōs | eās | ea",
+"Abl. Pl. | eīs (iīs) (verbunden)"]})
+T.append({"seite":242,"titel":"3.4 Relativpronomen quī, quae, quod – „der, die, das; welcher, welche, welches“","musterwort":"quī, quae, quod",
+"zeilen":[
+"Nom. Sg. | quī | quae | quod",
+"Gen. Sg. | cuius (verbunden)",
+"Dat. Sg. | cui (verbunden)",
+"Akk. Sg. | quem | quam | quod",
+"Abl. Sg. | quō | quā | quō",
+"Nom. Pl. | quī | quae | quae",
+"Gen. Pl. | quōrum | quārum | quōrum",
+"Dat. Pl. | quibus (verbunden)",
+"Akk. Pl. | quōs | quās | quae",
+"Abl. Pl. | quibus (verbunden)"]})
+T.append({"seite":242,"titel":"3.5 nūllus, -a, -um – „kein“","musterwort":"nūllus, -a, -um",
+"zeilen":[
+"Nom. Sg. | nūllus | nūlla | nūllum",
+"Gen. Sg. | nūllīus (verbunden)",
+"Dat. Sg. | nūllī (verbunden)",
+"Akk. Sg. | nūllum | nūllam | nūllum",
+"Abl. Sg. | nūllō | nūllā | nūllō",
+"Nom. Pl. | nūllī | nūllae | nūlla",
+"Gen. Pl. | nūllōrum | nūllārum | nūllōrum",
+"Dat. Pl. | nūllīs (verbunden)",
+"Akk. Pl. | nūllōs | nūllās | nūlla",
+"Abl. Pl. | nūllīs (verbunden)",
+"Fußnote: Wie nūllus bildet auch ūnus, -a, -um – „ein(er), ein einziger“ den Gen. Sg. auf -īus und den Dat. Sg. auf -ī."]})
+T.append({"seite":243,"titel":"4.1 Numeralia 1, 2, 3 (Seitenkopf: Tabellen: Numeralia)","musterwort":"ūnus | duo | trēs",
+"zeilen":[
+"Nom. | ūnus | ūna | ūnum | duo | duae | duo | trēs (m/f verbunden) | tria",
+"Gen. | ūnīus (verbunden) | duōrum | duārum | duōrum | trium (verbunden)",
+"Dat. | ūnī (verbunden) | duōbus | duābus | duōbus | tribus (verbunden)",
+"Akk. | ūnum | ūnam | ūnum | duōs | duās | duo | trēs (m/f verbunden) | tria",
+"Abl. | ūnō | ūnā | ūnō | duōbus | duābus | duōbus | tribus (verbunden)"]})
+T.append({"seite":243,"titel":"4.2 Numeralia 1–12*","musterwort":"Kardinal-/Ordinalzahlen",
+"zeilen":[
+"Spalten: Zahlzeichen | (arab.) | Kardinalzahlen | Ordinalzahlen",
+"I | 1 | ūnus, -a, -um | prīmus, -a, -um",
+"II | 2 | duo, duae, duo | secundus, -a, -um",
+"III | 3 | trēs, trēs, tria | tertius, -a, -um",
+"IV | 4 | quattuor | quārtus, -a, -um",
+"V | 5 | quīnque | quīntus, -a, -um",
+"VI | 6 | sex | sextus, -a, -um",
+"VII | 7 | septem | septimus, -a, -um",
+"VIII | 8 | octō | octāvus, -a, -um",
+"IX | 9 | novem | nōnus, -a, -um",
+"X | 10 | decem | decimus, -a, -um",
+"XI | 11 | ūndecim | ūndecimus, -a, -um",
+"XII | 12 | duodecim | duodecimus, -a, -um",
+"Fußnote: * Die lateinischen Kardinalzahlen quattuor bis duodecim werden nicht dekliniert."]})

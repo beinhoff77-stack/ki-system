@@ -1,0 +1,51 @@
+L16-01|W|wa|h|Wortschatz, Wörter erkennen.
+L16-02|G1F-3,G1S-2|sv|h|Deutsche Präterita bestimmen als Vorbereitung.
+L16-03|G1F-1,G1F-3|fe|h|Imperfekt erkennen und übersetzen.
+L16-04|G1F-2,G1F-3|fb|h|Imperfekt bilden.
+L16-05|G1F-3,G1S-1|ul|h|Imperfekt im Text.
+L16-06|G2F-1,G2F-2|fb|h|Imperfekt von esse, posse, velle.
+L16-07|G1S-1,G1S-2|ul|h|Imperfekt/Perfekt Gebrauch.
+L16-08|G1S-1|fs|m|Texte schreiben mit Hintergrund/Ereignis.
+L17-01|W|wa|h|Wortfeld Prometheus.
+L17-02|W|wa|h|Wortschatz Sachfelder.
+L17-03|W|wa|m|vis/vir unterscheiden, Wortschatz.
+L17-04|G1S-1,G1S-2|sa|h|AcI erkennen und übersetzen.
+L17-05|G1S-2|ul|h|AcI mit dass-Satz übersetzen.
+L17-06|G1S-1,G1S-2|ul|h|AcI im Text.
+L17-07|G2S-1,G2S-2|fb|h|Dativus possessivus anwenden.
+L17-08|W,G1S-2|fs|m|Rollenspiel mit Wortschatz und AcI.
+L18-01|W|wa|h|Wortschatz Herkules.
+L18-02|W|wbi|m|Fremdwörter.
+L18-03|G1S-1,G1S-2|sa|h|Zeitverhältnis im AcI.
+L18-04|G1F-2,G1S-2|fb|h|Inf. Präsens/Perfekt einsetzen.
+L18-05|G1S-1,G1S-2|ul|h|AcI und Zeitverhältnis übersetzen.
+L18-06|G2S-1,G2S-2|ul|h|Zeitangaben übersetzen.
+L18-07|G1S-2|ud|m|Rückübersetzung AcI.
+L18-08|@17:G1S-1,@17:G1S-2|fs|m|AcI nach Meinungsverben bilden.
+L19-01|W|wa|h|Wendungen Wortschatz.
+L19-02|G1F-1|fe|m|Adjektive erkennen.
+L19-03|G1F-2,G1F-3|fe|h|Adjektive 3. Dekl. und KNG.
+L19-04|G1F-2,G1F-3|fb|m|Adjektivform wählen.
+L19-05|G1F-1,G1F-2|fb|m|Adjektive 3. Deklination.
+L19-06|G1F-2,G1F-3|fb|m|Adjektive passend einsetzen.
+L19-07|G2F-1,G2F-3|ud|h|Zahlwörter nennen.
+L19-08|G2F-1,G2F-2|fe|h|Kardinal- und Ordinalzahlen.
+L19-09||tv|n|Wahr/Falsch zum Text.
+L19-10|W|wa|m|tollere Mehrdeutigkeit, Wortschatz.
+L20-01|W|wa|h|Wortpaare Wortschatz.
+L20-02|W,G1F-1,G1F-2|fe|h|Possessivpronomina bestimmen und ergänzen.
+L20-03|G1S-1,G1S-2|ul|h|eius/suus unterscheiden.
+L20-04|G2F-2,G2S-2|fb|h|Reflexivpronomen ergänzen.
+L20-05|G1S-2,G2S-2|ul|m|Pronomina im Text.
+L20-06|G3S-1,G3S-2|ul|h|Reflexivität im AcI.
+L20-07|G1S-1,G2S-1|ul|m|Reflexiv/Possessiv wählen.
+L20-08|G1F-3,G1S-1|fb|m|Possessivpronomina anwenden.
+L21-01|W,G1F-1,G1F-2|fb|h|Formen von ire ergänzen.
+L21-02|W|wbi|h|Wortbildung durch Vokaländerung.
+L21-03|@10:G2F-2,G2F-1|fe|m|ire und is, ea, id unterscheiden.
+L21-04|G1F-2,G2F-2|fb|m|Formen von ire bilden.
+L21-05|G2F-1,G2F-2|fe|h|Tempora von ire.
+L21-06|G1F-2,G2F-2|fb|m|ire durch die Zeiten.
+L21-07|G1F-3,G2F-1|ul|m|Text mit ire-Komposita.
+L21-08|G3S-1,G3S-2|ul|h|Genitivus possessivus.
+L21-09|W,G1F-3|ul|m|Komposita von ire.

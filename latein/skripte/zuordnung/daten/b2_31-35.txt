@@ -1,0 +1,42 @@
+L31-01|W|fs|h|Wortfeld Literatur.
+L31-02|G1F-2,G1F-1|fb|h|Infinitiv Perfekt Passiv bilden.
+L31-03|G1F-1,G1F-3|ul|h|Infinitive bestimmen und übersetzen.
+L31-04|G1S-2,G1F-3|ul|h|Infinitiv Passiv im AcI, Vorzeitigkeit.
+L31-05|G1S-3,G1S-2|fb|h|AcI aktiv/passiv umformen.
+L31-06|G1F-3,G1S-2|ul|h|AcI mit Inf. Perfekt Passiv im Text.
+L31-07|W,G2F-1|wa|h|Gegensätze arm/reich, dives pauper.
+L31-08|G2F-2,G2F-3|ul|h|Formen von dives, pauper ergänzen.
+L31-09||ml|n|Lautmalerei, kein Ziel.
+L32-01|W|wa|h|Synonyme Antonyme.
+L32-02|G1S-1,G1S-2|fe|h|PPP als Attribut.
+L32-03|G1S-1,G1S-3|ul|h|PC mit Relativsatz.
+L32-04|G1S-1,G2S-1|sa|h|PC erkennen und übersetzen.
+L32-05|G2S-2,G2S-3|ul|h|PC als Adverbialsatz.
+L32-06|G1S-2,G2S-2|ul|h|PC im Text.
+L32-07|G2S-1,G2S-2|ul|m|PC ohne direktes Bezugswort.
+L32-08|W|fs|m|Werbesprüche mit Wortschatz.
+L33-01|W|wa|h|Sachfeld Herrschaft.
+L33-02|G1F-1,G1S-1|fe|h|PPA erkennen.
+L33-03|G1F-2,G1F-3|fb|h|PPA bilden und übersetzen.
+L33-04|G1S-1,G1S-2,@32:G1S-1|sa|h|PC als Attribut bestimmen.
+L33-05|G2S-1,G2S-2|ul|h|PC als Adverbialsatz.
+L33-06|G2S-2,G2S-3|ul|h|PPA mit Adverbialsatz.
+L33-07|G1S-1,G2S-2|ul|h|PC im Text.
+L33-08|G1S-2,G2S-2|ul|m|Partizipien im Text.
+L33-09|G2S-3,@32:G2S-3|ud|m|Ins Lateinische mit Partizipien.
+L33-10|W|wa|h|Homonyme Wortschatz.
+L34-01|W|wbi|h|Wortbildung Wechselwörter.
+L34-02|W|wa|h|Wörter erkennen.
+L34-03|G1S-1,G1S-2|ul|h|Sinnrichtungen konzessiv/modal.
+L34-04|G1S-2,G2S-1|ul|h|PC im Text.
+L34-05|G2S-1,G2S-2|ul|h|Beiordnung und Präpositionalausdruck.
+L34-06|G1S-2,G2S-1|ul|m|PC im Text.
+L34-07|G2S-1,G1S-2|ul|m|PC als Beiordnung und Sinnrichtung.
+L34-08|W|wa|h|caput Mehrdeutigkeit.
+L35-01|W|wa|h|Wortverbindungen.
+L35-02|W|wa|h|Sachfeld Politik.
+L35-03|WHF-1,WHF-2|fe|h|Tempora erkennen und Außenseiter.
+L35-04|WHF-1,WHF-3,@32:G1S-1|ul|m|Tempus und Genus, PC.
+L35-05|GS-1,GS-2|ul|h|Genitivus subiectivus/obiectivus.
+L35-06|GS-1,W|fs|m|Wortschatz, Genitive.
+L35-07|GS-1,GS-2|ul|h|Genitivus obiectivus.

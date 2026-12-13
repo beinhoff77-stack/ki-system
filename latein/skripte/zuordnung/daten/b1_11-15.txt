@@ -1,0 +1,46 @@
+L11-01|W|wa|h|Wortschatz, Wortfelder.
+L11-02|G1F-2,G1S-1,G1S-2|fe|h|KNG-Kongruenz Adjektiv.
+L11-03|G1F-2,G1F-1|fb|h|Kongruenz beim Zuordnen.
+L11-04|G1F-3,G1S-2|ul|h|Adjektiv als Attribut, Stellung.
+L11-05|G+F-1,G+F-2|ul|h|Substantivierte Adjektive.
+L11-06|G2F-1,G2F-2|fb|h|Substantive auf -er einsetzen.
+L11-07|G2F-1,G2F-2|fb|h|Pronomen durch -er-Substantive ersetzen.
+L11-08|G1F-1,G1F-2|fb|h|Adjektivformen KNG.
+L11-09|G1F-3,G1S-2|ul|m|Adjektive in Aussagen übersetzen.
+L11-10|G1S-1,G1S-2|sa|m|Satzglieder und Prädikatsnomen/Attribut.
+L11-11|G1F-3,G1S-2|ud|m|Rückübersetzung mit Adjektiven.
+L12-01|W|wa|h|Fremdwörter Wortschatz.
+L12-02|G1S-1,G1F-1,G1F-2|fb|h|Relativpronomen ergänzen.
+L12-03|G1S-2,G1S-3|ul|m|Genitiv-Verbindungen, Relativsatz.
+L12-04|G1S-3,G1F-2|ul|h|Relativsätze übersetzen.
+L12-05|G2F-1,G2F-2|fb|h|Relativpronomen im Plural.
+L12-06|G1S-1,G1S-2,G1S-3|sa|h|Bezugswort, Relativsatz übersetzen.
+L12-07|G2F-2,G1S-3|fb|h|quae einsetzen, mehrdeutig.
+L12-08|G1S-3,G1F-1|ud|m|Text ins Lateinische mit Relativsätzen.
+L12-09|G+S-1,G+S-2|ul|m|Wendungen mit neutralem Plural.
+L13-01|W|wa|h|Wortschatz spielerisch.
+L13-02|G1F-3,@12:G1S-3|ul|m|Relativsätze und Perfekt übersetzen.
+L13-03|G1F-1,G1F-2,G1S-1|fe|h|Perfekt erkennen und bilden.
+L13-04|G1F-2,G1F-3|fb|h|Perfekt bilden.
+L13-05|G1F-3,G1S-1|ul|h|Perfekt im Text.
+L13-06|G2F-1,G2F-2|fb|h|Perfekt kons. Konjugation.
+L13-07|G2F-1,W|fb|m|Perfekt von esse.
+L13-08|G2F-1,G1F-2|fb|m|Perfekt von debere und anderen.
+L13-09|G1F-3,G1S-1|ul|m|Übersetzen und Rückübersetzen.
+L14-01|W|wa|h|Wortschatz Festmahl.
+L14-02|W,G1F-2,G1F-3|fb|h|velle, nolle, malle ersetzen.
+L14-03|G1F-2,G1F-3|fs|m|velle/malle sprechend anwenden.
+L14-04|G1F-3,G2S-2|ul|m|Text mit velle/nolle/malle.
+L14-05|G2S-1,G2S-2|fb|h|Verbot mit noli/nolite.
+L14-06|G2F-1,G2F-2|fb|h|Perfekt von velle/nolle/malle.
+L14-07|G2S-2,@13:G1S-1|ul|m|Textarbeit mit Perfekt und Imperativ.
+L14-08|W|wa|m|Götternamen Wortschatz.
+L15-01|W|fs|h|Wortschatz Landschaft.
+L15-02|W|wa|h|Wortschatz Reisen.
+L15-03|G1F-1,G1F-2|fe|h|s- und Reduplikationsperfekt.
+L15-04|G1F-2,G2F-2|fb|h|Perfekt/Präsens umformen.
+L15-05|G1F-1,G2F-1|ul|m|Text mit Perfektformen übersetzen.
+L15-06|G2F-1,G2F-2|fe|h|Perfektarten unterscheiden.
+L15-07|G2F-1,G1F-1|fe|h|Perfektformen erkennen.
+L15-08|G2F-2,@13:G2F-2|fe|h|Stammformen und Perfektbildung bestimmen.
+L15-09|G1F-2,G2F-2|ul|m|Perfektformen anwenden.

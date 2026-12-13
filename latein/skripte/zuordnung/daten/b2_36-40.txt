@@ -1,0 +1,36 @@
+L36-01|W|wbi|h|Wortfamilien.
+L36-02|W|wbi|m|Fremdwörter, Wortschatz.
+L36-03|G1S-2,G1F-3|sv|h|Deutscher Konjunktiv II.
+L36-04|G1F-1,G1F-3|fe|h|Konjunktiv Imperfekt erkennen.
+L36-05|G1F-2,G1F-3|fb|h|Konjunktiv Imperfekt bilden.
+L36-06|G1S-1,G1S-2|ul|h|Irrealis im Text.
+L36-07|G2S-1,G2S-2|fe|h|Konjunktiv Plusquamperfekt.
+L36-08|G1S-2,G2S-2|ul|m|Konjunktiv im Text.
+L36-09|G1S-1,G1S-2|sa|m|Sprichwort mit Konjunktiv Imperfekt.
+L36-10|G1F-2,G2F-2|fb|h|Konjunktiv Impf./Plqpf. bilden.
+L37-01|W|wbi|h|Wortfamilie Komposita.
+L37-02|G1S-1,G1S-2|ul|h|cum temporal.
+L37-03|GESCHAFFT-1,G1S-3|fb|m|Adverbialsätze nach Sinnrichtung.
+L37-04|G2S-1,G2S-2|ul|h|Subjunktionen ut/ubi und quod.
+L37-05|G2S-1,G2S-2|ul|h|quod kausal/faktisch.
+L37-06|G2S-1,G2S-2|ul|h|quod übersetzen.
+L38-01|W|wa|h|Antonyme.
+L38-02|G1S-1,G1S-2|ul|h|ut/ne mit Konjunktiv.
+L38-03|G1S-1,G1S-2|ul|h|ut + Konjunktiv.
+L38-04|G2S-1,G2S-2|ul|h|ut oder ne begründen.
+L38-05|G1S-3,GESCHAFFTa-1|fb|m|ut/ne Verbindung wählen.
+L38-06|@36:G2F-1,@36:G1F-1,GESCHAFFTb-1|fe|m|Verbformen Modus und Tempus bestimmen.
+L39-01|W|wa|h|Sachfelder Wortschatz.
+L39-02|G1S-1,@36:G1F-1|fe|m|Konjunktiv erkennen.
+L39-03|G1S-2,G1S-3|ul|h|cum-Sätze Sinnrichtung.
+L39-04|G1S-2,G1S-3|ul|h|Sinnrichtung von cum.
+L39-05|G2S-1,G2S-2|fb|h|cum mit Indikativ/Konjunktiv.
+L39-06|G2S-2,@38:G1S-3|fb|m|Subjunktionen cum, ut, ne ergänzen.
+L39-07||ks|n|Sachwissen Mythos.
+L40-01|W|wa|h|Sachfeld Fähigkeiten.
+L40-02|G1F-1,G1F-2|fb|h|Formen von ipse.
+L40-03|G1S-2,G1F-3|ul|h|ipse Verwendung.
+L40-04|G2S-1,G2S-2|ul|h|ipse im Satz.
+L40-05|G2S-1,G2S-2,@B1L17:G1S-1|sa|h|Doppelter Akkusativ und AcI.
+L40-06|G1F-1,G1F-2|fe|m|Pronomen Grundform.
+L40-07||so|n|Kreatives Schreiben.

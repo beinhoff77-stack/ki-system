@@ -1,0 +1,38 @@
+L61-01|W|wa|h|Verwechslungsgefahr Wortschatz.
+L61-02|W|wbi|m|Wortbildung, Bestandteile.
+L61-03|WHS-1|fe|h|Genitive und Ablative erkennen.
+L61-04|WHS-1,WHS-2,G1S-2|ul|h|Kasusfunktion Genitiv.
+L61-05|G1S-1,G1S-2|ul|h|Genitiv/Ablativ der Beschaffenheit.
+L61-06|G2S-1,G2S-2|ul|h|Randkennung G2; Soldatenfragen mit partitivem Genitiv.
+L61-07|G2S-1,G2S-2|fb|h|Genitivus partitivus.
+L61-08|G1S-1,G1S-2|fs|m|Genitiv der Beschaffenheit.
+L62-01|W|wa|h|Lernwortschatz.
+L62-02|W|wa|m|Bedeutungswandel Wortschatz.
+L62-03|WHF-1,WHS-1|fe|h|nd-Formen unterscheiden.
+L62-04|WHF-2,WHS-2|fb|h|Gerundium einsetzen.
+L62-05|GF-1,GS-1|fe|h|Gerund oder Gerundiv.
+L62-06|GS-2,WHS-2|ul|h|Gerundiv/Gerundium im Text.
+L62-07|GS-1,GS-2|ul|h|Gerundiv-Verbindungen ad/in/causa.
+L62-08||tv|n|Inschrift auswerten.
+L63-01|W|wa|h|Verwechslungsgefahr.
+L63-02|W|wa|m|Wörter erkennen.
+L63-03|G1S-1,G1S-2|ul|h|Gerundivum mit esse.
+L63-04|G1S-1,G1S-2|fb|m|Gerundivum prädikativ.
+L63-05|G1S-1,G1S-2|ul|h|Persönlich/unpersönlich.
+L63-06|G2S-1,G2S-2|ul|h|Gerundivum als Zweck.
+L63-07||so|n|Monogramm Rätsel.
+L64-01|W|fs|h|Wortfeld Natur.
+L64-02|W|wbi|h|Nomen und Verb vom gleichen Stamm.
+L64-03|W|wa|m|Synonyme aus Wortschatz.
+L64-04|G1F-1,G1F-3|fe|h|Formen von fieri.
+L64-05|G1F-3,G1S-2|ul|m|fieri im Text.
+L64-06|G1F-3,G1S-2|ul|m|Textübersetzung mit fieri.
+L64-07|G2S-1,G2S-2|ul|h|Korrelativa.
+L64-08||ul|n|Sprüche diskutieren, Ziel unklar.
+L65-01|W|wbi|h|Wortfamilien.
+L65-02|@64:G2S-2|ul|m|Je-desto-Sprichwörter, Korrelativa.
+L65-03|G1F-1,G1F-2|fe|h|Perfektpräsentien.
+L65-04|G1F-1,G1F-2|fb|h|Perfektpräsentien bilden.
+L65-05|G2S-1,G2S-2|ul|h|NcI.
+L65-06|G2S-1,G2S-2|ul|h|NcI mit dicitur/videtur.
+L65-07||ks|n|Philosophiegeschichte.

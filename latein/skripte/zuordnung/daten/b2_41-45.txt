@@ -1,0 +1,38 @@
+L41-01|W|wa|h|Wertende Wörter.
+L41-02|W|fs|m|Komposita von mittere.
+L41-03|G1F-1,G1F-2|fe|h|Formen von idem.
+L41-04|G1F-1,G1F-3|ul|m|idem Formen und Übersetzung.
+L41-05|G2S-2,G2S-3|fb|h|Ortsangaben in Sätzen.
+L41-06|G2S-1,G2S-3|ul|m|Ortsangaben Wohin/Wo/Woher.
+L41-07|G2S-3,W|ul|m|Texte mit Ortsangaben.
+L42-01|W|wa|h|Silbenrätsel Wortschatz.
+L42-02|G1S-1,G1S-2|fe|h|Dative erkennen.
+L42-03|G1S-1,G1S-2|ul|h|Dativus commodi.
+L42-04|G2S-1,G2S-2|ul|h|Dativus finalis.
+L42-05|G2S-2,G1S-2|ul|m|Dativ des Zwecks und Vorteils im Text.
+L42-06|G1S-2,G2S-2|ul|m|Dativ-Übersetzung korrigieren.
+L42-07|W,G3S-1,G3S-2|ul|h|Verben mit Dativ/Akkusativ.
+L42-08|G1S-1,G2S-1|sa|m|Dativ im Sprichwort.
+L43-01|W|wa|h|Sachfeld Orakel.
+L43-02|WHF-1,WHS-1|fe|h|Partizipien Wiederholung.
+L43-03|WHS-2,WHS-1|ul|h|PC-Übersetzung Sinnrichtungen.
+L43-04|WHS-1,WHS-2,WHF-1|sa|h|Partizipialausdruck bestimmen.
+L43-05|GS-1,GS-2|ul|h|Abl. abs. als Nebensatz.
+L43-06|GS-1,GS-2|sa|h|Abl. abs. erkennen und übersetzen.
+L43-07|GS-1,WHS-1|sa|h|Abl. abs. gegen PC.
+L43-08|WHF-1,WHF-3|fe|h|PPP/PPA unterscheiden.
+L43-09||wbi|n|Etymologie von Eigennamen.
+L44-01|W|wa|h|Adjektive Charakterisierung.
+L44-02|W|wa|h|Sachfeld Kampf.
+L44-03|G1S-1,G1S-2|ul|h|Abl. abs. als Präpositionalausdruck.
+L44-04|G1S-2,@43:GS-2|ul|h|Abl. abs. Sinnrichtungen und Präpositionalausdruck.
+L44-05|G2S-1,G2S-2|fe|h|Nominaler Abl. abs.
+L44-06|GESCHAFFT-1,@43:GS-1|ul|m|Abl. abs. im Text.
+L44-07|@43:GS-1|tv|m|Wahr/Falsch, Abl. abs.
+L45-01|W|wa|h|Vokabeln umschreiben.
+L45-02|G1F-1,G1S-1|fe|h|Konjunktiv Präsens nennen.
+L45-03|@38:G1S-2,G1S-2|ul|m|ut/ne-Sätze mit Konj. Präs.
+L45-04|G1S-2,@38:G1S-2|ul|m|ut-Sätze übersetzen.
+L45-05|G2F-1,G2Sa-1|fe|h|Konjunktiv Perfekt erkennen.
+L45-06|G1F-2,G2F-2|fb|h|Konjunktiv bilden.
+L45-07|G1S-2,G2Sb-2|ul|m|Konjunktivsätze im Text.

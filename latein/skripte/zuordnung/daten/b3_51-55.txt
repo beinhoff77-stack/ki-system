@@ -1,0 +1,39 @@
+L51-01|W|wa|h|Wendungen Lernwortschatz.
+L51-02|W|wbi|m|Komposita Präfixe.
+L51-03|G1F-1,G1S-1|fe|h|Steigerungsstufen sortieren.
+L51-04|G1F-1,G1S-2|fe|m|Superlative erkennen.
+L51-05|G1S-1,G1S-2|ul|h|Komparativ/Superlativ übersetzen.
+L51-06|G2Fa-1,G2Fa-2|fe|h|Adverbien auswählen.
+L51-07|G2Fb-1,G2Fb-2|fb|h|Adverbsteigerung.
+L51-08|G2Fa-1,G2Fb-1|fe|m|Adverbien und Steigerungsstufen.
+L51-09|G1S-1,G2Fa-2,G2Fa-3|ul|h|Adjektiv vs. Adverb.
+L51-10|G1S-1,G1F-2|ul|m|Komparativ im Motto.
+L52-01|W|wbi|h|Fremdwörter.
+L52-02|W|wa|m|Synonyme.
+L52-03|G1F-1,G1F-2|fb|h|Unregelmäßige Komparation.
+L52-04|G1F-1,G1F-3|fe|h|Adverbien unregelmäßig.
+L52-05|G1F-2,G1F-3|fb|h|Komparation im Text.
+L52-06|G2S-1,G2S-2|ul|h|Ablativus comparationis.
+L52-07|G1F-2,@51:G1F-2|fb|m|Slogans mit Komparativ/Superlativ.
+L53-01|W|wbi|h|Wortfamilien.
+L53-02|GS-F-1,GS-F-3|fe|h|PFA erkennen und übersetzen.
+L53-03|GS-F-3,GS-F-2|ud|h|PFA final ins Lateinische.
+L53-04|GS-F-2,GS-F-3|fb|h|PFA bilden.
+L53-05|WHF-1,WHS-2|fb|h|Alle Partizipien bilden.
+L53-06|WHS-1,WHS-2|ul|h|Partizipialkonstruktionen im Text.
+L53-07|GS-F-1,GS-F-2|wbi|m|abiturus.
+L54-01|W|wa|h|Wortschatz Abschied.
+L54-02|G1F-1,G1S-1|ul|h|Infinitiv Futur im AcI.
+L54-03|G1S-1,G1S-2|ul|h|Zeitverhältnis im AcI.
+L54-04|G2F-1,G2F-2|ul|h|PFA mit esse.
+L54-05|G2F-2,G1S-1|ul|m|PFA + esse im Text.
+L54-06|G3S-1,G3S-2|ul|h|Nachzeitigkeit im Nebensatz.
+L54-07|G2F-2|fs|m|Pläne mit PFA + esse.
+L54-08||sv|n|Relativsatz ohne Bezugswort, kein Ziel.
+L55-01|W|wbi|h|Wortfamilien.
+L55-02|G1F-1,G1S-1|fe|h|Gerundium bestimmen.
+L55-03|G1S-1,G1F-2|ul|h|Gerundium im Satz.
+L55-04|G1S-1,G1F-2|ul|m|Gerundium statt Substantiv.
+L55-05|G2S-1,G2S-2|ul|h|Erweitertes Gerundium.
+L55-06|G1S-1,G1F-1|ul|m|Gerundium in Wendungen.
+L55-07|G2S-1,G2S-2|ul|m|Gerundium mit Objekt.

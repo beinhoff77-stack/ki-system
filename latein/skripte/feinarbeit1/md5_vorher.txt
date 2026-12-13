@@ -1,0 +1,3 @@
+9d6327f54e44c9ad6d9216ef39ec7cb6  stichwort_gruppen.json
+48b441730dc80471dfae7ae8b7d04612  uebung_ziel_zuordnung.json
+a79c153cff886cdd953e11e6351c4390  uebung_ziel_zuordnung_bericht.md

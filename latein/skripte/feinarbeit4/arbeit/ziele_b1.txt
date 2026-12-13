@@ -1,0 +1,201 @@
+L01-G1F-1 [erk] Stamm und Endung eines Verbs unterscheiden
+L01-G1F-2 [bil] Infinitiv aus Stamm + -re bilden
+L01-G1F-3 [erk] a- und e-Konjugation am Stammauslaut erkennen
+L01-G2F-1 [erk] Basisteil und Endung eines Substantivs trennen
+L01-G2F-2 [erk] Nom. Sg. der a-/o-Deklination und Genus an der Endung erkennen
+L01-G2F-3 [ueb] Nom. Sg. mit passendem Artikel übersetzen
+L01-G3Fa-1 [bil] 3. P. Sg. und Pl. aus Stamm + -t/-nt bilden
+L01-G3Fa-2 [ueb] 3.-Person-Formen mit passendem Personalpronomen übersetzen
+L01-G3S-1 [erk] Subjekt und Prädikat bestimmen
+L01-G3S-2 [erk] Kongruenz in Numerus prüfen
+L01-G3S-3 [ueb] Satz nur aus Prädikat mit ergänztem Personalpronomen übersetzen
+L01-G3Fb-1 [bil] est/sunt
+L01-G3Fb-2 [ueb] est/sunt
+L01-G4F-1 [bil] Nom. Pl. der a-/o-Deklination
+L01-G4F-2 [erk] Nom. Pl. an -ae/-ī/-a
+L02-G1F-1 [erk] Vokativ als Anredekasus
+L02-G1F-2 [bil] Vok. Sg. auf -e bzw. -ī (bei -ius)
+L02-G2F-1 [bil] Imp. Sg. und Pl. der a-/e-Konjugation
+L02-G2F-2 [ueb] Imperativ als Befehl
+L02-G+S-1 [erk] Apposition und Bezugswort
+L02-G+S-2 [ueb] Apposition vor das Bezugswort stellen
+L02-G3F-1 [bil] 3. P. Sg./Pl., Infinitiv, Imperativ der i-Konjugation
+L02-G3F-2 [erk] Bindevokal -u- in der 3. P. Pl.
+L03-G1F-1 [bil] 1. und 2. Person Sg./Pl. im Präsens in a-/e-/i-Konjugation
+L03-G1F-2 [ueb] mit Personalpronomen ich/du/wir/ihr
+L03-G2F-1 [bil] Akk. Sg./Pl. der a-/o-Deklination
+L03-G2F-2 [erk] mehrdeutige Endungen am Kontext unterscheiden
+L03-G2S-1 [erk] Akkusativobjekt an der Endung
+L03-G2S-2 [ueb] Wortstellung ans Deutsche anpassen
+L04-G1F-1 [bil] Präsens und Imperativ der kons. Konjugation mit Bindevokal
+L04-G1F-2 [erk] kons. Konjugation am Stammauslaut
+L04-G2F-1 [bil] Formen der kons. Konj. (ī)
+L04-G2F-2 [erk] Konjugation aus Lernform bestimmen
+L04-G2F-3 [erk] Betonung der Infinitive
+L05-G1F-1 [bil] Nom./Akk. der kons. Deklination
+L05-G1F-2 [erk] mehrdeutiges -ēs am Kontext deuten
+L05-G2F-1 [bil] Präsens und Imperativ von esse
+L05-G2F-2 [erk] Kompositum aus Präfix + Verbum simplex
+L05-G2F-3 [ueb] ab-esse: weg sein / fehlen
+L05-G2S-1 [erk] Prädikatsnomen vs. Apposition
+L05-G2S-2 [erk] esse als Hilfsverb oder Vollverb
+L05-G2S-3 [ueb] est/sunt mit 'es gibt/es findet statt' bzw. 'ist/sind'
+L06-G1F-1 [bil] Dativ Sg./Pl. der a-/o-/kons. Deklination
+L06-G1F-2 [erk] mehrdeutiges -ae/-īs am Kontext deuten
+L06-G1S-1 [erk] Dativobjekt an der Endung
+L06-G1S-2 [ueb] erst Prädikat, dann Subjekt bestimmen
+L06-G2F-1 [bil] Formen von posse aus pot- + esse
+L06-G2F-2 [ueb] posse mit 'können'
+L07-G1F-1 [bil] Genitiv Sg./Pl. der a-/o-/kons. Deklination
+L07-G1F-2 [erk] mehrdeutige Genitivformen am Kontext deuten
+L07-G1S-1 [erk] Genitivattribut
+L07-G1S-2 [ueb] Genitiv mit 'des/der ...' wiedergeben
+L07-G2F-1 [erk] Stamm der kons. Deklination über den Genitiv
+L07-G2F-2 [bil] Kasusformen mit Stamm aus Lernform
+L08-G1F-1 [bil] Ablativ Sg./Pl. der a-/o-/kons. Deklination
+L08-G1F-2 [erk] domin-a (Nom.) von domin-ā (Abl.) unterscheiden
+L08-G1F-3 [ueb] Ablativ mit passender Präposition
+L08-G1S-1 [erk] Adverbiale (Ablativ, Adverb) im Satz
+L08-G1S-2 [erk] Satzglieder und Satzgliedteile unterscheiden
+L08-G2S-1 [erk] Funktion des Ablativs (Mittel, Grund, Trennung) über die Frage
+L08-G2S-2 [ueb] passende Präposition einsetzen
+L08-G+F-1 [bil] Neutra der kons. Deklination
+L08-G+F-2 [erk] Nom. = Akk. bei Neutra
+L09-G1S-1 [erk] Präposition + Nomen als Präpositionalausdruck
+L09-G1S-2 [erk] Kasus nach Präposition
+L09-G1S-3 [ueb] Präposition + Kasus ins Deutsche übertragen
+L09-G2S-1 [erk] in/sub mit Akk. = Wohin?, mit Abl. = Wo?
+L09-G2S-2 [ueb] in/sub je nach Kasus
+L10-G1F-1 [erk] Personalpronomina der 1./2. Person
+L10-G1F-2 [ueb] Pronomen als Betonung des Subjekts
+L10-G1F-3 [bil] cum an den Ablativ anhängen (mēcum)
+L10-G2F-1 [bil] Formen von is, ea, id
+L10-G2F-2 [erk] mehrdeutiges ea (Nom./Abl. Sg. f; Nom./Akk. Pl. n)
+L10-G2S-1 [erk] drei Verwendungen von is, ea, id
+L10-G2S-2 [ueb] Demonstrativ-, Personal-, Possessivfunktion richtig übersetzen
+L11-G1F-1 [bil] Adjektivformen der a-/o-Deklination
+L11-G1F-2 [erk] KNG-Kongruenz Adjektiv – Bezugswort
+L11-G1F-3 [ueb] Adjektiv mit Bezugswort
+L11-G1S-1 [erk] Adjektiv als Attribut oder Prädikatsnomen
+L11-G1S-2 [ueb] Adjektiv als Attribut bzw. mit 'ist/sind'
+L11-G+F-1 [erk] substantiviertes Adjektiv
+L11-G+F-2 [ueb] das Gute / die Guten / die guten Dinge
+L11-G2F-1 [bil] Formen der Substantive und Adjektive auf -(e)r
+L11-G2F-2 [erk] Basisteil mit/ohne -e- über die Lernform
+L12-G1S-1 [erk] Relativsatz, Bezugswort und Relativpronomen
+L12-G1S-2 [erk] Kongruenz in Numerus/Genus; Kasus aus der Funktion im Relativsatz
+L12-G1S-3 [ueb] Relativsatz mit passendem Relativpronomen
+L12-G1F-1 [bil] Formen des Relativpronomens im Singular
+L12-G1F-2 [ueb] Relativpronomen in allen Kasus
+L12-G2F-1 [bil] Formen des Relativpronomens im Plural
+L12-G2F-2 [erk] mehrdeutiges quae
+L12-G2F-3 [erk] drei Arten des Attributs
+L12-G+S-1 [erk] substantiviertes Neutrum Plural
+L12-G+S-2 [ueb] mit Singular oder mit 'Dinge'
+L13-G1F-1 [erk] Perfektformen an Perfektstamm und Perfektendung erkennen
+L13-G1F-2 [bil] v- und u-Perfekt der a-, e- und i-Konjugation bilden
+L13-G1F-3 [ueb] Perfektformen mit deutschem Perfekt wiedergeben
+L13-G1S-1 [ueb] Perfekt als Erzähltempus mit Präteritum, als Tempus mit Gegenwartsbezug mit Perfekt übersetzen
+L13-G2F-1 [bil] Perfekt der kons. Konjugation, von esse, posse und den Komposita von esse bilden
+L13-G2F-2 [erk] Perfektstamm aus den Stammformen ablesen
+L14-G1F-1 [erk] Präsensformen von velle, nōlle, mālle erkennen
+L14-G1F-2 [bil] Präsensformen von velle, nōlle, mālle bilden
+L14-G1F-3 [ueb] die Formen mit wollen / nicht wollen / lieber wollen übersetzen
+L14-G2S-1 [erk] nōlī/nōlīte + Infinitiv als Verbot erkennen
+L14-G2S-2 [ueb] nōlī/nōlīte + Infinitiv als verneinten Befehl übersetzen
+L14-G2F-1 [bil] u-Perfekt von velle, nōlle, mālle bilden
+L14-G2F-2 [erk] diese Perfektformen erkennen
+L15-G1F-1 [erk] Reduplikations- und s-Perfekt erkennen
+L15-G1F-2 [bil] Perfektformen mit Reduplikation oder s bilden (Stammformen mitlernen)
+L15-G2F-1 [erk] Dehnungsperfekt und Perfekt ohne Stammveränderung erkennen, auch bei gleichen Formen in 3. Sg. und 1. Pl.
+L15-G2F-2 [bil] alle sechs Perfektarten anhand der Stammformen bilden
+L16-G1F-1 [erk] Imperfektformen am Tempuszeichen -bā-/-ēbā- erkennen
+L16-G1F-2 [bil] Imperfekt aller Konjugationen bilden
+L16-G1F-3 [ueb] Imperfekt mit dem Präteritum übersetzen
+L16-G1S-1 [erk] Imperfekt als Hintergrund-/Dauertempus und Perfekt als punktuelles Ereignis unterscheiden
+L16-G1S-2 [ueb] beide Tempora mit Präteritum übersetzen
+L16-G2F-1 [bil] Imperfekt von esse, posse, velle, nōlle, mālle bilden
+L16-G2F-2 [ueb] diese Formen mit Präteritum übersetzen
+L17-G1S-1 [erk] einen AcI an Akkusativ + Infinitiv erkennen
+L17-G1S-2 [ueb] AcI mit dass-Satz übersetzen (Akkusativ → Subjekt, Infinitiv → Prädikat), Gleichzeitigkeit durch passendes Tempus wiedergeben
+L17-G2S-1 [erk] Dativus possessivus (Dativ + esse) erkennen
+L17-G2S-2 [ueb] mit „haben/besitzen“ übersetzen (Dativ → Nominativ, Nominativ → Akkusativ)
+L18-G1F-1 [erk] Infinitiv Perfekt an -isse erkennen
+L18-G1F-2 [bil] Infinitiv Perfekt aus Perfektstamm + -isse bilden
+L18-G1S-1 [erk] Vorzeitigkeit im AcI am Infinitiv Perfekt erkennen
+L18-G1S-2 [ueb] Infinitiv Perfekt im dass-Satz mit Perfekt bzw. Plusquamperfekt wiedergeben
+L18-G2S-1 [erk] Akkusativ der Zeitdauer erkennen (Frage Wie lange?)
+L18-G2S-2 [ueb] mit „… lang“ übersetzen
+L19-G1F-1 [erk] ein-, zwei- und dreiendige Adjektive der kons. Dekl. erkennen
+L19-G1F-2 [bil] Formen dieser Adjektive bilden (Abl. Sg. -ī, Nom./Akk. Pl. n -ia, Gen. Pl. -ium)
+L19-G1F-3 [ueb] KNG-Kongruenz beachten und übersetzen
+L19-G2F-1 [erk] Kardinal- und Ordinalzahlen 1–12 erkennen
+L19-G2F-2 [bil] ūnus, duo, trēs deklinieren; Ordinalzahlen wie a-/o-Adjektive deklinieren
+L19-G2F-3 [ueb] Zahlen übersetzen
+L20-G1F-1 [erk] Possessivpronomina erkennen
+L20-G1F-2 [bil] Possessivpronomina wie a-/o-Adjektive dekliniert in KNG-Kongruenz verwenden
+L20-G1F-3 [ueb] Possessivpronomina mit mein/dein/sein/ihr/unser/euer übersetzen
+L20-G1S-1 [erk] reflexiven (suus) und nicht-reflexiven (eius, eōrum/eārum) Gebrauch unterscheiden
+L20-G1S-2 [ueb] Possessivpronomen der 3. Person je nach Bezug übersetzen
+L20-G2F-1 [erk] sibi, sē, sēcum als reflexive Formen erkennen
+L20-G2F-2 [bil] Reflexivpronomen im Dat., Akk., Abl. verwenden
+L20-G2S-1 [erk] reflexive und nicht-reflexive Personalpronomen unterscheiden
+L20-G2S-2 [ueb] sē/sibi mit sich, eam/eum u. a. mit sie/ihn übersetzen
+L20-G3S-1 [erk] reflexives oder nicht-reflexives Subjekt im AcI erkennen
+L20-G3S-2 [ueb] AcI mit sē bzw. eam/eum richtig übersetzen
+L21-G1F-1 [erk] Formen von īre im Präsens, Imperfekt und Imperativ erkennen
+L21-G1F-2 [bil] Präsens, Imperfekt und Imperativ von īre bilden
+L21-G1F-3 [ueb] Formen mit gehen übersetzen
+L21-G2F-1 [erk] Perfektformen von īre erkennen (auch Mehrdeutigkeit mit is, ea, id)
+L21-G2F-2 [bil] Perfekt und Inf. Perf. von īre bilden
+L21-G3S-1 [erk] Genitivus possessivus (auch mit unpersönlichem est + Inf.) erkennen
+L21-G3S-2 [ueb] mit Besitzer-/Aufgabe-/Eigenschafts-Wendungen übersetzen
+L22-G1F-1 [erk] Plusquamperfekt am Tempuszeichen -era- erkennen (nicht mit Perfekt -ērunt verwechseln)
+L22-G1F-2 [bil] Plusquamperfekt aller Verben bilden
+L22-G1F-3 [ueb] Plusquamperfekt mit deutschem Plusquamperfekt übersetzen
+L22-G1S-1 [erk] Vorzeitigkeit in der Vergangenheit erkennen
+L22-G1S-2 [ueb] Plusquamperfekt mit Plusquamperfekt übersetzen
+L22-G2S-1 [erk] relativen Satzanschluss am Relativpronomen am Satzanfang erkennen
+L22-G2S-2 [ueb] Relativpronomen am Satzanfang mit dieser/diese/dieses übersetzen
+L22-G3S-1 [erk] Ablativ der Zeit (Frage Wann?) erkennen
+L22-G3S-2 [ueb] mit in/zu + Zeitangabe übersetzen
+L23-G1F-1 [erk] Futur I der i-/kons. Konj. und der Sonderverben erkennen
+L23-G1F-2 [bil] Futur I bilden (Kamel-Futur; esse, posse, velle, nōlle, mālle, īre)
+L23-G1F-3 [ueb] Futur I mit werden + Infinitiv übersetzen
+L23-G1S-1 [ueb] Futur I mit Futur oder (bei Zeitsignal) Präsens übersetzen
+L23-G2F-1 [erk] Futur I an -b-/-bi-/-bu- erkennen und vom Imperfekt (-bā-) unterscheiden
+L23-G2F-2 [bil] Futur I der a- und e-Konjugation bilden
+L23-G2F-3 [ueb] mit werden + Infinitiv übersetzen
+L23-G3S-1 [erk] Wortfragen und Satzfragen sowie die Fragepartikel -ne, nōnne, num erkennen
+L23-G3S-2 [ueb] Fragesätze samt erwarteter Antwort übersetzen
+L24-G1S-1 [erk] Beiordnung und Unterordnung, Adverbialsätze und ihre Sinnrichtungen erkennen
+L24-G1S-2 [ueb] Adverbialsätze mit quia, sī, quamquam, dum, postquam übersetzen; Tempus im dt. Nebensatz nach dem übergeordneten Satz wählen
+L24-G2F-1 [erk] Futur II am Tempuszeichen -eri- erkennen (nicht mit Plusquamperfekt -era- verwechseln)
+L24-G2F-2 [bil] Futur II aller Verben bilden
+L24-G2F-3 [ueb] Futur II mit Perfekt oder Futur II übersetzen
+L24-G2S-1 [erk] Futur II als Vorzeitigkeit in der Zukunft erkennen
+L24-G2S-2 [ueb] Futur II mit Perfekt oder Präsens, zusammen mit Futur I, übersetzen
+L01-W [W] Lernwörter und Wendungen der Lektion n=27
+L02-W [W] Lernwörter und Wendungen der Lektion n=25
+L03-W [W] Lernwörter und Wendungen der Lektion n=23
+L04-W [W] Lernwörter und Wendungen der Lektion n=26
+L05-W [W] Lernwörter und Wendungen der Lektion n=24
+L06-W [W] Lernwörter und Wendungen der Lektion n=26
+L07-W [W] Lernwörter und Wendungen der Lektion n=25
+L08-W [W] Lernwörter und Wendungen der Lektion n=30
+L09-W [W] Lernwörter und Wendungen der Lektion n=30
+L10-W [W] Lernwörter und Wendungen der Lektion n=28
+L11-W [W] Lernwörter und Wendungen der Lektion n=28
+L12-W [W] Lernwörter und Wendungen der Lektion n=27
+L13-W [W] Lernwörter und Wendungen der Lektion n=24
+L14-W [W] Lernwörter und Wendungen der Lektion n=26
+L15-W [W] Lernwörter und Wendungen der Lektion n=20
+L16-W [W] Lernwörter und Wendungen der Lektion n=18
+L17-W [W] Lernwörter und Wendungen der Lektion n=15
+L18-W [W] Lernwörter und Wendungen der Lektion n=18
+L19-W [W] Lernwörter und Wendungen der Lektion n=21
+L20-W [W] Lernwörter und Wendungen der Lektion n=21
+L21-W [W] Lernwörter und Wendungen der Lektion n=21
+L22-W [W] Lernwörter und Wendungen der Lektion n=21
+L23-W [W] Lernwörter und Wendungen der Lektion n=15
+L24-W [W] Lernwörter und Wendungen der Lektion n=8

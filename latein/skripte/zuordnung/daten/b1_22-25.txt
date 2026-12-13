@@ -1,0 +1,37 @@
+L22-01|W|ks|h|Wortschatz Troja, Sachwissen.
+L22-02|G1F-1,G1S-1|fe|h|Plusquamperfektformen auswählen.
+L22-03|G1F-2,G1S-2|fb|h|Plusquamperfekt bilden, zeitliche Reihenfolge.
+L22-04|@13:G1F-2,G1F-2|fb|h|Perfekt und Plusquamperfekt bilden.
+L22-05|G1F-3,G1S-2|ul|h|Plusquamperfekt im Text.
+L22-06|G2S-1,G2S-2|ul|h|Relativer Satzanschluss.
+L22-07|G3S-1,G3S-2|ul|h|Ablativus temporis.
+L22-08|G1F-2,@13:G1F-2|fb|m|Verbformen tabellarisch bilden.
+L23-01|W|wa|h|Wortschatz Unterwelt.
+L23-02|G1F-1,G1S-1|fe|h|Futurformen erkennen.
+L23-03|G1F-2,G2F-2|fb|h|Futur I bilden.
+L23-04|G1F-2,G2F-2|fb|h|Futur I bilden.
+L23-05|G1S-1,G1F-3|ul|h|Futur im Text übersetzen.
+L23-06|G2F-1,G2F-3|fe|h|Futur und Imperfekt unterscheiden.
+L23-07|G1F-2,G2F-2|fb|m|Futur der Konjugationen.
+L23-08|G3S-1,G3S-2|ul|h|Fragesätze übersetzen.
+L23-09|G3S-2|fs|m|Antworten auf Fragen.
+L24-01|W|fs|h|Wortschatz Stadtgründung.
+L24-02|W,G1S-1|fe|h|Subjunktionen nach Sinnrichtung ordnen.
+L24-03|G1S-2,G2S-2|ul|m|Tempora in Satzgefügen.
+L24-04|G1S-2|ul|h|Subjunktionen si, quamquam, quia.
+L24-05|G1S-1,G1S-2|sa|h|Nebensätze erkennen und übersetzen.
+L24-06|G1S-1,G1S-2|fb|m|Satzgefüge bilden.
+L24-07|G2F-1,G2F-2|fe|h|Futur II erkennen und bestimmen.
+L24-08|G2S-1,G2S-2|ul|h|Futur II übersetzen.
+L24-09|G2S-1,G2S-2,G2F-2|ud|h|Futur II ins Lateinische.
+L24-10||ul|n|Mehrdeutigkeit, kein klares Ziel.
+L25-01||tv|n|Lesekompetenz, kein Ziel in Lektion 25 angelegt.
+L25-02||tv|n|Textverständnis Personen, kein Ziel vorhanden.
+L25-03||tv|n|Zeitangaben zum Text, kein Ziel in Lektion 25 vorhanden.
+L25-04||tv|n|Reihenfolge im Text.
+L25-05|@13:G2F-2|fb|m|Verbformen aus Perfekt- und Präsensstamm.
+L25-06|@17:G1S-1|fb|m|AcI-Kombinationen bilden (Wiederholung).
+L25-07||tv|n|Satzbedeutung zuordnen.
+L25-08|@17:G1S-1|fe|m|Akkusativ im AcI erkennen.
+L25-09||wbi|n|Fremdwörter, kein Ziel vorhanden.
+L25-10||tv|n|Sprecher erschließen.

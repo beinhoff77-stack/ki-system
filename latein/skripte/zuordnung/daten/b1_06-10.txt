@@ -1,0 +1,44 @@
+L06-01|W|wa|h|Wortschatz Forum, Berufe.
+L06-02|G1F-1,G1S-1|fe|h|Dative finden und Numerus bilden.
+L06-03|G1F-1,G1S-1|fb|m|Sätze mit Dativ bilden und übersetzen.
+L06-04|G1F-2,G1S-1|ul|h|Dativ übersetzen, Mehrdeutigkeit -ae/-is.
+L06-05|G1S-1,G1S-2|ul|h|Sätze mit Dativ übersetzen.
+L06-06|G2F-1,G2F-2|fb|h|posse-Formen aus esse.
+L06-07|G2F-1,G2F-2|fb|h|posse und esse ergänzen.
+L06-08|W|fs|m|Wortschatz Forum frei anwenden.
+L06-09||ks|n|Götter recherchieren, kein Grammatik-Ziel.
+L07-01|W|wa|h|Fremdwörter, Wortschatz.
+L07-02||ml|n|Wörter im Buchstabentext suchen, kein klares Ziel.
+L07-03|G1F-1,G1F-2,G1S-1|fe|h|Kasus erkennen inkl. Genitiv.
+L07-04|G1F-2,G1S-1|fe|h|Genitive erkennen.
+L07-05|G1F-1,G1S-2|fb|h|Genitiv bilden und übersetzen.
+L07-06|G1S-2,G1F-1|ud|h|Genitiv im Satz ins Lateinische.
+L07-07|G2F-1,G2F-2|fb|h|Nominativ aus Genitiv ableiten.
+L07-08|G1S-1,G1F-2|fe|m|Formen bestimmen, Wortstellung.
+L07-09|W|fs|m|Wortschatz Sport.
+L08-01|W|wa|h|Wortschatz Gladiator.
+L08-02|W|wa|m|Vokale ergänzen, Wortschatz.
+L08-03|W,G1F-1,G1F-2|fe|h|Ablativformen erkennen.
+L08-04|G1F-2,G1F-1|fe|m|Kasus unterscheiden.
+L08-05|G1F-1,G2S-1|fb|h|Ablativ bilden.
+L08-06|G1F-3,G2S-2|ul|m|Ablativ im Text übersetzen.
+L08-07|G2S-1,G2S-2|ul|h|Ablativfunktionen bestimmen.
+L08-08|G2S-1,G2S-2|ul|m|Ablativ übersetzen und erklären.
+L08-09|W|wa|m|Wortschatz, Rückübersetzung.
+L09-01|W,G1S-1,G1S-2|fe|h|Präpositionen und Kasus.
+L09-02|G1S-2,W|fb|m|Kleidung, Ablativ.
+L09-03|G1S-2,G1S-3|ul|h|Präposition und Kasus zuordnen.
+L09-04|G1S-3|ul|h|Präpositionen übersetzen.
+L09-05|G1S-3|sv|m|mit durch cum+Abl. oder bloßen Ablativ.
+L09-06|G1S-2,G1S-3|ul|m|Präpositionen in Sätzen.
+L09-07|G2S-1,G2S-2|ul|h|in/sub mit Akk./Abl.
+L09-08|G1S-2,G2S-1|fs|m|Ortsangaben mündlich anwenden.
+L10-01|W|wbi|h|Wortbildung, Fremdwörter.
+L10-02|@7:G1F-1|ks|m|Namenserklärung Rückgriff Genitiv.
+L10-03|G1F-1,G1F-2|fe|h|Personalpronomina erkennen.
+L10-04|G1F-1,G1F-2|tv|m|Gespräch mit Personalpronomina.
+L10-05|G2F-1,G2F-2|fe|h|Formen is, ea, id zuordnen.
+L10-06|G2F-1,G2S-2|ul|h|Pronomen is, ea, id einsetzen.
+L10-07|G2S-1,G2S-2|ul|h|is, ea, id statt Namen.
+L10-08|G2S-2,G2F-1|ul|h|Genitive von is/ea/id übersetzen.
+L10-09|W|ul|m|convenire in Mehrdeutigkeit, Wortschatz.

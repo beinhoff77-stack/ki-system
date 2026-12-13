@@ -1,0 +1,40 @@
+L56-01|W|wbi|h|Fremdwörter.
+L56-02|W|wa|h|Wortfeld Heilung.
+L56-03|G1S-1|fe|h|Modus bestimmen.
+L56-04|G1S-1,G1S-2|ul|h|Wunschsätze Imperfekt/Plusquamperfekt.
+L56-05|G2S-1,G2S-2|ul|h|Erfüllbare Wünsche.
+L56-06|G1S-2,G2S-2|ul|h|utinam/velim übersetzen.
+L56-07|G1S-1,G2S-1|fe|h|Erfüllbare/unerfüllbare Wünsche unterscheiden.
+L56-08|G2S-1,G2S-2|fb|m|Wünsche umformulieren.
+L56-09|G1S-2,G2S-2|ul|m|Ausruf Wunsch.
+L57-01|W|wa|h|Wortfeld Weissagung.
+L57-02|G1S-1,G1S-3|fe|h|Modus/Konjunktiv-Funktion.
+L57-03|G1S-1,G1S-2|ul|h|Hortativ/Jussiv.
+L57-04|G1S-1,G1S-2|ul|h|Prohibitiv.
+L57-05|G1S-2,G1S-3|ul|h|Konjunktiv im Hauptsatz im Text.
+L57-06|G2S-1,G2S-2|fe|h|aliquis bestimmen.
+L57-07|G2S-2,G2F-1,W|ul|m|aliquis in Orakelsprüchen.
+L57-08||ul|n|Mehrdeutigkeit AcI/Satzglieder.
+L58-01|W|wbi|h|Wortfamilien.
+L58-02|W,G1F-1,G1F-2|fb|h|Deponentien zuordnen und bilden.
+L58-03|G1F-3,W|fb|m|Lückentext Deponentien.
+L58-04|G1F-3,G2F-2|ul|m|Deponentien im Text.
+L58-05|G2F-1,G2F-2|fe|h|Perfektformen der Deponentien.
+L58-06|G2F-2,G1F-3|ul|h|Deponentien im Text.
+L58-07|W|wa|m|conficere Bedeutungen, Wortschatz.
+L58-08|W|wa|m|cum Bedeutungen, Wortschatz.
+L58-09|G1F-2,G2F-1|fs|m|Aufgaben mit Deponentien erfinden.
+L59-01|W|wa|h|Lernwortschatz.
+L59-02|G1F-3,G2F-3|ul|m|Deponentien im Text.
+L59-03|W,G1F-1,G1F-3|fe|h|Deponentien erkennen.
+L59-04|G1F-3,G2F-3|ul|m|Aktiv-Entsprechungen der Deponentien.
+L59-05|G1F-3,G1F-2|fb|m|Deponentien einsetzen.
+L59-06|G2F-1,G2F-3|sa|h|Partizipialausdrücke.
+L59-07||ks|n|Kaiserwissen.
+L60-01|W|wa|h|Verwechslungsgefahr.
+L60-02|G1F-1,G1F-2|fb|h|Semideponentien.
+L60-03|G1F-2,G1F-3|fe|m|Perfektstamm von Semideponentien.
+L60-04|G1F-1,G1F-3|ul|h|Semideponentien.
+L60-05|G2S-2,G2F-1|ul|h|quidam.
+L60-06||ks|n|Realien.
+L60-07|W|wa|h|Wortschatz Recht.

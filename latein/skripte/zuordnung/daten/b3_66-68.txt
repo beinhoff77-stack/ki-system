@@ -1,0 +1,20 @@
+L66-01|W|wa|h|Gegensätze Wortschatz.
+L66-02|W|wbi|m|Fremdwörter.
+L66-03|G1F-1,G1F-2|fe|h|Pronomina bestimmen.
+L66-04|G1F-3,G1F-1|ul|h|Verallgemeinernde Relativpronomina.
+L66-05|G2S-1,G2S-2|ul|h|Relativsätze mit Nebensinn.
+L66-06|W|wa|m|Wortschatz Seefahrt.
+L66-07||tv|n|Zitate, Textverständnis.
+L67-01|W|wa|m|Wortarten, Wortschatz.
+L67-02|W|ul|m|Mehrdeutige Wörter, Wortschatz.
+L67-03|G1S-1,G1S-2|ul|h|Konjunktiv im Hauptsatz, Potentialis, Formen bilden.
+L67-04|G2S-1,G2S-2|ul|h|Deliberativ.
+L67-05|W|wa|h|Wortschatz Epikureismus.
+L67-06||tv|n|Philosophenschulen.
+L68-01|W|wa|h|Wortschatz Humanismus.
+L68-02|W|wbi|m|Modernes Latein Wortbildung.
+L68-03|G1S-1,G1S-2|ul|h|Relativsatz ohne Bezugswort.
+L68-04|G1S-2,G2S-2|ul|m|Relativsätze im Text.
+L68-05|G2S-1,G2S-2|ul|h|Verschränkte Relativsätze.
+L68-06|W|ul|m|Lexikoneintrag, Wortschatz.
+L68-07||fs|n|Humanistennamen.

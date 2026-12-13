@@ -1,0 +1,58 @@
+Z51-54-01|@51:G1F-2,@51:G1S-1|fb|m|Komparative nach KNG zuordnen.
+Z51-54-02|@51:G1F-1,@51:G1S-2|fe|h|Superlative erkennen und übersetzen.
+Z51-54-03|@51:G2Fb-1,@51:G2Fb-2|fb|h|Adverbien steigern.
+Z51-54-04|@51:G1S-1,@51:G1S-2|ul|m|Komparativ/Superlativ in Sprüchen.
+Z51-54-05|@53:GS-F-2,@53:WHF-1|fb|h|PPP in PFA umwandeln.
+Z51-54-06|@54:G1F-1,@54:G1S-1,@53:GS-F-3|ul|h|PFA und Infinitiv Futur im AcI.
+Z51-54-07|@54:G3S-2,@54:G3S-3|ul|h|Nachzeitigkeit im Nebensatz.
+Z51-54-08||wbi|n|Fremdwörter.
+Z51-54-09||fe|n|Wortarten/Formen allgemein.
+Z51-54-10||wa|n|Gegensätze.
+Z51-54-11|@53:WHF-1,@52:G2S-1,@52:G2S-2|fe|h|Partizipien und Ablativus comparationis.
+Z51-54-12||wa|n|Mehrdeutigkeit.
+Z51-54-13|@54:G3S-3|fe|m|Konjunktiv Tempora bestimmen.
+Z51-54-14||fe|n|Passivformen, Stoff früherer Bände.
+Z51-54-15||wbi|n|Fremdwörter.
+Z55-58-01||wa|n|Gegensätze.
+Z55-58-02|@55:G1S-1,@55:G1F-1|ul|h|Gerundium.
+Z55-58-03|@56:G1S-2,@56:G2S-2|ul|h|Wunschsätze.
+Z55-58-04|@58:G1F-1,@58:G1F-3|fe|h|Deponentien.
+Z55-58-05|@57:G1S-1,@57:G1S-3,@56:G2S-1|fe|h|Konjunktiv-Verwendungen sortieren.
+Z55-58-06|@57:G2S-1,@57:G2S-2|ul|h|aliquis.
+Z55-58-07||wbi|n|Fremdwörter.
+Z55-58-08|@55:G1F-1,@53:WHF-1|fe|h|Partizip vs. Gerund.
+Z55-58-09||wa|n|Mehrdeutigkeit.
+Z55-58-10||wa|n|Mehrdeutigkeit.
+Z55-58-11|@58:G1F-2,@58:G1F-3|fb|h|Deponens und Aktiv.
+Z55-58-12|@58:G2F-2,@58:G1F-3|ul|m|Formen im Text.
+Z59-63-01||wa|n|Verwechslungsgefahr.
+Z59-63-02|@59:G1F-1,@60:G1F-1|fe|h|(Semi-)Deponentien.
+Z59-63-03|@59:G1F-3,@60:G1F-3|ul|h|Deponentien und Semideponentien.
+Z59-63-04|@61:WHS-1,@61:WHS-2|fe|h|Genitiv vs. Ablativ.
+Z59-63-05|@61:WHS-1,@61:G2S-1|fb|h|Genitivfunktionen.
+Z59-63-06|@62:GF-1,@62:GS-1,@62:WHS-1|fe|h|Gerundium/Gerundivum.
+Z59-63-07||ks|n|Römische Werte.
+Z59-63-08|@60:G2F-1|fe|h|Formen von quidam.
+Z59-63-09|@60:G2S-2|ul|h|quidam im Text.
+Z59-63-10||tv|n|Huldigung, Textverständnis.
+Z59-63-11|@61:G1S-1,@61:G1S-2|ul|h|Genitiv/Ablativ der Beschaffenheit.
+Z59-63-12|@62:GF-1,@62:WHF-1|fe|h|nd- oder nt-Formen.
+Z59-63-13||wa|n|Sachfeld Religion.
+Z59-63-14||ul|n|Quellenkritik.
+Z59-63-15|@62:GS-2|ul|m|Gerundium/Gerundiv im Text.
+Z64-68-01||wa|n|Sachfeld.
+Z64-68-02||wbi|n|Fremdwörter.
+Z64-68-03|@64:G1F-2,@64:G1F-3|fb|h|fieri.
+Z64-68-04|@64:G2S-1,@64:G2S-2|ul|h|Korrelativa.
+Z64-68-05||ul|n|Textübersetzung Philosophie.
+Z64-68-06|@68:W|wbi|m|Wortfamilien zu Lektion 68.
+Z64-68-07|@66:G1F-1,@66:G1F-2|fe|h|Relativpronomina.
+Z64-68-08|@66:G2S-2,@66:G2S-1|ul|h|Relativsätze mit Nebensinn.
+Z64-68-09|@67:G2S-1,@67:G2S-2|ul|h|Deliberativ.
+Z64-68-10||ul|n|Imperativ, kein Ziel.
+Z64-68-11||wa|n|Mehrdeutigkeit probare.
+Z64-68-12||ul|n|Textübersetzung Denktraditionen.
+Z64-68-13||ul|n|dum mit Konjunktiv, kein Ziel.
+Z64-68-14|@64:G2S-1,@64:G2S-2|ul|h|Korrelativa tot-quot.
+Z64-68-15||fe|n|Gemischte Formen.
+Z64-68-16||ul|n|Spruch mit Gerundiv, nicht in Lektionen 64-68.

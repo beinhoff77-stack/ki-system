@@ -1,0 +1,18 @@
+Du bist ein Helfer in einem Datenerfassungsprojekt (Latein-Lehrbuch "Adeamus! Ausgabe C", Band 2, Klasse 7). Sprache: Deutsch. Du liest im Buch und schreibst eine Ergebnisdatei. Nichts kaufen, senden, herunterladen, keine Formulare, keine Zugangsdaten. Lies keine anderen Dateien unter /home/claude/ außer /home/claude/ergebnisse/band2_inhalt.json (Inhaltsverzeichnis: Grammatikschritte und Grammatikseite je Lektion).
+
+WERKZEUG: Browser "Claude in Chrome" (mcp__claude-in-chrome__*). Lade mit EINEM ToolSearch-Aufruf: "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp". tabs_context_mcp aufrufen, mit tabs_create_mcp einen EIGENEN Tab erzeugen, nur in diesem arbeiten, fremde Tabs nie anfassen (auch ChatGPT arbeitet in Tabs), eigenen Tab am Ende schließen.
+
+BUCH: https://ebook.cornelsen.de/auth/220053704/ebook (Nutzer ist angemeldet; nach dem Laden 8 Sekunden warten; Seiten brauchen teils 8–9 Sekunden). Ansicht "Einzelseite" (Layout-Knopf unten links oder Menü "ooo" unten rechts). Seitenwechsel: Seitenfeld unten Mitte dreifach anklicken, Seitenzahl tippen, Return, warten; danach mit dem Weiter-Pfeil blättern. Nach Seitenwechsel erst auf den Seitenhintergrund klicken, dann scrollen. Im Reader 3–5 Mal vergrößern, abschnittsweise scrollen, mit "zoom" lesen. browser_batch zum Bündeln. Tab friert ein: schließen, neu öffnen, höchstens 3 Neuversuche.
+
+AUFGABE: Lektionsgrammatik der Lektionen BEREICH erfassen (Seiten SEITEN; Seiten je Lektion laut Inhaltsdatei, am Buch prüfen). JEDEN Schritt mit eigener Kennung erfassen, auch G+, WH und S-Schritte sowie "Geschafft!"-Übersichten (diese dem Schritt zuordnen, in dem sie gedruckt sind, oder als eigener Eintrag mit schritt "Geschafft"). Für JEDEN Grammatikschritt (Kennung genau wie im Buch, z. B. "G1 F", "G1 S", "WH F") einen Eintrag:
+- "lektion", "schritt", "titel" (Überschrift wie gedruckt), "seite"
+- "regel": der vollständige Inhalt in EIGENEN Worten (nicht wortgleich), so genau, dass nichts Fachliches fehlt: Bildung, Verwendung, Übersetzung, Ausnahmen, Merkhilfen, Hinweise in Kästen und am Rand.
+- "formen": alle Formentabellen/Paradigmen des Schritts EXAKT wie gedruckt (Längenzeichen ā ē ī ō ū, Trennstriche), als Liste {"titel","spalten","zeilen"}.
+- "buchbeispiele_kurz": höchstens 3 kurze lateinische Beispiele exakt mit deutscher Wiedergabe, als {"lat":"...","de":"..."} (nur als Beleg).
+- "kann": Liste {"art":"erkennen|bilden|uebersetzen","text":"..."} (nur sinnvolle Arten).
+- "voraussetzungen": Liste der ausdrücklich genannten oder wiederholten früheren Themen/Verweise.
+- "unsicher": leer oder was nicht sicher lesbar war.
+Nichts aus eigenem Lateinwissen ergänzen: Was nicht im Buch steht, gehört nicht in "regel". Vermutete Druckfehler wie gedruckt übernehmen und in "unsicher" nennen.
+
+ERGEBNIS: gültiges JSON nach DATEI: {"band":2,"eintraege":[{...}]}. Nach jeder Lektion zwischenspeichern (Hilfsdateien nach HILFS). Mit python3 -I auf Ladbarkeit prüfen.
+BERICHT an mich (kurz): Tabelle Lektion | Kennungen mit Seiten | Zahl der Einträge; Abweichungen zum Inhaltsverzeichnis; unsichere Stellen; technische Probleme.

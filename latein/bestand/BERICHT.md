@@ -1,5 +1,14 @@
 # BERICHT Bestand Adeamus (Band 1-3), Fassung 6 (12.12.2026)
 
+## Fassung 8 (13.12.2026, Feinarbeit 10)
+
+Fassung 7 liegt unverändert in bestand/alt_v7/ (lernziele, lemmata, woerter); lemmata.json und woerter.json sind byte-gleich. Skripte: /home/claude/skripte/feinarbeit10/f8/. Protokoll: feinarbeit10_protokoll.md, offene Punkte: korrekturen_offen.md (Abschnitt „Feinarbeit 10“), Druckprüfliste: druckpruefliste_f8.md/.json (23 Stellen). Summen unverändert: 768 Einträge, 205 Grammatikschritte, 496 Kann-Ziele, 67 Wortschatz-Ziele.
+
+- **Regeltexte:** 94 Schritte neu gefasst (80 Schritte der Feinarbeit 10 mit den Korrekturen von ChatGPT 1780-1783, dazu 14 Schritte aus Band 1/3 mit den Ersetzungen aus 1785/1786). Alter Text in `regel_alt` (bei 17 Schritten, die schon einen älteren `regel_alt` hatten, steht der Fassung-7-Text in `regel_alt_f7`). Abstand aller 205 Schritte: eigenständig 112, mittel 93, nah 0 (kein Schritt ab 55).
+- **Teilkarten:** 26 Schritte mit 86 Karten (`teilkarten`, `teilkarten_stand`); 16 Schritte mit Tabellenwunsch (`darstellung` = tabelle, keine Tabelle erfunden); „zu_lang_teilen“ ist erledigt; 3 Karten über 90 Wörter.
+- **Längenzeichen:** ōrāvērunt (L38-G1S, von ChatGPT freigegeben); ě → ĕ in den neuen Regeltexten; „kons. Konjugation (ī)“ nur in Regeltexten durch „konsonantische Konjugation mit kurzem i“ ersetzt (Formentabellen und regel_alt unberührt, am_druck_pruefen).
+- Alle Prüfungen bestanden (Summen, Kennungen, Byte-Gleichheit, Feld-Diff, Längenzeichen, Abstand, Teilkarten-Formen).
+
 ## Fassung 7 (13.12.2026, Feinarbeit 9)
 
 Fassung 6 liegt unverändert in bestand/alt_v6/ (lernziele, lemmata, woerter); englisch_v2.json unverändert, neu plan/englisch_v3.json. Skripte: /home/claude/skripte/feinarbeit9/f7/. Protokoll: feinarbeit9_protokoll.md, offene Punkte: korrekturen_offen.md (Abschnitt „Feinarbeit 9“). Summen unverändert (1753 Buchzeilen, 1272 Lemmata, 205 Grammatikschritte, 496 Kann-Ziele, 67 Wortschatz-Ziele), Kennungen unverändert.

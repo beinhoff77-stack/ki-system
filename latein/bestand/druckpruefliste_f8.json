@@ -1,0 +1,342 @@
+[
+ {
+  "kennung": "G-B1-L04-G2F",
+  "band": 1,
+  "seite": "S.188–189",
+  "suchanker": [
+   "Kons. Konj. (ī): cupĕre",
+   "cupĕre, cupiō → kons. Konj. (ī)",
+   "cupi-t",
+   "cupi-ō",
+   "cupi-u-nt",
+   "cupe!",
+   "cupi-te!",
+   "Vergleich mit colō, Imperativtipp, Übersicht aller fünf Verbtypen"
+  ],
+  "abschrift": "Im alten Regeltext (regel_alt) vier (ī)-Treffer, in Fassung 7 drei ausgeschriebene bzw. geklammerte ī-Etiketten im Regeltext plus Tabellen (Feld formen: Titel „Kons. Konj. (ī): cupĕre – ‚wünschen‘“, Zeile „cupĕre, cupiō → kons. Konj. (ī)“). In Fassung 8 steht im Regeltext „konsonantische Konjugation mit kurzem i“; formen und regel_alt unverändert.",
+  "erwartet": "Soll „konsonantische Konjugation mit kurzem i“, cupĕre, cupiō, cupit, cupiunt, cupe!, cupite! Kurzes i vor -te, kein zweites i. audīre zum Vergleich mit langem ī.",
+  "festhalten": "Ein gedrucktes bloßes i oder ĭ nicht zu ī normalisieren. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "1787; korrekturen_offen.md Feinarbeit 9 (B1 L04 G2 F); ChatGPT 1766",
+  "nr": 1
+ },
+ {
+  "kennung": "G-B1-L07-G1F",
+  "band": 1,
+  "seite": "S.194",
+  "suchanker": [
+   "Randhinweis „fīli-us, Gen. fīli-ī“",
+   "„Doppel-ī“ prüfen, insbesondere „Doppel-i“ ohne Makron als mögliche Lesart"
+  ],
+  "abschrift": "Hier geht es um fīlius, nicht um cupere/capere. Die Vorlage spricht von „Doppel-ī“ (korrekturen_offen F9: ChatGPT 1766 hält ein zweifaches langes ī für falsch); die Formen stehen unverändert als fīli-us, fīli-ī.",
+  "erwartet": "Soll fīli-ī = fīliī, Stammende kurz, Genitivendung lang. Die F7-Erklärung ist richtig. Keine Korrektur zu fīlīī.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "1787; korrekturen_offen.md Feinarbeit 9 (B1 L07 G1 F); ChatGPT 1766",
+  "nr": 2
+ },
+ {
+  "kennung": "G-B1-L13-G1F",
+  "band": 1,
+  "seite": "S.208",
+  "suchanker": [
+   "Kasten „Beachte die Betonung“",
+   "vocāvimus, audīvimus, monuimus",
+   "vocāvērunt, audīvērunt, monuērunt"
+  ],
+  "abschrift": "Kasten „Beachte die Betonung“ mit vocāvimus, audīvimus, monuimus und vocāvērunt, audīvērunt, monuērunt. Der Regeltext (F8) sagt: i von -imus kurz, Betonung auf der drittletzten Silbe (cā, dī, nu), in -ērunt das lange ē betont.",
+  "erwartet": "Soll Betonung cā, dī, nu bzw. jeweils ē in -ērunt. Das i von -imus ist kurz und steht in der vorletzten Silbe. „Endsilbe kurz“ war ein Problem des Vorschlags, nicht als Druckfehler belegt. Die Aussage zu -imus (kurzes i) ist Ergänzung nach der Quantitätsregel.",
+  "festhalten": "Akzente je Wort getrennt vom Längenzeichen erfassen. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "1787; Vorschlag F10 (hinweis)",
+  "nr": 3
+ },
+ {
+  "kennung": "G-B1-L21-G2F",
+  "band": 1,
+  "seite": "S.226",
+  "suchanker": [
+   "eo, is, ii",
+   "Mehrdeutig sind eo, is, ii (im Buch ohne Längenzeichen gedruckt)"
+  ],
+  "abschrift": "Regeltext: „Mehrdeutig sind eo, is, ii (im Buch ohne Längenzeichen gedruckt)“; Tabelle īre – Perfekt mit i-ī, īstī, i-it, i-imus, īstis, i-ērunt, Infinitiv Perfekt īsse.",
+  "erwartet": "Unverändert wie gedruckt, ohne Längenzeichen und im Text gekennzeichnet (ChatGPT 1758: ok).",
+  "festhalten": "Prüfen, ob eo, is, ii im Druck tatsächlich ohne Längenzeichen stehen. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "korrekturen_offen.md Feinarbeit 9 (B1 L21 G2 F)",
+  "nr": 4
+ },
+ {
+  "kennung": "G-B1-L23-G1F",
+  "band": 1,
+  "seite": "S.231",
+  "suchanker": [
+   "Tabellenkopf „kons. Konj. (ī) (capere – „fangen“) (Futur I)“",
+   "capiam, capiēs, capiet, capiēmus, capiētis, capient"
+  ],
+  "abschrift": "Tabellenkopf „kons. Konj. (ī) (capere – „fangen“) (Futur I)“ (Feld formen), Reihe „capiam, capiēs, capiet, capiēmus, capiētis, capient“. Im Regeltext (F8): „konsonantische Konjugation mit kurzem i“; Satz „capere bildet das Futur mit kurzem i im Stamm, etwa capiam“.",
+  "erwartet": "Reihe behalten, Kopf „mit kurzem i“. Kontrolliere insbesondere capiēs (i kurz, ē lang), nicht capīēs.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "1787; korrekturen_offen.md Feinarbeit 9 (B1 L23 G1 F); ChatGPT 1766",
+  "nr": 5
+ },
+ {
+  "kennung": "W-B2-L47-19",
+  "band": 2,
+  "seite": "S.180, Position 12 (unter W-B2-L47-18)",
+  "suchanker": [
+   "Rōmānī Caesarī ultrō honōribus afficiunt.",
+   "Verb und deutscher Satz abgleichen"
+  ],
+  "abschrift": "buch_latein und stichwort beide „Rōmānī Caesarī ultrō honōribus afficiunt.“, buch_deutsch „Die Römer erweisen Caesar freiwillig Ehren.“; am_druck_pruefen „Kasus Caesarī/Caesarem“, keine_kasusaufgabe = true (Quellzeile unverändert).",
+  "erwartet": "Bei afficiunt und gemeinter Ehrung Caesars „Rōmānī Caesarem ultrō honōribus afficiunt.“ Person im Akkusativ, Ehrung im Ablativ. Der deutsche Dativ erklärt keine lateinische Dativform. Bei anderem Verb neu bewerten. Bis zur Klärung keine_kasusaufgabe beibehalten. Empfehlung bei bestätigter Druckabweichung: Original dokumentieren, Lernfassung separat korrigieren.",
+  "festhalten": "Auch Verb und deutschen Satz abgleichen. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "1787; korrekturen_offen.md Feinarbeit 9 (B2 L47)",
+  "nr": 6
+ },
+ {
+  "kennung": "G-B2-L27-G1F",
+  "band": 2,
+  "seite": "S.188",
+  "suchanker": [
+   "kons. Konj. (ī) Präsens Passiv",
+   "capior, caperis, capitur, capimur, capiminī, capiuntur",
+   "agī, capī"
+  ],
+  "abschrift": "Tabelle „kons. Konj. (ī) Präsens Passiv“ (Feld formen) mit capior, caperis, capitur, capimur, capiminī, capiuntur; Infinitive agī, capī. Regeltext F8 ohne (ī)-Bezeichnung.",
+  "erwartet": "Formen so lassen. Klassenname „mit kurzem i“. Das lange -ī in capī ist die Infinitivendung.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788",
+  "nr": 7
+ },
+ {
+  "kennung": "G-B2-L27-G2F",
+  "band": 2,
+  "seite": "S.190",
+  "suchanker": [
+   "agēris ↔ agēris (Randhinweis)",
+   "agĕris / agēris",
+   "caperis / capiēris"
+  ],
+  "abschrift": "Fassung 7: „agēris ↔ agēris“; im Vorschlag war an erster Stelle „agěris“ gesetzt (Hatschek U+011B); Fassung 8: agĕris (Breve U+0115) und agēris im Regeltext.",
+  "erwartet": "Präsens ageris bzw. agĕris, Futur agēris. ĕ ist U+0115, ě (U+011B) ist kein Breve; ebenso in L48. Abgleich mit caperis/capiēris. Deutsche Bauform präzise: „Präteritum von werden + Partizip II“ bzw. „Präsens von werden + Partizip II + werden“.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788",
+  "nr": 8
+ },
+ {
+  "kennung": "G-B2-L29-G1S",
+  "band": 2,
+  "seite": "S.195",
+  "suchanker": [
+   "Randhinweis prīmus/ūnus „immer ein als“"
+  ],
+  "abschrift": "Randhinweis zu prīmus/ūnus im Alttext: „immer ein als“. Fassung 8: „Bei prīmus und ūnus passt oft „als Erster“ oder „als Einziger“.“",
+  "erwartet": "Als häufige Übersetzung lehren, nicht als Zwang.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788",
+  "nr": 9
+ },
+ {
+  "kennung": "G-B2-L29-G2F",
+  "band": 2,
+  "seite": "S.196",
+  "suchanker": [
+   "cum mīlle mīlitibus",
+   "cum duōbus mīlibus mīlitibus",
+   "duo mīlia trecentī undēsexāgintā mīlitēs",
+   "nōn-gentēsimus / nongentēsimus"
+  ],
+  "abschrift": "„cum mīlle mīlitibus“, „cum duōbus mīlibus mīlitibus“ (so im Regeltext, Buchform unverändert), „duo mīlia trecentī undēsexāgintā mīlitēs“. Bei 900 steht im Regeltext „nōn-gentēsimus“ (Tabellenzelle: „nongentēsimus“).",
+  "erwartet": "Erste und dritte Gruppe belassen. Bei genau 2000 bevorzugtes Schulmuster „cum duōbus mīlibus mīlitum“ (ChatGPT 1781/1788; klassisch nach substantivischem mīlia der Genitiv). Bitte Endung -um/-ibus und mögliche Alternativangabe prüfen. 900: Regel „nōn-gentēsimus“ gegen Tabellenzelle „nongentēsimus“ auf Makron und Trennstrich prüfen.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1781; korrekturen_offen.md (L29 G2 F, S.197: so gedruckt)",
+  "nr": 10
+ },
+ {
+  "kennung": "G-B2-L32-G2S",
+  "band": 2,
+  "seite": "S.203–204",
+  "suchanker": [
+   "Philosophus rogātus adulēscentēs docuit.",
+   "PC ohne direktes Bezugswort",
+   "Ü7"
+  ],
+  "abschrift": "„Philosophus rogātus adulēscentēs docuit.“; Regeltext F8: „bezieht sich rogātus auf Philosophus. Fehlt ein ausdrückliches Bezugswort, erschließe es aus dem Zusammenhang.“ Die sieben PC-Schritte stehen jetzt nur noch in G-B2-L32-GESCHAFFT.",
+  "erwartet": "Philosophus ist Bezugswort von rogātus; das Beispiel zeigt kein fehlendes Bezugswort. Den tatsächlichen Ü7-Beleg getrennt erfassen. Wo steht „PC ohne direktes Bezugswort“, und welches Beispiel gehört zu Ü7?",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1781",
+  "nr": 11
+ },
+ {
+  "kennung": "G-B2-L32-GESCHAFFT",
+  "band": 2,
+  "seite": "S.204",
+  "suchanker": [
+   "Carneadēs ab Athēniēnsibus missus in urbem Rōmam vēnit."
+  ],
+  "abschrift": "„Carneadēs ab Athēniēnsibus missus in urbem Rōmam vēnit.“ mit den sieben PC-Schritten.",
+  "erwartet": "missus gehört zu Carneadēs, ab Athēniēnsibus benennt den Urheber. Prüfen, ob die sieben Schritte nur einmal gedruckt und doppelt zugeordnet sind (in der App nur einmal ausführen).",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1781",
+  "nr": 12
+ },
+ {
+  "kennung": "G-B2-L36-G1F",
+  "band": 2,
+  "seite": "S.211",
+  "suchanker": [
+   "kons. Konjugation (ī)",
+   "Moduszeichen -re-",
+   "caperem, caperēs, caperet, caperēmus, caperētis, caperent"
+  ],
+  "abschrift": "Regeltext F7 „kons. Konjugation (ī)“ (F8: „mit kurzem i“), „Moduszeichen -re-“, Reihe „caperem, caperēs, caperet, caperēmus, caperētis, caperent“ (Tabellen in formen mit (ī) unverändert).",
+  "erwartet": "Kurzes i in capiō, e in caperem. Formenreihe richtig. -re-/-rē- nach Form unterscheiden.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1782",
+  "nr": 13
+ },
+ {
+  "kennung": "G-B2-L37-G1S",
+  "band": 2,
+  "seite": "S.215",
+  "suchanker": [
+   "in der Regel … Perfekt (hier: cōnspēxit)",
+   "gesehen hatte",
+   "cum (prīmum)/ubī (prīmum)/ut (prīmum)",
+   "cum ad puellam accēdēbat"
+  ],
+  "abschrift": "Alttext: „in der Regel … Perfekt (hier: cōnspēxit)“, „gesehen hatte“, „cum (prīmum)/ubī (prīmum)/ut (prīmum)“, außerdem „cum ad puellam accēdēbat“. Der cōnspēxit-Satz fehlt in buchbeispiele.",
+  "erwartet": "Vollständigen Satz mit cōnspēxit und zugehörige Subjunktion aufnehmen. Gilt die Aussage nur für „sobald“? Für wiederholtes Geschehen ist das Imperfekt im Beispiel plausibel. Kein genereller Perfektzwang.",
+  "festhalten": "Keine Satzergänzung als Buchbeleg ausgeben, solange der Satz nicht am Druck gelesen ist. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1782",
+  "nr": 14
+ },
+ {
+  "kennung": "G-B2-L38-G1S",
+  "band": 2,
+  "seite": "S.217",
+  "suchanker": [
+   "orāvērunt (Regel)",
+   "Crētēnsēs rēgem ōrāvērunt, ut ā Mīnōtaurō servārentur.",
+   "nē … parceret",
+   "adeō / tantus"
+  ],
+  "abschrift": "Regel (Alttext) „orāvērunt“, Beispiel „Crētēnsēs rēgem ōrāvērunt, ut ā Mīnōtaurō servārentur.“ Der Satz zu „nē … parceret“ steht im Regeltext als Fragment (regel_offen: fragment).",
+  "erwartet": "ōrāvērunt zu ōrāre ist richtig. „nē … parceret“ vollständig mit regierendem Verb, Dativobjekt falls vorhanden und deutscher Übersetzung suchen; nur bei Aufforderung sinngemäß „dass er … nicht schonen solle“. Prüfen, ob adeō nur im Merkteil neben tantus steht. Beide als mögliche Signale zulässig; Folge verneint: ut nōn.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1782",
+  "nr": 15
+ },
+ {
+  "kennung": "G-B2-L43-GS",
+  "band": 2,
+  "seite": "S.228",
+  "suchanker": [
+   "Iocastā amante Oedipūs abdūcitur",
+   "nicht Teil des Satzes",
+   "niemals wörtlich oder als Relativsatz"
+  ],
+  "abschrift": "Alttext: „Iocastā amante Oedipūs abdūcitur“, „nicht Teil des Satzes“, „niemals wörtlich oder als Relativsatz“. Fassung 8 ohne das Pauschalverbot.",
+  "erwartet": "Das Bezugswort hat keine eigene Funktion im Restsatz. Hier Adverbialsatz empfehlen, konzessive Lesart kontextabhängig. Bezieht sich die Definition ausdrücklich auf den Typ mit Partizip? Der nominale Typ folgt in L44.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 16
+ },
+ {
+  "kennung": "G-B2-L45-G1S",
+  "band": 2,
+  "seite": "S.231",
+  "suchanker": [
+   "tritt in der Regel in Nebensätzen auf"
+  ],
+  "abschrift": "Alttext: „tritt in der Regel in Nebensätzen auf“; erst Präsens/Gleichzeitigkeit. Fassung 8: „Hier lernst du den Konjunktiv Präsens in Nebensätzen kennen.“",
+  "erwartet": "Prüfen, ob ein einschränkender Kontext voransteht. Für die App „in den hier geübten Nebensätzen“. Hauptsätze sind möglich.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 17
+ },
+ {
+  "kennung": "G-B2-L45-G2F",
+  "band": 2,
+  "seite": "S.232",
+  "suchanker": [
+   "-eri- in der Tabelle",
+   "-eris/-erimus/-eritis",
+   "vocāv-erim / vocāv-erō"
+  ],
+  "abschrift": "Regeltext: Konjunktiv Perfekt -eri-; Vorsicht vocāv-erim (Konjunktiv Perfekt) und vocāv-erō (Futur II).",
+  "erwartet": "Länge bei -eris/-erimus/-eritis in der Tabelle abgleichen. Ohne Quantitätszeichen unterscheidet sich im Aktiv nur die erste Person Singular (-erim gegenüber -erō) eindeutig.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788 (Zusatz zu L45); 1783",
+  "nr": 18
+ },
+ {
+  "kennung": "G-B2-L45-G2Sa",
+  "band": 2,
+  "seite": "S.232",
+  "suchanker": [
+   "tritt in der Regel in Nebensätzen auf",
+   "Perfekt/Vorzeitigkeit"
+  ],
+  "abschrift": "Alttext wie G1S, jetzt Perfekt/Vorzeitigkeit. Fassung 8: „In den hier geübten Nebensätzen zeigt der Konjunktiv Perfekt, dass etwas vorher geschehen ist.“",
+  "erwartet": "Wie G1S: einschränkender Kontext davor? „In den hier geübten Nebensätzen“; Hauptsätze möglich.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 19
+ },
+ {
+  "kennung": "G-B2-L46-G1F",
+  "band": 2,
+  "seite": "S.234",
+  "suchanker": [
+   "unmittelbarer Nähe des Sprechers (bei iste)"
+  ],
+  "abschrift": "Alttext: iste zeige auf Nahes „in der unmittelbaren Nähe des Sprechers“. Fassung 8: iste zeigt oft auf etwas bei deinem Gegenüber; kann abwertend klingen.",
+  "erwartet": "Als typischen Bezug das Gegenüber (Angesprochenen) nennen, Abwertung möglich; nicht den Sprecher.",
+  "festhalten": "Prüfen: Sprecher oder Angesprochener? Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 20
+ },
+ {
+  "kennung": "G-B2-L47-G2S",
+  "band": 2,
+  "seite": "S.236",
+  "suchanker": [
+   "immer im Konjunktiv (indirekte Fragen)"
+  ],
+  "abschrift": "Alttext: indirekte Fragesätze stehen „immer im Konjunktiv“. Fassung 8: „Im Lateinischen stehen sie im Konjunktiv.“",
+  "erwartet": "Als Grundregel im Schulkontext ohne „immer“.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 21
+ },
+ {
+  "kennung": "G-B2-L48-WH2F",
+  "band": 2,
+  "seite": "S.237",
+  "suchanker": [
+   "kons. und kons. (ī)",
+   "Moduszeichen -rē",
+   "ag-e-re-t, ag-e-rē-tur; cape-re-t, cape-rē-tur",
+   "agĕris <-> agēris",
+   "capere, capiō, cēpī, captum"
+  ],
+  "abschrift": "Alttext: „kons. und kons. (ī)“, „Moduszeichen -rē“, „ag-e-re-t, ag-e-rē-tur; cape-re-t, cape-rē-tur“, „agěris <-> agēris“ (mit Hatschek U+011B in regel_alt), Stammformen „capere, capiō, cēpī, captum“. Fassung 8: Regeltext mit „kurzes i“, -rē bzw. -re-, agĕris/agēris.",
+  "erwartet": "Stammformen und Tabellenbeispiele behalten. Kurzes i als Klassenmerkmal. -rē- als Grundzeichen ist mit Kürzung vor -t vereinbar, kein Anlass für pauschale Korrektur aller Formen. In der App beide Varianten zeigen. Präsens agĕris gegenüber Futur agēris.",
+  "festhalten": "Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Legende, Randkästen und Tabellen neben dem Fließtext mitprüfen.",
+  "quelle": "1788; 1783",
+  "nr": 22
+ },
+ {
+  "kennung": "W-B3-L63-12",
+  "band": 3,
+  "seite": "S.126, Position 11",
+  "suchanker": [
+   "cūrāre / dare / suscipere / trādere",
+   "geschweifte Klammer „(m. Gerundivum im Akk.)“",
+   "lassen / geben / auf sich nehmen / übergeben"
+  ],
+  "abschrift": "Eine Buchzeile mit vier lateinischen Verben (kursiv) und Klammer-Zusatz „(m. Gerundivum im Akk.)“; deutsche Entsprechungen untereinander (lassen, geben, auf sich nehmen, übergeben), eingerückt, ohne Fettdruck. Zeilenzählung als 1 Zeile. Bestand: lemma_id L-curare plus weitere_lemma_ids L-dare, L-suscipere, L-tradere; gemeinsamer_hinweis „mit Gerundivum im Akkusativ“; bedeutung_je_lemma: curare lassen, dare geben, suscipere auf sich nehmen, tradere übergeben.",
+  "erwartet": "Die Klammer „(m. Gerundivum im Akk.)“ gilt für alle vier Verben; die Zuordnung der deutschen Bedeutungen zu den lateinischen Verben in der Reihenfolge der Zeilen. Quellzeile bleibt unverändert.",
+  "festhalten": "Ob die geschweifte Klammer alle vier Verben umfasst, der Klammertext genau „(m. Gerundivum im Akk.)“ lautet, die vier deutschen Bedeutungen in derselben Reihenfolge stehen und ob eine Zuordnung je Verb im Druck sichtbar ist. Seite, Spalte, Zeile, Druckzeichen und abweichende App-Fassung getrennt dokumentieren; bei unlesbarem Zeichen offen lassen; Makron (ī), Breve (ĭ), Punkt (i) und Betonungsakzent unterscheiden.",
+  "quelle": "Auftrag Feinarbeit 10 (Sammelzeile); feinarbeit9_protokoll.md C3",
+  "nr": 23
+ }
+]

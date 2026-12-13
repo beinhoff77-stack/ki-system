@@ -50,3 +50,14 @@ G-B1-L24-G1S (296 Wörter; drei Karten: Satzbau, Zeiten, Sinnrichtungen; Futur I
 - Englisch: 289 Zeilen mit weniger englischen als deutschen Bedeutungsgruppen (Semikolon-Screen, 1760) nicht einzeln belegt; nur die von ChatGPT genannten 212 + 101 Lemmata geändert. Englisch bleibt Lernhilfe, kein Lösungsschlüssel.
 - 1775: Normalform nūllō modō (W-B1-L22-18) und Rolle der Kernwörter (evenire „Prädikat“, ut-2 „Inhaltssatz“, cupido „Ablativ“ usw.) nicht gespeichert; L-e-ex bei W-B1-L22-21 aus Fassung 6 nicht entfernt.
 - 1777: Bedeutungen an Konstruktion, Numerus und Einführungslektion binden; Migrationstest alter IDs und Lernstände (App-Aufgabe).
+
+## Feinarbeit 10 (Fassung 8, 13.12.2026)
+
+Quelle: ChatGPT-Zweitprüfung 1780-1788; Einzelheiten in feinarbeit10_protokoll.md (Abschnitt F: nicht umgesetzte Punkte, Abschnitt E: Restverweise).
+
+- **Am Druck zu prüfen:** 23 Stellen in druckpruefliste_f8.md / .json (Band 1: 5, Band 2: 17, Band 3: 1), nach Band und Seite sortiert. Darin u.a. G-B2-L29-G2F (Buchform mīlitibus beibehalten), G-B2-L38-G1S (ōrāvērunt, nē … parceret), L27-G1F/L36-G1F („kons. Konjugation (ī)“ in Formentabellen und regel_alt noch unverändert), B3 L63 S.126 (Sammelzeile).
+- **Tabellen offen (16 Schritte, Teilkarten mit darstellung = tabelle):** B1 L04-G2F, L13-G2F, L15-G2F, L19-G1F, L22-G1F, L23-G1F, L24-G1S, L24-G2S; B2 L27-G2F, L29-G2F, L30-G1F, L34-G2S, L35-WHF, L38-G1S; B3 L51-G1F, L53-WHS. Keine Tabelle erfunden; Beispiele für L15-G2F (sechs Perfektarten) und die Wiederholungstabelle zu L38-G1S fehlen.
+- **Nicht umgesetzt:** Formentabelle „konsonantische Konjugation mit kurzem i“ (L27-G1F, L36-G1F); mīlitum/Kühner-Verweis (L29-G2F); „PC und Abl. abs. einzeln erläutern“ (B3 L53-WHS); „dritte Deklination“ (B3 L51, Text sagt konsonantisch); Teilung L37-G1S (optional); Merkteil L26-G2F nicht separat. L41-G2S „Nur streichen“ ist gedeutet, bitte gegenlesen.
+- **Karten über 90 Wörter:** B1 L19-G1F #2 (92), B2 L34-G2S #1 (100), B3 L68-G2S #2 (97).
+- **Restverweise** (S.<n>, Ü<n>, Üb, T<n>, Kasten, „(Tabelle)“, „L<n> G“) in unbearbeiteten Schritten von Band 1 und 3: Liste in feinarbeit10_protokoll.md Abschnitt E; nicht geändert, solange ChatGPT keinen Ersatz genannt hat.
+- **Hatschek-Zeichen ě:** nur noch in `regel_alt` von G-B2-L48-WH2F (agěris); Band 1/3 ohne Fund.

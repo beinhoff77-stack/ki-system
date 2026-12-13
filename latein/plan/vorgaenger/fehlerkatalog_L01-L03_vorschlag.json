@@ -1,0 +1,1163 @@
+{
+ "stand": "13.12.2026",
+ "art": "Vorschlag",
+ "eintraege_zahl": 65,
+ "ziele_zahl": 29,
+ "fehlerarten": [
+  {
+   "name": "trennung_falsch",
+   "definition": "Wort an falscher Stelle in Stamm/Basisteil und Endung zerlegt (oder gar nicht).",
+   "verwendet": 4
+  },
+  {
+   "name": "klasse_falsch",
+   "definition": "Konjugations- oder Deklinationsklasse falsch zugeordnet bzw. nach dem Muster der falschen Klasse gebildet.",
+   "verwendet": 3
+  },
+  {
+   "name": "stammvokal_falsch",
+   "definition": "Stammvokal (-ā-, -ē-, -ī-) ausgelassen oder durch einen anderen ersetzt.",
+   "verwendet": 2
+  },
+  {
+   "name": "numerus_verwechselt",
+   "definition": "Singular statt Plural oder umgekehrt (Form oder Übersetzung).",
+   "verwendet": 16
+  },
+  {
+   "name": "person_verwechselt",
+   "definition": "Endung oder Pronomen einer anderen Person.",
+   "verwendet": 2
+  },
+  {
+   "name": "kasus_verwechselt",
+   "definition": "Form oder Funktion eines anderen Kasus (z. B. Nominativ statt Akkusativ).",
+   "verwendet": 2
+  },
+  {
+   "name": "endung_klasse_verwechselt",
+   "definition": "Endung einer anderen Deklination/eines anderen Genus gewählt (-ae/-ī/-a/-am/-um).",
+   "verwendet": 4
+  },
+  {
+   "name": "modus_verwechselt",
+   "definition": "Infinitiv, Indikativ und Imperativ verwechselt.",
+   "verwendet": 5
+  },
+  {
+   "name": "ausnahme_uebersehen",
+   "definition": "Sonderregel nicht angewendet (Bindevokal, Wegfall von -ā-, Vokativ auf -e, Kürze, unregelmäßiges esse).",
+   "verwendet": 5
+  },
+  {
+   "name": "ausnahme_zu_weit",
+   "definition": "Sonderregel auf Formen ausgedehnt, für die sie nicht gilt.",
+   "verwendet": 2
+  },
+  {
+   "name": "subjekt_falsch",
+   "definition": "Falsches Wort als Subjekt bestimmt (z. B. erstes Wort, angesprochene Person, Akkusativwort).",
+   "verwendet": 3
+  },
+  {
+   "name": "praedikat_falsch",
+   "definition": "Falsches Wort als Prädikat bestimmt.",
+   "verwendet": 1
+  },
+  {
+   "name": "kongruenz_fehlt",
+   "definition": "Subjekt und Prädikat nicht in gleichem Numerus verbunden.",
+   "verwendet": 2
+  },
+  {
+   "name": "rolle_vertauscht",
+   "definition": "Wer-tut-was vertauscht (Objekt als Subjekt übersetzt oder umgekehrt).",
+   "verwendet": 1
+  },
+  {
+   "name": "wortfolge_woertlich",
+   "definition": "Lateinische Wortfolge ins Deutsche übernommen.",
+   "verwendet": 2
+  },
+  {
+   "name": "pronomen_fehlt_oder_falsch",
+   "definition": "Personalpronomen nicht ergänzt oder falsch gewählt.",
+   "verwendet": 2
+  },
+  {
+   "name": "artikel_genus_falsch",
+   "definition": "Artikel oder Genus nicht nach der lateinischen Endung gewählt.",
+   "verwendet": 3
+  },
+  {
+   "name": "mehrdeutigkeit_nicht_geprueft",
+   "definition": "Mehrdeutige Endung ohne Prüfung des Zusammenhangs bestimmt.",
+   "verwendet": 1
+  },
+  {
+   "name": "beifuegung_falsch",
+   "definition": "Apposition/Attribut falsch zugeordnet oder als eigenes Satzglied behandelt.",
+   "verwendet": 1
+  },
+  {
+   "name": "anrede_nicht_erkannt",
+   "definition": "Vokativ nicht als Anrede erkannt.",
+   "verwendet": 1
+  },
+  {
+   "name": "befehl_nicht_erkannt",
+   "definition": "Imperativ nicht als Befehl, sondern als Aussage übersetzt.",
+   "verwendet": 1
+  },
+  {
+   "name": "wort_verwechselt",
+   "definition": "Falsche Wortbedeutung gewählt (Wortschatz).",
+   "verwendet": 1
+  },
+  {
+   "name": "aufzaehlung_uebersehen",
+   "definition": "Aufzählung ohne Bindewort nicht als mehrere Glieder erkannt.",
+   "verwendet": 1
+  }
+ ],
+ "eintraege": [
+  {
+   "ziel": "Z-B1-L01-G1F-1",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "trennung_falsch",
+   "erkennung": "Trennstrich gesetzt, aber nicht unmittelbar vor -re (Endung = anderes Stück als -re).",
+   "rueckmeldung": "Die Endung -re steht am Wortende; alles davor ist der Stamm.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "clāmā-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-1",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "stammvokal_falsch",
+   "erkennung": "Gewählter Stamm endet auf einen Konsonanten (Stammvokal fehlt), z. B. nur der Teil vor ā/ē.",
+   "rueckmeldung": "Der Stamm endet auf einen Vokal (-ā- oder -ē-); dieser Vokal gehört zum Stamm, nicht zur Endung.",
+   "rueckverweis": {
+    "art": "vorwissen_deutsch",
+    "vorschritt": "V-6",
+    "schritt": null
+   },
+   "latein_bestand": [
+    "clāmā-re",
+    "sedē-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-2",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "stammvokal_falsch",
+   "erkennung": "Eingabe = Stamm ohne Auslautvokal + -re.",
+   "rueckmeldung": "Zwischen dem Konsonanten und -re fehlt der Stammvokal (-ā- bzw. -ē-).",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "clāmā-re",
+    "sedē-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-2",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "modus_verwechselt",
+   "erkennung": "Eingabe endet auf -t (Endung der 3. Person) statt auf -re.",
+   "rueckmeldung": "-t ist die Endung der 3. Person; der Infinitiv endet auf -re.",
+   "rueckverweis": {
+    "art": "vorwissen_deutsch",
+    "vorschritt": "V-6",
+    "schritt": null
+   },
+   "latein_bestand": [
+    "clāma-t",
+    "clāmā-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-2",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "klasse_falsch",
+   "erkennung": "Stammvokal der anderen Gruppe verwendet (ā statt ē oder umgekehrt) bei richtigem -re.",
+   "rueckmeldung": "Der Stammvokal gehört zum Verb: sedēre hat -ē-, clāmāre hat -ā-.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "sedē-re",
+    "clāmā-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-3",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "klasse_falsch",
+   "erkennung": "Bei Stamm auf -ē- wurde a-Konjugation gewählt (oder umgekehrt).",
+   "rueckmeldung": "Der Auslautvokal des Stammes entscheidet: -ā- ist a-Konjugation, -ē- ist e-Konjugation.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "clāmā-re",
+    "sedē-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G1F-3",
+   "schritt": "G-B1-L01-G1F",
+   "fehlerart": "trennung_falsch",
+   "erkennung": "Konjugation nach dem letzten Buchstaben des ganzen Wortes (-e) gewählt, nicht nach dem Stammauslaut.",
+   "rueckmeldung": "Maßgeblich ist der letzte Buchstabe des Stammes vor -re, nicht der letzte Buchstabe des Wortes.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "clāmā-re",
+    "sedē-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-1",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "trennung_falsch",
+   "erkennung": "Trennstrich nicht vor der Endung (-a, -us, -um) gesetzt.",
+   "rueckmeldung": "Der Basisteil ist kürzer als das Wort; die Endung steht am Ende.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-a",
+    "domin-us"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-1",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "trennung_falsch",
+   "erkennung": "Ganzes Wort als Basisteil markiert, keine Endung.",
+   "rueckmeldung": "Die Endung (-a, -us, -um) gehört nicht zum Basisteil; sie trägt Kasus, Numerus und oft das Genus.",
+   "rueckverweis": {
+    "art": "vorwissen_deutsch",
+    "vorschritt": "V-6",
+    "schritt": null
+   },
+   "latein_bestand": [
+    "domin-us",
+    "negōti-um"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-2",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "endung_klasse_verwechselt",
+   "erkennung": "Genus f gewählt bei Endung -us (oder m bei -a).",
+   "rueckmeldung": "-a zeigt hier Femininum der a-Deklination, -us Maskulinum der o-Deklination.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-a",
+    "domin-us"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-2",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "artikel_genus_falsch",
+   "erkennung": "Genus nach dem deutschen Wort statt nach der lateinischen Endung gewählt (negōtium: f statt n).",
+   "rueckmeldung": "Das Genus folgt der lateinischen Endung (-um: Neutrum), nicht dem deutschen Wort.",
+   "rueckverweis": {
+    "art": "vorwissen_deutsch",
+    "vorschritt": "V-6",
+    "schritt": null
+   },
+   "latein_bestand": [
+    "negōti-um"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-3",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "artikel_genus_falsch",
+   "erkennung": "Artikel passt nicht zum Genus der Endung (z. B. „die“ bei domin-us).",
+   "rueckmeldung": "Zu -us gehört „der/ein“, zu -a „die/eine“, zu -um „das/ein“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-us",
+    "domin-a"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G2F-3",
+   "schritt": "G-B1-L01-G2F",
+   "fehlerart": "wort_verwechselt",
+   "erkennung": "Weibliche und männliche Bedeutung vertauscht (Herr/Herrin).",
+   "rueckmeldung": "domin-a bedeutet „die/eine Herrin“, domin-us „der/ein Herr“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-a",
+    "domin-us"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fa-1",
+   "schritt": "G-B1-L01-G3Fa",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "-t eingegeben, wo Plural verlangt ist (oder -nt bei Singular).",
+   "rueckmeldung": "-t steht für den Singular, -nt für den Plural.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "clāma-t",
+    "clāma-nt"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fa-1",
+   "schritt": "G-B1-L01-G3Fa",
+   "fehlerart": "modus_verwechselt",
+   "erkennung": "Eingabe endet auf -re (Infinitiv) statt auf -t/-nt.",
+   "rueckmeldung": "-re bildet den Infinitiv; die 3. Person endet auf -t oder -nt.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "clāmā-re",
+    "clāma-t",
+    "clāma-nt"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fa-1",
+   "schritt": "G-B1-L01-G3Fa",
+   "fehlerart": "ausnahme_uebersehen",
+   "erkennung": "Stammvokal von sedēre vor -t/-nt lang geschrieben (nur bei Längenzeichen-Prüfung).",
+   "rueckmeldung": "Vor -t und -nt ist das -e- von sedēre kurz.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "sede-t",
+    "sede-nt"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fa-2",
+   "schritt": "G-B1-L01-G3Fa",
+   "fehlerart": "pronomen_fehlt_oder_falsch",
+   "erkennung": "Übersetzung ohne Pronomen („ruft“).",
+   "rueckmeldung": "Im Deutschen muss ein Pronomen stehen: clāma-t heißt „er/sie/es ruft“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "clāma-t"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fa-2",
+   "schritt": "G-B1-L01-G3Fa",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "„er/sie/es“ für -nt oder „sie“ (Plural) für -t.",
+   "rueckmeldung": "-nt bedeutet „sie rufen“ (Plural), -t „er/sie/es ruft“ (Singular).",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "clāma-nt",
+    "clāma-t"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-1",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "subjekt_falsch",
+   "erkennung": "Nur ein Name markiert, obwohl der Satz zwei Wörter im Nominativ mit et enthält.",
+   "rueckmeldung": "Das Subjekt umfasst alle Glieder im Nominativ; hier gehören beide Namen dazu.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "Mārcus et Quīntus clāmant."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-1",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "praedikat_falsch",
+   "erkennung": "Subjekt (Name) als Prädikat markiert oder Verb nicht gewählt.",
+   "rueckmeldung": "Das Prädikat ist die konjugierte Verbform, hier das Wort mit der Endung -t oder -nt.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "Mārcus clāmat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-2",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "kongruenz_fehlt",
+   "erkennung": "Satz mit Subjekt im Plural und Prädikat im Singular als richtig bewertet.",
+   "rueckmeldung": "Subjekt und Prädikat müssen im Numerus übereinstimmen: zwei Subjekte verlangen -nt.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "Mārcus et Quīntus clāmant."
+   ],
+   "latein_eigen_ungeprueft": [
+    "Mārcus et Quīntus clāmat. (Fehlsatz aus Bestandssatz durch Endungswechsel, ungeprüft)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-2",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Zwei Namen mit et als Singular-Subjekt gezählt.",
+   "rueckmeldung": "Zwei Namen mit et ergeben zwei Personen, das Prädikat steht im Plural.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Mārcus et Quīntus clāmant."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-3",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "pronomen_fehlt_oder_falsch",
+   "erkennung": "Deutscher Satz ohne Subjekt („Arbeitet.“).",
+   "rueckmeldung": "Ein deutscher Satz braucht ein Subjekt; die Endung -t verlangt „er“, „sie“ oder „es“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "Labōrat.",
+    "Tirō properat. Labōrat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3S-3",
+   "schritt": "G-B1-L01-G3S",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Plural-Pronomen („sie arbeiten“) für eine Form auf -t.",
+   "rueckmeldung": "-t steht für eine Person, deshalb „er/sie/es“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "Labōrat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fb-1",
+   "schritt": "G-B1-L01-G3Fb",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "est mit „sie sind“ übersetzt.",
+   "rueckmeldung": "est ist die 3. Person Singular: „er/sie/es ist“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fb"
+   },
+   "latein_bestand": [
+    "est",
+    "sunt"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fb-1",
+   "schritt": "G-B1-L01-G3Fb",
+   "fehlerart": "ausnahme_uebersehen",
+   "erkennung": "Auswahl der nach dem Muster von clāma-t gebildeten Form statt est.",
+   "rueckmeldung": "esse ist unregelmäßig: die 3. Person Singular heißt est.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "est",
+    "clāma-t"
+   ],
+   "latein_eigen_ungeprueft": [
+    "Fehlform „es-t“ als Auswahlantwort (eigen, ungeprüft)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fb-2",
+   "schritt": "G-B1-L01-G3Fb",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "sunt mit „er/sie/es ist“ übersetzt.",
+   "rueckmeldung": "sunt ist die 3. Person Plural: „sie sind“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G3Fb"
+   },
+   "latein_bestand": [
+    "sunt",
+    "est"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G3Fb-2",
+   "schritt": "G-B1-L01-G3Fb",
+   "fehlerart": "kongruenz_fehlt",
+   "erkennung": "sunt mit Subjekt im Singular verbunden (oder est mit Plural-Subjekt).",
+   "rueckmeldung": "Bei einem Subjekt im Plural steht sunt, bei einem im Singular est.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "sunt",
+    "est"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G4F-1",
+   "schritt": "G-B1-L01-G4F",
+   "fehlerart": "endung_klasse_verwechselt",
+   "erkennung": "-ae eingegeben bei einem Wort der o-Deklination auf -us.",
+   "rueckmeldung": "Wörter auf -us haben im Nominativ Plural -ī; -ae gehört zur a-Deklination.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-ī",
+    "domin-ae"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G4F-1",
+   "schritt": "G-B1-L01-G4F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Singularform eingegeben, wo der Plural verlangt ist.",
+   "rueckmeldung": "Gefragt ist der Plural; domin-us ist der Singular.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-us",
+    "domin-ī"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G4F-2",
+   "schritt": "G-B1-L01-G4F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "-a bei negōti-a als Singular der a-Deklination gelesen.",
+   "rueckmeldung": "Bei Neutra der o-Deklination ist -a der Plural: negōti-a „die Aufgaben“; domin-a ist dagegen Singular.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L01-G4F"
+   },
+   "latein_bestand": [
+    "negōti-a",
+    "domin-a"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L01-G4F-2",
+   "schritt": "G-B1-L01-G4F",
+   "fehlerart": "endung_klasse_verwechselt",
+   "erkennung": "Endungen den Deklinationen falsch zugeordnet (z. B. -ī für die a-Deklination).",
+   "rueckmeldung": "-ae gehört zur a-Deklination, -ī zur o-Deklination (m), -a zur o-Deklination (n).",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-ae",
+    "domin-ī",
+    "negōti-a"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G1F-1",
+   "schritt": "G-B1-L02-G1F",
+   "fehlerart": "anrede_nicht_erkannt",
+   "erkennung": "Angesprochener Name als Subjekt markiert.",
+   "rueckmeldung": "Eine angesprochene Person steht im Vokativ; sie ist nicht Subjekt des Satzes.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "Salvē, Terentia."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G1F-1",
+   "schritt": "G-B1-L02-G1F",
+   "fehlerart": "subjekt_falsch",
+   "erkennung": "Phila als Subjekt von est gewählt statt aqua.",
+   "rueckmeldung": "Phila wird angesprochen (Komma, Anrede); das Subjekt von est ist aqua.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "Ubī est aqua, Phila?"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G1F-2",
+   "schritt": "G-B1-L02-G1F",
+   "fehlerart": "ausnahme_uebersehen",
+   "erkennung": "Nominativ domin-us unverändert als Vokativ eingegeben.",
+   "rueckmeldung": "Der Vokativ der Wörter auf -us endet auf -e: domin-e.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-us",
+    "domin-e"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G1F-2",
+   "schritt": "G-B1-L02-G1F",
+   "fehlerart": "ausnahme_zu_weit",
+   "erkennung": "Vokativ auf -e auch bei einem Wort auf -ius gebildet.",
+   "rueckmeldung": "Bei Wörtern auf -ius lautet der Vokativ -ī: Tull-ī, nicht -e. (Datenlücke: Kein -ius-Wort in L1/L2.)",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L02-G1F"
+   },
+   "latein_bestand": [
+    "Tulli-us",
+    "Tull-ī"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G2F-1",
+   "schritt": "G-B1-L02-G2F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Imperativ Plural ohne -te (oder Singular mit -te) eingegeben.",
+   "rueckmeldung": "Der Singular ist der bloße Stamm, der Plural bekommt -te.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "cēnā!",
+    "cēnā-te!"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G2F-1",
+   "schritt": "G-B1-L02-G2F",
+   "fehlerart": "modus_verwechselt",
+   "erkennung": "Infinitiv (Stamm + -re) statt Imperativ eingegeben.",
+   "rueckmeldung": "Der Imperativ Singular hat keine Endung; -re gehört nur zum Infinitiv.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "cēnā-re",
+    "cēnā!"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G2F-1",
+   "schritt": "G-B1-L02-G2F",
+   "fehlerart": "modus_verwechselt",
+   "erkennung": "3. Person Plural auf -nt als Imperativ Plural gewählt.",
+   "rueckmeldung": "Der Imperativ Plural endet auf -te; -nt ist die 3. Person Plural.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G1F"
+   },
+   "latein_bestand": [
+    "cēnā-te!",
+    "clāma-nt"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G2F-2",
+   "schritt": "G-B1-L02-G2F",
+   "fehlerart": "befehl_nicht_erkannt",
+   "erkennung": "Imperativ als Aussage übersetzt („er isst“).",
+   "rueckmeldung": "Der bloße Stamm mit Ausrufezeichen ist ein Befehl: cēnā! heißt „iss!“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L02-G2F"
+   },
+   "latein_bestand": [
+    "cēnā!"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G2F-2",
+   "schritt": "G-B1-L02-G2F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Imperativ auf -te mit Singular („iss!“) übersetzt.",
+   "rueckmeldung": "Die Endung -te zeigt mehrere Angesprochene: cēnā-te! heißt „esst!“.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L02-G2F"
+   },
+   "latein_bestand": [
+    "cēnā-te!"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G+S-1",
+   "schritt": "G-B1-L02-G+S",
+   "fehlerart": "beifuegung_falsch",
+   "erkennung": "serva als Bezugswort und Phila als Apposition gewählt.",
+   "rueckmeldung": "Bezugswort ist der Name Phila; serva ergänzt ihn und könnte entfallen.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Phila serva labōrat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G+S-1",
+   "schritt": "G-B1-L02-G+S",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Phila serva als zwei Personen übersetzt („arbeiten“).",
+   "rueckmeldung": "serva ist eine Angabe zu Phila, keine zweite Person; labōrat steht im Singular.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Phila serva labōrat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G+S-2",
+   "schritt": "G-B1-L02-G+S",
+   "fehlerart": "wortfolge_woertlich",
+   "erkennung": "Bausteine in lateinischer Reihenfolge („Tiro Sklave“) gelegt oder nicht in einer erlaubten Folge.",
+   "rueckmeldung": "Auf Deutsch steht die Apposition meist vor dem Namen („der Sklave Tiro“) oder mit Kommas dahinter („Tiro, der Sklave“).",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Tirō servus"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G+S-2",
+   "schritt": "G-B1-L02-G+S",
+   "fehlerart": "artikel_genus_falsch",
+   "erkennung": "Falscher Artikel bei der Apposition („die Sklave Tiro“).",
+   "rueckmeldung": "servus ist maskulin: „der Sklave“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Tirō servus"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G3F-1",
+   "schritt": "G-B1-L02-G3F",
+   "fehlerart": "klasse_falsch",
+   "erkennung": "3. Person der i-Konjugation mit -e- statt -i- gebildet.",
+   "rueckmeldung": "audīre gehört zur i-Konjugation: der Stamm endet auf -i-, die 3. Person heißt audi-t.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "audi-t",
+    "audī-re"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G3F-1",
+   "schritt": "G-B1-L02-G3F",
+   "fehlerart": "modus_verwechselt",
+   "erkennung": "Infinitiv audī-re als Imperativ Singular eingegeben.",
+   "rueckmeldung": "Der Imperativ Singular ist der Infinitiv ohne -re: audī!",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L02-G2F"
+   },
+   "latein_bestand": [
+    "audī-re",
+    "audī!"
+   ],
+   "latein_eigen_ungeprueft": [
+    "Schreibung „audī!“ aus dem Regeltext des Bestands (Zeichenfolge dort ohne Strich)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L02-G3F-1",
+   "schritt": "G-B1-L02-G3F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Imperativ Singular und Plural vertauscht.",
+   "rueckmeldung": "Der Plural endet auf -te: audī-te! „hört!“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L02-G2F"
+   },
+   "latein_bestand": [
+    "audī-te!",
+    "audī!"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L02-G3F-2",
+   "schritt": "G-B1-L02-G3F",
+   "fehlerart": "ausnahme_uebersehen",
+   "erkennung": "3. Person Plural ohne Bindevokal (audi-nt statt audi-u-nt).",
+   "rueckmeldung": "In der 3. Person Plural schiebt sich -u- zwischen Stamm und -nt: audi-u-nt.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "audi-u-nt"
+   ],
+   "latein_eigen_ungeprueft": [
+    "Fehlform „audi-nt“ (eigen, ungeprüft)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L02-G3F-2",
+   "schritt": "G-B1-L02-G3F",
+   "fehlerart": "ausnahme_zu_weit",
+   "erkennung": "Bindevokal auch in der 3. Person Singular gesetzt.",
+   "rueckmeldung": "Der Bindevokal -u- steht nur im Plural: audi-t, aber audi-u-nt.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L02-G3F"
+   },
+   "latein_bestand": [
+    "audi-t",
+    "audi-u-nt"
+   ],
+   "latein_eigen_ungeprueft": [
+    "Fehlform „audi-u-t“ (eigen, ungeprüft)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L03-G1F-1",
+   "schritt": "G-B1-L03-G1F",
+   "fehlerart": "person_verwechselt",
+   "erkennung": "Endung -s bei 1. Person oder -ō bei 2. Person gewählt.",
+   "rueckmeldung": "-ō ist die 1. Person Singular, -s die 2. Person Singular.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "voc-ō",
+    "vocā-s"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G1F-1",
+   "schritt": "G-B1-L03-G1F",
+   "fehlerart": "ausnahme_uebersehen",
+   "erkennung": "1. Person Singular der a-Konjugation mit erhaltenem -ā- (vocā-ō statt voc-ō).",
+   "rueckmeldung": "Vor -ō fällt das -ā- weg: voc-ō.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "voc-ō",
+    "vocā-s"
+   ],
+   "latein_eigen_ungeprueft": [
+    "Fehlform „vocā-ō“ ist im Regeltext nur als Herleitung genannt"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L03-G1F-1",
+   "schritt": "G-B1-L03-G1F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "-s statt -tis oder -mus statt -ō gewählt.",
+   "rueckmeldung": "Im Plural steht -mus (wir) und -tis (ihr), im Singular -ō und -s.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "monē-mus",
+    "monē-tis",
+    "monē-s"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G1F-2",
+   "schritt": "G-B1-L03-G1F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "monē-tis mit „du ermahnst“ übersetzt.",
+   "rueckmeldung": "-tis ist die 2. Person Plural: „ihr ermahnt“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "monē-tis",
+    "monē-s"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G1F-2",
+   "schritt": "G-B1-L03-G1F",
+   "fehlerart": "person_verwechselt",
+   "erkennung": "monē-tis mit „wir“ (oder monē-mus mit „ihr“) übersetzt.",
+   "rueckmeldung": "-mus heißt „wir“, -tis heißt „ihr“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3Fa"
+   },
+   "latein_bestand": [
+    "monē-mus",
+    "monē-tis"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2F-1",
+   "schritt": "G-B1-L03-G2F",
+   "fehlerart": "kasus_verwechselt",
+   "erkennung": "Eingegebene Form ist Nominativ statt Akkusativ.",
+   "rueckmeldung": "Gefragt ist der Akkusativ; domin-a ist Nominativ, die Akkusativform heißt domin-am.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-a",
+    "domin-am"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2F-1",
+   "schritt": "G-B1-L03-G2F",
+   "fehlerart": "endung_klasse_verwechselt",
+   "erkennung": "Endung einer anderen Deklination im Akkusativ (-am bei domin-us statt -um).",
+   "rueckmeldung": "Zur o-Deklination gehört im Akkusativ Singular -um, zur a-Deklination -am.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G2F"
+   },
+   "latein_bestand": [
+    "domin-um",
+    "domin-am"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2F-1",
+   "schritt": "G-B1-L03-G2F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "Akkusativ Singular statt Plural eingegeben (domin-am statt domin-ās).",
+   "rueckmeldung": "Im Akkusativ Plural heißt die a-Deklination -ās, die o-Deklination (m) -ōs.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G4F"
+   },
+   "latein_bestand": [
+    "domin-ās",
+    "domin-ōs",
+    "domin-am"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2F-2",
+   "schritt": "G-B1-L03-G2F",
+   "fehlerart": "mehrdeutigkeit_nicht_geprueft",
+   "erkennung": "verb-um immer als Akkusativ (oder verb-a immer als Nominativ) bestimmt, ohne zweite Möglichkeit zu nennen.",
+   "rueckmeldung": "verb-um kann Nominativ oder Akkusativ sein; erst der Satz entscheidet.",
+   "rueckverweis": {
+    "art": "gleicher_schritt_regel_erneut",
+    "schritt": "G-B1-L03-G2F"
+   },
+   "latein_bestand": [
+    "verb-um",
+    "verb-a"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2F-2",
+   "schritt": "G-B1-L03-G2F",
+   "fehlerart": "numerus_verwechselt",
+   "erkennung": "verb-a als Singular wie domin-a gelesen.",
+   "rueckmeldung": "verb-a ist Neutrum Plural (Nom. oder Akk.); domin-a ist Singular der a-Deklination.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G4F"
+   },
+   "latein_bestand": [
+    "verb-a",
+    "domin-a"
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2S-1",
+   "schritt": "G-B1-L03-G2S",
+   "fehlerart": "rolle_vertauscht",
+   "erkennung": "Übersetzung mit Akkusativwort als Subjekt („Der Freund ruft Scintilla.“).",
+   "rueckmeldung": "amīcum endet auf -um und ist Akkusativ, also Objekt; das Subjekt ist Scintilla.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L03-G2F"
+   },
+   "latein_bestand": [
+    "Scintilla amīcum vocat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2S-1",
+   "schritt": "G-B1-L03-G2S",
+   "fehlerart": "subjekt_falsch",
+   "erkennung": "Erstes Wort als Subjekt gewählt, obwohl es Akkusativ ist.",
+   "rueckmeldung": "Das Subjekt steht im Nominativ und nicht automatisch am Satzanfang.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [],
+   "latein_eigen_ungeprueft": [
+    "Amīcum Scintilla vocat. (eigen, ungeprüft; Satz aus Bestandssatz umgestellt)"
+   ]
+  },
+  {
+   "ziel": "Z-B1-L03-G2S-1",
+   "schritt": "G-B1-L03-G2S",
+   "fehlerart": "aufzaehlung_uebersehen",
+   "erkennung": "Nur ein Glied der Aufzählung als Objekt gewählt.",
+   "rueckmeldung": "Die Namen ohne Bindewort bilden eine Aufzählung; alle stehen im Akkusativ.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L03-G2F"
+   },
+   "latein_bestand": [
+    "Mārcus Rūfum, Quīntum, Scintillam audit."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2S-2",
+   "schritt": "G-B1-L03-G2S",
+   "fehlerart": "wortfolge_woertlich",
+   "erkennung": "Verb am Satzende übernommen („Scintilla den Freund ruft“).",
+   "rueckmeldung": "Im deutschen Hauptsatz steht das Prädikat an zweiter Stelle: „Scintilla ruft den Freund.“",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L01-G3S"
+   },
+   "latein_bestand": [
+    "Scintilla amīcum vocat."
+   ],
+   "latein_eigen_ungeprueft": []
+  },
+  {
+   "ziel": "Z-B1-L03-G2S-2",
+   "schritt": "G-B1-L03-G2S",
+   "fehlerart": "kasus_verwechselt",
+   "erkennung": "Deutsches Objekt im Nominativ („der Freund“) statt im Akkusativ („den Freund“).",
+   "rueckmeldung": "Das Objekt steht im Deutschen im Akkusativ: „den Freund“.",
+   "rueckverweis": {
+    "art": "vorgaenger",
+    "schritt": "G-B1-L03-G2F"
+   },
+   "latein_bestand": [
+    "Scintilla amīcum vocat."
+   ],
+   "latein_eigen_ungeprueft": []
+  }
+ ]
+}

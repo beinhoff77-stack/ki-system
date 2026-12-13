@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe: Wer tut was?</title>
+<meta name="claude:search" content="Interaktive Probe-Erklärung für die Latein-App: Ein Kind entdeckt selbst, dass im Lateinischen die Endung und nicht Artikel oder Wortstellung zeigt, wer etwas tut. Enthält Rätsel, Bühne zum Umstecken, Regel mit Begründung und drei Gegenproben; die lateinischen Beispielsätze sind eigen und noch ungeprüft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f1ea; --flaeche:#fffdf8; --flaeche2:#ece7db; --text:#1e2530; --leise:#566070;
+  --linie:#cfc8b8; --nom:#a8480a; --nom-bg:#fbe6d2; --akk:#1b5aa6; --akk-bg:#dbe8f7;
+  --verb:#4a5160; --verb-bg:#e6e4df; --pfeil:#1e2530; --fehler:#9a1f1f; --fehler-bg:#f9e1e1;
+  --fokus:#0b57d0; --fig-a:#2f7f77; --fig-a2:#bfe0db; --fig-b:#7a4a8c; --fig-b2:#e4d2ec; --haut:#f0d2b4;
+  --schrift:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --latein:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171e; --flaeche:#1c222c; --flaeche2:#262d39; --text:#e9e7e2; --leise:#a2abba;
+    --linie:#3a4352; --nom:#f2a762; --nom-bg:#3b2a1a; --akk:#82b6f2; --akk-bg:#1b2c42;
+    --verb:#c3c8d2; --verb-bg:#2a303b; --pfeil:#e9e7e2; --fehler:#f19a9a; --fehler-bg:#3a1f22;
+    --fokus:#8ab4f8; --fig-a:#5cb8ae; --fig-a2:#244744; --fig-b:#b98ccd; --fig-b2:#3a2b44; --haut:#c9a07c;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark;
+    --bg:#13171e; --flaeche:#1c222c; --flaeche2:#262d39; --text:#e9e7e2; --leise:#a2abba;
+    --linie:#3a4352; --nom:#f2a762; --nom-bg:#3b2a1a; --akk:#82b6f2; --akk-bg:#1b2c42;
+    --verb:#c3c8d2; --verb-bg:#2a303b; --pfeil:#e9e7e2; --fehler:#f19a9a; --fehler-bg:#3a1f22;
+    --fokus:#8ab4f8; --fig-a:#5cb8ae; --fig-a2:#244744; --fig-b:#b98ccd; --fig-b2:#3a2b44; --haut:#c9a07c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--schrift);font-size:1.0625rem;line-height:1.5;min-height:100vh}
+.huelle{max-width:34rem;margin:0 auto;padding:.75rem .9rem 2rem}
+header.kopf{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.25rem 0 .5rem}
+.kopf h1{font-family:var(--latein);font-size:1.15rem;margin:0;font-weight:700}
+.punkte{display:flex;gap:.45rem;align-items:center}
+.punkt{width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--leise);background:transparent}
+.punkt.fertig{background:var(--leise)}
+.punkt.jetzt{border-color:var(--text);background:var(--text)}
+.schrittname{color:var(--leise);font-size:.9rem;margin:0 0 .6rem}
+main{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:1rem}
+h2{font-family:var(--latein);font-size:1.3rem;line-height:1.25;margin:.1rem 0 .7rem}
+p{margin:.5rem 0}
+.leise{color:var(--leise);font-size:.92rem}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:.55rem 1rem;border-radius:10px;border:2px solid var(--linie);background:var(--flaeche2);touch-action:manipulation}
+button:hover{border-color:var(--leise)}
+button.haupt{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+button[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.fuss{display:flex;gap:.6rem;justify-content:space-between;margin-top:1rem}
+.fuss button{flex:1}
+.reihe{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.reihe button{flex:1 1 9rem}
+.satzkasten{font-size:1.15rem;padding:.8rem;border:1px solid var(--linie);border-radius:10px;background:var(--bg);min-height:3.6rem;display:flex;align-items:center}
+.der{color:var(--nom);font-weight:700}.den{color:var(--akk);font-weight:700}
+.optionen{display:grid;gap:.55rem;margin:.6rem 0}
+.optionen button{text-align:left}
+.rueck{border-radius:10px;padding:.7rem .8rem;margin:.6rem 0;border:1px solid var(--linie);background:var(--flaeche2)}
+.rueck.fehler{background:var(--fehler-bg);border-color:var(--fehler);color:var(--text)}
+.rueck.fehler strong{color:var(--fehler)}
+.bahn{border:1px solid var(--linie);border-radius:12px;background:var(--bg);padding:.3rem}
+.bahn svg{display:block;width:100%;height:auto}
+.karten{display:flex;gap:.5rem;margin:.7rem 0 .2rem;align-items:stretch}
+.karte{flex:1 1 0;min-width:0;border:2px solid var(--linie);border-radius:12px;background:var(--flaeche);padding:.45rem .3rem .5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.wort{font-family:var(--latein);font-size:1.45rem;font-weight:500;line-height:1.1;display:flex;align-items:baseline;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
+.stamm{color:var(--text)}
+.endung{font:inherit;font-family:var(--latein);font-size:inherit;font-weight:700;min-height:44px;min-width:44px;padding:.1rem .3rem;border-radius:8px;border-width:2px;border-style:solid;margin-left:2px}
+.endung.nom{color:var(--nom);background:var(--nom-bg);border-color:var(--nom)}
+.endung.akk{color:var(--akk);background:var(--akk-bg);border-color:var(--akk);border-style:dashed}
+.endung.fest{cursor:default}
+.endung.verbend{color:var(--verb);background:var(--verb-bg);border-color:var(--verb);cursor:default}
+.endung.aus{background:transparent;color:var(--leise);border-color:var(--linie);}
+.karte .de{font-size:.95rem;color:var(--text)}
+.karte .rolle{font-size:.8rem;color:var(--leise);line-height:1.25}
+.rolle.nom{color:var(--nom)}.rolle.akk{color:var(--akk)}
+.hinweis{min-height:3.2rem;margin:.4rem 0}
+.bedeutung{font-weight:700}
+.regel{font-size:1.15rem;border-left:5px solid var(--text);padding:.3rem .8rem;margin:.6rem 0;background:var(--flaeche2);border-radius:0 10px 10px 0}
+details{border:1px solid var(--linie);border-radius:10px;margin:.8rem 0;background:var(--bg)}
+summary{min-height:48px;padding:.7rem .9rem;cursor:pointer;font-weight:700;display:flex;align-items:center}
+details>div{padding:0 .9rem .8rem}
+details h3{font-size:1rem;margin:.8rem 0 .2rem}
+.bildwahl{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.bildwahl button{padding:.3rem;display:flex;flex-direction:column;gap:.2rem;text-align:center;background:var(--bg)}
+.bildwahl button .unter{font-size:.85rem}
+.bildwahl button.falsch{border-color:var(--fehler);background:var(--fehler-bg)}
+.bildwahl button.richtig{border-color:var(--text)}
+.ergebnis{font-family:var(--latein);font-size:2rem;margin:.4rem 0}
+footer{margin-top:1rem;color:var(--leise);font-size:.82rem}
+footer button{min-height:44px;font-size:.85rem;padding:.3rem .7rem}
+.fig-bewegt .pfeil-linie{stroke-dasharray:400;stroke-dashoffset:400;animation:zeichne .6s ease-out forwards}
+@keyframes zeichne{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .fig-bewegt .pfeil-linie{stroke-dashoffset:0}
+}
+@media (max-width:380px){.wort{font-size:1.3rem}.huelle{padding-left:.6rem;padding-right:.6rem}main{padding:.8rem}}
+</style>
+</head>
+<body>
+<div class="huelle">
+  <header class="kopf">
+    <h1>Wer tut was?</h1>
+    <div class="punkte" id="punkte" role="img" aria-label="Fortschritt"></div>
+  </header>
+  <p class="schrittname" id="schrittname" aria-live="polite"></p>
+  <main id="buehne" tabindex="-1"></main>
+  <footer>
+    <p>Lateinische Beispielsätze: eigen, noch ungeprüft.</p>
+    <button type="button" id="thema" aria-label="Farbschema wechseln">Farbschema: automatisch</button>
+  </footer>
+</div>
+<script>
+/*LOGIK*/
+var WOERTER = {
+  servus:  { de:'Diener', figur:'diener', formen:{ nom:{stamm:'serv', endung:'us'},  akk:{stamm:'serv', endung:'um'} }, artikel:{nom:'der Diener', akk:'den Diener'} },
+  dominus: { de:'Herr',   figur:'herr',   formen:{ nom:{stamm:'domin', endung:'us'}, akk:{stamm:'domin', endung:'um'} }, artikel:{nom:'der Herr', akk:'den Herrn'} }
+};
+var VERB = { stamm:'voca', endung:'t', de:'ruft' };
+
+function volleForm(id, fall){ var f = WOERTER[id].formen[fall]; return f.stamm + f.endung; }
+
+/* Welches Bild gehoert zu welcher Formkombination? */
+function bildZustand(faelle){
+  var ids = Object.keys(faelle);
+  var handelnde = ids.filter(function(i){ return faelle[i] === 'nom'; });
+  var betroffene = ids.filter(function(i){ return faelle[i] === 'akk'; });
+  if (handelnde.length === 1 && betroffene.length === 1) return { typ:'ok', handelnder:handelnde[0], betroffener:betroffene[0] };
+  if (handelnde.length === 2) return { typ:'zwei_handelnde' };
+  return { typ:'kein_handelnder' };
+}
+function deutscherSatz(z){
+  if (z.typ !== 'ok') return '';
+  return WOERTER[z.handelnder].artikel.nom.replace(/^der/,'Der') + ' ruft ' + WOERTER[z.betroffener].artikel.akk + '.';
+}
+function lateinSatz(reihenfolge, faelle){
+  return reihenfolge.map(function(i){ return volleForm(i, faelle[i]); }).concat([VERB.stamm + VERB.endung]).join(' ');
+}
+/* Gegenprobe: Auswertung einer Antwort. gewaehlt = id des Handelnden im gewaehlten Bild */
+var AUFGABEN = [
+  { reihenfolge:['dominus','servus'], faelle:{dominus:'nom', servus:'akk'} },
+  { reihenfolge:['dominus','servus'], faelle:{dominus:'akk', servus:'nom'} },
+  { reihenfolge:['servus','dominus'], faelle:{servus:'nom', dominus:'akk'} }
+];
+function pruefe(aufgabe, gewaehlterHandelnder){
+  var z = bildZustand(aufgabe.faelle);
+  if (gewaehlterHandelnder === z.handelnder) return { richtig:true, text:'Richtig.' };
+  var erster = aufgabe.reihenfolge[0];
+  var nachReihenfolge = (gewaehlterHandelnder === erster);
+  var b = z.betroffener, bf = volleForm(b, 'akk'), bend = WOERTER[b].formen.akk.endung;
+  var text;
+  if (nachReihenfolge){
+    text = 'Du hast nach der Reihenfolge entschieden. Schau auf die Endung -' + bend + ' bei ' + bf + ': Das ist die Form für den, den es trifft. Also wird ' + WOERTER[b].artikel.akk.replace(/^den/,'der').replace('der Herrn','der Herr') + ' gerufen.';
+  } else {
+    var h = z.handelnder, hend = WOERTER[h].formen.nom.endung;
+    text = 'Das Bild zeigt es umgekehrt. Schau auf die Endungen: ' + volleForm(h,'nom') + ' hat -' + hend + ', die Form für den, der etwas tut. ' + bf + ' hat -' + bend + ', die Form für den, den es trifft.';
+  }
+  return { richtig:false, text:text };
+}
+/*ENDE-LOGIK*/
+
+/* ---------- Zeichnung ---------- */
+var FIGX = { diener:70, herr:250 };
+function figur(typ, cx, blick, mund){
+  var pupil = blick*3.2;
+  var s = '';
+  if (typ === 'diener'){
+    s += '<rect x="'+(cx-20)+'" y="92" width="40" height="58" rx="10" fill="var(--fig-a)"/>';
+    s += '<rect x="'+(cx-13)+'" y="108" width="26" height="42" rx="5" fill="var(--fig-a2)"/>';
+    s += '<rect x="'+(cx-12)+'" y="148" width="9" height="16" rx="3" fill="var(--fig-a)"/><rect x="'+(cx+3)+'" y="148" width="9" height="16" rx="3" fill="var(--fig-a)"/>';
+    s += '<circle cx="'+cx+'" cy="72" r="17" fill="var(--haut)" stroke="var(--fig-a)" stroke-width="3"/>';
+    s += '<path d="M'+(cx-17)+' 66 Q'+cx+' 46 '+(cx+17)+' 66" fill="var(--fig-a)"/>';
+  } else {
+    s += '<path d="M'+(cx-30)+' 156 L'+(cx-22)+' 88 L'+(cx+22)+' 88 L'+(cx+30)+' 156 Z" fill="var(--fig-b)"/>';
+    s += '<rect x="'+(cx-23)+'" y="116" width="46" height="7" fill="var(--fig-b2)"/>';
+    s += '<circle cx="'+cx+'" cy="62" r="19" fill="var(--haut)" stroke="var(--fig-b)" stroke-width="3"/>';
+    s += '<rect x="'+(cx-17)+'" y="26" width="34" height="22" rx="3" fill="var(--fig-b)"/><rect x="'+(cx-24)+'" y="44" width="48" height="6" rx="3" fill="var(--fig-b)"/>';
+    s += '<path d="M'+(cx-9)+' 78 Q'+cx+' 92 '+(cx+9)+' 78" fill="var(--fig-b2)" stroke="none"/>';
+  }
+  var ey = typ==='diener' ? 70 : 60;
+  s += '<circle cx="'+(cx-6+pupil)+'" cy="'+ey+'" r="2.6" fill="#1e2530"/><circle cx="'+(cx+6+pupil)+'" cy="'+ey+'" r="2.6" fill="#1e2530"/>';
+  var my = ey+10;
+  s += mund ? '<ellipse cx="'+(cx+pupil)+'" cy="'+my+'" rx="4" ry="5" fill="#1e2530"/>' : '<path d="M'+(cx-5+pupil)+' '+my+' h10" stroke="#1e2530" stroke-width="2" stroke-linecap="round"/>';
+  return s;
+}
+function buehneSvg(z, animiert, klein){
+  var s = '<svg viewBox="0 0 320 200" role="img" focusable="false" aria-label="'+ beschreibung(z) +'">';
+  s += '<defs><marker id="spitze'+(klein?'k':'')+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--pfeil)"/></marker></defs>';
+  s += '<line x1="10" y1="166" x2="310" y2="166" stroke="var(--linie)" stroke-width="3"/>';
+  var blickD = 0, blickH = 0, mundD = false, mundH = false;
+  if (z.typ === 'ok'){
+    var vonDiener = z.handelnder === 'servus';
+    blickD = vonDiener ? 1 : -1; blickH = vonDiener ? 1 : -1;
+    blickD = vonDiener ? 1 : 1; blickH = vonDiener ? -1 : -1;
+    mundD = vonDiener; mundH = !vonDiener;
+  }
+  if (z.typ === 'zwei_handelnde'){ mundD = true; mundH = true; blickD = -1; blickH = 1; }
+  s += figur('diener', FIGX.diener, blickD, mundD);
+  s += figur('herr', FIGX.herr, blickH, mundH);
+  s += '<text x="'+FIGX.diener+'" y="188" text-anchor="middle" font-size="14" fill="var(--leise)" font-family="inherit">Diener</text>';
+  s += '<text x="'+FIGX.herr+'" y="188" text-anchor="middle" font-size="14" fill="var(--leise)" font-family="inherit">Herr</text>';
+  if (z.typ === 'ok'){
+    var n2 = z.handelnder === 'servus';
+    var p = n2 ? 'M104 52 Q160 -4 214 40' : 'M216 50 Q160 0 106 56';
+    s += '<path class="pfeil-linie" d="'+p+'" fill="none" stroke="var(--pfeil)" stroke-width="5" stroke-linecap="round" marker-end="url(#spitze'+(klein?'k':'')+')"/>';
+    s += '<text x="160" y="'+(klein?30:26)+'" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pfeil)" font-family="inherit">ruft</text>';
+  } else if (z.typ === 'zwei_handelnde'){
+    s += '<text x="'+FIGX.diener+'" y="22" text-anchor="middle" font-size="26" font-weight="700" fill="var(--pfeil)">?</text>';
+    s += '<text x="'+FIGX.herr+'" y="18" text-anchor="middle" font-size="26" font-weight="700" fill="var(--pfeil)">?</text>';
+    s += '<text x="160" y="110" text-anchor="middle" font-size="15" fill="var(--leise)" font-family="inherit">ruft! ruft!</text>';
+  } else {
+    s += '<text x="'+FIGX.diener+'" y="22" text-anchor="middle" font-size="26" font-weight="700" fill="var(--pfeil)">?</text>';
+    s += '<text x="'+FIGX.herr+'" y="18" text-anchor="middle" font-size="26" font-weight="700" fill="var(--pfeil)">?</text>';
+  }
+  return s + '</svg>';
+}
+function beschreibung(z){
+  if (z.typ === 'ok') return 'Bild: ' + deutscherSatz(z).replace('.','');
+  if (z.typ === 'zwei_handelnde') return 'Bild: Diener und Herr sind ratlos, beide wollen rufen';
+  return 'Bild: Diener und Herr sind ratlos, niemand ruft';
+}
+function erklaerImpossible(z){
+  if (z.typ === 'zwei_handelnde') return 'Beide Wörter haben -us, die Form für den, der etwas tut. Es fehlt jemand, der gerufen wird: ein Wort mit -um.';
+  if (z.typ === 'kein_handelnder') return 'Beide Wörter haben -um, die Form für den, den es trifft. Es fehlt jemand, der ruft: ein Wort mit -us.';
+  return '';
+}
+
+/* ---------- Zustand der Seite ---------- */
+var SCHRITTE = ['Rätsel','Zeitlupe','Selber umstecken','Regel','Gegenprobe'];
+var S = { schritt:0, raetsel:{ tausch:false, beantwortet:false, versuch:null }, zeit:0,
+          spiel:{ reihenfolge:['servus','dominus'], faelle:{servus:'nom', dominus:'akk'}, vertauscht:false, gedreht:false, hinweis:'' },
+          probe:{ nr:0, punkte:0, fehlerSchon:false, gewaehlt:null, fertigNr:false, rueck:null } };
+var el = { b:document.getElementById('buehne'), p:document.getElementById('punkte'), n:document.getElementById('schrittname') };
+
+function kopf(){
+  var h = '';
+  for (var i=0;i<SCHRITTE.length;i++) h += '<span class="punkt '+(i<S.schritt?'fertig':'')+' '+(i===S.schritt?'jetzt':'')+'"></span>';
+  el.p.innerHTML = h; el.p.setAttribute('aria-label','Schritt '+(S.schritt+1)+' von '+SCHRITTE.length);
+  el.n.textContent = 'Schritt '+(S.schritt+1)+' von '+SCHRITTE.length+': '+SCHRITTE[S.schritt];
+}
+function karten(reihenfolge, faelle, opts){
+  opts = opts || {};
+  var h = '<div class="karten">';
+  reihenfolge.forEach(function(id){
+    var f = WOERTER[id].formen[faelle[id]];
+    var cls = faelle[id];
+    var farbe = opts.neutral ? '' : cls;
+    h += '<div class="karte"><div class="wort"><span class="stamm">'+f.stamm+'</span>';
+    if (opts.klickbar){
+      h += '<button type="button" class="endung '+cls+'" data-aktion="endung" data-id="'+id+'" aria-label="Endung von '+f.stamm+f.endung+' wechseln, jetzt -'+f.endung+'">'+f.endung+'</button>';
+    } else {
+      h += '<span class="endung fest '+(opts.zeigeFarbe===false?'aus':cls)+'">'+f.endung+'</span>';
+    }
+    h += '</div><div class="de">'+WOERTER[id].de+'</div>';
+    if (!opts.ohneRolle) h += '<div class="rolle '+cls+'">'+(cls==='nom'?'-us: tut etwas':'-um: wird getroffen')+'</div>';
+    h += '</div>';
+  });
+  h += '<div class="karte"><div class="wort"><span class="stamm">'+VERB.stamm+'</span><span class="endung verbend">'+VERB.endung+'</span></div><div class="de">'+VERB.de+'</div>'+(opts.ohneRolle?'':'<div class="rolle">Tätigkeit</div>')+'</div>';
+  return h + '</div>';
+}
+function fuss(zurueck, weiter, weiterText, weiterAus){
+  return '<div class="fuss">'+(zurueck?'<button type="button" data-aktion="zurueck">Zurück</button>':'')+
+    (weiter?'<button type="button" class="haupt" data-aktion="weiter"'+(weiterAus?' disabled':'')+'>'+(weiterText||'Weiter')+'</button>':'')+'</div>';
+}
+
+/* ---------- Schritte ---------- */
+function rRaetsel(){
+  var r = S.raetsel;
+  var satz = r.tausch ? '<span class="den">Den</span> Mann beißt <span class="der">der</span> Hund.' : '<span class="der">Der</span> Hund beißt <span class="den">den</span> Mann.';
+  var h = '<h2>Wer beißt hier wen?</h2>';
+  h += '<p>Lies den Satz. Tippe dann auf „Tauschen“: Die Wörter wechseln ihren Platz.</p>';
+  h += '<div class="satzkasten" aria-live="polite">'+satz+'</div>';
+  h += '<div class="reihe"><button type="button" data-aktion="tauschen">Tauschen</button></div>';
+  if (r.tausch){
+    h += '<p><strong>Woran erkennst du, dass in beiden Sätzen der Hund beißt?</strong></p><div class="optionen">';
+    ['An der Reihenfolge der Wörter','An den Wörtchen „der“ und „den“','An der Länge der Wörter'].forEach(function(t,i){
+      h += '<button type="button" data-aktion="raetselwahl" data-i="'+i+'">'+t+'</button>';
+    });
+    h += '</div>';
+    if (r.versuch !== null){
+      var meldungen = [
+        'Nein. Im zweiten Satz steht „den Mann“ vorn, und trotzdem beißt der Hund. Die Reihenfolge verrät es hier nicht.',
+        'Richtig. „der“ steht bei dem, der etwas tut. „den“ steht bei dem, den es trifft. Der Artikel zeigt die Rolle.',
+        'Nein. Wie lang die Wörter sind, sagt nichts darüber, wer etwas tut.'];
+      var ok = r.versuch === 1;
+      h += '<div class="rueck '+(ok?'':'fehler')+'" role="status">'+meldungen[r.versuch]+'</div>';
+      if (ok) h += '<p>Latein hat keinen Artikel. Woran erkennt man dort, wer etwas tut? Schau im nächsten Schritt nach.</p>';
+    }
+  }
+  h += fuss(false, true, 'Weiter', !r.beantwortet);
+  return h;
+}
+function rZeit(){
+  var z = S.zeit;
+  var faelle = {servus:'nom', dominus:'akk'};
+  var reihenf = z>=4 ? ['dominus','servus'] : ['servus','dominus'];
+  var fz = z>=3 ? bildZustand(faelle) : {typ:'ok', handelnder:null};
+  var h = '<h2>Der lateinische Satz in Zeitlupe</h2>';
+  h += '<div class="bahn'+(z>=3?' fig-bewegt':'')+'">'+ (z>=3 ? buehneSvg(bildZustand(faelle), true) : buehneSvg({typ:'kein_handelnder'}, false)) +'</div>';
+  h += karten(reihenf, faelle, { zeigeFarbe:z>=1, ohneRolle:z<1 });
+  var texte = [
+    'Das ist ein lateinischer Satz mit drei Wörtern: servus (der Diener), dominus (der Herr), vocat (ruft). Noch weißt du nicht, wer hier wen ruft.',
+    'Das Wort servus endet auf -us. Diese Endung zeigt hier: Dieses Wort ist der, der etwas tut.',
+    'Das Wort dominum endet auf -um. Diese Endung zeigt hier: Dieses Wort ist der, den es trifft.',
+    'Jetzt ist es klar: Der Diener ruft den Herrn. Der Pfeil geht von -us zu -um.',
+    'Ich habe die Wörter vertauscht: dominum servus vocat. Das Bild ist gleich geblieben. Die Endungen sind dieselben, und sie bestimmen die Rollen.'];
+  if (z===4) texte[4] = 'Ich habe die Wörter vertauscht: dominum servus vocat. Das Bild ist gleich geblieben. Die Endungen sind dieselben, und sie bestimmen die Rollen.';
+  h += '<p class="hinweis" aria-live="polite">'+texte[z]+'</p>';
+  h += '<div class="reihe">'+(z<4?'<button type="button" data-aktion="zeitweiter">'+(z===3?'Wörter vertauschen':'Weiter zeigen')+'</button>':'')+'</div>';
+  h += fuss(true, true, 'Weiter', z<4);
+  return h;
+}
+function rSpiel(){
+  var sp = S.spiel;
+  var z = bildZustand(sp.faelle);
+  var h = '<h2>Jetzt steckst du um</h2>';
+  h += '<p>Tippe auf „Wörter vertauschen“ und auf die farbigen Endungen. Beobachte das Bild.</p>';
+  h += '<div class="bahn fig-bewegt" id="bild" aria-live="polite">'+buehneSvg(z, true)+'</div>';
+  h += karten(sp.reihenfolge, sp.faelle, { klickbar:true });
+  h += '<div class="reihe"><button type="button" data-aktion="vertauschen">Wörter vertauschen</button><button type="button" data-aktion="zuruecksetzen">Von vorn</button></div>';
+  var mel = z.typ==='ok' ? '<span class="bedeutung">'+deutscherSatz(z)+'</span>' : erklaerImpossible(z);
+  h += '<div class="hinweis" role="status">'+(sp.hinweis ? sp.hinweis+' ' : '')+mel+'</div>';
+  var aus = !(sp.vertauscht && sp.gedreht);
+  h += '<p class="leise">'+(aus?'Probiere beides aus: Wörter vertauschen und eine Endung antippen. Dann geht es weiter.':'Du hast beides ausprobiert.')+'</p>';
+  h += '<p class="leise">Aufgabe: Bring den Herrn dazu, den Diener zu rufen, ohne die Wörter zu vertauschen.</p>';
+  h += fuss(true, true, 'Weiter', aus);
+  return h;
+}
+function rRegel(){
+  var h = '<h2>Die Regel</h2>';
+  h += '<p class="regel">Im Lateinischen zeigt die Endung eines Wortes, welche Rolle es im Satz hat. Nicht die Reihenfolge entscheidet und kein Artikel.</p>';
+  h += '<p>Bei Wörtern wie servus und dominus gilt in diesem Satz: <span class="der">-us</span> zeigt den, der etwas tut. <span class="den">-um</span> zeigt den, den es trifft.</p>';
+  h += '<details><summary>Warum eigentlich?</summary><div>';
+  h += '<h3>Deutsch</h3><p>Im Deutschen zeigt meist der Artikel die Rolle: „<span class="der">der</span> Hund beißt <span class="den">den</span> Mann“. Deshalb darf man umstellen: „<span class="den">Den</span> Mann beißt <span class="der">der</span> Hund“. Bei manchen Wörtern ändert sich auch das Wort selbst („der Junge“, „den Jungen“).</p>';
+  h += '<h3>Englisch</h3><p>Im Englischen ist „the“ immer gleich. Dort entscheidet die feste Reihenfolge: „The dog bites the man“ und „The man bites the dog“ bedeuten Gegensätzliches.</p>';
+  h += '<h3>Latein</h3><p>Latein hatte nie Artikel. Die Rolle steht in der Endung des Wortes selbst. Darum kann man die Wörter umstellen, ohne dass sich die Handlung ändert. Die Reihenfolge ist freier, aber nicht bedeutungslos: Oft setzt man damit eine Betonung.</p>';
+  h += '<h3>Wichtig</h3><p>Eine Endung hat nicht überall dieselbe Bedeutung. Dass -us und -um hier „tut“ und „wird getroffen“ zeigen, gilt für Wörter wie servus und dominus. Andere Wörter haben andere Endungen. Du lernst sie nach und nach, Gruppe für Gruppe.</p>';
+  h += '<p class="leise">Französisch, Italienisch und Spanisch haben Artikel. Sie sind erst später entstanden, nach dem Latein der Römer.</p>';
+  h += '</div></details>';
+  h += fuss(true, true, 'Zur Gegenprobe');
+  return h;
+}
+function rProbe(){
+  var p = S.probe;
+  if (p.nr >= AUFGABEN.length){
+    var h = '<h2>Auswertung</h2><p class="ergebnis">'+p.punkte+' von '+AUFGABEN.length+'</p>';
+    h += '<p>Gezählt wird nur der erste Versuch je Aufgabe.</p>';
+    h += p.punkte<AUFGABEN.length ? '<p>Schau bei den Fehlern noch einmal auf die Endungen: -us zeigt den, der etwas tut. -um zeigt den, den es trifft.</p>' : '<p>Alle Aufgaben beim ersten Versuch gelöst.</p>';
+    h += '<div class="fuss"><button type="button" data-aktion="zurueck">Zur Regel</button><button type="button" class="haupt" data-aktion="nochmal">Noch einmal</button></div>';
+    return h;
+  }
+  var a = AUFGABEN[p.nr];
+  var opts = [{typ:'ok', handelnder:'servus', betroffener:'dominus'},{typ:'ok', handelnder:'dominus', betroffener:'servus'}];
+  if (p.nr === 1) opts.reverse();
+  var h2 = '<h2>Gegenprobe '+(p.nr+1)+' von '+AUFGABEN.length+'</h2><p>Welches Bild passt zu diesem Satz?</p>';
+  h2 += karten(a.reihenfolge, a.faelle, { zeigeFarbe:true, ohneRolle:true });
+  h2 += '<div class="bildwahl">';
+  opts.forEach(function(o){
+    var cl = '';
+    if (p.gewaehlt === o.handelnder) cl = (o.handelnder === bildZustand(a.faelle).handelnder) ? 'richtig' : 'falsch';
+    h2 += '<button type="button" class="'+cl+'" data-aktion="bildwahl" data-h="'+o.handelnder+'" aria-label="'+beschreibung(o)+'"><div class="bahn">'+buehneSvg(o, false, true)+'</div><span class="unter">'+deutscherSatz(o)+'</span></button>';
+  });
+  h2 += '</div>';
+  if (p.rueck) h2 += '<div class="rueck '+(p.rueck.richtig?'':'fehler')+'" role="status">'+p.rueck.text+'</div>';
+  h2 += '<div class="fuss">'+(p.rueck&&p.rueck.richtig?'<button type="button" class="haupt" data-aktion="probeweiter">'+(p.nr===AUFGABEN.length-1?'Zur Auswertung':'Nächste Aufgabe')+'</button>':'')+'</div>';
+  return h2;
+}
+function zeichne(fokus){
+  kopf();
+  var r = [rRaetsel, rZeit, rSpiel, rRegel, rProbe][S.schritt];
+  var offen = el.b.querySelector('details') && el.b.querySelector('details').open;
+  el.b.innerHTML = r();
+  if (offen && el.b.querySelector('details')) el.b.querySelector('details').open = true;
+  if (fokus) el.b.focus({preventScroll:false});
+}
+
+/* ---------- Bedienung ---------- */
+el.b.addEventListener('click', function(e){
+  var t = e.target.closest('[data-aktion]'); if (!t || t.disabled) return;
+  var a = t.getAttribute('data-aktion'), id = t.getAttribute('data-id');
+  var neuerSchritt = false;
+  if (a==='weiter'){ S.schritt++; neuerSchritt = true; }
+  else if (a==='zurueck'){ S.schritt--; neuerSchritt = true; }
+  else if (a==='tauschen'){ S.raetsel.tausch = !S.raetsel.tausch; }
+  else if (a==='raetselwahl'){ var i = +t.getAttribute('data-i'); S.raetsel.versuch = i; if (i===1) S.raetsel.beantwortet = true; }
+  else if (a==='zeitweiter'){ S.zeit++; }
+  else if (a==='vertauschen'){ S.spiel.reihenfolge = S.spiel.reihenfolge.slice().reverse(); S.spiel.vertauscht = true; S.spiel.hinweis = 'Du hast die Wörter vertauscht. Das Bild bleibt gleich.'; }
+  else if (a==='endung'){ S.spiel.faelle[id] = S.spiel.faelle[id]==='nom' ? 'akk' : 'nom'; S.spiel.gedreht = true; S.spiel.hinweis = 'Du hast die Endung geändert.'; }
+  else if (a==='zuruecksetzen'){ S.spiel.reihenfolge=['servus','dominus']; S.spiel.faelle={servus:'nom',dominus:'akk'}; S.spiel.hinweis=''; }
+  else if (a==='bildwahl'){
+    var p = S.probe; var res = pruefe(AUFGABEN[p.nr], t.getAttribute('data-h'));
+    if (!res.richtig) p.fehlerSchon = true; p.gewaehlt = t.getAttribute('data-h'); p.rueck = res;
+    if (res.richtig && !p.fehlerSchon) p.punkte++;
+  }
+  else if (a==='probeweiter'){ S.probe.nr++; S.probe.fehlerSchon=false; S.probe.gewaehlt=null; S.probe.rueck=null; neuerSchritt = true; }
+  else if (a==='nochmal'){ S.probe = { nr:0, punkte:0, fehlerSchon:false, gewaehlt:null, fertigNr:false, rueck:null }; neuerSchritt = true; }
+  var vorher = window.scrollY;
+  zeichne(neuerSchritt);
+  if (!neuerSchritt){ window.scrollTo(0, vorher); var again = el.b.querySelector('[data-aktion="'+a+'"]'+(id?'[data-id="'+id+'"]':'')); if (again) again.focus({preventScroll:true}); }
+});
+var themen = [['auto','automatisch'],['light','hell'],['dark','dunkel']], ti = 0;
+document.getElementById('thema').addEventListener('click', function(){
+  ti = (ti+1)%3; var t = themen[ti];
+  if (t[0]==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t[0]);
+  this.textContent = 'Farbschema: '+t[1];
+});
+zeichne(false);
+</script>
+</body>
+</html>

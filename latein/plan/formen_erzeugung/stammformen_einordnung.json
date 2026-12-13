@@ -1,0 +1,1104 @@
+{
+ "stand": "2026-12-13",
+ "quellen": [
+  "plan/formen_erzeugung/stammformen_luecke.json (einzelfaelle, status != geschlossen)",
+  "bestand/lemmata.json (erste_einfuehrung, stammformen_voll)",
+  "bestand/lernziele.json (typ schritt, Stichwort Perfekt / Partizip Perfekt Passiv / Deponentien)"
+ ],
+ "gesamt": 219,
+ "zahl_je_gruppe": {
+  "-āre": {
+   "nur_PPP_fehlt": 4,
+   "beides_fehlt": 102,
+   "gesamt": 106
+  },
+  "-īre": {
+   "nur_PPP_fehlt": 0,
+   "beides_fehlt": 9,
+   "gesamt": 9
+  },
+  "-ēre": {
+   "nur_PPP_fehlt": 7,
+   "beides_fehlt": 21,
+   "gesamt": 28
+  },
+  "-ere (kurz bzw. ohne Laengenzeichen)": {
+   "nur_PPP_fehlt": 22,
+   "beides_fehlt": 2,
+   "gesamt": 24
+  },
+  "Deponens -ārī": {
+   "nur_PPP_fehlt": 13,
+   "beides_fehlt": 0,
+   "gesamt": 13
+  },
+  "Deponens -ērī/-erī": {
+   "nur_PPP_fehlt": 9,
+   "beides_fehlt": 1,
+   "gesamt": 10
+  },
+  "Deponens -ī (kurz/lang)": {
+   "nur_PPP_fehlt": 14,
+   "beides_fehlt": 0,
+   "gesamt": 14
+  },
+  "Deponens -īrī": {
+   "nur_PPP_fehlt": 2,
+   "beides_fehlt": 0,
+   "gesamt": 2
+  },
+  "sonstige/unregelmaessig": {
+   "nur_PPP_fehlt": 13,
+   "beides_fehlt": 0,
+   "gesamt": 13
+  }
+ },
+ "grammatik_einfuehrung": {
+  "-āre": {
+   "perfekt": "B1 L13 (G-B1-L13-G1F, S. 208)",
+   "ppp": "B2 L30 (G-B2-L30-G1F, S. 198)",
+   "vor_perfekt": 28,
+   "vor_ppp": 44
+  },
+  "-īre": {
+   "perfekt": "B1 L13 (G-B1-L13-G1F, S. 208)",
+   "ppp": "B2 L30 (G-B2-L30-G1F, S. 198)",
+   "vor_perfekt": 2,
+   "vor_ppp": 5
+  },
+  "-ēre": {
+   "perfekt": "B1 L13 (G-B1-L13-G1F, S. 208)",
+   "ppp": "B2 L30 (G-B2-L30-G1F, S. 198)",
+   "vor_perfekt": 9,
+   "vor_ppp": 16
+  },
+  "-ere (kurz bzw. ohne Laengenzeichen)": {
+   "perfekt": "B1 L13 (G-B1-L13-G1F, S. 208)",
+   "ppp": "B2 L30 (G-B2-L30-G1F, S. 198)",
+   "vor_perfekt": 5,
+   "vor_ppp": 12
+  },
+  "Deponens -ārī": {
+   "perfekt": "B3 L58 (G-B3-L58-G2F, S. 152)",
+   "ppp": "B3 L59 (G-B3-L59-G2F, S. 153)",
+   "vor_perfekt": 0,
+   "vor_ppp": 6
+  },
+  "Deponens -ērī/-erī": {
+   "perfekt": "B3 L58 (G-B3-L58-G2F, S. 152)",
+   "ppp": "B3 L59 (G-B3-L59-G2F, S. 153)",
+   "vor_perfekt": 0,
+   "vor_ppp": 4
+  },
+  "Deponens -ī (kurz/lang)": {
+   "perfekt": "B3 L58 (G-B3-L58-G2F, S. 152)",
+   "ppp": "B3 L59 (G-B3-L59-G2F, S. 153)",
+   "vor_perfekt": 0,
+   "vor_ppp": 0
+  },
+  "Deponens -īrī": {
+   "perfekt": "B3 L58 (G-B3-L58-G2F, S. 152)",
+   "ppp": "B3 L59 (G-B3-L59-G2F, S. 153)",
+   "vor_perfekt": 0,
+   "vor_ppp": 0
+  },
+  "sonstige/unregelmaessig": {
+   "perfekt": "B1 L13 (G-B1-L13-G1F, S. 208)",
+   "ppp": "B2 L30 (G-B2-L30-G1F, S. 198)",
+   "vor_perfekt": 4,
+   "vor_ppp": 7
+  }
+ },
+ "vor_perfekt_gesamt": 48,
+ "vor_ppp_gesamt": 94,
+ "gegenprobe": {
+  "are_perfekt": {
+   "-avi (-āvī)": 1,
+   "anders": 10
+  },
+  "are_ppp": {
+   "-atum (-ātum)": 3,
+   "anders": 3,
+   "-itum (-ītum)": 1
+  },
+  "ire_perfekt": {
+   "-ivi (-īvī)": 2,
+   "-ii (-iī)": 11,
+   "anders": 11
+  },
+  "ire_ppp": {
+   "-itum (-ītum)": 12,
+   "anders": 12
+  },
+  "ausnahmen_are": [
+   {
+    "kennung": "L-vocare",
+    "nennform": "vocāre",
+    "perfekt": "vocāvī",
+    "ppp": "vocātum"
+   },
+   {
+    "kennung": "L-dare",
+    "nennform": "dare",
+    "perfekt": "dedī",
+    "ppp": "datum"
+   },
+   {
+    "kennung": "L-stare",
+    "nennform": "stāre",
+    "perfekt": "stetī",
+    "ppp": null
+   },
+   {
+    "kennung": "L-instare",
+    "nennform": "īnstāre",
+    "perfekt": "īnstitī",
+    "ppp": null
+   },
+   {
+    "kennung": "L-praestare",
+    "nennform": "praestāre",
+    "perfekt": "praestitī",
+    "ppp": null
+   },
+   {
+    "kennung": "L-restare",
+    "nennform": "restāre",
+    "perfekt": "restitī",
+    "ppp": null
+   },
+   {
+    "kennung": "L-circumdare",
+    "nennform": "circumdare",
+    "perfekt": "circumdedī",
+    "ppp": "circumdatum"
+   },
+   {
+    "kennung": "L-adiuvare",
+    "nennform": "adiuvāre",
+    "perfekt": "adiūvī",
+    "ppp": "adiūtum"
+   },
+   {
+    "kennung": "L-iuvare",
+    "nennform": "iuvāre",
+    "perfekt": "iūvī",
+    "ppp": "iūtum"
+   },
+   {
+    "kennung": "L-cubare",
+    "nennform": "cubāre",
+    "perfekt": "cubuī",
+    "ppp": "cubitum"
+   },
+   {
+    "kennung": "L-secare",
+    "nennform": "secāre",
+    "perfekt": "secuī",
+    "ppp": "sectum"
+   }
+  ],
+  "ausnahmen_ire": [
+   {
+    "kennung": "L-audire",
+    "nennform": "audīre",
+    "perfekt": "audīvī",
+    "ppp": "audītum"
+   },
+   {
+    "kennung": "L-ire",
+    "nennform": "īre",
+    "perfekt": "iī",
+    "ppp": "itum"
+   },
+   {
+    "kennung": "L-redire",
+    "nennform": "redīre",
+    "perfekt": "rediī",
+    "ppp": "reditum"
+   },
+   {
+    "kennung": "L-adire",
+    "nennform": "adīre",
+    "perfekt": "adiī",
+    "ppp": "aditum"
+   },
+   {
+    "kennung": "L-abire",
+    "nennform": "abīre",
+    "perfekt": "abiī",
+    "ppp": "abitum"
+   },
+   {
+    "kennung": "L-inire",
+    "nennform": "inīre",
+    "perfekt": "iniī",
+    "ppp": "initum"
+   },
+   {
+    "kennung": "L-praeterire",
+    "nennform": "praeterīre",
+    "perfekt": "praeteriī",
+    "ppp": "praeteritum"
+   },
+   {
+    "kennung": "L-subire",
+    "nennform": "subīre",
+    "perfekt": "subiī",
+    "ppp": "subitum"
+   },
+   {
+    "kennung": "L-transire",
+    "nennform": "trānsīre",
+    "perfekt": "trānsiī",
+    "ppp": "trānsitum"
+   },
+   {
+    "kennung": "L-exire",
+    "nennform": "exīre",
+    "perfekt": "exiī",
+    "ppp": "exitum"
+   },
+   {
+    "kennung": "L-obire",
+    "nennform": "obīre",
+    "perfekt": "obiī",
+    "ppp": "obitum"
+   },
+   {
+    "kennung": "L-prodire",
+    "nennform": "prōdīre",
+    "perfekt": "prōdiī",
+    "ppp": "prōditum"
+   },
+   {
+    "kennung": "L-venire",
+    "nennform": "venīre",
+    "perfekt": "vēnī",
+    "ppp": "ventum"
+   },
+   {
+    "kennung": "L-aperire",
+    "nennform": "aperīre",
+    "perfekt": "aperuī",
+    "ppp": "apertum"
+   },
+   {
+    "kennung": "L-convenire",
+    "nennform": "convenīre",
+    "perfekt": "convēnī",
+    "ppp": "conventum"
+   },
+   {
+    "kennung": "L-invenire",
+    "nennform": "invenīre",
+    "perfekt": "invēnī",
+    "ppp": "inventum"
+   },
+   {
+    "kennung": "L-pervenire",
+    "nennform": "pervenīre",
+    "perfekt": "pervēnī",
+    "ppp": "perventum"
+   },
+   {
+    "kennung": "L-comperire",
+    "nennform": "comperīre",
+    "perfekt": "cómperī",
+    "ppp": "compertum"
+   },
+   {
+    "kennung": "L-sentire",
+    "nennform": "sentīre",
+    "perfekt": "sēnsī",
+    "ppp": "sēnsum"
+   },
+   {
+    "kennung": "L-evenire",
+    "nennform": "ēvenīre",
+    "perfekt": "ēvēnī",
+    "ppp": "ēventum"
+   },
+   {
+    "kennung": "L-reperire",
+    "nennform": "reperīre",
+    "perfekt": "répperī",
+    "ppp": "repertum"
+   },
+   {
+    "kennung": "L-sepelire",
+    "nennform": "sepelīre",
+    "perfekt": "sepelīvī",
+    "ppp": "sepultum"
+   },
+   {
+    "kennung": "L-advenire",
+    "nennform": "advenīre",
+    "perfekt": "advēnī",
+    "ppp": "adventum"
+   },
+   {
+    "kennung": "L-consentire",
+    "nennform": "cōnsentīre",
+    "perfekt": "cōnsēnsī",
+    "ppp": "cōnsēnsum"
+   }
+  ]
+ },
+ "regel_einstufung": {
+  "hypothese_vertretbar_gruppen": [
+   "-āre",
+   "-īre"
+  ],
+  "x_hypothese": 115,
+  "nicht_per_regel_y": 104,
+  "hinweis": "x ist nur Ableitung aus der Vermutung; die Gegenprobe bestaetigt das Muster im Bestand kaum."
+ },
+ "ohne_laengenzeichen_ere": [
+  "effugere",
+  "fugere",
+  "resistere",
+  "bibere",
+  "pergere",
+  "parcere",
+  "ruere",
+  "fallere",
+  "discere",
+  "occidere",
+  "metuere",
+  "cadere",
+  "cernere",
+  "accidere",
+  "sapere"
+ ],
+ "liste_nicht_per_regel": [
+  {
+   "kennung": "L-apparere",
+   "nennform": "appārēre",
+   "lektion": "B3 L56",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-arcere",
+   "nennform": "arcēre",
+   "lektion": "B3 L62",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-audere",
+   "nennform": "audēre",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-carere",
+   "nennform": "carēre",
+   "lektion": "B1 L08",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-coercere",
+   "nennform": "coërcēre",
+   "lektion": "B3 L52",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-dolere",
+   "nennform": "dolēre",
+   "lektion": "B3 L56",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-debere",
+   "nennform": "dēbēre",
+   "lektion": "B1 L01",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-deterrere",
+   "nennform": "dēterrēre",
+   "lektion": "B3 L56",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-exercere",
+   "nennform": "exercēre",
+   "lektion": "B1 L08",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-gaudere",
+   "nennform": "gaudēre",
+   "lektion": "B1 L01",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-habere",
+   "nennform": "habēre",
+   "lektion": "B1 L04",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-iacere",
+   "nennform": "iacēre",
+   "lektion": "B1 L11",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-manere",
+   "nennform": "manēre",
+   "lektion": "B2 L41",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-merere",
+   "nennform": "merēre",
+   "lektion": "B3 L62",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-perterrere",
+   "nennform": "perterrēre",
+   "lektion": "B2 L30",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-placere",
+   "nennform": "placēre",
+   "lektion": "B1 L14",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-praebere",
+   "nennform": "praebēre",
+   "lektion": "B1 L21",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-prohibere",
+   "nennform": "prohibēre",
+   "lektion": "B1 L20",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-remanere",
+   "nennform": "remanēre",
+   "lektion": "B2 L39",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-solere",
+   "nennform": "solēre",
+   "lektion": "B2 L37",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-splendere",
+   "nennform": "splendēre",
+   "lektion": "B3 L62",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-studere",
+   "nennform": "studēre",
+   "lektion": "B1 L07",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-tacere",
+   "nennform": "tacēre",
+   "lektion": "B1 L03",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-tenere",
+   "nennform": "tenēre",
+   "lektion": "B1 L17",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-terrere",
+   "nennform": "terrēre",
+   "lektion": "B1 L16",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-timere",
+   "nennform": "timēre",
+   "lektion": "B1 L04",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-valere",
+   "nennform": "valēre",
+   "lektion": "B1 L20",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-ardere",
+   "nennform": "ārdēre",
+   "lektion": "B1 L22",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ēre"
+  },
+  {
+   "kennung": "L-accidere",
+   "nennform": "accidere",
+   "lektion": "B2 L46",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-bibere",
+   "nennform": "bibere",
+   "lektion": "B1 L12",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-cadere",
+   "nennform": "cadere",
+   "lektion": "B2 L38",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-cernere",
+   "nennform": "cernere",
+   "lektion": "B2 L40",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-convalescere",
+   "nennform": "convalēscere",
+   "lektion": "B3 L56",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-crescere",
+   "nennform": "crēscere",
+   "lektion": "B2 L38",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-confidere",
+   "nennform": "cōnfīdere",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-consistere",
+   "nennform": "cōnsistere",
+   "lektion": "B1 L15",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-discere",
+   "nennform": "discere",
+   "lektion": "B2 L31",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-effugere",
+   "nennform": "effugere",
+   "lektion": "B1 L05",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-fallere",
+   "nennform": "fallere",
+   "lektion": "B2 L27",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-fugere",
+   "nennform": "fugere",
+   "lektion": "B1 L06",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-metuere",
+   "nennform": "metuere",
+   "lektion": "B2 L35",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-occidere-2",
+   "nennform": "occidere",
+   "lektion": "B2 L32",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-parcere",
+   "nennform": "parcere",
+   "lektion": "B1 L14",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-pergere",
+   "nennform": "pergere",
+   "lektion": "B1 L13",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-poscere",
+   "nennform": "pōscere",
+   "lektion": "B1 L04",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-quiescere",
+   "nennform": "quiēscere",
+   "lektion": "B2 L37",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-resistere",
+   "nennform": "resistere",
+   "lektion": "B1 L06",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-ruere",
+   "nennform": "ruere",
+   "lektion": "B1 L20",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-sapere",
+   "nennform": "sapere",
+   "lektion": "B3 L65",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-visere",
+   "nennform": "vīsere",
+   "lektion": "B2 L50",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-vivere",
+   "nennform": "vīvere",
+   "lektion": "B1 L16",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-ignoscere",
+   "nennform": "īgnōscere",
+   "lektion": "B2 L27",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "-ere (kurz bzw. ohne Laengenzeichen)"
+  },
+  {
+   "kennung": "L-admirari",
+   "nennform": "admīrārī",
+   "lektion": "B3 L68",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-arbitrari",
+   "nennform": "arbitrārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-contemplari",
+   "nennform": "contemplārī",
+   "lektion": "B3 L68",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-conari",
+   "nennform": "cōnārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-hortari",
+   "nennform": "hortārī",
+   "lektion": "B3 L61",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-minari",
+   "nennform": "minārī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-morari",
+   "nennform": "morārī",
+   "lektion": "B3 L61",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-mirari",
+   "nennform": "mīrārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-opinari",
+   "nennform": "opīnārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-philosophari",
+   "nennform": "philosophārī",
+   "lektion": "B3 L64",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-precari",
+   "nennform": "precārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-venerari",
+   "nennform": "venerārī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-versari",
+   "nennform": "versārī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ārī"
+  },
+  {
+   "kennung": "L-confiteri",
+   "nennform": "cōnfitērī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-fateri",
+   "nennform": "fatērī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-fieri",
+   "nennform": "fierī",
+   "lektion": "B3 L64",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-intueri",
+   "nennform": "intuērī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-polliceri",
+   "nennform": "pollicērī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-queri",
+   "nennform": "querī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-reri",
+   "nennform": "rērī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-tueri",
+   "nennform": "tuērī",
+   "lektion": "B3 L63",
+   "fehlt": "Perfekt und PPP fehlen",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-vereri",
+   "nennform": "verērī",
+   "lektion": "B3 L58",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-videri",
+   "nennform": "vidērī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ērī/-erī"
+  },
+  {
+   "kennung": "L-adipisci",
+   "nennform": "adipīscī",
+   "lektion": "B3 L67",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-alloqui",
+   "nennform": "alloquī",
+   "lektion": "B3 L68",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-consequi",
+   "nennform": "cōnsequī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-frui",
+   "nennform": "fruī",
+   "lektion": "B3 L67",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-loqui",
+   "nennform": "loquī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-mori",
+   "nennform": "morī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-nasci",
+   "nennform": "nāscī",
+   "lektion": "B3 L67",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-pati",
+   "nennform": "patī",
+   "lektion": "B3 L63",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-proficisci",
+   "nennform": "proficīscī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-reverti",
+   "nennform": "revertī",
+   "lektion": "B3 L60",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-sequi",
+   "nennform": "sequī",
+   "lektion": "B3 L62",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-insequi",
+   "nennform": "īnsequī",
+   "lektion": "B3 L67",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-irasci",
+   "nennform": "īrāscī",
+   "lektion": "B3 L64",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-uti",
+   "nennform": "ūtī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -ī (kurz/lang)"
+  },
+  {
+   "kennung": "L-experiri",
+   "nennform": "experīrī",
+   "lektion": "B3 L61",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -īrī"
+  },
+  {
+   "kennung": "L-oriri",
+   "nennform": "orīrī",
+   "lektion": "B3 L59",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "Deponens -īrī"
+  },
+  {
+   "kennung": "L-abesse",
+   "nennform": "abesse",
+   "lektion": "B1 L05",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-adesse",
+   "nennform": "adesse",
+   "lektion": "B1 L05",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-deesse",
+   "nennform": "dēesse",
+   "lektion": "B2 L48",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-interesse",
+   "nennform": "interesse",
+   "lektion": "B2 L40",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-meminisse",
+   "nennform": "meminisse",
+   "lektion": "B3 L65",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-malle",
+   "nennform": "mālle",
+   "lektion": "B1 L14",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-nolle",
+   "nennform": "nōlle",
+   "lektion": "B1 L14",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-posse",
+   "nennform": "posse",
+   "lektion": "B1 L06",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-praeesse",
+   "nennform": "praeesse",
+   "lektion": "B2 L30",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-prodesse",
+   "nennform": "prōdesse",
+   "lektion": "B1 L10",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-superesse",
+   "nennform": "superesse",
+   "lektion": "B3 L53",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-velle",
+   "nennform": "velle",
+   "lektion": "B1 L14",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  },
+  {
+   "kennung": "L-odisse",
+   "nennform": "ōdisse",
+   "lektion": "B3 L65",
+   "fehlt": "nur PPP fehlt",
+   "gruppe": "sonstige/unregelmaessig"
+  }
+ ]
+}

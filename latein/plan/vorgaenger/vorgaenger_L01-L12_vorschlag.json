@@ -1,0 +1,864 @@
+{
+ "stand": "13.12.2026",
+ "art": "Vorschlag, nicht in bestand/ uebernommen",
+ "schritte": 41,
+ "kanten": 71,
+ "sicherheit": {
+  "sicher": 53,
+  "wahrscheinlich": 13,
+  "unsicher": 5
+ },
+ "pruefung": {
+  "kreise": 0,
+  "spaetere_lektion": 0,
+  "unbekannte_kennung": 0,
+  "max_vorgaenger": 3
+ },
+ "eintraege": [
+  {
+   "id": "G-B1-L01-G1F",
+   "titel": "Verb: Infinitiv (a-/e-Konjugation)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [],
+   "vorwissen_deutsch": [
+    "Verb erkennen und vom Nomen unterscheiden",
+    "Infinitiv (-en) gegen gebeugte Form",
+    "Wortstamm und Endung (ruf-en)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L01-G2F",
+   "titel": "Substantiv: Nominativ Singular (a-/o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [],
+   "vorwissen_deutsch": [
+    "Nomen, Artikel (der/die/das, ein/eine)",
+    "Genus (m/f/n)",
+    "Singular/Plural",
+    "Nominativ als Wer-Fall"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L01-G3Fa",
+   "titel": "Verb: 3. Person (a-/e-Konjugation)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G1F",
+     "begruendung": "Stamm und Konjugationsklasse aus G1 F sind die Bausteine, an die -t/-nt treten (Bestand: voraussetzungen \"G1 F (Stamm, Konjugation)\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Person und Numerus (er/sie/es, sie)",
+    "Personalpronomen der 3. Person"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L01-G3S",
+   "titel": "Subjekt und Prädikat",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3Fa",
+     "begruendung": "Das Prädikat ist eine 3.-Person-Form (Bestand: voraussetzungen \"G3 F\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Das Subjekt ist ein Nominativ; ohne Nom. Sg. lässt es sich nicht bestimmen.",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Subjekt (Wer/Was tut etwas?) und Prädikat im deutschen Satz erkennen",
+    "Übereinstimmung von Subjekt und Verb in Singular/Plural",
+    "Satz mit zwei Subjekten (Markus und Quintus) = Plural",
+    "HINWEIS: Das Kann-Ziel Kongruenz im Numerus braucht Nom. Pl. (G4 F), das im Buch erst danach steht (S. 183 nach S. 182); Reihenfolge im Lernweg klären, Kante daher nicht eingetragen"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L01-G3Fb",
+   "titel": "Verb: 3. Person (esse)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3Fa",
+     "begruendung": "est/sunt tragen die Endungen -t/-nt der 3. Person (Regeltext: \"zeigen die Endungen der 3. Person\"); der Bestand nennt keinen Eintrag, Zuordnung ist Ableitung.",
+     "sicherheit": "unsicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "\"sein\" als unregelmäßiges Verb",
+    "3. Person Sg./Pl. (ist/sind)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L01-G4F",
+   "titel": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Gleiches Bausteinprinzip Basisteil + Endung, Singular wird zum Plural erweitert (Bestand: voraussetzungen \"G2 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Plural bilden und erkennen (Herr, Herren)",
+    "Genus (m/f/n)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L02-G1F",
+   "titel": "Substantiv: Vokativ (a-/o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Der Vokativ wird gegen den Nominativ Singular abgegrenzt (Regeltext: sieht aus wie der Nominativ; dominus -> domine).",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L01-G4F",
+     "begruendung": "Der Vokativ Plural entspricht dem Nom. Pl. (Regeltext \"sehen aus wie die des Nominativs\"); Abgrenzung Sg./Pl. nötig.",
+     "sicherheit": "unsicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Anrede (Wen spreche ich an?) vom Subjekt unterscheiden",
+    "Kasusbegriff: Nominativ als Wer-Fall"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L02-G2F",
+   "titel": "Verb: Imperativ (a-/e-Konjugation)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G1F",
+     "begruendung": "Der Imperativ Sg. ist der Stamm aus G1 F, der Pl. Stamm + -te (Bestand: voraussetzungen \"G1 F (Infinitiv, Stamm)\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Befehlsform (Imperativ) im Deutschen (iss!, esst!)",
+    "Aussage- und Befehlssatz unterscheiden",
+    "Singular/Plural der 2. Person (du/ihr)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L02-G+S",
+   "titel": "Substantiv: Die Apposition",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3S",
+     "begruendung": "Die Apposition wird als Attribut zum Subjekt eingeführt; Satz aus Subjekt und Prädikat muss stehen (Bestand: voraussetzungen \"G3 S\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Attribut/Beifügung: was man weglassen kann",
+    "Apposition auf Deutsch (der Sklave Tiro / Tiro, der Sklave)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L02-G3F",
+   "titel": "Verb: 3. Person, Infinitiv, Imperativ (i-Konjugation)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3Fa",
+     "begruendung": "3. Person Stamm + -t/-nt; die i-Konjugation erweitert dies um den Bindevokal -u-; G1 F (Infinitiv, Stamm) ist über G3 Fa mit enthalten (Freitext \"G1/G2/G3 der L1\", gemeint sind die Verbschritte).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L02-G2F",
+     "begruendung": "Imperativ Sg./Pl. wird für die i-Konjugation mit denselben Regeln gebildet (Regeltext \"wie in der a- und e-Konjugation\").",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Vokale und Silben (Bindevokal als Aussprachehilfe)",
+    "Konjugationsgruppen als Ordnungsbegriff"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L03-G1F",
+   "titel": "Verb: 1. und 2. Person (a-/e-/i-Konjugation)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3Fa",
+     "begruendung": "Bausteinprinzip Stamm + Personalendung (Bestand: voraussetzungen \"L1 G3 F\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L02-G3F",
+     "begruendung": "i-Konjugation gehört zu den drei Gruppen (Bestand: voraussetzungen \"L2 G3 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "1./2. Person und Personalpronomen ich/du/wir/ihr",
+    "Unterschied du/ihr und ich/wir"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L03-G2F",
+   "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Basisteil + Endung, Nom. Sg., Genus (Bestand: voraussetzungen \"L1 G2 F\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L01-G4F",
+     "begruendung": "Nom. Pl. als Gegenstück zum Akk. Pl. (Bestand: voraussetzungen \"G4 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Akkusativ als Wen-/Was-Fall",
+    "Kasusnamen (1.-4. Fall)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L03-G2S",
+   "titel": "Akkusativ als Objekt",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L03-G2F",
+     "begruendung": "Das Objekt wird an der Akkusativendung erkannt (Bestand).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L01-G3S",
+     "begruendung": "Subjekt und Prädikat sind der Rahmen, zu dem das Objekt tritt (Bestand).",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Objekt im Akkusativ erkennen (Wen oder was?)",
+    "Subjekt gegen Objekt unterscheiden",
+    "Deutsche Satzstellung (Subjekt - Prädikat - Objekt)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L04-G1F",
+   "titel": "Verb: Konsonantische Konjugation",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L03-G1F",
+     "begruendung": "Personalendungen -ō/-s/-t/-mus/-tis/-nt (Bestand: voraussetzungen \"Personalendungen aus L3 G1 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Person und Numerus (alle sechs Personen)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L04-G2F",
+   "titel": "Verb: Konsonantische Konjugation mit i-Erweiterung",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L04-G1F",
+     "begruendung": "Variante der konsonantischen Konjugation (Bestand: voraussetzungen \"G1 F\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L02-G3F",
+     "begruendung": "Abgrenzung zur i-Konjugation, deren Endungen teils gleich aussehen (Bestand: \"L1-L2 (a-/e-/i-Konjugation)\").",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Wortstamm und Endung"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L05-G1F",
+   "titel": "Substantiv: Nominativ und Akkusativ (konsonantische Deklination)",
+   "bestand_verweist_auf": [
+    "G-B1-L01-G2F",
+    "G-B1-L03-G2F"
+   ],
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Bestand: verweist_auf.",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G2F",
+     "begruendung": "Bestand: verweist_auf.",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Nominativ und Akkusativ unterscheiden",
+    "Genus und Numerus"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L05-G2F",
+   "titel": "Verb: Sonderkonjugation des Verbs esse",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G3Fb",
+     "begruendung": "3. Person est/sunt wird zur ganzen Reihe erweitert (Bestand: voraussetzungen \"L1 G3 F (esse 3. Person)\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G1F",
+     "begruendung": "Personalendungen 1./2. Person (Bestand: voraussetzungen \"G1 F der L3\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "\"sein\" mit allen Personen (ich bin, du bist ...)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L05-G2S",
+   "titel": "esse als Voll- und Hilfsverb",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L02-G+S",
+     "begruendung": "Prädikatsnomen wird gegen die Apposition abgegrenzt (Bestand: voraussetzungen \"L2 G+ S\").",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L05-G2F",
+     "begruendung": "Das Verb esse mit allen Formen (Bestand: voraussetzungen \"G2 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Prädikat aus \"sein\" + Nomen (Prädikatsnomen)",
+    "Vollverb gegen Hilfsverb"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L06-G1F",
+   "titel": "Substantiv: Dativ (a-/o-/kons. Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L03-G2F",
+     "begruendung": "Akkusativ als bereits bekannter Kasus der a-/o-Deklination (Bestand).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L05-G1F",
+     "begruendung": "kons. Deklination (Bestand).",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Dativ als Wem-Fall"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L06-G1S",
+   "titel": "Dativ als Objekt",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L06-G1F",
+     "begruendung": "Dativformen (Bestand).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G2S",
+     "begruendung": "Objekt im Akkusativ als Vergleichsfall (Bestand: voraussetzungen \"L3 G2 S\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Dativobjekt gegen Akkusativobjekt (wem / wen)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L06-G2F",
+   "titel": "Verb: Sonderkonjugation des Verbs posse",
+   "bestand_verweist_auf": [
+    "G-B1-L05-G2F"
+   ],
+   "vorgaenger": [
+    {
+     "id": "G-B1-L05-G2F",
+     "begruendung": "posse ist aus esse gebildet (Bestand: verweist_auf).",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Können als Modalverb"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L07-G1F",
+   "titel": "Substantiv: Genitiv (a-/o-/kons. Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L06-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L6 G1 F (Dativ)\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L05-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L5 G1 F\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Genitiv als Wessen-Fall"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L07-G1S",
+   "titel": "Genitiv als Attribut",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L07-G1F",
+     "begruendung": "Genitivformen (Bestand).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L02-G+S",
+     "begruendung": "Begriff Attribut aus der Apposition (Bestand: \"L2 G+ S (Attribut)\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Attribut/Beifügung",
+    "Genitivattribut (das Haus des Herrn)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L07-G2F",
+   "titel": "Substantiv: Der Basisteil in der kons. Deklination (Stamm)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L05-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L5 G1 F\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L07-G1F",
+     "begruendung": "Der Genitiv zeigt den Basisteil (Bestand: voraussetzungen \"G1 F (Genitiv)\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Wortstamm"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L08-G1F",
+   "titel": "Substantiv: Ablativ (a-/o-/kons. Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L07-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L7 G1 F\".",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L06-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L6 G1 F\"; Dativ und Ablativ Plural sind formgleich, logisch ist die Folge Ableitung.",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Kasussystem (Fälle 1-4) und die Frage nach der Funktion"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L08-G1S",
+   "titel": "Ablativ als Adverbiale",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Bestand: voraussetzungen \"G1 F (Ablativ)\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L07-G1S",
+     "begruendung": "Abgrenzung Adverbiale gegen Attribut (Bestand: \"L7 G1 S\").",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L05-G2S",
+     "begruendung": "Abgrenzung gegen das Prädikatsnomen (Bestand: \"L5 G2 S\"); die Apposition (L2) bleibt im Freitext, hier wegen der Höchstzahl 3 nicht aufgenommen.",
+     "sicherheit": "unsicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Adverbiale (wo, womit, wann)",
+    "Satzglieder gegen Attribute"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L08-G2S",
+   "titel": "Funktionen des Ablativs",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L08-G1S",
+     "begruendung": "Bestand: voraussetzungen \"G1 S\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Bestand: voraussetzungen \"G1 F\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Adverbiale Bestimmungen (Ort, Zeit, Mittel, Art und Weise)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L08-G+F",
+   "titel": "Substantiv: Neutra der kons. Deklination",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L8 G1 F\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G2F",
+     "begruendung": "Neutrumregel Nom. = Akk. (Bestand: \"L3 G2 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Genus Neutrum"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L09-G1S",
+   "titel": "Präpositionen mit Akkusativ und Ablativ",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L08-G1S",
+     "begruendung": "Bestand: voraussetzungen \"L8 G1 S\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G2F",
+     "begruendung": "Akkusativ (Bestand).",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Ablativ (Bestand).",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Präposition und Fall (in der Stadt - in die Stadt)",
+    "Wortart Präposition"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L09-G2S",
+   "titel": "Präposition: in und sub",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L09-G1S",
+     "begruendung": "Bestand: voraussetzungen \"G1 S\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Wo? und Wohin? unterscheiden"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L10-G1F",
+   "titel": "Pronomen: Personalpronomina der 1. und 2. Person",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L03-G1F",
+     "begruendung": "Personalendung im Verb zeigt die Person; Pronomen als Hervorhebung (Bestand: \"L3 G1 F\").",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Formen im Ablativ (Bestand: \"L8 (Ablativ)\").",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Personalpronomen ich/du/wir/ihr in allen Fällen"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L10-G2F",
+   "titel": "Pronomen: Demonstrativpronomen is, ea, id",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Pronomen wird in allen Kasus gebeugt; Ablativ ist der jüngste Kasus (Bestand: \"L1-L8\"); als Einzelverweis Ableitung.",
+     "sicherheit": "unsicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Demonstrativpronomen dieser/diese/dieses",
+    "Genus, Numerus, Kasus (KNG)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L10-G2S",
+   "titel": "Verwendung von is, ea, id",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L10-G2F",
+     "begruendung": "Bestand: voraussetzungen \"G2 F\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L03-G2S",
+     "begruendung": "Subjekt und Objekt, als Personalpronomen \"er/sie/es\" in jedem Fall (Ableitung).",
+     "sicherheit": "unsicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Personalpronomen der 3. Person (er, sie, es)",
+    "Bezugswort"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L11-G1F",
+   "titel": "Adjektiv (a-/o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Genus der a-/o-Deklination (Bestand: \"L1-L8\", einzeln Ableitung).",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Bestand: voraussetzungen \"L1-L8 (a-/o-Deklination, Kasus)\"; Ablativ als jüngster Kasus stellvertretend (Ableitung).",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Adjektiv (Eigenschaftswort)",
+    "Kongruenz in Kasus, Numerus, Genus"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L11-G1S",
+   "titel": "Funktionen des Adjektivs: Attribut und Prädikatsnomen",
+   "bestand_verweist_auf": [
+    "G-B1-L05-G2S"
+   ],
+   "vorgaenger": [
+    {
+     "id": "G-B1-L05-G2S",
+     "begruendung": "Bestand: verweist_auf.",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L11-G1F",
+     "begruendung": "Bestand: voraussetzungen \"G1 F (Adjektiv)\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Attribut gegen Prädikatsnomen"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L11-G+F",
+   "titel": "Adjektiv: Substantivierung",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L11-G1F",
+     "begruendung": "Bestand: voraussetzungen \"G1 F (Adjektiv)\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Substantivierung (das Gute)"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L11-G2F",
+   "titel": "Substantive und Adjektive auf -(e)r (o-Deklination)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L11-G1F",
+     "begruendung": "Bestand: voraussetzungen.",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L01-G2F",
+     "begruendung": "Bestand: voraussetzungen \"L1 G2 F (o-Deklination)\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Adjektiv und Nomen"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L12-G1S",
+   "titel": "Relativsätze",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L07-G1S",
+     "begruendung": "Bestand: voraussetzungen \"L7 G1 S\".",
+     "sicherheit": "wahrscheinlich"
+    },
+    {
+     "id": "G-B1-L11-G1S",
+     "begruendung": "Bestand: voraussetzungen \"L11 G1 S\"; Relativsatz als Satz-Attribut.",
+     "sicherheit": "wahrscheinlich"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Nebensatz gegen Hauptsatz",
+    "Relativsatz und Bezugswort"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L12-G1F",
+   "titel": "Pronomen: Relativpronomen quī, quae, quod (Singular)",
+   "bestand_verweist_auf": [
+    "G-B1-L08-G1F",
+    "G-B1-L08-G2S"
+   ],
+   "vorgaenger": [
+    {
+     "id": "G-B1-L12-G1S",
+     "begruendung": "Bestand: voraussetzungen \"G1 S (Relativsätze)\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L08-G1F",
+     "begruendung": "Bestand: verweist_auf.",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L08-G2S",
+     "begruendung": "Bestand: verweist_auf.",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Relativpronomen der/die/das, welcher"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L12-G2F",
+   "titel": "Pronomen: Relativpronomen quī, quae, quae (Plural)",
+   "bestand_verweist_auf": null,
+   "vorgaenger": [
+    {
+     "id": "G-B1-L12-G1F",
+     "begruendung": "Bestand: voraussetzungen \"G1 F (Singular)\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L12-G1S",
+     "begruendung": "Bestand: voraussetzungen \"G1 S\".",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "Relativpronomen im Plural"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  },
+  {
+   "id": "G-B1-L12-G+S",
+   "titel": "Das substantivierte Neutrum Plural",
+   "bestand_verweist_auf": [
+    "G-B1-L11-G+F"
+   ],
+   "vorgaenger": [
+    {
+     "id": "G-B1-L11-G+F",
+     "begruendung": "Bestand: voraussetzungen \"L11 G+ F\".",
+     "sicherheit": "sicher"
+    },
+    {
+     "id": "G-B1-L12-G2F",
+     "begruendung": "Neutrum Plural quae (Bestand: \"G1 S/G2 F\").",
+     "sicherheit": "sicher"
+    }
+   ],
+   "vorwissen_deutsch": [
+    "\"Dinge\" im Neutrum Plural"
+   ],
+   "herkunft": "Ableitung (Helfer didaktiker); Fakt nur wo \"Bestand:\" genannt"
+  }
+ ]
+}

@@ -5488,6 +5488,7 @@ body.lw-kopf-schlank .lern-abmelden { min-height: 30px; font-size: 12px; padding
 .lr-nacht .lr-ex-wartet { background: #0E2B3F; color: #EAF8FB; }
 .lr-ex-bald { display: block; margin: 0 0 10px; min-height: 44px; box-sizing: border-box; border-radius: 99px; border: 1.5px dashed #2FB9D6; background: #E9FAFC; color: #0A2540; font-size: 15px; padding: 10px 16px; text-decoration: none; }
 .lr-nacht .lr-ex-bald { background: #0E2B3F; color: #EAF8FB; }
+.lr-ex-wartet-block { margin: 0 0 10px; } .lr-ex-wartet-block .lr-ex-wartet { margin-bottom: 4px; } .lr-ex-bald-zeile { display: block; text-align: center; font-size: 13.5px; color: inherit; opacity: .8; }
 .lr-ex-bald:focus-visible { outline: 3px solid #4BE3A6; outline-offset: 2px; }
 .lr-ex-pass-zeile { display: block; text-decoration: underline; color: inherit; }
 /* Ansicht 4: Stempel-Sammlung */

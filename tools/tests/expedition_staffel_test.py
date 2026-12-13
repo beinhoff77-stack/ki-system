@@ -129,6 +129,7 @@ def echt_sql():
 def vorlage_bauen():
     psql('postgres', 'drop database if exists ex_vorlage'); psql('postgres', 'create database ex_vorlage')
     psql('ex_vorlage', NB / 'nachbau_schema.sql', datei=True)
+    psql('ex_vorlage', NB / 'nachbau_einst_setzen.sql', datei=True)
     tmp = Path('/tmp/ex_daten.sql'); tmp.write_text(daten_sql(), encoding='utf-8'); psql('ex_vorlage', tmp, datei=True)
     tmp.write_text(HILFEN, encoding='utf-8'); psql('ex_vorlage', tmp, datei=True)
     psql('ex_vorlage', "insert into schule.lernender (id, anzeigename, klasse, zeitzone) select i, 'Test ' || i, 5, 'UTC' from generate_series(11, 19) i")
@@ -162,10 +163,14 @@ def teil1():
         ok(re.search(r'(?i)\bdelete\s+from', ei) is None and re.search(r'(?i)\bdrop\s', ei) is None, 'Einspielen löscht nichts')
     ok(re.findall(r'(?i)\bdelete\s+from\s+(\S+)', (AUS / 'ex_staffel_regel_ruecknahme.sql').read_text(encoding='utf-8')) == ['schule.regel_katalog', 'schule.regel'])
     ok(E.ALT_MD5['expedition_zustand'] != E.NEU_MD5['expedition_zustand'])
-    for f in E.GEAENDERT + ['einst_lesen']:   # neue Texte = alte mit genau den geplanten Ersetzungen
+    for f in ('expedition_zustand', 'expedition_stand'):   # neue Texte = alte mit genau den geplanten Ersetzungen
         a, b = E.ALT[f].split('\n'), E.NEU[f].split('\n')
         weg = [z for z in a if z not in b]   # nur die ersetzte Zeile darf aus dem alten Text verschwinden
         ok(len(weg) <= 2 and len(b) > len(a) - 1, (f, weg))
+    ok('einst_lesen' not in E.NEU)
+    for nm in ('regel', 'funktionen'):
+        for m in ('probe', 'einspielen', 'ruecknahme'):
+            ok('create or replace function schule.einst_lesen' not in lies(nm, m).lower(), 'einst_lesen wird nicht verändert')
 
 
 
@@ -192,12 +197,12 @@ def meldung(d, name, modus='einspielen'):
 
 
 def soll_regel(d):
-    """Sollzustand auf anderem Weg: Zeilen und Funktion direkt (ohne das Paket) anlegen."""
+    """Sollzustand auf anderem Weg: Zeilen direkt (ohne das Paket) anlegen; einst_lesen bleibt unverändert."""
+    z = E.SOLL
     sql = ("insert into schule.regel (schluessel, wert, hinweis) values ('expedition_abstand_lerntage', '15'::jsonb, 'EX-STAFFEL: höchstens eine neue Expedition je so viele Lerntage des Kindes (0 = keine Staffelung)');"
            "insert into schule.regel_katalog (schluessel, gruppe, untergruppe, einstellbar, stufe, block, typ, json_typ, min, max, schritt, standard, aus_wert, hat_aus, risiko, wirkung_ab, bedingungen, info, schreibbar) values "
-           "('expedition_abstand_lerntage', 'expedition', 'Staffelung', 'ja', 1, null, 'zahl', null, '0', '40', '1', '15', null, false, 'niedrig', 'nächster Lerntag', '[]', %s::jsonb, true);" % q(json.dumps(E.INFO, ensure_ascii=False)))
+           "('expedition_abstand_lerntage', 'ueben', 'Expeditionen', 'ja', 1, null, 'zahl', null, '0', '40', '1', '15', null, false, 'niedrig', 'nächster Lerntag', '[]', %s::jsonb, true);" % q(json.dumps(z['info'], ensure_ascii=False)))
     psql(d, sql)
-    psql(d, E.KOEPFE['einst_lesen'] + E.NEU['einst_lesen'] + '$function$')
 
 
 def soll_funktionen(d):
@@ -222,18 +227,20 @@ def teil2(echt):
     f0 = fp(vor); f0p = fp(vor, ())
     kat0 = sc(vor, "select count(*) || '/' || count(*) filter (where schreibbar) from schule.regel_katalog")
     # --- Probe ändert nichts
-    for nm in ('regel', 'funktionen'):
-        e = paket(vor, nm, 'probe', ok_fehler='PROBELAUF bestanden – alles zurückgerollt')
-        gleich(fp(vor, ()), f0p, 'Probe ändert nichts (%s, %s)' % (nm, tag))
+    e = paket(vor, 'regel', 'probe', ok_fehler='PROBELAUF bestanden – alles zurückgerollt'); gleich(fp(vor, ()), f0p, 'Probe ändert nichts (regel, %s)' % tag)
+    paket(vor, 'funktionen', 'probe', ok_fehler='zuerst ex_staffel_regel_einspielen'); gleich(fp(vor, ()), f0p, 'Funktionen-Probe ohne Regel: Abbruch, nichts geändert')
+    dr = db('ex_pr', vor); paket(dr, 'regel'); fr = fp(dr, ()); vorR = db('ex_pvr', vor); paket(vorR, 'regel')
+    paket(dr, 'funktionen', 'probe', ok_fehler='PROBELAUF bestanden – alles zurückgerollt'); gleich(fp(dr, ()), fr, 'Probe ändert nichts (funktionen, %s)' % tag)
     # --- Einspielen = Soll (P1 und P2 in beiden Reihenfolgen), Zweitlauf, Rücknahme
     soll = db('ex_psoll', vor); soll_regel(soll); soll_funktionen(soll)
-    for reihenfolge in (('regel', 'funktionen'), ('funktionen', 'regel')):
-        d = db('ex_p1', vor); 
+    paket_datei(db('ex_ord', vor), lies('funktionen', 'einspielen'), ok_fehler='zuerst ex_staffel_regel_einspielen')   # Funktionen ohne Regel: Abbruch
+    for reihenfolge in (('regel', 'funktionen'),):
+        d = db('ex_p1', vor)
         for nm in reihenfolge:
             paket(d, nm)
         ok(int(sc(d, "select count(*) from schule.expedition_angebot")) >= int(sc(vor, "select count(*) from schule.expedition_angebot")))
         gleich(fp(d, ('regel_protokoll', 'expedition_angebot')), fp(soll, ('regel_protokoll', 'expedition_angebot')), 'Einspielen = Soll (%s, %s)' % (reihenfolge, tag))
-        gleich(sc(d, "select (select md5(prosrc) from pg_proc where proname = 'einst_lesen') || count(*) from schule.regel_katalog"), sc(soll, "select (select md5(prosrc) from pg_proc where proname = 'einst_lesen') || count(*) from schule.regel_katalog"))
+        gleich(sc(d, "select md5(prosrc) from pg_proc where proname = 'einst_lesen'"), E.ALT_MD5['einst_lesen'], 'einst_lesen bleibt unverändert (md5 5f28b575…)')
         n_kat = sc(d, "select count(*) || '/' || count(*) filter (where schreibbar) from schule.regel_katalog")
         a, b = kat0.split('/'); gleich(n_kat, '%d/%d' % (int(a) + 1, int(b) + 1), 'Katalog relativ n+1/m+1')
         # Zweitlauf
@@ -243,7 +250,8 @@ def teil2(echt):
             paket(d, nm, 'probe', ok_fehler='PROBELAUF bestanden – alles zurückgerollt')
         gleich(fp(d, ()), f1, 'Probe im eingespielten Zustand ändert nichts')
         # Rücknahme
-        for nm in reversed(reihenfolge):
+        paket(d, 'regel', 'ruecknahme', ok_fehler='zuerst ex_staffel_funktionen_ruecknahme'); gleich(fp(d, ()), f1, 'Regel-Rücknahme vor Funktions-Rücknahme: Abbruch, nichts geändert')
+        for nm in ('funktionen', 'regel'):
             paket(d, nm, 'ruecknahme')
         gleich(fp(d, ('regel_protokoll', 'expedition_angebot')), fp(vor, ('regel_protokoll', 'expedition_angebot')), 'Rücknahme = Vorzustand (md5-gleich, %s, %s)' % (reihenfolge, tag))
         alt_rows = sc(vor, "select coalesce(string_agg(x::text, '|' order by x::text), '') from schule.expedition_angebot x")
@@ -257,7 +265,7 @@ def teil2(echt):
         gleich(fp(d, ('regel_protokoll', 'expedition_angebot')), fp(soll, ('regel_protokoll', 'expedition_angebot')), 'Wiedereinspielen = Soll')
     # --- Abbruchfälle: Ausgangszustand verändert -> Abbruch ohne Änderung
     faelle = [
-        ('regel', 'einst_lesen verändert', "update pg_proc set prosrc = prosrc || ' ' where proname = 'einst_lesen'"),
+        ('regel', 'Katalogzeile schon da, anders als Soll, Regelzeile da', "insert into schule.regel (schluessel, wert) values ('expedition_abstand_lerntage', '15'); insert into schule.regel_katalog (schluessel, gruppe, einstellbar, typ, risiko) values ('expedition_abstand_lerntage', 'x', 'ja', 'zahl', 'niedrig')"),
         ('regel', 'einst_wert_fehler verändert', "update pg_proc set prosrc = replace(prosrc, 'EINST_BEREICH', 'EINST_BEREICH2') where proname = 'einst_wert_fehler'"),
         ('regel', 'einst_regel_geaendert gelöscht (md5 NULL)', "drop function schule.einst_regel_geaendert() cascade"),
         ('regel', 'Trigger regel_einst_revision ausgeschaltet', "alter table schule.regel disable trigger regel_einst_revision"),
@@ -275,7 +283,7 @@ def teil2(echt):
         ('funktionen', 'halb eingespielt: expedition_wartend schon da', "create function schule.expedition_wartend(p_l bigint) returns table(id bigint) language sql as 'select 1::bigint'"),
     ]
     for nm, was, mut in faelle:
-        d = db('ex_ab', vor); psql(d, mut)
+        d = db('ex_ab', vorR if nm == 'funktionen' else vor); psql(d, mut)
         f = fp(d, ())
         paket(d, nm, 'einspielen', ok_fehler='ABBRUCH – nichts geändert')
         gleich(fp(d, ()), f, 'Abbruch ändert nichts: ' + was)
@@ -285,33 +293,53 @@ def teil2(echt):
                      ('Wert Text', "update schule.regel set wert = '\"7\"' where schluessel = 'expedition_abstand_lerntage'"), ('Wert 2.5', "update schule.regel set wert = '2.5' where schluessel = 'expedition_abstand_lerntage'")):
         d = db('ex_ab', vor); paket(d, 'regel'); psql(d, mut); f = fp(d, ())
         paket(d, 'regel', 'einspielen', ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, was)
-    d = db('ex_ab', vor); paket(d, 'funktionen'); psql(d, "update pg_proc set prosrc = prosrc || ' ' where proname = 'expedition_staffel'"); f = fp(d, ())
+    d = db('ex_ab', vorR); paket(d, 'funktionen'); psql(d, "update pg_proc set prosrc = prosrc || ' ' where proname = 'expedition_staffel'"); f = fp(d, ())
     paket(d, 'funktionen', 'ruecknahme', ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, 'Rücknahme bricht bei verändertem Zustand ab')
     # --- Löschungs- und Nebenwirkungs-Negativtests (das Paket wird absichtlich um eine Nebenwirkung ergänzt; sie MUSS auffallen)
     ein = lies('funktionen', 'einspielen'); rk = lies('funktionen', 'ruecknahme'); R_ein = lies('regel', 'einspielen')
+    rk_regel = lies('regel', 'ruecknahme')
     anker = 'get diagnostics v_bf = row_count;'
     ok(ein.count(anker) == 1)
-    for tab in ('aufgabe', 'sterne', 'karte_stand', 'versuch', 'lerntag', 'regel', 'regel_katalog', 'thema', 'einheit', 'expedition'):
-        d = db('ex_neg', vor); psql(d, "insert into schule.versuch (lernender_id, aufgabe_id) values (11, 9001)") if tab == 'versuch' else None
+    ALLE = sc(vor, "select string_agg(relname, ',' order by relname) from pg_class where relnamespace = 'schule'::regnamespace and relkind = 'r'").split(',')
+    FUELL = {'regel_anfrage': "insert into schule.regel_anfrage (anfrage_id, daten_md5, antwort) values ('x', 'x', '{}')",
+             'regel_schreibauftrag': "insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, wer) values (1, 'x', 1, 'x', 'x')",
+             'regel_protokoll': "insert into schule.regel_protokoll (wer, schluessel, art, im_katalog, db_nutzer) values ('x', 'x', 'x', false, 'x')",
+             'expedition_angebot': "set session_replication_role = replica; insert into schule.expedition_angebot values (11, 4, now(), null, null)",
+             'versuch': "insert into schule.versuch (lernender_id, aufgabe_id) values (11, 9001)"}
+    gepr = []
+    for tab in ALLE:   # JEDE Tabelle des Schemas: Löschung im Paket muss auffallen (Funktionen-Paket; Angebote getrennt)
+        d = db('ex_neg', vorR)
+        if tab in FUELL: psql(d, FUELL[tab])
         f = fp(d, ())
         ok(int(sc(d, 'select count(*) from schule.%s' % tab)) > 0, 'Tabelle %s hat Zeilen' % tab)
+        wo = "(select ctid from schule.einheit e where not exists (select 1 from schule.karte_stand k where k.einheit_id = e.id) and not exists (select 1 from schule.aufgabe a where a.einheit_id = e.id) limit 1)" if tab == 'einheit' else '(select ctid from schule.%s limit 1)' % tab
         try:
-            wo = "(select ctid from schule.einheit e where not exists (select 1 from schule.karte_stand k where k.einheit_id = e.id) and not exists (select 1 from schule.aufgabe a where a.einheit_id = e.id) limit 1)" if tab == 'einheit' else '(select ctid from schule.%s limit 1)' % tab
             paket_datei(d, ein.replace(anker, anker + ' delete from schule.%s where ctid = %s;' % (tab, wo)), ok_fehler='ABBRUCH – nichts geändert')
+            gepr.append(tab)
         except PsqlFehler as e:
-            if tab != 'thema' or 'foreign key' not in str(e): raise PsqlFehler(tab + ': ' + str(e))   # thema: Fremdschlüssel verhindert die Löschung schon selbst
+            if 'foreign key' not in str(e): raise PsqlFehler(tab + ': ' + str(e))   # Fremdschlüssel verhindert die Löschung schon selbst
         gleich(fp(d, ()), f, 'Löschung in %s erkannt, nichts geändert' % tab)
-    d = db('ex_neg', vor); f = fp(d, ())
-    paket_datei(d, ein.replace(anker, anker + " insert into schule.sterne values (1, 'neu', 'neu', 1);"), ok_fehler='Fingerabdruck geändert bei: sterne'); gleich(fp(d, ()), f)
-    paket_datei(d, ein.replace(anker, anker + " insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, wer) values (1, 'x', 1, 'x', 'x');"), ok_fehler='Zeilen in schule.regel_schreibauftrag neu oder geändert'); gleich(fp(d, ()), f, 'xmin-Prüfung: Zeile in Tabelle ohne Fingerabdruck')
+        if tab not in ('regel', 'regel_katalog', 'regel_protokoll'):   # dasselbe für das Regel-Paket
+            d = db('ex_neg', vor)
+            if tab in FUELL: psql(d, FUELL[tab])
+            f = fp(d, ())
+            try:
+                paket_datei(d, R_ein.replace("v_m := 'Regel und Katalogzeile angelegt", "delete from schule.%s where ctid = %s; v_m := 'Regel und Katalogzeile angelegt" % (tab, wo)), ok_fehler='ABBRUCH – nichts geändert')
+            except PsqlFehler as e:
+                if 'foreign key' not in str(e): raise PsqlFehler('regel/' + tab + ': ' + str(e))
+            gleich(fp(d, ()), f, 'Regel-Paket: Löschung in %s erkannt' % tab)
+    ok(len(gepr) >= len(ALLE) - 3, ('geprüft', gepr))
+    d = db('ex_neg', vorR); f = fp(d, ())
+    paket_datei(d, ein.replace(anker, anker + " insert into schule.sterne values (1, 'neu', 'neu', 1);"), ok_fehler='Tabellen verändert (Einfügen, Ändern oder Löschen): sterne'); gleich(fp(d, ()), f)
+    paket_datei(d, ein.replace(anker, anker + " insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, wer) values (1, 'x', 1, 'x', 'x');"), ok_fehler='Tabellen verändert (Einfügen, Ändern oder Löschen): regel_schreibauftrag'); gleich(fp(d, ()), f, 'Einfügen in früher ungeschützter Tabelle erkannt')
     paket_datei(d, ein.replace(anker, anker + " update schule.expedition_angebot set angeboten_am = angeboten_am + interval '1 second';"), ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f)
     paket(d, 'funktionen')
     f = fp(d, ())
     paket_datei(d, rk.replace('drop trigger expedition_lerntag_angebot on schule.lerntag;', 'drop trigger expedition_lerntag_angebot on schule.lerntag; delete from schule.sterne;'), ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, 'Löschung in der Rücknahme erkannt')
     d = db('ex_neg', vor); f = fp(d, ())
-    paket_datei(d, R_ein.replace("v_m := 'Regel, Katalogzeile", "delete from schule.aufgabe where ctid = (select ctid from schule.aufgabe limit 1); delete from schule.regel where schluessel = 'cockpit_fehler'; v_m := 'Regel, Katalogzeile"), ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, 'fremde Regel gelöscht: erkannt')
+    paket_datei(d, R_ein.replace("v_m := 'Regel und Katalogzeile angelegt", "delete from schule.aufgabe where ctid = (select ctid from schule.aufgabe limit 1); delete from schule.regel where schluessel = 'cockpit_fehler'; v_m := 'Regel und Katalogzeile angelegt"), ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, 'fremde Regel gelöscht: erkannt')
     # alte Angebotszeile löschen (nur mit Zeile vorhanden)
-    d = db('ex_neg', vor); psql(d, "set session_replication_role = replica; insert into schule.expedition_angebot values (11, 4, now(), null, null)"); f = fp(d, ())
+    d = db('ex_neg', vorR); psql(d, "set session_replication_role = replica; insert into schule.expedition_angebot values (11, 4, now(), null, null)"); f = fp(d, ())
     paket_datei(d, ein.replace(anker, anker + ' delete from schule.expedition_angebot;'), ok_fehler='ABBRUCH – nichts geändert'); gleich(fp(d, ()), f, 'gelöschte Angebotszeile erkannt')
 
 
@@ -435,17 +463,185 @@ def teil3():
     for lock, erwartet in ((True, 1), (False, 2)):
         d = szenario('ex_f8')
         if not lock:   # Gegenprobe: ohne Sperre würde der Test den Fehler zeigen
-            psql(d, "do $x$ begin execute replace(pg_get_functiondef('schule.expedition_staffel_nachziehen(bigint)'::regprocedure), 'perform pg_advisory_xact_lock(hashtext(''schule.expedition_staffel''), (p_l % 2000000000)::int);', 'perform pg_sleep(0.8);'); end $x$")
+            psql(d, "do $x$ begin execute replace(pg_get_functiondef('schule.expedition_staffel_nachziehen(bigint)'::regprocedure), 'if not pg_try_advisory_xact_lock(hashtext(''schule.expedition_staffel''), (p_l % 2000000000)::int) then return 0; end if;', 'perform pg_sleep(0.8);'); end $x$")
         a = subprocess.Popen(PSQL + ['-d', d, '-c', "begin; select t.lande(13, 'ls_c'); select pg_sleep(2); commit;"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=ENV)
         time.sleep(0.5)
         b = subprocess.run(PSQL + ['-d', d, '-c', "begin; select t.lande(13, 'ls_d'); commit;"], capture_output=True, text=True, env=ENV)
         a.wait(); ok(a.returncode == 0 and b.returncode == 0, (a.stderr.read(), b.stderr))
         gleich(int(sc(d, "select count(*) from schule.expedition_angebot where lernender_id = 13")), erwartet, 'gleichzeitige Landungen, Sperre=%s' % lock)
-    # 9. Einstellungsseite sieht die Regel (Gruppe, Texte, schreibbar)
-    d = szenario('ex_f9'); y = json.loads(sc(d, 'select schule.einst_lesen()::text'))
-    r = [x for x in y['regeln'] if x['schluessel'] == 'expedition_abstand_lerntage'][0]
-    gleich((r['gruppe'], r['typ'], r['min'], r['max'], r['schritt'], r['wert'], r['standard'], r['schreibbar'], r['risiko']), ('expedition', 'zahl', 0, 40, 1, 15, 15, True, 'niedrig'))
-    ok(r['titel'] and r['erklaerung'] and r['risiko_grund'] and r['wirkung_hinweis'] and y['gruppen']['expedition'] == 'Expeditionen')
+
+
+def bg(d, sql, env=None):
+    return subprocess.Popen(PSQL + ['-d', d, '-c', sql], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env or ENV)
+
+
+def lauf(d, sql, env=None):
+    t0 = time.time(); p = subprocess.run(PSQL + ['-d', d, '-c', sql], capture_output=True, text=True, env=env or ENV); return p, time.time() - t0
+
+
+def einst(d, wert, rev, aid):
+    daten = {'anfrage_id': aid, 'aenderungen': [{'schluessel': E.KEY, 'wert': wert, 'revision': rev}]}
+    return json.loads(sc(d, "select schule.einst_setzen(1, 'test', %s::jsonb)::text" % q(json.dumps(daten))))
+
+
+def anzahl_angebote(d, l):
+    return int(sc(d, 'select count(*) from schule.expedition_angebot where lernender_id = %d' % l))
+
+
+def teil4():
+    # ---- F: Schreibweg über die echte Einstellungs-Funktion (schule.einst_setzen, md5 wie live)
+    d = szenario('ex_g1')
+    gleich(sc(d, "select md5(prosrc) from pg_proc where proname = 'einst_setzen'"), '63e29f2396333868e9c554d7776b6a6c', 'Nachbau von einst_setzen = echte Quelle')
+    rev = lambda: int(sc(d, "select revision from schule.regel_katalog where schluessel = '%s'" % E.KEY))
+    wert = lambda: sc(d, "select schule.wd_regel('%s', 99)" % E.KEY)
+    gleich(rev(), 0)
+    for n, (w, aid) in enumerate([(20, 'anfrage-0001'), (0, 'anfrage-0002'), (40, 'anfrage-0003'), (15, 'anfrage-0004')]):
+        r = einst(d, w, n, aid); ok(r['ok'] and r['geaendert'], r); gleich(r['aenderungen'][0]['revision'], n + 1); gleich(wert(), str(w)); gleich(rev(), n + 1)
+        gleich(stand(d, 11)['abstand_lerntage'], w, 'Stand zeigt den neuen Wert sofort')
+        y = json.loads(sc(d, 'select schule.einst_lesen()::text')); r2 = [x for x in y['regeln'] if x['schluessel'] == E.KEY][0]
+        gleich((r2['wert'], r2['revision'], r2['gruppe'], r2['untergruppe'], r2['schreibbar'], r2['typ'], r2['min'], r2['max'], r2['standard']), (w, n + 1, 'ueben', 'Expeditionen', True, 'zahl', 0, 40, 15), 'Seite liest den neuen Wert')
+        ok(r2['titel'] and r2['erklaerung'] and r2['risiko_grund'] and r2['wirkung_hinweis'] and y['gruppen']['ueben'] == 'Üben und Landung')
+    for w, code in ((41, 'EINST_BEREICH'), (-1, 'EINST_BEREICH'), (2.5, 'EINST_GANZZAHL'), ('3', 'EINST_TYP'), (None, 'EINST_NULL_NICHT_ERLAUBT')):
+        r = einst(d, w, 4, 'anfrage-x-%s' % abs(hash(str(w)) % 1000000)); ok(not r['ok'] and r['fehler'][0]['code'] == code, (w, r)); gleich(wert(), '15'); gleich(rev(), 4)
+    r = einst(d, 20, 3, 'anfrage-0009'); ok(not r['ok'] and r['fehler'][0]['code'] == 'EINST_STAND_VERALTET', r)
+    r = einst(d, 15, 4, 'anfrage-0004'); ok(r.get('wiederholt') is True or r['fehler'][0]['code'] == 'EINST_ANFRAGE_ANDERS', r)   # Wiederholung: andere Revision -> "anders"; gleiche Nutzlast -> wiederholt
+    r = einst(d, 15, 3, 'anfrage-0004'); ok(r.get('wiederholt') is True, r)
+    gleich(sc(d, "select string_agg(art || ':' || revision_nachher, ',' order by id) from schule.regel_protokoll where schluessel = '%s' and im_katalog" % E.KEY), 'seite:1,seite:2,seite:3,seite:4', 'Protokoll: vier Änderungen über die Seite')
+    # ---- D(i): 15 -> 0 -> 15 ohne Anstoß dazwischen; ein einheitlicher Zeitanker
+    d = szenario('ex_d1')
+    psql(d, "select t.lerne(11); select t.lande(11, 'ls_a'); select t.lande(11, 'ls_b')")
+    gleich(sichtbar_ids(d, 11), [101]); ok(sc(d, "select bool_and(angeboten_am > now() - interval '1 minute') from schule.expedition_angebot where lernender_id = 11") == 't', 'Anstoß Landung setzt jetzt'); setze_n(d, 0); gleich(sichtbar_ids(d, 11), [101], 'N=0 ohne Anstoß: nichts wird sichtbar'); setze_n(d, 15)
+    gleich(sichtbar_ids(d, 11), [101], '15 -> 0 -> 15: die sichtbare verschwindet nicht')
+    setze_n(d, 0); psql(d, 'select t.tage(1); select t.lerne(11)')
+    gleich(sorted(sichtbar_ids(d, 11)), [101, 102, 103], 'N=0 und nächster Lerntag: alle Bereiten (Anstoß Lerntag)')
+    ok(sc(d, "select bool_and(angeboten_am > now() - interval '1 minute') from schule.expedition_angebot where lernender_id = 11 and expedition_id in (102, 103)") == 't', 'Anstoß Lerntag setzt jetzt (derselbe Zeitanker wie die Landung)')
+    setze_n(d, 15); gleich(sorted(sichtbar_ids(d, 11)), [101, 102, 103], 'zurück auf 15: nichts verschwindet')
+    d = szenario('ex_d1b'); setze_n(d, 0)
+    psql(d, "select t.lande(12, 'ls_a'); select t.lande(12, 'ls_b'); select t.lande(12, 'ls_c')")
+    gleich(sorted(sichtbar_ids(d, 12)), [101, 102, 103, 104], 'N=0: Landung gibt sofort alle Bereiten frei')
+    # ---- D(ii): abgesenktes N und Inhaltsfreigabe lösen selbst nichts aus; Lesen schreibt nichts
+    d = szenario('ex_d2', extra="update schule.expedition set status = 'entwurf' where id = 102")
+    psql(d, "select t.lerne(13); select t.lande(13, 'ls_a'); select t.lande(13, 'ls_b')")
+    gleich(sichtbar_ids(d, 13), [101]); gleich(stand(d, 13)['wartend'], ['z-103'])
+    psql(d, "select t.tage(20); select t.lerne(13)")   # 1 Lerntag seit dem Angebot (alle Tage verschoben, heute neu)
+    n0 = anzahl_angebote(d, 13); setze_n(d, 1); sicht(d, 13); stand(d, 13); gleich(anzahl_angebote(d, 13), n0, 'N gesenkt + Lesen: kein Angebot (Lesen schreibt nichts)')
+    psql(d, "update schule.expedition set status = 'freigegeben' where id = 102"); sicht(d, 13)
+    gleich(anzahl_angebote(d, 13), n0, 'Statuswechsel auf freigegeben allein erzeugt kein Angebot'); gleich(stand(d, 13)['wartend'], ['z-102', 'z-103'], 'sie wartet aber sichtbar als „bald“')
+    psql(d, 'select t.tage(1); select t.lerne(13)'); gleich(sorted(sichtbar_ids(d, 13)), [101, 102], 'der nächste Lerntag-Anstoß vergibt')
+    # ---- H: Rücknahme einer Expedition löscht ihre Angebotszeile -> Zeitanker fällt auf das vorherige Angebot zurück
+    d = szenario('ex_h1')
+    anst = lambda l: psql(d, 'select schule.expedition_staffel_nachziehen(%d)' % l)
+    psql(d, "select t.lerne(14); select t.lande(14, 'ls_a'); select t.lande(14, 'ls_b'); select t.tage(16); set session_replication_role = replica; "
+            "insert into schule.lerntag select 14, 'Mathematik', current_date - i, 'UTC' from generate_series(0, 15) i on conflict do nothing; set session_replication_role = origin")
+    anst(14); gleich(sorted(sichtbar_ids(d, 14)), [101, 102]); gleich(stand(d, 14)['wartend'], ['z-103']); gleich(stand(d, 14)['bald_lerntage'], 15, 'nach dem zweiten Angebot zählt der Abstand neu')
+    psql(d, "delete from schule.expedition_angebot where lernender_id = 14 and expedition_id = 102")   # Rücknahme der jüngsten Expedition (löscht ihre Zeile)
+    gleich(stand(d, 14)['bald_lerntage'], 1, 'Zeitanker = vorheriges Angebot (16 Lerntage her): die nächste ist fällig'); anst(14)
+    gleich(sorted(sichtbar_ids(d, 14)), [101, 102], 'beim nächsten Anstoß kommt die kleinste Wartende (auch die zurückgenommene, falls wieder bereit)')
+    psql(d, "delete from schule.expedition_angebot where lernender_id = 14"); gleich(stand(d, 14)['bald_lerntage'], 1, 'ohne irgendein Angebot: das erste sofort'); anst(14); gleich(sichtbar_ids(d, 14), [101])
+    # ---- D(iii): Zeitzone und Datumsgrenze (lerntage_seit zählt Tage, deren Mitternacht in der gespeicherten Zone nach dem Angebot liegt)
+    d = szenario('ex_z1')
+    psql(d, "insert into schule.lerntag values (19, 'Mathematik', '2026-12-02', 'Australia/Adelaide'), (19, 'Mathematik', '2026-12-03', 'Australia/Adelaide'), (19, 'Mathematik', '2026-12-04', 'Australia/Adelaide')")
+    zs = lambda ts: int(sc(d, "select schule.lerntage_seit(19, '%s'::timestamptz)" % ts))
+    gleich(zs('2026-12-02 23:50:00+10:30'), 2, 'Angebot 23:50: der Angebotstag zählt nicht, die zwei folgenden schon')
+    gleich(zs('2026-12-03 00:10:00+10:30'), 1, 'Angebot 00:10: der Angebotstag (3.12.) zählt nicht')
+    gleich(zs('2026-12-02 23:59:59+10:30'), 2); gleich(zs('2026-12-03 00:00:00+10:30'), 1, 'Angebot genau um Mitternacht: der neue Tag zählt nicht (Mitternacht > Angebot ist falsch)')
+    psql(d, "insert into schule.lerntag values (19, 'Mathematik', '2026-12-05', 'Europe/Berlin')")   # Zonenwechsel: Berlin
+    gleich(zs('2026-12-04 08:00:00+10:30'), 1, 'Zonenwechsel: Angebot 4.12. 08:00 Adelaide (3.12. 21:30 UTC), Tag 5.12. Berlin: zählt einen (Mitternacht Berlin = 4.12. 23:00 UTC)')
+    psql(d, "insert into schule.lerntag values (18, 'Mathematik', '2026-12-03', 'Europe/Berlin')")   # Kind reist: Angebot in Adelaide am 3.12. 08:00, Lerntag am selben Datum in Berlin
+    gleich(int(sc(d, "select schule.lerntage_seit(18, '2026-12-03 08:00:00+10:30'::timestamptz)")), 1, 'Zonenwechsel, ungünstigster Fall: der Tag des Angebots, in der neuen Zone gelernt, zählt einen Lerntag früher (höchstens 1 je Wechsel)')
+    # ---- E: Zielzeile verändert -> Abbruch (Zweitlauf und Rücknahme)
+    d = szenario('ex_e1', mit_pakete=False); paket(d, 'regel'); psql(d, "update schule.regel_katalog set max = '99'::jsonb where schluessel = '%s'" % E.KEY); f = fp(d, ())
+    paket(d, 'regel', 'einspielen', ok_fehler='WEICHT VOM SOLL AB'); paket(d, 'regel', 'ruecknahme', ok_fehler='WEICHT VOM SOLL AB'); gleich(fp(d, ()), f, 'fremde Änderung an der Zielbeschreibung: nichts überschrieben, nichts gelöscht')
+    psql(d, "update schule.regel_katalog set max = '40'::jsonb where schluessel = '%s'" % E.KEY)
+    einst(d, 20, 0, 'anfrage-e-0001')   # Seite ändert Wert und Revision: erlaubt
+    m = meldung(d, 'regel', 'ruecknahme'); ok('der Wert war 20, die Revision 1' in m, m)
+    # ---- B: Rücknahme der Funktionen mit wartenden Expeditionen (1 und 2 Wartende; offen / begonnen / später), danach Zweitlauf
+    FAELLE = [('eine wartende', "select t.lande(15, 'ls_c'); select t.lande(15, 'ls_d')", 1), ('zwei wartende', "select t.lande(15, 'ls_a'); select t.lande(15, 'ls_b')", 2),
+              ('zwei wartende, sichtbare begonnen und später', "select t.lande(15, 'ls_a'); select t.lande(15, 'ls_b'); insert into schule.versuch (lernender_id, aufgabe_id, am) select 15, a.id, now() from schule.aufgabe a where a.expedition_id = 101 order by a.id limit 1; select schule.expedition_spaeter(15, 101)", 2),
+              ('zwei wartende bei N = 40', "select t.lande(15, 'ls_a'); select t.lande(15, 'ls_b'); update schule.regel set wert = '40' where schluessel = 'expedition_abstand_lerntage'", 2),
+              ('zwei wartende bei N = 0 davor (alles schon sichtbar)', "update schule.regel set wert = '0' where schluessel = 'expedition_abstand_lerntage'; select t.lande(15, 'ls_a'); select t.lande(15, 'ls_b')", 0)]
+    for fall, setup, nw in FAELLE:
+        d = szenario('ex_b1')
+        psql(d, 'select t.lerne(15); select t.lerne(11); ' + setup)
+        vor_k = json.loads(sc(d, 'select schule.expeditionen_kind(15)::text'))
+        w = [int(x) for x in sc(d, "select coalesce(string_agg(id::text, ',' order by id), '') from schule.expedition_wartend(15)").split(',') if x]
+        gleich(len(w), nw, 'Fall %s: Zahl der Wartenden' % fall)
+        zust = {e['id']: e['zustand'] for e in vor_k}
+        if 'begonnen' in fall: ok('begonnen' in zust.values(), zust)
+        erwartet = dict(zust); erwartet.update({i: 'angeboten' for i in w})
+        angebote0 = sc(d, "select coalesce(string_agg(x::text, '|' order by x::text), '') from schule.expedition_angebot x")
+        if w:   # Gegenprobe: ohne die Berechnung des erwarteten alten Stands bräche die Rücknahme ab (der gemeldete Widerspruch)
+            paket_datei(d, lies('funktionen', 'ruecknahme').replace("and not (v_z = 'C' and v_nm[i] in ('sichtbar', 'zaehl'))", ''), ok_fehler='Fingerabdruck geändert bei: sichtbar, zaehl')
+        paket(d, 'funktionen', 'ruecknahme')
+        nach = {e['id']: e['zustand'] for e in json.loads(sc(d, 'select schule.expeditionen_kind(15)::text'))}
+        gleich(nach, erwartet, 'Rücknahme (%s): Sichtbarkeit = Vorzustand + Wartende' % fall)
+        st = stand(d, 15); off = [i for i, z in erwartet.items() if z in ('angeboten', 'begonnen')]
+        gleich(st['angeboten'], len(off), 'Zähler angeboten (%s)' % fall); ok('wartend' not in st and 'abstand_lerntage' not in st)
+        gleich(sc(d, "select coalesce(string_agg(x::text, '|' order by x::text), '') from schule.expedition_angebot x"), angebote0, 'Angebotszeilen unverändert')
+        gleich(sicht(d, 11), '', 'anderes Kind unverändert')
+        f2 = fp(d, ()); gleich(meldung(d, 'funktionen', 'ruecknahme').count('schon zurückgenommen'), 1); gleich(fp(d, ()), f2, 'Zweitlauf der Rücknahme')
+        paket(d, 'regel', 'ruecknahme')
+    # ---- C: nicht blockierend, Nachholen, Zeitgrenze, Abbruch durch Nutzer
+    d = szenario('ex_c1')
+    psql(d, "select t.lerne(16); select t.lande(16, 'ls_a'); select t.lande(16, 'ls_b')"); gleich(sichtbar_ids(d, 16), [101]); setze_n(d, 1)
+    psql(d, 'select t.tage(2)')
+    a = bg(d, "begin; select pg_advisory_xact_lock(hashtext('schule.expedition_staffel'), 16); select pg_sleep(3); commit;"); time.sleep(0.7)
+    p, dauer = lauf(d, "set statement_timeout = '1500ms'; insert into schule.versuch (lernender_id, aufgabe_id, am) values (16, 9001, now())")
+    ok(p.returncode == 0 and dauer < 1.4, ('erster Versuch wartet nicht auf die Sperre', dauer, p.stderr))
+    gleich(int(sc(d, "select count(*) from schule.versuch where lernender_id = 16")), 1, 'Antwort gespeichert'); gleich(sichtbar_ids(d, 16), [101], 'verpasst: noch nichts vergeben')
+    p, dauer = lauf(d, "set statement_timeout = '1500ms'; select t.lande(16, 'ls_c')")
+    ok(p.returncode == 0 and dauer < 1.4, ('Landung wartet nicht auf die Sperre', dauer, p.stderr)); a.wait()
+    psql(d, 'select t.tage(1); select t.lerne(16)')
+    ok(len(sichtbar_ids(d, 16)) == 2, 'verpasster Anstoß wird beim nächsten Lerntag nachgeholt (genau eine neue)')
+    # Zeitgrenze im schweren Pfad: Antwort bleibt, Warnung, Nachholen
+    d = szenario('ex_c2')
+    psql(d, "select t.lerne(17); select t.lande(17, 'ls_a'); select t.lande(17, 'ls_b')"); setze_n(d, 1); psql(d, 'select t.tage(2)')
+    psql(d, "create function public.langsam() returns trigger language plpgsql as $$ begin perform pg_sleep(1.5); return new; end $$; create trigger langsam before insert on schule.expedition_angebot for each row execute function public.langsam()")
+    p, dauer = lauf(d, "set statement_timeout = '400ms'; insert into schule.versuch (lernender_id, aufgabe_id, am) values (17, 9001, now())", env=dict(ENV, PGOPTIONS='-c client_min_messages=warning'))
+    ok(p.returncode == 0 and 'Zeitgrenze erreicht' in p.stderr, ('Zeitgrenze: Antwort bleibt, Warnung', p.returncode, p.stderr))
+    gleich(int(sc(d, "select count(*) from schule.versuch where lernender_id = 17")), 1); gleich(sichtbar_ids(d, 17), [101], 'nichts vergeben')
+    psql(d, "drop trigger langsam on schule.expedition_angebot"); psql(d, 'select t.tage(1); select t.lerne(17)'); gleich(sorted(sichtbar_ids(d, 17)), [101, 102], 'nachgeholt')
+    # Abbruch durch Nutzer läuft durch (wird nicht verschluckt)
+    d = szenario('ex_c3')
+    psql(d, "select t.lerne(18); select t.lande(18, 'ls_a'); select t.lande(18, 'ls_b')"); setze_n(d, 1); psql(d, 'select t.tage(2)')
+    psql(d, "create function public.langsam() returns trigger language plpgsql as $$ begin perform pg_sleep(3); return new; end $$; create trigger langsam before insert on schule.expedition_angebot for each row execute function public.langsam()")
+    b = bg(d, "insert into schule.versuch (lernender_id, aufgabe_id, am) values (18, 9001, now())"); time.sleep(0.8)
+    psql(d, "select pg_cancel_backend(pid) from pg_stat_activity where datname = '%s' and query like 'insert into schule.versuch%%' and pid <> pg_backend_pid()" % d)
+    b.wait(); ok(b.returncode != 0 and 'user request' in b.stderr.read(), 'Abbruch durch Nutzer wird nicht verschluckt')
+    gleich(int(sc(d, "select count(*) from schule.versuch where lernender_id = 18")), 0, 'dann ist alles zurückgerollt')
+    # Landung und erster Versuch gleichzeitig: höchstens ein Angebot im Fenster
+    d = szenario('ex_c4')
+    psql(d, "select t.lerne(19); select t.lande(19, 'ls_a'); select t.lande(19, 'ls_b')"); setze_n(d, 1); psql(d, 'select t.tage(2)')
+    a = bg(d, "begin; select t.lande(19, 'ls_c'); select pg_sleep(1.5); commit;"); time.sleep(0.5)
+    p, dauer = lauf(d, "insert into schule.versuch (lernender_id, aufgabe_id, am) values (19, 9001, now())"); a.wait()
+    ok(p.returncode == 0 and a.returncode == 0 and dauer < 1.2, (p.stderr, dauer)); ok(anzahl_angebote(d, 19) <= 2, 'höchstens ein neues Angebot im Fenster'); gleich(anzahl_angebote(d, 19), 2)
+
+
+def zeiten():
+    """Laufzeit (nur Bericht): Nachbau mit realistischer Datenmenge (aufgabe 33 000, versuch 2 100 Zeilen, Indexe wie live)."""
+    d = db('ex_zeit')
+    kind = 1 if ECHT else 11
+    psql(d, "set session_replication_role = replica; insert into schule.aufgabe (id, einheit_id, thema_id, pool) select 100000 + i, 1, 15, 'uebung' from generate_series(1, 33000) i;"
+            "insert into schule.versuch (lernender_id, aufgabe_id, am) select %d, 100000 + (i %% 33000) + 1, now() - (i || ' minutes')::interval from generate_series(1, 2100) i;"
+            "create index zz1 on schule.aufgabe (einheit_id, pool, variante_gruppe); create unique index zz2 on schule.aufgabe (expedition_id, teil) where expedition_id is not null; create index zz3 on schule.versuch (lernender_id, aufgabe_id); analyze; set session_replication_role = origin;" % kind)
+    psql(d, "insert into schule.lerntag values (%d, 'Mathematik', current_date, 'UTC') on conflict do nothing" % kind)
+    alt = db('ex_zeit_alt', d)
+    paket(d, 'regel'); paket(d, 'funktionen')
+    def messen(db_, ausdruck, n=1000, vorher=''):
+        sql = ("do $$ declare t0 timestamptz; a numeric[] := '{}'; begin %s for i in 1..%d loop t0 := clock_timestamp(); perform %s; a := a || (extract(epoch from clock_timestamp() - t0) * 1000)::numeric; end loop; "
+               "raise notice '%%', (select round((percentile_cont(0.5) within group (order by x))::numeric, 2) || ' / ' || round((percentile_cont(0.95) within group (order by x))::numeric, 2) || ' / ' || round(max(x), 2) from unnest(a) x); end $$;") % (vorher, n, ausdruck)
+        p = subprocess.run(PSQL + ['-d', db_, '-c', sql], capture_output=True, text=True, env=dict(ENV, PGOPTIONS='-c client_min_messages=notice')); ok(p.returncode == 0, p.stderr)
+        return re.search(r'NOTICE:\s+(.*)', p.stderr).group(1)
+    psql(d, "select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (kind, kind))
+    z = {}
+    z['alt: expedition_angebot_pruefen (volle Suche, wie heute bei jeder Landung)'] = messen(alt, "schule.expedition_angebot_pruefen(%d)" % kind)
+    z['neu: Nachziehen, nicht fällig (häufiger Fall)'] = messen(d, "schule.expedition_staffel_nachziehen(%d)" % kind)
+    psql(d, "update schule.expedition_angebot set angeboten_am = angeboten_am - interval '40 days'; update schule.lerntag set datum = datum - 30 where lernender_id = %d" % kind)
+    psql(d, "insert into schule.lerntag select %d, 'Mathematik', current_date - i, 'UTC' from generate_series(0, 20) i on conflict do nothing" % kind)
+    z['neu: Nachziehen, fällig, nichts wartet (volle Suche)'] = messen(d, "schule.expedition_staffel_nachziehen(%d)" % kind, vorher="delete from schule.expedition_angebot where lernender_id = %d and false;" % kind)
+    z['neu: expedition_stand (Lesen, mit Staffel-Feldern)'] = messen(d, "schule.expedition_stand(%d)" % kind, n=300)
+    z['alt: expedition_stand'] = messen(alt, "schule.expedition_stand(%d)" % kind, n=300)
+    return z
 
 
 if __name__ == '__main__':
@@ -455,10 +651,17 @@ if __name__ == '__main__':
         except PsqlFehler as e:
             print('ROT wie erwartet:', str(e)[:80].replace('\n', ' ')); sys.exit(0)
         print('FEHLER: kaputter Aufruf blieb unbemerkt'); sys.exit(1)
+    if '--nur-zeit' in sys.argv:
+        vorlage_bauen()
+        for k, v in zeiten().items(): print('ZEIT (Median / p95 / Max in ms) %-75s %s' % (k, v))
+        sys.exit(0)
     teil1()
     vorlage_bauen()
     print('Teil 1 ok:', N['ok'])
     for echt in ((False, True) if ECHT else (False,)):
         teil2(echt); print('Teil 2 ok (%s):' % ('echt' if echt else 'syn'), N['ok'])
     teil3(); print('Teil 3 ok:', N['ok'])
+    teil4(); print('Teil 4 ok:', N['ok'])
+    if '--zeit' in sys.argv:
+        for k, v in zeiten().items(): print('ZEIT (Median / p95 / Max in ms) %-75s %s' % (k, v))
     print('OK', N['ok'], 'Prüfungen')

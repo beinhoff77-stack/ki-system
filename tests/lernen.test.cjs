@@ -4945,6 +4945,38 @@ test('EX-Staffel: Verträglichkeit – alte Datenbank (ohne neue Felder) zeigt n
   await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-karte-360.png') });
 });
 
+test('EX-Staffel: Hinweis „bald“ bleibt sichtbar bei „später“ und bei mehreren offenen; unbekannte Wartende ohne Titel; Beschriftung verrät nichts', async (t) => {
+  // (1) offene Expedition nach „Später“ (Chip) + Wartende: Chip und Zeile „Nächste Expedition …“
+  let ex = exServer({ ausgeblendet: true, staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 4 } });
+  let { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  await page.locator('.lr-ex-wartet').waitFor();
+  assert.match(await page.locator('.lr-ex-wartet-block').innerText(), /Expedition wartet: Die Wetterstation[\s\S]*Nächste Expedition in etwa 4 Lerntagen/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-spaeter-360.png') });
+  // (2) mehrere offene: „+2 weitere“ und „bald“ beide da
+  ex = exServer({ staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 9 } });
+  const mehr = (aktion, e, d) => { const r = ex.anpassen(aktion, e, d); if (aktion === 'schule_konto' && r?.expeditionen_stand) r.expeditionen_stand.angeboten = 3; return r; }; mehr.neueAktionen = true;
+  ({ page } = await setup(t, { gestaltung: 'nacht', anpassen: mehr }));
+  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  const k = page.locator('.lr-ex-karte'); await k.waitFor();
+  const txt = await k.innerText(); assert.match(txt, /\+2 weitere warten im Reisepass/); assert.match(txt, /Nächste Expedition in etwa 9 Lerntagen/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-mehrere-nacht-360.png') });
+  // (3) Reisepass: Wartende ohne bekannte Station (neue Expedition) -> namenloser Platz in der richtigen Klasse; Beschriftung ohne Namen
+  ex = exServer({ frei: false, staffel: { abstand_lerntage: 15, wartend: ['7-geheim', '5-kettennachricht'], bald_lerntage: 2 } });
+  ({ page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+  assert.equal(await page.locator('.lr-ex-platz').count(), 22);
+  assert.ok((await page.locator('.lr-ex-gruppe-kopf').allInnerTexts()).includes('KLASSE 7 · 1 STATIONEN'));
+  const labels = await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').evaluateAll((ns) => ns.map((n) => n.getAttribute('aria-label')));
+  assert.equal(labels.length, 2); for (const l of labels) assert.match(l, /^Station \d+: kommt bald$/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /geheim/i);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-unbekannt-360.png'), fullPage: true });
+});
+
 // ---------- LZ-App + Kopf (0.91.1): Ladezeit, flüssiges Umschalten, größerer Kopf ----------
 const lzLangsam = async (page, ms = 250) => page.route('**/functions/v1/lernen-api/**', async (r) => { await new Promise((res) => setTimeout(res, ms)); await r.fallback(); });
 const lzZaehle = (calls, ab) => { const z = {}; for (const c of calls.slice(ab)) if (c.aktion) z[c.aktion] = (z[c.aktion] || 0) + 1; return z; };

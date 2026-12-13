@@ -1,22 +1,25 @@
 -- EX-STAFFEL-FUNKTIONEN Rücknahme. Probelauf = diese Datei mit v_probe = true (rollt alles zurück). Erzeugt von tools/expedition_staffel.py; Konzept: inhalte/plan/expeditionen-staffelung.md.
 -- Stellt expedition_zustand, expedition_angebot_pruefen, expedition_stand im alten Text wieder her (md5 b800c7da / 1c943952 / b8886865), entfernt Trigger expedition_lerntag_angebot und die 4 neuen Funktionen.
--- Zustand C -> A; ist A, passiert nichts; sonst Abbruch. Angebotszeilen (auch die vom Einspielen) bleiben unverändert; wartende Expeditionen werden dadurch wieder sichtbar (wie vor der Staffelung). Fingerabdruck „sichtbar“ darf sich ändern, alles andere nicht.
+-- Zustand C -> A; ist A, passiert nichts; sonst Abbruch. Angebotszeilen bleiben unverändert. Wartende Expeditionen werden wieder sichtbar (alte Funktion): Sichtbarkeit und Zähler (angeboten, vorn, oben_id) je Kind werden VOR der Rücknahme für den alten Stand berechnet und danach damit verglichen; alles andere muss gleich bleiben.
+-- Danach die Regel-Rücknahme (ex_staffel_regel_ruecknahme) – sie bricht ab, solange die Funktionen noch eingespielt sind.
 do $ex$
 declare
   v_probe boolean := false;   -- true = Probelauf: am Ende ALLES zurückrollen
-  r record; fehler text[] := '{}'; v_z text; v_m text; v_d text; v_bf int := 0; v_n int; v_i int; v_tx text := (txid_current() % 4294967296)::text; a0 text[]; a1 text[]; v_rows0 text[]; v_cnt0 int; v_acl text;
-  v_nm constant text[] := array['sichtbar', 'stand', 'angebot', 'funktionen', 'attribute', 'lernender', 'lerntag', 'expedition', 'karte_stand', 'aufgabe', 'versuch', 'thema', 'einheit', 'regel', 'regel_katalog', 'sterne'];
-  v_q text := $vq$select array[
+  r record; fehler text[] := '{}'; v_z text; v_m text; v_d text; v_bf int := 0; a0 text[]; a1 text[]; e0 text[]; t0 jsonb; t1 jsonb; v_rows0 text[]; v_cnt0 int; v_acl text;
+  v_nm constant text[] := array['sichtbar', 'stand', 'zaehl', 'angebot', 'funktionen', 'attribute'];
+  v_q constant text := $vq$select array[
     coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(schule.expedition_zustand(l.id, x), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
-    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage' - 'angebote')::text, '|' order by l.id)) from schule.lernender l), '-'),
+    coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage' - 'angebote' - 'angeboten' - 'vorn' - 'oben_id')::text, '|' order by l.id)) from schule.lernender l), '-'),
+    coalesce((select md5(string_agg(l.id || ':' || (z.s->>'angeboten') || ':' || (z.s->>'vorn') || ':' || coalesce(z.s->>'oben_id', '-'), '|' order by l.id)) from schule.lernender l cross join lateral (select schule.expedition_stand(l.id) s) z), '-'),
     coalesce((select md5(string_agg(md5(x::text), '|' order by x::text collate "C")) from schule.expedition_angebot x), '-'),
     coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C"))
        from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace) and p.proname not in ('expedition_wartend', 'expedition_staffel_nachziehen', 'expedition_staffel', 'expedition_lerntag_ausloesen', 'expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-'),
     coalesce((select md5(string_agg(p.proname || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text, chr(10) order by p.proname))
-       from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname in ('expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-')$vq$;
+       from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname in ('expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-')]$vq$;
+  v_tq constant text := $tq$select coalesce(jsonb_object_agg(t.n, t.h), '{}'::jsonb) from (select c.relname::text n, (xpath('/row/h/text()', query_to_xml(format('select coalesce(md5(string_agg(md5(x::text), ''|'' order by x::text collate "C")), ''-'') h from schule.%I x', c.relname), false, true, '')))[1]::text h
+    from pg_class c where c.relnamespace = 'schule'::regnamespace and c.relkind in ('r', 'p') and c.relname not in ('expedition_angebot')) t$tq$;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  for r in select unnest(array['lernender', 'lerntag', 'expedition', 'karte_stand', 'aufgabe', 'versuch', 'thema', 'einheit', 'regel', 'regel_katalog', 'sterne']) t loop v_q := v_q || format($f$, coalesce((select md5(string_agg(md5(x::text), '|' order by x::text collate "C")) from schule.%I x), '-')$f$, r.t); end loop; v_q := v_q || ']';
   if to_regclass('schule.expedition_angebot') is null or to_regclass('schule.lerntag') is null or to_regclass('schule.karte_stand') is null or to_regclass('schule.regel') is null then
     raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Tabellen fehlen'; end if;
   for r in select b.f, b.m, (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(b.f)) ist from (values
@@ -38,13 +41,21 @@ begin
   lock table schule.expedition_angebot in share row exclusive mode;   -- keine Angebote und keine Landungen währenddessen
   v_z := case when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', 'b800c7da5e544086902cfd868d81c950'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '1c943952b7914d98e4793458d36c1f71'), ('schule.expedition_stand(bigint)', 'b8886865b581823641bb173af4cd52bf')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 3
                 and (select count(*) from unnest(array['schule.expedition_wartend(bigint)', 'schule.expedition_staffel_nachziehen(bigint)', 'schule.expedition_staffel(bigint)', 'schule.expedition_lerntag_ausloesen()']) f where to_regprocedure(f) is not null) = 0 and not exists (select 1 from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) then 'A'
-              when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', '94747a3bcaf2a15a17f81bd81369e155'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '8a6f418383f1c0a8ed05da70feed6d4e'), ('schule.expedition_stand(bigint)', '97224b7ca3e7b0f66832be5f20559f3b'), ('schule.expedition_wartend(bigint)', '5e02d9456a7fa073660f462a7b248811'), ('schule.expedition_staffel_nachziehen(bigint)', '16e276d2003b0ee12de12659c9274d32'), ('schule.expedition_staffel(bigint)', '39bd99c4afeb41da7cee06553cd5205b'), ('schule.expedition_lerntag_ausloesen()', 'd7e48f2f44c2dc1c7165c89fd7a6a5aa')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 7
+              when (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', '6f90a2c9e28038b50b29fc35f32352ad'), ('schule.expedition_angebot_pruefen(bigint, bigint)', 'df908f2b0583a739b78bce824744526e'), ('schule.expedition_stand(bigint)', '97224b7ca3e7b0f66832be5f20559f3b'), ('schule.expedition_wartend(bigint)', 'c23c04cb7918b8aacadad9095ae0f72b'), ('schule.expedition_staffel_nachziehen(bigint)', '666b5ede2328ee7a9b04dacf43ccd072'), ('schule.expedition_staffel(bigint)', '39bd99c4afeb41da7cee06553cd5205b'), ('schule.expedition_lerntag_ausloesen()', 'a3d8fb4009403848b23467d3192b7072')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) = 7
                 and (select count(*) from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal and t.tgname = 'expedition_lerntag_angebot' and t.tgenabled = 'O'
                        and t.tgfoid = to_regprocedure('schule.expedition_lerntag_ausloesen()') and pg_get_triggerdef(t.oid) = 'CREATE TRIGGER expedition_lerntag_angebot AFTER INSERT ON schule.lerntag FOR EACH ROW EXECUTE FUNCTION schule.expedition_lerntag_ausloesen()') = 1
                 and (select count(*) from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) = 1 then 'C' else 'X' end;
   if v_z = 'X' then raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Zustand weder A (wie live / zurückgenommen) noch C (eingespielt): Funktionen oder Trigger auf schule.lerntag sind anders'; end if;
   v_rows0 := array(select x::text from schule.expedition_angebot x order by x::text collate "C"); v_cnt0 := cardinality(v_rows0);
-  execute v_q into a0;
+  execute v_q into a0; execute v_tq into t0;
+  if v_z = 'C' then execute $qe$select array[
+    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(coalesce(schule.expedition_zustand(l.id, x), case when exists (select 1 from schule.expedition_wartend(l.id) w where w.id = x.id) then 'angeboten' end), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
+    coalesce((select md5(string_agg(l.id || ':' || z.a || ':' || z.v || ':' || coalesce(z.o::text, '-'), '|' order by l.id)) from schule.lernender l cross join lateral (
+       with x as (select x.id, coalesce(schule.expedition_zustand(l.id, x), case when exists (select 1 from schule.expedition_wartend(l.id) w where w.id = x.id) then 'angeboten' end) zu, schule.expedition_angebot_json(l.id, x.id) an from schule.expedition x
+                   where schule.expedition_sichtbar(l.id, x) and exists (select 1 from schule.aufgabe a where a.expedition_id = x.id and a.freigegeben))
+       select (select count(*) from x where zu in ('angeboten', 'begonnen')) a,
+              (select count(*) from x where zu in ('angeboten', 'begonnen') and not (an->>'ausgeblendet')::boolean) v,
+              (select id from x where zu in ('angeboten', 'begonnen') and not (an->>'ausgeblendet')::boolean order by case zu when 'begonnen' then 1 else 2 end, an->>'angeboten_am' nulls last, id limit 1) o) z), '-')]$qe$ into e0; end if;   -- erwarteter alter Stand je Kind (Sichtbarkeit, Zähler), aus dem Vorzustand berechnet
   if v_z = 'C' then
     drop trigger expedition_lerntag_angebot on schule.lerntag;
     for r in select * from (values ($kb$CREATE OR REPLACE FUNCTION schule.expedition_stand(p_l bigint)
@@ -104,15 +115,15 @@ $function$$kb$)) t(d) loop execute r.d; end loop;
     foreach v_m in array array['schule.expedition_lerntag_ausloesen()', 'schule.expedition_staffel(bigint)', 'schule.expedition_staffel_nachziehen(bigint)', 'schule.expedition_wartend(bigint)'] loop execute format('drop function %s', v_m); end loop;
     v_m := 'zurückgenommen: Trigger und 4 Funktionen entfernt, 3 Funktionen im alten Text (Angebotszeilen bleiben)';
   else v_m := 'schon zurückgenommen, nichts geändert'; end if;
-  execute v_q into a1;
-  select string_agg(v_nm[i], ', ') into v_d from generate_subscripts(a0, 1) i where a0[i] is distinct from a1[i] and v_nm[i] <> 'angebot' and v_nm[i] <> 'sichtbar';
+  execute v_q into a1; execute v_tq into t1;
+  select string_agg(v_nm[i], ', ') into v_d from generate_subscripts(a0, 1) i where a0[i] is distinct from a1[i] and v_nm[i] <> 'angebot' and not (v_z = 'C' and v_nm[i] in ('sichtbar', 'zaehl'));
   if v_d is not null then raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Selbstprüfung: Fingerabdruck geändert bei: %', v_d; end if;
+  select string_agg(k2, ', ') into v_d from (select coalesce(a.key, b.key) k2 from jsonb_each_text(t0) a full join jsonb_each_text(t1) b on a.key = b.key where a.value is distinct from b.value) z;
+  if v_d is not null then raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Selbstprüfung: Tabellen verändert (Einfügen, Ändern oder Löschen): %', v_d; end if;
   if exists (select 1 from unnest(v_rows0) u where not exists (select 1 from schule.expedition_angebot x where x::text = u)) or (select count(*) from schule.expedition_angebot) <> v_cnt0 + v_bf then
     raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Selbstprüfung: vorhandene Angebotszeilen verändert oder gelöscht, oder Zeilenzahl nicht Vorher + %', v_bf; end if;
-  for r in select c.relname from pg_class c where c.relnamespace = 'schule'::regnamespace and c.relkind = 'r' and c.relname <> 'expedition_angebot' loop   -- Nebenwirkung: neue/geänderte Zeilen anderer Tabellen
-    execute format('select count(*) from schule.%I where xmin::text = $1', r.relname) into v_n using v_tx;
-    if v_n > 0 then raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Zeilen in schule.% neu oder geändert (%)', r.relname, v_n; end if;
-  end loop;
+  if v_z = 'C' and (a1[1] is distinct from e0[1] or a1[3] is distinct from e0[2]) then
+    raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Selbstprüfung: Sichtbarkeit/Zähler nach der Rücknahme (%, %) weichen vom erwarteten alten Stand ab', a1[1] is distinct from e0[1], a1[3] is distinct from e0[2]; end if;
   if (select count(*) from (values ('schule.expedition_zustand(bigint, schule.expedition)', 'b800c7da5e544086902cfd868d81c950'), ('schule.expedition_angebot_pruefen(bigint, bigint)', '1c943952b7914d98e4793458d36c1f71'), ('schule.expedition_stand(bigint)', 'b8886865b581823641bb173af4cd52bf')) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) <> 3
      or (select count(*) from unnest(array['schule.expedition_wartend(bigint)', 'schule.expedition_staffel_nachziehen(bigint)', 'schule.expedition_staffel(bigint)', 'schule.expedition_lerntag_ausloesen()']) f where to_regprocedure(f) is not null) > 0 or exists (select 1 from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) then
     raise exception 'EX-STAFFEL-FUNKTIONEN-RUECKNAHME ABBRUCH – nichts geändert: Selbstprüfung der Rücknahme nicht bestanden'; end if;
